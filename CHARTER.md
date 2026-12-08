@@ -150,6 +150,19 @@ files. X posting stays gated on Richardson's review throughout.
   hand-read sample and stated in the repo. Below the stated bar,
   the finder ships as draft and its faults do not enter the
   headline counts.
+  - F1 outcome (Dec 8, 2026): finder at
+    tools/find-plaintext-refs.py (tagged-element text excluded;
+    XRefExternal name text kept, it carries no designation).
+    366,678 citations found (bare 242,016, named 124,662;
+    EN 183,400, FR 183,278). Resolved with target present
+    252,116; unresolved 101,969 (anaphoric and generic names are
+    unresolved, never faults); faults 12,593. Precision: sample
+    240, stratified 60 per EN/FR x bare/named, hand-judged in
+    context, 232 true positives = 96.7 percent against the bar
+    of 95 percent set before measuring. Outcome: MERGED. The
+    plain-text numbers stand in the README and counts.json as
+    their own class; the tagged totals are unchanged. Executable
+    layer only, no Lean shards, like duplicates and divergences.
 - F2 Definition family scope: the definition check extended from
   one instrument to the Act family (enabling Act plus its
   regulations). Report the old count (10,441) against the new,

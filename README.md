@@ -78,12 +78,21 @@ Three layers, in order.
    generator canonicalizes those spellings before assigning a
    position. That step is code, not proof. The proof then verifies
    the index's own chapter string at the claimed position.
-3. Executable checks. Two further checks run in the generator, not
-   in Lean, and are labelled as such wherever their numbers appear:
+3. Executable checks. Further checks run in code, not in Lean, and
+   are labelled as such wherever their numbers appear:
    - duplicate designations: the same section number twice in the
      same part or schedule context of one instrument
    - English/French structural divergence: sections or reference
      targets present in one language's version and not the other's
+   - plain-text references (unit F1, `tools/find-plaintext-refs.py`):
+     citations written in untagged words ("section 12 of the
+     Criminal Code", "subsection 5(2)", "article 12 du Code
+     criminel", "paragraphe 5(2)"), found by pattern, resolved to
+     an instrument, and checked for a target section that exists.
+     No Lean shards are generated for this layer, for the same
+     reason none are generated for duplicates and divergences:
+     the finder is a program, and its output is a results file,
+     not a proof.
 
 Generated Lean is sharded: 128 files under `Gen/`, grouped so each
 file checks on a machine with 6 GB of memory. The United States
@@ -129,6 +138,44 @@ numbering or form differences between the two consolidations.
 Each row names the instrument and the section, so a reader can
 check it against the official text.
 
+Plain-text references (unit F1, Dec 8, 2026). This is a separate
+class from the tagged counts above. The numbers are not added
+into any tagged total, and the tagged totals stand as they are:
+
+- Citations found in untagged text: 366,678
+  (183,400 English, 183,278 French)
+  - bare designations ("subsection 5(2)"): 242,016
+  - named forms ("section 12 of the Criminal Code",
+    "article 12 du Code criminel"): 124,662
+- Resolved, and the target section exists: 252,116
+- Unresolved: 101,969. The citation phrase does not determine a
+  target instrument: a generic "section 165 of the Act" in a
+  regulation means its enabling Act, "that Act" means an Act
+  mentioned earlier, and treaties, provincial statutes, and
+  repealed Acts are outside the index. An unresolved citation is
+  not a fault.
+- Faults: 12,593 (6,141 English, 6,452 French). A resolved
+  citation whose target section does not exist in the target
+  instrument. Some are references to repealed or renumbered
+  versions of a section, which the current consolidation no
+  longer carries.
+- Finder precision, measured before these numbers were merged:
+  a stratified random sample of 240 found citations (60 each:
+  English bare, English named, French bare, French named) was
+  read in context and judged by hand. 232 of 240 were true
+  positives: 96.7 percent. The bar set for merging was 95
+  percent, so the finder is merged, not draft. The judged sample,
+  with a verdict and a note on every false positive, is in
+  [results/f1-precision-sample.csv](results/f1-precision-sample.csv);
+  the verdicts are in
+  [results/f1-precision-verdicts.json](results/f1-precision-verdicts.json).
+  The false positives cluster in named classes: sections of an
+  incorporated standard or list (ASTM, the Export Control List),
+  an enabling Act's sections cited bare from its regulations,
+  and instruments named before the designator instead of after
+  it. Those classes are why the fault count is a candidate list,
+  like the divergence rows, and not a verdict.
+
 Full lists, all generated, none hand-written:
 
 - [results/faults-internal.csv](results/faults-internal.csv)
@@ -136,6 +183,12 @@ Full lists, all generated, none hand-written:
 - [results/faults-defRefs.csv](results/faults-defRefs.csv)
 - [results/duplicates.csv](results/duplicates.csv)
 - [results/divergences.csv](results/divergences.csv)
+- [results/f1-plaintext-refs.csv](results/f1-plaintext-refs.csv):
+  every plain-text citation found, with its resolution status
+- [results/f1-plaintext-faults.csv](results/f1-plaintext-faults.csv):
+  the 12,593 plain-text faults
+- [results/f1-summary.json](results/f1-summary.json):
+  plain-text counts by class, and the precision measurement
 - [results/counts.json](results/counts.json)
 - [results/build-log.txt](results/build-log.txt): the verification
   run, one PASS line per shard
@@ -191,10 +244,15 @@ then build.
   penalties; 2.2 million for the US) and compared rules for
   conflicts. Nothing like that is in this repo. What is here is
   structure and references.
-- References in plain text are not covered. Only tagged references
-  (`XRefInternal`, `XRefExternal`, `DefinitionRef` in the XML) are
-  checked. The laws also cite each other in untagged words. The
-  tagged count is a floor.
+- References in plain text are covered by an executable check,
+  not by proof (unit F1, see Results). The kernel-proved checks
+  cover only tagged references (`XRefInternal`, `XRefExternal`,
+  `DefinitionRef` in the XML). The plain-text finder measured
+  96.7 percent precision on a hand-judged sample of 240, so its
+  fault list is a candidate list: about 1 in 30 rows is a false
+  positive, in the classes named in the Results section. Its
+  counts are reported as their own class and are never added
+  into the tagged totals.
 - English/French divergence is structural only. Whether the two
   versions mean the same thing is not checked. That needs the
   rules layer, in both languages.

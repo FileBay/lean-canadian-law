@@ -1,0 +1,48 @@
+{
+ "unit": "F1 plain-text references",
+ "total_citations": 366678,
+ "by_lang": {
+  "en": 183400,
+  "fr": 183278
+ },
+ "by_kind": {
+  "named": 124662,
+  "bare": 242016
+ },
+ "by_status": {
+  "ok": 252116,
+  "unresolved": 101969,
+  "fault": 12593
+ },
+ "by_lang_kind": {
+  "en-named": 61631,
+  "en-bare": 121769,
+  "fr-named": 63031,
+  "fr-bare": 120247
+ },
+ "by_lang_status": {
+  "en-ok": 129387,
+  "en-unresolved": 47872,
+  "en-fault": 6141,
+  "fr-ok": 122729,
+  "fr-unresolved": 54097,
+  "fr-fault": 6452
+ },
+ "by_group": {
+  "en-acts": 102170,
+  "en-regs": 81230,
+  "fr-acts": 100474,
+  "fr-regs": 82804
+ },
+ "faults": 12593,
+ "precision_sample": {
+  "seed": 20261208,
+  "sample_size": 240,
+  "judged": 240,
+  "true_positives": 232,
+  "false_positives": 8,
+  "precision": 0.9666666666666667,
+  "bar": 0.95,
+  "outcome": "merged"
+ }
+}
