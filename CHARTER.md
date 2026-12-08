@@ -163,6 +163,15 @@ files. X posting stays gated on Richardson's review throughout.
     plain-text numbers stand in the README and counts.json as
     their own class; the tagged totals are unchanged. Executable
     layer only, no Lean shards, like duplicates and divergences.
+  - F1 verification (independent verifier, Dec 8, 2026): all
+    counts recounted and matched; fault spot-checks 15 of 15
+    hold in the source XML; resolved spot-checks 10 of 10. It
+    re-judged 40 sample items and disputed 2 verdicts (a
+    land-survey "sections" in a park boundary description, and
+    one coming-into-force footnote): worst-case precision is
+    230 of 240 = 95.8 percent, still above the bar, so the
+    merge stands. The disputes are recorded in the verifier
+    report kept with the run records.
 - F2 Definition family scope: the definition check extended from
   one instrument to the Act family (enabling Act plus its
   regulations). Report the old count (10,441) against the new,
