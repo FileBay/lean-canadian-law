@@ -52,20 +52,23 @@ per row):
   or a Constitution Act (rule const-text): both are outside the
   Acts/regulations index by design (the Constitution Acts are
   formalised separately in this repo).
-- federalActByName (rules title-match and
-  chapter-spelling-match): the normalised citation text equals
-  the normalised title of an instrument in the same language's
-  index (cache titles), with a trailing year or revision suffix
-  stripped from both sides before comparing ("Canadian
-  Environmental Protection Act" against the title "Canadian
-  Environmental Protection Act, 1999"); or, for a notInIndex
-  row, the link's canonical form matches an index chapter once
-  the other official language's chapter abbreviation is swapped
-  in ("C.R.C., ch. 1400" in an English file for the index's
-  "C.R.C., c. 1400"). The citation is to a current federal Act
-  or regulation; only the tag lacks a working link.
+- federalActByName (rules title-match,
+  chapter-spelling-match, and former-name): the normalised
+  citation text equals the normalised title of an instrument
+  in the same language's index (cache titles), with a trailing
+  year or revision suffix stripped from both sides before
+  comparing ("Canadian Environmental Protection Act" against
+  the title "Canadian Environmental Protection Act, 1999");
+  or, for a notInIndex row, the link's canonical form matches
+  an index chapter once the other official language's chapter
+  abbreviation is swapped in ("C.R.C., ch. 1400" in an English
+  file for the index's "C.R.C., c. 1400"); or the text is a
+  former title of an Act that is in the index under its
+  current title, listed in the FORMER_NAMES table below. The
+  citation is to a current federal Act or regulation; only
+  the tag lacks a working link.
 - repealedInstrument: the named instrument is a former federal
-  instrument, by one of four rules:
+  instrument, by one of five rules:
   - tops-match: the normalised name appears in the same
     language's Table of Public Statutes lookup
     (src-data/laws-lois-xml/tops-tdlp/TOPSLookup) under one of
@@ -105,12 +108,35 @@ per row):
     no earlier rule matched: a pre-1988 sessional citation form
     for an Act absent from the current index (e.g.
     "Immigration Act, 1976", "Appropriation Act No. 9, 1966").
+    The rule does not fire when the text or context carries a
+    foreign marker (Westminster, United Kingdom, Royaume-Uni,
+    ...): a dated imperial statute is not a repealed Canadian
+    Act (the Statute of Westminster, 1931 is the case that
+    forced this guard).
+  - former-name: the text is listed in the FORMER_NAMES table
+    below as a repealed or revoked instrument. The table was
+    built from the largest recurring unclassified texts after
+    the first F3 run; every entry states its evidence, and the
+    entries that claim a current title are asserted against
+    the index at run time. The same table feeds
+    federalActByName (former title of an Act in the index
+    under its current title), otherFederalInstrument (a named
+    federal instrument that is not in the index), and
+    internationalOrForeign (a foreign statute named in the
+    table, the United Kingdom service Acts).
 - provincialStatute: a provincial or territorial statute (or a
   provincial gazette or court-rules document named with its
   province), by one of three rules:
   - province-in-text: the citation text names a province or
     territory (English or French name) or carries a provincial
-    revision citation (R.S.O., R.S.B.C., R.S.Q., ...).
+    revision citation (R.S.O., R.S.B.C., R.S.Q., ...). The
+    territories' organic Acts (the Yukon Act, the Northwest
+    Territories Act, the Nunavut Act, and their French titles)
+    are federal Acts and are excluded by name: naming a
+    territory in an organic Act's title does not make it a
+    territorial statute. Statutes of a territorial legislature
+    (S.N.W.T. 2014, L.R.T.N.-O.) still land here, as the class
+    definition covers them.
   - province-in-context: the containing provision names a
     province or territory, or carries a provincial citation
     form (S.B.C. 2008, c. 36; S.S. 1988-89, c. S-42.2; B.C.
@@ -155,8 +181,10 @@ per row):
 - unclassified: no rule fired. The summary states the aggregate
   reasons (the largest residual texts are bare generic names
   such as "Securities Act" in provisions that name no province,
-  the bare word "Code", and former federal Acts whose repeal
-  none of the four repealed rules can evidence mechanically).
+  which is genuinely ambiguous, and the bare word "Code").
+  Former federal Acts that recur are handled by the
+  FORMER_NAMES table; a former name that occurs once or twice
+  and is not in the table stays unclassified.
 
 Outputs:
 - results/f3-external-classified.csv: all 30,537 kernel fault
@@ -334,7 +362,9 @@ FOREIGN_MARKERS = ["code of federal regulations", "internal revenue code",
                    "international civil aviation organization",
                    "international conference", "conference internationale",
                    "european joint aviation",
-                   "harmonized tariff schedule of the united states"]
+                   "harmonized tariff schedule of the united states",
+                   "westminster", "united kingdom", "royaume uni",
+                   "great britain", "grande bretagne"]
 STANDARD_TEXT_MARKERS = ["threshold limit values", "national formulary",
                          "performance standards", "recommended practice"]
 PROVINCE_CONSTITUTION = {"saskatchewan act", "loi sur la saskatchewan",
@@ -353,6 +383,217 @@ GAZETTE_TEXTS = {"canada gazette", "gazette du canada",
 PROV_URL_DOMAINS = ("sasklawcourts.ca", "ontariocourts.on.ca",
                     "ontariocourtforms.on.ca")
 FOREIGN_URL_DOMAINS = ("xe.com", "oanda.com")
+
+# The territories' organic Acts are federal Acts. A citation to
+# one of them by name never fires the province rules.
+TERRITORY_ORGANIC = {"yukon act", "loi du yukon", "loi sur le yukon",
+                     "northwest territories act",
+                     "loi sur les territoires du nord ouest",
+                     "nunavut act", "loi sur le nunavut"}
+
+# ---------------- former names table ----------------
+# Built from the largest recurring unclassified texts after the
+# first F3 run, plus the rows the independent verifier named.
+# Each entry: (name as cited, language, class, current title or
+# None, evidence). An entry whose class is federalActByName
+# names its current title, and main() asserts that title is in
+# the index for that language: the entry is checkable against
+# the index at run time. The other entries state a public fact
+# (the repealing or replacing instrument, the revocation date,
+# or the foreign origin) as their evidence. A name that is
+# genuinely ambiguous ("Securities Act" with no province named)
+# is deliberately NOT in the table and stays unclassified.
+FORMER_NAMES = [
+    # Former titles of Acts that are in the index under their
+    # current title: federalActByName.
+    ("Loi sur l’administration financière", "fr", "federalActByName",
+     "Loi sur la gestion des finances publiques",
+     "Former French title of the Financial Administration Act "
+     "(F-11); the current French title is in the index."),
+    ("Loi sur les pêcheries", "fr", "federalActByName",
+     "Loi sur les pêches",
+     "Former French title of the Fisheries Act (F-14)."),
+    ("Loi sur les sociétés commerciales canadiennes", "fr",
+     "federalActByName", "Loi canadienne sur les sociétés par actions",
+     "Former French title of the Canada Business Corporations "
+     "Act (C-44)."),
+    ("Loi des Sauvages", "fr", "federalActByName", "Loi sur les Indiens",
+     "Older French title of the Indian Act (I-5)."),
+    ("Loi du Yukon", "fr", "federalActByName", "Loi sur le Yukon",
+     "Older French short title of the Yukon Act (Y-2), a federal "
+     "Act."),
+    ("Loi sur la citoyenneté canadienne", "fr", "federalActByName",
+     "Loi sur la citoyenneté",
+     "Former French title of the Citizenship Act (C-29)."),
+    ("Loi sur les offices de commercialisation des produits de ferme",
+     "fr", "federalActByName", "Loi sur les offices des produits agricoles",
+     "Former French title of the Farm Products Agencies Act (F-4)."),
+    ("Loi sur le ministère des Ressources humaines et du Développement "
+     "des compétences", "fr", "federalActByName",
+     "Loi sur le ministère de l’Emploi et du Développement social",
+     "Former French title of the Department of Employment and "
+     "Social Development Act (H-5.7); the Act was renamed in 2013."),
+    # Repealed or revoked instruments: repealedInstrument.
+    ("Unemployment Insurance Act", "en", "repealedInstrument", None,
+     "Repealed and replaced by the Employment Insurance Act, "
+     "S.C. 1996, c. 23."),
+    ("Loi sur l’assurance-chômage", "fr", "repealedInstrument", None,
+     "French title of the Unemployment Insurance Act, repealed "
+     "and replaced by the Employment Insurance Act, S.C. 1996, c. 23."),
+    ("Superannuation Act", "en", "repealedInstrument", None,
+     "The former federal Superannuation Act, replaced by the "
+     "Public Service Superannuation Act (P-36)."),
+    ("Loi sur la pension de retraite", "fr", "repealedInstrument", None,
+     "French title of the former Superannuation Act, replaced by "
+     "the Public Service Superannuation Act (P-36)."),
+    ("Civil Service Superannuation Act", "en", "repealedInstrument", None,
+     "Repealed in 1954 and replaced by the Public Service "
+     "Superannuation Act."),
+    ("Loi sur la pension du service civil", "fr", "repealedInstrument",
+     None, "French title of the Civil Service Superannuation Act, "
+     "repealed in 1954."),
+    ("Railway Act", "en", "repealedInstrument", None,
+     "Repealed by the National Transportation Act, 1987 and the "
+     "Canada Transportation Act, S.C. 1996, c. 10."),
+    ("Canadian and British Insurance Companies Act", "en",
+     "repealedInstrument", None,
+     "Repealed and replaced by the Insurance Companies Act, "
+     "S.C. 1991, c. 47."),
+    ("Loi sur les compagnies d’assurance canadiennes et britanniques",
+     "fr", "repealedInstrument", None,
+     "French title of the Canadian and British Insurance "
+     "Companies Act, repealed and replaced by the Insurance "
+     "Companies Act, S.C. 1991, c. 47."),
+    ("Foreign Insurance Companies Act", "en", "repealedInstrument", None,
+     "Repealed and replaced by the Insurance Companies Act, "
+     "S.C. 1991, c. 47."),
+    ("Loi sur les compagnies d’assurance étrangères", "fr",
+     "repealedInstrument", None,
+     "French title of the Foreign Insurance Companies Act, "
+     "repealed and replaced by the Insurance Companies Act, "
+     "S.C. 1991, c. 47."),
+    ("Loan Companies Act", "en", "repealedInstrument", None,
+     "Repealed and replaced by the Trust and Loan Companies Act, "
+     "S.C. 1991, c. 45."),
+    ("Trust Companies Act", "en", "repealedInstrument", None,
+     "Repealed and replaced by the Trust and Loan Companies Act, "
+     "S.C. 1991, c. 45."),
+    ("Foreign Investment Review Act", "en", "repealedInstrument", None,
+     "Repealed in 1985 and replaced by the Investment Canada Act."),
+    ("Loi sur l’examen de l’investissement étranger", "fr",
+     "repealedInstrument", None,
+     "French title of the Foreign Investment Review Act, repealed "
+     "in 1985 and replaced by the Investment Canada Act."),
+    ("Canada Oil and Gas Act", "en", "repealedInstrument", None,
+     "Repealed and replaced by the Canada Oil and Gas Operations "
+     "Act (O-7)."),
+    ("Loi sur le pétrole et le gaz du Canada", "fr", "repealedInstrument",
+     None, "French title of the Canada Oil and Gas Act, repealed "
+     "and replaced by the Canada Oil and Gas Operations Act (O-7)."),
+    ("Immigration Act", "en", "repealedInstrument", None,
+     "The Immigration Act, 1976, repealed and replaced by the "
+     "Immigration and Refugee Protection Act, S.C. 2001, c. 27."),
+    ("Loi sur l’immigration", "fr", "repealedInstrument", None,
+     "French title of the Immigration Act, 1976, repealed and "
+     "replaced by the Immigration and Refugee Protection Act, "
+     "S.C. 2001, c. 27."),
+    ("Immigration Act Fees Regulations", "en", "repealedInstrument", None,
+     "Fees regulations under the Immigration Act, 1976, repealed "
+     "with it."),
+    ("National Parks Act", "en", "repealedInstrument", None,
+     "Repealed and replaced by the Canada National Parks Act, "
+     "S.C. 2000, c. 32."),
+    ("Loi sur les parcs nationaux", "fr", "repealedInstrument", None,
+     "French title of the National Parks Act, repealed and "
+     "replaced by the Canada National Parks Act, S.C. 2000, c. 32."),
+    ("Income War Tax Act", "en", "repealedInstrument", None,
+     "Repealed and replaced by the Income Tax Act."),
+    ("Loi de l’impôt de guerre sur le revenu", "fr", "repealedInstrument",
+     None, "French title of the Income War Tax Act, repealed and "
+     "replaced by the Income Tax Act."),
+    ("Defence Services Pension Act", "en", "repealedInstrument", None,
+     "Repealed and replaced by the Canadian Forces Superannuation "
+     "Act (C-17)."),
+    ("Canada Mining Regulations", "en", "repealedInstrument", None,
+     "Revoked and replaced by the Northwest Territories and "
+     "Nunavut Mining Regulations (C.R.C., c. 1516, in the index)."),
+    ("Règlement sur l’exploitation minière au Canada", "fr",
+     "repealedInstrument", None,
+     "French title of the Canada Mining Regulations, revoked and "
+     "replaced by the Northwest Territories and Nunavut Mining "
+     "Regulations (C.R.C., ch. 1516)."),
+    ("Unemployment Insurance Regulations", "en", "repealedInstrument",
+     None, "Revoked and replaced by the Employment Insurance "
+     "Regulations (SOR/96-332, in the index)."),
+    ("Loi des terres fédérales", "fr", "repealedInstrument", None,
+     "French title of the Dominion Lands Act, repealed; its "
+     "subject matter is now under the Territorial Lands Act (T-7)."),
+    ("Department of Consumer and Corporate Affairs Act", "en",
+     "repealedInstrument", None,
+     "Former federal departmental Act; the department was "
+     "abolished in 1993 and the Act repealed."),
+    ("Tax Court of Canada Rules of Practice and Procedure for the "
+     "Award of Costs (Income Tax Act)", "en", "repealedInstrument", None,
+     "Revoked effective January 1, 1991; the citing instrument "
+     "(SOR/90-688a) is the revoking instrument."),
+    ("Règlement de l’Office national de l’énergie sur le croisement "
+     "de pipelines, partie I", "fr", "repealedInstrument", None,
+     "The National Energy Board Pipeline Crossing Regulations, "
+     "Part I, a former federal regulation replaced in 2016."),
+    # Named federal instruments that are not in the index:
+    # otherFederalInstrument.
+    ("Digital Privacy Act", "en", "otherFederalInstrument", None,
+     "S.C. 2015, c. 32, a sessional Act that amended the Personal "
+     "Information Protection and Electronic Documents Act; "
+     "sessional amending Acts are not consolidated chapters in "
+     "the index."),
+    ("Règlement sur l’obligation de se présenter à un bureau de douane",
+     "fr", "otherFederalInstrument", None,
+     "A named regulation under the Customs Act; the name does "
+     "not appear as a title in the index."),
+    ("Ordonnances et règlements royaux applicables aux Forces "
+     "canadiennes", "fr", "otherFederalInstrument", None,
+     "The Queen's Regulations and Orders for the Canadian "
+     "Forces, made under the National Defence Act; a current "
+     "federal instrument that is not a consolidated Act or "
+     "regulation in the index."),
+    # Foreign statutes: internationalOrForeign.
+    ("Air Force Act", "en", "internationalOrForeign", None,
+     "The United Kingdom Air Force Act, cited in the War "
+     "Measures Act alongside the Army Act and the Naval "
+     "Discipline Act."),
+    ("Army Act", "en", "internationalOrForeign", None,
+     "The United Kingdom Army Act, cited in the War Measures "
+     "Act alongside the Naval Discipline Act and the Air Force Act."),
+    ("Naval Discipline Act", "en", "internationalOrForeign", None,
+     "The United Kingdom Naval Discipline Act, cited in the War "
+     "Measures Act alongside the Army Act and the Air Force Act."),
+]
+FORMER_BY_LANG = {"en": {}, "fr": {}}
+for _name, _lang, _cls, _cur, _ev in FORMER_NAMES:
+    FORMER_BY_LANG[_lang][norm(_name)] = {
+        "class": _cls, "current": _cur, "evidence": _ev, "name": _name}
+
+
+def former_name(row_norm, raw_text, lang):
+    """Look a citation up in the former-names table. Both
+    languages are searched: a French instrument can cite an
+    English name verbatim (the War Measures Act lists the Army
+    Act, the Naval Discipline Act and the Air Force Act in both
+    versions). The Justice XML writes French elisions with a
+    curly apostrophe, which norm() drops (merging the word); a
+    straight apostrophe in a citation is folded to the curly
+    form before normalising, so both spellings hit the same
+    key."""
+    keys = [row_norm]
+    if "'" in raw_text:
+        keys.append(norm(raw_text.replace("'", "’")))
+    for key in keys:
+        for lg in (lang, "fr" if lang == "en" else "en"):
+            e = FORMER_BY_LANG[lg].get(key)
+            if e is not None:
+                return e
+    return None
 
 
 def province_in(text_norm, lang):
@@ -387,6 +628,9 @@ def classify(row, titles, titles_stripped, tops, chpos):
             return "otherFederalInstrument", "url-federal"
         if n and (n in titles[lang] or strip_year(n) in titles_stripped[lang]):
             return "federalActByName", "title-match"
+        fn = former_name(n, text, lang)
+        if fn is not None:
+            return fn["class"], "former-name"
         cl = canon(link)
         alts = {cl.replace(", ch. ", ", c. "), cl.replace(", c. ", ", ch. ")}
         if any(a != cl and a in chpos[lang] for a in alts):
@@ -413,25 +657,33 @@ def classify(row, titles, titles_stripped, tops, chpos):
         return "provincialStatute", "province-in-text"
     if n and (n in titles[lang] or strip_year(n) in titles_stripped[lang]):
         return "federalActByName", "title-match"
+    fn = former_name(n, text, lang)
+    if fn is not None:
+        return fn["class"], "former-name"
     if n and n in tops[lang]:
         return "repealedInstrument", "tops-match"
     if "portant affectation de credits" in n or "loi de credits" in n \
             or n.startswith("appropriation act"):
         return "repealedInstrument", "appropriation-form"
-    if (province_in(n, lang) or PROV_REVISION.search(n)) \
+    if n not in TERRITORY_ORGANIC and (
+            province_in(n, lang) or PROV_REVISION.search(n)) \
             and INSTRUMENT_WORD.search(n):
         return "provincialStatute", "province-in-text"
     if reftype == "standard":
         return "incorporatedStandard", "standard-type"
+    # Act-form tests run on the normalised text, so an all-caps
+    # sessional title ("LOI DE 1980 SUR LA CONVENTION ...") fires
+    # exactly like its mixed-case form.
     if TREATY_WORD.search(n) and (
-            re.search(r"\bAct\b", text, re.IGNORECASE)
-            or text.startswith("Loi de ")
-            or "loi de mise en oeuvre" in n or text.startswith("An Act")):
+            re.search(r"\bact\b", n)
+            or n.startswith("loi de ")
+            or "loi de mise en oeuvre" in n or n.startswith("an act")):
         return "otherFederalInstrument", "treaty-implementation-act"
     if any(m in n for m in FOREIGN_MARKERS) or TREATY_WORD.search(n) \
             or reftype == "agreement":
         return "internationalOrForeign", "treaty-or-foreign-text"
-    if ("act" in n or "loi" in n or "code" in n or "rules" in n
+    if n not in TERRITORY_ORGANIC and (
+            "act" in n or "loi" in n or "code" in n or "rules" in n
             or "regles" in n) and (
             province_in(ctx_n, lang) or PROV_CITATION_CTX.search(ctx)):
         return "provincialStatute", "province-in-context"
@@ -529,6 +781,16 @@ def main():
         titles[lang], titles_stripped[lang], chapters[lang] = t, ts, ch
     chpos = {lang: {canon(c): i for i, c in enumerate(chapters[lang])}
              for lang in ("en", "fr")}
+    # Every former-name entry that claims a current title must
+    # find that title in the index for its language.
+    for name, lang, cls, cur, _ev in FORMER_NAMES:
+        if cur is not None:
+            assert norm(cur) in titles[lang] \
+                or strip_year(norm(cur)) in titles_stripped[lang], \
+                f"former-name entry {name!r}: current title {cur!r} " \
+                f"not in the {lang} index"
+    print(f"former-names table: {len(FORMER_NAMES)} entries, "
+          f"current titles verified against the index", file=sys.stderr)
     tops = {lang: tops_titles(lang, set(titles[lang]) | set(titles_stripped[lang]))
             for lang in ("en", "fr")}
 
@@ -642,6 +904,12 @@ def main():
                          "f3_class")
             for lang in ("en", "fr")},
         "by_rule": counts(out_rows, "rule"),
+        "former_names_table": {
+            "entries": len(FORMER_NAMES),
+            "note": "Explicit former-name to class table in "
+                    "tools/classify-external.py; entries claiming a "
+                    "current title are asserted against the index "
+                    "at run time."},
         "unclassified_remainder": {"before": before, "after": after},
         "unclassified_top_texts": [
             [t, c] for t, c in __import__("collections").Counter(

@@ -101,62 +101,67 @@
    "total": 25641
   },
   "by_class_pool": {
-   "unclassified": 7562,
+   "unclassified": 6376,
    "incorporatedStandard": 4757,
-   "otherFederalInstrument": 4302,
-   "provincialStatute": 3205,
-   "federalActByName": 2175,
-   "repealedInstrument": 1679,
-   "internationalOrForeign": 1422,
+   "otherFederalInstrument": 4325,
+   "provincialStatute": 3164,
+   "repealedInstrument": 2536,
+   "federalActByName": 2504,
+   "internationalOrForeign": 1440,
    "gazetteDesign": 339,
    "constDesign": 200
   },
   "by_class_all_rows": {
-   "unclassified": 7562,
+   "unclassified": 6376,
    "incorporatedStandard": 4757,
    "gazetteDesign": 4693,
-   "otherFederalInstrument": 4302,
-   "provincialStatute": 3205,
-   "federalActByName": 2175,
-   "repealedInstrument": 1679,
-   "internationalOrForeign": 1422,
+   "otherFederalInstrument": 4325,
+   "provincialStatute": 3164,
+   "repealedInstrument": 2536,
+   "federalActByName": 2504,
+   "internationalOrForeign": 1440,
    "constDesign": 742
   },
   "by_class_per_language": {
    "en": {
-    "unclassified": 3348,
+    "unclassified": 2853,
     "incorporatedStandard": 2379,
     "gazetteDesign": 2349,
-    "otherFederalInstrument": 2123,
-    "provincialStatute": 1562,
-    "federalActByName": 1142,
-    "repealedInstrument": 957,
-    "internationalOrForeign": 667,
+    "otherFederalInstrument": 2116,
+    "provincialStatute": 1554,
+    "repealedInstrument": 1450,
+    "federalActByName": 1143,
+    "internationalOrForeign": 683,
     "constDesign": 387
    },
    "fr": {
-    "unclassified": 4214,
+    "unclassified": 3523,
     "incorporatedStandard": 2378,
     "gazetteDesign": 2344,
-    "otherFederalInstrument": 2179,
-    "provincialStatute": 1643,
-    "federalActByName": 1033,
-    "internationalOrForeign": 755,
-    "repealedInstrument": 722,
+    "otherFederalInstrument": 2209,
+    "provincialStatute": 1610,
+    "federalActByName": 1361,
+    "repealedInstrument": 1086,
+    "internationalOrForeign": 757,
     "constDesign": 355
    }
   },
   "unclassified_remainder": {
    "before": 25641,
-   "after": 7562,
-   "classified_into_finer_class": 18079
+   "after_run1": 7562,
+   "after": 6376,
+   "classified_into_finer_class": 19265
+  },
+  "former_names_table": {
+   "entries": 41,
+   "note": "explicit former-name table in tools/classify-external.py (fix cycle 1); entries claiming a current title are asserted against the index at run time"
   },
   "sample": {
    "seed": 20261208,
-   "size": 139,
-   "judged": 139,
-   "right": 121,
-   "accuracy": 0.8705035971223022,
+   "size": 145,
+   "judged": 145,
+   "right": 130,
+   "accuracy": 0.896551724137931,
    "per_class": {
     "constDesign": {
      "judged": 12,
@@ -164,8 +169,8 @@
      "accuracy": 1.0
     },
     "federalActByName": {
-     "judged": 14,
-     "right": 14,
+     "judged": 16,
+     "right": 16,
      "accuracy": 1.0
     },
     "gazetteDesign": {
@@ -180,28 +185,35 @@
     },
     "internationalOrForeign": {
      "judged": 12,
-     "right": 9,
-     "accuracy": 0.75
+     "right": 12,
+     "accuracy": 1.0
     },
     "otherFederalInstrument": {
      "judged": 27,
-     "right": 17,
-     "accuracy": 0.6296296296296297
+     "right": 15,
+     "accuracy": 0.5555555555555556
     },
     "provincialStatute": {
      "judged": 20,
-     "right": 15,
-     "accuracy": 0.75
+     "right": 18,
+     "accuracy": 0.9
     },
     "repealedInstrument": {
-     "judged": 12,
-     "right": 12,
-     "accuracy": 1.0
+     "judged": 16,
+     "right": 15,
+     "accuracy": 0.9375
     }
    },
    "weak_classes": [
     "otherFederalInstrument"
-   ]
+   ],
+   "run1": {
+    "size": 139,
+    "judged": 139,
+    "right": 121,
+    "accuracy": 0.8705035971223022,
+    "verdicts_file": "results/f3-sample-verdicts-run1.json"
+   }
   }
  }
 }

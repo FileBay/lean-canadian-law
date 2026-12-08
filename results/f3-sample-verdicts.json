@@ -1,7 +1,8 @@
 {
  "sample_file": "results/f3-sample.csv",
  "seed": 20261208,
- "method": "Stratified random sample (seed 20261208) over the classified pool rows of results/f3-external-classified.csv, drawn by tools/classify-external.py. Each sampled row was hand-read in source context (citation text plus the surrounding provision) and judged right or wrong against the class definition.",
+ "run": 2,
+ "method": "Second run, after the F3 fix cycle. Stratified random sample (seed 20261208) over the classified pool rows of results/f3-external-classified.csv, drawn by tools/classify-external.py. Each sampled row was hand-read in source context (citation text plus the surrounding provision) and judged right or wrong against the class definition. Run 1 verdicts are preserved in results/f3-sample-verdicts-run1.json.",
  "judged": [
   {
    "sample_id": "F3-S001",
@@ -140,9 +141,9 @@
    "f3_class": "federalActByName",
    "rule": "title-match",
    "group": "fr-regs",
-   "chapter": "TR/2014-39",
+   "chapter": "DORS/89-93",
    "site": "frontmatter",
-   "text": "Décret déclarant inaliénables certaines parcelles territoriales dans les Territoires du Nord-Ouest (le centre et la partie est de la région South Slave)",
+   "text": "Règlement de pêche de l’Ontario",
    "verdict": "right",
    "note": ""
   },
@@ -151,14 +152,25 @@
    "f3_class": "federalActByName",
    "rule": "title-match",
    "group": "fr-regs",
-   "chapter": "TR/90-8",
-   "site": "frontmatter",
-   "text": "Loi sur la sécurité de la vieillesse.",
+   "chapter": "DORS/93-516",
+   "site": "sch1:2",
+   "text": "Règlement administratif de la Société d’assurance-dépôts du Canada sur les primes différentielles",
    "verdict": "right",
    "note": ""
   },
   {
    "sample_id": "F3-S015",
+   "f3_class": "federalActByName",
+   "rule": "former-name",
+   "group": "fr-regs",
+   "chapter": "TR/85-20",
+   "site": "frontmatter",
+   "text": "Loi sur l’administration financière",
+   "verdict": "right",
+   "note": ""
+  },
+  {
+   "sample_id": "F3-S016",
    "f3_class": "federalActByName",
    "rule": "title-match",
    "group": "en-regs",
@@ -169,24 +181,13 @@
    "note": ""
   },
   {
-   "sample_id": "F3-S016",
-   "f3_class": "federalActByName",
-   "rule": "title-match",
-   "group": "fr-regs",
-   "chapter": "DORS/2025-122",
-   "site": "body:4.1",
-   "text": "Décret imposant une surtaxe aux États-Unis (acier et aluminium, 2025)",
-   "verdict": "right",
-   "note": ""
-  },
-  {
    "sample_id": "F3-S017",
    "f3_class": "federalActByName",
    "rule": "title-match",
    "group": "fr-regs",
-   "chapter": "DORS/2013-52",
-   "site": "body:*3",
-   "text": "Loi sur la croissance économique et la prospérité – Canada-Panama",
+   "chapter": "TR/2013-1",
+   "site": "frontmatter",
+   "text": "Décret de remise relatif à la revitalisation des forêts de la Colombie-Britannique",
    "verdict": "right",
    "note": ""
   },
@@ -195,20 +196,20 @@
    "f3_class": "federalActByName",
    "rule": "title-match",
    "group": "fr-regs",
-   "chapter": "DORS/2005-205",
+   "chapter": "DORS/2016-19",
    "site": "frontmatter",
-   "text": "Règlement sur le lièvre d’Amérique dans le parc national du Gros-Morne du Canada",
+   "text": "Règlement sur les sanctions administratives pécuniaires en matière d’hydrocarbures dans la zone extracôtière Canada — Terre-Neuve-et-Labrador",
    "verdict": "right",
    "note": ""
   },
   {
    "sample_id": "F3-S019",
    "f3_class": "federalActByName",
-   "rule": "title-match",
-   "group": "en-regs",
-   "chapter": "C.R.C., c. 945",
-   "site": "body:1100",
-   "text": "Income Tax Application Rules",
+   "rule": "former-name",
+   "group": "fr-regs",
+   "chapter": "TR/82-229",
+   "site": "frontmatter",
+   "text": "Loi sur l’administration financière",
    "verdict": "right",
    "note": ""
   },
@@ -216,21 +217,21 @@
    "sample_id": "F3-S020",
    "f3_class": "federalActByName",
    "rule": "title-match",
-   "group": "en-regs",
-   "chapter": "C.R.C., c. 522",
-   "site": "body:1",
-   "text": "Customs Diplomatic Privileges Regulations.",
+   "group": "fr-regs",
+   "chapter": "DORS/2000-210",
+   "site": "frontmatter",
+   "text": "Règlement sur le contrôle de l’importation et de l’exportation aux fins de la non-prolifération nucléaire",
    "verdict": "right",
    "note": ""
   },
   {
    "sample_id": "F3-S021",
    "f3_class": "federalActByName",
-   "rule": "title-match",
-   "group": "fr-regs",
-   "chapter": "TR/2014-37",
+   "rule": "former-name",
+   "group": "fr-acts",
+   "chapter": "T-4.2",
    "site": "body:4",
-   "text": "Règlement sur l’exploitation minière dans les Territoires du Nord-Ouest et au Nunavut",
+   "text": "Loi sur l’administration financière",
    "verdict": "right",
    "note": ""
   },
@@ -239,9 +240,9 @@
    "f3_class": "federalActByName",
    "rule": "title-match",
    "group": "en-regs",
-   "chapter": "SOR/2024-220",
+   "chapter": "C.R.C., c. 870",
    "site": "frontmatter",
-   "text": "Canadian Industrial Hemp Promotion-Research Agency Proclamation",
+   "text": "The Canada Evidence Act",
    "verdict": "right",
    "note": ""
   },
@@ -249,21 +250,21 @@
    "sample_id": "F3-S023",
    "f3_class": "federalActByName",
    "rule": "title-match",
-   "group": "fr-regs",
-   "chapter": "DORS/96-313",
-   "site": "frontmatter",
-   "text": "Règlement de 1996 de pêche sportive de la Colombie-Britannique",
+   "group": "en-regs",
+   "chapter": "C.R.C., c. 427",
+   "site": "body:1",
+   "text": "Minister Designation Order (Canada Business Corporations Act)",
    "verdict": "right",
    "note": ""
   },
   {
    "sample_id": "F3-S024",
    "f3_class": "federalActByName",
-   "rule": "title-match",
-   "group": "en-regs",
-   "chapter": "SOR/2010-117",
-   "site": "body:58.60",
-   "text": "New Harmonized Value-added Tax System Regulations, No. 2",
+   "rule": "former-name",
+   "group": "fr-regs",
+   "chapter": "DORS/89-512",
+   "site": "frontmatter",
+   "text": "Loi sur les offices de commercialisation des produits de ferme",
    "verdict": "right",
    "note": ""
   },
@@ -271,10 +272,10 @@
    "sample_id": "F3-S025",
    "f3_class": "federalActByName",
    "rule": "title-match",
-   "group": "fr-acts",
-   "chapter": "P-26",
+   "group": "en-regs",
+   "chapter": "SOR/2024-187",
    "site": "body:1",
-   "text": "Loi sur les subventions aux provinces",
+   "text": "Determination of Country of Origin for the Purpose of Marking Goods (Non-CUSMA Countries) Regulations",
    "verdict": "right",
    "note": ""
   },
@@ -282,15 +283,48 @@
    "sample_id": "F3-S026",
    "f3_class": "federalActByName",
    "rule": "title-match",
-   "group": "en-regs",
-   "chapter": "SOR/2001-171",
-   "site": "body:40",
-   "text": "New Harmonized Value-added Tax System Regulations",
+   "group": "fr-regs",
+   "chapter": "DORS/2025-122",
+   "site": "body:4.21",
+   "text": "Décret imposant une surtaxe aux États-Unis (2025-1)",
    "verdict": "right",
    "note": ""
   },
   {
    "sample_id": "F3-S027",
+   "f3_class": "federalActByName",
+   "rule": "title-match",
+   "group": "en-regs",
+   "chapter": "SOR/2010-117",
+   "site": "body:58.46",
+   "text": "New Harmonized Value-added Tax System Regulations, No. 2",
+   "verdict": "right",
+   "note": ""
+  },
+  {
+   "sample_id": "F3-S028",
+   "f3_class": "federalActByName",
+   "rule": "former-name",
+   "group": "fr-acts",
+   "chapter": "E-1.7",
+   "site": "body:10",
+   "text": "Loi sur l’administration financière",
+   "verdict": "right",
+   "note": ""
+  },
+  {
+   "sample_id": "F3-S029",
+   "f3_class": "gazetteDesign",
+   "rule": "gazette-text",
+   "group": "en-acts",
+   "chapter": "I-5",
+   "site": "body:86",
+   "text": "First Nations Gazette",
+   "verdict": "right",
+   "note": ""
+  },
+  {
+   "sample_id": "F3-S030",
    "f3_class": "gazetteDesign",
    "rule": "gazette-text",
    "group": "en-acts",
@@ -301,7 +335,7 @@
    "note": ""
   },
   {
-   "sample_id": "F3-S028",
+   "sample_id": "F3-S031",
    "f3_class": "gazetteDesign",
    "rule": "gazette-text",
    "group": "fr-acts",
@@ -312,7 +346,7 @@
    "note": ""
   },
   {
-   "sample_id": "F3-S029",
+   "sample_id": "F3-S032",
    "f3_class": "gazetteDesign",
    "rule": "gazette-text",
    "group": "fr-acts",
@@ -323,7 +357,7 @@
    "note": ""
   },
   {
-   "sample_id": "F3-S030",
+   "sample_id": "F3-S033",
    "f3_class": "gazetteDesign",
    "rule": "gazette-text",
    "group": "fr-regs",
@@ -334,7 +368,7 @@
    "note": ""
   },
   {
-   "sample_id": "F3-S031",
+   "sample_id": "F3-S034",
    "f3_class": "gazetteDesign",
    "rule": "url-gazette",
    "group": "fr-regs",
@@ -345,7 +379,7 @@
    "note": ""
   },
   {
-   "sample_id": "F3-S032",
+   "sample_id": "F3-S035",
    "f3_class": "gazetteDesign",
    "rule": "gazette-text",
    "group": "en-regs",
@@ -356,7 +390,7 @@
    "note": ""
   },
   {
-   "sample_id": "F3-S033",
+   "sample_id": "F3-S036",
    "f3_class": "gazetteDesign",
    "rule": "gazette-text",
    "group": "en-acts",
@@ -367,7 +401,7 @@
    "note": ""
   },
   {
-   "sample_id": "F3-S034",
+   "sample_id": "F3-S037",
    "f3_class": "gazetteDesign",
    "rule": "gazette-text",
    "group": "en-regs",
@@ -378,7 +412,7 @@
    "note": ""
   },
   {
-   "sample_id": "F3-S035",
+   "sample_id": "F3-S038",
    "f3_class": "gazetteDesign",
    "rule": "gazette-text",
    "group": "en-acts",
@@ -389,7 +423,7 @@
    "note": ""
   },
   {
-   "sample_id": "F3-S036",
+   "sample_id": "F3-S039",
    "f3_class": "gazetteDesign",
    "rule": "gazette-text",
    "group": "en-regs",
@@ -400,7 +434,7 @@
    "note": ""
   },
   {
-   "sample_id": "F3-S037",
+   "sample_id": "F3-S040",
    "f3_class": "gazetteDesign",
    "rule": "gazette-text",
    "group": "fr-acts",
@@ -411,18 +445,18 @@
    "note": ""
   },
   {
-   "sample_id": "F3-S038",
-   "f3_class": "gazetteDesign",
-   "rule": "gazette-text",
+   "sample_id": "F3-S041",
+   "f3_class": "incorporatedStandard",
+   "rule": "standard-type",
    "group": "en-regs",
-   "chapter": "SOR/2025-207",
-   "site": "body:2",
-   "text": "Gazette des premières nations",
+   "chapter": "SOR/96-118",
+   "site": "body:41",
+   "text": "Steel Structures, Offshore Structures",
    "verdict": "right",
    "note": ""
   },
   {
-   "sample_id": "F3-S039",
+   "sample_id": "F3-S042",
    "f3_class": "incorporatedStandard",
    "rule": "standard-type",
    "group": "en-regs",
@@ -433,7 +467,7 @@
    "note": ""
   },
   {
-   "sample_id": "F3-S040",
+   "sample_id": "F3-S043",
    "f3_class": "incorporatedStandard",
    "rule": "standard-type",
    "group": "en-regs",
@@ -444,7 +478,7 @@
    "note": ""
   },
   {
-   "sample_id": "F3-S041",
+   "sample_id": "F3-S044",
    "f3_class": "incorporatedStandard",
    "rule": "standard-type",
    "group": "en-regs",
@@ -455,7 +489,7 @@
    "note": ""
   },
   {
-   "sample_id": "F3-S042",
+   "sample_id": "F3-S045",
    "f3_class": "incorporatedStandard",
    "rule": "standard-type",
    "group": "en-regs",
@@ -466,7 +500,7 @@
    "note": ""
   },
   {
-   "sample_id": "F3-S043",
+   "sample_id": "F3-S046",
    "f3_class": "incorporatedStandard",
    "rule": "standard-type",
    "group": "en-regs",
@@ -477,7 +511,7 @@
    "note": ""
   },
   {
-   "sample_id": "F3-S044",
+   "sample_id": "F3-S047",
    "f3_class": "incorporatedStandard",
    "rule": "standard-type",
    "group": "fr-regs",
@@ -488,7 +522,7 @@
    "note": ""
   },
   {
-   "sample_id": "F3-S045",
+   "sample_id": "F3-S048",
    "f3_class": "incorporatedStandard",
    "rule": "standard-type",
    "group": "en-regs",
@@ -499,7 +533,7 @@
    "note": ""
   },
   {
-   "sample_id": "F3-S046",
+   "sample_id": "F3-S049",
    "f3_class": "incorporatedStandard",
    "rule": "standard-type",
    "group": "en-regs",
@@ -510,7 +544,7 @@
    "note": ""
   },
   {
-   "sample_id": "F3-S047",
+   "sample_id": "F3-S050",
    "f3_class": "incorporatedStandard",
    "rule": "standard-type",
    "group": "en-regs",
@@ -521,7 +555,7 @@
    "note": ""
   },
   {
-   "sample_id": "F3-S048",
+   "sample_id": "F3-S051",
    "f3_class": "incorporatedStandard",
    "rule": "standard-type",
    "group": "en-regs",
@@ -532,7 +566,7 @@
    "note": ""
   },
   {
-   "sample_id": "F3-S049",
+   "sample_id": "F3-S052",
    "f3_class": "incorporatedStandard",
    "rule": "standard-type",
    "group": "fr-regs",
@@ -543,7 +577,7 @@
    "note": ""
   },
   {
-   "sample_id": "F3-S050",
+   "sample_id": "F3-S053",
    "f3_class": "incorporatedStandard",
    "rule": "standard-type",
    "group": "fr-regs",
@@ -554,7 +588,7 @@
    "note": ""
   },
   {
-   "sample_id": "F3-S051",
+   "sample_id": "F3-S054",
    "f3_class": "incorporatedStandard",
    "rule": "standard-type",
    "group": "fr-regs",
@@ -565,7 +599,7 @@
    "note": ""
   },
   {
-   "sample_id": "F3-S052",
+   "sample_id": "F3-S055",
    "f3_class": "incorporatedStandard",
    "rule": "standard-type",
    "group": "fr-regs",
@@ -576,7 +610,7 @@
    "note": ""
   },
   {
-   "sample_id": "F3-S053",
+   "sample_id": "F3-S056",
    "f3_class": "incorporatedStandard",
    "rule": "standard-text",
    "group": "fr-regs",
@@ -587,7 +621,7 @@
    "note": ""
   },
   {
-   "sample_id": "F3-S054",
+   "sample_id": "F3-S057",
    "f3_class": "incorporatedStandard",
    "rule": "standard-type",
    "group": "en-regs",
@@ -598,7 +632,7 @@
    "note": ""
   },
   {
-   "sample_id": "F3-S055",
+   "sample_id": "F3-S058",
    "f3_class": "incorporatedStandard",
    "rule": "standard-type",
    "group": "fr-regs",
@@ -609,7 +643,7 @@
    "note": ""
   },
   {
-   "sample_id": "F3-S056",
+   "sample_id": "F3-S059",
    "f3_class": "incorporatedStandard",
    "rule": "standard-type",
    "group": "en-regs",
@@ -620,7 +654,7 @@
    "note": ""
   },
   {
-   "sample_id": "F3-S057",
+   "sample_id": "F3-S060",
    "f3_class": "incorporatedStandard",
    "rule": "standard-type",
    "group": "en-regs",
@@ -631,7 +665,7 @@
    "note": ""
   },
   {
-   "sample_id": "F3-S058",
+   "sample_id": "F3-S061",
    "f3_class": "incorporatedStandard",
    "rule": "standard-type",
    "group": "en-regs",
@@ -642,7 +676,7 @@
    "note": ""
   },
   {
-   "sample_id": "F3-S059",
+   "sample_id": "F3-S062",
    "f3_class": "incorporatedStandard",
    "rule": "standard-type",
    "group": "fr-regs",
@@ -653,7 +687,7 @@
    "note": ""
   },
   {
-   "sample_id": "F3-S060",
+   "sample_id": "F3-S063",
    "f3_class": "incorporatedStandard",
    "rule": "standard-type",
    "group": "en-regs",
@@ -664,7 +698,7 @@
    "note": ""
   },
   {
-   "sample_id": "F3-S061",
+   "sample_id": "F3-S064",
    "f3_class": "incorporatedStandard",
    "rule": "standard-type",
    "group": "en-regs",
@@ -675,7 +709,7 @@
    "note": ""
   },
   {
-   "sample_id": "F3-S062",
+   "sample_id": "F3-S065",
    "f3_class": "incorporatedStandard",
    "rule": "standard-type",
    "group": "en-regs",
@@ -686,7 +720,7 @@
    "note": ""
   },
   {
-   "sample_id": "F3-S063",
+   "sample_id": "F3-S066",
    "f3_class": "incorporatedStandard",
    "rule": "standard-type",
    "group": "en-regs",
@@ -697,7 +731,7 @@
    "note": ""
   },
   {
-   "sample_id": "F3-S064",
+   "sample_id": "F3-S067",
    "f3_class": "incorporatedStandard",
    "rule": "standard-type",
    "group": "fr-regs",
@@ -708,7 +742,7 @@
    "note": ""
   },
   {
-   "sample_id": "F3-S065",
+   "sample_id": "F3-S068",
    "f3_class": "incorporatedStandard",
    "rule": "standard-type",
    "group": "en-regs",
@@ -719,7 +753,7 @@
    "note": ""
   },
   {
-   "sample_id": "F3-S066",
+   "sample_id": "F3-S069",
    "f3_class": "incorporatedStandard",
    "rule": "standard-type",
    "group": "en-regs",
@@ -730,7 +764,7 @@
    "note": ""
   },
   {
-   "sample_id": "F3-S067",
+   "sample_id": "F3-S070",
    "f3_class": "incorporatedStandard",
    "rule": "standard-type",
    "group": "fr-regs",
@@ -741,62 +775,73 @@
    "note": ""
   },
   {
-   "sample_id": "F3-S068",
-   "f3_class": "incorporatedStandard",
-   "rule": "standard-type",
-   "group": "fr-regs",
-   "chapter": "DORS/96-433",
-   "site": "body:901.65",
-   "text": "Aéronefs télépilotés",
-   "verdict": "right",
-   "note": ""
-  },
-  {
-   "sample_id": "F3-S069",
-   "f3_class": "internationalOrForeign",
-   "rule": "treaty-or-foreign-text",
-   "group": "en-regs",
-   "chapter": "SOR/2016-311",
-   "site": "body:61",
-   "text": "Code of Federal Regulations",
-   "verdict": "right",
-   "note": ""
-  },
-  {
-   "sample_id": "F3-S070",
-   "f3_class": "internationalOrForeign",
-   "rule": "treaty-or-foreign-text",
-   "group": "en-regs",
-   "chapter": "SOR/2005-22",
-   "site": "body:3",
-   "text": "United States Pharmacopoeia",
-   "verdict": "right",
-   "note": ""
-  },
-  {
    "sample_id": "F3-S071",
    "f3_class": "internationalOrForeign",
    "rule": "treaty-or-foreign-text",
    "group": "fr-regs",
-   "chapter": "DORS/89-202",
-   "site": "frontmatter",
-   "text": "Code of Federal Regulations",
+   "chapter": "DORS/2026-124",
+   "site": "body:1",
+   "text": "Accord de partenariat économique global entre le Canada et l’Indonésie",
    "verdict": "right",
    "note": ""
   },
   {
    "sample_id": "F3-S072",
    "f3_class": "internationalOrForeign",
-   "rule": "foreign-in-context",
-   "group": "fr-regs",
-   "chapter": "DORS/2015-17",
-   "site": "body:8.3.2",
-   "text": "Effet irritant/corrosif aigu sur les yeux",
+   "rule": "treaty-or-foreign-text",
+   "group": "en-regs",
+   "chapter": "SOR/2016-179",
+   "site": "body:1",
+   "text": "OECD Principles of Good Laboratory Practice",
    "verdict": "right",
    "note": ""
   },
   {
    "sample_id": "F3-S073",
+   "f3_class": "internationalOrForeign",
+   "rule": "treaty-or-foreign-text",
+   "group": "en-regs",
+   "chapter": "SOR/2002-374",
+   "site": "frontmatter",
+   "text": "Agreement for Sharing of Information Between the U.S. Environmental Protection Agency (USEPA), and Environment Canada (EC) and Health Canada (HC)",
+   "verdict": "right",
+   "note": ""
+  },
+  {
+   "sample_id": "F3-S074",
+   "f3_class": "internationalOrForeign",
+   "rule": "foreign-in-context",
+   "group": "fr-regs",
+   "chapter": "DORS/86-345",
+   "site": "body:2",
+   "text": "Withholding of Unclassified Technical Data from Public Disclosure",
+   "verdict": "right",
+   "note": ""
+  },
+  {
+   "sample_id": "F3-S075",
+   "f3_class": "internationalOrForeign",
+   "rule": "treaty-or-foreign-text",
+   "group": "fr-regs",
+   "chapter": "DORS/2011-17",
+   "site": "body:1",
+   "text": "Les Principes de l’OCDE de Bonnes pratiques de laboratoire",
+   "verdict": "right",
+   "note": ""
+  },
+  {
+   "sample_id": "F3-S076",
+   "f3_class": "internationalOrForeign",
+   "rule": "treaty-or-foreign-text",
+   "group": "fr-acts",
+   "chapter": "C-10.58",
+   "site": "frontmatter",
+   "text": "Internal Revenue Code",
+   "verdict": "right",
+   "note": ""
+  },
+  {
+   "sample_id": "F3-S077",
    "f3_class": "internationalOrForeign",
    "rule": "treaty-or-foreign-text",
    "group": "fr-acts",
@@ -807,106 +852,106 @@
    "note": ""
   },
   {
-   "sample_id": "F3-S074",
-   "f3_class": "internationalOrForeign",
-   "rule": "treaty-or-foreign-text",
-   "group": "fr-acts",
-   "chapter": "C-46",
-   "site": "body:2",
-   "text": "Convention sur la sécurité du personnel des Nations Unies et du personnel associé",
-   "verdict": "right",
-   "note": ""
-  },
-  {
-   "sample_id": "F3-S075",
-   "f3_class": "internationalOrForeign",
-   "rule": "treaty-or-foreign-text",
-   "group": "en-regs",
-   "chapter": "SI/84-50",
-   "site": "body:2",
-   "text": "Annex to the Customs Convention on the A.T.A. Carnet for the Temporary Admission of Goods",
-   "verdict": "right",
-   "note": ""
-  },
-  {
-   "sample_id": "F3-S076",
-   "f3_class": "internationalOrForeign",
-   "rule": "treaty-or-foreign-text",
-   "group": "fr-acts",
-   "chapter": "S-4.3",
-   "site": "frontmatter",
-   "text": "Convention sur le transfert des ressources naturelles",
-   "verdict": "wrong",
-   "note": "Natural Resources Transfer Agreement: a Canada-Saskatchewan agreement scheduled to the Constitution Act, 1930, domestic, not foreign; the word Convention fired the treaty rule."
-  },
-  {
-   "sample_id": "F3-S077",
-   "f3_class": "internationalOrForeign",
-   "rule": "treaty-or-foreign-text",
-   "group": "fr-regs",
-   "chapter": "DORS/2007-71",
-   "site": "frontmatter",
-   "text": "Cadre de réglementation régissant les services de communication vocale sur protocole Internet",
-   "verdict": "wrong",
-   "note": "CRTC regulatory framework for voice over Internet Protocol services: a Canadian regulator decision; the word protocole (Internet Protocol) fired the treaty rule."
-  },
-  {
    "sample_id": "F3-S078",
    "f3_class": "internationalOrForeign",
    "rule": "treaty-or-foreign-text",
-   "group": "fr-regs",
-   "chapter": "DORS/93-53",
-   "site": "body:41",
-   "text": "Convention sur la future coopération multilatérale dans les pêches de l’Atlantique nord-ouest",
+   "group": "en-regs",
+   "chapter": "SI/2023-18",
+   "site": "frontmatter",
+   "text": "Vienna Convention on Consular Relations",
    "verdict": "right",
    "note": ""
   },
   {
    "sample_id": "F3-S079",
    "f3_class": "internationalOrForeign",
-   "rule": "foreign-in-context",
-   "group": "fr-regs",
-   "chapter": "DORS/2016-311",
-   "site": "body:186",
-   "text": "Uniform Test Method for the Measurement of Energy Consumption of Air-Cooled, Three-Phase, Small Commercial Package Air Conditioning and Heating Equipment With a Cooling Capacity of Less Than 65,000 Btu/h and Air-Cooled, Three-Phase, Variable Refrigerant Flow Multi-Split Air Conditioners and Heat Pumps With a Cooling Capacity of Less Than 65,000 Btu/h",
+   "rule": "treaty-or-foreign-text",
+   "group": "fr-acts",
+   "chapter": "I-3.3",
+   "site": "body:265",
+   "text": "Treasury Regulations",
    "verdict": "right",
    "note": ""
   },
   {
    "sample_id": "F3-S080",
    "f3_class": "internationalOrForeign",
-   "rule": "treaty-or-foreign-text",
+   "rule": "foreign-in-context",
    "group": "fr-regs",
-   "chapter": "DORS/2006-288",
-   "site": "frontmatter",
-   "text": "Réexamen de la décision Cadre de réglementation régissant les services de communication vocale sur protocole Internet",
-   "verdict": "wrong",
-   "note": "CRTC review decision on the VoIP framework: same protocole false fire as F3-S077."
+   "chapter": "DORS/2003-196",
+   "site": "body:87",
+   "text": "International Cosmetic Ingredient Dictionary and Handbook",
+   "verdict": "right",
+   "note": ""
   },
   {
    "sample_id": "F3-S081",
-   "f3_class": "otherFederalInstrument",
-   "rule": "other-type",
+   "f3_class": "internationalOrForeign",
+   "rule": "treaty-or-foreign-text",
    "group": "fr-regs",
-   "chapter": "DORS/98-106",
+   "chapter": "TR/98-50",
    "site": "frontmatter",
-   "text": "Code d’arbitrage commercial",
+   "text": "Protocole d’entente entre le gouvernement du Canada et le gouvernement du Royaume-Uni de Grande-Bretagne et d’Irlande du Nord concernant la coopération et l’assistance mutuelle en vue de l’administration des programmes de sécurité sociale",
    "verdict": "right",
    "note": ""
   },
   {
    "sample_id": "F3-S082",
+   "f3_class": "internationalOrForeign",
+   "rule": "treaty-or-foreign-text",
+   "group": "fr-regs",
+   "chapter": "DORS/89-202",
+   "site": "frontmatter",
+   "text": "Convention interaméricaine contre la fabrication et le trafic illicites des armes à feu, munitions, explosifs et autres matériels connexes",
+   "verdict": "right",
+   "note": ""
+  },
+  {
+   "sample_id": "F3-S083",
+   "f3_class": "otherFederalInstrument",
+   "rule": "other-type",
+   "group": "fr-regs",
+   "chapter": "TR/2003-154",
+   "site": "frontmatter",
+   "text": "Statuts révisés du Nouveau-Brunswick",
+   "verdict": "wrong",
+   "note": "The Revised Statutes of New Brunswick: a provincial statute book, not a federal instrument."
+  },
+  {
+   "sample_id": "F3-S084",
+   "f3_class": "otherFederalInstrument",
+   "rule": "other-type",
+   "group": "fr-regs",
+   "chapter": "DORS/96-334",
+   "site": "frontmatter",
+   "text": "Compendium des schémas d’enregistrement d’enquêtes",
+   "verdict": "right",
+   "note": ""
+  },
+  {
+   "sample_id": "F3-S085",
+   "f3_class": "otherFederalInstrument",
+   "rule": "other-type",
+   "group": "fr-regs",
+   "chapter": "DORS/97-555",
+   "site": "body:18",
+   "text": "Cadres réglementaires des entreprises de distribution de radiodiffusion et des services de programmation facultatifs",
+   "verdict": "right",
+   "note": ""
+  },
+  {
+   "sample_id": "F3-S086",
    "f3_class": "otherFederalInstrument",
    "rule": "other-type",
    "group": "fr-regs",
    "chapter": "C.R.C., ch. 1405",
    "site": "body:32",
-   "text": "Manuel sur l’équipement et l’exploitation pour le lavage au pétrole brut",
+   "text": "Livret de stabilité après avarie",
    "verdict": "wrong",
-   "note": "A technical manual for crude oil washing equipment and operations, not a federal instrument."
+   "note": "A damage stability booklet carried on a ship (Livret de stabilite apres avarie), not a federal instrument."
   },
   {
-   "sample_id": "F3-S083",
+   "sample_id": "F3-S087",
    "f3_class": "otherFederalInstrument",
    "rule": "other-type",
    "group": "en-acts",
@@ -917,73 +962,73 @@
    "note": ""
   },
   {
-   "sample_id": "F3-S084",
-   "f3_class": "otherFederalInstrument",
-   "rule": "other-type",
-   "group": "fr-regs",
-   "chapter": "TR/81-23",
-   "site": "frontmatter",
-   "text": "MOTIFS DE DÉCISION, PIPE-LINES DU NORD",
-   "verdict": "wrong",
-   "note": "Heading of a National Energy Board reasons-for-decision document (Northern Pipeline), not an instrument."
-  },
-  {
-   "sample_id": "F3-S085",
-   "f3_class": "otherFederalInstrument",
-   "rule": "other-type",
-   "group": "en-regs",
-   "chapter": "SOR/2023-73",
-   "site": "body:1",
-   "text": "Code of Professional Conduct for Licensees",
-   "verdict": "right",
-   "note": ""
-  },
-  {
-   "sample_id": "F3-S086",
-   "f3_class": "otherFederalInstrument",
-   "rule": "other-type",
-   "group": "en-regs",
-   "chapter": "SOR/2020-216",
-   "site": "frontmatter",
-   "text": "Global Maritime Distress and Safety System (GMDSS) – Part 6: Narrowband Direct–printing Telegraph Equipment for the Reception of Navigational and Meteorological Warnings and Urgent Information to Ships (NAVTEX)",
-   "verdict": "wrong",
-   "note": "An ETSI telecommunications standard typed other in the XML; a standard, not a federal instrument."
-  },
-  {
-   "sample_id": "F3-S087",
-   "f3_class": "otherFederalInstrument",
-   "rule": "other-type",
-   "group": "en-regs",
-   "chapter": "SOR/2021-247",
-   "site": "body:126",
-   "text": "Airworthiness Manual",
-   "verdict": "right",
-   "note": ""
-  },
-  {
    "sample_id": "F3-S088",
    "f3_class": "otherFederalInstrument",
    "rule": "other-type",
-   "group": "en-regs",
-   "chapter": "SOR/96-334",
+   "group": "fr-regs",
+   "chapter": "TR/81-22",
    "site": "frontmatter",
-   "text": "Statement of Property Accounts",
+   "text": "Foothills (North B.C.)",
    "verdict": "wrong",
-   "note": "A Transport Canada statement-of-accounts form label (TP 12879E) in a schedule, not an instrument."
+   "note": "Foothills (North B.C.): a pipeline project designation in Northern Pipeline Act terms, not an instrument."
   },
   {
    "sample_id": "F3-S089",
    "f3_class": "otherFederalInstrument",
    "rule": "other-type",
    "group": "en-regs",
-   "chapter": "SOR/2007-115",
-   "site": "body:183",
-   "text": "Canadian East Coast Offshore Petroleum Industry, Standard Practice for the Training and Qualification of Personnel",
-   "verdict": "wrong",
-   "note": "An industry standard practice for offshore personnel training, not a federal instrument."
+   "chapter": "SOR/2024-110",
+   "site": "body:35",
+   "text": "Determination of Flame Projection",
+   "verdict": "right",
+   "note": ""
   },
   {
    "sample_id": "F3-S090",
+   "f3_class": "otherFederalInstrument",
+   "rule": "other-type",
+   "group": "en-regs",
+   "chapter": "SOR/2020-216",
+   "site": "frontmatter",
+   "text": "Electromagnetic Compatibility and Radio Spectrum Matters (ERM); Float–free Maritime Satellite Emergency Position Indicating Radio Beacons (EPIRBs) Operating in the 406,0 MHz to 406,1 MHz Frequency Band; Technical Characteristics and Methods of Measurement",
+   "verdict": "wrong",
+   "note": "An ETSI radio spectrum standard (ERM) typed other in the XML; a standard, not a federal instrument."
+  },
+  {
+   "sample_id": "F3-S091",
+   "f3_class": "otherFederalInstrument",
+   "rule": "other-type",
+   "group": "en-regs",
+   "chapter": "SOR/2021-248",
+   "site": "body:1",
+   "text": "Revised Recommendation on Testing of Life-Saving Appliances",
+   "verdict": "wrong",
+   "note": "IMO Resolution MSC.81(70), Revised Recommendation on Testing of Life-Saving Appliances: an international instrument."
+  },
+  {
+   "sample_id": "F3-S092",
+   "f3_class": "otherFederalInstrument",
+   "rule": "other-type",
+   "group": "en-regs",
+   "chapter": "SOR/96-433",
+   "site": "body:101.01",
+   "text": "Designated Airspace Handbook",
+   "verdict": "right",
+   "note": ""
+  },
+  {
+   "sample_id": "F3-S093",
+   "f3_class": "otherFederalInstrument",
+   "rule": "other-type",
+   "group": "en-regs",
+   "chapter": "SOR/2007-115",
+   "site": "body:270",
+   "text": "Guidelines for Conducting Pre-sea and Periodic Medical Fitness Examination for Seafarers",
+   "verdict": "wrong",
+   "note": "Guidelines for Conducting Pre-sea and Periodic Medical Fitness Examination for Seafarers: an ILO/IMO joint guideline, international."
+  },
+  {
+   "sample_id": "F3-S094",
    "f3_class": "otherFederalInstrument",
    "rule": "other-type",
    "group": "en-acts",
@@ -994,29 +1039,29 @@
    "note": "A phrase from the Bankruptcy and Insolvency Act priority scheme (prior claims and hypothecs), not an instrument name."
   },
   {
-   "sample_id": "F3-S091",
+   "sample_id": "F3-S095",
    "f3_class": "otherFederalInstrument",
-   "rule": "other-type",
+   "rule": "treaty-implementation-act",
    "group": "en-regs",
-   "chapter": "SOR/2019-196",
-   "site": "body:97",
-   "text": "Natural Gas Royalty Prices and Allowances",
-   "verdict": "wrong",
-   "note": "Prices published by the Saskatchewan Ministry of Energy and Resources: a provincial publication, not federal."
-  },
-  {
-   "sample_id": "F3-S092",
-   "f3_class": "otherFederalInstrument",
-   "rule": "other-type",
-   "group": "fr-regs",
-   "chapter": "DORS/2023-23",
-   "site": "body:17",
-   "text": "Rapport sur les pratiques de vente au détail trompeuses ou agressives dans le secteur des communications",
+   "chapter": "SOR/2019-221",
+   "site": "body:*2",
+   "text": "An Act to amend the Export and Import Permits Act and the Criminal Code (amendments permitting the accession to the Arms Trade Treaty and other amendments)",
    "verdict": "right",
    "note": ""
   },
   {
-   "sample_id": "F3-S093",
+   "sample_id": "F3-S096",
+   "f3_class": "otherFederalInstrument",
+   "rule": "other-type",
+   "group": "fr-regs",
+   "chapter": "DORS/2022-250",
+   "site": "body:1",
+   "text": "Classification géographique type (CGT) 2021",
+   "verdict": "right",
+   "note": ""
+  },
+  {
+   "sample_id": "F3-S097",
    "f3_class": "otherFederalInstrument",
    "rule": "other-type",
    "group": "fr-regs",
@@ -1027,40 +1072,40 @@
    "note": ""
   },
   {
-   "sample_id": "F3-S094",
+   "sample_id": "F3-S098",
    "f3_class": "otherFederalInstrument",
    "rule": "other-type",
    "group": "en-regs",
-   "chapter": "SI/2016-21",
-   "site": "body:1",
-   "text": "Compensation and Benefits Instructions for the Canadian Forces",
-   "verdict": "right",
-   "note": ""
+   "chapter": "SI/2017-15",
+   "site": "frontmatter",
+   "text": "Oficina de Normalización Previsional",
+   "verdict": "wrong",
+   "note": "Oficina de Normalizacion Previsional: Peru's national pension office, a foreign body named in the Canada-Peru social security convention."
   },
   {
-   "sample_id": "F3-S095",
+   "sample_id": "F3-S099",
    "f3_class": "otherFederalInstrument",
    "rule": "other-type",
    "group": "fr-regs",
    "chapter": "DORS/96-433",
-   "site": "body:602.137",
-   "text": "Canada Air Pilot",
+   "site": "body:602.106",
+   "text": "Supplément de vol-Canada",
    "verdict": "right",
    "note": ""
   },
   {
-   "sample_id": "F3-S096",
+   "sample_id": "F3-S100",
    "f3_class": "otherFederalInstrument",
    "rule": "other-type",
    "group": "fr-regs",
    "chapter": "DORS/2019-196",
-   "site": "sch2:1",
-   "text": "Petroleum and Natural Gas Tenure Regulation",
+   "site": "body:97",
+   "text": "Natural Gas Royalty Prices and Allowances",
    "verdict": "wrong",
-   "note": "The Alberta Petroleum and Natural Gas Tenure Regulation, AR 263/1997: a provincial regulation."
+   "note": "Prices published by the Saskatchewan Ministry of Energy and Resources: a provincial publication, not federal."
   },
   {
-   "sample_id": "F3-S097",
+   "sample_id": "F3-S101",
    "f3_class": "otherFederalInstrument",
    "rule": "other-type",
    "group": "en-regs",
@@ -1071,57 +1116,13 @@
    "note": "Decisions of the 2016 Istanbul Congress of the Universal Postal Union: international, not federal."
   },
   {
-   "sample_id": "F3-S098",
-   "f3_class": "otherFederalInstrument",
-   "rule": "other-type",
-   "group": "en-regs",
-   "chapter": "SOR/96-433",
-   "site": "body:303.03",
-   "text": "Canada Flight Supplement",
-   "verdict": "right",
-   "note": ""
-  },
-  {
-   "sample_id": "F3-S099",
-   "f3_class": "otherFederalInstrument",
-   "rule": "other-type",
-   "group": "en-regs",
-   "chapter": "SOR/2002-222",
-   "site": "body:1",
-   "text": "Biological Test Method: Reference Method for Determining Acute Lethality of Effluents to Rainbow Trout",
-   "verdict": "right",
-   "note": ""
-  },
-  {
-   "sample_id": "F3-S100",
-   "f3_class": "otherFederalInstrument",
-   "rule": "other-type",
-   "group": "fr-regs",
-   "chapter": "C.R.C., ch. 1274",
-   "site": "body:9",
-   "text": "Déclaration en douane / Bulletin d’expédition",
-   "verdict": "wrong",
-   "note": "A customs declaration / dispatch note form from the international postal regulations, not a federal instrument."
-  },
-  {
-   "sample_id": "F3-S101",
-   "f3_class": "otherFederalInstrument",
-   "rule": "other-type",
-   "group": "fr-regs",
-   "chapter": "DORS/2001-57",
-   "site": "body:1",
-   "text": "Guide en matière d’intervention à l’intention des institutions financières fédérales",
-   "verdict": "right",
-   "note": ""
-  },
-  {
    "sample_id": "F3-S102",
    "f3_class": "otherFederalInstrument",
    "rule": "other-type",
    "group": "en-regs",
-   "chapter": "SOR/2017-165",
-   "site": "sch1:10",
-   "text": "Interim Order No. 2 Respecting Drugs, Medical Devices and Foods for a Special Dietary Purpose in Relation to COVID-19",
+   "chapter": "SOR/96-433",
+   "site": "body:305.41",
+   "text": "Canada Flight Supplement",
    "verdict": "right",
    "note": ""
   },
@@ -1129,10 +1130,10 @@
    "sample_id": "F3-S103",
    "f3_class": "otherFederalInstrument",
    "rule": "other-type",
-   "group": "fr-regs",
-   "chapter": "DORS/96-332",
-   "site": "sch1:1",
-   "text": "Classification géographique type (CGT) 1996",
+   "group": "en-regs",
+   "chapter": "SOR/2002-222",
+   "site": "sch5:5",
+   "text": "Biological Test Method: Test of Larval Growth and Survival Using Fathead Minnows",
    "verdict": "right",
    "note": ""
   },
@@ -1140,10 +1141,10 @@
    "sample_id": "F3-S104",
    "f3_class": "otherFederalInstrument",
    "rule": "other-type",
-   "group": "en-regs",
-   "chapter": "SOR/2025-165",
-   "site": "body:5",
-   "text": "Streamlined Net Cumulative Cash Flow (NCCF) Return",
+   "group": "fr-regs",
+   "chapter": "C.R.C., ch. 1298",
+   "site": "body:10",
+   "text": "Guide des postes du Canada",
    "verdict": "right",
    "note": ""
   },
@@ -1151,70 +1152,114 @@
    "sample_id": "F3-S105",
    "f3_class": "otherFederalInstrument",
    "rule": "other-type",
-   "group": "en-regs",
-   "chapter": "SOR/2014-37",
-   "site": "body:5",
-   "text": "Canadian Rail Operating Rules",
+   "group": "fr-regs",
+   "chapter": "DORS/2001-58",
+   "site": "body:1",
+   "text": "Guide en matière d’intervention à l’intention des institutions financières fédérales",
    "verdict": "right",
    "note": ""
   },
   {
    "sample_id": "F3-S106",
    "f3_class": "otherFederalInstrument",
-   "rule": "url-federal",
+   "rule": "other-type",
    "group": "en-regs",
-   "chapter": "SOR/90-690",
-   "site": "body:2",
-   "text": "www.tcc-cci.gc.ca",
-   "verdict": "right",
-   "note": ""
+   "chapter": "SOR/2017-200",
+   "site": "frontmatter",
+   "text": "Brantford Expositor",
+   "verdict": "wrong",
+   "note": "The Brantford Expositor: a newspaper in which an Aeronautics Act notice was published, not an instrument."
   },
   {
    "sample_id": "F3-S107",
    "f3_class": "otherFederalInstrument",
    "rule": "other-type",
-   "group": "en-regs",
-   "chapter": "2022, c. 19, s. 116",
-   "site": "body:2",
-   "text": "Standard Geographical Classification (SGC) 2021",
-   "verdict": "right",
-   "note": ""
+   "group": "fr-regs",
+   "chapter": "DORS/96-317",
+   "site": "body:8",
+   "text": "Random Lengths",
+   "verdict": "wrong",
+   "note": "Random Lengths: a lumber price reporting publication, not a federal instrument."
   },
   {
    "sample_id": "F3-S108",
-   "f3_class": "provincialStatute",
-   "rule": "province-in-context",
+   "f3_class": "otherFederalInstrument",
+   "rule": "other-type",
    "group": "en-regs",
-   "chapter": "SOR/96-312",
-   "site": "sch1:1",
-   "text": "Code of Penal Procedure",
+   "chapter": "SOR/2025-165",
+   "site": "frontmatter",
+   "text": "Small and Medium-Sized Deposit-Taking Institutions (SMSBs) Capital and Liquidity Requirements – Guideline",
    "verdict": "right",
    "note": ""
   },
   {
    "sample_id": "F3-S109",
-   "f3_class": "provincialStatute",
-   "rule": "province-in-context",
-   "group": "fr-acts",
-   "chapter": "C-27.2",
-   "site": "frontmatter",
-   "text": "Acte de l’avancement des Sauvages",
-   "verdict": "wrong",
-   "note": "The Gradual Enfranchisement Act (Acte de l'avancement des Sauvages) is a former federal Act; the province-in-context rule fired on surrounding text."
+   "f3_class": "otherFederalInstrument",
+   "rule": "other-type",
+   "group": "en-regs",
+   "chapter": "SOR/2014-58",
+   "site": "body:1",
+   "text": "Restricted Goods and Technologies List",
+   "verdict": "right",
+   "note": ""
   },
   {
    "sample_id": "F3-S110",
    "f3_class": "provincialStatute",
    "rule": "province-in-context",
-   "group": "fr-regs",
-   "chapter": "DORS/2002-184",
-   "site": "body:1",
-   "text": "Notaries Act",
+   "group": "en-regs",
+   "chapter": "SOR/2004-306",
+   "site": "body:2",
+   "text": "Police Services Act",
    "verdict": "right",
    "note": ""
   },
   {
    "sample_id": "F3-S111",
+   "f3_class": "provincialStatute",
+   "rule": "province-in-context",
+   "group": "en-regs",
+   "chapter": "SI/2015-114",
+   "site": "body:58",
+   "text": "Act respecting the Régie du logement",
+   "verdict": "right",
+   "note": ""
+  },
+  {
+   "sample_id": "F3-S112",
+   "f3_class": "provincialStatute",
+   "rule": "province-in-context",
+   "group": "en-regs",
+   "chapter": "SOR/96-312",
+   "site": "sch1:1",
+   "text": "Victims of Crime Act",
+   "verdict": "right",
+   "note": ""
+  },
+  {
+   "sample_id": "F3-S113",
+   "f3_class": "provincialStatute",
+   "rule": "province-in-context",
+   "group": "fr-acts",
+   "chapter": "C-45.7",
+   "site": "body:2",
+   "text": "Loi sur la Société de développement des Naskapis",
+   "verdict": "right",
+   "note": ""
+  },
+  {
+   "sample_id": "F3-S114",
+   "f3_class": "provincialStatute",
+   "rule": "province-in-text",
+   "group": "fr-regs",
+   "chapter": "DORS/2004-220",
+   "site": "frontmatter",
+   "text": "Décret d'exclusion visant des organisations de la province de la Colombie-Britannique",
+   "verdict": "wrong",
+   "note": "A federal exclusion order under the Personal Information Protection and Electronic Documents Act; the province-in-text rule fired on Colombie-Britannique in its title."
+  },
+  {
+   "sample_id": "F3-S115",
    "f3_class": "provincialStatute",
    "rule": "province-in-context",
    "group": "en-acts",
@@ -1225,68 +1270,24 @@
    "note": ""
   },
   {
-   "sample_id": "F3-S112",
-   "f3_class": "provincialStatute",
-   "rule": "province-in-context",
-   "group": "fr-regs",
-   "chapter": "C.R.C., ch. 1594",
-   "site": "body:32",
-   "text": "Provincial Home Acquisition Act",
-   "verdict": "right",
-   "note": ""
-  },
-  {
-   "sample_id": "F3-S113",
-   "f3_class": "provincialStatute",
-   "rule": "province-in-context",
-   "group": "en-regs",
-   "chapter": "SI/2015-114",
-   "site": "body:40",
-   "text": "Act respecting health services and social services",
-   "verdict": "right",
-   "note": ""
-  },
-  {
-   "sample_id": "F3-S114",
-   "f3_class": "provincialStatute",
-   "rule": "province-in-context",
-   "group": "en-regs",
-   "chapter": "SOR/2006-305",
-   "site": "frontmatter",
-   "text": "Securities Act",
-   "verdict": "right",
-   "note": ""
-  },
-  {
-   "sample_id": "F3-S115",
-   "f3_class": "provincialStatute",
-   "rule": "province-in-context",
-   "group": "en-regs",
-   "chapter": "SOR/89-445",
-   "site": "body:2",
-   "text": "The Natural Products Marketing Act",
-   "verdict": "right",
-   "note": ""
-  },
-  {
    "sample_id": "F3-S116",
    "f3_class": "provincialStatute",
    "rule": "province-in-context",
    "group": "fr-regs",
-   "chapter": "DORS/2017-47",
-   "site": "frontmatter",
-   "text": "The Pipelines Act, 1998",
+   "chapter": "C.R.C., ch. 181",
+   "site": "body:2",
+   "text": "The Farm Products Marketing Act",
    "verdict": "right",
    "note": ""
   },
   {
    "sample_id": "F3-S117",
    "f3_class": "provincialStatute",
-   "rule": "province-in-context",
-   "group": "en-acts",
-   "chapter": "T-10.47",
-   "site": "frontmatter",
-   "text": "Lake of the Woods Regulation Act 1920",
+   "rule": "province-in-text",
+   "group": "en-regs",
+   "chapter": "SI/2015-114",
+   "site": "body:67",
+   "text": "Civil Code of Québec",
    "verdict": "right",
    "note": ""
   },
@@ -1294,48 +1295,92 @@
    "sample_id": "F3-S118",
    "f3_class": "provincialStatute",
    "rule": "province-in-context",
-   "group": "fr-regs",
-   "chapter": "DORS/99-13",
-   "site": "body:1",
-   "text": "Loi sur les parcs territoriaux",
+   "group": "en-regs",
+   "chapter": "SOR/2006-305",
+   "site": "frontmatter",
+   "text": "The Securities Act, 1988",
    "verdict": "right",
    "note": ""
   },
   {
    "sample_id": "F3-S119",
    "f3_class": "provincialStatute",
-   "rule": "province-in-context",
-   "group": "fr-regs",
-   "chapter": "DORS/2005-379",
-   "site": "frontmatter",
-   "text": "Loi sur la faune",
+   "rule": "province-in-text",
+   "group": "en-regs",
+   "chapter": "SOR/90-214",
+   "site": "body:4",
+   "text": "Gazette officielle du Québec",
    "verdict": "right",
    "note": ""
   },
   {
    "sample_id": "F3-S120",
    "f3_class": "provincialStatute",
-   "rule": "province-in-text",
-   "group": "en-regs",
-   "chapter": "SI/92-41",
+   "rule": "province-in-context",
+   "group": "fr-regs",
+   "chapter": "DORS/2019-131",
    "site": "frontmatter",
-   "text": "Forest Management Act (Northwest Territories)",
+   "text": "The Workers’ Compensation Act, 2013",
    "verdict": "right",
    "note": ""
   },
   {
    "sample_id": "F3-S121",
    "f3_class": "provincialStatute",
-   "rule": "province-in-text",
-   "group": "en-regs",
-   "chapter": "SOR/80-183",
+   "rule": "province-in-context",
+   "group": "en-acts",
+   "chapter": "T-10.49",
    "site": "frontmatter",
-   "text": "Order granting authority to regulate the marketing in interprovincial and export trade of soya-beans produced in Ontario",
+   "text": "Dominion Lands Acts",
    "verdict": "wrong",
-   "note": "A Governor in Council order under the federal Agricultural Products Marketing Act; the province-in-text rule fired on 'produced in Ontario' in the order title."
+   "note": "The Dominion Lands Acts are federal Acts; the province-in-context rule fired on the word Province in a federal-provincial agreement text."
   },
   {
    "sample_id": "F3-S122",
+   "f3_class": "provincialStatute",
+   "rule": "province-in-text",
+   "group": "fr-regs",
+   "chapter": "TR/2004-134",
+   "site": "frontmatter",
+   "text": "Règles de procédure criminelle de la Cour provinciale de Terre-Neuve-et-Labrador",
+   "verdict": "right",
+   "note": ""
+  },
+  {
+   "sample_id": "F3-S123",
+   "f3_class": "provincialStatute",
+   "rule": "province-in-context",
+   "group": "fr-regs",
+   "chapter": "DORS/2006-302",
+   "site": "frontmatter",
+   "text": "Securities Act",
+   "verdict": "right",
+   "note": ""
+  },
+  {
+   "sample_id": "F3-S124",
+   "f3_class": "provincialStatute",
+   "rule": "province-in-context",
+   "group": "en-regs",
+   "chapter": "SI/93-169",
+   "site": "body:41",
+   "text": "Courts of Justice Act",
+   "verdict": "right",
+   "note": ""
+  },
+  {
+   "sample_id": "F3-S125",
+   "f3_class": "provincialStatute",
+   "rule": "province-in-text",
+   "group": "en-regs",
+   "chapter": "SOR/80-647",
+   "site": "body:2",
+   "text": "Natural Products Marketing (British Columbia) Act",
+   "verdict": "right",
+   "note": ""
+  },
+  {
+   "sample_id": "F3-S126",
    "f3_class": "provincialStatute",
    "rule": "province-in-context",
    "group": "en-acts",
@@ -1346,101 +1391,57 @@
    "note": ""
   },
   {
-   "sample_id": "F3-S123",
-   "f3_class": "provincialStatute",
-   "rule": "province-in-text",
-   "group": "fr-regs",
-   "chapter": "DORS/93-23",
-   "site": "frontmatter",
-   "text": "LOI DE MISE EN OEUVRE DE L’ACCORD ATLANTIQUE CANADA — TERRE-NEUVE",
-   "verdict": "wrong",
-   "note": "French short form of the federal Canada-Newfoundland Atlantic Accord Implementation Act; the province-in-text rule fired on Terre-Neuve."
-  },
-  {
-   "sample_id": "F3-S124",
+   "sample_id": "F3-S127",
    "f3_class": "provincialStatute",
    "rule": "province-in-context",
    "group": "fr-regs",
-   "chapter": "DORS/2011-204",
-   "site": "body:*2",
-   "text": "The Payday Loans Act",
-   "verdict": "right",
-   "note": ""
-  },
-  {
-   "sample_id": "F3-S125",
-   "f3_class": "provincialStatute",
-   "rule": "province-in-text",
-   "group": "fr-regs",
-   "chapter": "DORS/88-347",
-   "site": "frontmatter",
-   "text": "LOI DE MISE EN OEUVRE DE L’ACCORD ATLANTIQUE CANADA — TERRE-NEUVE",
-   "verdict": "wrong",
-   "note": "Same federal Atlantic Accord implementation Act as F3-S123."
-  },
-  {
-   "sample_id": "F3-S126",
-   "f3_class": "provincialStatute",
-   "rule": "province-in-text",
-   "group": "fr-acts",
-   "chapter": "M-0.2",
-   "site": "sch2:252",
-   "text": "Règlement sur les eaux des Territoires du Nord-Ouest",
-   "verdict": "wrong",
-   "note": "The Northwest Territories Waters Regulations are federal regulations made under the federal waters Act; the province-in-text rule fired on the territory name."
-  },
-  {
-   "sample_id": "F3-S127",
-   "f3_class": "provincialStatute",
-   "rule": "province-in-text",
-   "group": "en-regs",
-   "chapter": "SOR/2017-103",
-   "site": "body:1",
-   "text": "Northwest Territories Lands Act",
+   "chapter": "DORS/94-720",
+   "site": "body:2",
+   "text": "Loi sur la mise en marché des produits agricoles, alimentaires et de la pêche",
    "verdict": "right",
    "note": ""
   },
   {
    "sample_id": "F3-S128",
-   "f3_class": "repealedInstrument",
-   "rule": "tops-match",
-   "group": "en-regs",
-   "chapter": "C.R.C., c. 945",
-   "site": "body:4200",
-   "text": "Estate Tax Act",
+   "f3_class": "provincialStatute",
+   "rule": "province-in-context",
+   "group": "fr-regs",
+   "chapter": "DORS/2012-265",
+   "site": "frontmatter",
+   "text": "Securities Act",
    "verdict": "right",
    "note": ""
   },
   {
    "sample_id": "F3-S129",
-   "f3_class": "repealedInstrument",
-   "rule": "old-revision-context",
-   "group": "fr-acts",
-   "chapter": "C-46",
-   "site": "body:487.04",
-   "text": "Loi modifiant le Code criminel en matière d’infractions sexuelles et d’autres infractions contre la personne et apportant des modifications corrélatives à d’autres lois",
+   "f3_class": "provincialStatute",
+   "rule": "province-in-context",
+   "group": "fr-regs",
+   "chapter": "DORS/91-34",
+   "site": "body:2",
+   "text": "Provincial Sales Tax Act",
    "verdict": "right",
    "note": ""
   },
   {
    "sample_id": "F3-S130",
    "f3_class": "repealedInstrument",
-   "rule": "tops-match",
-   "group": "en-acts",
-   "chapter": "P-33.3",
-   "site": "sch1:396",
-   "text": "Public Service Labour Relations Act",
+   "rule": "former-name",
+   "group": "fr-acts",
+   "chapter": "P-36",
+   "site": "body:11",
+   "text": "Loi sur la pension de retraite",
    "verdict": "right",
    "note": ""
   },
   {
    "sample_id": "F3-S131",
    "f3_class": "repealedInstrument",
-   "rule": "tops-match",
-   "group": "fr-acts",
-   "chapter": "C-10.4",
-   "site": "body:185",
-   "text": "Loi sur les chemins de fer",
+   "rule": "appropriation-form",
+   "group": "en-regs",
+   "chapter": "SOR/78-22",
+   "site": "body:4",
+   "text": "Appropriation Act No. 1, 1970",
    "verdict": "right",
    "note": ""
   },
@@ -1448,10 +1449,10 @@
    "sample_id": "F3-S132",
    "f3_class": "repealedInstrument",
    "rule": "tops-match",
-   "group": "en-acts",
-   "chapter": "H-5.7",
-   "site": "sch2:261",
-   "text": "Department of Human Resources and Skills Development Act",
+   "group": "en-regs",
+   "chapter": "SOR/2012-265",
+   "site": "body:*10",
+   "text": "Financial System Review Act",
    "verdict": "right",
    "note": ""
   },
@@ -1459,81 +1460,147 @@
    "sample_id": "F3-S133",
    "f3_class": "repealedInstrument",
    "rule": "tops-match",
-   "group": "en-regs",
-   "chapter": "C.R.C., c. 1509",
-   "site": "body:15",
-   "text": "National Transportation Act",
+   "group": "fr-regs",
+   "chapter": "DORS/2013-142",
+   "site": "frontmatter",
+   "text": "LOI SUR LA PROTECTION DES EAUX NAVIGABLES",
    "verdict": "right",
    "note": ""
   },
   {
    "sample_id": "F3-S134",
    "f3_class": "repealedInstrument",
-   "rule": "year-form",
-   "group": "fr-acts",
-   "chapter": "U-1.5",
-   "site": "body:7",
-   "text": "Loi de 1971 sur l’assurance-chômage",
-   "verdict": "right",
-   "note": ""
+   "rule": "old-revision-context",
+   "group": "en-acts",
+   "chapter": "Y-2.01",
+   "site": "body:27",
+   "text": "Languages Act",
+   "verdict": "wrong",
+   "note": "The Languages Act here is a 1988 Yukon ordinance, still the territorial languages law; the old-revision-context rule fired on 'may not be repealed' in the context."
   },
   {
    "sample_id": "F3-S135",
    "f3_class": "repealedInstrument",
-   "rule": "tops-match",
-   "group": "en-acts",
-   "chapter": "P-33.4",
-   "site": "body:2",
-   "text": "Public Service Labour Relations Act",
+   "rule": "year-form",
+   "group": "fr-regs",
+   "chapter": "C.R.C., ch. 345",
+   "site": "frontmatter",
+   "text": "LOI DES SUBSIDES NO 2 DE 1965",
    "verdict": "right",
    "note": ""
   },
   {
    "sample_id": "F3-S136",
    "f3_class": "repealedInstrument",
-   "rule": "old-revision-context",
+   "rule": "tops-match",
    "group": "en-acts",
-   "chapter": "G-2",
-   "site": "frontmatter",
-   "text": "Civil Service Superannuation Act",
+   "chapter": "O-9.1",
+   "site": "body:15",
+   "text": "Trade Marks Act",
    "verdict": "right",
    "note": ""
   },
   {
    "sample_id": "F3-S137",
    "f3_class": "repealedInstrument",
-   "rule": "tops-match",
-   "group": "fr-acts",
-   "chapter": "F-31.4",
-   "site": "frontmatter",
-   "text": "Loi sur la Cour fédérale",
+   "rule": "former-name",
+   "group": "en-regs",
+   "chapter": "SI/92-97",
+   "site": "body:2",
+   "text": "Unemployment Insurance Act",
    "verdict": "right",
    "note": ""
   },
   {
    "sample_id": "F3-S138",
    "f3_class": "repealedInstrument",
-   "rule": "year-form",
-   "group": "fr-acts",
-   "chapter": "I-3.31",
-   "site": "body:69",
-   "text": "Income Tax Application Rules, 1971",
+   "rule": "former-name",
+   "group": "fr-regs",
+   "chapter": "DORS/97-473",
+   "site": "frontmatter",
+   "text": "Loi des terres fédérales",
    "verdict": "right",
    "note": ""
   },
   {
    "sample_id": "F3-S139",
    "f3_class": "repealedInstrument",
-   "rule": "tops-match",
+   "rule": "former-name",
    "group": "en-regs",
-   "chapter": "SOR/2011-178",
+   "chapter": "C.R.C., c. 1359",
+   "site": "body:2",
+   "text": "Superannuation Act",
+   "verdict": "right",
+   "note": ""
+  },
+  {
+   "sample_id": "F3-S140",
+   "f3_class": "repealedInstrument",
+   "rule": "former-name",
+   "group": "en-acts",
+   "chapter": "N-26",
+   "site": "body:21",
+   "text": "Foreign Investment Review Act",
+   "verdict": "right",
+   "note": ""
+  },
+  {
+   "sample_id": "F3-S141",
+   "f3_class": "repealedInstrument",
+   "rule": "year-form",
+   "group": "fr-regs",
+   "chapter": "DORS/74-431",
    "site": "frontmatter",
-   "text": "Tobacco Act",
+   "text": "Loi des subsides no 9 de 1966",
+   "verdict": "right",
+   "note": ""
+  },
+  {
+   "sample_id": "F3-S142",
+   "f3_class": "repealedInstrument",
+   "rule": "appropriation-form",
+   "group": "fr-regs",
+   "chapter": "DORS/81-569",
+   "site": "frontmatter",
+   "text": "Loi no 3 de 1980-81 portant affectation de crédits",
+   "verdict": "right",
+   "note": ""
+  },
+  {
+   "sample_id": "F3-S143",
+   "f3_class": "repealedInstrument",
+   "rule": "year-form",
+   "group": "en-regs",
+   "chapter": "SOR/83-813",
+   "site": "frontmatter",
+   "text": "Unemployment Insurance Act, 1971",
+   "verdict": "right",
+   "note": ""
+  },
+  {
+   "sample_id": "F3-S144",
+   "f3_class": "repealedInstrument",
+   "rule": "former-name",
+   "group": "en-acts",
+   "chapter": "I-11.8",
+   "site": "body:659",
+   "text": "Canadian and British Insurance Companies Act",
+   "verdict": "right",
+   "note": ""
+  },
+  {
+   "sample_id": "F3-S145",
+   "f3_class": "repealedInstrument",
+   "rule": "former-name",
+   "group": "en-acts",
+   "chapter": "C-7.5",
+   "site": "body:236",
+   "text": "Canada Oil and Gas Act",
    "verdict": "right",
    "note": ""
   }
  ],
- "judged_count": 139,
- "right": 121,
- "accuracy": 0.8705
+ "judged_count": 145,
+ "right": 130,
+ "accuracy": 0.8966
 }

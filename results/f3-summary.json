@@ -19,70 +19,71 @@
   "constDesign_from_kernel_const": 542
  },
  "by_class": {
-  "unclassified": 7562,
+  "unclassified": 6376,
   "incorporatedStandard": 4757,
   "gazetteDesign": 4693,
-  "otherFederalInstrument": 4302,
-  "provincialStatute": 3205,
-  "federalActByName": 2175,
-  "repealedInstrument": 1679,
-  "internationalOrForeign": 1422,
+  "otherFederalInstrument": 4325,
+  "provincialStatute": 3164,
+  "repealedInstrument": 2536,
+  "federalActByName": 2504,
+  "internationalOrForeign": 1440,
   "constDesign": 742
  },
  "by_class_pool_only": {
-  "unclassified": 7562,
+  "unclassified": 6376,
   "incorporatedStandard": 4757,
-  "otherFederalInstrument": 4302,
-  "provincialStatute": 3205,
-  "federalActByName": 2175,
-  "repealedInstrument": 1679,
-  "internationalOrForeign": 1422,
+  "otherFederalInstrument": 4325,
+  "provincialStatute": 3164,
+  "repealedInstrument": 2536,
+  "federalActByName": 2504,
+  "internationalOrForeign": 1440,
   "gazetteDesign": 339,
   "constDesign": 200
  },
  "by_class_per_language": {
   "en": {
-   "unclassified": 3348,
+   "unclassified": 2853,
    "incorporatedStandard": 2379,
    "gazetteDesign": 2349,
-   "otherFederalInstrument": 2123,
-   "provincialStatute": 1562,
-   "federalActByName": 1142,
-   "repealedInstrument": 957,
-   "internationalOrForeign": 667,
+   "otherFederalInstrument": 2116,
+   "provincialStatute": 1554,
+   "repealedInstrument": 1450,
+   "federalActByName": 1143,
+   "internationalOrForeign": 683,
    "constDesign": 387
   },
   "fr": {
-   "unclassified": 4214,
+   "unclassified": 3523,
    "incorporatedStandard": 2378,
    "gazetteDesign": 2344,
-   "otherFederalInstrument": 2179,
-   "provincialStatute": 1643,
-   "federalActByName": 1033,
-   "internationalOrForeign": 755,
-   "repealedInstrument": 722,
+   "otherFederalInstrument": 2209,
+   "provincialStatute": 1610,
+   "federalActByName": 1361,
+   "repealedInstrument": 1086,
+   "internationalOrForeign": 757,
    "constDesign": 355
   }
  },
  "by_rule": {
-  "no-rule": 7562,
+  "no-rule": 6376,
   "standard-type": 4438,
   "kernel-gazette": 4354,
-  "other-type": 4111,
-  "province-in-context": 2181,
+  "other-type": 4094,
   "title-match": 2165,
-  "treaty-or-foreign-text": 1215,
-  "province-in-text": 852,
+  "province-in-context": 2141,
+  "former-name": 1285,
+  "treaty-or-foreign-text": 1220,
+  "province-in-text": 851,
   "tops-match": 748,
   "kernel-const": 542,
   "appropriation-form": 330,
   "gazette-text": 329,
-  "old-revision-context": 305,
-  "year-form": 296,
+  "year-form": 290,
+  "old-revision-context": 247,
   "standard-text": 245,
-  "foreign-in-context": 203,
+  "foreign-in-context": 210,
   "const-text": 200,
-  "treaty-implementation-act": 141,
+  "treaty-implementation-act": 152,
   "securities-instrument": 134,
   "standard-in-context": 74,
   "url-federal": 50,
@@ -91,50 +92,18 @@
   "url-gazette": 10,
   "url-foreign": 4
  },
+ "former_names_table": {
+  "entries": 46,
+  "note": "Explicit former-name to class table in tools/classify-external.py; entries claiming a current title are asserted against the index at run time."
+ },
  "unclassified_remainder": {
   "before": 25641,
-  "after": 7562
+  "after": 6376
  },
  "unclassified_top_texts": [
   [
    "Code",
    270
-  ],
-  [
-   "Loi sur l’administration financière",
-   136
-  ],
-  [
-   "Loi sur les sociétés commerciales canadiennes",
-   70
-  ],
-  [
-   "Superannuation Act",
-   56
-  ],
-  [
-   "Loi sur la pension de retraite",
-   55
-  ],
-  [
-   "Unemployment Insurance Act",
-   53
-  ],
-  [
-   "Loi sur les compagnies d’assurance canadiennes et britanniques",
-   53
-  ],
-  [
-   "Loi sur l’assurance-chômage",
-   53
-  ],
-  [
-   "Canadian and British Insurance Companies Act",
-   49
-  ],
-  [
-   "Railway Act",
-   49
   ],
   [
    "Securities Act",
@@ -145,55 +114,91 @@
    46
   ],
   [
-   "Foreign Investment Review Act",
-   28
-  ],
-  [
-   "Loi sur le pétrole et le gaz du Canada",
-   28
-  ],
-  [
-   "Canada Oil and Gas Act",
-   27
-  ],
-  [
-   "Loi sur l’examen de l’investissement étranger",
-   27
-  ],
-  [
-   "Loi sur l’immigration",
-   27
-  ],
-  [
    "Règles de procédure en matière criminelle",
    25
   ],
   [
-   "Loan Companies Act",
+   "Oil and Gas Activities Act",
    24
   ],
   [
-   "Oil and Gas Activities Act",
-   24
+   "Criminal Proceedings Rules",
+   23
+  ],
+  [
+   "Queen’s Regulations and Orders for the Canadian Forces",
+   22
+  ],
+  [
+   "Loi sur les sociétés par actions",
+   22
+  ],
+  [
+   "National Insurance Act",
+   21
+  ],
+  [
+   "Canadian Citizenship Act",
+   17
+  ],
+  [
+   "Charte",
+   17
+  ],
+  [
+   "Code de procédure civile",
+   17
+  ],
+  [
+   "Charter",
+   16
+  ],
+  [
+   "Loi sur les pensions des services de défense",
+   16
+  ],
+  [
+   "Humanitarian Designated Classes Regulations",
+   15
+  ],
+  [
+   "Code of Civil Procedure",
+   15
+  ],
+  [
+   "Canadian Broiler Hatching Egg Marketing Agency Proclamation",
+   15
+  ],
+  [
+   "Règlement sur les catégories d’immigrants précisées pour des motifs d’ordre humanitaire",
+   15
+  ],
+  [
+   "Loi sur les sociétés de prêt",
+   15
+  ],
+  [
+   "Loi sur les sociétés de fiducie",
+   15
   ]
  ],
  "sample": {
   "seed": 20261208,
-  "size": 139,
+  "size": 145,
   "file": "results/f3-sample.csv",
   "by_class": {
    "incorporatedStandard": 30,
    "otherFederalInstrument": 27,
    "provincialStatute": 20,
-   "federalActByName": 14,
+   "federalActByName": 16,
+   "repealedInstrument": 16,
    "constDesign": 12,
    "gazetteDesign": 12,
-   "internationalOrForeign": 12,
-   "repealedInstrument": 12
+   "internationalOrForeign": 12
   },
-  "judged": 139,
-  "right": 121,
-  "accuracy": 0.8705035971223022,
+  "judged": 145,
+  "right": 130,
+  "accuracy": 0.896551724137931,
   "per_class": {
    "constDesign": {
     "judged": 12,
@@ -201,8 +206,8 @@
     "accuracy": 1.0
    },
    "federalActByName": {
-    "judged": 14,
-    "right": 14,
+    "judged": 16,
+    "right": 16,
     "accuracy": 1.0
    },
    "gazetteDesign": {
@@ -217,23 +222,23 @@
    },
    "internationalOrForeign": {
     "judged": 12,
-    "right": 9,
-    "accuracy": 0.75
+    "right": 12,
+    "accuracy": 1.0
    },
    "otherFederalInstrument": {
     "judged": 27,
-    "right": 17,
-    "accuracy": 0.6296296296296297
+    "right": 15,
+    "accuracy": 0.5555555555555556
    },
    "provincialStatute": {
     "judged": 20,
-    "right": 15,
-    "accuracy": 0.75
+    "right": 18,
+    "accuracy": 0.9
    },
    "repealedInstrument": {
-    "judged": 12,
-    "right": 12,
-    "accuracy": 1.0
+    "judged": 16,
+    "right": 15,
+    "accuracy": 0.9375
    }
   },
   "verdicts_file": "results/f3-sample-verdicts.json"

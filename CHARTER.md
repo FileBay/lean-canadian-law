@@ -269,6 +269,45 @@ files. X posting stays gated on Richardson's review throughout.
     percent; otherFederalInstrument 63 percent, reported as
     weak in the README. counts.json gained an f3 key, existing
     keys verified identical after parsing (pure insertion).
+  - F3 fix cycle (generator, Dec 8, 2026), from the independent
+    verifier's report: the verifier's totals, rule audit, and
+    git checks passed; its re-judge agreed 26 of 30 (86.7
+    percent) and named 4 wrong rows; its unclassified check
+    found 9 of 10 sampled rows name identifiable instruments.
+    Fixes: (1) "Loi des Sauvages" (the Indian Act) and "Loi du
+    Yukon" (the Yukon Act) now land in federalActByName, and
+    the territories' organic Acts are excluded from the
+    province rules by name; (2) the year-form rule no longer
+    fires when the text or context carries a foreign marker
+    (Westminster, United Kingdom, Royaume-Uni added), so the
+    Statute of Westminster, 1931 lands in
+    internationalOrForeign; (3) the treaty-implementation-act
+    rule's Act-form tests run on the normalised text, so an
+    all-caps sessional title (TR/99-77) fires it; (4) a
+    former-names table of 41 entries, built from the largest
+    recurring unclassified texts, each with its evidence
+    stated and its claimed current title asserted against the
+    index at run time: former titles of indexed Acts to
+    federalActByName, repealed or revoked instruments to
+    repealedInstrument, three named federal instruments
+    outside the index to otherFederalInstrument, and the three
+    United Kingdom service Acts to internationalOrForeign.
+    "Securities Act" with no province named stays unclassified
+    on purpose. Remainder: 7,562 before this cycle, 6,376
+    after (25,641 before F3). New pool split:
+    incorporatedStandard 4,757; otherFederalInstrument 4,325;
+    provincialStatute 3,164; federalActByName 2,504;
+    repealedInstrument 2,536; internationalOrForeign 1,440;
+    gazetteDesign 339; constDesign 200; unclassified 6,376.
+    Fresh hand-judged stratified sample of 145 rows (seed
+    20261208): 130 right, 89.7 percent. provincialStatute 90
+    percent and internationalOrForeign 100 percent, up from
+    75 and 75; otherFederalInstrument 56 percent, still the
+    weak class, reported as weak in the README. Run 1 verdicts
+    preserved as results/f3-sample-verdicts-run1.json; the new
+    verdicts are in results/f3-sample-verdicts.json. counts.json
+    f3 key updated in place, all other keys verified identical
+    after parsing.
 - F4 Fault tracing: each proved dangling fault traced to the
   amending law that introduced it, where the data supports it
   (fragment amendment dates, HistoricalNote and OriginatingRef,
