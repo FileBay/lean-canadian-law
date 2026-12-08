@@ -216,7 +216,17 @@ files. X posting stays gated on Richardson's review throughout.
     Definition elements, and string variants like "Cosmetics"
     against "cosmetic"); 1 product term of an incorporated CSA
     standard; 1 plain-language use. No clear drafting error in
-    the 40, so 9,499 is reported as an upper bound. README and
+    the 40, so 9,499 is reported as an upper bound.
+  - F2 verification (independent verifier, Dec 8, 2026): family
+    map spot checks 12 of 12 mapped and 3 of 3 unmapped
+    confirmed in the XML; its own full map reproduced the
+    coverage exactly; local recomputation matched 10,441; its
+    own family recomputation reproduced all 9,499 rows exactly;
+    remains sample re-judged 10 of 10 in class agreement. One
+    documentation fix from its review: the F2-S012 verdict note
+    cited subsection 90.1(2); the definition is at subsection
+    33(2) of the Employment Equity Act. Note corrected, no
+    count depends on it. README and
     counts.json updated in the same wave: counts.json gained a
     defRefsFamily key, existing keys byte-identical (pure
     insertion, verified against the parsed original).
