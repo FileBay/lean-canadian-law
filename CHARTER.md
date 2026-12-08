@@ -308,6 +308,53 @@ files. X posting stays gated on Richardson's review throughout.
     verdicts are in results/f3-sample-verdicts.json. counts.json
     f3 key updated in place, all other keys verified identical
     after parsing.
+  - F3 close-out (independent re-verification and fix cycle 2,
+    Dec 8, 2026): a fresh verifier, not the generator,
+    re-checked the rows the fix cycle changed. (A) The
+    FORMER_NAMES table holds 46 entries, not the 41 stated in
+    the fix-cycle commit message and the first draft of this
+    record: all 46 checked, the 8 entries claiming a current
+    title all confirmed in the index. (B) Territory guard: the
+    only pool row citing a territory organic Act by title
+    ("Loi du Yukon", 1 row) is federalActByName; 0 rows classed
+    provincialStatute by an organic Act; "Loi des Sauvages"
+    5 of 5 federalActByName. (C) Foreign-marker guard: 1,192
+    rows carry a foreign marker, 0 classed repealedInstrument
+    by year-form; the 4 Statute of Westminster rows are all
+    internationalOrForeign. (D) Hand-judged stratified sample
+    of 60 fix-affected rows (seed 20261209): 57 right, 95.0
+    percent. The 3 wrong rows: two citizenship rows and one
+    Tlicho row. Fix cycle 2, driven by those findings: (1) the
+    "Loi sur la citoyenneté canadienne" table entry corrected
+    to repealedInstrument with no current title (the Citizenship
+    Act, C-29, s. 2 itself defines the name as its "ancienne
+    loi", R.S.C. 1970, c. C-19, repealed 1977); 30 rows moved
+    federalActByName to repealedInstrument. (2) A
+    territory-ordinance-context guard added before the
+    treaty-implementation rule: a title the context presents as
+    an ordinance of the Northwest Territories or a law of its
+    Legislature is the territorial statute of that name; 5 rows
+    carry the rule, 3 changed class (the Tlicho rows in T-11.3,
+    otherFederalInstrument to provincialStatute). (3) The tool
+    now freezes a judged sample: an early cycle-2 run redrew
+    the sample before the freeze existed; no judged row had
+    changed class or rule (checked row by row against the full
+    row key), the judged draw was restored byte-identical, and
+    the freeze makes later runs refresh the judged rows in
+    place. Final pool split: unclassified 6,376;
+    incorporatedStandard 4,757; otherFederalInstrument 4,322;
+    provincialStatute 3,167; repealedInstrument 2,566;
+    federalActByName 2,474; internationalOrForeign 1,440;
+    gazetteDesign 339; constDesign 200. README and counts.json
+    f3 key updated in the same wave (non-f3 keys verified
+    identical after parsing). The verifier's verdicts are kept
+    with the run records outside the repo.
+  - REORDER (Richardson, Dec 8, 2026, after the F3 close-out
+    was ordered): the rules pilot (F6) runs next, ahead of F4
+    and F5, because it holds the largest uncertainty and gates
+    the scale decision; F4 and F5 follow in that order,
+    unchanged in scope. The unit list below keeps its original
+    numbering; the run order from here is F6, F4, F5.
 - F4 Fault tracing: each proved dangling fault traced to the
   amending law that introduced it, where the data supports it
   (fragment amendment dates, HistoricalNote and OriginatingRef,

@@ -178,6 +178,13 @@ per row):
   internationalOrForeign: the cited instrument is a Canadian
   sessional Act, which lives in the annual statutes, not in
   the consolidation index and not in the treaty class.
+  One guard runs before that rule (rule
+  territory-ordinance-context, added in the F3 close-out fix
+  cycle): when the context presents the cited title as an
+  ordinance of the Northwest Territories or a law of its
+  Legislature, the cited instrument is the territorial statute
+  of that name (the Tlicho ordinance cited inside the federal
+  T-11.3), and the row goes to provincialStatute.
 - unclassified: no rule fired. The summary states the aggregate
   reasons (the largest residual texts are bare generic names
   such as "Securities Act" in provisions that name no province,
@@ -422,9 +429,6 @@ FORMER_NAMES = [
     ("Loi du Yukon", "fr", "federalActByName", "Loi sur le Yukon",
      "Older French short title of the Yukon Act (Y-2), a federal "
      "Act."),
-    ("Loi sur la citoyenneté canadienne", "fr", "federalActByName",
-     "Loi sur la citoyenneté",
-     "Former French title of the Citizenship Act (C-29)."),
     ("Loi sur les offices de commercialisation des produits de ferme",
      "fr", "federalActByName", "Loi sur les offices des produits agricoles",
      "Former French title of the Farm Products Agencies Act (F-4)."),
@@ -434,6 +438,14 @@ FORMER_NAMES = [
      "Former French title of the Department of Employment and "
      "Social Development Act (H-5.7); the Act was renamed in 2013."),
     # Repealed or revoked instruments: repealedInstrument.
+    ("Loi sur la citoyenneté canadienne", "fr", "repealedInstrument",
+     None,
+     "The Canadian Citizenship Act, R.S.C. 1970, c. C-19, "
+     "repealed and replaced by the Citizenship Act (C-29) in "
+     "1977; C-29 s. 2 itself defines this name as the "
+     "'ancienne loi' (former Act). Corrected in the F3 "
+     "close-out fix cycle: the first version of this table "
+     "wrongly claimed it as a former title of C-29."),
     ("Unemployment Insurance Act", "en", "repealedInstrument", None,
      "Repealed and replaced by the Employment Insurance Act, "
      "S.C. 1996, c. 23."),
@@ -671,6 +683,19 @@ def classify(row, titles, titles_stripped, tops, chpos):
         return "provincialStatute", "province-in-text"
     if reftype == "standard":
         return "incorporatedStandard", "standard-type"
+    # A territorial ordinance or territorial Legislature's law that
+    # shares its title with a federal Act (the Northwest Territories
+    # ordinance entitled the Tlicho Land Claims and Self-Government
+    # Agreement Act, cited inside the federal Act of a similar
+    # name) is a territorial statute, not the federal Act. The
+    # context says which instrument is meant; this guard runs
+    # before the treaty-implementation rule, whose Act-form test
+    # would otherwise claim the row for the federal side.
+    if re.search(r"(ordinance|law of the Legislature) of the "
+                 r"Northwest Territories entitled", ctx) or \
+            re.search(r"Northwest Territories made an ordinance "
+                      r"entitled", ctx):
+        return "provincialStatute", "territory-ordinance-context"
     # Act-form tests run on the normalised text, so an all-caps
     # sessional title ("LOI DE 1980 SUR LA CONVENTION ...") fires
     # exactly like its mixed-case form.
@@ -847,17 +872,43 @@ def main():
         for r in out_rows:
             w.writerow({k: r[k] for k in w.fieldnames})
 
-    # Seeded stratified sample for hand judging.
-    rng = random.Random(SAMPLE_SEED)
+    # Seeded stratified sample for hand judging. Once a sample
+    # has been hand-judged (the verdicts file exists), its rows
+    # are frozen: a later fix cycle refreshes each judged row's
+    # current class and rule in place instead of redrawing, so
+    # the verdicts keep referring to the same rows. (Fix cycle 2
+    # redrew the sample before this freeze was added; no judged
+    # row had changed class or rule in that cycle, checked row
+    # by row, and the judged draw was restored.)
     pool = [r for r in out_rows if r["kernel_class"] in ("missingLink", "notInIndex")]
-    by_class = {}
-    for r in pool:
-        if r["f3_class"] != "unclassified":
-            by_class.setdefault(r["f3_class"], []).append(r)
-    sample = []
-    for cls, rs in sorted(by_class.items()):
-        k = min(len(rs), max(12, round(160 * len(rs) / len(pool))))
-        sample += rng.sample(rs, k)
+    sample = None
+    if os.path.exists(VERDICTS) and os.path.exists(SAMPLE_CSV):
+        with open(SAMPLE_CSV, newline="") as f:
+            frozen = list(csv.DictReader(f))
+        def row_key(r):
+            return (r["group"], r["chapter"], r["site"], r["target"],
+                    r["kernel_class"], r["reftype"], r["text"],
+                    r["context"])
+        current = {}
+        for r in out_rows:
+            current.setdefault(row_key(r), r)
+        sample = []
+        for fr in frozen:
+            cur = current.get(row_key(fr))
+            if cur is not None:
+                sample.append(cur)
+        if len(sample) != len(frozen):
+            sample = None
+    if sample is None:
+        rng = random.Random(SAMPLE_SEED)
+        by_class = {}
+        for r in pool:
+            if r["f3_class"] != "unclassified":
+                by_class.setdefault(r["f3_class"], []).append(r)
+        sample = []
+        for cls, rs in sorted(by_class.items()):
+            k = min(len(rs), max(12, round(160 * len(rs) / len(pool))))
+            sample += rng.sample(rs, k)
     with open(SAMPLE_CSV, "w", newline="") as f:
         w = csv.DictWriter(f, fieldnames=["sample_id", "group", "chapter", "site",
                                           "target", "kernel_class", "f3_class",

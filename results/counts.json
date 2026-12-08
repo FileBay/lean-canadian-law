@@ -103,10 +103,10 @@
   "by_class_pool": {
    "unclassified": 6376,
    "incorporatedStandard": 4757,
-   "otherFederalInstrument": 4325,
-   "provincialStatute": 3164,
-   "repealedInstrument": 2536,
-   "federalActByName": 2504,
+   "otherFederalInstrument": 4322,
+   "provincialStatute": 3167,
+   "repealedInstrument": 2566,
+   "federalActByName": 2474,
    "internationalOrForeign": 1440,
    "gazetteDesign": 339,
    "constDesign": 200
@@ -115,10 +115,10 @@
    "unclassified": 6376,
    "incorporatedStandard": 4757,
    "gazetteDesign": 4693,
-   "otherFederalInstrument": 4325,
-   "provincialStatute": 3164,
-   "repealedInstrument": 2536,
-   "federalActByName": 2504,
+   "otherFederalInstrument": 4322,
+   "provincialStatute": 3167,
+   "repealedInstrument": 2566,
+   "federalActByName": 2474,
    "internationalOrForeign": 1440,
    "constDesign": 742
   },
@@ -127,10 +127,10 @@
     "unclassified": 2853,
     "incorporatedStandard": 2379,
     "gazetteDesign": 2349,
-    "otherFederalInstrument": 2116,
-    "provincialStatute": 1554,
-    "repealedInstrument": 1450,
-    "federalActByName": 1143,
+    "otherFederalInstrument": 2113,
+    "provincialStatute": 1557,
+    "repealedInstrument": 1451,
+    "federalActByName": 1142,
     "internationalOrForeign": 683,
     "constDesign": 387
    },
@@ -140,8 +140,8 @@
     "gazetteDesign": 2344,
     "otherFederalInstrument": 2209,
     "provincialStatute": 1610,
-    "federalActByName": 1361,
-    "repealedInstrument": 1086,
+    "federalActByName": 1332,
+    "repealedInstrument": 1115,
     "internationalOrForeign": 757,
     "constDesign": 355
    }
@@ -153,8 +153,8 @@
    "classified_into_finer_class": 19265
   },
   "former_names_table": {
-   "entries": 41,
-   "note": "explicit former-name table in tools/classify-external.py (fix cycle 1); entries claiming a current title are asserted against the index at run time"
+   "entries": 46,
+   "note": "explicit former-name table in tools/classify-external.py; entries claiming a current title are asserted against the index at run time. The table holds 46 entries; the fix-cycle-1 commit message and an earlier draft of this note said 41, which was wrong (corrected at the F3 close-out, Dec 8, 2026, on the independent verifier's recount)."
   },
   "sample": {
    "seed": 20261208,
@@ -214,6 +214,11 @@
     "accuracy": 0.8705035971223022,
     "verdicts_file": "results/f3-sample-verdicts-run1.json"
    }
+  },
+  "closeout_fix_cycle": {
+   "date": "2026-12-08",
+   "changes": "Citizenship former-name entry corrected to repealedInstrument (30 rows moved federalActByName -> repealedInstrument); territory-ordinance-context guard added before the treaty-implementation rule (5 rows carry the rule, 3 changed class: the Tlicho rows in T-11.3, otherFederalInstrument -> provincialStatute); judged sample frozen in the tool so later cycles refresh it in place instead of redrawing.",
+   "verification": "Independent close-out verifier: all 46 former-name entries checked, 8 claimed current titles all in the index; territory guard and foreign-marker guard re-checked over the full pool (0 guard failures); hand-judged stratified sample of 60 fix-affected rows, 57 right (95.0 percent); the 3 wrong rows it found are the citizenship rows and the Tlicho row this cycle fixes. No row of the judged 145 sample changed class or rule in this cycle (checked row by row), so its 130 of 145 stands."
   }
  }
 }

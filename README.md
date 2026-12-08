@@ -254,22 +254,22 @@ and the index. The split of the 25,641 pool rows:
   test method, or code of practice incorporated by reference
   (CSA, ASTM, ISO, Transport Canada standards). Most rows
   carry the XML's own `standard` reference type.
-- otherFederalInstrument: 4,325. The citation names a federal
+- otherFederalInstrument: 4,322. The citation names a federal
   instrument that is not an Act or regulation in the index:
   orders, manuals, registers, rules of court, federal
   publications. This is the weakest class, see the sample
   below.
-- provincialStatute: 3,164. The text or its context names a
+- provincialStatute: 3,167. The text or its context names a
   provincial or territorial statute, code, or regulation.
   The territories' organic Acts (the Yukon Act, the Northwest
   Territories Act, the Nunavut Act) are federal Acts and never
   fire this rule; statutes of a territorial legislature do
   land here, as the class covers them.
-- federalActByName: 2,504. The text names a current federal
+- federalActByName: 2,474. The text names a current federal
   Act or regulation whose title is in the index, or a former
   title of one (see the former-names table below). The
   citation is good law; only the tag lacks a link.
-- repealedInstrument: 2,536. The name is a former Act or a
+- repealedInstrument: 2,566. The name is a former Act or a
   former consolidation chapter, proved one of four ways: the
   link is an old-revision chapter (C.R.C., R.S.C., S.R.C.);
   the name matches the Justice Laws Website's list of
@@ -298,8 +298,10 @@ The former-names table (fix cycle, Dec 8, 2026): an
 independent verifier found that most sampled unclassified
 rows in fact named identifiable instruments, mostly former
 or renamed federal Acts. The classifier now carries an
-explicit table of 41 former names in the tool, each with its
-evidence stated. A name whose instrument is in the index
+explicit table of 46 former names in the tool, each with its
+evidence stated. (The fix-cycle commit message said 41; the
+table in fact holds 46 entries. The close-out verifier
+counted them, and the record is corrected here.) A name whose instrument is in the index
 under its current title goes to federalActByName, and the
 tool asserts that current title against the index on every
 run (Loi sur l'administration financière, the former French
@@ -320,6 +322,30 @@ on a foreign or imperial statute); and an all-caps
 treaty-implementation Act title now fires the
 treaty-implementation rule (its Act-form tests run on the
 normalised text).
+
+Close-out fix cycle (Dec 8, 2026): a second independent
+verifier re-checked the rows the first fix cycle changed.
+It counted the former-names table (46 entries, not 41),
+confirmed all 8 entries that claim a current title against
+the index, and re-ran the territory and foreign-marker
+guards over the whole pool with no failures. Its hand-judged
+sample of 60 fix-affected rows found 57 right and 3 wrong,
+and the 3 wrong rows drove two corrections. "Loi sur la
+citoyenneté canadienne" was tabled as a former title of the
+Citizenship Act; it is in fact the Canadian Citizenship Act,
+R.S.C. 1970, c. C-19, repealed in 1977, and the Citizenship
+Act itself defines the name as its "ancienne loi" (former
+Act). The entry now goes to repealedInstrument, moving 30
+rows. And the Tlicho Land Claims and Self-Government
+Agreement Act cited inside the federal T-11.3 is the
+Northwest Territories ordinance of that name, not the
+federal Act: a context guard now sends those rows to
+provincialStatute (3 rows moved; 2 further rows carry the
+new rule with no class change). No row of the judged sample
+below changed class or rule in this cycle (checked row by
+row), so its verdicts stand as measured; the tool now
+freezes a judged sample instead of redrawing it on later
+runs.
 
 Accuracy, measured on the shipped classifier after the fix
 cycle: a fresh stratified random sample of 145 classified
