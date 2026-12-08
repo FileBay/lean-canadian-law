@@ -238,6 +238,80 @@ in its regulations.
   and
   [results/f2-remains-verdicts.json](results/f2-remains-verdicts.json).
 
+External fault classification (unit F3, Dec 8, 2026). This is
+an executable layer over the kernel-proved external rows
+above; the kernel counts and the four kernel classes stand
+unchanged. The pool classified is the rows that carried no
+usable target: the 25,439 missingLink rows plus the 202
+notInIndex rows, 25,641 in all. The gazette (4,354) and const
+(542) rows keep their by-design classes untouched. For the
+pool rows, the citation text usually names the target in
+words even though the tag has no link, so each row was
+classified by a mechanical rule over that text, its context,
+and the index. The split of the 25,641 pool rows:
+
+- incorporatedStandard: 4,757. The citation names a standard,
+  test method, or code of practice incorporated by reference
+  (CSA, ASTM, ISO, Transport Canada standards). Most rows
+  carry the XML's own `standard` reference type.
+- otherFederalInstrument: 4,302. The citation names a federal
+  instrument that is not an Act or regulation in the index:
+  orders, manuals, registers, rules of court, federal
+  publications. This is the weakest class, see the sample
+  below.
+- provincialStatute: 3,205. The text or its context names a
+  provincial or territorial statute, code, or regulation.
+- federalActByName: 2,175. The text names a current federal
+  Act or regulation whose title is in the index. The citation
+  is good law; only the tag lacks a link.
+- repealedInstrument: 1,679. The name is a former Act or a
+  former consolidation chapter, proved one of three ways: the
+  link is an old-revision chapter (C.R.C., R.S.C., S.R.C.);
+  the name matches the Justice Laws Website's list of
+  repealed and renamed Acts (TOPS); or the citation form is a
+  pre-1988 sessional or revision form in context.
+- internationalOrForeign: 1,422. Treaties, foreign statutes
+  and codes (the US Code of Federal Regulations above all),
+  and international bodies' instruments.
+- gazetteDesign: 339, and constDesign: 200. Pool rows whose
+  text names the Canada Gazette, the First Nations Gazette,
+  or a constitutional instrument. Same by-design reading as
+  the kernel classes.
+- unclassified: 7,562, down from 25,641 before this unit.
+  What remains, by its most common texts: a bare word like
+  "Code" (270 rows) that names nothing identifiable in
+  context; former federal Act names whose repeal the sources
+  in this repo cannot prove mechanically (Loi sur
+  l'administration financière, 136; Superannuation Act, 56;
+  Unemployment Insurance Act, 53, and its French form, 53;
+  Railway Act, 49; Canadian and British Insurance Companies
+  Act, 49, and its French form, 53); and "Securities Act"
+  with no province named in text or context (48 English, 46
+  French). Many of the former-name rows are repealed or
+  renamed Acts in fact. The classifier claims only what its
+  evidence rules prove, so they stay unclassified.
+
+Accuracy, measured on the shipped classifier: a stratified
+random sample of 139 classified rows (seed 20261208) was read
+in source context and judged by hand. 121 of 139 were right:
+87.1 percent. By class: constDesign 12 of 12,
+federalActByName 14 of 14, gazetteDesign 12 of 12,
+incorporatedStandard 30 of 30, repealedInstrument 12 of 12,
+provincialStatute 15 of 20 (75 percent),
+internationalOrForeign 9 of 12 (75 percent), and
+otherFederalInstrument 17 of 27 (63 percent). That last class
+is weak and is reported as weak: it is the landing class for
+references the XML types as "other", and about a third of its
+rows are in fact standards, foreign documents, provincial
+publications, or schedule headings that no rule separated
+out. The provincialStatute errors are mostly federal
+instruments whose titles name a province (the Atlantic
+Accord implementation Acts in French short form, a marketing
+order for produce grown in Ontario). The sample is in
+[results/f3-sample.csv](results/f3-sample.csv); the verdicts,
+with a note on every wrong row, are in
+[results/f3-sample-verdicts.json](results/f3-sample-verdicts.json).
+
 Full lists, all generated, none hand-written:
 
 - [results/faults-internal.csv](results/faults-internal.csv)
@@ -261,6 +335,17 @@ Full lists, all generated, none hand-written:
   and
   [results/f2-remains-verdicts.json](results/f2-remains-verdicts.json):
   the hand-read sample of 40 surviving family-scope faults
+- [results/f3-external-classified.csv](results/f3-external-classified.csv):
+  all 30,537 external fault rows with their finer F3 class,
+  the rule that fired, the citation text, and its context
+  (executable layer, unit F3)
+- [results/f3-summary.json](results/f3-summary.json):
+  F3 counts per class and per language, the unclassified
+  remainder before and after, and the sample measurement
+- [results/f3-sample.csv](results/f3-sample.csv)
+  and
+  [results/f3-sample-verdicts.json](results/f3-sample-verdicts.json):
+  the hand-read stratified sample of 139 classified rows
 - [results/counts.json](results/counts.json)
 - [results/build-log.txt](results/build-log.txt): the verification
   run, one PASS line per shard
@@ -345,6 +430,11 @@ then build.
   are not in the federal statute index: the Canada Gazette,
   the Constitution, provincial statutes, and repealed instruments.
   The breakdown above separates the ones we could classify.
+  Unit F3 classified 18,079 of the 25,641 rows that carried no
+  usable target; 7,562 remain unclassified, for the reasons
+  stated in the F3 block above, and one F3 class
+  (otherFederalInstrument, 63 percent on its sample) is a
+  rough grouping, not a precise one.
 - Tracing a fault to the law that introduced it is not done.
   The XML carries amendment dates per fragment, so it is possible;
   it is queued, with the rules layer, as the next project.

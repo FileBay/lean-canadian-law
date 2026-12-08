@@ -234,6 +234,41 @@ files. X posting stays gated on Richardson's review throughout.
   classified into provincial statutes, repealed instruments, and
   other named classes; the unclassified remainder shrunk; README
   breakdown updated.
+  - F3 outcome (generator, Dec 8, 2026): executable layer
+    (tools/classify-external.py) over the kernel-proved rows;
+    Gen/, CaLaw/, and results/faults-external.csv untouched.
+    Pool classified: the 25,439 missingLink rows plus the 202
+    notInIndex rows, 25,641. The gazette (4,354) and const
+    (542) rows pass through with their by-design classes. The
+    tool first proves its inputs: the XML (site, link) sequence
+    of every fault-bearing instrument equals the cache
+    externalRefs exactly, and the fault rows recomputed from
+    the cache equal results/faults-external.csv exactly; both
+    assertions run on every execution. Pool split:
+    incorporatedStandard 4,757; otherFederalInstrument 4,302;
+    provincialStatute 3,205; federalActByName 2,175;
+    repealedInstrument 1,679; internationalOrForeign 1,422;
+    gazetteDesign 339; constDesign 200; unclassified 7,562.
+    Unclassified remainder: 25,641 before, 7,562 after. The
+    repealed evidence is mechanical: an old-revision chapter
+    link (C.R.C., R.S.C., S.R.C.), a match against the TOPS
+    repealed and renamed list (see-references, entries with no
+    statute number of their own, and former names sharing a
+    statute number with a current title), or a pre-1988
+    sessional or revision citation form in context. What
+    remains unclassified is mostly bare words ("Code", 270)
+    and former federal Act names no in-repo source proves
+    repealed (Superannuation Act, Unemployment Insurance Act,
+    Railway Act, and their French forms). Hand-judged
+    stratified sample of 139 classified rows (seed 20261208,
+    results/f3-sample.csv and f3-sample-verdicts.json): 121
+    right, 87.1 percent. Five classes at 100 percent
+    (constDesign, federalActByName, gazetteDesign,
+    incorporatedStandard, repealedInstrument);
+    provincialStatute 75 percent; internationalOrForeign 75
+    percent; otherFederalInstrument 63 percent, reported as
+    weak in the README. counts.json gained an f3 key, existing
+    keys verified identical after parsing (pure insertion).
 - F4 Fault tracing: each proved dangling fault traced to the
   amending law that introduced it, where the data supports it
   (fragment amendment dates, HistoricalNote and OriginatingRef,
