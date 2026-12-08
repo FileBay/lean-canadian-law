@@ -157,36 +157,53 @@ def chunked(name, items, render):
 def lean_triples(xs):
     return "[" + ", ".join("(%s, %s, %d)" % (lean_str(a), lean_str(b), n) for a, b, n in xs) + "]"
 
-def lean_instr(rec, idx, ext_triples):
+ITEM_BUDGET = 2000
+
+def lean_instr(rec, idx, ext_triples, int_triples, defr_triples):
     lines = []
-    sec_items = ["{ ctx := %s, label := %s, subs := %s }"
-                 % (lean_str(s["ctx"]), lean_str(s["label"]), lean_str_list(s["subs"]))
-                 for s in rec["sections"]]
-    l, sec_expr = chunked(f"instr_{idx}_sections", sec_items,
-                          (lambda xs: "[" + ", ".join(xs) + "]", "List Section"))
-    lines += l
-    if l:
-        sec_expr = sec_expr
+    # Sections are chunked by item budget (sections + their subdivision
+    # strings), not by section count: the Income Tax Act has sections
+    # with over 1,300 subdivisions (s. 248), and a 250-section chunk of
+    # it overflowed the elaborator recursion limit (maxRecDepth 8192).
+    sec_chunks, cur, cur_items = [], [], 0
+    for s in rec["sections"]:
+        item = "{ ctx := %s, label := %s, subs := %s }" % (
+            lean_str(s["ctx"]), lean_str(s["label"]), lean_str_list(s["subs"]))
+        w = 1 + len(s["subs"])
+        if cur and cur_items + w > ITEM_BUDGET:
+            sec_chunks.append(cur)
+            cur, cur_items = [], 0
+        cur.append(item)
+        cur_items += w
+    if cur:
+        sec_chunks.append(cur)
+    if len(sec_chunks) <= 1:
+        sec_expr = "[" + ", ".join(sec_chunks[0] if sec_chunks else []) + "]"
     else:
-        sec_expr = "[" + ", ".join(sec_items) + "]"
-    def pair_chunks(field, xs):
-        l2, e2 = chunked(f"instr_{idx}_{field}", xs,
-                         (lambda ys: lean_pairs(ys), "List (String × String)"))
-        return l2, (e2 if l2 else lean_pairs(xs))
-    l, defs_expr = chunked(f"instr_{idx}_defs", rec["defs"],
-                           (lambda xs: lean_str_list(xs), "List String"))
-    lines += l
-    if not l:
+        names = []
+        for ci, ch in enumerate(sec_chunks):
+            nm = f"instr_{idx}_sections_{ci}"
+            lines.append("def %s : List Section := [%s]" % (nm, ", ".join(ch)))
+            names.append(nm)
+        sec_expr = " ++ ".join(names)
+    trip_type = "List (String × String × Nat)"
+    l2, defs_expr = chunked(f"instr_{idx}_defs", rec["defs"],
+                            (lambda xs: lean_str_list(xs), "List String"))
+    lines += l2
+    if not l2:
         defs_expr = lean_str_list(rec["defs"])
-    for field in ("internalRefs", "defRefs"):
-        l2, e2 = pair_chunks(field, rec[field])
-        lines += l2
-        if field == "internalRefs":
-            int_expr = e2
-        else:
-            defr_expr = e2
+    l2, int_expr = chunked(f"instr_{idx}_internalRefs", int_triples,
+                           (lambda ys: lean_triples(ys), trip_type))
+    lines += l2
+    if not l2:
+        int_expr = lean_triples(int_triples)
+    l2, defr_expr = chunked(f"instr_{idx}_defRefs", defr_triples,
+                            (lambda ys: lean_triples(ys), trip_type))
+    lines += l2
+    if not l2:
+        defr_expr = lean_triples(defr_triples)
     l2, ext_expr = chunked(f"instr_{idx}_externalRefs", ext_triples,
-                           (lambda ys: lean_triples(ys), "List (String × String × Nat)"))
+                           (lambda ys: lean_triples(ys), trip_type))
     lines += l2
     if not l2:
         ext_expr = lean_triples(ext_triples)
@@ -290,7 +307,17 @@ def emit(cache, outdir, only=None):
                         ext_triples.append((site, link, len(chapters[lang])))
                     else:
                         ext_triples.append((site, chapters[lang][pos], pos))
-                lines.append(lean_instr(rec, gid, ext_triples))
+                labpos = {}
+                for pos, s in enumerate(rec["sections"]):
+                    labpos.setdefault(s["label"], pos)
+                int_triples = [(site, tgt, labpos.get(tgt, len(rec["sections"])))
+                               for site, tgt in rec["internalRefs"]]
+                defpos = {}
+                for pos, t in enumerate(rec["defs"]):
+                    defpos.setdefault(t, pos)
+                defr_triples = [(site, term, defpos.get(term, len(rec["defs"])))
+                                for site, term in rec["defRefs"]]
+                lines.append(lean_instr(rec, gid, ext_triples, int_triples, defr_triples))
                 lines.append(f"theorem instr_{gid}_internal : internalFaults instr_{gid} = {lean_pairs(fi)} := by decide")
                 lines.append(f"theorem instr_{gid}_external : externalFaults chapters{lang.upper()} instr_{gid} = {lean_pairs(fe)} := by decide")
                 lines.append(f"theorem instr_{gid}_defrefs : defRefFaults instr_{gid} = {lean_pairs(fd)} := by decide")

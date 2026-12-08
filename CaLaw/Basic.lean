@@ -25,19 +25,25 @@ structure Section where
   deriving DecidableEq, Repr
 
 /-- One consolidated instrument (Act or regulation) as structural data.
-    Cross-references are (site, target) pairs, split the way the LIMS
-    XML splits them:
+    Cross-references are (site, target, position) triples, split the
+    way the LIMS XML splits them. The position is the target's place
+    in the list it must be found in: the instrument's own section
+    labels for `internalRefs`, the same language's chapter index
+    for `externalRefs`, the instrument's defined terms for
+    `defRefs`. A target that is not in its list carries the length
+    of the list as its position, which is out of range.
     - `internalRefs`: `XRefInternal`, target is a section label in
       this instrument.
-    - `externalRefs`: `XRefExternal`, as (site, chapter, index)
-      triples. The chapter is the `link` attribute, or `""` when the
-      tag carries no link. The index is the chapter's position in the
-      same language's chapter index (`CaLaw/Index.lean`), or the
-      length of that index when the chapter is not in it. Keeping the
-      index beside the chapter lets the kernel check resolution with
-      one list lookup and one string comparison per reference, instead
-      of a scan of the whole index per reference: the scan version ran
-      out of memory on the Criminal Code (measured, Dec 8, 2026).
+    - `externalRefs`: `XRefExternal`, target is the `link` chapter
+      of another instrument, or `""` when the tag carries no link.
+    Keeping the position beside the target lets the kernel check
+    resolution with one list lookup and one string comparison per
+    reference. The scan form (search the whole list per reference)
+    ran out of memory on the Criminal Code's external references
+    and on the Income Tax Act's definition references (measured,
+    Dec 8, 2026). The generator assigns the position; each check
+    below proves the assignment right or wrong against the list
+    itself, in Lean.
     - `defRefs`: `DefinitionRef`, target is a defined term.
     A site is `"ctx:label"` of the citing section, or `"frontmatter"`
     for references before the first section. -/
@@ -46,20 +52,23 @@ structure Instr where
   title : String
   sections : List Section
   defs : List String
-  internalRefs : List (String × String)
+  internalRefs : List (String × String × Nat)
   externalRefs : List (String × String × Nat)
-  defRefs : List (String × String)
+  defRefs : List (String × String × Nat)
   deriving DecidableEq, Repr
 
 /-- The flat list of section labels of an instrument. -/
 def labels (i : Instr) : List String :=
   i.sections.map fun s => s.label
 
-/-- Internal references that point at no section of this instrument.
-    An empty list is a pass. Proved per instrument in the shards. -/
+/-- Internal references that point at no section of this instrument:
+    the position carried by the reference must hold exactly the
+    label it names in the instrument's label list. An empty list
+    is a pass. Proved per instrument in the shards. -/
 def internalFaults (i : Instr) : List (String × String) :=
   let ls := labels i
-  i.internalRefs.filter fun r => !(ls.contains r.2)
+  i.internalRefs.filterMap fun r =>
+    if ls.get? r.2.2 == some r.2.1 then none else some (r.1, r.2.1)
 
 /-- External references that do not resolve against the federal
     chapter index of the same language: the index position carried
@@ -73,10 +82,13 @@ def externalFaults (chapters : List String) (i : Instr) : List (String × String
     if chapters.get? r.2.2 == some r.2.1 then none else some (r.1, r.2.1)
 
 /-- Definition references whose term is not defined in this same
-    instrument. A term defined in another instrument (for example
-    the enabling Act of a regulation) is a fault here by design:
+    instrument: the position carried by the reference must hold
+    exactly the term it names in the instrument's defined-term
+    list. A term defined in another instrument (for example the
+    enabling Act of a regulation) is a fault here by design:
     this check is local scope only. Proved per instrument. -/
 def defRefFaults (i : Instr) : List (String × String) :=
-  i.defRefs.filter fun r => !(i.defs.contains r.2)
+  i.defRefs.filterMap fun r =>
+    if i.defs.get? r.2.2 == some r.2.1 then none else some (r.1, r.2.1)
 
 end CaLaw
