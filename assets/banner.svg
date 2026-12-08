@@ -1,10 +1,11 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 640">
   <title>Lean Canadian Law, social banner</title>
+  <!-- Maple leaf geometry: the official flag leaf, source: Wikimedia Commons, File:Flag of Canada (leaf).svg (public domain). Path data copied unchanged; only fill and placement are ours. -->
   <rect x="0" y="0" width="1280" height="640" fill="#FFFFFF"/>
   <rect x="0" y="0" width="160" height="640" fill="#FF0000"/>
   <rect x="1120" y="0" width="160" height="640" fill="#FF0000"/>
-  <g transform="translate(490,60) scale(3)">
-    <path fill="#FF0000" d="M47 100 L47 86 L41 80 L43 70 L31 74 L33 62 L20 60 L27 50 L17 38 L30 40 L32 28 L42 34 L41 18 L47 26 L50 8 L53 26 L59 18 L58 34 L68 28 L70 40 L83 38 L73 50 L80 60 L67 62 L69 74 L57 70 L59 80 L53 86 L53 100 Z"/>
+  <g transform="translate(640,215) scale(0.0768)">
+    <path fill="#FF0000" d="m-90 2030 45-863a95 95 0 0 0-111-98l-859 151 116-320a65 65 0 0 0-20-73l-941-762 212-99a65 65 0 0 0 34-79l-186-572 542 115a65 65 0 0 0 73-38l105-247 423 454a65 65 0 0 0 111-57l-204-1052 327 189a65 65 0 0 0 91-27l332-652 332 652a65 65 0 0 0 91 27l327-189-204 1052a65 65 0 0 0 111 57l423-454 105 247a65 65 0 0 0 73 38l542-115-186 572a65 65 0 0 0 34 79l212 99-941 762a65 65 0 0 0-20 73l116 320-859-151a95 95 0 0 0-111 98l45 863z"/>
   </g>
   <text x="640" y="440" text-anchor="middle" font-family="Helvetica, Arial, sans-serif" font-size="72" font-weight="bold" fill="#1A1A1A">Lean Canadian Law</text>
   <text x="640" y="505" text-anchor="middle" font-family="Helvetica, Arial, sans-serif" font-size="34" fill="#D80621">Le droit canadien en Lean</text>

@@ -216,7 +216,8 @@ then build.
 ## Branding
 
 - [assets/maple-leaf.svg](assets/maple-leaf.svg): the leaf mark,
-  red `#D80621` on white
+  the official flag leaf geometry (source: Wikimedia Commons,
+  Flag of Canada (leaf).svg, public domain), red `#FF0000`
 - [assets/flag.svg](assets/flag.svg): the flag of Canada at its
   1:2 proportions, red `#FF0000` bars
 - [assets/banner.svg](assets/banner.svg) and
