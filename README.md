@@ -93,6 +93,15 @@ Three layers, in order.
      reason none are generated for duplicates and divergences:
      the finder is a program, and its output is a results file,
      not a proof.
+   - definition references at Act-family scope (unit F2,
+     `tools/family-defs.py`): the definition check of layer 2,
+     rerun with a wider scope. A term counts as defined if it is
+     defined anywhere in the instrument's Act family: the
+     enabling Act plus all regulations made under it, same
+     language. The family map comes from the `EnablingAuthority`
+     element in each regulation's XML. This layer is executable
+     only; the kernel-proved local-scope results stand as they
+     are and are not changed by it.
 
 Generated Lean is sharded: 128 files under `Gen/`, grouped so each
 file checks on a machine with 6 GB of memory. The United States
@@ -119,9 +128,12 @@ Faults the kernel-proved checks found, both languages combined:
     These, with the 2,652 internal faults above, are the closest
     thing here to proved dangling references.
 - Definition references to a term not defined in the same
-  instrument: 10,441. Read the Limits section before using this
-  number: many are terms defined in another instrument, which is
-  normal drafting, counted here by design of the local check.
+  instrument: 10,441 (local scope, kernel-proved). At Act-family
+  scope the count is 9,499 (executable check, unit F2, see
+  below): a term defined anywhere in the enabling Act or its
+  regulations is no longer counted. Read the Limits section
+  before using either number: many of the remaining 9,499 are
+  terms defined in another Act, which is normal drafting.
 
 Executable checks found:
 
@@ -176,6 +188,56 @@ into any tagged total, and the tagged totals stand as they are:
   it. Those classes are why the fault count is a candidate list,
   like the divergence rows, and not a verdict.
 
+Definition references at Act-family scope (unit F2, Dec 8,
+2026). This is an executable check, in the same class as
+duplicates and divergences. The kernel-proved local-scope count
+(10,441) stands unchanged; this unit measures how much of it is
+the normal pattern of a term defined in the enabling Act and used
+in its regulations.
+
+- Scope: a term counts as defined if it is defined anywhere in
+  the instrument's Act family: the enabling Act plus all
+  regulations made under it, same language. A regulation made
+  under two Acts belongs to both families.
+- Family map: the `EnablingAuthority` element in each
+  regulation's XML names its enabling Act, with the Act's chapter
+  in a `link` attribute. Of 4,901 English regulations, 4,764 map
+  to an enabling Act (4,762 by the link, 2 by the Act's name
+  where the element carries no link); of 4,901 French
+  regulations, 4,772 map (4,771 by the link, 1 by name). The
+  rest name an Act that is no longer in the index (84 English,
+  76 French: a repealed or renamed Act, named in text with no
+  link) or state an other-than-statutory authority (53 in each
+  language). An unmapped regulation is a family of one.
+- Faults at family scope: 9,499, down 942 from the local-scope
+  10,441. Regulation faults fell from 4,126 to 3,374; Act faults
+  fell from 6,315 to 6,125 (terms an Act uses that are defined
+  in one of its own regulations). By language: 3,187 English,
+  6,312 French.
+- What remains, counted mechanically over all 9,499: 2,945 have
+  the term defined, in the same words, in a different Act
+  family; 6,554 have the term defined nowhere in the language,
+  in the same words. The same-words test understates how many
+  are in fact defined, as the sample shows.
+- What remains, read by hand: a seeded sample of 40 surviving
+  faults (20 English, 20 French) was read in context. 24 are
+  defined-term uses whose text points at a definition in a
+  different Act or instrument ("as defined in section 2 of the
+  Food and Drugs Act", "au sens de la Loi sur les Indiens"): an
+  incorporation by reference, a normal drafting device. 14 are
+  defined in the same instrument or its family in a form the
+  tag-based extraction does not count: a definition stated in a
+  section or subsection instead of a `Definition` element, or
+  the same term in a different string form ("Cosmetics" against
+  the defined "cosmetic"). 1 is a product term of an
+  incorporated CSA standard. 1 is a plain-language use. The
+  sample found no clear drafting error in 40, so 9,499 is an
+  upper bound, not a count of mistakes in the law. The sample,
+  with a verdict and a note on every row, is in
+  [results/f2-remains-sample.csv](results/f2-remains-sample.csv)
+  and
+  [results/f2-remains-verdicts.json](results/f2-remains-verdicts.json).
+
 Full lists, all generated, none hand-written:
 
 - [results/faults-internal.csv](results/faults-internal.csv)
@@ -189,6 +251,16 @@ Full lists, all generated, none hand-written:
   the 12,593 plain-text faults
 - [results/f1-summary.json](results/f1-summary.json):
   plain-text counts by class, and the precision measurement
+- [results/faults-defRefs-family.csv](results/faults-defRefs-family.csv):
+  the 9,499 definition references still at fault at Act-family
+  scope (executable check, unit F2)
+- [results/f2-summary.json](results/f2-summary.json):
+  family-scope counts, family map coverage, and the
+  classification of what remains
+- [results/f2-remains-sample.csv](results/f2-remains-sample.csv)
+  and
+  [results/f2-remains-verdicts.json](results/f2-remains-verdicts.json):
+  the hand-read sample of 40 surviving family-scope faults
 - [results/counts.json](results/counts.json)
 - [results/build-log.txt](results/build-log.txt): the verification
   run, one PASS line per shard
@@ -256,9 +328,19 @@ then build.
 - English/French divergence is structural only. Whether the two
   versions mean the same thing is not checked. That needs the
   rules layer, in both languages.
-- The definition check is local. A term defined in the enabling
-  Act and used in its regulations counts as a fault here. That is
-  the check working as designed, not an error in the law.
+- The kernel-proved definition check is local: a term defined
+  in the enabling Act and used in its regulations counts as a
+  fault there (10,441). Unit F2 reruns the check at Act-family
+  scope as an executable check: 9,499 faults remain. Both
+  scopes are stated wherever the number appears, and the two
+  are never added or blurred. What remains at family scope is
+  mostly not error either: in a hand-read sample of 40, 24
+  point at a definition in a different Act (incorporation by
+  reference) and 14 are defined in the same instrument or
+  family in a form the tag extraction does not count. The
+  family check also compares exact term strings, so a term
+  defined in a different string form ("cosmetic" against a use
+  of "Cosmetics") still counts as a fault.
 - External faults include references to things that are law but
   are not in the federal statute index: the Canada Gazette,
   the Constitution, provincial statutes, and repealed instruments.

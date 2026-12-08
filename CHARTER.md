@@ -176,6 +176,50 @@ files. X posting stays gated on Richardson's review throughout.
   one instrument to the Act family (enabling Act plus its
   regulations). Report the old count (10,441) against the new,
   and what remains.
+  - F2 outcome (Dec 8, 2026): executable layer at
+    tools/family-defs.py. The tool first recomputes the local
+    faults from the parse cache and asserts they match the
+    kernel-proved results/faults-defRefs.csv exactly (10,441);
+    Gen/, CaLaw/, and that file are untouched. Family map from
+    the EnablingAuthority element in each regulation's XML
+    Identification block (XRefExternal link attribute, matched
+    to the same language's Act chapters with the generator's
+    canon(); a link-less XRefExternal matched by normalised Act
+    title as a separate, weaker evidence class). Coverage:
+    EN 4,764 of 4,901 regulations mapped (4,762 by link, 2 by
+    title); FR 4,772 of 4,901 (4,771 by link, 1 by title).
+    Unmapped: EN 137 (84 name a repealed or renamed Act in text
+    with no link, 53 other-than-statutory authority), FR 129
+    (76 and 53); unmapped regulations are families of one. One
+    regulation per language also links to another regulation as
+    an authority; in both cases it sits under the same enabling
+    Act it names, so the link adds nothing, and the tool
+    resolves it by inheriting that regulation's enabling Acts.
+    Families are per instrument, not merged components: a
+    regulation under two Acts belongs to both families, and one
+    Act's family does not absorb the other Act's regulations
+    through it (a union-find draft did merge them, producing a
+    2,427-instrument component; caught and replaced before any
+    number was reported). New count: 9,499 family-scope faults
+    (results/faults-defRefs-family.csv), down 942 from 10,441.
+    Regulation faults 4,126 to 3,374; Act faults 6,315 to 6,125;
+    EN 3,187, FR 6,312. What remains, mechanical over all 9,499:
+    2,945 defined in the same words in a different family;
+    6,554 defined nowhere in the language in the same words.
+    Hand-read seeded sample of 40 survivors (20 EN, 20 FR,
+    results/f2-remains-sample.csv and
+    results/f2-remains-verdicts.json): 24 defined-term uses
+    pointing at a definition in a different Act or instrument
+    (incorporation by reference); 14 defined in the same
+    instrument or family in a form the tag extraction does not
+    count (section or subsection definitions instead of
+    Definition elements, and string variants like "Cosmetics"
+    against "cosmetic"); 1 product term of an incorporated CSA
+    standard; 1 plain-language use. No clear drafting error in
+    the 40, so 9,499 is reported as an upper bound. README and
+    counts.json updated in the same wave: counts.json gained a
+    defRefsFamily key, existing keys byte-identical (pure
+    insertion, verified against the parsed original).
 - F3 External fault classification: the remaining external faults
   classified into provincial statutes, repealed instruments, and
   other named classes; the unclassified remainder shrunk; README

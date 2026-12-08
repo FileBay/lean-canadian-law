@@ -66,5 +66,26 @@
    "bar": 0.95,
    "outcome": "merged"
   }
+ },
+ "defRefsFamily": {
+  "unit": "F2 definition family scope (executable check, tools/family-defs.py)",
+  "local_scope_kernel_proved": 10441,
+  "family_scope_executable": 9499,
+  "drop": 942,
+  "breakdown_family": {
+   "en-acts": 2045,
+   "en-regs": 1142,
+   "fr-acts": 4080,
+   "fr-regs": 2232,
+   "en": 3187,
+   "fr": 6312,
+   "acts": 6125,
+   "regs": 3374
+  },
+  "family_map_coverage": {
+   "en_regs_mapped": 4764,
+   "fr_regs_mapped": 4772,
+   "regs_total_per_language": 4901
+  }
  }
 }
