@@ -212,6 +212,10 @@ then build.
   passes it, the way Lexifina linted a bill before Congress,
   needs the reference layer (done here) plus a bill importer.
   Queued.
+- The French constitutional text is not included. The English
+  Constitution Acts are in; the French HTML consolidation would
+  not download from this network during the build. Queued, and
+  also stated in Sources above.
 
 ## Branding
 

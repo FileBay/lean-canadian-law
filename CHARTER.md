@@ -80,11 +80,24 @@ verifier and a judge in fresh context:
   references, local scope, 10,441.
 - Results: PASS, all generated. Duplicates 840 (executable).
   Divergences 3,329 rows (executable).
-- Build: see results/build-log.txt for the run record.
+- Build: PASS. Library builds; all 128 shards checked,
+  128 PASS lines in results/build-log.txt.
 - Branding: PASS. Maple leaf, flag, banner (SVG and 1280x640 PNG),
-  favicon. Rendered with cairosvg and inspected.
+  favicon. Rendered with cairosvg and inspected. The leaf uses
+  the official flag geometry (commit ce487cf).
 - README: PASS, with the limits section naming every queued item.
 - X drafts: PASS, file only, outside the repo. Nothing posted.
+- Independent verifier: PASS on 10 of 11 items. Recounts match,
+  all 35,244 theorems match its recomputed fault lists,
+  6 shards re-checked exit 0, constitution theorems depend on
+  no axioms, banner render byte-identical. The one FAIL was
+  git cleanliness at verification time (final build log lines
+  and this follow-on section uncommitted), a sequencing item.
+- Judge, fresh context: DONE. All 7 predicate units PASS.
+  The git item ruled not a predicate failure: the close-out
+  commit carries the verdict in VERIFICATION.md, so it cannot
+  precede the verdict. That commit closes the item.
+  VERIFICATION.md in this repo holds the full record.
 
 ## Fix cycles
 
@@ -122,6 +135,47 @@ verifier and a judge in fresh context:
   scaffold commit sits on top. Repo topics could not be set (the
   fine-grained token gets 403 on the topics endpoint): cosmetic,
   accepted.
+
+## Follow-on program (approved Dec 8, 2026, 13:15 EST, in this order)
+
+Registered as the next Steward units. F1 starts as soon as the
+close-out above is on the remote. Each unit: generator/verifier
+separation, one commit per unit with explicit paths, README and
+results updated in the same wave, numbers only from generated
+files. X posting stays gated on Richardson's review throughout.
+
+- F1 Plain-text references: a finder for untagged citations in the
+  law text (patterns like "section 12 of the Criminal Code",
+  "subsection 5(2)", French equivalents), precision measured on a
+  hand-read sample and stated in the repo. Below the stated bar,
+  the finder ships as draft and its faults do not enter the
+  headline counts.
+- F2 Definition family scope: the definition check extended from
+  one instrument to the Act family (enabling Act plus its
+  regulations). Report the old count (10,441) against the new,
+  and what remains.
+- F3 External fault classification: the remaining external faults
+  classified into provincial statutes, repealed instruments, and
+  other named classes; the unclassified remainder shrunk; README
+  breakdown updated.
+- F4 Fault tracing: each proved dangling fault traced to the
+  amending law that introduced it, where the data supports it
+  (fragment amendment dates, HistoricalNote and OriginatingRef,
+  annual statutes 2001 to 2025, point-in-time consolidations from
+  2003). The traced percentage stated honestly, one results row
+  per fault.
+- F5 Bill linting: one real current government bill, amendment
+  instructions hand-encoded, applied in Lean to the affected
+  sections, all checks run, the lint result published in the repo
+  and the bill named in the README.
+- F6 Rules layer pilot, Criminal Code and Income Tax Act only:
+  typed rules (duty, prohibition, permission, power, definition,
+  penalty, exemption), each quoting its source words, an
+  independent second-reading check on a stated sample with a
+  measured agreement rate. The pilot report (rules extracted,
+  sample accuracy, cost per Act, scale or do-not-scale
+  recommendation) is the finish line. The full rules layer does
+  not start under this program.
 
 ## Gaps
 
