@@ -1,0 +1,86 @@
+{
+ "cost_per_act": {
+  "C-46": "32 rules from 14 sections, hand-encoded by one agent with the provisions read in full, in one working session including the tooling; kernel check about 17 seconds. The Act has 1,835 sections.",
+  "I-3.3": "31 rules from 17 sections, same session and method; kernel check about 24 seconds. The Act has 785 sections, several far longer than any in the slice (s. 248 alone carries about 500 definitions in 251,000 characters).",
+  "extrapolation": "At the pilot's depth (full-provision reading, conditions and overrides extracted, every quote mechanically verified), a whole Act is weeks of encoder time, and the first reading's 60 percent rule-level agreement says a full second-reading pass is not optional: budget a second reader over every rule, plus a fix cycle. Encoding cost is dominated by reading and judgement, not by tooling, which runs in seconds."
+ },
+ "mechanical_checks": {
+  "kernel": "Rules/CriminalCode.lean and Rules/IncomeTaxAct.lean check with `lake env lean` (about 17 and 24 seconds): theorems by decide prove unique rule ids, sections exist, provision designations match their sections, quotes present, and every override edge marked encoded resolves to an encoded provision. 12 combination theorems prove named edges exist (for example ITA-20-1 notwithstanding 18(1)(a), 18(1)(b) and 18(1)(h); ITA-241-3 exception to 241(1) and 241(2); ITA-245-4 subjectTo 245(2); CC-25-3 subjectTo 25(4) and 25(5); CC-34-3 exception to 34(1); CC-46-3 notwithstanding 46(1) and 46(2)). No sorry, no native_decide.",
+  "quotes": "Every rule's quote, and every override edge's quoted words, verified by tools/rules_pilot.py as a verbatim substring of the provision's text in the official XML (text layer normalised: tags stripped, whitespace collapsed). All 63 rules pass.",
+  "sections": "Every rule's section verified against the structural layer's body section labels for the chapter. All pass."
+ },
+ "recommendation": "DO NOT SCALE to whole Acts by hand under this program. The pilot's positive results are real: typed encoding with quoted overrides is faithful once second-read (20 of 20 on the sample after one fix cycle), the internal checks are kernel-proved, and combination questions along encoded edges are answerable mechanically. But the first-pass defect rate (8 of 20 sampled rules carried at least one wrong field) means hand encoding only becomes trustworthy with a full independent second reading, and at that combined cost, whole-Act coverage of even one Act is a project of a different size than this program. Scale only if Richardson decides the value justifies it, and then only with: (1) two additions to the typology, an application-gate kind and a saving kind, both forced by named provisions in this slice; (2) a drafted-first-pass workflow where a cheaper pass proposes encodings and the second reading remains human-grade and independent; (3) slice-by-slice publication with the agreement rate stated per slice, as here. The full rules layer remains gated on Richardson's decision on this report.",
+ "representation": {
+  "choice": "A rule is data, not a formula: kind, actor, a one-paragraph statement in our words, a conditions list, override edges, and a verbatim quote. Overrides are edges that quote their words and name their target; nothing is deleted or flattened. A target outside the slice (another Act, a whole Part, a fact, a subject matter, a power) is carried with targetEncoded false; the kernel proves every edge marked encoded resolves inside the slice.",
+  "limits": [
+   "The seven-kind typology has no application-gate kind. ITA-245(4) is the counterexample: it conditions whether another provision operates. It is carried as a definition of reach under the scope convention (as at CC-8-1 and CC-8-2); the re-reader judged that right under the convention and recorded that this rule should be the first moved if a gate kind is added. CC-9's saving (a 'does not affect' clause) likewise has no dedicated kind and is carried as an exception edge.",
+   "Combination checks are trustworthy only along encoded-to-encoded edges. 16 of 29 edges aim outside the slice and cannot be machine-followed; a check that ignored that would overstate what the encoding knows.",
+   "Chapeau-only encodings (ITA-8-1, ITA-20-1) encode the permission and its override, but not the listed amounts, so no membership question ('is this expense in the list?') can be checked.",
+   "Some provisions are encoded from part of their text by design and say so in their statements (CC-46(2) quote carries the chapeau and paragraph (a); ITA-117(2) quote carries the first bracket; ITA-153-1 quote carries the operative tail). The second reading judged those statements against the full provisions.",
+   "Meaning-level content (what counts as 'reasonable grounds', whether a condition is met on given facts) is not represented. The pilot tests faithful encoding, not automated legal reasoning."
+  ]
+ },
+ "rules_extracted": {
+  "C-46": {
+   "by_kind": {
+    "definition": 11,
+    "exemption": 1,
+    "penalty": 6,
+    "permission": 4,
+    "prohibition": 10
+   },
+   "override_edges": 14,
+   "override_edges_with_encoded_target": 5,
+   "rules": 32,
+   "sections_covered": 14,
+   "sections_in_act": 1835
+  },
+  "I-3.3": {
+   "by_kind": {
+    "definition": 13,
+    "duty": 6,
+    "exemption": 1,
+    "penalty": 2,
+    "permission": 2,
+    "power": 1,
+    "prohibition": 6
+   },
+   "override_edges": 15,
+   "override_edges_with_encoded_target": 8,
+   "rules": 31,
+   "sections_covered": 17,
+   "sections_in_act": 785
+  },
+  "total_override_edges": 29,
+  "total_rules": 63
+ },
+ "scope": "A named bounded slice of two Acts, not whole Acts. Criminal Code (C-46): ss. 2 (3 definitions), 8, 9, 19, 21, 22, 25, 34, 46, 47, 235, 264, 380, 718. Income Tax Act (I-3.3): ss. 2, 4, 8(1) chapeau, 9, 18(1)(a)/(b)/(h), 20(1) chapeau, 38(a), 104(2), 117(2), 152(1), 153(1), 163, 230(1), 231.1, 241, 245, 248(1) (2 terms). Slice chosen to cover every rule kind and every override kind in the typology.",
+ "second_reading": {
+  "after_fix_cycle": {
+   "conditions": "20 of 20",
+   "kind": "20 of 20",
+   "note": "A fresh re-reader re-judged the 8 corrected rules; all 16 originally wrong fields are now right and no fix introduced a new defect. The other 12 rules' verdicts stand.",
+   "overrides": "20 of 20",
+   "rule_level_agreement": "20 of 20",
+   "statement": "20 of 20"
+  },
+  "defects_found_by_first_reading": [
+   "Omitted operative branch: CC-9's statement dropped the 'or discharged under section 730' branch of the prohibition; ITA-153-1's statement dropped the prescribed-person / designated-financial-institution remittance branch.",
+   "Omitted second half of a provision: ITA-104-2 covered only the single-trust deeming and missed the multi-trust aggregation deeming in the same subsection (statement, conditions, overrides all incomplete).",
+   "Missing main condition: CC-34-3's conditions listed only the 'unless' clause, not the law-enforcement trigger that brings the carve-back into play.",
+   "Saving misfiled: CC-9's contempt-of-court saving was recorded as a condition; it is a carve-out and now carries an exception edge.",
+   "Over-compressed paraphrase: ITA-241-3's 'another taxing Act or law' dropped the source's qualifiers (an Act of Parliament or a provincial law providing for the imposition or collection of a tax or duty).",
+   "Kind errors: CC-46(3) (an operative liability extension) carried as definition; ITA-245(4) (the GAAR application gate) carried as exemption, which invented an exempt class.",
+   "Mis-sited override edge: the GAAR gate edge sat on ITA-245(2) quoting words that appear only in s. 245(4). It now sits on ITA-245-4 quoting its own opening words, and ITA-245-4 is carried as a definition (of the reach of s. 245(2)) under the scope-provision convention."
+  ],
+  "first_reading": {
+   "conditions": "15 of 20",
+   "kind": "18 of 20",
+   "overrides": "16 of 20",
+   "rule_level_agreement": "12 of 20 (60 percent)",
+   "statement": "15 of 20"
+  },
+  "method": "Stratified sample of 20 rules (10 per Act, results/f6-sample.csv), drawn to cover all seven rule kinds and all five override kinds. An independent reader who did not encode the rules re-read the full text of each sampled provision in the official XML and judged four fields per rule: kind, statement, conditions, overrides. A rule agrees only if all four fields are right."
+ },
+ "unit": "F6 rules-layer pilot (hand-encoded typed rules, CaLaw/Rules.lean + Rules/CriminalCode.lean + Rules/IncomeTaxAct.lean; data and checks in tools/rules_pilot.py)"
+}

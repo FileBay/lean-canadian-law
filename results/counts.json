@@ -220,5 +220,54 @@
    "changes": "Citizenship former-name entry corrected to repealedInstrument (30 rows moved federalActByName -> repealedInstrument); territory-ordinance-context guard added before the treaty-implementation rule (5 rows carry the rule, 3 changed class: the Tlicho rows in T-11.3, otherFederalInstrument -> provincialStatute); judged sample frozen in the tool so later cycles refresh it in place instead of redrawing.",
    "verification": "Independent close-out verifier: all 46 former-name entries checked, 8 claimed current titles all in the index; territory guard and foreign-marker guard re-checked over the full pool (0 guard failures); hand-judged stratified sample of 60 fix-affected rows, 57 right (95.0 percent); the 3 wrong rows it found are the citizenship rows and the Tlicho row this cycle fixes. No row of the judged 145 sample changed class or rule in this cycle (checked row by row), so its 130 of 145 stands."
   }
+ },
+ "f6": {
+  "unit": "F6 rules-layer pilot (hand-encoded typed rules; CaLaw/Rules.lean, Rules/CriminalCode.lean, Rules/IncomeTaxAct.lean; tools/rules_pilot.py; full report in results/f6-summary.json)",
+  "rules_total": 63,
+  "by_act": {
+   "C-46": {
+    "rules": 32,
+    "sections_covered": 14,
+    "sections_in_act": 1835,
+    "by_kind": {
+     "definition": 11,
+     "permission": 4,
+     "prohibition": 10,
+     "exemption": 1,
+     "penalty": 6
+    },
+    "override_edges": 14,
+    "override_edges_with_encoded_target": 5
+   },
+   "I-3.3": {
+    "rules": 31,
+    "sections_covered": 17,
+    "sections_in_act": 785,
+    "by_kind": {
+     "definition": 13,
+     "duty": 6,
+     "permission": 2,
+     "prohibition": 6,
+     "penalty": 2,
+     "power": 1,
+     "exemption": 1
+    },
+    "override_edges": 15,
+    "override_edges_with_encoded_target": 8
+   }
+  },
+  "checks": "every quote and override-words string verified verbatim against the official XML by tools/rules_pilot.py; both slice files kernel-check with lake env lean (theorems by decide: unique ids, sections exist, provisions match sections, quotes present, overrides resolve, 12 combination edge theorems); no sorry, no native_decide",
+  "second_reading": {
+   "sample": "20 rules, stratified (results/f6-sample.csv)",
+   "first_reading_rule_level_agreement": "12 of 20",
+   "after_fix_cycle_rule_level_agreement": "20 of 20",
+   "after_fix_cycle_fields": {
+    "kind": "20 of 20",
+    "statement": "20 of 20",
+    "conditions": "20 of 20",
+    "overrides": "20 of 20"
+   }
+  },
+  "recommendation": "do not scale to whole Acts by hand; full rules layer gated on Richardson's decision (see results/f6-summary.json)"
  }
 }

@@ -355,6 +355,54 @@ files. X posting stays gated on Richardson's review throughout.
     the scale decision; F4 and F5 follow in that order,
     unchanged in scope. The unit list below keeps its original
     numbering; the run order from here is F6, F4, F5.
+- F6 outcome (rules pilot, Dec 8, 2026; run second under the
+  reorder, ahead of F4 and F5): hand-encoded typed rules for a
+  bounded slice of the Criminal Code (32 rules, 14 sections)
+  and the Income Tax Act (31 rules, 17 sections), 63 rules and
+  29 override edges in all. Core types at CaLaw/Rules.lean;
+  the encodings are data in tools/rules_pilot.py, rendered to
+  Rules/CriminalCode.lean and Rules/IncomeTaxAct.lean, and
+  exported to results/f6-rules.json. Representation: a rule is
+  data, not a formula (kind, actor, statement in our words,
+  conditions, override edges, verbatim quote). Overrides are
+  edges quoting their words; targets outside the slice are
+  marked unencoded (16 of 29 edges); the kernel proves every
+  edge marked encoded resolves (13 edges). Checks: the tool
+  verifies every quote and every override's words as a
+  verbatim substring of the provision's XML text, and every
+  section against the structural layer (all pass); both slice
+  files kernel-check by decide (unique ids, sections exist,
+  provisions match sections, quotes present, overrides
+  resolve, 12 combination theorems, including ITA-20-1's
+  notwithstanding edges to 18(1)(a), (b) and (h)). No sorry,
+  no native_decide. Second reading: stratified sample of 20
+  rules (results/f6-sample.csv), judged on kind, statement,
+  conditions, overrides against the full provisions. First
+  reading: 12 of 20 rules right on all fields (kind 18,
+  statement 15, conditions 15, overrides 16). Defects: an
+  omitted discharge branch (CC-9), a whole second deeming
+  missed (ITA-104-2), a missing trigger condition (CC-34-3),
+  a saving filed as a condition (CC-9), an over-compressed
+  paraphrase (ITA-241-3), two kind errors (CC-46-3 as
+  definition, ITA-245-4 as exemption), and the GAAR gate edge
+  recorded on the wrong provision (on ITA-245-2 quoting
+  s. 245(4)'s words). Fix cycle: all corrected; the gate edge
+  now sits on ITA-245-4, which is carried as a definition (of
+  the reach of s. 245(2)) under the scope convention. A fresh
+  re-reader judged the 8 corrected rules: all 16 wrong fields
+  now right, no new defects, sample totals 20 of 20 on every
+  field. Recorded strain: the seven-kind typology has no
+  application-gate kind and no saving kind; ITA-245-4 is the
+  named counterexample for the first, CC-9's saving for the
+  second. Pilot report (results/f6-summary.json): rules
+  extracted, agreement before and after, cost per Act, and
+  the recommendation: DO NOT SCALE to whole Acts by hand; the
+  first-pass defect rate makes a full independent second
+  reading mandatory, and at that combined cost whole-Act
+  coverage is a project of a different size. The full rules
+  layer does not start under this program; it waits on
+  Richardson's decision on this report. Verdicts of both
+  readings are kept with the run records outside the repo.
 - F4 Fault tracing: each proved dangling fault traced to the
   amending law that introduced it, where the data supports it
   (fragment amendment dates, HistoricalNote and OriginatingRef,
@@ -377,8 +425,11 @@ files. X posting stays gated on Richardson's review throughout.
 ## Gaps
 
 - Fixed: all of the fix cycles above.
-- Queued: rules layer; meaning-level EN/FR comparison; untagged
-  references; fault tracing to amending laws; bill linting;
-  French constitutional text. Each is named in the README Limits.
+- Queued: full rules layer (the F6 pilot is done and recommends
+  against scaling by hand; the layer itself waits on
+  Richardson's decision on the pilot report); meaning-level
+  EN/FR comparison; fault tracing to amending laws (F4, next);
+  bill linting (F5); French constitutional text. Each is named
+  in the README Limits.
 - Accepted: repo topics unset (token permission); the definition
   check's local-scope design (documented, not a defect).

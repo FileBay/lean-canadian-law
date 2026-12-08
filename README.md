@@ -368,6 +368,49 @@ The current sample is in
 with a note on every wrong row, are in
 [results/f3-sample-verdicts.json](results/f3-sample-verdicts.json).
 
+### F6: the rules layer, piloted on two Acts
+
+Unit F6 hand-encoded typed rules for a bounded slice of the
+Criminal Code and the Income Tax Act: 63 rules (32 and 31),
+each with its kind (duty, prohibition, permission, power,
+definition, penalty, exemption), a statement in our words, the
+provision's conditions, its override edges, and a verbatim
+quote of the source words. Overrides are edges, not deletions:
+a provision that says "subject to", "notwithstanding", "for
+greater certainty" or "except" keeps its own rule, and the edge
+names the target and quotes the override words. A target
+outside the slice (another Act, a whole Part, a fact, a subject
+matter) is marked as such; of 29 edges, 13 land on an encoded
+provision. Every quote is verified mechanically against the
+official XML, and both slice files kernel-check in Lean:
+unique ids, sections exist in the structural layer, overrides
+marked encoded resolve, and 12 combination theorems over the
+encoding (the Income Tax Act's s. 20(1) permission, for
+example, carries notwithstanding edges to the three s. 18(1)
+prohibitions it overrides by name). The Criminal Code slice is
+ss. 2, 8, 9, 19, 21, 22, 25, 34, 46, 47, 235, 264, 380 and
+718; the Income Tax Act slice is ss. 2, 4, 8(1), 9, 18(1),
+20(1), 38, 104(2), 117(2), 152(1), 153(1), 163, 230(1),
+231.1, 241, 245 and 248(1).
+
+An independent second reader re-read a stratified sample of
+20 rules against the full provisions. First reading: 12 of 20
+rules right on every field (kind 18 of 20, statement 15 of 20,
+conditions 15 of 20, overrides 16 of 20). The defects were
+concrete: an omitted discharge branch in CC s. 9, the second
+deeming in ITA s. 104(2) missed entirely, a missing trigger
+condition in CC s. 34(3), a saving filed as a condition, two
+kind errors, and the GAAR gate edge recorded on the wrong
+provision. After one fix cycle, a fresh re-reading judged all
+20 rules right on all four fields. The pilot report
+([results/f6-summary.json](results/f6-summary.json)) gives the
+full account, the cost per Act, and the recommendation: do
+not scale to whole Acts by hand. The encoding becomes
+trustworthy only with a full independent second reading, and
+at that combined cost whole-Act coverage is a project of a
+different size. The full rules layer does not start without
+Richardson's decision on that report.
+
 Full lists, all generated, none hand-written:
 
 - [results/faults-internal.csv](results/faults-internal.csv)
@@ -404,6 +447,15 @@ Full lists, all generated, none hand-written:
   the hand-read stratified sample of 145 classified rows
   (the first run's verdicts are in
   results/f3-sample-verdicts-run1.json)
+- [results/f6-rules.json](results/f6-rules.json):
+  the 63 hand-encoded rules of the F6 pilot, with quotes,
+  conditions and override edges
+- [results/f6-sample.csv](results/f6-sample.csv):
+  the 20-rule stratified sample the second reading judged
+- [results/f6-summary.json](results/f6-summary.json):
+  the F6 pilot report: counts, agreement before and after the
+  fix cycle, cost per Act, representation limits, and the
+  scale recommendation
 - [results/counts.json](results/counts.json)
 - [results/build-log.txt](results/build-log.txt): the verification
   run, one PASS line per shard
@@ -454,11 +506,15 @@ then build.
 
 ## Limits, stated plainly
 
-- The rules layer is NOT done. Lexifina also turned each section's
-  words into typed rules (duties, permissions, definitions,
-  penalties; 2.2 million for the US) and compared rules for
-  conflicts. Nothing like that is in this repo. What is here is
-  structure and references.
+- The rules layer is piloted, not done. Lexifina turned each
+  section's words into typed rules (duties, permissions,
+  definitions, penalties; 2.2 million for the US) and compared
+  rules for conflicts. Unit F6 (see Results) hand-encoded 63
+  rules for a slice of two Acts and proved the encoding
+  faithful on a second-read sample; the other 5,872
+  instruments have no rules layer, and the pilot's own report
+  recommends against scaling by hand. What the whole corpus
+  has is structure and references.
 - References in plain text are covered by an executable check,
   not by proof (unit F1, see Results). The kernel-proved checks
   cover only tagged references (`XRefInternal`, `XRefExternal`,
@@ -493,9 +549,11 @@ then build.
   stated in the F3 block above, and one F3 class
   (otherFederalInstrument, 56 percent on its sample) is a
   rough grouping, not a precise one.
-- Tracing a fault to the law that introduced it is not done.
-  The XML carries amendment dates per fragment, so it is possible;
-  it is queued, with the rules layer, as the next project.
+- Tracing a fault to the law that introduced it is not done
+  yet. The XML carries amendment dates per fragment and the
+  annual statutes are in the source data, so it is possible;
+  it is unit F4 of the follow-on program, next after the F6
+  pilot.
 - Bill linting is not done. Checking a bill before Parliament
   passes it, the way Lexifina linted a bill before Congress,
   needs the reference layer (done here) plus a bill importer.
