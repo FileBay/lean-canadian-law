@@ -1,0 +1,28 @@
+{
+ "instruments": {
+  "en-acts": 973,
+  "en-regs": 4901,
+  "fr-acts": 973,
+  "fr-regs": 4901
+ },
+ "sections": 266332,
+ "subdivisions": 987199,
+ "internalRefs": 56622,
+ "externalRefs": 137694,
+ "defRefs": 13322,
+ "faults": {
+  "internal": 2652,
+  "external": 30537,
+  "defRefs": 10441,
+  "externalMissingLink": 25439,
+  "duplicates": 840,
+  "externalBreakdown": {
+   "missingLink": 25439,
+   "gazette": 4354,
+   "const": 542,
+   "notInIndex": 202
+  }
+ },
+ "divergences": 3329,
+ "shards": 128
+}

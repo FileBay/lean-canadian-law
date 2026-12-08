@@ -61,11 +61,17 @@ Three layers, in order.
    - definition references whose term is not defined in the same
      instrument (local scope only, see Limits)
    
-   The external check carries each chapter's index position beside
-   the chapter name. The kernel then does one list lookup and one
-   string comparison per reference. A scan of the whole index per
-   reference ran out of memory on the Criminal Code; the position
-   form checks the same fact and finishes.
+   Each reference carries its target's position in the list it
+   must be found in: the instrument's own section labels, the
+   federal chapter index, or the instrument's defined terms. The
+   kernel then does one list lookup and one string comparison per
+   reference, and the theorem proves the stated fault list is
+   exactly right. The scan form (search the whole list for every
+   reference) ran out of memory on the Criminal Code's external
+   references and on the Income Tax Act's definition references;
+   the position form checks the same facts and finishes. The
+   Income Tax Act shard, the heaviest, checks in about two and a
+   half minutes on this machine.
    Chapter names in `link` attributes are spelled several ways in
    the XML (`C.R.C.,_c._945` in a link, `C.R.C., c. 945` in the
    index; `SOR-87-19` in a link, `SOR/87-19` in the index). The
@@ -89,13 +95,20 @@ builds the library, then checks one shard at a time.
 Faults the kernel-proved checks found, both languages combined:
 
 - Internal references pointing nowhere: 2,652
-- External references not resolving to the federal index: 30,537
-  - of which the tag carries no link at all: 25,439
-  - of which the link is `gazette` (a Canada Gazette reference,
-    not an instrument): 4,354
-  - of which the link is `const` (a constitutional reference,
-    not in the statute index): 542
-  - of which the chapter is simply not in the index: 202
+- External references not resolving to the federal index: 30,537.
+  Read the breakdown before quoting this number. Most of it is
+  not an error in the law:
+  - the tag carries no link at all: 25,439. That is a gap in the
+    XML tagging, not a proved dangling reference. The words cite
+    something; the tag does not say what, so the check cannot
+    resolve it.
+  - the link is `gazette`: 4,354. A Canada Gazette reference,
+    outside the statute index by design, not an error.
+  - the link is `const`: 542. A constitutional reference, also
+    outside the statute index by design, not an error.
+  - the chapter is named and is simply not in the index: 202.
+    These, with the 2,652 internal faults above, are the closest
+    thing here to proved dangling references.
 - Definition references to a term not defined in the same
   instrument: 10,441. Read the Limits section before using this
   number: many are terms defined in another instrument, which is
