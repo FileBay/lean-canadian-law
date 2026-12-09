@@ -1,0 +1,2162 @@
+{
+ "run": {
+  "role": "cross-family judge (Layer 4)",
+  "modelFamily": "Google",
+  "model": "google/gemini-4-neon",
+  "via": "OpenRouter chat helper (custom.openrouter-chat/bin/or_chat.py)",
+  "date": "2026-12-09",
+  "block": "ita-cwb",
+  "sourceVersion": "Income Tax Act as consolidated 2026-10-30 (lims point-in-time date 2026-06-18), from the src-data/laws-lois-xml snapshot 855cdfc (2026-11-16) held in the repo tree; packets quote that text",
+  "scope": "31 of 41 rules, 248 of 328 fields, judged field by field against the provision text in each rule's packet",
+  "methodNote": "The judge was instructed to judge only against the statutory text in its packet. Many packets carry the smallest XML unit containing the rule's quote (a single paragraph of the provision the rule encodes), which produced packet-fragment flags; every disagreement was therefore adjudicated against the full provision text in the official XML before being counted as a defect."
+ },
+ "totals": {
+  "rulesJudged": 31,
+  "rulesTotal": 41,
+  "fieldsJudged": 248,
+  "ok": 171,
+  "wrong": 74,
+  "missing": 3,
+  "rawFieldErrorRatePercent": 31.05,
+  "adjudicatedRealDefects": 2,
+  "adjudicatedFieldErrorRatePercent": 0.81,
+  "byField": {
+   "kind": {
+    "ok": 18,
+    "wrong": 13,
+    "missing": 0
+   },
+   "actor": {
+    "ok": 18,
+    "wrong": 13,
+    "missing": 0
+   },
+   "statement": {
+    "ok": 14,
+    "wrong": 17,
+    "missing": 0
+   },
+   "conditions": {
+    "ok": 15,
+    "wrong": 16,
+    "missing": 0
+   },
+   "overrides": {
+    "ok": 22,
+    "wrong": 9,
+    "missing": 0
+   },
+   "formula": {
+    "ok": 31,
+    "wrong": 0,
+    "missing": 0
+   },
+   "amounts": {
+    "ok": 30,
+    "wrong": 1,
+    "missing": 0
+   },
+   "defLinks": {
+    "ok": 23,
+    "wrong": 5,
+    "missing": 3
+   }
+  }
+ },
+ "goldenCrossCheck": {
+  "status": "not completed",
+  "detail": "The golden packet (statutory formulas for ss. 122.7(2), 122.7(3), 122.72(1), 122.72(3) and the 9 expected amounts) was sent in the completed driver run and re-sent once in this completion run; the model returned an empty response (\"None\") both times. No substitute model was used. The 9 golden amounts stand on the stage 1 record (independently computed, reproduced exactly by evaluation in Lean), not on this judge."
+ },
+ "perRule": {
+  "CWB-122.7-1.1": {
+   "kind": {
+    "verdict": "ok",
+    "reason": "-",
+    "correctValue": "-"
+   },
+   "actor": {
+    "verdict": "wrong",
+    "reason": "The text states that only an individual may determine (and, if so, shall determine) the amounts; the eligible spouse is not an actor but only a person for whom the amounts are determined, if applicable.",
+    "correctValue": "an individual"
+   },
+   "statement": {
+    "verdict": "ok",
+    "reason": "-",
+    "correctValue": "-"
+   },
+   "conditions": {
+    "verdict": "ok",
+    "reason": "-",
+    "correctValue": "-"
+   },
+   "overrides": {
+    "verdict": "ok",
+    "reason": "-",
+    "correctValue": "-"
+   },
+   "formula": {
+    "verdict": "ok",
+    "reason": "-",
+    "correctValue": "-"
+   },
+   "amounts": {
+    "verdict": "ok",
+    "reason": "-",
+    "correctValue": "-"
+   },
+   "defLinks": {
+    "verdict": "ok",
+    "reason": "-",
+    "correctValue": "-"
+   }
+  },
+  "CWB-122.7-1.2": {
+   "kind": {
+    "verdict": "ok",
+    "reason": "-",
+    "correctValue": "-"
+   },
+   "actor": {
+    "verdict": "ok",
+    "reason": "-",
+    "correctValue": "-"
+   },
+   "statement": {
+    "verdict": "ok",
+    "reason": "-",
+    "correctValue": "-"
+   },
+   "conditions": {
+    "verdict": "ok",
+    "reason": "-",
+    "correctValue": "-"
+   },
+   "overrides": {
+    "verdict": "ok",
+    "reason": "-",
+    "correctValue": "-"
+   },
+   "formula": {
+    "verdict": "ok",
+    "reason": "-",
+    "correctValue": "-"
+   },
+   "amounts": {
+    "verdict": "ok",
+    "reason": "-",
+    "correctValue": "-"
+   },
+   "defLinks": {
+    "verdict": "missing",
+    "reason": "Text explicitly references the definition of \"Indigenous governing body (as defined in section 2 of the Children\u2019s Special Allowances Act)\", which is omitted from defLinks.",
+    "correctValue": "Add definition link for \"Indigenous governing body\" (section 2 of the Children's Special Allowances Act) alongside CWB-D-EDEP, CWB-D-EIND, and CWB-D-PARENT-252."
+   }
+  },
+  "CWB-122.7-1.3a": {
+   "kind": {
+    "verdict": "ok",
+    "reason": "-",
+    "correctValue": "-"
+   },
+   "actor": {
+    "verdict": "ok",
+    "reason": "-",
+    "correctValue": "-"
+   },
+   "statement": {
+    "verdict": "wrong",
+    "reason": "Adds a scope restriction (\"For the purposes of subsections 122.7(2) and (3)\") and an explanatory label (\"This is the secondary earner exemption for the lower-earning spouse\") not present in the provided statutory text",
+    "correctValue": "If an eligible individual had an eligible spouse for a taxation year and the eligible individual's working income for the year was less than the eligible spouse's working income for the year, the eligible individual's adjusted net income for the year is deemed to be the amount, if any, by which the eligible individual's adjusted net income for the year (determined without reference to subsection 122.7(1.3)) exceeds the lesser of the eligible individual's working income for the year and $14,000."
+   },
+   "conditions": {
+    "verdict": "wrong",
+    "reason": "Includes a condition (\"Applies only for the purposes of subsections 122.7(2) and (3)\") that does not appear in the provided statutory text",
+    "correctValue": "[\"The eligible individual had an eligible spouse for the taxation year\", \"The eligible individual's working income for the year was less than the eligible spouse's working income for the year\", \"The starting adjusted net income is determined without reference to subsection 122.7(1.3)\"]"
+   },
+   "overrides": {
+    "verdict": "wrong",
+    "reason": "The override note restricts the deeming rule to \"for subsections (2) and (3) only\", which is not stated in the provided statutory text",
+    "correctValue": "note: \"Deemed adjusted net income replaces the amount otherwise determined.\""
+   },
+   "formula": {
+    "verdict": "ok",
+    "reason": "-",
+    "correctValue": "-"
+   },
+   "amounts": {
+    "verdict": "ok",
+    "reason": "-",
+    "correctValue": "-"
+   },
+   "defLinks": {
+    "verdict": "ok",
+    "reason": "-",
+    "correctValue": "-"
+   }
+  },
+  "CWB-122.7-1.3b": {
+   "kind": {
+    "verdict": "ok",
+    "reason": "-",
+    "correctValue": "-"
+   },
+   "actor": {
+    "verdict": "ok",
+    "reason": "-",
+    "correctValue": "-"
+   },
+   "statement": {
+    "verdict": "wrong",
+    "reason": "Adds a scope restriction (\"For the purposes of subsections 122.7(2) and (3)\") and extra-textual commentary (\"This is the secondary earner exemption...\") not present in the provided statutory text.",
+    "correctValue": "If an eligible individual had an eligible spouse for a taxation year and the eligible individual's working income for the year was greater than or equal to the eligible spouse's working income for the year, the eligible spouse's adjusted net income for the year is deemed to be the amount, if any, by which the eligible spouse's adjusted net income for the year (determined without reference to this subsection) exceeds the lesser of the eligible spouse's working income for the year and $14,000."
+   },
+   "conditions": {
+    "verdict": "wrong",
+    "reason": "Includes the condition \"Applies only for the purposes of subsections 122.7(2) and (3)\", which is not in the provided statutory text.",
+    "correctValue": "[\"The eligible individual had an eligible spouse for the taxation year\", \"The eligible individual's working income for the year was greater than or equal to the eligible spouse's working income for the year\", \"The starting adjusted net income is determined without reference to subsection 122.7(1.3)\"]"
+   },
+   "overrides": {
+    "verdict": "wrong",
+    "reason": "The override note states the deemed adjusted net income applies \"for subsections (2) and (3) only\", a restriction not present in the provided statutory text.",
+    "correctValue": "Same override entry but with note \"Deemed adjusted net income replaces the amount otherwise determined (without reference to this subsection).\""
+   },
+   "formula": {
+    "verdict": "ok",
+    "reason": "-",
+    "correctValue": "-"
+   },
+   "amounts": {
+    "verdict": "ok",
+    "reason": "-",
+    "correctValue": "-"
+   },
+   "defLinks": {
+    "verdict": "ok",
+    "reason": "-",
+    "correctValue": "-"
+   }
+  },
+  "CWB-122.7-10a": {
+   "kind": {
+    "verdict": "wrong",
+    "reason": "Provided text contains only a conditional selection clause and no application-gate language",
+    "correctValue": "conditional selection (not established as applicationGate by provided text)"
+   },
+   "actor": {
+    "verdict": "wrong",
+    "reason": "Provided text does not mention \"eligible individuals\", claiming a child, \"eligible dependant\", or \"the child\"",
+    "correctValue": "the individuals; the agreed upon individual"
+   },
+   "statement": {
+    "verdict": "wrong",
+    "reason": "Statement adds content absent from the provided text (subsections 122.7(2) and (3), a child, subsection 122.7(10), eligible dependant, eligible individual, taxation year, and deeming)",
+    "correctValue": "If the individuals agree, the agreed upon individual."
+   },
+   "conditions": {
+    "verdict": "wrong",
+    "reason": "First two conditions (applying subsections (2) and (3) only; child being an eligible dependant of more than one eligible individual for the taxation year) are absent from the provided text",
+    "correctValue": "[\"if the individuals agree\"]"
+   },
+   "overrides": {
+    "verdict": "wrong",
+    "reason": "Both overrides and their quoted words (\"the child is deemed only to be an eligible dependant of\" and \"would be, but for this subsection, an eligible dependant of more than one eligible individual for a taxation year\") are absent from the provided text",
+    "correctValue": "[]"
+   },
+   "formula": {
+    "verdict": "ok",
+    "reason": "-",
+    "correctValue": "-"
+   },
+   "amounts": {
+    "verdict": "ok",
+    "reason": "-",
+    "correctValue": "-"
+   },
+   "defLinks": {
+    "verdict": "wrong",
+    "reason": "Provided text does not use the terms \"eligible dependant\" (CWB-D-EDEP) or \"eligible individual\" (CWB-D-EIND)",
+    "correctValue": "[]"
+   }
+  },
+  "CWB-122.7-10b": {
+   "kind": {
+    "verdict": "wrong",
+    "reason": "The provided text states a fallback ministerial designation rather than an application gate.",
+    "correctValue": "ministerial designation"
+   },
+   "actor": {
+    "verdict": "wrong",
+    "reason": "The provided text mentions only \"the individual\" and \"the Minister\", not eligible individuals claiming a child as an eligible dependant or a child.",
+    "correctValue": "the individual and the Minister"
+   },
+   "statement": {
+    "verdict": "wrong",
+    "reason": "The statement imports content absent from the provided text (subsections 122.7(2), (3), and (10), a child, eligible dependant, eligible individuals, taxation year, non-agreement, and deeming).",
+    "correctValue": "In any other case, the individual designated by the Minister."
+   },
+   "conditions": {
+    "verdict": "wrong",
+    "reason": "None of the three listed conditions appear in the provided text; the only condition stated in the text is \"in any other case\".",
+    "correctValue": "[\"in any other case\"]"
+   },
+   "overrides": {
+    "verdict": "wrong",
+    "reason": "Both overrides quote wording (\"the child is deemed only to be an eligible dependant of\" and \"would be, but for this subsection, an eligible dependant of more than one eligible individual for a taxation year\") that does not exist in the provided text, which contains no deeming or exception language.",
+    "correctValue": "[]"
+   },
+   "formula": {
+    "verdict": "ok",
+    "reason": "-",
+    "correctValue": "-"
+   },
+   "amounts": {
+    "verdict": "ok",
+    "reason": "-",
+    "correctValue": "-"
+   },
+   "defLinks": {
+    "verdict": "wrong",
+    "reason": "Neither \"eligible dependant\" (CWB-D-EDEP) nor \"eligible individual\" (CWB-D-EIND) appears in the provided text, which refers only to \"the individual\" and \"the Minister\".",
+    "correctValue": "[]"
+   }
+  },
+  "CWB-122.7-11a": {
+   "kind": {
+    "verdict": "ok",
+    "reason": "-",
+    "correctValue": "-"
+   },
+   "actor": {
+    "verdict": "wrong",
+    "reason": "The provided statutory text only refers to \"the individual\" and does not mention becoming bankrupt in a particular calendar year.",
+    "correctValue": "the individual"
+   },
+   "statement": {
+    "verdict": "wrong",
+    "reason": "The statement adds \"For the purpose of this Subdivision, if an individual becomes bankrupt in a particular calendar year,\" which is not in the provided statutory text.",
+    "correctValue": "Notwithstanding subsection 128(2), any reference to the taxation year of the individual (other than in this subsection) is deemed to be a reference to the particular calendar year."
+   },
+   "conditions": {
+    "verdict": "wrong",
+    "reason": "The first two conditions (\"The individual becomes bankrupt in a particular calendar year\" and \"Applies for the purpose of this Subdivision\") do not appear in the provided statutory text.",
+    "correctValue": "[\"The deeming does not apply to references in this subsection (122.7(11))\"]"
+   },
+   "overrides": {
+    "verdict": "wrong",
+    "reason": "The notes on both overrides add claims not supported by the provided statutory text (\"bankruptcy taxation-year rules in subsection 128(2)\" and \"throughout the Subdivision\").",
+    "correctValue": "Notwithstanding override targeting subsection 128(2) and deeming of any reference to the taxation year of the individual (other than in this subsection) to be a reference to the particular calendar year, without notes referencing bankruptcy or the Subdivision."
+   },
+   "formula": {
+    "verdict": "ok",
+    "reason": "-",
+    "correctValue": "-"
+   },
+   "amounts": {
+    "verdict": "ok",
+    "reason": "-",
+    "correctValue": "-"
+   },
+   "defLinks": {
+    "verdict": "ok",
+    "reason": "-",
+    "correctValue": "-"
+   }
+  },
+  "CWB-122.7-11b": {
+   "kind": {
+    "verdict": "wrong",
+    "reason": "The statutory text states a deeming rule (\"is deemed to include\") modifying the amounts for a taxation year rather than defining a term.",
+    "correctValue": "deeming"
+   },
+   "actor": {
+    "verdict": "wrong",
+    "reason": "The statutory text refers only to \"the individual\" and makes no mention of becoming bankrupt in a particular calendar year.",
+    "correctValue": "the individual"
+   },
+   "statement": {
+    "verdict": "wrong",
+    "reason": "The statement adds \"For the purpose of this Subdivision\", \"if an individual becomes bankrupt in a particular calendar year\", and \"so the full calendar year's amounts are combined\", none of which appear in the statutory text.",
+    "correctValue": "The individual\u2019s working income and adjusted net income for the taxation year ending on December 31 of the particular calendar year is deemed to include the individual\u2019s working income and adjusted net income for the taxation year that begins on January 1 of the particular calendar year."
+   },
+   "conditions": {
+    "verdict": "wrong",
+    "reason": "Neither \"The individual becomes bankrupt in a particular calendar year\" nor \"Applies for the purpose of this Subdivision\" appears in the statutory text.",
+    "correctValue": "[]"
+   },
+   "overrides": {
+    "verdict": "wrong",
+    "reason": "The override note refers to \"Pre- and post-bankruptcy stub-year amounts\", which is not supported by the statutory text.",
+    "correctValue": "Deeming override targeting \"working income and adjusted net income for the taxation year ending on December 31 of the particular calendar year\" with a note stating only that amounts for the taxation year beginning on January 1 of the particular calendar year are deemed included in the taxation year ending on December 31 of that calendar year."
+   },
+   "formula": {
+    "verdict": "ok",
+    "reason": "-",
+    "correctValue": "-"
+   },
+   "amounts": {
+    "verdict": "ok",
+    "reason": "-",
+    "correctValue": "-"
+   },
+   "defLinks": {
+    "verdict": "ok",
+    "reason": "-",
+    "correctValue": "-"
+   }
+  },
+  "CWB-122.7-12a": {
+   "kind": {
+    "verdict": "wrong",
+    "reason": "The statutory text is a deeming provision (\"is deemed to be\"), not a definition of a term.",
+    "correctValue": "deeming"
+   },
+   "actor": {
+    "verdict": "wrong",
+    "reason": "The statutory text does not mention dying \"after June 30 of a calendar year\"; it refers only to \"the individual\".",
+    "correctValue": "the individual"
+   },
+   "statement": {
+    "verdict": "wrong",
+    "reason": "The statement adds \"For the purpose of this Subdivision, if an individual dies after June 30 of a calendar year,\" which is absent from the provided statutory text.",
+    "correctValue": "The individual is deemed to be resident in Canada from the time of death until the end of the year and to reside at the same place in Canada as the place where the individual resided immediately before death."
+   },
+   "conditions": {
+    "verdict": "wrong",
+    "reason": "Both listed conditions (\"after June 30 of a calendar year\" and \"for the purpose of this Subdivision\") are absent from the provided statutory text.",
+    "correctValue": "[]"
+   },
+   "overrides": {
+    "verdict": "ok",
+    "reason": "-",
+    "correctValue": "-"
+   },
+   "formula": {
+    "verdict": "ok",
+    "reason": "-",
+    "correctValue": "-"
+   },
+   "amounts": {
+    "verdict": "ok",
+    "reason": "-",
+    "correctValue": "-"
+   },
+   "defLinks": {
+    "verdict": "ok",
+    "reason": "-",
+    "correctValue": "-"
+   }
+  },
+  "CWB-122.7-12b": {
+   "kind": {
+    "verdict": "ok",
+    "reason": "-",
+    "correctValue": "-"
+   },
+   "actor": {
+    "verdict": "wrong",
+    "reason": "The provided statutory text only refers to \"the individual\" and does not mention dying after June 30 of a calendar year",
+    "correctValue": "the individual"
+   },
+   "statement": {
+    "verdict": "wrong",
+    "reason": "The provided statutory text does not include \"For the purpose of this Subdivision\" or \"if an individual dies after June 30 of a calendar year\"",
+    "correctValue": "The individual is deemed to be the same age at the end of the year as the individual would have been if the individual were alive at the end of the year."
+   },
+   "conditions": {
+    "verdict": "wrong",
+    "reason": "Neither listed condition (\"The individual dies after June 30 of a calendar year\" or \"Applies for the purpose of this Subdivision\") appears in the provided statutory text",
+    "correctValue": "[]"
+   },
+   "overrides": {
+    "verdict": "ok",
+    "reason": "-",
+    "correctValue": "-"
+   },
+   "formula": {
+    "verdict": "ok",
+    "reason": "-",
+    "correctValue": "-"
+   },
+   "amounts": {
+    "verdict": "ok",
+    "reason": "-",
+    "correctValue": "-"
+   },
+   "defLinks": {
+    "verdict": "ok",
+    "reason": "-",
+    "correctValue": "-"
+   }
+  },
+  "CWB-122.7-12c": {},
+  "CWB-122.7-12d": {},
+  "CWB-122.7-2-family": {
+   "kind": {
+    "verdict": "wrong",
+    "reason": "The statutory text does not impose a duty or obligation; it deems the individual to have paid an amount on account of tax payable (a deeming/entitlement rule).",
+    "correctValue": "deeming (or entitlement)"
+   },
+   "actor": {
+    "verdict": "ok",
+    "reason": "-",
+    "correctValue": "-"
+   },
+   "statement": {
+    "verdict": "ok",
+    "reason": "-",
+    "correctValue": "-"
+   },
+   "conditions": {
+    "verdict": "ok",
+    "reason": "-",
+    "correctValue": "-"
+   },
+   "overrides": {
+    "verdict": "ok",
+    "reason": "-",
+    "correctValue": "-"
+   },
+   "formula": {
+    "verdict": "ok",
+    "reason": "-",
+    "correctValue": "-"
+   },
+   "amounts": {
+    "verdict": "ok",
+    "reason": "-",
+    "correctValue": "-"
+   },
+   "defLinks": {
+    "verdict": "ok",
+    "reason": "-",
+    "correctValue": "-"
+   }
+  },
+  "CWB-122.7-2-single": {
+   "kind": {
+    "verdict": "wrong",
+    "reason": "The statutory text deems the individual to have paid an amount on account of tax payable rather than imposing a duty on the individual.",
+    "correctValue": "deeming / entitlement"
+   },
+   "actor": {
+    "verdict": "ok",
+    "reason": "-",
+    "correctValue": "-"
+   },
+   "statement": {
+    "verdict": "wrong",
+    "reason": "Omits the single-branch condition that the individual had neither an eligible spouse nor an eligible dependant for the taxation year (misstating the $1,395 and $22,944 amounts as applying to any eligible individual) and adds a reference to subsection 122.7(1.3) that does not appear in the statutory text.",
+    "correctValue": "Subject to subsection (5), an eligible individual for a taxation year who files a return of income for the taxation year and had neither an eligible spouse nor an eligible dependant for the taxation year is deemed to have paid, at the end of the taxation year, on account of tax payable under this Part for the taxation year, an amount equal to the amount, if any, determined by A - B, where A is the lesser of $1,395 and 27% of the amount, if any, by which the individual's working income for the taxation year exceeds $3,000, and B is 15% of the amount, if any, by which the individual's adjusted net income for the taxation year exceeds $22,944."
+   },
+   "conditions": {
+    "verdict": "wrong",
+    "reason": "The fourth item (\"Deemed payment is made at the end of the taxation year on account of tax payable under this Part\") is the legal consequence of the provision, not a condition.",
+    "correctValue": "[\"The individual is an eligible individual for the taxation year\", \"The individual files a return of income for the taxation year\", \"The individual had neither an eligible spouse nor an eligible dependant for the taxation year\"]"
+   },
+   "overrides": {
+    "verdict": "ok",
+    "reason": "-",
+    "correctValue": "-"
+   },
+   "formula": {
+    "verdict": "ok",
+    "reason": "-",
+    "correctValue": "-"
+   },
+   "amounts": {
+    "verdict": "ok",
+    "reason": "-",
+    "correctValue": "-"
+   },
+   "defLinks": {
+    "verdict": "ok",
+    "reason": "-",
+    "correctValue": "-"
+   }
+  },
+  "CWB-122.7-3a": {
+   "kind": {
+    "verdict": "wrong",
+    "reason": "The statutory text does not impose a duty or obligation; it deems an eligible individual who meets the conditions to have made a payment on account of tax.",
+    "correctValue": "deeming (or entitlement)"
+   },
+   "actor": {
+    "verdict": "ok",
+    "reason": "-",
+    "correctValue": "-"
+   },
+   "statement": {
+    "verdict": "ok",
+    "reason": "-",
+    "correctValue": "-"
+   },
+   "conditions": {
+    "verdict": "ok",
+    "reason": "-",
+    "correctValue": "-"
+   },
+   "overrides": {
+    "verdict": "ok",
+    "reason": "-",
+    "correctValue": "-"
+   },
+   "formula": {
+    "verdict": "ok",
+    "reason": "-",
+    "correctValue": "-"
+   },
+   "amounts": {
+    "verdict": "ok",
+    "reason": "-",
+    "correctValue": "-"
+   },
+   "defLinks": {
+    "verdict": "ok",
+    "reason": "-",
+    "correctValue": "-"
+   }
+  },
+  "CWB-122.7-3b": {
+   "kind": {
+    "verdict": "wrong",
+    "reason": "The statutory text does not impose a duty or obligation; it deems the eligible individual to have paid an amount on account of tax payable (a deemed payment / entitlement).",
+    "correctValue": "right (or deeming)"
+   },
+   "actor": {
+    "verdict": "ok",
+    "reason": "-",
+    "correctValue": "-"
+   },
+   "statement": {
+    "verdict": "ok",
+    "reason": "-",
+    "correctValue": "-"
+   },
+   "conditions": {
+    "verdict": "ok",
+    "reason": "-",
+    "correctValue": "-"
+   },
+   "overrides": {
+    "verdict": "ok",
+    "reason": "-",
+    "correctValue": "-"
+   },
+   "formula": {
+    "verdict": "ok",
+    "reason": "-",
+    "correctValue": "-"
+   },
+   "amounts": {
+    "verdict": "ok",
+    "reason": "-",
+    "correctValue": "-"
+   },
+   "defLinks": {
+    "verdict": "ok",
+    "reason": "-",
+    "correctValue": "-"
+   }
+  },
+  "CWB-122.7-3c": {
+   "kind": {
+    "verdict": "wrong",
+    "reason": "The statutory text does not impose a duty or obligation on the individual; it deems the individual to have paid an amount on account of tax payable (a deeming/entitlement provision).",
+    "correctValue": "deeming (or entitlement)"
+   },
+   "actor": {
+    "verdict": "ok",
+    "reason": "-",
+    "correctValue": "-"
+   },
+   "statement": {
+    "verdict": "ok",
+    "reason": "-",
+    "correctValue": "-"
+   },
+   "conditions": {
+    "verdict": "ok",
+    "reason": "-",
+    "correctValue": "-"
+   },
+   "overrides": {
+    "verdict": "ok",
+    "reason": "-",
+    "correctValue": "-"
+   },
+   "formula": {
+    "verdict": "ok",
+    "reason": "-",
+    "correctValue": "-"
+   },
+   "amounts": {
+    "verdict": "ok",
+    "reason": "-",
+    "correctValue": "-"
+   },
+   "defLinks": {
+    "verdict": "ok",
+    "reason": "-",
+    "correctValue": "-"
+   }
+  },
+  "CWB-122.7-5a": {
+   "kind": {
+    "verdict": "ok",
+    "reason": "-",
+    "correctValue": "-"
+   },
+   "actor": {
+    "verdict": "wrong",
+    "reason": "Text does not mention \"two\" individuals or \"eligible spouse\"; it only refers to \"the individuals\" and \"that individual\".",
+    "correctValue": "the individuals"
+   },
+   "statement": {
+    "verdict": "wrong",
+    "reason": "Adds preconditions (\"eligible spouse\", \"both individuals would be, but for subsection 122.7(5), eligible individuals\") not present in the provided statutory text.",
+    "correctValue": "If the individuals agree on which individual is the eligible individual for the taxation year, only that individual shall be an eligible individual for the purposes of subsection (2) in respect of the taxation year."
+   },
+   "conditions": {
+    "verdict": "wrong",
+    "reason": "Includes two conditions (\"eligible spouse\" and \"both individuals would be, but for subsection (5)...\") not present in the provided text, and lists the consequence's scope (\"for the purposes of subsection (2)\") as a condition.",
+    "correctValue": "[\"The individuals agree on which individual is the eligible individual for the taxation year\"]"
+   },
+   "overrides": {
+    "verdict": "wrong",
+    "reason": "Quotes \"both those individuals would be, but for this subsection...\" and refers to \"spouses\", none of which appear in the provided statutory text.",
+    "correctValue": "[]"
+   },
+   "formula": {
+    "verdict": "ok",
+    "reason": "-",
+    "correctValue": "-"
+   },
+   "amounts": {
+    "verdict": "ok",
+    "reason": "-",
+    "correctValue": "-"
+   },
+   "defLinks": {
+    "verdict": "wrong",
+    "reason": "Includes \"CWB-D-ESPOUSE\" (eligible spouse), which is not mentioned in the provided statutory text.",
+    "correctValue": "[\"CWB-D-EIND\"]"
+   }
+  },
+  "CWB-122.7-5b": {
+   "kind": {
+    "verdict": "ok",
+    "reason": "-",
+    "correctValue": "-"
+   },
+   "actor": {
+    "verdict": "wrong",
+    "reason": "The provided statutory text mentions only the Minister and the individual designated as the eligible individual, not two individuals or an eligible spouse.",
+    "correctValue": "the Minister and the individual designated as the eligible individual"
+   },
+   "statement": {
+    "verdict": "wrong",
+    "reason": "The statement adds conditions not present in the provided text (having an eligible spouse, both individuals being eligible individuals but for subsection 122.7(5), and failing to agree) instead of the text's \"in any other case\".",
+    "correctValue": "In any other case, only the individual that the Minister designates is the eligible individual for the purposes of subsection (2) in respect of the taxation year."
+   },
+   "conditions": {
+    "verdict": "wrong",
+    "reason": "The listed conditions introduce unstated premises about an eligible spouse, both individuals being eligible but for subsection (5), and lack of agreement, while omitting the text's actual conditions (\"in any other case\" and designation by the Minister).",
+    "correctValue": "[\"in any other case\", \"the Minister designates the individual\"]"
+   },
+   "overrides": {
+    "verdict": "wrong",
+    "reason": "The provided statutory text does not contain the quoted words (\"both those individuals would be, but for this subsection...\") or any explicit override/exception clause or reference to spouses.",
+    "correctValue": "[]"
+   },
+   "formula": {
+    "verdict": "ok",
+    "reason": "-",
+    "correctValue": "-"
+   },
+   "amounts": {
+    "verdict": "ok",
+    "reason": "-",
+    "correctValue": "-"
+   },
+   "defLinks": {
+    "verdict": "wrong",
+    "reason": "\"CWB-D-ESPOUSE\" refers to \"eligible spouse\", which does not appear in the provided statutory text.",
+    "correctValue": "[\"CWB-D-EIND\"]"
+   }
+  },
+  "CWB-122.71": {},
+  "CWB-122.72-1": {},
+  "CWB-122.72-2": {},
+  "CWB-122.72-3a": {},
+  "CWB-122.72-3b": {},
+  "CWB-122.72-4": {
+   "kind": {
+    "verdict": "ok",
+    "reason": "-",
+    "correctValue": "-"
+   },
+   "actor": {
+    "verdict": "ok",
+    "reason": "-",
+    "correctValue": "-"
+   },
+   "statement": {
+    "verdict": "ok",
+    "reason": "-",
+    "correctValue": "-"
+   },
+   "conditions": {
+    "verdict": "ok",
+    "reason": "-",
+    "correctValue": "-"
+   },
+   "overrides": {
+    "verdict": "ok",
+    "reason": "-",
+    "correctValue": "-"
+   },
+   "formula": {
+    "verdict": "ok",
+    "reason": "-",
+    "correctValue": "-"
+   },
+   "amounts": {
+    "verdict": "ok",
+    "reason": "-",
+    "correctValue": "-"
+   },
+   "defLinks": {
+    "verdict": "ok",
+    "reason": "-",
+    "correctValue": "-"
+   }
+  },
+  "CWB-122.72-5": {},
+  "CWB-122.72-6": {},
+  "CWB-122.72-7": {},
+  "CWB-D-ANI": {
+   "kind": {
+    "verdict": "wrong",
+    "reason": "The provided text does not define any term; it states a hypothetical exclusion clause in computing \"that income\".",
+    "correctValue": "computation/exclusion condition (no definition appears in the provided text)"
+   },
+   "actor": {
+    "verdict": "wrong",
+    "reason": "The provided text does not mention an individual or \"adjusted net income\" and specifies no actor.",
+    "correctValue": "none specified in the text"
+   },
+   "statement": {
+    "verdict": "wrong",
+    "reason": "Drops the comma after \"subsection 56(6)\", misstating three separate exclusions as one qualified exclusion, and adds content not present in the provided text (\"adjusted net income of an individual for a taxation year\", disallowed deductions under paragraph 20(1)(ww) or 60(y) or (z), and repeal of paragraph (a)).",
+    "correctValue": "In computing that income, no amount were included under paragraph 56(1)(q.1) or subsection 56(6), in respect of any gain from a disposition of property to which section 79 applies, or in respect of a gain described in subsection 40(3.21)."
+   },
+   "conditions": {
+    "verdict": "wrong",
+    "reason": "Misstates the text by tying paragraph 56(1)(q.1) and subsection 56(6) inclusions to section 79 and subsection 40(3.21) gains instead of three separate exclusions, and adds conditions not in the provided text (\"taxation year\" and disallowing deductions under paragraph 20(1)(ww) or 60(y) or (z)).",
+    "correctValue": "[\"In computing that income, no amount were included under paragraph 56(1)(q.1) or subsection 56(6)\", \"In computing that income, no amount were included in respect of any gain from a disposition of property to which section 79 applies\", \"In computing that income, no amount were included in respect of a gain described in subsection 40(3.21)\"]"
+   },
+   "overrides": {
+    "verdict": "ok",
+    "reason": "-",
+    "correctValue": "-"
+   },
+   "formula": {
+    "verdict": "ok",
+    "reason": "-",
+    "correctValue": "-"
+   },
+   "amounts": {
+    "verdict": "ok",
+    "reason": "-",
+    "correctValue": "-"
+   },
+   "defLinks": {
+    "verdict": "ok",
+    "reason": "-",
+    "correctValue": "-"
+   }
+  },
+  "CWB-D-CHILD-252": {
+   "kind": {
+    "verdict": "ok",
+    "reason": "-",
+    "correctValue": "-"
+   },
+   "actor": {
+    "verdict": "wrong",
+    "reason": "The provided statutory text does not mention \"the extended meaning of child in this Act\"; it only refers to \"the taxpayer\" (and \"a person\").",
+    "correctValue": "the taxpayer"
+   },
+   "statement": {
+    "verdict": "wrong",
+    "reason": "The statement includes the chapeau and paragraphs (a), (c), (d), and (e), none of which appear in the provided statutory text for 252(1)(b).",
+    "correctValue": "(b) a person who is wholly dependent on the taxpayer for support and of whom the taxpayer has, or immediately before the person attained the age of 19 years had, in law or in fact, the custody and control;"
+   },
+   "conditions": {
+    "verdict": "ok",
+    "reason": "-",
+    "correctValue": "-"
+   },
+   "overrides": {
+    "verdict": "ok",
+    "reason": "-",
+    "correctValue": "-"
+   },
+   "formula": {
+    "verdict": "ok",
+    "reason": "-",
+    "correctValue": "-"
+   },
+   "amounts": {
+    "verdict": "ok",
+    "reason": "-",
+    "correctValue": "-"
+   },
+   "defLinks": {
+    "verdict": "ok",
+    "reason": "-",
+    "correctValue": "-"
+   }
+  },
+  "CWB-D-COHAB-1226": {
+   "kind": {
+    "verdict": "ok",
+    "reason": "-",
+    "correctValue": "-"
+   },
+   "actor": {
+    "verdict": "ok",
+    "reason": "-",
+    "correctValue": "-"
+   },
+   "statement": {
+    "verdict": "ok",
+    "reason": "-",
+    "correctValue": "-"
+   },
+   "conditions": {
+    "verdict": "ok",
+    "reason": "-",
+    "correctValue": "-"
+   },
+   "overrides": {
+    "verdict": "ok",
+    "reason": "-",
+    "correctValue": "-"
+   },
+   "formula": {
+    "verdict": "ok",
+    "reason": "-",
+    "correctValue": "-"
+   },
+   "amounts": {
+    "verdict": "ok",
+    "reason": "-",
+    "correctValue": "-"
+   },
+   "defLinks": {
+    "verdict": "ok",
+    "reason": "-",
+    "correctValue": "-"
+   }
+  },
+  "CWB-D-COHAB": {
+   "kind": {
+    "verdict": "ok",
+    "reason": "-",
+    "correctValue": "-"
+   },
+   "actor": {
+    "verdict": "ok",
+    "reason": "-",
+    "correctValue": "-"
+   },
+   "statement": {
+    "verdict": "ok",
+    "reason": "-",
+    "correctValue": "-"
+   },
+   "conditions": {
+    "verdict": "ok",
+    "reason": "-",
+    "correctValue": "-"
+   },
+   "overrides": {
+    "verdict": "ok",
+    "reason": "-",
+    "correctValue": "-"
+   },
+   "formula": {
+    "verdict": "ok",
+    "reason": "-",
+    "correctValue": "-"
+   },
+   "amounts": {
+    "verdict": "ok",
+    "reason": "-",
+    "correctValue": "-"
+   },
+   "defLinks": {
+    "verdict": "ok",
+    "reason": "-",
+    "correctValue": "-"
+   }
+  },
+  "CWB-D-DEI-1186": {
+   "kind": {
+    "verdict": "ok",
+    "reason": "-",
+    "correctValue": "-"
+   },
+   "actor": {
+    "verdict": "wrong",
+    "reason": "The provided statutory text does not use \"an educational institution\"; it specifically refers to \"a university outside Canada\" (at which the qualifying student individual was enrolled).",
+    "correctValue": "a university outside Canada"
+   },
+   "statement": {
+    "verdict": "wrong",
+    "reason": "The statement adds the defined term \"designated educational institution\" and branches (a) and (c), none of which appear in the provided statutory text.",
+    "correctValue": "(b) a university outside Canada at which the individual referred to in the definition qualifying student in this subsection was enrolled in a course, of not less than three consecutive weeks duration, leading to a degree"
+   },
+   "conditions": {
+    "verdict": "wrong",
+    "reason": "Includes conditions for branches (a) and (c) that are absent from the provided statutory text, and omits the requirements in (b) that the institution be a university outside Canada and that the individual referred to in the definition qualifying student in this subsection was enrolled in the course.",
+    "correctValue": "[\"The institution is a university outside Canada\", \"The individual referred to in the definition qualifying student in this subsection was enrolled in a course at the university\", \"The course is of not less than three consecutive weeks duration\", \"The course leads to a degree\"]"
+   },
+   "overrides": {
+    "verdict": "ok",
+    "reason": "-",
+    "correctValue": "-"
+   },
+   "formula": {
+    "verdict": "ok",
+    "reason": "-",
+    "correctValue": "-"
+   },
+   "amounts": {
+    "verdict": "ok",
+    "reason": "-",
+    "correctValue": "-"
+   },
+   "defLinks": {
+    "verdict": "missing",
+    "reason": "The statutory text explicitly references \"the definition qualifying student in this subsection\", which is omitted from defLinks.",
+    "correctValue": "[\"qualifying student\"]"
+   }
+  },
+  "CWB-D-DEI": {
+   "kind": {
+    "verdict": "ok",
+    "reason": "-",
+    "correctValue": "-"
+   },
+   "actor": {
+    "verdict": "ok",
+    "reason": "-",
+    "correctValue": "-"
+   },
+   "statement": {
+    "verdict": "ok",
+    "reason": "-",
+    "correctValue": "-"
+   },
+   "conditions": {
+    "verdict": "ok",
+    "reason": "-",
+    "correctValue": "-"
+   },
+   "overrides": {
+    "verdict": "ok",
+    "reason": "-",
+    "correctValue": "-"
+   },
+   "formula": {
+    "verdict": "ok",
+    "reason": "-",
+    "correctValue": "-"
+   },
+   "amounts": {
+    "verdict": "ok",
+    "reason": "-",
+    "correctValue": "-"
+   },
+   "defLinks": {
+    "verdict": "ok",
+    "reason": "-",
+    "correctValue": "-"
+   }
+  },
+  "CWB-D-EDEP": {
+   "kind": {
+    "verdict": "ok",
+    "reason": "-",
+    "correctValue": "-"
+   },
+   "actor": {
+    "verdict": "ok",
+    "reason": "-",
+    "correctValue": "-"
+   },
+   "statement": {
+    "verdict": "ok",
+    "reason": "-",
+    "correctValue": "-"
+   },
+   "conditions": {
+    "verdict": "ok",
+    "reason": "-",
+    "correctValue": "-"
+   },
+   "overrides": {
+    "verdict": "ok",
+    "reason": "-",
+    "correctValue": "-"
+   },
+   "formula": {
+    "verdict": "ok",
+    "reason": "-",
+    "correctValue": "-"
+   },
+   "amounts": {
+    "verdict": "ok",
+    "reason": "-",
+    "correctValue": "-"
+   },
+   "defLinks": {
+    "verdict": "ok",
+    "reason": "-",
+    "correctValue": "-"
+   }
+  },
+  "CWB-D-EIND": {
+   "kind": {
+    "verdict": "wrong",
+    "reason": "The provided text only contains paragraph (a) (\"19 years of age or older;\") and does not define any term.",
+    "correctValue": "condition fragment (no definition in provided text)"
+   },
+   "actor": {
+    "verdict": "wrong",
+    "reason": "The provided text does not mention an individual or a taxation year.",
+    "correctValue": "none stated in provided text"
+   },
+   "statement": {
+    "verdict": "wrong",
+    "reason": "The statement adds extensive content not found in the provided text (eligible/ineligible individual, residency in Canada, taxation year, end of taxation year, cohabiting spouse or common-law partner, parent of a child, and paragraphs (b) and (c)).",
+    "correctValue": "19 years of age or older"
+   },
+   "conditions": {
+    "verdict": "wrong",
+    "reason": "The conditions include multiple requirements not present in the provided text (not an ineligible individual, resident in Canada throughout the taxation year, at the end of the taxation year, cohabiting spouse or common-law partner, and parent of a child with whom the individual resides).",
+    "correctValue": "[\"19 years of age or older\"]"
+   },
+   "overrides": {
+    "verdict": "ok",
+    "reason": "-",
+    "correctValue": "-"
+   },
+   "formula": {
+    "verdict": "ok",
+    "reason": "-",
+    "correctValue": "-"
+   },
+   "amounts": {
+    "verdict": "ok",
+    "reason": "-",
+    "correctValue": "-"
+   },
+   "defLinks": {
+    "verdict": "wrong",
+    "reason": "None of the linked definitions (ineligible individual, cohabiting spouse/common-law partner, parent, child) appear in the provided text.",
+    "correctValue": "[]"
+   }
+  },
+  "CWB-D-ESPOUSE": {
+   "kind": {
+    "verdict": "ok",
+    "reason": "-",
+    "correctValue": "-"
+   },
+   "actor": {
+    "verdict": "ok",
+    "reason": "-",
+    "correctValue": "-"
+   },
+   "statement": {
+    "verdict": "ok",
+    "reason": "-",
+    "correctValue": "-"
+   },
+   "conditions": {
+    "verdict": "ok",
+    "reason": "-",
+    "correctValue": "-"
+   },
+   "overrides": {
+    "verdict": "ok",
+    "reason": "-",
+    "correctValue": "-"
+   },
+   "formula": {
+    "verdict": "ok",
+    "reason": "-",
+    "correctValue": "-"
+   },
+   "amounts": {
+    "verdict": "ok",
+    "reason": "-",
+    "correctValue": "-"
+   },
+   "defLinks": {
+    "verdict": "missing",
+    "reason": "The text references \"eligible individual\" (twice), which is a defined term not linked in defLinks alongside \"ineligible individual\" and \"cohabiting spouse or common-law partner\".",
+    "correctValue": "Add definition link for \"eligible individual\" to defLinks (alongside CWB-D-IIND and CWB-D-COHAB)"
+   }
+  },
+  "CWB-D-IIND": {
+   "kind": {
+    "verdict": "wrong",
+    "reason": "The provided statutory text is only paragraph (b) (\"who...; or\") and contains no defined term or definitional language establishing a definition.",
+    "correctValue": "Paragraph (b) condition clause (no definition stated in provided text)"
+   },
+   "actor": {
+    "verdict": "ok",
+    "reason": "-",
+    "correctValue": "-"
+   },
+   "statement": {
+    "verdict": "wrong",
+    "reason": "The statement adds \"ineligible individual\", paragraph 149(1)(a) or (b), prison confinement for at least 90 days, and \"Any one branch suffices\", none of which appear in the provided statutory text.",
+    "correctValue": "An individual who, except where the individual has an eligible dependant for the taxation year, was enrolled as a full-time student at a designated educational institution for a total of more than 13 weeks in the taxation year."
+   },
+   "conditions": {
+    "verdict": "wrong",
+    "reason": "Branch (a) (paragraph 149(1)(a) or (b)) and Branch (c) (prison confinement for at least 90 days) do not appear in the provided statutory text.",
+    "correctValue": "[\"Branch (b): enrolled as a full-time student at a designated educational institution for a total of more than 13 weeks in the taxation year\", \"Exception to branch (b): branch (b) does not apply where the individual has an eligible dependant for the taxation year\"]"
+   },
+   "overrides": {
+    "verdict": "wrong",
+    "reason": "While the exception words match the text, target and note refer to \"definition ineligible individual\" and making an individual \"ineligible\", which do not appear in the provided statutory text.",
+    "correctValue": "Exception to 122.7(1)(b) with words \"except where the individual has an eligible dependant for the taxation year\""
+   },
+   "formula": {
+    "verdict": "ok",
+    "reason": "-",
+    "correctValue": "-"
+   },
+   "amounts": {
+    "verdict": "wrong",
+    "reason": "Includes [\"prison confinement threshold\", 90, 1], which does not appear in the provided statutory text.",
+    "correctValue": "[[\"full-time student period threshold\", 13, 1]]"
+   },
+   "defLinks": {
+    "verdict": "ok",
+    "reason": "-",
+    "correctValue": "-"
+   }
+  },
+  "CWB-D-PARENT-252": {
+   "kind": {
+    "verdict": "ok",
+    "reason": "-",
+    "correctValue": "-"
+   },
+   "actor": {
+    "verdict": "ok",
+    "reason": "-",
+    "correctValue": "-"
+   },
+   "statement": {
+    "verdict": "ok",
+    "reason": "-",
+    "correctValue": "-"
+   },
+   "conditions": {
+    "verdict": "ok",
+    "reason": "-",
+    "correctValue": "-"
+   },
+   "overrides": {
+    "verdict": "ok",
+    "reason": "-",
+    "correctValue": "-"
+   },
+   "formula": {
+    "verdict": "ok",
+    "reason": "-",
+    "correctValue": "-"
+   },
+   "amounts": {
+    "verdict": "ok",
+    "reason": "-",
+    "correctValue": "-"
+   },
+   "defLinks": {
+    "verdict": "ok",
+    "reason": "-",
+    "correctValue": "-"
+   }
+  },
+  "CWB-D-ROI": {
+   "kind": {
+    "verdict": "ok",
+    "reason": "-",
+    "correctValue": "-"
+   },
+   "actor": {
+    "verdict": "ok",
+    "reason": "-",
+    "correctValue": "-"
+   },
+   "statement": {
+    "verdict": "ok",
+    "reason": "-",
+    "correctValue": "-"
+   },
+   "conditions": {
+    "verdict": "ok",
+    "reason": "-",
+    "correctValue": "-"
+   },
+   "overrides": {
+    "verdict": "ok",
+    "reason": "-",
+    "correctValue": "-"
+   },
+   "formula": {
+    "verdict": "ok",
+    "reason": "-",
+    "correctValue": "-"
+   },
+   "amounts": {
+    "verdict": "ok",
+    "reason": "-",
+    "correctValue": "-"
+   },
+   "defLinks": {
+    "verdict": "ok",
+    "reason": "-",
+    "correctValue": "-"
+   }
+  },
+  "CWB-D-WI": {
+   "kind": {
+    "verdict": "wrong",
+    "reason": "The provided text contains only paragraph (a) specifying a total of amounts and includes no defined term or definitional language.",
+    "correctValue": "calculation component (not a standalone definition in the provided text)"
+   },
+   "actor": {
+    "verdict": "ok",
+    "reason": "-",
+    "correctValue": "-"
+   },
+   "statement": {
+    "verdict": "wrong",
+    "reason": "The statement adds the term \"Working income\" as well as paragraphs (b) (amounts under 56(1)(n), (o), or (r)(v)) and (c) (business income other than as a specified member of a partnership), none of which appear in the provided statutory text.",
+    "correctValue": "(a) the total of all amounts each of which would, if this Act were read without reference to section 8, be the individual\u2019s income for the taxation year from an office or employment"
+   },
+   "conditions": {
+    "verdict": "wrong",
+    "reason": "The second condition refers to Component (c), business income, and a specified member of a partnership, none of which appear in the provided statutory text.",
+    "correctValue": "[\"Component (a) is computed reading this Act without reference to section 8\"]"
+   },
+   "overrides": {
+    "verdict": "ok",
+    "reason": "-",
+    "correctValue": "-"
+   },
+   "formula": {
+    "verdict": "ok",
+    "reason": "-",
+    "correctValue": "-"
+   },
+   "amounts": {
+    "verdict": "ok",
+    "reason": "-",
+    "correctValue": "-"
+   },
+   "defLinks": {
+    "verdict": "ok",
+    "reason": "-",
+    "correctValue": "-"
+   }
+  }
+ },
+ "disagreements": [
+  {
+   "rule": "CWB-122.7-1.1",
+   "field": "actor",
+   "verdict": "wrong",
+   "reason": "The text states that only an individual may determine (and, if so, shall determine) the amounts; the eligible spouse is not an actor but only a person for whom the amounts are determined, if applicable.",
+   "correctValue": "an individual",
+   "adjudication": "dispute",
+   "class": "field-classification",
+   "basis": "The judge's stricter reading is noted: only the individual elects; the eligible spouse is a person whose amounts are determined. The actor field's parenthetical tracks the statutory phrase \"for both the individual and the individual's eligible spouse, if applicable\", and the statement and conditions state the position correctly, so no operative content is misstated."
+  },
+  {
+   "rule": "CWB-122.7-1.2",
+   "field": "defLinks",
+   "verdict": "missing",
+   "reason": "Text explicitly references the definition of \"Indigenous governing body (as defined in section 2 of the Children\u2019s Special Allowances Act)\", which is omitted from defLinks.",
+   "correctValue": "Add definition link for \"Indigenous governing body\" (section 2 of the Children's Special Allowances Act) alongside CWB-D-EDEP, CWB-D-EIND, and CWB-D-PARENT-252.",
+   "adjudication": "dispute",
+   "class": "recorded-gap",
+   "basis": "The stage 1 record names this exact omission as a gap: \"Other Acts: the Children's Special Allowances Act (Indigenous governing body, special allowances)... named in the encoded definitions, not encoded.\" Other-Act definitions are recorded gaps under the regime's closure convention, not defLinks."
+  },
+  {
+   "rule": "CWB-122.7-1.3a",
+   "field": "statement",
+   "verdict": "wrong",
+   "reason": "Adds a scope restriction (\"For the purposes of subsections 122.7(2) and (3)\") and an explanatory label (\"This is the secondary earner exemption for the lower-earning spouse\") not present in the provided statutory text",
+   "correctValue": "If an eligible individual had an eligible spouse for a taxation year and the eligible individual's working income for the year was less than the eligible spouse's working income for the year, the eligible individual's adjusted net income for the year is deemed to be the amount, if any, by which the eligible individual's adjusted net income for the year (determined without reference to subsection 122.7(1.3)) exceeds the lesser of the eligible individual's working income for the year and $14,000.",
+   "adjudication": "dispute",
+   "class": "packet-fragment",
+   "basis": "The judge's packet carried only a paragraph slice of the provision this rule encodes (the packet builder's smallest-unit slice). The flagged content is present in the full provision text in the official XML (chapeau or sibling paragraphs), so the flag measures the packet, not the encoding."
+  },
+  {
+   "rule": "CWB-122.7-1.3a",
+   "field": "conditions",
+   "verdict": "wrong",
+   "reason": "Includes a condition (\"Applies only for the purposes of subsections 122.7(2) and (3)\") that does not appear in the provided statutory text",
+   "correctValue": "[\"The eligible individual had an eligible spouse for the taxation year\", \"The eligible individual's working income for the year was less than the eligible spouse's working income for the year\", \"The starting adjusted net income is determined without reference to subsection 122.7(1.3)\"]",
+   "adjudication": "dispute",
+   "class": "packet-fragment",
+   "basis": "The judge's packet carried only a paragraph slice of the provision this rule encodes (the packet builder's smallest-unit slice). The flagged content is present in the full provision text in the official XML (chapeau or sibling paragraphs), so the flag measures the packet, not the encoding."
+  },
+  {
+   "rule": "CWB-122.7-1.3a",
+   "field": "overrides",
+   "verdict": "wrong",
+   "reason": "The override note restricts the deeming rule to \"for subsections (2) and (3) only\", which is not stated in the provided statutory text",
+   "correctValue": "note: \"Deemed adjusted net income replaces the amount otherwise determined.\"",
+   "adjudication": "dispute",
+   "class": "packet-fragment",
+   "basis": "The judge's packet carried only a paragraph slice of the provision this rule encodes (the packet builder's smallest-unit slice). The flagged content is present in the full provision text in the official XML (chapeau or sibling paragraphs), so the flag measures the packet, not the encoding."
+  },
+  {
+   "rule": "CWB-122.7-1.3b",
+   "field": "statement",
+   "verdict": "wrong",
+   "reason": "Adds a scope restriction (\"For the purposes of subsections 122.7(2) and (3)\") and extra-textual commentary (\"This is the secondary earner exemption...\") not present in the provided statutory text.",
+   "correctValue": "If an eligible individual had an eligible spouse for a taxation year and the eligible individual's working income for the year was greater than or equal to the eligible spouse's working income for the year, the eligible spouse's adjusted net income for the year is deemed to be the amount, if any, by which the eligible spouse's adjusted net income for the year (determined without reference to this subsection) exceeds the lesser of the eligible spouse's working income for the year and $14,000.",
+   "adjudication": "dispute",
+   "class": "packet-fragment",
+   "basis": "The judge's packet carried only a paragraph slice of the provision this rule encodes (the packet builder's smallest-unit slice). The flagged content is present in the full provision text in the official XML (chapeau or sibling paragraphs), so the flag measures the packet, not the encoding."
+  },
+  {
+   "rule": "CWB-122.7-1.3b",
+   "field": "conditions",
+   "verdict": "wrong",
+   "reason": "Includes the condition \"Applies only for the purposes of subsections 122.7(2) and (3)\", which is not in the provided statutory text.",
+   "correctValue": "[\"The eligible individual had an eligible spouse for the taxation year\", \"The eligible individual's working income for the year was greater than or equal to the eligible spouse's working income for the year\", \"The starting adjusted net income is determined without reference to subsection 122.7(1.3)\"]",
+   "adjudication": "dispute",
+   "class": "packet-fragment",
+   "basis": "The judge's packet carried only a paragraph slice of the provision this rule encodes (the packet builder's smallest-unit slice). The flagged content is present in the full provision text in the official XML (chapeau or sibling paragraphs), so the flag measures the packet, not the encoding."
+  },
+  {
+   "rule": "CWB-122.7-1.3b",
+   "field": "overrides",
+   "verdict": "wrong",
+   "reason": "The override note states the deemed adjusted net income applies \"for subsections (2) and (3) only\", a restriction not present in the provided statutory text.",
+   "correctValue": "Same override entry but with note \"Deemed adjusted net income replaces the amount otherwise determined (without reference to this subsection).\"",
+   "adjudication": "dispute",
+   "class": "packet-fragment",
+   "basis": "The judge's packet carried only a paragraph slice of the provision this rule encodes (the packet builder's smallest-unit slice). The flagged content is present in the full provision text in the official XML (chapeau or sibling paragraphs), so the flag measures the packet, not the encoding."
+  },
+  {
+   "rule": "CWB-122.7-10a",
+   "field": "kind",
+   "verdict": "wrong",
+   "reason": "Provided text contains only a conditional selection clause and no application-gate language",
+   "correctValue": "conditional selection (not established as applicationGate by provided text)",
+   "adjudication": "dispute",
+   "class": "taxonomy",
+   "basis": "Kind-classification dispute, compounded by the packet fragment: subsection 122.7(10) gates which individual an eligible dependant counts for under subsections (2) and (3), which is what the stage 1 applicationGate kind was added to carry. The judge saw only paragraph (a) (60 characters) and proposed \"conditional selection\", which is not a house kind."
+  },
+  {
+   "rule": "CWB-122.7-10a",
+   "field": "actor",
+   "verdict": "wrong",
+   "reason": "Provided text does not mention \"eligible individuals\", claiming a child, \"eligible dependant\", or \"the child\"",
+   "correctValue": "the individuals; the agreed upon individual",
+   "adjudication": "dispute",
+   "class": "packet-fragment",
+   "basis": "The judge's packet carried only a paragraph slice of the provision this rule encodes (the packet builder's smallest-unit slice). The flagged content is present in the full provision text in the official XML (chapeau or sibling paragraphs), so the flag measures the packet, not the encoding."
+  },
+  {
+   "rule": "CWB-122.7-10a",
+   "field": "statement",
+   "verdict": "wrong",
+   "reason": "Statement adds content absent from the provided text (subsections 122.7(2) and (3), a child, subsection 122.7(10), eligible dependant, eligible individual, taxation year, and deeming)",
+   "correctValue": "If the individuals agree, the agreed upon individual.",
+   "adjudication": "dispute",
+   "class": "packet-fragment",
+   "basis": "The judge's packet carried only a paragraph slice of the provision this rule encodes (the packet builder's smallest-unit slice). The flagged content is present in the full provision text in the official XML (chapeau or sibling paragraphs), so the flag measures the packet, not the encoding."
+  },
+  {
+   "rule": "CWB-122.7-10a",
+   "field": "conditions",
+   "verdict": "wrong",
+   "reason": "First two conditions (applying subsections (2) and (3) only; child being an eligible dependant of more than one eligible individual for the taxation year) are absent from the provided text",
+   "correctValue": "[\"if the individuals agree\"]",
+   "adjudication": "dispute",
+   "class": "packet-fragment",
+   "basis": "The judge's packet carried only a paragraph slice of the provision this rule encodes (the packet builder's smallest-unit slice). The flagged content is present in the full provision text in the official XML (chapeau or sibling paragraphs), so the flag measures the packet, not the encoding."
+  },
+  {
+   "rule": "CWB-122.7-10a",
+   "field": "overrides",
+   "verdict": "wrong",
+   "reason": "Both overrides and their quoted words (\"the child is deemed only to be an eligible dependant of\" and \"would be, but for this subsection, an eligible dependant of more than one eligible individual for a taxation year\") are absent from the provided text",
+   "correctValue": "[]",
+   "adjudication": "dispute",
+   "class": "packet-fragment",
+   "basis": "The judge's packet carried only a paragraph slice of the provision this rule encodes (the packet builder's smallest-unit slice). The flagged content is present in the full provision text in the official XML (chapeau or sibling paragraphs), so the flag measures the packet, not the encoding."
+  },
+  {
+   "rule": "CWB-122.7-10a",
+   "field": "defLinks",
+   "verdict": "wrong",
+   "reason": "Provided text does not use the terms \"eligible dependant\" (CWB-D-EDEP) or \"eligible individual\" (CWB-D-EIND)",
+   "correctValue": "[]",
+   "adjudication": "dispute",
+   "class": "packet-fragment",
+   "basis": "The judge's packet carried only a paragraph slice of the provision this rule encodes (the packet builder's smallest-unit slice). The flagged content is present in the full provision text in the official XML (chapeau or sibling paragraphs), so the flag measures the packet, not the encoding."
+  },
+  {
+   "rule": "CWB-122.7-10b",
+   "field": "kind",
+   "verdict": "wrong",
+   "reason": "The provided text states a fallback ministerial designation rather than an application gate.",
+   "correctValue": "ministerial designation",
+   "adjudication": "dispute",
+   "class": "taxonomy",
+   "basis": "Kind-classification dispute, compounded by the packet fragment: paragraph (b) is the fallback branch of the same subsection 122.7(10) gate; the judge saw only that paragraph (64 characters) and proposed \"ministerial designation\", which is not a house kind."
+  },
+  {
+   "rule": "CWB-122.7-10b",
+   "field": "actor",
+   "verdict": "wrong",
+   "reason": "The provided text mentions only \"the individual\" and \"the Minister\", not eligible individuals claiming a child as an eligible dependant or a child.",
+   "correctValue": "the individual and the Minister",
+   "adjudication": "dispute",
+   "class": "packet-fragment",
+   "basis": "The judge's packet carried only a paragraph slice of the provision this rule encodes (the packet builder's smallest-unit slice). The flagged content is present in the full provision text in the official XML (chapeau or sibling paragraphs), so the flag measures the packet, not the encoding."
+  },
+  {
+   "rule": "CWB-122.7-10b",
+   "field": "statement",
+   "verdict": "wrong",
+   "reason": "The statement imports content absent from the provided text (subsections 122.7(2), (3), and (10), a child, eligible dependant, eligible individuals, taxation year, non-agreement, and deeming).",
+   "correctValue": "In any other case, the individual designated by the Minister.",
+   "adjudication": "dispute",
+   "class": "packet-fragment",
+   "basis": "The judge's packet carried only a paragraph slice of the provision this rule encodes (the packet builder's smallest-unit slice). The flagged content is present in the full provision text in the official XML (chapeau or sibling paragraphs), so the flag measures the packet, not the encoding."
+  },
+  {
+   "rule": "CWB-122.7-10b",
+   "field": "conditions",
+   "verdict": "wrong",
+   "reason": "None of the three listed conditions appear in the provided text; the only condition stated in the text is \"in any other case\".",
+   "correctValue": "[\"in any other case\"]",
+   "adjudication": "dispute",
+   "class": "packet-fragment",
+   "basis": "The judge's packet carried only a paragraph slice of the provision this rule encodes (the packet builder's smallest-unit slice). The flagged content is present in the full provision text in the official XML (chapeau or sibling paragraphs), so the flag measures the packet, not the encoding."
+  },
+  {
+   "rule": "CWB-122.7-10b",
+   "field": "overrides",
+   "verdict": "wrong",
+   "reason": "Both overrides quote wording (\"the child is deemed only to be an eligible dependant of\" and \"would be, but for this subsection, an eligible dependant of more than one eligible individual for a taxation year\") that does not exist in the provided text, which contains no deeming or exception language.",
+   "correctValue": "[]",
+   "adjudication": "dispute",
+   "class": "packet-fragment",
+   "basis": "The judge's packet carried only a paragraph slice of the provision this rule encodes (the packet builder's smallest-unit slice). The flagged content is present in the full provision text in the official XML (chapeau or sibling paragraphs), so the flag measures the packet, not the encoding."
+  },
+  {
+   "rule": "CWB-122.7-10b",
+   "field": "defLinks",
+   "verdict": "wrong",
+   "reason": "Neither \"eligible dependant\" (CWB-D-EDEP) nor \"eligible individual\" (CWB-D-EIND) appears in the provided text, which refers only to \"the individual\" and \"the Minister\".",
+   "correctValue": "[]",
+   "adjudication": "dispute",
+   "class": "packet-fragment",
+   "basis": "The judge's packet carried only a paragraph slice of the provision this rule encodes (the packet builder's smallest-unit slice). The flagged content is present in the full provision text in the official XML (chapeau or sibling paragraphs), so the flag measures the packet, not the encoding."
+  },
+  {
+   "rule": "CWB-122.7-11a",
+   "field": "actor",
+   "verdict": "wrong",
+   "reason": "The provided statutory text only refers to \"the individual\" and does not mention becoming bankrupt in a particular calendar year.",
+   "correctValue": "the individual",
+   "adjudication": "dispute",
+   "class": "packet-fragment",
+   "basis": "The judge's packet carried only a paragraph slice of the provision this rule encodes (the packet builder's smallest-unit slice). The flagged content is present in the full provision text in the official XML (chapeau or sibling paragraphs), so the flag measures the packet, not the encoding."
+  },
+  {
+   "rule": "CWB-122.7-11a",
+   "field": "statement",
+   "verdict": "wrong",
+   "reason": "The statement adds \"For the purpose of this Subdivision, if an individual becomes bankrupt in a particular calendar year,\" which is not in the provided statutory text.",
+   "correctValue": "Notwithstanding subsection 128(2), any reference to the taxation year of the individual (other than in this subsection) is deemed to be a reference to the particular calendar year.",
+   "adjudication": "dispute",
+   "class": "packet-fragment",
+   "basis": "The judge's packet carried only a paragraph slice of the provision this rule encodes (the packet builder's smallest-unit slice). The flagged content is present in the full provision text in the official XML (chapeau or sibling paragraphs), so the flag measures the packet, not the encoding."
+  },
+  {
+   "rule": "CWB-122.7-11a",
+   "field": "conditions",
+   "verdict": "wrong",
+   "reason": "The first two conditions (\"The individual becomes bankrupt in a particular calendar year\" and \"Applies for the purpose of this Subdivision\") do not appear in the provided statutory text.",
+   "correctValue": "[\"The deeming does not apply to references in this subsection (122.7(11))\"]",
+   "adjudication": "dispute",
+   "class": "packet-fragment",
+   "basis": "The judge's packet carried only a paragraph slice of the provision this rule encodes (the packet builder's smallest-unit slice). The flagged content is present in the full provision text in the official XML (chapeau or sibling paragraphs), so the flag measures the packet, not the encoding."
+  },
+  {
+   "rule": "CWB-122.7-11a",
+   "field": "overrides",
+   "verdict": "wrong",
+   "reason": "The notes on both overrides add claims not supported by the provided statutory text (\"bankruptcy taxation-year rules in subsection 128(2)\" and \"throughout the Subdivision\").",
+   "correctValue": "Notwithstanding override targeting subsection 128(2) and deeming of any reference to the taxation year of the individual (other than in this subsection) to be a reference to the particular calendar year, without notes referencing bankruptcy or the Subdivision.",
+   "adjudication": "dispute",
+   "class": "packet-fragment",
+   "basis": "The judge's packet carried only a paragraph slice of the provision this rule encodes (the packet builder's smallest-unit slice). The flagged content is present in the full provision text in the official XML (chapeau or sibling paragraphs), so the flag measures the packet, not the encoding."
+  },
+  {
+   "rule": "CWB-122.7-11b",
+   "field": "kind",
+   "verdict": "wrong",
+   "reason": "The statutory text states a deeming rule (\"is deemed to include\") modifying the amounts for a taxation year rather than defining a term.",
+   "correctValue": "deeming",
+   "adjudication": "dispute",
+   "class": "taxonomy",
+   "basis": "Kind-classification dispute. The house type system (docs/rule-shape.md, as extended in stage 1) has no deeming or entitlement kind; deeming is carried by override edges, and operative payment computations were classed by the encoding convention the stage 1 second reading applied. The statutory form is indeed a deeming (\"is deemed to have paid\"), so the judge's reading is recorded as a contestable classification point; no content field is affected."
+  },
+  {
+   "rule": "CWB-122.7-11b",
+   "field": "actor",
+   "verdict": "wrong",
+   "reason": "The statutory text refers only to \"the individual\" and makes no mention of becoming bankrupt in a particular calendar year.",
+   "correctValue": "the individual",
+   "adjudication": "dispute",
+   "class": "packet-fragment",
+   "basis": "The judge's packet carried only a paragraph slice of the provision this rule encodes (the packet builder's smallest-unit slice). The flagged content is present in the full provision text in the official XML (chapeau or sibling paragraphs), so the flag measures the packet, not the encoding."
+  },
+  {
+   "rule": "CWB-122.7-11b",
+   "field": "statement",
+   "verdict": "wrong",
+   "reason": "The statement adds \"For the purpose of this Subdivision\", \"if an individual becomes bankrupt in a particular calendar year\", and \"so the full calendar year's amounts are combined\", none of which appear in the statutory text.",
+   "correctValue": "The individual\u2019s working income and adjusted net income for the taxation year ending on December 31 of the particular calendar year is deemed to include the individual\u2019s working income and adjusted net income for the taxation year that begins on January 1 of the particular calendar year.",
+   "adjudication": "dispute",
+   "class": "packet-fragment",
+   "basis": "The judge's packet carried only a paragraph slice of the provision this rule encodes (the packet builder's smallest-unit slice). The flagged content is present in the full provision text in the official XML (chapeau or sibling paragraphs), so the flag measures the packet, not the encoding."
+  },
+  {
+   "rule": "CWB-122.7-11b",
+   "field": "conditions",
+   "verdict": "wrong",
+   "reason": "Neither \"The individual becomes bankrupt in a particular calendar year\" nor \"Applies for the purpose of this Subdivision\" appears in the statutory text.",
+   "correctValue": "[]",
+   "adjudication": "dispute",
+   "class": "packet-fragment",
+   "basis": "The judge's packet carried only a paragraph slice of the provision this rule encodes (the packet builder's smallest-unit slice). The flagged content is present in the full provision text in the official XML (chapeau or sibling paragraphs), so the flag measures the packet, not the encoding."
+  },
+  {
+   "rule": "CWB-122.7-11b",
+   "field": "overrides",
+   "verdict": "wrong",
+   "reason": "The override note refers to \"Pre- and post-bankruptcy stub-year amounts\", which is not supported by the statutory text.",
+   "correctValue": "Deeming override targeting \"working income and adjusted net income for the taxation year ending on December 31 of the particular calendar year\" with a note stating only that amounts for the taxation year beginning on January 1 of the particular calendar year are deemed included in the taxation year ending on December 31 of that calendar year.",
+   "adjudication": "dispute",
+   "class": "packet-fragment",
+   "basis": "The judge's packet carried only a paragraph slice of the provision this rule encodes (the packet builder's smallest-unit slice). The flagged content is present in the full provision text in the official XML (chapeau or sibling paragraphs), so the flag measures the packet, not the encoding."
+  },
+  {
+   "rule": "CWB-122.7-12a",
+   "field": "kind",
+   "verdict": "wrong",
+   "reason": "The statutory text is a deeming provision (\"is deemed to be\"), not a definition of a term.",
+   "correctValue": "deeming",
+   "adjudication": "dispute",
+   "class": "taxonomy",
+   "basis": "Kind-classification dispute. The house type system (docs/rule-shape.md, as extended in stage 1) has no deeming or entitlement kind; deeming is carried by override edges, and operative payment computations were classed by the encoding convention the stage 1 second reading applied. The statutory form is indeed a deeming (\"is deemed to have paid\"), so the judge's reading is recorded as a contestable classification point; no content field is affected."
+  },
+  {
+   "rule": "CWB-122.7-12a",
+   "field": "actor",
+   "verdict": "wrong",
+   "reason": "The statutory text does not mention dying \"after June 30 of a calendar year\"; it refers only to \"the individual\".",
+   "correctValue": "the individual",
+   "adjudication": "dispute",
+   "class": "packet-fragment",
+   "basis": "The judge's packet carried only a paragraph slice of the provision this rule encodes (the packet builder's smallest-unit slice). The flagged content is present in the full provision text in the official XML (chapeau or sibling paragraphs), so the flag measures the packet, not the encoding."
+  },
+  {
+   "rule": "CWB-122.7-12a",
+   "field": "statement",
+   "verdict": "wrong",
+   "reason": "The statement adds \"For the purpose of this Subdivision, if an individual dies after June 30 of a calendar year,\" which is absent from the provided statutory text.",
+   "correctValue": "The individual is deemed to be resident in Canada from the time of death until the end of the year and to reside at the same place in Canada as the place where the individual resided immediately before death.",
+   "adjudication": "dispute",
+   "class": "packet-fragment",
+   "basis": "The judge's packet carried only a paragraph slice of the provision this rule encodes (the packet builder's smallest-unit slice). The flagged content is present in the full provision text in the official XML (chapeau or sibling paragraphs), so the flag measures the packet, not the encoding."
+  },
+  {
+   "rule": "CWB-122.7-12a",
+   "field": "conditions",
+   "verdict": "wrong",
+   "reason": "Both listed conditions (\"after June 30 of a calendar year\" and \"for the purpose of this Subdivision\") are absent from the provided statutory text.",
+   "correctValue": "[]",
+   "adjudication": "dispute",
+   "class": "packet-fragment",
+   "basis": "The judge's packet carried only a paragraph slice of the provision this rule encodes (the packet builder's smallest-unit slice). The flagged content is present in the full provision text in the official XML (chapeau or sibling paragraphs), so the flag measures the packet, not the encoding."
+  },
+  {
+   "rule": "CWB-122.7-12b",
+   "field": "actor",
+   "verdict": "wrong",
+   "reason": "The provided statutory text only refers to \"the individual\" and does not mention dying after June 30 of a calendar year",
+   "correctValue": "the individual",
+   "adjudication": "dispute",
+   "class": "packet-fragment",
+   "basis": "The judge's packet carried only a paragraph slice of the provision this rule encodes (the packet builder's smallest-unit slice). The flagged content is present in the full provision text in the official XML (chapeau or sibling paragraphs), so the flag measures the packet, not the encoding."
+  },
+  {
+   "rule": "CWB-122.7-12b",
+   "field": "statement",
+   "verdict": "wrong",
+   "reason": "The provided statutory text does not include \"For the purpose of this Subdivision\" or \"if an individual dies after June 30 of a calendar year\"",
+   "correctValue": "The individual is deemed to be the same age at the end of the year as the individual would have been if the individual were alive at the end of the year.",
+   "adjudication": "dispute",
+   "class": "packet-fragment",
+   "basis": "The judge's packet carried only a paragraph slice of the provision this rule encodes (the packet builder's smallest-unit slice). The flagged content is present in the full provision text in the official XML (chapeau or sibling paragraphs), so the flag measures the packet, not the encoding."
+  },
+  {
+   "rule": "CWB-122.7-12b",
+   "field": "conditions",
+   "verdict": "wrong",
+   "reason": "Neither listed condition (\"The individual dies after June 30 of a calendar year\" or \"Applies for the purpose of this Subdivision\") appears in the provided statutory text",
+   "correctValue": "[]",
+   "adjudication": "dispute",
+   "class": "packet-fragment",
+   "basis": "The judge's packet carried only a paragraph slice of the provision this rule encodes (the packet builder's smallest-unit slice). The flagged content is present in the full provision text in the official XML (chapeau or sibling paragraphs), so the flag measures the packet, not the encoding."
+  },
+  {
+   "rule": "CWB-122.7-2-family",
+   "field": "kind",
+   "verdict": "wrong",
+   "reason": "The statutory text does not impose a duty or obligation; it deems the individual to have paid an amount on account of tax payable (a deeming/entitlement rule).",
+   "correctValue": "deeming (or entitlement)",
+   "adjudication": "dispute",
+   "class": "taxonomy",
+   "basis": "Kind-classification dispute. The house type system (docs/rule-shape.md, as extended in stage 1) has no deeming or entitlement kind; deeming is carried by override edges, and operative payment computations were classed by the encoding convention the stage 1 second reading applied. The statutory form is indeed a deeming (\"is deemed to have paid\"), so the judge's reading is recorded as a contestable classification point; no content field is affected."
+  },
+  {
+   "rule": "CWB-122.7-2-single",
+   "field": "kind",
+   "verdict": "wrong",
+   "reason": "The statutory text deems the individual to have paid an amount on account of tax payable rather than imposing a duty on the individual.",
+   "correctValue": "deeming / entitlement",
+   "adjudication": "dispute",
+   "class": "taxonomy",
+   "basis": "Kind-classification dispute. The house type system (docs/rule-shape.md, as extended in stage 1) has no deeming or entitlement kind; deeming is carried by override edges, and operative payment computations were classed by the encoding convention the stage 1 second reading applied. The statutory form is indeed a deeming (\"is deemed to have paid\"), so the judge's reading is recorded as a contestable classification point; no content field is affected."
+  },
+  {
+   "rule": "CWB-122.7-2-single",
+   "field": "statement",
+   "verdict": "wrong",
+   "reason": "Omits the single-branch condition that the individual had neither an eligible spouse nor an eligible dependant for the taxation year (misstating the $1,395 and $22,944 amounts as applying to any eligible individual) and adds a reference to subsection 122.7(1.3) that does not appear in the statutory text.",
+   "correctValue": "Subject to subsection (5), an eligible individual for a taxation year who files a return of income for the taxation year and had neither an eligible spouse nor an eligible dependant for the taxation year is deemed to have paid, at the end of the taxation year, on account of tax payable under this Part for the taxation year, an amount equal to the amount, if any, determined by A - B, where A is the lesser of $1,395 and 27% of the amount, if any, by which the individual's working income for the taxation year exceeds $3,000, and B is 15% of the amount, if any, by which the individual's adjusted net income for the taxation year exceeds $22,944.",
+   "adjudication": "dispute",
+   "class": "field-classification",
+   "basis": "The branch condition the judge says is omitted from the statement is carried in the rule's actor (\"who had neither an eligible spouse nor an eligible dependant for the year\"), in its conditions, and in the single-branch formula amounts ($1,395 / $22,944). The closing sentence about s. 122.7(1.3) is an accurate cross-reference: (1.3) deems adjusted net income for the purposes of subsections (2) and (3)."
+  },
+  {
+   "rule": "CWB-122.7-2-single",
+   "field": "conditions",
+   "verdict": "wrong",
+   "reason": "The fourth item (\"Deemed payment is made at the end of the taxation year on account of tax payable under this Part\") is the legal consequence of the provision, not a condition.",
+   "correctValue": "[\"The individual is an eligible individual for the taxation year\", \"The individual files a return of income for the taxation year\", \"The individual had neither an eligible spouse nor an eligible dependant for the taxation year\"]",
+   "adjudication": "dispute",
+   "class": "field-classification",
+   "basis": "The fourth condition (\"Deemed payment is made at the end of the taxation year on account of tax payable under this Part\") is the provision's timing element, stated truly; the judge would class it as effect rather than condition. A placement disagreement, not a content error."
+  },
+  {
+   "rule": "CWB-122.7-3a",
+   "field": "kind",
+   "verdict": "wrong",
+   "reason": "The statutory text does not impose a duty or obligation; it deems an eligible individual who meets the conditions to have made a payment on account of tax.",
+   "correctValue": "deeming (or entitlement)",
+   "adjudication": "dispute",
+   "class": "taxonomy",
+   "basis": "Kind-classification dispute. The house type system (docs/rule-shape.md, as extended in stage 1) has no deeming or entitlement kind; deeming is carried by override edges, and operative payment computations were classed by the encoding convention the stage 1 second reading applied. The statutory form is indeed a deeming (\"is deemed to have paid\"), so the judge's reading is recorded as a contestable classification point; no content field is affected."
+  },
+  {
+   "rule": "CWB-122.7-3b",
+   "field": "kind",
+   "verdict": "wrong",
+   "reason": "The statutory text does not impose a duty or obligation; it deems the eligible individual to have paid an amount on account of tax payable (a deemed payment / entitlement).",
+   "correctValue": "right (or deeming)",
+   "adjudication": "dispute",
+   "class": "taxonomy",
+   "basis": "Kind-classification dispute. The house type system (docs/rule-shape.md, as extended in stage 1) has no deeming or entitlement kind; deeming is carried by override edges, and operative payment computations were classed by the encoding convention the stage 1 second reading applied. The statutory form is indeed a deeming (\"is deemed to have paid\"), so the judge's reading is recorded as a contestable classification point; no content field is affected."
+  },
+  {
+   "rule": "CWB-122.7-3c",
+   "field": "kind",
+   "verdict": "wrong",
+   "reason": "The statutory text does not impose a duty or obligation on the individual; it deems the individual to have paid an amount on account of tax payable (a deeming/entitlement provision).",
+   "correctValue": "deeming (or entitlement)",
+   "adjudication": "dispute",
+   "class": "taxonomy",
+   "basis": "Kind-classification dispute. The house type system (docs/rule-shape.md, as extended in stage 1) has no deeming or entitlement kind; deeming is carried by override edges, and operative payment computations were classed by the encoding convention the stage 1 second reading applied. The statutory form is indeed a deeming (\"is deemed to have paid\"), so the judge's reading is recorded as a contestable classification point; no content field is affected."
+  },
+  {
+   "rule": "CWB-122.7-5a",
+   "field": "actor",
+   "verdict": "wrong",
+   "reason": "Text does not mention \"two\" individuals or \"eligible spouse\"; it only refers to \"the individuals\" and \"that individual\".",
+   "correctValue": "the individuals",
+   "adjudication": "dispute",
+   "class": "packet-fragment",
+   "basis": "The judge's packet carried only a paragraph slice of the provision this rule encodes (the packet builder's smallest-unit slice). The flagged content is present in the full provision text in the official XML (chapeau or sibling paragraphs), so the flag measures the packet, not the encoding."
+  },
+  {
+   "rule": "CWB-122.7-5a",
+   "field": "statement",
+   "verdict": "wrong",
+   "reason": "Adds preconditions (\"eligible spouse\", \"both individuals would be, but for subsection 122.7(5), eligible individuals\") not present in the provided statutory text.",
+   "correctValue": "If the individuals agree on which individual is the eligible individual for the taxation year, only that individual shall be an eligible individual for the purposes of subsection (2) in respect of the taxation year.",
+   "adjudication": "dispute",
+   "class": "packet-fragment",
+   "basis": "The judge's packet carried only a paragraph slice of the provision this rule encodes (the packet builder's smallest-unit slice). The flagged content is present in the full provision text in the official XML (chapeau or sibling paragraphs), so the flag measures the packet, not the encoding."
+  },
+  {
+   "rule": "CWB-122.7-5a",
+   "field": "conditions",
+   "verdict": "wrong",
+   "reason": "Includes two conditions (\"eligible spouse\" and \"both individuals would be, but for subsection (5)...\") not present in the provided text, and lists the consequence's scope (\"for the purposes of subsection (2)\") as a condition.",
+   "correctValue": "[\"The individuals agree on which individual is the eligible individual for the taxation year\"]",
+   "adjudication": "dispute",
+   "class": "packet-fragment",
+   "basis": "The judge's packet carried only a paragraph slice of the provision this rule encodes (the packet builder's smallest-unit slice). The flagged content is present in the full provision text in the official XML (chapeau or sibling paragraphs), so the flag measures the packet, not the encoding."
+  },
+  {
+   "rule": "CWB-122.7-5a",
+   "field": "overrides",
+   "verdict": "wrong",
+   "reason": "Quotes \"both those individuals would be, but for this subsection...\" and refers to \"spouses\", none of which appear in the provided statutory text.",
+   "correctValue": "[]",
+   "adjudication": "dispute",
+   "class": "packet-fragment",
+   "basis": "The judge's packet carried only a paragraph slice of the provision this rule encodes (the packet builder's smallest-unit slice). The flagged content is present in the full provision text in the official XML (chapeau or sibling paragraphs), so the flag measures the packet, not the encoding."
+  },
+  {
+   "rule": "CWB-122.7-5a",
+   "field": "defLinks",
+   "verdict": "wrong",
+   "reason": "Includes \"CWB-D-ESPOUSE\" (eligible spouse), which is not mentioned in the provided statutory text.",
+   "correctValue": "[\"CWB-D-EIND\"]",
+   "adjudication": "dispute",
+   "class": "packet-fragment",
+   "basis": "The judge's packet carried only a paragraph slice of the provision this rule encodes (the packet builder's smallest-unit slice). The flagged content is present in the full provision text in the official XML (chapeau or sibling paragraphs), so the flag measures the packet, not the encoding."
+  },
+  {
+   "rule": "CWB-122.7-5b",
+   "field": "actor",
+   "verdict": "wrong",
+   "reason": "The provided statutory text mentions only the Minister and the individual designated as the eligible individual, not two individuals or an eligible spouse.",
+   "correctValue": "the Minister and the individual designated as the eligible individual",
+   "adjudication": "dispute",
+   "class": "packet-fragment",
+   "basis": "The judge's packet carried only a paragraph slice of the provision this rule encodes (the packet builder's smallest-unit slice). The flagged content is present in the full provision text in the official XML (chapeau or sibling paragraphs), so the flag measures the packet, not the encoding."
+  },
+  {
+   "rule": "CWB-122.7-5b",
+   "field": "statement",
+   "verdict": "wrong",
+   "reason": "The statement adds conditions not present in the provided text (having an eligible spouse, both individuals being eligible individuals but for subsection 122.7(5), and failing to agree) instead of the text's \"in any other case\".",
+   "correctValue": "In any other case, only the individual that the Minister designates is the eligible individual for the purposes of subsection (2) in respect of the taxation year.",
+   "adjudication": "dispute",
+   "class": "packet-fragment",
+   "basis": "The judge's packet carried only a paragraph slice of the provision this rule encodes (the packet builder's smallest-unit slice). The flagged content is present in the full provision text in the official XML (chapeau or sibling paragraphs), so the flag measures the packet, not the encoding."
+  },
+  {
+   "rule": "CWB-122.7-5b",
+   "field": "conditions",
+   "verdict": "wrong",
+   "reason": "The listed conditions introduce unstated premises about an eligible spouse, both individuals being eligible but for subsection (5), and lack of agreement, while omitting the text's actual conditions (\"in any other case\" and designation by the Minister).",
+   "correctValue": "[\"in any other case\", \"the Minister designates the individual\"]",
+   "adjudication": "dispute",
+   "class": "packet-fragment",
+   "basis": "The judge's packet carried only a paragraph slice of the provision this rule encodes (the packet builder's smallest-unit slice). The flagged content is present in the full provision text in the official XML (chapeau or sibling paragraphs), so the flag measures the packet, not the encoding."
+  },
+  {
+   "rule": "CWB-122.7-5b",
+   "field": "overrides",
+   "verdict": "wrong",
+   "reason": "The provided statutory text does not contain the quoted words (\"both those individuals would be, but for this subsection...\") or any explicit override/exception clause or reference to spouses.",
+   "correctValue": "[]",
+   "adjudication": "dispute",
+   "class": "packet-fragment",
+   "basis": "The judge's packet carried only a paragraph slice of the provision this rule encodes (the packet builder's smallest-unit slice). The flagged content is present in the full provision text in the official XML (chapeau or sibling paragraphs), so the flag measures the packet, not the encoding."
+  },
+  {
+   "rule": "CWB-122.7-5b",
+   "field": "defLinks",
+   "verdict": "wrong",
+   "reason": "\"CWB-D-ESPOUSE\" refers to \"eligible spouse\", which does not appear in the provided statutory text.",
+   "correctValue": "[\"CWB-D-EIND\"]",
+   "adjudication": "dispute",
+   "class": "packet-fragment",
+   "basis": "The judge's packet carried only a paragraph slice of the provision this rule encodes (the packet builder's smallest-unit slice). The flagged content is present in the full provision text in the official XML (chapeau or sibling paragraphs), so the flag measures the packet, not the encoding."
+  },
+  {
+   "rule": "CWB-D-ANI",
+   "field": "kind",
+   "verdict": "wrong",
+   "reason": "The provided text does not define any term; it states a hypothetical exclusion clause in computing \"that income\".",
+   "correctValue": "computation/exclusion condition (no definition appears in the provided text)",
+   "adjudication": "dispute",
+   "class": "packet-fragment",
+   "basis": "The judge's packet carried only a paragraph slice of the provision this rule encodes (the packet builder's smallest-unit slice). The flagged content is present in the full provision text in the official XML (chapeau or sibling paragraphs), so the flag measures the packet, not the encoding."
+  },
+  {
+   "rule": "CWB-D-ANI",
+   "field": "actor",
+   "verdict": "wrong",
+   "reason": "The provided text does not mention an individual or \"adjusted net income\" and specifies no actor.",
+   "correctValue": "none specified in the text",
+   "adjudication": "dispute",
+   "class": "packet-fragment",
+   "basis": "The judge's packet carried only a paragraph slice of the provision this rule encodes (the packet builder's smallest-unit slice). The flagged content is present in the full provision text in the official XML (chapeau or sibling paragraphs), so the flag measures the packet, not the encoding."
+  },
+  {
+   "rule": "CWB-D-ANI",
+   "field": "statement",
+   "verdict": "wrong",
+   "reason": "Drops the comma after \"subsection 56(6)\", misstating three separate exclusions as one qualified exclusion, and adds content not present in the provided text (\"adjusted net income of an individual for a taxation year\", disallowed deductions under paragraph 20(1)(ww) or 60(y) or (z), and repeal of paragraph (a)).",
+   "correctValue": "In computing that income, no amount were included under paragraph 56(1)(q.1) or subsection 56(6), in respect of any gain from a disposition of property to which section 79 applies, or in respect of a gain described in subsection 40(3.21).",
+   "adjudication": "dispute",
+   "class": "packet-fragment",
+   "basis": "The judge's packet carried only a paragraph slice of the provision this rule encodes (the packet builder's smallest-unit slice). The flagged content is present in the full provision text in the official XML (chapeau or sibling paragraphs), so the flag measures the packet, not the encoding."
+  },
+  {
+   "rule": "CWB-D-ANI",
+   "field": "conditions",
+   "verdict": "wrong",
+   "reason": "Misstates the text by tying paragraph 56(1)(q.1) and subsection 56(6) inclusions to section 79 and subsection 40(3.21) gains instead of three separate exclusions, and adds conditions not in the provided text (\"taxation year\" and disallowing deductions under paragraph 20(1)(ww) or 60(y) or (z)).",
+   "correctValue": "[\"In computing that income, no amount were included under paragraph 56(1)(q.1) or subsection 56(6)\", \"In computing that income, no amount were included in respect of any gain from a disposition of property to which section 79 applies\", \"In computing that income, no amount were included in respect of a gain described in subsection 40(3.21)\"]",
+   "adjudication": "dispute",
+   "class": "packet-fragment",
+   "basis": "The judge's packet carried only a paragraph slice of the provision this rule encodes (the packet builder's smallest-unit slice). The flagged content is present in the full provision text in the official XML (chapeau or sibling paragraphs), so the flag measures the packet, not the encoding."
+  },
+  {
+   "rule": "CWB-D-CHILD-252",
+   "field": "actor",
+   "verdict": "wrong",
+   "reason": "The provided statutory text does not mention \"the extended meaning of child in this Act\"; it only refers to \"the taxpayer\" (and \"a person\").",
+   "correctValue": "the taxpayer",
+   "adjudication": "dispute",
+   "class": "packet-fragment",
+   "basis": "The judge's packet carried only a paragraph slice of the provision this rule encodes (the packet builder's smallest-unit slice). The flagged content is present in the full provision text in the official XML (chapeau or sibling paragraphs), so the flag measures the packet, not the encoding."
+  },
+  {
+   "rule": "CWB-D-CHILD-252",
+   "field": "statement",
+   "verdict": "wrong",
+   "reason": "The statement includes the chapeau and paragraphs (a), (c), (d), and (e), none of which appear in the provided statutory text for 252(1)(b).",
+   "correctValue": "(b) a person who is wholly dependent on the taxpayer for support and of whom the taxpayer has, or immediately before the person attained the age of 19 years had, in law or in fact, the custody and control;",
+   "adjudication": "dispute",
+   "class": "packet-fragment",
+   "basis": "The judge's packet carried only a paragraph slice of the provision this rule encodes (the packet builder's smallest-unit slice). The flagged content is present in the full provision text in the official XML (chapeau or sibling paragraphs), so the flag measures the packet, not the encoding."
+  },
+  {
+   "rule": "CWB-D-DEI-1186",
+   "field": "actor",
+   "verdict": "wrong",
+   "reason": "The provided statutory text does not use \"an educational institution\"; it specifically refers to \"a university outside Canada\" (at which the qualifying student individual was enrolled).",
+   "correctValue": "a university outside Canada",
+   "adjudication": "dispute",
+   "class": "packet-fragment",
+   "basis": "The judge's packet carried only a paragraph slice of the provision this rule encodes (the packet builder's smallest-unit slice). The flagged content is present in the full provision text in the official XML (chapeau or sibling paragraphs), so the flag measures the packet, not the encoding."
+  },
+  {
+   "rule": "CWB-D-DEI-1186",
+   "field": "statement",
+   "verdict": "wrong",
+   "reason": "The statement adds the defined term \"designated educational institution\" and branches (a) and (c), none of which appear in the provided statutory text.",
+   "correctValue": "(b) a university outside Canada at which the individual referred to in the definition qualifying student in this subsection was enrolled in a course, of not less than three consecutive weeks duration, leading to a degree",
+   "adjudication": "dispute",
+   "class": "packet-fragment",
+   "basis": "The judge's packet carried only a paragraph slice of the provision this rule encodes (the packet builder's smallest-unit slice). The flagged content is present in the full provision text in the official XML (chapeau or sibling paragraphs), so the flag measures the packet, not the encoding."
+  },
+  {
+   "rule": "CWB-D-DEI-1186",
+   "field": "conditions",
+   "verdict": "wrong",
+   "reason": "Includes conditions for branches (a) and (c) that are absent from the provided statutory text, and omits the requirements in (b) that the institution be a university outside Canada and that the individual referred to in the definition qualifying student in this subsection was enrolled in the course.",
+   "correctValue": "[\"The institution is a university outside Canada\", \"The individual referred to in the definition qualifying student in this subsection was enrolled in a course at the university\", \"The course is of not less than three consecutive weeks duration\", \"The course leads to a degree\"]",
+   "adjudication": "dispute",
+   "class": "packet-fragment",
+   "basis": "The judge's packet carried only a paragraph slice of the provision this rule encodes (the packet builder's smallest-unit slice). The flagged content is present in the full provision text in the official XML (chapeau or sibling paragraphs), so the flag measures the packet, not the encoding."
+  },
+  {
+   "rule": "CWB-D-DEI-1186",
+   "field": "defLinks",
+   "verdict": "missing",
+   "reason": "The statutory text explicitly references \"the definition qualifying student in this subsection\", which is omitted from defLinks.",
+   "correctValue": "[\"qualifying student\"]",
+   "adjudication": "defect",
+   "class": "missing-link",
+   "basis": "Real defect. Branches (b) and (c) of the s. 118.6(1) definition of designated educational institution turn on \"the individual referred to in the definition qualifying student in this subsection\"; the rule's statement carries that reference and defLinks is empty. The qualifying student definition is itself unencoded, so the missing link also names an unrecorded closure gap."
+  },
+  {
+   "rule": "CWB-D-EIND",
+   "field": "kind",
+   "verdict": "wrong",
+   "reason": "The provided text only contains paragraph (a) (\"19 years of age or older;\") and does not define any term.",
+   "correctValue": "condition fragment (no definition in provided text)",
+   "adjudication": "dispute",
+   "class": "packet-fragment",
+   "basis": "The judge's packet carried only a paragraph slice of the provision this rule encodes (the packet builder's smallest-unit slice). The flagged content is present in the full provision text in the official XML (chapeau or sibling paragraphs), so the flag measures the packet, not the encoding."
+  },
+  {
+   "rule": "CWB-D-EIND",
+   "field": "actor",
+   "verdict": "wrong",
+   "reason": "The provided text does not mention an individual or a taxation year.",
+   "correctValue": "none stated in provided text",
+   "adjudication": "dispute",
+   "class": "packet-fragment",
+   "basis": "The judge's packet carried only a paragraph slice of the provision this rule encodes (the packet builder's smallest-unit slice). The flagged content is present in the full provision text in the official XML (chapeau or sibling paragraphs), so the flag measures the packet, not the encoding."
+  },
+  {
+   "rule": "CWB-D-EIND",
+   "field": "statement",
+   "verdict": "wrong",
+   "reason": "The statement adds extensive content not found in the provided text (eligible/ineligible individual, residency in Canada, taxation year, end of taxation year, cohabiting spouse or common-law partner, parent of a child, and paragraphs (b) and (c)).",
+   "correctValue": "19 years of age or older",
+   "adjudication": "dispute",
+   "class": "packet-fragment",
+   "basis": "The judge's packet carried only a paragraph slice of the provision this rule encodes (the packet builder's smallest-unit slice). The flagged content is present in the full provision text in the official XML (chapeau or sibling paragraphs), so the flag measures the packet, not the encoding."
+  },
+  {
+   "rule": "CWB-D-EIND",
+   "field": "conditions",
+   "verdict": "wrong",
+   "reason": "The conditions include multiple requirements not present in the provided text (not an ineligible individual, resident in Canada throughout the taxation year, at the end of the taxation year, cohabiting spouse or common-law partner, and parent of a child with whom the individual resides).",
+   "correctValue": "[\"19 years of age or older\"]",
+   "adjudication": "dispute",
+   "class": "packet-fragment",
+   "basis": "The judge's packet carried only a paragraph slice of the provision this rule encodes (the packet builder's smallest-unit slice). The flagged content is present in the full provision text in the official XML (chapeau or sibling paragraphs), so the flag measures the packet, not the encoding."
+  },
+  {
+   "rule": "CWB-D-EIND",
+   "field": "defLinks",
+   "verdict": "wrong",
+   "reason": "None of the linked definitions (ineligible individual, cohabiting spouse/common-law partner, parent, child) appear in the provided text.",
+   "correctValue": "[]",
+   "adjudication": "dispute",
+   "class": "packet-fragment",
+   "basis": "The judge's packet carried only a paragraph slice of the provision this rule encodes (the packet builder's smallest-unit slice). The flagged content is present in the full provision text in the official XML (chapeau or sibling paragraphs), so the flag measures the packet, not the encoding."
+  },
+  {
+   "rule": "CWB-D-ESPOUSE",
+   "field": "defLinks",
+   "verdict": "missing",
+   "reason": "The text references \"eligible individual\" (twice), which is a defined term not linked in defLinks alongside \"ineligible individual\" and \"cohabiting spouse or common-law partner\".",
+   "correctValue": "Add definition link for \"eligible individual\" to defLinks (alongside CWB-D-IIND and CWB-D-COHAB)",
+   "adjudication": "defect",
+   "class": "missing-link",
+   "basis": "Real defect. The definition of eligible spouse in s. 122.7(1) is a definition of a term \"of an eligible individual\", and the rule's own actor and statement use \"eligible individual\" as a defined term, yet defLinks carries only CWB-D-IIND and CWB-D-COHAB. Sibling rules link CWB-D-EIND for the same usage. The link is missing."
+  },
+  {
+   "rule": "CWB-D-IIND",
+   "field": "kind",
+   "verdict": "wrong",
+   "reason": "The provided statutory text is only paragraph (b) (\"who...; or\") and contains no defined term or definitional language establishing a definition.",
+   "correctValue": "Paragraph (b) condition clause (no definition stated in provided text)",
+   "adjudication": "dispute",
+   "class": "packet-fragment",
+   "basis": "The judge's packet carried only a paragraph slice of the provision this rule encodes (the packet builder's smallest-unit slice). The flagged content is present in the full provision text in the official XML (chapeau or sibling paragraphs), so the flag measures the packet, not the encoding."
+  },
+  {
+   "rule": "CWB-D-IIND",
+   "field": "statement",
+   "verdict": "wrong",
+   "reason": "The statement adds \"ineligible individual\", paragraph 149(1)(a) or (b), prison confinement for at least 90 days, and \"Any one branch suffices\", none of which appear in the provided statutory text.",
+   "correctValue": "An individual who, except where the individual has an eligible dependant for the taxation year, was enrolled as a full-time student at a designated educational institution for a total of more than 13 weeks in the taxation year.",
+   "adjudication": "dispute",
+   "class": "packet-fragment",
+   "basis": "The judge's packet carried only a paragraph slice of the provision this rule encodes (the packet builder's smallest-unit slice). The flagged content is present in the full provision text in the official XML (chapeau or sibling paragraphs), so the flag measures the packet, not the encoding."
+  },
+  {
+   "rule": "CWB-D-IIND",
+   "field": "conditions",
+   "verdict": "wrong",
+   "reason": "Branch (a) (paragraph 149(1)(a) or (b)) and Branch (c) (prison confinement for at least 90 days) do not appear in the provided statutory text.",
+   "correctValue": "[\"Branch (b): enrolled as a full-time student at a designated educational institution for a total of more than 13 weeks in the taxation year\", \"Exception to branch (b): branch (b) does not apply where the individual has an eligible dependant for the taxation year\"]",
+   "adjudication": "dispute",
+   "class": "packet-fragment",
+   "basis": "The judge's packet carried only a paragraph slice of the provision this rule encodes (the packet builder's smallest-unit slice). The flagged content is present in the full provision text in the official XML (chapeau or sibling paragraphs), so the flag measures the packet, not the encoding."
+  },
+  {
+   "rule": "CWB-D-IIND",
+   "field": "overrides",
+   "verdict": "wrong",
+   "reason": "While the exception words match the text, target and note refer to \"definition ineligible individual\" and making an individual \"ineligible\", which do not appear in the provided statutory text.",
+   "correctValue": "Exception to 122.7(1)(b) with words \"except where the individual has an eligible dependant for the taxation year\"",
+   "adjudication": "dispute",
+   "class": "packet-fragment",
+   "basis": "The judge's packet carried only a paragraph slice of the provision this rule encodes (the packet builder's smallest-unit slice). The flagged content is present in the full provision text in the official XML (chapeau or sibling paragraphs), so the flag measures the packet, not the encoding."
+  },
+  {
+   "rule": "CWB-D-IIND",
+   "field": "amounts",
+   "verdict": "wrong",
+   "reason": "Includes [\"prison confinement threshold\", 90, 1], which does not appear in the provided statutory text.",
+   "correctValue": "[[\"full-time student period threshold\", 13, 1]]",
+   "adjudication": "dispute",
+   "class": "packet-fragment",
+   "basis": "The judge's packet carried only a paragraph slice of the provision this rule encodes (the packet builder's smallest-unit slice). The flagged content is present in the full provision text in the official XML (chapeau or sibling paragraphs), so the flag measures the packet, not the encoding."
+  },
+  {
+   "rule": "CWB-D-WI",
+   "field": "kind",
+   "verdict": "wrong",
+   "reason": "The provided text contains only paragraph (a) specifying a total of amounts and includes no defined term or definitional language.",
+   "correctValue": "calculation component (not a standalone definition in the provided text)",
+   "adjudication": "dispute",
+   "class": "packet-fragment",
+   "basis": "The judge's packet carried only a paragraph slice of the provision this rule encodes (the packet builder's smallest-unit slice). The flagged content is present in the full provision text in the official XML (chapeau or sibling paragraphs), so the flag measures the packet, not the encoding."
+  },
+  {
+   "rule": "CWB-D-WI",
+   "field": "statement",
+   "verdict": "wrong",
+   "reason": "The statement adds the term \"Working income\" as well as paragraphs (b) (amounts under 56(1)(n), (o), or (r)(v)) and (c) (business income other than as a specified member of a partnership), none of which appear in the provided statutory text.",
+   "correctValue": "(a) the total of all amounts each of which would, if this Act were read without reference to section 8, be the individual\u2019s income for the taxation year from an office or employment",
+   "adjudication": "dispute",
+   "class": "packet-fragment",
+   "basis": "The judge's packet carried only a paragraph slice of the provision this rule encodes (the packet builder's smallest-unit slice). The flagged content is present in the full provision text in the official XML (chapeau or sibling paragraphs), so the flag measures the packet, not the encoding."
+  },
+  {
+   "rule": "CWB-D-WI",
+   "field": "conditions",
+   "verdict": "wrong",
+   "reason": "The second condition refers to Component (c), business income, and a specified member of a partnership, none of which appear in the provided statutory text.",
+   "correctValue": "[\"Component (a) is computed reading this Act without reference to section 8\"]",
+   "adjudication": "dispute",
+   "class": "packet-fragment",
+   "basis": "The judge's packet carried only a paragraph slice of the provision this rule encodes (the packet builder's smallest-unit slice). The flagged content is present in the full provision text in the official XML (chapeau or sibling paragraphs), so the flag measures the packet, not the encoding."
+  }
+ ],
+ "notChecked": [
+  "10 of 41 rules not judged (CWB-122.7-12c, CWB-122.7-12d, CWB-122.71, CWB-122.72-1, CWB-122.72-2, CWB-122.72-3a, CWB-122.72-3b, CWB-122.72-5, CWB-122.72-6, CWB-122.72-7): the OpenRouter credit balance ran out mid-run (final affordability probe: 2,189 tokens)",
+  "Golden cross-check not completed: the golden packet was sent twice (the completed driver run and one rerun) and the model returned an empty response both times; the 9 golden amounts were not independently recomputed by this judge",
+  "French text: the packets carried the English provision text only",
+  "Case law and CRA guidance: outside the packet by design"
+ ]
+}
