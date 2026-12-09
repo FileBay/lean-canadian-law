@@ -670,9 +670,33 @@ Full lists, all generated, none hand-written:
   time (43 of 125 changed shards checked, all PASS); the log
   states its own state and is updated when the rerun completes.
 
+## Provinces and territories
+
+The same work, one public repo per jurisdiction, in this order.
+This repo is the federal layer. A row links once its repo exists;
+the table is updated as each jurisdiction lands.
+
+| Jurisdiction | Repo | Status |
+|---|---|---|
+| Ontario | [lean-ontario-law](https://github.com/richardsondx/lean-ontario-law) | Done |
+| Alberta | [lean-alberta-law](https://github.com/richardsondx/lean-alberta-law) | Done |
+| British Columbia | lean-british-columbia-law | In progress |
+| Quebec | lean-quebec-law | Not started |
+| Manitoba | lean-manitoba-law | Not started |
+| Saskatchewan | lean-saskatchewan-law | Not started |
+| Nova Scotia | lean-nova-scotia-law | Not started |
+| New Brunswick | lean-new-brunswick-law | Not started |
+| Newfoundland and Labrador | lean-newfoundland-law | Not started |
+| Prince Edward Island | lean-pei-law | Not started |
+| Yukon | lean-yukon-law | Not started |
+| Northwest Territories | lean-northwest-territories-law | Not started |
+| Nunavut | lean-nunavut-law | Not started |
+
 ## Contributing
 
-Contributions change the generator (tools/) or the hand-written core (CaLaw/), never the generated files; the maintainers regenerate those and diff. Layout changes start as a one-page proposal (problem, proposed shape, one worked example). The public surface downstream projects may rely on, and the version-tag scheme, are in [CONTRIBUTING.md](CONTRIBUTING.md).
+Contributions change the generator (tools/) or the hand-written core (CaLaw/), never the generated files; the maintainers regenerate those and diff. Layout changes start as a one-page proposal (problem, proposed shape, one worked example). The public surface downstream projects may rely on, and the version-tag scheme, are in [CONTRIBUTING.md](CONTRIBUTING.md). The rules-layer plan, block by block with its status, is in [ROADMAP.md](ROADMAP.md).
+
+To contribute a rules block, you can hand the whole job to your own AI agent: [docs/contributor-prompt.md](docs/contributor-prompt.md) holds one copyable prompt that walks an agent through setup, claiming a block so nobody duplicates the work, encoding it by the house method, and opening the pull request. Blocks and their claim status live in [docs/rules-blocks.json](docs/rules-blocks.json); the encoding contract is [docs/rule-shape.md](docs/rule-shape.md).
 
 ## Build
 

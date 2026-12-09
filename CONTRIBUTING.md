@@ -4,7 +4,15 @@ Change the generator (tools/) or the hand-written core (CaLaw/Basic, Index, Cons
 
 ## How a change is reviewed
 
-The maintainers regenerate from your generator change and diff. If the generated files in a PR do not match a fresh regeneration, CI says so where it can (the committed-file checks below) and the PR is asked to drop the generated files. A regeneration needs the Justice Canada source XML (github.com/justicecanada/laws-lois-xml) and a local generator cache; neither is in this repo, so regeneration is a maintainer step, not a CI step.
+The maintainers regenerate from your generator change and diff. If the generated files in a PR do not match a fresh regeneration, the PR is asked to drop the generated files. You can run the same check yourself before opening the PR: `tools/fetch-source.sh` clones the Justice Canada source XML (github.com/justicecanada/laws-lois-xml, about 340 MB, into the gitignored src-data/), and `tools/regenerate-check.sh` regenerates into a scratch directory and diffs Gen/, results/, and CaLaw/Index.lean against the committed tree. The same check also runs on GitHub as the manually triggered "regenerate" workflow. The per-push CI (lean.yml) still covers what can be checked from committed files alone.
+
+## Contributing a rules block
+
+A rules block (one regime or Part from ROADMAP.md) can be contributed end to end by an AI agent working for you: [docs/contributor-prompt.md](docs/contributor-prompt.md) holds one copyable prompt covering setup, the claim, the encoding, the second reading, and the pull request. The rules of the road it enforces:
+
+- Claim before encoding: an issue titled `Claim: <block-id>` (the block-claim template), after checking both the registry in docs/rules-blocks.json and open claim issues. A claim lapses after 30 days without a pull request or a progress update on the issue.
+- The encoding contract is docs/rule-shape.md. New machinery (a rule kind, a field, a checker) starts as a one-page proposal, like a layout change.
+- The pull request uses .github/PULL_REQUEST_TEMPLATE/rules.md and carries the evidence fields: counts, second-reading corrections by field, golden results, and the check output lines. The same pull request updates the block's registry entry to done and closes the claim issue.
 
 ## The layers and their speeds
 
@@ -32,6 +40,7 @@ Data releases are tagged v<major>.<minor>.<patch>-data (for example v0.2.0-data)
 
 ## Verification bar
 
-- The golden corpus must pass: tools/check_golden.py in full locally (it needs the source XML and cache), and tools/check_golden.py --committed-only anywhere.
+- The golden corpus must pass: tools/check_golden.py in full locally (it needs the source XML and cache; tools/fetch-source.sh gets the source), and tools/check_golden.py --committed-only anywhere.
+- A generator change must pass tools/regenerate-check.sh: the generated files it produces match a fresh regeneration from the official source.
 - No sorry or native_decide anywhere in CaLaw/ or the generated shards.
 - Anything claiming a full run carries build-log evidence (results/build-log.txt), one PASS line per shard.
