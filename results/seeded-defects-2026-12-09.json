@@ -1,0 +1,143 @@
+{
+ "block": "ita-cwb (Canada Workers Benefit, ITA ss. 122.7-122.72)",
+ "target_rule": "CWB-122.7-2-single",
+ "unseeded_false_positives": {
+  "comparator_accounting": {
+   "flags": [],
+   "count": 0
+  },
+  "boundary_suite": {
+   "all_theorems_pass": true,
+   "false_positive_count": 0,
+   "theorems": 312
+  },
+  "existing_accounting_baseline": {
+   "flags": [
+    "CWB-122.7-3c [defLinks/D1] defined term 'eligible dependant' is used in the provision text but its definition (CWB-D-EDEP) is not linked",
+    "CWB-D-CHILD-252 [defLinks/D1] defined term 'parent' is used in the provision text but its definition (CWB-D-PARENT-252) is not linked"
+   ],
+   "count": 2,
+   "note": "pre-existing D1 flags on the fixed rules; a seed counts as caught by the existing accounting only through a new flag beyond this baseline"
+  }
+ },
+ "seeds": {
+  "S1": {
+   "defect": "flipped comparator: lesser -> greater on the $1,395 cap",
+   "comparator_accounting": {
+    "caught": true,
+    "flags": [
+     "CWB-122.7-2-single [en/C1] formula uses amount 1395 as 'floor-value' but the en text attaches ['cap'] to it",
+     "CWB-122.7-2-single [en/C2] the en text attaches 'cap' to amount 1395 but no formula of the rules encoding this text (CWB-122.7-2-single, CWB-122.7-2-family) uses it as 'cap'",
+     "CWB-122.7-2-single [fr/C1] formula uses amount 1395 as 'floor-value' but the fr text attaches ['cap'] to it",
+     "CWB-122.7-2-single [fr/C2] the fr text attaches 'cap' to amount 1395 but no formula of the rules encoding this text (CWB-122.7-2-single, CWB-122.7-2-family) uses it as 'cap'"
+    ]
+   },
+   "existing_accounting": {
+    "caught": false,
+    "new_flags": []
+   },
+   "boundary_suite": {
+    "caught": true,
+    "evidence": "13 failing theorems; first: /home/hatch/workspace/lean-canadian-law/tests/boundary/BoundaryCWB.lean:30:171: error: Tactic `decide` proved that the proposition; /home/hatch/workspace/lean-canadian-law/tests/boundary/BoundaryCWB.lean:31:181: error: Tactic `decide` proved that the proposition; /home/hatch/workspace/lean-canadian-law/tests/boundary/BoundaryCWB.lean:32:174: error: Tactic `decide` proved that the proposition",
+    "failing_theorems": 13
+   }
+  },
+  "S2": {
+   "defect": "threshold shifted by one unit: $22,944 -> $22,945",
+   "comparator_accounting": {
+    "caught": true,
+    "flags": [
+     "CWB-122.7-2-single [en/C1] formula uses amount 22945 as 'excess-base' but no comparator phrase attaches to that amount in the en provision text",
+     "CWB-122.7-2-single [en/C2] the en text attaches 'excess-base' to amount 22944 but no formula of the rules encoding this text (CWB-122.7-2-single, CWB-122.7-2-family) uses it as 'excess-base'",
+     "CWB-122.7-2-single [fr/C1] formula uses amount 22945 as 'excess-base' but no comparator phrase attaches to that amount in the fr provision text",
+     "CWB-122.7-2-single [fr/C2] the fr text attaches 'excess-base' to amount 22944 but no formula of the rules encoding this text (CWB-122.7-2-single, CWB-122.7-2-family) uses it as 'excess-base'"
+    ]
+   },
+   "existing_accounting": {
+    "caught": false,
+    "new_flags": []
+   },
+   "boundary_suite": {
+    "caught": true,
+    "evidence": "1 failing theorems; first: /home/hatch/workspace/lean-canadian-law/tests/boundary/BoundaryCWB.lean:49:186: error: Tactic `decide` proved that the proposition",
+    "failing_theorems": 1
+   }
+  },
+  "S3": {
+   "defect": "threshold shifted by a factor (units slip): $3,000 -> $300,000",
+   "comparator_accounting": {
+    "caught": true,
+    "flags": [
+     "CWB-122.7-2-single [en/C1] formula uses amount 300000 as 'excess-base' but no comparator phrase attaches to that amount in the en provision text",
+     "CWB-122.7-2-single [fr/C1] formula uses amount 300000 as 'excess-base' but no comparator phrase attaches to that amount in the fr provision text"
+    ]
+   },
+   "existing_accounting": {
+    "caught": false,
+    "new_flags": []
+   },
+   "boundary_suite": {
+    "caught": true,
+    "evidence": "4 failing theorems; first: /home/hatch/workspace/lean-canadian-law/tests/boundary/BoundaryCWB.lean:36:177: error: Tactic `decide` proved that the proposition; /home/hatch/workspace/lean-canadian-law/tests/boundary/BoundaryCWB.lean:38:182: error: Tactic `decide` proved that the proposition; /home/hatch/workspace/lean-canadian-law/tests/boundary/BoundaryCWB.lean:40:179: error: Tactic `decide` proved that the proposition",
+    "failing_theorems": 4
+   }
+  },
+  "S4": {
+   "defect": "dropped formula floor: top excess -> bare sub",
+   "comparator_accounting": {
+    "caught": true,
+    "flags": [
+     "CWB-122.7-2-single [en/C3] the text deems paid the amount, if any, determined by the formula (a floor at zero), but the formula's top operation is a bare subtraction (sub)",
+     "CWB-122.7-2-single [fr/C3] the text deems paid the amount, if any, determined by the formula (a floor at zero), but the formula's top operation is a bare subtraction (sub)"
+    ]
+   },
+   "existing_accounting": {
+    "caught": true,
+    "new_flags": [
+     "CWB-122.7-2-single [formula/T4] the statute deems paid 'the amount, if any' but the formula's top operation is a bare subtraction (sub), which can go negative; no floor at zero is encoded"
+    ]
+   },
+   "boundary_suite": {
+    "caught": true,
+    "evidence": "8 failing theorems; first: /home/hatch/workspace/lean-canadian-law/tests/boundary/BoundaryCWB.lean:31:181: error: Tactic `decide` proved that the proposition; /home/hatch/workspace/lean-canadian-law/tests/boundary/BoundaryCWB.lean:33:179: error: Tactic `decide` proved that the proposition; /home/hatch/workspace/lean-canadian-law/tests/boundary/BoundaryCWB.lean:35:179: error: Tactic `decide` proved that the proposition",
+    "failing_theorems": 8
+   }
+  }
+ },
+ "boundary_suite_discrimination": {
+  "note": "per-comparator flip/shift discrimination measured by tools/boundary.py at generation time",
+  "undiscriminated": [
+   {
+    "rule": "CWB-122.7-2-single",
+    "comparator": "excess (phase-in threshold)",
+    "mutation": "flip to sub",
+    "status": "value-inert: no generated case and no point of a 200-point random sample distinguishes the flip; the phase-in floor is subsumed by the formula\u2019s outer excess"
+   },
+   {
+    "rule": "CWB-122.7-2-family",
+    "comparator": "excess (phase-in threshold)",
+    "mutation": "flip to sub",
+    "status": "value-inert: no generated case and no point of a 200-point random sample distinguishes the flip; the phase-in floor is subsumed by the formula\u2019s outer excess"
+   },
+   {
+    "rule": "CWB-122.7-3a",
+    "comparator": "excess (phase-in threshold)",
+    "mutation": "flip to sub",
+    "status": "value-inert: no generated case and no point of a 200-point random sample distinguishes the flip; the phase-in floor is subsumed by the formula\u2019s outer excess"
+   },
+   {
+    "rule": "CWB-122.7-3b",
+    "comparator": "excess (phase-in threshold)",
+    "mutation": "flip to sub",
+    "status": "value-inert: no generated case and no point of a 200-point random sample distinguishes the flip; the phase-in floor is subsumed by the formula\u2019s outer excess"
+   },
+   {
+    "rule": "CWB-122.7-3c",
+    "comparator": "excess (phase-in threshold)",
+    "mutation": "flip to sub",
+    "status": "value-inert: no generated case and no point of a 200-point random sample distinguishes the flip; the phase-in floor is subsumed by the formula\u2019s outer excess"
+   }
+  ],
+  "all_other_comparators": "flip and +1 shift both discriminated by at least one generated case"
+ }
+}
