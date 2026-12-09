@@ -32,16 +32,122 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from generate import expand_label  # noqa: E402
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-GOLDEN = os.path.expanduser("~/workspace/golden-out/"
-                            "golden-expectations.json")
+# the expectations live in the repo (tools/golden-expectations.json,
+# with tools/golden-notes.md); the maintainer workspace copy is a
+# fallback for older trees
+_LOCAL_GOLDEN = os.path.join(ROOT, "tools", "golden-expectations.json")
+GOLDEN = _LOCAL_GOLDEN if os.path.exists(_LOCAL_GOLDEN) else \
+    os.path.expanduser("~/workspace/golden-out/"
+                       "golden-expectations.json")
+
+
+def committed_only_main(golden, faults, faults_def, table_unres,
+                        block_refs):
+    """The golden comparisons that run from committed files alone
+    (the results CSVs), for CI: the source XML and the generator
+    cache are not in the repo, so the cache-based comparisons
+    (section counts, block counts, in-force reference counts,
+    tombstone counts, definition lists) run locally as a
+    maintainer gate. What runs here: combined and ranged label
+    expansion, the exact internal fault lists, the EI Act block
+    verdict, the cross-instrument expectations, and the EI
+    s. 58 definition-fault absence."""
+    problems, moved = [], []
+    cross_csv = {}
+    with open(os.path.join(ROOT, "results", "cross-refs.csv"),
+              encoding="utf-8") as f:
+        for row in csv.DictReader(f):
+            cross_csv.setdefault((row["group"], row["chapter"]),
+                                 []).append((row["site"], row["target"],
+                                             row["named_instrument"],
+                                             row["outcome"]))
+    for ch, inst in golden["instruments"].items():
+        for lang, gl in inst["languages"].items():
+            src = gl["source_file"]
+            kind = "regs" if "regulations" in src or \
+                "reglements" in src else "acts"
+            group = f"{lang}-{kind}"
+            tag = f"{group} {ch}"
+            for entry in gl["in_force"]["combined_or_ranged_labels"]:
+                lab = entry.get("label") if isinstance(entry, dict) \
+                    else entry
+                cons = entry.get("constituents") if \
+                    isinstance(entry, dict) else None
+                mine2 = expand_label(lab)
+                if mine2 is None:
+                    mine2 = [lab]
+                if cons is not None and mine2 != cons:
+                    problems.append(f"{tag}: label {lab!r} expands to "
+                                    f"{mine2} != golden {cons}")
+            gf = gl["internal_faults"]
+            want_faults = []
+            for flt in gf["faults"]:
+                if isinstance(flt, dict):
+                    site = (flt.get("site") or
+                            f"{flt.get('site_context')}:"
+                            f"{flt.get('site_section_label')}")
+                    want_faults.append((site, flt.get("text") or
+                                        flt.get("target")))
+                else:
+                    want_faults.append(tuple(flt))
+            got_faults = faults.get((group, ch), [])
+            tbl = table_unres.get((group, ch), [])
+            for wf in want_faults:
+                if wf in got_faults:
+                    continue
+                if wf in tbl:
+                    moved.append(f"{tag}: golden fault {wf} is now in "
+                                 f"the table class")
+                else:
+                    problems.append(f"{tag}: golden fault {wf} missing "
+                                    f"from faults-internal.csv")
+            for gf2 in got_faults:
+                if gf2 not in want_faults:
+                    problems.append(f"{tag}: fault {gf2} in the CSV but "
+                                    f"not in the golden list")
+            for ce in gl.get("cross_refs_expected", []):
+                want = (ce["site"], ce["target"],
+                        ce["named_instrument"], ce["outcome"])
+                if want not in cross_csv.get((group, ch), []):
+                    problems.append(f"{tag}: expected cross-reference "
+                                    f"{want} not in cross-refs.csv")
+    ei = [r for r in block_refs.get(("en-acts", "E-5.6"), [])
+          if r["site"] == "sch8:226" and r["target"] == "224"
+          and r["kind"] == "internal"]
+    if not ei:
+        problems.append("E-5.6 sch8:226 -> 224 is not recorded as a "
+                        "block reference")
+    if ("sch8:226", "224") in faults.get(("en-acts", "E-5.6"), []):
+        problems.append("E-5.6 sch8:226 -> 224 is still a host fault")
+    for grp, term in (("en-acts", "insured participant"),
+                      ("fr-acts", "participant")):
+        for site, tgt in faults_def.get((grp, "E-5.6"), []):
+            if tgt == term:
+                problems.append(f"E-5.6 {grp}: definition fault at "
+                                f"{site} still names {term!r}")
+    for m in moved:
+        print("MOVED:", m)
+    if problems:
+        print(f"GOLDEN CHECK FAILED (committed-only): "
+              f"{len(problems)} problem(s)")
+        for p in problems:
+            print(" -", p)
+        return 1
+    print("GOLDEN CHECK PASSED (committed-only): every committed-file "
+          f"golden expectation reproduced ({len(moved)} fault(s) moved "
+          "to the table class, listed above)")
+    return 0
 
 
 def main():
+    committed_only = "--committed-only" in sys.argv
     with open(GOLDEN, encoding="utf-8") as f:
         golden = json.load(f)
-    with open(os.path.join(ROOT, "src-data", "cache.json"),
-              encoding="utf-8") as f:
-        cache = json.load(f)
+    cache = {}
+    if not committed_only:
+        with open(os.path.join(ROOT, "src-data", "cache.json"),
+                  encoding="utf-8") as f:
+            cache = json.load(f)
     idx = {}
     for g, recs in cache.items():
         for r in recs:
@@ -74,6 +180,9 @@ def main():
             block_refs.setdefault((row["group"], row["chapter"]),
                                   []).append(row)
 
+    if committed_only:
+        return committed_only_main(golden, faults, faults_def,
+                                   table_unres, block_refs)
     problems, moved, notes = [], [], []
     for ch, inst in golden["instruments"].items():
         for lang, gl in inst["languages"].items():

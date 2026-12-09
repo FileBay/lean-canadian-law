@@ -1,0 +1,85 @@
+# CI for lean-canadian-law.
+#
+# What a green run proves:
+#   - the hand-written library (CaLaw: Basic, Index, Constitution,
+#     Rules) builds under the pinned toolchain;
+#   - no sorry or native_decide appears in CaLaw/;
+#   - the golden corpus expectations that can be checked from
+#     committed files alone reproduce (tools/check_golden.py
+#     --committed-only), and results/counts.json agrees with the
+#     results CSVs (tools/check_counts.py);
+#   - the smoke shards listed below kernel-check.
+#
+# What a green run does NOT prove: it is not a full-corpus proof.
+# CI kernel-checks only the smoke subset (the shards holding the
+# golden corpus instruments). The full shard verification is the
+# recorded local run in results/build-log.txt. The full golden
+# check also runs locally: it compares against the generator
+# cache built from the Justice Canada source XML, which is not
+# in this repo (see CONTRIBUTING.md, "Verification bar").
+
+name: lean
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Build the hand-written library
+        uses: leanprover/lean-action@v1
+        with:
+          build-args: "CaLaw"
+      - name: No sorry or native_decide in CaLaw/
+        run: |
+          if grep -rnE 'sorry|native_decide' CaLaw/; then
+            echo "sorry/native_decide found in CaLaw/" >&2
+            exit 1
+          fi
+      - name: Golden corpus check (committed files)
+        run: python3 tools/check_golden.py --committed-only
+      - name: Counts agree with the CSVs
+        run: python3 tools/check_counts.py
+      - name: Smoke shards (golden corpus instruments)
+        run: |
+          export PATH="$HOME/.elan/bin:$PATH"
+          for f in Gen/en-acts-01.lean Gen/en-acts-02.lean \
+                   Gen/en-acts-13.lean Gen/fr-acts-01.lean \
+                   Gen/fr-acts-13.lean Gen/en-regs-05.lean \
+                   Gen/fr-regs-05.lean; do
+            echo "checking $f"
+            lake env lean "$f"
+          done
+
+  generated-files:
+    # Pull requests that touch generated files get the checks
+    # that run from committed files alone. A full regeneration
+    # needs the Justice Canada source XML and the generator
+    # cache, which are not in this repo; maintainers regenerate
+    # locally and diff (see CONTRIBUTING.md). Pull requests that
+    # touch only tools/, the hand-written core, or docs pass
+    # this job vacuously.
+    if: github.event_name == 'pull_request'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: Generated files are internally consistent
+        run: |
+          changed=$(git diff --name-only "origin/${{ github.base_ref }}...HEAD")
+          echo "$changed"
+          if ! echo "$changed" | grep -qE '^(Gen/|results/|CaLaw/Index\.lean)'; then
+            echo "No generated files touched; nothing to check."
+            exit 0
+          fi
+          echo "Generated files touched: running the committed-file checks."
+          echo "Note: maintainers also regenerate from the generator and diff;"
+          echo "a PR whose generated files do not match a fresh regeneration"
+          echo "is asked to drop them. See CONTRIBUTING.md."
+          python3 tools/check_golden.py --committed-only
+          python3 tools/check_counts.py

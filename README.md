@@ -567,6 +567,10 @@ Full lists, all generated, none hand-written:
   time (43 of 125 changed shards checked, all PASS); the log
   states its own state and is updated when the rerun completes.
 
+## Contributing
+
+Contributions change the generator (tools/) or the hand-written core (CaLaw/), never the generated files; the maintainers regenerate those and diff. Layout changes start as a one-page proposal (problem, proposed shape, one worked example). The public surface downstream projects may rely on, and the version-tag scheme, are in [CONTRIBUTING.md](CONTRIBUTING.md).
+
 ## Build
 
 You need Lean 4.23.0 (the repo pins it in `lean-toolchain`).
