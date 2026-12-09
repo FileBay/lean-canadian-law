@@ -1,7 +1,9 @@
 # Judge a block with your own AI agent
 
 A rules block is verified by lawyer agents: models working to
-the spec in [docs/lawyer-agent.md](lawyer-agent.md). You can run
+the spec in [docs/lawyer-agent.md](lawyer-agent.md), which is
+also published as a brief at
+https://law.nshipyard.com/lawyer-agent.txt. You can run
 one more judge over an already-encoded block with your own
 model, and contribute the verdicts by pull request. The method
 is described in [docs/verification.md](verification.md); this

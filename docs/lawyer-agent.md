@@ -1,5 +1,10 @@
 # The lawyer agent: how encoded rules are verified
 
+This file is the source of truth for the role. It is published
+as a brief at https://law.nshipyard.com/lawyer-agent.txt, so an
+agent can be handed the role with one line: read that address
+and follow it.
+
 This project does not use human lawyer sign-off. No lawyer stakes
 their reputation on these encodings, and no registry entry records
 a credential. The verification work a lawyer would do is done by
