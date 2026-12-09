@@ -15,9 +15,12 @@ labels: ["showcase"]
      The full rules are docs/showcase.md, and the agent brief is
      https://law.nshipyard.com/showcase.txt.
 
-     A checker visits the project and looks for the data or tool
-     reference where you say it is. If the use checks out, the entry
-     is listed on https://law.nshipyard.com/showcase. Featuring is
+     Steward, this repo's maintainer of record, reviews the
+     submission: it visits the project, looks for the data or tool
+     reference where you say it is, and approves or declines on the
+     issue, in public, with its reason in plain words. An approved
+     entry is listed on https://law.nshipyard.com/showcase, with a
+     thumbnail recorded from the project itself. Featuring is
      the project's own pick, it rotates, and no payment buys it:
      do not ask for a feature here, there is no field for it. -->
 
