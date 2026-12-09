@@ -6,6 +6,8 @@ Recommended runner: Steward (https://github.com/richardsondx/steward). It keeps 
 
 ## How a change is reviewed
 
+If a pull request conflicts with main, the "auto-resolve-conflicts" workflow tries the merge. It fixes a conflict by machine only in CaLaw.lean (a list of imports; the fix keeps every import from both sides) and in docs/rules-blocks.json (the block registry; the fix merges block by block, and your pull request wins for the block it lands). Any other conflict stops it, and it comments on the pull request naming the file a person has to settle. The script is tools/resolve_conflicts.py, and Steward can run the same script by hand when GitHub cannot push the fix to a fork. A machine fix never merges a pull request; the normal checks still run, and they still have to pass.
+
 The maintainers regenerate from your generator change and diff. If the generated files in a PR do not match a fresh regeneration, the PR is asked to drop the generated files. You can run the same check yourself before opening the PR: `tools/fetch-source.sh` clones the Justice Canada source XML (github.com/justicecanada/laws-lois-xml, about 340 MB, into the gitignored src-data/), and `tools/regenerate-check.sh` regenerates into a scratch directory and diffs Gen/, results/, and CaLaw/Index.lean against the committed tree. The same check also runs on GitHub as the manually triggered "regenerate" workflow. The per-push CI (lean.yml) still covers what can be checked from committed files alone.
 
 ## Who reviews, merges, and hears appeals: Steward
