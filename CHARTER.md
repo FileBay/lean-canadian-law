@@ -539,6 +539,21 @@ files.
   annual statutes 2001 to 2025, point-in-time consolidations from
   2003). The traced percentage stated honestly, one results row
   per fault.
+  - F4 outcome (closed Dec 9, 2026): tracer
+    tools/trace_faults.py, run on the final corrected fault
+    lists (5,763 rows: 101 internal, 31 external, 5,631
+    definition faults). Tier A verified (the cited amending
+    provision in the annual-statute XML names the citing
+    section and the Act): 809 rows, 14.0 percent. Tier B
+    attributed: 4,451. Tier C untraced: 503. Attributed or
+    better: 91.3 percent. By class: internal A 5 / B 47 /
+    C 49 (51.5 percent attributed or better; the internal
+    residue is the hard core, half of it cannot be traced
+    past the citing section's own history); external A 0 /
+    B 27 / C 4; definition faults A 804 / B 4,377 / C 450.
+    Outputs results/f4-traced.csv and results/f4-summary.json
+    landed in the correction commit (9f59543); this record
+    is the unit's formal close-out. F4 is closed.
 - F5 Bill linting: one real current government bill, amendment
   instructions hand-encoded, applied in Lean to the affected
   sections, all checks run, the lint result published in the repo
