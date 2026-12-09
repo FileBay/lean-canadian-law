@@ -204,3 +204,40 @@ link as a false positive, which is this limit seen from the
 other side: inside one shared provision text, a machine cannot
 attribute a mention to the branch that uses it. The re-reading
 is the check.
+
+### 20. A flipped comparator in a typed formula
+
+A cap encoded with the wrong direction: the formula takes the
+greater of the cap and the computed amount where the text
+takes the lesser, so the benefit grows past its ceiling
+instead of stopping at it. Instance: seeded, not live. In the
+2026-12-09 seeded-defect run (tests/seeded/), the s. 122.7(2)
+single rule's 1,395 cap was encoded with `greater` in place of
+`lesser`, in both the rule data and the Lean slice copy.
+Check: comparator accounting (tools/comparators.py), which
+reads the comparator phrase attached to each amount in the
+official text, English and French, and compares it with the
+formula; and the generated boundary suite (13 of its theorems
+fail on the seeded copy). Number accounting does not catch
+this class: every number is present and correct, only the
+direction is wrong.
+
+### 21. A threshold corrupted inside the formula only
+
+The formula's literal threshold diverges from the text while
+the rule's amounts list still carries the correct number, so
+text-to-encoding number checks pass over a wrong computation.
+Two seeded instances, 2026-12-09, both on the s. 122.7(2)
+single rule: an off-by-one shift (the phase-out threshold
+22,944 encoded as 22,945 in the formula), and a units slip
+(the phase-in threshold 3,000 encoded as 300,000, a factor of
+100). Check: comparator accounting, which reads the formula's
+own literals against the text's amounts, catches both; the
+generated boundary suite catches both (1 and 4 failing
+theorems). Number accounting misses both, for two distinct
+reasons worth remembering: it checks the text against the
+amounts list, not against the formula's literals, and its
+reverse check groups rules by shared provision text, so a
+sibling rule carrying the correct number masks the corrupted
+one. A number check that never reads the formula is not a
+check of the computation.

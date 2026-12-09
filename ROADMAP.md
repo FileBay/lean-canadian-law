@@ -153,6 +153,16 @@ first (every term a provision uses must trace to a definition in
 the Act or the Regulations), then machine-drafted rules, a full
 independent second reading, a fix cycle, and a kernel-checked slice
 published per block under the verification standard in CHARTER.md.
+A block whose rules carry typed formulas ships three more
+artifacts, specified in docs/rule-shape.md: a comparator
+accounting run over the block in both languages
+(tools/comparators.py), a generated boundary suite passing in
+full (tools/boundary.py), and the block's combination claims
+restated as properties and proved over the full input ranges,
+or their limits recorded where a proof stops
+(CaLaw/Rules/Properties.lean). The pilot slices predate typed
+formulas: their 63 rules carry prose formulas, and these three
+artifacts are owed only where formulas are typed.
 
 The second reading is one layer of a stack, specified in
 docs/lawyer-agent.md: mechanical and kernel checks, the Layer 1

@@ -85,11 +85,64 @@ entry.
   condition semantics, surplus links, edge direction where an
   edge exists, and anything that needs the French text, guidance,
   or case law.
+  A fourth scan joined this layer on 2026-12-09: comparator
+  accounting (tools/comparators.py). For every amount in a
+  provision's official text, in English and in French, it
+  extracts the comparator phrase attached to the amount (at
+  least, not more than, more than, exceeds, less than, not less
+  than, and the French equivalents, including the cap phrasings
+  "jusqu'à concurrence de" and "le moins élevé de") and checks
+  it against the comparator in the encoded typed formula, in
+  both directions, plus a check that a formula carrying the
+  statutory floor phrase ("the amount, if any, determined by
+  the formula") is encoded with the floor. It applies only to
+  rules with typed formulas, and says so in its output. On the
+  fixed Canada Workers Benefit rules it raises 0 flags in
+  either language. Its measured catch rate is under Layer 5's
+  seeded-defect paragraph below.
 - **Layer 2, golden fact patterns (exists).** Fact patterns
   computed independently from the statute, checked by evaluation
   in Lean. Goldens must include the boundary values where
   formulas change shape (floors, phase edges, thresholds);
   mid-range-only goldens are decoration.
+  Two additions joined this layer on 2026-12-09. Generated
+  boundary suites (tools/boundary.py): from a block's encoded
+  thresholds and comparators, test cases are generated
+  mechanically (each threshold value, one unit below, one unit
+  above, cap-crossing points where a phase-out consumes a cap,
+  and the same points under flipped comparators in the
+  generator's discrimination report), emitted as Lean theorems
+  evaluated by `decide` against the slice's own rule formulas,
+  runnable per block. For the Workers Benefit slice: 312
+  theorems over the 8 formula rules, all passing on the fixed
+  rules (0 false positives). One measured limit: flipping the
+  phase-in excess to a bare subtraction is value-inert in 5 of
+  the 8 rules, because the outer excess subsumes the inner
+  floor, so no test value can catch that flip there.
+  The property layer (CaLaw/Rules/Properties.lean): property
+  kinds stated once for encoded regimes (floor, monotonicity,
+  abutment, a maximal combined clawback rate as a Lipschitz
+  bound, exclusivity, band existence), proved over the full
+  input ranges of the typed formulas rather than sampled. For
+  the Workers Benefit (CaLaw/Rules/
+  CanadaWorkersBenefitProperties.lean): floors proved for all
+  8 formula rules; monotonicity proved for every component in
+  every input; abutment proved at adjusted net income 32,244
+  (single) and 42,197 (family), including the no-stacking half
+  of the rate claim (the two phase-outs are never active at
+  once, proved); the supplement-only band 32,244 to 37,044
+  proved; the secondary earner exemption proved to move
+  outcomes only upward; advance payments and entitlement
+  proved never to share a variable (no netting at the encoding
+  level). Not proved: the maximal combined clawback of
+  15 percent as a Lipschitz bound over the sum of the two
+  components. The proof stops at a missing Lipschitz lemma for
+  the excess operation; the stage 1 grid measurement (48,841
+  points) remains the evidence of record for that one claim,
+  and the property file says so at the point where it stops.
+  Exclusivity is not claimed by this regime: the file proves
+  the base and the supplement stack at the golden point, so
+  the kind is recorded as not instantiated here.
 - **Layer 3, second reading (exists).** The lawyer agent
   procedure below, over every field of every rule. Stage 1
   measured this layer: 328 fields, 17 defects, one fix cycle,
@@ -108,6 +161,36 @@ entry.
   of a slice and record each layer's catch rate. This converts
   "the stack works" into a measured sensitivity per layer, and
   detects a checker that has silently stopped catching its class.
+  Measured run, 2026-12-09, on a copy of the Workers Benefit
+  slice (fixtures and runner in tests/seeded/, results in
+  results/seeded-defects-2026-12-09.json; the shipped slice was
+  not modified). Four seeds, each applied to the s. 122.7(2)
+  single rule in both its data and its Lean form:
+  a flipped comparator (the 1,395 cap encoded with `greater`
+  instead of `lesser`): caught by comparator accounting and by
+  the boundary suite (13 failing theorems), missed by the
+  existing number accounting.
+  A threshold shifted by one unit inside the formula only
+  (22,944 to 22,945): caught by comparator accounting and by
+  the boundary suite (1 failing theorem), missed by number
+  accounting, which is satisfied by the rule's amounts list
+  even when the formula itself carries the wrong number.
+  A threshold shifted by a factor inside the formula (3,000 to
+  300,000, a units slip): caught by comparator accounting and
+  by the boundary suite (4 failing theorems), missed by number
+  accounting, whose reverse check groups rules by shared
+  provision text, so a sibling rule carrying the correct number
+  masks the corrupted one.
+  A dropped formula floor (the outer excess replaced by a bare
+  subtraction): caught by all three, comparator accounting by
+  its floor check, number accounting by its own floor check
+  (8 failing boundary theorems).
+  Totals: comparator accounting 4 of 4, boundary suite 4 of 4,
+  existing number accounting 1 of 4. False positives on the
+  unseeded fixed rules: comparator accounting 0 (English and
+  French), boundary suite 0 of 312 theorems. The seeds are
+  recorded as error patterns 20 and 21 in
+  docs/error-patterns.md.
 - **Layer 6, adjudication of escalations.** Every escalation is
   decided by an adjudication run (above) on the two readings and
   their quoted bases. The decision and its reasons are recorded.
