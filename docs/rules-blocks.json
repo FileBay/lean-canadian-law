@@ -25,7 +25,24 @@
       "status": "done",
       "title": "Rules pilot slice, Income Tax Act",
       "updated": "2026-12-08",
-      "verifications": []
+      "verifications": [
+        {
+          "layer": "second-reading",
+          "who": "lawyer agent, three blind sittings, Anthropic Claude claude-opus-5-5 (contributed run, jfparent). Filed as second-reading because the pilot's writer family is not recorded: if the pilot was drafted by a Claude model this is a same-family run; if not, it is a cross-family judgement and the layer can be relabelled.",
+          "date": "2026-12-09",
+          "sourceVersion": "Income Tax Act as consolidated 2026-10-30 (lims point-in-time date 2026-06-18), from the src-data/laws-lois-xml snapshot 855cdfc (2026-11-16), English and French",
+          "scope": "31 of 31 rules, 248 of 248 fields (kind, actor, statement, conditions, amounts, formula, overrides, defLinks), each anchored to a verbatim phrase checked mechanically",
+          "found": "5 of 31 rules right on every field. Non-ok verdicts: actor 1 wrong; statement 8 wrong; conditions 2 wrong, 1 missing, 1 contestable; amounts 1 missing; formula 3 missing; overrides 1 contestable; defLinks 24 missing (mostly the unlinked 'taxpayer' class the pilot's shape could not carry). Headline defects: ITA-163-2 penalty base is paragraphs (a) to (i), not (a) to (g); ITA-8-1 gap names (b) to (s), the list runs to (t); ITA-117-2 takes its year limit from the marginal note and omits three thresholds; ITA-241-1, ITA-241-2, ITA-241-3, ITA-245-1TB, ITA-245-4, ITA-248-TCG statements narrow or misdescribe the text; ITA-18-1A and ITA-153-1 conditions. 2 escalations (ITA-231-1 French purpose wording; ITA-241-1 edge target), 48 gap calls. No rule was changed by this run.",
+          "artifact": "verifications/pilot-ita/anthropic-claude-opus-5-5-2026-12-09.md and verifications/pilot-ita/anthropic-claude-opus-5-5-2026-12-09.json",
+          "notChecked": [
+            "Case law",
+            "Guidance divergence",
+            "Provisions outside the closure",
+            "Versions after the pinned date",
+            "Whether this run is cross-family: the pilot's writer family is not recorded"
+          ]
+        }
+      ]
     },
     {
       "act": "Income Tax Act (I-3.3)",
