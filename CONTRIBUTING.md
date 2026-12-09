@@ -18,6 +18,10 @@ A rules block (one regime or Part from ROADMAP.md) can be contributed end to end
 
 A block can also be contributed to by verifying it. This project has no human sign-off: verification is done by lawyer agents, models working to the spec in [docs/lawyer-agent.md](docs/lawyer-agent.md), and anyone can run one more judge over an already-encoded block with their own model and contribute the verdicts by pull request. [docs/verification.md](docs/verification.md) describes the route; [docs/judge-prompt.md](docs/judge-prompt.md) holds one copyable prompt that walks an agent through packet assembly, the judging procedure, and the pull request. No claim is needed, multiple judges per block are a feature, and a judge from a different model family than the drafter is the most valuable run. Verdicts land under verifications/<block-id>/ and are recorded in the block's `verifications` array in docs/rules-blocks.json; the pull request uses .github/PULL_REQUEST_TEMPLATE/verification.md. Verdicts and fixes travel in separate pull requests.
 
+## Reporting a flaw: findings
+
+A flaw in a published output (a fault list, a count, a block, a generated file) is contributed as a finding: a report that carries its own proof. Raw feedback is the normal starting point: the reporter's agent splits it into separate claims, verifies each claim against the official source on the reporter's own compute, files only the claims that hold as Finding issues with their validation packs attached, and prepares each fix as a draft pull request awaiting the Steward determination. A Steward run then determines each finding on a fresh random sample, and a confirmed finding converts into a fix claim on the desk by itself, with a 7 day first claim window for the reporter. The full protocol (format, gates, bars, determination method, duplicate rule) is [docs/finding-protocol.md](docs/finding-protocol.md); the agent brief is https://law.nshipyard.com/report.txt and the board is https://law.nshipyard.com/findings.
+
 ## The layers and their speeds
 
 - Core and rules (CaLaw/Basic, Constitution, Rules): slow. Human-reviewed, line by line.
