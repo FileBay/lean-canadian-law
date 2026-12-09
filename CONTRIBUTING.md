@@ -14,6 +14,10 @@ A rules block (one regime or Part from ROADMAP.md) can be contributed end to end
 - The encoding contract is docs/rule-shape.md. New machinery (a rule kind, a field, a checker) starts as a one-page proposal, like a layout change.
 - The pull request uses .github/PULL_REQUEST_TEMPLATE/rules.md and carries the evidence fields: counts, second-reading corrections by field, golden results, and the check output lines. The same pull request updates the block's registry entry to done and closes the claim issue.
 
+## Verifying a block
+
+A block can also be contributed to by verifying it. This project has no human sign-off: verification is done by lawyer agents, models working to the spec in [docs/lawyer-agent.md](docs/lawyer-agent.md), and anyone can run one more judge over an already-encoded block with their own model and contribute the verdicts by pull request. [docs/verification.md](docs/verification.md) describes the route; [docs/judge-prompt.md](docs/judge-prompt.md) holds one copyable prompt that walks an agent through packet assembly, the judging procedure, and the pull request. No claim is needed, multiple judges per block are a feature, and a judge from a different model family than the drafter is the most valuable run. Verdicts land under verifications/<block-id>/ and are recorded in the block's `verifications` array in docs/rules-blocks.json; the pull request uses .github/PULL_REQUEST_TEMPLATE/verification.md. Verdicts and fixes travel in separate pull requests.
+
 ## The layers and their speeds
 
 - Core and rules (CaLaw/Basic, Constitution, Rules): slow. Human-reviewed, line by line.

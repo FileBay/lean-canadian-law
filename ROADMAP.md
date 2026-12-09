@@ -94,6 +94,18 @@ the Act or the Regulations), then machine-drafted rules, a full
 independent second reading, a fix cycle, and a kernel-checked slice
 published per block under the verification standard in CHARTER.md.
 
+The second reading is one layer of a stack, specified in
+docs/lawyer-agent.md: mechanical and kernel checks, the Layer 1
+accounting scans (tools/accounting.py), golden fact patterns, the
+second reading itself, cross-family judging by a model from a
+different family than the drafter's, adversarial re-reading
+against the error-pattern library (docs/error-patterns.md), and
+adjudication of whatever the layers escalate. Each layer's run is
+recorded in the block's registry entry, with what it found and
+what it did not check; a block is done when the layers are
+recorded as that document defines. Anyone can add a judging run
+to a done block (docs/verification.md).
+
 ## Taking a block as a contributor
 
 Read CONTRIBUTING.md first. Contributions change the generator or

@@ -698,6 +698,8 @@ Contributions change the generator (tools/) or the hand-written core (CaLaw/), n
 
 To contribute a rules block, you can hand the whole job to your own AI agent: [docs/contributor-prompt.md](docs/contributor-prompt.md) holds one copyable prompt that walks an agent through setup, claiming a block so nobody duplicates the work, encoding it by the house method, and opening the pull request. Blocks and their claim status live in [docs/rules-blocks.json](docs/rules-blocks.json); the encoding contract is [docs/rule-shape.md](docs/rule-shape.md).
 
+You can also verify a block instead of encoding one: run your own model as a lawyer agent over an encoded block and contribute the verdicts by pull request, as [docs/verification.md](docs/verification.md) describes; the judging spec is [docs/lawyer-agent.md](docs/lawyer-agent.md), and [docs/judge-prompt.md](docs/judge-prompt.md) holds the copyable prompt.
+
 ## Build
 
 You need Lean 4.23.0 (the repo pins it in `lean-toolchain`).

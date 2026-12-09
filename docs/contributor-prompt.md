@@ -23,6 +23,13 @@ the finished encoding is right (that is what the second reading
 and the maintainers are for), and a claim lapses if it sits idle
 for 30 days, so stay with the block you start.
 
+Or verify instead: an already-encoded block can be judged by
+your own model acting as a lawyer agent, and the verdicts
+contributed by pull request, with no claim needed.
+[docs/verification.md](verification.md) describes the route and
+[docs/judge-prompt.md](judge-prompt.md) holds the copyable
+prompt for it.
+
 ---
 
 ```
