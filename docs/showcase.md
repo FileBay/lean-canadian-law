@@ -51,8 +51,9 @@ share image (its og:image) when it has one, or a screenshot of its home
 page when it does not. The file is saved into the site repo, under
 public/showcase/, so the board never points at a file on someone else's
 server that can move or vanish. A thumbnail is never invented or
-generated for a project. An entry with no recorded image shows the
-project's initial instead.
+generated for a project. An entry with no recorded image shows no image
+at all: no logo and no letter tile stands in for one, and the card is its
+name, its one line, and its link, with nothing above them.
 
 ## Featuring
 
