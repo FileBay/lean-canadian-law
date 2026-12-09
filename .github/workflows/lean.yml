@@ -52,7 +52,7 @@ jobs:
                    Gen/fr-acts-13.lean Gen/en-regs-05.lean \
                    Gen/fr-regs-05.lean; do
             echo "checking $f"
-            lake env lean "$f"
+            sh tools/check-shard.sh "$f"
           done
 
   generated-files:
@@ -73,7 +73,7 @@ jobs:
         run: |
           changed=$(git diff --name-only "origin/${{ github.base_ref }}...HEAD")
           echo "$changed"
-          if ! echo "$changed" | grep -qE '^(Gen/|results/|CaLaw/Index\.lean)'; then
+          if ! echo "$changed" | grep -qE '^(Gen/|results/|CaLaw/(Index\.lean|Acts/|Regs/))'; then
             echo "No generated files touched; nothing to check."
             exit 0
           fi
