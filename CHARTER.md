@@ -600,6 +600,120 @@ files.
   sample accuracy, cost per Act, scale or do-not-scale
   recommendation) is the finish line. The full rules layer does
   not start under this program.
+- Stage 1 rules layer (Dec 9, 2026; authorised by Richardson
+  under the roadmap decision below, on the scoping proposal
+  prepared after F4 and F5): the Canada Workers Benefit regime
+  encoded by the machine-draft route, as the measurement the
+  proposal required before any full-Act decision. The regime
+  is ss. 122.7, 122.71 and 122.72 of the Income Tax Act,
+  closed over the definitions they use: 13 definition rules,
+  including s. 122.6 (cohabiting spouse or common-law
+  partner), s. 118.6(1) (designated educational institution),
+  and s. 252(1) and (2)(a) (child, parent). 41 rules over 33
+  provisions, 36 override edges (7 marked encoded and proved
+  to resolve), 88 definition links, 8 rules carrying typed
+  formulas. Slice: CaLaw/Rules/CanadaWorkersBenefit.lean,
+  data and checker at tools/rules_cwb.py, rules exported to
+  results/stage1-cwb-rules.json, full report at
+  results/stage1-cwb-summary.json. Repealed subsections
+  122.7(4) and (6) to (9) carry no rules.
+  Machinery extension (recorded here as the proposal
+  required): CaLaw/Rules.lean gains the applicationGate and
+  saving kinds the F6 report named as missing, a typed
+  formula expression over exact amounts (a numerator and
+  denominator pair, cross-multiplication equality: Lean core
+  provides no arithmetic instances for its own rational
+  type, and the statute states no rounding rule, so none is
+  invented), an amounts field carrying a rule's quantity
+  constants as exact values (dates and deadlines are not
+  quantities and live in conditions), and a defLinks field
+  for the definition graph. All three fields default to
+  empty, and both F6 slice files check unchanged against the
+  extended core.
+  Assumptions register (standing standard, item 1): the
+  regime boundary as above; amounts exact, never rounded;
+  a field is present to judge for every rule, so for a rule
+  with no computation the correct formula is none and a
+  drafted formula there is an error; the kill rule is
+  operationalised as a field count (correcting a wrong field
+  costs roughly what drafting it cost, so more than half of
+  all judged fields wrong would mean the second reading is
+  a re-encoding); s. 118.3(1) is a condition target, not
+  encoded; amounts under a s. 122.71 agreement are not in
+  the Act and are a named gap; English only, as in F6.
+  Measurement (the unit's primary output): the second
+  reading judged all 8 fields of all 41 rules, 328 fields:
+  5 wrong and 12 missing, a 5.2 percent field error rate.
+  By field: formula 5 wrong (one pattern: the five benefit
+  formulas drafted as bare subtractions with no floor at
+  zero, where the statute deems paid "the amount, if any");
+  defLinks 10 missing (six of them the s. 122.72(4)
+  months-specified link repeated across s. 122.72);
+  overrides 2 missing (s. 122.71's replacement of the
+  s. 122.7(2) and (3) amounts; s. 122.72(5)'s displacement
+  of s. 122.72(1)); kind, actor, statement, conditions and
+  amounts clean. The F6 human first pass, on its sample
+  over four fields, was wrong on 20 to 25 percent of
+  fields; the two measurements differ in fields judged and
+  regime difficulty and stand side by side, not merged.
+  Fix cycle: all 17 fields corrected; a fresh re-reader
+  judged the 15 affected rules on all 8 fields (120
+  fields) and found 2 wrong, both defLinks (an unused link
+  on s. 122.7(3)(c); a missing link on s. 122.72(3)(b));
+  both corrected and verified against the provision text
+  by the coordinator. Final state: every judged field of
+  every rule ok. Kill-rule verdict: PASS. The second
+  reading was a checking job, not a re-encoding job; no
+  rule needed re-encoding. Second-reading cost: one agent
+  session drafted 41 rules over 33 provisions, one session
+  read all 328 fields, one session re-read the corrected
+  rules; corrections were 19 single-field fixes. Against
+  the pilot's hand rate (31 provisions per session for the
+  first pass, with a full second reading mandatory on top),
+  correcting the machine draft cost a small fraction of
+  encoding it.
+  Golden cases: 9 fact patterns computed independently
+  from the statute by an agent that did not write the
+  rules (single, phase-in, a couple with and without the
+  secondary earner exemption, a single parent, the
+  disability supplement at three income levels, advance
+  payments including the small-payment consolidation, and
+  a Quebec resident), checked against the encoded rules'
+  own formulas by evaluation in Lean: all reproduce
+  exactly (18 theorems, by decide).
+  Combination findings (evidence only, no loophole
+  claimed): the base and supplement phase-outs abut and
+  never stack, by the statute's own arithmetic (22,944 +
+  1,395/0.15 = 32,244; 26,177 + 2,403/0.15 = 42,197), so
+  the largest marginal clawback on the combined benefit
+  over the evaluation grid is 15 percent in every
+  configuration; a band exists (single: adjusted net
+  income 32,244 to 37,044) where the base benefit is gone
+  and the supplement still pays; the secondary earner
+  exemption changes the benefit at 6,300 of 48,841 couples
+  grid points, always upward or not at all; and ss. 122.7
+  to 122.72 nowhere net the s. 122.72 advance payments
+  against the s. 122.7 entitlement, so both stand in full
+  on the same year's account (kernel-proved on the golden
+  facts: 1,057.50 advanced plus 306.60 of current
+  entitlement is 1,364.10 deemed paid, no offset in the
+  encoded rules), any wash-out happening through
+  assessment outside the regime.
+  Gaps (marked, never treated as satisfied): s. 118.3(1)
+  entitlement as an input fact; amounts under a s. 122.71
+  provincial agreement; the income-computation provisions
+  named inside the adjusted net income and working income
+  definitions; the status and filing provisions the
+  definitions cite (ss. 149(1)(a) and (b), 70(2), 104(23),
+  128(2)(e), 150(4), and the s. 248(1) Act-wide terms);
+  the Children's Special Allowances Act and the
+  student-loan statutes named in s. 118.6(1); the French
+  text. Verification: tools/rules_cwb.py passes all its
+  checks; lake build CaLaw passes with the slice imported;
+  the golden corpus passes in full and committed-only
+  modes; tools/check_counts.py passes; no sorry, no
+  native_decide. Draft, verdicts and re-verdicts are kept
+  with the run records outside the repo.
 
 ## Roadmap decision (approved Dec 8, 2026, 21:19 EST)
 

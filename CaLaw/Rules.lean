@@ -31,11 +31,30 @@ CHARTER.md carries the full account):
   purpose. The seven kinds are the ones the F6 brief named;
   where a provision strains them, the strain is recorded in the
   pilot report, not hidden.
+
+Stage 1 extension (Canada Workers Benefit, Dec 9, 2026): the
+pilot report named two missing kinds, and the tax Act's
+computations named a third gap. The core now also carries an
+`applicationGate` kind (a provision that fixes when another
+rule applies), a `saving` kind (a provision that preserves a
+status or a right against a rule that would otherwise remove
+it), and, on every rule, three further fields with defaults
+(so the pilot encodings compile unchanged): `formula`, a typed
+arithmetic expression over exact amounts, for provisions that
+compute; `amounts`, the rule's quantity constants (dollar
+amounts, rates, counts of days, weeks or years) as exact
+values; and `defLinks`, the encoded definitions the rule
+depends on. Amounts are exact rationals carried as a
+numerator/denominator pair: Lean core provides no arithmetic
+instances for its own rational type, and the statute states
+no rounding rule, so none is invented.
 -/
 
 namespace CaLaw.Rules
 
-/-- The kind of norm a provision states. -/
+/-- The kind of norm a provision states. The first seven are
+    the F6 pilot's; `applicationGate` and `saving` are the
+    stage 1 extension the pilot report called for. -/
 inductive RuleKind where
   | duty
   | prohibition
@@ -44,6 +63,8 @@ inductive RuleKind where
   | definition
   | penalty
   | exemption
+  | applicationGate
+  | saving
   deriving DecidableEq, Repr
 
 /-- How one provision overrides, limits or clarifies another.
@@ -71,13 +92,94 @@ structure OverrideEdge where
   note : String
   deriving DecidableEq, Repr
 
+/-- An exact quantity: `num / den` of the unit in play (dollars
+    in a formula; a count of days, weeks or years in an
+    `amounts` entry, where the entry's name carries the unit).
+    Equality and order are by cross-multiplication, so values
+    need no normalisation and every operation below reduces
+    in the kernel. -/
+structure Amount where
+  num : Int
+  den : Nat
+  deriving DecidableEq, Repr
+
+/-- A whole number of units as an amount. -/
+def Amount.ofInt (n : Int) : Amount := ⟨n, 1⟩
+
+/-- Cross-multiplication equality of amounts. -/
+def amountEq (a b : Amount) : Bool := a.num * b.den == b.num * a.den
+
+/-- Cross-multiplication less-than-or-equal on amounts. -/
+def amountLe (a b : Amount) : Bool := a.num * b.den ≤ b.num * a.den
+
+def amountAdd (a b : Amount) : Amount :=
+  ⟨a.num * b.den + b.num * a.den, a.den * b.den⟩
+
+def amountSub (a b : Amount) : Amount :=
+  ⟨a.num * b.den - b.num * a.den, a.den * b.den⟩
+
+def amountMul (a b : Amount) : Amount := ⟨a.num * b.num, a.den * b.den⟩
+
+def amountMin (a b : Amount) : Amount := if amountLe a b then a else b
+
+def amountMax (a b : Amount) : Amount := if amountLe a b then b else a
+
+/-- The amount, if any, by which `a` exceeds `b`: the statute's
+    own formula shape, floored at zero. -/
+def amountExcess (a b : Amount) : Amount := amountMax (Amount.ofInt 0) (amountSub a b)
+
+/-- A typed arithmetic expression over amounts, for provisions
+    that compute. `rate r e` is the fraction `r` of `e`;
+    `excess a b` is the amount, if any, by which `a` exceeds
+    `b`. Variables are named amounts computed elsewhere (an
+    individual's working income, adjusted net income, and so
+    on); an environment supplies their values. -/
+inductive Expr where
+  | lit : Amount → Expr
+  | var : String → Expr
+  | add : Expr → Expr → Expr
+  | sub : Expr → Expr → Expr
+  | mul : Expr → Expr → Expr
+  | rate : Amount → Expr → Expr
+  | lesser : Expr → Expr → Expr
+  | greater : Expr → Expr → Expr
+  | excess : Expr → Expr → Expr
+  deriving DecidableEq, Repr
+
+/-- Look up a variable in an evaluation environment; an unbound
+    variable is zero, and the encodings state the variables
+    they use. -/
+def lookupAmount (env : List (String × Amount)) (n : String) : Amount :=
+  match env with
+  | [] => Amount.ofInt 0
+  | (k, v) :: rest => if k == n then v else lookupAmount rest n
+
+/-- Evaluate an expression under an environment. -/
+def evalExpr (env : List (String × Amount)) : Expr → Amount
+  | .lit q => q
+  | .var n => lookupAmount env n
+  | .add a b => amountAdd (evalExpr env a) (evalExpr env b)
+  | .sub a b => amountSub (evalExpr env a) (evalExpr env b)
+  | .mul a b => amountMul (evalExpr env a) (evalExpr env b)
+  | .rate r e => amountMul r (evalExpr env e)
+  | .lesser a b => amountMin (evalExpr env a) (evalExpr env b)
+  | .greater a b => amountMax (evalExpr env a) (evalExpr env b)
+  | .excess a b => amountExcess (evalExpr env a) (evalExpr env b)
+
 /-- One hand-encoded rule. `provision` is the designation of
     the provision encoded (for example `"25(3)"`); `sectionLabel` is
     its section label in the structural layer (for example
     `"25"`). `statement` is the rule in our words; `quote` is
     the source's words, verbatim from the official XML text
     layer (whitespace normalised, marginal notes excluded
-    where they interleave). -/
+    where they interleave). The last three fields are the
+    stage 1 extension and default to empty, so the pilot
+    encodings stand unchanged: `formula` is the provision's
+    computation as a typed expression, where it computes;
+    `amounts` is the rule's quantity constants as exact
+    values (dates and deadlines are not quantities and live
+    in `conditions`); `defLinks` is the ids of the encoded
+    definition rules this rule depends on. -/
 structure Rule where
   id : String
   provision : String
@@ -88,6 +190,9 @@ structure Rule where
   conditions : List String
   overrides : List OverrideEdge
   quote : String
+  formula : Option Expr := none
+  amounts : List (String × Amount) := []
+  defLinks : List String := []
   deriving DecidableEq, Repr
 
 /-- All rule ids in the list are distinct. -/
@@ -124,6 +229,12 @@ def quotesPresent (rules : List Rule) : Bool :=
 def overridesResolve (rules : List Rule) : Bool :=
   rules.all (fun r => r.overrides.all (fun o =>
     !o.targetEncoded || rules.any (fun r2 => r2.provision == o.target)))
+
+/-- Every definition link of every rule names a rule in the
+    definition list: the definition graph has no dangling
+    edges. -/
+def defLinksResolve (definitionIds : List String) (rules : List Rule) : Bool :=
+  rules.all (fun r => r.defLinks.all (fun d => definitionIds.contains d))
 
 /-- A named override edge exists: the rule `id` carries an
     override of kind `kind` aimed at `target`. Used for the

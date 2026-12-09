@@ -2,3 +2,4 @@ import CaLaw.Basic
 import CaLaw.Index
 import CaLaw.Constitution
 import CaLaw.Rules
+import CaLaw.Rules.CanadaWorkersBenefit
