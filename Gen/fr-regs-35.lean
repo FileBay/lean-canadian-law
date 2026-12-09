@@ -7,1724 +7,1254 @@ set_option maxHeartbeats 0
 
 namespace CaLaw.Gen
 
-def instr_10870 : Instr := { chapter := "TR/2014-21", title := "Décret désignant le ministre de l’Environnement pour l’exécution et le contrôle d’application des paragraphes 36(3) à (6) de la Loi sur les pêches", sections := [{ ctx := "body", label := "1", subs := [] }, { ctx := "body", label := "2", subs := ["p:a)", "p:b)"] }, { ctx := "body", label := "3", subs := ["p:a)", "p:a.1)", "p:a.2)", "p:a.3)", "p:b)", "p:c)", "p:d)", "p:e)", "p:f)", "p:g)", "p:h)", "p:h.1)", "p:h.2)", "p:h.3)", "p:h.4)", "p:h.5)", "p:h.6)", "p:h.7)", "p:i)", "p:i.1)", "p:j)", "p:k)", "p:l)", "p:m)", "p:n)", "p:o)", "p:o.1)", "p:p)", "p:p.1)", "p:p.2)", "p:p.3)", "p:p.4)", "p:p.5)", "p:p.6)", "p:q)", "p:r)"] }], defs := [], internalRefs := [], externalRefs := [("frontmatter", "F-14", 386), ("frontmatter", "F-14", 386), ("frontmatter", "TR/2014-21", 4995), ("body:1", "F-14", 386)], defRefs := [] }
-theorem instr_10870_internal : internalFaults instr_10870 = [] := by decide
-theorem instr_10870_external : externalFaults chaptersFR instr_10870 = [] := by decide
-theorem instr_10870_defrefs : defRefFaults instr_10870 = [] := by decide
-
-def instr_10871 : Instr := { chapter := "TR/2014-27", title := "Proclamation désignant le 9 mai 2014 « Journée d’honneur nationale » (mission en Afghanistan)", sections := [], defs := [], internalRefs := [], externalRefs := [], defRefs := [] }
-theorem instr_10871_internal : internalFaults instr_10871 = [] := by decide
-theorem instr_10871_external : externalFaults chaptersFR instr_10871 = [] := by decide
-theorem instr_10871_defrefs : defRefFaults instr_10871 = [] := by decide
-
-def instr_10872 : Instr := { chapter := "TR/2014-30", title := "Décret sur l’Étoile de l’Arctique", sections := [], defs := [], internalRefs := [], externalRefs := [], defRefs := [] }
-theorem instr_10872_internal : internalFaults instr_10872 = [] := by decide
-theorem instr_10872_external : externalFaults chaptersFR instr_10872 = [] := by decide
-theorem instr_10872_defrefs : defRefFaults instr_10872 = [] := by decide
-
-def instr_10873 : Instr := { chapter := "TR/2014-35", title := "Décret déclarant inaliénables certaines parcelles territoriales dans les Territoires du Nord-Ouest (Régions South Slave et North Slave)", sections := [{ ctx := "body", label := "1", subs := [] }, { ctx := "body", label := "2", subs := [] }, { ctx := "body", label := "3", subs := ["p:a)", "p:b)", "p:c)"] }, { ctx := "body", label := "4", subs := ["p:a)", "p:b)", "p:c)", "p:d)", "p:e)", "p:f)", "p:g)", "p:h)"] }, { ctx := "body", label := "5", subs := [] }], defs := [], internalRefs := [], externalRefs := [("frontmatter", "T-7", 908), ("frontmatter", "T-7", 908), ("frontmatter", "", 5874), ("body:3", "C.R.C., ch. 1527", 1183), ("body:4", "", 5874), ("body:4", "C-8.5", 296), ("body:4", "C-8.5", 296), ("body:4", "C-8.5", 296), ("body:4", "T-7", 908), ("body:4", "", 5874), ("body:4", "C-8.5", 296)], defRefs := [] }
-theorem instr_10873_internal : internalFaults instr_10873 = [] := by decide
-theorem instr_10873_external : externalFaults chaptersFR instr_10873 = [("frontmatter", ""), ("body:4", ""), ("body:4", "")] := by decide
-theorem instr_10873_defrefs : defRefFaults instr_10873 = [] := by decide
-
-def instr_10874 : Instr := { chapter := "TR/2014-36", title := "Décret déclarant inaliénables certaines parcelles territoriales dans les Territoires du Nord-Ouest (réserve de parc national Thaidene Nene (bras est du Grand lac des Esclaves))", sections := [{ ctx := "body", label := "1", subs := [] }, { ctx := "body", label := "2", subs := [] }, { ctx := "body", label := "3", subs := ["p:a)", "p:b)", "p:c)"] }, { ctx := "body", label := "4", subs := ["p:a)", "p:b)", "p:c)", "p:d)", "p:e)", "p:f)", "p:g)", "p:h)"] }, { ctx := "body", label := "5", subs := [] }], defs := [], internalRefs := [], externalRefs := [("frontmatter", "T-7", 908), ("frontmatter", "T-7", 908), ("frontmatter", "", 5874), ("body:3", "C.R.C., ch. 1527", 1183), ("body:4", "", 5874), ("body:4", "C-8.5", 296), ("body:4", "C-8.5", 296), ("body:4", "C-8.5", 296), ("body:4", "T-7", 908), ("body:4", "", 5874), ("body:4", "C-8.5", 296)], defRefs := [] }
-theorem instr_10874_internal : internalFaults instr_10874 = [] := by decide
-theorem instr_10874_external : externalFaults chaptersFR instr_10874 = [("frontmatter", ""), ("body:4", ""), ("body:4", "")] := by decide
-theorem instr_10874_defrefs : defRefFaults instr_10874 = [] := by decide
-
-def instr_10875 : Instr := { chapter := "TR/2014-37", title := "Décret déclarant inaliénables certaines parcelles territoriales dans les Territoires du Nord-Ouest (réserve de parc national Nááts’ihch’oh)", sections := [{ ctx := "body", label := "1", subs := [] }, { ctx := "body", label := "2", subs := [] }, { ctx := "body", label := "3", subs := [] }, { ctx := "body", label := "4", subs := ["p:a)", "p:b)", "p:c)", "p:d)", "p:e)", "p:f)", "p:g)", "p:h)"] }, { ctx := "body", label := "5", subs := [] }], defs := [], internalRefs := [], externalRefs := [("frontmatter", "T-7", 908), ("frontmatter", "T-7", 908), ("frontmatter", "", 5874), ("body:3", "C.R.C., ch. 1527", 1183), ("body:4", "", 5874), ("body:4", "C-8.5", 296), ("body:4", "C-8.5", 296), ("body:4", "C-8.5", 296), ("body:4", "T-7", 908), ("body:4", "", 5874), ("body:4", "C-8.5", 296)], defRefs := [] }
-theorem instr_10875_internal : internalFaults instr_10875 = [] := by decide
-theorem instr_10875_external : externalFaults chaptersFR instr_10875 = [("frontmatter", ""), ("body:4", ""), ("body:4", "")] := by decide
-theorem instr_10875_defrefs : defRefFaults instr_10875 = [] := by decide
-
-def instr_10876 : Instr := { chapter := "TR/2014-38", title := "Décret déclarant inaliénables certaines terres des Territoires du Nord-Ouest et les réservant comme pâturage pour des rennes", sections := [{ ctx := "body", label := "1", subs := [] }, { ctx := "body", label := "2", subs := [] }, { ctx := "body", label := "3", subs := [] }, { ctx := "body", label := "4", subs := [] }, { ctx := "body", label := "5", subs := [] }], defs := [], internalRefs := [], externalRefs := [("frontmatter", "T-7", 908)], defRefs := [] }
-theorem instr_10876_internal : internalFaults instr_10876 = [] := by decide
-theorem instr_10876_external : externalFaults chaptersFR instr_10876 = [] := by decide
-theorem instr_10876_defrefs : defRefFaults instr_10876 = [] := by decide
-
-def instr_10877 : Instr := { chapter := "TR/2014-39", title := "Décret déclarant inaliénables certaines parcelles territoriales dans les Territoires du Nord-Ouest (le centre et la partie est de la région South Slave)", sections := [{ ctx := "body", label := "1", subs := [] }, { ctx := "body", label := "2", subs := [] }, { ctx := "body", label := "3", subs := ["p:a)", "p:b)", "p:c)"] }, { ctx := "body", label := "4", subs := ["p:a)", "p:b)", "p:c)", "p:d)", "p:e)", "p:f)", "p:g)", "p:h)"] }], defs := [], internalRefs := [], externalRefs := [("frontmatter", "T-7", 908), ("frontmatter", "T-7", 908), ("frontmatter", "", 5874), ("body:3", "C.R.C., ch. 1527", 1183), ("body:4", "", 5874), ("body:4", "C-8.5", 296), ("body:4", "C-8.5", 296), ("body:4", "C-8.5", 296), ("body:4", "T-7", 908), ("body:4", "", 5874), ("body:4", "C-8.5", 296)], defRefs := [] }
-theorem instr_10877_internal : internalFaults instr_10877 = [] := by decide
-theorem instr_10877_external : externalFaults chaptersFR instr_10877 = [("frontmatter", ""), ("body:4", ""), ("body:4", "")] := by decide
-theorem instr_10877_defrefs : defRefFaults instr_10877 = [] := by decide
-
-def instr_10878 : Instr := { chapter := "TR/2014-41", title := "Décret abrogeant le décret C.P. 2006-62", sections := [], defs := [], internalRefs := [], externalRefs := [("frontmatter", "C-10.3", 112)], defRefs := [] }
-theorem instr_10878_internal : internalFaults instr_10878 = [] := by decide
-theorem instr_10878_external : externalFaults chaptersFR instr_10878 = [] := by decide
-theorem instr_10878_defrefs : defRefFaults instr_10878 = [] := by decide
-
-def instr_10879 : Instr := { chapter := "TR/2014-54", title := "Proclamation donnant avis que le Deuxième Protocole modifiant la Convention entre le Canada et la République d’Autriche tendant à éviter les doubles impositions et à prévenir l’évasion fiscale en matière d’impôts sur le revenu et sur la fortune, faite à Vienne le 9 décembre 1976 et modifiée par le Protocole fait à Vienne le 15 juin 1999 est entrée en vigueur le 1er octobre 2013", sections := [], defs := [], internalRefs := [], externalRefs := [("frontmatter", "", 5874), ("frontmatter", "", 5874), ("frontmatter", "", 5874), ("frontmatter", "", 5874)], defRefs := [] }
-theorem instr_10879_internal : internalFaults instr_10879 = [] := by decide
-theorem instr_10879_external : externalFaults chaptersFR instr_10879 = [("frontmatter", ""), ("frontmatter", ""), ("frontmatter", ""), ("frontmatter", "")] := by decide
-theorem instr_10879_defrefs : defRefFaults instr_10879 = [] := by decide
-
-def instr_10880 : Instr := { chapter := "TR/2014-55", title := "Proclamation donnant avis que le Protocole amendant l’Accord entre le Canada et la Barbarde tendant à éviter les doubles impositions et à prévenir l’évasion fiscale en matière d’impôts sur le revenu et sur la fortune, fait à Bridgetown le 22 janvier 1980 est entré en vigueur le 17 décembre 2013", sections := [], defs := [], internalRefs := [], externalRefs := [("frontmatter", "", 5874), ("frontmatter", "", 5874), ("frontmatter", "", 5874), ("frontmatter", "", 5874), ("frontmatter", "", 5874), ("frontmatter", "", 5874), ("frontmatter", "", 5874), ("frontmatter", "", 5874), ("frontmatter", "", 5874), ("frontmatter", "", 5874), ("frontmatter", "", 5874), ("frontmatter", "", 5874), ("frontmatter", "", 5874), ("frontmatter", "", 5874), ("frontmatter", "", 5874)], defRefs := [] }
-theorem instr_10880_internal : internalFaults instr_10880 = [] := by decide
-theorem instr_10880_external : externalFaults chaptersFR instr_10880 = [("frontmatter", ""), ("frontmatter", ""), ("frontmatter", ""), ("frontmatter", ""), ("frontmatter", ""), ("frontmatter", ""), ("frontmatter", ""), ("frontmatter", ""), ("frontmatter", ""), ("frontmatter", ""), ("frontmatter", ""), ("frontmatter", ""), ("frontmatter", ""), ("frontmatter", ""), ("frontmatter", "")] := by decide
-theorem instr_10880_defrefs : defRefFaults instr_10880 = [] := by decide
-
-def instr_10881 : Instr := { chapter := "TR/2014-56", title := "Proclamation donnant avis que l’Avenant à la Convention entre le gouvernement du Canada et le gouvernement de la République française tendant à éviter les doubles impositions et à prévenir l’évasion fiscale en matière d’impôts sur le revenu et la fortune, signée le 2 mai 1975 et modifiée par l’avenant du 16 janvier 1987 puis par l’avenant du 30 novembre 1995 est entré en vigueur le 27 décembre 2013", sections := [], defs := [], internalRefs := [], externalRefs := [("frontmatter", "", 5874), ("frontmatter", "", 5874)], defRefs := [] }
-theorem instr_10881_internal : internalFaults instr_10881 = [] := by decide
-theorem instr_10881_external : externalFaults chaptersFR instr_10881 = [("frontmatter", ""), ("frontmatter", "")] := by decide
-theorem instr_10881_defrefs : defRefFaults instr_10881 = [] := by decide
-
-def instr_10882 : Instr := { chapter := "TR/2014-63", title := "Décret désignant le président du Conseil privé de la Reine pour le Canada à titre de ministre pour l’application de la loi", sections := [], defs := [], internalRefs := [], externalRefs := [("frontmatter", "N-22.6", 629)], defRefs := [] }
-theorem instr_10882_internal : internalFaults instr_10882 = [] := by decide
-theorem instr_10882_external : externalFaults chaptersFR instr_10882 = [] := by decide
-theorem instr_10882_defrefs : defRefFaults instr_10882 = [] := by decide
-
-def instr_10883 : Instr := { chapter := "TR/2014-67", title := "Proclamation donnant avis que l’Accord sur la sécurité sociale entre le Canada et la République fédérative du Brésil entre en vigueur le 1er août 2014", sections := [], defs := [], internalRefs := [], externalRefs := [("frontmatter", "O-9", 688), ("frontmatter", "O-9", 688), ("frontmatter", "O-9", 688), ("frontmatter", "O-9", 688), ("frontmatter", "C-8", 298), ("frontmatter", "O-9", 688), ("frontmatter", "O-9", 688), ("frontmatter", "C-8", 298), ("frontmatter", "O-9", 688), ("frontmatter", "", 5874), ("frontmatter", "", 5874), ("frontmatter", "O-9", 688), ("frontmatter", "C-8", 298), ("frontmatter", "C-8", 298), ("frontmatter", "C-8", 298), ("frontmatter", "", 5874), ("frontmatter", "C-8", 298), ("frontmatter", "C-8", 298), ("frontmatter", "C-8", 298), ("frontmatter", "", 5874), ("frontmatter", "C-8", 298), ("frontmatter", "C-8", 298), ("frontmatter", "O-9", 688), ("frontmatter", "O-9", 688), ("frontmatter", "O-9", 688), ("frontmatter", "O-9", 688), ("frontmatter", "C-8", 298), ("frontmatter", "C-8", 298), ("frontmatter", "C-8", 298), ("frontmatter", "C-8", 298)], defRefs := [] }
-theorem instr_10883_internal : internalFaults instr_10883 = [] := by decide
-theorem instr_10883_external : externalFaults chaptersFR instr_10883 = [("frontmatter", ""), ("frontmatter", ""), ("frontmatter", ""), ("frontmatter", "")] := by decide
-theorem instr_10883_defrefs : defRefFaults instr_10883 = [] := by decide
-
-def instr_10884 : Instr := { chapter := "TR/2014-73", title := "Décret désignant la ministre du Patrimoine canadien à titre de ministre visé par ce terme dans la loi", sections := [], defs := [], internalRefs := [], externalRefs := [("frontmatter", "", 5874)], defRefs := [] }
-theorem instr_10884_internal : internalFaults instr_10884 = [] := by decide
-theorem instr_10884_external : externalFaults chaptersFR instr_10884 = [("frontmatter", "")] := by decide
-theorem instr_10884_defrefs : defRefFaults instr_10884 = [] := by decide
-
-def instr_10885 : Instr := { chapter := "TR/2014-76", title := "Décret de remise relatif aux intérêts sur l’indemnité de la Colombie-Britannique (TVH)", sections := [{ ctx := "body", label := "1", subs := ["ss:(1)", "ss:(2)"] }, { ctx := "body", label := "2", subs := [] }], defs := [], internalRefs := [], externalRefs := [("frontmatter", "F-11", 383), ("frontmatter", "F-11", 383), ("frontmatter", "", 5874), ("body:1", "F-11", 383), ("body:1", "", 5874), ("body:2", "F-11", 383)], defRefs := [] }
-theorem instr_10885_internal : internalFaults instr_10885 = [] := by decide
-theorem instr_10885_external : externalFaults chaptersFR instr_10885 = [("frontmatter", ""), ("body:1", "")] := by decide
-theorem instr_10885_defrefs : defRefFaults instr_10885 = [] := by decide
-
-def instr_10886 : Instr := { chapter := "TR/2014-89", title := "Proclamation donnant avis que l’Accord sur la sécurité sociale entre le Canada et la République de Serbie entre en vigueur le 1er décembre 2014", sections := [], defs := [], internalRefs := [], externalRefs := [("frontmatter", "O-9", 688), ("frontmatter", "", 5874), ("frontmatter", "O-9", 688), ("frontmatter", "O-9", 688), ("frontmatter", "O-9", 688), ("frontmatter", "", 5874), ("frontmatter", "", 5874), ("frontmatter", "C-8", 298), ("frontmatter", "O-9", 688), ("frontmatter", "O-9", 688), ("frontmatter", "C-8", 298), ("frontmatter", "", 5874), ("frontmatter", "O-9", 688), ("frontmatter", "O-9", 688), ("frontmatter", "C-8", 298), ("frontmatter", "C-8", 298), ("frontmatter", "C-8", 298), ("frontmatter", "O-9", 688), ("frontmatter", "C-8", 298), ("frontmatter", "C-8", 298), ("frontmatter", "C-8", 298), ("frontmatter", "O-9", 688), ("frontmatter", "C-8", 298), ("frontmatter", "C-8", 298), ("frontmatter", "O-9", 688), ("frontmatter", "O-9", 688), ("frontmatter", "O-9", 688), ("frontmatter", "C-8", 298), ("frontmatter", "C-8", 298), ("frontmatter", "C-8", 298), ("frontmatter", "C-8", 298)], defRefs := [] }
-theorem instr_10886_internal : internalFaults instr_10886 = [] := by decide
-theorem instr_10886_external : externalFaults chaptersFR instr_10886 = [("frontmatter", ""), ("frontmatter", ""), ("frontmatter", ""), ("frontmatter", "")] := by decide
-theorem instr_10886_defrefs : defRefFaults instr_10886 = [] := by decide
-
-def instr_10887 : Instr := { chapter := "TR/2015-100", title := "Décret chargeant le ministre des Travaux publics et des Services gouvernementaux de l’application de la loi", sections := [], defs := [], internalRefs := [], externalRefs := [("frontmatter", "C-10", 124), ("frontmatter", "C-10", 124), ("frontmatter", "C-10", 124)], defRefs := [] }
-theorem instr_10887_internal : internalFaults instr_10887 = [] := by decide
-theorem instr_10887_external : externalFaults chaptersFR instr_10887 = [] := by decide
-theorem instr_10887_defrefs : defRefFaults instr_10887 = [] := by decide
-
-def instr_10888 : Instr := { chapter := "TR/2015-101", title := "Décret de transfert d’attributions", sections := [], defs := [], internalRefs := [], externalRefs := [("frontmatter", "P-34", 752), ("frontmatter", "P-34", 752)], defRefs := [] }
-theorem instr_10888_internal : internalFaults instr_10888 = [] := by decide
-theorem instr_10888_external : externalFaults chaptersFR instr_10888 = [] := by decide
-theorem instr_10888_defrefs : defRefFaults instr_10888 = [] := by decide
-
-def instr_10889 : Instr := { chapter := "TR/2015-102", title := "Décret désignant le ministre des Travaux publics et des Services gouvernementaux à titre de ministre visé par ce terme dans la loi", sections := [], defs := [], internalRefs := [], externalRefs := [("frontmatter", "", 5874)], defRefs := [] }
-theorem instr_10889_internal : internalFaults instr_10889 = [] := by decide
-theorem instr_10889_external : externalFaults chaptersFR instr_10889 = [("frontmatter", "")] := by decide
-theorem instr_10889_defrefs : defRefFaults instr_10889 = [] := by decide
-
-def instr_10890 : Instr := { chapter := "TR/2015-103", title := "Décret de transfert d’attributions", sections := [], defs := [], internalRefs := [], externalRefs := [("frontmatter", "P-34", 752), ("frontmatter", "P-34", 752)], defRefs := [] }
-theorem instr_10890_internal : internalFaults instr_10890 = [] := by decide
-theorem instr_10890_external : externalFaults chaptersFR instr_10890 = [] := by decide
-theorem instr_10890_defrefs : defRefFaults instr_10890 = [] := by decide
-
-def instr_10891 : Instr := { chapter := "TR/2015-104", title := "Décret chargeant le ministre du Patrimoine canadien de l’application de la loi", sections := [], defs := [], internalRefs := [], externalRefs := [("frontmatter", "C-18.7", 154)], defRefs := [] }
-theorem instr_10891_internal : internalFaults instr_10891 = [] := by decide
-theorem instr_10891_external : externalFaults chaptersFR instr_10891 = [] := by decide
-theorem instr_10891_defrefs : defRefFaults instr_10891 = [] := by decide
-
-def instr_10892 : Instr := { chapter := "TR/2015-105", title := "Décret désignant le ministre du Patrimoine canadien pour coordonner les politiques relatives à la situation de la femme et gérer les programmes qui s’y rapportent", sections := [], defs := [], internalRefs := [], externalRefs := [("frontmatter", "", 5874)], defRefs := [] }
-theorem instr_10892_internal : internalFaults instr_10892 = [] := by decide
-theorem instr_10892_external : externalFaults chaptersFR instr_10892 = [("frontmatter", "")] := by decide
-theorem instr_10892_defrefs : defRefFaults instr_10892 = [] := by decide
-
-def instr_10893 : Instr := { chapter := "TR/2015-106", title := "Décret chargeant le ministre du Patrimoine canadien de l’application de la loi", sections := [], defs := [], internalRefs := [], externalRefs := [("frontmatter", "N-4", 663)], defRefs := [] }
-theorem instr_10893_internal : internalFaults instr_10893 = [] := by decide
-theorem instr_10893_external : externalFaults chaptersFR instr_10893 = [] := by decide
-theorem instr_10893_defrefs : defRefFaults instr_10893 = [] := by decide
-
-def instr_10894 : Instr := { chapter := "TR/2015-107", title := "Décret désignant le président du Conseil privé de la Reine pour le Canada pour l’application de la loi", sections := [], defs := [], internalRefs := [], externalRefs := [("frontmatter", "E-2.01", 341)], defRefs := [] }
-theorem instr_10894_internal : internalFaults instr_10894 = [] := by decide
-theorem instr_10894_external : externalFaults chaptersFR instr_10894 = [] := by decide
-theorem instr_10894_defrefs : defRefFaults instr_10894 = [] := by decide
-
-def instr_10895 : Instr := { chapter := "TR/2015-108", title := "Décret chargeant le président du Conseil privé de la Reine pour le Canada de l’application de la loi", sections := [], defs := [], internalRefs := [], externalRefs := [("frontmatter", "E-3", 349)], defRefs := [] }
-theorem instr_10895_internal : internalFaults instr_10895 = [] := by decide
-theorem instr_10895_external : externalFaults chaptersFR instr_10895 = [] := by decide
-theorem instr_10895_defrefs : defRefFaults instr_10895 = [] := by decide
-
-def instr_10896 : Instr := { chapter := "TR/2015-109", title := "Décret chargeant le président du Conseil privé de la Reine pour le Canada de l’application de la loi", sections := [], defs := [], internalRefs := [], externalRefs := [("frontmatter", "E-3.1", 348)], defRefs := [] }
-theorem instr_10896_internal : internalFaults instr_10896 = [] := by decide
-theorem instr_10896_external : externalFaults chaptersFR instr_10896 = [] := by decide
-theorem instr_10896_defrefs : defRefFaults instr_10896 = [] := by decide
-
-def instr_10897 : Instr := { chapter := "TR/2015-110", title := "Décret chargeant le président du Conseil privé de la Reine pour le Canada de l’application de la loi", sections := [], defs := [], internalRefs := [], externalRefs := [("frontmatter", "R-4.7", 790)], defRefs := [] }
-theorem instr_10897_internal : internalFaults instr_10897 = [] := by decide
-theorem instr_10897_external : externalFaults chaptersFR instr_10897 = [] := by decide
-theorem instr_10897_defrefs : defRefFaults instr_10897 = [] := by decide
-
-def instr_10898 : Instr := { chapter := "TR/2015-111", title := "Décret chargeant le ministre de l’Industrie de l’application de la loi", sections := [], defs := [], internalRefs := [], externalRefs := [("frontmatter", "C-5.5", 251), ("frontmatter", "C-5.5", 251), ("frontmatter", "C-5.5", 251)], defRefs := [] }
-theorem instr_10898_internal : internalFaults instr_10898 = [] := by decide
-theorem instr_10898_external : externalFaults chaptersFR instr_10898 = [] := by decide
-theorem instr_10898_defrefs : defRefFaults instr_10898 = [] := by decide
-
-def instr_10899 : Instr := { chapter := "TR/2015-112", title := "Décret désignant des ministres à l’égard de certaines lois fédérales", sections := [], defs := [], internalRefs := [], externalRefs := [("frontmatter", "A-2.4", 29), ("frontmatter", "C-10.5", 114), ("frontmatter", "F-11", 383), ("frontmatter", "I-9", 528), ("frontmatter", "M-0.15", 563), ("frontmatter", "M-13.4", 581), ("frontmatter", "N-28.1", 648), ("frontmatter", "A-2.4", 29), ("frontmatter", "C-10.5", 114), ("frontmatter", "F-11", 383), ("frontmatter", "I-9", 528), ("frontmatter", "M-0.15", 563), ("frontmatter", "M-13.4", 581), ("frontmatter", "N-28.1", 648)], defRefs := [] }
-theorem instr_10899_internal : internalFaults instr_10899 = [] := by decide
-theorem instr_10899_external : externalFaults chaptersFR instr_10899 = [] := by decide
-theorem instr_10899_defrefs : defRefFaults instr_10899 = [] := by decide
-
-def instr_10900 : Instr := { chapter := "TR/2015-114", title := "Règlement de la Cour du Québec", sections := [{ ctx := "body", label := "1", subs := [] }, { ctx := "body", label := "2", subs := [] }, { ctx := "body", label := "3", subs := [] }, { ctx := "body", label := "4", subs := [] }, { ctx := "body", label := "5", subs := [] }, { ctx := "body", label := "6", subs := [] }, { ctx := "body", label := "7", subs := [] }, { ctx := "body", label := "8", subs := [] }, { ctx := "body", label := "9", subs := [] }, { ctx := "body", label := "10", subs := [] }, { ctx := "body", label := "11", subs := [] }, { ctx := "body", label := "12", subs := [] }, { ctx := "body", label := "13", subs := [] }, { ctx := "body", label := "14", subs := [] }, { ctx := "body", label := "15", subs := [] }, { ctx := "body", label := "16", subs := [] }, { ctx := "body", label := "17", subs := [] }, { ctx := "body", label := "18", subs := [] }, { ctx := "body", label := "19", subs := [] }, { ctx := "body", label := "20", subs := [] }, { ctx := "body", label := "21", subs := [] }, { ctx := "body", label := "22", subs := [] }, { ctx := "body", label := "23", subs := [] }, { ctx := "body", label := "24", subs := [] }, { ctx := "body", label := "25", subs := [] }, { ctx := "body", label := "26", subs := [] }, { ctx := "body", label := "27", subs := [] }, { ctx := "body", label := "28", subs := [] }, { ctx := "body", label := "29", subs := [] }, { ctx := "body", label := "30", subs := [] }, { ctx := "body", label := "31", subs := [] }, { ctx := "body", label := "32", subs := [] }, { ctx := "body", label := "33", subs := [] }, { ctx := "body", label := "34", subs := [] }, { ctx := "body", label := "35", subs := [] }, { ctx := "body", label := "36", subs := [] }, { ctx := "body", label := "37", subs := ["ss:", "ss:1°", "p:a)", "p:b)", "p:c)", "p:d)", "p:e)", "p:f)", "p:g)", "p:h)", "p:i)", "p:j)", "p:k)", "p:l)", "p:m)", "p:n)", "p:o)", "ss:2°", "ss:3°", "p:a)", "p:b)", "ss:4°", "p:a)", "p:b)", "ss:5°", "p:a)", "p:b)", "p:c)", "p:d)", "p:e)", "p:f)", "p:g)", "p:h)", "p:i)", "p:j)", "p:k)", "p:l)"] }, { ctx := "body", label := "38", subs := [] }, { ctx := "body", label := "39", subs := [] }, { ctx := "body", label := "40", subs := [] }, { ctx := "body", label := "41", subs := [] }, { ctx := "body", label := "42", subs := [] }, { ctx := "body", label := "43", subs := [] }, { ctx := "body", label := "44", subs := [] }, { ctx := "body", label := "45", subs := [] }, { ctx := "body", label := "46", subs := [] }, { ctx := "body", label := "47", subs := [] }, { ctx := "body", label := "48", subs := [] }, { ctx := "body", label := "49", subs := [] }, { ctx := "body", label := "50", subs := [] }, { ctx := "body", label := "51", subs := [] }, { ctx := "body", label := "52", subs := [] }, { ctx := "body", label := "53", subs := [] }, { ctx := "body", label := "54", subs := [] }, { ctx := "body", label := "55", subs := [] }, { ctx := "body", label := "56", subs := [] }, { ctx := "body", label := "57", subs := [] }, { ctx := "body", label := "58", subs := [] }, { ctx := "body", label := "59", subs := ["ss:", "ss:1°", "ss:2°", "ss:3°"] }, { ctx := "body", label := "60", subs := [] }, { ctx := "body", label := "61", subs := [] }, { ctx := "body", label := "62", subs := [] }, { ctx := "body", label := "63", subs := [] }, { ctx := "body", label := "64", subs := [] }, { ctx := "body", label := "65", subs := [] }, { ctx := "body", label := "66", subs := [] }, { ctx := "body", label := "67", subs := [] }, { ctx := "body", label := "68", subs := [] }, { ctx := "body", label := "69", subs := ["ss:", "ss:1°", "ss:2°", "ss:3°"] }, { ctx := "body", label := "70", subs := [] }, { ctx := "body", label := "71", subs := ["ss:", "ss:1°", "ss:2°", "p:a)", "p:b)", "p:c)", "p:d)", "p:e)", "ss:3°", "ss:4°", "ss:5°", "ss:6°", "ss:7°", "ss:8°", "ss:9°", "ss:10°", "ss:11°", "p:a)", "p:b)", "p:c)", "cont:", "ss:12°", "cont:"] }, { ctx := "body", label := "72", subs := [] }, { ctx := "body", label := "73", subs := [] }, { ctx := "body", label := "74", subs := [] }, { ctx := "body", label := "75", subs := [] }, { ctx := "body", label := "76", subs := [] }, { ctx := "body", label := "77", subs := [] }, { ctx := "body", label := "78", subs := [] }, { ctx := "body", label := "79", subs := [] }, { ctx := "body", label := "80", subs := [] }, { ctx := "body", label := "81", subs := [] }, { ctx := "body", label := "82", subs := [] }, { ctx := "body", label := "83", subs := [] }, { ctx := "body", label := "84", subs := [] }, { ctx := "body", label := "85", subs := [] }, { ctx := "body", label := "86", subs := [] }, { ctx := "body", label := "87", subs := [] }, { ctx := "body", label := "88", subs := [] }, { ctx := "body", label := "89", subs := [] }, { ctx := "body", label := "90", subs := [] }, { ctx := "body", label := "91", subs := [] }, { ctx := "body", label := "92", subs := [] }, { ctx := "body", label := "93", subs := [] }, { ctx := "body", label := "94", subs := [] }, { ctx := "body", label := "95", subs := [] }, { ctx := "body", label := "96", subs := [] }, { ctx := "body", label := "97", subs := [] }, { ctx := "body", label := "98", subs := [] }, { ctx := "body", label := "99", subs := [] }, { ctx := "body", label := "100", subs := [] }, { ctx := "body", label := "101", subs := [] }, { ctx := "body", label := "102", subs := [] }, { ctx := "body", label := "103", subs := [] }, { ctx := "body", label := "104", subs := [] }, { ctx := "body", label := "105", subs := [] }, { ctx := "body", label := "106", subs := [] }, { ctx := "body", label := "107", subs := [] }, { ctx := "body", label := "108", subs := [] }, { ctx := "body", label := "109", subs := [] }, { ctx := "body", label := "110", subs := [] }, { ctx := "body", label := "111", subs := [] }, { ctx := "body", label := "112", subs := [] }, { ctx := "body", label := "113", subs := [] }, { ctx := "body", label := "114", subs := [] }, { ctx := "body", label := "115", subs := [] }, { ctx := "body", label := "116", subs := [] }, { ctx := "body", label := "117", subs := [] }, { ctx := "body", label := "118", subs := [] }, { ctx := "body", label := "119", subs := [] }, { ctx := "body", label := "120", subs := [] }, { ctx := "body", label := "121", subs := [] }, { ctx := "body", label := "122", subs := [] }, { ctx := "body", label := "123", subs := [] }, { ctx := "body", label := "124", subs := [] }, { ctx := "body", label := "125", subs := [] }, { ctx := "body", label := "126", subs := [] }, { ctx := "body", label := "127", subs := [] }, { ctx := "body", label := "128", subs := [] }, { ctx := "body", label := "129", subs := [] }, { ctx := "body", label := "130", subs := [] }, { ctx := "body", label := "131", subs := [] }, { ctx := "body", label := "132", subs := [] }, { ctx := "body", label := "133", subs := [] }, { ctx := "body", label := "134", subs := [] }, { ctx := "body", label := "135", subs := [] }, { ctx := "body", label := "136", subs := [] }, { ctx := "body", label := "137", subs := [] }, { ctx := "body", label := "138", subs := [] }, { ctx := "body", label := "139", subs := [] }, { ctx := "body", label := "140", subs := [] }, { ctx := "body", label := "141", subs := [] }, { ctx := "body", label := "142", subs := [] }, { ctx := "body", label := "143", subs := [] }, { ctx := "body", label := "144", subs := [] }, { ctx := "body", label := "145", subs := [] }, { ctx := "body", label := "146", subs := [] }, { ctx := "body", label := "147", subs := [] }, { ctx := "body", label := "148", subs := [] }, { ctx := "body", label := "149", subs := [] }, { ctx := "body", label := "150", subs := [] }, { ctx := "body", label := "151", subs := [] }, { ctx := "body", label := "152", subs := [] }, { ctx := "body", label := "153", subs := [] }, { ctx := "body", label := "154", subs := [] }, { ctx := "body", label := "155", subs := [] }, { ctx := "body", label := "156", subs := [] }, { ctx := "body", label := "157", subs := [] }, { ctx := "body", label := "158", subs := [] }, { ctx := "body", label := "159", subs := [] }, { ctx := "body", label := "160", subs := [] }, { ctx := "body", label := "161", subs := [] }, { ctx := "body", label := "162", subs := [] }, { ctx := "body", label := "163", subs := [] }, { ctx := "body", label := "164", subs := [] }, { ctx := "body", label := "165", subs := [] }, { ctx := "body", label := "166", subs := [] }, { ctx := "body", label := "167", subs := [] }, { ctx := "body", label := "168", subs := [] }, { ctx := "body", label := "169", subs := [] }, { ctx := "sch1", label := "1", subs := ["ss:", "ss:1°", "p:a)", "sp:i.", "cl:I)", "cl:II)", "cl:III)", "sp:ii.", "cl:I)", "cl:II)", "cl:III)", "cl:IV)", "cl:V)", "cl:VI)", "cl:VII)", "cl:VIII)", "cl:IX)", "cl:X)", "cl:XI)", "cl:XII)", "cl:XIII)", "sp:iii.", "cl:I)", "cl:II)", "cl:IIII)", "cl:IV)", "sp:iv.", "p:b)", "sp:i.", "cl:I)", "cl:II)", "cl:III)", "cl:IV)", "sp:ii.", "cl:I)", "cl:II)", "cl:III)", "cl:IV)", "cl:V)", "cl:VI)", "cl:VII)", "cl:VIII)", "cl:IX)", "cl:X)", "cl:XI)", "cl:XII)", "cl:XIII)", "cl:XIV)", "sp:iii.", "cl:I)", "p:c)", "sp:i.", "cl:I)", "cl:II)", "cl:III)", "sp:ii.", "cl:I)", "cl:II)", "cl:III)", "cl:IV)", "cl:V)", "cl:VI)", "cl:VII)", "cl:VIII)", "cl:IX)", "cl:X)", "cl:XI)", "cl:XII)", "cl:XIII)"] }], defs := [], internalRefs := [], externalRefs := [("frontmatter", "C-46", 244), ("frontmatter", "Y-1.5", 956), ("frontmatter", "", 5874), ("frontmatter", "C-46", 244), ("frontmatter", "Y-1.5", 956), ("frontmatter", "C-46", 244), ("frontmatter", "gazette", 5874), ("body:2", "", 5874), ("body:6", "", 5874), ("body:6", "C-46", 244), ("body:6", "", 5874), ("body:6", "", 5874), ("body:6", "Y-1.5", 956), ("body:6", "", 5874), ("body:16", "", 5874), ("body:25", "Y-1.5", 956), ("body:28", "", 5874), ("body:37", "", 5874), ("body:40", "", 5874), ("body:40", "", 5874), ("body:40", "const", 5874), ("body:40", "", 5874), ("body:40", "", 5874), ("body:40", "", 5874), ("body:40", "const", 5874), ("body:40", "", 5874), ("body:40", "C-46", 244), ("body:40", "C-5", 256), ("body:40", "C-38.8", 228), ("body:40", "", 5874), ("body:40", "", 5874), ("body:40", "", 5874), ("body:40", "", 5874), ("body:40", "", 5874), ("body:40", "", 5874), ("body:40", "", 5874), ("body:40", "Y-1.5", 956), ("body:40", "C-46", 244), ("body:40", "const", 5874), ("body:40", "", 5874), ("body:40", "", 5874), ("body:40", "const", 5874), ("body:40", "", 5874), ("body:40", "", 5874), ("body:40", "", 5874), ("body:40", "Y-1.5", 956), ("body:40", "", 5874), ("body:40", "", 5874), ("body:40", "C-46", 244), ("body:40", "C-5", 256), ("body:40", "C-38.8", 228), ("body:40", "", 5874), ("body:40", "", 5874), ("body:40", "", 5874), ("body:40", "C-38.7", 227), ("body:55", "", 5874), ("body:58", "", 5874), ("body:67", "", 5874), ("body:67", "", 5874), ("body:67", "", 5874), ("body:67", "", 5874), ("body:69", "", 5874), ("body:72", "", 5874), ("body:76", "", 5874), ("body:86", "", 5874), ("body:87", "", 5874), ("body:88", "", 5874), ("body:94", "", 5874), ("body:94", "const", 5874), ("body:94", "", 5874), ("body:104", "", 5874), ("body:104", "const", 5874), ("body:104", "", 5874), ("body:111", "C-46", 244), ("body:114", "C-46", 244), ("body:115", "C-46", 244), ("body:117", "C-46", 244), ("body:118", "", 5874), ("body:119", "", 5874), ("body:121", "", 5874), ("body:125", "", 5874), ("body:129", "", 5874), ("body:132", "", 5874), ("body:134", "", 5874), ("body:141", "", 5874), ("body:142", "", 5874), ("body:143", "", 5874), ("body:144", "", 5874), ("body:147", "", 5874), ("body:152", "", 5874), ("body:160", "Y-1.5", 956), ("body:160", "Y-1.5", 956), ("body:160", "Y-1.5", 956), ("body:162", "Y-1.5", 956), ("body:163", "Y-1.5", 956), ("body:164", "C-46", 244), ("body:165", "Y-1.5", 956), ("body:168", "", 5874), ("body:169", "TR/2015-114", 5025), ("sch1:1", "", 5874), ("sch1:1", "", 5874)], defRefs := [] }
-theorem instr_10900_internal : internalFaults instr_10900 = [] := by decide
-theorem instr_10900_external : externalFaults chaptersFR instr_10900 = [("frontmatter", ""), ("frontmatter", "gazette"), ("body:2", ""), ("body:6", ""), ("body:6", ""), ("body:6", ""), ("body:6", ""), ("body:16", ""), ("body:28", ""), ("body:37", ""), ("body:40", ""), ("body:40", ""), ("body:40", "const"), ("body:40", ""), ("body:40", ""), ("body:40", ""), ("body:40", "const"), ("body:40", ""), ("body:40", ""), ("body:40", ""), ("body:40", ""), ("body:40", ""), ("body:40", ""), ("body:40", ""), ("body:40", ""), ("body:40", "const"), ("body:40", ""), ("body:40", ""), ("body:40", "const"), ("body:40", ""), ("body:40", ""), ("body:40", ""), ("body:40", ""), ("body:40", ""), ("body:40", ""), ("body:40", ""), ("body:40", ""), ("body:55", ""), ("body:58", ""), ("body:67", ""), ("body:67", ""), ("body:67", ""), ("body:67", ""), ("body:69", ""), ("body:72", ""), ("body:76", ""), ("body:86", ""), ("body:87", ""), ("body:88", ""), ("body:94", ""), ("body:94", "const"), ("body:94", ""), ("body:104", ""), ("body:104", "const"), ("body:104", ""), ("body:118", ""), ("body:119", ""), ("body:121", ""), ("body:125", ""), ("body:129", ""), ("body:132", ""), ("body:134", ""), ("body:141", ""), ("body:142", ""), ("body:143", ""), ("body:144", ""), ("body:147", ""), ("body:152", ""), ("body:168", ""), ("sch1:1", ""), ("sch1:1", "")] := by decide
-theorem instr_10900_defrefs : defRefFaults instr_10900 = [] := by decide
-
-def instr_10901 : Instr := { chapter := "TR/2015-13", title := "Décret chargeant le ministre de l’Emploi et du Développement social de l’application de la Loi sur la capitale nationale", sections := [], defs := [], internalRefs := [], externalRefs := [("frontmatter", "N-4", 663)], defRefs := [] }
-theorem instr_10901_internal : internalFaults instr_10901 = [] := by decide
-theorem instr_10901_external : externalFaults chaptersFR instr_10901 = [] := by decide
-theorem instr_10901_defrefs : defRefFaults instr_10901 = [] := by decide
-
-def instr_10902 : Instr := { chapter := "TR/2015-15", title := "Décret de remise de droits et de taxes à l’égard de certains vols", sections := [{ ctx := "body", label := "1", subs := ["ss:(1)", "def:traveller", "p:a)", "p:b)", "p:c)", "def:qualified flight", "p:a)", "p:b)", "ss:(2)"] }, { ctx := "body", label := "2", subs := [] }, { ctx := "body", label := "3", subs := [] }, { ctx := "body", label := "4", subs := [] }, { ctx := "body", label := "5", subs := [] }, { ctx := "body", label := "6", subs := ["p:a)", "p:b)"] }], defs := ["traveller", "qualified flight"], internalRefs := [], externalRefs := [("frontmatter", "F-11", 383), ("frontmatter", "F-11", 383), ("frontmatter", "TR/2015-15", 5027), ("body:1", "R-10", 778), ("body:1", "R-10", 778), ("body:1", "F-11", 383), ("body:1", "A-10.5", 6), ("body:2", "A-10.5", 6), ("body:3", "E-15", 335), ("body:5", "F-11", 383)], defRefs := [] }
-theorem instr_10902_internal : internalFaults instr_10902 = [] := by decide
-theorem instr_10902_external : externalFaults chaptersFR instr_10902 = [] := by decide
-theorem instr_10902_defrefs : defRefFaults instr_10902 = [] := by decide
-
-def instr_10903 : Instr := { chapter := "TR/2015-2", title := "Décret chargeant le ministre du Développement international de l’application de la loi", sections := [], defs := [], internalRefs := [], externalRefs := [("frontmatter", "I-19", 494), ("frontmatter", "I-19", 494), ("frontmatter", "I-19", 494)], defRefs := [] }
-theorem instr_10903_internal : internalFaults instr_10903 = [] := by decide
-theorem instr_10903_external : externalFaults chaptersFR instr_10903 = [] := by decide
-theorem instr_10903_defrefs : defRefFaults instr_10903 = [] := by decide
-
-def instr_10904 : Instr := { chapter := "TR/2015-24", title := "Décret acceptant la recommandation du ministre de la Sécurité publique et de la Protection civile concernant l’examen biennal de la liste figurant dans le Règlement établissant une liste d’entités", sections := [], defs := [], internalRefs := [], externalRefs := [("frontmatter", "C-46", 244), ("frontmatter", "DORS/2002-284", 1786), ("frontmatter", "C-46", 244), ("frontmatter", "C-46", 244), ("frontmatter", "C-46", 244)], defRefs := [] }
-theorem instr_10904_internal : internalFaults instr_10904 = [] := by decide
-theorem instr_10904_external : externalFaults chaptersFR instr_10904 = [] := by decide
-theorem instr_10904_defrefs : defRefFaults instr_10904 = [] := by decide
-
-def instr_10905 : Instr := { chapter := "TR/2015-3", title := "Décret nommant la ministre des Transports à titre de ministre de tutelle de La Société des ponts fédéraux Limitée pour l’application de la loi", sections := [], defs := [], internalRefs := [], externalRefs := [("frontmatter", "F-11", 383), ("frontmatter", "F-11", 383)], defRefs := [] }
-theorem instr_10905_internal : internalFaults instr_10905 = [] := by decide
-theorem instr_10905_external : externalFaults chaptersFR instr_10905 = [] := by decide
-theorem instr_10905_defrefs : defRefFaults instr_10905 = [] := by decide
-
-def instr_10906 : Instr := { chapter := "TR/2015-35", title := "Décret désignant le ministre des Affaires indiennes et du Nord canadien à titre de ministre visé par ce terme dans la loi", sections := [], defs := [], internalRefs := [], externalRefs := [("frontmatter", "C-17.8", 149), ("frontmatter", "C-17.8", 149)], defRefs := [] }
-theorem instr_10906_internal : internalFaults instr_10906 = [] := by decide
-theorem instr_10906_external : externalFaults chaptersFR instr_10906 = [] := by decide
-theorem instr_10906_defrefs : defRefFaults instr_10906 = [] := by decide
-
-def instr_10907 : Instr := { chapter := "TR/2015-39", title := "Décret désignant le ministre des Ressources naturelles à titre de ministre chargé de l’application de la loi", sections := [], defs := [], internalRefs := [], externalRefs := [("frontmatter", "E-22.7", 345), ("frontmatter", "E-22.7", 345)], defRefs := [] }
-theorem instr_10907_internal : internalFaults instr_10907 = [] := by decide
-theorem instr_10907_external : externalFaults chaptersFR instr_10907 = [] := by decide
-theorem instr_10907_defrefs : defRefFaults instr_10907 = [] := by decide
-
-def instr_10908 : Instr := { chapter := "TR/2015-45", title := "Décret de remise relatif à un transfert des actifs d’une société de gestion des indemnités des Dénés et Métis du Sahtu aux termes d’une entente sur l’autonomie gouvernementale", sections := [{ ctx := "body", label := "1", subs := ["ss:(1)", "def:Sahtu Dene and Metis Comprehensive Land Claim Agreement", "def:self-government agreement", "def:Sahtu Dene and Metis First Nation Government", "def:Act", "def:settlement corporation", "ss:(2)"] }, { ctx := "body", label := "2", subs := ["p:a)", "p:b)", "p:c)"] }, { ctx := "body", label := "3", subs := ["p:a)", "p:b)", "sp:(i)", "sp:(ii)"] }], defs := ["Sahtu Dene and Metis Comprehensive Land Claim Agreement", "self-government agreement", "Sahtu Dene and Metis First Nation Government", "Act", "settlement corporation"], internalRefs := [], externalRefs := [("frontmatter", "F-11", 383), ("frontmatter", "F-11", 383), ("frontmatter", "TR/2015-45", 5033), ("body:1", "I-3.3", 505), ("body:3", "F-11", 383)], defRefs := [] }
-theorem instr_10908_internal : internalFaults instr_10908 = [] := by decide
-theorem instr_10908_external : externalFaults chaptersFR instr_10908 = [] := by decide
-theorem instr_10908_defrefs : defRefFaults instr_10908 = [] := by decide
-
-def instr_10909 : Instr := { chapter := "TR/2015-52", title := "Décret précisant les responsabilités ministérielles pour l’application de la Loi sur l’immigration et la protection des réfugiés", sections := [{ ctx := "body", label := "1", subs := [] }, { ctx := "body", label := "2", subs := [] }, { ctx := "body", label := "3", subs := [] }, { ctx := "body", label := "*4", subs := [] }], defs := [], internalRefs := [], externalRefs := [("frontmatter", "I-2.5", 495), ("frontmatter", "I-2.5", 495), ("frontmatter", "I-2.5", 495), ("frontmatter", "TR/2015-52", 5034), ("body:1", "I-2.5", 495), ("body:*4", "gazette", 5874)], defRefs := [] }
-theorem instr_10909_internal : internalFaults instr_10909 = [] := by decide
-theorem instr_10909_external : externalFaults chaptersFR instr_10909 = [("body:*4", "gazette")] := by decide
-theorem instr_10909_defrefs : defRefFaults instr_10909 = [] := by decide
-
-def instr_10910 : Instr := { chapter := "TR/2015-62", title := "Décret désignant le ministre de la Sécurité publique et de la Protection civile à titre de ministre fédéral visé par le terme « ministre » figurant dans la loi", sections := [], defs := [], internalRefs := [], externalRefs := [("frontmatter", "P-19.45", 718), ("frontmatter", "P-19.45", 718)], defRefs := [] }
-theorem instr_10910_internal : internalFaults instr_10910 = [] := by decide
-theorem instr_10910_external : externalFaults chaptersFR instr_10910 = [] := by decide
-theorem instr_10910_defrefs : defRefFaults instr_10910 = [] := by decide
-
-def instr_10911 : Instr := { chapter := "TR/2015-72", title := "Proclamation donnant avis que l’Accord de sécurité sociale entre le Canada et la République de l’Inde entre en vigueur le 1er août 2015", sections := [], defs := [], internalRefs := [], externalRefs := [("frontmatter", "O-9", 688), ("frontmatter", "O-9", 688), ("frontmatter", "O-9", 688), ("frontmatter", "O-9", 688), ("frontmatter", "C-8", 298), ("frontmatter", "O-9", 688), ("frontmatter", "O-9", 688), ("frontmatter", "C-8", 298), ("frontmatter", "O-9", 688), ("frontmatter", "", 5874), ("frontmatter", "", 5874), ("frontmatter", "O-9", 688), ("frontmatter", "C-8", 298), ("frontmatter", "C-8", 298), ("frontmatter", "C-8", 298), ("frontmatter", "O-9", 688), ("frontmatter", "C-8", 298), ("frontmatter", "C-8", 298), ("frontmatter", "O-9", 688), ("frontmatter", "C-8", 298), ("frontmatter", "C-8", 298), ("frontmatter", "O-9", 688), ("frontmatter", "O-9", 688), ("frontmatter", "O-9", 688), ("frontmatter", "O-9", 688), ("frontmatter", "C-8", 298), ("frontmatter", "C-8", 298), ("frontmatter", "C-8", 298), ("frontmatter", "C-8", 298)], defRefs := [] }
-theorem instr_10911_internal : internalFaults instr_10911 = [] := by decide
-theorem instr_10911_external : externalFaults chaptersFR instr_10911 = [("frontmatter", ""), ("frontmatter", "")] := by decide
-theorem instr_10911_defrefs : defRefFaults instr_10911 = [] := by decide
-
-def instr_10912 : Instr := { chapter := "TR/2015-74", title := "Décret de transfert d’attributions", sections := [], defs := [], internalRefs := [], externalRefs := [("frontmatter", "P-34", 752), ("frontmatter", "P-34", 752)], defRefs := [] }
-theorem instr_10912_internal : internalFaults instr_10912 = [] := by decide
-theorem instr_10912_external : externalFaults chaptersFR instr_10912 = [] := by decide
-theorem instr_10912_defrefs : defRefFaults instr_10912 = [] := by decide
-
-def instr_10913 : Instr := { chapter := "TR/2015-81", title := "Règles de procédure en matière criminelle de la Cour du Banc de la Reine du Nouveau-Brunswick", sections := [{ ctx := "body", label := "1.01", subs := ["def:Court", "def:Clerk’s office", "def:judge", "def:Application"] }, { ctx := "body", label := "1.02", subs := [] }, { ctx := "body", label := "1.03", subs := ["ss:(1)", "ss:1.03(2)"] }, { ctx := "body", label := "1.04", subs := [] }, { ctx := "body", label := "1.05", subs := [] }, { ctx := "body", label := "1.06", subs := [] }, { ctx := "body", label := "1.07", subs := [] }, { ctx := "body", label := "2.01", subs := ["p:a)", "p:b)"] }, { ctx := "body", label := "2.02", subs := ["ss:(1)", "p:a)", "p:b)", "ss:2.02(2)"] }, { ctx := "body", label := "3.01", subs := [] }, { ctx := "body", label := "3.02", subs := ["p:a)", "p:b)", "p:c)", "p:d)"] }, { ctx := "body", label := "3.03", subs := [] }, { ctx := "body", label := "3.04", subs := [] }, { ctx := "body", label := "3.05", subs := ["ss:(1)", "ss:3.05(2)", "ss:3.05(3)", "ss:3.05(4)", "ss:3.05(5)"] }, { ctx := "body", label := "3.06", subs := ["ss:(1)", "ss:3.06(2)"] }, { ctx := "body", label := "4.01", subs := ["ss:(1)", "ss:4.01(2)", "p:a)", "p:b)", "sp:(i)", "sp:(ii)"] }, { ctx := "body", label := "4.02", subs := ["ss:(1)", "p:a)", "p:b)", "p:c)", "p:d)", "ss:4.02(2)"] }, { ctx := "body", label := "4.03", subs := ["ss:(1)", "ss:4.03(2)", "ss:4.03(3)", "ss:4.03(4)", "p:a)", "p:b)", "p:c)", "p:d)", "p:e)", "cont:", "ss:4.03(5)", "ss:4.03(6)", "ss:4.03(7)", "p:a)", "p:b)"] }, { ctx := "body", label := "4.04", subs := ["p:a)", "p:b)"] }, { ctx := "body", label := "4.05", subs := ["p:a)", "p:b)"] }, { ctx := "body", label := "4.06", subs := ["ss:(1)", "ss:4.06(2)"] }, { ctx := "body", label := "4.07", subs := ["ss:(1)", "p:a)", "p:b)", "ss:4.07(2)"] }, { ctx := "body", label := "5.01", subs := ["ss:(1)", "ss:5.01(2)", "ss:5.01(3)", "ss:5.01(4)", "ss:5.01(5)"] }, { ctx := "body", label := "5.02", subs := ["ss:(1)", "p:a)", "p:b)", "p:c)", "p:d)", "p:e)"] }, { ctx := "body", label := "5.03", subs := ["ss:(1)", "ss:5.03(2)", "ss:5.03(3)"] }, { ctx := "body", label := "5.04", subs := ["ss:(1)", "ss:5.04(2)", "ss:5.04(3)", "ss:5.04(4)", "p:a)", "p:b)", "p:c)", "p:d)", "p:e)", "p:f)"] }, { ctx := "body", label := "5.05", subs := [] }, { ctx := "body", label := "5.06", subs := ["ss:(1)", "ss:5.06(2)", "ss:5.06(3)", "ss:5.06(4)", "ss:5.06(5)", "ss:5.06(6)", "ss:5.06(7)", "ss:5.06(8)"] }, { ctx := "body", label := "5.07", subs := [] }, { ctx := "body", label := "5.08", subs := [] }, { ctx := "body", label := "5.09", subs := ["p:a)", "p:b)", "p:c)", "p:d)"] }, { ctx := "body", label := "6.01", subs := ["ss:(1)", "ss:6.01(2)"] }, { ctx := "body", label := "6.02", subs := ["ss:(1)", "ss:6.02(2)"] }, { ctx := "body", label := "6.03", subs := ["ss:(1)", "ss:6.03(2)", "p:a)", "p:b)", "sp:(i)", "sp:(ii)", "sp:(iii)", "sp:(iv)", "sp:(v)", "sp:(vi)", "p:c)", "p:d)", "p:e)", "p:f)", "p:g)"] }, { ctx := "body", label := "6.04", subs := [] }, { ctx := "body", label := "6.05", subs := [] }, { ctx := "body", label := "7.01", subs := ["ss:(1)", "ss:7.01(2)", "ss:7.01(3)"] }, { ctx := "body", label := "8.01", subs := ["ss:(1)", "ss:8.01(2)", "ss:8.01(3)", "ss:8.01(4)", "ss:8.01(5)", "ss:8.01(6)"] }, { ctx := "body", label := "8.02", subs := ["ss:(1)", "ss:8.02(2)", "ss:8.02(3)", "ss:8.02(4)", "p:a)", "p:b)", "p:c)"] }, { ctx := "body", label := "8.03", subs := ["ss:(1)", "ss:8.03(2)", "ss:8.03(3)"] }, { ctx := "body", label := "9.01", subs := ["p:a)", "p:b)"] }, { ctx := "body", label := "9.02", subs := ["p:a)", "p:b)", "p:c)"] }, { ctx := "body", label := "9.03", subs := [] }, { ctx := "body", label := "9.04", subs := [] }, { ctx := "body", label := "10.01", subs := [] }, { ctx := "body", label := "11.01", subs := [] }, { ctx := "body", label := "12.01", subs := [] }], defs := ["Court", "Clerk’s office", "judge", "Application"], internalRefs := [], externalRefs := [("frontmatter", "C-46", 244), ("frontmatter", "C-46", 244), ("frontmatter", "", 5874), ("frontmatter", "gazette", 5874), ("frontmatter", "C-46", 244), ("body:1.03", "C-46", 244), ("body:1.03", "", 5874), ("frontmatter", "C-46", 244), ("body:1.05", "C-46", 244), ("body:5.03", "C-46", 244), ("body:5.06", "C-46", 244), ("body:5.06", "C-46", 244), ("frontmatter", "C-46", 244), ("body:6.01", "C-46", 244), ("body:6.05", "", 5874), ("body:6.05", "gazette", 5874), ("body:8.01", "C-46", 244), ("body:8.01", "C-46", 244), ("body:8.01", "C-46", 244), ("body:8.02", "C-46", 244), ("body:8.02", "C-46", 244), ("body:8.02", "C-46", 244), ("body:9.01", "C-46", 244), ("body:9.03", "", 5874), ("body:10.01", "", 5874), ("body:11.01", "", 5874), ("frontmatter", "", 5874), ("frontmatter", "", 5874), ("frontmatter", "", 5874), ("frontmatter", "", 5874), ("frontmatter", "", 5874), ("frontmatter", "", 5874), ("frontmatter", "C-46", 244), ("frontmatter", "", 5874)], defRefs := [] }
-theorem instr_10913_internal : internalFaults instr_10913 = [] := by decide
-theorem instr_10913_external : externalFaults chaptersFR instr_10913 = [("frontmatter", ""), ("frontmatter", "gazette"), ("body:1.03", ""), ("body:6.05", ""), ("body:6.05", "gazette"), ("body:9.03", ""), ("body:10.01", ""), ("body:11.01", ""), ("frontmatter", ""), ("frontmatter", ""), ("frontmatter", ""), ("frontmatter", ""), ("frontmatter", ""), ("frontmatter", ""), ("frontmatter", "")] := by decide
-theorem instr_10913_defrefs : defRefFaults instr_10913 = [] := by decide
-
-def instr_10914 : Instr := { chapter := "TR/2015-82", title := "Proclamation donnant avis de l’entrée en vigueur, le 18 décembre 2014, de la convention complémentaire ci-jointe, signée le 21 juillet 2014 et destinée à modifier la Convention entre le gouvernement du Canada et le gouvernement du Royaume-Uni de Grande-Bretagne et d’Irlande du Nord tendant à éviter les doubles impositions et à prévenir l’évasion fiscale en matière d’impôts sur le revenu et les gains en capital", sections := [], defs := [], internalRefs := [], externalRefs := [("frontmatter", "", 5874), ("frontmatter", "", 5874), ("frontmatter", "", 5874), ("frontmatter", "", 5874), ("frontmatter", "", 5874), ("frontmatter", "I-4", 514), ("frontmatter", "", 5874), ("frontmatter", "", 5874), ("frontmatter", "", 5874), ("frontmatter", "I-3.3", 505), ("frontmatter", "", 5874), ("frontmatter", "", 5874)], defRefs := [("frontmatter", "pension", 0)] }
-theorem instr_10914_internal : internalFaults instr_10914 = [] := by decide
-theorem instr_10914_external : externalFaults chaptersFR instr_10914 = [("frontmatter", ""), ("frontmatter", ""), ("frontmatter", ""), ("frontmatter", ""), ("frontmatter", ""), ("frontmatter", ""), ("frontmatter", ""), ("frontmatter", ""), ("frontmatter", ""), ("frontmatter", "")] := by decide
-theorem instr_10914_defrefs : defRefFaults instr_10914 = [("frontmatter", "pension")] := by decide
-
-def instr_10915 : Instr := { chapter := "TR/2015-93", title := "Décret de transfert d’attributions", sections := [], defs := [], internalRefs := [], externalRefs := [("frontmatter", "P-34", 752), ("frontmatter", "P-34", 752)], defRefs := [] }
-theorem instr_10915_internal : internalFaults instr_10915 = [] := by decide
-theorem instr_10915_external : externalFaults chaptersFR instr_10915 = [] := by decide
-theorem instr_10915_defrefs : defRefFaults instr_10915 = [] := by decide
-
-def instr_10916 : Instr := { chapter := "TR/2015-94", title := "Décret chargeant le ministre de l’Infrastructure, des Collectivités et des Affaires intergouvernementales de l’application de la loi", sections := [], defs := [], internalRefs := [], externalRefs := [("frontmatter", "C-10.3", 112), ("frontmatter", "C-10.3", 112), ("frontmatter", "C-10.3", 112)], defRefs := [] }
-theorem instr_10916_internal : internalFaults instr_10916 = [] := by decide
-theorem instr_10916_external : externalFaults chaptersFR instr_10916 = [] := by decide
-theorem instr_10916_defrefs : defRefFaults instr_10916 = [] := by decide
-
-def instr_10917 : Instr := { chapter := "TR/2015-95", title := "Décret de transfert d’attributions", sections := [], defs := [], internalRefs := [], externalRefs := [("frontmatter", "P-34", 752), ("frontmatter", "P-34", 752), ("frontmatter", "gazette", 5874)], defRefs := [] }
-theorem instr_10917_internal : internalFaults instr_10917 = [] := by decide
-theorem instr_10917_external : externalFaults chaptersFR instr_10917 = [("frontmatter", "gazette")] := by decide
-theorem instr_10917_defrefs : defRefFaults instr_10917 = [] := by decide
-
-def instr_10918 : Instr := { chapter := "TR/2015-96", title := "Décret nommant le ministre de l’Infrastructure, des Collectivités et des Affaires intergouvernementales à titre de ministre de tutelle de l’Autorité du pont Windsor-Détroit", sections := [], defs := [], internalRefs := [], externalRefs := [("frontmatter", "F-11", 383), ("frontmatter", "F-11", 383)], defRefs := [] }
-theorem instr_10918_internal : internalFaults instr_10918 = [] := by decide
-theorem instr_10918_external : externalFaults chaptersFR instr_10918 = [] := by decide
-theorem instr_10918_defrefs : defRefFaults instr_10918 = [] := by decide
-
-def instr_10919 : Instr := { chapter := "TR/2015-97", title := "Décret de transfert d’attributions", sections := [], defs := [], internalRefs := [], externalRefs := [("frontmatter", "P-34", 752), ("frontmatter", "P-34", 752), ("frontmatter", "B-8.05", 53)], defRefs := [] }
-theorem instr_10919_internal : internalFaults instr_10919 = [] := by decide
-theorem instr_10919_external : externalFaults chaptersFR instr_10919 = [] := by decide
-theorem instr_10919_defrefs : defRefFaults instr_10919 = [] := by decide
-
-def instr_10920 : Instr := { chapter := "TR/2015-98", title := "Décret nommant le ministre de l’Infrastructure, des Collectivités et des Affaires intergouvernementales à titre de ministre de tutelle de la société Les Ponts Jacques-Cartier et Champlain Inc.", sections := [], defs := [], internalRefs := [], externalRefs := [("frontmatter", "F-11", 383), ("frontmatter", "F-11", 383)], defRefs := [] }
-theorem instr_10920_internal : internalFaults instr_10920 = [] := by decide
-theorem instr_10920_external : externalFaults chaptersFR instr_10920 = [] := by decide
-theorem instr_10920_defrefs : defRefFaults instr_10920 = [] := by decide
-
-def instr_10921 : Instr := { chapter := "TR/2015-99", title := "Décret désignant le ministre de l’Infrastructure, des Collectivités et des Affaires intergouvernementales à titre de ministre pour l’application de la loi", sections := [], defs := [], internalRefs := [], externalRefs := [("frontmatter", "N-22.6", 629), ("frontmatter", "N-22.6", 629), ("frontmatter", "N-22.6", 629)], defRefs := [] }
-theorem instr_10921_internal : internalFaults instr_10921 = [] := by decide
-theorem instr_10921_external : externalFaults chaptersFR instr_10921 = [] := by decide
-theorem instr_10921_defrefs : defRefFaults instr_10921 = [] := by decide
-
-def instr_10922 : Instr := { chapter := "TR/2016-18", title := "Décret de transfert d’attributions", sections := [], defs := [], internalRefs := [], externalRefs := [("frontmatter", "P-34", 752), ("frontmatter", "P-34", 752)], defRefs := [] }
-theorem instr_10922_internal : internalFaults instr_10922 = [] := by decide
-theorem instr_10922_external : externalFaults chaptersFR instr_10922 = [] := by decide
-theorem instr_10922_defrefs : defRefFaults instr_10922 = [] := by decide
-
-def instr_10923 : Instr := { chapter := "TR/2016-19", title := "Décret chargeant le ministre des Travaux publics et des Services gouvernementaux de l’application de la loi", sections := [], defs := [], internalRefs := [], externalRefs := [("frontmatter", "P-35", 753)], defRefs := [] }
-theorem instr_10923_internal : internalFaults instr_10923 = [] := by decide
-theorem instr_10923_external : externalFaults chaptersFR instr_10923 = [] := by decide
-theorem instr_10923_defrefs : defRefFaults instr_10923 = [] := by decide
-
-def instr_10924 : Instr := { chapter := "TR/2016-20", title := "Décret chargeant le ministre des Travaux publics et des Services gouvernementaux de l’application de la loi", sections := [], defs := [], internalRefs := [], externalRefs := [("frontmatter", "P-1.3", 691)], defRefs := [] }
-theorem instr_10924_internal : internalFaults instr_10924 = [] := by decide
-theorem instr_10924_external : externalFaults chaptersFR instr_10924 = [] := by decide
-theorem instr_10924_defrefs : defRefFaults instr_10924 = [] := by decide
-
-def instr_10925 : Instr := { chapter := "TR/2016-21", title := "Décret de remise de certains paiements non autorisés à l’égard de frais de déplacement et autres dépenses, d’indemnités et d’avantages (Forces canadiennes)", sections := [{ ctx := "body", label := "1", subs := ["p:a)", "sp:(i)", "sp:(ii)", "sp:(iii)", "sp:(iv)", "sp:(v)", "p:b)", "p:c)", "p:d)", "p:e)", "p:f)", "p:g)", "p:h)", "p:i)", "p:j)", "p:k)"] }, { ctx := "body", label := "2", subs := [] }, { ctx := "body", label := "3", subs := ["ss:(1)", "ss:(2)"] }], defs := [], internalRefs := [], externalRefs := [("frontmatter", "F-11", 383), ("frontmatter", "F-11", 383), ("frontmatter", "TR/2016-21", 5050), ("body:1", "", 5874), ("body:1", "", 5874), ("body:1", "", 5874), ("body:1", "", 5874), ("body:1", "", 5874), ("body:3", "", 5874)], defRefs := [] }
-theorem instr_10925_internal : internalFaults instr_10925 = [] := by decide
-theorem instr_10925_external : externalFaults chaptersFR instr_10925 = [("body:1", ""), ("body:1", ""), ("body:1", ""), ("body:1", ""), ("body:1", ""), ("body:3", "")] := by decide
-theorem instr_10925_defrefs : defRefFaults instr_10925 = [] := by decide
-
-def instr_10926 : Instr := { chapter := "TR/2016-29", title := "Décret déclarant inaliénables certaines parcelles territoriales au Nunavut (région de Kivalliq)", sections := [], defs := [], internalRefs := [], externalRefs := [("frontmatter", "T-7", 908)], defRefs := [] }
-theorem instr_10926_internal : internalFaults instr_10926 = [] := by decide
-theorem instr_10926_external : externalFaults chaptersFR instr_10926 = [] := by decide
-theorem instr_10926_defrefs : defRefFaults instr_10926 = [] := by decide
-
-def instr_10927 : Instr := { chapter := "TR/2016-31", title := "Décret accusant réception des évaluations faites conformément au paragraphe 23(1) de la Loi", sections := [], defs := [], internalRefs := [], externalRefs := [("frontmatter", "S-15.3", 830), ("frontmatter", "S-15.3", 830)], defRefs := [] }
-theorem instr_10927_internal : internalFaults instr_10927 = [] := by decide
-theorem instr_10927_external : externalFaults chaptersFR instr_10927 = [] := by decide
-theorem instr_10927_defrefs : defRefFaults instr_10927 = [] := by decide
-
-def instr_10928 : Instr := { chapter := "TR/2016-32", title := "Décret de remise de loyer et de redevances découlant de l’entente de règlement des revendications de la Nation siksika sur les terres et le bois d’oeuvre du mont Castle, dans le parc national Banff du Canada", sections := [{ ctx := "body", label := "1", subs := ["def:special lease", "p:a)", "p:b)", "p:c)", "p:d)", "def:Settlement Agreement", "def:Siksika entity", "def:licence of occupation", "def:Regulations"] }, { ctx := "body", label := "2", subs := [] }, { ctx := "body", label := "3", subs := [] }, { ctx := "body", label := "*4", subs := [] }], defs := ["special lease", "Settlement Agreement", "Siksika entity", "licence of occupation", "Regulations"], internalRefs := [], externalRefs := [("frontmatter", "F-11", 383), ("frontmatter", "F-11", 383), ("frontmatter", "TR/2016-32", 5053), ("body:1", "DORS/92-25", 3962)], defRefs := [] }
-theorem instr_10928_internal : internalFaults instr_10928 = [] := by decide
-theorem instr_10928_external : externalFaults chaptersFR instr_10928 = [] := by decide
-theorem instr_10928_defrefs : defRefFaults instr_10928 = [] := by decide
-
-def instr_10929 : Instr := { chapter := "TR/2016-34", title := "Règles de procédure en matière criminelle de la Cour du Banc de la Reine du Manitoba", sections := [{ ctx := "body", label := "1.01", subs := ["def:appeal", "def:assignment court", "def:summary conviction appeals assignment court", "def:counsel", "def:Charter", "def:Code", "def:pre-trial conference", "def:Court", "def:proceeding", "def:holiday", "def:judge"] }, { ctx := "body", label := "1.02", subs := [] }, { ctx := "body", label := "1.03", subs := ["ss:(1)", "ss:(2)", "ss:(3)"] }, { ctx := "body", label := "1.04", subs := [] }, { ctx := "body", label := "2.01", subs := [] }, { ctx := "body", label := "2.02", subs := ["p:a)", "p:b)", "p:c)", "p:d)", "p:e)"] }, { ctx := "body", label := "2.03", subs := ["ss:(1)", "ss:(2)"] }, { ctx := "body", label := "3.01", subs := [] }, { ctx := "body", label := "3.02", subs := ["p:a)", "p:b)", "p:c)"] }, { ctx := "body", label := "3.03", subs := ["ss:(1)", "ss:(2)"] }, { ctx := "body", label := "4.01", subs := [] }, { ctx := "body", label := "4.02", subs := [] }, { ctx := "body", label := "4.03", subs := [] }, { ctx := "body", label := "4.04", subs := [] }, { ctx := "body", label := "4.05", subs := [] }, { ctx := "body", label := "5.01", subs := ["ss:(1)", "ss:(2)", "ss:(3)"] }, { ctx := "body", label := "5.02", subs := ["ss:(1)", "p:a)", "p:b)", "p:c)", "ss:(2)"] }, { ctx := "body", label := "5.03", subs := [] }, { ctx := "body", label := "5.04", subs := ["p:a)", "p:b)", "p:c)"] }, { ctx := "body", label := "5.05", subs := ["p:a)", "p:b)", "p:c)", "p:d)", "p:e)"] }, { ctx := "body", label := "5.06", subs := ["p:a)", "p:b)", "p:c)"] }, { ctx := "body", label := "5.07", subs := ["ss:(1)", "p:a)", "p:b)", "p:c)", "p:d)", "p:e)", "p:f)", "ss:(2)", "ss:(3)"] }, { ctx := "body", label := "5.08", subs := ["ss:(1)", "p:a)", "p:b)", "p:c)", "p:d)", "p:e)", "p:f)", "p:g)", "ss:(2)"] }, { ctx := "body", label := "5.09", subs := ["ss:(1)", "p:a)", "p:b)", "ss:(2)", "p:a)", "p:b)", "ss:(3)", "ss:(4)"] }, { ctx := "body", label := "5.10", subs := ["p:a)", "p:b)", "p:c)"] }, { ctx := "body", label := "6.01", subs := [] }, { ctx := "body", label := "6.02", subs := [] }, { ctx := "body", label := "7.01", subs := ["ss:(1)", "ss:(2)"] }, { ctx := "body", label := "7.02", subs := ["ss:(1)", "p:a)", "p:b)", "p:c)", "p:d)", "p:e)", "ss:(2)"] }, { ctx := "body", label := "7.03", subs := ["p:a)", "p:b)", "sp:(i)", "sp:(ii)", "sp:(iii)"] }, { ctx := "body", label := "7.04", subs := ["ss:(1)", "p:a)", "p:b)", "p:c)", "p:d)", "ss:(2)", "p:a)", "p:b)", "p:c)", "p:d)", "p:e)", "p:f)"] }, { ctx := "body", label := "7.05", subs := ["ss:(1)", "ss:(2)"] }, { ctx := "body", label := "7.06", subs := ["ss:(1)", "ss:(2)"] }, { ctx := "body", label := "7.07", subs := ["p:a)", "p:b)", "p:c)"] }, { ctx := "body", label := "7.08", subs := ["p:a)", "p:b)"] }, { ctx := "body", label := "7.09", subs := ["ss:(1)", "p:a)", "p:b)", "ss:(2)"] }, { ctx := "body", label := "8.01", subs := [] }, { ctx := "body", label := "9.01", subs := ["p:a)", "p:b)", "p:c)", "p:d)"] }, { ctx := "body", label := "9.02", subs := ["ss:(1)", "ss:(2)"] }, { ctx := "body", label := "9.03", subs := ["ss:(1)", "p:a)", "p:b)", "p:c)", "ss:(2)", "p:a)", "p:b)", "ss:(3)", "p:a)", "p:b)", "p:c)", "p:d)", "p:e)", "ss:(4)", "p:a)", "p:b)", "ss:(5)"] }, { ctx := "body", label := "9.04", subs := [] }, { ctx := "body", label := "10.01", subs := [] }, { ctx := "body", label := "10.02", subs := ["p:a)", "p:b)", "p:c)", "p:d)"] }, { ctx := "body", label := "11.01", subs := [] }, { ctx := "body", label := "11.02", subs := ["p:a)", "p:b)"] }, { ctx := "body", label := "11.03", subs := ["p:a)", "p:b)", "p:c)"] }, { ctx := "body", label := "11.04", subs := [] }, { ctx := "body", label := "11.05", subs := ["ss:(1)", "ss:(2)"] }, { ctx := "body", label := "11.06", subs := ["p:a)", "p:b)"] }, { ctx := "body", label := "12.01", subs := [] }, { ctx := "body", label := "12.02", subs := ["ss:(1)", "ss:(2)"] }, { ctx := "body", label := "12.03", subs := ["ss:(1)", "p:a)", "p:b)", "p:c)", "ss:(2)", "ss:(3)"] }, { ctx := "body", label := "12.04", subs := ["ss:(1)", "ss:(2)", "ss:(3)", "p:a)", "p:b)", "ss:(4)", "p:a)", "p:b)", "p:c)"] }, { ctx := "body", label := "12.05", subs := ["ss:(1)", "p:a)", "p:b)", "p:c)", "ss:(2)"] }, { ctx := "body", label := "12.06", subs := ["p:a)", "p:b)"] }, { ctx := "body", label := "12.07", subs := ["p:a)", "p:b)", "p:c)", "p:d)", "p:e)", "p:f)", "p:g)", "p:h)", "p:i)", "p:j)"] }, { ctx := "body", label := "12.08", subs := ["ss:(1)", "ss:(2)"] }, { ctx := "body", label := "12.09", subs := ["p:a)", "p:b)", "p:c)", "p:d)", "p:e)", "p:f)"] }, { ctx := "body", label := "12.10", subs := [] }, { ctx := "body", label := "13.01", subs := [] }, { ctx := "body", label := "13.02", subs := ["ss:(1)", "ss:(2)"] }, { ctx := "body", label := "13.03", subs := [] }, { ctx := "body", label := "13.04", subs := ["p:a)", "p:b)", "p:c)"] }, { ctx := "body", label := "13.05", subs := ["ss:(1)", "ss:(2)"] }, { ctx := "body", label := "13.06", subs := ["ss:(1)", "ss:(2)"] }, { ctx := "body", label := "14.01", subs := ["p:a)", "p:b)"] }, { ctx := "body", label := "14.02", subs := ["ss:(1)", "ss:(2)", "ss:(3)"] }, { ctx := "body", label := "14.03", subs := ["p:a)", "p:b)", "p:c)", "p:d)", "p:e)"] }, { ctx := "body", label := "14.04", subs := ["ss:(1)", "ss:(2)", "ss:(3)", "p:a)", "p:b)", "p:c)", "p:d)", "p:e)", "p:f)", "ss:(4)"] }, { ctx := "body", label := "14.05", subs := [] }, { ctx := "body", label := "14.06", subs := ["ss:(1)", "ss:(2)"] }, { ctx := "body", label := "15.01", subs := [] }, { ctx := "body", label := "15.02", subs := ["ss:(1)", "ss:(2)", "ss:(3)"] }, { ctx := "body", label := "15.03", subs := [] }, { ctx := "body", label := "15.04", subs := [] }, { ctx := "body", label := "15.05", subs := [] }, { ctx := "body", label := "15.06", subs := ["ss:(1)", "ss:(2)"] }, { ctx := "body", label := "15.07", subs := ["ss:(1)", "ss:(2)", "p:a)", "p:b)", "p:c)", "ss:(3)"] }, { ctx := "body", label := "16.01", subs := [] }, { ctx := "body", label := "16.02", subs := ["p:a)", "p:b)", "p:c)", "p:d)"] }, { ctx := "body", label := "16.03", subs := ["ss:(1)", "p:a)", "p:b)", "ss:(2)"] }, { ctx := "body", label := "16.04", subs := ["ss:(1)", "p:a)", "p:b)", "p:c)", "ss:(2)"] }, { ctx := "body", label := "17.01", subs := [] }, { ctx := "body", label := "17.02", subs := ["p:a)", "p:b)", "p:c)"] }, { ctx := "body", label := "18.01", subs := ["ss:(1)", "ss:(2)", "p:a)", "p:b)", "p:c)"] }, { ctx := "body", label := "18.02", subs := [] }, { ctx := "body", label := "18.03", subs := [] }, { ctx := "body", label := "19.01", subs := [] }, { ctx := "body", label := "19.02", subs := [] }, { ctx := "body", label := "19.03", subs := [] }, { ctx := "body", label := "19.04", subs := ["p:a)", "p:b)", "p:c)"] }, { ctx := "body", label := "19.05", subs := ["ss:(1)", "p:a)", "p:b)", "p:c)", "p:d)", "p:e)", "ss:(2)", "p:a)", "p:b)", "p:c)", "p:d)"] }, { ctx := "body", label := "19.06", subs := [] }, { ctx := "body", label := "19.07", subs := [] }, { ctx := "body", label := "20.01", subs := ["ss:(1)", "ss:(2)"] }, { ctx := "body", label := "20.02", subs := [] }, { ctx := "body", label := "20.03", subs := [] }, { ctx := "body", label := "20.04", subs := [] }, { ctx := "body", label := "20.05", subs := ["ss:(1)", "ss:(2)", "p:a)", "p:b)"] }, { ctx := "body", label := "20.06", subs := [] }, { ctx := "body", label := "20.07", subs := ["p:a)", "p:b)"] }, { ctx := "body", label := "20.08", subs := [] }, { ctx := "body", label := "20.09", subs := [] }, { ctx := "body", label := "20.10", subs := [] }, { ctx := "body", label := "20.11", subs := ["p:a)", "p:b)", "p:c)", "p:d)", "p:e)", "p:f)", "p:g)"] }, { ctx := "body", label := "20.12", subs := [] }, { ctx := "body", label := "20.13", subs := [] }, { ctx := "body", label := "20.14", subs := ["ss:(1)", "ss:(2)"] }, { ctx := "body", label := "20.15", subs := ["p:a)", "p:b)"] }, { ctx := "body", label := "20.16", subs := ["ss:(1)", "ss:(2)", "ss:(3)", "ss:(4)", "p:a)", "p:b)"] }, { ctx := "body", label := "20.17", subs := ["p:a)", "p:b)", "p:c)"] }, { ctx := "body", label := "20.18", subs := [] }, { ctx := "body", label := "20.19", subs := ["p:a)", "p:b)"] }, { ctx := "body", label := "20.20", subs := [] }, { ctx := "body", label := "20.21", subs := [] }, { ctx := "body", label := "21.01", subs := ["p:a)", "p:b)"] }, { ctx := "body", label := "21.02", subs := ["p:a)", "p:b)", "p:c)", "p:d)"] }, { ctx := "body", label := "21.03", subs := ["ss:(1)", "p:a)", "p:b)", "p:c)", "p:d)", "p:e)", "ss:(2)", "p:a)", "p:b)"] }, { ctx := "body", label := "21.04", subs := [] }, { ctx := "body", label := "21.05", subs := ["ss:(1)", "ss:(2)"] }, { ctx := "body", label := "22.01", subs := [] }, { ctx := "body", label := "23.01", subs := [] }], defs := ["appeal", "assignment court", "summary conviction appeals assignment court", "counsel", "Charter", "Code", "pre-trial conference", "Court", "proceeding", "holiday", "judge"], internalRefs := [("body:4.01", "4.02", 11), ("body:4.05", "4.01", 10), ("body:4.05", "4.03", 12), ("body:7.03", "7.04", 30), ("body:7.03", "7.05", 31), ("body:7.03", "7.04", 30), ("body:7.04", "7.05", 31), ("body:11.01", "11.02", 44), ("body:11.01", "11.06", 48), ("body:11.04", "12.02", 50), ("body:11.04", "12.03", 51), ("body:11.04", "12.05", 53), ("body:11.04", "12.06", 54), ("body:12.01", "12.02", 50), ("body:12.01", "12.10", 58), ("body:12.04", "12.10", 58), ("body:12.04", "17.01", 82), ("body:13.01", "13.02", 60), ("body:13.01", "13.06", 64), ("body:13.03", "12.02", 50), ("body:13.03", "12.04", 52), ("body:14.01", "14.02", 66), ("body:14.01", "14.06", 70), ("body:15.01", "15.02", 72), ("body:15.01", "15.07", 77), ("body:15.02", "15.01", 71), ("body:15.03", "14.03", 67), ("body:16.01", "16.02", 79), ("body:16.01", "16.05", 122), ("body:20.05", "20.16", 109), ("body:21.01", "21.02", 116), ("body:21.01", "21.05", 119), ("body:21.02", "21.01", 115), ("body:21.02", "21.03", 117), ("body:21.03", "21.01", 115), ("body:21.03", "21.01", 115), ("body:21.03", "21.01", 115), ("body:21.03", "21.01", 115), ("frontmatter", "5.03", 17), ("frontmatter", "5.05", 19), ("frontmatter", "5.10", 24), ("frontmatter", "9.02", 38), ("frontmatter", "11.03", 45), ("frontmatter", "12.02", 50), ("frontmatter", "12.03", 51), ("frontmatter", "14.02", 66), ("frontmatter", "15.02", 72), ("frontmatter", "16.02", 79), ("frontmatter", "17.01", 82), ("frontmatter", "17.02", 83), ("frontmatter", "18.02", 85), ("frontmatter", "18.03", 86), ("frontmatter", "19.02", 88), ("frontmatter", "20.01", 94), ("frontmatter", "20.15", 108), ("frontmatter", "21.02", 116), ("frontmatter", "5.05", 19), ("frontmatter", "5.10", 24), ("frontmatter", "9.02", 38), ("frontmatter", "19.02", 88), ("frontmatter", "11.03", 45), ("frontmatter", "12.02", 50), ("frontmatter", "12.03", 51), ("frontmatter", "14.02", 66), ("frontmatter", "15.02", 72), ("frontmatter", "21.02", 116), ("frontmatter", "17.01", 82), ("frontmatter", "17.02", 83), ("frontmatter", "18.02", 85), ("frontmatter", "18.03", 86), ("frontmatter", "20.01", 94), ("frontmatter", "20.15", 108)], externalRefs := [("frontmatter", "C-46", 244), ("frontmatter", "C-46", 244), ("frontmatter", "TR/2016-34", 5054), ("body:1.01", "", 5874), ("body:1.01", "C-46", 244), ("frontmatter", "C-38.8", 228), ("frontmatter", "C-38.8", 228), ("frontmatter", "C-38.8", 228), ("frontmatter", "TR/2016-34", 5054), ("frontmatter", "TR/2016-34", 5054), ("frontmatter", "S-8.7", 871)], defRefs := [] }
-theorem instr_10929_internal : internalFaults instr_10929 = [("body:16.01", "16.05")] := by decide
-theorem instr_10929_external : externalFaults chaptersFR instr_10929 = [("body:1.01", "")] := by decide
-theorem instr_10929_defrefs : defRefFaults instr_10929 = [] := by decide
-
-def instr_10930 : Instr := { chapter := "TR/2016-39", title := "Décret de transfert d’attributions", sections := [], defs := [], internalRefs := [], externalRefs := [("frontmatter", "P-34", 752), ("frontmatter", "P-34", 752), ("frontmatter", "C-23.4", 169)], defRefs := [] }
-theorem instr_10930_internal : internalFaults instr_10930 = [] := by decide
-theorem instr_10930_external : externalFaults chaptersFR instr_10930 = [] := by decide
-theorem instr_10930_defrefs : defRefFaults instr_10930 = [] := by decide
-
-def instr_10931 : Instr := { chapter := "TR/2016-40", title := "Décret chargeant le président du Conseil privé de la Reine pour le Canada pour l’application de la loi", sections := [], defs := [], internalRefs := [], externalRefs := [("frontmatter", "F-11", 383), ("frontmatter", "F-11", 383), ("frontmatter", "F-11", 383)], defRefs := [] }
-theorem instr_10931_internal : internalFaults instr_10931 = [] := by decide
-theorem instr_10931_external : externalFaults chaptersFR instr_10931 = [] := by decide
-theorem instr_10931_defrefs : defRefFaults instr_10931 = [] := by decide
-
-def instr_10932 : Instr := { chapter := "TR/2016-43", title := "Décret désignant l’honorable Patricia A. Hajdu pour coordonner les politiques relatives à la situation de la femme et gérer les programmes qui s’y rapportent", sections := [], defs := [], internalRefs := [], externalRefs := [("frontmatter", "", 5874)], defRefs := [] }
-theorem instr_10932_internal : internalFaults instr_10932 = [] := by decide
-theorem instr_10932_external : externalFaults chaptersFR instr_10932 = [("frontmatter", "")] := by decide
-theorem instr_10932_defrefs : defRefFaults instr_10932 = [] := by decide
-
-def instr_10933 : Instr := { chapter := "TR/2016-44", title := "Proclamation donnant avis de l’entrée en vigueur le 26 juin 2015 de la convention complémentaire ci-jointe qui vise à remplacer la Convention entre le Canada et la Nouvelle-Zélande en vue d’éviter les doubles impositions et de prévenir l’évasion fiscale en matière d’impôts sur le revenu", sections := [], defs := [], internalRefs := [], externalRefs := [("frontmatter", "", 5874), ("frontmatter", "", 5874), ("frontmatter", "", 5874), ("frontmatter", "", 5874), ("frontmatter", "", 5874), ("frontmatter", "I-3.3", 505), ("frontmatter", "", 5874), ("frontmatter", "", 5874), ("frontmatter", "", 5874), ("frontmatter", "", 5874)], defRefs := [("frontmatter", "redevances", 0)] }
-theorem instr_10933_internal : internalFaults instr_10933 = [] := by decide
-theorem instr_10933_external : externalFaults chaptersFR instr_10933 = [("frontmatter", ""), ("frontmatter", ""), ("frontmatter", ""), ("frontmatter", ""), ("frontmatter", ""), ("frontmatter", ""), ("frontmatter", ""), ("frontmatter", ""), ("frontmatter", "")] := by decide
-theorem instr_10933_defrefs : defRefFaults instr_10933 = [("frontmatter", "redevances")] := by decide
-
-def instr_10934 : Instr := { chapter := "TR/2016-45", title := "Proclamation donnant avis de l’entrée en vigueur le 12 décembre 2015 de la convention complémentaire ci-jointe, conclue le 18 novembre 2014 et destinée à modifier la Convention entre le Canada et l’Espagne tendant à éviter les doubles impositions et à prévenir l’évasion fiscale en matière d’impôts sur le revenu et la fortune", sections := [], defs := [], internalRefs := [], externalRefs := [("frontmatter", "", 5874), ("frontmatter", "", 5874), ("frontmatter", "I-3.3", 505), ("frontmatter", "I-3.3", 505), ("frontmatter", "I-3.3", 505), ("frontmatter", "", 5874), ("frontmatter", "I-3.3", 505)], defRefs := [] }
-theorem instr_10934_internal : internalFaults instr_10934 = [] := by decide
-theorem instr_10934_external : externalFaults chaptersFR instr_10934 = [("frontmatter", ""), ("frontmatter", ""), ("frontmatter", "")] := by decide
-theorem instr_10934_defrefs : defRefFaults instr_10934 = [] := by decide
-
-def instr_10935 : Instr := { chapter := "TR/2016-46", title := "Décret nommant le ministre de l’Infrastructure, des Collectivités et des Affaires intergouvernementales à titre de ministre de tutelle de PPP Canada Inc.", sections := [], defs := [], internalRefs := [], externalRefs := [("frontmatter", "F-11", 383), ("frontmatter", "F-11", 383)], defRefs := [] }
-theorem instr_10935_internal : internalFaults instr_10935 = [] := by decide
-theorem instr_10935_external : externalFaults chaptersFR instr_10935 = [] := by decide
-theorem instr_10935_defrefs : defRefFaults instr_10935 = [] := by decide
-
-def instr_10936 : Instr := { chapter := "TR/2016-48", title := "Décret désignant la commission d’Enquête nationale sur les femmes et les filles autochtones disparues et assassinées comme ministère et chargeant le premier ministre de l’administration de la commission", sections := [], defs := [], internalRefs := [], externalRefs := [("frontmatter", "F-11", 383), ("frontmatter", "F-11", 383), ("frontmatter", "F-11", 383)], defRefs := [] }
-theorem instr_10936_internal : internalFaults instr_10936 = [] := by decide
-theorem instr_10936_external : externalFaults chaptersFR instr_10936 = [] := by decide
-theorem instr_10936_defrefs : defRefFaults instr_10936 = [] := by decide
-
-def instr_10937 : Instr := { chapter := "TR/2016-49", title := "Décret accusant réception des évaluations faites conformément au paragraphe 23(1) de la Loi", sections := [], defs := [], internalRefs := [], externalRefs := [("frontmatter", "S-15.3", 830), ("frontmatter", "S-15.3", 830)], defRefs := [] }
-theorem instr_10937_internal : internalFaults instr_10937 = [] := by decide
-theorem instr_10937_external : externalFaults chaptersFR instr_10937 = [] := by decide
-theorem instr_10937_defrefs : defRefFaults instr_10937 = [] := by decide
-
-def instr_10938 : Instr := { chapter := "TR/2016-55", title := "Décret accusant réception des évaluations faites conformément au paragraphe 23(1) de la Loi", sections := [], defs := [], internalRefs := [], externalRefs := [("frontmatter", "S-15.3", 830), ("frontmatter", "S-15.3", 830)], defRefs := [] }
-theorem instr_10938_internal : internalFaults instr_10938 = [] := by decide
-theorem instr_10938_external : externalFaults chaptersFR instr_10938 = [] := by decide
-theorem instr_10938_defrefs : defRefFaults instr_10938 = [] := by decide
-
-def instr_10939 : Instr := { chapter := "TR/2016-63", title := "Ordonnance de ne plus préparer le Rapport annuel de l’Agence du revenu du Canada au Parlement", sections := [], defs := [], internalRefs := [], externalRefs := [("frontmatter", "F-11", 383), ("frontmatter", "F-11", 383), ("frontmatter", "C-10.11", 107)], defRefs := [] }
-theorem instr_10939_internal : internalFaults instr_10939 = [] := by decide
-theorem instr_10939_external : externalFaults chaptersFR instr_10939 = [] := by decide
-theorem instr_10939_defrefs : defRefFaults instr_10939 = [] := by decide
-
-def instr_10940 : Instr := { chapter := "TR/2016-71", title := "Proclamation donnant avis que l’Accord sur la sécurité sociale entre le gouvernement du Canada et le gouvernement de la République populaire de Chine entre en vigueur le 1er janvier 2017", sections := [], defs := [], internalRefs := [], externalRefs := [("frontmatter", "O-9", 688), ("frontmatter", "O-9", 688), ("frontmatter", "O-9", 688), ("frontmatter", "O-9", 688), ("frontmatter", "O-9", 688), ("frontmatter", "C-8", 298), ("frontmatter", "", 5874), ("frontmatter", "O-9", 688), ("frontmatter", "C-8", 298), ("frontmatter", "C-8", 298)], defRefs := [] }
-theorem instr_10940_internal : internalFaults instr_10940 = [] := by decide
-theorem instr_10940_external : externalFaults chaptersFR instr_10940 = [("frontmatter", "")] := by decide
-theorem instr_10940_defrefs : defRefFaults instr_10940 = [] := by decide
-
-def instr_10941 : Instr := { chapter := "TR/2016-8", title := "Décret chargeant le ministre des Transports de l’application de la loi", sections := [], defs := [], internalRefs := [], externalRefs := [("frontmatter", "A-10.1", 4), ("frontmatter", "A-10.1", 4), ("frontmatter", "A-10.1", 4)], defRefs := [] }
-theorem instr_10941_internal : internalFaults instr_10941 = [] := by decide
-theorem instr_10941_external : externalFaults chaptersFR instr_10941 = [] := by decide
-theorem instr_10941_defrefs : defRefFaults instr_10941 = [] := by decide
-
-def instr_10942 : Instr := { chapter := "TR/2017-10", title := "Décret de transfert d’attributions", sections := [], defs := [], internalRefs := [], externalRefs := [("frontmatter", "P-34", 752), ("frontmatter", "P-34", 752), ("frontmatter", "B-9.81", 62)], defRefs := [] }
-theorem instr_10942_internal : internalFaults instr_10942 = [] := by decide
-theorem instr_10942_external : externalFaults chaptersFR instr_10942 = [] := by decide
-theorem instr_10942_defrefs : defRefFaults instr_10942 = [] := by decide
-
-def instr_10943 : Instr := { chapter := "TR/2017-11", title := "Décret chargeant l’honorable Jane Philpott de l’application de la loi en ce qui a trait à l’activité physique et chargeant l’honorable Carla Qualtrough de l’application de la loi en ce qui a trait au sport", sections := [], defs := [], internalRefs := [], externalRefs := [("frontmatter", "P-13.4", 697)], defRefs := [] }
-theorem instr_10943_internal : internalFaults instr_10943 = [] := by decide
-theorem instr_10943_external : externalFaults chaptersFR instr_10943 = [] := by decide
-theorem instr_10943_defrefs : defRefFaults instr_10943 = [] := by decide
-
-def instr_10944 : Instr := { chapter := "TR/2017-12", title := "Décret désignant l’honorable Carla Qualtrough, à titre de ministre fédéral, pour l’application de la loi", sections := [], defs := [], internalRefs := [], externalRefs := [("frontmatter", "C-3.5", 193)], defRefs := [] }
-theorem instr_10944_internal : internalFaults instr_10944 = [] := by decide
-theorem instr_10944_external : externalFaults chaptersFR instr_10944 = [] := by decide
-theorem instr_10944_defrefs : defRefFaults instr_10944 = [] := by decide
-
-def instr_10945 : Instr := { chapter := "TR/2017-15", title := "Proclamation donnant avis que la Convention sur la sécurité sociale entre le Canada et la République du Pérou et l’Accord administratif entre le gouvernement du Canada et le gouvernement de la République du Pérou pour la mise en oeuvre de la Convention sur la sécurité sociale entre le Canada et la République du Pérou entreront en vigueur le 1er mars 2017", sections := [], defs := [], internalRefs := [], externalRefs := [("frontmatter", "O-9", 688), ("frontmatter", "O-9", 688), ("frontmatter", "O-9", 688), ("frontmatter", "O-9", 688), ("frontmatter", "C-8", 298), ("frontmatter", "O-9", 688), ("frontmatter", "O-9", 688), ("frontmatter", "C-8", 298), ("frontmatter", "O-9", 688), ("frontmatter", "", 5874), ("frontmatter", "", 5874), ("frontmatter", "", 5874), ("frontmatter", "", 5874), ("frontmatter", "O-9", 688), ("frontmatter", "C-8", 298), ("frontmatter", "C-8", 298), ("frontmatter", "O-9", 688), ("frontmatter", "C-8", 298), ("frontmatter", "C-8", 298), ("frontmatter", "C-8", 298), ("frontmatter", "O-9", 688), ("frontmatter", "C-8", 298), ("frontmatter", "C-8", 298), ("frontmatter", "O-9", 688), ("frontmatter", "O-9", 688), ("frontmatter", "O-9", 688), ("frontmatter", "C-8", 298), ("frontmatter", "C-8", 298), ("frontmatter", "C-8", 298), ("frontmatter", "", 5874), ("frontmatter", "", 5874), ("frontmatter", "", 5874), ("frontmatter", "", 5874), ("frontmatter", "", 5874), ("frontmatter", "", 5874)], defRefs := [] }
-theorem instr_10945_internal : internalFaults instr_10945 = [] := by decide
-theorem instr_10945_external : externalFaults chaptersFR instr_10945 = [("frontmatter", ""), ("frontmatter", ""), ("frontmatter", ""), ("frontmatter", ""), ("frontmatter", ""), ("frontmatter", ""), ("frontmatter", ""), ("frontmatter", ""), ("frontmatter", ""), ("frontmatter", "")] := by decide
-theorem instr_10945_defrefs : defRefFaults instr_10945 = [] := by decide
-
-def instr_10946 : Instr := { chapter := "TR/2017-17", title := "Décret accusant réception des évaluations faites conformément au paragraphe 23(1) de la Loi", sections := [], defs := [], internalRefs := [], externalRefs := [("frontmatter", "S-15.3", 830), ("frontmatter", "S-15.3", 830)], defRefs := [] }
-theorem instr_10946_internal : internalFaults instr_10946 = [] := by decide
-theorem instr_10946_external : externalFaults chaptersFR instr_10946 = [] := by decide
-theorem instr_10946_defrefs : defRefFaults instr_10946 = [] := by decide
-
-def instr_10947 : Instr := { chapter := "TR/2017-24", title := "Décret concernant la Liste des espèces en péril (décisions de ne pas inscrire certaines espèces)", sections := [], defs := [], internalRefs := [], externalRefs := [("frontmatter", "S-15.3", 830), ("frontmatter", "S-15.3", 830), ("frontmatter", "S-15.3", 830), ("frontmatter", "F-14", 386), ("frontmatter", "F-14", 386), ("frontmatter", "F-14", 386), ("frontmatter", "F-14", 386)], defRefs := [] }
-theorem instr_10947_internal : internalFaults instr_10947 = [] := by decide
-theorem instr_10947_external : externalFaults chaptersFR instr_10947 = [] := by decide
-theorem instr_10947_defrefs : defRefFaults instr_10947 = [] := by decide
-
-def instr_10948 : Instr := { chapter := "TR/2017-25", title := "Décret approuvant l’exclusion de certains postes du Secrétariat du gouverneur général", sections := [], defs := [], internalRefs := [], externalRefs := [("frontmatter", "P-33.01", 746), ("frontmatter", "P-33.01", 746), ("frontmatter", "P-33.01", 746), ("frontmatter", "P-33.01", 746), ("frontmatter", "P-33.01", 746), ("frontmatter", "P-33.01", 746)], defRefs := [("frontmatter", "Commission", 0), ("frontmatter", "fonction publique", 0), ("frontmatter", "Commission", 0), ("frontmatter", "fonction publique", 0), ("frontmatter", "Commission", 0), ("frontmatter", "fonction publique", 0)] }
-theorem instr_10948_internal : internalFaults instr_10948 = [] := by decide
-theorem instr_10948_external : externalFaults chaptersFR instr_10948 = [] := by decide
-theorem instr_10948_defrefs : defRefFaults instr_10948 = [("frontmatter", "Commission"), ("frontmatter", "fonction publique"), ("frontmatter", "Commission"), ("frontmatter", "fonction publique"), ("frontmatter", "Commission"), ("frontmatter", "fonction publique")] := by decide
-
-def instr_10949 : Instr := { chapter := "TR/2017-29", title := "Décret concernant la Liste des espèces en péril (renvoi au COSEPAC)", sections := [], defs := [], internalRefs := [], externalRefs := [("frontmatter", "S-15.3", 830), ("frontmatter", "S-15.3", 830)], defRefs := [] }
-theorem instr_10949_internal : internalFaults instr_10949 = [] := by decide
-theorem instr_10949_external : externalFaults chaptersFR instr_10949 = [] := by decide
-theorem instr_10949_defrefs : defRefFaults instr_10949 = [] := by decide
-
-def instr_10950 : Instr := { chapter := "TR/2017-30", title := "Décret accusant réception des évaluations faites conformément au paragraphe 23(1) de la Loi", sections := [], defs := [], internalRefs := [], externalRefs := [("frontmatter", "S-15.3", 830), ("frontmatter", "S-15.3", 830)], defRefs := [] }
-theorem instr_10950_internal : internalFaults instr_10950 = [] := by decide
-theorem instr_10950_external : externalFaults chaptersFR instr_10950 = [] := by decide
-theorem instr_10950_defrefs : defRefFaults instr_10950 = [] := by decide
-
-def instr_10951 : Instr := { chapter := "TR/2017-35", title := "Décret de remise visant les frais payés par certains étrangers pour l’examen des demandes de permis de séjour temporaire, de permis de travail et de rétablissement du statut de résident temporaire", sections := [{ ctx := "body", label := "1", subs := ["p:a)", "p:b)", "p:c)"] }, { ctx := "body", label := "2", subs := ["p:a)", "p:b)", "p:c)"] }], defs := [], internalRefs := [], externalRefs := [("frontmatter", "F-11", 383), ("frontmatter", "F-11", 383), ("frontmatter", "TR/2017-35", 5076), ("body:1", "DORS/2002-227", 1770), ("body:1", "I-2.5", 495)], defRefs := [] }
-theorem instr_10951_internal : internalFaults instr_10951 = [] := by decide
-theorem instr_10951_external : externalFaults chaptersFR instr_10951 = [] := by decide
-theorem instr_10951_defrefs : defRefFaults instr_10951 = [] := by decide
-
-def instr_10952 : Instr := { chapter := "TR/2017-36", title := "Décret de remise visant les droits ou frais de remplacement de passeports, cartes de résident permanent ou certificats de citoyenneté perdus, endommagés ou détruits en raison des feux de forêt survenus à Fort McMurray et dans ses environs (Alberta) en mai 2016", sections := [{ ctx := "body", label := "1", subs := ["p:a)", "p:b)", "p:c)", "p:d)"] }, { ctx := "body", label := "2", subs := ["p:a)", "p:b)", "p:c)", "sp:(i)", "sp:(ii)", "p:d)"] }], defs := [], internalRefs := [], externalRefs := [("frontmatter", "F-11", 383), ("frontmatter", "F-11", 383), ("frontmatter", "TR/2017-36", 5077), ("body:1", "DORS/2012-253", 2434), ("body:1", "DORS/95-538", 4282), ("body:1", "DORS/2002-227", 1770), ("body:1", "DORS/93-246", 4063)], defRefs := [] }
-theorem instr_10952_internal : internalFaults instr_10952 = [] := by decide
-theorem instr_10952_external : externalFaults chaptersFR instr_10952 = [] := by decide
-theorem instr_10952_defrefs : defRefFaults instr_10952 = [] := by decide
-
-def instr_10953 : Instr := { chapter := "TR/2017-4", title := "Décret désignant l’honorable Maryam Monsef pour coordonner les politiques relatives à la situation de la femme et gérer les programmes qui s’y rapportent", sections := [], defs := [], internalRefs := [], externalRefs := [("frontmatter", "", 5874)], defRefs := [] }
-theorem instr_10953_internal : internalFaults instr_10953 = [] := by decide
-theorem instr_10953_external : externalFaults chaptersFR instr_10953 = [("frontmatter", "")] := by decide
-theorem instr_10953_defrefs : defRefFaults instr_10953 = [] := by decide
-
-def instr_10954 : Instr := { chapter := "TR/2017-40", title := "Décret désignant le ministre de l’Infrastructure, des Collectivités et des Affaires intergouvernementales, à titre de ministre pour l’application de la loi", sections := [], defs := [], internalRefs := [], externalRefs := [("frontmatter", "C-6.18", 268), ("frontmatter", "C-6.18", 268)], defRefs := [] }
-theorem instr_10954_internal : internalFaults instr_10954 = [] := by decide
-theorem instr_10954_external : externalFaults chaptersFR instr_10954 = [] := by decide
-theorem instr_10954_defrefs : defRefFaults instr_10954 = [] := by decide
-
-def instr_10955 : Instr := { chapter := "TR/2017-41", title := "Proclamation donnant l’avis que l’Accord entre le Gouvernement du Canada et le Gouvernement de la République française sur la sécurité sociale et l’Accord d’application concernant l’Accord entre le Gouvernement du Canada et le Gouvernement de la République française sur la sécurité sociale, entreront en vigueur le 1er août 2017", sections := [], defs := [], internalRefs := [], externalRefs := [("frontmatter", "O-9", 688), ("frontmatter", "O-9", 688), ("frontmatter", "O-9", 688), ("frontmatter", "O-9", 688), ("frontmatter", "", 5874), ("frontmatter", "C-8", 298), ("frontmatter", "O-9", 688), ("frontmatter", "C-8", 298), ("frontmatter", "", 5874), ("frontmatter", "", 5874), ("frontmatter", "", 5874), ("frontmatter", "C-8", 298), ("frontmatter", "O-9", 688), ("frontmatter", "C-8", 298), ("frontmatter", "C-8", 298), ("frontmatter", "C-8", 298), ("frontmatter", "C-8", 298), ("frontmatter", "O-9", 688), ("frontmatter", "C-8", 298), ("frontmatter", "C-8", 298), ("frontmatter", "O-9", 688), ("frontmatter", "O-9", 688), ("frontmatter", "O-9", 688), ("frontmatter", "O-9", 688), ("frontmatter", "O-9", 688), ("frontmatter", "C-8", 298), ("frontmatter", "C-8", 298), ("frontmatter", "C-8", 298), ("frontmatter", "O-9", 688), ("frontmatter", "C-8", 298), ("frontmatter", "C-8", 298), ("frontmatter", "", 5874), ("frontmatter", "C-8", 298), ("frontmatter", "", 5874), ("frontmatter", "", 5874), ("frontmatter", "", 5874), ("frontmatter", "", 5874), ("frontmatter", "", 5874), ("frontmatter", "", 5874)], defRefs := [] }
-theorem instr_10955_internal : internalFaults instr_10955 = [] := by decide
-theorem instr_10955_external : externalFaults chaptersFR instr_10955 = [("frontmatter", ""), ("frontmatter", ""), ("frontmatter", ""), ("frontmatter", ""), ("frontmatter", ""), ("frontmatter", ""), ("frontmatter", ""), ("frontmatter", ""), ("frontmatter", ""), ("frontmatter", ""), ("frontmatter", "")] := by decide
-theorem instr_10955_defrefs : defRefFaults instr_10955 = [] := by decide
-
-def instr_10956 : Instr := { chapter := "TR/2017-45", title := "Décret désignant l’honorable Kent Hehr à titre de ministre fédéral pour l’application de la loi", sections := [], defs := [], internalRefs := [], externalRefs := [("frontmatter", "C-3.5", 193)], defRefs := [] }
-theorem instr_10956_internal : internalFaults instr_10956 = [] := by decide
-theorem instr_10956_external : externalFaults chaptersFR instr_10956 = [] := by decide
-theorem instr_10956_defrefs : defRefFaults instr_10956 = [] := by decide
-
-def instr_10957 : Instr := { chapter := "TR/2017-46", title := "Décret chargeant l’honorable Ginette C. Petitpas Taylor de l’application de la loi en ce qui a trait à l’activité physique et chargeant l’honorable Kent Hehr de l’application de la loi en ce qui a trait au sport", sections := [], defs := [], internalRefs := [], externalRefs := [("frontmatter", "P-13.4", 697)], defRefs := [] }
-theorem instr_10957_internal : internalFaults instr_10957 = [] := by decide
-theorem instr_10957_external : externalFaults chaptersFR instr_10957 = [] := by decide
-theorem instr_10957_defrefs : defRefFaults instr_10957 = [] := by decide
-
-def instr_10958 : Instr := { chapter := "TR/2017-49", title := "Proclamation donnant avis que l’Accord sur la sécurité sociale entre le gouvernement du Canada et le gouvernement de la République italienne entrera en vigueur le 1er octobre 2017", sections := [], defs := [], internalRefs := [], externalRefs := [("frontmatter", "O-9", 688), ("frontmatter", "O-9", 688), ("frontmatter", "O-9", 688), ("frontmatter", "O-9", 688), ("frontmatter", "C-8", 298), ("frontmatter", "O-9", 688), ("frontmatter", "C-8", 298), ("frontmatter", "O-9", 688), ("frontmatter", "C-8", 298), ("frontmatter", "C-8", 298), ("frontmatter", "O-9", 688), ("frontmatter", "C-8", 298), ("frontmatter", "C-8", 298), ("frontmatter", "C-8", 298), ("frontmatter", "O-9", 688), ("frontmatter", "C-8", 298), ("frontmatter", "O-9", 688), ("frontmatter", "O-9", 688), ("frontmatter", "O-9", 688), ("frontmatter", "O-9", 688), ("frontmatter", "O-9", 688), ("frontmatter", "O-9", 688), ("frontmatter", "O-9", 688), ("frontmatter", "C-8", 298), ("frontmatter", "C-8", 298), ("frontmatter", "C-8", 298), ("frontmatter", "C-8", 298), ("frontmatter", "C-8", 298), ("frontmatter", "C-8", 298)], defRefs := [] }
-theorem instr_10958_internal : internalFaults instr_10958 = [] := by decide
-theorem instr_10958_external : externalFaults chaptersFR instr_10958 = [] := by decide
-theorem instr_10958_defrefs : defRefFaults instr_10958 = [] := by decide
-
-def instr_10959 : Instr := { chapter := "TR/2017-5", title := "Décret de transfert d’attributions", sections := [], defs := [], internalRefs := [], externalRefs := [("frontmatter", "P-34", 752), ("frontmatter", "P-34", 752), ("frontmatter", "C-23.3", 168)], defRefs := [] }
-theorem instr_10959_internal : internalFaults instr_10959 = [] := by decide
-theorem instr_10959_external : externalFaults chaptersFR instr_10959 = [] := by decide
-theorem instr_10959_defrefs : defRefFaults instr_10959 = [] := by decide
-
-def instr_10960 : Instr := { chapter := "TR/2017-50", title := "Proclamation donnant avis que le Protocole de l’Accord sur la sécurité sociale entre le gouvernement du Canada et le gouvernement de la République italienne entrera en vigueur le 1er octobre 2017", sections := [], defs := [], internalRefs := [], externalRefs := [("frontmatter", "O-9", 688), ("frontmatter", "O-9", 688), ("frontmatter", "O-9", 688), ("frontmatter", "O-9", 688), ("frontmatter", "C-8", 298), ("frontmatter", "C-8", 298), ("frontmatter", "C-8", 298), ("frontmatter", "C-8", 298), ("frontmatter", "I-3.3", 505)], defRefs := [] }
-theorem instr_10960_internal : internalFaults instr_10960 = [] := by decide
-theorem instr_10960_external : externalFaults chaptersFR instr_10960 = [] := by decide
-theorem instr_10960_defrefs : defRefFaults instr_10960 = [] := by decide
-
-def instr_10961 : Instr := { chapter := "TR/2017-55", title := "Décret de remise concernant les Jeux Invictus de 2017 à Toronto", sections := [{ ctx := "body", label := "1", subs := ["p:a)", "p:b)", "p:c)", "p:d)"] }, { ctx := "body", label := "2", subs := ["p:a)", "p:b)"] }], defs := [], internalRefs := [], externalRefs := [("frontmatter", "F-11", 383), ("frontmatter", "F-11", 383), ("frontmatter", "TR/2017-55", 5086), ("body:2", "DORS/2002-227", 1770), ("body:2", "DORS/2002-227", 1770)], defRefs := [] }
-theorem instr_10961_internal : internalFaults instr_10961 = [] := by decide
-theorem instr_10961_external : externalFaults chaptersFR instr_10961 = [] := by decide
-theorem instr_10961_defrefs : defRefFaults instr_10961 = [] := by decide
-
-def instr_10962 : Instr := { chapter := "TR/2017-56", title := "Décret abrogeant le décret C.P. 1996-324 et chargeant le ministre de l’Industrie de l’application de certains articles de la loi", sections := [], defs := [], internalRefs := [], externalRefs := [("frontmatter", "T-13", 894), ("frontmatter", "T-13", 894)], defRefs := [] }
-theorem instr_10962_internal : internalFaults instr_10962 = [] := by decide
-theorem instr_10962_external : externalFaults chaptersFR instr_10962 = [] := by decide
-theorem instr_10962_defrefs : defRefFaults instr_10962 = [] := by decide
-
-def instr_10963 : Instr := { chapter := "TR/2017-6", title := "Décret chargeant l’honorable Bardish Chagger de l’application de la loi", sections := [], defs := [], internalRefs := [], externalRefs := [("frontmatter", "C-10.2", 111)], defRefs := [] }
-theorem instr_10963_internal : internalFaults instr_10963 = [] := by decide
-theorem instr_10963_external : externalFaults chaptersFR instr_10963 = [] := by decide
-theorem instr_10963_defrefs : defRefFaults instr_10963 = [] := by decide
-
-def instr_10964 : Instr := { chapter := "TR/2017-61", title := "Proclamation annonçant la nomination de la gouverneure générale", sections := [], defs := [], internalRefs := [], externalRefs := [], defRefs := [] }
-theorem instr_10964_internal : internalFaults instr_10964 = [] := by decide
-theorem instr_10964_external : externalFaults chaptersFR instr_10964 = [] := by decide
-theorem instr_10964_defrefs : defRefFaults instr_10964 = [] := by decide
-
-def instr_10965 : Instr := { chapter := "TR/2017-64", title := "Décret désignant le leader du gouvernement à la Chambre des communes à titre de ministre chargé de l’application de la loi", sections := [], defs := [], internalRefs := [], externalRefs := [("frontmatter", "N-16.6", 614), ("frontmatter", "N-16.6", 614), ("frontmatter", "N-16.6", 614)], defRefs := [] }
-theorem instr_10965_internal : internalFaults instr_10965 = [] := by decide
-theorem instr_10965_external : externalFaults chaptersFR instr_10965 = [] := by decide
-theorem instr_10965_defrefs : defRefFaults instr_10965 = [] := by decide
-
-def instr_10966 : Instr := { chapter := "TR/2017-7", title := "Décret chargeant l’honorable Bardish Chagger de l’application de la loi", sections := [], defs := [], internalRefs := [], externalRefs := [("frontmatter", "S-10.9", 819)], defRefs := [] }
-theorem instr_10966_internal : internalFaults instr_10966 = [] := by decide
-theorem instr_10966_external : externalFaults chaptersFR instr_10966 = [] := by decide
-theorem instr_10966_defrefs : defRefFaults instr_10966 = [] := by decide
-
-def instr_10967 : Instr := { chapter := "TR/2017-71", title := "Décret concernant l’autorisation, par permis, à procéder à certaines opérations (justice pour les victimes de dirigeants étrangers corrompus)", sections := [], defs := [], internalRefs := [], externalRefs := [("frontmatter", "J-2.3", 535), ("frontmatter", "J-2.3", 535), ("frontmatter", "DORS/2017-233", 2732)], defRefs := [] }
-theorem instr_10967_internal : internalFaults instr_10967 = [] := by decide
-theorem instr_10967_external : externalFaults chaptersFR instr_10967 = [] := by decide
-theorem instr_10967_defrefs : defRefFaults instr_10967 = [] := by decide
-
-def instr_10968 : Instr := { chapter := "TR/2017-72", title := "Décret accusant réception des évaluations faites conformément au paragraphe 23(1) de la Loi", sections := [], defs := [], internalRefs := [], externalRefs := [("frontmatter", "S-15.3", 830), ("frontmatter", "S-15.3", 830)], defRefs := [] }
-theorem instr_10968_internal : internalFaults instr_10968 = [] := by decide
-theorem instr_10968_external : externalFaults chaptersFR instr_10968 = [] := by decide
-theorem instr_10968_defrefs : defRefFaults instr_10968 = [] := by decide
-
-def instr_10969 : Instr := { chapter := "TR/2017-74", title := "Décret d’exemption sur la nomination ou la mutation de remplaçants", sections := [], defs := [], internalRefs := [], externalRefs := [("frontmatter", "P-33.01", 746), ("frontmatter", "P-33.01", 746), ("frontmatter", "P-33.01", 746), ("frontmatter", "P-33.01", 746)], defRefs := [] }
-theorem instr_10969_internal : internalFaults instr_10969 = [] := by decide
-theorem instr_10969_external : externalFaults chaptersFR instr_10969 = [] := by decide
-theorem instr_10969_defrefs : defRefFaults instr_10969 = [] := by decide
-
-def instr_10970 : Instr := { chapter := "TR/2017-75", title := "Décret d’exemption sur l’emploi pour une durée déterminée à Statistique Canada dans le cadre du recensement et de l’enquête nationale", sections := [], defs := [], internalRefs := [], externalRefs := [("frontmatter", "P-33.01", 746), ("frontmatter", "P-33.01", 746), ("frontmatter", "TR/2010-81", 4902), ("frontmatter", "P-33.01", 746), ("frontmatter", "S-19", 842), ("frontmatter", "P-33.01", 746), ("frontmatter", "S-19", 842), ("frontmatter", "P-33.01", 746), ("frontmatter", "P-33.01", 746), ("frontmatter", "TR/2010-81", 4902), ("frontmatter", "P-33.01", 746), ("frontmatter", "S-19", 842)], defRefs := [("frontmatter", "mutation", 0), ("frontmatter", "processus de nomination interne", 0), ("frontmatter", "mutation", 0), ("frontmatter", "processus de nomination interne", 0)] }
-theorem instr_10970_internal : internalFaults instr_10970 = [] := by decide
-theorem instr_10970_external : externalFaults chaptersFR instr_10970 = [] := by decide
-theorem instr_10970_defrefs : defRefFaults instr_10970 = [("frontmatter", "mutation"), ("frontmatter", "processus de nomination interne"), ("frontmatter", "mutation"), ("frontmatter", "processus de nomination interne")] := by decide
-
-def instr_10971 : Instr := { chapter := "TR/2017-76", title := "Règles de procédure en matière criminelle de la Cour du Banc de la Reine de l’Alberta", sections := [{ ctx := "body", label := "1", subs := ["def:Code", "def:Court"] }, { ctx := "body", label := "2", subs := [] }, { ctx := "body", label := "3", subs := ["ss:(1)", "ss:(2)"] }, { ctx := "body", label := "4", subs := ["ss:(1)", "ss:(2)", "p:a)", "p:b)", "sp:(i)", "sp:(ii)", "sp:(iii)", "p:c)", "p:d)", "p:e)", "p:f)", "p:g)", "p:h)", "p:i)", "p:j)", "p:k)", "p:l)", "p:m)"] }, { ctx := "body", label := "5", subs := ["ss:(1)", "ss:(2)", "ss:(3)"] }, { ctx := "body", label := "6", subs := [] }, { ctx := "body", label := "7", subs := ["p:a)", "p:b)"] }, { ctx := "body", label := "8", subs := ["p:a)", "p:b)"] }, { ctx := "body", label := "9", subs := [] }, { ctx := "body", label := "10", subs := [] }, { ctx := "body", label := "11", subs := ["ss:(1)", "p:a)", "p:b)", "ss:(2)"] }, { ctx := "body", label := "12", subs := ["ss:(1)", "ss:(2)"] }, { ctx := "body", label := "13", subs := ["ss:(1)", "ss:(2)"] }, { ctx := "body", label := "14", subs := [] }, { ctx := "body", label := "15", subs := ["ss:(1)", "ss:(2)", "ss:(3)"] }, { ctx := "body", label := "16", subs := [] }, { ctx := "body", label := "17", subs := ["p:a)", "p:b)"] }, { ctx := "body", label := "18", subs := ["ss:(1)", "p:a)", "p:b)", "p:c)", "p:d)", "p:e)", "ss:(2)", "p:a)", "p:b)", "p:c)", "ss:(3)", "ss:(4)", "ss:(5)", "ss:(6)"] }, { ctx := "body", label := "19", subs := [] }, { ctx := "body", label := "20", subs := [] }, { ctx := "body", label := "21", subs := ["ss:(1)", "ss:(2)"] }, { ctx := "body", label := "22", subs := ["ss:(1)", "ss:(2)"] }, { ctx := "body", label := "23", subs := ["p:a)", "p:b)"] }, { ctx := "body", label := "24", subs := ["ss:(1)", "ss:(2)", "ss:(3)"] }, { ctx := "body", label := "25", subs := ["ss:(1)", "ss:(2)", "ss:(3)", "ss:(4)"] }, { ctx := "body", label := "26", subs := ["ss:(1)", "ss:(2)", "p:a)", "p:b)", "p:c)", "p:d)", "p:e)", "p:f)", "p:g)", "sp:(i)", "sp:(ii)", "sp:(iii)", "sp:(iv)", "p:h)", "p:i)", "p:j)", "p:k)", "p:l)", "p:m)", "p:n)", "p:o)"] }, { ctx := "body", label := "27", subs := ["ss:(1)", "p:a)", "p:b)", "ss:(2)"] }, { ctx := "body", label := "28", subs := [] }, { ctx := "body", label := "29", subs := ["def:appeal", "def:adjudication", "p:a)", "p:b)", "p:c)", "p:d)", "p:e)", "def:judge", "def:appeal court"] }, { ctx := "body", label := "30", subs := ["ss:(1)", "ss:(2)"] }, { ctx := "body", label := "31", subs := ["ss:(1)", "ss:(2)", "ss:(3)"] }, { ctx := "body", label := "32", subs := ["ss:(1)", "ss:(2)", "ss:(3)"] }, { ctx := "body", label := "33", subs := ["ss:(1)", "ss:(2)", "ss:(3)", "ss:(4)"] }, { ctx := "body", label := "34", subs := ["ss:(1)", "p:a)", "p:b)", "p:c)", "ss:(2)", "p:a)", "p:b)"] }, { ctx := "body", label := "35", subs := [] }, { ctx := "body", label := "36", subs := ["ss:(1)", "ss:(2)", "ss:(3)"] }, { ctx := "body", label := "*37", subs := [] }], defs := ["Code", "Court", "appeal", "adjudication", "judge", "appeal court"], internalRefs := [], externalRefs := [("frontmatter", "C-46", 244), ("frontmatter", "C-46", 244), ("frontmatter", "TR/2017-76", 5096), ("body:1", "C-46", 244), ("body:11", "", 5874), ("body:11", "", 5874), ("body:14", "", 5874), ("body:36", "TR/2012-39", 4943), ("body:36", "", 5874), ("body:36", "gazette", 5874), ("body:36", "TR/86-79", 5571), ("body:*37", "gazette", 5874), ("frontmatter", "gazette", 5874), ("frontmatter", "http://gazette.gc.ca/rp-pr/p2/2017/2017-12-13/pdf/g2-15125.pdf#page=290", 5874)], defRefs := [] }
-theorem instr_10971_internal : internalFaults instr_10971 = [] := by decide
-theorem instr_10971_external : externalFaults chaptersFR instr_10971 = [("body:11", ""), ("body:11", ""), ("body:14", ""), ("body:36", ""), ("body:36", "gazette"), ("body:*37", "gazette"), ("frontmatter", "gazette"), ("frontmatter", "http://gazette.gc.ca/rp-pr/p2/2017/2017-12-13/pdf/g2-15125.pdf#page=290")] := by decide
-theorem instr_10971_defrefs : defRefFaults instr_10971 = [] := by decide
-
-def instr_10972 : Instr := { chapter := "TR/2017-77", title := "Décret de transfert d’attributions", sections := [], defs := [], internalRefs := [], externalRefs := [("frontmatter", "P-34", 752), ("frontmatter", "P-34", 752)], defRefs := [] }
-theorem instr_10972_internal : internalFaults instr_10972 = [] := by decide
-theorem instr_10972_external : externalFaults chaptersFR instr_10972 = [] := by decide
-theorem instr_10972_defrefs : defRefFaults instr_10972 = [] := by decide
-
-def instr_10973 : Instr := { chapter := "TR/2017-78", title := "Décret désignant le sous-ministre du ministère des Services aux Autochtones Canada comme administrateur général de cette entité", sections := [], defs := [], internalRefs := [], externalRefs := [("frontmatter", "F-11", 383), ("frontmatter", "F-11", 383)], defRefs := [] }
-theorem instr_10973_internal : internalFaults instr_10973 = [] := by decide
-theorem instr_10973_external : externalFaults chaptersFR instr_10973 = [] := by decide
-theorem instr_10973_defrefs : defRefFaults instr_10973 = [] := by decide
-
-def instr_10974 : Instr := { chapter := "TR/2017-79", title := "Décret désignant le ministère des Services aux Autochtones Canada comme ministère pour l’application de la loi", sections := [], defs := [], internalRefs := [], externalRefs := [("frontmatter", "P-33.01", 746), ("frontmatter", "P-33.01", 746), ("frontmatter", "P-33.01", 746)], defRefs := [("frontmatter", "ministère", 0), ("frontmatter", "administrateur général", 0)] }
-theorem instr_10974_internal : internalFaults instr_10974 = [] := by decide
-theorem instr_10974_external : externalFaults chaptersFR instr_10974 = [] := by decide
-theorem instr_10974_defrefs : defRefFaults instr_10974 = [("frontmatter", "ministère"), ("frontmatter", "administrateur général")] := by decide
-
-def instr_10975 : Instr := { chapter := "TR/2017-8", title := "Décret chargeant l’honorable Kirsty Duncan de l’application de la Loi sur le Conseil de recherches en sciences naturelles et en génie et chargeant le ministre des Sciences aux fins de la Loi sur la gestion des finances publiques", sections := [], defs := [], internalRefs := [], externalRefs := [("frontmatter", "N-21", 627), ("frontmatter", "F-11", 383)], defRefs := [] }
-theorem instr_10975_internal : internalFaults instr_10975 = [] := by decide
-theorem instr_10975_external : externalFaults chaptersFR instr_10975 = [] := by decide
-theorem instr_10975_defrefs : defRefFaults instr_10975 = [] := by decide
-
-def instr_10976 : Instr := { chapter := "TR/2017-9", title := "Décret chargeant l’honorable Kirsty Duncan de l’application de la Loi sur le Conseil de recherches en sciences humaines et chargeant le ministre des Sciences aux fins de la Loi sur la gestion des finances publiques", sections := [], defs := [], internalRefs := [], externalRefs := [("frontmatter", "S-12", 823), ("frontmatter", "F-11", 383)], defRefs := [] }
-theorem instr_10976_internal : internalFaults instr_10976 = [] := by decide
-theorem instr_10976_external : externalFaults chaptersFR instr_10976 = [] := by decide
-theorem instr_10976_defrefs : defRefFaults instr_10976 = [] := by decide
-
-def instr_10977 : Instr := { chapter := "TR/2018-102", title := "Décret refusant de prendre un décret d’urgence visant la protection de l’épaulard (population résidente du sud du Pacifique Nord-Est)", sections := [], defs := [], internalRefs := [], externalRefs := [("frontmatter", "S-15.3", 830), ("frontmatter", "S-15.3", 830), ("frontmatter", "", 5874), ("frontmatter", "", 5874), ("frontmatter", "", 5874), ("frontmatter", "", 5874), ("frontmatter", "", 5874), ("frontmatter", "S-15.3", 830), ("frontmatter", "S-15.3", 830), ("frontmatter", "", 5874), ("frontmatter", "", 5874), ("frontmatter", "DORS/93-56", 4114), ("frontmatter", "DORS/93-56", 4114), ("frontmatter", "", 5874), ("frontmatter", "C-10.15", 110), ("frontmatter", "DORS/2002-222", 1767), ("frontmatter", "DORS/92-269", 3970), ("frontmatter", "DORS/2012-139", 2396), ("frontmatter", "DORS/2012-285", 2445), ("frontmatter", "gazette", 5874), ("frontmatter", "S-15.3", 830)], defRefs := [] }
-theorem instr_10977_internal : internalFaults instr_10977 = [] := by decide
-theorem instr_10977_external : externalFaults chaptersFR instr_10977 = [("frontmatter", ""), ("frontmatter", ""), ("frontmatter", ""), ("frontmatter", ""), ("frontmatter", ""), ("frontmatter", ""), ("frontmatter", ""), ("frontmatter", ""), ("frontmatter", "gazette")] := by decide
-theorem instr_10977_defrefs : defRefFaults instr_10977 = [] := by decide
-
-def instr_10978 : Instr := { chapter := "TR/2018-103", title := "Décret désignant le ministre de la Sécurité frontalière et de la Réduction du crime organisé, membre du Conseil privé de la Reine pour le Canada, à titre de ministre chargé de l’application de la Loi sur le cannabis", sections := [], defs := [], internalRefs := [], externalRefs := [("frontmatter", "C-24.5", 173)], defRefs := [] }
-theorem instr_10978_internal : internalFaults instr_10978 = [] := by decide
-theorem instr_10978_external : externalFaults chaptersFR instr_10978 = [] := by decide
-theorem instr_10978_defrefs : defRefFaults instr_10978 = [] := by decide
-
-def instr_10979 : Instr := { chapter := "TR/2018-104", title := "Décret désignant le ministère de la Santé et le ministère de la Citoyenneté et de l’Immigration pour fournir un soutien au ministre de la Sécurité frontalière et de la Réduction du crime organisé", sections := [], defs := [], internalRefs := [], externalRefs := [("frontmatter", "S-3", 858)], defRefs := [] }
-theorem instr_10979_internal : internalFaults instr_10979 = [] := by decide
-theorem instr_10979_external : externalFaults chaptersFR instr_10979 = [] := by decide
-theorem instr_10979_defrefs : defRefFaults instr_10979 = [] := by decide
-
-def instr_10980 : Instr := { chapter := "TR/2018-105", title := "Décret désignant le président du Conseil privé de la Reine pour le Canada, membre du Conseil privé de la Reine pour le Canada, à titre de ministre chargé de l’application de cette loi", sections := [], defs := [], internalRefs := [], externalRefs := [("frontmatter", "C-17.15", 145)], defRefs := [] }
-theorem instr_10980_internal : internalFaults instr_10980 = [] := by decide
-theorem instr_10980_external : externalFaults chaptersFR instr_10980 = [] := by decide
-theorem instr_10980_defrefs : defRefFaults instr_10980 = [] := by decide
-
-def instr_10981 : Instr := { chapter := "TR/2018-106", title := "Décret transférant du ministère de l’Industrie au Bureau du Conseil privé la responsabilité à l’égard du secteur de l’administration publique fédérale au sein du ministère de l’Industrie connu sous le nom de Direction du Commerce intérieur", sections := [], defs := [], internalRefs := [], externalRefs := [("frontmatter", "P-34", 752), ("frontmatter", "P-34", 752)], defRefs := [] }
-theorem instr_10981_internal : internalFaults instr_10981 = [] := by decide
-theorem instr_10981_external : externalFaults chaptersFR instr_10981 = [] := by decide
-theorem instr_10981_defrefs : defRefFaults instr_10981 = [] := by decide
-
-def instr_10982 : Instr := { chapter := "TR/2018-107", title := "Décret transférant du ministre des Affaires indiennes et du Nord canadien au ministre d’État délégué auprès du ministre des Affaires indiennes et du Nord canadien, les attributions prévues à certaines lois", sections := [], defs := [], internalRefs := [], externalRefs := [("frontmatter", "P-34", 752), ("frontmatter", "P-34", 752), ("frontmatter", "A-12", 19), ("frontmatter", "L-6", 556), ("frontmatter", "O-7", 681), ("frontmatter", "T-7", 908), ("frontmatter", "W-4", 942), ("frontmatter", "C-8.5", 296), ("frontmatter", "G-11.8", 439), ("frontmatter", "N-28.6", 651), ("frontmatter", "N-28.7", 652), ("frontmatter", "S-1.5", 813), ("frontmatter", "Y-2.3", 960), ("frontmatter", "Y-4.3", 964), ("frontmatter", "M-0.2", 564), ("frontmatter", "Y-2.01", 958), ("frontmatter", "N-28.8", 654), ("frontmatter", "T-11.3", 891), ("frontmatter", "N-28.75", 653), ("frontmatter", "N-27.05", 642)], defRefs := [] }
-theorem instr_10982_internal : internalFaults instr_10982 = [] := by decide
-theorem instr_10982_external : externalFaults chaptersFR instr_10982 = [] := by decide
-theorem instr_10982_defrefs : defRefFaults instr_10982 = [] := by decide
-
-def instr_10983 : Instr := { chapter := "TR/2018-112", title := "Décret accusant réception des évaluations faites conformément au paragraphe 23(1) de la Loi", sections := [], defs := [], internalRefs := [], externalRefs := [("frontmatter", "S-15.3", 830), ("frontmatter", "S-15.3", 830)], defRefs := [] }
-theorem instr_10983_internal : internalFaults instr_10983 = [] := by decide
-theorem instr_10983_external : externalFaults chaptersFR instr_10983 = [] := by decide
-theorem instr_10983_defrefs : defRefFaults instr_10983 = [] := by decide
-
-def instr_10984 : Instr := { chapter := "TR/2018-13", title := "Décret désignant l’honorable Kirsty Duncan à titre de ministre fédéral pour l’application de la loi", sections := [], defs := [], internalRefs := [], externalRefs := [("frontmatter", "C-3.5", 193)], defRefs := [] }
-theorem instr_10984_internal : internalFaults instr_10984 = [] := by decide
-theorem instr_10984_external : externalFaults chaptersFR instr_10984 = [] := by decide
-theorem instr_10984_defrefs : defRefFaults instr_10984 = [] := by decide
-
-def instr_10985 : Instr := { chapter := "TR/2018-14", title := "Décret chargeant l’honorable Kirsty Duncan de l’application de la loi en ce qui a trait au sport", sections := [], defs := [], internalRefs := [], externalRefs := [("frontmatter", "P-13.4", 697)], defRefs := [] }
-theorem instr_10985_internal : internalFaults instr_10985 = [] := by decide
-theorem instr_10985_external : externalFaults chaptersFR instr_10985 = [] := by decide
-theorem instr_10985_defrefs : defRefFaults instr_10985 = [] := by decide
-
-def instr_10986 : Instr := { chapter := "TR/2018-16", title := "Décret désignant le ministre du Commerce international, membre du Conseil privé de la Reine pour le Canada, à titre de ministre responsable pour la Loi sur Investir au Canada", sections := [], defs := [], internalRefs := [], externalRefs := [("frontmatter", "I-21.5", 502)], defRefs := [] }
-theorem instr_10986_internal : internalFaults instr_10986 = [] := by decide
-theorem instr_10986_external : externalFaults chaptersFR instr_10986 = [] := by decide
-theorem instr_10986_defrefs : defRefFaults instr_10986 = [] := by decide
-
-def instr_10987 : Instr := { chapter := "TR/2018-17", title := "Décret concernant la Liste des espèces en péril (renvoi au COSEPAC)", sections := [], defs := [], internalRefs := [], externalRefs := [("frontmatter", "S-15.3", 830), ("frontmatter", "S-15.3", 830)], defRefs := [] }
-theorem instr_10987_internal : internalFaults instr_10987 = [] := by decide
-theorem instr_10987_external : externalFaults chaptersFR instr_10987 = [] := by decide
-theorem instr_10987_defrefs : defRefFaults instr_10987 = [] := by decide
-
-def instr_10988 : Instr := { chapter := "TR/2018-20", title := "Décret de remise visant les demandes de citoyenneté à l’égard des mineurs", sections := [{ ctx := "body", label := "1", subs := [] }, { ctx := "body", label := "2", subs := [] }, { ctx := "body", label := "*3", subs := [] }], defs := [], internalRefs := [], externalRefs := [("frontmatter", "F-11", 383), ("frontmatter", "F-11", 383), ("frontmatter", "TR/2018-20", 5113), ("body:1", "C-29", 189), ("body:2", "C-29", 189), ("body:2", "", 5874), ("body:2", "DORS/93-246", 4063), ("body:*3", "", 5874)], defRefs := [] }
-theorem instr_10988_internal : internalFaults instr_10988 = [] := by decide
-theorem instr_10988_external : externalFaults chaptersFR instr_10988 = [("body:2", ""), ("body:*3", "")] := by decide
-theorem instr_10988_defrefs : defRefFaults instr_10988 = [] := by decide
-
-def instr_10989 : Instr := { chapter := "TR/2018-30", title := "Décret de remise visant des employés recrutés sur place par l’ambassade et les consulats du Canada aux États-Unis", sections := [{ ctx := "body", label := "1", subs := ["ss:(1)", "def:Embassy or Consulate", "def:Canada-US Tax Convention", "def:locally engaged employee", "p:a)", "p:b)", "p:c)", "def:Act", "ss:(2)"] }, { ctx := "body", label := "2", subs := ["p:a)", "p:b)"] }, { ctx := "body", label := "3", subs := [] }, { ctx := "body", label := "4", subs := ["p:a)", "p:b)"] }, { ctx := "body", label := "5", subs := [] }], defs := ["Embassy or Consulate", "Canada-US Tax Convention", "locally engaged employee", "Act"], internalRefs := [], externalRefs := [("frontmatter", "F-11", 383), ("frontmatter", "F-11", 383), ("frontmatter", "", 5874), ("body:1", "C-10.7", 123), ("body:1", "I-3.3", 505), ("body:3", "F-11", 383)], defRefs := [] }
-theorem instr_10989_internal : internalFaults instr_10989 = [] := by decide
-theorem instr_10989_external : externalFaults chaptersFR instr_10989 = [("frontmatter", "")] := by decide
-theorem instr_10989_defrefs : defRefFaults instr_10989 = [] := by decide
-
-def instr_10990 : Instr := { chapter := "TR/2018-33", title := "Décret de transfert d’attributions", sections := [], defs := [], internalRefs := [], externalRefs := [("frontmatter", "P-34", 752), ("frontmatter", "P-34", 752)], defRefs := [] }
-theorem instr_10990_internal : internalFaults instr_10990 = [] := by decide
-theorem instr_10990_external : externalFaults chaptersFR instr_10990 = [] := by decide
-theorem instr_10990_defrefs : defRefFaults instr_10990 = [] := by decide
-
-def instr_10991 : Instr := { chapter := "TR/2018-34", title := "Règles de procédure en matière criminelle de la Cour d’appel de l’Alberta", sections := [{ ctx := "body", label := "16.1", subs := ["p:a)", "p:b)", "p:c)", "p:d)"] }, { ctx := "body", label := "16.2", subs := ["ss:(1)", "ss:(2)", "def:self-represented appellant", "def:conviction appeal)", "p:a)", "p:b)", "p:c)", "p:d)", "p:e)", "def:sentence appeal", "def:criminal appeal", "def:permission to appeal", "p:a)", "p:b)", "p:c)", "def:Court", "def:file", "def:Attorney General", "def:Registrar", "def:civil rules", "ss:(3)"] }, { ctx := "body", label := "16.3", subs := ["ss:(1)", "ss:(2)", "p:a)", "p:b)", "p:c)", "p:d)", "p:e)", "p:f)", "p:g)", "p:h)"] }, { ctx := "body", label := "16.4", subs := ["ss:(1)", "p:a)", "p:b)", "p:c)", "p:d)", "ss:(2)", "ss:(3)", "p:a)", "p:b)", "ss:(4)"] }, { ctx := "body", label := "16.5", subs := ["p:a)", "p:b)"] }, { ctx := "body", label := "16.6", subs := ["ss:(1)", "ss:(2)"] }, { ctx := "body", label := "16.7", subs := ["ss:(1)", "p:a)", "p:b)", "ss:(2)", "p:a)", "p:b)", "p:c)"] }, { ctx := "body", label := "16.8", subs := ["ss:(1)", "ss:(2)"] }, { ctx := "body", label := "16.9", subs := ["ss:(1)", "ss:(2)", "ss:(3)"] }, { ctx := "body", label := "16.10", subs := [] }, { ctx := "body", label := "16.11", subs := ["p:a)", "p:b)", "p:c)"] }, { ctx := "body", label := "16.12", subs := ["ss:(1)", "p:a)", "sp:(i)", "sp:(ii)", "p:b)", "ss:(2)", "ss:(3)", "p:a)", "p:b)", "p:c)", "p:d)", "ss:(4)", "p:a)", "p:b)"] }, { ctx := "body", label := "16.13", subs := ["p:a)", "sp:(i)", "sp:(ii)", "sp:(iii)", "p:b)", "sp:(i)", "sp:(ii)", "cl:(A)", "cl:(B)", "p:c)", "sp:(i)", "cl:(A)", "cl:(B)", "sp:(ii)", "sp:(iii)", "sp:(iv)", "sp:(v)", "sp:(vi)", "sp:(vii)", "sp:(viii)", "p:d)", "sp:(i)", "sp:(ii)", "sp:(iii)"] }, { ctx := "body", label := "16.14", subs := ["p:a)", "p:b)", "p:c)", "sp:(i)", "sp:(ii)", "sp:(iii)", "sp:(iv)", "sp:(v)", "p:d)", "sp:(i)", "sp:(ii)", "sp:(iii)", "cl:(A)", "cl:(B)"] }, { ctx := "body", label := "16.15", subs := ["ss:(1)", "p:a)", "p:b)", "p:c)", "p:d)", "ss:(2)", "p:a)", "p:b)", "p:c)", "p:d)", "p:e)", "ss:(3)", "ss:(4)"] }, { ctx := "body", label := "16.16", subs := ["ss:(1)", "ss:(2)", "p:a)", "sp:(i)", "sp:(ii)", "p:b)", "sp:(i)", "sp:(ii)", "p:c)", "ss:(3)", "p:a)", "p:b)", "ss:(4)", "p:a)", "p:b)", "sp:(i)", "sp:(ii)", "ss:(5)"] }, { ctx := "body", label := "16.17", subs := ["ss:(1)", "p:a)", "p:b)", "p:c)", "p:d)", "p:e)", "p:f)", "p:g)", "p:h)", "sp:(i)", "sp:(ii)", "p:i)", "ss:(2)", "p:a)", "p:b)", "ss:(3)"] }, { ctx := "body", label := "16.18", subs := ["ss:(1)", "p:a)", "p:b)", "ss:(2)", "ss:(3)", "ss:(4)", "p:a)", "p:b)", "p:c)"] }, { ctx := "body", label := "16.19", subs := ["ss:(1)", "p:a)", "p:b)", "p:c)", "ss:(2)", "p:a)", "p:b)", "sp:(i)", "sp:(ii)", "sp:(iii)", "p:c)", "sp:(i)", "sp:(ii)", "sp:(iii)", "ss:(3)", "p:a)", "p:b)", "p:c)", "ss:(4)", "p:a)", "p:b)", "p:c)", "p:d)", "ss:(5)", "ss:(6)", "ss:(7)", "ss:(8)"] }, { ctx := "body", label := "16.20", subs := ["ss:(1)", "p:a)", "p:b)", "ss:(2)", "ss:(3)", "p:a)", "p:b)", "ss:(4)"] }, { ctx := "body", label := "16.21", subs := ["p:a)", "p:b)"] }, { ctx := "body", label := "16.22", subs := ["ss:(1)", "p:a)", "p:b)", "p:c)", "p:d)", "ss:(2)", "ss:(3)"] }, { ctx := "body", label := "16.23", subs := ["ss:(1)", "p:a)", "p:b)", "p:c)", "ss:(2)", "p:a)", "sp:(i)", "sp:(ii)", "sp:(iii)", "sp:(iv)", "p:b)", "p:c)", "p:d)", "ss:(3)", "p:a)", "sp:(i)", "sp:(ii)", "p:b)", "sp:(i)", "sp:(ii)", "p:c)", "ss:(4)", "p:a)", "p:b)", "ss:(5)", "ss:(6)", "p:a)", "p:b)", "p:c)"] }, { ctx := "body", label := "16.24", subs := ["ss:(1)", "p:a)", "p:b)", "p:c)", "ss:(2)", "ss:(3)"] }, { ctx := "body", label := "16.25", subs := ["ss:(1)", "p:a)", "p:b)", "ss:(2)", "ss:(3)", "p:a)", "p:b)", "ss:(4)", "ss:(5)", "ss:(6)"] }, { ctx := "body", label := "16.26", subs := ["ss:(1)", "ss:(2)", "p:a)", "p:b)"] }, { ctx := "body", label := "16.27", subs := [] }, { ctx := "body", label := "16.28", subs := [] }, { ctx := "body", label := "16.29", subs := ["ss:(1)", "p:a)", "p:b)", "p:c)", "ss:(2)"] }, { ctx := "body", label := "16.30", subs := ["ss:(1)", "ss:(2)", "ss:(3)"] }, { ctx := "body", label := "16.31", subs := ["ss:(1)", "p:a)", "p:b)", "p:c)", "ss:(2)", "ss:(3)"] }, { ctx := "body", label := "16.32", subs := [] }, { ctx := "body", label := "16.33", subs := ["ss:(1)", "ss:(2)"] }, { ctx := "body", label := "16.34", subs := ["p:a)", "p:b)"] }, { ctx := "body", label := "16.35", subs := [] }, { ctx := "body", label := "16.36", subs := ["ss:(1)", "ss:(2)", "ss:(3)"] }, { ctx := "body", label := "16.37", subs := ["ss:(1)", "p:a)", "p:b)", "sp:(i)", "sp:(ii)", "sp:(iii)", "p:c)", "p:d)", "p:e)", "p:f)", "p:g)", "ss:(2)"] }, { ctx := "body", label := "16.38", subs := ["p:a)", "p:b)"] }], defs := ["self-represented appellant", "conviction appeal)", "sentence appeal", "criminal appeal", "permission to appeal", "Court", "file", "Attorney General", "Registrar", "civil rules"], internalRefs := [], externalRefs := [("frontmatter", "C-46", 244), ("frontmatter", "TR/93-169", 5720), ("frontmatter", "C-46", 244), ("frontmatter", "TR/93-169", 5720), ("frontmatter", "C-46", 244), ("body:16.1", "C-46", 244), ("body:16.1", "E-23.01", 347), ("body:16.1", "Y-1.5", 956), ("body:16.1", "", 5874), ("body:16.2", "C-46", 244), ("body:16.2", "", 5874), ("body:16.2", "C-46", 244), ("body:16.2", "E-23.01", 347), ("body:16.2", "C-46", 244), ("body:16.2", "C-46", 244), ("body:16.2", "C-46", 244), ("body:16.2", "C-46", 244), ("body:16.2", "", 5874), ("body:16.2", "", 5874), ("body:16.4", "C-46", 244), ("body:16.4", "C-46", 244), ("body:16.4", "", 5874), ("body:16.7", "C-46", 244), ("body:16.7", "E-23.01", 347), ("body:16.7", "C-46", 244), ("body:16.20", "C-46", 244), ("body:16.20", "E-23.01", 347), ("body:16.30", "C-46", 244), ("body:16.38", "", 5874), ("body:16.38", "", 5874), ("frontmatter", "gazette", 5874), ("frontmatter", "http://www.gazette.gc.ca/rp-pr/p2/2018/2018-05-02/pdf/g2-15209.pdf#page=263", 5874)], defRefs := [] }
-theorem instr_10991_internal : internalFaults instr_10991 = [] := by decide
-theorem instr_10991_external : externalFaults chaptersFR instr_10991 = [("body:16.1", ""), ("body:16.2", ""), ("body:16.2", ""), ("body:16.2", ""), ("body:16.4", ""), ("body:16.38", ""), ("body:16.38", ""), ("frontmatter", "gazette"), ("frontmatter", "http://www.gazette.gc.ca/rp-pr/p2/2018/2018-05-02/pdf/g2-15209.pdf#page=263")] := by decide
-theorem instr_10991_defrefs : defRefFaults instr_10991 = [] := by decide
-
-def instr_10992 : Instr := { chapter := "TR/2018-40", title := "Décret accusant réception des évaluations faites conformément au paragraphe 23(1) de la Loi", sections := [], defs := [], internalRefs := [], externalRefs := [("frontmatter", "S-15.3", 830), ("frontmatter", "S-15.3", 830)], defRefs := [] }
-theorem instr_10992_internal : internalFaults instr_10992 = [] := by decide
-theorem instr_10992_external : externalFaults chaptersFR instr_10992 = [] := by decide
-theorem instr_10992_defrefs : defRefFaults instr_10992 = [] := by decide
-
-def instr_10993 : Instr := { chapter := "TR/2018-43", title := "Règles de procédure en matière criminelle de la Cour Suprême de Terre Neuve et Labrador", sections := [{ ctx := "body", label := "1.01", subs := [] }, { ctx := "body", label := "1.02", subs := ["p:a)", "p:b)", "p:c)", "sp:(i)", "sp:(ii)", "sp:(iii)", "sp:(iv)", "sp:(v)", "sp:(vi)", "p:d)", "p:e)", "p:f)", "p:g)", "p:h)", "p:i)", "p:j)", "p:k)", "p:l)", "p:m)", "p:n)", "p:o)", "p:p)", "p:q)", "sp:(i)", "sp:(ii)", "sp:(iii)", "sp:(iv)", "p:r)", "p:s)", "p:t)", "p:u)"] }, { ctx := "body", label := "1.03", subs := ["ss:(1)", "ss:(2)", "ss:(3)", "ss:(4)", "ss:(5)"] }, { ctx := "body", label := "1.04", subs := ["ss:(1)", "ss:(2)"] }, { ctx := "body", label := "1.05", subs := [] }, { ctx := "body", label := "1.06", subs := [] }, { ctx := "body", label := "1.07", subs := ["ss:(1)", "ss:(2)"] }, { ctx := "body", label := "1.08", subs := ["ss:(1)", "p:a)", "p:b)", "ss:(2)"] }, { ctx := "body", label := "2.01", subs := ["ss:(1)", "ss:(2)", "ss:(3)", "ss:(4)", "p:a)", "p:b)", "p:c)"] }, { ctx := "body", label := "2.02", subs := ["ss:(1)", "ss:(2)", "p:a)", "p:b)", "cont:", "ss:(3)", "p:a)", "p:b)", "p:c)"] }, { ctx := "body", label := "3.01", subs := ["p:a)", "p:b)"] }, { ctx := "body", label := "3.02", subs := [] }, { ctx := "body", label := "3.03", subs := ["ss:(1)", "p:a)", "p:b)", "p:c)", "ss:(2)"] }, { ctx := "body", label := "3.04", subs := ["ss:(1)", "ss:(2)", "ss:(3)"] }, { ctx := "body", label := "4.01", subs := [] }, { ctx := "body", label := "4.02", subs := [] }, { ctx := "body", label := "5.01", subs := ["ss:(1)", "ss:(2)"] }, { ctx := "body", label := "6.01", subs := ["ss:(1)", "ss:(2)", "ss:(3)", "ss:(4)", "ss:(5)"] }, { ctx := "body", label := "6.02", subs := ["ss:(1)", "ss:(2)", "p:a)", "sp:i.", "sp:ii.", "p:b)", "p:c)", "p:d)", "p:e)", "ss:(3)"] }, { ctx := "body", label := "6.03", subs := [] }, { ctx := "body", label := "6.04", subs := ["p:a)", "p:b)", "p:c)", "p:d)", "p:e)", "p:f)", "p:g)", "p:h)", "p:i)", "p:j)", "p:k)"] }, { ctx := "body", label := "6.05", subs := ["ss:(1)", "ss:(2)", "ss:(3)", "ss:(4)", "p:a)", "p:b)", "ss:(5)"] }, { ctx := "body", label := "7.01", subs := ["ss:(1)", "ss:(2)"] }, { ctx := "body", label := "7.02", subs := [] }, { ctx := "body", label := "7.03", subs := ["ss:(1)", "p:a)", "p:b)", "ss:(2)", "p:a)", "p:b)", "p:c)", "p:d)"] }, { ctx := "body", label := "7.04", subs := ["ss:(1)", "ss:(2)", "ss:(3)", "p:a)", "p:b)", "p:c)", "ss:(4)", "p:a)", "p:b)", "p:c)", "p:d)", "p:e)", "ss:(5)", "ss:(6)", "ss:(7)"] }, { ctx := "body", label := "7.05", subs := ["ss:(1)", "ss:(2)", "ss:(3)"] }, { ctx := "body", label := "7.06", subs := [] }, { ctx := "body", label := "7.07", subs := [] }, { ctx := "body", label := "7.08", subs := ["ss:(1)", "ss:(2)"] }, { ctx := "body", label := "8.01", subs := ["ss:(1)", "ss:(2)"] }, { ctx := "body", label := "8.02", subs := ["ss:(1)", "ss:(2)"] }, { ctx := "body", label := "8.03", subs := ["ss:(1)", "ss:(2)", "p:a)", "p:b)", "ss:(3)"] }, { ctx := "body", label := "8.04", subs := ["ss:(1)", "p:a)", "p:b)", "p:c)", "p:d)", "p:e)", "p:f)", "ss:(2)", "p:a)", "p:b)", "p:c)", "ss:(3)", "ss:(4)"] }, { ctx := "body", label := "8.05", subs := ["p:a)", "p:b)", "p:c)", "p:d)"] }, { ctx := "body", label := "8.06", subs := ["ss:(1)", "p:a)", "p:b)", "sp:(i)", "sp:(ii)", "ss:(2)", "ss:(3)", "ss:(4)", "ss:(5)"] }, { ctx := "body", label := "8.07", subs := ["ss:(1)", "p:a)", "p:b)", "p:c)", "p:d)", "p:e)", "p:f)", "ss:(2)", "p:a)", "p:b)", "p:c)", "p:d)", "cont:", "p:e)", "p:f)", "p:g)", "p:h)", "ss:(3)", "ss:(4)", "p:a)", "p:b)", "p:c)", "p:d)", "ss:(5)"] }, { ctx := "body", label := "8.08", subs := ["ss:(1)", "p:a)", "p:b)", "p:c)", "p:d)", "ss:(2)"] }, { ctx := "body", label := "8.09", subs := [] }, { ctx := "body", label := "9.01", subs := ["ss:(1)", "p:a)", "p:b)", "p:c)", "p:d)", "p:e)", "p:f)", "p:g)", "p:h)", "p:i)", "p:j)", "p:k)", "p:l)", "p:m)", "p:n)", "p:o)", "ss:(2)"] }, { ctx := "body", label := "9.02", subs := ["ss:(1)", "ss:(2)"] }, { ctx := "body", label := "9.03", subs := ["ss:(1)", "ss:(2)", "ss:(3)"] }, { ctx := "body", label := "9.04", subs := ["ss:(1)", "ss:(2)", "ss:(3)", "ss:(4)", "ss:(5)", "ss:(6)", "ss:(7)", "ss:(8)"] }, { ctx := "body", label := "9.05", subs := ["ss:(1)", "ss:(2)", "ss:(3)"] }, { ctx := "body", label := "9.06", subs := ["ss:(1)", "ss:(2)"] }, { ctx := "body", label := "9.07", subs := [] }, { ctx := "body", label := "9.08", subs := ["ss:(1)", "ss:(2)", "p:a)", "p:b)", "p:c)"] }, { ctx := "body", label := "10.01", subs := [] }, { ctx := "body", label := "10.02", subs := [] }, { ctx := "body", label := "10.03", subs := ["p:a)", "p:b)", "p:c)", "p:d)", "p:e)", "p:f)", "p:g)", "p:h)", "p:i)", "p:j)"] }, { ctx := "body", label := "10.04", subs := ["p:a)", "p:b)", "p:c)", "p:d)", "p:e)", "p:f)", "p:g)", "p:h)"] }, { ctx := "body", label := "10.05", subs := ["ss:(1)", "p:a)", "p:b)", "ss:(2)"] }, { ctx := "body", label := "10.06", subs := ["ss:(1)", "ss:(2)", "ss:(3)", "ss:(4)"] }, { ctx := "body", label := "10.07", subs := ["ss:(1)", "ss:(2)", "ss:(3)"] }, { ctx := "body", label := "10.08", subs := [] }, { ctx := "body", label := "10.09", subs := ["ss:(1)", "p:a)", "p:b)", "p:c)", "p:d)", "p:e)", "p:f)", "p:g)", "p:h)", "p:i)", "p:j)", "p:k)", "p:l)", "p:m)", "p:n)", "p:o)", "ss:(2)"] }, { ctx := "body", label := "10.10", subs := ["ss:(1)", "ss:(2)", "ss:(3)", "ss:(4)"] }, { ctx := "body", label := "10.11", subs := [] }, { ctx := "body", label := "11.01", subs := ["ss:(1)", "ss:(2)"] }, { ctx := "body", label := "11.02", subs := ["ss:(1)", "ss:(2)"] }, { ctx := "body", label := "11.03", subs := [] }, { ctx := "body", label := "11.04", subs := ["ss:(1)", "ss:(2)", "ss:(3)", "ss:(4)", "p:a)", "p:b)", "p:c)", "p:d)"] }, { ctx := "body", label := "11.05", subs := ["ss:(1)", "p:a)", "p:b)", "p:c)", "p:d)", "p:e)", "p:f)", "p:g)", "ss:(2)", "ss:(3)"] }, { ctx := "body", label := "11.06", subs := ["ss:(1)", "ss:(2)", "ss:(3)"] }, { ctx := "body", label := "11.07", subs := ["ss:(1)", "ss:(2)", "ss:(3)"] }, { ctx := "body", label := "11.08", subs := ["p:a)", "p:b)", "p:c)"] }, { ctx := "body", label := "11.09", subs := ["ss:(1)", "ss:(2)", "ss:(3)"] }, { ctx := "body", label := "11.10", subs := [] }, { ctx := "body", label := "11.11", subs := [] }, { ctx := "body", label := "11.12", subs := ["ss:(1)", "ss:(2)"] }, { ctx := "body", label := "11.13", subs := ["ss:(1)", "ss:(2)", "p:a)", "p:b)", "ss:(3)", "ss:(4)", "p:a)", "p:b)", "ss:(5)", "ss:(6)"] }, { ctx := "body", label := "11.14", subs := ["ss:(1)", "p:a)", "p:b)", "sp:(i)", "contsp:", "sp:(ii)", "ss:(2)", "ss:(3)"] }, { ctx := "body", label := "12.01", subs := ["p:a)", "p:b)"] }, { ctx := "body", label := "12.02", subs := [] }, { ctx := "body", label := "12.03", subs := ["p:a)", "p:b)", "p:c)", "p:d)"] }, { ctx := "body", label := "12.04", subs := ["ss:(1)", "p:a)", "sp:(i)", "sp:(ii)", "sp:(iii)", "sp:(iv)", "sp:(v)", "contp:", "p:b)", "ss:(2)"] }, { ctx := "body", label := "12.05", subs := [] }, { ctx := "body", label := "12.06", subs := ["ss:(1)", "p:a)", "p:b)", "p:c)", "p:d)", "p:e)", "ss:(2)"] }, { ctx := "body", label := "12.07", subs := [] }, { ctx := "body", label := "13.01", subs := [] }, { ctx := "body", label := "13.02", subs := ["ss:(1)", "p:a)", "p:b)", "p:c)", "p:d)", "ss:(2)"] }, { ctx := "body", label := "13.03", subs := ["ss:(1)", "p:a)", "p:b)", "p:c)", "p:d)", "p:e)", "p:f)", "ss:(2)"] }, { ctx := "body", label := "13.04", subs := ["ss:(1)", "p:a)", "sp:(i)", "sp:(ii)", "sp:(iii)", "sp:(iv)", "sp:(v)", "sp:(vi)", "contp:", "p:b)", "ss:(2)", "ss:(3)", "ss:(4)"] }, { ctx := "body", label := "13.05", subs := ["ss:(1)", "p:a)", "p:b)", "p:c)", "p:d)", "ss:(2)"] }, { ctx := "body", label := "14.01", subs := [] }, { ctx := "body", label := "14.02", subs := ["ss:(1)", "p:a)", "p:b)", "p:c)", "ss:(2)"] }, { ctx := "body", label := "14.03", subs := ["ss:(1)", "p:a)", "p:b)", "ss:(2)"] }, { ctx := "body", label := "14.04", subs := ["ss:(1)", "ss:(2)", "p:a)", "p:b)", "p:c)"] }, { ctx := "body", label := "14.05", subs := ["ss:(1)", "p:a)", "p:b)", "p:c)", "p:d)", "sp:(i)", "sp:(ii)", "contp:", "p:e)", "ss:(2)", "p:a)", "p:b)", "p:c)", "p:d)", "p:e)", "sp:(i)", "sp:(ii)", "sp:(iii)", "sp:(iv)", "ss:(3)", "ss:(4)", "p:a)", "p:b)", "cont:"] }, { ctx := "body", label := "14.06", subs := [] }, { ctx := "body", label := "14.07", subs := [] }, { ctx := "body", label := "15.01", subs := ["p:a)", "p:b)", "p:c)"] }, { ctx := "body", label := "15.02", subs := ["p:a)", "p:b)"] }, { ctx := "body", label := "15.03", subs := [] }, { ctx := "body", label := "15.04", subs := ["ss:(1)", "p:a)", "p:b)", "p:c)", "ss:(2)"] }, { ctx := "body", label := "15.05", subs := ["ss:(1)", "p:a)", "p:b)", "p:c)", "p:d)", "ss:(2)", "p:a)", "p:b)", "p:c)"] }, { ctx := "body", label := "15.06", subs := ["p:a)", "p:b)", "p:c)"] }, { ctx := "body", label := "15.07", subs := ["ss:(1)", "ss:(2)", "ss:(3)"] }, { ctx := "body", label := "16.01", subs := ["ss:(1)", "ss:(2)"] }, { ctx := "body", label := "16.02", subs := ["p:a)", "p:b)", "p:c)"] }, { ctx := "body", label := "16.03", subs := ["p:a)", "p:b)"] }, { ctx := "body", label := "16.04", subs := ["p:a)", "p:b)", "sp:(i)", "sp:(ii)", "sp:(iii)", "p:c)", "p:d)"] }, { ctx := "body", label := "16.05", subs := ["ss:(1)", "ss:(2)", "p:a)", "p:b)"] }, { ctx := "body", label := "17.01", subs := ["ss:(1)", "p:a)", "p:b)", "ss:(2)", "ss:(3)", "p:a)", "p:b)"] }, { ctx := "body", label := "17.02", subs := ["ss:(1)", "p:a)", "p:b)", "ss:(2)", "ss:(3)"] }, { ctx := "body", label := "17.03", subs := [] }, { ctx := "body", label := "17.04", subs := ["ss:(1)", "ss:(2)", "p:a)", "p:b)", "p:c)"] }, { ctx := "body", label := "18.01", subs := [] }, { ctx := "body", label := "18.02", subs := [] }, { ctx := "body", label := "18.03", subs := [] }, { ctx := "body", label := "18.04", subs := [] }, { ctx := "body", label := "19.01", subs := [] }, { ctx := "body", label := "19.02", subs := [] }, { ctx := "body", label := "20.01", subs := [] }], defs := [], internalRefs := [], externalRefs := [("frontmatter", "C-46", 244), ("frontmatter", "C-46", 244), ("frontmatter", "", 5874), ("frontmatter", "TR/2018-43", 5118), ("frontmatter", "C-46", 244), ("frontmatter", "TR/2018-43", 5118), ("body:1.01", "TR/2018-43", 5118), ("body:1.02", "", 5874), ("body:1.02", "", 5874), ("body:1.02", "C-46", 244), ("body:1.02", "", 5874), ("body:1.02", "", 5874), ("body:1.02", "", 5874), ("body:1.06", "", 5874), ("body:2.01", "", 5874), ("body:2.02", "", 5874), ("body:5.01", "", 5874), ("body:7.02", "", 5874), ("body:8.06", "", 5874), ("body:8.07", "", 5874), ("body:10.03", "", 5874), ("body:10.03", "C-38.8", 228), ("body:14.02", "", 5874), ("body:14.02", "", 5874), ("body:14.02", "", 5874), ("body:14.03", "", 5874), ("body:14.03", "", 5874), ("body:14.04", "", 5874), ("body:14.05", "", 5874), ("body:14.05", "", 5874), ("body:14.07", "", 5874), ("body:15.01", "", 5874), ("body:15.01", "", 5874), ("body:15.01", "const", 5874), ("body:15.04", "", 5874), ("body:16.02", "", 5874), ("body:17.01", "", 5874), ("body:18.01", "", 5874), ("body:18.03", "", 5874), ("body:19.01", "DORS/89-297", 3782), ("frontmatter", "gazette", 5874), ("frontmatter", "http://gazette.gc.ca/rp-pr/p2/2018/2018-06-13/pdf/g2-15212.pdf#page=537", 5874)], defRefs := [("body:1.03", "présentes", 0), ("body:8.06", "sévices graves à la personne", 0)] }
-theorem instr_10993_internal : internalFaults instr_10993 = [] := by decide
-theorem instr_10993_external : externalFaults chaptersFR instr_10993 = [("frontmatter", ""), ("body:1.02", ""), ("body:1.02", ""), ("body:1.02", ""), ("body:1.02", ""), ("body:1.02", ""), ("body:1.06", ""), ("body:2.01", ""), ("body:2.02", ""), ("body:5.01", ""), ("body:7.02", ""), ("body:8.06", ""), ("body:8.07", ""), ("body:10.03", ""), ("body:14.02", ""), ("body:14.02", ""), ("body:14.02", ""), ("body:14.03", ""), ("body:14.03", ""), ("body:14.04", ""), ("body:14.05", ""), ("body:14.05", ""), ("body:14.07", ""), ("body:15.01", ""), ("body:15.01", ""), ("body:15.01", "const"), ("body:15.04", ""), ("body:16.02", ""), ("body:17.01", ""), ("body:18.01", ""), ("body:18.03", ""), ("frontmatter", "gazette"), ("frontmatter", "http://gazette.gc.ca/rp-pr/p2/2018/2018-06-13/pdf/g2-15212.pdf#page=537")] := by decide
-theorem instr_10993_defrefs : defRefFaults instr_10993 = [("body:1.03", "présentes"), ("body:8.06", "sévices graves à la personne")] := by decide
-
-def instr_10994 : Instr := { chapter := "TR/2018-44", title := "Décret constituant la zone marine protégée des îles Scott", sections := [{ ctx := "body", label := "1", subs := [] }, { ctx := "body", label := "*2", subs := [] }], defs := [], internalRefs := [], externalRefs := [("frontmatter", "W-9", 953), ("frontmatter", "W-9", 953), ("frontmatter", "TR/2018-44", 5119), ("body:*2", "DORS/2018-119", 2749)], defRefs := [] }
-theorem instr_10994_internal : internalFaults instr_10994 = [] := by decide
-theorem instr_10994_external : externalFaults chaptersFR instr_10994 = [] := by decide
-theorem instr_10994_defrefs : defRefFaults instr_10994 = [] := by decide
-
-def instr_10995 : Instr := { chapter := "TR/2018-51", title := "Décret désignant la ministre de la Santé comme ministre chargée de l’application de la loi", sections := [], defs := [], internalRefs := [], externalRefs := [("frontmatter", "C-24.5", 173)], defRefs := [] }
-theorem instr_10995_internal : internalFaults instr_10995 = [] := by decide
-theorem instr_10995_external : externalFaults chaptersFR instr_10995 = [] := by decide
-theorem instr_10995_defrefs : defRefFaults instr_10995 = [] := by decide
-
-def instr_10996 : Instr := { chapter := "TR/2018-55", title := "Proclamation remplaçant le nom de la Journée nationale des Autochtones qui se tient le 21 juin par « Journée nationale des peuples Autochtones »", sections := [], defs := [], internalRefs := [], externalRefs := [], defRefs := [] }
-theorem instr_10996_internal : internalFaults instr_10996 = [] := by decide
-theorem instr_10996_external : externalFaults chaptersFR instr_10996 = [] := by decide
-theorem instr_10996_defrefs : defRefFaults instr_10996 = [] := by decide
-
-def instr_10997 : Instr := { chapter := "TR/2018-58", title := "Décret désignant le ministère de l’Industrie pour fournir un soutien au ministre des Sciences", sections := [], defs := [], internalRefs := [], externalRefs := [("frontmatter", "S-3", 858)], defRefs := [] }
-theorem instr_10997_internal : internalFaults instr_10997 = [] := by decide
-theorem instr_10997_external : externalFaults chaptersFR instr_10997 = [] := by decide
-theorem instr_10997_defrefs : defRefFaults instr_10997 = [] := by decide
-
-def instr_10998 : Instr := { chapter := "TR/2018-59", title := "Décret désignant le ministère de l’Industrie pour fournir un soutien au ministre de la Petite Entreprise et du Tourisme", sections := [], defs := [], internalRefs := [], externalRefs := [("frontmatter", "S-3", 858)], defRefs := [] }
-theorem instr_10998_internal : internalFaults instr_10998 = [] := by decide
-theorem instr_10998_external : externalFaults chaptersFR instr_10998 = [] := by decide
-theorem instr_10998_defrefs : defRefFaults instr_10998 = [] := by decide
-
-def instr_10999 : Instr := { chapter := "TR/2018-60", title := "Décret désignant le ministère du Patrimoine canadien pour fournir un soutien au ministre des Sports et des Personnes handicapées", sections := [], defs := [], internalRefs := [], externalRefs := [("frontmatter", "S-3", 858)], defRefs := [] }
-theorem instr_10999_internal : internalFaults instr_10999 = [] := by decide
-theorem instr_10999_external : externalFaults chaptersFR instr_10999 = [] := by decide
-theorem instr_10999_defrefs : defRefFaults instr_10999 = [] := by decide
-
-def instr_11000 : Instr := { chapter := "TR/2018-61", title := "Décret désignant le ministère de l’Emploi et du Développement social pour fournir un soutien au ministre des Aînés", sections := [], defs := [], internalRefs := [], externalRefs := [("frontmatter", "S-3", 858)], defRefs := [] }
-theorem instr_11000_internal : internalFaults instr_11000 = [] := by decide
-theorem instr_11000_external : externalFaults chaptersFR instr_11000 = [] := by decide
-theorem instr_11000_defrefs : defRefFaults instr_11000 = [] := by decide
-
-def instr_11001 : Instr := { chapter := "TR/2018-62", title := "Décret désignant le ministère de la Sécurité publique et de la Protection civile pour fournir un soutien au ministre de la Sécurité frontalière et de la Réduction du crime organisé", sections := [], defs := [], internalRefs := [], externalRefs := [("frontmatter", "S-3", 858)], defRefs := [] }
-theorem instr_11001_internal : internalFaults instr_11001 = [] := by decide
-theorem instr_11001_external : externalFaults chaptersFR instr_11001 = [] := by decide
-theorem instr_11001_defrefs : defRefFaults instr_11001 = [] := by decide
-
-def instr_11002 : Instr := { chapter := "TR/2018-63", title := "Décret désignant le ministère (1) des Affaires étrangères, du Commerce et du Développement; (2) du Patrimoine canadien; et (3) de l’Industrie pour fournir un soutien au ministre de la Francophonie", sections := [], defs := [], internalRefs := [], externalRefs := [("frontmatter", "S-3", 858)], defRefs := [] }
-theorem instr_11002_internal : internalFaults instr_11002 = [] := by decide
-theorem instr_11002_external : externalFaults chaptersFR instr_11002 = [] := by decide
-theorem instr_11002_defrefs : defRefFaults instr_11002 = [] := by decide
-
-def instr_11003 : Instr := { chapter := "TR/2018-66", title := "Décret désignant le ministre de la Condition féminine, membre du Conseil privé de la Reine pour le Canada, pour coordonner les politiques relatives à la situation de la femme et gérer les programmes qui s’y rapportent", sections := [], defs := [], internalRefs := [], externalRefs := [("frontmatter", "", 5874), ("frontmatter", "", 5874)], defRefs := [] }
-theorem instr_11003_internal : internalFaults instr_11003 = [] := by decide
-theorem instr_11003_external : externalFaults chaptersFR instr_11003 = [("frontmatter", ""), ("frontmatter", "")] := by decide
-theorem instr_11003_defrefs : defRefFaults instr_11003 = [] := by decide
-
-def instr_11004 : Instr := { chapter := "TR/2018-67", title := "Décret chargeant le ministre des Sciences, membre du Conseil privé de la Reine pour le Canada, de l’application de la Loi sur le Conseil de recherches en sciences naturelles et en génie et pour l’application de la Loi sur la gestion des finances publiques", sections := [], defs := [], internalRefs := [], externalRefs := [("frontmatter", "N-21", 627), ("frontmatter", "F-11", 383)], defRefs := [] }
-theorem instr_11004_internal : internalFaults instr_11004 = [] := by decide
-theorem instr_11004_external : externalFaults chaptersFR instr_11004 = [] := by decide
-theorem instr_11004_defrefs : defRefFaults instr_11004 = [] := by decide
-
-def instr_11005 : Instr := { chapter := "TR/2018-68", title := "Décret chargeant le ministre des Sciences, membre du Conseil privé de la Reine pour le Canada, de l’application de la Loi sur le Conseil de recherches en sciences humaines et pour l’application de la Loi sur la gestion des finances publiques", sections := [], defs := [], internalRefs := [], externalRefs := [("frontmatter", "S-12", 823), ("frontmatter", "F-11", 383)], defRefs := [] }
-theorem instr_11005_internal : internalFaults instr_11005 = [] := by decide
-theorem instr_11005_external : externalFaults chaptersFR instr_11005 = [] := by decide
-theorem instr_11005_defrefs : defRefFaults instr_11005 = [] := by decide
-
-def instr_11006 : Instr := { chapter := "TR/2018-69", title := "Décret de transfert d’attributions", sections := [], defs := [], internalRefs := [], externalRefs := [("frontmatter", "P-34", 752), ("frontmatter", "P-34", 752), ("frontmatter", "B-9.81", 62)], defRefs := [] }
-theorem instr_11006_internal : internalFaults instr_11006 = [] := by decide
-theorem instr_11006_external : externalFaults chaptersFR instr_11006 = [] := by decide
-theorem instr_11006_defrefs : defRefFaults instr_11006 = [] := by decide
-
-def instr_11007 : Instr := { chapter := "TR/2018-70", title := "Décret chargeant le ministre de la Santé, membre du Conseil privé de la Reine pour le Canada, de l’application de cette loi en ce qui a trait à l’activité physique et chargeant le ministre des Sports et des Personnes handicapées, membre du Conseil privé de la Reine pour le Canada, de l’application de cette loi en ce qui a trait au sport", sections := [], defs := [], internalRefs := [], externalRefs := [("frontmatter", "P-13.4", 697)], defRefs := [] }
-theorem instr_11007_internal : internalFaults instr_11007 = [] := by decide
-theorem instr_11007_external : externalFaults chaptersFR instr_11007 = [] := by decide
-theorem instr_11007_defrefs : defRefFaults instr_11007 = [] := by decide
-
-def instr_11008 : Instr := { chapter := "TR/2018-71", title := "Décret de transfert d’attributions", sections := [], defs := [], internalRefs := [], externalRefs := [("frontmatter", "P-34", 752), ("frontmatter", "P-34", 752), ("frontmatter", "C-23.3", 168)], defRefs := [] }
-theorem instr_11008_internal : internalFaults instr_11008 = [] := by decide
-theorem instr_11008_external : externalFaults chaptersFR instr_11008 = [] := by decide
-theorem instr_11008_defrefs : defRefFaults instr_11008 = [] := by decide
-
-def instr_11009 : Instr := { chapter := "TR/2018-72", title := "Décret de transfert d’attributions", sections := [], defs := [], internalRefs := [], externalRefs := [("frontmatter", "P-34", 752), ("frontmatter", "P-34", 752), ("frontmatter", "O-3.01", 678)], defRefs := [] }
-theorem instr_11009_internal : internalFaults instr_11009 = [] := by decide
-theorem instr_11009_external : externalFaults chaptersFR instr_11009 = [] := by decide
-theorem instr_11009_defrefs : defRefFaults instr_11009 = [] := by decide
-
-def instr_11010 : Instr := { chapter := "TR/2018-73", title := "Décret chargeant le ministre de la Petite Entreprise et du Tourisme, membre du Conseil privé de la Reine pour le Canada, de l’application de cette loi", sections := [], defs := [], internalRefs := [], externalRefs := [("frontmatter", "C-10.2", 111)], defRefs := [] }
-theorem instr_11010_internal : internalFaults instr_11010 = [] := by decide
-theorem instr_11010_external : externalFaults chaptersFR instr_11010 = [] := by decide
-theorem instr_11010_defrefs : defRefFaults instr_11010 = [] := by decide
-
-def instr_11011 : Instr := { chapter := "TR/2018-74", title := "Décret chargeant le ministre de la Petite Entreprise et du Tourisme, membre du Conseil privé de la Reine pour le Canada, de l’application de cette loi", sections := [], defs := [], internalRefs := [], externalRefs := [("frontmatter", "S-10.9", 819), ("frontmatter", "S-10.9", 819)], defRefs := [("frontmatter", "ministre", 0)] }
-theorem instr_11011_internal : internalFaults instr_11011 = [] := by decide
-theorem instr_11011_external : externalFaults chaptersFR instr_11011 = [] := by decide
-theorem instr_11011_defrefs : defRefFaults instr_11011 = [("frontmatter", "ministre")] := by decide
-
-def instr_11012 : Instr := { chapter := "TR/2018-75", title := "Décret chargeant le ministre de la Petite Entreprise et du Tourisme, membre du Conseil privé de la Reine pour le Canada, (1) de l’application de la Loi sur la Banque de développement du Canada; et (2) à titre de ministre de tutelle de la Banque de développement du Canada pour l’application de la Loi sur la gestion des finances publiques", sections := [], defs := [], internalRefs := [], externalRefs := [("frontmatter", "B-9.9", 87), ("frontmatter", "F-11", 383)], defRefs := [] }
-theorem instr_11012_internal : internalFaults instr_11012 = [] := by decide
-theorem instr_11012_external : externalFaults chaptersFR instr_11012 = [] := by decide
-theorem instr_11012_defrefs : defRefFaults instr_11012 = [] := by decide
-
-def instr_11013 : Instr := { chapter := "TR/2018-76", title := "Décret désignant l’honorable Carla Qualtrough à titre de ministre fédéral visé par le terme « ministre » pour l’application de cette loi", sections := [], defs := [], internalRefs := [], externalRefs := [("frontmatter", "C-3.5", 193)], defRefs := [] }
-theorem instr_11013_internal : internalFaults instr_11013 = [] := by decide
-theorem instr_11013_external : externalFaults chaptersFR instr_11013 = [] := by decide
-theorem instr_11013_defrefs : defRefFaults instr_11013 = [] := by decide
-
-def instr_11014 : Instr := { chapter := "TR/2018-77", title := "Décret chargeant le ministre des Institutions démocratiques, membre du Conseil privé de la Reine pour le Canada, de l’application de la Loi référendaire", sections := [], defs := [], internalRefs := [], externalRefs := [("frontmatter", "R-4.7", 790)], defRefs := [] }
-theorem instr_11014_internal : internalFaults instr_11014 = [] := by decide
-theorem instr_11014_external : externalFaults chaptersFR instr_11014 = [] := by decide
-theorem instr_11014_defrefs : defRefFaults instr_11014 = [] := by decide
-
-def instr_11015 : Instr := { chapter := "TR/2018-78", title := "Décret chargeant le ministre des Institutions démocratiques, membre du Conseil privé de la Reine pour le Canada, de l’application de la Loi de 1994 sur la suspension de la révision des limites des circonscriptions électorales", sections := [], defs := [], internalRefs := [], externalRefs := [("frontmatter", "E-3.1", 348)], defRefs := [] }
-theorem instr_11015_internal : internalFaults instr_11015 = [] := by decide
-theorem instr_11015_external : externalFaults chaptersFR instr_11015 = [] := by decide
-theorem instr_11015_defrefs : defRefFaults instr_11015 = [] := by decide
-
-def instr_11016 : Instr := { chapter := "TR/2018-79", title := "Décret chargeant le ministre des Institutions démocratiques, membre du Conseil privé de la Reine pour le Canada, de l’application de cette loi", sections := [], defs := [], internalRefs := [], externalRefs := [("frontmatter", "E-3", 349)], defRefs := [] }
-theorem instr_11016_internal : internalFaults instr_11016 = [] := by decide
-theorem instr_11016_external : externalFaults chaptersFR instr_11016 = [] := by decide
-theorem instr_11016_defrefs : defRefFaults instr_11016 = [] := by decide
-
-def instr_11017 : Instr := { chapter := "TR/2018-80", title := "Décret désignant le ministre des Institutions démocratiques, membre du Conseil privé de la Reine pour le Canada, pour l’application de cette loi", sections := [], defs := [], internalRefs := [], externalRefs := [("frontmatter", "E-2.01", 341)], defRefs := [] }
-theorem instr_11017_internal : internalFaults instr_11017 = [] := by decide
-theorem instr_11017_external : externalFaults chaptersFR instr_11017 = [] := by decide
-theorem instr_11017_defrefs : defRefFaults instr_11017 = [] := by decide
-
-def instr_11018 : Instr := { chapter := "TR/2018-86", title := "Décret désignant le ministre des Travaux publics et des Services gouvernementaux pour l’application de l’article 23 de la Loi sur l’emploi dans la fonction publique", sections := [], defs := [], internalRefs := [], externalRefs := [("frontmatter", "P-33.01", 746)], defRefs := [] }
-theorem instr_11018_internal : internalFaults instr_11018 = [] := by decide
-theorem instr_11018_external : externalFaults chaptersFR instr_11018 = [] := by decide
-theorem instr_11018_defrefs : defRefFaults instr_11018 = [] := by decide
-
-def instr_11019 : Instr := { chapter := "TR/2018-88", title := "Décret désignant le président du Conseil privé de la Reine pour le Canada à titre de ministre visé par ce terme dans la loi", sections := [], defs := [], internalRefs := [], externalRefs := [("frontmatter", "P-33.35", 748)], defRefs := [] }
-theorem instr_11019_internal : internalFaults instr_11019 = [] := by decide
-theorem instr_11019_external : externalFaults chaptersFR instr_11019 = [] := by decide
-theorem instr_11019_defrefs : defRefFaults instr_11019 = [] := by decide
-
-def instr_11020 : Instr := { chapter := "TR/2018-89", title := "Décret chargeant le président du Conseil privé de la Reine pour le Canada de l’application de la loi", sections := [], defs := [], internalRefs := [], externalRefs := [("frontmatter", "P-33.3", 747)], defRefs := [] }
-theorem instr_11020_internal : internalFaults instr_11020 = [] := by decide
-theorem instr_11020_external : externalFaults chaptersFR instr_11020 = [] := by decide
-theorem instr_11020_defrefs : defRefFaults instr_11020 = [] := by decide
-
-def instr_11021 : Instr := { chapter := "TR/2018-90", title := "Décret désignant le président du Conseil privé de la Reine pour le Canada à titre de ministre pour l’application de l’article 23 de la loi", sections := [], defs := [], internalRefs := [], externalRefs := [("frontmatter", "P-33.01", 746), ("frontmatter", "P-33.01", 746), ("frontmatter", "P-33.01", 746)], defRefs := [] }
-theorem instr_11021_internal : internalFaults instr_11021 = [] := by decide
-theorem instr_11021_external : externalFaults chaptersFR instr_11021 = [] := by decide
-theorem instr_11021_defrefs : defRefFaults instr_11021 = [] := by decide
-
-def instr_11022 : Instr := { chapter := "TR/2018-91", title := "Décret chargeant le président du Conseil privé de la Reine pour le Canada de l’application de la loi", sections := [], defs := [], internalRefs := [], externalRefs := [("frontmatter", "P-1.3", 691)], defRefs := [] }
-theorem instr_11022_internal : internalFaults instr_11022 = [] := by decide
-theorem instr_11022_external : externalFaults chaptersFR instr_11022 = [] := by decide
-theorem instr_11022_defrefs : defRefFaults instr_11022 = [] := by decide
-
-def instr_11023 : Instr := { chapter := "TR/2018-96", title := "Règles de la Cour d’appel du Québec en matière criminelle", sections := [{ ctx := "body", label := "1", subs := [] }, { ctx := "body", label := "2", subs := [] }, { ctx := "body", label := "3", subs := ["def:facilitation conference in criminal matters", "def:management conference", "def:Court", "def:Offices of the Court", "def:Clerk", "def:working day", "def:Judge", "def:Chief Justice", "def:brief", "def:motion", "def:authorities", "def:fast-track"] }, { ctx := "body", label := "4", subs := [] }, { ctx := "body", label := "5", subs := [] }, { ctx := "body", label := "6", subs := [] }, { ctx := "body", label := "7", subs := [] }, { ctx := "body", label := "8", subs := ["p:a)", "p:b)", "p:c)"] }, { ctx := "body", label := "9", subs := [] }, { ctx := "body", label := "10", subs := [] }, { ctx := "body", label := "11", subs := [] }, { ctx := "body", label := "12", subs := [] }, { ctx := "body", label := "13", subs := [] }, { ctx := "body", label := "14", subs := [] }, { ctx := "body", label := "15", subs := [] }, { ctx := "body", label := "16", subs := [] }, { ctx := "body", label := "17", subs := [] }, { ctx := "body", label := "18", subs := [] }, { ctx := "body", label := "19", subs := [] }, { ctx := "body", label := "20", subs := [] }, { ctx := "body", label := "21", subs := [] }, { ctx := "body", label := "22", subs := [] }, { ctx := "body", label := "23", subs := [] }, { ctx := "body", label := "24", subs := ["p:a)", "p:b)", "p:c)", "p:d)", "p:e)", "p:f)", "p:g)", "p:h)"] }, { ctx := "body", label := "25", subs := [] }, { ctx := "body", label := "26", subs := [] }, { ctx := "body", label := "27", subs := [] }, { ctx := "body", label := "28", subs := [] }, { ctx := "body", label := "29", subs := ["p:a)", "p:b)", "p:c)", "p:d)", "sp:(i)", "sp:(ii)", "sp:(iii)", "p:e)"] }, { ctx := "body", label := "30", subs := [] }, { ctx := "body", label := "31", subs := ["p:a)", "p:b)", "p:c)", "p:d)", "p:e)"] }, { ctx := "body", label := "32", subs := [] }, { ctx := "body", label := "33", subs := [] }, { ctx := "body", label := "34", subs := [] }, { ctx := "body", label := "35", subs := [] }, { ctx := "body", label := "36", subs := ["p:a)", "p:b)", "p:c)", "p:d)", "p:e)"] }, { ctx := "body", label := "37", subs := [] }, { ctx := "body", label := "38", subs := [] }, { ctx := "body", label := "39", subs := ["p:a)", "p:b)", "sp:(i)", "sp:(ii)", "sp:(iii)", "p:c)"] }, { ctx := "body", label := "40", subs := ["p:a)", "p:b)", "p:c)"] }, { ctx := "body", label := "41", subs := ["p:a)", "p:b)", "sp:(i)", "sp:(ii)", "sp:(iii)", "sp:(iv)", "sp:(v)", "p:c)", "p:d)", "p:e)", "p:f)", "p:g)", "p:h)", "p:i)", "p:j)", "p:k)", "sp:(i)", "sp:(ii)", "sp:(iii)", "p:l)"] }, { ctx := "body", label := "42", subs := [] }, { ctx := "body", label := "43", subs := [] }, { ctx := "body", label := "44", subs := [] }, { ctx := "body", label := "45", subs := [] }, { ctx := "body", label := "46", subs := [] }, { ctx := "body", label := "47", subs := [] }, { ctx := "body", label := "48", subs := [] }, { ctx := "body", label := "49", subs := [] }, { ctx := "body", label := "50", subs := [] }, { ctx := "body", label := "51", subs := [] }, { ctx := "body", label := "52", subs := [] }, { ctx := "body", label := "53", subs := [] }, { ctx := "body", label := "54", subs := [] }, { ctx := "body", label := "55", subs := [] }, { ctx := "body", label := "56", subs := [] }, { ctx := "body", label := "57", subs := [] }, { ctx := "body", label := "58", subs := [] }, { ctx := "body", label := "59", subs := [] }, { ctx := "body", label := "60", subs := ["p:a)", "p:b)", "p:c)", "p:d)", "p:e)", "p:f)"] }, { ctx := "body", label := "61", subs := [] }, { ctx := "body", label := "62", subs := [] }, { ctx := "body", label := "63", subs := [] }, { ctx := "body", label := "64", subs := [] }, { ctx := "body", label := "65", subs := [] }, { ctx := "body", label := "66", subs := [] }, { ctx := "body", label := "67", subs := [] }, { ctx := "body", label := "68", subs := [] }, { ctx := "body", label := "69", subs := [] }, { ctx := "body", label := "70", subs := [] }, { ctx := "body", label := "71", subs := [] }, { ctx := "body", label := "72", subs := [] }, { ctx := "body", label := "73", subs := [] }, { ctx := "body", label := "74", subs := [] }, { ctx := "body", label := "75", subs := [] }, { ctx := "body", label := "76", subs := [] }, { ctx := "body", label := "77", subs := [] }, { ctx := "body", label := "78", subs := [] }, { ctx := "body", label := "79", subs := [] }, { ctx := "body", label := "80", subs := [] }, { ctx := "body", label := "81", subs := [] }, { ctx := "body", label := "82", subs := [] }, { ctx := "body", label := "83", subs := [] }], defs := ["facilitation conference in criminal matters", "management conference", "Court", "Offices of the Court", "Clerk", "working day", "Judge", "Chief Justice", "brief", "motion", "authorities", "fast-track"], internalRefs := [], externalRefs := [("frontmatter", "C-46", 244), ("frontmatter", "C-46", 244), ("frontmatter", "TR/2018-96", 5148), ("frontmatter", "TR/2018-96", 5148), ("body:1", "C-46", 244), ("body:2", "C-46", 244), ("body:3", "", 5874), ("body:3", "", 5874), ("body:22", "", 5874), ("body:25", "", 5874), ("body:39", "const", 5874), ("body:39", "", 5874), ("body:39", "C-46", 244), ("body:39", "C-38.8", 228), ("body:39", "C-5", 256), ("body:39", "I-21", 504), ("body:39", "Y-1.5", 956), ("body:81", "C-46", 244), ("body:81", "", 5874), ("body:81", "", 5874), ("body:83", "TR/2018-96", 5148)], defRefs := [] }
-theorem instr_11023_internal : internalFaults instr_11023 = [] := by decide
-theorem instr_11023_external : externalFaults chaptersFR instr_11023 = [("body:3", ""), ("body:3", ""), ("body:22", ""), ("body:25", ""), ("body:39", "const"), ("body:39", ""), ("body:81", ""), ("body:81", "")] := by decide
-theorem instr_11023_defrefs : defRefFaults instr_11023 = [] := by decide
-
-def instr_11024 : Instr := { chapter := "TR/2019-10", title := "Décret de remise visant les droits des demandes de dérogation à l’obligation de communiquer des renseignements commerciaux confidentiels présentées en vertu de la Loi sur le contrôle des renseignements relatifs aux matières dangereuses", sections := [{ ctx := "body", label := "1", subs := ["ss:(1)", "def:Chief Screening Officer", "def:safety data sheet", "def:supplier", "def:hazardous ingredient", "def:hazardous product", "ss:(2)"] }, { ctx := "body", label := "2", subs := ["ss:(1)", "ss:(2)"] }, { ctx := "body", label := "3", subs := ["p:a)", "p:b)", "p:c)", "p:d)", "sp:(i)", "sp:(ii)", "p:e)"] }], defs := ["Chief Screening Officer", "safety data sheet", "supplier", "hazardous ingredient", "hazardous product"], internalRefs := [], externalRefs := [("frontmatter", "F-11", 383), ("frontmatter", "F-11", 383), ("frontmatter", "TR/2019-10", 5149), ("body:1", "H-2.7", 458), ("body:1", "H-3", 468), ("body:1", "H-3", 468), ("body:1", "DORS/2015-17", 2602), ("body:1", "H-3", 468), ("body:1", "H-3", 468), ("body:1", "H-2.7", 458), ("body:1", "DORS/2015-17", 2602), ("body:1", "DORS/88-456", 3727), ("body:2", "H-2.7", 458), ("body:3", "H-3", 468), ("body:3", "H-2.7", 458), ("body:3", "DORS/88-456", 3727), ("body:3", "DORS/2015-17", 2602), ("body:3", "H-2.7", 458), ("body:3", "DORS/88-456", 3727)], defRefs := [] }
-theorem instr_11024_internal : internalFaults instr_11024 = [] := by decide
-theorem instr_11024_external : externalFaults chaptersFR instr_11024 = [] := by decide
-theorem instr_11024_defrefs : defRefFaults instr_11024 = [] := by decide
-
-def instr_11025 : Instr := { chapter := "TR/2019-105", title := "Décret désignant le ministère (1) du Patrimoine canadien; (2) de l’Industrie pour fournir un soutien au ministre du Développement économique et des Langues officielles", sections := [], defs := [], internalRefs := [], externalRefs := [("frontmatter", "S-3", 858)], defRefs := [] }
-theorem instr_11025_internal : internalFaults instr_11025 = [] := by decide
-theorem instr_11025_external : externalFaults chaptersFR instr_11025 = [] := by decide
-theorem instr_11025_defrefs : defRefFaults instr_11025 = [] := by decide
-
-def instr_11026 : Instr := { chapter := "TR/2019-107", title := "Décret désignant le Bureau du Conseil privé pour fournir un soutien à la vice-première ministre et ministre des Affaires intergouvernementales", sections := [], defs := [], internalRefs := [], externalRefs := [("frontmatter", "S-3", 858)], defRefs := [] }
-theorem instr_11026_internal : internalFaults instr_11026 = [] := by decide
-theorem instr_11026_external : externalFaults chaptersFR instr_11026 = [] := by decide
-theorem instr_11026_defrefs : defRefFaults instr_11026 = [] := by decide
-
-def instr_11027 : Instr := { chapter := "TR/2019-108", title := "Décret désignant le ministère de l’Emploi et du Développement social pour fournir un soutien au ministre de la Famille, des Enfants et du Développement social", sections := [], defs := [], internalRefs := [], externalRefs := [("frontmatter", "S-3", 858)], defRefs := [] }
-theorem instr_11027_internal : internalFaults instr_11027 = [] := by decide
-theorem instr_11027_external : externalFaults chaptersFR instr_11027 = [] := by decide
-theorem instr_11027_defrefs : defRefFaults instr_11027 = [] := by decide
-
-def instr_11028 : Instr := { chapter := "TR/2019-114", title := "Décret désignant le ministre des Travaux publics et des Services gouvernementaux à titre de ministre visé par ce terme dans cette loi", sections := [], defs := [], internalRefs := [], externalRefs := [("frontmatter", "P-33.35", 748)], defRefs := [] }
-theorem instr_11028_internal : internalFaults instr_11028 = [] := by decide
-theorem instr_11028_external : externalFaults chaptersFR instr_11028 = [] := by decide
-theorem instr_11028_defrefs : defRefFaults instr_11028 = [] := by decide
-
-def instr_11029 : Instr := { chapter := "TR/2019-115", title := "Décret chargeant le ministre des Travaux publics et des Services gouvernementaux de l’application de cette loi", sections := [], defs := [], internalRefs := [], externalRefs := [("frontmatter", "P-33.3", 747)], defRefs := [] }
-theorem instr_11029_internal : internalFaults instr_11029 = [] := by decide
-theorem instr_11029_external : externalFaults chaptersFR instr_11029 = [] := by decide
-theorem instr_11029_defrefs : defRefFaults instr_11029 = [] := by decide
-
-def instr_11030 : Instr := { chapter := "TR/2019-116", title := "Décret chargeant le ministre des Travaux publics et des Services gouvernementaux de l’application de cette loi", sections := [], defs := [], internalRefs := [], externalRefs := [("frontmatter", "N-4", 663), ("frontmatter", "N-4", 663)], defRefs := [("frontmatter", "ministre", 0)] }
-theorem instr_11030_internal : internalFaults instr_11030 = [] := by decide
-theorem instr_11030_external : externalFaults chaptersFR instr_11030 = [] := by decide
-theorem instr_11030_defrefs : defRefFaults instr_11030 = [("frontmatter", "ministre")] := by decide
-
-def instr_11031 : Instr := { chapter := "TR/2019-117", title := "Décret désignant le président du Conseil privé de la Reine pour le Canada pour l’application de cette loi", sections := [], defs := [], internalRefs := [], externalRefs := [("frontmatter", "E-2.01", 341)], defRefs := [] }
-theorem instr_11031_internal : internalFaults instr_11031 = [] := by decide
-theorem instr_11031_external : externalFaults chaptersFR instr_11031 = [] := by decide
-theorem instr_11031_defrefs : defRefFaults instr_11031 = [] := by decide
-
-def instr_11032 : Instr := { chapter := "TR/2019-118", title := "Décret chargeant le président du Conseil privé de la Reine pour le Canada de l’application de cette loi", sections := [], defs := [], internalRefs := [], externalRefs := [("frontmatter", "E-3", 349)], defRefs := [] }
-theorem instr_11032_internal : internalFaults instr_11032 = [] := by decide
-theorem instr_11032_external : externalFaults chaptersFR instr_11032 = [] := by decide
-theorem instr_11032_defrefs : defRefFaults instr_11032 = [] := by decide
-
-def instr_11033 : Instr := { chapter := "TR/2019-119", title := "Décret chargeant le président du Conseil privé de la Reine pour le Canada de l’application de la Loi de 1994 sur la suspension de la révision des limites des circonscriptions électorales", sections := [], defs := [], internalRefs := [], externalRefs := [], defRefs := [] }
-theorem instr_11033_internal : internalFaults instr_11033 = [] := by decide
-theorem instr_11033_external : externalFaults chaptersFR instr_11033 = [] := by decide
-theorem instr_11033_defrefs : defRefFaults instr_11033 = [] := by decide
-
-def instr_11034 : Instr := { chapter := "TR/2019-12", title := "Décret accusant réception des évaluations faites conformément au paragraphe 23(1) de la Loi", sections := [], defs := [], internalRefs := [], externalRefs := [("frontmatter", "S-15.3", 830), ("frontmatter", "S-15.3", 830)], defRefs := [] }
-theorem instr_11034_internal : internalFaults instr_11034 = [] := by decide
-theorem instr_11034_external : externalFaults chaptersFR instr_11034 = [] := by decide
-theorem instr_11034_defrefs : defRefFaults instr_11034 = [] := by decide
-
-def instr_11035 : Instr := { chapter := "TR/2019-120", title := "Décret chargeant le président du Conseil privé de la Reine pour le Canada de l’application de la Loi référendaire", sections := [], defs := [], internalRefs := [], externalRefs := [], defRefs := [] }
-theorem instr_11035_internal : internalFaults instr_11035 = [] := by decide
-theorem instr_11035_external : externalFaults chaptersFR instr_11035 = [] := by decide
-theorem instr_11035_defrefs : defRefFaults instr_11035 = [] := by decide
-
-def instr_11036 : Instr := { chapter := "TR/2019-121", title := "Décret chargeant le ministre de l’Industrie (1) de l’application de la Loi sur le Conseil de recherches en sciences humaines; (2) de l’administration du Conseil de recherches en sciences humaines pour l’application de la Loi sur la gestion des finances publiques", sections := [], defs := [], internalRefs := [], externalRefs := [("frontmatter", "S-12", 823), ("frontmatter", "F-11", 383), ("frontmatter", "S-12", 823), ("frontmatter", "F-11", 383), ("frontmatter", "S-12", 823), ("frontmatter", "F-11", 383)], defRefs := [("frontmatter", "ministre", 0), ("frontmatter", "ministre compétent", 0)] }
-theorem instr_11036_internal : internalFaults instr_11036 = [] := by decide
-theorem instr_11036_external : externalFaults chaptersFR instr_11036 = [] := by decide
-theorem instr_11036_defrefs : defRefFaults instr_11036 = [("frontmatter", "ministre"), ("frontmatter", "ministre compétent")] := by decide
-
-def instr_11037 : Instr := { chapter := "TR/2019-122", title := "Décret chargeant le ministre de l’Industrie (1) de l’application de la Loi sur le Conseil de recherches en sciences naturelles et en génie; (2) de l’administration du Conseil de recherches en sciences naturelles et en génie pour l’application de la Loi sur la gestion des finances publiques", sections := [], defs := [], internalRefs := [], externalRefs := [("frontmatter", "N-21", 627), ("frontmatter", "F-11", 383), ("frontmatter", "N-21", 627), ("frontmatter", "F-11", 383), ("frontmatter", "N-21", 627), ("frontmatter", "F-11", 383)], defRefs := [("frontmatter", "ministre", 0), ("frontmatter", "ministre compétent", 0)] }
-theorem instr_11037_internal : internalFaults instr_11037 = [] := by decide
-theorem instr_11037_external : externalFaults chaptersFR instr_11037 = [] := by decide
-theorem instr_11037_defrefs : defRefFaults instr_11037 = [("frontmatter", "ministre"), ("frontmatter", "ministre compétent")] := by decide
-
-def instr_11038 : Instr := { chapter := "TR/2019-123", title := "Décret de transfert d’attributions", sections := [], defs := [], internalRefs := [], externalRefs := [("frontmatter", "P-34", 752), ("frontmatter", "P-34", 752), ("frontmatter", "B-9.81", 62)], defRefs := [] }
-theorem instr_11038_internal : internalFaults instr_11038 = [] := by decide
-theorem instr_11038_external : externalFaults chaptersFR instr_11038 = [] := by decide
-theorem instr_11038_defrefs : defRefFaults instr_11038 = [] := by decide
-
-def instr_11039 : Instr := { chapter := "TR/2019-124", title := "Décret désignant la vice-première ministre et ministre des Affaires intergouvernementales à titre de ministre chargé de l’application de cette loi", sections := [], defs := [], internalRefs := [], externalRefs := [("frontmatter", "C-17.15", 145)], defRefs := [] }
-theorem instr_11039_internal : internalFaults instr_11039 = [] := by decide
-theorem instr_11039_external : externalFaults chaptersFR instr_11039 = [] := by decide
-theorem instr_11039_defrefs : defRefFaults instr_11039 = [] := by decide
-
-def instr_11040 : Instr := { chapter := "TR/2019-125", title := "Décret désignant le ministre de la Santé à titre de ministre chargé de l’application de cette loi", sections := [], defs := [], internalRefs := [], externalRefs := [("frontmatter", "C-24.5", 173), ("frontmatter", "C-24.5", 173)], defRefs := [] }
-theorem instr_11040_internal : internalFaults instr_11040 = [] := by decide
-theorem instr_11040_external : externalFaults chaptersFR instr_11040 = [] := by decide
-theorem instr_11040_defrefs : defRefFaults instr_11040 = [] := by decide
-
-def instr_11041 : Instr := { chapter := "TR/2019-126", title := "Décret désignant le ministre de l’Emploi et du Développement social à titre de ministre fédéral visé par le terme « ministre » figurant dans cette loi", sections := [], defs := [], internalRefs := [], externalRefs := [("frontmatter", "C-3.5", 193), ("frontmatter", "C-3.5", 193)], defRefs := [] }
-theorem instr_11041_internal : internalFaults instr_11041 = [] := by decide
-theorem instr_11041_external : externalFaults chaptersFR instr_11041 = [] := by decide
-theorem instr_11041_defrefs : defRefFaults instr_11041 = [] := by decide
-
-def instr_11042 : Instr := { chapter := "TR/2019-127", title := "Décret chargeant le ministre du Patrimoine canadien de l’application de cette loi en ce qui a trait au sport", sections := [], defs := [], internalRefs := [], externalRefs := [("frontmatter", "P-13.4", 697)], defRefs := [] }
-theorem instr_11042_internal : internalFaults instr_11042 = [] := by decide
-theorem instr_11042_external : externalFaults chaptersFR instr_11042 = [] := by decide
-theorem instr_11042_defrefs : defRefFaults instr_11042 = [] := by decide
-
-def instr_11043 : Instr := { chapter := "TR/2019-128", title := "Décret désignant le ministre d’État (Gouvernement numérique) à titre de ministre pour l’application de cette loi", sections := [], defs := [], internalRefs := [], externalRefs := [("frontmatter", "S-8.9", 872)], defRefs := [] }
-theorem instr_11043_internal : internalFaults instr_11043 = [] := by decide
-theorem instr_11043_external : externalFaults chaptersFR instr_11043 = [] := by decide
-theorem instr_11043_defrefs : defRefFaults instr_11043 = [] := by decide
-
-def instr_11044 : Instr := { chapter := "TR/2019-129", title := "Décret (1) chargeant le ministre du Commerce international de l’application de la Loi sur la Banque de développement du Canada; (2) nommant le ministre du Commerce international à titre de ministre de tutelle de la Banque de développement du Canada pour l’application de la Loi sur la gestion des finances publiques", sections := [], defs := [], internalRefs := [], externalRefs := [("frontmatter", "B-9.9", 87), ("frontmatter", "F-11", 383)], defRefs := [] }
-theorem instr_11044_internal : internalFaults instr_11044 = [] := by decide
-theorem instr_11044_external : externalFaults chaptersFR instr_11044 = [] := by decide
-theorem instr_11044_defrefs : defRefFaults instr_11044 = [] := by decide
-
-def instr_11045 : Instr := { chapter := "TR/2019-13", title := "Décret concernant la Liste des espèces en péril (renvoi au COSEPAC)", sections := [], defs := [], internalRefs := [], externalRefs := [("frontmatter", "S-15.3", 830), ("frontmatter", "S-15.3", 830), ("frontmatter", "S-15.3", 830)], defRefs := [] }
-theorem instr_11045_internal : internalFaults instr_11045 = [] := by decide
-theorem instr_11045_external : externalFaults chaptersFR instr_11045 = [] := by decide
-theorem instr_11045_defrefs : defRefFaults instr_11045 = [] := by decide
-
-def instr_11046 : Instr := { chapter := "TR/2019-130", title := "Décret de transfert d’attributions", sections := [], defs := [], internalRefs := [], externalRefs := [("frontmatter", "P-34", 752), ("frontmatter", "P-34", 752), ("frontmatter", "C-23.3", 168), ("frontmatter", "O-3.01", 678)], defRefs := [] }
-theorem instr_11046_internal : internalFaults instr_11046 = [] := by decide
-theorem instr_11046_external : externalFaults chaptersFR instr_11046 = [] := by decide
-theorem instr_11046_defrefs : defRefFaults instr_11046 = [] := by decide
-
-def instr_11047 : Instr := { chapter := "TR/2019-131", title := "Décret de transfert d’attributions", sections := [], defs := [], internalRefs := [], externalRefs := [("frontmatter", "P-34", 752), ("frontmatter", "P-34", 752)], defRefs := [] }
-theorem instr_11047_internal : internalFaults instr_11047 = [] := by decide
-theorem instr_11047_external : externalFaults chaptersFR instr_11047 = [] := by decide
-theorem instr_11047_defrefs : defRefFaults instr_11047 = [] := by decide
-
-def instr_11048 : Instr := { chapter := "TR/2019-132", title := "Décret de transfert d’attributions", sections := [], defs := [], internalRefs := [], externalRefs := [("frontmatter", "P-34", 752), ("frontmatter", "P-34", 752)], defRefs := [] }
-theorem instr_11048_internal : internalFaults instr_11048 = [] := by decide
-theorem instr_11048_external : externalFaults chaptersFR instr_11048 = [] := by decide
-theorem instr_11048_defrefs : defRefFaults instr_11048 = [] := by decide
-
-def instr_11049 : Instr := { chapter := "TR/2019-133", title := "Décret chargeant le ministre de la Famille, des Enfants et du Développement social de l’application de cette loi", sections := [], defs := [], internalRefs := [], externalRefs := [("frontmatter", "C-7", 293)], defRefs := [] }
-theorem instr_11049_internal : internalFaults instr_11049 = [] := by decide
-theorem instr_11049_external : externalFaults chaptersFR instr_11049 = [] := by decide
-theorem instr_11049_defrefs : defRefFaults instr_11049 = [] := by decide
-
-def instr_11050 : Instr := { chapter := "TR/2019-134", title := "Décret de transfert d’attributions", sections := [], defs := [], internalRefs := [], externalRefs := [("frontmatter", "P-34", 752), ("frontmatter", "P-34", 752)], defRefs := [] }
-theorem instr_11050_internal : internalFaults instr_11050 = [] := by decide
-theorem instr_11050_external : externalFaults chaptersFR instr_11050 = [] := by decide
-theorem instr_11050_defrefs : defRefFaults instr_11050 = [] := by decide
-
-def instr_11051 : Instr := { chapter := "TR/2019-22", title := "Décret (1) abrogeant le décret C.P. 2018-1200 du 25 septembre 2018; (2) désignant la ministre des Institutions démocratiques à titre de ministre visé par ce terme dans la loi", sections := [], defs := [], internalRefs := [], externalRefs := [("frontmatter", "P-33.35", 748)], defRefs := [] }
-theorem instr_11051_internal : internalFaults instr_11051 = [] := by decide
-theorem instr_11051_external : externalFaults chaptersFR instr_11051 = [] := by decide
-theorem instr_11051_defrefs : defRefFaults instr_11051 = [] := by decide
-
-def instr_11052 : Instr := { chapter := "TR/2019-23", title := "Décret (1) abrogeant le décret C.P. 2018-1201 du 25 septembre 2018; (2) chargeant la ministre des Institutions démocratiques de l’application de la loi", sections := [], defs := [], internalRefs := [], externalRefs := [("frontmatter", "P-33.3", 747)], defRefs := [] }
-theorem instr_11052_internal : internalFaults instr_11052 = [] := by decide
-theorem instr_11052_external : externalFaults chaptersFR instr_11052 = [] := by decide
-theorem instr_11052_defrefs : defRefFaults instr_11052 = [] := by decide
-
-def instr_11053 : Instr := { chapter := "TR/2019-24", title := "Décret déclarant inaliénables certaines parcelles territoriales au Nunavut (île Hans)", sections := [{ ctx := "body", label := "1", subs := [] }, { ctx := "body", label := "2", subs := [] }], defs := [], internalRefs := [], externalRefs := [("frontmatter", "T-7", 908), ("frontmatter", "T-7", 908), ("frontmatter", "TR/2019-24", 5178)], defRefs := [] }
-theorem instr_11053_internal : internalFaults instr_11053 = [] := by decide
-theorem instr_11053_external : externalFaults chaptersFR instr_11053 = [] := by decide
-theorem instr_11053_defrefs : defRefFaults instr_11053 = [] := by decide
-
-def instr_11054 : Instr := { chapter := "TR/2019-29", title := "Décret déclarant inaliénables certaines parcelles territoriales au Nunavut (région de Kivalliq)", sections := [], defs := [], internalRefs := [], externalRefs := [("frontmatter", "T-7", 908)], defRefs := [] }
-theorem instr_11054_internal : internalFaults instr_11054 = [] := by decide
-theorem instr_11054_external : externalFaults chaptersFR instr_11054 = [] := by decide
-theorem instr_11054_defrefs : defRefFaults instr_11054 = [] := by decide
-
-def instr_11055 : Instr := { chapter := "TR/2019-33", title := "Décret désignant certains membres du Conseil privé de la Reine pour le Canada à titre de ministre chargé de l’application de cette loi et de certains articles de cette loi dans certaines circonstances : (1) le ministre de la Sécurité publique et de la Protection civile; (2) le ministre des Transports; (3) le ministre des Affaires étrangères", sections := [], defs := [], internalRefs := [], externalRefs := [("frontmatter", "P-19.32", 717), ("frontmatter", "P-19.32", 717)], defRefs := [] }
-theorem instr_11055_internal : internalFaults instr_11055 = [] := by decide
-theorem instr_11055_external : externalFaults chaptersFR instr_11055 = [] := by decide
-theorem instr_11055_defrefs : defRefFaults instr_11055 = [] := by decide
-
-def instr_11056 : Instr := { chapter := "TR/2019-51", title := "Décret de remise visant les frais administratifs fédéraux payés ou à payer par le Yukon et les Territoires du Nord-Ouest", sections := [], defs := [], internalRefs := [], externalRefs := [("frontmatter", "F-11", 383), ("frontmatter", "F-11", 383), ("frontmatter", "", 5874), ("frontmatter", "", 5874)], defRefs := [] }
-theorem instr_11056_internal : internalFaults instr_11056 = [] := by decide
-theorem instr_11056_external : externalFaults chaptersFR instr_11056 = [("frontmatter", ""), ("frontmatter", "")] := by decide
-theorem instr_11056_defrefs : defRefFaults instr_11056 = [] := by decide
-
-def instr_11057 : Instr := { chapter := "TR/2019-52", title := "Décret de remise des paiements de stabilisation versés en trop à certaines provinces sous le régime de la Loi sur les arrangements fiscaux entre le gouvernement fédéral et les provinces", sections := [{ ctx := "body", label := "1", subs := [] }, { ctx := "body", label := "2", subs := [] }], defs := [], internalRefs := [], externalRefs := [("frontmatter", "F-11", 383), ("frontmatter", "F-11", 383), ("frontmatter", "TR/2019-52", 5182), ("body:1", "F-7.8", 427)], defRefs := [] }
-theorem instr_11057_internal : internalFaults instr_11057 = [] := by decide
-theorem instr_11057_external : externalFaults chaptersFR instr_11057 = [] := by decide
-theorem instr_11057_defrefs : defRefFaults instr_11057 = [] := by decide
-
-def instr_11058 : Instr := { chapter := "TR/2019-56", title := "Décret désignant le ministre de l’Emploi et du Développement social, membre du Conseil privé de la Reine pour le Canada, à titre de ministre chargé de l’application de cette loi", sections := [], defs := [], internalRefs := [], externalRefs := [("frontmatter", "A-0.6", 0)], defRefs := [] }
-theorem instr_11058_internal : internalFaults instr_11058 = [] := by decide
-theorem instr_11058_external : externalFaults chaptersFR instr_11058 = [] := by decide
-theorem instr_11058_defrefs : defRefFaults instr_11058 = [] := by decide
-
-def instr_11059 : Instr := { chapter := "TR/2019-57", title := "Décret chargeant le ministre de l’Emploi et du Développement social de l’administration de l’Organisation canadienne d’élaboration des normes d’accessibilité pour l’application de cette loi", sections := [], defs := [], internalRefs := [], externalRefs := [("frontmatter", "F-11", 383), ("frontmatter", "F-11", 383), ("frontmatter", "F-11", 383)], defRefs := [("frontmatter", "ministre compétent", 0)] }
-theorem instr_11059_internal : internalFaults instr_11059 = [] := by decide
-theorem instr_11059_external : externalFaults chaptersFR instr_11059 = [] := by decide
-theorem instr_11059_defrefs : defRefFaults instr_11059 = [("frontmatter", "ministre compétent")] := by decide
-
-def instr_11060 : Instr := { chapter := "TR/2019-59", title := "Décret désignant le ministre de l’Emploi et du Développement social, membre du Conseil privé de la Reine pour le Canada, à titre de ministre chargé de l’application de cette loi", sections := [], defs := [], internalRefs := [], externalRefs := [("frontmatter", "P-16.81", 712)], defRefs := [] }
-theorem instr_11060_internal : internalFaults instr_11060 = [] := by decide
-theorem instr_11060_external : externalFaults chaptersFR instr_11060 = [] := by decide
-theorem instr_11060_defrefs : defRefFaults instr_11060 = [] := by decide
-
-def instr_11061 : Instr := { chapter := "TR/2019-60", title := "Décret désignant la ministre des Travaux publics et des Services gouvernementaux, membre du Conseil privé de la Reine pour le Canada, à titre de ministre chargé de l’application de cette loi", sections := [], defs := [], internalRefs := [], externalRefs := [("frontmatter", "F-7.7", 426), ("frontmatter", "F-7.7", 426)], defRefs := [] }
-theorem instr_11061_internal : internalFaults instr_11061 = [] := by decide
-theorem instr_11061_external : externalFaults chaptersFR instr_11061 = [] := by decide
-theorem instr_11061_defrefs : defRefFaults instr_11061 = [] := by decide
-
-def instr_11062 : Instr := { chapter := "TR/2019-61", title := "Décret désignant le ministre de la Citoyenneté et de l’Immigration à titre de ministre fédéral visé par le terme « ministre » figurant dans cette loi", sections := [], defs := [], internalRefs := [], externalRefs := [("frontmatter", "C-33.6", 210), ("frontmatter", "C-33.6", 210)], defRefs := [] }
-theorem instr_11062_internal : internalFaults instr_11062 = [] := by decide
-theorem instr_11062_external : externalFaults chaptersFR instr_11062 = [] := by decide
-theorem instr_11062_defrefs : defRefFaults instr_11062 = [] := by decide
-
-def instr_11063 : Instr := { chapter := "TR/2019-63", title := "Décret désignant le ministre de l’Emploi et du Développement social, membre du Conseil privé de la Reine pour le Canada, à titre de ministre chargé de l’application de cette loi", sections := [], defs := [], internalRefs := [], externalRefs := [("frontmatter", "N-11.2", 598)], defRefs := [] }
-theorem instr_11063_internal : internalFaults instr_11063 = [] := by decide
-theorem instr_11063_external : externalFaults chaptersFR instr_11063 = [] := by decide
-theorem instr_11063_defrefs : defRefFaults instr_11063 = [] := by decide
-
-def instr_11064 : Instr := { chapter := "TR/2019-65", title := "Décret chargeant le ministre des Ressources naturelles, membre du Conseil privé de la Reine pour le Canada, de l’application des deux lois", sections := [], defs := [], internalRefs := [], externalRefs := [("frontmatter", "C-15.1", 137), ("frontmatter", "F-11", 383), ("frontmatter", "C-15.1", 137), ("frontmatter", "F-11", 383), ("frontmatter", "C-15.1", 137), ("frontmatter", "F-11", 383)], defRefs := [("frontmatter", "ministre compétent", 0)] }
-theorem instr_11064_internal : internalFaults instr_11064 = [] := by decide
-theorem instr_11064_external : externalFaults chaptersFR instr_11064 = [] := by decide
-theorem instr_11064_defrefs : defRefFaults instr_11064 = [("frontmatter", "ministre compétent")] := by decide
-
-def instr_11065 : Instr := { chapter := "TR/2019-66", title := "Décret concernant la Liste des espèces en péril (décisions de ne pas inscrire certaines espèces)", sections := [], defs := [], internalRefs := [], externalRefs := [("frontmatter", "S-15.3", 830), ("frontmatter", "S-15.3", 830)], defRefs := [] }
-theorem instr_11065_internal : internalFaults instr_11065 = [] := by decide
-theorem instr_11065_external : externalFaults chaptersFR instr_11065 = [] := by decide
-theorem instr_11065_defrefs : defRefFaults instr_11065 = [] := by decide
-
-def instr_11066 : Instr := { chapter := "TR/2019-68", title := "Décret désignant le premier ministre à titre de ministre chargé de l’application de cette loi", sections := [], defs := [], internalRefs := [], externalRefs := [("frontmatter", "N-16.62", 615), ("frontmatter", "N-16.62", 615)], defRefs := [] }
-theorem instr_11066_internal : internalFaults instr_11066 = [] := by decide
-theorem instr_11066_external : externalFaults chaptersFR instr_11066 = [] := by decide
-theorem instr_11066_defrefs : defRefFaults instr_11066 = [] := by decide
-
-def instr_11067 : Instr := { chapter := "TR/2019-69", title := "Décret désignant le premier ministre à titre de ministre chargé de l’application de cette loi", sections := [], defs := [], internalRefs := [], externalRefs := [("frontmatter", "I-14.85", 482), ("frontmatter", "I-14.85", 482)], defRefs := [] }
-theorem instr_11067_internal : internalFaults instr_11067 = [] := by decide
-theorem instr_11067_external : externalFaults chaptersFR instr_11067 = [] := by decide
-theorem instr_11067_defrefs : defRefFaults instr_11067 = [] := by decide
-
-def instr_11068 : Instr := { chapter := "TR/2019-72", title := "Décret accusant réception des évaluations faites conformément au paragraphe 28(1) de la Loi", sections := [], defs := [], internalRefs := [], externalRefs := [("frontmatter", "S-15.3", 830), ("frontmatter", "S-15.3", 830)], defRefs := [] }
-theorem instr_11068_internal : internalFaults instr_11068 = [] := by decide
-theorem instr_11068_external : externalFaults chaptersFR instr_11068 = [] := by decide
-theorem instr_11068_defrefs : defRefFaults instr_11068 = [] := by decide
-
-def instr_11069 : Instr := { chapter := "TR/2019-75", title := "Décret de transfert d’attributions", sections := [], defs := [], internalRefs := [], externalRefs := [("frontmatter", "P-34", 752), ("frontmatter", "P-34", 752)], defRefs := [] }
-theorem instr_11069_internal : internalFaults instr_11069 = [] := by decide
-theorem instr_11069_external : externalFaults chaptersFR instr_11069 = [] := by decide
-theorem instr_11069_defrefs : defRefFaults instr_11069 = [] := by decide
-
-def instr_11070 : Instr := { chapter := "TR/2019-89", title := "Proclamation désignant l’entrée en vigueur de la partie III", sections := [], defs := [], internalRefs := [], externalRefs := [("frontmatter", "P-1.3", 691), ("frontmatter", "P-1.3", 691), ("frontmatter", "P-1.3", 691), ("frontmatter", "P-1.3", 691)], defRefs := [] }
-theorem instr_11070_internal : internalFaults instr_11070 = [] := by decide
-theorem instr_11070_external : externalFaults chaptersFR instr_11070 = [] := by decide
-theorem instr_11070_defrefs : defRefFaults instr_11070 = [] := by decide
-
-def instr_11071 : Instr := { chapter := "TR/2020-12", title := "Décret accusant réception des évaluations faites conformément au paragraphe 23(1) de la Loi", sections := [], defs := [], internalRefs := [], externalRefs := [("frontmatter", "S-15.3", 830), ("frontmatter", "S-15.3", 830)], defRefs := [] }
-theorem instr_11071_internal : internalFaults instr_11071 = [] := by decide
-theorem instr_11071_external : externalFaults chaptersFR instr_11071 = [] := by decide
-theorem instr_11071_defrefs : defRefFaults instr_11071 = [] := by decide
-
-def instr_11072 : Instr := { chapter := "TR/2020-23", title := "Décret chargeant la ministre d’État (Diversité et Inclusion et Jeunesse) de l’application de cette loi", sections := [], defs := [], internalRefs := [], externalRefs := [("frontmatter", "C-18.7", 154)], defRefs := [] }
-theorem instr_11072_internal : internalFaults instr_11072 = [] := by decide
-theorem instr_11072_external : externalFaults chaptersFR instr_11072 = [] := by decide
-theorem instr_11072_defrefs : defRefFaults instr_11072 = [] := by decide
-
-def instr_11073 : Instr := { chapter := "TR/2020-24", title := "Décret désignant la ministre du Travail à titre de ministre chargé de l’application de cette loi", sections := [], defs := [], internalRefs := [], externalRefs := [("frontmatter", "P-4.2", 757), ("frontmatter", "P-4.2", 757)], defRefs := [] }
-theorem instr_11073_internal : internalFaults instr_11073 = [] := by decide
-theorem instr_11073_external : externalFaults chaptersFR instr_11073 = [] := by decide
-theorem instr_11073_defrefs : defRefFaults instr_11073 = [] := by decide
-
-def instr_11074 : Instr := { chapter := "TR/2020-25", title := "Décret désignant le ministre de l’Industrie à titre de ministre fédéral chargé de l’application de cette loi", sections := [], defs := [], internalRefs := [], externalRefs := [("frontmatter", "C-33.7", 211), ("frontmatter", "C-33.7", 211)], defRefs := [] }
-theorem instr_11074_internal : internalFaults instr_11074 = [] := by decide
-theorem instr_11074_external : externalFaults chaptersFR instr_11074 = [] := by decide
-theorem instr_11074_defrefs : defRefFaults instr_11074 = [] := by decide
-
-def instr_11075 : Instr := { chapter := "TR/2020-28", title := "Décret désignant le ministre de la Famille, des Enfants et du Développement social à titre de ministre chargé de l’application de cette loi", sections := [], defs := [], internalRefs := [], externalRefs := [("frontmatter", "P-16.81", 712)], defRefs := [] }
-theorem instr_11075_internal : internalFaults instr_11075 = [] := by decide
-theorem instr_11075_external : externalFaults chaptersFR instr_11075 = [] := by decide
-theorem instr_11075_defrefs : defRefFaults instr_11075 = [] := by decide
-
-def instr_11076 : Instr := { chapter := "TR/2020-29", title := "Décret chargeant le ministre de la Famille, des Enfants et du Développement social de l’application de cette loi", sections := [], defs := [], internalRefs := [], externalRefs := [("frontmatter", "N-11", 600)], defRefs := [] }
-theorem instr_11076_internal : internalFaults instr_11076 = [] := by decide
-theorem instr_11076_external : externalFaults chaptersFR instr_11076 = [] := by decide
-theorem instr_11076_defrefs : defRefFaults instr_11076 = [] := by decide
-
-def instr_11077 : Instr := { chapter := "TR/2020-30", title := "Décret désignant le ministre de la Famille, des Enfants et du Développement social à titre de ministre visé par le terme « ministre » figurant dans cette loi", sections := [], defs := [], internalRefs := [], externalRefs := [("frontmatter", "N-11.2", 598)], defRefs := [] }
-theorem instr_11077_internal : internalFaults instr_11077 = [] := by decide
-theorem instr_11077_external : externalFaults chaptersFR instr_11077 = [] := by decide
-theorem instr_11077_defrefs : defRefFaults instr_11077 = [] := by decide
-
-def instr_11078 : Instr := { chapter := "TR/2020-37", title := "Décret de remise des droits de licence de la partie I payés ou à payer par les titulaires de licences de radiodiffusion", sections := [], defs := [], internalRefs := [], externalRefs := [("frontmatter", "F-11", 383), ("frontmatter", "F-11", 383), ("frontmatter", "DORS/97-144", 4366)], defRefs := [] }
-theorem instr_11078_internal : internalFaults instr_11078 = [] := by decide
-theorem instr_11078_external : externalFaults chaptersFR instr_11078 = [] := by decide
-theorem instr_11078_defrefs : defRefFaults instr_11078 = [] := by decide
-
-def instr_11079 : Instr := { chapter := "TR/2020-41", title := "Décret de remise visant des baux et des permis d’occupation non résidentiels sous la gestion de l’Agence Parcs Canada", sections := [{ ctx := "body", label := "1", subs := ["ss:(1)", "p:a)", "p:b)", "p:c)", "sp:(i)", "sp:(ii)", "p:d)", "p:e)", "p:f)", "sp:(i)", "sp:(ii)", "ss:(2)", "ss:(3)", "p:a)", "sp:(i)", "sp:(ii)", "p:b)", "p:c)"] }], defs := [], internalRefs := [], externalRefs := [("frontmatter", "F-11", 383), ("frontmatter", "F-11", 383), ("frontmatter", "TR/2020-41", 5204), ("body:1", "DORS/92-25", 3962), ("body:1", "DORS/92-25", 3962), ("body:1", "DORS/92-25", 3962), ("body:1", "DORS/92-502", 4021), ("body:1", "R-8.55", 806)], defRefs := [] }
-theorem instr_11079_internal : internalFaults instr_11079 = [] := by decide
-theorem instr_11079_external : externalFaults chaptersFR instr_11079 = [] := by decide
-theorem instr_11079_defrefs : defRefFaults instr_11079 = [] := by decide
-
-def instr_11080 : Instr := { chapter := "TR/2020-50", title := "Décret de remise des frais payés pour la prestation de services liés à l’évaluation du ministère de l’Emploi et du Développement social", sections := [{ ctx := "body", label := "1", subs := ["p:a)", "p:b)", "p:c)", "p:d)"] }, { ctx := "body", label := "2", subs := [] }], defs := [], internalRefs := [], externalRefs := [("frontmatter", "F-11", 383), ("frontmatter", "F-11", 383), ("frontmatter", "TR/2020-50", 5205), ("body:1", "DORS/2002-227", 1770)], defRefs := [] }
-theorem instr_11080_internal : internalFaults instr_11080 = [] := by decide
-theorem instr_11080_external : externalFaults chaptersFR instr_11080 = [] := by decide
-theorem instr_11080_defrefs : defRefFaults instr_11080 = [] := by decide
-
-def instr_11081 : Instr := { chapter := "TR/2020-53", title := "Décret de transfert d’attributions", sections := [], defs := [], internalRefs := [], externalRefs := [("frontmatter", "P-34", 752), ("frontmatter", "P-34", 752)], defRefs := [] }
-theorem instr_11081_internal : internalFaults instr_11081 = [] := by decide
-theorem instr_11081_external : externalFaults chaptersFR instr_11081 = [] := by decide
-theorem instr_11081_defrefs : defRefFaults instr_11081 = [] := by decide
-
-def instr_11082 : Instr := { chapter := "TR/2020-54", title := "Décret désignant la ministre du Commerce international à titre de ministre chargée de l’application de cette loi", sections := [], defs := [], internalRefs := [], externalRefs := [("frontmatter", "C-10.65", 122), ("frontmatter", "C-10.65", 122)], defRefs := [] }
-theorem instr_11082_internal : internalFaults instr_11082 = [] := by decide
-theorem instr_11082_external : externalFaults chaptersFR instr_11082 = [] := by decide
-theorem instr_11082_defrefs : defRefFaults instr_11082 = [] := by decide
-
-def instr_11083 : Instr := { chapter := "TR/2020-61", title := "Décret accusant réception des évaluations faites conformément au paragraphe 23(1) de la Loi", sections := [], defs := [], internalRefs := [], externalRefs := [("frontmatter", "S-15.3", 830), ("frontmatter", "S-15.3", 830)], defRefs := [] }
-theorem instr_11083_internal : internalFaults instr_11083 = [] := by decide
-theorem instr_11083_external : externalFaults chaptersFR instr_11083 = [] := by decide
-theorem instr_11083_defrefs : defRefFaults instr_11083 = [] := by decide
-
-def instr_11084 : Instr := { chapter := "TR/2020-65", title := "Décret de transfert d’attributions", sections := [], defs := [], internalRefs := [], externalRefs := [("frontmatter", "P-34", 752), ("frontmatter", "P-34", 752)], defRefs := [] }
-theorem instr_11084_internal : internalFaults instr_11084 = [] := by decide
-theorem instr_11084_external : externalFaults chaptersFR instr_11084 = [] := by decide
-theorem instr_11084_defrefs : defRefFaults instr_11084 = [] := by decide
-
-def instr_11085 : Instr := { chapter := "TR/2020-67", title := "Décret désignant le président du Conseil privé de la Reine pour le Canada à titre de ministre chargé de l’application de cette loi", sections := [], defs := [], internalRefs := [], externalRefs := [("frontmatter", "C-17.15", 145)], defRefs := [] }
-theorem instr_11085_internal : internalFaults instr_11085 = [] := by decide
-theorem instr_11085_external : externalFaults chaptersFR instr_11085 = [] := by decide
-theorem instr_11085_defrefs : defRefFaults instr_11085 = [] := by decide
-
-def instr_11086 : Instr := { chapter := "TR/2020-70", title := "Décret désignant la commission appelée l’Enquête publique conjointe sur la tragédie d’avril 2020 en Nouvelle-Écosse comme ministère pour l’application de cette loi", sections := [], defs := [], internalRefs := [], externalRefs := [("frontmatter", "F-11", 383), ("frontmatter", "F-11", 383), ("frontmatter", "F-11", 383)], defRefs := [("frontmatter", "ministère", 0), ("frontmatter", "ministre compétent", 0)] }
-theorem instr_11086_internal : internalFaults instr_11086 = [] := by decide
-theorem instr_11086_external : externalFaults chaptersFR instr_11086 = [] := by decide
-theorem instr_11086_defrefs : defRefFaults instr_11086 = [("frontmatter", "ministère"), ("frontmatter", "ministre compétent")] := by decide
-
-def instr_11087 : Instr := { chapter := "TR/2020-77", title := "Décret de remise visant les droits de licence de la partie II payés ou à payer en application du Règlement de 1997 sur les droits de licence de radiodiffusion", sections := [{ ctx := "body", label := "1", subs := [] }, { ctx := "body", label := "2", subs := ["p:a)", "p:b)", "p:c)"] }], defs := [], internalRefs := [], externalRefs := [("frontmatter", "F-11", 383), ("frontmatter", "F-11", 383), ("frontmatter", "TR/2020-77", 5212), ("body:1", "DORS/86-982", 3626), ("body:1", "DORS/87-49", 3662), ("body:1", "DORS/2017-159", 2716), ("body:1", "DORS/97-144", 4366), ("body:2", "B-9.01", 59)], defRefs := [("body:1", "titulaire", 0)] }
-theorem instr_11087_internal : internalFaults instr_11087 = [] := by decide
-theorem instr_11087_external : externalFaults chaptersFR instr_11087 = [] := by decide
-theorem instr_11087_defrefs : defRefFaults instr_11087 = [("body:1", "titulaire")] := by decide
-
-def instr_11088 : Instr := { chapter := "TR/2021-17", title := "Proclamation demandant de faire du 29 janvier de chaque année la Journée nationale de commémoration de l’attentat à la mosquée de Québec et d’action contre l’islamophobie", sections := [], defs := [], internalRefs := [], externalRefs := [], defRefs := [] }
-theorem instr_11088_internal : internalFaults instr_11088 = [] := by decide
-theorem instr_11088_external : externalFaults chaptersFR instr_11088 = [] := by decide
-theorem instr_11088_defrefs : defRefFaults instr_11088 = [] := by decide
-
-def instr_11089 : Instr := { chapter := "TR/2021-18", title := "Proclamation demandant au peuple canadien de faire du 17 avril 2021 un jour de deuil à la mémoire de feu Son Altesse Royale le prince Philip, duc d’Édimbourg, qui est décédé le 9 avril 2021", sections := [], defs := [], internalRefs := [], externalRefs := [], defRefs := [] }
-theorem instr_11089_internal : internalFaults instr_11089 = [] := by decide
-theorem instr_11089_external : externalFaults chaptersFR instr_11089 = [] := by decide
-theorem instr_11089_defrefs : defRefFaults instr_11089 = [] := by decide
-
-def instr_11090 : Instr := { chapter := "TR/2021-19", title := "Décret de remise visant la prestation canadienne d’urgence et la prestation d’assurance-emploi d’urgence", sections := [{ ctx := "body", label := "1", subs := ["ss:(1)", "p:a)", "p:b)", "ss:(2)"] }, { ctx := "body", label := "2", subs := ["ss:(1)", "p:a)", "p:b)", "ss:(2)"] }, { ctx := "body", label := "3", subs := [] }], defs := [], internalRefs := [], externalRefs := [("frontmatter", "F-11", 383), ("frontmatter", "F-11", 383), ("frontmatter", "", 5874), ("body:1", "C-3.7", 197), ("body:1", "I-3.3", 505), ("body:2", "E-5.6", 355), ("body:2", "I-3.3", 505)], defRefs := [("body:1", "travailleur", 0)] }
-theorem instr_11090_internal : internalFaults instr_11090 = [] := by decide
-theorem instr_11090_external : externalFaults chaptersFR instr_11090 = [("frontmatter", "")] := by decide
-theorem instr_11090_defrefs : defRefFaults instr_11090 = [("body:1", "travailleur")] := by decide
-
-def instr_11091 : Instr := { chapter := "TR/2021-2", title := "Proclamation demandant de faire du 8 janvier de chaque année la Journée nationale de commémoration des victimes de catastrophes aériennes", sections := [], defs := [], internalRefs := [], externalRefs := [], defRefs := [] }
-theorem instr_11091_internal : internalFaults instr_11091 = [] := by decide
-theorem instr_11091_external : externalFaults chaptersFR instr_11091 = [] := by decide
-theorem instr_11091_defrefs : defRefFaults instr_11091 = [] := by decide
-
-def instr_11092 : Instr := { chapter := "TR/2021-20", title := "Décret de remise de certains droits relatifs à la délivrance de passeports (feux de forêt en Colombie-Britannique en 2017)", sections := [{ ctx := "body", label := "1", subs := [] }, { ctx := "body", label := "2", subs := ["ss:(1)", "ss:(2)", "p:a)", "p:b)", "p:c)", "p:d)", "sp:(i)", "sp:(ii)", "p:e)"] }], defs := [], internalRefs := [], externalRefs := [("frontmatter", "F-11", 383), ("frontmatter", "F-11", 383), ("frontmatter", "", 5874), ("body:1", "TR/81-86", 5498), ("body:2", "DORS/2012-253", 2434), ("body:2", "DORS/95-538", 4282), ("body:2", "TR/81-86", 5498), ("body:2", "DORS/2012-253", 2434)], defRefs := [("body:1", "passeport", 0), ("body:1", "passeport", 0)] }
-theorem instr_11092_internal : internalFaults instr_11092 = [] := by decide
-theorem instr_11092_external : externalFaults chaptersFR instr_11092 = [("frontmatter", "")] := by decide
-theorem instr_11092_defrefs : defRefFaults instr_11092 = [("body:1", "passeport"), ("body:1", "passeport")] := by decide
-
-def instr_11093 : Instr := { chapter := "TR/2021-21", title := "Décret de remise visant certains frais ou droits de délivrance ou de remplacement de documents d’identité ou de documents de voyage (écrasement du vol PS752 d’Ukraine International Airlines)", sections := [{ ctx := "body", label := "1", subs := [] }, { ctx := "body", label := "2", subs := ["p:a)", "p:b)", "p:c)", "p:d)", "p:e)"] }, { ctx := "body", label := "3", subs := ["p:a)", "p:b)", "p:c)"] }], defs := [], internalRefs := [], externalRefs := [("frontmatter", "F-11", 383), ("frontmatter", "F-11", 383), ("frontmatter", "TR/2021-21", 5218), ("body:2", "DORS/2012-253", 2434), ("body:2", "DORS/95-538", 4282), ("body:2", "DORS/93-246", 4063), ("body:2", "DORS/2002-227", 1770), ("body:2", "DORS/2002-227", 1770), ("body:3", "DORS/2012-253", 2434)], defRefs := [("body:1", "titre de voyage de réfugié", 0)] }
-theorem instr_11093_internal : internalFaults instr_11093 = [] := by decide
-theorem instr_11093_external : externalFaults chaptersFR instr_11093 = [] := by decide
-theorem instr_11093_defrefs : defRefFaults instr_11093 = [("body:1", "titre de voyage de réfugié")] := by decide
-
-def instr_11094 : Instr := { chapter := "TR/2021-22", title := "Décret de remise visant certains droits pour les services de documents de voyage et les services consulaires (pandémie COVID-19)", sections := [{ ctx := "body", label := "1", subs := [] }, { ctx := "body", label := "2", subs := ["ss:(1)", "ss:(2)", "p:a)", "p:b)"] }, { ctx := "body", label := "3", subs := ["ss:(1)", "ss:(2)", "p:a)", "p:b)", "p:c)", "p:d)"] }], defs := [], internalRefs := [], externalRefs := [("frontmatter", "F-11", 383), ("frontmatter", "F-11", 383), ("frontmatter", "", 5874), ("body:2", "DORS/2012-253", 2434), ("body:2", "DORS/95-538", 4282), ("body:3", "DORS/2012-253", 2434), ("body:3", "DORS/95-538", 4282), ("body:3", "DORS/2012-253", 2434)], defRefs := [("body:1", "titre de voyage de réfugié", 0)] }
-theorem instr_11094_internal : internalFaults instr_11094 = [] := by decide
-theorem instr_11094_external : externalFaults chaptersFR instr_11094 = [("frontmatter", "")] := by decide
-theorem instr_11094_defrefs : defRefFaults instr_11094 = [("body:1", "titre de voyage de réfugié")] := by decide
-
-def instr_11095 : Instr := { chapter := "TR/2021-23", title := "Décret de remise visant certains frais ou droits de remplacement de documents d’identité ou de documents de voyage (noms récupérés)", sections := [{ ctx := "body", label := "1", subs := [] }, { ctx := "body", label := "2", subs := ["p:a)", "p:b)", "p:c)", "p:d)", "p:e)", "p:f)"] }, { ctx := "body", label := "3", subs := ["p:a)", "p:b)", "p:c)", "p:d)", "p:e)", "p:f)"] }, { ctx := "body", label := "4", subs := ["p:a)", "p:b)", "p:c)", "p:d)", "p:e)", "sp:(i)", "sp:(ii)"] }, { ctx := "body", label := "5", subs := ["p:a)", "p:b)", "p:c)", "p:d)", "p:e)", "sp:(i)", "sp:(ii)"] }, { ctx := "body", label := "6", subs := [] }], defs := [], internalRefs := [], externalRefs := [("frontmatter", "F-11", 383), ("frontmatter", "F-11", 383), ("frontmatter", "TR/2021-23", 5220), ("body:2", "DORS/2012-253", 2434), ("body:3", "DORS/95-538", 4282), ("body:4", "DORS/2002-227", 1770), ("body:5", "DORS/93-246", 4063)], defRefs := [("body:1", "titre de voyage de réfugié", 0)] }
-theorem instr_11095_internal : internalFaults instr_11095 = [] := by decide
-theorem instr_11095_external : externalFaults chaptersFR instr_11095 = [] := by decide
-theorem instr_11095_defrefs : defRefFaults instr_11095 = [("body:1", "titre de voyage de réfugié")] := by decide
-
-def instr_11096 : Instr := { chapter := "TR/2021-24", title := "Décret de remise des frais ou des droits à l’égard de l’ajout d’une observation dans les titres de voyage, cartes de résident permanent et certificats de citoyenneté, ou de leur remplacement", sections := [{ ctx := "body", label := "1", subs := [] }, { ctx := "body", label := "2", subs := ["p:a)", "p:b)", "p:c)"] }, { ctx := "body", label := "3", subs := ["p:a)", "p:b)"] }, { ctx := "body", label := "4", subs := ["p:a)", "p:b)", "p:c)"] }, { ctx := "body", label := "5", subs := ["p:a)", "p:b)"] }, { ctx := "body", label := "6", subs := ["p:a)", "p:b)"] }, { ctx := "body", label := "7", subs := [] }], defs := [], internalRefs := [], externalRefs := [("frontmatter", "F-11", 383), ("frontmatter", "F-11", 383), ("frontmatter", "TR/2021-24", 5221), ("body:2", "DORS/2012-253", 2434), ("body:3", "DORS/2012-253", 2434), ("body:4", "DORS/95-538", 4282), ("body:5", "DORS/2002-227", 1770), ("body:6", "DORS/93-246", 4063)], defRefs := [("body:1", "titre de voyage de réfugié", 0)] }
-theorem instr_11096_internal : internalFaults instr_11096 = [] := by decide
-theorem instr_11096_external : externalFaults chaptersFR instr_11096 = [] := by decide
-theorem instr_11096_defrefs : defRefFaults instr_11096 = [("body:1", "titre de voyage de réfugié")] := by decide
-
-def instr_11097 : Instr := { chapter := "TR/2021-32", title := "Décret accusant réception de l’évaluation faite conformément au paragraphe 23(1) de la Loi", sections := [], defs := [], internalRefs := [], externalRefs := [("frontmatter", "S-15.3", 830), ("frontmatter", "S-15.3", 830)], defRefs := [] }
-theorem instr_11097_internal : internalFaults instr_11097 = [] := by decide
-theorem instr_11097_external : externalFaults chaptersFR instr_11097 = [] := by decide
-theorem instr_11097_defrefs : defRefFaults instr_11097 = [] := by decide
-
-def instr_11098 : Instr := { chapter := "TR/2021-33", title := "Décret concernant la Liste des espèces en péril (renvoi au COSEPAC)", sections := [], defs := [], internalRefs := [], externalRefs := [("frontmatter", "S-15.3", 830), ("frontmatter", "S-15.3", 830), ("frontmatter", "S-15.3", 830)], defRefs := [] }
-theorem instr_11098_internal : internalFaults instr_11098 = [] := by decide
-theorem instr_11098_external : externalFaults chaptersFR instr_11098 = [] := by decide
-theorem instr_11098_defrefs : defRefFaults instr_11098 = [] := by decide
-
-def instr_11099 : Instr := { chapter := "TR/2021-37", title := "Décret désignant le ministre de la Justice à titre de ministre chargé de l’application de cette loi", sections := [], defs := [], internalRefs := [], externalRefs := [("frontmatter", "U-2.2", 914), ("frontmatter", "U-2.2", 914)], defRefs := [] }
-theorem instr_11099_internal : internalFaults instr_11099 = [] := by decide
-theorem instr_11099_external : externalFaults chaptersFR instr_11099 = [] := by decide
-theorem instr_11099_defrefs : defRefFaults instr_11099 = [] := by decide
-
-def instr_11100 : Instr := { chapter := "TR/2021-38", title := "Décret acceptant la recommandation du ministre de la Sécurité publique et de la Protection civile voulant que chacune des entités inscrites demeure inscrite", sections := [], defs := [], internalRefs := [], externalRefs := [("frontmatter", "C-46", 244), ("frontmatter", "C-46", 244), ("frontmatter", "DORS/2002-284", 1786), ("frontmatter", "C-46", 244)], defRefs := [] }
-theorem instr_11100_internal : internalFaults instr_11100 = [] := by decide
-theorem instr_11100_external : externalFaults chaptersFR instr_11100 = [] := by decide
-theorem instr_11100_defrefs : defRefFaults instr_11100 = [] := by decide
-
-def instr_11101 : Instr := { chapter := "TR/2021-41", title := "Proclamation annonçant la nomination de la gouverneure générale", sections := [], defs := [], internalRefs := [], externalRefs := [], defRefs := [] }
-theorem instr_11101_internal : internalFaults instr_11101 = [] := by decide
-theorem instr_11101_external : externalFaults chaptersFR instr_11101 = [] := by decide
-theorem instr_11101_defrefs : defRefFaults instr_11101 = [] := by decide
-
-def instr_11102 : Instr := { chapter := "TR/2021-43", title := "Décret de transfert d’attributions", sections := [], defs := [], internalRefs := [], externalRefs := [("frontmatter", "P-34", 752), ("frontmatter", "P-34", 752)], defRefs := [] }
-theorem instr_11102_internal : internalFaults instr_11102 = [] := by decide
-theorem instr_11102_external : externalFaults chaptersFR instr_11102 = [] := by decide
-theorem instr_11102_defrefs : defRefFaults instr_11102 = [] := by decide
-
-def instr_11103 : Instr := { chapter := "TR/2021-44", title := "Décret désignant le président de l’Agence de développement économique du Pacifique Canada comme administrateur général de cette agence", sections := [], defs := [], internalRefs := [], externalRefs := [("frontmatter", "F-11", 383), ("frontmatter", "F-11", 383)], defRefs := [] }
-theorem instr_11103_internal : internalFaults instr_11103 = [] := by decide
-theorem instr_11103_external : externalFaults chaptersFR instr_11103 = [] := by decide
-theorem instr_11103_defrefs : defRefFaults instr_11103 = [] := by decide
-
-def instr_11104 : Instr := { chapter := "TR/2021-45", title := "Décret désignant l’Agence de développement économique du Pacifique Canada comme ministère et le président comme administrateur général de cette agence pour l’application de cette loi", sections := [], defs := [], internalRefs := [], externalRefs := [("frontmatter", "P-33.01", 746), ("frontmatter", "P-33.01", 746), ("frontmatter", "P-33.01", 746)], defRefs := [] }
-theorem instr_11104_internal : internalFaults instr_11104 = [] := by decide
-theorem instr_11104_external : externalFaults chaptersFR instr_11104 = [] := by decide
-theorem instr_11104_defrefs : defRefFaults instr_11104 = [] := by decide
-
-def instr_11105 : Instr := { chapter := "TR/2021-49", title := "Décret de transfert d’attributions", sections := [], defs := [], internalRefs := [], externalRefs := [("frontmatter", "P-34", 752), ("frontmatter", "P-34", 752)], defRefs := [] }
-theorem instr_11105_internal : internalFaults instr_11105 = [] := by decide
-theorem instr_11105_external : externalFaults chaptersFR instr_11105 = [] := by decide
-theorem instr_11105_defrefs : defRefFaults instr_11105 = [] := by decide
-
-def instr_11106 : Instr := { chapter := "TR/2021-5", title := "Décret acceptant la recommandation du ministre de la Sécurité publique et de la Protection civile voulant que chacune des entités inscrites demeure inscrite", sections := [], defs := [], internalRefs := [], externalRefs := [("frontmatter", "C-46", 244), ("frontmatter", "C-46", 244), ("frontmatter", "DORS/2002-284", 1786), ("frontmatter", "C-46", 244)], defRefs := [] }
-theorem instr_11106_internal : internalFaults instr_11106 = [] := by decide
-theorem instr_11106_external : externalFaults chaptersFR instr_11106 = [] := by decide
-theorem instr_11106_defrefs : defRefFaults instr_11106 = [] := by decide
-
-def instr_11107 : Instr := { chapter := "TR/2021-50", title := "Décret désignant le président de l'Agence fédérale de développement économique pour le Nord de l'Ontario comme administrateur général de cette agence", sections := [], defs := [], internalRefs := [], externalRefs := [("frontmatter", "F-11", 383), ("frontmatter", "F-11", 383)], defRefs := [] }
-theorem instr_11107_internal : internalFaults instr_11107 = [] := by decide
-theorem instr_11107_external : externalFaults chaptersFR instr_11107 = [] := by decide
-theorem instr_11107_defrefs : defRefFaults instr_11107 = [] := by decide
-
-def instr_11108 : Instr := { chapter := "TR/2021-51", title := "Décret désignant l’Agence fédérale de développement économique pour le Nord de l’Ontario comme ministère et le président comme administrateur général de cette agence pour l’application de cette loi", sections := [], defs := [], internalRefs := [], externalRefs := [("frontmatter", "P-33.01", 746), ("frontmatter", "P-33.01", 746), ("frontmatter", "P-33.01", 746)], defRefs := [] }
-theorem instr_11108_internal : internalFaults instr_11108 = [] := by decide
-theorem instr_11108_external : externalFaults chaptersFR instr_11108 = [] := by decide
-theorem instr_11108_defrefs : defRefFaults instr_11108 = [] := by decide
-
-def instr_11109 : Instr := { chapter := "TR/2021-58", title := "Décret concernant la Liste des espèces en péril (renvoi au COSEPAC)", sections := [], defs := [], internalRefs := [], externalRefs := [("frontmatter", "S-15.3", 830), ("frontmatter", "S-15.3", 830), ("frontmatter", "S-15.3", 830), ("frontmatter", "", 5874), ("frontmatter", "gazette", 5874)], defRefs := [] }
-theorem instr_11109_internal : internalFaults instr_11109 = [] := by decide
-theorem instr_11109_external : externalFaults chaptersFR instr_11109 = [("frontmatter", ""), ("frontmatter", "gazette")] := by decide
-theorem instr_11109_defrefs : defRefFaults instr_11109 = [] := by decide
-
-def instr_11110 : Instr := { chapter := "TR/2021-59", title := "Décret de remise de certains remboursements non autorisés versés dans le cadre du Régime de soins de santé de la fonction publique", sections := [{ ctx := "body", label := "1", subs := [] }, { ctx := "body", label := "2", subs := ["ss:(1)", "ss:(2)", "p:a)", "p:b)", "ss:(3)"] }], defs := [], internalRefs := [], externalRefs := [("frontmatter", "F-11", 383), ("frontmatter", "F-11", 383), ("frontmatter", "TR/2021-59", 5235), ("body:2", "", 5874), ("body:2", "P-36", 754), ("body:2", "P-36", 754)], defRefs := [("body:1", "Régime", 0)] }
-theorem instr_11110_internal : internalFaults instr_11110 = [] := by decide
-theorem instr_11110_external : externalFaults chaptersFR instr_11110 = [("body:2", "")] := by decide
-theorem instr_11110_defrefs : defRefFaults instr_11110 = [("body:1", "Régime")] := by decide
-
-def instr_11111 : Instr := { chapter := "TR/2021-6", title := "Décret accusant réception des évaluations faites conformément au paragraphe 23(1) de la Loi", sections := [], defs := [], internalRefs := [], externalRefs := [("frontmatter", "S-15.3", 830), ("frontmatter", "S-15.3", 830)], defRefs := [] }
-theorem instr_11111_internal : internalFaults instr_11111 = [] := by decide
-theorem instr_11111_external : externalFaults chaptersFR instr_11111 = [] := by decide
-theorem instr_11111_defrefs : defRefFaults instr_11111 = [] := by decide
-
-def instr_11112 : Instr := { chapter := "TR/2021-75", title := "Décret désignant le ministère de la Santé pour fournir un soutien au ministre de la Santé mentale et des Dépendances et ministre associé de la Santé", sections := [], defs := [], internalRefs := [], externalRefs := [("frontmatter", "S-3", 858)], defRefs := [] }
-theorem instr_11112_internal : internalFaults instr_11112 = [] := by decide
-theorem instr_11112_external : externalFaults chaptersFR instr_11112 = [] := by decide
-theorem instr_11112_defrefs : defRefFaults instr_11112 = [] := by decide
-
-def instr_11113 : Instr := { chapter := "TR/2021-76", title := "Décret désignant (1) le ministère du Patrimoine canadien; (2) le ministère des Femmes et de l’Égalité des genres; et (3) le Bureau de l’infrastructure du Canada pour fournir un soutien au ministre du Logement et de la Diversité et de l’Inclusion", sections := [], defs := [], internalRefs := [], externalRefs := [("frontmatter", "S-3", 858)], defRefs := [] }
-theorem instr_11113_internal : internalFaults instr_11113 = [] := by decide
-theorem instr_11113_external : externalFaults chaptersFR instr_11113 = [] := by decide
-theorem instr_11113_defrefs : defRefFaults instr_11113 = [] := by decide
-
-def instr_11114 : Instr := { chapter := "TR/2021-77", title := "Décret désignant le ministère du Patrimoine canadien pour fournir un soutien au ministre des Sports et des Personnes handicapées", sections := [], defs := [], internalRefs := [], externalRefs := [("frontmatter", "S-3", 858)], defRefs := [] }
-theorem instr_11114_internal : internalFaults instr_11114 = [] := by decide
-theorem instr_11114_external : externalFaults chaptersFR instr_11114 = [] := by decide
-theorem instr_11114_defrefs : defRefFaults instr_11114 = [] := by decide
-
-def instr_11115 : Instr := { chapter := "TR/2021-78", title := "Décret désignant le ministre des Travaux publics et des Services gouvernementaux à titre de ministre pour l’application de cette loi", sections := [], defs := [], internalRefs := [], externalRefs := [("frontmatter", "S-8.9", 872), ("frontmatter", "S-8.9", 872)], defRefs := [] }
-theorem instr_11115_internal : internalFaults instr_11115 = [] := by decide
-theorem instr_11115_external : externalFaults chaptersFR instr_11115 = [] := by decide
-theorem instr_11115_defrefs : defRefFaults instr_11115 = [] := by decide
-
-def instr_11116 : Instr := { chapter := "TR/2021-79", title := "Décret de transfert d’attributions", sections := [], defs := [], internalRefs := [], externalRefs := [("frontmatter", "P-34", 752), ("frontmatter", "P-34", 752)], defRefs := [] }
-theorem instr_11116_internal : internalFaults instr_11116 = [] := by decide
-theorem instr_11116_external : externalFaults chaptersFR instr_11116 = [] := by decide
-theorem instr_11116_defrefs : defRefFaults instr_11116 = [] := by decide
-
-def instr_11117 : Instr := { chapter := "TR/2021-8", title := "Proclamation désignant le 11 mars 2021 comme « journée nationale de commémoration »", sections := [], defs := [], internalRefs := [], externalRefs := [("frontmatter", "", 5874)], defRefs := [] }
-theorem instr_11117_internal : internalFaults instr_11117 = [] := by decide
-theorem instr_11117_external : externalFaults chaptersFR instr_11117 = [("frontmatter", "")] := by decide
-theorem instr_11117_defrefs : defRefFaults instr_11117 = [] := by decide
-
-def instr_11118 : Instr := { chapter := "TR/2021-80", title := "Décret de transfert d’attributions", sections := [], defs := [], internalRefs := [], externalRefs := [("frontmatter", "P-34", 752), ("frontmatter", "P-34", 752)], defRefs := [] }
-theorem instr_11118_internal : internalFaults instr_11118 = [] := by decide
-theorem instr_11118_external : externalFaults chaptersFR instr_11118 = [] := by decide
-theorem instr_11118_defrefs : defRefFaults instr_11118 = [] := by decide
-
-def instr_11119 : Instr := { chapter := "TR/2021-81", title := "Décret de transfert d’attributions", sections := [], defs := [], internalRefs := [], externalRefs := [("frontmatter", "P-34", 752), ("frontmatter", "P-34", 752)], defRefs := [] }
-theorem instr_11119_internal : internalFaults instr_11119 = [] := by decide
-theorem instr_11119_external : externalFaults chaptersFR instr_11119 = [] := by decide
-theorem instr_11119_defrefs : defRefFaults instr_11119 = [] := by decide
-
-def instr_11120 : Instr := { chapter := "TR/2021-82", title := "Décret de transfert d’attributions", sections := [], defs := [], internalRefs := [], externalRefs := [("frontmatter", "P-34", 752), ("frontmatter", "P-34", 752)], defRefs := [] }
-theorem instr_11120_internal : internalFaults instr_11120 = [] := by decide
-theorem instr_11120_external : externalFaults chaptersFR instr_11120 = [] := by decide
-theorem instr_11120_defrefs : defRefFaults instr_11120 = [] := by decide
-
-def instr_11121 : Instr := { chapter := "TR/2021-83", title := "Décret de transfert d’attributions", sections := [], defs := [], internalRefs := [], externalRefs := [("frontmatter", "P-34", 752), ("frontmatter", "P-34", 752), ("frontmatter", "C-13.4", 133)], defRefs := [] }
-theorem instr_11121_internal : internalFaults instr_11121 = [] := by decide
-theorem instr_11121_external : externalFaults chaptersFR instr_11121 = [] := by decide
-theorem instr_11121_defrefs : defRefFaults instr_11121 = [] := by decide
-
-def instr_11122 : Instr := { chapter := "TR/2021-84", title := "Décret chargeant le ministre d’État (Petite Entreprise) de l’application de cette loi", sections := [], defs := [], internalRefs := [], externalRefs := [("frontmatter", "C-10.2", 111)], defRefs := [] }
-theorem instr_11122_internal : internalFaults instr_11122 = [] := by decide
-theorem instr_11122_external : externalFaults chaptersFR instr_11122 = [] := by decide
-theorem instr_11122_defrefs : defRefFaults instr_11122 = [] := by decide
-
-def instr_11123 : Instr := { chapter := "TR/2021-85", title := "Décret chargeant le ministre de l’Infrastructure et des Collectivités de l’application de la Loi référendaire", sections := [], defs := [], internalRefs := [], externalRefs := [("frontmatter", "", 5874)], defRefs := [] }
-theorem instr_11123_internal : internalFaults instr_11123 = [] := by decide
-theorem instr_11123_external : externalFaults chaptersFR instr_11123 = [("frontmatter", "")] := by decide
-theorem instr_11123_defrefs : defRefFaults instr_11123 = [] := by decide
-
-def instr_11124 : Instr := { chapter := "TR/2021-86", title := "Décret désignant le ministre de l’Infrastructure et des Collectivités pour l’application de cette loi", sections := [], defs := [], internalRefs := [], externalRefs := [("frontmatter", "E-2.01", 341)], defRefs := [] }
-theorem instr_11124_internal : internalFaults instr_11124 = [] := by decide
-theorem instr_11124_external : externalFaults chaptersFR instr_11124 = [] := by decide
-theorem instr_11124_defrefs : defRefFaults instr_11124 = [] := by decide
-
-def instr_11125 : Instr := { chapter := "TR/2021-87", title := "Décret chargeant le ministre de l’Infrastructure et des Collectivités de l’application de cette loi", sections := [], defs := [], internalRefs := [], externalRefs := [("frontmatter", "E-3", 349)], defRefs := [] }
-theorem instr_11125_internal : internalFaults instr_11125 = [] := by decide
-theorem instr_11125_external : externalFaults chaptersFR instr_11125 = [] := by decide
-theorem instr_11125_defrefs : defRefFaults instr_11125 = [] := by decide
-
-def instr_11126 : Instr := { chapter := "TR/2021-88", title := "Décret chargeant le ministre de l’Infrastructure et des Collectivités de l’application de la Loi de 1994 sur la suspension de la révision des limites des circonscriptions électorales", sections := [], defs := [], internalRefs := [], externalRefs := [("frontmatter", "", 5874)], defRefs := [] }
-theorem instr_11126_internal : internalFaults instr_11126 = [] := by decide
-theorem instr_11126_external : externalFaults chaptersFR instr_11126 = [("frontmatter", "")] := by decide
-theorem instr_11126_defrefs : defRefFaults instr_11126 = [] := by decide
-
-def instr_11127 : Instr := { chapter := "TR/2021-89", title := "Décret chargeant le ministre des Sports et des Personnes handicapées de l’application de cette loi en ce qui a trait au sport", sections := [], defs := [], internalRefs := [], externalRefs := [("frontmatter", "P-13.4", 697)], defRefs := [] }
-theorem instr_11127_internal : internalFaults instr_11127 = [] := by decide
-theorem instr_11127_external : externalFaults chaptersFR instr_11127 = [] := by decide
-theorem instr_11127_defrefs : defRefFaults instr_11127 = [] := by decide
-
-def instr_11128 : Instr := { chapter := "TR/2021-9", title := "Décret de transfert d’attributions", sections := [], defs := [], internalRefs := [], externalRefs := [("frontmatter", "P-34", 752), ("frontmatter", "P-34", 752), ("frontmatter", "G-11.55", 437)], defRefs := [] }
-theorem instr_11128_internal : internalFaults instr_11128 = [] := by decide
-theorem instr_11128_external : externalFaults chaptersFR instr_11128 = [] := by decide
-theorem instr_11128_defrefs : defRefFaults instr_11128 = [] := by decide
-
-def instr_11129 : Instr := { chapter := "TR/2021-90", title := "Décret de transfert d’attributions", sections := [], defs := [], internalRefs := [], externalRefs := [("frontmatter", "P-34", 752), ("frontmatter", "P-34", 752), ("frontmatter", "C-23.3", 168)], defRefs := [] }
-theorem instr_11129_internal : internalFaults instr_11129 = [] := by decide
-theorem instr_11129_external : externalFaults chaptersFR instr_11129 = [] := by decide
-theorem instr_11129_defrefs : defRefFaults instr_11129 = [] := by decide
-
-def instr_11130 : Instr := { chapter := "TR/2021-91", title := "Décret de transfert d’attributions", sections := [], defs := [], internalRefs := [], externalRefs := [("frontmatter", "P-34", 752), ("frontmatter", "P-34", 752), ("frontmatter", "O-3.01", 678)], defRefs := [] }
-theorem instr_11130_internal : internalFaults instr_11130 = [] := by decide
-theorem instr_11130_external : externalFaults chaptersFR instr_11130 = [] := by decide
-theorem instr_11130_defrefs : defRefFaults instr_11130 = [] := by decide
-
-def instr_11131 : Instr := { chapter := "TR/2021-92", title := "Décret chargeant le ministre du Logement et de la Diversité et de l’Inclusion de l’application de cette loi", sections := [], defs := [], internalRefs := [], externalRefs := [("frontmatter", "C-7", 293)], defRefs := [] }
-theorem instr_11131_internal : internalFaults instr_11131 = [] := by decide
-theorem instr_11131_external : externalFaults chaptersFR instr_11131 = [] := by decide
-theorem instr_11131_defrefs : defRefFaults instr_11131 = [] := by decide
-
-def instr_11132 : Instr := { chapter := "TR/2021-93", title := "Décret désignant le ministre du Logement et de la Diversité et de l’Inclusion à titre de ministre visé par le terme « ministre » figurant dans cette loi", sections := [], defs := [], internalRefs := [], externalRefs := [("frontmatter", "N-11.2", 598)], defRefs := [] }
-theorem instr_11132_internal : internalFaults instr_11132 = [] := by decide
-theorem instr_11132_external : externalFaults chaptersFR instr_11132 = [] := by decide
-theorem instr_11132_defrefs : defRefFaults instr_11132 = [] := by decide
-
-def instr_11133 : Instr := { chapter := "TR/2021-94", title := "Décret chargeant le ministre du Logement et de la Diversité et de l’Inclusion de l’application de cette loi", sections := [], defs := [], internalRefs := [], externalRefs := [("frontmatter", "N-11", 600)], defRefs := [] }
-theorem instr_11133_internal : internalFaults instr_11133 = [] := by decide
-theorem instr_11133_external : externalFaults chaptersFR instr_11133 = [] := by decide
-theorem instr_11133_defrefs : defRefFaults instr_11133 = [] := by decide
-
-def instr_11134 : Instr := { chapter := "TR/2021-95", title := "Décret chargeant le ministre du Logement et de la Diversité et de l’Inclusion de l’application de cette loi", sections := [], defs := [], internalRefs := [], externalRefs := [("frontmatter", "C-18.7", 154)], defRefs := [] }
-theorem instr_11134_internal : internalFaults instr_11134 = [] := by decide
-theorem instr_11134_external : externalFaults chaptersFR instr_11134 = [] := by decide
-theorem instr_11134_defrefs : defRefFaults instr_11134 = [] := by decide
-
-def instr_11135 : Instr := { chapter := "TR/2021-96", title := "Décret de transfert d’attributions", sections := [], defs := [], internalRefs := [], externalRefs := [("frontmatter", "P-34", 752), ("frontmatter", "P-34", 752)], defRefs := [] }
-theorem instr_11135_internal : internalFaults instr_11135 = [] := by decide
-theorem instr_11135_external : externalFaults chaptersFR instr_11135 = [] := by decide
-theorem instr_11135_defrefs : defRefFaults instr_11135 = [] := by decide
-
-def instr_11136 : Instr := { chapter := "TR/2021-97", title := "Décret de transfert d’attributions", sections := [], defs := [], internalRefs := [], externalRefs := [("frontmatter", "P-34", 752), ("frontmatter", "P-34", 752)], defRefs := [] }
-theorem instr_11136_internal : internalFaults instr_11136 = [] := by decide
-theorem instr_11136_external : externalFaults chaptersFR instr_11136 = [] := by decide
-theorem instr_11136_defrefs : defRefFaults instr_11136 = [] := by decide
-
-def instr_11137 : Instr := { chapter := "TR/2021-98", title := "Proclamation établissant des commissions de délimitation des circonscriptions électorales", sections := [], defs := [], internalRefs := [], externalRefs := [("frontmatter", "E-3", 349), ("frontmatter", "E-3", 349), ("frontmatter", "gazette", 5874), ("frontmatter", "S-19", 842), ("frontmatter", "E-3", 349)], defRefs := [] }
-theorem instr_11137_internal : internalFaults instr_11137 = [] := by decide
-theorem instr_11137_external : externalFaults chaptersFR instr_11137 = [("frontmatter", "gazette")] := by decide
-theorem instr_11137_defrefs : defRefFaults instr_11137 = [] := by decide
-
-def instr_11138 : Instr := { chapter := "TR/2022-10", title := "Décret déclarant inaliénables certaines parcelles territoriales au Nunavut (île Bathurst)", sections := [{ ctx := "body", label := "1", subs := [] }, { ctx := "body", label := "2", subs := [] }, { ctx := "body", label := "3", subs := [] }, { ctx := "body", label := "4", subs := ["p:a)", "p:b)", "p:c)", "p:d)", "p:e)", "p:f)", "p:g)"] }], defs := [], internalRefs := [("body:3", "2", 1), ("body:4", "2", 1)], externalRefs := [("frontmatter", "T-7", 908), ("frontmatter", "T-7", 908), ("frontmatter", "TR/2022-10", 5263), ("body:3", "C.R.C., ch. 1527", 1183), ("body:4", "DORS/2014-69", 2579), ("body:4", "C-8.5", 296), ("body:4", "C-8.5", 296), ("body:4", "T-7", 908), ("body:4", "DORS/2014-69", 2579), ("body:4", "C-8.5", 296)], defRefs := [] }
-theorem instr_11138_internal : internalFaults instr_11138 = [] := by decide
-theorem instr_11138_external : externalFaults chaptersFR instr_11138 = [] := by decide
-theorem instr_11138_defrefs : defRefFaults instr_11138 = [] := by decide
-
-def instr_11139 : Instr := { chapter := "TR/2022-11", title := "Décret de remise pour certains frais en vertu des Règles générales sur la faillite et l’insolvabilité du 31 mars au 31 août 2020", sections := [], defs := [], internalRefs := [], externalRefs := [("frontmatter", "F-11", 383), ("frontmatter", "F-11", 383), ("frontmatter", "S-8.4", 869), ("frontmatter", "C.R.C., ch. 368", 1328), ("frontmatter", "C.R.C., ch. 368", 1328), ("frontmatter", "C.R.C., ch. 368", 1328)], defRefs := [] }
-theorem instr_11139_internal : internalFaults instr_11139 = [] := by decide
-theorem instr_11139_external : externalFaults chaptersFR instr_11139 = [] := by decide
-theorem instr_11139_defrefs : defRefFaults instr_11139 = [] := by decide
-
-def instr_11140 : Instr := { chapter := "TR/2022-18", title := "Décret ordonnant que le document visé à l’annexe ne soit plus préparé", sections := [], defs := [], internalRefs := [], externalRefs := [("frontmatter", "F-11", 383), ("frontmatter", "F-11", 383), ("frontmatter", "N-26", 641)], defRefs := [] }
-theorem instr_11140_internal : internalFaults instr_11140 = [] := by decide
-theorem instr_11140_external : externalFaults chaptersFR instr_11140 = [] := by decide
-theorem instr_11140_defrefs : defRefFaults instr_11140 = [] := by decide
-
-def instr_11141 : Instr := { chapter := "TR/2022-2", title := "Décret désignant le ministre de l’Infrastructure et des Collectivités à titre de ministre chargé de l’application de cette loi", sections := [], defs := [], internalRefs := [], externalRefs := [("frontmatter", "C-17.15", 145)], defRefs := [] }
-theorem instr_11141_internal : internalFaults instr_11141 = [] := by decide
-theorem instr_11141_external : externalFaults chaptersFR instr_11141 = [] := by decide
-theorem instr_11141_defrefs : defRefFaults instr_11141 = [] := by decide
-
-def instr_11142 : Instr := { chapter := "TR/2022-21", title := "Décret de remise de la dette à payer par les personnes handicapées, leurs aidants ou leur succession", sections := [], defs := [], internalRefs := [], externalRefs := [("frontmatter", "F-11", 383), ("frontmatter", "F-11", 383)], defRefs := [] }
-theorem instr_11142_internal : internalFaults instr_11142 = [] := by decide
-theorem instr_11142_external : externalFaults chaptersFR instr_11142 = [] := by decide
-theorem instr_11142_defrefs : defRefFaults instr_11142 = [] := by decide
-
-def instr_11143 : Instr := { chapter := "TR/2022-23", title := "Décret (1) désignant la commission, appelée Enquête publique sur l’état d’urgence déclaré en 2022, comme ministère pour l’application de cette loi; et (2) chargeant le premier ministre de l’administration de la commission", sections := [], defs := [], internalRefs := [], externalRefs := [("frontmatter", "F-11", 383), ("frontmatter", "F-11", 383), ("frontmatter", "F-11", 383)], defRefs := [] }
-theorem instr_11143_internal : internalFaults instr_11143 = [] := by decide
-theorem instr_11143_external : externalFaults chaptersFR instr_11143 = [] := by decide
-theorem instr_11143_defrefs : defRefFaults instr_11143 = [] := by decide
-
-def instr_11144 : Instr := { chapter := "TR/2022-25", title := "Modification constitutionnelle de 2022 (Loi sur la Saskatchewan)", sections := [{ ctx := "sch1", label := "1", subs := [] }, { ctx := "sch1", label := "2", subs := [] }, { ctx := "sch1", label := "3", subs := [] }], defs := [], internalRefs := [], externalRefs := [("frontmatter", "", 5874), ("frontmatter", "const", 5874), ("sch1:1", "", 5874), ("sch1:3", "const", 5874)], defRefs := [] }
-theorem instr_11144_internal : internalFaults instr_11144 = [] := by decide
-theorem instr_11144_external : externalFaults chaptersFR instr_11144 = [("frontmatter", ""), ("frontmatter", "const"), ("sch1:1", ""), ("sch1:3", "const")] := by decide
-theorem instr_11144_defrefs : defRefFaults instr_11144 = [] := by decide
-
-def instr_11145 : Instr := { chapter := "TR/2022-26", title := "Décret accusant réception des évaluations faites conformément au paragraphe 23(1) de la Loi", sections := [], defs := [], internalRefs := [], externalRefs := [("frontmatter", "S-15.3", 830), ("frontmatter", "S-15.3", 830)], defRefs := [] }
-theorem instr_11145_internal : internalFaults instr_11145 = [] := by decide
-theorem instr_11145_external : externalFaults chaptersFR instr_11145 = [] := by decide
-theorem instr_11145_defrefs : defRefFaults instr_11145 = [] := by decide
-
-def instr_11146 : Instr := { chapter := "TR/2022-27", title := "Décret accusant réception des évaluations faites conformément au paragraphe 23(1) de la Loi", sections := [], defs := [], internalRefs := [], externalRefs := [("frontmatter", "S-15.3", 830), ("frontmatter", "S-15.3", 830)], defRefs := [] }
-theorem instr_11146_internal : internalFaults instr_11146 = [] := by decide
-theorem instr_11146_external : externalFaults chaptersFR instr_11146 = [] := by decide
-theorem instr_11146_defrefs : defRefFaults instr_11146 = [] := by decide
-
-def instr_11147 : Instr := { chapter := "TR/2022-3", title := "Décret désignant le ministre de l’Infrastructure et des Collectivités à titre de ministre chargé de l’application de la Loi sur les relations de travail au Parlement", sections := [], defs := [], internalRefs := [], externalRefs := [("frontmatter", "", 5874)], defRefs := [] }
-theorem instr_11147_internal : internalFaults instr_11147 = [] := by decide
-theorem instr_11147_external : externalFaults chaptersFR instr_11147 = [("frontmatter", "")] := by decide
-theorem instr_11147_defrefs : defRefFaults instr_11147 = [] := by decide
-
-def instr_11148 : Instr := { chapter := "TR/2022-31", title := "Décret transférant les attributions du ministre de la Santé prévues sous le régime de la Loi réglementant certaines drogues et autres substances et de la Loi sur le tabac et les produits de vapotage au ministre de la Santé mentale et des Dépendances et ministre associé de la Santé", sections := [], defs := [], internalRefs := [], externalRefs := [("frontmatter", "P-34", 752), ("frontmatter", "P-34", 752), ("frontmatter", "C-38.8", 228), ("frontmatter", "T-11.5", 892)], defRefs := [] }
-theorem instr_11148_internal : internalFaults instr_11148 = [] := by decide
-theorem instr_11148_external : externalFaults chaptersFR instr_11148 = [] := by decide
-theorem instr_11148_defrefs : defRefFaults instr_11148 = [] := by decide
-
-def instr_11149 : Instr := { chapter := "TR/2022-32", title := "Décret de remise visant certaines prestations d’urgence", sections := [{ ctx := "body", label := "1", subs := ["ss:(1)", "p:a)", "p:b)", "p:c)", "p:d)", "p:e)", "p:f)", "ss:(2)"] }, { ctx := "body", label := "2", subs := ["ss:(1)", "p:a)", "p:b)", "p:c)", "p:d)", "p:e)", "p:f)", "ss:(2)"] }, { ctx := "body", label := "3", subs := [] }, { ctx := "body", label := "4", subs := [] }], defs := [], internalRefs := [("body:1", "3", 2), ("body:2", "3", 2), ("body:3", "1", 0), ("body:3", "2", 1)], externalRefs := [("frontmatter", "F-11", 383), ("frontmatter", "F-11", 383), ("frontmatter", "TR/2022-32", 5274), ("body:1", "C-3.7", 197), ("body:1", "C-3.75", 198), ("body:1", "I-3.3", 505), ("body:2", "E-5.6", 355), ("body:2", "C-3.75", 198), ("body:2", "I-3.3", 505), ("body:3", "C-3.75", 198)], defRefs := [] }
-theorem instr_11149_internal : internalFaults instr_11149 = [] := by decide
-theorem instr_11149_external : externalFaults chaptersFR instr_11149 = [] := by decide
-theorem instr_11149_defrefs : defRefFaults instr_11149 = [] := by decide
-
-def instr_11150 : Instr := { chapter := "TR/2022-34", title := "Proclamation donnant avis que l’accord sur la sécurité sociale entre le Canada et la République d’Albanie entrera en vigueur le 1er août 2022", sections := [], defs := [], internalRefs := [], externalRefs := [("frontmatter", "O-9", 688), ("frontmatter", "O-9", 688), ("frontmatter", "O-9", 688), ("frontmatter", "C-8", 298), ("frontmatter", "C-8", 298), ("frontmatter", "O-9", 688), ("frontmatter", "O-9", 688), ("frontmatter", "C-8", 298), ("frontmatter", "O-9", 688), ("frontmatter", "", 5874), ("frontmatter", "", 5874), ("frontmatter", "O-9", 688), ("frontmatter", "C-8", 298), ("frontmatter", "O-9", 688), ("frontmatter", "C-8", 298), ("frontmatter", "O-9", 688), ("frontmatter", "C-8", 298), ("frontmatter", "C-8", 298), ("frontmatter", "C-8", 298), ("frontmatter", "C-8", 298), ("frontmatter", "C-8", 298), ("frontmatter", "O-9", 688), ("frontmatter", "O-9", 688), ("frontmatter", "C-8", 298), ("frontmatter", "C-8", 298), ("frontmatter", "O-9", 688), ("frontmatter", "O-9", 688), ("frontmatter", "O-9", 688), ("frontmatter", "O-9", 688), ("frontmatter", "C-8", 298), ("frontmatter", "C-8", 298), ("frontmatter", "C-8", 298), ("frontmatter", "C-8", 298)], defRefs := [] }
-theorem instr_11150_internal : internalFaults instr_11150 = [] := by decide
-theorem instr_11150_external : externalFaults chaptersFR instr_11150 = [("frontmatter", ""), ("frontmatter", "")] := by decide
-theorem instr_11150_defrefs : defRefFaults instr_11150 = [] := by decide
-
-def instr_11151 : Instr := { chapter := "TR/2022-4", title := "Décret désignant (1) le ministère du Patrimoine canadien; (2) le ministère des Femmes et de l’Égalité des genres; (3) le ministère de l’Emploi et du Développement social; et (4) le Bureau de l’infrastructure du Canada pour fournir un soutien au ministre du Logement et de la Diversité et de l’Inclusion", sections := [], defs := [], internalRefs := [], externalRefs := [("frontmatter", "S-3", 858)], defRefs := [] }
-theorem instr_11151_internal : internalFaults instr_11151 = [] := by decide
-theorem instr_11151_external : externalFaults chaptersFR instr_11151 = [] := by decide
-theorem instr_11151_defrefs : defRefFaults instr_11151 = [] := by decide
-
-def instr_11152 : Instr := { chapter := "TR/2022-42", title := "Proclamation proclamant que Son Altesse Royale le prince Charles Philip Arthur George est maintenant devenu, par le décès de notre regrettée Souveraine, le roi Charles Trois", sections := [], defs := [], internalRefs := [], externalRefs := [], defRefs := [] }
-theorem instr_11152_internal : internalFaults instr_11152 = [] := by decide
-theorem instr_11152_external : externalFaults chaptersFR instr_11152 = [] := by decide
-theorem instr_11152_defrefs : defRefFaults instr_11152 = [] := by decide
-
-def instr_11153 : Instr := { chapter := "TR/2022-43", title := "Proclamation demandant au peuple canadien de faire du 19 septembre 2022 un jour de deuil à la mémoire de feu Sa Majesté la Reine Elizabeth Deux, qui est décédée le 8 septembre 2022", sections := [], defs := [], internalRefs := [], externalRefs := [("frontmatter", "", 5874)], defRefs := [] }
-theorem instr_11153_internal : internalFaults instr_11153 = [] := by decide
-theorem instr_11153_external : externalFaults chaptersFR instr_11153 = [("frontmatter", "")] := by decide
-theorem instr_11153_defrefs : defRefFaults instr_11153 = [] := by decide
-
-def instr_11154 : Instr := { chapter := "TR/2022-47", title := "Décret de remise visant les prix relatifs à la prise des empreintes digitales et à la vérification des casiers judiciaires (reprise de noms)", sections := [{ ctx := "body", label := "1", subs := ["p:a)", "p:b)", "p:c)", "sp:(i)", "sp:(ii)"] }, { ctx := "body", label := "2", subs := ["p:a)", "p:b)", "p:c)", "sp:(i)", "sp:(ii)"] }, { ctx := "body", label := "3", subs := [] }], defs := [], internalRefs := [], externalRefs := [("frontmatter", "F-11", 383), ("frontmatter", "F-11", 383), ("frontmatter", "TR/2022-47", 5279), ("body:1", "DORS/93-481", 4101), ("body:2", "DORS/93-485", 4104)], defRefs := [] }
-theorem instr_11154_internal : internalFaults instr_11154 = [] := by decide
-theorem instr_11154_external : externalFaults chaptersFR instr_11154 = [] := by decide
-theorem instr_11154_defrefs : defRefFaults instr_11154 = [] := by decide
-
-def instr_11155 : Instr := { chapter := "TR/2022-5", title := "Décret concernant le versement de paiements à titre gracieux aux travailleurs ayant pris part à des activités de décontamination nucléaire à Chalk River", sections := [{ ctx := "body", label := "1", subs := ["def:AECL", "def:Minister", "def:worker"] }, { ctx := "body", label := "2", subs := ["ss:(1)", "p:a)", "p:b)", "ss:(2)"] }, { ctx := "body", label := "3", subs := ["p:a)", "p:b)", "p:c)"] }, { ctx := "body", label := "4", subs := ["ss:(1)", "ss:(2)"] }, { ctx := "body", label := "5", subs := ["ss:(1)", "ss:(2)"] }, { ctx := "body", label := "6", subs := [] }], defs := ["AECL", "Minister", "worker"], internalRefs := [("body:2", "4", 3), ("body:3", "2", 1), ("body:3", "4", 3), ("body:3", "2", 1), ("body:4", "2", 1), ("body:4", "3", 2), ("body:4", "2", 1), ("body:4", "3", 2), ("body:5", "2", 1), ("body:5", "3", 2)], externalRefs := [("frontmatter", "TR/2022-5", 5280), ("body:2", "", 5874)], defRefs := [] }
-theorem instr_11155_internal : internalFaults instr_11155 = [] := by decide
-theorem instr_11155_external : externalFaults chaptersFR instr_11155 = [("body:2", "")] := by decide
-theorem instr_11155_defrefs : defRefFaults instr_11155 = [] := by decide
-
-def instr_11156 : Instr := { chapter := "TR/2022-52", title := "Décret chargeant le ministre de l’Industrie de l’application de la Loi de mise en œuvre de l’Accord sur la station lunaire civile Gateway", sections := [], defs := [], internalRefs := [], externalRefs := [("frontmatter", "C-31.4", 203), ("frontmatter", "C-31.4", 203)], defRefs := [] }
-theorem instr_11156_internal : internalFaults instr_11156 = [] := by decide
-theorem instr_11156_external : externalFaults chaptersFR instr_11156 = [] := by decide
-theorem instr_11156_defrefs : defRefFaults instr_11156 = [] := by decide
-
-def instr_11157 : Instr := { chapter := "TR/2022-53", title := "Décret désignant le ministre du Logement et de la Diversité et de l’Inclusion à titre de ministre fédéral chargé de l’application de la Loi sur l’interdiction d’achat d’immeubles résidentiels par des non-Canadiens", sections := [], defs := [], internalRefs := [], externalRefs := [("frontmatter", "P-25.2", 726)], defRefs := [] }
-theorem instr_11157_internal : internalFaults instr_11157 = [] := by decide
-theorem instr_11157_external : externalFaults chaptersFR instr_11157 = [] := by decide
-theorem instr_11157_defrefs : defRefFaults instr_11157 = [] := by decide
-
-def instr_11158 : Instr := { chapter := "TR/2022-6", title := "Décret accusant réception des évaluations faites conformément au paragraphe 23(1) de la Loi", sections := [], defs := [], internalRefs := [], externalRefs := [("frontmatter", "S-15.3", 830), ("frontmatter", "S-15.3", 830)], defRefs := [] }
-theorem instr_11158_internal : internalFaults instr_11158 = [] := by decide
-theorem instr_11158_external : externalFaults chaptersFR instr_11158 = [] := by decide
-theorem instr_11158_defrefs : defRefFaults instr_11158 = [] := by decide
-
-def instr_11159 : Instr := { chapter := "TR/2022-7", title := "Décret concernant la Liste des espèces en péril (renvoi au COSEPAC)", sections := [], defs := [], internalRefs := [], externalRefs := [("frontmatter", "S-15.3", 830), ("frontmatter", "S-15.3", 830), ("frontmatter", "S-15.3", 830)], defRefs := [] }
-theorem instr_11159_internal : internalFaults instr_11159 = [] := by decide
-theorem instr_11159_external : externalFaults chaptersFR instr_11159 = [] := by decide
-theorem instr_11159_defrefs : defRefFaults instr_11159 = [] := by decide
-
-def instr_11160 : Instr := { chapter := "TR/2023-13", title := "Décret accusant réception des évaluations faites conformément au paragraphe 23(1) de la Loi", sections := [], defs := [], internalRefs := [], externalRefs := [("frontmatter", "S-15.3", 830), ("frontmatter", "S-15.3", 830)], defRefs := [] }
-theorem instr_11160_internal : internalFaults instr_11160 = [] := by decide
-theorem instr_11160_external : externalFaults chaptersFR instr_11160 = [] := by decide
-theorem instr_11160_defrefs : defRefFaults instr_11160 = [] := by decide
-
-def instr_11161 : Instr := { chapter := "TR/2023-15", title := "Proclamation fixant le jour de la fête de Victoria comme jour pour la célébration au Canada de l’anniversaire du souverain", sections := [], defs := [], internalRefs := [], externalRefs := [("frontmatter", "", 5874)], defRefs := [] }
-theorem instr_11161_internal : internalFaults instr_11161 = [] := by decide
-theorem instr_11161_external : externalFaults chaptersFR instr_11161 = [("frontmatter", "")] := by decide
-theorem instr_11161_defrefs : defRefFaults instr_11161 = [] := by decide
-
-def instr_11162 : Instr := { chapter := "TR/2023-16", title := "Proclamation demandant au peuple canadien de faire du premier vendredi de juin de chaque année la Journée nationale contre la violence liée aux armes à feu", sections := [], defs := [], internalRefs := [], externalRefs := [], defRefs := [] }
-theorem instr_11162_internal : internalFaults instr_11162 = [] := by decide
-theorem instr_11162_external : externalFaults chaptersFR instr_11162 = [] := by decide
-theorem instr_11162_defrefs : defRefFaults instr_11162 = [] := by decide
-
-def instr_11163 : Instr := { chapter := "TR/2023-18", title := "Proclamation donnant avis que l’Accord sur la sécurité sociale entre le Canada et la République d’Autriche entrera en vigueur le 1er juillet 2023", sections := [], defs := [], internalRefs := [], externalRefs := [("frontmatter", "O-9", 688), ("frontmatter", "O-9", 688), ("frontmatter", "O-9", 688), ("frontmatter", "", 5874), ("frontmatter", "", 5874), ("frontmatter", "C-8", 298), ("frontmatter", "O-9", 688), ("frontmatter", "O-9", 688), ("frontmatter", "C-8", 298), ("frontmatter", "O-9", 688), ("frontmatter", "", 5874), ("frontmatter", "", 5874), ("frontmatter", "O-9", 688), ("frontmatter", "C-8", 298), ("frontmatter", "O-9", 688), ("frontmatter", "C-8", 298), ("frontmatter", "O-9", 688), ("frontmatter", "O-9", 688), ("frontmatter", "O-9", 688), ("frontmatter", "C-8", 298), ("frontmatter", "C-8", 298), ("frontmatter", "O-9", 688), ("frontmatter", "O-9", 688), ("frontmatter", "C-8", 298), ("frontmatter", "O-9", 688), ("frontmatter", "O-9", 688), ("frontmatter", "O-9", 688), ("frontmatter", "O-9", 688), ("frontmatter", "C-8", 298), ("frontmatter", "C-8", 298), ("frontmatter", "C-8", 298), ("frontmatter", "C-8", 298), ("frontmatter", "C-8", 298)], defRefs := [] }
-theorem instr_11163_internal : internalFaults instr_11163 = [] := by decide
-theorem instr_11163_external : externalFaults chaptersFR instr_11163 = [("frontmatter", ""), ("frontmatter", ""), ("frontmatter", ""), ("frontmatter", "")] := by decide
-theorem instr_11163_defrefs : defRefFaults instr_11163 = [] := by decide
-
-def instr_11164 : Instr := { chapter := "TR/2023-23", title := "Décret de remise de certains droits ou frais payés ou à payer pour l’acquisition du statut de résident permanent, les services de documents de voyage et les services consulaires (réinstallation depuis l’Afghanistan)", sections := [{ ctx := "body", label := "1", subs := ["p:a)", "p:b)", "p:c)", "p:d)", "p:e)"] }, { ctx := "body", label := "2", subs := ["ss:(1)", "ss:(2)", "p:a)", "p:b)", "p:c)"] }, { ctx := "body", label := "3", subs := ["ss:(1)", "ss:(2)", "p:a)", "p:b)"] }, { ctx := "body", label := "4", subs := [] }], defs := [], internalRefs := [], externalRefs := [("frontmatter", "F-11", 383), ("frontmatter", "F-11", 383), ("frontmatter", "TR/2023-23", 5289), ("body:1", "DORS/2002-227", 1770), ("body:1", "", 5874), ("body:1", "", 5874), ("body:1", "", 5874), ("body:1", "", 5874), ("body:1", "", 5874), ("body:2", "DORS/93-246", 4063), ("body:2", "DORS/2002-227", 1770), ("body:2", "DORS/2012-253", 2434), ("body:3", "DORS/95-538", 4282)], defRefs := [] }
-theorem instr_11164_internal : internalFaults instr_11164 = [] := by decide
-theorem instr_11164_external : externalFaults chaptersFR instr_11164 = [("body:1", ""), ("body:1", ""), ("body:1", ""), ("body:1", ""), ("body:1", "")] := by decide
-theorem instr_11164_defrefs : defRefFaults instr_11164 = [] := by decide
-
-def instr_11165 : Instr := { chapter := "TR/2023-24", title := "Arrêté prolongeant l’application de l’article 14 de la Loi sur la citoyenneté", sections := [], defs := [], internalRefs := [], externalRefs := [("frontmatter", "C-29", 189), ("frontmatter", "DORS/2019-82", 2901), ("frontmatter", "C-29", 189), ("frontmatter", "C-29", 189)], defRefs := [] }
-theorem instr_11165_internal : internalFaults instr_11165 = [] := by decide
-theorem instr_11165_external : externalFaults chaptersFR instr_11165 = [] := by decide
-theorem instr_11165_defrefs : defRefFaults instr_11165 = [] := by decide
-
-def instr_11166 : Instr := { chapter := "TR/2023-35", title := "Décret désignant le ministère de l’Emploi et du Développement social pour fournir un soutien au ministre des Services aux citoyens", sections := [], defs := [], internalRefs := [], externalRefs := [("frontmatter", "S-3", 858)], defRefs := [] }
-theorem instr_11166_internal : internalFaults instr_11166 = [] := by decide
-theorem instr_11166_external : externalFaults chaptersFR instr_11166 = [] := by decide
-theorem instr_11166_defrefs : defRefFaults instr_11166 = [] := by decide
-
-def instr_11167 : Instr := { chapter := "TR/2023-36", title := "Décret désignant le ministère de l’Industrie pour fournir un soutien au ministre de la Petite Entreprise et du Tourisme", sections := [], defs := [], internalRefs := [], externalRefs := [("frontmatter", "S-3", 858)], defRefs := [] }
-theorem instr_11167_internal : internalFaults instr_11167 = [] := by decide
-theorem instr_11167_external : externalFaults chaptersFR instr_11167 = [] := by decide
-theorem instr_11167_defrefs : defRefFaults instr_11167 = [] := by decide
-
-def instr_11168 : Instr := { chapter := "TR/2023-37", title := "Décret désignant le ministère de la Santé et le ministère du Patrimoine canadien pour fournir un soutien au ministre des Sports et des Personnes handicapées", sections := [], defs := [], internalRefs := [], externalRefs := [("frontmatter", "S-3", 858)], defRefs := [] }
-theorem instr_11168_internal : internalFaults instr_11168 = [] := by decide
-theorem instr_11168_external : externalFaults chaptersFR instr_11168 = [] := by decide
-theorem instr_11168_defrefs : defRefFaults instr_11168 = [] := by decide
-
-def instr_11169 : Instr := { chapter := "TR/2023-38", title := "Décret transférant du ministre du Développement international au président du Conseil privé du Roi pour le Canada les attributions prévues à l’égard de l’Agence de développement économique du Pacifique Canada", sections := [], defs := [], internalRefs := [], externalRefs := [("frontmatter", "P-34", 752), ("frontmatter", "P-34", 752)], defRefs := [] }
-theorem instr_11169_internal : internalFaults instr_11169 = [] := by decide
-theorem instr_11169_external : externalFaults chaptersFR instr_11169 = [] := by decide
-theorem instr_11169_defrefs : defRefFaults instr_11169 = [] := by decide
-
-def instr_11170 : Instr := { chapter := "TR/2023-39", title := "Décret transférant du ministre de l’Infrastructure et des Collectivités au ministre de la Sécurité publique et de la Protection civile la responsabilité à l’égard du Secrétariat des conférences intergouvernementales canadiennes", sections := [], defs := [], internalRefs := [], externalRefs := [("frontmatter", "P-34", 752), ("frontmatter", "P-34", 752)], defRefs := [] }
-theorem instr_11170_internal : internalFaults instr_11170 = [] := by decide
-theorem instr_11170_external : externalFaults chaptersFR instr_11170 = [] := by decide
-theorem instr_11170_defrefs : defRefFaults instr_11170 = [] := by decide
-
-def instr_11171 : Instr := { chapter := "TR/2023-40", title := "Décret transférant du ministre d’État (Tourisme et ministre associé des Finances) au ministre d’État (Tourisme) les attributions prévues sous le régime de Loi sur la Commission canadienne du tourisme", sections := [], defs := [], internalRefs := [], externalRefs := [("frontmatter", "P-34", 752), ("frontmatter", "P-34", 752), ("frontmatter", "C-23.3", 168)], defRefs := [] }
-theorem instr_11171_internal : internalFaults instr_11171 = [] := by decide
-theorem instr_11171_external : externalFaults chaptersFR instr_11171 = [] := by decide
-theorem instr_11171_defrefs : defRefFaults instr_11171 = [] := by decide
-
-def instr_11172 : Instr := { chapter := "TR/2023-41", title := "Décret chargeant le ministre d’État (Diversité, Inclusion et personnes en situation de handicap) de l’application de la Loi sur le multiculturalisme canadien", sections := [], defs := [], internalRefs := [], externalRefs := [("frontmatter", "C-18.7", 154)], defRefs := [] }
-theorem instr_11172_internal : internalFaults instr_11172 = [] := by decide
-theorem instr_11172_external : externalFaults chaptersFR instr_11172 = [] := by decide
-theorem instr_11172_defrefs : defRefFaults instr_11172 = [] := by decide
-
-def instr_11173 : Instr := { chapter := "TR/2023-42", title := "Décret chargeant le ministre de l’Infrastructure et des Collectivités de l’application de la Loi sur la Société canadienne d’hypothèques et de logement", sections := [], defs := [], internalRefs := [], externalRefs := [("frontmatter", "C-7", 293), ("frontmatter", "C-7", 293)], defRefs := [("frontmatter", "ministre", 0)] }
-theorem instr_11173_internal : internalFaults instr_11173 = [] := by decide
-theorem instr_11173_external : externalFaults chaptersFR instr_11173 = [] := by decide
-theorem instr_11173_defrefs : defRefFaults instr_11173 = [("frontmatter", "ministre")] := by decide
-
-def instr_11174 : Instr := { chapter := "TR/2023-43", title := "Décret désignant le ministre de l’Infrastructure et des Collectivités à titre de ministre visé par le terme « ministre » figurant dans la Loi sur la stratégie nationale sur le logement", sections := [], defs := [], internalRefs := [], externalRefs := [("frontmatter", "N-11.2", 598), ("frontmatter", "N-11.2", 598)], defRefs := [("frontmatter", "ministre", 0)] }
-theorem instr_11174_internal : internalFaults instr_11174 = [] := by decide
-theorem instr_11174_external : externalFaults chaptersFR instr_11174 = [] := by decide
-theorem instr_11174_defrefs : defRefFaults instr_11174 = [("frontmatter", "ministre")] := by decide
-
-def instr_11175 : Instr := { chapter := "TR/2023-44", title := "Décret chargeant le ministre de l’Infrastructure et des Collectivités de l’application de la Loi nationale sur l’habitation", sections := [], defs := [], internalRefs := [], externalRefs := [("frontmatter", "N-11", 600), ("frontmatter", "N-11", 600)], defRefs := [("frontmatter", "ministre", 0)] }
-theorem instr_11175_internal : internalFaults instr_11175 = [] := by decide
-theorem instr_11175_external : externalFaults chaptersFR instr_11175 = [] := by decide
-theorem instr_11175_defrefs : defRefFaults instr_11175 = [("frontmatter", "ministre")] := by decide
-
-def instr_11176 : Instr := { chapter := "TR/2023-45", title := "Décret désignant le ministre de l’Infrastructure et des Collectivités à titre de ministre chargé de l’application de la Loi sur l’interdiction d’achat d’immeubles résidentiels par des non-Canadiens", sections := [], defs := [], internalRefs := [], externalRefs := [("frontmatter", "P-25.2", 726), ("frontmatter", "P-25.2", 726)], defRefs := [] }
-theorem instr_11176_internal : internalFaults instr_11176 = [] := by decide
-theorem instr_11176_external : externalFaults chaptersFR instr_11176 = [] := by decide
-theorem instr_11176_defrefs : defRefFaults instr_11176 = [] := by decide
-
-def instr_11177 : Instr := { chapter := "TR/2023-46", title := "Décret désignant le ministre de la Sécurité publique et de la Protection civile à titre de ministre chargé de l’application de la Loi de mise en œuvre de l’Accord de libre-échange canadien", sections := [], defs := [], internalRefs := [], externalRefs := [("frontmatter", "C-17.15", 145)], defRefs := [] }
-theorem instr_11177_internal : internalFaults instr_11177 = [] := by decide
-theorem instr_11177_external : externalFaults chaptersFR instr_11177 = [] := by decide
-theorem instr_11177_defrefs : defRefFaults instr_11177 = [] := by decide
-
-def instr_11178 : Instr := { chapter := "TR/2023-47", title := "Décret chargeant le ministre de la Sécurité publique et de la Protection civile de l’application de la Loi référendaire", sections := [], defs := [], internalRefs := [], externalRefs := [("frontmatter", "R-4.7", 790)], defRefs := [] }
-theorem instr_11178_internal : internalFaults instr_11178 = [] := by decide
-theorem instr_11178_external : externalFaults chaptersFR instr_11178 = [] := by decide
-theorem instr_11178_defrefs : defRefFaults instr_11178 = [] := by decide
-
-def instr_11179 : Instr := { chapter := "TR/2023-48", title := "Décret désignant le ministre de la Sécurité publique et de la Protection civile pour l’application de la Loi électorale du Canada", sections := [], defs := [], internalRefs := [], externalRefs := [("frontmatter", "E-2.01", 341)], defRefs := [] }
-theorem instr_11179_internal : internalFaults instr_11179 = [] := by decide
-theorem instr_11179_external : externalFaults chaptersFR instr_11179 = [] := by decide
-theorem instr_11179_defrefs : defRefFaults instr_11179 = [] := by decide
-
-def instr_11180 : Instr := { chapter := "TR/2023-49", title := "Décret chargeant le ministre de la Sécurité publique et de la Protection civile de l’application de la Loi sur la révision des limites des circonscriptions électorales", sections := [], defs := [], internalRefs := [], externalRefs := [("frontmatter", "E-3", 349)], defRefs := [] }
-theorem instr_11180_internal : internalFaults instr_11180 = [] := by decide
-theorem instr_11180_external : externalFaults chaptersFR instr_11180 = [] := by decide
-theorem instr_11180_defrefs : defRefFaults instr_11180 = [] := by decide
-
-def instr_11181 : Instr := { chapter := "TR/2023-5", title := "Décret dissolvant le Bureau de transition vers un régime canadien de réglementation des valeurs mobilières", sections := [], defs := [], internalRefs := [], externalRefs := [("frontmatter", "C-23.05", 165), ("frontmatter", "C-23.05", 165)], defRefs := [] }
-theorem instr_11181_internal : internalFaults instr_11181 = [] := by decide
-theorem instr_11181_external : externalFaults chaptersFR instr_11181 = [] := by decide
-theorem instr_11181_defrefs : defRefFaults instr_11181 = [] := by decide
-
-def instr_11182 : Instr := { chapter := "TR/2023-50", title := "Décret chargeant le ministre de la Sécurité publique et de la Protection civile de l’application de la Loi de 1994 sur la suspension de la révision des limites des circonscriptions électorales", sections := [], defs := [], internalRefs := [], externalRefs := [("frontmatter", "E-3.1", 348)], defRefs := [] }
-theorem instr_11182_internal : internalFaults instr_11182 = [] := by decide
-theorem instr_11182_external : externalFaults chaptersFR instr_11182 = [] := by decide
-theorem instr_11182_defrefs : defRefFaults instr_11182 = [] := by decide
-
-def instr_11183 : Instr := { chapter := "TR/2023-51", title := "Décret chargeant le ministre de la Petite Entreprise et du Tourisme de l’application de la Loi sur le financement des petites entreprises du Canada", sections := [], defs := [], internalRefs := [], externalRefs := [("frontmatter", "C-10.2", 111)], defRefs := [] }
-theorem instr_11183_internal : internalFaults instr_11183 = [] := by decide
-theorem instr_11183_external : externalFaults chaptersFR instr_11183 = [] := by decide
-theorem instr_11183_defrefs : defRefFaults instr_11183 = [] := by decide
-
-def instr_11184 : Instr := { chapter := "TR/2023-52", title := "Décret chargeant le ministre des Sports et des Personnes handicapées de l’application de la Loi sur l’activité physique et le sport", sections := [], defs := [], internalRefs := [], externalRefs := [("frontmatter", "P-13.4", 697)], defRefs := [] }
-theorem instr_11184_internal : internalFaults instr_11184 = [] := by decide
-theorem instr_11184_external : externalFaults chaptersFR instr_11184 = [] := by decide
-theorem instr_11184_defrefs : defRefFaults instr_11184 = [] := by decide
-
-def instr_11185 : Instr := { chapter := "TR/2023-53", title := "Décret transférant du ministère du Patrimoine canadien au ministère de l’Emploi et du Développement social la responsabilité à l’égard du Secrétariat de la lutte contre le racisme", sections := [], defs := [], internalRefs := [], externalRefs := [("frontmatter", "P-34", 752), ("frontmatter", "P-34", 752)], defRefs := [] }
-theorem instr_11185_internal : internalFaults instr_11185 = [] := by decide
-theorem instr_11185_external : externalFaults chaptersFR instr_11185 = [] := by decide
-theorem instr_11185_defrefs : defRefFaults instr_11185 = [] := by decide
-
-def instr_11186 : Instr := { chapter := "TR/2023-54", title := "Décret transférant du Secrétariat du Conseil du Trésor au ministère de l’Emploi et du Développement social la responsabilité à l’égard de Service numérique canadien", sections := [], defs := [], internalRefs := [], externalRefs := [("frontmatter", "P-34", 752), ("frontmatter", "P-34", 752)], defRefs := [] }
-theorem instr_11186_internal : internalFaults instr_11186 = [] := by decide
-theorem instr_11186_external : externalFaults chaptersFR instr_11186 = [] := by decide
-theorem instr_11186_defrefs : defRefFaults instr_11186 = [] := by decide
-
-def instr_11187 : Instr := { chapter := "TR/2023-57", title := "Proclamation donnant force de loi aux décrets de représentation électorale avec effet à compter de la première dissolution du Parlement postérieure au 22 avril 2024", sections := [], defs := [], internalRefs := [], externalRefs := [("frontmatter", "E-3", 349), ("frontmatter", "C-36.71", 222), ("frontmatter", "E-3", 349), ("frontmatter", "C-36.71", 222), ("frontmatter", "C-36.71", 222), ("frontmatter", "E-3", 349), ("frontmatter", "E-3", 349), ("frontmatter", "C-36.71", 222), ("frontmatter", "E-3", 349), ("frontmatter", "C-36.71", 222)], defRefs := [] }
-theorem instr_11187_internal : internalFaults instr_11187 = [] := by decide
-theorem instr_11187_external : externalFaults chaptersFR instr_11187 = [] := by decide
-theorem instr_11187_defrefs : defRefFaults instr_11187 = [] := by decide
-
-def instr_11188 : Instr := { chapter := "TR/2023-6", title := "Décret de remise visant la prestation de revenu versée aux survivants des employés de la fonction publique tués dans l’exercice de leurs fonctions", sections := [{ ctx := "body", label := "1", subs := [] }], defs := [], internalRefs := [], externalRefs := [("frontmatter", "F-11", 383), ("frontmatter", "F-11", 383), ("frontmatter", "TR/2023-6", 5313)], defRefs := [] }
-theorem instr_11188_internal : internalFaults instr_11188 = [] := by decide
-theorem instr_11188_external : externalFaults chaptersFR instr_11188 = [] := by decide
-theorem instr_11188_defrefs : defRefFaults instr_11188 = [] := by decide
-
-def instr_11189 : Instr := { chapter := "TR/2023-63", title := "Décret désignant l’Enquête publique sur l’ingérence étrangère dans les processus électoraux et les institutions démocratiques fédéraux comme ministère et chargeant le premier ministre à titre de ministre compétent", sections := [], defs := [], internalRefs := [], externalRefs := [("frontmatter", "F-11", 383), ("frontmatter", "F-11", 383), ("frontmatter", "F-11", 383)], defRefs := [("frontmatter", "ministère", 0), ("frontmatter", "ministre compétent", 0)] }
-theorem instr_11189_internal : internalFaults instr_11189 = [] := by decide
-theorem instr_11189_external : externalFaults chaptersFR instr_11189 = [] := by decide
-theorem instr_11189_defrefs : defRefFaults instr_11189 = [("frontmatter", "ministère"), ("frontmatter", "ministre compétent")] := by decide
-
-def instr_11190 : Instr := { chapter := "TR/2023-66", title := "Décret accusant réception de l’évaluation faite conformément au paragraphe 23(1) de la Loi", sections := [], defs := [], internalRefs := [], externalRefs := [("frontmatter", "S-15.3", 830), ("frontmatter", "S-15.3", 830)], defRefs := [] }
-theorem instr_11190_internal : internalFaults instr_11190 = [] := by decide
-theorem instr_11190_external : externalFaults chaptersFR instr_11190 = [] := by decide
-theorem instr_11190_defrefs : defRefFaults instr_11190 = [] := by decide
-
-def instr_11191 : Instr := { chapter := "TR/2023-67", title := "Décret de remise visant des prestations complémentaires reçues par trois personnes nommées par le gouverneur en conseil au sein du ministère de l’Emploi et du Développement social", sections := [{ ctx := "body", label := "1", subs := ["p:a)", "p:b)"] }], defs := [], internalRefs := [], externalRefs := [("frontmatter", "F-11", 383), ("frontmatter", "F-11", 383), ("frontmatter", "TR/2023-67", 5316), ("body:1", "H-5.7", 473)], defRefs := [] }
-theorem instr_11191_internal : internalFaults instr_11191 = [] := by decide
-theorem instr_11191_external : externalFaults chaptersFR instr_11191 = [] := by decide
-theorem instr_11191_defrefs : defRefFaults instr_11191 = [] := by decide
-
-def instr_11192 : Instr := { chapter := "TR/2023-7", title := "Décret de remise (intérêts sur les dettes pour services rendus par la Gendarmerie royale du Canada)", sections := [], defs := [], internalRefs := [], externalRefs := [("frontmatter", "F-11", 383), ("frontmatter", "F-11", 383)], defRefs := [] }
-theorem instr_11192_internal : internalFaults instr_11192 = [] := by decide
-theorem instr_11192_external : externalFaults chaptersFR instr_11192 = [] := by decide
-theorem instr_11192_defrefs : defRefFaults instr_11192 = [] := by decide
-
-def instr_11193 : Instr := { chapter := "TR/2023-71", title := "Décret transférant les attributions à l’égard de la Direction des politiques en matière d’itinérance au ministre de l’Infrastructure et des Collectivités", sections := [], defs := [], internalRefs := [], externalRefs := [("frontmatter", "P-34", 752), ("frontmatter", "P-34", 752)], defRefs := [] }
-theorem instr_11193_internal : internalFaults instr_11193 = [] := by decide
-theorem instr_11193_external : externalFaults chaptersFR instr_11193 = [] := by decide
-theorem instr_11193_defrefs : defRefFaults instr_11193 = [] := by decide
-
-def instr_11194 : Instr := { chapter := "TR/2023-72", title := "Décret désignant le ministre d’État (Diversité, Inclusion et des personnes en situation de handicap) à titre de ministre chargé de l’application de la Loi canadienne sur l’accessibilité", sections := [], defs := [], internalRefs := [], externalRefs := [("frontmatter", "A-0.6", 0)], defRefs := [] }
-theorem instr_11194_internal : internalFaults instr_11194 = [] := by decide
-theorem instr_11194_external : externalFaults chaptersFR instr_11194 = [] := by decide
-theorem instr_11194_defrefs : defRefFaults instr_11194 = [] := by decide
-
-def instr_11195 : Instr := { chapter := "TR/2023-73", title := "Décret chargeant le ministre de la Petite Entreprise et du Tourisme de l’application de la Loi sur la Banque de développement du Canada et nommant le ministre de la Petite Entreprise et du Tourisme à titre de ministre de tutelle de la Banque de développement du Canada pour l’application de la Loi sur la gestion des finances publiques", sections := [], defs := [], internalRefs := [], externalRefs := [("frontmatter", "B-9.9", 87), ("frontmatter", "F-11", 383)], defRefs := [] }
-theorem instr_11195_internal : internalFaults instr_11195 = [] := by decide
-theorem instr_11195_external : externalFaults chaptersFR instr_11195 = [] := by decide
-theorem instr_11195_defrefs : defRefFaults instr_11195 = [] := by decide
-
-def instr_11196 : Instr := { chapter := "TR/2023-74", title := "Décret désignant le ministre de la Sécurité publique et de la Protection civile à titre de ministre chargé de l’application de la Loi sur les relations de travail au Parlement", sections := [], defs := [], internalRefs := [], externalRefs := [("frontmatter", "P-1.3", 691)], defRefs := [] }
-theorem instr_11196_internal : internalFaults instr_11196 = [] := by decide
-theorem instr_11196_external : externalFaults chaptersFR instr_11196 = [] := by decide
-theorem instr_11196_defrefs : defRefFaults instr_11196 = [] := by decide
-
-def instr_11197 : Instr := { chapter := "TR/2023-75", title := "Décret accusant réception des évaluations faites conformément au paragraphe 23(1) de la Loi sur les espèces en péril (Plectrophane à ventre noir et neuf autres espèces sauvages)", sections := [], defs := [], internalRefs := [], externalRefs := [("frontmatter", "S-15.3", 830), ("frontmatter", "S-15.3", 830)], defRefs := [] }
-theorem instr_11197_internal : internalFaults instr_11197 = [] := by decide
-theorem instr_11197_external : externalFaults chaptersFR instr_11197 = [] := by decide
-theorem instr_11197_defrefs : defRefFaults instr_11197 = [] := by decide
-
-def instr_11198 : Instr := { chapter := "TR/2023-76", title := "Décret transférant de Services partagés Canada au ministère des Travaux publics et des Services gouvernementaux la responsabilité à l’égard de l’initiative liée au système de ressources humaines et de paye de la prochaine génération", sections := [], defs := [], internalRefs := [], externalRefs := [("frontmatter", "P-34", 752), ("frontmatter", "P-34", 752)], defRefs := [] }
-theorem instr_11198_internal : internalFaults instr_11198 = [] := by decide
-theorem instr_11198_external : externalFaults chaptersFR instr_11198 = [] := by decide
-theorem instr_11198_defrefs : defRefFaults instr_11198 = [] := by decide
-
-def instr_11199 : Instr := { chapter := "TR/2024-1", title := "Décret désignant le ministre de la Sécurité publique et de la Protection civile à titre de ministre visé par ce terme dans la Loi sur la Commission des relations de travail et de l’emploi dans le secteur public fédéral et chargeant le ministre de la Sécurité publique et de la Protection civile de l’application de la Loi sur les relations de travail dans le secteur public fédéral", sections := [], defs := [], internalRefs := [], externalRefs := [("frontmatter", "P-33.35", 748), ("frontmatter", "P-33.3", 747)], defRefs := [] }
-theorem instr_11199_internal : internalFaults instr_11199 = [] := by decide
-theorem instr_11199_external : externalFaults chaptersFR instr_11199 = [] := by decide
-theorem instr_11199_defrefs : defRefFaults instr_11199 = [] := by decide
-
-def instr_11200 : Instr := { chapter := "TR/2024-14", title := "Décret de remise des montants du rajustement de certains frais d’insertion dans la Gazette du Canada pour les exercices 2019-2020 et 2020-2021", sections := [], defs := [], internalRefs := [], externalRefs := [("frontmatter", "F-11", 383), ("frontmatter", "F-11", 383), ("frontmatter", "S-8.4", 869), ("frontmatter", "gazette", 5874), ("frontmatter", "P-38.2", 755)], defRefs := [] }
-theorem instr_11200_internal : internalFaults instr_11200 = [] := by decide
-theorem instr_11200_external : externalFaults chaptersFR instr_11200 = [("frontmatter", "gazette")] := by decide
-theorem instr_11200_defrefs : defRefFaults instr_11200 = [] := by decide
-
-def instr_11201 : Instr := { chapter := "TR/2024-15", title := "Décret désignant le ministre de la Famille, des Enfants et du Développement social à titre de ministre chargé de l’application de la Loi sur l’apprentissage et la garde des jeunes enfants au Canada", sections := [], defs := [], internalRefs := [], externalRefs := [("frontmatter", "C-3.55", 194)], defRefs := [] }
-theorem instr_11201_internal : internalFaults instr_11201 = [] := by decide
-theorem instr_11201_external : externalFaults chaptersFR instr_11201 = [] := by decide
-theorem instr_11201_defrefs : defRefFaults instr_11201 = [] := by decide
-
-def instr_11202 : Instr := { chapter := "TR/2024-17", title := "Décret de remise visant certains droits relatifs à la délivrance de documents d’identité ou de documents de voyage (ouragan Fiona)", sections := [{ ctx := "body", label := "1", subs := ["p:a)", "p:b)", "p:c)", "p:d)", "p:e)"] }, { ctx := "body", label := "2", subs := ["p:a)", "p:b)", "p:c)", "p:d)"] }, { ctx := "body", label := "3", subs := ["p:a)", "p:b)", "p:c)", "p:d)", "sp:(i)", "sp:(ii)", "p:e)"] }], defs := [], internalRefs := [("body:2", "3", 2)], externalRefs := [("frontmatter", "F-11", 383), ("frontmatter", "F-11", 383), ("frontmatter", "", 5874), ("body:1", "TR/81-86", 5498), ("body:1", "C-29", 189), ("body:1", "DORS/2002-227", 1770), ("body:2", "DORS/2012-253", 2434), ("body:2", "DORS/95-538", 4282), ("body:2", "DORS/93-246", 4063), ("body:2", "DORS/2002-227", 1770), ("body:3", "DORS/2012-253", 2434)], defRefs := [("body:1", "document", 0), ("body:1", "passeport", 0), ("body:1", "certificat de citoyenneté", 0)] }
-theorem instr_11202_internal : internalFaults instr_11202 = [] := by decide
-theorem instr_11202_external : externalFaults chaptersFR instr_11202 = [("frontmatter", "")] := by decide
-theorem instr_11202_defrefs : defRefFaults instr_11202 = [("body:1", "document"), ("body:1", "passeport"), ("body:1", "certificat de citoyenneté")] := by decide
-
-def instr_11203 : Instr := { chapter := "TR/2024-18", title := "Décret de remise visant certains droits relatifs à la délivrance de documents d’identité ou de voyage (inondations de 2021 en Colombie-Britannique)", sections := [{ ctx := "body", label := "1", subs := ["p:a)", "p:b)", "p:c)", "p:d)", "p:e)"] }, { ctx := "body", label := "2", subs := ["p:a)", "p:b)", "p:c)", "p:d)"] }, { ctx := "body", label := "3", subs := ["p:a)", "p:b)", "p:c)", "p:d)", "sp:(i)", "sp:(ii)", "p:e)"] }], defs := [], internalRefs := [("body:2", "3", 2)], externalRefs := [("frontmatter", "F-11", 383), ("frontmatter", "F-11", 383), ("frontmatter", "", 5874), ("body:1", "TR/81-86", 5498), ("body:1", "C-29", 189), ("body:1", "DORS/2002-227", 1770), ("body:2", "DORS/2012-253", 2434), ("body:2", "DORS/95-538", 4282), ("body:2", "DORS/93-246", 4063), ("body:2", "DORS/2002-227", 1770), ("body:3", "DORS/2012-253", 2434)], defRefs := [("body:1", "document", 0), ("body:1", "passeport", 0), ("body:1", "certificat de citoyenneté", 0)] }
-theorem instr_11203_internal : internalFaults instr_11203 = [] := by decide
-theorem instr_11203_external : externalFaults chaptersFR instr_11203 = [("frontmatter", "")] := by decide
-theorem instr_11203_defrefs : defRefFaults instr_11203 = [("body:1", "document"), ("body:1", "passeport"), ("body:1", "certificat de citoyenneté")] := by decide
-
-def instr_11204 : Instr := { chapter := "TR/2024-19", title := "Décret de remise visant certains droits relatifs à la délivrance de documents d’identité ou de voyage (explosions dans le port de Beyrouth)", sections := [{ ctx := "body", label := "1", subs := ["p:a)", "p:b)", "p:c)", "p:d)", "p:e)"] }, { ctx := "body", label := "2", subs := ["p:a)", "p:b)", "p:c)", "p:d)"] }, { ctx := "body", label := "3", subs := ["p:a)", "p:b)", "p:c)", "p:d)", "p:e)"] }], defs := [], internalRefs := [("body:2", "3", 2)], externalRefs := [("frontmatter", "F-11", 383), ("frontmatter", "F-11", 383), ("frontmatter", "TR/2024-19", 5329), ("body:1", "TR/81-86", 5498), ("body:1", "C-29", 189), ("body:1", "I-2.5", 495), ("body:1", "DORS/2002-227", 1770), ("body:2", "DORS/2012-253", 2434), ("body:2", "DORS/95-538", 4282), ("body:2", "DORS/93-246", 4063), ("body:2", "DORS/2002-227", 1770), ("body:3", "DORS/2012-253", 2434)], defRefs := [("body:1", "document", 0), ("body:1", "passeport", 0), ("body:1", "certificat de citoyenneté", 0)] }
-theorem instr_11204_internal : internalFaults instr_11204 = [] := by decide
-theorem instr_11204_external : externalFaults chaptersFR instr_11204 = [] := by decide
-theorem instr_11204_defrefs : defRefFaults instr_11204 = [("body:1", "document"), ("body:1", "passeport"), ("body:1", "certificat de citoyenneté")] := by decide
-
-def instr_11205 : Instr := { chapter := "TR/2024-20", title := "Décret de remise visant certains droits relatifs à la délivrance de documents d’identité ou de voyage (invasion de l’Ukraine par la Russie)", sections := [{ ctx := "body", label := "1", subs := ["p:a)", "p:b)", "p:c)", "p:d)"] }, { ctx := "body", label := "2", subs := ["p:a)", "p:b)", "p:c)", "p:d)", "p:e)"] }, { ctx := "body", label := "3", subs := ["ss:(1)", "p:a)", "p:b)", "sp:(i)", "sp:(ii)", "sp:(iii)", "sp:(iv)", "p:c)", "ss:(2)"] }], defs := [], internalRefs := [("body:2", "3", 2), ("body:3", "2", 1), ("body:3", "2", 1)], externalRefs := [("frontmatter", "F-11", 383), ("frontmatter", "F-11", 383), ("frontmatter", "TR/2024-20", 5330), ("body:1", "TR/81-86", 5498), ("body:1", "C-29", 189), ("body:1", "I-2.5", 495), ("body:2", "DORS/2012-253", 2434), ("body:2", "DORS/95-538", 4282), ("body:2", "DORS/93-246", 4063), ("body:2", "DORS/2002-227", 1770), ("body:2", "DORS/2002-227", 1770), ("body:3", "DORS/2012-253", 2434)], defRefs := [("body:1", "document", 0), ("body:1", "passeport", 0), ("body:1", "certificat de citoyenneté", 0)] }
-theorem instr_11205_internal : internalFaults instr_11205 = [] := by decide
-theorem instr_11205_external : externalFaults chaptersFR instr_11205 = [] := by decide
-theorem instr_11205_defrefs : defRefFaults instr_11205 = [("body:1", "document"), ("body:1", "passeport"), ("body:1", "certificat de citoyenneté")] := by decide
-
-def instr_11206 : Instr := { chapter := "TR/2024-22", title := "Décret déclarant inaliénables certaines parcelles territoriales au Nunavut (région de Kivalliq)", sections := [{ ctx := "body", label := "1", subs := [] }, { ctx := "body", label := "2", subs := [] }, { ctx := "body", label := "3", subs := [] }, { ctx := "body", label := "4", subs := ["p:a)", "p:b)", "p:c)", "p:d)", "p:e)", "p:f)"] }, { ctx := "body", label := "5", subs := [] }], defs := [], internalRefs := [], externalRefs := [("frontmatter", "T-7", 908), ("frontmatter", "T-7", 908), ("frontmatter", "TR/2024-22", 5331), ("body:3", "C.R.C., ch. 1527", 1183), ("body:4", "DORS/2014-69", 2579), ("body:4", "C-8.5", 296), ("body:4", "C-8.5", 296), ("body:4", "T-7", 908), ("body:4", "DORS/2014-69", 2579), ("body:4", "C-8.5", 296), ("body:5", "TR/2024-22", 5331)], defRefs := [("body:3", "matière", 0)] }
-theorem instr_11206_internal : internalFaults instr_11206 = [] := by decide
-theorem instr_11206_external : externalFaults chaptersFR instr_11206 = [] := by decide
-theorem instr_11206_defrefs : defRefFaults instr_11206 = [("body:3", "matière")] := by decide
-
-def instr_11207 : Instr := { chapter := "TR/2024-29", title := "Décret acceptant la recommandation du ministre de la Sécurité publique et de la Protection civile voulant que chacune des entités inscrites figurant à l’annexe 1 ci-jointe reste inscrite sur la liste et que l’entité inscrite figurant à l’annexe 2 n’y soit plus inscrite", sections := [], defs := [], internalRefs := [], externalRefs := [("frontmatter", "C-46", 244), ("frontmatter", "C-46", 244), ("frontmatter", "DORS/2002-284", 1786), ("frontmatter", "C-46", 244)], defRefs := [] }
-theorem instr_11207_internal : internalFaults instr_11207 = [] := by decide
-theorem instr_11207_external : externalFaults chaptersFR instr_11207 = [] := by decide
-theorem instr_11207_defrefs : defRefFaults instr_11207 = [] := by decide
-
-def instr_11208 : Instr := { chapter := "TR/2024-34", title := "Décret désignant le ministre des Ressources naturelles à titre de ministre chargé de l’application de la Loi canadienne sur les emplois durables", sections := [], defs := [], internalRefs := [], externalRefs := [("frontmatter", "C-23.25", 167)], defRefs := [] }
-theorem instr_11208_internal : internalFaults instr_11208 = [] := by decide
-theorem instr_11208_external : externalFaults chaptersFR instr_11208 = [] := by decide
-theorem instr_11208_defrefs : defRefFaults instr_11208 = [] := by decide
-
-def instr_11209 : Instr := { chapter := "TR/2024-35", title := "Décret désignant le ministre du Travail et le ministre de l’Emploi et du Développement social à titre de ministres responsables visés par la Loi canadienne sur les emplois durables", sections := [], defs := [], internalRefs := [], externalRefs := [("frontmatter", "C-23.25", 167)], defRefs := [] }
-theorem instr_11209_internal : internalFaults instr_11209 = [] := by decide
-theorem instr_11209_external : externalFaults chaptersFR instr_11209 = [] := by decide
-theorem instr_11209_defrefs : defRefFaults instr_11209 = [] := by decide
-
-def instr_11210 : Instr := { chapter := "TR/2024-36", title := "Décret de remise de certains droits ou frais relatifs à la délivrance de documents de remplacement (incendies forestiers ou de brousse en 2024)", sections := [{ ctx := "body", label := "1", subs := ["ss:(1)", "p:a)", "p:b)", "p:c)", "p:d)", "ss:(2)", "p:a)", "p:b)", "p:c)", "p:d)", "sp:(i)", "sp:(ii)", "p:e)"] }], defs := [], internalRefs := [], externalRefs := [("frontmatter", "F-11", 383), ("frontmatter", "F-11", 383), ("frontmatter", "TR/2024-36", 5335), ("body:1", "DORS/2012-253", 2434), ("body:1", "DORS/93-246", 4063), ("body:1", "DORS/2002-227", 1770), ("body:1", "DORS/95-538", 4282), ("body:1", "DORS/2012-253", 2434)], defRefs := [] }
-theorem instr_11210_internal : internalFaults instr_11210 = [] := by decide
-theorem instr_11210_external : externalFaults chaptersFR instr_11210 = [] := by decide
-theorem instr_11210_defrefs : defRefFaults instr_11210 = [] := by decide
-
-def instr_11211 : Instr := { chapter := "TR/2024-4", title := "Proclamation fixant la forme des titres royaux pour le Canada", sections := [], defs := [], internalRefs := [], externalRefs := [("frontmatter", "R-12.1", 780), ("frontmatter", "R-12.1", 780)], defRefs := [] }
-theorem instr_11211_internal : internalFaults instr_11211 = [] := by decide
-theorem instr_11211_external : externalFaults chaptersFR instr_11211 = [] := by decide
-theorem instr_11211_defrefs : defRefFaults instr_11211 = [] := by decide
-
-def instr_11212 : Instr := { chapter := "TR/2024-47", title := "Décret de remise concernant les loyers et les redevances (parc national Jasper du Canada)", sections := [{ ctx := "body", label := "1", subs := ["ss:(1)", "ss:(2)"] }, { ctx := "body", label := "2", subs := [] }, { ctx := "body", label := "3", subs := ["ss:(1)", "ss:(2)", "ss:(3)", "p:a)", "p:b)", "p:c)"] }, { ctx := "body", label := "4", subs := ["ss:(1)", "ss:(2)", "p:a)", "p:b)", "ss:(3)", "ss:(4)", "ss:(5)"] }, { ctx := "body", label := "5", subs := [] }], defs := [], internalRefs := [], externalRefs := [("frontmatter", "F-11", 383), ("frontmatter", "F-11", 383), ("frontmatter", "TR/2024-47", 5337), ("body:1", "DORS/92-25", 3962)], defRefs := [("body:1", "règlement", 0), ("body:4", "recettes brutes antérieures", 0)] }
-theorem instr_11212_internal : internalFaults instr_11212 = [] := by decide
-theorem instr_11212_external : externalFaults chaptersFR instr_11212 = [] := by decide
-theorem instr_11212_defrefs : defRefFaults instr_11212 = [("body:1", "règlement"), ("body:4", "recettes brutes antérieures")] := by decide
-
-def instr_11213 : Instr := { chapter := "TR/2024-48", title := "Normes applicables aux appareils de mesure des dimensions du bois", sections := [{ ctx := "body", label := "1", subs := ["def:timber dimension measuring device", "def:diameter", "def:interval", "def:measuring element", "def:measurement registration", "def:ready condition", "def:influence factor", "def:metrological function", "def:indicator", "def:length", "p:a)", "p:b)", "def:auxiliary equipment", "def:disturbance", "def:default temperature range"] }, { ctx := "body", label := "2", subs := [] }, { ctx := "body", label := "3", subs := [] }, { ctx := "body", label := "4", subs := ["p:a)", "p:b)", "sp:(i)", "sp:(ii)", "p:c)", "sp:(i)", "sp:(ii)", "p:d)", "sp:(i)", "sp:(ii)", "p:e)", "p:f)"] }, { ctx := "body", label := "5", subs := [] }, { ctx := "body", label := "6", subs := ["p:a)", "p:b)", "p:c)", "p:d)"] }, { ctx := "body", label := "7", subs := [] }, { ctx := "body", label := "8", subs := [] }, { ctx := "body", label := "9", subs := ["p:a)", "p:b)"] }, { ctx := "body", label := "10", subs := [] }, { ctx := "body", label := "11", subs := [] }, { ctx := "body", label := "12", subs := ["p:a)", "p:b)"] }, { ctx := "body", label := "13", subs := ["ss:(1)", "ss:(2)", "p:a)", "p:b)", "p:c)"] }, { ctx := "body", label := "14", subs := [] }, { ctx := "body", label := "15", subs := ["p:a)", "p:b)"] }, { ctx := "body", label := "16", subs := [] }, { ctx := "body", label := "17", subs := [] }, { ctx := "body", label := "18", subs := [] }, { ctx := "body", label := "19", subs := [] }, { ctx := "body", label := "20", subs := ["ss:(1)", "ss:(2)", "p:a)", "p:b)"] }, { ctx := "body", label := "21", subs := ["p:a)", "p:b)", "p:c)"] }, { ctx := "body", label := "22", subs := ["p:a)", "p:b)", "p:c)", "p:d)"] }, { ctx := "body", label := "23", subs := ["ss:(1)", "ss:(2)", "p:a)", "p:b)"] }, { ctx := "body", label := "24", subs := ["p:a)", "p:b)", "p:c)"] }, { ctx := "body", label := "25", subs := ["ss:(1)", "p:a)", "p:b)", "ss:(2)", "p:a)", "p:b)"] }, { ctx := "body", label := "26", subs := [] }, { ctx := "body", label := "27", subs := [] }, { ctx := "body", label := "28", subs := ["p:a)", "p:b)"] }, { ctx := "body", label := "29", subs := ["ss:(1)", "p:a)", "p:b)", "p:c)", "p:d)", "p:e)", "sp:(i)", "sp:(ii)", "p:f)", "p:g)", "p:h)", "p:i)", "ss:(2)"] }, { ctx := "body", label := "30", subs := ["p:a)", "p:b)"] }, { ctx := "body", label := "31", subs := ["ss:(1)", "p:a)", "p:b)", "p:c)", "p:d)", "p:e)", "p:f)", "ss:(2)"] }, { ctx := "body", label := "32", subs := ["p:a)", "p:b)"] }, { ctx := "body", label := "33", subs := [] }, { ctx := "body", label := "34", subs := [] }, { ctx := "body", label := "35", subs := [] }], defs := ["timber dimension measuring device", "diameter", "interval", "measuring element", "measurement registration", "ready condition", "influence factor", "metrological function", "indicator", "length", "auxiliary equipment", "disturbance", "default temperature range"], internalRefs := [("body:4", "3", 2), ("body:5", "3", 2), ("body:13", "12", 11), ("body:13", "12", 11), ("body:13", "12", 11), ("body:24", "3", 2), ("body:24", "3", 2), ("body:31", "2", 1)], externalRefs := [("frontmatter", "W-6", 950), ("frontmatter", "C.R.C., ch. 1605", 1228), ("frontmatter", "TR/2024-48", 5338), ("body:29", "C.R.C., ch. 1605", 1228), ("body:31", "W-6", 950), ("body:35", "gazette", 5874)], defRefs := [] }
-theorem instr_11213_internal : internalFaults instr_11213 = [] := by decide
-theorem instr_11213_external : externalFaults chaptersFR instr_11213 = [("body:35", "gazette")] := by decide
-theorem instr_11213_defrefs : defRefFaults instr_11213 = [] := by decide
+def instr_11315 : Instr := { chapter := "TR/2026-3", title := "Décret accusant réception des évaluations faites conformément au paragraphe 23(1) de la Loi sur les espèces en péril (martre d’Amérique, population de Terre-Neuve, et six autres espèces sauvages)", sections := [], defs := [], internalRefs := [], externalRefs := [("frontmatter", "S-15.3", 830), ("frontmatter", "S-15.3", 830)], defRefs := [] }
+theorem instr_11315_internal : internalFaults instr_11315 = [] := by decide
+theorem instr_11315_external : externalFaults chaptersFR instr_11315 = [] := by decide
+theorem instr_11315_defrefs : defRefFaults instr_11315 = [] := by decide
+
+def instr_11316 : Instr := { chapter := "TR/2026-34", title := "Décret désignant le président du Conseil privé du Roi pour le Canada à titre de ministre chargé de l’application de la Loi sur Investir au Canada", sections := [], defs := [], internalRefs := [], externalRefs := [("frontmatter", "I-21.5", 502), ("frontmatter", "I-21.5", 502), ("frontmatter", "I-21.5", 502)], defRefs := [] }
+theorem instr_11316_internal : internalFaults instr_11316 = [] := by decide
+theorem instr_11316_external : externalFaults chaptersFR instr_11316 = [] := by decide
+theorem instr_11316_defrefs : defRefFaults instr_11316 = [] := by decide
+
+def instr_11317 : Instr := { chapter := "TR/2026-40", title := "Décret désignant le ministre de l’Infrastructure et des Collectivités à titre de ministre chargé de l’application de la Loi sur Maisons Canada", sections := [], defs := [], internalRefs := [], externalRefs := [("frontmatter", "B-9.87", 84), ("frontmatter", "B-9.87", 84)], defRefs := [] }
+theorem instr_11317_internal : internalFaults instr_11317 = [] := by decide
+theorem instr_11317_external : externalFaults chaptersFR instr_11317 = [] := by decide
+theorem instr_11317_defrefs : defRefFaults instr_11317 = [] := by decide
+
+def instr_11318 : Instr := { chapter := "TR/2026-41", title := "Décret transférant du ministère de la Sécurité publique et de la Protection civile au ministère de l’Emploi et du Développement social la responsabilité à l’égard de l’équipe spéciale sur la Loi sur les chaînes d’approvisionnement", sections := [], defs := [], internalRefs := [], externalRefs := [("frontmatter", "P-34", 752), ("frontmatter", "P-34", 752)], defRefs := [] }
+theorem instr_11318_internal : internalFaults instr_11318 = [] := by decide
+theorem instr_11318_external : externalFaults chaptersFR instr_11318 = [] := by decide
+theorem instr_11318_defrefs : defRefFaults instr_11318 = [] := by decide
+
+def instr_11319 : Instr := { chapter := "TR/2026-42", title := "Décret transférant du ministère de l’Industrie au ministère des Travaux publics et des Services gouvernementaux la responsabilité à l’égard de la Direction générale des retombées industrielles et technologiques à l’exception de la Direction de la recherche et de l’analyse", sections := [], defs := [], internalRefs := [], externalRefs := [("frontmatter", "P-34", 752), ("frontmatter", "P-34", 752)], defRefs := [] }
+theorem instr_11319_internal : internalFaults instr_11319 = [] := by decide
+theorem instr_11319_external : externalFaults chaptersFR instr_11319 = [] := by decide
+theorem instr_11319_defrefs : defRefFaults instr_11319 = [] := by decide
+
+def instr_11320 : Instr := { chapter := "TR/2026-43", title := "Décret transférant du ministère des Ressources naturelles au ministère de l’Environnement la responsabilité à l’égard de l’Office de l’efficacité énergétique", sections := [], defs := [], internalRefs := [], externalRefs := [("frontmatter", "P-34", 752), ("frontmatter", "P-34", 752)], defRefs := [] }
+theorem instr_11320_internal : internalFaults instr_11320 = [] := by decide
+theorem instr_11320_external : externalFaults chaptersFR instr_11320 = [] := by decide
+theorem instr_11320_defrefs : defRefFaults instr_11320 = [] := by decide
+
+def instr_11321 : Instr := { chapter := "TR/2026-5", title := "Décret transférant du ministère des Transports au ministère de la Défense nationale la responsabilité à l’égard de la Direction générale des services des aéronefs", sections := [], defs := [], internalRefs := [], externalRefs := [("frontmatter", "P-34", 752), ("frontmatter", "P-34", 752)], defRefs := [] }
+theorem instr_11321_internal : internalFaults instr_11321 = [] := by decide
+theorem instr_11321_external : externalFaults chaptersFR instr_11321 = [] := by decide
+theorem instr_11321_defrefs : defRefFaults instr_11321 = [] := by decide
+
+def instr_11322 : Instr := { chapter := "TR/2026-50", title := "Décret accusant réception des évaluations faites conformément au paragraphe 23(1) de la Loi sur les espèces en péril (paruline du Canada et six autres espèces sauvages)", sections := [], defs := [], internalRefs := [], externalRefs := [("frontmatter", "S-15.3", 830), ("frontmatter", "S-15.3", 830)], defRefs := [] }
+theorem instr_11322_internal : internalFaults instr_11322 = [] := by decide
+theorem instr_11322_external : externalFaults chaptersFR instr_11322 = [] := by decide
+theorem instr_11322_defrefs : defRefFaults instr_11322 = [] := by decide
+
+def instr_11323 : Instr := { chapter := "TR/2026-52", title := "Décret accusant réception des évaluations faites conformément au paragraphe 23(1) de la Loi sur les espèces en péril (Pèlerin population de l’Atlantique et quatorze autres espèces sauvages)", sections := [], defs := [], internalRefs := [], externalRefs := [("frontmatter", "S-15.3", 830), ("frontmatter", "S-15.3", 830)], defRefs := [] }
+theorem instr_11323_internal : internalFaults instr_11323 = [] := by decide
+theorem instr_11323_external : externalFaults chaptersFR instr_11323 = [] := by decide
+theorem instr_11323_defrefs : defRefFaults instr_11323 = [] := by decide
+
+def instr_11324 : Instr := { chapter := "TR/2026-55", title := "Décret ordonnant que le rapport annuel de la Commission canadienne de sûreté nucléaire et le rapport annuel du conseil d’administration de la Régie canadienne de l’énergie ne soient plus préparés", sections := [], defs := [], internalRefs := [], externalRefs := [("frontmatter", "F-11", 383), ("frontmatter", "N-28.3", 649), ("frontmatter", "C-15.1", 137), ("frontmatter", "F-11", 383), ("frontmatter", "N-28.3", 649), ("frontmatter", "C-15.1", 137)], defRefs := [] }
+theorem instr_11324_internal : internalFaults instr_11324 = [] := by decide
+theorem instr_11324_external : externalFaults chaptersFR instr_11324 = [] := by decide
+theorem instr_11324_defrefs : defRefFaults instr_11324 = [] := by decide
+
+def instr_11325 : Instr := { chapter := "TR/2026-57", title := "Décret transférant du Secrétariat du Conseil du Trésor à Services partagés Canada la responsabilité à l’égard du Secteur de la transformation de la gestion financière et de la Division des solutions de planification des ressources de l’entreprise", sections := [], defs := [], internalRefs := [], externalRefs := [("frontmatter", "P-34", 752), ("frontmatter", "P-34", 752)], defRefs := [] }
+theorem instr_11325_internal : internalFaults instr_11325 = [] := by decide
+theorem instr_11325_external : externalFaults chaptersFR instr_11325 = [] := by decide
+theorem instr_11325_defrefs : defRefFaults instr_11325 = [] := by decide
+
+def instr_11326 : Instr := { chapter := "TR/2026-60", title := "Décret accusant réception de l’évaluation faite conformément au paragraphe 23(1) de la Loi sur les espèces en péril (Bar rayé)", sections := [], defs := [], internalRefs := [], externalRefs := [("frontmatter", "S-15.3", 830), ("frontmatter", "S-15.3", 830)], defRefs := [] }
+theorem instr_11326_internal : internalFaults instr_11326 = [] := by decide
+theorem instr_11326_external : externalFaults chaptersFR instr_11326 = [] := by decide
+theorem instr_11326_defrefs : defRefFaults instr_11326 = [] := by decide
+
+def instr_11327 : Instr := { chapter := "TR/2026-61", title := "Décret concernant la liste des espèces en péril (décision de ne pas inscrire le bar rayé)", sections := [], defs := [], internalRefs := [], externalRefs := [("frontmatter", "S-15.3", 830), ("frontmatter", "S-15.3", 830), ("sch1:", "S-15.3", 830), ("sch1:", "F-14", 386)], defRefs := [] }
+theorem instr_11327_internal : internalFaults instr_11327 = [] := by decide
+theorem instr_11327_external : externalFaults chaptersFR instr_11327 = [] := by decide
+theorem instr_11327_defrefs : defRefFaults instr_11327 = [] := by decide
+
+def instr_11328 : Instr := { chapter := "TR/2026-7", title := "Décret de remise des frais payés ou à payer pour l’acquisition du statut de résident permanent (Afghanistan)", sections := [], defs := [], internalRefs := [], externalRefs := [("frontmatter", "F-11", 383), ("frontmatter", "F-11", 383), ("frontmatter", "DORS/2002-227", 1770), ("frontmatter", "", 5874), ("frontmatter", "", 5874), ("frontmatter", "I-2.5", 495)], defRefs := [] }
+theorem instr_11328_internal : internalFaults instr_11328 = [] := by decide
+theorem instr_11328_external : externalFaults chaptersFR instr_11328 = [("frontmatter", ""), ("frontmatter", "")] := by decide
+theorem instr_11328_defrefs : defRefFaults instr_11328 = [] := by decide
+
+def instr_11329 : Instr := { chapter := "TR/2026-8", title := "Décret de remise des frais payés ou à payer pour l’acquisition du statut de résident permanent et pour l’examen d’une demande de parrainage relative aux regroupements familiaux (Soudan)", sections := [{ ctx := "body", label := "1", subs := ["ss:(1)", "ss:(2)", "p:a)", "p:b)"] }, { ctx := "body", label := "2", subs := ["ss:(1)", "ss:(2)", "p:a)", "p:b)", "sp:(i)", "sp:(ii)"] }], defs := [], internalRefs := [], externalRefs := [("frontmatter", "F-11", 383), ("frontmatter", "F-11", 383), ("frontmatter", "TR/2026-8", 5454), ("body:1", "DORS/2002-227", 1770), ("body:1", "DORS/2002-227", 1770), ("body:1", "", 5874), ("body:1", "", 5874), ("body:2", "DORS/2002-227", 1770), ("body:2", "DORS/2002-227", 1770), ("body:2", "", 5874), ("body:2", "", 5874)], defRefs := [] }
+theorem instr_11329_internal : internalFaults instr_11329 = [] := by decide
+theorem instr_11329_external : externalFaults chaptersFR instr_11329 = [("body:1", ""), ("body:1", ""), ("body:2", ""), ("body:2", "")] := by decide
+theorem instr_11329_defrefs : defRefFaults instr_11329 = [] := by decide
+
+def instr_11330 : Instr := { chapter := "TR/2026-9", title := "Décret de remise des frais payés ou à payer pour l’acquisition du statut de résident permanent (certains ressortissants étrangers)", sections := [], defs := [], internalRefs := [], externalRefs := [("frontmatter", "F-11", 383), ("frontmatter", "F-11", 383), ("frontmatter", "DORS/2002-227", 1770), ("frontmatter", "", 5874), ("frontmatter", "", 5874)], defRefs := [] }
+theorem instr_11330_internal : internalFaults instr_11330 = [] := by decide
+theorem instr_11330_external : externalFaults chaptersFR instr_11330 = [("frontmatter", ""), ("frontmatter", "")] := by decide
+theorem instr_11330_defrefs : defRefFaults instr_11330 = [] := by decide
+
+def instr_11331 : Instr := { chapter := "C.P. 1945-7421", title := "Décret sur le Fonds monétaire international et la Banque internationale pour la reconstruction et le développement", sections := [], defs := [], internalRefs := [], externalRefs := [("frontmatter", "B-7", 52), ("frontmatter", "", 5874), ("frontmatter", "", 5874)], defRefs := [] }
+theorem instr_11331_internal : internalFaults instr_11331 = [] := by decide
+theorem instr_11331_external : externalFaults chaptersFR instr_11331 = [("frontmatter", ""), ("frontmatter", "")] := by decide
+theorem instr_11331_defrefs : defRefFaults instr_11331 = [] := by decide
+
+def instr_11332 : Instr := { chapter := "TR/76-31", title := "Décret sur les indemnités relatives au gel des tarifs ferroviaires", sections := [{ ctx := "body", label := "1", subs := [] }, { ctx := "body", label := "2", subs := ["def:Commission", "def:compagnie", "p:a)", "p:b)", "def:perte subie", "def:réclamation"] }, { ctx := "body", label := "3", subs := ["ss:(1)", "p:a)", "p:b)", "ss:(2)", "p:a)", "p:b)", "p:c)", "p:d)", "p:e)", "p:f)", "p:g)", "p:h)", "p:i)", "p:j)", "ss:(3)", "ss:(4)", "ss:(5)", "ss:(6)", "ss:(7)"] }, { ctx := "body", label := "4", subs := ["p:a)", "p:b)"] }, { ctx := "body", label := "5", subs := ["ss:(1)", "ss:(2)", "ss:(3)"] }, { ctx := "body", label := "6", subs := ["ss:(1)", "ss:(2)", "ss:(3)", "ss:(4)"] }], defs := ["Commission", "compagnie", "perte subie", "réclamation"], internalRefs := [], externalRefs := [("frontmatter", "", 5874), ("frontmatter", "Z-01", 969), ("frontmatter", "", 5874), ("frontmatter", "TR/76-31", 5457), ("body:1", "TR/76-31", 5457), ("body:3", "gazette", 5874), ("body:3", "gazette", 5874), ("body:3", "C-5", 256)], defRefs := [] }
+theorem instr_11332_internal : internalFaults instr_11332 = [] := by decide
+theorem instr_11332_external : externalFaults chaptersFR instr_11332 = [("frontmatter", ""), ("frontmatter", ""), ("body:3", "gazette"), ("body:3", "gazette")] := by decide
+theorem instr_11332_defrefs : defRefFaults instr_11332 = [] := by decide
+
+def instr_11333 : Instr := { chapter := "TR/76-44", title := "Désignation du Bureau de la coordonnatrice de la situation de la femme comme ministère, le ministre de la Santé nationale et du Bien-être social comme ministre compétent et la coordonnatrice comme sous-chef", sections := [], defs := [], internalRefs := [], externalRefs := [("frontmatter", "F-11", 383), ("frontmatter", "", 5874), ("frontmatter", "", 5874), ("frontmatter", "P-33.01", 746), ("frontmatter", "P-33.01", 746), ("frontmatter", "F-11", 383), ("frontmatter", "P-33.01", 746), ("frontmatter", "P-33.01", 746)], defRefs := [("frontmatter", "ministère", 0), ("frontmatter", "ministère", 0), ("frontmatter", "sous-chef", 0)] }
+theorem instr_11333_internal : internalFaults instr_11333 = [] := by decide
+theorem instr_11333_external : externalFaults chaptersFR instr_11333 = [("frontmatter", ""), ("frontmatter", "")] := by decide
+theorem instr_11333_defrefs : defRefFaults instr_11333 = [("frontmatter", "ministère"), ("frontmatter", "ministère"), ("frontmatter", "sous-chef")] := by decide
+
+def instr_11334 : Instr := { chapter := "TR/77-174", title := "Règles de la Cour d’appel de l’Alberta concernant les appels en matière criminelle", sections := [], defs := ["Appelant", "Appel de détenu", "Appel relatif à la sentence", "Code", "Cour", "tribunal", "Décision", "Directeur", "Districts judiciaires du sud", "Intimé", "Juge d’appel", "Juge de première instance", "Poursuivant", "Procureur général", "Registraire", "sténographe judiciaire"], internalRefs := [], externalRefs := [("frontmatter", "C-46", 244), ("sch1:", "", 5874), ("sch1:", "C-46", 244), ("sch1:", "", 5874), ("sch1:", "", 5874), ("sch1:", "", 5874), ("sch1:", "", 5874), ("sch1:", "C-46", 244), ("sch1:", "C-46", 244), ("sch1:", "C-46", 244)], defRefs := [("sch1:", "intimé", 16)] }
+theorem instr_11334_internal : internalFaults instr_11334 = [] := by decide
+theorem instr_11334_external : externalFaults chaptersFR instr_11334 = [("sch1:", ""), ("sch1:", ""), ("sch1:", ""), ("sch1:", ""), ("sch1:", "")] := by decide
+theorem instr_11334_defrefs : defRefFaults instr_11334 = [("sch1:", "intimé")] := by decide
+
+def instr_11335 : Instr := { chapter := "TR/78-162", title := "Décret de remise pour affectation de véhicules automobiles à des fins diplomatiques", sections := [{ ctx := "body", label := "1", subs := [] }, { ctx := "body", label := "2", subs := ["def:ministre", "def:représentant", "p:a)", "p:b)", "p:c)", "p:d)", "contdef:"] }, { ctx := "body", label := "3", subs := ["ss:(1)", "p:a)", "sp:(i)", "sp:(ii)", "p:b)", "sp:(i)", "sp:(ii)", "ss:(2)", "p:a)", "p:b)"] }, { ctx := "body", label := "4", subs := ["ss:(1)", "p:a)", "p:b)", "ss:(2)"] }, { ctx := "body", label := "5", subs := [] }], defs := ["ministre", "représentant"], internalRefs := [], externalRefs := [("frontmatter", "F-11", 383), ("frontmatter", "", 5874), ("frontmatter", "TR/78-162", 5460), ("body:1", "TR/78-162", 5460), ("body:3", "E-15", 335), ("body:3", "E-15", 335), ("body:3", "E-15", 335), ("body:3", "E-15", 335), ("body:3", "E-15", 335), ("body:4", "E-15", 335), ("body:4", "E-15", 335), ("body:4", "E-15", 335)], defRefs := [] }
+theorem instr_11335_internal : internalFaults instr_11335 = [] := by decide
+theorem instr_11335_external : externalFaults chaptersFR instr_11335 = [("frontmatter", "")] := by decide
+theorem instr_11335_defrefs : defRefFaults instr_11335 = [] := by decide
+
+def instr_11336 : Instr := { chapter := "TR/78-165", title := "Ordonnance sur l’âge", sections := [{ ctx := "body", label := "1", subs := [] }, { ctx := "body", label := "2", subs := [] }, { ctx := "body", label := "3", subs := [] }], defs := ["Loi"], internalRefs := [], externalRefs := [("frontmatter", "H-6", 476), ("frontmatter", "H-6", 476), ("body:1", "TR/78-165", 5461), ("body:2", "H-6", 476)], defRefs := [] }
+theorem instr_11336_internal : internalFaults instr_11336 = [] := by decide
+theorem instr_11336_external : externalFaults chaptersFR instr_11336 = [] := by decide
+theorem instr_11336_defrefs : defRefFaults instr_11336 = [] := by decide
+
+def instr_11337 : Instr := { chapter := "TR/78-179", title := "Déclaration portant que les États-Unis bénéficient de la réciprocité aux fins de la loi", sections := [], defs := [], internalRefs := [], externalRefs := [("frontmatter", "N-28", 655), ("frontmatter", "N-28", 655)], defRefs := [] }
+theorem instr_11337_internal : internalFaults instr_11337 = [] := by decide
+theorem instr_11337_external : externalFaults chaptersFR instr_11337 = [] := by decide
+theorem instr_11337_defrefs : defRefFaults instr_11337 = [] := by decide
+
+def instr_11338 : Instr := { chapter := "TR/78-57", title := "Décret de remise sur les yachts de croisière", sections := [{ ctx := "body", label := "1", subs := [] }, { ctx := "body", label := "2", subs := ["def:Année de base", "p:a)", "p:b)", "def:bureau de frontière", "def:coût de production", "p:a)", "p:b)", "p:c)", "p:d)", "p:e)", "def:entrepôt", "def:fabricant de la catégorie A", "def:fabricant de la catégorie B", "def:ministre", "def:période initiale de production", "def:valeur canadienne ajoutée dans le cas des bateaux", "p:a)", "p:b)", "contdef:", "p:c)", "p:d)", "def:valeur canadienne ajoutée dans le cas des yachts de croisière", "p:a)", "p:b)", "def:yachts de croisière", "p:a)", "p:b)"] }, { ctx := "body", label := "3", subs := ["ss:(1)", "p:a)", "sp:(i)", "sp:(ii)", "sp:(iii)", "sp:(iv)", "sp:(v)", "sp:(vi)", "sp:(vii)", "sp:(viii)", "sp:(ix)", "sp:(x)", "sp:(xi)", "p:b)", "ss:(2)", "p:a)", "p:b)", "p:c)"] }, { ctx := "body", label := "4", subs := ["p:a)", "p:b)", "cont:", "p:c)", "p:d)", "sp:(i)", "sp:(ii)", "cont:", "p:e)", "p:f)", "cont:"] }, { ctx := "body", label := "5", subs := ["ss:(1)", "p:a)", "p:b)", "sp:(i)", "sp:(ii)", "cont:", "p:c)", "p:d)", "cont:", "ss:(2)"] }, { ctx := "body", label := "6", subs := ["ss:(1)", "ss:(2)", "p:a)", "p:b)"] }, { ctx := "body", label := "7", subs := ["ss:(1)", "ss:(2)", "ss:(3)"] }, { ctx := "body", label := "8", subs := [] }, { ctx := "body", label := "9", subs := ["ss:(1)", "p:a)", "p:b)", "cont:", "ss:(2)"] }, { ctx := "body", label := "10", subs := [] }], defs := ["Année de base", "bureau de frontière", "coût de production", "entrepôt", "fabricant de la catégorie A", "fabricant de la catégorie B", "ministre", "période initiale de production", "valeur canadienne ajoutée dans le cas des bateaux", "valeur canadienne ajoutée dans le cas des yachts de croisière", "yachts de croisière"], internalRefs := [], externalRefs := [("frontmatter", "F-11", 383), ("frontmatter", "", 5874), ("frontmatter", "TR/78-57", 5463), ("body:1", "TR/78-57", 5463), ("body:2", "C-52.6", 259), ("body:4", "C-54.011", 262), ("body:5", "C-54.011", 262), ("body:8", "E-15", 335)], defRefs := [] }
+theorem instr_11338_internal : internalFaults instr_11338 = [] := by decide
+theorem instr_11338_external : externalFaults chaptersFR instr_11338 = [("frontmatter", "")] := by decide
+theorem instr_11338_defrefs : defRefFaults instr_11338 = [] := by decide
+
+def instr_11339 : Instr := { chapter := "TR/78-65", title := "Décret autorisant le ministre des Affaires indiennes et du Nord canadien à prescrire des frais", sections := [], defs := [], internalRefs := [], externalRefs := [("frontmatter", "F-11", 383), ("frontmatter", "", 5874)], defRefs := [] }
+theorem instr_11339_internal : internalFaults instr_11339 = [] := by decide
+theorem instr_11339_external : externalFaults chaptersFR instr_11339 = [("frontmatter", "")] := by decide
+theorem instr_11339_defrefs : defRefFaults instr_11339 = [] := by decide
+
+def instr_11340 : Instr := { chapter := "TR/78-75", title := "Décret de remise sur les transbordeurs de la région de l’Atlantique", sections := [{ ctx := "body", label := "1", subs := [] }, { ctx := "body", label := "2", subs := ["ss:(1)", "ss:(2)"] }], defs := [], internalRefs := [], externalRefs := [("frontmatter", "F-11", 383), ("frontmatter", "", 5874), ("frontmatter", "", 5874), ("frontmatter", "TR/78-75", 5465), ("frontmatter", "gazette", 5874), ("body:1", "TR/78-75", 5465), ("body:2", "C-54.011", 262)], defRefs := [] }
+theorem instr_11340_internal : internalFaults instr_11340 = [] := by decide
+theorem instr_11340_external : externalFaults chaptersFR instr_11340 = [("frontmatter", ""), ("frontmatter", ""), ("frontmatter", "gazette")] := by decide
+theorem instr_11340_defrefs : defRefFaults instr_11340 = [] := by decide
+
+def instr_11341 : Instr := { chapter := "TR/79-10", title := "Décret autorisant le ministre des Communications à prescrire des frais", sections := [], defs := [], internalRefs := [], externalRefs := [("frontmatter", "F-11", 383)], defRefs := [] }
+theorem instr_11341_internal : internalFaults instr_11341 = [] := by decide
+theorem instr_11341_external : externalFaults chaptersFR instr_11341 = [] := by decide
+theorem instr_11341_defrefs : defRefFaults instr_11341 = [] := by decide
+
+def instr_11342 : Instr := { chapter := "TR/79-19", title := "Décret sur les subventions aux propriétés diplomatiques, consulaires et à celles des organisations internationales", sections := [{ ctx := "body", label := "1", subs := [] }, { ctx := "body", label := "2", subs := ["def:propriété diplomatique", "p:a)", "sp:(i)", "sp:(ii)", "p:b)", "sp:(i)", "sp:(ii)", "p:c)", "sp:(i)", "sp:(ii)", "contdef:"] }, { ctx := "body", label := "3", subs := ["p:a)", "p:b)"] }, { ctx := "body", label := "4", subs := [] }, { ctx := "body", label := "5", subs := [] }], defs := ["propriété diplomatique", "organisation internationale"], internalRefs := [], externalRefs := [("frontmatter", "", 5874), ("frontmatter", "Z-01", 969), ("frontmatter", "", 5874), ("frontmatter", "TR/79-19", 5467), ("frontmatter", "gazette", 5874), ("frontmatter", "gazette", 5874), ("frontmatter", "gazette", 5874), ("body:1", "TR/79-19", 5467), ("body:2", "", 5874), ("body:3", "", 5874), ("body:3", "", 5874), ("body:4", "C.R.C., ch. 343", 1319)], defRefs := [] }
+theorem instr_11342_internal : internalFaults instr_11342 = [] := by decide
+theorem instr_11342_external : externalFaults chaptersFR instr_11342 = [("frontmatter", ""), ("frontmatter", ""), ("frontmatter", "gazette"), ("frontmatter", "gazette"), ("frontmatter", "gazette"), ("body:2", ""), ("body:3", ""), ("body:3", "")] := by decide
+theorem instr_11342_defrefs : defRefFaults instr_11342 = [] := by decide
+
+def instr_11343 : Instr := { chapter := "TR/79-2", title := "Décret de remise sur les aéronefs (service international)", sections := [{ ctx := "body", label := "1", subs := [] }, { ctx := "body", label := "2", subs := ["def:aéronef admissible", "def:année", "def:capacité de la charge payante", "p:a)", "p:b)", "def:matériel volant", "def:matières", "def:milles payants", "def:pièces et matériel d’aéronef", "def:pourcentage d’utilisation internationale", "def:tonnes-milles disponibles", "def:transporteur admissible", "def:vivres et objets pour le confort des passagers", "p:a)", "p:b)", "def:vol international"] }, { ctx := "body", label := "3", subs := ["p:a)", "p:b)"] }, { ctx := "body", label := "4", subs := ["p:a)", "p:b)"] }, { ctx := "body", label := "5", subs := [] }, { ctx := "body", label := "6", subs := ["p:a)", "p:b)", "sp:(i)", "sp:(ii)", "contp:"] }], defs := ["aéronef admissible", "année", "capacité de la charge payante", "matériel volant", "matières", "milles payants", "pièces et matériel d’aéronef", "pourcentage d’utilisation internationale", "tonnes-milles disponibles", "transporteur admissible", "vivres et objets pour le confort des passagers", "vol international"], internalRefs := [], externalRefs := [("frontmatter", "F-11", 383), ("frontmatter", "", 5874), ("frontmatter", "", 5874), ("frontmatter", "TR/79-2", 5468), ("frontmatter", "gazette", 5874), ("frontmatter", "gazette", 5874), ("body:1", "TR/79-2", 5468), ("body:3", "C-54.011", 262), ("body:4", "C-54.011", 262), ("body:4", "E-15", 335)], defRefs := [] }
+theorem instr_11343_internal : internalFaults instr_11343 = [] := by decide
+theorem instr_11343_external : externalFaults chaptersFR instr_11343 = [("frontmatter", ""), ("frontmatter", ""), ("frontmatter", "gazette"), ("frontmatter", "gazette")] := by decide
+theorem instr_11343_defrefs : defRefFaults instr_11343 = [] := by decide
+
+def instr_11344 : Instr := { chapter := "TR/79-39", title := "Décret de remise sur les importations non commerciales", sections := [{ ctx := "body", label := "1", subs := [] }, { ctx := "body", label := "2", subs := ["def:agent en chef des douanes", "def:marchandises importées non commerciales"] }, { ctx := "body", label := "3", subs := ["p:a)", "p:b)", "p:c)", "cont:", "p:d)", "p:e)"] }, { ctx := "body", label := "4", subs := ["p:a)", "p:b)", "p:c)", "p:d)", "p:e)"] }, { ctx := "body", label := "5", subs := ["p:a)", "p:b)", "p:c)"] }, { ctx := "body", label := "6", subs := ["p:a)", "p:b)"] }], defs := ["agent en chef des douanes", "marchandises importées non commerciales"], internalRefs := [], externalRefs := [("frontmatter", "F-11", 383), ("frontmatter", "", 5874), ("frontmatter", "", 5874), ("frontmatter", "gazette", 5874), ("body:1", "TR/79-39", 5469), ("body:3", "C-54.011", 262), ("body:3", "E-15", 335)], defRefs := [] }
+theorem instr_11344_internal : internalFaults instr_11344 = [] := by decide
+theorem instr_11344_external : externalFaults chaptersFR instr_11344 = [("frontmatter", ""), ("frontmatter", ""), ("frontmatter", "gazette")] := by decide
+theorem instr_11344_defrefs : defRefFaults instr_11344 = [] := by decide
+
+def instr_11345 : Instr := { chapter := "TR/79-40", title := "Proclamation avisant de l’entrée en vigueur à compter du 20 décembre 1978 de l’Accord de sécurité sociale entre le Canada et l’Italie", sections := [], defs := ["prestation d’enfants", "autorité compétente", "période créditée", "prestation de décès", "travailleur", "emploi de l’État", "prestation d’invalidité", "législation", "mois", "prestation de vieillesse", "pension", "allocation", "prestation", "allocation au conjoint", "prestation de survivant", "territoire", "prestation en cas de tuberculose", "année"], internalRefs := [], externalRefs := [("frontmatter", "O-9", 688), ("frontmatter", "O-9", 688), ("frontmatter", "gazette", 5874), ("frontmatter", "", 5874), ("frontmatter", "gazette", 5874), ("frontmatter", "", 5874)], defRefs := [] }
+theorem instr_11345_internal : internalFaults instr_11345 = [] := by decide
+theorem instr_11345_external : externalFaults chaptersFR instr_11345 = [("frontmatter", "gazette"), ("frontmatter", ""), ("frontmatter", "gazette"), ("frontmatter", "")] := by decide
+theorem instr_11345_defrefs : defRefFaults instr_11345 = [] := by decide
+
+def instr_11346 : Instr := { chapter := "TR/79-7", title := "Proclamation avisant que l’accord exprimé dans les lettres échangées entre le haut commissaire du Royaume-Uni et le Ministre de la Santé nationale et du Bien-être social entre en vigueur à compter du 13 octobre 1978", sections := [], defs := [], internalRefs := [], externalRefs := [("frontmatter", "O-9", 688), ("frontmatter", "O-9", 688), ("frontmatter", "gazette", 5874), ("frontmatter", "gazette", 5874), ("frontmatter", "gazette", 5874), ("frontmatter", "gazette", 5874)], defRefs := [] }
+theorem instr_11346_internal : internalFaults instr_11346 = [] := by decide
+theorem instr_11346_external : externalFaults chaptersFR instr_11346 = [("frontmatter", "gazette"), ("frontmatter", "gazette"), ("frontmatter", "gazette"), ("frontmatter", "gazette")] := by decide
+theorem instr_11346_defrefs : defRefFaults instr_11346 = [] := by decide
+
+def instr_11347 : Instr := { chapter := "TR/79-72", title := "Décret de 1979 sur la remise sur le Tarif des douanes", sections := [{ ctx := "body", label := "1", subs := [] }, { ctx := "body", label := "2", subs := ["p:a)", "cont:", "p:b)"] }, { ctx := "body", label := "3", subs := ["ss:(1)", "ss:(2)"] }], defs := [], internalRefs := [], externalRefs := [("frontmatter", "F-11", 383), ("frontmatter", "", 5874), ("frontmatter", "TR/79-72", 5472), ("body:1", "TR/79-72", 5472), ("body:2", "C-54.011", 262), ("body:2", "E-15", 335), ("body:2", "", 5874), ("body:3", "C-54.011", 262), ("body:3", "C-54.011", 262), ("body:3", "C-54.011", 262)], defRefs := [] }
+theorem instr_11347_internal : internalFaults instr_11347 = [] := by decide
+theorem instr_11347_external : externalFaults chaptersFR instr_11347 = [("frontmatter", ""), ("body:2", "")] := by decide
+theorem instr_11347_defrefs : defRefFaults instr_11347 = [] := by decide
+
+def instr_11348 : Instr := { chapter := "TR/79-73", title := "Décret de remise sur les frais d’exploration au Canada", sections := [{ ctx := "body", label := "1", subs := [] }, { ctx := "body", label := "2", subs := ["def:Loi", "def:année d’imposition"] }, { ctx := "body", label := "3", subs := ["p:a)", "cont:", "p:b)", "sp:« (i)"] }], defs := ["Loi", "année d’imposition"], internalRefs := [], externalRefs := [("frontmatter", "F-11", 383), ("frontmatter", "", 5874), ("frontmatter", "TR/79-73", 5473), ("body:1", "TR/79-73", 5473), ("body:2", "I-3.3", 505)], defRefs := [] }
+theorem instr_11348_internal : internalFaults instr_11348 = [] := by decide
+theorem instr_11348_external : externalFaults chaptersFR instr_11348 = [("frontmatter", "")] := by decide
+theorem instr_11348_defrefs : defRefFaults instr_11348 = [] := by decide
+
+def instr_11349 : Instr := { chapter := "TR/80-108", title := "Décret sur l’assignation des lignes de charge", sections := [], defs := [], internalRefs := [], externalRefs := [("frontmatter", "S-9", 874)], defRefs := [] }
+theorem instr_11349_internal : internalFaults instr_11349 = [] := by decide
+theorem instr_11349_external : externalFaults chaptersFR instr_11349 = [] := by decide
+theorem instr_11349_defrefs : defRefFaults instr_11349 = [] := by decide
+
+def instr_11350 : Instr := { chapter := "TR/80-11", title := "Décret sur l’aide aux exportateurs de produits laitiers", sections := [{ ctx := "body", label := "1", subs := [] }, { ctx := "body", label := "2", subs := ["def:aide à l’exportation", "def:Commission", "def:exportateur"] }, { ctx := "body", label := "3", subs := ["p:a)", "p:b)", "p:c)", "p:d)", "p:e)", "p:f)"] }, { ctx := "body", label := "4", subs := ["ss:(1)", "ss:(2)"] }, { ctx := "body", label := "5", subs := ["p:a)", "sp:(i)", "sp:(ii)", "p:b)", "sp:(i)", "sp:(ii)", "p:c)", "p:d)", "sp:(i)", "sp:(ii)"] }, { ctx := "body", label := "6", subs := ["p:a)", "p:b)", "p:c)", "p:d)", "p:e)", "p:f)"] }, { ctx := "body", label := "7", subs := [] }], defs := ["aide à l’exportation", "Commission", "exportateur"], internalRefs := [], externalRefs := [("frontmatter", "", 5874), ("frontmatter", "Z-01", 969), ("frontmatter", "", 5874), ("frontmatter", "", 5874), ("frontmatter", "TR/80-11", 5475), ("frontmatter", "gazette", 5874), ("body:1", "TR/80-11", 5475)], defRefs := [] }
+theorem instr_11350_internal : internalFaults instr_11350 = [] := by decide
+theorem instr_11350_external : externalFaults chaptersFR instr_11350 = [("frontmatter", ""), ("frontmatter", ""), ("frontmatter", ""), ("frontmatter", "gazette")] := by decide
+theorem instr_11350_defrefs : defRefFaults instr_11350 = [] := by decide
+
+def instr_11351 : Instr := { chapter := "TR/80-114", title := "Attribuer au ministre de l’Environnement l’administration, la gestion et la surveillance de certaines terres publiques", sections := [], defs := [], internalRefs := [], externalRefs := [("frontmatter", "W-9", 953), ("frontmatter", "", 5874), ("frontmatter", "gazette", 5874)], defRefs := [] }
+theorem instr_11351_internal : internalFaults instr_11351 = [] := by decide
+theorem instr_11351_external : externalFaults chaptersFR instr_11351 = [("frontmatter", ""), ("frontmatter", "gazette")] := by decide
+theorem instr_11351_defrefs : defRefFaults instr_11351 = [] := by decide
+
+def instr_11352 : Instr := { chapter := "TR/80-117", title := "Règles de la Cour du Banc de la Reine du Nouveau-Brunswick régissant les appels en matières de poursuites sommaires", sections := [{ ctx := "body", label := "1", subs := [] }, { ctx := "body", label := "2", subs := ["ss:(1)", "ss:(2) a)", "p:b)", "p:c)", "p:d)", "p:e)"] }, { ctx := "body", label := "3", subs := ["ss:(1)", "p:a)", "p:b)", "p:c)", "p:d)", "p:e)", "p:f)", "ss:(2)"] }, { ctx := "body", label := "4", subs := ["ss:(1)", "p:a)", "p:b)", "p:c)", "ss:(2)"] }, { ctx := "body", label := "5", subs := ["ss:(1)", "ss:(2)"] }, { ctx := "body", label := "6", subs := ["ss:(1)", "ss:(2)"] }, { ctx := "body", label := "7", subs := ["ss:(1)", "ss:(2)"] }, { ctx := "body", label := "8", subs := [] }, { ctx := "body", label := "9", subs := [] }, { ctx := "body", label := "10", subs := ["ss:(1)", "ss:(2)"] }, { ctx := "body", label := "11", subs := ["ss:(1)", "ss:(2)"] }, { ctx := "body", label := "12", subs := ["ss:(1)", "ss:(2)"] }, { ctx := "body", label := "13", subs := ["ss:(1)", "ss:(2)", "ss:(3)", "p:a)", "p:b)", "sp:(i)", "sp:(ii)", "ss:(4)", "p:a)", "p:b)"] }, { ctx := "body", label := "14", subs := [] }, { ctx := "body", label := "15", subs := [] }, { ctx := "body", label := "16", subs := ["ss:(1)", "ss:(2)", "ss:(3)"] }, { ctx := "body", label := "17", subs := [] }, { ctx := "body", label := "18", subs := [] }], defs := ["appel", "cour d’appel", "juge", "greffier", "Code"], internalRefs := [], externalRefs := [("frontmatter", "C-46", 244), ("body:1", "C-46", 244), ("body:2", "C-46", 244), ("body:18", "", 5874), ("body:18", "C-46", 244)], defRefs := [] }
+theorem instr_11352_internal : internalFaults instr_11352 = [] := by decide
+theorem instr_11352_external : externalFaults chaptersFR instr_11352 = [("body:18", "")] := by decide
+theorem instr_11352_defrefs : defRefFaults instr_11352 = [] := by decide
+
+def instr_11353 : Instr := { chapter := "TR/80-125", title := "Directives en matière d’immigration", sections := [{ ctx := "body", label := "1", subs := [] }, { ctx := "body", label := "2", subs := [] }, { ctx := "body", label := "3", subs := [] }, { ctx := "body", label := "4", subs := [] }], defs := [], internalRefs := [], externalRefs := [("frontmatter", "H-6", 476), ("frontmatter", "gazette", 5874), ("body:1", "gazette", 5874), ("body:2", "gazette", 5874), ("body:3", "gazette", 5874), ("body:4", "gazette", 5874), ("frontmatter", "gazette", 5874)], defRefs := [] }
+theorem instr_11353_internal : internalFaults instr_11353 = [] := by decide
+theorem instr_11353_external : externalFaults chaptersFR instr_11353 = [("frontmatter", "gazette"), ("body:1", "gazette"), ("body:2", "gazette"), ("body:3", "gazette"), ("body:4", "gazette"), ("frontmatter", "gazette")] := by decide
+theorem instr_11353_defrefs : defRefFaults instr_11353 = [] := by decide
+
+def instr_11354 : Instr := { chapter := "TR/80-127", title := "Modalités socio-économiques et écologiques régissant le pipe-line du Nord en Alberta", sections := [{ ctx := "body", label := "1", subs := [] }, { ctx := "body", label := "2", subs := ["ss:(1)", "def:animaux à fourrure", "def:apte à la certification", "def:ballastière", "def:carburants", "def:carnivores à fourrure", "def:construction", "def:contrôle", "def:déchets", "def:exploitation", "def:faune", "p:a)", "p:b)", "p:c)", "p:d)", "def:Foothills", "def:gros gibier", "def:Indien", "def:inspection", "p:a)", "p:b)", "def:installation", "def:Loi", "def:masses d’eau", "def:poisson", "def:produits dangereux", "def:province", "def:répercussions écologiques", "def:ressources visuelles", "def:terre agricole", "ss:(2)"] }, { ctx := "body", label := "3", subs := [] }, { ctx := "body", label := "4", subs := [] }, { ctx := "body", label := "5", subs := ["ss:(1)", "ss:(2)", "ss:(3)"] }, { ctx := "body", label := "6", subs := [] }, { ctx := "body", label := "7", subs := [] }, { ctx := "body", label := "8", subs := ["p:a)", "p:b)", "p:c)", "p:d)"] }, { ctx := "body", label := "9", subs := [] }, { ctx := "body", label := "10", subs := [] }, { ctx := "body", label := "11", subs := [] }, { ctx := "body", label := "12", subs := [] }, { ctx := "body", label := "13", subs := [] }, { ctx := "body", label := "14", subs := [] }, { ctx := "body", label := "15", subs := ["ss:(1)", "ss:(2)"] }, { ctx := "body", label := "16", subs := ["ss:(1)", "ss:(2)", "ss:(3)"] }, { ctx := "body", label := "17", subs := ["ss:(1)", "p:a)", "p:b)", "p:c)", "p:d)", "p:e)", "ss:(2)", "p:a)", "p:b)", "p:c)", "p:d)", "p:e)", "p:f)", "p:g)"] }, { ctx := "body", label := "18", subs := [] }, { ctx := "body", label := "19", subs := [] }, { ctx := "body", label := "20", subs := [] }, { ctx := "body", label := "21", subs := ["ss:(1)", "ss:(2)"] }, { ctx := "body", label := "22", subs := [] }, { ctx := "body", label := "23", subs := ["p:a)", "p:b)", "p:c)"] }, { ctx := "body", label := "24", subs := [] }, { ctx := "body", label := "25", subs := [] }, { ctx := "body", label := "26", subs := ["p:a)", "p:b)", "p:c)"] }, { ctx := "body", label := "27", subs := [] }, { ctx := "body", label := "28", subs := [] }, { ctx := "body", label := "29", subs := ["p:a)", "p:b)"] }, { ctx := "body", label := "30", subs := ["p:a)", "p:b)", "sp:(i)", "sp:(ii)", "sp:(iii)"] }, { ctx := "body", label := "31", subs := ["p:a)", "p:b)"] }, { ctx := "body", label := "32", subs := [] }, { ctx := "body", label := "33", subs := [] }, { ctx := "body", label := "34", subs := ["ss:(1)", "ss:(2)"] }, { ctx := "body", label := "35", subs := ["p:a)", "p:b)"] }, { ctx := "body", label := "36", subs := [] }, { ctx := "body", label := "37", subs := ["p:a)", "p:b)", "p:c)", "sp:(i)", "sp:(ii)", "sp:(iii)"] }, { ctx := "body", label := "38", subs := [] }, { ctx := "body", label := "39", subs := ["p:a)", "p:b)", "sp:(i)", "sp:(ii)", "cont:"] }, { ctx := "body", label := "40", subs := ["ss:(1)", "ss:(2)"] }, { ctx := "body", label := "41", subs := [] }, { ctx := "body", label := "42", subs := ["p:a)", "p:b)", "cont:"] }, { ctx := "body", label := "43", subs := [] }, { ctx := "body", label := "44", subs := ["p:a)", "p:b)"] }, { ctx := "body", label := "45", subs := ["p:a)", "p:b)"] }, { ctx := "body", label := "46", subs := ["ss:(1)", "ss:(2)"] }, { ctx := "body", label := "47", subs := [] }, { ctx := "body", label := "48", subs := ["p:a)", "p:b)"] }, { ctx := "body", label := "49", subs := [] }, { ctx := "body", label := "50", subs := [] }, { ctx := "body", label := "51", subs := [] }, { ctx := "body", label := "52", subs := ["p:a)", "p:b)"] }, { ctx := "body", label := "53", subs := ["ss:(1)", "ss:(2)"] }, { ctx := "body", label := "54", subs := ["ss:(1)", "ss:(2)"] }, { ctx := "body", label := "55", subs := ["p:a)", "p:b)"] }, { ctx := "body", label := "56", subs := ["p:a)", "p:b)"] }, { ctx := "body", label := "57", subs := ["ss:(1)", "ss:(2)"] }, { ctx := "body", label := "58", subs := [] }, { ctx := "body", label := "59", subs := ["p:a)", "p:b)"] }, { ctx := "body", label := "60", subs := ["ss:(1)", "ss:(2)"] }, { ctx := "body", label := "61", subs := [] }, { ctx := "body", label := "62", subs := ["p:a)", "p:b)"] }, { ctx := "body", label := "63", subs := [] }, { ctx := "body", label := "64", subs := ["p:a)", "p:b)"] }, { ctx := "body", label := "65", subs := ["ss:(1)", "ss:(2)"] }, { ctx := "body", label := "66", subs := ["ss:(1)", "ss:(2)", "ss:(3)"] }, { ctx := "body", label := "67", subs := [] }, { ctx := "body", label := "68", subs := ["p:a)", "p:b)", "cont:"] }, { ctx := "body", label := "69", subs := [] }, { ctx := "body", label := "70", subs := ["ss:(1)", "ss:(2)"] }, { ctx := "body", label := "71", subs := [] }, { ctx := "body", label := "72", subs := [] }, { ctx := "body", label := "73", subs := [] }, { ctx := "body", label := "74", subs := ["ss:(1)", "ss:(2)"] }, { ctx := "body", label := "75", subs := [] }, { ctx := "body", label := "76", subs := [] }, { ctx := "body", label := "77", subs := ["p:a)", "p:b)"] }, { ctx := "body", label := "78", subs := [] }, { ctx := "body", label := "79", subs := ["ss:(1)", "ss:(2)", "ss:(3)"] }, { ctx := "body", label := "80", subs := ["ss:(1)", "p:a)", "p:b)", "ss:(2)"] }, { ctx := "body", label := "81", subs := ["p:a)", "p:b)"] }, { ctx := "body", label := "82", subs := [] }, { ctx := "body", label := "83", subs := [] }, { ctx := "body", label := "84", subs := ["p:a)", "p:b)", "p:c)", "sp:(i)", "sp:(ii)", "p:d)"] }, { ctx := "body", label := "85", subs := [] }, { ctx := "body", label := "86", subs := [] }, { ctx := "body", label := "87", subs := ["p:a)", "p:b)", "p:c)"] }, { ctx := "body", label := "88", subs := ["ss:(1)", "ss:(2)"] }, { ctx := "body", label := "89", subs := ["ss:(1)", "ss:(2)"] }, { ctx := "body", label := "90", subs := ["ss:(1)", "ss:(2)"] }, { ctx := "body", label := "91", subs := [] }, { ctx := "body", label := "92", subs := [] }, { ctx := "body", label := "93", subs := ["ss:(1)", "p:a)", "p:b)", "ss:(2)"] }, { ctx := "body", label := "94", subs := ["p:a)", "p:b)", "p:c)"] }, { ctx := "body", label := "95", subs := [] }, { ctx := "body", label := "96", subs := [] }, { ctx := "body", label := "97", subs := [] }, { ctx := "body", label := "98", subs := [] }, { ctx := "body", label := "99", subs := ["p:a)", "p:b)"] }, { ctx := "body", label := "100", subs := [] }, { ctx := "body", label := "101", subs := [] }, { ctx := "body", label := "102", subs := [] }, { ctx := "body", label := "103", subs := ["p:a)", "p:b)", "p:c)", "p:d)", "p:e)", "p:f)"] }, { ctx := "body", label := "104", subs := ["ss:(1)", "ss:(2)"] }, { ctx := "body", label := "105", subs := [] }, { ctx := "body", label := "106", subs := [] }, { ctx := "body", label := "107", subs := ["p:a)", "p:b)"] }, { ctx := "body", label := "108", subs := [] }, { ctx := "body", label := "109", subs := ["ss:(1)", "ss:(2)"] }, { ctx := "body", label := "110", subs := ["ss:(1)", "p:a)", "p:b)", "ss:(2)"] }, { ctx := "body", label := "111", subs := ["p:a)", "p:b)", "sp:(i)", "sp:(ii)", "sp:(iii)", "sp:(iv)"] }, { ctx := "body", label := "112", subs := [] }, { ctx := "body", label := "113", subs := [] }, { ctx := "body", label := "114", subs := ["ss:(1)", "ss:(2)"] }, { ctx := "body", label := "115", subs := [] }, { ctx := "body", label := "116", subs := ["ss:(1)", "ss:(2)"] }, { ctx := "body", label := "117", subs := [] }, { ctx := "body", label := "118", subs := [] }, { ctx := "body", label := "119", subs := [] }, { ctx := "body", label := "120", subs := ["ss:(1)", "p:a)", "p:b)", "p:c)", "ss:(2)", "ss:(3)"] }, { ctx := "body", label := "121", subs := ["ss:(1)", "p:a)", "p:b)", "ss:(2)", "ss:(3)"] }, { ctx := "body", label := "122", subs := [] }, { ctx := "body", label := "123", subs := [] }], defs := ["animaux à fourrure", "apte à la certification", "ballastière", "carburants", "carnivores à fourrure", "construction", "contrôle", "déchets", "exploitation", "faune", "Foothills", "gros gibier", "Indien", "inspection", "installation", "Loi", "masses d’eau", "poisson", "produits dangereux", "province", "répercussions écologiques", "ressources visuelles", "terre agricole", "animaux sauvages"], internalRefs := [], externalRefs := [("frontmatter", "N-26", 641), ("frontmatter", "N-26", 641), ("frontmatter", "N-26", 641), ("frontmatter", "N-26", 641), ("frontmatter", "N-26", 641), ("frontmatter", "TR/80-127", 5479), ("body:1", "TR/80-127", 5479), ("body:2", "", 5874), ("body:2", "C.R.C., ch. 1400", 1128), ("body:2", "", 5874), ("body:2", "", 5874), ("body:2", "", 5874), ("body:2", "I-5", 516), ("body:2", "N-26", 641), ("body:2", "", 5874), ("body:39", "", 5874)], defRefs := [] }
+theorem instr_11354_internal : internalFaults instr_11354 = [] := by decide
+theorem instr_11354_external : externalFaults chaptersFR instr_11354 = [("body:2", ""), ("body:2", ""), ("body:2", ""), ("body:2", ""), ("body:2", ""), ("body:39", "")] := by decide
+theorem instr_11354_defrefs : defRefFaults instr_11354 = [] := by decide
+
+def instr_11355 : Instr := { chapter := "TR/80-128", title := "Modalités socio-économiques et écologiques régissant le pipe-line du Nord dans le sud de la Colombie-Britannique", sections := [{ ctx := "body", label := "1", subs := [] }, { ctx := "body", label := "2", subs := ["ss:(1)", "def:animaux à fourrure", "def:ballastière", "def:carburants", "def:construction", "def:contrôle", "def:déchets", "def:espèces rares et menacées", "def:exploitation", "def:faune", "p:a)", "p:b)", "p:c)", "p:d)", "p:e)", "def:Foothills", "def:gros gibier", "def:Indien", "def:inspection", "p:a)", "p:b)", "def:installations", "def:Loi", "def:masses d’eau", "def:pâturage", "def:poisson", "def:produits dangereux", "def:province", "def:répercussions écologiques", "def:réserve de terres agricoles", "def:terre agricole", "p:a)", "p:b)", "p:c)", "ss:(2)"] }, { ctx := "body", label := "3", subs := [] }, { ctx := "body", label := "4", subs := [] }, { ctx := "body", label := "5", subs := ["ss:(1)", "ss:(2)", "ss:(3)"] }, { ctx := "body", label := "6", subs := [] }, { ctx := "body", label := "7", subs := [] }, { ctx := "body", label := "8", subs := ["p:a)", "p:b)", "p:c)", "p:d)"] }, { ctx := "body", label := "9", subs := [] }, { ctx := "body", label := "10", subs := [] }, { ctx := "body", label := "11", subs := [] }, { ctx := "body", label := "12", subs := [] }, { ctx := "body", label := "13", subs := [] }, { ctx := "body", label := "14", subs := [] }, { ctx := "body", label := "15", subs := ["ss:(1)", "ss:(2)"] }, { ctx := "body", label := "16", subs := ["ss:(1)", "ss:(2)", "ss:(3)"] }, { ctx := "body", label := "17", subs := ["ss:(1)", "p:a)", "p:b)", "p:c)", "p:d)", "p:e)", "ss:(2)", "p:a)", "p:b)", "p:c)", "p:d)", "p:e)", "p:f)", "p:g)", "p:h)"] }, { ctx := "body", label := "18", subs := [] }, { ctx := "body", label := "19", subs := [] }, { ctx := "body", label := "20", subs := [] }, { ctx := "body", label := "21", subs := ["ss:(1)", "ss:(2)"] }, { ctx := "body", label := "22", subs := [] }, { ctx := "body", label := "23", subs := ["p:a)", "p:b)", "p:c)"] }, { ctx := "body", label := "24", subs := [] }, { ctx := "body", label := "25", subs := [] }, { ctx := "body", label := "26", subs := [] }, { ctx := "body", label := "27", subs := [] }, { ctx := "body", label := "28", subs := [] }, { ctx := "body", label := "29", subs := ["p:a)", "p:b)", "p:c)"] }, { ctx := "body", label := "30", subs := [] }, { ctx := "body", label := "31", subs := [] }, { ctx := "body", label := "32", subs := [] }, { ctx := "body", label := "33", subs := [] }, { ctx := "body", label := "34", subs := [] }, { ctx := "body", label := "35", subs := [] }, { ctx := "body", label := "36", subs := ["p:a)", "p:b)"] }, { ctx := "body", label := "37", subs := ["p:a)", "p:b)", "sp:(i)", "sp:(ii)", "sp:(iii)"] }, { ctx := "body", label := "38", subs := ["p:a)", "p:b)"] }, { ctx := "body", label := "39", subs := [] }, { ctx := "body", label := "40", subs := [] }, { ctx := "body", label := "41", subs := ["ss:(1)", "ss:(2)"] }, { ctx := "body", label := "42", subs := ["p:a)", "p:b)"] }, { ctx := "body", label := "43", subs := [] }, { ctx := "body", label := "44", subs := ["p:a)", "p:b)", "p:c)", "sp:(i)", "sp:(ii)", "sp:(iii)"] }, { ctx := "body", label := "45", subs := [] }, { ctx := "body", label := "46", subs := ["p:a)", "p:b)", "sp:(i)", "sp:(ii)", "cont:"] }, { ctx := "body", label := "47", subs := ["ss:(1)", "ss:(2)"] }, { ctx := "body", label := "48", subs := [] }, { ctx := "body", label := "49", subs := ["p:a)", "p:b)", "cont:"] }, { ctx := "body", label := "50", subs := [] }, { ctx := "body", label := "51", subs := ["p:a)", "p:b)"] }, { ctx := "body", label := "52", subs := ["p:a)", "p:b)"] }, { ctx := "body", label := "53", subs := [] }, { ctx := "body", label := "54", subs := [] }, { ctx := "body", label := "55", subs := ["p:a)", "p:b)"] }, { ctx := "body", label := "56", subs := [] }, { ctx := "body", label := "57", subs := ["p:a)", "p:b)", "cont:"] }, { ctx := "body", label := "58", subs := [] }, { ctx := "body", label := "59", subs := [] }, { ctx := "body", label := "60", subs := ["p:a)", "p:b)", "p:c)"] }, { ctx := "body", label := "61", subs := [] }, { ctx := "body", label := "62", subs := ["p:a)", "p:b)", "p:c)"] }, { ctx := "body", label := "63", subs := [] }, { ctx := "body", label := "64", subs := ["ss:(1)", "ss:(2)"] }, { ctx := "body", label := "65", subs := [] }, { ctx := "body", label := "66", subs := ["ss:(1)", "ss:(2)"] }, { ctx := "body", label := "67", subs := [] }, { ctx := "body", label := "68", subs := ["p:a)", "p:b)"] }, { ctx := "body", label := "69", subs := ["p:a)", "p:b)", "p:c)"] }, { ctx := "body", label := "70", subs := ["ss:(1)", "p:a)", "p:b)", "p:c)", "p:d)", "ss:(2)"] }, { ctx := "body", label := "71", subs := [] }, { ctx := "body", label := "72", subs := ["p:a)", "p:b)", "p:c)"] }, { ctx := "body", label := "73", subs := ["ss:(1)", "ss:(2)"] }, { ctx := "body", label := "74", subs := ["p:a)", "p:b)"] }, { ctx := "body", label := "75", subs := [] }, { ctx := "body", label := "76", subs := ["p:a)", "p:b)"] }, { ctx := "body", label := "77", subs := ["ss:(1)", "ss:(2)"] }, { ctx := "body", label := "78", subs := ["p:a)", "p:b)"] }, { ctx := "body", label := "79", subs := ["ss:(1)", "ss:(2)", "ss:(3)"] }, { ctx := "body", label := "80", subs := [] }, { ctx := "body", label := "81", subs := ["p:a)", "p:b)", "cont:"] }, { ctx := "body", label := "82", subs := [] }, { ctx := "body", label := "83", subs := [] }, { ctx := "body", label := "84", subs := [] }, { ctx := "body", label := "85", subs := [] }, { ctx := "body", label := "86", subs := ["ss:(1)", "ss:(2)", "p:a)", "p:b)", "p:c)", "cont:"] }, { ctx := "body", label := "87", subs := [] }, { ctx := "body", label := "88", subs := ["ss:(1)", "ss:(2)"] }, { ctx := "body", label := "89", subs := [] }, { ctx := "body", label := "90", subs := ["p:a)", "p:b)"] }, { ctx := "body", label := "91", subs := [] }, { ctx := "body", label := "92", subs := [] }, { ctx := "body", label := "93", subs := ["ss:(1)", "ss:(2)", "ss:(3)"] }, { ctx := "body", label := "94", subs := [] }, { ctx := "body", label := "95", subs := [] }, { ctx := "body", label := "96", subs := [] }, { ctx := "body", label := "97", subs := [] }, { ctx := "body", label := "98", subs := ["p:a)", "p:b)", "p:c)"] }, { ctx := "body", label := "99", subs := [] }, { ctx := "body", label := "100", subs := ["p:a)", "p:b)", "p:c)", "sp:(i)", "sp:(ii)", "p:d)", "p:e)"] }, { ctx := "body", label := "101", subs := ["ss:(1)", "ss:(2)"] }, { ctx := "body", label := "102", subs := [] }, { ctx := "body", label := "103", subs := [] }, { ctx := "body", label := "104", subs := ["p:a)", "p:b)", "p:c)"] }, { ctx := "body", label := "105", subs := ["ss:(1)", "ss:(2)"] }, { ctx := "body", label := "106", subs := ["ss:(1)", "ss:(2)"] }, { ctx := "body", label := "107", subs := ["p:a)", "p:b)"] }, { ctx := "body", label := "108", subs := ["ss:(1)", "ss:(2)"] }, { ctx := "body", label := "109", subs := [] }, { ctx := "body", label := "110", subs := [] }, { ctx := "body", label := "111", subs := [] }, { ctx := "body", label := "112", subs := ["ss:(1)", "p:a)", "p:b)", "ss:(2)", "ss:(3)"] }, { ctx := "body", label := "113", subs := ["p:a)", "p:b)", "p:c)"] }, { ctx := "body", label := "114", subs := [] }, { ctx := "body", label := "115", subs := [] }, { ctx := "body", label := "116", subs := [] }, { ctx := "body", label := "117", subs := ["ss:(1)", "ss:(2)"] }, { ctx := "body", label := "118", subs := ["ss:(1)", "ss:(2)", "p:a)", "p:b)"] }, { ctx := "body", label := "119", subs := [] }, { ctx := "body", label := "120", subs := ["p:a)", "p:b)"] }, { ctx := "body", label := "121", subs := [] }, { ctx := "body", label := "122", subs := [] }, { ctx := "body", label := "123", subs := [] }, { ctx := "body", label := "124", subs := [] }, { ctx := "body", label := "125", subs := ["ss:(1)", "p:a)", "p:b)", "ss:(2)"] }, { ctx := "body", label := "126", subs := [] }, { ctx := "body", label := "127", subs := [] }, { ctx := "body", label := "128", subs := [] }, { ctx := "body", label := "129", subs := [] }, { ctx := "body", label := "130", subs := ["p:a)", "p:b)", "p:c)", "p:d)", "p:e)", "p:f)"] }, { ctx := "body", label := "131", subs := ["ss:(1)", "ss:(2)"] }, { ctx := "body", label := "132", subs := [] }, { ctx := "body", label := "133", subs := [] }, { ctx := "body", label := "134", subs := [] }, { ctx := "body", label := "135", subs := [] }, { ctx := "body", label := "136", subs := ["p:a)", "p:b)"] }, { ctx := "body", label := "137", subs := [] }, { ctx := "body", label := "138", subs := [] }, { ctx := "body", label := "139", subs := ["p:a)", "p:b)", "p:c)", "p:d)", "p:e)", "p:f)", "p:g)"] }, { ctx := "body", label := "140", subs := [] }, { ctx := "body", label := "141", subs := [] }, { ctx := "body", label := "142", subs := [] }, { ctx := "body", label := "143", subs := [] }, { ctx := "body", label := "144", subs := [] }, { ctx := "body", label := "145", subs := [] }, { ctx := "body", label := "146", subs := [] }, { ctx := "body", label := "147", subs := ["ss:(1)", "ss:(2)"] }, { ctx := "body", label := "148", subs := [] }, { ctx := "body", label := "149", subs := ["ss:(1)", "p:a)", "p:b)", "p:c)", "ss:(2)", "ss:(3)", "ss:(4)", "ss:(5)"] }, { ctx := "body", label := "150", subs := ["ss:(1)", "p:a)", "p:b)", "ss:(2)", "ss:(3)"] }, { ctx := "body", label := "151", subs := [] }, { ctx := "body", label := "152", subs := [] }], defs := ["animaux à fourrure", "ballastière", "carburants", "construction", "contrôle", "déchets", "espèces rares et menacées", "exploitation", "faune", "Foothills", "gros gibier", "Indien", "inspection", "installations", "Loi", "masses d’eau", "pâturage", "poisson", "produits dangereux", "province", "répercussions écologiques", "réserve de terres agricoles", "terre agricole", "animaux sauvages"], internalRefs := [], externalRefs := [("frontmatter", "N-26", 641), ("frontmatter", "N-26", 641), ("frontmatter", "N-26", 641), ("frontmatter", "", 5874), ("frontmatter", "N-26", 641), ("frontmatter", "", 5874), ("frontmatter", "", 5874), ("frontmatter", "", 5874), ("frontmatter", "", 5874), ("frontmatter", "", 5874), ("frontmatter", "", 5874), ("frontmatter", "", 5874), ("frontmatter", "N-26", 641), ("frontmatter", "", 5874), ("frontmatter", "", 5874), ("frontmatter", "", 5874), ("frontmatter", "", 5874), ("frontmatter", "", 5874), ("body:1", "", 5874), ("body:2", "", 5874), ("body:2", "", 5874), ("body:2", "", 5874), ("body:2", "", 5874), ("body:2", "I-5", 516), ("body:2", "N-26", 641), ("body:2", "", 5874), ("body:2", "", 5874), ("body:2", "", 5874), ("body:3", "", 5874), ("body:46", "", 5874), ("body:65", "", 5874), ("body:94", "", 5874)], defRefs := [] }
+theorem instr_11355_internal : internalFaults instr_11355 = [] := by decide
+theorem instr_11355_external : externalFaults chaptersFR instr_11355 = [("frontmatter", ""), ("frontmatter", ""), ("frontmatter", ""), ("frontmatter", ""), ("frontmatter", ""), ("frontmatter", ""), ("frontmatter", ""), ("frontmatter", ""), ("frontmatter", ""), ("frontmatter", ""), ("frontmatter", ""), ("frontmatter", ""), ("frontmatter", ""), ("body:1", ""), ("body:2", ""), ("body:2", ""), ("body:2", ""), ("body:2", ""), ("body:2", ""), ("body:2", ""), ("body:2", ""), ("body:3", ""), ("body:46", ""), ("body:65", ""), ("body:94", "")] := by decide
+theorem instr_11355_defrefs : defRefFaults instr_11355 = [] := by decide
+
+def instr_11356 : Instr := { chapter := "TR/80-129", title := "Attribuer au ministre de l’Environnement l’administration, la gestion et la surveillance de certaines terres publiques", sections := [], defs := [], internalRefs := [], externalRefs := [("frontmatter", "W-9", 953), ("frontmatter", "", 5874), ("frontmatter", "gazette", 5874), ("frontmatter", "gazette", 5874)], defRefs := [] }
+theorem instr_11356_internal : internalFaults instr_11356 = [] := by decide
+theorem instr_11356_external : externalFaults chaptersFR instr_11356 = [("frontmatter", ""), ("frontmatter", "gazette"), ("frontmatter", "gazette")] := by decide
+theorem instr_11356_defrefs : defRefFaults instr_11356 = [] := by decide
+
+def instr_11357 : Instr := { chapter := "TR/80-176", title := "Décret de remise sur les chargeurs à benne frontale sur pneus", sections := [{ ctx := "body", label := "1", subs := [] }, { ctx := "body", label := "2", subs := ["def:amortissement", "def:chargeur à benne frontale sur pneus", "def:coûts des matières", "p:a)", "p:b)", "def:coût des pièces produites au Canada", "p:a)", "p:b)", "def:coût d’un chargeur à benne frontale sur pneus vendu", "p:a)", "p:b)", "def:fabricant", "def:personne liée", "def:pièces", "def:valeur canadienne ajoutée", "p:a)", "sp:(i)", "sp:(ii)", "sp:(iii)", "cl:(A)", "cl:(B)", "cl:(C)", "cl:(D)", "cl:(E)", "cl:(F)", "cl:(G)", "cl:(H)", "cl:(I)", "cl:(J)", "cl:(K)", "cl:(L)", "sp:(iv)", "sp:(v)", "sp:(vi)", "p:b)", "def:valeur nette de vente d’un chargeur à benne frontale sur pneus", "p:a)", "sp:(i)", "sp:(ii)", "contdef:", "p:b)", "sp:(i)", "sp:(ii)"] }, { ctx := "body", label := "3", subs := ["ss:(1)", "p:a)", "p:b)", "cont:", "p:c)", "p:d)", "ss:(2)"] }, { ctx := "body", label := "4", subs := ["ss:(1)", "ss:(2)", "p:a)", "p:b)", "sp:(i)", "sp:(ii)", "sp:(iii)", "contp:", "ss:(3)", "ss:(4)", "p:a)", "p:b)", "p:c)", "p:d)", "ss:(5)", "p:a)", "p:b)", "p:c)", "p:d)"] }, { ctx := "body", label := "5", subs := ["ss:(1)", "p:a)", "p:b)", "ss:(2)"] }, { ctx := "body", label := "6", subs := [] }, { ctx := "body", label := "7", subs := [] }, { ctx := "body", label := "8", subs := ["p:a)", "p:b)", "cont:"] }, { ctx := "body", label := "9", subs := [] }], defs := ["amortissement", "chargeur à benne frontale sur pneus", "coûts des matières", "coût des pièces produites au Canada", "coût d’un chargeur à benne frontale sur pneus vendu", "fabricant", "personne liée", "pièces", "valeur canadienne ajoutée", "valeur nette de vente d’un chargeur à benne frontale sur pneus", "chargeur", "chargeur sur pneus", "tracteur-chargeur", "tracteur-pelle", "coût des matières"], internalRefs := [], externalRefs := [("frontmatter", "F-11", 383), ("frontmatter", "", 5874), ("frontmatter", "TR/80-176", 5482), ("body:1", "TR/80-176", 5482), ("body:2", "I-3.3", 505), ("body:4", "C-54.011", 262), ("body:4", "C-54.011", 262), ("body:4", "C-54.011", 262), ("body:4", "C-54.011", 262), ("body:5", "C-54.011", 262), ("body:6", "E-15", 335)], defRefs := [] }
+theorem instr_11357_internal : internalFaults instr_11357 = [] := by decide
+theorem instr_11357_external : externalFaults chaptersFR instr_11357 = [("frontmatter", "")] := by decide
+theorem instr_11357_defrefs : defRefFaults instr_11357 = [] := by decide
+
+def instr_11358 : Instr := { chapter := "TR/80-8", title := "Certaines étendues recouvertes d’eau proclamées ports publics à compter du 1er janvier 1980", sections := [], defs := [], internalRefs := [], externalRefs := [("frontmatter", "C-10.15", 110), ("frontmatter", "S-9", 874), ("sch1:", "", 5874), ("sch1:", "", 5874), ("sch1:", "", 5874), ("sch1:", "", 5874)], defRefs := [] }
+theorem instr_11358_internal : internalFaults instr_11358 = [] := by decide
+theorem instr_11358_external : externalFaults chaptersFR instr_11358 = [("sch1:", ""), ("sch1:", ""), ("sch1:", ""), ("sch1:", "")] := by decide
+theorem instr_11358_defrefs : defRefFaults instr_11358 = [] := by decide
+
+def instr_11359 : Instr := { chapter := "TR/81-105", title := "Décret d’exemption visant les lignes de charge", sections := [{ ctx := "body", label := "1", subs := [] }, { ctx := "body", label := "2", subs := [] }], defs := [], internalRefs := [], externalRefs := [("frontmatter", "S-9", 874)], defRefs := [] }
+theorem instr_11359_internal : internalFaults instr_11359 = [] := by decide
+theorem instr_11359_external : externalFaults chaptersFR instr_11359 = [] := by decide
+theorem instr_11359_defrefs : defRefFaults instr_11359 = [] := by decide
+
+def instr_11360 : Instr := { chapter := "TR/81-11", title := "Décret sur la distribution du Recueil des arrêts de la Cour fédérale du Canada", sections := [{ ctx := "body", label := "1", subs := [] }, { ctx := "body", label := "2", subs := ["p:a)", "p:b)", "p:c)", "p:d)", "p:e)", "p:f)", "p:g)", "p:h)", "p:i)"] }], defs := [], internalRefs := [], externalRefs := [("frontmatter", "F-7", 428), ("frontmatter", "", 5874), ("frontmatter", "TR/81-11", 5485), ("body:1", "TR/81-11", 5485)], defRefs := [] }
+theorem instr_11360_internal : internalFaults instr_11360 = [] := by decide
+theorem instr_11360_external : externalFaults chaptersFR instr_11360 = [("frontmatter", "")] := by decide
+theorem instr_11360_defrefs : defRefFaults instr_11360 = [] := by decide
+
+def instr_11361 : Instr := { chapter := "TR/81-124", title := "Proclamation avisant l’entrée en vigueur de la Convention Canada-Australie à l’égard de l’impôt sur le revenu", sections := [], defs := [], internalRefs := [], externalRefs := [("frontmatter", "", 5874), ("frontmatter", "Z-02", 970), ("frontmatter", "", 5874), ("frontmatter", "gazette", 5874)], defRefs := [] }
+theorem instr_11361_internal : internalFaults instr_11361 = [] := by decide
+theorem instr_11361_external : externalFaults chaptersFR instr_11361 = [("frontmatter", ""), ("frontmatter", ""), ("frontmatter", "gazette")] := by decide
+theorem instr_11361_defrefs : defRefFaults instr_11361 = [] := by decide
+
+def instr_11362 : Instr := { chapter := "TR/81-125", title := "Proclamation avisant l’entrée en vigueur le 12 mars 1981 de l’Accord sur la sécurité sociale entre le Canada et le Portugal", sections := [], defs := [], internalRefs := [], externalRefs := [("frontmatter", "O-9", 688), ("frontmatter", "O-9", 688), ("frontmatter", "", 5874)], defRefs := [] }
+theorem instr_11362_internal : internalFaults instr_11362 = [] := by decide
+theorem instr_11362_external : externalFaults chaptersFR instr_11362 = [("frontmatter", "")] := by decide
+theorem instr_11362_defrefs : defRefFaults instr_11362 = [] := by decide
+
+def instr_11363 : Instr := { chapter := "TR/81-16", title := "Décret autorisant le ministre des Transports à prescrire des droits (Garde côtière canadienne)", sections := [], defs := [], internalRefs := [], externalRefs := [("frontmatter", "F-11", 383), ("frontmatter", "", 5874)], defRefs := [] }
+theorem instr_11363_internal : internalFaults instr_11363 = [] := by decide
+theorem instr_11363_external : externalFaults chaptersFR instr_11363 = [("frontmatter", "")] := by decide
+theorem instr_11363_defrefs : defRefFaults instr_11363 = [] := by decide
+
+def instr_11364 : Instr := { chapter := "TR/81-19", title := "Décret autorisant le ministre des Communications à prescrire des frais", sections := [], defs := [], internalRefs := [], externalRefs := [("frontmatter", "F-11", 383), ("frontmatter", "", 5874), ("sch1:", "", 5874), ("sch1:", "", 5874), ("sch1:", "", 5874)], defRefs := [] }
+theorem instr_11364_internal : internalFaults instr_11364 = [] := by decide
+theorem instr_11364_external : externalFaults chaptersFR instr_11364 = [("frontmatter", ""), ("sch1:", ""), ("sch1:", ""), ("sch1:", "")] := by decide
+theorem instr_11364_defrefs : defRefFaults instr_11364 = [] := by decide
+
+def instr_11365 : Instr := { chapter := "TR/81-21", title := "Modalités socio-économiques et écologiques régissant le tronçon du pipe-line du Nord longeant la rivière Swift en Colombie-Britannique", sections := [{ ctx := "body", label := "1", subs := [] }, { ctx := "body", label := "2", subs := ["ss:(1)", "def:animaux à fourrure", "def:ballastière", "def:carburants", "def:construction", "def:contrôle", "def:déchets", "def:espèces rares et menacées", "def:exploitation", "def:faune", "p:a)", "p:b)", "p:c)", "p:d)", "p:e)", "def:Foothills", "def:gros gibier", "def:inspection", "p:a)", "p:b)", "def:installations", "def:Loi", "def:masses d’eau", "def:pâturage", "def:poisson", "def:produits dangereux", "def:province", "def:répercussions écologiques", "def:réserve de terres agricoles", "def:terre agricole", "p:a)", "p:b)", "p:c)", "def:tronçon de la rivière Swift", "ss:(2)"] }, { ctx := "body", label := "3", subs := [] }, { ctx := "body", label := "4", subs := [] }, { ctx := "body", label := "5", subs := ["ss:(1)", "ss:(2)", "ss:(3)"] }, { ctx := "body", label := "6", subs := [] }, { ctx := "body", label := "7", subs := [] }, { ctx := "body", label := "8", subs := ["p:a)", "p:b)", "p:c)", "p:d)"] }, { ctx := "body", label := "9", subs := [] }, { ctx := "body", label := "10", subs := [] }, { ctx := "body", label := "11", subs := [] }, { ctx := "body", label := "12", subs := [] }, { ctx := "body", label := "13", subs := [] }, { ctx := "body", label := "14", subs := ["ss:(1)", "ss:(2)"] }, { ctx := "body", label := "15", subs := ["ss:(1)", "ss:(2)", "ss:(3)"] }, { ctx := "body", label := "16", subs := ["ss:(1)", "p:a)", "p:b)", "p:c)", "p:d)", "p:e)", "cont:", "ss:(2)", "p:a)", "p:b)", "p:c)", "p:d)", "p:e)"] }, { ctx := "body", label := "17", subs := [] }, { ctx := "body", label := "18", subs := [] }, { ctx := "body", label := "19", subs := [] }, { ctx := "body", label := "20", subs := ["ss:(1)", "ss:(2)"] }, { ctx := "body", label := "21", subs := [] }, { ctx := "body", label := "22", subs := ["p:a)", "p:b)", "p:c)"] }, { ctx := "body", label := "23", subs := [] }, { ctx := "body", label := "24", subs := [] }, { ctx := "body", label := "25", subs := [] }, { ctx := "body", label := "26", subs := [] }, { ctx := "body", label := "27", subs := ["p:a)", "p:b)"] }, { ctx := "body", label := "28", subs := [] }, { ctx := "body", label := "29", subs := [] }, { ctx := "body", label := "30", subs := ["p:a)", "p:b)", "p:c)", "sp:(i)", "sp:(ii)", "sp:(iii)", "sp:(iv)"] }, { ctx := "body", label := "31", subs := ["p:a)", "p:b)", "p:c)", "p:d)", "p:e)", "sp:(i)", "sp:(ii)", "sp:(iii)"] }, { ctx := "body", label := "32", subs := ["p:a)", "p:b)"] }, { ctx := "body", label := "33", subs := [] }, { ctx := "body", label := "34", subs := [] }, { ctx := "body", label := "35", subs := ["ss:(1)", "ss:(2)"] }, { ctx := "body", label := "36", subs := ["p:a)", "p:b)"] }, { ctx := "body", label := "37", subs := [] }, { ctx := "body", label := "38", subs := ["p:a)", "p:b)", "p:c)", "sp:(i)", "sp:(ii)", "sp:(iii)"] }, { ctx := "body", label := "39", subs := [] }, { ctx := "body", label := "40", subs := ["p:a)", "p:b)", "sp:(i)", "sp:(ii)", "cont:"] }, { ctx := "body", label := "41", subs := ["ss:(1)", "p:a)", "p:b)", "cont:", "ss:(2)"] }, { ctx := "body", label := "42", subs := [] }, { ctx := "body", label := "43", subs := ["p:a)", "p:b)"] }, { ctx := "body", label := "44", subs := [] }, { ctx := "body", label := "45", subs := ["p:a)", "p:b)"] }, { ctx := "body", label := "46", subs := ["p:a)", "p:b)"] }, { ctx := "body", label := "47", subs := [] }, { ctx := "body", label := "48", subs := [] }, { ctx := "body", label := "49", subs := [] }, { ctx := "body", label := "50", subs := [] }, { ctx := "body", label := "51", subs := ["p:a)", "p:b)"] }, { ctx := "body", label := "52", subs := [] }, { ctx := "body", label := "53", subs := ["p:a)", "p:b)"] }, { ctx := "body", label := "54", subs := [] }, { ctx := "body", label := "55", subs := [] }, { ctx := "body", label := "56", subs := ["p:a)", "p:b)", "p:c)"] }, { ctx := "body", label := "57", subs := [] }, { ctx := "body", label := "58", subs := ["p:a)", "p:b)", "p:c)"] }, { ctx := "body", label := "59", subs := ["ss:(1)", "ss:(2)", "ss:(3)"] }, { ctx := "body", label := "60", subs := [] }, { ctx := "body", label := "61", subs := ["ss:(1)", "ss:(2)"] }, { ctx := "body", label := "62", subs := [] }, { ctx := "body", label := "63", subs := [] }, { ctx := "body", label := "64", subs := ["p:a)", "p:b)"] }, { ctx := "body", label := "65", subs := ["p:a)", "p:b)", "p:c)"] }, { ctx := "body", label := "66", subs := ["ss:(1)", "p:a)", "p:b)", "p:c)", "ss:(2)"] }, { ctx := "body", label := "67", subs := [] }, { ctx := "body", label := "68", subs := ["p:a)", "p:b)", "p:c)"] }, { ctx := "body", label := "69", subs := ["ss:(1)", "ss:(2)"] }, { ctx := "body", label := "70", subs := ["p:a)", "p:b)"] }, { ctx := "body", label := "71", subs := [] }, { ctx := "body", label := "72", subs := [] }, { ctx := "body", label := "73", subs := ["ss:(1)", "ss:(2)"] }, { ctx := "body", label := "74", subs := ["p:a)", "p:b)"] }, { ctx := "body", label := "75", subs := [] }, { ctx := "body", label := "76", subs := ["ss:(1)", "ss:(2)", "ss:(3)"] }, { ctx := "body", label := "77", subs := [] }, { ctx := "body", label := "78", subs := ["p:a)", "p:b)", "cont:"] }, { ctx := "body", label := "79", subs := [] }, { ctx := "body", label := "80", subs := ["p:a)", "p:b)"] }, { ctx := "body", label := "81", subs := [] }, { ctx := "body", label := "82", subs := [] }, { ctx := "body", label := "83", subs := ["ss:(1)", "ss:(2)", "p:a)", "p:b)", "p:c)", "cont:"] }, { ctx := "body", label := "84", subs := [] }, { ctx := "body", label := "85", subs := ["ss:(1)", "ss:(2)"] }, { ctx := "body", label := "86", subs := [] }, { ctx := "body", label := "87", subs := [] }, { ctx := "body", label := "88", subs := ["p:a)", "p:b)"] }, { ctx := "body", label := "89", subs := [] }, { ctx := "body", label := "90", subs := [] }, { ctx := "body", label := "91", subs := [] }, { ctx := "body", label := "92", subs := ["ss:(1)", "ss:(2)", "ss:(3)"] }, { ctx := "body", label := "93", subs := [] }, { ctx := "body", label := "94", subs := [] }, { ctx := "body", label := "95", subs := [] }, { ctx := "body", label := "96", subs := [] }, { ctx := "body", label := "97", subs := ["p:a)", "p:b)", "p:c)"] }, { ctx := "body", label := "98", subs := [] }, { ctx := "body", label := "99", subs := ["p:a)", "p:b)", "p:c)", "sp:(i)", "sp:(ii)", "p:d)", "p:e)"] }, { ctx := "body", label := "100", subs := ["ss:(1)", "ss:(2)"] }, { ctx := "body", label := "101", subs := [] }, { ctx := "body", label := "102", subs := [] }, { ctx := "body", label := "103", subs := ["p:a)", "p:b)", "p:c)"] }, { ctx := "body", label := "104", subs := ["p:a)", "p:b)"] }, { ctx := "body", label := "105", subs := ["ss:(1)", "ss:(2)"] }, { ctx := "body", label := "106", subs := ["ss:(1)", "p:a)", "p:b)", "ss:(2)"] }, { ctx := "body", label := "107", subs := ["ss:(1)", "ss:(2)"] }, { ctx := "body", label := "108", subs := ["p:a)", "p:b)"] }, { ctx := "body", label := "109", subs := ["ss:(1)", "ss:(2)"] }, { ctx := "body", label := "110", subs := ["p:a)", "p:b)"] }, { ctx := "body", label := "111", subs := [] }, { ctx := "body", label := "112", subs := [] }, { ctx := "body", label := "113", subs := [] }, { ctx := "body", label := "114", subs := ["ss:(1)", "ss:(2)"] }, { ctx := "body", label := "115", subs := [] }, { ctx := "body", label := "116", subs := [] }, { ctx := "body", label := "117", subs := ["ss:(1)", "p:a)", "p:b)", "ss:(2)", "ss:(3)"] }, { ctx := "body", label := "118", subs := ["p:a)", "p:b)", "p:c)"] }, { ctx := "body", label := "119", subs := [] }, { ctx := "body", label := "120", subs := [] }, { ctx := "body", label := "121", subs := ["ss:(1)", "ss:(2)"] }, { ctx := "body", label := "122", subs := ["ss:(1)", "ss:(2)", "p:a)", "p:b)"] }, { ctx := "body", label := "123", subs := [] }, { ctx := "body", label := "124", subs := ["p:a)", "p:b)"] }, { ctx := "body", label := "125", subs := [] }, { ctx := "body", label := "126", subs := [] }, { ctx := "body", label := "127", subs := [] }, { ctx := "body", label := "128", subs := ["ss:(1)", "p:a)", "p:b)", "ss:(2)"] }, { ctx := "body", label := "129", subs := [] }, { ctx := "body", label := "130", subs := ["p:a)", "p:b)", "cont:"] }, { ctx := "body", label := "131", subs := [] }, { ctx := "body", label := "132", subs := [] }, { ctx := "body", label := "133", subs := ["p:a)", "p:b)", "p:c)", "p:d)", "p:e)", "p:f)"] }, { ctx := "body", label := "134", subs := ["ss:(1)", "ss:(2)"] }, { ctx := "body", label := "135", subs := [] }, { ctx := "body", label := "136", subs := [] }, { ctx := "body", label := "137", subs := [] }, { ctx := "body", label := "138", subs := [] }, { ctx := "body", label := "139", subs := [] }, { ctx := "body", label := "140", subs := ["p:a)", "p:b)"] }, { ctx := "body", label := "141", subs := [] }, { ctx := "body", label := "142", subs := [] }, { ctx := "body", label := "143", subs := ["p:a)", "p:b)", "p:c)", "p:d)", "p:e)", "p:f)", "p:g)"] }, { ctx := "body", label := "144", subs := [] }, { ctx := "body", label := "145", subs := [] }, { ctx := "body", label := "146", subs := [] }, { ctx := "body", label := "147", subs := [] }, { ctx := "body", label := "148", subs := ["p:a)", "p:b)"] }, { ctx := "body", label := "149", subs := ["ss:(1)", "ss:(2)"] }, { ctx := "body", label := "150", subs := [] }, { ctx := "body", label := "151", subs := [] }, { ctx := "body", label := "152", subs := [] }, { ctx := "body", label := "153", subs := ["ss:(1)", "ss:(2)"] }, { ctx := "body", label := "154", subs := [] }, { ctx := "body", label := "155", subs := ["ss:(1)", "p:a)", "p:b)", "p:c)", "ss:(2)", "ss:(3)"] }, { ctx := "body", label := "156", subs := [] }, { ctx := "body", label := "157", subs := [] }, { ctx := "body", label := "158", subs := ["ss:(1)", "p:a)", "p:b)", "p:c)", "p:d)", "ss:(2)", "p:a)", "p:b)", "ss:(3)"] }, { ctx := "body", label := "159", subs := ["p:a)", "p:b)"] }], defs := ["animaux à fourrure", "ballastière", "carburants", "construction", "contrôle", "déchets", "espèces rares et menacées", "exploitation", "faune", "Foothills", "gros gibier", "inspection", "installations", "Loi", "masses d’eau", "pâturage", "poisson", "produits dangereux", "province", "répercussions écologiques", "réserve de terres agricoles", "terre agricole", "tronçon de la rivière Swift", "animaux sauvages"], internalRefs := [], externalRefs := [("frontmatter", "N-26", 641), ("frontmatter", "N-26", 641), ("frontmatter", "", 5874), ("frontmatter", "N-26", 641), ("frontmatter", "", 5874), ("frontmatter", "N-26", 641), ("frontmatter", "", 5874), ("frontmatter", "", 5874), ("frontmatter", "", 5874), ("frontmatter", "", 5874), ("frontmatter", "", 5874), ("frontmatter", "", 5874), ("frontmatter", "", 5874), ("frontmatter", "N-26", 641), ("frontmatter", "", 5874), ("frontmatter", "", 5874), ("frontmatter", "", 5874), ("frontmatter", "TR/81-21", 5490), ("frontmatter", "", 5874), ("body:1", "TR/81-21", 5490), ("body:2", "", 5874), ("body:2", "", 5874), ("body:2", "", 5874), ("body:2", "", 5874), ("body:2", "N-26", 641), ("body:2", "", 5874), ("body:2", "", 5874), ("body:2", "", 5874), ("body:2", "", 5874), ("body:40", "", 5874), ("body:60", "", 5874), ("body:93", "", 5874)], defRefs := [("body:2", "fur-bearing animals", 24), ("body:2", "big game", 24)] }
+theorem instr_11365_internal : internalFaults instr_11365 = [] := by decide
+theorem instr_11365_external : externalFaults chaptersFR instr_11365 = [("frontmatter", ""), ("frontmatter", ""), ("frontmatter", ""), ("frontmatter", ""), ("frontmatter", ""), ("frontmatter", ""), ("frontmatter", ""), ("frontmatter", ""), ("frontmatter", ""), ("frontmatter", ""), ("frontmatter", ""), ("frontmatter", ""), ("frontmatter", ""), ("body:2", ""), ("body:2", ""), ("body:2", ""), ("body:2", ""), ("body:2", ""), ("body:2", ""), ("body:2", ""), ("body:2", ""), ("body:40", ""), ("body:60", ""), ("body:93", "")] := by decide
+theorem instr_11365_defrefs : defRefFaults instr_11365 = [("body:2", "fur-bearing animals"), ("body:2", "big game")] := by decide
+
+def instr_11366 : Instr := { chapter := "TR/81-22", title := "Modalités socio-économiques et écologiques régissant le pipe-line du Nord dans le nord de la Colombie-Britannique", sections := [{ ctx := "body", label := "1", subs := [] }, { ctx := "body", label := "2", subs := ["ss:(1)", "def:animaux à fourrure", "def:ballastière", "def:carburants", "def:construction", "def:contrôle", "def:déchets", "def:espèces rares et menacées", "def:exploitation", "def:faune", "p:a)", "p:b)", "p:c)", "p:d)", "p:e)", "def:Foothills", "def:gros gibier", "def:Indien", "def:inspection", "p:a)", "p:b)", "def:installations", "def:Loi", "def:masses d’eau", "def:pâturage", "def:poisson", "def:produits dangereux", "def:province", "def:répercussions écologiques", "def:réserve de terres agricoles", "def:terre agricole", "p:a)", "p:b)", "p:c)", "ss:(2)"] }, { ctx := "body", label := "3", subs := [] }, { ctx := "body", label := "4", subs := [] }, { ctx := "body", label := "5", subs := ["ss:(1)", "ss:(2)", "ss:(3)"] }, { ctx := "body", label := "6", subs := [] }, { ctx := "body", label := "7", subs := [] }, { ctx := "body", label := "8", subs := ["p:a)", "p:b)", "p:c)", "p:d)"] }, { ctx := "body", label := "9", subs := [] }, { ctx := "body", label := "10", subs := [] }, { ctx := "body", label := "11", subs := [] }, { ctx := "body", label := "12", subs := [] }, { ctx := "body", label := "13", subs := [] }, { ctx := "body", label := "14", subs := [] }, { ctx := "body", label := "15", subs := [] }, { ctx := "body", label := "16", subs := ["ss:(1)", "ss:(2)"] }, { ctx := "body", label := "17", subs := ["ss:(1)", "ss:(2)", "ss:(3)"] }, { ctx := "body", label := "18", subs := ["ss:(1)", "p:a)", "p:b)", "p:c)", "p:d)", "p:e)", "p:f)", "p:g)", "ss:(2)", "p:a)", "p:b)", "p:c)", "p:d)", "p:e)", "p:f)", "p:g)", "p:h)", "p:i)"] }, { ctx := "body", label := "19", subs := [] }, { ctx := "body", label := "20", subs := [] }, { ctx := "body", label := "21", subs := [] }, { ctx := "body", label := "22", subs := [] }, { ctx := "body", label := "23", subs := [] }, { ctx := "body", label := "24", subs := ["ss:(1)", "ss:(2)"] }, { ctx := "body", label := "25", subs := [] }, { ctx := "body", label := "26", subs := [] }, { ctx := "body", label := "27", subs := ["p:a)", "p:b)", "p:c)"] }, { ctx := "body", label := "28", subs := [] }, { ctx := "body", label := "29", subs := [] }, { ctx := "body", label := "30", subs := ["ss:(1)", "ss:(2)", "p:a)", "p:b)"] }, { ctx := "body", label := "31", subs := [] }, { ctx := "body", label := "32", subs := [] }, { ctx := "body", label := "33", subs := ["p:a)", "p:b)"] }, { ctx := "body", label := "34", subs := [] }, { ctx := "body", label := "35", subs := [] }, { ctx := "body", label := "36", subs := [] }, { ctx := "body", label := "37", subs := [] }, { ctx := "body", label := "38", subs := [] }, { ctx := "body", label := "39", subs := [] }, { ctx := "body", label := "40", subs := [] }, { ctx := "body", label := "41", subs := [] }, { ctx := "body", label := "42", subs := [] }, { ctx := "body", label := "43", subs := [] }, { ctx := "body", label := "44", subs := [] }, { ctx := "body", label := "45", subs := [] }, { ctx := "body", label := "46", subs := ["p:a)", "p:b)", "p:c)", "sp:(i)", "sp:(ii)", "sp:(iii)", "sp:(iv)"] }, { ctx := "body", label := "47", subs := ["p:a)", "p:b)", "p:c)", "p:d)", "p:e)", "sp:(i)", "sp:(ii)", "sp:(iii)"] }, { ctx := "body", label := "48", subs := ["p:a)", "p:b)"] }, { ctx := "body", label := "49", subs := ["ss:(1)", "p:a)", "p:b)", "p:c)", "p:d)", "p:e)", "cont:", "ss:(2)", "p:a)", "p:b)"] }, { ctx := "body", label := "50", subs := [] }, { ctx := "body", label := "51", subs := ["ss:(1)", "p:a)", "p:b)", "ss:(2)"] }, { ctx := "body", label := "52", subs := [] }, { ctx := "body", label := "53", subs := ["p:a)", "p:b)", "p:c)", "p:d)", "p:e)", "sp:(i)", "sp:(ii)", "p:f)"] }, { ctx := "body", label := "54", subs := [] }, { ctx := "body", label := "55", subs := [] }, { ctx := "body", label := "56", subs := [] }, { ctx := "body", label := "57", subs := [] }, { ctx := "body", label := "58", subs := ["ss:(1)", "ss:(2)"] }, { ctx := "body", label := "59", subs := ["p:a)", "p:b)"] }, { ctx := "body", label := "60", subs := [] }, { ctx := "body", label := "61", subs := ["p:a)", "p:b)", "p:c)", "sp:(i)", "sp:(ii)", "sp:(iii)"] }, { ctx := "body", label := "62", subs := [] }, { ctx := "body", label := "63", subs := ["p:a)", "p:b)", "sp:(i)", "sp:(ii)", "cont:"] }, { ctx := "body", label := "64", subs := ["p:a)", "p:b)", "p:c)", "p:d)", "cont:"] }, { ctx := "body", label := "65", subs := ["ss:(1)", "p:a)", "p:b)", "ss:(2)"] }, { ctx := "body", label := "66", subs := [] }, { ctx := "body", label := "67", subs := ["p:a)", "p:b)", "cont:"] }, { ctx := "body", label := "68", subs := [] }, { ctx := "body", label := "69", subs := ["p:a)", "p:b)"] }, { ctx := "body", label := "70", subs := ["p:a)", "p:b)"] }, { ctx := "body", label := "71", subs := [] }, { ctx := "body", label := "72", subs := [] }, { ctx := "body", label := "73", subs := [] }, { ctx := "body", label := "74", subs := [] }, { ctx := "body", label := "75", subs := ["p:a)", "p:b)"] }, { ctx := "body", label := "76", subs := [] }, { ctx := "body", label := "77", subs := ["p:a)", "p:b)"] }, { ctx := "body", label := "78", subs := [] }, { ctx := "body", label := "79", subs := [] }, { ctx := "body", label := "80", subs := ["p:a)", "p:b)", "p:c)"] }, { ctx := "body", label := "81", subs := [] }, { ctx := "body", label := "82", subs := ["p:a)", "p:b)", "p:c)"] }, { ctx := "body", label := "83", subs := ["ss:(1)", "ss:(2)", "ss:(3)"] }, { ctx := "body", label := "84", subs := [] }, { ctx := "body", label := "85", subs := ["ss:(1)", "ss:(2)"] }, { ctx := "body", label := "86", subs := [] }, { ctx := "body", label := "87", subs := [] }, { ctx := "body", label := "88", subs := ["p:a)", "p:b)"] }, { ctx := "body", label := "89", subs := ["p:a)", "p:b)", "p:c)"] }, { ctx := "body", label := "90", subs := ["ss:(1)", "p:a)", "p:b)", "p:c)", "ss:(2)"] }, { ctx := "body", label := "91", subs := [] }, { ctx := "body", label := "92", subs := ["p:a)", "p:b)", "p:c)"] }, { ctx := "body", label := "93", subs := ["ss:(1)", "ss:(2)"] }, { ctx := "body", label := "94", subs := ["p:a)", "p:b)"] }, { ctx := "body", label := "95", subs := [] }, { ctx := "body", label := "96", subs := [] }, { ctx := "body", label := "97", subs := ["ss:(1)", "ss:(2)"] }, { ctx := "body", label := "98", subs := ["p:a)", "p:b)"] }, { ctx := "body", label := "99", subs := [] }, { ctx := "body", label := "100", subs := ["ss:(1)", "ss:(2)", "ss:(3)"] }, { ctx := "body", label := "101", subs := [] }, { ctx := "body", label := "102", subs := ["p:a)", "p:b)", "cont:"] }, { ctx := "body", label := "103", subs := [] }, { ctx := "body", label := "104", subs := ["p:a)", "p:b)"] }, { ctx := "body", label := "105", subs := [] }, { ctx := "body", label := "106", subs := [] }, { ctx := "body", label := "107", subs := ["ss:(1)", "ss:(2)", "p:a)", "p:b)", "p:c)", "cont:"] }, { ctx := "body", label := "108", subs := [] }, { ctx := "body", label := "109", subs := ["ss:(1)", "ss:(2)"] }, { ctx := "body", label := "110", subs := [] }, { ctx := "body", label := "111", subs := [] }, { ctx := "body", label := "112", subs := ["p:a)", "p:b)"] }, { ctx := "body", label := "113", subs := [] }, { ctx := "body", label := "114", subs := [] }, { ctx := "body", label := "115", subs := [] }, { ctx := "body", label := "116", subs := ["ss:(1)", "ss:(2)", "ss:(3)"] }, { ctx := "body", label := "117", subs := [] }, { ctx := "body", label := "118", subs := [] }, { ctx := "body", label := "119", subs := [] }, { ctx := "body", label := "120", subs := [] }, { ctx := "body", label := "121", subs := ["p:a)", "p:b)", "p:c)"] }, { ctx := "body", label := "122", subs := [] }, { ctx := "body", label := "123", subs := ["p:a)", "p:b)", "p:c)", "sp:(i)", "sp:(ii)", "p:d)", "p:e)"] }, { ctx := "body", label := "124", subs := ["ss:(1)", "ss:(2)"] }, { ctx := "body", label := "125", subs := [] }, { ctx := "body", label := "126", subs := [] }, { ctx := "body", label := "127", subs := ["p:a)", "p:b)", "p:c)"] }, { ctx := "body", label := "128", subs := ["p:a)", "p:b)"] }, { ctx := "body", label := "129", subs := ["ss:(1)", "ss:(2)"] }, { ctx := "body", label := "130", subs := ["ss:(1)", "p:a)", "p:b)", "ss:(2)"] }, { ctx := "body", label := "131", subs := ["ss:(1)", "ss:(2)"] }, { ctx := "body", label := "132", subs := ["p:a)", "p:b)"] }, { ctx := "body", label := "133", subs := ["ss:(1)", "ss:(2)"] }, { ctx := "body", label := "134", subs := ["p:a)", "p:b)"] }, { ctx := "body", label := "135", subs := [] }, { ctx := "body", label := "136", subs := [] }, { ctx := "body", label := "137", subs := [] }, { ctx := "body", label := "138", subs := ["ss:(1)", "ss:(2)"] }, { ctx := "body", label := "139", subs := [] }, { ctx := "body", label := "140", subs := [] }, { ctx := "body", label := "141", subs := ["ss:(1)", "p:a)", "p:b)", "ss:(2)", "ss:(3)"] }, { ctx := "body", label := "142", subs := ["p:a)", "p:b)", "p:c)"] }, { ctx := "body", label := "143", subs := [] }, { ctx := "body", label := "144", subs := [] }, { ctx := "body", label := "145", subs := ["ss:(1)", "ss:(2)"] }, { ctx := "body", label := "146", subs := ["ss:(1)", "ss:(2)", "p:a)", "p:b)"] }, { ctx := "body", label := "147", subs := [] }, { ctx := "body", label := "148", subs := ["p:a)", "p:b)"] }, { ctx := "body", label := "149", subs := [] }, { ctx := "body", label := "150", subs := [] }, { ctx := "body", label := "151", subs := [] }, { ctx := "body", label := "152", subs := ["ss:(1)", "p:a)", "p:b)", "ss:(2)"] }, { ctx := "body", label := "153", subs := [] }, { ctx := "body", label := "154", subs := ["p:a)", "p:b)", "cont:"] }, { ctx := "body", label := "155", subs := [] }, { ctx := "body", label := "156", subs := [] }, { ctx := "body", label := "157", subs := ["p:a)", "p:b)", "p:c)", "p:d)", "p:e)", "p:f)"] }, { ctx := "body", label := "158", subs := ["ss:(1)", "ss:(2)"] }, { ctx := "body", label := "159", subs := [] }, { ctx := "body", label := "160", subs := [] }, { ctx := "body", label := "161", subs := [] }, { ctx := "body", label := "162", subs := [] }, { ctx := "body", label := "163", subs := [] }, { ctx := "body", label := "164", subs := ["p:a)", "p:b)"] }, { ctx := "body", label := "165", subs := [] }, { ctx := "body", label := "166", subs := [] }, { ctx := "body", label := "167", subs := ["p:a)", "p:b)", "p:c)", "p:d)", "p:e)", "p:f)", "p:g)"] }, { ctx := "body", label := "168", subs := [] }, { ctx := "body", label := "169", subs := [] }, { ctx := "body", label := "170", subs := [] }, { ctx := "body", label := "171", subs := [] }, { ctx := "body", label := "172", subs := ["p:a)", "p:b)"] }, { ctx := "body", label := "173", subs := ["ss:(1)", "ss:(2)"] }, { ctx := "body", label := "174", subs := [] }, { ctx := "body", label := "175", subs := [] }, { ctx := "body", label := "176", subs := [] }, { ctx := "body", label := "177", subs := ["ss:(1)", "ss:(2)"] }, { ctx := "body", label := "178", subs := [] }, { ctx := "body", label := "179", subs := ["ss:(1)", "p:a)", "p:b)", "p:c)", "ss:(2)", "ss:(3)"] }, { ctx := "body", label := "180", subs := [] }, { ctx := "body", label := "181", subs := [] }, { ctx := "body", label := "182", subs := ["ss:(1)", "p:a)", "p:b)", "p:c)", "p:d)", "ss:(2)", "p:a)", "p:b)", "ss:(3)"] }, { ctx := "body", label := "183", subs := ["p:a)", "p:b)"] }], defs := ["animaux à fourrure", "ballastière", "carburants", "construction", "contrôle", "déchets", "espèces rares et menacées", "exploitation", "faune", "Foothills", "gros gibier", "Indien", "inspection", "installations", "Loi", "masses d’eau", "pâturage", "poisson", "produits dangereux", "province", "répercussions écologiques", "réserve de terres agricoles", "terre agricole", "animaux sauvages"], internalRefs := [], externalRefs := [("frontmatter", "N-26", 641), ("frontmatter", "", 5874), ("frontmatter", "N-26", 641), ("frontmatter", "N-26", 641), ("frontmatter", "N-26", 641), ("frontmatter", "", 5874), ("frontmatter", "N-26", 641), ("frontmatter", "", 5874), ("frontmatter", "", 5874), ("frontmatter", "", 5874), ("frontmatter", "", 5874), ("frontmatter", "", 5874), ("frontmatter", "", 5874), ("frontmatter", "", 5874), ("frontmatter", "N-26", 641), ("frontmatter", "", 5874), ("frontmatter", "", 5874), ("frontmatter", "", 5874), ("frontmatter", "TR/81-22", 5491), ("frontmatter", "", 5874), ("body:1", "TR/81-22", 5491), ("body:2", "", 5874), ("body:2", "", 5874), ("body:2", "", 5874), ("body:2", "", 5874), ("body:2", "I-5", 516), ("body:2", "N-26", 641), ("body:2", "", 5874), ("body:2", "", 5874), ("body:2", "", 5874), ("body:63", "", 5874), ("body:84", "", 5874), ("body:117", "", 5874)], defRefs := [("body:2", "fur-bearing animals", 24), ("body:2", "big game", 24)] }
+theorem instr_11366_internal : internalFaults instr_11366 = [] := by decide
+theorem instr_11366_external : externalFaults chaptersFR instr_11366 = [("frontmatter", ""), ("frontmatter", ""), ("frontmatter", ""), ("frontmatter", ""), ("frontmatter", ""), ("frontmatter", ""), ("frontmatter", ""), ("frontmatter", ""), ("frontmatter", ""), ("frontmatter", ""), ("frontmatter", ""), ("frontmatter", ""), ("frontmatter", ""), ("body:2", ""), ("body:2", ""), ("body:2", ""), ("body:2", ""), ("body:2", ""), ("body:2", ""), ("body:2", ""), ("body:63", ""), ("body:84", ""), ("body:117", "")] := by decide
+theorem instr_11366_defrefs : defRefFaults instr_11366 = [("body:2", "fur-bearing animals"), ("body:2", "big game")] := by decide
+
+def instr_11367 : Instr := { chapter := "TR/81-23", title := "Modalités socio-économiques et écologiques régissant le pipe-line en Saskatchewan", sections := [{ ctx := "body", label := "1", subs := [] }, { ctx := "body", label := "2", subs := ["ss:(1)", "def:apte à la certification", "def:ballastière", "def:bétail", "def:carburants", "def:construction", "def:contrôle", "def:déchets", "def:exploitation", "def:faune", "def:Foothills", "def:gros gibier", "def:Indien", "def:inspection", "p:a)", "p:b)", "def:installations", "def:lieu de loisirs", "def:Loi", "def:masses d’eau", "def:poisson", "def:produits dangereux", "def:province", "def:répercussions écologiques", "def:ressources visuelles", "def:terre agricole", "ss:(2)"] }, { ctx := "body", label := "3", subs := [] }, { ctx := "body", label := "4", subs := [] }, { ctx := "body", label := "5", subs := ["ss:(1)", "ss:(2)", "ss:(3)"] }, { ctx := "body", label := "6", subs := [] }, { ctx := "body", label := "7", subs := [] }, { ctx := "body", label := "8", subs := ["p:a)", "p:b)", "p:c)", "p:d)"] }, { ctx := "body", label := "9", subs := [] }, { ctx := "body", label := "10", subs := [] }, { ctx := "body", label := "11", subs := [] }, { ctx := "body", label := "12", subs := [] }, { ctx := "body", label := "13", subs := [] }, { ctx := "body", label := "14", subs := [] }, { ctx := "body", label := "15", subs := ["ss:(1)", "ss:(2)"] }, { ctx := "body", label := "16", subs := ["ss:(1)", "ss:(2)", "ss:(3)"] }, { ctx := "body", label := "17", subs := ["ss:(1)", "p:a)", "p:b)", "p:c)", "p:d)", "p:e)", "p:f)", "ss:(2)", "p:a)", "p:b)", "p:c)", "p:d)", "p:e)", "p:f)", "p:g)", "p:h)"] }, { ctx := "body", label := "18", subs := [] }, { ctx := "body", label := "19", subs := [] }, { ctx := "body", label := "20", subs := [] }, { ctx := "body", label := "21", subs := ["ss:(1)", "ss:(2)"] }, { ctx := "body", label := "22", subs := [] }, { ctx := "body", label := "23", subs := ["p:a)", "p:b)", "p:c)"] }, { ctx := "body", label := "24", subs := [] }, { ctx := "body", label := "25", subs := [] }, { ctx := "body", label := "26", subs := [] }, { ctx := "body", label := "27", subs := [] }, { ctx := "body", label := "28", subs := [] }, { ctx := "body", label := "29", subs := ["p:a)", "p:b)", "p:c)"] }, { ctx := "body", label := "30", subs := [] }, { ctx := "body", label := "31", subs := [] }, { ctx := "body", label := "32", subs := [] }, { ctx := "body", label := "33", subs := [] }, { ctx := "body", label := "34", subs := [] }, { ctx := "body", label := "35", subs := [] }, { ctx := "body", label := "36", subs := [] }, { ctx := "body", label := "37", subs := [] }, { ctx := "body", label := "38", subs := ["p:a)", "p:b)"] }, { ctx := "body", label := "39", subs := ["p:a)", "p:b)", "sp:(i)", "sp:(ii)", "sp:(iii)"] }, { ctx := "body", label := "40", subs := ["p:a)", "p:b)"] }, { ctx := "body", label := "41", subs := [] }, { ctx := "body", label := "42", subs := [] }, { ctx := "body", label := "43", subs := ["ss:(1)", "ss:(2)"] }, { ctx := "body", label := "44", subs := ["p:a)", "p:b)"] }, { ctx := "body", label := "45", subs := [] }, { ctx := "body", label := "46", subs := ["p:a)", "p:b)", "p:c)", "sp:(i)", "sp:(ii)", "sp:(iii)"] }, { ctx := "body", label := "47", subs := [] }, { ctx := "body", label := "48", subs := ["p:a)", "p:b)", "sp:(i)", "sp:(ii)", "cont:"] }, { ctx := "body", label := "49", subs := ["ss:(1)", "p:a)", "p:b)", "cont:", "ss:(2)"] }, { ctx := "body", label := "50", subs := [] }, { ctx := "body", label := "51", subs := ["p:a)", "p:b)", "cont:"] }, { ctx := "body", label := "52", subs := [] }, { ctx := "body", label := "53", subs := ["p:a)", "p:b)"] }, { ctx := "body", label := "54", subs := ["p:a)", "p:b)"] }, { ctx := "body", label := "55", subs := ["ss:(1)", "ss:(2)"] }, { ctx := "body", label := "56", subs := [] }, { ctx := "body", label := "57", subs := [] }, { ctx := "body", label := "58", subs := [] }, { ctx := "body", label := "59", subs := [] }, { ctx := "body", label := "60", subs := [] }, { ctx := "body", label := "61", subs := [] }, { ctx := "body", label := "62", subs := [] }, { ctx := "body", label := "63", subs := ["p:a)", "p:b)"] }, { ctx := "body", label := "64", subs := ["ss:(1)", "ss:(2)"] }, { ctx := "body", label := "65", subs := ["p:a)", "p:b)"] }, { ctx := "body", label := "66", subs := ["p:a)", "p:b)", "p:c)"] }, { ctx := "body", label := "67", subs := ["ss:(1)", "ss:(2)"] }, { ctx := "body", label := "68", subs := [] }, { ctx := "body", label := "69", subs := ["p:a)", "p:b)", "p:c)"] }, { ctx := "body", label := "70", subs := ["ss:(1)", "ss:(2)"] }, { ctx := "body", label := "71", subs := ["p:a)", "p:b)", "p:c)", "cont:"] }, { ctx := "body", label := "72", subs := ["p:a)", "p:b)"] }, { ctx := "body", label := "73", subs := [] }, { ctx := "body", label := "74", subs := ["p:a)", "p:b)"] }, { ctx := "body", label := "75", subs := ["ss:(1)", "ss:(2)"] }, { ctx := "body", label := "76", subs := ["p:a)", "p:b)"] }, { ctx := "body", label := "77", subs := ["ss:(1)", "ss:(2)", "ss:(3)"] }, { ctx := "body", label := "78", subs := [] }, { ctx := "body", label := "79", subs := ["p:a)", "p:b)", "cont:"] }, { ctx := "body", label := "80", subs := [] }, { ctx := "body", label := "81", subs := ["ss:(1)", "ss:(2)"] }, { ctx := "body", label := "82", subs := [] }, { ctx := "body", label := "83", subs := [] }, { ctx := "body", label := "84", subs := [] }, { ctx := "body", label := "85", subs := ["ss:(1)", "ss:(2)"] }, { ctx := "body", label := "86", subs := [] }, { ctx := "body", label := "87", subs := [] }, { ctx := "body", label := "88", subs := ["p:a)", "p:b)"] }, { ctx := "body", label := "89", subs := [] }, { ctx := "body", label := "90", subs := ["ss:(1)", "ss:(2)", "ss:(3)"] }, { ctx := "body", label := "91", subs := ["ss:(1)", "ss:(2)"] }, { ctx := "body", label := "92", subs := ["p:a)", "p:b)"] }, { ctx := "body", label := "93", subs := [] }, { ctx := "body", label := "94", subs := ["p:a)", "p:b)"] }, { ctx := "body", label := "95", subs := [] }, { ctx := "body", label := "96", subs := [] }, { ctx := "body", label := "97", subs := [] }, { ctx := "body", label := "98", subs := ["p:a)", "p:b)", "sp:(i)", "sp:(ii)", "p:c)"] }, { ctx := "body", label := "99", subs := [] }, { ctx := "body", label := "100", subs := [] }, { ctx := "body", label := "101", subs := ["ss:(1)", "ss:(2)"] }, { ctx := "body", label := "102", subs := ["p:a)", "p:b)", "p:c)"] }, { ctx := "body", label := "103", subs := ["ss:(1)", "ss:(2)"] }, { ctx := "body", label := "104", subs := ["ss:(1)", "ss:(2)"] }, { ctx := "body", label := "105", subs := ["ss:(1)", "ss:(2)"] }, { ctx := "body", label := "106", subs := [] }, { ctx := "body", label := "107", subs := [] }, { ctx := "body", label := "108", subs := ["ss:(1)", "p:a)", "p:b)", "ss:(2)"] }, { ctx := "body", label := "109", subs := ["p:a)", "p:b)", "p:c)"] }, { ctx := "body", label := "110", subs := [] }, { ctx := "body", label := "111", subs := [] }, { ctx := "body", label := "112", subs := [] }, { ctx := "body", label := "113", subs := ["p:a)", "p:b)"] }, { ctx := "body", label := "114", subs := [] }, { ctx := "body", label := "115", subs := [] }, { ctx := "body", label := "116", subs := [] }, { ctx := "body", label := "117", subs := [] }, { ctx := "body", label := "118", subs := [] }, { ctx := "body", label := "119", subs := ["p:a)", "p:b)", "p:c)"] }, { ctx := "body", label := "120", subs := [] }, { ctx := "body", label := "121", subs := ["p:a)", "p:b)", "p:c)", "p:d)", "p:e)", "p:f)", "p:g)", "p:h)"] }, { ctx := "body", label := "122", subs := ["ss:(1)", "ss:(2)"] }, { ctx := "body", label := "123", subs := [] }, { ctx := "body", label := "124", subs := [] }, { ctx := "body", label := "125", subs := ["p:a)", "p:b)"] }, { ctx := "body", label := "126", subs := [] }, { ctx := "body", label := "127", subs := ["p:a)", "p:b)", "p:c)", "p:d)"] }, { ctx := "body", label := "128", subs := ["ss:(1)", "ss:(2)"] }, { ctx := "body", label := "129", subs := [] }, { ctx := "body", label := "130", subs := [] }, { ctx := "body", label := "131", subs := ["p:a)", "p:b)", "sp:(i)", "sp:(ii)", "sp:(iii)", "sp:(iv)"] }, { ctx := "body", label := "132", subs := [] }, { ctx := "body", label := "133", subs := [] }, { ctx := "body", label := "134", subs := [] }, { ctx := "body", label := "135", subs := ["ss:(1)", "ss:(2)"] }, { ctx := "body", label := "136", subs := [] }, { ctx := "body", label := "137", subs := ["ss:(1)", "ss:(2)"] }, { ctx := "body", label := "138", subs := [] }, { ctx := "body", label := "139", subs := [] }, { ctx := "body", label := "140", subs := [] }, { ctx := "body", label := "141", subs := ["ss:(1)", "p:a)", "p:b)", "p:c)", "ss:(2)"] }, { ctx := "body", label := "142", subs := ["ss:(1)", "p:a)", "p:b)", "ss:(2)", "ss:(3)"] }, { ctx := "body", label := "143", subs := [] }, { ctx := "body", label := "144", subs := [] }], defs := ["apte à la certification", "ballastière", "bétail", "carburants", "construction", "contrôle", "déchets", "exploitation", "faune", "Foothills", "gros gibier", "Indien", "inspection", "installations", "lieu de loisirs", "Loi", "masses d’eau", "poisson", "produits dangereux", "province", "répercussions écologiques", "ressources visuelles", "terre agricole", "animaux sauvages"], internalRefs := [], externalRefs := [("frontmatter", "N-26", 641), ("frontmatter", "", 5874), ("frontmatter", "N-26", 641), ("frontmatter", "N-26", 641), ("frontmatter", "N-26", 641), ("frontmatter", "", 5874), ("frontmatter", "N-26", 641), ("frontmatter", "", 5874), ("frontmatter", "", 5874), ("frontmatter", "", 5874), ("frontmatter", "", 5874), ("frontmatter", "", 5874), ("frontmatter", "", 5874), ("frontmatter", "", 5874), ("frontmatter", "N-26", 641), ("frontmatter", "", 5874), ("frontmatter", "", 5874), ("frontmatter", "", 5874), ("frontmatter", "TR/81-23", 5492), ("frontmatter", "", 5874), ("body:1", "TR/81-23", 5492), ("body:2", "C.R.C., ch. 1400", 1128), ("body:2", "", 5874), ("body:2", "", 5874), ("body:2", "", 5874), ("body:2", "I-5", 516), ("body:2", "", 5874), ("body:2", "N-26", 641), ("body:2", "", 5874), ("body:48", "", 5874), ("body:77", "", 5874)], defRefs := [("body:2", "wildlife", 24), ("body:2", "big game", 24)] }
+theorem instr_11367_internal : internalFaults instr_11367 = [] := by decide
+theorem instr_11367_external : externalFaults chaptersFR instr_11367 = [("frontmatter", ""), ("frontmatter", ""), ("frontmatter", ""), ("frontmatter", ""), ("frontmatter", ""), ("frontmatter", ""), ("frontmatter", ""), ("frontmatter", ""), ("frontmatter", ""), ("frontmatter", ""), ("frontmatter", ""), ("frontmatter", ""), ("frontmatter", ""), ("body:2", ""), ("body:2", ""), ("body:2", ""), ("body:2", ""), ("body:2", ""), ("body:48", ""), ("body:77", "")] := by decide
+theorem instr_11367_defrefs : defRefFaults instr_11367 = [("body:2", "wildlife"), ("body:2", "big game")] := by decide
+
+def instr_11368 : Instr := { chapter := "TR/81-27", title := "Proclamation avisant l’entrée en vigueur de la Convention Canada-République de l’Autriche à l’égard de l’impôt sur le revenu et du capital", sections := [], defs := [], internalRefs := [], externalRefs := [("frontmatter", "", 5874), ("frontmatter", "Z-02", 970), ("frontmatter", "", 5874), ("frontmatter", "gazette", 5874)], defRefs := [] }
+theorem instr_11368_internal : internalFaults instr_11368 = [] := by decide
+theorem instr_11368_external : externalFaults chaptersFR instr_11368 = [("frontmatter", ""), ("frontmatter", ""), ("frontmatter", "gazette")] := by decide
+theorem instr_11368_defrefs : defRefFaults instr_11368 = [] := by decide
+
+def instr_11369 : Instr := { chapter := "TR/81-28", title := "Proclamation avisant l’entrée en vigueur à compter du 13 janvier 1981 de l’Accord entre le Canada et la France sur la sécurité sociale", sections := [], defs := [], internalRefs := [], externalRefs := [("frontmatter", "O-9", 688), ("frontmatter", "O-9", 688), ("frontmatter", "gazette", 5874), ("frontmatter", "", 5874), ("frontmatter", "gazette", 5874), ("frontmatter", "gazette", 5874)], defRefs := [] }
+theorem instr_11369_internal : internalFaults instr_11369 = [] := by decide
+theorem instr_11369_external : externalFaults chaptersFR instr_11369 = [("frontmatter", "gazette"), ("frontmatter", ""), ("frontmatter", "gazette"), ("frontmatter", "gazette")] := by decide
+theorem instr_11369_defrefs : defRefFaults instr_11369 = [] := by decide
+
+def instr_11370 : Instr := { chapter := "TR/81-48", title := "Proclamation avisant l’entrée en vigueur de la Convention Canada-Barbade à l’égard de l’impôt sur le revenu et sur la fortune", sections := [], defs := [], internalRefs := [], externalRefs := [("frontmatter", "", 5874), ("frontmatter", "Z-02", 970), ("frontmatter", "", 5874), ("frontmatter", "gazette", 5874)], defRefs := [] }
+theorem instr_11370_internal : internalFaults instr_11370 = [] := by decide
+theorem instr_11370_external : externalFaults chaptersFR instr_11370 = [("frontmatter", ""), ("frontmatter", ""), ("frontmatter", "gazette")] := by decide
+theorem instr_11370_defrefs : defRefFaults instr_11370 = [] := by decide
+
+def instr_11371 : Instr := { chapter := "TR/81-61", title := "Décret autorisant le ministre des Transports à prescrire des droits ou frais", sections := [{ ctx := "sch1", label := "1", subs := [] }, { ctx := "sch1", label := "2", subs := ["p:a)", "p:b)", "p:c)", "p:d)", "p:e)"] }], defs := [], internalRefs := [], externalRefs := [("frontmatter", "A-2", 30), ("frontmatter", "F-11", 383), ("frontmatter", "A-2", 30), ("frontmatter", "", 5874)], defRefs := [] }
+theorem instr_11371_internal : internalFaults instr_11371 = [] := by decide
+theorem instr_11371_external : externalFaults chaptersFR instr_11371 = [("frontmatter", "")] := by decide
+theorem instr_11371_defrefs : defRefFaults instr_11371 = [] := by decide
+
+def instr_11372 : Instr := { chapter := "TR/81-81", title := "Décret autorisant le ministre responsable de la Société canadienne d’hypothèques et de logement à prescrire des droits", sections := [], defs := [], internalRefs := [], externalRefs := [("frontmatter", "F-11", 383), ("frontmatter", "", 5874)], defRefs := [] }
+theorem instr_11372_internal : internalFaults instr_11372 = [] := by decide
+theorem instr_11372_external : externalFaults chaptersFR instr_11372 = [("frontmatter", "")] := by decide
+theorem instr_11372_defrefs : defRefFaults instr_11372 = [] := by decide
+
+def instr_11373 : Instr := { chapter := "TR/81-86", title := "Décret sur les passeports canadiens", sections := [{ ctx := "body", label := "1", subs := [] }, { ctx := "body", label := "2", subs := ["def:ancienne Loi", "def:Bureau des passeports", "def:Loi", "def:ministre", "def:passeport", "def:Passeport Canada", "def:point de service", "def:requérant"] }, { ctx := "body", label := "2.1", subs := [] }, { ctx := "body", label := "2.2", subs := ["ss:(1)", "ss:(2)"] }, { ctx := "body", label := "3", subs := ["p:a)", "p:b)", "p:c)", "p:d)", "p:e)", "p:f)"] }, { ctx := "body", label := "3.1", subs := [] }, { ctx := "body", label := "4", subs := ["ss:(1)", "ss:(2)", "ss:(3)", "ss:(4)", "p:a)", "p:b)", "p:c)"] }, { ctx := "body", label := "5", subs := [] }, { ctx := "body", label := "6", subs := ["ss:(1)", "p:a)", "sp:(i)", "sp:(ii)", "sp:(iii)", "sp:(iv)", "p:b)", "sp:(i)", "sp:(ii)", "sp:(iii)", "sp:(iv)", "ss:(2)"] }, { ctx := "body", label := "7", subs := ["ss:(1)", "p:a)", "p:b)", "p:c)", "ss:(2)", "ss:(3)", "ss:(4)"] }, { ctx := "body", label := "7.1", subs := [] }, { ctx := "body", label := "8", subs := ["ss:(1)", "ss:(2)"] }, { ctx := "body", label := "8.1", subs := ["ss:(1)", "ss:(2)"] }, { ctx := "body", label := "9", subs := ["ss:(1)", "p:a)", "sp:(i)", "sp:(ii)", "p:b)", "p:c)", "p:d)", "sp:(i)", "sp:(ii)", "sp:(iii)", "p:d.1)", "p:e)", "p:f)", "p:g)", "ss:(2)", "ss:(3)", "ss:(4)"] }, { ctx := "body", label := "10", subs := ["ss:(1)", "ss:(2)", "p:a)", "p:b)", "p:c)", "p:d)", "p:e)"] }, { ctx := "body", label := "10.1", subs := [] }, { ctx := "body", label := "10.2", subs := ["ss:(1)", "ss:(2)"] }, { ctx := "body", label := "10.3", subs := ["ss:(1)", "ss:(2)"] }, { ctx := "body", label := "10.4", subs := ["ss:(1)", "ss:(2)"] }, { ctx := "body", label := "10.5", subs := [] }, { ctx := "body", label := "11", subs := [] }, { ctx := "body", label := "11.1", subs := ["ss:(1)", "p:a)", "p:b)", "ss:(2)", "ss:(3)", "p:a)", "p:b)", "p:c)", "p:d)"] }, { ctx := "body", label := "11.2", subs := ["p:a)", "p:b)", "p:c)"] }, { ctx := "body", label := "11.3", subs := ["ss:(1)", "p:a)", "p:b)", "ss:(2)", "ss:(3)", "ss:(4)"] }, { ctx := "body", label := "11.31", subs := [] }, { ctx := "body", label := "11.4", subs := ["ss:(1)", "ss:(2)"] }, { ctx := "body", label := "12", subs := ["ss:(1)", "p:a)", "p:b)", "p:c)", "p:d)", "p:e)", "p:f)", "p:g)", "p:h)", "p:i)", "p:j)", "p:k)", "p:l)", "p:m)", "ss:(2)"] }, { ctx := "body", label := "13", subs := ["ss:(1)", "ss:(2)"] }, { ctx := "sch1", label := "1", subs := ["p:a)", "p:b)", "sp:(i)", "sp:(ii)", "sp:(iii)", "cont:"] }, { ctx := "sch1", label := "2", subs := [] }, { ctx := "sch1", label := "3", subs := [] }, { ctx := "sch1", label := "4", subs := ["ss:(1)", "ss:(2)"] }, { ctx := "sch1", label := "5", subs := [] }, { ctx := "sch1", label := "6", subs := [] }, { ctx := "sch1", label := "7", subs := [] }, { ctx := "sch1", label := "8", subs := [] }, { ctx := "sch1", label := "9", subs := ["ss:(1)", "ss:(2)"] }, { ctx := "sch1", label := "10", subs := ["ss:(1)", "ss:(2)"] }, { ctx := "sch1", label := "11", subs := [] }, { ctx := "sch1", label := "12", subs := [] }], defs := ["ancienne Loi", "Bureau des passeports", "Loi", "ministre", "passeport", "Passeport Canada", "point de service", "requérant"], internalRefs := [], externalRefs := [("frontmatter", "", 5874), ("frontmatter", "", 5874), ("body:2", "", 5874), ("body:2", "C-29", 189), ("body:9", "C-44.6", 236), ("body:9", "P-20", 721), ("body:9", "C-46", 244), ("body:9", "C-46", 244), ("body:9", "C-46", 244), ("body:10.1", "C-46", 244), ("body:11.1", "C-46", 244), ("body:11.1", "C-46", 244)], defRefs := [] }
+theorem instr_11373_internal : internalFaults instr_11373 = [] := by decide
+theorem instr_11373_external : externalFaults chaptersFR instr_11373 = [("frontmatter", ""), ("frontmatter", ""), ("body:2", "")] := by decide
+theorem instr_11373_defrefs : defRefFaults instr_11373 = [] := by decide
+
+def instr_11374 : Instr := { chapter := "TR/81-90", title := "Attribuer au ministre de l’Environnement l’administration, la gestion et la surveillance de certaines terres publiques", sections := [], defs := [], internalRefs := [], externalRefs := [("frontmatter", "W-9", 953), ("frontmatter", "", 5874)], defRefs := [] }
+theorem instr_11374_internal : internalFaults instr_11374 = [] := by decide
+theorem instr_11374_external : externalFaults chaptersFR instr_11374 = [("frontmatter", "")] := by decide
+theorem instr_11374_defrefs : defRefFaults instr_11374 = [] := by decide
+
+def instr_11375 : Instr := { chapter := "TR/81-97", title := "La Cour du Banc de la Reine de la Saskatchewan — Règles relatives aux appels en matière d’infractions punissables sur déclaration sommaire de culpabilité", sections := [{ ctx := "body", label := "1", subs := [] }, { ctx := "body", label := "2", subs := [] }, { ctx := "body", label := "3", subs := [] }, { ctx := "body", label := "4", subs := [] }, { ctx := "body", label := "5", subs := [] }, { ctx := "body", label := "6", subs := [] }, { ctx := "body", label := "7", subs := [] }, { ctx := "body", label := "8", subs := [] }, { ctx := "body", label := "9", subs := [] }, { ctx := "body", label := "10", subs := [] }, { ctx := "body", label := "11", subs := [] }, { ctx := "body", label := "12", subs := [] }, { ctx := "body", label := "13", subs := [] }, { ctx := "body", label := "14", subs := [] }, { ctx := "body", label := "15", subs := [] }, { ctx := "body", label := "15A", subs := [] }, { ctx := "body", label := "16", subs := [] }, { ctx := "body", label := "17", subs := [] }], defs := [], internalRefs := [], externalRefs := [("frontmatter", "C-46", 244)], defRefs := [] }
+theorem instr_11375_internal : internalFaults instr_11375 = [] := by decide
+theorem instr_11375_external : externalFaults chaptersFR instr_11375 = [] := by decide
+theorem instr_11375_defrefs : defRefFaults instr_11375 = [] := by decide
+
+def instr_11376 : Instr := { chapter := "TR/82-104", title := "Décret autorisant le ministre des Communications à prescrire des frais", sections := [], defs := [], internalRefs := [], externalRefs := [("frontmatter", "F-11", 383), ("frontmatter", "", 5874)], defRefs := [] }
+theorem instr_11376_internal : internalFaults instr_11376 = [] := by decide
+theorem instr_11376_external : externalFaults chaptersFR instr_11376 = [("frontmatter", "")] := by decide
+theorem instr_11376_defrefs : defRefFaults instr_11376 = [] := by decide
+
+def instr_11377 : Instr := { chapter := "TR/82-105", title := "Proclamation avisant l’entrée en vigueur le 9 février 1982 de l’Accord sur la sécurité sociale entre le Canada et les États-Unis d’Amérique", sections := [], defs := [], internalRefs := [], externalRefs := [("frontmatter", "O-9", 688), ("frontmatter", "O-9", 688), ("frontmatter", "gazette", 5874), ("frontmatter", "gazette", 5874), ("frontmatter", "", 5874)], defRefs := [] }
+theorem instr_11377_internal : internalFaults instr_11377 = [] := by decide
+theorem instr_11377_external : externalFaults chaptersFR instr_11377 = [("frontmatter", "gazette"), ("frontmatter", "gazette"), ("frontmatter", "")] := by decide
+theorem instr_11377_defrefs : defRefFaults instr_11377 = [] := by decide
+
+def instr_11378 : Instr := { chapter := "TR/82-13", title := "Nouveau-Brunswick — Règle 63 régissant les appels en matière criminelle relativement aux appels en matière criminelle devant la Cour d’appel", sections := [{ ctx := "body", label := "63.01", subs := [] }, { ctx := "body", label := "63.02", subs := ["ss:(1)", "ss:(2)", "def:appel", "def:appel d’un détenu", "def:avis d’appel", "def:décision de première instance", "def:greffier", "def:institution pénale", "def:juge d’appel", "def:juge de première instance", "def:registraire", "ss:(3)"] }, { ctx := "body", label := "63.03", subs := [] }, { ctx := "body", label := "63.04", subs := ["ss:(1)", "p:a)", "sp:(i)", "sp:(ii)", "sp:(iii)", "p:b)", "ss:(2)", "ss:(3)", "p:a)", "p:b)"] }, { ctx := "body", label := "63.05", subs := ["ss:(1)", "p:a)", "p:b)", "ss:(2)", "ss:(3)", "p:a)", "p:b)", "p:c)", "ss:(4)", "p:a)", "p:b)", "p:c)", "sp:(i)", "sp:(ii)", "p:d)", "sp:(i)", "sp:(ii)", "sp:(iii)", "p:e)", "sp:(i)", "sp:(ii)", "ss:(5)", "ss:(6)", "ss:(7)"] }, { ctx := "body", label := "63.06", subs := [] }, { ctx := "body", label := "63.07", subs := ["ss:(1)", "ss:(2)", "ss:(3)", "p:a)", "p:b)", "ss:(4)", "ss:(5)", "ss:(6)", "ss:(7)", "p:a)", "p:b)", "sp:(i)", "sp:(ii)", "sp:(iii)", "ss:(8)", "p:a)", "p:b)", "cont:", "ss:(9)"] }, { ctx := "body", label := "63.08", subs := ["ss:(1)", "p:a)", "p:b)", "sp:(i)", "sp:(ii)", "sp:(iii)", "cont:", "ss:(2)", "ss:(3)", "ss:(4)", "ss:(5)", "ss:(6)"] }, { ctx := "body", label := "63.09", subs := ["ss:(1)", "ss:(2)"] }, { ctx := "body", label := "63.10", subs := ["ss:(1)", "p:a)", "p:b)", "p:c)", "p:d)", "p:e)", "p:e.1)", "p:e.2)", "p:e.3)", "p:f)", "p:g)", "p:h)", "p:i)", "ss:(2)", "ss:(3)", "ss:(4)"] }, { ctx := "body", label := "63.11", subs := ["ss:(1)", "p:a)", "p:b)", "ss:(2)"] }, { ctx := "body", label := "63.12", subs := ["ss:(1)", "p:a)", "p:b)", "p:c)", "ss:(2)", "ss:(3)", "ss:(4)"] }, { ctx := "body", label := "63.13", subs := ["ss:(1)", "p:a)", "p:b)", "cont:", "p:c)", "p:d)", "p:e)", "p:f)", "ss:(2)", "p:a)", "p:b)", "p:c)", "ss:(3)", "ss:(4)"] }, { ctx := "body", label := "63.14", subs := ["ss:(1)", "ss:(2)", "p:a)", "p:b)"] }, { ctx := "body", label := "63.15", subs := [] }, { ctx := "body", label := "63.16", subs := ["ss:(1)", "ss:(2)", "ss:(3)", "p:a)", "p:b)", "ss:(4)", "ss:(4.1)", "ss:(5)"] }, { ctx := "body", label := "63.17", subs := ["p:a)", "p:b)"] }, { ctx := "body", label := "63.18", subs := ["ss:(1)", "ss:(2)", "p:a)", "p:b)", "p:c)", "p:d)", "ss:(3)", "ss:(4)"] }, { ctx := "body", label := "63.19", subs := [] }, { ctx := "body", label := "63.20", subs := ["ss:(1)", "p:a)", "p:b)", "p:c)", "ss:(2)"] }, { ctx := "body", label := "63.21", subs := ["ss:(1)", "p:a)", "p:b)", "ss:(2)", "ss:(3)", "ss:(4)", "ss:(5)"] }, { ctx := "body", label := "63.22", subs := ["ss:(1)", "p:a)", "sp:(i)", "sp:(ii)", "p:b)", "p:c)", "ss:(2)"] }, { ctx := "body", label := "63.23", subs := ["ss:(1)", "ss:(2)"] }, { ctx := "body", label := "63.24", subs := ["ss:(1)", "p:a)", "p:b)", "p:c)", "ss:(2)", "p:a)", "p:b)", "cont:", "ss:(3)", "ss:(4)"] }, { ctx := "body", label := "63.25", subs := ["ss:(1)", "ss:(2)", "p:a)", "p:b)", "p:c)", "p:d)", "p:e)", "p:f)", "p:g)", "p:h)", "ss:(3)", "ss:(4)", "ss:(5)"] }, { ctx := "body", label := "63.26", subs := ["ss:(1)", "ss:(2)", "ss:(3)", "ss:(4)"] }, { ctx := "body", label := "63.27", subs := ["ss:(1)", "ss:(2)", "ss:(3)"] }, { ctx := "body", label := "63.28", subs := [] }], defs := ["appel", "appel d’un détenu", "avis d’appel", "décision de première instance", "greffier", "institution pénale", "juge d’appel", "juge de première instance", "registraire"], internalRefs := [], externalRefs := [("frontmatter", "C-46", 244), ("body:63.01", "C-46", 244), ("body:63.02", "C-46", 244), ("body:63.02", "C-44.6", 236), ("body:63.02", "", 5874), ("body:63.04", "C-46", 244), ("body:63.07", "C-46", 244), ("body:63.07", "C-46", 244), ("body:63.07", "", 5874), ("body:63.08", "C-46", 244), ("body:63.09", "C-46", 244), ("body:63.24", "C-46", 244), ("body:63.25", "C-46", 244), ("body:63.28", "C-46", 244), ("sch1:", "Y-1", 957), ("sch1:", "Y-1", 957), ("sch1:", "Y-1", 957), ("sch1:", "Y-1", 957), ("sch1:", "", 5874), ("sch1:", "", 5874), ("sch1:", "C-46", 244)], defRefs := [] }
+theorem instr_11378_internal : internalFaults instr_11378 = [] := by decide
+theorem instr_11378_external : externalFaults chaptersFR instr_11378 = [("body:63.02", ""), ("body:63.07", ""), ("sch1:", ""), ("sch1:", "")] := by decide
+theorem instr_11378_defrefs : defRefFaults instr_11378 = [] := by decide
+
+def instr_11379 : Instr := { chapter := "TR/82-131", title := "Décret de remise sur les aéronefs civils canadiens, les moteurs d’aéronefs canadiens et les simulateurs de vol canadiens réparés à l’étranger", sections := [{ ctx := "body", label := "1", subs := [] }, { ctx := "body", label := "2", subs := ["def:aéronef civil canadien", "p:a)", "p:b)", "def:marchandises", "def:moteur d’aéronef canadien", "p:a)", "p:b)", "def:partie", "p:a)", "p:b)", "def:pièce", "def:réparation", "def:simulateur de vol canadien", "p:a)", "p:b)", "def:valeur des réparations"] }, { ctx := "body", label := "3", subs := ["p:a)", "p:b)", "p:c)"] }], defs := ["aéronef civil canadien", "marchandises", "moteur d’aéronef canadien", "partie", "pièce", "réparation", "simulateur de vol canadien", "valeur des réparations"], internalRefs := [], externalRefs := [("frontmatter", "F-11", 383), ("frontmatter", "", 5874), ("frontmatter", "", 5874), ("frontmatter", "", 5874), ("frontmatter", "gazette", 5874), ("body:1", "TR/82-131", 5504), ("body:2", "C-54.011", 262), ("body:2", "E-15", 335), ("body:2", "C-54.011", 262), ("body:2", "E-15", 335), ("body:2", "C-54.011", 262), ("body:2", "E-15", 335), ("body:2", "C-54.011", 262), ("body:2", "E-15", 335), ("body:3", "E-15", 335), ("body:3", "E-15", 335), ("body:3", "C-54.011", 262)], defRefs := [] }
+theorem instr_11379_internal : internalFaults instr_11379 = [] := by decide
+theorem instr_11379_external : externalFaults chaptersFR instr_11379 = [("frontmatter", ""), ("frontmatter", ""), ("frontmatter", ""), ("frontmatter", "gazette")] := by decide
+theorem instr_11379_defrefs : defRefFaults instr_11379 = [] := by decide
+
+def instr_11380 : Instr := { chapter := "TR/82-197", title := "Attribuer au ministre de l’Environnement l’administration, la gestion et la surveillance de certaines terres publiques", sections := [], defs := [], internalRefs := [], externalRefs := [("frontmatter", "W-9", 953), ("frontmatter", "", 5874)], defRefs := [] }
+theorem instr_11380_internal : internalFaults instr_11380 = [] := by decide
+theorem instr_11380_external : externalFaults chaptersFR instr_11380 = [("frontmatter", "")] := by decide
+theorem instr_11380_defrefs : defRefFaults instr_11380 = [] := by decide
+
+def instr_11381 : Instr := { chapter := "TR/82-221", title := "Désignation d’un lieu d’examen et de vente", sections := [], defs := [], internalRefs := [], externalRefs := [("frontmatter", "S-22", 850), ("frontmatter", "S-22", 850), ("frontmatter", "TR/82-221", 5506), ("frontmatter", "gazette", 5874)], defRefs := [] }
+theorem instr_11381_internal : internalFaults instr_11381 = [] := by decide
+theorem instr_11381_external : externalFaults chaptersFR instr_11381 = [("frontmatter", "gazette")] := by decide
+theorem instr_11381_defrefs : defRefFaults instr_11381 = [] := by decide
+
+def instr_11382 : Instr := { chapter := "TR/82-229", title := "Décret de remise de 1982 sur les satellites et leurs sous-systèmes", sections := [{ ctx := "body", label := "1", subs := [] }, { ctx := "body", label := "2", subs := [] }, { ctx := "body", label := "3", subs := [] }], defs := [], internalRefs := [], externalRefs := [("frontmatter", "F-11", 383), ("frontmatter", "", 5874), ("frontmatter", "", 5874), ("frontmatter", "", 5874), ("frontmatter", "gazette", 5874), ("body:1", "TR/82-229", 5507), ("body:2", "C-54.011", 262)], defRefs := [] }
+theorem instr_11382_internal : internalFaults instr_11382 = [] := by decide
+theorem instr_11382_external : externalFaults chaptersFR instr_11382 = [("frontmatter", ""), ("frontmatter", ""), ("frontmatter", ""), ("frontmatter", "gazette")] := by decide
+theorem instr_11382_defrefs : defRefFaults instr_11382 = [] := by decide
+
+def instr_11383 : Instr := { chapter := "TR/82-246", title := "Décret de remise no 2 sur les marchandises utilisées dans la production de parties composantes d’aéronefs", sections := [{ ctx := "body", label := "1", subs := [] }, { ctx := "body", label := "2", subs := ["p:a)", "p:b)", "p:c)", "cont:"] }], defs := [], internalRefs := [], externalRefs := [("frontmatter", "F-11", 383), ("frontmatter", "", 5874), ("frontmatter", "TR/82-246", 5508), ("body:1", "TR/82-246", 5508), ("body:2", "C-54.011", 262)], defRefs := [] }
+theorem instr_11383_internal : internalFaults instr_11383 = [] := by decide
+theorem instr_11383_external : externalFaults chaptersFR instr_11383 = [("frontmatter", "")] := by decide
+theorem instr_11383_defrefs : defRefFaults instr_11383 = [] := by decide
+
+def instr_11384 : Instr := { chapter := "TR/82-30", title := "Attribuer au ministre de l’Environnement l’administration, la gestion et la surveillance de certaines terres publiques", sections := [], defs := [], internalRefs := [], externalRefs := [("frontmatter", "W-9", 953), ("frontmatter", "", 5874)], defRefs := [] }
+theorem instr_11384_internal : internalFaults instr_11384 = [] := by decide
+theorem instr_11384_external : externalFaults chaptersFR instr_11384 = [("frontmatter", "")] := by decide
+theorem instr_11384_defrefs : defRefFaults instr_11384 = [] := by decide
+
+def instr_11385 : Instr := { chapter := "TR/82-38", title := "Désignation du Conseil consultatif de la situation de la femme comme partie de la Fonction publique et autorisant le président à exercer tous les pouvoirs et exécuter toutes les fonctions du Conseil du trésor relativement à la direction du personnel du Conseil", sections := [], defs := ["Fonction publique"], internalRefs := [], externalRefs := [("frontmatter", "F-11", 383), ("frontmatter", "F-11", 383), ("frontmatter", "F-11", 383)], defRefs := [] }
+theorem instr_11385_internal : internalFaults instr_11385 = [] := by decide
+theorem instr_11385_external : externalFaults chaptersFR instr_11385 = [] := by decide
+theorem instr_11385_defrefs : defRefFaults instr_11385 = [] := by decide
+
+def instr_11386 : Instr := { chapter := "TR/82-42", title := "Décret de remise sur le cuir non fini", sections := [{ ctx := "body", label := "1", subs := [] }, { ctx := "body", label := "2", subs := [] }, { ctx := "body", label := "3", subs := [] }, { ctx := "body", label := "4", subs := ["p:a)", "p:b)", "p:c)", "p:d)"] }], defs := ["ministre"], internalRefs := [], externalRefs := [("frontmatter", "F-11", 383), ("frontmatter", "", 5874), ("frontmatter", "TR/82-42", 5511), ("body:1", "TR/82-42", 5511), ("body:3", "C-54.011", 262)], defRefs := [] }
+theorem instr_11386_internal : internalFaults instr_11386 = [] := by decide
+theorem instr_11386_external : externalFaults chaptersFR instr_11386 = [("frontmatter", "")] := by decide
+theorem instr_11386_defrefs : defRefFaults instr_11386 = [] := by decide
+
+def instr_11387 : Instr := { chapter := "TR/82-73", title := "Proclamation avisant l’entrée en vigueur le 8 décembre 1981 de l’Accord sur la sécurité sociale entre le Canada et la République Hellénique", sections := [], defs := [], internalRefs := [], externalRefs := [("frontmatter", "O-9", 688)], defRefs := [] }
+theorem instr_11387_internal : internalFaults instr_11387 = [] := by decide
+theorem instr_11387_external : externalFaults chaptersFR instr_11387 = [] := by decide
+theorem instr_11387_defrefs : defRefFaults instr_11387 = [] := by decide
+
+def instr_11388 : Instr := { chapter := "TR/83-108", title := "Désignation du ministre de la Justice et du président du conseil du Trésor comme ministres chargés de l’application de certains articles de la Loi", sections := [], defs := ["ministre désigné", "responsable d’institution fédérale"], internalRefs := [], externalRefs := [("frontmatter", "A-1", 3), ("frontmatter", "A-1", 3), ("frontmatter", "gazette", 5874)], defRefs := [] }
+theorem instr_11388_internal : internalFaults instr_11388 = [] := by decide
+theorem instr_11388_external : externalFaults chaptersFR instr_11388 = [("frontmatter", "gazette")] := by decide
+theorem instr_11388_defrefs : defRefFaults instr_11388 = [] := by decide
+
+def instr_11389 : Instr := { chapter := "TR/83-109", title := "Désignation du ministre de la Justice et du président du conseil du Trésor comme ministres chargés de l’application de certains articles de la Loi", sections := [], defs := ["ministre désigné", "responsable d’institution fédérale"], internalRefs := [], externalRefs := [("frontmatter", "P-21", 722), ("frontmatter", "P-21", 722), ("frontmatter", "gazette", 5874)], defRefs := [] }
+theorem instr_11389_internal : internalFaults instr_11389 = [] := by decide
+theorem instr_11389_external : externalFaults chaptersFR instr_11389 = [("frontmatter", "gazette")] := by decide
+theorem instr_11389_defrefs : defRefFaults instr_11389 = [] := by decide
+
+def instr_11390 : Instr := { chapter := "TR/83-113", title := "Décret sur la désignation des responsables d’institutions fédérales (Loi sur l’accès à l’information)", sections := [], defs := [], internalRefs := [], externalRefs := [("frontmatter", "A-1", 3)], defRefs := [] }
+theorem instr_11390_internal : internalFaults instr_11390 = [] := by decide
+theorem instr_11390_external : externalFaults chaptersFR instr_11390 = [] := by decide
+theorem instr_11390_defrefs : defRefFaults instr_11390 = [] := by decide
+
+def instr_11391 : Instr := { chapter := "TR/83-114", title := "Décret sur la désignation des responsables d’institutions fédérales (Loi sur la protection des renseignements personnels)", sections := [], defs := [], internalRefs := [], externalRefs := [("frontmatter", "P-21", 722)], defRefs := [] }
+theorem instr_11391_internal : internalFaults instr_11391 = [] := by decide
+theorem instr_11391_external : externalFaults chaptersFR instr_11391 = [] := by decide
+theorem instr_11391_defrefs : defRefFaults instr_11391 = [] := by decide
+
+def instr_11392 : Instr := { chapter := "TR/83-151", title := "Décret de remise sur l’eau-de-vie importée pour fins de mélange", sections := [{ ctx := "body", label := "1", subs := [] }, { ctx := "body", label := "2", subs := [] }, { ctx := "body", label := "3", subs := ["p:a)", "p:b)", "p:c)", "p:d)"] }], defs := [], internalRefs := [], externalRefs := [("frontmatter", "F-11", 383), ("frontmatter", "", 5874), ("frontmatter", "", 5874), ("body:1", "TR/83-151", 5517), ("body:2", "C-54.011", 262)], defRefs := [] }
+theorem instr_11392_internal : internalFaults instr_11392 = [] := by decide
+theorem instr_11392_external : externalFaults chaptersFR instr_11392 = [("frontmatter", ""), ("frontmatter", "")] := by decide
+theorem instr_11392_defrefs : defRefFaults instr_11392 = [] := by decide
+
+def instr_11393 : Instr := { chapter := "TR/83-166", title := "Proclamation avisant l’entrée en vigueur le 3 juin 1983 de l’Accord sur la sécurité sociale entre le Canada et la Jamaïque", sections := [], defs := [], internalRefs := [], externalRefs := [("frontmatter", "O-9", 688), ("sch1:", "", 5874), ("sch1:", "O-9", 688), ("sch1:", "O-9", 688), ("sch1:", "", 5874), ("sch1:", "", 5874), ("sch1:", "", 5874), ("sch1:", "", 5874), ("sch1:", "", 5874), ("sch1:", "O-9", 688), ("sch1:", "", 5874), ("sch1:", "", 5874), ("sch1:", "O-9", 688), ("sch1:", "O-9", 688), ("sch1:", "O-9", 688), ("sch1:", "O-9", 688), ("sch1:", "", 5874), ("sch1:", "O-9", 688), ("sch1:", "O-9", 688), ("sch1:", "O-9", 688), ("sch1:", "O-9", 688), ("sch1:", "O-9", 688), ("sch1:", "", 5874), ("sch1:", "O-9", 688), ("sch1:", "", 5874), ("sch1:", "", 5874), ("sch1:", "", 5874), ("sch1:", "", 5874)], defRefs := [] }
+theorem instr_11393_internal : internalFaults instr_11393 = [] := by decide
+theorem instr_11393_external : externalFaults chaptersFR instr_11393 = [("sch1:", ""), ("sch1:", ""), ("sch1:", ""), ("sch1:", ""), ("sch1:", ""), ("sch1:", ""), ("sch1:", ""), ("sch1:", ""), ("sch1:", ""), ("sch1:", ""), ("sch1:", ""), ("sch1:", ""), ("sch1:", ""), ("sch1:", "")] := by decide
+theorem instr_11393_defrefs : defRefFaults instr_11393 = [] := by decide
+
+def instr_11394 : Instr := { chapter := "TR/83-178", title := "Décret de remise sur des catalogues de compagnies aériennes", sections := [{ ctx := "body", label := "1", subs := [] }, { ctx := "body", label := "2", subs := [] }, { ctx := "body", label := "3", subs := ["p:a)", "p:b)"] }, { ctx := "body", label := "4", subs := [] }], defs := [], internalRefs := [], externalRefs := [("frontmatter", "F-11", 383), ("frontmatter", "", 5874), ("frontmatter", "TR/83-178", 5519), ("body:1", "TR/83-178", 5519), ("body:2", "C-54.011", 262), ("body:3", "E-15", 335)], defRefs := [] }
+theorem instr_11394_internal : internalFaults instr_11394 = [] := by decide
+theorem instr_11394_external : externalFaults chaptersFR instr_11394 = [("frontmatter", "")] := by decide
+theorem instr_11394_defrefs : defRefFaults instr_11394 = [] := by decide
+
+def instr_11395 : Instr := { chapter := "TR/83-207", title := "Directive sur la distribution des lois du Parlement", sections := [{ ctx := "body", label := "1", subs := [] }, { ctx := "body", label := "2", subs := [] }, { ctx := "sch1", label := "1", subs := [] }, { ctx := "sch1", label := "2", subs := [] }, { ctx := "sch1", label := "3", subs := [] }, { ctx := "sch1", label := "4", subs := [] }, { ctx := "sch1", label := "5", subs := [] }, { ctx := "sch1", label := "6", subs := [] }, { ctx := "sch1", label := "7", subs := [] }, { ctx := "sch1", label := "8", subs := [] }, { ctx := "sch1", label := "9", subs := [] }, { ctx := "sch1", label := "10", subs := [] }, { ctx := "sch1", label := "11", subs := [] }, { ctx := "sch1", label := "12", subs := [] }, { ctx := "sch1", label := "13", subs := [] }, { ctx := "sch1", label := "14", subs := [] }, { ctx := "sch1", label := "15", subs := ["p:a)", "p:b)"] }], defs := [], internalRefs := [], externalRefs := [("frontmatter", "S-21", 847), ("frontmatter", "F-11", 383), ("frontmatter", "S-21", 847), ("frontmatter", "", 5874), ("frontmatter", "gazette", 5874), ("body:1", "TR/83-207", 5520)], defRefs := [] }
+theorem instr_11395_internal : internalFaults instr_11395 = [] := by decide
+theorem instr_11395_external : externalFaults chaptersFR instr_11395 = [("frontmatter", ""), ("frontmatter", "gazette")] := by decide
+theorem instr_11395_defrefs : defRefFaults instr_11395 = [] := by decide
+
+def instr_11396 : Instr := { chapter := "TR/83-217", title := "Décret autorisant le ministre des Transports à prescrire des frais", sections := [], defs := [], internalRefs := [], externalRefs := [("frontmatter", "F-11", 383), ("frontmatter", "", 5874)], defRefs := [] }
+theorem instr_11396_internal : internalFaults instr_11396 = [] := by decide
+theorem instr_11396_external : externalFaults chaptersFR instr_11396 = [("frontmatter", "")] := by decide
+theorem instr_11396_defrefs : defRefFaults instr_11396 = [] := by decide
+
+def instr_11397 : Instr := { chapter := "TR/83-221", title := "Décret de remise de la taxe de transport aérien", sections := [{ ctx := "body", label := "1", subs := [] }, { ctx := "body", label := "2", subs := ["def:escale de correspondance", "def:escale technique"] }, { ctx := "body", label := "3", subs := ["p:a)", "p:b)", "cont:"] }], defs := ["escale de correspondance", "escale technique"], internalRefs := [], externalRefs := [("frontmatter", "F-11", 383), ("frontmatter", "", 5874), ("frontmatter", "TR/83-221", 5522), ("frontmatter", "E-15", 335), ("body:1", "TR/83-221", 5522), ("body:3", "E-15", 335)], defRefs := [] }
+theorem instr_11397_internal : internalFaults instr_11397 = [] := by decide
+theorem instr_11397_external : externalFaults chaptersFR instr_11397 = [("frontmatter", "")] := by decide
+theorem instr_11397_defrefs : defRefFaults instr_11397 = [] := by decide
+
+def instr_11398 : Instr := { chapter := "TR/83-32", title := "Décret de 1981 sur les explosifs Kinepouch et Kinestik", sections := [{ ctx := "body", label := "1", subs := [] }, { ctx := "body", label := "2", subs := [] }], defs := [], internalRefs := [], externalRefs := [("frontmatter", "E-17", 337)], defRefs := [] }
+theorem instr_11398_internal : internalFaults instr_11398 = [] := by decide
+theorem instr_11398_external : externalFaults chaptersFR instr_11398 = [] := by decide
+theorem instr_11398_defrefs : defRefFaults instr_11398 = [] := by decide
+
+def instr_11399 : Instr := { chapter := "TR/83-72", title := "Décret sur les cotisations à payer pour la surveillance du pari mutuel", sections := [], defs := [], internalRefs := [], externalRefs := [("frontmatter", "C-46", 244)], defRefs := [] }
+theorem instr_11399_internal : internalFaults instr_11399 = [] := by decide
+theorem instr_11399_external : externalFaults chaptersFR instr_11399 = [] := by decide
+theorem instr_11399_defrefs : defRefFaults instr_11399 = [] := by decide
+
+def instr_11400 : Instr := { chapter := "TR/83-80", title := "Décret autorisant le ministre des Travaux publics à prescrire des frais", sections := [], defs := [], internalRefs := [], externalRefs := [("frontmatter", "F-11", 383), ("frontmatter", "", 5874)], defRefs := [] }
+theorem instr_11400_internal : internalFaults instr_11400 = [] := by decide
+theorem instr_11400_external : externalFaults chaptersFR instr_11400 = [("frontmatter", "")] := by decide
+theorem instr_11400_defrefs : defRefFaults instr_11400 = [] := by decide
+
+def instr_11401 : Instr := { chapter := "TR/83-88", title := "Décret de remise sur les bières et cercueils importés", sections := [{ ctx := "body", label := "1", subs := [] }, { ctx := "body", label := "2", subs := ["p:a)", "p:b)", "p:c)"] }, { ctx := "body", label := "3", subs := [] }], defs := [], internalRefs := [], externalRefs := [("frontmatter", "F-11", 383), ("frontmatter", "", 5874), ("frontmatter", "", 5874), ("body:1", "TR/83-88", 5526), ("body:2", "E-15", 335)], defRefs := [] }
+theorem instr_11401_internal : internalFaults instr_11401 = [] := by decide
+theorem instr_11401_external : externalFaults chaptersFR instr_11401 = [("frontmatter", ""), ("frontmatter", "")] := by decide
+theorem instr_11401_defrefs : defRefFaults instr_11401 = [] := by decide
+
+def instr_11402 : Instr := { chapter := "TR/83-96", title := "Décret de remise des droits d’inspection des viandes fourni en temps supplémentaire", sections := [{ ctx := "body", label := "1", subs := [] }, { ctx := "body", label := "2", subs := [] }], defs := [], internalRefs := [], externalRefs := [("frontmatter", "F-11", 383), ("frontmatter", "", 5874), ("frontmatter", "TR/83-96", 5527), ("body:1", "TR/83-96", 5527), ("body:2", "", 5874), ("body:2", "", 5874), ("body:2", "gazette", 5874), ("body:2", "gazette", 5874)], defRefs := [] }
+theorem instr_11402_internal : internalFaults instr_11402 = [] := by decide
+theorem instr_11402_external : externalFaults chaptersFR instr_11402 = [("frontmatter", ""), ("body:2", ""), ("body:2", ""), ("body:2", "gazette"), ("body:2", "gazette")] := by decide
+theorem instr_11402_defrefs : defRefFaults instr_11402 = [] := by decide
+
+def instr_11403 : Instr := { chapter := "TR/84-134", title := "Désignation des juges de la Cour du Banc de la Reine du Manitoba pour exercer toutes les fonctions et les pouvoirs conférés à un juge par la Loi", sections := [], defs := ["juge"], internalRefs := [], externalRefs := [("frontmatter", "E-2.01", 341)], defRefs := [] }
+theorem instr_11403_internal : internalFaults instr_11403 = [] := by decide
+theorem instr_11403_external : externalFaults chaptersFR instr_11403 = [] := by decide
+theorem instr_11403_defrefs : defRefFaults instr_11403 = [] := by decide
+
+def instr_11404 : Instr := { chapter := "TR/84-167", title := "Proclamation désignant certains pays comme États désignés aux fins de la Loi", sections := [], defs := [], internalRefs := [], externalRefs := [("frontmatter", "V-2", 927), ("frontmatter", "V-2", 927), ("frontmatter", "V-2", 927), ("frontmatter", "V-2", 927)], defRefs := [] }
+theorem instr_11404_internal : internalFaults instr_11404 = [] := by decide
+theorem instr_11404_external : externalFaults chaptersFR instr_11404 = [] := by decide
+theorem instr_11404_defrefs : defRefFaults instr_11404 = [] := by decide
+
+def instr_11405 : Instr := { chapter := "TR/84-35", title := "Décret autorisant le ministre de la Consommation et des Corporations à prescrire des droits", sections := [], defs := [], internalRefs := [], externalRefs := [("frontmatter", "F-11", 383), ("frontmatter", "", 5874), ("frontmatter", "", 5874)], defRefs := [] }
+theorem instr_11405_internal : internalFaults instr_11405 = [] := by decide
+theorem instr_11405_external : externalFaults chaptersFR instr_11405 = [("frontmatter", ""), ("frontmatter", "")] := by decide
+theorem instr_11405_defrefs : defRefFaults instr_11405 = [] := by decide
+
+def instr_11406 : Instr := { chapter := "TR/84-38", title := "Décret autorisant le ministre de la Consommation et des Corporations à prescrire des droits", sections := [], defs := [], internalRefs := [], externalRefs := [("frontmatter", "F-11", 383), ("frontmatter", "", 5874), ("frontmatter", "", 5874)], defRefs := [] }
+theorem instr_11406_internal : internalFaults instr_11406 = [] := by decide
+theorem instr_11406_external : externalFaults chaptersFR instr_11406 = [("frontmatter", ""), ("frontmatter", "")] := by decide
+theorem instr_11406_defrefs : defRefFaults instr_11406 = [] := by decide
+
+def instr_11407 : Instr := { chapter := "TR/84-50", title := "Décret de remise de 1983 visant les organisations étrangères", sections := [{ ctx := "body", label := "1", subs := [] }, { ctx := "body", label := "2", subs := ["def:accessoires officiels", "def:agent en chef des douanes", "def:articles de congrès", "p:a)", "p:b)", "p:c)", "p:d)", "def:carnet", "def:imprimés publicitaires", "def:organisation étrangère", "def:souvenirs"] }, { ctx := "body", label := "3", subs := [] }, { ctx := "body", label := "4", subs := ["p:a)", "p:b)"] }, { ctx := "body", label := "5", subs := ["p:a)", "p:b)"] }, { ctx := "body", label := "6", subs := ["p:a)", "p:b)", "p:c)"] }, { ctx := "body", label := "7", subs := [] }, { ctx := "body", label := "8", subs := ["ss:(1)", "ss:(2)", "p:a)", "p:b)", "p:c)", "p:d)", "sp:(i)", "sp:(ii)", "sp:(iii)", "sp:(iv)", "sp:(v)", "ss:(3)", "p:a)", "p:b)", "p:c)"] }], defs := ["accessoires officiels", "agent en chef des douanes", "articles de congrès", "carnet", "imprimés publicitaires", "organisation étrangère", "souvenirs"], internalRefs := [], externalRefs := [("frontmatter", "F-11", 383), ("frontmatter", "", 5874), ("frontmatter", "", 5874), ("frontmatter", "", 5874), ("body:1", "TR/84-50", 5532), ("body:2", "", 5874), ("body:4", "E-15", 335), ("body:5", "E-15", 335), ("body:6", "E-15", 335), ("body:6", "C-52.6", 259), ("body:6", "E-15", 335), ("body:8", "E-15", 335), ("body:8", "", 5874), ("body:8", "I-3.3", 505), ("body:8", "E-15", 335)], defRefs := [] }
+theorem instr_11407_internal : internalFaults instr_11407 = [] := by decide
+theorem instr_11407_external : externalFaults chaptersFR instr_11407 = [("frontmatter", ""), ("frontmatter", ""), ("frontmatter", ""), ("body:2", ""), ("body:8", "")] := by decide
+theorem instr_11407_defrefs : defRefFaults instr_11407 = [] := by decide
+
+def instr_11408 : Instr := { chapter := "TR/84-51", title := "Décret de remise sur les articles de table en verre feuilleté", sections := [{ ctx := "body", label := "1", subs := [] }, { ctx := "body", label := "2", subs := [] }, { ctx := "body", label := "3", subs := ["p:a)", "p:b)"] }, { ctx := "body", label := "4", subs := [] }], defs := [], internalRefs := [], externalRefs := [("frontmatter", "F-11", 383), ("frontmatter", "", 5874), ("frontmatter", "TR/84-51", 5533), ("body:1", "TR/84-51", 5533), ("body:2", "C-54.011", 262), ("body:3", "E-15", 335)], defRefs := [] }
+theorem instr_11408_internal : internalFaults instr_11408 = [] := by decide
+theorem instr_11408_external : externalFaults chaptersFR instr_11408 = [("frontmatter", "")] := by decide
+theorem instr_11408_defrefs : defRefFaults instr_11408 = [] := by decide
+
+def instr_11409 : Instr := { chapter := "TR/84-62", title := "Attribuer au ministre de l’Environnement l’administration, la gestion et la surveillance de certaines terres publiques", sections := [], defs := [], internalRefs := [], externalRefs := [("frontmatter", "W-9", 953), ("frontmatter", "", 5874)], defRefs := [] }
+theorem instr_11409_internal : internalFaults instr_11409 = [] := by decide
+theorem instr_11409_external : externalFaults chaptersFR instr_11409 = [("frontmatter", "")] := by decide
+theorem instr_11409_defrefs : defRefFaults instr_11409 = [] := by decide
+
+def instr_11410 : Instr := { chapter := "TR/84-77", title := "Attribuer au ministre de l’Environnement l’administration, la gestion et la surveillance de certaines terres publiques", sections := [], defs := [], internalRefs := [], externalRefs := [("frontmatter", "W-9", 953), ("frontmatter", "", 5874)], defRefs := [] }
+theorem instr_11410_internal : internalFaults instr_11410 = [] := by decide
+theorem instr_11410_external : externalFaults chaptersFR instr_11410 = [("frontmatter", "")] := by decide
+theorem instr_11410_defrefs : defRefFaults instr_11410 = [] := by decide
+
+def instr_11411 : Instr := { chapter := "TR/85-108", title := "Décret de remise des droits à l’égard d’une demande de certificat de citoyenneté", sections := [{ ctx := "body", label := "1", subs := [] }, { ctx := "body", label := "2", subs := [] }], defs := [], internalRefs := [], externalRefs := [("frontmatter", "F-11", 383), ("frontmatter", "", 5874), ("frontmatter", "TR/85-108", 5536), ("frontmatter", "gazette", 5874), ("body:1", "TR/85-108", 5536), ("body:2", "DORS/93-246", 4063), ("body:2", "DORS/93-246", 4063)], defRefs := [] }
+theorem instr_11411_internal : internalFaults instr_11411 = [] := by decide
+theorem instr_11411_external : externalFaults chaptersFR instr_11411 = [("frontmatter", ""), ("frontmatter", "gazette")] := by decide
+theorem instr_11411_defrefs : defRefFaults instr_11411 = [] := by decide
+
+def instr_11412 : Instr := { chapter := "TR/85-122", title := "Décret de remise visant les boissons alcooliques vendues aux forces étrangères présentes au Canada et à leur personnel", sections := [{ ctx := "body", label := "1", subs := [] }, { ctx := "body", label := "2", subs := ["def:bière", "def:boisson alcoolique", "def:brasseur", "def:forces étrangères présentes au Canada", "def:personnel", "def:régie des alcools", "def:spiritueux", "def:vin"] }, { ctx := "body", label := "3", subs := ["ss:(1)", "ss:(2)", "ss:(3)"] }, { ctx := "body", label := "4", subs := ["p:a)", "p:b)", "sp:(i)", "sp:(ii)"] }], defs := ["bière", "boisson alcoolique", "brasseur", "forces étrangères présentes au Canada", "personnel", "régie des alcools", "spiritueux", "vin"], internalRefs := [], externalRefs := [("frontmatter", "F-11", 383), ("frontmatter", "", 5874), ("frontmatter", "", 5874), ("frontmatter", "gazette", 5874), ("body:2", "E-14", 333), ("body:2", "E-14", 333), ("body:2", "V-2", 927), ("body:2", "E-14.1", 332), ("body:2", "E-14.1", 332), ("body:3", "C-54.011", 262), ("body:3", "E-15", 335), ("body:3", "E-14.1", 332), ("body:3", "E-14", 333), ("body:3", "E-15", 335), ("body:4", "E-14", 333)], defRefs := [] }
+theorem instr_11412_internal : internalFaults instr_11412 = [] := by decide
+theorem instr_11412_external : externalFaults chaptersFR instr_11412 = [("frontmatter", ""), ("frontmatter", ""), ("frontmatter", "gazette")] := by decide
+theorem instr_11412_defrefs : defRefFaults instr_11412 = [] := by decide
+
+def instr_11413 : Instr := { chapter := "TR/85-133", title := "Décret de remise sur les placebos et les drogues expérimentales ou pour traitement d’urgence", sections := [{ ctx := "body", label := "1", subs := [] }, { ctx := "body", label := "2", subs := ["def:drogue expérimentale", "def:drogue pour traitement d’urgence", "def:placebo"] }, { ctx := "body", label := "3", subs := [] }, { ctx := "body", label := "4", subs := ["p:a)", "p:b)", "p:c)"] }], defs := ["drogue expérimentale", "drogue pour traitement d’urgence", "placebo"], internalRefs := [], externalRefs := [("frontmatter", "F-11", 383), ("frontmatter", "", 5874), ("frontmatter", "TR/85-133", 5538), ("body:1", "TR/85-133", 5538), ("body:2", "C.R.C., ch. 870", 1487), ("body:2", "C.R.C., ch. 870", 1487), ("body:3", "C-54.011", 262)], defRefs := [] }
+theorem instr_11413_internal : internalFaults instr_11413 = [] := by decide
+theorem instr_11413_external : externalFaults chaptersFR instr_11413 = [("frontmatter", "")] := by decide
+theorem instr_11413_defrefs : defRefFaults instr_11413 = [] := by decide
+
+def instr_11414 : Instr := { chapter := "TR/85-136", title := "Décret de remise visant le système infra-rouge de détection et de désignation d’objectifs", sections := [{ ctx := "body", label := "1", subs := [] }, { ctx := "body", label := "2", subs := ["def:marchandises", "p:a)", "p:b)", "p:c)", "p:d)", "sp:(i)", "sp:(ii)", "p:e)", "def:production", "def:système infra-rouge de détection et de désignation d’objectifs"] }, { ctx := "body", label := "3", subs := [] }, { ctx := "body", label := "4", subs := ["p:a)", "p:b)"] }], defs := ["marchandises", "production", "système infra-rouge de détection et de désignation d’objectifs"], internalRefs := [], externalRefs := [("frontmatter", "F-11", 383), ("frontmatter", "", 5874), ("frontmatter", "", 5874), ("body:1", "TR/85-136", 5539), ("body:3", "C-54.011", 262)], defRefs := [] }
+theorem instr_11414_internal : internalFaults instr_11414 = [] := by decide
+theorem instr_11414_external : externalFaults chaptersFR instr_11414 = [("frontmatter", ""), ("frontmatter", "")] := by decide
+theorem instr_11414_defrefs : defRefFaults instr_11414 = [] := by decide
+
+def instr_11415 : Instr := { chapter := "TR/85-138", title := "Décret autorisant le solliciteur général du Canada à prescrire des frais", sections := [], defs := [], internalRefs := [], externalRefs := [("frontmatter", "F-11", 383), ("frontmatter", "", 5874)], defRefs := [] }
+theorem instr_11415_internal : internalFaults instr_11415 = [] := by decide
+theorem instr_11415_external : externalFaults chaptersFR instr_11415 = [("frontmatter", "")] := by decide
+theorem instr_11415_defrefs : defRefFaults instr_11415 = [] := by decide
+
+def instr_11416 : Instr := { chapter := "TR/85-142", title := "Attribuer au ministre de l’Environnement l’administration, la gestion et la surveillance de certaines terres publiques", sections := [], defs := [], internalRefs := [], externalRefs := [("frontmatter", "W-9", 953), ("frontmatter", "", 5874)], defRefs := [] }
+theorem instr_11416_internal : internalFaults instr_11416 = [] := by decide
+theorem instr_11416_external : externalFaults chaptersFR instr_11416 = [("frontmatter", "")] := by decide
+theorem instr_11416_defrefs : defRefFaults instr_11416 = [] := by decide
+
+def instr_11417 : Instr := { chapter := "TR/85-144", title := "Décret de remise visant les Indiens", sections := [{ ctx := "body", label := "1", subs := [] }, { ctx := "body", label := "2", subs := ["ss:(1)", "def:Loi", "def:Indien", "def:réserve", "p:a)", "p:b)", "p:c)", "ss:(2)"] }, { ctx := "body", label := "3", subs := ["p:a)", "cont:", "p:b)", "sp:(i)", "sp:(ii)", "cl:(A)", "cl:(B)", "sp:(iii)", "sp:(iv)"] }, { ctx := "body", label := "4", subs := [] }, { ctx := "body", label := "5", subs := [] }, { ctx := "body", label := "6", subs := [] }, { ctx := "body", label := "7", subs := [] }], defs := ["Loi", "Indien", "réserve"], internalRefs := [], externalRefs := [("frontmatter", "F-11", 383), ("frontmatter", "", 5874), ("frontmatter", "TR/85-144", 5542), ("body:1", "TR/85-144", 5542), ("body:2", "I-3.3", 505), ("body:2", "I-5", 516), ("body:2", "I-5", 516), ("body:2", "", 5874), ("body:2", "S-6.6", 860)], defRefs := [] }
+theorem instr_11417_internal : internalFaults instr_11417 = [] := by decide
+theorem instr_11417_external : externalFaults chaptersFR instr_11417 = [("frontmatter", ""), ("body:2", "")] := by decide
+theorem instr_11417_defrefs : defRefFaults instr_11417 = [] := by decide
+
+def instr_11418 : Instr := { chapter := "TR/85-181", title := "Décret de remise visant les importations par la poste", sections := [{ ctx := "body", label := "1", subs := [] }, { ctx := "body", label := "2", subs := ["def:marchandises", "p:a)", "p:b)", "p:c)", "def:produit de vapotage", "def:produit du cannabis"] }, { ctx := "body", label := "3", subs := ["p:a)", "p:b)", "p:c)"] }, { ctx := "body", label := "4", subs := [] }, { ctx := "body", label := "5", subs := [] }], defs := ["marchandises", "produit de vapotage", "produit du cannabis"], internalRefs := [], externalRefs := [("frontmatter", "F-11", 383), ("frontmatter", "", 5874), ("frontmatter", "TR/85-181", 5543), ("frontmatter", "TR/85-181", 5543), ("body:1", "TR/85-181", 5543), ("body:2", "C-54.011", 262), ("body:2", "C-54.011", 262), ("body:2", "C-54.011", 262), ("body:2", "E-15", 335), ("body:2", "E-14.1", 332), ("body:2", "E-14.1", 332)], defRefs := [] }
+theorem instr_11418_internal : internalFaults instr_11418 = [] := by decide
+theorem instr_11418_external : externalFaults chaptersFR instr_11418 = [("frontmatter", "")] := by decide
+theorem instr_11418_defrefs : defRefFaults instr_11418 = [] := by decide
+
+def instr_11419 : Instr := { chapter := "TR/85-182", title := "Décret de remise visant les importations par messager", sections := [{ ctx := "body", label := "1", subs := [] }, { ctx := "body", label := "2", subs := ["def:marchandises", "p:a)", "p:b)", "p:c)", "def:messager", "def:produit de vapotage", "def:produit du cannabis", "def:service de messagerie"] }, { ctx := "body", label := "3", subs := ["p:a)", "p:b)", "p:c)"] }, { ctx := "body", label := "4", subs := [] }, { ctx := "body", label := "4.1", subs := ["p:a)", "p:b)"] }, { ctx := "body", label := "5", subs := [] }], defs := ["marchandises", "messager", "produit de vapotage", "produit du cannabis", "service de messagerie"], internalRefs := [], externalRefs := [("frontmatter", "F-11", 383), ("frontmatter", "", 5874), ("frontmatter", "", 5874), ("frontmatter", "", 5874), ("frontmatter", "gazette", 5874), ("body:1", "TR/85-182", 5544), ("body:2", "C-54.011", 262), ("body:2", "C-54.011", 262), ("body:2", "C-54.011", 262), ("body:2", "E-15", 335), ("body:2", "E-14.1", 332), ("body:2", "E-14.1", 332)], defRefs := [] }
+theorem instr_11419_internal : internalFaults instr_11419 = [] := by decide
+theorem instr_11419_external : externalFaults chaptersFR instr_11419 = [("frontmatter", ""), ("frontmatter", ""), ("frontmatter", ""), ("frontmatter", "gazette")] := by decide
+theorem instr_11419_defrefs : defRefFaults instr_11419 = [] := by decide
+
+def instr_11420 : Instr := { chapter := "TR/85-20", title := "Décret de remise sur les supports de transmission de données", sections := [{ ctx := "body", label := "1", subs := [] }, { ctx := "body", label := "2", subs := ["def:logiciel", "def:support de transmission", "def:support de transmission de données"] }, { ctx := "body", label := "3", subs := ["p:a)", "p:b)"] }, { ctx := "body", label := "4", subs := ["p:a)", "p:b)", "p:c)"] }], defs := ["logiciel", "support de transmission", "support de transmission de données"], internalRefs := [], externalRefs := [("frontmatter", "F-11", 383), ("frontmatter", "", 5874), ("frontmatter", "TR/85-20", 5545), ("body:1", "TR/85-20", 5545), ("body:3", "C-54.011", 262), ("body:3", "E-15", 335)], defRefs := [] }
+theorem instr_11420_internal : internalFaults instr_11420 = [] := by decide
+theorem instr_11420_external : externalFaults chaptersFR instr_11420 = [("frontmatter", "")] := by decide
+theorem instr_11420_defrefs : defRefFaults instr_11420 = [] := by decide
+
+def instr_11421 : Instr := { chapter := "TR/85-200", title := "Arrêté sur les appareils de détection approuvés", sections := [], defs := [], internalRefs := [], externalRefs := [("frontmatter", "C-46", 244)], defRefs := [] }
+theorem instr_11421_internal : internalFaults instr_11421 = [] := by decide
+theorem instr_11421_external : externalFaults chaptersFR instr_11421 = [] := by decide
+theorem instr_11421_defrefs : defRefFaults instr_11421 = [] := by decide
+
+def instr_11422 : Instr := { chapter := "TR/85-201", title := "Arrêté sur les alcootests approuvés", sections := [{ ctx := "body", label := "1", subs := [] }, { ctx := "body", label := "2", subs := ["p:a) à c)", "p:d) à g)", "p:h)", "p:i)", "p:j)", "p:k)", "p:l)", "p:m)", "p:n)", "p:o)", "p:p)", "p:q)", "p:r)", "p:s)"] }], defs := ["alcootest approuvé"], internalRefs := [], externalRefs := [("frontmatter", "C-46", 244), ("frontmatter", "C-46", 244), ("frontmatter", "C-46", 244), ("frontmatter", "", 5874), ("frontmatter", "TR/85-201", 5547), ("frontmatter", "C-46", 244), ("body:1", "TR/85-201", 5547), ("body:2", "C-46", 244)], defRefs := [] }
+theorem instr_11422_internal : internalFaults instr_11422 = [] := by decide
+theorem instr_11422_external : externalFaults chaptersFR instr_11422 = [("frontmatter", "")] := by decide
+theorem instr_11422_defrefs : defRefFaults instr_11422 = [] := by decide
+
+def instr_11423 : Instr := { chapter := "TR/85-202", title := "Proclamation attestant quelles sont les Hautes Parties Contractantes à la Convention de Varsovie", sections := [], defs := [], internalRefs := [], externalRefs := [("frontmatter", "C-26", 177), ("frontmatter", "C-26", 177), ("frontmatter", "gazette", 5874), ("frontmatter", "C-26", 177)], defRefs := [] }
+theorem instr_11423_internal : internalFaults instr_11423 = [] := by decide
+theorem instr_11423_external : externalFaults chaptersFR instr_11423 = [("frontmatter", "gazette")] := by decide
+theorem instr_11423_defrefs : defRefFaults instr_11423 = [] := by decide
+
+def instr_11424 : Instr := { chapter := "TR/85-214", title := "Décret de remise portant sur les obligations du gouvernement et les obligations à long terme des corporations", sections := [{ ctx := "body", label := "1", subs := [] }, { ctx := "body", label := "2", subs := ["def:Loi"] }, { ctx := "body", label := "3", subs := ["p:a)", "cont:", "p:b)"] }, { ctx := "body", label := "4", subs := ["p:a)", "cont:", "p:b)"] }], defs := ["Loi"], internalRefs := [], externalRefs := [("frontmatter", "F-11", 383), ("frontmatter", "", 5874), ("frontmatter", "TR/85-214", 5549), ("body:1", "TR/85-214", 5549), ("body:2", "I-3.3", 505)], defRefs := [] }
+theorem instr_11424_internal : internalFaults instr_11424 = [] := by decide
+theorem instr_11424_external : externalFaults chaptersFR instr_11424 = [("frontmatter", "")] := by decide
+theorem instr_11424_defrefs : defRefFaults instr_11424 = [] := by decide
+
+def instr_11425 : Instr := { chapter := "TR/85-215", title := "Décret de remise sur les eaux-de-vie embouteillées de fabrication canadienne", sections := [{ ctx := "body", label := "1", subs := [] }, { ctx := "body", label := "2", subs := ["def:organisme", "def:ministre", "def:eau-de-vie"] }, { ctx := "body", label := "3", subs := ["p:a)", "p:b)", "p:c)", "p:d)"] }, { ctx := "body", label := "4", subs := [] }], defs := ["organisme", "ministre", "eau-de-vie"], internalRefs := [], externalRefs := [("frontmatter", "F-11", 383), ("frontmatter", "", 5874), ("frontmatter", "", 5874), ("body:1", "TR/85-215", 5550), ("body:3", "E-14", 333)], defRefs := [] }
+theorem instr_11425_internal : internalFaults instr_11425 = [] := by decide
+theorem instr_11425_external : externalFaults chaptersFR instr_11425 = [("frontmatter", ""), ("frontmatter", "")] := by decide
+theorem instr_11425_defrefs : defRefFaults instr_11425 = [] := by decide
+
+def instr_11426 : Instr := { chapter := "TR/85-219", title := "Décret de remise visant les marchandises utilisées à des fins de mise en page", sections := [{ ctx := "body", label := "1", subs := [] }, { ctx := "body", label := "2", subs := ["def:marchandises", "def:matériel publicitaire", "def:mise en page", "def:publication"] }, { ctx := "body", label := "3", subs := [] }, { ctx := "body", label := "4", subs := [] }, { ctx := "body", label := "5", subs := ["p:a)", "p:b)", "p:c)", "p:d)", "p:e)"] }], defs := ["marchandises", "matériel publicitaire", "mise en page", "publication"], internalRefs := [], externalRefs := [("frontmatter", "F-11", 383), ("frontmatter", "", 5874), ("frontmatter", "", 5874), ("body:1", "TR/85-219", 5551), ("body:3", "C-54.011", 262), ("body:4", "E-15", 335), ("body:5", "C-52.6", 259)], defRefs := [] }
+theorem instr_11426_internal : internalFaults instr_11426 = [] := by decide
+theorem instr_11426_external : externalFaults chaptersFR instr_11426 = [("frontmatter", ""), ("frontmatter", "")] := by decide
+theorem instr_11426_defrefs : defRefFaults instr_11426 = [] := by decide
+
+def instr_11427 : Instr := { chapter := "TR/85-25", title := "Proclamation attestant quelles sont les Hautes Parties Contractantes à la Convention de Varsovie", sections := [], defs := [], internalRefs := [], externalRefs := [("frontmatter", "C-26", 177), ("frontmatter", "gazette", 5874)], defRefs := [] }
+theorem instr_11427_internal : internalFaults instr_11427 = [] := by decide
+theorem instr_11427_external : externalFaults chaptersFR instr_11427 = [("frontmatter", "gazette")] := by decide
+theorem instr_11427_defrefs : defRefFaults instr_11427 = [] := by decide
+
+def instr_11428 : Instr := { chapter := "TR/85-37", title := "Attribuer au ministre de l’Environnement l’administration, la gestion et la surveillance de certaines terres publiques", sections := [], defs := [], internalRefs := [], externalRefs := [("frontmatter", "W-9", 953), ("frontmatter", "", 5874)], defRefs := [] }
+theorem instr_11428_internal : internalFaults instr_11428 = [] := by decide
+theorem instr_11428_external : externalFaults chaptersFR instr_11428 = [("frontmatter", "")] := by decide
+theorem instr_11428_defrefs : defRefFaults instr_11428 = [] := by decide
+
+def instr_11429 : Instr := { chapter := "TR/85-70", title := "Proclamation avisant l’entrée en vigueur de la Convention Canada-Bangladesh à l’égard de l’impôt sur le revenu", sections := [], defs := [], internalRefs := [], externalRefs := [("frontmatter", "", 5874), ("frontmatter", "Z-02", 970), ("frontmatter", "", 5874)], defRefs := [] }
+theorem instr_11429_internal : internalFaults instr_11429 = [] := by decide
+theorem instr_11429_external : externalFaults chaptersFR instr_11429 = [("frontmatter", ""), ("frontmatter", "")] := by decide
+theorem instr_11429_defrefs : defRefFaults instr_11429 = [] := by decide
+
+def instr_11430 : Instr := { chapter := "TR/85-94", title := "Décret de remise relatif au projet de la frégate canadienne de patrouille", sections := [{ ctx := "body", label := "1", subs := [] }, { ctx := "body", label := "2", subs := ["def:frégates", "def:installations", "def:marchandises", "p:a)", "p:b)", "p:c)", "p:d)", "sp:(i)", "sp:(ii)", "def:Projet de la frégate canadienne de patrouille"] }, { ctx := "body", label := "3", subs := [] }, { ctx := "body", label := "4", subs := ["p:a)", "cont:", "p:b)"] }, { ctx := "body", label := "5", subs := ["p:a)", "p:b)", "p:c)"] }], defs := ["frégates", "installations", "marchandises", "Projet de la frégate canadienne de patrouille"], internalRefs := [], externalRefs := [("frontmatter", "F-11", 383), ("frontmatter", "", 5874), ("frontmatter", "TR/85-94", 5555), ("body:1", "TR/85-94", 5555), ("body:4", "E-15", 335)], defRefs := [] }
+theorem instr_11430_internal : internalFaults instr_11430 = [] := by decide
+theorem instr_11430_external : externalFaults chaptersFR instr_11430 = [("frontmatter", "")] := by decide
+theorem instr_11430_defrefs : defRefFaults instr_11430 = [] := by decide
+
+def instr_11431 : Instr := { chapter := "TR/86-137", title := "Règles de la Cour d’appel de la Colombie-Britannique régissant les appels en matière criminelle", sections := [{ ctx := "body", label := "1", subs := [] }, { ctx := "body", label := "1.1", subs := ["ss:(1)", "def:appel", "def:appelant", "def:avis d’appel", "def:Cour", "def:défendeur", "def:déposer", "def:greffier", "p:a)", "p:b)", "def:intimé", "p:a)", "p:b)", "def:juge", "def:ordonnance frappée d’appel", "ss:(2)"] }, { ctx := "body", label := "2", subs := ["ss:(1)", "ss:(2)", "ss:(3)", "ss:(4)"] }, { ctx := "body", label := "3", subs := ["ss:(1)", "p:a)", "p:b)", "ss:(2)", "ss:(3)"] }, { ctx := "body", label := "4", subs := ["ss:(1)", "p:a)", "p:b)", "ss:(2)", "ss:(3)"] }, { ctx := "body", label := "5", subs := ["ss:(1)", "ss:(2)", "ss:(3)", "ss:(4)", "ss:(5)", "ss:(6)", "p:a)", "p:b)", "ss:(7)"] }, { ctx := "body", label := "6", subs := [] }, { ctx := "body", label := "7", subs := ["p:a)", "p:b)"] }, { ctx := "body", label := "8", subs := ["ss:(1)", "ss:(2)", "ss:(3)", "p:a)", "p:b)", "p:c)", "ss:(4)", "ss:(5)", "ss:(6)", "p:a)", "p:b)", "ss:(7)", "p:a)", "p:b)", "p:c)", "p:d)", "p:e)", "p:f)", "p:g)", "ss:(8)", "p:a)", "p:b)", "p:c)", "ss:(9)", "p:a)", "p:b)", "p:c)", "p:d)", "sp:(i)", "sp:(ii)", "p:e)", "cont:", "p:f)", "p:g)", "p:h)", "ss:(10)", "p:a)", "p:b)", "cont:", "ss:(11)"] }, { ctx := "body", label := "9", subs := ["ss:(1)", "ss:(2)", "ss:(3)", "ss:(4)", "ss:(5)"] }, { ctx := "body", label := "10", subs := ["ss:(1)", "ss:(2)", "ss:(3)", "ss:(4)", "ss:(5)", "ss:(6)", "p:a)", "p:b)", "ss:(7)"] }, { ctx := "body", label := "11", subs := [] }, { ctx := "body", label := "12", subs := [] }, { ctx := "body", label := "13", subs := ["ss:(1)", "p:a)", "p:b)", "ss:(2)", "p:a)", "p:b)", "ss:(3)", "ss:(4)", "p:a)", "p:b)"] }, { ctx := "body", label := "14", subs := ["ss:", "p:a)", "p:b)", "ss:(2)"] }, { ctx := "body", label := "15", subs := ["ss:(1)", "ss:(2)", "p:a)", "p:b)", "p:c)", "p:d)", "p:e)", "ss:(3)"] }, { ctx := "body", label := "16", subs := [] }, { ctx := "body", label := "17", subs := ["ss:(1)", "ss:(2)", "ss:(3)", "p:a)", "p:b)"] }, { ctx := "body", label := "18", subs := [] }, { ctx := "body", label := "19", subs := ["ss:(1)", "ss:(2)", "p:a)", "p:b)", "p:c)", "p:d)", "p:e)", "p:f)", "ss:(3)", "ss:(4)", "ss:(5)", "p:a)", "p:b)", "ss:(6)"] }, { ctx := "body", label := "20", subs := ["ss:(1)", "p:a)", "p:b)", "p:c)", "ss:(2)", "ss:(3)", "ss:(4)"] }, { ctx := "body", label := "21", subs := [] }, { ctx := "body", label := "22", subs := [] }], defs := ["appel", "appelant", "avis d’appel", "Cour", "défendeur", "déposer", "greffier", "intimé", "juge", "ordonnance frappée d’appel"], internalRefs := [], externalRefs := [("frontmatter", "C-46", 244), ("body:1", "", 5874), ("body:1.1", "C-46", 244), ("body:2", "", 5874), ("body:19", "C-46", 244), ("body:20", "C-46", 244), ("body:20", "C-46", 244), ("sch1:", "C-46", 244), ("sch1:", "Y-1", 957), ("sch2:", "C-46", 244), ("sch2:", "C-46", 244), ("sch3:", "Y-1", 957), ("sch4:", "C-46", 244), ("sch4:", "Y-1", 957), ("sch4:", "C-46", 244), ("sch10:", "C-46", 244), ("sch11:", "C-46", 244), ("sch11:", "C-46", 244)], defRefs := [] }
+theorem instr_11431_internal : internalFaults instr_11431 = [] := by decide
+theorem instr_11431_external : externalFaults chaptersFR instr_11431 = [("body:1", ""), ("body:2", "")] := by decide
+theorem instr_11431_defrefs : defRefFaults instr_11431 = [] := by decide
+
+def instr_11432 : Instr := { chapter := "TR/86-138", title := "Décret autorisant le ministre de l’Agriculture à prescrire des frais", sections := [], defs := [], internalRefs := [], externalRefs := [("frontmatter", "F-11", 383), ("frontmatter", "", 5874), ("frontmatter", "C.R.C., ch. 712", 1421)], defRefs := [] }
+theorem instr_11432_internal : internalFaults instr_11432 = [] := by decide
+theorem instr_11432_external : externalFaults chaptersFR instr_11432 = [("frontmatter", "")] := by decide
+theorem instr_11432_defrefs : defRefFaults instr_11432 = [] := by decide
+
+def instr_11433 : Instr := { chapter := "TR/86-139", title := "Décret autorisant le ministre de l’Agriculture à prescrire des frais", sections := [], defs := [], internalRefs := [], externalRefs := [("frontmatter", "F-11", 383), ("frontmatter", "", 5874), ("frontmatter", "C.R.C., ch. 712", 1421)], defRefs := [] }
+theorem instr_11433_internal : internalFaults instr_11433 = [] := by decide
+theorem instr_11433_external : externalFaults chaptersFR instr_11433 = [("frontmatter", "")] := by decide
+theorem instr_11433_defrefs : defRefFaults instr_11433 = [] := by decide
+
+def instr_11434 : Instr := { chapter := "TR/86-140", title := "Décret autorisant le ministre de l’Agriculture à prescrire des frais", sections := [], defs := [], internalRefs := [], externalRefs := [("frontmatter", "F-11", 383), ("frontmatter", "", 5874)], defRefs := [] }
+theorem instr_11434_internal : internalFaults instr_11434 = [] := by decide
+theorem instr_11434_external : externalFaults chaptersFR instr_11434 = [("frontmatter", "")] := by decide
+theorem instr_11434_defrefs : defRefFaults instr_11434 = [] := by decide
+
+def instr_11435 : Instr := { chapter := "TR/86-150", title := "Autorisant le transfert du ministre des Affaires indiennes et du Nord canadien au ministre de l’Environnement de l’administration, de la gestion et de la surveillance de certaines terres", sections := [], defs := [], internalRefs := [], externalRefs := [("frontmatter", "W-9", 953), ("frontmatter", "", 5874)], defRefs := [] }
+theorem instr_11435_internal : internalFaults instr_11435 = [] := by decide
+theorem instr_11435_external : externalFaults chaptersFR instr_11435 = [("frontmatter", "")] := by decide
+theorem instr_11435_defrefs : defRefFaults instr_11435 = [] := by decide
+
+def instr_11436 : Instr := { chapter := "TR/86-158", title := "Règles de la Cour du Banc de la Reine de la Saskatchewan concernant les conférences préparatoires au procès", sections := [], defs := [], internalRefs := [], externalRefs := [("frontmatter", "C-46", 244), ("frontmatter", "C-46", 244), ("frontmatter", "", 5874)], defRefs := [] }
+theorem instr_11436_internal : internalFaults instr_11436 = [] := by decide
+theorem instr_11436_external : externalFaults chaptersFR instr_11436 = [("frontmatter", "")] := by decide
+theorem instr_11436_defrefs : defRefFaults instr_11436 = [] := by decide
+
+def instr_11437 : Instr := { chapter := "TR/86-161", title := "Décret de remise visant le matériel roulant de chemin de fer (à étages multiples fabriqué aux É.-U. affecté temporairement au service intérieur)", sections := [{ ctx := "body", label := "1", subs := [] }, { ctx := "body", label := "2", subs := ["def:matériel roulant de chemin de fer à étages multiples", "p:a)", "p:b)", "p:c)", "p:d)"] }, { ctx := "body", label := "3", subs := ["p:a)", "p:b)"] }, { ctx := "body", label := "4", subs := [] }], defs := ["matériel roulant de chemin de fer à étages multiples"], internalRefs := [], externalRefs := [("frontmatter", "F-11", 383), ("frontmatter", "", 5874), ("frontmatter", "TR/86-161", 5562), ("body:1", "TR/86-161", 5562), ("body:2", "", 5874), ("body:3", "C-54.011", 262)], defRefs := [] }
+theorem instr_11437_internal : internalFaults instr_11437 = [] := by decide
+theorem instr_11437_external : externalFaults chaptersFR instr_11437 = [("frontmatter", ""), ("body:2", "")] := by decide
+theorem instr_11437_defrefs : defRefFaults instr_11437 = [] := by decide
+
+def instr_11438 : Instr := { chapter := "TR/86-177", title := "Désignation de la ville d’Ottawa comme le lieu du siège de la Commission crie-naskapie", sections := [], defs := [], internalRefs := [], externalRefs := [("frontmatter", "", 5874), ("frontmatter", "", 5874)], defRefs := [] }
+theorem instr_11438_internal : internalFaults instr_11438 = [] := by decide
+theorem instr_11438_external : externalFaults chaptersFR instr_11438 = [("frontmatter", ""), ("frontmatter", "")] := by decide
+theorem instr_11438_defrefs : defRefFaults instr_11438 = [] := by decide
+
+def instr_11439 : Instr := { chapter := "TR/86-216", title := "Décret désignant le registraire du Tribunal de la concurrence comme sous-chef à l’égard du greffe de la Loi sur le Tribunal de la concurrence", sections := [], defs := [], internalRefs := [], externalRefs := [("frontmatter", "P-33.01", 746)], defRefs := [] }
+theorem instr_11439_internal : internalFaults instr_11439 = [] := by decide
+theorem instr_11439_external : externalFaults chaptersFR instr_11439 = [] := by decide
+theorem instr_11439_defrefs : defRefFaults instr_11439 = [] := by decide
+
+def instr_11440 : Instr := { chapter := "TR/86-31", title := "Décret de remise sur les contrats de mise au point de logiciel", sections := [{ ctx := "body", label := "1", subs := [] }, { ctx := "body", label := "2", subs := ["def:contrat de mise au point de logiciel", "def:matériel informatique", "p:a)", "p:b)", "p:c)", "p:d)", "p:e)", "def:ministre", "def:soutien"] }, { ctx := "body", label := "3", subs := [] }, { ctx := "body", label := "4", subs := [] }, { ctx := "body", label := "5", subs := ["p:a)", "p:b)", "sp:(i)", "sp:(ii)", "p:c)", "p:d)"] }], defs := ["contrat de mise au point de logiciel", "matériel informatique", "ministre", "soutien"], internalRefs := [], externalRefs := [("frontmatter", "F-11", 383), ("frontmatter", "", 5874), ("frontmatter", "", 5874), ("body:1", "TR/86-31", 5565), ("body:3", "C-54.011", 262), ("body:5", "C-52.6", 259), ("body:5", "C-52.6", 259)], defRefs := [] }
+theorem instr_11440_internal : internalFaults instr_11440 = [] := by decide
+theorem instr_11440_external : externalFaults chaptersFR instr_11440 = [("frontmatter", ""), ("frontmatter", "")] := by decide
+theorem instr_11440_defrefs : defRefFaults instr_11440 = [] := by decide
+
+def instr_11441 : Instr := { chapter := "TR/86-41", title := "Décret de remise relatif au personnel de l’ambassade et des consulats des États-Unis en poste au Canada", sections := [{ ctx := "body", label := "1", subs := [] }, { ctx := "body", label := "2", subs := ["def:importateur"] }, { ctx := "body", label := "3", subs := [] }, { ctx := "body", label := "4", subs := ["p:a)", "p:b)", "p:c)"] }, { ctx := "body", label := "5", subs := ["ss:(1)", "p:a)", "p:b)", "ss:(2)"] }], defs := ["importateur"], internalRefs := [], externalRefs := [("frontmatter", "F-11", 383), ("frontmatter", "", 5874), ("frontmatter", "", 5874), ("body:1", "TR/86-41", 5566), ("body:3", "C-54.011", 262), ("body:3", "E-15", 335), ("body:4", "C.R.C., ch. 522", 1364), ("body:5", "C-54.011", 262), ("body:5", "E-15", 335)], defRefs := [] }
+theorem instr_11441_internal : internalFaults instr_11441 = [] := by decide
+theorem instr_11441_external : externalFaults chaptersFR instr_11441 = [("frontmatter", ""), ("frontmatter", "")] := by decide
+theorem instr_11441_defrefs : defRefFaults instr_11441 = [] := by decide
+
+def instr_11442 : Instr := { chapter := "TR/86-45", title := "Proclamation avisant de l’entrée en vigueur de la Convention Canada-Brésil à l’égard de l’impôt sur le revenu", sections := [], defs := [], internalRefs := [], externalRefs := [("frontmatter", "", 5874), ("frontmatter", "Z-02", 970)], defRefs := [] }
+theorem instr_11442_internal : internalFaults instr_11442 = [] := by decide
+theorem instr_11442_external : externalFaults chaptersFR instr_11442 = [("frontmatter", "")] := by decide
+theorem instr_11442_defrefs : defRefFaults instr_11442 = [] := by decide
+
+def instr_11443 : Instr := { chapter := "TR/86-61", title := "Décret de remise sur la nourriture pour animaux domestiques destinée à être testée", sections := [{ ctx := "body", label := "1", subs := [] }, { ctx := "body", label := "2", subs := [] }, { ctx := "body", label := "3", subs := ["p:a)", "p:b)"] }, { ctx := "body", label := "4", subs := [] }], defs := [], internalRefs := [], externalRefs := [("frontmatter", "F-11", 383), ("frontmatter", "", 5874), ("frontmatter", "TR/86-61", 5568), ("body:1", "TR/86-61", 5568), ("body:2", "C-54.011", 262), ("body:3", "E-15", 335)], defRefs := [] }
+theorem instr_11443_internal : internalFaults instr_11443 = [] := by decide
+theorem instr_11443_external : externalFaults chaptersFR instr_11443 = [("frontmatter", "")] := by decide
+theorem instr_11443_defrefs : defRefFaults instr_11443 = [] := by decide
+
+def instr_11444 : Instr := { chapter := "TR/86-64", title := "Désignation du Tribunal de l’aviation civile à titre de ministère; le ministre des Transports à titre de ministre compétent aux fins de la Loi sur l’administration financière et à titre de ministre aux fins de l’article 31 de la Loi sur l’aéronautique", sections := [], defs := ["ministère", "ministre compétent"], internalRefs := [], externalRefs := [("frontmatter", "F-11", 383), ("frontmatter", "A-2", 30), ("frontmatter", "", 5874), ("frontmatter", "", 5874), ("frontmatter", "A-2", 30)], defRefs := [] }
+theorem instr_11444_internal : internalFaults instr_11444 = [] := by decide
+theorem instr_11444_external : externalFaults chaptersFR instr_11444 = [("frontmatter", ""), ("frontmatter", "")] := by decide
+theorem instr_11444_defrefs : defRefFaults instr_11444 = [] := by decide
+
+def instr_11445 : Instr := { chapter := "TR/86-78", title := "Règle de la Cour du Banc de la Reine du Nouveau-Brunswick concernant les conférences préparatoires au procès selon le paragraphe 553.1(2) du Code criminel du Canada", sections := [{ ctx := "body", label := "1", subs := [] }, { ctx := "body", label := "2", subs := [] }, { ctx := "body", label := "3", subs := [] }, { ctx := "body", label := "4", subs := [] }, { ctx := "body", label := "5", subs := [] }, { ctx := "body", label := "6", subs := [] }, { ctx := "body", label := "7", subs := [] }, { ctx := "body", label := "8", subs := [] }, { ctx := "body", label := "9", subs := [] }, { ctx := "body", label := "10", subs := [] }, { ctx := "body", label := "11", subs := [] }], defs := [], internalRefs := [], externalRefs := [("frontmatter", "C-46", 244)], defRefs := [] }
+theorem instr_11445_internal : internalFaults instr_11445 = [] := by decide
+theorem instr_11445_external : externalFaults chaptersFR instr_11445 = [] := by decide
+theorem instr_11445_defrefs : defRefFaults instr_11445 = [] := by decide
+
+def instr_11446 : Instr := { chapter := "TR/86-79", title := "Règles de la Cour du Banc de la Reine de l’Alberta concernant les conférences préparatoires au procès", sections := [{ ctx := "body", label := "1", subs := [] }, { ctx := "body", label := "2", subs := [] }, { ctx := "body", label := "3", subs := [] }, { ctx := "body", label := "4", subs := [] }, { ctx := "body", label := "5", subs := [] }, { ctx := "body", label := "6", subs := [] }, { ctx := "body", label := "7", subs := [] }, { ctx := "body", label := "8", subs := [] }, { ctx := "body", label := "9", subs := [] }, { ctx := "body", label := "10", subs := [] }, { ctx := "body", label := "11", subs := [] }], defs := [], internalRefs := [], externalRefs := [("frontmatter", "C-46", 244)], defRefs := [] }
+theorem instr_11446_internal : internalFaults instr_11446 = [] := by decide
+theorem instr_11446_external : externalFaults chaptersFR instr_11446 = [] := by decide
+theorem instr_11446_defrefs : defRefFaults instr_11446 = [] := by decide
+
+def instr_11447 : Instr := { chapter := "TR/86-91", title := "Décret autorisant le ministre des Travaux publics à prescrire des frais", sections := [], defs := [], internalRefs := [], externalRefs := [("frontmatter", "F-11", 383), ("frontmatter", "", 5874)], defRefs := [] }
+theorem instr_11447_internal : internalFaults instr_11447 = [] := by decide
+theorem instr_11447_external : externalFaults chaptersFR instr_11447 = [("frontmatter", "")] := by decide
+theorem instr_11447_defrefs : defRefFaults instr_11447 = [] := by decide
+
+def instr_11448 : Instr := { chapter := "TR/87-102", title := "Décret de remise visant les marchandises importées aux fins de certification", sections := [{ ctx := "body", label := "1", subs := [] }, { ctx := "body", label := "2", subs := ["def:organisme accrédité"] }, { ctx := "body", label := "3", subs := [] }, { ctx := "body", label := "4", subs := ["p:a)", "p:b)", "p:c)", "p:d)"] }], defs := ["organisme accrédité"], internalRefs := [], externalRefs := [("frontmatter", "F-11", 383), ("frontmatter", "", 5874), ("frontmatter", "", 5874), ("body:1", "TR/87-102", 5573), ("body:3", "E-15", 335), ("body:3", "C-54.011", 262)], defRefs := [] }
+theorem instr_11448_internal : internalFaults instr_11448 = [] := by decide
+theorem instr_11448_external : externalFaults chaptersFR instr_11448 = [("frontmatter", ""), ("frontmatter", "")] := by decide
+theorem instr_11448_defrefs : defRefFaults instr_11448 = [] := by decide
+
+def instr_11449 : Instr := { chapter := "TR/87-116", title := "Décret de remise sur l’eau-de-vie canadienne détruite", sections := [{ ctx := "body", label := "1", subs := [] }, { ctx := "body", label := "2", subs := ["def:distillateur", "def:eau-de-vie fabriquée au Canada", "def:ministre", "def:organisme"] }, { ctx := "body", label := "3", subs := [] }, { ctx := "body", label := "4", subs := ["p:a)", "p:b)", "p:c)", "p:d)", "p:e)"] }], defs := ["distillateur", "eau-de-vie fabriquée au Canada", "ministre", "organisme"], internalRefs := [], externalRefs := [("frontmatter", "F-11", 383), ("frontmatter", "", 5874), ("frontmatter", "", 5874), ("frontmatter", "E-14", 333), ("body:1", "TR/87-116", 5574), ("body:2", "E-14", 333), ("body:3", "E-14", 333)], defRefs := [] }
+theorem instr_11449_internal : internalFaults instr_11449 = [] := by decide
+theorem instr_11449_external : externalFaults chaptersFR instr_11449 = [("frontmatter", ""), ("frontmatter", "")] := by decide
+theorem instr_11449_defrefs : defRefFaults instr_11449 = [] := by decide
+
+def instr_11450 : Instr := { chapter := "TR/87-152", title := "Décret de remise sur le système de défense aérienne à basse altitude", sections := [{ ctx := "body", label := "1", subs := [] }, { ctx := "body", label := "2", subs := ["def:approvisionnements de défense", "def:système de défense aérienne à basse altitude"] }, { ctx := "body", label := "3", subs := [] }, { ctx := "body", label := "4", subs := ["p:a)", "p:b)"] }, { ctx := "body", label := "5", subs := ["p:a)", "p:b)", "p:c)"] }], defs := ["approvisionnements de défense", "système de défense aérienne à basse altitude"], internalRefs := [], externalRefs := [("frontmatter", "F-11", 383), ("frontmatter", "", 5874), ("frontmatter", "TR/87-152", 5575), ("body:1", "TR/87-152", 5575), ("body:2", "D-1", 307), ("body:3", "C-54.011", 262), ("body:4", "E-15", 335)], defRefs := [] }
+theorem instr_11450_internal : internalFaults instr_11450 = [] := by decide
+theorem instr_11450_external : externalFaults chaptersFR instr_11450 = [("frontmatter", "")] := by decide
+theorem instr_11450_defrefs : defRefFaults instr_11450 = [] := by decide
+
+def instr_11451 : Instr := { chapter := "TR/87-210", title := "Décret autorisant le ministre de l’Environnement à prescrire un droit ou des frais", sections := [{ ctx := "body", label := "1", subs := ["def:coûts directs", "def:coût global", "def:coûts indirects", "def:gouvernement du Canada", "def:ministère", "def:ministre", "def:personne", "def:service spécial"] }, { ctx := "body", label := "2", subs := [] }, { ctx := "body", label := "3", subs := ["p:a)", "p:b)", "p:c)"] }, { ctx := "body", label := "4", subs := ["p:a)", "p:b)"] }, { ctx := "body", label := "5", subs := [] }], defs := ["coûts directs", "coût global", "coûts indirects", "gouvernement du Canada", "ministère", "ministre", "personne", "service spécial"], internalRefs := [], externalRefs := [("frontmatter", "F-11", 383), ("frontmatter", "", 5874), ("body:1", "", 5874), ("body:5", "I-3.3", 505)], defRefs := [("body:1", "ministère", 4), ("body:1", "département", 8)] }
+theorem instr_11451_internal : internalFaults instr_11451 = [] := by decide
+theorem instr_11451_external : externalFaults chaptersFR instr_11451 = [("frontmatter", ""), ("body:1", "")] := by decide
+theorem instr_11451_defrefs : defRefFaults instr_11451 = [("body:1", "département")] := by decide
+
+def instr_11452 : Instr := { chapter := "TR/87-26", title := "Proclamation avisant l’entrée en vigueur de la Convention Canada-Royaume-Uni à l’égard des jugements en matière civile et commerciale", sections := [], defs := [], internalRefs := [], externalRefs := [("frontmatter", "C-30", 201), ("frontmatter", "gazette", 5874)], defRefs := [] }
+theorem instr_11452_internal : internalFaults instr_11452 = [] := by decide
+theorem instr_11452_external : externalFaults chaptersFR instr_11452 = [("frontmatter", "gazette")] := by decide
+theorem instr_11452_defrefs : defRefFaults instr_11452 = [] := by decide
+
+def instr_11453 : Instr := { chapter := "TR/87-28", title := "Règles des appels en matière criminelle de la Cour suprême de Terre-Neuve, Division de première instance", sections := [{ ctx := "body", label := "1", subs := [] }, { ctx := "body", label := "2", subs := ["p:a)", "p:b)", "p:c)", "p:d)", "p:e)"] }, { ctx := "body", label := "3", subs := [] }, { ctx := "body", label := "4", subs := ["p:a)", "p:b)", "p:c)", "p:d)", "p:e)", "p:f)", "p:g)", "p:h)", "p:i)"] }, { ctx := "body", label := "5", subs := [] }, { ctx := "body", label := "6", subs := ["p:a)", "p:b)"] }, { ctx := "body", label := "7", subs := ["p:a)", "p:b)"] }, { ctx := "body", label := "8", subs := [] }, { ctx := "body", label := "9", subs := ["ss:(1)", "ss:(2)"] }, { ctx := "body", label := "10", subs := ["ss:(1)", "ss:(2)", "ss:(3)", "ss:(4)", "ss:(5)"] }, { ctx := "body", label := "11", subs := [] }, { ctx := "body", label := "12", subs := [] }, { ctx := "body", label := "13", subs := ["ss:(1)", "ss:(2)", "ss:(3)", "ss:(4)"] }, { ctx := "body", label := "14", subs := ["ss:(1)", "ss:(2)"] }, { ctx := "body", label := "15", subs := [] }, { ctx := "body", label := "16", subs := ["ss:(1)", "ss:(2)", "ss:(3)"] }, { ctx := "body", label := "17", subs := [] }, { ctx := "body", label := "18", subs := ["ss:(1)", "p:a)", "p:b)", "ss:(2)", "ss:(3)"] }, { ctx := "body", label := "19", subs := ["ss:(1)", "ss:(2)"] }, { ctx := "body", label := "20", subs := [] }, { ctx := "body", label := "21", subs := ["ss:(1)", "ss:(2)", "p:a)", "p:b)", "p:c)", "ss:(3)"] }, { ctx := "body", label := "22", subs := [] }, { ctx := "body", label := "23", subs := [] }, { ctx := "body", label := "24", subs := [] }, { ctx := "body", label := "25", subs := [] }, { ctx := "body", label := "26", subs := [] }, { ctx := "body", label := "27", subs := [] }, { ctx := "body", label := "28", subs := [] }], defs := ["appel", "Code", "cour d’appel", "juge", "registraire"], internalRefs := [], externalRefs := [("frontmatter", "C-46", 244), ("frontmatter", "C-46", 244), ("frontmatter", "C-46", 244), ("body:1", "TR/87-28", 5578), ("body:2", "C-46", 244), ("body:2", "C-46", 244), ("body:3", "C-46", 244)], defRefs := [] }
+theorem instr_11453_internal : internalFaults instr_11453 = [] := by decide
+theorem instr_11453_external : externalFaults chaptersFR instr_11453 = [] := by decide
+theorem instr_11453_defrefs : defRefFaults instr_11453 = [] := by decide
+
+def instr_11454 : Instr := { chapter := "TR/87-36", title := "Décret avisant l’accord en matière d’impôts entre le Canada et la République populaire de Chine à compter du 29 décembre 1986", sections := [], defs := [], internalRefs := [], externalRefs := [("frontmatter", "", 5874), ("frontmatter", "Z-02", 970)], defRefs := [] }
+theorem instr_11454_internal : internalFaults instr_11454 = [] := by decide
+theorem instr_11454_external : externalFaults chaptersFR instr_11454 = [("frontmatter", "")] := by decide
+theorem instr_11454_defrefs : defRefFaults instr_11454 = [] := by decide
+
+def instr_11455 : Instr := { chapter := "TR/87-93", title := "Décret autorisant le ministre de la Consommation et des Corporations à prescrire des droits", sections := [], defs := [], internalRefs := [], externalRefs := [("frontmatter", "F-11", 383), ("frontmatter", "", 5874)], defRefs := [] }
+theorem instr_11455_internal : internalFaults instr_11455 = [] := by decide
+theorem instr_11455_external : externalFaults chaptersFR instr_11455 = [("frontmatter", "")] := by decide
+theorem instr_11455_defrefs : defRefFaults instr_11455 = [] := by decide
+
+def instr_11456 : Instr := { chapter := "TR/88-106", title := "Décret de remise de 1988 concernant les pâtes", sections := [{ ctx := "body", label := "1", subs := [] }, { ctx := "body", label := "2", subs := [] }, { ctx := "body", label := "3", subs := [] }, { ctx := "body", label := "4", subs := [] }], defs := [], internalRefs := [], externalRefs := [("frontmatter", "F-11", 383), ("frontmatter", "", 5874), ("frontmatter", "TR/88-106", 5581), ("body:1", "TR/88-106", 5581), ("body:2", "C-54.011", 262), ("body:2", "C-54.011", 262), ("body:3", "C-54.011", 262), ("body:3", "C-54.011", 262)], defRefs := [] }
+theorem instr_11456_internal : internalFaults instr_11456 = [] := by decide
+theorem instr_11456_external : externalFaults chaptersFR instr_11456 = [("frontmatter", "")] := by decide
+theorem instr_11456_defrefs : defRefFaults instr_11456 = [] := by decide
+
+def instr_11457 : Instr := { chapter := "TR/88-112", title := "Décret transférant du ministre des Affaires indiennes et du Nord canadien au ministre de la Diversification de l’économie de l’Ouest canadien les pouvoirs, devoirs et fonctions en vertu de certaines lois en ce qui a trait aux provinces de l’Ouest", sections := [], defs := [], internalRefs := [], externalRefs := [("frontmatter", "P-34", 752)], defRefs := [] }
+theorem instr_11457_internal : internalFaults instr_11457 = [] := by decide
+theorem instr_11457_external : externalFaults chaptersFR instr_11457 = [] := by decide
+theorem instr_11457_defrefs : defRefFaults instr_11457 = [] := by decide
+
+def instr_11458 : Instr := { chapter := "TR/88-116", title := "Décret désignant le ministre de la Diversification de l’économie de l’Ouest canadien de l’application de la Loi, sauf l’article 3, en ce qui a trait aux provinces de l’Ouest", sections := [], defs := [], internalRefs := [], externalRefs := [("frontmatter", "I-8", 525)], defRefs := [] }
+theorem instr_11458_internal : internalFaults instr_11458 = [] := by decide
+theorem instr_11458_external : externalFaults chaptersFR instr_11458 = [] := by decide
+theorem instr_11458_defrefs : defRefFaults instr_11458 = [] := by decide
+
+def instr_11459 : Instr := { chapter := "TR/88-122", title := "Décret transférant au ministre des Finances les pouvoirs, devoirs et fonctions du ministre des Approvisionnements et Services en vertu de la partie I de la Loi sur la monnaie", sections := [], defs := [], internalRefs := [], externalRefs := [("frontmatter", "P-34", 752)], defRefs := [] }
+theorem instr_11459_internal : internalFaults instr_11459 = [] := by decide
+theorem instr_11459_external : externalFaults chaptersFR instr_11459 = [] := by decide
+theorem instr_11459_defrefs : defRefFaults instr_11459 = [] := by decide
+
+def instr_11460 : Instr := { chapter := "TR/88-127", title := "Proclamation avisant de l’entrée en vigueur le 1er avril 1988 de l’Accord sur la sécurité sociale entre le Canada et la République fédérale d’Allemagne", sections := [], defs := [], internalRefs := [], externalRefs := [("frontmatter", "O-9", 688), ("frontmatter", "O-9", 688), ("frontmatter", "gazette", 5874), ("frontmatter", "", 5874), ("frontmatter", "gazette", 5874), ("frontmatter", "gazette", 5874), ("frontmatter", "", 5874)], defRefs := [] }
+theorem instr_11460_internal : internalFaults instr_11460 = [] := by decide
+theorem instr_11460_external : externalFaults chaptersFR instr_11460 = [("frontmatter", "gazette"), ("frontmatter", ""), ("frontmatter", "gazette"), ("frontmatter", "gazette"), ("frontmatter", "")] := by decide
+theorem instr_11460_defrefs : defRefFaults instr_11460 = [] := by decide
+
+def instr_11461 : Instr := { chapter := "TR/88-129", title := "Décret mettant en activité de service des membres des Forces canadiennes (Iran-Iraq)", sections := [], defs := [], internalRefs := [], externalRefs := [("frontmatter", "N-5", 664)], defRefs := [] }
+theorem instr_11461_internal : internalFaults instr_11461 = [] := by decide
+theorem instr_11461_external : externalFaults chaptersFR instr_11461 = [] := by decide
+theorem instr_11461_defrefs : defRefFaults instr_11461 = [] := by decide
+
+def instr_11462 : Instr := { chapter := "TR/88-130", title := "Décret autorisant le ministre de l’Emploi et de l’Immigration à prescrire des frais ou droits (carte de numéro d’assurance sociale)", sections := [], defs := [], internalRefs := [], externalRefs := [("frontmatter", "F-11", 383)], defRefs := [] }
+theorem instr_11462_internal : internalFaults instr_11462 = [] := by decide
+theorem instr_11462_external : externalFaults chaptersFR instr_11462 = [] := by decide
+theorem instr_11462_defrefs : defRefFaults instr_11462 = [] := by decide
+
+def instr_11463 : Instr := { chapter := "TR/88-137", title := "Décret désignant la Région de la capitale nationale comme lieu où est fixé le siège du Conseil de contrôle des renseignements relatifs aux matières dangereuses", sections := [], defs := [], internalRefs := [], externalRefs := [("frontmatter", "H-2.7", 458)], defRefs := [] }
+theorem instr_11463_internal : internalFaults instr_11463 = [] := by decide
+theorem instr_11463_external : externalFaults chaptersFR instr_11463 = [] := by decide
+theorem instr_11463_defrefs : defRefFaults instr_11463 = [] := by decide
+
+def instr_11464 : Instr := { chapter := "TR/88-138", title := "Décret attribuant au ministre de l’Environnement l’administration, la gestion et la surveillance de certaines terres publiques", sections := [], defs := [], internalRefs := [], externalRefs := [("frontmatter", "W-9", 953), ("frontmatter", "", 5874), ("sch1:", "", 5874), ("sch1:", "", 5874), ("sch1:", "", 5874)], defRefs := [] }
+theorem instr_11464_internal : internalFaults instr_11464 = [] := by decide
+theorem instr_11464_external : externalFaults chaptersFR instr_11464 = [("frontmatter", ""), ("sch1:", ""), ("sch1:", ""), ("sch1:", "")] := by decide
+theorem instr_11464_defrefs : defRefFaults instr_11464 = [] := by decide
+
+def instr_11465 : Instr := { chapter := "TR/88-183", title := "Proclamation avisant l’entrée en vigueur de la Convention Canada-Cameroun à l’égard de l’impôt sur le revenu", sections := [], defs := [], internalRefs := [], externalRefs := [("frontmatter", "", 5874), ("frontmatter", "Z-02", 970), ("frontmatter", "", 5874), ("frontmatter", "", 5874), ("frontmatter", "gazette", 5874)], defRefs := [] }
+theorem instr_11465_internal : internalFaults instr_11465 = [] := by decide
+theorem instr_11465_external : externalFaults chaptersFR instr_11465 = [("frontmatter", ""), ("frontmatter", ""), ("frontmatter", ""), ("frontmatter", "gazette")] := by decide
+theorem instr_11465_defrefs : defRefFaults instr_11465 = [] := by decide
+
+def instr_11466 : Instr := { chapter := "TR/88-188", title := "Décret autorisant le ministre du Revenu national à prescrire des droits", sections := [], defs := [], internalRefs := [], externalRefs := [("frontmatter", "F-11", 383), ("frontmatter", "", 5874)], defRefs := [] }
+theorem instr_11466_internal : internalFaults instr_11466 = [] := by decide
+theorem instr_11466_external : externalFaults chaptersFR instr_11466 = [("frontmatter", "")] := by decide
+theorem instr_11466_defrefs : defRefFaults instr_11466 = [] := by decide
+
+def instr_11467 : Instr := { chapter := "TR/88-189", title := "Décret autorisant le ministre du Revenu national à prescrire des droits", sections := [], defs := [], internalRefs := [], externalRefs := [("frontmatter", "F-11", 383), ("frontmatter", "I-3.3", 505), ("frontmatter", "", 5874), ("frontmatter", "I-3.3", 505)], defRefs := [] }
+theorem instr_11467_internal : internalFaults instr_11467 = [] := by decide
+theorem instr_11467_external : externalFaults chaptersFR instr_11467 = [("frontmatter", "")] := by decide
+theorem instr_11467_defrefs : defRefFaults instr_11467 = [] := by decide
+
+def instr_11468 : Instr := { chapter := "TR/88-227", title := "Décret fixant au 12 décembre 1988 la date d’entrée en vigueur des Lois révisées du Canada (1985)", sections := [], defs := [], internalRefs := [], externalRefs := [("frontmatter", "R-7.7", 802)], defRefs := [] }
+theorem instr_11468_internal : internalFaults instr_11468 = [] := by decide
+theorem instr_11468_external : externalFaults chaptersFR instr_11468 = [] := by decide
+theorem instr_11468_defrefs : defRefFaults instr_11468 = [] := by decide
+
+def instr_11469 : Instr := { chapter := "TR/88-228", title := "Décret déclarant le 12 décembre 1988 la date d’entrée en vigueur du 1er supplément des Lois révisées du Canada (1985)", sections := [], defs := [], internalRefs := [], externalRefs := [("frontmatter", "R-7.7", 802)], defRefs := [] }
+theorem instr_11469_internal : internalFaults instr_11469 = [] := by decide
+theorem instr_11469_external : externalFaults chaptersFR instr_11469 = [] := by decide
+theorem instr_11469_defrefs : defRefFaults instr_11469 = [] := by decide
+
+def instr_11470 : Instr := { chapter := "TR/88-239", title := "Décret déclarant le 12 décembre 1988 la date d’entrée en vigueur du 2e supplément des Lois révisées du Canada (1985)", sections := [], defs := [], internalRefs := [], externalRefs := [("frontmatter", "R-7.7", 802)], defRefs := [] }
+theorem instr_11470_internal : internalFaults instr_11470 = [] := by decide
+theorem instr_11470_external : externalFaults chaptersFR instr_11470 = [] := by decide
+theorem instr_11470_defrefs : defRefFaults instr_11470 = [] := by decide
+
+def instr_11471 : Instr := { chapter := "TR/88-246", title := "Décret de 1988 sur la remise de l’impôt sur les allocations familiales du Québec", sections := [{ ctx := "body", label := "1", subs := [] }, { ctx := "body", label := "2", subs := ["def:Loi"] }, { ctx := "body", label := "3", subs := ["p:a)", "cont:", "p:b)"] }], defs := ["Loi"], internalRefs := [], externalRefs := [("frontmatter", "F-11", 383), ("frontmatter", "", 5874), ("frontmatter", "TR/88-246", 5596), ("body:1", "TR/88-246", 5596), ("body:2", "I-3.3", 505), ("body:3", "", 5874), ("body:3", "", 5874)], defRefs := [] }
+theorem instr_11471_internal : internalFaults instr_11471 = [] := by decide
+theorem instr_11471_external : externalFaults chaptersFR instr_11471 = [("frontmatter", ""), ("body:3", ""), ("body:3", "")] := by decide
+theorem instr_11471_defrefs : defRefFaults instr_11471 = [] := by decide
+
+def instr_11472 : Instr := { chapter := "TR/88-41", title := "Décret autorisant le ministre des Pêches et Océans à prescrire des droits et des frais", sections := [], defs := ["coûts directs", "coût global", "coûts indirects", "gouvernement du Canada", "ministère", "ministre", "personne", "service spécial"], internalRefs := [], externalRefs := [("frontmatter", "F-11", 383), ("sch1:", "", 5874), ("sch1:", "I-3.3", 505)], defRefs := [] }
+theorem instr_11472_internal : internalFaults instr_11472 = [] := by decide
+theorem instr_11472_external : externalFaults chaptersFR instr_11472 = [("sch1:", "")] := by decide
+theorem instr_11472_defrefs : defRefFaults instr_11472 = [] := by decide
+
+def instr_11473 : Instr := { chapter := "TR/88-46", title := "Décret autorisant le ministre de la Consommation et des Corporations à prescrire des droits", sections := [], defs := [], internalRefs := [], externalRefs := [("frontmatter", "F-11", 383), ("frontmatter", "", 5874), ("frontmatter", "I-9", 528), ("frontmatter", "gazette", 5874)], defRefs := [] }
+theorem instr_11473_internal : internalFaults instr_11473 = [] := by decide
+theorem instr_11473_external : externalFaults chaptersFR instr_11473 = [("frontmatter", ""), ("frontmatter", "gazette")] := by decide
+theorem instr_11473_defrefs : defRefFaults instr_11473 = [] := by decide
+
+def instr_11474 : Instr := { chapter := "TR/88-47", title := "Décret autorisant le ministre de la Consommation et des Corporations à prescrire des droits", sections := [], defs := [], internalRefs := [], externalRefs := [("frontmatter", "F-11", 383), ("frontmatter", "", 5874), ("frontmatter", "gazette", 5874), ("frontmatter", "C-42", 234)], defRefs := [] }
+theorem instr_11474_internal : internalFaults instr_11474 = [] := by decide
+theorem instr_11474_external : externalFaults chaptersFR instr_11474 = [("frontmatter", ""), ("frontmatter", "gazette")] := by decide
+theorem instr_11474_defrefs : defRefFaults instr_11474 = [] := by decide
+
+def instr_11475 : Instr := { chapter := "TR/88-50", title := "Directive sur la diffusion des Lois révisées du Canada (1985)", sections := [{ ctx := "body", label := "1", subs := [] }, { ctx := "body", label := "2", subs := [] }], defs := [], internalRefs := [], externalRefs := [("frontmatter", "R-7.7", 802), ("frontmatter", "R-7.7", 802), ("frontmatter", "TR/89-122", 5607), ("body:1", "TR/88-50", 5600)], defRefs := [] }
+theorem instr_11475_internal : internalFaults instr_11475 = [] := by decide
+theorem instr_11475_external : externalFaults chaptersFR instr_11475 = [] := by decide
+theorem instr_11475_defrefs : defRefFaults instr_11475 = [] := by decide
+
+def instr_11476 : Instr := { chapter := "TR/88-6", title := "Décret de remise accordé à Goodyear", sections := [{ ctx := "body", label := "1", subs := [] }, { ctx := "body", label := "2", subs := ["def:pneus"] }, { ctx := "body", label := "3", subs := [] }, { ctx := "body", label := "4", subs := ["p:a)", "p:b)"] }, { ctx := "body", label := "5", subs := ["p:a)", "p:b)", "p:c)"] }], defs := ["pneus"], internalRefs := [], externalRefs := [("frontmatter", "F-11", 383), ("frontmatter", "F-11", 383), ("frontmatter", "TR/89-51", 5621), ("body:1", "TR/88-6", 5601), ("body:3", "C-54.011", 262), ("body:4", "E-15", 335)], defRefs := [] }
+theorem instr_11476_internal : internalFaults instr_11476 = [] := by decide
+theorem instr_11476_external : externalFaults chaptersFR instr_11476 = [] := by decide
+theorem instr_11476_defrefs : defRefFaults instr_11476 = [] := by decide
+
+def instr_11477 : Instr := { chapter := "TR/88-68", title := "Décret autorisant le ministre de la Consommation et des Corporations à prescrire des droits", sections := [], defs := [], internalRefs := [], externalRefs := [("frontmatter", "F-11", 383), ("frontmatter", "", 5874)], defRefs := [] }
+theorem instr_11477_internal : internalFaults instr_11477 = [] := by decide
+theorem instr_11477_external : externalFaults chaptersFR instr_11477 = [("frontmatter", "")] := by decide
+theorem instr_11477_defrefs : defRefFaults instr_11477 = [] := by decide
+
+def instr_11478 : Instr := { chapter := "TR/88-98", title := "Décret autorisant le ministre de la Santé nationale et du Bien-être social à prescrire des droits", sections := [], defs := [], internalRefs := [], externalRefs := [("frontmatter", "F-11", 383), ("frontmatter", "", 5874)], defRefs := [] }
+theorem instr_11478_internal : internalFaults instr_11478 = [] := by decide
+theorem instr_11478_external : externalFaults chaptersFR instr_11478 = [("frontmatter", "")] := by decide
+theorem instr_11478_defrefs : defRefFaults instr_11478 = [] := by decide
+
+def instr_11479 : Instr := { chapter := "TR/89-103", title := "Décret mettant en activité de service des membres des Forces canadiennes afin que le Canada puisse tenir ses engagements aux termes du traité de l’Atlantique-Nord", sections := [], defs := [], internalRefs := [], externalRefs := [("frontmatter", "N-5", 664)], defRefs := [] }
+theorem instr_11479_internal : internalFaults instr_11479 = [] := by decide
+theorem instr_11479_external : externalFaults chaptersFR instr_11479 = [] := by decide
+theorem instr_11479_defrefs : defRefFaults instr_11479 = [] := by decide
+
+def instr_11480 : Instr := { chapter := "TR/89-104", title := "Décret mettant en activité de service des membres des Forces canadiennes (GANUPT-Namibie)", sections := [], defs := [], internalRefs := [], externalRefs := [("frontmatter", "N-5", 664)], defRefs := [] }
+theorem instr_11480_internal : internalFaults instr_11480 = [] := by decide
+theorem instr_11480_external : externalFaults chaptersFR instr_11480 = [] := by decide
+theorem instr_11480_defrefs : defRefFaults instr_11480 = [] := by decide
+
+def instr_11481 : Instr := { chapter := "TR/89-121", title := "Licence générale d’exportation no Ex. 18 — Ordinateurs personnels portatifs et logiciels connexes", sections := [{ ctx := "body", label := "1", subs := [] }, { ctx := "body", label := "2", subs := ["p:a)", "p:b)"] }, { ctx := "body", label := "3", subs := [] }, { ctx := "body", label := "4", subs := [] }], defs := [], internalRefs := [], externalRefs := [("frontmatter", "E-19", 340), ("frontmatter", "DORS/97-204", 4377), ("frontmatter", "TR/89-121", 5606), ("body:1", "TR/89-121", 5606), ("body:3", "DORS/81-543", 3368), ("body:4", "C-52.6", 259)], defRefs := [] }
+theorem instr_11481_internal : internalFaults instr_11481 = [] := by decide
+theorem instr_11481_external : externalFaults chaptersFR instr_11481 = [] := by decide
+theorem instr_11481_defrefs : defRefFaults instr_11481 = [] := by decide
+
+def instr_11482 : Instr := { chapter := "TR/89-122", title := "Directive No 2 sur la diffusion des Lois révisées du Canada (1985)", sections := [{ ctx := "body", label := "1", subs := [] }, { ctx := "body", label := "2", subs := [] }], defs := [], internalRefs := [], externalRefs := [("frontmatter", "R-7.7", 802), ("frontmatter", "R-7.7", 802), ("frontmatter", "TR/89-122", 5607), ("body:1", "TR/89-122", 5607), ("body:2", "", 5874)], defRefs := [] }
+theorem instr_11482_internal : internalFaults instr_11482 = [] := by decide
+theorem instr_11482_external : externalFaults chaptersFR instr_11482 = [("body:2", "")] := by decide
+theorem instr_11482_defrefs : defRefFaults instr_11482 = [] := by decide
+
+def instr_11483 : Instr := { chapter := "TR/89-123", title := "Décret fixant au 1er mai 1989 la date d’entrée en vigueur du 3e supplément des Lois révisées du Canada (1985)", sections := [], defs := [], internalRefs := [], externalRefs := [("frontmatter", "R-7.7", 802), ("frontmatter", "R-7.7", 802)], defRefs := [] }
+theorem instr_11483_internal : internalFaults instr_11483 = [] := by decide
+theorem instr_11483_external : externalFaults chaptersFR instr_11483 = [] := by decide
+theorem instr_11483_defrefs : defRefFaults instr_11483 = [] := by decide
+
+def instr_11484 : Instr := { chapter := "TR/89-125", title := "Décret de 1989 approuvant l’exemption de certaines personnes et de certains postes (groupe Contrôle de la circulation aérienne)", sections := [{ ctx := "body", label := "1", subs := [] }, { ctx := "body", label := "2", subs := [] }, { ctx := "body", label := "3", subs := [] }, { ctx := "body", label := "4", subs := [] }, { ctx := "body", label := "5", subs := [] }, { ctx := "body", label := "6", subs := [] }], defs := [], internalRefs := [], externalRefs := [("frontmatter", "P-33.01", 746), ("frontmatter", "P-33.01", 746), ("frontmatter", "P-33.01", 746), ("frontmatter", "P-33.01", 746), ("frontmatter", "P-33.01", 746), ("frontmatter", "P-33.01", 746), ("frontmatter", "P-33.01", 746), ("frontmatter", "TR/89-125", 5609), ("frontmatter", "P-33.01", 746), ("frontmatter", "TR/89-125", 5609), ("body:1", "", 5874), ("body:2", "P-33.01", 746), ("body:3", "P-33.01", 746), ("body:4", "P-33.01", 746), ("body:5", "P-33.01", 746), ("body:6", "P-33.01", 746)], defRefs := [] }
+theorem instr_11484_internal : internalFaults instr_11484 = [] := by decide
+theorem instr_11484_external : externalFaults chaptersFR instr_11484 = [("body:1", "")] := by decide
+theorem instr_11484_defrefs : defRefFaults instr_11484 = [] := by decide
+
+def instr_11485 : Instr := { chapter := "TR/89-128", title := "Décret de remise des cotisations d’impôt sur le revenu des Indiens frappées de prescription", sections := [{ ctx := "body", label := "1", subs := [] }, { ctx := "body", label := "2", subs := ["def:Indien"] }, { ctx := "body", label := "3", subs := [] }], defs := ["Indien"], internalRefs := [], externalRefs := [("frontmatter", "F-11", 383), ("frontmatter", "F-11", 383), ("frontmatter", "TR/89-128", 5610), ("body:1", "TR/89-128", 5610), ("body:2", "I-5", 516), ("body:3", "I-3.3", 505)], defRefs := [] }
+theorem instr_11485_internal : internalFaults instr_11485 = [] := by decide
+theorem instr_11485_external : externalFaults chaptersFR instr_11485 = [] := by decide
+theorem instr_11485_defrefs : defRefFaults instr_11485 = [] := by decide
+
+def instr_11486 : Instr := { chapter := "TR/89-132", title := "Décret de remise visant l’Aluminerie de Bécancour Inc.", sections := [{ ctx := "body", label := "1", subs := [] }, { ctx := "body", label := "2", subs := ["def:numéro de bon de commande"] }, { ctx := "body", label := "3", subs := [] }, { ctx := "body", label := "4", subs := [] }], defs := ["numéro de bon de commande"], internalRefs := [], externalRefs := [("frontmatter", "F-11", 383), ("frontmatter", "F-11", 383), ("frontmatter", "TR/89-132", 5611), ("body:1", "TR/89-132", 5611), ("body:3", "C-54.011", 262)], defRefs := [] }
+theorem instr_11486_internal : internalFaults instr_11486 = [] := by decide
+theorem instr_11486_external : externalFaults chaptersFR instr_11486 = [] := by decide
+theorem instr_11486_defrefs : defRefFaults instr_11486 = [] := by decide
+
+def instr_11487 : Instr := { chapter := "TR/89-140", title := "Directive no 2 sur la distribution des lois du Canada", sections := [{ ctx := "body", label := "1", subs := [] }, { ctx := "body", label := "2", subs := [] }], defs := [], internalRefs := [], externalRefs := [("frontmatter", "S-21", 847), ("frontmatter", "S-21", 847), ("frontmatter", "TR/89-140", 5612), ("body:1", "TR/89-140", 5612)], defRefs := [] }
+theorem instr_11487_internal : internalFaults instr_11487 = [] := by decide
+theorem instr_11487_external : externalFaults chaptersFR instr_11487 = [] := by decide
+theorem instr_11487_defrefs : defRefFaults instr_11487 = [] := by decide
+
+def instr_11488 : Instr := { chapter := "TR/89-147", title := "Proclamation avisant de l’entrée en vigueur le 1er janvier 1989 de l’Accord sur la sécurité sociale entre le Canada et le Commonwealth de la Dominique", sections := [], defs := [], internalRefs := [], externalRefs := [("frontmatter", "O-9", 688), ("frontmatter", "O-9", 688), ("frontmatter", "gazette", 5874), ("frontmatter", "", 5874), ("frontmatter", "gazette", 5874), ("frontmatter", "gazette", 5874), ("frontmatter", "", 5874)], defRefs := [] }
+theorem instr_11488_internal : internalFaults instr_11488 = [] := by decide
+theorem instr_11488_external : externalFaults chaptersFR instr_11488 = [("frontmatter", "gazette"), ("frontmatter", ""), ("frontmatter", "gazette"), ("frontmatter", "gazette"), ("frontmatter", "")] := by decide
+theorem instr_11488_defrefs : defRefFaults instr_11488 = [] := by decide
+
+def instr_11489 : Instr := { chapter := "TR/89-151", title := "Décret attribuant au ministre de l’Environnement l’administration, la gestion et la surveillance de certaines terres publiques", sections := [], defs := [], internalRefs := [], externalRefs := [("frontmatter", "W-9", 953), ("frontmatter", "", 5874)], defRefs := [] }
+theorem instr_11489_internal : internalFaults instr_11489 = [] := by decide
+theorem instr_11489_external : externalFaults chaptersFR instr_11489 = [("frontmatter", "")] := by decide
+theorem instr_11489_defrefs : defRefFaults instr_11489 = [] := by decide
+
+def instr_11490 : Instr := { chapter := "TR/89-157", title := "Décret de 1988 sur la remise d’impôt sur le revenu gagné au Québec", sections := [{ ctx := "body", label := "1", subs := [] }, { ctx := "body", label := "2", subs := ["def:Loi", "def:règlement"] }, { ctx := "body", label := "3", subs := ["p:a)", "cont:", "p:b)", "ss:(1)", "p:a)", "p:b)", "p:c)", "p:d)", "sp:(i)", "sp:(ii)", "p:e)", "ss:(2)", "ss:(3)", "ss:(4)", "p:a)", "cont:", "p:b)", "ss:(5)", "p:a)", "p:b)", "cont:", "p:c)", "cont:", "p:d)"] }, { ctx := "body", label := "4", subs := ["p:a)", "p:b)", "p:c)", "p:d)", "sp:(i)", "sp:(ii)", "sp:(iii)", "cl:(A)", "cl:(B)", "cl:(C)", "sp:(iv)", "cont:", "p:e)", "sp:(i)", "sp:(ii)", "p:f)", "sp:(i)", "sp:(ii)", "sp:(iii)", "p:g)", "p:h)", "cont:", "p:i)", "p:j)", "p:k)"] }, { ctx := "body", label := "5", subs := ["ss:(1)", "p:a)", "cont:", "p:b)", "ss:(2)", "p:a)", "p:b)", "p:c)", "sp:(i)", "sp:(ii)", "cl:(A)", "cl:(B)", "cl:(C)", "scl:(I)", "scl:(II)", "scl:(III)", "cl:(D)", "p:d)", "p:e)", "sp:(i)", "sp:(ii)", "ss:(3)"] }, { ctx := "body", label := "6", subs := ["ss:(1)", "p:a)", "cont:", "p:b)", "sp:(i)", "ss:(1)", "ss:(2)", "p:a)", "cont:", "p:b)", "sp:(ii)", "def:impôt sur le revenu tiré d’une entreprise", "p:a)", "p:b)", "sp:(iii)", "def:impôt payable par ailleurs pour l’année en vertu de la présente partie", "ss:(2)"] }, { ctx := "body", label := "7", subs := ["p:a)", "p:b)"] }, { ctx := "body", label := "7.1", subs := [] }, { ctx := "body", label := "8", subs := ["ss:(1)", "ss:(2)"] }], defs := ["Loi", "règlement", "impôt sur le revenu tiré d’une entreprise", "impôt payable par ailleurs pour l’année en vertu de la présente partie"], internalRefs := [], externalRefs := [("frontmatter", "F-11", 383), ("frontmatter", "F-11", 383), ("frontmatter", "TR/89-157", 5615), ("body:1", "TR/89-157", 5615), ("body:2", "I-3.3", 505), ("body:2", "C.R.C., ch. 945", 1512), ("body:4", "TR/89-157", 5615), ("body:4", "TR/89-157", 5615), ("body:4", "TR/89-157", 5615), ("body:7.1", "", 5874)], defRefs := [] }
+theorem instr_11490_internal : internalFaults instr_11490 = [] := by decide
+theorem instr_11490_external : externalFaults chaptersFR instr_11490 = [("body:7.1", "")] := by decide
+theorem instr_11490_defrefs : defRefFaults instr_11490 = [] := by decide
+
+def instr_11491 : Instr := { chapter := "TR/89-172", title := "Décret autorisant le secrétaire d’État à fixer des prix (Centre canadien de gestion)", sections := [], defs := [], internalRefs := [], externalRefs := [("frontmatter", "F-11", 383)], defRefs := [] }
+theorem instr_11491_internal : internalFaults instr_11491 = [] := by decide
+theorem instr_11491_external : externalFaults chaptersFR instr_11491 = [] := by decide
+theorem instr_11491_defrefs : defRefFaults instr_11491 = [] := by decide
+
+def instr_11492 : Instr := { chapter := "TR/89-214", title := "Décret autorisant le solliciteur général du Canada à prescrire des droits ou des frais (École de la Gendarmerie royale du Canada, à Regina)", sections := [], defs := [], internalRefs := [], externalRefs := [("frontmatter", "F-11", 383), ("frontmatter", "F-11", 383), ("frontmatter", "gazette", 5874)], defRefs := [] }
+theorem instr_11492_internal : internalFaults instr_11492 = [] := by decide
+theorem instr_11492_external : externalFaults chaptersFR instr_11492 = [("frontmatter", "gazette")] := by decide
+theorem instr_11492_defrefs : defRefFaults instr_11492 = [] := by decide
+
+def instr_11493 : Instr := { chapter := "TR/89-215", title := "Décret autorisant le solliciteur général du Canada à prescrire des droits ou des frais (Système de récupération de renseignements judiciaires)", sections := [], defs := [], internalRefs := [], externalRefs := [("frontmatter", "F-11", 383), ("frontmatter", "F-11", 383), ("frontmatter", "gazette", 5874)], defRefs := [] }
+theorem instr_11493_internal : internalFaults instr_11493 = [] := by decide
+theorem instr_11493_external : externalFaults chaptersFR instr_11493 = [("frontmatter", "gazette")] := by decide
+theorem instr_11493_defrefs : defRefFaults instr_11493 = [] := by decide
+
+def instr_11494 : Instr := { chapter := "TR/89-217", title := "Décret autorisant le ministre du Revenu national à prescrire des frais", sections := [], defs := [], internalRefs := [], externalRefs := [("frontmatter", "F-11", 383), ("frontmatter", "", 5874), ("frontmatter", "gazette", 5874)], defRefs := [] }
+theorem instr_11494_internal : internalFaults instr_11494 = [] := by decide
+theorem instr_11494_external : externalFaults chaptersFR instr_11494 = [("frontmatter", ""), ("frontmatter", "gazette")] := by decide
+theorem instr_11494_defrefs : defRefFaults instr_11494 = [] := by decide
+
+def instr_11495 : Instr := { chapter := "TR/89-231", title := "Décret fixant au 1er novembre 1989 la date d’entrée en vigueur du 4e supplément des Lois révisées du Canada (1985)", sections := [], defs := [], internalRefs := [], externalRefs := [("frontmatter", "R-7.7", 802), ("frontmatter", "R-7.7", 802)], defRefs := [] }
+theorem instr_11495_internal : internalFaults instr_11495 = [] := by decide
+theorem instr_11495_external : externalFaults chaptersFR instr_11495 = [] := by decide
+theorem instr_11495_defrefs : defRefFaults instr_11495 = [] := by decide
+
+def instr_11496 : Instr := { chapter := "TR/89-51", title := "Décret de remise accordé à Bridgestone", sections := [{ ctx := "body", label := "1", subs := [] }, { ctx := "body", label := "2", subs := [] }, { ctx := "body", label := "3", subs := [] }, { ctx := "body", label := "4", subs := ["p:a)", "p:b)"] }, { ctx := "body", label := "5", subs := ["p:a)", "p:b)", "p:c)", "p:d)"] }], defs := ["pneus"], internalRefs := [], externalRefs := [("frontmatter", "F-11", 383), ("frontmatter", "F-11", 383), ("frontmatter", "TR/89-51", 5621), ("body:1", "TR/89-51", 5621), ("body:3", "C-54.011", 262), ("body:4", "E-15", 335)], defRefs := [] }
+theorem instr_11496_internal : internalFaults instr_11496 = [] := by decide
+theorem instr_11496_external : externalFaults chaptersFR instr_11496 = [] := by decide
+theorem instr_11496_defrefs : defRefFaults instr_11496 = [] := by decide
+
+def instr_11497 : Instr := { chapter := "TR/89-98", title := "Décret désignant le ministre des Finances comme ministre chargé de l’application de ladite loi", sections := [], defs := [], internalRefs := [], externalRefs := [("frontmatter", "A-10.1", 4)], defRefs := [] }
+theorem instr_11497_internal : internalFaults instr_11497 = [] := by decide
+theorem instr_11497_external : externalFaults chaptersFR instr_11497 = [] := by decide
+theorem instr_11497_defrefs : defRefFaults instr_11497 = [] := by decide
+
+def instr_11498 : Instr := { chapter := "TR/90-11", title := "Décret sur la renonciation à des terres réservées à la Couronne (Territoires du Nord-Ouest)", sections := [], defs := [], internalRefs := [], externalRefs := [("frontmatter", "T-7", 908), ("frontmatter", "T-7", 908)], defRefs := [] }
+theorem instr_11498_internal : internalFaults instr_11498 = [] := by decide
+theorem instr_11498_external : externalFaults chaptersFR instr_11498 = [] := by decide
+theorem instr_11498_defrefs : defRefFaults instr_11498 = [] := by decide
+
+def instr_11499 : Instr := { chapter := "TR/90-111", title := "Décret mettant en activité de service des membres des Forces canadiennes (Péninsule arabique)", sections := [], defs := [], internalRefs := [], externalRefs := [("frontmatter", "N-5", 664), ("frontmatter", "N-5", 664)], defRefs := [] }
+theorem instr_11499_internal : internalFaults instr_11499 = [] := by decide
+theorem instr_11499_external : externalFaults chaptersFR instr_11499 = [] := by decide
+theorem instr_11499_defrefs : defRefFaults instr_11499 = [] := by decide
+
+def instr_11500 : Instr := { chapter := "TR/90-114", title := "Décret sur la renonciation à des terres réservées à la Couronne (Fleuve Mackenzie, T.N.-O)", sections := [], defs := [], internalRefs := [], externalRefs := [("frontmatter", "T-7", 908), ("frontmatter", "T-7", 908)], defRefs := [] }
+theorem instr_11500_internal : internalFaults instr_11500 = [] := by decide
+theorem instr_11500_external : externalFaults chaptersFR instr_11500 = [] := by decide
+theorem instr_11500_defrefs : defRefFaults instr_11500 = [] := by decide
+
+def instr_11501 : Instr := { chapter := "TR/90-115", title := "Décret sur la renonciation à des terres réservées à la Couronne (Baie de Tuktoyaktuk, T.N.-O)", sections := [], defs := [], internalRefs := [], externalRefs := [("frontmatter", "T-7", 908), ("frontmatter", "T-7", 908)], defRefs := [] }
+theorem instr_11501_internal : internalFaults instr_11501 = [] := by decide
+theorem instr_11501_external : externalFaults chaptersFR instr_11501 = [] := by decide
+theorem instr_11501_defrefs : defRefFaults instr_11501 = [] := by decide
+
+def instr_11502 : Instr := { chapter := "TR/90-116", title := "Décret de 1989 sur la remise de l’impôt sur les allocations familiales du Québec", sections := [{ ctx := "body", label := "1", subs := [] }, { ctx := "body", label := "2", subs := ["def:Loi"] }, { ctx := "body", label := "3", subs := ["p:a)", "cont:", "p:b)"] }], defs := ["Loi"], internalRefs := [], externalRefs := [("frontmatter", "F-11", 383), ("frontmatter", "F-11", 383), ("frontmatter", "TR/90-116", 5627), ("body:1", "TR/90-116", 5627), ("body:2", "I-3.3", 505), ("body:3", "", 5874), ("body:3", "", 5874)], defRefs := [] }
+theorem instr_11502_internal : internalFaults instr_11502 = [] := by decide
+theorem instr_11502_external : externalFaults chaptersFR instr_11502 = [("body:3", ""), ("body:3", "")] := by decide
+theorem instr_11502_defrefs : defRefFaults instr_11502 = [] := by decide
+
+def instr_11503 : Instr := { chapter := "TR/90-117", title := "Décret de remise concernant le financement de Télésat Canada", sections := [{ ctx := "body", label := "1", subs := [] }, { ctx := "body", label := "2", subs := ["def:avenant", "def:convention de financement", "def:organismes de financement", "p:a)", "p:b)", "def:prêteurs", "p:a)", "p:b)", "p:c)", "def:Télésat Canada"] }, { ctx := "body", label := "3", subs := ["p:a)", "cont:", "p:b)"] }], defs := ["avenant", "convention de financement", "organismes de financement", "prêteurs", "Télésat Canada"], internalRefs := [], externalRefs := [("frontmatter", "F-11", 383), ("frontmatter", "F-11", 383), ("frontmatter", "TR/90-117", 5628), ("body:1", "TR/90-117", 5628), ("body:2", "gazette", 5874), ("body:2", "", 5874), ("body:3", "I-3.3", 505), ("body:3", "I-3.3", 505)], defRefs := [] }
+theorem instr_11503_internal : internalFaults instr_11503 = [] := by decide
+theorem instr_11503_external : externalFaults chaptersFR instr_11503 = [("body:2", "gazette"), ("body:2", "")] := by decide
+theorem instr_11503_defrefs : defRefFaults instr_11503 = [] := by decide
+
+def instr_11504 : Instr := { chapter := "TR/90-118", title := "Décret de remise visant la Spruce Falls", sections := [{ ctx := "body", label := "1", subs := [] }, { ctx := "body", label := "2", subs := ["def:bail pour l’exploitation de ressources hydro-électriques", "def:convention d’approvisionnement en électricité", "def:Loi", "def:Spruce Falls"] }, { ctx := "body", label := "3", subs := ["p:a)", "p:b)"] }, { ctx := "body", label := "4", subs := ["p:a)", "p:b)", "sp:(i)", "sp:(ii)", "p:c)"] }], defs := ["bail pour l’exploitation de ressources hydro-électriques", "convention d’approvisionnement en électricité", "Loi", "Spruce Falls"], internalRefs := [], externalRefs := [("frontmatter", "F-11", 383), ("frontmatter", "F-11", 383), ("frontmatter", "TR/90-118", 5629), ("body:1", "TR/90-118", 5629), ("body:2", "I-3.3", 505), ("body:4", "C.R.C., ch. 945", 1512)], defRefs := [] }
+theorem instr_11504_internal : internalFaults instr_11504 = [] := by decide
+theorem instr_11504_external : externalFaults chaptersFR instr_11504 = [] := by decide
+theorem instr_11504_defrefs : defRefFaults instr_11504 = [] := by decide
+
+def instr_11505 : Instr := { chapter := "TR/90-15", title := "Décret mettant en activité de service des membres des Forces canadiennes (ONUCA-Amérique centrale)", sections := [], defs := [], internalRefs := [], externalRefs := [("frontmatter", "N-5", 664), ("frontmatter", "N-5", 664)], defRefs := [] }
+theorem instr_11505_internal : internalFaults instr_11505 = [] := by decide
+theorem instr_11505_external : externalFaults chaptersFR instr_11505 = [] := by decide
+theorem instr_11505_defrefs : defRefFaults instr_11505 = [] := by decide
+
+def instr_11506 : Instr := { chapter := "TR/90-153", title := "Décret autorisant le premier ministre à prescrire des droits (Autorité héraldique du Canada)", sections := [], defs := [], internalRefs := [], externalRefs := [("frontmatter", "F-11", 383), ("frontmatter", "F-11", 383)], defRefs := [] }
+theorem instr_11506_internal : internalFaults instr_11506 = [] := by decide
+theorem instr_11506_external : externalFaults chaptersFR instr_11506 = [] := by decide
+theorem instr_11506_defrefs : defRefFaults instr_11506 = [] := by decide
+
+def instr_11507 : Instr := { chapter := "TR/90-155", title := "Normes sur les ensembles de mesurage avec CAT électronique", sections := [{ ctx := "body", label := "1", subs := [] }, { ctx := "body", label := "2", subs := ["ss:(1)", "def:CAT", "def:ensemble de mesurage", "def:FCV", "def:pression de référence", "p:a)", "sp:(i)", "sp:(ii)", "p:b)", "def:Règlement", "ss:(2)"] }, { ctx := "body", label := "3", subs := [] }, { ctx := "body", label := "4", subs := [] }, { ctx := "body", label := "5", subs := ["ss:(1)", "ss:(2)"] }, { ctx := "body", label := "6", subs := [] }, { ctx := "body", label := "7", subs := [] }, { ctx := "body", label := "8", subs := [] }, { ctx := "body", label := "9", subs := [] }, { ctx := "body", label := "10", subs := [] }, { ctx := "body", label := "11", subs := [] }, { ctx := "body", label := "12", subs := [] }, { ctx := "body", label := "13", subs := ["p:a)", "p:b)", "p:c)", "p:d)", "p:e)"] }, { ctx := "body", label := "14", subs := [] }, { ctx := "body", label := "15", subs := ["ss:(1)", "ss:(2)"] }, { ctx := "body", label := "16", subs := [] }, { ctx := "body", label := "17", subs := [] }, { ctx := "body", label := "18", subs := ["p:a)", "p:b)"] }, { ctx := "body", label := "19", subs := ["ss:(1)", "p:a)", "p:b)", "ss:(2)"] }, { ctx := "body", label := "20", subs := [] }, { ctx := "body", label := "21", subs := [] }, { ctx := "body", label := "22", subs := [] }, { ctx := "body", label := "23", subs := ["p:a)", "p:b)"] }, { ctx := "body", label := "24", subs := ["ss:(1)", "ss:(2)"] }, { ctx := "body", label := "25", subs := [] }, { ctx := "body", label := "26", subs := [] }, { ctx := "body", label := "27", subs := [] }, { ctx := "body", label := "28", subs := [] }], defs := ["CAT", "ensemble de mesurage", "FCV", "pression de référence", "Règlement"], internalRefs := [], externalRefs := [("frontmatter", "W-6", 950), ("frontmatter", "C.R.C., ch. 1605", 1228), ("frontmatter", "", 5874), ("frontmatter", "gazette", 5874), ("frontmatter", "W-6", 950), ("frontmatter", "C.R.C., ch. 1605", 1228), ("frontmatter", "TR/90-155", 5632), ("frontmatter", "gazette", 5874), ("body:1", "TR/90-155", 5632), ("body:2", "C.R.C., ch. 1605", 1228), ("body:14", "", 5874), ("body:21", "", 5874), ("body:22", "", 5874)], defRefs := [] }
+theorem instr_11507_internal : internalFaults instr_11507 = [] := by decide
+theorem instr_11507_external : externalFaults chaptersFR instr_11507 = [("frontmatter", ""), ("frontmatter", "gazette"), ("frontmatter", "gazette"), ("body:14", ""), ("body:21", ""), ("body:22", "")] := by decide
+theorem instr_11507_defrefs : defRefFaults instr_11507 = [] := by decide
+
+def instr_11508 : Instr := { chapter := "TR/90-156", title := "Normes sur les enregistreurs électroniques et les dispositifs auxiliaires des ensembles de mesurage de liquides", sections := [{ ctx := "body", label := "1", subs := [] }, { ctx := "body", label := "2", subs := ["ss:(1)", "def:enregistreur", "def:enregistreur sans remise à zéro", "def:ensemble de mesurage", "def:indication", "def:installation de mesurage", "def:Règlement", "ss:(2)"] }, { ctx := "body", label := "3", subs := [] }, { ctx := "body", label := "4", subs := [] }, { ctx := "body", label := "5", subs := [] }, { ctx := "body", label := "6", subs := [] }, { ctx := "body", label := "7", subs := [] }, { ctx := "body", label := "8", subs := [] }, { ctx := "body", label := "9", subs := ["p:a)", "p:b)", "p:c)"] }, { ctx := "body", label := "10", subs := ["p:a)", "p:b)"] }, { ctx := "body", label := "11", subs := ["ss:(1)", "ss:(2)"] }, { ctx := "body", label := "12", subs := ["ss:(1)", "p:a)", "p:b)", "ss:(2)"] }, { ctx := "body", label := "13", subs := [] }, { ctx := "body", label := "14", subs := ["p:a)", "p:b)"] }, { ctx := "body", label := "15", subs := ["p:a)", "p:b)"] }, { ctx := "body", label := "16", subs := ["p:a)", "p:b)"] }, { ctx := "body", label := "17", subs := [] }, { ctx := "body", label := "18", subs := [] }, { ctx := "body", label := "19", subs := [] }, { ctx := "body", label := "20", subs := ["p:a)", "p:b)", "p:c)", "p:d)", "p:e)"] }, { ctx := "body", label := "21", subs := [] }, { ctx := "body", label := "22", subs := [] }, { ctx := "body", label := "23", subs := ["p:a)", "p:b)"] }, { ctx := "body", label := "24", subs := ["ss:(1)", "ss:(2)"] }, { ctx := "body", label := "25", subs := ["p:a)", "p:b)"] }, { ctx := "body", label := "26", subs := [] }, { ctx := "body", label := "27", subs := ["p:a)", "p:b)", "p:c)", "p:d)"] }, { ctx := "body", label := "28", subs := [] }, { ctx := "body", label := "29", subs := ["p:a)", "p:b)"] }, { ctx := "body", label := "30", subs := ["ss:(1)", "ss:(2)"] }, { ctx := "body", label := "31", subs := ["p:a)", "p:b)"] }, { ctx := "body", label := "32", subs := [] }, { ctx := "body", label := "33", subs := [] }, { ctx := "body", label := "34", subs := [] }, { ctx := "body", label := "35", subs := [] }, { ctx := "body", label := "36", subs := [] }, { ctx := "body", label := "37", subs := [] }, { ctx := "body", label := "38", subs := [] }], defs := ["enregistreur", "enregistreur sans remise à zéro", "ensemble de mesurage", "indication", "installation de mesurage", "Règlement"], internalRefs := [], externalRefs := [("frontmatter", "W-6", 950), ("frontmatter", "C.R.C., ch. 1605", 1228), ("frontmatter", "TR/90-156", 5633), ("frontmatter", "gazette", 5874), ("frontmatter", "W-6", 950), ("frontmatter", "C.R.C., ch. 1605", 1228), ("frontmatter", "TR/90-156", 5633), ("frontmatter", "gazette", 5874), ("body:1", "TR/90-156", 5633), ("body:2", "C.R.C., ch. 1605", 1228)], defRefs := [] }
+theorem instr_11508_internal : internalFaults instr_11508 = [] := by decide
+theorem instr_11508_external : externalFaults chaptersFR instr_11508 = [("frontmatter", "gazette"), ("frontmatter", "gazette")] := by decide
+theorem instr_11508_defrefs : defRefFaults instr_11508 = [] := by decide
+
+def instr_11509 : Instr := { chapter := "TR/90-163", title := "Décret de remise visant Soquip Alberta Inc. (Loi de l’impôt sur les revenus pétroliers)", sections := [{ ctx := "body", label := "1", subs := [] }, { ctx := "body", label := "2", subs := ["def:impôt net", "p:a)", "contdef:", "p:b)", "def:Loi", "def:société"] }, { ctx := "body", label := "3", subs := [] }, { ctx := "body", label := "4", subs := [] }], defs := ["impôt net", "Loi", "société"], internalRefs := [], externalRefs := [("frontmatter", "F-11", 383), ("frontmatter", "F-11", 383), ("frontmatter", "TR/90-163", 5634), ("body:1", "TR/90-163", 5634), ("body:2", "P-12", 695)], defRefs := [] }
+theorem instr_11509_internal : internalFaults instr_11509 = [] := by decide
+theorem instr_11509_external : externalFaults chaptersFR instr_11509 = [] := by decide
+theorem instr_11509_defrefs : defRefFaults instr_11509 = [] := by decide
+
+def instr_11510 : Instr := { chapter := "TR/90-29", title := "Décret chargeant le ministre de l’Industrie, des Sciences et de la Technologie de l’application de la Loi", sections := [], defs := [], internalRefs := [], externalRefs := [("frontmatter", "S-10.9", 819)], defRefs := [] }
+theorem instr_11510_internal : internalFaults instr_11510 = [] := by decide
+theorem instr_11510_external : externalFaults chaptersFR instr_11510 = [] := by decide
+theorem instr_11510_defrefs : defRefFaults instr_11510 = [] := by decide
+
+def instr_11511 : Instr := { chapter := "TR/90-33", title := "Décret chargeant le ministre de l’Industrie, des Sciences et de la Technologie de l’application de la Loi", sections := [], defs := [], internalRefs := [], externalRefs := [("frontmatter", "A-3", 32), ("frontmatter", "A-3", 32), ("frontmatter", "gazette", 5874)], defRefs := [] }
+theorem instr_11511_internal : internalFaults instr_11511 = [] := by decide
+theorem instr_11511_external : externalFaults chaptersFR instr_11511 = [("frontmatter", "gazette")] := by decide
+theorem instr_11511_defrefs : defRefFaults instr_11511 = [] := by decide
+
+def instr_11512 : Instr := { chapter := "TR/90-39", title := "Décret chargeant le ministre de l’Industrie, des Sciences et de la Technologie comme ministre aux fins de la Loi sur la statistique et aux fins de la Loi sur la gestion des finances publiques à l’égard de Statistique Canada", sections := [], defs := [], internalRefs := [], externalRefs := [("frontmatter", "S-19", 842), ("frontmatter", "F-11", 383)], defRefs := [] }
+theorem instr_11512_internal : internalFaults instr_11512 = [] := by decide
+theorem instr_11512_external : externalFaults chaptersFR instr_11512 = [] := by decide
+theorem instr_11512_defrefs : defRefFaults instr_11512 = [] := by decide
+
+def instr_11513 : Instr := { chapter := "TR/90-52", title := "Proclamation avisant l’entrée en vigueur le 1er octobre 1989 de l’Accord réciproque sur la sécurité sociale entre le Canada et l’Islande", sections := [], defs := [], internalRefs := [], externalRefs := [("frontmatter", "O-9", 688), ("frontmatter", "O-9", 688), ("frontmatter", "", 5874), ("frontmatter", "gazette", 5874), ("frontmatter", "gazette", 5874), ("frontmatter", "", 5874)], defRefs := [] }
+theorem instr_11513_internal : internalFaults instr_11513 = [] := by decide
+theorem instr_11513_external : externalFaults chaptersFR instr_11513 = [("frontmatter", ""), ("frontmatter", "gazette"), ("frontmatter", "gazette"), ("frontmatter", "")] := by decide
+theorem instr_11513_defrefs : defRefFaults instr_11513 = [] := by decide
+
+def instr_11514 : Instr := { chapter := "TR/90-73", title := "Proclamation avisant l’entrée en vigueur le 1er avril 1990 de l’Accord sur la sécurité sociale entre le Canada et le Luxembourg", sections := [], defs := ["législation", "autorité compétente", "institution compétente", "période d’assurance", "prestation", "Canada"], internalRefs := [], externalRefs := [("frontmatter", "O-9", 688), ("frontmatter", "O-9", 688), ("sch1:", "O-9", 688), ("sch1:", "C-8", 298), ("sch1:", "O-9", 688), ("sch1:", "C-8", 298), ("sch1:", "C-8", 298)], defRefs := [] }
+theorem instr_11514_internal : internalFaults instr_11514 = [] := by decide
+theorem instr_11514_external : externalFaults chaptersFR instr_11514 = [] := by decide
+theorem instr_11514_defrefs : defRefFaults instr_11514 = [] := by decide
+
+def instr_11515 : Instr := { chapter := "TR/90-8", title := "Proclamation avisant l’entrée en vigueur le 1er septembre 1989 de l’Accord réciproque sur la sécurité sociale entre le Canada et l’Australie", sections := [], defs := ["autorité compétente", "Gouvernement du Canada", "législation", "lois de sécurité sociale", "pension pour personne qui prend soin d’une personne invalide", "période admissible canadienne", "période de résidence en Australie", "prestation", "veuve"], internalRefs := [], externalRefs := [("frontmatter", "O-9", 688), ("frontmatter", "gazette", 5874), ("sch1:", "", 5874), ("sch1:", "O-9", 688), ("sch1:", "C-8", 298), ("sch1:", "O-9", 688), ("sch1:", "C-8", 298), ("sch1:", "C-8", 298), ("sch1:", "C-8", 298), ("sch1:", "C-8", 298), ("sch1:", "O-9", 688), ("sch1:", "C-8", 298), ("sch1:", "O-9", 688), ("sch1:", "O-9", 688), ("sch1:", "C-8", 298), ("sch1:", "C-8", 298), ("sch1:", "O-9", 688), ("sch1:", "O-9", 688), ("sch1:", "O-9", 688), ("sch1:", "O-9", 688), ("sch1:", "O-9", 688), ("sch1:", "O-9", 688), ("sch1:", "O-9", 688), ("sch1:", "O-9", 688), ("sch1:", "O-9", 688), ("sch1:", "O-9", 688), ("sch1:", "", 5874), ("sch1:", "C-8", 298), ("sch1:", "C-8", 298), ("sch1:", "C-8", 298), ("sch1:", "C-8", 298), ("sch1:", "C-8", 298), ("sch1:", "C-8", 298), ("sch1:", "C-8", 298)], defRefs := [] }
+theorem instr_11515_internal : internalFaults instr_11515 = [] := by decide
+theorem instr_11515_external : externalFaults chaptersFR instr_11515 = [("frontmatter", "gazette"), ("sch1:", ""), ("sch1:", "")] := by decide
+theorem instr_11515_defrefs : defRefFaults instr_11515 = [] := by decide
+
+def instr_11516 : Instr := { chapter := "TR/90-89", title := "Décret déterminant la région de la capitale nationale comme étant le lieu du siège de certains musées", sections := [], defs := [], internalRefs := [], externalRefs := [("frontmatter", "M-13.4", 581), ("frontmatter", "M-13.4", 581), ("frontmatter", "N-4", 663)], defRefs := [] }
+theorem instr_11516_internal : internalFaults instr_11516 = [] := by decide
+theorem instr_11516_external : externalFaults chaptersFR instr_11516 = [] := by decide
+theorem instr_11516_defrefs : defRefFaults instr_11516 = [] := by decide
+
+def instr_11517 : Instr := { chapter := "TR/90-95", title := "Décret sur les prestations pour bravoure", sections := [{ ctx := "body", label := "1", subs := [] }, { ctx := "body", label := "2", subs := [] }, { ctx := "body", label := "3", subs := [] }, { ctx := "body", label := "4", subs := ["ss:(1)", "p:a)", "p:b)", "p:c)", "p:d)", "ss:(2)", "p:a)", "p:b)", "sp:(i)", "sp:(ii)"] }], defs := [], internalRefs := [], externalRefs := [], defRefs := [] }
+theorem instr_11517_internal : internalFaults instr_11517 = [] := by decide
+theorem instr_11517_external : externalFaults chaptersFR instr_11517 = [] := by decide
+theorem instr_11517_defrefs : defRefFaults instr_11517 = [] := by decide
+
+def instr_11518 : Instr := { chapter := "TR/91-10", title := "Décret de remise sur les produits de la pâque", sections := [{ ctx := "body", label := "1", subs := [] }, { ctx := "body", label := "2", subs := [] }, { ctx := "body", label := "2.1", subs := [] }, { ctx := "body", label := "3", subs := [] }], defs := [], internalRefs := [], externalRefs := [("frontmatter", "F-11", 383), ("frontmatter", "F-11", 383), ("frontmatter", "", 5874), ("body:1", "TR/91-10", 5643), ("body:2", "E-15", 335), ("body:3", "C-52.6", 259)], defRefs := [] }
+theorem instr_11518_internal : internalFaults instr_11518 = [] := by decide
+theorem instr_11518_external : externalFaults chaptersFR instr_11518 = [("frontmatter", "")] := by decide
+theorem instr_11518_defrefs : defRefFaults instr_11518 = [] := by decide
+
+def instr_11519 : Instr := { chapter := "TR/91-104", title := "Décret autorisant le secrétaire d’État à fixer des prix (prêts aux étudiants)", sections := [], defs := [], internalRefs := [], externalRefs := [("frontmatter", "F-11", 383), ("frontmatter", "F-11", 383), ("frontmatter", "S-23", 853)], defRefs := [] }
+theorem instr_11519_internal : internalFaults instr_11519 = [] := by decide
+theorem instr_11519_external : externalFaults chaptersFR instr_11519 = [] := by decide
+theorem instr_11519_defrefs : defRefFaults instr_11519 = [] := by decide
+
+def instr_11520 : Instr := { chapter := "TR/91-108", title := "Décret avisant que la Convention en matière d’impôts entre le Canada et le Grand-Duché de Luxembourg est entrée en vigueur le 8 juillet 1991", sections := [], defs := [], internalRefs := [], externalRefs := [("frontmatter", "", 5874), ("frontmatter", "Z-02", 970)], defRefs := [] }
+theorem instr_11520_internal : internalFaults instr_11520 = [] := by decide
+theorem instr_11520_external : externalFaults chaptersFR instr_11520 = [("frontmatter", "")] := by decide
+theorem instr_11520_defrefs : defRefFaults instr_11520 = [] := by decide
+
+def instr_11521 : Instr := { chapter := "TR/91-11", title := "Décret de remise de 1990 relatif aux bases américaines établies à Terre-Neuve", sections := [{ ctx := "body", label := "1", subs := [] }, { ctx := "body", label := "2", subs := ["def:droits", "def:fourniture", "def:immeuble", "def:Loi", "def:ministre", "def:service"] }, { ctx := "body", label := "3", subs := ["p:a)", "p:b)", "p:c)", "p:d)", "sp:(i)", "sp:(ii)", "sp:(iii)", "p:e)"] }, { ctx := "body", label := "4", subs := ["p:a)", "p:b)", "p:c)", "p:d)"] }], defs := ["droits", "fourniture", "immeuble", "Loi", "ministre", "service"], internalRefs := [], externalRefs := [("frontmatter", "F-11", 383), ("frontmatter", "F-11", 383), ("frontmatter", "", 5874), ("body:1", "TR/91-11", 5646), ("body:2", "C-52.6", 259), ("body:2", "E-15", 335), ("body:3", "E-14", 333), ("body:4", "C-52.6", 259)], defRefs := [] }
+theorem instr_11521_internal : internalFaults instr_11521 = [] := by decide
+theorem instr_11521_external : externalFaults chaptersFR instr_11521 = [("frontmatter", "")] := by decide
+theorem instr_11521_defrefs : defRefFaults instr_11521 = [] := by decide
+
+def instr_11522 : Instr := { chapter := "TR/91-110", title := "Normes sur les distributeurs de propane liquide", sections := [{ ctx := "body", label := "1", subs := [] }, { ctx := "body", label := "2", subs := ["ss:(1)", "def:CAT", "def:distributeur de propane", "def:réservoir d'alimentation", "ss:(2)"] }, { ctx := "body", label := "3", subs := [] }, { ctx := "body", label := "4", subs := [] }, { ctx := "body", label := "5", subs := [] }, { ctx := "body", label := "6", subs := ["ss:(1)", "p:a)", "p:b)", "p:c)", "ss:(2)", "p:a)", "p:b)", "p:c)"] }, { ctx := "body", label := "7", subs := [] }, { ctx := "body", label := "8", subs := ["p:a)", "p:b)"] }, { ctx := "body", label := "9", subs := [] }, { ctx := "body", label := "10", subs := [] }, { ctx := "body", label := "11", subs := [] }, { ctx := "body", label := "12", subs := [] }, { ctx := "body", label := "13", subs := [] }], defs := ["CAT", "distributeur de propane", "réservoir d'alimentation"], internalRefs := [], externalRefs := [("frontmatter", "W-6", 950), ("frontmatter", "W-6", 950), ("frontmatter", "C.R.C., ch. 1605", 1228), ("frontmatter", "TR/91-110", 5647), ("frontmatter", "gazette", 5874), ("frontmatter", "gazette", 5874), ("body:1", "TR/91-110", 5647), ("body:2", "C.R.C., ch. 1605", 1228), ("body:13", "W-6", 950)], defRefs := [] }
+theorem instr_11522_internal : internalFaults instr_11522 = [] := by decide
+theorem instr_11522_external : externalFaults chaptersFR instr_11522 = [("frontmatter", "gazette"), ("frontmatter", "gazette")] := by decide
+theorem instr_11522_defrefs : defRefFaults instr_11522 = [] := by decide
+
+def instr_11523 : Instr := { chapter := "TR/91-115", title := "Proclamation avisant l’entrée en vigueur le 1er octobre 1991 de l’Accord sur la sécurité sociale entre le Canada et les Pays-Bas", sections := [], defs := [], internalRefs := [], externalRefs := [("frontmatter", "O-9", 688)], defRefs := [] }
+theorem instr_11523_internal : internalFaults instr_11523 = [] := by decide
+theorem instr_11523_external : externalFaults chaptersFR instr_11523 = [] := by decide
+theorem instr_11523_defrefs : defRefFaults instr_11523 = [] := by decide
+
+def instr_11524 : Instr := { chapter := "TR/91-124", title := "Proclamation avisant l’entrée en vigueur le 1er mai 1991 de l’Accord sur la sécurité sociale entre le Canada et la République de Chypre", sections := [], defs := ["Gouvernement du Canada", "territoire", "législation", "autorité compétente", "institution compétente", "période admissible", "prestation"], internalRefs := [], externalRefs := [("frontmatter", "O-9", 688), ("frontmatter", "O-9", 688), ("sch1:", "C-8", 298), ("sch1:", "O-9", 688), ("sch1:", "C-8", 298), ("sch1:", "O-9", 688), ("sch1:", "C-8", 298), ("sch1:", "C-8", 298), ("sch1:", "", 5874), ("sch1:", "C-8", 298), ("sch1:", "C-8", 298), ("sch1:", "", 5874), ("sch1:", "C-8", 298), ("sch1:", "", 5874), ("sch1:", "C-8", 298), ("sch1:", "C-8", 298), ("sch1:", "O-9", 688), ("sch1:", "O-9", 688), ("sch1:", "O-9", 688), ("sch1:", "O-9", 688), ("sch1:", "O-9", 688), ("sch1:", "O-9", 688), ("sch1:", "O-9", 688), ("sch1:", "C-8", 298), ("sch1:", "C-8", 298), ("sch1:", "C-8", 298), ("sch1:", "C-8", 298), ("sch1:", "C-8", 298)], defRefs := [] }
+theorem instr_11524_internal : internalFaults instr_11524 = [] := by decide
+theorem instr_11524_external : externalFaults chaptersFR instr_11524 = [("sch1:", ""), ("sch1:", ""), ("sch1:", "")] := by decide
+theorem instr_11524_defrefs : defRefFaults instr_11524 = [] := by decide
+
+def instr_11525 : Instr := { chapter := "TR/91-13", title := "Décret de remise concernant la TPS accordée aux ministères fédéraux", sections := [], defs := [], internalRefs := [], externalRefs := [("frontmatter", "F-11", 383), ("frontmatter", "F-11", 383), ("frontmatter", "E-15", 335)], defRefs := [] }
+theorem instr_11525_internal : internalFaults instr_11525 = [] := by decide
+theorem instr_11525_external : externalFaults chaptersFR instr_11525 = [] := by decide
+theorem instr_11525_defrefs : defRefFaults instr_11525 = [] := by decide
+
+def instr_11526 : Instr := { chapter := "TR/91-137", title := "Décret de remise visant des résidents de l’Inde", sections := [{ ctx := "body", label := "1", subs := [] }, { ctx := "body", label := "2", subs := ["def:Accord", "def:Loi", "def:personne"] }, { ctx := "body", label := "3", subs := ["p:a)", "cont:", "p:b)"] }], defs := ["Accord", "Loi", "personne"], internalRefs := [], externalRefs := [("frontmatter", "F-11", 383), ("frontmatter", "F-11", 383), ("frontmatter", "TR/91-137", 5651), ("body:1", "TR/91-137", 5651), ("body:2", "I-3.3", 505)], defRefs := [] }
+theorem instr_11526_internal : internalFaults instr_11526 = [] := by decide
+theorem instr_11526_external : externalFaults chaptersFR instr_11526 = [] := by decide
+theorem instr_11526_defrefs : defRefFaults instr_11526 = [] := by decide
+
+def instr_11527 : Instr := { chapter := "TR/91-146", title := "Décret mettant en activité de service des membres des Forces canadiennes (Sahara occidental)", sections := [], defs := [], internalRefs := [], externalRefs := [("frontmatter", "N-5", 664), ("frontmatter", "N-5", 664)], defRefs := [] }
+theorem instr_11527_internal : internalFaults instr_11527 = [] := by decide
+theorem instr_11527_external : externalFaults chaptersFR instr_11527 = [] := by decide
+theorem instr_11527_defrefs : defRefFaults instr_11527 = [] := by decide
+
+def instr_11528 : Instr := { chapter := "TR/91-153", title := "Décret de 1991 sur la remise de l’impôt sur les allocations familiales du Québec", sections := [{ ctx := "body", label := "1", subs := [] }, { ctx := "body", label := "2", subs := ["def:Loi"] }, { ctx := "body", label := "3", subs := ["p:a)", "sp:(i)", "cl:(A)", "cl:(B)", "sp:(ii)", "p:b)", "sp:(i)", "sp:(ii)"] }], defs := ["Loi"], internalRefs := [], externalRefs := [("frontmatter", "F-11", 383), ("frontmatter", "F-11", 383), ("frontmatter", "TR/91-153", 5653), ("body:1", "TR/91-153", 5653), ("body:2", "I-3.3", 505), ("body:3", "", 5874), ("body:3", "", 5874), ("body:3", "", 5874)], defRefs := [] }
+theorem instr_11528_internal : internalFaults instr_11528 = [] := by decide
+theorem instr_11528_external : externalFaults chaptersFR instr_11528 = [("body:3", ""), ("body:3", ""), ("body:3", "")] := by decide
+theorem instr_11528_defrefs : defRefFaults instr_11528 = [] := by decide
+
+def instr_11529 : Instr := { chapter := "TR/91-155", title := "Décret soustrayant certaines terres à l’aliénation (Mayo, T.Y.)", sections := [], defs := [], internalRefs := [], externalRefs := [("frontmatter", "T-7", 908), ("frontmatter", "gazette", 5874), ("frontmatter", "T-7", 908), ("frontmatter", "C.R.C., ch. 1527", 1183), ("frontmatter", "", 5874), ("frontmatter", "", 5874), ("frontmatter", "", 5874), ("frontmatter", "C-8.5", 296), ("frontmatter", "T-7", 908), ("sch1:", "T-7", 908), ("sch1:", "C.R.C., ch. 1525", 1181)], defRefs := [] }
+theorem instr_11529_internal : internalFaults instr_11529 = [] := by decide
+theorem instr_11529_external : externalFaults chaptersFR instr_11529 = [("frontmatter", "gazette"), ("frontmatter", ""), ("frontmatter", ""), ("frontmatter", "")] := by decide
+theorem instr_11529_defrefs : defRefFaults instr_11529 = [] := by decide
+
+def instr_11530 : Instr := { chapter := "TR/91-21", title := "Normes sur les ponts-bascules ferroviaires pour pesage en mouvement", sections := [{ ctx := "body", label := "1", subs := [] }, { ctx := "body", label := "2", subs := ["ss:(1)", "def:détecteur de roues", "def:indication", "def:inversion de marche", "def:Loi", "def:pesage en deux temps", "def:pesage en mouvement", "def:pesage en un temps", "def:pont-bascule", "def:réglage dynamique", "def:tare inscrite au pochoir", "def:tare réelle", "ss:(2)"] }, { ctx := "body", label := "3", subs := [] }, { ctx := "body", label := "4", subs := ["ss:(1)", "p:a)", "p:b)", "ss:(2)"] }, { ctx := "body", label := "5", subs := [] }, { ctx := "body", label := "6", subs := [] }, { ctx := "body", label := "7", subs := [] }, { ctx := "body", label := "8", subs := [] }, { ctx := "body", label := "9", subs := [] }, { ctx := "body", label := "10", subs := [] }, { ctx := "body", label := "11", subs := ["p:a)", "p:b)", "p:c)", "p:d)", "sp:(i)", "sp:(ii)", "sp:(iii)", "p:e)", "p:f)", "p:g)"] }, { ctx := "body", label := "12", subs := ["ss:(1)", "ss:(2)"] }, { ctx := "body", label := "13", subs := [] }, { ctx := "body", label := "14", subs := ["p:a)", "p:b)"] }, { ctx := "body", label := "15", subs := [] }, { ctx := "body", label := "16", subs := [] }, { ctx := "body", label := "17", subs := [] }, { ctx := "body", label := "18", subs := [] }, { ctx := "body", label := "19", subs := [] }, { ctx := "body", label := "20", subs := [] }, { ctx := "body", label := "21", subs := [] }, { ctx := "body", label := "22", subs := ["p:a)", "p:b)"] }, { ctx := "body", label := "23", subs := ["ss:(1)", "ss:(2)", "ss:(3)"] }, { ctx := "body", label := "24", subs := [] }, { ctx := "body", label := "25", subs := ["p:a)", "p:b)", "sp:(i)", "sp:(ii)", "sp:(iii)"] }, { ctx := "body", label := "26", subs := [] }, { ctx := "body", label := "27", subs := ["ss:(1)", "ss:(2)"] }, { ctx := "body", label := "28", subs := [] }, { ctx := "body", label := "29", subs := [] }, { ctx := "body", label := "30", subs := [] }, { ctx := "body", label := "31", subs := [] }, { ctx := "body", label := "32", subs := [] }, { ctx := "body", label := "33", subs := [] }], defs := ["détecteur de roues", "indication", "inversion de marche", "Loi", "pesage en deux temps", "pesage en mouvement", "pesage en un temps", "pont-bascule", "réglage dynamique", "tare inscrite au pochoir", "tare réelle", "pesage"], internalRefs := [], externalRefs := [("frontmatter", "W-6", 950), ("frontmatter", "W-6", 950), ("frontmatter", "C.R.C., ch. 1605", 1228), ("frontmatter", "", 5874), ("frontmatter", "gazette", 5874), ("body:1", "TR/91-21", 5655), ("body:2", "W-6", 950), ("body:2", "C.R.C., ch. 1605", 1228)], defRefs := [] }
+theorem instr_11530_internal : internalFaults instr_11530 = [] := by decide
+theorem instr_11530_external : externalFaults chaptersFR instr_11530 = [("frontmatter", ""), ("frontmatter", "gazette")] := by decide
+theorem instr_11530_defrefs : defRefFaults instr_11530 = [] := by decide
+
+def instr_11531 : Instr := { chapter := "TR/91-35", title := "Proclamation avisant l’entrée en vigueur de la Convention Canada-République de Zambie à l’égard de l’impôt sur le revenu", sections := [], defs := [], internalRefs := [], externalRefs := [("frontmatter", "", 5874), ("frontmatter", "Z-02", 970), ("frontmatter", "", 5874), ("frontmatter", "gazette", 5874)], defRefs := [] }
+theorem instr_11531_internal : internalFaults instr_11531 = [] := by decide
+theorem instr_11531_external : externalFaults chaptersFR instr_11531 = [("frontmatter", ""), ("frontmatter", ""), ("frontmatter", "gazette")] := by decide
+theorem instr_11531_defrefs : defRefFaults instr_11531 = [] := by decide
+
+def instr_11532 : Instr := { chapter := "TR/91-52", title := "Décret avisant que la Convention Canada-République Populaire de Pologne en matière d’impôts sur le revenu est entrée en vigueur le 30 novembre 1989", sections := [], defs := [], internalRefs := [], externalRefs := [("frontmatter", "", 5874), ("frontmatter", "Z-02", 970), ("frontmatter", "", 5874)], defRefs := [] }
+theorem instr_11532_internal : internalFaults instr_11532 = [] := by decide
+theorem instr_11532_external : externalFaults chaptersFR instr_11532 = [("frontmatter", ""), ("frontmatter", "")] := by decide
+theorem instr_11532_defrefs : defRefFaults instr_11532 = [] := by decide
+
+def instr_11533 : Instr := { chapter := "TR/91-53", title := "Décret avisant l’Accord en matière d’impôts entre le Canada et la Papouasie-Nouvelle-Guinée est entrée en vigueur le 21 décembre 1989", sections := [], defs := [], internalRefs := [], externalRefs := [("frontmatter", "", 5874), ("frontmatter", "Z-02", 970), ("frontmatter", "", 5874)], defRefs := [] }
+theorem instr_11533_internal : internalFaults instr_11533 = [] := by decide
+theorem instr_11533_external : externalFaults chaptersFR instr_11533 = [("frontmatter", ""), ("frontmatter", "")] := by decide
+theorem instr_11533_defrefs : defRefFaults instr_11533 = [] := by decide
+
+def instr_11534 : Instr := { chapter := "TR/91-6", title := "Décret chargeant le ministre de l’Industrie, des Sciences et de la Technologie de l’application de la Loi sur l’Agence spatiale canadienne, et désignant l’Agence spatiale canadienne comme ministère, et le président de l’Agence comme administrateur général", sections := [], defs := ["ministre", "ministère", "ministre compétent", "administrateur général"], internalRefs := [], externalRefs := [("frontmatter", "C-23.2", 166), ("frontmatter", "F-11", 383), ("frontmatter", "P-33.01", 746), ("frontmatter", "C-23.2", 166), ("frontmatter", "F-11", 383), ("frontmatter", "F-11", 383), ("frontmatter", "P-33.01", 746), ("frontmatter", "P-33.01", 746)], defRefs := [] }
+theorem instr_11534_internal : internalFaults instr_11534 = [] := by decide
+theorem instr_11534_external : externalFaults chaptersFR instr_11534 = [] := by decide
+theorem instr_11534_defrefs : defRefFaults instr_11534 = [] := by decide
+
+def instr_11535 : Instr := { chapter := "TR/91-65", title := "Décret de 1991 approuvant l’exemption de certaines personnes et de certains postes (groupe Contrôle de la circulation aérienne)", sections := [{ ctx := "body", label := "1", subs := [] }, { ctx := "body", label := "2", subs := [] }, { ctx := "body", label := "3", subs := [] }, { ctx := "body", label := "4", subs := [] }, { ctx := "body", label := "5", subs := [] }, { ctx := "body", label := "6", subs := [] }], defs := [], internalRefs := [], externalRefs := [("frontmatter", "P-33.01", 746), ("frontmatter", "P-33.01", 746), ("frontmatter", "P-33.01", 746), ("frontmatter", "P-33.01", 746), ("frontmatter", "P-33.01", 746), ("frontmatter", "P-33.01", 746), ("frontmatter", "P-33.01", 746), ("frontmatter", "P-33.01", 746), ("frontmatter", "P-33.01", 746), ("frontmatter", "TR/91-65", 5660), ("body:1", "TR/91-65", 5660), ("body:2", "P-33.01", 746), ("body:3", "P-33.01", 746), ("body:4", "P-33.01", 746), ("body:5", "P-33.01", 746), ("body:6", "P-33.01", 746)], defRefs := [] }
+theorem instr_11535_internal : internalFaults instr_11535 = [] := by decide
+theorem instr_11535_external : externalFaults chaptersFR instr_11535 = [] := by decide
+theorem instr_11535_defrefs : defRefFaults instr_11535 = [] := by decide
+
+def instr_11536 : Instr := { chapter := "TR/91-66", title := "Décret de remise visant les déposants de la Trust Standard", sections := [{ ctx := "body", label := "1", subs := [] }, { ctx := "body", label := "2", subs := ["def:société de fiducie"] }, { ctx := "body", label := "3", subs := ["p:a)", "p:b)"] }, { ctx := "body", label := "4", subs := [] }, { ctx := "body", label := "5", subs := [] }], defs := ["société de fiducie"], internalRefs := [], externalRefs := [("frontmatter", "F-11", 383), ("frontmatter", "F-11", 383), ("frontmatter", "TR/91-66", 5661), ("body:1", "TR/91-66", 5661), ("body:3", "C-3", 200), ("body:3", "I-3.3", 505), ("body:3", "C-3", 200), ("body:3", "C-3", 200), ("body:3", "I-3.3", 505), ("body:3", "C-8", 298), ("body:3", "", 5874)], defRefs := [] }
+theorem instr_11536_internal : internalFaults instr_11536 = [] := by decide
+theorem instr_11536_external : externalFaults chaptersFR instr_11536 = [("body:3", "")] := by decide
+theorem instr_11536_defrefs : defRefFaults instr_11536 = [] := by decide
+
+def instr_11537 : Instr := { chapter := "TR/91-71", title := "Décret de remise visant Stelco Steel", sections := [{ ctx := "body", label := "1", subs := [] }, { ctx := "body", label := "2", subs := [] }, { ctx := "body", label := "3", subs := [] }], defs := [], internalRefs := [], externalRefs := [("frontmatter", "F-11", 383), ("frontmatter", "F-11", 383), ("frontmatter", "TR/91-71", 5662), ("body:1", "TR/91-71", 5662), ("body:2", "C-54.011", 262)], defRefs := [] }
+theorem instr_11537_internal : internalFaults instr_11537 = [] := by decide
+theorem instr_11537_external : externalFaults chaptersFR instr_11537 = [] := by decide
+theorem instr_11537_defrefs : defRefFaults instr_11537 = [] := by decide
+
+def instr_11538 : Instr := { chapter := "TR/91-84", title := "Décret de remise visant les résidents saisonniers (1991)", sections := [{ ctx := "body", label := "1", subs := [] }, { ctx := "body", label := "2", subs := ["def:droits", "def:effets domestiques", "def:résident saisonnier"] }, { ctx := "body", label := "3", subs := ["ss:(1)", "p:a)", "p:b)", "p:c)", "ss:(2)"] }, { ctx := "body", label := "4", subs := ["ss:(1)", "ss:(2)"] }], defs := ["droits", "effets domestiques", "résident saisonnier"], internalRefs := [], externalRefs := [("frontmatter", "F-11", 383), ("frontmatter", "F-11", 383), ("frontmatter", "", 5874), ("frontmatter", "", 5874), ("body:1", "TR/91-84", 5663), ("body:3", "E-15", 335)], defRefs := [] }
+theorem instr_11538_internal : internalFaults instr_11538 = [] := by decide
+theorem instr_11538_external : externalFaults chaptersFR instr_11538 = [("frontmatter", ""), ("frontmatter", "")] := by decide
+theorem instr_11538_defrefs : defRefFaults instr_11538 = [] := by decide
+
+def instr_11539 : Instr := { chapter := "TR/91-89", title := "Décret de remise visant les Indiens travaillant aux ponts", sections := [{ ctx := "body", label := "1", subs := [] }, { ctx := "body", label := "2", subs := ["def:Indien", "def:Loi", "def:ministre", "def:paye relative aux ponts"] }, { ctx := "body", label := "3", subs := [] }, { ctx := "body", label := "4", subs := ["ss:(1)", "ss:(2)"] }, { ctx := "body", label := "5", subs := [] }], defs := ["Indien", "Loi", "ministre", "paye relative aux ponts"], internalRefs := [], externalRefs := [("frontmatter", "F-11", 383), ("frontmatter", "F-11", 383), ("frontmatter", "TR/91-89", 5664), ("body:1", "TR/91-89", 5664), ("body:2", "I-5", 516), ("body:2", "I-3.3", 505)], defRefs := [] }
+theorem instr_11539_internal : internalFaults instr_11539 = [] := by decide
+theorem instr_11539_external : externalFaults chaptersFR instr_11539 = [] := by decide
+theorem instr_11539_defrefs : defRefFaults instr_11539 = [] := by decide
+
+def instr_11540 : Instr := { chapter := "TR/91-9", title := "Décret de remise visant les projets conjoints des gouvernements du Canada et des États-Unis", sections := [{ ctx := "body", label := "1", subs := [] }, { ctx := "body", label := "2", subs := ["def:droits", "def:fourniture", "def:immeuble", "def:Loi", "def:ministre", "def:service", "def:société d’État"] }, { ctx := "body", label := "3", subs := [] }, { ctx := "body", label := "4", subs := ["p:a)", "p:b)", "p:c)", "p:d)"] }], defs := ["droits", "fourniture", "immeuble", "Loi", "ministre", "service", "société d’État"], internalRefs := [], externalRefs := [("frontmatter", "F-11", 383), ("frontmatter", "F-11", 383), ("frontmatter", "", 5874), ("frontmatter", "gazette", 5874), ("body:1", "TR/91-9", 5665), ("body:2", "C-52.6", 259), ("body:2", "E-14", 333), ("body:2", "E-15", 335), ("body:2", "F-11", 383), ("body:4", "C-52.6", 259), ("body:4", "C-52.6", 259)], defRefs := [] }
+theorem instr_11540_internal : internalFaults instr_11540 = [] := by decide
+theorem instr_11540_external : externalFaults chaptersFR instr_11540 = [("frontmatter", ""), ("frontmatter", "gazette")] := by decide
+theorem instr_11540_defrefs : defRefFaults instr_11540 = [] := by decide
+
+def instr_11541 : Instr := { chapter := "TR/92-102", title := "Décret de remise visant les Indiens et les bandes dans certains établissements indiens", sections := [{ ctx := "body", label := "1", subs := [] }, { ctx := "body", label := "2", subs := ["def:bande", "def:établissement indien", "p:a)", "p:b)", "def:Indien", "def:réserve", "def:société désignée"] }, { ctx := "body", label := "3", subs := ["ss:(1)", "def:impôt", "def:Loi", "ss:(2)"] }, { ctx := "body", label := "4", subs := [] }, { ctx := "body", label := "5", subs := ["ss:(1)", "def:Loi", "def:taxe", "ss:(2)"] }, { ctx := "body", label := "6", subs := ["p:a)", "cont:", "p:b)"] }, { ctx := "body", label := "7", subs := ["p:a)", "cont:", "p:b)"] }, { ctx := "body", label := "8", subs := [] }], defs := ["bande", "établissement indien", "Indien", "réserve", "société désignée", "impôt", "Loi", "Loi", "taxe"], internalRefs := [], externalRefs := [("frontmatter", "F-11", 383), ("frontmatter", "F-11", 383), ("frontmatter", "", 5874), ("body:1", "TR/92-102", 5666), ("body:2", "I-5", 516), ("body:2", "I-5", 516), ("body:2", "", 5874), ("body:2", "I-5", 516), ("body:2", "I-5", 516), ("body:3", "I-3.3", 505), ("body:5", "E-15", 335)], defRefs := [] }
+theorem instr_11541_internal : internalFaults instr_11541 = [] := by decide
+theorem instr_11541_external : externalFaults chaptersFR instr_11541 = [("frontmatter", ""), ("body:2", "")] := by decide
+theorem instr_11541_defrefs : defRefFaults instr_11541 = [] := by decide
+
+def instr_11542 : Instr := { chapter := "TR/92-106", title := "Règles de procédure de la cour d’appel du Manitoba en matière criminelle", sections := [{ ctx := "body", label := "1", subs := ["ss:(1)", "ss:1 (2)", "def:document introductif d’instance", "def:juge", "def:juge de première instance", "def:registraire", "def:tribunal", "def:tribunal d’appel des poursuites sommaires"] }, { ctx := "body", label := "2", subs := [] }, { ctx := "body", label := "3", subs := ["ss:(1)", "p:a)", "p:b)", "p:c)", "p:d)", "p:e)", "p:f)", "p:g)", "p:h)", "p:i)", "p:j)", "p:k)", "p:l)", "cont:", "ss:3 (1.1)", "p:a)", "p:b)", "p:c)", "p:d)", "p:e)", "p:f)", "p:g)", "p:h)", "p:i)", "p:j)", "cont:", "ss:3 (2)"] }, { ctx := "body", label := "4", subs := ["ss:(1)", "ss:4 (2)"] }, { ctx := "body", label := "4.1", subs := ["ss:(1)", "p:a)", "p:b)", "ss:4.1 (2)"] }, { ctx := "body", label := "5", subs := ["ss:(1)", "ss:5 (2)"] }, { ctx := "body", label := "6", subs := ["ss:(1)", "p:a)", "p:b)", "ss:6 (2)"] }, { ctx := "body", label := "7", subs := ["ss:(1)", "ss:7 (2)", "p:a)", "p:b)", "p:c)", "ss:7 (3)"] }, { ctx := "body", label := "8", subs := [] }, { ctx := "body", label := "9", subs := [] }, { ctx := "body", label := "10", subs := [] }, { ctx := "body", label := "11", subs := ["ss:(1)", "p:a)", "p:b)", "ss:11 (2)", "ss:11 (3)", "ss:11 (4)", "p:a)", "p:b)", "ss:11 (5)", "ss:11 (6)"] }, { ctx := "body", label := "12", subs := [] }, { ctx := "body", label := "13", subs := [] }, { ctx := "body", label := "14", subs := [] }, { ctx := "body", label := "15", subs := [] }, { ctx := "body", label := "16", subs := ["p:a)", "p:b)"] }, { ctx := "body", label := "17", subs := ["ss:(1)", "ss:17 (2)"] }, { ctx := "body", label := "18", subs := ["ss:(1)", "p:a)", "p:b)", "ss:18 (1.1)", "ss:18 (2)", "ss:18 (3)", "p:a)", "p:b)", "ss:18 (4)", "ss:18 (5)", "p:a)", "p:b)", "p:c)", "p:d)", "p:e)", "ss:18 (6)", "ss:18 (7)"] }, { ctx := "body", label := "19", subs := ["p:a)", "p:b)"] }, { ctx := "body", label := "20", subs := ["ss:(1)", "p:a)", "p:b)", "ss:20 (2)"] }, { ctx := "body", label := "21", subs := ["p:a)", "p:b)"] }, { ctx := "body", label := "22", subs := [] }, { ctx := "body", label := "23", subs := ["ss:(1)", "ss:23 (2)", "p:a)", "p:b)", "p:c)"] }, { ctx := "body", label := "24", subs := [] }, { ctx := "body", label := "25", subs := ["ss:(1)", "ss:25 (2)", "ss:25 (3)", "ss:25 (4)", "p:a)", "p:b)", "p:c)"] }, { ctx := "body", label := "26", subs := ["p:a)", "p:b)"] }, { ctx := "body", label := "27", subs := [] }, { ctx := "body", label := "28", subs := [] }, { ctx := "body", label := "29", subs := [] }, { ctx := "body", label := "30", subs := [] }, { ctx := "body", label := "31", subs := [] }, { ctx := "body", label := "32", subs := [] }, { ctx := "body", label := "33", subs := [] }, { ctx := "body", label := "34", subs := ["ss:(1)", "ss:34 (2)"] }, { ctx := "body", label := "35", subs := ["ss:(1)", "ss:35 (2)"] }, { ctx := "body", label := "36", subs := ["ss:(1)", "ss:36 (2)"] }, { ctx := "body", label := "37", subs := [] }, { ctx := "body", label := "38", subs := [] }, { ctx := "body", label := "39", subs := [] }, { ctx := "body", label := "40", subs := [] }, { ctx := "body", label := "41", subs := [] }, { ctx := "body", label := "42", subs := [] }, { ctx := "body", label := "43", subs := [] }, { ctx := "body", label := "43.1", subs := [] }, { ctx := "body", label := "44", subs := [] }, { ctx := "body", label := "45", subs := [] }, { ctx := "body", label := "46", subs := [] }, { ctx := "body", label := "47", subs := [] }], defs := ["document introductif d’instance", "juge", "juge de première instance", "registraire", "tribunal", "tribunal d’appel des poursuites sommaires"], internalRefs := [], externalRefs := [("frontmatter", "C-46", 244), ("frontmatter", "C-46", 244), ("frontmatter", "gazette", 5874), ("body:1", "C-46", 244), ("body:7", "C-46", 244), ("body:7", "C-46", 244), ("body:8", "C-46", 244), ("body:11", "C-46", 244), ("body:12", "C-46", 244), ("body:14", "", 5874), ("body:14", "F-27", 399), ("body:16", "C-46", 244), ("body:22", "", 5874), ("body:27", "", 5874), ("body:44", "const", 5874), ("body:45", "", 5874), ("body:46", "", 5874), ("body:46", "C-46", 244)], defRefs := [] }
+theorem instr_11542_internal : internalFaults instr_11542 = [] := by decide
+theorem instr_11542_external : externalFaults chaptersFR instr_11542 = [("frontmatter", "gazette"), ("body:14", ""), ("body:22", ""), ("body:27", ""), ("body:44", "const"), ("body:45", ""), ("body:46", "")] := by decide
+theorem instr_11542_defrefs : defRefFaults instr_11542 = [] := by decide
+
+def instr_11543 : Instr := { chapter := "TR/92-107", title := "Décret attribuant au ministre de l’Environnement l’administration, la gestion et la surveillance de certaines terres publiques", sections := [], defs := [], internalRefs := [], externalRefs := [("frontmatter", "W-9", 953), ("frontmatter", "", 5874)], defRefs := [] }
+theorem instr_11543_internal : internalFaults instr_11543 = [] := by decide
+theorem instr_11543_external : externalFaults chaptersFR instr_11543 = [("frontmatter", "")] := by decide
+theorem instr_11543_defrefs : defRefFaults instr_11543 = [] := by decide
+
+def instr_11544 : Instr := { chapter := "TR/92-109", title := "Décret avisant que la Convention sur l’échange de renseignements fiscaux entre le Canada et les États-Unis Mexicains est entrée en vigueur le 27 avril 1992", sections := [], defs := [], internalRefs := [], externalRefs := [("frontmatter", "C-6.87", 281), ("frontmatter", "Z-02", 970), ("frontmatter", "C-6.87", 281)], defRefs := [] }
+theorem instr_11544_internal : internalFaults instr_11544 = [] := by decide
+theorem instr_11544_external : externalFaults chaptersFR instr_11544 = [] := by decide
+theorem instr_11544_defrefs : defRefFaults instr_11544 = [] := by decide
+
+def instr_11545 : Instr := { chapter := "TR/92-110", title := "Décret avisant que la Convention en matière d’impôts entre le Canada et les États-Unis Mexicains est entrée en vigueur le 11 mai 1992", sections := [], defs := [], internalRefs := [], externalRefs := [("frontmatter", "", 5874), ("frontmatter", "Z-02", 970), ("frontmatter", "", 5874)], defRefs := [] }
+theorem instr_11545_internal : internalFaults instr_11545 = [] := by decide
+theorem instr_11545_external : externalFaults chaptersFR instr_11545 = [("frontmatter", ""), ("frontmatter", "")] := by decide
+theorem instr_11545_defrefs : defRefFaults instr_11545 = [] := by decide
+
+def instr_11546 : Instr := { chapter := "TR/92-111", title := "Décret soustrayant certaines terres à l’aliénation (l’inlet Fry du lac Contwoyto, T.N.-O.)", sections := [], defs := [], internalRefs := [], externalRefs := [("frontmatter", "T-7", 908), ("frontmatter", "T-7", 908), ("frontmatter", "C.R.C., ch. 1527", 1183), ("frontmatter", "", 5874), ("frontmatter", "", 5874), ("frontmatter", "C.R.C., ch. 1525", 1181), ("frontmatter", "T-7", 908), ("frontmatter", "C.R.C., ch. 1525", 1181), ("frontmatter", "C.R.C., ch. 1518", 1174), ("frontmatter", "C.R.C., ch. 1527", 1183), ("frontmatter", "C-8.5", 296), ("frontmatter", "C.R.C., ch. 1522", 1178), ("frontmatter", "C.R.C., ch. 1523", 1179)], defRefs := [] }
+theorem instr_11546_internal : internalFaults instr_11546 = [] := by decide
+theorem instr_11546_external : externalFaults chaptersFR instr_11546 = [("frontmatter", ""), ("frontmatter", "")] := by decide
+theorem instr_11546_defrefs : defRefFaults instr_11546 = [] := by decide
+
+def instr_11547 : Instr := { chapter := "TR/92-119", title := "Décret sur la renonciation des terres réservées à la Couronne (Hay River, T.N.-O.)", sections := [], defs := [], internalRefs := [], externalRefs := [("frontmatter", "T-7", 908), ("frontmatter", "T-7", 908)], defRefs := [] }
+theorem instr_11547_internal : internalFaults instr_11547 = [] := by decide
+theorem instr_11547_external : externalFaults chaptersFR instr_11547 = [] := by decide
+theorem instr_11547_defrefs : defRefFaults instr_11547 = [] := by decide
+
+def instr_11548 : Instr := { chapter := "TR/92-131", title := "Décret sur les mensurations et autres opérations de dactyloscopie, de palmiscopie et de photographie", sections := [], defs := [], internalRefs := [], externalRefs := [("frontmatter", "I-1", 477), ("frontmatter", "I-1", 477), ("frontmatter", "I-1", 477)], defRefs := [] }
+theorem instr_11548_internal : internalFaults instr_11548 = [] := by decide
+theorem instr_11548_external : externalFaults chaptersFR instr_11548 = [] := by decide
+theorem instr_11548_defrefs : defRefFaults instr_11548 = [] := by decide
+
+def instr_11549 : Instr := { chapter := "TR/92-133", title := "Tarif des honoraires référendaires (Règles électorales spéciales)", sections := [{ ctx := "body", label := "1", subs := [] }, { ctx := "body", label := "2", subs := [] }], defs := [], internalRefs := [], externalRefs := [("frontmatter", "E-2.01", 341), ("frontmatter", "R-4.7", 790), ("frontmatter", "R-4.7", 790), ("frontmatter", "R-4.7", 790), ("frontmatter", "TR/92-133", 5674), ("frontmatter", "gazette", 5874), ("body:1", "TR/92-133", 5674), ("body:2", "DORS/78-148", 3250), ("sch1:", "DORS/78-148", 3250)], defRefs := [] }
+theorem instr_11549_internal : internalFaults instr_11549 = [] := by decide
+theorem instr_11549_external : externalFaults chaptersFR instr_11549 = [("frontmatter", "gazette")] := by decide
+theorem instr_11549_defrefs : defRefFaults instr_11549 = [] := by decide
+
+def instr_11550 : Instr := { chapter := "TR/92-139", title := "Décret soustrayant certaines terres à l’aliénation (nord et sud de Baffin, est et ouest de Kitikmeot et Keewatin, T.N.-O.)", sections := [], defs := [], internalRefs := [], externalRefs := [("frontmatter", "T-7", 908), ("frontmatter", "T-7", 908), ("frontmatter", "gazette", 5874), ("frontmatter", "gazette", 5874), ("frontmatter", "gazette", 5874), ("frontmatter", "", 5874), ("frontmatter", "C.R.C., ch. 1525", 1181), ("frontmatter", "T-7", 908), ("frontmatter", "C.R.C., ch. 1525", 1181), ("frontmatter", "C.R.C., ch. 1518", 1174), ("frontmatter", "C.R.C., ch. 1527", 1183), ("frontmatter", "C-8.5", 296), ("frontmatter", "C.R.C., ch. 1522", 1178), ("frontmatter", "C.R.C., ch. 1523", 1179), ("sch1p0:", "", 5874), ("sch2p0:", "", 5874), ("sch3:", "", 5874), ("sch5p0:", "", 5874), ("sch5p0:", "", 5874), ("sch6p0:", "", 5874), ("sch6p0:", "", 5874), ("sch6p0:", "", 5874), ("sch6p0:", "", 5874), ("sch7p0:", "", 5874), ("sch7p0:", "", 5874)], defRefs := [] }
+theorem instr_11550_internal : internalFaults instr_11550 = [] := by decide
+theorem instr_11550_external : externalFaults chaptersFR instr_11550 = [("frontmatter", "gazette"), ("frontmatter", "gazette"), ("frontmatter", "gazette"), ("frontmatter", ""), ("sch1p0:", ""), ("sch2p0:", ""), ("sch3:", ""), ("sch5p0:", ""), ("sch5p0:", ""), ("sch6p0:", ""), ("sch6p0:", ""), ("sch6p0:", ""), ("sch6p0:", ""), ("sch7p0:", ""), ("sch7p0:", "")] := by decide
+theorem instr_11550_defrefs : defRefFaults instr_11550 = [] := by decide
+
+def instr_11551 : Instr := { chapter := "TR/92-147", title := "Décret autorisant le ministre de l’Agriculture à prescrire des frais", sections := [], defs := [], internalRefs := [], externalRefs := [("frontmatter", "F-11", 383), ("frontmatter", "F-11", 383)], defRefs := [] }
+theorem instr_11551_internal : internalFaults instr_11551 = [] := by decide
+theorem instr_11551_external : externalFaults chaptersFR instr_11551 = [] := by decide
+theorem instr_11551_defrefs : defRefFaults instr_11551 = [] := by decide
+
+def instr_11552 : Instr := { chapter := "TR/92-158", title := "Décret sur la distribution des mises à jour de la codification à feuilles mobiles des Lois du Canada", sections := [{ ctx := "body", label := "1", subs := [] }, { ctx := "body", label := "2", subs := [] }], defs := [], internalRefs := [], externalRefs := [("frontmatter", "S-20", 845), ("frontmatter", "Z-0.91", 967)], defRefs := [] }
+theorem instr_11552_internal : internalFaults instr_11552 = [] := by decide
+theorem instr_11552_external : externalFaults chaptersFR instr_11552 = [] := by decide
+theorem instr_11552_defrefs : defRefFaults instr_11552 = [] := by decide
+
+def instr_11553 : Instr := { chapter := "TR/92-168", title := "Décret transférant à la Commission de l’emploi et de l’immigration du Canada la responsabilité du Secteur des affaires consulaires, immigration et des passeports et les sections d’immigration des Directions des programmes du ministère des affaires extérieures", sections := [], defs := [], internalRefs := [], externalRefs := [("frontmatter", "P-34", 752), ("frontmatter", "P-34", 752)], defRefs := [] }
+theorem instr_11553_internal : internalFaults instr_11553 = [] := by decide
+theorem instr_11553_external : externalFaults chaptersFR instr_11553 = [] := by decide
+theorem instr_11553_defrefs : defRefFaults instr_11553 = [] := by decide
+
+def instr_11554 : Instr := { chapter := "TR/92-169", title := "Décret mettant en activité de service des membres des Forces canadiennes (Somalie)", sections := [], defs := [], internalRefs := [], externalRefs := [("frontmatter", "N-5", 664), ("frontmatter", "N-5", 664)], defRefs := [] }
+theorem instr_11554_internal : internalFaults instr_11554 = [] := by decide
+theorem instr_11554_external : externalFaults chaptersFR instr_11554 = [] := by decide
+theorem instr_11554_defrefs : defRefFaults instr_11554 = [] := by decide
+
+def instr_11555 : Instr := { chapter := "TR/92-180", title := "Proclamation soumettant un référendum relatif à la Constitution du Canada", sections := [], defs := [], internalRefs := [], externalRefs := [("frontmatter", "R-4.7", 790), ("frontmatter", "R-4.7", 790)], defRefs := [] }
+theorem instr_11555_internal : internalFaults instr_11555 = [] := by decide
+theorem instr_11555_external : externalFaults chaptersFR instr_11555 = [] := by decide
+theorem instr_11555_defrefs : defRefFaults instr_11555 = [] := by decide
+
+def instr_11556 : Instr := { chapter := "TR/92-181", title := "Décret autorisant l’émission des brefs référendaires", sections := [], defs := [], internalRefs := [], externalRefs := [("frontmatter", "R-4.7", 790), ("frontmatter", "R-4.7", 790), ("frontmatter", "R-4.7", 790)], defRefs := [] }
+theorem instr_11556_internal : internalFaults instr_11556 = [] := by decide
+theorem instr_11556_external : externalFaults chaptersFR instr_11556 = [] := by decide
+theorem instr_11556_defrefs : defRefFaults instr_11556 = [] := by decide
+
+def instr_11557 : Instr := { chapter := "TR/92-2", title := "Nouveau-Brunswick — Règle 64 régissant les appels contre des déclarations sommaires de culpabilité relativement aux appels contre les déclarations sommaires de culpabilité devant la Cour du Banc de la Reine", sections := [], defs := [], internalRefs := [], externalRefs := [("frontmatter", "C-46", 244), ("frontmatter", "C-46", 244), ("frontmatter", "", 5874), ("frontmatter", "gazette", 5874), ("frontmatter", "", 5874), ("sch1:", "C-46", 244), ("sch1:", "", 5874), ("sch1:", "C-46", 244), ("sch1:", "", 5874), ("sch1:", "", 5874), ("sch1:", "C-46", 244), ("sch1:", "", 5874), ("sch1:", "C-46", 244), ("sch1:", "C-46", 244), ("sch1:", "C-46", 244), ("sch1:", "C-46", 244), ("sch1:", "C-46", 244), ("sch1:", "Y-1", 957), ("sch1:", "Y-1", 957), ("sch1:", "C-46", 244)], defRefs := [] }
+theorem instr_11557_internal : internalFaults instr_11557 = [] := by decide
+theorem instr_11557_external : externalFaults chaptersFR instr_11557 = [("frontmatter", ""), ("frontmatter", "gazette"), ("frontmatter", ""), ("sch1:", ""), ("sch1:", ""), ("sch1:", ""), ("sch1:", "")] := by decide
+theorem instr_11557_defrefs : defRefFaults instr_11557 = [] := by decide
+
+def instr_11558 : Instr := { chapter := "TR/92-202", title := "Décret de remise visant les importations de certaines sociétés de services de traitement (TPS)", sections := [{ ctx := "body", label := "1", subs := [] }, { ctx := "body", label := "2", subs := ["def:importateur", "def:traitement"] }, { ctx := "body", label := "3", subs := ["p:a)", "p:b)"] }, { ctx := "body", label := "4", subs := ["p:a)", "p:b)", "p:c)"] }, { ctx := "body", label := "5", subs := ["p:a)", "p:b)"] }], defs := ["importateur", "traitement"], internalRefs := [], externalRefs := [("frontmatter", "F-11", 383), ("frontmatter", "F-11", 383), ("frontmatter", "", 5874), ("body:1", "TR/92-202", 5683), ("body:3", "E-15", 335), ("body:4", "C-52.6", 259), ("body:4", "E-15", 335)], defRefs := [] }
+theorem instr_11558_internal : internalFaults instr_11558 = [] := by decide
+theorem instr_11558_external : externalFaults chaptersFR instr_11558 = [("frontmatter", "")] := by decide
+theorem instr_11558_defrefs : defRefFaults instr_11558 = [] := by decide
+
+def instr_11559 : Instr := { chapter := "TR/92-205", title := "Décret sur la renonciation aux terres réservées à la Couronne (Grand lac des Esclaves, T.N.-O.)", sections := [], defs := [], internalRefs := [], externalRefs := [("frontmatter", "T-7", 908), ("frontmatter", "T-7", 908)], defRefs := [] }
+theorem instr_11559_internal : internalFaults instr_11559 = [] := by decide
+theorem instr_11559_external : externalFaults chaptersFR instr_11559 = [] := by decide
+theorem instr_11559_defrefs : defRefFaults instr_11559 = [] := by decide
+
+def instr_11560 : Instr := { chapter := "TR/92-209", title := "Décret de remise sur l’équipement d’entretien d’aéronefs étrangers (1992)", sections := [{ ctx := "body", label := "1", subs := [] }, { ctx := "body", label := "2", subs := [] }, { ctx := "body", label := "3", subs := ["p:a)", "p:b)"] }], defs := [], internalRefs := [], externalRefs := [("frontmatter", "F-11", 383), ("frontmatter", "E-15", 335), ("frontmatter", "F-11", 383), ("frontmatter", "", 5874), ("frontmatter", "TR/92-209", 5685), ("frontmatter", "E-15", 335), ("body:1", "TR/92-209", 5685), ("body:2", "C-54.011", 262), ("body:3", "E-15", 335)], defRefs := [] }
+theorem instr_11560_internal : internalFaults instr_11560 = [] := by decide
+theorem instr_11560_external : externalFaults chaptersFR instr_11560 = [("frontmatter", "")] := by decide
+theorem instr_11560_defrefs : defRefFaults instr_11560 = [] := by decide
+
+def instr_11561 : Instr := { chapter := "TR/92-210", title := "Décret de remise visant les forces étrangères présentes au Canada (partie IX de la Loi sur la taxe d’accise)", sections := [{ ctx := "body", label := "1", subs := [] }, { ctx := "body", label := "2", subs := ["def:exercice", "def:force étrangère présente au Canada", "def:fourniture", "def:immeuble", "def:service", "def:taxe"] }, { ctx := "body", label := "3", subs := [] }, { ctx := "body", label := "4", subs := ["p:a)", "sp:(i)", "sp:(ii)", "p:b)", "p:c)"] }], defs := ["exercice", "force étrangère présente au Canada", "fourniture", "immeuble", "service", "taxe"], internalRefs := [], externalRefs := [("frontmatter", "F-11", 383), ("frontmatter", "F-11", 383), ("frontmatter", "TR/92-210", 5686), ("body:1", "TR/92-210", 5686), ("body:2", "V-2", 927), ("body:2", "E-15", 335), ("body:2", "E-15", 335), ("body:2", "E-15", 335), ("body:2", "E-15", 335)], defRefs := [] }
+theorem instr_11561_internal : internalFaults instr_11561 = [] := by decide
+theorem instr_11561_external : externalFaults chaptersFR instr_11561 = [] := by decide
+theorem instr_11561_defrefs : defRefFaults instr_11561 = [] := by decide
+
+def instr_11562 : Instr := { chapter := "TR/92-222", title := "Décret no 2 mettant en activité de service des membres des Forces canadiennes (Somalie)", sections := [], defs := [], internalRefs := [], externalRefs := [("frontmatter", "N-5", 664), ("frontmatter", "N-5", 664)], defRefs := [] }
+theorem instr_11562_internal : internalFaults instr_11562 = [] := by decide
+theorem instr_11562_external : externalFaults chaptersFR instr_11562 = [] := by decide
+theorem instr_11562_defrefs : defRefFaults instr_11562 = [] := by decide
+
+def instr_11563 : Instr := { chapter := "TR/92-228", title := "Décret transférant au ministre des Communications, les attributions et la responsabilité de la Direction des expositions internationales", sections := [], defs := [], internalRefs := [], externalRefs := [("frontmatter", "P-34", 752), ("frontmatter", "P-34", 752)], defRefs := [] }
+theorem instr_11563_internal : internalFaults instr_11563 = [] := by decide
+theorem instr_11563_external : externalFaults chaptersFR instr_11563 = [] := by decide
+theorem instr_11563_defrefs : defRefFaults instr_11563 = [] := by decide
+
+def instr_11564 : Instr := { chapter := "TR/92-28", title := "Décret de remise d’impôts sur le revenu et de cotisations RPC visant l’équipement agricole", sections := [{ ctx := "body", label := "1", subs := [] }, { ctx := "body", label := "2", subs := ["def:contribuable", "def:cotisations RPC", "def:impôts", "def:Loi", "def:valeur de reprise"] }, { ctx := "body", label := "3", subs := ["p:a)", "p:b)"] }, { ctx := "body", label := "4", subs := ["p:a)", "sp:(i)", "contp:", "sp:(ii)", "p:b)"] }], defs := ["contribuable", "cotisations RPC", "impôts", "Loi", "valeur de reprise"], internalRefs := [], externalRefs := [("frontmatter", "F-11", 383), ("frontmatter", "F-11", 383), ("frontmatter", "TR/92-28", 5689), ("body:1", "TR/92-28", 5689), ("body:2", "C-8", 298), ("body:2", "I-3.3", 505)], defRefs := [] }
+theorem instr_11564_internal : internalFaults instr_11564 = [] := by decide
+theorem instr_11564_external : externalFaults chaptersFR instr_11564 = [] := by decide
+theorem instr_11564_defrefs : defRefFaults instr_11564 = [] := by decide
 
 end CaLaw.Gen

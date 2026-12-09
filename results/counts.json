@@ -5,28 +5,52 @@
   "fr-acts": 973,
   "fr-regs": 4901
  },
- "sections": 266332,
- "subdivisions": 987199,
- "internalRefs": 56622,
- "externalRefs": 137694,
- "defRefs": 13322,
+ "sections": 269084,
+ "subdivisions": 972401,
+ "internalRefs": 49037,
+ "externalRefs": 125328,
+ "defRefs": 12334,
+ "blockSections": 9568,
+ "blockRefs": {
+  "internal": 4529,
+  "external": 9821,
+  "defref": 906
+ },
+ "tableRefs": {
+  "total": 2871,
+  "unresolved": 1179
+ },
+ "urlRefs": 102,
+ "quotedSections": 670,
+ "quotedRefs": {
+  "internal": 0,
+  "external": 2443,
+  "defref": 82
+ },
+ "tombstoneSections": 38739,
+ "refsToTombstones": 149,
+ "crossRefs": {
+  "resolves": 189
+ },
+ "defRefsInMarginalNotes": 2352,
  "faults": {
-  "internal": 2652,
-  "external": 30537,
-  "defRefs": 10441,
-  "externalMissingLink": 25439,
-  "duplicates": 840,
+  "internal": 101,
+  "external": 28180,
+  "defRefs": 5631,
+  "externalMissingLink": 23964,
+  "duplicates": 6,
   "externalBreakdown": {
-   "missingLink": 25439,
-   "gazette": 4354,
-   "const": 542,
-   "notInIndex": 202
+   "missingLink": 23964,
+   "gazette": 3653,
+   "const": 532,
+   "notInIndex": 31
   }
  },
- "divergences": 3329,
- "shards": 128,
+ "divergences": 13,
+ "taggingGaps": 1232,
+ "shards": 125,
  "plaintextRefs": {
-  "unit": "F1 plain-text references (executable check, tools/find-plaintext-refs.py)",
+  "unit": "F1 plain-text references",
   "total_citations": 366678,
   "by_lang": {
    "en": 183400,
@@ -37,9 +61,9 @@
    "bare": 242016
   },
   "by_status": {
-   "ok": 252116,
+   "ok": 252916,
    "unresolved": 101969,
-   "fault": 12593
+   "fault": 11793
   },
   "by_lang_kind": {
    "en-named": 61631,
@@ -48,44 +72,142 @@
    "fr-bare": 120247
   },
   "by_lang_status": {
-   "en-ok": 129387,
+   "en-ok": 129824,
    "en-unresolved": 47872,
-   "en-fault": 6141,
-   "fr-ok": 122729,
+   "en-fault": 5704,
+   "fr-ok": 123092,
    "fr-unresolved": 54097,
-   "fr-fault": 6452
+   "fr-fault": 6089
   },
-  "faults": 12593,
+  "faults": 11793,
   "precision_sample": {
    "seed": 20261208,
    "sample_size": 240,
    "judged": 240,
    "true_positives": 232,
    "false_positives": 8,
-   "precision": 0.9666666666666667,
+   "precision": 0.9667,
    "bar": 0.95,
-   "outcome": "merged"
+   "outcome": "merged",
+   "note": "Judged sample restored after the rescan on the corrected model: all 240 sampled citations are still found (0 missing) and 6 changed status. The precision measurement stands."
   }
  },
  "defRefsFamily": {
   "unit": "F2 definition family scope (executable check, tools/family-defs.py)",
-  "local_scope_kernel_proved": 10441,
-  "family_scope_executable": 9499,
-  "drop": 942,
-  "breakdown_family": {
-   "en-acts": 2045,
-   "en-regs": 1142,
-   "fr-acts": 4080,
-   "fr-regs": 2232,
-   "en": 3187,
-   "fr": 6312,
-   "acts": 6125,
-   "regs": 3374
+  "scope_local": {
+   "definition": "term defined in the same instrument",
+   "layer": "kernel-proved (Gen/ theorems, by decide)",
+   "faults": 5631,
+   "file": "results/faults-defRefs.csv",
+   "recomputed_from_cache_matches_proved_file": true
   },
-  "family_map_coverage": {
-   "en_regs_mapped": 4764,
-   "fr_regs_mapped": 4772,
-   "regs_total_per_language": 4901
+  "scope_family": {
+   "definition": "term defined anywhere in the instrument's Act family (enabling Act plus all regulations made under it, same language)",
+   "layer": "executable check, no Lean shards",
+   "faults": 4315,
+   "file": "results/faults-defRefs-family.csv"
+  },
+  "drop": 1316,
+  "breakdown_local": {
+   "en-acts": 1438,
+   "en-regs": 1299,
+   "fr-acts": 1487,
+   "fr-regs": 1407,
+   "en": 2737,
+   "fr": 2894,
+   "acts": 2925,
+   "regs": 2706,
+   "total": 5631
+  },
+  "breakdown_family": {
+   "en-acts": 1285,
+   "en-regs": 773,
+   "fr-acts": 1358,
+   "fr-regs": 899,
+   "en": 2058,
+   "fr": 2257,
+   "acts": 2643,
+   "regs": 1672,
+   "total": 4315
+  },
+  "family_map": {
+   "evidence": "EnablingAuthority element in the regulation's Identification block of the LIMS XML: XRefExternal link attribute matched to the same language's Act chapters with the generator's canon(); XRefExternal without a link matched by normalised Act title; OtherAuthority means no statutory enabling Act",
+   "coverage": {
+    "en": {
+     "regs_total": 4901,
+     "mapped_by_link": 4762,
+     "mapped_by_link_to_regulation_only": 0,
+     "mapped_by_title_only": 2,
+     "named_act_not_in_index": 84,
+     "other_authority_only": 53,
+     "no_enabling_authority_found": 0,
+     "with_link_to_regulation": 1
+    },
+    "fr": {
+     "regs_total": 4901,
+     "mapped_by_link": 4771,
+     "mapped_by_link_to_regulation_only": 0,
+     "mapped_by_title_only": 1,
+     "named_act_not_in_index": 76,
+     "other_authority_only": 53,
+     "no_enabling_authority_found": 0,
+     "with_link_to_regulation": 1
+    }
+   },
+   "families": {
+    "en": {
+     "acts_total": 973,
+     "acts_with_regulations": 445,
+     "largest_act_family_instruments": 557,
+     "regulations_mapped": 4764,
+     "regulations_unmapped_family_of_one": 137
+    },
+    "fr": {
+     "acts_total": 973,
+     "acts_with_regulations": 445,
+     "largest_act_family_instruments": 558,
+     "regulations_mapped": 4772,
+     "regulations_unmapped_family_of_one": 129
+    }
+   }
+  },
+  "what_remains": {
+   "mechanical_classification_all_survivors": {
+    "defined_in_another_family": 2979,
+    "defined_nowhere_in_language": 1336
+   },
+   "mechanical_by_lang": {
+    "en": {
+     "defined_in_another_family": 1532,
+     "defined_nowhere_in_language": 526
+    },
+    "fr": {
+     "defined_in_another_family": 1447,
+     "defined_nowhere_in_language": 810
+    }
+   },
+   "sample": {
+    "seed": 20261208,
+    "per_lang": 20,
+    "size": 40,
+    "file": "results/f2-remains-sample.csv"
+   },
+   "sample_hand_classification": {
+    "judged": 40,
+    "by_class": {
+     "defined_in_other_act": 24,
+     "defined_in_family_uncounted_form": 14,
+     "defined_nowhere_found": 1,
+     "plain_language_use": 1
+    },
+    "file": "results/f2-remains-verdicts.json",
+    "classes": {
+     "defined_in_other_act": "defined-term use; the text itself points to a definition in a different Act or instrument (incorporation by reference)",
+     "defined_in_family_uncounted_form": "the term is defined in the same instrument or its Act family, in a form the tag-based def extraction does not count: a definition stated in a section or subsection rather than a Definition element, or a different string form of the term",
+     "defined_nowhere_found": "defined-term use; no definition found anywhere in federal law in this language",
+     "plain_language_use": "the words are used in their ordinary sense, not as a defined term"
+    }
+   }
   }
  },
  "f3": {

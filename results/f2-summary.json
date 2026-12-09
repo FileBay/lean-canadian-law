@@ -3,38 +3,38 @@
  "scope_local": {
   "definition": "term defined in the same instrument",
   "layer": "kernel-proved (Gen/ theorems, by decide)",
-  "faults": 10441,
+  "faults": 5631,
   "file": "results/faults-defRefs.csv",
   "recomputed_from_cache_matches_proved_file": true
  },
  "scope_family": {
   "definition": "term defined anywhere in the instrument's Act family (enabling Act plus all regulations made under it, same language)",
   "layer": "executable check, no Lean shards",
-  "faults": 9499,
+  "faults": 4315,
   "file": "results/faults-defRefs-family.csv"
  },
- "drop": 942,
+ "drop": 1316,
  "breakdown_local": {
-  "en-acts": 2212,
-  "en-regs": 1804,
-  "fr-acts": 4103,
-  "fr-regs": 2322,
-  "en": 4016,
-  "fr": 6425,
-  "acts": 6315,
-  "regs": 4126,
-  "total": 10441
+  "en-acts": 1438,
+  "en-regs": 1299,
+  "fr-acts": 1487,
+  "fr-regs": 1407,
+  "en": 2737,
+  "fr": 2894,
+  "acts": 2925,
+  "regs": 2706,
+  "total": 5631
  },
  "breakdown_family": {
-  "en-acts": 2045,
-  "en-regs": 1142,
-  "fr-acts": 4080,
-  "fr-regs": 2232,
-  "en": 3187,
-  "fr": 6312,
-  "acts": 6125,
-  "regs": 3374,
-  "total": 9499
+  "en-acts": 1285,
+  "en-regs": 773,
+  "fr-acts": 1358,
+  "fr-regs": 899,
+  "en": 2058,
+  "fr": 2257,
+  "acts": 2643,
+  "regs": 1672,
+  "total": 4315
  },
  "family_map": {
   "evidence": "EnablingAuthority element in the regulation's Identification block of the LIMS XML: XRefExternal link attribute matched to the same language's Act chapters with the generator's canon(); XRefExternal without a link matched by normalised Act title; OtherAuthority means no statutory enabling Act",
@@ -79,17 +79,17 @@
  },
  "what_remains": {
   "mechanical_classification_all_survivors": {
-   "defined_in_another_family": 2945,
-   "defined_nowhere_in_language": 6554
+   "defined_in_another_family": 2979,
+   "defined_nowhere_in_language": 1336
   },
   "mechanical_by_lang": {
    "en": {
-    "defined_in_another_family": 2016,
-    "defined_nowhere_in_language": 1171
+    "defined_in_another_family": 1532,
+    "defined_nowhere_in_language": 526
    },
    "fr": {
-    "defined_in_another_family": 929,
-    "defined_nowhere_in_language": 5383
+    "defined_in_another_family": 1447,
+    "defined_nowhere_in_language": 810
    }
   },
   "sample": {

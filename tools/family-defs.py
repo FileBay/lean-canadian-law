@@ -339,11 +339,11 @@ def main():
     for g in groups:
         for r in cache[g]:
             dset = set(r["defs"])
-            for site, term in r["defRefs"]:
+            for site, term, *_ in r["defRefs"]:
                 if term not in dset:
                     local_rows.append((g, r["chapter"], site, term))
     with open(LOCAL_CSV, newline="", encoding="utf-8") as f:
-        proved = [tuple(row) for row in csv.reader(f)][1:]
+        proved = [tuple(row[:4]) for row in csv.reader(f)][1:]
     assert sorted(local_rows) == sorted(proved), \
         "recomputed local faults do not match faults-defRefs.csv"
     local_count = len(local_rows)
@@ -399,7 +399,7 @@ def main():
     for g in groups:
         for r in cache[g]:
             fdefs = family_defs[(g, r["chapter"])]
-            for site, term in r["defRefs"]:
+            for site, term, *_ in r["defRefs"]:
                 if term not in fdefs:
                     family_rows.append((g, r["chapter"], site, term))
     family_rows.sort()

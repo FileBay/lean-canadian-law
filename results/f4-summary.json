@@ -1,0 +1,37 @@
+{
+ "unit": "F4 fault tracing (citing provision's amendment record; tier A verified in the amending Act's text, tier B attributed, tier C untraced)",
+ "total": 5763,
+ "by_class": {
+  "internal": {
+   "total": 101,
+   "tier_A_verified": 5,
+   "tier_B_attributed": 47,
+   "tier_C_untraced": 49,
+   "pct_verified": 5.0,
+   "pct_attributed_or_better": 51.5
+  },
+  "external": {
+   "total": 31,
+   "tier_A_verified": 0,
+   "tier_B_attributed": 27,
+   "tier_C_untraced": 4,
+   "pct_verified": 0.0,
+   "pct_attributed_or_better": 87.1
+  },
+  "defref": {
+   "total": 5631,
+   "tier_A_verified": 804,
+   "tier_B_attributed": 4377,
+   "tier_C_untraced": 450,
+   "pct_verified": 14.3,
+   "pct_attributed_or_better": 92.0
+  }
+ },
+ "overall": {
+  "tier_A_verified": 809,
+  "tier_B_attributed": 4451,
+  "tier_C_untraced": 503,
+  "pct_verified": 14.0,
+  "pct_attributed_or_better": 91.3
+ }
+}

@@ -28,8 +28,12 @@ XML. They are not typed by hand. Full machine-readable counts:
 - Instruments: 11,748
   - English: 973 Acts, 4,901 regulations
   - French: 973 Acts, 4,901 regulations
-- Sections: 266,332 (133,169 English, 133,163 French)
-- Subdivisions: 987,199 (subsections, paragraphs, subparagraphs,
+- Sections: 269,084 (134,545 English, 134,539 French)
+  - Of these, 38,739 are repealed placeholders: sections whose
+    whole text is a repeal note. They are counted, and stated
+    here, because a reader should know how much of the count
+    is live law (230,345 sections).
+- Subdivisions: 972,401 (subsections, paragraphs, subparagraphs,
   clauses, subclauses, and definitions)
 - Constitution, from a separate source (see Sources):
   - Constitution Act, 1867: 155 sections
@@ -37,10 +41,27 @@ XML. They are not typed by hand. Full machine-readable counts:
   - Constitution Act, 1982: 65 sections, of which Part I is the
     Canadian Charter of Rights and Freedoms (sections 1 to 34,
     plus 16.1)
-- Cross-references checked: 207,638
-  - Internal (same instrument): 56,622
-  - External (another instrument): 137,694
-  - Definition references: 13,322
+- Cross-references checked: 186,888
+  - Internal (same instrument): 49,037. The tagged internal
+    total is 49,226; 189 of them name another instrument in
+    their own provision's text and are attributed to that
+    instrument instead (see Results, cross-instrument
+    references).
+  - External (another instrument): 125,328
+  - Definition references: 12,334
+- Recorded separately, not counted above: 9,568 sections and
+  15,256 references inside Related Provisions and Amendments
+  Not in Force blocks (they reprint other Acts' text; see
+  Corrections), 670 sections and 2,525 references inside
+  quoted or annexed text (a provision's adapted or amended
+  form, and treaties annexed to their bringing-into-force
+  orders), 2,871 internal references inside tables, and
+  102 web-address links.
+
+These numbers were corrected on Dec 8, 2026. The first
+published numbers were wrong in ways that matter; see
+[Corrections](CORRECTIONS.md) for the old and new figures side
+by side and what was wrong in the model.
 
 ## How the checking works
 
@@ -103,7 +124,7 @@ Three layers, in order.
      only; the kernel-proved local-scope results stand as they
      are and are not changed by it.
 
-Generated Lean is sharded: 128 files under `Gen/`, grouped so each
+Generated Lean is sharded: 125 files under `Gen/`, grouped so each
 file checks on a machine with 6 GB of memory. The United States
 build needed about 30 GB in one build. Here, `tools/build-all.sh`
 builds the library, then checks one shard at a time.
@@ -112,43 +133,88 @@ builds the library, then checks one shard at a time.
 
 Faults the kernel-proved checks found, both languages combined:
 
-- Internal references pointing nowhere: 2,652
-- External references not resolving to the federal index: 30,537.
+- Internal references pointing nowhere: 101
+  - A further 189 internal-tagged references name another
+    instrument in their own provision's text and resolve
+    there; they are attributed to that instrument
+    (results/cross-refs.csv), not counted here. The split is
+    a heuristic: a reference is re-attributed only when its
+    target exists in a named instrument, so the 101 is an
+    upper bound. The largest clusters left are reserved-range
+    references in the Canadian Aviation Regulations
+    (SOR/96-433) and dropped-prefix forms in the Food and
+    Drug Regulations ("25.013" for its own "B.25.013").
+  - 149 references resolve only to a repealed placeholder
+    section. They are not faults (the target exists), and
+    they are not live law either; they are counted here so
+    the class is visible.
+- External references not resolving to the federal index: 28,180.
   Read the breakdown before quoting this number. Most of it is
   not an error in the law:
-  - the tag carries no link at all: 25,439. That is a gap in the
+  - the tag carries no link at all: 23,964. That is a gap in the
     XML tagging, not a proved dangling reference. The words cite
     something; the tag does not say what, so the check cannot
     resolve it.
-  - the link is `gazette`: 4,354. A Canada Gazette reference,
+  - the link is `gazette`: 3,653. A Canada Gazette reference,
     outside the statute index by design, not an error.
-  - the link is `const`: 542. A constitutional reference, also
+  - the link is `const`: 532. A constitutional reference, also
     outside the statute index by design, not an error.
-  - the chapter is named and is simply not in the index: 202.
-    These, with the 2,652 internal faults above, are the closest
-    thing here to proved dangling references.
+  - the chapter is named and is simply not in the index: 31.
+    These, with the 101 internal faults above, are the proved
+    dangling references: 132. The 31 link strings carry extra
+    digits appended in the source itself ("SOR-2022-19116" for
+    SOR/2022-191); the claim is that the link as written names
+    no chapter in the index, not that the instrument does not
+    exist.
 - Definition references to a term not defined in the same
-  instrument: 10,441 (local scope, kernel-proved). At Act-family
-  scope the count is 9,499 (executable check, unit F2, see
+  instrument: 5,631 (local scope, kernel-proved). At Act-family
+  scope the count is 4,315 (executable check, unit F2, see
   below): a term defined anywhere in the enabling Act or its
   regulations is no longer counted. Read the Limits section
-  before using either number: many of the remaining 9,499 are
+  before using either number: many of the remaining 4,315 are
   terms defined in another Act, which is normal drafting.
+  231 of the 5,631 sit in marginal notes, which are not part
+  of the enacted text; the fault file carries each row's
+  context.
 
 Executable checks found:
 
-- Duplicate designations inside one instrument: 840
-- English/French structural divergence rows: 3,329
-  - section present in English only: 948
-  - section present in French only: 942
-  - internal reference target in English only: 639
-  - internal reference target in French only: 798
+- Duplicate designations inside one instrument: 6
+  (3 instruments, each in both languages; one, the New
+  Nuclear Projects Act's section 15.1, is a real duplicate in
+  the source itself: two distinct sections carry the number)
+- English/French structural divergence rows: 13
+  - section present in English only: 8
+  - section present in French only: 2
+  - schedule numbering differs between the versions: 1
   - instrument with no counterpart in the other language: 2
+- Reference-tagging differences between the versions: 1,232
+  rows (results/tagging-gaps.csv). One version tags a
+  reference, the other prints it untagged. A tagging gap is
+  not a content divergence, so it is filed separately.
 
 A divergence row is a candidate, not a verdict. Some rows are
 numbering or form differences between the two consolidations.
 Each row names the instrument and the section, so a reader can
 check it against the official text.
+
+### Corrections to the first published numbers
+
+The first version of this page reported 266,332 sections,
+2,854 proved dangling references, 840 duplicate designations,
+and 3,329 divergence rows. Those numbers were wrong. A reader
+of this repository, Advocatus (Narrative Control), found four
+of the errors by checking the fault lists against the law:
+references inside Related Provisions and Amendments Not in
+Force blocks were charged to the host Act, combined section
+labels were compared as whole strings between the languages,
+adapted text was counted as the host Act's own sections, and
+definitions stated in a section's own text were missed.
+Fixing them, and auditing the model the way the verifier now
+does on every unit, changed every headline number.
+[CORRECTIONS.md](CORRECTIONS.md) gives the old and new
+figures side by side, one plain sentence per change, and the
+credit.
 
 Plain-text references (unit F1, Dec 8, 2026). This is a separate
 class from the tagged counts above. The numbers are not added
@@ -159,18 +225,24 @@ into any tagged total, and the tagged totals stand as they are:
   - bare designations ("subsection 5(2)"): 242,016
   - named forms ("section 12 of the Criminal Code",
     "article 12 du Code criminel"): 124,662
-- Resolved, and the target section exists: 252,116
+- Resolved, and the target section exists: 252,916
 - Unresolved: 101,969. The citation phrase does not determine a
   target instrument: a generic "section 165 of the Act" in a
   regulation means its enabling Act, "that Act" means an Act
   mentioned earlier, and treaties, provincial statutes, and
   repealed Acts are outside the index. An unresolved citation is
   not a fault.
-- Faults: 12,593 (6,141 English, 6,452 French). A resolved
+- Faults: 11,793 (5,704 English, 6,089 French). A resolved
   citation whose target section does not exist in the target
   instrument. Some are references to repealed or renumbered
   versions of a section, which the current consolidation no
   longer carries.
+- These statuses were recomputed on the corrected model (see
+  Corrections): the finder still finds the same 366,678
+  citations. The precision measurement below is unchanged: it
+  judges whether the finder read the text right, and all 240
+  sampled citations are still found, 6 of them with a changed
+  status.
 - Finder precision, measured before these numbers were merged:
   a stratified random sample of 240 found citations (60 each:
   English bare, English named, French bare, French named) was
@@ -191,9 +263,13 @@ into any tagged total, and the tagged totals stand as they are:
 Definition references at Act-family scope (unit F2, Dec 8,
 2026). This is an executable check, in the same class as
 duplicates and divergences. The kernel-proved local-scope count
-(10,441) stands unchanged; this unit measures how much of it is
-the normal pattern of a term defined in the enabling Act and used
-in its regulations.
+(5,631 on the corrected model; it was 10,441 before the
+corrections described above) stands unchanged; this unit
+measures how much of it is the normal pattern of a term defined
+in the enabling Act and used in its regulations. The family
+numbers below were recomputed on the corrected model; the
+hand-read sample was drawn from the earlier remains set, and
+its proportions are the evidence it offers.
 
 - Scope: a term counts as defined if it is defined anywhere in
   the instrument's Act family: the enabling Act plus all
@@ -209,14 +285,14 @@ in its regulations.
   76 French: a repealed or renamed Act, named in text with no
   link) or state an other-than-statutory authority (53 in each
   language). An unmapped regulation is a family of one.
-- Faults at family scope: 9,499, down 942 from the local-scope
-  10,441. Regulation faults fell from 4,126 to 3,374; Act faults
-  fell from 6,315 to 6,125 (terms an Act uses that are defined
-  in one of its own regulations). By language: 3,187 English,
-  6,312 French.
-- What remains, counted mechanically over all 9,499: 2,945 have
+- Faults at family scope: 4,315, down 1,316 from the local-scope
+  5,631. Regulation faults fell from 2,706 to 1,672; Act faults
+  fell from 2,925 to 2,643 (terms an Act uses that are defined
+  in one of its own regulations). By language: 2,058 English,
+  2,257 French.
+- What remains, counted mechanically over all 4,315: 2,979 have
   the term defined, in the same words, in a different Act
-  family; 6,554 have the term defined nowhere in the language,
+  family; 1,336 have the term defined nowhere in the language,
   in the same words. The same-words test understates how many
   are in fact defined, as the sample shows.
 - What remains, read by hand: a seeded sample of 40 surviving
@@ -231,8 +307,8 @@ in its regulations.
   the same term in a different string form ("Cosmetics" against
   the defined "cosmetic"). 1 is a product term of an
   incorporated CSA standard. 1 is a plain-language use. The
-  sample found no clear drafting error in 40, so 9,499 is an
-  upper bound, not a count of mistakes in the law. The sample,
+  sample found no clear drafting error in 40, so the family
+  count is an upper bound, not a count of mistakes in the law. The sample,
   with a verdict and a note on every row, is in
   [results/f2-remains-sample.csv](results/f2-remains-sample.csv)
   and
@@ -244,7 +320,13 @@ above; the kernel counts and the four kernel classes stand
 unchanged. The pool classified is the rows that carried no
 usable target: the 25,439 missingLink rows plus the 202
 notInIndex rows, 25,641 in all. The gazette (4,354) and const
-(542) rows keep their by-design classes untouched. For the
+(542) rows keep their by-design classes untouched. (Pool note,
+added with the Dec 8 corrections: F3 classified the pool as it
+stood before the model corrections. On the corrected model the
+same pool is 23,995 rows: 23,964 missingLink plus 31
+notInIndex. The class shares below describe the pool F3
+classified; the classifier has not been re-run on the
+corrected pool.) For the
 pool rows, the citation text usually names the target in
 words even though the tag has no link, so each row was
 classified by a mechanical rule over that text, its context,
@@ -418,14 +500,36 @@ Full lists, all generated, none hand-written:
 - [results/faults-defRefs.csv](results/faults-defRefs.csv)
 - [results/duplicates.csv](results/duplicates.csv)
 - [results/divergences.csv](results/divergences.csv)
+- [results/block-refs.csv](results/block-refs.csv):
+  the sections and references inside Related Provisions and
+  Amendments Not in Force blocks, recorded with the block
+  heading that names their source statute
+- [results/table-refs.csv](results/table-refs.csv):
+  internal references inside tables, with their resolution
+  against the host Act marked
+- [results/url-refs.csv](results/url-refs.csv):
+  web-address links carried by XRefExternal elements, not
+  chapter references
+- [results/quoted-refs.csv](results/quoted-refs.csv):
+  references inside quoted or annexed text (ReadAsText,
+  AmendedText, QuotedText, and treaties annexed by
+  ConventionAgreementTreaty elements), with the element named
+- [results/cross-refs.csv](results/cross-refs.csv):
+  internal-tagged references attributed to the instrument
+  their own provision names, each checked against that
+  instrument
+- [results/tagging-gaps.csv](results/tagging-gaps.csv):
+  reference targets present in one language version's tagged
+  references and not the other's (a tagging difference, not a
+  content divergence)
 - [results/f1-plaintext-refs.csv](results/f1-plaintext-refs.csv):
   every plain-text citation found, with its resolution status
 - [results/f1-plaintext-faults.csv](results/f1-plaintext-faults.csv):
-  the 12,593 plain-text faults
+  the 11,793 plain-text faults
 - [results/f1-summary.json](results/f1-summary.json):
   plain-text counts by class, and the precision measurement
 - [results/faults-defRefs-family.csv](results/faults-defRefs-family.csv):
-  the 9,499 definition references still at fault at Act-family
+  the 4,315 definition references still at fault at Act-family
   scope (executable check, unit F2)
 - [results/f2-summary.json](results/f2-summary.json):
   family-scope counts, family map coverage, and the
@@ -435,9 +539,9 @@ Full lists, all generated, none hand-written:
   [results/f2-remains-verdicts.json](results/f2-remains-verdicts.json):
   the hand-read sample of 40 surviving family-scope faults
 - [results/f3-external-classified.csv](results/f3-external-classified.csv):
-  all 30,537 external fault rows with their finer F3 class,
-  the rule that fired, the citation text, and its context
-  (executable layer, unit F3)
+  the 25,641 external fault rows of the pool F3 classified,
+  with their finer F3 class, the rule that fired, the citation
+  text, and its context (executable layer, unit F3)
 - [results/f3-summary.json](results/f3-summary.json):
   F3 counts per class and per language, the unclassified
   remainder before and after, and the sample measurement
@@ -458,7 +562,10 @@ Full lists, all generated, none hand-written:
   scale recommendation
 - [results/counts.json](results/counts.json)
 - [results/build-log.txt](results/build-log.txt): the verification
-  run, one PASS line per shard
+  run record, one PASS line per shard checked. The corrected
+  corpus's full shard rerun was still in progress at commit
+  time (43 of 125 changed shards checked, all PASS); the log
+  states its own state and is updated when the rerun completes.
 
 ## Build
 
@@ -529,8 +636,8 @@ then build.
   rules layer, in both languages.
 - The kernel-proved definition check is local: a term defined
   in the enabling Act and used in its regulations counts as a
-  fault there (10,441). Unit F2 reruns the check at Act-family
-  scope as an executable check: 9,499 faults remain. Both
+  fault there (5,631). Unit F2 reruns the check at Act-family
+  scope as an executable check: 4,315 faults remain. Both
   scopes are stated wherever the number appears, and the two
   are never added or blurred. What remains at family scope is
   mostly not error either: in a hand-read sample of 40, 24
@@ -540,6 +647,16 @@ then build.
   family check also compares exact term strings, so a term
   defined in a different string form ("cosmetic" against a use
   of "Cosmetics") still counts as a fault.
+- Definition scoping in the source is sometimes narrower than
+  the instrument: a term can be defined for one Part or one
+  schedule and used under that scope. The check is flat, so
+  the definition counts are a floor on that axis, not an
+  exact measure.
+- References carry the element they sit in (text, marginal
+  note, heading, footnote) in the fault files. 2,352
+  definition references sit in marginal notes, which are not
+  part of the enactment (Interpretation Act, s. 14); 231 of
+  the 5,631 definition faults are of that kind.
 - External faults include references to things that are law but
   are not in the federal statute index: the Canada Gazette,
   the Constitution, provincial statutes, and repealed instruments.
@@ -549,11 +666,14 @@ then build.
   stated in the F3 block above, and one F3 class
   (otherFederalInstrument, 56 percent on its sample) is a
   rough grouping, not a precise one.
-- Tracing a fault to the law that introduced it is not done
-  yet. The XML carries amendment dates per fragment and the
-  annual statutes are in the source data, so it is possible;
-  it is unit F4 of the follow-on program, next after the F6
-  pilot.
+- Tracing a fault to the law that introduced it (unit F4)
+  is an executable layer over the fault lists in
+  results/f4-traced.csv: on the corrected fault lists, 14.0
+  percent of rows are verified to the amending provision
+  that put the reference there, and 91.3 percent are
+  attributed or better. The internal faults are the hard
+  residue: half of them cannot be traced past the citing
+  section's own history.
 - Bill linting is not done. Checking a bill before Parliament
   passes it, the way Lexifina linted a bill before Congress,
   needs the reference layer (done here) plus a bill importer.

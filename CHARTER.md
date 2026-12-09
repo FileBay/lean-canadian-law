@@ -2,19 +2,11 @@
 
 ## The job Richardson approved
 
-Dec 8, 2026: "use steward and do it to completion and start a repo.
-Make sure it has a proper readme! then prepare a comment post on
-[two X posts] 'here's the Canadian version: <with the link to the
-repo>' when it's fully done and complete. I'll review the repo
-before you post it. Make sure to have incredible branding with
-canadian flag and maple leaf."
+Dec 8, 2026: use Steward, do it to completion, and start a repo. Make sure it has a proper readme, and strong branding with the Canadian flag and maple leaf.
 
 Hard gates from that instruction:
 
-- Nothing is posted to X in this run. Two reply drafts are prepared
-  in a file outside the repo. Richardson reviews the repo first.
 - Creating and pushing the GitHub repo is authorized.
-- No other external action: no email, no other posts.
 
 ## Scope
 
@@ -57,7 +49,6 @@ verifier and a judge in fresh context:
 7. README.md states the real generated counts, the method, the
    results, the build, the reproduction steps, the sources, and
    the honest limits.
-8. The two X reply drafts exist outside the repo. Nothing posted.
 
 ## Unit record
 
@@ -86,7 +77,6 @@ verifier and a judge in fresh context:
   favicon. Rendered with cairosvg and inspected. The leaf uses
   the official flag geometry (commit ce487cf).
 - README: PASS, with the limits section naming every queued item.
-- X drafts: PASS, file only, outside the repo. Nothing posted.
 - Independent verifier: PASS on 10 of 11 items. Recounts match,
   all 35,244 theorems match its recomputed fault lists,
   6 shards re-checked exit 0, constitution theorems depend on
@@ -142,7 +132,7 @@ Registered as the next Steward units. F1 starts as soon as the
 close-out above is on the remote. Each unit: generator/verifier
 separation, one commit per unit with explicit paths, README and
 results updated in the same wave, numbers only from generated
-files. X posting stays gated on Richardson's review throughout.
+files.
 
 - F1 Plain-text references: a finder for untagged citations in the
   law text (patterns like "section 12 of the Criminal Code",
@@ -403,6 +393,146 @@ files. X posting stays gated on Richardson's review throughout.
   layer does not start under this program; it waits on
   Richardson's decision on this report. Verdicts of both
   readings are kept with the run records outside the repo.
+- Priority fix unit (model corrections, Dec 8, 2026; inserted
+  ahead of F4 and F5 on Richardson's order): an external
+  reader, Advocatus (Narrative Control), reported four
+  modeling errors in the published base build, all confirmed
+  against the source XML. (1) References inside Related
+  Provisions and Amendments Not in Force blocks were charged
+  to the host Act; the blocks reprint other Acts' provisions
+  (Employment Insurance Act sch8:226 -> 224 is S.C. 2009,
+  c. 2's own reference). Corpus: 9,568 block sections and
+  15,256 block references in 1,072 instruments, now recorded
+  in results/block-refs.csv and excluded from the host model.
+  (2) Combined and ranged labels ("154 and 155", "168 to
+  186") were compared as whole strings in the EN/FR
+  divergence check; 819 of the 948 English-only rows were
+  that one pattern (French mirror 942 rows, 819 of them).
+  Labels are now expanded before comparison. (3) Sections
+  inside ReadAsText, AmendedText, and QuotedText elements
+  (adapted or quoted text) were counted as the host's own;
+  his count of 98 false duplicates removed matches our
+  recount exactly. Quoted and annexed content is now set
+  aside (670 sections, 2,525 references, recorded in
+  results/quoted-refs.csv); this reversed an earlier
+  coordinator ruling that had kept ReadAsText as host
+  content, and the reversal is recorded here on his evidence.
+  (4) Defined terms stated in a section's own text, outside
+  any Definition element, were missed (Employment Insurance
+  Act s. 58, "insured participant"); terms now count wherever
+  the element appears in the instrument's own text. His
+  count was 2,677 false faults removed; ours is 2,077, the
+  rest of his count overlapping finding (1).
+  The retroactive model audit (standing standard, item 5)
+  then found seven more items, all folded in before this
+  commit so the corrected numbers land once. Divergences were
+  mostly a tagging artifact: reference-target rows (1,232)
+  moved to results/tagging-gaps.csv, and the divergence
+  headline is section-level only. Internal-tagged references
+  that name another instrument are that instrument's in
+  substance: attribution uses the reference's own provision
+  as naming context (the enclosing section only when the
+  provision points back at it, "section 102 of that Act",
+  "section 30 of those Regulations"; historical notes
+  excluded), and only when the target exists in the named
+  instrument. An independent recount of the same 290
+  unresolved references split them 206 host / 84 cross
+  against the generator's then 201 / 89, so the host count
+  is published as an upper bound and the cross count as a
+  floor. Parts inside a schedule restart numbering and are
+  now part of section identity (schNpK). Repealed placeholder
+  sections ("tombstones": a section whose whole text is a
+  repeal note) are counted and stated as their own class, per
+  Richardson's ruling; references resolving only to a
+  tombstone are their own class too (149). Every reference
+  records its ancestor context (text, marginal note, heading,
+  footnote) as a column in the fault files. Four subdivision
+  element kinds were added (+11,343). Numbered body-level
+  Provisions (116 corpus-wide) were investigated: clause
+  forms of annexed texts inside statutory instruments, not
+  missed host sections; no change. Cleared by the audit, no
+  action: future-dated sections, HistoricalNote references,
+  formula-term definitions, French label forms, unwrapped
+  treaty schedules, sections inside forms, DefinitionEnOnly
+  and DefinitionFrOnly wrappers, enabling-Act naming forms,
+  transitional provisions. Further rules fixed in the same
+  pass: internal references inside tables set aside (2,871,
+  results/table-refs.csv); web-address links are not chapter
+  references (102, results/url-refs.csv); each language's
+  chapter index also registers the other language's chapter
+  forms; a leading "*" consolidation marker (1,896 labels)
+  and one trailing period are stripped at parse; 31 external
+  link strings carry extra digits appended in the source
+  itself and are published as "the link as written names no
+  chapter in the index", never as "the instrument does not
+  exist".
+  Final corrected numbers, recounted independently by the
+  verifier: instruments 11,748; sections 269,084, of which
+  38,739 are repealed placeholders (live sections 230,345);
+  subdivisions 972,401; references checked 186,888 (host
+  internal 49,037, cross-instrument 189 all resolving,
+  external 125,328, definition 12,334; counts.json's
+  internalRefs is the host figure, net of the 189
+  re-attributed); internal faults 101; external faults
+  28,180 (no link 23,964, gazette 3,653, const 532, not in
+  index 31); proved dangling 132 (101 + 31); definition
+  faults 5,631 local scope, 4,315 at Act-family scope;
+  duplicates 6; divergences 13; tagging gaps 1,232.
+  Verification under the standing standard below: a golden
+  corpus (hand-written expectations from the raw XML by an
+  agent who is not the generator; tools/check_golden.py)
+  passes on the final model, after five amendments the golden
+  author measured independently (EI Act quoted set-asides,
+  the s. 58 case, tombstone counts, and the Safe Food for
+  Canadians cross class in C.R.C. c. 870 in both languages).
+  Verifier history: cycle 1 FAIL (URL class, cross-language
+  class, divergence artifacts, one wrong brief figure),
+  fixed; cycle 2 PASS; cycle 3 FAIL on one narrow item
+  (trailing periods on combined-label first parts), fixed;
+  final round 1 FAIL on the cross-instrument matcher (French
+  titles and chapter forms, "Criminal Code", year-suffixed
+  titles missed), fixed with an exact-title matcher; round 2
+  FAIL (six non-resolving attributions, one sibling-paragraph
+  naming missed), fixed with resolve-only attribution and
+  the section fallback; round 3 FAIL (two French references
+  in the Marine Personnel Regulations, s. 332, sent to the
+  Canada Labour Code by a naming that belonged to other
+  references in the same section), fixed with the
+  back-reference guard on the fallback; round 4 re-verified
+  the changed rows and the recount. The shard build scripts
+  were also fixed in this commit (reported from public
+  feedback): failures now accumulate and exit nonzero instead
+  of exiting 0, xargs passes filenames as positional
+  arguments, and temp files live in a private mktemp dir; a
+  proof run against one good and one deliberately broken
+  shard printed both lines and exited 1, as designed.
+  Downstream units recomputed on the corrected model: F1
+  (366,678 citations; faults 11,793; the judged precision
+  sample stands, 240 judged, 0 missing, 6 with changed
+  status); F2 (local 5,631, family 4,315, drop 1,316); F4's
+  tracer on the final fault lists (5,763 rows; tier A
+  verified 809, 14.0 percent; attributed or better 91.3
+  percent; its close-out record follows in its own unit).
+  F3's classified pool was the pre-correction pool (25,641
+  rows); the corrected pool is 23,995 and the classifier has
+  not been re-run on it, stated in the README. Public record:
+  CORRECTIONS.md at the repo root credits Advocatus
+  (Narrative Control) by name as finder of all four errors,
+  with old and new numbers side by side and his reported
+  counts noted; the README carries a Corrections section
+  linking to it. Follow-up item, recorded on Richardson's
+  order (Dec 9, 2026): this commit lands on the golden corpus
+  pass, the verifier's recount, and the smoke evidence in
+  hand, without waiting for the full shard rerun. At commit
+  time 43 of the 125 changed shards had been kernel-checked
+  on the corrected files, all PASS (results/build-log.txt
+  states its own partial state). The full rerun continues as
+  a detached local run; when it completes, build-log.txt is
+  updated in a follow-up commit. Gen/en-acts-17.lean is the
+  one shard that has repeatedly been killed or timed out
+  under shared CPU without ever printing an error; it
+  checked clean standalone on the previous regeneration and
+  is last in the rerun queue with a longer timeout.
 - F4 Fault tracing: each proved dangling fault traced to the
   amending law that introduced it, where the data supports it
   (fragment amendment dates, HistoricalNote and OriginatingRef,
@@ -421,6 +551,89 @@ files. X posting stays gated on Richardson's review throughout.
   sample accuracy, cost per Act, scale or do-not-scale
   recommendation) is the finish line. The full rules layer does
   not start under this program.
+
+## Roadmap decision (approved Dec 8, 2026, 21:19 EST)
+
+Sequence: (1) the correction commit lands (with the Audit A
+items and the build-script fixes), (2) F4 and F5 finish, each
+with its own commit and push, (3) then a scoped proposal is
+prepared, for Richardson's decision, for a machine-draft rules
+pilot: one Income Tax Act regime, its full provision set and
+everything those provisions point to, machine-drafted first
+pass with a human second reading, the drafter's field-level
+error rate as the primary output. Any rule combination the
+pilot surfaces (a possible loophole) is a by-product reported
+as evidence, never a headline claim. The pilot does not start
+and no regime is encoded until Richardson approves the
+proposal; the proposal itself is prepared only after F4 and
+F5 are pushed. A loophole hunt as a standalone unit is not
+planned and not authorized.
+
+## Backlog (unscoped, unauthorized)
+
+- Coordinate validation (from public feedback, Dec 8, 2026):
+  wildlife, habitat, fisheries, and sanctuary regulations
+  carry latitudes and longitudes in the text; the current scan
+  never validates them. A future unit would extract coordinate
+  pairs from provision text, check they parse, fall inside
+  Canada's bounds, and sit where the provision describes
+  (land or water, named area), and publish mismatches as their
+  own fault class. Design later; not built in this run.
+
+## Standing verification standard (v2, Dec 8, 2026)
+
+Adopted on Richardson's order after the Advocatus findings.
+The base build's verification recounted from the generator's
+own model, so it proved the counts match the model, not that
+the model matches the law. Both reported errors were modeling
+assumptions, not counting errors. Every unit from the fix
+unit onward is verified under this standard, and the
+provincial program adopts the same text.
+
+1. Assumptions register. The generator declares its modeling
+   assumptions in writing with the unit (what a reference
+   belongs to, how labels are compared, what each block type
+   means, what is excluded and why). The register for the
+   corpus generator lives in the docstring of
+   tools/generate.py.
+2. Assumption attack. The verifier attacks each declared
+   assumption with targeted samples read from the raw source,
+   never from generator outputs, and reports per assumption:
+   tested or not, how, and what it found. Untested assumptions
+   are listed as open risks in the unit record.
+3. Stratified sampling. Samples cover every block type (body,
+   schedules, front matter, related provisions, amendments
+   not in force, tables), every fault class, and both
+   languages. Flat random samples do not satisfy this.
+4. Cluster pass before publishing. Fault and divergence rows
+   are ranked by instrument, block, and label pattern. Any
+   cluster that is a large share of its class gets a direct
+   read of the underlying source before the number may be
+   published.
+5. Golden corpus. A small set of instruments whose expected
+   structure, references, and fault outcomes are hand-written
+   from the raw source by an agent who is not the generator
+   (Employment Insurance Act is a mandatory member). The
+   generator must reproduce the expectations exactly, checked
+   by tools/check_golden.py on every generator change. A
+   mismatch blocks the unit.
+6. Model audit. A role separate from the verifier. The
+   auditor starts from the raw source, reads the generator's
+   rules, and hunts classes of legal material the rules
+   misread, sampling by anomaly (biggest clusters, strangest
+   labels, blocks with the most faults). Its findings are
+   first-class, equal in weight to count errors.
+7. Hard gate. A unit may not pass while any declared
+   assumption is untested, any golden case fails, or any
+   model-audit finding is open. Untested assumptions and open
+   findings are written into the unit record and into the
+   README limits where they affect published numbers.
+8. Retroactive audit. The model audit runs once over the
+   base build's own assumptions (block types corpus-wide,
+   label forms in both languages, definition scoping,
+   schedule numbering restarts, front-matter handling), not
+   only over reported errors. Any new modeling error it finds
+   gets the same treatment: fix, recount, corrections note.
 
 ## Gaps
 

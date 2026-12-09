@@ -10,9 +10,9 @@
   "bare": 242016
  },
  "by_status": {
-  "ok": 252116,
+  "ok": 252916,
   "unresolved": 101969,
-  "fault": 12593
+  "fault": 11793
  },
  "by_lang_kind": {
   "en-named": 61631,
@@ -21,12 +21,12 @@
   "fr-bare": 120247
  },
  "by_lang_status": {
-  "en-ok": 129387,
+  "en-ok": 129824,
   "en-unresolved": 47872,
-  "en-fault": 6141,
-  "fr-ok": 122729,
+  "en-fault": 5704,
+  "fr-ok": 123092,
   "fr-unresolved": 54097,
-  "fr-fault": 6452
+  "fr-fault": 6089
  },
  "by_group": {
   "en-acts": 102170,
@@ -34,15 +34,16 @@
   "fr-acts": 100474,
   "fr-regs": 82804
  },
- "faults": 12593,
+ "faults": 11793,
  "precision_sample": {
   "seed": 20261208,
   "sample_size": 240,
   "judged": 240,
   "true_positives": 232,
   "false_positives": 8,
-  "precision": 0.9666666666666667,
+  "precision": 0.9667,
   "bar": 0.95,
-  "outcome": "merged"
+  "outcome": "merged",
+  "note": "Judged sample restored after the rescan on the corrected model: all 240 sampled citations are still found (0 missing) and 6 changed status. The precision measurement stands."
  }
 }
