@@ -538,6 +538,47 @@ at that combined cost whole-Act coverage is a project of a
 different size. The full rules layer does not start without
 Richardson's decision on that report.
 
+### Stage 1: the Canada Workers Benefit, machine-drafted and measured
+
+Stage 1 of the rules layer encoded one whole regime by the
+route the pilot pointed to: a machine-drafted first pass with
+a full independent second reading. The regime is the Canada
+Workers Benefit (Income Tax Act ss. 122.7, 122.71 and
+122.72), closed over the definitions it uses in ss. 122.6,
+118.6(1) and 252: 41 rules over 33 provisions, the benefit
+formulas as typed expressions over exact amounts, 36
+override edges and 88 definition links, in
+[CaLaw/Rules/CanadaWorkersBenefit.lean](CaLaw/Rules/CanadaWorkersBenefit.lean).
+The core gained the two rule kinds the pilot found missing
+(application gates and savings), the typed formula field,
+and the definition links; the pilot's encodings compile
+unchanged against the extended core.
+
+The measurement was the point. The second reading judged
+all eight fields of all 41 rules against the full
+provisions: 5 wrong and 12 missing fields of 328, a 5.2
+percent field error rate. (The pilot's human first pass ran
+at 20 to 25 percent on its sample, over fewer fields.) The
+defects were mechanical: the five benefit formulas drafted
+without the statute's floor at zero, ten missing definition
+links, two missing override edges. After the fix cycle and
+a fresh re-reading of the corrected rules, every judged
+field stands ok. Nine golden fact patterns, computed
+independently from the statute, reproduce exactly against
+the encoded formulas in Lean. Combination checks inside
+the regime found structure worth reporting: the base and
+supplement phase-outs meet exactly and never stack, and
+the s. 122.72 advance payments are nowhere netted against
+the s. 122.7 entitlement in ss. 122.7 to 122.72. Both are
+published as evidence in
+[results/stage1-cwb-summary.json](results/stage1-cwb-summary.json);
+no loophole is claimed. The kill rule fixed in advance
+(stop if correcting the draft costs more than about half
+the hand rate) was not triggered: the second reading was a
+checking job, not a re-encoding job. The full-Act decision
+now has its measured input; it remains Richardson's, and
+no further regime is encoded under this unit.
+
 Full lists, all generated, none hand-written:
 
 - [results/faults-internal.csv](results/faults-internal.csv)
@@ -615,6 +656,13 @@ Full lists, all generated, none hand-written:
   the F6 pilot report: counts, agreement before and after the
   fix cycle, cost per Act, representation limits, and the
   scale recommendation
+- [results/stage1-cwb-rules.json](results/stage1-cwb-rules.json):
+  the 41 rules of the Canada Workers Benefit regime, with
+  typed formulas, amounts and definition links (stage 1)
+- [results/stage1-cwb-summary.json](results/stage1-cwb-summary.json):
+  the stage 1 report: the drafter's field-level error rate
+  by field, the golden cases, the combination findings,
+  the gaps, and the kill-rule verdict
 - [results/counts.json](results/counts.json)
 - [results/build-log.txt](results/build-log.txt): the verification
   run record, one PASS line per shard checked. The corrected
