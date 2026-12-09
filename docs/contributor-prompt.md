@@ -8,6 +8,10 @@ encoded by the same method: a machine-drafted first pass, a full
 independent second reading, golden cases, and a kernel-checked
 Lean slice.
 
+Recommended runner: Steward (https://github.com/richardsondx/steward).
+It keeps the run record this project asks for as it works. Any
+agent that follows this brief is welcome.
+
 You do not need to write Lean by hand, and you do not need to
 know the method before you start. Copy the prompt below into a
 capable coding agent (ChatGPT, Claude, Codex, or any agent that

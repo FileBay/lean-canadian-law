@@ -5,6 +5,7 @@
 ## Block
 
 - Block ID (from docs/rules-blocks.json):
+- Steward run record (link, optional):
 - Claim issue: #<!-- number; also add "Closes #N" below so the claim closes at merge -->
 - Act and provisions covered:
 - Slice file (Rules/<BlockName>.lean) and data file (tools/rules_<block-id>.py):

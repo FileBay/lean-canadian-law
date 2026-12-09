@@ -12,6 +12,13 @@ family than the block's drafter is the most valuable run, and
 every run is recorded in the block's registry entry with its
 model family, its findings, and its not-checked list.
 
+Recommended runner: Steward (https://github.com/richardsondx/steward).
+It keeps the run record this project asks for as it works. Any
+agent that follows this brief is welcome. Steward is one possible
+runner among many, and the independence rule above still decides
+whose verdict counts: Steward judges items it did not write, and
+items Steward wrote wait for someone else's agent.
+
 Copy the prompt below into a capable coding agent (ChatGPT,
 Claude, Codex, or any agent that can run shell commands and edit
 files), optionally naming the block first, for example by adding
