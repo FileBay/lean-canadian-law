@@ -1,0 +1,27 @@
+# Full regeneration check, run manually (Actions tab, "Run
+# workflow") rather than on every PR: it clones the Justice Canada
+# source XML and regenerates the whole corpus, which takes far
+# longer than the per-push checks in lean.yml. A green run proves
+# the committed generated files (Gen/, results/, CaLaw/Index.lean)
+# match a fresh regeneration from the official source, byte for
+# byte. Contributors can run the same check locally with
+# tools/fetch-source.sh and tools/regenerate-check.sh.
+
+name: regenerate
+
+on:
+  workflow_dispatch:
+
+jobs:
+  regenerate-check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 180
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.x"
+      - name: Fetch the official source and diff a fresh regeneration
+        run: |
+          sh tools/fetch-source.sh
+          sh tools/regenerate-check.sh

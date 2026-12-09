@@ -58,11 +58,11 @@ jobs:
   generated-files:
     # Pull requests that touch generated files get the checks
     # that run from committed files alone. A full regeneration
-    # needs the Justice Canada source XML and the generator
-    # cache, which are not in this repo; maintainers regenerate
-    # locally and diff (see CONTRIBUTING.md). Pull requests that
-    # touch only tools/, the hand-written core, or docs pass
-    # this job vacuously.
+    # diff runs locally with tools/regenerate-check.sh, or on
+    # GitHub as the manually triggered regenerate workflow
+    # (see CONTRIBUTING.md). Pull requests that touch only
+    # tools/, the hand-written core, or docs pass this job
+    # vacuously.
     if: github.event_name == 'pull_request'
     runs-on: ubuntu-latest
     steps:
