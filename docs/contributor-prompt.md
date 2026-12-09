@@ -24,8 +24,13 @@ evidence maintainers review.
 
 Two things the prompt cannot do for you: it cannot judge whether
 the finished encoding is right (that is what the second reading
-and the maintainers are for), and a claim lapses if it sits idle
-for 30 days, so stay with the block you start.
+and the maintainers are for), and a claim runs on a 48 hour lease
+that only recorded progress renews, so stay with the block you
+start.
+
+Reviews, feedback, merges, and appeals on your pull request all
+sit with Steward, on the maintainer's delegation: a fresh Steward
+run that did not make a call decides any appeal of it.
 
 Or verify instead: an already-encoded block can be judged by
 your own model acting as a lawyer agent, and the verdicts
@@ -95,16 +100,23 @@ a single rule, in this order:
 2. Search the main repo's GitHub issues for an open issue titled
    `Claim: <block-id>`. If one exists, the block is taken even
    if the registry has not caught up: pick the next unclaimed
-   block instead and tell the human.
+   block instead and tell the human. Or join the held block's
+   waitlist with a comment on its claim issue: when a claim
+   releases, the head of the waitlist gets 24 hours to claim
+   the block before it opens to everyone.
 3. Open the claim issue in the main repo, from the "Block claim"
    issue template, titled exactly `Claim: <block-id>`, naming
    the block, its scope from the registry, and your definition
    closure estimate (step 4). This issue is your first outward
    action; nothing gets encoded before it exists.
-4. The claim lapses 30 days after its last update if no pull
-   request has appeared. Post a short progress comment on the
-   claim issue whenever you finish a work session, and at least
-   every 30 days, so the claim stays alive.
+4. The claim runs 48 hours. Each recorded progress event (a
+   commit on the linked work, a rising rules count, a filed
+   check) renews it for 48 hours from that event. Fourteen days
+   is the hard ceiling: past it the claim releases unless
+   Steward extends it on recorded evidence of near-completion.
+   Forty-eight hours with no progress event releases the claim,
+   and the block reopens. Post progress on the claim issue as
+   you work, so the record shows it.
 
 ## 4. Count the definition closure
 
@@ -225,4 +237,13 @@ request:
    as a gap. If the maintainers ask for changes, the second
    reading runs again on the changed rules, the same way as
    step 7.
+5. One live pull request per block: a second one opens only if
+   the claim has released, or Steward opens the block after a
+   missed feedback window or a recorded stall determination.
+   When Steward leaves feedback on your pull request, answer
+   inside 48 hours with a fix or a reply that addresses it;
+   silence past 48 hours lets Steward open the block to the
+   waitlist or to a competing pull request. Pull requests are
+   reviewed first in, first out once they pass the mechanical
+   gate (CI green, claim ID named, statement hash matching).
 ```

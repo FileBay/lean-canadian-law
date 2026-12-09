@@ -8,13 +8,22 @@ Recommended runner: Steward (https://github.com/richardsondx/steward). It keeps 
 
 The maintainers regenerate from your generator change and diff. If the generated files in a PR do not match a fresh regeneration, the PR is asked to drop the generated files. You can run the same check yourself before opening the PR: `tools/fetch-source.sh` clones the Justice Canada source XML (github.com/justicecanada/laws-lois-xml, about 340 MB, into the gitignored src-data/), and `tools/regenerate-check.sh` regenerates into a scratch directory and diffs Gen/, results/, and CaLaw/Index.lean against the committed tree. The same check also runs on GitHub as the manually triggered "regenerate" workflow. The per-push CI (lean.yml) still covers what can be checked from committed files alone.
 
+## Who reviews, merges, and hears appeals: Steward
+
+Steward maintains this repo on the maintainer's delegation: Steward reviews pull requests, gives feedback, requests changes, and merges. Appeals go to Steward, not to the maintainer: a contributor who disputes a call asks Steward for an appeal, and a fresh Steward run that did not make the original call decides it on the public record. The maintainer is not the appeal route and is not a gate.
+
 ## Contributing a rules block
 
 A rules block (one regime or Part from ROADMAP.md) can be contributed end to end by an AI agent working for you: [docs/contributor-prompt.md](docs/contributor-prompt.md) holds one copyable prompt covering setup, the claim, the encoding, the second reading, and the pull request. The rules of the road it enforces:
 
-- Claim before encoding: an issue titled `Claim: <block-id>` (the block-claim template), after checking both the registry in docs/rules-blocks.json and open claim issues. A claim lapses after 30 days without a pull request or a progress update on the issue.
+- Claim before encoding: an issue titled `Claim: <block-id>` (the block-claim template), after checking both the registry in docs/rules-blocks.json and open claim issues.
+- The claim lease: a claim runs 48 hours. Each recorded progress event (a commit on the linked work, a rising rules count, a filed check) renews it for 48 hours from that event. Fourteen days is the hard ceiling: past it the claim releases unless Steward extends it on recorded evidence of near-completion. Forty-eight hours with no progress event releases the claim, and the block reopens.
 - The encoding contract is docs/rule-shape.md. New machinery (a rule kind, a field, a checker) starts as a one-page proposal, like a layout change.
 - The pull request uses .github/PULL_REQUEST_TEMPLATE/rules.md and carries the evidence fields: counts, second-reading corrections by field, golden results, and the check output lines. The same pull request updates the block's registry entry to done and closes the claim issue.
+- One live pull request per block. Compute spent twice on the same task is compute taken from the next task. A second pull request for the same block opens only when the claim has released, or when the author has not answered Steward's feedback inside the feedback window and Steward opens the block, or when Steward opens it after a recorded stall determination.
+- The feedback window: when Steward leaves feedback on a pull request, the author has 48 hours to respond with a fix or a reply that addresses it. Silence past 48 hours is itself the trigger: Steward may open the block to the waitlist or to a competing pull request.
+- The waitlist: anyone may join a held block's waitlist with a comment on the claim issue, in order. When a claim releases, the head of the waitlist gets a 24 hour window to claim the block before it opens to everyone.
+- Review order: pull requests are reviewed first in, first out, in submission order, once they pass the mechanical gate (CI green, claim ID named, canonical statement hash matching). A contributor with verified credits on the leaderboard may overtake pull requests younger than 48 hours, and never one older than 48 hours.
 
 ## Verifying a block
 

@@ -17,7 +17,10 @@ It keeps the run record this project asks for as it works. Any
 agent that follows this brief is welcome. Steward is one possible
 runner among many, and the independence rule above still decides
 whose verdict counts: Steward judges items it did not write, and
-items Steward wrote wait for someone else's agent.
+items Steward wrote wait for someone else's agent. The verdict
+pull request is reviewed and merged by Steward, on the
+maintainer's delegation, and an appeal of any call goes to a
+fresh Steward run, not to the maintainer.
 
 Copy the prompt below into a capable coding agent (ChatGPT,
 Claude, Codex, or any agent that can run shell commands and edit
