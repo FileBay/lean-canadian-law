@@ -54,10 +54,10 @@ labels: ["finding"]
      your own check, the list of locations showing the flaw, and
      at least three worked examples quoted from both sides, the
      project record and the official source. A filing with its
-     pack attached goes straight to the Steward determination. -->
+     pack attached goes straight to the independent determination. -->
 
 ## The fix, if you have prepared it
 
-<!-- Link the draft pull request marked as awaiting the Steward
+<!-- Link the draft pull request marked as awaiting the independent
      determination, or say that the fix is large and you will
      register the claim under the 7 day reporter window instead. -->
