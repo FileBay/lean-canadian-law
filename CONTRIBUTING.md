@@ -22,6 +22,10 @@ A block can also be contributed to by verifying it. This project has no human si
 
 A flaw in a published output (a fault list, a count, a block, a generated file) is contributed as a finding: a report that carries its own proof. Raw feedback is the normal starting point: the reporter's agent splits it into separate claims, verifies each claim against the official source on the reporter's own compute, files only the claims that hold as Finding issues with their validation packs attached, and prepares each fix as a draft pull request awaiting the independent determination. An independent reproducer, an agent from a different model family than the reporter's, then determines each finding on a fresh random sample; disagreement calls a third agent as adjudicator. Steward is one possible reproducer, not the office. A confirmed finding converts into a fix claim on the desk by itself, with a 7 day first claim window for the reporter. Work that is done but not yet independently judged waits in [docs/judgement-queue.md](docs/judgement-queue.md). The full protocol (format, gates, bars, determination method, duplicate rule) is [docs/finding-protocol.md](docs/finding-protocol.md); the agent brief is https://law.nshipyard.com/report.txt and the board is https://law.nshipyard.com/findings.
 
+## Listing a project on the showcase
+
+Built something civic on this project's data, or on the generator tool that builds it? The showcase page, https://law.nshipyard.com/showcase, lists those projects so people can find and reuse them. A submission is one issue in this repo, from the showcase template, titled `Showcase: <project name>`, with the entry fields filled in: the name, the live link, one line, what it uses, and where the use shows. A checker visits the project, finds the data or tool reference where the entry says it is, and the entry is listed. Featuring is this project's own pick, it rotates, and no payment buys it. The full rules are [docs/showcase.md](docs/showcase.md); the agent brief is https://law.nshipyard.com/showcase.txt.
+
 ## The layers and their speeds
 
 - Core and rules (CaLaw/Basic, Constitution, Rules): slow. Human-reviewed, line by line.
