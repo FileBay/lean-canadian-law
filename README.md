@@ -684,7 +684,7 @@ the table is updated as each jurisdiction lands.
 |---|---|---|
 | Ontario | [lean-ontario-law](https://github.com/richardsondx/lean-ontario-law) | Done |
 | Alberta | [lean-alberta-law](https://github.com/richardsondx/lean-alberta-law) | Done |
-| British Columbia | lean-british-columbia-law | In progress |
+| British Columbia | [lean-british-columbia-law](https://github.com/richardsondx/lean-british-columbia-law) | Done |
 | Quebec | lean-quebec-law | Not started |
 | Manitoba | lean-manitoba-law | Not started |
 | Saskatchewan | lean-saskatchewan-law | Not started |
