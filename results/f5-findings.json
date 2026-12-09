@@ -1,0 +1,174 @@
+{
+ "unit": "F5 bill linting: Bill C-43 (45-1), Budget 2026 Implementation Act, No. 1, first reading text (Nov 26, 2026), Part 1 clauses 2-72 amending the Income Tax Act",
+ "bill_source": "https://www.parl.ca/Content/Bills/451/Government/C-43/C-43_1/C-43_E.xml",
+ "clauses_encoded": 71,
+ "operations": 276,
+ "unparsed_formulas": [],
+ "added_sections": [
+  "262.1"
+ ],
+ "repealed_sections": [
+  "122.72"
+ ],
+ "L1_target_problems": [],
+ "L2_inserted_refs_checked": 128,
+ "L2_unresolved": [],
+ "L3_repeal_impact": [
+  {
+   "citing_section": "117",
+   "cited": "122.72(1)",
+   "repealed": "122.72",
+   "citing_also_amended": true
+  },
+  {
+   "citing_section": "117",
+   "cited": "122.72(3)",
+   "repealed": "122.72",
+   "citing_also_amended": true
+  },
+  {
+   "citing_section": "117",
+   "cited": "122.72(1)",
+   "repealed": "122.72",
+   "citing_also_amended": true
+  },
+  {
+   "citing_section": "117",
+   "cited": "122.72(3)",
+   "repealed": "122.72",
+   "citing_also_amended": true
+  },
+  {
+   "citing_section": "117",
+   "cited": "122.72(1)",
+   "repealed": "122.72",
+   "citing_also_amended": true
+  },
+  {
+   "citing_section": "117",
+   "cited": "122.72(1)",
+   "repealed": "122.72",
+   "citing_also_amended": true
+  },
+  {
+   "citing_section": "117",
+   "cited": "122.72(3)",
+   "repealed": "122.72",
+   "citing_also_amended": true
+  },
+  {
+   "citing_section": "117",
+   "cited": "122.72(1)",
+   "repealed": "122.72",
+   "citing_also_amended": true
+  },
+  {
+   "citing_section": "152",
+   "cited": "122.72(1)",
+   "repealed": "122.72",
+   "citing_also_amended": true
+  },
+  {
+   "citing_section": "152",
+   "cited": "122.72(1)",
+   "repealed": "122.72",
+   "citing_also_amended": true
+  },
+  {
+   "citing_section": "160.1",
+   "cited": "122.72",
+   "repealed": "122.72",
+   "citing_also_amended": true
+  },
+  {
+   "citing_section": "160.1",
+   "cited": "122.72",
+   "repealed": "122.72",
+   "citing_also_amended": true
+  },
+  {
+   "citing_section": "164",
+   "cited": "122.72",
+   "repealed": "122.72",
+   "citing_also_amended": true
+  },
+  {
+   "citing_section": "164",
+   "cited": "122.72",
+   "repealed": "122.72",
+   "citing_also_amended": true
+  },
+  {
+   "citing_section": "6",
+   "cited": "122.72(1)",
+   "repealed": "122.72",
+   "citing_also_amended": true
+  }
+ ],
+ "L4_inserted_defrefs_checked": 43,
+ "L4_unresolved": [
+  {
+   "clause": "5",
+   "unit": "(1)",
+   "term": "designated immediate expensing property",
+   "in": "13"
+  },
+  {
+   "clause": "5",
+   "unit": "(2)",
+   "term": "immediate expensing property",
+   "in": "13"
+  },
+  {
+   "clause": "5",
+   "unit": "(5)",
+   "term": "designated immediate expensing property",
+   "in": "13"
+  },
+  {
+   "clause": "5",
+   "unit": "(6)",
+   "term": "immediate expensing property",
+   "in": "13"
+  },
+  {
+   "clause": "9",
+   "unit": "(5)",
+   "term": "global intangible low-taxed income",
+   "in": "18.4"
+  },
+  {
+   "clause": "9",
+   "unit": "(5)",
+   "term": "net CFC tested income",
+   "in": "18.4"
+  },
+  {
+   "clause": "26",
+   "unit": "(1)",
+   "term": "end user",
+   "in": "104"
+  },
+  {
+   "clause": "26",
+   "unit": "(1)",
+   "term": "payment service provider",
+   "in": "104"
+  },
+  {
+   "clause": "26",
+   "unit": "(1)",
+   "term": "payment service provider",
+   "in": "104"
+  },
+  {
+   "clause": "26",
+   "unit": "(1)",
+   "term": "payment service provider",
+   "in": "104"
+  }
+ ],
+ "L5_bill_internal_refs": [],
+ "sections_before": 762,
+ "sections_after": 762
+}

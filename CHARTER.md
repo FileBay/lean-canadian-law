@@ -543,6 +543,40 @@ files.
   instructions hand-encoded, applied in Lean to the affected
   sections, all checks run, the lint result published in the repo
   and the bill named in the README.
+  - F5 outcome (Dec 9, 2026): Bill C-43 (45-1), Budget 2026
+    Implementation Act, No. 1, first reading Nov 26, 2026;
+    Part 1, clauses 2 to 72 amending the Income Tax Act
+    (clauses 73 to 86, Regulations, and clause 87,
+    coordinating amendments, outside the encoded scope).
+    Tool tools/lint_bill.py; 71 clauses, 276 operations, 0
+    unparsed formulas. L1 target problems 0. L2: 128 inserted
+    references, 0 unresolved. L3: only whole-section repeal
+    is s. 122.72 (cl. 49(3)); 15 plain-text citations point
+    at it; clause 49 is a staged wind-down, so the 15 are
+    published as a flag, not defects. L4: 43 inserted
+    definition references, 10 unresolved, all classified
+    (4 Income Tax Regulations s. 1104 terms, 2 US Internal
+    Revenue Code s. 951A terms, 4 Retail Payment Activities
+    Act terms). L5: no tagged internal references in Part 1.
+    L6 (before/after fault counts) declared not computed:
+    the after side needs a full plain-text rescan of the
+    amended Act. Bills/C43.lean kernel-checks clean (exit 0).
+    Verification: round 1 FAIL on three items, all fixed and
+    re-verified in round 2. (1) Seven plural deeming-rule
+    operations ("Subsections ... are deemed to have come
+    into force") were dropped by a singular-only detector;
+    the count is 276, not the first run's 269. (2) "RPAA
+    trust" was flagged undefined because the bill defines it
+    in a subsection's own text (new s. 104(33)); the tool now
+    counts DefinedTermEn anywhere in inserted text, the same
+    rule as the corpus fix. (3) The repeal-impact theorem's
+    first encoding (one decide over 15,367 citations)
+    exhausted kernel memory three times in both string and
+    position encodings; it is now proved chunk by chunk and
+    combined by simp, and the file checks in about 47
+    seconds. Also recorded from round 1: the "addin"
+    operation kind in the tool is dead code (the amend
+    pattern fires first), noted, no behaviour change.
 - F6 Rules layer pilot, Criminal Code and Income Tax Act only:
   typed rules (duty, prohibition, permission, power, definition,
   penalty, exemption), each quoting its source words, an

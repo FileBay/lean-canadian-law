@@ -450,6 +450,51 @@ The current sample is in
 with a note on every wrong row, are in
 [results/f3-sample-verdicts.json](results/f3-sample-verdicts.json).
 
+### F5: a bill checked before it passes
+
+Unit F5 ran the same checks on a bill still before
+Parliament: Bill C-43 (45-1), the Budget 2026 Implementation
+Act, No. 1, at first reading (Nov 26, 2026). Scope: Part 1,
+clauses 2 to 72, amending the Income Tax Act (clauses 73 to
+86 amend the Regulations and clause 87 is coordinating
+amendments; both outside the encoded scope). The tool
+([tools/lint_bill.py](tools/lint_bill.py)) encoded 71 clauses
+as 276 amendment operations, applied them to the Act's model
+in [Bills/C43.lean](Bills/C43.lean) (kernel-checked), and ran
+five checks:
+
+- L1, operation targets: every target section exists in the
+  Act as it stands. Problems: 0.
+- L2, inserted references: 128 references in the bill's new
+  text checked against the Act as the bill would leave it.
+  Unresolved: 0.
+- L3, repeal impact: the only whole-section repeal is
+  s. 122.72 (clause 49(3)). Fifteen plain-text citations in
+  the Act point at it. Clause 49 is a staged wind-down
+  (restated for 2027, repeal effective for 2028 and later
+  years), so the 15 are published as a flag in
+  results/f5-findings.json, not as defects.
+- L4, inserted definition references: 43 checked, 10
+  unresolved, and all 10 are classifiable: 4 name terms
+  defined in the Income Tax Regulations (s. 1104), 2 name
+  terms from the US Internal Revenue Code (s. 951A), and 4
+  name Retail Payment Activities Act terms. None is a term
+  the bill uses without any definition anywhere.
+- L5, the bill's own tagged internal references in Part 1:
+  none found.
+
+One check is declared not computed: L6, the Act's fault
+counts before and after the bill, needs a full plain-text
+rescan of the amended Act, which the tool does not do.
+Verification: a first independent verifier caught three
+defects (7 plural deeming-rule operations dropped by a
+singular-only detector; one definition, "RPAA trust",
+missed because the bill states it in a subsection's own
+text; and the first Lean encoding of the repeal-impact
+theorem, which exhausted kernel memory and was re-encoded
+in position form, proved chunk by chunk). All three were
+fixed and re-verified by a fresh verifier.
+
 ### F6: the rules layer, piloted on two Acts
 
 Unit F6 hand-encoded typed rules for a bounded slice of the
@@ -551,6 +596,16 @@ Full lists, all generated, none hand-written:
   the hand-read stratified sample of 145 classified rows
   (the first run's verdicts are in
   results/f3-sample-verdicts-run1.json)
+- [results/f5-amendments.csv](results/f5-amendments.csv):
+  the 276 amendment operations encoded from Bill C-43,
+  Part 1 (unit F5)
+- [results/f5-findings.json](results/f5-findings.json):
+  the F5 check results: targets, inserted references, the
+  s. 122.72 repeal impact, and the definition references
+- [Bills/C43.lean](Bills/C43.lean):
+  Bill C-43, Part 1, applied to the Income Tax Act's model,
+  with kernel-checked theorems for the target, reference,
+  and repeal-impact checks
 - [results/f6-rules.json](results/f6-rules.json):
   the 63 hand-encoded rules of the F6 pilot, with quotes,
   conditions and override edges
@@ -678,10 +733,9 @@ then build.
   attributed or better. The internal faults are the hard
   residue: half of them cannot be traced past the citing
   section's own history.
-- Bill linting is not done. Checking a bill before Parliament
-  passes it, the way Lexifina linted a bill before Congress,
-  needs the reference layer (done here) plus a bill importer.
-  Queued.
+- Bill checking (unit F5) covers one bill at first reading
+  and Part 1 only, in English. Later readings, the Senate,
+  and the Regulations part are not checked.
 - The French constitutional text is not included. The English
   Constitution Acts are in; the French HTML consolidation would
   not download from this network during the build. Queued, and

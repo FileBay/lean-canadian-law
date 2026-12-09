@@ -391,5 +391,27 @@
    }
   },
   "recommendation": "do not scale to whole Acts by hand; full rules layer gated on Richardson's decision (see results/f6-summary.json)"
+ },
+ "f5": {
+  "unit": "F5 bill linting: Bill C-43 (45-1), Budget 2026 Implementation Act, No. 1, first reading text (Nov 26, 2026), Part 1 clauses 2-72 amending the Income Tax Act",
+  "bill_source": "https://www.parl.ca/Content/Bills/451/Government/C-43/C-43_1/C-43_E.xml",
+  "clauses_encoded": 71,
+  "operations": 276,
+  "unparsed_formulas": 0,
+  "added_sections": [
+   "262.1"
+  ],
+  "repealed_sections": [
+   "122.72"
+  ],
+  "L1_target_problems": 0,
+  "L2_inserted_refs_checked": 128,
+  "L2_unresolved": 0,
+  "L3_repeal_impact_rows": 15,
+  "L4_inserted_defrefs_checked": 43,
+  "L4_unresolved": 10,
+  "L5_bill_internal_refs": [],
+  "sections_before": 762,
+  "sections_after": 762
  }
 }
