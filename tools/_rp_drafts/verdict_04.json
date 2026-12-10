@@ -1,0 +1,23 @@
+{
+  "fragment": "frag_04_resp.py",
+  "rules_judged": 44,
+  "rules_right_on_every_field": 42,
+  "corrections": [
+    {
+      "id": "ITA-146.1-2.1",
+      "field": "overrides",
+      "draft_says": "overrides is empty; the carve-out in paragraph (d) is carried only in conditions",
+      "source_says": "(d) a trustee that holds property in connection with the plan borrows money for the purposes of the plan, except where",
+      "fix": "Add an exception edge on this rule: edge(\"exception\", \"146.1(2.1)(d)\", \"except where\", \"The borrowing in paragraph (d) does not make the plan revocable if all three of subparagraphs (i) to (iii) are met.\"). Keep the existing condition. If the project convention is that an in-provision carve-out lives in conditions only, drop this correction; the fragment treats the same device inconsistently (ITA-146.1-5 and ITA-146.1-13 carry an edge for their own 'except that' and 'unless')."
+    },
+    {
+      "id": "ITA-146.1-7",
+      "field": "conditions",
+      "draft_says": "Condition 2: \"Only the part of the total that exceeds the total of all excluded amounts in respect of those plans and the individual for the year is caught\" (picks the excess reading), while the statement says the text can be read two ways and the formula is not typed",
+      "source_says": "There shall be included in computing an individual’s income for a taxation year the total of all educational assistance payments paid out of registered education savings plans to or for the individual in the year that exceeds the total of all excluded amounts in respect of those plans and the individual for the year.",
+      "fix": "Make the condition neutral so it agrees with the statement: \"The total of the educational assistance payments paid out of registered education savings plans to or for the individual in the year exceeds the total of all excluded amounts in respect of those plans and the individual for the year\". Do not state that only the excess is included."
+    }
+  ],
+  "missing": [],
+  "notes": "Every non-repealed definition in 146.1(1) has a rule (18 of 18), and subsections (1.1) to (7.2), (12) to (15) are covered; (2)(k), (2.1)(a)-(b), (6.1)(a), (8)-(11) are correctly skipped as repealed. Not marked as corrections but worth a glance: (1) ITA-146.1-1.2 gives the actor as the promoter, but the permitted act in the text is \"an accumulated income payment under the RESP may be made to the RDSP\"; the promoter appears only as the party who files the election, so the actor is arguably the RESP or whoever makes the payment. The text does not name the payer, so I did not mark it wrong. (2) ITA-146.1-12 quote (\"an education savings plan that is registered\") is only the lead-in; it is the right subsection but a thin passage. (3) ITA-146.1-13 is kind power with the Minister as actor although the revocation takes effect by the text's own words (\"the registration of the plan is revoked as of the day specified\"); acceptable, no better kind available. I checked all quotes against the statute text, all formulas (none typed), all edge targets and edge kinds, and the carve-outs inside ITA-146.1-1-CON, -SUB, -7.1-A and -7.1-B (all present in conditions)."
+}

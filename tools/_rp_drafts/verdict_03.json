@@ -1,0 +1,72 @@
+{
+  "fragment": "frag_03_hbp_llp.py",
+  "rules_judged": 53,
+  "rules_right_on_every_field": 46,
+  "corrections": [
+    {
+      "id": "ITA-146.01-4.1",
+      "field": "statement",
+      "draft_says": "Statement and the fourth exception edge note say paragraph (a) of the description of E 'applies to the year that includes the completion date and the three following years'. That puts the test on the particular year itself.",
+      "source_says": "(a) if the preceding taxation year is the year that includes the completion date, or one of the three taxation years immediately following the year that includes the completion date, the total of all amounts each of which is designated under subsection (3) by the individual for the particular taxation year or any preceding taxation year included in the particular period, and",
+      "fix": "The test runs on the preceding taxation year. In the statement, replace the clause on E with: paragraph (a) of the description of E applies if the preceding taxation year is the year that includes the completion date or one of the three taxation years immediately following it. Change the note on the fourth edge to say the same (the preceding year, not the particular year, is the year that includes the completion date or one of the three following)."
+    },
+    {
+      "id": "ITA-146.01-3",
+      "field": "statement",
+      "draft_says": "Says the first figure is the total of amounts paid 'under a retirement savings plan that is a registered retirement savings plan of which the individual is the annuitant'. The timing of the plan's status is dropped.",
+      "source_says": "paid by the individual in the year or within 60 days after the end of the year under a retirement savings plan that is at the end of the year or the following taxation year a registered retirement savings plan under which the individual is the annuitant",
+      "fix": "Write: 'under a retirement savings plan that is, at the end of the year or the following taxation year, a registered retirement savings plan under which the individual is the annuitant'."
+    },
+    {
+      "id": "ITA-146.01-3",
+      "field": "conditions",
+      "draft_says": "Conditions give only the single amount, the form and filing, and the lesser-of ceiling. The carve-outs inside paragraph (a) appear only in the statement.",
+      "source_says": "(a) the total of all amounts (other than excluded premiums, repayments to which paragraph (b) or (d) of the definition excluded withdrawal in subsection (1) applies and amounts paid by the individual in the first 60 days of the year that can reasonably be considered to have been deducted in computing the individual’s income, or designated under this subsection, for the preceding taxation year) paid by the individual in the year or within 60 days after the end of the year",
+      "fix": "Add conditions: paragraph (a) total leaves out excluded premiums; leaves out repayments to which paragraph (b) or (d) of the definition excluded withdrawal in subsection (1) applies; leaves out amounts paid in the first 60 days of the year that can reasonably be considered to have been deducted in computing the individual’s income, or designated under this subsection, for the preceding taxation year; paid in the year or within 60 days after its end under a plan that is at the end of the year or the following taxation year an RRSP of which the individual is the annuitant."
+    },
+    {
+      "id": "ITA-146.02-3",
+      "field": "statement",
+      "draft_says": "Says the first figure is paid 'under a retirement savings plan that is a registered retirement savings plan of which the individual is the annuitant'. The timing of the plan's status is dropped.",
+      "source_says": "paid by the individual in the year or within 60 days after the end of the year under a retirement savings plan that is at the end of the year or the following taxation year a registered retirement savings plan under which the individual is the annuitant",
+      "fix": "Write: 'under a retirement savings plan that is, at the end of the year or the following taxation year, a registered retirement savings plan under which the individual is the annuitant'."
+    },
+    {
+      "id": "ITA-146.02-3",
+      "field": "conditions",
+      "draft_says": "Conditions omit the carve-outs and plan-timing words inside paragraph (a); they live only in the statement.",
+      "source_says": "(a) the total of all amounts (other than excluded premiums, repayments to which paragraph (b) of the definition excluded withdrawal in subsection (1) applies and amounts paid by the individual in the first 60 days of the year that can reasonably be considered to have been deducted in computing the individual’s income, or designated under this subsection, for the preceding taxation year) paid by the individual in the year or within 60 days after the end of the year",
+      "fix": "Add conditions: paragraph (a) total leaves out excluded premiums; leaves out repayments to which paragraph (b) of the definition excluded withdrawal in subsection (1) applies (paragraph (b) only, not (d)); leaves out amounts paid in the first 60 days of the year that can reasonably be considered to have been deducted in computing the individual’s income, or designated under this subsection, for the preceding taxation year; plan is at the end of the year or the following taxation year an RRSP under which the individual is the annuitant."
+    },
+    {
+      "id": "ITA-146.01-1-REA",
+      "field": "conditions",
+      "draft_says": "Paragraph (a) condition reads 'intends not later than one year after its acquisition to begin', dropping who acquires.",
+      "source_says": "intends not later than one year after its acquisition by the individual to begin, using as a principal place of residence",
+      "fix": "In the Paragraph (a) condition write 'one year after its acquisition by the individual'."
+    },
+    {
+      "id": "ITA-146.01-1-QH",
+      "field": "overrides",
+      "draft_says": "overrides is empty. The 'except that' rider appears only in conditions.",
+      "source_says": "except that, where the context so requires, a reference to a qualifying home that is a share described in paragraph (b) means the housing unit to which the share described in that paragraph relates",
+      "fix": "Add edge(\"exception\", \"a reference to a qualifying home that is a share described in paragraph (b)\", \"except that, where the context so requires, a reference to a qualifying home that is a share described in paragraph (b) means the housing unit to which the share described in that paragraph relates\", \"Context-dependent reading of references to a share as the housing unit.\"). The target is words, not an encoded provision. Drop the edge only if the contract treats a within-definition rider as a condition; I read the 'except' rule as requiring it."
+    },
+    {
+      "id": "ITA-146.01-1-EXW",
+      "field": "overrides",
+      "draft_says": "overrides is empty. Paragraph (b)(iii)(B) is carried in conditions with the 'but for' wording but has no edge.",
+      "source_says": "(B) where clause (A) does not apply and the particular amount would, but for subclause (2)(c)(ii)(A)(II), be an eligible amount, the end of the second following calendar year, and",
+      "fix": "Add edge(\"exception\", \"146.01(2)(c)\", \"but for subclause (2)(c)(ii)(A)(II)\", \"Clause (B) of paragraph (b)(iii): the extended repayment time applies where the amount would be an eligible amount but for that subclause.\"). The words are a substring of the source; confirm the target resolves as encoded."
+    },
+    {
+      "id": "ITA-146.02-1-EA",
+      "field": "overrides",
+      "draft_says": "overrides is empty. The 'except where' carve-out in paragraph (h) is in conditions only.",
+      "source_says": "(h) except where the individual dies after the particular time and before April of the following year, the designated person is enrolled as a full-time student in a qualifying educational program after the particular time and before March of the following year and",
+      "fix": "Add edge(\"exception\", \"paragraph (h) of the definition eligible amount\", \"except where the individual dies after the particular time and before April of the following year\", \"The enrolment condition in paragraph (h) falls away if the individual dies in that window.\"), target as words (not encoded). Same caveat as the QH edge: needed only if within-condition carve-outs count as 'except' edges."
+    }
+  ],
+  "missing": [],
+  "notes": "Section coverage: every defined term and every operative subsection in 146.01(1) to (7) and 146.02(1) to (7) has a rule. 146.01(2)(e) and (f), 146.01(8) to (13) and the definition quarter are repealed and rightly absent. Formulas checked and right: HBP balance, LLP balance, 146.01(3) lesser/excess, 146.01(5), (6), 146.02(3) lesser, 146.02(5), (6). Operators, operand order and the excess floor all match the text. The prose formulas in 146.01(4) and 146.02(4) match (15 - D) and (10 - D), caps of 14 and nine, A to E all match. The 4.2 nine-case table matches paragraph by paragraph. All override words I spot-read are in the statute text. Judgement calls left alone: (1) 146.01-4.1 uses four exception edges for reading substitutions, since no edge kind states a substitution; the draft says so itself. (2) The many 'if ... were read without reference to' modifications inside definitions (EXW, 146.02 EXW, 2-D, 2.1, REA) carry no edges and I treated them as conditions, since the contract lists only subject to, notwithstanding, for greater certainty, except, does not apply, but for, and deemed. (3) Kinds: the two exemption rules (7-A) and the definition kind for the deeming paragraphs follow the contract conventions; I found no faults. (4) 146.02-1-FTS statement says 'Part I' where the text says 'this Part'; accurate since the section is in Part I, left alone, but it is not byte-for-byte if anyone checks."
+}
