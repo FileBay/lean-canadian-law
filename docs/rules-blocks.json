@@ -643,6 +643,21 @@
             "Case law and CRA administrative guidance (judgment calls marked as named gaps)",
             "Provisions outside the block closure"
           ]
+        },
+        {
+          "layer": "cross-family-judge",
+          "who": "independent cross-family blind bilingual judge (2 sittings: rules 1-31, 32-62, EN and FR), Anthropic Claude Fable 5.2 (claude-fable-5-2; contributed run by muzammilrahimi)",
+          "date": "2026-12-10",
+          "sourceVersion": "Income Tax Act (I-3.3), lims pit-date 2026-06-18, src-data/laws-lois-xml snapshot 855cdfc, English and French",
+          "scope": "62 of 62 rules, 496 of 496 fields (kind, actor, statement, conditions, amounts, formula, overrides, defLinks), each non-ok verdict mechanically anchored to a verbatim substring of the official EN or FR XML packet",
+          "found": "62/62 rules (39 right on all 8 fields), 496 fields: 468 ok, 1 wrong, 5 missing, 22 contestable; 0 anchor failures; bilingual pass (R. v. Daoust): 40 agree, 20 diverge-shared-meaning, 2 diverge-escalate. All 3 typed formulas (ss. 245(5.1) 25% GAAR penalty, 69(1.2), 74.4(2)) matched both EN and FR XML. Caught 2 substantive EN/FR divergences escalated under R. v. Daoust (s. 56(4.1)(c) creditor-trust arm's-length test: EN tests the individual vs original transferor while FR tests the creditor trust; s. 74.5(6)(b) back-to-back transfers: EN 'property' vs FR 'ce bien' [that same property]), 1 wrong statement (ITA-69-11 says s. 251.1 is read without all of s. 251.1(3) rather than only the definition 'controlled'), and 5 missing fields (3 defLinks on ITA-69-11, ITA-245-4-1, ITA-56-4-1; 2 conditions on ITA-74.1-3 'derived after that time' and ITA-74.4-2 para. (g) specified-individual/benefit-sought limits).",
+          "artifact": "verifications/ita-anti-avoidance/anthropic-claude-fable-5-2-2026-12-10.md",
+          "notChecked": [
+            "Case law (e.g., GAAR misuse/abuse jurisprudence under s. 245(4), series 'in contemplation of' jurisprudence under s. 248(10))",
+            "CRA administrative guidance",
+            "Provisions outside the closure (e.g., ss. 163(2), 251, 251.1, 257, 110.6–110.62, Income Tax Regulations)",
+            "Versions after the pinned consolidation date"
+          ]
         }
       ],
       "dependsOn": [
