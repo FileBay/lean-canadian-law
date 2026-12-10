@@ -15,10 +15,12 @@ encoded and is named in the block's record.
 
 Encoded by the house method: the definition closure and the
 golden cases and worked fact patterns were fixed before
-drafting (tools/_cg_drafts/closure.md and golden.md). The first
+drafting (working notes closure.md and golden.md, commit 67f28a3). The first
 pass was judged by a separate second reading against the official
-XML text (tools/_cg_drafts/verdict_01.json); this is the data after
-the fix cycle (tools/_cg_drafts/FIX_CYCLE.md). Provisions already encoded
+XML text (verdict_01.json, commit 6e4e712); this is the data after
+the fix cycle (FIX_CYCLE.md, commit c687d60). The working notes were
+removed from the tree before landing and stay in the branch history.
+Provisions already encoded
 in pilot-ita (s. 38(a), the s. 248(1) definitions of taxpayer
 and taxable capital gain) are extended, not redone.
 
@@ -819,7 +821,7 @@ def pupProceeds (proceeds : Amount) : Amount :=
 '''
 
 # Hand-worked fact patterns computed from the statutory text before
-# drafting (tools/_cg_drafts/golden.md, FP1 to FP7).
+# drafting (golden.md, commit 67f28a3, FP1 to FP7).
 GOLDEN = [
     # FP1: principal residence, 6 of 10 years designated, plus one.
     ("golden_fp1_gain_before_exemption",
