@@ -66,6 +66,10 @@ setup, and tools/check_golden.py --committed-only.
    procedure, the output format, the guards. It governs this run.
 2. docs/rule-shape.md: the encoding contract the rules were
    written under.
+2a. docs/design-plan.md: the Design Plan v2 rules, and the
+   Changelog entry of Dec 10, 2026 that dates them. Judge a block
+   under the rules in force when its claim opened; blocks claimed
+   before that entry are exempt from the v2 additions.
 3. Your block's entry in docs/rules-blocks.json: its scope, its
    status, and its existing `verifications` array. Note which
    model family drafted the block and which families have
