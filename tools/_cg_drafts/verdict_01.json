@@ -1,0 +1,485 @@
+{
+  "block": "ita-capital-gains",
+  "rules_judged": 45,
+  "rules_right_on_every_field": 24,
+  "corrections": [
+    {
+      "id": "ITA-248-DISP",
+      "field": "overrides",
+      "draft_says": "[] (the words are carried only as a condition)",
+      "source_says": "disposition of any property, except as expressly otherwise provided, includes",
+      "fix": "Add an exception edge: kind exception, target \"any provision of this Act that expressly provides otherwise\", targetEncoded false, words \"except as expressly otherwise provided\", note \"the definition yields to express contrary provision; same treatment as the 'Except as otherwise expressly provided in this Part' edge on ITA-40-1A\". Keep the condition."
+    },
+    {
+      "id": "ITA-257",
+      "field": "overrides",
+      "draft_says": "only the deeming edge; 'Except as specifically otherwise provided' carried as a condition",
+      "source_says": "Except as specifically otherwise provided, where an amount or a number is required under this Act to be determined",
+      "fix": "Add an exception edge: kind exception, target \"any provision of this Act that specifically provides otherwise\", targetEncoded false, words \"Except as specifically otherwise provided\", note \"the floor yields to a specific contrary provision; consistent with ITA-40-1A\"."
+    },
+    {
+      "id": "ITA-54-ACB",
+      "field": "overrides",
+      "draft_says": "only the forGreaterCertainty edge on para. (c); 'except as otherwise provided' carried as a condition",
+      "source_says": "adjusted cost base to a taxpayer of any property at any time means, except as otherwise provided,",
+      "fix": "Add an exception edge: kind exception, target \"any provision of this Act that otherwise provides\", targetEncoded false, words \"except as otherwise provided\", note as on ITA-40-1A. Keep the condition."
+    },
+    {
+      "id": "ITA-39-1.1B",
+      "field": "actor",
+      "draft_says": "an individual (on a rule of kind definition)",
+      "source_says": "docs/rule-shape.md (contract, not statute): \"Definition rules carry \\\"the Act\\\".\"",
+      "fix": "Set actor to \"the Act\"; the class the computation applies to (individual / taxpayer) is already in conditions or statement. Alternatively, if the block deliberately departs from the contract for computation rules, record that once in the block notes and keep it uniform (ITA-38-*, ITA-41-*, ITA-54-* carry \"the Act\")."
+    },
+    {
+      "id": "ITA-39-1.1C",
+      "field": "actor",
+      "draft_says": "an individual (on a rule of kind definition)",
+      "source_says": "docs/rule-shape.md (contract, not statute): \"Definition rules carry \\\"the Act\\\".\"",
+      "fix": "Set actor to \"the Act\"; the class the computation applies to (individual / taxpayer) is already in conditions or statement. Alternatively, if the block deliberately departs from the contract for computation rules, record that once in the block notes and keep it uniform (ITA-38-*, ITA-41-*, ITA-54-* carry \"the Act\")."
+    },
+    {
+      "id": "ITA-40-1A",
+      "field": "actor",
+      "draft_says": "a taxpayer (on a rule of kind definition)",
+      "source_says": "docs/rule-shape.md (contract, not statute): \"Definition rules carry \\\"the Act\\\".\"",
+      "fix": "Set actor to \"the Act\"; the class the computation applies to (individual / taxpayer) is already in conditions or statement. Alternatively, if the block deliberately departs from the contract for computation rules, record that once in the block notes and keep it uniform (ITA-38-*, ITA-41-*, ITA-54-* carry \"the Act\")."
+    },
+    {
+      "id": "ITA-40-1B",
+      "field": "actor",
+      "draft_says": "a taxpayer (on a rule of kind definition)",
+      "source_says": "docs/rule-shape.md (contract, not statute): \"Definition rules carry \\\"the Act\\\".\"",
+      "fix": "Set actor to \"the Act\"; the class the computation applies to (individual / taxpayer) is already in conditions or statement. Alternatively, if the block deliberately departs from the contract for computation rules, record that once in the block notes and keep it uniform (ITA-38-*, ITA-41-*, ITA-54-* carry \"the Act\")."
+    },
+    {
+      "id": "ITA-40-1.1",
+      "field": "actor",
+      "draft_says": "a taxpayer (on a rule of kind definition)",
+      "source_says": "docs/rule-shape.md (contract, not statute): \"Definition rules carry \\\"the Act\\\".\"",
+      "fix": "Set actor to \"the Act\"; the class the computation applies to (individual / taxpayer) is already in conditions or statement. Alternatively, if the block deliberately departs from the contract for computation rules, record that once in the block notes and keep it uniform (ITA-38-*, ITA-41-*, ITA-54-* carry \"the Act\")."
+    },
+    {
+      "id": "ITA-40-2B",
+      "field": "actor",
+      "draft_says": "an individual (on a rule of kind definition)",
+      "source_says": "docs/rule-shape.md (contract, not statute): \"Definition rules carry \\\"the Act\\\".\"",
+      "fix": "Set actor to \"the Act\"; the class the computation applies to (individual / taxpayer) is already in conditions or statement. Alternatively, if the block deliberately departs from the contract for computation rules, record that once in the block notes and keep it uniform (ITA-38-*, ITA-41-*, ITA-54-* carry \"the Act\")."
+    },
+    {
+      "id": "ITA-40-2C",
+      "field": "actor",
+      "draft_says": "an individual (on a rule of kind definition)",
+      "source_says": "docs/rule-shape.md (contract, not statute): \"Definition rules carry \\\"the Act\\\".\"",
+      "fix": "Set actor to \"the Act\"; the class the computation applies to (individual / taxpayer) is already in conditions or statement. Alternatively, if the block deliberately departs from the contract for computation rules, record that once in the block notes and keep it uniform (ITA-38-*, ITA-41-*, ITA-54-* carry \"the Act\")."
+    },
+    {
+      "id": "ITA-40-2G",
+      "field": "actor",
+      "draft_says": "a taxpayer (on a rule of kind definition)",
+      "source_says": "docs/rule-shape.md (contract, not statute): \"Definition rules carry \\\"the Act\\\".\"",
+      "fix": "Set actor to \"the Act\"; the class the computation applies to (individual / taxpayer) is already in conditions or statement. Alternatively, if the block deliberately departs from the contract for computation rules, record that once in the block notes and keep it uniform (ITA-38-*, ITA-41-*, ITA-54-* carry \"the Act\")."
+    },
+    {
+      "id": "ITA-46-1A",
+      "field": "actor",
+      "draft_says": "a taxpayer (on a rule of kind definition)",
+      "source_says": "docs/rule-shape.md (contract, not statute): \"Definition rules carry \\\"the Act\\\".\"",
+      "fix": "Set actor to \"the Act\"; the class the computation applies to (individual / taxpayer) is already in conditions or statement. Alternatively, if the block deliberately departs from the contract for computation rules, record that once in the block notes and keep it uniform (ITA-38-*, ITA-41-*, ITA-54-* carry \"the Act\")."
+    },
+    {
+      "id": "ITA-46-1B",
+      "field": "actor",
+      "draft_says": "a taxpayer (on a rule of kind definition)",
+      "source_says": "docs/rule-shape.md (contract, not statute): \"Definition rules carry \\\"the Act\\\".\"",
+      "fix": "Set actor to \"the Act\"; the class the computation applies to (individual / taxpayer) is already in conditions or statement. Alternatively, if the block deliberately departs from the contract for computation rules, record that once in the block notes and keep it uniform (ITA-38-*, ITA-41-*, ITA-54-* carry \"the Act\")."
+    },
+    {
+      "id": "ITA-40-1.1",
+      "field": "statement",
+      "draft_says": "land in Canada or depreciable property in Canada of a prescribed class used in a farming or fishing business carried on in Canada by the taxpayer, the spouse or common-law partner, a child or a parent",
+      "source_says": "any land in Canada or depreciable property in Canada of a prescribed class that was used by the taxpayer, the spouse or common-law partner of the taxpayer, a child or a parent of the taxpayer in a farming or fishing business carried on in Canada,",
+      "fix": "Rewrite para. (c)(i) as: \"land in Canada or depreciable property in Canada of a prescribed class that was used by the taxpayer, the taxpayer's spouse or common-law partner, a child or a parent of the taxpayer in a farming or fishing business carried on in Canada\". The draft moves 'by' from 'used' to 'carried on', which adds a test (who carries on the business) the text does not impose and drops the test it does (who used the property). The French agrees with the English text: 'que le contribuable ou son époux ou conjoint de fait, son enfant, son père ou sa mère utilisait dans le cadre d'une entreprise agricole ou de pêche exploitée au Canada'. Make the same change to the matching condition."
+    },
+    {
+      "id": "ITA-40-2G",
+      "field": "statement",
+      "draft_says": "to a trust governed by a DPSP, an employees profit sharing plan, an FHSA, an RDSP, a RRIF or a TFSA of which the taxpayer is or becomes a beneficiary",
+      "source_says": "under which the taxpayer is a beneficiary or immediately after the disposition becomes a beneficiary,",
+      "fix": "Replace 'of which the taxpayer is or becomes a beneficiary' with 'under which the taxpayer is a beneficiary or becomes a beneficiary immediately after the disposition'. As drafted, the time limit is lost: the beneficiary has to become one immediately after the disposition, not at any time."
+    },
+    {
+      "id": "ITA-54-PR",
+      "field": "statement",
+      "draft_says": "by the taxpayer's spouse or common-law partner (not separated throughout the year), unmarried minor child, or (for an unmarried minor taxpayer) parent or unmarried minor sibling",
+      "source_says": "by a person who was the taxpayer’s child (other than a child who was at any time in the year a married person, a person who is in a common-law partnership or 18 years of age or older)",
+      "fix": "Replace 'unmarried minor' (child, taxpayer, sibling) with the statutory test: 'not at any time in the year a married person, a person in a common-law partnership, or 18 years of age or older'. 'Minor' is not the text's test (the age of majority is 19 in some provinces), and 'unmarried' leaves out common-law partnership. For the spouse, follow the text: 'a person who was throughout the year the taxpayer's spouse or common-law partner (other than one who was throughout the year living apart from, and separated under a judicial separation or written separation agreement from, the taxpayer)'."
+    },
+    {
+      "id": "ITA-39-1C",
+      "field": "conditions",
+      "draft_says": "no condition for the carve-out inside subpara. (vi); the statement says only 'pre-1972 share dividends received'",
+      "source_says": "except that this subparagraph shall not apply in respect of a share or substituted share that was acquired after 1971 from a person with whom the taxpayer was dealing at arm’s length,",
+      "fix": "Add the condition: \"subpara. (vi) does not apply to a share or substituted share acquired after 1971 from a person with whom the taxpayer was dealing at arm's length\". Also mention it in the statement's list of reductions. This is a carve-out inside the provision's own text, so it belongs in conditions under the contract."
+    },
+    {
+      "id": "ITA-40-2G",
+      "field": "conditions",
+      "draft_says": "\"subpara. (iv)(B): the annuitant test runs to 60 days after the end of the taxation year\" (no matching condition for (iv)(A))",
+      "source_says": "under which the taxpayer is a beneficiary or immediately after the disposition becomes a beneficiary,",
+      "fix": "Add the condition: \"subpara. (iv)(A): the taxpayer is a beneficiary, or becomes one immediately after the disposition\"."
+    },
+    {
+      "id": "ITA-54-PR",
+      "field": "amounts",
+      "draft_says": "[[\"land_allowance_hectares\",1,2],[\"para_d_preceding_years\",4,1]]",
+      "source_says": "18 years of age or older",
+      "fix": "Add [\"age_threshold_years\", 18, 1]. The count recurs in (c)(ii)(C), (c)(ii)(D), (c.1)(iii.1)(C) and (c.1)(iv)."
+    },
+    {
+      "id": "ITA-54-SL",
+      "field": "amounts",
+      "draft_says": "[[\"window_days_before\",30,1],[\"window_days_after\",30,1]]",
+      "source_says": "a disposition by a taxpayer that was subject to a loss restriction event within 30 days after the disposition,",
+      "fix": "Add [\"exception_window_days\", 30, 1] for paras. (f) and (g) (\"within 30 days after the disposition\"). The statement uses this window, but the amounts do not carry it."
+    },
+    {
+      "id": "ITA-40-2B",
+      "field": "amounts",
+      "draft_says": "[[\"B_plus_one_years\",1,1],[\"D_fraction\",4,3]]",
+      "source_says": "E – 1.1F where",
+      "fix": "Add [\"D_fmv_multiplier\", 11, 10]. The 1.1 factor in D's inner formula is a quantity constant of the rule, even though the computation of D stays in prose."
+    },
+    {
+      "id": "ITA-54-ACB",
+      "field": "defLinks",
+      "draft_says": "[]",
+      "source_says": "adjusted cost base to a taxpayer of any property at any time means",
+      "fix": "Add ITA-248-PROP."
+    },
+    {
+      "id": "ITA-54-SL",
+      "field": "defLinks",
+      "draft_says": "[\"ITA-248-PROP\",\"ITA-248-DISP\"]",
+      "source_says": "superficial loss of a taxpayer means the taxpayer’s loss from the disposition of a particular property",
+      "fix": "Add ITA-40-1B (the loss computed under s. 40(1)(b)). The block already links 'gain'/'loss' uses to ITA-40-1A/1B, for example in ITA-39-1A, ITA-39-1B and ITA-41-3."
+    },
+    {
+      "id": "ITA-39-1.1B",
+      "field": "defLinks",
+      "draft_says": "[\"ITA-39-1A\",\"ITA-257\"]",
+      "source_says": "from dispositions of currency other than Canadian currency",
+      "fix": "Add ITA-248-DISP."
+    },
+    {
+      "id": "ITA-39-1.1C",
+      "field": "defLinks",
+      "draft_says": "[\"ITA-39-1B\",\"ITA-257\"]",
+      "source_says": "from the disposition of currency other than Canadian currency",
+      "fix": "Add ITA-248-DISP."
+    },
+    {
+      "id": "ITA-40-1A3",
+      "field": "defLinks",
+      "draft_says": "[\"ITA-54-POD\"]",
+      "source_says": "a reasonable amount as a reserve in respect of such of the proceeds of disposition of the property that are payable to the taxpayer after the end of the year",
+      "fix": "Add ITA-248-PROP and ITA-248-DISP. The text uses both terms ('disposition of the property', 'ending after the disposition of the property')."
+    },
+    {
+      "id": "ITA-40-1.1",
+      "field": "defLinks",
+      "draft_says": "[\"ITA-248-PROP\",\"ITA-248-DISP\"]",
+      "source_says": "in computing the taxpayer’s gain from the disposition of a property",
+      "fix": "Add ITA-40-1A (the gain whose reserve is read differently)."
+    },
+    {
+      "id": "ITA-40-2A",
+      "field": "defLinks",
+      "draft_says": "[]",
+      "source_says": "in computing a gain for a taxation year if",
+      "fix": "Add ITA-40-1A (the gain) and ITA-248-PROP ('the purchaser of the property sold')."
+    },
+    {
+      "id": "ITA-40-2C",
+      "field": "defLinks",
+      "draft_says": "[\"ITA-54-PR\",\"ITA-40-2B\",\"ITA-40-1A\",\"ITA-248-DISP\"]",
+      "source_says": "that includes property that was at any time the taxpayer’s principal residence",
+      "fix": "Add ITA-248-PROP."
+    },
+    {
+      "id": "ITA-41-1",
+      "field": "defLinks",
+      "draft_says": "[\"ITA-41-2\",\"ITA-54-LPP\"]",
+      "source_says": "taxable net gain for a taxation year from dispositions of listed personal property",
+      "fix": "Add ITA-248-DISP."
+    },
+    {
+      "id": "ITA-41-2",
+      "field": "defLinks",
+      "draft_says": "[\"ITA-41-3\",\"ITA-54-LPP\",\"ITA-40-1A\",\"ITA-40-1B\"]",
+      "source_says": "net gain for a taxation year from dispositions of listed personal property",
+      "fix": "Add ITA-248-DISP."
+    },
+    {
+      "id": "ITA-41-3",
+      "field": "defLinks",
+      "draft_says": "[\"ITA-54-LPP\",\"ITA-40-1A\",\"ITA-40-1B\"]",
+      "source_says": "the total of the taxpayer’s losses for the year from dispositions of listed personal property",
+      "fix": "Add ITA-248-DISP."
+    }
+  ],
+  "missing": [
+    {
+      "provision": "248(1) capital loss",
+      "what": "The cross-reference definition 'capital loss for a taxation year from the disposition of any property has the meaning assigned by section 39' has no rule, although its twin 'capital gain' (ITA-248-CG) does. Add ITA-248-CL, linked to ITA-39-1B."
+    },
+    {
+      "provision": "40(1.2), 40(1.3), 40(1.4)",
+      "what": "The read-as reserve rules (1/10 and 9) for intergenerational business transfers, employee ownership trusts and worker cooperatives have no rule. ITA-40-1A3 carries them only as an unencoded subjectTo target. Each has the same shape as ITA-40-1.1 and could be encoded the same way."
+    },
+    {
+      "provision": "46(2), 46(3), 46(4)",
+      "what": "The rest of s. 46 has no rule. Each is a deeming provision: part dispositions of personal-use property (greater of ACB otherwise determined and the proportion of $1,000), sets with total FMV greater than $1,000 deemed one property, and the decrease in value of a corporation's, partnership's or trust's personal-use property. 46(2) and 46(3) carry comparators (greater of; 'greater than $1,000') that the comparator scan would check. Encode them, or record them as an explicit gap if the block's scope is 46(1) and 46(5) only."
+    },
+    {
+      "provision": "40(2)(d), (e.1)-(f), (h), (i) and 40(3)-(16)",
+      "what": "The other paragraphs of 40(2) (the subsection that (a), (b), (c) and (g) come from) and the later subsections of s. 40 have no rule. 40(2)(e.1) is cross-referenced by ITA-54-SL para. (e). If the block's declared scope excludes them, say so in the block record. I could not check the scope against the registry, which I was told not to read."
+    },
+    {
+      "provision": "54 'principal residence' (c.1)(ii) and (g)",
+      "what": "The in-definition terms 'specified beneficiary' and 'qualifying individual' have no rule. ITA-54-PR's statement names this gap, which is correct marking, but it is still a definition gap."
+    },
+    {
+      "provision": "defined terms used by encoded rules, not encoded and not named as gaps in the statements",
+      "what": "'small business corporation' (ITA-39-1C), 'qualified donee' (ITA-38-A1, ITA-38-A2), 'majority-interest partner' (ITA-40-2A), 'taxable capital gain' as defined by s. 38 itself (ITA-38-A3 'determined without reference to this paragraph' has no in-block definition to link; the pilot's ITA-248-TCG sits outside the block), 'excluded property' within s. 95(1) (ITA-40-2G), 'personal trust' (ITA-54-PR). The block's PR should name these as closure gaps unless closure.md already does (I was not allowed to read it)."
+    }
+  ],
+  "bilingual": [
+    {
+      "id": "ITA-248-DISP",
+      "verdict": "agree",
+      "note": "FR 'Constitue notamment une disposition de bien, sauf indication contraire expresse' matches the EN 'includes', 'except as expressly otherwise provided'."
+    },
+    {
+      "id": "ITA-248-PROP",
+      "verdict": "agree",
+      "note": "FR 'biens' (a) reads 'les droits de quelque nature qu'ils soient, les actions ou parts' and has no 'chose in action', a bijural adaptation. No effect on the rule."
+    },
+    {
+      "id": "ITA-248-CG",
+      "verdict": "agree",
+      "note": "FR 'gain en capital ... s'entend au sens de l'article 39'."
+    },
+    {
+      "id": "ITA-248-ACL",
+      "verdict": "agree",
+      "note": "FR 'perte en capital déductible S'entend au sens de l'article 38'."
+    },
+    {
+      "id": "ITA-248-ABIL",
+      "verdict": "agree",
+      "note": "FR cross-reference to art. 38 agrees."
+    },
+    {
+      "id": "ITA-248-ACB",
+      "verdict": "agree",
+      "note": "FR 'prix de base rajusté S'entend au sens de l'article 54'."
+    },
+    {
+      "id": "ITA-248-CP",
+      "verdict": "agree",
+      "note": "FR 'immobilisation S'entend au sens de l'article 54'."
+    },
+    {
+      "id": "ITA-248-LPP",
+      "verdict": "agree",
+      "note": "FR 'biens meubles déterminés S'entend au sens de l'article 54'."
+    },
+    {
+      "id": "ITA-248-PUP",
+      "verdict": "agree",
+      "note": "FR 'biens à usage personnel S'entend au sens de l'article 54'."
+    },
+    {
+      "id": "ITA-248-TNG",
+      "verdict": "agree",
+      "note": "FR 'gain net imposable ... s'entend au sens de l'article 41'."
+    },
+    {
+      "id": "ITA-257",
+      "verdict": "diverge",
+      "note": "Wording only. FR 'Sauf disposition contraire' has no 'specifically', and FR 'doit être considéré comme égal à zéro' uses 'considéré', not the deeming word 'réputé'. The deeming edge is grounded in the EN 'deemed to be nil'. The nil floor is the same in both versions, so the formula convention is unaffected."
+    },
+    {
+      "id": "ITA-54-ACB",
+      "verdict": "agree",
+      "note": "FR 'sauf dispositions contraires', (c) 'il demeure entendu' (for greater certainty), and (d) 'ne peut, en aucun cas, être inférieur à zéro' all agree."
+    },
+    {
+      "id": "ITA-54-CP",
+      "verdict": "agree",
+      "note": "The FR (a) text layer carries a stray 'disposition de biens' fragment ('a) disposition de biens tous biens amortissables'). This is a source artifact; the substance agrees."
+    },
+    {
+      "id": "ITA-54-LPP",
+      "verdict": "agree",
+      "note": "FR list (a)-(e) agrees."
+    },
+    {
+      "id": "ITA-54-PUP",
+      "verdict": "agree",
+      "note": "Minor. FR (b) reads 'créance ... relative à la disposition de biens qui étaient réservés à son usage personnel', descriptive where EN uses the defined term 'personal-use property'. The substance agrees."
+    },
+    {
+      "id": "ITA-54-PR",
+      "verdict": "agree",
+      "note": "FR (e) is stated positively ('l'excédent n'est réputé faciliter l'usage ... que si le contribuable établit qu'il était nécessaire'), but the deeming effect matches the EN. 'sous réserve de l'article 54.1' agrees. The FR 18-ans tests confirm the statement correction above."
+    },
+    {
+      "id": "ITA-54-POD",
+      "verdict": "agree",
+      "note": "FR exclusions (j), (k) and the 'malgré' structure agree."
+    },
+    {
+      "id": "ITA-54-SL",
+      "verdict": "agree",
+      "note": "FR 'acquiert le même bien ou un bien identique' matches EN 'that is, or is identical to'. Both windows are 30 days."
+    },
+    {
+      "id": "ITA-54.1-1",
+      "verdict": "agree",
+      "note": "FR (a) 'reprend la résidence habituelle de ce bien' matches EN 'subsequently becomes ordinarily inhabited'. Same deeming ('est réputée ne pas être')."
+    },
+    {
+      "id": "ITA-54.1-2",
+      "verdict": "agree",
+      "note": "FR 'plus éloigné d'au moins 40 kilomètres'."
+    },
+    {
+      "id": "ITA-38-AF",
+      "verdict": "agree",
+      "note": "FR 'sous réserve des alinéas a.1) à a.3) ... égal à la moitié'."
+    },
+    {
+      "id": "ITA-38-A1",
+      "verdict": "agree",
+      "note": "FR 'au plus tard 30 jours après l'échange'."
+    },
+    {
+      "id": "ITA-38-A2",
+      "verdict": "agree",
+      "note": "FR 'à l'exception d'une fondation privée'."
+    },
+    {
+      "id": "ITA-38-A3",
+      "verdict": "diverge",
+      "note": "Floor phrase. EN (ii) '½ of the amount, if any, by which (A) ... exceeds (B)'; FR '(ii) la moitié de l'excédent de la somme visée à la division (A) sur celle visée à la division (B)' has no 'éventuel'. 'la moins élevée' agrees with 'lesser'. The excess encoding follows the EN, and the result is the same because the outer lesser-of with a non-negative TCG governs. The FR comparator scan will find no floor phrase here, and that flag should be adjudicated as this divergence."
+    },
+    {
+      "id": "ITA-38-B",
+      "verdict": "agree",
+      "note": "FR 'égale à la moitié'."
+    },
+    {
+      "id": "ITA-38-C",
+      "verdict": "agree",
+      "note": "FR 'égale à la moitié'."
+    },
+    {
+      "id": "ITA-39-1A",
+      "verdict": "agree",
+      "note": "FR (a) agrees, including the s. 3 reading."
+    },
+    {
+      "id": "ITA-39-1B",
+      "verdict": "agree",
+      "note": "FR (b)(i), (ii) agree."
+    },
+    {
+      "id": "ITA-39-1C",
+      "verdict": "agree",
+      "note": "FR 's'entend de l'excédent éventuel ... sur le total' matches the excess encoding."
+    },
+    {
+      "id": "ITA-39-1.1B",
+      "verdict": "agree",
+      "note": "FR 'A – (B + C)', 'C 200 $', no floor phrase. The s. 257 floor convention holds in both languages."
+    },
+    {
+      "id": "ITA-39-1.1C",
+      "verdict": "agree",
+      "note": "FR 'D – (E + F)', 'F 200 $'."
+    },
+    {
+      "id": "ITA-40-1A",
+      "verdict": "agree",
+      "note": "FR 'l'excédent éventuel' appears at both levels, matching the nested excess."
+    },
+    {
+      "id": "ITA-40-1A3",
+      "verdict": "diverge",
+      "note": "Labels only. FR runs EN clauses (A)/(B) (who claims, and in what return) into the text of (iii), then labels the ceiling items (A) 'un montant raisonnable' and (B) 'le produit de 1/5 ... et de l'excédent éventuel de 4'. EN labels those items (C) and (D). The statement cites the EN labels (C)/(D). The substance agrees: 'jusqu'à concurrence du moins élevé' is the lesser-of."
+    },
+    {
+      "id": "ITA-40-1B",
+      "verdict": "agree",
+      "note": "FR (i) 'l'excédent éventuel', (ii) 'nulle'."
+    },
+    {
+      "id": "ITA-40-1.1",
+      "verdict": "agree",
+      "note": "FR 'valent mention respectivement de « 1/10 » et « 9 »'. FR (c)(i) 'que le contribuable ... utilisait dans le cadre d'une entreprise ... exploitée au Canada' confirms the statement correction: the persons are the users of the property, not the operators of the business."
+    },
+    {
+      "id": "ITA-40-2A",
+      "verdict": "agree",
+      "note": "FR 'Malgré le paragraphe (1)' and 'n'autorise pas'."
+    },
+    {
+      "id": "ITA-40-2B",
+      "verdict": "agree",
+      "note": "FR 'A - (A × B/C) - D', with no floor phrase. B (i)/(ii) and C agree."
+    },
+    {
+      "id": "ITA-40-2C",
+      "verdict": "agree",
+      "note": "FR (ii) 'moins le total des montants suivants' supports the bare sub. FR (i) omits the EN 'if any' on the 40(2)(b) gain, which is in prose only."
+    },
+    {
+      "id": "ITA-40-2G",
+      "verdict": "agree",
+      "note": "FR (iv)(A) 'dont il est bénéficiaire ou le devient immédiatement après la disposition' confirms the statement correction."
+    },
+    {
+      "id": "ITA-41-1",
+      "verdict": "agree",
+      "note": "FR 'égal à la moitié du gain net'."
+    },
+    {
+      "id": "ITA-41-2",
+      "verdict": "agree",
+      "note": "FR (a) 'l'excédent éventuel'. (b) 7 preceding and 3 following years. (iii) 'qu'à concurrence de' supports the lesser-of."
+    },
+    {
+      "id": "ITA-41-3",
+      "verdict": "agree",
+      "note": "FR 'l'excédent éventuel'."
+    },
+    {
+      "id": "ITA-46-1A",
+      "verdict": "agree",
+      "note": "FR 'le plus élevé des montants suivants : 1 000 $ et ...'."
+    },
+    {
+      "id": "ITA-46-1B",
+      "verdict": "agree",
+      "note": "FR 'le plus élevé'."
+    },
+    {
+      "id": "ITA-46-5",
+      "verdict": "agree",
+      "note": "FR (5) agrees."
+    }
+  ],
+  "notes": "Method. I judged every rule field by field (kind, actor, statement, conditions, amounts, formula, overrides, defLinks, quote) against the readable/checker English text and the French text. Every quote and every edge's words occur exactly once, verbatim, in the section's checker text after whitespace normalisation. I ran that substring check myself; I did not run the block's checkers. Every quote sits inside the provision its rule names. No rule sits on the wrong provision.\n\nFields with no corrections: kind (all right; ITA-40-2A as prohibition and ITA-40-1A3 as permission fit the contract), formula (all right), quote (all right).\n\nComparators, floors, lesser/greater (all verified): ITA-40-1A, nested excess, matches both 'the amount, if any, by which'. ITA-40-1A3 and ITA-40-1.1: lesser-of, and excess(4|9, years) for 'the amount, if any, by which 4 exceeds'. ITA-40-1B: excess. ITA-39-1C: excess. ITA-41-2: excess for (a), then sub of lesser(claim, (a)) for the (b)(iii) cap. ITA-41-3: excess. ITA-38-A3: lesser, then 1/2 of excess. ITA-46-1A/B: greater with $1,000. ITA-40-2C: bare sub for 'less the total of'. This is right: the provision is not an algebraic formula within s. 257 and the text has no 'if any'. Note that a negative 40(2)(c)(ii) result is therefore possible on the text as written; it is worth a property or a recorded limit, but it is not an encoding error.\n\nConvention 1 (s. 257 floor on 39(1.1)(b), (c) and 40(2)(b)): ACCEPTED. All three provisions are 'an algebraic formula' ('the amount determined by the following formula'; 'the amount determined by the formula'). None contains 'if any' or any other floor of its own, and none 'specifically otherwise provide[s]'. So s. 257 deems a negative result nil, and a top-level excess(a, b) is value-identical to nil-flooring a - b. Two observations, no correction: (i) greater(lit 0, sub(a, b)) would keep the provision's own operator (sub) apart from the s. 257 floor, which helps the comparator scan; the comparator adjudication must record that the floor comes from s. 257, not from the provision's words. (ii) The defLink to ITA-257 is the right way to make the dependence visible. The inner E - 1.1F formula inside 40(2)(b) D is also floored by s. 257, but it stays in prose, which is fine.\n\nConvention 2 (prFraction = B/C supplied as one exact amount): ACCEPTED. The Expr type has mul and rate (a literal fraction) but no division by an expression, so B/C cannot be typed from two count variables. Supplying the ratio as one rational is the least-invention route, and the statement says so. Limits the record should carry: the encoding cannot check that B and C are integer counts, that C > 0, or B's one-plus rule, so the boundary suite cannot discriminate errors in B or C, only in prFraction. The statement already notes that B can exceed C (the one-plus case), which makes s. 257 bite. A property 'prFraction >= 1 implies gain = 0 when D = 0' would be cheap to state and prove.\n\nConvention 3 (ITA-38-AF repeating 38(a), already carried by pilot ITA-38-A): ACCEPTED. The quote is verbatim 38(a), the formula rate(1/2, capitalGain) is right, and three subjectTo edges, one per paragraph, correctly resolve the 'subject to paragraphs (a.1) to (a.3)' words inside this block. ids_unique and overrides_resolve are per-slice, so the repetition breaks no kernel check. The cost is two prose renderings of one provision in two slices that could drift; the statement names ITA-38-A as the prose of record, which is the right mitigation. I could not read the pilot rule to confirm its edge wording (outside my inputs). Also, as noted under missing, 38(a.3)(i) 'that taxable capital gain determined without reference to this paragraph' could be defLinked to ITA-38-AF if the block treats the typed 38(a) rule as the in-block definition of taxable capital gain.\n\nEdge consistency (the three override corrections): the draft carries 'Except as otherwise expressly provided in this Part' (40(1)) as an exception edge, but carries the same kind of yielding clause in 248 'disposition', 54 'adjusted cost base' and s. 257 only as conditions. The instructions require an edge for every 'except'. I made those three consistent with ITA-40-1A. Internal carve-outs ('except where the disposition was', 'except that ... (c)', 39(1)(a)(iii) 'except for that part', 41(2)(b) 'except that') are rightly left to conditions, per the contract. References to deemings made elsewhere ('deemed by section 70', 'deemed by paragraph 138.1(1)(e)', 'deemed by subsection 84(2)') rightly carry no deeming edge. ITA-40-1B carries no edge for the shared s. 40(1) chapeau; that is acceptable because the words sit in the chapeau and ITA-40-1A carries them, but a second edge with an empty note (as 39(1.1) does for 39(1)(b)) would make 40(1)(b)'s yielding visible to edgeExists queries.\n\nActor corrections (10) rest on the encoding contract, not on statute words. Group them as one convention fix if the drafter prefers. The block is internally split: 24 definition rules carry 'the Act', 10 carry 'a taxpayer'/'an individual'.\n\ndefLinks corrections (11) are low-consequence completeness fixes. They apply the block's own pattern (it links ITA-248-PROP, ITA-248-DISP and the ITA-40-1A/1B gain/loss rules wherever those words appear) to the rules where it was missed.\n\nWeak but not wrong: the ITA-40-2G quote ('a taxpayer’s loss, if any, from the disposition of a property') stops before the operative words 'to the extent that it is ... is nil'. ITA-38-A1 and ITA-38-A2 ('is equal to zero') could carry formula lit 0, but the contract does not require it.\n\nScope caveat: I could not read the registry or closure, so the 'missing' list for ss. 40 and 46 is stated conditionally against the block's declared scope."
+}
