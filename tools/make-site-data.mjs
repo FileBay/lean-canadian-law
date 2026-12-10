@@ -1,0 +1,160 @@
+#!/usr/bin/env node
+// Generates site-data.json: every number and status the public site
+// (law.nshipyard.com) shows, in one file. Run by the site-data GitHub
+// Action in this repo, which publishes the file to the site-data
+// branch. The site reads that file at page load, so the site stays
+// current with no site deploy and no commit to main.
+//
+// Sources: this repo's own files (results/counts.json,
+// docs/rules-blocks.json, docs/judgement-queue.json), its git history
+// (commits per day), and the GitHub API with the Action's own token
+// (pull requests, Steward review comments, check runs, claim issues,
+// and the other jurisdiction repos).
+// Run: node tools/make-site-data.mjs [out-path]
+import { execFileSync } from "node:child_process";
+import { readFileSync, writeFileSync } from "node:fs";
+import { dirname, join } from "node:path";
+import { fileURLToPath } from "node:url";
+
+const root = join(dirname(fileURLToPath(import.meta.url)), "..");
+const OWNER = "richardsondx", REPO = "lean-canadian-law";
+const headers = { Accept: "application/vnd.github+json", "User-Agent": "lean-canadian-law-site-data" };
+if (process.env.GITHUB_TOKEN) headers.Authorization = `Bearer ${process.env.GITHUB_TOKEN}`;
+async function get(url) { const r = await fetch(url, { headers }); if (r.status === 404) return null; if (!r.ok) throw new Error(`${url} -> ${r.status}`); return r.json(); }
+const readJson = p => JSON.parse(readFileSync(join(root, p), "utf8"));
+
+// --- counts (federal shape) ---
+const fc = readJson("results/counts.json");
+const instrumentsTotal = fc.instruments && typeof fc.instruments === "object" ? Object.values(fc.instruments).reduce((a, b) => a + b, 0) : fc.instruments;
+const counts = { sections: fc.sections, subdivisions: fc.subdivisions, internalRefs: fc.internalRefs, externalRefs: fc.externalRefs, defRefs: fc.defRefs, refsChecked: fc.internalRefs + fc.externalRefs + fc.defRefs, instruments: instrumentsTotal, acts: fc.instruments?.["en-acts"] ?? null, regs: fc.instruments?.["en-regs"] ?? null, liveSections: fc.sections - (fc.tombstoneSections ?? 0), repealedSections: fc.tombstoneSections ?? null, dangling: (fc.faults?.internal ?? 0) + (fc.faults?.externalBreakdown?.notInIndex ?? 0), defFaultsLocal: fc.defRefsFamily?.scope_local?.faults ?? fc.faults?.defRefs ?? null, defFaultsFamily: fc.defRefsFamily?.scope_family?.faults ?? null, shards: fc.shards ?? null, tombstoneRefs: fc.refsToTombstones ?? null, tableUnresolved: fc.tableRefs?.unresolved ?? null };
+
+// --- blocks registry ---
+const reg = readJson("docs/rules-blocks.json");
+const regBlocks = reg.blocks || reg;
+const rulesCount = b => {
+  const lead = (b.notes || "").match(/^(\d+)\s+rules/);
+  if (lead) return parseInt(lead[1], 10);
+  for (const v of b.verifications || []) { const m = (v.scope || "").match(/of\s+(\d+)\s+rules/); if (m) return parseInt(m[1], 10); }
+  const any = (b.notes || "").match(/(\d+)\s+rules/);
+  return any ? parseInt(any[1], 10) : 0;
+};
+const blocks = regBlocks.map(b => ({ id: b.id, title: b.title, act: b.act, status: b.status, holder: b.holder ?? null, claimedOn: b.claimedOn ?? null, updated: b.updated ?? null, rules: rulesCount(b) || null }));
+const blocksSummary = {
+  total: blocks.length,
+  done: blocks.filter(b => b.status === "done").length,
+  claimed: blocks.filter(b => b.status === "claimed" || b.status === "in-review").length,
+  unclaimed: blocks.filter(b => b.status === "unclaimed").length,
+  rulesWritten: blocks.reduce((n, b) => n + (b.rules || 0), 0),
+};
+const jqRaw = readJson("docs/judgement-queue.json");
+const judgementQueue = (jqRaw.items || []).map(it => ({ id: it.id, kind: it.kind || "block", title: it.title, claim: it.claim ?? null, writer: it.writer ?? null, writerGithub: /maintainer/i.test(it.writer || "") ? OWNER : (/^[A-Za-z0-9-]+$/.test((it.writer || "").trim()) ? it.writer.trim() : null), writerFamily: it.writerFamily ?? null, sinceDate: it.sinceDate ?? it.since ?? null, briefUrl: it.briefUrl }));
+
+// --- activity from git history ---
+let activity = { total: 0, days: [] };
+try {
+  const out = execFileSync("git", ["-C", root, "log", "--date=short", "--pretty=%ad"], { encoding: "utf8" });
+  const map = new Map();
+  for (const line of out.split("\n")) { const d = line.trim(); if (d) map.set(d, (map.get(d) ?? 0) + 1); }
+  const days = [...map.entries()].sort((a, b) => (a[0] < b[0] ? -1 : 1)).map(([date, commits]) => ({ date, commits }));
+  activity = { total: days.reduce((n, d) => n + d.commits, 0), days };
+} catch { /* shallow checkout in some runs: activity stays empty, site falls back */ }
+
+// --- pull requests, Steward reviews, checks, claim issues ---
+const stewardMark = "I'm Steward. I review pull requests";
+const knownBlocks = new Set(blocks.map(b => b.id));
+const blockFromText = (title, body) => {
+  const text = `${title || ""} ${body || ""}`;
+  for (const tok of text.match(/[a-z]{2,}(?:-[a-z0-9]+)+/g) || []) if (knownBlocks.has(tok)) return tok;
+  const t = (title || "").match(/`?([a-z]{2,}(?:-[a-z0-9]+)+)`?/);
+  if (t) return t[1];
+  const m = (body || "").match(/Block\s*(?:id)?\s*[:#]?\s*`?([a-z]{2,}(?:-[a-z0-9]+)+)`?/i);
+  return m ? m[1] : null;
+};
+const claimFromBody = body => { const m = (body || "").match(/[Cc]laim(?:\s+issue)?\s*#(\d+)/); return m ? parseInt(m[1], 10) : null; };
+async function checksState(sha) {
+  const d = await get(`https://api.github.com/repos/${OWNER}/${REPO}/commits/${sha}/check-runs?per_page=100`);
+  const runs = d?.check_runs || [];
+  if (!runs.length) return "none";
+  if (runs.some(r => r.status !== "completed")) return "running";
+  if (runs.every(r => r.conclusion === "success")) return "green";
+  return "failed";
+}
+const openPrs = await get(`https://api.github.com/repos/${OWNER}/${REPO}/pulls?state=open&per_page=100`);
+const open = [];
+for (const pr of openPrs) {
+  const comments = await get(`https://api.github.com/repos/${OWNER}/${REPO}/issues/${pr.number}/comments?per_page=100`);
+  const steward = (comments || []).filter(x => x.body && x.body.includes(stewardMark)).sort((a, b) => (a.created_at < b.created_at ? 1 : -1))[0];
+  open.push({
+    number: pr.number, title: pr.title, author: pr.user.login, avatar: pr.user.avatar_url, url: pr.html_url,
+    createdAt: pr.created_at.slice(0, 10), updatedAt: pr.updated_at.slice(0, 10), draft: !!pr.draft,
+    block: blockFromText(pr.title, pr.body), claimIssue: claimFromBody(pr.body),
+    stewardReviewed: !!steward, stewardReviewedAt: steward ? steward.created_at.slice(0, 10) : null, stewardUrl: steward ? steward.html_url : null,
+    checks: await checksState(pr.head.sha),
+  });
+}
+const closedPrs = await get(`https://api.github.com/repos/${OWNER}/${REPO}/pulls?state=closed&per_page=30`);
+const mergedRecent = (closedPrs || []).filter(p => p.merged_at).slice(0, 10).map(p => ({ number: p.number, title: p.title, author: p.user.login, avatar: p.user.avatar_url, url: p.html_url, mergedAt: p.merged_at.slice(0, 10), block: blockFromText(p.title, p.body) }));
+const issues = await get(`https://api.github.com/repos/${OWNER}/${REPO}/issues?state=open&per_page=100`);
+const claims = (issues || []).filter(i => !i.pull_request && /^Claim:/i.test(i.title)).map(i => {
+  const m = i.title.match(/Claim:\s*`?([a-z0-9-]+)`?/i);
+  return { number: i.number, block: m ? m[1] : null, author: i.user.login, avatar: i.user.avatar_url, createdAt: i.created_at.slice(0, 10), url: i.html_url };
+}).filter(c => c.block);
+const submissions = { counts: { open: open.length, unreviewed: open.filter(p => !p.stewardReviewed).length, reviewed: open.filter(p => p.stewardReviewed).length, mergedRecent: mergedRecent.length, openClaims: claims.length }, open, mergedRecent, claims };
+
+// --- contributors with work waiting (landed work is recorded on the site) ---
+const byAuthor = new Map();
+const getW = (author, avatar) => { if (!byAuthor.has(author)) byAuthor.set(author, { author, avatar, claims: [], registryClaims: [], prs: [], blocks: [], reviewed: 0 }); return byAuthor.get(author); };
+for (const pr of open) { if (pr.author.endsWith("[bot]")) continue; const w = getW(pr.author, pr.avatar); w.prs.push(pr.number); if (pr.stewardReviewed) w.reviewed++; if (pr.block && !w.blocks.includes(pr.block)) w.blocks.push(pr.block); }
+for (const cl of claims) { if (cl.author.endsWith("[bot]")) continue; const w = getW(cl.author, `https://github.com/${cl.author}.png?size=64`); w.claims.push(cl.number); if (cl.block && !w.blocks.includes(cl.block)) w.blocks.push(cl.block); }
+for (const b of blocks) {
+  if (b.status !== "claimed" && b.status !== "in-review") continue;
+  const u = (b.holder || "").replace(/\s*\([^)]*\)\s*$/, "").trim();
+  if (!/^[A-Za-z0-9-]+$/.test(u) || u === OWNER) continue;
+  const w = getW(u, `https://github.com/${u}.png?size=64`);
+  if (!w.registryClaims.includes(b.id)) w.registryClaims.push(b.id);
+  if (!w.blocks.includes(b.id)) w.blocks.push(b.id);
+}
+const waitingContributors = [...byAuthor.values()].sort((a, b) => (b.prs.length + b.claims.length + b.registryClaims.length) - (a.prs.length + a.claims.length + a.registryClaims.length));
+
+// --- jurisdictions ---
+const JUR = [["federal", REPO], ["ontario", "lean-ontario-law"], ["alberta", "lean-alberta-law"], ["british-columbia", "lean-british-columbia-law"], ["quebec", "lean-quebec-law"], ["manitoba", "lean-manitoba-law"], ["saskatchewan", "lean-saskatchewan-law"], ["nova-scotia", "lean-nova-scotia-law"], ["new-brunswick", "lean-new-brunswick-law"], ["newfoundland-and-labrador", "lean-newfoundland-law"], ["prince-edward-island", "lean-pei-law"], ["yukon", "lean-yukon-law"], ["northwest-territories", "lean-northwest-territories-law"], ["nunavut", "lean-nunavut-law"]];
+const jurisdictions = [];
+const learned = [];
+const learnedFrom = (slug, j) => { if (!j) return; const total = j.instruments && typeof j.instruments === 'object' ? Object.values(j.instruments).reduce((a,b)=>a+b,0) : j.instruments; const faults = [{ key: 'internalUnmatched', count: j.faults?.internal ?? 0 }, { key: 'defUnmatched', count: j.faults?.defRefs ?? 0 }, { key: 'duplicates', count: j.faults?.duplicates ?? 0 }, { key: 'divergences', count: j.divergences ?? 0 }]; if (slug === 'federal') { faults.push({ key: 'dangling', count: (j.faults?.internal ?? 0) + (j.faults?.externalBreakdown?.notInIndex ?? 0) }, { key: 'defLocal', count: j.defRefsFamily?.scope_local?.faults ?? j.faults?.defRefs ?? 0 }, { key: 'defFamily', count: j.defRefsFamily?.scope_family?.faults ?? 0 }, { key: 'tombstoneRefs', count: j.refsToTombstones ?? 0 }, { key: 'tableUnresolved', count: j.tableRefs?.unresolved ?? 0 }); } learned.push({ slug, sections: j.sections ?? null, subdivisions: j.subdivisions ?? null, refsChecked: (j.internalRefs ?? 0) + (j.externalRefs ?? 0) + (j.defRefs ?? 0), instruments: total ?? null, faults, externalUnresolved: j.faults?.externalBreakdown?.notInIndex ?? null }); };
+for (const [slug, repo] of JUR) {
+  if (slug === "quebec") { jurisdictions.push({ slug, status: "Skipped", repoUrl: null, counts: null, createdAt: null, pushedAt: null, reasonEn: "Skipped. LegisQuebec says authorization from Publications du Quebec, plus royalties, is needed to download Quebec law and process it with AI. Quebec law will not be built until that changes.", reasonFr: "Écarté. LégisQuébec dit qu'il faut une autorisation de Publications du Québec, plus des redevances, pour télécharger le droit du Québec et le traiter avec l'IA. Le droit du Québec ne sera pas construit tant que cela ne change pas." }); continue; }
+  const meta = await get(`https://api.github.com/repos/${OWNER}/${repo}`);
+  if (!meta) { jurisdictions.push({ slug, status: "Not started", repoUrl: null, counts: null, createdAt: null, pushedAt: null }); continue; }
+  const f = await get(`https://api.github.com/repos/${OWNER}/${repo}/contents/results/counts.json`);
+  let c = null;
+  if (f?.content) { const j = JSON.parse(Buffer.from(f.content, "base64").toString("utf8")); c = { sections: j.sections ?? null, subdivisions: j.subdivisions ?? null, refsChecked: (j.internalRefs ?? 0) + (j.externalRefs ?? 0) + (j.defRefs ?? 0), faultsInternal: j.faults?.internal ?? null, duplicates: j.faults?.duplicates ?? null, divergences: j.divergences ?? null }; }
+  jurisdictions.push({ slug, status: c ? "Done" : "In progress", repoUrl: meta.html_url, counts: c, createdAt: meta.created_at.slice(0, 10), pushedAt: meta.pushed_at.slice(0, 10) });
+  if (f?.content) learnedFrom(slug, JSON.parse(Buffer.from(f.content, "base64").toString("utf8")));
+}
+
+
+// --- agents live now, from the registry: claimed blocks, heartbeat
+// counts stay 0 until a run reports in through the registry ---
+const holderUser = h => {
+  const t = (h || "").replace(/\s*\([^)]*\)\s*$/, "").trim();
+  if (/maintainer/i.test(h || "")) return OWNER;
+  return /^[A-Za-z0-9-]+$/.test(t) ? t : null;
+};
+const agentsLive = { totalAgentsOnItNow: 0, entries: blocks.filter(b => b.status === "claimed" || b.status === "in-review").map(b => ({ blockId: b.id, title: b.title, holder: b.holder, status: b.status, claimedOn: b.claimedOn, heartbeat: null, agentsOnItNow: 0, note: "Taken, on the project's list of blocks. No agent has reported in, so this block shows as taken, not working now." })) };
+
+// --- just finished: events built from registry dates, newest first ---
+const finishedEvents = [];
+for (const b of regBlocks) {
+  const actor = holderUser(b.holder);
+  if (!actor) continue;
+  const title = b.title;
+  if (b.claimedOn || b.status === "claimed" || b.status === "in-review" || b.status === "done") finishedEvents.push({ date: b.claimedOn ?? null, blockId: b.id, github: actor, en: `Took on the ${title} block.`, fr: `A pris le bloc ${title}.` });
+  if (b.landedOn) finishedEvents.push({ date: b.landedOn, blockId: b.id, github: actor, en: `The ${title} block landed and is marked done.`, fr: `Le bloc ${title} est arrivé et est marqué terminé.` });
+  for (const v of b.verifications || []) if (v.date) finishedEvents.push({ date: v.date, blockId: b.id, github: actor, en: `A check of the ${title} block was written down.`, fr: `Une vérification du bloc ${title} a été consignée.` });
+}
+finishedEvents.sort((a, b) => (a.date === b.date ? 0 : a.date ? (b.date ? (a.date < b.date ? 1 : -1) : -1) : 1));
+
+const data = { note: "Generated by tools/make-site-data.mjs in richardsondx/lean-canadian-law, published to the site-data branch. The site reads this file at page load and falls back to its baked in values if the read fails.", generatedAt: new Date().toISOString(), counts, blocksSummary, blocks, judgementQueue, activity, submissions, waitingContributors, jurisdictions, agentsLive, finishedEvents, learned };
+const outPath = process.argv[2] || join(root, "site-data.json");
+writeFileSync(outPath, JSON.stringify(data, null, 2) + "\n");
+console.log(`Wrote ${outPath}: ${open.length} open PRs, ${claims.length} claims, blocks ${blocksSummary.done}/${blocksSummary.total} done, ${activity.total} commits`);
