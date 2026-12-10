@@ -684,6 +684,21 @@
             "case law and CRA administrative guidelines",
             "versions after the pinned date"
           ]
+        },
+        {
+          "layer": "cross-family-judge",
+          "who": "independent cross-family blind bilingual judge (1 sitting: all 23 rules, EN and FR), Anthropic Claude Fable 5.2 (claude-fable-5-2; contributed run by muzammilrahimi)",
+          "date": "2026-12-10",
+          "sourceVersion": "Income Tax Act (I-3.3), lims pit-date 2026-06-18, src-data/laws-lois-xml snapshot 855cdfc, English and French",
+          "scope": "23 of 23 rules, 184 of 184 fields (kind, actor, statement, conditions, amounts, formula, overrides, defLinks), each non-ok verdict mechanically anchored to a verbatim substring of the official EN or FR XML packet",
+          "found": "23/23 rules (19 right on all 8 fields), 184 fields: 178 ok, 0 wrong, 0 missing, 6 contestable; 0 anchor failures; bilingual pass (R. v. Daoust): 17 agree, 6 diverge-shared-meaning, 0 diverge-escalate. Every typed penalty formula (ss. 162(1), 162(2), 162(7), 163(1.1)), rate, cap, comparator, deadline, and defLink matched both English and French XML; 6 contestable fields flagged (including ITA-166.1-7 targeting 166.1(1) instead of unencoded 166.1(5), ITA-164-1 bundling discretionary and mandatory refunds plus hypothetical read-without-reference edge, and ITA-150-1-1 actor 'the Act' on an exemption); 6 shared-meaning bilingual observations (including s. 164(1)(a)(i) EN paras (f)/(g) vs FR c)/d) and s. 231.2(1) missing 'for greater certainty' in FR).",
+          "artifact": "verifications/ita-administration/anthropic-claude-fable-5-2-2026-12-10.md",
+          "notChecked": [
+            "Case law",
+            "CRA administrative guidance (e.g., IC07-1R1 taxpayer relief criteria)",
+            "Provisions outside the closure (e.g., pilot-ita rules, ss. 150(1.2), 162(2.1)/(11), 166.1(5), 191.5(9), Income Tax Regulations)",
+            "Versions after the pinned consolidation date"
+          ]
         }
       ],
       "dependsOn": [
