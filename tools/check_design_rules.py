@@ -15,6 +15,16 @@ Checks:
 4. Any federalPicture data found in the tree validates its
    schemaVersion and block stage values against
    docs/federal-picture.schema.json (light check, no dependency).
+5. Every rules slice carries its closing section: the
+   sectionLabels list and the five closing kernel theorems named
+   in docs/rule-shape.md (ids_unique, sections_exist,
+   provisions_match_sections, quotes_present, overrides_resolve).
+   A slice is a Lean file under CaLaw/Rules/ or Rules/ that
+   defines the block's rules (individual rule values, the
+   aggregated `rules` list, or both); Properties files prove
+   extra theorems over a slice and are not slices. A slice that splits
+   its rules into rulesPart lists may prove a closing theorem
+   part by part (<name>_part_N, one per part).
 """
 import json, os, re, sys
 
@@ -77,6 +87,40 @@ for dirpath, _, files in os.walk(ROOT):
                         warn(f"{f}: block {bid} has unknown stage {st!r}")
             except Exception as e:
                 warn(f"{f} could not be checked: {e}")
+
+# 5. closing section of every rules slice
+closing_theorems = ("ids_unique", "sections_exist", "provisions_match_sections",
+                    "quotes_present", "overrides_resolve")
+for base in ("CaLaw/Rules", "Rules"):
+    d = os.path.join(ROOT, base)
+    if not os.path.isdir(d):
+        continue
+    for f in sorted(os.listdir(d)):
+        if not f.endswith(".lean") or f.endswith("Properties.lean"):
+            continue
+        path = os.path.join(d, f)
+        text = open(path, encoding="utf-8", errors="replace").read()
+        # A slice defines the block's rules: individual rule values,
+        # the aggregated `rules` list, or both. A file that defines
+        # neither is not a slice, whatever its name.
+        if not (re.search(r"^def rule_\w+\s*:\s*Rule\b", text, re.M)
+                or re.search(r"^def rules\s*:", text, re.M)):
+            continue
+        rel = os.path.relpath(path, ROOT)
+        if not re.search(r"^def sectionLabels\s*:", text, re.M):
+            warn(f"{rel}: slice is missing its closing section: no sectionLabels list")
+        # A slice that splits its rules into rulesPart lists may prove
+        # a closing theorem part by part (theorem <name>_part_N, one
+        # per part, as RegisteredPlans does for ids_unique). That
+        # discharges the same obligation; anything less does not.
+        n_parts = len(re.findall(r"^def rulesPart\d+\s*:", text, re.M))
+        for name in closing_theorems:
+            if re.search(r"^theorem " + name + r"\s*:", text, re.M):
+                continue
+            parts = set(re.findall(r"^theorem (" + name + r"_part_\d+)\s*:", text, re.M))
+            if n_parts and len(parts) >= n_parts:
+                continue
+            warn(f"{rel}: slice is missing its closing theorem {name}")
 
 print(f"design-rules: {len(warnings)} warning(s), warn-only phase, exiting 0")
 sys.exit(0)
