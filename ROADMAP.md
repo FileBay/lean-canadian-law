@@ -86,6 +86,66 @@ mean something once the rules they guard exist.
 defences, and procedure; almost no formulas; mental elements that
 live partly in case law and get marked as gaps the same way.
 
+### Six more Acts, open for claims
+
+Added Dec 9, 2026. These Acts join the registry with every block
+unclaimed, so contributors can start on them now, in parallel
+with the Income Tax Act order above. Same pipeline, same claim
+rule. The split of each Act follows its Parts as consolidated,
+or, for the one Act that has no Parts, its subject headings.
+
+#### Employment Insurance Act
+
+1. **planned**: Regular benefits: qualification, rate and
+   duration.
+2. **planned**: Special benefits: maternity, parental, sickness
+   and caregiving.
+3. **planned**: Benefits for self-employed persons and fishers.
+4. **planned**: Premiums and insurable earnings.
+5. **planned**: Administration, appeals and benefit repayment.
+
+#### Canada Pension Plan
+
+1. **planned**: Contributions and pensionable earnings.
+2. **planned**: Retirement pension.
+3. **planned**: Disability benefits.
+4. **planned**: Survivor and death benefits.
+5. **planned**: Post-retirement, drop-outs, sharing and
+   administration.
+
+#### Old Age Security Act
+
+1. **planned**: The pension: residence, age and amount.
+2. **planned**: Guaranteed Income Supplement.
+3. **planned**: The Allowance.
+4. **planned**: General provisions and repayment.
+
+#### Excise Tax Act
+
+The GST/HST lives here. The GST/HST credit stays in the Income
+Tax Act family above and is not duplicated.
+
+1. **planned**: GST/HST charging and place of supply.
+2. **planned**: Input tax credits.
+3. **planned**: Rebates, including the new housing rebate.
+4. **planned**: Registration, returns and remittance.
+5. **planned**: Imports, administration and enforcement.
+
+#### Canada Student Financial Assistance Act
+
+1. **planned**: Student loans: eligibility, certificates and
+   limits.
+2. **planned**: Repayment: interest and deferral.
+3. **planned**: Forgiveness, death and disability, and recovery.
+
+#### Bankruptcy and Insolvency Act
+
+1. **planned**: Proposals, including consumer proposals.
+2. **planned**: Property of the estate and exemptions.
+3. **planned**: Surplus income.
+4. **planned**: Discharge of the bankrupt.
+5. **planned**: Claims, priorities and distribution.
+
 ## How a block gets built
 
 Same pipeline for every block: the definition closure is counted
@@ -93,6 +153,16 @@ first (every term a provision uses must trace to a definition in
 the Act or the Regulations), then machine-drafted rules, a full
 independent second reading, a fix cycle, and a kernel-checked slice
 published per block under the verification standard in CHARTER.md.
+A block whose rules carry typed formulas ships three more
+artifacts, specified in docs/rule-shape.md: a comparator
+accounting run over the block in both languages
+(tools/comparators.py), a generated boundary suite passing in
+full (tools/boundary.py), and the block's combination claims
+restated as properties and proved over the full input ranges,
+or their limits recorded where a proof stops
+(CaLaw/Rules/Properties.lean). The pilot slices predate typed
+formulas: their 63 rules carry prose formulas, and these three
+artifacts are owed only where formulas are typed.
 
 The second reading is one layer of a stack, specified in
 docs/lawyer-agent.md: mechanical and kernel checks, the Layer 1

@@ -11,10 +11,12 @@ labels: ["rules-claim"]
      AND search open issues for the same title. If a claim is
      already open, the block is taken; pick another block.
 
-     The claim lapses 30 days after its last update if no pull
-     request has appeared. Post a short progress comment whenever
-     you finish a work session, and at least every 30 days, to
-     keep the claim alive. -->
+     The claim runs 48 hours. Each recorded progress event (a
+     commit on the linked work, a rising rules count, a filed
+     check) renews it for 48 hours from that event. Fourteen days
+     is the hard ceiling, and 48 hours with no progress event
+     releases the claim. Post progress as you work, so the record
+     shows it. -->
 
 ## Block
 

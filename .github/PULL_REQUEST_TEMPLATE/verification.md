@@ -6,6 +6,7 @@ to the rules go in a separate PR using the rules template. -->
 ## Verification run
 
 - **Block:** <!-- block ID from docs/rules-blocks.json, e.g. ita-cwb -->
+- **Steward run record (link, optional):**
 - **Layer:** <!-- cross-family-judge / second-reading / adversarial -->
 - **Model family and version:** <!-- the judge of record, e.g. google/gemini-4-neon -->
 - **Same family as the drafter?** <!-- yes / no; a same-family run is labelled and cannot close a block alone -->

@@ -149,25 +149,68 @@ on its first pass (ITA-104-2); read for them.
   counted before drafting starts; definitions a block uses but
   does not encode are named in the block's pull request as gaps.
 
-## Formulas and thresholds: the honest state
+## Formulas and thresholds
 
-There is no typed formula field yet. The pilot carries
-computation in words: a rate schedule inside the **statement**
-(ITA-117-2), a measure inside the **conditions** ("the greater of
-$100 and 50 percent of...", ITA-163-2). A typed expression field
-(amounts, fractions, min and max, references to amounts computed
-by other rules) is the largest piece of proposed machinery in
-the scoping proposal; it does not exist, and a contribution must
-not invent a private representation for it. Encode formulas in
-words, exactly, and say in the statement that the computation is
-carried in prose. A block whose point is its formulas (capital
-gains, the benefit regimes) is still encodable this way; it is
-how the pilot's slices stand.
+The pilot carries computation in words: a rate schedule inside
+the **statement** (ITA-117-2), a measure inside the
+**conditions** ("the greater of $100 and 50 percent of...",
+ITA-163-2). That is still the form of the pilot slices, and it
+is recorded here as debt: the pilot's 63 rules carry
+prose formulas, and every check in this section applies only
+where a formula is typed. The pilot is not re-encoded to fix
+this; new blocks that compute amounts use the typed form.
 
-Thresholds, day counts, deadlines, and dollar amounts likewise
-live in **conditions** or the **statement** as text today.
-Structured threshold fields are proposed machinery, same rule:
-do not invent them.
+The typed form exists since stage 1 of the benefit regimes:
+a rule may carry a **formula**, a `CaLaw.Rules.Expr` over exact
+rational amounts (literals, variables, addition, subtraction,
+multiplication, rates, lesser, greater, and the excess
+operation, which is a subtraction floored at zero), evaluated
+by the kernel against named inputs. The Canada Workers Benefit
+slice (ss. 122.7 to 122.72) is the worked example: 41 rules,
+8 with typed formulas. A contribution must not invent a
+private representation beyond this expression type; where the
+expression type cannot state a computation, the computation
+stays in prose and the statement says so.
+
+Thresholds, day counts, deadlines, and dollar amounts that a
+typed formula uses live in the formula as literals. Amounts a
+prose rule uses still live in **conditions** or the
+**statement** as text.
+
+### What a block with typed formulas must also ship
+
+Three requirements, added 2026-12-09 with the verification
+upgrades recorded in docs/lawyer-agent.md:
+
+1. **Comparator accounting run.** tools/comparators.py over the
+   block's rules, English and French: every amount in the
+   provision text carries its comparator phrase, and the scan
+   checks each phrase against the comparator in the encoded
+   formula, in both directions, plus the statutory floor
+   phrase against the formula's floor. The run is recorded in
+   the block's registry entry, with its flags adjudicated.
+2. **A generated boundary suite, passing.** tools/boundary.py
+   generates Lean checks from the block's encoded thresholds
+   and comparators (threshold, one unit below, one unit above,
+   cap-crossing points), evaluated by `decide` against the
+   slice's own rule formulas. The suite lives under tests/,
+   outside the shipped slices, and must pass in full on the
+   block as published. The generator's discrimination report
+   (which comparator flips and threshold shifts its points can
+   and cannot detect) is part of the block's record; a flip
+   the suite cannot detect is stated, not hidden.
+3. **Properties stated, and proved or limited in writing.**
+   For each combination claim the block makes (phase-outs
+   meeting, a band existing, an exemption's direction, two
+   computations never netting), a property in the sense of
+   CaLaw/Rules/Properties.lean, proved over the full input
+   ranges of the typed formulas. Where a property cannot be
+   proved over the full range with the current machinery, the
+   property file states exactly where the proof stops, and
+   any sampled evidence (a grid) is labelled as sampled. A
+   property that fails on the encoding as written is a
+   finding: it is recorded, and the rule is not quietly
+   changed to make it pass.
 
 ## Marked gaps
 

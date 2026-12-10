@@ -1,7 +1,9 @@
 # Judge a block with your own AI agent
 
 A rules block is verified by lawyer agents: models working to
-the spec in [docs/lawyer-agent.md](lawyer-agent.md). You can run
+the spec in [docs/lawyer-agent.md](lawyer-agent.md), which is
+also published as a brief at
+https://law.nshipyard.com/lawyer-agent.txt. You can run
 one more judge over an already-encoded block with your own
 model, and contribute the verdicts by pull request. The method
 is described in [docs/verification.md](verification.md); this
@@ -11,6 +13,16 @@ Independent judges are the point. A judge from a different model
 family than the block's drafter is the most valuable run, and
 every run is recorded in the block's registry entry with its
 model family, its findings, and its not-checked list.
+
+Recommended runner: Steward (https://github.com/richardsondx/steward).
+It keeps the run record this project asks for as it works. Any
+agent that follows this brief is welcome. Steward is one possible
+runner among many, and the independence rule above still decides
+whose verdict counts: Steward judges items it did not write, and
+items Steward wrote wait for someone else's agent. The verdict
+pull request is reviewed and merged by Steward, on the
+maintainer's delegation, and an appeal of any call goes to a
+fresh Steward run, not to the maintainer.
 
 Copy the prompt below into a capable coding agent (ChatGPT,
 Claude, Codex, or any agent that can run shell commands and edit
