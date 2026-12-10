@@ -8,9 +8,16 @@
 -/
 import CaLaw.Rules
 
+set_option maxRecDepth 8192
+set_option maxHeartbeats 0
+
 namespace CaLaw.Rules.CppDisability
 
 open CaLaw.Rules
+
+def sectionLabels : List String := ["1", "2", "3", "4", "4.1", "5", "6", "7", "8", "9", "10", "11", "11.1", "11.2", "12", "13", "14", "14.1", "15", "15.1", "15.2", "15.3", "16", "17", "17.1", "18", "18.1", "19", "20", "21", "21.01", "21.1", "22", "23", "24", "25", "26", "26.1", "27", "27.1", "27.2", "27.3", "28", "29", "30", "31", "32", "33", "34", "35", "36", "37", "38", "39", "40", "41", "42", "43", "44", "44.1", "44.2", "45", "46", "47", "48", "48.1", "48.2", "49", "49.1", "49.2", "50", "50.1", "50.2", "51", "51.1", "51.2", "51.3", "52", "52.1", "52.2", "53", "53.1", "53.2", "53.3", "53.4", "53.5", "53.6", "54", "54.1", "54.2", "55", "55.1", "55.11", "55.2", "55.3", "56", "57", "58", "59", "59.1", "59.2", "60", "61", "62", "63", "63.1", "64", "65", "65.1", "66", "66.1", "67", "68", "68.1", "69", "70", "70.01", "70.02", "70.1", "71", "72", "73", "74", "75", "76", "76.1", "76.2", "77", "78", "78.1", "78.2", "79", "79.1", "79.2", "80", "80.1", "81", "82", "83", "84", "85", "86", "86.1", "87", "88", "89", "90", "90.1", "90.2", "91", "92", "93", "94", "95", "96", "97", "98", "99", "100", "101", "102", "103", "104", "104.01", "104.02", "104.03", "104.04", "104.05", "104.06", "104.07", "104.08", "104.09", "104.1", "104.101", "104.102", "104.11", "105", "106", "107", "107.1", "108", "108.1", "108.2", "108.3", "109", "110", "111", "111.1", "112", "113", "113.1", "114", "115", "116", "117", "118"]
+
+def definitionIds : List String := ["CPP-42-2", "CPP-44-2", "CPP-44-2-1", "CPP-44-2-2", "CPP-44-4", "CPP-56-1", "CPP-56-2", "CPP-56-3", "CPP-56-4", "CPP-56-5", "CPP-59-1", "CPP-59-2", "CPP-59p2", "CPP-69", "CPP-70-1", "CPP-70-2", "CPP-70p01", "CPP-70p02", "CPP-74-2", "CPP-76-1"]
 def rule_CPP_42_2 : Rule := {
   id := "CPP-42-2"
   provision := "42(2)"
@@ -508,34 +515,26 @@ def rule_CPP_76_1 : Rule := {
   ]
 }
 
-def cppDisabilityRules : List Rule := [
-  rule_CPP_42_2,
-  rule_CPP_44_1_DIS,
-  rule_CPP_44_2,
-  rule_CPP_44_2_1,
-  rule_CPP_44_2_2,
-  rule_CPP_44_4,
-  rule_CPP_56_1,
-  rule_CPP_56_2,
-  rule_CPP_56_3,
-  rule_CPP_56_4,
-  rule_CPP_56_5,
-  rule_CPP_59_1,
-  rule_CPP_59_2,
-  rule_CPP_59p2,
-  rule_CPP_69,
-  rule_CPP_70_1,
-  rule_CPP_70_2,
-  rule_CPP_70_3,
-  rule_CPP_70p01,
-  rule_CPP_70p02,
-  rule_CPP_70p1_1,
-  rule_CPP_70p1_2,
-  rule_CPP_74_1,
-  rule_CPP_74_2,
-  rule_CPP_75_1,
-  rule_CPP_76_1,
-]
+def rules : List Rule := [rule_CPP_42_2, rule_CPP_44_1_DIS, rule_CPP_44_2, rule_CPP_44_2_1, rule_CPP_44_2_2, rule_CPP_44_4, rule_CPP_56_1, rule_CPP_56_2, rule_CPP_56_3, rule_CPP_56_4, rule_CPP_56_5, rule_CPP_59_1, rule_CPP_59_2, rule_CPP_59p2, rule_CPP_69, rule_CPP_70_1, rule_CPP_70_2, rule_CPP_70_3, rule_CPP_70p01, rule_CPP_70p02, rule_CPP_70p1_1, rule_CPP_70p1_2, rule_CPP_74_1, rule_CPP_74_2, rule_CPP_75_1, rule_CPP_76_1]
+
+def cppDisabilityRules : List Rule := rules
+
+theorem ids_unique : idsUnique rules = true := by decide
+theorem sections_exist : sectionsExist sectionLabels rules = true := by decide
+theorem provisions_match_sections : provisionsMatchSections rules = true := by decide
+theorem quotes_present : quotesPresent rules = true := by decide
+theorem overrides_resolve : overridesResolve rules = true := by decide
+theorem def_links_resolve : defLinksResolve definitionIds rules = true := by decide
+theorem combo_edge_1 : edgeExists rules "CPP-44-1-DIS" "44(2)" .subjectTo = true := by decide
+theorem combo_edge_2 : edgeExists rules "CPP-44-1-DIS" "44(4)" .subjectTo = true := by decide
+theorem combo_edge_3 : edgeExists rules "CPP-44-1-DIS" "56(1)" .subjectTo = true := by decide
+theorem combo_edge_4 : edgeExists rules "CPP-44-1-DIS" "59(1)" .subjectTo = true := by decide
+theorem combo_edge_5 : edgeExists rules "CPP-44-1-DIS" "59.2" .subjectTo = true := by decide
+theorem combo_edge_6 : edgeExists rules "CPP-44-1-DIS" "69" .subjectTo = true := by decide
+theorem combo_edge_7 : edgeExists rules "CPP-44-1-DIS" "70(3)" .subjectTo = true := by decide
+theorem combo_edge_8 : edgeExists rules "CPP-44-1-DIS" "70.01" .subjectTo = true := by decide
+theorem combo_edge_9 : edgeExists rules "CPP-44-1-DIS" "74(2)" .subjectTo = true := by decide
+theorem combo_edge_10 : edgeExists rules "CPP-59-1" "59(2)" .exception = true := by decide
 
 /-! ## Golden cases and worked fact-pattern theorems (kernel-checked by decide) -/
 
