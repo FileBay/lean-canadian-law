@@ -842,6 +842,21 @@
             "Provisions outside the closure (e.g., pilot-ita rules, ss. 150(1.2), 162(2.1)/(11), 166.1(5), 191.5(9), Income Tax Regulations)",
             "Versions after the pinned consolidation date"
           ]
+        },
+        {
+          "layer": "second-reading",
+          "who": "lawyer agent, blind bilingual run (EN and FR): Google Gemini (Gemini 4 Hydrogen High, google/gemini-4-hydrogen) with isolated Gemini Pro subagent escalation review; filed as second-reading because the drafter's model family is not recorded in docs/rules-blocks.json on main (qualifies as cross-family-judge if ita-administration was not drafted by Google Gemini)",
+          "date": "2026-12-10",
+          "sourceVersion": "Income Tax Act (I-3.3), lims:pit-date 2026-06-18, lims:current-date 2026-10-29, src-data/laws-lois-xml snapshot 855cdfc, English and French",
+          "scope": "23 of 23 rules, 184 of 184 fields (kind, actor, statement, conditions, amounts, formula, overrides, defLinks), judged field by field against full EN+FR official XML packets; each non-ok verdict mechanically anchored verbatim (0 anchor failures)",
+          "found": "23/23 rules (16 right on all 8 fields), 184 fields: 176 ok, 5 wrong, 0 missing, 3 contestable; 0 anchor failures; bilingual pass (R. v. Daoust): 21 agree, 2 diverge-shared-meaning (s. 164(1)(a)(i) EN (f)/(g) vs FR c)/d); s. 231.2(1) missing FR 'pour plus de certitude'), 0 diverge-escalate; 18 gap calls, 2 escalations. 5 wrong: ITA-164-1 kind (bundles s. 164(1)(a) discretionary powers and (b) mandatory duty under duty), ITA-164-1 overrides (hypothetical cross-reference to s. 152(4) is not an exception overriding s. 152(4)), ITA-166.1-7 overrides (targets encoded 166.1(1) instead of unencoded s. 166.1(5) / 'this section'), ITA-169-1 conditions (Condition #3 inverts outer 90-day bar into a confirmation-notice prerequisite contradicting branch (b)), ITA-220-3-1 overrides (target '152(4.01) to (4.31)' omits s. 152(4.4) from '152(4) to (5)'). 3 contestable: ITA-150-1-1 actor ('the Act' on an exemption, escalated), ITA-161-1 statement (silently drops s. 191.5(9)), ITA-163-1-1 formula (bare sub allows negative penalties under ITA s. 257 when withheldTax > understatedTax, escalated). Three new findings vs prior runs (ITA-163-1-1 formula, ITA-169-1 conditions, ITA-220-3-1 overrides). No rules were changed by this run.",
+          "artifact": "verifications/ita-administration/google-gemini-4-hydrogen-2026-12-10.md and verifications/ita-administration/google-gemini-4-hydrogen-2026-12-10.json",
+          "notChecked": [
+            "case law",
+            "guidance divergence (e.g., CRA Information Circular IC07-1R1)",
+            "provisions outside the closure (e.g., pilot-ita rules, ss. 150(1.2)/(3), 152(4.01)-(6.1), 162(10)/(10.1), 163(2.22), 166.1(5), 171, 191.5(9), 231.2(1.1)/(2), 257, Income Tax Regulations)",
+            "versions after the pinned date (lims:pit-date 2026-06-18)"
+          ]
         }
       ],
       "dependsOn": [
