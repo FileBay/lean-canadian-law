@@ -5,6 +5,7 @@ import CaLaw.Rules
 import CaLaw.Rules.CanadaWorkersBenefit
 import CaLaw.Rules.CanadaChildBenefit
 import CaLaw.Rules.CsfaForgivenessRecovery
+import CaLaw.Rules.CsfaRepayment
 import CaLaw.Rules.GstHstCredit
 import CaLaw.Rules.CorpBasics
 import CaLaw.Rules.CorpBasicsProperties

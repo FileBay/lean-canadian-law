@@ -968,16 +968,16 @@
     },
     {
       "act": "Canada Student Financial Assistance Act (S-22.7)",
-      "claimIssue": null,
-      "claimedOn": null,
-      "holder": null,
+      "claimIssue": 11,
+      "claimedOn": "2026-12-10",
+      "holder": "aachtenberg",
       "id": "csfa-repayment",
       "landedOn": null,
-      "notes": "Roadmap: Student Financial Assistance 2. New Act added Dec 9, 2026, open for claims.",
+      "notes": "39 rules in CaLaw/Rules/CsfaRepayment.lean, from tools/rules_csfa-repayment.py. 4 override edges, all marked unencoded. No typed formula: the Act states dates and conditions, not a computed amount. Drafter: Cursor Grok 4.7 (xAI). Second reading: Gemini 4 Neon (Google), 35 of 39 rules right on every field before the fix cycle; 2 statement corrections and 1 condition correction, re-judged. Statement hash stmt-76d3d9af. Claim issue opened by cursor[bot] as #11. Section 9.2 is inside this block's numeric scope and is also named by csfa-forgiveness-recovery; that block should extend this encoding. French text not checked. Source: laws-lois-xml 855cdfc, S-22.7 pit-date 2026-03-26.",
       "scope": "ss. 7-9.4 and 20.1: when interest accrues and when it does not, payment deferred for full-time students, and the suspension provisions. The Repayment Assistance Plan itself is set by the Regulations under this Act; the block covers the Act provisions it rests on",
-      "status": "unclaimed",
+      "status": "done",
       "title": "Repayment: interest and deferral",
-      "updated": "2026-12-09",
+      "updated": "2026-12-10",
       "verifications": [],
       "dependsOn": [
         "csfa-loans"
