@@ -7,6 +7,8 @@ import CaLaw.Rules.CsfaForgivenessRecovery
 import CaLaw.Rules.GstHstCredit
 import CaLaw.Rules.OasGis
 import CaLaw.Rules.OasGeneralRecovery
+import CaLaw.Rules.CppContributions
 import CaLaw.Rules.Properties
 import CaLaw.Rules.CanadaWorkersBenefitProperties
 import CaLaw.Rules.OasGisProperties
+import CaLaw.Rules.CppContributionsProperties
