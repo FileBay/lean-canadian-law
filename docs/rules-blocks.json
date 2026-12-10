@@ -13,7 +13,27 @@
       "status": "done",
       "title": "Rules pilot slice, Criminal Code",
       "updated": "2026-12-08",
-      "verifications": []
+      "verifications": [
+        {
+          "artifact": "verifications/pilot-cc/grok-bot-2026-12-09.md and verifications/pilot-cc/grok-bot-2026-12-09.json",
+          "date": "2026-12-09",
+          "found": "32 of 32 rules, 160 fields judged (kind, actor, statement, conditions, overrides): 155 ok, 3 wrong, 2 contestable. 3 defects: CC-46-2 statement drops s. 46(2)(b)'s 'knows or ought to know ... prejudicial to the safety or defence of Canada' element and omits paragraph (e); CC-46-3 actor is still 'the Act' after its F6 re-kinding to prohibition (the bearer is a citizen or person owing allegiance); CC-21-2 conditions omit that one of them 'in carrying out the common purpose, commits an offence'. 2 contestable kinds (CC-8-3 permission, CC-34-3 prohibition). 6 gap calls (ss. 22(2), 25(2), 46(4)/47(2), 47(4), 264(4)-(5), 380(2) unencoded and unnamed). 3 bilingual escalations: s. 47(3) French covers 'haute trahison' only, s. 22(3) French 'counsel' is exhaustive and two-verb, s. 2 'mental disorder' / 'Toute maladie mentale'. Disagrees with the F6 second reading on CC-46-3 actor and CC-34-3 kind. No rule was changed by this run.",
+          "layer": "second-reading",
+          "notChecked": [
+            "French version: partly. A bilingual pass was run on every rule's provision, at the level of operative phrases. The French texts of s. 2 outside the three encoded definitions, and of unencoded subsections, were not compared beyond reading.",
+            "case law: outside the packet by design. The three escalations (s. 2 'mental disorder', s. 22(3) 'counsel', s. 47(3) corroboration) need it, and the s. 34(2) factor weighing and the s. 21(2) 'ought to have known' limb (constitutional reading down for murder) are case-law territory not judged.",
+            "guidance divergence: none consulted; the Code has no administrative guidance counterpart comparable to CRA guidance.",
+            "provisions outside the closure: ss. 16, 464, 730, Part XXIII, s. 161, 810-810.2 and the Corrections and Conditional Release Act s. 2(1) (penitentiary), referred to by the slice but not read beyond the cross-reference; the unencoded subsections ss. 22(2), 25(2), 34(2), 46(4), 47(2), 47(4), 235(2), 264(2) (summarised in CC-264-1), 264(4)-(5), 380(2) were read for gap calls only.",
+            "versions after the pinned date: not checked.",
+            "Fields amounts, formula and defLinks: not judged for any rule (96 field slots). The pilot record shape has no such fields; recorded as notApplicable, not ok.",
+            "Golden fact patterns (Layer 2): the block has none, so no golden cross-check was possible.",
+            "Statement hash stmt-6334193b: taken from the brief; no generator in the repo computes it, so it was not verified."
+          ],
+          "scope": "32 of 32 rules; 5 fields per rule (160); amounts/formula/defLinks absent from the pilot shape",
+          "sourceVersion": "Criminal Code as consolidated 2026-07-22 (lims point-in-time date 2026-07-18, current-date 2026-07-21), from the justicecanada/laws-lois-xml snapshot 855cdfc (2026-11-16), fetched fresh by tools/fetch-source.sh on 2026-12-09; the pilot-cc registry entry records no sourceVersion. All 32 quotes and 14 edge-word strings verify against it (tools/rules_pilot.py checks).",
+          "who": "lawyer agent, independent verification run: Grok Bot. The runner did not declare an underlying model family or version (recorded as unknown). The drafter's family is also not recorded (judgement-queue writerFamily: null), so whether this is a cross-family run cannot be established. Filed as second-reading, not cross-family-judge."
+        }
+      ]
     },
     {
       "act": "Income Tax Act (I-3.3)",
