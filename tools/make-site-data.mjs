@@ -38,7 +38,7 @@ const rulesCount = b => {
   const any = (b.notes || "").match(/(\d+)\s+rules/);
   return any ? parseInt(any[1], 10) : 0;
 };
-const blocks = regBlocks.map(b => ({ id: b.id, title: b.title, act: b.act, status: b.status, holder: b.holder ?? null, claimedOn: b.claimedOn ?? null, updated: b.updated ?? null, rules: rulesCount(b) || null }));
+const blocks = regBlocks.map(b => ({ id: b.id, title: b.title, act: b.act, status: b.status, holder: b.holder ?? null, claimedOn: b.claimedOn ?? null, landedOn: b.landedOn ?? null, updated: b.updated ?? null, rules: rulesCount(b) || null, verifications: b.verifications ?? [] }));
 const blocksSummary = {
   total: blocks.length,
   done: blocks.filter(b => b.status === "done").length,
