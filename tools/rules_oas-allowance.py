@@ -87,10 +87,15 @@ CHAPTER = "O-9"
 #                     month of the three months before the quarter
 #   cpiRatio          CPI(first adjustment quarter) / CPI(second)
 #   cR4down           the s. 22.1 C amount, rounded down to a multiple of $4
+#   empRed            s. 2 income, para. (b.1): the person's income from office
+#                     or employment for the year, as reduced under para. (a)
+#   seRed             s. 2 income, para. (b.1): the person's self-employment
+#                     earnings for the year, as reduced under para. (b)
 VARS = {"incP", "incS", "incV", "mji", "mis", "thrS4up", "thrV4up",
         "mjiR4down", "misR4down", "rjiR4down", "risR2down", "pe", "se",
         "ses", "sqfP", "sqfS", "sqfV", "fmp", "mp", "supPartII", "allowS",
-        "sesOther", "sesPrevQ", "aOther", "aPrevQ", "cpiRatio", "cR4down"}
+        "sesOther", "sesPrevQ", "aOther", "aPrevQ", "cpiRatio", "cR4down",
+        "empRed", "seRed"}
 
 
 def lit(x):
@@ -115,6 +120,10 @@ def mul(a, b):
 
 def rate(r, e):
     return {"rate": [r, e]}
+
+
+def lesser(a, b):
+    return {"lesser": [a, b]}
 
 
 def greater(a, b):
@@ -147,6 +156,7 @@ NO_FLOOR = ("The text prints the formula with no 'if any' floor at zero; it is "
 ALLOW, APPL, BEN, CLP, CPI = "OAS-2-ALLOW", "OAS-2-APPL", "OAS-2-BEN", "OAS-2-CLP", "OAS-2-CPI"
 FAQ, SAQ, INC, PP, PQ = "OAS-2-FAQ", "OAS-2-SAQ", "OAS-2-INC", "OAS-2-PP", "OAS-2-PQ"
 PENS, REL, SQF, SQI = "OAS-2-PENS", "OAS-2-REL", "OAS-2-SQF", "OAS-2-SQI"
+INC_B1 = "OAS-2-INC-B1"
 SUPP, SURV = "OAS-2-SUPP", "OAS-2-SURV"
 BCY, CPP, INC22 = "OAS-22-1-BCY", "OAS-22-1-CPP", "OAS-22-1-INC"
 MIS, MJI, MJISP, PE = "OAS-22-1-MIS", "OAS-22-1-MJI", "OAS-22-1-MJI-SP", "OAS-22-1-PE"
@@ -186,7 +196,8 @@ S2 = [
       ("The Consumer Price Index, for an adjustment quarter, is the average for that quarter of the Consumer Price "
        "Index for Canada published by Statistics Canada under the Statistics Act, for each month in the quarter. "
        "The published index is outside the statute book: a gap of the second kind."),
-      [], "Consumer Price Index , with respect to any adjustment quarter, means the average for that adjustment quarter of the Consumer Price Index for Canada, as published by Statistics Canada under the authority of the Statistics Act , for each month in that adjustment quarter"),
+      [], "Consumer Price Index , with respect to any adjustment quarter, means the average for that adjustment quarter of the Consumer Price Index for Canada, as published by Statistics Canada under the authority of the Statistics Act , for each month in that adjustment quarter",
+      links=[FAQ, SAQ]),
     R(FAQ, "2", "definition", ACT,
       ("The first adjustment quarter, in relation to a payment quarter, is the three months beginning on November 1 "
        "before an April quarter, February 1 before a July quarter, May 1 before an October quarter, and August 1 "
@@ -209,22 +220,58 @@ S2 = [
       links=[PQ, PP]),
     R(INC, "2", "definition", ACT,
       ("Income of a person for a calendar year is the person's income for the year computed under the Income Tax "
-       "Act, adjusted by paragraphs (a) to (e): deductions for employment income (the lesser of $500 and one fifth "
-       "of it for months before July 2008; the lesser of $3,500 and it for months after June 2008 and before July "
-       "2020), EI premiums and CPP/QPP contributions; deductions from self-employment earnings; for months after "
-       "June 2020, a deduction from the combined amount of the lesser of $5,000 and that amount, plus, where it "
-       "exceeds $5,000, the lesser of $5,000 and half the excess; deductions of benefits under the Act, certain "
-       "death benefits and social assistance payments, and (for months after June 2022) the COVID-19 benefit "
-       "payments listed in (c.1); three times the unused s. 121 ITA credit; and the s. 56(1)(q.1)/56(6) and "
-       "60(y)/(z) adjustments. Carried in prose: the Income Tax Act computation is outside the block, and the "
-       "adjustments are not typed."),
+       "Act, except that: (a) from income from office or employment there are deducted a single amount for all "
+       "offices and employments (for months before July 2008, the lesser of $500 and one fifth of that income; for "
+       "months after June 2008 and before July 2020, the lesser of $3,500 and that income), employee's premiums "
+       "under the Employment Insurance Act, and employee's contributions under the Canada Pension Plan or a "
+       "provincial pension plan; (b) from self-employment earnings there are deducted CPP or provincial pension "
+       "plan contributions on those earnings and the premium under Part VII.1 of the Employment Insurance Act; "
+       "(b.1) for months after June 2020, from the combined amount (income from office or employment as reduced by "
+       "(a), plus self-employment earnings as reduced by (b) if those reduced earnings are greater than zero) "
+       "there is deducted the lesser of $5,000 and the combined amount, plus, if the combined amount is greater "
+       "than $5,000, the lesser of $5,000 and half of the excess over $5,000; (c) to the extent included in "
+       "income, there are deducted benefits under this Act and similar payments under a provincial law, the "
+       "payment under the program referred to in s. 275 of the Budget Implementation Act, 2021, No. 1, CPP or "
+       "provincial pension plan death benefits, and means-, needs- or income-tested social assistance payments by "
+       "a registered charity or under a federal or provincial program (other than a program prescribed under the "
+       "Income Tax Act or one paying amounts in (c)(i)); (c.1) for months after June 2022, payments under the "
+       "Canada Emergency Response Benefit Act, Part VIII.4 of the Employment Insurance Act, the Canada Recovery "
+       "Benefits Act and the Canada Worker Lockdown Benefit Act are deducted; (d) three times the amount, if any, "
+       "by which the s. 121 ITA credits exceed the person's tax for the year otherwise payable (s. 126(7) ITA) is "
+       "deducted; (e) amounts under ITA s. 56(1)(q.1) or 56(6) are deducted and amounts deductible under ITA "
+       "s. 60(y) or (z) are included. The Income Tax Act computation is outside the block and enters as an "
+       "input; the (b.1) deduction is typed in OAS-2-INC-B1. The deductions in (a)(i)(A), (a)(i)(B) and (d) are "
+       "not typed in this block: they stay in this prose."),
       ["Computed in accordance with the Income Tax Act, which is not encoded",
-       "Adjusted by paragraphs (a), (b), (b.1), (c), (c.1), (d) and (e) of the definition, each by its own dates"],
+       "Adjusted by paragraphs (a), (b), (b.1), (c), (c.1), (d) and (e) of the definition, each by its own dates",
+       "The paragraph (c) deductions apply only to the extent the amounts were included in computing income"],
       "income of a person for a calendar year means the person’s income for the year, computed in accordance with the Income Tax Act , except that",
+      [E("exception", "the person's income for the year, computed in accordance with the Income Tax Act",
+         "computed in accordance with the Income Tax Act , except that",
+         "Paragraphs (a) to (e) adjust the ITA-computed income; the target is outside the slice.")],
       amounts=[["employment deduction cap for months before July 2008, in dollars", 500, 1],
+               ["fraction of employment income in (a)(i)(A)", 1, 5],
                ["employment deduction cap for months after June 2008 and before July 2020, in dollars", 3500, 1],
                ["combined-amount deduction tier for months after June 2020, in dollars", 5000, 1],
-               ["multiplier of the unused s. 121 credit in paragraph (d)", 3, 1]]),
+               ["fraction of the excess over $5,000 in (b.1)(ii)", 1, 2],
+               ["multiplier of the unused s. 121 credit in paragraph (d)", 3, 1]],
+      links=[INC_B1]),
+    R(INC_B1, "2", "definition", ACT,
+      ("Paragraph (b.1) of the definition income: for benefits payable for any month after June 2020, there is "
+       "deducted from the person's combined amount (income from office or employment as reduced under paragraph "
+       "(a), plus self-employment earnings as reduced under paragraph (b) if those reduced earnings are greater "
+       "than zero) the total of (i) the lesser of $5,000 and the combined amount and (ii) if the combined amount "
+       "is greater than $5,000, the lesser of $5,000 and half of the amount by which it exceeds $5,000. The formula "
+       "gives the deduction; 'greater than zero' is carried as the greater of zero and the reduced self-employment "
+       "earnings (seRed), and (ii) needs no separate test because the excess over $5,000 is zero at or below "
+       "$5,000. The reductions under (a) and (b) are inputs (empRed, seRed)."),
+      ["Benefits payable in respect of any month after June 2020",
+       "Self-employment earnings count only if, as reduced under paragraph (b), they are greater than zero"],
+      "(b.1) for the purpose of determining benefits payable in respect of any month after June 2020, there shall be deducted from a person’s combined amount",
+      formula=add(lesser(lit(5000), add(var("empRed"), greater(lit(0), var("seRed")))),
+                  lesser(lit(5000), rate("1/2", excess(add(var("empRed"), greater(lit(0), var("seRed"))), lit(5000))))),
+      amounts=[["deduction tier, in dollars", 5000, 1], ["fraction of the excess over $5,000", 1, 2]],
+      links=[]),
     R(PP, "2", "definition", ACT,
       ("A payment period, in relation to a month, is the fiscal year including the month (months before April "
        "1998); the period April 1, 1998 to June 30, 1999; and, after June 30, 1999, the period from July 1 of one "
@@ -246,8 +293,9 @@ S2 = [
       ("The special qualifying factor of a person is one for a month before April 1996; for a month after March "
        "1996 it is one where the person is not a specially qualified individual, and otherwise the fraction whose "
        "numerator is the person's aggregate years of residence in Canada after age 18 as of the last day of the "
-       "preceding month (rounded down to a whole number of years) and whose denominator is 10. Carried in prose: "
-       "the rounding down of years is not expressible in Expr; formulas take the factor as an input (sqfP, sqfS, "
+       "preceding month (rounded down to a whole number of years) and whose denominator is 10. Carried in prose, "
+       "with no formula: Expr cannot select between the branches (months before April 1996, paragraph (a) and "
+       "paragraph (b)), so the factor is not typed here; the Part III formulas take it as an input (sqfP, sqfS, "
        "sqfV)."),
       ["Months before April 1996: one",
        "Months after March 1996, not a specially qualified individual: one",
@@ -283,9 +331,10 @@ S19_6_CHAPEAU = ("No allowance may be paid under section 19 to the spouse or com
 S19 = [
     R("OAS-19-1", "19(1)", "permission", "the Minister, paying an allowance to the spouse, common-law partner or former common-law partner of a pensioner",
       ("Subject to the Act and the regulations, an allowance may be paid to the spouse, common-law partner or "
-       "former common-law partner of a pensioner for a month in a payment period if the conditions of paragraphs "
-       "(a), (a.1), (b) and (c) are met. Spouse and former common-law partner are not defined in the Act as it "
-       "stands (named gaps); the regulations are not encoded."),
+       "former common-law partner of a pensioner for a month in a payment period if the applicable conditions are "
+       "met: paragraph (a) for a spouse, paragraph (a.1) for a former common-law partner, and paragraphs (b) and "
+       "(c) for all three (a common-law partner has no separation condition). Spouse and former common-law partner "
+       "are not defined in the Act as it stands (named gaps); the regulations are not encoded."),
       ["(a) A spouse is not separated from the pensioner, or has separated from the pensioner where the separation commenced after June 30, 1999 and not more than three months before the month in the payment period",
        "(a.1) A former common-law partner has separated from the pensioner where the separation commenced after June 30, 1999 and not more than three months before the month in the payment period",
        "(b) The person has attained sixty years of age but has not attained sixty-five years of age",
@@ -444,8 +493,8 @@ S19 = [
        "provincial prison (Prisons and Reformatories Act s. 2(1)) where the province has an agreement under "
        "section 41 of the Department of Employment and Social Development Act. Those Acts are not encoded."),
       ["The first month of the period of incarceration is excluded",
-       "(i) a sentence of imprisonment to be served in a penitentiary by virtue of any Act of Parliament, or",
-       "(ii) a sentence exceeding 90 days to be served in a prison, if the province has entered into an agreement under section 41 of the Department of Employment and Social Development Act"],
+       "The spouse or common-law partner is incarcerated and subject to a sentence of imprisonment that is (i) to be served in a penitentiary by virtue of any Act of Parliament, or",
+       "(ii) a sentence that exceeds 90 days and is to be served in a prison, as defined in subsection 2(1) of the Prisons and Reformatories Act, if the government of the province in which the prison is located has entered into an agreement under section 41 of the Department of Employment and Social Development Act"],
       "(f) any period of incarceration — exclusive of the first month of that period — during which the spouse or common-law partner is subject to a sentence of imprisonment",
       amounts=[["sentence length a provincial sentence must exceed, in days", 90, 1]],
       links=[ALLOW, PENS, CLP]),
@@ -491,6 +540,8 @@ S19 = [
       ["An application has been made under subsection 19(4) for the payment period",
        "The Minister is satisfied that, as a result of circumstances not attributable to the pensioner or the spouse or common-law partner, the spouse or common-law partner was not living with the pensioner in a dwelling maintained by one or the other of them at the time the application was made"],
       "the Minister may, after any investigation of the circumstances that he or she considers necessary, direct that for the purpose of calculating the allowance, the monthly joint income , as defined in subsection 22(1), be determined without taking into account the pensioner’s income for the base calendar year",
+      [E("exception", "22(1)", "be determined without taking into account the pensioner’s income for the base calendar year",
+         "Displacement (pattern 18): a direction under s. 19(8) removes the pensioner's income from the s. 22(1) monthly joint income used to calculate the allowance; the computational side is the spouse-only branch of the definition (OAS-22-1-MJI-SP, para. (b)), which lasts until the direction is cancelled under s. 19(9).")],
       links=[ALLOW, MJI, MJISP, PENS, CLP, INC, BCY, PP]),
     R("OAS-19-9A", "19(9)", "definition", ACT,
       "A direction made under subsection 19(8) for a payment period is deemed to be a direction made for every subsequent payment period.",
@@ -505,13 +556,18 @@ S19 = [
 ]
 
 S20 = [
-    R("OAS-20", "20", "power", "the Minister (the text does not name who suspends)",
+    R("OAS-20A", "20", "power", "the Minister (the text does not name who suspends)",
       ("Payment of an allowance under section 19 or 21 may be suspended if the beneficiary fails to comply with "
-       "the Act or the regulations, and may be resumed when the beneficiary complies."),
-      ["The beneficiary fails to comply with any provision of the Act or the regulations",
-       "Payment may be resumed when the beneficiary complies"],
-      "Payment of an allowance under section 19 or 21 may be suspended if the beneficiary fails to comply with any of the provisions of this Act or the regulations, but payment may be resumed when the beneficiary complies with those provisions.",
+       "any provision of the Act or the regulations. Resumption is the companion rule OAS-20B."),
+      ["The allowance is payable under section 19 or 21",
+       "The beneficiary fails to comply with any of the provisions of the Act or the regulations"],
+      "Payment of an allowance under section 19 or 21 may be suspended if the beneficiary fails to comply with any of the provisions of this Act or the regulations",
       links=[ALLOW, BEN]),
+    R("OAS-20B", "20", "permission", "the Minister (the text does not name who resumes)",
+      "Payment of an allowance suspended under section 20 may be resumed when the beneficiary complies with the provisions not complied with.",
+      ["Payment was suspended under section 20", "The beneficiary complies with those provisions"],
+      "but payment may be resumed when the beneficiary complies with those provisions",
+      links=[BEN]),
 ]
 
 # ------------------------------------------------------------ s. 21
@@ -662,8 +718,8 @@ S21 = [
        "has an agreement under section 41 of the Department of Employment and Social Development Act. Those Acts "
        "are not encoded."),
       ["The first month of the period of incarceration is excluded",
-       "(i) a sentence of imprisonment to be served in a penitentiary by virtue of any Act of Parliament, or",
-       "(ii) a sentence exceeding 90 days to be served in a prison, if the province has entered into an agreement under section 41 of the Department of Employment and Social Development Act"],
+       "The survivor is incarcerated and subject to a sentence of imprisonment that is (i) to be served in a penitentiary by virtue of any Act of Parliament, or",
+       "(ii) a sentence that exceeds 90 days and is to be served in a prison, as defined in subsection 2(1) of the Prisons and Reformatories Act, if the government of the province in which the prison is located has entered into an agreement under section 41 of the Department of Employment and Social Development Act"],
       "(d) any period of incarceration — exclusive of the first month of that period — during which the survivor is subject to a sentence of imprisonment",
       amounts=[["sentence length a provincial sentence must exceed, in days", 90, 1]],
       links=[ALLOW, SURV]),
@@ -737,7 +793,9 @@ S21_1 = [
     R("OAS-21.1-2B", "21.1(2)", "duty", MIN,
       "In the case described in subsection 21.1(2), any amount recovered from the person must be repaid.",
       ["The conditions of subsection 21.1(2) are met"],
-      "any amount recovered from the person shall be repaid"),
+      "any amount recovered from the person shall be repaid",
+      [E("exception", "21.1(4)", "any amount recovered from the person shall be repaid",
+         "Displacement: amounts recovered under 21.1(4) are returned once the conviction is reversed, the charges withdrawn or the proceedings stayed and appeals exhausted.")]),
     R("OAS-21.1-3", "21.1(3)", "power", MIN,
       ("If an individual has been convicted by a court outside Canada of an offence that would have been first or "
        "second degree murder or manslaughter in Canada, the Minister may deem that conviction to be such a "
@@ -755,7 +813,7 @@ S21_1 = [
        "whose death gave the entitlement is deemed not to have been entitled to it; the amount is a debt due to "
        "Her Majesty under section 37 (not encoded)."),
       ["The person has received an allowance referred to in section 21.1",
-       "The Minister is subsequently informed and satisfied of the conviction"],
+       "The Minister is subsequently informed and satisfied that the person has been convicted of first or second degree murder or manslaughter of their spouse or common-law partner whose death would otherwise have resulted in the person having been entitled to that allowance"],
       "shall be deemed not to have been entitled to receive such an allowance",
       [E("deeming", "entitlement to an allowance already received",
          "shall be deemed not to have been entitled to receive such an allowance",
@@ -772,7 +830,9 @@ S21_1 = [
       [], "For greater certainty, this section applies in respect of any first or second degree murder or manslaughter conviction of which the Minister is informed before, on or after the coming into force of this section.",
       [E("forGreaterCertainty", "21.1(1)",
          "For greater certainty, this section applies in respect of any first or second degree murder or manslaughter conviction of which the Minister is informed before, on or after the coming into force of this section",
-         "Temporal reach of the whole section; aimed at its operative bar, 21.1(1).")],
+         "Temporal reach of the whole section; edges aim at its bar (21.1(1)) and its recovery rule (21.1(4))."),
+       E("forGreaterCertainty", "21.1(4)",
+         "For greater certainty, this section applies in respect of any first or second degree murder or manslaughter conviction of which the Minister is informed before, on or after the coming into force of this section")],
       links=[FSDM, MANSL]),
     R(FSDM, "21.1(6)", "definition", ACT,
       "For section 21.1, first or second degree murder means murder within the meaning of section 231 of the Criminal Code, which is not encoded.",
@@ -823,7 +883,7 @@ S22_1 = [
       ("The monthly joint income of a pensioner and their spouse or common-law partner in a current payment "
        "period is 1/12 of the total of both of their incomes for the base calendar year. The spouse-only branch "
        "for the periods in paragraphs (a) and (b) is the rule OAS-22-1-MJI-SP."),
-      [], "monthly joint income of a pensioner and their spouse or common-law partner in a current payment period is the amount that equals 1/12 of the total of both of their incomes for the base calendar year",
+      ["Except, for calculating the allowance to the pensioner's spouse or common-law partner under subsection (3), during the periods in paragraphs (a) and (b) of the definition, when the amount is 1/12 of the spouse's or common-law partner's income alone (OAS-22-1-MJI-SP)"], "monthly joint income of a pensioner and their spouse or common-law partner in a current payment period is the amount that equals 1/12 of the total of both of their incomes for the base calendar year",
       formula=rate("1/12", add(var("incP"), var("incS"))), amounts=[["fraction of the yearly incomes", 1, 12]],
       links=[PENS, CLP, CPP, INC, INC22, BCY]),
     R(MJISP, "22(1)", "definition", ACT,
@@ -832,13 +892,15 @@ S22_1 = [
        "during (a) the months the pensioner is an incarcerated person described in subsection 5(3) (not "
        "encoded), excluding the first month of incarceration and the month of release, or (b) where a direction "
        "under subsection 19(8) has not been cancelled under subsection 19(9), the months, excluding the first, "
-       "in which the spouse or partner is not living with the pensioner in a dwelling maintained by either."),
+       "in which the spouse or partner is not living with the pensioner in a dwelling maintained by either. "
+       "The direction is made under OAS-19-8, a power rule, which a definition link cannot target; the link goes "
+       "to OAS-19-9A, the rule that carries the direction to every later payment period."),
       ["Applies only for calculating the allowance under subsection 22(3)",
        "(a) Months during which the pensioner is an incarcerated person described in subsection 5(3), exclusive of the first month of incarceration and the month of release; or",
        "(b) Where a direction under subsection 19(8) for the spouse or common-law partner has not been cancelled under subsection 19(9), the months, exclusive of the first month, during which the spouse or common-law partner is not living with the pensioner in a dwelling maintained by one or the other of them"],
       "for the purpose of calculating the allowance that may be paid to the pensioner’s spouse or common-law partner under subsection (3) for either of the following periods, it is the amount that equals 1/12 of the income of the spouse or common-law partner for the base calendar year",
       formula=rate("1/12", var("incS")), amounts=[["fraction of the yearly income", 1, 12]],
-      links=[MJI, PENS, CLP, ALLOW, CPP, INC, INC22, BCY, REL]),
+      links=[MJI, PENS, CLP, ALLOW, CPP, INC, INC22, BCY, REL, "OAS-19-9A"]),
     R(PE, "22(1)", "definition", ACT,
       ("The pension equivalent, for a month in a payment quarter, is the full monthly pension payable for that "
        "month under section 7, not increased under subsection 7(5). Section 7 is outside the block: the pension "
@@ -884,7 +946,7 @@ S22_1 = [
        "common-law partner is also a pensioner, where both have no income in the base calendar year and both "
        "receive a full pension. Section 12 is outside the block: the supplement equivalent is an input (se)."),
       [], "supplement equivalent means, in respect of any month in a payment quarter, the amount of the supplement that would be payable for that month under subsection 12(1), (1.1), (1.2), (2), (3) or (4), as the case may be, to a pensioner whose spouse or common-law partner is also a pensioner when both the pensioner and the spouse or common-law partner have no income in the base calendar year and both are in receipt of a full pension",
-      links=[PQ, SUPP, PENS, CLP, INC, BCY]),
+      links=[PQ, SUPP, PENS, CLP, INC, INC22, BCY]),
     R(SES, "22(1)", "definition", ACT,
       ("The supplement equivalent for the survivor, for a month in a payment quarter, is the amount determined "
        "under subsection 22(4.1), (4.2), (4.3) or (4.4). A definition by cross-reference."),
@@ -921,6 +983,8 @@ S22 = [
       "No supplement under subsection 22(2) may be paid to an incarcerated person described in subsection 5(3) (not encoded) for any month for which no pension may be paid.",
       ["The pensioner is an incarcerated person described in subsection 5(3)", "No pension may be paid for the month"],
       "No supplement under subsection (2) may be paid to an incarcerated person described in subsection 5(3) for any month for which no pension may be paid.",
+      [E("exception", "22(2)", "No supplement under subsection (2) may be paid",
+         "Bars the 22(2) supplement for months for which no pension may be paid to an incarcerated person described in s. 5(3) (not encoded).")],
       links=[SUPP]),
     R("OAS-22-3-a", "22(3)(a)", "definition", ACT,
       ("The allowance under section 19 for a month in a payment quarter to the spouse or common-law partner of a "
@@ -1064,7 +1128,10 @@ S22 = [
       ("Where, by reason of the monthly joint income, the allowance to the spouse or common-law partner plus the "
        "supplement to the pensioner under Part III for a month is less than the Part II supplement, the pensioner "
        "may, despite subsection 22(2), be paid the Part II supplement minus the allowance, if any, payable to the "
-       "spouse or partner for that month. The Part II supplement is an input (supPartII). " + NO_FLOOR),
+       "spouse or partner for that month. The Part II supplement is an input (supPartII). The words 'if any' "
+       "qualify the allowance, which may be nil (allowS is then zero); they are not a floor on the result, so the "
+       "subtraction is encoded without a floor. The branch condition keeps the result positive whenever the Part "
+       "III supplement is not negative."),
       ["By reason of the monthly joint income, the allowance payable to the spouse or common-law partner plus the Part III supplement payable to the pensioner for the month is less than the Part II supplement"],
       "the pensioner may, notwithstanding subsection (2), be paid, for that month, the amount of supplement provided under Part II minus the amount, if any, of allowance payable to that pensioner’s spouse or common-law partner for that month",
       [E("notwithstanding", "22(2)", "notwithstanding subsection (2)", "Replaces the 22(2) amount with the Part II amount net of the allowance.")],
@@ -1087,9 +1154,10 @@ C_NOTE = ("C before rounding is {frac} of the {who} for the base calendar year i
           "rounded C as the input cR4down. Base calendar year is defined in s. 22(1) for s. 22 and in s. 10 for "
           "Part II; s. 22.1 has no definition of its own, and the link records the reading that it uses the same "
           "meaning.")
-TOPUP_NOTE = ("A is printed as ${a} for months in a payment quarter beginning after June 30, 2011; from the quarter "
-              "beginning October 1, 2011 A is indexed under subsection 22.1(4){extra}, which is not composed into "
-              "this formula. C is the rounded amount (input cR4down) defined in the companion rule. ")
+TOPUP_NOTE = ("The printed A (${a}) is A for the July to September 2011 quarter only; after that quarter A is set "
+              "by subsection 22.1(4){extra}. The formula does not compose that, so as encoded it "
+              "gives the amount for the July to September 2011 quarter. C is the rounded amount (input cR4down) "
+              "defined in the companion rule. ")
 S22_1x = [
     R("OAS-22.1-1", "22.1(1)", "definition", ACT,
       ("The amount that may be added to the supplement payable under subsection 22(2) to a pensioner for a month "
@@ -1100,7 +1168,7 @@ S22_1x = [
       "The amount that may be added to the amount of the supplement that may be paid to a pensioner referred to in subsection 22(2) for any month in a payment quarter beginning after June 30, 2011 is the amount determined by the formula A × B – C/4 where A is $35; B is the pensioner’s special qualifying factor for the month; and",
       formula=sub(mul(lit(35), var("sqfP")), rate("1/4", var("cR4down"))),
       amounts=[["A, in dollars", 35, 1], ["fraction of C", 1, 4]],
-      links=[SUPP, PENS, PQ, SQF]),
+      links=[SUPP, PENS, PQ, SQF, "OAS-22.1-1-C"]),
     R("OAS-22.1-1-C", "22.1(1)", "definition", ACT,
       C_NOTE.format(frac="1/24", who="aggregate of the incomes of the pensioner and the spouse or common-law partner", floor="4,000"),
       ["C is rounded down to the next lower multiple of four dollars where it is not one"],
@@ -1118,7 +1186,7 @@ S22_1x = [
       "The amount that may be added to the amount of the allowance that may be paid to a spouse or common-law partner referred to in subsection 22(3) for any month in a payment quarter beginning after June 30, 2011 is the amount determined by the formula A × B – C/4 where A is $35; B is the special qualifying factor for the spouse or common-law partner for the month; and",
       formula=sub(mul(lit(35), var("sqfS")), rate("1/4", var("cR4down"))),
       amounts=[["A, in dollars", 35, 1], ["fraction of C", 1, 4]],
-      links=[ALLOW, CLP, PQ, SQF]),
+      links=[ALLOW, CLP, PQ, SQF, "OAS-22.1-2-C"]),
     R("OAS-22.1-2-C", "22.1(2)", "definition", ACT,
       C_NOTE.format(frac="1/24", who="aggregate of the incomes of the pensioner and the spouse or common-law partner", floor="4,000"),
       ["C is rounded down to the next lower multiple of four dollars where it is not one"],
@@ -1130,14 +1198,14 @@ S22_1x = [
       ("The amount that may be added to the allowance payable under subsection 22(4) to a survivor for a month "
        "in a payment quarter beginning after June 30, 2011 is A x B - C/4, where A is $50 and B is the "
        "survivor's special qualifying factor. " + TOPUP_NOTE.format(
-           a=50, extra=" and, for the quarter beginning July 1, 2016, increased by $78.92 under subsection 22.1(3.1)")
+           a=50, extra=" and, for the quarter beginning July 1, 2016, subsection 22.1(3.1)")
        + NO_FLOOR),
       ["Months in a payment quarter beginning after June 30, 2011",
        "The survivor is one referred to in subsection 22(4)"],
       "The amount that may be added to the amount of the allowance that may be paid to a survivor referred to in subsection 22(4) for any month in a payment quarter beginning after June 30, 2011 is the amount determined by the formula A × B – C/4 where A is $50; B is the survivor’s special qualifying factor for the month; and",
       formula=sub(mul(lit(50), var("sqfV")), rate("1/4", var("cR4down"))),
       amounts=[["A, in dollars", 50, 1], ["fraction of C", 1, 4]],
-      links=[ALLOW, SURV, PQ, SQF]),
+      links=[ALLOW, SURV, PQ, SQF, "OAS-22.1-3-C"]),
     R("OAS-22.1-3-C", "22.1(3)", "definition", ACT,
       C_NOTE.format(frac="1/12", who="survivor's income", floor="2,000"),
       ["C is rounded down to the next lower multiple of four dollars where it is not one"],
@@ -1147,7 +1215,7 @@ S22_1x = [
       links=[INC, SURV, BCY]),
     R("OAS-22.1-3.1", "22.1(3.1)", "definition", ACT,
       ("For any month in the payment quarter beginning July 1, 2016, the A amount of subsection 22.1(3) is the "
-       "amount otherwise determined for A plus $78.92."),
+       "amount otherwise determined for A plus $78.92." + " No override edge runs from this subsection to 22.1(1), (2) or (3): the text carries no override words for one (the second reading proposed replacement edges; rejected in the fix cycle, as an edge cannot be invented)."),
       ["Months in the payment quarter beginning on July 1, 2016"],
       "The amount determined for A in subsection (3) for any month in the payment quarter beginning on July 1, 2016 is the amount that would otherwise have been determined for A in that subsection for any month in that payment quarter plus $78.92.",
       formula=add(var("aOther"), lit("7892/100")), amounts=[["increase, in dollars", 7892, 100]],
@@ -1156,7 +1224,8 @@ S22_1x = [
       ("Subject to subsection 22.1(3.1), for months in a payment quarter beginning after September 30, 2011, A "
        "in subsections 22.1(1) to (3) is the A for a month of the preceding three months times the ratio of the "
        "Consumer Price Index for the first adjustment quarter to that for the second adjustment quarter relating "
-       "to the payment quarter. The ratio enters as the input cpiRatio; the index itself stays in prose."),
+       "to the payment quarter. The ratio enters as the input cpiRatio; the index itself stays in prose. Its only "
+       "override words are 'Subject to subsection (3.1)'." + " No override edge runs from this subsection to 22.1(1), (2) or (3): the text carries no override words for one (the second reading proposed replacement edges; rejected in the fix cycle, as an edge cannot be invented)."),
       ["Payment quarters beginning after September 30, 2011",
        "cpiRatio is the Consumer Price Index for the first adjustment quarter over the Consumer Price Index for the second adjustment quarter, both relating to the payment quarter"],
       "for the purpose of calculating the amount payable under any of subsections (1) to (3) for any month in a payment quarter beginning after September 30, 2011, the amount to be determined for A in that subsection is the amount obtained by multiplying",
@@ -1216,7 +1285,8 @@ S23_26 = [
       ("Despite subsections 23(1) and (1.1), if the application of a person described in paragraph 19(6)(f) or "
        "21(9)(d) is approved while the person is incarcerated, payment must begin for the month of release, but "
        "only if the person has notified the Minister in writing and continues to be eligible."),
-      ["The application is approved while the person is incarcerated",
+      ["The applicant is a person described in paragraph 19(6)(f) or 21(9)(d)",
+       "The application is approved while the person is incarcerated",
        "(a) The person has notified the Minister in writing before or after their release",
        "(b) The person continues to be eligible for an allowance"],
       "payment of their allowance shall commence in respect of the month in which they are released but only if they (a) have notified the Minister in writing before or after their release; and (b) continue to be eligible for an allowance",
@@ -1255,6 +1325,8 @@ S23_26 = [
        "Part III and to any application, or waiver of the requirement for an application, for an allowance. "
        "Carried as a gate importing Part I and Part II provisions, which are outside the block."),
       [], "Sections 6, 14, 15 and 18 apply, with such modifications as the circumstances require, in respect of an allowance under this Part and in respect of any application or any waiver of the requirement for an application for an allowance.",
+      [E("subjectTo", "sections 6, 14, 15 and 18", "Sections 6, 14, 15 and 18 apply, with such modifications as the circumstances require",
+         "Gate edge: imports Part I and Part II provisions into Part III; targets outside the block.")],
       links=[ALLOW]),
     R("OAS-26-1.1", "26(1.1)", "power", MIN,
       ("For greater certainty, the Minister may waive the requirements of subsections 14(1) and 15(1) and (2) for "
@@ -1271,6 +1343,8 @@ S23_26 = [
        "supplement payable to the pensioner under subsection 22(2). Carried as a gate importing Part II "
        "provisions, which are outside the block."),
       [], "The provisions of subsection 11(2) and sections 16 to 18 apply, with such modifications as the circumstances require, in respect of the supplement payable to the pensioner pursuant to subsection 22(2).",
+      [E("subjectTo", "subsection 11(2) and sections 16 to 18", "The provisions of subsection 11(2) and sections 16 to 18 apply, with such modifications as the circumstances require",
+         "Gate edge: imports Part II provisions for the supplement payable under 22(2); targets outside the block.")],
       links=[SUPP, PENS]),
 ]
 
@@ -1291,6 +1365,7 @@ COMBOS = [
     ("OAS-22-4.3", "22(4.2)", "notwithstanding"),
     ("OAS-22.1-5", "22.1(4)", "notwithstanding"),
     ("OAS-22-6", "22(2)", "notwithstanding"),
+    ("OAS-19-8", "22(1)", "exception"),
 ]
 
 
@@ -1382,12 +1457,81 @@ def check_expr(e, rid, failures):
 
 
 
+# Gaps and notes of record for this block (also in the scratchpad
+# closure-and-goldens.md). Not rendered; kept with the data so the
+# record travels with the tool.
+GAPS = [
+    "Terms used but not encoded as rules: benefit, application, pension and Minister (s. 2 terms the Part III "
+    "rules use; their definitions point at other Parts or are formal, and are left to a later block).",
+    "Spouse and former common-law partner: used, not defined in the Act as it stands.",
+    "Not in force, excluded: ss. 26.01, 26.02 and the second s. 24.",
+    "Outside the slice, carried as inputs or prose: the Income Tax Act computation of income, the Part II "
+    "supplement, the Consumer Price Index, the regulations, s. 5(3), the Prisons and Reformatories Act and the "
+    "Department of Employment and Social Development Act.",
+]
+NOTES = [
+    "Base calendar year in s. 22.1 is read in the s. 10 sense: s. 22(1) defines it only for the purposes of s. 22.",
+    "Sections 19(4), 19(6) and 19(7) name only the spouse or common-law partner, never the former common-law "
+    "partner (recorded once here; the rules follow the text).",
+    "The 22.1 boundary points and golden cases test only the July to September 2011 A (the printed $35/$35/$50); "
+    "A after that quarter is set by 22.1(3.1) and (4) and is not composed into the formulas.",
+    "Kinds tension: docs/rule-shape.md says applicationGate and saving 'do not exist yet', but the core, error "
+    "pattern 13 and the CWB and GST blocks use them; this block uses them and does not change the kinds.",
+    "Rejected in the fix cycle: replacement edges from 22.1(3.1) and 22.1(4) to 22.1(1) to (3); the text has no "
+    "override words for them, so none is invented. Recorded in the rule statements.",
+    # French divergences, one line each, from the second reading's frNote fields.
+    "FR OAS-2-APPL: 'demandeur' is a person whose application is deemed received, EN one deemed to have applied; same effect.",
+    "FR OAS-2-CLP: 'depuis au moins un an' has no word for 'continuous'; read as uninterrupted, no change.",
+    "FR OAS-2-FAQ: omits 'in a payment period'; no change.",
+    "FR OAS-2-SAQ: omits 'in a payment period'; no change.",
+    "FR OAS-2-PQ: omits 'in a payment period'; no change.",
+    "FR OAS-2-REL: 'libération' omits 'from custody' and the incarceration words; no change.",
+    "FR OAS-22-1-INC: matters. FR term is 'revenu de l'année civile' while the FR monthly-income definitions use "
+    "plain 'revenu'; in FR the pre-July-1999 meaning does not attach by its term to the 22(1) formulas.",
+    "FR OAS-22-1-MJI-SP: edge cases. EN (a) excludes 'the month of release' (s. 2 term), FR the last month of "
+    "incarceration whatever ends it; the OAS-2-REL link rests on the EN only.",
+    "FR OAS-22-1-RIS: rounding wording lacks 'where that product is not a multiple of four dollars'; same result.",
+    "FR OAS-22-1-RJI: same rounding wording difference; same result.",
+    "FR OAS-22-1-SE: does not repeat that the spouse is also a pensioner but requires both to get the full pension; same.",
+    "FR OAS-19-1: matters. Para. (c) drops EN's end point 'prior to the day on which their application is "
+    "approved' for the ten-year residence (FR s. 21(1)(b) keeps it).",
+    "FR OAS-19-1.2: deems expressly ('est réputé'), supporting the deeming edge; no change.",
+    "FR OAS-19-4.1: names who is excused; EN waives 'the requirement'; no change.",
+    "FR OAS-19-4.2: omits 'in writing'; the writing requirement exists only in EN.",
+    "FR OAS-19-4.3A: has no 'notwithstanding' words; the edge rests on the EN words only.",
+    "FR OAS-19-4.3B: omits 'in writing'; the writing requirement exists only in EN.",
+    "FR OAS-19-6 chapeau (rules 19-6-a to 19-6-f): matters. 'L'allocation prévue au présent article n'est pas "
+    "versée' lacks EN's 'to the spouse or common-law partner of a pensioner': read literally, FR reaches former "
+    "common-law partners too.",
+    "FR OAS-19-6.1: applies to 'un demandeur' (an applicant), EN to a spouse or common-law partner; FR class wider on its face.",
+    "FR OAS-19-9A: does not deem (the direction 'continue de s'appliquer'); same effect, deeming edge rests on EN.",
+    "FR OAS-20: frames resumption as a restriction (resumes only after compliance), EN as a permission.",
+    "FR OAS-21-3: 'gouverneur général en conseil' for 'Governor in Council'; no change.",
+    "FR OAS-21-5.2: omits 'in writing'; the writing requirement exists only in EN.",
+    "FR OAS-21-5.3B: omits 'in writing'; the writing requirement exists only in EN.",
+    "FR OAS-21-6: feminine 'la demanderesse'; Interpretation Act s. 33, no change.",
+    "FR OAS-21.1-1: 'n'y a pas droit' (not entitled) where EN says 'is not payable'; matters for 21.1(2).",
+    "FR OAS-21.1-2A: 'dans le délai prescrit' may read as prescribed by regulation; no change to the encoding.",
+    "FR OAS-21.1-4A: the debt bears on the amounts paid; EN hangs it on 'allowance'; same effect.",
+    "FR OAS-22-2: drops the EN qualifier 'in respect of the spouse or common-law partner of a pensioner'.",
+    "FR OAS-22-4.3: an exception ('ne s'applique pas') where EN says 'Despite subsection (4.2)'; same result, edge kind differs.",
+    "FR OAS-22.1-5: an exception where EN says 'Despite subsection (4)'; same result.",
+    "FR OAS-23-2: opens 'Toutefois', no 'malgré le paragraphe (1)'; the notwithstanding words exist only in EN.",
+    "FR OAS-23-3: fixes the notice's content (the release) and pays 'au cours du mois' of release; EN pays in respect of that month.",
+    "FR OAS-24-2: has neither 'forthwith' nor 'in writing'; the duty is narrower in FR.",
+]
+
+
 EVALUATOR = r'''
 /-- Whole dollars as an amount, for the golden cases. -/
 def d (n : Int) : Amount := Amount.ofInt n
 
 /-- A rule's formula, or zero where the rule does not compute. -/
 def ruleFormula (r : Rule) : Expr := r.formula.getD (Expr.lit (d 0))
+
+/-- s. 2 income, para. (b.1): the deduction from the combined amount. -/
+def incB1 (empRed seRed : Amount) : Amount :=
+  evalExpr [("empRed", empRed), ("seRed", seRed)] (ruleFormula rule_OAS_2_INC_B1)
 
 /-- s. 22(1) monthly joint income, from the encoded rule's own formula. -/
 def mji (incP incS : Amount) : Amount :=
@@ -1485,6 +1629,11 @@ GOLDEN = [
      "amountEq (sup22_2 (d 500) (d 700) (d 700) (d 1) (d 564)) (d 359) = true"),
     ("golden_fp8_22_6",
      "amountEq (reinstate6 (d 600) (d 359)) (d 241) = true"),
+    # s. 2 income (b.1): employment 12,000, self-employment loss 1,000 (not
+    # greater than zero, so left out): combined 12,000; deduction 5,000 +
+    # min(5,000, 7,000 / 2) = 8,500.
+    ("golden_inc_b1",
+     "amountEq (incB1 (d 12000) (d (-1000))) (d 8500) = true"),
     ("golden_mji",
      "amountEq (mji (d 6000) (d 3000)) (d 750) = true"),
     ("golden_mis",

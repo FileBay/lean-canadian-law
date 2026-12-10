@@ -6,6 +6,38 @@ open CaLaw.Rules CaLaw.Rules.OasAllowance
 set_option maxRecDepth 8192
 set_option maxHeartbeats 0
 
+-- OAS-2-INC-B1 (2): 30 cases
+theorem boundary_OAS_2_INC_B1_0 : amountEq (evalExpr [("empRed", ⟨0, 1⟩), ("seRed", ⟨0, 1⟩)] (rule_OAS_2_INC_B1.formula.getD (Expr.lit ⟨0, 1⟩))) ⟨0, 1⟩ = true := by decide
+theorem boundary_OAS_2_INC_B1_1 : amountEq (evalExpr [("empRed", ⟨150000, 1⟩), ("seRed", ⟨150000, 1⟩)] (rule_OAS_2_INC_B1.formula.getD (Expr.lit ⟨0, 1⟩))) ⟨10000, 1⟩ = true := by decide
+theorem boundary_OAS_2_INC_B1_2 : amountEq (evalExpr [("empRed", ⟨4999, 1⟩), ("seRed", ⟨0, 1⟩)] (rule_OAS_2_INC_B1.formula.getD (Expr.lit ⟨0, 1⟩))) ⟨4999, 1⟩ = true := by decide
+theorem boundary_OAS_2_INC_B1_3 : amountEq (evalExpr [("empRed", ⟨4999, 1⟩), ("seRed", ⟨150000, 1⟩)] (rule_OAS_2_INC_B1.formula.getD (Expr.lit ⟨0, 1⟩))) ⟨10000, 1⟩ = true := by decide
+theorem boundary_OAS_2_INC_B1_4 : amountEq (evalExpr [("empRed", ⟨5000, 1⟩), ("seRed", ⟨0, 1⟩)] (rule_OAS_2_INC_B1.formula.getD (Expr.lit ⟨0, 1⟩))) ⟨5000, 1⟩ = true := by decide
+theorem boundary_OAS_2_INC_B1_5 : amountEq (evalExpr [("empRed", ⟨5000, 1⟩), ("seRed", ⟨150000, 1⟩)] (rule_OAS_2_INC_B1.formula.getD (Expr.lit ⟨0, 1⟩))) ⟨10000, 1⟩ = true := by decide
+theorem boundary_OAS_2_INC_B1_6 : amountEq (evalExpr [("empRed", ⟨5001, 1⟩), ("seRed", ⟨0, 1⟩)] (rule_OAS_2_INC_B1.formula.getD (Expr.lit ⟨0, 1⟩))) ⟨10001, 2⟩ = true := by decide
+theorem boundary_OAS_2_INC_B1_7 : amountEq (evalExpr [("empRed", ⟨5001, 1⟩), ("seRed", ⟨150000, 1⟩)] (rule_OAS_2_INC_B1.formula.getD (Expr.lit ⟨0, 1⟩))) ⟨10000, 1⟩ = true := by decide
+theorem boundary_OAS_2_INC_B1_8 : amountEq (evalExpr [("empRed", ⟨14999, 1⟩), ("seRed", ⟨0, 1⟩)] (rule_OAS_2_INC_B1.formula.getD (Expr.lit ⟨0, 1⟩))) ⟨19999, 2⟩ = true := by decide
+theorem boundary_OAS_2_INC_B1_9 : amountEq (evalExpr [("empRed", ⟨14999, 1⟩), ("seRed", ⟨150000, 1⟩)] (rule_OAS_2_INC_B1.formula.getD (Expr.lit ⟨0, 1⟩))) ⟨10000, 1⟩ = true := by decide
+theorem boundary_OAS_2_INC_B1_10 : amountEq (evalExpr [("empRed", ⟨15000, 1⟩), ("seRed", ⟨0, 1⟩)] (rule_OAS_2_INC_B1.formula.getD (Expr.lit ⟨0, 1⟩))) ⟨10000, 1⟩ = true := by decide
+theorem boundary_OAS_2_INC_B1_11 : amountEq (evalExpr [("empRed", ⟨15000, 1⟩), ("seRed", ⟨150000, 1⟩)] (rule_OAS_2_INC_B1.formula.getD (Expr.lit ⟨0, 1⟩))) ⟨10000, 1⟩ = true := by decide
+theorem boundary_OAS_2_INC_B1_12 : amountEq (evalExpr [("empRed", ⟨15001, 1⟩), ("seRed", ⟨0, 1⟩)] (rule_OAS_2_INC_B1.formula.getD (Expr.lit ⟨0, 1⟩))) ⟨10000, 1⟩ = true := by decide
+theorem boundary_OAS_2_INC_B1_13 : amountEq (evalExpr [("empRed", ⟨15001, 1⟩), ("seRed", ⟨150000, 1⟩)] (rule_OAS_2_INC_B1.formula.getD (Expr.lit ⟨0, 1⟩))) ⟨10000, 1⟩ = true := by decide
+theorem boundary_OAS_2_INC_B1_14 : amountEq (evalExpr [("empRed", ⟨150000, 1⟩), ("seRed", ⟨0, 1⟩)] (rule_OAS_2_INC_B1.formula.getD (Expr.lit ⟨0, 1⟩))) ⟨10000, 1⟩ = true := by decide
+theorem boundary_OAS_2_INC_B1_15 : amountEq (evalExpr [("empRed", ⟨0, 1⟩), ("seRed", ⟨1, 1⟩)] (rule_OAS_2_INC_B1.formula.getD (Expr.lit ⟨0, 1⟩))) ⟨1, 1⟩ = true := by decide
+theorem boundary_OAS_2_INC_B1_16 : amountEq (evalExpr [("empRed", ⟨150000, 1⟩), ("seRed", ⟨1, 1⟩)] (rule_OAS_2_INC_B1.formula.getD (Expr.lit ⟨0, 1⟩))) ⟨10000, 1⟩ = true := by decide
+theorem boundary_OAS_2_INC_B1_17 : amountEq (evalExpr [("empRed", ⟨0, 1⟩), ("seRed", ⟨4999, 1⟩)] (rule_OAS_2_INC_B1.formula.getD (Expr.lit ⟨0, 1⟩))) ⟨4999, 1⟩ = true := by decide
+theorem boundary_OAS_2_INC_B1_18 : amountEq (evalExpr [("empRed", ⟨150000, 1⟩), ("seRed", ⟨4999, 1⟩)] (rule_OAS_2_INC_B1.formula.getD (Expr.lit ⟨0, 1⟩))) ⟨10000, 1⟩ = true := by decide
+theorem boundary_OAS_2_INC_B1_19 : amountEq (evalExpr [("empRed", ⟨0, 1⟩), ("seRed", ⟨5000, 1⟩)] (rule_OAS_2_INC_B1.formula.getD (Expr.lit ⟨0, 1⟩))) ⟨5000, 1⟩ = true := by decide
+theorem boundary_OAS_2_INC_B1_20 : amountEq (evalExpr [("empRed", ⟨150000, 1⟩), ("seRed", ⟨5000, 1⟩)] (rule_OAS_2_INC_B1.formula.getD (Expr.lit ⟨0, 1⟩))) ⟨10000, 1⟩ = true := by decide
+theorem boundary_OAS_2_INC_B1_21 : amountEq (evalExpr [("empRed", ⟨0, 1⟩), ("seRed", ⟨5001, 1⟩)] (rule_OAS_2_INC_B1.formula.getD (Expr.lit ⟨0, 1⟩))) ⟨10001, 2⟩ = true := by decide
+theorem boundary_OAS_2_INC_B1_22 : amountEq (evalExpr [("empRed", ⟨150000, 1⟩), ("seRed", ⟨5001, 1⟩)] (rule_OAS_2_INC_B1.formula.getD (Expr.lit ⟨0, 1⟩))) ⟨10000, 1⟩ = true := by decide
+theorem boundary_OAS_2_INC_B1_23 : amountEq (evalExpr [("empRed", ⟨0, 1⟩), ("seRed", ⟨14999, 1⟩)] (rule_OAS_2_INC_B1.formula.getD (Expr.lit ⟨0, 1⟩))) ⟨19999, 2⟩ = true := by decide
+theorem boundary_OAS_2_INC_B1_24 : amountEq (evalExpr [("empRed", ⟨150000, 1⟩), ("seRed", ⟨14999, 1⟩)] (rule_OAS_2_INC_B1.formula.getD (Expr.lit ⟨0, 1⟩))) ⟨10000, 1⟩ = true := by decide
+theorem boundary_OAS_2_INC_B1_25 : amountEq (evalExpr [("empRed", ⟨0, 1⟩), ("seRed", ⟨15000, 1⟩)] (rule_OAS_2_INC_B1.formula.getD (Expr.lit ⟨0, 1⟩))) ⟨10000, 1⟩ = true := by decide
+theorem boundary_OAS_2_INC_B1_26 : amountEq (evalExpr [("empRed", ⟨150000, 1⟩), ("seRed", ⟨15000, 1⟩)] (rule_OAS_2_INC_B1.formula.getD (Expr.lit ⟨0, 1⟩))) ⟨10000, 1⟩ = true := by decide
+theorem boundary_OAS_2_INC_B1_27 : amountEq (evalExpr [("empRed", ⟨0, 1⟩), ("seRed", ⟨15001, 1⟩)] (rule_OAS_2_INC_B1.formula.getD (Expr.lit ⟨0, 1⟩))) ⟨10000, 1⟩ = true := by decide
+theorem boundary_OAS_2_INC_B1_28 : amountEq (evalExpr [("empRed", ⟨150000, 1⟩), ("seRed", ⟨15001, 1⟩)] (rule_OAS_2_INC_B1.formula.getD (Expr.lit ⟨0, 1⟩))) ⟨10000, 1⟩ = true := by decide
+theorem boundary_OAS_2_INC_B1_29 : amountEq (evalExpr [("empRed", ⟨5000, 1⟩), ("seRed", ⟨5000, 1⟩)] (rule_OAS_2_INC_B1.formula.getD (Expr.lit ⟨0, 1⟩))) ⟨7500, 1⟩ = true := by decide
+
 -- OAS-22-1-MIS (22(1)): 2 cases
 theorem boundary_OAS_22_1_MIS_0 : amountEq (evalExpr [("incV", ⟨0, 1⟩)] (rule_OAS_22_1_MIS.formula.getD (Expr.lit ⟨0, 1⟩))) ⟨0, 1⟩ = true := by decide
 theorem boundary_OAS_22_1_MIS_1 : amountEq (evalExpr [("incV", ⟨100000, 1⟩)] (rule_OAS_22_1_MIS.formula.getD (Expr.lit ⟨0, 1⟩))) ⟨25000, 3⟩ = true := by decide

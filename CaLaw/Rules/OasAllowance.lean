@@ -12,7 +12,7 @@ open CaLaw.Rules
 
 def sectionLabels : List String := ["1", "2", "2.1", "2.2", "3", "4", "4.1", "5", "5.1", "6", "7", "7.1", "8", "9", "9.1", "9.2", "9.3", "10", "11", "12", "12.1", "13", "14", "15", "16", "17", "18", "18.1", "18.2", "19", "20", "21", "21.1", "22", "22.1", "23", "24", "25", "26", "26.1", "26.2", "27", "27.1", "28", "28.1", "29", "30", "31", "32", "33", "33.01", "33.02", "33.03", "33.04", "33.05", "33.06", "33.07", "33.08", "33.09", "33.1", "33.11", "33.12", "33.13", "34", "34.1", "34.2", "35", "35.1", "36", "37", "38", "39", "40", "41", "42", "43", "44", "44.1", "44.2", "45", "46", "46.1", "47"]
 
-def definitionIds : List String := ["OAS-2-ALLOW", "OAS-2-APPL", "OAS-2-BEN", "OAS-2-CLP", "OAS-2-CPI", "OAS-2-FAQ", "OAS-2-SAQ", "OAS-2-INC", "OAS-2-PP", "OAS-2-PQ", "OAS-2-PENS", "OAS-2-REL", "OAS-2-SQF", "OAS-2-SQI", "OAS-2-SUPP", "OAS-2-SURV", "OAS-19-1.1", "OAS-19-1.2", "OAS-19-7", "OAS-19-9A", "OAS-21-10", "OAS-21-12", "OAS-21.1-4A", "OAS-21.1-6", "OAS-21.1-7", "OAS-22-1-BCY", "OAS-22-1-CPP", "OAS-22-1-INC", "OAS-22-1-MIS", "OAS-22-1-MJI", "OAS-22-1-MJI-SP", "OAS-22-1-PE", "OAS-22-1-RIS", "OAS-22-1-RJI", "OAS-22-1-RPE", "OAS-22-1-RSE", "OAS-22-1-SE", "OAS-22-1-SES", "OAS-22-2", "OAS-22-3-a", "OAS-22-3-b", "OAS-22-3-c", "OAS-22-4-a", "OAS-22-4-b", "OAS-22-4-c", "OAS-22-4.1-a", "OAS-22-4.1-b", "OAS-22-4.1-c", "OAS-22-4.2", "OAS-22-4.3", "OAS-22-4.4", "OAS-22-7", "OAS-22.1-1", "OAS-22.1-1-C", "OAS-22.1-2", "OAS-22.1-2-C", "OAS-22.1-3", "OAS-22.1-3-C", "OAS-22.1-3.1", "OAS-22.1-4", "OAS-22.1-5", "OAS-22.1-6"]
+def definitionIds : List String := ["OAS-2-ALLOW", "OAS-2-APPL", "OAS-2-BEN", "OAS-2-CLP", "OAS-2-CPI", "OAS-2-FAQ", "OAS-2-SAQ", "OAS-2-INC", "OAS-2-INC-B1", "OAS-2-PP", "OAS-2-PQ", "OAS-2-PENS", "OAS-2-REL", "OAS-2-SQF", "OAS-2-SQI", "OAS-2-SUPP", "OAS-2-SURV", "OAS-19-1.1", "OAS-19-1.2", "OAS-19-7", "OAS-19-9A", "OAS-21-10", "OAS-21-12", "OAS-21.1-4A", "OAS-21.1-6", "OAS-21.1-7", "OAS-22-1-BCY", "OAS-22-1-CPP", "OAS-22-1-INC", "OAS-22-1-MIS", "OAS-22-1-MJI", "OAS-22-1-MJI-SP", "OAS-22-1-PE", "OAS-22-1-RIS", "OAS-22-1-RJI", "OAS-22-1-RPE", "OAS-22-1-RSE", "OAS-22-1-SE", "OAS-22-1-SES", "OAS-22-2", "OAS-22-3-a", "OAS-22-3-b", "OAS-22-3-c", "OAS-22-4-a", "OAS-22-4-b", "OAS-22-4-c", "OAS-22-4.1-a", "OAS-22-4.1-b", "OAS-22-4.1-c", "OAS-22-4.2", "OAS-22-4.3", "OAS-22-4.4", "OAS-22-7", "OAS-22.1-1", "OAS-22.1-1-C", "OAS-22.1-2", "OAS-22.1-2-C", "OAS-22.1-3", "OAS-22.1-3-C", "OAS-22.1-3.1", "OAS-22.1-4", "OAS-22.1-5", "OAS-22.1-6"]
 
 def rule_OAS_2_ALLOW : Rule :=
   { id := "OAS-2-ALLOW",
@@ -84,7 +84,7 @@ def rule_OAS_2_CPI : Rule :=
     quote := "Consumer Price Index , with respect to any adjustment quarter, means the average for that adjustment quarter of the Consumer Price Index for Canada, as published by Statistics Canada under the authority of the Statistics Act , for each month in that adjustment quarter",
     formula := none,
     amounts := [],
-    defLinks := [] }
+    defLinks := ["OAS-2-FAQ", "OAS-2-SAQ"] }
 
 def rule_OAS_2_FAQ : Rule :=
   { id := "OAS-2-FAQ",
@@ -120,12 +120,28 @@ def rule_OAS_2_INC : Rule :=
     sectionLabel := "2",
     kind := .definition,
     actor := "the Act",
-    statement := "Income of a person for a calendar year is the person's income for the year computed under the Income Tax Act, adjusted by paragraphs (a) to (e): deductions for employment income (the lesser of $500 and one fifth of it for months before July 2008; the lesser of $3,500 and it for months after June 2008 and before July 2020), EI premiums and CPP/QPP contributions; deductions from self-employment earnings; for months after June 2020, a deduction from the combined amount of the lesser of $5,000 and that amount, plus, where it exceeds $5,000, the lesser of $5,000 and half the excess; deductions of benefits under the Act, certain death benefits and social assistance payments, and (for months after June 2022) the COVID-19 benefit payments listed in (c.1); three times the unused s. 121 ITA credit; and the s. 56(1)(q.1)/56(6) and 60(y)/(z) adjustments. Carried in prose: the Income Tax Act computation is outside the block, and the adjustments are not typed.",
-    conditions := ["Computed in accordance with the Income Tax Act, which is not encoded", "Adjusted by paragraphs (a), (b), (b.1), (c), (c.1), (d) and (e) of the definition, each by its own dates"],
-    overrides := [],
+    statement := "Income of a person for a calendar year is the person's income for the year computed under the Income Tax Act, except that: (a) from income from office or employment there are deducted a single amount for all offices and employments (for months before July 2008, the lesser of $500 and one fifth of that income; for months after June 2008 and before July 2020, the lesser of $3,500 and that income), employee's premiums under the Employment Insurance Act, and employee's contributions under the Canada Pension Plan or a provincial pension plan; (b) from self-employment earnings there are deducted CPP or provincial pension plan contributions on those earnings and the premium under Part VII.1 of the Employment Insurance Act; (b.1) for months after June 2020, from the combined amount (income from office or employment as reduced by (a), plus self-employment earnings as reduced by (b) if those reduced earnings are greater than zero) there is deducted the lesser of $5,000 and the combined amount, plus, if the combined amount is greater than $5,000, the lesser of $5,000 and half of the excess over $5,000; (c) to the extent included in income, there are deducted benefits under this Act and similar payments under a provincial law, the payment under the program referred to in s. 275 of the Budget Implementation Act, 2021, No. 1, CPP or provincial pension plan death benefits, and means-, needs- or income-tested social assistance payments by a registered charity or under a federal or provincial program (other than a program prescribed under the Income Tax Act or one paying amounts in (c)(i)); (c.1) for months after June 2022, payments under the Canada Emergency Response Benefit Act, Part VIII.4 of the Employment Insurance Act, the Canada Recovery Benefits Act and the Canada Worker Lockdown Benefit Act are deducted; (d) three times the amount, if any, by which the s. 121 ITA credits exceed the person's tax for the year otherwise payable (s. 126(7) ITA) is deducted; (e) amounts under ITA s. 56(1)(q.1) or 56(6) are deducted and amounts deductible under ITA s. 60(y) or (z) are included. The Income Tax Act computation is outside the block and enters as an input; the (b.1) deduction is typed in OAS-2-INC-B1. The deductions in (a)(i)(A), (a)(i)(B) and (d) are not typed in this block: they stay in this prose.",
+    conditions := ["Computed in accordance with the Income Tax Act, which is not encoded", "Adjusted by paragraphs (a), (b), (b.1), (c), (c.1), (d) and (e) of the definition, each by its own dates", "The paragraph (c) deductions apply only to the extent the amounts were included in computing income"],
+    overrides := [
+      { kind := .exception, target := "the person's income for the year, computed in accordance with the Income Tax Act", targetEncoded := false, words := "computed in accordance with the Income Tax Act , except that", note := "Paragraphs (a) to (e) adjust the ITA-computed income; the target is outside the slice." },
+    ],
     quote := "income of a person for a calendar year means the person’s income for the year, computed in accordance with the Income Tax Act , except that",
     formula := none,
-    amounts := [("employment deduction cap for months before July 2008, in dollars", ⟨500, 1⟩), ("employment deduction cap for months after June 2008 and before July 2020, in dollars", ⟨3500, 1⟩), ("combined-amount deduction tier for months after June 2020, in dollars", ⟨5000, 1⟩), ("multiplier of the unused s. 121 credit in paragraph (d)", ⟨3, 1⟩)],
+    amounts := [("employment deduction cap for months before July 2008, in dollars", ⟨500, 1⟩), ("fraction of employment income in (a)(i)(A)", ⟨1, 5⟩), ("employment deduction cap for months after June 2008 and before July 2020, in dollars", ⟨3500, 1⟩), ("combined-amount deduction tier for months after June 2020, in dollars", ⟨5000, 1⟩), ("fraction of the excess over $5,000 in (b.1)(ii)", ⟨1, 2⟩), ("multiplier of the unused s. 121 credit in paragraph (d)", ⟨3, 1⟩)],
+    defLinks := ["OAS-2-INC-B1"] }
+
+def rule_OAS_2_INC_B1 : Rule :=
+  { id := "OAS-2-INC-B1",
+    provision := "2",
+    sectionLabel := "2",
+    kind := .definition,
+    actor := "the Act",
+    statement := "Paragraph (b.1) of the definition income: for benefits payable for any month after June 2020, there is deducted from the person's combined amount (income from office or employment as reduced under paragraph (a), plus self-employment earnings as reduced under paragraph (b) if those reduced earnings are greater than zero) the total of (i) the lesser of $5,000 and the combined amount and (ii) if the combined amount is greater than $5,000, the lesser of $5,000 and half of the amount by which it exceeds $5,000. The formula gives the deduction; 'greater than zero' is carried as the greater of zero and the reduced self-employment earnings (seRed), and (ii) needs no separate test because the excess over $5,000 is zero at or below $5,000. The reductions under (a) and (b) are inputs (empRed, seRed).",
+    conditions := ["Benefits payable in respect of any month after June 2020", "Self-employment earnings count only if, as reduced under paragraph (b), they are greater than zero"],
+    overrides := [],
+    quote := "(b.1) for the purpose of determining benefits payable in respect of any month after June 2020, there shall be deducted from a person’s combined amount",
+    formula := some (Expr.add (Expr.lesser (Expr.lit ⟨5000, 1⟩) (Expr.add (Expr.var "empRed") (Expr.greater (Expr.lit ⟨0, 1⟩) (Expr.var "seRed")))) (Expr.lesser (Expr.lit ⟨5000, 1⟩) (Expr.rate ⟨1, 2⟩ (Expr.excess (Expr.add (Expr.var "empRed") (Expr.greater (Expr.lit ⟨0, 1⟩) (Expr.var "seRed"))) (Expr.lit ⟨5000, 1⟩))))),
+    amounts := [("deduction tier, in dollars", ⟨5000, 1⟩), ("fraction of the excess over $5,000", ⟨1, 2⟩)],
     defLinks := [] }
 
 def rule_OAS_2_PP : Rule :=
@@ -190,7 +206,7 @@ def rule_OAS_2_SQF : Rule :=
     sectionLabel := "2",
     kind := .definition,
     actor := "the Act",
-    statement := "The special qualifying factor of a person is one for a month before April 1996; for a month after March 1996 it is one where the person is not a specially qualified individual, and otherwise the fraction whose numerator is the person's aggregate years of residence in Canada after age 18 as of the last day of the preceding month (rounded down to a whole number of years) and whose denominator is 10. Carried in prose: the rounding down of years is not expressible in Expr; formulas take the factor as an input (sqfP, sqfS, sqfV).",
+    statement := "The special qualifying factor of a person is one for a month before April 1996; for a month after March 1996 it is one where the person is not a specially qualified individual, and otherwise the fraction whose numerator is the person's aggregate years of residence in Canada after age 18 as of the last day of the preceding month (rounded down to a whole number of years) and whose denominator is 10. Carried in prose, with no formula: Expr cannot select between the branches (months before April 1996, paragraph (a) and paragraph (b)), so the factor is not typed here; the Part III formulas take it as an input (sqfP, sqfS, sqfV).",
     conditions := ["Months before April 1996: one", "Months after March 1996, not a specially qualified individual: one", "Months after March 1996, a specially qualified individual: whole years of residence in Canada after age 18, over 10"],
     overrides := [],
     quote := "special qualifying factor of a person for a month before April 1996 means one and for a month after March 1996 means (a) one, where the person is not a specially qualified individual, and (b) where the person is a specially qualified individual, the fraction of which",
@@ -246,7 +262,7 @@ def rule_OAS_19_1 : Rule :=
     sectionLabel := "19",
     kind := .permission,
     actor := "the Minister, paying an allowance to the spouse, common-law partner or former common-law partner of a pensioner",
-    statement := "Subject to the Act and the regulations, an allowance may be paid to the spouse, common-law partner or former common-law partner of a pensioner for a month in a payment period if the conditions of paragraphs (a), (a.1), (b) and (c) are met. Spouse and former common-law partner are not defined in the Act as it stands (named gaps); the regulations are not encoded.",
+    statement := "Subject to the Act and the regulations, an allowance may be paid to the spouse, common-law partner or former common-law partner of a pensioner for a month in a payment period if the applicable conditions are met: paragraph (a) for a spouse, paragraph (a.1) for a former common-law partner, and paragraphs (b) and (c) for all three (a common-law partner has no separation condition). Spouse and former common-law partner are not defined in the Act as it stands (named gaps); the regulations are not encoded.",
     conditions := ["(a) A spouse is not separated from the pensioner, or has separated from the pensioner where the separation commenced after June 30, 1999 and not more than three months before the month in the payment period", "(a.1) A former common-law partner has separated from the pensioner where the separation commenced after June 30, 1999 and not more than three months before the month in the payment period", "(b) The person has attained sixty years of age but has not attained sixty-five years of age", "(c) The person has resided in Canada after attaining eighteen years of age and before the day their application is approved for an aggregate period of at least ten years and, where that period is less than twenty years, was resident in Canada on the day before the day their application is approved"],
     overrides := [
       { kind := .subjectTo, target := "this Act and the regulations", targetEncoded := false, words := "Subject to this Act and the regulations", note := "Eligibility is limited by the rest of the Act (among others ss. 19(2), (4), (5) and (6)) and by the regulations, which are not encoded." },
@@ -503,7 +519,7 @@ def rule_OAS_19_6_f : Rule :=
     kind := .prohibition,
     actor := "the Minister",
     statement := "No allowance may be paid under section 19 to the spouse or common-law partner of a pensioner, under an application, for any period of incarceration, except its first month, during which the spouse or common-law partner is serving a sentence in a penitentiary, or a sentence exceeding 90 days in a provincial prison (Prisons and Reformatories Act s. 2(1)) where the province has an agreement under section 41 of the Department of Employment and Social Development Act. Those Acts are not encoded.",
-    conditions := ["The first month of the period of incarceration is excluded", "(i) a sentence of imprisonment to be served in a penitentiary by virtue of any Act of Parliament, or", "(ii) a sentence exceeding 90 days to be served in a prison, if the province has entered into an agreement under section 41 of the Department of Employment and Social Development Act"],
+    conditions := ["The first month of the period of incarceration is excluded", "The spouse or common-law partner is incarcerated and subject to a sentence of imprisonment that is (i) to be served in a penitentiary by virtue of any Act of Parliament, or", "(ii) a sentence that exceeds 90 days and is to be served in a prison, as defined in subsection 2(1) of the Prisons and Reformatories Act, if the government of the province in which the prison is located has entered into an agreement under section 41 of the Department of Employment and Social Development Act"],
     overrides := [],
     quote := "(f) any period of incarceration — exclusive of the first month of that period — during which the spouse or common-law partner is subject to a sentence of imprisonment",
     formula := none,
@@ -578,7 +594,9 @@ def rule_OAS_19_8 : Rule :=
     actor := "the Minister",
     statement := "Where an application has been made under subsection 19(4) for a payment period, the Minister may, after any investigation the Minister considers necessary, direct that for calculating the allowance the monthly joint income be determined without the pensioner's income for the base calendar year, where satisfied that the spouse or common-law partner, for reasons attributable to neither of them, was not living with the pensioner in a dwelling maintained by either of them when the application was made.",
     conditions := ["An application has been made under subsection 19(4) for the payment period", "The Minister is satisfied that, as a result of circumstances not attributable to the pensioner or the spouse or common-law partner, the spouse or common-law partner was not living with the pensioner in a dwelling maintained by one or the other of them at the time the application was made"],
-    overrides := [],
+    overrides := [
+      { kind := .exception, target := "22(1)", targetEncoded := true, words := "be determined without taking into account the pensioner’s income for the base calendar year", note := "Displacement (pattern 18): a direction under s. 19(8) removes the pensioner's income from the s. 22(1) monthly joint income used to calculate the allowance; the computational side is the spouse-only branch of the definition (OAS-22-1-MJI-SP, para. (b)), which lasts until the direction is cancelled under s. 19(9)." },
+    ],
     quote := "the Minister may, after any investigation of the circumstances that he or she considers necessary, direct that for the purpose of calculating the allowance, the monthly joint income , as defined in subsection 22(1), be determined without taking into account the pensioner’s income for the base calendar year",
     formula := none,
     amounts := [],
@@ -614,19 +632,33 @@ def rule_OAS_19_9B : Rule :=
     amounts := [],
     defLinks := [] }
 
-def rule_OAS_20 : Rule :=
-  { id := "OAS-20",
+def rule_OAS_20A : Rule :=
+  { id := "OAS-20A",
     provision := "20",
     sectionLabel := "20",
     kind := .power,
     actor := "the Minister (the text does not name who suspends)",
-    statement := "Payment of an allowance under section 19 or 21 may be suspended if the beneficiary fails to comply with the Act or the regulations, and may be resumed when the beneficiary complies.",
-    conditions := ["The beneficiary fails to comply with any provision of the Act or the regulations", "Payment may be resumed when the beneficiary complies"],
+    statement := "Payment of an allowance under section 19 or 21 may be suspended if the beneficiary fails to comply with any provision of the Act or the regulations. Resumption is the companion rule OAS-20B.",
+    conditions := ["The allowance is payable under section 19 or 21", "The beneficiary fails to comply with any of the provisions of the Act or the regulations"],
     overrides := [],
-    quote := "Payment of an allowance under section 19 or 21 may be suspended if the beneficiary fails to comply with any of the provisions of this Act or the regulations, but payment may be resumed when the beneficiary complies with those provisions.",
+    quote := "Payment of an allowance under section 19 or 21 may be suspended if the beneficiary fails to comply with any of the provisions of this Act or the regulations",
     formula := none,
     amounts := [],
     defLinks := ["OAS-2-ALLOW", "OAS-2-BEN"] }
+
+def rule_OAS_20B : Rule :=
+  { id := "OAS-20B",
+    provision := "20",
+    sectionLabel := "20",
+    kind := .permission,
+    actor := "the Minister (the text does not name who resumes)",
+    statement := "Payment of an allowance suspended under section 20 may be resumed when the beneficiary complies with the provisions not complied with.",
+    conditions := ["Payment was suspended under section 20", "The beneficiary complies with those provisions"],
+    overrides := [],
+    quote := "but payment may be resumed when the beneficiary complies with those provisions",
+    formula := none,
+    amounts := [],
+    defLinks := ["OAS-2-BEN"] }
 
 def rule_OAS_21_1 : Rule :=
   { id := "OAS-21-1",
@@ -875,7 +907,7 @@ def rule_OAS_21_9_d : Rule :=
     kind := .prohibition,
     actor := "the Minister",
     statement := "No allowance may be paid under section 21 to a survivor, under an application, for any period of incarceration, except its first month, during which the survivor is serving a sentence in a penitentiary, or a sentence exceeding 90 days in a provincial prison where the province has an agreement under section 41 of the Department of Employment and Social Development Act. Those Acts are not encoded.",
-    conditions := ["The first month of the period of incarceration is excluded", "(i) a sentence of imprisonment to be served in a penitentiary by virtue of any Act of Parliament, or", "(ii) a sentence exceeding 90 days to be served in a prison, if the province has entered into an agreement under section 41 of the Department of Employment and Social Development Act"],
+    conditions := ["The first month of the period of incarceration is excluded", "The survivor is incarcerated and subject to a sentence of imprisonment that is (i) to be served in a penitentiary by virtue of any Act of Parliament, or", "(ii) a sentence that exceeds 90 days and is to be served in a prison, as defined in subsection 2(1) of the Prisons and Reformatories Act, if the government of the province in which the prison is located has entered into an agreement under section 41 of the Department of Employment and Social Development Act"],
     overrides := [],
     quote := "(d) any period of incarceration — exclusive of the first month of that period — during which the survivor is subject to a sentence of imprisonment",
     formula := none,
@@ -996,7 +1028,9 @@ def rule_OAS_21_1_2B : Rule :=
     actor := "the Minister",
     statement := "In the case described in subsection 21.1(2), any amount recovered from the person must be repaid.",
     conditions := ["The conditions of subsection 21.1(2) are met"],
-    overrides := [],
+    overrides := [
+      { kind := .exception, target := "21.1(4)", targetEncoded := true, words := "any amount recovered from the person shall be repaid", note := "Displacement: amounts recovered under 21.1(4) are returned once the conviction is reversed, the charges withdrawn or the proceedings stayed and appeals exhausted." },
+    ],
     quote := "any amount recovered from the person shall be repaid",
     formula := none,
     amounts := [],
@@ -1025,7 +1059,7 @@ def rule_OAS_21_1_4A : Rule :=
     kind := .definition,
     actor := "the Act",
     statement := "A person who has received an allowance and of whom the Minister is later informed and satisfied that they were convicted of the first or second degree murder or manslaughter of the spouse or common-law partner whose death gave the entitlement is deemed not to have been entitled to it; the amount is a debt due to Her Majesty under section 37 (not encoded).",
-    conditions := ["The person has received an allowance referred to in section 21.1", "The Minister is subsequently informed and satisfied of the conviction"],
+    conditions := ["The person has received an allowance referred to in section 21.1", "The Minister is subsequently informed and satisfied that the person has been convicted of first or second degree murder or manslaughter of their spouse or common-law partner whose death would otherwise have resulted in the person having been entitled to that allowance"],
     overrides := [
       { kind := .deeming, target := "entitlement to an allowance already received", targetEncoded := false, words := "shall be deemed not to have been entitled to receive such an allowance", note := "Retroactive fiction; the debt itself arises under s. 37, outside the block." },
     ],
@@ -1057,7 +1091,8 @@ def rule_OAS_21_1_5 : Rule :=
     statement := "For greater certainty, section 21.1 applies to any first or second degree murder or manslaughter conviction of which the Minister is informed before, on or after the section came into force.",
     conditions := [],
     overrides := [
-      { kind := .forGreaterCertainty, target := "21.1(1)", targetEncoded := true, words := "For greater certainty, this section applies in respect of any first or second degree murder or manslaughter conviction of which the Minister is informed before, on or after the coming into force of this section", note := "Temporal reach of the whole section; aimed at its operative bar, 21.1(1)." },
+      { kind := .forGreaterCertainty, target := "21.1(1)", targetEncoded := true, words := "For greater certainty, this section applies in respect of any first or second degree murder or manslaughter conviction of which the Minister is informed before, on or after the coming into force of this section", note := "Temporal reach of the whole section; edges aim at its bar (21.1(1)) and its recovery rule (21.1(4))." },
+      { kind := .forGreaterCertainty, target := "21.1(4)", targetEncoded := true, words := "For greater certainty, this section applies in respect of any first or second degree murder or manslaughter conviction of which the Minister is informed before, on or after the coming into force of this section", note := "" },
     ],
     quote := "For greater certainty, this section applies in respect of any first or second degree murder or manslaughter conviction of which the Minister is informed before, on or after the coming into force of this section.",
     formula := none,
@@ -1172,7 +1207,7 @@ def rule_OAS_22_1_MJI : Rule :=
     kind := .definition,
     actor := "the Act",
     statement := "The monthly joint income of a pensioner and their spouse or common-law partner in a current payment period is 1/12 of the total of both of their incomes for the base calendar year. The spouse-only branch for the periods in paragraphs (a) and (b) is the rule OAS-22-1-MJI-SP.",
-    conditions := [],
+    conditions := ["Except, for calculating the allowance to the pensioner's spouse or common-law partner under subsection (3), during the periods in paragraphs (a) and (b) of the definition, when the amount is 1/12 of the spouse's or common-law partner's income alone (OAS-22-1-MJI-SP)"],
     overrides := [],
     quote := "monthly joint income of a pensioner and their spouse or common-law partner in a current payment period is the amount that equals 1/12 of the total of both of their incomes for the base calendar year",
     formula := some (Expr.rate ⟨1, 12⟩ (Expr.add (Expr.var "incP") (Expr.var "incS"))),
@@ -1185,13 +1220,13 @@ def rule_OAS_22_1_MJI_SP : Rule :=
     sectionLabel := "22",
     kind := .definition,
     actor := "the Act",
-    statement := "For calculating the allowance to the pensioner's spouse or common-law partner under subsection 22(3), the monthly joint income is 1/12 of the spouse's or partner's income alone for the base calendar year during (a) the months the pensioner is an incarcerated person described in subsection 5(3) (not encoded), excluding the first month of incarceration and the month of release, or (b) where a direction under subsection 19(8) has not been cancelled under subsection 19(9), the months, excluding the first, in which the spouse or partner is not living with the pensioner in a dwelling maintained by either.",
+    statement := "For calculating the allowance to the pensioner's spouse or common-law partner under subsection 22(3), the monthly joint income is 1/12 of the spouse's or partner's income alone for the base calendar year during (a) the months the pensioner is an incarcerated person described in subsection 5(3) (not encoded), excluding the first month of incarceration and the month of release, or (b) where a direction under subsection 19(8) has not been cancelled under subsection 19(9), the months, excluding the first, in which the spouse or partner is not living with the pensioner in a dwelling maintained by either. The direction is made under OAS-19-8, a power rule, which a definition link cannot target; the link goes to OAS-19-9A, the rule that carries the direction to every later payment period.",
     conditions := ["Applies only for calculating the allowance under subsection 22(3)", "(a) Months during which the pensioner is an incarcerated person described in subsection 5(3), exclusive of the first month of incarceration and the month of release; or", "(b) Where a direction under subsection 19(8) for the spouse or common-law partner has not been cancelled under subsection 19(9), the months, exclusive of the first month, during which the spouse or common-law partner is not living with the pensioner in a dwelling maintained by one or the other of them"],
     overrides := [],
     quote := "for the purpose of calculating the allowance that may be paid to the pensioner’s spouse or common-law partner under subsection (3) for either of the following periods, it is the amount that equals 1/12 of the income of the spouse or common-law partner for the base calendar year",
     formula := some (Expr.rate ⟨1, 12⟩ (Expr.var "incS")),
     amounts := [("fraction of the yearly income", ⟨1, 12⟩)],
-    defLinks := ["OAS-22-1-MJI", "OAS-2-PENS", "OAS-2-CLP", "OAS-2-ALLOW", "OAS-22-1-CPP", "OAS-2-INC", "OAS-22-1-INC", "OAS-22-1-BCY", "OAS-2-REL"] }
+    defLinks := ["OAS-22-1-MJI", "OAS-2-PENS", "OAS-2-CLP", "OAS-2-ALLOW", "OAS-22-1-CPP", "OAS-2-INC", "OAS-22-1-INC", "OAS-22-1-BCY", "OAS-2-REL", "OAS-19-9A"] }
 
 def rule_OAS_22_1_PE : Rule :=
   { id := "OAS-22-1-PE",
@@ -1275,7 +1310,7 @@ def rule_OAS_22_1_SE : Rule :=
     quote := "supplement equivalent means, in respect of any month in a payment quarter, the amount of the supplement that would be payable for that month under subsection 12(1), (1.1), (1.2), (2), (3) or (4), as the case may be, to a pensioner whose spouse or common-law partner is also a pensioner when both the pensioner and the spouse or common-law partner have no income in the base calendar year and both are in receipt of a full pension",
     formula := none,
     amounts := [],
-    defLinks := ["OAS-2-PQ", "OAS-2-SUPP", "OAS-2-PENS", "OAS-2-CLP", "OAS-2-INC", "OAS-22-1-BCY"] }
+    defLinks := ["OAS-2-PQ", "OAS-2-SUPP", "OAS-2-PENS", "OAS-2-CLP", "OAS-2-INC", "OAS-22-1-INC", "OAS-22-1-BCY"] }
 
 def rule_OAS_22_1_SES : Rule :=
   { id := "OAS-22-1-SES",
@@ -1315,7 +1350,9 @@ def rule_OAS_22_2_1 : Rule :=
     actor := "the Minister",
     statement := "No supplement under subsection 22(2) may be paid to an incarcerated person described in subsection 5(3) (not encoded) for any month for which no pension may be paid.",
     conditions := ["The pensioner is an incarcerated person described in subsection 5(3)", "No pension may be paid for the month"],
-    overrides := [],
+    overrides := [
+      { kind := .exception, target := "22(2)", targetEncoded := true, words := "No supplement under subsection (2) may be paid", note := "Bars the 22(2) supplement for months for which no pension may be paid to an incarcerated person described in s. 5(3) (not encoded)." },
+    ],
     quote := "No supplement under subsection (2) may be paid to an incarcerated person described in subsection 5(3) for any month for which no pension may be paid.",
     formula := none,
     amounts := [],
@@ -1519,7 +1556,7 @@ def rule_OAS_22_6 : Rule :=
     sectionLabel := "22",
     kind := .permission,
     actor := "the pensioner whose couple's Part III amounts fall short of the Part II supplement",
-    statement := "Where, by reason of the monthly joint income, the allowance to the spouse or common-law partner plus the supplement to the pensioner under Part III for a month is less than the Part II supplement, the pensioner may, despite subsection 22(2), be paid the Part II supplement minus the allowance, if any, payable to the spouse or partner for that month. The Part II supplement is an input (supPartII). The text prints the formula with no 'if any' floor at zero; it is encoded as printed, and a negative result is not given a meaning here.",
+    statement := "Where, by reason of the monthly joint income, the allowance to the spouse or common-law partner plus the supplement to the pensioner under Part III for a month is less than the Part II supplement, the pensioner may, despite subsection 22(2), be paid the Part II supplement minus the allowance, if any, payable to the spouse or partner for that month. The Part II supplement is an input (supPartII). The words 'if any' qualify the allowance, which may be nil (allowS is then zero); they are not a floor on the result, so the subtraction is encoded without a floor. The branch condition keeps the result positive whenever the Part III supplement is not negative.",
     conditions := ["By reason of the monthly joint income, the allowance payable to the spouse or common-law partner plus the Part III supplement payable to the pensioner for the month is less than the Part II supplement"],
     overrides := [
       { kind := .notwithstanding, target := "22(2)", targetEncoded := true, words := "notwithstanding subsection (2)", note := "Replaces the 22(2) amount with the Part II amount net of the allowance." },
@@ -1551,13 +1588,13 @@ def rule_OAS_22_1_1 : Rule :=
     sectionLabel := "22.1",
     kind := .definition,
     actor := "the Act",
-    statement := "The amount that may be added to the supplement payable under subsection 22(2) to a pensioner for a month in a payment quarter beginning after June 30, 2011 is A x B - C/4, where A is $35 and B is the pensioner's special qualifying factor. A is printed as $35 for months in a payment quarter beginning after June 30, 2011; from the quarter beginning October 1, 2011 A is indexed under subsection 22.1(4), which is not composed into this formula. C is the rounded amount (input cR4down) defined in the companion rule. The text prints the formula with no 'if any' floor at zero; it is encoded as printed, and a negative result is not given a meaning here.",
+    statement := "The amount that may be added to the supplement payable under subsection 22(2) to a pensioner for a month in a payment quarter beginning after June 30, 2011 is A x B - C/4, where A is $35 and B is the pensioner's special qualifying factor. The printed A ($35) is A for the July to September 2011 quarter only; after that quarter A is set by subsection 22.1(4). The formula does not compose that, so as encoded it gives the amount for the July to September 2011 quarter. C is the rounded amount (input cR4down) defined in the companion rule. The text prints the formula with no 'if any' floor at zero; it is encoded as printed, and a negative result is not given a meaning here.",
     conditions := ["Months in a payment quarter beginning after June 30, 2011", "The pensioner is a pensioner referred to in subsection 22(2)"],
     overrides := [],
     quote := "The amount that may be added to the amount of the supplement that may be paid to a pensioner referred to in subsection 22(2) for any month in a payment quarter beginning after June 30, 2011 is the amount determined by the formula A × B – C/4 where A is $35; B is the pensioner’s special qualifying factor for the month; and",
     formula := some (Expr.sub (Expr.mul (Expr.lit ⟨35, 1⟩) (Expr.var "sqfP")) (Expr.rate ⟨1, 4⟩ (Expr.var "cR4down"))),
     amounts := [("A, in dollars", ⟨35, 1⟩), ("fraction of C", ⟨1, 4⟩)],
-    defLinks := ["OAS-2-SUPP", "OAS-2-PENS", "OAS-2-PQ", "OAS-2-SQF"] }
+    defLinks := ["OAS-2-SUPP", "OAS-2-PENS", "OAS-2-PQ", "OAS-2-SQF", "OAS-22.1-1-C"] }
 
 def rule_OAS_22_1_1_C : Rule :=
   { id := "OAS-22.1-1-C",
@@ -1579,13 +1616,13 @@ def rule_OAS_22_1_2 : Rule :=
     sectionLabel := "22.1",
     kind := .definition,
     actor := "the Act",
-    statement := "The amount that may be added to the allowance payable under subsection 22(3) to a spouse or common-law partner for a month in a payment quarter beginning after June 30, 2011 is A x B - C/4, where A is $35 and B is the spouse's or common-law partner's special qualifying factor. A is printed as $35 for months in a payment quarter beginning after June 30, 2011; from the quarter beginning October 1, 2011 A is indexed under subsection 22.1(4), which is not composed into this formula. C is the rounded amount (input cR4down) defined in the companion rule. The text prints the formula with no 'if any' floor at zero; it is encoded as printed, and a negative result is not given a meaning here.",
+    statement := "The amount that may be added to the allowance payable under subsection 22(3) to a spouse or common-law partner for a month in a payment quarter beginning after June 30, 2011 is A x B - C/4, where A is $35 and B is the spouse's or common-law partner's special qualifying factor. The printed A ($35) is A for the July to September 2011 quarter only; after that quarter A is set by subsection 22.1(4). The formula does not compose that, so as encoded it gives the amount for the July to September 2011 quarter. C is the rounded amount (input cR4down) defined in the companion rule. The text prints the formula with no 'if any' floor at zero; it is encoded as printed, and a negative result is not given a meaning here.",
     conditions := ["Months in a payment quarter beginning after June 30, 2011", "The spouse or common-law partner is one referred to in subsection 22(3)"],
     overrides := [],
     quote := "The amount that may be added to the amount of the allowance that may be paid to a spouse or common-law partner referred to in subsection 22(3) for any month in a payment quarter beginning after June 30, 2011 is the amount determined by the formula A × B – C/4 where A is $35; B is the special qualifying factor for the spouse or common-law partner for the month; and",
     formula := some (Expr.sub (Expr.mul (Expr.lit ⟨35, 1⟩) (Expr.var "sqfS")) (Expr.rate ⟨1, 4⟩ (Expr.var "cR4down"))),
     amounts := [("A, in dollars", ⟨35, 1⟩), ("fraction of C", ⟨1, 4⟩)],
-    defLinks := ["OAS-2-ALLOW", "OAS-2-CLP", "OAS-2-PQ", "OAS-2-SQF"] }
+    defLinks := ["OAS-2-ALLOW", "OAS-2-CLP", "OAS-2-PQ", "OAS-2-SQF", "OAS-22.1-2-C"] }
 
 def rule_OAS_22_1_2_C : Rule :=
   { id := "OAS-22.1-2-C",
@@ -1607,13 +1644,13 @@ def rule_OAS_22_1_3 : Rule :=
     sectionLabel := "22.1",
     kind := .definition,
     actor := "the Act",
-    statement := "The amount that may be added to the allowance payable under subsection 22(4) to a survivor for a month in a payment quarter beginning after June 30, 2011 is A x B - C/4, where A is $50 and B is the survivor's special qualifying factor. A is printed as $50 for months in a payment quarter beginning after June 30, 2011; from the quarter beginning October 1, 2011 A is indexed under subsection 22.1(4) and, for the quarter beginning July 1, 2016, increased by $78.92 under subsection 22.1(3.1), which is not composed into this formula. C is the rounded amount (input cR4down) defined in the companion rule. The text prints the formula with no 'if any' floor at zero; it is encoded as printed, and a negative result is not given a meaning here.",
+    statement := "The amount that may be added to the allowance payable under subsection 22(4) to a survivor for a month in a payment quarter beginning after June 30, 2011 is A x B - C/4, where A is $50 and B is the survivor's special qualifying factor. The printed A ($50) is A for the July to September 2011 quarter only; after that quarter A is set by subsection 22.1(4) and, for the quarter beginning July 1, 2016, subsection 22.1(3.1). The formula does not compose that, so as encoded it gives the amount for the July to September 2011 quarter. C is the rounded amount (input cR4down) defined in the companion rule. The text prints the formula with no 'if any' floor at zero; it is encoded as printed, and a negative result is not given a meaning here.",
     conditions := ["Months in a payment quarter beginning after June 30, 2011", "The survivor is one referred to in subsection 22(4)"],
     overrides := [],
     quote := "The amount that may be added to the amount of the allowance that may be paid to a survivor referred to in subsection 22(4) for any month in a payment quarter beginning after June 30, 2011 is the amount determined by the formula A × B – C/4 where A is $50; B is the survivor’s special qualifying factor for the month; and",
     formula := some (Expr.sub (Expr.mul (Expr.lit ⟨50, 1⟩) (Expr.var "sqfV")) (Expr.rate ⟨1, 4⟩ (Expr.var "cR4down"))),
     amounts := [("A, in dollars", ⟨50, 1⟩), ("fraction of C", ⟨1, 4⟩)],
-    defLinks := ["OAS-2-ALLOW", "OAS-2-SURV", "OAS-2-PQ", "OAS-2-SQF"] }
+    defLinks := ["OAS-2-ALLOW", "OAS-2-SURV", "OAS-2-PQ", "OAS-2-SQF", "OAS-22.1-3-C"] }
 
 def rule_OAS_22_1_3_C : Rule :=
   { id := "OAS-22.1-3-C",
@@ -1635,7 +1672,7 @@ def rule_OAS_22_1_3_1 : Rule :=
     sectionLabel := "22.1",
     kind := .definition,
     actor := "the Act",
-    statement := "For any month in the payment quarter beginning July 1, 2016, the A amount of subsection 22.1(3) is the amount otherwise determined for A plus $78.92.",
+    statement := "For any month in the payment quarter beginning July 1, 2016, the A amount of subsection 22.1(3) is the amount otherwise determined for A plus $78.92. No override edge runs from this subsection to 22.1(1), (2) or (3): the text carries no override words for one (the second reading proposed replacement edges; rejected in the fix cycle, as an edge cannot be invented).",
     conditions := ["Months in the payment quarter beginning on July 1, 2016"],
     overrides := [],
     quote := "The amount determined for A in subsection (3) for any month in the payment quarter beginning on July 1, 2016 is the amount that would otherwise have been determined for A in that subsection for any month in that payment quarter plus $78.92.",
@@ -1649,7 +1686,7 @@ def rule_OAS_22_1_4 : Rule :=
     sectionLabel := "22.1",
     kind := .definition,
     actor := "the Act",
-    statement := "Subject to subsection 22.1(3.1), for months in a payment quarter beginning after September 30, 2011, A in subsections 22.1(1) to (3) is the A for a month of the preceding three months times the ratio of the Consumer Price Index for the first adjustment quarter to that for the second adjustment quarter relating to the payment quarter. The ratio enters as the input cpiRatio; the index itself stays in prose.",
+    statement := "Subject to subsection 22.1(3.1), for months in a payment quarter beginning after September 30, 2011, A in subsections 22.1(1) to (3) is the A for a month of the preceding three months times the ratio of the Consumer Price Index for the first adjustment quarter to that for the second adjustment quarter relating to the payment quarter. The ratio enters as the input cpiRatio; the index itself stays in prose. Its only override words are 'Subject to subsection (3.1)'. No override edge runs from this subsection to 22.1(1), (2) or (3): the text carries no override words for one (the second reading proposed replacement edges; rejected in the fix cycle, as an edge cannot be invented).",
     conditions := ["Payment quarters beginning after September 30, 2011", "cpiRatio is the Consumer Price Index for the first adjustment quarter over the Consumer Price Index for the second adjustment quarter, both relating to the payment quarter"],
     overrides := [
       { kind := .subjectTo, target := "22.1(3.1)", targetEncoded := true, words := "Subject to subsection (3.1)", note := "The July 2016 increase to the survivor's A is added on top of indexation." },
@@ -1743,7 +1780,7 @@ def rule_OAS_23_3 : Rule :=
     kind := .duty,
     actor := "the Minister",
     statement := "Despite subsections 23(1) and (1.1), if the application of a person described in paragraph 19(6)(f) or 21(9)(d) is approved while the person is incarcerated, payment must begin for the month of release, but only if the person has notified the Minister in writing and continues to be eligible.",
-    conditions := ["The application is approved while the person is incarcerated", "(a) The person has notified the Minister in writing before or after their release", "(b) The person continues to be eligible for an allowance"],
+    conditions := ["The applicant is a person described in paragraph 19(6)(f) or 21(9)(d)", "The application is approved while the person is incarcerated", "(a) The person has notified the Minister in writing before or after their release", "(b) The person continues to be eligible for an allowance"],
     overrides := [
       { kind := .notwithstanding, target := "23(1)", targetEncoded := true, words := "Despite subsections (1) and (1.1)", note := "Commencement for incarcerated applicants is the month of release." },
       { kind := .notwithstanding, target := "23(1.1)", targetEncoded := true, words := "Despite subsections (1) and (1.1)", note := "" },
@@ -1817,7 +1854,9 @@ def rule_OAS_26_1 : Rule :=
     actor := "the Act",
     statement := "Sections 6, 14, 15 and 18 apply, with the modifications the circumstances require, to an allowance under Part III and to any application, or waiver of the requirement for an application, for an allowance. Carried as a gate importing Part I and Part II provisions, which are outside the block.",
     conditions := [],
-    overrides := [],
+    overrides := [
+      { kind := .subjectTo, target := "sections 6, 14, 15 and 18", targetEncoded := false, words := "Sections 6, 14, 15 and 18 apply, with such modifications as the circumstances require", note := "Gate edge: imports Part I and Part II provisions into Part III; targets outside the block." },
+    ],
     quote := "Sections 6, 14, 15 and 18 apply, with such modifications as the circumstances require, in respect of an allowance under this Part and in respect of any application or any waiver of the requirement for an application for an allowance.",
     formula := none,
     amounts := [],
@@ -1847,13 +1886,15 @@ def rule_OAS_26_2 : Rule :=
     actor := "the Act",
     statement := "Subsection 11(2) and sections 16 to 18 apply, with the modifications the circumstances require, to the supplement payable to the pensioner under subsection 22(2). Carried as a gate importing Part II provisions, which are outside the block.",
     conditions := [],
-    overrides := [],
+    overrides := [
+      { kind := .subjectTo, target := "subsection 11(2) and sections 16 to 18", targetEncoded := false, words := "The provisions of subsection 11(2) and sections 16 to 18 apply, with such modifications as the circumstances require", note := "Gate edge: imports Part II provisions for the supplement payable under 22(2); targets outside the block." },
+    ],
     quote := "The provisions of subsection 11(2) and sections 16 to 18 apply, with such modifications as the circumstances require, in respect of the supplement payable to the pensioner pursuant to subsection 22(2).",
     formula := none,
     amounts := [],
     defLinks := ["OAS-2-SUPP", "OAS-2-PENS"] }
 
-def rules : List Rule := [rule_OAS_2_ALLOW, rule_OAS_2_APPL, rule_OAS_2_BEN, rule_OAS_2_CLP, rule_OAS_2_CPI, rule_OAS_2_FAQ, rule_OAS_2_SAQ, rule_OAS_2_INC, rule_OAS_2_PP, rule_OAS_2_PQ, rule_OAS_2_PENS, rule_OAS_2_REL, rule_OAS_2_SQF, rule_OAS_2_SQI, rule_OAS_2_SUPP, rule_OAS_2_SURV, rule_OAS_19_1, rule_OAS_19_1_1, rule_OAS_19_1_2, rule_OAS_19_2, rule_OAS_19_3, rule_OAS_19_4, rule_OAS_19_4_01, rule_OAS_19_4_1, rule_OAS_19_4_2, rule_OAS_19_4_3A, rule_OAS_19_4_3B, rule_OAS_19_5, rule_OAS_19_6_a, rule_OAS_19_6_b, rule_OAS_19_6_c, rule_OAS_19_6_d, rule_OAS_19_6_e, rule_OAS_19_6_f, rule_OAS_19_6_1, rule_OAS_19_6_2, rule_OAS_19_6_3, rule_OAS_19_7, rule_OAS_19_8, rule_OAS_19_9A, rule_OAS_19_9B, rule_OAS_20, rule_OAS_21_1, rule_OAS_21_2, rule_OAS_21_3, rule_OAS_21_4, rule_OAS_21_5, rule_OAS_21_5_1, rule_OAS_21_5_2, rule_OAS_21_5_3A, rule_OAS_21_5_3B, rule_OAS_21_6, rule_OAS_21_7, rule_OAS_21_7_1, rule_OAS_21_8, rule_OAS_21_9_a, rule_OAS_21_9_b, rule_OAS_21_9_c, rule_OAS_21_9_d, rule_OAS_21_9_1, rule_OAS_21_9_2, rule_OAS_21_10, rule_OAS_21_11, rule_OAS_21_12, rule_OAS_21_1_1, rule_OAS_21_1_2A, rule_OAS_21_1_2B, rule_OAS_21_1_3, rule_OAS_21_1_4A, rule_OAS_21_1_4B, rule_OAS_21_1_5, rule_OAS_21_1_6, rule_OAS_21_1_7, rule_OAS_21_1_8, rule_OAS_22_1_BCY, rule_OAS_22_1_CPP, rule_OAS_22_1_INC, rule_OAS_22_1_MIS, rule_OAS_22_1_MJI, rule_OAS_22_1_MJI_SP, rule_OAS_22_1_PE, rule_OAS_22_1_RIS, rule_OAS_22_1_RJI, rule_OAS_22_1_RPE, rule_OAS_22_1_RSE, rule_OAS_22_1_SE, rule_OAS_22_1_SES, rule_OAS_22_2, rule_OAS_22_2_1, rule_OAS_22_3_a, rule_OAS_22_3_b, rule_OAS_22_3_c, rule_OAS_22_4_a, rule_OAS_22_4_b, rule_OAS_22_4_c, rule_OAS_22_4_1_a, rule_OAS_22_4_1_b, rule_OAS_22_4_1_c, rule_OAS_22_4_2, rule_OAS_22_4_3, rule_OAS_22_4_4, rule_OAS_22_5, rule_OAS_22_6, rule_OAS_22_7, rule_OAS_22_1_1, rule_OAS_22_1_1_C, rule_OAS_22_1_2, rule_OAS_22_1_2_C, rule_OAS_22_1_3, rule_OAS_22_1_3_C, rule_OAS_22_1_3_1, rule_OAS_22_1_4, rule_OAS_22_1_5, rule_OAS_22_1_6, rule_OAS_23_1, rule_OAS_23_1_1, rule_OAS_23_2, rule_OAS_23_3, rule_OAS_24_1A, rule_OAS_24_1B, rule_OAS_24_2, rule_OAS_25, rule_OAS_26_1, rule_OAS_26_1_1, rule_OAS_26_2]
+def rules : List Rule := [rule_OAS_2_ALLOW, rule_OAS_2_APPL, rule_OAS_2_BEN, rule_OAS_2_CLP, rule_OAS_2_CPI, rule_OAS_2_FAQ, rule_OAS_2_SAQ, rule_OAS_2_INC, rule_OAS_2_INC_B1, rule_OAS_2_PP, rule_OAS_2_PQ, rule_OAS_2_PENS, rule_OAS_2_REL, rule_OAS_2_SQF, rule_OAS_2_SQI, rule_OAS_2_SUPP, rule_OAS_2_SURV, rule_OAS_19_1, rule_OAS_19_1_1, rule_OAS_19_1_2, rule_OAS_19_2, rule_OAS_19_3, rule_OAS_19_4, rule_OAS_19_4_01, rule_OAS_19_4_1, rule_OAS_19_4_2, rule_OAS_19_4_3A, rule_OAS_19_4_3B, rule_OAS_19_5, rule_OAS_19_6_a, rule_OAS_19_6_b, rule_OAS_19_6_c, rule_OAS_19_6_d, rule_OAS_19_6_e, rule_OAS_19_6_f, rule_OAS_19_6_1, rule_OAS_19_6_2, rule_OAS_19_6_3, rule_OAS_19_7, rule_OAS_19_8, rule_OAS_19_9A, rule_OAS_19_9B, rule_OAS_20A, rule_OAS_20B, rule_OAS_21_1, rule_OAS_21_2, rule_OAS_21_3, rule_OAS_21_4, rule_OAS_21_5, rule_OAS_21_5_1, rule_OAS_21_5_2, rule_OAS_21_5_3A, rule_OAS_21_5_3B, rule_OAS_21_6, rule_OAS_21_7, rule_OAS_21_7_1, rule_OAS_21_8, rule_OAS_21_9_a, rule_OAS_21_9_b, rule_OAS_21_9_c, rule_OAS_21_9_d, rule_OAS_21_9_1, rule_OAS_21_9_2, rule_OAS_21_10, rule_OAS_21_11, rule_OAS_21_12, rule_OAS_21_1_1, rule_OAS_21_1_2A, rule_OAS_21_1_2B, rule_OAS_21_1_3, rule_OAS_21_1_4A, rule_OAS_21_1_4B, rule_OAS_21_1_5, rule_OAS_21_1_6, rule_OAS_21_1_7, rule_OAS_21_1_8, rule_OAS_22_1_BCY, rule_OAS_22_1_CPP, rule_OAS_22_1_INC, rule_OAS_22_1_MIS, rule_OAS_22_1_MJI, rule_OAS_22_1_MJI_SP, rule_OAS_22_1_PE, rule_OAS_22_1_RIS, rule_OAS_22_1_RJI, rule_OAS_22_1_RPE, rule_OAS_22_1_RSE, rule_OAS_22_1_SE, rule_OAS_22_1_SES, rule_OAS_22_2, rule_OAS_22_2_1, rule_OAS_22_3_a, rule_OAS_22_3_b, rule_OAS_22_3_c, rule_OAS_22_4_a, rule_OAS_22_4_b, rule_OAS_22_4_c, rule_OAS_22_4_1_a, rule_OAS_22_4_1_b, rule_OAS_22_4_1_c, rule_OAS_22_4_2, rule_OAS_22_4_3, rule_OAS_22_4_4, rule_OAS_22_5, rule_OAS_22_6, rule_OAS_22_7, rule_OAS_22_1_1, rule_OAS_22_1_1_C, rule_OAS_22_1_2, rule_OAS_22_1_2_C, rule_OAS_22_1_3, rule_OAS_22_1_3_C, rule_OAS_22_1_3_1, rule_OAS_22_1_4, rule_OAS_22_1_5, rule_OAS_22_1_6, rule_OAS_23_1, rule_OAS_23_1_1, rule_OAS_23_2, rule_OAS_23_3, rule_OAS_24_1A, rule_OAS_24_1B, rule_OAS_24_2, rule_OAS_25, rule_OAS_26_1, rule_OAS_26_1_1, rule_OAS_26_2]
 
 theorem ids_unique : idsUnique rules = true := by decide
 theorem sections_exist : sectionsExist sectionLabels rules = true := by decide
@@ -1869,12 +1910,17 @@ theorem combo_edge_5 : edgeExists rules "OAS-21-7" "23(2)" .notwithstanding = tr
 theorem combo_edge_6 : edgeExists rules "OAS-22-4.3" "22(4.2)" .notwithstanding = true := by decide
 theorem combo_edge_7 : edgeExists rules "OAS-22.1-5" "22.1(4)" .notwithstanding = true := by decide
 theorem combo_edge_8 : edgeExists rules "OAS-22-6" "22(2)" .notwithstanding = true := by decide
+theorem combo_edge_9 : edgeExists rules "OAS-19-8" "22(1)" .exception = true := by decide
 
 /-- Whole dollars as an amount, for the golden cases. -/
 def d (n : Int) : Amount := Amount.ofInt n
 
 /-- A rule's formula, or zero where the rule does not compute. -/
 def ruleFormula (r : Rule) : Expr := r.formula.getD (Expr.lit (d 0))
+
+/-- s. 2 income, para. (b.1): the deduction from the combined amount. -/
+def incB1 (empRed seRed : Amount) : Amount :=
+  evalExpr [("empRed", empRed), ("seRed", seRed)] (ruleFormula rule_OAS_2_INC_B1)
 
 /-- s. 22(1) monthly joint income, from the encoded rule's own formula. -/
 def mji (incP incS : Amount) : Amount :=
@@ -1957,6 +2003,7 @@ theorem golden_fp6_22_1_1_C : amountEq (topUp1C (d 4000) (d 2000)) ⟨250, 3⟩ 
 theorem golden_fp6_22_1_1 : amountEq (topUp1 (d 1) (d 80)) (d 15) = true := by decide
 theorem golden_fp7_22_2 : amountEq (sup22_2 (d 500) (d 700) (d 700) (d 1) (d 564)) (d 359) = true := by decide
 theorem golden_fp8_22_6 : amountEq (reinstate6 (d 600) (d 359)) (d 241) = true := by decide
+theorem golden_inc_b1 : amountEq (incB1 (d 12000) (d (-1000))) (d 8500) = true := by decide
 theorem golden_mji : amountEq (mji (d 6000) (d 3000)) (d 750) = true := by decide
 theorem golden_mis : amountEq (mis (d 15000)) (d 1250) = true := by decide
 theorem golden_rji : amountEq (rji (d 1500) (d 936)) (d 564) = true := by decide
