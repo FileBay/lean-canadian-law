@@ -873,17 +873,38 @@
     },
     {
       "act": "Canada Pension Plan (C-8)",
-      "claimIssue": null,
-      "claimedOn": null,
-      "holder": null,
+      "boundary": "suite-passing",
+      "claimIssue": 113,
+      "claimedOn": "2026-12-10",
+      "comparators": "run-clean",
+      "holder": "djennings016",
       "id": "cpp-retirement",
-      "landedOn": null,
-      "notes": "Roadmap: Canada Pension Plan 2. New Act added Dec 9, 2026, open for claims.",
+      "landedOn": "2026-12-10",
+      "notes": "32 rules in CaLaw/Rules/CppRetirement.lean (data file tools/rules_cpp-retirement.py): Part II retirement pension (ss. 44(1), 45(1)/(2), 46(1)/(2)/(3)/(3.1)/(4)/(6)/(7)/(8), 47, 48(1)/(2), 48.1, 48.2, 49, 49.1, 49.2, 50, 50.1, 50.2, 51(1), 60(1)/(2), 65(1), 66.1(1), 67(1)/(2)/(3.1)/(4), 68). Design Plan v2 stage: prose-encoded (prose conditions and variable-divisor formulas marked as debt). 38 override edges (23 encoded, 15 unencoded), 37 definition links, 6 typed formulas (ss. 45(2), 46(1) 3-tier enhanced CPP 25%/8.33%/33.33%, 46(3.1), 48.1, 48.2, 51(1)), 8 golden cases and 3 worked fact-pattern theorems kernel-checked by decide. Boundary suite: 12 theorems over 6 formula rules in tests/boundary/BoundaryCppRetirement.lean, passing. Comparator audit (EN/FR): 6 formula rules, 0 unaccounted items (run-clean). Independent blind bilingual (EN/FR) second reading checked 32/32 rules (256 fields) against official EN and FR C-8 XML, raising 21 findings (5 errors including s. 67(4) month-before-age-60 deemed receipt date, 10 gaps, 6 minor), all 21 fixed before commit; 6/6 typed formulas verified exact across EN/FR; substantive EN/FR divergence in s. 67(3.1)(b)-(c) ('when they applied' vs 'au moment de la réception'/'avant la réception') recorded (verifications/cpp-retirement/second-reading-2026-12-10.md). Statement hash: stmt-1b40487f, from claim issue 113. Roadmap: Canada Pension Plan 2.",
+      "properties": "proved",
+      "propertiesNote": "Proved over the full input range in CaLaw/Rules/CppRetirementProperties.lean (10 theorems, zero sorry/native_decide): s. 46(1) 3-tier enhanced CPP retirement pension is nonneg, monotone in base earnings, and bounded below by base + tier 1; s. 45(2) annual Pension Index adjustment is nonneg and monotone in index ratio; s. 46(3.1) post-2010 actuarial adjustment is nonneg and monotone in adjustment factor; s. 48.1, s. 48.2, and s. 51(1) monthly pensionable earnings are nonneg.",
       "scope": "Part II (ss. 42-90.2), the retirement pension: entitlement (s. 44), the contributory period, the amount and its base and additional components, and election and commencement rules",
-      "status": "unclaimed",
+      "status": "done",
       "title": "Retirement pension",
-      "updated": "2026-12-09",
-      "verifications": [],
+      "updated": "2026-12-10",
+      "verifications": [
+        {
+          "layer": "second-reading",
+          "who": "independent blind bilingual (EN/FR) second reader subagent (same model family as drafter); read only results/cpp-retirement-rules.json, untruncated EN and FR C-8 XML text, docs/rule-shape.md, and docs/error-patterns.md",
+          "date": "2026-12-10",
+          "sourceVersion": "Canada Pension Plan (C-8), Justice Canada XML snapshot 855cdfc (lims:pit-date 2026-06-18), English and French",
+          "scope": "32 of 32 rules, 256 of 256 fields (kind, actor, conditions, statement/consequence, overrides, gaps, formula/amounts, bilingual/quote/defLinks)",
+          "found": "21 findings (5 errors: missing 5-year deeming & amount on CPP-46-3, off-by-one-month age-60 date & missing amount on CPP-67-4, missing CPP-49 defLink on CPP-46-2; 10 gaps; 6 minor), all 21 sustained and fixed before commit; 6/6 typed formulas verified exact across EN and FR; 0 unaccounted items in EN/FR comparators.py; substantive EN/FR divergence in s. 67(3.1)(b)-(c) recorded.",
+          "artifact": "verifications/cpp-retirement/second-reading-2026-12-10.md",
+          "notChecked": [
+            "unencoded CPP provisions (ss. 42(1), 43, 43.1, 46(5), 48(3)-(4), 51.1-52.2, 55-55.1, 60(2.1)-(2.2), 62, 65(2)-(3), 65.1, 66.1(1.1)-(2), 114(1))",
+            "sibling blocks (cpp-contributions, cpp-disability, cpp-survivor-death, cpp-adjustments-admin)",
+            "Canada Pension Plan Regulations (C.R.C., c. 385) and QPP",
+            "case law",
+            "versions after the pinned date"
+          ]
+        }
+      ],
       "dependsOn": [
         "cpp-contributions"
       ]
