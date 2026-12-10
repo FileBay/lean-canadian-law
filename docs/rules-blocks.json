@@ -480,20 +480,40 @@
     },
     {
       "act": "Income Tax Act (I-3.3)",
-      "claimIssue": null,
-      "claimedOn": null,
-      "holder": null,
+      "claimIssue": 64,
+      "claimedOn": "2026-12-10",
+      "holder": "djennings016",
       "id": "ita-anti-avoidance",
-      "landedOn": null,
-      "notes": "Roadmap: Machinery 1. Blocked on machinery: the application-gate rule kind does not exist yet and needs a one-page proposal under CONTRIBUTING.md before encoding starts. Judgment calls that live in case law are marked as gaps, never as satisfied rules.",
+      "landedOn": "2026-12-10",
+      "notes": "Roadmap: Machinery 1. 62 rules across 13 sections (Part XVI ss. 245-246 in full, s. 248(10), and Part I specific anti-avoidance rules ss. 56(4.1)-(4.3), 67, 68, 69(1)/(1.1)/(1.2)/(4)/(5)/(11)-(14), 74.1-74.5, 103); 99 override edges (38 encoded, 61 unencoded), 48 definition links, 3 typed formulas (ss. 245(5.1), 69(1.2), 74.4(2)). Unblocked by stage 1 core extension adding applicationGate to CaLaw/Rules.lean. Data in tools/rules_ita-anti-avoidance.py, rendered to CaLaw/Rules/AntiAvoidance.lean, full-range properties in CaLaw/Rules/AntiAvoidanceProperties.lean. Judgment calls living in case law are marked as named gaps, never as satisfied rules. Statement hash: stmt-320fd34e, from claim issue 64.",
       "scope": "s. 245 (GAAR) in full and the specific anti-avoidance rules across Part I; pilot-ita encoded the s. 245(1)-(4) core",
-      "status": "unclaimed",
+      "status": "done",
       "title": "Anti-avoidance, including the general anti-avoidance rule",
-      "updated": "2026-12-09",
-      "verifications": [],
+      "updated": "2026-12-10",
+      "verifications": [
+        {
+          "layer": "second-reading",
+          "who": "independent blind second reading (same-family Gemini 4 Neon subagent, blind to tools/rules_ita-anti-avoidance.py and drafting context)",
+          "date": "2026-12-10",
+          "sourceVersion": "Income Tax Act (I-3.3) from src-data/laws-lois-xml (English; EN/FR comparator check)",
+          "scope": "62 of 62 rules, 496 of 496 fields (kind, actor, statement, conditions, overrides, formula, amounts, defLinks)",
+          "found": "Pre-fix draft: 489 ok, 3 wrong, 0 missing, 4 contestable. All 7 findings fixed in the fix cycle (ITA-68 split 3 paired deemings into 6; ITA-56-4-1 expanded 74.1 edges to 74.1(1)/(2) and completed (c)(ii) statement; ITA-74.2-1 added pre-marriage/common-law language; ITA-245-5 added forGreaterCertainty edge to 245(2); ITA-74.5-13 added R.S.C. 1952 s. 74 edge).",
+          "artifact": "verifications/ita-anti-avoidance/second-reading-2026-12-10.md",
+          "notChecked": [
+            "French statutory text (beyond automated EN/FR comparators.py check on the 3 typed formulas)",
+            "Layer 4 cross-family judging (awaits independent model family)",
+            "Case law and CRA administrative guidance (judgment calls marked as named gaps)",
+            "Provisions outside the block closure"
+          ]
+        }
+      ],
       "dependsOn": [
         "pilot-ita"
-      ]
+      ],
+      "comparators": "run-clean",
+      "boundary": "suite-passing",
+      "properties": "proved",
+      "propertiesNote": "Proved over the full input range in CaLaw/Rules/AntiAvoidanceProperties.lean: s. 245(5.1) GAAR penalty monotonicity in A and B and antitonicity in C; s. 69(1.2) deemed proceeds lower bounds (ge proceeds and ge fmv) and monotonicity in both inputs; s. 74.4(2) corporate attribution deemed interest non-negativity (zero floor), monotonicity in prescribedInterest, and antitonicity in interestReceived, dividendsIncluded, and splitIncomeDividends."
     },
     {
       "act": "Income Tax Act (I-3.3)",
