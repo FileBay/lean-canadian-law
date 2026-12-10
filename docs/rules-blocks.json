@@ -359,58 +359,58 @@
       ]
     },
     {
-   "act": "Income Tax Act (I-3.3)",
-   "claimIssue": 47,
-   "claimedOn": "2026-12-10",
-   "holder": "project maintainers",
-   "id": "ita-sred",
-   "landedOn": "2026-12-10",
-   "notes": "Encoded by the maintainers by the machine-draft route: machine-drafted first pass, full independent second reading (540 fields: 11 wrong, 9 missing, 27 contestable), fix cycle, re-reading of the 30 changed rules (270 fields: 23 wrong, 3 missing, 6 contestable), second fix cycle. 60 rules, 25 override edges (5 resolve inside the block, 20 marked unencoded), 94 definition links, 23 typed formulas. Closure: 14 defined terms plus the computation provisions they carry (ss. 127(10.1), (10.2), (10.6)); named gaps include SR&ED itself (s. 248(1)), Reg. 2900 prescribed amounts, taxable capital employed in Canada (ss. 181.2, 181.3), CCPC (s. 125(7)), association (s. 256), the subsection 127(11.1) reduction rules behind the prose-carried repayment paragraphs, and the transitional readings in ss. 127(9.01) and (9.02). Floor shape decision: paragraph 127(9)(a.1) and s. 127(10.1)(b) state no 'amount, if any' floor and type plain subtractions; the floor is the definition chapeau's excess, typed on ITA-127-9-ITC. Statement hash: stmt-92c024c0, from claim issue 47.",
-   "scope": "Scientific research and experimental development: s. 37, the investment tax credit (ss. 127(9) definitions, 127.1), and the provisions they point to",
-   "status": "done",
-   "title": "SR&ED credits",
-   "updated": "2026-12-10",
-   "verifications": [
-    {
-     "layer": "pipeline (Layers 0 to 2)",
-     "who": "maintainer run (drafter), with the repo tools: block checker, tools/accounting.py, tools/comparators.py, tools/boundary.py, and the kernel",
-     "date": "2026-12-10",
-     "sourceVersion": "Income Tax Act as consolidated 2026-10-30 (lims point-in-time date 2026-06-18), from the src-data/laws-lois-xml snapshot 855cdfc (2026-11-16) held in the repo tree",
-     "scope": "All 60 rules: quotes, override words, sections, definition links and formulas (Layer 0); operative-phrase, definition-closure and number accounting (Layer 1); comparator accounting EN and FR and the generated boundary suite (Layer 2); properties proved over the full input range.",
-     "found": "Checker passes (60 rules, 25 override edges, 94 definition links). Accounting: 25 unaccounted, all adjudicated (10 T1 ordinary-phrase triggers; 13 D1 span and substring artifacts with the definition linked on the owning rule; 2 N1 amounts-pair fraction limitations). Comparators: 19 unaccounted over 23 formula rules, all adjudicated (the $60 million / $15 million units artifact on the three grind formulas, EN and FR, directions hand-verified; 1 FR branch-attribution flag; 2 C1 flags on the s. 37(9.3) 365-day cap, hand-verified). Boundary suite: 61 theorems over 23 formula rules, passing. lake build CaLaw passes; check_golden and check_counts pass; no sorry or native_decide.",
-     "artifact": "verifications/ita-sred/accounting-2026-12-10.json and verifications/ita-sred/comparators-2026-12-10.json; the adjudication record is in verifications/ita-sred/second-reading-2026-12-10.md",
-     "notChecked": [
-      "French version (per-rule Daoust verdicts; comparator accounting did run FR)",
-      "case law",
-      "guidance divergence",
-      "provisions outside the closure",
-      "versions after the pinned date"
-     ]
+      "act": "Income Tax Act (I-3.3)",
+      "claimIssue": 47,
+      "claimedOn": "2026-12-10",
+      "holder": "project maintainers",
+      "id": "ita-sred",
+      "landedOn": "2026-12-10",
+      "notes": "Encoded by the maintainers by the machine-draft route: machine-drafted first pass, full independent second reading (540 fields: 11 wrong, 9 missing, 27 contestable), fix cycle, re-reading of the 30 changed rules (270 fields: 23 wrong, 3 missing, 6 contestable), second fix cycle. 60 rules, 25 override edges (5 resolve inside the block, 20 marked unencoded), 94 definition links, 23 typed formulas. Closure: 14 defined terms plus the computation provisions they carry (ss. 127(10.1), (10.2), (10.6)); named gaps include SR&ED itself (s. 248(1)), Reg. 2900 prescribed amounts, taxable capital employed in Canada (ss. 181.2, 181.3), CCPC (s. 125(7)), association (s. 256), the subsection 127(11.1) reduction rules behind the prose-carried repayment paragraphs, and the transitional readings in ss. 127(9.01) and (9.02). Floor shape decision: paragraph 127(9)(a.1) and s. 127(10.1)(b) state no 'amount, if any' floor and type plain subtractions; the floor is the definition chapeau's excess, typed on ITA-127-9-ITC. Statement hash: stmt-92c024c0, from claim issue 47.",
+      "scope": "Scientific research and experimental development: s. 37, the investment tax credit (ss. 127(9) definitions, 127.1), and the provisions they point to",
+      "status": "done",
+      "title": "SR&ED credits",
+      "updated": "2026-12-10",
+      "verifications": [
+        {
+          "layer": "pipeline (Layers 0 to 2)",
+          "who": "maintainer run (drafter), with the repo tools: block checker, tools/accounting.py, tools/comparators.py, tools/boundary.py, and the kernel",
+          "date": "2026-12-10",
+          "sourceVersion": "Income Tax Act as consolidated 2026-10-30 (lims point-in-time date 2026-06-18), from the src-data/laws-lois-xml snapshot 855cdfc (2026-11-16) held in the repo tree",
+          "scope": "All 60 rules: quotes, override words, sections, definition links and formulas (Layer 0); operative-phrase, definition-closure and number accounting (Layer 1); comparator accounting EN and FR and the generated boundary suite (Layer 2); properties proved over the full input range.",
+          "found": "Checker passes (60 rules, 25 override edges, 94 definition links). Accounting: 25 unaccounted, all adjudicated (10 T1 ordinary-phrase triggers; 13 D1 span and substring artifacts with the definition linked on the owning rule; 2 N1 amounts-pair fraction limitations). Comparators: 19 unaccounted over 23 formula rules, all adjudicated (the $60 million / $15 million units artifact on the three grind formulas, EN and FR, directions hand-verified; 1 FR branch-attribution flag; 2 C1 flags on the s. 37(9.3) 365-day cap, hand-verified). Boundary suite: 61 theorems over 23 formula rules, passing. lake build CaLaw passes; check_golden and check_counts pass; no sorry or native_decide.",
+          "artifact": "verifications/ita-sred/accounting-2026-12-10.json and verifications/ita-sred/comparators-2026-12-10.json; the adjudication record is in verifications/ita-sred/second-reading-2026-12-10.md",
+          "notChecked": [
+            "French version (per-rule Daoust verdicts; comparator accounting did run FR)",
+            "case law",
+            "guidance divergence",
+            "provisions outside the closure",
+            "versions after the pinned date"
+          ]
+        },
+        {
+          "layer": "second-reading",
+          "who": "independent reader agent (Layer 3), blind to the drafting record; saw only the draft data, the full provision text, and docs/rule-shape.md",
+          "date": "2026-12-10",
+          "sourceVersion": "Income Tax Act as consolidated 2026-10-30 (lims point-in-time date 2026-06-18), from the src-data/laws-lois-xml snapshot 855cdfc (2026-11-16) held in the repo tree",
+          "scope": "60 rules, 540 of 540 fields (kind, actor, statement, conditions, overrides, quote, formula, amounts, defLinks), plus mechanical substring verification of every quote and edge words",
+          "found": "47 non-ok verdicts over 31 rules: 11 wrong, 9 missing, 27 contestable; 29 rules all ok. All 11 wrong and all 9 missing were fixed in the first fix cycle (the s. 37(6.1) nested excess, the s. 37(9) foreign-tax test, the s. 37(9.2) exclusion effect, the s. 37(9.5) association deeming, the paragraphs (l) and (m) range, the s. 127(29) A x B - C formula, the disjunctive shareholder conditions, the s. 127.1(2.2) edge removal, the s. 37(2) proviso, the two added deeming edges, the s. 37(9.3) typed formula, the s. 127(34) window, the $200,000 assumption). Of the 27 contestable, most were fixed where faithful and cheap; the floor shape decision, the two prohibition-stated exception edges (strain recorded in their notes), and the applicationGate kind on ITA-127.1-2-3 were recorded without change. The reading surfaced a maintainer finding: docs/rule-shape.md's kind section is stale (the applicationGate and saving kinds exist in CaLaw/Rules.lean since the stage 1 core extension). Re-reading of the 30 changed rules by a fresh reader: 270 fields, 238 ok, 32 non-ok (23 wrong, 3 missing, 6 contestable). A second fix cycle fixed the sustained findings (the super-allowance variable C statement, which the first fix cycle had misstated as a s. 127(11.1) rate; the s. 37(8) value-consumed alternative's placement; the s. 37(8)(b) edge target; the ss. 127(13) and 127(27) statement completions; the ss. 127(10.23) and 127.1(2.3) gate conditions; the s. 127(30) typed formula; the investment tax credit amounts; the s. 127(5) variable names). Adjudicated without change: the 13 actor verdicts (docs/rule-shape.md's actor sentence conflicts with the completed Canada Workers Benefit block's uniform practice of descriptive actors on definition rules; this block follows that practice for computation and deeming rules and uses 'the Act' for pure term definitions; a second maintainer finding on rule-shape.md), the s. 37(5) exception edge (second dissent recorded; no prohibition edge kind exists), the s. 37(6.1) formula (the subtrahend variable is the combined (ii) and (iii) total), and three recorded contestable points. Full record in the verification file.",
+          "artifact": "verifications/ita-sred/second-reading-2026-12-10.md",
+          "notChecked": [
+            "French version",
+            "case law",
+            "guidance divergence",
+            "provisions outside the closure",
+            "versions after the pinned date",
+            "Layer 4 cross-family judge: waived for this block, with the reason recorded in the verification file"
+          ]
+        }
+      ],
+      "dependsOn": [],
+      "comparators": "run-with-findings",
+      "boundary": "suite-passing",
+      "properties": "limits-recorded",
+      "propertiesNote": "Proved over the full input range in CaLaw/Rules/SredCreditsProperties.lean: the investment tax credit and refundable credit floors, the s. 37(6.1) nested-excess floor, the s. 127(6) cap floor, the ss. 37(1), 37(1.5), 127(5), 127(13), 127(27), 127(29), 127(34) and 127.1(1) caps, the s. 127(10.1) bound, the grind bounds and antitonicity of both expenditure limits and the qualifying income limit, the pool identity at zero transfer, and the s. 37(9.1) cap's monotonicity in days.\nLimit recorded: the 35 percent enhanced-rate identity is not proved over the full range (the lemma kit lacks an amountEq congruence for amountMin under two-sided order equality and distributivity of amountMul over amountAdd on a common factor); the slice's golden case fp1_total_is_35_percent is the point evidence."
     },
-    {
-     "layer": "second-reading",
-     "who": "independent reader agent (Layer 3), blind to the drafting record; saw only the draft data, the full provision text, and docs/rule-shape.md",
-     "date": "2026-12-10",
-     "sourceVersion": "Income Tax Act as consolidated 2026-10-30 (lims point-in-time date 2026-06-18), from the src-data/laws-lois-xml snapshot 855cdfc (2026-11-16) held in the repo tree",
-     "scope": "60 rules, 540 of 540 fields (kind, actor, statement, conditions, overrides, quote, formula, amounts, defLinks), plus mechanical substring verification of every quote and edge words",
-     "found": "47 non-ok verdicts over 31 rules: 11 wrong, 9 missing, 27 contestable; 29 rules all ok. All 11 wrong and all 9 missing were fixed in the first fix cycle (the s. 37(6.1) nested excess, the s. 37(9) foreign-tax test, the s. 37(9.2) exclusion effect, the s. 37(9.5) association deeming, the paragraphs (l) and (m) range, the s. 127(29) A x B - C formula, the disjunctive shareholder conditions, the s. 127.1(2.2) edge removal, the s. 37(2) proviso, the two added deeming edges, the s. 37(9.3) typed formula, the s. 127(34) window, the $200,000 assumption). Of the 27 contestable, most were fixed where faithful and cheap; the floor shape decision, the two prohibition-stated exception edges (strain recorded in their notes), and the applicationGate kind on ITA-127.1-2-3 were recorded without change. The reading surfaced a maintainer finding: docs/rule-shape.md's kind section is stale (the applicationGate and saving kinds exist in CaLaw/Rules.lean since the stage 1 core extension). Re-reading of the 30 changed rules by a fresh reader: 270 fields, 238 ok, 32 non-ok (23 wrong, 3 missing, 6 contestable). A second fix cycle fixed the sustained findings (the super-allowance variable C statement, which the first fix cycle had misstated as a s. 127(11.1) rate; the s. 37(8) value-consumed alternative's placement; the s. 37(8)(b) edge target; the ss. 127(13) and 127(27) statement completions; the ss. 127(10.23) and 127.1(2.3) gate conditions; the s. 127(30) typed formula; the investment tax credit amounts; the s. 127(5) variable names). Adjudicated without change: the 13 actor verdicts (docs/rule-shape.md's actor sentence conflicts with the completed Canada Workers Benefit block's uniform practice of descriptive actors on definition rules; this block follows that practice for computation and deeming rules and uses 'the Act' for pure term definitions; a second maintainer finding on rule-shape.md), the s. 37(5) exception edge (second dissent recorded; no prohibition edge kind exists), the s. 37(6.1) formula (the subtrahend variable is the combined (ii) and (iii) total), and three recorded contestable points. Full record in the verification file.",
-     "artifact": "verifications/ita-sred/second-reading-2026-12-10.md",
-     "notChecked": [
-      "French version",
-      "case law",
-      "guidance divergence",
-      "provisions outside the closure",
-      "versions after the pinned date",
-      "Layer 4 cross-family judge: waived for this block, with the reason recorded in the verification file"
-     ]
-    }
-   ],
-   "dependsOn": [],
-   "comparators": "run-with-findings",
-   "boundary": "suite-passing",
-   "properties": "limits-recorded",
-   "propertiesNote": "Proved over the full input range in CaLaw/Rules/SredCreditsProperties.lean: the investment tax credit and refundable credit floors, the s. 37(6.1) nested-excess floor, the s. 127(6) cap floor, the ss. 37(1), 37(1.5), 127(5), 127(13), 127(27), 127(29), 127(34) and 127.1(1) caps, the s. 127(10.1) bound, the grind bounds and antitonicity of both expenditure limits and the qualifying income limit, the pool identity at zero transfer, and the s. 37(9.1) cap's monotonicity in days.\nLimit recorded: the 35 percent enhanced-rate identity is not proved over the full range (the lemma kit lacks an amountEq congruence for amountMin under two-sided order equality and distributivity of amountMul over amountAdd on a common factor); the slice's golden case fp1_total_is_35_percent is the point evidence."
-  },
     {
       "act": "Income Tax Act (I-3.3)",
       "claimIssue": null,
@@ -929,18 +929,37 @@
     },
     {
       "act": "Excise Tax Act (E-15)",
-      "claimIssue": null,
-      "claimedOn": null,
-      "holder": null,
+      "claimIssue": 66,
+      "claimedOn": "2026-12-10",
+      "holder": "muzammilrahimi",
       "id": "eta-registration-filing",
       "landedOn": null,
-      "notes": "Roadmap: Excise Tax 4. New Act added Dec 9, 2026, open for claims.",
+      "notes": "Excise Tax Act (E-15) Part IX Division V registration, returns, and remittance: small supplier thresholds (ss. 148, 148.1 — 8 rules), net tax, ITC restrictions, calculation, remittance, SLFI interim/final returns, self-assessment, set-off, and net tax refunds (ss. 225, 228, 229 — 35 rules), return filing deadlines and form (s. 238 — 9 rules), mandatory and voluntary registration, taxi business, SLFI group registration, security, Ministerial registration and cancellation (ss. 240-242 — 46 rules), and reporting periods, elections, and threshold amounts (ss. 245-251 — 17 rules), closed over 56 live s. 123(1) definitions. 171 rules (84 definitions, 46 duties, 12 prohibitions, 11 permissions, 10 powers, 5 applicationGates, 3 exemptions), 77 override edges (50 resolved inside the block, 27 marked unencoded — including 21 deeming edges unencoded per docs/rule-shape.md), 727 definition links, 49 combination theorems, 15 typed Expr formulas, 17 golden fact patterns, 4 interaction theorems. Data in tools/rules_eta-registration-filing.py, rendered to CaLaw/Rules/EtaRegistrationFiling.lean; 36 constructive full-range proofs in CaLaw/Rules/EtaRegistrationFilingProperties.lean; 30 kernel-proved boundary theorems in tests/boundary/BoundaryEtaRegistrationFiling.lean (0 suite gaps). Accounting scan (tools/accounting.py): accounting: 171 rules, 121 unaccounted items (113 D1, 7 T1, 1 T3, 0 N1 — 0 genuine missing overrides or defLinks: 7 T1 are external-section deeming references in RF-123-FINANCIAL-SERVICE/RF-148-1/1-PSB, internal waterfall clauses in RF-123-FISCAL-YEAR/RF-238-1A-ii, and sibling-branch bleed from (c) on RF-241-1.1/1.2; 1 T3 is RF-225-4.1 definition linked via defLinks; 113 D1 are mechanical substring/compound-term/marginal-note/sibling-branch hits such as 'tax' inside 'net tax'/'input tax credit'/'Income Tax Act', 'supplier' inside 'small supplier', 'financial institution' inside 'listed/selected listed financial institution', 'month' inside 'fiscal/calendar month', 'associate' local to s. 249 vs s. 148(4), and 'sale' inside 'sales contractor/representative'). Comparator scan (tools/comparators.py EN+FR): comparator accounting: 15 formula rules, 3 unaccounted items (all mechanical: RF-228-2.3D-i 'if ... exceeds', RF-240-7 'not exceeding the amount by which (a) exceeds (b)', and RF-228-3A EN 'the amount, if any, determined by A - B' vs FR 'la différence entre A et B'). Writer: Google Gemini (Antigravity); independent cross-family blind second reading (3 sittings over all 153 initial rules, EN and FR) and post-fix re-judgment (Sittings A+B, Sitting C, and targeted 6-rule regression verification across all 171 v2 rules) by Anthropic Claude Fable 5.2 (claude-fable-5-2) via Claude Code CLI against EN and FR E-15.xml (2026-10-29), finding and confirming resolution of all 6 initial HIGH, 43 initial MEDIUM, and 4 regression defects (0 HIGH, 0 MEDIUM remaining). Bilingual parity/divergence points recorded on RF-123-EMPLOYEE, RF-123-BUSINESS, RF-123-PE, RF-123-PERSON, RF-123-PROPERTY, RF-123-SMALL-SUPPLIER, RF-123-SLFI, RF-123-TAXI-BUSINESS, RF-148-1, RF-148-3 & RF-240-2 (FR s. 123(1) defines 'droit d'entrée' / 'admission' while EN s. 123(1) has no 'admission' definition), RF-148.1-2, RF-225-4, RF-225-6B ('after appointment' vs FR 'après le mandat du syndic'), RF-228-2 (FR missing 'si'), RF-228-3A (EN-only 'if any'), RF-238-4, RF-240-3, RF-240-3.1, RF-240-4A, RF-240-6, RF-240-7 (FR broader trigger), RF-241-1.5, RF-241-2 (EN vs FR 1-day end-date divergence), RF-242-2 (FR 'le lendemain'), RF-242-2.2, RF-247-2/RF-248-2, and RF-250. Gaps outside this block: ETA Divisions II charging (eta-charging-place-of-supply), ITC calculation (eta-input-tax-credits, s. 169), Divisions III, IV, IV.1; ss. 127 (associated persons), 132-134, 142(3), 143.1, 149, 156, 167.1, 167.11, 178-178.2, 186, 187, 211.18, 211.22, 225.1-227, 230-237, 243-244.1, 265-267, 298, 322.1; Schedules V, VI, VIII, IX; s. 123(1) terms outside closure (employer, office, officer, personal trust, non-profit organization, school/hospital authority, public college, university, financial instrument, residential unit/condo/trailer park, mobile/floating home, common-law partner, offshore definitions, harmonization agreement, FR-only 'droit d'entrée'); SLFI/offset/interest regulations; Income Tax Act, Bankruptcy and Insolvency Act, Customs Act, and the five additional federal tax Acts listed in s. 229(2). Statement hash: stmt-dd1ed330, from claim issue 66.",
       "scope": "Part IX, Division V (ss. 221-251): registration (ss. 240-242), the small supplier threshold, reporting periods, returns and remittance of net tax (ss. 228, 238)",
-      "status": "unclaimed",
+      "status": "done",
       "title": "Registration, returns and remittance",
-      "updated": "2026-12-09",
-      "verifications": [],
-      "dependsOn": []
+      "updated": "2026-12-10",
+      "verifications": [
+        {
+          "date": "2026-12-10",
+          "found": "Initial 3-sitting blind audit over all 153 initial rules (EN and FR E-15.xml) found 6 HIGH, 43 MEDIUM, and 47 LOW defects: Sitting A H1/H2 (s. 148(1)(c)/(2)(c) prize window governs when gaming/bet supply was made, not prize payment) & M1-M18 (splitting $30,000/$50,000 literals into Expr, s. 148(2) associate anchor, s. 148.1(1) accounting method scope + itaRevenue + removing RF-123-TAX, scrubbing 4 stale cross-block notes, FR 'salarié' divergence, taxi business para. (b)-only exclusions, missing defLinks & conditions); Sitting B H1/H2 (SLFI s. 228(2.3)(d)(i) counterfactual comparand absNegativeNetTax + edge to 228(3)(a); splitting s. 225(4) into 5 rules restoring two dropped payment conditions) & M1-M14 (Subdivision B range ss. 225-237, s. 225(6)(a) 3-term formula, FR 'mandat du syndic' note, absInterimNetTaxRefund sign unification, RF-228-2.1A-INT definition + 'read as' edges, s. 228(6) 'at that time', splitting s. 238(1)/238(3)/228(4), s. 251(1) counterfactual edges, RF-123-ASSESSMENT, s. 228(3)(b) actor); Sitting C H1/H2 (s. 249(1) associatesAnnualizedTotal + literal rate 365/1; s. 240(3)(e) both limbs and (f) corporation counterfactual) & M1-M11 (s. 249(2) due/paid anchor, s. 241(2) EN/FR 1-day divergence + 242(2.1) edge, s. 240(7) FR trigger, s. 241(1.1)/(1.2) splits & second deeming edges, s. 240(1.3)/(1.4) actor splits, 18 rules' conditions, s. 242(2) FR 'le lendemain', encoding RF-123-FINANCIAL-SERVICE and RF-123-IMPORT). All fixes applied (expanding to 171 rules). Post-fix re-judgment across Sittings A+B and C confirmed 0 original HIGH/MEDIUM defects remaining, caught 4 s. 123(1) fix-pass regressions (N1-N4) plus 1 FR-only s. 123(1) 'droit d'entrée' ('admission') gap note on RF-240-2; all fixed immediately, and targeted re-judgment on the 6 updated s. 123(1) rules returned PASS (0 HIGH, 0 MEDIUM remaining).",
+          "layer": "second-reading",
+          "notChecked": [
+            "Case law and CRA GST/HST Memoranda / Technical Information Bulletins",
+            "Provisions and regulations outside this block (SLFI Attribution Method Regulations, Offset of Taxes Regulations, Divisions II charging/ITCs, Divisions III/IV/IV.1, external Acts)",
+            "Versions after the pinned 2026-10-29 consolidation date",
+            "The 5 final Sitting C polishes (RF-240-2/148-3 'droit d'entrée' note, RF-249-1 C_i/D_i definitions, RF-241-2 verbatim FR 'du lendemain', RF-240-3 alternative-limb header, RF-240-6 counterfactual edges) applied after Sitting C re-judgment (mechanically verified by generator checks, accounting.py, boundary.py, and Lean 4 kernel build)"
+          ],
+          "scope": "All 171 rules of eta-registration-filing across both English and French E-15.xml (3 blind audit sittings on v1 + 3 post-fix re-judgment passes on v2)",
+          "sourceVersion": "Excise Tax Act (E-15) as consolidated 2026-10-29 (lims:pit-date 2026-10-29, current-date 2026-10-29) in src-data/laws-lois-xml/{eng/acts,fra/lois}/E-15.xml",
+          "who": "independent cross-family blind second reader (pre-PR): Anthropic Claude Fable 5.2 (claude-fable-5-2) via Claude Code CLI judging a Google Gemini (Antigravity) encoding"
+        }
+      ],
+      "dependsOn": [],
+      "boundary": "suite-passing",
+      "comparators": "run-clean",
+      "properties": "limits-recorded",
+      "propertiesNote": "36 constructive full-range Lean 4 kernel proofs in CaLaw/Rules/EtaRegistrationFilingProperties.lean: non-negativity, bounds, monotonicity, antitonicity, and exact ordering across small supplier thresholds (RF-148-1/1-PSB/2/2-PSB: $30,000 + prizes ≤ $50,000 + prizes and 1Q = 4Q identity), charity gross revenue (RF-148.1-1), unfloored net tax bare subtraction with constructive negative refund witness (RF-225-1: netTax_bare_sub_negative_witness), bankruptcy pre-appointment ITC cap (RF-225-6A), SLFI excess interim refund repayment and final refund (RF-228-2.3D-i, RF-228-3A), refund/rebate set-off bounded by both remittance and refund (RF-228-6), Ministerial security shortfall cap (RF-240-7), and annual/quarterly threshold amounts (RF-249-1, RF-249-2). Scope limits recorded: s. 225(1) writes bare A - B with no floor (witnessed by netTax_bare_sub_negative_witness); variable-by-variable division 1/B and per-associate summation Σ C_i × (365/D_i) in s. 249(1) have no Expr operators (encoded with literal 365 via rate 365/1 (personBaseConsideration × personBaseYearDayReciprocal) + associatesAnnualizedTotal)."
     },
     {
       "act": "Excise Tax Act (E-15)",
