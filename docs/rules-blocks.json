@@ -218,16 +218,20 @@
     },
     {
       "act": "Income Tax Act (I-3.3)",
-      "claimIssue": null,
-      "claimedOn": null,
-      "holder": null,
+      "boundary": "suite-passing",
+      "claimIssue": 48,
+      "claimedOn": "2026-12-10",
+      "comparators": "run-clean",
+      "holder": "richardsondx",
       "id": "ita-income-basics",
-      "landedOn": null,
-      "notes": "Roadmap: Individuals 3.",
+      "landedOn": "2026-12-10",
+      "notes": "84 rules in CaLaw/Rules/IncomeBasics.lean (data file tools/rules_ita-income-basics.py): the s. 3 ordering computation, employment income (ss. 5-8, extending pilot-ita's s. 8(1) chapeau paragraph by paragraph), s. 9(3), the s. 56 inclusions selection, the s. 60 deductions selection, moving expenses (s. 62) and child care expenses (s. 63), closed over 12 definitions (ss. 7(7), 62(3), 63(3), 248(1)). Two typed formulas (ss. 62(1), 63(1)); 4 golden fact patterns pass in the slice; 28 override edges (9 resolved inside the block, 19 marked unencoded). Second reading: 63 wrong fields found on 40 of 84 rules in round 1, corrected, re-judged to 80 of 84 right on every field, remaining 4 corrected and re-verified by the checker and kernel. Named gaps include the s. 248(1) terms automobile and designated educational institution, the capital property cluster (ss. 54-55), the s. 146 registered plans family, and the unencoded paragraphs and subsections listed in the slice statements. Statement hash: stmt-8a9bf759, from claim issue 48.",
+      "properties": "proved",
+      "propertiesNote": "Proved over the full input range in CaLaw/Rules/IncomeBasicsProperties.lean: the s. 63(1) child care deduction never exceeds the amount paid and never exceeds the annual child care expense amount total; the s. 62(1) moving expense deduction never exceeds the amounts paid and never exceeds the new-work-location income cap. No limits recorded.",
       "scope": "Division B core: employment income (ss. 5-8), other income (ss. 9-59 area), deductions including RRSP (s. 60), moving expenses (s. 62), child care expenses (s. 63); provisions already encoded in pilot-ita (ss. 2, 4, 8, 9, 18, 20) are extended, not redone",
-      "status": "unclaimed",
+      "status": "done",
       "title": "Income basics and common deductions",
-      "updated": "2026-12-09",
+      "updated": "2026-12-10",
       "verifications": [],
       "dependsOn": [
         "pilot-ita"
@@ -355,20 +359,58 @@
       ]
     },
     {
-      "act": "Income Tax Act (I-3.3)",
-      "claimIssue": null,
-      "claimedOn": null,
-      "holder": null,
-      "id": "ita-sred",
-      "landedOn": null,
-      "notes": "Roadmap: Businesses 3.",
-      "scope": "Scientific research and experimental development: s. 37, the investment tax credit (ss. 127(9) definitions, 127.1), and the provisions they point to",
-      "status": "unclaimed",
-      "title": "SR&ED credits",
-      "updated": "2026-12-09",
-      "verifications": [],
-      "dependsOn": []
+   "act": "Income Tax Act (I-3.3)",
+   "claimIssue": 47,
+   "claimedOn": "2026-12-10",
+   "holder": "project maintainers",
+   "id": "ita-sred",
+   "landedOn": "2026-12-10",
+   "notes": "Encoded by the maintainers by the machine-draft route: machine-drafted first pass, full independent second reading (540 fields: 11 wrong, 9 missing, 27 contestable), fix cycle, re-reading of the 30 changed rules (270 fields: 23 wrong, 3 missing, 6 contestable), second fix cycle. 60 rules, 25 override edges (5 resolve inside the block, 20 marked unencoded), 94 definition links, 23 typed formulas. Closure: 14 defined terms plus the computation provisions they carry (ss. 127(10.1), (10.2), (10.6)); named gaps include SR&ED itself (s. 248(1)), Reg. 2900 prescribed amounts, taxable capital employed in Canada (ss. 181.2, 181.3), CCPC (s. 125(7)), association (s. 256), the subsection 127(11.1) reduction rules behind the prose-carried repayment paragraphs, and the transitional readings in ss. 127(9.01) and (9.02). Floor shape decision: paragraph 127(9)(a.1) and s. 127(10.1)(b) state no 'amount, if any' floor and type plain subtractions; the floor is the definition chapeau's excess, typed on ITA-127-9-ITC. Statement hash: stmt-92c024c0, from claim issue 47.",
+   "scope": "Scientific research and experimental development: s. 37, the investment tax credit (ss. 127(9) definitions, 127.1), and the provisions they point to",
+   "status": "done",
+   "title": "SR&ED credits",
+   "updated": "2026-12-10",
+   "verifications": [
+    {
+     "layer": "pipeline (Layers 0 to 2)",
+     "who": "maintainer run (drafter), with the repo tools: block checker, tools/accounting.py, tools/comparators.py, tools/boundary.py, and the kernel",
+     "date": "2026-12-10",
+     "sourceVersion": "Income Tax Act as consolidated 2026-10-30 (lims point-in-time date 2026-06-18), from the src-data/laws-lois-xml snapshot 855cdfc (2026-11-16) held in the repo tree",
+     "scope": "All 60 rules: quotes, override words, sections, definition links and formulas (Layer 0); operative-phrase, definition-closure and number accounting (Layer 1); comparator accounting EN and FR and the generated boundary suite (Layer 2); properties proved over the full input range.",
+     "found": "Checker passes (60 rules, 25 override edges, 94 definition links). Accounting: 25 unaccounted, all adjudicated (10 T1 ordinary-phrase triggers; 13 D1 span and substring artifacts with the definition linked on the owning rule; 2 N1 amounts-pair fraction limitations). Comparators: 19 unaccounted over 23 formula rules, all adjudicated (the $60 million / $15 million units artifact on the three grind formulas, EN and FR, directions hand-verified; 1 FR branch-attribution flag; 2 C1 flags on the s. 37(9.3) 365-day cap, hand-verified). Boundary suite: 61 theorems over 23 formula rules, passing. lake build CaLaw passes; check_golden and check_counts pass; no sorry or native_decide.",
+     "artifact": "verifications/ita-sred/accounting-2026-12-10.json and verifications/ita-sred/comparators-2026-12-10.json; the adjudication record is in verifications/ita-sred/second-reading-2026-12-10.md",
+     "notChecked": [
+      "French version (per-rule Daoust verdicts; comparator accounting did run FR)",
+      "case law",
+      "guidance divergence",
+      "provisions outside the closure",
+      "versions after the pinned date"
+     ]
     },
+    {
+     "layer": "second-reading",
+     "who": "independent reader agent (Layer 3), blind to the drafting record; saw only the draft data, the full provision text, and docs/rule-shape.md",
+     "date": "2026-12-10",
+     "sourceVersion": "Income Tax Act as consolidated 2026-10-30 (lims point-in-time date 2026-06-18), from the src-data/laws-lois-xml snapshot 855cdfc (2026-11-16) held in the repo tree",
+     "scope": "60 rules, 540 of 540 fields (kind, actor, statement, conditions, overrides, quote, formula, amounts, defLinks), plus mechanical substring verification of every quote and edge words",
+     "found": "47 non-ok verdicts over 31 rules: 11 wrong, 9 missing, 27 contestable; 29 rules all ok. All 11 wrong and all 9 missing were fixed in the first fix cycle (the s. 37(6.1) nested excess, the s. 37(9) foreign-tax test, the s. 37(9.2) exclusion effect, the s. 37(9.5) association deeming, the paragraphs (l) and (m) range, the s. 127(29) A x B - C formula, the disjunctive shareholder conditions, the s. 127.1(2.2) edge removal, the s. 37(2) proviso, the two added deeming edges, the s. 37(9.3) typed formula, the s. 127(34) window, the $200,000 assumption). Of the 27 contestable, most were fixed where faithful and cheap; the floor shape decision, the two prohibition-stated exception edges (strain recorded in their notes), and the applicationGate kind on ITA-127.1-2-3 were recorded without change. The reading surfaced a maintainer finding: docs/rule-shape.md's kind section is stale (the applicationGate and saving kinds exist in CaLaw/Rules.lean since the stage 1 core extension). Re-reading of the 30 changed rules by a fresh reader: 270 fields, 238 ok, 32 non-ok (23 wrong, 3 missing, 6 contestable). A second fix cycle fixed the sustained findings (the super-allowance variable C statement, which the first fix cycle had misstated as a s. 127(11.1) rate; the s. 37(8) value-consumed alternative's placement; the s. 37(8)(b) edge target; the ss. 127(13) and 127(27) statement completions; the ss. 127(10.23) and 127.1(2.3) gate conditions; the s. 127(30) typed formula; the investment tax credit amounts; the s. 127(5) variable names). Adjudicated without change: the 13 actor verdicts (docs/rule-shape.md's actor sentence conflicts with the completed Canada Workers Benefit block's uniform practice of descriptive actors on definition rules; this block follows that practice for computation and deeming rules and uses 'the Act' for pure term definitions; a second maintainer finding on rule-shape.md), the s. 37(5) exception edge (second dissent recorded; no prohibition edge kind exists), the s. 37(6.1) formula (the subtrahend variable is the combined (ii) and (iii) total), and three recorded contestable points. Full record in the verification file.",
+     "artifact": "verifications/ita-sred/second-reading-2026-12-10.md",
+     "notChecked": [
+      "French version",
+      "case law",
+      "guidance divergence",
+      "provisions outside the closure",
+      "versions after the pinned date",
+      "Layer 4 cross-family judge: waived for this block, with the reason recorded in the verification file"
+     ]
+    }
+   ],
+   "dependsOn": [],
+   "comparators": "run-with-findings",
+   "boundary": "suite-passing",
+   "properties": "limits-recorded",
+   "propertiesNote": "Proved over the full input range in CaLaw/Rules/SredCreditsProperties.lean: the investment tax credit and refundable credit floors, the s. 37(6.1) nested-excess floor, the s. 127(6) cap floor, the ss. 37(1), 37(1.5), 127(5), 127(13), 127(27), 127(29), 127(34) and 127.1(1) caps, the s. 127(10.1) bound, the grind bounds and antitonicity of both expenditure limits and the qualifying income limit, the pool identity at zero transfer, and the s. 37(9.1) cap's monotonicity in days.\nLimit recorded: the 35 percent enhanced-rate identity is not proved over the full range (the lemma kit lacks an amountEq congruence for amountMin under two-sided order equality and distributivity of amountMul over amountAdd on a common factor); the slice's golden case fp1_total_is_35_percent is the point evidence."
+  },
     {
       "act": "Income Tax Act (I-3.3)",
       "claimIssue": null,

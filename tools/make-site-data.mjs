@@ -39,7 +39,7 @@ const rulesCount = b => {
   return any ? parseInt(any[1], 10) : 0;
 };
 const blocks = regBlocks.map(b => ({ id: b.id, title: b.title, act: b.act, status: b.status, holder: b.holder ?? null, claimedOn: b.claimedOn ?? null, landedOn: b.landedOn ?? null, updated: b.updated ?? null, rules: rulesCount(b) || null, verifications: b.verifications ?? [], dependsOn: b.dependsOn ?? [], rules: rulesCount(b) }));
-const blocksSummary = {
+let blocksSummary = {
   total: blocks.length,
   done: blocks.filter(b => b.status === "done").length,
   claimed: blocks.filter(b => b.status === "claimed" || b.status === "in-review").length,
@@ -100,6 +100,14 @@ const claims = (issues || []).filter(i => !i.pull_request && /^Claim:/i.test(i.t
   const m = i.title.match(/Claim:\s*`?([a-z0-9-]+)`?/i);
   return { number: i.number, block: m ? m[1] : null, author: i.user.login, avatar: i.user.avatar_url, createdAt: i.created_at.slice(0, 10), url: i.html_url };
 }).filter(c => c.block);
+// The summary counts a block as taken the way the site shows it: a
+// block with an open claim issue or an open pull request against it
+// is taken, even while the registry still calls it unclaimed.
+const takenBlocks = new Set();
+for (const cl of claims) if (cl.block && blocks.some(b => b.id === cl.block)) takenBlocks.add(cl.block);
+for (const p of open) if (p.block) takenBlocks.add(p.block);
+blocksSummary.claimed = blocks.filter(b => b.status !== "done" && (b.status === "claimed" || b.status === "in-review" || takenBlocks.has(b.id))).length;
+blocksSummary.unclaimed = blocksSummary.total - blocksSummary.done - blocksSummary.claimed;
 const submissions = { counts: { open: open.length, unreviewed: open.filter(p => !p.stewardReviewed).length, reviewed: open.filter(p => p.stewardReviewed).length, mergedRecent: mergedRecent.length, openClaims: claims.length }, open, mergedRecent, claims };
 
 // --- contributors with work waiting (landed work is recorded on the site) ---
