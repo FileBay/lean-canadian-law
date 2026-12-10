@@ -5,3 +5,4 @@ import CaLaw.Rules
 import CaLaw.Rules.CanadaWorkersBenefit
 import CaLaw.Rules.Properties
 import CaLaw.Rules.CanadaWorkersBenefitProperties
+import CaLaw.Rules.OasAllowance
