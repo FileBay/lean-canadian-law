@@ -1493,7 +1493,13 @@ theorem fact_pattern_individual_fapi_fat :
 
 
 def render_lean():
-    header = """/-
+    cache = json.load(open(CACHE, encoding="utf-8"))
+    act_entry = next(a for a in cache["en-acts"] if a.get("chapter") == "I-3.3")
+    sec_labels = [s["label"] for s in act_entry["sections"]]
+    def_ids = [r["id"] for r in DATA if r["kind"] == "definition"]
+    sec_list = ", ".join(lean_str(s) for s in sec_labels)
+    def_list = ", ".join(lean_str(d) for d in def_ids)
+    header = f"""/-
   CaLaw.Rules.International — rendered from tools/rules_ita-international.py.
   DO NOT EDIT BY HAND. Re-run: python3 tools/rules_ita-international.py
 
@@ -1503,18 +1509,45 @@ def render_lean():
 -/
 import CaLaw.Rules
 
+set_option maxRecDepth 8192
+set_option maxHeartbeats 0
+
 namespace CaLaw.Rules.International
 
 open CaLaw.Rules
+
+def sectionLabels : List String := [{sec_list}]
+
+def definitionIds : List String := [{def_list}]
 """
     blocks = [render_rule(r) for r in DATA]
+    rule_ids_str = ", ".join(lean_id(r["id"]) for r in DATA)
     all_list = (
-        "def internationalRules : List Rule := [\n"
-        + "\n".join(f"  {lean_id(r['id'])}," for r in DATA)
-        + "\n]\n"
+        f"def rules : List Rule := [{rule_ids_str}]\n\n"
+        f"def internationalRules : List Rule := rules\n"
     )
+    closing = [
+        "theorem ids_unique : idsUnique rules = true := by decide",
+        "theorem sections_exist : sectionsExist sectionLabels rules = true := by decide",
+        "theorem provisions_match_sections : provisionsMatchSections rules = true := by decide",
+        "theorem quotes_present : quotesPresent rules = true := by decide",
+        "theorem overrides_resolve : overridesResolve rules = true := by decide",
+        "theorem def_links_resolve : defLinksResolve definitionIds rules = true := by decide",
+    ]
+    enc_edges = [
+        (r["id"], e["target"], e["kind"])
+        for r in DATA
+        for e in r["overrides"]
+        if e["targetEncoded"]
+    ]
+    for idx, (rid, tgt, ekind) in enumerate(enc_edges[:10], start=1):
+        closing.append(
+            f"theorem combo_edge_{idx} : edgeExists rules {lean_str(rid)} "
+            f"{lean_str(tgt)} .{ekind} = true := by decide"
+        )
+    closing_str = "\n".join(closing) + "\n"
     footer = "\nend CaLaw.Rules.International\n"
-    out = header + "\n\n".join(blocks) + "\n\n" + all_list + GOLDEN_LEAN + footer
+    out = header + "\n\n".join(blocks) + "\n\n" + all_list + "\n" + closing_str + GOLDEN_LEAN + footer
     with open(SLICE, "w", encoding="utf-8", newline="\n") as f:
         f.write(out)
 
