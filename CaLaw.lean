@@ -53,3 +53,5 @@ import CaLaw.Rules.Administration
 import CaLaw.Rules.AdministrationProperties
 import CaLaw.Rules.CapitalCostAllowance
 import CaLaw.Rules.CapitalCostAllowanceProperties
+import CaLaw.Rules.EiSpecialBenefits
+import CaLaw.Rules.EiSpecialBenefitsProperties
