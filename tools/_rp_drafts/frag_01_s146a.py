@@ -27,12 +27,12 @@ RULES = [
     rule("ITA-146-1-EI", "146(1)", "146", "definition", "the Act",
          "In s. 146, earned income of a taxpayer for a taxation year is the amount, if any, by which the total of the listed inclusions exceeds the total of the listed reductions. Inclusions: employment, business and rental or royalty income while resident in Canada; amounts under paragraphs 56(1)(b), (c.2), (g) or (o) or subparagraph 56(1)(r)(v) and, for research programs, paragraph 56(1)(n); disability pension amounts under the Canada Pension Plan or a provincial pension plan; qualifying performance income of an amateur athlete trust; Canadian employment and business income while not resident (except income exempt under a tax convention); and, for a taxpayer described in subsection 115(2), the paragraph 115(2)(e) total as modified (except parts already counted under the non-resident inclusion or exempt under a tax convention). Reductions: business and rental losses while resident, amounts deductible under paragraph 60(b) or deducted under paragraph 60(c.2), and business losses in Canada while non-resident. Paragraph (h) is repealed. Income or loss for part of a year is computed as though that period were the whole taxation year. The inclusion and reduction lists are summarised here; the formula carries the two totals as variables.",
          conditions=[
-             "Inclusion (a): the taxpayer's income (other than an amount described in paragraph 12(1)(z)) for a period in the year throughout which the taxpayer was resident in Canada from an office or employment, a business carried on alone or as an actively engaged partner, or property (rental of real or immovable property, or royalties for a work or invention of which the taxpayer was the author or inventor)",
+             "Inclusion (a): the taxpayer's income (other than an amount described in paragraph 12(1)(z)) for a period in the year throughout which the taxpayer was resident in Canada from an office or employment (determined without reference to paragraphs 8(1)(c), 8(1)(m) and 8(1)(m.2)), a business carried on by the taxpayer either alone or as a partner actively engaged in the business, or property (rental of real or immovable property, or royalties for a work or invention of which the taxpayer was the author or inventor)",
              "Inclusion (b): an amount included under paragraph 56(1)(b), (c.2), (g) or (o) or subparagraph 56(1)(r)(v) for a period in the year throughout which the taxpayer was resident in Canada",
              "Inclusion (b.01): an amount included under paragraph 56(1)(n) for a resident period, in connection with a program that consists primarily of research and does not lead to a diploma or a bachelor, masters, doctoral or equivalent degree",
              "Inclusion (b.1): an amount received in the year, while resident in Canada, as a disability pension under the Canada Pension Plan or a provincial pension plan",
              "Inclusion (b.2): the taxpayer's qualifying performance income that is deemed by paragraph 143.1(1.2)(c) to be income of an amateur athlete trust for the year",
-             "Inclusion (c): income for a period in the year throughout which the taxpayer was not resident in Canada from the duties of an office or employment performed in Canada, or a business carried on in Canada, except to the extent exempt under a tax convention or agreement",
+             "Inclusion (c): income for a period in the year throughout which the taxpayer was not resident in Canada from the duties of an office or employment performed by the taxpayer in Canada (determined without reference to paragraphs 8(1)(c), 8(1)(m) and 8(1)(m.2)), or a business carried on by the taxpayer in Canada, either alone or as a partner actively engaged in the business, except to the extent exempt under a tax convention or agreement",
              "Inclusion (d): for a taxpayer described in subsection 115(2), the total that would be determined under paragraph 115(2)(e) if that paragraph were read without reference to subparagraph 115(2)(e)(iv) and subparagraph 115(2)(e)(ii) were read without reference to paragraph 56(1)(n), except any part already counted under (c) or exempt under a tax convention or agreement",
              "Reduction (e): the taxpayer's loss for a resident period from a business carried on alone or as an actively engaged partner, or from the rental of real or immovable property",
              "Reduction (f): an amount deductible under paragraph 60(b), or deducted under paragraph 60(c.2), in computing the taxpayer's income for the year",
@@ -46,6 +46,9 @@ RULES = [
              edge("exception", "paragraph (c) of this definition and income exempt under a tax convention or agreement",
                   "except any part thereof included in the total determined under this definition by reason of paragraph (c) or exempt from income tax in Canada by reason of a provision contained in a tax convention or agreement with another country that has the force of law in Canada",
                   "Carve-out from inclusion (d): no double count with (c)."),
+             edge("deeming", "a period in a taxation year, treated as the whole taxation year",
+                  "the income or loss of a taxpayer for any period in a taxation year is the taxpayer’s income or loss computed as though that period were the whole taxation year",
+                  "Applies for the purposes of this definition only."),
          ],
          quote="earned income of a taxpayer for a taxation year means the amount, if any, by which the total of all amounts each of which is",
          formula=excess(var("earnedIncomeInclusions"), var("earnedIncomeReductions"))),
@@ -87,7 +90,7 @@ RULES = [
                   "The exclusion for repayments and designated amounts does not operate for these four purposes."),
          ],
          quote="premium means any periodic or other amount paid or payable under a retirement savings plan",
-         def_links=["ITA-146-1-RSP", "ITA-146-1-BEN"]),
+         def_links=["ITA-146-1-RSP", "ITA-146-1-BEN", "ITA-146.01-1-EXW", "ITA-146.02-1-EXW", "ITA-146.02-1-EP"]),
 
     rule("ITA-146-1-QI", "146(1)", "146", "definition", "the Act",
          "In s. 146, qualified investment for a trust governed by a registered retirement savings plan means (a) an investment that would be described by paragraphs (a) to (d), (f) and (g) of the definition qualified investment in section 204, read as if it spoke of a trust governed by a registered retirement savings plan and without the words about excluded property, (c) an annuity described in the definition retirement income purchased from a licensed annuities provider, (c.1) and (c.2) two kinds of annuity contract issued by a licensed annuities provider, on the conditions listed, and (d) other investments prescribed by regulation. Paragraph (b) is repealed. The conditions of paragraphs (c.1) and (c.2) are carried in the conditions list.",
@@ -95,11 +98,11 @@ RULES = [
              "(a) an investment that would be described by any of paragraphs (a) to (d), (f) and (g) of the definition qualified investment in section 204 if the reference to a trust governed by a deferred profit sharing plan or revoked plan were read as a reference to a trust governed by a registered retirement savings plan and if that definition were read without reference to the words about excluded property in relation to the trust",
              "(c) an annuity described in the definition retirement income in respect of the annuitant under the plan, if purchased from a licensed annuities provider",
              "(c.1) a contract for an annuity issued by a licensed annuities provider where the trust is the only person who is or may become entitled to annuity payments under the contract, disregarding later transfer, and the holder has a right to surrender the contract at any time for an amount that would, ignoring reasonable sales and administration charges, approximate the value of funds that could otherwise fund future periodic payments",
-             "(c.2) a contract for an annuity issued by a licensed annuities provider where (i) annual or more frequent periodic payments are or may be made to the holder, (ii) the trust is the only person entitled to annuity payments, (iii) neither the time nor the amount of any payment may vary because of the length of any life other than that of the RRSP annuitant, (iv) the start date is not later than the end of the year in which the RRSP annuitant attains 72 years of age, (v) payments are for the RRSP annuitant's life with either no guaranteed period or one not exceeding 90 years minus the lesser of the annuitant's age and a spouse's or common-law partner's age at the start date, or for a term equal to 90 years minus one of those ages, and (vi) payments are equal or unequal only because of adjustments in accordance with subparagraphs 146(3)(b)(iii) to 146(3)(b)(v) or a uniform reduction on partial surrender",
+             "(c.2) a contract for an annuity issued by a licensed annuities provider where (i) annual or more frequent periodic payments are or may be made to the holder, (ii) the trust is the only person entitled to annuity payments, (iii) neither the time nor the amount of any payment may vary because of the length of any life other than that of the RRSP annuitant, (iv) the start date is not later than the end of the year in which the RRSP annuitant attains 72 years of age, (v) either (A) payments are for the RRSP annuitant's life with either no guaranteed period or a guaranteed period that begins at the start date and does not exceed a term equal to 90 years minus the lesser of (I) the age in whole years at the start date of the RRSP annuitant (determined on the assumption that the RRSP annuitant is alive at the start date) and (II) the age in whole years at the start date of a spouse or common-law partner of the RRSP annuitant (determined on the assumption that a spouse or common-law partner of the RRSP annuitant at the time the contract was acquired is a spouse or common-law partner of the RRSP annuitant at the start date), or (B) payments are for a term equal to 90 years minus the age in whole years described in (I) or the age in whole years described in (II), and (vi) payments are equal or unequal only because of adjustments in accordance with subparagraphs 146(3)(b)(iii) to 146(3)(b)(v) or a uniform reduction on partial surrender",
              "(d) such other investments as may be prescribed by regulations of the Governor in Council made on the recommendation of the Minister of Finance",
          ],
          quote="qualified investment for a trust governed by a registered retirement savings plan means",
-         def_links=["ITA-146-1-RRSP", "ITA-146-1-RI", "ITA-146-1-ANN"]),
+         def_links=["ITA-146-1-RRSP", "ITA-146-1-RI", "ITA-146-1-ANN", "ITA-204-QI"]),
 
     rule("ITA-146-1-RDL", "146(1)", "146", "definition", "the Act",
          "In s. 146, RRSP deduction limit of a taxpayer for a taxation year is A + B + R - C, where A is the taxpayer's unused RRSP deduction room at the end of the preceding year, B is the amount, if any, by which the lesser of the RRSP dollar limit for the year and 18% of the taxpayer's earned income for the preceding year exceeds the total of the taxpayer's pension adjustment for the preceding year in respect of an employer and a prescribed amount for the year, C is the taxpayer's net past service pension adjustment for the year, and R is the taxpayer's total pension adjustment reversal for the year.",
@@ -167,7 +170,7 @@ RULES = [
          def_links=["ITA-146-1-RI", "ITA-146-1-MAT"]),
 
     rule("ITA-146-1-SCP", "146(1)", "146", "definition", "the Act",
-         "In s. 146, spousal or common-law partner plan, in relation to a taxpayer, means (a) a registered retirement savings plan (i) to which the taxpayer has paid a premium at a time when the taxpayer's spouse or common-law partner was the annuitant, or (ii) that has received a payment or transfer from a registered retirement savings plan or registered retirement income fund that was a spousal or common-law partner plan in relation to the taxpayer, or (b) a registered retirement income fund that has received a payment or transfer from a spousal or common-law partner plan in relation to the taxpayer. The paragraph for \"spousal plan\" is repealed.",
+         "In s. 146, spousal or common-law partner plan, in relation to a taxpayer, means (a) a registered retirement savings plan (i) to which the taxpayer has paid a premium at a time when the taxpayer's spouse or common-law partner was the annuitant, or (ii) that has received a payment or transfer from a registered retirement savings plan or registered retirement income fund that was a spousal or common-law partner plan in relation to the taxpayer, or (b) a registered retirement income fund that has received a payment or transfer from a spousal or common-law partner plan in relation to the taxpayer. The separate definition spousal plan is repealed.",
          conditions=[
              "(a)(i) a registered retirement savings plan to which the taxpayer has, at a time when the taxpayer's spouse or common-law partner was the annuitant under the plan, paid a premium",
              "(a)(ii) a registered retirement savings plan that has received a payment out of or a transfer from a registered retirement savings plan or a registered retirement income fund that was a spousal or common-law partner plan in relation to the taxpayer",
@@ -262,7 +265,7 @@ RULES = [
          def_links=["ITA-146-1-RSP", "ITA-146-1-RI", "ITA-146-1-ANN"]),
 
     rule("ITA-146-4", "146(4)", "146", "exemption", "a trust governed by a registered retirement savings plan",
-         "No tax is payable under Part I by a trust on its taxable income for a taxation year if, throughout the period in the year during which the trust was in existence, the trust was governed by a registered retirement savings plan. Three exceptions follow in paragraphs (a), (b) and (c), each encoded as its own rule, and subsection 146(10.1) overrides the exemption.",
+         "No tax is payable under Part I (the text says \"this Part\") by a trust on its taxable income for a taxation year if, throughout the period in the year during which the trust was in existence, the trust was governed by a registered retirement savings plan. Three exceptions follow in paragraphs (a), (b) and (c), each encoded as its own rule, and subsection 146(10.1) overrides the exemption.",
          conditions=[
              "Throughout the period in the year during which the trust was in existence, the trust was governed by a registered retirement savings plan",
          ],
@@ -279,7 +282,7 @@ RULES = [
          def_links=["ITA-146-1-RRSP"]),
 
     rule("ITA-146-4-A", "146(4)(a)", "146", "duty", "a trust governed by a registered retirement savings plan",
-         "Where the trust has borrowed money (other than money used in carrying on a business) in the year, or has, after June 18, 1971, borrowed such money that it has not repaid before the start of the year, tax is payable under Part I by the trust on its taxable income for the year.",
+         "Where the trust has borrowed money (other than money used in carrying on a business) in the year, or has, after June 18, 1971, borrowed such money that it has not repaid before the start of the year, tax is payable under Part I (the text says \"this Part\") by the trust on its taxable income for the year.",
          conditions=[
              "The trust has borrowed money (other than money used in carrying on a business) in the year, or has, after June 18, 1971, borrowed money (other than money used in carrying on a business) that it has not repaid before the commencement of the year",
          ],
@@ -287,7 +290,7 @@ RULES = [
          def_links=["ITA-146-1-RRSP"]),
 
     rule("ITA-146-4-B", "146(4)(b)", "146", "duty", "a trust governed by a registered retirement savings plan",
-         "In a case not described in paragraph (a), if the trust has carried on any business in the year, tax is payable under Part I by the trust on the amount, if any, by which (i) the taxable income the trust would have if it had no income or loss from sources other than the business or businesses exceeds (ii) the portion of that amount that can reasonably be considered income from, or from the disposition of, qualified investments for the trust.",
+         "In a case not described in paragraph (a), if the trust has carried on any business in the year, tax is payable under Part I (the text says \"this Part\") by the trust on the amount, if any, by which (i) the taxable income the trust would have if it had no income or loss from sources other than the business or businesses exceeds (ii) the portion of that amount that can reasonably be considered income from, or from the disposition of, qualified investments for the trust.",
          conditions=[
              "The case is not described in paragraph 146(4)(a)",
              "The trust has carried on any business or businesses in the year",
@@ -297,13 +300,13 @@ RULES = [
          def_links=["ITA-146-1-QI", "ITA-146-1-RRSP"]),
 
     rule("ITA-146-4-C", "146(4)(c)", "146", "duty", "a trust governed by a registered retirement savings plan",
-         "If the last annuitant under the plan has died, tax is payable under Part I by the trust on its taxable income for each year after the year following the year in which the last annuitant died.",
+         "If the last annuitant under the plan has died, tax is payable under Part I (the text says \"this Part\") by the trust on its taxable income for each year after the year following the year in which the last annuitant died.",
          conditions=["The last annuitant under the plan has died"],
          quote="if the last annuitant under the plan has died, tax is payable under this Part by the trust on its taxable income for each year after the year following the year in which the last annuitant died",
          def_links=["ITA-146-1-ANN"]),
 
     rule("ITA-146-5", "146(5)", "146", "permission", "a taxpayer",
-         "A taxpayer may deduct in computing income for a taxation year such amount as the taxpayer claims, not exceeding the lesser of (a) the amount, if any, by which the total of premiums paid by the taxpayer after 1990 and within 60 days after the year end under a registered retirement savings plan of which the taxpayer was annuitant (leaving out the five listed portions) exceeds the amount, if any, by which deductions under subsection 147.3(13.1) exceed premiums deemed by paragraph 147.3(10)(b) or (c) to be paid on pre-1991 transfers from registered pension plans, and (b) the amount, if any, by which the taxpayer's RRSP deduction limit for the year exceeds the total of employer contributions in the year to a pooled registered pension plan in respect of the taxpayer. The formula states the cap on the claim. The variable eligibleRrspPremiums is the paragraph (a) total of premiums after the carve-outs.",
+         "A taxpayer may deduct in computing income for a taxation year such amount as the taxpayer claims, not exceeding the lesser of (a) the amount, if any, by which the total of premiums paid by the taxpayer after 1990 and within 60 days after the year end under a registered retirement savings plan of which the taxpayer was annuitant (leaving out the six listed portions) exceeds the amount, if any, by which deductions under subsection 147.3(13.1) exceed premiums deemed by paragraph 147.3(10)(b) or (c) to be paid on pre-1991 transfers from registered pension plans, and (b) the amount, if any, by which the taxpayer's RRSP deduction limit for the year exceeds the total of employer contributions in the year to a pooled registered pension plan in respect of the taxpayer. The formula states the cap on the claim. The variable eligibleRrspPremiums is the paragraph (a) total of premiums after the carve-outs.",
          conditions=[
              "The premium was paid by the taxpayer after 1990 and on or before the day that is 60 days after the end of the year, under a registered retirement savings plan under which the taxpayer was the annuitant at the time the premium was paid",
              "Left out of the paragraph (a) total: the portion deducted in computing income for a preceding taxation year",
@@ -318,7 +321,7 @@ RULES = [
          formula=lesser(excess(var("eligibleRrspPremiums"),
                                excess(var("section147313Deductions"), var("section14710DeemedPremiums"))),
                         excess(var("rrspDeductionLimit"), var("pprpEmployerContributions"))),
-         def_links=["ITA-146-1-RRSP", "ITA-146-1-ANN", "ITA-146-1-PREM", "ITA-146-1-RDL"]),
+         def_links=["ITA-146-1-RRSP", "ITA-146-1-ANN", "ITA-146-1-PREM", "ITA-146-1-RDL", "ITA-146.01-1-EA", "ITA-146.02-1-EA"]),
 
     rule("ITA-146-5.1", "146(5.1)", "146", "permission", "a taxpayer",
          "A taxpayer may deduct in computing income for a taxation year such amount as the taxpayer claims, not exceeding the lesser of (a) the total of premiums paid by the taxpayer after 1990 and within 60 days after the year end under a registered retirement savings plan of which the taxpayer's spouse or common-law partner was annuitant (leaving out the four listed portions) and (b) the amount, if any, by which the taxpayer's RRSP deduction limit for the year exceeds the total of the amount deducted under subsection (5) for the year and employer contributions in the year to a pooled registered pension plan in respect of the taxpayer. The formula states the cap on the claim. The variable spousalPremiumsEligible is the paragraph (a) total after the carve-outs.",
@@ -333,7 +336,7 @@ RULES = [
          formula=lesser(var("spousalPremiumsEligible"),
                         excess(var("rrspDeductionLimit"),
                                add(var("deductedUnderSubsection5"), var("pprpEmployerContributions")))),
-         def_links=["ITA-146-1-RRSP", "ITA-146-1-ANN", "ITA-146-1-PREM", "ITA-146-1-RDL", "ITA-146-1-SCP"]),
+         def_links=["ITA-146-1-RRSP", "ITA-146-1-ANN", "ITA-146-1-PREM", "ITA-146-1-RDL", "ITA-146-1-SCP", "ITA-146.01-1-EA", "ITA-146.02-1-EA"]),
 
     rule("ITA-146-5.2", "146(5.2)", "146", "permission", "a taxpayer",
          "Where a taxpayer's entitlement to benefits under a defined benefit provision of a registered pension plan is transferred in accordance with subsection 147.3(4) after February 2009 and before 2011, the taxpayer may deduct in computing income for a taxation year ending on or after the day of transfer the amount claimed in respect of premiums paid in the year to a registered retirement savings plan of which the taxpayer is annuitant, not exceeding the amount, if any, of A - B - C. A is the lesser of the prescribed amount that would have applied under paragraph 147.3(4)(c) had subsection 8517(3.01) of the Regulations applied to the transfer and the taxpayer's entitlement commuted in connection with the transfer. B is the prescribed amount for paragraph 147.3(4)(c) that applied. C is the total deducted under this subsection for preceding years. The formula states the cap on the claim.",
@@ -378,7 +381,6 @@ RULES = [
          "A taxpayer may deduct in computing income for a particular taxation year the total of all amounts each of which is the portion of a prescribed premium for the year that was not designated for any taxation year for the purposes of paragraph 60(j), 60(j.1) or 60(l). Subsection (6) is repealed.",
          conditions=["The portion of the prescribed premium for the particular year was not designated for any taxation year for the purposes of paragraph 60(j), 60(j.1) or 60(l)"],
          quote="There may be deducted in computing a taxpayer’s income for a particular taxation year the total of all amounts each of which is such portion of a prescribed premium for the particular year as was not designated for any taxation year for the purposes of paragraph 60(j), 60(j.1) or 60(l)",
-         formula=var("undesignatedPrescribedPremiums"),
          def_links=["ITA-146-1-PREM"]),
 
     rule("ITA-146-7", "146(7)", "146", "permission", "a taxpayer who is the annuitant under a registered retirement savings plan",
@@ -400,7 +402,7 @@ RULES = [
              "Other than amounts that are included under paragraph (12)(b) in computing the taxpayer's income",
          ],
          quote="There shall be included in computing a taxpayer’s income for a taxation year the total of all amounts received by the taxpayer in the year as benefits out of or under registered retirement savings plans",
-         def_links=["ITA-146-1-BEN", "ITA-146-1-RRSP"]),
+         def_links=["ITA-146-1-BEN", "ITA-146-1-RRSP", "ITA-146.01-1-EXW", "ITA-146.02-1-EXW"]),
 
     rule("ITA-146-8.01", "146(8.01)", "146", "duty", "the Minister",
          "If a designated withdrawal (as defined in subsection 146.01(1)), or an amount referred to in paragraph (a) of the definition eligible amount in subsection 146.02(1), is received by a taxpayer in a year and, at any time after that year, it is determined that the amount is not an excluded withdrawal (as defined in subsection 146.01(1) or 146.02(1)), the Minister makes such assessments of tax, interest and penalties as are necessary to give effect to the determination, notwithstanding subsections 152(4) to (5).",
@@ -413,7 +415,8 @@ RULES = [
                   "notwithstanding subsections 152(4) to (5)",
                   "Lifts the limits on reassessment for this purpose."),
          ],
-         quote="such assessments of tax, interest and penalties shall be made as are necessary to give effect to the determination"),
+         quote="such assessments of tax, interest and penalties shall be made as are necessary to give effect to the determination",
+         def_links=["ITA-146.01-1-DW", "ITA-146.02-1-EA", "ITA-146.01-1-EXW", "ITA-146.02-1-EXW"]),
 
     rule("ITA-146-8.1", "146(8.1)", "146", "permission", "an individual and the legal representative of a deceased annuitant of a registered retirement savings plan",
          "An individual and the legal representative of a deceased annuitant may jointly designate, in prescribed form filed with the Minister, that all or part of a payment made out of or under the plan to the legal representative is deemed to have been received by the individual, at the time it was paid, as a benefit that is a refund of premiums, and not to have been paid to the legal representative, if (a) a payment not less than the designated amount is made from the estate to the individual entitled to it as a beneficiary or under a decree, order, judgment or written agreement about property rights of a spouse or common-law partner on marriage or common-law partnership breakdown, and (b) the designated amount would have been a refund of premiums had it been paid to the individual directly from the plan.",
@@ -507,11 +510,11 @@ RULES = [
          def_links=["ITA-146-1-PREM"]),
 
     rule("ITA-146-8.7", "146(8.7)", "146", "applicationGate", "the Act",
-         "Subsection 146(8.3) does not apply (a) in respect of a taxpayer at any time during the year the taxpayer died; (b) where the taxpayer or the taxpayer's spouse or common-law partner is a non-resident at the time referred to in that subsection; (c) to amounts paid out of or under an \"amended plan\" to which paragraph 146(12)(a) applied before May 26, 1976; (d) to a payment received in full or partial commutation of a registered retirement income fund or registered retirement savings plan for which a deduction was made under paragraph 60(l), where, if the deduction was for the acquisition of an annuity, the annuity cannot be commuted, and is not commuted, in whole or in part within 3 years after acquisition; or (e) in respect of an amount deemed by subsection 146(8.8) to have been received by an annuitant immediately before the annuitant's death.",
+         "Subsection 146(8.3) does not apply (a) in respect of a taxpayer at any time during the year the taxpayer died; (b) where the taxpayer or the taxpayer's spouse or common-law partner is a non-resident at the time referred to in that subsection; (c) to amounts paid out of or under an “amended plan” to which paragraph 146(12)(a) applied before May 26, 1976; (d) to a payment received in full or partial commutation of a registered retirement income fund or registered retirement savings plan for which a deduction was made under paragraph 60(l), where, if the deduction was for the acquisition of an annuity, the annuity cannot be commuted, and is not commuted, in whole or in part within 3 years after acquisition; or (e) in respect of an amount deemed by subsection 146(8.8) to have been received by an annuitant immediately before the annuitant's death.",
          conditions=[
              "(a) in respect of a taxpayer at any time during the year in which the taxpayer died",
              "(b) in respect of a taxpayer where either the taxpayer or the taxpayer's spouse or common-law partner is a non-resident at the particular time referred to in that subsection",
-             "(c) in respect of amounts paid out of or under a plan referred to in subsection 146(12) as an \"amended plan\" to which paragraph 146(12)(a) applied before May 26, 1976",
+             "(c) in respect of amounts paid out of or under a plan referred to in subsection 146(12) as an “amended plan” to which paragraph 146(12)(a) applied before May 26, 1976",
              "(d) to any payment that is received in full or partial commutation of a registered retirement income fund or a registered retirement savings plan and in respect of which a deduction was made under paragraph 60(l) if, where the deduction was in respect of the acquisition of an annuity, the terms of the annuity provide that it cannot be commuted, and it is not commuted, in whole or in part within 3 years after the acquisition",
              "(e) in respect of an amount that is deemed by subsection 146(8.8) to have been received by an annuitant under a registered retirement savings plan immediately before the annuitant's death",
          ],
@@ -581,7 +584,7 @@ RULES = [
          formula=sub(var("totalDeemedAndTaxedBenefitsAfterDeath"), var("totalPaidOutAfterDeath")),
          def_links=["ITA-146-1-RRSP", "ITA-146-1-ANN", "ITA-146-1-BEN", "ITA-146-1-TPA", "ITA-146-1-MAT"]),
 
-    rule("ITA-146-8.93", "146(8.93)", "146", "applicationGate", "the Minister",
+    rule("ITA-146-8.93", "146(8.93)", "146", "applicationGate", "the Act",
          "Subsection (8.92) does not apply if (a) at any time after the annuitant's death, a trust governed by the plan held a non-qualified investment, or (b) the last payment out of or under the plan was made after the end of the year following the year of death. The gate does not operate where the Minister has waived in writing its application to all or any portion of the amount determined under subsection (8.92) for the plan.",
          conditions=[
              "(a) at any time after the death of the annuitant, a trust governed by the plan held a non-qualified investment",
@@ -597,7 +600,7 @@ RULES = [
                   "Waiver by the Minister turns the gate off for the waived amount."),
          ],
          quote="that subsection does not apply if",
-         def_links=["ITA-146-1-NQI", "ITA-146-1-ANN", "ITA-146-1-RRSP"]),
+         def_links=["ITA-146-1-NQI", "ITA-207.01-1-NQI", "ITA-146-1-ANN", "ITA-146-1-RRSP"]),
 ]
 
 FRAGMENT_VARS = {
@@ -612,7 +615,6 @@ FRAGMENT_VARS = {
     "spousalPremiumsEligible", "deductedUnderSubsection5",
     "prescribedAmountIfRegulation85173011Applied", "entitlementCommutedOnTransfer",
     "prescribedAmountAppliedOnTransfer", "priorDeductionsUnderSubsection52",
-    "undesignatedPrescribedPremiums",
     "amountIncludedUnder14610", "netLossFromSecurity",
     "premiumsPaidInYearAndTwoPrecedingYears", "particularAmountIncludedInSpouseIncome",
     "fmvPlanPropertyAtDeath", "fmvPassingToSpouse",

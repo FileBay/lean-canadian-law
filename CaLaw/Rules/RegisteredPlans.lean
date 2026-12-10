@@ -12,7 +12,7 @@ open CaLaw.Rules
 
 def sectionLabels : List String := ["1", "2", "3", "4", "5", "6", "7", "8", "9", "10", "10.1", "11", "12", "12.1", "12.2", "12.3", "12.4", "12.5", "12.6", "12.7", "13", "14", "15", "15.1", "15.2", "16", "16.1", "17", "17.1", "18", "18.1", "18.2", "18.21", "18.3", "18.4", "19", "19.01", "19.1", "20", "20.01", "20.1", "20.2", "20.3", "20.4", "21", "22", "23", "24", "24.1", "25", "26", "27", "27.1", "28", "29", "30", "31", "32", "32.1", "33.1", "34", "34.1", "34.2", "34.3", "35", "36", "37", "37.1", "37.2", "37.3", "38", "38.1", "38.2", "39", "39.1", "40", "41", "42", "43", "43.1", "44", "44.1", "45", "46", "47", "47.1", "48", "48.1", "49", "49.1", "50", "51", "51.1", "52", "53", "54", "54.1", "54.2", "55", "56", "56.1", "56.2", "56.3", "56.4", "57", "58", "59", "59.1", "60", "60.001", "60.01", "60.011", "60.02", "60.021", "60.022", "60.03", "60.1", "60.11", "60.2", "61", "61.1", "61.2", "61.3", "61.4", "62", "63", "64", "64.01", "64.1", "65", "66", "66.1", "66.2", "66.21", "66.3", "66.4", "66.5", "66.6", "66.7", "66.8", "67", "67.1", "67.2", "67.3", "67.4", "67.41", "67.5", "67.6", "67.7", "68", "69", "70", "72", "73", "74.1", "74.2", "74.3", "74.4", "74.5", "75", "75.1", "75.2", "76", "76.1", "77", "78", "79", "79.1", "80", "80.01", "80.02", "80.03", "80.04", "80.1", "80.2", "80.3", "80.4", "80.5", "80.6", "81", "82", "83", "84", "84.1", "84.2", "85", "85.1", "86", "86.1", "87", "88", "88.1", "89", "90", "91", "92", "93", "93.1", "93.2", "93.3", "93.4", "94", "94.1", "94.2", "95", "96", "97", "98", "98.1", "98.2", "99", "100", "101", "102", "103", "104", "105", "106", "107", "107.1", "107.2", "107.3", "107.4", "108", "110", "110.1", "110.2", "110.4", "110.5", "110.6", "110.61", "110.62", "110.7", "111", "111.1", "112", "113", "114", "114.1", "114.2", "115", "115.1", "115.2", "116", "117", "117.1", "118", "118.01", "118.02", "118.03", "118.031", "118.04", "118.041", "118.05", "118.06", "118.07", "118.1", "118.2", "118.3", "118.4", "118.5", "118.6", "118.61", "118.62", "118.7", "118.8", "118.81", "118.9", "118.91", "118.92", "118.93", "118.94", "118.95", "119", "119.1", "120", "120.1", "120.2", "120.3", "120.31", "120.4", "121", "122", "122.1", "122.2", "122.3", "122.5", "122.51", "122.6", "122.61", "122.62", "122.63", "122.64", "122.7", "122.71", "122.72", "122.8", "122.9", "122.91", "122.92", "122.93", "123", "123.1", "123.2", "123.3", "123.4", "123.5", "123.6", "124", "125", "125.1", "125.11", "125.2", "125.21", "125.3", "125.4", "125.5", "125.6", "125.7", "126", "126.1", "127", "127.1", "127.2", "127.3", "127.4", "127.41", "127.42", "127.421", "127.43", "127.44", "127.45", "127.46", "127.47", "127.48", "127.49", "127.491", "127.5", "127.51", "127.52", "127.53", "127.531", "127.54", "127.55", "128", "128.1", "128.2", "128.3", "129", "130", "130.1", "131", "132", "132.1", "132.11", "132.2", "133", "134", "134.1", "134.2", "135", "135.1", "135.2", "136", "137", "137.1", "137.2", "138", "138.1", "138.2", "139", "139.1", "139.2", "140", "141", "141.1", "142", "142.1", "142.2", "142.3", "142.4", "142.5", "142.51", "142.6", "142.7", "143", "143.1", "143.2", "143.3", "143.4", "144", "144.1", "145", "146", "146.01", "146.02", "146.1", "146.2", "146.3", "146.4", "146.5", "146.6", "147", "147.1", "147.2", "147.3", "147.4", "147.5", "148", "148.1", "149", "149.01", "149.1", "149.2", "150", "150.1", "151", "152", "153", "154", "155", "156", "156.1", "157", "157.1", "158", "159", "160", "160.01", "160.1", "160.2", "160.21", "160.3", "160.4", "160.5", "161", "161.1", "161.2", "161.3", "161.4", "162", "163", "163.1", "163.2", "163.3", "164", "164.1", "165", "166", "166.1", "166.2", "167", "168", "168.1", "169", "170", "171", "172", "173", "174", "175", "176", "179", "179.1", "180", "180.01", "180.1", "180.2", "181", "181.1", "181.2", "181.3", "181.4", "181.5", "181.6", "181.7", "181.71", "181.8", "181.9", "182", "183", "183.1", "183.2", "183.3", "183.4", "184", "185", "185.1", "185.2", "186", "186.1", "186.2", "187", "187.1", "187.2", "187.3", "187.4", "187.5", "187.6", "187.61", "187.7", "188", "188.1", "188.2", "189", "190", "190.1", "190.11", "190.12", "190.13", "190.14", "190.15", "190.16", "190.17", "190.2", "190.21", "190.211", "190.22", "190.23", "190.24", "191", "191.1", "191.2", "191.3", "191.4", "191.5", "191.6", "192", "193", "194", "195", "196", "197", "198", "199", "200", "201", "202", "203", "204", "204.1", "204.2", "204.3", "204.4", "204.5", "204.6", "204.7", "204.8", "204.81", "204.82", "204.83", "204.84", "204.841", "204.85", "204.86", "204.87", "204.9", "204.91", "204.92", "204.93", "204.94", "205", "206", "206.1", "206.2", "206.3", "206.4", "207", "207.01", "207.02", "207.021", "207.022", "207.03", "207.04", "207.05", "207.06", "207.061", "207.062", "207.07", "207.1", "207.2", "207.3", "207.31", "207.4", "207.5", "207.6", "207.61", "207.62", "207.63", "207.64", "207.65", "207.7", "207.71", "207.8", "207.9", "208", "209", "210", "210.1", "210.2", "210.3", "211", "211.1", "211.2", "211.3", "211.4", "211.5", "211.6", "211.7", "211.8", "211.81", "211.82", "211.9", "211.91", "211.92", "211.93", "211.94", "211.95", "212", "212.1", "212.2", "212.3", "213", "214", "215", "216", "216.1", "217", "218", "218.1", "218.2", "218.3", "219", "219.1", "219.2", "219.3", "220", "221", "221.01", "221.1", "221.2", "222", "222.1", "223", "223.1", "224", "224.1", "224.2", "224.3", "225", "225.1", "225.2", "226", "227", "227.1", "228", "229.1", "230", "230.1", "231", "231.1", "231.2", "231.3", "231.31", "231.32", "231.4", "231.5", "231.6", "231.7", "231.8", "232", "233", "233.1", "233.2", "233.3", "233.4", "233.5", "233.6", "233.7", "233.8", "234", "235", "236", "237", "237.1", "237.2", "237.3", "237.4", "237.5", "238", "239", "239.1", "240", "241", "242", "243", "244", "244.1", "244.2", "244.3", "244.4", "244.5", "244.6", "244.7", "245", "246", "247", "248", "249", "249.1", "250", "250.1", "251", "251.1", "251.2", "252", "252.1", "253", "253.1", "254", "255", "256", "256.1", "257", "258", "259", "260", "261", "262", "263", "264", "265", "266", "267", "268", "269", "270", "271", "272", "273", "274", "275", "276", "277", "278", "279", "280", "281", "282", "283", "284", "285", "286", "287", "288", "289", "290", "291", "292", "293", "294", "295"]
 
-def definitionIds : List String := ["ITA-146-1-ANN", "ITA-146-1-BEN", "ITA-146-1-EI", "ITA-146-1-ISS", "ITA-146-1-MAT", "ITA-146-1-NPSPA", "ITA-146-1-NQI", "ITA-146-1-PREM", "ITA-146-1-QI", "ITA-146-1-RDL", "ITA-146-1-RDOL", "ITA-146-1-ROP", "ITA-146-1-RRSP", "ITA-146-1-RI", "ITA-146-1-RSP", "ITA-146-1-SCP", "ITA-146-1-TPA", "ITA-146-1-URDR", "ITA-146-1.1", "ITA-146-5.201", "ITA-146-8.21", "ITA-146-8.5", "ITA-146-8.6", "ITA-146-8.8", "ITA-146-8.91", "ITA-146-10.1-B", "ITA-146-12-A", "ITA-146-13", "ITA-146-14", "ITA-146-15", "ITA-146-16-E", "ITA-146-20", "ITA-146-21.1", "ITA-146-21.2", "ITA-146-21.3", "ITA-146-22-A", "ITA-146-22-C", "ITA-146.01-1-ANN", "ITA-146.01-1-BEN", "ITA-146.01-1-CD", "ITA-146.01-1-DW", "ITA-146.01-1-EA", "ITA-146.01-1-EP", "ITA-146.01-1-EXW", "ITA-146.01-1-HBPB", "ITA-146.01-1-ISS", "ITA-146.01-1-PP", "ITA-146.01-1-PREM", "ITA-146.01-1-QH", "ITA-146.01-1-REA", "ITA-146.01-1-RP", "ITA-146.01-1-SDP", "ITA-146.01-1-SEA", "ITA-146.01-2-A", "ITA-146.01-2-A.1", "ITA-146.01-2-B", "ITA-146.01-2-C", "ITA-146.01-2-D", "ITA-146.01-2.1-A", "ITA-146.01-2.1-B", "ITA-146.01-7-B", "ITA-146.01-7-C", "ITA-146.01-7-D", "ITA-146.02-1-ANN", "ITA-146.02-1-BEN", "ITA-146.02-1-EA", "ITA-146.02-1-EP", "ITA-146.02-1-EXW", "ITA-146.02-1-FTS", "ITA-146.02-1-LLPB", "ITA-146.02-1-PP", "ITA-146.02-1-PREM", "ITA-146.02-1-QEP", "ITA-146.02-1-RPD", "ITA-146.02-2", "ITA-146.02-7-B", "ITA-146.02-7-C", "ITA-146.02-7-D", "ITA-146.1-1-AIP", "ITA-146.1-1-BEN", "ITA-146.1-1-CON", "ITA-146.1-1-DPP", "ITA-146.1-1-EAP", "ITA-146.1-1-ESP", "ITA-146.1-1-PSEI", "ITA-146.1-1-PSSL", "ITA-146.1-1-PRO", "ITA-146.1-1-PPC", "ITA-146.1-1-QI", "ITA-146.1-1-QEP", "ITA-146.1-1-ROP", "ITA-146.1-1-RESP", "ITA-146.1-1-SEP", "ITA-146.1-1-SP", "ITA-146.1-1-SUB", "ITA-146.1-1-TRU", "ITA-146.1-2.1", "ITA-146.1-2.22", "ITA-146.1-3", "ITA-146.1-6.1-B", "ITA-146.1-7.2-EA", "ITA-146.1-12", "ITA-146.1-14", "ITA-146.3-1-ANN", "ITA-146.3-1-CAR", "ITA-146.3-1-DB", "ITA-146.3-1-MIN", "ITA-146.3-1-PHC", "ITA-146.3-1-QI", "ITA-146.3-1-RRIF", "ITA-146.3-1-RIF", "ITA-146.3-1.1", "ITA-146.3-1.3", "ITA-146.3-1.4", "ITA-146.3-5.3", "ITA-146.3-5.4-A", "ITA-146.3-6", "ITA-146.3-6.1-A", "ITA-146.3-6.1-B", "ITA-146.3-6.11", "ITA-146.3-9-B", "ITA-146.3-11-A", "ITA-146.3-12", "ITA-146.3-14", "ITA-146.3-14.1", "ITA-146.3-15", "ITA-146.2-1-DIST", "ITA-146.2-1-HOLDER", "ITA-146.2-1-ISSUER", "ITA-146.2-1-QA", "ITA-146.2-1-SURV", "ITA-146.2-2", "ITA-146.2-5", "ITA-146.2-6.1-B", "ITA-146.2-7", "ITA-146.2-8", "ITA-146.2-9-A", "ITA-146.2-10", "ITA-146.2-11", "ITA-146.2-12", "ITA-146.6-1-AFL", "ITA-146.6-1-BEN", "ITA-146.6-1-FHSA", "ITA-146.6-1-FHSACF", "ITA-146.6-1-HOLDER", "ITA-146.6-1-ISSUER", "ITA-146.6-1-MPP", "ITA-146.6-1-NRFTA", "ITA-146.6-1-NQINV", "ITA-146.6-1-QINV", "ITA-146.6-1-QA", "ITA-146.6-1-QH", "ITA-146.6-1-QIND", "ITA-146.6-1-QW", "ITA-146.6-1-SURV", "ITA-146.6-2", "ITA-146.6-3.1", "ITA-146.6-4-B", "ITA-146.6-9", "ITA-146.6-13", "ITA-146.6-15", "ITA-146.6-16", "ITA-146.6-17-B", "ITA-146.6-17-C", "ITA-146.6-17-D", "ITA-146.6-17-E", "ITA-198-6", "ITA-198-6.1", "ITA-198-7", "ITA-198-8", "ITA-200", "ITA-202-6", "ITA-204-DO", "ITA-204-ES", "ITA-204-EP", "ITA-204-XS", "ITA-204-IB", "ITA-204-INQI", "ITA-204-NPS", "ITA-204-NQI", "ITA-204-PUCV", "ITA-204-QI", "ITA-204-RP", "ITA-204.1-2", "ITA-204.2-1", "ITA-204.2-1.1", "ITA-204.2-1.2", "ITA-204.2-1.3", "ITA-204.2-1.31", "ITA-204.2-1.32", "ITA-204.2-1.4", "ITA-204.2-1.5", "ITA-204.2-2", "ITA-204.2-3", "ITA-204.2-4", "ITA-207.01-1", "ITA-207.01-1-ADV", "ITA-207.01-1-AR", "ITA-207.01-1-CI", "ITA-207.01-1-DOC", "ITA-207.01-1-DA", "ITA-207.01-1-EQ", "ITA-207.01-1-EFA", "ITA-207.01-1-EFA-A", "ITA-207.01-1-ETA", "ITA-207.01-1-EXP", "ITA-207.01-1-EC", "ITA-207.01-1-NQI", "ITA-207.01-1-PI", "ITA-207.01-1-QI", "ITA-207.01-1-QT", "ITA-207.01-1-RP", "ITA-207.01-1-RPS", "ITA-207.01-1-SD", "ITA-207.01-1-SNQII", "ITA-207.01-1-SWAP", "ITA-207.01-1-TDL", "ITA-207.01-1-TPIB", "ITA-207.01-1-TPP", "ITA-207.01-1-UTCR", "ITA-207.01-1-UTCR-B", "ITA-207.01-2", "ITA-207.01-3", "ITA-207.01-4", "ITA-207.01-6", "ITA-207.01-7", "ITA-207.01-9", "ITA-207.01-11", "ITA-207.01-13", "ITA-207.022", "ITA-207.04-2", "ITA-207.04-3", "ITA-207.04-7", "ITA-207.05-2", "ITA-207.05-2-A", "ITA-207.05-2-B", "ITA-207.05-2-C", "ITA-207.062", "ITA-207.07-1.1"]
+def definitionIds : List String := ["ITA-146-1-ANN", "ITA-146-1-BEN", "ITA-146-1-EI", "ITA-146-1-ISS", "ITA-146-1-MAT", "ITA-146-1-NPSPA", "ITA-146-1-NQI", "ITA-146-1-PREM", "ITA-146-1-QI", "ITA-146-1-RDL", "ITA-146-1-RDOL", "ITA-146-1-ROP", "ITA-146-1-RRSP", "ITA-146-1-RI", "ITA-146-1-RSP", "ITA-146-1-SCP", "ITA-146-1-TPA", "ITA-146-1-URDR", "ITA-146-1.1", "ITA-146-5.201", "ITA-146-8.21", "ITA-146-8.5", "ITA-146-8.6", "ITA-146-8.8", "ITA-146-8.91", "ITA-146-10.1-B", "ITA-146-12-A", "ITA-146-13", "ITA-146-14", "ITA-146-15", "ITA-146-16-E", "ITA-146-20", "ITA-146-21.1", "ITA-146-21.2", "ITA-146-21.3", "ITA-146-22-A", "ITA-146-22-C", "ITA-146.01-1-ANN", "ITA-146.01-1-BEN", "ITA-146.01-1-CD", "ITA-146.01-1-DW", "ITA-146.01-1-EA", "ITA-146.01-1-EP", "ITA-146.01-1-EXW", "ITA-146.01-1-HBPB", "ITA-146.01-1-ISS", "ITA-146.01-1-PP", "ITA-146.01-1-PREM", "ITA-146.01-1-QH", "ITA-146.01-1-REA", "ITA-146.01-1-RP", "ITA-146.01-1-SDP", "ITA-146.01-1-SEA", "ITA-146.01-2-A", "ITA-146.01-2-A.1", "ITA-146.01-2-B", "ITA-146.01-2-C", "ITA-146.01-2-D", "ITA-146.01-2.1-A", "ITA-146.01-2.1-B", "ITA-146.01-7-B", "ITA-146.01-7-C", "ITA-146.01-7-D", "ITA-146.02-1-ANN", "ITA-146.02-1-BEN", "ITA-146.02-1-EA", "ITA-146.02-1-EP", "ITA-146.02-1-EXW", "ITA-146.02-1-FTS", "ITA-146.02-1-LLPB", "ITA-146.02-1-PP", "ITA-146.02-1-PREM", "ITA-146.02-1-QEP", "ITA-146.02-1-RPD", "ITA-146.02-2", "ITA-146.02-7-B", "ITA-146.02-7-C", "ITA-146.02-7-D", "ITA-146.1-1-AIP", "ITA-146.1-1-BEN", "ITA-146.1-1-CON", "ITA-146.1-1-DPP", "ITA-146.1-1-EAP", "ITA-146.1-1-ESP", "ITA-146.1-1-PSEI", "ITA-146.1-1-PSSL", "ITA-146.1-1-PRO", "ITA-146.1-1-PPC", "ITA-146.1-1-QI", "ITA-146.1-1-QEP", "ITA-146.1-1-ROP", "ITA-146.1-1-RESP", "ITA-146.1-1-SEP", "ITA-146.1-1-SP", "ITA-146.1-1-SUB", "ITA-146.1-1-TRU", "ITA-146.1-2.1", "ITA-146.1-2.22", "ITA-146.1-3", "ITA-146.1-6.1-B", "ITA-146.1-7.2-EA", "ITA-146.1-12", "ITA-146.1-14", "ITA-146.3-1-ANN", "ITA-146.3-1-CAR", "ITA-146.3-1-DB", "ITA-146.3-1-MIN", "ITA-146.3-1-PHC", "ITA-146.3-1-QI", "ITA-146.3-1-RRIF", "ITA-146.3-1-RIF", "ITA-146.3-1.1", "ITA-146.3-1.3", "ITA-146.3-1.4", "ITA-146.3-5.3", "ITA-146.3-5.4-A", "ITA-146.3-6", "ITA-146.3-6.1-A", "ITA-146.3-6.1-B", "ITA-146.3-6.11", "ITA-146.3-9-B", "ITA-146.3-11-A", "ITA-146.3-12", "ITA-146.3-14", "ITA-146.3-14.1", "ITA-146.3-15", "ITA-146.2-1-DIST", "ITA-146.2-1-HOLDER", "ITA-146.2-1-ISSUER", "ITA-146.2-1-QA", "ITA-146.2-1-SURV", "ITA-146.2-2", "ITA-146.2-5", "ITA-146.2-6.1-B", "ITA-146.2-7", "ITA-146.2-8", "ITA-146.2-9-EET", "ITA-146.2-9-A", "ITA-146.2-10", "ITA-146.2-11", "ITA-146.2-12", "ITA-146.6-1-AFL", "ITA-146.6-1-BEN", "ITA-146.6-1-FHSA", "ITA-146.6-1-FHSACF", "ITA-146.6-1-HOLDER", "ITA-146.6-1-ISSUER", "ITA-146.6-1-MPP", "ITA-146.6-1-NRFTA", "ITA-146.6-1-NQINV", "ITA-146.6-1-QINV", "ITA-146.6-1-QA", "ITA-146.6-1-QH", "ITA-146.6-1-QIND", "ITA-146.6-1-QW", "ITA-146.6-1-SURV", "ITA-146.6-2", "ITA-146.6-3.1", "ITA-146.6-4-B", "ITA-146.6-9", "ITA-146.6-13", "ITA-146.6-15", "ITA-146.6-16", "ITA-146.6-17-B", "ITA-146.6-17-C", "ITA-146.6-17-D", "ITA-146.6-17-E", "ITA-198-6", "ITA-198-6.1", "ITA-198-7", "ITA-198-8", "ITA-200", "ITA-202-6", "ITA-204-DO", "ITA-204-ES", "ITA-204-EP", "ITA-204-XS", "ITA-204-IB", "ITA-204-INQI", "ITA-204-NPS", "ITA-204-NQI", "ITA-204-PUCV", "ITA-204-QI", "ITA-204-RP", "ITA-204.1-2", "ITA-204.2-1", "ITA-204.2-1.1", "ITA-204.2-1.2", "ITA-204.2-1.3", "ITA-204.2-1.31", "ITA-204.2-1.32", "ITA-204.2-1.4", "ITA-204.2-1.5", "ITA-204.2-2", "ITA-204.2-3", "ITA-204.2-4", "ITA-207.01-1", "ITA-207.01-1-ADV", "ITA-207.01-1-AR", "ITA-207.01-1-CI", "ITA-207.01-1-DOC", "ITA-207.01-1-DA", "ITA-207.01-1-EQ", "ITA-207.01-1-EFA", "ITA-207.01-1-EFA-A", "ITA-207.01-1-ETA", "ITA-207.01-1-EXP", "ITA-207.01-1-EC", "ITA-207.01-1-NQI", "ITA-207.01-1-PI", "ITA-207.01-1-QI", "ITA-207.01-1-QT", "ITA-207.01-1-RP", "ITA-207.01-1-RPS", "ITA-207.01-1-SD", "ITA-207.01-1-SNQII", "ITA-207.01-1-SWAP", "ITA-207.01-1-TDL", "ITA-207.01-1-TPIB", "ITA-207.01-1-TPP", "ITA-207.01-1-UTCR", "ITA-207.01-1-UTCR-B", "ITA-207.01-2", "ITA-207.01-3", "ITA-207.01-4", "ITA-207.01-6", "ITA-207.01-7", "ITA-207.01-9", "ITA-207.01-11", "ITA-207.01-13", "ITA-207.022", "ITA-207.04-2", "ITA-207.04-3", "ITA-207.04-7", "ITA-207.05-2", "ITA-207.05-2-A", "ITA-207.05-2-B", "ITA-207.05-2-C", "ITA-207.062", "ITA-207.07-1.1"]
 
 def rule_ITA_146_1_ANN : Rule :=
   { id := "ITA-146-1-ANN",
@@ -49,10 +49,11 @@ def rule_ITA_146_1_EI : Rule :=
     kind := .definition,
     actor := "the Act",
     statement := "In s. 146, earned income of a taxpayer for a taxation year is the amount, if any, by which the total of the listed inclusions exceeds the total of the listed reductions. Inclusions: employment, business and rental or royalty income while resident in Canada; amounts under paragraphs 56(1)(b), (c.2), (g) or (o) or subparagraph 56(1)(r)(v) and, for research programs, paragraph 56(1)(n); disability pension amounts under the Canada Pension Plan or a provincial pension plan; qualifying performance income of an amateur athlete trust; Canadian employment and business income while not resident (except income exempt under a tax convention); and, for a taxpayer described in subsection 115(2), the paragraph 115(2)(e) total as modified (except parts already counted under the non-resident inclusion or exempt under a tax convention). Reductions: business and rental losses while resident, amounts deductible under paragraph 60(b) or deducted under paragraph 60(c.2), and business losses in Canada while non-resident. Paragraph (h) is repealed. Income or loss for part of a year is computed as though that period were the whole taxation year. The inclusion and reduction lists are summarised here; the formula carries the two totals as variables.",
-    conditions := ["Inclusion (a): the taxpayer's income (other than an amount described in paragraph 12(1)(z)) for a period in the year throughout which the taxpayer was resident in Canada from an office or employment, a business carried on alone or as an actively engaged partner, or property (rental of real or immovable property, or royalties for a work or invention of which the taxpayer was the author or inventor)", "Inclusion (b): an amount included under paragraph 56(1)(b), (c.2), (g) or (o) or subparagraph 56(1)(r)(v) for a period in the year throughout which the taxpayer was resident in Canada", "Inclusion (b.01): an amount included under paragraph 56(1)(n) for a resident period, in connection with a program that consists primarily of research and does not lead to a diploma or a bachelor, masters, doctoral or equivalent degree", "Inclusion (b.1): an amount received in the year, while resident in Canada, as a disability pension under the Canada Pension Plan or a provincial pension plan", "Inclusion (b.2): the taxpayer's qualifying performance income that is deemed by paragraph 143.1(1.2)(c) to be income of an amateur athlete trust for the year", "Inclusion (c): income for a period in the year throughout which the taxpayer was not resident in Canada from the duties of an office or employment performed in Canada, or a business carried on in Canada, except to the extent exempt under a tax convention or agreement", "Inclusion (d): for a taxpayer described in subsection 115(2), the total that would be determined under paragraph 115(2)(e) if that paragraph were read without reference to subparagraph 115(2)(e)(iv) and subparagraph 115(2)(e)(ii) were read without reference to paragraph 56(1)(n), except any part already counted under (c) or exempt under a tax convention or agreement", "Reduction (e): the taxpayer's loss for a resident period from a business carried on alone or as an actively engaged partner, or from the rental of real or immovable property", "Reduction (f): an amount deductible under paragraph 60(b), or deducted under paragraph 60(c.2), in computing the taxpayer's income for the year", "Reduction (g): the taxpayer's loss for a non-resident period from a business carried on in Canada, alone or as an actively engaged partner", "Income or loss of a taxpayer for any period in a taxation year is computed as though that period were the whole taxation year"],
+    conditions := ["Inclusion (a): the taxpayer's income (other than an amount described in paragraph 12(1)(z)) for a period in the year throughout which the taxpayer was resident in Canada from an office or employment (determined without reference to paragraphs 8(1)(c), 8(1)(m) and 8(1)(m.2)), a business carried on by the taxpayer either alone or as a partner actively engaged in the business, or property (rental of real or immovable property, or royalties for a work or invention of which the taxpayer was the author or inventor)", "Inclusion (b): an amount included under paragraph 56(1)(b), (c.2), (g) or (o) or subparagraph 56(1)(r)(v) for a period in the year throughout which the taxpayer was resident in Canada", "Inclusion (b.01): an amount included under paragraph 56(1)(n) for a resident period, in connection with a program that consists primarily of research and does not lead to a diploma or a bachelor, masters, doctoral or equivalent degree", "Inclusion (b.1): an amount received in the year, while resident in Canada, as a disability pension under the Canada Pension Plan or a provincial pension plan", "Inclusion (b.2): the taxpayer's qualifying performance income that is deemed by paragraph 143.1(1.2)(c) to be income of an amateur athlete trust for the year", "Inclusion (c): income for a period in the year throughout which the taxpayer was not resident in Canada from the duties of an office or employment performed by the taxpayer in Canada (determined without reference to paragraphs 8(1)(c), 8(1)(m) and 8(1)(m.2)), or a business carried on by the taxpayer in Canada, either alone or as a partner actively engaged in the business, except to the extent exempt under a tax convention or agreement", "Inclusion (d): for a taxpayer described in subsection 115(2), the total that would be determined under paragraph 115(2)(e) if that paragraph were read without reference to subparagraph 115(2)(e)(iv) and subparagraph 115(2)(e)(ii) were read without reference to paragraph 56(1)(n), except any part already counted under (c) or exempt under a tax convention or agreement", "Reduction (e): the taxpayer's loss for a resident period from a business carried on alone or as an actively engaged partner, or from the rental of real or immovable property", "Reduction (f): an amount deductible under paragraph 60(b), or deducted under paragraph 60(c.2), in computing the taxpayer's income for the year", "Reduction (g): the taxpayer's loss for a non-resident period from a business carried on in Canada, alone or as an actively engaged partner", "Income or loss of a taxpayer for any period in a taxation year is computed as though that period were the whole taxation year"],
     overrides := [
       { kind := .exception, target := "income exempt from Canadian income tax by a tax convention or agreement with another country", targetEncoded := false, words := "except to the extent that the income is exempt from income tax in Canada by reason of a provision contained in a tax convention or agreement with another country that has the force of law in Canada", note := "Carve-out from inclusion (c)." },
       { kind := .exception, target := "paragraph (c) of this definition and income exempt under a tax convention or agreement", targetEncoded := false, words := "except any part thereof included in the total determined under this definition by reason of paragraph (c) or exempt from income tax in Canada by reason of a provision contained in a tax convention or agreement with another country that has the force of law in Canada", note := "Carve-out from inclusion (d): no double count with (c)." },
+      { kind := .deeming, target := "a period in a taxation year, treated as the whole taxation year", targetEncoded := false, words := "the income or loss of a taxpayer for any period in a taxation year is the taxpayer’s income or loss computed as though that period were the whole taxation year", note := "Applies for the purposes of this definition only." },
     ],
     quote := "earned income of a taxpayer for a taxation year means the amount, if any, by which the total of all amounts each of which is",
     formula := some (Expr.excess (Expr.var "earnedIncomeInclusions") (Expr.var "earnedIncomeReductions")),
@@ -129,7 +130,7 @@ def rule_ITA_146_1_PREM : Rule :=
     quote := "premium means any periodic or other amount paid or payable under a retirement savings plan",
     formula := none,
     amounts := [],
-    defLinks := ["ITA-146-1-RSP", "ITA-146-1-BEN"] }
+    defLinks := ["ITA-146-1-RSP", "ITA-146-1-BEN", "ITA-146.01-1-EXW", "ITA-146.02-1-EXW", "ITA-146.02-1-EP"] }
 
 def rule_ITA_146_1_QI : Rule :=
   { id := "ITA-146-1-QI",
@@ -138,12 +139,12 @@ def rule_ITA_146_1_QI : Rule :=
     kind := .definition,
     actor := "the Act",
     statement := "In s. 146, qualified investment for a trust governed by a registered retirement savings plan means (a) an investment that would be described by paragraphs (a) to (d), (f) and (g) of the definition qualified investment in section 204, read as if it spoke of a trust governed by a registered retirement savings plan and without the words about excluded property, (c) an annuity described in the definition retirement income purchased from a licensed annuities provider, (c.1) and (c.2) two kinds of annuity contract issued by a licensed annuities provider, on the conditions listed, and (d) other investments prescribed by regulation. Paragraph (b) is repealed. The conditions of paragraphs (c.1) and (c.2) are carried in the conditions list.",
-    conditions := ["(a) an investment that would be described by any of paragraphs (a) to (d), (f) and (g) of the definition qualified investment in section 204 if the reference to a trust governed by a deferred profit sharing plan or revoked plan were read as a reference to a trust governed by a registered retirement savings plan and if that definition were read without reference to the words about excluded property in relation to the trust", "(c) an annuity described in the definition retirement income in respect of the annuitant under the plan, if purchased from a licensed annuities provider", "(c.1) a contract for an annuity issued by a licensed annuities provider where the trust is the only person who is or may become entitled to annuity payments under the contract, disregarding later transfer, and the holder has a right to surrender the contract at any time for an amount that would, ignoring reasonable sales and administration charges, approximate the value of funds that could otherwise fund future periodic payments", "(c.2) a contract for an annuity issued by a licensed annuities provider where (i) annual or more frequent periodic payments are or may be made to the holder, (ii) the trust is the only person entitled to annuity payments, (iii) neither the time nor the amount of any payment may vary because of the length of any life other than that of the RRSP annuitant, (iv) the start date is not later than the end of the year in which the RRSP annuitant attains 72 years of age, (v) payments are for the RRSP annuitant's life with either no guaranteed period or one not exceeding 90 years minus the lesser of the annuitant's age and a spouse's or common-law partner's age at the start date, or for a term equal to 90 years minus one of those ages, and (vi) payments are equal or unequal only because of adjustments in accordance with subparagraphs 146(3)(b)(iii) to 146(3)(b)(v) or a uniform reduction on partial surrender", "(d) such other investments as may be prescribed by regulations of the Governor in Council made on the recommendation of the Minister of Finance"],
+    conditions := ["(a) an investment that would be described by any of paragraphs (a) to (d), (f) and (g) of the definition qualified investment in section 204 if the reference to a trust governed by a deferred profit sharing plan or revoked plan were read as a reference to a trust governed by a registered retirement savings plan and if that definition were read without reference to the words about excluded property in relation to the trust", "(c) an annuity described in the definition retirement income in respect of the annuitant under the plan, if purchased from a licensed annuities provider", "(c.1) a contract for an annuity issued by a licensed annuities provider where the trust is the only person who is or may become entitled to annuity payments under the contract, disregarding later transfer, and the holder has a right to surrender the contract at any time for an amount that would, ignoring reasonable sales and administration charges, approximate the value of funds that could otherwise fund future periodic payments", "(c.2) a contract for an annuity issued by a licensed annuities provider where (i) annual or more frequent periodic payments are or may be made to the holder, (ii) the trust is the only person entitled to annuity payments, (iii) neither the time nor the amount of any payment may vary because of the length of any life other than that of the RRSP annuitant, (iv) the start date is not later than the end of the year in which the RRSP annuitant attains 72 years of age, (v) either (A) payments are for the RRSP annuitant's life with either no guaranteed period or a guaranteed period that begins at the start date and does not exceed a term equal to 90 years minus the lesser of (I) the age in whole years at the start date of the RRSP annuitant (determined on the assumption that the RRSP annuitant is alive at the start date) and (II) the age in whole years at the start date of a spouse or common-law partner of the RRSP annuitant (determined on the assumption that a spouse or common-law partner of the RRSP annuitant at the time the contract was acquired is a spouse or common-law partner of the RRSP annuitant at the start date), or (B) payments are for a term equal to 90 years minus the age in whole years described in (I) or the age in whole years described in (II), and (vi) payments are equal or unequal only because of adjustments in accordance with subparagraphs 146(3)(b)(iii) to 146(3)(b)(v) or a uniform reduction on partial surrender", "(d) such other investments as may be prescribed by regulations of the Governor in Council made on the recommendation of the Minister of Finance"],
     overrides := [],
     quote := "qualified investment for a trust governed by a registered retirement savings plan means",
     formula := none,
     amounts := [],
-    defLinks := ["ITA-146-1-RRSP", "ITA-146-1-RI", "ITA-146-1-ANN"] }
+    defLinks := ["ITA-146-1-RRSP", "ITA-146-1-RI", "ITA-146-1-ANN", "ITA-204-QI"] }
 
 def rule_ITA_146_1_RDL : Rule :=
   { id := "ITA-146-1-RDL",
@@ -235,7 +236,7 @@ def rule_ITA_146_1_SCP : Rule :=
     sectionLabel := "146",
     kind := .definition,
     actor := "the Act",
-    statement := "In s. 146, spousal or common-law partner plan, in relation to a taxpayer, means (a) a registered retirement savings plan (i) to which the taxpayer has paid a premium at a time when the taxpayer's spouse or common-law partner was the annuitant, or (ii) that has received a payment or transfer from a registered retirement savings plan or registered retirement income fund that was a spousal or common-law partner plan in relation to the taxpayer, or (b) a registered retirement income fund that has received a payment or transfer from a spousal or common-law partner plan in relation to the taxpayer. The paragraph for \"spousal plan\" is repealed.",
+    statement := "In s. 146, spousal or common-law partner plan, in relation to a taxpayer, means (a) a registered retirement savings plan (i) to which the taxpayer has paid a premium at a time when the taxpayer's spouse or common-law partner was the annuitant, or (ii) that has received a payment or transfer from a registered retirement savings plan or registered retirement income fund that was a spousal or common-law partner plan in relation to the taxpayer, or (b) a registered retirement income fund that has received a payment or transfer from a spousal or common-law partner plan in relation to the taxpayer. The separate definition spousal plan is repealed.",
     conditions := ["(a)(i) a registered retirement savings plan to which the taxpayer has, at a time when the taxpayer's spouse or common-law partner was the annuitant under the plan, paid a premium", "(a)(ii) a registered retirement savings plan that has received a payment out of or a transfer from a registered retirement savings plan or a registered retirement income fund that was a spousal or common-law partner plan in relation to the taxpayer", "(b) a registered retirement income fund that has received a payment out of or a transfer from a spousal or common-law partner plan in relation to the taxpayer"],
     overrides := [],
     quote := "spousal or common-law partner plan , in relation to a taxpayer, means (a) a registered retirement savings plan",
@@ -323,7 +324,7 @@ def rule_ITA_146_4 : Rule :=
     sectionLabel := "146",
     kind := .exemption,
     actor := "a trust governed by a registered retirement savings plan",
-    statement := "No tax is payable under Part I by a trust on its taxable income for a taxation year if, throughout the period in the year during which the trust was in existence, the trust was governed by a registered retirement savings plan. Three exceptions follow in paragraphs (a), (b) and (c), each encoded as its own rule, and subsection 146(10.1) overrides the exemption.",
+    statement := "No tax is payable under Part I (the text says \"this Part\") by a trust on its taxable income for a taxation year if, throughout the period in the year during which the trust was in existence, the trust was governed by a registered retirement savings plan. Three exceptions follow in paragraphs (a), (b) and (c), each encoded as its own rule, and subsection 146(10.1) overrides the exemption.",
     conditions := ["Throughout the period in the year during which the trust was in existence, the trust was governed by a registered retirement savings plan"],
     overrides := [
       { kind := .exception, target := "146(10.1)", targetEncoded := true, words := "Except as provided in subsection 146(10.1)", note := "" },
@@ -342,7 +343,7 @@ def rule_ITA_146_4_A : Rule :=
     sectionLabel := "146",
     kind := .duty,
     actor := "a trust governed by a registered retirement savings plan",
-    statement := "Where the trust has borrowed money (other than money used in carrying on a business) in the year, or has, after June 18, 1971, borrowed such money that it has not repaid before the start of the year, tax is payable under Part I by the trust on its taxable income for the year.",
+    statement := "Where the trust has borrowed money (other than money used in carrying on a business) in the year, or has, after June 18, 1971, borrowed such money that it has not repaid before the start of the year, tax is payable under Part I (the text says \"this Part\") by the trust on its taxable income for the year.",
     conditions := ["The trust has borrowed money (other than money used in carrying on a business) in the year, or has, after June 18, 1971, borrowed money (other than money used in carrying on a business) that it has not repaid before the commencement of the year"],
     overrides := [],
     quote := "if the trust has borrowed money (other than money used in carrying on a business) in the year or has, after June 18, 1971, borrowed money (other than money used in carrying on a business) that it has not repaid before the commencement of the year, tax is payable under this Part by the trust on its taxable income for the year",
@@ -356,7 +357,7 @@ def rule_ITA_146_4_B : Rule :=
     sectionLabel := "146",
     kind := .duty,
     actor := "a trust governed by a registered retirement savings plan",
-    statement := "In a case not described in paragraph (a), if the trust has carried on any business in the year, tax is payable under Part I by the trust on the amount, if any, by which (i) the taxable income the trust would have if it had no income or loss from sources other than the business or businesses exceeds (ii) the portion of that amount that can reasonably be considered income from, or from the disposition of, qualified investments for the trust.",
+    statement := "In a case not described in paragraph (a), if the trust has carried on any business in the year, tax is payable under Part I (the text says \"this Part\") by the trust on the amount, if any, by which (i) the taxable income the trust would have if it had no income or loss from sources other than the business or businesses exceeds (ii) the portion of that amount that can reasonably be considered income from, or from the disposition of, qualified investments for the trust.",
     conditions := ["The case is not described in paragraph 146(4)(a)", "The trust has carried on any business or businesses in the year"],
     overrides := [],
     quote := "in any case not described in paragraph 146(4)(a), if the trust has carried on any business or businesses in the year, tax is payable under this Part by the trust on the amount, if any, by which",
@@ -370,7 +371,7 @@ def rule_ITA_146_4_C : Rule :=
     sectionLabel := "146",
     kind := .duty,
     actor := "a trust governed by a registered retirement savings plan",
-    statement := "If the last annuitant under the plan has died, tax is payable under Part I by the trust on its taxable income for each year after the year following the year in which the last annuitant died.",
+    statement := "If the last annuitant under the plan has died, tax is payable under Part I (the text says \"this Part\") by the trust on its taxable income for each year after the year following the year in which the last annuitant died.",
     conditions := ["The last annuitant under the plan has died"],
     overrides := [],
     quote := "if the last annuitant under the plan has died, tax is payable under this Part by the trust on its taxable income for each year after the year following the year in which the last annuitant died",
@@ -384,13 +385,13 @@ def rule_ITA_146_5 : Rule :=
     sectionLabel := "146",
     kind := .permission,
     actor := "a taxpayer",
-    statement := "A taxpayer may deduct in computing income for a taxation year such amount as the taxpayer claims, not exceeding the lesser of (a) the amount, if any, by which the total of premiums paid by the taxpayer after 1990 and within 60 days after the year end under a registered retirement savings plan of which the taxpayer was annuitant (leaving out the five listed portions) exceeds the amount, if any, by which deductions under subsection 147.3(13.1) exceed premiums deemed by paragraph 147.3(10)(b) or (c) to be paid on pre-1991 transfers from registered pension plans, and (b) the amount, if any, by which the taxpayer's RRSP deduction limit for the year exceeds the total of employer contributions in the year to a pooled registered pension plan in respect of the taxpayer. The formula states the cap on the claim. The variable eligibleRrspPremiums is the paragraph (a) total of premiums after the carve-outs.",
+    statement := "A taxpayer may deduct in computing income for a taxation year such amount as the taxpayer claims, not exceeding the lesser of (a) the amount, if any, by which the total of premiums paid by the taxpayer after 1990 and within 60 days after the year end under a registered retirement savings plan of which the taxpayer was annuitant (leaving out the six listed portions) exceeds the amount, if any, by which deductions under subsection 147.3(13.1) exceed premiums deemed by paragraph 147.3(10)(b) or (c) to be paid on pre-1991 transfers from registered pension plans, and (b) the amount, if any, by which the taxpayer's RRSP deduction limit for the year exceeds the total of employer contributions in the year to a pooled registered pension plan in respect of the taxpayer. The formula states the cap on the claim. The variable eligibleRrspPremiums is the paragraph (a) total of premiums after the carve-outs.",
     conditions := ["The premium was paid by the taxpayer after 1990 and on or before the day that is 60 days after the end of the year, under a registered retirement savings plan under which the taxpayer was the annuitant at the time the premium was paid", "Left out of the paragraph (a) total: the portion deducted in computing income for a preceding taxation year", "Left out: the portion designated for any taxation year for the purposes of paragraph 60(j), 60(j.1) or 60(l)", "Left out: the portion in respect of which the taxpayer received a payment that was deducted under subsection 146(8.2) for a preceding taxation year", "Left out: the portion that was an exempt-income contribution amount (as defined in subsection 147.5(1)) for any taxation year", "Left out: the portion that was deductible under subsection 146(6.1) for any taxation year", "Left out: the portion that would be considered withdrawn as an eligible amount (as defined in subsection 146.01(1) or 146.02(1)) less than 90 days after it was paid, treating earnings as withdrawn before premiums and premiums as withdrawn in the order paid", "Paragraph (a) is further reduced by the amount, if any, by which the total of amounts deducted under subsection 147.3(13.1) for the year or a preceding year exceeds the total of amounts, for transfers before 1991 from registered pension plans, deemed by paragraph 147.3(10)(b) or 147.3(10)(c) to be a premium paid to a registered retirement savings plan"],
     overrides := [],
     quote := "There may be deducted in computing a taxpayer’s income for a taxation year such amount as the taxpayer claims not exceeding the lesser of",
     formula := some (Expr.lesser (Expr.excess (Expr.var "eligibleRrspPremiums") (Expr.excess (Expr.var "section147313Deductions") (Expr.var "section14710DeemedPremiums"))) (Expr.excess (Expr.var "rrspDeductionLimit") (Expr.var "pprpEmployerContributions"))),
     amounts := [],
-    defLinks := ["ITA-146-1-RRSP", "ITA-146-1-ANN", "ITA-146-1-PREM", "ITA-146-1-RDL"] }
+    defLinks := ["ITA-146-1-RRSP", "ITA-146-1-ANN", "ITA-146-1-PREM", "ITA-146-1-RDL", "ITA-146.01-1-EA", "ITA-146.02-1-EA"] }
 
 def rule_ITA_146_5_1 : Rule :=
   { id := "ITA-146-5.1",
@@ -404,7 +405,7 @@ def rule_ITA_146_5_1 : Rule :=
     quote := "There may be deducted in computing a taxpayer’s income for a taxation year such amount as the taxpayer claims not exceeding the lesser of (a) the total of all amounts each of which is a premium paid by the taxpayer after 1990",
     formula := some (Expr.lesser (Expr.var "spousalPremiumsEligible") (Expr.excess (Expr.var "rrspDeductionLimit") (Expr.add (Expr.var "deductedUnderSubsection5") (Expr.var "pprpEmployerContributions")))),
     amounts := [],
-    defLinks := ["ITA-146-1-RRSP", "ITA-146-1-ANN", "ITA-146-1-PREM", "ITA-146-1-RDL", "ITA-146-1-SCP"] }
+    defLinks := ["ITA-146-1-RRSP", "ITA-146-1-ANN", "ITA-146-1-PREM", "ITA-146-1-RDL", "ITA-146-1-SCP", "ITA-146.01-1-EA", "ITA-146.02-1-EA"] }
 
 def rule_ITA_146_5_2 : Rule :=
   { id := "ITA-146-5.2",
@@ -462,7 +463,7 @@ def rule_ITA_146_6_1 : Rule :=
     conditions := ["The portion of the prescribed premium for the particular year was not designated for any taxation year for the purposes of paragraph 60(j), 60(j.1) or 60(l)"],
     overrides := [],
     quote := "There may be deducted in computing a taxpayer’s income for a particular taxation year the total of all amounts each of which is such portion of a prescribed premium for the particular year as was not designated for any taxation year for the purposes of paragraph 60(j), 60(j.1) or 60(l)",
-    formula := some (Expr.var "undesignatedPrescribedPremiums"),
+    formula := none,
     amounts := [],
     defLinks := ["ITA-146-1-PREM"] }
 
@@ -492,7 +493,7 @@ def rule_ITA_146_8 : Rule :=
     quote := "There shall be included in computing a taxpayer’s income for a taxation year the total of all amounts received by the taxpayer in the year as benefits out of or under registered retirement savings plans",
     formula := none,
     amounts := [],
-    defLinks := ["ITA-146-1-BEN", "ITA-146-1-RRSP"] }
+    defLinks := ["ITA-146-1-BEN", "ITA-146-1-RRSP", "ITA-146.01-1-EXW", "ITA-146.02-1-EXW"] }
 
 def rule_ITA_146_8_01 : Rule :=
   { id := "ITA-146-8.01",
@@ -508,7 +509,7 @@ def rule_ITA_146_8_01 : Rule :=
     quote := "such assessments of tax, interest and penalties shall be made as are necessary to give effect to the determination",
     formula := none,
     amounts := [],
-    defLinks := [] }
+    defLinks := ["ITA-146.01-1-DW", "ITA-146.02-1-EA", "ITA-146.01-1-EXW", "ITA-146.02-1-EXW"] }
 
 def rule_ITA_146_8_1 : Rule :=
   { id := "ITA-146-8.1",
@@ -625,8 +626,8 @@ def rule_ITA_146_8_7 : Rule :=
     sectionLabel := "146",
     kind := .applicationGate,
     actor := "the Act",
-    statement := "Subsection 146(8.3) does not apply (a) in respect of a taxpayer at any time during the year the taxpayer died; (b) where the taxpayer or the taxpayer's spouse or common-law partner is a non-resident at the time referred to in that subsection; (c) to amounts paid out of or under an \"amended plan\" to which paragraph 146(12)(a) applied before May 26, 1976; (d) to a payment received in full or partial commutation of a registered retirement income fund or registered retirement savings plan for which a deduction was made under paragraph 60(l), where, if the deduction was for the acquisition of an annuity, the annuity cannot be commuted, and is not commuted, in whole or in part within 3 years after acquisition; or (e) in respect of an amount deemed by subsection 146(8.8) to have been received by an annuitant immediately before the annuitant's death.",
-    conditions := ["(a) in respect of a taxpayer at any time during the year in which the taxpayer died", "(b) in respect of a taxpayer where either the taxpayer or the taxpayer's spouse or common-law partner is a non-resident at the particular time referred to in that subsection", "(c) in respect of amounts paid out of or under a plan referred to in subsection 146(12) as an \"amended plan\" to which paragraph 146(12)(a) applied before May 26, 1976", "(d) to any payment that is received in full or partial commutation of a registered retirement income fund or a registered retirement savings plan and in respect of which a deduction was made under paragraph 60(l) if, where the deduction was in respect of the acquisition of an annuity, the terms of the annuity provide that it cannot be commuted, and it is not commuted, in whole or in part within 3 years after the acquisition", "(e) in respect of an amount that is deemed by subsection 146(8.8) to have been received by an annuitant under a registered retirement savings plan immediately before the annuitant's death"],
+    statement := "Subsection 146(8.3) does not apply (a) in respect of a taxpayer at any time during the year the taxpayer died; (b) where the taxpayer or the taxpayer's spouse or common-law partner is a non-resident at the time referred to in that subsection; (c) to amounts paid out of or under an “amended plan” to which paragraph 146(12)(a) applied before May 26, 1976; (d) to a payment received in full or partial commutation of a registered retirement income fund or registered retirement savings plan for which a deduction was made under paragraph 60(l), where, if the deduction was for the acquisition of an annuity, the annuity cannot be commuted, and is not commuted, in whole or in part within 3 years after acquisition; or (e) in respect of an amount deemed by subsection 146(8.8) to have been received by an annuitant immediately before the annuitant's death.",
+    conditions := ["(a) in respect of a taxpayer at any time during the year in which the taxpayer died", "(b) in respect of a taxpayer where either the taxpayer or the taxpayer's spouse or common-law partner is a non-resident at the particular time referred to in that subsection", "(c) in respect of amounts paid out of or under a plan referred to in subsection 146(12) as an “amended plan” to which paragraph 146(12)(a) applied before May 26, 1976", "(d) to any payment that is received in full or partial commutation of a registered retirement income fund or a registered retirement savings plan and in respect of which a deduction was made under paragraph 60(l) if, where the deduction was in respect of the acquisition of an annuity, the terms of the annuity provide that it cannot be commuted, and it is not commuted, in whole or in part within 3 years after the acquisition", "(e) in respect of an amount that is deemed by subsection 146(8.8) to have been received by an annuitant under a registered retirement savings plan immediately before the annuitant's death"],
     overrides := [
       { kind := .exception, target := "146(8.3)", targetEncoded := true, words := "Subsection 146(8.3) does not apply", note := "Gate on subsection 146(8.3); five cases in which the inclusion does not apply." },
     ],
@@ -702,7 +703,7 @@ def rule_ITA_146_8_93 : Rule :=
     provision := "146(8.93)",
     sectionLabel := "146",
     kind := .applicationGate,
-    actor := "the Minister",
+    actor := "the Act",
     statement := "Subsection (8.92) does not apply if (a) at any time after the annuitant's death, a trust governed by the plan held a non-qualified investment, or (b) the last payment out of or under the plan was made after the end of the year following the year of death. The gate does not operate where the Minister has waived in writing its application to all or any portion of the amount determined under subsection (8.92) for the plan.",
     conditions := ["(a) at any time after the death of the annuitant, a trust governed by the plan held a non-qualified investment", "(b) the last payment out of or under the plan was made after the end of the year following the year in which the annuitant died", "The Minister has not waived in writing the application of subsection 146(8.93) with respect to all or any portion of the amount determined in subsection 146(8.92)"],
     overrides := [
@@ -712,7 +713,7 @@ def rule_ITA_146_8_93 : Rule :=
     quote := "that subsection does not apply if",
     formula := none,
     amounts := [],
-    defLinks := ["ITA-146-1-NQI", "ITA-146-1-ANN", "ITA-146-1-RRSP"] }
+    defLinks := ["ITA-146-1-NQI", "ITA-207.01-1-NQI", "ITA-146-1-ANN", "ITA-146-1-RRSP"] }
 
 def rule_ITA_146_9 : Rule :=
   { id := "ITA-146-9",
@@ -726,7 +727,7 @@ def rule_ITA_146_9 : Rule :=
     quote := "the difference between the fair market value and the consideration, if any, shall be included in computing the income for the taxation year of the annuitant under the plan",
     formula := none,
     amounts := [],
-    defLinks := [] }
+    defLinks := ["ITA-146-1-RRSP", "ITA-146-1-ANN"] }
 
 def rule_ITA_146_10 : Rule :=
   { id := "ITA-146-10",
@@ -738,9 +739,9 @@ def rule_ITA_146_10 : Rule :=
     conditions := ["At any time in a taxation year, a trust governed by a registered retirement savings plan uses or permits to be used any property of the trust as security for a loan"],
     overrides := [],
     quote := "the fair market value of the property at the time it commenced to be so used shall be included in computing the income for the year of the taxpayer who is the annuitant under the plan at that time",
-    formula := some (Expr.var "fmvWhenUsedAsSecurity"),
+    formula := none,
     amounts := [],
-    defLinks := [] }
+    defLinks := ["ITA-146-1-RRSP", "ITA-146-1-ANN"] }
 
 def rule_ITA_146_10_1 : Rule :=
   { id := "ITA-146-10.1",
@@ -754,7 +755,7 @@ def rule_ITA_146_10_1 : Rule :=
     quote := "Where in a taxation year a trust governed by a registered retirement savings plan holds a property that is a non-qualified investment",
     formula := none,
     amounts := [],
-    defLinks := [] }
+    defLinks := ["ITA-146-1-RRSP", "ITA-146-1-NQI"] }
 
 def rule_ITA_146_10_1_A : Rule :=
   { id := "ITA-146-10.1-A",
@@ -768,7 +769,7 @@ def rule_ITA_146_10_1_A : Rule :=
     quote := "tax is payable under this Part by the trust on the amount that its taxable income for the year would be if it had no incomes or losses from sources other than non-qualified investments and no capital gains or losses other than from dispositions of non-qualified investments",
     formula := none,
     amounts := [],
-    defLinks := [] }
+    defLinks := ["ITA-146-1-RRSP", "ITA-146-1-NQI"] }
 
 def rule_ITA_146_10_1_B : Rule :=
   { id := "ITA-146-10.1-B",
@@ -800,7 +801,7 @@ def rule_ITA_146_12 : Rule :=
     quote := "the plan is revised or amended or a new plan is substituted for it, and the plan as revised or amended or the new plan, as the case may be",
     formula := none,
     amounts := [],
-    defLinks := [] }
+    defLinks := ["ITA-146-1-RSP", "ITA-146-1-RRSP"] }
 
 def rule_ITA_146_12_A : Rule :=
   { id := "ITA-146-12-A",
@@ -816,7 +817,7 @@ def rule_ITA_146_12_A : Rule :=
     quote := "the amended plan shall be deemed, for the purposes of this Act, not to be a registered retirement savings plan",
     formula := none,
     amounts := [],
-    defLinks := [] }
+    defLinks := ["ITA-146-1-RRSP"] }
 
 def rule_ITA_146_12_B : Rule :=
   { id := "ITA-146-12-B",
@@ -828,9 +829,9 @@ def rule_ITA_146_12_B : Rule :=
     conditions := ["Subsection 146(12) applies to the plan"],
     overrides := [],
     quote := "shall, in computing the taxpayer’s income for the taxation year that includes that day, include as income received at that time an amount equal to the fair market value of all the property of the plan immediately before that time",
-    formula := some (Expr.var "fmvOfPlanPropertyBeforeAmendment"),
+    formula := none,
     amounts := [],
-    defLinks := [] }
+    defLinks := ["ITA-146-1-ANN", "ITA-146-1-RSP"] }
 
 def rule_ITA_146_13 : Rule :=
   { id := "ITA-146-13",
@@ -838,7 +839,7 @@ def rule_ITA_146_13 : Rule :=
     sectionLabel := "146",
     kind := .definition,
     actor := "the Act",
-    statement := "For the purposes of subsection 146(12), an arrangement under which a right or obligation under a retirement savings plan is released or extinguished (wholly or in part, in exchange or substitution for any right or obligation, or otherwise), other than an arrangement the sole object and legal effect of which is to revise or amend the plan, or under which payment of any amount by way of loan or otherwise is made on the security of a right under a retirement savings plan, is deemed to be a new plan substituted for that retirement savings plan.",
+    statement := "For the purposes of subsection 146(12), an arrangement under which a right or obligation under a retirement savings plan is released or extinguished (wholly or in part, in exchange or substitution for any right or obligation, or otherwise) (other than an arrangement the sole object and legal effect of which is to revise or amend the plan; this exclusion applies to the first limb only), or under which payment of any amount by way of loan or otherwise is made on the security of a right under a retirement savings plan, is deemed to be a new plan substituted for that retirement savings plan.",
     conditions := ["The arrangement releases or extinguishes a right or obligation under a retirement savings plan, other than an arrangement the sole object and legal effect of which is to revise or amend the plan", "Or, under the arrangement, payment of any amount by way of loan or otherwise is made on the security of a right under a retirement savings plan"],
     overrides := [
       { kind := .deeming, target := "the arrangement as a new plan substituted for the retirement savings plan", targetEncoded := false, words := "shall be deemed to be a new plan substituted for that retirement savings plan", note := "Deems the arrangement to be a new plan, for the purposes of subsection 146(12)." },
@@ -846,7 +847,7 @@ def rule_ITA_146_13 : Rule :=
     quote := "an arrangement under which a right or obligation under a retirement savings plan is released or extinguished either wholly or in part",
     formula := none,
     amounts := [],
-    defLinks := [] }
+    defLinks := ["ITA-146-1-RSP"] }
 
 def rule_ITA_146_14 : Rule :=
   { id := "ITA-146-14",
@@ -862,7 +863,7 @@ def rule_ITA_146_14 : Rule :=
     quote := "the amount so paid shall be deemed, for the purposes of this Act, to have been paid in that year as a premium under a registered retirement savings plan",
     formula := none,
     amounts := [],
-    defLinks := [] }
+    defLinks := ["ITA-146-1-PREM", "ITA-146-1-RSP", "ITA-146-1-RRSP"] }
 
 def rule_ITA_146_15 : Rule :=
   { id := "ITA-146-15",
@@ -879,7 +880,7 @@ def rule_ITA_146_15 : Rule :=
     quote := "such part, if any, of the amount so received as may be prescribed shall be deemed, for the purposes of this Act, to have been received in the taxation year otherwise than as a benefit or other payment under a registered retirement savings plan",
     formula := none,
     amounts := [],
-    defLinks := [] }
+    defLinks := ["ITA-146-1-BEN", "ITA-146-1-RRSP"] }
 
 def rule_ITA_146_16 : Rule :=
   { id := "ITA-146-16",
@@ -887,15 +888,15 @@ def rule_ITA_146_16 : Rule :=
     sectionLabel := "146",
     kind := .permission,
     actor := "the issuer of a registered retirement savings plan",
-    statement := "Notwithstanding any other provision in section 146, a registered retirement savings plan may at any time be revised or amended to provide for the payment or transfer, before the maturity of the plan and on behalf of the annuitant (the “transferor”), of any property under it by the issuer to one of four destinations: (a) a registered pension plan for the benefit of the transferor, or a registered retirement savings plan or registered retirement income fund under which the transferor is the annuitant; (a.1) a licensed annuities provider to acquire an advanced life deferred annuity for the transferor; (a.2) a FHSA for the transferor, if subsection (8.3) would not apply to an amount in respect of the property had it been received as a benefit; (b) a registered retirement savings plan or registered retirement income fund under which the transferor's spouse or common-law partner or former spouse or common-law partner is the annuitant, where they are living separate and apart and the transfer is made under a decree, order, judgment or written separation agreement relating to a division of property. Paragraphs (c) to (e) are encoded as separate rules. The local term “transferor” is not encoded as a separate definition.",
-    conditions := ["The payment or transfer is made before the maturity of the plan, on behalf of the annuitant, of property under the plan by its issuer", "The destination is one described in paragraph (a), (a.1), (a.2) or (b)"],
+    statement := "Notwithstanding any other provision in section 146, a registered retirement savings plan may at any time be revised or amended to provide for the payment or transfer, before the maturity of the plan and on behalf of the annuitant (the “transferor”), of any property under it by the issuer to one of four destinations: (a) a registered pension plan for the benefit of the transferor, or a registered retirement savings plan or registered retirement income fund under which the transferor is the annuitant; (a.1) a licensed annuities provider to acquire an advanced life deferred annuity for the transferor; (a.2) a FHSA for the transferor, if subsection (8.3) would not apply to an amount in respect of the property had it been received as a benefit; (b) a registered retirement savings plan or registered retirement income fund under which the transferor's spouse or common-law partner or former spouse or common-law partner is the annuitant, where the transferor and that person are living separate and apart and the payment or transfer is made under a decree, order or judgment of a competent tribunal, or under a written separation agreement, relating to a division of property between them in settlement of rights arising out of, or on the breakdown of, their marriage or common-law partnership. Paragraphs (c) to (e) are encoded as separate rules. The local term “transferor” is not encoded as a separate definition.",
+    conditions := ["The payment or transfer is made before the maturity of the plan, on behalf of the annuitant, of property under the plan by its issuer", "The destination is one described in paragraph (a), (a.1), (a.2) or (b)", "For a transfer to a FHSA under paragraph (a.2): subsection 146(8.3) would not apply to an amount in respect of the property in the case that the property was instead received by the transferor as a benefit out of or under the registered retirement savings plan", "For a transfer under paragraph (b): the transferor and the transferor’s spouse or common-law partner or former spouse or common-law partner are living separate and apart, and the payment or transfer is made under a decree, order or judgment of a competent tribunal, or under a written separation agreement, relating to a division of property between them in settlement of rights arising out of, or on the breakdown of, their marriage or common-law partnership"],
     overrides := [
       { kind := .notwithstanding, target := "this section", targetEncoded := false, words := "Notwithstanding any other provision in this section", note := "Overrides every other provision of section 146." },
     ],
     quote := "a registered retirement savings plan may at any time be revised or amended to provide for the payment or transfer before the maturity of the plan",
     formula := none,
     amounts := [],
-    defLinks := [] }
+    defLinks := ["ITA-146-1-RRSP", "ITA-146-1-ANN", "ITA-146-1-MAT", "ITA-146-1-ISS", "ITA-146.3-1-RRIF", "ITA-146.6-1-FHSA"] }
 
 def rule_ITA_146_16_C : Rule :=
   { id := "ITA-146-16-C",
@@ -939,7 +940,7 @@ def rule_ITA_146_16_E : Rule :=
     quote := "the amount of the payment or transfer shall be deemed not to be a premium paid to that plan by the taxpayer",
     formula := none,
     amounts := [],
-    defLinks := [] }
+    defLinks := ["ITA-146-1-RRSP", "ITA-146-1-PREM"] }
 
 def rule_ITA_146_20 : Rule :=
   { id := "ITA-146-20",
@@ -955,7 +956,7 @@ def rule_ITA_146_20 : Rule :=
     quote := "the amount shall be deemed not to be received by the annuitant or any other person solely because of the crediting or adding",
     formula := none,
     amounts := [],
-    defLinks := [] }
+    defLinks := ["ITA-146-1-RRSP", "ITA-146-1-RSP", "ITA-146-1-ANN"] }
 
 def rule_ITA_146_21 : Rule :=
   { id := "ITA-146-21",
@@ -969,7 +970,7 @@ def rule_ITA_146_21 : Rule :=
     quote := "an amount (other than an amount that is part of a series of periodic payments) is transferred directly from an individual’s account under a specified pension plan",
     formula := none,
     amounts := [],
-    defLinks := [] }
+    defLinks := ["ITA-146-1-RRSP", "ITA-146-1-ANN", "ITA-146.3-1-RRIF"] }
 
 def rule_ITA_146_21_C : Rule :=
   { id := "ITA-146-21-C",
@@ -1013,7 +1014,7 @@ def rule_ITA_146_21_1 : Rule :=
     quote := "a contribution made by an individual to an account of the individual, or of the individual’s spouse or common-law partner, under a specified pension plan is deemed to be a premium paid by the individual to a registered retirement savings plan",
     formula := none,
     amounts := [],
-    defLinks := [] }
+    defLinks := ["ITA-146-1-PREM", "ITA-146-1-RRSP", "ITA-146-1-ANN"] }
 
 def rule_ITA_146_21_2 : Rule :=
   { id := "ITA-146-21.2",
@@ -1029,7 +1030,7 @@ def rule_ITA_146_21_2 : Rule :=
     quote := "an individual’s account under a specified pension plan is deemed to be a registered retirement savings plan under which the individual is the annuitant",
     formula := none,
     amounts := [],
-    defLinks := [] }
+    defLinks := ["ITA-146-1-RRSP", "ITA-146-1-ANN"] }
 
 def rule_ITA_146_21_3 : Rule :=
   { id := "ITA-146-21.3",
@@ -1045,7 +1046,7 @@ def rule_ITA_146_21_3 : Rule :=
     quote := "a payment received by an individual from a specified pension plan is deemed to be a payment received by the individual from a registered retirement savings plan",
     formula := none,
     amounts := [],
-    defLinks := [] }
+    defLinks := ["ITA-146-1-RRSP"] }
 
 def rule_ITA_146_22 : Rule :=
   { id := "ITA-146-22",
@@ -1077,7 +1078,7 @@ def rule_ITA_146_22_A : Rule :=
     quote := "an amount paid by an individual in a taxation year (other than an amount paid in the first 60 days of the year) as a premium is deemed to have been paid at the beginning of the year and not at the time it was actually paid",
     formula := none,
     amounts := [],
-    defLinks := [] }
+    defLinks := ["ITA-146-1-PREM"] }
 
 def rule_ITA_146_22_B : Rule :=
   { id := "ITA-146-22-B",
@@ -1121,7 +1122,7 @@ def rule_ITA_146_01_1_ANN : Rule :=
     quote := "annuitant has the meaning assigned by subsection 146(1)",
     formula := none,
     amounts := [],
-    defLinks := [] }
+    defLinks := ["ITA-146-1-ANN"] }
 
 def rule_ITA_146_01_1_BEN : Rule :=
   { id := "ITA-146.01-1-BEN",
@@ -1135,7 +1136,7 @@ def rule_ITA_146_01_1_BEN : Rule :=
     quote := "benefit has the meaning assigned by subsection 146(1)",
     formula := none,
     amounts := [],
-    defLinks := [] }
+    defLinks := ["ITA-146-1-BEN"] }
 
 def rule_ITA_146_01_1_CD : Rule :=
   { id := "ITA-146.01-1-CD",
@@ -1163,7 +1164,7 @@ def rule_ITA_146_01_1_DW : Rule :=
     quote := "designated withdrawal of an individual is an amount received by the individual, as a benefit out of or under a registered retirement savings plan, pursuant to the individual’s written request in the prescribed form referred to in paragraph (a) of the definition eligible amount",
     formula := none,
     amounts := [],
-    defLinks := ["ITA-146.01-1-EA", "ITA-146.01-1-REA", "ITA-146.01-1-SEA"] }
+    defLinks := ["ITA-146.01-1-EA", "ITA-146.01-1-REA", "ITA-146.01-1-SEA", "ITA-146-1-BEN", "ITA-146-1-RRSP"] }
 
 def rule_ITA_146_01_1_EA : Rule :=
   { id := "ITA-146.01-1-EA",
@@ -1191,7 +1192,7 @@ def rule_ITA_146_01_1_EP : Rule :=
     quote := "excluded premium in respect of an individual means a premium under a registered retirement savings plan where the premium (a) was designated by the individual for the purposes of paragraph 60(j), 60(j.1), 60(j.2) or 60(l), (b) was an amount transferred directly from a FHSA, registered retirement savings plan, registered pension plan, registered retirement income fund or deferred profit sharing plan, (c) was deductible under subsection 146(6.1) in computing the individual’s income for any taxation year, or (d) was deducted in computing the individual’s income for the 1991 taxation year",
     formula := none,
     amounts := [],
-    defLinks := [] }
+    defLinks := ["ITA-146-1-PREM", "ITA-146-1-RRSP"] }
 
 def rule_ITA_146_01_1_EXW : Rule :=
   { id := "ITA-146.01-1-EXW",
@@ -1201,11 +1202,13 @@ def rule_ITA_146_01_1_EXW : Rule :=
     actor := "the Act",
     statement := "An excluded withdrawal of an individual is one of four things: an eligible amount the individual received; a particular amount (not an eligible amount) received while resident in Canada that would be an eligible amount under the stated modified readings and that the individual repays to a registered retirement savings plan in time and in the manner described; a pre-1999 amount (not an eligible amount) that would be an eligible amount under the pre-1999 definition read without paragraphs (c) and (e), where the individual died before the end of the following calendar year after being resident in Canada throughout; or a particular amount (not an eligible amount) received while resident in Canada that would be a regular eligible amount if subsection (2.1) were read without its subparagraph (a)(iii), and that the individual repays within the stated time.",
     conditions := ["Paragraph (a): an eligible amount received by the individual", "Paragraph (b): a particular amount (other than an eligible amount) received while the individual was resident in Canada and in a calendar year, where (i) it would be an eligible amount if the definition regular eligible amount were read without paragraphs (c) and (g) and the definition supplemental eligible amount without paragraphs (d) and (f)", "Paragraph (b)(ii): a payment (other than an excluded premium) equal to the particular amount is made by the individual under a retirement saving plan that is, at the end of the taxation year of the payment, a registered retirement savings plan of which the individual is the annuitant", "Paragraph (b)(iii): the payment is made before the particular time, which is (A) where the individual was not resident in Canada when filing the return for the year of receipt, the earlier of the end of the following calendar year and the time the return was filed; (B) where (A) does not apply and the amount would, but for subclause (2)(c)(ii)(A)(II), be an eligible amount, the end of the second following calendar year; (C) in any other case, the end of the following calendar year", "Paragraph (b)(iv): either (A) if the particular time is before 2000, the payment is made as a repayment of the particular amount to the issuer of the plan from which it was received, no other payment is made as a repayment of it, and the issuer is notified in prescribed form at the time of payment; or (B) the payment is made after 1999 and before the particular time and is designated under that clause, and no other payment, as a repayment of the particular amount in prescribed form filed with the Minister on or before the particular time (or such later time as the Minister accepts)", "Paragraph (c): an amount (other than an eligible amount) received in a calendar year before 1999 that would be an eligible amount if the definition eligible amount, as it applied to amounts received before 1999, were read without paragraphs (c) and (e), where the individual (i) died before the end of the following calendar year, and (ii) was resident in Canada throughout the period from just after receipt to death", "Paragraph (d): a particular amount (other than an eligible amount) received while resident in Canada and in a calendar year, where (i) it would be a regular eligible amount if subsection (2.1) were read without its subparagraph (a)(iii), (ii) a payment (other than an excluded premium) equal to it is made by the individual under a retirement saving plan that is, at the end of the taxation year of the payment, a registered retirement savings plan of which the individual is the annuitant, and (iii) the payment is made before the end of the second calendar year after the calendar year that includes the particular time referred to in subsection (2.1)"],
-    overrides := [],
+    overrides := [
+      { kind := .exception, target := "146.01(2)(c)", targetEncoded := true, words := "but for subclause (2)(c)(ii)(A)(II)", note := "Clause (B) of paragraph (b)(iii): the extended repayment time applies where the amount would be an eligible amount but for that subclause." },
+    ],
     quote := "excluded withdrawal of an individual means (a) an eligible amount received by the individual,",
     formula := none,
     amounts := [],
-    defLinks := ["ITA-146.01-1-EA", "ITA-146.01-1-REA", "ITA-146.01-1-SEA", "ITA-146.01-1-EP"] }
+    defLinks := ["ITA-146.01-1-EA", "ITA-146.01-1-REA", "ITA-146.01-1-SEA", "ITA-146.01-1-EP", "ITA-146-1-BEN", "ITA-146-1-ANN", "ITA-146-1-ISS", "ITA-146-1-RRSP", "ITA-146-1-RSP"] }
 
 def rule_ITA_146_01_1_HBPB : Rule :=
   { id := "ITA-146.01-1-HBPB",
@@ -1233,7 +1236,7 @@ def rule_ITA_146_01_1_ISS : Rule :=
     quote := "issuer has the meaning assigned by subsection 146(1)",
     formula := none,
     amounts := [],
-    defLinks := [] }
+    defLinks := ["ITA-146-1-ISS"] }
 
 def rule_ITA_146_01_1_PP : Rule :=
   { id := "ITA-146.01-1-PP",
@@ -1261,7 +1264,7 @@ def rule_ITA_146_01_1_PREM : Rule :=
     quote := "premium has the meaning assigned by subsection 146(1)",
     formula := none,
     amounts := [],
-    defLinks := [] }
+    defLinks := ["ITA-146-1-PREM"] }
 
 def rule_ITA_146_01_1_QH : Rule :=
   { id := "ITA-146.01-1-QH",
@@ -1284,12 +1287,12 @@ def rule_ITA_146_01_1_REA : Rule :=
     kind := .definition,
     actor := "the Act",
     statement := "A regular eligible amount of an individual is an amount the individual received at a particular time as a benefit out of or under a registered retirement savings plan if nine conditions are all met: a written request in prescribed form naming the qualifying home; a written agreement to acquire or build it made before the particular time; acquisition before the completion date or death before the end of the year that includes it; no acquisition of the home by the individual or the spouse or common-law partner more than 30 days before the particular time; no owner-occupied home for the individual in the stated period; none for the spouse or common-law partner in that period (of the two kinds described); Canadian residence as described; a total of eligible amounts received in the calendar year not above $60,000; and an HBP balance of nil at the beginning of that calendar year.",
-    conditions := ["Paragraph (a): the amount is received under the individual's written request in a prescribed form setting out the location of a qualifying home that the individual has begun, or intends not later than one year after its acquisition to begin, using as a principal place of residence", "Paragraph (b): the individual entered into an agreement in writing before the particular time for the acquisition of the qualifying home or with respect to its construction", "Paragraph (c): the individual (i) acquires the qualifying home (or a replacement property for it) before the completion date in respect of the amount, or (ii) dies before the end of the calendar year that includes that completion date", "Paragraph (d): neither the individual nor the individual's spouse or common-law partner acquired the qualifying home more than 30 days before the particular time", "Paragraph (e): the individual did not have an owner-occupied home in the period that began at the beginning of the fourth preceding calendar year that ended before the particular time and ended on the 31st day before the particular time", "Paragraph (f): the individual's spouse or common-law partner did not, in the paragraph (e) period, have an owner-occupied home (i) that the individual inhabited during the marriage or common-law partnership, or (ii) that was a share of a cooperative housing corporation relating to a housing unit the individual inhabited during the marriage or common-law partnership", "Paragraph (g): the individual (i) acquired the qualifying home before the particular time and is resident in Canada at that time, or (ii) is resident in Canada throughout the period from the particular time to the earlier of the individual's death and the earliest time the individual acquires the qualifying home or a replacement property for it", "Paragraph (h): the total of the amount and all other eligible amounts received by the individual in the calendar year that includes the particular time does not exceed $60,000", "Paragraph (i): the individual's HBP balance at the beginning of the calendar year that includes the particular time is nil"],
+    conditions := ["Paragraph (a): the amount is received under the individual's written request in a prescribed form setting out the location of a qualifying home that the individual has begun, or intends not later than one year after its acquisition by the individual to begin, using as a principal place of residence", "Paragraph (b): the individual entered into an agreement in writing before the particular time for the acquisition of the qualifying home or with respect to its construction", "Paragraph (c): the individual (i) acquires the qualifying home (or a replacement property for it) before the completion date in respect of the amount, or (ii) dies before the end of the calendar year that includes that completion date", "Paragraph (d): neither the individual nor the individual's spouse or common-law partner acquired the qualifying home more than 30 days before the particular time", "Paragraph (e): the individual did not have an owner-occupied home in the period that began at the beginning of the fourth preceding calendar year that ended before the particular time and ended on the 31st day before the particular time", "Paragraph (f): the individual's spouse or common-law partner did not, in the paragraph (e) period, have an owner-occupied home (i) that the individual inhabited during the marriage or common-law partnership, or (ii) that was a share of a cooperative housing corporation relating to a housing unit the individual inhabited during the marriage or common-law partnership", "Paragraph (g): the individual (i) acquired the qualifying home before the particular time and is resident in Canada at that time, or (ii) is resident in Canada throughout the period from the particular time to the earlier of the individual's death and the earliest time the individual acquires the qualifying home or a replacement property for it", "Paragraph (h): the total of the amount and all other eligible amounts received by the individual in the calendar year that includes the particular time does not exceed $60,000", "Paragraph (i): the individual's HBP balance at the beginning of the calendar year that includes the particular time is nil"],
     overrides := [],
     quote := "regular eligible amount of an individual means an amount received at a particular time by the individual as a benefit out of or under a registered retirement savings plan if",
     formula := none,
     amounts := [],
-    defLinks := ["ITA-146.01-1-QH", "ITA-146.01-1-CD", "ITA-146.01-1-RP", "ITA-146.01-1-HBPB", "ITA-146.01-1-EA"] }
+    defLinks := ["ITA-146.01-1-QH", "ITA-146.01-1-CD", "ITA-146.01-1-RP", "ITA-146.01-1-HBPB", "ITA-146.01-1-EA", "ITA-146-1-BEN", "ITA-146-1-RRSP"] }
 
 def rule_ITA_146_01_1_RP : Rule :=
   { id := "ITA-146.01-1-RP",
@@ -1331,7 +1334,7 @@ def rule_ITA_146_01_1_SEA : Rule :=
     quote := "supplemental eligible amount of an individual means an amount received at a particular time by the individual as a benefit out of or under a registered retirement savings plan if",
     formula := none,
     amounts := [],
-    defLinks := ["ITA-146.01-1-SDP", "ITA-146.01-1-QH", "ITA-146.01-1-CD", "ITA-146.01-1-RP", "ITA-146.01-1-HBPB", "ITA-146.01-1-EA"] }
+    defLinks := ["ITA-146.01-1-SDP", "ITA-146.01-1-QH", "ITA-146.01-1-CD", "ITA-146.01-1-RP", "ITA-146.01-1-HBPB", "ITA-146.01-1-EA", "ITA-146-1-BEN", "ITA-146-1-RRSP"] }
 
 def rule_ITA_146_01_2_A : Rule :=
   { id := "ITA-146.01-2-A",
@@ -1455,13 +1458,13 @@ def rule_ITA_146_01_3 : Rule :=
     sectionLabel := "146.01",
     kind := .permission,
     actor := "an individual",
-    statement := "An individual may designate a single amount for a taxation year, in a prescribed form filed with the return of income for the year, if the amount does not exceed the lesser of two figures. The first is the total of all amounts paid by the individual in the year or within 60 days after its end under a retirement savings plan that is a registered retirement savings plan of which the individual is the annuitant (leaving out excluded premiums, repayments to which paragraph (b) or (d) of the definition excluded withdrawal applies, and amounts paid in the first 60 days of the year that can reasonably be considered to have been deducted or designated for the preceding year). The second is the amount, if any, by which the total of all eligible amounts received before the end of the year exceeds the total of amounts designated under this subsection for preceding years and amounts included under subsection 146.01(4) or (5) for preceding years. The formula states that ceiling; the first figure is carried as one variable because its carve-outs are described in words.",
-    conditions := ["The designation is a single amount for the taxation year", "Made in a prescribed form filed with the individual's return of income for the year", "The amount does not exceed the lesser of the paragraph (a) total and the paragraph (b) excess"],
+    statement := "An individual may designate a single amount for a taxation year, in a prescribed form filed with the return of income for the year, if the amount does not exceed the lesser of two figures. The first is the total of all amounts paid by the individual in the year or within 60 days after its end under a retirement savings plan that is, at the end of the year or the following taxation year, a registered retirement savings plan under which the individual is the annuitant (leaving out excluded premiums, repayments to which paragraph (b) or (d) of the definition excluded withdrawal applies, and amounts paid in the first 60 days of the year that can reasonably be considered to have been deducted or designated for the preceding year). The second is the amount, if any, by which the total of all eligible amounts received before the end of the year exceeds the total of amounts designated under this subsection for preceding years and amounts included under subsection 146.01(4) or (5) for preceding years. The formula states that ceiling; the first figure is carried as one variable because its carve-outs are described in words.",
+    conditions := ["The designation is a single amount for the taxation year", "Made in a prescribed form filed with the individual's return of income for the year", "The amount does not exceed the lesser of the paragraph (a) total and the paragraph (b) excess", "The paragraph (a) total leaves out excluded premiums", "The paragraph (a) total leaves out repayments to which paragraph (b) or (d) of the definition excluded withdrawal in subsection (1) applies", "The paragraph (a) total leaves out amounts paid by the individual in the first 60 days of the year that can reasonably be considered to have been deducted in computing the individual's income, or designated under this subsection, for the preceding taxation year", "The paragraph (a) total counts amounts paid by the individual in the year or within 60 days after the end of the year under a retirement savings plan that is at the end of the year or the following taxation year a registered retirement savings plan under which the individual is the annuitant"],
     overrides := [],
     quote := "An individual may designate a single amount for a taxation year in a prescribed form filed with the individual’s return of income for the year if the amount does not exceed the lesser of",
     formula := some (Expr.lesser (Expr.var "hbpRepaymentsPaid") (Expr.excess (Expr.var "hbpEligibleAmountsReceivedByYearEnd") (Expr.add (Expr.var "hbpDesignatedForPrecedingYears") (Expr.var "hbpIncludedForPrecedingYears")))),
     amounts := [],
-    defLinks := ["ITA-146.01-1-EP", "ITA-146.01-1-EXW", "ITA-146.01-1-EA"] }
+    defLinks := ["ITA-146.01-1-EP", "ITA-146.01-1-EXW", "ITA-146.01-1-EA", "ITA-146-1-ANN", "ITA-146-1-RRSP", "ITA-146-1-RSP"] }
 
 def rule_ITA_146_01_4 : Rule :=
   { id := "ITA-146.01-4",
@@ -1485,13 +1488,13 @@ def rule_ITA_146_01_4_1 : Rule :=
     sectionLabel := "146.01",
     kind := .applicationGate,
     actor := "an individual who received an eligible amount with a completion date after 2022 and before 2030",
-    statement := "Where the completion date in respect of an eligible amount received by an individual is after 2022 and before 2030, four parts of subsection (4) are read differently: subparagraphs (a)(i) and (ii) of the description of A gain a third case, where subsection (4.2) applies; paragraph (a) of the description of B turns on whether A, so read, was nil in the preceding year; the reference to the first calendar year in paragraph (b) of the description of D becomes the fourth calendar year; and paragraph (a) of the description of E applies to the year that includes the completion date and the three following years. The replacement wording is quoted in the provision and is not restated here. This kind carries the gate; the four substitutions are recorded as exception edges because no edge kind states a reading substitution.",
+    statement := "Where the completion date in respect of an eligible amount received by an individual is after 2022 and before 2030, four parts of subsection (4) are read differently: subparagraphs (a)(i) and (ii) of the description of A gain a third case, where subsection (4.2) applies; paragraph (a) of the description of B turns on whether A, so read, was nil in the preceding year; the reference to the first calendar year in paragraph (b) of the description of D becomes the fourth calendar year; and paragraph (a) of the description of E applies if the preceding taxation year is the year that includes the completion date or one of the three taxation years immediately following it. The replacement wording is quoted in the provision and is not restated here. This kind carries the gate; the four substitutions are recorded as exception edges because no edge kind states a reading substitution.",
     conditions := ["The completion date in respect of an eligible amount received by the individual is after 2022 and before 2030"],
     overrides := [
       { kind := .exception, target := "146.01(4)", targetEncoded := true, words := "subparagraphs (a)(i) and (ii) of the description of A in subsection (4) are to be read as follows", note := "Reading substitution in the description of A: adds the case where subsection (4.2) applies." },
       { kind := .exception, target := "146.01(4)", targetEncoded := true, words := "paragraph (a) of the description of B in subsection (4) is to be read as follows", note := "Reading substitution in the description of B: nil if A, so read, was nil in the preceding taxation year." },
       { kind := .exception, target := "146.01(4)", targetEncoded := true, words := "the reference to “first calendar year” in paragraph (b) of the description of D in subsection (4) is to be read as a reference to “fourth calendar year”", note := "Reading substitution in the description of D." },
-      { kind := .exception, target := "146.01(4)", targetEncoded := true, words := "paragraph (a) of the description of E in subsection (4) is to be read as follows", note := "Reading substitution in the description of E: the year that includes the completion date and the three following years." },
+      { kind := .exception, target := "146.01(4)", targetEncoded := true, words := "paragraph (a) of the description of E in subsection (4) is to be read as follows", note := "Reading substitution in the description of E: the test runs on the preceding taxation year, which must be the year that includes the completion date or one of the three taxation years immediately following it." },
     ],
     quote := "If the completion date in respect of an eligible amount received by an individual is after 2022 and before 2030",
     formula := none,
@@ -1617,7 +1620,7 @@ def rule_ITA_146_02_1_ANN : Rule :=
     quote := "annuitant has the meaning assigned by subsection 146(1)",
     formula := none,
     amounts := [],
-    defLinks := [] }
+    defLinks := ["ITA-146-1-ANN"] }
 
 def rule_ITA_146_02_1_BEN : Rule :=
   { id := "ITA-146.02-1-BEN",
@@ -1631,7 +1634,7 @@ def rule_ITA_146_02_1_BEN : Rule :=
     quote := "benefit has the meaning assigned by subsection 146(1)",
     formula := none,
     amounts := [],
-    defLinks := [] }
+    defLinks := ["ITA-146-1-BEN"] }
 
 def rule_ITA_146_02_1_EA : Rule :=
   { id := "ITA-146.02-1-EA",
@@ -1645,7 +1648,7 @@ def rule_ITA_146_02_1_EA : Rule :=
     quote := "eligible amount of an individual means a particular amount received at a particular time in a calendar year by the individual as a benefit out of or under a registered retirement savings plan if",
     formula := none,
     amounts := [],
-    defLinks := ["ITA-146.02-1-FTS", "ITA-146.02-1-QEP", "ITA-146.02-1-RPD", "ITA-146.02-1-PP"] }
+    defLinks := ["ITA-146.02-1-FTS", "ITA-146.02-1-QEP", "ITA-146.02-1-RPD", "ITA-146.02-1-PP", "ITA-146-1-BEN", "ITA-146-1-RRSP"] }
 
 def rule_ITA_146_02_1_EP : Rule :=
   { id := "ITA-146.02-1-EP",
@@ -1659,7 +1662,7 @@ def rule_ITA_146_02_1_EP : Rule :=
     quote := "excluded premium of an individual means a premium that (a) was designated by the individual for the purpose of paragraph 60(j), (j.1) or (l) or subsection 146.01(3);",
     formula := none,
     amounts := [],
-    defLinks := ["ITA-146.01-1-EXW"] }
+    defLinks := ["ITA-146.01-1-EXW", "ITA-146-1-PREM"] }
 
 def rule_ITA_146_02_1_EXW : Rule :=
   { id := "ITA-146.02-1-EXW",
@@ -1673,7 +1676,7 @@ def rule_ITA_146_02_1_EXW : Rule :=
     quote := "excluded withdrawal of an individual means (a) an eligible amount received by the individual; or",
     formula := none,
     amounts := [],
-    defLinks := ["ITA-146.02-1-EA", "ITA-146.02-1-EP"] }
+    defLinks := ["ITA-146.02-1-EA", "ITA-146.02-1-EP", "ITA-146-1-ANN", "ITA-146-1-RRSP", "ITA-146-1-RSP"] }
 
 def rule_ITA_146_02_1_FTS : Rule :=
   { id := "ITA-146.02-1-FTS",
@@ -1681,7 +1684,7 @@ def rule_ITA_146_02_1_FTS : Rule :=
     sectionLabel := "146.02",
     kind := .definition,
     actor := "the Act",
-    statement := "A full-time student in a taxation year includes an individual to whom subsection 118.6(3) applies for the purpose of computing tax payable under Part I for the year or the following taxation year.",
+    statement := "A full-time student in a taxation year includes an individual to whom subsection 118.6(3) applies for the purpose of computing tax payable under Part I (the text says \"this Part\") for the year or the following taxation year.",
     conditions := ["Subsection 118.6(3) applies to the individual for the purpose of computing tax payable under this Part for the year or the following taxation year"],
     overrides := [],
     quote := "full-time student in a taxation year includes an individual to whom subsection 118.6(3) applies for the purpose of computing tax payable under this Part for the year or the following taxation year",
@@ -1729,7 +1732,7 @@ def rule_ITA_146_02_1_PREM : Rule :=
     quote := "premium has the meaning assigned by subsection 146(1)",
     formula := none,
     amounts := [],
-    defLinks := [] }
+    defLinks := ["ITA-146-1-PREM"] }
 
 def rule_ITA_146_02_1_QEP : Rule :=
   { id := "ITA-146.02-1-QEP",
@@ -1781,13 +1784,13 @@ def rule_ITA_146_02_3 : Rule :=
     sectionLabel := "146.02",
     kind := .permission,
     actor := "an individual",
-    statement := "An individual may designate a single amount for a taxation year, in prescribed form filed with the return of income for the year, if the amount does not exceed the lesser of (a) the total of all amounts paid by the individual in the year or within 60 days after its end under a retirement savings plan that is a registered retirement savings plan of which the individual is the annuitant (leaving out excluded premiums, repayments to which paragraph (b) of the definition excluded withdrawal applies, and amounts paid in the first 60 days of the year that can reasonably be considered to have been deducted or designated for the preceding year) and (b) the individual's LLP balance at the end of the year. The formula states that ceiling; figure (a) is carried as one variable because its carve-outs are described in words.",
-    conditions := ["The designation is a single amount for the taxation year", "Made in prescribed form filed with the individual's return of income for the year", "The amount does not exceed the lesser of the paragraph (a) total and the individual's LLP balance at the end of the year"],
+    statement := "An individual may designate a single amount for a taxation year, in prescribed form filed with the return of income for the year, if the amount does not exceed the lesser of (a) the total of all amounts paid by the individual in the year or within 60 days after its end under a retirement savings plan that is, at the end of the year or the following taxation year, a registered retirement savings plan under which the individual is the annuitant (leaving out excluded premiums, repayments to which paragraph (b) of the definition excluded withdrawal applies, and amounts paid in the first 60 days of the year that can reasonably be considered to have been deducted or designated for the preceding year) and (b) the individual's LLP balance at the end of the year. The formula states that ceiling; figure (a) is carried as one variable because its carve-outs are described in words.",
+    conditions := ["The designation is a single amount for the taxation year", "Made in prescribed form filed with the individual's return of income for the year", "The amount does not exceed the lesser of the paragraph (a) total and the individual's LLP balance at the end of the year", "The paragraph (a) total leaves out excluded premiums", "The paragraph (a) total leaves out repayments to which paragraph (b) of the definition excluded withdrawal in subsection (1) applies (paragraph (b) only)", "The paragraph (a) total leaves out amounts paid by the individual in the first 60 days of the year that can reasonably be considered to have been deducted in computing the individual's income, or designated under this subsection, for the preceding taxation year", "The paragraph (a) total counts amounts paid by the individual in the year or within 60 days after the end of the year under a retirement savings plan that is at the end of the year or the following taxation year a registered retirement savings plan under which the individual is the annuitant"],
     overrides := [],
     quote := "An individual may designate a single amount for a taxation year in prescribed form filed with the individual’s return of income for the year if the amount does not exceed the lesser of",
     formula := some (Expr.lesser (Expr.var "llpRepaymentsPaid") (Expr.var "llpBalanceAtYearEnd")),
     amounts := [],
-    defLinks := ["ITA-146.02-1-EP", "ITA-146.02-1-EXW", "ITA-146.02-1-LLPB"] }
+    defLinks := ["ITA-146.02-1-EP", "ITA-146.02-1-EXW", "ITA-146.02-1-LLPB", "ITA-146-1-ANN", "ITA-146-1-RRSP", "ITA-146-1-RSP"] }
 
 def rule_ITA_146_02_4 : Rule :=
   { id := "ITA-146.02-4",
@@ -2049,7 +2052,7 @@ def rule_ITA_146_1_1_QI : Rule :=
     quote := "a contract for an annuity issued by a licensed annuities provider where",
     formula := none,
     amounts := [],
-    defLinks := ["ITA-146.1-1-RESP"] }
+    defLinks := ["ITA-146.1-1-RESP", "ITA-204-QI"] }
 
 def rule_ITA_146_1_1_QEP : Rule :=
   { id := "ITA-146.1-1-QEP",
@@ -2174,7 +2177,7 @@ def rule_ITA_146_1_1_2 : Rule :=
     provision := "146.1(1.2)",
     sectionLabel := "146.1",
     kind := .permission,
-    actor := "the promoter of an RESP",
+    actor := "the RESP",
     statement := "If an election is made under subsection (1.1) and the promoter files it with the Minister without delay, then, despite paragraph (2)(d.1) and any terms of the RESP that paragraph requires, an accumulated income payment under the RESP may be made to the RDSP.",
     conditions := ["An election is made under subsection (1.1)", "The election is filed by the promoter of the RESP with the Minister without delay"],
     overrides := [
@@ -2332,7 +2335,7 @@ def rule_ITA_146_1_5 : Rule :=
     sectionLabel := "146.1",
     kind := .exemption,
     actor := "a trust governed by an RESP",
-    statement := "No tax is payable under Part I by a trust governed by a RESP on its taxable income for a taxation year. If the trust holds, at any time in the year, one or more properties that are not qualified investments for it, tax is payable on the amount that would be its taxable income if it had no income or losses from other sources and no capital gains or losses other than on dispositions of those properties; for that purpose income includes dividends described in section 83, taxable capital gains and allowable capital losses equal the capital gains and losses, and income is computed without reference to subsection 104(6). The computation is carried in prose.",
+    statement := "No tax is payable under Part I (the text says \"this Part\") by a trust governed by a RESP on its taxable income for a taxation year. If the trust holds, at any time in the year, one or more properties that are not qualified investments for it, tax is payable on the amount that would be its taxable income if it had no income or losses from other sources and no capital gains or losses other than on dispositions of those properties; for that purpose income includes dividends described in section 83, taxable capital gains and allowable capital losses equal the capital gains and losses, and income is computed without reference to subsection 104(6). The computation is carried in prose.",
     conditions := ["The trust is governed by a RESP", "The exemption covers the trust's taxable income for a taxation year", "Exception: at any time in the taxation year the trust holds one or more properties that are not qualified investments for the trust", "Where the exception applies, tax is payable on the amount that would be the trust's taxable income if it had no income or losses from sources other than those properties, and no capital gains or capital losses other than from dispositions of those properties", "Paragraph (a): income includes dividends described in section 83", "Paragraph (b): the trust’s taxable capital gain or allowable capital loss from the disposition of a property is equal to its capital gain or capital loss, as the case may be, from the disposition", "Paragraph (c): the trust’s income is computed without reference to subsection 104(6)"],
     overrides := [
       { kind := .exception, target := "the exemption from tax under this Part", targetEncoded := false, words := "except that, if at any time in the taxation year, it holds one or more properties that are not qualified investments for the trust, tax is payable under this Part by the trust", note := "Tax is payable on the non-qualified-investment amount only." },
@@ -2397,7 +2400,7 @@ def rule_ITA_146_1_7 : Rule :=
     kind := .duty,
     actor := "an individual",
     statement := "There shall be included in computing an individual's income for a taxation year the total of all educational assistance payments paid out of registered education savings plans to or for the individual in the year that exceeds the total of all excluded amounts in respect of those plans and the individual for the year. The text can be read as including the total only if it exceeds the excluded amounts, or as including the excess; the formula is not typed. The computation is carried in prose.",
-    conditions := ["Educational assistance payments are paid out of registered education savings plans to or for the individual in the year", "Only the part of the total that exceeds the total of all excluded amounts in respect of those plans and the individual for the year is caught"],
+    conditions := ["Educational assistance payments are paid out of registered education savings plans to or for the individual in the year", "The total of the educational assistance payments paid out of registered education savings plans to or for the individual in the year exceeds the total of all excluded amounts in respect of those plans and the individual for the year"],
     overrides := [],
     quote := "There shall be included in computing an individual’s income for a taxation year the total of all educational assistance payments paid out of registered education savings plans to or for the individual in the year that exceeds the total of all excluded amounts in respect of those plans and the individual for the year",
     formula := none,
@@ -2584,13 +2587,13 @@ def rule_ITA_146_3_1_DB : Rule :=
     sectionLabel := "146.3",
     kind := .definition,
     actor := "the Act",
-    statement := "Defines designated benefit of an individual in respect of a registered retirement income fund as the total of (a) amounts paid out of or under the fund after the death of the last annuitant to that annuitant's legal representative that would have been refunds of premiums had they been paid to the individual (if the fund were an RRSP that had not matured before the death) and that the legal representative and the individual jointly designate in prescribed form filed with the Minister, and (b) amounts paid out of or under the fund after the last annuitant's death to the individual that would be refunds of premiums had the fund been an RRSP that had not matured before the death. 'Refunds of premiums' takes the meaning assigned by subsection 146(1), defined in another batch.",
+    statement := "Defines designated benefit of an individual in respect of a registered retirement income fund as the total of (a) amounts paid out of or under the fund after the death of the last annuitant to that annuitant's legal representative that would have been refunds of premiums had they been paid to the individual (if the fund were an RRSP that had not matured before the death) and that the legal representative and the individual jointly designate in prescribed form filed with the Minister, and (b) amounts paid out of or under the fund after the last annuitant's death to the individual that would be refunds of premiums had the fund been an RRSP that had not matured before the death. In paragraph (a), 'refunds of premiums' has the meaning assigned by subsection 146(1); paragraph (b) uses the term with no such direction.",
     conditions := ["Paragraph (a)(i): paid to the legal representative of the last annuitant after that annuitant's death, as would have been refunds of premiums had they been paid to the individual, if the fund were an RRSP that had not matured before the death", "Paragraph (a)(ii): designated jointly by the legal representative and the individual in prescribed form filed with the Minister", "Paragraph (b): paid to the individual after the last annuitant's death and would be refunds of premiums had the fund been an RRSP that had not matured before the death"],
     overrides := [],
     quote := "designated benefit of an individual in respect of a registered retirement income fund means the total of (a) such amounts paid out of or under the fund after the death of the last annuitant thereunder to the legal representative of that annuitant",
     formula := none,
     amounts := [],
-    defLinks := ["ITA-146.3-1-RRIF"] }
+    defLinks := ["ITA-146.3-1-RRIF", "ITA-146-1-ROP"] }
 
 def rule_ITA_146_3_1_MIN : Rule :=
   { id := "ITA-146.3-1-MIN",
@@ -2635,7 +2638,7 @@ def rule_ITA_146_3_1_QI : Rule :=
     quote := "qualified investment for a trust governed by a registered retirement income fund means (a) an investment that would be described by any of paragraphs (a) to (d), (f) and (g) of the definition qualified investment in section 204",
     formula := none,
     amounts := [],
-    defLinks := ["ITA-146.3-1-RRIF", "ITA-146.3-1-RIF"] }
+    defLinks := ["ITA-146.3-1-RRIF", "ITA-146.3-1-RIF", "ITA-204-QI"] }
 
 def rule_ITA_146_3_1_RRIF : Rule :=
   { id := "ITA-146.3-1-RRIF",
@@ -2746,7 +2749,7 @@ def rule_ITA_146_3_2 : Rule :=
     kind := .prohibition,
     actor := "the Minister",
     statement := "The Minister shall not accept a retirement income fund of an individual for registration unless, in the Minister's opinion, the listed conditions are complied with. Paragraphs (a) to (d), (f) and (h) are carried in the conditions (paragraph (g) is repealed). Paragraph (e) requires a transfer on the annuitant's direction, other than of property that must be retained under paragraph (e.1) or (e.2). Paragraphs (e.1) and (e.2), the retention rules, are encoded as ITA-146.3-2-E1 and ITA-146.3-2-E2.",
-    conditions := ["Paragraph (a): the fund provides that the carrier shall make only those payments described in paragraphs (d) and (e), the definition retirement income fund in subsection (1), and subsections (14) and (14.1)", "Paragraph (b): the fund provides that payments under it may not be assigned in whole or in part", "Paragraph (c): if the carrier is a depositary referred to in section 146, the fund provides that (i) the carrier has no right of offset against the property held in connection with the fund for any debt owing to the carrier, and (ii) that property cannot be pledged, assigned or alienated as security for a loan or for any purpose other than making the payments described in paragraph (a)", "Paragraph (d): the fund provides that, except where the annuitant's spouse or common-law partner becomes the annuitant, the carrier shall, on the annuitant's death, distribute the property held in connection with the fund, or an amount equal to its value at that time", "Paragraph (e): the fund provides that, at the annuitant's direction, the carrier shall transfer all or part of the property held in connection with the fund, or an amount equal to its value at the time of the direction, with all information necessary for the continuance of the fund, to a person who has agreed to be the carrier of another registered retirement income fund of the annuitant, other than property required to be retained under paragraph (e.1) or (e.2)", "Paragraph (e.1): see ITA-146.3-2-E1", "Paragraph (e.2): see ITA-146.3-2-E2", "Paragraph (f): the fund provides that the carrier shall not accept property as consideration other than property transferred from (i) an RRSP of the individual, (ii) another RRIF of the individual, (iii) the individual, to the extent the consideration was an amount described in subparagraph 60(l)(v), (iv) a RRIF or RRSP of the individual's spouse, common-law partner or former spouse or former common-law partner under a decree, order, judgment or written separation agreement on a division of property, (iv.1) a deferred profit sharing plan in accordance with subsection 147(19), (v) a registered pension plan of which the individual is a member, (vi) a registered pension plan in accordance with subsection 147.3(5) or (7), (vii) a specified pension plan in circumstances to which subsection 146(21) applies, (viii) a pooled registered pension plan in accordance with subsection 147.5(21), (ix) an advanced life deferred annuity under which the individual is the annuitant, if the transfer is a refund described under paragraph (g) of the definition advanced life deferred annuity in subsection 146.5(1), or (x) a FHSA in accordance with subsection 146.6(7)", "Paragraph (h): the fund in all other respects complies with regulations of the Governor in Council made on the recommendation of the Minister of Finance"],
+    conditions := ["Paragraph (a): the fund provides that the carrier shall make only those payments described in paragraphs (d) and (e), the definition retirement income fund in subsection (1), and subsections (14) and (14.1)", "Paragraph (b): the fund provides that payments under it may not be assigned in whole or in part", "Paragraph (c): if the carrier is a depositary referred to in section 146, the fund provides that (i) the carrier has no right of offset as regards the property held in connection with the fund in respect of any debt or obligation owing to the carrier, and (ii) that property cannot be pledged, assigned or alienated as security for a loan or for any purpose other than making the payments described in paragraph (a)", "Paragraph (d): the fund provides that, except where the annuitant's spouse or common-law partner becomes the annuitant, the carrier shall, on the annuitant's death, distribute the property held in connection with the fund, or an amount equal to its value at that time", "Paragraph (e): the fund provides that, at the annuitant's direction, the carrier shall transfer all or part of the property held in connection with the fund, or an amount equal to its value at the time of the direction, with all information necessary for the continuance of the fund, to a person who has agreed to be the carrier of another registered retirement income fund of the annuitant, other than property required to be retained under paragraph (e.1) or (e.2)", "Paragraph (e.1): see ITA-146.3-2-E1", "Paragraph (e.2): see ITA-146.3-2-E2", "Paragraph (f): the fund provides that the carrier shall not accept property as consideration other than property transferred from (i) an RRSP of the individual, (ii) another RRIF of the individual, (iii) the individual to the extent only that the amount of the consideration was an amount described in subparagraph 60(l)(v), (iv) a registered retirement income fund or registered retirement savings plan of the individual’s spouse or common-law partner or former spouse or common-law partner under a decree, order or judgment of a competent tribunal, or under a written separation agreement, relating to a division of property between the individual and the individual’s spouse or common-law partner or former spouse or common-law partner in settlement of rights arising out of, or on the breakdown of, their marriage or common-law partnership, (iv.1) a deferred profit sharing plan in accordance with subsection 147(19), (v) a registered pension plan of which the individual is a member, (vi) a registered pension plan in accordance with subsection 147.3(5) or (7), (vii) a specified pension plan in circumstances to which subsection 146(21) applies, (viii) a pooled registered pension plan in accordance with subsection 147.5(21), (ix) an advanced life deferred annuity under which the individual is the annuitant, if the transfer is a refund described under paragraph (g) of the definition advanced life deferred annuity in subsection 146.5(1), or (x) a FHSA in accordance with subsection 146.6(7)", "Paragraph (h): the fund in all other respects complies with regulations of the Governor in Council made on the recommendation of the Minister of Finance"],
     overrides := [
       { kind := .exception, target := "146.3(2)(e.1)", targetEncoded := true, words := "other than property required to be retained in accordance with the provision described in paragraph 146.3(2)(e.1) or 146.3(2)(e.2)", note := "Carve-out from the transfer requirement in paragraph (e): property that must be retained under paragraph (e.1) is not transferred." },
       { kind := .exception, target := "146.3(2)(e.2)", targetEncoded := true, words := "other than property required to be retained in accordance with the provision described in paragraph 146.3(2)(e.1) or 146.3(2)(e.2)", note := "" },
@@ -2754,7 +2757,7 @@ def rule_ITA_146_3_2 : Rule :=
     quote := "The Minister shall not accept for registration for the purposes of this Act any retirement income fund of an individual unless, in the Minister’s opinion, the following conditions are complied with",
     formula := none,
     amounts := [],
-    defLinks := ["ITA-146.3-1-RIF", "ITA-146.3-1-CAR", "ITA-146.3-1-ANN", "ITA-146.3-1-PHC", "ITA-146.3-1-RRIF"] }
+    defLinks := ["ITA-146.3-1-RIF", "ITA-146.3-1-CAR", "ITA-146.3-1-ANN", "ITA-146.3-1-PHC", "ITA-146.3-1-RRIF", "ITA-146-1-RRSP"] }
 
 def rule_ITA_146_3_2_E1 : Rule :=
   { id := "ITA-146.3-2-E1",
@@ -2800,7 +2803,7 @@ def rule_ITA_146_3_3 : Rule :=
     quote := "no tax is payable under this Part by a trust on the taxable income of the trust for a taxation year if, throughout the period in the year during which the trust was in existence, the trust was governed by a registered retirement income fund of an individual",
     formula := none,
     amounts := [],
-    defLinks := ["ITA-146.3-1-RRIF"] }
+    defLinks := ["ITA-146.3-1-RRIF", "ITA-146-1-RRSP", "ITA-146-1-ANN"] }
 
 def rule_ITA_146_3_3_D : Rule :=
   { id := "ITA-146.3-3-D",
@@ -2872,7 +2875,7 @@ def rule_ITA_146_3_5 : Rule :=
     quote := "There shall be included in computing the income of a taxpayer for a taxation year all amounts received by the taxpayer in the year out of or under a registered retirement income fund other than the portion thereof that can reasonably be regarded as",
     formula := none,
     amounts := [],
-    defLinks := ["ITA-146.3-1-RRIF"] }
+    defLinks := ["ITA-146.3-1-RRIF", "ITA-146-1-TPA", "ITA-146-1-RRSP"] }
 
 def rule_ITA_146_3_5_1 : Rule :=
   { id := "ITA-146.3-5.1",
@@ -2886,7 +2889,7 @@ def rule_ITA_146_3_5_1 : Rule :=
     quote := "there shall be included at that time in computing the taxpayer’s income for the year an amount equal to the least of (a) the total of all amounts each of which is a premium (within the meaning assigned by subsection 146(1)) paid by the taxpayer in the year or in one of the two immediately preceding taxation years to a registered retirement savings plan under which the taxpayer’s spouse or common-law partner was the annuitant (within the meaning assigned by subsection 146(1)) at the time the premium was paid, (b) the particular amount, and (c) the amount, if any, by which",
     formula := some (Expr.lesser (Expr.lesser (Expr.var "premiumsPaidToSpousalRrspInYearAndTwoPrecedingYears") (Expr.var "particularAmount")) (Expr.excess (Expr.var "amountsRequiredInSpouseIncomeForYear") (Expr.var "minimumAmountForYear"))),
     amounts := [],
-    defLinks := ["ITA-146.3-1-RRIF", "ITA-146.3-1-MIN"] }
+    defLinks := ["ITA-146.3-1-RRIF", "ITA-146.3-1-MIN", "ITA-146-1-PREM", "ITA-146-1-SCP", "ITA-146-1-ANN", "ITA-146-1-RRSP"] }
 
 def rule_ITA_146_3_5_3 : Rule :=
   { id := "ITA-146.3-5.3",
@@ -2902,7 +2905,7 @@ def rule_ITA_146_3_5_3 : Rule :=
     quote := "such a premium or part thereof paid by the taxpayer at any time shall be deemed to have been included in computing the taxpayer’s income by virtue of that subsection before premiums or parts thereof paid by the taxpayer after that time",
     formula := none,
     amounts := [],
-    defLinks := [] }
+    defLinks := ["ITA-146-1-PREM"] }
 
 def rule_ITA_146_3_5_4_A : Rule :=
   { id := "ITA-146.3-5.4-A",
@@ -2918,7 +2921,7 @@ def rule_ITA_146_3_5_4_A : Rule :=
     quote := "the premium or part thereof, as the case may be, shall, for the purposes of subsections 146.3(5.1) and 146(8.3) after that time, be deemed not to have been a premium paid to a registered retirement savings plan under which the taxpayer’s spouse was the annuitant",
     formula := none,
     amounts := [],
-    defLinks := [] }
+    defLinks := ["ITA-146-1-PREM", "ITA-146-1-RRSP", "ITA-146-1-ANN"] }
 
 def rule_ITA_146_3_5_4_B : Rule :=
   { id := "ITA-146.3-5.4-B",
@@ -2930,7 +2933,7 @@ def rule_ITA_146_3_5_4_B : Rule :=
     conditions := ["In respect of an amount required at any time in a taxation year to be included in computing the income of the taxpayer's spouse, all or part of a premium has, by reason of subsection 146.3(5.1), been included in computing the taxpayer's income for the year"],
     overrides := [],
     quote := "an amount equal to the premium or part thereof, as the case may be, may be deducted in computing the income of the spouse for the year",
-    formula := some (Expr.var "premiumIncludedInTaxpayerIncomeUnder5_1"),
+    formula := none,
     amounts := [],
     defLinks := [] }
 
@@ -2948,7 +2951,7 @@ def rule_ITA_146_3_5_5 : Rule :=
     quote := "Subsection 146.3(5.1) does not apply (a) in respect of a taxpayer at any time during the year in which the taxpayer dies; (b) in respect of a taxpayer where either the taxpayer or the annuitant is a non-resident at the particular time referred to in that subsection",
     formula := none,
     amounts := [],
-    defLinks := ["ITA-146.3-1-RRIF", "ITA-146.3-1-ANN"] }
+    defLinks := ["ITA-146.3-1-RRIF", "ITA-146.3-1-ANN", "ITA-146-1-RRSP"] }
 
 def rule_ITA_146_3_6 : Rule :=
   { id := "ITA-146.3-6",
@@ -2962,7 +2965,7 @@ def rule_ITA_146_3_6 : Rule :=
       { kind := .deeming, target := "receipt by the last annuitant, immediately before death, of an amount out of or under the fund equal to the fair market value of the fund's property at death", targetEncoded := false, words := "that annuitant shall be deemed to have received, immediately before death, an amount out of or under a registered retirement income fund equal to the fair market value of the property of the fund at the time of the death", note := "Deems a receipt on death." },
     ],
     quote := "that annuitant shall be deemed to have received, immediately before death, an amount out of or under a registered retirement income fund equal to the fair market value of the property of the fund at the time of the death",
-    formula := some (Expr.var "fairMarketValueOfFundPropertyAtDeath"),
+    formula := none,
     amounts := [],
     defLinks := ["ITA-146.3-1-RRIF", "ITA-146.3-1-ANN"] }
 
@@ -2992,7 +2995,7 @@ def rule_ITA_146_3_6_1_B : Rule :=
     conditions := ["A designated benefit of an individual in respect of a registered retirement income fund is received by the legal representative of the last annuitant under the fund"],
     overrides := [
       { kind := .deeming, target := "receipt of the designated benefit by any person other than the individual", targetEncoded := false, words := "except for the purpose of the definition designated benefit in subsection 146.3(1), not to be received out of or under the fund by any other person", note := "Deems that no other person received the benefit, except for the definition designated benefit." },
-      { kind := .exception, target := "146.3(1)", targetEncoded := true, words := "except for the purpose of the definition designated benefit in subsection 146.3(1)", note := "The deeming in paragraph (b) does not operate for the definition designated benefit (see ITA-146.3-1-DB)." },
+      { kind := .exception, target := "146.3(1)", targetEncoded := true, words := "except for the purpose of the definition designated benefit in subsection 146.3(1)", note := "" },
     ],
     quote := "except for the purpose of the definition designated benefit in subsection 146.3(1), not to be received out of or under the fund by any other person",
     formula := none,
@@ -3025,7 +3028,7 @@ def rule_ITA_146_3_6_2 : Rule :=
     quote := "There may be deducted from the amount deemed by subsection 146.3(6) to be received by an annuitant out of or under a registered retirement income fund an amount not exceeding the amount determined by the formula",
     formula := none,
     amounts := [],
-    defLinks := ["ITA-146.3-1-DB", "ITA-146.3-1-RRIF", "ITA-146.3-1-ANN"] }
+    defLinks := ["ITA-146.3-1-DB", "ITA-146.3-1-RRIF", "ITA-146.3-1-ANN", "ITA-146-1-TPA", "ITA-146-1-ROP"] }
 
 def rule_ITA_146_3_6_3 : Rule :=
   { id := "ITA-146.3-6.3",
@@ -3039,18 +3042,18 @@ def rule_ITA_146_3_6_3 : Rule :=
     quote := "there may be deducted in computing the annuitant’s income for the taxation year in which the annuitant dies an amount not exceeding the amount determined, after all amounts payable out of or under the fund have been paid, by the formula A – B",
     formula := some (Expr.sub (Expr.var "totalDeemedAndIncludedAndTaxPaidAmounts") (Expr.var "totalPaidOutOfFundAfterDeath")),
     amounts := [],
-    defLinks := ["ITA-146.3-1-RRIF", "ITA-146.3-1-ANN"] }
+    defLinks := ["ITA-146.3-1-RRIF", "ITA-146.3-1-ANN", "ITA-146-1-TPA"] }
 
 def rule_ITA_146_3_6_4 : Rule :=
   { id := "ITA-146.3-6.4",
     provision := "146.3(6.4)",
     sectionLabel := "146.3",
     kind := .applicationGate,
-    actor := "the Minister and the annuitant's estate",
-    statement := "Subsection (6.3) does not apply if (a) at any time after the death of the annuitant, a trust governed by the fund held an investment that is not a qualified investment, or (b) the last payment out of or under the fund was made after the end of the year following the year in which the annuitant died. The Minister may waive the application of this subsection in writing, in respect of all or any portion of the amount determined in subsection (6.3).",
+    actor := "the last annuitant under a registered retirement income fund",
+    statement := "Subsection (6.3) does not apply if (a) at any time after the death of the annuitant, a trust governed by the fund held an investment that is not a qualified investment, or (b) the last payment out of or under the fund was made after the end of the year following the year in which the annuitant died. This subsection does not apply where the Minister has waived in writing its application with respect to all or any portion of the amount determined in subsection (6.3).",
     conditions := ["Paragraph (a): at any time after the death of the annuitant, a trust governed by the fund held an investment that is not a qualified investment", "Paragraph (b): the last payment out of or under the fund was made after the end of the year following the year in which the annuitant died", "Not applicable where the Minister has waived in writing the application of this subsection with respect to all or any portion of the amount determined in subsection (6.3)"],
     overrides := [
-      { kind := .exception, target := "146.3(6.3)", targetEncoded := true, words := "that subsection does not apply if", note := "Gate on the post-death deduction; the waiver in the opening words returns the deduction." },
+      { kind := .exception, target := "146.3(6.3)", targetEncoded := true, words := "that subsection does not apply if", note := "Gate on the post-death deduction. The opening waiver carve-out is carried in the conditions." },
     ],
     quote := "Except where the Minister has waived in writing the application of this subsection with respect to all or any portion of the amount determined in subsection (6.3) in respect of a registered retirement income fund, that subsection does not apply if",
     formula := none,
@@ -3067,7 +3070,7 @@ def rule_ITA_146_3_7 : Rule :=
     conditions := ["At any time in a taxation year a trust governed by a registered retirement income fund uses or permits to be used any property of the trust as security for a loan"],
     overrides := [],
     quote := "the fair market value of the property at the time it commenced to be so used shall be included in computing the income for the year of the taxpayer who is the annuitant under the fund at that time",
-    formula := some (Expr.var "fairMarketValueOfPropertyWhenUsedAsSecurity"),
+    formula := none,
     amounts := [],
     defLinks := ["ITA-146.3-1-RRIF", "ITA-146.3-1-ANN"] }
 
@@ -3091,10 +3094,9 @@ def rule_ITA_146_3_9_B : Rule :=
     sectionLabel := "146.3",
     kind := .definition,
     actor := "a trust governed by a registered retirement income fund",
-    statement := "For the purposes of paragraph (9)(a), (i) income includes dividends described in section 83, and (ii) paragraphs 38(a) and (b) are to be read as if the fraction set out in each of them were replaced by the word 'all'.",
+    statement := "For the purposes of paragraph (9)(a), (i) income includes dividends described in section 83 (an inclusion that widens the meaning of income for paragraph (9)(a) only, so it carries no deeming edge), and (ii) paragraphs 38(a) and (b) are to be read as if the fraction set out in each of them were replaced by the word 'all'.",
     conditions := ["The purposes are those of paragraph 146.3(9)(a)"],
     overrides := [
-      { kind := .deeming, target := "meaning of income for the purposes of paragraph 146.3(9)(a)", targetEncoded := false, words := "income includes dividends described in section 83", note := "An inclusion, carried as a deeming edge because the provision widens the meaning of income for paragraph (9)(a) only." },
       { kind := .deeming, target := "paragraphs 38(a) and (b) for the purposes of paragraph 146.3(9)(a)", targetEncoded := false, words := "paragraphs 38(a) and (b) are to be read as if the fraction set out in each of those paragraphs were replaced by the word “all”", note := "Read-as-if substitution: the capital-gains fraction becomes the whole gain." },
     ],
     quote := "for the purposes of paragraph 146.3(9)(a), (i) income includes dividends described in section 83, and (ii) paragraphs 38(a) and (b) are to be read as if the fraction set out in each of those paragraphs were replaced by the word “all”",
@@ -3142,7 +3144,7 @@ def rule_ITA_146_3_11_B : Rule :=
     conditions := ["On any day after a retirement income fund has been accepted by the Minister for registration, the fund is revised or amended or a new fund is substituted for it, and the amended fund does not comply with the requirements of this section"],
     overrides := [],
     quote := "shall, in computing the taxpayer’s income for the taxation year that includes that day, include as income received out of the fund at that time an amount equal to the fair market value of all the property held in connection with the fund immediately before that time",
-    formula := some (Expr.var "fairMarketValueOfAllPropertyHeldImmediatelyBefore"),
+    formula := none,
     amounts := [],
     defLinks := ["ITA-146.3-1-PHC", "ITA-146.3-1-RIF", "ITA-146.3-1-ANN"] }
 
@@ -3174,7 +3176,7 @@ def rule_ITA_146_3_14 : Rule :=
     quote := "An amount is transferred from a registered retirement income fund of an annuitant in accordance with this subsection if the amount (a) is transferred on behalf of an individual who is a spouse or common-law partner or former spouse or common-law partner of the annuitant",
     formula := none,
     amounts := [],
-    defLinks := ["ITA-146.3-1-RRIF", "ITA-146.3-1-ANN"] }
+    defLinks := ["ITA-146.3-1-RRIF", "ITA-146.3-1-ANN", "ITA-146-1-RRSP", "ITA-146-1-ANN"] }
 
 def rule_ITA_146_3_14_1 : Rule :=
   { id := "ITA-146.3-14.1",
@@ -3190,16 +3192,30 @@ def rule_ITA_146_3_14_1 : Rule :=
     amounts := [],
     defLinks := ["ITA-146.3-1-RRIF", "ITA-146.3-1-ANN"] }
 
-def rule_ITA_146_3_14_2 : Rule :=
-  { id := "ITA-146.3-14.2",
-    provision := "146.3(14.2)",
+def rule_ITA_146_3_14_2_A : Rule :=
+  { id := "ITA-146.3-14.2-A",
+    provision := "146.3(14.2)(a)",
     sectionLabel := "146.3",
     kind := .exemption,
     actor := "a taxpayer",
-    statement := "An amount transferred on behalf of an individual in accordance with paragraph (2)(e) or subsection (14) or (14.1) is not, solely because of that transfer, to be included in computing the income of any taxpayer, and is not to be deducted in computing the income of any taxpayer.",
-    conditions := ["The amount is transferred on behalf of an individual in accordance with paragraph (2)(e) or subsection (14) or (14.1)", "The inclusion is excluded solely because of that transfer"],
+    statement := "An amount transferred on behalf of an individual in accordance with paragraph (2)(e) or subsection (14) or (14.1) is not, solely because of that transfer, to be included in computing the income of any taxpayer.",
+    conditions := ["The amount is transferred on behalf of an individual in accordance with paragraph (2)(e) or subsection (14) or (14.1)", "The exclusion from income applies solely because of that transfer"],
     overrides := [],
-    quote := "An amount transferred on behalf of an individual in accordance with paragraph (2)(e) or subsection (14) or (14.1) (a) is not, solely because of that transfer, to be included in computing the income of any taxpayer; and (b) is not to be deducted in computing the income of any taxpayer",
+    quote := "An amount transferred on behalf of an individual in accordance with paragraph (2)(e) or subsection (14) or (14.1) (a) is not, solely because of that transfer, to be included in computing the income of any taxpayer",
+    formula := none,
+    amounts := [],
+    defLinks := ["ITA-146.3-14", "ITA-146.3-14.1"] }
+
+def rule_ITA_146_3_14_2_B : Rule :=
+  { id := "ITA-146.3-14.2-B",
+    provision := "146.3(14.2)(b)",
+    sectionLabel := "146.3",
+    kind := .prohibition,
+    actor := "a taxpayer",
+    statement := "An amount transferred on behalf of an individual in accordance with paragraph (2)(e) or subsection (14) or (14.1) is not to be deducted in computing the income of any taxpayer. The words 'solely because of that transfer' qualify paragraph (a) only.",
+    conditions := ["The amount is transferred on behalf of an individual in accordance with paragraph (2)(e) or subsection (14) or (14.1)"],
+    overrides := [],
+    quote := "is not to be deducted in computing the income of any taxpayer",
     formula := none,
     amounts := [],
     defLinks := ["ITA-146.3-14", "ITA-146.3-14.1"] }
@@ -3311,7 +3327,7 @@ def rule_ITA_146_2_3 : Rule :=
     kind := .applicationGate,
     actor := "an arrangement seeking to be a qualifying arrangement",
     statement := "The conditions in paragraphs (2)(a), (b) and (e) do not apply to the extent that they are inconsistent with subsection (4), the rule that lets a holder use the TFSA as security for a loan. Carried as an applicationGate on subsection (2), with a subjectTo edge to subsection (4).",
-    conditions := [],
+    conditions := ["Applies only to the conditions in paragraphs (2)(a), (b) and (e)", "Only to the extent that they are inconsistent with subsection (4)"],
     overrides := [
       { kind := .exception, target := "146.2(2)", targetEncoded := true, words := "do not apply to the extent that they are inconsistent with subsection (4)", note := "Disapplies paragraphs (2)(a), (b) and (e) to the extent of the inconsistency. Gate carried under the rule-shape convention." },
       { kind := .subjectTo, target := "146.2(4)", targetEncoded := true, words := "do not apply to the extent that they are inconsistent with subsection (4)", note := "" },
@@ -3327,7 +3343,7 @@ def rule_ITA_146_2_4 : Rule :=
     sectionLabel := "146.2",
     kind := .permission,
     actor := "a holder of a TFSA",
-    statement := "A holder of a TFSA may use the holder’s interest (or, for civil law, right) in the TFSA as security for a loan or other indebtedness if the terms are those that persons dealing at arm’s length would have entered into, and it can reasonably be concluded that none of the main purposes of the use is to let a person other than the holder, or a partnership, benefit from the exemption from tax under Part XI.01 on any amount in respect of the TFSA.",
+    statement := "A holder of a TFSA may use the holder’s interest (or, for civil law, right) in the TFSA as security for a loan or other indebtedness if the terms are those that persons dealing at arm’s length would have entered into, and it can reasonably be concluded that none of the main purposes of the use is to let a person other than the holder, or a partnership, benefit from the exemption from tax under this Part of any amount in respect of the TFSA.",
     conditions := ["The terms and conditions of the indebtedness are terms and conditions that persons dealing at arm’s length with each other would have entered into", "It can reasonably be concluded that none of the main purposes for that use is to enable a person (other than the holder) or a partnership to benefit from the exemption from tax under this Part of any amount in respect of the TFSA"],
     overrides := [],
     quote := "A holder of a TFSA may use the holder’s interest or, for civil law, right in the TFSA as security for a loan or other indebtedness if",
@@ -3341,7 +3357,7 @@ def rule_ITA_146_2_4_1 : Rule :=
     sectionLabel := "146.2",
     kind := .permission,
     actor := "a qualifying arrangement that is a deposit",
-    statement := "A qualifying arrangement that is a deposit may provide that the issuer has the right to set off any indebtedness owed by the holder to the issuer, or to a person related to the issuer, against the holder’s interest in the arrangement, if the terms of the indebtedness and the right are those that persons dealing at arm’s length would have entered into, and it is reasonable to conclude that none of the main purposes of the right is to let a person other than the holder, or a partnership, benefit from the exemption from tax under Part XI.01.",
+    statement := "A qualifying arrangement that is a deposit may provide that the issuer has the right to set off any indebtedness owed by the holder to the issuer, or to a person related to the issuer, against the holder’s interest in the arrangement, if the terms of the indebtedness and the right are those that persons dealing at arm’s length would have entered into, and it is reasonable to conclude that none of the main purposes of the right is to let a person other than the holder, or a partnership, benefit from the exemption from tax under this Part.",
     conditions := ["The terms and conditions of the indebtedness and the right of set-off are terms and conditions that persons dealing at arm’s length with each other would have entered into", "It is reasonable to conclude that none of the main purposes for the right of set-off is to enable a person (other than the holder) or a partnership to benefit from the exemption from tax under this Part of any amount in respect of the TFSA"],
     overrides := [],
     quote := "A qualifying arrangement that is a deposit may provide that the issuer has the right to set off any indebtedness owed by the holder to the issuer, or a person related to the issuer, against the holder’s interest in the arrangement if",
@@ -3356,7 +3372,7 @@ def rule_ITA_146_2_5 : Rule :=
     kind := .definition,
     actor := "the issuer of an arrangement",
     statement := "An arrangement that is a qualifying arrangement when entered into becomes a TFSA, as of the time it was entered into, if its issuer files with the Minister an election in prescribed form and manner, under the Social Insurance Number of the individual who entered into it, before March of the following calendar year (or a later date acceptable to the Minister). It ceases to be a TFSA at the earliest of the last holder’s death, the time it stops being a qualifying arrangement, and the earliest time it is not administered in accordance with the conditions in subsection (2).",
-    conditions := ["The arrangement is, at the time it is entered into, a qualifying arrangement", "Its issuer files with the Minister an election in prescribed form and manner to register it as a TFSA under the Social Insurance Number of the individual with whom it was entered into", "The election is filed before March of the calendar year following the calendar year in which the arrangement was entered into (or such later date as is acceptable to the Minister)"],
+    conditions := ["The arrangement is, at the time it is entered into, a qualifying arrangement", "Its issuer files with the Minister an election in prescribed form and manner to register it as a TFSA under the Social Insurance Number of the individual with whom it was entered into", "The election is filed before March of the calendar year following the calendar year in which the arrangement was entered into (or such later date as is acceptable to the Minister)", "Cessation limb: it ceases to be a TFSA at the earliest of (a) the time at which the last holder of the arrangement dies, (b) the time at which the arrangement ceases to be a qualifying arrangement, and (c) the earliest time at which the arrangement is not administered in accordance with the conditions in subsection (2)"],
     overrides := [],
     quote := "the arrangement becomes a TFSA at the time the arrangement was entered into and ceases to be a TFSA at the earliest of the following times:",
     formula := none,
@@ -3369,7 +3385,7 @@ def rule_ITA_146_2_6 : Rule :=
     sectionLabel := "146.2",
     kind := .exemption,
     actor := "a trust that is governed by a TFSA",
-    statement := "No tax is payable under Part XI.01 by a trust governed by a TFSA on its taxable income for a taxation year. The exception is a year in which the trust carries on a business or holds a non-qualified investment: tax is then payable on the amount that would be its taxable income if it had no incomes or losses from sources other than those businesses and properties, and no capital gains or losses other than from dispositions of those properties. For that computation, income includes dividends described in section 83, the trust’s taxable capital gain or allowable capital loss equals its capital gain or loss, and the trust’s income is computed without reference to subsection 104(6). “Non-qualified investment” is defined in subsection 207.01(1), outside the sections of this fragment.",
+    statement := "No tax is payable under this Part by a trust governed by a TFSA on its taxable income for a taxation year. The exception is a year in which the trust carries on a business or holds a non-qualified investment: tax is then payable on the amount that would be its taxable income if it had no incomes or losses from sources other than those businesses and properties, and no capital gains or losses other than from dispositions of those properties. For that computation, income includes dividends described in section 83, the trust’s taxable capital gain or allowable capital loss equals its capital gain or loss, and the trust’s income is computed without reference to subsection 104(6). “Non-qualified investment” is defined in subsection 207.01(1), outside the sections of this fragment.",
     conditions := ["The trust is governed by a TFSA", "Exception: at any time in the taxation year the trust carries on one or more businesses or holds one or more properties that are non-qualified investments for the trust", "For the exception, (a) income includes dividends described in section 83, (b) the trust’s taxable capital gain or allowable capital loss from the disposition of a property equals its capital gain or capital loss, and (c) the trust’s income is computed without reference to subsection 104(6)"],
     overrides := [
       { kind := .exception, target := "this Part", targetEncoded := false, words := "except that, if at any time in the taxation year, it carries on one or more businesses or holds one or more properties that are non-qualified investments", note := "Takes the trust’s business income and its non-qualified-investment properties back out of the exemption in the first clause. The target is the exemption in this same provision." },
@@ -3379,7 +3395,7 @@ def rule_ITA_146_2_6 : Rule :=
     quote := "No tax is payable under this Part by a trust that is governed by a TFSA on its taxable income for a taxation year",
     formula := none,
     amounts := [],
-    defLinks := [] }
+    defLinks := ["ITA-207.01-1-NQI"] }
 
 def rule_ITA_146_2_6_1_A : Rule :=
   { id := "ITA-146.2-6.1-A",
@@ -3387,7 +3403,7 @@ def rule_ITA_146_2_6_1_A : Rule :=
     sectionLabel := "146.2",
     kind := .duty,
     actor := "the holder of a TFSA governed by a trust that carries on a business",
-    statement := "Where tax is payable under Part XI.01 for a taxation year because of subsection (6) by a TFSA trust that carries on one or more businesses at any time in the year, the holder of the TFSA is jointly and severally, or solidarily, liable with the trust to pay each amount payable under the Act by the trust that is attributable to that business or those businesses.",
+    statement := "Where tax is payable under this Part for a taxation year because of subsection (6) by a TFSA trust that carries on one or more businesses at any time in the year, the holder of the TFSA is jointly and severally, or solidarily, liable with the trust to pay each amount payable under the Act by the trust that is attributable to that business or those businesses.",
     conditions := ["Tax is payable under this Part for a taxation year because of subsection (6) by a trust governed by a TFSA", "The trust carries on one or more businesses at any time in the taxation year"],
     overrides := [],
     quote := "the holder of the TFSA is jointly and severally, or solidarily, liable with the trust to pay each amount payable under this Act by the trust that is attributable to that business or those businesses",
@@ -3416,7 +3432,7 @@ def rule_ITA_146_2_7 : Rule :=
     kind := .definition,
     actor := "a holder of a TFSA",
     statement := "An amount credited or added to a deposit that is a TFSA as interest or other income in respect of the TFSA is deemed not to be received by the holder solely because of that crediting or adding.",
-    conditions := [],
+    conditions := ["The amount is credited or added to a deposit that is a TFSA as interest or other income in respect of the TFSA"],
     overrides := [
       { kind := .deeming, target := "the receipt by the holder of an amount credited or added to a deposit that is a TFSA", targetEncoded := false, words := "is deemed not to be received by the holder of the TFSA solely because of that crediting or adding", note := "Treats the amount as not received by the holder." },
     ],
@@ -3444,13 +3460,27 @@ def rule_ITA_146_2_8 : Rule :=
     amounts := [],
     defLinks := [] }
 
+def rule_ITA_146_2_9_EET : Rule :=
+  { id := "ITA-146.2-9-EET",
+    provision := "146.2(9)",
+    sectionLabel := "146.2",
+    kind := .definition,
+    actor := "the Act",
+    statement := "In subsection (9), the exemption-end time is the earlier of (i) the time at which the trust ceases to exist and (ii) the end of the first calendar year that begins after the holder dies. The term is defined inline in paragraph (9)(a).",
+    conditions := ["The time at which the trust ceases to exist", "The end of the first calendar year that begins after the holder dies", "The exemption-end time is the earlier of the two"],
+    overrides := [],
+    quote := "the exemption-end time, being in this subsection the earlier of (i) the time at which the trust ceases to exist, and (ii) the end of the first calendar year that begins after the holder dies;",
+    formula := none,
+    amounts := [],
+    defLinks := ["ITA-146.2-1-HOLDER"] }
+
 def rule_ITA_146_2_9_A : Rule :=
   { id := "ITA-146.2-9-A",
     provision := "146.2(9)(a)",
     sectionLabel := "146.2",
     kind := .definition,
     actor := "an arrangement that governs a trust and ceases to be a TFSA because of the holder’s death",
-    statement := "Where such an arrangement ceases to be a TFSA because the holder dies, the arrangement is deemed, for the purposes of subsections (6) and (8), regulations under subsection (13), the definition trust in subsection 108(1), paragraph 149(1)(u.2) and the definitions qualified investment and non-qualified investment in subsection 207.01(1), to continue to be a TFSA until, and to cease to be one immediately after, the exemption-end time. In this subsection the exemption-end time is the earlier of the time the trust ceases to exist and the end of the first calendar year that begins after the holder dies; the term is defined inline and not encoded as a separate definition rule.",
+    statement := "Where such an arrangement ceases to be a TFSA because the holder dies, the arrangement is deemed, for the purposes of subsections (6) and (8), regulations under subsection (13), the definition trust in subsection 108(1), paragraph 149(1)(u.2) and the definitions qualified investment and non-qualified investment in subsection 207.01(1), to continue to be a TFSA until, and to cease to be one immediately after, the exemption-end time. In this subsection the exemption-end time is the earlier of the time the trust ceases to exist and the end of the first calendar year that begins after the holder dies; the term has its own definition rule, ITA-146.2-9-EET.",
     conditions := ["An arrangement that governs a trust ceases to be a TFSA because of the death of the holder of the TFSA"],
     overrides := [
       { kind := .deeming, target := "the arrangement’s status as a TFSA after the holder’s death", targetEncoded := false, words := "to continue to be a TFSA until, and to cease to be a TFSA immediately after, the exemption-end time", note := "Deemed continuation as a TFSA for the listed purposes only." },
@@ -3458,7 +3488,7 @@ def rule_ITA_146_2_9_A : Rule :=
     quote := "the arrangement is deemed, for the purposes of subsections (6) and (8), any regulations made under subsection (13), the definition trust in subsection 108(1), paragraph 149(1)(u.2) and the definitions qualified investment and non-qualified investment in subsection 207.01(1), to continue to be a TFSA until, and to cease to be a TFSA immediately after, the exemption-end time",
     formula := none,
     amounts := [],
-    defLinks := ["ITA-146.2-1-HOLDER"] }
+    defLinks := ["ITA-146.2-1-HOLDER", "ITA-146.2-9-EET", "ITA-207.01-1-QI", "ITA-207.01-1-NQI"] }
 
 def rule_ITA_146_2_9_B : Rule :=
   { id := "ITA-146.2-9-B",
@@ -3472,7 +3502,7 @@ def rule_ITA_146_2_9_B : Rule :=
     quote := "there shall be included in computing a taxpayer’s income for a taxation year the total of all amounts each of which is an amount determined by the formula A − B − C",
     formula := none,
     amounts := [],
-    defLinks := [] }
+    defLinks := ["ITA-146.2-9-EET", "ITA-207.01-1-EC", "ITA-146.2-1-HOLDER"] }
 
 def rule_ITA_146_2_9_C : Rule :=
   { id := "ITA-146.2-9-C",
@@ -3486,7 +3516,7 @@ def rule_ITA_146_2_9_C : Rule :=
     quote := "there shall be included in computing the trust’s income for its first taxation year, if any, that begins after the exemption-end time the amount determined by the formula D − E − F",
     formula := some (Expr.sub (Expr.sub (Expr.add (Expr.var "trustPropertyValueAtExemptionEnd") (Expr.var "paymentsAfterDeathToExemptionEnd")) (Expr.add (Expr.var "totalExemptContributionsDesignatedUnderB") (Expr.var "totalIncludedUnderParagraphB"))) (Expr.var "trustPropertyValueBeforeHolderDeath")),
     amounts := [],
-    defLinks := [] }
+    defLinks := ["ITA-146.2-9-EET", "ITA-146.2-1-HOLDER"] }
 
 def rule_ITA_146_2_10 : Rule :=
   { id := "ITA-146.2-10",
@@ -3530,7 +3560,7 @@ def rule_ITA_146_2_12 : Rule :=
     kind := .definition,
     actor := "an arrangement that is a qualifying arrangement when entered into",
     statement := "An arrangement that is a qualifying arrangement at the time it is entered into is deemed not to be a retirement savings plan, an education savings plan, a retirement income fund or a disability savings plan.",
-    conditions := [],
+    conditions := ["The arrangement is a qualifying arrangement at the time it is entered into"],
     overrides := [
       { kind := .deeming, target := "the arrangement’s status as a retirement savings plan, an education savings plan, a retirement income fund or a disability savings plan", targetEncoded := false, words := "is deemed not to be a retirement savings plan, an education savings plan, a retirement income fund or a disability savings plan", note := "Deemed not to be any of the four listed plans." },
     ],
@@ -3565,7 +3595,7 @@ def rule_ITA_146_6_1_AFL : Rule :=
     quote := "annual FHSA limit of a taxpayer for a taxation year is the least of",
     formula := none,
     amounts := [],
-    defLinks := ["ITA-146.6-1-FHSACF", "ITA-146.6-1-MPP", "ITA-146.6-1-NRFTA", "ITA-146.6-1-QW", "ITA-146.6-1-FHSA"] }
+    defLinks := ["ITA-146.6-1-FHSACF", "ITA-146.6-1-MPP", "ITA-146.6-1-NRFTA", "ITA-146.6-1-QW", "ITA-146.6-1-FHSA", "ITA-207.01-1-DA"] }
 
 def rule_ITA_146_6_1_BEN : Rule :=
   { id := "ITA-146.6-1-BEN",
@@ -3663,7 +3693,7 @@ def rule_ITA_146_6_1_NRFTA : Rule :=
     quote := "net RRSP-to-FHSA transfer amount of a holder at a particular time means the amount by which",
     formula := some (Expr.excess (Expr.var "totalTransferredUnder146_16_a2ToFhsa") (Expr.var "totalDesignatedUnderDesignatedAmountParaA")),
     amounts := [],
-    defLinks := ["ITA-146.6-1-HOLDER", "ITA-146.6-1-FHSA"] }
+    defLinks := ["ITA-146.6-1-HOLDER", "ITA-146.6-1-FHSA", "ITA-207.01-1-DA"] }
 
 def rule_ITA_146_6_1_NQINV : Rule :=
   { id := "ITA-146.6-1-NQINV",
@@ -3677,7 +3707,7 @@ def rule_ITA_146_6_1_NQINV : Rule :=
     quote := "non-qualified investment has the same meaning as in subsection 207.01(1).",
     formula := none,
     amounts := [],
-    defLinks := [] }
+    defLinks := ["ITA-207.01-1-NQI"] }
 
 def rule_ITA_146_6_1_QINV : Rule :=
   { id := "ITA-146.6-1-QINV",
@@ -3691,7 +3721,7 @@ def rule_ITA_146_6_1_QINV : Rule :=
     quote := "qualified investment has the same meaning as in subsection 207.01(1).",
     formula := none,
     amounts := [],
-    defLinks := [] }
+    defLinks := ["ITA-207.01-1-QI"] }
 
 def rule_ITA_146_6_1_QA : Rule :=
   { id := "ITA-146.6-1-QA",
@@ -3714,7 +3744,7 @@ def rule_ITA_146_6_1_QH : Rule :=
     kind := .definition,
     actor := "the Act",
     statement := "A qualifying home is a housing unit located in Canada, or a share of the capital stock of a cooperative housing corporation, the holder of which is entitled to possession of a housing unit located in Canada. Where the context so requires, a reference to such a share means the housing unit to which the share relates.",
-    conditions := ["(a) A housing unit located in Canada", "(b) A share of the capital stock of a cooperative housing corporation, the holder of which is entitled to possession of a housing unit located in Canada"],
+    conditions := ["(a) A housing unit located in Canada", "(b) A share of the capital stock of a cooperative housing corporation, the holder of which is entitled to possession of a housing unit located in Canada", "Where the context so requires, a reference to such a share means the housing unit to which the share relates"],
     overrides := [],
     quote := "qualifying home means (a) a housing unit located in Canada; or",
     formula := none,
@@ -3775,7 +3805,7 @@ def rule_ITA_146_6_2 : Rule :=
     quote := "For the purposes of paragraph (e) of the definition qualifying arrangement in subsection (1), the conditions are as follows:",
     formula := none,
     amounts := [],
-    defLinks := ["ITA-146.6-1-QA", "ITA-146.6-1-HOLDER", "ITA-146.6-1-ISSUER", "ITA-146.6-1-MPP", "ITA-146.6-1-FHSA"] }
+    defLinks := ["ITA-146.6-1-QA", "ITA-146.6-1-HOLDER", "ITA-146.6-1-ISSUER", "ITA-146.6-1-MPP", "ITA-146.6-1-FHSA", "ITA-146-1-RRSP", "ITA-146-1-ANN"] }
 
 def rule_ITA_146_6_3 : Rule :=
   { id := "ITA-146.6-3",
@@ -3783,7 +3813,7 @@ def rule_ITA_146_6_3 : Rule :=
     sectionLabel := "146.6",
     kind := .exemption,
     actor := "a trust that is governed by a FHSA",
-    statement := "No tax is payable under Part XI.01 by a trust governed by a FHSA on its taxable income for a taxation year. The exception is a year in which the trust carries on a business or holds a non-qualified investment: tax is then payable on the amount that would be its taxable income if it had no incomes or losses from sources other than those businesses and properties, and no capital gains or losses other than from dispositions of those properties. For that computation, income includes dividends described in section 83, the trust’s taxable capital gain or allowable capital loss equals its capital gain or loss, and the trust’s income is computed without reference to subsection 104(6).",
+    statement := "No tax is payable under this Part by a trust governed by a FHSA on its taxable income for a taxation year. The exception is a year in which the trust carries on a business or holds a non-qualified investment: tax is then payable on the amount that would be its taxable income if it had no incomes or losses from sources other than those businesses and properties, and no capital gains or losses other than from dispositions of those properties. For that computation, income includes dividends described in section 83, the trust’s taxable capital gain or allowable capital loss equals its capital gain or loss, and the trust’s income is computed without reference to subsection 104(6).",
     conditions := ["The trust is governed by a FHSA", "Exception: at any time in the taxation year the trust carries on one or more businesses or holds one or more properties that are non-qualified investments for the trust", "For the exception, (a) income includes dividends described in section 83, (b) the trust’s taxable capital gain or allowable capital loss from the disposition of a property equals its capital gain or capital loss, and (c) the trust’s income is computed without reference to subsection 104(6)"],
     overrides := [
       { kind := .exception, target := "this Part", targetEncoded := false, words := "except that, if at any time in the taxation year, it carries on one or more businesses or holds one or more properties that are non-qualified investments", note := "Takes the trust’s business income and its non-qualified-investment properties back out of the exemption in the first clause. The target is the exemption in this same provision." },
@@ -3793,7 +3823,7 @@ def rule_ITA_146_6_3 : Rule :=
     quote := "No tax is payable under this Part by a trust that is governed by a FHSA on its taxable income for a taxation year",
     formula := none,
     amounts := [],
-    defLinks := ["ITA-146.6-1-FHSA", "ITA-146.6-1-NQINV"] }
+    defLinks := ["ITA-146.6-1-FHSA", "ITA-146.6-1-NQINV", "ITA-207.01-1-NQI"] }
 
 def rule_ITA_146_6_3_1 : Rule :=
   { id := "ITA-146.6-3.1",
@@ -3802,7 +3832,7 @@ def rule_ITA_146_6_3_1 : Rule :=
     kind := .definition,
     actor := "the holder of a FHSA or any other person",
     statement := "An amount credited or added to a deposit that is a FHSA as interest or other income in respect of the FHSA is deemed not to be received by the holder of the FHSA or any other person solely because of that crediting or adding.",
-    conditions := [],
+    conditions := ["The amount is credited or added to a deposit that is a FHSA as interest or other income in respect of the FHSA"],
     overrides := [
       { kind := .deeming, target := "the receipt by the holder or any other person of an amount credited or added to a deposit that is a FHSA", targetEncoded := false, words := "is deemed not to be received by the holder of the FHSA or any other person solely because of that crediting or adding", note := "Treats the amount as not received by anyone." },
     ],
@@ -3817,7 +3847,7 @@ def rule_ITA_146_6_4_A : Rule :=
     sectionLabel := "146.6",
     kind := .duty,
     actor := "the holder of a FHSA governed by a trust that carries on a business",
-    statement := "Where tax is payable under Part XI.01 for a taxation year by application of subsection (3) by a FHSA trust that carries on one or more businesses at any time in the year, the holder of the FHSA is jointly and severally, or solidarily, liable with the trust to pay each amount payable under the Act by the trust that is attributable to that business or those businesses.",
+    statement := "Where tax is payable under this Part for a taxation year by application of subsection (3) by a FHSA trust that carries on one or more businesses at any time in the year, the holder of the FHSA is jointly and severally, or solidarily, liable with the trust to pay each amount payable under the Act by the trust that is attributable to that business or those businesses.",
     conditions := ["Tax is payable under this Part for a taxation year by application of subsection (3) by a trust governed by a FHSA", "The trust carries on one or more businesses at any time in the taxation year"],
     overrides := [],
     quote := "the holder of the FHSA is jointly and severally, or solidarily, liable with the trust to pay each amount payable under this Act by the trust that is attributable to that business or those businesses",
@@ -3865,7 +3895,7 @@ def rule_ITA_146_6_6 : Rule :=
     quote := "There shall be included in computing the income of a taxpayer for a taxation year the total of all amounts received by the taxpayer in the year out of or under a FHSA of which the taxpayer is the holder, other than an amount that is",
     formula := none,
     amounts := [],
-    defLinks := ["ITA-146.6-1-QW", "ITA-146.6-1-HOLDER", "ITA-146.6-1-FHSA"] }
+    defLinks := ["ITA-146.6-1-QW", "ITA-146.6-1-HOLDER", "ITA-146.6-1-FHSA", "ITA-207.01-1-DA"] }
 
 def rule_ITA_146_6_7 : Rule :=
   { id := "ITA-146.6-7",
@@ -3881,7 +3911,7 @@ def rule_ITA_146_6_7 : Rule :=
     quote := "Subsection (8) applies to an amount transferred at a particular time from a FHSA (in this subsection referred to as the “transferor FHSA”) if the following conditions are met:",
     formula := none,
     amounts := [],
-    defLinks := ["ITA-146.6-1-FHSA", "ITA-146.6-1-HOLDER"] }
+    defLinks := ["ITA-146.6-1-FHSA", "ITA-146.6-1-HOLDER", "ITA-207.01-1-EFA", "ITA-146-1-RRSP", "ITA-146-1-ANN"] }
 
 def rule_ITA_146_6_8_A : Rule :=
   { id := "ITA-146.6-8-A",
@@ -3903,7 +3933,7 @@ def rule_ITA_146_6_8_B : Rule :=
     sectionLabel := "146.6",
     kind := .prohibition,
     actor := "a taxpayer who receives an amount transferred from a FHSA under subsection (7)",
-    statement := "If subsection (8) applies to an amount transferred from a FHSA, no deduction may be made under Part XI.01 in respect of the amount in computing the income of any taxpayer.",
+    statement := "If subsection (8) applies to an amount transferred from a FHSA, no deduction may be made under this Part in respect of the amount in computing the income of any taxpayer.",
     conditions := ["Subsection (8) applies to an amount transferred from a FHSA (see subsection (7))"],
     overrides := [],
     quote := "no deduction may be made under this Part in respect of the amount in computing the income of any taxpayer",
@@ -3918,7 +3948,7 @@ def rule_ITA_146_6_9 : Rule :=
     kind := .definition,
     actor := "the holder of a FHSA and the holder or annuitant of the transferee plan",
     statement := "If an amount is transferred from a FHSA to a plan or fund that is a FHSA, RRSP or RRIF (the transferee plan) and subsection (8) does not apply, the amount is deemed received from the FHSA by its holder, and the holder or annuitant of the transferee plan is deemed to have paid the amount as a contribution or premium to it. Where the transferee plan is a RRIF, for the purposes of subsection 146(5) and Part X.1 the annuitant is deemed to have paid the amount at the time of the transfer as a premium under a RRSP of which the annuitant is the annuitant.",
-    conditions := ["An amount is transferred from a FHSA to a plan or fund (the transferee plan) that is a FHSA, RRSP or RRIF", "Subsection (8) does not apply to the amount transferred"],
+    conditions := ["An amount is transferred from a FHSA to a plan or fund (the transferee plan) that is a FHSA, RRSP or RRIF", "Subsection (8) does not apply to the amount transferred", "For paragraph (c) only: the transferee plan is a RRIF, and the deemed RRSP premium applies for the purposes of subsection 146(5) and Part X.1"],
     overrides := [
       { kind := .deeming, target := "the receipt of the transferred amount from the FHSA by its holder", targetEncoded := false, words := "the amount is deemed to have been received from the FHSA by the holder of the FHSA", note := "Deemed receipt by the holder." },
       { kind := .deeming, target := "the payment of the transferred amount to the transferee plan", targetEncoded := false, words := "the holder or annuitant of the transferee plan is deemed to have paid the amount as a contribution or premium to the transferee plan", note := "Deemed contribution or premium." },
@@ -3927,7 +3957,7 @@ def rule_ITA_146_6_9 : Rule :=
     quote := "If an amount is transferred from a FHSA to a plan or fund (in this subsection referred to as the “transferee plan”) that is a FHSA, RRSP or RRIF and subsection (8) does not apply to the amount transferred,",
     formula := none,
     amounts := [],
-    defLinks := ["ITA-146.6-1-FHSA", "ITA-146.6-1-HOLDER"] }
+    defLinks := ["ITA-146.6-1-FHSA", "ITA-146.6-1-HOLDER", "ITA-146-1-RRSP", "ITA-146-1-ANN"] }
 
 def rule_ITA_146_6_10 : Rule :=
   { id := "ITA-146.6-10",
@@ -3944,7 +3974,7 @@ def rule_ITA_146_6_10 : Rule :=
     quote := "If an amount is transferred from a FHSA to another FHSA, or to a RRSP or RRIF, and a portion but not all of the amount is transferred in accordance with subsection (7),",
     formula := none,
     amounts := [],
-    defLinks := ["ITA-146.6-1-FHSA"] }
+    defLinks := ["ITA-146.6-1-FHSA", "ITA-146-1-RRSP"] }
 
 def rule_ITA_146_6_11 : Rule :=
   { id := "ITA-146.6-11",
@@ -3989,7 +4019,7 @@ def rule_ITA_146_6_13 : Rule :=
     quote := "If the holder of a FHSA dies and the holder’s survivor is designated as the successor holder of the FHSA, the survivor is, immediately after the time of death, deemed to have entered into a new qualifying arrangement in respect of the FHSA unless",
     formula := none,
     amounts := [],
-    defLinks := ["ITA-146.6-1-HOLDER", "ITA-146.6-1-SURV", "ITA-146.6-1-QA", "ITA-146.6-1-QIND", "ITA-146.6-1-QW", "ITA-146.6-1-FHSA"] }
+    defLinks := ["ITA-146.6-1-HOLDER", "ITA-146.6-1-SURV", "ITA-146.6-1-QA", "ITA-146.6-1-QIND", "ITA-146.6-1-QW", "ITA-146.6-1-FHSA", "ITA-146-1-RRSP"] }
 
 def rule_ITA_146_6_14 : Rule :=
   { id := "ITA-146.6-14",
@@ -4021,7 +4051,7 @@ def rule_ITA_146_6_15 : Rule :=
     quote := "If an amount is received at any time from the FHSA of a deceased holder by the holder’s legal representative and a survivor of the holder is entitled to all or a portion of the amount",
     formula := none,
     amounts := [],
-    defLinks := ["ITA-146.6-1-SURV", "ITA-146.6-1-HOLDER", "ITA-146.6-1-FHSA", "ITA-146.6-1-BEN"] }
+    defLinks := ["ITA-146.6-1-SURV", "ITA-146.6-1-HOLDER", "ITA-146.6-1-FHSA", "ITA-146.6-1-BEN", "ITA-146-1-RRSP"] }
 
 def rule_ITA_146_6_16 : Rule :=
   { id := "ITA-146.6-16",
@@ -4043,9 +4073,9 @@ def rule_ITA_146_6_17_A : Rule :=
   { id := "ITA-146.6-17-A",
     provision := "146.6(17)(a)",
     sectionLabel := "146.6",
-    kind := .exemption,
+    kind := .applicationGate,
     actor := "an arrangement that ceases at a particular time to be a FHSA",
-    statement := "If an arrangement ceases at a particular time to be a FHSA, subsections (3) and (3.1) do not apply in respect of that arrangement after the particular time.",
+    statement := "If an arrangement ceases at a particular time to be a FHSA, subsections (3) and (3.1) do not apply in respect of that arrangement after the particular time. Carried as an applicationGate on subsections (3) and (3.1): it fixes when they stop applying, and takes no class out of a charge.",
     conditions := ["An arrangement ceases at a particular time to be a FHSA"],
     overrides := [
       { kind := .exception, target := "146.6(3)", targetEncoded := true, words := "subsections (3) and (3.1) do not apply in respect of that arrangement after the particular time", note := "Disapplies the trust exemption in subsection (3) after cessation." },
@@ -4112,7 +4142,7 @@ def rule_ITA_146_6_17_E : Rule :=
     provision := "146.6(17)(e)",
     sectionLabel := "146.6",
     kind := .definition,
-    actor := "the holder of an arrangement that is a deposit or contract and ceases to be a FHSA",
+    actor := "an arrangement that ceases to be a FHSA and is a deposit or contract",
     statement := "If an arrangement that ceases to be a FHSA at a particular time is a deposit or contract, it is deemed to have been disposed of immediately before that time for proceeds equal to its fair market value then. If it is an annuity contract, it is deemed to be a separate annuity contract issued at that time otherwise than as a FHSA. Each person with an interest (or, for civil law, a right) in the separate annuity contract or deposit is deemed to acquire it at that time at a cost equal to its fair market value.",
     conditions := ["An arrangement ceases at a particular time to be a FHSA", "The arrangement is a deposit or contract"],
     overrides := [
@@ -4145,11 +4175,11 @@ def rule_ITA_198_1 : Rule :=
     sectionLabel := "198",
     kind := .duty,
     actor := "every trust governed by a deferred profit sharing plan or revoked plan",
-    statement := "A trust governed by a deferred profit sharing plan or revoked plan that acquires a non-qualified investment, or uses or permits to be used any property of the trust as security for a loan, must pay a tax equal to the fair market value of the non-qualified investment at the time it was acquired, or of the property used as security at the time it commenced to be so used. The formula names that fair market value as one input; which of the two applies depends on the event.",
+    statement := "A trust governed by a deferred profit sharing plan or revoked plan that acquires a non-qualified investment, or uses or permits to be used any property of the trust as security for a loan, must pay a tax equal to the fair market value of the non-qualified investment at the time it was acquired, or of the property used as security at the time it commenced to be so used.",
     conditions := ["The trust acquires a non-qualified investment, or uses or permits to be used any property of the trust as security for a loan"],
     overrides := [],
     quote := "shall pay a tax equal to the fair market value of (c) the non-qualified investment at the time it was acquired by the trust, or (d) the property used as security at the time it commenced to be so used",
-    formula := some (Expr.var "fairMarketValueAtAcquisitionOrSecurityUse"),
+    formula := none,
     amounts := [],
     defLinks := ["ITA-204-NQI", "ITA-204-RP"] }
 
@@ -4215,8 +4245,8 @@ def rule_ITA_198_6 : Rule :=
     sectionLabel := "198",
     kind := .definition,
     actor := "the Act",
-    statement := "For the purposes of section 198, acquiring an interest in, or paying an amount under, a life insurance policy is deemed not to be the acquisition of a non-qualified investment, and disposing of an interest in a life insurance policy is deemed not to be the disposition of one. The exception: where a trust governed by a deferred profit sharing plan or revoked plan makes a payment under or to acquire an interest in a life insurance policy that fails the tests in paragraphs (c) to (e), the payment is deemed to be the acquisition of a non-qualified investment at a cost equal to the payment. The exception edge targets paragraphs (a) and (b), which are not separate rules.",
-    conditions := ["For the purposes of section 198", "Exception applies where the trust makes a payment under or to acquire an interest in a life insurance policy other than one under which (c) the trust is or is about to become the only person entitled to any rights or benefits (other than the insurer's), (d) the cash surrender value is or will be, at or before the end of the year in which the insured person attains 71 years of age, if all premiums are paid, not less than the maximum total amount payable by the insurer, and (e) the total of the premiums payable in any year is not greater than the total of twelve monthly instalments"],
+    statement := "For the purposes of section 198, acquiring an interest in, or paying an amount under, a life insurance policy is deemed not to be the acquisition of a non-qualified investment, and disposing of an interest in a life insurance policy is deemed not to be the disposition of one. The exception: where a trust governed by a deferred profit sharing plan or revoked plan makes a payment under or to acquire an interest in a life insurance policy that does not meet all three of the requirements in paragraphs (c), (d) and (e) (so a failure of any one triggers it), the payment is deemed to be the acquisition of a non-qualified investment at a cost equal to the payment. The exception edge targets paragraphs (a) and (b), which are not separate rules.",
+    conditions := ["For the purposes of section 198", "Exception applies where the trust makes a payment under or to acquire an interest in a life insurance policy other than one under which (c) the trust is or is about to become the only person entitled to any rights or benefits (other than the insurer's), (d) the cash surrender value of the policy (exclusive of accumulated dividends) is or will be, at or before the end of the year in which the insured person attains 71 years of age, if all premiums under the policy are paid, not less than the maximum total amount (exclusive of accumulated dividends) payable by the insurer under the policy, and (e) the total of the premiums payable in any year under the policy is not greater than the total of the amounts that, if the annual premiums had been payable in monthly instalments, would have been payable as such instalments in the 12 months commencing with the date the policy was issued"],
     overrides := [
       { kind := .deeming, target := "acquisition of an interest in or payment of an amount under a life insurance policy, deemed not to be the acquisition of a non-qualified investment", targetEncoded := false, words := "the acquisition of an interest in or the payment of an amount under a life insurance policy shall be deemed not to be the acquisition of a non-qualified investment", note := "" },
       { kind := .deeming, target := "disposition of an interest in a life insurance policy, deemed not to be the disposition of a non-qualified investment", targetEncoded := false, words := "the disposition of an interest in a life insurance policy shall be deemed not to be the disposition of a non-qualified investment", note := "" },
@@ -4235,7 +4265,7 @@ def rule_ITA_198_6_1 : Rule :=
     kind := .definition,
     actor := "the Act",
     statement := "A life insurance policy giving the policyholder an option to receive annuity payments, and that otherwise complies with paragraph 198(6)(d), is deemed to comply with that paragraph while the option is unexercised. When the option is exercised, the policy is deemed to have been disposed of at that time for the cash surrender value immediately before that time, and an annuity contract is deemed to have been acquired at that time at a cost equal to that amount.",
-    conditions := ["The policy gives the policyholder an option to receive annuity payments and otherwise complies with paragraph 198(6)(d)"],
+    conditions := ["The policy gives the policyholder an option to receive annuity payments and otherwise complies with paragraph 198(6)(d)", "Where the option has not been exercised (the deemed compliance in paragraph (a))", "Where at a particular time the option is exercised (the deemed disposition and annuity acquisition in paragraph (b))"],
     overrides := [
       { kind := .deeming, target := "policy with unexercised annuity option, deemed to comply with paragraph 198(6)(d)", targetEncoded := false, words := "where the option has not been exercised, to comply with that paragraph", note := "" },
       { kind := .deeming, target := "policy on exercise of the annuity option, deemed disposed of at its cash surrender value", targetEncoded := false, words := "to have been disposed of at that time for an amount equal to the cash surrender value of the policy immediately before that time", note := "" },
@@ -4269,7 +4299,7 @@ def rule_ITA_198_8 : Rule :=
     sectionLabel := "198",
     kind := .definition,
     actor := "the Act",
-    statement := "Where a trust surrenders, cancels, assigns or otherwise disposes of its interest in a life insurance policy, it is deemed, for the purposes of subsection 198(4), to have disposed of each non-qualified investment that payments under the policy were deemed by subsection 198(6) to acquire, and the proceeds of the disposition are deemed to be the amount, if any, by which the amount the trust received exceeds the total of each earlier payment deemed not to be the acquisition of a non-qualified investment and the cash surrender value on December 21, 1966. The formula states the proceeds in paragraph (b).",
+    statement := "Where a trust surrenders, cancels, assigns or otherwise disposes of its interest in a life insurance policy, it is deemed, for the purposes of subsection 198(4), to have disposed of each non-qualified investment that payments under the policy were deemed by subsection 198(6) to acquire, and the proceeds of the disposition are deemed to be the amount, if any, by which the amount the trust received exceeds the total of each amount paid by the trust under or to acquire an interest in the policy, the payment of which is deemed by section 198 not to be the acquisition of a non-qualified investment, and the cash surrender value on December 21, 1966 of the trust's interest in the policy on that date. The formula states the proceeds in paragraph (b).",
     conditions := ["The trust surrenders, cancels, assigns or otherwise disposes of its interest in a life insurance policy"],
     overrides := [
       { kind := .deeming, target := "each non-qualified investment deemed acquired under subsection 198(6), deemed disposed of for the purposes of subsection 198(4)", targetEncoded := false, words := "the trust shall be deemed, for the purposes of subsection 198(4), to have disposed of each non-qualified investment", note := "" },
@@ -4460,7 +4490,7 @@ def rule_ITA_202_6 : Rule :=
     kind := .definition,
     actor := "the Act",
     statement := "For the purposes of subsections 161(1) and 202(5), a trust liable to pay tax under Part X on acquiring a non-qualified investment or on using its property as security for a loan is, except to the extent the tax has previously been paid, deemed to have paid tax on the date the property is disposed of or the loan ceases to be extant, in an amount equal to the refund referred to in subsection 198(4) for that property or subsection 198(5) for the loan. (The source text reads \"disposed ofor\"; the quote keeps it.)",
-    conditions := ["The trust is liable to pay tax under Part X on the acquisition of a non-qualified investment or on the use of its property as security for a loan", "Except to the extent that the tax has previously been paid"],
+    conditions := ["For the purposes of subsections 161(1) and 202(5)", "The trust is liable to pay tax under Part X on the acquisition of a non-qualified investment or on the use of its property as security for a loan", "Except to the extent that the tax has previously been paid"],
     overrides := [
       { kind := .deeming, target := "tax paid by the trust on the date the property is disposed of or the loan ceases to be extant, in an amount equal to the refund under subsection 198(4) or 198(5)", targetEncoded := false, words := "be deemed to have paid tax on the date on which the property is disposed ofor on which the loan ceases to be extant", note := "" },
     ],
@@ -4532,7 +4562,7 @@ def rule_ITA_204_XS : Rule :=
     kind := .definition,
     actor := "the Act",
     statement := "In Part X, \"excluded share\" means each share of the capital stock of a private corporation where (a) the paid-up capital represented by all its issued and outstanding shares that would, but for this definition, be equity shares is less than 50% of the paid-up capital represented by all its issued and outstanding shares other than non-participating shares, or (b) a non-participating share is outstanding whose owner has a right to a dividend at a fixed annual rate over 12%, or at an annual rate up to a fixed maximum annual rate that is over 12%, expressed as a rate based on paid-up capital value.",
-    conditions := ["The corporation is a private corporation", "Paragraph (a) or paragraph (b) is met"],
+    conditions := ["The corporation is a private corporation", "Paragraph (a) or paragraph (b) is met", "In paragraph (a), the shares counted are those that would, but for this definition, be equity shares"],
     overrides := [],
     quote := "means each share of the capital stock of a private corporation where",
     formula := none,
@@ -4560,7 +4590,7 @@ def rule_ITA_204_INQI : Rule :=
     kind := .definition,
     actor := "the Act",
     statement := "In Part X, an \"initial non-qualified investment\" of a trust means an investment held by the trust on December 21, 1966 that was, on that date, a non-qualified investment, but not any interest in a life insurance policy, nor an equity share that would be a qualified investment if its date of acquisition were December 21, 1966.",
-    conditions := ["Held by the trust on December 21, 1966 and a non-qualified investment on that date"],
+    conditions := ["Held by the trust on December 21, 1966 and a non-qualified investment on that date", "Not any interest in a life insurance policy", "Not an equity share that would be a qualified investment if the date of acquisition of the share were December 21, 1966"],
     overrides := [],
     quote := "means an investment held by the trust on December 21, 1966 that was, on that date, a non-qualified investment but does not include (a) any interest in a life insurance policy, or (b) an equity share that would be a qualified investment if the date of acquisition of the share were December 21, 1966",
     formula := none,
@@ -4621,7 +4651,7 @@ def rule_ITA_204_QI : Rule :=
     quote := "for a trust governed by a deferred profit sharing plan or revoked plan means, with the exception of excluded property in relation to the trust,",
     formula := none,
     amounts := [],
-    defLinks := ["ITA-204-EP", "ITA-204-ES", "ITA-204-DO", "ITA-204-RP"] }
+    defLinks := ["ITA-146-1-RSP", "ITA-204-EP", "ITA-204-ES", "ITA-204-DO", "ITA-204-RP"] }
 
 def rule_ITA_204_RP : Rule :=
   { id := "ITA-204-RP",
@@ -4649,7 +4679,7 @@ def rule_ITA_204_1_1 : Rule :=
     quote := "the individual shall, in respect of that month, pay a tax under this Part equal to 1% of that portion of the total of all those excess amounts that has not been paid by those plans to the individual before the end of that month",
     formula := some (Expr.rate ⟨1, 100⟩ (Expr.var "excessAmountsNotYetPaidOutByPlans")),
     amounts := [],
-    defLinks := ["ITA-204.2-1"] }
+    defLinks := ["ITA-146-1-RRSP", "ITA-204.2-1"] }
 
 def rule_ITA_204_1_2 : Rule :=
   { id := "ITA-204.1-2",
@@ -4665,7 +4695,7 @@ def rule_ITA_204_1_2 : Rule :=
     quote := "that amount shall be deemed to have been paid to the individual by the plan at the time referred to in that paragraph",
     formula := none,
     amounts := [],
-    defLinks := [] }
+    defLinks := ["ITA-146-1-RRSP"] }
 
 def rule_ITA_204_1_2_1 : Rule :=
   { id := "ITA-204.1-2.1",
@@ -4718,13 +4748,13 @@ def rule_ITA_204_2_1 : Rule :=
     sectionLabel := "204.2",
     kind := .definition,
     actor := "the Act",
-    statement := "The \"excess amount for a year in respect of registered retirement savings plans\" of an individual at a particular time is nil for a year after 1990. For a year before 1991 it is the amount, if any, by which the total of the amounts the individual paid in the year and before the particular time to plans of which the individual or the individual's spouse or common-law partner is annuitant (other than amounts to which paragraph 60(j), 60(j.01), 60(j.1), 60(j.2) or 60(l) applies or would apply, or transfers under subsections 146(16), 147(19), 147.3(1) and 147.3(4) to 147.3(7)) and the gifts made to a plan of which the individual is annuitant (other than by the spouse or common-law partner) exceeds the total of the amounts deductible for the preceding year in respect of those payments and the greater of $5,500 and the amount deductible for the year in respect of those payments. The computation is carried in prose.",
-    conditions := ["For a year after 1990: nil", "For a year before 1991: the excess described in paragraph (b), in the year and before the particular time"],
+    statement := "The \"excess amount for a year in respect of registered retirement savings plans\" of an individual at a particular time is nil for a year after 1990. For a year before 1991 it is the amount, if any, by which the total of the amounts the individual paid in the year and before the particular time to plans of which the individual or the individual's spouse or common-law partner is annuitant (other than amounts to which paragraph 60(j), 60(j.01), 60(j.1), 60(j.2) or 60(l) applies or would, if the individual were resident in Canada throughout the year, apply, or transfers under subsections 146(16), 147(19), 147.3(1) and 147.3(4) to 147.3(7)) and the gifts made to a plan of which the individual is annuitant (other than by the spouse or common-law partner) exceeds the total of the amounts deductible for the preceding year in respect of those payments and the greater of $5,500 and the amount deductible for the year in respect of those payments. The computation is carried in prose.",
+    conditions := ["For a year after 1990: nil", "For a year before 1991: the excess described in paragraph (b), in the year and before the particular time", "Amounts to which paragraph 60(j), 60(j.01), 60(j.1), 60(j.2) or 60(l) applies or would, if the individual were resident in Canada throughout the year, apply are excluded"],
     overrides := [],
     quote := "Excess amount for a year in respect of registered retirement savings plans of an individual at a particular time means,",
     formula := none,
     amounts := [],
-    defLinks := [] }
+    defLinks := ["ITA-146-1-RRSP", "ITA-146-1-ANN"] }
 
 def rule_ITA_204_2_1_1 : Rule :=
   { id := "ITA-204.2-1.1",
@@ -4738,7 +4768,7 @@ def rule_ITA_204_2_1_1 : Rule :=
     quote := "the amount, if any, by which (a) the amount of the individual’s undeducted RRSP premiums at that time exceeds (b) the amount determined by the formula A + B + R + C + D + E",
     formula := some (Expr.excess (Expr.var "undeductedRrspPremiums") (Expr.add (Expr.add (Expr.add (Expr.add (Expr.add (Expr.var "unusedRrspDeductionRoomPrecedingYear") (Expr.excess (Expr.lesser (Expr.var "rrspDollarLimit") (Expr.rate ⟨18, 100⟩ (Expr.var "earnedIncomePrecedingYear"))) (Expr.var "pensionAdjustmentsAndPrescribedAmounts"))) (Expr.var "pensionAdjustmentReversalTotal")) (Expr.var "cAmountAge18Branch")) (Expr.var "groupPlanAmount")) (Expr.var "eAmountTransitionalBranch"))),
     amounts := [],
-    defLinks := ["ITA-204.2-1.2", "ITA-204.2-1.3", "ITA-204.2-1.5"] }
+    defLinks := ["ITA-146-1-EI", "ITA-146-1-RDOL", "ITA-146-1-URDR", "ITA-204.2-1.2", "ITA-204.2-1.3", "ITA-204.2-1.5"] }
 
 def rule_ITA_204_2_1_2 : Rule :=
   { id := "ITA-204.2-1.2",
@@ -4752,7 +4782,7 @@ def rule_ITA_204_2_1_2 : Rule :=
     quote := "the amount of undeducted RRSP premiums of an individual at any time in a taxation year is the amount determined by the formula H + I - J",
     formula := some (Expr.sub (Expr.add (Expr.var "priorYearCarryH") (Expr.var "premiumsPaidAndGiftsI")) (Expr.excess (Expr.var "receiptsIncludedInIncome") (Expr.var "amountDeductedUnder60l"))),
     amounts := [],
-    defLinks := [] }
+    defLinks := ["ITA-146-1-PREM", "ITA-146-1-ANN", "ITA-146-1-RRSP", "ITA-146.3-1-RRIF"] }
 
 def rule_ITA_204_2_1_3 : Rule :=
   { id := "ITA-204.2-1.3",
@@ -4766,7 +4796,7 @@ def rule_ITA_204_2_1_3 : Rule :=
     quote := "the group plan amount in respect of an individual at any time in a taxation year is the lesser of (a) the lesser of the value of F and the amount determined by the formula F - (G - K)",
     formula := some (Expr.lesser (Expr.lesser (Expr.lesser (Expr.var "qualifyingGroupPlanAmountsInI") (Expr.var "rrspDollarLimitFollowingYear")) (Expr.sub (Expr.lesser (Expr.var "qualifyingGroupPlanAmountsInI") (Expr.var "rrspDollarLimitFollowingYear")) (Expr.sub (Expr.var "gAmountWithCDEnil") (Expr.var "kAmountPriorGroupPlan")))) (Expr.var "cumulativeExcessIfDNil")),
     amounts := [],
-    defLinks := ["ITA-204.2-1.1", "ITA-204.2-1.2", "ITA-204.2-1.31"] }
+    defLinks := ["ITA-146-1-RDOL", "ITA-204.2-1.1", "ITA-204.2-1.2", "ITA-204.2-1.31"] }
 
 def rule_ITA_204_2_1_31 : Rule :=
   { id := "ITA-204.2-1.31",
@@ -4774,13 +4804,13 @@ def rule_ITA_204_2_1_31 : Rule :=
     sectionLabel := "204.2",
     kind := .definition,
     actor := "the Act",
-    statement := "For the purposes of the description of F in paragraph 204.2(1.3)(a), a \"qualifying group plan amount\" in respect of an individual is a premium paid under a registered retirement savings plan, or an employer or former employer contribution to the individual's pooled registered pension plan account, if (a) the plan is part of a qualifying arrangement or is a pooled registered pension plan, (b) the premium or contribution is an amount to which the individual is entitled for services rendered (whether or not as an employee), and (c) it was remitted on the individual's behalf by the person required to remunerate the individual for the services, or by an agent. It excludes the part the individual could have prevented by making or failing to make an election, or exercising or failing to exercise any other right under the plan, within 12 months before the payment, and that would not as a consequence have been remitted to another plan.",
-    conditions := ["(a) The plan is part of a qualifying arrangement or is a pooled registered pension plan", "(b) The premium or contribution is an amount to which the individual is entitled for services rendered by the individual (whether or not as an employee)", "(c) The premium or contribution was remitted to the plan on behalf of the individual by the person or body of persons required to remunerate the individual for the services, or by an agent", "Does not include the part the individual could have prevented by an election or other right under the plan within 12 months before the time the premium was paid or the contribution was made"],
+    statement := "For the purposes of the description of F in paragraph 204.2(1.3)(a), a \"qualifying group plan amount\" in respect of an individual is a premium paid under a registered retirement savings plan, or an employer or former employer contribution to the individual's pooled registered pension plan account, if (a) the plan is part of a qualifying arrangement or is a pooled registered pension plan, (b) the premium or contribution is an amount to which the individual is entitled for services rendered (whether or not as an employee), and (c) it was remitted on the individual's behalf by the person required to remunerate the individual for the services, or by an agent. It excludes the part the individual could have prevented by making (or failing to make) an election, or exercising (or failing to exercise) any other right under the plan, after beginning to participate in the plan and within 12 months before the time the premium was paid or the contribution was made, and that would not as a consequence have been required to be remitted on behalf of the individual to another registered retirement savings plan or pooled registered pension plan or to a money purchase provision of a registered pension plan.",
+    conditions := ["(a) The plan is part of a qualifying arrangement or is a pooled registered pension plan", "(b) The premium or contribution is an amount to which the individual is entitled for services rendered by the individual (whether or not as an employee)", "(c) The premium or contribution was remitted to the plan on behalf of the individual by the person or body of persons required to remunerate the individual for the services, or by an agent", "Does not include the part the individual could have prevented by an election or other right under the plan after beginning to participate in the plan and within 12 months before the time the premium was paid or the contribution was made, and that would not as a consequence have been required to be remitted on behalf of the individual to another registered retirement savings plan or pooled registered pension plan or to a money purchase provision of a registered pension plan"],
     overrides := [],
     quote := "a qualifying group plan amount in respect of an individual is a premium paid under a registered retirement savings plan or an amount contributed by an employer or former employer of the individual to an account of the individual under a pooled registered pension plan if",
     formula := none,
     amounts := [],
-    defLinks := ["ITA-204.2-1.32"] }
+    defLinks := ["ITA-146-1-RRSP", "ITA-204.2-1.32"] }
 
 def rule_ITA_204_2_1_32 : Rule :=
   { id := "ITA-204.2-1.32",
@@ -4811,7 +4841,7 @@ def rule_ITA_204_2_1_4 : Rule :=
     quote := "For the purposes of subsection 204.2(1.2), (a) where an amount in respect of a registered retirement savings plan has been included in computing an individual’s income pursuant to paragraph 146(12)(b)",
     formula := none,
     amounts := [],
-    defLinks := [] }
+    defLinks := ["ITA-146-1-RRSP", "ITA-146.3-1-RRIF"] }
 
 def rule_ITA_204_2_1_5 : Rule :=
   { id := "ITA-204.2-1.5",
@@ -4825,7 +4855,7 @@ def rule_ITA_204_2_1_5 : Rule :=
     quote := "an individual’s transitional amount at any time in a taxation year is the lesser of (a) $6,000, and (b) where the value of L is nil, nil, and in any other case, the amount determined by the formula L - M",
     formula := none,
     amounts := [],
-    defLinks := ["ITA-204.2-1.1", "ITA-204.2-1.2"] }
+    defLinks := ["ITA-146-1-RRSP", "ITA-146.3-1-RRIF", "ITA-204.2-1.1", "ITA-204.2-1.2"] }
 
 def rule_ITA_204_2_2 : Rule :=
   { id := "ITA-204.2-2",
@@ -4843,7 +4873,7 @@ def rule_ITA_204_2_2 : Rule :=
     quote := "the plan that ceased to exist shall be deemed to remain in existence and the individual or the individual’s spouse or common-law partner, as the case may be, shall be deemed to continue to be the annuitant thereunder",
     formula := none,
     amounts := [],
-    defLinks := ["ITA-204.2-1"] }
+    defLinks := ["ITA-146-1-RRSP", "ITA-146-1-ANN", "ITA-204.2-1"] }
 
 def rule_ITA_204_2_3 : Rule :=
   { id := "ITA-204.2-3",
@@ -4859,7 +4889,7 @@ def rule_ITA_204_2_3 : Rule :=
     quote := "the retirement savings plan shall be deemed to have become a registered retirement savings plan on the later of the day on which the plan came into existence and May 25, 1976",
     formula := none,
     amounts := [],
-    defLinks := ["ITA-204.2-1", "ITA-204.2-1.2"] }
+    defLinks := ["ITA-146-1-RSP", "ITA-146-1-RRSP", "ITA-146-1-ANN", "ITA-204.2-1", "ITA-204.2-1.2"] }
 
 def rule_ITA_204_2_4 : Rule :=
   { id := "ITA-204.2-4",
@@ -4867,8 +4897,8 @@ def rule_ITA_204_2_4 : Rule :=
     sectionLabel := "204.2",
     kind := .definition,
     actor := "the Act",
-    statement := "The \"excess amount\" at any time for a trust governed by a deferred profit sharing plan means the total of all amounts each of which is (a) the portion of contributions made to the trust before that time and after May 25, 1976 by a beneficiary that has not been returned to the beneficiary before that time (other than contributions deducted under paragraph 60(k) of the former Act, amounts transferred under subsection 147(19), and the portion of contributions made in each calendar year before 1991 not over $5,500), or (b) a gift received by the trust before that time and after May 25, 1976. The computation is carried in prose.",
-    conditions := ["Contributions made by a beneficiary before that time and after May 25, 1976, other than the amounts listed in subparagraphs (a)(i) to (iii), to the extent not returned before that time", "Gifts received by the trust before that time and after May 25, 1976"],
+    statement := "The \"excess amount\" at any time for a trust governed by a deferred profit sharing plan means the total of all amounts each of which is (a) the portion of contributions made to the trust before that time and after May 25, 1976 by a beneficiary that has not been returned to the beneficiary before that time (other than contributions deducted under paragraph 60(k) of the former Act, amounts transferred under subsection 147(19), and the portion of the contributions (other than those referred to in subparagraphs 204.2(4)(a)(i) and (ii)) made by the beneficiary in each calendar year before 1991 not in excess of $5,500), or (b) a gift received by the trust before that time and after May 25, 1976. The computation is carried in prose.",
+    conditions := ["Contributions made by a beneficiary before that time and after May 25, 1976, other than the amounts listed in subparagraphs (a)(i) to (iii) (in (iii), the portion of the contributions, other than those referred to in subparagraphs 204.2(4)(a)(i) and (ii), made by the beneficiary in each calendar year before 1991 not in excess of $5,500), to the extent not returned before that time", "Gifts received by the trust before that time and after May 25, 1976"],
     overrides := [],
     quote := "Excess amount at any time for a trust governed by a deferred profit sharing plan means the total of all amounts each of which is",
     formula := none,
@@ -4941,15 +4971,15 @@ def rule_ITA_207_01_1_ADV : Rule :=
     sectionLabel := "207.01",
     kind := .definition,
     actor := "the Act",
-    statement := "Advantage, in relation to a registered plan, means (a) any benefit, loan or indebtedness conditional in any way on the existence of the plan, other than five listed excluded items (administrative or investment services; an arm's-length loan or indebtedness, including a TFSA loan meeting the conditions in subsection 146.2(4) or (4.1); a payment out of the plan in satisfaction of an interest; a payment or allocation to the plan by the issuer, carrier or promoter; amounts under the Canada Disability Savings Act, the Canada Education Savings Act or a designated provincial program; and a broadly offered incentive-program benefit whose main purposes do not include tax-exempt benefit); (b) a benefit that is an increase in the total fair market value of plan property reasonably attributable to a non-arm's-length transaction with a tax-benefit purpose, certain payments for services or investment returns involving the controlling individual or a non-arm's-length person, a swap transaction, or specified non-qualified investment income not paid out within 90 days of a notice under subsection 207.06(4); (c) a benefit that is income or a capital gain reasonably attributable to a prohibited investment, to certain amounts received by the controlling individual or a non-arm's-length person (for plans other than a TFSA), or to a deliberate over-contribution; (d) a registered plan strip; and (e) a prescribed benefit. The sub-lists in paragraphs (a) to (c) are summarised here, not restated item by item.",
-    conditions := ["(a) a benefit, loan or indebtedness conditional in any way on the existence of the registered plan, other than the five exclusions in subparagraphs (i) to (v)", "(b) an increase in plan property value attributable to the transactions, payments, swap transaction or unpaid specified non-qualified investment income in subparagraphs (i) to (iv)", "(c) income or a capital gain attributable to the sources in subparagraphs (i) to (iii)", "(d) a registered plan strip in respect of the plan", "(e) a prescribed benefit"],
+    statement := "Advantage, in relation to a registered plan, means (a) any benefit, loan or indebtedness conditional in any way on the existence of the plan, other than six listed excluded items, subparagraphs (i) to (v) counting (iv.1) (administrative or investment services; an arm's-length loan or indebtedness, including a TFSA loan meeting the conditions in subsection 146.2(4) or (4.1); a payment out of the plan in satisfaction of an interest; a payment or allocation to the plan by the issuer, carrier or promoter; amounts under the Canada Disability Savings Act, the Canada Education Savings Act or a designated provincial program; and a broadly offered incentive-program benefit whose main purposes do not include tax-exempt benefit); (b) a benefit that is an increase in the total fair market value of plan property, if it is reasonable to consider, having regard to all the circumstances, that the increase is attributable, directly or indirectly, to a transaction or event or series of them that would not have occurred in a normal commercial or investment context in which parties deal with each other at arm's length and act prudently, knowledgeably and willingly, and had as one of its main purposes to enable a person or partnership to benefit from the Part I tax exemption (other than a payment, not exceeding a reasonable amount, by the controlling individual that would be described by paragraph 20(1)(bb) as read in), certain payments for services or investment returns involving the controlling individual or a non-arm's-length person, a swap transaction, or specified non-qualified investment income not paid out within 90 days of a notice under subsection 207.06(4); (c) a benefit that is income or a capital gain reasonably attributable to a prohibited investment in respect of the plan or any other registered plan of the controlling individual, to certain amounts received by the controlling individual or a non-arm's-length person (for plans other than a TFSA), or to a deliberate over-contribution; (d) a registered plan strip; and (e) a prescribed benefit. The sub-lists in paragraphs (a) to (c) are summarised here, not restated item by item.",
+    conditions := ["(a) a benefit, loan or indebtedness conditional in any way on the existence of the registered plan, other than the six exclusions in subparagraphs (i) to (v), including (iv.1)", "(b) a benefit that is an increase in the total fair market value of the property held in connection with the plan, if it is reasonable to consider, having regard to all the circumstances, that the increase is attributable, directly or indirectly, to the transactions, payments, swap transaction or unpaid specified non-qualified investment income in subparagraphs (i) to (iv); in subparagraph (i), other than a payment, not exceeding a reasonable amount, by the controlling individual where the payment would be described by paragraph 20(1)(bb) as read in", "(c) income or a capital gain reasonably attributable, directly or indirectly, to the sources in subparagraphs (i) to (iii), where (i) is a prohibited investment in respect of the plan or any other registered plan of the controlling individual", "(d) a registered plan strip in respect of the plan", "(e) a prescribed benefit"],
     overrides := [
       { kind := .deeming, target := "the references to the taxpayer in paragraph 20(1)(bb)", targetEncoded := false, words := "if the reference to “the taxpayer” in subparagraph (i) of that paragraph were read as a reference to “a controlling individual of a registered plan” and if the references to “the taxpayer” in subparagraph (ii) of that paragraph were read as references to “the registered plan”", note := "Reading-in rule used to test the reasonable-payment carve-out in paragraph (b)(i)." },
     ],
     quote := "advantage , in relation to a registered plan, means (a) any benefit, loan or indebtedness that is conditional in any way on the existence of the registered plan, other than",
     formula := none,
     amounts := [],
-    defLinks := ["ITA-207.01-1-RP", "ITA-207.01-1-CI", "ITA-207.01-1-RPS", "ITA-207.01-1-PI", "ITA-207.01-1-DOC", "ITA-207.01-1-SWAP", "ITA-207.01-1-SNQII"] }
+    defLinks := ["ITA-207.01-1-RP", "ITA-207.01-1-CI", "ITA-207.01-1-RPS", "ITA-207.01-1-PI", "ITA-207.01-1-DOC", "ITA-207.01-1-SWAP", "ITA-207.01-1-SNQII", "ITA-146.1-1-DPP"] }
 
 def rule_ITA_207_01_1_AR : Rule :=
   { id := "ITA-207.01-1-AR",
@@ -4977,7 +5007,7 @@ def rule_ITA_207_01_1_CI : Rule :=
     quote := "controlling individual , of a registered plan, means (a) the holder of a TFSA; (b) a holder of a RDSP; (c) a subscriber of a RESP; (d) the annuitant of a RRIF or RRSP; or (e) the holder of a FHSA.",
     formula := none,
     amounts := [],
-    defLinks := [] }
+    defLinks := ["ITA-146.2-1-HOLDER", "ITA-146.6-1-HOLDER", "ITA-146.3-1-ANN", "ITA-146-1-ANN", "ITA-146.1-1-SUB"] }
 
 def rule_ITA_207_01_1_DOC : Rule :=
   { id := "ITA-207.01-1-DOC",
@@ -5005,7 +5035,7 @@ def rule_ITA_207_01_1_DA : Rule :=
     quote := "designated amount of an individual means an amount, not exceeding the excess FHSA amount of the individual, designated by the individual in the prescribed form and manner that is",
     formula := none,
     amounts := [],
-    defLinks := ["ITA-207.01-1-EFA"] }
+    defLinks := ["ITA-207.01-1-EFA", "ITA-146.6-1-HOLDER", "ITA-146.6-1-FHSA"] }
 
 def rule_ITA_207_01_1_EQ : Rule :=
   { id := "ITA-207.01-1-EQ",
@@ -5035,7 +5065,7 @@ def rule_ITA_207_01_1_EFA : Rule :=
     quote := "excess FHSA amount of an individual at a particular time in a taxation year means (a) the amount determined by the formula",
     formula := none,
     amounts := [("FHSA annual amount in D(i)", ⟨8000, 1⟩), ("FHSA total amount in D(ii)", ⟨40000, 1⟩)],
-    defLinks := ["ITA-207.01-1-DA"] }
+    defLinks := ["ITA-207.01-1-DA", "ITA-146.6-1-FHSACF", "ITA-146.6-1-NRFTA", "ITA-146.6-1-MPP", "ITA-146.6-1-FHSA", "ITA-146.6-1-HOLDER"] }
 
 def rule_ITA_207_01_1_EFA_A : Rule :=
   { id := "ITA-207.01-1-EFA-A",
@@ -5049,7 +5079,7 @@ def rule_ITA_207_01_1_EFA_A : Rule :=
     quote := "A + B + C − D − E − F where",
     formula := some (Expr.sub (Expr.sub (Expr.sub (Expr.add (Expr.add (Expr.var "efaPriorYearExcess") (Expr.var "efaContributions")) (Expr.var "efaTransfersIn")) (Expr.lesser (Expr.add (Expr.lit ⟨8000, 1⟩) (Expr.var "efaCarryforwardAsAdjusted")) (Expr.sub (Expr.lit ⟨40000, 1⟩) (Expr.var "efaPriorDeductionsG")))) (Expr.var "efaDesignatedAndIncluded")) (Expr.var "efaPriorInclusionsNotReducing")),
     amounts := [("FHSA annual amount in D(i)", ⟨8000, 1⟩), ("FHSA total amount in D(ii)", ⟨40000, 1⟩)],
-    defLinks := ["ITA-207.01-1-EFA"] }
+    defLinks := ["ITA-207.01-1-EFA", "ITA-146.6-1-FHSACF", "ITA-146.6-1-NRFTA", "ITA-146.6-1-MPP"] }
 
 def rule_ITA_207_01_1_ETA : Rule :=
   { id := "ITA-207.01-1-ETA",
@@ -5063,7 +5093,7 @@ def rule_ITA_207_01_1_ETA : Rule :=
     quote := "excess TFSA amount of an individual at a particular time in a calendar year means the amount, if any, determined by the formula",
     formula := some (Expr.excess (Expr.sub (Expr.sub (Expr.sub (Expr.sub (Expr.var "etaContributions") (Expr.var "etaUnusedRoomPrevYearEnd")) (Expr.var "etaDistributionsPrevYear")) (Expr.var "etaDollarLimitIfResident")) (Expr.var "etaQualifyingPortionsOfDistributions")) (Expr.lit ⟨0, 1⟩)),
     amounts := [],
-    defLinks := ["ITA-207.01-1-QT", "ITA-207.01-1-EC", "ITA-207.01-1-UTCR", "ITA-207.01-1-SD", "ITA-207.01-1-TDL"] }
+    defLinks := ["ITA-207.01-1-QT", "ITA-207.01-1-EC", "ITA-207.01-1-UTCR", "ITA-207.01-1-SD", "ITA-207.01-1-TDL", "ITA-146.2-1-HOLDER", "ITA-146.2-1-DIST"] }
 
 def rule_ITA_207_01_1_EXP : Rule :=
   { id := "ITA-207.01-1-EXP",
@@ -5091,7 +5121,7 @@ def rule_ITA_207_01_1_EC : Rule :=
     quote := "exempt contribution means a contribution made in a calendar year under a TFSA by the survivor of an individual if",
     formula := none,
     amounts := [],
-    defLinks := ["ITA-207.01-1-ETA"] }
+    defLinks := ["ITA-207.01-1-ETA", "ITA-146.2-1-SURV"] }
 
 def rule_ITA_207_01_1_NQI : Rule :=
   { id := "ITA-207.01-1-NQI",
@@ -5127,15 +5157,15 @@ def rule_ITA_207_01_1_QI : Rule :=
     sectionLabel := "207.01",
     kind := .definition,
     actor := "the Act",
-    statement := "Qualified investment for a trust governed by a FHSA or TFSA means (a) an investment that would be described by any of paragraphs (a) to (d), (f) and (g) of the definition qualified investment in section 204, read with the trust governed by a FHSA or TFSA in place of the trust governed by a deferred profit sharing plan or revoked plan and without the words excluding excluded property; (b) a contract for an annuity issued by a licensed annuities provider if the trust is the only person entitled to payments and the holder can surrender it at any time for roughly the value of the funds that would fund future payments; or (c) a prescribed investment.",
-    conditions := ["(a) an investment that would be described by any of paragraphs (a) to (d), (f) and (g) of the definition qualified investment in section 204, as read in the stated way", "(b) a contract for an annuity issued by a licensed annuities provider, if the trust is the only person entitled to annuity payments and the holder may surrender the contract at any time for an amount approximating the value of the funds that could otherwise fund future payments", "(c) a prescribed investment"],
+    statement := "Qualified investment for a trust governed by a FHSA or TFSA means (a) an investment that would be described by any of paragraphs (a) to (d), (f) and (g) of the definition qualified investment in section 204, read with the trust governed by a FHSA or TFSA in place of the trust governed by a deferred profit sharing plan or revoked plan and without the words excluding excluded property; (b) a contract for an annuity issued by a licensed annuities provider if the trust is the only person who, disregarding any subsequent transfer of the contract by the trust, is or may become entitled to annuity payments, and the holder has a right to surrender it at any time for an amount that would, if reasonable sales and administration charges were ignored, approximate the value of funds that could otherwise fund future periodic payments; or (c) a prescribed investment.",
+    conditions := ["(a) an investment that would be described by any of paragraphs (a) to (d), (f) and (g) of the definition qualified investment in section 204, as read in the stated way", "(b) a contract for an annuity issued by a licensed annuities provider, if the trust is the only person who, disregarding any subsequent transfer of the contract by the trust, is or may become entitled to any annuity payments under the contract, and the holder has a right to surrender the contract at any time for an amount that would, if reasonable sales and administration charges were ignored, approximate the value of funds that could otherwise be applied to fund future periodic payments under the contract", "(c) a prescribed investment"],
     overrides := [
       { kind := .deeming, target := "the reference to a trust governed by a deferred profit sharing plan or revoked plan in the definition qualified investment in section 204", targetEncoded := false, words := "if the reference in that definition to “a trust governed by a deferred profit sharing plan or revoked plan” were read as a reference to “a trust governed by a FHSA or TFSA”", note := "Reading-in rule for paragraph (a)." },
     ],
     quote := "qualified investment for a trust governed by a FHSA or TFSA means (a) an investment that would be described by any of paragraphs (a) to (d), (f) and (g) of the definition qualified investment in section 204",
     formula := none,
     amounts := [],
-    defLinks := ["ITA-207.01-1-RP"] }
+    defLinks := ["ITA-207.01-1-RP", "ITA-204-QI"] }
 
 def rule_ITA_207_01_1_QT : Rule :=
   { id := "ITA-207.01-1-QT",
@@ -5149,7 +5179,7 @@ def rule_ITA_207_01_1_QT : Rule :=
     quote := "qualifying transfer means the transfer of an amount from a TFSA of which a particular individual is the holder if",
     formula := none,
     amounts := [],
-    defLinks := [] }
+    defLinks := ["ITA-146.2-1-HOLDER"] }
 
 def rule_ITA_207_01_1_RP : Rule :=
   { id := "ITA-207.01-1-RP",
@@ -5163,7 +5193,7 @@ def rule_ITA_207_01_1_RP : Rule :=
     quote := "registered plan means a FHSA, RDSP, RESP, RRIF, RRSP or TFSA.",
     formula := none,
     amounts := [],
-    defLinks := [] }
+    defLinks := ["ITA-146.6-1-FHSA", "ITA-146.1-1-RESP", "ITA-146.3-1-RRIF", "ITA-146-1-RRSP"] }
 
 def rule_ITA_207_01_1_RPS : Rule :=
   { id := "ITA-207.01-1-RPS",
@@ -5177,7 +5207,7 @@ def rule_ITA_207_01_1_RPS : Rule :=
     quote := "registered plan strip , in respect of a registered plan that is not a TFSA, means the amount of a reduction in the fair market value of property held in connection with the registered plan",
     formula := none,
     amounts := [],
-    defLinks := ["ITA-207.01-1-RP", "ITA-207.01-1-CI", "ITA-207.01-1-DA"] }
+    defLinks := ["ITA-207.01-1-RP", "ITA-207.01-1-CI", "ITA-207.01-1-DA", "ITA-146.01-1-EXW", "ITA-146.02-1-EXW", "ITA-146.6-1-QW", "ITA-146.1-1-ROP"] }
 
 def rule_ITA_207_01_1_SD : Rule :=
   { id := "ITA-207.01-1-SD",
@@ -5191,7 +5221,7 @@ def rule_ITA_207_01_1_SD : Rule :=
     quote := "specified distribution means (a) a distribution made under a TFSA to the extent that it is, or is reasonably attributable to, an amount that is",
     formula := none,
     amounts := [],
-    defLinks := ["ITA-207.01-1-ADV", "ITA-207.01-1-SNQII"] }
+    defLinks := ["ITA-207.01-1-ADV", "ITA-207.01-1-SNQII", "ITA-146.2-1-HOLDER", "ITA-146.2-1-DIST"] }
 
 def rule_ITA_207_01_1_SNQII : Rule :=
   { id := "ITA-207.01-1-SNQII",
@@ -5219,7 +5249,7 @@ def rule_ITA_207_01_1_SWAP : Rule :=
     quote := "swap transaction , in respect of a registered plan, means a transfer of property between the registered plan and its controlling individual or a person with whom the controlling individual does not deal at arm’s length, but does not include",
     formula := none,
     amounts := [],
-    defLinks := ["ITA-207.01-1-RP", "ITA-207.01-1-CI", "ITA-207.01-1-PI", "ITA-207.01-1-NQI", "ITA-207.01-1-EXP"] }
+    defLinks := ["ITA-207.01-1-RP", "ITA-207.01-1-CI", "ITA-207.01-1-PI", "ITA-207.01-1-NQI", "ITA-207.01-1-EXP", "ITA-146.1-1-CON"] }
 
 def rule_ITA_207_01_1_TDL : Rule :=
   { id := "ITA-207.01-1-TDL",
@@ -5247,7 +5277,7 @@ def rule_ITA_207_01_1_TPIB : Rule :=
     quote := "transitional prohibited investment benefit , of a controlling individual for a taxation year, means the amount determined by the formula",
     formula := some (Expr.sub (Expr.var "tpibIncomeAndGains") (Expr.var "tpibCapitalLosses")),
     amounts := [],
-    defLinks := ["ITA-207.01-1-TPP", "ITA-207.01-1-PI", "ITA-207.01-1-CI"] }
+    defLinks := ["ITA-207.01-1-TPP", "ITA-207.01-1-PI", "ITA-207.01-1-CI", "ITA-146.3-1-RRIF", "ITA-146-1-RRSP"] }
 
 def rule_ITA_207_01_1_TPP : Rule :=
   { id := "ITA-207.01-1-TPP",
@@ -5261,7 +5291,7 @@ def rule_ITA_207_01_1_TPP : Rule :=
     quote := "transitional prohibited property , at any time for a particular trust governed by a registered plan (other than a TFSA) of a controlling individual, means a property that is held by the particular trust at that time, that was held",
     formula := none,
     amounts := [],
-    defLinks := ["ITA-207.01-1-PI", "ITA-207.01-1-CI", "ITA-207.01-1-RP"] }
+    defLinks := ["ITA-207.01-1-PI", "ITA-207.01-1-CI", "ITA-207.01-1-RP", "ITA-146.3-1-RRIF", "ITA-146-1-RRSP"] }
 
 def rule_ITA_207_01_1_UTCR : Rule :=
   { id := "ITA-207.01-1-UTCR",
@@ -5275,7 +5305,7 @@ def rule_ITA_207_01_1_UTCR : Rule :=
     quote := "unused TFSA contribution room of an individual at the end of a calendar year means, (a) if the year is before 2009, nil;",
     formula := none,
     amounts := [],
-    defLinks := ["ITA-207.01-1-TDL", "ITA-207.01-1-QT", "ITA-207.01-1-SD", "ITA-207.01-1-EC"] }
+    defLinks := ["ITA-207.01-1-TDL", "ITA-207.01-1-QT", "ITA-207.01-1-SD", "ITA-207.01-1-EC", "ITA-146.2-1-HOLDER", "ITA-146.2-1-DIST"] }
 
 def rule_ITA_207_01_1_UTCR_B : Rule :=
   { id := "ITA-207.01-1-UTCR-B",
@@ -5289,7 +5319,7 @@ def rule_ITA_207_01_1_UTCR_B : Rule :=
     quote := "A + B + C - D where A is the individual’s unused TFSA contribution room at the end of the preceding calendar year,",
     formula := some (Expr.sub (Expr.add (Expr.add (Expr.var "utcrPrevYearEnd") (Expr.var "utcrDistributionsPrevYear")) (Expr.var "utcrDollarLimitIfEligible")) (Expr.var "utcrContributionsInYear")),
     amounts := [],
-    defLinks := ["ITA-207.01-1-UTCR"] }
+    defLinks := ["ITA-207.01-1-UTCR", "ITA-146.2-1-HOLDER", "ITA-146.2-1-DIST"] }
 
 def rule_ITA_207_01_2 : Rule :=
   { id := "ITA-207.01-2",
@@ -5320,7 +5350,7 @@ def rule_ITA_207_01_3 : Rule :=
     quote := "If an individual’s survivor becomes the holder of a TFSA as a consequence of the individual’s death and, immediately before the individual’s death, the individual had an excess TFSA amount, the survivor is deemed",
     formula := some (Expr.excess (Expr.var "deceasedExcessTfsaAmount") (Expr.var "fmvOfPropertyOfCeasedTfsaArrangements")),
     amounts := [],
-    defLinks := ["ITA-207.01-1-ETA", "ITA-207.01-1-EC"] }
+    defLinks := ["ITA-207.01-1-ETA", "ITA-207.01-1-EC", "ITA-146.2-1-SURV", "ITA-146.2-1-HOLDER"] }
 
 def rule_ITA_207_01_4 : Rule :=
   { id := "ITA-207.01-4",
@@ -5328,8 +5358,8 @@ def rule_ITA_207_01_4 : Rule :=
     sectionLabel := "207.01",
     kind := .definition,
     actor := "the Act",
-    statement := "An individual has a significant interest in a corporation, partnership or trust at any time if (a) for a corporation, the individual would at that time be a specified shareholder, reading the words in a taxation year and at any time in the year in the definition specified shareholder in subsection 248(1) as at any time and at that time; (b) for a partnership, the individual, alone or with persons and partnerships not dealing at arm's length with the individual, holds interests as a member with a fair market value of 10% or more of the fair market value of the interests of all members; and (c) for a trust, the individual, alone or with such persons and partnerships, holds interests as a beneficiary with a fair market value of 10% or more of the fair market value of the interests of all beneficiaries.",
-    conditions := ["(a) corporation: the individual would at that time be a specified shareholder, as read in the stated way", "(b) partnership: the individual, alone or with non-arm's-length persons and partnerships, holds interests with a fair market value of 10% or more of all members' interests", "(c) trust: the individual, alone or with non-arm's-length persons and partnerships, holds interests as a beneficiary with a fair market value of 10% or more of all beneficiaries' interests"],
+    statement := "An individual has a significant interest in a corporation, partnership or trust at any time if (a) for a corporation, the individual would at that time be a specified shareholder, reading the words in a taxation year and at any time in the year in the definition specified shareholder in subsection 248(1) as at any time and at that time; (b) for a partnership, the individual, alone or with persons and partnerships not dealing at arm's length with the individual, holds interests as a member with a fair market value of 10% or more of the fair market value of the interests of all members; and (c) for a trust, the individual, alone or with such persons and partnerships, holds interests as a beneficiary (as defined in subsection 108(1)) with a fair market value of 10% or more of the fair market value of the interests of all beneficiaries.",
+    conditions := ["(a) corporation: the individual would at that time be a specified shareholder, as read in the stated way", "(b) partnership: the individual, alone or with non-arm's-length persons and partnerships, holds interests with a fair market value of 10% or more of all members' interests", "(c) trust: the individual, alone or with non-arm's-length persons and partnerships, holds interests as a beneficiary (as defined in subsection 108(1)) with a fair market value of 10% or more of all beneficiaries' interests"],
     overrides := [
       { kind := .deeming, target := "the references in the definition specified shareholder in subsection 248(1)", targetEncoded := false, words := "if the references in the portion of the definition specified shareholder in subsection 248(1) before paragraph (a) to “in a taxation year” and “at any time in the year” were read as “at any time” and “at that time”, respectively", note := "Reading-in rule for paragraph (a)." },
     ],
@@ -5350,7 +5380,7 @@ def rule_ITA_207_01_5 : Rule :=
     quote := "The issuer, carrier or promoter of a registered plan shall exercise the care, diligence and skill of a reasonably prudent person to minimize the possibility that a trust governed by the registered plan holds a non-qualified investment",
     formula := none,
     amounts := [],
-    defLinks := ["ITA-207.01-1-RP", "ITA-207.01-1-NQI"] }
+    defLinks := ["ITA-207.01-1-RP", "ITA-207.01-1-NQI", "ITA-146.2-1-ISSUER", "ITA-146.6-1-ISSUER", "ITA-146-1-ISS", "ITA-146.3-1-CAR", "ITA-146.1-1-PRO"] }
 
 def rule_ITA_207_01_6 : Rule :=
   { id := "ITA-207.01-6",
@@ -5431,7 +5461,7 @@ def rule_ITA_207_01_10 : Rule :=
     quote := "Subsection (11) applies in respect of a property if",
     formula := none,
     amounts := [],
-    defLinks := ["ITA-207.01-1-PI", "ITA-207.01-1-TPP", "ITA-207.01-1-CI"] }
+    defLinks := ["ITA-207.01-1-PI", "ITA-207.01-1-TPP", "ITA-207.01-1-CI", "ITA-146.3-1-RRIF", "ITA-146-1-RRSP"] }
 
 def rule_ITA_207_01_11 : Rule :=
   { id := "ITA-207.01-11",
@@ -5469,7 +5499,7 @@ def rule_ITA_207_01_12 : Rule :=
     quote := "Subsection (13) applies in respect of a property other than money if",
     formula := none,
     amounts := [],
-    defLinks := ["ITA-207.01-1-PI", "ITA-207.01-1-TPP", "ITA-207.01-1-CI"] }
+    defLinks := ["ITA-207.01-1-PI", "ITA-207.01-1-TPP", "ITA-207.01-1-CI", "ITA-146.3-1-RRIF", "ITA-146-1-RRSP"] }
 
 def rule_ITA_207_01_13 : Rule :=
   { id := "ITA-207.01-13",
@@ -5515,7 +5545,7 @@ def rule_ITA_207_021 : Rule :=
     quote := "the individual shall, in respect of that month, pay a tax under this Part equal to 1% of the highest such amount in that month",
     formula := some (Expr.rate ⟨1, 100⟩ (Expr.var "highestExcessFhsa")),
     amounts := [],
-    defLinks := ["ITA-207.01-1-EFA"] }
+    defLinks := ["ITA-207.01-1-EFA", "ITA-146.6-1-FHSA"] }
 
 def rule_ITA_207_022 : Rule :=
   { id := "ITA-207.022",
@@ -5531,7 +5561,7 @@ def rule_ITA_207_022 : Rule :=
     quote := "the survivor is deemed to have made, at the beginning of the month following the individual’s death, a contribution under a FHSA equal to the amount, if any, by which",
     formula := some (Expr.excess (Expr.var "deceasedExcessFhsaAmount") (Expr.var "fmvOfDeceasedFhsaProperty")),
     amounts := [],
-    defLinks := ["ITA-207.01-1-EFA"] }
+    defLinks := ["ITA-207.01-1-EFA", "ITA-146.6-1-SURV", "ITA-146.6-1-FHSA", "ITA-146.6-1-HOLDER"] }
 
 def rule_ITA_207_03 : Rule :=
   { id := "ITA-207.03",
@@ -5545,7 +5575,7 @@ def rule_ITA_207_03 : Rule :=
     quote := "the individual shall pay a tax under this Part equal to 1% of the amount of the contribution in respect of each month that ends after the particular time and before the earlier of",
     formula := some (Expr.rate ⟨1, 100⟩ (Expr.var "nonResidentTfsaContribution")),
     amounts := [],
-    defLinks := ["ITA-207.01-1-QT", "ITA-207.01-1-EC"] }
+    defLinks := ["ITA-207.01-1-QT", "ITA-207.01-1-EC", "ITA-146.2-1-DIST"] }
 
 def rule_ITA_207_04_1 : Rule :=
   { id := "ITA-207.04-1",
@@ -5663,7 +5693,7 @@ def rule_ITA_207_04_7 : Rule :=
     quote := "a right received by a lender under a securities lending arrangement is deemed not to be a non-qualified investment for a trust if",
     formula := none,
     amounts := [],
-    defLinks := ["ITA-207.01-1-NQI", "ITA-207.01-1-CI"] }
+    defLinks := ["ITA-207.01-1-NQI", "ITA-207.01-1-CI", "ITA-204-QI"] }
 
 def rule_ITA_207_05_1 : Rule :=
   { id := "ITA-207.05-1",
@@ -5703,7 +5733,7 @@ def rule_ITA_207_05_2_A : Rule :=
     conditions := ["The advantage is a benefit"],
     overrides := [],
     quote := "(a) in the case of a benefit, the fair market value of the benefit;",
-    formula := some (Expr.var "benefitFairMarketValue"),
+    formula := none,
     amounts := [],
     defLinks := [] }
 
@@ -5717,7 +5747,7 @@ def rule_ITA_207_05_2_B : Rule :=
     conditions := ["The advantage is a loan or an indebtedness"],
     overrides := [],
     quote := "(b) in the case of a loan or an indebtedness, the amount of the loan or indebtedness;",
-    formula := some (Expr.var "loanOrIndebtednessAmount"),
+    formula := none,
     amounts := [],
     defLinks := [] }
 
@@ -5731,7 +5761,7 @@ def rule_ITA_207_05_2_C : Rule :=
     conditions := ["The advantage is a registered plan strip"],
     overrides := [],
     quote := "(c) in the case of a registered plan strip, the amount of the registered plan strip.",
-    formula := some (Expr.var "registeredPlanStripAmount"),
+    formula := none,
     amounts := [],
     defLinks := ["ITA-207.01-1-RPS"] }
 
@@ -5765,7 +5795,7 @@ def rule_ITA_207_05_4 : Rule :=
     quote := "If an individual so elects before March 2, 2013 in prescribed form, subsection (1) does not apply in respect of any advantage that is an amount included in the calculation of the transitional prohibited investment benefit of the individual for a taxation year",
     formula := none,
     amounts := [],
-    defLinks := ["ITA-207.01-1-TPIB", "ITA-207.01-1-ADV"] }
+    defLinks := ["ITA-207.01-1-TPIB", "ITA-207.01-1-ADV", "ITA-146.3-1-RRIF", "ITA-146-1-RRSP"] }
 
 def rule_ITA_207_06_1 : Rule :=
   { id := "ITA-207.06-1",
@@ -5779,7 +5809,7 @@ def rule_ITA_207_06_1 : Rule :=
     quote := "the Minister may waive or cancel all or part of the liability if (a) the individual establishes to the satisfaction of the Minister that the liability arose as a consequence of a reasonable error; and (b) one or more distributions are made without delay under a TFSA of which the individual is the holder",
     formula := none,
     amounts := [],
-    defLinks := ["ITA-207.01-1-ETA"] }
+    defLinks := ["ITA-207.01-1-ETA", "ITA-146.2-1-HOLDER", "ITA-146.2-1-DIST"] }
 
 def rule_ITA_207_06_2 : Rule :=
   { id := "ITA-207.06-2",
@@ -5807,7 +5837,7 @@ def rule_ITA_207_06_3 : Rule :=
     quote := "the Minister may waive or cancel all or part of the liability if (a) the individual establishes to the satisfaction of the Minister that the liability arose as a consequence of a reasonable error; and (b) one or more distributions are made without delay under a FHSA of which the individual is the holder",
     formula := none,
     amounts := [],
-    defLinks := ["ITA-207.01-1-EFA"] }
+    defLinks := ["ITA-207.01-1-EFA", "ITA-146.6-1-HOLDER", "ITA-146.6-1-FHSA"] }
 
 def rule_ITA_207_06_4 : Rule :=
   { id := "ITA-207.06-4",
@@ -5835,7 +5865,7 @@ def rule_ITA_207_061 : Rule :=
     quote := "A holder of a TFSA shall include in computing the holder’s income for a taxation year under Part I any portion of a distribution made in the year",
     formula := none,
     amounts := [],
-    defLinks := ["ITA-207.01-1-SD", "ITA-207.01-1-SNQII"] }
+    defLinks := ["ITA-207.01-1-SD", "ITA-207.01-1-SNQII", "ITA-146.2-1-HOLDER", "ITA-146.2-1-DIST"] }
 
 def rule_ITA_207_062 : Rule :=
   { id := "ITA-207.062",
@@ -5937,7 +5967,7 @@ def rule_ITA_207_07_3 : Rule :=
     amounts := [],
     defLinks := [] }
 
-def rules : List Rule := [rule_ITA_146_1_ANN, rule_ITA_146_1_BEN, rule_ITA_146_1_EI, rule_ITA_146_1_ISS, rule_ITA_146_1_MAT, rule_ITA_146_1_NPSPA, rule_ITA_146_1_NQI, rule_ITA_146_1_PREM, rule_ITA_146_1_QI, rule_ITA_146_1_RDL, rule_ITA_146_1_RDOL, rule_ITA_146_1_ROP, rule_ITA_146_1_RRSP, rule_ITA_146_1_RI, rule_ITA_146_1_RSP, rule_ITA_146_1_SCP, rule_ITA_146_1_TPA, rule_ITA_146_1_URDR, rule_ITA_146_1_1, rule_ITA_146_2, rule_ITA_146_3, rule_ITA_146_4, rule_ITA_146_4_A, rule_ITA_146_4_B, rule_ITA_146_4_C, rule_ITA_146_5, rule_ITA_146_5_1, rule_ITA_146_5_2, rule_ITA_146_5_201, rule_ITA_146_5_21, rule_ITA_146_6_1, rule_ITA_146_7, rule_ITA_146_8, rule_ITA_146_8_01, rule_ITA_146_8_1, rule_ITA_146_8_2, rule_ITA_146_8_21, rule_ITA_146_8_3, rule_ITA_146_8_5, rule_ITA_146_8_6, rule_ITA_146_8_6_B, rule_ITA_146_8_7, rule_ITA_146_8_8, rule_ITA_146_8_9, rule_ITA_146_8_91, rule_ITA_146_8_92, rule_ITA_146_8_93, rule_ITA_146_9, rule_ITA_146_10, rule_ITA_146_10_1, rule_ITA_146_10_1_A, rule_ITA_146_10_1_B, rule_ITA_146_12, rule_ITA_146_12_A, rule_ITA_146_12_B, rule_ITA_146_13, rule_ITA_146_14, rule_ITA_146_15, rule_ITA_146_16, rule_ITA_146_16_C, rule_ITA_146_16_D, rule_ITA_146_16_E, rule_ITA_146_20, rule_ITA_146_21, rule_ITA_146_21_C, rule_ITA_146_21_D, rule_ITA_146_21_1, rule_ITA_146_21_2, rule_ITA_146_21_3, rule_ITA_146_22, rule_ITA_146_22_A, rule_ITA_146_22_B, rule_ITA_146_22_C, rule_ITA_146_01_1_ANN, rule_ITA_146_01_1_BEN, rule_ITA_146_01_1_CD, rule_ITA_146_01_1_DW, rule_ITA_146_01_1_EA, rule_ITA_146_01_1_EP, rule_ITA_146_01_1_EXW, rule_ITA_146_01_1_HBPB, rule_ITA_146_01_1_ISS, rule_ITA_146_01_1_PP, rule_ITA_146_01_1_PREM, rule_ITA_146_01_1_QH, rule_ITA_146_01_1_REA, rule_ITA_146_01_1_RP, rule_ITA_146_01_1_SDP, rule_ITA_146_01_1_SEA, rule_ITA_146_01_2_A, rule_ITA_146_01_2_A_1, rule_ITA_146_01_2_B, rule_ITA_146_01_2_C, rule_ITA_146_01_2_D, rule_ITA_146_01_2_1_A, rule_ITA_146_01_2_1_B, rule_ITA_146_01_3, rule_ITA_146_01_4, rule_ITA_146_01_4_1, rule_ITA_146_01_4_2, rule_ITA_146_01_5, rule_ITA_146_01_6, rule_ITA_146_01_7_A, rule_ITA_146_01_7_B, rule_ITA_146_01_7_C, rule_ITA_146_01_7_D, rule_ITA_146_02_1_ANN, rule_ITA_146_02_1_BEN, rule_ITA_146_02_1_EA, rule_ITA_146_02_1_EP, rule_ITA_146_02_1_EXW, rule_ITA_146_02_1_FTS, rule_ITA_146_02_1_LLPB, rule_ITA_146_02_1_PP, rule_ITA_146_02_1_PREM, rule_ITA_146_02_1_QEP, rule_ITA_146_02_1_RPD, rule_ITA_146_02_2, rule_ITA_146_02_3, rule_ITA_146_02_4, rule_ITA_146_02_5, rule_ITA_146_02_6, rule_ITA_146_02_7_A, rule_ITA_146_02_7_B, rule_ITA_146_02_7_C, rule_ITA_146_02_7_D, rule_ITA_146_1_1_AIP, rule_ITA_146_1_1_BEN, rule_ITA_146_1_1_CON, rule_ITA_146_1_1_DPP, rule_ITA_146_1_1_EAP, rule_ITA_146_1_1_ESP, rule_ITA_146_1_1_PSEI, rule_ITA_146_1_1_PSSL, rule_ITA_146_1_1_PRO, rule_ITA_146_1_1_PPC, rule_ITA_146_1_1_QI, rule_ITA_146_1_1_QEP, rule_ITA_146_1_1_ROP, rule_ITA_146_1_1_RESP, rule_ITA_146_1_1_SEP, rule_ITA_146_1_1_SP, rule_ITA_146_1_1_SUB, rule_ITA_146_1_1_TRU, rule_ITA_146_1_1_1, rule_ITA_146_1_1_2, rule_ITA_146_1_2, rule_ITA_146_1_2_1, rule_ITA_146_1_2_2, rule_ITA_146_1_2_21, rule_ITA_146_1_2_22, rule_ITA_146_1_2_3, rule_ITA_146_1_3, rule_ITA_146_1_4, rule_ITA_146_1_4_1, rule_ITA_146_1_5, rule_ITA_146_1_6, rule_ITA_146_1_6_1_B, rule_ITA_146_1_6_1_C, rule_ITA_146_1_7, rule_ITA_146_1_7_1_A, rule_ITA_146_1_7_1_B, rule_ITA_146_1_7_2_EA, rule_ITA_146_1_12, rule_ITA_146_1_12_1, rule_ITA_146_1_12_2, rule_ITA_146_1_13, rule_ITA_146_1_13_1, rule_ITA_146_1_14, rule_ITA_146_1_15, rule_ITA_146_3_1_ANN, rule_ITA_146_3_1_CAR, rule_ITA_146_3_1_DB, rule_ITA_146_3_1_MIN, rule_ITA_146_3_1_PHC, rule_ITA_146_3_1_QI, rule_ITA_146_3_1_RRIF, rule_ITA_146_3_1_RIF, rule_ITA_146_3_1_1, rule_ITA_146_3_1_2, rule_ITA_146_3_1_3, rule_ITA_146_3_1_4, rule_ITA_146_3_1_5, rule_ITA_146_3_2, rule_ITA_146_3_2_E1, rule_ITA_146_3_2_E2, rule_ITA_146_3_3, rule_ITA_146_3_3_D, rule_ITA_146_3_3_E, rule_ITA_146_3_3_1, rule_ITA_146_3_4, rule_ITA_146_3_5, rule_ITA_146_3_5_1, rule_ITA_146_3_5_3, rule_ITA_146_3_5_4_A, rule_ITA_146_3_5_4_B, rule_ITA_146_3_5_5, rule_ITA_146_3_6, rule_ITA_146_3_6_1_A, rule_ITA_146_3_6_1_B, rule_ITA_146_3_6_11, rule_ITA_146_3_6_2, rule_ITA_146_3_6_3, rule_ITA_146_3_6_4, rule_ITA_146_3_7, rule_ITA_146_3_9_A, rule_ITA_146_3_9_B, rule_ITA_146_3_10, rule_ITA_146_3_11_A, rule_ITA_146_3_11_B, rule_ITA_146_3_12, rule_ITA_146_3_14, rule_ITA_146_3_14_1, rule_ITA_146_3_14_2, rule_ITA_146_3_15, rule_ITA_146_2_1_DIST, rule_ITA_146_2_1_HOLDER, rule_ITA_146_2_1_ISSUER, rule_ITA_146_2_1_QA, rule_ITA_146_2_1_SURV, rule_ITA_146_2_2, rule_ITA_146_2_3, rule_ITA_146_2_4, rule_ITA_146_2_4_1, rule_ITA_146_2_5, rule_ITA_146_2_6, rule_ITA_146_2_6_1_A, rule_ITA_146_2_6_1_B, rule_ITA_146_2_7, rule_ITA_146_2_8, rule_ITA_146_2_9_A, rule_ITA_146_2_9_B, rule_ITA_146_2_9_C, rule_ITA_146_2_10, rule_ITA_146_2_11, rule_ITA_146_2_12, rule_ITA_146_2_13, rule_ITA_146_6_1_AFL, rule_ITA_146_6_1_BEN, rule_ITA_146_6_1_FHSA, rule_ITA_146_6_1_FHSACF, rule_ITA_146_6_1_HOLDER, rule_ITA_146_6_1_ISSUER, rule_ITA_146_6_1_MPP, rule_ITA_146_6_1_NRFTA, rule_ITA_146_6_1_NQINV, rule_ITA_146_6_1_QINV, rule_ITA_146_6_1_QA, rule_ITA_146_6_1_QH, rule_ITA_146_6_1_QIND, rule_ITA_146_6_1_QW, rule_ITA_146_6_1_SURV, rule_ITA_146_6_2, rule_ITA_146_6_3, rule_ITA_146_6_3_1, rule_ITA_146_6_4_A, rule_ITA_146_6_4_B, rule_ITA_146_6_5, rule_ITA_146_6_6, rule_ITA_146_6_7, rule_ITA_146_6_8_A, rule_ITA_146_6_8_B, rule_ITA_146_6_9, rule_ITA_146_6_10, rule_ITA_146_6_11, rule_ITA_146_6_12, rule_ITA_146_6_13, rule_ITA_146_6_14, rule_ITA_146_6_15, rule_ITA_146_6_16, rule_ITA_146_6_17_A, rule_ITA_146_6_17_B, rule_ITA_146_6_17_C, rule_ITA_146_6_17_D, rule_ITA_146_6_17_E, rule_ITA_146_6_18, rule_ITA_198_1, rule_ITA_198_2, rule_ITA_198_3, rule_ITA_198_4, rule_ITA_198_5, rule_ITA_198_6, rule_ITA_198_6_1, rule_ITA_198_7, rule_ITA_198_8, rule_ITA_199_1_A, rule_ITA_199_1_B, rule_ITA_199_1_C, rule_ITA_199_1_D, rule_ITA_199_2, rule_ITA_200, rule_ITA_201, rule_ITA_202_1, rule_ITA_202_2, rule_ITA_202_3, rule_ITA_202_4, rule_ITA_202_5, rule_ITA_202_6, rule_ITA_203, rule_ITA_204_DO, rule_ITA_204_ES, rule_ITA_204_EP, rule_ITA_204_XS, rule_ITA_204_IB, rule_ITA_204_INQI, rule_ITA_204_NPS, rule_ITA_204_NQI, rule_ITA_204_PUCV, rule_ITA_204_QI, rule_ITA_204_RP, rule_ITA_204_1_1, rule_ITA_204_1_2, rule_ITA_204_1_2_1, rule_ITA_204_1_3, rule_ITA_204_1_4, rule_ITA_204_2_1, rule_ITA_204_2_1_1, rule_ITA_204_2_1_2, rule_ITA_204_2_1_3, rule_ITA_204_2_1_31, rule_ITA_204_2_1_32, rule_ITA_204_2_1_4, rule_ITA_204_2_1_5, rule_ITA_204_2_2, rule_ITA_204_2_3, rule_ITA_204_2_4, rule_ITA_204_2_5, rule_ITA_204_3_1, rule_ITA_204_3_2, rule_ITA_207_01_1, rule_ITA_207_01_1_ADV, rule_ITA_207_01_1_AR, rule_ITA_207_01_1_CI, rule_ITA_207_01_1_DOC, rule_ITA_207_01_1_DA, rule_ITA_207_01_1_EQ, rule_ITA_207_01_1_EFA, rule_ITA_207_01_1_EFA_A, rule_ITA_207_01_1_ETA, rule_ITA_207_01_1_EXP, rule_ITA_207_01_1_EC, rule_ITA_207_01_1_NQI, rule_ITA_207_01_1_PI, rule_ITA_207_01_1_QI, rule_ITA_207_01_1_QT, rule_ITA_207_01_1_RP, rule_ITA_207_01_1_RPS, rule_ITA_207_01_1_SD, rule_ITA_207_01_1_SNQII, rule_ITA_207_01_1_SWAP, rule_ITA_207_01_1_TDL, rule_ITA_207_01_1_TPIB, rule_ITA_207_01_1_TPP, rule_ITA_207_01_1_UTCR, rule_ITA_207_01_1_UTCR_B, rule_ITA_207_01_2, rule_ITA_207_01_3, rule_ITA_207_01_4, rule_ITA_207_01_5, rule_ITA_207_01_6, rule_ITA_207_01_7, rule_ITA_207_01_8, rule_ITA_207_01_9, rule_ITA_207_01_10, rule_ITA_207_01_11, rule_ITA_207_01_12, rule_ITA_207_01_13, rule_ITA_207_02, rule_ITA_207_021, rule_ITA_207_022, rule_ITA_207_03, rule_ITA_207_04_1, rule_ITA_207_04_2, rule_ITA_207_04_3, rule_ITA_207_04_4, rule_ITA_207_04_5, rule_ITA_207_04_5_B, rule_ITA_207_04_6, rule_ITA_207_04_7, rule_ITA_207_05_1, rule_ITA_207_05_2, rule_ITA_207_05_2_A, rule_ITA_207_05_2_B, rule_ITA_207_05_2_C, rule_ITA_207_05_3, rule_ITA_207_05_4, rule_ITA_207_06_1, rule_ITA_207_06_2, rule_ITA_207_06_3, rule_ITA_207_06_4, rule_ITA_207_061, rule_ITA_207_062, rule_ITA_207_07_1, rule_ITA_207_07_1_B, rule_ITA_207_07_1_1, rule_ITA_207_07_2, rule_ITA_207_07_2_B, rule_ITA_207_07_3]
+def rules : List Rule := [rule_ITA_146_1_ANN, rule_ITA_146_1_BEN, rule_ITA_146_1_EI, rule_ITA_146_1_ISS, rule_ITA_146_1_MAT, rule_ITA_146_1_NPSPA, rule_ITA_146_1_NQI, rule_ITA_146_1_PREM, rule_ITA_146_1_QI, rule_ITA_146_1_RDL, rule_ITA_146_1_RDOL, rule_ITA_146_1_ROP, rule_ITA_146_1_RRSP, rule_ITA_146_1_RI, rule_ITA_146_1_RSP, rule_ITA_146_1_SCP, rule_ITA_146_1_TPA, rule_ITA_146_1_URDR, rule_ITA_146_1_1, rule_ITA_146_2, rule_ITA_146_3, rule_ITA_146_4, rule_ITA_146_4_A, rule_ITA_146_4_B, rule_ITA_146_4_C, rule_ITA_146_5, rule_ITA_146_5_1, rule_ITA_146_5_2, rule_ITA_146_5_201, rule_ITA_146_5_21, rule_ITA_146_6_1, rule_ITA_146_7, rule_ITA_146_8, rule_ITA_146_8_01, rule_ITA_146_8_1, rule_ITA_146_8_2, rule_ITA_146_8_21, rule_ITA_146_8_3, rule_ITA_146_8_5, rule_ITA_146_8_6, rule_ITA_146_8_6_B, rule_ITA_146_8_7, rule_ITA_146_8_8, rule_ITA_146_8_9, rule_ITA_146_8_91, rule_ITA_146_8_92, rule_ITA_146_8_93, rule_ITA_146_9, rule_ITA_146_10, rule_ITA_146_10_1, rule_ITA_146_10_1_A, rule_ITA_146_10_1_B, rule_ITA_146_12, rule_ITA_146_12_A, rule_ITA_146_12_B, rule_ITA_146_13, rule_ITA_146_14, rule_ITA_146_15, rule_ITA_146_16, rule_ITA_146_16_C, rule_ITA_146_16_D, rule_ITA_146_16_E, rule_ITA_146_20, rule_ITA_146_21, rule_ITA_146_21_C, rule_ITA_146_21_D, rule_ITA_146_21_1, rule_ITA_146_21_2, rule_ITA_146_21_3, rule_ITA_146_22, rule_ITA_146_22_A, rule_ITA_146_22_B, rule_ITA_146_22_C, rule_ITA_146_01_1_ANN, rule_ITA_146_01_1_BEN, rule_ITA_146_01_1_CD, rule_ITA_146_01_1_DW, rule_ITA_146_01_1_EA, rule_ITA_146_01_1_EP, rule_ITA_146_01_1_EXW, rule_ITA_146_01_1_HBPB, rule_ITA_146_01_1_ISS, rule_ITA_146_01_1_PP, rule_ITA_146_01_1_PREM, rule_ITA_146_01_1_QH, rule_ITA_146_01_1_REA, rule_ITA_146_01_1_RP, rule_ITA_146_01_1_SDP, rule_ITA_146_01_1_SEA, rule_ITA_146_01_2_A, rule_ITA_146_01_2_A_1, rule_ITA_146_01_2_B, rule_ITA_146_01_2_C, rule_ITA_146_01_2_D, rule_ITA_146_01_2_1_A, rule_ITA_146_01_2_1_B, rule_ITA_146_01_3, rule_ITA_146_01_4, rule_ITA_146_01_4_1, rule_ITA_146_01_4_2, rule_ITA_146_01_5, rule_ITA_146_01_6, rule_ITA_146_01_7_A, rule_ITA_146_01_7_B, rule_ITA_146_01_7_C, rule_ITA_146_01_7_D, rule_ITA_146_02_1_ANN, rule_ITA_146_02_1_BEN, rule_ITA_146_02_1_EA, rule_ITA_146_02_1_EP, rule_ITA_146_02_1_EXW, rule_ITA_146_02_1_FTS, rule_ITA_146_02_1_LLPB, rule_ITA_146_02_1_PP, rule_ITA_146_02_1_PREM, rule_ITA_146_02_1_QEP, rule_ITA_146_02_1_RPD, rule_ITA_146_02_2, rule_ITA_146_02_3, rule_ITA_146_02_4, rule_ITA_146_02_5, rule_ITA_146_02_6, rule_ITA_146_02_7_A, rule_ITA_146_02_7_B, rule_ITA_146_02_7_C, rule_ITA_146_02_7_D, rule_ITA_146_1_1_AIP, rule_ITA_146_1_1_BEN, rule_ITA_146_1_1_CON, rule_ITA_146_1_1_DPP, rule_ITA_146_1_1_EAP, rule_ITA_146_1_1_ESP, rule_ITA_146_1_1_PSEI, rule_ITA_146_1_1_PSSL, rule_ITA_146_1_1_PRO, rule_ITA_146_1_1_PPC, rule_ITA_146_1_1_QI, rule_ITA_146_1_1_QEP, rule_ITA_146_1_1_ROP, rule_ITA_146_1_1_RESP, rule_ITA_146_1_1_SEP, rule_ITA_146_1_1_SP, rule_ITA_146_1_1_SUB, rule_ITA_146_1_1_TRU, rule_ITA_146_1_1_1, rule_ITA_146_1_1_2, rule_ITA_146_1_2, rule_ITA_146_1_2_1, rule_ITA_146_1_2_2, rule_ITA_146_1_2_21, rule_ITA_146_1_2_22, rule_ITA_146_1_2_3, rule_ITA_146_1_3, rule_ITA_146_1_4, rule_ITA_146_1_4_1, rule_ITA_146_1_5, rule_ITA_146_1_6, rule_ITA_146_1_6_1_B, rule_ITA_146_1_6_1_C, rule_ITA_146_1_7, rule_ITA_146_1_7_1_A, rule_ITA_146_1_7_1_B, rule_ITA_146_1_7_2_EA, rule_ITA_146_1_12, rule_ITA_146_1_12_1, rule_ITA_146_1_12_2, rule_ITA_146_1_13, rule_ITA_146_1_13_1, rule_ITA_146_1_14, rule_ITA_146_1_15, rule_ITA_146_3_1_ANN, rule_ITA_146_3_1_CAR, rule_ITA_146_3_1_DB, rule_ITA_146_3_1_MIN, rule_ITA_146_3_1_PHC, rule_ITA_146_3_1_QI, rule_ITA_146_3_1_RRIF, rule_ITA_146_3_1_RIF, rule_ITA_146_3_1_1, rule_ITA_146_3_1_2, rule_ITA_146_3_1_3, rule_ITA_146_3_1_4, rule_ITA_146_3_1_5, rule_ITA_146_3_2, rule_ITA_146_3_2_E1, rule_ITA_146_3_2_E2, rule_ITA_146_3_3, rule_ITA_146_3_3_D, rule_ITA_146_3_3_E, rule_ITA_146_3_3_1, rule_ITA_146_3_4, rule_ITA_146_3_5, rule_ITA_146_3_5_1, rule_ITA_146_3_5_3, rule_ITA_146_3_5_4_A, rule_ITA_146_3_5_4_B, rule_ITA_146_3_5_5, rule_ITA_146_3_6, rule_ITA_146_3_6_1_A, rule_ITA_146_3_6_1_B, rule_ITA_146_3_6_11, rule_ITA_146_3_6_2, rule_ITA_146_3_6_3, rule_ITA_146_3_6_4, rule_ITA_146_3_7, rule_ITA_146_3_9_A, rule_ITA_146_3_9_B, rule_ITA_146_3_10, rule_ITA_146_3_11_A, rule_ITA_146_3_11_B, rule_ITA_146_3_12, rule_ITA_146_3_14, rule_ITA_146_3_14_1, rule_ITA_146_3_14_2_A, rule_ITA_146_3_14_2_B, rule_ITA_146_3_15, rule_ITA_146_2_1_DIST, rule_ITA_146_2_1_HOLDER, rule_ITA_146_2_1_ISSUER, rule_ITA_146_2_1_QA, rule_ITA_146_2_1_SURV, rule_ITA_146_2_2, rule_ITA_146_2_3, rule_ITA_146_2_4, rule_ITA_146_2_4_1, rule_ITA_146_2_5, rule_ITA_146_2_6, rule_ITA_146_2_6_1_A, rule_ITA_146_2_6_1_B, rule_ITA_146_2_7, rule_ITA_146_2_8, rule_ITA_146_2_9_EET, rule_ITA_146_2_9_A, rule_ITA_146_2_9_B, rule_ITA_146_2_9_C, rule_ITA_146_2_10, rule_ITA_146_2_11, rule_ITA_146_2_12, rule_ITA_146_2_13, rule_ITA_146_6_1_AFL, rule_ITA_146_6_1_BEN, rule_ITA_146_6_1_FHSA, rule_ITA_146_6_1_FHSACF, rule_ITA_146_6_1_HOLDER, rule_ITA_146_6_1_ISSUER, rule_ITA_146_6_1_MPP, rule_ITA_146_6_1_NRFTA, rule_ITA_146_6_1_NQINV, rule_ITA_146_6_1_QINV, rule_ITA_146_6_1_QA, rule_ITA_146_6_1_QH, rule_ITA_146_6_1_QIND, rule_ITA_146_6_1_QW, rule_ITA_146_6_1_SURV, rule_ITA_146_6_2, rule_ITA_146_6_3, rule_ITA_146_6_3_1, rule_ITA_146_6_4_A, rule_ITA_146_6_4_B, rule_ITA_146_6_5, rule_ITA_146_6_6, rule_ITA_146_6_7, rule_ITA_146_6_8_A, rule_ITA_146_6_8_B, rule_ITA_146_6_9, rule_ITA_146_6_10, rule_ITA_146_6_11, rule_ITA_146_6_12, rule_ITA_146_6_13, rule_ITA_146_6_14, rule_ITA_146_6_15, rule_ITA_146_6_16, rule_ITA_146_6_17_A, rule_ITA_146_6_17_B, rule_ITA_146_6_17_C, rule_ITA_146_6_17_D, rule_ITA_146_6_17_E, rule_ITA_146_6_18, rule_ITA_198_1, rule_ITA_198_2, rule_ITA_198_3, rule_ITA_198_4, rule_ITA_198_5, rule_ITA_198_6, rule_ITA_198_6_1, rule_ITA_198_7, rule_ITA_198_8, rule_ITA_199_1_A, rule_ITA_199_1_B, rule_ITA_199_1_C, rule_ITA_199_1_D, rule_ITA_199_2, rule_ITA_200, rule_ITA_201, rule_ITA_202_1, rule_ITA_202_2, rule_ITA_202_3, rule_ITA_202_4, rule_ITA_202_5, rule_ITA_202_6, rule_ITA_203, rule_ITA_204_DO, rule_ITA_204_ES, rule_ITA_204_EP, rule_ITA_204_XS, rule_ITA_204_IB, rule_ITA_204_INQI, rule_ITA_204_NPS, rule_ITA_204_NQI, rule_ITA_204_PUCV, rule_ITA_204_QI, rule_ITA_204_RP, rule_ITA_204_1_1, rule_ITA_204_1_2, rule_ITA_204_1_2_1, rule_ITA_204_1_3, rule_ITA_204_1_4, rule_ITA_204_2_1, rule_ITA_204_2_1_1, rule_ITA_204_2_1_2, rule_ITA_204_2_1_3, rule_ITA_204_2_1_31, rule_ITA_204_2_1_32, rule_ITA_204_2_1_4, rule_ITA_204_2_1_5, rule_ITA_204_2_2, rule_ITA_204_2_3, rule_ITA_204_2_4, rule_ITA_204_2_5, rule_ITA_204_3_1, rule_ITA_204_3_2, rule_ITA_207_01_1, rule_ITA_207_01_1_ADV, rule_ITA_207_01_1_AR, rule_ITA_207_01_1_CI, rule_ITA_207_01_1_DOC, rule_ITA_207_01_1_DA, rule_ITA_207_01_1_EQ, rule_ITA_207_01_1_EFA, rule_ITA_207_01_1_EFA_A, rule_ITA_207_01_1_ETA, rule_ITA_207_01_1_EXP, rule_ITA_207_01_1_EC, rule_ITA_207_01_1_NQI, rule_ITA_207_01_1_PI, rule_ITA_207_01_1_QI, rule_ITA_207_01_1_QT, rule_ITA_207_01_1_RP, rule_ITA_207_01_1_RPS, rule_ITA_207_01_1_SD, rule_ITA_207_01_1_SNQII, rule_ITA_207_01_1_SWAP, rule_ITA_207_01_1_TDL, rule_ITA_207_01_1_TPIB, rule_ITA_207_01_1_TPP, rule_ITA_207_01_1_UTCR, rule_ITA_207_01_1_UTCR_B, rule_ITA_207_01_2, rule_ITA_207_01_3, rule_ITA_207_01_4, rule_ITA_207_01_5, rule_ITA_207_01_6, rule_ITA_207_01_7, rule_ITA_207_01_8, rule_ITA_207_01_9, rule_ITA_207_01_10, rule_ITA_207_01_11, rule_ITA_207_01_12, rule_ITA_207_01_13, rule_ITA_207_02, rule_ITA_207_021, rule_ITA_207_022, rule_ITA_207_03, rule_ITA_207_04_1, rule_ITA_207_04_2, rule_ITA_207_04_3, rule_ITA_207_04_4, rule_ITA_207_04_5, rule_ITA_207_04_5_B, rule_ITA_207_04_6, rule_ITA_207_04_7, rule_ITA_207_05_1, rule_ITA_207_05_2, rule_ITA_207_05_2_A, rule_ITA_207_05_2_B, rule_ITA_207_05_2_C, rule_ITA_207_05_3, rule_ITA_207_05_4, rule_ITA_207_06_1, rule_ITA_207_06_2, rule_ITA_207_06_3, rule_ITA_207_06_4, rule_ITA_207_061, rule_ITA_207_062, rule_ITA_207_07_1, rule_ITA_207_07_1_B, rule_ITA_207_07_1_1, rule_ITA_207_07_2, rule_ITA_207_07_2_B, rule_ITA_207_07_3]
 
 theorem ids_unique : idsUnique rules = true := by decide
 theorem sections_exist : sectionsExist sectionLabels rules = true := by decide
@@ -5958,5 +5988,5 @@ def ruleFormula (r : Rule) : Expr := r.formula.getD (Expr.lit (d 0))
 end CaLaw.Rules.RegisteredPlans
 
 namespace CaLaw.Rules
-export CaLaw.Rules.RegisteredPlans (rule_ITA_146_1_EI rule_ITA_146_1_NPSPA rule_ITA_146_1_RDL rule_ITA_146_4_B rule_ITA_146_5 rule_ITA_146_5_1 rule_ITA_146_5_2 rule_ITA_146_6_1 rule_ITA_146_7 rule_ITA_146_8_3 rule_ITA_146_8_8 rule_ITA_146_8_92 rule_ITA_146_10 rule_ITA_146_12_B rule_ITA_146_01_1_HBPB rule_ITA_146_01_3 rule_ITA_146_01_5 rule_ITA_146_01_6 rule_ITA_146_02_1_LLPB rule_ITA_146_02_3 rule_ITA_146_02_5 rule_ITA_146_02_6 rule_ITA_146_3_1_1 rule_ITA_146_3_1_4 rule_ITA_146_3_2_E1 rule_ITA_146_3_3_E rule_ITA_146_3_4 rule_ITA_146_3_5_1 rule_ITA_146_3_5_4_B rule_ITA_146_3_6 rule_ITA_146_3_6_3 rule_ITA_146_3_7 rule_ITA_146_3_10 rule_ITA_146_3_11_B rule_ITA_146_2_6_1_B rule_ITA_146_2_9_C rule_ITA_146_6_1_NRFTA rule_ITA_146_6_4_B rule_ITA_146_6_5 rule_ITA_146_6_12 rule_ITA_198_1 rule_ITA_198_4 rule_ITA_198_5 rule_ITA_198_8 rule_ITA_199_1_A rule_ITA_199_1_B rule_ITA_199_1_C rule_ITA_199_1_D rule_ITA_199_2 rule_ITA_201 rule_ITA_204_1_1 rule_ITA_204_1_2_1 rule_ITA_204_1_3 rule_ITA_204_2_1_1 rule_ITA_204_2_1_2 rule_ITA_204_2_1_3 rule_ITA_207_01_1_EFA_A rule_ITA_207_01_1_ETA rule_ITA_207_01_1_TPIB rule_ITA_207_01_1_UTCR_B rule_ITA_207_01_3 rule_ITA_207_02 rule_ITA_207_021 rule_ITA_207_022 rule_ITA_207_03 rule_ITA_207_04_2 rule_ITA_207_05_2_A rule_ITA_207_05_2_B rule_ITA_207_05_2_C rule_ITA_207_062 rule_ITA_207_07_1_B)
+export CaLaw.Rules.RegisteredPlans (rule_ITA_146_1_EI rule_ITA_146_1_NPSPA rule_ITA_146_1_RDL rule_ITA_146_4_B rule_ITA_146_5 rule_ITA_146_5_1 rule_ITA_146_5_2 rule_ITA_146_7 rule_ITA_146_8_3 rule_ITA_146_8_8 rule_ITA_146_8_92 rule_ITA_146_01_1_HBPB rule_ITA_146_01_3 rule_ITA_146_01_5 rule_ITA_146_01_6 rule_ITA_146_02_1_LLPB rule_ITA_146_02_3 rule_ITA_146_02_5 rule_ITA_146_02_6 rule_ITA_146_3_1_1 rule_ITA_146_3_1_4 rule_ITA_146_3_2_E1 rule_ITA_146_3_3_E rule_ITA_146_3_4 rule_ITA_146_3_5_1 rule_ITA_146_3_6_3 rule_ITA_146_3_10 rule_ITA_146_2_6_1_B rule_ITA_146_2_9_C rule_ITA_146_6_1_NRFTA rule_ITA_146_6_4_B rule_ITA_146_6_5 rule_ITA_146_6_12 rule_ITA_198_4 rule_ITA_198_5 rule_ITA_198_8 rule_ITA_199_1_A rule_ITA_199_1_B rule_ITA_199_1_C rule_ITA_199_1_D rule_ITA_199_2 rule_ITA_201 rule_ITA_204_1_1 rule_ITA_204_1_2_1 rule_ITA_204_1_3 rule_ITA_204_2_1_1 rule_ITA_204_2_1_2 rule_ITA_204_2_1_3 rule_ITA_207_01_1_EFA_A rule_ITA_207_01_1_ETA rule_ITA_207_01_1_TPIB rule_ITA_207_01_1_UTCR_B rule_ITA_207_01_3 rule_ITA_207_02 rule_ITA_207_021 rule_ITA_207_022 rule_ITA_207_03 rule_ITA_207_04_2 rule_ITA_207_062 rule_ITA_207_07_1_B)
 end CaLaw.Rules

@@ -50,6 +50,10 @@ RULES = [
 
     rule("ITA-146.2-3", "146.2(3)", "146.2", "applicationGate", "an arrangement seeking to be a qualifying arrangement",
          "The conditions in paragraphs (2)(a), (b) and (e) do not apply to the extent that they are inconsistent with subsection (4), the rule that lets a holder use the TFSA as security for a loan. Carried as an applicationGate on subsection (2), with a subjectTo edge to subsection (4).",
+         conditions=[
+             "Applies only to the conditions in paragraphs (2)(a), (b) and (e)",
+             "Only to the extent that they are inconsistent with subsection (4)",
+         ],
          overrides=[
              edge("exception", "146.2(2)",
                   "do not apply to the extent that they are inconsistent with subsection (4)",
@@ -61,7 +65,7 @@ RULES = [
          def_links=["ITA-146.2-2"]),
 
     rule("ITA-146.2-4", "146.2(4)", "146.2", "permission", "a holder of a TFSA",
-         "A holder of a TFSA may use the holder’s interest (or, for civil law, right) in the TFSA as security for a loan or other indebtedness if the terms are those that persons dealing at arm’s length would have entered into, and it can reasonably be concluded that none of the main purposes of the use is to let a person other than the holder, or a partnership, benefit from the exemption from tax under Part XI.01 on any amount in respect of the TFSA.",
+         "A holder of a TFSA may use the holder’s interest (or, for civil law, right) in the TFSA as security for a loan or other indebtedness if the terms are those that persons dealing at arm’s length would have entered into, and it can reasonably be concluded that none of the main purposes of the use is to let a person other than the holder, or a partnership, benefit from the exemption from tax under this Part of any amount in respect of the TFSA.",
          conditions=[
              "The terms and conditions of the indebtedness are terms and conditions that persons dealing at arm’s length with each other would have entered into",
              "It can reasonably be concluded that none of the main purposes for that use is to enable a person (other than the holder) or a partnership to benefit from the exemption from tax under this Part of any amount in respect of the TFSA",
@@ -70,7 +74,7 @@ RULES = [
          def_links=["ITA-146.2-1-HOLDER"]),
 
     rule("ITA-146.2-4.1", "146.2(4.1)", "146.2", "permission", "a qualifying arrangement that is a deposit",
-         "A qualifying arrangement that is a deposit may provide that the issuer has the right to set off any indebtedness owed by the holder to the issuer, or to a person related to the issuer, against the holder’s interest in the arrangement, if the terms of the indebtedness and the right are those that persons dealing at arm’s length would have entered into, and it is reasonable to conclude that none of the main purposes of the right is to let a person other than the holder, or a partnership, benefit from the exemption from tax under Part XI.01.",
+         "A qualifying arrangement that is a deposit may provide that the issuer has the right to set off any indebtedness owed by the holder to the issuer, or to a person related to the issuer, against the holder’s interest in the arrangement, if the terms of the indebtedness and the right are those that persons dealing at arm’s length would have entered into, and it is reasonable to conclude that none of the main purposes of the right is to let a person other than the holder, or a partnership, benefit from the exemption from tax under this Part.",
          conditions=[
              "The terms and conditions of the indebtedness and the right of set-off are terms and conditions that persons dealing at arm’s length with each other would have entered into",
              "It is reasonable to conclude that none of the main purposes for the right of set-off is to enable a person (other than the holder) or a partnership to benefit from the exemption from tax under this Part of any amount in respect of the TFSA",
@@ -84,12 +88,13 @@ RULES = [
              "The arrangement is, at the time it is entered into, a qualifying arrangement",
              "Its issuer files with the Minister an election in prescribed form and manner to register it as a TFSA under the Social Insurance Number of the individual with whom it was entered into",
              "The election is filed before March of the calendar year following the calendar year in which the arrangement was entered into (or such later date as is acceptable to the Minister)",
+             "Cessation limb: it ceases to be a TFSA at the earliest of (a) the time at which the last holder of the arrangement dies, (b) the time at which the arrangement ceases to be a qualifying arrangement, and (c) the earliest time at which the arrangement is not administered in accordance with the conditions in subsection (2)",
          ],
          quote="the arrangement becomes a TFSA at the time the arrangement was entered into and ceases to be a TFSA at the earliest of the following times:",
          def_links=["ITA-146.2-1-QA", "ITA-146.2-1-ISSUER", "ITA-146.2-1-HOLDER", "ITA-146.2-2"]),
 
     rule("ITA-146.2-6", "146.2(6)", "146.2", "exemption", "a trust that is governed by a TFSA",
-         "No tax is payable under Part XI.01 by a trust governed by a TFSA on its taxable income for a taxation year. The exception is a year in which the trust carries on a business or holds a non-qualified investment: tax is then payable on the amount that would be its taxable income if it had no incomes or losses from sources other than those businesses and properties, and no capital gains or losses other than from dispositions of those properties. For that computation, income includes dividends described in section 83, the trust’s taxable capital gain or allowable capital loss equals its capital gain or loss, and the trust’s income is computed without reference to subsection 104(6). “Non-qualified investment” is defined in subsection 207.01(1), outside the sections of this fragment.",
+         "No tax is payable under this Part by a trust governed by a TFSA on its taxable income for a taxation year. The exception is a year in which the trust carries on a business or holds a non-qualified investment: tax is then payable on the amount that would be its taxable income if it had no incomes or losses from sources other than those businesses and properties, and no capital gains or losses other than from dispositions of those properties. For that computation, income includes dividends described in section 83, the trust’s taxable capital gain or allowable capital loss equals its capital gain or loss, and the trust’s income is computed without reference to subsection 104(6). “Non-qualified investment” is defined in subsection 207.01(1), outside the sections of this fragment.",
          conditions=[
              "The trust is governed by a TFSA",
              "Exception: at any time in the taxation year the trust carries on one or more businesses or holds one or more properties that are non-qualified investments for the trust",
@@ -105,10 +110,11 @@ RULES = [
              edge("exception", "subsection 104(6)",
                   "the trust’s income shall be computed without reference to subsection 104(6)"),
          ],
-         quote="No tax is payable under this Part by a trust that is governed by a TFSA on its taxable income for a taxation year"),
+         quote="No tax is payable under this Part by a trust that is governed by a TFSA on its taxable income for a taxation year",
+         def_links=["ITA-207.01-1-NQI"]),
 
     rule("ITA-146.2-6.1-A", "146.2(6.1)(a)", "146.2", "duty", "the holder of a TFSA governed by a trust that carries on a business",
-         "Where tax is payable under Part XI.01 for a taxation year because of subsection (6) by a TFSA trust that carries on one or more businesses at any time in the year, the holder of the TFSA is jointly and severally, or solidarily, liable with the trust to pay each amount payable under the Act by the trust that is attributable to that business or those businesses.",
+         "Where tax is payable under this Part for a taxation year because of subsection (6) by a TFSA trust that carries on one or more businesses at any time in the year, the holder of the TFSA is jointly and severally, or solidarily, liable with the trust to pay each amount payable under the Act by the trust that is attributable to that business or those businesses.",
          conditions=[
              "Tax is payable under this Part for a taxation year because of subsection (6) by a trust governed by a TFSA",
              "The trust carries on one or more businesses at any time in the taxation year",
@@ -126,6 +132,7 @@ RULES = [
 
     rule("ITA-146.2-7", "146.2(7)", "146.2", "definition", "a holder of a TFSA",
          "An amount credited or added to a deposit that is a TFSA as interest or other income in respect of the TFSA is deemed not to be received by the holder solely because of that crediting or adding.",
+         conditions=["The amount is credited or added to a deposit that is a TFSA as interest or other income in respect of the TFSA"],
          overrides=[
              edge("deeming", "the receipt by the holder of an amount credited or added to a deposit that is a TFSA",
                   "is deemed not to be received by the holder of the TFSA solely because of that crediting or adding",
@@ -153,8 +160,17 @@ RULES = [
          ],
          quote="If an arrangement that governs a trust ceases, at a particular time, to be a TFSA,"),
 
+    rule("ITA-146.2-9-EET", "146.2(9)", "146.2", "definition", "the Act",
+         "In subsection (9), the exemption-end time is the earlier of (i) the time at which the trust ceases to exist and (ii) the end of the first calendar year that begins after the holder dies. The term is defined inline in paragraph (9)(a).",
+         conditions=[
+             "The time at which the trust ceases to exist",
+             "The end of the first calendar year that begins after the holder dies",
+             "The exemption-end time is the earlier of the two",
+         ],
+         quote="the exemption-end time, being in this subsection the earlier of (i) the time at which the trust ceases to exist, and (ii) the end of the first calendar year that begins after the holder dies;",
+         def_links=["ITA-146.2-1-HOLDER"]),
     rule("ITA-146.2-9-A", "146.2(9)(a)", "146.2", "definition", "an arrangement that governs a trust and ceases to be a TFSA because of the holder’s death",
-         "Where such an arrangement ceases to be a TFSA because the holder dies, the arrangement is deemed, for the purposes of subsections (6) and (8), regulations under subsection (13), the definition trust in subsection 108(1), paragraph 149(1)(u.2) and the definitions qualified investment and non-qualified investment in subsection 207.01(1), to continue to be a TFSA until, and to cease to be one immediately after, the exemption-end time. In this subsection the exemption-end time is the earlier of the time the trust ceases to exist and the end of the first calendar year that begins after the holder dies; the term is defined inline and not encoded as a separate definition rule.",
+         "Where such an arrangement ceases to be a TFSA because the holder dies, the arrangement is deemed, for the purposes of subsections (6) and (8), regulations under subsection (13), the definition trust in subsection 108(1), paragraph 149(1)(u.2) and the definitions qualified investment and non-qualified investment in subsection 207.01(1), to continue to be a TFSA until, and to cease to be one immediately after, the exemption-end time. In this subsection the exemption-end time is the earlier of the time the trust ceases to exist and the end of the first calendar year that begins after the holder dies; the term has its own definition rule, ITA-146.2-9-EET.",
          conditions=["An arrangement that governs a trust ceases to be a TFSA because of the death of the holder of the TFSA"],
          overrides=[
              edge("deeming", "the arrangement’s status as a TFSA after the holder’s death",
@@ -162,14 +178,15 @@ RULES = [
                   "Deemed continuation as a TFSA for the listed purposes only."),
          ],
          quote="the arrangement is deemed, for the purposes of subsections (6) and (8), any regulations made under subsection (13), the definition trust in subsection 108(1), paragraph 149(1)(u.2) and the definitions qualified investment and non-qualified investment in subsection 207.01(1), to continue to be a TFSA until, and to cease to be a TFSA immediately after, the exemption-end time",
-         def_links=["ITA-146.2-1-HOLDER"]),
+         def_links=["ITA-146.2-1-HOLDER", "ITA-146.2-9-EET", "ITA-207.01-1-QI", "ITA-207.01-1-NQI"]),
     rule("ITA-146.2-9-B", "146.2(9)(b)", "146.2", "duty", "a taxpayer who receives a payment out of a trust after the holder’s death",
          "In computing a taxpayer’s income for a taxation year there is included the total of all amounts, each determined by A − B − C. A is a payment out of or under the trust, in satisfaction of all or part of the taxpayer’s beneficial interest, in the year, after the holder’s death and at or before the exemption-end time. B is the amount designated for the payment as an exempt contribution (defined in subsection 207.01(1)). C is an amount the trust designates, not exceeding the lesser of (i) the amount by which the payment exceeds B and (ii) the amount by which the fair market value of all the trust’s property immediately before the holder’s death exceeds the total of the C amounts for earlier payments. The computation is carried in prose.",
          conditions=[
              "An arrangement that governs a trust ceases to be a TFSA because of the death of the holder",
              "A payment is made out of or under the trust, in satisfaction of all or part of the taxpayer’s beneficial interest in the trust, in the taxation year, after the holder’s death and at or before the exemption-end time",
          ],
-         quote="there shall be included in computing a taxpayer’s income for a taxation year the total of all amounts each of which is an amount determined by the formula A − B − C"),
+         quote="there shall be included in computing a taxpayer’s income for a taxation year the total of all amounts each of which is an amount determined by the formula A − B − C",
+         def_links=["ITA-146.2-9-EET", "ITA-207.01-1-EC", "ITA-146.2-1-HOLDER"]),
     rule("ITA-146.2-9-C", "146.2(9)(c)", "146.2", "duty", "a trust governed by an arrangement that ceased to be a TFSA because of the holder’s death",
          "In computing the trust’s income for its first taxation year, if any, that begins after the exemption-end time, there is included D − E − F. D is the fair market value of all the trust’s property at the exemption-end time (the text reads “the sum of” that value and the total of all payments out of the trust after the holder’s death and at or before that time). E is the sum of the total of the B amounts in paragraph (b) and the total of all amounts included in a taxpayer’s income under paragraph (b) in respect of the trust. F is the fair market value of all the trust’s property immediately before the holder’s death.",
          conditions=[
@@ -179,7 +196,8 @@ RULES = [
          quote="there shall be included in computing the trust’s income for its first taxation year, if any, that begins after the exemption-end time the amount determined by the formula D − E − F",
          formula=sub(sub(add(var("trustPropertyValueAtExemptionEnd"), var("paymentsAfterDeathToExemptionEnd")),
                          add(var("totalExemptContributionsDesignatedUnderB"), var("totalIncludedUnderParagraphB"))),
-                     var("trustPropertyValueBeforeHolderDeath"))),
+                     var("trustPropertyValueBeforeHolderDeath")),
+         def_links=["ITA-146.2-9-EET", "ITA-146.2-1-HOLDER"]),
 
     rule("ITA-146.2-10", "146.2(10)", "146.2", "definition", "the holder of a TFSA that is an annuity contract that ceases to be a TFSA",
          "When an annuity contract ceases to be a TFSA at a particular time, the holder is deemed to have disposed of the contract immediately before that time for proceeds equal to its fair market value then. The contract is deemed to be a separate annuity contract issued at that time otherwise than as a TFSA. Each person with an interest (or, for civil law, a right) in the separate contract is deemed to acquire it at that time at a cost equal to its fair market value.",
@@ -214,6 +232,7 @@ RULES = [
 
     rule("ITA-146.2-12", "146.2(12)", "146.2", "definition", "an arrangement that is a qualifying arrangement when entered into",
          "An arrangement that is a qualifying arrangement at the time it is entered into is deemed not to be a retirement savings plan, an education savings plan, a retirement income fund or a disability savings plan.",
+         conditions=["The arrangement is a qualifying arrangement at the time it is entered into"],
          overrides=[
              edge("deeming", "the arrangement’s status as a retirement savings plan, an education savings plan, a retirement income fund or a disability savings plan",
                   "is deemed not to be a retirement savings plan, an education savings plan, a retirement income fund or a disability savings plan",
@@ -238,7 +257,7 @@ RULES = [
              "(c) nil, if the taxation year is after the year in which the taxpayer’s maximum participation period has ended or the taxpayer has died",
          ],
          quote="annual FHSA limit of a taxpayer for a taxation year is the least of",
-         def_links=["ITA-146.6-1-FHSACF", "ITA-146.6-1-MPP", "ITA-146.6-1-NRFTA", "ITA-146.6-1-QW", "ITA-146.6-1-FHSA"]),
+         def_links=["ITA-146.6-1-FHSACF", "ITA-146.6-1-MPP", "ITA-146.6-1-NRFTA", "ITA-146.6-1-QW", "ITA-146.6-1-FHSA", "ITA-207.01-1-DA"]),
     rule("ITA-146.6-1-BEN", "146.6(1)", "146.6", "definition", "the Act",
          "In section 146.6, a beneficiary under a FHSA is an individual (including an estate) or a qualified donee that has a right to receive a distribution from the FHSA after the death of the holder.",
          quote="beneficiary under a FHSA means an individual (including an estate) or a qualified donee that has a right to receive a distribution from the FHSA after the death of the holder of the FHSA.",
@@ -280,13 +299,15 @@ RULES = [
          "The net RRSP-to-FHSA transfer amount of a holder at a particular time is the amount by which the total of all amounts transferred under paragraph 146(16)(a.2), at or before that time, to a FHSA of the holder exceeds the total of all amounts designated by the holder under paragraph (a) of the definition designated amount in subsection 207.01(1) at or before that time.",
          quote="net RRSP-to-FHSA transfer amount of a holder at a particular time means the amount by which",
          formula=excess(var("totalTransferredUnder146_16_a2ToFhsa"), var("totalDesignatedUnderDesignatedAmountParaA")),
-         def_links=["ITA-146.6-1-HOLDER", "ITA-146.6-1-FHSA"]),
+         def_links=["ITA-146.6-1-HOLDER", "ITA-146.6-1-FHSA", "ITA-207.01-1-DA"]),
     rule("ITA-146.6-1-NQINV", "146.6(1)", "146.6", "definition", "the Act",
          "In section 146.6, non-qualified investment has the same meaning as in subsection 207.01(1), a cross-reference to a definition outside this fragment.",
-         quote="non-qualified investment has the same meaning as in subsection 207.01(1)."),
+         quote="non-qualified investment has the same meaning as in subsection 207.01(1).",
+         def_links=["ITA-207.01-1-NQI"]),
     rule("ITA-146.6-1-QINV", "146.6(1)", "146.6", "definition", "the Act",
          "In section 146.6, qualified investment has the same meaning as in subsection 207.01(1), a cross-reference to a definition outside this fragment.",
-         quote="qualified investment has the same meaning as in subsection 207.01(1)."),
+         quote="qualified investment has the same meaning as in subsection 207.01(1).",
+         def_links=["ITA-207.01-1-QI"]),
     rule("ITA-146.6-1-QA", "146.6(1)", "146.6", "definition", "the Act",
          "At a particular time, a qualifying arrangement is an arrangement that meets five tests. It is entered into after March 2023 between a person (the issuer) and a qualifying individual. It is an arrangement in trust with a licensed trust company, an annuity contract with a licensed annuities provider, or a deposit with a Canadian Payments Association member or a credit union that belongs to a central. It provides for contributions to the issuer to be used for distributions to the holder. The issuer and the qualifying individual agree when it is entered into that the issuer will file an election to register it as a FHSA, in the prescribed form and manner, under the individual’s Social Insurance Number. Throughout the period from entry to the particular time, it complies with the conditions in subsection (2).",
          conditions=[
@@ -303,6 +324,7 @@ RULES = [
          conditions=[
              "(a) A housing unit located in Canada",
              "(b) A share of the capital stock of a cooperative housing corporation, the holder of which is entitled to possession of a housing unit located in Canada",
+             "Where the context so requires, a reference to such a share means the housing unit to which the share relates",
          ],
          quote="qualifying home means (a) a housing unit located in Canada; or"),
     rule("ITA-146.6-1-QIND", "146.6(1)", "146.6", "definition", "the Act",
@@ -344,10 +366,10 @@ RULES = [
              "(i) The arrangement meets prescribed conditions",
          ],
          quote="For the purposes of paragraph (e) of the definition qualifying arrangement in subsection (1), the conditions are as follows:",
-         def_links=["ITA-146.6-1-QA", "ITA-146.6-1-HOLDER", "ITA-146.6-1-ISSUER", "ITA-146.6-1-MPP", "ITA-146.6-1-FHSA"]),
+         def_links=["ITA-146.6-1-QA", "ITA-146.6-1-HOLDER", "ITA-146.6-1-ISSUER", "ITA-146.6-1-MPP", "ITA-146.6-1-FHSA", "ITA-146-1-RRSP", "ITA-146-1-ANN"]),
 
     rule("ITA-146.6-3", "146.6(3)", "146.6", "exemption", "a trust that is governed by a FHSA",
-         "No tax is payable under Part XI.01 by a trust governed by a FHSA on its taxable income for a taxation year. The exception is a year in which the trust carries on a business or holds a non-qualified investment: tax is then payable on the amount that would be its taxable income if it had no incomes or losses from sources other than those businesses and properties, and no capital gains or losses other than from dispositions of those properties. For that computation, income includes dividends described in section 83, the trust’s taxable capital gain or allowable capital loss equals its capital gain or loss, and the trust’s income is computed without reference to subsection 104(6).",
+         "No tax is payable under this Part by a trust governed by a FHSA on its taxable income for a taxation year. The exception is a year in which the trust carries on a business or holds a non-qualified investment: tax is then payable on the amount that would be its taxable income if it had no incomes or losses from sources other than those businesses and properties, and no capital gains or losses other than from dispositions of those properties. For that computation, income includes dividends described in section 83, the trust’s taxable capital gain or allowable capital loss equals its capital gain or loss, and the trust’s income is computed without reference to subsection 104(6).",
          conditions=[
              "The trust is governed by a FHSA",
              "Exception: at any time in the taxation year the trust carries on one or more businesses or holds one or more properties that are non-qualified investments for the trust",
@@ -364,10 +386,11 @@ RULES = [
                   "the trust’s income shall be computed without reference to subsection 104(6)"),
          ],
          quote="No tax is payable under this Part by a trust that is governed by a FHSA on its taxable income for a taxation year",
-         def_links=["ITA-146.6-1-FHSA", "ITA-146.6-1-NQINV"]),
+         def_links=["ITA-146.6-1-FHSA", "ITA-146.6-1-NQINV", "ITA-207.01-1-NQI"]),
 
     rule("ITA-146.6-3.1", "146.6(3.1)", "146.6", "definition", "the holder of a FHSA or any other person",
          "An amount credited or added to a deposit that is a FHSA as interest or other income in respect of the FHSA is deemed not to be received by the holder of the FHSA or any other person solely because of that crediting or adding.",
+         conditions=["The amount is credited or added to a deposit that is a FHSA as interest or other income in respect of the FHSA"],
          overrides=[
              edge("deeming", "the receipt by the holder or any other person of an amount credited or added to a deposit that is a FHSA",
                   "is deemed not to be received by the holder of the FHSA or any other person solely because of that crediting or adding",
@@ -377,7 +400,7 @@ RULES = [
          def_links=["ITA-146.6-1-HOLDER", "ITA-146.6-1-FHSA"]),
 
     rule("ITA-146.6-4-A", "146.6(4)(a)", "146.6", "duty", "the holder of a FHSA governed by a trust that carries on a business",
-         "Where tax is payable under Part XI.01 for a taxation year by application of subsection (3) by a FHSA trust that carries on one or more businesses at any time in the year, the holder of the FHSA is jointly and severally, or solidarily, liable with the trust to pay each amount payable under the Act by the trust that is attributable to that business or those businesses.",
+         "Where tax is payable under this Part for a taxation year by application of subsection (3) by a FHSA trust that carries on one or more businesses at any time in the year, the holder of the FHSA is jointly and severally, or solidarily, liable with the trust to pay each amount payable under the Act by the trust that is attributable to that business or those businesses.",
          conditions=[
              "Tax is payable under this Part for a taxation year by application of subsection (3) by a trust governed by a FHSA",
              "The trust carries on one or more businesses at any time in the taxation year",
@@ -414,7 +437,7 @@ RULES = [
              "The amount is not otherwise included in computing the income of the taxpayer",
          ],
          quote="There shall be included in computing the income of a taxpayer for a taxation year the total of all amounts received by the taxpayer in the year out of or under a FHSA of which the taxpayer is the holder, other than an amount that is",
-         def_links=["ITA-146.6-1-QW", "ITA-146.6-1-HOLDER", "ITA-146.6-1-FHSA"]),
+         def_links=["ITA-146.6-1-QW", "ITA-146.6-1-HOLDER", "ITA-146.6-1-FHSA", "ITA-207.01-1-DA"]),
 
     rule("ITA-146.6-7", "146.6(7)", "146.6", "applicationGate", "an amount transferred from a FHSA",
          "Subsection (8) applies to an amount transferred at a particular time from a FHSA (the transferor FHSA) if three conditions are met. (a) The amount is transferred on behalf of an individual who is the holder, a spouse or common-law partner or former one entitled under a decree, order, judgment or written agreement on a breakdown of the marriage or partnership, or a person entitled as a consequence of the holder’s death who was then a spouse or common-law partner. (b) The amount is transferred directly to another FHSA of the individual, or an RRSP or RRIF under which the individual is the annuitant. (c) If the transfer is not to another FHSA of the holder of the transferor FHSA, the amount does not exceed A − B, where A is the total fair market value, immediately before the particular time, of all property held by a FHSA of which the last holder of the transferor FHSA is the last holder, and B is the excess FHSA amount (defined in subsection 207.01(1)) of that last holder immediately before the particular time. The computation is carried in prose.",
@@ -429,7 +452,7 @@ RULES = [
                   "Gate: subsection (8) applies only where the conditions in paragraphs (a) to (c) are met. Carried as an applicationGate with a subjectTo edge to the gated rule."),
          ],
          quote="Subsection (8) applies to an amount transferred at a particular time from a FHSA (in this subsection referred to as the “transferor FHSA”) if the following conditions are met:",
-         def_links=["ITA-146.6-1-FHSA", "ITA-146.6-1-HOLDER"]),
+         def_links=["ITA-146.6-1-FHSA", "ITA-146.6-1-HOLDER", "ITA-207.01-1-EFA", "ITA-146-1-RRSP", "ITA-146-1-ANN"]),
 
     rule("ITA-146.6-8-A", "146.6(8)(a)", "146.6", "exemption", "a taxpayer who receives an amount transferred from a FHSA under subsection (7)",
          "If subsection (8) applies to an amount transferred from a FHSA, the amount is not, by reason only of the transfer, included in computing the income of any taxpayer.",
@@ -437,7 +460,7 @@ RULES = [
          quote="the amount shall not, by reason only of the transfer, be included in computing the income of any taxpayer",
          def_links=["ITA-146.6-1-FHSA"]),
     rule("ITA-146.6-8-B", "146.6(8)(b)", "146.6", "prohibition", "a taxpayer who receives an amount transferred from a FHSA under subsection (7)",
-         "If subsection (8) applies to an amount transferred from a FHSA, no deduction may be made under Part XI.01 in respect of the amount in computing the income of any taxpayer.",
+         "If subsection (8) applies to an amount transferred from a FHSA, no deduction may be made under this Part in respect of the amount in computing the income of any taxpayer.",
          conditions=["Subsection (8) applies to an amount transferred from a FHSA (see subsection (7))"],
          quote="no deduction may be made under this Part in respect of the amount in computing the income of any taxpayer",
          def_links=["ITA-146.6-1-FHSA"]),
@@ -447,6 +470,7 @@ RULES = [
          conditions=[
              "An amount is transferred from a FHSA to a plan or fund (the transferee plan) that is a FHSA, RRSP or RRIF",
              "Subsection (8) does not apply to the amount transferred",
+             "For paragraph (c) only: the transferee plan is a RRIF, and the deemed RRSP premium applies for the purposes of subsection 146(5) and Part X.1",
          ],
          overrides=[
              edge("deeming", "the receipt of the transferred amount from the FHSA by its holder",
@@ -460,7 +484,7 @@ RULES = [
                   "Deemed RRSP premium, for the purposes of subsection 146(5) and Part X.1 only."),
          ],
          quote="If an amount is transferred from a FHSA to a plan or fund (in this subsection referred to as the “transferee plan”) that is a FHSA, RRSP or RRIF and subsection (8) does not apply to the amount transferred,",
-         def_links=["ITA-146.6-1-FHSA", "ITA-146.6-1-HOLDER"]),
+         def_links=["ITA-146.6-1-FHSA", "ITA-146.6-1-HOLDER", "ITA-146-1-RRSP", "ITA-146-1-ANN"]),
 
     rule("ITA-146.6-10", "146.6(10)", "146.6", "applicationGate", "an amount transferred from a FHSA to another FHSA, a RRSP or a RRIF, only partly in accordance with subsection (7)",
          "Where a portion but not all of such an amount is transferred in accordance with subsection (7), subsection (8) applies to that portion and subsection (9) applies to the remainder.",
@@ -473,7 +497,7 @@ RULES = [
                   "subsection (9) applies with respect to the remainder of the amount"),
          ],
          quote="If an amount is transferred from a FHSA to another FHSA, or to a RRSP or RRIF, and a portion but not all of the amount is transferred in accordance with subsection (7),",
-         def_links=["ITA-146.6-1-FHSA"]),
+         def_links=["ITA-146.6-1-FHSA", "ITA-146-1-RRSP"]),
 
     rule("ITA-146.6-11", "146.6(11)", "146.6", "duty", "the holder of a FHSA at the time a trust governed by the FHSA uses property as security for a loan",
          "If at any time in a taxation year a trust governed by a FHSA uses, or permits to be used, any of its property as security for a loan, the fair market value of the property at the time it commenced to be so used is included in computing the income for the year of the holder of the FHSA at that time.",
@@ -504,7 +528,7 @@ RULES = [
                   "The deeming is withheld in the two cases in paragraphs (a) and (b), carried as negated conditions."),
          ],
          quote="If the holder of a FHSA dies and the holder’s survivor is designated as the successor holder of the FHSA, the survivor is, immediately after the time of death, deemed to have entered into a new qualifying arrangement in respect of the FHSA unless",
-         def_links=["ITA-146.6-1-HOLDER", "ITA-146.6-1-SURV", "ITA-146.6-1-QA", "ITA-146.6-1-QIND", "ITA-146.6-1-QW", "ITA-146.6-1-FHSA"]),
+         def_links=["ITA-146.6-1-HOLDER", "ITA-146.6-1-SURV", "ITA-146.6-1-QA", "ITA-146.6-1-QIND", "ITA-146.6-1-QW", "ITA-146.6-1-FHSA", "ITA-146-1-RRSP"]),
 
     rule("ITA-146.6-14", "146.6(14)", "146.6", "duty", "a beneficiary of a FHSA",
          "If, as a consequence of the death of the holder of a FHSA, an amount is distributed in a taxation year from the FHSA to, or on behalf of, a beneficiary, the amount is included in computing the beneficiary’s income for the year.",
@@ -531,7 +555,7 @@ RULES = [
                   "Deemed reduction, for subsection (14), paragraph (c)."),
          ],
          quote="If an amount is received at any time from the FHSA of a deceased holder by the holder’s legal representative and a survivor of the holder is entitled to all or a portion of the amount",
-         def_links=["ITA-146.6-1-SURV", "ITA-146.6-1-HOLDER", "ITA-146.6-1-FHSA", "ITA-146.6-1-BEN"]),
+         def_links=["ITA-146.6-1-SURV", "ITA-146.6-1-HOLDER", "ITA-146.6-1-FHSA", "ITA-146.6-1-BEN", "ITA-146-1-RRSP"]),
 
     rule("ITA-146.6-16", "146.6(16)", "146.6", "definition", "an arrangement filed with the Minister as a FHSA",
          "An arrangement filed with the Minister as a FHSA ceases to be a FHSA at (a) subject to paragraph (b), the earliest of the end of the last holder’s maximum participation period, the end of the year following the year of the last holder’s death, the time it ceases to be a qualifying arrangement, and the time it is not administered in accordance with the conditions in subsection (2); or (b) a later time specified by the Minister in writing.",
@@ -547,8 +571,8 @@ RULES = [
          quote="An arrangement that was filed with the Minister as a FHSA ceases to be a FHSA at",
          def_links=["ITA-146.6-1-MPP", "ITA-146.6-1-QA", "ITA-146.6-2", "ITA-146.6-1-HOLDER"]),
 
-    rule("ITA-146.6-17-A", "146.6(17)(a)", "146.6", "exemption", "an arrangement that ceases at a particular time to be a FHSA",
-         "If an arrangement ceases at a particular time to be a FHSA, subsections (3) and (3.1) do not apply in respect of that arrangement after the particular time.",
+    rule("ITA-146.6-17-A", "146.6(17)(a)", "146.6", "applicationGate", "an arrangement that ceases at a particular time to be a FHSA",
+         "If an arrangement ceases at a particular time to be a FHSA, subsections (3) and (3.1) do not apply in respect of that arrangement after the particular time. Carried as an applicationGate on subsections (3) and (3.1): it fixes when they stop applying, and takes no class out of a charge.",
          conditions=["An arrangement ceases at a particular time to be a FHSA"],
          overrides=[
              edge("exception", "146.6(3)",
@@ -598,7 +622,7 @@ RULES = [
          ],
          quote="if the arrangement governs a trust,",
          def_links=["ITA-146.6-1-FHSA"]),
-    rule("ITA-146.6-17-E", "146.6(17)(e)", "146.6", "definition", "the holder of an arrangement that is a deposit or contract and ceases to be a FHSA",
+    rule("ITA-146.6-17-E", "146.6(17)(e)", "146.6", "definition", "an arrangement that ceases to be a FHSA and is a deposit or contract",
          "If an arrangement that ceases to be a FHSA at a particular time is a deposit or contract, it is deemed to have been disposed of immediately before that time for proceeds equal to its fair market value then. If it is an annuity contract, it is deemed to be a separate annuity contract issued at that time otherwise than as a FHSA. Each person with an interest (or, for civil law, a right) in the separate annuity contract or deposit is deemed to acquire it at that time at a cost equal to its fair market value.",
          conditions=["An arrangement ceases at a particular time to be a FHSA", "The arrangement is a deposit or contract"],
          overrides=[

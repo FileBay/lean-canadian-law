@@ -13,17 +13,17 @@ RULES = [
          quote="The following definitions and the definitions in subsections 146(1) (other than the definition benefit ), 146.1(1), 146.2(1), 146.3(1), 146.4(1) and 146.6(1) apply in this Part and Part XLIX of the Income Tax Regulations"),
 
     rule("ITA-207.01-1-ADV", "207.01(1)", "207.01", "definition", "the Act",
-         "Advantage, in relation to a registered plan, means (a) any benefit, loan or indebtedness conditional in any way on the existence of the plan, other than five listed excluded items (administrative or investment services; an arm's-length loan or indebtedness, including a TFSA loan meeting the conditions in subsection 146.2(4) or (4.1); a payment out of the plan in satisfaction of an interest; a payment or allocation to the plan by the issuer, carrier or promoter; amounts under the Canada Disability Savings Act, the Canada Education Savings Act or a designated provincial program; and a broadly offered incentive-program benefit whose main purposes do not include tax-exempt benefit); (b) a benefit that is an increase in the total fair market value of plan property reasonably attributable to a non-arm's-length transaction with a tax-benefit purpose, certain payments for services or investment returns involving the controlling individual or a non-arm's-length person, a swap transaction, or specified non-qualified investment income not paid out within 90 days of a notice under subsection 207.06(4); (c) a benefit that is income or a capital gain reasonably attributable to a prohibited investment, to certain amounts received by the controlling individual or a non-arm's-length person (for plans other than a TFSA), or to a deliberate over-contribution; (d) a registered plan strip; and (e) a prescribed benefit. The sub-lists in paragraphs (a) to (c) are summarised here, not restated item by item.",
-         conditions=["(a) a benefit, loan or indebtedness conditional in any way on the existence of the registered plan, other than the five exclusions in subparagraphs (i) to (v)",
-                     "(b) an increase in plan property value attributable to the transactions, payments, swap transaction or unpaid specified non-qualified investment income in subparagraphs (i) to (iv)",
-                     "(c) income or a capital gain attributable to the sources in subparagraphs (i) to (iii)",
+         "Advantage, in relation to a registered plan, means (a) any benefit, loan or indebtedness conditional in any way on the existence of the plan, other than six listed excluded items, subparagraphs (i) to (v) counting (iv.1) (administrative or investment services; an arm's-length loan or indebtedness, including a TFSA loan meeting the conditions in subsection 146.2(4) or (4.1); a payment out of the plan in satisfaction of an interest; a payment or allocation to the plan by the issuer, carrier or promoter; amounts under the Canada Disability Savings Act, the Canada Education Savings Act or a designated provincial program; and a broadly offered incentive-program benefit whose main purposes do not include tax-exempt benefit); (b) a benefit that is an increase in the total fair market value of plan property, if it is reasonable to consider, having regard to all the circumstances, that the increase is attributable, directly or indirectly, to a transaction or event or series of them that would not have occurred in a normal commercial or investment context in which parties deal with each other at arm's length and act prudently, knowledgeably and willingly, and had as one of its main purposes to enable a person or partnership to benefit from the Part I tax exemption (other than a payment, not exceeding a reasonable amount, by the controlling individual that would be described by paragraph 20(1)(bb) as read in), certain payments for services or investment returns involving the controlling individual or a non-arm's-length person, a swap transaction, or specified non-qualified investment income not paid out within 90 days of a notice under subsection 207.06(4); (c) a benefit that is income or a capital gain reasonably attributable to a prohibited investment in respect of the plan or any other registered plan of the controlling individual, to certain amounts received by the controlling individual or a non-arm's-length person (for plans other than a TFSA), or to a deliberate over-contribution; (d) a registered plan strip; and (e) a prescribed benefit. The sub-lists in paragraphs (a) to (c) are summarised here, not restated item by item.",
+         conditions=["(a) a benefit, loan or indebtedness conditional in any way on the existence of the registered plan, other than the six exclusions in subparagraphs (i) to (v), including (iv.1)",
+                     "(b) a benefit that is an increase in the total fair market value of the property held in connection with the plan, if it is reasonable to consider, having regard to all the circumstances, that the increase is attributable, directly or indirectly, to the transactions, payments, swap transaction or unpaid specified non-qualified investment income in subparagraphs (i) to (iv); in subparagraph (i), other than a payment, not exceeding a reasonable amount, by the controlling individual where the payment would be described by paragraph 20(1)(bb) as read in",
+                     "(c) income or a capital gain reasonably attributable, directly or indirectly, to the sources in subparagraphs (i) to (iii), where (i) is a prohibited investment in respect of the plan or any other registered plan of the controlling individual",
                      "(d) a registered plan strip in respect of the plan",
                      "(e) a prescribed benefit"],
          overrides=[edge("deeming", "the references to the taxpayer in paragraph 20(1)(bb)",
                          "if the reference to “the taxpayer” in subparagraph (i) of that paragraph were read as a reference to “a controlling individual of a registered plan” and if the references to “the taxpayer” in subparagraph (ii) of that paragraph were read as references to “the registered plan”",
                          "Reading-in rule used to test the reasonable-payment carve-out in paragraph (b)(i).")],
          quote="advantage , in relation to a registered plan, means (a) any benefit, loan or indebtedness that is conditional in any way on the existence of the registered plan, other than",
-         def_links=["ITA-207.01-1-RP", "ITA-207.01-1-CI", "ITA-207.01-1-RPS", "ITA-207.01-1-PI", "ITA-207.01-1-DOC", "ITA-207.01-1-SWAP", "ITA-207.01-1-SNQII"]),
+         def_links=["ITA-207.01-1-RP", "ITA-207.01-1-CI", "ITA-207.01-1-RPS", "ITA-207.01-1-PI", "ITA-207.01-1-DOC", "ITA-207.01-1-SWAP", "ITA-207.01-1-SNQII", "ITA-146.1-1-DPP"]),
 
     rule("ITA-207.01-1-AR", "207.01(1)", "207.01", "definition", "the Act",
          "Allowable refund of a person for a calendar year means the total of all amounts each of which is a refund, for the year, to which the person is entitled under subsection 207.04(4).",
@@ -31,7 +31,8 @@ RULES = [
 
     rule("ITA-207.01-1-CI", "207.01(1)", "207.01", "definition", "the Act",
          "Controlling individual of a registered plan means the holder of a TFSA, a holder of a RDSP, a subscriber of a RESP, the annuitant of a RRIF or RRSP, or the holder of a FHSA.",
-         quote="controlling individual , of a registered plan, means (a) the holder of a TFSA; (b) a holder of a RDSP; (c) a subscriber of a RESP; (d) the annuitant of a RRIF or RRSP; or (e) the holder of a FHSA."),
+         quote="controlling individual , of a registered plan, means (a) the holder of a TFSA; (b) a holder of a RDSP; (c) a subscriber of a RESP; (d) the annuitant of a RRIF or RRSP; or (e) the holder of a FHSA.",
+         def_links=["ITA-146.2-1-HOLDER", "ITA-146.6-1-HOLDER", "ITA-146.3-1-ANN", "ITA-146-1-ANN", "ITA-146.1-1-SUB"]),
 
     rule("ITA-207.01-1-DOC", "207.01(1)", "207.01", "definition", "the Act",
          "Deliberate over-contribution of an individual means a contribution made under a TFSA by the individual that results in, or increases, an excess TFSA amount, unless it is reasonable to conclude that the individual neither knew nor ought to have known that the contribution could result in liability for a penalty, tax or similar consequence under the Act.",
@@ -46,7 +47,7 @@ RULES = [
                      "The individual designates the amount in the prescribed form and manner",
                      "(a) a transfer in accordance with subparagraph 146.6(7)(b)(ii), up to the amounts transferred under paragraph 146(16)(a.2) less amounts previously designated, or (b) a withdrawal from a FHSA, up to the amounts contributed less amounts previously designated"],
          quote="designated amount of an individual means an amount, not exceeding the excess FHSA amount of the individual, designated by the individual in the prescribed form and manner that is",
-         def_links=["ITA-207.01-1-EFA"]),
+         def_links=["ITA-207.01-1-EFA", "ITA-146.6-1-HOLDER", "ITA-146.6-1-FHSA"]),
 
     rule("ITA-207.01-1-EQ", "207.01(1)", "207.01", "definition", "the Act",
          "Equity, of a corporation, trust or partnership, means a share of the capital stock (corporation), an income or capital interest in the trust (trust), or an interest as a member (partnership).",
@@ -61,7 +62,7 @@ RULES = [
                          "Inside the definition of G: the supposition in clause (B), that a contribution had been made, is made even though clause (A) supposes no transfers under paragraph 146(16)(a.2).")],
          quote="excess FHSA amount of an individual at a particular time in a taxation year means (a) the amount determined by the formula",
          amounts=[("FHSA annual amount in D(i)", 8000, 1), ("FHSA total amount in D(ii)", 40000, 1)],
-         def_links=["ITA-207.01-1-DA"]),
+         def_links=["ITA-207.01-1-DA", "ITA-146.6-1-FHSACF", "ITA-146.6-1-NRFTA", "ITA-146.6-1-MPP", "ITA-146.6-1-FHSA", "ITA-146.6-1-HOLDER"]),
 
     rule("ITA-207.01-1-EFA-A", "207.01(1)", "207.01", "definition", "the Act",
          "Paragraph (a) of the definition excess FHSA amount: the amount is A + B + C - D - E - F, where D is the lesser of $8,000 plus the adjusted FHSA carryforward amount and $40,000 less G. Each of A, B, C, E, F, G and the adjusted carryforward is a variable defined in the text of the definition: A is the prior-year excess FHSA amount (nil if the maximum participation period had not started in the preceding year); B is contributions in the year to the time; C is transfers in under paragraph 146(16)(a.2); the carryforward is the FHSA carryforward computed as if certain subsection 146.6(6) inclusions had been designated; G is the total FHSA deductions for preceding years on the stated suppositions; E is designated amounts and subsection 146.6(6) inclusions in the year before the time; F is earlier subsection 146.6(6) inclusions that did not reduce an earlier excess. The formula is not floored at zero in the text. Paragraph (b), the Minister's lower amount, is not part of this formula.",
@@ -73,7 +74,7 @@ RULES = [
                          var("efaDesignatedAndIncluded")),
                      var("efaPriorInclusionsNotReducing")),
          amounts=[("FHSA annual amount in D(i)", 8000, 1), ("FHSA total amount in D(ii)", 40000, 1)],
-         def_links=["ITA-207.01-1-EFA"]),
+         def_links=["ITA-207.01-1-EFA", "ITA-146.6-1-FHSACF", "ITA-146.6-1-NRFTA", "ITA-146.6-1-MPP"]),
 
     rule("ITA-207.01-1-ETA", "207.01(1)", "207.01", "definition", "the Act",
          "Excess TFSA amount of an individual at a particular time in a calendar year means the amount, if any, determined by the formula A - B - C - D - E. A is the total of contributions made under a TFSA by the individual in the year at or before the time, other than a qualifying transfer or an exempt contribution. B is the individual's unused TFSA contribution room at the end of the preceding calendar year. C is the total of distributions made in the preceding calendar year under a TFSA of which the individual was the holder, other than a qualifying transfer or a specified distribution. D is the TFSA dollar limit for the year if, at any time in the year, the individual is resident in Canada, and nil in any other case. E is the total of the qualifying portions of distributions made in the year at or before the time, where the qualifying portion is nil for a qualifying transfer or a specified distribution, and otherwise the lesser of the amount of the distribution and the amount that would be the excess TFSA amount at the time of the distribution if that amount were nil. The formula is floored at zero (the amount, if any). The branches inside D and E are carried in the variable definitions above.",
@@ -86,7 +87,7 @@ RULES = [
                                var("etaDollarLimitIfResident")),
                            var("etaQualifyingPortionsOfDistributions")),
                         lit("0")),
-         def_links=["ITA-207.01-1-QT", "ITA-207.01-1-EC", "ITA-207.01-1-UTCR", "ITA-207.01-1-SD", "ITA-207.01-1-TDL"]),
+         def_links=["ITA-207.01-1-QT", "ITA-207.01-1-EC", "ITA-207.01-1-UTCR", "ITA-207.01-1-SD", "ITA-207.01-1-TDL", "ITA-146.2-1-HOLDER", "ITA-146.2-1-DIST"]),
 
     rule("ITA-207.01-1-EXP", "207.01(1)", "207.01", "definition", "the Act",
          "Excluded property, at any time for a trust governed by a registered plan, means (a) property described in paragraph 4900(1)(j.1) of the Income Tax Regulations; (b) an equity of a mutual fund corporation, mutual fund trust or registered investment if the diversification or National Instrument 81-102 test in subparagraph (i), the 24-month period test in subparagraph (ii), the purpose test in subparagraph (iii) and the purpose test in subparagraph (iv) are met; or (c) equity of an investment entity (a corporation, partnership or trust) if the 90% arm's-length equity, 90% arm's-length equity and debt, under-10%-of-votes, same-terms, 10% same-terms, arm's-length and purpose tests in subparagraphs (i) to (vii) are met. The seven subparagraphs of paragraph (c) and the four of paragraph (b) are summarised here, not restated item by item.",
@@ -103,7 +104,7 @@ RULES = [
                      "(c) the survivor designates the contribution in relation to the survivor payment, in prescribed form filed in prescribed manner within 30 days after the day on which the contribution is made (or at any later time acceptable to the Minister)",
                      "(d) the amount of the contribution does not exceed the least of the amounts in subparagraphs (d)(i) and (ii)"],
          quote="exempt contribution means a contribution made in a calendar year under a TFSA by the survivor of an individual if",
-         def_links=["ITA-207.01-1-ETA"]),
+         def_links=["ITA-207.01-1-ETA", "ITA-146.2-1-SURV"]),
 
     rule("ITA-207.01-1-NQI", "207.01(1)", "207.01", "definition", "the Act",
          "Non-qualified investment for a trust governed by a registered plan means property that is not a qualified investment for the trust.",
@@ -121,25 +122,27 @@ RULES = [
          def_links=["ITA-207.01-1-EXP", "ITA-207.01-1-CI", "ITA-207.01-1-RP"]),
 
     rule("ITA-207.01-1-QI", "207.01(1)", "207.01", "definition", "the Act",
-         "Qualified investment for a trust governed by a FHSA or TFSA means (a) an investment that would be described by any of paragraphs (a) to (d), (f) and (g) of the definition qualified investment in section 204, read with the trust governed by a FHSA or TFSA in place of the trust governed by a deferred profit sharing plan or revoked plan and without the words excluding excluded property; (b) a contract for an annuity issued by a licensed annuities provider if the trust is the only person entitled to payments and the holder can surrender it at any time for roughly the value of the funds that would fund future payments; or (c) a prescribed investment.",
+         "Qualified investment for a trust governed by a FHSA or TFSA means (a) an investment that would be described by any of paragraphs (a) to (d), (f) and (g) of the definition qualified investment in section 204, read with the trust governed by a FHSA or TFSA in place of the trust governed by a deferred profit sharing plan or revoked plan and without the words excluding excluded property; (b) a contract for an annuity issued by a licensed annuities provider if the trust is the only person who, disregarding any subsequent transfer of the contract by the trust, is or may become entitled to annuity payments, and the holder has a right to surrender it at any time for an amount that would, if reasonable sales and administration charges were ignored, approximate the value of funds that could otherwise fund future periodic payments; or (c) a prescribed investment.",
          conditions=["(a) an investment that would be described by any of paragraphs (a) to (d), (f) and (g) of the definition qualified investment in section 204, as read in the stated way",
-                     "(b) a contract for an annuity issued by a licensed annuities provider, if the trust is the only person entitled to annuity payments and the holder may surrender the contract at any time for an amount approximating the value of the funds that could otherwise fund future payments",
+                     "(b) a contract for an annuity issued by a licensed annuities provider, if the trust is the only person who, disregarding any subsequent transfer of the contract by the trust, is or may become entitled to any annuity payments under the contract, and the holder has a right to surrender the contract at any time for an amount that would, if reasonable sales and administration charges were ignored, approximate the value of funds that could otherwise be applied to fund future periodic payments under the contract",
                      "(c) a prescribed investment"],
          overrides=[edge("deeming", "the reference to a trust governed by a deferred profit sharing plan or revoked plan in the definition qualified investment in section 204",
                          "if the reference in that definition to “a trust governed by a deferred profit sharing plan or revoked plan” were read as a reference to “a trust governed by a FHSA or TFSA”",
                          "Reading-in rule for paragraph (a).")],
          quote="qualified investment for a trust governed by a FHSA or TFSA means (a) an investment that would be described by any of paragraphs (a) to (d), (f) and (g) of the definition qualified investment in section 204",
-         def_links=["ITA-207.01-1-RP"]),
+         def_links=["ITA-207.01-1-RP", "ITA-204-QI"]),
 
     rule("ITA-207.01-1-QT", "207.01(1)", "207.01", "definition", "the Act",
          "Qualifying transfer means the transfer of an amount from a TFSA of which a particular individual is the holder if (a) it is transferred directly to another TFSA of which the individual is the holder; or (b) it is transferred directly to another TFSA of which a spouse or common-law partner, or former spouse or common-law partner, of the individual is the holder, the individuals are living separate and apart at the time, and the transfer is made under a decree, order or judgment of a competent tribunal, or a written separation agreement, relating to a division of property in settlement of rights arising out of, or on the breakdown of, their marriage or common-law partnership.",
          conditions=["(a) the amount is transferred directly to another TFSA of which the particular individual is the holder",
                      "(b) the amount is transferred directly to another TFSA of which a spouse or common-law partner or former spouse or common-law partner of the particular individual is the holder, the individuals are living separate and apart at the time of the transfer, and the transfer is made under a decree, order or judgment of a competent tribunal, or a written separation agreement, relating to a division of property in settlement of rights arising out of, or on the breakdown of, their marriage or common-law partnership"],
-         quote="qualifying transfer means the transfer of an amount from a TFSA of which a particular individual is the holder if"),
+         quote="qualifying transfer means the transfer of an amount from a TFSA of which a particular individual is the holder if",
+         def_links=["ITA-146.2-1-HOLDER"]),
 
     rule("ITA-207.01-1-RP", "207.01(1)", "207.01", "definition", "the Act",
          "Registered plan means a FHSA, RDSP, RESP, RRIF, RRSP or TFSA.",
-         quote="registered plan means a FHSA, RDSP, RESP, RRIF, RRSP or TFSA."),
+         quote="registered plan means a FHSA, RDSP, RESP, RRIF, RRSP or TFSA.",
+         def_links=["ITA-146.6-1-FHSA", "ITA-146.1-1-RESP", "ITA-146.3-1-RRIF", "ITA-146-1-RRSP"]),
 
     rule("ITA-207.01-1-RPS", "207.01(1)", "207.01", "definition", "the Act",
          "Registered plan strip, in respect of a registered plan that is not a TFSA, means the amount of a reduction in the fair market value of property held in connection with the plan, if the value is reduced as part of a transaction or event or a series of them one of the main purposes of which is to enable the controlling individual, or a person who does not deal at arm's length with the controlling individual, to obtain a benefit in respect of plan property or as a result of the reduction. It does not include an amount that is (a) included in a person's income under section 146, 146.1, 146.3, 146.4 or 146.6; (b) an excluded withdrawal under section 146.01 or 146.02; (b.1) a qualifying withdrawal under section 146.6; (b.2) a designated amount; (c) described in subsection 146(16), 146.3(14.2) or 146.4(8); (d) a distribution to a RESP trust in circumstances to which subparagraph 204.9(5)(c)(i) or (ii) applies; (e) an accumulated income payment made to a RDSP in circumstances to which subsection 146.1(1.2) applies; (f) a refund of RESP payments; or (g) the non-taxable portion of a disability assistance payment from a RDSP.",
@@ -147,14 +150,14 @@ RULES = [
                      "The value of plan property is reduced as part of a transaction or event or a series of them one of the main purposes of which is to enable the controlling individual, or a person who does not deal at arm's length with the controlling individual, to obtain a benefit",
                      "The amount is not one of the amounts in paragraphs (a) to (g), including paragraphs (b.1) and (b.2)"],
          quote="registered plan strip , in respect of a registered plan that is not a TFSA, means the amount of a reduction in the fair market value of property held in connection with the registered plan",
-         def_links=["ITA-207.01-1-RP", "ITA-207.01-1-CI", "ITA-207.01-1-DA"]),
+         def_links=["ITA-207.01-1-RP", "ITA-207.01-1-CI", "ITA-207.01-1-DA", "ITA-146.01-1-EXW", "ITA-146.02-1-EXW", "ITA-146.6-1-QW", "ITA-146.1-1-ROP"]),
 
     rule("ITA-207.01-1-SD", "207.01(1)", "207.01", "definition", "the Act",
          "Specified distribution means (a) a distribution made under a TFSA to the extent that it is, or is reasonably attributable to, an advantage in respect of the TFSA or any other TFSA of the holder, specified non-qualified investment income, an amount on which a trust governed by the TFSA or another TFSA of the holder was taxable under Part I, or an amount described in subparagraph 207.06(1)(b)(ii); or (b) a prescribed distribution.",
          conditions=["(a) a distribution made under a TFSA to the extent that it is, or is reasonably attributable to, an amount described in subparagraphs (i) to (iv)",
                      "(b) a prescribed distribution"],
          quote="specified distribution means (a) a distribution made under a TFSA to the extent that it is, or is reasonably attributable to, an amount that is",
-         def_links=["ITA-207.01-1-ADV", "ITA-207.01-1-SNQII"]),
+         def_links=["ITA-207.01-1-ADV", "ITA-207.01-1-SNQII", "ITA-146.2-1-HOLDER", "ITA-146.2-1-DIST"]),
 
     rule("ITA-207.01-1-SNQII", "207.01(1)", "207.01", "definition", "the Act",
          "Specified non-qualified investment income, in respect of a registered plan and its controlling individual, means income (determined without reference to paragraph 82(1)(b)), or a capital gain, that is reasonably attributable, directly or indirectly, to an amount in respect of which tax was payable under Part I by a trust governed by the registered plan or by any other registered plan of the controlling individual.",
@@ -166,7 +169,7 @@ RULES = [
          conditions=["A transfer of property between the registered plan and its controlling individual or a person with whom the controlling individual does not deal at arm's length",
                      "The transfer is not one of the transfers or payments in paragraphs (a) to (g)"],
          quote="swap transaction , in respect of a registered plan, means a transfer of property between the registered plan and its controlling individual or a person with whom the controlling individual does not deal at arm’s length, but does not include",
-         def_links=["ITA-207.01-1-RP", "ITA-207.01-1-CI", "ITA-207.01-1-PI", "ITA-207.01-1-NQI", "ITA-207.01-1-EXP"]),
+         def_links=["ITA-207.01-1-RP", "ITA-207.01-1-CI", "ITA-207.01-1-PI", "ITA-207.01-1-NQI", "ITA-207.01-1-EXP", "ITA-146.1-1-CON"]),
 
     rule("ITA-207.01-1-TDL", "207.01(1)", "207.01", "definition", "the Act",
          "TFSA dollar limit for a calendar year means (a) for 2009 to 2012, $5,000; (b) for 2013 and 2014, $5,500; (c) for 2015, $10,000; and (d) for each year after 2015, $5,000 adjusted for each year after 2009 in the manner set out in section 117.1, rounded to the nearest multiple of $500 (to the higher multiple if equidistant from two). The year-by-year branches and the section 117.1 indexation are carried in prose. The computation is carried in prose.",
@@ -183,7 +186,7 @@ RULES = [
                      "Income earned and capital gains accruing in A count only if after March 22, 2011; capital losses in B count only if accruing after March 22, 2011"],
          quote="transitional prohibited investment benefit , of a controlling individual for a taxation year, means the amount determined by the formula",
          formula=sub(var("tpibIncomeAndGains"), var("tpibCapitalLosses")),
-         def_links=["ITA-207.01-1-TPP", "ITA-207.01-1-PI", "ITA-207.01-1-CI"]),
+         def_links=["ITA-207.01-1-TPP", "ITA-207.01-1-PI", "ITA-207.01-1-CI", "ITA-146.3-1-RRIF", "ITA-146-1-RRSP"]),
 
     rule("ITA-207.01-1-TPP", "207.01(1)", "207.01", "definition", "the Act",
          "Transitional prohibited property, at any time for a particular trust governed by a registered plan (other than a TFSA) of a controlling individual, means a property held by the trust at that time that was held (a) on March 22, 2011 by a trust governed by a RRIF or RRSP of the controlling individual and was a prohibited investment for that trust on March 23, 2011; or (b) on March 22, 2017 by a trust governed by a RDSP or RESP of the controlling individual and was a prohibited investment for that trust on March 23, 2017.",
@@ -191,7 +194,7 @@ RULES = [
                      "The property is held by the trust at that time",
                      "(a) held on March 22, 2011 by a trust governed by a RRIF or RRSP of the controlling individual and a prohibited investment for it on March 23, 2011; or (b) held on March 22, 2017 by a trust governed by a RDSP or RESP of the controlling individual and a prohibited investment for it on March 23, 2017"],
          quote="transitional prohibited property , at any time for a particular trust governed by a registered plan (other than a TFSA) of a controlling individual, means a property that is held by the particular trust at that time, that was held",
-         def_links=["ITA-207.01-1-PI", "ITA-207.01-1-CI", "ITA-207.01-1-RP"]),
+         def_links=["ITA-207.01-1-PI", "ITA-207.01-1-CI", "ITA-207.01-1-RP", "ITA-146.3-1-RRIF", "ITA-146-1-RRSP"]),
 
     rule("ITA-207.01-1-UTCR", "207.01(1)", "207.01", "definition", "the Act",
          "Unused TFSA contribution room of an individual at the end of a calendar year means (a) nil, if the year is before 2009; (a.1) where the Minister has, in accordance with section 207.06, waived or cancelled all or part of the liability imposed on the individual, the amount determined by the Minister; and (b) in any other case, the positive or negative amount determined by the formula A + B + C - D. The three cases are alternatives, so no single formula states the definition. The paragraph (b) formula is typed in rule ITA-207.01-1-UTCR-B. The computation is carried in prose.",
@@ -199,7 +202,7 @@ RULES = [
                      "(a.1) where the Minister has, in accordance with section 207.06, waived or cancelled all or part of the liability imposed on the individual, the amount determined by the Minister",
                      "(b) in any other case, the positive or negative amount determined by the formula A + B + C - D"],
          quote="unused TFSA contribution room of an individual at the end of a calendar year means, (a) if the year is before 2009, nil;",
-         def_links=["ITA-207.01-1-TDL", "ITA-207.01-1-QT", "ITA-207.01-1-SD", "ITA-207.01-1-EC"]),
+         def_links=["ITA-207.01-1-TDL", "ITA-207.01-1-QT", "ITA-207.01-1-SD", "ITA-207.01-1-EC", "ITA-146.2-1-HOLDER", "ITA-146.2-1-DIST"]),
 
     rule("ITA-207.01-1-UTCR-B", "207.01(1)", "207.01", "definition", "the Act",
          "Paragraph (b) of the definition unused TFSA contribution room: the positive or negative amount A + B + C - D. A is the individual's unused TFSA contribution room at the end of the preceding calendar year. B is the total of distributions made in the preceding calendar year under a TFSA of which the individual was the holder, other than a qualifying transfer or a specified distribution. C is the TFSA dollar limit for the year if at any time in the year the individual is 18 years of age or older and resident in Canada, and nil in any other case. D is the total of contributions made under a TFSA by the individual in the year, other than a qualifying transfer or an exempt contribution. The result is not floored; it may be negative. The condition on C is carried in the variable's definition.",
@@ -208,7 +211,7 @@ RULES = [
          quote="A + B + C - D where A is the individual’s unused TFSA contribution room at the end of the preceding calendar year,",
          formula=sub(add(add(var("utcrPrevYearEnd"), var("utcrDistributionsPrevYear")), var("utcrDollarLimitIfEligible")),
                      var("utcrContributionsInYear")),
-         def_links=["ITA-207.01-1-UTCR"]),
+         def_links=["ITA-207.01-1-UTCR", "ITA-146.2-1-HOLDER", "ITA-146.2-1-DIST"]),
 
     # ------------------------------------------------------------------
     # s. 207.01(2) to (13)
@@ -228,13 +231,13 @@ RULES = [
                          "The deemed contribution is not treated as a contribution for the definition exempt contribution in subsection 207.01(1).")],
          quote="If an individual’s survivor becomes the holder of a TFSA as a consequence of the individual’s death and, immediately before the individual’s death, the individual had an excess TFSA amount, the survivor is deemed",
          formula=excess(var("deceasedExcessTfsaAmount"), var("fmvOfPropertyOfCeasedTfsaArrangements")),
-         def_links=["ITA-207.01-1-ETA", "ITA-207.01-1-EC"]),
+         def_links=["ITA-207.01-1-ETA", "ITA-207.01-1-EC", "ITA-146.2-1-SURV", "ITA-146.2-1-HOLDER"]),
 
     rule("ITA-207.01-4", "207.01(4)", "207.01", "definition", "the Act",
-         "An individual has a significant interest in a corporation, partnership or trust at any time if (a) for a corporation, the individual would at that time be a specified shareholder, reading the words in a taxation year and at any time in the year in the definition specified shareholder in subsection 248(1) as at any time and at that time; (b) for a partnership, the individual, alone or with persons and partnerships not dealing at arm's length with the individual, holds interests as a member with a fair market value of 10% or more of the fair market value of the interests of all members; and (c) for a trust, the individual, alone or with such persons and partnerships, holds interests as a beneficiary with a fair market value of 10% or more of the fair market value of the interests of all beneficiaries.",
+         "An individual has a significant interest in a corporation, partnership or trust at any time if (a) for a corporation, the individual would at that time be a specified shareholder, reading the words in a taxation year and at any time in the year in the definition specified shareholder in subsection 248(1) as at any time and at that time; (b) for a partnership, the individual, alone or with persons and partnerships not dealing at arm's length with the individual, holds interests as a member with a fair market value of 10% or more of the fair market value of the interests of all members; and (c) for a trust, the individual, alone or with such persons and partnerships, holds interests as a beneficiary (as defined in subsection 108(1)) with a fair market value of 10% or more of the fair market value of the interests of all beneficiaries.",
          conditions=["(a) corporation: the individual would at that time be a specified shareholder, as read in the stated way",
                      "(b) partnership: the individual, alone or with non-arm's-length persons and partnerships, holds interests with a fair market value of 10% or more of all members' interests",
-                     "(c) trust: the individual, alone or with non-arm's-length persons and partnerships, holds interests as a beneficiary with a fair market value of 10% or more of all beneficiaries' interests"],
+                     "(c) trust: the individual, alone or with non-arm's-length persons and partnerships, holds interests as a beneficiary (as defined in subsection 108(1)) with a fair market value of 10% or more of all beneficiaries' interests"],
          overrides=[edge("deeming", "the references in the definition specified shareholder in subsection 248(1)",
                          "if the references in the portion of the definition specified shareholder in subsection 248(1) before paragraph (a) to “in a taxation year” and “at any time in the year” were read as “at any time” and “at that time”, respectively",
                          "Reading-in rule for paragraph (a).")],
@@ -243,7 +246,7 @@ RULES = [
     rule("ITA-207.01-5", "207.01(5)", "207.01", "duty", "the issuer, carrier or promoter of a registered plan",
          "The issuer, carrier or promoter of a registered plan must exercise the care, diligence and skill of a reasonably prudent person to minimize the possibility that a trust governed by the plan holds a non-qualified investment.",
          quote="The issuer, carrier or promoter of a registered plan shall exercise the care, diligence and skill of a reasonably prudent person to minimize the possibility that a trust governed by the registered plan holds a non-qualified investment",
-         def_links=["ITA-207.01-1-RP", "ITA-207.01-1-NQI"]),
+         def_links=["ITA-207.01-1-RP", "ITA-207.01-1-NQI", "ITA-146.2-1-ISSUER", "ITA-146.6-1-ISSUER", "ITA-146-1-ISS", "ITA-146.3-1-CAR", "ITA-146.1-1-PRO"]),
 
     rule("ITA-207.01-6", "207.01(6)", "207.01", "definition", "a trust governed by a registered plan",
          "If, at any time, a property held by a trust governed by a registered plan becomes, or ceases to be, a prohibited investment or non-qualified investment for the trust, the trust is deemed to have disposed of the property immediately before that time for proceeds of disposition equal to its fair market value at that time, and to have reacquired it at that time at a cost equal to that fair market value.",
@@ -298,7 +301,7 @@ RULES = [
          overrides=[edge("subjectTo", "207.01(11)", "Subsection (11) applies in respect of a property if",
                          "Gate: subsection (11) applies only when these conditions are met.")],
          quote="Subsection (11) applies in respect of a property if",
-         def_links=["ITA-207.01-1-PI", "ITA-207.01-1-TPP", "ITA-207.01-1-CI"]),
+         def_links=["ITA-207.01-1-PI", "ITA-207.01-1-TPP", "ITA-207.01-1-CI", "ITA-146.3-1-RRIF", "ITA-146-1-RRSP"]),
 
     rule("ITA-207.01-11", "207.01(11)", "207.01", "definition", "the Act",
          "If this subsection applies in respect of a property, (a) the property is deemed to be, at and after the transfer time, a property held on March 22, 2011 by a trust governed by a RRIF or RRSP of the recipient and a prohibited investment for the trust on March 23, 2011; (b) where the property would not otherwise be a prohibited investment for the recipient trust immediately after the transfer time, it is deemed to be a prohibited investment at and after the transfer time for every trust governed by a RRIF or RRSP of the recipient; (c) the recipient is deemed to have elected under subsection 207.05(4); and (d) notwithstanding any other provision of the Act, the designated amount is deemed to be the proceeds of disposition to the transferor trust from the transfer in paragraph (10)(a) and the cost of the property to a trust governed by a RRIF or RRSP of the recipient until the property is disposed of by the trust.",
@@ -338,7 +341,7 @@ RULES = [
                          "if subsection 4900(14) of the Income Tax Regulations were read without reference to its paragraph (b)",
                          "Reading-in rule inside paragraph (c).")],
          quote="Subsection (13) applies in respect of a property other than money if",
-         def_links=["ITA-207.01-1-PI", "ITA-207.01-1-TPP", "ITA-207.01-1-CI"]),
+         def_links=["ITA-207.01-1-PI", "ITA-207.01-1-TPP", "ITA-207.01-1-CI", "ITA-146.3-1-RRIF", "ITA-146-1-RRSP"]),
 
     rule("ITA-207.01-13", "207.01(13)", "207.01", "definition", "the Act",
          "If this subsection applies in respect of a property, (a) other than for the purposes of subsection (7), the property is deemed to be, at and after the exchange time, a property that (i) for a trust governed by a RRIF or RRSP, was held on March 22, 2011 by a trust governed by a RRIF or RRSP of the controlling individual referred to in subsection (12) and was a prohibited investment for the trust on March 23, 2011, and (ii) for a trust governed by a RDSP or RESP, was held on March 22, 2017 by a trust governed by a RDSP or RESP of that controlling individual and was a prohibited investment for the trust on March 23, 2017; and (b) if the property would not otherwise be a prohibited investment for the exchanging trust immediately after the exchange time, it is deemed to be a prohibited investment at and after the exchange time for every trust governed by a registered plan (other than a TFSA) of the controlling individual.",
@@ -370,7 +373,7 @@ RULES = [
          conditions=["At any time in a calendar month, the individual has an excess FHSA amount"],
          quote="the individual shall, in respect of that month, pay a tax under this Part equal to 1% of the highest such amount in that month",
          formula=rate("1/100", var("highestExcessFhsa")),
-         def_links=["ITA-207.01-1-EFA"]),
+         def_links=["ITA-207.01-1-EFA", "ITA-146.6-1-FHSA"]),
 
     rule("ITA-207.022", "207.022", "207.022", "definition", "the survivor of an individual who held a FHSA",
          "If an individual's survivor becomes the holder of a FHSA as a consequence of the individual's death and, immediately before the death, the individual had an excess FHSA amount, the survivor is deemed to have made, at the beginning of the month following the death, a contribution under a FHSA equal to the amount, if any, by which that excess FHSA amount exceeds the total fair market value immediately before the death of all property held under the FHSAs of the individual (other than a FHSA in respect of which the survivor became the successor holder as a consequence of the death).",
@@ -381,7 +384,7 @@ RULES = [
                          "Deems the survivor to have contributed the excess.")],
          quote="the survivor is deemed to have made, at the beginning of the month following the individual’s death, a contribution under a FHSA equal to the amount, if any, by which",
          formula=excess(var("deceasedExcessFhsaAmount"), var("fmvOfDeceasedFhsaProperty")),
-         def_links=["ITA-207.01-1-EFA"]),
+         def_links=["ITA-207.01-1-EFA", "ITA-146.6-1-SURV", "ITA-146.6-1-FHSA", "ITA-146.6-1-HOLDER"]),
 
     rule("ITA-207.03", "207.03", "207.03", "duty", "a non-resident individual who makes a contribution under a TFSA",
          "A non-resident individual who makes a contribution under a TFSA (other than a qualifying transfer or an exempt contribution) must pay a tax equal to 1% of the amount of the contribution for each month that ends after the time of the contribution and before the earlier of (a) the first time after the contribution at which its amount is equalled or exceeded by the total of distributions made after the contribution under a TFSA of which the individual is the holder and designated by the individual in the prescribed manner as in connection with that contribution and no other; and (b) the time at which the individual becomes resident in Canada.",
@@ -390,7 +393,7 @@ RULES = [
                      "The tax is payable in respect of each month that ends after the particular time and before the earlier of the time in paragraph (a) and the time in paragraph (b)"],
          quote="the individual shall pay a tax under this Part equal to 1% of the amount of the contribution in respect of each month that ends after the particular time and before the earlier of",
          formula=rate("1/100", var("nonResidentTfsaContribution")),
-         def_links=["ITA-207.01-1-QT", "ITA-207.01-1-EC"]),
+         def_links=["ITA-207.01-1-QT", "ITA-207.01-1-EC", "ITA-146.2-1-DIST"]),
 
     # ------------------------------------------------------------------
     # s. 207.04
@@ -456,7 +459,7 @@ RULES = [
                          "a right received by a lender under a securities lending arrangement is deemed not to be a non-qualified investment for a trust",
                          "")],
          quote="a right received by a lender under a securities lending arrangement is deemed not to be a non-qualified investment for a trust if",
-         def_links=["ITA-207.01-1-NQI", "ITA-207.01-1-CI"]),
+         def_links=["ITA-207.01-1-NQI", "ITA-207.01-1-CI", "ITA-204-QI"]),
 
     # ------------------------------------------------------------------
     # s. 207.05
@@ -478,20 +481,17 @@ RULES = [
     rule("ITA-207.05-2-A", "207.05(2)", "207.05", "definition", "the Act",
          "Where the advantage is a benefit, the tax payable is the fair market value of the benefit.",
          conditions=["The advantage is a benefit"],
-         quote="(a) in the case of a benefit, the fair market value of the benefit;",
-         formula=var("benefitFairMarketValue")),
+         quote="(a) in the case of a benefit, the fair market value of the benefit;"),
 
     rule("ITA-207.05-2-B", "207.05(2)", "207.05", "definition", "the Act",
          "Where the advantage is a loan or an indebtedness, the tax payable is the amount of the loan or indebtedness.",
          conditions=["The advantage is a loan or an indebtedness"],
-         quote="(b) in the case of a loan or an indebtedness, the amount of the loan or indebtedness;",
-         formula=var("loanOrIndebtednessAmount")),
+         quote="(b) in the case of a loan or an indebtedness, the amount of the loan or indebtedness;"),
 
     rule("ITA-207.05-2-C", "207.05(2)", "207.05", "definition", "the Act",
          "Where the advantage is a registered plan strip, the tax payable is the amount of the registered plan strip.",
          conditions=["The advantage is a registered plan strip"],
          quote="(c) in the case of a registered plan strip, the amount of the registered plan strip.",
-         formula=var("registeredPlanStripAmount"),
          def_links=["ITA-207.01-1-RPS"]),
 
     rule("ITA-207.05-3", "207.05(3)", "207.05", "duty", "each controlling individual of a registered plan; the issuer, carrier or promoter",
@@ -513,7 +513,7 @@ RULES = [
          overrides=[edge("exception", "207.05(1)", "subsection (1) does not apply in respect of any advantage",
                          "Takes the described advantages out of the charge in subsection (1).")],
          quote="If an individual so elects before March 2, 2013 in prescribed form, subsection (1) does not apply in respect of any advantage that is an amount included in the calculation of the transitional prohibited investment benefit of the individual for a taxation year",
-         def_links=["ITA-207.01-1-TPIB", "ITA-207.01-1-ADV"]),
+         def_links=["ITA-207.01-1-TPIB", "ITA-207.01-1-ADV", "ITA-146.3-1-RRIF", "ITA-146-1-RRSP"]),
 
     # ------------------------------------------------------------------
     # s. 207.06 and 207.061, 207.062
@@ -524,7 +524,7 @@ RULES = [
                      "(a) the individual establishes to the satisfaction of the Minister that the liability arose as a consequence of a reasonable error",
                      "(b) one or more distributions are made without delay under a TFSA of which the individual is the holder, the total of which is not less than the total of the amount in respect of which the individual would otherwise be liable to pay the tax and the income (including a capital gain) reasonably attributable, directly or indirectly, to that amount"],
          quote="the Minister may waive or cancel all or part of the liability if (a) the individual establishes to the satisfaction of the Minister that the liability arose as a consequence of a reasonable error; and (b) one or more distributions are made without delay under a TFSA of which the individual is the holder",
-         def_links=["ITA-207.01-1-ETA"]),
+         def_links=["ITA-207.01-1-ETA", "ITA-146.2-1-HOLDER", "ITA-146.2-1-DIST"]),
 
     rule("ITA-207.06-2", "207.06(2)", "207.06", "power", "the Minister",
          "If a person would otherwise be liable to pay tax under Part XI.01 because of subsection 207.04(1) or section 207.05, the Minister may waive or cancel all or part of the liability where the Minister considers it just and equitable to do so having regard to all the circumstances, including (a) whether the tax arose as a consequence of reasonable error; (b) the extent to which the transaction or series of transactions that gave rise to the tax also gave rise to another tax under the Act; and (c) the extent to which payments have been made from the person's registered plan.",
@@ -538,7 +538,7 @@ RULES = [
                      "(a) the individual establishes to the satisfaction of the Minister that the liability arose as a consequence of a reasonable error",
                      "(b) one or more distributions are made without delay under a FHSA of which the individual is the holder, the total of which is not less than the total of the amount in respect of which the individual would otherwise be liable to pay tax and the income (including any capital gain) reasonably attributable, directly or indirectly, to that amount"],
          quote="the Minister may waive or cancel all or part of the liability if (a) the individual establishes to the satisfaction of the Minister that the liability arose as a consequence of a reasonable error; and (b) one or more distributions are made without delay under a FHSA of which the individual is the holder",
-         def_links=["ITA-207.01-1-EFA"]),
+         def_links=["ITA-207.01-1-EFA", "ITA-146.6-1-HOLDER", "ITA-146.6-1-FHSA"]),
 
     rule("ITA-207.06-4", "207.06(4)", "207.06", "power", "the Minister",
          "The Minister may notify the controlling individual of a registered plan that the controlling individual must cause a payment to be made from the plan to the controlling individual within 90 days of receipt of the notice, in an amount not less than the amount of specified non-qualified investment income in respect of the plan.",
@@ -552,7 +552,7 @@ RULES = [
          conditions=["The portion is of a distribution made in the year",
                      "The portion is described in subparagraph (a)(ii) of the definition specified distribution in subsection 207.01(1) or in subparagraph 207.06(1)(b)(ii), or is specified by the Minister as part of an agreement to waive or cancel a liability for tax under this Part"],
          quote="A holder of a TFSA shall include in computing the holder’s income for a taxation year under Part I any portion of a distribution made in the year",
-         def_links=["ITA-207.01-1-SD", "ITA-207.01-1-SNQII"]),
+         def_links=["ITA-207.01-1-SD", "ITA-207.01-1-SNQII", "ITA-146.2-1-HOLDER", "ITA-146.2-1-DIST"]),
 
     rule("ITA-207.062", "207.062", "207.062", "definition", "an individual liable to tax under section 207.05 and under section 207.02 or 207.03",
          "If an individual is liable to pay tax under section 207.05 and under section 207.02 or 207.03 in respect of the same contribution for the same calendar year, the tax payable under section 207.05 for the year is reduced by the amount of the tax payable under section 207.02 or 207.03, as the case may be, for the year. The text does not floor the result at zero.",
@@ -619,7 +619,6 @@ FRAGMENT_VARS = {
     "deceasedExcessFhsaAmount", "fmvOfDeceasedFhsaProperty",
     "highestExcessTfsa", "highestExcessFhsa", "nonResidentTfsaContribution",
     "propertyFairMarketValue",
-    "benefitFairMarketValue", "loanOrIndebtednessAmount", "registeredPlanStripAmount",
     "taxPayableUnder20705", "taxPayableUnder20702Or20703",
     "taxPayableUnderPartXI01", "allowableRefund",
 }

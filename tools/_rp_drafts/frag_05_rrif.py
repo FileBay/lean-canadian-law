@@ -21,13 +21,13 @@ RULES = [
          def_links=["ITA-146.3-1-RIF", "ITA-146.3-1-ANN"]),
 
     rule("ITA-146.3-1-DB", "146.3(1)", "146.3", "definition", "the Act",
-         "Defines designated benefit of an individual in respect of a registered retirement income fund as the total of (a) amounts paid out of or under the fund after the death of the last annuitant to that annuitant's legal representative that would have been refunds of premiums had they been paid to the individual (if the fund were an RRSP that had not matured before the death) and that the legal representative and the individual jointly designate in prescribed form filed with the Minister, and (b) amounts paid out of or under the fund after the last annuitant's death to the individual that would be refunds of premiums had the fund been an RRSP that had not matured before the death. 'Refunds of premiums' takes the meaning assigned by subsection 146(1), defined in another batch.",
+         "Defines designated benefit of an individual in respect of a registered retirement income fund as the total of (a) amounts paid out of or under the fund after the death of the last annuitant to that annuitant's legal representative that would have been refunds of premiums had they been paid to the individual (if the fund were an RRSP that had not matured before the death) and that the legal representative and the individual jointly designate in prescribed form filed with the Minister, and (b) amounts paid out of or under the fund after the last annuitant's death to the individual that would be refunds of premiums had the fund been an RRSP that had not matured before the death. In paragraph (a), 'refunds of premiums' has the meaning assigned by subsection 146(1); paragraph (b) uses the term with no such direction.",
          conditions=["Paragraph (a)(i): paid to the legal representative of the last annuitant after that annuitant's death, as would have been refunds of premiums had they been paid to the individual, if the fund were an RRSP that had not matured before the death",
                      "Paragraph (a)(ii): designated jointly by the legal representative and the individual in prescribed form filed with the Minister",
                      "Paragraph (b): paid to the individual after the last annuitant's death and would be refunds of premiums had the fund been an RRSP that had not matured before the death"],
          overrides=[],
          quote="designated benefit of an individual in respect of a registered retirement income fund means the total of (a) such amounts paid out of or under the fund after the death of the last annuitant thereunder to the legal representative of that annuitant",
-         def_links=["ITA-146.3-1-RRIF"]),
+         def_links=["ITA-146.3-1-RRIF", "ITA-146-1-ROP"]),
 
     rule("ITA-146.3-1-MIN", "146.3(1)", "146.3", "definition", "the Act",
          "Defines minimum amount under a retirement income fund for a year. For the year in which the fund was entered into it is nil; for any other year it is (A x B) + C, where A is the total fair market value of the properties held in connection with the fund at the beginning of the year (other than annuity contracts held by a trust governed by the fund that are not then described in paragraph (b.1) of the definition qualified investment), B is a prescribed factor chosen among three cases (the age of another individual under an election made before 1992 or under the 1952 Act; the first annuitant's spouse or common-law partner under an election before any payment is made; otherwise the first annuitant), and C, where the fund governs a trust, is the total of periodic payments under annuity contracts held by the trust (or a reasonable estimate where the right to payment was disposed of in the year). The computation is carried in prose.",
@@ -65,7 +65,7 @@ RULES = [
                   "Read-as-if omission applied to the section 204 definition for the purposes of paragraph (a)."),
          ],
          quote="qualified investment for a trust governed by a registered retirement income fund means (a) an investment that would be described by any of paragraphs (a) to (d), (f) and (g) of the definition qualified investment in section 204",
-         def_links=["ITA-146.3-1-RRIF", "ITA-146.3-1-RIF"]),
+         def_links=["ITA-146.3-1-RRIF", "ITA-146.3-1-RIF", "ITA-204-QI"]),
 
     rule("ITA-146.3-1-RRIF", "146.3(1)", "146.3", "definition", "the Act",
          "Defines registered retirement income fund as a retirement income fund accepted by the Minister for registration for the purposes of the Act and registered under the Social Insurance Number of the first annuitant under the fund.",
@@ -137,12 +137,12 @@ RULES = [
          "The Minister shall not accept a retirement income fund of an individual for registration unless, in the Minister's opinion, the listed conditions are complied with. Paragraphs (a) to (d), (f) and (h) are carried in the conditions (paragraph (g) is repealed). Paragraph (e) requires a transfer on the annuitant's direction, other than of property that must be retained under paragraph (e.1) or (e.2). Paragraphs (e.1) and (e.2), the retention rules, are encoded as ITA-146.3-2-E1 and ITA-146.3-2-E2.",
          conditions=["Paragraph (a): the fund provides that the carrier shall make only those payments described in paragraphs (d) and (e), the definition retirement income fund in subsection (1), and subsections (14) and (14.1)",
                      "Paragraph (b): the fund provides that payments under it may not be assigned in whole or in part",
-                     "Paragraph (c): if the carrier is a depositary referred to in section 146, the fund provides that (i) the carrier has no right of offset against the property held in connection with the fund for any debt owing to the carrier, and (ii) that property cannot be pledged, assigned or alienated as security for a loan or for any purpose other than making the payments described in paragraph (a)",
+                     "Paragraph (c): if the carrier is a depositary referred to in section 146, the fund provides that (i) the carrier has no right of offset as regards the property held in connection with the fund in respect of any debt or obligation owing to the carrier, and (ii) that property cannot be pledged, assigned or alienated as security for a loan or for any purpose other than making the payments described in paragraph (a)",
                      "Paragraph (d): the fund provides that, except where the annuitant's spouse or common-law partner becomes the annuitant, the carrier shall, on the annuitant's death, distribute the property held in connection with the fund, or an amount equal to its value at that time",
                      "Paragraph (e): the fund provides that, at the annuitant's direction, the carrier shall transfer all or part of the property held in connection with the fund, or an amount equal to its value at the time of the direction, with all information necessary for the continuance of the fund, to a person who has agreed to be the carrier of another registered retirement income fund of the annuitant, other than property required to be retained under paragraph (e.1) or (e.2)",
                      "Paragraph (e.1): see ITA-146.3-2-E1",
                      "Paragraph (e.2): see ITA-146.3-2-E2",
-                     "Paragraph (f): the fund provides that the carrier shall not accept property as consideration other than property transferred from (i) an RRSP of the individual, (ii) another RRIF of the individual, (iii) the individual, to the extent the consideration was an amount described in subparagraph 60(l)(v), (iv) a RRIF or RRSP of the individual's spouse, common-law partner or former spouse or former common-law partner under a decree, order, judgment or written separation agreement on a division of property, (iv.1) a deferred profit sharing plan in accordance with subsection 147(19), (v) a registered pension plan of which the individual is a member, (vi) a registered pension plan in accordance with subsection 147.3(5) or (7), (vii) a specified pension plan in circumstances to which subsection 146(21) applies, (viii) a pooled registered pension plan in accordance with subsection 147.5(21), (ix) an advanced life deferred annuity under which the individual is the annuitant, if the transfer is a refund described under paragraph (g) of the definition advanced life deferred annuity in subsection 146.5(1), or (x) a FHSA in accordance with subsection 146.6(7)",
+                     "Paragraph (f): the fund provides that the carrier shall not accept property as consideration other than property transferred from (i) an RRSP of the individual, (ii) another RRIF of the individual, (iii) the individual to the extent only that the amount of the consideration was an amount described in subparagraph 60(l)(v), (iv) a registered retirement income fund or registered retirement savings plan of the individual’s spouse or common-law partner or former spouse or common-law partner under a decree, order or judgment of a competent tribunal, or under a written separation agreement, relating to a division of property between the individual and the individual’s spouse or common-law partner or former spouse or common-law partner in settlement of rights arising out of, or on the breakdown of, their marriage or common-law partnership, (iv.1) a deferred profit sharing plan in accordance with subsection 147(19), (v) a registered pension plan of which the individual is a member, (vi) a registered pension plan in accordance with subsection 147.3(5) or (7), (vii) a specified pension plan in circumstances to which subsection 146(21) applies, (viii) a pooled registered pension plan in accordance with subsection 147.5(21), (ix) an advanced life deferred annuity under which the individual is the annuitant, if the transfer is a refund described under paragraph (g) of the definition advanced life deferred annuity in subsection 146.5(1), or (x) a FHSA in accordance with subsection 146.6(7)",
                      "Paragraph (h): the fund in all other respects complies with regulations of the Governor in Council made on the recommendation of the Minister of Finance"],
          overrides=[
              edge("exception", "146.3(2)(e.1)",
@@ -153,7 +153,7 @@ RULES = [
                   ""),
          ],
          quote="The Minister shall not accept for registration for the purposes of this Act any retirement income fund of an individual unless, in the Minister’s opinion, the following conditions are complied with",
-         def_links=["ITA-146.3-1-RIF", "ITA-146.3-1-CAR", "ITA-146.3-1-ANN", "ITA-146.3-1-PHC", "ITA-146.3-1-RRIF"]),
+         def_links=["ITA-146.3-1-RIF", "ITA-146.3-1-CAR", "ITA-146.3-1-ANN", "ITA-146.3-1-PHC", "ITA-146.3-1-RRIF", "ITA-146-1-RRSP"]),
 
     rule("ITA-146.3-2-E1", "146.3(2)(e.1)", "146.3", "duty", "the transferor carrier",
          "A condition for registration: where the fund does not govern a trust, or governs a trust created before 1998 that does not hold an annuity contract as a qualified investment, the fund provides that if an annuitant directs a transfer of all or part of the property held in connection with the fund, or an equal amount, to another registered retirement income fund of the annuitant or in accordance with subsection (14.1), the transferor shall retain an amount equal to the lesser of (i) the fair market value of the portion of the property that would, if its value does not decline after the transfer, suffice to ensure that the minimum amount for the year of the transfer may be paid to the annuitant in the year, and (ii) the fair market value of all the property.",
@@ -188,7 +188,7 @@ RULES = [
                   "The exemption yields to the tax on a non-qualified investment."),
          ],
          quote="no tax is payable under this Part by a trust on the taxable income of the trust for a taxation year if, throughout the period in the year during which the trust was in existence, the trust was governed by a registered retirement income fund of an individual",
-         def_links=["ITA-146.3-1-RRIF"]),
+         def_links=["ITA-146.3-1-RRIF", "ITA-146-1-RRSP", "ITA-146-1-ANN"]),
 
     rule("ITA-146.3-3-D", "146.3(3)(d)", "146.3", "duty", "a trust governed by a registered retirement income fund",
          "Where paragraph (3)(a) or (b) applies (borrowing, or a gift of property), tax is payable under this Part by the trust on its taxable income for the year.",
@@ -236,7 +236,7 @@ RULES = [
                      "Excluded, paragraph (d): an amount in respect of which the annuitant pays a tax under Part XI.01, unless the tax is waived, cancelled or refunded"],
          overrides=[],
          quote="There shall be included in computing the income of a taxpayer for a taxation year all amounts received by the taxpayer in the year out of or under a registered retirement income fund other than the portion thereof that can reasonably be regarded as",
-         def_links=["ITA-146.3-1-RRIF"]),
+         def_links=["ITA-146.3-1-RRIF", "ITA-146-1-TPA", "ITA-146-1-RRSP"]),
 
     rule("ITA-146.3-5.1", "146.3(5.1)", "146.3", "duty", "a taxpayer whose spouse or common-law partner is the annuitant under a spousal or common-law partner RRIF",
          "If at any time in a taxation year a particular amount in respect of a registered retirement income fund that is a spousal or common-law partner plan in relation to a taxpayer is required to be included in the income of the taxpayer's spouse or common-law partner, and the taxpayer is not living separate and apart from that spouse or common-law partner by reason of the breakdown of their marriage or common-law partnership, an amount equal to the least of (a) the taxpayer's premiums to the spouse's RRSP in the year and the two preceding years, (b) the particular amount, and (c) the amount by which the spouse's required inclusions in respect of the fund exceed the minimum amount for the year is included in computing the taxpayer's income for the year. Premiums, spousal plan and annuitant are defined in subsection 146(1).",
@@ -249,7 +249,7 @@ RULES = [
          quote="there shall be included at that time in computing the taxpayer’s income for the year an amount equal to the least of (a) the total of all amounts each of which is a premium (within the meaning assigned by subsection 146(1)) paid by the taxpayer in the year or in one of the two immediately preceding taxation years to a registered retirement savings plan under which the taxpayer’s spouse or common-law partner was the annuitant (within the meaning assigned by subsection 146(1)) at the time the premium was paid, (b) the particular amount, and (c) the amount, if any, by which",
          formula=lesser(lesser(var("premiumsPaidToSpousalRrspInYearAndTwoPrecedingYears"), var("particularAmount")),
                         excess(var("amountsRequiredInSpouseIncomeForYear"), var("minimumAmountForYear"))),
-         def_links=["ITA-146.3-1-RRIF", "ITA-146.3-1-MIN"]),
+         def_links=["ITA-146.3-1-RRIF", "ITA-146.3-1-MIN", "ITA-146-1-PREM", "ITA-146-1-SCP", "ITA-146-1-ANN", "ITA-146-1-RRSP"]),
 
     rule("ITA-146.3-5.3", "146.3(5.3)", "146.3", "definition", "a taxpayer who has paid more than one premium described in subsection 146.3(5.1)",
          "Orders the premiums: where a taxpayer has paid more than one premium described in subsection (5.1), a premium (or part) paid at any time is deemed to have been included in computing the taxpayer's income under that subsection before premiums paid after that time.",
@@ -260,7 +260,7 @@ RULES = [
                   "Deems an order of inclusion among premiums."),
          ],
          quote="such a premium or part thereof paid by the taxpayer at any time shall be deemed to have been included in computing the taxpayer’s income by virtue of that subsection before premiums or parts thereof paid by the taxpayer after that time",
-         def_links=[]),
+         def_links=["ITA-146-1-PREM"]),
 
     rule("ITA-146.3-5.4-A", "146.3(5.4)(a)", "146.3", "definition", "the taxpayer and the taxpayer's spouse",
          "Where, in respect of an amount required at any time in a taxation year to be included in computing the income of a taxpayer's spouse, all or part of a premium has, by reason of subsection (5.1), been included in computing the taxpayer's income for the year, that premium or part is, for the purposes of subsections (5.1) and 146(8.3) after that time, deemed not to have been a premium paid to a registered retirement savings plan under which the taxpayer's spouse was the annuitant.",
@@ -271,14 +271,13 @@ RULES = [
                   "Deems the included premium not to have been paid to the spouse's plan, for later years."),
          ],
          quote="the premium or part thereof, as the case may be, shall, for the purposes of subsections 146.3(5.1) and 146(8.3) after that time, be deemed not to have been a premium paid to a registered retirement savings plan under which the taxpayer’s spouse was the annuitant",
-         def_links=[]),
+         def_links=["ITA-146-1-PREM", "ITA-146-1-RRSP", "ITA-146-1-ANN"]),
 
     rule("ITA-146.3-5.4-B", "146.3(5.4)(b)", "146.3", "permission", "the taxpayer's spouse",
          "Where, in respect of an amount required at any time in a taxation year to be included in computing the income of a taxpayer's spouse, all or part of a premium has, by reason of subsection (5.1), been included in computing the taxpayer's income for the year, an amount equal to the premium or part may be deducted in computing the spouse's income for the year.",
          conditions=["In respect of an amount required at any time in a taxation year to be included in computing the income of the taxpayer's spouse, all or part of a premium has, by reason of subsection 146.3(5.1), been included in computing the taxpayer's income for the year"],
          overrides=[],
          quote="an amount equal to the premium or part thereof, as the case may be, may be deducted in computing the income of the spouse for the year",
-         formula=var("premiumIncludedInTaxpayerIncomeUnder5_1"),
          def_links=[]),
 
     rule("ITA-146.3-5.5", "146.3(5.5)", "146.3", "applicationGate", "a taxpayer",
@@ -292,7 +291,7 @@ RULES = [
                   "Gate on the spousal inclusion rule."),
          ],
          quote="Subsection 146.3(5.1) does not apply (a) in respect of a taxpayer at any time during the year in which the taxpayer dies; (b) in respect of a taxpayer where either the taxpayer or the annuitant is a non-resident at the particular time referred to in that subsection",
-         def_links=["ITA-146.3-1-RRIF", "ITA-146.3-1-ANN"]),
+         def_links=["ITA-146.3-1-RRIF", "ITA-146.3-1-ANN", "ITA-146-1-RRSP"]),
 
     # ---- s. 146.3(6) to (6.4): death of the last annuitant ----
     rule("ITA-146.3-6", "146.3(6)", "146.3", "definition", "the last annuitant under a registered retirement income fund",
@@ -304,7 +303,6 @@ RULES = [
                   "Deems a receipt on death."),
          ],
          quote="that annuitant shall be deemed to have received, immediately before death, an amount out of or under a registered retirement income fund equal to the fair market value of the property of the fund at the time of the death",
-         formula=var("fairMarketValueOfFundPropertyAtDeath"),
          def_links=["ITA-146.3-1-RRIF", "ITA-146.3-1-ANN"]),
 
     rule("ITA-146.3-6.1-A", "146.3(6.1)(a)", "146.3", "definition", "an individual who receives a designated benefit",
@@ -326,7 +324,7 @@ RULES = [
                   "except for the purpose of the definition designated benefit in subsection 146.3(1), not to be received out of or under the fund by any other person",
                   "Deems that no other person received the benefit, except for the definition designated benefit."),
              edge("exception", "146.3(1)", "except for the purpose of the definition designated benefit in subsection 146.3(1)",
-                  "The deeming in paragraph (b) does not operate for the definition designated benefit (see ITA-146.3-1-DB)."),
+                  ""),
          ],
          quote="except for the purpose of the definition designated benefit in subsection 146.3(1), not to be received out of or under the fund by any other person",
          def_links=["ITA-146.3-1-DB", "ITA-146.3-1-RRIF"]),
@@ -346,7 +344,7 @@ RULES = [
                      "The deduction does not exceed A × [1 - ((B + C - D) / (B + C))]"],
          overrides=[],
          quote="There may be deducted from the amount deemed by subsection 146.3(6) to be received by an annuitant out of or under a registered retirement income fund an amount not exceeding the amount determined by the formula",
-         def_links=["ITA-146.3-1-DB", "ITA-146.3-1-RRIF", "ITA-146.3-1-ANN"]),
+         def_links=["ITA-146.3-1-DB", "ITA-146.3-1-RRIF", "ITA-146.3-1-ANN", "ITA-146-1-TPA", "ITA-146-1-ROP"]),
 
     rule("ITA-146.3-6.3", "146.3(6.3)", "146.3", "permission", "the last annuitant under a registered retirement income fund",
          "If the last annuitant under a registered retirement income fund dies, there may be deducted in computing the annuitant's income for the year of death an amount not exceeding A - B, determined after all amounts payable out of or under the fund have been paid. A is the total of the amount deemed received under subsection (6), amounts (other than tax-paid amounts) received by a taxpayer after the death and included under subsection (5), and tax-paid amounts in respect of the fund; B is the total of all amounts paid out of or under the fund after the death.",
@@ -357,16 +355,16 @@ RULES = [
          overrides=[],
          quote="there may be deducted in computing the annuitant’s income for the taxation year in which the annuitant dies an amount not exceeding the amount determined, after all amounts payable out of or under the fund have been paid, by the formula A – B",
          formula=sub(var("totalDeemedAndIncludedAndTaxPaidAmounts"), var("totalPaidOutOfFundAfterDeath")),
-         def_links=["ITA-146.3-1-RRIF", "ITA-146.3-1-ANN"]),
+         def_links=["ITA-146.3-1-RRIF", "ITA-146.3-1-ANN", "ITA-146-1-TPA"]),
 
-    rule("ITA-146.3-6.4", "146.3(6.4)", "146.3", "applicationGate", "the Minister and the annuitant's estate",
-         "Subsection (6.3) does not apply if (a) at any time after the death of the annuitant, a trust governed by the fund held an investment that is not a qualified investment, or (b) the last payment out of or under the fund was made after the end of the year following the year in which the annuitant died. The Minister may waive the application of this subsection in writing, in respect of all or any portion of the amount determined in subsection (6.3).",
+    rule("ITA-146.3-6.4", "146.3(6.4)", "146.3", "applicationGate", "the last annuitant under a registered retirement income fund",
+         "Subsection (6.3) does not apply if (a) at any time after the death of the annuitant, a trust governed by the fund held an investment that is not a qualified investment, or (b) the last payment out of or under the fund was made after the end of the year following the year in which the annuitant died. This subsection does not apply where the Minister has waived in writing its application with respect to all or any portion of the amount determined in subsection (6.3).",
          conditions=["Paragraph (a): at any time after the death of the annuitant, a trust governed by the fund held an investment that is not a qualified investment",
                      "Paragraph (b): the last payment out of or under the fund was made after the end of the year following the year in which the annuitant died",
                      "Not applicable where the Minister has waived in writing the application of this subsection with respect to all or any portion of the amount determined in subsection (6.3)"],
          overrides=[
              edge("exception", "146.3(6.3)", "that subsection does not apply if",
-                  "Gate on the post-death deduction; the waiver in the opening words returns the deduction."),
+                  "Gate on the post-death deduction. The opening waiver carve-out is carried in the conditions."),
          ],
          quote="Except where the Minister has waived in writing the application of this subsection with respect to all or any portion of the amount determined in subsection (6.3) in respect of a registered retirement income fund, that subsection does not apply if",
          def_links=["ITA-146.3-1-QI", "ITA-146.3-1-RRIF", "ITA-146.3-1-ANN"]),
@@ -377,7 +375,6 @@ RULES = [
          conditions=["At any time in a taxation year a trust governed by a registered retirement income fund uses or permits to be used any property of the trust as security for a loan"],
          overrides=[],
          quote="the fair market value of the property at the time it commenced to be so used shall be included in computing the income for the year of the taxpayer who is the annuitant under the fund at that time",
-         formula=var("fairMarketValueOfPropertyWhenUsedAsSecurity"),
          def_links=["ITA-146.3-1-RRIF", "ITA-146.3-1-ANN"]),
 
     # ---- s. 146.3(9): non-qualified investments ----
@@ -389,12 +386,9 @@ RULES = [
          def_links=["ITA-146.3-1-QI", "ITA-146.3-1-RRIF"]),
 
     rule("ITA-146.3-9-B", "146.3(9)(b)", "146.3", "definition", "a trust governed by a registered retirement income fund",
-         "For the purposes of paragraph (9)(a), (i) income includes dividends described in section 83, and (ii) paragraphs 38(a) and (b) are to be read as if the fraction set out in each of them were replaced by the word 'all'.",
+         "For the purposes of paragraph (9)(a), (i) income includes dividends described in section 83 (an inclusion that widens the meaning of income for paragraph (9)(a) only, so it carries no deeming edge), and (ii) paragraphs 38(a) and (b) are to be read as if the fraction set out in each of them were replaced by the word 'all'.",
          conditions=["The purposes are those of paragraph 146.3(9)(a)"],
          overrides=[
-             edge("deeming", "meaning of income for the purposes of paragraph 146.3(9)(a)",
-                  "income includes dividends described in section 83",
-                  "An inclusion, carried as a deeming edge because the provision widens the meaning of income for paragraph (9)(a) only."),
              edge("deeming", "paragraphs 38(a) and (b) for the purposes of paragraph 146.3(9)(a)",
                   "paragraphs 38(a) and (b) are to be read as if the fraction set out in each of those paragraphs were replaced by the word “all”",
                   "Read-as-if substitution: the capital-gains fraction becomes the whole gain."),
@@ -432,7 +426,6 @@ RULES = [
          conditions=["On any day after a retirement income fund has been accepted by the Minister for registration, the fund is revised or amended or a new fund is substituted for it, and the amended fund does not comply with the requirements of this section"],
          overrides=[],
          quote="shall, in computing the taxpayer’s income for the taxation year that includes that day, include as income received out of the fund at that time an amount equal to the fair market value of all the property held in connection with the fund immediately before that time",
-         formula=var("fairMarketValueOfAllPropertyHeldImmediatelyBefore"),
          def_links=["ITA-146.3-1-PHC", "ITA-146.3-1-RIF", "ITA-146.3-1-ANN"]),
 
     rule("ITA-146.3-12", "146.3(12)", "146.3", "definition", "an arrangement under a retirement income fund",
@@ -455,7 +448,7 @@ RULES = [
                      "Paragraph (b): transferred directly to (i) a registered retirement income fund under which the individual is the annuitant, or (ii) a registered retirement savings plan under which the individual is the annuitant"],
          overrides=[],
          quote="An amount is transferred from a registered retirement income fund of an annuitant in accordance with this subsection if the amount (a) is transferred on behalf of an individual who is a spouse or common-law partner or former spouse or common-law partner of the annuitant",
-         def_links=["ITA-146.3-1-RRIF", "ITA-146.3-1-ANN"]),
+         def_links=["ITA-146.3-1-RRIF", "ITA-146.3-1-ANN", "ITA-146-1-RRSP", "ITA-146-1-ANN"]),
 
     rule("ITA-146.3-14.1", "146.3(14.1)", "146.3", "definition", "an annuitant of a registered retirement income fund",
          "An amount is transferred from a registered retirement income fund of an annuitant in accordance with subsection (14.1) if the amount is (a) transferred at the annuitant's direction directly to an account of the annuitant under a pooled registered pension plan; (b) transferred at the annuitant's direction directly to a registered pension plan of which the annuitant was a member at any time before the transfer, or to a specified pension plan, and allocated to the annuitant under a money purchase provision of the plan; or (c) transferred at the annuitant's direction directly to a licensed annuities provider to acquire an advanced life deferred annuity for the annuitant's benefit.",
@@ -466,12 +459,19 @@ RULES = [
          quote="An amount is transferred from a registered retirement income fund of an annuitant in accordance with this subsection if the amount (a) is transferred at the direction of the annuitant directly to an account of the annuitant under a pooled registered pension plan",
          def_links=["ITA-146.3-1-RRIF", "ITA-146.3-1-ANN"]),
 
-    rule("ITA-146.3-14.2", "146.3(14.2)", "146.3", "exemption", "a taxpayer",
-         "An amount transferred on behalf of an individual in accordance with paragraph (2)(e) or subsection (14) or (14.1) is not, solely because of that transfer, to be included in computing the income of any taxpayer, and is not to be deducted in computing the income of any taxpayer.",
+    rule("ITA-146.3-14.2-A", "146.3(14.2)(a)", "146.3", "exemption", "a taxpayer",
+         "An amount transferred on behalf of an individual in accordance with paragraph (2)(e) or subsection (14) or (14.1) is not, solely because of that transfer, to be included in computing the income of any taxpayer.",
          conditions=["The amount is transferred on behalf of an individual in accordance with paragraph (2)(e) or subsection (14) or (14.1)",
-                     "The inclusion is excluded solely because of that transfer"],
+                     "The exclusion from income applies solely because of that transfer"],
          overrides=[],
-         quote="An amount transferred on behalf of an individual in accordance with paragraph (2)(e) or subsection (14) or (14.1) (a) is not, solely because of that transfer, to be included in computing the income of any taxpayer; and (b) is not to be deducted in computing the income of any taxpayer",
+         quote="An amount transferred on behalf of an individual in accordance with paragraph (2)(e) or subsection (14) or (14.1) (a) is not, solely because of that transfer, to be included in computing the income of any taxpayer",
+         def_links=["ITA-146.3-14", "ITA-146.3-14.1"]),
+
+    rule("ITA-146.3-14.2-B", "146.3(14.2)(b)", "146.3", "prohibition", "a taxpayer",
+         "An amount transferred on behalf of an individual in accordance with paragraph (2)(e) or subsection (14) or (14.1) is not to be deducted in computing the income of any taxpayer. The words 'solely because of that transfer' qualify paragraph (a) only.",
+         conditions=["The amount is transferred on behalf of an individual in accordance with paragraph (2)(e) or subsection (14) or (14.1)"],
+         overrides=[],
+         quote="is not to be deducted in computing the income of any taxpayer",
          def_links=["ITA-146.3-14", "ITA-146.3-14.1"]),
 
     # ---- s. 146.3(15): interest credited to a deposit ----
@@ -500,12 +500,8 @@ FRAGMENT_VARS = {
     "particularAmount",
     "amountsRequiredInSpouseIncomeForYear",
     "minimumAmountForYear",
-    "premiumIncludedInTaxpayerIncomeUnder5_1",
-    "fairMarketValueOfFundPropertyAtDeath",
     "totalDeemedAndIncludedAndTaxPaidAmounts",
     "totalPaidOutOfFundAfterDeath",
-    "fairMarketValueOfPropertyWhenUsedAsSecurity",
     "amountIncludedUnder7InIncome",
     "netLossFromUsingPropertyAsSecurity",
-    "fairMarketValueOfAllPropertyHeldImmediatelyBefore",
 }
