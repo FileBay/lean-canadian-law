@@ -157,10 +157,14 @@ const learnedFrom = (slug, j) => { if (!j) return; const total = j.instruments &
 // A provincial repo may carry results/status.json, written by its own
 // build run at close-out: build state, Lean and Lake versions, shard
 // count and build result, verifier and judge verdicts, updated-at.
-// When the file exists it decides the status line: complete with both
-// verdicts recorded reads Done; anything less reads In progress.
-// Key spellings are read tolerantly (camelCase or snake_case), because
-// each province's run writes the file.
+// Done requires that file, complete with both verdicts recorded: a
+// repo that has pushed counts but no complete status file is still
+// building, and reads In progress. (A counts file lands early now,
+// as units push during the build, so counts alone prove nothing.)
+// The federal repo is the exception: it carries no status file, and
+// its counts file still decides. Key spellings are read tolerantly
+// (camelCase or snake_case), because each province's run writes the
+// file.
 const statusFileOf = (j) => {
   if (!j || typeof j !== "object") return null;
   const pick = (...keys) => { for (const k of keys) if (j[k] != null) return j[k]; return null; };
@@ -202,7 +206,7 @@ for (const [slug, repo] of JUR) {
   const contribs = await get(`https://api.github.com/repos/${OWNER}/${repo}/contributors?per_page=30`);
   const people = Array.isArray(contribs) ? contribs.filter(x => !/\[bot\]$/i.test(x.login)).map(x => ({ login: x.login, avatar: x.avatar_url })) : [];
   if (claimant && !people.some(x => x.login === claimant.login)) people.unshift(claimant);
-  jurisdictions.push({ slug, status: statusFile ? (statusFile.complete ? "Done" : "In progress") : (c ? "Done" : "In progress"), repoUrl: meta.html_url, counts: c, createdAt: meta.created_at.slice(0, 10), pushedAt: meta.pushed_at.slice(0, 10), claimedBy: claimant, people, statusFile });
+  jurisdictions.push({ slug, status: statusFile ? (statusFile.complete ? "Done" : "In progress") : (slug === "federal" && c ? "Done" : "In progress"), repoUrl: meta.html_url, counts: c, createdAt: meta.created_at.slice(0, 10), pushedAt: meta.pushed_at.slice(0, 10), claimedBy: claimant, people, statusFile });
   if (f?.content) learnedFrom(slug, JSON.parse(Buffer.from(f.content, "base64").toString("utf8")));
 }
 
