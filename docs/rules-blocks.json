@@ -465,20 +465,38 @@
     },
     {
       "act": "Income Tax Act (I-3.3)",
-      "claimIssue": null,
-      "claimedOn": null,
-      "holder": null,
+      "claimIssue": 70,
+      "claimedOn": "2026-12-10",
+      "holder": "muzammilrahimi",
       "id": "ita-dividends-integration",
       "landedOn": null,
-      "notes": "Roadmap: Businesses 5. Combination effects are richest here; combination theorems matter.",
+      "notes": "Roadmap: Businesses 5. Depends on ita-corp-basics (merged). Covers taxable dividends and gross-up (s. 82: 10 rules), capital dividends and late elections (s. 83: 15 rules), Subdivision h corporate and dividend definitions including CDA, GRIP, LRIP, eligible dividend, EEDD, PUC, private/public/Canadian/TCC status, status-change/amalgamation/winding-up pool additions, non-CCPC elections, and eligible dividend designations (s. 89: 40 rules), inter-corporate dividend deduction, anti-avoidance denials, and all live dividend stop-loss rules (s. 112: 55 rules, excluding repealed ss. 112(2.31)-(2.34) [2026, c. 3, s. 40] and 112(4.3)), dividend tax credit (s. 121: 2 rules), dividend refund and ERDTOH/NERDTOH/AII/loss allocation/2019 transition/associated active income deeming (s. 129: 25 rules), Part III excessive capital dividend election tax (s. 184: 5 rules), Part III.1 excessive eligible dividend designation tax (s. 185.1: 5 rules), and Part IV refundable tax on assessable dividends, connected corporations, exemptions, and returns (ss. 186, 186.1, 186.2, 187: 14 rules), closed over 52 live s. 248(1) definitions. 223 rules (128 definitions, 32 duties, 24 applicationGates, 13 exemptions, 12 permissions, 7 prohibitions, 6 powers, 1 penalty), 222 override edges (121 resolved inside the block, 101 marked unencoded incl. 84 deeming edges per docs/rule-shape.md), 816 definition links, 56 combination theorems, 37 typed Expr formulas, 22 golden cases, 4 interaction theorems. Data in tools/rules_ita-dividends-integration.py, rendered to CaLaw/Rules/DividendsIntegration.lean; 44 constructive full-range proofs in CaLaw/Rules/DividendsIntegrationProperties.lean; 81 kernel-proved boundary theorems over all 37 formulas in tests/boundary/BoundaryDividendsIntegration.lean. Accounting scan (tools/accounting.py): accounting: 223 rules, 525 unaccounted items (497 defLinks/D1 lexical/ordinary-language/self-referential/out-of-block terms, 9 overrides/T1 internal/external triggers, 1 formula/T4, 18 amounts/N1 fractional sub-parts of 38 1/3% & 30 2/3% and historical rates — 0 genuine omissions). Comparator scan (tools/comparators.py, EN+FR): comparator accounting: 37 formula rules, 14 unaccounted items (all mechanical s. 257 nil floors and nil/zéro wordings). Writer: Google Gemini (Antigravity); independent cross-family blind second reading (3 sittings, EN+FR I-3.3.xml pit-date 2026-06-18 / current-date 2026-10-29) and post-fix re-judgments by Anthropic Claude Fable 5.2 (claude-fable-5-2) via Claude Code CLI: PASS (0 HIGH, 0 MEDIUM remaining across all 3 sittings). Bilingual statutory discrepancies recorded in conditions: s. 83(5) (EN assessed penalty vs FR montant estimatif), s. 89(1) CDA (FR stray duplicate subtraction clause after para (e)), s. 129(2.2)(a) (EN recomputed interest vs FR dividend refund itself), s. 129(4) FII (FR repealed perte/revenu), s. 112(2.4)(b)(i) (EN 251(5)(b) vs FR 251(1)b)), and s. 112(4)(c)(i) (FR omits s. 113); spent dangling cross-reference recorded on s. 129(3.1) (former s. 129(3)(a), repealed 2018, c. 12, s. 22). Statement hash: stmt-fd3633c8, from claim issue 70.",
       "scope": "Dividends (ss. 82, 112, 121), refundable taxes (Part IV, s. 129), the capital dividend account (s. 89(1)), GRIP and LRIP, and the provisions they point to",
-      "status": "unclaimed",
+      "status": "done",
       "title": "Dividends and integration",
-      "updated": "2026-12-09",
-      "verifications": [],
+      "updated": "2026-12-10",
+      "verifications": [
+        {
+          "date": "2026-12-10",
+          "found": "Initial 3-sitting EN+FR blind audit over all 216 v1 rules: all 26 initial formulas verified 100% correct and zero missing live subsections; surfaced 10 HIGH (9 in Sitting A: 2026-amended s. 248(1) DRA, s. 89(7)(c) s. 112(1) connected dividends, s. 89(1) CDA period began/ended anchor, s. 89(4)/(8) elements, s. 248(1) amount/share/SFI/SFTC exact limbs; 0 in Sitting B; 1 in Sitting C: s. 112(2.4)(a)-(b)) and 48 MEDIUM findings (missing s. 89(4)-(10)/129(5)/112(5.2) formulas, counterfactual override edges, mandatory Minister assessment duties in ss. 184(4)(b)(ii)/185.1(3)(b)(ii)/129(2.2)(c), strict <5% vs <=5% threshold keys, unverified CDA Act-wide pointer claim, and EN/FR statutory divergences). All fixes applied surgically against raw EN/FR XML (expanding to 223 rules and 37 formulas). Post-fix 3-sitting re-judgment: Sitting B PASS (0 HIGH, 0 MEDIUM), Sitting C PASS (0 HIGH, 0 MEDIUM), Sitting A 0 HIGH / 3 MEDIUM (M18 SCCPC para (b) parenthetical, N1/N2 split chapeaux on DIV-89-9B & DIV-89-10B). All 3 fixed immediately and confirmed PASS (0 HIGH, 0 MEDIUM remaining) on targeted re-judgment.",
+          "layer": "second-reading",
+          "notChecked": [
+            "Case law, CRA Income Tax Folios, and administrative guidance divergence",
+            "Provisions outside this block (e.g., ss. 15, 38-55, 84-88, 95-96, 104, 111, 113, 125, 130-138, 142.2-142.6, 152, 161, 187.1-191.4, 212, 251, 256-260, and Income Tax Regulations)",
+            "Amendments enacted after the pinned 2026-06-18 pit-date / 2026-10-29 current-date consolidation"
+          ],
+          "scope": "All 223 rules of ita-dividends-integration across both English and French I-3.3.xml (3 blind audit sittings on v1 + 3 post-fix re-judgment sittings + targeted Sitting A confirmation on v2)",
+          "sourceVersion": "Income Tax Act (I-3.3) as consolidated 2026-06-18 (lims:pit-date 2026-06-18, current-date 2026-10-29) in src-data/laws-lois-xml/{eng/acts,fra/lois}/I-3.3.xml",
+          "who": "independent cross-family blind second reader (pre-PR): Anthropic Claude Fable 5.2 (claude-fable-5-2) via Claude Code CLI judging a Google Gemini (Antigravity) encoding"
+        }
+      ],
       "dependsOn": [
         "ita-corp-basics"
-      ]
+      ],
+      "boundary": "suite-passing",
+      "comparators": "run-clean",
+      "properties": "limits-recorded",
+      "propertiesNote": "44 constructive full-range Lean 4 proofs in CaLaw/Rules/DividendsIntegrationProperties.lean: exact federal dividend tax credit integration identities (eligDtc(eligGrossUp D) = (57/275)*D and nonEligDtc(nonEligGrossUp D) = (27/260)*D) and strict eligible-over-non-eligible DTC dominance; s. 83(4) late capital dividend election penalty bounds and exact $50,000 crossover; constructive negative GRIP witness (grip_can_be_negative_witness) proving s. 89(1) GRIP's explicit \"positive or negative amount\" (bare sub, displacing s. 257) and proving EEDD para (a) max(0, GRIP) clamping; non-CCPC LRIP zero safe harbour and upper bound; full s. 129(1)(a) asymmetric ERDTOH/NERDTOH waterfall conservation (refund <= ERDTOH + NERDTOH and refund <= (115/300)*(elig + nonElig)), eligible-only isolation (never draws NERDTOH), and non-eligible full spillover waterfall; exact Part IV (s. 186(1)) <-> s. 129(1)(a) zero-leakage pass-through neutrality for non-connected dividends and 1-for-1 connected subsidiary neutrality; s. 129(4.2) NERDTOH-first loss allocation; Part III (s. 184(2)) bounds/monotonicity and Part III.1 (s. 185.1(1)) exact 3/2 anti-avoidance surtax ratio; and s. 112(3) individual taxable-dividend cushion guarantee and corporate-vs-individual dominance. Scope limits recorded: GRIP (s. 89(1)), ss. 89(5)(a)/(6)(a), and element H in ss. 89(8)-(10) use explicit bare sub (displacing s. 257); proportional divisions (C/A, B/C, connected-payer share, non-resident Canadian income ratio) are passed as ratio variables since Expr has no division operator; taxation-year rate eras in ss. 82(1)(b) and 121 are recorded in conditions/amounts with formulas evaluating current post-2018 / post-2011 rates."
     },
     {
       "act": "Income Tax Act (I-3.3)",
