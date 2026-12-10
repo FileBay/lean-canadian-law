@@ -71,6 +71,7 @@ def R(id, provision, section, kind, actor, statement, conditions, quote,
             "defLinks": list(defLinks)}
 
 
+DIBE = " The date of the initial bankruptcy event (s. 2) is not encoded."
 AUTO = ("Automatic discharge is an effect by operation of law; no rule kind "
         "names it, so it is carried as a definition of when the discharge "
         "takes effect.")
@@ -113,13 +114,14 @@ DATA = [
          "Personal income tax debtors are taken out of automatic discharge; "
          "their discharge needs a hearing under section 172.1.")]),
     R("BIA-168.1-1-a-i", "168.1(1)(a)(i)", "168.1", "definition",
-      "an individual bankrupt who has never before been bankrupt",
+      "the Act",
       "A first-time bankrupt is automatically discharged on the expiry of 9 "
       "months after the date of bankruptcy, unless in that period an "
       "opposition to the discharge has been filed or the bankrupt has been "
       "required to make payments under section 68. " + AUTO + " " + S68,
       ["Never before bankrupt under the laws of Canada or of any prescribed "
        "jurisdiction",
+       "Discharge takes effect on the expiry of 9 months after the date of bankruptcy",
        "No opposition to the discharge filed in the 9-month period",
        "Not required, in the 9-month period, to make payments under section "
        "68 to the estate"],
@@ -130,13 +132,14 @@ DATA = [
       amounts=[("period after the date of bankruptcy (months)", 9, 1)],
       defLinks=[DOB]),
     R("BIA-168.1-1-a-ii", "168.1(1)(a)(ii)", "168.1", "definition",
-      "an individual bankrupt who has never before been bankrupt",
+      "the Act",
       "A first-time bankrupt is otherwise automatically discharged on the "
       "expiry of 21 months after the date of bankruptcy, unless an "
       "opposition has been filed before the automatic discharge takes "
       "effect. " + AUTO,
       ["Never before bankrupt under the laws of Canada or of any prescribed "
        "jurisdiction",
+       "Discharge takes effect on the expiry of 21 months after the date of bankruptcy",
        "No opposition filed before the automatic discharge takes effect"],
       "on the expiry of 21 months after the date of bankruptcy unless an "
       "opposition to the discharge has been filed before the automatic "
@@ -144,13 +147,14 @@ DATA = [
       amounts=[("period after the date of bankruptcy (months)", 21, 1)],
       defLinks=[DOB]),
     R("BIA-168.1-1-b-i", "168.1(1)(b)(i)", "168.1", "definition",
-      "an individual bankrupt who has been bankrupt one time before",
+      "the Act",
       "A second-time bankrupt is automatically discharged on the expiry of "
       "24 months after the date of bankruptcy, unless in that period an "
       "opposition has been filed or the bankrupt has been required to make "
       "payments under section 68. " + AUTO + " " + S68,
       ["Bankrupt one time before under the laws of Canada or of any "
        "prescribed jurisdiction",
+       "Discharge takes effect on the expiry of 24 months after the date of bankruptcy",
        "No opposition to the discharge filed in the 24-month period",
        "Not required, in the 24-month period, to make payments under section "
        "68 to the estate"],
@@ -161,7 +165,7 @@ DATA = [
       amounts=[("period after the date of bankruptcy (months)", 24, 1)],
       defLinks=[DOB]),
     R("BIA-168.1-1-b-ii", "168.1(1)(b)(ii)", "168.1", "definition",
-      "an individual bankrupt who has been bankrupt one time before",
+      "the Act",
       "A second-time bankrupt is otherwise automatically discharged on the "
       "expiry of 36 months after the date of bankruptcy, unless an "
       "opposition has been filed before the automatic discharge takes "
@@ -169,6 +173,7 @@ DATA = [
       "has no automatic discharge under subsection 168.1(1).",
       ["Bankrupt one time before under the laws of Canada or of any "
        "prescribed jurisdiction",
+       "Discharge takes effect on the expiry of 36 months after the date of bankruptcy",
        "No opposition filed before the automatic discharge takes effect"],
       "on the expiry of 36 months after the date of bankruptcy unless an "
       "opposition to the discharge has been filed before the automatic "
@@ -213,7 +218,13 @@ DATA = [
       "apply in respect of an individual bankrupt who has never before been "
       "bankrupt under the laws of Canada or of any prescribed jurisdiction, "
       "to the extent that those provisions are not inconsistent with this "
-      "section,"),
+      "section,",
+      [E("subjectTo", "the provisions of this Act concerning the discharge "
+         "of bankrupts",
+         "to the extent that those provisions are not inconsistent with this "
+         "section",
+         "Priority clause: the general discharge provisions yield to section "
+         "168.1 where they are inconsistent with it.")]),
     R("BIA-168.1-4", "168.1(4)", "168.1", "duty", "the trustee",
       "At least 15 days before a bankrupt's automatic discharge, the trustee "
       "must give notice of the impending discharge, in the prescribed form, "
@@ -315,6 +326,8 @@ DATA = [
       "or trustee's request.",
       ["The Superintendent, a creditor or the trustee opposes the automatic "
        "discharge",
+       "Unless the matter is to be dealt with by mediation under section "
+       "170.1",
        "Without delay",
        "Hearing within 30 days after the day the appointment is made, or at a "
        "later time fixed by the court at the bankrupt's or trustee's "
@@ -427,7 +440,7 @@ DATA = [
       "has performed duties and obeyed court orders, the bankrupt's conduct "
       "before and after the date of the initial bankruptcy event, any "
       "conviction for an offence under the Act, and any other fact that "
-      "would justify refusing an unconditional discharge.",
+      "would justify refusing an unconditional discharge." + DIBE,
       ["In the prescribed circumstances and at the prescribed times",
        "In the prescribed form",
        "Covers paragraphs (a) to (f)"],
@@ -524,7 +537,8 @@ DATA = [
       "prescribed form to the official receiver within five days after the "
       "day the bankrupt would have been automatically discharged, or within "
       "any further time the official receiver allows.",
-      ["Opposed by a creditor or the trustee",
+      ["The bankrupt is an individual",
+       "Opposed by a creditor or the trustee",
        "Solely on grounds referred to in either or both of paragraphs "
        "173(1)(m) and (n)",
        "Within five days after the day of the would-be automatic discharge, "
@@ -599,8 +613,11 @@ DATA = [
       "after appointment or a longer period the Superintendent allows, "
       "prepare in the prescribed form and file with the Superintendent a "
       "report setting out the debtor's name (and for a corporation, its "
-      "directors and officers and the persons who controlled it or incurred "
-      "most of its liabilities), whether the deficiency is accounted for, "
+      "directors and officers), where applicable the persons who in the "
+      "trustee's opinion controlled the operations or were responsible for, "
+      "or directed, most of the debtor's liabilities, whether the deficiency "
+      "is accounted for or, if not, whether there is evidence of a "
+      "substantial disappearance of property, "
       "the trustee's opinion on the probable causes of the bankruptcy from "
       "the listed causes (misfortune, inexperience, incompetence, "
       "carelessness, over-expansion, unwarranted speculation, gross "
@@ -651,7 +668,8 @@ DATA = [
       ["Before the report is filed with the official receiver",
        "The trustee is served with a copy of an application by a person "
        "named under paragraphs 171(1)(a) and (b) to alter the report or to "
-       "dispense with the requirements of subsection 171(3)"],
+       "dispense with the requirements of subsection 171(3)",
+       "Except as may be directed by the court"],
       "the trustee shall not file the report under subsection (3) except as "
       "may be directed by the court.",
       [E("notwithstanding", "171(3)", "Notwithstanding subsection (3)",
@@ -763,7 +781,8 @@ DATA = [
        "Never before bankrupt under the laws of Canada or of any prescribed "
        "jurisdiction",
        "Not required to make payments under section 68 at any time during "
-       "those 9 months"],
+       "those 9 months",
+       "Hearing not held before the expiry of 9 months after the date of bankruptcy"],
       "9 months after the date of bankruptcy if the bankrupt has not been "
       "required to make payments under section 68 to the estate of the "
       "bankrupt at any time during those 9 months, or",
@@ -776,7 +795,8 @@ DATA = [
       ["A bankrupt referred to in subsection 172.1(1)",
        "Never before bankrupt under the laws of Canada or of any prescribed "
        "jurisdiction",
-       "In any other case than subparagraph (a)(i)"],
+       "In any other case than subparagraph (a)(i)",
+       "Hearing not held before the expiry of 21 months after the date of bankruptcy"],
       "21 months after the date of bankruptcy, in any other case;",
       amounts=[("period after the date of bankruptcy (months)", 21, 1)],
       defLinks=[DOB, PITD]),
@@ -789,7 +809,8 @@ DATA = [
        "Bankrupt one time before under the laws of Canada or of any "
        "prescribed jurisdiction",
        "Not required to make payments under section 68 at any time during "
-       "those 24 months"],
+       "those 24 months",
+       "Hearing not held before the expiry of 24 months after the date of bankruptcy"],
       "24 months after the date of bankruptcy if the bankrupt has not been "
       "required to make payments under section 68 to the estate of the "
       "bankrupt at any time during those 24 months, or",
@@ -802,7 +823,8 @@ DATA = [
       ["A bankrupt referred to in subsection 172.1(1)",
        "Bankrupt one time before under the laws of Canada or of any "
        "prescribed jurisdiction",
-       "In any other case than subparagraph (b)(i)"],
+       "In any other case than subparagraph (b)(i)",
+       "Hearing not held before the expiry of 36 months after the date of bankruptcy"],
       "36 months after the date of bankruptcy, in any other case; and",
       amounts=[("period after the date of bankruptcy (months)", 36, 1)],
       defLinks=[DOB, PITD]),
@@ -811,7 +833,8 @@ DATA = [
       "discharge hearing may not be held before 36 months after the date of "
       "the bankruptcy.",
       ["A bankrupt referred to in subsection 172.1(1)",
-       "Any bankrupt not within paragraph (a) or (b)"],
+       "Any bankrupt not within paragraph (a) or (b)",
+       "Hearing not held before the expiry of 36 months after the date of the bankruptcy"],
       "in the case of any other bankrupt, 36 months after the date of the "
       "bankruptcy.",
       amounts=[("period after the date of the bankruptcy (months)", 36, 1)],
@@ -869,7 +892,8 @@ DATA = [
       "If the court makes an order suspending the discharge, the court "
       "shall, in the order, require the bankrupt to file income and expense "
       "statements with the trustee each month and to file all returns of "
-      "income required by law to be filed."),
+      "income required by law to be filed.",
+      amounts=[("income and expense statement interval (months)", 1, 1)]),
     R("BIA-172.1-6", "172.1(6)", "172.1", "power", "the court",
       "If, more than one year after an order under section 172.1, the "
       "bankrupt satisfies the court there is no reasonable probability of "
@@ -916,7 +940,9 @@ DATA = [
       "satisfies the court that this arose from circumstances for which the "
       "bankrupt cannot justly be held responsible. The ratio is a test, not "
       "a computation; section 174 deems when it is met.",
-      ["Not where the bankrupt satisfies the court the shortfall arose from "
+      ["Assets of a value below fifty cents on the dollar on the amount of "
+       "the unsecured liabilities (strict: 'not of a value equal to')",
+       "Not where the bankrupt satisfies the court the shortfall arose from "
        "circumstances for which the bankrupt cannot justly be held "
        "responsible"],
       "the assets of the bankrupt are not of a value equal to fifty cents on "
@@ -973,7 +999,7 @@ DATA = [
       "A fact under section 172: within three months before the date of the "
       "initial bankruptcy event to the date of the bankruptcy, both "
       "included, the bankrupt incurred unjustifiable expense by bringing a "
-      "frivolous or vexatious action.",
+      "frivolous or vexatious action." + DIBE,
       ["Within the period from three months before the date of the initial "
        "bankruptcy event to the date of the bankruptcy, both dates included"],
       "incurred unjustifiable expense by bringing a frivolous or vexatious "
@@ -984,7 +1010,7 @@ DATA = [
     R("BIA-173-1-h", "173(1)(h)", "173", "definition", "the Act",
       "A fact under section 172: within the same three-month window, when "
       "unable to pay debts as they became due, the bankrupt gave an undue "
-      "preference to a creditor.",
+      "preference to a creditor." + DIBE,
       ["Within the period from three months before the date of the initial "
        "bankruptcy event to the date of the bankruptcy, both dates included",
        "When unable to pay debts as they became due"],
@@ -996,7 +1022,7 @@ DATA = [
     R("BIA-173-1-i", "173(1)(i)", "173", "definition", "the Act",
       "A fact under section 172: within the same three-month window, the "
       "bankrupt incurred liabilities in order to make assets equal to fifty "
-      "cents on the dollar of unsecured liabilities.",
+      "cents on the dollar of unsecured liabilities." + DIBE,
       ["Within the period from three months before the date of the initial "
        "bankruptcy event to the date of the bankruptcy, both dates included"],
       "incurred liabilities in order to make the bankrupt’s assets equal to "
@@ -1051,7 +1077,7 @@ DATA = [
       "Paragraphs 173(1)(b) and (c) do not apply to a discharge application "
       "by a bankrupt whose principal occupation and means of livelihood on "
       "the date of the initial bankruptcy event was farming or tillage of "
-      "the soil.",
+      "the soil." + DIBE,
       ["Principal occupation and means of livelihood on the date of the "
        "initial bankruptcy event was farming or the tillage of the soil"],
       "Paragraphs (1)(b) and (c) do not apply in the case of an application "
@@ -1081,7 +1107,8 @@ DATA = [
          "the dollar on unsecured liabilities",
          "shall be deemed of a value equal to fifty cents on the dollar on "
          "the amount of his unsecured liabilities",
-         "Operates on the fact in paragraph 173(1)(a).")],
+         "Operates for the purposes of section 173: the fifty-cents test in "
+         "paragraphs 173(1)(a) and (i).")],
       amounts=[("assets to unsecured liabilities", 50, 100)]),
 
     # ---------------- s. 175 ----------------
@@ -1096,7 +1123,12 @@ DATA = [
       "A statutory disqualification on account of bankruptcy ceases when the "
       "bankrupt obtains from the court his discharge with a certificate to "
       "the effect that the bankruptcy was caused by misfortune without any "
-      "misconduct on his part."),
+      "misconduct on his part.",
+      [E("exception", "a statutory disqualification on account of "
+         "bankruptcy (other statutes)",
+         "A statutory disqualification on account of bankruptcy ceases",
+         "The disqualifications are imposed by other statutes, outside the "
+         "block.")]),
     R("BIA-175-2", "175(2)", "175", "power", "the court",
       "The court may, if it thinks fit, grant the certificate mentioned in "
       "subsection 175(1).",
@@ -1239,22 +1271,28 @@ DATA = [
       "Canada Student Loans Act, the Canada Student Financial Assistance Act "
       "or a provincial student loan enactment, where the date of bankruptcy "
       "was before the bankrupt ceased to be a full- or part-time student, or "
-      "within seven years after.",
+      "within seven years after. The student loan statutes, including when a "
+      "person ceases to be a student under them, are not encoded.",
       ["The date of bankruptcy occurred before the bankrupt ceased to be a "
        "full- or part-time student under the applicable Act or enactment, or "
        "within seven years after that date"],
-      "where the date of bankruptcy of the bankrupt occurred",
+      "any debt or obligation in respect of a loan made under the Canada "
+      "Student Loans Act , the Canada Student Financial Assistance Act or any "
+      "enactment of a province that provides for loans or guarantees of "
+      "loans to students",
       amounts=[("period after ceasing to be a student (years)", 7, 1)],
       defLinks=[DOB]),
     R("BIA-178-1-g.1", "178(1)(g.1)", "178", "definition", "the Act",
       "Not released: a debt or obligation for a loan under the Apprentice "
       "Loans Act, where the date of bankruptcy was before the bankrupt "
-      "ceased to be an eligible apprentice, or within seven years after.",
+      "ceased to be an eligible apprentice, or within seven years after. The "
+      "Apprentice Loans Act, including its meaning of eligible apprentice, is "
+      "not encoded.",
       ["The date of bankruptcy occurred before the bankrupt ceased to be an "
        "eligible apprentice under that Act, or within seven years after that "
        "date"],
-      "within seven years after the date on which the bankrupt ceased to be "
-      "an eligible apprentice; or",
+      "any debt or obligation in respect of a loan made under the Apprentice "
+      "Loans Act where the date of bankruptcy of the bankrupt occurred",
       amounts=[("period after ceasing to be an eligible apprentice (years)",
                 7, 1)],
       defLinks=[DOB]),
@@ -1270,7 +1308,8 @@ DATA = [
       "may, on application, order that subsection 178(1) does not apply to "
       "the debt, if satisfied that the bankrupt has acted in good faith in "
       "connection with the debt and has and will continue to experience "
-      "financial difficulty to the extent of being unable to pay it.",
+      "financial difficulty to the extent of being unable to pay it. The "
+      "student and apprentice loan statutes are not encoded.",
       ["At any time after five years after the bankrupt ceases to be a full- "
        "or part-time student or an eligible apprentice",
        "On application",

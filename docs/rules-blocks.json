@@ -691,16 +691,16 @@
     },
     {
       "act": "Bankruptcy and Insolvency Act (B-3)",
-      "claimIssue": null,
-      "claimedOn": null,
-      "holder": null,
+      "claimIssue": 30,
+      "claimedOn": "2026-12-10",
+      "holder": "FileBay",
       "id": "bia-discharge",
       "landedOn": null,
-      "notes": "Roadmap: Bankruptcy and Insolvency 4. New Act added Dec 9, 2026, open for claims.",
+      "notes": "102 rules (ss. 168.1 to 178 at subsection grain, paragraphs where they carry their own rule, and the s. 2 definition of the date of the bankruptcy), 23 override edges (15 resolved inside the block, 8 marked unencoded). Data in tools/rules_bia-discharge.py, rendered to CaLaw/Rules/BiaDischarge.lean. ss. 177 and 169(3) are repeal placeholders and carry no rule. No typed formula: the block's numbers are durations and threshold tests (s. 172.1(1) $200,000 or more and 75% or more; fifty cents on the dollar in ss. 173(1)(a) and 174), carried in conditions and amounts, so the comparator run, boundary suite and properties do not apply. Payments under s. 68 (bia-surplus-income) appear as conditions. Roadmap: Bankruptcy and Insolvency 4.",
       "scope": "Part VI discharge provisions (ss. 168.1-178 area): automatic discharge and its timing, opposed discharge, court-ordered and conditional discharge, and the debts a discharge does not release (s. 178)",
-      "status": "unclaimed",
+      "status": "done",
       "title": "Discharge of the bankrupt",
-      "updated": "2026-12-09",
+      "updated": "2026-12-10",
       "verifications": []
     },
     {

@@ -59,10 +59,11 @@
   "provision": "168.1(1)(a)(i)",
   "section": "168.1",
   "kind": "definition",
-  "actor": "an individual bankrupt who has never before been bankrupt",
+  "actor": "the Act",
   "statement": "A first-time bankrupt is automatically discharged on the expiry of 9 months after the date of bankruptcy, unless in that period an opposition to the discharge has been filed or the bankrupt has been required to make payments under section 68. Automatic discharge is an effect by operation of law; no rule kind names it, so it is carried as a definition of when the discharge takes effect. Payments under section 68 are the surplus income regime (block bia-surplus-income); the reference is a condition, not an override.",
   "conditions": [
    "Never before bankrupt under the laws of Canada or of any prescribed jurisdiction",
+   "Discharge takes effect on the expiry of 9 months after the date of bankruptcy",
    "No opposition to the discharge filed in the 9-month period",
    "Not required, in the 9-month period, to make payments under section 68 to the estate"
   ],
@@ -85,10 +86,11 @@
   "provision": "168.1(1)(a)(ii)",
   "section": "168.1",
   "kind": "definition",
-  "actor": "an individual bankrupt who has never before been bankrupt",
+  "actor": "the Act",
   "statement": "A first-time bankrupt is otherwise automatically discharged on the expiry of 21 months after the date of bankruptcy, unless an opposition has been filed before the automatic discharge takes effect. Automatic discharge is an effect by operation of law; no rule kind names it, so it is carried as a definition of when the discharge takes effect.",
   "conditions": [
    "Never before bankrupt under the laws of Canada or of any prescribed jurisdiction",
+   "Discharge takes effect on the expiry of 21 months after the date of bankruptcy",
    "No opposition filed before the automatic discharge takes effect"
   ],
   "overrides": [],
@@ -110,10 +112,11 @@
   "provision": "168.1(1)(b)(i)",
   "section": "168.1",
   "kind": "definition",
-  "actor": "an individual bankrupt who has been bankrupt one time before",
+  "actor": "the Act",
   "statement": "A second-time bankrupt is automatically discharged on the expiry of 24 months after the date of bankruptcy, unless in that period an opposition has been filed or the bankrupt has been required to make payments under section 68. Automatic discharge is an effect by operation of law; no rule kind names it, so it is carried as a definition of when the discharge takes effect. Payments under section 68 are the surplus income regime (block bia-surplus-income); the reference is a condition, not an override.",
   "conditions": [
    "Bankrupt one time before under the laws of Canada or of any prescribed jurisdiction",
+   "Discharge takes effect on the expiry of 24 months after the date of bankruptcy",
    "No opposition to the discharge filed in the 24-month period",
    "Not required, in the 24-month period, to make payments under section 68 to the estate"
   ],
@@ -136,10 +139,11 @@
   "provision": "168.1(1)(b)(ii)",
   "section": "168.1",
   "kind": "definition",
-  "actor": "an individual bankrupt who has been bankrupt one time before",
+  "actor": "the Act",
   "statement": "A second-time bankrupt is otherwise automatically discharged on the expiry of 36 months after the date of bankruptcy, unless an opposition has been filed before the automatic discharge takes effect. Automatic discharge is an effect by operation of law; no rule kind names it, so it is carried as a definition of when the discharge takes effect. A bankrupt with two or more earlier bankruptcies has no automatic discharge under subsection 168.1(1).",
   "conditions": [
    "Bankrupt one time before under the laws of Canada or of any prescribed jurisdiction",
+   "Discharge takes effect on the expiry of 36 months after the date of bankruptcy",
    "No opposition filed before the automatic discharge takes effect"
   ],
   "overrides": [],
@@ -216,7 +220,15 @@
    "To the extent the provisions are not inconsistent with section 168.1",
    "Whether or not the bankrupt applies for a discharge under subsection 168.1(2)"
   ],
-  "overrides": [],
+  "overrides": [
+   {
+    "kind": "subjectTo",
+    "target": "the provisions of this Act concerning the discharge of bankrupts",
+    "targetEncoded": false,
+    "words": "to the extent that those provisions are not inconsistent with this section",
+    "note": "Priority clause: the general discharge provisions yield to section 168.1 where they are inconsistent with it."
+   }
+  ],
   "quote": "The provisions of this Act concerning the discharge of bankrupts apply in respect of an individual bankrupt who has never before been bankrupt under the laws of Canada or of any prescribed jurisdiction, to the extent that those provisions are not inconsistent with this section,",
   "formula": null,
   "amounts": [],
@@ -374,6 +386,7 @@
   "statement": "If the Superintendent, a creditor or the trustee opposes an automatic discharge, the trustee must, unless the matter is to be mediated under section 170.1, apply without delay to the court for an appointment for the hearing of the opposition in the manner of sections 169 to 176; the hearing must be held within 30 days after the appointment or at a later time the court fixes at the bankrupt's or trustee's request.",
   "conditions": [
    "The Superintendent, a creditor or the trustee opposes the automatic discharge",
+   "Unless the matter is to be dealt with by mediation under section 170.1",
    "Without delay",
    "Hearing within 30 days after the day the appointment is made, or at a later time fixed by the court at the bankrupt's or trustee's request"
   ],
@@ -550,7 +563,7 @@
   "section": "170",
   "kind": "duty",
   "actor": "the trustee",
-  "statement": "The trustee must, in the prescribed circumstances and at the prescribed times, prepare a report in the prescribed form on the bankrupt's affairs, the causes of the bankruptcy, how the bankrupt has performed duties and obeyed court orders, the bankrupt's conduct before and after the date of the initial bankruptcy event, any conviction for an offence under the Act, and any other fact that would justify refusing an unconditional discharge.",
+  "statement": "The trustee must, in the prescribed circumstances and at the prescribed times, prepare a report in the prescribed form on the bankrupt's affairs, the causes of the bankruptcy, how the bankrupt has performed duties and obeyed court orders, the bankrupt's conduct before and after the date of the initial bankruptcy event, any conviction for an offence under the Act, and any other fact that would justify refusing an unconditional discharge. The date of the initial bankruptcy event (s. 2) is not encoded.",
   "conditions": [
    "In the prescribed circumstances and at the prescribed times",
    "In the prescribed form",
@@ -713,6 +726,7 @@
   "actor": "the trustee",
   "statement": "If a creditor or the trustee opposes an individual bankrupt's discharge solely on the grounds in paragraph 173(1)(m) or (n), or both, the trustee must send an application for mediation in the prescribed form to the official receiver within five days after the day the bankrupt would have been automatically discharged, or within any further time the official receiver allows.",
   "conditions": [
+   "The bankrupt is an individual",
    "Opposed by a creditor or the trustee",
    "Solely on grounds referred to in either or both of paragraphs 173(1)(m) and (n)",
    "Within five days after the day of the would-be automatic discharge, or any further time the official receiver allows",
@@ -851,7 +865,7 @@
   "section": "171",
   "kind": "duty",
   "actor": "the trustee",
-  "statement": "On the Superintendent's request, the trustee must, within two months after appointment or a longer period the Superintendent allows, prepare in the prescribed form and file with the Superintendent a report setting out the debtor's name (and for a corporation, its directors and officers and the persons who controlled it or incurred most of its liabilities), whether the deficiency is accounted for, the trustee's opinion on the probable causes of the bankruptcy from the listed causes (misfortune, inexperience, incompetence, carelessness, over-expansion, unwarranted speculation, gross negligence, fraud, other), and the facts relied on.",
+  "statement": "On the Superintendent's request, the trustee must, within two months after appointment or a longer period the Superintendent allows, prepare in the prescribed form and file with the Superintendent a report setting out the debtor's name (and for a corporation, its directors and officers), where applicable the persons who in the trustee's opinion controlled the operations or were responsible for, or directed, most of the debtor's liabilities, whether the deficiency is accounted for or, if not, whether there is evidence of a substantial disappearance of property, the trustee's opinion on the probable causes of the bankruptcy from the listed causes (misfortune, inexperience, incompetence, carelessness, over-expansion, unwarranted speculation, gross negligence, fraud, other), and the facts relied on.",
   "conditions": [
    "On a request by the Superintendent",
    "Within two months after the trustee's appointment, or a longer period the Superintendent allows",
@@ -925,7 +939,8 @@
   "statement": "If, before filing with the official receiver, the trustee is served with a court application by a person named in the separate report to alter it or dispense with the filing, the trustee must not file the report except as the court directs.",
   "conditions": [
    "Before the report is filed with the official receiver",
-   "The trustee is served with a copy of an application by a person named under paragraphs 171(1)(a) and (b) to alter the report or to dispense with the requirements of subsection 171(3)"
+   "The trustee is served with a copy of an application by a person named under paragraphs 171(1)(a) and (b) to alter the report or to dispense with the requirements of subsection 171(3)",
+   "Except as may be directed by the court"
   ],
   "overrides": [
    {
@@ -1128,7 +1143,8 @@
   "conditions": [
    "A bankrupt referred to in subsection 172.1(1)",
    "Never before bankrupt under the laws of Canada or of any prescribed jurisdiction",
-   "Not required to make payments under section 68 at any time during those 9 months"
+   "Not required to make payments under section 68 at any time during those 9 months",
+   "Hearing not held before the expiry of 9 months after the date of bankruptcy"
   ],
   "overrides": [],
   "quote": "9 months after the date of bankruptcy if the bankrupt has not been required to make payments under section 68 to the estate of the bankrupt at any time during those 9 months, or",
@@ -1155,7 +1171,8 @@
   "conditions": [
    "A bankrupt referred to in subsection 172.1(1)",
    "Never before bankrupt under the laws of Canada or of any prescribed jurisdiction",
-   "In any other case than subparagraph (a)(i)"
+   "In any other case than subparagraph (a)(i)",
+   "Hearing not held before the expiry of 21 months after the date of bankruptcy"
   ],
   "overrides": [],
   "quote": "21 months after the date of bankruptcy, in any other case;",
@@ -1182,7 +1199,8 @@
   "conditions": [
    "A bankrupt referred to in subsection 172.1(1)",
    "Bankrupt one time before under the laws of Canada or of any prescribed jurisdiction",
-   "Not required to make payments under section 68 at any time during those 24 months"
+   "Not required to make payments under section 68 at any time during those 24 months",
+   "Hearing not held before the expiry of 24 months after the date of bankruptcy"
   ],
   "overrides": [],
   "quote": "24 months after the date of bankruptcy if the bankrupt has not been required to make payments under section 68 to the estate of the bankrupt at any time during those 24 months, or",
@@ -1209,7 +1227,8 @@
   "conditions": [
    "A bankrupt referred to in subsection 172.1(1)",
    "Bankrupt one time before under the laws of Canada or of any prescribed jurisdiction",
-   "In any other case than subparagraph (b)(i)"
+   "In any other case than subparagraph (b)(i)",
+   "Hearing not held before the expiry of 36 months after the date of bankruptcy"
   ],
   "overrides": [],
   "quote": "36 months after the date of bankruptcy, in any other case; and",
@@ -1235,7 +1254,8 @@
   "statement": "For any other bankrupt referred to in subsection 172.1(1), the discharge hearing may not be held before 36 months after the date of the bankruptcy.",
   "conditions": [
    "A bankrupt referred to in subsection 172.1(1)",
-   "Any bankrupt not within paragraph (a) or (b)"
+   "Any bankrupt not within paragraph (a) or (b)",
+   "Hearing not held before the expiry of 36 months after the date of the bankruptcy"
   ],
   "overrides": [],
   "quote": "in the case of any other bankrupt, 36 months after the date of the bankruptcy.",
@@ -1339,7 +1359,13 @@
   "overrides": [],
   "quote": "If the court makes an order suspending the discharge, the court shall, in the order, require the bankrupt to file income and expense statements with the trustee each month and to file all returns of income required by law to be filed.",
   "formula": null,
-  "amounts": [],
+  "amounts": [
+   [
+    "income and expense statement interval (months)",
+    1,
+    1
+   ]
+  ],
   "defLinks": []
  },
  {
@@ -1413,6 +1439,7 @@
   "actor": "the Act",
   "statement": "A fact under section 172: the bankrupt's assets are not worth fifty cents on the dollar of unsecured liabilities, unless the bankrupt satisfies the court that this arose from circumstances for which the bankrupt cannot justly be held responsible. The ratio is a test, not a computation; section 174 deems when it is met.",
   "conditions": [
+   "Assets of a value below fifty cents on the dollar on the amount of the unsecured liabilities (strict: 'not of a value equal to')",
    "Not where the bankrupt satisfies the court the shortfall arose from circumstances for which the bankrupt cannot justly be held responsible"
   ],
   "overrides": [],
@@ -1516,7 +1543,7 @@
   "section": "173",
   "kind": "definition",
   "actor": "the Act",
-  "statement": "A fact under section 172: within three months before the date of the initial bankruptcy event to the date of the bankruptcy, both included, the bankrupt incurred unjustifiable expense by bringing a frivolous or vexatious action.",
+  "statement": "A fact under section 172: within three months before the date of the initial bankruptcy event to the date of the bankruptcy, both included, the bankrupt incurred unjustifiable expense by bringing a frivolous or vexatious action. The date of the initial bankruptcy event (s. 2) is not encoded.",
   "conditions": [
    "Within the period from three months before the date of the initial bankruptcy event to the date of the bankruptcy, both dates included"
   ],
@@ -1540,7 +1567,7 @@
   "section": "173",
   "kind": "definition",
   "actor": "the Act",
-  "statement": "A fact under section 172: within the same three-month window, when unable to pay debts as they became due, the bankrupt gave an undue preference to a creditor.",
+  "statement": "A fact under section 172: within the same three-month window, when unable to pay debts as they became due, the bankrupt gave an undue preference to a creditor. The date of the initial bankruptcy event (s. 2) is not encoded.",
   "conditions": [
    "Within the period from three months before the date of the initial bankruptcy event to the date of the bankruptcy, both dates included",
    "When unable to pay debts as they became due"
@@ -1565,7 +1592,7 @@
   "section": "173",
   "kind": "definition",
   "actor": "the Act",
-  "statement": "A fact under section 172: within the same three-month window, the bankrupt incurred liabilities in order to make assets equal to fifty cents on the dollar of unsecured liabilities.",
+  "statement": "A fact under section 172: within the same three-month window, the bankrupt incurred liabilities in order to make assets equal to fifty cents on the dollar of unsecured liabilities. The date of the initial bankruptcy event (s. 2) is not encoded.",
   "conditions": [
    "Within the period from three months before the date of the initial bankruptcy event to the date of the bankruptcy, both dates included"
   ],
@@ -1680,7 +1707,7 @@
   "section": "173",
   "kind": "exemption",
   "actor": "a bankrupt whose principal occupation was farming",
-  "statement": "Paragraphs 173(1)(b) and (c) do not apply to a discharge application by a bankrupt whose principal occupation and means of livelihood on the date of the initial bankruptcy event was farming or tillage of the soil.",
+  "statement": "Paragraphs 173(1)(b) and (c) do not apply to a discharge application by a bankrupt whose principal occupation and means of livelihood on the date of the initial bankruptcy event was farming or tillage of the soil. The date of the initial bankruptcy event (s. 2) is not encoded.",
   "conditions": [
    "Principal occupation and means of livelihood on the date of the initial bankruptcy event was farming or the tillage of the soil"
   ],
@@ -1722,7 +1749,7 @@
     "target": "the bankrupt's assets, deemed equal to fifty cents on the dollar on unsecured liabilities",
     "targetEncoded": false,
     "words": "shall be deemed of a value equal to fifty cents on the dollar on the amount of his unsecured liabilities",
-    "note": "Operates on the fact in paragraph 173(1)(a)."
+    "note": "Operates for the purposes of section 173: the fifty-cents test in paragraphs 173(1)(a) and (i)."
    }
   ],
   "quote": "For the purposes of section 173, the assets of a bankrupt shall be deemed of a value equal to fifty cents on the dollar on the amount of his unsecured liabilities",
@@ -1746,7 +1773,15 @@
   "conditions": [
    "The bankrupt obtains from the court a discharge with a certificate that the bankruptcy was caused by misfortune without any misconduct on the bankrupt's part"
   ],
-  "overrides": [],
+  "overrides": [
+   {
+    "kind": "exception",
+    "target": "a statutory disqualification on account of bankruptcy (other statutes)",
+    "targetEncoded": false,
+    "words": "A statutory disqualification on account of bankruptcy ceases",
+    "note": "The disqualifications are imposed by other statutes, outside the block."
+   }
+  ],
   "quote": "A statutory disqualification on account of bankruptcy ceases when the bankrupt obtains from the court his discharge with a certificate to the effect that the bankruptcy was caused by misfortune without any misconduct on his part.",
   "formula": null,
   "amounts": [],
@@ -2006,12 +2041,12 @@
   "section": "178",
   "kind": "definition",
   "actor": "the Act",
-  "statement": "Not released: a debt or obligation for a student loan under the Canada Student Loans Act, the Canada Student Financial Assistance Act or a provincial student loan enactment, where the date of bankruptcy was before the bankrupt ceased to be a full- or part-time student, or within seven years after.",
+  "statement": "Not released: a debt or obligation for a student loan under the Canada Student Loans Act, the Canada Student Financial Assistance Act or a provincial student loan enactment, where the date of bankruptcy was before the bankrupt ceased to be a full- or part-time student, or within seven years after. The student loan statutes, including when a person ceases to be a student under them, are not encoded.",
   "conditions": [
    "The date of bankruptcy occurred before the bankrupt ceased to be a full- or part-time student under the applicable Act or enactment, or within seven years after that date"
   ],
   "overrides": [],
-  "quote": "where the date of bankruptcy of the bankrupt occurred",
+  "quote": "any debt or obligation in respect of a loan made under the Canada Student Loans Act , the Canada Student Financial Assistance Act or any enactment of a province that provides for loans or guarantees of loans to students",
   "formula": null,
   "amounts": [
    [
@@ -2030,12 +2065,12 @@
   "section": "178",
   "kind": "definition",
   "actor": "the Act",
-  "statement": "Not released: a debt or obligation for a loan under the Apprentice Loans Act, where the date of bankruptcy was before the bankrupt ceased to be an eligible apprentice, or within seven years after.",
+  "statement": "Not released: a debt or obligation for a loan under the Apprentice Loans Act, where the date of bankruptcy was before the bankrupt ceased to be an eligible apprentice, or within seven years after. The Apprentice Loans Act, including its meaning of eligible apprentice, is not encoded.",
   "conditions": [
    "The date of bankruptcy occurred before the bankrupt ceased to be an eligible apprentice under that Act, or within seven years after that date"
   ],
   "overrides": [],
-  "quote": "within seven years after the date on which the bankrupt ceased to be an eligible apprentice; or",
+  "quote": "any debt or obligation in respect of a loan made under the Apprentice Loans Act where the date of bankruptcy of the bankrupt occurred",
   "formula": null,
   "amounts": [
    [
@@ -2068,7 +2103,7 @@
   "section": "178",
   "kind": "power",
   "actor": "the court",
-  "statement": "More than five years after a bankrupt with a student or apprentice loan debt ceases to be a student or eligible apprentice, the court may, on application, order that subsection 178(1) does not apply to the debt, if satisfied that the bankrupt has acted in good faith in connection with the debt and has and will continue to experience financial difficulty to the extent of being unable to pay it.",
+  "statement": "More than five years after a bankrupt with a student or apprentice loan debt ceases to be a student or eligible apprentice, the court may, on application, order that subsection 178(1) does not apply to the debt, if satisfied that the bankrupt has acted in good faith in connection with the debt and has and will continue to experience financial difficulty to the extent of being unable to pay it. The student and apprentice loan statutes are not encoded.",
   "conditions": [
    "At any time after five years after the bankrupt ceases to be a full- or part-time student or an eligible apprentice",
    "On application",
