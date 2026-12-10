@@ -111,3 +111,18 @@ FP7. Foreign currency, individual, s. 39(1.1).
 Particular gains 1,000, particular losses 300: deemed capital gain
 A - (B + C) = 1,000 - (300 + 200) = 500; deemed capital loss
 D - (E + F) = 300 - (1,000 + 200) < 0, nil by s. 257.
+
+## Added after drafting (not part of the set fixed before drafting)
+
+The boundary generator cannot discriminate the literals of these two
+formulas (see the boundary note), so two hand-computed checks were added.
+
+FP8. Farm land including a principal residence, s. 40(2)(c)(ii) election.
+Gain on the whole land 50,000; 10 designated resident years.
+50,000 - (1,000 + 10 x 1,000) = 39,000.
+
+FP9. Reserve on a transfer to a child, s. 40(1.1).
+Reasonable reserve 300,000; 40(1)(a)(i) amount 300,000; 4 preceding
+years ending after the disposition. 1/10 x 300,000 x (9 - 4) = 150,000;
+the lesser of 300,000 and 150,000 is 150,000. (Under the general rule
+the cap would be 1/5 x 300,000 x 0 = 0.)

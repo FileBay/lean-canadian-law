@@ -26,3 +26,4 @@ import CaLaw.Rules.OasAllowance
 import CaLaw.Rules.OasAllowanceProperties
 import CaLaw.Rules.BiaDischarge
 import CaLaw.Rules.CapitalGains
+import CaLaw.Rules.CapitalGainsProperties

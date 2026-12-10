@@ -756,6 +756,10 @@ def principalResidenceGain (a frac dd : Amount) : Amount :=
   evalExpr [("prGain", a), ("prFraction", frac), ("electionReduction", dd)]
     (ruleFormula rule_ITA_40_2B)
 
+/-- s. 40(2)(c)(ii): the farm-land election, landGain - (1,000 + 1,000 x prYears). -/
+def farmLandElectionGain (landGain prYears : Amount) : Amount :=
+  evalExpr [("landGain", landGain), ("prYears", prYears)] (ruleFormula rule_ITA_40_2C)
+
 /-- s. 39(1.1)(b): deemed foreign-currency capital gain. -/
 def fxGain (gains losses : Amount) : Amount :=
   evalExpr [("fxGains", gains), ("fxLosses", losses)] (ruleFormula rule_ITA_39_1_1B)
@@ -797,6 +801,8 @@ theorem golden_fp6_lpp_no_claim : amountEq (lppNetGain (d 5000) (d 2000) (d 0)) 
 theorem golden_fp6_lpp_taxable_net_gain : amountEq (lppTaxableNetGain (lppNetGain (d 5000) (d 2000) (d 0))) (d 1500) = true := by decide
 theorem golden_fp7_fx_gain : amountEq (fxGain (d 1000) (d 300)) (d 500) = true := by decide
 theorem golden_fp7_fx_loss_floor : amountEq (fxLoss (d 1000) (d 300)) (d 0) = true := by decide
+theorem golden_fp8_farm_land_election : amountEq (farmLandElectionGain (d 50000) (d 10)) (d 39000) = true := by decide
+theorem golden_fp9_child_reserve_cap : amountEq (reserveCapChild (d 300000) (d 300000) (d 4)) (d 150000) = true := by decide
 
 theorem combo_child_reserve_cap_exceeds_general_after_four_years : amountLe (reserveCap (d 300000) (d 300000) (d 4)) (reserveCapChild (d 300000) (d 300000) (d 4)) = true := by decide
 theorem combo_loss_and_gain_not_both_positive : amountEq (loss (d 500000) (d 200000) (d 0)) (d 0) = true := by decide

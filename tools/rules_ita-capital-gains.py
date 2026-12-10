@@ -767,6 +767,10 @@ def principalResidenceGain (a frac dd : Amount) : Amount :=
   evalExpr [("prGain", a), ("prFraction", frac), ("electionReduction", dd)]
     (ruleFormula rule_ITA_40_2B)
 
+/-- s. 40(2)(c)(ii): the farm-land election, landGain - (1,000 + 1,000 x prYears). -/
+def farmLandElectionGain (landGain prYears : Amount) : Amount :=
+  evalExpr [("landGain", landGain), ("prYears", prYears)] (ruleFormula rule_ITA_40_2C)
+
 /-- s. 39(1.1)(b): deemed foreign-currency capital gain. -/
 def fxGain (gains losses : Amount) : Amount :=
   evalExpr [("fxGains", gains), ("fxLosses", losses)] (ruleFormula rule_ITA_39_1_1B)
@@ -835,6 +839,13 @@ GOLDEN = [
      "amountEq (fxGain (d 1000) (d 300)) (d 500) = true"),
     ("golden_fp7_fx_loss_floor",
      "amountEq (fxLoss (d 1000) (d 300)) (d 0) = true"),
+    # FP8 and FP9 were added after drafting (not part of the set fixed
+    # before drafting), because the boundary generator cannot
+    # discriminate the literals in these two formulas.
+    ("golden_fp8_farm_land_election",
+     "amountEq (farmLandElectionGain (d 50000) (d 10)) (d 39000) = true"),
+    ("golden_fp9_child_reserve_cap",
+     "amountEq (reserveCapChild (d 300000) (d 300000) (d 4)) (d 150000) = true"),
 ]
 
 INTERACTIONS = [
