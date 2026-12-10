@@ -1021,20 +1021,40 @@
     },
     {
       "act": "Bankruptcy and Insolvency Act (B-3)",
-      "claimIssue": null,
-      "claimedOn": null,
-      "holder": null,
+      "claimIssue": 30,
+      "claimedOn": "2026-12-10",
+      "holder": "FileBay",
       "id": "bia-discharge",
       "landedOn": null,
-      "notes": "Roadmap: Bankruptcy and Insolvency 4. New Act added Dec 9, 2026, open for claims.",
+      "notes": "102 rules (ss. 168.1 to 178 at subsection grain, paragraphs where they carry their own rule, and the s. 2 definition of the date of the bankruptcy), 23 override edges (15 resolved inside the block, 8 marked unencoded). Data in tools/rules_bia-discharge.py, rendered to CaLaw/Rules/BiaDischarge.lean. ss. 177 and 169(3) are repeal placeholders and carry no rule. No typed formula: the block's numbers are durations and threshold tests (s. 172.1(1) $200,000 or more and 75% or more; fifty cents on the dollar in ss. 173(1)(a) and 174), carried in conditions and amounts, so the comparator run, boundary suite and properties do not apply. Payments under s. 68 (bia-surplus-income) appear as conditions. Roadmap: Bankruptcy and Insolvency 4. Statement hash: stmt-2d3f5d77, from claim issue 30.",
       "scope": "Part VI discharge provisions (ss. 168.1-178 area): automatic discharge and its timing, opposed discharge, court-ordered and conditional discharge, and the debts a discharge does not release (s. 178)",
-      "status": "unclaimed",
+      "status": "done",
       "title": "Discharge of the bankrupt",
-      "updated": "2026-12-09",
-      "verifications": [],
+      "updated": "2026-12-10",
+      "verifications": [
+        {
+          "layer": "second-reading",
+          "who": "lawyer agent run as a fresh sub-agent, same-family: Anthropic Claude (claude-opus-5-5) in Claude Code, the same model family as the drafter",
+          "date": "2026-12-10",
+          "sourceVersion": "Bankruptcy and Insolvency Act (B-3), Justice Canada XML snapshot 855cdfc (2026-11-16), English",
+          "scope": "102 of 102 rules, 918 fields, against the full English text of ss. 168.1 to 178 and the s. 2 definition of the date of the bankruptcy (marginal notes marked), with docs/rule-shape.md; the reader saw no drafting notes",
+          "found": "Round 1: 78 of 102 rules right on every field; 30 wrong fields (actor 4, statement 8, conditions 13, overrides 2, quote 2, amounts 1; kind 0), mostly omissions: the timing tests on the s. 168.1(1) and s. 172.1(1) branches, in-text carve-outs, gaps for undefined terms, two missing edges, two s. 178(1)(g) and (g.1) quotes. All 30 fixed. Round 2, same reader, on the corrected rules: 0 wrong of 918 fields, no regression.",
+          "artifact": "second-reading verdict files (two rounds), summarized in the block's pull request (#53); not committed",
+          "notChecked": [
+            "French version",
+            "case law",
+            "guidance divergence",
+            "provisions outside the closure",
+            "versions after the pinned date"
+          ]
+        }
+      ],
       "dependsOn": [
         "bia-surplus-income"
-      ]
+      ],
+      "comparators": "not-applicable",
+      "boundary": "not-applicable",
+      "properties": "not-applicable"
     },
     {
       "act": "Bankruptcy and Insolvency Act (B-3)",
