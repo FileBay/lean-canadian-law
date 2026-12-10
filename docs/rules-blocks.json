@@ -585,6 +585,21 @@
             "Case law and CRA administrative guidance",
             "Provisions outside the block closure"
           ]
+        },
+        {
+          "layer": "cross-family-judge",
+          "who": "independent cross-family blind bilingual judge (1 sitting: all 27 rules, EN and FR), Anthropic Claude Fable 5.2 (claude-fable-5-2; contributed run by muzammilrahimi)",
+          "date": "2026-12-10",
+          "sourceVersion": "Income Tax Act (I-3.3), lims pit-date 2026-06-18, src-data/laws-lois-xml snapshot 855cdfc, English and French",
+          "scope": "27 of 27 rules, 216 of 216 fields (kind, actor, statement, conditions, amounts, formula, overrides, defLinks), each non-ok verdict mechanically anchored to a verbatim substring of the official EN or FR XML packet",
+          "found": "27/27 rules (8 right on all 8 fields), 216 fields: 188 ok, 1 wrong, 3 missing, 24 contestable; 0 anchor failures; bilingual pass (R. v. Daoust): 14 agree, 12 diverge-shared-meaning, 1 diverge-escalate. All carryback/carryforward windows (20, 3, 10th/11th year) and encoded comparators matched both EN and FR XML. Caught 1 wrong statement (ITA-111-8-ER invents 'immediately preceding business day' when both EN 'the day before' and FR 'la veille de ce jour' have no business-day requirement), 3 missing fields (ITA-111-2 omits year-of-death carve-out in read-as s. 111(1.1)(b); ITA-111-4 drops defLink ITA-111-12; ITA-251.2-2 drops defLinks ITA-256-7/ITA-256-8), 1 bilingual escalation (ITA-256-8: EN closing list includes 'and 256(7)(i)' which FR omits), and key contestables including ITA-111-8-NONCL bare E-F (can go negative and reduce B) and swapped D.1/D.2 descriptions.",
+          "artifact": "verifications/ita-losses/anthropic-claude-fable-5-2-2026-12-10.md",
+          "notChecked": [
+            "Case law (e.g., 'same or similar business' under s. 111(5)(a), de jure/de facto control under s. 256)",
+            "CRA administrative guidance",
+            "Provisions outside the closure (e.g., ss. 111(7.3)–(7.5) ELHT 7-year loss window, s. 80 debt forgiveness, s. 111(10), s. 257, Income Tax Regulations)",
+            "Versions after the pinned consolidation date"
+          ]
         }
       ],
       "dependsOn": [
