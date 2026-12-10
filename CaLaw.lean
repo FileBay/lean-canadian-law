@@ -16,6 +16,8 @@ import CaLaw.Rules.Properties
 import CaLaw.Rules.CanadaWorkersBenefitProperties
 import CaLaw.Rules.CanadaChildBenefitProperties
 import CaLaw.Rules.OasGisProperties
+import CaLaw.Rules.SredCredits
+import CaLaw.Rules.SredCreditsProperties
 import CaLaw.Rules.IncomeBasicsProperties
 import CaLaw.Rules.EtaChargingPlaceOfSupplyProperties
 import CaLaw.Rules.OasAllowance
