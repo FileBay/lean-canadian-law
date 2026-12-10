@@ -39,8 +39,44 @@ property layer in CaLaw.Rules.Properties:
    inputs (fx_gain_loss_exclusive): the $200 allowance sits
    on both sides, so at most one of the two can exceed it.
 
-No limits recorded: every claim above is proved over the
-full input range stated.
+7. Where B/C is at least one and D is nonnegative, the
+   s. 40(2)(b) gain is nil for every nonnegative A
+   (pr_gain_nil_of_fraction_ge_one): the one-plus case in
+   which s. 257 bites.
+8. The s. 40(2)(c)(ii) farm-land election never exceeds the
+   gain on the whole land, for a nonnegative year count
+   (farm_land_election_le_land_gain).
+
+## Limits recorded
+
+These are limits of the encoding, stated in writing as
+docs/rule-shape.md requires; no rule was changed to hide them.
+
+L1. prFraction (s. 40(2)(b)). The ratio B/C is supplied to
+    the formula as one exact amount, because the expression
+    type has no division by a variable. The encoding therefore
+    cannot check that B and C are whole counts of taxation
+    years, that C is positive, or that B follows the one-plus
+    rule (B is one plus the designated resident years only if
+    the taxpayer was resident in Canada in the year that
+    includes the acquisition date). Properties 1 and 7 hold for
+    every nonnegative prFraction, so they do not depend on
+    those facts, but nothing here proves B and C were counted
+    right. The boundary suite and the golden cases can
+    discriminate errors in prFraction only, not in B or C.
+L2. s. 40(2)(c)(ii) has no floor. The text reads "less the
+    total of" with no "if any", and the provision is not an
+    algebraic formula within s. 257, so the formula is a bare
+    subtraction (accepted by the second reading). It goes
+    negative where the land gain is less than $1,000 plus
+    $1,000 for each designated year:
+    farm_land_election_can_be_negative shows a $500 gain with
+    one year giving -$1,500. This is a finding about the text
+    as encoded, recorded and not changed; no nonnegativity
+    claim is made for this formula.
+
+Every claim in items 1 to 8 is proved over the full input
+range stated.
 
 The claims are about the encoded formulas, not legal
 conclusions.
@@ -193,5 +229,59 @@ theorem fx_gain_loss_exclusive (g l : Amount) :
   by_cases h : ale g (amountAdd l (Amount.ofInt 200))
   · exact Or.inl (ale_of_amountEq (excess_eq_zero h)).1
   · exact Or.inr (ale_of_amountEq (excess_eq_zero (fx_excl_aux h))).1
+
+/-! ## 7. The one-plus case, s. 40(2)(b) -/
+
+/-- Where B/C is at least one, A is at most A x B/C plus D,
+    for nonnegative A and D. -/
+theorem pr_gain_aux {a f dd : Amount}
+    (ha : ale (Amount.ofInt 0) a) (hf : ale (Amount.ofInt 1) f)
+    (hd : ale (Amount.ofInt 0) dd) :
+    ale a (amountAdd (amountMul a f) dd) := by
+  have ha' : 0 ≤ a.num := ale_zero_iff.mp ha
+  have hd' : 0 ≤ dd.num := ale_zero_iff.mp hd
+  have hf' : (1 : Int) * (f.den : Int) ≤ f.num * ((1 : Nat) : Int) := hf
+  have hF : (f.den : Int) ≤ f.num := by simpa using hf'
+  show a.num * ((amountAdd (amountMul a f) dd).den : Int)
+      ≤ (amountAdd (amountMul a f) dd).num * (a.den : Int)
+  simp only [amountAdd, amountMul, natCast_mul']
+  have nn : 0 ≤ a.num * (a.den : Int) * (dd.den : Int) :=
+    Int.mul_nonneg (Int.mul_nonneg ha' (Int.natCast_nonneg _)) (Int.natCast_nonneg _)
+  have m1 := Int.mul_le_mul_of_nonneg_left hF nn
+  have m2 : 0 ≤ dd.num * ((a.den : Int) * (f.den : Int)) * (a.den : Int) :=
+    Int.mul_nonneg (Int.mul_nonneg hd'
+      (Int.mul_nonneg (Int.natCast_nonneg _) (Int.natCast_nonneg _))) (Int.natCast_nonneg _)
+  have e1 : a.num * ((a.den : Int) * (f.den : Int) * (dd.den : Int))
+      = a.num * (a.den : Int) * (dd.den : Int) * (f.den : Int) := by ac_rfl
+  have e2 : a.num * f.num * (dd.den : Int) * (a.den : Int)
+      = a.num * (a.den : Int) * (dd.den : Int) * f.num := by ac_rfl
+  rw [Int.add_mul, e1, e2]
+  omega
+
+/-- Where B/C is at least one (every owned year designated,
+    plus the one), the principal residence gain is nil for
+    every nonnegative A and D: the s. 257 floor bites. -/
+theorem pr_gain_nil_of_fraction_ge_one (a f dd : Amount)
+    (ha : ale (Amount.ofInt 0) a) (hf : ale (Amount.ofInt 1) f)
+    (hd : ale (Amount.ofInt 0) dd) :
+    ale (principalResidenceGain a f dd) (Amount.ofInt 0) :=
+  (ale_of_amountEq (excess_eq_zero (pr_gain_aux ha hf hd))).1
+
+/-! ## 8. Farm land election, s. 40(2)(c)(ii) -/
+
+/-- The election never yields more than the gain on the whole
+    land, for a nonnegative count of designated years. -/
+theorem farm_land_election_le_land_gain (g n : Amount)
+    (hn : ale (Amount.ofInt 0) n) :
+    ale (farmLandElectionGain g n) g := by
+  have h : ale (Amount.ofInt 0) (Amount.ofInt 1000) := ale_zero_iff.mpr (by decide)
+  exact cg_sub_le_left (cg_add_nonneg h (mul_nonneg h hn))
+
+/-- Limit L2, a finding: the bare subtraction of
+    s. 40(2)(c)(ii) goes negative. A $500 land gain with one
+    designated year gives -$1,500. -/
+theorem farm_land_election_can_be_negative :
+    amountEq (farmLandElectionGain (d 500) (d 1)) (d (-1500)) = true := by
+  decide
 
 end CaLaw.Rules

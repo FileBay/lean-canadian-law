@@ -15,9 +15,10 @@ encoded and is named in the block's record.
 
 Encoded by the house method: the definition closure and the
 golden cases and worked fact patterns were fixed before
-drafting (tools/_cg_drafts/closure.md and golden.md); this is
-the drafted first pass, awaiting a separate second reading
-against the full official XML text. Provisions already encoded
+drafting (tools/_cg_drafts/closure.md and golden.md). The first
+pass was judged by a separate second reading against the official
+XML text (tools/_cg_drafts/verdict_01.json); this is the data after
+the fix cycle (tools/_cg_drafts/FIX_CYCLE.md). Provisions already encoded
 in pilot-ita (s. 38(a), the s. 248(1) definitions of taxpayer
 and taxable capital gain) are extended, not redone.
 
@@ -126,7 +127,6 @@ def rule(rid, provision, section, kind, actor, statement, *,
 
 ACT = "the Act"
 TAXPAYER = "a taxpayer"
-INDIVIDUAL = "an individual"
 
 DATA = [
     # =====================================================================
@@ -137,6 +137,11 @@ DATA = [
         "In the Income Tax Act, “disposition” of any property, except as expressly otherwise provided, includes (a) any transaction or event entitling a taxpayer to proceeds of disposition of the property; (b) any transaction or event by which a share, bond, debenture, note, mortgage or similar property is redeemed, acquired or cancelled in whole or in part, a debt or other right to receive an amount is settled or cancelled, a share is converted because of an amalgamation or merger, an option to acquire or dispose of property expires, or a bare (agent) trust ceases to act as agent for a beneficiary; (b.1) for an interest in a life insurance policy, a disposition within the meaning of s. 148; (c) a transfer of property to a trust, or from a trust to a beneficiary, except as provided by paragraph (f) or (k); and (d) a payment after 1999 from a trust on account of a capital interest in it, except as provided by paragraph (h) or (i). Paragraphs (e) to (n) of the definition, which take listed transfers out of “disposition”, are carried here in summary only: they are not encoded rule by rule.",
         conditions=[
             "except as expressly otherwise provided",
+        ],
+        overrides=[
+            edge("exception", "any provision of this Act that expressly provides otherwise",
+                 "except as expressly otherwise provided",
+                 "the definition yields to express contrary provision; same treatment as the 'Except as otherwise expressly provided in this Part' edge on ITA-40-1A. Target outside the block."),
         ],
         quote="disposition of any property, except as expressly otherwise provided, includes (a) any transaction or event entitling a taxpayer to proceeds of disposition of the property,",
         def_links=["ITA-248-PROP", "ITA-54-POD"],
@@ -154,6 +159,12 @@ DATA = [
         "In the Income Tax Act, “capital gain” for a taxation year from the disposition of any property has the meaning assigned by s. 39, encoded at ITA-39-1A. A definition by cross-reference; nothing is overridden.",
         quote="capital gain for a taxation year from the disposition of any property has the meaning assigned by section 39;",
         def_links=["ITA-39-1A"],
+    ),
+    rule(
+        "ITA-248-CL", "248(1)", "248", "definition", ACT,
+        "In the Income Tax Act, “capital loss” for a taxation year from the disposition of any property has the meaning assigned by s. 39, encoded at ITA-39-1B. A definition by cross-reference; nothing is overridden.",
+        quote="capital loss for a taxation year from the disposition of any property has the meaning assigned by section 39;",
+        def_links=["ITA-39-1B"],
     ),
     rule(
         "ITA-248-ACL", "248(1)", "248", "definition", ACT,
@@ -205,6 +216,9 @@ DATA = [
             "no provision specifically provides otherwise",
         ],
         overrides=[
+            edge("exception", "any provision of this Act that specifically provides otherwise",
+                 "Except as specifically otherwise provided",
+                 "the floor yields to a specific contrary provision; consistent with ITA-40-1A. Target outside the block."),
             edge("deeming", "a negative amount or number determined by an algebraic formula",
                  "it shall be deemed to be nil",
                  "the deeming target is a subject matter (a negative formula result), not a provision."),
@@ -222,11 +236,15 @@ DATA = [
             "the adjusted cost base is never less than nil (para. (d))",
         ],
         overrides=[
+            edge("exception", "any provision of this Act that otherwise provides",
+                 "except as otherwise provided",
+                 "the definition yields to contrary provision; same treatment as the 'Except as otherwise expressly provided in this Part' edge on ITA-40-1A. Target outside the block."),
             edge("forGreaterCertainty", "53",
                  "for greater certainty, where any property",
                  "para. (c) limits s. 53 adjustments made before a reacquisition; s. 53 is not encoded in this block."),
         ],
         quote="adjusted cost base to a taxpayer of any property at any time means, except as otherwise provided, (a) where the property is depreciable property of the taxpayer, the capital cost to the taxpayer of the property as of that time, and (b) in any other case, the cost to the taxpayer of the property adjusted, as of that time, in accordance with section 53,",
+        def_links=["ITA-248-PROP"],
     ),
     rule(
         "ITA-54-CP", "54", "54", "definition", ACT,
@@ -251,7 +269,7 @@ DATA = [
     ),
     rule(
         "ITA-54-PR", "54", "54", "definition", ACT,
-        "In Subdivision c, “principal residence” of a taxpayer for a taxation year means a housing unit, a leasehold interest in a housing unit, or a share of a co-operative housing corporation acquired for the sole purpose of acquiring the right to inhabit a housing unit it owns, that is owned (jointly or otherwise) in the year by the taxpayer, if (a) for an individual other than a personal trust, the unit was ordinarily inhabited in the year by the taxpayer, the taxpayer's spouse or common-law partner or former spouse or common-law partner, or a child of the taxpayer; (a.1) for a personal trust, the unit was ordinarily inhabited in the calendar year ending in the year by a specified beneficiary or that beneficiary's spouse, partner, former spouse or partner, or child; or (b) for a personal trust or an individual other than a trust, the taxpayer elected under s. 45(2) (not rescinded) or s. 45(3) in respect of a change in use of the property. Subject to s. 54.1, the property is not a principal residence for a year (c) of an individual unless designated in prescribed form and manner for the year with no other property designated for the year by the taxpayer or, for years after 1981, by the taxpayer's spouse or common-law partner (not separated throughout the year), unmarried minor child, or (for an unmarried minor taxpayer) parent or unmarried minor sibling; (c.1) of a personal trust unless it designates the property, names its specified beneficiaries, has no corporate (other than registered charity) or partnership beneficiary, meets the post-2016 trust-type conditions of (c.1)(iii.1), and no other property is designated for the year by a specified beneficiary or the beneficiary's family unit; or (d) because of para. (b), if solely because of that paragraph the property would otherwise have been a principal residence for 4 or more preceding years. For the definition, (e) the principal residence is deemed to include (except for a co-operative housing share) the subjacent land and the contiguous land that can reasonably be regarded as contributing to the use and enjoyment of the unit as a residence, and where the total area exceeds 1/2 hectare the excess is deemed not to have so contributed unless the taxpayer establishes it was necessary; (f) a trust's designation under (c.1) is deemed made by each specified beneficiary; and (g) a “qualifying individual” is defined for (c.1)(iii.1)(D). The in-definition labels “specified beneficiary” and “qualifying individual” have no rule of their own in this block; ss. 45(2) and 45(3) are not encoded.",
+        "In Subdivision c, “principal residence” of a taxpayer for a taxation year means a housing unit, a leasehold interest in a housing unit, or a share of a co-operative housing corporation acquired for the sole purpose of acquiring the right to inhabit a housing unit it owns, that is owned (jointly or otherwise) in the year by the taxpayer, if (a) for an individual other than a personal trust, the unit was ordinarily inhabited in the year by the taxpayer, the taxpayer's spouse or common-law partner or former spouse or common-law partner, or a child of the taxpayer; (a.1) for a personal trust, the unit was ordinarily inhabited in the calendar year ending in the year by a specified beneficiary or that beneficiary's spouse, partner, former spouse or partner, or child; or (b) for a personal trust or an individual other than a trust, the taxpayer elected under s. 45(2) (not rescinded) or s. 45(3) in respect of a change in use of the property. Subject to s. 54.1, the property is not a principal residence for a year (c) of an individual unless designated in prescribed form and manner for the year with no other property designated for the year by the taxpayer or, for years after 1981, by a person who was throughout the year the taxpayer's spouse or common-law partner (other than one who was throughout the year living apart from, and separated under a judicial separation or written separation agreement from, the taxpayer), by the taxpayer's child (other than a child who was at any time in the year a married person, a person in a common-law partnership, or 18 years of age or older), or, where the taxpayer was not at any time in the year a married person, a person in a common-law partnership, or 18 years of age or older, by the taxpayer's mother or father, or brother or sister (other than one who was at any time in the year a married person, a person in a common-law partnership, or 18 years of age or older); (c.1) of a personal trust unless it designates the property, names its specified beneficiaries, has no corporate (other than registered charity) or partnership beneficiary, meets the post-2016 trust-type conditions of (c.1)(iii.1), and no other property is designated for the year by a specified beneficiary or the beneficiary's family unit; or (d) because of para. (b), if solely because of that paragraph the property would otherwise have been a principal residence for 4 or more preceding years. For the definition, (e) the principal residence is deemed to include (except for a co-operative housing share) the subjacent land and the contiguous land that can reasonably be regarded as contributing to the use and enjoyment of the unit as a residence, and where the total area exceeds 1/2 hectare the excess is deemed not to have so contributed unless the taxpayer establishes it was necessary; (f) a trust's designation under (c.1) is deemed made by each specified beneficiary; and (g) a “qualifying individual” is defined for (c.1)(iii.1)(D). The in-definition labels “specified beneficiary” and “qualifying individual” have no rule of their own in this block; ss. 45(2) and 45(3) are not encoded.",
         conditions=[
             "the property is a housing unit, a leasehold interest in a housing unit, or a qualifying co-operative housing corporation share",
             "the property is owned, whether jointly with another person or otherwise, in the year by the taxpayer",
@@ -275,7 +293,7 @@ DATA = [
                  "para. (f): the trust's designation is deemed made by each specified beneficiary for the calendar year ending in the year."),
         ],
         quote="principal residence of a taxpayer for a taxation year means a particular property that is a housing unit, a leasehold interest in a housing unit or a share of the capital stock of a co-operative housing corporation acquired for the sole purpose of acquiring the right to inhabit a housing unit owned by the corporation and that is owned, whether jointly with another person or otherwise, in the year by the taxpayer, if",
-        amounts=[("land_allowance_hectares", 1, 2), ("para_d_preceding_years", 4, 1)],
+        amounts=[("land_allowance_hectares", 1, 2), ("para_d_preceding_years", 4, 1), ("age_threshold_years", 18, 1)],
         def_links=["ITA-248-PROP"],
     ),
     rule(
@@ -309,8 +327,8 @@ DATA = [
                  "para. (j), second deeming."),
         ],
         quote="superficial loss of a taxpayer means the taxpayer’s loss from the disposition of a particular property where (a) during the period that begins 30 days before and ends 30 days after the disposition, the taxpayer or a person affiliated with the taxpayer acquires a property (in this definition referred to as the “substituted property”) that is, or is identical to, the particular property, and (b) at the end of that period, the taxpayer or a person affiliated with the taxpayer owns or had a right to acquire the substituted property,",
-        amounts=[("window_days_before", 30, 1), ("window_days_after", 30, 1)],
-        def_links=["ITA-248-PROP", "ITA-248-DISP"],
+        amounts=[("window_days_before", 30, 1), ("window_days_after", 30, 1), ("exception_window_days", 30, 1)],
+        def_links=["ITA-248-PROP", "ITA-248-DISP", "ITA-40-1B"],
     ),
     rule(
         "ITA-54.1-1", "54.1(1)", "54.1", "definition", ACT,
@@ -436,18 +454,19 @@ DATA += [
     ),
     rule(
         "ITA-39-1C", "39(1)(c)", "39", "definition", ACT,
-        "For the purposes of the Act, a taxpayer's business investment loss for a taxation year from the disposition of any property is the amount, if any, by which the taxpayer's capital loss for the year from a disposition after 1977, to which s. 50(1) applies or to a person dealing at arm's length, of a share of a small business corporation or of a debt owed to the taxpayer by a Canadian-controlled private corporation that is a small business corporation (or a bankrupt or insolvent wound-up corporation that was one) (qualifyingCapitalLoss), exceeds the total of the reductions in subparas. (v) to (viii): s. 85(4) increases in the share's adjusted cost base, pre-1972 share dividends received, the trust dividend reduction in (vii), and the s. 39(9) or (10) amount (bilReductions). Formula: excess(qualifyingCapitalLoss, bilReductions). The reductions are supplied as one total; their own computation is in prose.",
+        "For the purposes of the Act, a taxpayer's business investment loss for a taxation year from the disposition of any property is the amount, if any, by which the taxpayer's capital loss for the year from a disposition after 1977, to which s. 50(1) applies or to a person dealing at arm's length, of a share of a small business corporation or of a debt owed to the taxpayer by a Canadian-controlled private corporation that is a small business corporation (or a bankrupt or insolvent wound-up corporation that was one) (qualifyingCapitalLoss), exceeds the total of the reductions in subparas. (v) to (viii): s. 85(4) increases in the share's adjusted cost base, pre-1972 share dividends received (subpara. (vi) does not apply to a share or substituted share acquired after 1971 from a person with whom the taxpayer was dealing at arm's length), the trust dividend reduction in (vii), and the s. 39(9) or (10) amount (bilReductions). Formula: excess(qualifyingCapitalLoss, bilReductions). The reductions are supplied as one total; their own computation is in prose.",
         conditions=[
             "the disposition is after 1977, and either s. 50(1) applies to it or it is to a person dealing at arm's length with the taxpayer",
             "the property is a share of a small business corporation, or a debt owed by a Canadian-controlled private corporation as described in subpara. (iv)",
             "subpara. (iv) excludes, where the taxpayer is a corporation, a debt owed by a corporation with which it does not deal at arm's length",
+            "subpara. (vi) does not apply to a share or substituted share acquired after 1971 from a person with whom the taxpayer was dealing at arm's length",
         ],
         quote="a taxpayer’s business investment loss for a taxation year from the disposition of any property is the amount, if any, by which the taxpayer’s capital loss for the year from a disposition after 1977",
         formula=excess(var("qualifyingCapitalLoss"), var("bilReductions")),
         def_links=["ITA-39-1B", "ITA-54-ACB", "ITA-248-PROP", "ITA-248-DISP"],
     ),
     rule(
-        "ITA-39-1.1B", "39(1.1)", "39", "definition", INDIVIDUAL,
+        "ITA-39-1.1B", "39(1.1)", "39", "definition", ACT,
         "If, because of a currency fluctuation after 1971, an individual (other than a trust) made particular gains or sustained particular losses in a taxation year from dispositions of foreign currency that would otherwise be capital gains or losses under s. 39(1), then (a) s. 39(1) does not apply to them, and (b) the amount A - (B + C) is deemed to be a capital gain of the individual for the year from the disposition of foreign currency, where A is the total of the particular gains (fxGains), B the total of the particular losses (fxLosses), and C is $200. Formula: excess(fxGains, fxLosses + 200); the text states no floor of its own, and s. 257 (ITA-257) deems a negative formula result nil. Para. (c), the deemed capital loss, is ITA-39-1.1C.",
         conditions=[
             "the taxpayer is an individual other than a trust",
@@ -467,10 +486,10 @@ DATA += [
         quote="the amount determined by the following formula is deemed to be a capital gain of the individual for the year from the disposition of currency other than Canadian currency:",
         formula=excess(var("fxGains"), add(var("fxLosses"), lit(200))),
         amounts=[("C_dollars", 200, 1)],
-        def_links=["ITA-39-1A", "ITA-257"],
+        def_links=["ITA-39-1A", "ITA-257", "ITA-248-DISP"],
     ),
     rule(
-        "ITA-39-1.1C", "39(1.1)", "39", "definition", INDIVIDUAL,
+        "ITA-39-1.1C", "39(1.1)", "39", "definition", ACT,
         "In the circumstances of s. 39(1.1) (see ITA-39-1.1B), (c) the amount D - (E + F) is deemed to be a capital loss of the individual for the year from the disposition of foreign currency, where D is the total of the particular losses (fxLosses), E the total of the particular gains (fxGains), and F is $200. Formula: excess(fxLosses, fxGains + 200); s. 257 (ITA-257) deems a negative formula result nil.",
         conditions=[
             "the taxpayer is an individual other than a trust",
@@ -484,13 +503,13 @@ DATA += [
         quote="the amount determined by the following formula is deemed to be a capital loss of the individual for the year from the disposition of currency other than Canadian currency:",
         formula=excess(var("fxLosses"), add(var("fxGains"), lit(200))),
         amounts=[("F_dollars", 200, 1)],
-        def_links=["ITA-39-1B", "ITA-257"],
+        def_links=["ITA-39-1B", "ITA-257", "ITA-248-DISP"],
     ),
     # =====================================================================
     # s. 40: gain and loss, reserves, principal residence, nil losses
     # =====================================================================
     rule(
-        "ITA-40-1A", "40(1)(a)", "40", "definition", TAXPAYER,
+        "ITA-40-1A", "40(1)(a)", "40", "definition", ACT,
         "Except as otherwise expressly provided in Part I, a taxpayer's gain for a taxation year from the disposition of any property is the amount, if any, by which (i) if the property was disposed of in the year, the amount, if any, by which the proceeds of disposition exceed the total of the adjusted cost base of the property immediately before the disposition and the outlays and expenses made or incurred for the purpose of making the disposition, or (ii) if the property was disposed of before the year, the reserve claimed under subpara. (iii) for the immediately preceding year, exceeds (iii) the reserve the taxpayer claims for the year (ITA-40-1A3). Formula (the subpara. (i) branch, disposition in the year): excess(excess(proceeds, acb + outlays), reserveClaimed). The subpara. (ii) branch (disposition before the year) is carried in this statement only.",
         conditions=[
             "subpara. (i) applies where the property was disposed of in the year; subpara. (ii) where it was disposed of before the year",
@@ -524,10 +543,10 @@ DATA += [
                        mul(rate("1/5", var("dispositionGain")),
                            excess(lit(4), var("yearsAfterDisposition")))),
         amounts=[("reserve_fraction", 1, 5), ("reserve_years", 4, 1)],
-        def_links=["ITA-54-POD"],
+        def_links=["ITA-54-POD", "ITA-248-PROP", "ITA-248-DISP"],
     ),
     rule(
-        "ITA-40-1B", "40(1)(b)", "40", "definition", TAXPAYER,
+        "ITA-40-1B", "40(1)(b)", "40", "definition", ACT,
         "Except as otherwise expressly provided in Part I, a taxpayer's loss for a taxation year from the disposition of any property is (i) if the property was disposed of in the year, the amount, if any, by which the total of the adjusted cost base of the property immediately before the disposition and the outlays and expenses made or incurred for the purpose of making the disposition exceeds the proceeds of disposition, and (ii) in any other case, nil. Formula (the subpara. (i) branch): excess(acb + outlays, proceeds). The opening words of s. 40(1) carry the exception edge on ITA-40-1A.",
         conditions=[
             "subpara. (i) applies where the property was disposed of in the year; otherwise the loss is nil",
@@ -538,8 +557,8 @@ DATA += [
         def_links=["ITA-54-POD", "ITA-54-ACB", "ITA-248-PROP", "ITA-248-DISP"],
     ),
     rule(
-        "ITA-40-1.1", "40(1.1)", "40", "definition", TAXPAYER,
-        "In computing the reserve a taxpayer may claim under s. 40(1)(a)(iii), that subparagraph is read with 1/10 and 9 in place of 1/5 and 4 if (a) the property was disposed of to the taxpayer's child, (b) the child was resident in Canada immediately before the disposition, and (c) the property was, immediately before the disposition, land in Canada or depreciable property in Canada of a prescribed class used in a farming or fishing business carried on in Canada by the taxpayer, the spouse or common-law partner, a child or a parent; a share of a family farm or fishing corporation or an interest in a family farm or fishing partnership of the taxpayer (s. 70(10)); or a qualified small business corporation share of the taxpayer (s. 110.6(1)). Formula (the ceiling so read): lesser(reasonableReserve, (1/10 of dispositionGain) x excess(9, yearsAfterDisposition)).",
+        "ITA-40-1.1", "40(1.1)", "40", "definition", ACT,
+        "In computing the reserve a taxpayer may claim under s. 40(1)(a)(iii), that subparagraph is read with 1/10 and 9 in place of 1/5 and 4 if (a) the property was disposed of to the taxpayer's child, (b) the child was resident in Canada immediately before the disposition, and (c) the property was, immediately before the disposition, land in Canada or depreciable property in Canada of a prescribed class that was used by the taxpayer, the taxpayer's spouse or common-law partner, a child or a parent of the taxpayer in a farming or fishing business carried on in Canada; a share of a family farm or fishing corporation or an interest in a family farm or fishing partnership of the taxpayer (s. 70(10)); or a qualified small business corporation share of the taxpayer (s. 110.6(1)). Formula (the ceiling so read): lesser(reasonableReserve, (1/10 of dispositionGain) x excess(9, yearsAfterDisposition)).",
         conditions=[
             "the property was disposed of by the taxpayer to the taxpayer's child",
             "the child was resident in Canada immediately before the disposition",
@@ -555,7 +574,7 @@ DATA += [
                        mul(rate("1/10", var("dispositionGain")),
                            excess(lit(9), var("yearsAfterDisposition")))),
         amounts=[("reserve_fraction", 1, 10), ("reserve_years", 9, 1)],
-        def_links=["ITA-248-PROP", "ITA-248-DISP"],
+        def_links=["ITA-248-PROP", "ITA-248-DISP", "ITA-40-1A"],
     ),
     rule(
         "ITA-40-2A", "40(2)(a)", "40", "prohibition", TAXPAYER,
@@ -574,9 +593,10 @@ DATA += [
                  "the reserve permission does not apply in the listed cases."),
         ],
         quote="subparagraph 40(1)(a)(iii) does not apply to permit a taxpayer to claim any amount under that subparagraph in computing a gain for a taxation year if",
+        def_links=["ITA-40-1A", "ITA-248-PROP"],
     ),
     rule(
-        "ITA-40-2B", "40(2)(b)", "40", "definition", INDIVIDUAL,
+        "ITA-40-2B", "40(2)(b)", "40", "definition", ACT,
         "Notwithstanding s. 40(1), where the taxpayer is an individual, the gain for a taxation year from the disposition of a property that was the taxpayer's principal residence at any time after the acquisition date (the later of December 31, 1971 and the day the taxpayer last acquired or reacquired it) is A - (A x B/C) - D, where A is the gain that would be determined without para. (b) and ss. 110.6(19) and (21) (prGain); B is one plus the number of taxation years ending after the acquisition date for which the property is the taxpayer's principal residence and during which the taxpayer was resident in Canada, if the taxpayer was resident in Canada during the year that includes the acquisition date, or otherwise that number without the one; C is the number of taxation years ending after the acquisition date during which the taxpayer owned the property, jointly or otherwise; and D is, where the acquisition date is before February 23, 1994 and a s. 110.6(19) election was made in respect of the property, 4/3 of the lesser of the two election-based totals in subpara. (i) of the description of D, and zero in any other case (electionReduction). Formula: excess(prGain, prGain x prFraction + electionReduction), where prFraction is B/C: the expression type has no division by a variable, so the environment supplies the ratio of the two counts as one exact amount (B over C). The text states no floor of its own; s. 257 (ITA-257) deems a negative formula result nil, which matters where B exceeds C (the one-plus case with every owned year designated). The computation of D is carried in this statement only.",
         conditions=[
             "the taxpayer is an individual",
@@ -591,11 +611,11 @@ DATA += [
         ],
         quote="where the taxpayer is an individual, the taxpayer’s gain for a taxation year from the disposition of a property that was the taxpayer’s principal residence at any time after the date (in this section referred to as the “acquisition date”) that is the later of December 31, 1971 and the day on which the taxpayer last acquired or reacquired it, as the case may be, is the amount determined by the formula",
         formula=excess(var("prGain"), add(mul(var("prGain"), var("prFraction")), var("electionReduction"))),
-        amounts=[("B_plus_one_years", 1, 1), ("D_fraction", 4, 3)],
+        amounts=[("B_plus_one_years", 1, 1), ("D_fraction", 4, 3), ("D_fmv_multiplier", 11, 10)],
         def_links=["ITA-54-PR", "ITA-40-1A", "ITA-257", "ITA-248-PROP", "ITA-248-DISP"],
     ),
     rule(
-        "ITA-40-2C", "40(2)(c)", "40", "definition", INDIVIDUAL,
+        "ITA-40-2C", "40(2)(c)", "40", "definition", ACT,
         "Notwithstanding s. 40(1), where the taxpayer is an individual, the gain for a taxation year from the disposition of land used in a farming business carried on by the taxpayer that includes property that was at any time the taxpayer's principal residence is (i) the gain otherwise determined on the portion of the land that is not the principal residence, plus the gain, if any, determined under s. 40(2)(b) on the principal residence, or (ii) if the taxpayer so elects in prescribed manner, the gain on the whole land including the residence, determined without s. 40(2)(b) and subpara. (i) (landGain), less the total of $1,000 and $1,000 for each taxation year ending after the acquisition date for which the property was the taxpayer's principal residence and during which the taxpayer was resident in Canada (prYears). Formula (the subpara. (ii) election): landGain - (1,000 + 1,000 x prYears). The text states this as a subtraction (\"less the total of\") with no floor, and it is not an algebraic formula within s. 257, so the formula is a bare subtraction. The subpara. (i) computation is carried in this statement only.",
         conditions=[
             "the taxpayer is an individual",
@@ -610,14 +630,15 @@ DATA += [
         quote="where the taxpayer is an individual, the taxpayer’s gain for a taxation year from the disposition of land used in a farming business carried on by the taxpayer that includes property that was at any time the taxpayer’s principal residence is",
         formula=sub(var("landGain"), add(lit(1000), mul(lit(1000), var("prYears")))),
         amounts=[("base_dollars", 1000, 1), ("per_year_dollars", 1000, 1)],
-        def_links=["ITA-54-PR", "ITA-40-2B", "ITA-40-1A", "ITA-248-DISP"],
+        def_links=["ITA-54-PR", "ITA-40-2B", "ITA-40-1A", "ITA-248-DISP", "ITA-248-PROP"],
     ),
     rule(
-        "ITA-40-2G", "40(2)(g)", "40", "definition", TAXPAYER,
-        "Notwithstanding s. 40(1), a taxpayer's loss, if any, from the disposition of a property (other than, for the foreign affiliate surplus computations described, a property that is or would be excluded property within s. 95(1)) is nil to the extent that it is (i) a superficial loss; (ii) a loss from the disposition of a debt or other right to receive an amount, unless it was acquired to gain or produce income from a business or property (other than exempt income) or as consideration for a disposition of capital property to an arm's length person; (iii) a loss from the disposition of personal-use property of the taxpayer (other than listed personal property or a debt referred to in s. 50(2)); or (iv) a loss from the disposition of property to a trust governed by a DPSP, an employees profit sharing plan, an FHSA, an RDSP, a RRIF or a TFSA of which the taxpayer is or becomes a beneficiary, or to an RRSP trust of which the taxpayer or the spouse or common-law partner is or becomes, within 60 days after the end of the year, an annuitant.",
+        "ITA-40-2G", "40(2)(g)", "40", "definition", ACT,
+        "Notwithstanding s. 40(1), a taxpayer's loss, if any, from the disposition of a property (other than, for the foreign affiliate surplus computations described, a property that is or would be excluded property within s. 95(1)) is nil to the extent that it is (i) a superficial loss; (ii) a loss from the disposition of a debt or other right to receive an amount, unless it was acquired to gain or produce income from a business or property (other than exempt income) or as consideration for a disposition of capital property to an arm's length person; (iii) a loss from the disposition of personal-use property of the taxpayer (other than listed personal property or a debt referred to in s. 50(2)); or (iv) a loss from the disposition of property to a trust governed by a DPSP, an employees profit sharing plan, an FHSA, an RDSP, a RRIF or a TFSA under which the taxpayer is a beneficiary or becomes a beneficiary immediately after the disposition, or to an RRSP trust of which the taxpayer or the spouse or common-law partner is or becomes, within 60 days after the end of the year, an annuitant.",
         conditions=[
             "only to the extent the loss is one of those described in subparas. (i) to (iv)",
             "subpara. (iii) excludes listed personal property and a debt referred to in s. 50(2)",
+            "subpara. (iv)(A): the taxpayer is a beneficiary, or becomes one immediately after the disposition",
             "subpara. (iv)(B): the annuitant test runs to 60 days after the end of the taxation year",
         ],
         overrides=[
@@ -638,7 +659,7 @@ DATA += [
         quote="For the purposes of this Part, a taxpayer’s taxable net gain for a taxation year from dispositions of listed personal property is 1/2 of the amount determined under subsection 41(2) to be the taxpayer’s net gain for the year from dispositions of such property.",
         formula=rate("1/2", var("netGain")),
         amounts=[("inclusion_fraction", 1, 2)],
-        def_links=["ITA-41-2", "ITA-54-LPP"],
+        def_links=["ITA-41-2", "ITA-54-LPP", "ITA-248-DISP"],
     ),
     rule(
         "ITA-41-2", "41(2)", "41", "definition", ACT,
@@ -653,20 +674,20 @@ DATA += [
         formula=sub(excess(var("lppGains"), var("lppLosses")),
                     lesser(var("lppLossClaim"), excess(var("lppGains"), var("lppLosses")))),
         amounts=[("carryback_years", 3, 1), ("carryforward_years", 7, 1)],
-        def_links=["ITA-41-3", "ITA-54-LPP", "ITA-40-1A", "ITA-40-1B"],
+        def_links=["ITA-41-3", "ITA-54-LPP", "ITA-40-1A", "ITA-40-1B", "ITA-248-DISP"],
     ),
     rule(
         "ITA-41-3", "41(3)", "41", "definition", ACT,
         "In s. 41, a taxpayer's listed-personal-property loss for a taxation year means the amount, if any, by which the total of the taxpayer's losses for the year from dispositions of listed personal property exceeds the total of the taxpayer's gains for the year from such dispositions (other than property described in subpara. 39(1)(a)(i.1)). Formula: excess(lppLosses, lppGains).",
         quote="listed-personal-property loss of a taxpayer for a taxation year means the amount, if any, by which the total of the taxpayer’s losses for the year from dispositions of listed personal property exceeds the total of the taxpayer’s gains for the year from dispositions of listed personal property, other than property described in subparagraph 39(1)(a)(i.1).",
         formula=excess(var("lppLosses"), var("lppGains")),
-        def_links=["ITA-54-LPP", "ITA-40-1A", "ITA-40-1B"],
+        def_links=["ITA-54-LPP", "ITA-40-1A", "ITA-40-1B", "ITA-248-DISP"],
     ),
     # =====================================================================
     # s. 46: personal-use property
     # =====================================================================
     rule(
-        "ITA-46-1A", "46(1)", "46", "definition", TAXPAYER,
+        "ITA-46-1A", "46(1)", "46", "definition", ACT,
         "Where a taxpayer has disposed of a personal-use property (other than an excluded property disposed of in circumstances to which s. 110.1(1), or the definition total charitable gifts, total cultural gifts or total ecological gifts in s. 118.1(1), applies), for the purposes of Subdivision c (a) the adjusted cost base of the property immediately before the disposition is deemed to be the greater of $1,000 and the adjusted cost base otherwise determined. Formula: greater(1,000, acb). Para. (b), the proceeds, is ITA-46-1B.",
         conditions=[
             "the property disposed of is personal-use property of the taxpayer",
@@ -683,7 +704,7 @@ DATA += [
         def_links=["ITA-54-PUP", "ITA-46-5", "ITA-54-ACB", "ITA-248-DISP"],
     ),
     rule(
-        "ITA-46-1B", "46(1)", "46", "definition", TAXPAYER,
+        "ITA-46-1B", "46(1)", "46", "definition", ACT,
         "In the circumstances of s. 46(1) (see ITA-46-1A), for the purposes of Subdivision c (b) the taxpayer's proceeds of disposition of the personal-use property are deemed to be the greater of $1,000 and the proceeds otherwise determined. Formula: greater(1,000, proceeds).",
         conditions=[
             "the property disposed of is personal-use property of the taxpayer",

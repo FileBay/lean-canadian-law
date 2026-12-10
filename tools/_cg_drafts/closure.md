@@ -12,13 +12,14 @@ its status. "Encoded" means a definition rule in this block's slice;
 "pilot" means a rule in Rules/IncomeTaxAct.lean; "gap" means used and
 not encoded (named in the block's record).
 
-## Encoded in this block (21 closure rules: 20 terms, plus s. 257)
+## Encoded in this block (22 closure rules: 21 terms, plus s. 257)
 
 | Term | Defined in | Rule id |
 |---|---|---|
 | disposition | 248(1) | ITA-248-DISP |
 | property | 248(1) | ITA-248-PROP |
 | capital gain (cross-reference to s. 39) | 248(1) | ITA-248-CG |
+| capital loss (cross-reference to s. 39; added in the fix cycle) | 248(1) | ITA-248-CL |
 | allowable capital loss (cross-reference to s. 38) | 248(1) | ITA-248-ACL |
 | allowable business investment loss (cross-reference to s. 38) | 248(1) | ITA-248-ABIL |
 | adjusted cost base (cross-reference to s. 54) | 248(1) | ITA-248-ACB |
@@ -77,6 +78,7 @@ statement instead of a defLink.
 | qualifying environmental trust | 211.6(1) via 248(1) | 39(1)(a) |
 | insurance policy, life insurance policy | 138(12), 248(1) | 39(1)(a) |
 | personal trust | 248(1) | 54 PR |
+| excluded property (for the foreign affiliate surplus computations; added after the second reading) | 95(1) | 40(2)(g) |
 | spouse, common-law partner, former spouse or common-law partner | 248(1), 252(3) | 54 PR, 40(2)(b) |
 | child | 252(1) | 54 PR, 40(1.1) |
 | specified beneficiary | 54 PR (c.1)(ii) (an in-definition label) | 54 PR |
@@ -99,9 +101,35 @@ statement instead of a defLink.
 | fair market value | undefined (ordinary meaning) | 46(3), 40(2)(b) D |
 | exemption threshold, flow-through share class of property, fresh-start date, specified property | 54 | not used by the encoded subset (provisions outside it) |
 
-Closure size: 59 entries counted for the encoded subset. 20 terms are
-encoded in this block (plus the s. 257 rule), 2 are relied on from
-pilot-ita, and 37 gap rows are named above (several rows group related
+Closure size: 61 entries counted for the encoded subset (59 before
+the second reading). 21 terms are encoded in this block (plus the
+s. 257 rule), 2 are relied on from pilot-ita, and 38 gap rows are
+named above (several rows group related
 terms). The last row (the s. 54 flow-through and specified-property
 definitions) is listed for completeness and is not counted: no encoded
 provision uses those terms.
+
+## After the second reading (2026-12-10)
+
+The second reading (verdict_01.json, "missing") named terms that
+encoded rules use without a rule. Their status here:
+
+| Term | Defined in | Used by | Status |
+|---|---|---|---|
+| capital loss (cross-reference to s. 39) | 248(1) | the Act at large | now encoded, ITA-248-CL, the twin of ITA-248-CG |
+| small business corporation | 248(1) | 39(1)(c) | gap, already named above |
+| qualified donee | 149.1(1) via 248(1) | 38(a.1), 38(a.2) | gap, already named above |
+| majority-interest partner | 248(1) | 40(2)(a)(iii) | gap, already named above |
+| personal trust | 248(1) | 54 PR | gap, already named above |
+| excluded property | 95(1) | 40(2)(g) | gap, added above (it was not named before) |
+| specified beneficiary | 54 PR (c.1)(ii), an in-definition label | 54 PR | gap, already named above |
+| qualifying individual | 54 PR (g), an in-definition label | 54 PR | gap, already named above |
+| taxable capital gain as s. 38 defines it | 38 / 248(1) | 38(a.3)(i) | relied on from pilot-ita (ITA-38-A, ITA-248-TCG); not linked, since defLinks cannot cross slices |
+
+Provisions the reader listed as having no rule remain outside this
+pass and are not encoded: s. 40(1.2), (1.3) and (1.4) (the read-as
+reserve rules for intergenerational business transfers, employee
+ownership trusts and worker cooperatives); s. 46(2), (3) and (4); the
+other paragraphs of s. 40(2) ((d), (e.1) to (f), (h), (i)); and
+s. 40(3) to (16). They stay in the block's remaining scope in the
+registry entry.
