@@ -43,6 +43,25 @@
             "Versions after the pinned date",
             "Whether this run is cross-family: the pilot's writer family is not recorded"
           ]
+        },
+        {
+          "artifact": "verifications/pilot-ita/grok-bot-2026-12-09.md and verifications/pilot-ita/grok-bot-2026-12-09.json",
+          "date": "2026-12-09",
+          "found": "31 of 31 rules, 155 fields judged (kind, actor, statement, conditions, overrides): 144 ok, 7 wrong, 4 contestable. 5 distinct defects: ITA-163-2 statement and conditions give the penalty base as paragraphs (a) to (g) where s. 163(2) runs to (i); ITA-245-1TB statement narrows 'reduction, increase or preservation' to 'a change'; ITA-248-TCG statement and the ITA-38-A edge note call s. 38(a.1) to (a.3) 'zero-gain cases', but (a.3) is a lesser-of cap; ITA-117-2 statement omits three of the four thresholds, and its 'after 2024' limit rests on a marginal note; ITA-8-1 statement names the unencoded list as (b) to (s), but it runs to (t). 4 contestable points (ITA-18-1A conditions, ITA-117-2 conditions, ITA-241-1 overrides, ITA-241-2 actor), 2 gap calls (s. 117.1 indexing; s. 245(4.1)/(4.2) economic substance), 1 escalation (s. 231.1(1) English/French purpose limb). Disagrees with the F6 second reading on ITA-163-2 statement and conditions. No rule was changed by this run.",
+          "layer": "second-reading",
+          "notChecked": [
+            "French version: partly. A bilingual pass was run on every rule's provision, but on the operative phrases only. The s. 241(10) definitions of 'taxpayer information' / 'renseignement confidentiel' and the full French text of the unencoded paragraphs of ss. 8(1), 20(1), 153(1) and 163(2) were not compared.",
+            "case law: outside the packet by design; one escalation (s. 231.1(1) purpose limb) needs it.",
+            "guidance divergence: no CRA guidance consulted; two guidance notes record where a field leans on practice knowledge (ITA-117-2 year limit, ITA-245-2 actor).",
+            "provisions outside the closure: ss. 117.1 (indexing), 31, 245(4.1)/(4.2) as encoded rules, the s. 241 authorizing subsections, s. 163(1.1); and the unencoded paragraphs of ss. 8(1) and 20(1), judged only for the chapeau-only gap marking.",
+            "versions after the pinned date: not checked.",
+            "Fields amounts, formula and defLinks: not judged for any rule (93 field slots). The pilot record shape has no such fields; recorded as notApplicable, not ok.",
+            "Golden fact patterns (Layer 2): the block has none (no rule goldens, no typed formulas, no boundary suite), so no golden cross-check was possible.",
+            "Statement hash stmt-32704352: taken from the brief; no generator in the repo computes it, so it was not verified."
+          ],
+          "scope": "31 of 31 rules; 5 fields per rule (155); amounts/formula/defLinks absent from the pilot shape",
+          "sourceVersion": "Income Tax Act as consolidated 2026-10-30 (lims point-in-time date 2026-06-18), from the justicecanada/laws-lois-xml snapshot 855cdfc (2026-11-16), fetched fresh by tools/fetch-source.sh on 2026-12-09; the pilot-ita registry entry records no sourceVersion, and this is the snapshot the ita-cwb entry records. All 31 quotes and 15 edge-word strings verify against it.",
+          "who": "lawyer agent, independent verification run: Grok Bot. The runner did not declare an underlying model family or version (recorded as unknown). The drafter's family is also not recorded (judgement-queue writerFamily: null), so whether this is a cross-family run cannot be established. Filed as second-reading, not cross-family-judge."
         }
       ]
     },
