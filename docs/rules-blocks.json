@@ -722,16 +722,16 @@
     },
     {
       "act": "Canada Student Financial Assistance Act (S-22.7)",
-      "claimIssue": null,
-      "claimedOn": null,
-      "holder": null,
+      "claimIssue": 25,
+      "claimedOn": "2026-12-10",
+      "holder": "hanryuken",
       "id": "csfa-forgiveness-recovery",
       "landedOn": null,
-      "notes": "Roadmap: Student Financial Assistance 3. New Act added Dec 9, 2026, open for claims.",
+      "notes": "41 rules (27 defined terms as their own rules: 5 from s. 2(1), 22 assigned to the Regulations by s. 2(2); 14 operative rules: 5 power, 2 duty, 6 exemption, 1 applicationGate). 1 override edge (the s. 16.01 deeming), marked unencoded. Data in tools/rules_csfa-forgiveness-recovery.py, rendered to CaLaw/Rules/CsfaForgivenessRecovery.lean. Second reading by a separate run: 11 wrong fields found, 10 sustained (kind 1, statement 3, conditions 4, defLinks 2), corrected rules re-judged right. Writer and second reader: Anthropic Claude (claude-opus-5-5); no cross-family judge yet. Gaps: the regulatory meanings of the s. 2(2) terms, s. 2(3), 'full age' (provincial law), and ss. 5(a)(iii), 6.1 and 15(1)(j) outside the block. Statement hash: stmt-08596f14, from claim issue 25.",
       "scope": "s. 9.2 (loan forgiveness for underserved rural or remote communities), ss. 10-11.1 (death of the borrower, severe permanent disability), and ss. 16.01-16.03 (recovery by the Minister, waiver, assistance denied because of an error)",
-      "status": "unclaimed",
+      "status": "done",
       "title": "Forgiveness, death and disability, and recovery",
-      "updated": "2026-12-09",
+      "updated": "2026-12-10",
       "verifications": []
     },
     {
