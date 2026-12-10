@@ -1,0 +1,82 @@
+#!/usr/bin/env python3
+"""Design Plan v2 checks, warn-only phase.
+
+Rules are in docs/design-plan.md. In the warn-first phase this
+script prints warnings and always exits 0. A warning becomes a
+failure only in the pull request that lands the core feature the
+rule describes, per the plan. Checks must pass clean of errors on
+main as it stands: a crash here is a bug in this script.
+
+Checks:
+1. No `sorry`, `admit`, or `native_decide` in CaLaw/ or Rules/.
+2. docs/rules-blocks.json parses, block IDs are unique, and every
+   status is one of the known values.
+3. docs/scoring-v2.json parses and carries the eight v2 weights.
+4. Any federalPicture data found in the tree validates its
+   schemaVersion and block stage values against
+   docs/federal-picture.schema.json (light check, no dependency).
+"""
+import json, os, re, sys
+
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+warnings = []
+
+def warn(msg):
+    warnings.append(msg)
+    print(f"::warning::design-rules: {msg}")
+
+# 1. sorry scan
+pat = re.compile(r"\b(sorry|admit|native_decide)\b")
+for base in ("CaLaw", "Rules"):
+    d = os.path.join(ROOT, base)
+    if not os.path.isdir(d):
+        continue
+    for dirpath, _, files in os.walk(d):
+        for f in files:
+            if f.endswith(".lean"):
+                path = os.path.join(dirpath, f)
+                for i, line in enumerate(open(path, encoding="utf-8", errors="replace"), 1):
+                    if pat.search(line) and not line.strip().startswith("--"):
+                        warn(f"{os.path.relpath(path, ROOT)}:{i}: forbidden token in Lean file")
+
+# 2. registry
+try:
+    reg = json.load(open(os.path.join(ROOT, "docs/rules-blocks.json")))
+    ids = [b["id"] for b in reg["blocks"]]
+    if len(ids) != len(set(ids)):
+        warn("rules-blocks.json: duplicate block IDs")
+    for b in reg["blocks"]:
+        if b.get("status") not in ("done", "claimed", "unclaimed", "in-progress"):
+            warn(f"rules-blocks.json: block {b.get('id')} has unknown status {b.get('status')!r}")
+except Exception as e:
+    warn(f"rules-blocks.json could not be checked: {e}")
+
+# 3. scoring
+try:
+    sc = json.load(open(os.path.join(ROOT, "docs/scoring-v2.json")))
+    need = {"newBlock","liftBlock","bilingualProof","anomalyFinding","independentCheck","machinery","perRule","perTypedRuleBonus"}
+    missing = need - set(sc.get("weights", {}))
+    if missing:
+        warn(f"scoring-v2.json: missing weights {sorted(missing)}")
+except Exception as e:
+    warn(f"scoring-v2.json could not be checked: {e}")
+
+# 4. block stage values, if any overlay data exists in the tree
+stages = {"prose-encoded", "logic-lifted", "bilingual-m3-verified"}
+for dirpath, _, files in os.walk(ROOT):
+    if ".git" in dirpath:
+        continue
+    for f in files:
+        if f == "federal-picture.json":
+            try:
+                fp = json.load(open(os.path.join(dirpath, f)))
+                if fp.get("schemaVersion") != 1:
+                    warn(f"{f}: schemaVersion is not 1")
+                for bid, st in (fp.get("blockStages") or {}).items():
+                    if st not in stages:
+                        warn(f"{f}: block {bid} has unknown stage {st!r}")
+            except Exception as e:
+                warn(f"{f} could not be checked: {e}")
+
+print(f"design-rules: {len(warnings)} warning(s), warn-only phase, exiting 0")
+sys.exit(0)
