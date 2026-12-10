@@ -27,3 +27,9 @@ import CaLaw.Rules.OasAllowanceProperties
 import CaLaw.Rules.BiaDischarge
 import CaLaw.Rules.EtaRegistrationFiling
 import CaLaw.Rules.EtaRegistrationFilingProperties
+import CaLaw.Rules.AntiAvoidance
+import CaLaw.Rules.AntiAvoidanceProperties
+import CaLaw.Rules.BiaSurplusIncome
+import CaLaw.Rules.BiaSurplusIncomeProperties
+import CaLaw.Rules.SeniorsFamilies
+import CaLaw.Rules.SeniorsFamiliesProperties

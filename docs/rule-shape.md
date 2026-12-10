@@ -296,3 +296,21 @@ the provision's official XML text, and that every section label
 is in the structural layer. Both layers must pass: the tool run
 prints its counts and failures, and `lake env lean` on the slice
 file must exit clean.
+
+## Design Plan v2 additions (Dec 10, 2026)
+
+docs/design-plan.md sets the rules for the upgrade stages. Three of
+its rules extend this contract now, for work opened after it lands:
+
+- New fields arrive optional, with defaults, in the stage 1 pattern.
+  No existing field is removed or renamed outside a named migration
+  stage.
+- When the Cond type lands (stage 4a), conditions are typed Lean
+  predicates over typed domain structures. A string atom is not an
+  encoding. Until a block is lifted, prose conditions remain
+  acceptable and are recorded as marked debt under Marked gaps.
+- A finding that rests on a Lean counterexample names how it was
+  found (decide, M2, or M3). The finding template carries a field
+  for it.
+
+Work opened before Dec 10, 2026 is exempt from these additions.
