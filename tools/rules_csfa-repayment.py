@@ -607,12 +607,12 @@ DATA = [
         'section': '9.2',
         'kind': 'power',
         'actor': 'the Minister',
-        'statement': 'The Minister may forgive an amount in respect of a student loan to a borrower who meets the prescribed conditions and begins to work in an underserved rural or remote community as a family physician, nurse, nurse practitioner, early childhood educator, dentist, dental hygienist, pharmacist, midwife, teacher, social worker, psychologist, personal support worker, or physiotherapist. The amount and the prescribed conditions are not encoded in this block. Subsection 9.2(2) fixes the day the forgiveness takes effect. The block csfa-forgiveness-recovery also names this provision, so that block should extend this encoding.',
+        'statement': 'The Minister may forgive an amount in respect of a student loan to a borrower who meets the prescribed conditions and begins to work in an underserved rural or remote community in one of the thirteen occupations listed in paragraphs (a) to (m). The prescribed conditions are set by the Regulations and are not encoded; the provision does not fix the amount that may be forgiven, and no amount is encoded.',
         'conditions': [
-            'the person is a borrower on a student loan',
+            'the amount forgiven is in respect of a student loan',
             'the borrower meets the prescribed conditions',
             'the borrower begins to work in an underserved rural or remote community',
-            'the work is as a family physician, nurse, nurse practitioner, early childhood educator, dentist, dental hygienist, pharmacist, midwife, teacher, social worker, psychologist, personal support worker, or physiotherapist',
+            'the work is as a family physician, nurse, nurse practitioner, early childhood educator, dentist, dental hygienist, pharmacist, midwife, teacher, social worker, psychologist, personal support worker or physiotherapist (paragraphs (a) to (m))',
         ],
         'overrides': [],
         'quote': 'The Minister may forgive an amount in respect of a student loan to a borrower who meets the prescribed conditions and begins to work in an underserved rural or remote community as a (a) family physician; (b) nurse; (c) nurse practitioner; (d) early childhood educator; (e) dentist; (f) dental hygienist; (g) pharmacist; (h) midwife; (i) teacher; (j) social worker; (k) psychologist; (l) personal support worker; or (m) physiotherapist.',
@@ -643,12 +643,12 @@ DATA = [
         'id': 'CSFA-9.2-2',
         'provision': '9.2(2)',
         'section': '9.2',
-        'kind': 'definition',
+        'kind': 'applicationGate',
         'actor': 'the Act',
-        'statement': 'The forgiveness takes effect on the prescribed day, and which day is prescribed is not encoded in this block.',
+        'statement': 'A forgiveness granted under subsection 9.2(1) takes effect on the prescribed day. Carried as an application gate on subsection 9.2(1): the provision fixes when the forgiveness takes effect. The prescribed day is set by the Regulations and is not encoded.',
         'conditions': [
-            'the day is the prescribed day',
-            'which day is prescribed is not encoded in this block',
+            'the forgiveness is one granted under subsection 9.2(1)',
+            'the effective day is the prescribed day',
         ],
         'overrides': [],
         'quote': 'The forgiveness takes effect on the prescribed day.',
@@ -662,10 +662,11 @@ DATA = [
         'section': '9.2',
         'kind': 'power',
         'actor': 'the Minister',
-        'statement': 'For the purposes of subsection 9.2(1), the Minister may enter into an agreement with a lender for the purchase of a student loan made by the lender.',
+        'statement': 'For the purposes of a forgiveness under subsection 9.2(1), the Minister may enter into an agreement with a lender to purchase a student loan that the lender made.',
         'conditions': [
             'the agreement is for the purposes of subsection 9.2(1)',
-            'the agreement is with a lender for the purchase of a student loan made by the lender',
+            'the counterparty is a lender',
+            'the agreement is for the purchase of a student loan made by that lender',
         ],
         'overrides': [],
         'quote': 'For the purposes of subsection (1), the Minister may enter into an agreement with a lender for the purchase of a student loan made by the lender.',
@@ -688,7 +689,7 @@ DATA = [
         'quote': 'During the period that begins on March 30, 2020 and ends on September 30, 2020, (a) no interest is payable by a borrower on a student loan prescribed by regulations made under paragraph 15(1)(j);',
         'formula': None,
         'amounts': [],
-        'defLinks': ['CSFA-D-BORROWER', 'CSFA-D-STUDENT-LOAN'],
+        'defLinks': ['CSFA-D-BORROWER', 'CSFA-D-STUDENT-LOAN', 'CSFA-D-PRESCRIBED'],
     },
     {
         'id': 'CSFA-9.3-B',
@@ -705,7 +706,7 @@ DATA = [
         'quote': '(b) no amount on account of principal and interest in respect of a student loan prescribed by regulations made under paragraph 15(1)(j) is required to be paid by the borrower.',
         'formula': None,
         'amounts': [],
-        'defLinks': ['CSFA-D-BORROWER', 'CSFA-D-STUDENT-LOAN'],
+        'defLinks': ['CSFA-D-BORROWER', 'CSFA-D-STUDENT-LOAN', 'CSFA-D-PRESCRIBED'],
     },
     {
         'id': 'CSFA-9.4',
@@ -942,7 +943,12 @@ def main():
     edges = [o for r in rules for o in r["overrides"]]
     resolved = sum(1 for o in edges if o.get("targetEncoded"))
     unenc = len(edges) - resolved
+    # CSFA-2-3 records the s. 2(3) pointer. It is a definition
+    # rule and not a defined term. CSFA-9.2-2 is an application
+    # gate, matching the merged forgiveness block.
+    defined_terms = [i for i in definition_ids if i != "CSFA-2-3"]
     print(f"S-22.7 csfa-repayment: {len(rules)} rules, "
+          f"{len(defined_terms)} defined terms, "
           f"{len(edges)} override edges "
           f"({resolved} resolved inside the block, "
           f"{unenc} marked unencoded)")

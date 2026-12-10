@@ -12,7 +12,7 @@ open CaLaw.Rules
 
 def sectionLabels : List String := ["1", "2", "3", "4", "5", "6", "6.1", "6.2", "6.3", "6.31", "6.4", "6.5", "7", "8", "9", "9.1", "9.2", "9.3", "9.4", "10", "10.1", "11", "11.1", "12", "13", "14", "15", "16", "16.01", "16.02", "16.03", "16.1", "16.2", "16.3", "17", "17.1", "18", "19", "19.1", "20", "20.1", "21", "22", "23", "24", "25", "26", "27", "28", "29"]
 
-def definitionIds : List String := ["CSFA-D-MINISTER", "CSFA-D-LENDER", "CSFA-D-PRESCRIBED", "CSFA-D-BORROWER", "CSFA-D-STUDENT-LOAN", "CSFA-D-FT-STUDENT", "CSFA-D-PT-STUDENT", "CSFA-D-LOAN-YEAR", "CSFA-D-FAMILY-PHYSICIAN", "CSFA-D-NURSE", "CSFA-D-NURSE-PRACTITIONER", "CSFA-D-ECE", "CSFA-D-DENTIST", "CSFA-D-DENTAL-HYGIENIST", "CSFA-D-PHARMACIST", "CSFA-D-MIDWIFE", "CSFA-D-TEACHER", "CSFA-D-SOCIAL-WORKER", "CSFA-D-PSYCHOLOGIST", "CSFA-D-PSW", "CSFA-D-PHYSIOTHERAPIST", "CSFA-D-URRC", "CSFA-2-3", "CSFA-9.2-2"]
+def definitionIds : List String := ["CSFA-D-MINISTER", "CSFA-D-LENDER", "CSFA-D-PRESCRIBED", "CSFA-D-BORROWER", "CSFA-D-STUDENT-LOAN", "CSFA-D-FT-STUDENT", "CSFA-D-PT-STUDENT", "CSFA-D-LOAN-YEAR", "CSFA-D-FAMILY-PHYSICIAN", "CSFA-D-NURSE", "CSFA-D-NURSE-PRACTITIONER", "CSFA-D-ECE", "CSFA-D-DENTIST", "CSFA-D-DENTAL-HYGIENIST", "CSFA-D-PHARMACIST", "CSFA-D-MIDWIFE", "CSFA-D-TEACHER", "CSFA-D-SOCIAL-WORKER", "CSFA-D-PSYCHOLOGIST", "CSFA-D-PSW", "CSFA-D-PHYSIOTHERAPIST", "CSFA-D-URRC", "CSFA-2-3"]
 
 def rule_CSFA_D_MINISTER : Rule :=
   { id := "CSFA-D-MINISTER",
@@ -461,8 +461,8 @@ def rule_CSFA_9_d2_1 : Rule :=
     sectionLabel := "9.2",
     kind := .power,
     actor := "the Minister",
-    statement := "The Minister may forgive an amount in respect of a student loan to a borrower who meets the prescribed conditions and begins to work in an underserved rural or remote community as a family physician, nurse, nurse practitioner, early childhood educator, dentist, dental hygienist, pharmacist, midwife, teacher, social worker, psychologist, personal support worker, or physiotherapist. The amount and the prescribed conditions are not encoded in this block. Subsection 9.2(2) fixes the day the forgiveness takes effect. The block csfa-forgiveness-recovery also names this provision, so that block should extend this encoding.",
-    conditions := ["the person is a borrower on a student loan", "the borrower meets the prescribed conditions", "the borrower begins to work in an underserved rural or remote community", "the work is as a family physician, nurse, nurse practitioner, early childhood educator, dentist, dental hygienist, pharmacist, midwife, teacher, social worker, psychologist, personal support worker, or physiotherapist"],
+    statement := "The Minister may forgive an amount in respect of a student loan to a borrower who meets the prescribed conditions and begins to work in an underserved rural or remote community in one of the thirteen occupations listed in paragraphs (a) to (m). The prescribed conditions are set by the Regulations and are not encoded; the provision does not fix the amount that may be forgiven, and no amount is encoded.",
+    conditions := ["the amount forgiven is in respect of a student loan", "the borrower meets the prescribed conditions", "the borrower begins to work in an underserved rural or remote community", "the work is as a family physician, nurse, nurse practitioner, early childhood educator, dentist, dental hygienist, pharmacist, midwife, teacher, social worker, psychologist, personal support worker or physiotherapist (paragraphs (a) to (m))"],
     overrides := [],
     quote := "The Minister may forgive an amount in respect of a student loan to a borrower who meets the prescribed conditions and begins to work in an underserved rural or remote community as a (a) family physician; (b) nurse; (c) nurse practitioner; (d) early childhood educator; (e) dentist; (f) dental hygienist; (g) pharmacist; (h) midwife; (i) teacher; (j) social worker; (k) psychologist; (l) personal support worker; or (m) physiotherapist.",
     formula := none,
@@ -473,10 +473,10 @@ def rule_CSFA_9_d2_2 : Rule :=
   { id := "CSFA-9.2-2",
     provision := "9.2(2)",
     sectionLabel := "9.2",
-    kind := .definition,
+    kind := .applicationGate,
     actor := "the Act",
-    statement := "The forgiveness takes effect on the prescribed day, and which day is prescribed is not encoded in this block.",
-    conditions := ["the day is the prescribed day", "which day is prescribed is not encoded in this block"],
+    statement := "A forgiveness granted under subsection 9.2(1) takes effect on the prescribed day. Carried as an application gate on subsection 9.2(1): the provision fixes when the forgiveness takes effect. The prescribed day is set by the Regulations and is not encoded.",
+    conditions := ["the forgiveness is one granted under subsection 9.2(1)", "the effective day is the prescribed day"],
     overrides := [],
     quote := "The forgiveness takes effect on the prescribed day.",
     formula := none,
@@ -489,8 +489,8 @@ def rule_CSFA_9_d2_3 : Rule :=
     sectionLabel := "9.2",
     kind := .power,
     actor := "the Minister",
-    statement := "For the purposes of subsection 9.2(1), the Minister may enter into an agreement with a lender for the purchase of a student loan made by the lender.",
-    conditions := ["the agreement is for the purposes of subsection 9.2(1)", "the agreement is with a lender for the purchase of a student loan made by the lender"],
+    statement := "For the purposes of a forgiveness under subsection 9.2(1), the Minister may enter into an agreement with a lender to purchase a student loan that the lender made.",
+    conditions := ["the agreement is for the purposes of subsection 9.2(1)", "the counterparty is a lender", "the agreement is for the purchase of a student loan made by that lender"],
     overrides := [],
     quote := "For the purposes of subsection (1), the Minister may enter into an agreement with a lender for the purchase of a student loan made by the lender.",
     formula := none,
@@ -509,7 +509,7 @@ def rule_CSFA_9_d3_A : Rule :=
     quote := "During the period that begins on March 30, 2020 and ends on September 30, 2020, (a) no interest is payable by a borrower on a student loan prescribed by regulations made under paragraph 15(1)(j);",
     formula := none,
     amounts := [],
-    defLinks := ["CSFA-D-BORROWER", "CSFA-D-STUDENT-LOAN"] }
+    defLinks := ["CSFA-D-BORROWER", "CSFA-D-STUDENT-LOAN", "CSFA-D-PRESCRIBED"] }
 
 def rule_CSFA_9_d3_B : Rule :=
   { id := "CSFA-9.3-B",
@@ -523,7 +523,7 @@ def rule_CSFA_9_d3_B : Rule :=
     quote := "(b) no amount on account of principal and interest in respect of a student loan prescribed by regulations made under paragraph 15(1)(j) is required to be paid by the borrower.",
     formula := none,
     amounts := [],
-    defLinks := ["CSFA-D-BORROWER", "CSFA-D-STUDENT-LOAN"] }
+    defLinks := ["CSFA-D-BORROWER", "CSFA-D-STUDENT-LOAN", "CSFA-D-PRESCRIBED"] }
 
 def rule_CSFA_9_d4 : Rule :=
   { id := "CSFA-9.4",

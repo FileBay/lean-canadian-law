@@ -629,12 +629,12 @@
   "section": "9.2",
   "kind": "power",
   "actor": "the Minister",
-  "statement": "The Minister may forgive an amount in respect of a student loan to a borrower who meets the prescribed conditions and begins to work in an underserved rural or remote community as a family physician, nurse, nurse practitioner, early childhood educator, dentist, dental hygienist, pharmacist, midwife, teacher, social worker, psychologist, personal support worker, or physiotherapist. The amount and the prescribed conditions are not encoded in this block. Subsection 9.2(2) fixes the day the forgiveness takes effect. The block csfa-forgiveness-recovery also names this provision, so that block should extend this encoding.",
+  "statement": "The Minister may forgive an amount in respect of a student loan to a borrower who meets the prescribed conditions and begins to work in an underserved rural or remote community in one of the thirteen occupations listed in paragraphs (a) to (m). The prescribed conditions are set by the Regulations and are not encoded; the provision does not fix the amount that may be forgiven, and no amount is encoded.",
   "conditions": [
-   "the person is a borrower on a student loan",
+   "the amount forgiven is in respect of a student loan",
    "the borrower meets the prescribed conditions",
    "the borrower begins to work in an underserved rural or remote community",
-   "the work is as a family physician, nurse, nurse practitioner, early childhood educator, dentist, dental hygienist, pharmacist, midwife, teacher, social worker, psychologist, personal support worker, or physiotherapist"
+   "the work is as a family physician, nurse, nurse practitioner, early childhood educator, dentist, dental hygienist, pharmacist, midwife, teacher, social worker, psychologist, personal support worker or physiotherapist (paragraphs (a) to (m))"
   ],
   "overrides": [],
   "quote": "The Minister may forgive an amount in respect of a student loan to a borrower who meets the prescribed conditions and begins to work in an underserved rural or remote community as a (a) family physician; (b) nurse; (c) nurse practitioner; (d) early childhood educator; (e) dentist; (f) dental hygienist; (g) pharmacist; (h) midwife; (i) teacher; (j) social worker; (k) psychologist; (l) personal support worker; or (m) physiotherapist.",
@@ -665,12 +665,12 @@
   "id": "CSFA-9.2-2",
   "provision": "9.2(2)",
   "section": "9.2",
-  "kind": "definition",
+  "kind": "applicationGate",
   "actor": "the Act",
-  "statement": "The forgiveness takes effect on the prescribed day, and which day is prescribed is not encoded in this block.",
+  "statement": "A forgiveness granted under subsection 9.2(1) takes effect on the prescribed day. Carried as an application gate on subsection 9.2(1): the provision fixes when the forgiveness takes effect. The prescribed day is set by the Regulations and is not encoded.",
   "conditions": [
-   "the day is the prescribed day",
-   "which day is prescribed is not encoded in this block"
+   "the forgiveness is one granted under subsection 9.2(1)",
+   "the effective day is the prescribed day"
   ],
   "overrides": [],
   "quote": "The forgiveness takes effect on the prescribed day.",
@@ -686,10 +686,11 @@
   "section": "9.2",
   "kind": "power",
   "actor": "the Minister",
-  "statement": "For the purposes of subsection 9.2(1), the Minister may enter into an agreement with a lender for the purchase of a student loan made by the lender.",
+  "statement": "For the purposes of a forgiveness under subsection 9.2(1), the Minister may enter into an agreement with a lender to purchase a student loan that the lender made.",
   "conditions": [
    "the agreement is for the purposes of subsection 9.2(1)",
-   "the agreement is with a lender for the purchase of a student loan made by the lender"
+   "the counterparty is a lender",
+   "the agreement is for the purchase of a student loan made by that lender"
   ],
   "overrides": [],
   "quote": "For the purposes of subsection (1), the Minister may enter into an agreement with a lender for the purchase of a student loan made by the lender.",
@@ -718,7 +719,8 @@
   "amounts": [],
   "defLinks": [
    "CSFA-D-BORROWER",
-   "CSFA-D-STUDENT-LOAN"
+   "CSFA-D-STUDENT-LOAN",
+   "CSFA-D-PRESCRIBED"
   ]
  },
  {
@@ -738,7 +740,8 @@
   "amounts": [],
   "defLinks": [
    "CSFA-D-BORROWER",
-   "CSFA-D-STUDENT-LOAN"
+   "CSFA-D-STUDENT-LOAN",
+   "CSFA-D-PRESCRIBED"
   ]
  },
  {
