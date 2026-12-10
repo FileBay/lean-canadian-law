@@ -32,6 +32,22 @@
           "scope": "32 of 32 rules; 5 fields per rule (160); amounts/formula/defLinks absent from the pilot shape",
           "sourceVersion": "Criminal Code as consolidated 2026-07-22 (lims point-in-time date 2026-07-18, current-date 2026-07-21), from the justicecanada/laws-lois-xml snapshot 855cdfc (2026-11-16), fetched fresh by tools/fetch-source.sh on 2026-12-09; the pilot-cc registry entry records no sourceVersion. All 32 quotes and 14 edge-word strings verify against it (tools/rules_pilot.py checks).",
           "who": "lawyer agent, independent verification run: Grok Bot. The runner did not declare an underlying model family or version (recorded as unknown). The drafter's family is also not recorded (judgement-queue writerFamily: null), so whether this is a cross-family run cannot be established. Filed as second-reading, not cross-family-judge."
+        },
+        {
+          "layer": "second-reading",
+          "who": "lawyer agent, three blind sittings, Anthropic Claude claude-opus-5-5 (contributed run, jfparent). Filed as second-reading because the pilot's writer family is not recorded: if the pilot was drafted by a Claude model this is a same-family run; if not, it is a cross-family judgement and the layer can be relabelled.",
+          "date": "2026-12-09",
+          "sourceVersion": "Criminal Code (C-46), Justice Canada XML snapshot 855cdfc (2026-11-16), lims current-date 2026-07-21, point-in-time date 2026-07-18, English and French",
+          "scope": "32 of 32 rules, 256 of 256 fields (kind, actor, statement, conditions, amounts, formula, overrides, defLinks), each wrong or contestable verdict anchored to a verbatim phrase checked mechanically",
+          "found": "16 of 32 rules right on every field. Non-ok verdicts: kind 3 wrong; actor 2 wrong, 1 contestable; statement 5 wrong, 2 contestable; conditions 2 wrong, 1 missing; overrides 1 missing; defLinks 4 missing. Headline defects: CC-46-1 and CC-46-2 statements drop qualifying words of s. 46(1)(c) and 46(2)(b), (e), and the (b) fault element; CC-264-1 drops 'in all the circumstances'; CC-380-1 drops 'whether or not it is a false pretence' and 'whether ascertained or not'; CC-718 drops 'where necessary'; CC-25-3 and CC-34-3 are gates encoded as prohibitions; CC-8-3 kind and actor; CC-46-3 actor. 3 escalations (CC-47-3 English 'high treason or treason' against French 'haute trahison' only; CC-22-3 inclusive English against exhaustive French definition of counsel; CC-380-1B overlap of the testamentary-instrument and $5,000 tiers), 32 gap calls. No rule was changed by this run.",
+          "artifact": "verifications/pilot-cc/anthropic-claude-opus-5-5-2026-12-09.md and verifications/pilot-cc/anthropic-claude-opus-5-5-2026-12-09.json",
+          "notChecked": [
+            "Case law",
+            "Guidance divergence",
+            "Provisions outside the closure",
+            "Versions after the pinned date",
+            "Whether this run is cross-family: the pilot's writer family is not recorded"
+          ]
         }
       ]
     },
