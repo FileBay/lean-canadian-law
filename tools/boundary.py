@@ -43,8 +43,8 @@ Usage:
       --out tests/boundary/BoundaryCWB.lean \
       [--report report.json] [--open CaLaw.Rules.SomeBlock]
 
---open names an extra namespace to open, for a slice that keeps
-its rules in a namespace of its own.
+--open names the slice's own namespace when its rules are not at
+top level (a slice rendered inside `namespace CaLaw.Rules.X`).
 
 The emitted file is a test artifact. It is not imported by the
 library (CaLaw.lean) and CI does not treat it as law; run it
@@ -355,9 +355,8 @@ def main():
     ap.add_argument("--out", required=True)
     ap.add_argument("--report")
     ap.add_argument("--open", default="",
-                    help="extra namespace to open, for a slice whose "
-                         "rules live in their own namespace (for example "
-                         "CaLaw.Rules.BiaSurplusIncome)")
+                    help="namespace to open, for a slice whose rules sit "
+                         "in their own namespace (e.g. CaLaw.Rules.OasAllowance)")
     args = ap.parse_args()
 
     data = json.load(open(args.rules))
