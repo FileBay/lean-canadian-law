@@ -29,6 +29,8 @@ import CaLaw.Rules.EtaInputTaxCreditsProperties
 import CaLaw.Rules.OasAllowance
 import CaLaw.Rules.OasAllowanceProperties
 import CaLaw.Rules.BiaDischarge
+import CaLaw.Rules.BiaClaimsPriorities
+import CaLaw.Rules.BiaClaimsPrioritiesProperties
 import CaLaw.Rules.DividendsIntegration
 import CaLaw.Rules.DividendsIntegrationProperties
 import CaLaw.Rules.AntiAvoidance
