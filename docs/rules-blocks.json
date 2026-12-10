@@ -1676,6 +1676,21 @@
             "provisions outside the closure",
             "versions after the pinned date"
           ]
+        },
+        {
+          "layer": "cross-family-judge",
+          "who": "independent cross-family blind bilingual judge (3 sittings: rules 1-34, 35-68, 69-102, EN and FR; Gemini 4 Hydrogen, High + Gemini Pro advisor): Google Gemini judging an Anthropic Claude (claude-opus-5-5) encoding",
+          "date": "2026-12-10",
+          "sourceVersion": "Bankruptcy and Insolvency Act (B-3), lims pit-date 2026-06-20, src-data/laws-lois-xml snapshot 855cdfc (2026-11-16), English and French",
+          "scope": "102 of 102 rules, 816 of 816 fields (kind, actor, statement, conditions, amounts, formula, overrides, defLinks), English and French, with verbatim XML anchor verification (0 failures)",
+          "found": "87 of 102 rules right on all 8 fields (794 ok, 4 wrong, 6 missing, 12 contestable; 0 anchor failures; 5 escalations). Bilingual pass (all 102 rules): 86 agree, 13 diverge-shared-meaning, 3 diverge-escalate. Wrong (4): BIA-168.1-3.overrides (inverted subjectTo direction); BIA-170.1-2.actor (invented 'the parties'); BIA-176-1-b-X.conditions (omits consent-to-judgment and 'until ... satisfied'); BIA-178-1-a.conditions (unscoped limb 1 modifier). Missing (6): BIA-169-6.conditions (address and recipients); BIA-173-1-b.conditions (sufficiently-disclose prong); BIA-176-2.statement and BIA-176-2.conditions (earnings/income/after-acquired property scope limit); BIA-178-1.1.conditions (precondition/statute/satisfaction); BIA-178-1.1.overrides (omits 178(1) and 178(1)(h)). Disagreements with prior Google Gemini run (24 fields) documented in summary. No rules were modified by this run.",
+          "artifact": "verifications/bia-discharge/google-gemini-4-hydrogen-2026-12-10.md",
+          "notChecked": [
+            "case law",
+            "guidance divergence",
+            "provisions outside the closure",
+            "versions after the pinned date"
+          ]
         }
       ],
       "dependsOn": [
