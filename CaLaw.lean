@@ -24,6 +24,8 @@ import CaLaw.Rules.SredCredits
 import CaLaw.Rules.SredCreditsProperties
 import CaLaw.Rules.IncomeBasicsProperties
 import CaLaw.Rules.EtaChargingPlaceOfSupplyProperties
+import CaLaw.Rules.EtaInputTaxCredits
+import CaLaw.Rules.EtaInputTaxCreditsProperties
 import CaLaw.Rules.OasAllowance
 import CaLaw.Rules.OasAllowanceProperties
 import CaLaw.Rules.BiaDischarge
