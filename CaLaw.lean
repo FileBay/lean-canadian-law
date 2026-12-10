@@ -6,6 +6,8 @@ import CaLaw.Rules.CanadaWorkersBenefit
 import CaLaw.Rules.CanadaChildBenefit
 import CaLaw.Rules.CsfaForgivenessRecovery
 import CaLaw.Rules.GstHstCredit
+import CaLaw.Rules.CorpBasics
+import CaLaw.Rules.CorpBasicsProperties
 import CaLaw.Rules.OasGis
 import CaLaw.Rules.OasGeneralRecovery
 import CaLaw.Rules.EtaChargingPlaceOfSupply
