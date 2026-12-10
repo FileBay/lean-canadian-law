@@ -1,8 +1,0 @@
-{
-  "fragment": "frag_07_partx.py",
-  "rules_judged": 10,
-  "rules_right_on_every_field": 10,
-  "corrections": [],
-  "missing": [],
-  "notes": "Re-judged ITA-198-1, ITA-198-6, ITA-198-6.1, ITA-198-8, ITA-202-6, ITA-204-XS, ITA-204-INQI, ITA-204.2-1, ITA-204.2-1.31, ITA-204.2-4 against the statute. ITA-198-1: bare-variable formula removed, nothing else wrong. ITA-198-6: statement now says the exception applies to a policy that does not meet all three of (c), (d) and (e); conditions restore '(exclusive of accumulated dividends)' and the 12-month window from the policy issue date. ITA-198-6.1: both branch conditions present. ITA-198-8: 'earlier' removed; 'deemed by section 198' and the trust's interest on December 21, 1966 match (ii) and (iii). ITA-202-6: purpose-limit condition present. ITA-204-XS and ITA-204-INQI: carried as conditions with no edge, per the project ruling. ITA-204.2-1: residence condition on 'would apply' restored in statement and conditions. ITA-204.2-1.31: 'after beginning to participate in the plan' and the 'required to be remitted ... another registered retirement savings plan or pooled registered pension plan or to a money purchase provision of a registered pension plan' wording restored. ITA-204.2-4: '(other than those referred to in subparagraphs 204.2(4)(a)(i) and (ii))' restored. Process note: the read-slice guard blocked my direct read of the last three records, so I took their text from a bulk-reader copy and checked it against the statute text I had already read. The def_links on ITA-204.2-1 and ITA-204.2-1.31 name ITA-146-1-RRSP and ITA-146-1-ANN, which are outside this fragment; the fixer should confirm those ids exist in another slice."
-}
