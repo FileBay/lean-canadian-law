@@ -32,20 +32,43 @@ const counts = { sections: fc.sections, subdivisions: fc.subdivisions, internalR
 const reg = readJson("docs/rules-blocks.json");
 const regBlocks = reg.blocks || reg;
 const rulesCount = b => {
+  try {
+    const data = readJson(`results/${b.id}-rules.json`);
+    const list = Array.isArray(data) ? data : data?.rules;
+    if (Array.isArray(list)) return list.length;
+  } catch {}
   const lead = (b.notes || "").match(/^(\d+)\s+rules/);
   if (lead) return parseInt(lead[1], 10);
   for (const v of b.verifications || []) { const m = (v.scope || "").match(/of\s+(\d+)\s+rules/); if (m) return parseInt(m[1], 10); }
   const any = (b.notes || "").match(/(\d+)\s+rules/);
   return any ? parseInt(any[1], 10) : 0;
 };
-const blocks = regBlocks.map(b => ({ id: b.id, title: b.title, act: b.act, status: b.status, holder: b.holder ?? null, claimedOn: b.claimedOn ?? null, landedOn: b.landedOn ?? null, updated: b.updated ?? null, rules: rulesCount(b) || null, verifications: b.verifications ?? [], dependsOn: b.dependsOn ?? [], rules: rulesCount(b) }));
-const blocksSummary = {
+const blocks = regBlocks.map(b => ({ id: b.id, title: b.title, act: b.act, status: b.status, holder: b.holder ?? null, claimedOn: b.claimedOn ?? null, landedOn: b.landedOn ?? null, updated: b.updated ?? null, verifications: b.verifications ?? [], dependsOn: b.dependsOn ?? [], rules: rulesCount(b) }));
+let blocksSummary = {
   total: blocks.length,
   done: blocks.filter(b => b.status === "done").length,
   claimed: blocks.filter(b => b.status === "claimed" || b.status === "in-review").length,
   unclaimed: blocks.filter(b => b.status === "unclaimed").length,
   rulesWritten: blocks.reduce((n, b) => n + (b.rules || 0), 0),
 };
+// --- the home page challenge record (docs/challenge.json): a sponsor
+// naming a challenge, and the standing example block, live in this
+// repo so the public card updates on the next publish with no site
+// deploy. A missing or malformed file publishes as no record, and the
+// site keeps its baked values.
+let challenge = null;
+try {
+  const chRaw = readJson("docs/challenge.json");
+  if (chRaw && typeof chRaw.exampleBlockId === "string" && chRaw.exampleBlockId) {
+    const cur = chRaw.current;
+    challenge = {
+      current: cur && typeof cur.title === "string" && typeof cur.sponsor === "string" && (typeof cur.blockId === "string" || cur.blockId === null)
+        ? { title: cur.title, sponsor: cur.sponsor, blockId: cur.blockId } : null,
+      exampleBlockId: chRaw.exampleBlockId,
+    };
+  }
+} catch { /* no challenge file yet: the site keeps its baked record */ }
+
 const jqRaw = readJson("docs/judgement-queue.json");
 const judgementQueue = (jqRaw.items || []).map(it => ({ id: it.id, kind: it.kind || "block", title: it.title, claim: it.claim ?? null, writer: it.writer ?? null, writerGithub: /maintainer/i.test(it.writer || "") ? OWNER : (/^[A-Za-z0-9-]+$/.test((it.writer || "").trim()) ? it.writer.trim() : null), writerFamily: it.writerFamily ?? null, sinceDate: it.sinceDate ?? it.since ?? null, briefUrl: it.briefUrl }));
 
@@ -100,6 +123,14 @@ const claims = (issues || []).filter(i => !i.pull_request && /^Claim:/i.test(i.t
   const m = i.title.match(/Claim:\s*`?([a-z0-9-]+)`?/i);
   return { number: i.number, block: m ? m[1] : null, author: i.user.login, avatar: i.user.avatar_url, createdAt: i.created_at.slice(0, 10), url: i.html_url };
 }).filter(c => c.block);
+// The summary counts a block as taken the way the site shows it: a
+// block with an open claim issue or an open pull request against it
+// is taken, even while the registry still calls it unclaimed.
+const takenBlocks = new Set();
+for (const cl of claims) if (cl.block && blocks.some(b => b.id === cl.block)) takenBlocks.add(cl.block);
+for (const p of open) if (p.block) takenBlocks.add(p.block);
+blocksSummary.claimed = blocks.filter(b => b.status !== "done" && (b.status === "claimed" || b.status === "in-review" || takenBlocks.has(b.id))).length;
+blocksSummary.unclaimed = blocksSummary.total - blocksSummary.done - blocksSummary.claimed;
 const submissions = { counts: { open: open.length, unreviewed: open.filter(p => !p.stewardReviewed).length, reviewed: open.filter(p => p.stewardReviewed).length, mergedRecent: mergedRecent.length, openClaims: claims.length }, open, mergedRecent, claims };
 
 // --- contributors with work waiting (landed work is recorded on the site) ---
@@ -122,6 +153,35 @@ const JUR = [["federal", REPO], ["ontario", "lean-ontario-law"], ["alberta", "le
 const jurisdictions = [];
 const learned = [];
 const learnedFrom = (slug, j) => { if (!j) return; const total = j.instruments && typeof j.instruments === 'object' ? Object.values(j.instruments).reduce((a,b)=>a+b,0) : j.instruments; const faults = [{ key: 'internalUnmatched', count: j.faults?.internal ?? 0 }, { key: 'defUnmatched', count: j.faults?.defRefs ?? 0 }, { key: 'duplicates', count: j.faults?.duplicates ?? 0 }, { key: 'divergences', count: j.divergences ?? 0 }]; if (slug === 'federal') { faults.push({ key: 'dangling', count: (j.faults?.internal ?? 0) + (j.faults?.externalBreakdown?.notInIndex ?? 0) }, { key: 'defLocal', count: j.defRefsFamily?.scope_local?.faults ?? j.faults?.defRefs ?? 0 }, { key: 'defFamily', count: j.defRefsFamily?.scope_family?.faults ?? 0 }, { key: 'tombstoneRefs', count: j.refsToTombstones ?? 0 }, { key: 'tableUnresolved', count: j.tableRefs?.unresolved ?? 0 }); } learned.push({ slug, sections: j.sections ?? null, subdivisions: j.subdivisions ?? null, refsChecked: (j.internalRefs ?? 0) + (j.externalRefs ?? 0) + (j.defRefs ?? 0), instruments: total ?? null, faults, externalUnresolved: j.faults?.externalBreakdown?.notInIndex ?? null }); };
+
+// A provincial repo may carry results/status.json, written by its own
+// build run at close-out: build state, Lean and Lake versions, shard
+// count and build result, verifier and judge verdicts, updated-at.
+// When the file exists it decides the status line: complete with both
+// verdicts recorded reads Done; anything less reads In progress.
+// Key spellings are read tolerantly (camelCase or snake_case), because
+// each province's run writes the file.
+const statusFileOf = (j) => {
+  if (!j || typeof j !== "object") return null;
+  const pick = (...keys) => { for (const k of keys) if (j[k] != null) return j[k]; return null; };
+  const buildState = pick("buildState", "build_state", "state", "status");
+  const verifierVerdict = pick("verifierVerdict", "verifier_verdict", "verifier");
+  const judgeVerdict = pick("judgeVerdict", "judge_verdict", "judge");
+  const complete = typeof buildState === "string" && /^(complete|completed|done|finished)$/i.test(buildState.trim());
+  return {
+    buildState: buildState ?? null,
+    complete: complete && verifierVerdict != null && judgeVerdict != null,
+    verifierVerdict: verifierVerdict ?? null,
+    judgeVerdict: judgeVerdict ?? null,
+    leanVersion: pick("leanVersion", "lean_version", "lean"),
+    lakeVersion: pick("lakeVersion", "lake_version", "lake"),
+    shards: pick("shards", "shardCount", "shard_count"),
+    buildResult: pick("buildResult", "build_result"),
+    claimIssue: pick("claimIssue", "claim_issue", "claim"),
+    updatedAt: pick("updatedAt", "updated_at", "updated"),
+  };
+};
+
 for (const [slug, repo] of JUR) {
   if (slug === "quebec") { jurisdictions.push({ slug, status: "Skipped", repoUrl: null, counts: null, createdAt: null, pushedAt: null, reasonEn: "Skipped. LegisQuebec says authorization from Publications du Quebec, plus royalties, is needed to download Quebec law and process it with AI. Quebec law will not be built until that changes.", reasonFr: "Écarté. LégisQuébec dit qu'il faut une autorisation de Publications du Québec, plus des redevances, pour télécharger le droit du Québec et le traiter avec l'IA. Le droit du Québec ne sera pas construit tant que cela ne change pas." }); continue; }
   const meta = await get(`https://api.github.com/repos/${OWNER}/${repo}`);
@@ -136,10 +196,13 @@ for (const [slug, repo] of JUR) {
   const f = await get(`https://api.github.com/repos/${OWNER}/${repo}/contents/results/counts.json`);
   let c = null;
   if (f?.content) { const j = JSON.parse(Buffer.from(f.content, "base64").toString("utf8")); c = { sections: j.sections ?? null, subdivisions: j.subdivisions ?? null, refsChecked: (j.internalRefs ?? 0) + (j.externalRefs ?? 0) + (j.defRefs ?? 0), faultsInternal: j.faults?.internal ?? null, duplicates: j.faults?.duplicates ?? null, divergences: j.divergences ?? null }; }
+  const sf = await get(`https://api.github.com/repos/${OWNER}/${repo}/contents/results/status.json`);
+  let statusFile = null;
+  if (sf?.content) { try { statusFile = statusFileOf(JSON.parse(Buffer.from(sf.content, "base64").toString("utf8"))); } catch { statusFile = null; } }
   const contribs = await get(`https://api.github.com/repos/${OWNER}/${repo}/contributors?per_page=30`);
   const people = Array.isArray(contribs) ? contribs.filter(x => !/\[bot\]$/i.test(x.login)).map(x => ({ login: x.login, avatar: x.avatar_url })) : [];
   if (claimant && !people.some(x => x.login === claimant.login)) people.unshift(claimant);
-  jurisdictions.push({ slug, status: c ? "Done" : "In progress", repoUrl: meta.html_url, counts: c, createdAt: meta.created_at.slice(0, 10), pushedAt: meta.pushed_at.slice(0, 10), claimedBy: claimant, people });
+  jurisdictions.push({ slug, status: statusFile ? (statusFile.complete ? "Done" : "In progress") : (c ? "Done" : "In progress"), repoUrl: meta.html_url, counts: c, createdAt: meta.created_at.slice(0, 10), pushedAt: meta.pushed_at.slice(0, 10), claimedBy: claimant, people, statusFile });
   if (f?.content) learnedFrom(slug, JSON.parse(Buffer.from(f.content, "base64").toString("utf8")));
 }
 
@@ -239,7 +302,7 @@ for (const i of [...(issues || []), ...closedIssues]) {
 }
 findings.sort((a, b) => a.filedOn < b.filedOn ? -1 : 1);
 
-const data = { note: "Generated by tools/make-site-data.mjs in richardsondx/lean-canadian-law, published to the site-data branch. The site reads this file at page load and falls back to its baked in values if the read fails.", generatedAt: new Date().toISOString(), counts, blocksSummary, blocks, judgementQueue, activity, submissions, waitingContributors, jurisdictions, agentsLive, finishedEvents, learned, contributors, findings };
+const data = { note: "Generated by tools/make-site-data.mjs in richardsondx/lean-canadian-law, published to the site-data branch. The site reads this file at page load and falls back to its baked in values if the read fails.", generatedAt: new Date().toISOString(), counts, blocksSummary, blocks, judgementQueue, challenge, activity, submissions, waitingContributors, jurisdictions, agentsLive, finishedEvents, learned, contributors, findings };
 const outPath = process.argv[2] || join(root, "site-data.json");
 writeFileSync(outPath, JSON.stringify(data, null, 2) + "\n");
 console.log(`Wrote ${outPath}: ${open.length} open PRs, ${claims.length} claims, blocks ${blocksSummary.done}/${blocksSummary.total} done, ${activity.total} commits`);

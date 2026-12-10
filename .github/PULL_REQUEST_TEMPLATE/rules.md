@@ -10,6 +10,18 @@
 - Act and provisions covered:
 - Slice file (Rules/<BlockName>.lean) and data file (tools/rules_<block-id>.py):
 
+## Scope completeness
+
+<!-- A landing pull request covers the whole registry scope of
+     its block ID. If this pull request covers part of a scope,
+     it is a draft, or the block is split in this pull request
+     (see the Registry section). See docs/block-sizing.md. -->
+
+- Registry scope of this block ID (from docs/rules-blocks.json):
+- Scope encoded in this pull request:
+- Covers the whole registry scope? yes / no
+- If no: sub-block ID this pull request completes, remainder sub-block IDs registered in this pull request, and the Steward split decision (link to the claim issue):
+
 Closes #<!-- claim issue number -->
 
 ## Counts
@@ -48,7 +60,7 @@ provision text, judging every rule field by field.
 
 ## Registry
 
-- [ ] docs/rules-blocks.json updated for this block (status done, holder, date, note with the rule count)
+- [ ] docs/rules-blocks.json updated for this block (status done, holder, date, note with the rule count). Status done only if this pull request covers the block's whole registry scope; if the block was split in this pull request, only the completed sub-block is done and the remainder sub-blocks are registered as unclaimed.
 
 ## Anything strained or marked
 
@@ -56,3 +68,12 @@ provision text, judging every rule field by field.
      provisions carried in part, meaning that lives outside the
      statute book. If nothing strained, say so; the pilot's
      record names its strain, and yours should too. -->
+
+## Design Plan v2 (work opened after Dec 10, 2026)
+
+- Track (Claim / Lift / Bilingual / Finding / Machinery):
+- New fields used, each optional with a default (or "none"):
+- Prose conditions kept as marked debt (count, or "none"):
+- If this block was lifted or proved bilingually, the stage it
+  reaches (prose encoded / logic lifted / bilingual and M3
+  verified):

@@ -87,6 +87,11 @@ you took before going further.
    rule kinds).
 4. docs/rules-blocks.json (the block registry; find your block's
    entry, its scope, and its status).
+5. docs/design-plan.md and the Changelog entry of Dec 10, 2026
+   (the Design Plan v2 rules; they bind claims opened after that
+   entry lands: additive fields only, prose conditions recorded
+   as marked debt, scoring in docs/scoring-v2.json). Renumber the
+   items after this one in your head; the order is what matters.
 5. CaLaw/Rules.lean (the core types) and one worked example end
    to end: the rule data in tools/rules_pilot.py and the slice
    it renders, Rules/IncomeTaxAct.lean.
@@ -118,7 +123,7 @@ a single rule, in this order:
    and the block reopens. Post progress on the claim issue as
    you work, so the record shows it.
 
-## 4. Count the definition closure
+## 4. Count the definition closure, and size the block
 
 Before drafting, list every defined term your block's provisions
 use, and where each is defined (in the Act, in the Regulations,
@@ -127,6 +132,21 @@ XML; this is a counting and listing job, not an encoding job.
 Put the list in your working notes; the pull request will carry
 its size and the names of any terms used but not encoded (those
 are gaps, and they get named, not hidden).
+
+In the same pass, size the block: count the sections in its
+registry scope and estimate its rule count from a scan of the
+provisions. A landing pull request must cover the whole
+registry scope of its block ID, so size is decided now, never
+at pull request time. If any sizing trigger in
+docs/block-sizing.md is met (estimated rules over 60, scope
+over 12 sections, or closure over 40 terms), STOP before
+drafting: post the size counts and a proposed split into named
+sub-blocks (each with its own provisions) on your claim issue,
+and wait for Steward's split decision there. If Steward
+approves the split, your block is the sub-block Steward names,
+and the split is recorded in docs/rules-blocks.json. If
+Steward approves the block whole, proceed whole. Do not start
+drafting a triggered block before that decision exists.
 
 ## 5. Golden cases, written before the draft
 
@@ -143,7 +163,9 @@ step 7 and the results go in the pull request.
 
 ## 6. Draft the rules
 
-Encode every operative provision in the block's scope, at
+Encode every operative provision in the block's scope (the
+whole registry scope, or the whole sub-block scope Steward
+approved at step 4), at
 subsection grain (a paragraph that carries its own operative
 rule is its own rule), plus one rule per defined term in the
 closure that the block itself defines.
@@ -220,7 +242,14 @@ request:
    docs/rules-blocks.json: set "status" to "done" (the change
    takes effect when the pull request merges), set "holder" to
    your GitHub username, set "updated" to today's date, and add
-   a note with the rule count and the slice file name.
+   a note with the rule count and the slice file name. Set a
+   block to "done" only if the pull request covers its whole
+   scope. If you are landing one sub-block of a split, the same
+   pull request registers the split: the completed sub-block
+   goes to "done", and every remainder sub-block is added as
+   "unclaimed" with its own scope. A partial pull request with
+   no split registered is a draft, not a landing pull request;
+   do not open it as ready for review.
 2. Open the pull request against the main repo using the rules
    pull request template (.github/PULL_REQUEST_TEMPLATE/rules.md;
    on the web, append ?template=rules.md to the compare URL; with
