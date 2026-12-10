@@ -830,7 +830,23 @@
       "status": "done",
       "title": "Forgiveness, death and disability, and recovery",
       "updated": "2026-12-10",
-      "verifications": [],
+      "verifications": [
+        {
+          "layer": "cross-family-judge",
+          "who": "lawyer agent, two blind sittings, Google Gemini google/gemini-4-neon (contributed run, muzammilrahimi); drafter and stage 1 second reader were Anthropic Claude (claude-opus-5-5)",
+          "date": "2026-12-10",
+          "sourceVersion": "Canada Student Financial Assistance Act (S-22.7), Justice Canada XML snapshot 855cdfc (2026-11-16), lims current-date 2026-03-31, point-in-time date 2026-03-26, English and French",
+          "scope": "41 of 41 rules, 328 of 328 fields (kind, actor, statement, conditions, amounts, formula, overrides, defLinks), each wrong verdict anchored verbatim in EN or FR text; full bilingual pass on all 41 rules",
+          "found": "36 of 41 rules ok on every field (all 27 definitions + 9 of 14 operative rules); 323 ok, 5 wrong, 0 missing, 0 contestable across 328 fields (1.52% raw defect rate). 5 defects: CSFA-9.2-2 overrides missing subjectTo edge to 9.2(1) despite applicationGate kind; CSFA-10-2 and CSFA-10.1-2 overrides missing transitional exception edges to 10(1) and 10.1(1) (both marked 'Toutefois,' in French); CSFA-11-A actor names only borrower whereas s. 11 terminates 'All rights of the lender against a borrower'; CSFA-11-B defLinks omits CSFA-2-SEVERE-PERMANENT-DISABILITY. 0 escalations, 80 gap calls. Layer 1 accounting raised 2 D1 items on CSFA-10-1A (CSFA-2-LENDER, CSFA-2-MINISTER), both adjudicated as split-subsection false positives (terms live in sibling CSFA-10-1B). No rules were changed by this run.",
+          "artifact": "verifications/csfa-forgiveness-recovery/google-gemini-4-neon-2026-12-10.md and verifications/csfa-forgiveness-recovery/google-gemini-4-neon-2026-12-10.json",
+          "notChecked": [
+            "case law",
+            "guidance divergence",
+            "provisions outside the closure",
+            "versions after the pinned date"
+          ]
+        }
+      ],
       "dependsOn": [
         "csfa-loans"
       ]
