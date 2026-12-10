@@ -23,3 +23,5 @@ import CaLaw.Rules.EtaChargingPlaceOfSupplyProperties
 import CaLaw.Rules.OasAllowance
 import CaLaw.Rules.OasAllowanceProperties
 import CaLaw.Rules.BiaDischarge
+import CaLaw.Rules.SeniorsFamilies
+import CaLaw.Rules.SeniorsFamiliesProperties
