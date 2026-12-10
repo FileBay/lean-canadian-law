@@ -850,17 +850,38 @@
     },
     {
       "act": "Income Tax Act (I-3.3)",
-      "claimIssue": null,
-      "claimedOn": null,
-      "holder": null,
+      "boundary": "suite-passing",
+      "claimIssue": 97,
+      "claimedOn": "2026-12-10",
+      "comparators": "run-with-findings",
+      "holder": "djennings016",
       "id": "ita-international",
-      "landedOn": null,
-      "notes": "Roadmap: Machinery 3. Program-sized; may split into two blocks (new IDs) as its own decision.",
+      "landedOn": "2026-12-10",
+      "notes": "32 rules in CaLaw/Rules/International.lean (data file tools/rules_ita-international.py): Part XIII non-resident withholding (ss. 212(1), (2), (5), (5.1), (13.1), (13.2), 212.1(1), (1.1), 214(1), (3), 215(1), (6), 216(1), 217(2), 218.3(2)) and Foreign Affiliates (ss. 90(1), (6), 91(1), (4), (5), 92(1), 93(1), 95(1) FA/CFA/RTF/FAPI, 95(4) DEP/EP, 113(1)(a)/(d), (a.1), (b), (c)). Design Plan v2 stage: prose-encoded (prose conditions carried in `conditions` as marked debt). 23 override edges (5 resolved inside the block, 18 marked unencoded), 19 definition links, 11 typed formulas, 14 golden cases and 4 worked fact-pattern theorems kernel-checked by decide. Boundary suite: 49 theorems over 11 formula rules in tests/boundary/BoundaryInternational.lean, passing. Comparator audit (EN/FR): 4 C1 flags on ITA-113-1-A1 (1/2) and ITA-113-1-B (1), all adjudicated as word-literal ('one-half'/'une demie', 'one'/'l'unité') false positives (verifications/ita-international/second-reading-2026-12-10.md). Independent blind bilingual (EN/FR) second reading checked 32/32 rules (256 fields) against official EN and FR I-3.3 XML, raising 10 findings (4 errors, 3 gaps, 3 minor), all 10 sustained and fixed before commit; 11/11 typed formulas verified clean across EN and FR. Statement hash: stmt-db3056e9, from claim issue 97. Roadmap: Machinery 3.",
+      "properties": "proved",
+      "propertiesNote": "Proved over the full input range in CaLaw/Rules/InternationalProperties.lean (11 theorems, zero sorry/native_decide): s. 212(1) 25% withholding is nonneg and monotone; s. 212(2) 25% dividend tax is nonneg; s. 212(5.1) 23% acting services tax <= s. 212(1) 25% tax; s. 218.3(2) 15% tax <= s. 212(1) 25% tax; s. 212.1(1.1) cross-border surplus-strip deemed dividend is nonneg; s. 91(4) FAT deduction never exceeds grossed-up FAT and never exceeds remaining FAPI; s. 91(5) previously-taxed FAPI deduction never exceeds the net s. 92(1) ACB pool; s. 113(1)(b) taxable-surplus UFT deduction never exceeds the taxable-surplus dividend; s. 113(1)(a.1) hybrid-surplus total deduction never exceeds the hybrid-surplus dividend.",
       "scope": "Part XIII (ss. 212-218.3) and the foreign affiliate rules (ss. 90-95, 113)",
-      "status": "unclaimed",
+      "status": "done",
       "title": "International: withholding and foreign affiliates",
-      "updated": "2026-12-09",
-      "verifications": [],
+      "updated": "2026-12-10",
+      "verifications": [
+        {
+          "layer": "second-reading",
+          "who": "independent blind bilingual (EN/FR) second reader subagent (same model family as drafter); read only results/ita-international-rules.json, untruncated EN and FR I-3.3 XML text, docs/rule-shape.md, and docs/error-patterns.md",
+          "date": "2026-12-10",
+          "sourceVersion": "Income Tax Act (I-3.3), Justice Canada XML snapshot 855cdfc (lims:pit-date 2026-06-18), English and French",
+          "scope": "32 of 32 rules, 256 of 256 fields (kind, actor, conditions, statement/consequence, overrides, gaps, formula/amounts, bilingual/quote/defLinks)",
+          "found": "10 findings (4 errors: missing 212(5) exception on ITA-212-1, missing para (a.1) deeming on ITA-212-13-1, missing Part I saving on ITA-216-1, missing para (b) deeming + 53(1)(a) exception on ITA-93-1; 3 gaps; 3 minor), all 10 sustained and fixed before commit; 11/11 typed formulas verified clean across EN and FR; 4 EN/FR comparators.py C1 flags adjudicated as word-literal false positives; official XML EN/FR divergences in 212(1)(r)(i) and 92(1)(a) recorded.",
+          "artifact": "verifications/ita-international/second-reading-2026-12-10.md",
+          "notChecked": [
+            "unencoded ITA cross-references",
+            "Income Tax Regulations Part LIX and para. 214(13)(c) regulations",
+            "bilateral income tax treaties and MLI",
+            "case law (de jure control, residency, beneficial ownership)",
+            "versions after the pinned date"
+          ]
+        }
+      ],
       "dependsOn": []
     },
     {
