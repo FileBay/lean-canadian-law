@@ -29,7 +29,7 @@
 ## Verdict Summary & Defect Counts
 
 Across **32 rules (256 fields)**:
-- **14 of 32 rules** are `ok` on all 8 fields (`CC-2-MD`, `CC-2-MV`, `CC-2-IND`, `CC-8-1`, `CC-8-2`, `CC-19`, `CC-21-1`, `CC-25-1`, `CC-25-4`, `CC-34-1`, `CC-47-1`, `CC-235-1`, `CC-264-6`).
+- **13 of 32 rules** are `ok` on all 8 fields (`CC-2-MD`, `CC-2-MV`, `CC-2-IND`, `CC-8-1`, `CC-8-2`, `CC-19`, `CC-21-1`, `CC-25-1`, `CC-25-4`, `CC-34-1`, `CC-47-1`, `CC-235-1`, `CC-264-6`).
 - **Totals:** `227 ok`, **`10 wrong`**, **`13 missing`**, **`6 contestable`** (`29` non-`ok` fields total, `11.3%`).
 
 | Field | `ok` | `wrong` | `missing` | `contestable` | Non-`ok` rules |
@@ -75,7 +75,7 @@ Across **32 rules (256 fields)**:
   2. `CC-47-3` (Bilingual): EN `"high treason or treason"` vs FR `"haute trahison"` only.
   3. `CC-25-3` (`kind`): `prohibition` vs `definition`/`applicationGate` on `25(1)`.
   4. `CC-380-1B` (Statutory overlap): A testamentary instrument valued `<= $5,000` satisfies both `380(1)(a)` (`"is a testamentary instrument"`) and `380(1)(b)` (`"does not exceed five thousand dollars"`).
-- **Gap calls (26 rule-level gap entries):** Unencoded subsections within the 14 sections (`22(2)`, `25(2)`, `34(2)`, `46(4)`, `47(2)`, `47(4)`, `235(2)`, `264(2)`, `264(4)`, `264(5)`, `380(2)`); unencoded s. 2 terms used (`Act`, `bodily harm`, `Canadian Forces`, `every one`, `justice`, `military`, `offender`, `peace officer`, `person`, `property`, `provincial court judge`, `public officer`, `railway equipment`, `testamentary instrument`, `valuable security`); and external provisions (`ss. 16, 229–231, 361, 730`, Part XXIII, CCRA `s. 2(1)`, Yukon/NWT/Nunavut Acts).
+- **Gap calls (29 rule-level gap entries):** Unencoded subsections within the 14 sections (`22(2)`, `25(2)`, `34(2)`, `46(4)`, `47(2)`, `47(4)`, `235(2)`, `264(2)`, `264(4)`, `264(5)`, `380(2)`); unencoded s. 2 terms used (`Act`, `bodily harm`, `Canadian Forces`, `every one`, `justice`, `military`, `offender`, `peace officer`, `person`, `property`, `provincial court judge`, `public officer`, `railway equipment`, `testamentary instrument`, `valuable security`); and external provisions (`ss. 16, 229–231, 361, 730`, Part XXIII, CCRA `s. 2(1)`, Yukon/NWT/Nunavut Acts).
 - **Commercial / Securities intersection note:** Unencoded `s. 380(2)` (affecting the public market price of stocks, shares, merchandise, or anything offered for sale to the public) and s. 2 `"valuable security"` directly intersect with provincial Securities Acts' market-manipulation and fraud-on-the-market regimes and CBCA corporate governance/disclosure duties.
 
 ## Disagreements with Prior Runs
