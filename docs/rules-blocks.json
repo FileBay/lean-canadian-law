@@ -439,20 +439,40 @@
     },
     {
       "act": "Income Tax Act (I-3.3)",
-      "claimIssue": null,
-      "claimedOn": null,
-      "holder": null,
+      "claimIssue": 82,
+      "claimedOn": "2026-12-10",
+      "holder": "djennings016",
       "id": "ita-cca",
-      "landedOn": null,
-      "notes": "Roadmap: Businesses 2. Depends on regulation provisions; the closure count must name them.",
+      "landedOn": "2026-12-10",
+      "notes": "Roadmap: Businesses 2. 33 rules across ITA (I-3.3) ss. 13, 20(1)(a), 20(16)-(16.1) and Income Tax Regulations (C.R.C., c. 945) Part XI ss. 1100-1102 / Schedule II; 31 override edges (12 encoded, 19 unencoded), 39 definition links, 16 typed formulas (UCC, recapture, terminal loss, s. 13(7.1) net cost, 8 core Schedule II declining-balance classes, half-year/AIIP adjustment Reg 1100(2), short-year proration Reg 1100(3), rental and leasing caps Reg 1100(11)/(15)). Data in tools/rules_ita-cca.py, rendered to CaLaw/Rules/CapitalCostAllowance.lean, full-range properties in CaLaw/Rules/CapitalCostAllowanceProperties.lean. Statement hash: stmt-264e53ef, from claim issue 82.",
       "scope": "s. 20(1)(a) and the CCA system: classes in the Income Tax Regulations (Reg 1100 and Schedule II), half-year rules, recapture (s. 13) and terminal loss",
-      "status": "unclaimed",
+      "status": "done",
       "title": "Capital cost allowance",
-      "updated": "2026-12-09",
-      "verifications": [],
+      "updated": "2026-12-10",
+      "verifications": [
+        {
+          "layer": "second-reading",
+          "who": "independent blind second reading (same-family Gemini 4 Neon subagent, blind to tools/rules_ita-cca.py and drafting context)",
+          "date": "2026-12-10",
+          "sourceVersion": "Income Tax Act (I-3.3) and Income Tax Regulations (C.R.C., c. 945) from src-data/laws-lois-xml (English; EN/FR comparator check)",
+          "scope": "33 of 33 rules, 264 of 264 fields (kind, actor, statement, conditions, overrides, formula, amounts, defLinks)",
+          "found": "Pre-fix draft: 238 ok, 3 wrong, 18 missing, 5 contestable (all 16 typed formulas ok). All 3 wrong, all 18 missing, and 2 contestable fixed in the fix cycle (ITA-13-4 para (d) deemed disposition + edges + 24m/12m amounts; ITA-13-7 para (c)/(d) deemings + defLinks + 2x amount; ITA-13-26 available-for-use defLinks; ITA-13-27 para (e)-(g) summary; ITR-1100-1-A* and ITR-1100-2 UCC defLinks; ITR-1100-3 override edge; ITR-1102-1 para (f)-(l) + ,000 amount).",
+          "artifact": "verifications/ita-cca/second-reading-2026-12-10.md",
+          "notChecked": [
+            "French statutory text (beyond automated EN/FR comparators.py on all 16 typed formulas)",
+            "Layer 4 cross-family judging (awaits independent model family)",
+            "Case law and CRA administrative guidance",
+            "Provisions outside the block closure"
+          ]
+        }
+      ],
       "dependsOn": [
         "pilot-ita"
-      ]
+      ],
+      "comparators": "run-with-findings",
+      "boundary": "suite-passing",
+      "properties": "proved",
+      "propertiesNote": "Proved over the full input range in CaLaw/Rules/CapitalCostAllowanceProperties.lean (22 theorems): recapture (s. 13(1)) and terminal loss (s. 20(16)) non-negativity, monotonicity, and mutual exclusivity; s. 13(7.1) capital cost non-negativity, monotonicity in cost, and antitonicity in reductions; Reg 1100(1)(a) declining-balance claim and rate caps for all 8 encoded classes; Reg 1100(2) half-year adjustment antitonicity in net additions C; Reg 1100(3) short-year proration monotonicity in days; Reg 1100(11)/(15) rental and leasing CCA cap non-negativity."
     },
     {
       "act": "Income Tax Act (I-3.3)",
