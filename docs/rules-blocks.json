@@ -677,16 +677,16 @@
     },
     {
       "act": "Bankruptcy and Insolvency Act (B-3)",
-      "claimIssue": null,
-      "claimedOn": null,
-      "holder": null,
+      "claimIssue": 29,
+      "claimedOn": "2026-12-10",
+      "holder": "FileBay",
       "id": "bia-surplus-income",
       "landedOn": null,
-      "notes": "Roadmap: Bankruptcy and Insolvency 3. New Act added Dec 9, 2026, open for claims.",
+      "notes": "28 rules (s. 68 in full, subsection grain, and the s. 2 definition of the date of the bankruptcy), 7 override edges (3 resolved inside the block, 4 marked unencoded), 1 typed formula (surplus income: excess of total income over the standard amount). Data in tools/rules_bia-surplus-income.py, rendered to CaLaw/Rules/BiaSurplusIncome.lean; properties proved over the full input range in CaLaw/Rules/BiaSurplusIncomeProperties.lean. The Superintendent's standards (s. 68(1), set by directive) are a named gap carried as the formula input standardAmount. Comparator accounting (tools/comparators.py, English and French): 1 formula rule, 0 unaccounted, 0 flags; the formula has no literal amount, so the scan is near vacuous and nothing needed adjudicating. Boundary suite tests/boundary/BoundaryBiaSurplusIncome.lean: 2 theorems, passing; no literal threshold to generate points from, so the property file carries the formula evidence. Roadmap: Bankruptcy and Insolvency 3.",
       "scope": "s. 68 and the provisions around it in Parts V and VI: the surplus income calculation, the standards set by the Superintendent that the calculation applies, and payment into the estate",
-      "status": "unclaimed",
+      "status": "done",
       "title": "Surplus income",
-      "updated": "2026-12-09",
+      "updated": "2026-12-10",
       "verifications": []
     },
     {
