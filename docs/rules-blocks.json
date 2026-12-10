@@ -248,7 +248,23 @@
       "status": "done",
       "title": "Income basics and common deductions",
       "updated": "2026-12-10",
-      "verifications": [],
+      "verifications": [
+        {
+          "layer": "cross-family-judge",
+          "who": "independent cross-family blind bilingual judge (3 sittings: rules 1-28, 29-56, 57-84, EN and FR): Google Gemini (Antigravity; contributed run by muzammilrahimi) judging a Muse agent Moon encoding",
+          "date": "2026-12-10",
+          "sourceVersion": "Income Tax Act (I-3.3), lims pit-date 2026-06-18, src-data/laws-lois-xml snapshot 855cdfc, English and French",
+          "scope": "84 of 84 rules, 672 of 672 fields (kind, actor, statement, conditions, amounts, formula, overrides, defLinks), English and French, with verbatim XML anchor verification (0 failures)",
+          "found": "19 of 84 rules right on all 8 fields (523 ok, 24 wrong, 101 missing, 24 contestable; 0 anchor failures). Bilingual pass (all 84 rules): 67 agree, 9 diverge-shared-meaning, 8 diverge-escalate. Highlights among wrong fields: ITA-56-1U condition 3 inverts the anti-double-inclusion carve-out; ITA-56-6 condition 2 misattributes branch (a)(ii) receipt to the spouse instead of the taxpayer; ITA-8-1C turns \"(iii) ... or (iv)\" into \"total of (iii) ... and (iv)\"; ITA-6-16 statement cites s. 6(17) definitions (which apply only to ss. 6(17)-(18)); ITA-8-1F fabricates motor-vehicle/aircraft inclusions and omits exclusions (v)-(vii); ITA-8-1J asserts a non-existent interest cap inside para. 8(1)(j); ITA-60-L locates its deduction limit in s. 146 instead of subpara. 60(l)(v); ITA-60-O describes subpara. (ii) as an EI \"assessment\" instead of a Commission decision/appeal; ITA-63-2 replaces C(i)(A) with \"qualifying student\" (excluding secondary-school students); ITA-6-1E narrows non-arm's-length persons to \"related\" persons; ITA-6-1B narrows \"motor vehicle\" to \"automobile\" and omits live subpara. (ix); ITA-248-ER drops the absent-from-but-resident-in-Canada carve-out in (a)(i) and the new-residence clause in (b). Notable EN/FR divergences (diverge-escalate): ITA-248-OFFICE (FR explicitly adds municipal councillors and school commissioners to \"fonctionnaire ou cadre\"), ITA-248-ER (EN \"employed\" vs FR \"occuper un emploi\"), ITA-8-1H and ITA-8-1H1 (FR drops \"charge\"/office in operative travel clauses), ITA-56-1U (EN disjunctive \"or\" vs FR conjunctive \"et\"), ITA-60-J (EN vs FR placement of the not-previously-deducted clause), ITA-63-3-CCE (EN para. (a)(v) \"the taxpayer\" vs FR \"il\" covering supporting person). No rules were modified by this run.",
+          "artifact": "verifications/ita-income-basics/google-gemini-2026-12-10.md",
+          "notChecked": [
+            "case law",
+            "guidance divergence (CRA Folios / Interpretation Bulletins)",
+            "provisions outside the closure",
+            "versions after the pinned date"
+          ]
+        }
+      ],
       "dependsOn": [
         "pilot-ita"
       ]
