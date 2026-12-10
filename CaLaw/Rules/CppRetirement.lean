@@ -7,9 +7,16 @@
 -/
 import CaLaw.Rules
 
+set_option maxRecDepth 8192
+set_option maxHeartbeats 0
+
 namespace CaLaw.Rules.CppRetirement
 
 open CaLaw.Rules
+
+def sectionLabels : List String := ["1", "2", "3", "4", "4.1", "5", "6", "7", "8", "9", "10", "11", "11.1", "11.2", "12", "13", "14", "14.1", "15", "15.1", "15.2", "15.3", "16", "17", "17.1", "18", "18.1", "19", "20", "21", "21.01", "21.1", "22", "23", "24", "25", "26", "26.1", "27", "27.1", "27.2", "27.3", "28", "29", "30", "31", "32", "33", "34", "35", "36", "37", "38", "39", "40", "41", "42", "43", "44", "44.1", "44.2", "45", "46", "47", "48", "48.1", "48.2", "49", "49.1", "49.2", "50", "50.1", "50.2", "51", "51.1", "51.2", "51.3", "52", "52.1", "52.2", "53", "53.1", "53.2", "53.3", "53.4", "53.5", "53.6", "54", "54.1", "54.2", "55", "55.1", "55.11", "55.2", "55.3", "56", "57", "58", "59", "59.1", "59.2", "60", "61", "62", "63", "63.1", "64", "65", "65.1", "66", "66.1", "67", "68", "68.1", "69", "70", "70.01", "70.02", "70.1", "71", "72", "73", "74", "75", "76", "76.1", "76.2", "77", "78", "78.1", "78.2", "79", "79.1", "79.2", "80", "80.1", "81", "82", "83", "84", "85", "86", "86.1", "87", "88", "89", "90", "90.1", "90.2", "91", "92", "93", "94", "95", "96", "97", "98", "99", "100", "101", "102", "103", "104", "104.01", "104.02", "104.03", "104.04", "104.05", "104.06", "104.07", "104.08", "104.09", "104.1", "104.101", "104.102", "104.11", "105", "106", "107", "107.1", "108", "108.1", "108.2", "108.3", "109", "110", "111", "111.1", "112", "113", "113.1", "114", "115", "116", "117", "118"]
+
+def definitionIds : List String := ["CPP-45-1", "CPP-46-1", "CPP-46-2", "CPP-46-3", "CPP-46-3-1", "CPP-46-4", "CPP-46-6", "CPP-47", "CPP-48-1", "CPP-48p1", "CPP-48p2", "CPP-49", "CPP-49p1", "CPP-49p2", "CPP-50", "CPP-50p1", "CPP-50p2", "CPP-51-1", "CPP-67-1", "CPP-67-2", "CPP-67-3-1", "CPP-67-4"]
 def rule_CPP_44_1 : Rule := {
   id := "CPP-44-1"
   provision := "44(1)"
@@ -586,40 +593,26 @@ def rule_CPP_68 : Rule := {
   quote := "Subject to this Act, a retirement pension shall continue to be paid during the lifetime of the beneficiary, and shall cease with the payment for the month in which the beneficiary dies."
 }
 
-def cppRetirementRules : List Rule := [
-  rule_CPP_44_1,
-  rule_CPP_45_1,
-  rule_CPP_45_2,
-  rule_CPP_46_1,
-  rule_CPP_46_2,
-  rule_CPP_46_3,
-  rule_CPP_46_3_1,
-  rule_CPP_46_4,
-  rule_CPP_46_6,
-  rule_CPP_46_7,
-  rule_CPP_46_8,
-  rule_CPP_47,
-  rule_CPP_48_1,
-  rule_CPP_48_2,
-  rule_CPP_48p1,
-  rule_CPP_48p2,
-  rule_CPP_49,
-  rule_CPP_49p1,
-  rule_CPP_49p2,
-  rule_CPP_50,
-  rule_CPP_50p1,
-  rule_CPP_50p2,
-  rule_CPP_51_1,
-  rule_CPP_60_1,
-  rule_CPP_60_2,
-  rule_CPP_65_1,
-  rule_CPP_66p1_1,
-  rule_CPP_67_1,
-  rule_CPP_67_2,
-  rule_CPP_67_3_1,
-  rule_CPP_67_4,
-  rule_CPP_68,
-]
+def rules : List Rule := [rule_CPP_44_1, rule_CPP_45_1, rule_CPP_45_2, rule_CPP_46_1, rule_CPP_46_2, rule_CPP_46_3, rule_CPP_46_3_1, rule_CPP_46_4, rule_CPP_46_6, rule_CPP_46_7, rule_CPP_46_8, rule_CPP_47, rule_CPP_48_1, rule_CPP_48_2, rule_CPP_48p1, rule_CPP_48p2, rule_CPP_49, rule_CPP_49p1, rule_CPP_49p2, rule_CPP_50, rule_CPP_50p1, rule_CPP_50p2, rule_CPP_51_1, rule_CPP_60_1, rule_CPP_60_2, rule_CPP_65_1, rule_CPP_66p1_1, rule_CPP_67_1, rule_CPP_67_2, rule_CPP_67_3_1, rule_CPP_67_4, rule_CPP_68]
+
+def cppRetirementRules : List Rule := rules
+
+theorem ids_unique : idsUnique rules = true := by decide
+theorem sections_exist : sectionsExist sectionLabels rules = true := by decide
+theorem provisions_match_sections : provisionsMatchSections rules = true := by decide
+theorem quotes_present : quotesPresent rules = true := by decide
+theorem overrides_resolve : overridesResolve rules = true := by decide
+theorem def_links_resolve : defLinksResolve definitionIds rules = true := by decide
+theorem combo_edge_1 : edgeExists rules "CPP-44-1" "60(1)" .subjectTo = true := by decide
+theorem combo_edge_2 : edgeExists rules "CPP-44-1" "46(1)" .subjectTo = true := by decide
+theorem combo_edge_3 : edgeExists rules "CPP-44-1" "67(3.1)" .subjectTo = true := by decide
+theorem combo_edge_4 : edgeExists rules "CPP-46-1" "46(2)" .subjectTo = true := by decide
+theorem combo_edge_5 : edgeExists rules "CPP-46-1" "46(3)" .subjectTo = true := by decide
+theorem combo_edge_6 : edgeExists rules "CPP-46-1" "46(3.1)" .subjectTo = true := by decide
+theorem combo_edge_7 : edgeExists rules "CPP-46-1" "46(4)" .subjectTo = true := by decide
+theorem combo_edge_8 : edgeExists rules "CPP-46-1" "46(6)" .subjectTo = true := by decide
+theorem combo_edge_9 : edgeExists rules "CPP-46-2" "46(3.1)" .subjectTo = true := by decide
+theorem combo_edge_10 : edgeExists rules "CPP-46-2" "46(3)" .subjectTo = true := by decide
 
 /-! ## Golden cases and worked fact-pattern theorems (kernel-checked by decide) -/
 
