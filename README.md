@@ -549,9 +549,9 @@ route the pilot pointed to: a machine-drafted first pass with
 a full independent second reading. The regime is the Canada
 Workers Benefit (Income Tax Act ss. 122.7, 122.71 and
 122.72), closed over the definitions it uses in ss. 122.6,
-118.6(1) and 252: 41 rules over 33 provisions, the benefit
+118.6(1) and 252: 42 rules over 33 provisions, the benefit
 formulas as typed expressions over exact amounts, 36
-override edges and 88 definition links, in
+override edges and 91 definition links, in
 [CaLaw/Rules/CanadaWorkersBenefit.lean](CaLaw/Rules/CanadaWorkersBenefit.lean).
 The core gained the two rule kinds the pilot found missing
 (application gates and savings), the typed formula field,
