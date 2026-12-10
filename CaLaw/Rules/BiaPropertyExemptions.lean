@@ -12,7 +12,7 @@ open CaLaw.Rules
 
 def sectionLabels : List String := ["1", "2", "2.1", "2.2", "3", "4", "4.1", "4.2", "5", "6", "7", "8", "9", "10", "11", "11.1", "12", "13", "13.1", "13.2", "13.3", "13.4", "13.5", "13.6", "14", "14.01", "14.02", "14.03", "14.04", "14.05", "14.06", "14.07", "14.08", "14.09", "14.1", "15", "15.1", "16", "17", "18", "19", "20", "21", "22", "23", "24", "25", "26", "27", "28", "29", "30", "31", "32", "33", "34", "35", "36", "37", "38", "39", "40", "41", "42", "43", "44", "45", "46", "47", "47.1", "47.2", "48", "49", "50", "50.1", "50.2", "50.3", "50.4", "50.5", "50.6", "51", "52", "53", "54", "54.1", "55", "56", "57", "57.1", "58", "59", "60", "61", "62", "62.1", "63", "64", "64.1", "64.2", "65", "65.1", "65.11", "65.12", "65.13", "65.2", "65.21", "65.22", "65.3", "66", "66.11", "66.12", "66.13", "66.14", "66.15", "66.16", "66.17", "66.18", "66.19", "66.2", "66.21", "66.22", "66.23", "66.24", "66.25", "66.251", "66.26", "66.27", "66.28", "66.29", "66.3", "66.31", "66.32", "66.33", "66.34", "66.35", "66.36", "66.37", "66.38", "66.39", "66.4", "67", "68", "68.1", "69", "69.1", "69.2", "69.3", "69.31", "69.4", "69.41", "69.42", "69.5", "69.6", "70", "71", "72", "72.1", "73", "74", "75", "76", "77", "78", "79", "80", "81", "81.1", "81.2", "81.3", "81.4", "81.5", "81.6", "81.7", "82", "83", "84", "84.1", "84.2", "85", "86", "87", "88", "89", "90", "91", "92", "93", "94", "95", "96", "97", "98", "98.1", "99", "100", "101", "101.1", "101.2", "102", "103", "104", "105", "106", "107", "108", "109", "110", "111", "112", "113", "114", "115", "115.1", "116", "117", "118", "119", "120", "121", "122", "123", "124", "125", "126", "127", "128", "129", "130", "131", "132", "133", "134", "135", "136", "137", "138", "139", "140", "140.1", "141", "142", "143", "144", "145", "146", "147", "148", "149", "150", "151", "152", "153", "154", "155", "156", "156.1", "157", "157.1", "158", "159", "160", "161", "162", "163", "164", "165", "166", "167", "168", "168.1", "168.2", "169", "170", "170.1", "171", "172", "172.1", "173", "174", "175", "176", "177", "178", "179", "180", "181", "182", "183", "184", "185", "186", "187", "188", "189", "190", "191", "192", "193", "194", "195", "196", "197", "198", "199", "200", "201", "202", "203", "203.1", "203.2", "204", "204.1", "204.2", "204.3", "205", "206", "207", "208", "209", "210", "211", "212", "213", "214", "215", "215.1", "216", "217", "218", "219", "220", "221", "222", "223", "224", "225", "226", "227", "228", "229", "230", "231", "232", "233", "234", "235", "236", "237", "238", "239", "239.1", "239.2", "240", "241", "242", "243", "244", "245", "246", "246.1", "247", "248", "249", "250", "251", "252", "253", "254", "255", "256", "257", "258", "259", "260", "261", "262", "263", "264", "265", "266", "267", "268", "269", "270", "271", "272", "273", "274", "275", "276", "277", "278", "279", "280", "281", "282", "283", "284", "285"]
 
-def definitionIds : List String := ["BIA-67-1", "BIA-67-1-c", "BIA-67-1-d", "BIA-67-2", "BIA-67-3", "BIA-67-3-a", "BIA-67-3-b", "BIA-68.1-1", "BIA-68.1-2", "BIA-69-1", "BIA-69-3", "BIA-69.1-1", "BIA-69.1-3", "BIA-69.1-4", "BIA-69.3-1.1", "BIA-69.31-3", "BIA-69.5", "BIA-69.6-1", "BIA-70-1", "BIA-71", "BIA-72-1", "BIA-73-1", "BIA-74-2", "BIA-75", "BIA-77-2", "BIA-81-3", "BIA-81-6", "BIA-81.1-2", "BIA-81.1-4", "BIA-81.1-5", "BIA-81.1-6", "BIA-81.1-9", "BIA-81.1-11", "BIA-81.1-12-PSR", "BIA-81.1-12-R", "BIA-81.2-1", "BIA-81.2-2-AQUACULTURE", "BIA-81.2-2-AQOP", "BIA-81.2-2-AQUACULTURIST", "BIA-81.2-2-APA", "BIA-81.2-2-FARM", "BIA-81.2-2-FARMER", "BIA-81.2-2-FISH", "BIA-81.2-2-FISHERMAN", "BIA-81.2-2-FISHING", "BIA-81.2-2-PAGR", "BIA-81.2-2-PAQ", "BIA-81.2-2-PSEA", "BIA-81.2-3", "BIA-81.2-4", "BIA-81.2-5", "BIA-81.3-1", "BIA-81.3-2", "BIA-81.3-3", "BIA-81.3-4", "BIA-81.3-9-COMP", "BIA-81.3-9-R", "BIA-81.4-1", "BIA-81.4-2", "BIA-81.4-3", "BIA-81.4-4", "BIA-81.4-9-COMP", "BIA-81.4-9-PSR", "BIA-81.4-9-R", "BIA-81.5-1", "BIA-81.5-2", "BIA-81.6-1", "BIA-81.6-2", "BIA-81.6-4-PSR", "BIA-81.6-4-R", "BIA-81.7-1", "BIA-81.7-2", "BIA-81.7-5", "BIA-81.7-6", "BIA-81.7-7-PFV", "BIA-81.7-7-POS", "BIA-81.7-7-R", "BIA-81.7-7-STR", "BIA-83-1", "BIA-83-1-a", "BIA-83-1-b", "BIA-83-1-c", "BIA-83-2-c", "BIA-84", "BIA-84.2-4", "BIA-84.2-9", "BIA-85-1", "BIA-86-1", "BIA-86-3", "BIA-87-1", "BIA-87-2", "BIA-95-1-a", "BIA-95-1-b", "BIA-95-2", "BIA-95-2.1", "BIA-95-3-CH", "BIA-95-3-CM", "BIA-95-3-CREDITOR", "BIA-95-3-MD", "BIA-96-1-a", "BIA-96-1-b", "BIA-96-3", "BIA-97-1", "BIA-97-2", "BIA-97-3", "BIA-98-1", "BIA-98-4", "BIA-98.1-1", "BIA-98.1-4", "BIA-99-1", "BIA-99-2", "BIA-101-4", "BIA-101-5", "BIA-101-5.1", "BIA-101-6", "BIA-101.1-1", "BIA-101.1-2", "BIA-101.1-3"]
+def definitionIds : List String := ["BIA-67-1", "BIA-67-1-c", "BIA-67-1-d", "BIA-67-2", "BIA-67-3", "BIA-67-3-a", "BIA-67-3-b", "BIA-68.1-1", "BIA-68.1-2", "BIA-69-3", "BIA-69.1-3", "BIA-69.1-4", "BIA-69.3-1.1", "BIA-69.31-3", "BIA-69.6-1", "BIA-70-1", "BIA-71", "BIA-73-1", "BIA-74-2", "BIA-75", "BIA-77-2", "BIA-81-3", "BIA-81-6", "BIA-81.1-2", "BIA-81.1-4", "BIA-81.1-5", "BIA-81.1-6", "BIA-81.1-12-PSR", "BIA-81.1-12-R", "BIA-81.2-1", "BIA-81.2-2-AQUACULTURE", "BIA-81.2-2-AQOP", "BIA-81.2-2-AQUACULTURIST", "BIA-81.2-2-APA", "BIA-81.2-2-FARM", "BIA-81.2-2-FARMER", "BIA-81.2-2-FISH", "BIA-81.2-2-FISHERMAN", "BIA-81.2-2-FISHING", "BIA-81.2-2-PAGR", "BIA-81.2-2-PAQ", "BIA-81.2-2-PSEA", "BIA-81.2-3", "BIA-81.2-4", "BIA-81.3-1", "BIA-81.3-2", "BIA-81.3-3", "BIA-81.3-4", "BIA-81.3-9-COMP", "BIA-81.3-9-R", "BIA-81.4-1", "BIA-81.4-2", "BIA-81.4-3", "BIA-81.4-4", "BIA-81.4-9-COMP", "BIA-81.4-9-PSR", "BIA-81.4-9-R", "BIA-81.5-1", "BIA-81.5-2", "BIA-81.6-1", "BIA-81.6-2", "BIA-81.6-4-PSR", "BIA-81.6-4-R", "BIA-81.7-1", "BIA-81.7-2", "BIA-81.7-6", "BIA-81.7-7-PFV", "BIA-81.7-7-POS", "BIA-81.7-7-R", "BIA-81.7-7-STR", "BIA-83-1-a", "BIA-83-1-b", "BIA-83-1-c", "BIA-83-2-c", "BIA-84", "BIA-84.2-4", "BIA-84.2-9", "BIA-85-1", "BIA-86-1", "BIA-87-1", "BIA-87-2", "BIA-95-1-a", "BIA-95-1-b", "BIA-95-2", "BIA-95-2.1", "BIA-95-3-CH", "BIA-95-3-CM", "BIA-95-3-CREDITOR", "BIA-95-3-MD", "BIA-96-1-a", "BIA-96-1-b", "BIA-96-3", "BIA-97-1", "BIA-97-2", "BIA-97-3", "BIA-98-1", "BIA-98-4", "BIA-98.1-1", "BIA-98.1-4", "BIA-99-1", "BIA-99-2", "BIA-101-5", "BIA-101-5.1", "BIA-101-6", "BIA-101.1-2", "BIA-101.1-3"]
 
 def rule_BIA_67_1 : Rule :=
   { id := "BIA-67-1",
@@ -261,9 +261,9 @@ def rule_BIA_69_1 : Rule :=
   { id := "BIA-69-1",
     provision := "69(1)",
     sectionLabel := "69",
-    kind := .definition,
+    kind := .applicationGate,
     actor := "the Act",
-    statement := "On the filing of a notice of intention under section 50.4 by an insolvent person, the stays in paragraphs (a) to (d) apply. The stay runs from the filing of a notice of intention under section 50.4 until a proposal is filed under subsection 62(1) or the insolvent person becomes bankrupt. Carried as a definition of the stay's reach (an application-gate provision with no kind of its own); each paragraph is its own rule.",
+    statement := "On the filing of a notice of intention under section 50.4 by an insolvent person, the stays in paragraphs (a) to (d) apply. The stay runs from the filing of a notice of intention under section 50.4 until a proposal is filed under subsection 62(1) or the insolvent person becomes bankrupt. Each paragraph is its own rule.",
     conditions := ["A notice of intention under section 50.4 has been filed by an insolvent person", "No proposal has yet been filed under subsection 62(1) and the insolvent person is not bankrupt"],
     overrides := [
       { kind := .subjectTo, target := "69(2)", targetEncoded := false, words := "Subject to subsections (2) and (3) and sections 69.4, 69.5 and 69.6", note := "The stay yields to the limits in 69(2) and 69(3), the court's power to lift it (69.4), provincial legislation (69.5) and the regulatory-body rule (69.6)." },
@@ -402,9 +402,9 @@ def rule_BIA_69_1_1 : Rule :=
   { id := "BIA-69.1-1",
     provision := "69.1(1)",
     sectionLabel := "69.1",
-    kind := .definition,
+    kind := .applicationGate,
     actor := "the Act",
-    statement := "On the filing of a proposal under subsection 62(1) in respect of an insolvent person, the stays in paragraphs (a) to (d) apply. Carried as a definition of the stay's reach; each paragraph is its own rule.",
+    statement := "On the filing of a proposal under subsection 62(1) in respect of an insolvent person, the stays in paragraphs (a) to (d) apply. Each paragraph is its own rule.",
     conditions := ["A proposal under subsection 62(1) has been filed in respect of an insolvent person"],
     overrides := [
       { kind := .subjectTo, target := "69.1(2)", targetEncoded := false, words := "Subject to subsections (2) to (6) and sections 69.4, 69.5 and 69.6", note := "The stay yields to 69.1(2) to (6), 69.4, 69.5 and 69.6." },
@@ -920,9 +920,9 @@ def rule_BIA_69_5 : Rule :=
   { id := "BIA-69.5",
     provision := "69.5",
     sectionLabel := "69.5",
-    kind := .definition,
+    kind := .saving,
     actor := "the Act",
-    statement := "Apart from the Crown stays in 69(1)(c) and (d) and 69.1(1)(c) and (d), sections 69 to 69.3 do not affect a provincial provision similar to or referring to ITA 224(1.2) that collects withheld income-tax-like sums or CPP-like contributions, and such a provision is deemed to have the same effect and scope against any creditor, however secured, as ITA 224(1.2) or CPP 23(2). Recorded as a saving (no saving kind exists yet). ITA 224(1.2) and the CPP and EI Act collection provisions are outside the Act and not encoded.",
+    statement := "Apart from the Crown stays in 69(1)(c) and (d) and 69.1(1)(c) and (d), sections 69 to 69.3 do not affect a provincial provision similar to or referring to ITA 224(1.2) that collects withheld income-tax-like sums or CPP-like contributions, and such a provision is deemed to have the same effect and scope against any creditor, however secured, as ITA 224(1.2) or CPP 23(2). ITA 224(1.2) and the CPP and EI Act collection provisions are outside the Act and not encoded.",
     conditions := ["The provincial provision has a similar purpose to ITA 224(1.2) or refers to it", "The sum is a withheld income-tax-like amount, or is of the same nature as a CPP contribution under a provincial pension plan (either)"],
     overrides := [
       { kind := .exception, target := "provincial garnishment provisions similar to ITA 224(1.2)", targetEncoded := false, words := "sections 69 to 69.3 do not affect the operation of any provision of provincial legislation", note := "A saving: the stays leave these provincial provisions intact." },
@@ -1050,7 +1050,7 @@ def rule_BIA_72_1 : Rule :=
   { id := "BIA-72-1",
     provision := "72(1)",
     sectionLabel := "72",
-    kind := .definition,
+    kind := .saving,
     actor := "the Act",
     statement := "The Act does not abrogate or supersede the substantive provisions of any other law relating to property and civil rights that are not in conflict with it, and the trustee may use all rights and remedies under that law in addition to those under the Act.",
     conditions := ["The other law relates to property and civil rights", "It is not in conflict with this Act"],
@@ -1516,7 +1516,7 @@ def rule_BIA_81_1_9 : Rule :=
   { id := "BIA-81.1-9",
     provision := "81.1(9)",
     sectionLabel := "81.1",
-    kind := .definition,
+    kind := .saving,
     actor := "the Act",
     statement := "Subsections 81.1(7) and (8) do not stop anyone exercising a right under 34(1) or section 37 (outside the block). A saving.",
     conditions := ["The right is one under subsection 34(1) or section 37"],
@@ -1546,12 +1546,12 @@ def rule_BIA_81_1_11 : Rule :=
   { id := "BIA-81.1-11",
     provision := "81.1(11)",
     sectionLabel := "81.1",
-    kind := .definition,
+    kind := .saving,
     actor := "the Act",
     statement := "Section 81.1 does not stop a supplier exercising any right under provincial law. A saving.",
     conditions := ["The right arises under the law of a province"],
     overrides := [
-      { kind := .exception, target := "the law of a province", targetEncoded := false, words := "Nothing in this section precludes a supplier from exercising any right", note := "A saving of provincial rights (no saving kind exists yet)." },
+      { kind := .exception, target := "the law of a province", targetEncoded := false, words := "Nothing in this section precludes a supplier from exercising any right", note := "A saving of provincial rights." },
     ],
     quote := "Nothing in this section precludes a supplier from exercising any right that the supplier may have under the law of a province.",
     formula := none,
@@ -1805,12 +1805,12 @@ def rule_BIA_81_2_5 : Rule :=
   { id := "BIA-81.2-5",
     provision := "81.2(5)",
     sectionLabel := "81.2",
-    kind := .definition,
+    kind := .saving,
     actor := "the Act",
     statement := "Section 81.2 does not stop a farmer, fisherman or aquaculturist from exercising (a) the right to repossess under 81.1 or (b) any right under provincial law. A saving.",
     conditions := ["The right is under section 81.1 or the law of a province"],
     overrides := [
-      { kind := .exception, target := "81.1(1)", targetEncoded := true, words := "Nothing in this section precludes a farmer, fisherman or aquaculturist from exercising", note := "A saving of the 81.1 repossession right and of provincial rights (no saving kind exists yet)." },
+      { kind := .exception, target := "81.1(1)", targetEncoded := true, words := "Nothing in this section precludes a farmer, fisherman or aquaculturist from exercising", note := "A saving of the 81.1 repossession right and of provincial rights." },
       { kind := .exception, target := "the law of a province", targetEncoded := false, words := "Nothing in this section precludes a farmer, fisherman or aquaculturist from exercising", note := "" },
     ],
     quote := "Nothing in this section precludes a farmer, fisherman or aquaculturist from exercising",
@@ -2311,12 +2311,12 @@ def rule_BIA_81_7_5 : Rule :=
   { id := "BIA-81.7-5",
     provision := "81.7(5)",
     sectionLabel := "81.7",
-    kind := .definition,
+    kind := .saving,
     actor := "the Act",
     statement := "Subsections 81.7(3) and (4) do not stop anyone exercising a right under 34(1) or section 37. A saving.",
     conditions := ["The right is one under subsection 34(1) or section 37"],
     overrides := [
-      { kind := .exception, target := "34(1) or section 37", targetEncoded := false, words := "precludes a person from exercising any right that the person may have under subsection 34(1) or section 37", note := "A saving (no saving kind exists yet)." },
+      { kind := .exception, target := "34(1) or section 37", targetEncoded := false, words := "precludes a person from exercising any right that the person may have under subsection 34(1) or section 37", note := "A saving." },
     ],
     quote := "precludes a person from exercising any right that the person may have under subsection 34(1) or section 37.",
     formula := none,
@@ -2427,9 +2427,9 @@ def rule_BIA_83_1 : Rule :=
   { id := "BIA-83-1",
     provision := "83(1)",
     sectionLabel := "83",
-    kind := .definition,
+    kind := .applicationGate,
     actor := "the Act",
-    statement := "Despite anything in this or any other statute, the author's manuscripts and any copyright or interest in a copyright assigned to a publisher, printer, firm or person who becomes bankrupt are dealt with as paragraphs (a) to (c) provide. Carried as a definition of their reach; each paragraph is its own rule.",
+    statement := "Despite anything in this or any other statute, the author's manuscripts and any copyright or interest in a copyright assigned to a publisher, printer, firm or person who becomes bankrupt are dealt with as paragraphs (a) to (c) provide. Each paragraph is its own rule.",
     conditions := ["The manuscripts or copyright were assigned, in whole or in part, to the publisher, printer, firm or person becoming bankrupt"],
     overrides := [
       { kind := .notwithstanding, target := "anything in this Act or in any other statute", targetEncoded := false, words := "Notwithstanding anything in this Act or in any other statute", note := "Overrides the vesting in the trustee (s. 71) for authors' rights." },
@@ -2884,7 +2884,7 @@ def rule_BIA_86_3 : Rule :=
   { id := "BIA-86-3",
     provision := "86(3)",
     sectionLabel := "86",
-    kind := .definition,
+    kind := .saving,
     actor := "the Act",
     statement := "86(1) does not affect (a) ITA 224(1.2) and (1.3), (b) CPP and EI Act provisions referring to ITA 224(1.2), or (c) similar provincial provisions for withheld income-tax-like sums or CPP-like contributions, which are deemed to have the same effect against any creditor, however secured, as ITA 224(1.2) or CPP 23(2). A saving. ITA 224(1.2) and the CPP and EI Act collection provisions are outside the Act and not encoded.",
     conditions := ["The provision is one listed in paragraphs (a) to (c)"],
@@ -3061,11 +3061,11 @@ def rule_BIA_96_1 : Rule :=
     sectionLabel := "96",
     kind := .power,
     actor := "court",
-    statement := "On the trustee's application, the court may declare a transfer at undervalue void as against the trustee (in Quebec, not opposable), or order a party to it or any person privy to it, or all of them, to pay the estate the difference between the value of the consideration received by the debtor and the value of the consideration given by the debtor, if paragraph (a) or (b) is met. The payment measure is typed as excess(given, received): for a transfer at undervalue the consideration given exceeds the consideration received, so the difference is given minus received; the text names the two values in the other order. Transfer at undervalue (s. 2) is not encoded.",
+    statement := "On the trustee's application, the court may declare a transfer at undervalue void as against the trustee (in Quebec, not opposable), or order a party to it or any person privy to it, or all of them, to pay the estate the difference between the value of the consideration received by the debtor and the value of the consideration given by the debtor, if paragraph (a) or (b) is met. The payment measure is typed as given minus received, with no floor: the rule applies only to a transfer at undervalue, where the consideration given exceeds the consideration received, so the difference is positive and the text carries no floor words; the text names the two values in the other order. Transfer at undervalue (s. 2) is not encoded.",
     conditions := ["Application by the trustee", "The transaction is a transfer at undervalue", "Paragraph (a) or (b) is met"],
     overrides := [],
     quote := "pay to the estate the difference between the value of the consideration received by the debtor and the value of the consideration given by the debtor",
-    formula := some (Expr.excess (Expr.var "considerationGiven") (Expr.var "considerationReceived")),
+    formula := some (Expr.sub (Expr.var "considerationGiven") (Expr.var "considerationReceived")),
     amounts := [],
     defLinks := ["BIA-96-3"] }
 
@@ -3432,12 +3432,12 @@ def rule_BIA_101_4 : Rule :=
   { id := "BIA-101-4",
     provision := "101(4)",
     sectionLabel := "101",
-    kind := .definition,
+    kind := .saving,
     actor := "the Act",
     statement := "Section 101 does not affect any right of the directors, under the governing corporate law, to recover from a shareholder a dividend or redemption or purchase price paid while insolvent or that rendered the corporation insolvent. A saving.",
     conditions := ["The right arises under the law governing the corporation"],
     overrides := [
-      { kind := .exception, target := "the directors' recovery rights under corporate law", targetEncoded := false, words := "Nothing in this section shall be construed to affect any right", note := "A saving (no saving kind exists yet)." },
+      { kind := .exception, target := "the directors' recovery rights under corporate law", targetEncoded := false, words := "Nothing in this section shall be construed to affect any right", note := "A saving." },
     ],
     quote := "Nothing in this section shall be construed to affect any right, under any applicable law governing the operation of the corporation, of the directors to recover from a shareholder",
     formula := none,
@@ -3490,7 +3490,7 @@ def rule_BIA_101_1_1 : Rule :=
   { id := "BIA-101.1-1",
     provision := "101.1(1)",
     sectionLabel := "101.1",
-    kind := .definition,
+    kind := .applicationGate,
     actor := "the Act",
     statement := "Sections 95 to 101 apply, with the necessary modifications, to a Division I proposal unless the proposal provides otherwise.",
     conditions := ["The proposal is made under Division I of Part III", "The proposal does not provide otherwise"],
@@ -3589,6 +3589,6 @@ theorem golden_one_over_cap : amountEq (wageSecured (d 2001) (d 0)) (d 2000) = t
 theorem golden_undervalue_difference : amountEq (undervalueOrder (d 100000) (d 40000)) (d 60000) = true := by decide
 
 theorem combo_receivership_matches_bankruptcy : amountEq (wageSecuredReceivership (d 3000) (d 500)) (wageSecured (d 3000) (d 500)) = true := by decide
-theorem combo_no_order_without_undervalue : amountEq (undervalueOrder (d 40000) (d 100000)) (d 0) = true := by decide
+theorem combo_one_dollar_undervalue : amountEq (undervalueOrder (d 40001) (d 40000)) (d 1) = true := by decide
 
 end CaLaw.Rules.BiaPropertyExemptions

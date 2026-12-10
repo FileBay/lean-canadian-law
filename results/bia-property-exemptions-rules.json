@@ -378,9 +378,9 @@
   "id": "BIA-69-1",
   "provision": "69(1)",
   "section": "69",
-  "kind": "definition",
+  "kind": "applicationGate",
   "actor": "the Act",
-  "statement": "On the filing of a notice of intention under section 50.4 by an insolvent person, the stays in paragraphs (a) to (d) apply. The stay runs from the filing of a notice of intention under section 50.4 until a proposal is filed under subsection 62(1) or the insolvent person becomes bankrupt. Carried as a definition of the stay's reach (an application-gate provision with no kind of its own); each paragraph is its own rule.",
+  "statement": "On the filing of a notice of intention under section 50.4 by an insolvent person, the stays in paragraphs (a) to (d) apply. The stay runs from the filing of a notice of intention under section 50.4 until a proposal is filed under subsection 62(1) or the insolvent person becomes bankrupt. Each paragraph is its own rule.",
   "conditions": [
    "A notice of intention under section 50.4 has been filed by an insolvent person",
    "No proposal has yet been filed under subsection 62(1) and the insolvent person is not bankrupt"
@@ -609,9 +609,9 @@
   "id": "BIA-69.1-1",
   "provision": "69.1(1)",
   "section": "69.1",
-  "kind": "definition",
+  "kind": "applicationGate",
   "actor": "the Act",
-  "statement": "On the filing of a proposal under subsection 62(1) in respect of an insolvent person, the stays in paragraphs (a) to (d) apply. Carried as a definition of the stay's reach; each paragraph is its own rule.",
+  "statement": "On the filing of a proposal under subsection 62(1) in respect of an insolvent person, the stays in paragraphs (a) to (d) apply. Each paragraph is its own rule.",
   "conditions": [
    "A proposal under subsection 62(1) has been filed in respect of an insolvent person"
   ],
@@ -1559,9 +1559,9 @@
   "id": "BIA-69.5",
   "provision": "69.5",
   "section": "69.5",
-  "kind": "definition",
+  "kind": "saving",
   "actor": "the Act",
-  "statement": "Apart from the Crown stays in 69(1)(c) and (d) and 69.1(1)(c) and (d), sections 69 to 69.3 do not affect a provincial provision similar to or referring to ITA 224(1.2) that collects withheld income-tax-like sums or CPP-like contributions, and such a provision is deemed to have the same effect and scope against any creditor, however secured, as ITA 224(1.2) or CPP 23(2). Recorded as a saving (no saving kind exists yet). ITA 224(1.2) and the CPP and EI Act collection provisions are outside the Act and not encoded.",
+  "statement": "Apart from the Crown stays in 69(1)(c) and (d) and 69.1(1)(c) and (d), sections 69 to 69.3 do not affect a provincial provision similar to or referring to ITA 224(1.2) that collects withheld income-tax-like sums or CPP-like contributions, and such a provision is deemed to have the same effect and scope against any creditor, however secured, as ITA 224(1.2) or CPP 23(2). ITA 224(1.2) and the CPP and EI Act collection provisions are outside the Act and not encoded.",
   "conditions": [
    "The provincial provision has a similar purpose to ITA 224(1.2) or refers to it",
    "The sum is a withheld income-tax-like amount, or is of the same nature as a CPP contribution under a provincial pension plan (either)"
@@ -1797,7 +1797,7 @@
   "id": "BIA-72-1",
   "provision": "72(1)",
   "section": "72",
-  "kind": "definition",
+  "kind": "saving",
   "actor": "the Act",
   "statement": "The Act does not abrogate or supersede the substantive provisions of any other law relating to property and civil rights that are not in conflict with it, and the trustee may use all rights and remedies under that law in addition to those under the Act.",
   "conditions": [
@@ -2459,7 +2459,7 @@
   "id": "BIA-81.1-9",
   "provision": "81.1(9)",
   "section": "81.1",
-  "kind": "definition",
+  "kind": "saving",
   "actor": "the Act",
   "statement": "Subsections 81.1(7) and (8) do not stop anyone exercising a right under 34(1) or section 37 (outside the block). A saving.",
   "conditions": [
@@ -2499,7 +2499,7 @@
   "id": "BIA-81.1-11",
   "provision": "81.1(11)",
   "section": "81.1",
-  "kind": "definition",
+  "kind": "saving",
   "actor": "the Act",
   "statement": "Section 81.1 does not stop a supplier exercising any right under provincial law. A saving.",
   "conditions": [
@@ -2511,7 +2511,7 @@
     "target": "the law of a province",
     "targetEncoded": false,
     "words": "Nothing in this section precludes a supplier from exercising any right",
-    "note": "A saving of provincial rights (no saving kind exists yet)."
+    "note": "A saving of provincial rights."
    }
   ],
   "quote": "Nothing in this section precludes a supplier from exercising any right that the supplier may have under the law of a province.",
@@ -2865,7 +2865,7 @@
   "id": "BIA-81.2-5",
   "provision": "81.2(5)",
   "section": "81.2",
-  "kind": "definition",
+  "kind": "saving",
   "actor": "the Act",
   "statement": "Section 81.2 does not stop a farmer, fisherman or aquaculturist from exercising (a) the right to repossess under 81.1 or (b) any right under provincial law. A saving.",
   "conditions": [
@@ -2877,7 +2877,7 @@
     "target": "81.1(1)",
     "targetEncoded": true,
     "words": "Nothing in this section precludes a farmer, fisherman or aquaculturist from exercising",
-    "note": "A saving of the 81.1 repossession right and of provincial rights (no saving kind exists yet)."
+    "note": "A saving of the 81.1 repossession right and of provincial rights."
    },
    {
     "kind": "exception",
@@ -3717,7 +3717,7 @@
   "id": "BIA-81.7-5",
   "provision": "81.7(5)",
   "section": "81.7",
-  "kind": "definition",
+  "kind": "saving",
   "actor": "the Act",
   "statement": "Subsections 81.7(3) and (4) do not stop anyone exercising a right under 34(1) or section 37. A saving.",
   "conditions": [
@@ -3729,7 +3729,7 @@
     "target": "34(1) or section 37",
     "targetEncoded": false,
     "words": "precludes a person from exercising any right that the person may have under subsection 34(1) or section 37",
-    "note": "A saving (no saving kind exists yet)."
+    "note": "A saving."
    }
   ],
   "quote": "precludes a person from exercising any right that the person may have under subsection 34(1) or section 37.",
@@ -3868,9 +3868,9 @@
   "id": "BIA-83-1",
   "provision": "83(1)",
   "section": "83",
-  "kind": "definition",
+  "kind": "applicationGate",
   "actor": "the Act",
-  "statement": "Despite anything in this or any other statute, the author's manuscripts and any copyright or interest in a copyright assigned to a publisher, printer, firm or person who becomes bankrupt are dealt with as paragraphs (a) to (c) provide. Carried as a definition of their reach; each paragraph is its own rule.",
+  "statement": "Despite anything in this or any other statute, the author's manuscripts and any copyright or interest in a copyright assigned to a publisher, printer, firm or person who becomes bankrupt are dealt with as paragraphs (a) to (c) provide. Each paragraph is its own rule.",
   "conditions": [
    "The manuscripts or copyright were assigned, in whole or in part, to the publisher, printer, firm or person becoming bankrupt"
   ],
@@ -4491,7 +4491,7 @@
   "id": "BIA-86-3",
   "provision": "86(3)",
   "section": "86",
-  "kind": "definition",
+  "kind": "saving",
   "actor": "the Act",
   "statement": "86(1) does not affect (a) ITA 224(1.2) and (1.3), (b) CPP and EI Act provisions referring to ITA 224(1.2), or (c) similar provincial provisions for withheld income-tax-like sums or CPP-like contributions, which are deemed to have the same effect against any creditor, however secured, as ITA 224(1.2) or CPP 23(2). A saving. ITA 224(1.2) and the CPP and EI Act collection provisions are outside the Act and not encoded.",
   "conditions": [
@@ -4760,7 +4760,7 @@
   "section": "96",
   "kind": "power",
   "actor": "court",
-  "statement": "On the trustee's application, the court may declare a transfer at undervalue void as against the trustee (in Quebec, not opposable), or order a party to it or any person privy to it, or all of them, to pay the estate the difference between the value of the consideration received by the debtor and the value of the consideration given by the debtor, if paragraph (a) or (b) is met. The payment measure is typed as excess(given, received): for a transfer at undervalue the consideration given exceeds the consideration received, so the difference is given minus received; the text names the two values in the other order. Transfer at undervalue (s. 2) is not encoded.",
+  "statement": "On the trustee's application, the court may declare a transfer at undervalue void as against the trustee (in Quebec, not opposable), or order a party to it or any person privy to it, or all of them, to pay the estate the difference between the value of the consideration received by the debtor and the value of the consideration given by the debtor, if paragraph (a) or (b) is met. The payment measure is typed as given minus received, with no floor: the rule applies only to a transfer at undervalue, where the consideration given exceeds the consideration received, so the difference is positive and the text carries no floor words; the text names the two values in the other order. Transfer at undervalue (s. 2) is not encoded.",
   "conditions": [
    "Application by the trustee",
    "The transaction is a transfer at undervalue",
@@ -4769,7 +4769,7 @@
   "overrides": [],
   "quote": "pay to the estate the difference between the value of the consideration received by the debtor and the value of the consideration given by the debtor",
   "formula": {
-   "excess": [
+   "sub": [
     {
      "var": "considerationGiven"
     },
@@ -5329,7 +5329,7 @@
   "id": "BIA-101-4",
   "provision": "101(4)",
   "section": "101",
-  "kind": "definition",
+  "kind": "saving",
   "actor": "the Act",
   "statement": "Section 101 does not affect any right of the directors, under the governing corporate law, to recover from a shareholder a dividend or redemption or purchase price paid while insolvent or that rendered the corporation insolvent. A saving.",
   "conditions": [
@@ -5341,7 +5341,7 @@
     "target": "the directors' recovery rights under corporate law",
     "targetEncoded": false,
     "words": "Nothing in this section shall be construed to affect any right",
-    "note": "A saving (no saving kind exists yet)."
+    "note": "A saving."
    }
   ],
   "quote": "Nothing in this section shall be construed to affect any right, under any applicable law governing the operation of the corporation, of the directors to recover from a shareholder",
@@ -5401,7 +5401,7 @@
   "id": "BIA-101.1-1",
   "provision": "101.1(1)",
   "section": "101.1",
-  "kind": "definition",
+  "kind": "applicationGate",
   "actor": "the Act",
   "statement": "Sections 95 to 101 apply, with the necessary modifications, to a Division I proposal unless the proposal provides otherwise.",
   "conditions": [

@@ -297,11 +297,10 @@ NOI = ("The stay runs from the filing of a notice of intention under "
 CROWN = (" ITA 224(1.2) and the CPP and EI Act collection provisions are "
          "outside the Act and not encoded.")
 DATA += [
-    R("BIA-69-1", "69(1)", "69", "definition", "the Act",
+    R("BIA-69-1", "69(1)", "69", "applicationGate", "the Act",
       "On the filing of a notice of intention under section 50.4 by an "
       "insolvent person, the stays in paragraphs (a) to (d) apply. " + NOI +
-      " Carried as a definition of the stay's reach (an application-gate "
-      "provision with no kind of its own); each paragraph is its own rule.",
+      " Each paragraph is its own rule.",
       ["A notice of intention under section 50.4 has been filed by an "
        "insolvent person",
        "No proposal has yet been filed under subsection 62(1) and the "
@@ -437,10 +436,9 @@ DATA += [
 PROP = ("The stay runs from the filing of a proposal under subsection "
         "62(1).")
 DATA += [
-    R("BIA-69.1-1", "69.1(1)", "69.1", "definition", "the Act",
+    R("BIA-69.1-1", "69.1(1)", "69.1", "applicationGate", "the Act",
       "On the filing of a proposal under subsection 62(1) in respect of an "
-      "insolvent person, the stays in paragraphs (a) to (d) apply. Carried "
-      "as a definition of the stay's reach; each paragraph is its own "
+      "insolvent person, the stays in paragraphs (a) to (d) apply. Each paragraph is its own "
       "rule.",
       ["A proposal under subsection 62(1) has been filed in respect of an "
        "insolvent person"],
@@ -935,14 +933,13 @@ DATA += [
       [E("notwithstanding", "anything in this Act", "Despite anything in "
          "this Act", "Overrides every stay in the Act for these "
          "regulators.")]),
-    R("BIA-69.5", "69.5", "69.5", "definition", "the Act",
+    R("BIA-69.5", "69.5", "69.5", "saving", "the Act",
       "Apart from the Crown stays in 69(1)(c) and (d) and 69.1(1)(c) and "
       "(d), sections 69 to 69.3 do not affect a provincial provision "
       "similar to or referring to ITA 224(1.2) that collects withheld "
       "income-tax-like sums or CPP-like contributions, and such a provision "
       "is deemed to have the same effect and scope against any creditor, "
-      "however secured, as ITA 224(1.2) or CPP 23(2). Recorded as a saving "
-      "(no saving kind exists yet)." + CROWN,
+      "however secured, as ITA 224(1.2) or CPP 23(2)." + CROWN,
       ["The provincial provision has a similar purpose to ITA 224(1.2) or "
        "refers to it",
        "The sum is a withheld income-tax-like amount, or is of the same "
@@ -1087,7 +1084,7 @@ DATA += [
          "subject to this Act and to the rights of secured creditors",
          "Vesting yields to the rest of the Act and to secured "
          "creditors.")]),
-    R("BIA-72-1", "72(1)", "72", "definition", "the Act",
+    R("BIA-72-1", "72(1)", "72", "saving", "the Act",
       "The Act does not abrogate or supersede the substantive provisions "
       "of any other law relating to property and civil rights that are not "
       "in conflict with it, and the trustee may use all rights and remedies "
@@ -1493,7 +1490,7 @@ DATA += [
        "purchaser, trustee or receiver"],
       "the supplier may apply to the court and the court may make such "
       "order as it considers proper in the circumstances."),
-    R("BIA-81.1-9", "81.1(9)", "81.1", "definition", "the Act",
+    R("BIA-81.1-9", "81.1(9)", "81.1", "saving", "the Act",
       "Subsections 81.1(7) and (8) do not stop anyone exercising a right "
       "under 34(1) or section 37 (outside the block). A saving.",
       ["The right is one under subsection 34(1) or section 37"],
@@ -1510,7 +1507,7 @@ DATA += [
       ["The supplier repossessed the goods under section 81.1"],
       "A supplier who repossesses goods pursuant to this section is not "
       "entitled to be paid for those goods."),
-    R("BIA-81.1-11", "81.1(11)", "81.1", "definition", "the Act",
+    R("BIA-81.1-11", "81.1(11)", "81.1", "saving", "the Act",
       "Section 81.1 does not stop a supplier exercising any right under "
       "provincial law. A saving.",
       ["The right arises under the law of a province"],
@@ -1518,7 +1515,7 @@ DATA += [
       "right that the supplier may have under the law of a province.",
       [E("exception", "the law of a province", "Nothing in this section "
          "precludes a supplier from exercising any right",
-         "A saving of provincial rights (no saving kind exists yet).")]),
+         "A saving of provincial rights.")]),
     R("BIA-81.1-12-PSR", "81.1(12)", "81.1", "definition", "the Act",
       "In section 81.1, a person who is subject to a receivership is a "
       "person any of whose property is under the possession or control of "
@@ -1678,7 +1675,7 @@ DATA += [
          "Confirms that farm, fish and aquaculture products are goods an "
          "unpaid supplier may repossess.")],
       defLinks=["BIA-81.2-2-PAGR", "BIA-81.2-2-PAQ", "BIA-81.2-2-PSEA"]),
-    R("BIA-81.2-5", "81.2(5)", "81.2", "definition", "the Act",
+    R("BIA-81.2-5", "81.2(5)", "81.2", "saving", "the Act",
       "Section 81.2 does not stop a farmer, fisherman or aquaculturist "
       "from exercising (a) the right to repossess under 81.1 or (b) any "
       "right under provincial law. A saving.",
@@ -1687,8 +1684,8 @@ DATA += [
       "aquaculturist from exercising",
       [E("exception", "81.1(1)", "Nothing in this section precludes a "
          "farmer, fisherman or aquaculturist from exercising",
-         "A saving of the 81.1 repossession right and of provincial rights "
-         "(no saving kind exists yet)."),
+         "A saving of the 81.1 repossession right and of provincial "
+         "rights."),
        E("exception", "the law of a province", "Nothing in this section "
          "precludes a farmer, fisherman or aquaculturist from exercising")]),
 ]
@@ -2107,7 +2104,7 @@ DATA += [
        "purchaser, trustee or receiver"],
       "the supplier may apply to the court and the court may make any order "
       "that it considers proper in the circumstances."),
-    R("BIA-81.7-5", "81.7(5)", "81.7", "definition", "the Act",
+    R("BIA-81.7-5", "81.7(5)", "81.7", "saving", "the Act",
       "Subsections 81.7(3) and (4) do not stop anyone exercising a right "
       "under 34(1) or section 37. A saving.",
       ["The right is one under subsection 34(1) or section 37"],
@@ -2115,7 +2112,7 @@ DATA += [
       "have under subsection 34(1) or section 37.",
       [E("exception", "34(1) or section 37", "precludes a person from "
          "exercising any right that the person may have under subsection "
-         "34(1) or section 37", "A saving (no saving kind exists yet).")]),
+         "34(1) or section 37", "A saving.")]),
     R("BIA-81.7-6", "81.7(6)", "81.7", "definition", "the Act",
       "The general trust law of the province where the purchaser resided or "
       "carried on business when it became bankrupt applies to the trust, "
@@ -2195,12 +2192,11 @@ DATA += [
 
 # ---------------- s. 83: copyright and manuscripts ----------------
 DATA += [
-    R("BIA-83-1", "83(1)", "83", "definition", "the Act",
+    R("BIA-83-1", "83(1)", "83", "applicationGate", "the Act",
       "Despite anything in this or any other statute, the author's "
       "manuscripts and any copyright or interest in a copyright assigned to "
       "a publisher, printer, firm or person who becomes bankrupt are dealt "
-      "with as paragraphs (a) to (c) provide. Carried as a definition of "
-      "their reach; each paragraph is its own rule.",
+      "with as paragraphs (a) to (c) provide. Each paragraph is its own rule.",
       ["The manuscripts or copyright were assigned, in whole or in part, to "
        "the publisher, printer, firm or person becoming bankrupt"],
       "the author’s manuscripts and any copyright or any interest in a "
@@ -2542,7 +2538,7 @@ DATA += [
       [E("exception", "86(1)", "does not apply", ""),
        E("subjectTo", "87(2)", "to the extent provided in subsection 87(2)",
          "The registered Crown security keeps its rank only within 87(2).")]),
-    R("BIA-86-3", "86(3)", "86", "definition", "the Act",
+    R("BIA-86-3", "86(3)", "86", "saving", "the Act",
       "86(1) does not affect (a) ITA 224(1.2) and (1.3), (b) CPP and EI Act "
       "provisions referring to ITA 224(1.2), or (c) similar provincial "
       "provisions for withheld income-tax-like sums or CPP-like "
@@ -2706,10 +2702,11 @@ DATA += [
       "pay the estate the difference between the value of the consideration "
       "received by the debtor and the value of the consideration given by "
       "the debtor, if paragraph (a) or (b) is met. The payment measure is "
-      "typed as excess(given, received): for a transfer at undervalue the "
-      "consideration given exceeds the consideration received, so the "
-      "difference is given minus received; the text names the two values "
-      "in the other order. Transfer at undervalue (s. 2) is not encoded.",
+      "typed as given minus received, with no floor: the rule applies only "
+      "to a transfer at undervalue, where the consideration given exceeds "
+      "the consideration received, so the difference is positive and the "
+      "text carries no floor words; the text names the two values in the "
+      "other order. Transfer at undervalue (s. 2) is not encoded.",
       ["Application by the trustee",
        "The transaction is a transfer at undervalue",
        "Paragraph (a) or (b) is met"],
@@ -2717,8 +2714,8 @@ DATA += [
       "consideration received by the debtor and the value of the "
       "consideration given by the debtor",
       defLinks=["BIA-96-3"],
-      formula={"excess": [{"var": "considerationGiven"},
-                          {"var": "considerationReceived"}]}),
+      formula={"sub": [{"var": "considerationGiven"},
+                       {"var": "considerationReceived"}]}),
     R("BIA-96-1-a", "96(1)(a)", "96", "definition", "the Act",
       "Arm's length branch: the party dealt at arm's length with the "
       "debtor and (i) the transfer occurred in the period from one year "
@@ -3045,7 +3042,7 @@ DATA += [
       "incentive benefits or other benefits",
       [E("exception", "101(2.01)", "A judgment under subsection (2.01) "
          "shall not be entered against or be binding on a director", "")]),
-    R("BIA-101-4", "101(4)", "101", "definition", "the Act",
+    R("BIA-101-4", "101(4)", "101", "saving", "the Act",
       "Section 101 does not affect any right of the directors, under the "
       "governing corporate law, to recover from a shareholder a dividend or "
       "redemption or purchase price paid while insolvent or that rendered "
@@ -3056,7 +3053,7 @@ DATA += [
       "of the directors to recover from a shareholder",
       [E("exception", "the directors' recovery rights under corporate law",
          "Nothing in this section shall be construed to affect any right",
-         "A saving (no saving kind exists yet).")]),
+         "A saving.")]),
     R("BIA-101-5", "101(5)", "101", "definition", "the Act",
       "For 101(2), the directors bear the onus of proving (a) the "
       "corporation was not insolvent and not rendered insolvent, or (b) "
@@ -3083,7 +3080,7 @@ DATA += [
 
 # ---------------- s. 101.1: proposals ----------------
 DATA += [
-    R("BIA-101.1-1", "101.1(1)", "101.1", "definition", "the Act",
+    R("BIA-101.1-1", "101.1(1)", "101.1", "applicationGate", "the Act",
       "Sections 95 to 101 apply, with the necessary modifications, to a "
       "Division I proposal unless the proposal provides otherwise.",
       ["The proposal is made under Division I of Part III",
@@ -3272,9 +3269,9 @@ INTERACTIONS = [
     ("combo_receivership_matches_bankruptcy",
      "amountEq (wageSecuredReceivership (d 3000) (d 500)) "
      "(wageSecured (d 3000) (d 500)) = true"),
-    # No payment order where the debtor received at least what it gave.
-    ("combo_no_order_without_undervalue",
-     "amountEq (undervalueOrder (d 40000) (d 100000)) (d 0) = true"),
+    # One dollar of undervalue is a one dollar payment order.
+    ("combo_one_dollar_undervalue",
+     "amountEq (undervalueOrder (d 40001) (d 40000)) (d 1) = true"),
 ]
 
 
