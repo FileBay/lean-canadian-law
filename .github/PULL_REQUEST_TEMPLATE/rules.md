@@ -56,3 +56,12 @@ provision text, judging every rule field by field.
      provisions carried in part, meaning that lives outside the
      statute book. If nothing strained, say so; the pilot's
      record names its strain, and yours should too. -->
+
+## Design Plan v2 (work opened after Dec 10, 2026)
+
+- Track (Claim / Lift / Bilingual / Finding / Machinery):
+- New fields used, each optional with a default (or "none"):
+- Prose conditions kept as marked debt (count, or "none"):
+- If this block was lifted or proved bilingually, the stage it
+  reaches (prose encoded / logic lifted / bilingual and M3
+  verified):
