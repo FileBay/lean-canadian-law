@@ -87,6 +87,11 @@ you took before going further.
    rule kinds).
 4. docs/rules-blocks.json (the block registry; find your block's
    entry, its scope, and its status).
+5. docs/design-plan.md and the Changelog entry of Dec 10, 2026
+   (the Design Plan v2 rules; they bind claims opened after that
+   entry lands: additive fields only, prose conditions recorded
+   as marked debt, scoring in docs/scoring-v2.json). Renumber the
+   items after this one in your head; the order is what matters.
 5. CaLaw/Rules.lean (the core types) and one worked example end
    to end: the rule data in tools/rules_pilot.py and the slice
    it renders, Rules/IncomeTaxAct.lean.
