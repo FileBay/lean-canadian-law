@@ -61,7 +61,12 @@ mean something once the rules they guard exist.
 1. **planned**: Corporate basics and rates, including the small
    business deduction.
 2. **planned**: Capital cost allowance.
-3. **planned**: SR&ED credits.
+3. **done**: SR&ED credits (s. 37, the investment tax credit
+   definitions in s. 127(9), the provisions they point to in
+   s. 127, and the refundable credit in s. 127.1). 60 rules,
+   25 override edges, 94 definition links, 22 typed formulas;
+   second reading and verification record under
+   verifications/ita-sred/.
 4. **planned**: Losses and carryovers, including loss restrictions
    on a change of control.
 5. **planned**: Dividends and integration, including refundable
