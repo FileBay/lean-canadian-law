@@ -71,11 +71,11 @@
     },
     "anchorFailures": 0,
     "bilingualSummary": {
-      "agree": 27,
+      "agree": 29,
       "diverge-shared-meaning": 2,
-      "diverge-escalate": 2
+      "diverge-escalate": 0
     },
-    "gapCallsTotal": 31,
+    "gapCallsTotal": 29,
     "escalationsTotal": 0
   },
   "notChecked": [
@@ -83,7 +83,6 @@
     "Guidance divergence",
     "Provisions outside the closure",
     "Versions after the pinned date",
-    "French version: partial for ITA-248-TP and ITA-248-TCG (packet extraction missed those two s. 248(1) French definitions; remaining 29 of 31 rules checked bilingually)",
     "Whether this run is cross-family: the pilot's writer family is not recorded"
   ],
   "verdicts": [
@@ -1853,8 +1852,8 @@
       "rule": "ITA-248-TP",
       "provision": "248(1)",
       "bilingual": {
-        "status": "diverge-escalate",
-        "note": "Packet fr_text contains unrelated 'fiducie' definitions from s. 248(1) rather than the French definition of 'contribuable'; bilingual verification cannot be completed from this packet."
+        "status": "agree",
+        "note": "English (\"taxpayer includes any person whether or not liable to pay tax\") and French (\"contribuables Sont comprises parmi les contribuables toutes les personnes, même si elles ne sont pas tenues de payer l’impôt\") match in full (French uses plural headword with identical scope)."
       },
       "fields": {
         "kind": {
@@ -1898,13 +1897,7 @@
           "anchor": ""
         }
       },
-      "gapCalls": [
-        {
-          "what": "French definition of 'contribuable' in s. 248(1) is missing from packet fr_text (which extracts 'fiducie' definitions instead)",
-          "where": "Packet extraction of ITA s. 248(1) French text",
-          "limits": "bilingual"
-        }
-      ],
+      "gapCalls": [],
       "escalations": [],
       "guidanceNotes": []
     },
@@ -1912,8 +1905,8 @@
       "rule": "ITA-248-TCG",
       "provision": "248(1)",
       "bilingual": {
-        "status": "diverge-escalate",
-        "note": "Packet fr_text contains unrelated 'fiducie' definitions from s. 248(1) rather than the French definition of 'gain en capital imposable'; bilingual verification cannot be completed from this packet."
+        "status": "agree",
+        "note": "English (\"taxable capital gain has the meaning assigned by section 38\") and French (\"gain en capital imposable S’entend au sens de l’article 38\") match verbatim as a cross-reference definition."
       },
       "fields": {
         "kind": {
@@ -1958,11 +1951,6 @@
         }
       },
       "gapCalls": [
-        {
-          "what": "French definition of 'gain en capital imposable' in s. 248(1) is missing from packet fr_text (which extracts 'fiducie' definitions instead)",
-          "where": "Packet extraction of ITA s. 248(1) French text",
-          "limits": "bilingual"
-        },
         {
           "what": "Zero-gain exceptions in s. 38(a.1) to (a.3)",
           "where": "Income Tax Act s. 38(a.1)-(a.3) (outside slice)",

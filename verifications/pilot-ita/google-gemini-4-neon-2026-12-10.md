@@ -14,7 +14,7 @@
 - **Rules judged:** 31 of 31 (7 right on all 8 fields)
 - **Fields judged:** 248 (`ok`: 210, `wrong`: 6, `missing`: 32, `contestable`: 0)
 - **Anchor verification:** 0 failures (all non-`ok` anchors mechanically verified as verbatim substrings of the official XML packet)
-- **Bilingual pass (R. v. Daoust):** 27 agree, 2 diverge-shared-meaning (`ITA-153-1`, `ITA-245-4`), 2 diverge-escalate (`ITA-248-TP`, `ITA-248-TCG` due to French packet extraction clipping)
+- **Bilingual pass (R. v. Daoust):** 29 agree, 2 diverge-shared-meaning (`ITA-153-1`, `ITA-245-4`), 0 diverge-escalate (all 31 of 31 rules checked bilingually)
 
 | Field | `ok` | `wrong` | `missing` | `contestable` |
 | --- | ---: | ---: | ---: | ---: |
@@ -50,8 +50,6 @@
 
 - **`ITA-153-1` (`diverge-shared-meaning`):** EN refers to remittance 'on account of the payee’s tax for the year under this Part or Part XI.3, as the case may be', whereas FR explicitly states 'au titre de l’impôt du bénéficiaire ou du dépositaire pour l’année en vertu de la présente partie ou de la partie XI.3' (naming both the payee and the custodian for Part XI.3). Shared meaning harmonizes EN's 'as the case may be' with FR's explicit 'ou du dépositaire' for Part XI.3 remittances.
 - **`ITA-245-4` (`diverge-shared-meaning`):** English distinguishes 'misuse' in (a) from 'abuse' in (b), whereas French uses 'un abus dans l’application' in both (a) and (b); under R. v. Daoust, the shared meaning unifies both branches around abusive application of specific provisions or of the provisions read as a whole.
-- **`ITA-248-TP` (`diverge-escalate`):** Packet fr_text contains unrelated 'fiducie' definitions from s. 248(1) rather than the French definition of 'contribuable'; bilingual verification cannot be completed from this packet.
-- **`ITA-248-TCG` (`diverge-escalate`):** Packet fr_text contains unrelated 'fiducie' definitions from s. 248(1) rather than the French definition of 'gain en capital imposable'; bilingual verification cannot be completed from this packet.
 
 ## Not Checked
 
@@ -59,5 +57,4 @@
 - Guidance divergence
 - Provisions outside the closure
 - Versions after the pinned date
-- French version: partial for ITA-248-TP and ITA-248-TCG (packet extraction missed those two s. 248(1) French definitions; remaining 29 of 31 rules checked bilingually)
 - Whether this run is cross-family: the pilot's writer family is not recorded

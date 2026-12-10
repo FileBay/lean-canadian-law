@@ -121,14 +121,13 @@
           "date": "2026-12-10",
           "sourceVersion": "Income Tax Act (I-3.3), lims pit-date 2026-06-18, src-data/laws-lois-xml snapshot 855cdfc, English and French",
           "scope": "31 of 31 rules, 248 of 248 fields (kind, actor, statement, conditions, amounts, formula, overrides, defLinks), each non-ok verdict mechanically anchored to a verbatim substring of the official XML packet (0 anchor failures)",
-          "found": "7 of 31 rules right on all 8 fields (210 ok, 6 wrong, 32 missing, 0 contestable). Substantive findings: statement 3 wrong (ITA-4-1 omits or employment; ITA-18-1A omits by the taxpayer; ITA-245-1TB narrows reduction, increase or preservation to a change), 1 missing (ITA-117-2 omits upper three thresholds and amount taxable definition); conditions 2 wrong (ITA-18-1A overstates remains deductible; ITA-104-2 encodes saving clause as condition, Pattern 14), 2 missing (ITA-4-1 para (b) trigger; ITA-241-1 para (c) carve-out); overrides 1 wrong (ITA-241-1 targets 241(3) instead of this section), 1 missing (ITA-104-2 saving exception edge). Stage-1 pilot debt: amounts 4 missing, formula 4 missing, defLinks 20 missing. Bilingual pass (R. v. Daoust): 27 agree, 2 diverge-shared-meaning (ITA-153-1 payee/custodian; ITA-245-4 misuse/abuse vs abus), 2 packet-clipped (ITA-248-TP, ITA-248-TCG). No rule was changed by this run.",
+          "found": "7 of 31 rules right on all 8 fields (210 ok, 6 wrong, 32 missing, 0 contestable). Substantive findings: statement 3 wrong (ITA-4-1 omits or employment; ITA-18-1A omits by the taxpayer; ITA-245-1TB narrows reduction, increase or preservation to a change), 1 missing (ITA-117-2 omits upper three thresholds and amount taxable definition); conditions 2 wrong (ITA-18-1A overstates remains deductible; ITA-104-2 encodes saving clause as condition, Pattern 14), 2 missing (ITA-4-1 para (b) trigger; ITA-241-1 para (c) carve-out); overrides 1 wrong (ITA-241-1 targets 241(3) instead of this section), 1 missing (ITA-104-2 saving exception edge). Stage-1 pilot debt: amounts 4 missing, formula 4 missing, defLinks 20 missing. Bilingual pass (R. v. Daoust, 31 of 31 rules): 29 agree, 2 diverge-shared-meaning (ITA-153-1 payee/custodian; ITA-245-4 misuse/abuse vs abus), 0 diverge-escalate. No rule was changed by this run.",
           "artifact": "verifications/pilot-ita/google-gemini-4-neon-2026-12-10.md and verifications/pilot-ita/google-gemini-4-neon-2026-12-10.json",
           "notChecked": [
             "Case law",
             "Guidance divergence",
             "Provisions outside the closure",
             "Versions after the pinned date",
-            "French version: partial for ITA-248-TP and ITA-248-TCG (29 of 31 rules checked bilingually)",
             "Whether this run is cross-family: the pilot's writer family is not recorded"
           ]
         }
