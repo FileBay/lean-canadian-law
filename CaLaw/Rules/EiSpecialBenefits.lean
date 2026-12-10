@@ -8,9 +8,16 @@
 -/
 import CaLaw.Rules
 
+set_option maxRecDepth 8192
+set_option maxHeartbeats 0
+
 namespace CaLaw.Rules.EiSpecialBenefits
 
 open CaLaw.Rules
+
+def sectionLabels : List String := ["1", "2", "3", "4", "5", "6", "7", "7.1", "8", "9", "10", "11", "12", "13", "13.1", "14", "15", "16", "17", "18", "19", "20", "21", "22", "23", "23.1", "23.2", "23.3", "24", "25", "26", "27", "28", "29", "30", "31", "32", "33", "34", "35", "36", "37", "38", "39", "40", "41", "41.1", "42", "43", "44", "45", "46", "46.01", "46.1", "47", "48", "49", "50", "51", "52", "53", "54", "55", "56", "57", "58", "59", "60", "61", "62", "63", "63.1", "64", "65", "65.1", "65.2", "65.21", "65.3", "66", "66.1", "66.2", "66.3", "66.31", "66.32", "66.4", "66.5", "66.6", "67", "68", "69", "70", "70.1", "70.2", "71", "72", "73", "73.1", "74", "75", "76", "77", "77.1", "78", "79", "80", "80.1", "81", "82", "82.01", "82.1", "83", "84", "85", "86", "87", "88", "89", "90", "90.1", "91", "92", "93", "94", "95", "96", "97", "98", "99", "100", "101", "102", "103", "104", "105", "106", "107", "108", "109", "110", "111", "112", "112.1", "113", "114", "115", "116", "117", "118", "119", "120", "121", "122", "123", "124", "125", "126", "127", "128", "129", "130", "131", "132", "133", "134", "135", "136", "137", "138", "139", "140", "141", "142", "143", "144", "145", "146", "147", "148", "149", "150", "151", "152", "152.01", "152.02", "152.03", "152.04", "152.05", "152.06", "152.061", "152.062", "152.07", "152.08", "152.09", "152.1", "152.11", "152.12", "152.13", "152.14", "152.15", "152.151", "152.16", "152.17", "152.18", "152.19", "152.2", "152.21", "152.22", "152.23", "152.24", "152.25", "152.26", "152.27", "152.28", "152.29", "152.3", "152.31", "152.311", "152.32", "152.33", "152.34", "153", "153.1", "153.2", "153.3", "153.4", "153.5", "153.6", "153.7", "153.8", "153.9", "153.10", "153.11", "153.111", "153.12", "153.121", "153.13", "153.1301", "153.1302", "153.1303", "153.1304", "153.1305", "153.1306", "153.1307", "153.1308", "153.1309", "153.13091", "153.1310", "153.14", "153.15", "153.16", "153.161", "153.17", "153.171", "153.172", "153.18", "153.19", "153.191", "153.192", "153.1921", "153.1922", "153.1923", "153.1924", "153.1925", "153.193", "153.194", "153.195", "153.196", "153.197", "154", "155", "156", "157", "158", "159", "160", "161", "162", "163", "164", "165", "166", "167", "168", "169", "170", "171", "172", "173", "174", "175", "176", "177", "178", "179", "180", "181", "182", "183", "184", "185", "186", "187", "188", "189", "190", "1", "2", "3", "4", "5", "6", "7", "8", "9", "10", "11", "12", "13", "14", "15", "16", "17", "18", "1", "2", "3", "4", "5", "6", "7"]
+
+def definitionIds : List String := ["EIA-12-3", "EIA-12-4", "EIA-12-4-01", "EIA-12-4-1", "EIA-22-2", "EIA-22-6", "EIA-23-2", "EIA-23.1-4", "EIA-23.2-3", "EIA-23.3-3"]
 def rule_EIA_12_3 : Rule := {
   id := "EIA-12-3"
   provision := "12(3)"
@@ -630,43 +637,26 @@ def rule_EIA_153_1_1 : Rule := {
   ]
 }
 
-def eiSpecialBenefitsRules : List Rule := [
-  rule_EIA_12_3,
-  rule_EIA_12_4,
-  rule_EIA_12_4_01,
-  rule_EIA_12_4_1,
-  rule_EIA_21_1,
-  rule_EIA_21_2,
-  rule_EIA_21_3,
-  rule_EIA_22_1,
-  rule_EIA_22_2,
-  rule_EIA_22_3,
-  rule_EIA_22_5,
-  rule_EIA_22_6,
-  rule_EIA_23_1,
-  rule_EIA_23_ELECT,
-  rule_EIA_23_IRREV,
-  rule_EIA_23_FIRST,
-  rule_EIA_23_2,
-  rule_EIA_23_4_STD,
-  rule_EIA_23_4_EXT,
-  rule_EIA_23_1_2,
-  rule_EIA_23_1_4,
-  rule_EIA_23_1_5,
-  rule_EIA_23_1_8,
-  rule_EIA_23_2_1,
-  rule_EIA_23_2_2,
-  rule_EIA_23_2_3,
-  rule_EIA_23_2_6,
-  rule_EIA_23_2_8,
-  rule_EIA_23_3_1,
-  rule_EIA_23_3_2,
-  rule_EIA_23_3_3,
-  rule_EIA_23_3_6,
-  rule_EIA_23_3_8,
-  rule_EIA_24_1,
-  rule_EIA_153_1_1,
-]
+def rules : List Rule := [rule_EIA_12_3, rule_EIA_12_4, rule_EIA_12_4_01, rule_EIA_12_4_1, rule_EIA_21_1, rule_EIA_21_2, rule_EIA_21_3, rule_EIA_22_1, rule_EIA_22_2, rule_EIA_22_3, rule_EIA_22_5, rule_EIA_22_6, rule_EIA_23_1, rule_EIA_23_ELECT, rule_EIA_23_IRREV, rule_EIA_23_FIRST, rule_EIA_23_2, rule_EIA_23_4_STD, rule_EIA_23_4_EXT, rule_EIA_23_1_2, rule_EIA_23_1_4, rule_EIA_23_1_5, rule_EIA_23_1_8, rule_EIA_23_2_1, rule_EIA_23_2_2, rule_EIA_23_2_3, rule_EIA_23_2_6, rule_EIA_23_2_8, rule_EIA_23_3_1, rule_EIA_23_3_2, rule_EIA_23_3_3, rule_EIA_23_3_6, rule_EIA_23_3_8, rule_EIA_24_1, rule_EIA_153_1_1]
+
+def eiSpecialBenefitsRules : List Rule := rules
+
+theorem ids_unique : idsUnique rules = true := by decide
+theorem sections_exist : sectionsExist sectionLabels rules = true := by decide
+theorem provisions_match_sections : provisionsMatchSections rules = true := by decide
+theorem quotes_present : quotesPresent rules = true := by decide
+theorem overrides_resolve : overridesResolve rules = true := by decide
+theorem def_links_resolve : defLinksResolve definitionIds rules = true := by decide
+theorem combo_edge_1 : edgeExists rules "EIA-12-4-1" "23.1(2)" .notwithstanding = true := by decide
+theorem combo_edge_2 : edgeExists rules "EIA-22-1" "22(2)" .subjectTo = true := by decide
+theorem combo_edge_3 : edgeExists rules "EIA-22-1" "22(3)" .subjectTo = true := by decide
+theorem combo_edge_4 : edgeExists rules "EIA-22-1" "22(5)" .subjectTo = true := by decide
+theorem combo_edge_5 : edgeExists rules "EIA-22-1" "22(6)" .subjectTo = true := by decide
+theorem combo_edge_6 : edgeExists rules "EIA-22-2" "12(3)" .subjectTo = true := by decide
+theorem combo_edge_7 : edgeExists rules "EIA-22-2" "12(4)" .subjectTo = true := by decide
+theorem combo_edge_8 : edgeExists rules "EIA-23-1" "23(2)" .subjectTo = true := by decide
+theorem combo_edge_9 : edgeExists rules "EIA-23-1" "23(1.1)" .subjectTo = true := by decide
+theorem combo_edge_10 : edgeExists rules "EIA-23-1" "23(1.2)" .subjectTo = true := by decide
 
 /-! ## Golden cases and worked fact-pattern theorems (kernel-checked by decide) -/
 
