@@ -4495,10 +4495,40 @@ def render(rules, labels, definition_ids, combos, path):
         links = ", ".join(lean_str(x) for x in r["defLinks"])
         lines.append(f"    defLinks := [{links}] }}")
         lines.append("")
-    lines.append(f"def rules : List Rule := [{', '.join(names)}]")
+    # The id-uniqueness check is proved in three parts. idsUnique
+    # compares ids pairwise, and by `decide` over all 400 rules the
+    # kernel needs about 20 GB, more than a 16 GB CI runner has.
+    # Each part is proved unique on its own, and three linear
+    # theorems show the parts cannot share an id: every id in
+    # part 1 starts "ITA-146-" or "ITA-146.0", every id in part 2
+    # starts "ITA-146." but not "ITA-146.0", and no id in part 3
+    # starts "ITA-146". The Python checker above still checks
+    # uniqueness over the whole list.
+    def part(rule):
+        rid = rule["id"]
+        if rid.startswith("ITA-146-") or rid.startswith("ITA-146.0"):
+            return 1
+        if rid.startswith("ITA-146."):
+            return 2
+        assert not rid.startswith("ITA-146"), rid
+        return 3
+    parts = [part(r) for r in rules]
+    assert parts == sorted(parts), "rule order must follow the three parts"
+    for n in (1, 2, 3):
+        members = [nm for nm, pn in zip(names, parts) if pn == n]
+        lines.append(f"def rulesPart{n} : List Rule := [{', '.join(members)}]")
+        lines.append("")
+    lines.append("def rules : List Rule := rulesPart1 ++ rulesPart2 ++ rulesPart3")
     lines.append("")
     lines += [
-        "theorem ids_unique : idsUnique rules = true := by decide",
+        "def idHasPrefix (p : String) (r : Rule) : Bool := charsPrefixOf p.toList r.id.toList",
+        "",
+        "theorem ids_unique_part_1 : idsUnique rulesPart1 = true := by decide",
+        "theorem ids_unique_part_2 : idsUnique rulesPart2 = true := by decide",
+        "theorem ids_unique_part_3 : idsUnique rulesPart3 = true := by decide",
+        "theorem ids_part_1_prefix : rulesPart1.all (fun r => idHasPrefix \"ITA-146-\" r || idHasPrefix \"ITA-146.0\" r) = true := by decide",
+        "theorem ids_part_2_prefix : rulesPart2.all (fun r => idHasPrefix \"ITA-146.\" r && !idHasPrefix \"ITA-146.0\" r) = true := by decide",
+        "theorem ids_part_3_prefix : rulesPart3.all (fun r => !idHasPrefix \"ITA-146\" r) = true := by decide",
         "theorem sections_exist : sectionsExist sectionLabels rules = true := by decide",
         "theorem provisions_match_sections : provisionsMatchSections rules = true := by decide",
         "theorem quotes_present : quotesPresent rules = true := by decide",
