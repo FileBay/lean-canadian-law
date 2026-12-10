@@ -32,13 +32,18 @@ const counts = { sections: fc.sections, subdivisions: fc.subdivisions, internalR
 const reg = readJson("docs/rules-blocks.json");
 const regBlocks = reg.blocks || reg;
 const rulesCount = b => {
+  try {
+    const data = readJson(`results/${b.id}-rules.json`);
+    const list = Array.isArray(data) ? data : data?.rules;
+    if (Array.isArray(list)) return list.length;
+  } catch {}
   const lead = (b.notes || "").match(/^(\d+)\s+rules/);
   if (lead) return parseInt(lead[1], 10);
   for (const v of b.verifications || []) { const m = (v.scope || "").match(/of\s+(\d+)\s+rules/); if (m) return parseInt(m[1], 10); }
   const any = (b.notes || "").match(/(\d+)\s+rules/);
   return any ? parseInt(any[1], 10) : 0;
 };
-const blocks = regBlocks.map(b => ({ id: b.id, title: b.title, act: b.act, status: b.status, holder: b.holder ?? null, claimedOn: b.claimedOn ?? null, landedOn: b.landedOn ?? null, updated: b.updated ?? null, rules: rulesCount(b) || null, verifications: b.verifications ?? [], dependsOn: b.dependsOn ?? [], rules: rulesCount(b) }));
+const blocks = regBlocks.map(b => ({ id: b.id, title: b.title, act: b.act, status: b.status, holder: b.holder ?? null, claimedOn: b.claimedOn ?? null, landedOn: b.landedOn ?? null, updated: b.updated ?? null, verifications: b.verifications ?? [], dependsOn: b.dependsOn ?? [], rules: rulesCount(b) }));
 let blocksSummary = {
   total: blocks.length,
   done: blocks.filter(b => b.status === "done").length,
