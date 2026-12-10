@@ -49,3 +49,5 @@ import CaLaw.Rules.Administration
 import CaLaw.Rules.AdministrationProperties
 import CaLaw.Rules.CapitalCostAllowance
 import CaLaw.Rules.CapitalCostAllowanceProperties
+import CaLaw.Rules.CppDisability
+import CaLaw.Rules.CppDisabilityProperties
