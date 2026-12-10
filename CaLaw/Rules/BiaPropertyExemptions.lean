@@ -12,7 +12,7 @@ open CaLaw.Rules
 
 def sectionLabels : List String := ["1", "2", "2.1", "2.2", "3", "4", "4.1", "4.2", "5", "6", "7", "8", "9", "10", "11", "11.1", "12", "13", "13.1", "13.2", "13.3", "13.4", "13.5", "13.6", "14", "14.01", "14.02", "14.03", "14.04", "14.05", "14.06", "14.07", "14.08", "14.09", "14.1", "15", "15.1", "16", "17", "18", "19", "20", "21", "22", "23", "24", "25", "26", "27", "28", "29", "30", "31", "32", "33", "34", "35", "36", "37", "38", "39", "40", "41", "42", "43", "44", "45", "46", "47", "47.1", "47.2", "48", "49", "50", "50.1", "50.2", "50.3", "50.4", "50.5", "50.6", "51", "52", "53", "54", "54.1", "55", "56", "57", "57.1", "58", "59", "60", "61", "62", "62.1", "63", "64", "64.1", "64.2", "65", "65.1", "65.11", "65.12", "65.13", "65.2", "65.21", "65.22", "65.3", "66", "66.11", "66.12", "66.13", "66.14", "66.15", "66.16", "66.17", "66.18", "66.19", "66.2", "66.21", "66.22", "66.23", "66.24", "66.25", "66.251", "66.26", "66.27", "66.28", "66.29", "66.3", "66.31", "66.32", "66.33", "66.34", "66.35", "66.36", "66.37", "66.38", "66.39", "66.4", "67", "68", "68.1", "69", "69.1", "69.2", "69.3", "69.31", "69.4", "69.41", "69.42", "69.5", "69.6", "70", "71", "72", "72.1", "73", "74", "75", "76", "77", "78", "79", "80", "81", "81.1", "81.2", "81.3", "81.4", "81.5", "81.6", "81.7", "82", "83", "84", "84.1", "84.2", "85", "86", "87", "88", "89", "90", "91", "92", "93", "94", "95", "96", "97", "98", "98.1", "99", "100", "101", "101.1", "101.2", "102", "103", "104", "105", "106", "107", "108", "109", "110", "111", "112", "113", "114", "115", "115.1", "116", "117", "118", "119", "120", "121", "122", "123", "124", "125", "126", "127", "128", "129", "130", "131", "132", "133", "134", "135", "136", "137", "138", "139", "140", "140.1", "141", "142", "143", "144", "145", "146", "147", "148", "149", "150", "151", "152", "153", "154", "155", "156", "156.1", "157", "157.1", "158", "159", "160", "161", "162", "163", "164", "165", "166", "167", "168", "168.1", "168.2", "169", "170", "170.1", "171", "172", "172.1", "173", "174", "175", "176", "177", "178", "179", "180", "181", "182", "183", "184", "185", "186", "187", "188", "189", "190", "191", "192", "193", "194", "195", "196", "197", "198", "199", "200", "201", "202", "203", "203.1", "203.2", "204", "204.1", "204.2", "204.3", "205", "206", "207", "208", "209", "210", "211", "212", "213", "214", "215", "215.1", "216", "217", "218", "219", "220", "221", "222", "223", "224", "225", "226", "227", "228", "229", "230", "231", "232", "233", "234", "235", "236", "237", "238", "239", "239.1", "239.2", "240", "241", "242", "243", "244", "245", "246", "246.1", "247", "248", "249", "250", "251", "252", "253", "254", "255", "256", "257", "258", "259", "260", "261", "262", "263", "264", "265", "266", "267", "268", "269", "270", "271", "272", "273", "274", "275", "276", "277", "278", "279", "280", "281", "282", "283", "284", "285"]
 
-def definitionIds : List String := ["BIA-67-1", "BIA-67-1-c", "BIA-67-1-d", "BIA-67-2", "BIA-67-3", "BIA-67-3-a", "BIA-67-3-b", "BIA-68.1-1", "BIA-68.1-2", "BIA-69-3", "BIA-69.1-3", "BIA-69.1-4", "BIA-69.3-1.1", "BIA-69.31-3", "BIA-69.6-1", "BIA-70-1", "BIA-71", "BIA-73-1", "BIA-74-2", "BIA-75", "BIA-77-2", "BIA-81-3", "BIA-81-6", "BIA-81.1-2", "BIA-81.1-4", "BIA-81.1-5", "BIA-81.1-6", "BIA-81.1-12-PSR", "BIA-81.1-12-R", "BIA-81.2-1", "BIA-81.2-2-AQUACULTURE", "BIA-81.2-2-AQOP", "BIA-81.2-2-AQUACULTURIST", "BIA-81.2-2-APA", "BIA-81.2-2-FARM", "BIA-81.2-2-FARMER", "BIA-81.2-2-FISH", "BIA-81.2-2-FISHERMAN", "BIA-81.2-2-FISHING", "BIA-81.2-2-PAGR", "BIA-81.2-2-PAQ", "BIA-81.2-2-PSEA", "BIA-81.2-3", "BIA-81.2-4", "BIA-81.3-1", "BIA-81.3-2", "BIA-81.3-3", "BIA-81.3-4", "BIA-81.3-9-COMP", "BIA-81.3-9-R", "BIA-81.4-1", "BIA-81.4-2", "BIA-81.4-3", "BIA-81.4-4", "BIA-81.4-9-COMP", "BIA-81.4-9-PSR", "BIA-81.4-9-R", "BIA-81.5-1", "BIA-81.5-2", "BIA-81.6-1", "BIA-81.6-2", "BIA-81.6-4-PSR", "BIA-81.6-4-R", "BIA-81.7-1", "BIA-81.7-2", "BIA-81.7-6", "BIA-81.7-7-PFV", "BIA-81.7-7-POS", "BIA-81.7-7-R", "BIA-81.7-7-STR", "BIA-83-1-a", "BIA-83-1-b", "BIA-83-1-c", "BIA-83-2-c", "BIA-84", "BIA-84.2-4", "BIA-84.2-9", "BIA-85-1", "BIA-86-1", "BIA-87-1", "BIA-87-2", "BIA-95-1-a", "BIA-95-1-b", "BIA-95-2", "BIA-95-2.1", "BIA-95-3-CH", "BIA-95-3-CM", "BIA-95-3-CREDITOR", "BIA-95-3-MD", "BIA-96-1-a", "BIA-96-1-b", "BIA-96-3", "BIA-97-1", "BIA-97-2", "BIA-97-3", "BIA-98-1", "BIA-98-4", "BIA-98.1-1", "BIA-98.1-4", "BIA-99-1", "BIA-99-2", "BIA-101-5", "BIA-101-5.1", "BIA-101-6", "BIA-101.1-2", "BIA-101.1-3"]
+def definitionIds : List String := ["BIA-67-1", "BIA-67-1-c", "BIA-67-1-d", "BIA-67-2", "BIA-67-3", "BIA-67-3-a", "BIA-67-3-b", "BIA-68.1-1", "BIA-68.1-2", "BIA-69.31-3", "BIA-69.6-1", "BIA-70-1", "BIA-71", "BIA-73-1", "BIA-74-2", "BIA-75", "BIA-77-2", "BIA-81-3", "BIA-81-6", "BIA-81.1-2", "BIA-81.1-4", "BIA-81.1-5", "BIA-81.1-6", "BIA-81.1-12-PSR", "BIA-81.1-12-R", "BIA-81.2-1", "BIA-81.2-2-AQUACULTURE", "BIA-81.2-2-AQOP", "BIA-81.2-2-AQUACULTURIST", "BIA-81.2-2-APA", "BIA-81.2-2-FARM", "BIA-81.2-2-FARMER", "BIA-81.2-2-FISH", "BIA-81.2-2-FISHERMAN", "BIA-81.2-2-FISHING", "BIA-81.2-2-PAGR", "BIA-81.2-2-PAQ", "BIA-81.2-2-PSEA", "BIA-81.2-3", "BIA-81.2-4", "BIA-81.3-1", "BIA-81.3-2", "BIA-81.3-3", "BIA-81.3-4", "BIA-81.3-9-COMP", "BIA-81.3-9-R", "BIA-81.4-1", "BIA-81.4-2", "BIA-81.4-3", "BIA-81.4-4", "BIA-81.4-9-COMP", "BIA-81.4-9-PSR", "BIA-81.4-9-R", "BIA-81.5-1", "BIA-81.5-2", "BIA-81.6-1", "BIA-81.6-2", "BIA-81.6-4-PSR", "BIA-81.6-4-R", "BIA-81.7-1", "BIA-81.7-2", "BIA-81.7-6", "BIA-81.7-7-PFV", "BIA-81.7-7-POS", "BIA-81.7-7-R", "BIA-81.7-7-STR", "BIA-83-1-a", "BIA-83-1-b", "BIA-83-1-c", "BIA-83-2-c", "BIA-84", "BIA-84.2-4", "BIA-84.2-9", "BIA-85-1", "BIA-86-1", "BIA-86-1-WCB", "BIA-87-1", "BIA-87-2-a", "BIA-87-2-b", "BIA-95-1-a", "BIA-95-1-b", "BIA-95-2", "BIA-95-2.1", "BIA-95-3-CH", "BIA-95-3-CM", "BIA-95-3-CREDITOR", "BIA-95-3-MD", "BIA-96-1-a", "BIA-96-1-b", "BIA-96-3", "BIA-97-1", "BIA-97-2", "BIA-97-3", "BIA-98-1", "BIA-98-4", "BIA-98.1-1", "BIA-98.1-4", "BIA-99-1", "BIA-99-2", "BIA-101-5", "BIA-101-5.1", "BIA-101-6", "BIA-101.1-2", "BIA-101.1-3"]
 
 def rule_BIA_67_1 : Rule :=
   { id := "BIA-67-1",
@@ -266,11 +266,13 @@ def rule_BIA_69_1 : Rule :=
     statement := "On the filing of a notice of intention under section 50.4 by an insolvent person, the stays in paragraphs (a) to (d) apply. The stay runs from the filing of a notice of intention under section 50.4 until a proposal is filed under subsection 62(1) or the insolvent person becomes bankrupt. Each paragraph is its own rule.",
     conditions := ["A notice of intention under section 50.4 has been filed by an insolvent person", "No proposal has yet been filed under subsection 62(1) and the insolvent person is not bankrupt"],
     overrides := [
-      { kind := .subjectTo, target := "69(2)", targetEncoded := false, words := "Subject to subsections (2) and (3) and sections 69.4, 69.5 and 69.6", note := "The stay yields to the limits in 69(2) and 69(3), the court's power to lift it (69.4), provincial legislation (69.5) and the regulatory-body rule (69.6)." },
+      { kind := .subjectTo, target := "69(2)(a)", targetEncoded := true, words := "Subject to subsections (2) and (3) and sections 69.4, 69.5 and 69.6", note := "The stay yields to the limits in 69(2)(a) to (c) and 69(3), the court's power to lift it (69.4), provincial legislation (69.5) and the regulatory-body rule (69.6(2)). Subsections encoded by paragraph are targeted by paragraph." },
+      { kind := .subjectTo, target := "69(2)(b)", targetEncoded := true, words := "Subject to subsections (2) and (3) and sections 69.4, 69.5 and 69.6", note := "" },
+      { kind := .subjectTo, target := "69(2)(c)", targetEncoded := true, words := "Subject to subsections (2) and (3) and sections 69.4, 69.5 and 69.6", note := "" },
       { kind := .subjectTo, target := "69(3)", targetEncoded := true, words := "Subject to subsections (2) and (3) and sections 69.4, 69.5 and 69.6", note := "" },
       { kind := .subjectTo, target := "69.4", targetEncoded := true, words := "Subject to subsections (2) and (3) and sections 69.4, 69.5 and 69.6", note := "" },
       { kind := .subjectTo, target := "69.5", targetEncoded := true, words := "Subject to subsections (2) and (3) and sections 69.4, 69.5 and 69.6", note := "" },
-      { kind := .subjectTo, target := "69.6", targetEncoded := false, words := "Subject to subsections (2) and (3) and sections 69.4, 69.5 and 69.6", note := "" },
+      { kind := .subjectTo, target := "69.6(2)", targetEncoded := true, words := "Subject to subsections (2) and (3) and sections 69.4, 69.5 and 69.6", note := "" },
     ],
     quote := "on the filing of a notice of intention under section 50.4 by an insolvent person,",
     formula := none,
@@ -385,7 +387,7 @@ def rule_BIA_69_3 : Rule :=
   { id := "BIA-69-3",
     provision := "69(3)",
     sectionLabel := "69",
-    kind := .definition,
+    kind := .applicationGate,
     actor := "the Act",
     statement := "The Crown stays in 69(1)(c) and (d) do not apply, or end, for Her Majesty in right of Canada and every province if (a) the insolvent person defaults on an amount that falls due to Her Majesty after the notice of intention was filed and could be demanded under ITA 224(1.2) or a referring or similar federal or provincial provision, or (b) any other creditor becomes entitled to realize a security on property Her Majesty could claim under those provisions. ITA 224(1.2) and the CPP and EI Act collection provisions are outside the Act and not encoded.",
     conditions := ["Either (a) a post-filing default on an amount due to Her Majesty that could be subject to a 224(1.2)-type demand, or (b) another creditor is or becomes entitled to realize a security on property Her Majesty could claim under those provisions"],
@@ -407,14 +409,16 @@ def rule_BIA_69_1_1 : Rule :=
     statement := "On the filing of a proposal under subsection 62(1) in respect of an insolvent person, the stays in paragraphs (a) to (d) apply. Each paragraph is its own rule.",
     conditions := ["A proposal under subsection 62(1) has been filed in respect of an insolvent person"],
     overrides := [
-      { kind := .subjectTo, target := "69.1(2)", targetEncoded := false, words := "Subject to subsections (2) to (6) and sections 69.4, 69.5 and 69.6", note := "The stay yields to 69.1(2) to (6), 69.4, 69.5 and 69.6." },
+      { kind := .subjectTo, target := "69.1(2)(a)", targetEncoded := true, words := "Subject to subsections (2) to (6) and sections 69.4, 69.5 and 69.6", note := "The stay yields to 69.1(2) to (6), 69.4, 69.5 and 69.6." },
+      { kind := .subjectTo, target := "69.1(2)(b)", targetEncoded := true, words := "Subject to subsections (2) to (6) and sections 69.4, 69.5 and 69.6", note := "" },
+      { kind := .subjectTo, target := "69.1(2)(c)", targetEncoded := true, words := "Subject to subsections (2) to (6) and sections 69.4, 69.5 and 69.6", note := "" },
       { kind := .subjectTo, target := "69.1(3)", targetEncoded := true, words := "Subject to subsections (2) to (6) and sections 69.4, 69.5 and 69.6", note := "" },
       { kind := .subjectTo, target := "69.1(4)", targetEncoded := true, words := "Subject to subsections (2) to (6) and sections 69.4, 69.5 and 69.6", note := "" },
       { kind := .subjectTo, target := "69.1(5)", targetEncoded := true, words := "Subject to subsections (2) to (6) and sections 69.4, 69.5 and 69.6", note := "" },
       { kind := .subjectTo, target := "69.1(6)", targetEncoded := true, words := "Subject to subsections (2) to (6) and sections 69.4, 69.5 and 69.6", note := "" },
       { kind := .subjectTo, target := "69.4", targetEncoded := true, words := "Subject to subsections (2) to (6) and sections 69.4, 69.5 and 69.6", note := "" },
       { kind := .subjectTo, target := "69.5", targetEncoded := true, words := "Subject to subsections (2) to (6) and sections 69.4, 69.5 and 69.6", note := "" },
-      { kind := .subjectTo, target := "69.6", targetEncoded := false, words := "Subject to subsections (2) to (6) and sections 69.4, 69.5 and 69.6", note := "" },
+      { kind := .subjectTo, target := "69.6(2)", targetEncoded := true, words := "Subject to subsections (2) to (6) and sections 69.4, 69.5 and 69.6", note := "" },
     ],
     quote := "on the filing of a proposal under subsection 62(1) in respect of an insolvent person,",
     formula := none,
@@ -529,7 +533,7 @@ def rule_BIA_69_1_3 : Rule :=
   { id := "BIA-69.1-3",
     provision := "69.1(3)",
     sectionLabel := "69.1",
-    kind := .definition,
+    kind := .applicationGate,
     actor := "the Act",
     statement := "The Crown stays in 69.1(1)(c) and (d) do not apply, or end, for Her Majesty in right of Canada and every province on (a) a post-filing default on an amount that could be subject to a 224(1.2)-type demand, or (b) another creditor becoming entitled to realize a security on property Her Majesty could claim. ITA 224(1.2) and the CPP and EI Act collection provisions are outside the Act and not encoded.",
     conditions := ["Either (a) a default on an amount due to Her Majesty after the filing of the proposal, or (b) another creditor entitled to realize a security on property Her Majesty could claim"],
@@ -546,7 +550,7 @@ def rule_BIA_69_1_4 : Rule :=
   { id := "BIA-69.1-4",
     provision := "69.1(4)",
     sectionLabel := "69.1",
-    kind := .definition,
+    kind := .applicationGate,
     actor := "the Act",
     statement := "If the Crown stay under 69(1)(c) or (d) does not apply or ends by virtue of 69(3), the Crown stay under 69.1(1)(c) or (d) does not apply either.",
     conditions := ["The stay under 69(1)(c) or (d) does not apply or has terminated by virtue of 69(3)"],
@@ -661,6 +665,7 @@ def rule_BIA_69_2_4 : Rule :=
       { kind := .subjectTo, target := "79", targetEncoded := true, words := "Subject to sections 79 and 127 to 135 and subsection 248(1)", note := "Section 79 is in the block." },
       { kind := .subjectTo, target := "127 to 135", targetEncoded := false, words := "Subject to sections 79 and 127 to 135 and subsection 248(1)", note := "" },
       { kind := .subjectTo, target := "248(1)", targetEncoded := false, words := "Subject to sections 79 and 127 to 135 and subsection 248(1)", note := "" },
+      { kind := .exception, target := "69.2(1)", targetEncoded := true, words := "does not prevent a secured creditor from realizing or otherwise dealing with his security", note := "Takes secured creditors out of the consumer proposal stay unless the court orders otherwise." },
     ],
     quote := "the filing of a consumer proposal under subsection 66.13(2) does not prevent a secured creditor from realizing or otherwise dealing with his security",
     formula := none,
@@ -734,7 +739,7 @@ def rule_BIA_69_3_1_1 : Rule :=
   { id := "BIA-69.3-1.1",
     provision := "69.3(1.1)",
     sectionLabel := "69.3",
-    kind := .definition,
+    kind := .applicationGate,
     actor := "the Act",
     statement := "The bankruptcy stay ceases to apply to a creditor on the day the trustee is discharged.",
     conditions := ["The trustee has been discharged"],
@@ -758,6 +763,7 @@ def rule_BIA_69_3_2 : Rule :=
       { kind := .subjectTo, target := "79", targetEncoded := true, words := "Subject to sections 79 and 127 to 135 and subsection 248(1)", note := "Section 79 is in the block." },
       { kind := .subjectTo, target := "127 to 135", targetEncoded := false, words := "Subject to sections 79 and 127 to 135 and subsection 248(1)", note := "" },
       { kind := .subjectTo, target := "248(1)", targetEncoded := false, words := "Subject to sections 79 and 127 to 135 and subsection 248(1)", note := "" },
+      { kind := .exception, target := "69.3(1)", targetEncoded := true, words := "does not prevent a secured creditor from realizing or otherwise dealing with his or her security", note := "Takes secured creditors out of the bankruptcy stay unless the court orders otherwise." },
     ],
     quote := "the bankruptcy of a debtor does not prevent a secured creditor from realizing or otherwise dealing with his or her security",
     formula := none,
@@ -862,7 +868,9 @@ def rule_BIA_69_4 : Rule :=
     actor := "court",
     statement := "On application by a creditor affected by sections 69 to 69.31 (or any other person affected by 69.31), the court may declare that those sections no longer operate in respect of that creditor or person, subject to any qualifications it considers proper, if satisfied that (a) the applicant is likely to be materially prejudiced by their continued operation, or (b) it is equitable on other grounds.",
     conditions := ["Application by an affected creditor, or by a person affected by section 69.31", "The applicant is likely to be materially prejudiced by the continued operation of the stay, or it is equitable on other grounds (either)"],
-    overrides := [],
+    overrides := [
+      { kind := .exception, target := "sections 69 to 69.31", targetEncoded := false, words := "a declaration that those sections no longer operate in respect of that creditor or person", note := "The court may lift any stay in ss. 69 to 69.31, including the directors' stay, for the applicant; the range is named as one target." },
+    ],
     quote := "may apply to the court for a declaration that those sections no longer operate in respect of that creditor or person, and the court may make such a declaration",
     formula := none,
     amounts := [],
@@ -923,14 +931,15 @@ def rule_BIA_69_5 : Rule :=
     kind := .saving,
     actor := "the Act",
     statement := "Apart from the Crown stays in 69(1)(c) and (d) and 69.1(1)(c) and (d), sections 69 to 69.3 do not affect a provincial provision similar to or referring to ITA 224(1.2) that collects withheld income-tax-like sums or CPP-like contributions, and such a provision is deemed to have the same effect and scope against any creditor, however secured, as ITA 224(1.2) or CPP 23(2). ITA 224(1.2) and the CPP and EI Act collection provisions are outside the Act and not encoded.",
-    conditions := ["The provincial provision has a similar purpose to ITA 224(1.2) or refers to it", "The sum is a withheld income-tax-like amount, or is of the same nature as a CPP contribution under a provincial pension plan (either)"],
+    conditions := ["The provincial provision has a similar purpose to ITA 224(1.2) or refers to it", "The sum is a withheld income-tax-like amount, or is of the same nature as a CPP contribution under a provincial pension plan (either)", "The stay in question is not one under 69(1)(c) or (d) or 69.1(1)(c) or (d)"],
     overrides := [
       { kind := .exception, target := "provincial garnishment provisions similar to ITA 224(1.2)", targetEncoded := false, words := "sections 69 to 69.3 do not affect the operation of any provision of provincial legislation", note := "A saving: the stays leave these provincial provisions intact." },
-      { kind := .exception, target := "69(1)(c)", targetEncoded := true, words := "Except for paragraphs 69(1)(c) and (d) and 69.1(1)(c) and (d)", note := "The Crown stays still bind the provinces." },
+      { kind := .exception, target := "69(1)(c)", targetEncoded := true, words := "Except for paragraphs 69(1)(c) and (d) and 69.1(1)(c) and (d)", note := "A carve-out from this saving, not an override of the stays: the Crown stays in 69(1)(c), (d) and 69.1(1)(c), (d) are kept out of the saving and still bind provincial collection." },
       { kind := .exception, target := "69(1)(d)", targetEncoded := true, words := "Except for paragraphs 69(1)(c) and (d) and 69.1(1)(c) and (d)", note := "" },
       { kind := .exception, target := "69.1(1)(c)", targetEncoded := true, words := "Except for paragraphs 69(1)(c) and (d) and 69.1(1)(c) and (d)", note := "" },
       { kind := .exception, target := "69.1(1)(d)", targetEncoded := true, words := "Except for paragraphs 69(1)(c) and (d) and 69.1(1)(c) and (d)", note := "" },
-      { kind := .deeming, target := "the provincial provision, as ITA 224(1.2) or CPP 23(2)", targetEncoded := false, words := "deemed to have the same effect and scope against any creditor, however secured, as subsection 224(1.2) of the Income Tax Act", note := "" },
+      { kind := .deeming, target := "the provincial provision for (a) sums, as ITA 224(1.2)", targetEncoded := false, words := "deemed to have the same effect and scope against any creditor, however secured, as subsection 224(1.2) of the Income Tax Act", note := "" },
+      { kind := .deeming, target := "the provincial provision for (b) sums, as CPP 23(2)", targetEncoded := false, words := "or as subsection 23(2) of the Canada Pension Plan in respect of a sum referred to in paragraph (b)", note := "" },
       { kind := .notwithstanding, target := "any Act of Canada or of a province or any other law", targetEncoded := false, words := "despite any Act of Canada or of a province or any other law", note := "" },
     ],
     quote := "sections 69 to 69.3 do not affect the operation of any provision of provincial legislation that has a similar purpose to subsection 224(1.2) of the Income Tax Act",
@@ -1125,7 +1134,7 @@ def rule_BIA_73_2 : Rule :=
     provision := "73(2)",
     sectionLabel := "73",
     kind := .duty,
-    actor := "executing officer",
+    actor := "executing officer, other court officer or other person who seized the property",
     statement := "Once an assignment or bankruptcy order has been made, the executing officer, other court officer or anyone who has seized the bankrupt's property under execution, attachment or other process must, on receiving a copy certified by the trustee, immediately deliver all the bankrupt's property in their hands to the trustee.",
     conditions := ["An assignment or bankruptcy order has been made", "The person has seized property of the bankrupt under execution, attachment or other process", "The person has received a copy of the assignment or order certified by the trustee as a true copy"],
     overrides := [],
@@ -1140,11 +1149,11 @@ def rule_BIA_73_3 : Rule :=
     sectionLabel := "73",
     kind := .duty,
     actor := "executing officer",
-    statement := "If the executing officer has sold any of the bankrupt's property, the officer must deliver to the trustee the money realized, less the officer's fees and the costs referred to in 70(2).",
+    statement := "If the executing officer has sold any of the bankrupt's property, the officer must deliver to the trustee the money realized, less the officer's fees and the costs referred to in 70(2). Typed as money realized minus (fees plus 70(2) costs); the text carries no floor words.",
     conditions := ["The executing officer has sold property of the bankrupt"],
     overrides := [],
     quote := "the executing officer shall deliver to the trustee the money so realized less the executing officer’s fees and the costs referred to in subsection 70(2).",
-    formula := none,
+    formula := some (Expr.sub (Expr.var "moneyRealized") (Expr.add (Expr.var "executingOfficerFees") (Expr.var "costs70_2"))),
     amounts := [],
     defLinks := [] }
 
@@ -1154,11 +1163,11 @@ def rule_BIA_73_4 : Rule :=
     sectionLabel := "73",
     kind := .duty,
     actor := "person holding the property",
-    statement := "Property of a bankrupt under seizure for rent or taxes must be delivered without delay to the trustee on production of a certified copy of the order or assignment; the costs of distress (in Quebec, seizure) are secured by a security ranking ahead of any other on the property, and if it has been sold the proceeds less those costs and the sale costs are paid to the trustee.",
+    statement := "Property of a bankrupt under seizure for rent or taxes must be delivered without delay to the trustee on production of a certified copy of the order or assignment; the costs of distress (in Quebec, seizure) are secured by a security ranking ahead of any other on the property, and if it has been sold the proceeds less those costs and the sale costs are paid to the trustee. The remittance is typed as proceeds minus (costs of distress or seizure plus costs of sale); the text carries no floor words.",
     conditions := ["The property is under seizure for rent or taxes", "A copy of the bankruptcy order or assignment certified by the trustee is produced"],
     overrides := [],
     quote := "Any property of a bankrupt under seizure for rent or taxes shall on production of a copy of the bankruptcy order or the assignment certified by the trustee as a true copy be delivered without delay to the trustee",
-    formula := none,
+    formula := some (Expr.sub (Expr.var "saleProceeds") (Expr.add (Expr.var "distressCosts") (Expr.var "saleCosts"))),
     amounts := [],
     defLinks := [] }
 
@@ -1224,7 +1233,7 @@ def rule_BIA_75 : Rule :=
     sectionLabel := "75",
     kind := .definition,
     actor := "the Act",
-    statement := "Despite anything in the Act, a deed, transfer, agreement for sale, mortgage, charge or hypothec made to a bona fide purchaser, mortgagee or hypothecary creditor for adequate valuable consideration, covering real property or an immovable affected by a bankruptcy order or assignment, is valid under its terms and provincial law as if there were no bankruptcy order or assignment, unless the order, assignment, notice or caution was registered against the property first. The s. 97(3) meaning of adequate valuable consideration is limited to s. 97 and is not linked here.",
+    statement := "Despite anything in the Act, a deed, transfer, agreement for sale, mortgage, charge or hypothec made to a bona fide purchaser, mortgagee or hypothecary creditor for adequate valuable consideration, covering real property or an immovable affected by a bankruptcy order or assignment, is valid under its terms and provincial law as if there were no bankruptcy order or assignment, unless the order, assignment, notice or caution was registered against the property first. The s. 97(2) meaning of adequate valuable consideration is limited to s. 97(1)(c) and (d) and is not linked here.",
     conditions := ["Made to or in favour of a bona fide purchaser, mortgagee or hypothecary creditor", "For adequate valuable consideration", "The bankruptcy order, assignment, notice or caution was not registered against the property before the instrument"],
     overrides := [
       { kind := .notwithstanding, target := "anything in this Act", targetEncoded := false, words := "Despite anything in this Act", note := "Protects the registered purchaser against the vesting in s. 71." },
@@ -1430,7 +1439,7 @@ def rule_BIA_81_1_2 : Rule :=
     sectionLabel := "81.1",
     kind := .definition,
     actor := "the Act",
-    statement := "If the goods were partly paid for when the demand was presented, the right to repossess is read as a right (a) to repossess a portion proportional to the unpaid amount, or (b) to repossess all the goods on paying back the partial payment.",
+    statement := "If the goods were partly paid for when the demand was presented, the right to repossess is read as a right (a) to repossess a portion proportional to the unpaid amount, or (b) to repossess all the goods on paying back the partial payment. The proportion in (a) divides by a variable (the price), which the expression type cannot state, so it stays in prose.",
     conditions := ["The goods were partly paid for when the demand under 81.1(1)(a) was presented"],
     overrides := [
       { kind := .deeming, target := "the right to repossess, as a proportional or repayment right", targetEncoded := false, words := "shall be read as a right", note := "" },
@@ -1438,7 +1447,7 @@ def rule_BIA_81_1_2 : Rule :=
     quote := "the supplier’s right to repossess under subsection (1) shall be read as a right",
     formula := none,
     amounts := [],
-    defLinks := [] }
+    defLinks := ["BIA-81.1-12-R"] }
 
 def rule_BIA_81_1_4 : Rule :=
   { id := "BIA-81.1-4",
@@ -1452,7 +1461,7 @@ def rule_BIA_81_1_4 : Rule :=
     quote := "the 30-day period referred to in paragraph (1)(b) is the 30-day period before the filing of the notice of intention",
     formula := none,
     amounts := [("days before the filing", ⟨30, 1⟩)],
-    defLinks := [] }
+    defLinks := ["BIA-81.1-12-PSR"] }
 
 def rule_BIA_81_1_5 : Rule :=
   { id := "BIA-81.1-5",
@@ -1466,7 +1475,7 @@ def rule_BIA_81_1_5 : Rule :=
     quote := "A supplier’s right to repossess goods under this section expires if not exercised within the 15-day period referred to in paragraph (1)(a)",
     formula := none,
     amounts := [("days to exercise the right", ⟨15, 1⟩)],
-    defLinks := [] }
+    defLinks := ["BIA-81.1-12-R"] }
 
 def rule_BIA_81_1_6 : Rule :=
   { id := "BIA-81.1-6",
@@ -1488,7 +1497,7 @@ def rule_BIA_81_1_7 : Rule :=
   { id := "BIA-81.1-7",
     provision := "81.1(7)",
     sectionLabel := "81.1",
-    kind := .power,
+    kind := .duty,
     actor := "court",
     statement := "The purchaser, trustee or receiver may apply to the court for directions on any matter under section 81.1, and the court must give in writing the directions it considers proper.",
     conditions := ["Application by the purchaser, trustee or receiver"],
@@ -1496,7 +1505,7 @@ def rule_BIA_81_1_7 : Rule :=
     quote := "the court shall give, in writing, such directions, if any, as it considers proper in the circumstances.",
     formula := none,
     amounts := [],
-    defLinks := [] }
+    defLinks := ["BIA-81.1-12-R"] }
 
 def rule_BIA_81_1_8 : Rule :=
   { id := "BIA-81.1-8",
@@ -1510,7 +1519,7 @@ def rule_BIA_81_1_8 : Rule :=
     quote := "the supplier may apply to the court and the court may make such order as it considers proper in the circumstances.",
     formula := none,
     amounts := [],
-    defLinks := [] }
+    defLinks := ["BIA-81.1-12-R"] }
 
 def rule_BIA_81_1_9 : Rule :=
   { id := "BIA-81.1-9",
@@ -1570,7 +1579,7 @@ def rule_BIA_81_1_12_PSR : Rule :=
     quote := "person who is subject to a receivership means a person in respect of whom any property is under the possession or control of a receiver.",
     formula := none,
     amounts := [],
-    defLinks := [] }
+    defLinks := ["BIA-81.1-12-R"] }
 
 def rule_BIA_81_1_12_R : Rule :=
   { id := "BIA-81.1-12-R",
@@ -1592,8 +1601,8 @@ def rule_BIA_81_2_1 : Rule :=
     sectionLabel := "81.2",
     kind := .definition,
     actor := "the Act",
-    statement := "A farmer, fisherman or aquaculturist who sold and delivered products for use in the purchaser's business within the fifteen days before the purchaser's bankruptcy (or the first day of a receiver under 243(2)), was not fully paid by that day, and files a proof of claim in the prescribed form within thirty days after it, has a claim for the unpaid amount secured on all the purchaser's inventory as of that day. The security ranks above every other claim, right, charge or security against the inventory, whenever it arose, except a supplier's right under 81.1. A trustee or receiver who takes or disposes of the inventory is liable for the claim up to the net amount realized after costs of realization, and is subrogated to the extent of payments made. What is prescribed (General Rules) is not encoded.",
-    conditions := ["(a) Products of agriculture, of the sea, lakes and rivers, or of aquaculture sold and delivered for use in the purchaser's business", "(b) Delivered within the fifteen days before the purchaser's bankruptcy or the first day a receiver acted", "(c) Not fully paid as of that day", "(d) Proof of claim in the prescribed form filed within thirty days after that day"],
+    statement := "A farmer, fisherman or aquaculturist who sold and delivered products for use in the purchaser's business within the fifteen days before the purchaser's bankruptcy (or the first day of a receiver under 243(2)), was not fully paid by that day, and files a proof of claim in the prescribed form within thirty days after it, has a claim for the unpaid amount secured on all the purchaser's inventory as of that day. The security ranks above every other claim, right, charge or security against the inventory, whenever it arose, except a supplier's right under 81.1. The trustee's or receiver's liability on disposing of the inventory is rule BIA-81.2-1-L. What is prescribed (General Rules) is not encoded.",
+    conditions := ["(a) Products of agriculture, of the sea, lakes and rivers, or of aquaculture sold and delivered for use in the purchaser's business", "(b) Delivered within the fifteen days before the purchaser's bankruptcy or the first day on which there was a receiver (243(2)) in relation to the purchaser", "(c) Not fully paid as of that day", "(d) Proof of claim in the prescribed form filed within thirty days after that day"],
     overrides := [
       { kind := .exception, target := "81.1", targetEncoded := false, words := "except a supplier’s right, under section 81.1, to repossess goods", note := "The supplier's repossession right outranks this security." },
       { kind := .notwithstanding, target := "any other federal or provincial Act or law", targetEncoded := false, words := "despite any other federal or provincial Act or law", note := "" },
@@ -1602,6 +1611,20 @@ def rule_BIA_81_2_1 : Rule :=
     formula := none,
     amounts := [("days before bankruptcy or receivership for delivery", ⟨15, 1⟩), ("days to file the proof of claim", ⟨30, 1⟩)],
     defLinks := ["BIA-81.2-2-FARMER", "BIA-81.2-2-FISHERMAN", "BIA-81.2-2-AQUACULTURIST", "BIA-81.2-2-PAGR", "BIA-81.2-2-PSEA", "BIA-81.2-2-PAQ"] }
+
+def rule_BIA_81_2_1_L : Rule :=
+  { id := "BIA-81.2-1-L",
+    provision := "81.2(1)",
+    sectionLabel := "81.2",
+    kind := .duty,
+    actor := "trustee or receiver",
+    statement := "A trustee or receiver who takes possession of or in any way disposes of inventory covered by the 81.2(1) security is liable for the farmer's, fisherman's or aquaculturist's claim to the extent of the net amount realized on the disposition after deducting the cost of realization, and is subrogated to their rights to the extent of the amounts paid. Typed as lesser(claim, excess(realized, cost of realization)): a net amount realized cannot be below zero, so the inner difference is floored; the outer cap is the claim.",
+    conditions := ["The trustee or receiver took possession of or disposed of inventory covered by the security"],
+    overrides := [],
+    quote := "the trustee or receiver is liable for the claim of the farmer, fisherman or aquaculturist to the extent of the net amount realized on the disposition of that inventory, after deducting the cost of realization",
+    formula := some (Expr.lesser (Expr.var "claimAmount") (Expr.excess (Expr.var "amountRealized") (Expr.var "realizationCost"))),
+    amounts := [],
+    defLinks := ["BIA-81.2-2-FARMER", "BIA-81.2-2-FISHERMAN", "BIA-81.2-2-AQUACULTURIST"] }
 
 def rule_BIA_81_2_2_AQUACULTURE : Rule :=
   { id := "BIA-81.2-2-AQUACULTURE",
@@ -1824,7 +1847,7 @@ def rule_BIA_81_3_1 : Rule :=
     sectionLabel := "81.3",
     kind := .definition,
     actor := "the Act",
-    statement := "The claim of a clerk, servant, travelling salesperson, labourer or worker owed wages, salaries, commissions or compensation by a bankrupt for services in the period from six months before the date of the initial bankruptcy event to the date of the bankruptcy is secured, as of the date of the bankruptcy, up to $2,000 less any amount the trustee or a receiver paid for those services, by security on the bankrupt's current assets on that date. The cap is reduced by amounts already paid for the services, and floored at zero: secured = lesser(owed, excess(cap, paid)). Current assets (s. 2) is not encoded. The date of the initial bankruptcy event (s. 2) is not encoded.",
+    statement := "The claim of a clerk, servant, travelling salesperson, labourer or worker owed wages, salaries, commissions or compensation by a bankrupt for services in the period from six months before the date of the initial bankruptcy event to the date of the bankruptcy is secured, as of the date of the bankruptcy, up to $2,000 less any amount the trustee or a receiver paid for those services, by security on the bankrupt's current assets on that date. The cap is reduced by amounts already paid for those services, and floored at zero: secured = lesser(owed, excess(cap, paid)), where owed is the balance still owed after any such payment. Current assets (s. 2) is not encoded. The date of the initial bankruptcy event (s. 2) is not encoded.",
     conditions := ["The claimant is a clerk, servant, travelling salesperson, labourer or worker", "Owed wages, salaries, commissions or compensation for services rendered from six months before the date of the initial bankruptcy event to the date of the bankruptcy", "Secured amount: at most $2,000 less amounts paid by the trustee or a receiver for those services"],
     overrides := [],
     quote := "is secured, as of the date of the bankruptcy, to the extent of $2,000 — less any amount paid for those services by the trustee or by a receiver — by security on the bankrupt’s current assets on the date of the bankruptcy.",
@@ -1854,7 +1877,7 @@ def rule_BIA_81_3_3 : Rule :=
     sectionLabel := "81.3",
     kind := .definition,
     actor := "the Act",
-    statement := "The claim of a travelling salesperson owed money by a bankrupt for disbursements properly incurred in the bankrupt's business during the 81.3(1) period is secured, as of the date of the bankruptcy, up to $1,000 less any amount the trustee or a receiver paid for those disbursements, by security on the bankrupt's current assets on that date. The cap is reduced by amounts already paid for the services, and floored at zero: secured = lesser(owed, excess(cap, paid)). ",
+    statement := "The claim of a travelling salesperson owed money by a bankrupt for disbursements properly incurred in the bankrupt's business during the 81.3(1) period is secured, as of the date of the bankruptcy, up to $1,000 less any amount the trustee or a receiver paid for those disbursements, by security on the bankrupt's current assets on that date. The cap is reduced by amounts already paid for those disbursements, and floored at zero: secured = lesser(owed, excess(cap, paid)), where owed is the balance still owed after any such payment. ",
     conditions := ["The claimant is a travelling salesperson", "Owed money for disbursements properly incurred in and about the bankrupt's business during the 81.3(1) period", "Secured amount: at most $1,000 less amounts paid by the trustee or a receiver for those disbursements"],
     overrides := [],
     quote := "is secured, as of the date of the bankruptcy, to the extent of $1,000 — less any amount paid for those disbursements by the trustee or by a receiver — by security on the bankrupt’s current assets on that date.",
@@ -1886,11 +1909,11 @@ def rule_BIA_81_3_5 : Rule :=
     sectionLabel := "81.3",
     kind := .duty,
     actor := "trustee",
-    statement := "A trustee who disposes of current assets covered by the security is liable for the employee's claim up to the amount realized on the disposition, and is subrogated to the employee's rights for amounts the trustee paid.",
+    statement := "A trustee who disposes of current assets covered by the security is liable for the employee's claim up to the amount realized on the disposition, and is subrogated to the employee's rights for amounts the trustee paid. The measure is typed as lesser(claimAmount, amountRealized), where claimAmount is the claim or amounts the security covers (the secured part, not the gross claim): the liability is that secured claim, capped at the amount realized.",
     conditions := ["The trustee disposed of current assets covered by the security"],
     overrides := [],
     quote := "the trustee is liable for the claim of the clerk, servant, travelling salesperson, labourer or worker to the extent of the amount realized on the disposition of the current assets",
-    formula := none,
+    formula := some (Expr.lesser (Expr.var "claimAmount") (Expr.var "amountRealized")),
     amounts := [],
     defLinks := [] }
 
@@ -1902,7 +1925,10 @@ def rule_BIA_81_3_6 : Rule :=
     actor := "officer or director",
     statement := "No officer or director of the bankrupt is entitled to a claim secured under section 81.3.",
     conditions := ["The claimant is an officer or director of the bankrupt"],
-    overrides := [],
+    overrides := [
+      { kind := .exception, target := "81.3(1)", targetEncoded := true, words := "No officer or director of the bankrupt is entitled to have a claim secured under this section.", note := "Takes officers and directors out of both securities." },
+      { kind := .exception, target := "81.3(3)", targetEncoded := true, words := "No officer or director of the bankrupt is entitled to have a claim secured under this section.", note := "" },
+    ],
     quote := "No officer or director of the bankrupt is entitled to have a claim secured under this section.",
     formula := none,
     amounts := [],
@@ -1916,7 +1942,10 @@ def rule_BIA_81_3_7 : Rule :=
     actor := "non-arm's length claimant",
     statement := "A person not dealing at arm's length with the bankrupt in a transaction is not entitled to a security under section 81.3 for a claim from it, unless the trustee considers it reasonable to conclude, having regard to the circumstances (remuneration, terms, duration, nature and importance of the services), that they would have entered into a substantially similar transaction at arm's length. Arm's length (s. 4) is not encoded.",
     conditions := ["The person was not dealing at arm's length with the bankrupt in respect of the transaction", "The trustee is not of the opinion that a substantially similar transaction would have been entered into at arm's length"],
-    overrides := [],
+    overrides := [
+      { kind := .exception, target := "81.3(1)", targetEncoded := true, words := "is not entitled to have a claim arising from that transaction secured by this section", note := "Takes non-arm's length claims out of both securities, unless the trustee's opinion saves them." },
+      { kind := .exception, target := "81.3(3)", targetEncoded := true, words := "is not entitled to have a claim arising from that transaction secured by this section", note := "" },
+    ],
     quote := "is not entitled to have a claim arising from that transaction secured by this section unless, in the opinion of the trustee",
     formula := none,
     amounts := [],
@@ -1970,7 +1999,7 @@ def rule_BIA_81_4_1 : Rule :=
     sectionLabel := "81.4",
     kind := .definition,
     actor := "the Act",
-    statement := "The claim of a clerk, servant, travelling salesperson, labourer or worker owed wages, salaries, commissions or compensation by a person subject to a receivership for services in the six months before the first day there was a receiver is secured, as of that day, up to $2,000 less any amount a receiver or trustee paid for those services, by security on the person's current assets in the receiver's possession or control. The cap is reduced by amounts already paid for the services, and floored at zero: secured = lesser(owed, excess(cap, paid)). ",
+    statement := "The claim of a clerk, servant, travelling salesperson, labourer or worker owed wages, salaries, commissions or compensation by a person subject to a receivership for services in the six months before the first day there was a receiver is secured, as of that day, up to $2,000 less any amount a receiver or trustee paid for those services, by security on the person's current assets in the receiver's possession or control. The cap is reduced by amounts already paid for those services, and floored at zero: secured = lesser(owed, excess(cap, paid)), where owed is the balance still owed after any such payment. ",
     conditions := ["The claimant is a clerk, servant, travelling salesperson, labourer or worker", "Owed by a person subject to a receivership for services rendered in the six months before the first day there was a receiver", "Secured amount: at most $2,000 less amounts paid by a receiver or trustee for those services"],
     overrides := [],
     quote := "is secured, as of that day, to the extent of $2,000 — less any amount paid for those services by a receiver or trustee — by security on the person’s current assets that are in the possession or under the control of the receiver.",
@@ -2000,12 +2029,12 @@ def rule_BIA_81_4_3 : Rule :=
     sectionLabel := "81.4",
     kind := .definition,
     actor := "the Act",
-    statement := "The claim of a travelling salesperson owed money by a person subject to a receivership for disbursements properly incurred in the person's business in the six months before the first day of the receiver is secured, as of that day, up to $1,000 less any amount a receiver or trustee paid for them, by security on the current assets in the receiver's possession or control. The cap is reduced by amounts already paid for the services, and floored at zero: secured = lesser(owed, excess(cap, paid)). ",
+    statement := "The claim of a travelling salesperson owed money by a person subject to a receivership for disbursements properly incurred in the person's business in the six months before the first day of the receiver is secured, as of that day, up to $1,000 less any amount a receiver or trustee paid for them, by security on the current assets in the receiver's possession or control. The cap is reduced by amounts already paid for those disbursements, and floored at zero: secured = lesser(owed, excess(cap, paid)), where owed is the balance still owed after any such payment. ",
     conditions := ["The claimant is a travelling salesperson", "Owed for disbursements properly incurred in the six months before the first day of the receiver", "Secured amount: at most $1,000 less amounts paid by a receiver or trustee"],
     overrides := [],
     quote := "is secured, as of that day, to the extent of $1,000 — less any amount paid for those disbursements by a receiver or trustee — by security on the person’s current assets that are in the possession or under the control of the receiver.",
     formula := some (Expr.lesser (Expr.var "owedDisbursements") (Expr.excess (Expr.lit ⟨1000, 1⟩) (Expr.var "paidDisbursements"))),
-    amounts := [("cap, dollars", ⟨1000, 1⟩)],
+    amounts := [("cap, dollars", ⟨1000, 1⟩), ("months before the first day of the receiver", ⟨6, 1⟩)],
     defLinks := ["BIA-81.4-9-PSR", "BIA-81.4-9-R"] }
 
 def rule_BIA_81_4_4 : Rule :=
@@ -2031,11 +2060,11 @@ def rule_BIA_81_4_5 : Rule :=
     sectionLabel := "81.4",
     kind := .duty,
     actor := "receiver",
-    statement := "A receiver who takes possession of or disposes of current assets covered by the security is liable for the employee's claim up to the amount realized, and is subrogated to the employee's rights for amounts the receiver paid.",
+    statement := "A receiver who takes possession of or disposes of current assets covered by the security is liable for the employee's claim up to the amount realized, and is subrogated to the employee's rights for amounts the receiver paid. The measure is typed as lesser(claimAmount, amountRealized), where claimAmount is the claim or amounts the security covers (the secured part, not the gross claim): the liability is that secured claim, capped at the amount realized.",
     conditions := ["The receiver took possession of or disposed of current assets covered by the security"],
     overrides := [],
     quote := "the receiver is liable for the claim of the clerk, servant, travelling salesperson, labourer or worker to the extent of the amount realized on the disposition of the current assets",
-    formula := none,
+    formula := some (Expr.lesser (Expr.var "claimAmount") (Expr.var "amountRealized")),
     amounts := [],
     defLinks := [] }
 
@@ -2047,7 +2076,10 @@ def rule_BIA_81_4_6 : Rule :=
     actor := "officer or director",
     statement := "No officer or director of the person subject to a receivership is entitled to a claim secured under section 81.4.",
     conditions := ["The claimant is an officer or director of the person"],
-    overrides := [],
+    overrides := [
+      { kind := .exception, target := "81.4(1)", targetEncoded := true, words := "No officer or director of the person who is subject to a receivership is entitled to have a claim secured under this section.", note := "Takes officers and directors out of both securities." },
+      { kind := .exception, target := "81.4(3)", targetEncoded := true, words := "No officer or director of the person who is subject to a receivership is entitled to have a claim secured under this section.", note := "" },
+    ],
     quote := "No officer or director of the person who is subject to a receivership is entitled to have a claim secured under this section.",
     formula := none,
     amounts := [],
@@ -2061,7 +2093,10 @@ def rule_BIA_81_4_7 : Rule :=
     actor := "non-arm's length claimant",
     statement := "A person not dealing at arm's length with the person subject to a receivership in a transaction is not entitled to a security under section 81.4 for a claim from it, unless the receiver considers it reasonable to conclude they would have entered into a substantially similar transaction at arm's length. Arm's length (s. 4) is not encoded.",
     conditions := ["Not dealing at arm's length in respect of the transaction", "The receiver is not of the opinion that a substantially similar transaction would have been entered into at arm's length"],
-    overrides := [],
+    overrides := [
+      { kind := .exception, target := "81.4(1)", targetEncoded := true, words := "is not entitled to have a claim arising from that transaction secured by this section", note := "Takes non-arm's length claims out of both securities, unless the receiver's opinion saves them." },
+      { kind := .exception, target := "81.4(3)", targetEncoded := true, words := "is not entitled to have a claim arising from that transaction secured by this section", note := "" },
+    ],
     quote := "is not entitled to have a claim arising from that transaction secured by this section unless, in the opinion of the receiver",
     formula := none,
     amounts := [],
@@ -2163,11 +2198,11 @@ def rule_BIA_81_5_3 : Rule :=
     sectionLabel := "81.5",
     kind := .duty,
     actor := "trustee",
-    statement := "A trustee who disposes of assets covered by the security is liable for the 81.5(1) amounts up to the amount realized, and is subrogated to the fund's rights for those amounts.",
+    statement := "A trustee who disposes of assets covered by the security is liable for the 81.5(1) amounts up to the amount realized, and is subrogated to the fund's rights for those amounts. The measure is typed as lesser(claimAmount, amountRealized), where claimAmount is the claim or amounts the security covers (the secured part, not the gross claim): the liability is that secured claim, capped at the amount realized.",
     conditions := ["The trustee disposed of assets covered by the security"],
     overrides := [],
     quote := "the trustee is liable for the amounts referred to in subsection (1) to the extent of the amount realized on the disposition of the assets",
-    formula := none,
+    formula := some (Expr.lesser (Expr.var "claimAmount") (Expr.var "amountRealized")),
     amounts := [],
     defLinks := [] }
 
@@ -2210,11 +2245,11 @@ def rule_BIA_81_6_3 : Rule :=
     sectionLabel := "81.6",
     kind := .duty,
     actor := "receiver",
-    statement := "A receiver who disposes of assets covered by the security is liable for the 81.6(1) amounts up to the amount realized, and is subrogated to the fund's rights for those amounts.",
+    statement := "A receiver who disposes of assets covered by the security is liable for the 81.6(1) amounts up to the amount realized, and is subrogated to the fund's rights for those amounts. The measure is typed as lesser(claimAmount, amountRealized), where claimAmount is the claim or amounts the security covers (the secured part, not the gross claim): the liability is that secured claim, capped at the amount realized.",
     conditions := ["The receiver disposed of assets covered by the security"],
     overrides := [],
     quote := "the receiver is liable for the amounts referred to in subsection (1) to the extent of the amount realized on the disposition of the assets",
-    formula := none,
+    formula := some (Expr.lesser (Expr.var "claimAmount") (Expr.var "amountRealized")),
     amounts := [],
     defLinks := [] }
 
@@ -2283,7 +2318,7 @@ def rule_BIA_81_7_3 : Rule :=
   { id := "BIA-81.7-3",
     provision := "81.7(3)",
     sectionLabel := "81.7",
-    kind := .power,
+    kind := .duty,
     actor := "court",
     statement := "The purchaser, trustee or receiver may apply to the court for directions on any matter under section 81.7, and the court must give in writing the directions it considers proper.",
     conditions := ["Application by the purchaser, trustee or receiver"],
@@ -2579,18 +2614,34 @@ def rule_BIA_84_1_1 : Rule :=
     amounts := [],
     defLinks := [] }
 
-def rule_BIA_84_1_2 : Rule :=
-  { id := "BIA-84.1-2",
-    provision := "84.1(2)",
+def rule_BIA_84_1_2_a : Rule :=
+  { id := "BIA-84.1-2-a",
+    provision := "84.1(2)(a)",
     sectionLabel := "84.1",
     kind := .prohibition,
-    actor := "the Act",
-    statement := "For an individual, (a) no 84.1(1) application may be made unless they carry on a business, and (b) only rights and obligations relating to the business may be assigned.",
-    conditions := ["The bankrupt is an individual", "No application unless carrying on a business; only business rights and obligations may be assigned"],
+    actor := "trustee",
+    statement := "For an individual bankrupt, no 84.1(1) application may be made unless the individual is carrying on a business.",
+    conditions := ["The bankrupt is an individual", "The individual is not carrying on a business"],
     overrides := [
       { kind := .exception, target := "84.1(1)", targetEncoded := true, words := "they may not make an application under subsection (1) unless they are carrying on a business", note := "Limits the assignment power for individual bankrupts." },
     ],
-    quote := "they may not make an application under subsection (1) unless they are carrying on a business; and (b) only rights and obligations in relation to the business may be assigned.",
+    quote := "they may not make an application under subsection (1) unless they are carrying on a business;",
+    formula := none,
+    amounts := [],
+    defLinks := [] }
+
+def rule_BIA_84_1_2_b : Rule :=
+  { id := "BIA-84.1-2-b",
+    provision := "84.1(2)(b)",
+    sectionLabel := "84.1",
+    kind := .prohibition,
+    actor := "court",
+    statement := "For an individual bankrupt, only rights and obligations relating to the business may be assigned under 84.1(1).",
+    conditions := ["The bankrupt is an individual", "The rights and obligations do not relate to the business"],
+    overrides := [
+      { kind := .exception, target := "84.1(1)", targetEncoded := true, words := "only rights and obligations in relation to the business may be assigned", note := "Narrows what the court may assign for an individual." },
+    ],
+    quote := "only rights and obligations in relation to the business may be assigned.",
     formula := none,
     amounts := [],
     defLinks := [] }
@@ -2633,7 +2684,9 @@ def rule_BIA_84_1_5 : Rule :=
     actor := "court",
     statement := "The court may not order the assignment unless satisfied that all monetary defaults under the agreement, other than those arising only from the bankruptcy, insolvency or a non-monetary failure, will be remedied by the day the court fixes.",
     conditions := ["The court is not satisfied that the monetary defaults will be remedied by the day it fixes"],
-    overrides := [],
+    overrides := [
+      { kind := .exception, target := "84.1(1)", targetEncoded := true, words := "The court may not make the order unless", note := "A precondition on the assignment power." },
+    ],
     quote := "The court may not make the order unless it is satisfied that all monetary defaults in relation to the agreement",
     formula := none,
     amounts := [],
@@ -2737,6 +2790,7 @@ def rule_BIA_84_2_6 : Rule :=
       { kind := .exception, target := "84.2(1)", targetEncoded := true, words := "the court may declare that this section does not apply", note := "The hardship relief reaches every protection in the section." },
       { kind := .exception, target := "84.2(2)", targetEncoded := true, words := "the court may declare that this section does not apply", note := "" },
       { kind := .exception, target := "84.2(3)", targetEncoded := true, words := "the court may declare that this section does not apply", note := "" },
+      { kind := .exception, target := "84.2(5)", targetEncoded := true, words := "the court may declare that this section does not apply", note := "" },
     ],
     quote := "the court may declare that this section does not apply — or applies only to the extent declared by the court —",
     formula := none,
@@ -2799,7 +2853,9 @@ def rule_BIA_85_1 : Rule :=
     actor := "the Act",
     statement := "The Act applies to limited partnerships as if they were ordinary partnerships, and when all the general partners become bankrupt the limited partnership's property vests in the trustee.",
     conditions := ["The partnership is a limited partnership"],
-    overrides := [],
+    overrides := [
+      { kind := .deeming, target := "limited partnerships, as ordinary partnerships", targetEncoded := false, words := "This Act applies to limited partnerships in like manner as if limited partnerships were ordinary partnerships", note := "The whole Act applies to limited partnerships as if they were ordinary partnerships." },
+    ],
     quote := "on all the general partners of a limited partnership becoming bankrupt, the property of the limited partnership vests in the trustee.",
     formula := none,
     amounts := [],
@@ -2845,6 +2901,20 @@ def rule_BIA_86_1 : Rule :=
     quote := "all provable claims, including secured claims, of Her Majesty in right of Canada or a province or of any body under an Act respecting workers’ compensation,",
     formula := none,
     amounts := [],
+    defLinks := ["BIA-86-1-WCB"] }
+
+def rule_BIA_86_1_WCB : Rule :=
+  { id := "BIA-86-1-WCB",
+    provision := "86(1)",
+    sectionLabel := "86",
+    kind := .definition,
+    actor := "the Act",
+    statement := "In sections 86 and 87, a workers' compensation body is any body under an Act respecting workers' compensation.",
+    conditions := ["A body under an Act respecting workers' compensation"],
+    overrides := [],
+    quote := "any body under an Act respecting workers’ compensation, in this section and in section 87 called a “workers’ compensation body”",
+    formula := none,
+    amounts := [],
     defLinks := [] }
 
 def rule_BIA_86_2_a : Rule :=
@@ -2861,7 +2931,7 @@ def rule_BIA_86_2_a : Rule :=
     quote := "to claims that are secured by a security or charge of a kind that can be obtained by persons other than Her Majesty or a workers’ compensation body",
     formula := none,
     amounts := [],
-    defLinks := [] }
+    defLinks := ["BIA-86-1-WCB"] }
 
 def rule_BIA_86_2_b : Rule :=
   { id := "BIA-86-2-b",
@@ -2873,7 +2943,8 @@ def rule_BIA_86_2_b : Rule :=
     conditions := ["The claim is secured by a security referred to in 87(1)", "The security is registered in accordance with 87(1)"],
     overrides := [
       { kind := .exception, target := "86(1)", targetEncoded := true, words := "does not apply", note := "" },
-      { kind := .subjectTo, target := "87(2)", targetEncoded := true, words := "to the extent provided in subsection 87(2)", note := "The registered Crown security keeps its rank only within 87(2)." },
+      { kind := .subjectTo, target := "87(2)(a)", targetEncoded := true, words := "to the extent provided in subsection 87(2)", note := "The registered Crown security keeps its rank only within 87(2), encoded by paragraph." },
+      { kind := .subjectTo, target := "87(2)(b)", targetEncoded := true, words := "to the extent provided in subsection 87(2)", note := "" },
     ],
     quote := "to the extent provided in subsection 87(2), to claims that are secured by a security referred to in subsection 87(1), if the security is registered in accordance with that subsection.",
     formula := none,
@@ -2889,8 +2960,9 @@ def rule_BIA_86_3 : Rule :=
     statement := "86(1) does not affect (a) ITA 224(1.2) and (1.3), (b) CPP and EI Act provisions referring to ITA 224(1.2), or (c) similar provincial provisions for withheld income-tax-like sums or CPP-like contributions, which are deemed to have the same effect against any creditor, however secured, as ITA 224(1.2) or CPP 23(2). A saving. ITA 224(1.2) and the CPP and EI Act collection provisions are outside the Act and not encoded.",
     conditions := ["The provision is one listed in paragraphs (a) to (c)"],
     overrides := [
-      { kind := .exception, target := "86(1)", targetEncoded := true, words := "does not affect the operation of", note := "A saving of the source-deduction garnishment powers." },
-      { kind := .deeming, target := "the provincial provision, as ITA 224(1.2) or CPP 23(2)", targetEncoded := false, words := "deemed to have the same effect and scope against any creditor, however secured, as subsection 224(1.2) of the Income Tax Act", note := "" },
+      { kind := .exception, target := "ITA 224(1.2) and (1.3), and the CPP, EI Act and provincial provisions in 86(3)(b) and (c)", targetEncoded := false, words := "does not affect the operation of", note := "A saving: preserves the source-deduction garnishment provisions from the effect of 86(1)." },
+      { kind := .deeming, target := "the provincial provision for (c)(i) sums, as ITA 224(1.2)", targetEncoded := false, words := "deemed to have the same effect and scope against any creditor, however secured, as subsection 224(1.2) of the Income Tax Act", note := "" },
+      { kind := .deeming, target := "the provincial provision for (c)(ii) sums, as CPP 23(2)", targetEncoded := false, words := "or as subsection 23(2) of the Canada Pension Plan in respect of a sum referred to in subparagraph (c)(ii)", note := "" },
       { kind := .notwithstanding, target := "any Act of Canada or of a province or any other law", targetEncoded := false, words := "despite any Act of Canada or of a province or any other law", note := "" },
     ],
     quote := "does not affect the operation of",
@@ -2910,21 +2982,35 @@ def rule_BIA_87_1 : Rule :=
     quote := "is valid in relation to a bankruptcy or proposal only if the security is registered under a prescribed system of registration before the date of the initial bankruptcy event.",
     formula := none,
     amounts := [],
-    defLinks := [] }
+    defLinks := ["BIA-86-1-WCB"] }
 
-def rule_BIA_87_2 : Rule :=
-  { id := "BIA-87-2",
-    provision := "87(2)",
+def rule_BIA_87_2_a : Rule :=
+  { id := "BIA-87-2-a",
+    provision := "87(2)(a)",
     sectionLabel := "87",
     kind := .definition,
     actor := "the Act",
-    statement := "A registered 87(1) security (a) is subordinate to securities for which every step to make them effective against other creditors was taken before its registration, and (b) is valid only for amounts owing at registration, plus interest accruing after.",
+    statement := "In a bankruptcy or proposal, a registered 87(1) security is subordinate to securities for which every step to make them effective against other creditors was taken before its registration.",
     conditions := ["The security is one referred to in 87(1), registered under it"],
     overrides := [],
     quote := "is subordinate to securities in respect of which all steps necessary to make them effective against other creditors were taken before that registration;",
     formula := none,
     amounts := [],
     defLinks := [] }
+
+def rule_BIA_87_2_b : Rule :=
+  { id := "BIA-87-2-b",
+    provision := "87(2)(b)",
+    sectionLabel := "87",
+    kind := .definition,
+    actor := "the Act",
+    statement := "In a bankruptcy or proposal, a registered 87(1) security is valid only for amounts owing to Her Majesty or a workers' compensation body at the time of registration, plus interest accruing after.",
+    conditions := ["The security is one referred to in 87(1), registered under it"],
+    overrides := [],
+    quote := "is valid only in respect of amounts owing to Her Majesty or a workers’ compensation body at the time of that registration, plus any interest subsequently accruing on those amounts.",
+    formula := none,
+    amounts := [],
+    defLinks := ["BIA-86-1-WCB"] }
 
 def rule_BIA_88 : Rule :=
   { id := "BIA-88",
@@ -3134,7 +3220,7 @@ def rule_BIA_97_1 : Rule :=
     statement := "No payment, contract, dealing or transaction to, by or with a bankrupt between the date of the initial bankruptcy event and the date of the bankruptcy is valid, except (a) a payment by the bankrupt to a creditor, (b) a payment or delivery to the bankrupt, (c) a transfer by the bankrupt for adequate valuable consideration, and (d) a contract, dealing or transaction (including giving security) by or with the bankrupt for adequate valuable consideration, which are valid if made in good faith, subject to the Act's rules on executions and other process and on preferences and transfers at undervalue. The date of the initial bankruptcy event (s. 2) is not encoded.",
     conditions := ["Between the date of the initial bankruptcy event and the date of the bankruptcy", "Valid only if within (a) to (d) and made in good faith"],
     overrides := [
-      { kind := .subjectTo, target := "the provisions of this Act on executions, attachments and other process", targetEncoded := false, words := "subject to the provisions of this Act with respect to the effect of bankruptcy on an execution, attachment or other process against property", note := "The protected transactions still yield to s. 70 and the preference and undervalue rules." },
+      { kind := .subjectTo, target := "70(1)", targetEncoded := true, words := "subject to the provisions of this Act with respect to the effect of bankruptcy on an execution, attachment or other process against property", note := "The protected transactions still yield to s. 70 and the preference and undervalue rules." },
       { kind := .subjectTo, target := "95(1)(a)", targetEncoded := true, words := "subject to the provisions of this Act respecting preferences and transfers at undervalue", note := "" },
       { kind := .subjectTo, target := "95(1)(b)", targetEncoded := true, words := "subject to the provisions of this Act respecting preferences and transfers at undervalue", note := "" },
       { kind := .subjectTo, target := "96(1)", targetEncoded := true, words := "subject to the provisions of this Act respecting preferences and transfers at undervalue", note := "" },
@@ -3388,7 +3474,7 @@ def rule_BIA_101_2_2 : Rule :=
     sectionLabel := "101",
     kind := .power,
     actor := "court",
-    statement := "Where the court finds the 101(2)(a) insolvency, it may give judgment against a shareholder who is related to a director or the corporation, or who is a director not liable under 101(2)(b) or 101(3), for the dividend or redemption or purchase price received and not repaid, with interest. Arm's length (s. 4) is not encoded.",
+    statement := "Where the court finds the 101(2)(a) insolvency, it may give judgment against a shareholder who is related to a director or the corporation, or who is a director not liable under 101(2)(b) or 101(3), for the dividend or redemption or purchase price received and not repaid, with interest. Related persons (s. 4) is not encoded.",
     conditions := ["The court made the finding in 101(2)(a)", "The shareholder is related to one or more directors or to the corporation, or is a director not liable under 101(2)(b) or 101(3)"],
     overrides := [],
     quote := "the court may give judgment to the trustee against a shareholder who is related to one or more directors or to the corporation",
@@ -3494,7 +3580,9 @@ def rule_BIA_101_1_1 : Rule :=
     actor := "the Act",
     statement := "Sections 95 to 101 apply, with the necessary modifications, to a Division I proposal unless the proposal provides otherwise.",
     conditions := ["The proposal is made under Division I of Part III", "The proposal does not provide otherwise"],
-    overrides := [],
+    overrides := [
+      { kind := .subjectTo, target := "sections 95 to 101", targetEncoded := false, words := "Sections 95 to 101 apply", note := "The gate carries the provisions it extends to proposals; the range is named as one target." },
+    ],
     quote := "Sections 95 to 101 apply, with any modifications that the circumstances require, to a proposal made under Division I of Part III unless the proposal provides otherwise.",
     formula := none,
     amounts := [],
@@ -3509,7 +3597,8 @@ def rule_BIA_101_1_2 : Rule :=
     statement := "For 101.1(1), in sections 95 to 101 (a) date of the bankruptcy reads as the day a notice of intention is filed or, if none, the day the proposal is filed, and (b) bankrupt, insolvent person or debtor reads as the debtor in respect of whom the proposal is filed.",
     conditions := ["Applying sections 95 to 101 to a proposal under 101.1(1)"],
     overrides := [
-      { kind := .deeming, target := "references in sections 95 to 101, as proposal-stage references", targetEncoded := false, words := "is to be read as a reference to", note := "" },
+      { kind := .deeming, target := "date of the bankruptcy in ss. 95 to 101, as the day the notice of intention or proposal is filed", targetEncoded := false, words := "is to be read as a reference to “day on which a notice of intention is filed”", note := "" },
+      { kind := .deeming, target := "bankrupt, insolvent person or debtor in ss. 95 to 101, as the debtor in respect of whom the proposal is filed", targetEncoded := false, words := "is to be read as a reference to “debtor in respect of whom the proposal is filed”", note := "" },
     ],
     quote := "is to be read as a reference to “day on which a notice of intention is filed”",
     formula := none,
@@ -3532,7 +3621,7 @@ def rule_BIA_101_1_3 : Rule :=
     amounts := [],
     defLinks := [] }
 
-def rules : List Rule := [rule_BIA_67_1, rule_BIA_67_1_a, rule_BIA_67_1_b, rule_BIA_67_1_b_1, rule_BIA_67_1_b_2, rule_BIA_67_1_b_3, rule_BIA_67_1_c, rule_BIA_67_1_c_i, rule_BIA_67_1_c_ii, rule_BIA_67_1_d, rule_BIA_67_2, rule_BIA_67_3, rule_BIA_67_3_a, rule_BIA_67_3_b, rule_BIA_68_1_1, rule_BIA_68_1_2, rule_BIA_69_1, rule_BIA_69_1_a, rule_BIA_69_1_b, rule_BIA_69_1_c, rule_BIA_69_1_d, rule_BIA_69_2_a, rule_BIA_69_2_b, rule_BIA_69_2_c, rule_BIA_69_3, rule_BIA_69_1_1, rule_BIA_69_1_1_a, rule_BIA_69_1_1_b, rule_BIA_69_1_1_c, rule_BIA_69_1_1_d, rule_BIA_69_1_2_a, rule_BIA_69_1_2_b, rule_BIA_69_1_2_c, rule_BIA_69_1_3, rule_BIA_69_1_4, rule_BIA_69_1_5, rule_BIA_69_1_6, rule_BIA_69_2_1, rule_BIA_69_2_2, rule_BIA_69_2_3, rule_BIA_69_2_4, rule_BIA_69_2_4_a, rule_BIA_69_2_4_b, rule_BIA_69_2_5, rule_BIA_69_3_1, rule_BIA_69_3_1_1, rule_BIA_69_3_2, rule_BIA_69_3_2_a, rule_BIA_69_3_2_b, rule_BIA_69_3_2_1, rule_BIA_69_31_1, rule_BIA_69_31_2, rule_BIA_69_31_3, rule_BIA_69_4, rule_BIA_69_41_1, rule_BIA_69_41_2, rule_BIA_69_42, rule_BIA_69_5, rule_BIA_69_6_1, rule_BIA_69_6_2, rule_BIA_69_6_3, rule_BIA_69_6_4, rule_BIA_70_1, rule_BIA_70_2, rule_BIA_71, rule_BIA_72_1, rule_BIA_72_2, rule_BIA_72_1_1, rule_BIA_72_1_2, rule_BIA_73_1, rule_BIA_73_2, rule_BIA_73_3, rule_BIA_73_4, rule_BIA_74_1, rule_BIA_74_2, rule_BIA_74_3, rule_BIA_74_4, rule_BIA_75, rule_BIA_76, rule_BIA_77_1, rule_BIA_77_2, rule_BIA_78, rule_BIA_79, rule_BIA_80, rule_BIA_81_1, rule_BIA_81_2, rule_BIA_81_3, rule_BIA_81_4, rule_BIA_81_5, rule_BIA_81_6, rule_BIA_81_1_1, rule_BIA_81_1_2, rule_BIA_81_1_4, rule_BIA_81_1_5, rule_BIA_81_1_6, rule_BIA_81_1_7, rule_BIA_81_1_8, rule_BIA_81_1_9, rule_BIA_81_1_10, rule_BIA_81_1_11, rule_BIA_81_1_12_PSR, rule_BIA_81_1_12_R, rule_BIA_81_2_1, rule_BIA_81_2_2_AQUACULTURE, rule_BIA_81_2_2_AQOP, rule_BIA_81_2_2_AQUACULTURIST, rule_BIA_81_2_2_APA, rule_BIA_81_2_2_FARM, rule_BIA_81_2_2_FARMER, rule_BIA_81_2_2_FISH, rule_BIA_81_2_2_FISHERMAN, rule_BIA_81_2_2_FISHING, rule_BIA_81_2_2_PAGR, rule_BIA_81_2_2_PAQ, rule_BIA_81_2_2_PSEA, rule_BIA_81_2_3, rule_BIA_81_2_4, rule_BIA_81_2_5, rule_BIA_81_3_1, rule_BIA_81_3_2, rule_BIA_81_3_3, rule_BIA_81_3_4, rule_BIA_81_3_5, rule_BIA_81_3_6, rule_BIA_81_3_7, rule_BIA_81_3_8, rule_BIA_81_3_9_COMP, rule_BIA_81_3_9_R, rule_BIA_81_4_1, rule_BIA_81_4_2, rule_BIA_81_4_3, rule_BIA_81_4_4, rule_BIA_81_4_5, rule_BIA_81_4_6, rule_BIA_81_4_7, rule_BIA_81_4_8, rule_BIA_81_4_9_COMP, rule_BIA_81_4_9_PSR, rule_BIA_81_4_9_R, rule_BIA_81_5_1, rule_BIA_81_5_2, rule_BIA_81_5_3, rule_BIA_81_6_1, rule_BIA_81_6_2, rule_BIA_81_6_3, rule_BIA_81_6_4_PSR, rule_BIA_81_6_4_R, rule_BIA_81_7_1, rule_BIA_81_7_2, rule_BIA_81_7_3, rule_BIA_81_7_4, rule_BIA_81_7_5, rule_BIA_81_7_6, rule_BIA_81_7_7_PFV, rule_BIA_81_7_7_POS, rule_BIA_81_7_7_R, rule_BIA_81_7_7_STR, rule_BIA_82_1, rule_BIA_82_2, rule_BIA_83_1, rule_BIA_83_1_a, rule_BIA_83_1_b, rule_BIA_83_1_c, rule_BIA_83_2, rule_BIA_83_2_a, rule_BIA_83_2_b, rule_BIA_83_2_c, rule_BIA_83_3, rule_BIA_84, rule_BIA_84_1_1, rule_BIA_84_1_2, rule_BIA_84_1_3, rule_BIA_84_1_4, rule_BIA_84_1_5, rule_BIA_84_1_6, rule_BIA_84_2_1, rule_BIA_84_2_2, rule_BIA_84_2_3, rule_BIA_84_2_4, rule_BIA_84_2_5, rule_BIA_84_2_6, rule_BIA_84_2_7, rule_BIA_84_2_8, rule_BIA_84_2_9, rule_BIA_85_1, rule_BIA_85_2, rule_BIA_85_3, rule_BIA_86_1, rule_BIA_86_2_a, rule_BIA_86_2_b, rule_BIA_86_3, rule_BIA_87_1, rule_BIA_87_2, rule_BIA_88, rule_BIA_95_1_a, rule_BIA_95_1_b, rule_BIA_95_2, rule_BIA_95_2_1, rule_BIA_95_3_CH, rule_BIA_95_3_CM, rule_BIA_95_3_CREDITOR, rule_BIA_95_3_MD, rule_BIA_96_1, rule_BIA_96_1_a, rule_BIA_96_1_b, rule_BIA_96_2, rule_BIA_96_3, rule_BIA_97_1, rule_BIA_97_2, rule_BIA_97_3, rule_BIA_98_1, rule_BIA_98_2, rule_BIA_98_3, rule_BIA_98_4, rule_BIA_98_1_1, rule_BIA_98_1_2, rule_BIA_98_1_3, rule_BIA_98_1_4, rule_BIA_99_1, rule_BIA_99_2, rule_BIA_101_1, rule_BIA_101_2, rule_BIA_101_2_01, rule_BIA_101_2_1, rule_BIA_101_2_2, rule_BIA_101_3, rule_BIA_101_3_1, rule_BIA_101_4, rule_BIA_101_5, rule_BIA_101_5_1, rule_BIA_101_6, rule_BIA_101_1_1, rule_BIA_101_1_2, rule_BIA_101_1_3]
+def rules : List Rule := [rule_BIA_67_1, rule_BIA_67_1_a, rule_BIA_67_1_b, rule_BIA_67_1_b_1, rule_BIA_67_1_b_2, rule_BIA_67_1_b_3, rule_BIA_67_1_c, rule_BIA_67_1_c_i, rule_BIA_67_1_c_ii, rule_BIA_67_1_d, rule_BIA_67_2, rule_BIA_67_3, rule_BIA_67_3_a, rule_BIA_67_3_b, rule_BIA_68_1_1, rule_BIA_68_1_2, rule_BIA_69_1, rule_BIA_69_1_a, rule_BIA_69_1_b, rule_BIA_69_1_c, rule_BIA_69_1_d, rule_BIA_69_2_a, rule_BIA_69_2_b, rule_BIA_69_2_c, rule_BIA_69_3, rule_BIA_69_1_1, rule_BIA_69_1_1_a, rule_BIA_69_1_1_b, rule_BIA_69_1_1_c, rule_BIA_69_1_1_d, rule_BIA_69_1_2_a, rule_BIA_69_1_2_b, rule_BIA_69_1_2_c, rule_BIA_69_1_3, rule_BIA_69_1_4, rule_BIA_69_1_5, rule_BIA_69_1_6, rule_BIA_69_2_1, rule_BIA_69_2_2, rule_BIA_69_2_3, rule_BIA_69_2_4, rule_BIA_69_2_4_a, rule_BIA_69_2_4_b, rule_BIA_69_2_5, rule_BIA_69_3_1, rule_BIA_69_3_1_1, rule_BIA_69_3_2, rule_BIA_69_3_2_a, rule_BIA_69_3_2_b, rule_BIA_69_3_2_1, rule_BIA_69_31_1, rule_BIA_69_31_2, rule_BIA_69_31_3, rule_BIA_69_4, rule_BIA_69_41_1, rule_BIA_69_41_2, rule_BIA_69_42, rule_BIA_69_5, rule_BIA_69_6_1, rule_BIA_69_6_2, rule_BIA_69_6_3, rule_BIA_69_6_4, rule_BIA_70_1, rule_BIA_70_2, rule_BIA_71, rule_BIA_72_1, rule_BIA_72_2, rule_BIA_72_1_1, rule_BIA_72_1_2, rule_BIA_73_1, rule_BIA_73_2, rule_BIA_73_3, rule_BIA_73_4, rule_BIA_74_1, rule_BIA_74_2, rule_BIA_74_3, rule_BIA_74_4, rule_BIA_75, rule_BIA_76, rule_BIA_77_1, rule_BIA_77_2, rule_BIA_78, rule_BIA_79, rule_BIA_80, rule_BIA_81_1, rule_BIA_81_2, rule_BIA_81_3, rule_BIA_81_4, rule_BIA_81_5, rule_BIA_81_6, rule_BIA_81_1_1, rule_BIA_81_1_2, rule_BIA_81_1_4, rule_BIA_81_1_5, rule_BIA_81_1_6, rule_BIA_81_1_7, rule_BIA_81_1_8, rule_BIA_81_1_9, rule_BIA_81_1_10, rule_BIA_81_1_11, rule_BIA_81_1_12_PSR, rule_BIA_81_1_12_R, rule_BIA_81_2_1, rule_BIA_81_2_1_L, rule_BIA_81_2_2_AQUACULTURE, rule_BIA_81_2_2_AQOP, rule_BIA_81_2_2_AQUACULTURIST, rule_BIA_81_2_2_APA, rule_BIA_81_2_2_FARM, rule_BIA_81_2_2_FARMER, rule_BIA_81_2_2_FISH, rule_BIA_81_2_2_FISHERMAN, rule_BIA_81_2_2_FISHING, rule_BIA_81_2_2_PAGR, rule_BIA_81_2_2_PAQ, rule_BIA_81_2_2_PSEA, rule_BIA_81_2_3, rule_BIA_81_2_4, rule_BIA_81_2_5, rule_BIA_81_3_1, rule_BIA_81_3_2, rule_BIA_81_3_3, rule_BIA_81_3_4, rule_BIA_81_3_5, rule_BIA_81_3_6, rule_BIA_81_3_7, rule_BIA_81_3_8, rule_BIA_81_3_9_COMP, rule_BIA_81_3_9_R, rule_BIA_81_4_1, rule_BIA_81_4_2, rule_BIA_81_4_3, rule_BIA_81_4_4, rule_BIA_81_4_5, rule_BIA_81_4_6, rule_BIA_81_4_7, rule_BIA_81_4_8, rule_BIA_81_4_9_COMP, rule_BIA_81_4_9_PSR, rule_BIA_81_4_9_R, rule_BIA_81_5_1, rule_BIA_81_5_2, rule_BIA_81_5_3, rule_BIA_81_6_1, rule_BIA_81_6_2, rule_BIA_81_6_3, rule_BIA_81_6_4_PSR, rule_BIA_81_6_4_R, rule_BIA_81_7_1, rule_BIA_81_7_2, rule_BIA_81_7_3, rule_BIA_81_7_4, rule_BIA_81_7_5, rule_BIA_81_7_6, rule_BIA_81_7_7_PFV, rule_BIA_81_7_7_POS, rule_BIA_81_7_7_R, rule_BIA_81_7_7_STR, rule_BIA_82_1, rule_BIA_82_2, rule_BIA_83_1, rule_BIA_83_1_a, rule_BIA_83_1_b, rule_BIA_83_1_c, rule_BIA_83_2, rule_BIA_83_2_a, rule_BIA_83_2_b, rule_BIA_83_2_c, rule_BIA_83_3, rule_BIA_84, rule_BIA_84_1_1, rule_BIA_84_1_2_a, rule_BIA_84_1_2_b, rule_BIA_84_1_3, rule_BIA_84_1_4, rule_BIA_84_1_5, rule_BIA_84_1_6, rule_BIA_84_2_1, rule_BIA_84_2_2, rule_BIA_84_2_3, rule_BIA_84_2_4, rule_BIA_84_2_5, rule_BIA_84_2_6, rule_BIA_84_2_7, rule_BIA_84_2_8, rule_BIA_84_2_9, rule_BIA_85_1, rule_BIA_85_2, rule_BIA_85_3, rule_BIA_86_1, rule_BIA_86_1_WCB, rule_BIA_86_2_a, rule_BIA_86_2_b, rule_BIA_86_3, rule_BIA_87_1, rule_BIA_87_2_a, rule_BIA_87_2_b, rule_BIA_88, rule_BIA_95_1_a, rule_BIA_95_1_b, rule_BIA_95_2, rule_BIA_95_2_1, rule_BIA_95_3_CH, rule_BIA_95_3_CM, rule_BIA_95_3_CREDITOR, rule_BIA_95_3_MD, rule_BIA_96_1, rule_BIA_96_1_a, rule_BIA_96_1_b, rule_BIA_96_2, rule_BIA_96_3, rule_BIA_97_1, rule_BIA_97_2, rule_BIA_97_3, rule_BIA_98_1, rule_BIA_98_2, rule_BIA_98_3, rule_BIA_98_4, rule_BIA_98_1_1, rule_BIA_98_1_2, rule_BIA_98_1_3, rule_BIA_98_1_4, rule_BIA_99_1, rule_BIA_99_2, rule_BIA_101_1, rule_BIA_101_2, rule_BIA_101_2_01, rule_BIA_101_2_1, rule_BIA_101_2_2, rule_BIA_101_3, rule_BIA_101_3_1, rule_BIA_101_4, rule_BIA_101_5, rule_BIA_101_5_1, rule_BIA_101_6, rule_BIA_101_1_1, rule_BIA_101_1_2, rule_BIA_101_1_3]
 
 theorem ids_unique : idsUnique rules = true := by decide
 theorem sections_exist : sectionsExist sectionLabels rules = true := by decide
@@ -3576,6 +3665,24 @@ def wageSecuredReceivership (owed paid : Amount) : Amount :=
   evalExpr [("owedWages", owed), ("paidWages", paid)]
     (ruleFormula rule_BIA_81_4_1)
 
+/-- s. 73(3): the money the executing officer remits to the trustee. -/
+def remittance73 (realized fees costs : Amount) : Amount :=
+  evalExpr [("moneyRealized", realized), ("executingOfficerFees", fees),
+            ("costs70_2", costs)] (ruleFormula rule_BIA_73_3)
+
+/-- s. 81.2(1): the trustee's or receiver's liability on disposing of
+    inventory covered by the farmer, fisherman or aquaculturist
+    security. -/
+def liability81_2 (claim realized cost : Amount) : Amount :=
+  evalExpr [("claimAmount", claim), ("amountRealized", realized),
+            ("realizationCost", cost)] (ruleFormula rule_BIA_81_2_1_L)
+
+/-- s. 81.3(5): the trustee's liability on disposing of current
+    assets covered by the wage security. -/
+def liability81_3 (claim realized : Amount) : Amount :=
+  evalExpr [("claimAmount", claim), ("amountRealized", realized)]
+    (ruleFormula rule_BIA_81_3_5)
+
 /-- s. 96(1): the payment order measure for a transfer at undervalue. -/
 def undervalueOrder (given received : Amount) : Amount :=
   evalExpr [("considerationGiven", given), ("considerationReceived", received)]
@@ -3586,6 +3693,10 @@ theorem golden_w2_under_cap : amountEq (wageSecured (d 1200) (d 0)) (d 1200) = t
 theorem golden_w3_cap_floored_at_zero : amountEq (disbursementSecured (d 1400) (d 1200)) (d 0) = true := by decide
 theorem golden_at_cap_inclusive : amountEq (wageSecured (d 2000) (d 0)) (d 2000) = true := by decide
 theorem golden_one_over_cap : amountEq (wageSecured (d 2001) (d 0)) (d 2000) = true := by decide
+theorem golden_remittance_73_3 : amountEq (remittance73 (d 10000) (d 500) (d 300)) (d 9200) = true := by decide
+theorem golden_liability_81_2_net : amountEq (liability81_2 (d 5000) (d 4000) (d 1000)) (d 3000) = true := by decide
+theorem golden_liability_81_2_costs_exceed : amountEq (liability81_2 (d 5000) (d 800) (d 1000)) (d 0) = true := by decide
+theorem golden_liability_81_3_capped : amountEq (liability81_3 (d 1500) (d 1000)) (d 1000) = true := by decide
 theorem golden_undervalue_difference : amountEq (undervalueOrder (d 100000) (d 40000)) (d 60000) = true := by decide
 
 theorem combo_receivership_matches_bankruptcy : amountEq (wageSecuredReceivership (d 3000) (d 500)) (wageSecured (d 3000) (d 500)) = true := by decide

@@ -991,18 +991,39 @@
     },
     {
       "act": "Bankruptcy and Insolvency Act (B-3)",
-      "claimIssue": null,
-      "claimedOn": null,
-      "holder": null,
+      "claimIssue": 57,
+      "claimedOn": "2026-12-10",
+      "holder": "FileBay",
       "id": "bia-property-exemptions",
       "landedOn": null,
-      "notes": "Roadmap: Bankruptcy and Insolvency 2. New Act added Dec 9, 2026, open for claims.",
+      "notes": "238 rules (Part IV, ss. 67 to 101.2 less s. 68, at subsection grain, paragraphs where they carry their own rule): definition 104, prohibition 36, exemption 35, duty 25, power 15, applicationGate 8, saving 8, permission 7. 180 override edges (124 resolved inside the block, 56 marked unencoded), 72 definition links, 12 typed formulas (ss. 73(3), 73(4), the 81.2(1) liability, 81.3(1), (3), (5), 81.4(1), (3), (5), 81.5(3), 81.6(3), 96(1)), 10 golden and 2 interaction theorems and 12 edge facts in the slice, all by decide. Data in tools/rules_bia-property-exemptions.py, rendered to CaLaw/Rules/BiaPropertyExemptions.lean. s. 68 is bia-surplus-income. Repeal placeholders (ss. 89 to 94, 100, 101.2 and four repealed paragraphs) carry no rule. Named gaps: the date of the initial bankruptcy event and the other s. 2 terms used, s. 4 related persons and arm's length, provincial exemption and trust law, the Income Tax Act, CPP, EI Act and pension statutes, and the prescribed matters. The s. 96(1) measure is given minus received (the text names the values in the other order; the rule's condition keeps it positive). The stays in ss. 69 to 69.31 overlap the bia-proposals scope and are encoded here. Comparator accounting over the 12 formula rules, English and French: 0 unaccounted items; the phrase tables extract no comparator fact from these shapes (the caps are the minuend of an excess), so the run is clean but largely vacuous and the caps are carried by golden theorems and properties. Boundary suite: 24 theorems, passing; the generator recognizes no threshold in these shapes and produces only the all-zero and all-rich points. Roadmap: Bankruptcy and Insolvency 2.",
       "scope": "Part IV (ss. 67-101.2): the property that vests in the trustee (s. 67), exempt property, preferences (s. 95) and transfers at undervalue (s. 96)",
-      "status": "unclaimed",
+      "status": "done",
       "title": "Property of the estate and exemptions",
-      "updated": "2026-12-09",
-      "verifications": [],
-      "dependsOn": []
+      "updated": "2026-12-10",
+      "verifications": [
+        {
+          "layer": "second-reading",
+          "who": "lawyer agent run as two fresh sub-agents in parallel (ss. 67 to 81.2 and ss. 81.3 to 101.1), same-family: Anthropic Claude (claude-opus-5-5) in Claude Code, the same model family as the drafter",
+          "date": "2026-12-10",
+          "sourceVersion": "Bankruptcy and Insolvency Act (B-3), Justice Canada XML snapshot 855cdfc (2026-11-16), English",
+          "scope": "all rules, round 1 on 234 rules (2,106 fields), against the full English text of Part IV ss. 67 to 101.2 less s. 68 (marginal notes marked), with docs/rule-shape.md; the readers saw no drafting notes",
+          "found": "Round 1: 14 wrong fields (overrides 6, statement 4, defLinks 2, actor 1, amounts 1; kind 0, quote 0, conditions 0, formula 0) and 3 missing rules (86(1) workers' compensation body, 84.1(2)(b), 87(2)(b)); all fixed, and further defensible points taken (gate kinds, edge retargeting, seven more typed formulas). Round 2, same readers, on the corrected data: 3 wrong, all from the fix cycle; fixed. Round 3: 0 wrong. 31 defensible points left as recorded in the pull request.",
+          "artifact": "second-reading verdict files (three rounds, two readers), summarized in the block's pull request; not committed",
+          "notChecked": [
+            "French version",
+            "case law",
+            "guidance divergence",
+            "provisions outside the closure",
+            "versions after the pinned date"
+          ]
+        }
+      ],
+      "dependsOn": [],
+      "comparators": "run-clean",
+      "boundary": "suite-passing",
+      "properties": "limits-recorded",
+      "propertiesNote": "Proved over the full input range in CaLaw/Rules/BiaPropertyExemptionsProperties.lean: the s. 81.3(1) and (3) securities never exceed the amount owed or the $2,000 / $1,000 cap, are never negative on a nonnegative claim, and never rise as the amount paid rises; the s. 81.4(1) and (3) securities compute as the s. 81.3 ones; the s. 81.3(5) liability never exceeds the claim or the amount realized, and ss. 81.4(5), 81.5(3), 81.6(3) carry the same formula; the s. 81.2(1) liability never exceeds the claim and is never negative.\nLimits recorded: the s. 73(3), 73(4) and 96(1) differences have no floor in the text and their sign rests on conditions the expression type cannot state; no property is claimed for them beyond the sampled theorems in the slice."
     },
     {
       "act": "Bankruptcy and Insolvency Act (B-3)",

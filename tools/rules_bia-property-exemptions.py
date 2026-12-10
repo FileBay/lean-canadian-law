@@ -57,6 +57,10 @@ def R(id, provision, section, kind, actor, statement, conditions, quote,
 DIBE = " The date of the initial bankruptcy event (s. 2) is not encoded."
 ARM = " Arm's length (s. 4) is not encoded."
 PRESC = " What is prescribed (General Rules) is not encoded."
+LIAB = (" The measure is typed as lesser(claimAmount, amountRealized), where "
+        "claimAmount is the claim or amounts the security covers (the "
+        "secured part, not the gross claim): the liability is that secured "
+        "claim, capped at the amount realized.")
 
 DATA = []
 
@@ -307,18 +311,23 @@ DATA += [
        "insolvent person is not bankrupt"],
       "on the filing of a notice of intention under section 50.4 by an "
       "insolvent person,",
-      [E("subjectTo", "69(2)", "Subject to subsections (2) and (3) and "
+      [E("subjectTo", "69(2)(a)", "Subject to subsections (2) and (3) and "
          "sections 69.4, 69.5 and 69.6",
-         "The stay yields to the limits in 69(2) and 69(3), the court's "
+         "The stay yields to the limits in 69(2)(a) to (c) and 69(3), the court's "
          "power to lift it (69.4), provincial legislation (69.5) and the "
-         "regulatory-body rule (69.6)."),
+         "regulatory-body rule (69.6(2)). Subsections encoded by paragraph are "
+         "targeted by paragraph."),
+       E("subjectTo", "69(2)(b)", "Subject to subsections (2) and (3) and "
+         "sections 69.4, 69.5 and 69.6"),
+       E("subjectTo", "69(2)(c)", "Subject to subsections (2) and (3) and "
+         "sections 69.4, 69.5 and 69.6"),
        E("subjectTo", "69(3)", "Subject to subsections (2) and (3) and "
          "sections 69.4, 69.5 and 69.6"),
        E("subjectTo", "69.4", "Subject to subsections (2) and (3) and "
          "sections 69.4, 69.5 and 69.6"),
        E("subjectTo", "69.5", "Subject to subsections (2) and (3) and "
          "sections 69.4, 69.5 and 69.6"),
-       E("subjectTo", "69.6", "Subject to subsections (2) and (3) and "
+       E("subjectTo", "69.6(2)", "Subject to subsections (2) and (3) and "
          "sections 69.4, 69.5 and 69.6")]),
     R("BIA-69-1-a", "69(1)(a)", "69", "prohibition", "creditor",
       "No creditor has any remedy against the insolvent person or the "
@@ -410,7 +419,7 @@ DATA += [
       "consented to the enforcement action; or",
       [E("exception", "69(1)", "The stays provided by subsection (1) do not "
          "apply")]),
-    R("BIA-69-3", "69(3)", "69", "definition", "the Act",
+    R("BIA-69-3", "69(3)", "69", "applicationGate", "the Act",
       "The Crown stays in 69(1)(c) and (d) do not apply, or end, for Her "
       "Majesty in right of Canada and every province if (a) the insolvent "
       "person defaults on an amount that falls due to Her Majesty after the "
@@ -444,9 +453,13 @@ DATA += [
        "insolvent person"],
       "on the filing of a proposal under subsection 62(1) in respect of an "
       "insolvent person,",
-      [E("subjectTo", "69.1(2)", "Subject to subsections (2) to (6) and "
+      [E("subjectTo", "69.1(2)(a)", "Subject to subsections (2) to (6) and "
          "sections 69.4, 69.5 and 69.6",
          "The stay yields to 69.1(2) to (6), 69.4, 69.5 and 69.6."),
+       E("subjectTo", "69.1(2)(b)", "Subject to subsections (2) to (6) and "
+         "sections 69.4, 69.5 and 69.6"),
+       E("subjectTo", "69.1(2)(c)", "Subject to subsections (2) to (6) and "
+         "sections 69.4, 69.5 and 69.6"),
        E("subjectTo", "69.1(3)", "Subject to subsections (2) to (6) and "
          "sections 69.4, 69.5 and 69.6"),
        E("subjectTo", "69.1(4)", "Subject to subsections (2) to (6) and "
@@ -459,7 +472,7 @@ DATA += [
          "sections 69.4, 69.5 and 69.6"),
        E("subjectTo", "69.5", "Subject to subsections (2) to (6) and "
          "sections 69.4, 69.5 and 69.6"),
-       E("subjectTo", "69.6", "Subject to subsections (2) to (6) and "
+       E("subjectTo", "69.6(2)", "Subject to subsections (2) to (6) and "
          "sections 69.4, 69.5 and 69.6")]),
     R("BIA-69.1-1-a", "69.1(1)(a)", "69.1", "prohibition", "creditor",
       "No creditor has any remedy against the insolvent person or the "
@@ -552,7 +565,7 @@ DATA += [
       "consented to the enforcement action; or",
       [E("exception", "69.1(1)", "The stays provided by subsection (1) do "
          "not apply")]),
-    R("BIA-69.1-3", "69.1(3)", "69.1", "definition", "the Act",
+    R("BIA-69.1-3", "69.1(3)", "69.1", "applicationGate", "the Act",
       "The Crown stays in 69.1(1)(c) and (d) do not apply, or end, for Her "
       "Majesty in right of Canada and every province on (a) a post-filing "
       "default on an amount that could be subject to a 224(1.2)-type "
@@ -569,7 +582,7 @@ DATA += [
          "(d) does not apply, or terminates,", "As in 69(3)."),
        E("exception", "69.1(1)(d)", "A stay provided by paragraph (1)(c) or "
          "(d) does not apply, or terminates,")]),
-    R("BIA-69.1-4", "69.1(4)", "69.1", "definition", "the Act",
+    R("BIA-69.1-4", "69.1(4)", "69.1", "applicationGate", "the Act",
       "If the Crown stay under 69(1)(c) or (d) does not apply or ends by "
       "virtue of 69(3), the Crown stay under 69.1(1)(c) or (d) does not "
       "apply either.",
@@ -702,7 +715,11 @@ DATA += [
        E("subjectTo", "127 to 135", "Subject to sections 79 and 127 to 135 "
          "and subsection 248(1)"),
        E("subjectTo", "248(1)", "Subject to sections 79 and 127 to 135 and "
-         "subsection 248(1)")]),
+         "subsection 248(1)"),
+       E("exception", "69.2(1)", "does not prevent a secured creditor from "
+         "realizing or otherwise dealing with his security",
+         "Takes secured creditors out of the consumer proposal stay unless "
+         "the court orders otherwise.")]),
     R("BIA-69.2-4-a", "69.2(4)(a)", "69.2", "prohibition", "court",
       "For a security for a debt due at the approval (or deemed approval) "
       "of the consumer proposal, or due within six months after, the court "
@@ -763,7 +780,7 @@ DATA += [
          "sections 69.4 and 69.5"),
        E("subjectTo", "69.5", "Subject to subsections (1.1) and (2) and "
          "sections 69.4 and 69.5")]),
-    R("BIA-69.3-1.1", "69.3(1.1)", "69.3", "definition", "the Act",
+    R("BIA-69.3-1.1", "69.3(1.1)", "69.3", "applicationGate", "the Act",
       "The bankruptcy stay ceases to apply to a creditor on the day the "
       "trustee is discharged.",
       ["The trustee has been discharged"],
@@ -785,7 +802,11 @@ DATA += [
        E("subjectTo", "127 to 135", "Subject to sections 79 and 127 to 135 "
          "and subsection 248(1)"),
        E("subjectTo", "248(1)", "Subject to sections 79 and 127 to 135 and "
-         "subsection 248(1)")]),
+         "subsection 248(1)"),
+       E("exception", "69.3(1)", "does not prevent a secured creditor from "
+         "realizing or otherwise dealing with his or her security",
+         "Takes secured creditors out of the bankruptcy stay unless the "
+         "court orders otherwise.")]),
     R("BIA-69.3-2-a", "69.3(2)(a)", "69.3", "prohibition", "court",
       "For a security for a debt due when the bankrupt became bankrupt, or "
       "due within six months after, the court may not postpone the secured "
@@ -891,7 +912,12 @@ DATA += [
        "grounds (either)"],
       "may apply to the court for a declaration that those sections no "
       "longer operate in respect of that creditor or person, and the court "
-      "may make such a declaration"),
+      "may make such a declaration",
+      [E("exception", "sections 69 to 69.31", "a declaration that those "
+         "sections no longer operate in respect of that creditor or person",
+         "The court may lift any stay in ss. 69 to 69.31, including the "
+         "directors' stay, for the applicant; the range is named as one "
+         "target.")]),
     R("BIA-69.41-1", "69.41(1)", "69.41", "exemption", "the Act",
       "Sections 69 to 69.31 do not apply to a claim referred to in "
       "subsection 121(4). Section 121 is outside the block and not "
@@ -944,7 +970,9 @@ DATA += [
        "refers to it",
        "The sum is a withheld income-tax-like amount, or is of the same "
        "nature as a CPP contribution under a provincial pension plan "
-       "(either)"],
+       "(either)",
+       "The stay in question is not one under 69(1)(c) or (d) or 69.1(1)(c) "
+       "or (d)"],
       "sections 69 to 69.3 do not affect the operation of any provision of "
       "provincial legislation that has a similar purpose to subsection "
       "224(1.2) of the Income Tax Act",
@@ -953,18 +981,23 @@ DATA += [
          "any provision of provincial legislation",
          "A saving: the stays leave these provincial provisions intact."),
        E("exception", "69(1)(c)", "Except for paragraphs 69(1)(c) and (d) "
-         "and 69.1(1)(c) and (d)", "The Crown stays still bind the "
-         "provinces."),
+         "and 69.1(1)(c) and (d)", "A carve-out from this saving, not an "
+         "override of the stays: the Crown stays in 69(1)(c), (d) and "
+         "69.1(1)(c), (d) are kept out of the saving and still bind "
+         "provincial collection."),
        E("exception", "69(1)(d)", "Except for paragraphs 69(1)(c) and (d) "
          "and 69.1(1)(c) and (d)"),
        E("exception", "69.1(1)(c)", "Except for paragraphs 69(1)(c) and (d) "
          "and 69.1(1)(c) and (d)"),
        E("exception", "69.1(1)(d)", "Except for paragraphs 69(1)(c) and (d) "
          "and 69.1(1)(c) and (d)"),
-       E("deeming", "the provincial provision, as ITA 224(1.2) or CPP 23(2)",
+       E("deeming", "the provincial provision for (a) sums, as ITA 224(1.2)",
          "deemed to have the same effect and scope against any creditor, "
          "however secured, as subsection 224(1.2) of the Income Tax Act",
          ""),
+       E("deeming", "the provincial provision for (b) sums, as CPP 23(2)",
+         "or as subsection 23(2) of the Canada Pension Plan in respect of a "
+         "sum referred to in paragraph (b)", ""),
        E("notwithstanding", "any Act of Canada or of a province or any "
          "other law", "despite any Act of Canada or of a province or any "
          "other law")]),
@@ -1152,7 +1185,8 @@ DATA += [
       "a person who purchases the property in good faith under a sale by "
       "the executing officer acquires a good title to the property against "
       "the trustee."),
-    R("BIA-73-2", "73(2)", "73", "duty", "executing officer",
+    R("BIA-73-2", "73(2)", "73", "duty",
+      "executing officer, other court officer or other person who seized the property",
       "Once an assignment or bankruptcy order has been made, the executing "
       "officer, other court officer or anyone who has seized the bankrupt's "
       "property under execution, attachment or other process must, on "
@@ -1168,25 +1202,35 @@ DATA += [
     R("BIA-73-3", "73(3)", "73", "duty", "executing officer",
       "If the executing officer has sold any of the bankrupt's property, "
       "the officer must deliver to the trustee the money realized, less the "
-      "officer's fees and the costs referred to in 70(2).",
+      "officer's fees and the costs referred to in 70(2). Typed as money "
+      "realized minus (fees plus 70(2) costs); the text carries no floor "
+      "words.",
       ["The executing officer has sold property of the bankrupt"],
       "the executing officer shall deliver to the trustee the money so "
       "realized less the executing officer’s fees and the costs referred to "
-      "in subsection 70(2)."),
+      "in subsection 70(2).",
+      formula={"sub": [{"var": "moneyRealized"},
+                       {"add": [{"var": "executingOfficerFees"},
+                                {"var": "costs70_2"}]}]}),
     R("BIA-73-4", "73(4)", "73", "duty", "person holding the property",
       "Property of a bankrupt under seizure for rent or taxes must be "
       "delivered without delay to the trustee on production of a certified "
       "copy of the order or assignment; the costs of distress (in Quebec, "
       "seizure) are secured by a security ranking ahead of any other on the "
       "property, and if it has been sold the proceeds less those costs and "
-      "the sale costs are paid to the trustee.",
+      "the sale costs are paid to the trustee. The remittance is typed as "
+      "proceeds minus (costs of distress or seizure plus costs of sale); "
+      "the text carries no floor words.",
       ["The property is under seizure for rent or taxes",
        "A copy of the bankruptcy order or assignment certified by the "
        "trustee is produced"],
       "Any property of a bankrupt under seizure for rent or taxes shall on "
       "production of a copy of the bankruptcy order or the assignment "
       "certified by the trustee as a true copy be delivered without delay "
-      "to the trustee"),
+      "to the trustee",
+      formula={"sub": [{"var": "saleProceeds"},
+                       {"add": [{"var": "distressCosts"},
+                                {"var": "saleCosts"}]}]}),
     R("BIA-74-1", "74(1)", "74", "permission", "trustee",
       "The bankruptcy order (or a copy certified by the court officer) or "
       "the assignment (or a copy certified by the official receiver) may be "
@@ -1240,8 +1284,9 @@ DATA += [
       "bankruptcy order or assignment, is valid under its terms and "
       "provincial law as if there were no bankruptcy order or assignment, "
       "unless the order, assignment, notice or caution was registered "
-      "against the property first. The s. 97(3) meaning of adequate "
-      "valuable consideration is limited to s. 97 and is not linked here.",
+      "against the property first. The s. 97(2) meaning of adequate "
+      "valuable consideration is limited to s. 97(1)(c) and (d) and is not "
+      "linked here.",
       ["Made to or in favour of a bona fide purchaser, mortgagee or "
        "hypothecary creditor",
        "For adequate valuable consideration",
@@ -1437,13 +1482,16 @@ DATA += [
       "If the goods were partly paid for when the demand was presented, the "
       "right to repossess is read as a right (a) to repossess a portion "
       "proportional to the unpaid amount, or (b) to repossess all the goods "
-      "on paying back the partial payment.",
+      "on paying back the partial payment. The proportion in (a) divides by "
+      "a variable (the price), which the expression type cannot state, so it "
+      "stays in prose.",
       ["The goods were partly paid for when the demand under 81.1(1)(a) "
        "was presented"],
       "the supplier’s right to repossess under subsection (1) shall be read "
       "as a right",
       [E("deeming", "the right to repossess, as a proportional or "
-         "repayment right", "shall be read as a right", "")]),
+         "repayment right", "shall be read as a right", "")],
+      defLinks=["BIA-81.1-12-R"]),
     R("BIA-81.1-4", "81.1(4)", "81.1", "definition", "the Act",
       "If a notice of intention under 50.4 or a proposal was filed after "
       "delivery and before the bankruptcy or receivership, the 30-day "
@@ -1453,7 +1501,8 @@ DATA += [
        "before the purchaser became bankrupt or subject to a receivership"],
       "the 30-day period referred to in paragraph (1)(b) is the 30-day "
       "period before the filing of the notice of intention",
-      amounts=[("days before the filing", 30, 1)]),
+      amounts=[("days before the filing", 30, 1)],
+      defLinks=["BIA-81.1-12-PSR"]),
     R("BIA-81.1-5", "81.1(5)", "81.1", "definition", "the Act",
       "The supplier's right expires if not exercised within the 15-day "
       "period in 81.1(1)(a), unless the trustee, receiver or court extends "
@@ -1463,7 +1512,8 @@ DATA += [
       "A supplier’s right to repossess goods under this section expires if "
       "not exercised within the 15-day period referred to in paragraph "
       "(1)(a)",
-      amounts=[("days to exercise the right", 15, 1)]),
+      amounts=[("days to exercise the right", 15, 1)],
+      defLinks=["BIA-81.1-12-R"]),
     R("BIA-81.1-6", "81.1(6)", "81.1", "definition", "the Act",
       "The supplier's right ranks above every other claim or right against "
       "the purchaser in respect of the goods, other than that of a bona "
@@ -1475,13 +1525,14 @@ DATA += [
       "those goods",
       [E("notwithstanding", "any other federal or provincial Act or law",
          "Notwithstanding any other federal or provincial Act or law", "")]),
-    R("BIA-81.1-7", "81.1(7)", "81.1", "power", "court",
+    R("BIA-81.1-7", "81.1(7)", "81.1", "duty", "court",
       "The purchaser, trustee or receiver may apply to the court for "
       "directions on any matter under section 81.1, and the court must give "
       "in writing the directions it considers proper.",
       ["Application by the purchaser, trustee or receiver"],
       "the court shall give, in writing, such directions, if any, as it "
-      "considers proper in the circumstances."),
+      "considers proper in the circumstances.",
+      defLinks=["BIA-81.1-12-R"]),
     R("BIA-81.1-8", "81.1(8)", "81.1", "power", "court",
       "A supplier aggrieved by an act, omission or decision of the "
       "purchaser, trustee or receiver may apply to the court, which may make "
@@ -1489,7 +1540,8 @@ DATA += [
       ["The supplier is aggrieved by an act, omission or decision of the "
        "purchaser, trustee or receiver"],
       "the supplier may apply to the court and the court may make such "
-      "order as it considers proper in the circumstances."),
+      "order as it considers proper in the circumstances.",
+      defLinks=["BIA-81.1-12-R"]),
     R("BIA-81.1-9", "81.1(9)", "81.1", "saving", "the Act",
       "Subsections 81.1(7) and (8) do not stop anyone exercising a right "
       "under 34(1) or section 37 (outside the block). A saving.",
@@ -1524,7 +1576,8 @@ DATA += [
        "a receiver"],
       "person who is subject to a receivership means a person in respect "
       "of whom any property is under the possession or control of a "
-      "receiver."),
+      "receiver.",
+      defLinks=["BIA-81.1-12-R"]),
     R("BIA-81.1-12-R", "81.1(12)", "81.1", "definition", "the Act",
       "In section 81.1, receiver means a receiver within the meaning of "
       "subsection 243(2) (outside the block; cross-reference recorded "
@@ -1544,14 +1597,13 @@ DATA += [
       "the unpaid amount secured on all the purchaser's inventory as of "
       "that day. The security ranks above every other claim, right, charge "
       "or security against the inventory, whenever it arose, except a "
-      "supplier's right under 81.1. A trustee or receiver who takes or "
-      "disposes of the inventory is liable for the claim up to the net "
-      "amount realized after costs of realization, and is subrogated to the "
-      "extent of payments made." + PRESC,
+      "supplier's right under 81.1. The trustee's or receiver's liability "
+      "on disposing of the inventory is rule BIA-81.2-1-L." + PRESC,
       ["(a) Products of agriculture, of the sea, lakes and rivers, or of "
        "aquaculture sold and delivered for use in the purchaser's business",
        "(b) Delivered within the fifteen days before the purchaser's "
-       "bankruptcy or the first day a receiver acted",
+       "bankruptcy or the first day on which there was a receiver (243(2)) "
+       "in relation to the purchaser",
        "(c) Not fully paid as of that day",
        "(d) Proof of claim in the prescribed form filed within thirty days "
        "after that day"],
@@ -1568,6 +1620,26 @@ DATA += [
       defLinks=["BIA-81.2-2-FARMER", "BIA-81.2-2-FISHERMAN",
                 "BIA-81.2-2-AQUACULTURIST", "BIA-81.2-2-PAGR",
                 "BIA-81.2-2-PSEA", "BIA-81.2-2-PAQ"]),
+    R("BIA-81.2-1-L", "81.2(1)", "81.2", "duty", "trustee or receiver",
+      "A trustee or receiver who takes possession of or in any way disposes "
+      "of inventory covered by the 81.2(1) security is liable for the "
+      "farmer's, fisherman's or aquaculturist's claim to the extent of the "
+      "net amount realized on the disposition after deducting the cost of "
+      "realization, and is subrogated to their rights to the extent of the "
+      "amounts paid. Typed as lesser(claim, excess(realized, cost of "
+      "realization)): a net amount realized cannot be below zero, so the "
+      "inner difference is floored; the outer cap is the claim.",
+      ["The trustee or receiver took possession of or disposed of inventory "
+       "covered by the security"],
+      "the trustee or receiver is liable for the claim of the farmer, "
+      "fisherman or aquaculturist to the extent of the net amount realized "
+      "on the disposition of that inventory, after deducting the cost of "
+      "realization",
+      defLinks=["BIA-81.2-2-FARMER", "BIA-81.2-2-FISHERMAN",
+                "BIA-81.2-2-AQUACULTURIST"],
+      formula={"lesser": [{"var": "claimAmount"},
+                          {"excess": [{"var": "amountRealized"},
+                                      {"var": "realizationCost"}]}]}),
     R("BIA-81.2-2-AQUACULTURE", "81.2(2)", "81.2", "definition", "the Act",
       "In section 81.2, aquaculture means the cultivation of aquatic plants "
       "and animals.",
@@ -1692,8 +1764,12 @@ DATA += [
 
 
 # ---------------- s. 81.3: wage security in a bankruptcy (typed formulas) ----------------
-WAGE = ("The cap is reduced by amounts already paid for the services, and "
-        "floored at zero: secured = lesser(owed, excess(cap, paid)). ")
+WAGE = ("The cap is reduced by amounts already paid for those services, and "
+        "floored at zero: secured = lesser(owed, excess(cap, paid)), where "
+        "owed is the balance still owed after any such payment. ")
+DISB = ("The cap is reduced by amounts already paid for those disbursements, "
+        "and floored at zero: secured = lesser(owed, excess(cap, paid)), "
+        "where owed is the balance still owed after any such payment. ")
 DATA += [
     R("BIA-81.3-1", "81.3(1)", "81.3", "definition", "the Act",
       "The claim of a clerk, servant, travelling salesperson, labourer or "
@@ -1736,7 +1812,7 @@ DATA += [
       "the 81.3(1) period is secured, as of the date of the bankruptcy, up "
       "to $1,000 less any amount the trustee or a receiver paid for those "
       "disbursements, by security on the bankrupt's current assets on that "
-      "date. " + WAGE,
+      "date. " + DISB,
       ["The claimant is a travelling salesperson",
        "Owed money for disbursements properly incurred in and about the "
        "bankrupt's business during the 81.3(1) period",
@@ -1773,17 +1849,23 @@ DATA += [
       "A trustee who disposes of current assets covered by the security is "
       "liable for the employee's claim up to the amount realized on the "
       "disposition, and is subrogated to the employee's rights for amounts "
-      "the trustee paid.",
+      "the trustee paid." + LIAB,
       ["The trustee disposed of current assets covered by the security"],
       "the trustee is liable for the claim of the clerk, servant, "
       "travelling salesperson, labourer or worker to the extent of the "
-      "amount realized on the disposition of the current assets"),
+      "amount realized on the disposition of the current assets",
+      formula={"lesser": [{"var": "claimAmount"}, {"var": "amountRealized"}]}),
     R("BIA-81.3-6", "81.3(6)", "81.3", "prohibition", "officer or director",
       "No officer or director of the bankrupt is entitled to a claim "
       "secured under section 81.3.",
       ["The claimant is an officer or director of the bankrupt"],
       "No officer or director of the bankrupt is entitled to have a claim "
-      "secured under this section."),
+      "secured under this section.",
+      [E("exception", "81.3(1)", "No officer or director of the bankrupt is "
+         "entitled to have a claim secured under this section.",
+         "Takes officers and directors out of both securities."),
+       E("exception", "81.3(3)", "No officer or director of the bankrupt is "
+         "entitled to have a claim secured under this section.")]),
     R("BIA-81.3-7", "81.3(7)", "81.3", "prohibition", "non-arm's length claimant",
       "A person not dealing at arm's length with the bankrupt in a "
       "transaction is not entitled to a security under section 81.3 for a "
@@ -1797,7 +1879,13 @@ DATA += [
        "The trustee is not of the opinion that a substantially similar "
        "transaction would have been entered into at arm's length"],
       "is not entitled to have a claim arising from that transaction "
-      "secured by this section unless, in the opinion of the trustee"),
+      "secured by this section unless, in the opinion of the trustee",
+      [E("exception", "81.3(1)", "is not entitled to have a claim arising "
+         "from that transaction secured by this section",
+         "Takes non-arm's length claims out of both securities, unless the "
+         "trustee's opinion saves them."),
+       E("exception", "81.3(3)", "is not entitled to have a claim arising "
+         "from that transaction secured by this section")]),
     R("BIA-81.3-8", "81.3(8)", "81.3", "duty", "claimant",
       "A claim under section 81.3 is proved by delivering to the trustee a "
       "proof of claim in the prescribed form." + PRESC,
@@ -1860,7 +1948,7 @@ DATA += [
       "person's business in the six months before the first day of the "
       "receiver is secured, as of that day, up to $1,000 less any amount a "
       "receiver or trustee paid for them, by security on the current assets "
-      "in the receiver's possession or control. " + WAGE,
+      "in the receiver's possession or control. " + DISB,
       ["The claimant is a travelling salesperson",
        "Owed for disbursements properly incurred in the six months before "
        "the first day of the receiver",
@@ -1870,7 +1958,8 @@ DATA += [
       "amount paid for those disbursements by a receiver or trustee — by "
       "security on the person’s current assets that are in the possession "
       "or under the control of the receiver.",
-      amounts=[("cap, dollars", 1000, 1)],
+      amounts=[("cap, dollars", 1000, 1),
+               ("months before the first day of the receiver", 6, 1)],
       defLinks=["BIA-81.4-9-PSR", "BIA-81.4-9-R"],
       formula={"lesser": [{"var": "owedDisbursements"},
                           {"excess": [{"lit": "1000"},
@@ -1890,18 +1979,26 @@ DATA += [
       "A receiver who takes possession of or disposes of current assets "
       "covered by the security is liable for the employee's claim up to "
       "the amount realized, and is subrogated to the employee's rights for "
-      "amounts the receiver paid.",
+      "amounts the receiver paid." + LIAB,
       ["The receiver took possession of or disposed of current assets "
        "covered by the security"],
       "the receiver is liable for the claim of the clerk, servant, "
       "travelling salesperson, labourer or worker to the extent of the "
-      "amount realized on the disposition of the current assets"),
+      "amount realized on the disposition of the current assets",
+      formula={"lesser": [{"var": "claimAmount"}, {"var": "amountRealized"}]}),
     R("BIA-81.4-6", "81.4(6)", "81.4", "prohibition", "officer or director",
       "No officer or director of the person subject to a receivership is "
       "entitled to a claim secured under section 81.4.",
       ["The claimant is an officer or director of the person"],
       "No officer or director of the person who is subject to a "
-      "receivership is entitled to have a claim secured under this section."),
+      "receivership is entitled to have a claim secured under this section.",
+      [E("exception", "81.4(1)", "No officer or director of the person who "
+         "is subject to a receivership is entitled to have a claim secured "
+         "under this section.", "Takes officers and directors out of both "
+         "securities."),
+       E("exception", "81.4(3)", "No officer or director of the person who "
+         "is subject to a receivership is entitled to have a claim secured "
+         "under this section.")]),
     R("BIA-81.4-7", "81.4(7)", "81.4", "prohibition", "non-arm's length claimant",
       "A person not dealing at arm's length with the person subject to a "
       "receivership in a transaction is not entitled to a security under "
@@ -1912,7 +2009,13 @@ DATA += [
        "The receiver is not of the opinion that a substantially similar "
        "transaction would have been entered into at arm's length"],
       "is not entitled to have a claim arising from that transaction "
-      "secured by this section unless, in the opinion of the receiver"),
+      "secured by this section unless, in the opinion of the receiver",
+      [E("exception", "81.4(1)", "is not entitled to have a claim arising "
+         "from that transaction secured by this section",
+         "Takes non-arm's length claims out of both securities, unless the "
+         "receiver's opinion saves them."),
+       E("exception", "81.4(3)", "is not entitled to have a claim arising "
+         "from that transaction secured by this section")]),
     R("BIA-81.4-8", "81.4(8)", "81.4", "duty", "claimant",
       "A claim under section 81.4 is proved by delivering to the receiver a "
       "proof of claim in the prescribed form." + PRESC,
@@ -1986,11 +2089,12 @@ DATA += [
     R("BIA-81.5-3", "81.5(3)", "81.5", "duty", "trustee",
       "A trustee who disposes of assets covered by the security is liable "
       "for the 81.5(1) amounts up to the amount realized, and is subrogated "
-      "to the fund's rights for those amounts.",
+      "to the fund's rights for those amounts." + LIAB,
       ["The trustee disposed of assets covered by the security"],
       "the trustee is liable for the amounts referred to in subsection (1) "
       "to the extent of the amount realized on the disposition of the "
-      "assets"),
+      "assets",
+      formula={"lesser": [{"var": "claimAmount"}, {"var": "amountRealized"}]}),
     R("BIA-81.6-1", "81.6(1)", "81.6", "definition", "the Act",
       "If a person subject to a receivership is an employer that "
       "participated or participates in a prescribed pension plan, the "
@@ -2025,11 +2129,12 @@ DATA += [
     R("BIA-81.6-3", "81.6(3)", "81.6", "duty", "receiver",
       "A receiver who disposes of assets covered by the security is liable "
       "for the 81.6(1) amounts up to the amount realized, and is subrogated "
-      "to the fund's rights for those amounts.",
+      "to the fund's rights for those amounts." + LIAB,
       ["The receiver disposed of assets covered by the security"],
       "the receiver is liable for the amounts referred to in subsection (1) "
       "to the extent of the amount realized on the disposition of the "
-      "assets"),
+      "assets",
+      formula={"lesser": [{"var": "claimAmount"}, {"var": "amountRealized"}]}),
     R("BIA-81.6-4-PSR", "81.6(4)", "81.6", "definition", "the Act",
       "In section 81.6, a person who is subject to a receivership is a "
       "person any of whose property is in the possession or under the "
@@ -2089,7 +2194,7 @@ DATA += [
       [E("forGreaterCertainty", "67(1)(a)", "For greater certainty",
          "Connects the produce trust to the trust exclusion in 67(1)(a).")],
       defLinks=["BIA-81.7-7-PFV", "BIA-81.7-7-POS"]),
-    R("BIA-81.7-3", "81.7(3)", "81.7", "power", "court",
+    R("BIA-81.7-3", "81.7(3)", "81.7", "duty", "court",
       "The purchaser, trustee or receiver may apply to the court for "
       "directions on any matter under section 81.7, and the court must give "
       "in writing the directions it considers proper.",
@@ -2310,19 +2415,26 @@ DATA += [
       "a court may make an order assigning the rights and obligations of a "
       "bankrupt under the agreement to any person who is specified by the "
       "court and agrees to the assignment."),
-    R("BIA-84.1-2", "84.1(2)", "84.1", "prohibition", "the Act",
-      "For an individual, (a) no 84.1(1) application may be made unless "
-      "they carry on a business, and (b) only rights and obligations "
-      "relating to the business may be assigned.",
+    R("BIA-84.1-2-a", "84.1(2)(a)", "84.1", "prohibition", "trustee",
+      "For an individual bankrupt, no 84.1(1) application may be made "
+      "unless the individual is carrying on a business.",
       ["The bankrupt is an individual",
-       "No application unless carrying on a business; only business rights "
-       "and obligations may be assigned"],
+       "The individual is not carrying on a business"],
       "they may not make an application under subsection (1) unless they "
-      "are carrying on a business; and (b) only rights and obligations in "
-      "relation to the business may be assigned.",
+      "are carrying on a business;",
       [E("exception", "84.1(1)", "they may not make an application under "
          "subsection (1) unless they are carrying on a business",
          "Limits the assignment power for individual bankrupts.")]),
+    R("BIA-84.1-2-b", "84.1(2)(b)", "84.1", "prohibition", "court",
+      "For an individual bankrupt, only rights and obligations relating to "
+      "the business may be assigned under 84.1(1).",
+      ["The bankrupt is an individual",
+       "The rights and obligations do not relate to the business"],
+      "only rights and obligations in relation to the business may be "
+      "assigned.",
+      [E("exception", "84.1(1)", "only rights and obligations in relation "
+         "to the business may be assigned",
+         "Narrows what the court may assign for an individual.")]),
     R("BIA-84.1-3", "84.1(3)", "84.1", "exemption", "the Act",
       "The assignment power does not apply to rights and obligations not "
       "assignable by their nature, or arising under (a) an agreement made "
@@ -2351,7 +2463,9 @@ DATA += [
       ["The court is not satisfied that the monetary defaults will be "
        "remedied by the day it fixes"],
       "The court may not make the order unless it is satisfied that all "
-      "monetary defaults in relation to the agreement"),
+      "monetary defaults in relation to the agreement",
+      [E("exception", "84.1(1)", "The court may not make the order unless",
+         "A precondition on the assignment power.")]),
     R("BIA-84.1-6", "84.1(6)", "84.1", "duty", "applicant",
       "The applicant must send a copy of the order to every party to the "
       "agreement.",
@@ -2421,6 +2535,8 @@ DATA += [
        E("exception", "84.2(2)", "the court may declare that this section "
          "does not apply"),
        E("exception", "84.2(3)", "the court may declare that this section "
+         "does not apply"),
+       E("exception", "84.2(5)", "the court may declare that this section "
          "does not apply")]),
     R("BIA-84.2-7", "84.2(7)", "84.2", "exemption", "the Act",
       "84.2(1) does not apply (a) to an eligible financial contract, or (b) "
@@ -2478,7 +2594,12 @@ DATA += [
       ["The partnership is a limited partnership"],
       "on all the general partners of a limited partnership becoming "
       "bankrupt, the property of the limited partnership vests in the "
-      "trustee."),
+      "trustee.",
+      [E("deeming", "limited partnerships, as ordinary partnerships",
+         "This Act applies to limited partnerships in like manner as if "
+         "limited partnerships were ordinary partnerships",
+         "The whole Act applies to limited partnerships as if they were "
+         "ordinary partnerships.")]),
     R("BIA-85-2", "85(2)", "85", "power", "court",
       "If a member of a partnership becomes bankrupt, the court may "
       "authorize the trustee to bring an action in the names of the trustee "
@@ -2512,7 +2633,13 @@ DATA += [
       "all provable claims, including secured claims, of Her Majesty in "
       "right of Canada or a province or of any body under an Act respecting "
       "workers’ compensation,",
-      []),
+      [], defLinks=["BIA-86-1-WCB"]),
+    R("BIA-86-1-WCB", "86(1)", "86", "definition", "the Act",
+      "In sections 86 and 87, a workers' compensation body is any body "
+      "under an Act respecting workers' compensation.",
+      ["A body under an Act respecting workers' compensation"],
+      "any body under an Act respecting workers’ compensation, in this "
+      "section and in section 87 called a “workers’ compensation body”"),
     R("BIA-86-2-a", "86(2)(a)", "86", "exemption", "the Act",
       "86(1) does not apply to claims secured by a security or charge of a "
       "kind others can also obtain, under any law, or under federal or "
@@ -2525,7 +2652,8 @@ DATA += [
       "can be obtained by persons other than Her Majesty or a workers’ "
       "compensation body",
       [E("exception", "86(1)", "does not apply", "Ordinary securities keep "
-         "their rank in Crown hands.")]),
+         "their rank in Crown hands.")],
+      defLinks=["BIA-86-1-WCB"]),
     R("BIA-86-2-b", "86(2)(b)", "86", "exemption", "the Act",
       "86(1) does not apply, to the extent 87(2) provides, to claims secured "
       "by a statutory Crown security under 87(1) that is registered as that "
@@ -2536,8 +2664,11 @@ DATA += [
       "secured by a security referred to in subsection 87(1), if the "
       "security is registered in accordance with that subsection.",
       [E("exception", "86(1)", "does not apply", ""),
-       E("subjectTo", "87(2)", "to the extent provided in subsection 87(2)",
-         "The registered Crown security keeps its rank only within 87(2).")]),
+       E("subjectTo", "87(2)(a)", "to the extent provided in subsection "
+         "87(2)", "The registered Crown security keeps its rank only within "
+         "87(2), encoded by paragraph."),
+       E("subjectTo", "87(2)(b)", "to the extent provided in subsection "
+         "87(2)")]),
     R("BIA-86-3", "86(3)", "86", "saving", "the Act",
       "86(1) does not affect (a) ITA 224(1.2) and (1.3), (b) CPP and EI Act "
       "provisions referring to ITA 224(1.2), or (c) similar provincial "
@@ -2547,12 +2678,18 @@ DATA += [
       CROWN,
       ["The provision is one listed in paragraphs (a) to (c)"],
       "does not affect the operation of",
-      [E("exception", "86(1)", "does not affect the operation of",
-         "A saving of the source-deduction garnishment powers."),
-       E("deeming", "the provincial provision, as ITA 224(1.2) or CPP 23(2)",
-         "deemed to have the same effect and scope against any creditor, "
-         "however secured, as subsection 224(1.2) of the Income Tax Act",
-         ""),
+      [E("exception", "ITA 224(1.2) and (1.3), and the CPP, EI Act and "
+         "provincial provisions in 86(3)(b) and (c)",
+         "does not affect the operation of",
+         "A saving: preserves the source-deduction garnishment provisions "
+         "from the effect of 86(1)."),
+       E("deeming", "the provincial provision for (c)(i) sums, as ITA "
+         "224(1.2)", "deemed to have the same effect and scope against any "
+         "creditor, however secured, as subsection 224(1.2) of the Income "
+         "Tax Act", ""),
+       E("deeming", "the provincial provision for (c)(ii) sums, as CPP "
+         "23(2)", "or as subsection 23(2) of the Canada Pension Plan in "
+         "respect of a sum referred to in subparagraph (c)(ii)", ""),
        E("notwithstanding", "any Act of Canada or of a province or any "
          "other law", "despite any Act of Canada or of a province or any "
          "other law")]),
@@ -2569,16 +2706,26 @@ DATA += [
        "date of the initial bankruptcy event"],
       "is valid in relation to a bankruptcy or proposal only if the "
       "security is registered under a prescribed system of registration "
-      "before the date of the initial bankruptcy event."),
-    R("BIA-87-2", "87(2)", "87", "definition", "the Act",
-      "A registered 87(1) security (a) is subordinate to securities for "
-      "which every step to make them effective against other creditors was "
-      "taken before its registration, and (b) is valid only for amounts "
-      "owing at registration, plus interest accruing after.",
+      "before the date of the initial bankruptcy event.",
+      defLinks=["BIA-86-1-WCB"]),
+    R("BIA-87-2-a", "87(2)(a)", "87", "definition", "the Act",
+      "In a bankruptcy or proposal, a registered 87(1) security is "
+      "subordinate to securities for which every step to make them "
+      "effective against other creditors was taken before its "
+      "registration.",
       ["The security is one referred to in 87(1), registered under it"],
       "is subordinate to securities in respect of which all steps necessary "
       "to make them effective against other creditors were taken before "
       "that registration;"),
+    R("BIA-87-2-b", "87(2)(b)", "87", "definition", "the Act",
+      "In a bankruptcy or proposal, a registered 87(1) security is valid "
+      "only for amounts owing to Her Majesty or a workers' compensation "
+      "body at the time of registration, plus interest accruing after.",
+      ["The security is one referred to in 87(1), registered under it"],
+      "is valid only in respect of amounts owing to Her Majesty or a "
+      "workers’ compensation body at the time of that registration, plus "
+      "any interest subsequently accruing on those amounts.",
+      defLinks=["BIA-86-1-WCB"]),
     R("BIA-88", "88", "88", "prohibition", "court",
       "In a bankruptcy or proposal, no order may be made under the Act that "
       "would subordinate financial collateral. Financial collateral (s. 2) "
@@ -2788,8 +2935,7 @@ DATA += [
       "No payment, contract, dealing or transaction to, by or with a "
       "bankrupt made between the date of the initial bankruptcy event and "
       "the date of the bankruptcy is valid, except the following",
-      [E("subjectTo", "the provisions of this Act on executions, "
-         "attachments and other process", "subject to the provisions of "
+      [E("subjectTo", "70(1)", "subject to the provisions of "
          "this Act with respect to the effect of bankruptcy on an execution, "
          "attachment or other process against property",
          "The protected transactions still yield to s. 70 and the "
@@ -3014,7 +3160,7 @@ DATA += [
       "against a shareholder who is related to a director or the "
       "corporation, or who is a director not liable under 101(2)(b) or "
       "101(3), for the dividend or redemption or purchase price received and "
-      "not repaid, with interest." + ARM,
+      "not repaid, with interest. Related persons (s. 4) is not encoded.",
       ["The court made the finding in 101(2)(a)",
        "The shareholder is related to one or more directors or to the "
        "corporation, or is a director not liable under 101(2)(b) or 101(3)"],
@@ -3087,7 +3233,10 @@ DATA += [
        "The proposal does not provide otherwise"],
       "Sections 95 to 101 apply, with any modifications that the "
       "circumstances require, to a proposal made under Division I of Part "
-      "III unless the proposal provides otherwise."),
+      "III unless the proposal provides otherwise.",
+      [E("subjectTo", "sections 95 to 101", "Sections 95 to 101 apply",
+         "The gate carries the provisions it extends to proposals; the "
+         "range is named as one target.")]),
     R("BIA-101.1-2", "101.1(2)", "101.1", "definition", "the Act",
       "For 101.1(1), in sections 95 to 101 (a) date of the bankruptcy reads "
       "as the day a notice of intention is filed or, if none, the day the "
@@ -3096,8 +3245,14 @@ DATA += [
       ["Applying sections 95 to 101 to a proposal under 101.1(1)"],
       "is to be read as a reference to “day on which a notice of intention "
       "is filed”",
-      [E("deeming", "references in sections 95 to 101, as proposal-stage "
-         "references", "is to be read as a reference to", "")]),
+      [E("deeming", "date of the bankruptcy in ss. 95 to 101, as the day "
+         "the notice of intention or proposal is filed",
+         "is to be read as a reference to “day on which a notice of "
+         "intention is filed”", ""),
+       E("deeming", "bankrupt, insolvent person or debtor in ss. 95 to 101, "
+         "as the debtor in respect of whom the proposal is filed",
+         "is to be read as a reference to “debtor in respect of whom the "
+         "proposal is filed”", "")]),
     R("BIA-101.1-3", "101.1(3)", "101.1", "definition", "the Act",
       "If the proposal is annulled by the court under 63(1), or because of "
       "a bankruptcy order or assignment, sections 95 to 101 apply as though "
@@ -3117,7 +3272,9 @@ KINDS = {"duty", "prohibition", "permission", "power", "definition",
 OKINDS = {"subjectTo", "notwithstanding", "forGreaterCertainty",
           "exception", "deeming"}
 VARS = {"owedWages", "paidWages", "owedDisbursements", "paidDisbursements",
-        "considerationGiven", "considerationReceived"}
+        "considerationGiven", "considerationReceived", "moneyRealized",
+        "executingOfficerFees", "costs70_2", "saleProceeds", "distressCosts",
+        "saleCosts", "claimAmount", "amountRealized", "realizationCost"}
 
 # Edge-existence combination theorems (rule id, target, kind).
 COMBOS = [
@@ -3241,6 +3398,24 @@ def wageSecuredReceivership (owed paid : Amount) : Amount :=
   evalExpr [("owedWages", owed), ("paidWages", paid)]
     (ruleFormula rule_BIA_81_4_1)
 
+/-- s. 73(3): the money the executing officer remits to the trustee. -/
+def remittance73 (realized fees costs : Amount) : Amount :=
+  evalExpr [("moneyRealized", realized), ("executingOfficerFees", fees),
+            ("costs70_2", costs)] (ruleFormula rule_BIA_73_3)
+
+/-- s. 81.2(1): the trustee's or receiver's liability on disposing of
+    inventory covered by the farmer, fisherman or aquaculturist
+    security. -/
+def liability81_2 (claim realized cost : Amount) : Amount :=
+  evalExpr [("claimAmount", claim), ("amountRealized", realized),
+            ("realizationCost", cost)] (ruleFormula rule_BIA_81_2_1_L)
+
+/-- s. 81.3(5): the trustee's liability on disposing of current
+    assets covered by the wage security. -/
+def liability81_3 (claim realized : Amount) : Amount :=
+  evalExpr [("claimAmount", claim), ("amountRealized", realized)]
+    (ruleFormula rule_BIA_81_3_5)
+
 /-- s. 96(1): the payment order measure for a transfer at undervalue. -/
 def undervalueOrder (given received : Amount) : Amount :=
   evalExpr [("considerationGiven", given), ("considerationReceived", received)]
@@ -3260,6 +3435,14 @@ GOLDEN = [
      "amountEq (wageSecured (d 2000) (d 0)) (d 2000) = true"),
     ("golden_one_over_cap",
      "amountEq (wageSecured (d 2001) (d 0)) (d 2000) = true"),
+    ("golden_remittance_73_3",
+     "amountEq (remittance73 (d 10000) (d 500) (d 300)) (d 9200) = true"),
+    ("golden_liability_81_2_net",
+     "amountEq (liability81_2 (d 5000) (d 4000) (d 1000)) (d 3000) = true"),
+    ("golden_liability_81_2_costs_exceed",
+     "amountEq (liability81_2 (d 5000) (d 800) (d 1000)) (d 0) = true"),
+    ("golden_liability_81_3_capped",
+     "amountEq (liability81_3 (d 1500) (d 1000)) (d 1000) = true"),
     ("golden_undervalue_difference",
      "amountEq (undervalueOrder (d 100000) (d 40000)) (d 60000) = true"),
 ]
