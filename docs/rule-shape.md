@@ -212,6 +212,43 @@ upgrades recorded in docs/lawyer-agent.md:
    finding: it is recorded, and the rule is not quietly
    changed to make it pass.
 
+## The three checking layers and their registry fields
+
+The three requirements above are the block's checking layers.
+Each layer is recorded per block in the block's registry entry
+in docs/rules-blocks.json, in its own field. The field holds
+the recorded status only; a layer with no run recorded shows
+its starting value, and nothing is inferred from the block's
+other fields.
+
+- **Comparator accounting** (field `comparators`): whether
+  tools/comparators.py has run over the block's typed formulas,
+  in English and in French, and what it found. Values:
+  `not-run`, `run-clean`, `run-with-findings`,
+  `not-applicable` (the block carries no typed formulas).
+- **Boundary suites** (field `boundary`): whether
+  tools/boundary.py has generated a suite from the block's
+  encoded thresholds and comparators, and whether the suite
+  passes in full on the block as published. Values: `no-suite`,
+  `suite-generated`, `suite-passing`, `not-applicable`.
+- **Combination properties** (field `properties`): how far the
+  block's combination claims, stated as properties in the sense
+  of CaLaw/Rules/Properties.lean, have been carried. Values:
+  `no-candidates`, `candidates-listed`, `grid-tested`,
+  `proved`, `limits-recorded`, `not-applicable`. A block may
+  hold `proved` and `limits-recorded` at once only as two lines
+  in its properties note; the field value takes the weaker one,
+  `limits-recorded`.
+
+The closing rule: a block with typed formulas cannot be marked
+done until all three layers are recorded. Comparator accounting
+has run, the boundary suite passes, and every candidate
+property is either proved over the full input range or has its
+limit recorded in the property file. A block whose formulas are
+prose only records all three fields as `not-applicable`, with
+the prose formula debt named in the block's notes, as the
+pilots record it today.
+
 ## Marked gaps
 
 Nothing is silently dropped. A gap is marked in one of three

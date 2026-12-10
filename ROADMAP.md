@@ -36,7 +36,7 @@ mean something once the rules they guard exist.
 1. **done**: Canada Workers Benefit (ss. 122.7, 122.71 and
    122.72), the stage 1 measurement regime. Refundable,
    formula-driven, with a disability supplement and advance
-   payments. 41 rules, closed over the definitions the regime
+   payments. 42 rules, closed over the definitions the regime
    uses; error rate, golden cases and combination findings in
    results/stage1-cwb-summary.json.
 2. **planned, with a head start**: Canada Child Benefit
