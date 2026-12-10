@@ -180,7 +180,23 @@
       "status": "done",
       "title": "GST/HST credit",
       "updated": "2026-12-09",
-      "verifications": [],
+      "verifications": [
+        {
+          "layer": "cross-family-judge",
+          "who": "lawyer agent, two blind sittings of 25 and 26 rules, Google Gemini google/gemini-4-neon (contributed run, muzammilrahimi); drafter and stage 1 second reader were Anthropic Claude (Claude Opus 5.5, PR #3)",
+          "date": "2026-12-10",
+          "sourceVersion": "Income Tax Act (I-3.3), Justice Canada XML snapshot 855cdfc (2026-11-16), lims current-date 2026-10-29, point-in-time date 2026-06-18, English and French",
+          "scope": "51 of 51 rules, 408 of 408 fields (kind, actor, statement, conditions, amounts, formula, overrides, defLinks), each wrong and contestable verdict anchored verbatim in EN or FR text; full bilingual pass on all 51 rules",
+          "found": "15 of 51 rules ok on every field (51/51 amounts ok); 329 ok, 26 wrong, 36 missing, 17 contestable across 408 fields (0 anchor failures). Concrete defects: 30 missing defLinks (12 formula-input links prior3 -> ITA-122.5-3-* on ss. 3.001-3.004 + 18 months-specified/income links ITA-122.5-4/4.1-4.5/6.2/7); 4 missing overrides (ITA-122.5-6a/6b/6c missing exception edges to 122.5(1), ITA-122.5-3.2B missing saving/displacement edges + saving wrongly in conditions); 3 substance issues (ITA-122.5-3.03 statement mislocates unclosed parenthesis, ITA-122.5-6b conditions drop qualified-dependant substitution, ITA-122.5-6c statement silently drops Minister's designation power). Taxonomy disputes: 20 kind wrong (19 deemed-payment rules coded duty instead of definition per rule-shape.md; ITA-122.5-5 applicationGate instead of definition), 4 actor wrong + 1 contestable. 15 escalations across 4 statutory questions: outer zero floor on ss. 122.5(3.001)-(3.004) (12 formula contestable, Layer 1 T4 flags), unquartered formula reference in ss. 122.5(3.01) and (3.06), and circular 'that subsection' in s. 122.5(3.1). 36 gap calls. All 30 fr/C1 comparator flags adjudicated as French regex false positives. No rules were changed by this run.",
+          "artifact": "verifications/ita-gst-credit/google-gemini-4-neon-2026-12-10.md and verifications/ita-gst-credit/google-gemini-4-neon-2026-12-10.json",
+          "notChecked": [
+            "case law",
+            "guidance divergence",
+            "provisions outside the closure",
+            "versions after the pinned date"
+          ]
+        }
+      ],
       "dependsOn": []
     },
     {
