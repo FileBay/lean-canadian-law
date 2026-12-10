@@ -1122,18 +1122,39 @@
     },
     {
       "act": "Bankruptcy and Insolvency Act (B-3)",
-      "claimIssue": null,
-      "claimedOn": null,
-      "holder": null,
+      "claimIssue": 81,
+      "claimedOn": "2026-12-10",
+      "holder": "FileBay",
       "id": "bia-claims-priorities",
       "landedOn": null,
-      "notes": "Roadmap: Bankruptcy and Insolvency 5. New Act added Dec 9, 2026, open for claims.",
+      "notes": "Statement hash: stmt-1f2803e5, from claim issue 81. 165 rules (Part V, ss. 102 to 157, at subsection grain, paragraphs where they carry their own rule): duty 47, definition 34, power 28, permission 26, prohibition 17, exemption 6, saving 5, penalty 1, applicationGate 1. 60 override edges (36 resolved inside the block, 24 marked unencoded), 8 definition links, 11 typed formulas (ss. 112, 122(1), 127(1), 128(2), 136(1)(d.01), (d.02), (e), (f), (g), (i), 147(2)), 9 golden and 2 interaction theorems and 14 edge facts in the slice, all by decide. Data in tools/rules_bia-claims-priorities.py, rendered to CaLaw/Rules/BiaClaimsPriorities.lean. Repealed s. 138, s. 137(2) and s. 155(b.1) carry no rule. Named gaps: the s. 2 terms used (claim provable in bankruptcy is filled by s. 121(1)), s. 4 arm's length and related persons, the CPP s. 3(1) terms and the federal Acts listed in s. 149(3), the prescribed date and Acts in s. 136(1)(h), the levy rate fixed by the Governor in Council (an input), ss. 3, 14.03, 16, 26, 30, 41, 73 and 84.1 outside the block, and the prescribed forms and fees. Linked to other blocks by name: ss. 81.3 to 81.6 and 70(2) (bia-property-exemptions), s. 68 (bia-surplus-income), s. 178 (bia-discharge). Not typed, stated in the rules: the s. 121(3) rebate and the ss. 122(2) and 143 interest (time spans), the s. 142(3) proportion (division by a variable). Design Plan v2: prose conditions kept as marked debt: 201 conditions on 135 rules. Comparator accounting over the 11 formula rules, English and French: 6 unaccounted items, all C3 on ss. 112, 127(1) and 128(2) (an excess with no floor words the scan recognizes), adjudicated: a balance due cannot be negative, s. 112 says 'the balance, if any', and the second reading asked for the floor on 127(1) and 128(2). Boundary suite: 22 theorems, passing; the generator recognizes no literal threshold in these shapes and produces only the all-zero and all-rich points. Roadmap: Bankruptcy and Insolvency 5.",
       "scope": "Part V (ss. 102-157): proof of claims (s. 124), the scheme of distribution and its priorities (s. 136), secured and preferred creditors, and the payment of dividends",
-      "status": "unclaimed",
+      "status": "done",
       "title": "Claims, priorities and distribution",
-      "updated": "2026-12-09",
-      "verifications": [],
-      "dependsOn": []
+      "updated": "2026-12-10",
+      "verifications": [
+        {
+          "layer": "second-reading",
+          "who": "lawyer agent run as two fresh sub-agents in parallel (ss. 102 to 135 and ss. 136 to 157), same-family: Anthropic Claude (claude-opus-5-5) in Claude Code, the same model family as the drafter",
+          "date": "2026-12-10",
+          "sourceVersion": "Bankruptcy and Insolvency Act (B-3), Justice Canada XML snapshot 855cdfc (2026-11-16), English",
+          "scope": "all rules, round 1 on 162 rules (1,458 fields), against the full English text of Part V ss. 102 to 157 (marginal notes marked), with docs/rule-shape.md; the readers saw no drafting notes",
+          "found": "Round 1: 12 wrong fields (overrides 8, formula 2, quote 1, conditions 1; kind 0, actor 0, statement 0, amounts 0, defLinks 0) and 3 missing rules (the court's power in s. 109(6), the bar and the court power split in s. 148(3), the taxing authority's extension in s. 149(2)); all fixed. Round 2, same readers: 0 wrong, one regression (a repeated extension in the s. 149(2) rule); fixed. Round 3: 0 wrong. 17 defensible points left as recorded in the pull request.",
+          "artifact": "second-reading verdict files (three rounds, two readers), summarized in the block's pull request; not committed",
+          "notChecked": [
+            "French version",
+            "case law",
+            "guidance divergence",
+            "provisions outside the closure",
+            "versions after the pinned date"
+          ]
+        }
+      ],
+      "dependsOn": [],
+      "comparators": "run-with-findings",
+      "boundary": "suite-passing",
+      "properties": "limits-recorded",
+      "propertiesNote": "Proved over the full input range in CaLaw/Rules/BiaClaimsPrioritiesProperties.lean: the s. 136(1)(f) rent priority never exceeds the realization from the property on the leased premises nor the rent claimed, and never falls as the realization rises; the s. 136(1)(e) municipal tax priority never exceeds the declared value nor the taxes; the s. 136(1)(g) and (i) priorities never exceed the realization or guarantor money that caps them; the capped priorities are never negative on nonnegative inputs; the (d.02) shortfall carries the (d.01) formula; the s. 147 levy is never negative and never falls as the payment rises.\nLimits recorded: the (d.01), (d.02) and s. 122(1) differences have no floor in the text and their sign rests on facts the expression type cannot state; no property is claimed for them, or for the floored s. 112, 127(1) and 128(2) balances, beyond the sampled theorems in the slice."
     }
   ],
   "claimRule": "To claim a block, open a GitHub issue titled 'Claim: <block-id>' from the block-claim issue template BEFORE starting any encoding, and check first that no open claim issue exists for the same block ID. A claim lapses 30 days after its last update if no pull request has appeared; posting any progress update on the claim issue restarts the 30 days. A lapsed claim is closed and the block returns to unclaimed. The block's landing pull request updates this entry to done (the change takes effect at merge) and closes the claim issue by naming it with 'Closes #N' in the pull request body. Maintainers may set a block to in-review while its pull request is under active review, and mirror fresh claims into this file so the record does not lag the issues.",
