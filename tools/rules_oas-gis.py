@@ -48,20 +48,26 @@ VARS = {
     "bRounded",
     "baseSupp",
     "combined",
+    "cpiRatio",
     "empInc",
     "fullPension",
+    "higherSupp",
     "inc",
     "incSpouse",
+    "indexedMax",
+    "lowerSupp",
     "maxSupp",
     "mbiRounded",
     "otherPension",
     "otherSupp",
     "pension",
+    "prevMax",
     "sec121",
     "sqf",
     "suppIfSingle",
     "taxOtherwise",
     "topupA",
+    "yearsRounded",
 }
 
 KINDS = {
@@ -252,6 +258,7 @@ DATA = [
         "Dividend tax credit deduction under paragraph (d) of the s. 2 definition of “income”: three times the amount, if any, by which total ITA s. 121 deductions exceed the person's ITA s. 126(7) tax otherwise payable.",
         conditions=[
             "ITA s. 121 and s. 126(7) computations are external to this block and supplied as inputs",
+            "the person's 'tax for the year otherwise payable under this Part' carries the meaning assigned by ITA s. 126(7) for the purposes of ITA paragraph 126(1)(b)",
         ],
         quote="there shall be deducted from the person’s income for the year three times the amount, if any, by which (i) the total of any amounts that may be deducted under section 121 of the Income Tax Act in computing the person’s tax payable for the year exceeds (ii) the person’s “tax for the year otherwise payable under this Part”",
         formula=mul(lit(3), excess(var("sec121"), var("taxOtherwise"))),
@@ -266,7 +273,7 @@ DATA = [
             "deducts (a) employment exemption (pre-July 2020), EI employee premiums, and CPP/QPP employee contributions",
             "deducts (b) CPP/QPP self-employed contributions and EI Part VII.1 premiums from self-employment earnings",
             "deducts (b.1) post-June 2020 combined earnings exemption from combined reduced employment and positive reduced self-employment earnings",
-            "deducts (c) OAS/provincial benefits, BIA 2021 s. 275 payment, CPP/QPP death benefits, and qualifying social assistance to the extent included in income",
+            "deducts (c) OAS/provincial benefits, BIA 2021 s. 275 payment, CPP/QPP death benefits, and social assistance payments made on the basis of a means, needs, or income test by an ITA s. 248(1) registered charity or under a federal or provincial statutory program (excluding programs prescribed under the ITA and programs paying subparagraph (c)(i) amounts), to the extent included in income",
             "deducts (c.1) for months after June 2022, CERB, EI Part VIII.4, CRB, and CWLB payments",
             "deducts (d) three times the excess of ITA s. 121 credits over ITA s. 126(7) tax otherwise payable",
             "deducts (e) ITA s. 56(1)(q.1) and s. 56(6) inclusions and includes ITA s. 60(y) and (z) deductions",
@@ -340,13 +347,14 @@ DATA = [
     ),
     rule(
         "OAS-2-SQF", "2", "2", "definition", "the Act",
-        "“special qualifying factor” of a person is 1 for any month before April 1996, and for any month after March 1996 is (a) 1 if the person is not a specially qualified individual, or (b) if a specially qualified individual, floor(years of Canadian residence after age 18 as of the last day of the preceding month) / 10.",
+        "“special qualifying factor” of a person is 1 for any month before April 1996, and for any month after March 1996 is (a) 1 if the person is not a specially qualified individual, or (b) if a specially qualified individual, floor(years of Canadian residence after age 18 as of the last day of the preceding month) / 10. The typed formula carries branch (b) with yearsRounded supplying completed whole years of residence; pre-April 1996 and non-SQI cases evaluate to 1.",
         conditions=[
             "before April 1996: 1",
             "(a) after March 1996, not a specially qualified individual: 1",
             "(b) after March 1996, specially qualified individual: completed whole years of residence in Canada after age 18 (as of last day of preceding month) divided by 10",
         ],
         quote="special qualifying factor of a person for a month before April 1996 means one and for a month after March 1996 means (a) one, where the person is not a specially qualified individual, and (b) where the person is a specially qualified individual, the fraction of which (i) the numerator is the aggregate period (expressed in the number of years and, where the number of years is not a whole number, rounded down to the next lower whole number) as of the last day of the immediately preceding month, during which the individual has resided in Canada after attaining eighteen years of age, and (ii) the denominator is 10;",
+        formula=rate("1/10", var("yearsRounded")),
         amounts=[
             ("sqf_non_sqi", 1, 1),
             ("sqf_min_age_years", 18, 1),
@@ -437,7 +445,7 @@ DATA = [
         def_links=["OAS-2-PAYMENT-PERIOD", "OAS-2-SUPPLEMENT", "OAS-2-PENSIONER"],
     ),
     rule(
-        "OAS-11-2", "11(2)", "11", "applicationGate", "the Act",
+        "OAS-11-2", "11(2)", "11", "prohibition", "the Crown",
         "No supplement may be paid to a pensioner for a month in any payment period unless the pensioner has applied for payment of a supplement and payment for months in that year has been approved under Part II, subject to waivers under subsections 11(3.1) and 11(4).",
         conditions=[
             "an application for payment of a supplement has been made by the pensioner",
@@ -597,26 +605,26 @@ DATA = [
     # =====================================================================
     rule(
         "OAS-12-1-SINGLE", "12(1)", "12", "definition", "the Act",
-        "Monthly supplement for any month in the payment quarter commencing April 1, 2005 for a person under paragraph 12(1)(a) (no pensioner spouse/common-law partner) or subparagraph 12(1)(b)(i) (before spouse/partner's pension begins): $562.93 minus $1 for each full $2 of monthly base income. Because Expr has no floor-to-multiple-of-2 operator, mbiRounded carries monthly base income already rounded down to a multiple of $2.",
+        "Monthly supplement for any month in the payment quarter commencing April 1, 2005 for a person under paragraph 12(1)(a) (no pensioner spouse/common-law partner) or subparagraph 12(1)(b)(i) (before spouse/partner's pension begins): excess of $562.93 over $1 for each full $2 of monthly base income (floored at zero per French 'l’excédent sur'). Because Expr has no floor-to-multiple-of-2 operator, mbiRounded carries monthly base income already rounded down to a multiple of $2.",
         conditions=[
             "month is in the payment quarter commencing April 1, 2005",
             "applies to paragraph (a) (not described in (b)) or subparagraph (b)(i) (month before first month spouse/common-law partner's pension may be paid)",
         ],
         quote="The amount of the supplement that may be paid to a pensioner for any month in the payment quarter commencing on April 1, 2005 is, (a) in the case of a person other than a person described in paragraph (b), five hundred and sixty-two dollars and ninety-three cents,",
-        formula=sub(lit("56293/100"), rate("1/2", var("mbiRounded"))),
+        formula=excess(lit("56293/100"), rate("1/2", var("mbiRounded"))),
         amounts=[("april_2005_single_max_dollars", 56293, 100), ("reduction_rate", 1, 2)],
         def_links=["OAS-2-SUPPLEMENT", "OAS-2-PENSIONER", "OAS-2-PAYMENT-QUARTER", "OAS-2-PENSION", "OAS-2-COMMON-LAW-PARTNER", "OAS-12-6-A", "OAS-12-6-B"],
     ),
     rule(
         "OAS-12-1-COUPLE", "12(1)", "12", "definition", "the Act",
-        "Monthly supplement for any month in the payment quarter commencing April 1, 2005 for a person under subparagraph 12(1)(b)(ii) (whose spouse or common-law partner is also a pensioner, starting with the first month the spouse/partner's pension may be paid): $366.67 minus $1 for each full $2 of monthly base income. mbiRounded carries monthly base income rounded down to a multiple of $2.",
+        "Monthly supplement for any month in the payment quarter commencing April 1, 2005 for a person under subparagraph 12(1)(b)(ii) (whose spouse or common-law partner is also a pensioner, starting with the first month the spouse/partner's pension may be paid): excess of $366.67 over $1 for each full $2 of monthly base income (floored at zero per French 'l’excédent sur'). mbiRounded carries monthly base income rounded down to a multiple of $2.",
         conditions=[
             "month is in the payment quarter commencing April 1, 2005",
             "on the day immediately before that payment quarter, had a spouse or common-law partner to whom a pension may be paid for any month in that payment quarter",
             "month is on or after the first month for which a pension may be paid to the spouse or common-law partner",
         ],
         quote="three hundred and sixty-six dollars and sixty-seven cents, minus one dollar for each full two dollars of the pensioner’s monthly base income.",
-        formula=sub(lit("36667/100"), rate("1/2", var("mbiRounded"))),
+        formula=excess(lit("36667/100"), rate("1/2", var("mbiRounded"))),
         amounts=[("april_2005_couple_max_dollars", 36667, 100), ("reduction_rate", 1, 2)],
         def_links=["OAS-2-SUPPLEMENT", "OAS-2-PENSIONER", "OAS-2-PAYMENT-QUARTER", "OAS-2-PENSION", "OAS-2-COMMON-LAW-PARTNER", "OAS-12-6-C2"],
     ),
@@ -670,7 +678,7 @@ DATA = [
     ),
     rule(
         "OAS-12-2", "12(2)", "12", "definition", "the Act",
-        "Subject to subsections 12(1.1) and 12(1.2), for any month in a payment quarter commencing after June 30, 2005, the supplement is the immediately preceding three-month period's maximum supplement multiplied by the ratio of the Consumer Price Index for the first adjustment quarter to that of the second adjustment quarter, minus $1 for each full $2 of monthly base income. Carried in prose because Expr has no division-by-variable operator for the CPI ratio.",
+        "Subject to subsections 12(1.1) and 12(1.2), for any month in a payment quarter commencing after June 30, 2005, the supplement is the excess (floored at zero per French 'l’excédent sur') of the immediately preceding three-month period's maximum supplement multiplied by the adjustment-quarter Consumer Price Index ratio over $1 for each full $2 of monthly base income. Because Expr has no division-by-variable or floor-to-multiple-of-2 operator, cpiRatio carries the precomputed CPI ratio and mbiRounded carries monthly base income rounded down to a multiple of $2.",
         conditions=[
             "month is in any payment quarter commencing after June 30, 2005",
         ],
@@ -680,6 +688,7 @@ DATA = [
             edge("subjectTo", "12(1.2)", "Subject to subsections (1.1) and (1.2)", ""),
         ],
         quote="Subject to subsections (1.1) and (1.2), the amount of the supplement that may be paid to a pensioner for any month in any payment quarter commencing after June 30, 2005 is the amount obtained by multiplying",
+        formula=excess(mul(var("prevMax"), var("cpiRatio")), rate("1/2", var("mbiRounded"))),
         amounts=[("reduction_rate", 1, 2)],
         def_links=[
             "OAS-2-SUPPLEMENT", "OAS-2-PENSIONER", "OAS-2-PAYMENT-QUARTER",
@@ -695,6 +704,7 @@ DATA = [
                  "prevents quarterly CPI indexation from reducing the maximum GIS below the previous quarter"),
         ],
         quote="Notwithstanding subsection (2), the maximum amount of the supplement that may be paid to a pensioner for any month in a payment quarter shall be not less than the maximum amount of the supplement that was or may be paid to a pensioner for any month in the three month period immediately before that payment quarter.",
+        formula=greater(var("indexedMax"), var("prevMax")),
         def_links=["OAS-2-SUPPLEMENT", "OAS-2-PENSIONER", "OAS-2-PAYMENT-QUARTER"],
     ),
     rule(
@@ -740,7 +750,7 @@ DATA = [
     ),
     rule(
         "OAS-12-5.1", "12(5.1)", "12", "power", "the Minister",
-        "Notwithstanding subsection 12(2), where the aggregate monthly pensions (excluding s. 7.1(1)/(2) deferral increases per s. 2.1(2)) and supplements payable to two pensioner spouses/common-law partners is less than the pension and supplement payable to one of them if the other were not a pensioner, the Minister may pay to one of them the supplement that would be payable if the other were not a pensioner minus the other's pension and supplement.",
+        "Notwithstanding subsection 12(2), where the aggregate monthly pensions (excluding s. 7.1(1)/(2) deferral increases per s. 2.1(2)) and supplements payable to two pensioner spouses/common-law partners is less than the pension and supplement payable to one of them if the other were not a pensioner, the Minister may pay to one of them the excess (floored at zero per French 'l’excédent du montant visé à l’alinéa a) sur le total visé à l’alinéa b)') of the supplement that would be payable if the other were not a pensioner over the other's pension and supplement.",
         conditions=[
             "both individuals are pensioners and are each other's spouse or common-law partner",
             "aggregate pensions and supplements payable to both for the month is less than the pension and supplement payable to one of them if the other were not a pensioner",
@@ -750,7 +760,7 @@ DATA = [
                  "authorizes topping up a dual-pensioner couple so their combined OAS+GIS is never below a single-pensioner household"),
         ],
         quote="Where the aggregate of the pensions and supplements payable for a month to two pensioners each of whom is the other’s spouse or common-law partner is less than the aggregate of the pension and supplement that would be payable for that month to one of them if the other were not a pensioner, the Minister may, notwithstanding subsection (2), pay to one of them for that month",
-        formula=sub(var("suppIfSingle"), add(var("otherPension"), var("otherSupp"))),
+        formula=excess(var("suppIfSingle"), add(var("otherPension"), var("otherSupp"))),
         def_links=["OAS-2-PENSION", "OAS-2-SUPPLEMENT", "OAS-2-PENSIONER", "OAS-2-COMMON-LAW-PARTNER", "OAS-2-MINISTER", "OAS-2.1-2"],
     ),
     rule(
@@ -915,10 +925,18 @@ DATA = [
             "month is in the payment quarter beginning July 1, 2016",
             "applies to A in s. 12.1(1) and to paragraph (a) of A in s. 12.1(2)",
         ],
+        overrides=[
+            edge("exception", "12.1(1)",
+                 "the amount determined for A in subsection (1) is the amount that would otherwise have been determined for A in that subsection for any month in that payment quarter plus $78.92",
+                 "replaces element A of s. 12.1(1) for the July–September 2016 quarter"),
+            edge("exception", "12.1(2)",
+                 "the amount determined for A in subsection (2) in the case set out in paragraph (a) of A in that subsection is the amount that would otherwise have been determined in that case for A in that subsection for any month in that payment quarter plus $78.92",
+                 "replaces element A para. (a) of s. 12.1(2) for the July–September 2016 quarter"),
+        ],
         quote="For any month in the payment quarter beginning on July 1, 2016, (a) the amount determined for A in subsection (1) is the amount that would otherwise have been determined for A in that subsection for any month in that payment quarter plus $78.92;",
         formula=add(var("topupA"), lit("7892/100")),
         amounts=[("july_2016_topup_add_dollars", 7892, 100)],
-        def_links=["OAS-2-PAYMENT-QUARTER"],
+        def_links=["OAS-2-PAYMENT-QUARTER", "OAS-12.1-1A", "OAS-12.1-1B", "OAS-12.1-2A", "OAS-12.1-3"],
     ),
     rule(
         "OAS-12.1-3", "12.1(3)", "12.1", "definition", "the Act",
@@ -929,6 +947,12 @@ DATA = [
         overrides=[
             edge("subjectTo", "12.1(2.1)", "Subject to subsection (2.1)",
                  "yields to the July 1, 2016 statutory $78.92 addition to A"),
+            edge("exception", "12.1(1)",
+                 "for the purpose of calculating the amount payable under subsection (1) or (2) for any month in a payment quarter beginning after September 30, 2011, the amount to be determined for A in that subsection is the amount obtained by multiplying",
+                 "replaces the base A amount in s. 12.1(1) for every payment quarter after September 30, 2011"),
+            edge("exception", "12.1(2)",
+                 "for the purpose of calculating the amount payable under subsection (1) or (2) for any month in a payment quarter beginning after September 30, 2011, the amount to be determined for A in that subsection is the amount obtained by multiplying",
+                 "replaces the base A amount in s. 12.1(2) for every payment quarter after September 30, 2011"),
         ],
         quote="Subject to subsection (2.1), for the purpose of calculating the amount payable under subsection (1) or (2) for any month in a payment quarter beginning after September 30, 2011, the amount to be determined for A in that subsection is the amount obtained by multiplying",
         def_links=["OAS-2-PAYMENT-QUARTER", "OAS-2-CPI", "OAS-2-FIRST-ADJ-Q", "OAS-2-SECOND-ADJ-Q"],
@@ -967,7 +991,7 @@ DATA = [
     # =====================================================================
     rule(
         "OAS-13", "13", "13", "definition", "the Act",
-        "For determining supplement payable for any month before July 1, 1999, income for a calendar year is income computed under the Income Tax Act except that deductions apply for: (a) employment earnings exemption (lesser of $500 and 1/5 of employment income), EI employee premiums, and CPP/QPP employee contributions; (b) CPP/QPP self-employed contributions and EI Part VII.1 premiums; and (c) to the extent included, OAS/provincial benefits, Family Allowances Act / provincial equivalents, CPP/QPP death benefits, prescribed home-insulation/energy-conversion grants (ITA ss. 12(1)(u), 56(1)(s)), and qualifying social assistance. External statutes are not encoded in this block.",
+        "For determining supplement payable for any month before July 1, 1999, income for a calendar year is income computed under the Income Tax Act except that deductions apply for: (a) employment earnings exemption (lesser of $500 and 1/5 of employment income, carried in the typed formula), EI employee premiums, and CPP/QPP employee contributions; (b) CPP/QPP self-employed contributions and EI Part VII.1 premiums; and (c) to the extent included, OAS/provincial benefits, Family Allowances Act / provincial equivalents, CPP/QPP death benefits, prescribed home-insulation/energy-conversion grants (ITA ss. 12(1)(u), 56(1)(s)), and qualifying social assistance. External statutes are not encoded in this block.",
         conditions=[
             "applies only for determining the amount of supplement payable for a month before July 1, 1999",
         ],
@@ -977,6 +1001,7 @@ DATA = [
                  "modifies Income Tax Act income for pre-July 1, 1999 months via deductions in paragraphs (a) to (c)"),
         ],
         quote="For the purposes of determining the amount of supplement that may be paid to a pensioner for a month before July 1, 1999, the income for a calendar year of a person or an applicant is the income of that person or applicant for that year computed in accordance with the Income Tax Act , except that",
+        formula=lesser(lit(500), rate("1/5", var("empInc"))),
         amounts=[("pre_1999_employment_cap_dollars", 500, 1), ("pre_1999_employment_rate", 1, 5)],
         def_links=["OAS-2-SUPPLEMENT", "OAS-2-PENSIONER", "OAS-2-INCOME", "OAS-2-APPLICANT", "OAS-2-BENEFIT"],
     ),
@@ -998,6 +1023,9 @@ DATA = [
             "the income information has been made available to the Minister under this Act",
         ],
         overrides=[
+            edge("exception", "14(1)",
+                 "The Minister may waive the requirement to make a statement of income under subsection (1)",
+                 "displaces the s. 14(1) duty to file a statement of income when information is already available"),
             edge("deeming", "the subsection 14(1) statement of income as made for Part II",
                  "the statement is deemed to have been made for the purposes of this Part",
                  "treats a waived income statement as filed for all Part II purposes"),
@@ -1175,6 +1203,11 @@ DATA = [
         "The Minister may waive the requirement to submit subsection 15(1) spousal information if it was already submitted in a joint application under subsection 19(4) (Part III, oas-allowance, not encoded in this block).",
         conditions=[
             "the information described in s. 15(1) has been submitted to the Minister in a joint application referred to in s. 19(4)",
+        ],
+        overrides=[
+            edge("exception", "15(1)",
+                 "The Minister may waive the requirement to submit the information described in subsection (1)",
+                 "displaces the s. 15(1) duty to submit spousal information when already provided in a s. 19(4) joint application"),
         ],
         quote="The Minister may waive the requirement to submit the information described in subsection (1) if that information has been submitted to the Minister in a joint application referred to in subsection 19(4).",
         def_links=["OAS-2-MINISTER", "OAS-2-APPLICATION"],
@@ -1455,6 +1488,10 @@ DATA = [
     rule(
         "OAS-17", "17", "17", "duty", "the Crown",
         "Payment of a supplement for any month shall be made in arrears at the end of the month, except that retroactively approved payments for the approval month and prior months may be paid at the end of the approval month or the immediately following month.",
+        conditions=[
+            "default timing: in arrears at the end of the month for which the supplement is payable",
+            "retroactive-approval carve-out: applies where payment of a supplement in respect of months in any payment period is approved after the end of the month for which the first payment of the supplement may be made (payments for the approval month and prior months may be made at the end of the approval month or the immediately following month)",
+        ],
         overrides=[
             edge("exception", "end-of-month arrears timing for retroactively approved supplement months",
                  "except that where payment of a supplement in respect of months in any payment period is approved after the end of the month for which the first payment of the supplement may be made, payments of the supplement for the month in which payment of the supplement is approved and for months before that month may be made at the end of that month or at the end of the month immediately after that month.",
@@ -1465,13 +1502,14 @@ DATA = [
     ),
     rule(
         "OAS-18", "18", "18", "duty", "the Crown",
-        "Where an applicant's actual base calendar year income (“actual income”) differs from the income based on a section 14 statement or estimate (“shown income”): (a) if actual exceeds shown, any excess supplement paid shall be deducted and retained from subsequent supplement or pension payments in any prescribed manner; (b) if shown exceeds actual, the underpayment shortfall shall be paid to the applicant. Prescribed recovery rules in the regulations are outside this block.",
+        "Where an applicant's actual base calendar year income (“actual income”) differs from the income based on a section 14 statement or estimate (“shown income”): (a) if actual exceeds shown, any excess supplement paid shall be deducted and retained from subsequent supplement or pension payments in any prescribed manner; (b) if shown exceeds actual, the underpayment shortfall (French 'le moins-perçu est versé au demandeur'; English literal text transposes actual/shown in the counterfactual, escalated for adjudication in PR #37) shall be paid to the applicant. The typed formula expresses the excess of the higher supplement figure over the lower (paidSupp over suppOnActual for (a), or suppOnActual over paidSupp for (b)). Prescribed recovery rules in the regulations are outside this block.",
         conditions=[
             "actual income for the base calendar year does not accord with shown income calculated from a s. 14 statement or estimate",
             "(a) actual income > shown income -> excess supplement deducted and retained from subsequent supplement or pension payments as prescribed",
             "(b) shown income > actual income -> underpaid supplement shortfall paid to applicant",
         ],
         quote="Where it is determined that the income for a base calendar year (in this section referred to as the “actual income”) of an applicant for a supplement does not accord with the income of the applicant (in this section referred to as the “shown income”) calculated on the basis of a statement or an estimate made under section 14, the following adjustments shall be made:",
+        formula=excess(var("higherSupp"), var("lowerSupp")),
         def_links=["OAS-2-INCOME", "OAS-10-BASE-CAL-YEAR", "OAS-2-APPLICANT", "OAS-2-SUPPLEMENT", "OAS-2-PAYMENT-PERIOD", "OAS-2-PENSION", "OAS-2-PRESCRIBED"],
     ),
     rule(
@@ -1523,11 +1561,17 @@ COMBOS = [
     ("OAS-12-3", "12(2)", "notwithstanding"),
     ("OAS-12-5", "12(2)", "notwithstanding"),
     ("OAS-12-5.1", "12(2)", "notwithstanding"),
+    ("OAS-12.1-2.1", "12.1(1)", "exception"),
+    ("OAS-12.1-2.1", "12.1(2)", "exception"),
     ("OAS-12.1-3", "12.1(2.1)", "subjectTo"),
+    ("OAS-12.1-3", "12.1(1)", "exception"),
+    ("OAS-12.1-3", "12.1(2)", "exception"),
     ("OAS-12.1-4", "12.1(3)", "notwithstanding"),
+    ("OAS-14-1.01", "14(1)", "exception"),
     ("OAS-14-3", "14(2)", "notwithstanding"),
     ("OAS-15-2", "15(3)", "subjectTo"),
     ("OAS-15-2", "15(4.1)", "subjectTo"),
+    ("OAS-15-2.1", "15(1)", "exception"),
     ("OAS-15-8", "15(3)", "exception"),
     ("OAS-12-4", "12(2)", "exception"),
     ("OAS-12.1-5", "12.1(3)", "exception"),
