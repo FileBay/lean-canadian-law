@@ -1249,6 +1249,21 @@
             "provisions outside the closure",
             "versions after the pinned date"
           ]
+        },
+        {
+          "layer": "cross-family-judge",
+          "who": "independent cross-family blind bilingual judge (3 sittings: rules 1-34, 35-68, 69-102, EN and FR): Google Gemini (Antigravity; contributed run by muzammilrahimi) judging an Anthropic Claude (claude-opus-5-5) encoding",
+          "date": "2026-12-10",
+          "sourceVersion": "Bankruptcy and Insolvency Act (B-3), lims pit-date 2026-06-20, src-data/laws-lois-xml snapshot 855cdfc, English and French",
+          "scope": "102 of 102 rules, 816 of 816 fields (kind, actor, statement, conditions, amounts, formula, overrides, defLinks), English and French, with verbatim XML anchor verification (0 failures)",
+          "found": "84 of 102 rules right on all 8 fields (795 ok, 2 wrong, 4 missing, 15 contestable; 0 anchor failures; 0 amount/formula defects). Bilingual pass (all 102 rules): 77 agree, 25 diverge-shared-meaning, 0 diverge-escalate. Wrong fields (2): BIA-170.1-2.actor; BIA-178-1-a.conditions. Missing fields (4): BIA-169-6.conditions; BIA-176-2.conditions; BIA-178-1.1.conditions; BIA-178-1.1.overrides. Notable bilingual findings (R. v. Daoust): (1) ss. 173(1)(b)/(g)/(h)/(i) look-back start date uses rolling 3-year/3-month window in EN (\"day that is three years/months before\") vs calendar-start phrasing in FR (\"du premier jour de la troisième année / du troisième mois précédant\"); (2) s. 178(1)(a) swaps the penal/offence qualifier across limbs (EN attaches \"in respect of an offence\" to limb 1 and leaves recognizance/bail unqualified, while FR leaves limb 1 unqualified and attaches \"en matière pénale\" to limb 2); (3) s. 178(1.1) 5-year student-loan hardship threshold uses strict inequality in EN (\"after five years after\") vs inclusive inequality in FR (\"depuis au moins cinq ans\"); (4) ss. 168.1(1)/(3) and 172.1(1) use EN \"any prescribed jurisdiction\" vs FR \"tout pays prescrit\". No rules were modified by this run.",
+          "artifact": "verifications/bia-discharge/google-gemini-2026-12-10.md",
+          "notChecked": [
+            "case law",
+            "guidance divergence (BIA General Rules and Superintendent directives)",
+            "provisions outside the closure",
+            "versions after the pinned date"
+          ]
         }
       ],
       "dependsOn": [
