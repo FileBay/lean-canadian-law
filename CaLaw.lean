@@ -35,6 +35,8 @@ import CaLaw.Rules.BiaClaimsPriorities
 import CaLaw.Rules.BiaClaimsPrioritiesProperties
 import CaLaw.Rules.DividendsIntegration
 import CaLaw.Rules.DividendsIntegrationProperties
+import CaLaw.Rules.EtaRegistrationFiling
+import CaLaw.Rules.EtaRegistrationFilingProperties
 import CaLaw.Rules.AntiAvoidance
 import CaLaw.Rules.AntiAvoidanceProperties
 import CaLaw.Rules.LossesCarryovers
