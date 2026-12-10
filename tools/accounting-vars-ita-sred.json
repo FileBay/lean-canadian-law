@@ -104,70 +104,86 @@
   "ympe": {
    "person": "employee",
    "quantity": "Year's Maximum Pensionable Earnings"
+  },
+  "a5": {
+   "person": "the taxpayer",
+   "quantity": "the paragraph 127(5)(a) amount (the lesser-of total of prior credits and deductions)"
+  },
+  "b5": {
+   "person": "the taxpayer",
+   "quantity": "the paragraph 127(5)(b) amount (the excess of tax otherwise payable over the section 127.51 minimum amount, where Division E.1 applies)"
+  },
+  "a30": {
+   "person": "the partnership",
+   "quantity": "the paragraph 127(30)(a) total of the subsection 127(28) and 127(35) lesser amounts in respect of the partnership"
+  },
+  "b30": {
+   "person": "the partnership",
+   "quantity": "the paragraph 127(30)(b) amount (the subsection 127(8) amount read without reference to subsections 127(28) and 127(35))"
+  },
+  "i1": {
+   "person": "the taxpayer",
+   "quantity": "the paragraph 37(6.1)(a)(i) total of pre-event subsection 37(1)(a), (b) and (c.1) amounts"
+  },
+  "i2": {
+   "person": "the taxpayer",
+   "quantity": "the total of the subsection 37(1)(d) to (g) amounts and the subsection 37(1) deduction for the year"
+  },
+  "earnTotal": {
+   "person": "the taxpayer",
+   "quantity": "the total of the credit-earning amounts in the subsection 127(9) definition"
+  },
+  "consumeTotal": {
+   "person": "the taxpayer",
+   "quantity": "the total of the credit-consuming amounts in the subsection 127(9) definition"
+  },
+  "credit": {
+   "person": "the taxpayer",
+   "quantity": "an investment tax credit amount at the end of a taxation year"
+  },
+  "dedB": {
+   "person": "the taxpayer",
+   "quantity": "the paragraph 127(6)(b) amount (the amount deducted under subsection 127(5) for the immediately preceding year)"
+  },
+  "dedC": {
+   "person": "the taxpayer",
+   "quantity": "the paragraph 127(6)(c) total (amounts deducted under subsection 127(6) itself before the particular time)"
+  },
+  "e27": {
+   "person": "the taxpayer",
+   "quantity": "the paragraph 127(27)(e) amount (the credit amount in respect of the property)"
+  },
+  "f27": {
+   "person": "the taxpayer",
+   "quantity": "the paragraph 127(27)(f) amount (the percentage-determined share)"
+  },
+  "e29": {
+   "person": "the taxpayer",
+   "quantity": "the paragraph 127(29)(e) amount (the amount determined in respect of the credit claimed on the transferred expenditure)"
+  },
+  "a29": {
+   "person": "the transferee",
+   "quantity": "the percentage applied by the transferee in computing its investment tax credit (variable A of paragraph 127(29)(f))"
+  },
+  "b29": {
+   "person": "the taxpayer",
+   "quantity": "the proceeds of disposition or fair market value measure (variable B of paragraph 127(29)(f))"
+  },
+  "c29": {
+   "person": "the taxpayer",
+   "quantity": "the amount added to tax payable under subsection 127(27) in respect of the particular property (variable C of paragraph 127(29)(f))"
+  },
+  "c34": {
+   "person": "the taxpayer",
+   "quantity": "the paragraph 127(34)(c) amount"
+  },
+  "d34": {
+   "person": "the taxpayer",
+   "quantity": "the paragraph 127(34)(d) amount"
+  },
+  "share": {
+   "person": "the taxpayer",
+   "quantity": "the taxpayer's share of the partnership amount (subsection 127(30))"
   }
- },
- "i1": {
-  "person": "the taxpayer",
-  "quantity": "the paragraph 37(6.1)(a)(i) total of pre-event subsection 37(1)(a), (b) and (c.1) amounts"
- },
- "i2": {
-  "person": "the taxpayer",
-  "quantity": "the total of the subsection 37(1)(d) to (g) amounts and the subsection 37(1) deduction for the year"
- },
- "earnTotal": {
-  "person": "the taxpayer",
-  "quantity": "the total of the credit-earning amounts in the subsection 127(9) definition"
- },
- "consumeTotal": {
-  "person": "the taxpayer",
-  "quantity": "the total of the credit-consuming amounts in the subsection 127(9) definition"
- },
- "credit": {
-  "person": "the taxpayer",
-  "quantity": "an investment tax credit amount at the end of a taxation year"
- },
- "tax": {
-  "person": "the taxpayer",
-  "quantity": "a tax-payable amount (the paragraph 127(5)(b) amount where Division E.1 applies)"
- },
- "dedB": {
-  "person": "the taxpayer",
-  "quantity": "the paragraph 127(6)(b) amount (the amount deducted under subsection 127(5) for the immediately preceding year)"
- },
- "dedC": {
-  "person": "the taxpayer",
-  "quantity": "the paragraph 127(6)(c) total (amounts deducted under subsection 127(6) itself before the particular time)"
- },
- "e27": {
-  "person": "the taxpayer",
-  "quantity": "the paragraph 127(27)(e) amount (the credit amount in respect of the property)"
- },
- "f27": {
-  "person": "the taxpayer",
-  "quantity": "the paragraph 127(27)(f) amount (the percentage-determined share)"
- },
- "e29": {
-  "person": "the taxpayer",
-  "quantity": "the paragraph 127(29)(e) amount (the amount determined in respect of the credit claimed on the transferred expenditure)"
- },
- "a29": {
-  "person": "the transferee",
-  "quantity": "the percentage applied by the transferee in computing its investment tax credit (variable A of paragraph 127(29)(f))"
- },
- "b29": {
-  "person": "the taxpayer",
-  "quantity": "the proceeds of disposition or fair market value measure (variable B of paragraph 127(29)(f))"
- },
- "c29": {
-  "person": "the taxpayer",
-  "quantity": "the amount added to tax payable under subsection 127(27) in respect of the particular property (variable C of paragraph 127(29)(f))"
- },
- "c34": {
-  "person": "the taxpayer",
-  "quantity": "the paragraph 127(34)(c) amount"
- },
- "d34": {
-  "person": "the taxpayer",
-  "quantity": "the paragraph 127(34)(d) amount"
  }
 }

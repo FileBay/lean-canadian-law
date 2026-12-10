@@ -49,8 +49,8 @@ theorem boundary_ITA_127_9_ITC_A1_0 : amountEq (evalExpr [("pool", ⟨0, 1⟩), 
 theorem boundary_ITA_127_9_ITC_A1_1 : amountEq (evalExpr [("pool", ⟨100000, 1⟩), ("super", ⟨100000, 1⟩)] (rule_ITA_127_9_ITC_A1.formula.getD (Expr.lit ⟨0, 1⟩))) ⟨0, 1⟩ = true := by decide
 
 -- ITA-127-5 (127(5)): 2 cases
-theorem boundary_ITA_127_5_0 : amountEq (evalExpr [("credit", ⟨0, 1⟩), ("tax", ⟨0, 1⟩)] (rule_ITA_127_5.formula.getD (Expr.lit ⟨0, 1⟩))) ⟨0, 1⟩ = true := by decide
-theorem boundary_ITA_127_5_1 : amountEq (evalExpr [("credit", ⟨100000, 1⟩), ("tax", ⟨100000, 1⟩)] (rule_ITA_127_5.formula.getD (Expr.lit ⟨0, 1⟩))) ⟨100000, 1⟩ = true := by decide
+theorem boundary_ITA_127_5_0 : amountEq (evalExpr [("a5", ⟨0, 1⟩), ("b5", ⟨0, 1⟩)] (rule_ITA_127_5.formula.getD (Expr.lit ⟨0, 1⟩))) ⟨0, 1⟩ = true := by decide
+theorem boundary_ITA_127_5_1 : amountEq (evalExpr [("a5", ⟨100000, 1⟩), ("b5", ⟨100000, 1⟩)] (rule_ITA_127_5.formula.getD (Expr.lit ⟨0, 1⟩))) ⟨100000, 1⟩ = true := by decide
 
 -- ITA-127-6 (127(6)): 2 cases
 theorem boundary_ITA_127_6_0 : amountEq (evalExpr [("credit", ⟨0, 1⟩), ("dedB", ⟨0, 1⟩), ("dedC", ⟨0, 1⟩)] (rule_ITA_127_6.formula.getD (Expr.lit ⟨0, 1⟩))) ⟨0, 1⟩ = true := by decide
@@ -85,6 +85,10 @@ theorem boundary_ITA_127_27_1 : amountEq (evalExpr [("e27", ⟨100000, 1⟩), ("
 -- ITA-127-29 (127(29)): 2 cases
 theorem boundary_ITA_127_29_0 : amountEq (evalExpr [("e29", ⟨0, 1⟩), ("a29", ⟨0, 1⟩), ("b29", ⟨0, 1⟩), ("c29", ⟨0, 1⟩)] (rule_ITA_127_29.formula.getD (Expr.lit ⟨0, 1⟩))) ⟨0, 1⟩ = true := by decide
 theorem boundary_ITA_127_29_1 : amountEq (evalExpr [("e29", ⟨100000, 1⟩), ("a29", ⟨100000, 1⟩), ("b29", ⟨100000, 1⟩), ("c29", ⟨100000, 1⟩)] (rule_ITA_127_29.formula.getD (Expr.lit ⟨0, 1⟩))) ⟨100000, 1⟩ = true := by decide
+
+-- ITA-127-30 (127(30)): 2 cases
+theorem boundary_ITA_127_30_0 : amountEq (evalExpr [("share", ⟨0, 1⟩), ("a30", ⟨0, 1⟩), ("b30", ⟨0, 1⟩)] (rule_ITA_127_30.formula.getD (Expr.lit ⟨0, 1⟩))) ⟨0, 1⟩ = true := by decide
+theorem boundary_ITA_127_30_1 : amountEq (evalExpr [("share", ⟨100000, 1⟩), ("a30", ⟨100000, 1⟩), ("b30", ⟨100000, 1⟩)] (rule_ITA_127_30.formula.getD (Expr.lit ⟨0, 1⟩))) ⟨0, 1⟩ = true := by decide
 
 -- ITA-127-34 (127(34)): 2 cases
 theorem boundary_ITA_127_34_0 : amountEq (evalExpr [("c34", ⟨0, 1⟩), ("d34", ⟨0, 1⟩)] (rule_ITA_127_34.formula.getD (Expr.lit ⟨0, 1⟩))) ⟨0, 1⟩ = true := by decide
