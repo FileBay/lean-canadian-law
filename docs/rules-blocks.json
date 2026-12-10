@@ -954,17 +954,38 @@
     },
     {
       "act": "Employment Insurance Act (E-5.6)",
-      "claimIssue": null,
-      "claimedOn": null,
-      "holder": null,
+      "boundary": "suite-passing",
+      "claimIssue": 103,
+      "claimedOn": "2026-12-10",
+      "comparators": "run-clean",
+      "holder": "djennings016",
       "id": "ei-regular-benefits",
-      "landedOn": null,
-      "notes": "Roadmap: Employment Insurance 1. New Act added Dec 9, 2026, open for claims.",
+      "landedOn": "2026-12-10",
+      "notes": "46 rules in CaLaw/Rules/EiRegularBenefits.lean (data file tools/rules_ei-regular-benefits.py): Part I regular-benefit core (ss. 6(1) definitions, 7(1)/(2)/(6), 7.1(1), 8(1)/(2)/(7), 9, 10(1)/(2)/(10), 11(1), 12(1)/(2), 13, 14(1)/(1.1)/(2)/(4), 16(1)/(4), 17, 18(1), 19(1)/(2), 20(1), 25(1), 26, 27(1), 28(1), 29, 30(1)/(2), 31, 32(1), 33(1), 36(1), 37, 42(1), 48(1), 49(1), 50(1)). Design Plan v2 stage: prose-encoded (prose conditions and intermediate statutory table rows marked as debt). Special benefits (ss. 21-24) belong to ei-special-benefits; premiums/insurable earnings (ei-premiums-earnings, not yet encoded) are named gaps. 29 override edges (14 encoded, 15 unencoded), 25 definition links, 6 typed formulas (ss. 14(1), 14(1.1), 16(4), 17, 19(2), 20(1)), 10 golden cases and 3 worked fact-pattern theorems kernel-checked by decide. Boundary suite: 12 theorems over 6 formula rules in tests/boundary/BoundaryEiRegularBenefits.lean, passing. Comparator audit (EN/FR): 6 formula rules, 0 unaccounted items (run-clean). Independent blind bilingual (EN/FR) second reading checked 46/46 rules (368 fields) against official EN and FR E-5.6 XML, raising 18 findings (5 errors, 8 gaps, 5 minor), all 18 fixed before commit; 6/6 typed formulas verified exact across EN/FR; substantive EN/FR modality divergence in s. 19(1) ('shall' vs 'peut') recorded (verifications/ei-regular-benefits/second-reading-2026-12-10.md). Statement hash: stmt-8499d340, from claim issue 103. Roadmap: Employment Insurance 1.",
+      "properties": "proved",
+      "propertiesNote": "Proved over the full input range in CaLaw/Rules/EiRegularBenefitsProperties.lean (10 theorems, zero sorry/native_decide): s. 14(1) 55% weekly benefit rate is nonneg and monotone; s. 17 maximum weekly benefit rate equals s. 14(1) applied to s. 14(1.1) maximum weekly insurable earnings (by rfl); s. 16(4) 25% family supplement cap is nonneg and s. 14(1) + s. 16(4) never exceeds 80% of weekly insurable earnings; s. 19(2) working-while-on-claim clawback is nonneg and bounded below by each tier (50% up to 90% WIE, 100% above 90% WIE); s. 20(1) excluded waiting-period day deduction is nonneg and monotone in days.",
       "scope": "Part I (ss. 6-55), the regular-benefit core: qualification (s. 7), the benefit period, the rate of benefits (s. 14), disentitlement and disqualification (ss. 18, 30), and the earnings rules they rely on",
-      "status": "unclaimed",
+      "status": "done",
       "title": "Regular benefits: qualification, rate and duration",
-      "updated": "2026-12-09",
-      "verifications": [],
+      "updated": "2026-12-10",
+      "verifications": [
+        {
+          "layer": "second-reading",
+          "who": "independent blind bilingual (EN/FR) second reader subagent (same model family as drafter); read only results/ei-regular-benefits-rules.json, untruncated EN and FR E-5.6 XML text, docs/rule-shape.md, and docs/error-patterns.md",
+          "date": "2026-12-10",
+          "sourceVersion": "Employment Insurance Act (E-5.6), Justice Canada XML snapshot 855cdfc (lims:pit-date 2026-06-18), English and French",
+          "scope": "46 of 46 rules, 368 of 368 fields (kind, actor, conditions, statement/consequence, overrides, gaps, formula/amounts, bilingual/quote/defLinks)",
+          "found": "18 findings (5 errors: EIA-7-6 kind, EIA-8-2/10-10 kind+actor, EIA-25-1/26 missing deeming edges; 8 gaps including s. 19(1) EN/FR shall-vs-peut divergence, s. 29 para (b.1)(iii) & deemings, intra-slice defLinks, and missing override edges; 5 minor), all 18 sustained and fixed before commit; 6/6 typed formulas verified exact across EN and FR; 0 unaccounted items in EN/FR comparators.py.",
+          "artifact": "verifications/ei-regular-benefits/second-reading-2026-12-10.md",
+          "notChecked": [
+            "unencoded EIA provisions and Part I enforcement/overpayment tail (ss. 38-41.1, 43-47, 51-55)",
+            "adjacent blocks ei-premiums-earnings and ei-special-benefits",
+            "Employment Insurance Regulations (SOR/96-332) and 1942 Canada-U.S. Agreement",
+            "case law standards (availability, suitable employment, good cause, misconduct, just cause)",
+            "versions after the pinned date"
+          ]
+        }
+      ],
       "dependsOn": [
         "ei-premiums-earnings"
       ]
