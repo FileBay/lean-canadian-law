@@ -191,6 +191,21 @@ for (const b of regBlocks) {
   const u = holderUser(b.holder);
   if (u && u !== OWNER && (b.status === "claimed" || b.status === "in-review")) { const w = person(u, null); if (!w.waiting.claims.some(c => c.block === b.id) && !w.waiting.openPrs.some(p => p.block === b.id)) w.waiting.claims.push({ number: null, block: b.id, author: u, createdAt: b.claimedOn, url: `https://github.com/${REPO}` }); }
 }
+// Registry credit: a block that stands done in the registry counts as
+// written by its holder, even when it landed before work arrived by
+// pull request (the two pilot blocks). The holder mapping matches the
+// site's: the text before any parenthesis, with "project maintainers"
+// meaning the repo owner. A block a merged pull request already
+// credited is not counted twice.
+const holderLogin = holder => { if (!holder) return null; const base = holder.replace(/\s*\([^)]*\)\s*$/, "").trim(); if (base === "project maintainers") return OWNER; if (/^[A-Za-z0-9-]+$/.test(base)) return base; return null; };
+for (const b of blocks) {
+  if (b.status !== "done") continue;
+  const login = holderLogin(b.holder);
+  if (!login) continue;
+  const w = person(login, null);
+  if (!w.landed.blocksWritten.includes(b.id)) { w.landed.blocksWritten.push(b.id); w.landed.rulesWritten += b.rules || 0; w.landed.registryBlocks = [...(w.landed.registryBlocks || []), { id: b.id, title: b.title, rules: b.rules ?? null }]; }
+}
+
 const contributors = [...people.values()].sort((a, b) => a.login.localeCompare(b.login));
 
 // --- findings, from the Finding issues: open waits for validation,
