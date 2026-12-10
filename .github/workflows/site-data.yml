@@ -48,6 +48,7 @@ jobs:
           git config user.name "site-data-bot"
           git config user.email "site-data-bot@users.noreply.github.com"
           cp site-data.json /tmp/site-data.json
+          rm -f site-data.json
           if git ls-remote --exit-code origin site-data >/dev/null 2>&1; then
             git fetch origin site-data
             git checkout site-data
