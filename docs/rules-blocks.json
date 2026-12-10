@@ -519,6 +519,22 @@
             "versions after the pinned date",
             "Layer 4 cross-family judge: waived for this block, with the reason recorded in the verification file"
           ]
+        },
+        {
+          "layer": "second-reading",
+          "who": "independent blind bilingual judge (2 sittings: rules 1-30 and 31-60, EN and FR): Google Gemini (Antigravity; contributed run by muzammilrahimi); qualifies as cross-family-judge if ita-sred was not drafted by Google Gemini",
+          "date": "2026-12-10",
+          "sourceVersion": "Income Tax Act (I-3.3), lims pit-date 2026-06-18, src-data/laws-lois-xml snapshot 855cdfc, English and French",
+          "scope": "60 of 60 rules, 480 of 480 fields (kind, actor, statement, conditions, amounts, formula, overrides, defLinks), English and French, with verbatim XML anchor verification (0 failures)",
+          "found": "20 of 60 rules right on all 8 fields (399 ok, 17 wrong, 42 missing, 22 contestable; 0 anchor failures). Bilingual pass (all 60 rules): 50 agree, 9 diverge-shared-meaning, 1 diverge-escalate. Headline bilingual statutory contradiction (diverge-escalate): ITA-127.1-2-01 (s. 127.1(2.01)) — EN A(a) covers qualified expenditures \"(other than expenditures of a current nature)\" (capital at 40%) and C(a) covers \"(other than expenditures of a capital nature)\" (current at 100%), whereas enacted FR states \"(sauf une dépense en capital)\" in BOTH A(a) and C(a) (0% capital, 140% current). Selected wrong findings: ITA-127-9-SAB fabricates a nonexistent \"0.1 factor\" in B and misattributes $200,000 to s. 127(11.1); ITA-127-9-ITC truncates the closing (l)/(m) proviso in conditions into an unconditional exclusion and misdescribes (a.3)/(a.4); ITA-127.1-2-RITC and ITA-127.1-2-01 drop current-year s. 127(5) deductions (\"for the year\") and the s. 127.1(3) carve-out; ITA-37-1 drops \"of a current nature\" from 37(1)(e)(ii) and cites \"subsection 61.3\"; ITA-37-8 misdescribes proxy-method clause (a)(ii)(B) as current-only despite capital subclause (III); ITA-37-9 falsely claims only the head of (b) is encoded and narrows actor to specified employees; ITA-37-6 misses the second deeming edge (\"separate prescribed class\"). No rules were modified by this run.",
+          "artifact": "verifications/ita-sred/google-gemini-2026-12-10.md",
+          "notChecked": [
+            "case law",
+            "guidance divergence (CRA SR&ED Policies / Guidelines)",
+            "provisions outside the closure",
+            "versions after the pinned date",
+            "whether this run is cross-family (writer model family not recorded in registry)"
+          ]
         }
       ],
       "dependsOn": [],
