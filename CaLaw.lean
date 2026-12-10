@@ -27,3 +27,5 @@ import CaLaw.Rules.OasAllowanceProperties
 import CaLaw.Rules.BiaDischarge
 import CaLaw.Rules.AntiAvoidance
 import CaLaw.Rules.AntiAvoidanceProperties
+import CaLaw.Rules.CapitalCostAllowance
+import CaLaw.Rules.CapitalCostAllowanceProperties
