@@ -429,20 +429,40 @@
     },
     {
       "act": "Income Tax Act (I-3.3)",
-      "claimIssue": null,
-      "claimedOn": null,
-      "holder": null,
+      "claimIssue": 85,
+      "claimedOn": "2026-12-10",
+      "holder": "djennings016",
       "id": "ita-losses",
-      "landedOn": null,
-      "notes": "Roadmap: Businesses 4.",
+      "landedOn": "2026-12-10",
+      "notes": "Roadmap: Businesses 4. 27 rules across ITA (I-3.3) ss. 111, 111.1, 251.2(2)-(3), and 256(7)-(8); 52 override edges (21 encoded, 31 unencoded), 29 definition links, 8 typed formulas (RIFE cap, restricted farm loss cap, s. 111(3) available carryover, s. 111(5.1) LRE UCC write-down, farm loss, net capital loss, non-capital loss, and s. 111(12) FX debt ACB). Data in tools/rules_ita-losses.py, rendered to CaLaw/Rules/LossesCarryovers.lean, full-range properties in CaLaw/Rules/LossesCarryoversProperties.lean.",
       "scope": "ss. 111 and 111.1 (non-capital and net capital loss carryovers), loss restrictions on change of control (ss. 111(4)-(5), 256(7) area), and the provisions they point to",
-      "status": "unclaimed",
+      "status": "done",
       "title": "Losses and carryovers",
-      "updated": "2026-12-09",
-      "verifications": [],
+      "updated": "2026-12-10",
+      "verifications": [
+        {
+          "layer": "second-reading",
+          "who": "independent blind second reading (same-family Gemini 4 Neon subagent, blind to tools/rules_ita-losses.py and drafting context)",
+          "date": "2026-12-10",
+          "sourceVersion": "Income Tax Act (I-3.3) from src-data/laws-lois-xml (English; EN/FR comparator check)",
+          "scope": "27 of 27 rules, 216 of 216 fields (kind, actor, statement, conditions, overrides, formula, amounts, defLinks)",
+          "found": "Pre-fix draft: 197 ok, 1 wrong, 11 missing, 7 contestable (all 8 typed formulas ok). All 1 wrong and 11 missing findings fixed in the fix cycle (ITA-256-7 statement + 13 deemings + 251.2(2) edge + 50%/95% amounts + defLinks; ITA-111-3 6 exception edges; ITA-111-4 5 deemings + 90-day amount; ITA-111-8-NCL/NONCL ABIL year amounts + defLinks; ITA-111-12 forGreaterCertainty edge).",
+          "artifact": "verifications/ita-losses/second-reading-2026-12-10.md",
+          "notChecked": [
+            "French statutory text (beyond automated EN/FR comparators.py on all 8 typed formulas)",
+            "Layer 4 cross-family judging (awaits independent model family)",
+            "Case law and CRA administrative guidance",
+            "Provisions outside the block closure"
+          ]
+        }
+      ],
       "dependsOn": [
         "ita-capital-gains"
-      ]
+      ],
+      "comparators": "run-with-findings",
+      "boundary": "suite-passing",
+      "properties": "proved",
+      "propertiesNote": "Proved over the full input range in CaLaw/Rules/LossesCarryoversProperties.lean (17 theorems): RIFE and restricted farm loss claim and income/capacity caps; s. 111(3) available carryover non-negativity, monotonicity in loss, and antitonicity in priorUsed; s. 111(5.1) LRE UCC write-down non-negativity, monotonicity in ucc, and antitonicity in fmv; monotonicity and antitonicity for farm loss, net capital loss, non-capital loss, and s. 111(12) FX debt ACB."
     },
     {
       "act": "Income Tax Act (I-3.3)",

@@ -27,5 +27,7 @@ import CaLaw.Rules.OasAllowanceProperties
 import CaLaw.Rules.BiaDischarge
 import CaLaw.Rules.AntiAvoidance
 import CaLaw.Rules.AntiAvoidanceProperties
+import CaLaw.Rules.LossesCarryovers
+import CaLaw.Rules.LossesCarryoversProperties
 import CaLaw.Rules.BiaSurplusIncome
 import CaLaw.Rules.BiaSurplusIncomeProperties
