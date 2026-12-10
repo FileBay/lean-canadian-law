@@ -567,7 +567,7 @@ S20 = [
       "Payment of an allowance suspended under section 20 may be resumed when the beneficiary complies with the provisions not complied with.",
       ["Payment was suspended under section 20", "The beneficiary complies with those provisions"],
       "but payment may be resumed when the beneficiary complies with those provisions",
-      links=[BEN]),
+      links=[ALLOW, BEN]),
 ]
 
 # ------------------------------------------------------------ s. 21
@@ -1215,30 +1215,30 @@ S22_1x = [
       links=[INC, SURV, BCY]),
     R("OAS-22.1-3.1", "22.1(3.1)", "definition", ACT,
       ("For any month in the payment quarter beginning July 1, 2016, the A amount of subsection 22.1(3) is the "
-       "amount otherwise determined for A plus $78.92." + " No override edge runs from this subsection to 22.1(1), (2) or (3): the text carries no override words for one (the second reading proposed replacement edges; rejected in the fix cycle, as an edge cannot be invented)."),
+       "amount otherwise determined for A plus $78.92." + " No override edge runs from this subsection to 22.1(3): the text carries no override words for one."),
       ["Months in the payment quarter beginning on July 1, 2016"],
       "The amount determined for A in subsection (3) for any month in the payment quarter beginning on July 1, 2016 is the amount that would otherwise have been determined for A in that subsection for any month in that payment quarter plus $78.92.",
       formula=add(var("aOther"), lit("7892/100")), amounts=[["increase, in dollars", 7892, 100]],
-      links=[PQ]),
+      links=[PQ, "OAS-22.1-3", "OAS-22.1-4"]),
     R("OAS-22.1-4", "22.1(4)", "definition", ACT,
       ("Subject to subsection 22.1(3.1), for months in a payment quarter beginning after September 30, 2011, A "
        "in subsections 22.1(1) to (3) is the A for a month of the preceding three months times the ratio of the "
        "Consumer Price Index for the first adjustment quarter to that for the second adjustment quarter relating "
        "to the payment quarter. The ratio enters as the input cpiRatio; the index itself stays in prose. Its only "
-       "override words are 'Subject to subsection (3.1)'." + " No override edge runs from this subsection to 22.1(1), (2) or (3): the text carries no override words for one (the second reading proposed replacement edges; rejected in the fix cycle, as an edge cannot be invented)."),
+       "override words are 'Subject to subsection (3.1)'." + " No override edge runs from this subsection to 22.1(1), (2) or (3): the text carries no override words for one."),
       ["Payment quarters beginning after September 30, 2011",
        "cpiRatio is the Consumer Price Index for the first adjustment quarter over the Consumer Price Index for the second adjustment quarter, both relating to the payment quarter"],
       "for the purpose of calculating the amount payable under any of subsections (1) to (3) for any month in a payment quarter beginning after September 30, 2011, the amount to be determined for A in that subsection is the amount obtained by multiplying",
       [E("subjectTo", "22.1(3.1)", "Subject to subsection (3.1)", "The July 2016 increase to the survivor's A is added on top of indexation.")],
       formula=mul(var("aPrevQ"), var("cpiRatio")),
-      links=[PQ, CPI, FAQ, SAQ]),
+      links=[PQ, CPI, FAQ, SAQ, "OAS-22.1-1", "OAS-22.1-2", "OAS-22.1-3"]),
     R("OAS-22.1-5", "22.1(5)", "definition", ACT,
       ("Despite subsection 22.1(4), A for a month in a payment quarter may not be less than A for a month of the "
        "preceding three months. Encoded as the greater of the indexed amount and the preceding amount."),
       [], "the amount determined for A for any month in a payment quarter shall not be less than the amount determined for A for any month in the three-month period immediately before that payment quarter",
       [E("notwithstanding", "22.1(4)", "Despite subsection (4)", "A floor on the indexation result.")],
       formula=greater(mul(var("aPrevQ"), var("cpiRatio")), var("aPrevQ")),
-      links=[PQ]),
+      links=[PQ, "OAS-22.1-1", "OAS-22.1-2", "OAS-22.1-3"]),
     R("OAS-22.1-6", "22.1(6)", "definition", ACT,
       ("If, for a payment quarter, the Consumer Price Index for the first adjustment quarter is lower than for "
        "the second, no adjustment to A under subsection 22.1(4) is made for that quarter, nor for any later "

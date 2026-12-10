@@ -658,7 +658,7 @@ def rule_OAS_20B : Rule :=
     quote := "but payment may be resumed when the beneficiary complies with those provisions",
     formula := none,
     amounts := [],
-    defLinks := ["OAS-2-BEN"] }
+    defLinks := ["OAS-2-ALLOW", "OAS-2-BEN"] }
 
 def rule_OAS_21_1 : Rule :=
   { id := "OAS-21-1",
@@ -1672,13 +1672,13 @@ def rule_OAS_22_1_3_1 : Rule :=
     sectionLabel := "22.1",
     kind := .definition,
     actor := "the Act",
-    statement := "For any month in the payment quarter beginning July 1, 2016, the A amount of subsection 22.1(3) is the amount otherwise determined for A plus $78.92. No override edge runs from this subsection to 22.1(1), (2) or (3): the text carries no override words for one (the second reading proposed replacement edges; rejected in the fix cycle, as an edge cannot be invented).",
+    statement := "For any month in the payment quarter beginning July 1, 2016, the A amount of subsection 22.1(3) is the amount otherwise determined for A plus $78.92. No override edge runs from this subsection to 22.1(3): the text carries no override words for one.",
     conditions := ["Months in the payment quarter beginning on July 1, 2016"],
     overrides := [],
     quote := "The amount determined for A in subsection (3) for any month in the payment quarter beginning on July 1, 2016 is the amount that would otherwise have been determined for A in that subsection for any month in that payment quarter plus $78.92.",
     formula := some (Expr.add (Expr.var "aOther") (Expr.lit ⟨7892, 100⟩)),
     amounts := [("increase, in dollars", ⟨7892, 100⟩)],
-    defLinks := ["OAS-2-PQ"] }
+    defLinks := ["OAS-2-PQ", "OAS-22.1-3", "OAS-22.1-4"] }
 
 def rule_OAS_22_1_4 : Rule :=
   { id := "OAS-22.1-4",
@@ -1686,7 +1686,7 @@ def rule_OAS_22_1_4 : Rule :=
     sectionLabel := "22.1",
     kind := .definition,
     actor := "the Act",
-    statement := "Subject to subsection 22.1(3.1), for months in a payment quarter beginning after September 30, 2011, A in subsections 22.1(1) to (3) is the A for a month of the preceding three months times the ratio of the Consumer Price Index for the first adjustment quarter to that for the second adjustment quarter relating to the payment quarter. The ratio enters as the input cpiRatio; the index itself stays in prose. Its only override words are 'Subject to subsection (3.1)'. No override edge runs from this subsection to 22.1(1), (2) or (3): the text carries no override words for one (the second reading proposed replacement edges; rejected in the fix cycle, as an edge cannot be invented).",
+    statement := "Subject to subsection 22.1(3.1), for months in a payment quarter beginning after September 30, 2011, A in subsections 22.1(1) to (3) is the A for a month of the preceding three months times the ratio of the Consumer Price Index for the first adjustment quarter to that for the second adjustment quarter relating to the payment quarter. The ratio enters as the input cpiRatio; the index itself stays in prose. Its only override words are 'Subject to subsection (3.1)'. No override edge runs from this subsection to 22.1(1), (2) or (3): the text carries no override words for one.",
     conditions := ["Payment quarters beginning after September 30, 2011", "cpiRatio is the Consumer Price Index for the first adjustment quarter over the Consumer Price Index for the second adjustment quarter, both relating to the payment quarter"],
     overrides := [
       { kind := .subjectTo, target := "22.1(3.1)", targetEncoded := true, words := "Subject to subsection (3.1)", note := "The July 2016 increase to the survivor's A is added on top of indexation." },
@@ -1694,7 +1694,7 @@ def rule_OAS_22_1_4 : Rule :=
     quote := "for the purpose of calculating the amount payable under any of subsections (1) to (3) for any month in a payment quarter beginning after September 30, 2011, the amount to be determined for A in that subsection is the amount obtained by multiplying",
     formula := some (Expr.mul (Expr.var "aPrevQ") (Expr.var "cpiRatio")),
     amounts := [],
-    defLinks := ["OAS-2-PQ", "OAS-2-CPI", "OAS-2-FAQ", "OAS-2-SAQ"] }
+    defLinks := ["OAS-2-PQ", "OAS-2-CPI", "OAS-2-FAQ", "OAS-2-SAQ", "OAS-22.1-1", "OAS-22.1-2", "OAS-22.1-3"] }
 
 def rule_OAS_22_1_5 : Rule :=
   { id := "OAS-22.1-5",
@@ -1710,7 +1710,7 @@ def rule_OAS_22_1_5 : Rule :=
     quote := "the amount determined for A for any month in a payment quarter shall not be less than the amount determined for A for any month in the three-month period immediately before that payment quarter",
     formula := some (Expr.greater (Expr.mul (Expr.var "aPrevQ") (Expr.var "cpiRatio")) (Expr.var "aPrevQ")),
     amounts := [],
-    defLinks := ["OAS-2-PQ"] }
+    defLinks := ["OAS-2-PQ", "OAS-22.1-1", "OAS-22.1-2", "OAS-22.1-3"] }
 
 def rule_OAS_22_1_6 : Rule :=
   { id := "OAS-22.1-6",
