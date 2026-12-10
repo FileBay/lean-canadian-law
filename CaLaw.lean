@@ -27,3 +27,9 @@ import CaLaw.Rules.OasAllowanceProperties
 import CaLaw.Rules.BiaDischarge
 import CaLaw.Rules.DividendsIntegration
 import CaLaw.Rules.DividendsIntegrationProperties
+import CaLaw.Rules.AntiAvoidance
+import CaLaw.Rules.AntiAvoidanceProperties
+import CaLaw.Rules.BiaSurplusIncome
+import CaLaw.Rules.BiaSurplusIncomeProperties
+import CaLaw.Rules.SeniorsFamilies
+import CaLaw.Rules.SeniorsFamiliesProperties

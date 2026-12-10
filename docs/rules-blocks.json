@@ -74,7 +74,7 @@
       "holder": "project maintainers (F6 pilot)",
       "id": "pilot-ita",
       "landedOn": "2026-12-08",
-      "notes": "31 rules, part of the 63-rule F6 pilot. Data in tools/rules_pilot.py, rendered to Rules/IncomeTaxAct.lean. Some provisions inside later blocks below were first encoded here; a block claim covers the provisions not yet encoded, and extends these.",
+      "notes": "31 rules, part of the 63-rule F6 pilot. Data in tools/rules_pilot.py, rendered to Rules/IncomeTaxAct.lean. Some provisions inside later blocks below were first encoded here; a block claim covers the provisions not yet encoded, and extends these. Statement hash: stmt-32704352.",
       "scope": "17 sections: ss. 2, 4, 8, 9, 18, 20, 38, 104, 117, 152, 153, 163, 230, 231.1, 241, 245, 248",
       "status": "done",
       "title": "Rules pilot slice, Income Tax Act",
@@ -114,6 +114,22 @@
           "scope": "31 of 31 rules; 5 fields per rule (155); amounts/formula/defLinks absent from the pilot shape",
           "sourceVersion": "Income Tax Act as consolidated 2026-10-30 (lims point-in-time date 2026-06-18), from the justicecanada/laws-lois-xml snapshot 855cdfc (2026-11-16), fetched fresh by tools/fetch-source.sh on 2026-12-09; the pilot-ita registry entry records no sourceVersion, and this is the snapshot the ita-cwb entry records. All 31 quotes and 15 edge-word strings verify against it.",
           "who": "lawyer agent, independent verification run: Grok Bot. The runner did not declare an underlying model family or version (recorded as unknown). The drafter's family is also not recorded (judgement-queue writerFamily: null), so whether this is a cross-family run cannot be established. Filed as second-reading, not cross-family-judge."
+        },
+        {
+          "layer": "second-reading",
+          "who": "lawyer agent, two blind sittings (rules 1-16 and 17-31), Google Gemini 4 Neon (contributed run, djennings016). Filed as second-reading because the pilot's writer family is not recorded: if the pilot was not drafted by Google Gemini, this is a cross-family judgement and the layer can be relabelled.",
+          "date": "2026-12-10",
+          "sourceVersion": "Income Tax Act (I-3.3), lims pit-date 2026-06-18, src-data/laws-lois-xml snapshot 855cdfc, English and French",
+          "scope": "31 of 31 rules, 248 of 248 fields (kind, actor, statement, conditions, amounts, formula, overrides, defLinks), each non-ok verdict mechanically anchored to a verbatim substring of the official XML packet (0 anchor failures)",
+          "found": "7 of 31 rules right on all 8 fields (210 ok, 6 wrong, 32 missing, 0 contestable). Substantive findings: statement 3 wrong (ITA-4-1 omits or employment; ITA-18-1A omits by the taxpayer; ITA-245-1TB narrows reduction, increase or preservation to a change), 1 missing (ITA-117-2 omits upper three thresholds and amount taxable definition); conditions 2 wrong (ITA-18-1A overstates remains deductible; ITA-104-2 encodes saving clause as condition, Pattern 14), 2 missing (ITA-4-1 para (b) trigger; ITA-241-1 para (c) carve-out); overrides 1 wrong (ITA-241-1 targets 241(3) instead of this section), 1 missing (ITA-104-2 saving exception edge). Stage-1 pilot debt: amounts 4 missing, formula 4 missing, defLinks 20 missing. Bilingual pass (R. v. Daoust, 31 of 31 rules): 29 agree, 2 diverge-shared-meaning (ITA-153-1 payee/custodian; ITA-245-4 misuse/abuse vs abus), 0 diverge-escalate. No rule was changed by this run.",
+          "artifact": "verifications/pilot-ita/google-gemini-4-neon-2026-12-10.md and verifications/pilot-ita/google-gemini-4-neon-2026-12-10.json",
+          "notChecked": [
+            "Case law",
+            "Guidance divergence",
+            "Provisions outside the closure",
+            "Versions after the pinned date",
+            "Whether this run is cross-family: the pilot's writer family is not recorded"
+          ]
         }
       ],
       "dependsOn": []
@@ -292,18 +308,37 @@
     },
     {
       "act": "Income Tax Act (I-3.3)",
-      "claimIssue": null,
-      "claimedOn": null,
-      "holder": null,
+      "claimIssue": 60,
+      "claimedOn": "2026-12-10",
+      "holder": "muzammilrahimi",
       "id": "ita-seniors-families",
       "landedOn": null,
-      "notes": "Roadmap: Individuals 7.",
+      "notes": "Income Tax Act (I-3.3) seniors and families rules: pension income splitting (s. 60.03, s. 56(1)(a.2), s. 60(c) — 12 rules), pension income credit and definitions (s. 118(3), (7), (8), (8.1) — 6 rules), Canada caregiver amounts, infirm supplements, and family/support limitations (s. 118(1)(a)/(b)/(b.1)/(d)/(e), s. 118(4)-(6), s. 118(9.1) — 17 rules), EI/QPIP/CPP credit (s. 118.7 — 1 rule), adoption expense tax credit (s. 118.01 — 6 rules), home accessibility tax credit (s. 118.041, reflecting 2026, c. 3, s. 42 repeal of (4) and new para. (k) — 14 rules), and unused credit transfers to spouse/common-law partner or parent/grandparent (ss. 118.8, 118.81, 118.9 — 3 rules), closed over 23 live s. 248(1), s. 252(1)-(2), and s. 257 definitions/reading rules. 82 rules (53 definitions, 12 permissions, 11 prohibitions, 3 powers, 2 applicationGates, 1 duty), 57 override edges (36 resolved inside the block, 21 marked unencoded — including 16 deeming edges unencoded per docs/rule-shape.md), 317 definition links, 45 combination theorems, 18 typed Expr formulas, 18 golden fact patterns, 4 interaction theorems. Data in tools/rules_ita-seniors-families.py, rendered to CaLaw/Rules/SeniorsFamilies.lean; 36 constructive full-range proofs in CaLaw/Rules/SeniorsFamiliesProperties.lean; 49 kernel-proved boundary theorems in tests/boundary/BoundarySeniorsFamilies.lean (boundary.py notes 1 random-sample suite gap on SF-118.01-2 lesser 15000). Accounting scan (tools/accounting.py): accounting: 82 rules, 12 unaccounted items (all 12 D1 mechanical false positives, 0 genuine missing edges or defLinks: 3 sibling-branch 'person' hits in s. 252(2)(e)-(g), 3 substring 'pension income' hits inside 'eligible/qualified pension income' in s. 60.03(1), 2 marginal-note 'Pension income reallocation' hits in s. 56(1)(a.2)/s. 60(c), 3 sibling-branch hits across s. 118(7) on SF-118-7-EPI, and 1 sibling-clause 'Minister' hit on SF-118.01-3-CAP; 1 genuine missing defLink SF-118.01-1-EC on SF-118.01-3-FIX was added during the scan). Comparator scan (tools/comparators.py EN+FR): comparator accounting: 18 formula rules, 8 unaccounted items (all mechanical: SF-257 uses word 'nil'/'zéro' instead of numeral '0'; SF-118-1-A-CARE/B-CARE floor via Act-wide s. 257 rather than inline floor words; SF-118-1-D '16163' verified verbatim in EN 'exceeds $16,163' and FR 'sur 16 163 $'). Writer: Google Gemini (Antigravity); independent cross-family blind second reading (2 sittings, all 76 initial rules, EN and FR) and post-fix re-judgment (all 82 v2 rules) by Anthropic Claude Fable 5.2 (claude-fable-5-2) via Claude Code CLI against EN and FR I-3.3.xml (lims:pit-date 2026-06-18, current-date 2026-10-29), finding and confirming resolution of all 4 HIGH and 25 MEDIUM defects (0 HIGH, 0 MEDIUM remaining). Bilingual parity/divergence points recorded on SF-248-DEATH-BENEFIT (a)(ii), SF-252-1 (b)/(e), SF-257, SF-60.03-2 ('in' vs 'pour'), SF-118-3 (b)(ii) ('qui lui est à verser'), SF-118-7-PI (a)(iii.1) (FR 'paiement périodique'), SF-118-1-B-CARE & SF-118-1-B1 ('significantly more' vs 'dans une mesure plus importante'), SF-118-4-A (FR 'ou'), SF-118-5, SF-118-6, SF-118.01-1-AP, SF-118.01-2, SF-118.041-1-EI (c)(i)(B) (FR 'du particulier déterminé' anomaly, EN followed), and SF-118.041-2B ('personne physique'). Gaps outside this block: base BPA and non-infirm personal/spousal/age/employment/disability/medical/tuition credits (ita-non-refundable-credits, ss. 118(1)(c), 118(1.1), 118(2), 118(10), 118.02-118.07 other than 118.041, 118.2, 118.3, 118.5, 118.61), s. 117(2) rate brackets, s. 117.1 indexation, s. 20(1)(ww) TOSI deduction, s. 56.1(4)/s. 60(b) support rules, s. 60(e)/(g), s. 128(2) bankruptcy, registered plan rules (ss. 146-147.5, ita-registered-plans), s. 149(1), s. 150 filing dates, s. 248(1) SDA/EBP/employee trust/PRPP/SPP definitions, Income Tax Regulations (s. 8500(1), Part LXXXIII), Veterans Well-being Act, Employment Insurance Act, Quebec Act respecting parental insurance, Canada Pension Plan, Old Age Security Act, Judges Act, and Lieutenant Governors Superannuation Act. Statement hash: stmt-6dae7186, from claim issue 60.",
       "scope": "Pension income splitting (ss. 60.03, 118.7), the pension income amount (s. 118(3)), caregiver amounts (s. 118(1) B.1 and neighbours), family provisions not covered by ita-ccb or ita-cwb",
-      "status": "unclaimed",
+      "status": "done",
       "title": "Seniors and families",
-      "updated": "2026-12-09",
-      "verifications": [],
-      "dependsOn": []
+      "updated": "2026-12-10",
+      "verifications": [
+        {
+          "date": "2026-12-10",
+          "found": "Initial 2-sitting blind audit over all 76 initial rules (EN and FR I-3.3.xml) found 4 HIGH, 25 MEDIUM, and 35 LOW defects: H1/H2 Sitting A (dropped s. 252(2)(a)(iii) exclusion in SF-248-CLP; SF-60.03-1-SPA encoding ceiling instead of elected amount), H1/H2 Sitting B (dropped infirmity/actual-dependence limbs in s. 118(1)(b)(iv) D(A)(II); SF-118-1-A-CARE/B-CARE double-counting BPA and rate A), M1-M12 Sitting A (missing s. 252(2)(f), age-65 variable name on RCA, split s6003Epi/s118Epi, s. 248(1) death benefit formula & conditions, s. 248(1) RCA 14 exclusions + closing deeming, FR 'paiement périodique' divergence in s. 118(7)(a)(iii.1), conjunctive (f)(i) in s. 118(8), s. 60.03(2) split deemings, s. 60.03(4) full invalidation targets, s. 248(1) CLP read-without edges, exact Veterans Well-being Act provisions, IPP exclusion attached to supplemented RPP), M3-M15 Sitting B (child-count multiplicity, splitting bundled cap+apportionment rules in s. 118(4)(d)/118.01(3)/118.041(5), co-op share wording, paragraph-specific s. 118(1) targets, s. 118(4)(a.2) defLinks, s. 118.041(6)-(7) deemings & QI link, counterfactual read-without edges, 5 explicit statutory caps in s. 118.7 Expr, FR 'particulier déterminé' anomaly in s. 118.041(1), and s. 118.9 formula), plus LOW polishes (including splitting s. 118.041(2)(a)/(b), unifying taxAfterSpecifiedCredits, adding SF-257/SF-56-1-A2/SF-60-C formulas, and recording 14 bilingual notes). All fixes applied (expanding to 82 rules). Post-fix re-judgment over all 82 rules: PASS (0 HIGH, 0 MEDIUM remaining), followed by 3 final rule-shape alignments (restoring targetEncoded=false on deeming edges per docs/rule-shape.md, adding s. 118.041(5)(c) deeming on SF-118.041-6, and clarifying comma in SF-118.041-1-EI).",
+          "layer": "second-reading",
+          "notChecked": [
+            "Case law and CRA administrative guidance (Income Tax Folios / Interpretation Bulletins)",
+            "Provisions and external Acts outside this block (base credits in ita-non-refundable-credits, s. 117.1 indexation, registered plan sections in ita-registered-plans, Income Tax Regulations, Veterans Well-being Act, EI/QPIP/CPP/OAS Acts)",
+            "Versions after the pinned 2026-10-29 consolidation (lims:pit-date 2026-06-18)",
+            "The 3 final rule-shape alignments applied after the re-judgment pass (mechanically verified by generator checks, accounting.py, boundary.py, and Lean 4 kernel build)"
+          ],
+          "scope": "All 82 rules of ita-seniors-families across both English and French I-3.3.xml (2 blind audit sittings on v1 + post-fix re-judgment on v2)",
+          "sourceVersion": "Income Tax Act (I-3.3) as consolidated 2026-10-29 (lims:pit-date 2026-06-18, current-date 2026-10-29) in src-data/laws-lois-xml/{eng/acts,fra/lois}/I-3.3.xml",
+          "who": "independent cross-family blind second reader (pre-PR): Anthropic Claude Fable 5.2 (claude-fable-5-2) via Claude Code CLI judging a Google Gemini (Antigravity) encoding"
+        }
+      ],
+      "dependsOn": [],
+      "boundary": "suite-passing",
+      "comparators": "run-with-findings",
+      "properties": "limits-recorded",
+      "propertiesNote": "36 constructive full-range Lean 4 kernel proofs in CaLaw/Rules/SeniorsFamiliesProperties.lean: non-negativity, bounds, monotonicity, antitonicity, and exact plateau/zero-out behaviour across SF-60.03-1-SPA (splitPensionAmount bounded by electedAmount and 0.5 × epi for frac ≤ 1), SF-118-3 (pensionCredit bounded by A × $2,000), SF-118-1-A-CARE (spousalComponent non-negative and antitone), SF-118-1-B1 (infirmChildCredit monotone in rate and child count), SF-118-1-D (canadaCaregiverCredit full plateau for personIncome ≤ $16,163, zero-out for personIncome ≥ $23,046, and antitone), SF-118-1-E (caregiverTopUp), SF-118.7 (eiCppCredit with all 5 statutory caps), SF-118.01-2 (adoptionCredit), SF-118.041-3 (homeAccessibilityCredit), SF-118.8/SF-118.81 (spousalTransferCredit and tuitionTransferredAmount), SF-248-DEATH-BENEFIT (branch (a)), and SF-257 (floor). Scope limits recorded: variable-by-variable division B/C in s. 60.03(1) 'split-pension amount' and s. 248(1) 'death benefit' branch (b) has no Expr operator (precomputed as monthFraction ∈ [0, 1] for SPA and noted in prose for death benefit (b)); s. 118(1)(a)(ii) and (b)(iv) formulas emit pre-rate components with infirmSupplementC/D ∈ {$2,150, 0} so base BPA and outer A × B from ita-non-refundable-credits are never double-counted; s. 117.1 annual indexation lives outside this block."
     },
     {
       "act": "Income Tax Act (I-3.3)",
@@ -482,20 +517,40 @@
     },
     {
       "act": "Income Tax Act (I-3.3)",
-      "claimIssue": null,
-      "claimedOn": null,
-      "holder": null,
+      "claimIssue": 64,
+      "claimedOn": "2026-12-10",
+      "holder": "djennings016",
       "id": "ita-anti-avoidance",
-      "landedOn": null,
-      "notes": "Roadmap: Machinery 1. Blocked on machinery: the application-gate rule kind does not exist yet and needs a one-page proposal under CONTRIBUTING.md before encoding starts. Judgment calls that live in case law are marked as gaps, never as satisfied rules.",
+      "landedOn": "2026-12-10",
+      "notes": "Roadmap: Machinery 1. 62 rules across 13 sections (Part XVI ss. 245-246 in full, s. 248(10), and Part I specific anti-avoidance rules ss. 56(4.1)-(4.3), 67, 68, 69(1)/(1.1)/(1.2)/(4)/(5)/(11)-(14), 74.1-74.5, 103); 99 override edges (38 encoded, 61 unencoded), 48 definition links, 3 typed formulas (ss. 245(5.1), 69(1.2), 74.4(2)). Unblocked by stage 1 core extension adding applicationGate to CaLaw/Rules.lean. Data in tools/rules_ita-anti-avoidance.py, rendered to CaLaw/Rules/AntiAvoidance.lean, full-range properties in CaLaw/Rules/AntiAvoidanceProperties.lean. Judgment calls living in case law are marked as named gaps, never as satisfied rules. Statement hash: stmt-320fd34e, from claim issue 64.",
       "scope": "s. 245 (GAAR) in full and the specific anti-avoidance rules across Part I; pilot-ita encoded the s. 245(1)-(4) core",
-      "status": "unclaimed",
+      "status": "done",
       "title": "Anti-avoidance, including the general anti-avoidance rule",
-      "updated": "2026-12-09",
-      "verifications": [],
+      "updated": "2026-12-10",
+      "verifications": [
+        {
+          "layer": "second-reading",
+          "who": "independent blind second reading (same-family Gemini 4 Neon subagent, blind to tools/rules_ita-anti-avoidance.py and drafting context)",
+          "date": "2026-12-10",
+          "sourceVersion": "Income Tax Act (I-3.3) from src-data/laws-lois-xml (English; EN/FR comparator check)",
+          "scope": "62 of 62 rules, 496 of 496 fields (kind, actor, statement, conditions, overrides, formula, amounts, defLinks)",
+          "found": "Pre-fix draft: 489 ok, 3 wrong, 0 missing, 4 contestable. All 7 findings fixed in the fix cycle (ITA-68 split 3 paired deemings into 6; ITA-56-4-1 expanded 74.1 edges to 74.1(1)/(2) and completed (c)(ii) statement; ITA-74.2-1 added pre-marriage/common-law language; ITA-245-5 added forGreaterCertainty edge to 245(2); ITA-74.5-13 added R.S.C. 1952 s. 74 edge).",
+          "artifact": "verifications/ita-anti-avoidance/second-reading-2026-12-10.md",
+          "notChecked": [
+            "French statutory text (beyond automated EN/FR comparators.py check on the 3 typed formulas)",
+            "Layer 4 cross-family judging (awaits independent model family)",
+            "Case law and CRA administrative guidance (judgment calls marked as named gaps)",
+            "Provisions outside the block closure"
+          ]
+        }
+      ],
       "dependsOn": [
         "pilot-ita"
-      ]
+      ],
+      "comparators": "run-clean",
+      "boundary": "suite-passing",
+      "properties": "proved",
+      "propertiesNote": "Proved over the full input range in CaLaw/Rules/AntiAvoidanceProperties.lean: s. 245(5.1) GAAR penalty monotonicity in A and B and antitonicity in C; s. 69(1.2) deemed proceeds lower bounds (ge proceeds and ge fmv) and monotonicity in both inputs; s. 74.4(2) corporate attribution deemed interest non-negativity (zero floor), monotonicity in prescribedInterest, and antitonicity in interestReceived, dividendsIncluded, and splitIncomeDividends."
     },
     {
       "act": "Income Tax Act (I-3.3)",
@@ -1072,18 +1127,39 @@
     },
     {
       "act": "Bankruptcy and Insolvency Act (B-3)",
-      "claimIssue": null,
-      "claimedOn": null,
-      "holder": null,
+      "claimIssue": 29,
+      "claimedOn": "2026-12-10",
+      "holder": "FileBay",
       "id": "bia-surplus-income",
       "landedOn": null,
-      "notes": "Roadmap: Bankruptcy and Insolvency 3. New Act added Dec 9, 2026, open for claims.",
+      "notes": "28 rules (s. 68 in full, subsection grain, and the s. 2 definition of the date of the bankruptcy), 7 override edges (3 resolved inside the block, 4 marked unencoded), 1 typed formula (surplus income: excess of total income over the standard amount). Data in tools/rules_bia-surplus-income.py, rendered to CaLaw/Rules/BiaSurplusIncome.lean; properties proved over the full input range in CaLaw/Rules/BiaSurplusIncomeProperties.lean. The Superintendent's standards (s. 68(1), set by directive) are a named gap carried as the formula input standardAmount. Comparator accounting (tools/comparators.py, English and French): 1 formula rule, 0 unaccounted, 0 flags; the formula has no literal amount, so the scan is near vacuous and nothing needed adjudicating. Boundary suite tests/boundary/BoundaryBiaSurplusIncome.lean: 2 theorems, passing; no literal threshold to generate points from, so the property file carries the formula evidence. Roadmap: Bankruptcy and Insolvency 3. Statement hash: stmt-2b126e6f, from claim issue 29.",
       "scope": "s. 68 and the provisions around it in Parts V and VI: the surplus income calculation, the standards set by the Superintendent that the calculation applies, and payment into the estate",
-      "status": "unclaimed",
+      "status": "done",
       "title": "Surplus income",
-      "updated": "2026-12-09",
-      "verifications": [],
-      "dependsOn": []
+      "updated": "2026-12-10",
+      "verifications": [
+        {
+          "layer": "second-reading",
+          "who": "lawyer agent run as a fresh sub-agent, same-family: Anthropic Claude (claude-opus-5-5) in Claude Code, the same model family as the drafter",
+          "date": "2026-12-10",
+          "sourceVersion": "Bankruptcy and Insolvency Act (B-3), Justice Canada XML snapshot 855cdfc (2026-11-16), English",
+          "scope": "28 of 28 rules, every field, against the full English text of s. 68 and the s. 2 definition of the date of the bankruptcy (marginal notes marked), with docs/rule-shape.md; the reader saw no drafting notes",
+          "found": "Round 1: 25 of 28 rules right on every field; 3 wrong fields (statement 2, overrides 1): BIA-68-2-SI statement (the standards are what the necessary amount is determined having regard to, not the amount itself), BIA-68-11 statement (related-person words attached to one branch only), BIA-68-16-S overrides (saving edge targeted its own provision; retargeted to the preserved court power). All 3 fixed. Round 2, same reader, on the corrected rules: encoding sustained, no wrong field, no regression.",
+          "artifact": "second-reading verdict files (two rounds), summarized in the block's pull request (#52); not committed",
+          "notChecked": [
+            "French version",
+            "case law",
+            "guidance divergence",
+            "provisions outside the closure",
+            "versions after the pinned date"
+          ]
+        }
+      ],
+      "dependsOn": [],
+      "comparators": "run-clean",
+      "boundary": "suite-passing",
+      "properties": "proved",
+      "propertiesNote": "Proved over the full input range in CaLaw/Rules/BiaSurplusIncomeProperties.lean: floor (never negative); nil at or below the standard amount; positive above it; monotone in total income; antitone in the standard amount; never more than total income for nonnegative inputs; the formula reads only total income and the standard amount."
     },
     {
       "act": "Bankruptcy and Insolvency Act (B-3)",
