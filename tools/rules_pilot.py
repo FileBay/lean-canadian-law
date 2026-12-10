@@ -349,7 +349,7 @@ ITA = [
          quote="a taxpayer’s income or loss for a taxation year from an office, employment, business, property or other source, or from sources in a particular place, is the taxpayer’s income or loss, as the case may be, computed in accordance with this Act on the assumption that the taxpayer had during the taxation year no income or loss except from that source or no income or loss except from those sources, as the case may be"),
     dict(id="ITA-8-1", provision="8(1)", section="8", kind="permission",
          actor="a taxpayer with income from an office or employment",
-         statement="In computing a taxpayer's income for a year from an office or employment, the amounts listed in s. 8(1) may be deducted, to the extent they are wholly applicable to that source or may reasonably be regarded as applicable to it. Only the chapeau is encoded; the listed amounts (paragraphs (b) to (s)) are not.",
+         statement="In computing a taxpayer's income for a year from an office or employment, the amounts listed in s. 8(1) may be deducted, to the extent they are wholly applicable to that source or may reasonably be regarded as applicable to it. Only the chapeau is encoded; the listed amounts (paragraphs (b) to (t); paragraph (a) is repealed) are not.",
          conditions=["the amount is listed in s. 8(1)",
                      "the amount is wholly applicable to the source, or the part deducted may reasonably be regarded as applicable to it"],
          overrides=[],
