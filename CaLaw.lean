@@ -37,3 +37,5 @@ import CaLaw.Rules.SeniorsFamilies
 import CaLaw.Rules.SeniorsFamiliesProperties
 import CaLaw.Rules.CapitalGains
 import CaLaw.Rules.CapitalGainsProperties
+import CaLaw.Rules.International
+import CaLaw.Rules.InternationalProperties
