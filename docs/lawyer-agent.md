@@ -134,12 +134,12 @@ entry.
   proved; the secondary earner exemption proved to move
   outcomes only upward; advance payments and entitlement
   proved never to share a variable (no netting at the encoding
-  level). Not proved: the maximal combined clawback of
-  15 percent as a Lipschitz bound over the sum of the two
-  components. The proof stops at a missing Lipschitz lemma for
-  the excess operation; the stage 1 grid measurement (48,841
-  points) remains the evidence of record for that one claim,
-  and the property file says so at the point where it stops.
+  level); and the maximal combined clawback of 15 percent
+  proved as a Lipschitz bound over the sum of the two
+  components for both single and family (s. 122.7(3)(b) and
+  s. 122.7(3)(c) spouse-DTC, in both claimant and spouse
+  adjusted net income) via Machinery M1's excess Lipschitz
+  lemmas in CaLaw/Rules/Properties.lean.
   Exclusivity is not claimed by this regime: the file proves
   the base and the supplement stack at the golden point, so
   the kind is recorded as not instantiated here.
