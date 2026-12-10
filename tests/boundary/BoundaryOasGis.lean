@@ -31,13 +31,17 @@ theorem boundary_OAS_2_INCOME_B1_7 : amountEq (evalExpr [("combined", ⟨15001, 
 theorem boundary_OAS_2_INCOME_D_0 : amountEq (evalExpr [("sec121", ⟨0, 1⟩), ("taxOtherwise", ⟨0, 1⟩)] (rule_OAS_2_INCOME_D.formula.getD (Expr.lit ⟨0, 1⟩))) ⟨0, 1⟩ = true := by decide
 theorem boundary_OAS_2_INCOME_D_1 : amountEq (evalExpr [("sec121", ⟨100030, 1⟩), ("taxOtherwise", ⟨100030, 1⟩)] (rule_OAS_2_INCOME_D.formula.getD (Expr.lit ⟨0, 1⟩))) ⟨0, 1⟩ = true := by decide
 
+-- OAS-2-SQF (2): 2 cases
+theorem boundary_OAS_2_SQF_0 : amountEq (evalExpr [("yearsRounded", ⟨0, 1⟩)] (rule_OAS_2_SQF.formula.getD (Expr.lit ⟨0, 1⟩))) ⟨0, 1⟩ = true := by decide
+theorem boundary_OAS_2_SQF_1 : amountEq (evalExpr [("yearsRounded", ⟨100000, 1⟩)] (rule_OAS_2_SQF.formula.getD (Expr.lit ⟨0, 1⟩))) ⟨10000, 1⟩ = true := by decide
+
 -- OAS-12-1-SINGLE (12(1)): 2 cases
 theorem boundary_OAS_12_1_SINGLE_0 : amountEq (evalExpr [("mbiRounded", ⟨0, 1⟩)] (rule_OAS_12_1_SINGLE.formula.getD (Expr.lit ⟨0, 1⟩))) ⟨56293, 100⟩ = true := by decide
-theorem boundary_OAS_12_1_SINGLE_1 : amountEq (evalExpr [("mbiRounded", ⟨105620, 1⟩)] (rule_OAS_12_1_SINGLE.formula.getD (Expr.lit ⟨0, 1⟩))) ⟨-5224707, 100⟩ = true := by decide
+theorem boundary_OAS_12_1_SINGLE_1 : amountEq (evalExpr [("mbiRounded", ⟨105620, 1⟩)] (rule_OAS_12_1_SINGLE.formula.getD (Expr.lit ⟨0, 1⟩))) ⟨0, 1⟩ = true := by decide
 
 -- OAS-12-1-COUPLE (12(1)): 2 cases
 theorem boundary_OAS_12_1_COUPLE_0 : amountEq (evalExpr [("mbiRounded", ⟨0, 1⟩)] (rule_OAS_12_1_COUPLE.formula.getD (Expr.lit ⟨0, 1⟩))) ⟨36667, 100⟩ = true := by decide
-theorem boundary_OAS_12_1_COUPLE_1 : amountEq (evalExpr [("mbiRounded", ⟨103660, 1⟩)] (rule_OAS_12_1_COUPLE.formula.getD (Expr.lit ⟨0, 1⟩))) ⟨-5146333, 100⟩ = true := by decide
+theorem boundary_OAS_12_1_COUPLE_1 : amountEq (evalExpr [("mbiRounded", ⟨103660, 1⟩)] (rule_OAS_12_1_COUPLE.formula.getD (Expr.lit ⟨0, 1⟩))) ⟨0, 1⟩ = true := by decide
 
 -- OAS-12-1.1-SINGLE (12(1.1)): 2 cases
 theorem boundary_OAS_12_1_1_SINGLE_0 : amountEq (evalExpr [("baseSupp", ⟨0, 1⟩)] (rule_OAS_12_1_1_SINGLE.formula.getD (Expr.lit ⟨0, 1⟩))) ⟨18, 1⟩ = true := by decide
@@ -55,13 +59,21 @@ theorem boundary_OAS_12_1_2_SINGLE_1 : amountEq (evalExpr [("baseSupp", ⟨10018
 theorem boundary_OAS_12_1_2_COUPLE_0 : amountEq (evalExpr [("baseSupp", ⟨0, 1⟩)] (rule_OAS_12_1_2_COUPLE.formula.getD (Expr.lit ⟨0, 1⟩))) ⟨29, 2⟩ = true := by decide
 theorem boundary_OAS_12_1_2_COUPLE_1 : amountEq (evalExpr [("baseSupp", ⟨100140, 1⟩)] (rule_OAS_12_1_2_COUPLE.formula.getD (Expr.lit ⟨0, 1⟩))) ⟨200309, 2⟩ = true := by decide
 
+-- OAS-12-2 (12(2)): 2 cases
+theorem boundary_OAS_12_2_0 : amountEq (evalExpr [("prevMax", ⟨0, 1⟩), ("cpiRatio", ⟨0, 1⟩), ("mbiRounded", ⟨0, 1⟩)] (rule_OAS_12_2.formula.getD (Expr.lit ⟨0, 1⟩))) ⟨0, 1⟩ = true := by decide
+theorem boundary_OAS_12_2_1 : amountEq (evalExpr [("prevMax", ⟨100000, 1⟩), ("cpiRatio", ⟨100000, 1⟩), ("mbiRounded", ⟨100000, 1⟩)] (rule_OAS_12_2.formula.getD (Expr.lit ⟨0, 1⟩))) ⟨9999950000, 1⟩ = true := by decide
+
+-- OAS-12-3 (12(3)): 2 cases
+theorem boundary_OAS_12_3_0 : amountEq (evalExpr [("indexedMax", ⟨0, 1⟩), ("prevMax", ⟨0, 1⟩)] (rule_OAS_12_3.formula.getD (Expr.lit ⟨0, 1⟩))) ⟨0, 1⟩ = true := by decide
+theorem boundary_OAS_12_3_1 : amountEq (evalExpr [("indexedMax", ⟨100000, 1⟩), ("prevMax", ⟨100000, 1⟩)] (rule_OAS_12_3.formula.getD (Expr.lit ⟨0, 1⟩))) ⟨100000, 1⟩ = true := by decide
+
 -- OAS-12-5 (12(5)): 2 cases
 theorem boundary_OAS_12_5_0 : amountEq (evalExpr [("maxSupp", ⟨0, 1⟩), ("fullPension", ⟨0, 1⟩), ("pension", ⟨0, 1⟩), ("sqf", ⟨0, 1⟩), ("mbiRounded", ⟨0, 1⟩)] (rule_OAS_12_5.formula.getD (Expr.lit ⟨0, 1⟩))) ⟨0, 1⟩ = true := by decide
 theorem boundary_OAS_12_5_1 : amountEq (evalExpr [("maxSupp", ⟨100000, 1⟩), ("fullPension", ⟨100000, 1⟩), ("pension", ⟨100000, 1⟩), ("sqf", ⟨100000, 1⟩), ("mbiRounded", ⟨100000, 1⟩)] (rule_OAS_12_5.formula.getD (Expr.lit ⟨0, 1⟩))) ⟨9999950000, 1⟩ = true := by decide
 
 -- OAS-12-5.1 (12(5.1)): 2 cases
 theorem boundary_OAS_12_5_1_0 : amountEq (evalExpr [("suppIfSingle", ⟨0, 1⟩), ("otherPension", ⟨0, 1⟩), ("otherSupp", ⟨0, 1⟩)] (rule_OAS_12_5_1.formula.getD (Expr.lit ⟨0, 1⟩))) ⟨0, 1⟩ = true := by decide
-theorem boundary_OAS_12_5_1_1 : amountEq (evalExpr [("suppIfSingle", ⟨100000, 1⟩), ("otherPension", ⟨100000, 1⟩), ("otherSupp", ⟨100000, 1⟩)] (rule_OAS_12_5_1.formula.getD (Expr.lit ⟨0, 1⟩))) ⟨-100000, 1⟩ = true := by decide
+theorem boundary_OAS_12_5_1_1 : amountEq (evalExpr [("suppIfSingle", ⟨100000, 1⟩), ("otherPension", ⟨100000, 1⟩), ("otherSupp", ⟨100000, 1⟩)] (rule_OAS_12_5_1.formula.getD (Expr.lit ⟨0, 1⟩))) ⟨0, 1⟩ = true := by decide
 
 -- OAS-12-6-A (12(6)): 2 cases
 theorem boundary_OAS_12_6_A_0 : amountEq (evalExpr [("inc", ⟨0, 1⟩)] (rule_OAS_12_6_A.formula.getD (Expr.lit ⟨0, 1⟩))) ⟨0, 1⟩ = true := by decide
@@ -178,4 +190,12 @@ theorem boundary_OAS_12_1_2B_27 : amountEq (evalExpr [("sqf", ⟨140000, 1⟩), 
 -- OAS-12.1-2.1 (12.1(2.1)): 2 cases
 theorem boundary_OAS_12_1_2_1_0 : amountEq (evalExpr [("topupA", ⟨0, 1⟩)] (rule_OAS_12_1_2_1.formula.getD (Expr.lit ⟨0, 1⟩))) ⟨1973, 25⟩ = true := by decide
 theorem boundary_OAS_12_1_2_1_1 : amountEq (evalExpr [("topupA", ⟨100780, 1⟩)] (rule_OAS_12_1_2_1.formula.getD (Expr.lit ⟨0, 1⟩))) ⟨2521473, 25⟩ = true := by decide
+
+-- OAS-13 (13): 2 cases
+theorem boundary_OAS_13_0 : amountEq (evalExpr [("empInc", ⟨0, 1⟩)] (rule_OAS_13.formula.getD (Expr.lit ⟨0, 1⟩))) ⟨0, 1⟩ = true := by decide
+theorem boundary_OAS_13_1 : amountEq (evalExpr [("empInc", ⟨105000, 1⟩)] (rule_OAS_13.formula.getD (Expr.lit ⟨0, 1⟩))) ⟨500, 1⟩ = true := by decide
+
+-- OAS-18 (18): 2 cases
+theorem boundary_OAS_18_0 : amountEq (evalExpr [("higherSupp", ⟨0, 1⟩), ("lowerSupp", ⟨0, 1⟩)] (rule_OAS_18.formula.getD (Expr.lit ⟨0, 1⟩))) ⟨0, 1⟩ = true := by decide
+theorem boundary_OAS_18_1 : amountEq (evalExpr [("higherSupp", ⟨100000, 1⟩), ("lowerSupp", ⟨100000, 1⟩)] (rule_OAS_18.formula.getD (Expr.lit ⟨0, 1⟩))) ⟨0, 1⟩ = true := by decide
 

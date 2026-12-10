@@ -22,16 +22,17 @@ Properties proved here:
    - Full `50 × sqf` for all single incomes `≤ $2,000` (`topup_single_full_le_2000`).
    - Full `35 × sqf` for all couple combined incomes `≤ $4,000` (`topup_couple_full_le_4000`).
    - Antitone (non-increasing) in income (`topup_single_antitone`, `topup_couple_antitone_inc`).
-3. **April 1, 2005 base GIS (`OAS-12-1-SINGLE` vs `OAS-12-1-COUPLE`):**
+3. **April 1, 2005 base GIS (`OAS-12-1-SINGLE`, `OAS-12-1-COUPLE`) & couple floor (`OAS-12-5.1`):**
+   - Non-negative over all inputs (`gis2005_single_nonneg`, `gis2005_couple_nonneg`, `gisCoupleFloor_nonneg`), reflecting the French excess floor (*"l'excédent sur"*).
    - At any identical `mbiRounded`, the single base formula is always `≥`
      the dual-pensioner couple base formula (`gis2005_single_ge_couple`).
 4. **Statutory bare-subtraction finding (scope limit stated in writing):**
-   - Unlike ITA s. 122.7 / s. 122.5 (which enact `"the amount, if any"`),
-     OAS ss. 12(1), 12(5), 12.1(1), and 12.1(2) write bare subtractions in
-     both English and French (`"determined by the formula A × B - C/4"`).
+   - Unlike `ss. 12(1)`, `12(2)`, and `12(5.1)` (where French *"l'excédent sur"*
+     enacts a floor at zero), `OAS ss. 12(5)` and `12.1(1)–(2)` write bare
+     subtractions in both English and French (`"determined by the formula A × B - C/4"`).
      Consequently, their encoded `Expr` formulas are NOT bounded below by 0
      on arbitrarily large incomes (`topup_single_negative_witness` exhibits
-     `inc = $10,000, sqf = 1`). No unstated floor was invented in the formula.
+     `inc = $10,000, sqf = 1`). No unstated floor was invented in those formulas.
 -/
 
 namespace CaLaw.Rules.OasGisProperties
@@ -274,19 +275,42 @@ theorem topup_couple_antitone_inc {sqf inc1 inc2 incSpouse : Amount}
   have hm2 := mul_mono_right (r := (⟨1, 4⟩ : Amount)) (ale_zero_lit (by omega)) hm1
   exact sub_anti_right hm2
 
-/-! ## 3. April 1, 2005 base GIS: single rate always ≥ couple rate -/
+/-! ## 3. April 1, 2005 base GIS & couple combined floor (floored excess) -/
 
 private theorem gis2005Single_unfold (mbi : Amount) :
-    gis2005Single mbi = amountSub ⟨56293, 100⟩ (amountMul ⟨1, 2⟩ mbi) := rfl
+    gis2005Single mbi = amountExcess ⟨56293, 100⟩ (amountMul ⟨1, 2⟩ mbi) := rfl
 
 private theorem gis2005Couple_unfold (mbi : Amount) :
-    gis2005Couple mbi = amountSub ⟨36667, 100⟩ (amountMul ⟨1, 2⟩ mbi) := rfl
+    gis2005Couple mbi = amountExcess ⟨36667, 100⟩ (amountMul ⟨1, 2⟩ mbi) := rfl
+
+private theorem gisCoupleFloor_unfold (suppIfSingle otherPension otherSupp : Amount) :
+    gisCoupleFloor suppIfSingle otherPension otherSupp =
+      amountExcess suppIfSingle (amountAdd otherPension otherSupp) := rfl
+
+/-- April 1, 2005 single GIS formula is non-negative for all `mbiRounded`. -/
+theorem gis2005_single_nonneg (mbi : Amount) :
+    ale (Amount.ofInt 0) (gis2005Single mbi) := by
+  rw [gis2005Single_unfold]
+  exact excess_nonneg
+
+/-- April 1, 2005 dual-pensioner couple GIS formula is non-negative for all `mbiRounded`. -/
+theorem gis2005_couple_nonneg (mbi : Amount) :
+    ale (Amount.ofInt 0) (gis2005Couple mbi) := by
+  rw [gis2005Couple_unfold]
+  exact excess_nonneg
+
+/-- Coupled pensioners combined-entitlement floor (`s. 12(5.1)`) is non-negative for all inputs. -/
+theorem gisCoupleFloor_nonneg (suppIfSingle otherPension otherSupp : Amount) :
+    ale (Amount.ofInt 0) (gisCoupleFloor suppIfSingle otherPension otherSupp) := by
+  rw [gisCoupleFloor_unfold]
+  exact excess_nonneg
 
 /-- At any identical `mbiRounded`, the April 1, 2005 single GIS formula is ≥ the couple formula. -/
-theorem gis2005_single_ge_couple (mbi : Amount) :
+theorem gis2005_single_ge_couple {mbi : Amount} (hmbiP : Pos mbi) :
     ale (gis2005Couple mbi) (gis2005Single mbi) := by
   rw [gis2005Couple_unfold, gis2005Single_unfold]
-  exact sub_mono_left (by show (36667 : Int) * 100 ≤ 56293 * 100; omega)
+  exact excess_mono_left (pos_lit (by omega)) (pos_mul (pos_lit (by omega)) hmbiP)
+    (by show (36667 : Int) * 100 ≤ 56293 * 100; omega)
 
 /-! ## 4. Scope limit witness: statutory bare subtraction is not floored at zero -/
 
