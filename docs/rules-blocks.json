@@ -1229,6 +1229,21 @@
             "provisions outside the closure",
             "versions after the pinned date"
           ]
+        },
+        {
+          "layer": "cross-family-judge",
+          "who": "independent cross-family blind bilingual judge (1 sitting, all 28 rules, EN and FR): Google Gemini (Antigravity; contributed run by muzammilrahimi) judging an Anthropic Claude (claude-opus-5-5) encoding",
+          "date": "2026-12-10",
+          "sourceVersion": "Bankruptcy and Insolvency Act (B-3), lims pit-date 2026-06-20, src-data/laws-lois-xml snapshot 855cdfc, English and French",
+          "scope": "28 of 28 rules, 224 of 224 fields (kind, actor, statement, conditions, amounts, formula, overrides, defLinks), English and French, with verbatim XML anchor verification (0 failures)",
+          "found": "18 of 28 rules right on all 8 fields (208 ok, 2 wrong, 0 missing, 14 contestable; 0 arithmetic/amount/formula/defLink defects). Bilingual pass (all 28 rules): 18 agree, 4 diverge-shared-meaning, 6 diverge-escalate. Key bilingual findings: (1) BIA-68-11 (2 wrong fields: statement and conditions) states that the text does not settle whether the related-person condition governs both the employment (a) and payment (b) branches, whereas enacted FR unambiguously resolves it for both branches (\"à un employeur ou à titre de paiement ou de commission pour services rendus à un tiers si ces personnes sont liées au failli\"); (2) systemic reversed EN/FR divergence on adherence to Superintendent standards: ss. 68(3), 68(4)(a)(i), and 68(5.1) use flexible EN \"having regard to the applicable standards\" vs mandatory FR \"conformément aux normes applicables\", while s. 68(10) reverses the pair to mandatory EN \"in accordance with the applicable standards\" vs flexible FR \"compte tenu des normes fixées par le surintendant\"; (3) BIA-68-16-S saving clause uses broader EN \"determining that the bankrupt is required to pay\" vs narrower FR \"reconduire l’obligation\". No rules were modified by this run.",
+          "artifact": "verifications/bia-surplus-income/google-gemini-2026-12-10.md",
+          "notChecked": [
+            "case law",
+            "guidance divergence (Superintendent directives under s. 68(1))",
+            "provisions outside the closure",
+            "versions after the pinned date"
+          ]
         }
       ],
       "dependsOn": [],
