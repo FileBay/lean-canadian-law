@@ -515,6 +515,22 @@
             "provisions outside the closure",
             "versions after the pinned date"
           ]
+        },
+        {
+          "layer": "cross-family-judge",
+          "who": "lawyer agent (Layer 4 independent cross-family blind bilingual judge, Google Gemini — Gemini 4 Hydrogen High runner + isolated Gemini Pro statutory advisor for hard/borderline calls; drafter/second reader used Muse family)",
+          "date": "2026-12-10",
+          "sourceVersion": "Income Tax Act (I-3.3), Justice Canada XML snapshot 855cdfc (2026-11-16), lims pit-date 2026-06-18, lims lastAmendedDate 2026-06-18, lims current-date 2026-10-29, English and French",
+          "scope": "61 of 61 rules, 488 of 488 fields (kind, actor, statement, conditions, amounts, formula, overrides, defLinks), English and French, each non-ok verdict anchored verbatim in the official XML (0 anchor failures)",
+          "found": "10 of 61 rules ok on all 8 fields (424 ok, 1 wrong, 53 missing, 10 contestable; 0 anchor failures). Substantive findings: ITA-125-4 kind wrong (mandatory 'shall ... allocate ... must equal' is a duty, not power), conditions missing ('30-day failure-to-file'), amounts missing ('30 days'), overrides contestable; ITA-125-5B overrides missing (3 notwithstanding edges from shared 125(5) chapeau); ITA-125.1-5 overrides missing (subjectTo edge to 125.1(3)(l)); ITA-125-3, ITA-125-5A, ITA-125-9 conditions missing (and contestable on ITA-123.4-1A, ITA-123.4-1C, ITA-125.1-1); ITA-125-5.1 formula contestable (inner (C - $10M) and (E - $50k) floors rely on unencoded s. 257(1), escalated + gapCall, matching 4 C1 comparator flags); 4 additional overrides contestable (counterfactual reading modifications on ITA-123.1-SURTAX and ITA-125.1-2, forGreaterCertainty on ITA-123.4-1A, definition carve-outs on ITA-248-BUSINESS, generic exception on ITA-123-1); defLinks missing on 46 rules (substantive omissions including ITA-125-1A/1B/2 on ITA-123.3 & ITA-123.4-1B, ITA-123.4-1B/1C on ITA-123.4-1A, CCPC & BUSINESS on ITA-125-1A, SIB & PRIVCORP on ITA-125-7-AAII, SPI & CCPC on ITA-125-7-SPBL, 125-1A & PRIVCORP & AB on ITA-125-7-SPI, 125-3/125-2 on business-limit rules, AB on 7 rules, plus standalone ITA-248-CORP on 41 rules). Bilingual pass (all 61 rules): 57 agree, 3 diverge-shared-meaning (ITA-248-CORP, ITA-123.1-SURTAX, ITA-125.1-5), 1 diverge-escalate (ITA-125-6: EN partnership-by-partnership nil deeming vs FR aggregate total cap across differing K/L shares and ties). 37 gapCalls, 2 escalations. Disagrees with prior Muse second reading and prior Google Gemini run (PR #99) on ITA-125-5.1 formula (contestable vs ok), ITA-125-6 bilingual (diverge-escalate vs diverge-shared-meaning), ITA-125-7-SPBL/125.1-3-MP statement, and override/condition granularity. No encoded rule or generated file was changed by this run.",
+          "artifact": "verifications/ita-corp-basics/google-gemini-4-hydrogen-2026-12-10.md and verifications/ita-corp-basics/google-gemini-4-hydrogen-2026-12-10.json",
+          "notChecked": [
+            "French version: checked across all 61 encoded rules (57 agree, 3 diverge-shared-meaning, 1 diverge-escalate); French texts of provisions outside the closure were not checked",
+            "case law",
+            "guidance divergence",
+            "provisions outside the closure",
+            "versions after the pinned date"
+          ]
         }
       ]
     },
