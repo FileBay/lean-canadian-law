@@ -41,7 +41,10 @@ Usage:
   python3 tools/boundary.py --rules results/stage1-cwb-rules.json \
       --module CaLaw.Rules.CanadaWorkersBenefit \
       --out tests/boundary/BoundaryCWB.lean \
-      [--report report.json]
+      [--report report.json] [--open CaLaw.Rules.SomeBlock]
+
+--open names an extra namespace to open, for a slice that keeps
+its rules in a namespace of its own.
 
 The emitted file is a test artifact. It is not imported by the
 library (CaLaw.lean) and CI does not treat it as law; run it
@@ -351,6 +354,10 @@ def main():
     ap.add_argument("--module", required=True)
     ap.add_argument("--out", required=True)
     ap.add_argument("--report")
+    ap.add_argument("--open", default="",
+                    help="extra namespace to open, for a slice whose "
+                         "rules live in their own namespace (for example "
+                         "CaLaw.Rules.BiaSurplusIncome)")
     args = ap.parse_args()
 
     data = json.load(open(args.rules))
@@ -361,7 +368,7 @@ def main():
         "-- in the run record. Do not edit by hand; regenerate.",
         "-- Test artifact only: not imported by CaLaw.lean, not law.",
         f"import {args.module}",
-        "open CaLaw.Rules",
+        "open CaLaw.Rules" + (f" {args.open}" if args.open else ""),
         "set_option maxRecDepth 8192",
         "set_option maxHeartbeats 0",
         "",
