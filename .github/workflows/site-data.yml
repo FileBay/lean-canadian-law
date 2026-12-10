@@ -18,6 +18,8 @@ on:
     types: [created]
   issues:
     types: [opened, closed, reopened]
+  check_run:
+    types: [completed]
   schedule:
     - cron: "23 6 * * *"
   workflow_dispatch:
@@ -31,6 +33,10 @@ concurrency:
 
 jobs:
   publish:
+    # A finished check run is what flips a pull request from "checks
+    # running" to passed or failed in the data. Regenerate then, but
+    # never on this workflow's own publish check, or it would loop.
+    if: github.event_name != 'check_run' || github.event.check_run.name != 'publish'
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
