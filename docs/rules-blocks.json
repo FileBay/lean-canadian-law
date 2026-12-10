@@ -479,6 +479,22 @@
             "Case law and CRA administrative guidance",
             "Provisions outside the block closure"
           ]
+        },
+        {
+          "layer": "cross-family-judge",
+          "who": "independent cross-family blind bilingual judge (1 sitting: all 33 rules, EN and FR), Anthropic Claude Fable 5.2 (claude-fable-5-2; contributed run by muzammilrahimi)",
+          "date": "2026-12-10",
+          "sourceVersion": "Income Tax Act (I-3.3, lims pit-date 2026-06-18) and Income Tax Regulations (C.R.C., c. 945, lims pit-date 2026-10-23), src-data/laws-lois-xml snapshot 855cdfc, English and French",
+          "scope": "33 of 33 rules, 264 of 264 fields (kind, actor, statement, conditions, amounts, formula, overrides, defLinks), each non-ok verdict mechanically anchored to a verbatim substring of the official EN or FR XML packet",
+          "found": "33/33 rules (18 right on all 8 fields), 264 fields: 236 ok, 1 wrong, 4 missing, 23 contestable; 0 anchor failures; bilingual pass (R. v. Daoust): 24 agree, 9 diverge-shared-meaning, 0 diverge-escalate. All 8 per-class CCA rate rules (Classes 1, 8, 10, 12, 14.1, 50, 53, 54) and UCC/recapture/terminal-loss typed formulas matched both EN and FR text. Caught 1 wrong statement (ITA-13-21-UCC misdescribes UCC formula elements: E.1/E.2 are ss. 80(5)/81(6) reductions rather than terminal losses/Class 14.1 adjustments, G is timber resource property proceeds and H is the new-mine election rather than replacement-property, and F omits disposition expenses and timber exclusion) and 4 missing fields (ITA-13-7-1 drops defLink ITA-13-7-2; ITA-13-29 drops acquisition-timing condition and defLinks ITA-13-27/ITA-13-28; ITR-1102-1 drops para. (e)'s post-Nov-12-1981 limit and non-arm's-length carve-out).",
+          "artifact": "verifications/ita-cca/anthropic-claude-fable-5-2-2026-12-10.md",
+          "notChecked": [
+            "Case law",
+            "CRA administrative guidance (Income Tax Folios S3-F4-C1)",
+            "Income Tax Regulations Schedule II class asset descriptions (outside packet; class rates in s. 1100(1)(a) were checked)",
+            "Provisions outside the closure (e.g., ss. 13(7)(g)-(i) passenger-vehicle cap details, ss. 80(5), 81(6), 1100(12)/(16))",
+            "Versions after the pinned consolidation date"
+          ]
         }
       ],
       "dependsOn": [
