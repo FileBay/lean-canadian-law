@@ -4,6 +4,8 @@ import CaLaw.Constitution
 import CaLaw.Rules
 import CaLaw.Rules.CanadaWorkersBenefit
 import CaLaw.Rules.CanadaChildBenefit
+import CaLaw.Rules.NonRefundableCredits
+import CaLaw.Rules.NonRefundableCreditsProperties
 import CaLaw.Rules.CsfaForgivenessRecovery
 import CaLaw.Rules.GstHstCredit
 import CaLaw.Rules.CorpBasics
@@ -25,6 +27,8 @@ import CaLaw.Rules.EtaChargingPlaceOfSupplyProperties
 import CaLaw.Rules.OasAllowance
 import CaLaw.Rules.OasAllowanceProperties
 import CaLaw.Rules.BiaDischarge
+import CaLaw.Rules.DividendsIntegration
+import CaLaw.Rules.DividendsIntegrationProperties
 import CaLaw.Rules.EtaRegistrationFiling
 import CaLaw.Rules.EtaRegistrationFilingProperties
 import CaLaw.Rules.AntiAvoidance
@@ -33,3 +37,5 @@ import CaLaw.Rules.BiaSurplusIncome
 import CaLaw.Rules.BiaSurplusIncomeProperties
 import CaLaw.Rules.SeniorsFamilies
 import CaLaw.Rules.SeniorsFamiliesProperties
+import CaLaw.Rules.CapitalGains
+import CaLaw.Rules.CapitalGainsProperties

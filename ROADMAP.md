@@ -46,9 +46,13 @@ mean something once the rules they guard exist.
 3. **planned**: Income basics and common deductions. Employment
    income, other income, RRSP deduction, child care expenses,
    moving expenses.
-4. **planned**: Non-refundable credits. Basic personal amount,
-   spouse or common-law partner amount, age amount, medical
-   expenses, charitable donations, tuition, disability.
+4. **done**: Non-refundable credits (ss. 118 to 118.95: basic
+   personal amount, spouse or common-law partner amount, age
+   amount, medical expenses, charitable donations, tuition,
+   disability, and the part-year, ordering, separate-return,
+   non-resident and bankruptcy rules). 194 rules, 134 override
+   edges, 53 typed formulas; the paragraphs and sections held
+   by claim #60 are named gaps, not encoded here.
 5. **planned**: Capital gains, including the principal residence
    rules.
 6. **planned**: Registered plans. RRSP and RRIF, TFSA, FHSA, RESP:
