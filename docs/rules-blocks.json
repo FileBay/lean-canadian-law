@@ -1090,18 +1090,39 @@
     },
     {
       "act": "Bankruptcy and Insolvency Act (B-3)",
-      "claimIssue": null,
-      "claimedOn": null,
-      "holder": null,
+      "claimIssue": 29,
+      "claimedOn": "2026-12-10",
+      "holder": "FileBay",
       "id": "bia-surplus-income",
       "landedOn": null,
-      "notes": "Roadmap: Bankruptcy and Insolvency 3. New Act added Dec 9, 2026, open for claims.",
+      "notes": "28 rules (s. 68 in full, subsection grain, and the s. 2 definition of the date of the bankruptcy), 7 override edges (3 resolved inside the block, 4 marked unencoded), 1 typed formula (surplus income: excess of total income over the standard amount). Data in tools/rules_bia-surplus-income.py, rendered to CaLaw/Rules/BiaSurplusIncome.lean; properties proved over the full input range in CaLaw/Rules/BiaSurplusIncomeProperties.lean. The Superintendent's standards (s. 68(1), set by directive) are a named gap carried as the formula input standardAmount. Comparator accounting (tools/comparators.py, English and French): 1 formula rule, 0 unaccounted, 0 flags; the formula has no literal amount, so the scan is near vacuous and nothing needed adjudicating. Boundary suite tests/boundary/BoundaryBiaSurplusIncome.lean: 2 theorems, passing; no literal threshold to generate points from, so the property file carries the formula evidence. Roadmap: Bankruptcy and Insolvency 3. Statement hash: stmt-2b126e6f, from claim issue 29.",
       "scope": "s. 68 and the provisions around it in Parts V and VI: the surplus income calculation, the standards set by the Superintendent that the calculation applies, and payment into the estate",
-      "status": "unclaimed",
+      "status": "done",
       "title": "Surplus income",
-      "updated": "2026-12-09",
-      "verifications": [],
-      "dependsOn": []
+      "updated": "2026-12-10",
+      "verifications": [
+        {
+          "layer": "second-reading",
+          "who": "lawyer agent run as a fresh sub-agent, same-family: Anthropic Claude (claude-opus-5-5) in Claude Code, the same model family as the drafter",
+          "date": "2026-12-10",
+          "sourceVersion": "Bankruptcy and Insolvency Act (B-3), Justice Canada XML snapshot 855cdfc (2026-11-16), English",
+          "scope": "28 of 28 rules, every field, against the full English text of s. 68 and the s. 2 definition of the date of the bankruptcy (marginal notes marked), with docs/rule-shape.md; the reader saw no drafting notes",
+          "found": "Round 1: 25 of 28 rules right on every field; 3 wrong fields (statement 2, overrides 1): BIA-68-2-SI statement (the standards are what the necessary amount is determined having regard to, not the amount itself), BIA-68-11 statement (related-person words attached to one branch only), BIA-68-16-S overrides (saving edge targeted its own provision; retargeted to the preserved court power). All 3 fixed. Round 2, same reader, on the corrected rules: encoding sustained, no wrong field, no regression.",
+          "artifact": "second-reading verdict files (two rounds), summarized in the block's pull request (#52); not committed",
+          "notChecked": [
+            "French version",
+            "case law",
+            "guidance divergence",
+            "provisions outside the closure",
+            "versions after the pinned date"
+          ]
+        }
+      ],
+      "dependsOn": [],
+      "comparators": "run-clean",
+      "boundary": "suite-passing",
+      "properties": "proved",
+      "propertiesNote": "Proved over the full input range in CaLaw/Rules/BiaSurplusIncomeProperties.lean: floor (never negative); nil at or below the standard amount; positive above it; monotone in total income; antitone in the standard amount; never more than total income for nonnegative inputs; the formula reads only total income and the standard amount."
     },
     {
       "act": "Bankruptcy and Insolvency Act (B-3)",
