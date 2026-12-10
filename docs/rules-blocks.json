@@ -13,7 +13,23 @@
       "status": "done",
       "title": "Rules pilot slice, Criminal Code",
       "updated": "2026-12-08",
-      "verifications": []
+      "verifications": [
+        {
+          "artifact": "verifications/pilot-cc/anthropic-claude-fable-5-2-2026-12-09.md and verifications/pilot-cc/anthropic-claude-fable-5-2-2026-12-09.json",
+          "date": "2026-12-09",
+          "found": "Raw verdicts: 3 wrong, 17 missing, 5 contestable of 256 fields (9.8 percent); nothing adjudicated yet. Outside defLinks, 10 fields on 10 rules: statement wrong x2 (CC-9 over-compressed paraphrase of paragraph (c); CC-46-2 drops the knowledge limit of s. 46(2)(b) and the conspiracy branch of s. 46(2)(e)), actor wrong x1 (CC-46-3 still carries 'the Act' after its kind was corrected to prohibition), conditions missing x1 (CC-21-2 omits the commission of the offence), overrides missing x1 (CC-25-3 has no edge to s. 25(1), pattern 18), overrides contestable x1 (CC-22-1 carries a concessive clause as a notwithstanding edge), kind contestable x2 (CC-8-3 permission against the s. 8(2) convention; CC-34-3 prohibition against the gate convention, pattern 13), statement contestable x2 on the bilingual pass, both escalated (CC-47-3: the French corroboration rule names high treason only; CC-22-3: English 'includes' against French 's’entend de'). defLinks missing x15, one class (pattern 17 at block level; the pilot record has no defLinks field and the block names no definition gaps): 3 with the target already encoded in the slice (CC-22-1, CC-264-1, and CC-380-11 as raised by tools/accounting.py D1), 12 on unencoded s. 2 definitions. Block-level: the entry records no source version and no Layer 1 or Layer 2 artifact; the pilot's second reading sampled 10 of the 32 rules; nine subsections inside the 14 sections are neither encoded nor named; the committed slice is stale against a fresh render in its sectionLabels list only. No rule was changed by this run.",
+          "layer": "second-reading",
+          "notChecked": [
+            "case law: no case extracts in the packet",
+            "guidance divergence: no guidance in the packet",
+            "provisions outside the closure: s. 730, the classification of murder in Part VIII, Part XXIII, the meaning of false pretence, the Corrections and Conditional Release Act s. 2(1), the territorial organic Acts, general interpretation legislation",
+            "versions after the pinned date (lims:pit-date 2026-07-18)"
+          ],
+          "scope": "32 of 32 rules, 256 of 256 fields, judged field by field against the full provision text in English and French; the French version was checked. Layer 0 checks re-run and clean. No Layer 1 or Layer 2 artifact exists for this block: an exploratory tools/accounting.py run raised 1 item (CC-380-11, D1), returned as raised.",
+          "sourceVersion": "Criminal Code (C-46) as consolidated to 2026-07-18 (lims:pit-date 2026-07-18, lims:current-date 2026-07-21), from the justicecanada/laws-lois-xml snapshot 855cdfc (2026-11-16); the block's entry records no source version, so the pin is this run's",
+          "who": "lawyer agent, independent verification run, anthropic/claude-fable-5-2 (Anthropic family) via Claude Code; the registry does not record the drafter's model family, so the run is labelled second-reading and cannot be shown to be cross-family"
+        }
+      ]
     },
     {
       "act": "Income Tax Act (I-3.3)",
