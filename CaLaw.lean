@@ -18,6 +18,8 @@ import CaLaw.Rules.Properties
 import CaLaw.Rules.CanadaWorkersBenefitProperties
 import CaLaw.Rules.CanadaChildBenefitProperties
 import CaLaw.Rules.OasGisProperties
+import CaLaw.Rules.RegisteredPlans
+import CaLaw.Rules.RegisteredPlansProperties
 import CaLaw.Rules.SredCredits
 import CaLaw.Rules.SredCreditsProperties
 import CaLaw.Rules.IncomeBasicsProperties
