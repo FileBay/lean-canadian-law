@@ -1,10 +1,11 @@
-# Cross-Family Verification Summary: `ita-corp-basics`
+# Verification Summary: `ita-corp-basics` (filed as `second-reading`)
 
 - **Block:** `ita-corp-basics` (`Corporate basics and rates, small business deduction`)
 - **Act:** Income Tax Act (`I-3.3`), ss. 123–125.1 and definitions in ss. 2(2), 125(7), 248(1)
 - **Statement hash:** `stmt-45399970`
-- **Layer:** `cross-family-judge` (Layer 4 independent blind bilingual verification)
-- **Reviewer of record:** Lawyer agent, `Google Gemini` (Gemini 4 Hydrogen High runner + isolated Gemini Pro statutory advisor for hard/borderline calls; drafter and second reader used Muse family)
+- **Layer:** `second-reading` (independent blind bilingual verification; filed as `second-reading` because the drafter's model family is not recorded in `ita-corp-basics`'s registry entry on `main`, qualifying as `cross-family-judge` Layer 4 if `ita-corp-basics` was not drafted by Google Gemini)
+- **Drafter's model family (on `main`):** Not recorded in `docs/rules-blocks.json` (`ita-corp-basics` records `holder: "richardsondx"`, a `second-reading` by `Muse family` in `verifications[0]`, and a `second-reading` by `Google Gemini` in `verifications[1]`, with no drafter model family recorded).
+- **Reviewer of record:** Lawyer agent, `Google Gemini` (Gemini 4 Hydrogen High runner + isolated Gemini Pro statutory advisor for hard/borderline calls)
 - **Date:** `2026-12-10`
 - **Source version:** Income Tax Act (`I-3.3`), Justice Canada XML snapshot `855cdfc` (`2026-11-16`), `lims:pit-date="2026-06-18"`, `lims:lastAmendedDate="2026-06-18"`, `lims:current-date="2026-10-29"`, English and French
 - **Raw verdict file:** [`verifications/ita-corp-basics/google-gemini-4-hydrogen-2026-12-10.json`](google-gemini-4-hydrogen-2026-12-10.json)
@@ -109,4 +110,4 @@ Both runs independently agreed on `ITA-125-4` (`kind` `wrong`, `conditions` `mis
 
 ## Bottom Line
 
-All mechanical Layer 0–2 checks pass on the committed slice (apart from the 5 already-adjudicated `ITA-125-5.1` comparator items and `accounting.py` items run without a `--vars` file). Field-by-field cross-family bilingual judging across all 61 rules (`488` fields) finds **`1` `wrong` (`ITA-125-4` `kind`), `53` `missing` (`46` `defLinks`, `4` `conditions`, `2` `overrides`, `1` `amounts`), and `10` `contestable` (`6` `overrides`, `3` `conditions`, `1` `formula`)**, plus **2 escalations** (`ITA-125-5.1` inner floors / s. 257(1); `ITA-125-6` EN vs FR partnership income deeming). No encoded rule or generated file was modified by this verification run.
+All mechanical Layer 0–2 checks pass on the committed slice (apart from the 5 already-adjudicated `ITA-125-5.1` comparator items and `accounting.py` items run without a `--vars` file). Field-by-field blind bilingual judging across all 61 rules (`488` fields) finds **`1` `wrong` (`ITA-125-4` `kind`), `53` `missing` (`46` `defLinks`, `4` `conditions`, `2` `overrides`, `1` `amounts`), and `10` `contestable` (`6` `overrides`, `3` `conditions`, `1` `formula`)**, plus **2 escalations** (`ITA-125-5.1` inner floors / s. 257(1); `ITA-125-6` EN vs FR partnership income deeming). No encoded rule or generated file was modified by this verification run.
