@@ -19,6 +19,23 @@ then checks. Never edit a rendered Rules/*.lean file by hand; edit
 the data and re-render. The slice file is the unit of publication:
 one block, one slice.
 
+## One block means the whole block
+
+A landing pull request covers the whole registry scope of its
+block ID: every provision in the block's `scope` field in
+docs/rules-blocks.json, closed over the definitions it uses.
+A slice that covers part of a block's scope is work in progress,
+not a landing pull request: keep it as a draft, or split the
+block first. Splitting is a registry act, not a pull request
+shape: the original block is replaced in docs/rules-blocks.json
+by named sub-blocks, each with its own scope, and each sub-block
+is then claimed, encoded, and landed whole, one block, one
+slice. If a block looks too large to land whole, the time to
+say so is at the claim, before drafting, under the sizing rule
+in docs/block-sizing.md. Steward decides splits on the claim
+issue; a contributor never has to guess, and never discovers
+the question at pull request time.
+
 ## The record
 
 Each rule is a `CaLaw.Rules.Rule` with exactly these fields:
