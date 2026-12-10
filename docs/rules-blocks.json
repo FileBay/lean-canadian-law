@@ -248,7 +248,23 @@
       "status": "done",
       "title": "Income basics and common deductions",
       "updated": "2026-12-10",
-      "verifications": [],
+      "verifications": [
+        {
+          "layer": "cross-family-judge",
+          "who": "independent cross-family blind bilingual judge (3 sittings: rules 1-28, 29-56, 57-84, EN and FR): Google Gemini (Antigravity; contributed run by muzammilrahimi) judging a Muse agent Moon encoding",
+          "date": "2026-12-10",
+          "sourceVersion": "Income Tax Act (I-3.3), lims pit-date 2026-06-18, src-data/laws-lois-xml snapshot 855cdfc, English and French",
+          "scope": "84 of 84 rules, 672 of 672 fields (kind, actor, statement, conditions, amounts, formula, overrides, defLinks), English and French, with verbatim XML anchor verification (0 failures)",
+          "found": "19 of 84 rules right on all 8 fields (523 ok, 24 wrong, 101 missing, 24 contestable; 0 anchor failures). Bilingual pass (all 84 rules): 67 agree, 9 diverge-shared-meaning, 8 diverge-escalate. Highlights among wrong fields: ITA-56-1U condition 3 inverts the anti-double-inclusion carve-out; ITA-56-6 condition 2 misattributes branch (a)(ii) receipt to the spouse instead of the taxpayer; ITA-8-1C turns \"(iii) ... or (iv)\" into \"total of (iii) ... and (iv)\"; ITA-6-16 statement cites s. 6(17) definitions (which apply only to ss. 6(17)-(18)); ITA-8-1F fabricates motor-vehicle/aircraft inclusions and omits exclusions (v)-(vii); ITA-8-1J asserts a non-existent interest cap inside para. 8(1)(j); ITA-60-L locates its deduction limit in s. 146 instead of subpara. 60(l)(v); ITA-60-O describes subpara. (ii) as an EI \"assessment\" instead of a Commission decision/appeal; ITA-63-2 replaces C(i)(A) with \"qualifying student\" (excluding secondary-school students); ITA-6-1E narrows non-arm's-length persons to \"related\" persons; ITA-6-1B narrows \"motor vehicle\" to \"automobile\" and omits live subpara. (ix); ITA-248-ER drops the absent-from-but-resident-in-Canada carve-out in (a)(i) and the new-residence clause in (b). Notable EN/FR divergences (diverge-escalate): ITA-248-OFFICE (FR explicitly adds municipal councillors and school commissioners to \"fonctionnaire ou cadre\"), ITA-248-ER (EN \"employed\" vs FR \"occuper un emploi\"), ITA-8-1H and ITA-8-1H1 (FR drops \"charge\"/office in operative travel clauses), ITA-56-1U (EN disjunctive \"or\" vs FR conjunctive \"et\"), ITA-60-J (EN vs FR placement of the not-previously-deducted clause), ITA-63-3-CCE (EN para. (a)(v) \"the taxpayer\" vs FR \"il\" covering supporting person). No rules were modified by this run.",
+          "artifact": "verifications/ita-income-basics/google-gemini-2026-12-10.md",
+          "notChecked": [
+            "case law",
+            "guidance divergence (CRA Folios / Interpretation Bulletins)",
+            "provisions outside the closure",
+            "versions after the pinned date"
+          ]
+        }
+      ],
       "dependsOn": [
         "pilot-ita"
       ]
@@ -423,20 +439,40 @@
     },
     {
       "act": "Income Tax Act (I-3.3)",
-      "claimIssue": null,
-      "claimedOn": null,
-      "holder": null,
+      "claimIssue": 82,
+      "claimedOn": "2026-12-10",
+      "holder": "djennings016",
       "id": "ita-cca",
-      "landedOn": null,
-      "notes": "Roadmap: Businesses 2. Depends on regulation provisions; the closure count must name them.",
+      "landedOn": "2026-12-10",
+      "notes": "Roadmap: Businesses 2. 33 rules across ITA (I-3.3) ss. 13, 20(1)(a), 20(16)-(16.1) and Income Tax Regulations (C.R.C., c. 945) Part XI ss. 1100-1102 / Schedule II; 31 override edges (12 encoded, 19 unencoded), 39 definition links, 16 typed formulas (UCC, recapture, terminal loss, s. 13(7.1) net cost, 8 core Schedule II declining-balance classes, half-year/AIIP adjustment Reg 1100(2), short-year proration Reg 1100(3), rental and leasing caps Reg 1100(11)/(15)). Data in tools/rules_ita-cca.py, rendered to CaLaw/Rules/CapitalCostAllowance.lean, full-range properties in CaLaw/Rules/CapitalCostAllowanceProperties.lean. Statement hash: stmt-264e53ef, from claim issue 82.",
       "scope": "s. 20(1)(a) and the CCA system: classes in the Income Tax Regulations (Reg 1100 and Schedule II), half-year rules, recapture (s. 13) and terminal loss",
-      "status": "unclaimed",
+      "status": "done",
       "title": "Capital cost allowance",
-      "updated": "2026-12-09",
-      "verifications": [],
+      "updated": "2026-12-10",
+      "verifications": [
+        {
+          "layer": "second-reading",
+          "who": "independent blind second reading (same-family Gemini 4 Neon subagent, blind to tools/rules_ita-cca.py and drafting context)",
+          "date": "2026-12-10",
+          "sourceVersion": "Income Tax Act (I-3.3) and Income Tax Regulations (C.R.C., c. 945) from src-data/laws-lois-xml (English; EN/FR comparator check)",
+          "scope": "33 of 33 rules, 264 of 264 fields (kind, actor, statement, conditions, overrides, formula, amounts, defLinks)",
+          "found": "Pre-fix draft: 238 ok, 3 wrong, 18 missing, 5 contestable (all 16 typed formulas ok). All 3 wrong, all 18 missing, and 2 contestable fixed in the fix cycle (ITA-13-4 para (d) deemed disposition + edges + 24m/12m amounts; ITA-13-7 para (c)/(d) deemings + defLinks + 2x amount; ITA-13-26 available-for-use defLinks; ITA-13-27 para (e)-(g) summary; ITR-1100-1-A* and ITR-1100-2 UCC defLinks; ITR-1100-3 override edge; ITR-1102-1 para (f)-(l) + ,000 amount).",
+          "artifact": "verifications/ita-cca/second-reading-2026-12-10.md",
+          "notChecked": [
+            "French statutory text (beyond automated EN/FR comparators.py on all 16 typed formulas)",
+            "Layer 4 cross-family judging (awaits independent model family)",
+            "Case law and CRA administrative guidance",
+            "Provisions outside the block closure"
+          ]
+        }
+      ],
       "dependsOn": [
         "pilot-ita"
-      ]
+      ],
+      "comparators": "run-with-findings",
+      "boundary": "suite-passing",
+      "properties": "proved",
+      "propertiesNote": "Proved over the full input range in CaLaw/Rules/CapitalCostAllowanceProperties.lean (22 theorems): recapture (s. 13(1)) and terminal loss (s. 20(16)) non-negativity, monotonicity, and mutual exclusivity; s. 13(7.1) capital cost non-negativity, monotonicity in cost, and antitonicity in reductions; Reg 1100(1)(a) declining-balance claim and rate caps for all 8 encoded classes; Reg 1100(2) half-year adjustment antitonicity in net additions C; Reg 1100(3) short-year proration monotonicity in days; Reg 1100(11)/(15) rental and leasing CCA cap non-negativity."
     },
     {
       "act": "Income Tax Act (I-3.3)",
@@ -493,20 +529,40 @@
     },
     {
       "act": "Income Tax Act (I-3.3)",
-      "claimIssue": null,
-      "claimedOn": null,
-      "holder": null,
+      "claimIssue": 85,
+      "claimedOn": "2026-12-10",
+      "holder": "djennings016",
       "id": "ita-losses",
-      "landedOn": null,
-      "notes": "Roadmap: Businesses 4.",
+      "landedOn": "2026-12-10",
+      "notes": "Roadmap: Businesses 4. 27 rules across ITA (I-3.3) ss. 111, 111.1, 251.2(2)-(3), and 256(7)-(8); 52 override edges (21 encoded, 31 unencoded), 29 definition links, 8 typed formulas (RIFE cap, restricted farm loss cap, s. 111(3) available carryover, s. 111(5.1) LRE UCC write-down, farm loss, net capital loss, non-capital loss, and s. 111(12) FX debt ACB). Data in tools/rules_ita-losses.py, rendered to CaLaw/Rules/LossesCarryovers.lean, full-range properties in CaLaw/Rules/LossesCarryoversProperties.lean. Statement hash: stmt-0c79a26d, from claim issue 85.",
       "scope": "ss. 111 and 111.1 (non-capital and net capital loss carryovers), loss restrictions on change of control (ss. 111(4)-(5), 256(7) area), and the provisions they point to",
-      "status": "unclaimed",
+      "status": "done",
       "title": "Losses and carryovers",
-      "updated": "2026-12-09",
-      "verifications": [],
+      "updated": "2026-12-10",
+      "verifications": [
+        {
+          "layer": "second-reading",
+          "who": "independent blind second reading (same-family Gemini 4 Neon subagent, blind to tools/rules_ita-losses.py and drafting context)",
+          "date": "2026-12-10",
+          "sourceVersion": "Income Tax Act (I-3.3) from src-data/laws-lois-xml (English; EN/FR comparator check)",
+          "scope": "27 of 27 rules, 216 of 216 fields (kind, actor, statement, conditions, overrides, formula, amounts, defLinks)",
+          "found": "Pre-fix draft: 197 ok, 1 wrong, 11 missing, 7 contestable (all 8 typed formulas ok). All 1 wrong and 11 missing findings fixed in the fix cycle (ITA-256-7 statement + 13 deemings + 251.2(2) edge + 50%/95% amounts + defLinks; ITA-111-3 6 exception edges; ITA-111-4 5 deemings + 90-day amount; ITA-111-8-NCL/NONCL ABIL year amounts + defLinks; ITA-111-12 forGreaterCertainty edge).",
+          "artifact": "verifications/ita-losses/second-reading-2026-12-10.md",
+          "notChecked": [
+            "French statutory text (beyond automated EN/FR comparators.py on all 8 typed formulas)",
+            "Layer 4 cross-family judging (awaits independent model family)",
+            "Case law and CRA administrative guidance",
+            "Provisions outside the block closure"
+          ]
+        }
+      ],
       "dependsOn": [
         "ita-capital-gains"
-      ]
+      ],
+      "comparators": "run-with-findings",
+      "boundary": "suite-passing",
+      "properties": "proved",
+      "propertiesNote": "Proved over the full input range in CaLaw/Rules/LossesCarryoversProperties.lean (17 theorems): RIFE and restricted farm loss claim and income/capacity caps; s. 111(3) available carryover non-negativity, monotonicity in loss, and antitonicity in priorUsed; s. 111(5.1) LRE UCC write-down non-negativity, monotonicity in ucc, and antitonicity in fmv; monotonicity and antitonicity for farm loss, net capital loss, non-capital loss, and s. 111(12) FX debt ACB."
     },
     {
       "act": "Income Tax Act (I-3.3)",
@@ -599,17 +655,37 @@
     },
     {
       "act": "Income Tax Act (I-3.3)",
-      "claimIssue": null,
-      "claimedOn": null,
-      "holder": null,
+      "boundary": "suite-passing",
+      "claimIssue": 90,
+      "claimedOn": "2026-12-10",
+      "comparators": "run-with-findings",
+      "holder": "djennings016",
       "id": "ita-administration",
-      "landedOn": null,
-      "notes": "Roadmap: Machinery 2.",
+      "landedOn": "2026-12-10",
+      "notes": "23 rules in CaLaw/Rules/Administration.lean (data file tools/rules_ita-administration.py): filing (ss. 150(1), (1.1), (2)), assessment & normal reassessment period (ss. 152(2), (3.1), (4), (7), (8)), payment (s. 158), arrears interest (s. 161(1)), penalties (ss. 162(1), (2), (7), 163(1.1)), refunds (s. 164(1)), objections & extensions & appeals (ss. 165(1), (3), 166.1(1), (7), 169(1)), taxpayer relief (s. 220(3.1)), record retention (s. 230(4)), and requirement for information (s. 231.2(1)). Extends pilot-ita (ss. 152(1), 153(1), 163(1)-(2), 230(1), 231.1(1)/(1)(c), 241(1)-(3)) without redoing them. 20 override edges (9 resolved inside the block, 11 marked unencoded), 1 defLink (ITA-152-4 -> ITA-152-3-1), 4 typed penalty formulas (ss. 162(1), 162(2), 162(7), 163(1.1)), 13 golden cases and 4 worked fact-pattern theorems kernel-checked by decide. Boundary suite: 23 theorems over 4 formula rules in tests/boundary/BoundaryAdministration.lean, passing. Comparator audit (EN/FR): 7 C1 flags, all adjudicated as duration-cap / French currency-regex false positives (verifications/ita-administration/second-reading-2026-12-10.md). Independent blind second reading checked 23/23 rules (184 fields) against English official XML, raising 19 findings (2 errors, 8 gaps, 9 minor), all 19 fixed before commit. Statement hash: stmt-0da2d4c1, from claim issue 90. Roadmap: Machinery 2.",
+      "properties": "proved",
+      "propertiesNote": "Proved over the full input range in CaLaw/Rules/AdministrationProperties.lean (11 theorems, zero sorry/native_decide): s. 162(1) late-filing penalty is at least 5% and at most 17% of unpaid tax and monotone in months; s. 162(2) repeated late-filing penalty is at least 10% and at most 50% of unpaid tax and monotone in months; s. 162(7) information return penalty is at least $100, at most $2,500, and monotone in days; s. 163(1.1) repeated failure-to-report penalty never exceeds 10% of the unreported amount and never exceeds 50% of (understatedTax - withheldTax).",
       "scope": "Divisions I and J and their neighbours: filing (s. 150), assessment (s. 152), withholding (s. 153), penalties (ss. 162-163), records and inspection (ss. 230-231.1), confidentiality (s. 241), objections and appeals; several provisions were encoded in pilot-ita and are extended, not redone",
-      "status": "unclaimed",
+      "status": "done",
       "title": "Administration",
-      "updated": "2026-12-09",
-      "verifications": [],
+      "updated": "2026-12-10",
+      "verifications": [
+        {
+          "layer": "second-reading",
+          "who": "independent blind second reader subagent (same model family as drafter); read only results/ita-administration-rules.json, untruncated English I-3.3 XML text, docs/rule-shape.md, and docs/error-patterns.md",
+          "date": "2026-12-10",
+          "sourceVersion": "Income Tax Act (I-3.3), Justice Canada XML snapshot 855cdfc (lims:pit-date 2026-06-18), English (plus EN/FR automated comparators.py)",
+          "scope": "23 of 23 rules, 184 of 184 fields (kind, actor, conditions, consequence, overrides, gaps, formula/amounts, quote/defLinks)",
+          "found": "19 findings (2 errors: missing 4-year/1-year amounts on ITA-152-4 and missing 152(4) exception edge on ITA-164-1; 8 gaps; 9 minor), all 19 sustained and fixed before commit; 0 formula errors across all 4 typed formulas; 23/23 quotes and 20/20 override-words verified; 7 EN/FR comparators.py C1 flags adjudicated as duration-cap / French currency-regex false positives.",
+          "artifact": "verifications/ita-administration/second-reading-2026-12-10.md",
+          "notChecked": [
+            "French full-text blind reading (automated EN/FR comparators.py ran on fra/lois/I-3.3.xml)",
+            "unencoded cross-referenced provisions and Income Tax Regulations",
+            "case law and CRA administrative guidelines",
+            "versions after the pinned date"
+          ]
+        }
+      ],
       "dependsOn": [
         "pilot-ita"
       ]
@@ -1036,17 +1112,37 @@
     },
     {
       "act": "Excise Tax Act (E-15)",
-      "claimIssue": null,
-      "claimedOn": null,
-      "holder": null,
+      "boundary": "suite-passing",
+      "boundaryNote": "tests/boundary/BoundaryEtaInputTaxCredits.lean, generated by tools/boundary.py: 67 kernel-proved boundary theorems over all 23 typed formula rules, all passing cleanly.",
+      "claimIssue": 77,
+      "claimedOn": "2026-12-10",
+      "comparators": "run-with-findings",
+      "comparatorsNote": "tools/comparators.py over all 23 formula rules (EN and FR E-15.xml, 2026-12-10): 5 mechanical flags, 0 substantive defects. Four are literal cap '1' on s. 123(1) 'basic tax content' (ITC-123-BTC-A and ITC-123-BTC-B, EN and FR, where the statute literally writes 'the lesser of 1 and the fraction H/I' / 'le moins élevé de 1 et de la fraction H/I'). One is C3 on ITC-202-1 EN ('exceeds ... the tax calculated on that excess', correctly encoded as excess floored at zero).",
+      "holder": "muzammilrahimi",
       "id": "eta-input-tax-credits",
       "landedOn": null,
-      "notes": "Roadmap: Excise Tax 2. New Act added Dec 9, 2026, open for claims.",
+      "notes": "205 rules. Part IX, Division II input tax credits, restrictions, commercial-activity apportionment, special cases, pointed-to capital personal property / passenger vehicle & aircraft ITC limits, charities net tax, and selected listed financial institutions SAM adjustment: ss. 141, 141.01, 169, 170, 171, 171.1, 172, 173, 174, 175, 175.1, 176, 177, 177.1, 178.7, 178.8, 180, 180.01, 199, 201, 202, 225.1, and 225.2, closed over 72 live s. 123(1) definitions (including basic tax content paras. (a), (b), and SLFI branches A/B/C). 205 rules (134 definition, 22 prohibition, 18 permission, 14 applicationGate, 12 duty, 5 power), 209 override edges (97 resolved inside the block, 112 marked unencoded), 1,168 definition links, 43 combination theorems, 23 typed Expr formulas, 21 golden fact patterns, 6 interaction theorems. Data in tools/rules_eta-input-tax-credits.py, rendered to CaLaw/Rules/EtaInputTaxCredits.lean; 38 constructive full-range Lean 4 kernel proofs in CaLaw/Rules/EtaInputTaxCreditsProperties.lean; 67 kernel-proved boundary theorems in tests/boundary/BoundaryEtaInputTaxCredits.lean. Prose-only formulas (marked debt): participating-province variable-denominator limbs (ss. 173(1)(d)(vi)(A)-(B)(I), 174 B(i), 176(1) A(a), 202(4)(b) A(ii)-(iv)) and variable-divisor warranty formulas (s. 175.1(c)-(d)), plus 311 prose conditions (marked debt until Stage 4a Cond lands). Writer: Google Gemini (Antigravity); independent cross-family blind audit (3 sittings, all 198 v1 rules, EN & FR) + post-fix re-judgment (3 sittings + targeted confirmation on final 2 MEDIUM items, all 205 v3 rules) by Anthropic Claude Fable 5.2 (claude-fable-5-2) via Claude Code CLI: final verdict PASS (0 HIGH, 0 MEDIUM remaining). Genuine EN/FR statutory divergences documented directly in rules: s. 123(1) employee/salarié, employer/employeur, real property/immeuble para. (b); s. 171(4)(b) 'before' vs FR 'avec'; s. 171(5) 'that property' vs FR 'à la personne'; s. 175(1) A 'particular province' vs FR 'province participante'; s. 180(c) 'to the particular person evidence' vs FR 'à l'inscrit des documents'; s. 202(4) B(ii) 'that was deducted' vs FR 'applicable'. Named gaps outside this block: s. 141.02 (FI residual ITC allocation), ss. 172.1-172.2 (pension plans), ss. 178-178.6 (network/direct sellers & buying groups), s. 179 (drop shipments), ss. 200/203/206-209 (capital change-in-use/sale), Schedules V/VI/VII, regulations (ITC Information, SLFI Attribution Method, Streamlined Accounting, Automobile Operating Expense Benefit), and external Acts (Income Tax Act, Customs Act, Copyright Act, Indian Act). Statement hash: stmt-bfae3358, from claim issue 77.",
+      "properties": "proved",
+      "propertiesNote": "38 constructive full-range Lean 4 kernel proofs in CaLaw/Rules/EtaInputTaxCreditsProperties.lean: s. 169(1) general ITC non-negativity, bounds, monotonicity, and identity at 100%; s. 169(1.1)(b)+(c) exact conservation (improvementTaxPart + nonImprovementTaxPart = totalTax); s. 123(1) basic tax content (a) non-negativity, depreciation cap <= A - B, and no-appreciation-bonus equality for FMV/cost >= 1; s. 173(1)(d)(vi)(B)(II) exact 4/104 = 1/26 identity; ss. 174(f)/176(1)/202(4)(b)(i) exact 5/105 = 1/21 tax-fraction identity and exact 5% recovery on 105% tax-inclusive amounts; s. 175(1)(c) lesser-cap bounds; s. 176(2) non-arm's-length FMV cap bounds; s. 201 passenger-vehicle ceiling bounds and s. 202(1) excess non-negativity/zero-within-ceiling; s. 225.1(2) charities 40% exact retention and dollar-for-dollar capital-ITC sensitivity; s. 225.2(2) SLFI SAM zero-when-full-ITC, exact provincial-rate reproduction (A = 5% * base -> SAM = D * base), and zero-leakage neutrality.",
       "scope": "Part IX, Division II credits (ss. 169-180.01 area): the general input tax credit (s. 169), the restrictions on claiming it, and the special cases (employees and partners, charities, financial institutions) the rules point to",
-      "status": "unclaimed",
+      "status": "done",
       "title": "Input tax credits",
-      "updated": "2026-12-09",
-      "verifications": [],
+      "updated": "2026-12-10",
+      "verifications": [
+        {
+          "date": "2026-12-10",
+          "found": "Initial 3-sitting blind EN+FR audit over all 198 v1 rules (1,584 fields): 0 missed live provisions across all 24 sections, 0 wrong numbers/fractions/comparators; caught 6 HIGH (ITC-123-RESIDENTIAL-COMPLEX summary error, unmarked EN/FR divergences on employee/salarié and employer/employeur, ITC-176-1 participating-province limb omitted from typed formula, ITC-225.1-2 kind duty vs definition, ITC-225.2-2 omitted F(a) limits) and 37 MEDIUM (BTC-SLFI 5%/6%/7% branch split, compound norm splits on ss. 173(3)(b)/(c) and 177(1.1), s. 174 participating split + para. (c) two-limb test, s. 175(1) variable rename to personActivitiesPct, missing multi-deeming/catch-all/chapeau edges, empty conditions, intra-block defLinks, removing percentage glosses on s. 199, removing invented 199(3)->171(1) edge, s. 180(c) recipient & FR divergence). All fixes applied (expanding to 205 rules, 23 formulas, 209 edges). Post-fix 3-sitting re-judgment + targeted confirmation on final 2 MEDIUM items (ITC-123-BTC-SLFI-5/6/7 and ITC-173-3A second deeming edge): PASS (0 HIGH, 0 MEDIUM remaining across all 3 sittings).",
+          "layer": "second-reading",
+          "notChecked": [
+            "Case law and CRA guidance divergence (GST/HST Memoranda / Technical Information Bulletins)",
+            "Provisions and regulations outside the closure (ss. 141.02, 172.1-172.2, 178-178.6, 179, 200, 203, 206-209; Schedules V, VI, VII; Regulations; ITA, Customs Act, Copyright Act, Indian Act)",
+            "Versions after the pinned 2026-10-29 consolidation date"
+          ],
+          "scope": "All 205 rules (1,640 fields) of eta-input-tax-credits across both English and French E-15.xml (3 blind audit sittings on v1 + 3 post-fix re-judgment sittings on v2 + targeted confirmation on v3)",
+          "sourceVersion": "Excise Tax Act (E-15) as consolidated 2026-10-29 (lims:pit-date 2026-10-29, current-date 2026-10-29) in src-data/laws-lois-xml/{eng/acts,fra/lois}/E-15.xml",
+          "who": "independent cross-family blind second reader (pre-PR): Anthropic Claude Fable 5.2 (claude-fable-5-2) via Claude Code CLI judging a Google Gemini (Antigravity) encoding"
+        }
+      ],
       "dependsOn": [
         "eta-charging-place-of-supply"
       ]
@@ -1155,6 +1251,21 @@
             "provisions outside the closure",
             "versions after the pinned date"
           ]
+        },
+        {
+          "layer": "cross-family-judge",
+          "who": "Independent lawyer agent, OpenAI GPT-6 (Codex)",
+          "date": "2026-12-10",
+          "sourceVersion": "Canada Student Financial Assistance Act (S-22.7), Justice Canada XML 855cdfc65207a6906c414e09a77d7f93267c5356, point-in-time 2026-03-26, LIMS current-date 2026-03-31, English and French",
+          "scope": "41 rules, 328 fields, with an English and French pass",
+          "found": "327 accepted fields, one contestable actor field (CSFA-11-A), five differences from the previous review. The source metadata resolves the section 10.1(2) commencement question. Post-comparison checking supports adding the severe permanent disability link to CSFA-11-B.",
+          "artifact": "verifications/csfa-forgiveness-recovery/openai-gpt-6-2026-12-10.md and verifications/csfa-forgiveness-recovery/openai-gpt-6-2026-12-10.json",
+          "notChecked": [
+            "Case law",
+            "Guidance divergence",
+            "Provisions outside the closure",
+            "Versions after the pinned date"
+          ]
         }
       ],
       "dependsOn": [
@@ -1219,6 +1330,21 @@
             "provisions outside the closure",
             "versions after the pinned date"
           ]
+        },
+        {
+          "layer": "cross-family-judge",
+          "who": "independent cross-family blind bilingual judge (1 sitting, all 28 rules, EN and FR): Google Gemini (Antigravity; contributed run by muzammilrahimi) judging an Anthropic Claude (claude-opus-5-5) encoding",
+          "date": "2026-12-10",
+          "sourceVersion": "Bankruptcy and Insolvency Act (B-3), lims pit-date 2026-06-20, src-data/laws-lois-xml snapshot 855cdfc, English and French",
+          "scope": "28 of 28 rules, 224 of 224 fields (kind, actor, statement, conditions, amounts, formula, overrides, defLinks), English and French, with verbatim XML anchor verification (0 failures)",
+          "found": "18 of 28 rules right on all 8 fields (208 ok, 2 wrong, 0 missing, 14 contestable; 0 arithmetic/amount/formula/defLink defects). Bilingual pass (all 28 rules): 18 agree, 4 diverge-shared-meaning, 6 diverge-escalate. Key bilingual findings: (1) BIA-68-11 (2 wrong fields: statement and conditions) states that the text does not settle whether the related-person condition governs both the employment (a) and payment (b) branches, whereas enacted FR unambiguously resolves it for both branches (\"à un employeur ou à titre de paiement ou de commission pour services rendus à un tiers si ces personnes sont liées au failli\"); (2) systemic reversed EN/FR divergence on adherence to Superintendent standards: ss. 68(3), 68(4)(a)(i), and 68(5.1) use flexible EN \"having regard to the applicable standards\" vs mandatory FR \"conformément aux normes applicables\", while s. 68(10) reverses the pair to mandatory EN \"in accordance with the applicable standards\" vs flexible FR \"compte tenu des normes fixées par le surintendant\"; (3) BIA-68-16-S saving clause uses broader EN \"determining that the bankrupt is required to pay\" vs narrower FR \"reconduire l’obligation\". No rules were modified by this run.",
+          "artifact": "verifications/bia-surplus-income/google-gemini-2026-12-10.md",
+          "notChecked": [
+            "case law",
+            "guidance divergence (Superintendent directives under s. 68(1))",
+            "provisions outside the closure",
+            "versions after the pinned date"
+          ]
         }
       ],
       "dependsOn": [],
@@ -1266,18 +1392,39 @@
     },
     {
       "act": "Bankruptcy and Insolvency Act (B-3)",
-      "claimIssue": null,
-      "claimedOn": null,
-      "holder": null,
+      "claimIssue": 81,
+      "claimedOn": "2026-12-10",
+      "holder": "FileBay",
       "id": "bia-claims-priorities",
       "landedOn": null,
-      "notes": "Roadmap: Bankruptcy and Insolvency 5. New Act added Dec 9, 2026, open for claims.",
+      "notes": "Statement hash: stmt-1f2803e5, from claim issue 81. 165 rules (Part V, ss. 102 to 157, at subsection grain, paragraphs where they carry their own rule): duty 47, definition 34, power 28, permission 26, prohibition 17, exemption 6, saving 5, penalty 1, applicationGate 1. 60 override edges (36 resolved inside the block, 24 marked unencoded), 8 definition links, 11 typed formulas (ss. 112, 122(1), 127(1), 128(2), 136(1)(d.01), (d.02), (e), (f), (g), (i), 147(2)), 9 golden and 2 interaction theorems and 14 edge facts in the slice, all by decide. Data in tools/rules_bia-claims-priorities.py, rendered to CaLaw/Rules/BiaClaimsPriorities.lean. Repealed s. 138, s. 137(2) and s. 155(b.1) carry no rule. Named gaps: the s. 2 terms used (claim provable in bankruptcy is filled by s. 121(1)), s. 4 arm's length and related persons, the CPP s. 3(1) terms and the federal Acts listed in s. 149(3), the prescribed date and Acts in s. 136(1)(h), the levy rate fixed by the Governor in Council (an input), ss. 3, 14.03, 16, 26, 30, 41, 73 and 84.1 outside the block, and the prescribed forms and fees. Linked to other blocks by name: ss. 81.3 to 81.6 and 70(2) (bia-property-exemptions), s. 68 (bia-surplus-income), s. 178 (bia-discharge). Not typed, stated in the rules: the s. 121(3) rebate and the ss. 122(2) and 143 interest (time spans), the s. 142(3) proportion (division by a variable). Design Plan v2: prose conditions kept as marked debt: 201 conditions on 135 rules. Comparator accounting over the 11 formula rules, English and French: 6 unaccounted items, all C3 on ss. 112, 127(1) and 128(2) (an excess with no floor words the scan recognizes), adjudicated: a balance due cannot be negative, s. 112 says 'the balance, if any', and the second reading asked for the floor on 127(1) and 128(2). Boundary suite: 22 theorems, passing; the generator recognizes no literal threshold in these shapes and produces only the all-zero and all-rich points. Roadmap: Bankruptcy and Insolvency 5.",
       "scope": "Part V (ss. 102-157): proof of claims (s. 124), the scheme of distribution and its priorities (s. 136), secured and preferred creditors, and the payment of dividends",
-      "status": "unclaimed",
+      "status": "done",
       "title": "Claims, priorities and distribution",
-      "updated": "2026-12-09",
-      "verifications": [],
-      "dependsOn": []
+      "updated": "2026-12-10",
+      "verifications": [
+        {
+          "layer": "second-reading",
+          "who": "lawyer agent run as two fresh sub-agents in parallel (ss. 102 to 135 and ss. 136 to 157), same-family: Anthropic Claude (claude-opus-5-5) in Claude Code, the same model family as the drafter",
+          "date": "2026-12-10",
+          "sourceVersion": "Bankruptcy and Insolvency Act (B-3), Justice Canada XML snapshot 855cdfc (2026-11-16), English",
+          "scope": "all rules, round 1 on 162 rules (1,458 fields), against the full English text of Part V ss. 102 to 157 (marginal notes marked), with docs/rule-shape.md; the readers saw no drafting notes",
+          "found": "Round 1: 12 wrong fields (overrides 8, formula 2, quote 1, conditions 1; kind 0, actor 0, statement 0, amounts 0, defLinks 0) and 3 missing rules (the court's power in s. 109(6), the bar and the court power split in s. 148(3), the taxing authority's extension in s. 149(2)); all fixed. Round 2, same readers: 0 wrong, one regression (a repeated extension in the s. 149(2) rule); fixed. Round 3: 0 wrong. 17 defensible points left as recorded in the pull request.",
+          "artifact": "second-reading verdict files (three rounds, two readers), summarized in the block's pull request; not committed",
+          "notChecked": [
+            "French version",
+            "case law",
+            "guidance divergence",
+            "provisions outside the closure",
+            "versions after the pinned date"
+          ]
+        }
+      ],
+      "dependsOn": [],
+      "comparators": "run-with-findings",
+      "boundary": "suite-passing",
+      "properties": "limits-recorded",
+      "propertiesNote": "Proved over the full input range in CaLaw/Rules/BiaClaimsPrioritiesProperties.lean: the s. 136(1)(f) rent priority never exceeds the realization from the property on the leased premises nor the rent claimed, and never falls as the realization rises; the s. 136(1)(e) municipal tax priority never exceeds the declared value nor the taxes; the s. 136(1)(g) and (i) priorities never exceed the realization or guarantor money that caps them; the capped priorities are never negative on nonnegative inputs; the (d.02) shortfall carries the (d.01) formula; the s. 147 levy is never negative and never falls as the payment rises.\nLimits recorded: the (d.01), (d.02) and s. 122(1) differences have no floor in the text and their sign rests on facts the expression type cannot state; no property is claimed for them, or for the floored s. 112, 127(1) and 128(2) balances, beyond the sampled theorems in the slice."
     }
   ],
   "claimRule": "To claim a block, open a GitHub issue titled 'Claim: <block-id>' from the block-claim issue template BEFORE starting any encoding, and check first that no open claim issue exists for the same block ID. A claim lapses 30 days after its last update if no pull request has appeared; posting any progress update on the claim issue restarts the 30 days. A lapsed claim is closed and the block returns to unclaimed. The block's landing pull request updates this entry to done (the change takes effect at merge) and closes the claim issue by naming it with 'Closes #N' in the pull request body. Maintainers may set a block to in-review while its pull request is under active review, and mirror fresh claims into this file so the record does not lag the issues.",
