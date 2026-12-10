@@ -114,7 +114,13 @@ a single rule, in this order:
    the block, its scope from the registry, and your definition
    closure estimate (step 4). This issue is your first outward
    action; nothing gets encoded before it exists.
-4. The claim runs 48 hours. Each recorded progress event (a
+4. Copy the block's statement hash into the claim. The hash is
+   printed at the top of the block's agent brief on the site
+   (https://law.nshipyard.com/b/<block-id>/agent.txt). The same
+   hash must appear in the claim, in the pull request body, and
+   at the end of the block's registry note. All three are
+   checked against each other at review.
+5. The claim runs 48 hours. Each recorded progress event (a
    commit on the linked work, a rising rules count, a filed
    check) renews it for 48 hours from that event. Fourteen days
    is the hard ceiling: past it the claim releases unless
@@ -192,6 +198,13 @@ closure that the block itself defines.
   describes, post it as an issue, note it on your claim issue,
   and report to the human: the block is waiting on a machinery
   decision.
+- The rendered slice must end with its closing section: the
+  sectionLabels list and the closing kernel theorems
+  (ids_unique, sections_exist, provisions_match_sections,
+  quotes_present, overrides_resolve, def_links_resolve), plus
+  the block's combination theorems. Build them into the
+  generator; never append them to the rendered file by hand. A
+  slice without the closing section is held at review.
 
 ## 7. Second reading, in a separate run
 
@@ -214,6 +227,12 @@ instead. It also checks the draft against the golden cases from
 step 5. Apply every correction it sustains, re-render, and have
 the corrected rules re-judged by the same separate reader.
 Count the corrections by field; the pull request reports them.
+Derive every number from the verdict list itself: count the
+list, do not write tallies from memory. Before opening the
+pull request, check that the sustained list, the applied list,
+and the not sustained list add up and agree with each other
+and with the registry note. A tally that disagrees with itself
+is the single most common reason a sound block is held.
 The pilot's first pass was right on 12 of 20 rules; a draft that
 claims zero corrections was not read properly.
 
@@ -235,6 +254,13 @@ request:
 5. `python3 tools/check_golden.py --committed-only` and
    `python3 tools/check_counts.py` still pass (repo hygiene;
    your block must not break them).
+6. If the block has typed formulas, `python3
+   tools/comparators.py` over the block, English and French,
+   with every flag adjudicated in the registry note, and
+   `python3 tools/accounting.py` over the block. Paste both
+   output lines in the pull request. A scan the registry
+   claims but the pull request does not show counts as not
+   run.
 
 ## 9. Registry update and pull request
 
@@ -242,7 +268,14 @@ request:
    docs/rules-blocks.json: set "status" to "done" (the change
    takes effect when the pull request merges), set "holder" to
    your GitHub username, set "updated" to today's date, and add
-   a note with the rule count and the slice file name. Set a
+   a note with the rule count and the slice file name. The
+   note ends with "Statement hash: stmt-XXXXXXXX, from claim
+   issue N." and the entry's comparators, boundary, and
+   properties fields are set from the step 8 scan outputs
+   (comparators is run-clean only when the scan shows no
+   unaccounted items; when a note records both proof and
+   limits, properties takes the weaker value,
+   limits-recorded). Set a
    block to "done" only if the pull request covers its whole
    scope. If you are landing one sub-block of a split, the same
    pull request registers the split: the completed sub-block

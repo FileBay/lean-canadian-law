@@ -25,6 +25,12 @@ Checks:
    extra theorems over a slice and are not slices. A slice that splits
    its rules into rulesPart lists may prove a closing theorem
    part by part (<name>_part_N, one per part).
+6. Every block with status "done" carries its statement hash in
+   its registry notes ("Statement hash: stmt-..."). The hash is
+   what the claim, the pull request, and the registry note are
+   checked against each other with; a done block with no hash
+   on record cannot be re-checked and its verification runs
+   cannot be labelled against it.
 """
 import json, os, re, sys
 
@@ -60,6 +66,14 @@ try:
             warn(f"rules-blocks.json: block {b.get('id')} has unknown status {b.get('status')!r}")
 except Exception as e:
     warn(f"rules-blocks.json could not be checked: {e}")
+
+# 6. statement hash on record for done blocks
+try:
+    for b in reg["blocks"]:
+        if b.get("status") == "done" and "stmt-" not in (b.get("notes") or ""):
+            warn(f"rules-blocks.json: block {b.get('id')} is done but its notes carry no statement hash")
+except Exception as e:
+    warn(f"rules-blocks.json statement hash check could not run: {e}")
 
 # 3. scoring
 try:
