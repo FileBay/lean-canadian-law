@@ -44,6 +44,12 @@ jobs:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: node tools/make-site-data.mjs site-data.json
       - name: Publish to the site-data branch
+        # Fork pull requests get a read-only token, so the push can
+        # never succeed from one. Skipping the step keeps the check
+        # green on outside contributors' pull requests; the data is
+        # published when the pull request merges (push to main) and
+        # by the issue, comment, review, and daily triggers.
+        if: github.event_name != 'pull_request' || github.event.pull_request.head.repo.full_name == github.repository
         run: |
           git config user.name "site-data-bot"
           git config user.email "site-data-bot@users.noreply.github.com"
