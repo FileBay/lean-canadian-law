@@ -296,9 +296,6 @@ RULES = [
                      "Paragraph (b): the trust’s taxable capital gain or allowable capital loss from the disposition of a property is equal to its capital gain or capital loss, as the case may be, from the disposition",
                      "Paragraph (c): the trust’s income is computed without reference to subsection 104(6)"],
          overrides=[
-             edge("exception", "the exemption from tax under this Part",
-                  "except that, if at any time in the taxation year, it holds one or more properties that are not qualified investments for the trust, tax is payable under this Part by the trust",
-                  "Tax is payable on the non-qualified-investment amount only."),
              edge("exception", "subsection 104(6)",
                   "without reference to subsection 104(6)",
                   "The trust's income is computed without regard to the deduction in subsection 104(6)."),
@@ -396,9 +393,6 @@ RULES = [
          conditions=["The Minister sends a notice of revocation of the registration of a registered education savings plan under subsection 146.1(12.2) to the promoter",
                      "No order to the contrary is made by the Federal Court of Appeal or a judge of it, on application made at any time before the determination of an appeal under subsection 172(3)"],
          overrides=[
-             edge("exception", "the revocation of registration by notice of revocation",
-                  "unless the Federal Court of Appeal or a judge thereof, on application made at any time before the determination of an appeal under subsection 172(3), orders otherwise",
-                  "The court may order that the revocation does not take effect as the notice says."),
          ],
          quote="the registration of the plan is revoked as of the day specified in the notice of revocation",
          def_links=["ITA-146.1-1-RESP", "ITA-146.1-1-PRO"]),

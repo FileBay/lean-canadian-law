@@ -73,13 +73,6 @@
     "targetEncoded": false
    },
    {
-    "kind": "exception",
-    "target": "paragraph (c) of this definition and income exempt under a tax convention or agreement",
-    "words": "except any part thereof included in the total determined under this definition by reason of paragraph (c) or exempt from income tax in Canada by reason of a provision contained in a tax convention or agreement with another country that has the force of law in Canada",
-    "note": "Carve-out from inclusion (d): no double count with (c).",
-    "targetEncoded": false
-   },
-   {
     "kind": "deeming",
     "target": "a period in a taxation year, treated as the whole taxation year",
     "words": "the income or loss of a taxpayer for any period in a taxation year is the taxpayer’s income or loss computed as though that period were the whole taxation year",
@@ -678,9 +671,7 @@
   "quote": "if the trust has borrowed money (other than money used in carrying on a business) in the year or has, after June 18, 1971, borrowed money (other than money used in carrying on a business) that it has not repaid before the commencement of the year, tax is payable under this Part by the trust on its taxable income for the year",
   "formula": null,
   "amounts": [],
-  "defLinks": [
-   "ITA-146-1-RRSP"
-  ]
+  "defLinks": []
  },
  {
   "id": "ITA-146-4-B",
@@ -707,8 +698,7 @@
   },
   "amounts": [],
   "defLinks": [
-   "ITA-146-1-QI",
-   "ITA-146-1-RRSP"
+   "ITA-146-1-QI"
   ]
  },
  {
@@ -1431,13 +1421,6 @@
     "target": "146(8.92)",
     "words": "that subsection does not apply",
     "note": "Gate on subsection 146(8.92).",
-    "targetEncoded": true
-   },
-   {
-    "kind": "exception",
-    "target": "146(8.93)",
-    "words": "Except where the Minister has waived in writing the application of this subsection with respect to all or any portion of the amount determined in subsection (8.92) in respect of a registered retirement savings plan",
-    "note": "Waiver by the Minister turns the gate off for the waived amount.",
     "targetEncoded": true
    }
   ],
@@ -4294,13 +4277,6 @@
   "overrides": [
    {
     "kind": "exception",
-    "target": "the exemption from tax under this Part",
-    "words": "except that, if at any time in the taxation year, it holds one or more properties that are not qualified investments for the trust, tax is payable under this Part by the trust",
-    "note": "Tax is payable on the non-qualified-investment amount only.",
-    "targetEncoded": false
-   },
-   {
-    "kind": "exception",
     "target": "subsection 104(6)",
     "words": "without reference to subsection 104(6)",
     "note": "The trust's income is computed without regard to the deduction in subsection 104(6).",
@@ -4582,15 +4558,7 @@
    "The Minister sends a notice of revocation of the registration of a registered education savings plan under subsection 146.1(12.2) to the promoter",
    "No order to the contrary is made by the Federal Court of Appeal or a judge of it, on application made at any time before the determination of an appeal under subsection 172(3)"
   ],
-  "overrides": [
-   {
-    "kind": "exception",
-    "target": "the revocation of registration by notice of revocation",
-    "words": "unless the Federal Court of Appeal or a judge thereof, on application made at any time before the determination of an appeal under subsection 172(3), orders otherwise",
-    "note": "The court may order that the revocation does not take effect as the notice says.",
-    "targetEncoded": false
-   }
-  ],
+  "overrides": [],
   "quote": "the registration of the plan is revoked as of the day specified in the notice of revocation",
   "formula": null,
   "amounts": [],
@@ -9292,20 +9260,16 @@
   "formula": {
    "excess": [
     {
-     "sub": [
+     "var": "etaContributions"
+    },
+    {
+     "add": [
       {
-       "sub": [
+       "add": [
         {
-         "sub": [
+         "add": [
           {
-           "sub": [
-            {
-             "var": "etaContributions"
-            },
-            {
-             "var": "etaUnusedRoomPrevYearEnd"
-            }
-           ]
+           "var": "etaUnusedRoomPrevYearEnd"
           },
           {
            "var": "etaDistributionsPrevYear"
@@ -9321,9 +9285,6 @@
        "var": "etaQualifyingPortionsOfDistributions"
       }
      ]
-    },
-    {
-     "lit": "0"
     }
    ]
   },

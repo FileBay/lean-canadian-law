@@ -1,0 +1,25 @@
+{
+  "fragment": "frag_01_s146a.py",
+  "rules_judged": 11,
+  "rules_right_on_every_field": 7,
+  "corrections": [
+    {"id": "ITA-146-1-EI", "field": "overrides",
+     "draft_says": "Three edges: two 'exception' edges and the new 'deeming' edge. The second exception edge (target 'paragraph (c) of this definition and income exempt under a tax convention') carves out of inclusion (d) a part counted under paragraph (c) of the same definition.",
+     "source_says": "except any part thereof included in the total determined under this definition by reason of paragraph (c) or exempt from income tax in Canada by reason of a provision contained in a tax convention or agreement with another country that has the force of law in Canada",
+     "fix": "Under the project ruling (an in-text carve-out that targets no other provision is a condition), the paragraph (c) half of this edge targets only another paragraph of the same definition, and the Inclusion (d) condition already carries the whole carve-out. Drop this second exception edge. Keep the first exception edge (it names a provision of a tax convention, which is outside the Act) and the deeming edge. If the coordinator rules that a tax-convention carve-out is also a plain condition, drop the first edge too; the Inclusion (c) condition already carries it."},
+    {"id": "ITA-146-4-A", "field": "def_links",
+     "draft_says": "def_links=[\"ITA-146-1-RRSP\"]",
+     "source_says": "(a) if the trust has borrowed money (other than money used in carrying on a business) in the year or has, after June 18, 1971, borrowed money (other than money used in carrying on a business) that it has not repaid before the commencement of the year, tax is payable under this Part by the trust on its taxable income for the year;",
+     "fix": "The term 'registered retirement savings plan' does not appear in paragraph (a); it is in the subsection (4) chapeau, which ITA-146-4 already links. Set def_links=[] for this rule."},
+    {"id": "ITA-146-4-B", "field": "def_links",
+     "draft_says": "def_links=[\"ITA-146-1-QI\", \"ITA-146-1-RRSP\"]",
+     "source_says": "(b) in any case not described in paragraph 146(4)(a), if the trust has carried on any business or businesses in the year, tax is payable under this Part by the trust on the amount, if any, by which ... (ii) such portion of the amount determined under subparagraph 146(4)(b)(i) in respect of the trust for the year as can reasonably be considered to be income from, or from the disposition of, qualified investments for the trust; and",
+     "fix": "'qualified investments' appears (keep ITA-146-1-QI); 'registered retirement savings plan' does not appear in paragraph (b) (it is in the chapeau, linked on ITA-146-4). Remove ITA-146-1-RRSP so def_links=[\"ITA-146-1-QI\"]."},
+    {"id": "ITA-146-8.93", "field": "overrides",
+     "draft_says": "Second 'exception' edge targets 146(8.93) itself, on the Minister's written waiver.",
+     "source_says": "Except where the Minister has waived in writing the application of this subsection with respect to all or any portion of the amount determined in subsection (8.92) in respect of a registered retirement savings plan, that subsection does not apply if",
+     "fix": "The waiver carve-out targets only this subsection, no other provision, so under the project ruling it is a condition. The third condition already carries it. Drop the second edge and keep the first ('that subsection does not apply', target 146(8.92))."}
+  ],
+  "missing": [],
+  "notes": "Passed on all fields, including def_links where the term appears in the provision: ITA-146-1-QI (c.2)(v) now carries 'begins at the start date', the age assumptions and 'in whole years'; links RRSP, RI, ANN and 'qualified investment in section 204' all appear). ITA-146-1-SCP (statement now says 'The separate definition spousal plan is repealed'; links RRSP, PREM via 'paid a premium', ANN all appear). ITA-146-4 (chapeau edge to 146(10.1) and the three 'except that' edges to the in-slice rules (a), (b), (c) are right; link RRSP appears). ITA-146-4-C (link ANN: 'last annuitant'). ITA-146-5 (statement now says six; links RRSP, ANN, PREM, RDL and the two 'eligible amount (as defined in subsection 146.01(1) or 146.02(1))' links all appear in the text; formula unchanged and right). ITA-146-6.1 (bare-variable formula removed; link PREM via 'prescribed premium'). ITA-146-8.7 (curly quotes now match the statute in statement and condition (c); links RRSP and ANN appear). ITA-146-8.93 actor 'the Act' now matches the sibling gate; links NQI, 207.01 NQI, ANN and RRSP all appear. EI conditions now carry the 'determined without reference to' words and the 'alone or as a partner' words, and the deeming edge words match the statute. I could not confirm that the link targets ITA-204-QI, ITA-146.01-1-EA, ITA-146.02-1-EA and ITA-207.01-1-NQI exist in other fragments; I judged only that the terms appear in the provision. The fragment lines for the later rules were read through a reader subagent's verbatim copy because of the read cap."
+}

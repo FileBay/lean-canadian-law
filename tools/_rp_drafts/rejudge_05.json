@@ -1,0 +1,8 @@
+{
+  "fragment": "frag_05_rrif.py",
+  "rules_judged": 11,
+  "rules_right_on_every_field": 11,
+  "corrections": [],
+  "missing": [],
+  "notes": "Re-judged: ITA-146.3-1-DB, 2, 5.4-B, 6, 6.1-B, 6.4, 7, 9-B, 11-B, 14.2-A, 14.2-B. The fragment now holds 46 rules (45 before; 14.2 became 14.2-A and 14.2-B). The other 35 are unchanged from the first reading, where 41 of 45 were right and the 4 faulty ones are among those re-judged here. Formulas: 8 remain in the fragment, and all 8 were judged in the first reading and re-checked now: 1.1 and 1.4 rate(75/100, unadjusted minimum), E1 lesser, 3-E excess, 4 mul(2, difference), 5.1 lesser(lesser(a,b), excess(c)), 6.3 sub (plain 'A – B'), 10 excess(b, a). The 4 bare-variable formulas removed (5.4-B, 6, 7, 11-B) stated nothing; their rules are right without them. 6.4: waiver carried as a condition under the project ruling, edge to 146.3(6.3) correct, actor and statement now match the text. 14.2 split correctly: (a) exemption with 'solely because of that transfer', (b) prohibition without it. 6.1-B: first edge carries the note, second is empty, per rule-shape.md. 9-B: single deeming edge on paragraphs 38(a) and (b) is right; the dividend inclusion has no edge and the statement says why."
+}

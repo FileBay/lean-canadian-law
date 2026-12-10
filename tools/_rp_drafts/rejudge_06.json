@@ -1,0 +1,8 @@
+{
+  "fragment": "frag_06_tfsa_fhsa.py",
+  "rules_judged": 18,
+  "rules_right_on_every_field": 18,
+  "corrections": [],
+  "missing": [],
+  "notes": "Re-judged: ITA-146.2-3, 4, 4.1, 5, 6, 6.1-A, 7, 9-A, 9-EET (new), 12; ITA-146.6-1-QH, 3, 3.1, 4-A, 8-B, 9, 17-A, 17-E. Every earlier correction is applied: 'this Part' replaces 'Part XI.01' in all seven statements (the four remaining 'Part XI.01' strings are in the 146.2(1) definitions, where the text itself says 'this section and in Part XI.01'); the empty conditions are filled; 146.6-1-QH carries the 'except that' rider as a condition only, per the project ruling; 146.6-17-A is an applicationGate; 146.6-17-E's actor is the arrangement. ITA-146.2-9-EET quote matches the text of 146.2(9)(a) and the actor 'the Act' is right for a definition. Not errors, carried from the first verdict: the exception edges on ITA-146.2-6 and ITA-146.6-3 still target 'this Part' (a self-target would be more precise; the words are right), and ITA-146.2-3 pairs an exception edge to 146.2(2) with a subjectTo edge to 146.2(4). Rules 146.6-3, 3.1 and 4-A I read directly in the file; the rest I judged from a verbatim extraction by a bulk-reader subagent, spot-checked against the file by grep (Part XI.01 occurrences, 17-E actor, QH condition)."
+}

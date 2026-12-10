@@ -1,0 +1,8 @@
+{
+  "fragment": "frag_03_hbp_llp.py",
+  "rules_judged": 6,
+  "rules_right_on_every_field": 6,
+  "corrections": [],
+  "missing": [],
+  "notes": "Re-judged ITA-146.01-1-EXW, ITA-146.01-1-REA, ITA-146.01-3, ITA-146.01-4.1, ITA-146.02-1-FTS, ITA-146.02-3 against the statute text. EXW: the 'but for subclause (2)(c)(ii)(A)(II)' words point at another provision (146.01(2)(c)), so the exception edge on target 146.01(2)(c) stays correct under the project ruling; words are a substring of clause (b)(iii)(B). REA: paragraph (a) condition now reads 'its acquisition by the individual', matching the text. 146.01-3 and 146.02-3: the plan-status timing ('at the end of the year or the following taxation year') is in statement and conditions, and the paragraph (a) carve-outs are conditions; 146.01 names paragraph (b) or (d) and 146.02 names paragraph (b) only, both as the text does. 4.1: statement and the fourth edge note now put the test on the preceding taxation year being the completion-date year or one of the three following years, as in 'if the preceding taxation year is the year that includes the completion date, or one of the three taxation years immediately following'. FTS: the statement now says 'Part I (the text says \"this Part\")', which is accurate and flags the difference; conditions and quote keep 'this Part'. ITA-146.01-1-QH and ITA-146.02-1-EA carry their carve-outs as conditions with no edge, which is correct under the ruling; I withdraw those two earlier overrides findings. Not re-judged: the other 47 rules, unchanged from the first verdict. Note: def_links in the changed rules now cite ids such as ITA-146-1-BEN, ITA-146-1-ANN, ITA-146-1-RRSP, ITA-146-1-RSP; those sit outside the sections I was given, so I did not verify that they exist."
+}

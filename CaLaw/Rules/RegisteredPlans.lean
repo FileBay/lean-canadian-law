@@ -52,7 +52,6 @@ def rule_ITA_146_1_EI : Rule :=
     conditions := ["Inclusion (a): the taxpayer's income (other than an amount described in paragraph 12(1)(z)) for a period in the year throughout which the taxpayer was resident in Canada from an office or employment (determined without reference to paragraphs 8(1)(c), 8(1)(m) and 8(1)(m.2)), a business carried on by the taxpayer either alone or as a partner actively engaged in the business, or property (rental of real or immovable property, or royalties for a work or invention of which the taxpayer was the author or inventor)", "Inclusion (b): an amount included under paragraph 56(1)(b), (c.2), (g) or (o) or subparagraph 56(1)(r)(v) for a period in the year throughout which the taxpayer was resident in Canada", "Inclusion (b.01): an amount included under paragraph 56(1)(n) for a resident period, in connection with a program that consists primarily of research and does not lead to a diploma or a bachelor, masters, doctoral or equivalent degree", "Inclusion (b.1): an amount received in the year, while resident in Canada, as a disability pension under the Canada Pension Plan or a provincial pension plan", "Inclusion (b.2): the taxpayer's qualifying performance income that is deemed by paragraph 143.1(1.2)(c) to be income of an amateur athlete trust for the year", "Inclusion (c): income for a period in the year throughout which the taxpayer was not resident in Canada from the duties of an office or employment performed by the taxpayer in Canada (determined without reference to paragraphs 8(1)(c), 8(1)(m) and 8(1)(m.2)), or a business carried on by the taxpayer in Canada, either alone or as a partner actively engaged in the business, except to the extent exempt under a tax convention or agreement", "Inclusion (d): for a taxpayer described in subsection 115(2), the total that would be determined under paragraph 115(2)(e) if that paragraph were read without reference to subparagraph 115(2)(e)(iv) and subparagraph 115(2)(e)(ii) were read without reference to paragraph 56(1)(n), except any part already counted under (c) or exempt under a tax convention or agreement", "Reduction (e): the taxpayer's loss for a resident period from a business carried on alone or as an actively engaged partner, or from the rental of real or immovable property", "Reduction (f): an amount deductible under paragraph 60(b), or deducted under paragraph 60(c.2), in computing the taxpayer's income for the year", "Reduction (g): the taxpayer's loss for a non-resident period from a business carried on in Canada, alone or as an actively engaged partner", "Income or loss of a taxpayer for any period in a taxation year is computed as though that period were the whole taxation year"],
     overrides := [
       { kind := .exception, target := "income exempt from Canadian income tax by a tax convention or agreement with another country", targetEncoded := false, words := "except to the extent that the income is exempt from income tax in Canada by reason of a provision contained in a tax convention or agreement with another country that has the force of law in Canada", note := "Carve-out from inclusion (c)." },
-      { kind := .exception, target := "paragraph (c) of this definition and income exempt under a tax convention or agreement", targetEncoded := false, words := "except any part thereof included in the total determined under this definition by reason of paragraph (c) or exempt from income tax in Canada by reason of a provision contained in a tax convention or agreement with another country that has the force of law in Canada", note := "Carve-out from inclusion (d): no double count with (c)." },
       { kind := .deeming, target := "a period in a taxation year, treated as the whole taxation year", targetEncoded := false, words := "the income or loss of a taxpayer for any period in a taxation year is the taxpayer’s income or loss computed as though that period were the whole taxation year", note := "Applies for the purposes of this definition only." },
     ],
     quote := "earned income of a taxpayer for a taxation year means the amount, if any, by which the total of all amounts each of which is",
@@ -349,7 +348,7 @@ def rule_ITA_146_4_A : Rule :=
     quote := "if the trust has borrowed money (other than money used in carrying on a business) in the year or has, after June 18, 1971, borrowed money (other than money used in carrying on a business) that it has not repaid before the commencement of the year, tax is payable under this Part by the trust on its taxable income for the year",
     formula := none,
     amounts := [],
-    defLinks := ["ITA-146-1-RRSP"] }
+    defLinks := [] }
 
 def rule_ITA_146_4_B : Rule :=
   { id := "ITA-146-4-B",
@@ -363,7 +362,7 @@ def rule_ITA_146_4_B : Rule :=
     quote := "in any case not described in paragraph 146(4)(a), if the trust has carried on any business or businesses in the year, tax is payable under this Part by the trust on the amount, if any, by which",
     formula := some (Expr.excess (Expr.var "trustBusinessTaxableIncome") (Expr.var "trustQualifiedInvestmentIncome")),
     amounts := [],
-    defLinks := ["ITA-146-1-QI", "ITA-146-1-RRSP"] }
+    defLinks := ["ITA-146-1-QI"] }
 
 def rule_ITA_146_4_C : Rule :=
   { id := "ITA-146-4-C",
@@ -708,7 +707,6 @@ def rule_ITA_146_8_93 : Rule :=
     conditions := ["(a) at any time after the death of the annuitant, a trust governed by the plan held a non-qualified investment", "(b) the last payment out of or under the plan was made after the end of the year following the year in which the annuitant died", "The Minister has not waived in writing the application of subsection 146(8.93) with respect to all or any portion of the amount determined in subsection 146(8.92)"],
     overrides := [
       { kind := .exception, target := "146(8.92)", targetEncoded := true, words := "that subsection does not apply", note := "Gate on subsection 146(8.92)." },
-      { kind := .exception, target := "146(8.93)", targetEncoded := true, words := "Except where the Minister has waived in writing the application of this subsection with respect to all or any portion of the amount determined in subsection (8.92) in respect of a registered retirement savings plan", note := "Waiver by the Minister turns the gate off for the waived amount." },
     ],
     quote := "that subsection does not apply if",
     formula := none,
@@ -2338,7 +2336,6 @@ def rule_ITA_146_1_5 : Rule :=
     statement := "No tax is payable under Part I (the text says \"this Part\") by a trust governed by a RESP on its taxable income for a taxation year. If the trust holds, at any time in the year, one or more properties that are not qualified investments for it, tax is payable on the amount that would be its taxable income if it had no income or losses from other sources and no capital gains or losses other than on dispositions of those properties; for that purpose income includes dividends described in section 83, taxable capital gains and allowable capital losses equal the capital gains and losses, and income is computed without reference to subsection 104(6). The computation is carried in prose.",
     conditions := ["The trust is governed by a RESP", "The exemption covers the trust's taxable income for a taxation year", "Exception: at any time in the taxation year the trust holds one or more properties that are not qualified investments for the trust", "Where the exception applies, tax is payable on the amount that would be the trust's taxable income if it had no income or losses from sources other than those properties, and no capital gains or capital losses other than from dispositions of those properties", "Paragraph (a): income includes dividends described in section 83", "Paragraph (b): the trust’s taxable capital gain or allowable capital loss from the disposition of a property is equal to its capital gain or capital loss, as the case may be, from the disposition", "Paragraph (c): the trust’s income is computed without reference to subsection 104(6)"],
     overrides := [
-      { kind := .exception, target := "the exemption from tax under this Part", targetEncoded := false, words := "except that, if at any time in the taxation year, it holds one or more properties that are not qualified investments for the trust, tax is payable under this Part by the trust", note := "Tax is payable on the non-qualified-investment amount only." },
       { kind := .exception, target := "subsection 104(6)", targetEncoded := false, words := "without reference to subsection 104(6)", note := "The trust's income is computed without regard to the deduction in subsection 104(6)." },
     ],
     quote := "No tax is payable under this Part by a trust that is governed by a RESP on its taxable income for a taxation year",
@@ -2503,9 +2500,7 @@ def rule_ITA_146_1_13 : Rule :=
     actor := "the Minister",
     statement := "When the Minister sends a notice of revocation under subsection (12.2), the registration of the plan is revoked as of the day specified in the notice, unless the Federal Court of Appeal or a judge of it, on application made before the determination of an appeal under subsection 172(3), orders otherwise.",
     conditions := ["The Minister sends a notice of revocation of the registration of a registered education savings plan under subsection 146.1(12.2) to the promoter", "No order to the contrary is made by the Federal Court of Appeal or a judge of it, on application made at any time before the determination of an appeal under subsection 172(3)"],
-    overrides := [
-      { kind := .exception, target := "the revocation of registration by notice of revocation", targetEncoded := false, words := "unless the Federal Court of Appeal or a judge thereof, on application made at any time before the determination of an appeal under subsection 172(3), orders otherwise", note := "The court may order that the revocation does not take effect as the notice says." },
-    ],
+    overrides := [],
     quote := "the registration of the plan is revoked as of the day specified in the notice of revocation",
     formula := none,
     amounts := [],
@@ -5091,7 +5086,7 @@ def rule_ITA_207_01_1_ETA : Rule :=
     conditions := ["The amount is the amount, if any, determined by the formula A - B - C - D - E", "D is the TFSA dollar limit if the individual is resident in Canada at any time in the calendar year, and nil in any other case", "E counts nil for a distribution that is a qualifying transfer or a specified distribution"],
     overrides := [],
     quote := "excess TFSA amount of an individual at a particular time in a calendar year means the amount, if any, determined by the formula",
-    formula := some (Expr.excess (Expr.sub (Expr.sub (Expr.sub (Expr.sub (Expr.var "etaContributions") (Expr.var "etaUnusedRoomPrevYearEnd")) (Expr.var "etaDistributionsPrevYear")) (Expr.var "etaDollarLimitIfResident")) (Expr.var "etaQualifyingPortionsOfDistributions")) (Expr.lit ⟨0, 1⟩)),
+    formula := some (Expr.excess (Expr.var "etaContributions") (Expr.add (Expr.add (Expr.add (Expr.var "etaUnusedRoomPrevYearEnd") (Expr.var "etaDistributionsPrevYear")) (Expr.var "etaDollarLimitIfResident")) (Expr.var "etaQualifyingPortionsOfDistributions"))),
     amounts := [],
     defLinks := ["ITA-207.01-1-QT", "ITA-207.01-1-EC", "ITA-207.01-1-UTCR", "ITA-207.01-1-SD", "ITA-207.01-1-TDL", "ITA-146.2-1-HOLDER", "ITA-146.2-1-DIST"] }
 
@@ -5976,6 +5971,16 @@ theorem quotes_present : quotesPresent rules = true := by decide
 theorem overrides_resolve : overridesResolve rules = true := by decide
 theorem def_links_resolve : defLinksResolve definitionIds rules = true := by decide
 
+theorem combo_edge_1 : edgeExists rules "ITA-204.1-4" "204.1(1)" .exception = true := by decide
+theorem combo_edge_2 : edgeExists rules "ITA-204.1-4" "204.1(2.1)" .exception = true := by decide
+theorem combo_edge_3 : edgeExists rules "ITA-146.2-3" "146.2(4)" .subjectTo = true := by decide
+theorem combo_edge_4 : edgeExists rules "ITA-146.2-3" "146.2(2)" .exception = true := by decide
+theorem combo_edge_5 : edgeExists rules "ITA-146-22-A" "146(5)" .exception = true := by decide
+theorem combo_edge_6 : edgeExists rules "ITA-146-22-A" "146(5.1)" .exception = true := by decide
+theorem combo_edge_7 : edgeExists rules "ITA-146.01-4.1" "146.01(4)" .exception = true := by decide
+theorem combo_edge_8 : edgeExists rules "ITA-146.01-2.1-A" "146.01(2)(a.1)" .notwithstanding = true := by decide
+theorem combo_edge_9 : edgeExists rules "ITA-146.1-12" "146.1(3)" .subjectTo = true := by decide
+theorem combo_edge_10 : edgeExists rules "ITA-207.01-8" "207.01(9)" .subjectTo = true := by decide
 
 /-- Whole dollars as an amount, for golden cases. -/
 def d (n : Int) : Amount := Amount.ofInt n
@@ -5983,7 +5988,50 @@ def d (n : Int) : Amount := Amount.ofInt n
 /-- A rule's formula, or zero where the rule does not compute. -/
 def ruleFormula (r : Rule) : Expr := r.formula.getD (Expr.lit (d 0))
 
+/-- Cumulative excess amount in respect of RRSPs (s. 204.2(1.1)):
+undeducted premiums over A + B + R + C + D + E, with B computed from
+the RRSP dollar limit, earned income and pension adjustments. -/
+def rrspCumulativeExcess (undeducted roomA dollarLimit earnedIncome pa reversal c groupPlan e : Amount) : Amount :=
+  evalExpr [("undeductedRrspPremiums", undeducted),
+            ("unusedRrspDeductionRoomPrecedingYear", roomA),
+            ("rrspDollarLimit", dollarLimit),
+            ("earnedIncomePrecedingYear", earnedIncome),
+            ("pensionAdjustmentsAndPrescribedAmounts", pa),
+            ("pensionAdjustmentReversalTotal", reversal),
+            ("cAmountAge18Branch", c),
+            ("groupPlanAmount", groupPlan),
+            ("eAmountTransitionalBranch", e)] (ruleFormula rule_ITA_204_2_1_1)
 
+/-- Monthly tax on the cumulative excess amount (s. 204.1(2.1)). -/
+def rrspExcessTax (cumulativeExcess : Amount) : Amount :=
+  evalExpr [("cumulativeExcessAmount", cumulativeExcess)] (ruleFormula rule_ITA_204_1_2_1)
+
+/-- Monthly tax on the highest excess TFSA amount (s. 207.02). -/
+def tfsaExcessTax (highest : Amount) : Amount :=
+  evalExpr [("highestExcessTfsa", highest)] (ruleFormula rule_ITA_207_02)
+
+/-- Monthly tax on the highest excess FHSA amount (s. 207.021). -/
+def fhsaExcessTax (highest : Amount) : Amount :=
+  evalExpr [("highestExcessFhsa", highest)] (ruleFormula rule_ITA_207_021)
+
+/-- Ceiling on the FHSA deduction (s. 146.6(5)). -/
+def fhsaDeductionCap (totalLimits priorDeductions netTransfer : Amount) : Amount :=
+  evalExpr [("totalAnnualFhsaLimits", totalLimits),
+            ("totalFhsaDeductionsForPrecedingYears", priorDeductions),
+            ("netRrspToFhsaTransferAmount", netTransfer)] (ruleFormula rule_ITA_146_6_5)
+
+theorem golden_fp1_rrsp_cumulative_excess_3000 : amountEq (rrspCumulativeExcess (d 30000) (d 10000) (d 15000) (d 100000) (d 0) (d 0) (d 2000) (d 0) (d 0)) (d 3000) = true := by decide
+theorem golden_fp1_rrsp_tax_30 : amountEq (rrspExcessTax (rrspCumulativeExcess (d 30000) (d 10000) (d 15000) (d 100000) (d 0) (d 0) (d 2000) (d 0) (d 0))) (d 30) = true := by decide
+theorem golden_fp2_rrsp_no_excess : amountEq (rrspCumulativeExcess (d 20000) (d 10000) (d 15000) (d 100000) (d 0) (d 0) (d 2000) (d 0) (d 0)) (d 0) = true := by decide
+theorem golden_fp2_rrsp_tax_nil : amountEq (rrspExcessTax (rrspCumulativeExcess (d 20000) (d 10000) (d 15000) (d 100000) (d 0) (d 0) (d 2000) (d 0) (d 0))) (d 0) = true := by decide
+theorem golden_fp3_tfsa_tax_45 : amountEq (tfsaExcessTax (d 4500)) (d 45) = true := by decide
+theorem golden_fp4_fhsa_deduction_8000 : amountEq (fhsaDeductionCap (d 16000) (d 8000) (d 0)) (d 8000) = true := by decide
+theorem golden_fp5_fhsa_deduction_lifetime_cap_2000 : amountEq (fhsaDeductionCap (d 48000) (d 36000) (d 2000)) (d 2000) = true := by decide
+theorem golden_fp6_fhsa_tax_12_50 : amountEq (fhsaExcessTax (d 1250)) ⟨25, 2⟩ = true := by decide
+
+theorem combo_rrsp_2000_cushion_no_tax : amountEq (rrspExcessTax (rrspCumulativeExcess (d 27000) (d 10000) (d 15000) (d 100000) (d 0) (d 0) (d 2000) (d 0) (d 0))) (d 0) = true := by decide
+theorem combo_rrsp_one_dollar_over_cushion_taxed : amountEq (rrspExcessTax (rrspCumulativeExcess (d 27001) (d 10000) (d 15000) (d 100000) (d 0) (d 0) (d 2000) (d 0) (d 0))) ⟨1, 100⟩ = true := by decide
+theorem combo_fhsa_deduction_nil_at_lifetime_cap : amountEq (fhsaDeductionCap (d 48000) (d 40000) (d 0)) (d 0) = true := by decide
 
 end CaLaw.Rules.RegisteredPlans
 
