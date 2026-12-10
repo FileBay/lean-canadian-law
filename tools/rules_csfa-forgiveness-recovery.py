@@ -227,7 +227,7 @@ DATA = [
         "section": "9.2",
         "kind": "power",
         "actor": "the Minister",
-        "statement": "The Minister may forgive an amount in respect of a student loan to a borrower who meets the prescribed conditions and begins to work in an underserved rural or remote community in one of the thirteen occupations listed in paragraphs (a) to (m). The prescribed conditions, and the amount that may be forgiven, are set by the Regulations and are not encoded.",
+        "statement": "The Minister may forgive an amount in respect of a student loan to a borrower who meets the prescribed conditions and begins to work in an underserved rural or remote community in one of the thirteen occupations listed in paragraphs (a) to (m). The prescribed conditions are set by the Regulations and are not encoded; the provision does not fix the amount that may be forgiven, and no amount is encoded.",
         "conditions": [
             "the amount forgiven is in respect of a student loan",
             "the borrower meets the prescribed conditions",
@@ -247,9 +247,9 @@ DATA = [
         "id": "CSFA-9.2-2",
         "provision": "9.2(2)",
         "section": "9.2",
-        "kind": "definition",
+        "kind": "applicationGate",
         "actor": "the Act",
-        "statement": "A forgiveness under subsection 9.2(1) takes effect on the prescribed day. Carried as a definition of the forgiveness's effective date, by the pilot's convention for timing and scope provisions; the provision fixes when the forgiveness takes effect, not whether subsection (1) applies, so it is not carried as an application gate. The prescribed day is set by the Regulations and is not encoded.",
+        "statement": "A forgiveness granted under subsection 9.2(1) takes effect on the prescribed day. Carried as an application gate on subsection 9.2(1): the provision fixes when the forgiveness takes effect. The prescribed day is set by the Regulations and is not encoded.",
         "conditions": [
             "the forgiveness is one granted under subsection 9.2(1)",
             "the effective day is the prescribed day",
@@ -294,7 +294,7 @@ DATA = [
         "quote": "All obligations of a borrower in respect of a student loan prescribed by regulations made under paragraph 15(1)(j) terminate if the borrower dies",
         "formula": None,
         "amounts": [],
-        "defLinks": ["CSFA-2-BORROWER", "CSFA-2-STUDENT-LOAN"],
+        "defLinks": ["CSFA-2-BORROWER", "CSFA-2-STUDENT-LOAN", "CSFA-2-PRESCRIBED"],
     },
     {
         "id": "CSFA-10-1B",
@@ -311,7 +311,7 @@ DATA = [
         "quote": "in that event the Minister shall pay to the lender the amounts referred to in subparagraph 5(a)(iii)",
         "formula": None,
         "amounts": [],
-        "defLinks": ["CSFA-2-MINISTER", "CSFA-2-LENDER"],
+        "defLinks": ["CSFA-2-MINISTER", "CSFA-2-LENDER", "CSFA-2-BORROWER", "CSFA-2-STUDENT-LOAN", "CSFA-2-PRESCRIBED"],
     },
     {
         "id": "CSFA-10-2",
@@ -319,7 +319,7 @@ DATA = [
         "section": "10",
         "kind": "exemption",
         "actor": "a borrower who died before subsection 10(2) came into force",
-        "statement": "If a borrower died before subsection 10(2) came into force, all of that borrower's obligations in respect of such a student loan (one prescribed by regulations made under paragraph 15(1)(j)) terminate on the day subsection 10(2) came into force, not on the day of death. The coming-into-force day is not stated in the provision's text and is not encoded.",
+        "statement": "If a borrower died before subsection 10(2) came into force, all of that borrower's obligations in respect of such a student loan (one prescribed by regulations made under paragraph 15(1)(j)) terminate on the day subsection 10(2) came into force, not on the day of death. The coming-into-force day is not stated in the provision's text and is not encoded, nor are paragraph 15(1)(j) and the regulations made under it.",
         "conditions": [
             "the borrower died before subsection 10(2) came into force",
             "the loan is such a student loan as subsection 10(1) describes",
@@ -329,7 +329,7 @@ DATA = [
         "quote": "If a borrower dies before this subsection comes into force, then all obligations of that borrower in respect of such a student loan terminate on the day on which this subsection comes into force.",
         "formula": None,
         "amounts": [],
-        "defLinks": ["CSFA-2-BORROWER", "CSFA-2-STUDENT-LOAN"],
+        "defLinks": ["CSFA-2-BORROWER", "CSFA-2-STUDENT-LOAN", "CSFA-2-PRESCRIBED"],
     },
     # ---- s. 10.1: death of the borrower (section 6.1 loan) ----
     {
@@ -355,7 +355,7 @@ DATA = [
         "section": "10.1",
         "kind": "exemption",
         "actor": "a borrower who died before section 10.1 came into force",
-        "statement": "If a borrower died before section 10.1 came into force, all of that borrower's obligations in respect of such a loan (one made under a section 6.1 agreement) terminate on the day section 10.1 came into force. The coming-into-force day is not stated in the provision's text and is not encoded.",
+        "statement": "If a borrower died before section 10.1 came into force, all of that borrower's obligations in respect of such a loan (one made under a section 6.1 agreement) terminate on the day section 10.1 came into force. The coming-into-force day is not stated in the provision's text and is not encoded, nor is section 6.1.",
         "conditions": [
             "the borrower died before section 10.1 came into force",
             "the loan is such a loan as subsection 10.1(1) describes",
@@ -374,12 +374,10 @@ DATA = [
         "section": "11",
         "kind": "exemption",
         "actor": "a borrower of a student loan prescribed by regulations made under paragraph 15(1)(j)",
-        "statement": "All of the lender's rights against a borrower in respect of a student loan prescribed by regulations made under paragraph 15(1)(j) terminate if the Minister is satisfied, on information the Minister specifies and the borrower or someone on the borrower's behalf provides, that because of a severe permanent disability the borrower is unable to repay the loan and will never be able to repay it. The section terminates the lender's rights against the borrower; it does not itself state that the borrower's other obligations terminate.",
+        "statement": "All of the lender's rights against a borrower in respect of a student loan prescribed by regulations made under paragraph 15(1)(j) terminate if the Minister is satisfied, on information the Minister specifies and the borrower or someone on the borrower's behalf provides, that because of a severe permanent disability the borrower is unable to repay the loan and will never be able to repay it. The section terminates the lender's rights against the borrower; it does not itself state that the borrower's other obligations terminate. Paragraph 15(1)(j) and the regulations made under it are outside this block and not encoded.",
         "conditions": [
             "the loan is a student loan prescribed by regulations made under paragraph 15(1)(j)",
-            "the Minister is satisfied, on the basis of information specified by the Minister and provided by or on behalf of the borrower",
-            "by reason of the borrower's severe permanent disability, the borrower is unable to repay the student loan",
-            "the borrower will never be able to repay it",
+            "the Minister is satisfied, on the basis of information specified by the Minister and provided by or on behalf of the borrower, that the borrower, by reason of the borrower's severe permanent disability, is unable to repay the student loan and will never be able to repay it",
         ],
         "overrides": [],
         "quote": "All rights of the lender against a borrower in respect of a student loan prescribed by regulations made under paragraph 15(1)(j) terminate if the Minister is satisfied, on the basis of information specified by the Minister and provided by or on behalf of the borrower, that the borrower, by reason of the borrower’s severe permanent disability, is unable to repay the student loan and will never be able to repay it",
@@ -388,6 +386,7 @@ DATA = [
         "defLinks": [
             "CSFA-2-LENDER", "CSFA-2-BORROWER", "CSFA-2-STUDENT-LOAN",
             "CSFA-2-MINISTER", "CSFA-2-SEVERE-PERMANENT-DISABILITY",
+            "CSFA-2-PRESCRIBED",
         ],
     },
     {
@@ -405,7 +404,7 @@ DATA = [
         "quote": "in that event the Minister shall pay to the lender the amounts referred to in subparagraph 5(a)(iii)",
         "formula": None,
         "amounts": [],
-        "defLinks": ["CSFA-2-MINISTER", "CSFA-2-LENDER"],
+        "defLinks": ["CSFA-2-MINISTER", "CSFA-2-LENDER", "CSFA-2-BORROWER", "CSFA-2-STUDENT-LOAN", "CSFA-2-PRESCRIBED"],
     },
     # ---- s. 11.1: severe permanent disability (section 6.1 loan) ----
     {
@@ -414,12 +413,10 @@ DATA = [
         "section": "11.1",
         "kind": "exemption",
         "actor": "a borrower of a loan made under an agreement entered into under section 6.1",
-        "statement": "All of a borrower's obligations in respect of a loan made under a section 6.1 agreement terminate if the Minister is satisfied, on information the Minister specifies and the borrower or someone on the borrower's behalf provides, that because of a severe permanent disability the borrower is unable to repay the loan and will never be able to repay it.",
+        "statement": "All of a borrower's obligations in respect of a loan made under a section 6.1 agreement terminate if the Minister is satisfied, on information the Minister specifies and the borrower or someone on the borrower's behalf provides, that because of a severe permanent disability the borrower is unable to repay the loan and will never be able to repay it. Section 6.1 is outside this block and not encoded.",
         "conditions": [
             "the loan was made under an agreement entered into under section 6.1",
-            "the Minister is satisfied, on the basis of information specified by the Minister and provided by or on behalf of the borrower",
-            "by reason of the borrower's severe permanent disability, the borrower is unable to repay the loan",
-            "the borrower will never be able to repay it",
+            "the Minister is satisfied, on the basis of information specified by the Minister and provided by or on behalf of the borrower, that the borrower, by reason of the borrower's severe permanent disability, is unable to repay the loan and will never be able to repay it",
         ],
         "overrides": [],
         "quote": "All obligations of a borrower in respect of a loan made under an agreement entered into under section 6.1 terminate if the Minister is satisfied, on the basis of information specified by the Minister and provided by or on behalf of the borrower, that the borrower, by reason of the borrower’s severe permanent disability, is unable to repay the loan and will never be able to repay it.",
@@ -434,10 +431,10 @@ DATA = [
         "section": "16.01",
         "kind": "power",
         "actor": "the Minister",
-        "statement": "The Minister may recover from the borrower a student loan made under a section 6.1 agreement to a borrower who was not of full age, and the interest on it, as though the borrower had been of full age when the agreement was entered into. “Full age” is not defined in the Act (the age of majority is set by provincial law), and the rule of law the fiction displaces is not named in the text; both are gaps.",
+        "statement": "The Minister may recover from the borrower a student loan made under a section 6.1 agreement to a borrower who was not of full age, and the interest on it, as though the borrower had been of full age when the agreement was entered into. “Full age” is not defined in the Act (the age of majority is set by provincial law), and the rule of law the fiction displaces is not named in the text; both are gaps. Section 6.1 is outside this block and not encoded.",
         "conditions": [
             "the student loan was made under an agreement entered into under section 6.1",
-            "the borrower was not of full age",
+            "the borrower was not of full age when the loan was made under that agreement",
             "recovery extends to the loan and the interest on it",
         ],
         "overrides": [
@@ -481,10 +478,8 @@ DATA = [
         "actor": "the Minister",
         "statement": "If the Minister is satisfied that a person was denied financial assistance they would have been entitled to, because of an error in administering this Act or the regulations, the Minister may take remedial action to put the person in the position they would have been in under this Act had the error not been made.",
         "conditions": [
-            "the Minister is satisfied that the person was denied financial assistance",
-            "the person would have been entitled to that financial assistance",
-            "the denial resulted from an error made in the administration of this Act or the regulations",
-            "the remedial action places the person in the position the person would have been in under this Act had the error not been made",
+            "the Minister is satisfied that the person was denied financial assistance to which the person would have been entitled, as a result of an error made in the administration of this Act or the regulations",
+            "the remedial action is to place the person in the position the person would have been in under this Act had the error not been made",
         ],
         "overrides": [],
         "quote": "If the Minister is satisfied that a person was denied financial assistance to which the person would have been entitled as a result of an error made in the administration of this Act or the regulations, the Minister may take remedial action to place the person in the position that he or she would have been in under this Act had the error not been made.",
