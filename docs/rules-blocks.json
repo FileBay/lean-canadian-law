@@ -13,7 +13,59 @@
       "status": "done",
       "title": "Rules pilot slice, Criminal Code",
       "updated": "2026-12-08",
-      "verifications": []
+      "verifications": [
+        {
+          "artifact": "verifications/pilot-cc/grok-bot-2026-12-09.md and verifications/pilot-cc/grok-bot-2026-12-09.json",
+          "date": "2026-12-09",
+          "found": "32 of 32 rules, 160 fields judged (kind, actor, statement, conditions, overrides): 155 ok, 3 wrong, 2 contestable. 3 defects: CC-46-2 statement drops s. 46(2)(b)'s 'knows or ought to know ... prejudicial to the safety or defence of Canada' element and omits paragraph (e); CC-46-3 actor is still 'the Act' after its F6 re-kinding to prohibition (the bearer is a citizen or person owing allegiance); CC-21-2 conditions omit that one of them 'in carrying out the common purpose, commits an offence'. 2 contestable kinds (CC-8-3 permission, CC-34-3 prohibition). 6 gap calls (ss. 22(2), 25(2), 46(4)/47(2), 47(4), 264(4)-(5), 380(2) unencoded and unnamed). 3 bilingual escalations: s. 47(3) French covers 'haute trahison' only, s. 22(3) French 'counsel' is exhaustive and two-verb, s. 2 'mental disorder' / 'Toute maladie mentale'. Disagrees with the F6 second reading on CC-46-3 actor and CC-34-3 kind. No rule was changed by this run.",
+          "layer": "second-reading",
+          "notChecked": [
+            "French version: partly. A bilingual pass was run on every rule's provision, at the level of operative phrases. The French texts of s. 2 outside the three encoded definitions, and of unencoded subsections, were not compared beyond reading.",
+            "case law: outside the packet by design. The three escalations (s. 2 'mental disorder', s. 22(3) 'counsel', s. 47(3) corroboration) need it, and the s. 34(2) factor weighing and the s. 21(2) 'ought to have known' limb (constitutional reading down for murder) are case-law territory not judged.",
+            "guidance divergence: none consulted; the Code has no administrative guidance counterpart comparable to CRA guidance.",
+            "provisions outside the closure: ss. 16, 464, 730, Part XXIII, s. 161, 810-810.2 and the Corrections and Conditional Release Act s. 2(1) (penitentiary), referred to by the slice but not read beyond the cross-reference; the unencoded subsections ss. 22(2), 25(2), 34(2), 46(4), 47(2), 47(4), 235(2), 264(2) (summarised in CC-264-1), 264(4)-(5), 380(2) were read for gap calls only.",
+            "versions after the pinned date: not checked.",
+            "Fields amounts, formula and defLinks: not judged for any rule (96 field slots). The pilot record shape has no such fields; recorded as notApplicable, not ok.",
+            "Golden fact patterns (Layer 2): the block has none, so no golden cross-check was possible.",
+            "Statement hash stmt-6334193b: taken from the brief; no generator in the repo computes it, so it was not verified."
+          ],
+          "scope": "32 of 32 rules; 5 fields per rule (160); amounts/formula/defLinks absent from the pilot shape",
+          "sourceVersion": "Criminal Code as consolidated 2026-07-22 (lims point-in-time date 2026-07-18, current-date 2026-07-21), from the justicecanada/laws-lois-xml snapshot 855cdfc (2026-11-16), fetched fresh by tools/fetch-source.sh on 2026-12-09; the pilot-cc registry entry records no sourceVersion. All 32 quotes and 14 edge-word strings verify against it (tools/rules_pilot.py checks).",
+          "who": "lawyer agent, independent verification run: Grok Bot. The runner did not declare an underlying model family or version (recorded as unknown). The drafter's family is also not recorded (judgement-queue writerFamily: null), so whether this is a cross-family run cannot be established. Filed as second-reading, not cross-family-judge."
+        },
+        {
+          "layer": "second-reading",
+          "who": "lawyer agent, three blind sittings, Anthropic Claude claude-opus-5-5 (contributed run, jfparent). Filed as second-reading because the pilot's writer family is not recorded: if the pilot was drafted by a Claude model this is a same-family run; if not, it is a cross-family judgement and the layer can be relabelled.",
+          "date": "2026-12-09",
+          "sourceVersion": "Criminal Code (C-46), Justice Canada XML snapshot 855cdfc (2026-11-16), lims current-date 2026-07-21, point-in-time date 2026-07-18, English and French",
+          "scope": "32 of 32 rules, 256 of 256 fields (kind, actor, statement, conditions, amounts, formula, overrides, defLinks), each wrong or contestable verdict anchored to a verbatim phrase checked mechanically",
+          "found": "16 of 32 rules right on every field. Non-ok verdicts: kind 3 wrong; actor 2 wrong, 1 contestable; statement 5 wrong, 2 contestable; conditions 2 wrong, 1 missing; overrides 1 missing; defLinks 4 missing. Headline defects: CC-46-1 and CC-46-2 statements drop qualifying words of s. 46(1)(c) and 46(2)(b), (e), and the (b) fault element; CC-264-1 drops 'in all the circumstances'; CC-380-1 drops 'whether or not it is a false pretence' and 'whether ascertained or not'; CC-718 drops 'where necessary'; CC-25-3 and CC-34-3 are gates encoded as prohibitions; CC-8-3 kind and actor; CC-46-3 actor. 3 escalations (CC-47-3 English 'high treason or treason' against French 'haute trahison' only; CC-22-3 inclusive English against exhaustive French definition of counsel; CC-380-1B overlap of the testamentary-instrument and $5,000 tiers), 32 gap calls. No rule was changed by this run.",
+          "artifact": "verifications/pilot-cc/anthropic-claude-opus-5-5-2026-12-09.md and verifications/pilot-cc/anthropic-claude-opus-5-5-2026-12-09.json",
+          "notChecked": [
+            "Case law",
+            "Guidance divergence",
+            "Provisions outside the closure",
+            "Versions after the pinned date",
+            "Whether this run is cross-family: the pilot's writer family is not recorded"
+          ]
+        },
+        {
+          "artifact": "verifications/pilot-cc/anthropic-claude-fable-5-2-2026-12-09.md and verifications/pilot-cc/anthropic-claude-fable-5-2-2026-12-09.json",
+          "date": "2026-12-09",
+          "found": "Raw verdicts: 3 wrong, 17 missing, 5 contestable of 256 fields (9.8 percent); nothing adjudicated yet. Outside defLinks, 10 fields on 10 rules: statement wrong x2 (CC-9 over-compressed paraphrase of paragraph (c); CC-46-2 drops the knowledge limit of s. 46(2)(b) and the conspiracy branch of s. 46(2)(e)), actor wrong x1 (CC-46-3 still carries 'the Act' after its kind was corrected to prohibition), conditions missing x1 (CC-21-2 omits the commission of the offence), overrides missing x1 (CC-25-3 has no edge to s. 25(1), pattern 18), overrides contestable x1 (CC-22-1 carries a concessive clause as a notwithstanding edge), kind contestable x2 (CC-8-3 permission against the s. 8(2) convention; CC-34-3 prohibition against the gate convention, pattern 13), statement contestable x2 on the bilingual pass, both escalated (CC-47-3: the French corroboration rule names high treason only; CC-22-3: English 'includes' against French 's’entend de'). defLinks missing x15, one class (pattern 17 at block level; the pilot record has no defLinks field and the block names no definition gaps): 3 with the target already encoded in the slice (CC-22-1, CC-264-1, and CC-380-11 as raised by tools/accounting.py D1), 12 on unencoded s. 2 definitions. Block-level: the entry records no source version and no Layer 1 or Layer 2 artifact; the pilot's second reading sampled 10 of the 32 rules; nine subsections inside the 14 sections are neither encoded nor named; the committed slice is stale against a fresh render in its sectionLabels list only. No rule was changed by this run.",
+          "layer": "second-reading",
+          "notChecked": [
+            "case law: no case extracts in the packet",
+            "guidance divergence: no guidance in the packet",
+            "provisions outside the closure: s. 730, the classification of murder in Part VIII, Part XXIII, the meaning of false pretence, the Corrections and Conditional Release Act s. 2(1), the territorial organic Acts, general interpretation legislation",
+            "versions after the pinned date (lims:pit-date 2026-07-18)"
+          ],
+          "scope": "32 of 32 rules, 256 of 256 fields, judged field by field against the full provision text in English and French; the French version was checked. Layer 0 checks re-run and clean. No Layer 1 or Layer 2 artifact exists for this block: an exploratory tools/accounting.py run raised 1 item (CC-380-11, D1), returned as raised.",
+          "sourceVersion": "Criminal Code (C-46) as consolidated to 2026-07-18 (lims:pit-date 2026-07-18, lims:current-date 2026-07-21), from the justicecanada/laws-lois-xml snapshot 855cdfc (2026-11-16); the block's entry records no source version, so the pin is this run's",
+          "who": "lawyer agent, independent verification run, anthropic/claude-fable-5-2 (Anthropic family) via Claude Code; the registry does not record the drafter's model family, so the run is labelled second-reading and cannot be shown to be cross-family"
+        }
+      ],
+      "dependsOn": []
     },
     {
       "act": "Income Tax Act (I-3.3)",
@@ -27,65 +79,142 @@
       "status": "done",
       "title": "Rules pilot slice, Income Tax Act",
       "updated": "2026-12-08",
-      "verifications": []
+      "verifications": [
+        {
+          "layer": "second-reading",
+          "who": "lawyer agent, three blind sittings, Anthropic Claude claude-opus-5-5 (contributed run, jfparent). Filed as second-reading because the pilot's writer family is not recorded: if the pilot was drafted by a Claude model this is a same-family run; if not, it is a cross-family judgement and the layer can be relabelled.",
+          "date": "2026-12-09",
+          "sourceVersion": "Income Tax Act as consolidated 2026-10-30 (lims point-in-time date 2026-06-18), from the src-data/laws-lois-xml snapshot 855cdfc (2026-11-16), English and French",
+          "scope": "31 of 31 rules, 248 of 248 fields (kind, actor, statement, conditions, amounts, formula, overrides, defLinks), each anchored to a verbatim phrase checked mechanically",
+          "found": "5 of 31 rules right on every field. Non-ok verdicts: actor 1 wrong; statement 8 wrong; conditions 2 wrong, 1 missing, 1 contestable; amounts 1 missing; formula 3 missing; overrides 1 contestable; defLinks 24 missing (mostly the unlinked 'taxpayer' class the pilot's shape could not carry). Headline defects: ITA-163-2 penalty base is paragraphs (a) to (i), not (a) to (g); ITA-8-1 gap names (b) to (s), the list runs to (t); ITA-117-2 takes its year limit from the marginal note and omits three thresholds; ITA-241-1, ITA-241-2, ITA-241-3, ITA-245-1TB, ITA-245-4, ITA-248-TCG statements narrow or misdescribe the text; ITA-18-1A and ITA-153-1 conditions. 2 escalations (ITA-231-1 French purpose wording; ITA-241-1 edge target), 48 gap calls. No rule was changed by this run.",
+          "artifact": "verifications/pilot-ita/anthropic-claude-opus-5-5-2026-12-09.md and verifications/pilot-ita/anthropic-claude-opus-5-5-2026-12-09.json",
+          "notChecked": [
+            "Case law",
+            "Guidance divergence",
+            "Provisions outside the closure",
+            "Versions after the pinned date",
+            "Whether this run is cross-family: the pilot's writer family is not recorded"
+          ]
+        },
+        {
+          "artifact": "verifications/pilot-ita/grok-bot-2026-12-09.md and verifications/pilot-ita/grok-bot-2026-12-09.json",
+          "date": "2026-12-09",
+          "found": "31 of 31 rules, 155 fields judged (kind, actor, statement, conditions, overrides): 144 ok, 7 wrong, 4 contestable. 5 distinct defects: ITA-163-2 statement and conditions give the penalty base as paragraphs (a) to (g) where s. 163(2) runs to (i); ITA-245-1TB statement narrows 'reduction, increase or preservation' to 'a change'; ITA-248-TCG statement and the ITA-38-A edge note call s. 38(a.1) to (a.3) 'zero-gain cases', but (a.3) is a lesser-of cap; ITA-117-2 statement omits three of the four thresholds, and its 'after 2024' limit rests on a marginal note; ITA-8-1 statement names the unencoded list as (b) to (s), but it runs to (t). 4 contestable points (ITA-18-1A conditions, ITA-117-2 conditions, ITA-241-1 overrides, ITA-241-2 actor), 2 gap calls (s. 117.1 indexing; s. 245(4.1)/(4.2) economic substance), 1 escalation (s. 231.1(1) English/French purpose limb). Disagrees with the F6 second reading on ITA-163-2 statement and conditions. No rule was changed by this run.",
+          "layer": "second-reading",
+          "notChecked": [
+            "French version: partly. A bilingual pass was run on every rule's provision, but on the operative phrases only. The s. 241(10) definitions of 'taxpayer information' / 'renseignement confidentiel' and the full French text of the unencoded paragraphs of ss. 8(1), 20(1), 153(1) and 163(2) were not compared.",
+            "case law: outside the packet by design; one escalation (s. 231.1(1) purpose limb) needs it.",
+            "guidance divergence: no CRA guidance consulted; two guidance notes record where a field leans on practice knowledge (ITA-117-2 year limit, ITA-245-2 actor).",
+            "provisions outside the closure: ss. 117.1 (indexing), 31, 245(4.1)/(4.2) as encoded rules, the s. 241 authorizing subsections, s. 163(1.1); and the unencoded paragraphs of ss. 8(1) and 20(1), judged only for the chapeau-only gap marking.",
+            "versions after the pinned date: not checked.",
+            "Fields amounts, formula and defLinks: not judged for any rule (93 field slots). The pilot record shape has no such fields; recorded as notApplicable, not ok.",
+            "Golden fact patterns (Layer 2): the block has none (no rule goldens, no typed formulas, no boundary suite), so no golden cross-check was possible.",
+            "Statement hash stmt-32704352: taken from the brief; no generator in the repo computes it, so it was not verified."
+          ],
+          "scope": "31 of 31 rules; 5 fields per rule (155); amounts/formula/defLinks absent from the pilot shape",
+          "sourceVersion": "Income Tax Act as consolidated 2026-10-30 (lims point-in-time date 2026-06-18), from the justicecanada/laws-lois-xml snapshot 855cdfc (2026-11-16), fetched fresh by tools/fetch-source.sh on 2026-12-09; the pilot-ita registry entry records no sourceVersion, and this is the snapshot the ita-cwb entry records. All 31 quotes and 15 edge-word strings verify against it.",
+          "who": "lawyer agent, independent verification run: Grok Bot. The runner did not declare an underlying model family or version (recorded as unknown). The drafter's family is also not recorded (judgement-queue writerFamily: null), so whether this is a cross-family run cannot be established. Filed as second-reading, not cross-family-judge."
+        }
+      ],
+      "dependsOn": []
     },
     {
       "act": "Income Tax Act (I-3.3)",
+      "boundary": "suite-passing",
       "claimIssue": null,
       "claimedOn": "2026-12-09",
+      "comparators": "run-clean",
+      "dependsOn": [
+        "ita-income-basics"
+      ],
       "holder": "project maintainers",
       "id": "ita-cwb",
       "landedOn": "2026-12-09",
-      "notes": "Stage 1 measurement regime, in progress now (Dec 9, 2026) under a maintainer run: machine-drafted first pass, full independent second reading, the drafter's field-level error rate is the output that gates the full build. Do not claim this block.",
+      "notes": "Stage 1 measurement regime, encoded by the maintainers by the machine-draft route: machine-drafted first pass, full independent second reading (5.2 percent field error rate), fix cycle, golden cases and combination findings in results/stage1-cwb-summary.json. Completed Dec 10, 2026: the cross-family judge's 2 adjudicated defects fixed (a definition link added on CWB-D-ESPOUSE; the s. 118.6(1) qualifying student definition encoded as CWB-D-QSTUD-1186 and linked from CWB-D-DEI-1186), the judge's scope closed over all 41 original rules, and the golden cross-check partially completed. 42 rules, 91 definition links.",
+      "properties": "limits-recorded",
+      "propertiesNote": "Proved over the full input range in CaLaw/Rules/CanadaWorkersBenefitProperties.lean: floor, monotonicity, abutment, band, and no-netting.\nLimit recorded: the 15 percent combined clawback bound rests on grid evidence only, and the excess Lipschitz lemma it needs is missing.",
       "scope": "s. 122.7, including the disability supplement and advance payments, closed over the definitions it uses",
-      "status": "claimed",
+      "status": "done",
       "title": "Canada Workers Benefit",
-      "updated": "2026-12-09",
+      "updated": "2026-12-10",
       "verifications": [
         {
           "artifact": "verifications/ita-cwb/google-gemini-4-neon-2026-12-09.md and verifications/ita-cwb/google-gemini-4-neon-2026-12-09.json",
-          "date": "2026-12-09",
-          "found": "Raw verdicts: 74 wrong, 3 missing of 248 fields (31.0 percent). Adjudicated against the full provision text in the official XML: 2 real defects, both defLinks (CWB-D-ESPOUSE is missing its link to CWB-D-EIND; CWB-D-DEI-1186 is missing a link for the qualifying student definition, whose target rule is itself unencoded). The other 75 flags are disputes: 62 packet-fragment artifacts (the packet carried a paragraph slice of the provision the rule encodes), 9 kind-taxonomy disputes (the judge proposes deeming/entitlement kinds the type system does not have), 3 field-classification disputes, 1 omission the stage 1 record names as a gap (Children's Special Allowances Act definitions). Adjudicated field error rate on the judged scope: 2 of 248 (0.81 percent). No rule was changed by this run; the 2 defects await a fix decision.",
+          "date": "2026-12-09 (completion rerun 2026-12-10)",
+          "found": "Raw verdicts over the full scope: 233 ok, 90 wrong, 5 missing of 328 fields (28.96 percent). Adjudicated against the full provision text in the official XML: 2 real defects, both defLinks (CWB-D-ESPOUSE missing its link to CWB-D-EIND; CWB-D-DEI-1186 missing a link for the qualifying student definition, whose target rule was itself unencoded). Both defects were fixed on Dec 10, 2026. The Dec 9 flags were 62 packet-fragment artifacts, 9 kind-taxonomy disputes, 3 field-classification disputes and 1 recorded gap; the Dec 10 rerun's 18 flags were 5 kind-taxonomy, 5 packet-scope (three of them the s. 122.72(4) specified-month link, added by the stage 1 fix cycle as a correction) and 8 field-classification disputes, with 2 recorded as contestable classification points (CWB-122.72-3a formula, CWB-122.72-3b kind). Adjudicated field error rate over the full scope: 2 of 328 (0.61 percent). Golden cross-check partially completed on the rerun: 4 of 9 cases independently recomputed and agreed, none contradicted; the rest are unverifiable from the packet, which omits the numeric fact patterns.",
           "layer": "cross-family-judge",
           "notChecked": [
-            "10 rules unjudged (CWB-122.7-12c, CWB-122.7-12d, CWB-122.71, CWB-122.72-1, CWB-122.72-2, CWB-122.72-3a, CWB-122.72-3b, CWB-122.72-5, CWB-122.72-6, CWB-122.72-7): OpenRouter balance exhausted mid-run",
-            "Golden cross-check: sent twice, empty response both times; the 9 golden amounts were not independently recomputed by this judge",
+            "CWB-D-QSTUD-1186 (added Dec 10, 2026 by the fix): not judged by this judge; covered by the fix run's second reading and the kernel checks",
+            "Golden cross-check partially completed: 4 of 9 cases independently recomputed and agreed, none contradicted; the remaining cases are unverifiable from the packet, which omits the numeric fact patterns",
             "French text: packets carried the English text only",
             "Case law and CRA guidance: outside the packet by design"
           ],
-          "scope": "31 of 41 rules, 248 of 328 fields, judged field by field against packet provision text; the run stopped at packet 32 of 41 when the OpenRouter credit balance ran out",
+          "scope": "41 of 41 rules of the original slice, 328 of 328 fields, judged field by field: 31 rules on Dec 9, 2026 against paragraph-slice packets, the remaining 10 on Dec 10, 2026 against rebuilt full-provision packets (whole subsection, chapeau and all paragraphs). The slice has since gained a 42nd rule (CWB-D-QSTUD-1186) through the fix; that rule was not judged by this judge.",
           "sourceVersion": "Income Tax Act as consolidated 2026-10-30 (lims point-in-time date 2026-06-18), from the src-data/laws-lois-xml snapshot 855cdfc (2026-11-16) held in the repo tree",
           "who": "independent judge agent (Layer 4), google/gemini-4-neon (Google family) via OpenRouter; the drafter and the stage 1 second reader were a different model family and the judge was blind to their reasoning"
+        },
+        {
+          "layer": "second-reading",
+          "who": "maintainer fix run (same family as the drafter), Dec 10, 2026: a fresh pass over the changed rules only, after the edits, judged against the full provision text in the official XML",
+          "date": "2026-12-10",
+          "sourceVersion": "Income Tax Act as consolidated 2026-10-30 (lims point-in-time date 2026-06-18), from the src-data/laws-lois-xml snapshot 855cdfc (2026-11-16) held in the repo tree",
+          "scope": "3 rules (the 2 fixed rules and the 1 new rule), 24 of 24 fields",
+          "found": "All 24 fields ok on the final text. One correction was made during the reading itself: the new rule CWB-D-QSTUD-1186 first omitted the subparagraph (a)(ii) carve-out (\"not described in subparagraph (i)\") from its statement and its (a)(ii) condition; both now carry it and were re-read ok. The two adjudicated judge defects are closed: CWB-D-ESPOUSE links CWB-D-EIND, CWB-D-IIND and CWB-D-COHAB (every defined term its text uses); CWB-D-DEI-1186 links CWB-D-QSTUD-1186, whose own links resolve to CWB-D-DEI-1186. Mechanical state after the fix: Layer 0 checker passes (42 rules, 36 override edges, 91 definition links, every quote verbatim in the official XML); lake build CaLaw passes; comparator accounting 0 unaccounted; the accounting layer reports the same 2 recorded false positives as before the fix and no new flags; the boundary suite (312 theorems) and the golden corpus pass.",
+          "artifact": "CHARTER.md stage 1 unit record, completion addendum (Dec 10, 2026); results/stage1-cwb-summary.json; run record SECOND-READING-FIX-2026-12-10.md in the judge workspace",
+          "notChecked": [
+            "The other 39 rules: unchanged by the fix and not re-read in this run",
+            "French text of the new rule's provision"
+          ]
         }
       ]
     },
     {
       "act": "Income Tax Act (I-3.3)",
-      "claimIssue": null,
-      "claimedOn": null,
-      "holder": "lizkenyon",
+      "claimIssue": 40,
+      "claimedOn": "2026-12-10",
+      "holder": "muzammilrahimi",
       "id": "ita-ccb",
       "landedOn": null,
-      "notes": "Head start: s. 122.61 hand-encoded downstream by the holder; the regime is expected to land through her rebased PR #1 (module layout) or a later maintainer batch. Claim recognised in this registry on Dec 9, 2026; PR #1 predates the registry. If the claim lapses under the 30-day rule the block returns to unclaimed like any other.",
+      "notes": "57 rules (45 definition, 6 duty, 2 applicationGate, 2 power, 1 prohibition, 1 exemption). Definition closure: 7 live s. 122.6 terms (adjusted earned income and earned income repealed), s. 252(1) child, s. 252(2)(a) parent, and Act-wide s. 257 negative-formula floor (ITA-257); s. 122.64 is repealed. 47 override edges (24 resolved inside the block, 23 marked unencoded), 27 typed Expr formulas, 24 combination edge theorems, 20 worked golden fact patterns (including s. 257 nil-floor prevention of negative CDB clawback at $160,000), 4 interaction theorems, 81 kernel-proved boundary theorems (tests/boundary/BoundaryCanadaChildBenefit.lean), and 26 full-range constructive property proofs (CaLaw/Rules/CanadaChildBenefitProperties.lean). Data in tools/rules_ita-ccb.py, rendered to CaLaw/Rules/CanadaChildBenefit.lean. Independent blind second reading by a separate subagent run: 24/56 initial rules clean (35 flagged fields across 32 rules, 0 arithmetic/comparator/kind defects); all sustained fixes applied + ITA-257 added to closure and re-judged (56/56 prior rules clean, final ITA-257 opening exception edge applied -> 57/57). Writer and second reader: Google Gemini (Antigravity); no cross-family judge yet. Comparator accounting (tools/comparators.py): 0 EN/FR C1/C2 flags across all 27 formula rules (only 2 C3 flags on s. 122.63(3) 'exceeds ... the excess'). Gaps: external ITA provisions (ss. 3, 20(1)(ww), 40(3.21), 56(1)(q.1), 56(6), 60(y)/(z), 63, 70(2), 79, 104(23), 117.1(4), 118(1), 118.3, 122.2(2), 128(2)(e), 149(1)(a)-(b), 150(4), 248(1), 250(1)), Income Tax Regulations prescribed factors/circumstances, provincial agreement schedules, and external statutes (IRPA, Indian Act, CSA Act, TRDA, FAA, FOAEAA). Statement hash: stmt-4f99a600, from claim issue 40.",
       "scope": "ss. 122.6 to 122.64, closed over the definitions they use",
-      "status": "claimed",
+      "status": "done",
       "title": "Canada Child Benefit",
-      "updated": "2026-12-09",
-      "verifications": []
+      "updated": "2026-12-10",
+      "verifications": [],
+      "dependsOn": [
+        "ita-income-basics"
+      ]
     },
     {
       "act": "Income Tax Act (I-3.3)",
-      "claimIssue": null,
-      "claimedOn": null,
-      "holder": null,
+      "claimIssue": 2,
+      "claimedOn": "2026-12-09",
+      "holder": "jfparent",
       "id": "ita-gst-credit",
       "landedOn": null,
-      "notes": "Grouped with benefits and refundable credits in the strategy order (ITA-STRATEGY item 1); a separate small block so it can be claimed on its own.",
+      "notes": "51 rules (9 defined terms as their own rules, 40 override edges). Data in tools/rules_ita-gst-credit.py, rendered to CaLaw/Rules/GstHstCredit.lean. Payments split into single / couple / parent branches; 9 golden fact patterns kernel-checked. Gaps: s. 122.6 eligible individual (ita-ccb), s. 252(2)(a) parent, s. 117.1 indexation.",
       "scope": "s. 122.5, closed over the definitions it uses",
-      "status": "unclaimed",
+      "status": "done",
       "title": "GST/HST credit",
       "updated": "2026-12-09",
-      "verifications": []
+      "verifications": [
+        {
+          "layer": "cross-family-judge",
+          "who": "lawyer agent, two blind sittings of 25 and 26 rules, Google Gemini google/gemini-4-neon (contributed run, muzammilrahimi); drafter and stage 1 second reader were Anthropic Claude (Claude Opus 5.5, PR #3)",
+          "date": "2026-12-10",
+          "sourceVersion": "Income Tax Act (I-3.3), Justice Canada XML snapshot 855cdfc (2026-11-16), lims current-date 2026-10-29, point-in-time date 2026-06-18, English and French",
+          "scope": "51 of 51 rules, 408 of 408 fields (kind, actor, statement, conditions, amounts, formula, overrides, defLinks), each wrong and contestable verdict anchored verbatim in EN or FR text; full bilingual pass on all 51 rules",
+          "found": "15 of 51 rules ok on every field (51/51 amounts ok); 329 ok, 26 wrong, 36 missing, 17 contestable across 408 fields (0 anchor failures). Concrete defects: 30 missing defLinks (12 formula-input links prior3 -> ITA-122.5-3-* on ss. 3.001-3.004 + 18 months-specified/income links ITA-122.5-4/4.1-4.5/6.2/7); 4 missing overrides (ITA-122.5-6a/6b/6c missing exception edges to 122.5(1), ITA-122.5-3.2B missing saving/displacement edges + saving wrongly in conditions); 3 substance issues (ITA-122.5-3.03 statement mislocates unclosed parenthesis, ITA-122.5-6b conditions drop qualified-dependant substitution, ITA-122.5-6c statement silently drops Minister's designation power). Taxonomy disputes: 20 kind wrong (19 deemed-payment rules coded duty instead of definition per rule-shape.md; ITA-122.5-5 applicationGate instead of definition), 4 actor wrong + 1 contestable. 15 escalations across 4 statutory questions: outer zero floor on ss. 122.5(3.001)-(3.004) (12 formula contestable, Layer 1 T4 flags), unquartered formula reference in ss. 122.5(3.01) and (3.06), and circular 'that subsection' in s. 122.5(3.1). 36 gap calls. All 30 fr/C1 comparator flags adjudicated as French regex false positives. No rules were changed by this run.",
+          "artifact": "verifications/ita-gst-credit/google-gemini-4-neon-2026-12-10.md and verifications/ita-gst-credit/google-gemini-4-neon-2026-12-10.json",
+          "notChecked": [
+            "case law",
+            "guidance divergence",
+            "provisions outside the closure",
+            "versions after the pinned date"
+          ]
+        }
+      ],
+      "dependsOn": []
     },
     {
       "act": "Income Tax Act (I-3.3)",
@@ -99,7 +228,10 @@
       "status": "unclaimed",
       "title": "Income basics and common deductions",
       "updated": "2026-12-09",
-      "verifications": []
+      "verifications": [],
+      "dependsOn": [
+        "pilot-ita"
+      ]
     },
     {
       "act": "Income Tax Act (I-3.3)",
@@ -113,7 +245,8 @@
       "status": "unclaimed",
       "title": "Non-refundable credits",
       "updated": "2026-12-09",
-      "verifications": []
+      "verifications": [],
+      "dependsOn": []
     },
     {
       "act": "Income Tax Act (I-3.3)",
@@ -127,7 +260,10 @@
       "status": "unclaimed",
       "title": "Capital gains and the principal residence",
       "updated": "2026-12-09",
-      "verifications": []
+      "verifications": [],
+      "dependsOn": [
+        "pilot-ita"
+      ]
     },
     {
       "act": "Income Tax Act (I-3.3)",
@@ -141,7 +277,8 @@
       "status": "unclaimed",
       "title": "Registered plans",
       "updated": "2026-12-09",
-      "verifications": []
+      "verifications": [],
+      "dependsOn": []
     },
     {
       "act": "Income Tax Act (I-3.3)",
@@ -155,7 +292,8 @@
       "status": "unclaimed",
       "title": "Seniors and families",
       "updated": "2026-12-09",
-      "verifications": []
+      "verifications": [],
+      "dependsOn": []
     },
     {
       "act": "Income Tax Act (I-3.3)",
@@ -169,7 +307,10 @@
       "status": "unclaimed",
       "title": "Corporate basics and rates, small business deduction",
       "updated": "2026-12-09",
-      "verifications": []
+      "verifications": [],
+      "dependsOn": [
+        "ita-income-basics"
+      ]
     },
     {
       "act": "Income Tax Act (I-3.3)",
@@ -183,7 +324,10 @@
       "status": "unclaimed",
       "title": "Capital cost allowance",
       "updated": "2026-12-09",
-      "verifications": []
+      "verifications": [],
+      "dependsOn": [
+        "pilot-ita"
+      ]
     },
     {
       "act": "Income Tax Act (I-3.3)",
@@ -197,7 +341,8 @@
       "status": "unclaimed",
       "title": "SR&ED credits",
       "updated": "2026-12-09",
-      "verifications": []
+      "verifications": [],
+      "dependsOn": []
     },
     {
       "act": "Income Tax Act (I-3.3)",
@@ -211,7 +356,10 @@
       "status": "unclaimed",
       "title": "Losses and carryovers",
       "updated": "2026-12-09",
-      "verifications": []
+      "verifications": [],
+      "dependsOn": [
+        "ita-capital-gains"
+      ]
     },
     {
       "act": "Income Tax Act (I-3.3)",
@@ -225,7 +373,10 @@
       "status": "unclaimed",
       "title": "Dividends and integration",
       "updated": "2026-12-09",
-      "verifications": []
+      "verifications": [],
+      "dependsOn": [
+        "ita-corp-basics"
+      ]
     },
     {
       "act": "Income Tax Act (I-3.3)",
@@ -239,7 +390,10 @@
       "status": "unclaimed",
       "title": "Partnerships and trusts",
       "updated": "2026-12-09",
-      "verifications": []
+      "verifications": [],
+      "dependsOn": [
+        "pilot-ita"
+      ]
     },
     {
       "act": "Income Tax Act (I-3.3)",
@@ -253,7 +407,10 @@
       "status": "unclaimed",
       "title": "Anti-avoidance, including the general anti-avoidance rule",
       "updated": "2026-12-09",
-      "verifications": []
+      "verifications": [],
+      "dependsOn": [
+        "pilot-ita"
+      ]
     },
     {
       "act": "Income Tax Act (I-3.3)",
@@ -267,7 +424,10 @@
       "status": "unclaimed",
       "title": "Administration",
       "updated": "2026-12-09",
-      "verifications": []
+      "verifications": [],
+      "dependsOn": [
+        "pilot-ita"
+      ]
     },
     {
       "act": "Income Tax Act (I-3.3)",
@@ -281,7 +441,8 @@
       "status": "unclaimed",
       "title": "International: withholding and foreign affiliates",
       "updated": "2026-12-09",
-      "verifications": []
+      "verifications": [],
+      "dependsOn": []
     },
     {
       "act": "Criminal Code (C-46)",
@@ -295,7 +456,10 @@
       "status": "unclaimed",
       "title": "Criminal Code foundations: interpretation, parties, defences",
       "updated": "2026-12-09",
-      "verifications": []
+      "verifications": [],
+      "dependsOn": [
+        "pilot-cc"
+      ]
     },
     {
       "act": "Criminal Code (C-46)",
@@ -309,7 +473,10 @@
       "status": "unclaimed",
       "title": "Offences against the person",
       "updated": "2026-12-09",
-      "verifications": []
+      "verifications": [],
+      "dependsOn": [
+        "pilot-cc"
+      ]
     },
     {
       "act": "Criminal Code (C-46)",
@@ -323,7 +490,10 @@
       "status": "unclaimed",
       "title": "Offences against property and public order",
       "updated": "2026-12-09",
-      "verifications": []
+      "verifications": [],
+      "dependsOn": [
+        "pilot-cc"
+      ]
     },
     {
       "act": "Criminal Code (C-46)",
@@ -337,7 +507,10 @@
       "status": "unclaimed",
       "title": "Procedure and sentencing",
       "updated": "2026-12-09",
-      "verifications": []
+      "verifications": [],
+      "dependsOn": [
+        "pilot-cc"
+      ]
     },
     {
       "act": "Employment Insurance Act (E-5.6)",
@@ -351,7 +524,10 @@
       "status": "unclaimed",
       "title": "Regular benefits: qualification, rate and duration",
       "updated": "2026-12-09",
-      "verifications": []
+      "verifications": [],
+      "dependsOn": [
+        "ei-premiums-earnings"
+      ]
     },
     {
       "act": "Employment Insurance Act (E-5.6)",
@@ -365,7 +541,10 @@
       "status": "unclaimed",
       "title": "Special benefits: maternity, parental, sickness and caregiving",
       "updated": "2026-12-09",
-      "verifications": []
+      "verifications": [],
+      "dependsOn": [
+        "ei-regular-benefits"
+      ]
     },
     {
       "act": "Employment Insurance Act (E-5.6)",
@@ -379,7 +558,10 @@
       "status": "unclaimed",
       "title": "Benefits for self-employed persons and fishers",
       "updated": "2026-12-09",
-      "verifications": []
+      "verifications": [],
+      "dependsOn": [
+        "ei-special-benefits"
+      ]
     },
     {
       "act": "Employment Insurance Act (E-5.6)",
@@ -393,7 +575,8 @@
       "status": "unclaimed",
       "title": "Premiums and insurable earnings",
       "updated": "2026-12-09",
-      "verifications": []
+      "verifications": [],
+      "dependsOn": []
     },
     {
       "act": "Employment Insurance Act (E-5.6)",
@@ -407,7 +590,10 @@
       "status": "unclaimed",
       "title": "Administration, appeals and benefit repayment",
       "updated": "2026-12-09",
-      "verifications": []
+      "verifications": [],
+      "dependsOn": [
+        "ei-regular-benefits"
+      ]
     },
     {
       "act": "Canada Pension Plan (C-8)",
@@ -421,7 +607,8 @@
       "status": "unclaimed",
       "title": "Contributions and pensionable earnings",
       "updated": "2026-12-09",
-      "verifications": []
+      "verifications": [],
+      "dependsOn": []
     },
     {
       "act": "Canada Pension Plan (C-8)",
@@ -435,7 +622,10 @@
       "status": "unclaimed",
       "title": "Retirement pension",
       "updated": "2026-12-09",
-      "verifications": []
+      "verifications": [],
+      "dependsOn": [
+        "cpp-contributions"
+      ]
     },
     {
       "act": "Canada Pension Plan (C-8)",
@@ -449,7 +639,10 @@
       "status": "unclaimed",
       "title": "Disability benefits",
       "updated": "2026-12-09",
-      "verifications": []
+      "verifications": [],
+      "dependsOn": [
+        "cpp-contributions"
+      ]
     },
     {
       "act": "Canada Pension Plan (C-8)",
@@ -463,7 +656,10 @@
       "status": "unclaimed",
       "title": "Survivor and death benefits",
       "updated": "2026-12-09",
-      "verifications": []
+      "verifications": [],
+      "dependsOn": [
+        "cpp-contributions"
+      ]
     },
     {
       "act": "Canada Pension Plan (C-8)",
@@ -477,7 +673,10 @@
       "status": "unclaimed",
       "title": "Post-retirement, drop-outs, sharing and administration",
       "updated": "2026-12-09",
-      "verifications": []
+      "verifications": [],
+      "dependsOn": [
+        "cpp-retirement"
+      ]
     },
     {
       "act": "Old Age Security Act (O-9)",
@@ -491,21 +690,41 @@
       "status": "unclaimed",
       "title": "The pension: residence, age and amount",
       "updated": "2026-12-09",
-      "verifications": []
+      "verifications": [],
+      "dependsOn": []
     },
     {
       "act": "Old Age Security Act (O-9)",
-      "claimIssue": null,
-      "claimedOn": null,
-      "holder": null,
+      "claimIssue": 32,
+      "claimedOn": "2026-12-10",
+      "holder": "muzammilrahimi",
       "id": "oas-gis",
       "landedOn": null,
-      "notes": "Roadmap: Old Age Security 2. New Act added Dec 9, 2026, open for claims.",
+      "notes": "104 rules (55 definition, 16 power, 16 duty, 8 permission, 4 applicationGate, 3 prohibition, 1 exemption, 1 saving). Definition closure: 19 live s. 2 terms (+ 4 quantified s. 2 income formula rules), 2 s. 2.1 interpretation rules, and 3 s. 10 Part II terms, plus Part II computation/deeming rules. 57 override edges (26 resolved inside the block, 31 marked unencoded), 20 typed Expr formulas, 17 combination edge theorems, 14 worked golden fact patterns, 3 interaction theorems, 133 kernel-proved boundary theorems (tests/boundary/BoundaryOasGis.lean, 0 undiscriminated comparators), and 10 full-range property proofs (CaLaw/Rules/OasGisProperties.lean). Data in tools/rules_oas-gis.py, rendered to CaLaw/Rules/OasGis.lean. Independent blind second reading by a separate subagent run: 34 of 100 initial rules had defects (60 field-level defects + s. 2.1 closure omission); all sustained fixes applied (plus s. 2.1(1)-(2) and splits of ss. 15(3.1) and 15(3.3)) and re-judged (103/104 clean, then final OAS-18.1 actor fix applied -> 104/104). Writer and second reader: Google Gemini (Antigravity); no cross-family judge yet. Comparator accounting (tools/comparators.py): 0 EN flags, 4 FR spelled-out-number flags on s. 2 income (adjudicated: French writes 'cinq cents / trois mille cinq cents / cinq mille dollars' in words). Gaps: Part I (ss. 3-9, oas-pension), Part III (ss. 19-26, oas-allowance), OAS Regulations, external definitions (ITA, CPP, EI Act, IRPA, Statistics Act), CPI division-by-variable ratios (ss. 12(2), 12.1(3)), and rounding to multiples of $2/$4 in Expr. Statement hash: stmt-ec42e752, from claim issue 32.",
       "scope": "Part II (ss. 10-18.2): entitlement to the supplement, the income definition it uses, the top-up, couples' combined entitlement, and renewal",
-      "status": "unclaimed",
+      "status": "done",
       "title": "Guaranteed Income Supplement",
-      "updated": "2026-12-09",
-      "verifications": []
+      "updated": "2026-12-10",
+      "verifications": [
+        {
+          "layer": "cross-family-judge",
+          "who": "lawyer agent, four blind sittings of 26 rules, Anthropic Claude claude-opus-5-5 via Claude Code CLI (contributed run, muzammilrahimi); drafter and stage 1 second reader were Google Gemini (Antigravity)",
+          "date": "2026-12-10",
+          "sourceVersion": "Old Age Security Act (O-9), Justice Canada XML snapshot 855cdfc (2026-11-16), lims current-date 2025-10-14, point-in-time date 2025-10-01, English and French",
+          "scope": "104 of 104 rules, 832 of 832 fields (kind, actor, statement, conditions, amounts, formula, overrides, defLinks), each wrong and contestable verdict anchored verbatim in EN or FR text; full bilingual pass on all 104 rules",
+          "found": "79 of 104 rules ok on every field; 803 ok, 6 wrong, 13 missing, 10 contestable across 832 fields (2.28% wrong/missing rate, 3.49% raw non-ok rate). Wrong (6): 3 bare-subtraction formulas missing floor matching FR 'l'excédent sur' (OAS-12-1-SINGLE, OAS-12-1-COUPLE, OAS-12-5.1), OAS-11-2 kind/actor (applicationGate/the Act vs prohibition/the Crown), OAS-15-8 kind (saving outside documented 7 kinds in rule-shape.md). Missing (13): 5 untyped formula rules (OAS-2-SQF, OAS-12-2, OAS-12-3, OAS-13, OAS-18), 4 replacement/displacement override edges (OAS-12.1-2.1, OAS-12.1-3, OAS-14-1.01, OAS-15-2.1), 1 defLink (OAS-12.1-2.1 topupA), 3 condition details (OAS-2-INCOME-D para. 126(1)(b), OAS-2-INCOME para. (c)(iii) carve-outs, OAS-17 late-approval trigger). Contestable (10): 4 hard-coded 2011 A literals in s. 12.1 formulas + 6 bilingual readings. 7 bilingual escalations (OAS-11-7, OAS-12-1-COUPLE, OAS-13, OAS-14-6, OAS-15-2, OAS-16-2, OAS-18 including EN s. 18(b) counterfactual inversion vs FR 'le moins-perçu'); 47 gap calls. No rules were changed by this run.",
+          "artifact": "verifications/oas-gis/anthropic-claude-opus-5-5-2026-12-10.md and verifications/oas-gis/anthropic-claude-opus-5-5-2026-12-10.json",
+          "notChecked": [
+            "case law",
+            "guidance divergence",
+            "provisions outside the closure",
+            "versions after the pinned date"
+          ]
+        }
+      ],
+      "dependsOn": [
+        "oas-pension"
+      ]
     },
     {
       "act": "Old Age Security Act (O-9)",
@@ -518,7 +737,7 @@
       "scope": "Part III (ss. 19-26): the Allowance for a pensioner's spouse or common-law partner and the Allowance for the Survivor, their age windows and income tests",
       "status": "done",
       "title": "The Allowance",
-      "updated": "2026-12-09",
+      "updated": "2026-12-10",
       "verifications": [
         {
           "artifact": "second-reading verdict files (three sittings, A: s. 2 and s. 22(1) definitions; B: ss. 19 to 21; C: ss. 21.1 to 26), adjudicated in the block's fix cycle",
@@ -551,21 +770,29 @@
           "scope": "every typed formula of the block",
           "sourceVersion": "Old Age Security Act as consolidated in the src-data/laws-lois-xml snapshot held in the repo tree (eng/acts/O-9.xml, fra/lois/O-9.xml)"
         }
-      ]
+      ],
+      "dependsOn": [
+        "oas-pension"
+      ],
+      "comparators": "run-with-findings",
+      "boundary": "suite-passing",
+      "properties": "limits-recorded",
+      "propertiesNote": "Proved over the full input range in CaLaw/Rules/OasAllowanceProperties.lean: 22(3)(a) equals 22(3)(b) at zero income; the 22.1(3) top-up is antitone in C and, on the unrounded C, antitone in income.\nLimit recorded: the 22(3) and 22(4) branch-meeting properties are proved under the hypothesis that the rounded threshold is at least the unrounded amount (3/4 thr >= PE x SQF), true by the rounding rule but not expressible in Expr, which has no rounding operation."
     },
     {
       "act": "Old Age Security Act (O-9)",
-      "claimIssue": null,
-      "claimedOn": null,
-      "holder": null,
+      "claimIssue": 34,
+      "claimedOn": "2026-12-10",
+      "holder": "muzammilrahimi",
       "id": "oas-general-recovery",
       "landedOn": null,
-      "notes": "Roadmap: Old Age Security 4. New Act added Dec 9, 2026, open for claims.",
+      "notes": "120 rules (44 definition, 33 power, 19 duty, 8 permission, 8 prohibition, 3 applicationGate, 2 exemption, 2 penalty, 1 saving). Definition closure: 15 live s. 2 terms, 3 s. 33(1) terms, 3 s. 44.2(1) terms, 2 inline s. 44.2 terms ('third party', 'group'), plus Part IV deeming/validity/effect definitions. 60 override edges (24 resolved inside the block, 36 marked unencoded), 170 definition links, 23 combination edge theorems. Data in tools/rules_oas-general-recovery.py, rendered to CaLaw/Rules/OasGeneralRecovery.lean. No arithmetic benefit formula in Part IV (recovery tax lives in ITA s. 180.2). Independent blind second reading by a separate subagent run: 36 of 112 initial rules had defects (61 field-level defects across 34 items + 2 closure gaps); all 34 items applied (adding inline s. 44.2 definitions and splitting 6 compound provisions -> 120 rules) and re-judged 120/120 clean. Writer and second reader: Google Gemini (Antigravity); no cross-family judge yet. Gaps: OAS Parts I-III, s. 2 first/second adjustment quarter (encoded in oas-gis), OAS Regulations, and external statutes (DESDA, Tax Court of Canada Act, Federal Courts Act, FAA, Interpretation Act, Criminal Code, Citizenship Act, IRPA, CCRA, Statistics Act, Old Age Pensions Act 1927). Statement hash: stmt-27c1ae7e, from claim issue 34.",
       "scope": "Part IV (ss. 26.1 to the end of the Act): administration, appeals, and repayment of amounts paid in error. The recovery tax on higher-income pensioners is imposed by the Income Tax Act (s. 180.2) and stays with the Income Tax Act family, not this block",
-      "status": "unclaimed",
+      "status": "done",
       "title": "General provisions and repayment",
-      "updated": "2026-12-09",
-      "verifications": []
+      "updated": "2026-12-10",
+      "verifications": [],
+      "dependsOn": []
     },
     {
       "act": "Excise Tax Act (E-15)",
@@ -579,7 +806,8 @@
       "status": "unclaimed",
       "title": "GST/HST charging and place of supply",
       "updated": "2026-12-09",
-      "verifications": []
+      "verifications": [],
+      "dependsOn": []
     },
     {
       "act": "Excise Tax Act (E-15)",
@@ -593,7 +821,10 @@
       "status": "unclaimed",
       "title": "Input tax credits",
       "updated": "2026-12-09",
-      "verifications": []
+      "verifications": [],
+      "dependsOn": [
+        "eta-charging-place-of-supply"
+      ]
     },
     {
       "act": "Excise Tax Act (E-15)",
@@ -607,7 +838,8 @@
       "status": "unclaimed",
       "title": "Rebates, including the new housing rebate",
       "updated": "2026-12-09",
-      "verifications": []
+      "verifications": [],
+      "dependsOn": []
     },
     {
       "act": "Excise Tax Act (E-15)",
@@ -621,7 +853,8 @@
       "status": "unclaimed",
       "title": "Registration, returns and remittance",
       "updated": "2026-12-09",
-      "verifications": []
+      "verifications": [],
+      "dependsOn": []
     },
     {
       "act": "Excise Tax Act (E-15)",
@@ -635,7 +868,8 @@
       "status": "unclaimed",
       "title": "Imports, administration and enforcement",
       "updated": "2026-12-09",
-      "verifications": []
+      "verifications": [],
+      "dependsOn": []
     },
     {
       "act": "Canada Student Financial Assistance Act (S-22.7)",
@@ -649,7 +883,8 @@
       "status": "unclaimed",
       "title": "Student loans: eligibility, certificates and limits",
       "updated": "2026-12-09",
-      "verifications": []
+      "verifications": [],
+      "dependsOn": []
     },
     {
       "act": "Canada Student Financial Assistance Act (S-22.7)",
@@ -663,21 +898,43 @@
       "status": "unclaimed",
       "title": "Repayment: interest and deferral",
       "updated": "2026-12-09",
-      "verifications": []
+      "verifications": [],
+      "dependsOn": [
+        "csfa-loans"
+      ]
     },
     {
       "act": "Canada Student Financial Assistance Act (S-22.7)",
-      "claimIssue": null,
-      "claimedOn": null,
-      "holder": null,
+      "claimIssue": 25,
+      "claimedOn": "2026-12-10",
+      "holder": "hanryuken",
       "id": "csfa-forgiveness-recovery",
       "landedOn": null,
-      "notes": "Roadmap: Student Financial Assistance 3. New Act added Dec 9, 2026, open for claims.",
+      "notes": "41 rules (27 defined terms as their own rules: 5 from s. 2(1), 22 assigned to the Regulations by s. 2(2); 14 operative rules: 5 power, 2 duty, 6 exemption, 1 applicationGate). 1 override edge (the s. 16.01 deeming), marked unencoded. Data in tools/rules_csfa-forgiveness-recovery.py, rendered to CaLaw/Rules/CsfaForgivenessRecovery.lean. Second reading by a separate run: 11 wrong fields found, 10 sustained (kind 1, statement 3, conditions 4, defLinks 2), corrected rules re-judged right. Writer and second reader: Anthropic Claude (claude-opus-5-5); no cross-family judge yet. Gaps: the regulatory meanings of the s. 2(2) terms, s. 2(3), 'full age' (provincial law), and ss. 5(a)(iii), 6.1 and 15(1)(j) outside the block. Statement hash: stmt-08596f14, from claim issue 25.",
       "scope": "s. 9.2 (loan forgiveness for underserved rural or remote communities), ss. 10-11.1 (death of the borrower, severe permanent disability), and ss. 16.01-16.03 (recovery by the Minister, waiver, assistance denied because of an error)",
-      "status": "unclaimed",
+      "status": "done",
       "title": "Forgiveness, death and disability, and recovery",
-      "updated": "2026-12-09",
-      "verifications": []
+      "updated": "2026-12-10",
+      "verifications": [
+        {
+          "layer": "cross-family-judge",
+          "who": "lawyer agent, two blind sittings, Google Gemini google/gemini-4-neon (contributed run, muzammilrahimi); drafter and stage 1 second reader were Anthropic Claude (claude-opus-5-5)",
+          "date": "2026-12-10",
+          "sourceVersion": "Canada Student Financial Assistance Act (S-22.7), Justice Canada XML snapshot 855cdfc (2026-11-16), lims current-date 2026-03-31, point-in-time date 2026-03-26, English and French",
+          "scope": "41 of 41 rules, 328 of 328 fields (kind, actor, statement, conditions, amounts, formula, overrides, defLinks), each wrong verdict anchored verbatim in EN or FR text; full bilingual pass on all 41 rules",
+          "found": "36 of 41 rules ok on every field (all 27 definitions + 9 of 14 operative rules); 323 ok, 5 wrong, 0 missing, 0 contestable across 328 fields (1.52% raw defect rate). 5 defects: CSFA-9.2-2 overrides missing subjectTo edge to 9.2(1) despite applicationGate kind; CSFA-10-2 and CSFA-10.1-2 overrides missing transitional exception edges to 10(1) and 10.1(1) (both marked 'Toutefois,' in French); CSFA-11-A actor names only borrower whereas s. 11 terminates 'All rights of the lender against a borrower'; CSFA-11-B defLinks omits CSFA-2-SEVERE-PERMANENT-DISABILITY. 0 escalations, 80 gap calls. Layer 1 accounting raised 2 D1 items on CSFA-10-1A (CSFA-2-LENDER, CSFA-2-MINISTER), both adjudicated as split-subsection false positives (terms live in sibling CSFA-10-1B). No rules were changed by this run.",
+          "artifact": "verifications/csfa-forgiveness-recovery/google-gemini-4-neon-2026-12-10.md and verifications/csfa-forgiveness-recovery/google-gemini-4-neon-2026-12-10.json",
+          "notChecked": [
+            "case law",
+            "guidance divergence",
+            "provisions outside the closure",
+            "versions after the pinned date"
+          ]
+        }
+      ],
+      "dependsOn": [
+        "csfa-loans"
+      ]
     },
     {
       "act": "Bankruptcy and Insolvency Act (B-3)",
@@ -691,7 +948,8 @@
       "status": "unclaimed",
       "title": "Proposals, including consumer proposals",
       "updated": "2026-12-09",
-      "verifications": []
+      "verifications": [],
+      "dependsOn": []
     },
     {
       "act": "Bankruptcy and Insolvency Act (B-3)",
@@ -705,7 +963,8 @@
       "status": "unclaimed",
       "title": "Property of the estate and exemptions",
       "updated": "2026-12-09",
-      "verifications": []
+      "verifications": [],
+      "dependsOn": []
     },
     {
       "act": "Bankruptcy and Insolvency Act (B-3)",
@@ -719,7 +978,8 @@
       "status": "unclaimed",
       "title": "Surplus income",
       "updated": "2026-12-09",
-      "verifications": []
+      "verifications": [],
+      "dependsOn": []
     },
     {
       "act": "Bankruptcy and Insolvency Act (B-3)",
@@ -733,7 +993,10 @@
       "status": "unclaimed",
       "title": "Discharge of the bankrupt",
       "updated": "2026-12-09",
-      "verifications": []
+      "verifications": [],
+      "dependsOn": [
+        "bia-surplus-income"
+      ]
     },
     {
       "act": "Bankruptcy and Insolvency Act (B-3)",
@@ -747,7 +1010,8 @@
       "status": "unclaimed",
       "title": "Claims, priorities and distribution",
       "updated": "2026-12-09",
-      "verifications": []
+      "verifications": [],
+      "dependsOn": []
     }
   ],
   "claimRule": "To claim a block, open a GitHub issue titled 'Claim: <block-id>' from the block-claim issue template BEFORE starting any encoding, and check first that no open claim issue exists for the same block ID. A claim lapses 30 days after its last update if no pull request has appeared; posting any progress update on the claim issue restarts the 30 days. A lapsed claim is closed and the block returns to unclaimed. The block's landing pull request updates this entry to done (the change takes effect at merge) and closes the claim issue by naming it with 'Closes #N' in the pull request body. Maintainers may set a block to in-review while its pull request is under active review, and mirror fresh claims into this file so the record does not lag the issues.",
