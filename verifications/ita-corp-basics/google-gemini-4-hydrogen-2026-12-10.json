@@ -1871,7 +1871,7 @@
         "conditions": {
           "verdict": "missing",
           "reason": "Per isolated pro advisor reading: typed formula (500000 * pct) encodes branch (a) unconditionally while conditions: [] omits the filing precondition (all associated CCPCs file an agreement in prescribed form), paragraph (a)'s 'does not exceed 100%' ceiling, and paragraph (b)'s 'in any other case, nil'.",
-          "anchor": "if all the Canadian-controlled private corporations that are associated with each other in a taxation year file with the Minister in prescribed form an agreement ... (a) if the total of the percentages assigned in the agreement does not exceed 100%"
+          "anchor": "if all the Canadian-controlled private corporations that are associated with each other in a taxation year file with the Minister in prescribed form an agreement that assigns for the purpose of this section a percentage to one or more of them for the year, the business limit for the year of each of the corporations is (a) if the total of the percentages assigned in the agreement does not exceed 100%"
         },
         "amounts": {
           "verdict": "ok",
@@ -2079,7 +2079,7 @@
         "defLinks": {
           "verdict": "missing",
           "reason": "Omits ITA-248-CORP ('with any other corporation'), ITA-125-3 ('as contemplated by subsection (3)'), and ITA-125-5A, ITA-125-5B, ITA-125-5.1 ('without reference to subsections (5) and (5.1)').",
-          "anchor": "an agreement as contemplated by subsection (3) ... if none of the corporations were associated with any other corporation"
+          "anchor": "The total amount so allocated must equal the least of the amounts that would, if none of the corporations were associated with any other corporation during the year and if this Act were read without reference to subsections (5) and (5.1), be the business limits of the corporations for the year."
         }
       },
       "gapCalls": [],
@@ -2249,7 +2249,7 @@
         "formula": {
           "verdict": "contestable",
           "reason": "Per isolated pro advisor reading: outer excess reflects 'the amount, if any, by which ... exceeds', but inner expressions '0.225% × (C – $10 million)' and 'D/$500,000 × 5(E − $50,000)' contain no floor words in s. 125(5.1)(a)-(b) and are encoded with excess under a marked convention relying implicitly on unencoded ITA s. 257(1) and the 'Business limit reduction' title (also triggers 4 of 5 comparators.py C1 flags; EN/C2 on $90,000 is a matcher artifact). Escalated and paired with s. 257(1) gap call.",
-          "anchor": "B is the amount determined by the formula 0.225% × (C – $10 million) ... and (b) the amount determined by the formula D/$500,000 × 5(E − $50,000)"
+          "anchor": "B is the amount determined by the formula 0.225% × (C – $10 million)"
         },
         "overrides": {
           "verdict": "ok",
@@ -2411,7 +2411,7 @@
         "defLinks": {
           "verdict": "missing",
           "reason": "Omits ITA-248-CORP ('a corporation', flagged by Layer 1 D1) and ITA-125-7-AB ('from an active business carried on in Canada').",
-          "anchor": "a corporation is a member of a particular partnership ... income of one of the partnerships for a fiscal period ending in the year from an active business carried on in Canada"
+          "anchor": "the specified partnership income of the corporation for the year shall, for the purposes of this section, be computed in respect of those partnerships as if all amounts each of which is the income of one of the partnerships for a fiscal period ending in the year from an active business carried on in Canada were nil"
         }
       },
       "gapCalls": [],
@@ -2538,7 +2538,7 @@
         "defLinks": {
           "verdict": "missing",
           "reason": "Omits ITA-248-CORP ('where a corporation is a member', flagged by Layer 1 D1) and ITA-125-7-AB ('from an active business carried on in Canada').",
-          "anchor": "where a corporation is a member of a partnership ... from an active business carried on in Canada"
+          "anchor": "where a corporation is a member of a partnership that was controlled, directly or indirectly in any manner whatever, by one or more non-resident persons, by one or more public corporations (other than a prescribed venture capital corporation) or by any combination thereof at any time in its fiscal period ending in a taxation year of the corporation, the income of the partnership for that fiscal period from an active business carried on in Canada"
         }
       },
       "gapCalls": [],
@@ -2786,7 +2786,7 @@
         "defLinks": {
           "verdict": "missing",
           "reason": "Omits ITA-125-7-SIB ('specified investment business' in (c)(i)), ITA-248-CORP ('of a corporation'), and ITA-248-PRIVCORP ('not to be a private corporation'), all flagged by Layer 1 D1. T1 and T4 flags are false positives (external deemings and restated s. 129(4)(a) prose).",
-          "anchor": "adjusted aggregate investment income , of a corporation (other than a corporation that is deemed not to be a private corporation ... (i) the income or loss from a specified investment business carried on by it"
+          "anchor": "(i) the income or loss from a specified investment business carried on by it"
         }
       },
       "gapCalls": [
@@ -3126,7 +3126,7 @@
         "defLinks": {
           "verdict": "missing",
           "reason": "Omits ITA-248-PRIVCORP ('to a private corporation'), ITA-248-CORP ('of a corporation'), and ITA-125-7-AB ('from an active business'), flagged by Layer 1 D1.",
-          "anchor": "of a corporation for a taxation year ... from an active business of the corporation for the year from the provision of services or property to a private corporation"
+          "anchor": "from an active business of the corporation for the year from the provision of services or property to a private corporation (directly or indirectly, in any manner whatever)"
         }
       },
       "gapCalls": [
@@ -3194,7 +3194,7 @@
         "defLinks": {
           "verdict": "missing",
           "reason": "Leaves defLinks: [] and omits ITA-248-BUSINESS ('farming or fishing business') and ITA-248-CORP ('of a particular corporation', 'to another corporation'), both flagged by Layer 1 D1.",
-          "anchor": "of a particular corporation for a taxation year ... of the particular corporation’s farming or fishing business to another corporation"
+          "anchor": "the income is from the sale of the farming products or fishing catches of the particular corporation’s farming or fishing business to another corporation"
         }
       },
       "gapCalls": [
@@ -3330,7 +3330,7 @@
         "defLinks": {
           "verdict": "missing",
           "reason": "Per isolated pro advisor reading: omits ITA-125-7-SPI (referenced in L), ITA-125-7-CCPC (referenced in M(a)), and ITA-248-CORP ('for a corporation that is not associated'), all flagged by Layer 1 D1.",
-          "anchor": "in the definition specified partnership income in this subsection ... for a corporation that is not associated in a taxation year with one or more other Canadian-controlled private corporations"
+          "anchor": "for a corporation that is not associated in a taxation year with one or more other Canadian-controlled private corporations"
         }
       },
       "gapCalls": [
@@ -3398,7 +3398,7 @@
         "defLinks": {
           "verdict": "missing",
           "reason": "Per isolated pro advisor reading: omits ITA-125-1A ('subparagraphs 125(1)(a)(iii) and 125(1)(a)(iv)' in B(a)), ITA-248-PRIVCORP ('to either (A) a private corporation'), ITA-125-7-AB ('active business carried on in Canada'), and ITA-248-CORP ('of a corporation').",
-          "anchor": "specified partnership income of a corporation for a taxation year ... an active business carried on in Canada ... to either (A) a private corporation ... under subparagraphs 125(1)(a)(iii) and 125(1)(a)(iv)"
+          "anchor": "the total of the amounts determined in respect of the corporation for the year under subparagraphs 125(1)(a)(iii) and 125(1)(a)(iv)"
         }
       },
       "gapCalls": [
@@ -3466,7 +3466,7 @@
         "defLinks": {
           "verdict": "missing",
           "reason": "Omits ITA-125-7-AB ('from an active business carried on in Canada') and ITA-248-CORP ('of a corporation', flagged by Layer 1 D1).",
-          "anchor": "specified partnership loss of a corporation for a taxation year ... from an active business carried on in Canada"
+          "anchor": "the corporation’s share of the loss (determined in accordance with Subdivision J of Division B) of the partnership for a fiscal period ending in the year from an active business carried on in Canada by the corporation as a member of the partnership"
         }
       },
       "gapCalls": [
