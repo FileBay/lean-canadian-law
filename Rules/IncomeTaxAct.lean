@@ -217,8 +217,8 @@ def rule_ITA_163_2 : Rule :=
     sectionLabel := "163",
     kind := .penalty,
     actor := "every person who makes a false statement or omission in a return",
-    statement := "Every person who, knowingly or under circumstances amounting to gross negligence, made or participated in, assented to or acquiesced in a false statement or omission in a return filed or made for a taxation year is liable to a penalty of the greater of $100 and 50 percent of the total of the amounts computed under paragraphs (2)(a) to (g), which measure the tax and benefit understatements attributable to the false statement or omission.",
-    conditions := ["the false statement or omission was made knowingly, or under circumstances amounting to gross negligence", "the penalty is the greater of $100 and 50 percent of the paragraph (2)(a) to (g) total"],
+    statement := "Every person who, knowingly or under circumstances amounting to gross negligence, made or participated in, assented to or acquiesced in a false statement or omission in a return filed or made for a taxation year is liable to a penalty of the greater of $100 and 50 percent of the total of the amounts computed under paragraphs (2)(a) to (i), which measure the tax and benefit understatements attributable to the false statement or omission.",
+    conditions := ["the false statement or omission was made knowingly, or under circumstances amounting to gross negligence", "the penalty is the greater of $100 and 50 percent of the paragraph (2)(a) to (i) total"],
     overrides := [],
     quote := "is liable to a penalty of the greater of $100 and 50% of the total of" }
 
