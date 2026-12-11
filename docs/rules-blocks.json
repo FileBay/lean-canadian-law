@@ -1771,6 +1771,21 @@
             "provisions outside the closure",
             "versions after the pinned date"
           ]
+        },
+        {
+          "layer": "cross-family-judge",
+          "who": "independent cross-family blind bilingual judge (5 sittings: rules 1-46, 47-96, 97-146, 147-196, 197-238, EN and FR; hard calls escalated to isolated advisor): Google Gemini (google/gemini-4-hydrogen-high runner + google/gemini-pro-orchestrator-neon advisor) judging an Anthropic Claude (claude-opus-5-5) encoding",
+          "date": "2026-12-10",
+          "sourceVersion": "Bankruptcy and Insolvency Act (B-3), lims pit-date 2026-06-20 (consolidation 2026-06-22), src-data/laws-lois-xml snapshot 855cdfc (2026-11-16), English and French",
+          "scope": "238 of 238 rules, 1,904 of 1,904 fields (kind, actor, statement, conditions, amounts, formula, overrides, defLinks), English and French, with verbatim XML anchor verification (0 failures)",
+          "found": "208 of 238 rules right on all 8 fields (1,865 ok, 8 wrong, 20 missing, 11 contestable; 0 actor/amount/formula defects). Wrong (8): BIA-67-3.kind (definition should be saving), BIA-67-1-b.1/b.2/67-1-c/69.5/72-2/97-3.overrides (inverted exception edges where rule narrows itself or yields to target), BIA-81.2-1.overrides (targets unencoded '81.1' instead of '81.1(1)'). Missing (20): 11 missing local defLinks (Pattern 17: BIA-81.2-5, BIA-81.4-5/6/7/8/9-PSR, BIA-81.6-3/4-PSR, BIA-81.7-3/4, BIA-95-3-CH), 2 incomplete overrides targets (BIA-81.5-2/81.6-2 omit 81.3(3)/81.4(3)), 5 missing conditions (BIA-69.1-1-d, BIA-84.2-8 omitting 'individual', BIA-85-1 omitting vesting trigger, BIA-101-2/101-2.01 omitting 101(1) precondition), 2 missing statement elements (BIA-84.2-8, BIA-101-2.01). Contestable (11): 3 bilingual EN/FR divergences (BIA-81.4-7 EN 'receiver' vs FR 'le syndic'; BIA-85-1 EN 'general partners' vs FR 'tous les membres'; BIA-96-1 EN party/privy payor vs FR 'le débiteur' mandatory payor), borderline RuleKinds (BIA-68.1-1/2, BIA-75, BIA-84.2-5), BIA-84.2-9.statement, and BIA-81.3-4/81.4-4 overrides. No rules were modified by this run.",
+          "artifact": "verifications/bia-property-exemptions/google-gemini-4-hydrogen-high-2026-12-10.md",
+          "notChecked": [
+            "case law",
+            "guidance divergence",
+            "provisions outside the closure",
+            "versions after the pinned date"
+          ]
         }
       ],
       "dependsOn": [],
