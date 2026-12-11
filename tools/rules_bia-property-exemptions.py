@@ -2777,11 +2777,13 @@ DATA += [
       amounts=[("months before the initial bankruptcy event", 12, 1)],
       defLinks=["BIA-95-3-CREDITOR"]),
     R("BIA-95-2", "95(2)", "95", "definition", "the Act",
-      "If a 95(1)(a) transaction has the effect of giving the creditor a "
-      "preference, it is presumed, absent evidence to the contrary, to have "
-      "been made with a view to the preference, even if made under "
-      "pressure, and evidence of pressure is not admissible to support it.",
-      ["The transaction is one referred to in 95(1)(a)",
+      "If a transfer, charge, payment, obligation or judicial proceeding "
+      "referred to in paragraph 95(1)(a) (s. 95(2) omits provision of services) "
+      "has the effect of giving the creditor a preference, it is presumed, "
+      "absent evidence to the contrary, to have been made, incurred, taken or "
+      "suffered with a view to the preference, even if under pressure, and "
+      "evidence of pressure is not admissible to support it.",
+      ["The act is a transfer, charge, payment, obligation or judicial proceeding referred to in paragraph 95(1)(a)",
        "It has the effect of giving the creditor a preference",
        "No evidence to the contrary (pressure evidence is inadmissible)"],
       "it is, in the absence of evidence to the contrary, presumed to have "
