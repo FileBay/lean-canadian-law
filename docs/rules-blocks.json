@@ -1441,6 +1441,21 @@
           ],
           "scope": "every typed formula of the block",
           "sourceVersion": "Old Age Security Act as consolidated in the src-data/laws-lois-xml snapshot held in the repo tree (eng/acts/O-9.xml, fra/lois/O-9.xml)"
+        },
+        {
+          "artifact": "verifications/oas-allowance/google-gemini-2026-12-10.md and verifications/oas-allowance/google-gemini-2026-12-10.json",
+          "date": "2026-12-10",
+          "found": "98 of 127 rules clean on every field; 1,016 fields judged (978 ok, 3 wrong, 19 missing, 16 contestable). Defects: wrong kind x3 (OAS-20B power vs permission; OAS-22-4.4 and OAS-22.1-6 applicationGate vs definition, pattern 13), missing conditions x6 (split B-rules OAS-19-4.3B, OAS-21-5.3B, OAS-21.1-2B, OAS-24-1B; CPI-decline para. (b) on OAS-22-4.4 and OAS-22.1-6), missing overrides x4 (OAS-22-4.4 and OAS-22.1-6 para. (b); replacement edges on OAS-22.1-3.1 and OAS-22.1-4, pattern 18, disagreeing with prior second-reading rejection), missing defLinks x9 (OAS-19-1, OAS-19-4.3B, OAS-21-5.3B, OAS-21.1-2B, OAS-22-4.3, OAS-22.1-4, OAS-22.1-5, OAS-24-1B, OAS-26-2, pattern 17). Contestable/escalated (16): EN/FR chapeau scope divergence on OAS-19-6-a..f and OAS-21-9-a..d (10 statements), and bare-sub vs implicit floor on OAS-22-2, OAS-22-3-c, OAS-22-4-c, OAS-22.1-1..3 (6 formulas). Full EN/FR pass (86 agree, 31 diverge-shared-meaning, 10 diverge-escalate); 100 gap calls; 96 accounting.py and 10 comparators.py flags adjudicated.",
+          "layer": "second-reading",
+          "notChecked": [
+            "case law",
+            "guidance divergence",
+            "provisions outside the closure",
+            "versions after the pinned date"
+          ],
+          "scope": "all 127 rules (1,016 fields), field by field, against the full EN and FR provision text (statement hash stmt-b3476f9c)",
+          "sourceVersion": "Old Age Security Act (O-9), Justice Canada XML snapshot in src-data/laws-lois-xml (eng/acts/O-9.xml, fra/lois/O-9.xml), lims:pit-date 2025-10-01, lims:lastAmendedDate 2025-10-01, lims:current-date 2025-10-14, English and French",
+          "who": "lawyer agent, independent blind bilingual verification run (four parallel sittings plus Pro advisor escalation), Google Gemini (Gemini 4 Hydrogen High with Pro advisor). Filed as second-reading because docs/rules-blocks.json on main does not record the drafter's model family; qualifies as cross-family-judge if oas-allowance was not drafted by Google Gemini."
         }
       ],
       "dependsOn": [
