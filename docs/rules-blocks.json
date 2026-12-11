@@ -1232,6 +1232,22 @@
             "case law (Villani / Inclima)",
             "versions after the pinned date"
           ]
+        },
+        {
+          "layer": "second-reading",
+          "who": "independent lawyer agent, Google Gemini (Gemini 4 Hydrogen, High runner; Gemini Pro isolated advisor on escalated statutory/rule-shape calls), blind to prior run's raw verdicts; filed as second-reading because cpp-disability's entry on main states 'same model family as drafter' without naming the drafter's model family (if not drafted by Google Gemini, layer may be relabelled cross-family-judge)",
+          "date": "2026-12-10",
+          "sourceVersion": "Canada Pension Plan (C-8), Justice Canada XML snapshot 855cdfc (2026-11-16), lims:pit-date 2024-12-17, lims:current-date 2026-10-19, English and French (note: prior verification entry on main cites snapshot 855cdfc with lims:pit-date 2026-06-18, which is I-3.3.xml's pit-date)",
+          "scope": "26 of 26 rules, 208 of 208 fields (kind, actor, statement, conditions, amounts, formula, overrides, defLinks), full EN and FR bilingual pass (R. v. Daoust); Layer 0-2 checks re-run (comparators.py EN/FR 0 flags; boundary suite 14/14 passing; accounting.py without --vars raised 7 T1 trigger flags, all adjudicated false positives)",
+          "found": "13 of 26 rules ok on all 8 fields (181 ok, 7 wrong, 6 missing, 14 contestable of 208 fields; 0 anchor failures; 7/7 typed formulas ok). Defects by field: statement 6 wrong (CPP-44-1-DIS drops deemed-onset counterfactual & (e) PRDB branch; CPP-44-2 omits (1)(e) conditional & 44(2)(a)(ii) EN/FR divergence; CPP-56-5 mislabels 'post-1977 child-rearing months'; CPP-69 unanchored 5-year lookback; CPP-70p01 drops 'after December 2018' in (a) & 70.01(a) EN/FR divergence; CPP-76-1 drops para. (e) conditional qualifier), 2 missing (CPP-44-2-2 drops 'for the purpose of subparagraph (1)(b)(i)'; CPP-44-4 omits unencoded s. 44(5) gap); conditions 1 wrong (CPP-44-1-DIS); overrides 1 missing (CPP-44-1-DIS omits 8 encoded Part II rules under 'Subject to this Part'); defLinks 3 missing (CPP-44-1-DIS -> CPP-44-2-1; CPP-70-2 -> CPP-70-1; CPP-76-1 -> CPP-70-1, CPP-70p02, pattern 17); kind 7 contestable & actor 7 contestable (CPP-69, CPP-70-1, CPP-70p01, CPP-70p02, CPP-70p1-1, CPP-74-2, CPP-76-1). 5 escalations; disagreements recorded against second-reading-2026-12-10 on post-fix rules. No rule was changed by this run.",
+          "artifact": "verifications/cpp-disability/google-gemini-4-hydrogen-2026-12-10.md and verifications/cpp-disability/google-gemini-4-hydrogen-2026-12-10.json",
+          "notChecked": [
+            "French version: checked across all 26 rules' operative provisions (R. v. Daoust); unencoded C-8 sections outside the closure and CPP Regulations in French not compared beyond targeted context lookups",
+            "case law: outside the packet by design (Villani / Inclima)",
+            "guidance divergence: none consulted",
+            "provisions outside the closure: unencoded C-8 provisions (ss. 2(2), 42(1), 43, 44(5), 45, 48, 50-51.3, 55-55.3, 56(3.1)-(3.2)/(4.01)-(4.02)/(4.1)/(6), 60, 62, 65(3), 66.1, 67(4), 70.1(3)-(10), 74(3)-(3.1), 75(2), 76(3), 77, 80, 80.1, 89(1)), sibling CPP blocks, and CPP Regulations (C.R.C., c. 385)",
+            "versions after the pinned date: not checked (lims:pit-date 2024-12-17)"
+          ]
         }
       ],
       "dependsOn": [
