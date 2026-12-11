@@ -2103,8 +2103,8 @@ DATA += [
       "participated or participates in a prescribed pension plan, the "
       "amounts listed in (a) to (c) unpaid immediately before the first day "
       "there was a receiver are secured on all the person's assets." + PBSR,
-      ["The person subject to a receivership is an employer in a prescribed "
-       "pension plan for its employees",
+      ["The person subject to a receivership is an employer who participated "
+       "or participates in a prescribed pension plan for its employees",
        "The amounts are unpaid immediately before the first day there was a "
        "receiver",
        "The amounts are of a kind listed in paragraph (a), (b) or (c)"],
