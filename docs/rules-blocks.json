@@ -290,6 +290,21 @@
             "provisions outside the closure",
             "versions after the pinned date"
           ]
+        },
+        {
+          "layer": "adjudication",
+          "who": "Codex, OpenAI GPT-6 family; the escalating Layer 4 judge recorded Google Gemini google/gemini-4-neon",
+          "date": "2026-12-11",
+          "sourceVersion": "Income Tax Act (I-3.3), Justice Canada XML 855cdfc, point-in-time 2026-06-18, current to 2026-10-29, English and French",
+          "scope": "12 formula fields in the single, couple and parent branches of subsections 122.5(3.001)-(3.004); decision on the escalated outer nil floor",
+          "found": "Section 257 applies a nil floor after the final subtraction in all 12 top-up formulas. The verification record includes the reasons and arithmetic evidence for the proposed correction.",
+          "artifact": "verifications/ita-gst-credit/layer-6-top-up-floor-2026-12-11.md",
+          "notChecked": [
+            "case law",
+            "guidance divergence",
+            "provisions outside the closure",
+            "versions after the pinned date"
+          ]
         }
       ],
       "dependsOn": []
