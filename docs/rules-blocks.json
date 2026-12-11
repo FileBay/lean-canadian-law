@@ -1047,18 +1047,37 @@
     },
     {
       "act": "Employment Insurance Act (E-5.6)",
-      "claimIssue": null,
-      "claimedOn": null,
-      "holder": null,
+      "claimIssue": 55,
+      "claimedOn": "2026-12-10",
+      "holder": "tdonadei",
       "id": "ei-premiums-earnings",
       "landedOn": null,
-      "notes": "Roadmap: Employment Insurance 4. New Act added Dec 9, 2026, open for claims.",
+      "notes": "Claim #55; statement hash stmt-cf593da5. 329 rules across 56 active sections (5 repealed labels omitted), 35 typed expressions, 66 override edges (24 resolved in the block). Bilingual second reading and targeted fixes; remaining bilingual interpretations and external dependencies expressly marked. Arithmetic/structural checks do not establish a payroll decision engine.",
       "scope": "Part III (ss. 65.21-80.1, premiums and other financial matters) and Part IV (ss. 81-108, insurable earnings, the maximum yearly insurable earnings, and collection of premiums)",
-      "status": "unclaimed",
+      "status": "done",
       "title": "Premiums and insurable earnings",
-      "updated": "2026-12-09",
-      "verifications": [],
-      "dependsOn": []
+      "updated": "2026-12-10",
+      "verifications": [
+        {
+          "layer": "second-reading",
+          "who": "Fresh OpenAI GPT-6.2 Astra Codex Cloud review; not claimed cross-family",
+          "date": "2026-12-10",
+          "sourceVersion": "Justice Canada XML 855cdfc65207a6906c414e09a77d7f93267c5356; Act point-in-time date 2026-06-18; EN and FR",
+          "scope": "All 322 initial records, all additions and changed fields through final targeted review of the 329-record candidate",
+          "found": "93 findings triaged; final targeted review cleared the 12 follow-up issues and seven definition links as encoding questions. Bilingual interpretations remain open.",
+          "artifact": "verifications/ei-premiums-earnings/second-reading-2026-12-10.md",
+          "notChecked": [
+            "Live premium rates and payroll inputs",
+            "External incorporated statutes and regulatory details",
+            "Unresolved bilingual interpretations listed in the review record"
+          ]
+        }
+      ],
+      "dependsOn": [],
+      "comparators": "run-with-findings",
+      "boundary": "suite-passing",
+      "properties": "limits-recorded",
+      "propertiesNote": "Combination theorems and boundary/golden points only; no full-range statutory payroll function is claimed."
     },
     {
       "act": "Employment Insurance Act (E-5.6)",
