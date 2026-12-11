@@ -1234,7 +1234,7 @@ def rule_BIA_75 : Rule :=
     kind := .definition,
     actor := "the Act",
     statement := "Despite anything in the Act, a deed, transfer, agreement for sale, mortgage, charge or hypothec made to a bona fide purchaser, mortgagee or hypothecary creditor for adequate valuable consideration, covering real property or an immovable affected by a bankruptcy order or assignment, is valid under its terms and provincial law as if there were no bankruptcy order or assignment, unless the order, assignment, notice or caution was registered against the property first. The s. 97(2) meaning of adequate valuable consideration is limited to s. 97(1)(c) and (d) and is not linked here.",
-    conditions := ["Made to or in favour of a bona fide purchaser, mortgagee or hypothecary creditor", "For adequate valuable consideration", "The bankruptcy order, assignment, notice or caution was not registered against the property before the instrument"],
+    conditions := ["Made to or in favour of a bona fide purchaser, mortgagee or hypothecary creditor", "For adequate valuable consideration", "The bankruptcy order, assignment, notice or caution was not registered against the property in the proper office prior to the registration of the instrument"],
     overrides := [
       { kind := .notwithstanding, target := "anything in this Act", targetEncoded := false, words := "Despite anything in this Act", note := "Protects the registered purchaser against the vesting in s. 71." },
     ],

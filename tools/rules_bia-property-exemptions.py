@@ -1294,7 +1294,8 @@ DATA += [
        "hypothecary creditor",
        "For adequate valuable consideration",
        "The bankruptcy order, assignment, notice or caution was not "
-       "registered against the property before the instrument"],
+       "registered against the property in the proper office prior to the "
+       "registration of the instrument"],
       "is valid and effectual according to the tenor of the deed, transfer, "
       "agreement for sale, mortgage, charge or hypothec and according to "
       "the laws of the province in which the property is situated",
