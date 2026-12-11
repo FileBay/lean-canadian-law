@@ -168,7 +168,7 @@
       "scope": "s. 122.7, including the disability supplement and advance payments, closed over the definitions it uses",
       "status": "done",
       "title": "Canada Workers Benefit",
-      "updated": "2026-12-10",
+      "updated": "2026-12-11",
       "verifications": [
         {
           "artifact": "verifications/ita-cwb/google-gemini-4-neon-2026-12-09.md and verifications/ita-cwb/google-gemini-4-neon-2026-12-09.json",
@@ -196,6 +196,20 @@
           "notChecked": [
             "The other 39 rules: unchanged by the fix and not re-read in this run",
             "French text of the new rule's provision"
+          ]
+        },
+        {
+          "layer": "second-reading",
+          "who": "@muzammilrahimi (Anthropic Claude Fable 5.2)",
+          "date": "2026-12-11",
+          "sourceVersion": "Justice Canada laws-lois-xml snapshot 855cdfc65207a6906c414e09a77d7f93267c5356 (Income Tax Act, I-3.3, EN and FR; lims:pit-date 2026-06-18)",
+          "scope": "42 of 42 rules, 336 of 336 fields (kind, actor, statement, conditions, amounts, formula, overrides, defLinks), each non-ok verdict mechanically anchored to a verbatim substring of the official EN or FR XML packet",
+          "found": "42/42 rules (32 right on all 8 fields), 336 fields: 324 ok, 3 wrong, 0 missing, 9 contestable; 0 anchor failures; bilingual pass (R. v. Daoust): 32 agree, 9 diverge-shared-meaning, 1 diverge-escalate. Key defects: CWB-D-ANI statement/conditions merge three separate exclusions (s. 56(1)(q.1)/56(6), s. 79 gains, s. 40(3.21) gains) into one; CWB-122.72-3b marked saving instead of deeming/definition; bilingual escalation on CWB-D-IIND para. (b) (EN 'a total of more than 13 weeks' vs FR 'une période de plus de treize semaines').",
+          "artifact": "verifications/ita-cwb/claude-fable-5-2-2026-12-11.md",
+          "notChecked": [
+            "External Income Tax Act sections outside the six-section packet (ss. 118.6, 122.6, 122.7, 122.71, 122.72, 252) and Income Tax Regulations.",
+            "Lean 4 property proofs in CaLaw/Rules/CanadaWorkersBenefitProperties.lean and boundary theorems in tests/boundary/BoundaryCWB.lean (already verified separately by the Lean kernel).",
+            "Rules were not modified by this verification run."
           ]
         }
       ]
