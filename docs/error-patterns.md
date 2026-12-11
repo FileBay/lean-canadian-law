@@ -241,3 +241,26 @@ reverse check groups rules by shared provision text, so a
 sibling rule carrying the correct number masks the corrupted
 one. A number check that never reads the formula is not a
 check of the computation.
+
+## Rules layer patterns (from bilingual judging and the finding protocol)
+
+### 22. Silent single-language encoding of a disjoint bilingual divergence
+
+A rule follows only one official language version where the English and
+French statutory texts designate irreconcilable, disjoint categories
+with no shared meaning under *R. v. Daoust*, without recording the
+conflict or the contextual basis for provisionally encoding one text.
+Instance: `ITA-207.01-8` (`s. 207.01(8)(c)`) and `ITA-207.01-12`
+(`s. 207.01(12)(d)`) in `ita-registered-plans` (Finding #275,
+`fix-ita-207-01-bilingual`), where the English Income Tax Act
+(`I-3.3.xml`, `lims:pit-date 2026-06-18`) names `"a RRIF or RRSP"` and
+the official French text names `"un REEE ou un REEI"` (RESP or RDSP —
+disjoint registered plan types), while both rules initially carried
+only `"RRIF or RRSP"` with zero mention of the French text. Check:
+Step 7 of `docs/lawyer-agent.md` (*R. v. Daoust* bilingual pass)
+comparing English and French plan types, actors, cross-references,
+dates, and comparators/directions, paired with targeted XML
+cross-checks; any irreconcilable divergence must be flagged for
+adjudication and explicitly recorded in `statement` and the affected
+`conditions` with the Step 2 statutory context (here, `s. 207.05(4)`
+agrees across both EN `"RRIF or RRSP"` and FR `"FERR ou un REER"`).
