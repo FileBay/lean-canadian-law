@@ -1335,7 +1335,7 @@
       "scope": "Part III (ss. 65.21-80.1, premiums and other financial matters) and Part IV (ss. 81-108, insurable earnings, the maximum yearly insurable earnings, and collection of premiums)",
       "status": "done",
       "title": "Premiums and insurable earnings",
-      "updated": "2026-12-10",
+      "updated": "2026-12-11",
       "verifications": [
         {
           "layer": "second-reading",
@@ -1365,6 +1365,21 @@
             "guidance divergence: Not checked (CRA payroll guides, rulings folios, and EI premium reduction administrative guidance outside the packet).",
             "provisions outside the closure: External statutes and unencoded EI provisions recorded in per-rule gapCalls (EI Act ss. 4, 5, 12(3), 23.1-23.3, 38, 39, 47(2), 55, 59, 61-63, 65.1, 126, Parts II/VII/VII.1; ITA ss. 160, 161(11), 167, 190(1), 220(3.1), 221.1, 223, 224-224.3, 227(9.1)/(10), 227.1(2)-(7), 248(7)/(11); BIA ss. 69(1), 69.1(1), 81.1, 81.2; CCAA s. 11.09; Criminal Code s. 2; DESDA ss. 28(4), 28.1, 28.2, Part 5; FAA s. 155.1; Federal Courts Act; Service Fees Act; Tax Court of Canada Act s. 20(1.1)(h.1); Unemployment Insurance Act / 1971 s. 79; and EI Regulations).",
             "versions after the pinned date: Not checked (lims:pit-date 2026-06-18, lims:current-date 2026-06-21)."
+          ]
+        },
+        {
+          "layer": "second-reading",
+          "who": "@muzammilrahimi (Anthropic Claude Fable 5.2)",
+          "date": "2026-12-11",
+          "sourceVersion": "laws-lois-xml 855cdfc (E-5.6 EN/FR pit-date 2026-06-18)",
+          "scope": "329 of 329 rules, 2,632 of 2,632 fields (kind, actor, statement, conditions, amounts, formula, overrides, defLinks), each non-ok verdict mechanically anchored to a verbatim substring of the official EN or FR XML packet",
+          "found": "329/329 rules (237 right on all 8 fields), 2,632 fields: 2515 ok, 2 wrong, 19 missing, 96 contestable; 0 anchor failures; bilingual pass (R. v. Daoust): 210 agree, 115 diverge-shared-meaning, 4 diverge-escalate. 2 wrong fields (EI-102-1A surplus defLink EI-81-MIN; EI-102-4 surplus defLink EI-81-AP), 19 missing fields (11 missing in-block defLinks across s. 96 refund rules, 5 missing override edges on EI-86-21B/EI-98-2A/EI-98-2B/EI-96-10/EI-96-8-4, 2 missing conditions on EI-66-1-1A/EI-75-A, and 1 dropped prescribed-allocation limb in EI-96-9), 96 contestable findings (including EI-90-1A..I 'claimant' actor reuse, $1,000 cap embedded in s. 96 formulas, EI-106-3 lower-bound fine formula, EI-69-1 threshold formula, and BIA ss. 81.1/81.2 saving edges), and 4 bilingual escalations (EI-69-6, EI-69-7, EI-69-8 FR 'à des assurés' qualifier; EI-96-11 EN broad vs FR narrower excess-refund recovery).",
+          "artifact": "verifications/ei-premiums-earnings/anthropic-claude-fable-5-2-2026-12-11.md",
+          "notChecked": [
+            "Live annual EI premium rates and payroll input schedules",
+            "Employment Insurance Regulations (SOR/96-332), Insurable Earnings and Collection of Premiums Regulations, and external incorporated statutes",
+            "Case law and CRA / Commission administrative rulings on insurability and payroll deductions",
+            "No Lean files or rule encodings were modified by this verification run"
           ]
         }
       ],
