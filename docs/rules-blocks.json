@@ -1232,7 +1232,7 @@
       "scope": "Part I (ss. 5-41): pensionable employment and earnings, the year's maximum pensionable earnings, contribution rates for the base plan and the additional plan, and the exemptions they rely on",
       "status": "done",
       "title": "Contributions and pensionable earnings",
-      "updated": "2026-12-10",
+      "updated": "2026-12-11",
       "verifications": [
         {
           "layer": "second-reading",
@@ -1247,6 +1247,21 @@
             "guidance divergence",
             "provisions outside the closure",
             "versions after the pinned date"
+          ]
+        },
+        {
+          "layer": "cross-family-judge",
+          "who": "@muzammilrahimi (Google Gemini)",
+          "date": "2026-12-11",
+          "sourceVersion": "laws-lois-xml 855cdfc (C-8 EN/FR pit-date 2024-12-17)",
+          "scope": "231 of 231 rules, 1,848 of 1,848 fields (kind, actor, statement, conditions, amounts, formula, overrides, defLinks), each non-ok verdict mechanically anchored to a verbatim substring of the official EN or FR XML packet",
+          "found": "231/231 rules (34 right on all 8 fields), 1,848 fields: 1387 ok, 31 wrong, 361 missing, 69 contestable; 0 anchor failures; bilingual pass (R. v. Daoust): 195 agree, 26 diverge-shared-meaning, 10 diverge-escalate. 31 wrong fields (including CPP-13-1B hallucinated 'or dying', CPP-21.01-2 bogus literal amount ['amount deducted by the employer', 0, 1] and statement contradicting its own formula, CPP-15-1/15.1-1 injecting zero-floor 'excess' into bare subtractions, CPP-17B/17.1B/19B bundling para. (c) into para. (b) and encoding 'despite' as exception instead of notwithstanding, CPP-4-2 gate-as-exemption, CPP-11-3/11-6 mandatory 'shall' as power, CPP-22-2/24-2.2/24-3/29-3 wrong actors) and 10 bilingual escalations (CPP-21-3, CPP-24-3, CPP-25-4, CPP-26.1-4, CPP-27.2-1, CPP-30-5, CPP-38-1, CPP-38-4.1, CPP-41-4, CPP-41-5).",
+          "artifact": "verifications/cpp-contributions/google-gemini-2026-12-11.md",
+          "notChecked": [
+            "Canada Pension Plan Regulations (C.R.C., c. 385) and Schedule 1 / Schedule 2 rate tables",
+            "External cross-referenced statutes (Income Tax Act, Bankruptcy and Insolvency Act, Companies' Creditors Arrangement Act, provincial pension plans) and Parts II/III of the CPP",
+            "Case law and CRA/ESDC administrative guidance on pensionable employment and CPP contributions",
+            "No Lean files or rule encodings were modified by this verification run"
           ]
         }
       ],
