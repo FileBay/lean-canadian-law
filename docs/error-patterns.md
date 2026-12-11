@@ -305,3 +305,24 @@ cross-checks; any irreconcilable divergence must be flagged for
 adjudication and explicitly recorded in `statement` and the affected
 `conditions` with the Step 2 statutory context (here, `s. 207.05(4)`
 agrees across both EN `"RRIF or RRSP"` and FR `"FERR ou un REER"`).
+### 25. An adjacent subsection mis-cited in a prose cross-reference
+
+A rule's `statement` (or named-gap parenthetical) cites an
+adjacent subsection rather than the subsection that actually
+enacts the referenced rule, typically when consecutive
+subsections govern the same mechanism and the cited neighbour is
+left unencoded. Instance: Employment Insurance Act `s. 23.1(8)`
+(`EIA-23.1-8` in `ei-special-benefits`, Finding #271, PR #283):
+the statement parenthetically cited `s. 23.1(8.1)` for dividing
+weeks per prescribed rules when claimants cannot agree, when
+`s. 23.1(8.1)` ("Maximum number of weeks that can be divided" /
+"Nombre maximal de semaines pouvant être partagées") only states
+the 26-week combined ceiling across `s. 23.1` and `s. 152.06`,
+and `s. 23.1(9)` ("Failure to agree" / "Absence d’entente") is
+the actual failure-to-agree division rule. Check: no mechanical
+form. Layer 0–2 checks verify verbatim `quote` and
+`overrides.words` substrings and encoded `overrides.target`
+resolution, not parenthetical subsection citations inside prose
+`statement` or `conditions` strings; the second reading must
+verify every cited unencoded subsection number against both
+official English and French statutory texts.
