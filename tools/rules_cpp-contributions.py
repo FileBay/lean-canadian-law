@@ -417,7 +417,7 @@ DATA = [
     ),
     rule(
         'CPP-4.1E', '4.1', '4.1', 'power', 'the Minister of National Revenue',
-        'The Minister of National Revenue may use electronic means to create, communicate, make available, collect, receive, store or otherwise deal with documents or information under this Part, as section 4.1 provides in full.',
+        'The Minister of National Revenue may use electronic means to create, communicate, make available, collect, receive, store or otherwise deal with documents or information under this Act, as section 4.1 provides in full.',
         quote='The Minister of National Revenue may use electronic means to create, communicate, make available, collect, receive, store or otherwise deal with documents or information under this Act. 2007, c. 11, s. 1; 2012, c. 19, s. 226',
     ),
     rule(
