@@ -1431,8 +1431,8 @@
       "dependsOn": [],
       "comparators": "run-with-findings",
       "boundary": "suite-passing",
-      "properties": "limits-recorded",
-      "propertiesNote": "Combination theorems and boundary/golden points only; no full-range statutory payroll function is claimed."
+      "properties": "proved",
+      "propertiesNote": "74 constructive full-range Lean 4 kernel proofs in CaLaw/Rules/EiPremiumsEarningsProperties.lean covering all 35 typed formulas (guided by Machinery M2 tools/candidate_invariants.py): core premium and reduction floors, monotonicity, 1.4x employer dominance (s. 68), and 5/12 employee-share cap (s. 69(1)); remittance penalty ladder non-negativity, monotonicity, and strict tier ordering 3% <= 5% <= 7% <= 10% <= 20% (s. 82(9)); deemed non-deduction (s. 82.01(2)) and representative liability (s. 86(4)) upper bounds and monotonicity; employee/combined low-earnings refunds (ss. 96(4)-(5.1)); historical employer refunds (ss. 96(6)-(8.98)) including the exact 1/4 ClawbackBound on EI-96-7, $50,000 cap abutment (ss. 96(8)(a)-(b)), and $1,000 refund caps; summary fine (s. 106(3), saturating at $1,000 for >=40 days) and regulatory noncompliance penalty (s. 108(1)(c), unconditional [$100, $2,500] band, saturating at <=4 and >=100 days); plus UsesOnly variable isolation."
     },
     {
       "act": "Employment Insurance Act (E-5.6)",
