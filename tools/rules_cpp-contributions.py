@@ -260,7 +260,7 @@ DATA = [
     ),
     rule(
         'CPP-2-PENSIONABLEEMP', '2', '2', 'definition', 'the Act',
-        '“pensionable employment” has the meaning assigned by section 6, which is encoded in this block.',
+        '“pensionable employment” means employment specified in subsection 6(1), which is encoded in this block.',
         quote='pensionable employment means employment specified in subsection 6(1);',
         def_links=['CPP-6-1'],
     ),
