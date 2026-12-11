@@ -912,6 +912,21 @@
             "case law (de jure control, residency, beneficial ownership)",
             "versions after the pinned date"
           ]
+        },
+        {
+          "layer": "second-reading",
+          "who": "lawyer agent (independent blind bilingual judge, Google Gemini — Gemini 4 Hydrogen High runner + isolated Gemini Pro statutory advisor for hard/borderline calls; filed as second-reading because the drafter's model family is not recorded in ita-international on main, qualifying as cross-family-judge if not drafted by Google Gemini)",
+          "date": "2026-12-10",
+          "sourceVersion": "Income Tax Act (I-3.3), Justice Canada XML snapshot 855cdfc (2026-11-16), lims pit-date 2026-06-18, lims lastAmendedDate 2026-06-18, lims current-date 2026-10-29, English and French",
+          "scope": "32 of 32 rules, 256 of 256 fields (kind, actor, statement, conditions, amounts, formula, overrides, defLinks), English and French, each non-ok verdict mechanically anchored to a verbatim substring of the official XML text (0 anchor failures)",
+          "found": "14 of 32 rules clean on all 8 fields; 256 fields: 219 ok, 2 wrong (ITA-218.3-2.kind packing 3 norms/2 actors; ITA-214-3.conditions false for para. (e) s. 130.1(2) deeming), 20 missing (ITA-214-3.overrides 10 missing deemings Pattern 15, ITA-214-3.amounts 90 days, ITA-214-3/212-1/92-1/93-1/95-1-FAPI statement omissions including Pattern 16/T4 floors, ITA-212-1/212.1-1-1/216-1/92-1/95-1-FA/95-1-RTF/95-1-FAPI/95-4-EP missing override edges, ITA-212.1-1-1/215-6/216-1/92-1 missing conditions, ITA-95-1-FAPI missing 2x in amounts), 15 contestable (compound norms ITA-212.1-1-1/215-6, ITA-212-1/218.3-2 actor, ITA-95-1-RTF external 38%/13%/4 rates in statement, ITA-215-1/218.3-2/93-1 overrides, ITA-218.3-2/95-1-FAPI/113-1-AD/91-5/113-1-A1/B/C formulas); defLinks 32/32 ok; bilingual pass (R. v. Daoust): 26 agree, 4 diverge-shared-meaning, 2 diverge-escalate (s. 212(1)(r)(i) EN 56(1)(q) vs FR 56(1)g); s. 92(1)(b)(i) EN omitting temporal and attribution 'but for' clause present in FR); 4 comparators.py C1 flags adjudicated as word-literal false positives. No rules modified.",
+          "artifact": "verifications/ita-international/google-gemini-4-hydrogen-2026-12-10.md and verifications/ita-international/google-gemini-4-hydrogen-2026-12-10.json",
+          "notChecked": [
+            "case law (de jure control, residency, beneficial ownership, arm's length)",
+            "guidance divergence (CRA Income Tax Folios, except noting external ss. 123(1)(a)/123.4 values in ITA-95-1-RTF)",
+            "provisions outside the closure (external ITA cross-references, ITR Part LIX, and bilateral tax treaties / MLI)",
+            "versions after the pinned date (2026-06-18)"
+          ]
         }
       ],
       "dependsOn": []
