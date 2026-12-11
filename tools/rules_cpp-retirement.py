@@ -223,7 +223,10 @@ DATA = [
         "split: subject to section 46, where a division under s. 55 or 55.1 "
         "(cpp-adjustments-admin, named gap) reduces the base retirement "
         "pension of a former disability recipient, the para. 46(1)(a) base "
-        "portion is blended over pre- and post-division contributory months "
+        "portion is a weighted average of the pre-division amount (weighted by "
+        "months excluded from the contributory period by reason of disability) "
+        "and the post-division amount (weighted by months in the s. 49 "
+        "contributory period), divided by the sum of those two month counts "
         "(prose formula debt; partial coverage; prose conditions marked debt).",
         [
             "Contributor is a former disability pension recipient with an "
