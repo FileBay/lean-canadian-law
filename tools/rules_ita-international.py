@@ -734,12 +734,16 @@ DATA = [
         "Foreign accrual tax (FAT) deduction: where an income amount was "
         "included under s. 91(1) for the year or any of the 5 immediately "
         "preceding taxation years, the taxpayer may deduct the lesser of (a) "
-        "unclaimed foreign accrual tax (s. 95(1), named gap) applicable to the "
-        "income amount multiplied by the taxpayer's relevant tax factor for "
+        "the portion of foreign accrual tax (s. 95(1), named gap) applicable "
+        "to the income amount that was not deductible under s. 91(4) in any "
+        "previous year multiplied by the taxpayer's relevant tax factor for "
         "the year, and (b) the amount, if any, by which the income amount "
-        "exceeds prior s. 91(4) deductions in the 5 preceding years. Typed "
+        "exceeds the total amounts in respect of that share deductible under "
+        "s. 91(4) in any of the 5 immediately preceding taxation years. Typed "
         "formula computes lesser(unclaimedFat x rtf, excess(incomeAmount, "
-        "priorDeducted)) (prose conditions marked debt).",
+        "priorDeducted)) where unclaimedFat is FAT not deductible in a prior "
+        "year and priorDeducted is prior deductible s. 91(4) amounts (prose "
+        "conditions marked debt).",
         [
             "An income amount was included under subsection 91(1) for the "
             "current year or any of the 5 immediately preceding taxation years",
