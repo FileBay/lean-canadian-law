@@ -2243,7 +2243,7 @@ DATA += [
          def_links=["ITA-146-1-PREM"]),
 
     rule("ITA-146.3-5.4-A", "146.3(5.4)(a)", "146.3", "definition", "the taxpayer and the taxpayer's spouse",
-         "Where, in respect of an amount required at any time in a taxation year to be included in computing the income of a taxpayer's spouse, all or part of a premium has, by reason of subsection (5.1), been included in computing the taxpayer's income for the year, that premium or part is, for the purposes of subsections (5.1) and 146(8.3) after that time, deemed not to have been a premium paid to a registered retirement savings plan under which the taxpayer's spouse was the annuitant.",
+         "Where, in respect of an amount required at any time in a taxation year to be included in computing the income of a taxpayer's spouse, all or part of a premium has, by reason of subsection (5.1), been included in computing the taxpayer's income for the year, that premium or part is, for the purposes of subsections (5.1) and 146(8.3) after that time, deemed not to have been a premium paid to a registered retirement savings plan under which the taxpayer's spouse was the annuitant. Bilingual divergence (R. v. Daoust escalation): EN names only \"spouse\", whereas official FR I-3.3.xml includes common-law partners (\"époux ou conjoint de fait\") throughout s. 146.3(5.4).",
          conditions=["In respect of an amount required at any time in a taxation year to be included in computing the income of the taxpayer's spouse, all or part of a premium has, by reason of subsection 146.3(5.1), been included in computing the taxpayer's income for the year"],
          overrides=[
              edge("deeming", "a premium included in income under subsection 146.3(5.1), for the purposes of subsections 146.3(5.1) and 146(8.3) after that time",
@@ -2254,7 +2254,7 @@ DATA += [
          def_links=["ITA-146-1-PREM", "ITA-146-1-RRSP", "ITA-146-1-ANN"]),
 
     rule("ITA-146.3-5.4-B", "146.3(5.4)(b)", "146.3", "permission", "the taxpayer's spouse",
-         "Where, in respect of an amount required at any time in a taxation year to be included in computing the income of a taxpayer's spouse, all or part of a premium has, by reason of subsection (5.1), been included in computing the taxpayer's income for the year, an amount equal to the premium or part may be deducted in computing the spouse's income for the year.",
+         "Where, in respect of an amount required at any time in a taxation year to be included in computing the income of a taxpayer's spouse, all or part of a premium has, by reason of subsection (5.1), been included in computing the taxpayer's income for the year, an amount equal to the premium or part may be deducted in computing the spouse's income for the year. Bilingual divergence (R. v. Daoust escalation): EN names only \"spouse\", whereas official FR I-3.3.xml includes common-law partners (\"époux ou conjoint de fait\") throughout s. 146.3(5.4).",
          conditions=["In respect of an amount required at any time in a taxation year to be included in computing the income of the taxpayer's spouse, all or part of a premium has, by reason of subsection 146.3(5.1), been included in computing the taxpayer's income for the year"],
          overrides=[],
          quote="an amount equal to the premium or part thereof, as the case may be, may be deducted in computing the income of the spouse for the year",
