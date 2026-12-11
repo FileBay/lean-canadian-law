@@ -1016,6 +1016,22 @@
             "case law standards (availability, suitable employment, good cause, misconduct, just cause)",
             "versions after the pinned date"
           ]
+        },
+        {
+          "artifact": "verifications/ei-regular-benefits/google-gemini-4-hydrogen-2026-12-10.md and verifications/ei-regular-benefits/google-gemini-4-hydrogen-2026-12-10.json",
+          "date": "2026-12-10",
+          "found": "22 of 46 rules ok on all 8 fields (325 ok, 12 wrong, 11 missing, 20 contestable of 368 fields; 0 anchor failures). Substantive defects: EIA-8-2 statement (wrong) and conditions (missing) drop 'incapable of work' in para. (a) and s. 59(c)/(d) carve-out; EIA-25-1 statement (wrong) and conditions (missing) drop 'at the claimant's own expense' in para. (a) and 'other than one referred to in paragraph 59(a) or (c)' in subpara. (b)(i); EIA-16-4 overrides (wrong) encodes regulatory fallback as exception instead of subjectTo; EIA-12-1 overrides (missing) omits ss. 12(2.1), (2.3), (4)-(4.5), (7); EIA-30-2 defLinks (missing) omits EIA-29 (Pattern 17 / accounting.py D1); EIA-14-1-1, EIA-16-4, EIA-31, EIA-36-1 conditions (missing) omit temporal, regulatory-fallback, or 'until' termination conditions; EIA-7-2, EIA-7.1-1, EIA-14-2 amounts (missing) omit intermediate prose-table values (accounting.py N1). Taxonomy & edge findings: EIA-7-6 kind/actor (wrong) encodes negative qualification gate as prohibition; EIA-18-1, EIA-31, EIA-32-1, EIA-33-1, EIA-36-1, EIA-37, EIA-50-1 actor (wrong) and kind (contestable) pair claimant actors with prohibition instead of applicationGate or Commission; EIA-7.1-1, EIA-27-1, EIA-30-1 kind (contestable); EIA-10-2, EIA-30-1 overrides (contestable); EIA-14-4 defLinks (contestable); EIA-12-2, EIA-16-4 statements (contestable); EIA-7-6, EIA-27-1 conditions (contestable). Bilingual pass (46/46): 43 agree, 1 diverge-shared-meaning (EIA-26), 2 diverge-escalate (EIA-19-1 shall vs peut, kind/statement contestable; EIA-42-1 EN anticipated omitted in FR, statement contestable). 5 escalations, 45 gap calls; disagrees with prior second-reading run on 14 rule groups. No rules were modified by this run.",
+          "layer": "second-reading",
+          "notChecked": [
+            "case law: outside the packet by design (availability, suitable employment, good cause, misconduct, just cause / no reasonable alternative, s. 42(1) anticipated)",
+            "guidance divergence: none consulted (Service Canada / EI Digest of Benefit Entitlement Principles not in packet)",
+            "provisions outside the closure: unencoded Part I provisions (ss. 6(2)-(5), 7.1(2.1)-(7), 8(4)-(5), 10(3)-(9)/(11)-(15), 11(2)-(4), 12(2.1)-(8), 13.1, 14(3), 15, 16(2)-(3), 18(2), 19(3)-(4), 20(2), 25(2), 27(1.1), 28(2)-(7), 30(3)-(7), 32(2), 33(2), 34-35, 36(2)-(5), 38-41.1, 42(2)-(3), 43-47 including s. 46.1 director liability, 48(2)-(3), 49(2)-(3), 50(2)-(10), 51-55), Schedules I/IV/V/VI, ei-premiums-earnings (ss. 2(1), 4, 5), ei-special-benefits (ss. 21-24), EI Regulations (SOR/96-332), and 1942 Canada-U.S. Agreement Article VI",
+            "versions after the pinned date (lims:pit-date 2026-06-18)",
+            "whether this run is cross-family: ei-regular-benefits registry entry on main does not record the drafter's model family (filed as second-reading per docs/judge-prompt.md)"
+          ],
+          "scope": "46 of 46 rules, 368 of 368 fields (kind, actor, statement, conditions, amounts, formula, overrides, defLinks), full EN and FR bilingual pass (R. v. Daoust); Layer 0-2 tools re-run (comparators.py 0 unaccounted, accounting.py 30 items triaged)",
+          "sourceVersion": "Employment Insurance Act (E-5.6), Justice Canada XML snapshot 855cdfc (2026-11-16), lims:pit-date 2026-06-18, lims:current-date 2026-06-21, English and French",
+          "who": "independent lawyer agent, Google Gemini (Gemini 4 Hydrogen, High runner; isolated Gemini Pro statutory advisor on hard/borderline calls), blind to prior run's raw verdicts; filed as second-reading because ei-regular-benefits registry entry on main does not record the drafter's model family"
         }
       ],
       "dependsOn": [
