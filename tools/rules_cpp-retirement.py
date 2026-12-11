@@ -849,7 +849,8 @@ DATA = [
         "Non-assignability of CPP benefits: a benefit shall not be assigned, "
         "charged, attached, anticipated, or given as security, and any "
         "purported transaction is void (exceptions for pension sharing under "
-        "s. 65.1 and tax/overpayment recovery under s. 65(2)-(3) belong to "
+        "s. 65.1 and provincial/municipal assistance or approved disability "
+        "income program repayments under s. 65(2)-(3) belong to "
         "cpp-adjustments-admin, named gaps).",
         [],
         "A benefit shall not be assigned, charged, attached, anticipated or "
