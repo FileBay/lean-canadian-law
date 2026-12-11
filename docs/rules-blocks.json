@@ -1385,7 +1385,23 @@
       "status": "done",
       "title": "General provisions and repayment",
       "updated": "2026-12-10",
-      "verifications": [],
+      "verifications": [
+        {
+          "layer": "second-reading",
+          "who": "lawyer agent, four independent blind bilingual (EN/FR) sittings (rules 1-40, 41-80 split into 2a/2b for Body-only ss. 37-38 XML, and 81-120), Google Gemini (contributed run, djennings016); filed as second-reading because drafter (muzammilrahimi) also used Google Gemini",
+          "date": "2026-12-10",
+          "sourceVersion": "Old Age Security Act (O-9), Justice Canada XML snapshot 855cdfc (lims:pit-date 2026-06-18), English and French",
+          "scope": "120 of 120 rules, 960 of 960 fields (kind, actor, statement, conditions, amounts, formula, overrides, defLinks), full EN and FR bilingual pass (R. v. Daoust); Layer 0-2 tools re-run",
+          "found": "113 of 120 rules ok on all 8 fields (949 ok, 1 wrong, 5 missing, 5 contestable of 960 fields; 0 anchor failures). Findings by field: statement 1 wrong (OGR-26.1B states waiver 'under s. 26.1' rather than 'by the Minister under this Act') and 3 contestable (OGR-28.1-4, OGR-38-1, OGR-38-2 EN/FR divergences); conditions 4 missing (OGR-26.2 purpose/availability limits; OGR-38-1 FR Act/regulations limit; OGR-38-2 empty conditions; OGR-44.2-11 substantive judicial-satisfaction conditions) and 2 contestable (OGR-28.1-4 EN/FR; OGR-44.1-4 subjective 'on being satisfied' standard); defLinks 1 missing (OGR-26.1B omits OGR-2-MINISTER); kind/actor/amounts/formula/overrides all 120/120 ok. Bilingual pass (120/120): 117 agree, 3 diverge-escalate (OGR-28.1-4, OGR-38-1, OGR-38-2). No rule was changed by this run.",
+          "artifact": "verifications/oas-general-recovery/google-gemini-4-neon-2026-12-10.md and verifications/oas-general-recovery/google-gemini-4-neon-2026-12-10.json",
+          "notChecked": [
+            "case law: outside the packet by design",
+            "guidance divergence: ESDC / Service Canada administrative guidance was not consulted",
+            "provisions outside the closure: OAS Parts I-III, s. 2 first/second adjustment quarter (encoded in oas-gis), OAS Regulations, ITA s. 180.2 recovery tax, and external statutes (DESDA, Tax Court of Canada Act, Federal Courts Act, FAA, Interpretation Act, Criminal Code, Citizenship Act, IRPA, CCRA, Statistics Act, Old Age Pensions Act 1927)",
+            "versions after the pinned date (lims:pit-date 2026-06-18)"
+          ]
+        }
+      ],
       "dependsOn": []
     },
     {
