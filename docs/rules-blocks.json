@@ -1347,7 +1347,7 @@
       "scope": "Part II (ss. 42-90.2), the retirement pension: entitlement (s. 44), the contributory period, the amount and its base and additional components, and election and commencement rules",
       "status": "done",
       "title": "Retirement pension",
-      "updated": "2026-12-10",
+      "updated": "2026-12-11",
       "verifications": [
         {
           "layer": "second-reading",
@@ -1379,6 +1379,20 @@
             "guidance divergence: Service Canada / ESDC guidance outside the packet; 3 guidance notes record external regulatory/practice figures in ss. 46(3.1), 46(7), 66.1(1)",
             "provisions outside the closure: unencoded Part II sections (ss. 42-43, 44(1)(b)-(h)/(2)-(5), 44.1-44.2, 46(5)/(9), 48(3)-(5), 51(1.1)-(3), 51.1-59.2, 60(1.1)-(12), 61-64, 65(1.1)-(3), 65.1, 66, 66.1(1.1)-(2), 67(3)/(3.2), 69-90.2), Part I / cpp-contributions (ss. 6-41), Part III (ss. 91-118), s. 2(1)-(2), CPP Regulations (C.R.C., c. 385), and QPP/provincial agreements",
             "versions after the pinned date: not checked (pinned to C-8 lims:pit-date 2024-12-17, consolidation 2026-10-20, snapshot 855cdfc)"
+          ]
+        },
+        {
+          "layer": "second-reading",
+          "who": "@muzammilrahimi (Anthropic Claude Fable 5.2)",
+          "date": "2026-12-11",
+          "sourceVersion": "laws-lois-xml 855cdfc (C-8 EN/FR pit-date 2024-12-17)",
+          "scope": "32 of 32 rules, 256 of 256 fields (kind, actor, statement, conditions, amounts, formula, overrides, defLinks), each non-ok verdict mechanically anchored to a verbatim substring of the official EN or FR XML packet",
+          "found": "32/32 rules (16 right on all 8 fields), 256 fields: 231 ok, 2 wrong, 4 missing, 19 contestable; 0 anchor failures; bilingual pass (R. v. Daoust): 28 agree, 4 diverge-shared-meaning, 0 diverge-escalate. 2 wrong fields (CPP-46-2 statement misdescribes disability-exclusion vs contributory-period weights as pre/post-division; CPP-65-1 statement misdescribes s. 65(2)-(3) welfare/disability-program reimbursements as 'tax/overpayment recovery' and omits s. 65(1.1)), 4 missing fields (CPP-51-1 unencoded/unnamed s. 51(1.1) 2019-2022 phase-in multipliers 0.15/0.3/0.5/0.75; CPP-67-2 unnamed s. 67(3) exception and paras. (d)/(f)/(g); CPP-46-4 missing cap-of-1 amount and missing defLinks to CPP-46-3/CPP-46-3-1), and 19 contestable findings.",
+          "artifact": "verifications/cpp-retirement/anthropic-claude-fable-5-2-2026-12-11.md",
+          "notChecked": [
+            "Canada Pension Plan Regulations (C.R.C., c. 385) and external CPP provisions outside the cpp-retirement slice (e.g. ss. 51(1.1), 55, 65(1.1), 67(3))",
+            "Case law and ESDC / Service Canada administrative guidance on CPP retirement pensions",
+            "No Lean files or rule encodings were modified by this verification run"
           ]
         }
       ],
