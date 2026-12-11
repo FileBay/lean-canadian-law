@@ -63,3 +63,5 @@ import CaLaw.Rules.International
 import CaLaw.Rules.InternationalProperties
 import CaLaw.Rules.EiRegularBenefits
 import CaLaw.Rules.EiRegularBenefitsProperties
+import CaLaw.Rules.CppDisability
+import CaLaw.Rules.CppDisabilityProperties

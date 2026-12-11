@@ -1170,17 +1170,38 @@
     },
     {
       "act": "Canada Pension Plan (C-8)",
-      "claimIssue": null,
-      "claimedOn": null,
-      "holder": null,
+      "boundary": "suite-passing",
+      "claimIssue": 115,
+      "claimedOn": "2026-12-10",
+      "comparators": "run-clean",
+      "holder": "djennings016",
       "id": "cpp-disability",
-      "landedOn": null,
-      "notes": "Roadmap: Canada Pension Plan 3. New Act added Dec 9, 2026, open for claims.",
+      "landedOn": "2026-12-10",
+      "notes": "26 rules in CaLaw/Rules/CppDisability.lean (data file tools/rules_cpp-disability.py): Part II disability benefits (ss. 42(2) severe & prolonged test + 15-month lookback cap, 44(1) disability/child/PRDB entitlements, 44(2)/(2.1)/(2.2)/(4) minimum qualifying periods & late-application proration, 56(1)-(5) disability pension flat-rate + 75% earnings-related calculation, 59(1)-(2) disabled contributor's child's benefit, 59.2 post-retirement disability benefit, 69 commencement, 70(1)-(3) cessation/age-65 conversion/retirement bar, 70.01-70.02 PRDB commencement & cessation, 70.1(1)-(2) 2-year fast-track reinstatement, 74(1)-(2), 75(1), 76(1) child's benefit procedure). Design Plan v2 stage: prose-encoded (prose conditions and variable-divisor formulas marked as debt). Reuses cpp-contributions (merged on main) without redoing its rules. 31 override edges (13 encoded, 18 unencoded), 22 definition links, 7 typed formulas (ss. 44(2.1), 56(1), 56(2), 56(3), 59(1), 59(2), 59.2), 7 golden cases and 3 worked fact-pattern theorems kernel-checked by decide. Boundary suite: 14 theorems over 7 formula rules in tests/boundary/BoundaryCppDisability.lean, passing. Comparator audit (EN/FR): 7 formula rules, 0 unaccounted items (run-clean). Independent blind bilingual (EN/FR) second reading checked 26/26 rules (208 fields) against official EN and FR C-8 XML, raising 19 findings (10 errors, 6 gaps, 3 minor), all 19 addressed before commit; 7/7 typed formulas verified exact across EN/FR (verifications/cpp-disability/second-reading-2026-12-10.md). Statement hash: stmt-207a56b5, from claim issue 115. Roadmap: Canada Pension Plan 3.",
+      "properties": "proved",
+      "propertiesNote": "Proved over the full input range in CaLaw/Rules/CppDisabilityProperties.lean (10 theorems, zero sorry/native_decide): s. 44(2.1) prorated YBE is nonneg and monotone in non-excluded months; s. 56(1) disability pension is nonneg, bounded below by the flat-rate benefit, and monotone in flat-rate; s. 56(2) indexed flat rate is nonneg; s. 56(3) 25% base portion is nonneg and monotone; s. 59(2) part-time student child benefit never exceeds the full child benefit; s. 59.2 indexed PRDB is nonneg.",
       "scope": "Part II disability benefits: the disabled contributor's pension and the disabled contributor's child benefit (benefits payable at s. 44), the severe and prolonged test as the Act states it, and the contribution conditions",
-      "status": "unclaimed",
+      "status": "done",
       "title": "Disability benefits",
-      "updated": "2026-12-09",
-      "verifications": [],
+      "updated": "2026-12-10",
+      "verifications": [
+        {
+          "layer": "second-reading",
+          "who": "independent blind bilingual (EN/FR) second reader subagent (same model family as drafter); read only results/cpp-disability-rules.json, untruncated EN and FR C-8 XML text, docs/rule-shape.md, and docs/error-patterns.md",
+          "date": "2026-12-10",
+          "sourceVersion": "Canada Pension Plan (C-8), Justice Canada XML snapshot 855cdfc (lims:pit-date 2026-06-18), English and French",
+          "scope": "26 of 26 rules, 208 of 208 fields (kind, actor, conditions, statement/consequence, overrides, gaps, formula/amounts, bilingual/quote/defLinks)",
+          "found": "19 findings (10 errors: missing onset/cessation deeming on CPP-42-2, pathway/post-2018 fixes on CPP-44-1-DIS, 25-year base contributions + post-cessation fixes on CPP-44-2/44-4, prior-year counterfactual on CPP-44-2-2, missing s. 42(2) 12-month exception edges & amounts on CPP-69/70p01, missing 12th-month retroactivity cap on CPP-74-2; 6 gaps; 3 minor), all 19 addressed before commit (s. 75(2) intentionally deferred as named gap); 7/7 typed formulas verified exact across EN and FR; 0 unaccounted items in EN/FR comparators.py.",
+          "artifact": "verifications/cpp-disability/second-reading-2026-12-10.md",
+          "notChecked": [
+            "unencoded CPP provisions (s. 42(1) defs, ss. 56(3.1)-(3.2), 70.1(3)-(10), 75(2))",
+            "sibling blocks (cpp-contributions, cpp-retirement, cpp-survivor-death, cpp-adjustments-admin)",
+            "Canada Pension Plan Regulations (C.R.C., c. 385)",
+            "case law (Villani / Inclima)",
+            "versions after the pinned date"
+          ]
+        }
+      ],
       "dependsOn": [
         "cpp-contributions"
       ]
