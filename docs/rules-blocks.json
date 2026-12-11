@@ -1313,7 +1313,23 @@
       "status": "done",
       "title": "General provisions and repayment",
       "updated": "2026-12-10",
-      "verifications": [],
+      "verifications": [
+        {
+          "layer": "second-reading",
+          "who": "independent blind bilingual lawyer agent (same model family as drafter): Google Gemini (Gemini 4 Hydrogen High runner + Gemini Pro advisor)",
+          "date": "2026-12-10",
+          "sourceVersion": "Old Age Security Act (O-9), Justice Canada XML snapshot 855cdfc, lims:pit-date 2025-10-01, lims:current-date 2025-10-14, English and French",
+          "scope": "120 of 120 rules, 960 of 960 fields (kind, actor, statement, conditions, amounts, formula, overrides, defLinks), English and French, with mechanical XML anchor verification (0 failures)",
+          "found": "110 of 120 rules ok on all 8 fields (946 ok, 2 wrong, 5 missing, 7 contestable; 0 anchor failures; 3 R. v. Daoust bilingual escalations). Wrong (2): OGR-31-4.kind (exemption where no OAS duty/class is exempted; saving/definition/permission), OGR-44.1-2.actor (penalized person instead of the Minister). Missing (5): OGR-26.1B.defLinks (OGR-2-MINISTER), OGR-38-1.statement & conditions (FR shared-meaning qualifier 'exigés par l'application de la présente loi ou de ses règlements'), OGR-38-2.conditions (empty; omits statutory purpose and commissioner-qualified official status), OGR-44.2-7-THIRD-PARTY.defLinks (OGR-2-MINISTER). Contestable (7): OGR-28.1-4.statement & conditions (EN 'were incapacitated' vs FR 'devenues incapables', escalated), OGR-37-2.3A.kind (EN 'shall' duty vs FR 'peut', escalated), OGR-38-2.statement (EN 'accept... administered by' vs FR 'faire prêter... de tout agent', escalated), OGR-44-1.kind (penalty vs prohibition), OGR-44-2.kind (definition vs prohibition/saving), OGR-44.1-2.kind (penalty vs power). Accounting (accounting.py without --vars): 51 flags (2 genuine defLinks defects confirmed above; 49 tool false positives). Bilingual pass (120/120): 106 agree, 2 en-only-term, 9 diverge-shared-meaning, 3 diverge-escalate. No rules were modified by this run.",
+          "artifact": "verifications/oas-general-recovery/google-gemini-2026-12-10.md",
+          "notChecked": [
+            "case law",
+            "guidance divergence",
+            "provisions outside the closure",
+            "versions after the pinned date"
+          ]
+        }
+      ],
       "dependsOn": []
     },
     {
