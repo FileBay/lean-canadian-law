@@ -241,3 +241,24 @@ reverse check groups rules by shared provision text, so a
 sibling rule carrying the correct number masks the corrupted
 one. A number check that never reads the formula is not a
 check of the computation.
+
+### 22. A statement narrows a statutory condition beyond the enacted text
+
+A rule's `statement` paraphrases a statutory condition by
+substituting a narrower qualifying phrase than both the rule's
+own `conditions` list and the official English and French texts,
+silently excluding real cases that satisfy the provision.
+Instance: Income Tax Act s. 146(8.1)(a)(ii) (`ITA-146-8.1` in
+`ita-registered-plans`, Finding #274, fixed in PR #287), where
+`statement` restricted estate property-rights orders or
+agreements to `"on marriage or common-law partnership breakdown"`
+while `conditions[1]` and the statute cover rights `"in respect
+of property as a result of marriage or common-law partnership"` /
+`"relatif aux droits d’un époux ou conjoint de fait relativement
+aux biens découlant du mariage ou de l’union de fait"` (for
+example, surviving-spouse property elections on death without
+breakdown). Check: no complete mechanical form. Trigger and
+comparator accounting pass because the rule's edges, links, and
+`conditions` already match the statute; only a second reading
+comparing `statement` against both `conditions` and the bilingual
+enacted text catches the paraphrase narrowing.
