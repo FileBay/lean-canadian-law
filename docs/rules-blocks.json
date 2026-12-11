@@ -366,7 +366,23 @@
       "status": "done",
       "title": "Capital gains core and the principal residence",
       "updated": "2026-12-10",
-      "verifications": [],
+      "verifications": [
+        {
+          "layer": "second-reading",
+          "who": "lawyer agent (independent blind bilingual judge, Google Gemini — Gemini 4 Hydrogen High runner + isolated Gemini Pro statutory advisor for hard/borderline calls; filed as second-reading because the drafter's model family is not recorded in ita-capital-gains-core on main, qualifying as cross-family-judge if not drafted by Google Gemini)",
+          "date": "2026-12-10",
+          "sourceVersion": "Income Tax Act (I-3.3), Justice Canada XML snapshot 855cdfc (2026-11-16), lims:pit-date 2026-06-18, lims:lastAmendedDate 2026-06-18, lims:current-date 2026-10-29, English and French",
+          "scope": "46 of 46 rules, 368 of 368 fields (kind, actor, statement, conditions, amounts, formula, overrides, defLinks), English and French bilingual pass",
+          "found": "362 ok, 0 wrong, 5 missing, 1 contestable (0 anchor failures): conditions missing x3 (ITA-54-PR omits para. (c.1) personal-trust designation & post-2016 trust-type conditions and nested para. (g); ITA-38-A2 omits (i)/(ii) gift / s. 70 estate-gift trigger; ITA-40-2B omits B(i)/(ii) acquisition-year residency gate on the +1 year), defLinks missing x2 (ITA-41-2, ITA-41-3 omit ITA-248-PROP for standalone 'property' in the s. 39(1)(a)(i.1) carve-out, confirmed from Layer 1 D1), kind contestable x1 (ITA-40-2A prohibition vs applicationGate, escalated). Bilingual pass: 41 agree, 3 diverge-shared-meaning (ITA-38-A3, ITA-40-2B, ITA-40-2C), 2 diverge-escalate (ITA-54-PR para. (c.1)(iv) FR omits 'vivant en union de fait' for beneficiary's child; ITA-54.1-1(a) FR 'reprend la résidence habituelle' vs EN 'becomes ordinarily inhabited'). Remaining 41 accounting.py flags and 9 comparators.py flags adjudicated false positives or documented s. 257 conventions.",
+          "artifact": "verifications/ita-capital-gains-core/google-gemini-4-hydrogen-2026-12-10.md and verifications/ita-capital-gains-core/google-gemini-4-hydrogen-2026-12-10.json",
+          "notChecked": [
+            "case law",
+            "guidance divergence",
+            "provisions outside the closure",
+            "versions after the pinned date"
+          ]
+        }
+      ],
       "dependsOn": [
         "pilot-ita"
       ],
