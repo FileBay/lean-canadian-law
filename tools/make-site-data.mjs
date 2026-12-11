@@ -20,7 +20,9 @@ const root = join(dirname(fileURLToPath(import.meta.url)), "..");
 const OWNER = "richardsondx", REPO = "lean-canadian-law";
 const headers = { Accept: "application/vnd.github+json", "User-Agent": "lean-canadian-law-site-data" };
 if (process.env.GITHUB_TOKEN) headers.Authorization = `Bearer ${process.env.GITHUB_TOKEN}`;
-async function get(url) { const r = await fetch(url, { headers }); if (r.status === 404) return null; if (!r.ok) throw new Error(`${url} -> ${r.status}`); return r.json(); }
+// GitHub returns an empty 204 for contributors of an empty repository,
+// so get() treats 204 the same as 404: no data, not an error.
+async function get(url) { const r = await fetch(url, { headers }); if (r.status === 204 || r.status === 404) return null; if (!r.ok) throw new Error(`${url} -> ${r.status}`); return r.json(); }
 // Paginated form of get() for list endpoints: follows ?page= until a
 // short page comes back, so a list longer than one page (100 items)
 // is never silently cut to its newest page. The open-issues list
