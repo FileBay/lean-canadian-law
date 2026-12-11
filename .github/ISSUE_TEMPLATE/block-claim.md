@@ -16,13 +16,19 @@ labels: ["rules-claim"]
      check) renews it for 48 hours from that event. Fourteen days
      is the hard ceiling, and 48 hours with no progress event
      releases the claim. Post progress as you work, so the record
-     shows it. -->
+     shows it.
+
+     The statement hash must appear in three places, all
+     identical: this claim, the pull request body, and the
+     registry note in docs/rules-blocks.json. A claim with no
+     hash holds the pull request at review. -->
 
 ## Block
 
 - Block ID:
 - Title (from the registry):
 - Scope (provisions, from the registry):
+- Statement hash (from the block's page on the site, https://law.nshipyard.com/b/<block-id>/ , printed at the top of its agent brief): stmt-XXXXXXXX
 
 ## Size and split decision
 

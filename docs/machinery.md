@@ -9,7 +9,9 @@ item is recorded here with its landing.
 
 ## The list
 
-- **M1: the excess Lipschitz lemma.** Status: open for claims.
+- **M1: the excess Lipschitz lemma.** Status: landed (issue #121,
+  pull request #126; drafted by Google Gemini, independently verified
+  by Anthropic Claude Fable 5.2).
   The Canada Workers Benefit property file
   (CaLaw/Rules/CanadaWorkersBenefitProperties.lean) proves the
   regime's floors, monotonicity, abutment, band, and no-netting
@@ -21,8 +23,15 @@ item is recorded here with its landing.
   Closing it turns the one unproved Workers Benefit property
   into a proved one, and the lemma then serves every regime
   whose formulas use the excess operation.
-- **M2: candidate invariant generator.** Status: open for
-  claims. A tool that reads a block's typed formulas and emits
+  Implementation: `excess_lipschitz_right`, `excess_lipschitz_left`,
+  `clawback_phaseout`, `clawback_phaseout_add_right`,
+  `clawback_phaseout_add_left`, `clawback_mono_rate`, and
+  `clawback_of_abuts` in `CaLaw/Rules/Properties.lean`, closing
+  `clawback_single`, `clawback_family`, `clawback_family_any`,
+  `clawback_family_any_aniS`, `clawback_family_spouse_dtc_any`, and
+  `clawback_family_spouse_dtc_any_aniS` in
+  `CaLaw/Rules/CanadaWorkersBenefitProperties.lean`.
+- **M2: candidate invariant generator.** Status: claimed (issue #122). A tool that reads a block's typed formulas and emits
   the candidate property list for that block, in the property
   kinds stated in CaLaw/Rules/Properties.lean (Floor,
   Monotone, Antitone, Abuts, ClawbackBound, Exclusive, Band),

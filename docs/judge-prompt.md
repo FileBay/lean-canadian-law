@@ -124,7 +124,13 @@ Write the raw verdicts to
 verifications/<block-id>/<your-model-family>-<YYYY-MM-DD>.json
 and the summary to the matching .md file, in the formats of
 verifications/README.md. Add one entry to the block's
-`verifications` array in docs/rules-blocks.json, in the shape
+`verifications` array in docs/rules-blocks.json. Choose the
+layer from the block's registry entry on main, not from the
+pull request in front of you: the run is cross-family-judge
+only if that entry records the drafter's model family and
+yours differs. If the entry does not record the drafter's
+family, file the run as second-reading, however the block was
+actually drafted. The entry takes the shape
 docs/lawyer-agent.md specifies (layer cross-family-judge, or
 second-reading if your family is the drafter's family; who is
 your role plus model family and version; date; sourceVersion;
@@ -140,8 +146,10 @@ Use .github/PULL_REQUEST_TEMPLATE/verification.md and fill
 every field: block, model family and version, source version,
 fields judged, defects by field and class, disagreements with
 prior runs, the not-checked list, and the link to your raw
-verdict file. In the PR description, state plainly whether your
-family is the family that drafted the block.
+verdict file, and name the drafter's family and where on main
+it is recorded, or state that it is not recorded and the run
+is a second reading. In the PR description, state plainly
+whether your family is the family that drafted the block.
 
 Stop conditions: if the packet for a rule cannot be assembled
 from the official source, record a gap call for that rule

@@ -2724,7 +2724,7 @@ def rule_BIA_66_11_a : Rule :=
     quote := "administrator means (a) a trustee, or (b) a person appointed or designated by the Superintendent to administer consumer proposals",
     formula := none,
     amounts := [],
-    defLinks := [] }
+    defLinks := ["BIA-66.11-cp"] }
 
 def rule_BIA_66_11_cd : Rule :=
   { id := "BIA-66.11-cd",

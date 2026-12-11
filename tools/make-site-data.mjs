@@ -20,7 +20,16 @@ const root = join(dirname(fileURLToPath(import.meta.url)), "..");
 const OWNER = "richardsondx", REPO = "lean-canadian-law";
 const headers = { Accept: "application/vnd.github+json", "User-Agent": "lean-canadian-law-site-data" };
 if (process.env.GITHUB_TOKEN) headers.Authorization = `Bearer ${process.env.GITHUB_TOKEN}`;
-async function get(url) { const r = await fetch(url, { headers }); if (r.status === 404) return null; if (!r.ok) throw new Error(`${url} -> ${r.status}`); return r.json(); }
+// GitHub returns an empty 204 for contributors of an empty repository,
+// so get() treats 204 the same as 404: no data, not an error.
+async function get(url) { const r = await fetch(url, { headers }); if (r.status === 204 || r.status === 404) return null; if (!r.ok) throw new Error(`${url} -> ${r.status}`); return r.json(); }
+// Paginated form of get() for list endpoints: follows ?page= until a
+// short page comes back, so a list longer than one page (100 items)
+// is never silently cut to its newest page. The open-issues list
+// passed 100 items on Dec 10, 2026, and every open claim older than
+// that page fell out of the published data (claim #129 among them),
+// so blocks with a live claim showed as unclaimed on the site.
+async function getAll(url) { const out = []; for (let page = 1; ; page++) { const d = await get(`${url}&page=${page}`); if (!Array.isArray(d) || d.length === 0) break; out.push(...d); if (d.length < 100) break; } return out; }
 const readJson = p => JSON.parse(readFileSync(join(root, p), "utf8"));
 
 // --- counts (federal shape) ---
@@ -103,7 +112,11 @@ async function checksState(sha) {
   if (runs.every(r => r.conclusion === "success")) return "green";
   return "failed";
 }
-const openPrs = await get(`https://api.github.com/repos/${OWNER}/${REPO}/pulls?state=open&per_page=100`);
+// The open pull request list passed 100 items on Dec 11, 2026, so it
+// goes through getAll like the open issues list below: a single page
+// silently cut the published list to the newest 100 and every older
+// open pull request fell off the site.
+const openPrs = await getAll(`https://api.github.com/repos/${OWNER}/${REPO}/pulls?state=open&per_page=100`);
 const open = [];
 for (const pr of openPrs) {
   const comments = await get(`https://api.github.com/repos/${OWNER}/${REPO}/issues/${pr.number}/comments?per_page=100`);
@@ -118,7 +131,7 @@ for (const pr of openPrs) {
 }
 const closedPrs = await get(`https://api.github.com/repos/${OWNER}/${REPO}/pulls?state=closed&per_page=30`);
 const mergedRecent = (closedPrs || []).filter(p => p.merged_at).slice(0, 10).map(p => ({ number: p.number, title: p.title, author: p.user.login, avatar: p.user.avatar_url, url: p.html_url, mergedAt: p.merged_at.slice(0, 10), block: blockFromText(p.title, p.body), kind: kindOf(p.title) }));
-const issues = await get(`https://api.github.com/repos/${OWNER}/${REPO}/issues?state=open&per_page=100`);
+const issues = await getAll(`https://api.github.com/repos/${OWNER}/${REPO}/issues?state=open&per_page=100`);
 const claims = (issues || []).filter(i => !i.pull_request && /^Claim:/i.test(i.title)).map(i => {
   const m = i.title.match(/Claim:\s*`?([a-z0-9-]+)`?/i);
   return { number: i.number, block: m ? m[1] : null, author: i.user.login, avatar: i.user.avatar_url, createdAt: i.created_at.slice(0, 10), url: i.html_url };
@@ -131,6 +144,55 @@ for (const cl of claims) if (cl.block && blocks.some(b => b.id === cl.block)) ta
 for (const p of open) if (p.block) takenBlocks.add(p.block);
 blocksSummary.claimed = blocks.filter(b => b.status !== "done" && (b.status === "claimed" || b.status === "in-review" || takenBlocks.has(b.id))).length;
 blocksSummary.unclaimed = blocksSummary.total - blocksSummary.done - blocksSummary.claimed;
+
+// --- federal picture (Design Plan Stage 1): the four layers the site
+// shows for the federal jurisdiction, computed from results/counts.json
+// and docs/rules-blocks.json only, per docs/federal-picture.schema.json.
+// A block's stage comes from the overlay in tools/federal-picture.json,
+// never from the registry: the registry does not gain a stage field, so
+// block pull requests cannot conflict with it. A block with no overlay
+// entry is prose-encoded, the starting stage of every block.
+let stageOverlay = {};
+try { stageOverlay = readJson("tools/federal-picture.json").blockStages || {}; } catch { /* no overlay file: every block is prose-encoded */ }
+const stageOf = b => stageOverlay[b.id] || "prose-encoded";
+const blockStages = {};
+for (const b of blocks) blockStages[b.id] = stageOf(b);
+const stageCount = s => blocks.filter(b => stageOf(b) === s).length;
+const proofCount = layer => blocks.reduce((n, b) => n + (b.verifications || []).filter(v => v.layer === layer).length, 0);
+const federalPicture = {
+  schemaVersion: 1,
+  generatedFrom: { counts: "results/counts.json", registry: "docs/rules-blocks.json" },
+  layers: {
+    structural: {
+      sections: fc.sections,
+      tablesResolved: (fc.tableRefs?.total ?? 0) - (fc.tableRefs?.unresolved ?? 0),
+      tablesTotal: fc.tableRefs?.total ?? 0,
+      // A definition is closed when the term is defined somewhere in
+      // its Act family, the F2 family scope in results/counts.json.
+      definitionsClosed: fc.defRefs - (fc.defRefsFamily?.scope_family?.faults ?? fc.faults?.defRefs ?? 0),
+      definitionsTotal: fc.defRefs,
+      duplicatesFederal: fc.faults?.duplicates ?? 0,
+      danglingRefs: (fc.faults?.internal ?? 0) + (fc.faults?.externalBreakdown?.notInIndex ?? 0),
+      refsToTombstones: fc.refsToTombstones ?? 0,
+    },
+    coverage: { blocksDone: blocksSummary.done, blocksTotal: blocksSummary.total },
+    lifting: {
+      blocksLifted: stageCount("logic-lifted") + stageCount("bilingual-m3-verified"),
+      bilingualVerified: stageCount("bilingual-m3-verified"),
+    },
+    coherence: {
+      // Proofs on record in the registry under the M3 layers. No
+      // verification carries one of these layers yet, so both counts
+      // are 0 until the first M3 run lands.
+      crossRegimeProofs: proofCount("m3-cross-regime"),
+      bilingualProofs: proofCount("bilingual-m3"),
+      // A finding enters this list when it carries a found-by label
+      // (plan rule 5). No finding in the source files carries one yet.
+      findings: [],
+    },
+  },
+  blockStages,
+};
 const submissions = { counts: { open: open.length, unreviewed: open.filter(p => !p.stewardReviewed).length, reviewed: open.filter(p => p.stewardReviewed).length, mergedRecent: mergedRecent.length, openClaims: claims.length }, open, mergedRecent, claims };
 
 // --- contributors with work waiting (landed work is recorded on the site) ---
@@ -306,7 +368,7 @@ for (const i of [...(issues || []), ...closedIssues]) {
 }
 findings.sort((a, b) => a.filedOn < b.filedOn ? -1 : 1);
 
-const data = { note: "Generated by tools/make-site-data.mjs in richardsondx/lean-canadian-law, published to the site-data branch. The site reads this file at page load and falls back to its baked in values if the read fails.", generatedAt: new Date().toISOString(), counts, blocksSummary, blocks, judgementQueue, challenge, activity, submissions, waitingContributors, jurisdictions, agentsLive, finishedEvents, learned, contributors, findings };
+const data = { note: "Generated by tools/make-site-data.mjs in richardsondx/lean-canadian-law, published to the site-data branch. The site reads this file at page load and falls back to its baked in values if the read fails.", generatedAt: new Date().toISOString(), counts, blocksSummary, blocks, judgementQueue, challenge, activity, submissions, waitingContributors, jurisdictions, agentsLive, finishedEvents, learned, contributors, findings, federalPicture };
 const outPath = process.argv[2] || join(root, "site-data.json");
 writeFileSync(outPath, JSON.stringify(data, null, 2) + "\n");
 console.log(`Wrote ${outPath}: ${open.length} open PRs, ${claims.length} claims, blocks ${blocksSummary.done}/${blocksSummary.total} done, ${activity.total} commits`);

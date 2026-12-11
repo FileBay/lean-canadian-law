@@ -1631,7 +1631,8 @@ DATA += [
       "Superintendent to administer consumer proposals.",
       [],
       "administrator means (a) a trustee, or (b) a person appointed or designated by the Superintendent to "
-      "administer consumer proposals"),
+      "administer consumer proposals",
+      defLinks=CP),
     R("BIA-66.11-cd", "66.11", "66.11", "definition", "the Act",
       "In Division II, consumer debtor means an individual who is bankrupt or insolvent and whose aggregate "
       "debts, excluding debts secured by the individual's principal residence, are not more than $250,000 or "

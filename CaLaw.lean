@@ -7,6 +7,7 @@ import CaLaw.Rules.CanadaChildBenefit
 import CaLaw.Rules.NonRefundableCredits
 import CaLaw.Rules.NonRefundableCreditsProperties
 import CaLaw.Rules.CsfaForgivenessRecovery
+import CaLaw.Rules.CsfaRepayment
 import CaLaw.Rules.GstHstCredit
 import CaLaw.Rules.CorpBasics
 import CaLaw.Rules.CorpBasicsProperties
@@ -47,6 +48,7 @@ import CaLaw.Rules.BiaSurplusIncome
 import CaLaw.Rules.BiaSurplusIncomeProperties
 import CaLaw.Rules.SeniorsFamilies
 import CaLaw.Rules.SeniorsFamiliesProperties
+import CaLaw.Rules.EiPremiumsEarnings
 import CaLaw.Rules.CapitalGains
 import CaLaw.Rules.CapitalGainsProperties
 import CaLaw.Rules.Administration
@@ -57,5 +59,11 @@ import CaLaw.Rules.EiSpecialBenefits
 import CaLaw.Rules.EiSpecialBenefitsProperties
 import CaLaw.Rules.CppRetirement
 import CaLaw.Rules.CppRetirementProperties
+import CaLaw.Rules.International
+import CaLaw.Rules.InternationalProperties
+import CaLaw.Rules.EiRegularBenefits
+import CaLaw.Rules.EiRegularBenefitsProperties
+import CaLaw.Rules.CppDisability
+import CaLaw.Rules.CppDisabilityProperties
 import CaLaw.Rules.BiaProposals
 import CaLaw.Rules.BiaProposalsProperties
