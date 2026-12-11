@@ -212,7 +212,23 @@
       "status": "done",
       "title": "Canada Child Benefit",
       "updated": "2026-12-10",
-      "verifications": [],
+      "verifications": [
+        {
+          "layer": "second-reading",
+          "who": "lawyer agent, two independent blind bilingual (EN/FR) sittings (rules 1-28 and 29-57), Google Gemini (contributed run, djennings016); filed as second-reading because drafter (muzammilrahimi) also used Google Gemini",
+          "date": "2026-12-10",
+          "sourceVersion": "Income Tax Act (I-3.3), Justice Canada XML snapshot 855cdfc (lims:pit-date 2026-06-18, current-date 2026-10-29), English and French",
+          "scope": "57 of 57 rules, 456 of 456 fields (kind, actor, statement, conditions, amounts, formula, overrides, defLinks), full EN and FR bilingual pass (R. v. Daoust); Layer 0-2 tools re-run",
+          "found": "53 of 57 rules ok on all 8 fields (452 ok, 0 wrong, 2 missing, 2 contestable of 456 fields; 0 anchor failures). Findings by field: formula 2 contestable (ITA-122.61-1-A and ITA-122.61-1-M use bare sub rather than floored excess under mandatory s. 257); defLinks 2 missing (ITA-122.61-1.2-LOW and ITA-122.61-1.2-HIGH include ITA-122.62-5B and ITA-122.62-6B but omit ITA-122.62-7B); kind/actor/statement/conditions/amounts/overrides all 57/57 ok. Bilingual pass (57/57): 56 agree, 1 diverge-escalate (ITA-122.6-EI para. (e)(ii) EN 'temporary resident' vs FR 'résident temporaire ou titulaire d’un permis de séjour temporaire'). 2 escalations recorded. No rule was changed by this run.",
+          "artifact": "verifications/ita-ccb/google-gemini-4-neon-2026-12-10.md and verifications/ita-ccb/google-gemini-4-neon-2026-12-10.json",
+          "notChecked": [
+            "case law: outside the packet by design",
+            "guidance divergence: CRA administrative guidance and folios were not consulted",
+            "provisions outside the closure: external ITA provisions (ss. 3, 20(1)(ww), 40(3.21), 56(1)(q.1), 56(6), 60(y)/(z), 63, 70(2), 79, 104(23), 117.1(4), 118(1), 118.3, 122.2(2), 128(2)(e), 149(1)(a)-(b), 150(4), 248(1), 250(1)), Income Tax Regulations, provincial agreements, and external statutes (IRPA including s. 24, Indian Act, CSA Act, TRDA, FAA, FOAEAA)",
+            "versions after the pinned date (lims:pit-date 2026-06-18)"
+          ]
+        }
+      ],
       "dependsOn": [
         "ita-income-basics"
       ]
