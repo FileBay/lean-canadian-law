@@ -1550,7 +1550,23 @@
       "status": "done",
       "title": "Repayment: interest and deferral",
       "updated": "2026-12-10",
-      "verifications": [],
+      "verifications": [
+        {
+          "layer": "cross-family-judge",
+          "who": "lawyer agent, two independent blind bilingual (EN/FR) sittings (rules 1-19 and 20-39), Google Gemini (contributed run, djennings016); cross-family against drafter xAI Cursor Grok 4.7; first bilingual EN/FR check of csfa-repayment",
+          "date": "2026-12-10",
+          "sourceVersion": "Canada Student Financial Assistance Act (S-22.7), Justice Canada XML snapshot 855cdfc (lims:pit-date 2026-03-26), English and French",
+          "scope": "39 of 39 rules, 312 of 312 fields (kind, actor, statement, conditions, amounts, formula, overrides, defLinks), full EN and FR bilingual pass (R. v. Daoust); Layer 0-2 tools re-run",
+          "found": "35 of 39 rules ok on all 8 fields (308 ok, 0 wrong, 1 missing, 3 contestable of 312 fields; 0 anchor failures). Findings by field: statement 1 contestable (CSFA-D-FT-STUDENT usage list omits ss. 8(2) and 20.1(2)); conditions 2 contestable (CSFA-8-1 and CSFA-8-2 use inclusive <= rather than strict < for 'until the last day of the seventh month' / 'différé jusqu’au dernier jour du septième mois'); defLinks 1 missing (CSFA-7-2 omits s. 2(2) defined term 'period of studies' / 'période d’études', pattern #17); kind/actor/amounts/formula/overrides all 39/39 ok. Bilingual pass (39/39): 39 agree (0 diverge-escalate). No rule was changed by this run.",
+          "artifact": "verifications/csfa-repayment/google-gemini-4-neon-2026-12-10.md and verifications/csfa-repayment/google-gemini-4-neon-2026-12-10.json",
+          "notChecked": [
+            "case law: outside the packet by design",
+            "guidance divergence: ESDC / NSLSC administrative guidance was not consulted",
+            "provisions outside the closure: Canada Student Financial Assistance Regulations (Repayment Assistance Plan and prescribed meanings of s. 2(2) terms), unencoded sibling block csfa-loans, and external statutes (Bank Act, Canada Student Loans Act, Apprentice Loans Act)",
+            "versions after the pinned date (lims:pit-date 2026-03-26)"
+          ]
+        }
+      ],
       "dependsOn": [
         "csfa-loans"
       ]
