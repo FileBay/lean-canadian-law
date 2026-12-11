@@ -196,7 +196,23 @@
       "status": "done",
       "title": "Canada Child Benefit",
       "updated": "2026-12-10",
-      "verifications": [],
+      "verifications": [
+        {
+          "layer": "second-reading",
+          "who": "independent blind bilingual lawyer agent (same-family second-reading; Google Gemini runner + isolated pro advisor on 7 borderline calls, EN and FR); non-Google-Gemini cross-family judge still required",
+          "date": "2026-12-10",
+          "sourceVersion": "Income Tax Act (I-3.3), lims:pit-date 2026-06-18, lims:current-date 2026-10-29, src-data/laws-lois-xml, English and French",
+          "scope": "57 of 57 rules, 456 of 456 fields (kind, actor, statement, conditions, amounts, formula, overrides, defLinks), English and French, with verbatim XML anchor verification (0 failures)",
+          "found": "50 of 57 rules right on all 8 fields (449 ok, 0 wrong, 1 missing, 6 contestable; 0 anchor failures). Missing (1): ITA-122.6-AI.defLinks (omits ITA-122.62-5B and ITA-122.62-6B while linking ITA-122.62-7B; Pattern 17). Contestable (6): ITA-122.61-1-A.formula and ITA-122.61-1-M.formula (bare sub vs s. 257 excess floor; Escalation #1); ITA-122.61-1.2-LOW.defLinks and ITA-122.61-1.2-HIGH.defLinks (missing direct ITA-122.62-7B link); ITA-122.61-6.formula (reuses unindexed variable name priorAmt for s. 122.61(5)-adjusted amount); ITA-122.63-2.actor ('the Minister of Finance' vs agreement-level constraint). Bilingual pass (all 57 rules): 53 agree, 3 diverge-shared-meaning, 1 diverge-escalate (ITA-122.6-EI para. (e)(ii) EN 'temporary resident' vs FR 'résident temporaire ou titulaire d'un permis de séjour temporaire'; Escalation #2). 20 gap calls; 63 accounting.py flags and 2 comparators.py C3 flags (ITA-122.63-3) all adjudicated as mechanical false positives. No rules were modified by this run.",
+          "artifact": "verifications/ita-ccb/google-gemini-2026-12-10.md",
+          "notChecked": [
+            "case law",
+            "guidance divergence",
+            "provisions outside the closure",
+            "versions after the pinned date"
+          ]
+        }
+      ],
       "dependsOn": [
         "ita-income-basics"
       ]
