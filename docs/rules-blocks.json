@@ -366,7 +366,24 @@
       "status": "done",
       "title": "Capital gains core and the principal residence",
       "updated": "2026-12-10",
-      "verifications": [],
+      "verifications": [
+        {
+          "layer": "second-reading",
+          "who": "lawyer agent, two independent blind bilingual (EN/FR) sittings (rules 1-23 and 24-46), Google Gemini (contributed run, djennings016); filed as second-reading because the registry does not record the drafter's model family (prior fix-cycle review was Anthropic Claude Sonnet 5.5; if not drafted by Google Gemini, qualifies as cross-family-judge)",
+          "date": "2026-12-10",
+          "sourceVersion": "Income Tax Act (I-3.3), Justice Canada XML snapshot 855cdfc (lims:pit-date 2026-06-18, current-date 2026-10-29), English and French",
+          "scope": "46 of 46 rules, 368 of 368 fields (kind, actor, statement, conditions, amounts, formula, overrides, defLinks), full EN and FR bilingual pass (R. v. Daoust); Layer 0-2 tools re-run",
+          "found": "41 of 46 rules ok on all 8 fields (363 ok, 0 wrong, 5 missing, 0 contestable of 368 fields; 0 anchor failures). Findings by field: conditions 1 missing (ITA-54-PR omits parallel para. (c.1) personal-trust designation and post-2016 eligible-trust conditions); defLinks 4 missing (ITA-38-A3 omits ITA-38-AF; ITA-39-1.1B omits ITA-39-1B; ITA-39-1.1C omits ITA-39-1A; ITA-40-1A3 omits ITA-40-1A, pattern #17); kind/actor/statement/amounts/formula/overrides all 46/46 ok (18/18 typed formulas verified exact across EN & FR). Bilingual pass (46/46): 46 agree (notable official XML drafting details recorded for FR s. 54(c.1)(iv), s. 39(1)(a)(i.1), and s. 40(1)(a)(iii)). No rule was changed by this run.",
+          "artifact": "verifications/ita-capital-gains-core/google-gemini-4-neon-2026-12-10.md and verifications/ita-capital-gains-core/google-gemini-4-neon-2026-12-10.json",
+          "notChecked": [
+            "case law: outside the packet by design",
+            "guidance divergence: CRA administrative guidance and folios were not consulted",
+            "provisions outside the closure: unencoded sibling sub-blocks (ita-capital-gains-dispositions, ita-capital-gains-acb, ita-capital-gains-definitions) and external referenced sections (ss. 3, 13, 39(9)-(10), 40(1.2)-(1.4), 45(2)-(3), 50, 53, 55, 66, 70, 79, 84, 84.1, 85, 87, 88, 95(1), 104, 108, 110.1, 110.6, 118.1, 118.3, 122(3), 125(7), 131, 132, 138.1, 142.4, 142.5, 144-149.1, 212.1, 212.2, 249, 251, 251.1, 252, 256(5.1), Income Tax Regulations, Cultural Property Export and Import Act)",
+            "versions after the pinned date (lims:pit-date 2026-06-18)",
+            "whether this run is cross-family: docs/rules-blocks.json does not record the drafter's model family"
+          ]
+        }
+      ],
       "dependsOn": [
         "pilot-ita"
       ],
