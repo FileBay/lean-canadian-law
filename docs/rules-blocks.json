@@ -532,7 +532,7 @@
       "scope": "RRSP and RRIF (ss. 146, 146.3, Part X), TFSA (ss. 146.2, 207.01 area), FHSA (s. 146.6), RESP (s. 146.1): contribution room, withdrawals, over-contribution penalties (Part X.1)",
       "status": "done",
       "title": "Registered plans",
-      "updated": "2026-12-10",
+      "updated": "2026-12-11",
       "verifications": [
         {
           "layer": "second-reading",
@@ -563,6 +563,21 @@
             "provisions outside the closure: external ITA provisions (ss. 104(27), 108(1), 118.6(1), 146.5(1), 147.1(1), 147.5(1), 248(1), etc.) and Income Tax Regulations (e.g. s. 7308 prescribed factors)",
             "versions after the pinned date (lims:pit-date 2026-06-18)",
             "whether this run is cross-family: docs/rules-blocks.json does not record the drafter's model family"
+          ]
+        },
+        {
+          "layer": "second-reading",
+          "who": "@muzammilrahimi (Anthropic Claude Fable 5.2)",
+          "date": "2026-12-11",
+          "sourceVersion": "laws-lois-xml 855cdfc (I-3.3 EN/FR pit-date 2026-06-18)",
+          "scope": "400 of 400 rules, 3,200 of 3,200 fields (kind, actor, statement, conditions, amounts, formula, overrides, defLinks), each non-ok verdict mechanically anchored to a verbatim substring of the official EN or FR XML packet",
+          "found": "400/400 rules (213 right on all 8 fields), 3,200 fields: 2969 ok, 11 wrong, 87 missing, 133 contestable; 0 anchor failures; bilingual pass (R. v. Daoust): 304 agree, 85 diverge-shared-meaning, 11 diverge-escalate. 11 wrong fields (ITA-146-1-EI dropped para. 12(1)(z) carve-out; ITA-146-8.1 'breakdown' vs 'as a result of marriage or common-law partnership'; surplus defLinks on ITA-146-5.1, ITA-146.01-1-EXW, ITA-207.01-1-QI; 6 s. 146.3 definition rules naming a person instead of 'the Act'), 87 missing fields (mostly in-block defLinks plus 3 missing override edges on ITA-146.3-1.1/1.4/207.01-1-QI and 1 missing condition on ITA-207.01-1-ADV para. (c)), 133 contestable findings, and 11 bilingual escalations (including disjoint plan types in ss. 207.01(8)(c)/(12)(d) EN RRIF/RRSP vs FR REEE/REEI, opposite acquisition timing in s. 204 qualified investment EN 'after' vs FR 'avant', FHSA s. 146.6(12) FR 'rentier' & loan termination, s. 146.1(7.2)(a) opposite-direction substituted plan, and s. 146/146.3 spouse/citation/date divergences).",
+          "artifact": "verifications/ita-registered-plans/anthropic-claude-fable-5-2-2026-12-11.md",
+          "notChecked": [
+            "External ITA provisions outside ss. 146-146.6, 198-204.3, 207.01-207.07 (e.g. ss. 108(1), 118.6(1), 146.5, 147.1, 147.5, 248(1))",
+            "Income Tax Regulations prescribing amounts, factors, qualified investments, and conditions",
+            "Case law and CRA administrative guidance on registered plans",
+            "No Lean files or rule encodings were modified by this verification run"
           ]
         }
       ],
