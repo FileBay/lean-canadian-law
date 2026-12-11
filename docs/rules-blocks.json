@@ -664,6 +664,22 @@
             "versions after the pinned date",
             "whether this run is cross-family (writer model family not recorded in registry)"
           ]
+        },
+        {
+          "layer": "second-reading",
+          "who": "independent blind bilingual lawyer agent (Google Gemini 4 Hydrogen (High), with isolated Gemini Pro escalation advisor on 16 hard/borderline provisions); filed as second-reading because drafter model family is unrecorded on main (qualifies as cross-family-judge if ita-sred was not drafted by Google Gemini)",
+          "date": "2026-12-10",
+          "sourceVersion": "Income Tax Act (I-3.3) as consolidated 2026-10-30 (lims pit-date 2026-06-18, current-date 2026-10-29), src-data/laws-lois-xml snapshot 855cdfc (2026-11-16), English and French",
+          "scope": "60 of 60 rules, 480 of 480 fields (kind, actor, statement, conditions, amounts, formula, overrides, defLinks), English and French, with verbatim XML anchor verification (0 failures)",
+          "found": "14 of 60 rules ok on all 8 fields (370 ok, 13 wrong, 56 missing, 41 contestable; 0 anchor failures). Bilingual pass (all 60 rules): 51 agree, 8 diverge-shared-meaning, 1 diverge-escalate. Confirms headline EN/FR statutory contradiction on ITA-127.1-2-01 (both FR A(a) and C(a) read '(sauf une dépense en capital)'), ITA-127-9-TS Canadian-PE scope divergence under R. v. Daoust, ITA-127-13 s. 127(16) chapeau scope discrepancy, and upstream FR XML truncations at 37(1)(e)(i) and 127(9) QE (c). Wrong findings: ITA-37-1 statement, ITA-37-1-1 overrides (targetEncoded=false on 37(8)(c)), ITA-37-6 overrides (Pattern 15 missed second deeming), ITA-37-8 statement (calls (a)(ii)(B) current-only despite capital (B)(III)), ITA-37-9 actor and statement, ITA-127-9-SAB statement ('0.1 factor') and amounts (s. 127(11.1)), ITA-127-9-ITC statement ((a.3)/(a.4)) and conditions (truncated (l)/(m) proviso), ITA-127-13 statement (omits (c)(iii)(A)(II) and (c)(iii)(B)), and ITA-127.1-2-RITC / ITA-127.1-2-01 statements (drop current-year s. 127(5) deductions and s. 127.1(3) carve-out). Additional missing overrides/defLinks/conditions/amounts, gap call for unencoded s. 127(10.23) gate, and 69 cell-level comparisons against the prior bilingual run recorded in the summary. No rules were modified by this run.",
+          "artifact": "verifications/ita-sred/google-gemini-4-hydrogen-2026-12-10.json and verifications/ita-sred/google-gemini-4-hydrogen-2026-12-10.md",
+          "notChecked": [
+            "case law",
+            "guidance divergence",
+            "provisions outside the closure",
+            "versions after the pinned date",
+            "whether this run is cross-family (drafter model family not recorded in docs/rules-blocks.json)"
+          ]
         }
       ],
       "dependsOn": [],
