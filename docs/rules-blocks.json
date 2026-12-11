@@ -1526,6 +1526,21 @@
             "provisions outside the closure",
             "versions after the pinned date"
           ]
+        },
+        {
+          "layer": "cross-family-judge",
+          "who": "lawyer agent, four independent blind bilingual (EN/FR) sittings (rules 1-58, 59-116, 117-174, and 175-231), Google Gemini (contributed run, djennings016); cross-family against Muse drafter",
+          "date": "2026-12-11",
+          "sourceVersion": "Canada Pension Plan (C-8), Justice Canada XML snapshot 855cdfc (lims:pit-date 2024-12-17, current-date 2026-10-19), English and French",
+          "scope": "231 of 231 rules, 1,848 of 1,848 fields (kind, actor, statement, conditions, amounts, formula, overrides, defLinks), full EN and FR bilingual pass (R. v. Daoust); Layer 0-2 tools re-run",
+          "found": "174 of 231 rules ok on all 8 fields (1,784 ok, 12 wrong, 41 missing, 11 contestable of 1,848 fields; 0 anchor failures). Key wrong findings: CPP-4.1E ('under this Part' vs 'under this Act'), CPP-13-1B (hallucinated 'or dying' and 'despite' as exception), CPP-17B/17.1B ('despite' as exception), CPP-21.01-2 (fabricated 0/1 literal in amounts), CPP-24-2.2 (wrong actor), CPP-25-4 (overbroad judicial access-order trigger), CPP-27.3 (edge note cites 26.1(3) instead of 26.1(2) and statement says 'power' while kind is 'saving'), CPP-4-1/CPP-18-5 (surplus defLinks). Also flagged silently dropped live s. 23(4.1) and unencoded ss. 25(8)-(10). Bilingual pass (231/231): 228 agree, 3 diverge-escalate (CPP-27.2-1, CPP-30-5, CPP-38-4.1). No rule was changed by this run.",
+          "artifact": "verifications/cpp-contributions/google-gemini-4-neon-2026-12-11.md and verifications/cpp-contributions/google-gemini-4-neon-2026-12-11.json",
+          "notChecked": [
+            "case law: outside the packet by design",
+            "guidance divergence: CRA / ESDC administrative guidance was not consulted",
+            "provisions outside the closure: CPP Parts II-III (cpp-retirement, cpp-disability, cpp-survivor-death, cpp-adjustments-admin), CPP Regulations, Québec Pension Plan, and external statutes (Income Tax Act, BIA, CCAA, Statistics Act)",
+            "versions after the pinned date (lims:pit-date 2024-12-17)"
+          ]
         }
       ],
       "dependsOn": [],
