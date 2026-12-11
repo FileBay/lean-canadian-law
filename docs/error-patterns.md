@@ -349,3 +349,22 @@ mechanical form. Formula checks read operators and literals rather
 than variable names, and a prose gloss can mask the mismatch; the
 second reading checks formula variable names, conditions, and
 statements directly against both English and French texts.
+### 27. A statutory exclusion dropped from a parallel branch
+
+A parenthetical exclusion repeated across parallel branches of a
+definition or multi-limb rule is preserved in the first branch and
+dropped from a later parallel branch, silently widening the second
+branch beyond both official texts. Instance: Income Tax Act
+s. 146(1) `"earned income"` (`ITA-146-1-EI`, Finding #273, fixed in
+PR #286). Inclusion `(a)` (resident employment/business/property
+income) retained `"(other than an amount described in paragraph
+12(1)(z))"` (`"sauf un montant visé à l’alinéa 12(1)z)"`), while
+Inclusion `(c)` (non-resident Canadian employment/business income)
+dropped the same `paragraph 12(1)(z)` carve-out, exposing amateur
+athlete trust payments already included under Inclusion `(b.2)` to
+double counting. Check: no complete mechanical form; section-level
+accounting passes because the excluded citation already appears in
+the earlier branch. Second-reading checks compare every parallel
+branch (resident vs. non-resident, spouse vs. dependant, earlier vs.
+later paragraph) individually against both official texts for
+repeated parenthetical carve-outs (`"other than..."` / `"sauf..."`).
