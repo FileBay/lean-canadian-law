@@ -2444,9 +2444,9 @@ DATA += [
       "on or after the date of the bankruptcy, (b) an eligible financial "
       "contract, or (c) a collective agreement. Eligible financial contract "
       "and collective agreement (s. 2) are not encoded.",
-      ["Not assignable by nature, or arising under a post-bankruptcy "
-       "agreement, an eligible financial contract or a collective agreement "
-       "(any)"],
+      ["Not assignable by nature, or arising under an agreement entered into "
+       "on or after the date of the bankruptcy, an eligible financial contract "
+       "or a collective agreement (any)"],
       "does not apply in respect of rights and obligations that are not "
       "assignable by reason of their nature or that arise under",
       [E("exception", "84.1(1)", "does not apply in respect of rights and "
