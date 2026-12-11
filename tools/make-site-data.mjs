@@ -136,6 +136,17 @@ const claims = (issues || []).filter(i => !i.pull_request && /^Claim:/i.test(i.t
   const m = i.title.match(/Claim:\s*`?([a-z0-9-]+)`?/i);
   return { number: i.number, block: m ? m[1] : null, author: i.user.login, avatar: i.user.avatar_url, createdAt: i.created_at.slice(0, 10), url: i.html_url };
 }).filter(c => c.block);
+// Lift claims, recognized the same way as block claims: the lift
+// claim template (.github/ISSUE_TEMPLATE/lift-claim.md) files an
+// issue titled "Lift: <block-id>" with the lift-claim label, so the
+// title carries the block and the author is the claimant. The first
+// open lift claim naming a block holds it, as with block claims.
+const liftClaims = (issues || []).filter(i => !i.pull_request && /^Lift:/i.test(i.title)).map(i => {
+  const m = i.title.match(/Lift:\s*`?([a-z0-9-]+)`?\s*$/i);
+  return { number: i.number, block: m ? m[1] : null, author: i.user.login, avatar: i.user.avatar_url, createdAt: i.created_at.slice(0, 10), url: i.html_url };
+}).filter(c => c.block && knownBlocks.has(c.block));
+const liftClaimByBlock = new Map();
+for (const lc of liftClaims) if (!liftClaimByBlock.has(lc.block)) liftClaimByBlock.set(lc.block, lc);
 // The summary counts a block as taken the way the site shows it: a
 // block with an open claim issue or an open pull request against it
 // is taken, even while the registry still calls it unclaimed.
@@ -147,16 +158,33 @@ blocksSummary.unclaimed = blocksSummary.total - blocksSummary.done - blocksSumma
 
 // --- federal picture (Design Plan Stage 1): the four layers the site
 // shows for the federal jurisdiction, computed from results/counts.json
-// and docs/rules-blocks.json only, per docs/federal-picture.schema.json.
+// and docs/rules-blocks.json, per docs/federal-picture.schema.json.
 // A block's stage comes from the overlay in tools/federal-picture.json,
 // never from the registry: the registry does not gain a stage field, so
 // block pull requests cannot conflict with it. A block with no overlay
-// entry is prose-encoded, the starting stage of every block.
+// entry is prose-encoded, the starting stage of every block. A block's
+// lift claim state comes from the open lift claim issues above, the
+// same source the block claims come from.
 let stageOverlay = {};
 try { stageOverlay = readJson("tools/federal-picture.json").blockStages || {}; } catch { /* no overlay file: every block is prose-encoded */ }
 const stageOf = b => stageOverlay[b.id] || "prose-encoded";
 const blockStages = {};
 for (const b of blocks) blockStages[b.id] = stageOf(b);
+// Lift state per block, for the Layer 3 cards: a block at a lifted
+// stage reports lifted even if a lift claim still stands open against
+// it; a block with an open lift claim reports claimed, with the
+// claimant and the issue; every other block is unclaimed.
+const liftedStage = s => s === "logic-lifted" || s === "bilingual-m3-verified";
+const blockLiftClaims = {};
+for (const b of blocks) {
+  const lc = liftClaimByBlock.get(b.id) || null;
+  blockLiftClaims[b.id] = {
+    state: liftedStage(stageOf(b)) ? "lifted" : lc ? "claimed" : "unclaimed",
+    claimant: lc ? lc.author : null,
+    issue: lc ? lc.number : null,
+  };
+}
+const blocksLiftClaimed = blocks.filter(b => b.status === "done" && !liftedStage(stageOf(b)) && liftClaimByBlock.has(b.id)).length;
 const stageCount = s => blocks.filter(b => stageOf(b) === s).length;
 const proofCount = layer => blocks.reduce((n, b) => n + (b.verifications || []).filter(v => v.layer === layer).length, 0);
 const federalPicture = {
@@ -178,6 +206,7 @@ const federalPicture = {
     coverage: { blocksDone: blocksSummary.done, blocksTotal: blocksSummary.total },
     lifting: {
       blocksLifted: stageCount("logic-lifted") + stageCount("bilingual-m3-verified"),
+      blocksLiftClaimed,
       bilingualVerified: stageCount("bilingual-m3-verified"),
     },
     coherence: {
@@ -192,6 +221,7 @@ const federalPicture = {
     },
   },
   blockStages,
+  blockLiftClaims,
 };
 const submissions = { counts: { open: open.length, unreviewed: open.filter(p => !p.stewardReviewed).length, reviewed: open.filter(p => p.stewardReviewed).length, mergedRecent: mergedRecent.length, openClaims: claims.length }, open, mergedRecent, claims };
 
