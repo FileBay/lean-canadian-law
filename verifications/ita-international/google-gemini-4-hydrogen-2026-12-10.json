@@ -861,7 +861,7 @@
         },
         "overrides": {
           "verdict": "missing",
-          "anchor": "the definitions eligible group entity , excluded entity and fixed interest commercial trust in subsection 18.2(1) and section 18.21 do not apply in computing the non-resident person's income.",
+          "anchor": "in subsection 18.2(1) and section 18.21 do not apply in computing the non-resident person's income.",
           "reason": "Carries 212(1) exception and Part I saving, but omits paragraph (e)'s explicit 'do not apply' exception edges targeting s. 18.2(1) definitions and s. 18.21 (as well as s. 149 and ss. 118-118.9 exclusions in (a)/(d) and 'as though' deemings in (a)-(c))."
         },
         "defLinks": {
@@ -1355,7 +1355,7 @@
         },
         "overrides": {
           "verdict": "missing",
-          "anchor": "but for subsection 56(4.1) and sections 74.1 to 75 of this Act and section 74 of the Income Tax Act , chapter 148 of the Revised Statutes of Canada, 1952",
+          "anchor": "but for subsection 56(4.1) and sections 74.1 to 75 of this Act and section 74 of the Income Tax Act",
           "reason": "Encodes only clause 95(2)(f.11)(ii)(D) exception; omits counterfactual 'but for' override edges for s. 56(4.1), ss. 74.1-75, and 1952 Act s. 74 in (a), (b)(ii), and FR (b)(i)."
         },
         "defLinks": {
@@ -1382,7 +1382,7 @@
         {
           "question": "Under s. 92(1)(b)(i), does the ACB deduction include attributed-FAPI 'but for' s. 91(2)/(4) deductions per FR (matching (a) and (b)(ii) symmetry), or only amounts actually deducted by the taxpayer per EN (R. v. Daoust Step 1 vs Step 2)?",
           "readingA": "Literal EN narrower reading: only amounts actually deducted by the taxpayer under ss. 91(2) or (4) are deducted from ACB under (b)(i). Anchor: '(i) any amount deducted by the taxpayer under subsection 91(2) or (4), and'.",
-          "readingB": "Purposive/FR symmetric reading: includes amounts deductible for a year or any preceding year but for ss. 56(4.1), 74.1-75, and 1952 Act s. 74, avoiding unreduced phantom ACB additions matching (a). Anchor: '(i) toute somme qui est déduite par le contribuable, en application des paragraphes 91(2) ou (4), dans le calcul de son revenu pour une année ou pour une année d'imposition antérieure (ou qui aurait été déductible par lui en l'absence du paragraphe 56(4.1) et des articles 74.1 à 75 de la présente loi et de l'article 74 de la Loi de l'impôt sur le revenu , chapitre 148 des Statuts revisés du Canada de 1952)'.",
+          "readingB": "Purposive/FR symmetric reading: includes amounts deductible for a year or any preceding year but for ss. 56(4.1), 74.1-75, and 1952 Act s. 74, avoiding unreduced phantom ACB additions matching (a). Anchor: '(i) toute somme qui est déduite par le contribuable, en application des paragraphes 91(2) ou (4), dans le calcul de son revenu pour une année ou pour une année d'imposition antérieure (ou qui aurait été déductible par lui en l'absence du paragraphe 56(4.1) et des articles 74.1 à 75 de la présente loi et de l'article 74 de la'.",
           "whatTurnsOnIt": "Whether a taxpayer whose FAPI inclusion was attributed to a family member under ss. 56(4.1)/74.1-75 gets an asymmetrical ACB increase under (a) without the offsetting FAT deduction reduction under (b)(i)."
         }
       ],
@@ -1857,7 +1857,7 @@
         },
         "formula": {
           "verdict": "contestable",
-          "anchor": "an amount equal to the total of (a) an amount equal to such portion of the dividend as is prescribed to have been paid out of the exempt surplus, as defined by regulation (in this Part referred to as \"exempt surplus\") of the affiliate, (d) an amount equal to such portion of the dividend as is prescribed to have been paid out of the pre-acquisition surplus of the affiliate,",
+          "anchor": "(a) an amount equal to such portion of the dividend as is prescribed to have been paid out of the exempt surplus, as defined by regulation (in this Part referred to as \"exempt surplus\") of the affiliate,",
           "reason": "Leaves formula: null without marking prose formula debt, whereas (a)+(d) is directly expressible as add(var('exemptSurplusDiv'), var('preAcqSurplusDiv')) consistently with siblings (a.1), (b), and (c). Also combines two non-contiguous paragraphs '113(1)(a),(d)' and quotes only (a)."
         },
         "overrides": {
