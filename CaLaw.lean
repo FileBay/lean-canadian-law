@@ -9,6 +9,7 @@ import CaLaw.Rules.NonRefundableCreditsProperties
 import CaLaw.Rules.CsfaForgivenessRecovery
 import CaLaw.Rules.CsfaRepayment
 import CaLaw.Rules.GstHstCredit
+import CaLaw.Rules.GstHstCreditProperties
 import CaLaw.Rules.CorpBasics
 import CaLaw.Rules.CorpBasicsProperties
 import CaLaw.Rules.OasGis
