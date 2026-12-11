@@ -6,9 +6,9 @@ Two marked sections, nothing else is touched:
   the rules block counts, from docs/rules-blocks.json.
 - Between <!-- provinces:start --> and <!-- provinces:end -->:
   the provinces and territories table, from
-  docs/jurisdictions-status.json. A row links when its repo exists
-  on GitHub is not checked here; a row links when its status is
-  not "Not started", matching the README's own rule.
+  docs/jurisdictions-status.json. The repo_exists field controls
+  whether a row contains a GitHub link; status tracks the jurisdiction
+  build state.
 
 Run by .github/workflows/readme-status.yml on changes to either
 source file, daily, and on demand. Idempotent: running it on an

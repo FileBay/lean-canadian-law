@@ -685,8 +685,9 @@ The block plan in ROADMAP.md is the working list. The Design Plan in docs/design
 ## Provinces and territories
 
 The same work, one public repo per jurisdiction, in this order.
-This repo is the federal layer. A row links once its repo exists;
-the table is updated as each jurisdiction lands.
+This repo is the federal layer. Repo links appear once public repos
+exist; status reflects the current build state. Quebec requires
+permission before a repo can be published.
 
 <!-- provinces:start -->
 | Jurisdiction | Repo | Status |
