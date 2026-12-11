@@ -211,7 +211,7 @@
       "scope": "ss. 122.6 to 122.64, closed over the definitions they use",
       "status": "done",
       "title": "Canada Child Benefit",
-      "updated": "2026-12-10",
+      "updated": "2026-12-11",
       "verifications": [
         {
           "layer": "second-reading",
@@ -226,6 +226,21 @@
             "guidance divergence",
             "provisions outside the closure",
             "versions after the pinned date"
+          ]
+        },
+        {
+          "layer": "cross-family-judge",
+          "who": "@muzammilrahimi (Anthropic Claude Fable 5.2)",
+          "date": "2026-12-11",
+          "sourceVersion": "laws-lois-xml 855cdfc (I-3.3 EN/FR pit-date 2026-06-18)",
+          "scope": "57 of 57 rules, 456 of 456 fields (kind, actor, statement, conditions, amounts, formula, overrides, defLinks), each non-ok verdict mechanically anchored to a verbatim substring of the official EN or FR XML packet",
+          "found": "57/57 rules (39 right on all 8 fields), 456 fields: 437 ok, 2 wrong, 0 missing, 17 contestable; 0 anchor failures; bilingual pass (R. v. Daoust): 51 agree, 6 diverge-shared-meaning, 0 diverge-escalate. 2 wrong fields (ITA-122.61-1-A and ITA-122.61-1-M formulas use bare subtraction E-Q / N-O instead of s. 257-floored excess, yielding negative amounts at high incomes even though their own statements note s. 257 nil-flooring), 0 missing, and 17 contestable findings (10 missing indirect defLinks to death-of-child deeming rules ITA-122.62-9/10 on Q-MID/Q-HIGH/1.2 rules, ITA-122.6-EI para. (i) saving edge, ITA-122.61-6 variable reuse & replacement edge, ITA-122.62-5B/6B bankruptcy links, ITA-122.63-2/3 actor).",
+          "artifact": "verifications/ita-ccb/anthropic-claude-fable-5-2-2026-12-11.md",
+          "notChecked": [
+            "Income Tax Regulations and federal-provincial child benefit agreements referenced by s. 122.63",
+            "External ITA provisions outside ss. 122.6-122.63, 252(1)/(2)(a), 257 and external Acts (IRPA, Indian Act, CSA Act, FAA, FOAEAA)",
+            "Case law and CRA administrative guidance on shared custody and eligible-individual status",
+            "No Lean files or rule encodings were modified by this verification run"
           ]
         }
       ],
