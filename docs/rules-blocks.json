@@ -440,7 +440,24 @@
       "status": "done",
       "title": "Registered plans",
       "updated": "2026-12-10",
-      "verifications": [],
+      "verifications": [
+        {
+          "layer": "second-reading",
+          "who": "lawyer agent, five independent blind bilingual (EN/FR) sittings (80 rules each, 400 rules total), Google Gemini (contributed run, djennings016); filed as second-reading because docs/rules-blocks.json does not record the drafter's model family (if not drafted by Google Gemini, qualifies as cross-family-judge)",
+          "date": "2026-12-10",
+          "sourceVersion": "Income Tax Act (I-3.3), Justice Canada XML snapshot 855cdfc (lims:pit-date 2026-06-18, current-date 2026-10-29), English and French",
+          "scope": "400 of 400 rules, 3,200 of 3,200 fields (kind, actor, statement, conditions, amounts, formula, overrides, defLinks), full EN and FR bilingual pass (R. v. Daoust); Layer 0-2 tools re-run",
+          "found": "322 of 400 rules ok on all 8 fields (3,120 ok, 3 wrong, 71 missing, 6 contestable of 3,200 fields; 0 anchor failures). Findings by field: defLinks 3 wrong (surplus links on ITA-146-5.1, ITA-146.01-1-EXW, ITA-207.01-1-QI, pattern #19) and 70 missing (pattern #17); overrides 1 missing (ITA-207.01-1-QI second reading-in deeming, pattern #15) and 4 contestable (ITA-146.3-1.1, 1.3, 1.4, ITA-207.062, pattern #18); statement 1 contestable (ITA-146.3-1-DB EN/FR scope); conditions 1 contestable (ITA-146.6-12 EN/FR divergence); kind/actor/amounts/formula all 400/400 ok (60/60 typed formulas verified exact across EN & FR). Bilingual pass (400/400): 386 agree, 14 diverge-escalate (including s. 146(5.1)(a)(iv), s. 146(5.21), s. 146.1(1) EAP, s. 146.3(1) ANN/DB, s. 146.6(12), s. 204 QI, s. 207.01(8)(c)/(12)(d), and s. 207.07(1.1)(b)). No rule was changed by this run.",
+          "artifact": "verifications/ita-registered-plans/google-gemini-4-neon-2026-12-10.md and verifications/ita-registered-plans/google-gemini-4-neon-2026-12-10.json",
+          "notChecked": [
+            "case law: outside the packet by design",
+            "guidance divergence: CRA administrative guidance and folios were not consulted",
+            "provisions outside the closure: external ITA provisions (ss. 104(27), 108(1), 118.6(1), 146.5(1), 147.1(1), 147.5(1), 248(1), etc.) and Income Tax Regulations (e.g. s. 7308 prescribed factors)",
+            "versions after the pinned date (lims:pit-date 2026-06-18)",
+            "whether this run is cross-family: docs/rules-blocks.json does not record the drafter's model family"
+          ]
+        }
+      ],
       "dependsOn": [],
       "comparators": "run-with-findings",
       "comparatorsNote": "tools/comparators.py over the 60 formula rules, English and French, 2026-12-10: 14 flags, all adjudicated against the text, none sustained as an encoding error. Eight are floor phrasings outside the tool's tables (\"the amount, if any, remaining when\" in ss. 146(7), 146.3(10) and 198(5), English and French; s. 146(5.2) French). Five are shared-text effects in s. 207.01(1), where several formula definitions share one section text (EFA-A, TPIB, UTCR-B floor flags in French; the $8,000 cap flags). One is a recorded judgement: s. 146.6(1) net RRSP-to-FHSA transfer amount reads \"the amount by which (a) exceeds (b)\" with no \"if any\" and is encoded as excess.",
