@@ -112,7 +112,11 @@ async function checksState(sha) {
   if (runs.every(r => r.conclusion === "success")) return "green";
   return "failed";
 }
-const openPrs = await get(`https://api.github.com/repos/${OWNER}/${REPO}/pulls?state=open&per_page=100`);
+// The open pull request list passed 100 items on Dec 11, 2026, so it
+// goes through getAll like the open issues list below: a single page
+// silently cut the published list to the newest 100 and every older
+// open pull request fell off the site.
+const openPrs = await getAll(`https://api.github.com/repos/${OWNER}/${REPO}/pulls?state=open&per_page=100`);
 const open = [];
 for (const pr of openPrs) {
   const comments = await get(`https://api.github.com/repos/${OWNER}/${REPO}/issues/${pr.number}/comments?per_page=100`);
