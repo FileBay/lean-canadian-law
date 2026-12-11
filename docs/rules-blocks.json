@@ -1513,7 +1513,7 @@
           "layer": "second-reading",
           "who": "independent blind bilingual (EN/FR) second reader subagent (same model family as drafter); read only results/cpp-disability-rules.json, untruncated EN and FR C-8 XML text, docs/rule-shape.md, and docs/error-patterns.md",
           "date": "2026-12-10",
-          "sourceVersion": "Canada Pension Plan (C-8), Justice Canada XML snapshot 855cdfc (lims:pit-date 2026-06-18), English and French",
+          "sourceVersion": "Canada Pension Plan (C-8), Justice Canada XML snapshot 855cdfc (lims:pit-date 2024-12-17, current-date 2026-10-19), English and French",
           "scope": "26 of 26 rules, 208 of 208 fields (kind, actor, conditions, statement/consequence, overrides, gaps, formula/amounts, bilingual/quote/defLinks)",
           "found": "19 findings (10 errors: missing onset/cessation deeming on CPP-42-2, pathway/post-2018 fixes on CPP-44-1-DIS, 25-year base contributions + post-cessation fixes on CPP-44-2/44-4, prior-year counterfactual on CPP-44-2-2, missing s. 42(2) 12-month exception edges & amounts on CPP-69/70p01, missing 12th-month retroactivity cap on CPP-74-2; 6 gaps; 3 minor), all 19 addressed before commit (s. 75(2) intentionally deferred as named gap); 7/7 typed formulas verified exact across EN and FR; 0 unaccounted items in EN/FR comparators.py.",
           "artifact": "verifications/cpp-disability/second-reading-2026-12-10.md",
