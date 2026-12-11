@@ -822,12 +822,15 @@ DATA += [
       "For a security for a debt not due until more than six months after "
       "the bankruptcy, the court may not postpone the right for more than "
       "six months unless interest arrears and defaults of more than six "
-      "months are paid or cured, then only while none recurs, and never "
-      "beyond the date the secured debt becomes payable.",
+      "months are paid or cured, and then only so long as no interest "
+      "instalment remains in arrears or default remains uncured for more "
+      "than six months, and never beyond the date the secured debt becomes "
+      "payable.",
       ["The debt does not become due until more than six months after the "
        "date of bankruptcy",
        "Longer postponement only if arrears and defaults of more than six "
-       "months are paid or cured, and only while none recurs",
+       "months are paid or cured, and only so long as no interest instalment "
+       "remains in arrears or default remains uncured for more than six months",
        "Never beyond the date the secured debt becomes payable"],
       "in the case of a security for a debt that does not become due until "
       "more than six months after the date the bankrupt became bankrupt",
