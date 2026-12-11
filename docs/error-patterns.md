@@ -241,3 +241,27 @@ reverse check groups rules by shared provision text, so a
 sibling rule carrying the correct number masks the corrupted
 one. A number check that never reads the formula is not a
 check of the computation.
+
+### 22. Statutory deductibility recast as actual claiming
+
+A statement or typed formula variable replaces the statute's
+legal eligibility test ("deductible" / "not deductible") with an
+actual-claim test ("unclaimed" / "prior deductions"). Under tax
+provisions that reduce future relief by amounts that were
+*deductible* in earlier years—whether or not the taxpayer actually
+claimed them—substituting "unclaimed" or "prior deducted" overstates
+what remains available when an earlier deduction went unclaimed, and
+a parenthetical gloss in the statement cannot cure misleading input
+names in the formula AST. Instance: Income Tax Act s. 91(4)
+(`ITA-91-4`, Finding #272), whose statement originally recast
+`"not deductible under this subsection in any previous year"`
+(`"qui n’était pas déductible ... au cours d’une année antérieure"`)
+and `"deductible under this subsection in any of the 5 immediately
+preceding taxation years"` (`"montants ... qui sont déductibles"`)
+as `"unclaimed foreign accrual tax"` and `"prior s. 91(4)
+deductions"`, and whose typed formula retained `unclaimedFat` and
+`priorDeducted` until renamed on Gate 4 follow-up. Check: no
+mechanical form. Formula checks read operators and literals rather
+than variable names, and a prose gloss can mask the mismatch; the
+second reading checks formula variable names, conditions, and
+statements directly against both English and French texts.
