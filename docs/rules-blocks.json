@@ -1228,6 +1228,22 @@
             "External incorporated statutes and regulatory details",
             "Unresolved bilingual interpretations listed in the review record"
           ]
+        },
+        {
+          "layer": "second-reading",
+          "who": "lawyer agent, independent blind bilingual verification, Google Gemini (Gemini 4 Hydrogen High runner + isolated Gemini Pro statutory advisor); filed as second-reading because docs/rules-blocks.json on main does not explicitly record the drafter's model family (Google Gemini differs from the prior OpenAI GPT-6.2 Astra Codex Cloud reviewer)",
+          "date": "2026-12-10",
+          "sourceVersion": "Employment Insurance Act (E-5.6), Justice Canada XML snapshot 855cdfc65207a6906c414e09a77d7f93267c5356 (2026-11-16), lims:pit-date 2026-06-18, lims:lastAmendedDate 2026-06-18, lims:current-date 2026-06-21, English and French",
+          "scope": "329 of 329 rules, 2632 of 2632 fields (kind, actor, statement, conditions, amounts, formula, overrides, defLinks), English and French, blind to prior reasoning; all non-ok verdicts mechanically anchored to verbatim XML substrings (0 anchor failures)",
+          "found": "2588 ok, 7 wrong (EI-102-4 statement; EI-96-8-7, EI-96-8-91, EI-96-8-94 formula and amounts), 25 missing (14 conditions including EI-86-21C/D BIA carve-out and EI-2-MIN/66.1/66.2/82.1/87/88.4/96.8.4/96.8.5/96.11/107; 8 defLinks: EI-2-OVERPAY missing EI-2-BENEFITS plus 7 s. 85-assessment rules missing EI-85-1B; 3 overrides: EI-86-21B/C/D missing s. 86(2.1) BIA notwithstanding chapeau), 12 contestable (EI-77-3 kind; EI-88-4A/B, EI-105, EI-107 statement; EI-96-8-9/8-93/8-96 formula; EI-82-1-SUCCESSOR, EI-83-3, EI-86-21A, EI-106-6 overrides), plus 7 escalations (6 bilingual EN/FR divergences + 1 cross-subsection $1,000 cap). Bilingual pass: 312 agree, 8 diverge-shared-meaning, 9 diverge-escalate. No rules edited.",
+          "artifact": "verifications/ei-premiums-earnings/google-gemini-4-hydrogen-2026-12-10.md and verifications/ei-premiums-earnings/google-gemini-4-hydrogen-2026-12-10.json",
+          "notChecked": [
+            "French version: Checked across all 329 encoded rules (312 agree, 8 diverge-shared-meaning, 9 diverge-escalate); French texts of provisions outside the closure were not checked.",
+            "case law: Outside the packet by design.",
+            "guidance divergence: Not checked (CRA payroll guides, rulings folios, and EI premium reduction administrative guidance outside the packet).",
+            "provisions outside the closure: External statutes and unencoded EI provisions recorded in per-rule gapCalls (EI Act ss. 4, 5, 12(3), 23.1-23.3, 38, 39, 47(2), 55, 59, 61-63, 65.1, 126, Parts II/VII/VII.1; ITA ss. 160, 161(11), 167, 190(1), 220(3.1), 221.1, 223, 224-224.3, 227(9.1)/(10), 227.1(2)-(7), 248(7)/(11); BIA ss. 69(1), 69.1(1), 81.1, 81.2; CCAA s. 11.09; Criminal Code s. 2; DESDA ss. 28(4), 28.1, 28.2, Part 5; FAA s. 155.1; Federal Courts Act; Service Fees Act; Tax Court of Canada Act s. 20(1.1)(h.1); Unemployment Insurance Act / 1971 s. 79; and EI Regulations).",
+            "versions after the pinned date: Not checked (lims:pit-date 2026-06-18, lims:current-date 2026-06-21)."
+          ]
         }
       ],
       "dependsOn": [],
