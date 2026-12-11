@@ -1,5 +1,5 @@
 {
-  "note": "One line per jurisdiction. The README table is generated from this file. repo_exists records whether the public GitHub repository existed when this inventory was checked; status records its build state. Update both when a jurisdiction changes.",
+  "note": "One line per jurisdiction. The README table is generated from this file. repo_exists records public GitHub repository existence checked against repository metadata on checked_at; status reflects each jurisdiction's results/status.json and current run state. Update both when a jurisdiction changes.",
   "checked_at": "2026-12-11",
   "jurisdictions": [
     {
