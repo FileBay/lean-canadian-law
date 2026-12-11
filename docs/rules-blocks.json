@@ -1669,7 +1669,7 @@
       "scope": "Part III (ss. 19-26): the Allowance for a pensioner's spouse or common-law partner and the Allowance for the Survivor, their age windows and income tests",
       "status": "done",
       "title": "The Allowance",
-      "updated": "2026-12-10",
+      "updated": "2026-12-11",
       "verifications": [
         {
           "artifact": "second-reading verdict files (three sittings, A: s. 2 and s. 22(1) definitions; B: ss. 19 to 21; C: ss. 21.1 to 26), adjudicated in the block's fix cycle",
@@ -1731,6 +1731,21 @@
             "provisions outside the closure: OAS Parts I, II, and IV (oas-pension, oas-gis, oas-general-recovery), OAS Regulations, and external statutes (Income Tax Act, CCRA, Prisons and Reformatories Act, Citizenship Act, IRPA)",
             "versions after the pinned date (lims:pit-date 2026-06-18)",
             "whether this run is cross-family: docs/rules-blocks.json does not record the drafter's model family"
+          ]
+        },
+        {
+          "layer": "second-reading",
+          "who": "@muzammilrahimi (Anthropic Claude Fable 5.2)",
+          "date": "2026-12-11",
+          "sourceVersion": "laws-lois-xml 855cdfc (O-9 EN/FR pit-date 2025-10-01)",
+          "scope": "127 of 127 rules, 1,016 of 1,016 fields (kind, actor, statement, conditions, amounts, formula, overrides, defLinks), each non-ok verdict mechanically anchored to a verbatim substring of the official EN or FR XML packet",
+          "found": "127/127 rules (101 right on all 8 fields), 1,016 fields: 989 ok, 0 wrong, 3 missing, 24 contestable; 0 anchor failures; bilingual pass (R. v. Daoust): 66 agree, 61 diverge-shared-meaning, 0 diverge-escalate. 0 wrong fields, 3 missing fields (OAS-22.1-4 overrides missing replacement edges to 22.1(1)-(3); OAS-22-1-INC and OAS-24-1B missing defLinks to OAS-2-BEN), and 24 contestable findings (including OAS-2-INC prose deductions, OAS-19-4/21-4 positive conditions on prohibitions, OAS-19-6.2/21-9.1 'this paragraph' reference, OAS-22.1-1/2/3 July-Sept 2011 printed A vs later quarters, OAS-22.1-1-C/2-C/3-C s. 22 base calendar year scope, OAS-21.1-2A saving kind, and OAS-24-2 EN-only 'forthwith in writing').",
+          "artifact": "verifications/oas-allowance/anthropic-claude-fable-5-2-2026-12-11.md",
+          "notChecked": [
+            "Old Age Security Act Parts I, II, and IV (pension, GIS, general/repayment) and OAS Regulations",
+            "Not-in-force provisions excluded from the slice (ss. 26.01, 26.02, and the second s. 24)",
+            "Case law and Service Canada administrative guidance",
+            "No Lean files or rule encodings were modified by this verification run"
           ]
         }
       ],
