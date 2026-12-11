@@ -441,7 +441,7 @@
       "scope": "s. 38(a.1) to (c), with a typed-formula extension of pilot-ita's s. 38(a) (not redone); s. 39(1) and (1.1); s. 40(1)(a), (a)(iii) and (b), 40(1.1), 40(2)(a), (b) (principal residence), (c) and (g); s. 41; s. 46(1) and (5); the core s. 54 definitions (adjusted cost base, capital property, listed personal property, personal-use property, principal residence, proceeds of disposition, superficial loss); s. 54.1; closed over s. 248(1) in part and s. 257. Split from the former block ita-capital-gains (ss. 38 to 55) at landing, per Steward's decision on PR #78 and docs/block-sizing.md",
       "status": "done",
       "title": "Capital gains core and the principal residence",
-      "updated": "2026-12-10",
+      "updated": "2026-12-11",
       "verifications": [
         {
           "layer": "second-reading",
@@ -472,6 +472,21 @@
             "provisions outside the closure: unencoded sibling sub-blocks (ita-capital-gains-dispositions, ita-capital-gains-acb, ita-capital-gains-definitions) and external referenced sections (ss. 3, 13, 39(9)-(10), 40(1.2)-(1.4), 45(2)-(3), 50, 53, 55, 66, 70, 79, 84, 84.1, 85, 87, 88, 95(1), 104, 108, 110.1, 110.6, 118.1, 118.3, 122(3), 125(7), 131, 132, 138.1, 142.4, 142.5, 144-149.1, 212.1, 212.2, 249, 251, 251.1, 252, 256(5.1), Income Tax Regulations, Cultural Property Export and Import Act)",
             "versions after the pinned date (lims:pit-date 2026-06-18)",
             "whether this run is cross-family: docs/rules-blocks.json does not record the drafter's model family"
+          ]
+        },
+        {
+          "layer": "second-reading",
+          "who": "@muzammilrahimi (Anthropic Claude Fable 5.2)",
+          "date": "2026-12-11",
+          "sourceVersion": "laws-lois-xml 855cdfc (I-3.3 EN/FR pit-date 2026-06-18)",
+          "scope": "46 of 46 rules, 368 of 368 fields (kind, actor, statement, conditions, amounts, formula, overrides, defLinks), each non-ok verdict mechanically anchored to a verbatim substring of the official EN or FR XML packet",
+          "found": "46/46 rules (35 right on all 8 fields), 368 fields: 357 ok, 0 wrong, 2 missing, 9 contestable; 0 anchor failures; bilingual pass (R. v. Daoust): 35 agree, 10 diverge-shared-meaning, 1 diverge-escalate. 0 wrong fields, 2 missing in-block defLinks (ITA-38-A3 missing ITA-38-A1 and ITA-38-AF; ITA-40-1A3 missing ITA-40-1A), 9 contestable findings (including ITA-40-2C unfloored bare subtraction on a 'gain', ITA-39-1.1B/C asymmetric defLinks, ITA-54-PR/POD conditions, ITA-54-ACB defLink to ITA-248-DISP, ITA-40-1B missing s. 40(1) chapeau edge, ITA-54.1-1 targetEncoded on deeming edge, and ITA-248-TNG s. 248(1) entry omitted from filtered packet), and 1 bilingual escalation (ITA-54.1-2 s. 54.1(2) 40 km test differs between EN workplace-distance comparison and FR grammar).",
+          "artifact": "verifications/ita-capital-gains-core/anthropic-claude-fable-5-2-2026-12-11.md",
+          "notChecked": [
+            "s. 248(1) definition entry for 'taxable net gain from dispositions of listed personal property' (ITA-248-TNG), omitted from the filtered s. 248(1) XML packet",
+            "Capital gains sub-blocks outside ita-capital-gains-core (ita-capital-gains-dispositions, ita-capital-gains-acb, ita-capital-gains-definitions)",
+            "External ITA provisions (ss. 13, 53, 95(1), 249, 251, 251.1, 252) and Income Tax Regulations",
+            "No Lean files or rule encodings were modified by this verification run"
           ]
         }
       ],
