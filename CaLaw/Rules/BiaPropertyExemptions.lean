@@ -2653,7 +2653,7 @@ def rule_BIA_84_1_3 : Rule :=
     kind := .exemption,
     actor := "the Act",
     statement := "The assignment power does not apply to rights and obligations not assignable by their nature, or arising under (a) an agreement made on or after the date of the bankruptcy, (b) an eligible financial contract, or (c) a collective agreement. Eligible financial contract and collective agreement (s. 2) are not encoded.",
-    conditions := ["Not assignable by nature, or arising under a post-bankruptcy agreement, an eligible financial contract or a collective agreement (any)"],
+    conditions := ["Not assignable by nature, or arising under an agreement entered into on or after the date of the bankruptcy, an eligible financial contract or a collective agreement (any)"],
     overrides := [
       { kind := .exception, target := "84.1(1)", targetEncoded := true, words := "does not apply in respect of rights and obligations that are not assignable by reason of their nature", note := "" },
     ],
