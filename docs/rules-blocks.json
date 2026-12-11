@@ -1550,7 +1550,23 @@
       "status": "done",
       "title": "Repayment: interest and deferral",
       "updated": "2026-12-10",
-      "verifications": [],
+      "verifications": [
+        {
+          "artifact": "verifications/csfa-repayment/google-gemini-4-hydrogen-2026-12-10.md and verifications/csfa-repayment/google-gemini-4-hydrogen-2026-12-10.json",
+          "date": "2026-12-10",
+          "found": "35 of 39 rules ok on all 8 fields (307 ok, 2 wrong, 2 missing, 1 contestable of 312 fields; 0 anchor failures). Findings: CSFA-7-1.1 overrides wrong (forGreaterCertainty edge targets preserved liability rather than encoded '7(1)'); CSFA-7-2 defLinks missing (Pattern 17: s. 2(2) defined term 'period of studies' / 'période d’études' omitted from block definitions and defLinks); CSFA-9-2 statement missing (anaphors unresolved and para. 15(1)(k.2) gap unnamed) and conditions wrong (condition 2 circular, omits para. 15(1)(k.2) borrower qualification); CSFA-9.2-2 kind contestable (Escalation #1: applicationGate vs definition). Bilingual pass (39/39): 36 agree, 3 diverge-shared-meaning (ss. 8(1), 8(2), 9.3(b) EN 'no amount ... is required to be paid' vs FR 'peut être différé' resolved under R. v. Daoust). 36 rule-level gap calls; Design Plan v2 prose-conditions debt noted. No rules were edited by this run.",
+          "layer": "cross-family-judge",
+          "notChecked": [
+            "case law: outside the packet by design",
+            "guidance divergence: outside the packet (no CSFA administrative guidance consulted)",
+            "provisions outside the closure: CSFA ss. 3-6.5, 10-19.1, 20, CSFA Regulations (s. 2(2) definitions, para. 15(1)(j)/(k.1)-(k.3), s. 9.2 conditions/effective day, Repayment Assistance Plan), Bank Act, Privacy Act s. 3, Canada Student Loans Act, and Budget Implementation Act, 2019, No. 1 s. 325 / former s. 7(1)(a)-(b)",
+            "versions after the pinned date (lims:pit-date 2026-03-26)"
+          ],
+          "scope": "39 of 39 rules, 312 of 312 fields (kind, actor, statement, conditions, amounts, formula, overrides, defLinks), full EN and FR bilingual pass (R. v. Daoust); Layer 0-2 checks clean",
+          "sourceVersion": "Canada Student Financial Assistance Act (S-22.7), lims:pit-date 2026-03-26, lims:lastAmendedDate 2026-03-26, lims:current-date 2026-03-31, src-data/laws-lois-xml snapshot 855cdfc (Laws Site Update 2026-11-16), English and French",
+          "who": "independent lawyer agent, Google Gemini (Gemini 4 Hydrogen High runner; Gemini Pro isolated advisor on escalated statutory calls), blind to prior runs' raw verdicts; drafter recorded on main as Cursor Grok 4.7 (xAI)"
+        }
+      ],
       "dependsOn": [
         "csfa-loans"
       ]
