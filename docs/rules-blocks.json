@@ -307,7 +307,11 @@
           ]
         }
       ],
-      "dependsOn": []
+      "dependsOn": [],
+      "boundary": "suite-passing",
+      "comparators": "run-with-findings",
+      "properties": "proved",
+      "propertiesNote": "CaLaw/Rules/GstHstCreditProperties.lean proves 26 full-range constructive properties (floors, phase-in and dependant monotonicity, phase-out antitonicity, printed quarterly caps $81.25 and $169.75, 1.25% quarterly / 5% annual M1 clawback bounds, and s. 122.5(3.01) shared-custody midpoint bounds) over s. 122.5(3), (3.005), (3.01), and (1); ss. 122.5(3.001)-(3.004) omitted pending Finding #342 / PR #343. Boundary suite: tests/boundary/BoundaryGstHstCredit.lean (410 theorems over 25 formula rules)."
     },
     {
       "act": "Income Tax Act (I-3.3)",
