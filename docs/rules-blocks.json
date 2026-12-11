@@ -1238,6 +1238,22 @@
             "Case law and Service Canada / Commission administrative guidance on special benefits",
             "No Lean files or rule encodings were modified by this verification run"
           ]
+        },
+        {
+          "layer": "second-reading",
+          "who": "lawyer agent (independent blind bilingual judge, Google Gemini — Gemini 4 Hydrogen High runner + isolated Gemini Pro statutory advisor for hard/borderline calls; filed as second-reading because the drafter's model family is not recorded in ei-special-benefits on main, qualifying as cross-family-judge if not drafted by Google Gemini)",
+          "date": "2026-12-10",
+          "sourceVersion": "Employment Insurance Act (E-5.6), Justice Canada XML snapshot 855cdfc (lims:pit-date 2026-06-18, lims:lastAmendedDate 2026-06-18, lims:current-date 2026-06-21), English and French",
+          "scope": "35 of 35 rules, 280 of 280 fields (kind, actor, statement, conditions, amounts, formula, overrides, defLinks), English and French, each non-ok verdict anchored to a verbatim substring of the official XML (0 anchor failures)",
+          "found": "8 of 35 rules ok on all 8 fields (220 ok, 7 wrong, 20 missing, 33 contestable of 280 fields; 0 anchor failures). 7 wrong: EIA-23.1-5 kind (applicationGate vs conditional period-substitution definition/duty) and overrides (subjectTo reverses override direction onto 23.1(2)/23.1(4)); EIA-23-FIRST kind (duty vs definition/prohibition) and actor (both claimants vs the Act); EIA-23.1-8 statement (cites s. 23.1(8.1) instead of s. 23.1(9) for failure-to-agree); EIA-23.1-2 statement (falsely claims ss. 10(4)/(5) are encoded in ei-regular-benefits); EIA-23.3-8 actor (a claimant vs the Commission). 20 missing: 10 overrides omitting unencoded subsections within 'subject to' scope (ss. 12(4.2)-(4.5), 12(5)-(8), 22(4)/(7), 23(3)-(3.5)/(4.1)/(4.11)/(5)-(6), 23.1(3)/(4.1)/(6)-(10), 23.2(5)/(9)-(11), 23.3(4)-(5)/(7)/(9)) and 10 intra-block defLinks (Pattern 17). 33 contestable: 4 kind, 2 actor, 6 statement, 11 conditions, 2 amounts (35/61 absent from s. 23(4) text), 5 formula (35/61 and parent2Weeks=0 on EIA-23-4-STD/EXT; omitted 'any remaining weeks' / 'qu'il reste à verser' on EIA-23.1-8/23.2-8/23.3-6), 3 overrides. 4 escalations, 44 gapCalls; bilingual pass (35/35): 32 agree, 3 diverge-shared-meaning, 0 diverge-escalate; comparators.py 14 week-count C1 flags adjudicated as domain-unit mismatch; accounting.py (without --vars) 0 unaccounted items. Disagrees with prior second reading on EIA-23.1-5, EIA-23-FIRST, EIA-23.1-2, EIA-23.1-8, EIA-23.3-8, all 5 typed formulas, 10 overrides, and 10 defLinks. No rule was changed by this run.",
+          "artifact": "verifications/ei-special-benefits/google-gemini-4-hydrogen-2026-12-10.md and verifications/ei-special-benefits/google-gemini-4-hydrogen-2026-12-10.json",
+          "notChecked": [
+            "French version: checked across all 35 encoded rules (32 agree, 3 diverge-shared-meaning, 0 diverge-escalate); French texts of unencoded provisions outside the closure were not checked",
+            "case law",
+            "guidance divergence",
+            "provisions outside the closure",
+            "versions after the pinned date"
+          ]
         }
       ],
       "dependsOn": [
