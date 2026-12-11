@@ -1498,7 +1498,8 @@
       "dependsOn": [],
       "comparators": "run-with-findings",
       "boundary": "suite-passing",
-      "properties": "limits-recorded"
+      "properties": "proved",
+      "propertiesNote": "77 constructive full-range Lean 4 kernel proofs in CaLaw/Rules/CppContributionsProperties.lean covering all 26 typed formulas (guided by Machinery M2 tools/candidate_invariants.py, preserving all 5 original theorems and closing the recorded self-employed monotonicity gap): maximum contributory earnings (s. 16); employee and employer base, first additional, and second additional contributions (ss. 8-9: caps, monotonicity, antitonicity, employer/employee parity, zero below YMPE, and YAMPE-YMPE tier ceiling); self-employed base, first additional, and second additional contributions (s. 10: full-range monotonicity in cse and aggExDed, antitonicity in salary/provincial offsets, caps, and zero below YMPE); overpayment (s. 8(3)) and excess-payment deemed non-deduction (s. 21.01(2)); prorated provincial remainders (ss. 8(6)-(11)); monthly prorations (ss. 13(1)(a), 17(a), 17.1(a), 19(a)); YAMPE 2024/2025 ordering and dominance (s. 18.1(1)) and fixed $3,500 YBE (s. 20(2)); instalments and farmer/fisher limitation (ss. 33(2)-(3), 34(3)); plus UsesOnly variable isolation. Variable-division ratio provisions (ss. 8(2), 8(4), 8(5), 8(8), 8(9), 15, 15.1, 15.2) remain prose in CppContributions."
     },
     {
       "act": "Canada Pension Plan (C-8)",
