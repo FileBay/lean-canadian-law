@@ -1644,7 +1644,7 @@
       "scope": "Part IV (ss. 26.1 to the end of the Act): administration, appeals, and repayment of amounts paid in error. The recovery tax on higher-income pensioners is imposed by the Income Tax Act (s. 180.2) and stays with the Income Tax Act family, not this block",
       "status": "done",
       "title": "General provisions and repayment",
-      "updated": "2026-12-10",
+      "updated": "2026-12-11",
       "verifications": [
         {
           "layer": "second-reading",
@@ -1659,6 +1659,21 @@
             "guidance divergence",
             "provisions outside the closure",
             "versions after the pinned date"
+          ]
+        },
+        {
+          "layer": "cross-family-judge",
+          "who": "@muzammilrahimi (Anthropic Claude Fable 5.2)",
+          "date": "2026-12-11",
+          "sourceVersion": "laws-lois-xml 855cdfc (O-9 EN/FR pit-date 2025-10-01)",
+          "scope": "120 of 120 rules, 960 of 960 fields (kind, actor, statement, conditions, amounts, formula, overrides, defLinks), each non-ok verdict mechanically anchored to a verbatim substring of the official EN or FR XML packet",
+          "found": "120/120 rules (108 right on all 8 fields), 960 fields: 948 ok, 0 wrong, 3 missing, 9 contestable; 0 anchor failures; bilingual pass (R. v. Daoust): 68 agree, 52 diverge-shared-meaning, 0 diverge-escalate. 0 wrong fields, 3 missing in-block defLinks (OGR-26.1B missing link to OGR-26.1A deemed application date; OGR-37-2.1 and OGR-37-2.2 missing links to OGR-37-2/2.01/2.02 debt rules), and 9 contestable findings (bilingual/structural tensions including OGR-28.1-4 EN/FR incapacity timing, OGR-37-2.3A EN 'shall be registered' vs FR 'peut être enregistré', OGR-38-1 FR scope qualifier, OGR-44-1 EN/FR 'knowingly' scope, OGR-31-4/33-2/41-1 kind questions, OGR-39-1.1 defLink, and OGR-44.2-11 editorial note).",
+          "artifact": "verifications/oas-general-recovery/anthropic-claude-fable-5-2-2026-12-11.md",
+          "notChecked": [
+            "Old Age Security Act Parts I-III (pension, GIS, allowance) and OAS Regulations",
+            "OAS recovery tax formula in ITA s. 180.2 (outside Part IV of the Old Age Security Act)",
+            "External statutes referenced in Part IV (DESDA, Tax Court of Canada Act, Federal Courts Act, FAA, Interpretation Act, Criminal Code, Citizenship Act, IRPA, CCRA, Statistics Act)",
+            "No Lean files or rule encodings were modified by this verification run"
           ]
         }
       ],
