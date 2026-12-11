@@ -689,11 +689,11 @@ def rule_ITA_146_8_92 : Rule :=
     sectionLabel := "146",
     kind := .permission,
     actor := "an annuitant under a registered retirement savings plan",
-    statement := "If the annuitant dies before maturity of the plan, there may be deducted in computing the annuitant's income for the year of death an amount not exceeding A - B, determined after all amounts payable out of or under the plan have been paid. A is the total of (a) the amount deemed by subsection (8.8) to have been received as a benefit, (b) amounts, other than those in (c), received after the death by a taxpayer as a benefit and included in income because of subsection (8), and (c) a tax-paid amount in respect of the plan. B is the total of all amounts paid out of or under the plan after the death. The formula as written is not floored at zero.",
+    statement := "If the annuitant dies before maturity of the plan, there may be deducted in computing the annuitant's income for the year of death an amount not exceeding A - B, determined after all amounts payable out of or under the plan have been paid. A is the total of (a) the amount deemed by subsection (8.8) to have been received as a benefit, (b) amounts, other than those in (c), received after the death by a taxpayer as a benefit and included in income because of subsection (8), and (c) a tax-paid amount in respect of the plan. B is the total of all amounts paid out of or under the plan after the death. The formula result is floored at zero by section 257.",
     conditions := ["The annuitant under a registered retirement savings plan dies before the maturity of the plan", "The amount is determined after all amounts payable out of or under the plan have been paid", "A is the total of all amounts each of which is (a) the amount deemed by subsection (8.8) to have been received by the annuitant as a benefit out of or under the plan, (b) an amount (other than an amount described in paragraph (c)) received, after the death of the annuitant, by a taxpayer as a benefit out of or under the plan and included, because of subsection (8), in computing the taxpayer's income, or (c) a tax-paid amount in respect of the plan", "B is the total of all amounts paid out of or under the plan after the death of the annuitant"],
     overrides := [],
     quote := "there may be deducted in computing the annuitant’s income for the taxation year in which the annuitant dies an amount not exceeding the amount determined, after all amounts payable out of or under the plan have been paid, by the formula",
-    formula := some (Expr.sub (Expr.var "totalDeemedAndTaxedBenefitsAfterDeath") (Expr.var "totalPaidOutAfterDeath")),
+    formula := some (Expr.excess (Expr.var "totalDeemedAndTaxedBenefitsAfterDeath") (Expr.var "totalPaidOutAfterDeath")),
     amounts := [],
     defLinks := ["ITA-146-1-RRSP", "ITA-146-1-ANN", "ITA-146-1-BEN", "ITA-146-1-TPA", "ITA-146-1-MAT"] }
 
@@ -3031,11 +3031,11 @@ def rule_ITA_146_3_6_3 : Rule :=
     sectionLabel := "146.3",
     kind := .permission,
     actor := "the last annuitant under a registered retirement income fund",
-    statement := "If the last annuitant under a registered retirement income fund dies, there may be deducted in computing the annuitant's income for the year of death an amount not exceeding A - B, determined after all amounts payable out of or under the fund have been paid. A is the total of the amount deemed received under subsection (6), amounts (other than tax-paid amounts) received by a taxpayer after the death and included under subsection (5), and tax-paid amounts in respect of the fund; B is the total of all amounts paid out of or under the fund after the death.",
+    statement := "If the last annuitant under a registered retirement income fund dies, there may be deducted in computing the annuitant's income for the year of death an amount not exceeding A - B, determined after all amounts payable out of or under the fund have been paid. A is the total of the amount deemed received under subsection (6), amounts (other than tax-paid amounts) received by a taxpayer after the death and included under subsection (5), and tax-paid amounts in respect of the fund; B is the total of all amounts paid out of or under the fund after the death. The formula result is floored at zero by section 257.",
     conditions := ["The last annuitant under a registered retirement income fund dies", "The amount is determined after all amounts payable out of or under the fund have been paid", "A is the total of all amounts each of which is (a) the amount deemed by subsection (6) to have been received by the annuitant out of or under the fund, (b) an amount (other than one described in (c)) received, after the death, by a taxpayer out of or under the fund and included, because of subsection (5), in computing the taxpayer's income, or (c) an amount that would, if the fund were a registered retirement savings plan, be a tax-paid amount in respect of the fund", "B is the total of all amounts paid out of or under the fund after the death of the annuitant"],
     overrides := [],
     quote := "there may be deducted in computing the annuitant’s income for the taxation year in which the annuitant dies an amount not exceeding the amount determined, after all amounts payable out of or under the fund have been paid, by the formula A – B",
-    formula := some (Expr.sub (Expr.var "totalDeemedAndIncludedAndTaxPaidAmounts") (Expr.var "totalPaidOutOfFundAfterDeath")),
+    formula := some (Expr.excess (Expr.var "totalDeemedAndIncludedAndTaxPaidAmounts") (Expr.var "totalPaidOutOfFundAfterDeath")),
     amounts := [],
     defLinks := ["ITA-146.3-1-RRIF", "ITA-146.3-1-ANN", "ITA-146-1-TPA"] }
 
@@ -3505,11 +3505,11 @@ def rule_ITA_146_2_9_C : Rule :=
     sectionLabel := "146.2",
     kind := .duty,
     actor := "a trust governed by an arrangement that ceased to be a TFSA because of the holder’s death",
-    statement := "In computing the trust’s income for its first taxation year, if any, that begins after the exemption-end time, there is included D − E − F. D is the fair market value of all the trust’s property at the exemption-end time (the text reads “the sum of” that value and the total of all payments out of the trust after the holder’s death and at or before that time). E is the sum of the total of the B amounts in paragraph (b) and the total of all amounts included in a taxpayer’s income under paragraph (b) in respect of the trust. F is the fair market value of all the trust’s property immediately before the holder’s death.",
+    statement := "In computing the trust’s income for its first taxation year, if any, that begins after the exemption-end time, there is included D − E − F. D is the fair market value of all the trust’s property at the exemption-end time (the text reads “the sum of” that value and the total of all payments out of the trust after the holder’s death and at or before that time). E is the sum of the total of the B amounts in paragraph (b) and the total of all amounts included in a taxpayer’s income under paragraph (b) in respect of the trust. F is the fair market value of all the trust’s property immediately before the holder’s death. The formula result is floored at zero by section 257.",
     conditions := ["An arrangement that governs a trust ceases to be a TFSA because of the death of the holder", "The trust has a first taxation year that begins after the exemption-end time"],
     overrides := [],
     quote := "there shall be included in computing the trust’s income for its first taxation year, if any, that begins after the exemption-end time the amount determined by the formula D − E − F",
-    formula := some (Expr.sub (Expr.sub (Expr.add (Expr.var "trustPropertyValueAtExemptionEnd") (Expr.var "paymentsAfterDeathToExemptionEnd")) (Expr.add (Expr.var "totalExemptContributionsDesignatedUnderB") (Expr.var "totalIncludedUnderParagraphB"))) (Expr.var "trustPropertyValueBeforeHolderDeath")),
+    formula := some (Expr.excess (Expr.add (Expr.var "trustPropertyValueAtExemptionEnd") (Expr.var "paymentsAfterDeathToExemptionEnd")) (Expr.add (Expr.add (Expr.var "totalExemptContributionsDesignatedUnderB") (Expr.var "totalIncludedUnderParagraphB")) (Expr.var "trustPropertyValueBeforeHolderDeath"))),
     amounts := [],
     defLinks := ["ITA-146.2-9-EET", "ITA-146.2-1-HOLDER"] }
 
@@ -3870,11 +3870,11 @@ def rule_ITA_146_6_5 : Rule :=
     sectionLabel := "146.6",
     kind := .permission,
     actor := "a taxpayer",
-    statement := "In computing a taxpayer’s income for a taxation year there may be deducted an amount not exceeding the lesser of (a) A − B, where A is the total of the taxpayer’s annual FHSA limits for the year and each preceding taxation year and B is the total of the amounts deducted under this subsection for preceding years, and (b) the amount by which $40,000 exceeds the total of B and the taxpayer’s net RRSP-to-FHSA transfer amount at the end of the year. The formula states the ceiling on the deduction.",
+    statement := "In computing a taxpayer’s income for a taxation year there may be deducted an amount not exceeding the lesser of (a) A − B, where A is the total of the taxpayer’s annual FHSA limits for the year and each preceding taxation year and B is the total of the amounts deducted under this subsection for preceding years, and (b) the amount by which $40,000 exceeds the total of B and the taxpayer’s net RRSP-to-FHSA transfer amount at the end of the year. The formula states the ceiling on the deduction. The formula in paragraph (a) is floored at zero by section 257.",
     conditions := ["The amount deducted does not exceed the lesser of (a) A − B and (b) the amount by which $40,000 exceeds the total of B and the net RRSP-to-FHSA transfer amount at the end of the year"],
     overrides := [],
     quote := "There may be deducted in computing a taxpayer’s income for a taxation year an amount not exceeding the lesser of",
-    formula := some (Expr.lesser (Expr.sub (Expr.var "totalAnnualFhsaLimits") (Expr.var "totalFhsaDeductionsForPrecedingYears")) (Expr.excess (Expr.lit ⟨40000, 1⟩) (Expr.add (Expr.var "totalFhsaDeductionsForPrecedingYears") (Expr.var "netRrspToFhsaTransferAmount")))),
+    formula := some (Expr.lesser (Expr.excess (Expr.var "totalAnnualFhsaLimits") (Expr.var "totalFhsaDeductionsForPrecedingYears")) (Expr.excess (Expr.lit ⟨40000, 1⟩) (Expr.add (Expr.var "totalFhsaDeductionsForPrecedingYears") (Expr.var "netRrspToFhsaTransferAmount")))),
     amounts := [],
     defLinks := ["ITA-146.6-1-AFL", "ITA-146.6-1-NRFTA"] }
 
@@ -3991,11 +3991,11 @@ def rule_ITA_146_6_12 : Rule :=
     sectionLabel := "146.6",
     kind := .permission,
     actor := "the holder of the relevant FHSA",
-    statement := "If in a taxation year a property described in subsection (11) ceases to be used as security for a loan, there may be deducted, in computing the holder’s income for the year, A − B. A is the amount included under subsection (11) in computing the holder’s income because the property was used as security. B is the net loss (exclusive of interest payments by the trust) the trust sustained in consequence of using the property, or permitting it to be used, as security and not as a result of a change in its fair market value. Bilingual divergence (R. v. Daoust escalation): EN triggers when property ceases to be used as security for a loan and grants the deduction to the FHSA holder, whereas official FR I-3.3.xml triggers when the loan ceases to exist (\"un prêt pour lequel une fiducie régie par un CELIAPP a utilisé ou a permis que soient utilisés des biens de la fiducie comme garantie cesse d’exister\") and grants the deduction to \"le rentier en vertu du régime\" (annuitant).",
+    statement := "If in a taxation year a property described in subsection (11) ceases to be used as security for a loan, there may be deducted, in computing the holder’s income for the year, A − B. A is the amount included under subsection (11) in computing the holder’s income because the property was used as security. B is the net loss (exclusive of interest payments by the trust) the trust sustained in consequence of using the property, or permitting it to be used, as security and not as a result of a change in its fair market value. Bilingual divergence (R. v. Daoust escalation): EN triggers when property ceases to be used as security for a loan and grants the deduction to the FHSA holder, whereas official FR I-3.3.xml triggers when the loan ceases to exist (\"un prêt pour lequel une fiducie régie par un CELIAPP a utilisé ou a permis que soient utilisés des biens de la fiducie comme garantie cesse d’exister\") and grants the deduction to \"le rentier en vertu du régime\" (annuitant). The formula result is floored at zero by section 257.",
     conditions := ["In the taxation year a property described in subsection (11) ceases to be used as security for a loan"],
     overrides := [],
     quote := "there may be deducted, in computing the income of the holder of the relevant FHSA for the taxation year, an amount equal to the amount determined by the formula",
-    formula := some (Expr.sub (Expr.var "amountIncludedUnderSubsection11") (Expr.var "netLossSustainedByTrust")),
+    formula := some (Expr.excess (Expr.var "amountIncludedUnderSubsection11") (Expr.var "netLossSustainedByTrust")),
     amounts := [],
     defLinks := ["ITA-146.6-1-HOLDER", "ITA-146.6-1-FHSA"] }
 
@@ -4771,11 +4771,11 @@ def rule_ITA_204_2_1_2 : Rule :=
     sectionLabel := "204.2",
     kind := .definition,
     actor := "the Act",
-    statement := "For the purposes of subsection 204.2(1.1) and the description of K in paragraph 204.2(1.3)(a), the \"undeducted RRSP premiums\" of an individual at any time in a taxation year is H + I - J. H is nil for taxation years ending before 1992, and for later years the excess of the prior year's undeducted RRSP premiums over the amounts deducted in or before that year or contributed by an employer to a pooled registered pension plan. I is the total of premiums paid, gifts made and employer PRPP contributions in the year before that time, less the listed exclusions. J is the excess of the total received from plans and included in income (and the amounts under subsections 146.01(4) to (6) and 146.02(4) to (6)) over the amount deducted under paragraph 60(l). H and I carry their branches and listed exclusions in their input variables; J is typed.",
+    statement := "For the purposes of subsection 204.2(1.1) and the description of K in paragraph 204.2(1.3)(a), the \"undeducted RRSP premiums\" of an individual at any time in a taxation year is H + I - J. H is nil for taxation years ending before 1992, and for later years the excess of the prior year's undeducted RRSP premiums over the amounts deducted in or before that year or contributed by an employer to a pooled registered pension plan. I is the total of premiums paid, gifts made and employer PRPP contributions in the year before that time, less the listed exclusions. J is the excess of the total received from plans and included in income (and the amounts under subsections 146.01(4) to (6) and 146.02(4) to (6)) over the amount deducted under paragraph 60(l). H and I carry their branches and listed exclusions in their input variables; J is typed. The formula result is floored at zero by section 257.",
     conditions := ["For the purposes of subsection 204.2(1.1) and the description of K in paragraph 204.2(1.3)(a)", "H is nil for taxation years ending before 1992"],
     overrides := [],
     quote := "the amount of undeducted RRSP premiums of an individual at any time in a taxation year is the amount determined by the formula H + I - J",
-    formula := some (Expr.sub (Expr.add (Expr.var "priorYearCarryH") (Expr.var "premiumsPaidAndGiftsI")) (Expr.excess (Expr.var "receiptsIncludedInIncome") (Expr.var "amountDeductedUnder60l"))),
+    formula := some (Expr.excess (Expr.add (Expr.var "priorYearCarryH") (Expr.var "premiumsPaidAndGiftsI")) (Expr.excess (Expr.var "receiptsIncludedInIncome") (Expr.var "amountDeductedUnder60l"))),
     amounts := [],
     defLinks := ["ITA-146-1-PREM", "ITA-146-1-ANN", "ITA-146-1-RRSP", "ITA-146.3-1-RRIF"] }
 
@@ -5068,11 +5068,11 @@ def rule_ITA_207_01_1_EFA_A : Rule :=
     sectionLabel := "207.01",
     kind := .definition,
     actor := "the Act",
-    statement := "Paragraph (a) of the definition excess FHSA amount: the amount is A + B + C - D - E - F, where D is the lesser of $8,000 plus the adjusted FHSA carryforward amount and $40,000 less G. Each of A, B, C, E, F, G and the adjusted carryforward is a variable defined in the text of the definition: A is the prior-year excess FHSA amount (nil if the maximum participation period had not started in the preceding year); B is contributions in the year to the time; C is transfers in under paragraph 146(16)(a.2); the carryforward is the FHSA carryforward computed as if certain subsection 146.6(6) inclusions had been designated; G is the total FHSA deductions for preceding years on the stated suppositions; E is designated amounts and subsection 146.6(6) inclusions in the year before the time; F is earlier subsection 146.6(6) inclusions that did not reduce an earlier excess. The formula is not floored at zero in the text. Paragraph (b), the Minister's lower amount, is not part of this formula.",
+    statement := "Paragraph (a) of the definition excess FHSA amount: the amount is A + B + C - D - E - F, where D is the lesser of $8,000 plus the adjusted FHSA carryforward amount and $40,000 less G. Each of A, B, C, E, F, G and the adjusted carryforward is a variable defined in the text of the definition: A is the prior-year excess FHSA amount (nil if the maximum participation period had not started in the preceding year); B is contributions in the year to the time; C is transfers in under paragraph 146(16)(a.2); the carryforward is the FHSA carryforward computed as if certain subsection 146.6(6) inclusions had been designated; G is the total FHSA deductions for preceding years on the stated suppositions; E is designated amounts and subsection 146.6(6) inclusions in the year before the time; F is earlier subsection 146.6(6) inclusions that did not reduce an earlier excess. Both the outer formula and the inner $40,000 - G formula in D(ii) are floored at zero by section 257. Paragraph (b), the Minister's lower amount, is not part of this formula.",
     conditions := ["Paragraph (a) of the definition applies unless the Minister fixes a lower amount under paragraph (b)"],
     overrides := [],
     quote := "A + B + C − D − E − F where",
-    formula := some (Expr.sub (Expr.sub (Expr.sub (Expr.add (Expr.add (Expr.var "efaPriorYearExcess") (Expr.var "efaContributions")) (Expr.var "efaTransfersIn")) (Expr.lesser (Expr.add (Expr.lit ⟨8000, 1⟩) (Expr.var "efaCarryforwardAsAdjusted")) (Expr.sub (Expr.lit ⟨40000, 1⟩) (Expr.var "efaPriorDeductionsG")))) (Expr.var "efaDesignatedAndIncluded")) (Expr.var "efaPriorInclusionsNotReducing")),
+    formula := some (Expr.excess (Expr.add (Expr.add (Expr.var "efaPriorYearExcess") (Expr.var "efaContributions")) (Expr.var "efaTransfersIn")) (Expr.add (Expr.add (Expr.lesser (Expr.add (Expr.lit ⟨8000, 1⟩) (Expr.var "efaCarryforwardAsAdjusted")) (Expr.excess (Expr.lit ⟨40000, 1⟩) (Expr.var "efaPriorDeductionsG"))) (Expr.var "efaDesignatedAndIncluded")) (Expr.var "efaPriorInclusionsNotReducing"))),
     amounts := [("FHSA annual amount in D(i)", ⟨8000, 1⟩), ("FHSA total amount in D(ii)", ⟨40000, 1⟩)],
     defLinks := ["ITA-207.01-1-EFA", "ITA-146.6-1-FHSACF", "ITA-146.6-1-NRFTA", "ITA-146.6-1-MPP"] }
 
@@ -5266,11 +5266,11 @@ def rule_ITA_207_01_1_TPIB : Rule :=
     sectionLabel := "207.01",
     kind := .definition,
     actor := "the Act",
-    statement := "Transitional prohibited investment benefit, of a controlling individual for a taxation year, means the amount determined by the formula A - B. A is the total of income (determined without reference to paragraph 82(1)(b)) earned, or capital gains realized, in the year by a trust governed by a RRIF or RRSP of the controlling individual that is reasonably attributable to a prohibited investment that is a transitional prohibited property, income earned or gains accruing after March 22, 2011. B is the total of capital losses (determined without reference to subparagraph 40(2)(g)(i) and subsection 40(3.4)) realized in the year by such a trust, attributable to such property and accruing after March 22, 2011. The formula is not floored at zero in the text.",
+    statement := "Transitional prohibited investment benefit, of a controlling individual for a taxation year, means the amount determined by the formula A - B. A is the total of income (determined without reference to paragraph 82(1)(b)) earned, or capital gains realized, in the year by a trust governed by a RRIF or RRSP of the controlling individual that is reasonably attributable to a prohibited investment that is a transitional prohibited property, income earned or gains accruing after March 22, 2011. B is the total of capital losses (determined without reference to subparagraph 40(2)(g)(i) and subsection 40(3.4)) realized in the year by such a trust, attributable to such property and accruing after March 22, 2011. The formula result is floored at zero by section 257.",
     conditions := ["A and B are measured over trusts governed by a RRIF or RRSP of the controlling individual, for property that is a prohibited investment and a transitional prohibited property for the trust", "Income earned and capital gains accruing in A count only if after March 22, 2011; capital losses in B count only if accruing after March 22, 2011"],
     overrides := [],
     quote := "transitional prohibited investment benefit , of a controlling individual for a taxation year, means the amount determined by the formula",
-    formula := some (Expr.sub (Expr.var "tpibIncomeAndGains") (Expr.var "tpibCapitalLosses")),
+    formula := some (Expr.excess (Expr.var "tpibIncomeAndGains") (Expr.var "tpibCapitalLosses")),
     amounts := [],
     defLinks := ["ITA-207.01-1-TPP", "ITA-207.01-1-PI", "ITA-207.01-1-CI", "ITA-146.3-1-RRIF", "ITA-146-1-RRSP"] }
 
@@ -6045,6 +6045,8 @@ theorem golden_fp6_fhsa_tax_12_50 : amountEq (fhsaExcessTax (d 1250)) ⟨25, 2�
 theorem combo_rrsp_2000_cushion_no_tax : amountEq (rrspExcessTax (rrspCumulativeExcess (d 27000) (d 10000) (d 15000) (d 100000) (d 0) (d 0) (d 2000) (d 0) (d 0))) (d 0) = true := by decide
 theorem combo_rrsp_one_dollar_over_cushion_taxed : amountEq (rrspExcessTax (rrspCumulativeExcess (d 27001) (d 10000) (d 15000) (d 100000) (d 0) (d 0) (d 2000) (d 0) (d 0))) ⟨1, 100⟩ = true := by decide
 theorem combo_fhsa_deduction_nil_at_lifetime_cap : amountEq (fhsaDeductionCap (d 48000) (d 40000) (d 0)) (d 0) = true := by decide
+theorem combo_fhsa_deduction_floored_by_s257 : amountEq (fhsaDeductionCap (d 8000) (d 16000) (d 0)) (d 0) = true := by decide
+theorem combo_efa_all_zero_floored_by_s257 : amountEq (evalExpr [("efaPriorYearExcess", d 0), ("efaContributions", d 0), ("efaTransfersIn", d 0), ("efaCarryforwardAsAdjusted", d 0), ("efaPriorDeductionsG", d 0), ("efaDesignatedAndIncluded", d 0), ("efaPriorInclusionsNotReducing", d 0)] (ruleFormula rule_ITA_207_01_1_EFA_A)) (d 0) = true := by decide
 
 end CaLaw.Rules.RegisteredPlans
 
