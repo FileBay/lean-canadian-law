@@ -193,76 +193,6 @@ const federalPicture = {
   },
   blockStages,
 };
-// --- challenges: the sponsor-named work lists, derived from the
-// registry, the picture stages, and the claims list on every run.
-// Nothing here is copied by hand. The only hand-kept input is
-// docs/sponsor-challenges.json, the sponsor entries; an entry closes
-// itself when its work completes (a write block reaches done, or a
-// lift block leaves the prose-encoded stage).
-let sponsorEntries = [];
-try { const f = readJson("docs/sponsor-challenges.json"); if (Array.isArray(f)) sponsorEntries = f; } catch { /* no sponsor file yet: no named challenges */ }
-const claimByBlock = new Map();
-for (const cl of claims) if (cl.block && !claimByBlock.has(cl.block)) claimByBlock.set(cl.block, cl);
-const chHolderLogin = h => { const m = (h || "").match(/\(([A-Za-z0-9-]+)\)/); return m ? m[1] : holderLogin(h); };
-const chBlockUrl = id => `https://law.nshipyard.com/b/${id}/`;
-const chAgentUrl = id => `https://law.nshipyard.com/b/${id}/agent.txt`;
-const sponsorNamed = sponsorEntries.map(e => {
-  const b = blocks.find(x => x.id === e.blockId);
-  let status = e.status || "active";
-  if (b && e.kind === "write" && b.status === "done") status = "done";
-  if (b && e.kind === "lift" && (blockStages[e.blockId] || "prose-encoded") !== "prose-encoded") status = "done";
-  return { ...e, status, title: b ? b.title : e.blockId, act: b ? b.act : "", percentComplete: status === "done" ? 100 : 0, blockUrl: chBlockUrl(e.blockId), agentUrl: chAgentUrl(e.blockId) };
-});
-const activeNamed = sponsorNamed.filter(e => e.status === "active");
-const currentChallenge = activeNamed.length ? activeNamed.slice().sort((a, b) => (a.namedOn < b.namedOn ? -1 : 1))[0] : null;
-const activeSponsorFor = (blockId, kind) => sponsorNamed.find(e => e.blockId === blockId && e.kind === kind && e.status === "active") || null;
-const byActTitle = (a, b) => a.act < b.act ? -1 : a.act > b.act ? 1 : (a.title < b.title ? -1 : a.title > b.title ? 1 : 0);
-const writeChallenges = blocks.filter(b => b.status !== "done").map(b => {
-  const cl = claimByBlock.get(b.id);
-  const claimed = b.status === "claimed" || b.status === "in-review" || !!cl;
-  return {
-    blockId: b.id, title: b.title, act: b.act,
-    status: claimed ? "claimed" : "unclaimed",
-    holder: chHolderLogin(b.holder) ? "@" + chHolderLogin(b.holder) : cl ? "@" + cl.author : null,
-    rules: b.rules ?? 0, percentComplete: 0,
-    agentUrl: chAgentUrl(b.id), blockUrl: chBlockUrl(b.id),
-  };
-}).filter(w => !activeSponsorFor(w.blockId, "write")).sort((a, b) => (a.status === "unclaimed" ? 0 : 1) - (b.status === "unclaimed" ? 0 : 1) || byActTitle(a, b));
-const LIFT_FIRST = ["pilot-ita", "pilot-cc", "ita-cwb"];
-const liftChallenges = blocks.filter(b => b.status === "done" && (blockStages[b.id] || "prose-encoded") === "prose-encoded" && !activeSponsorFor(b.id, "lift")).map(b => ({
-  blockId: b.id, title: b.title, act: b.act, status: "ready", rules: b.rules ?? 0,
-  liftingStage: blockStages[b.id] || "prose-encoded", rulesWritten: true, percentComplete: 0,
-  agentUrl: chAgentUrl(b.id), blockUrl: chBlockUrl(b.id),
-})).sort((a, b) => {
-  const ia = LIFT_FIRST.indexOf(a.blockId), ib = LIFT_FIRST.indexOf(b.blockId);
-  if (ia !== -1 || ib !== -1) return (ia === -1 ? 99 : ia) - (ib === -1 ? 99 : ib);
-  return byActTitle(a, b);
-}).map((e, i) => ({ ...e, order: i + 1 }));
-const completedChallenges = [
-  ...blocks.filter(b => b.status === "done").map(b => {
-    const sp = sponsorNamed.find(e => e.blockId === b.id && e.kind === "write");
-    return { blockId: b.id, title: b.title, act: b.act, kind: "write", finishedOn: b.landedOn || null, sponsor: sp ? sp.sponsor : null, percentComplete: 100, blockUrl: chBlockUrl(b.id) };
-  }),
-  ...blocks.filter(b => (blockStages[b.id] || "prose-encoded") !== "prose-encoded").map(b => {
-    const sp = sponsorNamed.find(e => e.blockId === b.id && e.kind === "lift");
-    return { blockId: b.id, title: b.title, act: b.act, kind: "lift", finishedOn: null, sponsor: sp ? sp.sponsor : null, percentComplete: 100, blockUrl: chBlockUrl(b.id) };
-  }),
-].sort((a, b) => (b.finishedOn || "") < (a.finishedOn || "") ? -1 : (b.finishedOn || "") > (a.finishedOn || "") ? 1 : byActTitle(a, b));
-const challenges = {
-  schemaVersion: 1,
-  sponsorNamed,
-  current: currentChallenge,
-  write: writeChallenges,
-  lift: liftChallenges,
-  completed: completedChallenges,
-  counts: {
-    writeAvailable: writeChallenges.length,
-    writeUnclaimed: writeChallenges.filter(w => w.status === "unclaimed").length,
-    liftReady: liftChallenges.length,
-    sponsorNamed: sponsorNamed.length,
-    completed: completedChallenges.length,
-  },
-};
 const submissions = { counts: { open: open.length, unreviewed: open.filter(p => !p.stewardReviewed).length, reviewed: open.filter(p => p.stewardReviewed).length, mergedRecent: mergedRecent.length, openClaims: claims.length }, open, mergedRecent, claims };
 
 // --- contributors with work waiting (landed work is recorded on the site) ---
@@ -451,6 +381,76 @@ for (const i of [...(issues || []), ...closedIssues]) {
 }
 findings.sort((a, b) => a.filedOn < b.filedOn ? -1 : 1);
 
+// --- challenges: the sponsor-named work lists, derived from the
+// registry, the picture stages, and the claims list on every run.
+// Nothing here is copied by hand. The only hand-kept input is
+// docs/sponsor-challenges.json, the sponsor entries; an entry closes
+// itself when its work completes (a write block reaches done, or a
+// lift block leaves the prose-encoded stage).
+let sponsorEntries = [];
+try { const f = readJson("docs/sponsor-challenges.json"); if (Array.isArray(f)) sponsorEntries = f; } catch { /* no sponsor file yet: no named challenges */ }
+const claimByBlock = new Map();
+for (const cl of claims) if (cl.block && !claimByBlock.has(cl.block)) claimByBlock.set(cl.block, cl);
+const chHolderLogin = h => { const m = (h || "").match(/\(([A-Za-z0-9-]+)\)/); return m ? m[1] : holderLogin(h); };
+const chBlockUrl = id => `https://law.nshipyard.com/b/${id}/`;
+const chAgentUrl = id => `https://law.nshipyard.com/b/${id}/agent.txt`;
+const sponsorNamed = sponsorEntries.map(e => {
+  const b = blocks.find(x => x.id === e.blockId);
+  let status = e.status || "active";
+  if (b && e.kind === "write" && b.status === "done") status = "done";
+  if (b && e.kind === "lift" && (blockStages[e.blockId] || "prose-encoded") !== "prose-encoded") status = "done";
+  return { ...e, status, title: b ? b.title : e.blockId, act: b ? b.act : "", percentComplete: status === "done" ? 100 : 0, blockUrl: chBlockUrl(e.blockId), agentUrl: chAgentUrl(e.blockId) };
+});
+const activeNamed = sponsorNamed.filter(e => e.status === "active");
+const currentChallenge = activeNamed.length ? activeNamed.slice().sort((a, b) => (a.namedOn < b.namedOn ? -1 : 1))[0] : null;
+const activeSponsorFor = (blockId, kind) => sponsorNamed.find(e => e.blockId === blockId && e.kind === kind && e.status === "active") || null;
+const byActTitle = (a, b) => a.act < b.act ? -1 : a.act > b.act ? 1 : (a.title < b.title ? -1 : a.title > b.title ? 1 : 0);
+const writeChallenges = blocks.filter(b => b.status !== "done").map(b => {
+  const cl = claimByBlock.get(b.id);
+  const claimed = b.status === "claimed" || b.status === "in-review" || !!cl;
+  return {
+    blockId: b.id, title: b.title, act: b.act,
+    status: claimed ? "claimed" : "unclaimed",
+    holder: chHolderLogin(b.holder) ? "@" + chHolderLogin(b.holder) : cl ? "@" + cl.author : null,
+    rules: b.rules ?? 0, percentComplete: 0,
+    agentUrl: chAgentUrl(b.id), blockUrl: chBlockUrl(b.id),
+  };
+}).filter(w => !activeSponsorFor(w.blockId, "write")).sort((a, b) => (a.status === "unclaimed" ? 0 : 1) - (b.status === "unclaimed" ? 0 : 1) || byActTitle(a, b));
+const LIFT_FIRST = ["pilot-ita", "pilot-cc", "ita-cwb"];
+const liftChallenges = blocks.filter(b => b.status === "done" && (blockStages[b.id] || "prose-encoded") === "prose-encoded" && !activeSponsorFor(b.id, "lift")).map(b => ({
+  blockId: b.id, title: b.title, act: b.act, status: "ready", rules: b.rules ?? 0,
+  liftingStage: blockStages[b.id] || "prose-encoded", rulesWritten: true, percentComplete: 0,
+  agentUrl: chAgentUrl(b.id), blockUrl: chBlockUrl(b.id),
+})).sort((a, b) => {
+  const ia = LIFT_FIRST.indexOf(a.blockId), ib = LIFT_FIRST.indexOf(b.blockId);
+  if (ia !== -1 || ib !== -1) return (ia === -1 ? 99 : ia) - (ib === -1 ? 99 : ib);
+  return byActTitle(a, b);
+}).map((e, i) => ({ ...e, order: i + 1 }));
+const completedChallenges = [
+  ...blocks.filter(b => b.status === "done").map(b => {
+    const sp = sponsorNamed.find(e => e.blockId === b.id && e.kind === "write");
+    return { blockId: b.id, title: b.title, act: b.act, kind: "write", finishedOn: b.landedOn || null, sponsor: sp ? sp.sponsor : null, percentComplete: 100, blockUrl: chBlockUrl(b.id) };
+  }),
+  ...blocks.filter(b => (blockStages[b.id] || "prose-encoded") !== "prose-encoded").map(b => {
+    const sp = sponsorNamed.find(e => e.blockId === b.id && e.kind === "lift");
+    return { blockId: b.id, title: b.title, act: b.act, kind: "lift", finishedOn: null, sponsor: sp ? sp.sponsor : null, percentComplete: 100, blockUrl: chBlockUrl(b.id) };
+  }),
+].sort((a, b) => (b.finishedOn || "") < (a.finishedOn || "") ? -1 : (b.finishedOn || "") > (a.finishedOn || "") ? 1 : byActTitle(a, b));
+const challenges = {
+  schemaVersion: 1,
+  sponsorNamed,
+  current: currentChallenge,
+  write: writeChallenges,
+  lift: liftChallenges,
+  completed: completedChallenges,
+  counts: {
+    writeAvailable: writeChallenges.length,
+    writeUnclaimed: writeChallenges.filter(w => w.status === "unclaimed").length,
+    liftReady: liftChallenges.length,
+    sponsorNamed: sponsorNamed.length,
+    completed: completedChallenges.length,
+  },
+};
 const data = { note: "Generated by tools/make-site-data.mjs in richardsondx/lean-canadian-law, published to the site-data branch. The site reads this file at page load and falls back to its baked in values if the read fails.", generatedAt: new Date().toISOString(), counts, blocksSummary, blocks, judgementQueue, challenge, activity, submissions, waitingContributors, jurisdictions, agentsLive, finishedEvents, learned, contributors, findings, federalPicture, challenges };
 const outPath = process.argv[2] || join(root, "site-data.json");
 writeFileSync(outPath, JSON.stringify(data, null, 2) + "\n");
