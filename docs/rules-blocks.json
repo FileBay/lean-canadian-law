@@ -334,6 +334,21 @@
             "provisions outside the closure",
             "versions after the pinned date"
           ]
+        },
+        {
+          "layer": "cross-family-judge",
+          "who": "independent cross-family blind bilingual judge (Google Gemini: google/gemini-4-hydrogen runner + isolated Pro statutory second reader on 39 escalated rules + actor convention; 5 sittings across 194 rules EN and FR) judging an Anthropic Claude Sonnet 5.5 (claude-sonnet-5-5) encoding",
+          "date": "2026-12-10",
+          "sourceVersion": "Income Tax Act (I-3.3) as consolidated 2026-10-30 (lims pit-date 2026-06-18, lastAmendedDate 2026-06-18, current-date 2026-10-29), EN and FR official XML in src-data/laws-lois-xml",
+          "scope": "194 of 194 rules, 1,552 of 1,552 fields (kind, actor, statement, conditions, overrides, formula, amounts, defLinks), English and French official XML, with verbatim XML anchor verification (0 failures)",
+          "found": "115 of 194 rules ok on all 8 fields (1,434 ok, 36 wrong, 6 missing, 76 contestable; 0 anchor failures). Bilingual pass (194 rules): 163 agree, 22 diverge-shared-meaning, 9 diverge-escalate (ITA-118.06-1, ITA-118.07-1-SERV, ITA-118.2-2-L, ITA-118.2-2-L1, ITA-118.2-2-L91, ITA-118.4-1-C1, ITA-118.1-1-TECO, ITA-118.1-11, ITA-118.61-2). Key confirmed defects: (1) ITA-118-1-A & ITA-118-1-B (statement/formula wrong): inner standalone algebraic formulas C+C.01-C.1 and D+D.01-D.1 are floored at nil by ITA s. 257 before adding to bpa, so unfloored sub(bpa, inc) erodes the taxpayer's bpa when inc > bpa, while 8 rules falsely state 'the statute states no floor' omitting s. 257; (2) ITA-118.1-13.2-B2 (formula/statement/conditions/actor wrong): excess(fmvOther, sub(fmvOther, nqsFmv)) algebraically cancels fmvOther to max(0, nqsFmv); (3) ITA-118.5-1-A (statement/conditions wrong): restricts subpara. (ii.2) to non-post-secondary courses; (4) ITA-118.04-1-QEXP (statement/conditions wrong): drops 'by the individual or by a qualifying relation' from (a) used-goods exclusion; (5) ITA-118.2-2-B1-DEATH (conditions wrong): incorporates contradicting non-death condition from B1; (6) ITA-118.2-2-G (conditions wrong, defLinks missing): makes attendant certification unconditional for the patient's own travel and omits ITA-118.4-2 (also missing on 118.2-2-H and 118.6-3); (7) ITA-118.3-1-U18 (statement wrong): copy-paste false 'no floor' claim despite nested excess nodes; (8) ITA-118.1-14 (conditions wrong): flips 'and' to 'or' on 85.1(1)(a)(i)-(ii); (9) ITA-118.1-15 (conditions wrong, overrides missing): carries interest saving clause as condition; (10) ITA-118.1-21 (kind wrong): exemption vs prohibition; (11) ITA-118.1-1-TECO (statement/conditions wrong, defLinks missing): truncates (c) death/trust limbs, omits ITA-118.1-1-TCG link, and misses EN 'held by the trust' vs FR 'détenu par la succession'; (12) ITA-118.91-B2 & ITA-118.95-B (overrides wrong): false resolved exception edge to 118(10) despite explicit statutory exclusion; (13) 8 substantively wrong actors (5.1 GRE, 5.2 insurer/RRSP/RRIF/TFSA after death, 8 partnership, 10/10.1 corporate 110.1/taxpayer, 13.2-B2, 14, 15). Covers two notChecked items from second-reading-2026-12-10.md: full 194-rule EN/FR pass and independent check of the 6 Pass E changed rules. Disagrees with prior google-gemini-2026-12-10.json on 183 of 1,552 fields (88.2% agreement). No rules were modified.",
+          "artifact": "verifications/ita-non-refundable-credits/google-gemini-4-hydrogen-2026-12-10.md and verifications/ita-non-refundable-credits/google-gemini-4-hydrogen-2026-12-10.json",
+          "notChecked": [
+            "case law",
+            "guidance divergence (CRA Folios / Interpretation Bulletins)",
+            "provisions outside the closure",
+            "versions after the pinned date"
+          ]
         }
       ],
       "dependsOn": []
