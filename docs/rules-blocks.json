@@ -1162,7 +1162,7 @@
       "scope": "Part I special benefits (ss. 22-23.3 area: maternity, parental, sickness, compassionate care and family caregiver benefits) and Part VIII.1 alternate access (s. 153.1)",
       "status": "done",
       "title": "Special benefits: maternity, parental, sickness and caregiving",
-      "updated": "2026-12-10",
+      "updated": "2026-12-11",
       "verifications": [
         {
           "layer": "second-reading",
@@ -1178,6 +1178,20 @@
             "Employment Insurance Regulations (SOR/96-332)",
             "case law",
             "versions after the pinned date"
+          ]
+        },
+        {
+          "layer": "second-reading",
+          "who": "@muzammilrahimi (Anthropic Claude Fable 5.2)",
+          "date": "2026-12-11",
+          "sourceVersion": "laws-lois-xml 855cdfc (E-5.6 EN/FR pit-date 2026-06-18)",
+          "scope": "35 of 35 rules, 280 of 280 fields (kind, actor, statement, conditions, amounts, formula, overrides, defLinks), each non-ok verdict mechanically anchored to a verbatim substring of the official EN or FR XML packet",
+          "found": "35/35 rules (17 right on all 8 fields), 280 fields: 255 ok, 1 wrong, 9 missing, 15 contestable; 0 anchor failures; bilingual pass (R. v. Daoust): 21 agree, 14 diverge-shared-meaning, 0 diverge-escalate. 1 wrong field (EIA-23.1-8 statement cites s. 23.1(8.1) instead of s. 23.1(9) for the failure-to-agree rule), 9 missing defLinks (EIA-12-4, EIA-12-4-01, EIA-12-4-1, EIA-22-6, EIA-23-ELECT, EIA-23-4-STD, EIA-23-4-EXT, EIA-23.2-6, EIA-23.3-8), and 15 contestable findings (including EIA-23.2-3/23.3-3 'Subject to section 12' omitting 12(4.4)/(4.5), EIA-12-4-1 targeting unmentioned '152.06', and unverified 600-hour / 55%-33% / s. 23(4.11) glosses). All 5 typed formulas verified accurate.",
+          "artifact": "verifications/ei-special-benefits/anthropic-claude-fable-5-2-2026-12-11.md",
+          "notChecked": [
+            "Employment Insurance Regulations (SOR/96-332) and unencoded Act provisions (e.g. s. 7 qualifying hours, s. 13 waiting period, s. 14 benefit rates, Part VII.1)",
+            "Case law and Service Canada / Commission administrative guidance on special benefits",
+            "No Lean files or rule encodings were modified by this verification run"
           ]
         }
       ],
