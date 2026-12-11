@@ -424,7 +424,23 @@
       "status": "done",
       "title": "Registered plans",
       "updated": "2026-12-10",
-      "verifications": [],
+      "verifications": [
+        {
+          "layer": "second-reading",
+          "who": "independent blind bilingual judge (16 sittings of 25 rules + Pro orchestrator bilingual and hard-call passes, EN and FR), Google Gemini (Gemini 4 Hydrogen runner + Gemini Pro Neon orchestrator); filed as second-reading because main records holder 'KaladinX' without a drafter model family (qualifies as cross-family-judge if ita-registered-plans was not drafted by Google Gemini)",
+          "date": "2026-12-10",
+          "sourceVersion": "Income Tax Act (I-3.3) as consolidated 2026-10-30 (lims:pit-date 2026-06-18, lims:current-date 2026-10-29), from src-data/laws-lois-xml snapshot 855cdfc (2026-11-16), English and French",
+          "scope": "400 of 400 rules, 3,200 of 3,200 fields (kind, actor, statement, conditions, amounts, formula, overrides, defLinks), English and French, with verbatim XML anchor verification (0 failures)",
+          "found": "263 of 400 rules right on all 8 fields (3,014 ok, 47 wrong, 106 missing, 33 contestable; 0 anchor failures). Defects by field: kind 2 wrong; actor 7 wrong, 2 contestable; statement 9 wrong, 1 missing, 14 contestable; conditions 1 wrong, 9 missing, 11 contestable; amounts 3 missing; formula 3 contestable; overrides 15 wrong, 3 missing, 1 contestable; defLinks 13 wrong, 90 missing, 2 contestable. Headline defects: inverted/narrowed actor fields (ITA-146.2-6.1-A/B, ITA-146.6-4-A/B, ITA-146.6-8-A/B, ITA-146.1-13), wrong kind classifications (ITA-146.1-13 power->definition, ITA-146.6-4-B definition->prohibition/exemption), narrowed/incomplete statements (ITA-146-8.1 'breakdown', ITA-146-5.1 'within 60 days', ITA-146.2-9-C D-sum, ITA-146.3-6.2 counterfactual hypotheses, ITA-207.07-2-B 3-year filing, stale 'outside this fragment' claims on 146.2-6/146.6-1-QINV/NQINV), 15 wrong and 3 missing override edges (self-targeting exceptions, reversed 146.3-2-E2, unencoded 146.6(8) and 146(12)(a) targets, dropped 146-1-QI/207.01-1-QI deeming and 146-1-EI(d)), omitted $2,000 (ITA-204.2-1.1) and 4% (ITA-204-QI), and Pattern 17/19 defLink defects (90 missing, 13 wrong incl. cross-section 146.01/146.02 direct links and surplus links). Bilingual pass (R. v. Daoust, 400 of 400 rules): 343 agree, 44 diverge-shared-meaning, 13 diverge-escalate (20 escalations total, incl. 207.01-8/12 RRIF/RRSP vs REEE/REEI, 146.6-12 property-security vs loan-existence, 204-QI after vs avant, 146.02-4 omitted décédé, 207.07-1.1 omitted ou souscripteurs, 146-5.1/5.21/22-B, 146.1-1-EAP/2.3, 146-1-RI, 146.3-1-ANN). No rules were modified by this run.",
+          "artifact": "verifications/ita-registered-plans/google-gemini-2026-12-10.md and verifications/ita-registered-plans/google-gemini-2026-12-10.json",
+          "notChecked": [
+            "Case law",
+            "Guidance divergence (CRA Folios / Interpretation Bulletins)",
+            "Provisions outside the closure (ss. 108(1), 118.3, 118.6, 146.4, 146.5, 147, 147.1, 147.3, 147.5, 248(1), 251, 252, 257, Income Tax Regulations Parts XLIX / LXXXIII / LXXXV)",
+            "Versions after the pinned consolidation date (2026-10-30; lims:pit-date 2026-06-18)"
+          ]
+        }
+      ],
       "dependsOn": [],
       "comparators": "run-with-findings",
       "comparatorsNote": "tools/comparators.py over the 60 formula rules, English and French, 2026-12-10: 14 flags, all adjudicated against the text, none sustained as an encoding error. Eight are floor phrasings outside the tool's tables (\"the amount, if any, remaining when\" in ss. 146(7), 146.3(10) and 198(5), English and French; s. 146(5.2) French). Five are shared-text effects in s. 207.01(1), where several formula definitions share one section text (EFA-A, TPIB, UTCR-B floor flags in French; the $8,000 cap flags). One is a recorded judgement: s. 146.6(1) net RRSP-to-FHSA transfer amount reads \"the amount by which (a) exceeds (b)\" with no \"if any\" and is encoded as excess.",
