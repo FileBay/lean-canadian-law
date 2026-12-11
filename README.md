@@ -696,8 +696,8 @@ permission before a repo can be published.
 | Alberta | [lean-alberta-law](https://github.com/richardsondx/lean-alberta-law) | Done |
 | British Columbia | [lean-british-columbia-law](https://github.com/richardsondx/lean-british-columbia-law) | Done |
 | Quebec | lean-quebec-law | Permission required |
-| Manitoba | [lean-manitoba-law](https://github.com/richardsondx/lean-manitoba-law) | Done |
-| Saskatchewan | [lean-saskatchewan-law](https://github.com/richardsondx/lean-saskatchewan-law) | Done |
+| Manitoba | [lean-manitoba-law](https://github.com/richardsondx/lean-manitoba-law) | Done (with notes) |
+| Saskatchewan | [lean-saskatchewan-law](https://github.com/richardsondx/lean-saskatchewan-law) | Done (with notes) |
 | Nova Scotia | lean-nova-scotia-law | Not started |
 | New Brunswick | [lean-new-brunswick-law](https://github.com/richardsondx/lean-new-brunswick-law) | Not started |
 | Newfoundland and Labrador | lean-newfoundland-law | Not started |
