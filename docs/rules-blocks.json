@@ -1816,6 +1816,21 @@
             "Provisions outside the closure (e.g. s. 2 definitions, s. 4 arm's length / related persons, ss. 3, 14.03, 16, 26, 30, 41, 68, 70(2), 73, 81.3–81.6, 84.1, 178, and provincial landlord-tenant law)",
             "Versions after the pinned consolidation date"
           ]
+        },
+        {
+          "layer": "cross-family-judge",
+          "who": "independent cross-family blind bilingual judge (all 165 rules, EN and FR): Google Gemini (Gemini 4 Hydrogen (High) runner with Gemini Pro isolated escalation on 45 hard/borderline rules) judging an Anthropic Claude (claude-opus-5-5) encoding",
+          "date": "2026-12-10",
+          "sourceVersion": "Bankruptcy and Insolvency Act (B-3), lims pit-date 2026-06-20, src-data/laws-lois-xml snapshot 855cdfc (Laws Site Update 2026-11-16), English and French",
+          "scope": "165 of 165 rules (1,320 of 1,320 fields: kind, actor, statement, conditions, amounts, formula, overrides, defLinks), English and French, every wrong, missing, and contestable verdict anchored to a verbatim substring of the official XML",
+          "found": "124 of 165 rules ok on all 8 fields (1,250 of 1,320 fields ok). 18 wrong/missing defects across 13 rules (actor wrong x5: BIA-113-2, BIA-113-3, BIA-120-6, BIA-142-4, BIA-152-4; kind wrong x2: BIA-142-4, BIA-157; conditions wrong x1: BIA-149-2-T; conditions missing x8: BIA-113-2, BIA-114-1, BIA-120-6, BIA-122-2, BIA-128-2, BIA-142-4, BIA-147-2, BIA-149-3; amounts missing x2: BIA-134, BIA-149-2-T). 52 contestable points across 31 rules (kind 13, actor 7, statement 11, conditions 6, formula 4, overrides 7, defLinks 4). Bilingual pass (R. v. Daoust): 140 agree, 20 diverge-shared-meaning, 5 diverge-escalate (ss. 106(2)(a), 106(2)(b), 106(2.1), 136(1)(e), 136(1)(f)); 6 escalations total.",
+          "artifact": "verifications/bia-claims-priorities/google-gemini-4-hydrogen-2026-12-10.json",
+          "notChecked": [
+            "case law",
+            "guidance divergence",
+            "provisions outside the closure",
+            "versions after the pinned date"
+          ]
         }
       ],
       "dependsOn": [],
