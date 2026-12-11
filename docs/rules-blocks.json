@@ -1401,7 +1401,7 @@
       "scope": "Part II disability benefits: the disabled contributor's pension and the disabled contributor's child benefit (benefits payable at s. 44), the severe and prolonged test as the Act states it, and the contribution conditions",
       "status": "done",
       "title": "Disability benefits",
-      "updated": "2026-12-10",
+      "updated": "2026-12-11",
       "verifications": [
         {
           "layer": "second-reading",
@@ -1433,6 +1433,20 @@
             "guidance divergence: none consulted",
             "provisions outside the closure: unencoded C-8 provisions (ss. 2(2), 42(1), 43, 44(5), 45, 48, 50-51.3, 55-55.3, 56(3.1)-(3.2)/(4.01)-(4.02)/(4.1)/(6), 60, 62, 65(3), 66.1, 67(4), 70.1(3)-(10), 74(3)-(3.1), 75(2), 76(3), 77, 80, 80.1, 89(1)), sibling CPP blocks, and CPP Regulations (C.R.C., c. 385)",
             "versions after the pinned date: not checked (lims:pit-date 2024-12-17)"
+          ]
+        },
+        {
+          "layer": "second-reading",
+          "who": "@muzammilrahimi (Anthropic Claude Fable 5.2)",
+          "date": "2026-12-11",
+          "sourceVersion": "laws-lois-xml 855cdfc (C-8 EN/FR pit-date 2024-12-17)",
+          "scope": "26 of 26 rules, 208 of 208 fields (kind, actor, statement, conditions, amounts, formula, overrides, defLinks), each non-ok verdict mechanically anchored to a verbatim substring of the official EN or FR XML packet",
+          "found": "26/26 rules (14 right on all 8 fields), 208 fields: 190 ok, 1 wrong, 3 missing, 14 contestable; 0 anchor failures; bilingual pass (R. v. Daoust): 16 agree, 10 diverge-shared-meaning, 0 diverge-escalate. 1 wrong field (CPP-56-5 statement describes para. (d) as 'post-1977 child-rearing months' instead of benefits payable for any month after Dec 1977 and drops the basic-exemption test), 3 missing fields (CPP-44-2 condition 'if a disability pension is payable to a contributor'; CPP-74-2 defLinks to CPP-69/CPP-70p01; CPP-76-1 defLinks to CPP-70-1/CPP-70p02), and 14 contestable findings. All typed formulas verified accurate; notable bilingual nuances in ss. 44(2)(a)(ii), 59(1)(b), and 70.01(a).",
+          "artifact": "verifications/cpp-disability/anthropic-claude-fable-5-2-2026-12-11.md",
+          "notChecked": [
+            "Canada Pension Plan Regulations (C.R.C., c. 385) and external CPP provisions outside the cpp-disability slice (e.g. ss. 44(5), 56(6), 60)",
+            "Case law and ESDC / Social Security Tribunal guidance on severe and prolonged disability",
+            "No Lean files or rule encodings were modified by this verification run"
           ]
         }
       ],
