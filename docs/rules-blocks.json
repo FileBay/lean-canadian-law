@@ -52,7 +52,7 @@
         {
           "artifact": "verifications/pilot-cc/anthropic-claude-fable-5-2-2026-12-09.md and verifications/pilot-cc/anthropic-claude-fable-5-2-2026-12-09.json",
           "date": "2026-12-09",
-          "found": "Raw verdicts: 3 wrong, 17 missing, 5 contestable of 256 fields (9.8 percent); nothing adjudicated yet. Outside defLinks, 10 fields on 10 rules: statement wrong x2 (CC-9 over-compressed paraphrase of paragraph (c); CC-46-2 drops the knowledge limit of s. 46(2)(b) and the conspiracy branch of s. 46(2)(e)), actor wrong x1 (CC-46-3 still carries 'the Act' after its kind was corrected to prohibition), conditions missing x1 (CC-21-2 omits the commission of the offence), overrides missing x1 (CC-25-3 has no edge to s. 25(1), pattern 18), overrides contestable x1 (CC-22-1 carries a concessive clause as a notwithstanding edge), kind contestable x2 (CC-8-3 permission against the s. 8(2) convention; CC-34-3 prohibition against the gate convention, pattern 13), statement contestable x2 on the bilingual pass, both escalated (CC-47-3: the French corroboration rule names high treason only; CC-22-3: English 'includes' against French 's\u2019entend de'). defLinks missing x15, one class (pattern 17 at block level; the pilot record has no defLinks field and the block names no definition gaps): 3 with the target already encoded in the slice (CC-22-1, CC-264-1, and CC-380-11 as raised by tools/accounting.py D1), 12 on unencoded s. 2 definitions. Block-level: the entry records no source version and no Layer 1 or Layer 2 artifact; the pilot's second reading sampled 10 of the 32 rules; nine subsections inside the 14 sections are neither encoded nor named; the committed slice is stale against a fresh render in its sectionLabels list only. No rule was changed by this run.",
+          "found": "Raw verdicts: 3 wrong, 17 missing, 5 contestable of 256 fields (9.8 percent); nothing adjudicated yet. Outside defLinks, 10 fields on 10 rules: statement wrong x2 (CC-9 over-compressed paraphrase of paragraph (c); CC-46-2 drops the knowledge limit of s. 46(2)(b) and the conspiracy branch of s. 46(2)(e)), actor wrong x1 (CC-46-3 still carries 'the Act' after its kind was corrected to prohibition), conditions missing x1 (CC-21-2 omits the commission of the offence), overrides missing x1 (CC-25-3 has no edge to s. 25(1), pattern 18), overrides contestable x1 (CC-22-1 carries a concessive clause as a notwithstanding edge), kind contestable x2 (CC-8-3 permission against the s. 8(2) convention; CC-34-3 prohibition against the gate convention, pattern 13), statement contestable x2 on the bilingual pass, both escalated (CC-47-3: the French corroboration rule names high treason only; CC-22-3: English 'includes' against French 's’entend de'). defLinks missing x15, one class (pattern 17 at block level; the pilot record has no defLinks field and the block names no definition gaps): 3 with the target already encoded in the slice (CC-22-1, CC-264-1, and CC-380-11 as raised by tools/accounting.py D1), 12 on unencoded s. 2 definitions. Block-level: the entry records no source version and no Layer 1 or Layer 2 artifact; the pilot's second reading sampled 10 of the 32 rules; nine subsections inside the 14 sections are neither encoded nor named; the committed slice is stale against a fresh render in its sectionLabels list only. No rule was changed by this run.",
           "layer": "second-reading",
           "notChecked": [
             "case law: no case extracts in the packet",
@@ -1306,7 +1306,7 @@
           "date": "2026-12-10",
           "sourceVersion": "Old Age Security Act (O-9), Justice Canada XML snapshot 855cdfc (2026-11-16), lims current-date 2025-10-14, point-in-time date 2025-10-01, English and French",
           "scope": "104 of 104 rules, 832 of 832 fields (kind, actor, statement, conditions, amounts, formula, overrides, defLinks), each wrong and contestable verdict anchored verbatim in EN or FR text; full bilingual pass on all 104 rules",
-          "found": "79 of 104 rules ok on every field; 803 ok, 6 wrong, 13 missing, 10 contestable across 832 fields (2.28% wrong/missing rate, 3.49% raw non-ok rate). Wrong (6): 3 bare-subtraction formulas missing floor matching FR 'l'exc\u00e9dent sur' (OAS-12-1-SINGLE, OAS-12-1-COUPLE, OAS-12-5.1), OAS-11-2 kind/actor (applicationGate/the Act vs prohibition/the Crown), OAS-15-8 kind (saving outside documented 7 kinds in rule-shape.md). Missing (13): 5 untyped formula rules (OAS-2-SQF, OAS-12-2, OAS-12-3, OAS-13, OAS-18), 4 replacement/displacement override edges (OAS-12.1-2.1, OAS-12.1-3, OAS-14-1.01, OAS-15-2.1), 1 defLink (OAS-12.1-2.1 topupA), 3 condition details (OAS-2-INCOME-D para. 126(1)(b), OAS-2-INCOME para. (c)(iii) carve-outs, OAS-17 late-approval trigger). Contestable (10): 4 hard-coded 2011 A literals in s. 12.1 formulas + 6 bilingual readings. 7 bilingual escalations (OAS-11-7, OAS-12-1-COUPLE, OAS-13, OAS-14-6, OAS-15-2, OAS-16-2, OAS-18 including EN s. 18(b) counterfactual inversion vs FR 'le moins-per\u00e7u'); 47 gap calls. No rules were changed by this run.",
+          "found": "79 of 104 rules ok on every field; 803 ok, 6 wrong, 13 missing, 10 contestable across 832 fields (2.28% wrong/missing rate, 3.49% raw non-ok rate). Wrong (6): 3 bare-subtraction formulas missing floor matching FR 'l'excédent sur' (OAS-12-1-SINGLE, OAS-12-1-COUPLE, OAS-12-5.1), OAS-11-2 kind/actor (applicationGate/the Act vs prohibition/the Crown), OAS-15-8 kind (saving outside documented 7 kinds in rule-shape.md). Missing (13): 5 untyped formula rules (OAS-2-SQF, OAS-12-2, OAS-12-3, OAS-13, OAS-18), 4 replacement/displacement override edges (OAS-12.1-2.1, OAS-12.1-3, OAS-14-1.01, OAS-15-2.1), 1 defLink (OAS-12.1-2.1 topupA), 3 condition details (OAS-2-INCOME-D para. 126(1)(b), OAS-2-INCOME para. (c)(iii) carve-outs, OAS-17 late-approval trigger). Contestable (10): 4 hard-coded 2011 A literals in s. 12.1 formulas + 6 bilingual readings. 7 bilingual escalations (OAS-11-7, OAS-12-1-COUPLE, OAS-13, OAS-14-6, OAS-15-2, OAS-16-2, OAS-18 including EN s. 18(b) counterfactual inversion vs FR 'le moins-perçu'); 47 gap calls. No rules were changed by this run.",
           "artifact": "verifications/oas-gis/anthropic-claude-opus-5-5-2026-12-10.md and verifications/oas-gis/anthropic-claude-opus-5-5-2026-12-10.json",
           "notChecked": [
             "case law",
@@ -1629,7 +1629,7 @@
       "scope": "Part IV (ss. 67-101.2): the property that vests in the trustee (s. 67), exempt property, preferences (s. 95) and transfers at undervalue (s. 96)",
       "status": "done",
       "title": "Property of the estate and exemptions",
-      "updated": "2026-12-10",
+      "updated": "2026-12-11",
       "verifications": [
         {
           "layer": "second-reading",
@@ -1645,6 +1645,21 @@
             "guidance divergence",
             "provisions outside the closure",
             "versions after the pinned date"
+          ]
+        },
+        {
+          "layer": "cross-family-judge",
+          "who": "@muzammilrahimi (Google Gemini)",
+          "date": "2026-12-11",
+          "sourceVersion": "laws-lois-xml 855cdfc (B-3 EN/FR pit-date 2026-06-20)",
+          "scope": "238 of 238 rules, 1,904 of 1,904 fields (kind, actor, statement, conditions, amounts, formula, overrides, defLinks), each non-ok verdict mechanically anchored to a verbatim substring of the official EN or FR XML packet",
+          "found": "238/238 rules (138 right on all 8 fields), 1,904 fields: 1757 ok, 16 wrong, 75 missing, 56 contestable; 0 anchor failures; bilingual pass (R. v. Daoust): 194 agree, 34 diverge-shared-meaning, 10 diverge-escalate. 16 wrong fields (including BIA-67-1-c-i refund-portion scope under FR, BIA-69-3/69.1-3 'becomes due' post-filing default, BIA-69.2-2/69.2-3 applicationGate-as-exemption, BIA-69.3-2-b 6-month ongoing-arrears threshold, BIA-75 registration timing, BIA-81.2-1 unresolved '81.1' edge target, BIA-81.6-1 past-participation tense, BIA-84.1-3 'on or after' boundary, BIA-95-2 overbroad inclusion of services, BIA-101-2.01/101-5 De Morgan / conjunction inversions) and 10 bilingual escalations (BIA-69-3, BIA-69.1-3, BIA-81.4-7 EN 'receiver' vs FR 'le syndic', BIA-85-1, BIA-95-3-MD, BIA-96-1, BIA-98-2, BIA-101-2.01, BIA-101-2.2, BIA-101-5.1).",
+          "artifact": "verifications/bia-property-exemptions/google-gemini-2026-12-11.md",
+          "notChecked": [
+            "Bankruptcy and Insolvency General Rules (C.R.C., c. 368) and provincial exemption/trust/personal property security statutes",
+            "External cross-referenced federal statutes (Income Tax Act, Canada Pension Plan, Employment Insurance Act, Pension Benefits Standards Act, Winding-up and Restructuring Act, Patent Act) and unencoded BIA sections (e.g. ss. 2, 4, 34, 37, 68, 121, 243-244)",
+            "Case law and OSB directives on Part IV property, stays, preferences, and transfers at undervalue",
+            "No Lean files or rule encodings were modified by this verification run"
           ]
         }
       ],
