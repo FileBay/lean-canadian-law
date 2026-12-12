@@ -18,6 +18,7 @@
 - **Escalations:** actor-bearer disputes on the three penalty rules; bilingual shared meaning on CC-214-AOE and CC-217.1.
 - **Prior-run disagreement:** the registry summary did not report the three actor fields as wrong. The two bilingual differences were recorded as defensible in the prior reading; this run leaves them contestable pending adjudication.
 - **New coverage:** French version.
+- **Jurisdiction intersections:** No CBCA or provincial Securities Act intersection was identified in this Criminal Code scope.
 
 ## Mechanical layers
 
