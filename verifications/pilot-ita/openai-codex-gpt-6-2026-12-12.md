@@ -41,7 +41,7 @@ Other gap calls and the full provision-by-provision reasons are in the raw verdi
 - `python3 tools/check_counts.py`: passed.
 - `python3 tools/rules_pilot.py`: 31 I-3.3 rules, 15 override edges; all quote, override-word and section checks pass. It also reports 18 typed-condition rules, 30/35 prose conditions lifted and 5 named gaps.
 - `lake build CaLaw`: passed, 88 jobs.
-- `tools/accounting.py`: 53 unaccounted items; complete output is attached in [accounting-2026-12-12.json](accounting-2026-12-12.json). The flags concern unlinked defined terms where the pilot has no `defLinks` property, triggers and floors within listed paragraphs the rules mark outside chapeau coverage, and numbers in those unencoded paragraphs. They are retained as Layer 1 findings, not re-decided.
+- `tools/accounting.py`: 53 unaccounted items (D1 20, T1 15, T4 2, N1 16); the complete report is attached in [accounting-2026-12-12.json](accounting-2026-12-12.json), and every flag is copied into `layer1AccountingFindings` on its matching rule in the raw verdicts. The flags concern unlinked defined terms where the pilot has no `defLinks` property, triggers and floors within listed paragraphs the rules mark outside chapeau coverage, and numbers in those unencoded paragraphs. They are retained as Layer 1 findings, not re-decided.
 - `tools/comparators.py`: 0 formula rules, 0 unaccounted items; not applicable because this block has no typed formulas.
 - Boundary suite: no typed formulas; not applicable.
 
