@@ -79,3 +79,4 @@ import CaLaw.Rules.PartnershipsTrustsProperties
 import CaLaw.Rules.HomicideCausation
 import CaLaw.Rules.PartiesDefences
 import CaLaw.Rules.MurderManslaughter
+import CaLaw.Rules.DutiesNegligence

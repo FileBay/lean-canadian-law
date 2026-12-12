@@ -1387,20 +1387,39 @@
     },
     {
       "act": "Criminal Code (C-46)",
-      "claimIssue": null,
-      "claimedOn": null,
-      "holder": null,
+      "claimIssue": 909,
+      "claimedOn": "2026-12-12",
+      "holder": "FileBay",
       "id": "cc-duties-negligence",
       "landedOn": null,
-      "notes": "Criminal Code phase. Sub-block of the remainder of former block cc-offences-person, split at landing of cc-homicide-causation per Steward's decision on claim issue #180 (docs/block-sizing.md). Mental elements that live in case law are marked as gaps, never as satisfied rules.",
+      "notes": "Criminal Code phase. Split from cc-offences-person per Steward's decision on claim issue #180 (docs/block-sizing.md). Encoded ss. 214 to 221 of the Criminal Code in CaLaw/Rules/DutiesNegligence.lean from tools/rules_cc-duties-negligence.py (data-driven), importing CaLaw.Rules. 22 rules (8 definition, 6 duty, 5 prohibition, 3 penalty), 0 override edges (no provision in ss. 214 to 221 overrides another), 7 definition links, 0 typed formulas, 32 prose conditions on 16 rules recorded as marked debt under Design Plan v2. Repealed text carries no rule: the s. 214 definitions of aircraft, child, operate and vessel, and s. 215(4)(a). Definition closure: encoded in-block: abandon or expose, form of marriage, guardian (s. 214), criminally negligent (s. 219(1)) and duty (s. 219(2), which applies to s. 219 only and so is not linked from ss. 214 to 218). Relied on by reference: causing death and culpable homicide by criminal negligence (s. 222(5)(b), cc-homicide-causation). Named gaps: child (the s. 214 definition is repealed), common-law partner, mental disorder, bodily harm and firearm (s. 2), the s. 787(1) summary conviction penalty. Case-law content (necessaries of life, lawful excuse, under his charge, reasonable knowledge, skill and care, cases of necessity, undertaking, reasonable steps, unlawfully, wanton or reckless disregard) is marked as gaps, never as satisfied rules. The s. 215(4) presumptions and the s. 215(4)(d) exclusion of a defence are carried as definitions by convention, the core having no kind for them. Second reading (fresh same-family readers, each seeing only the draft data, the full provision text EN and FR, and docs/rule-shape.md): round 1, 22 rules, 176 fields: 166 ok, 1 wrong, 9 defensible, 14 rules right on every field; round 2 re-judged the 7 corrected rules, 56 fields: 54 ok, 0 wrong, 2 defensible. Correction: the offence element of s. 220 added as a condition on CC-220; defensible points taken up: French notes on s. 214 (abandon or expose) and s. 217.1, gap names on s. 218, and the presumption convention named on s. 215(4). French version checked by the readers: divergences noted in the statements of CC-214-AOE and CC-217.1; the English text is encoded. Accounting (tools/accounting.py): 22 rules, 10 unaccounted items, all adjudicated: 7 D1 items on 'duty' (the s. 219(2) definition is limited to s. 219, so ss. 214 to 218 rightly do not link it); 'notwithstanding that' in the s. 214 form of marriage definition means 'even though' and displaces no provision; 'in the absence of' in ss. 215(4)(b) and (c) states a rebuttable presumption, not an override. Statement hash: stmt-fc509f1b, from claim issue 909 (the cc-offences-person brief hash, from claim issue #180; this sub-block has no brief page of its own yet).",
       "scope": "Part VIII, ss. 214 to 221 (Part VIII interpretation, duties tending to preservation of life, criminal negligence). Split from cc-offences-person per Steward's decision on claim issue #180",
-      "status": "unclaimed",
+      "status": "done",
       "title": "Part VIII interpretation, duties tending to preservation of life and criminal negligence",
       "updated": "2026-12-12",
-      "verifications": [],
+      "verifications": [
+        {
+          "layer": "second-reading",
+          "who": "lawyer agent run as fresh sub-agents, same-family: Anthropic Claude (claude-opus-5-5) in Claude Code, the same model family as the drafter",
+          "date": "2026-12-12",
+          "sourceVersion": "Criminal Code (C-46), English and French XML from the src-data/laws-lois-xml snapshot held in the repo tree",
+          "scope": "all rules, round 1 on 22 rules (176 fields) against the full English and French text of ss. 214 to 221 with docs/rule-shape.md; the readers saw no drafting notes",
+          "found": "Round 1: 1 wrong (CC-220 conditions), 9 defensible; round 2 on the 7 corrected rules: 0 wrong, 2 defensible. The wrong field was fixed.",
+          "artifact": "second-reading verdict files (two rounds), summarized in the block's pull request; not committed",
+          "notChecked": [
+            "case law",
+            "guidance divergence",
+            "provisions outside the closure",
+            "versions after the pinned date"
+          ]
+        }
+      ],
       "dependsOn": [
         "pilot-cc"
-      ]
+      ],
+      "comparators": "not-applicable",
+      "boundary": "not-applicable",
+      "properties": "not-applicable"
     },
     {
       "act": "Criminal Code (C-46)",
