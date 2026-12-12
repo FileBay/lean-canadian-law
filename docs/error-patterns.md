@@ -241,3 +241,19 @@ reverse check groups rules by shared provision text, so a
 sibling rule carrying the correct number masks the corrupted
 one. A number check that never reads the formula is not a
 check of the computation.
+
+### 22. A counterfactual restatement left circular
+
+A rule said another definition applies "as" a subsection
+restates it, without stating the operative changes made by that
+restatement. The pointer looked complete but concealed the
+substance. Instance: Income Tax Act s. 125(7),
+`ITA-125-7-AAII`, originally referred to paragraphs (a),
+(b)(iii) and the income-or-loss definition "as subsection 125(7)
+restates them", omitting the active-asset capital gain/loss
+exclusions, connected-corporation dividends, specified investment
+business income or loss, and qualifying life insurance amounts.
+Check: when a provision substitutes or restates statutory text,
+compare each substituted paragraph with the official source and
+state the operative changes; a pointer to the restatement alone
+does not encode those changes.
