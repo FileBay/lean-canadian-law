@@ -1634,6 +1634,21 @@
             "provisions outside the closure",
             "versions after the pinned date"
           ]
+        },
+        {
+          "layer": "cross-family-judge",
+          "who": "independent cross-family lawyer agent: OpenAI Codex (gpt-6-luna runner)",
+          "date": "2026-12-12",
+          "sourceVersion": "Criminal Code (C-46), Justice Canada laws-lois-xml snapshot 855cdfc65207a6906c414e09a77d7f93267c5356 held in src-data; English and French; lims:pit-date 2026-07-18, lims:current-date 2026-07-21, consolidation dated 2026-07-22",
+          "scope": "all 23 rules and 184 fields (kind, actor, statement, conditions, amounts, formula, overrides, defLinks) in ss. 290-295; English and French statutory text",
+          "found": "5 wrong fields: kind x4 and actor x5; 9 contestable fields: kind x5 and defLinks x4; 0 missing. Findings and statutory quotations are in the raw verdict artifact and summary.",
+          "artifact": "verifications/cc-conjugal-marriage/openai-codex-2026-12-12.json",
+          "notChecked": [
+            "case law",
+            "guidance divergence",
+            "provisions outside the closure",
+            "versions after the pinned date"
+          ]
         }
       ],
       "dependsOn": [
