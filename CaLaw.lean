@@ -7,6 +7,7 @@ import CaLaw.Rules.CanadaChildBenefit
 import CaLaw.Rules.NonRefundableCredits
 import CaLaw.Rules.NonRefundableCreditsProperties
 import CaLaw.Rules.CsfaForgivenessRecovery
+import CaLaw.Rules.CsfaLoansAgreements
 import CaLaw.Rules.CsfaRepayment
 import CaLaw.Rules.GstHstCredit
 import CaLaw.Rules.GstHstCreditProperties
@@ -75,5 +76,10 @@ import CaLaw.Rules.BiaProposals
 import CaLaw.Rules.BiaProposalsProperties
 import CaLaw.Rules.PartnershipsTrusts
 import CaLaw.Rules.PartnershipsTrustsProperties
+import CaLaw.Rules.HomicideCausation
+import CaLaw.Rules.PartiesDefences
+import CaLaw.Rules.MurderManslaughter
+import CaLaw.Rules.OasPensionEligibilityAmount
+import CaLaw.Rules.OasPensionEligibilityAmountProperties
 import CaLaw.Rules.EtaRebates
 import CaLaw.Rules.EtaRebatesProperties
