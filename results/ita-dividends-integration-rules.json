@@ -4205,6 +4205,7 @@
   "actor": "the Act",
   "statement": "Where a taxpayer served with a Ministerial request under subsection 83(3.1) does not comply within 90 days of service, subsection 83(3) does not apply to such an election made by the taxpayer.",
   "conditions": [
+   "request relates to an election referred to in subsection 83(3)",
    "written Ministerial request under subsection 83(3.1) was served personally or by registered mail on the taxpayer",
    "taxpayer does not comply with the request within 90 days of service on the taxpayer"
   ],
@@ -4232,8 +4233,15 @@
   "itaDivCond": [
    "and",
    [
-    "fact",
-    "writtenRequestServedPersonallyOrByRegisteredMail"
+    "and",
+    [
+     "fact",
+     "relatesToS83_3LateElection"
+    ],
+    [
+     "fact",
+     "writtenRequestServedPersonallyOrByRegisteredMail"
+    ]
    ],
    [
     "fact",

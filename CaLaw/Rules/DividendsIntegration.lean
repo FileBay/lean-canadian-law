@@ -1748,7 +1748,7 @@ def rule_DIV_83_3_1B : Rule :=
     kind := .applicationGate,
     actor := "the Act",
     statement := "Where a taxpayer served with a Ministerial request under subsection 83(3.1) does not comply within 90 days of service, subsection 83(3) does not apply to such an election made by the taxpayer.",
-    conditions := ["written Ministerial request under subsection 83(3.1) was served personally or by registered mail on the taxpayer", "taxpayer does not comply with the request within 90 days of service on the taxpayer"],
+    conditions := ["request relates to an election referred to in subsection 83(3)", "written Ministerial request under subsection 83(3.1) was served personally or by registered mail on the taxpayer", "taxpayer does not comply with the request within 90 days of service on the taxpayer"],
     overrides := [
       { kind := .exception, target := "83(3)", targetEncoded := true, words := "subsection 83(3) does not apply to such an election made by the taxpayer.", note := "bars late-filed s. 83(3) election if taxpayer fails to comply within 90 days of Ministerial request" },
     ],
@@ -1756,7 +1756,7 @@ def rule_DIV_83_3_1B : Rule :=
     formula := none,
     amounts := [("ministerRequestComplianceDays", ⟨90, 1⟩)],
     defLinks := ["DIV-248-TAXPAYER"],
-    itaDivCond := some (ItaDivCond.and (ItaDivCond.fact .writtenRequestServedPersonallyOrByRegisteredMail) (ItaDivCond.fact .taxpayerDidNotComplyWithin90DaysOfService)) }
+    itaDivCond := some (ItaDivCond.and (ItaDivCond.and (ItaDivCond.fact .relatesToS83_3LateElection) (ItaDivCond.fact .writtenRequestServedPersonallyOrByRegisteredMail)) (ItaDivCond.fact .taxpayerDidNotComplyWithin90DaysOfService)) }
 
 def rule_DIV_83_4 : Rule :=
   { id := "DIV-83-4",
@@ -3977,7 +3977,7 @@ theorem cond_div_83_3_neg_1 : evalRuleItaDivCond rule_DIV_83_3 { facts := [.s83_
 theorem cond_div_83_3_neg_2 : evalRuleItaDivCond rule_DIV_83_3 { facts := [.s83_1Or2WouldApplyButForLateElection, .lateS83_3ElectionMadeInPrescribedMannerForm, .estimatedPenaltyPaidWhenLateElectionMade], year := 1975 } = false := by decide
 theorem cond_div_83_3_1a_pos_1 : evalRuleItaDivCond rule_DIV_83_3_1A { facts := [.relatesToS83_3LateElection, .writtenRequestServedPersonallyOrByRegisteredMail] } = true := by decide
 theorem cond_div_83_3_1a_neg_1 : evalRuleItaDivCond rule_DIV_83_3_1A { facts := [.relatesToS83_3LateElection] } = false := by decide
-theorem cond_div_83_3_1b_pos_1 : evalRuleItaDivCond rule_DIV_83_3_1B { facts := [.writtenRequestServedPersonallyOrByRegisteredMail, .taxpayerDidNotComplyWithin90DaysOfService] } = true := by decide
+theorem cond_div_83_3_1b_pos_1 : evalRuleItaDivCond rule_DIV_83_3_1B { facts := [.relatesToS83_3LateElection, .writtenRequestServedPersonallyOrByRegisteredMail, .taxpayerDidNotComplyWithin90DaysOfService] } = true := by decide
 theorem cond_div_83_3_1b_neg_1 : evalRuleItaDivCond rule_DIV_83_3_1B { facts := [.writtenRequestServedPersonallyOrByRegisteredMail] } = false := by decide
 theorem cond_div_184_3_pos_1 : evalRuleItaDivCond rule_DIV_184_3 { facts := [.wouldOwePartIIITaxOnS184_2Excess, .electedPrescribedMannerWithin90DaysOfAssessmentNotice] } = true := by decide
 theorem cond_div_184_3_neg_1 : evalRuleItaDivCond rule_DIV_184_3 { facts := [.wouldOwePartIIITaxOnS184_2Excess] } = false := by decide
