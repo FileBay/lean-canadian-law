@@ -368,3 +368,15 @@ the earlier branch. Second-reading checks compare every parallel
 branch (resident vs. non-resident, spouse vs. dependant, earlier vs.
 later paragraph) individually against both official texts for
 repeated parenthetical carve-outs (`"other than..."` / `"sauf..."`).
+
+### 28. Actor scope narrowed or misattributed across statutory limbs
+
+An actor field omitted an expressly named class and assigned a separate
+entity's personnel to the principal subject. Instance: Bankruptcy and
+Insolvency Act s. 113(3)(a)–(c): `BIA-113-3` omitted the bankrupt's spouse
+or common-law partner and the separate class of persons who had been employed
+by the bankrupt, as well as wholly owned subsidiary corporations; it also
+misattributed subsidiary personnel to the bankrupt. Check: compare every
+coordinated actor limb and relationship phrase in the rule with the official
+provision; preserve separately named entities and their personnel as distinct
+classes.
