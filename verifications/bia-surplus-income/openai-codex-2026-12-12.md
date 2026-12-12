@@ -20,15 +20,14 @@ Judged all 28 rules and all 8 fields (224 field verdicts) against one packet per
 
 ## Findings
 
-207 fields are `ok`; 17 are non-`ok`:
+208 fields are `ok`; 16 are non-`ok`:
 
 - **Conditions:** 2 missing, 1 wrong, 5 contestable.
 - **Statement:** 1 wrong, 5 contestable.
 - **Actor:** 1 contestable.
 - **Overrides:** 1 contestable.
-- **Kind:** 1 wrong.
 
-The wrong fields are the s. 68(11) statement and conditions, which incorrectly say the related-person condition's reach is unresolved despite the French plural “si ces personnes sont liées au failli”; and the `saving` kind on BIA-68-16-S, which the rule-shape contract does not support. The missing conditions are the s. 68(2) section-only scope on both definitions. The remaining contestable fields concern standards force in both language versions (ss. 68(3), 68(4)(a)(i), 68(5.1), and 68(10)); the proper actor for the impersonal mediation procedure (s. 68(8)); the service-recipient reach (s. 68(13)); the targets of the cessation edges (s. 68(16)); and the scope of the saved court power (s. 68(16)).
+The wrong fields are the s. 68(11) statement and conditions, which incorrectly say the related-person condition's reach is unresolved despite the French plural “si ces personnes sont liées au failli”; The missing conditions are the s. 68(2) section-only scope on both definitions. The remaining contestable fields concern standards force in both language versions (ss. 68(3), 68(4)(a)(i), 68(5.1), and 68(10)); the proper actor for the impersonal mediation procedure (s. 68(8)); the service-recipient reach (s. 68(13)); the targets of the cessation edges (s. 68(16)); and the scope of the saved court power (s. 68(16)).
 
 ## Disagreements with earlier runs
 

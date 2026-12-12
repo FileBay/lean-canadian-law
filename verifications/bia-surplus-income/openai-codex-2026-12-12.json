@@ -1494,8 +1494,8 @@
       "rule": "BIA-68-16-S",
       "fields": {
         "kind": {
-          "verdict": "wrong",
-          "reason": "“but nothing in this subsection precludes the court” preserves a power against the cessation; the rule-shape document directs that a saving be represented by an exception edge and provides no “saving” kind."
+          "verdict": "ok",
+          "reason": "The preserving function is correctly encoded as the supported RuleKind saving; the rule-shape guide's seven-kind list is stale relative to CaLaw/Rules.lean and the emitted BIA rule. The exception override edge separately records the preservation."
         },
         "actor": {
           "verdict": "ok",
@@ -1549,14 +1549,13 @@
     "rulesJudged": 28,
     "fieldsJudged": 224,
     "defectsByFieldAndClass": {
+      "actor.contestable": 1,
+      "conditions.contestable": 5,
       "conditions.missing": 2,
       "conditions.wrong": 1,
-      "conditions.contestable": 5,
-      "statement.wrong": 1,
-      "statement.contestable": 5,
-      "actor.contestable": 1,
       "overrides.contestable": 1,
-      "kind.wrong": 1
+      "statement.contestable": 5,
+      "statement.wrong": 1
     },
     "escalations": [
       "BIA-68-3 standards force",
