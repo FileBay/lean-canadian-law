@@ -1858,6 +1858,21 @@
             "Case law standards on availability, good cause, misconduct, and just cause",
             "No Lean files or rule encodings were modified by this verification run"
           ]
+        },
+        {
+          "layer": "second-reading",
+          "who": "independent lawyer agent, OpenAI Codex (GPT-6; exact deployment version not exposed), three isolated bounded rule sittings and an isolated statutory advisor on EIA-19-1; drafter model family is not recorded in this block entry on upstream/main",
+          "date": "2026-12-12",
+          "sourceVersion": "Employment Insurance Act (E-5.6), Justice Canada XML snapshot 855cdfc (2026-11-16), lims:pit-date 2026-06-18, lims:current-date 2026-06-21, English and French",
+          "scope": "46/46 rules, 368/368 fields (kind, actor, statement, conditions, amounts, formula, overrides, defLinks), full EN/FR pass",
+          "found": "34 non-ok field verdicts: wrong—kind 3, statement 4, conditions 2, overrides 2; missing—conditions 2, defLinks 6; contestable—kind 5, actor 5, statement 3, conditions 2. Main issues include qualification/disqualification misclassified as penalties, incomplete statutory conditions in ss. 25(1), 27(1), 28(1), 31, missing definition-closure links, and unresolved EN/FR modality in s. 19(1). Exact verdicts and anchors are in the artifact.",
+          "artifact": "verifications/ei-regular-benefits/openai-codex-gpt-6-2026-12-12.json",
+          "notChecked": [
+            "case law: availability, suitable employment, good cause, misconduct and just cause standards",
+            "guidance divergence: no Service Canada guidance or EI Digest consulted",
+            "provisions outside the closure: remaining unencoded Part I provisions and schedules; EI Regulations; 1942 Canada–U.S. Agreement; adjacent ei-premiums-earnings and ei-special-benefits blocks",
+            "versions after pinned date: lims pit-date 2026-06-18"
+          ]
         }
       ],
       "dependsOn": [
