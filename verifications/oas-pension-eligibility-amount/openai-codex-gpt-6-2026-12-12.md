@@ -12,7 +12,7 @@
 
 33 rules are clean on all fields. 15 rules contain 27 wrong or contestable field verdicts: 3 contestable actor, 3 contestable conditions, 1 contestable defLinks, 1 contestable formula, 1 contestable kind, 2 contestable overrides, 9 contestable statement, 3 wrong conditions, 3 wrong kind, 1 wrong statement.
 
-The field-level bases, exact statutory anchors, bilingual comparisons, gap calls, and four escalations are in the raw JSON. The 48-rule review was split into three bounded sittings using isolated fresh agents on the current runner model because gpt-6.2-sol was unavailable. The block-specific brief URL returned 404; the run followed the general agent brief and repository instructions. No rule encodings were changed.
+The field-level bases, exact statutory anchors, bilingual comparisons, gap calls, and four escalations are in the raw JSON. The 48-rule review was split into three bounded sittings using isolated fresh agents on the current runner model because gpt-6.2-sol was unavailable. A second fresh three-sitting pass reviewed the completed packet only; I reconciled its suggestions against the encoding contract and retained the final field calls. The block-specific brief URL returned 404; the run followed the general agent brief and repository instructions. No rule encodings were changed.
 
 ## Mechanical layers
 

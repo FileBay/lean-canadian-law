@@ -206,7 +206,7 @@
     "bilingual": "French text read for all 48 rules. Divergences and unresolved issues are recorded in the relevant bilingualSummary/escalations.",
     "priorityIntersections": "No intersection with CBCA, Securities Acts, ITA, ETA, BIA, or Criminal Code identified; this block concerns OAS federal benefits.",
     "escalationCount": 4,
-    "method": "Three bounded 16-rule field-by-field sittings by isolated fresh agents on the current runner model (gpt-6-luna), because gpt-6.2-sol was unavailable; primary reviewer consolidated and anchored each non-ok verdict."
+    "method": "Three bounded 16-rule sittings used isolated fresh agents on the current runner model (gpt-6-luna), because gpt-6.2-sol was unavailable. A second fresh three-sitting pass then reviewed the completed per-rule packet only. The primary reviewer reconciled the readings; packet-pass suggestions that duplicated gate/override semantics or computation already represented by explicit edges/inputs were not treated as defects."
   },
   "rules": [
     {
