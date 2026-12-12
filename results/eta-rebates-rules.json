@@ -3436,6 +3436,7 @@
   "amounts": [],
   "defLinks": [
    "ETA-123-RES-COMPLEX",
+   "ETA-123-DEF-MULTIPLE-UNIT-RESIDENTIAL-COMPLEX",
    "ETA-123-RES-UNIT",
    "ETA-123-SUPPLY"
   ]
@@ -4632,7 +4633,7 @@
   "section": "256.2",
   "kind": "duty",
   "actor": "the Minister",
-  "statement": "Sum the statutory per-unit amounts for the units qualifying at first tax payable or deemed paid. Under s. 125 count a negative unit result as zero before summing.",
+  "statement": "Sum the statutory per-unit amounts for the units qualifying at first tax payable or deemed paid. Under s. 125 count a negative unit result as zero before summing. Under s. 125 treat a negative result of the separate A1 × A2 formula as zero before comparing it with $6,300.",
   "conditions": [
    "A non-cooperative non-builder buys the complex or interest by taxable sale from another person, or a builder leases residential possession or use of a unit causing a s. 191 deemed sale and purchase of the complex/addition. The complex/addition is or includes a qualifying unit. There is no input tax credit entitlement on the actual or deemed purchase.",
    "For single-unit complexes and condos taxShare is one and unitValue is unit FMV at the statutory time. Otherwise taxShare is unit floor share and unitValue is that share times complex/addition FMV.",
@@ -4711,45 +4712,52 @@
          "lit": "6300"
         },
         {
-         "mul": [
+         "greater": [
           {
-           "rate": [
-            "36/100",
+           "lit": "0"
+          },
+          {
+           "mul": [
             {
-             "sub": [
+             "rate": [
+              "36/100",
               {
-               "var": "federalTax165_1"
-              },
-              {
-               "mul": [
+               "sub": [
+                {
+                 "var": "federalTax165_1"
+                },
                 {
                  "mul": [
                   {
-                   "sub": [
+                   "mul": [
                     {
-                     "lit": "1"
+                     "sub": [
+                      {
+                       "lit": "1"
+                      },
+                      {
+                       "var": "entitledBefore"
+                      }
+                     ]
                     },
                     {
-                     "var": "entitledBefore"
+                     "var": "entitledAfter"
                     }
                    ]
                   },
                   {
-                   "var": "entitledAfter"
+                   "var": "samePersonTransitionRebates"
                   }
                  ]
-                },
-                {
-                 "var": "samePersonTransitionRebates"
                 }
                ]
               }
              ]
+            },
+            {
+             "var": "taxShare"
             }
            ]
-          },
-          {
-           "var": "taxShare"
           }
          ]
         }
@@ -4787,6 +4795,7 @@
    "ETA-256.2-AREA",
    "ETA-123-BUILDER",
    "ETA-123-TAX",
+   "ETA-123-DEF-MULTIPLE-UNIT-RESIDENTIAL-COMPLEX",
    "ETA-123-DEF-COOPERATIVE-HOUSING-CORPORATION",
    "ETA-123-DEF-FAIR-MARKET-VALUE",
    "ETA-123-DEF-SINGLE-UNIT-RESIDENTIAL-COMPLEX",
@@ -4875,6 +4884,7 @@
    "ETA-123-DEF-PUBLIC-COLLEGE",
    "ETA-123-DEF-SCHOOL-AUTHORITY",
    "ETA-123-DEF-UNIVERSITY",
+   "ETA-123-DEF-MULTIPLE-UNIT-RESIDENTIAL-COMPLEX",
    "ETA-123-DEF-SUBSTANTIAL-RENOVATION",
    "ETA-123-PRESCRIBED",
    "ETA-123-PROPERTY",
@@ -4944,6 +4954,7 @@
   "defLinks": [
    "ETA-256.2-AREA",
    "ETA-256.2-CONTENT",
+   "ETA-123-DEF-MULTIPLE-UNIT-RESIDENTIAL-COMPLEX",
    "ETA-123-BUILDER",
    "ETA-123-DEF-SUBSTANTIAL-RENOVATION",
    "ETA-123-PERSON",
@@ -4958,7 +4969,7 @@
   "section": "256.2",
   "kind": "duty",
   "actor": "the Minister",
-  "statement": "Use only subsection 165(1) tax deemed paid at the particular time for federalTax165_1. Sum the per-unit ordinary calculation less the buyer's entitlements under both 254.1(2) and (2.1). Under s. 125 count each negative result after both deductions as zero before summing.",
+  "statement": "Use only subsection 165(1) tax deemed paid at the particular time for federalTax165_1. Sum the per-unit ordinary calculation less the buyer's entitlements under both 254.1(2) and (2.1). Under s. 125 count each negative result after both deductions as zero before summing. Under s. 125 treat a negative result of the separate A1 × A2 formula as zero before comparing it with $6,300.",
   "conditions": [
    "A non-cooperative builder makes an exempt building sale under Schedule V Part I 5.1 and an exempt lease or assignment of land under s. 7 with continuous use/possession for at least twenty years or a purchase option. Section 191 produces a deemed taxable sale/purchase and tax paid. No input credit entitlement. For a multiple unit complex/addition at least one qualifying unit exists at that time; sum only qualifying units. For an exempt single-unit or condo sale the buyer qualifies under 254.1(2).",
    "For single-unit complexes and condos taxShare is one and unitValue is unit FMV at the statutory time. Otherwise taxShare is unit floor share and unitValue is that share times complex/addition FMV.",
@@ -5005,45 +5016,52 @@
          "lit": "6300"
         },
         {
-         "mul": [
+         "greater": [
           {
-           "rate": [
-            "36/100",
+           "lit": "0"
+          },
+          {
+           "mul": [
             {
-             "sub": [
+             "rate": [
+              "36/100",
               {
-               "var": "federalTax165_1"
-              },
-              {
-               "mul": [
+               "sub": [
+                {
+                 "var": "federalTax165_1"
+                },
                 {
                  "mul": [
                   {
-                   "sub": [
+                   "mul": [
                     {
-                     "lit": "1"
+                     "sub": [
+                      {
+                       "lit": "1"
+                      },
+                      {
+                       "var": "entitledBefore"
+                      }
+                     ]
                     },
                     {
-                     "var": "entitledBefore"
+                     "var": "entitledAfter"
                     }
                    ]
                   },
                   {
-                   "var": "entitledAfter"
+                   "var": "samePersonTransitionRebates"
                   }
                  ]
-                },
-                {
-                 "var": "samePersonTransitionRebates"
                 }
                ]
               }
              ]
+            },
+            {
+             "var": "taxShare"
             }
            ]
-          },
-          {
-           "var": "taxShare"
           }
          ]
         }
@@ -5091,6 +5109,7 @@
    "ETA-256.2-AREA",
    "ETA-123-BUILDER",
    "ETA-123-TAX",
+   "ETA-123-DEF-MULTIPLE-UNIT-RESIDENTIAL-COMPLEX",
    "ETA-123-DEF-COOPERATIVE-HOUSING-CORPORATION",
    "ETA-123-DEF-FAIR-MARKET-VALUE",
    "ETA-123-DEF-SINGLE-UNIT-RESIDENTIAL-COMPLEX",
@@ -5112,7 +5131,7 @@
   "section": "256.2",
   "kind": "duty",
   "actor": "the Minister",
-  "statement": "For federalTax165_1 use only subsection 165(1) tax payable on the purchase or deemed paid on the deemed purchase. For the qualifying unit pay the per-unit amount less the recipient's 255(2) and (2.1) entitlements. Under s. 125 count a negative result after both deductions as zero.",
+  "statement": "For federalTax165_1 use only subsection 165(1) tax payable on the purchase or deemed paid on the deemed purchase. For the qualifying unit pay the per-unit amount less the recipient's 255(2) and (2.1) entitlements. Under s. 125 count a negative result after both deductions as zero. Under s. 125 treat a negative result of the separate A1 × A2 formula as zero before comparing it with $6,300.",
   "conditions": [
    "The cooperative buys a complex or interest by taxable sale as non-builder, or leases as builder under Schedule V Part I s. 6 causing a 191 deemed sale/purchase and tax payment. No input credit entitlement. The cooperative first gives post-construction/last substantial renovation occupancy under a s. 6 exempt supply when the unit qualifies.",
    "For taxShare use one for a single unit complex only; otherwise use the floor share. For unitValue use own FMV for single units and condos, otherwise floor share times complex FMV, at first tax payable or deemed payment.",
@@ -5159,45 +5178,52 @@
          "lit": "6300"
         },
         {
-         "mul": [
+         "greater": [
           {
-           "rate": [
-            "36/100",
+           "lit": "0"
+          },
+          {
+           "mul": [
             {
-             "sub": [
+             "rate": [
+              "36/100",
               {
-               "var": "federalTax165_1"
-              },
-              {
-               "mul": [
+               "sub": [
+                {
+                 "var": "federalTax165_1"
+                },
                 {
                  "mul": [
                   {
-                   "sub": [
+                   "mul": [
                     {
-                     "lit": "1"
+                     "sub": [
+                      {
+                       "lit": "1"
+                      },
+                      {
+                       "var": "entitledBefore"
+                      }
+                     ]
                     },
                     {
-                     "var": "entitledBefore"
+                     "var": "entitledAfter"
                     }
                    ]
                   },
                   {
-                   "var": "entitledAfter"
+                   "var": "samePersonTransitionRebates"
                   }
                  ]
-                },
-                {
-                 "var": "samePersonTransitionRebates"
                 }
                ]
               }
              ]
+            },
+            {
+             "var": "taxShare"
             }
            ]
-          },
-          {
-           "var": "taxShare"
           }
          ]
         }
@@ -5246,6 +5272,7 @@
    "ETA-123-BUILDER",
    "ETA-123-TAX",
    "ETA-123-DEF-SUBSTANTIAL-RENOVATION",
+   "ETA-123-DEF-MULTIPLE-UNIT-RESIDENTIAL-COMPLEX",
    "ETA-123-DEF-COOPERATIVE-HOUSING-CORPORATION",
    "ETA-123-DEF-FAIR-MARKET-VALUE",
    "ETA-123-DEF-SINGLE-UNIT-RESIDENTIAL-COMPLEX",
@@ -5407,6 +5434,7 @@
   "amounts": [],
   "defLinks": [
    "ETA-123-TAX",
+   "ETA-123-DEF-MULTIPLE-UNIT-RESIDENTIAL-COMPLEX",
    "ETA-123-PERSON",
    "ETA-123-RES-COMPLEX"
   ]
@@ -5427,6 +5455,7 @@
   "formula": null,
   "amounts": [],
   "defLinks": [
+   "ETA-123-DEF-MULTIPLE-UNIT-RESIDENTIAL-COMPLEX",
    "ETA-123-EXEMPT-SUPPLY",
    "ETA-123-PERSON",
    "ETA-123-REPORTING-PERIOD",
@@ -5567,6 +5596,7 @@
    "ETA-256.2-REL",
    "ETA-256.2-UNIT",
    "ETA-123-PRESCRIBED",
+   "ETA-123-DEF-MULTIPLE-UNIT-RESIDENTIAL-COMPLEX",
    "ETA-123-DEF-SUBSTANTIAL-RENOVATION",
    "ETA-123-PERSON",
    "ETA-123-RES-COMPLEX",
@@ -12784,6 +12814,7 @@
    "ETA-123-SALE",
    "ETA-123-BUSINESS",
    "ETA-123-DEF-SUBSTANTIAL-RENOVATION",
+   "ETA-123-DEF-CONDOMINIUM-COMPLEX",
    "ETA-123-DEF-MULTIPLE-UNIT-RESIDENTIAL-COMPLEX",
    "ETA-123-FLOATING-HOME",
    "ETA-123-MOBILE-HOME"
@@ -13390,13 +13421,13 @@
   "statement": "Require a residential complex containing at least two residential units. Exclude a condominium complex.",
   "conditions": [],
   "overrides": [],
-  "quote": "a residential complex that contains more than one",
+  "quote": "multiple unit residential complex means a residential complex that contains more than one residential unit, but does not include a condominium complex",
   "formula": null,
   "amounts": [],
   "defLinks": [
    "ETA-123-RES-COMPLEX",
    "ETA-123-RES-UNIT",
-   "ETA-123-RES-CONDO-UNIT"
+   "ETA-123-DEF-CONDOMINIUM-COMPLEX"
   ]
  },
  {
@@ -14890,5 +14921,22 @@
   "formula": null,
   "amounts": [],
   "defLinks": []
+ },
+ {
+  "id": "ETA-123-DEF-CONDOMINIUM-COMPLEX",
+  "provision": "123(1)",
+  "section": "123",
+  "kind": "definition",
+  "actor": "the Act",
+  "statement": "A condominium complex is a residential complex containing at least two residential condominium units.",
+  "conditions": [],
+  "overrides": [],
+  "quote": "condominium complex means a residential complex that contains more than one residential condominium unit",
+  "formula": null,
+  "amounts": [],
+  "defLinks": [
+   "ETA-123-RES-COMPLEX",
+   "ETA-123-RES-CONDO-UNIT"
+  ]
  }
 ]

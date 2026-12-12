@@ -775,7 +775,10 @@ transition_scope = ("Use gross federalTax165_1, never a previously reduced base.
 transition_offset = mul(mul(sub(lit(1),var("entitledBefore")),var("entitledAfter")),
                         var("samePersonTransitionRebates"))
 adjusted_federal_tax = sub(var("federalTax165_1"),transition_offset)
-unit_amount = mul(lesser(lit(6300),mul(rate("36/100",adjusted_federal_tax),var("taxShare"))),
+# Each of (3), (4) and (5) expressly calls A1 × A2 an amount determined
+# by a formula. Apply s. 125 there before the cap, and again at completion.
+unit_product = greater(lit(0),mul(rate("36/100",adjusted_federal_tax),var("taxShare")))
+unit_amount = mul(lesser(lit(6300),unit_product),
                   rate("1/100000",sub(lit(450000),greater(lit(350000),var("unitValue")))))
 unit_allocation = "For single-unit complexes and condos taxShare is one and unitValue is unit FMV at the statutory time. Otherwise taxShare is unit floor share and unitValue is that share times complex/addition FMV."
 DATA += [
@@ -2051,7 +2054,7 @@ PART_IX_TERMS = [
     ('hospital authority', 'ETA-123-DEF-HOSPITAL-AUTHORITY', 'an organization that operates a public hospital and', 'The organization must operate a public hospital and hold a ministerial designation as a hospital authority for Part IX.'),
     ('import', 'ETA-123-DEF-IMPORT', 'import into Canada', 'For Part IX importation means bringing into Canada.'),
     ('insurer', 'ETA-123-DEF-INSURER', 'a person who is licensed or otherwise authorized', "Require a licence or other legal authorization for insurance business in Canada under federal or provincial law, or in the other jurisdiction under that jurisdiction's law."),
-    ('multiple unit residential complex', 'ETA-123-DEF-MULTIPLE-UNIT-RESIDENTIAL-COMPLEX', 'a residential complex that contains more than one', 'Require a residential complex containing at least two residential units. Exclude a condominium complex.'),
+    ('multiple unit residential complex', 'ETA-123-DEF-MULTIPLE-UNIT-RESIDENTIAL-COMPLEX', 'multiple unit residential complex means a residential complex that contains more than one residential unit, but does not include a condominium complex', 'Require a residential complex containing at least two residential units. Exclude a condominium complex.'),
     ('municipality', 'ETA-123-DEF-MUNICIPALITY', '(a) an incorporated city, town, village, metropolitan authority,', 'An incorporated city, town, village, metropolitan authority, township, district, county, rural municipality or other incorporated municipal body qualifies regardless of its designation. Other local authorities qualify if the Minister determines them to be municipalities for Part IX.'),
     ('non-profit organization', 'ETA-123-DEF-NON-PROFIT-ORGANIZATION', 'a person (other than an individual, an estate,', "For the general Part IX definition exclude individuals, estates, trusts, charities, public institutions, municipalities and governments. Other persons must be organized and operated solely for non-profit purposes. Income cannot be payable or otherwise available for a proprietor's, member's or shareholder's personal benefit, except for a club, society or association principally promoting amateur athletics in Canada. Apply the additional or modified tests in the particular rebate provision."),
     ('office', 'ETA-123-DEF-OFFICE', 'office has the meaning assigned by subsection 248(1)', "Apply ITA 248(1) except for a trustee in bankruptcy, a receiver including a 266(1) receiver, and a trustee of a trust or personal representative of a deceased person when the entitlement for acting in that capacity is included in the person's income for ITA purposes or, for an individual, income from a business."),
@@ -2136,7 +2139,12 @@ for record in DATA:
 for rid in ("ETA-257-3","ETA-257.1-3"):
     by_id[rid]["defLinks"].append("ETA-123-DEF-DEBT-SECURITY")
 by_id["ETA-263.01-2"]["defLinks"].append("ETA-123-DEF-INSURANCE-POLICY")
-for rid in ("ETA-254-SINGLE","ETA-254.1-SINGLE","ETA-256.2-FIRST","ETA-256.2-8-A","ETA-256.2-8-B"):
+# Include the direct uses of the multiple-unit class in the s. 256
+# extension and the complex/addition or unit-location tests of s. 256.2.
+for rid in ("ETA-254-SINGLE", "ETA-254.1-SINGLE", "ETA-256-SINGLE",
+            "ETA-256.2-FIRST", "ETA-256.2-3", "ETA-256.2-3.3", "ETA-256.2-3.4",
+            "ETA-256.2-4", "ETA-256.2-5", "ETA-256.2-6.1", "ETA-256.2-7",
+            "ETA-256.2-8-A", "ETA-256.2-8-B", "ETA-256.2-10"):
     by_id[rid]["defLinks"].append("ETA-123-DEF-MULTIPLE-UNIT-RESIDENTIAL-COMPLEX")
 by_id["ETA-256.2-6"]["defLinks"].append("ETA-123-DEF-RESIDENTIAL-TRAILER-PARK")
 by_id["ETA-259-NPO"]["defLinks"].append("ETA-123-DEF-NON-PROFIT-ORGANIZATION")
@@ -2295,7 +2303,7 @@ direct_definitions = {
     "ETA-123-BASIC-SLFI-FIVE": "ETA-123-PARTICIPATING-PROV ETA-123-PERSON ETA-123-REPORTING-PERIOD ETA-123-TAX ETA-123-TAXATION-YEAR",
     "ETA-123-BASIC-SLFI-SEVEN": "ETA-123-PARTICIPATING-PROV ETA-123-PERSON ETA-123-REPORTING-PERIOD ETA-123-TAX ETA-123-TAXATION-YEAR",
     "ETA-123-BASIC-SLFI-SIX": "ETA-123-PARTICIPATING-PROV ETA-123-PERSON ETA-123-REPORTING-PERIOD ETA-123-TAX ETA-123-TAXATION-YEAR",
-    "ETA-123-BUILDER": "ETA-123-DEF-MULTIPLE-UNIT-RESIDENTIAL-COMPLEX ETA-123-FLOATING-HOME ETA-123-MOBILE-HOME",
+    "ETA-123-BUILDER": "ETA-123-DEF-CONDOMINIUM-COMPLEX ETA-123-DEF-MULTIPLE-UNIT-RESIDENTIAL-COMPLEX ETA-123-FLOATING-HOME ETA-123-MOBILE-HOME",
     "ETA-123-BUSINESS": "ETA-123-DEF-OFFICE",
     "ETA-123-CONSUMER": "ETA-123-SUPPLY",
     "ETA-123-CONV-FACILITY": "ETA-123-DEF-ORGANIZER",
@@ -2313,7 +2321,7 @@ direct_definitions = {
     "ETA-123-DEF-INSURANCE-POLICY": "ETA-123-PERSON ETA-123-PROPERTY",
     "ETA-123-DEF-INSURER": "ETA-123-BUSINESS ETA-123-PROVINCE",
     "ETA-123-DEF-MONEY": "ETA-123-DEF-FAIR-MARKET-VALUE",
-    "ETA-123-DEF-MULTIPLE-UNIT-RESIDENTIAL-COMPLEX": "ETA-123-RES-CONDO-UNIT",
+    "ETA-123-DEF-MULTIPLE-UNIT-RESIDENTIAL-COMPLEX": "ETA-123-DEF-CONDOMINIUM-COMPLEX",
     "ETA-123-DEF-NON-PROFIT-ORGANIZATION": "ETA-123-DEF-CHARITY ETA-123-DEF-MUNICIPALITY",
     "ETA-123-DEF-OFFICE": "ETA-123-INDIVIDUAL ETA-123-PERSON",
     "ETA-123-DEF-OFFICER": "ETA-123-PERSON",
@@ -2611,6 +2619,7 @@ for row in DATA:
     row["defLinks"].extend(direct_definitions.get(row["id"], "").split())
     if row["id"] in {"ETA-256.2-3", "ETA-256.2-4", "ETA-256.2-5"}:
         row["conditions"].append(transition_scope)
+        row["statement"] += " Under s. 125 treat a negative result of the separate A1 × A2 formula as zero before comparing it with $6,300."
         row["defLinks"].append("ETA-256.2-6.1")
 
 # Section 125 applies to each completed fixed-divisor builder amount,
@@ -2621,6 +2630,12 @@ for row in DATA:
         row["statement"] += " Under s. 125 treat a negative result of this formula as zero."
     if row["id"] == "ETA-123-DEF-DESIGNATED-MUNICIPAL-PROPERTY":
         row["defLinks"].append("ETA-123-EXCLUSIVE")
+
+# Keep the complex distinct from the units counted within it.
+DATA.append(rule("ETA-123-DEF-CONDOMINIUM-COMPLEX", "123(1)", "123", "definition", "the Act",
+                 "A condominium complex is a residential complex containing at least two residential condominium units.",
+                 quote="condominium complex means a residential complex that contains more than one residential condominium unit",
+                 def_links=["ETA-123-RES-COMPLEX", "ETA-123-RES-CONDO-UNIT"]))
 
 COMBOS = [("ETA-252-1","252.2","subjectTo"), ("ETA-252-3-B","252(2)","exception"),
           ("ETA-254-2-I","254(3)","subjectTo")]

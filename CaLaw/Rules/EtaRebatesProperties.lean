@@ -190,4 +190,26 @@ theorem designatedPropertySaleDependencies :
     amountEq (rebateValue rule_ETA_257_1_1
       [("basicContent", ⟨75,1⟩), ("saleTax", ⟨90,1⟩)]) ⟨75,1⟩ = true := by decide
 
+-- Sections 256.2(3)-(5) call A1 × A2 a separate formula. The fixtures
+-- test arithmetic alone, without inferring historic entitlement.
+private def offsetUnit (r : Rule) (gross offset value before after : Int) : Amount :=
+  rebateValue r [("federalTax165_1", ⟨gross,1⟩), ("samePersonTransitionRebates", ⟨offset,1⟩),
+    ("entitledBefore", ⟨before,1⟩), ("entitledAfter", ⟨after,1⟩),
+    ("unitValue", ⟨value,1⟩), ("taxShare", ⟨1,1⟩),
+    ("ordinaryEntitlement", ⟨0,1⟩), ("extraEntitlement", ⟨0,1⟩)]
+
+theorem rentalIntermediateFormulaFloor :
+    [rule_ETA_256_2_3, rule_ETA_256_2_4, rule_ETA_256_2_5].all (fun r =>
+      amountEq (offsetUnit r 1000 2000 500000 0 1) ⟨0,1⟩ &&
+      amountEq (offsetUnit r 1000 1000 500000 0 1) ⟨0,1⟩ &&
+      amountEq (offsetUnit r 1000 2000 300000 0 1) ⟨0,1⟩ &&
+      amountEq (offsetUnit r 16000 2000 300000 0 1) ⟨5040,1⟩ &&
+      amountEq (offsetUnit r 16000 2000 300000 1 1) ⟨5760,1⟩) = true := by decide
+
+theorem multipleUnitExcludesComplex :
+    let links := rule_ETA_123_DEF_MULTIPLE_UNIT_RESIDENTIAL_COMPLEX.defLinks
+    links.contains "ETA-123-DEF-CONDOMINIUM-COMPLEX" = true ∧
+    links.contains "ETA-123-RES-CONDO-UNIT" = false ∧
+    rule_ETA_123_BUILDER.defLinks.contains "ETA-123-DEF-CONDOMINIUM-COMPLEX" = true := by decide
+
 end CaLaw.Rules.EtaRebatesProperties
