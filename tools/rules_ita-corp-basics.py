@@ -43,8 +43,8 @@ The Lift of claim #843 types the conditions of five rules
 (ITA-123-1, ITA-123.1-SURTAX, ITA-125-3.2, ITA-125-5B,
 ITA-125-8: 14 prose entries). ITA-123.4-1B stays prose
 because findings #222, #224 and #492 name it. The formulas
-and the override edges are not part of this lift: findings
-#232 and #478 stay open.
+and the other override edges are not part of this lift:
+finding #232 stays open (finding #478 is fixed on ITA-125-5B).
 
 Run: python3 tools/rules_ita-corp-basics.py
 Then: lake build CaLaw (the slice is imported by CaLaw.lean)
@@ -1317,8 +1317,8 @@ def render(rules, labels, definition_ids, path):
     lines.append("-- Lifted corporate conditions: ITA-123-1, "
                  "ITA-123.1-SURTAX, ITA-125-3.2, ITA-125-5B, ITA-125-8.")
     lines.append("-- ITA-123.4-1B stays prose (findings #222, #224, #492).")
-    lines.append("-- Formulas and override edges are unchanged "
-                 "(findings #232 and #478 stay open).")
+    lines.append("-- Formulas and other override edges are unchanged "
+                 "(finding #232 stays open; #478 fixed).")
     lines.append("import CaLaw.Rules")
     lines.append("")
     lines.append("set_option maxRecDepth 8192")

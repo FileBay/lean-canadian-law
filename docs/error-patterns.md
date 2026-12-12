@@ -368,3 +368,25 @@ the earlier branch. Second-reading checks compare every parallel
 branch (resident vs. non-resident, spouse vs. dependant, earlier vs.
 later paragraph) individually against both official texts for
 repeated parenthetical carve-outs (`"other than..."` / `"sauf..."`).
+### 28. Shared chapeau override edges omitted from a sibling branch rule
+
+When a multi-paragraph subsection opens with a shared chapeau
+stating an override (`"Notwithstanding ..."` / `"Malgré ..."`) and
+is split into separate rules per paragraph, the chapeau's override
+edges are attached only to the first branch rule and omitted from
+sibling branch rules whose `quote` begins inside their own
+paragraph. Instance: Income Tax Act `s. 125(5)` (`ITA-125-5A` and
+`ITA-125-5B` in `ita-corp-basics`, Finding #478, PR #491):
+`s. 125(5)` opens `"Notwithstanding subsections (2), (3) and (4),"`
+(`"Malgré les paragraphes (2), (3) et (4) :"`), governing both
+paragraph `(a)` (`ITA-125-5A`) and paragraph `(b)` (`ITA-125-5B`,
+short-taxation-year proration). `ITA-125-5A` carried all three
+`notwithstanding` edges targeting `125(2)`, `125(3)`, and `125(4)`,
+while `ITA-125-5B` had `overrides: []` even though a standalone
+CCPC with a short taxation year triggers `125(5)(b)` independently
+of `125(5)(a)`. Check: Layer 0 block checks validate only `overrides.words`
+substrings and `targetEncoded`, and Layer 1 trigger accounting (`T1` in
+`tools/accounting.py`) is not run automatically by block renderers and
+does not check that every listed target in a compound chapeau phrase
+has its own edge; cross-branch override audits and second readings
+must verify shared chapeau overrides on every split branch rule.
