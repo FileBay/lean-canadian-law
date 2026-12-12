@@ -368,3 +368,20 @@ the earlier branch. Second-reading checks compare every parallel
 branch (resident vs. non-resident, spouse vs. dependant, earlier vs.
 later paragraph) individually against both official texts for
 repeated parenthetical carve-outs (`"other than..."` / `"sauf..."`).
+
+### 28. An application gate omits edges to provisions inside its scope
+
+A provision that extends the application of rules to a named schedule,
+Part, or class is encoded with no `subjectTo` edges to the affected
+provisions that are present in the rule slice. The gate's statement may
+describe the extension correctly, while the rule graph still leaves its
+targets disconnected. Instance: Excise Tax Act s. 123(4),
+`ETA-123-4-SCHEDULES` in `eta-charging-place-of-supply` (Finding #745,
+fixed in PR #752), whose empty `overrides` omitted the 35 encoded
+Schedule VIII and IX provisions covered by “Schedules V to X.” Check:
+no complete mechanical form. For each `applicationGate`, compare the
+scope named by its statutory text with encoded provisions in that
+scope, and require `subjectTo` edges to each in-slice target; the
+second reading verifies that target inventory and edge words against
+the official text. This differs from Pattern 18's missing edges for
+replacement or displacement.
