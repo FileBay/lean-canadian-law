@@ -479,6 +479,15 @@ theorem combo_edge_9 : edgeExists rules "ITA-111-5-5" "111(4)" .exception = true
 theorem combo_edge_10 : edgeExists rules "ITA-251.2-3" "251.2(2)" .exception = true := by decide
 theorem combo_edge_11 : edgeExists rules "ITA-111-5" "111(1)(d)" .exception = true := by decide
 
+private def encodedExceptionTargetsForWords (r : Rule) (w : String) : List String :=
+  (r.overrides.filter (fun o =>
+    o.targetEncoded && o.kind == .exception && o.words == w)).map (fun o => o.target)
+
+theorem ita_111_5_exception_edges_by_paragraph :
+    ((rule_ITA_111_5.overrides.filter (fun o => o.targetEncoded && o.kind == .exception)).length == 5) &&
+    (let ts := encodedExceptionTargetsForWords rule_ITA_111_5 "no amount in respect of the taxpayer’s non-capital loss, restricted interest and financing expense or farm loss for a taxation year that ended before that time is deductible by the taxpayer for a taxation year that ends after that time"; ts.length == 3 && ts.count "111(1)(a)" == 1 && ts.count "111(1)(a.1)" == 1 && ts.count "111(1)(d)" == 1) &&
+    (let ts := encodedExceptionTargetsForWords rule_ITA_111_5 "no amount in respect of the taxpayer’s non-capital loss or farm loss for a taxation year that ends after that time is deductible by the taxpayer for a taxation year that ended before that time"; ts.length == 2 && ts.count "111(1)(a)" == 1 && ts.count "111(1)(d)" == 1) = true := by decide
+
 /-- Whole dollars as an amount, for the golden cases. -/
 def d (n : Int) : Amount := Amount.ofInt n
 
