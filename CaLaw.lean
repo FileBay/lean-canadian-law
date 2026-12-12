@@ -85,3 +85,4 @@ import CaLaw.Rules.EtaRebates
 import CaLaw.Rules.EtaRebatesProperties
 import CaLaw.Rules.DutiesNegligence
 import CaLaw.Rules.ConjugalMarriage
+import CaLaw.Rules.SexualCommodification

@@ -1335,7 +1335,24 @@
       "status": "done",
       "title": "Parties to offences, defences of person and property",
       "updated": "2026-12-12",
-      "verifications": [],
+      "verifications": [
+        {
+          "layer": "cross-family-judge",
+          "who": "independent lawyer agent, OpenAI Codex (GPT-6), cross-family judge",
+          "date": "2026-12-12",
+          "sourceVersion": "Criminal Code (C-46), Justice Canada XML, lims:pit-date 2026-07-18, lims:current-date 2026-07-21, English and French",
+          "scope": "22 of 22 rules; 176 of 176 fields (kind, actor, statement, conditions, amounts, formula, overrides, defLinks); bilingual statutory text, operative phrases, edge direction and definitions.",
+          "found": "169 ok, 1 wrong, 0 missing, 6 contestable. CC-34-2.statement wrong: factor list narrowed despite “including, but not limited to”. Contestable: bilingual statement scope on CC-22.1-NEGL, CC-22.2-FAULT, CC-23-1, CC-33.1-3 and CC-35-2; CC-33.1-1.overrides edge kind. See raw verdicts.",
+          "artifact": "verifications/cc-parties-defences/openai-codex-2026-12-12.md and verifications/cc-parties-defences/openai-codex-2026-12-12.json; packet: verifications/cc-parties-defences/openai-codex-2026-12-12-packet.json",
+          "notChecked": [
+            "case law",
+            "guidance divergence",
+            "provisions outside the closure",
+            "versions after the pinned date"
+          ],
+          "statementHash": "stmt-619e39ee (claim issue 888; verify in docs/rules-blocks.json)"
+        }
+      ],
       "dependsOn": [
         "pilot-cc"
       ],
@@ -1592,20 +1609,39 @@
     },
     {
       "act": "Criminal Code (C-46)",
-      "claimIssue": null,
-      "claimedOn": null,
-      "holder": null,
+      "claimIssue": 921,
+      "claimedOn": "2026-12-12",
+      "holder": "FileBay",
       "id": "cc-sexual-commodification",
       "landedOn": null,
-      "notes": "Criminal Code phase. Sub-block of the remainder of former block cc-offences-person, split at landing of cc-homicide-causation per Steward's decision on claim issue #180 (docs/block-sizing.md). Mental elements that live in case law are marked as gaps, never as satisfied rules.",
+      "notes": "Criminal Code phase. Split from cc-offences-person per Steward's decision on claim issue #180 (docs/block-sizing.md). Encoded ss. 286.1 to 286.5 of the Criminal Code in CaLaw/Rules/SexualCommodification.lean from tools/rules_cc-sexual-commodification.py (data-driven), importing CaLaw.Rules. 24 rules (7 prohibition, 7 exemption, 5 definition, 4 penalty, 1 duty), 27 override edges (26 resolved inside the block: 22 exception, 4 subjectTo; 1 deeming edge to subject matter marked unencoded, s. 286.1(3)), 11 definition links, 0 typed formulas, 9 fixed amounts on 4 rules (the s. 286.1(1) minimum and maximum fines, whole dollars, each checked by the tool to be printed in its rule's quote), 35 prose conditions on 22 rules recorded as marked debt under Design Plan v2. s. 286.1(1) is a prohibition head plus four penalty-tier rules; s. 286.1(3) governs subsequent offences for s. 286.1(2) only, s. 286.1(4) for the whole section. The s. 286.2(4) exceptions are exemptions subject to s. 286.2(5), which carries an exception edge to each; s. 286.2(3) (presumption) and s. 286.2(5) are carried as definitions by convention; s. 286.2(6) is a duty on the sentencing court. The s. 286.5 immunities are exemptions with exception edges to the offences they shield; for s. 286.5(2) the conditions confine the immunity to secondary liability. Definition closure: encoded in-block: earlier offence and sequence of convictions (s. 286.1(3), (4)); place and public place by reference to s. 197(1) (s. 286.1(5)). Relied on by reference: parties, counselling, accessory after the fact and attempt (ss. 21 to 24, pilot-cc and cc-parties-defences). Named gaps: the s. 197(1) definitions, sexual services, consideration, material benefit, legitimate living arrangement, legal or moral obligation, commercial enterprise, procures (no statutory definition; case law), the former s. 212(4), conspiracy (s. 465) and the s. 787(1) summary conviction penalty. Second reading (fresh same-family readers, each seeing only the draft data, the full provision text EN and FR, and docs/rule-shape.md): round 1, 24 rules, 192 fields: 184 ok, 5 wrong, 3 defensible, 17 rules right on every field (wrong: CC-286.1-3 linked from the four s. 286.1(1) fine tiers though it applies to s. 286.1(2) only; s. 286.5(2) missing the secondary-liability limit); round 2 re-judged the 7 rules touched, 56 fields: 54 ok, 0 wrong, 2 defensible; round 3 re-judged the 2 rules reworded for those points, 16 fields: 16 ok. French version checked by the readers: no divergence changes the meaning of a rule (s. 286.1(3) 'il est tenu compte de'; s. 286.2(4)(a) 'entente de cohabitation légitime'; s. 286.2(4)(d) present tense; s. 286.2(5)(b) does not name 'authority' separately; s. 286.4 'publicité pour offrir'); the English text is encoded. Accounting (tools/accounting.py): 24 rules, 1 item adjudicated: 'in the absence of' in s. 286.2(3) is the rebuttal limb of an evidentiary presumption ('in the absence of evidence to the contrary'), not an override of another provision; it is recorded as the rule's condition 'there is no evidence to the contrary'. Statement hash: stmt-fc509f1b, from claim issue 921 (the cc-offences-person brief hash, from claim issue #180; this sub-block has no brief page of its own yet).",
       "scope": "Part VIII, ss. 286.1 to 286.5 (commodification of sexual activity). Split from cc-offences-person per Steward's decision on claim issue #180",
-      "status": "unclaimed",
+      "status": "done",
       "title": "Commodification of sexual activity",
       "updated": "2026-12-12",
-      "verifications": [],
+      "verifications": [
+        {
+          "layer": "second-reading",
+          "who": "lawyer agent run as fresh sub-agents, same-family: Anthropic Claude (claude-opus-5-5) in Claude Code, the same model family as the drafter",
+          "date": "2026-12-12",
+          "sourceVersion": "Criminal Code (C-46), English and French XML from the src-data/laws-lois-xml snapshot held in the repo tree",
+          "scope": "all rules, round 1 on 24 rules (192 fields) against the full English and French text of ss. 286.1 to 286.5 with docs/rule-shape.md; the readers saw no drafting notes",
+          "found": "Round 1: 5 wrong, 3 defensible; all 5 fixed. Round 2 on the 7 rules touched: 0 wrong, 2 defensible (both taken up). Round 3 on those 2 rules: 0 wrong, 0 defensible.",
+          "artifact": "second-reading verdict files (three rounds), summarized in the block's pull request; not committed",
+          "notChecked": [
+            "case law",
+            "guidance divergence",
+            "provisions outside the closure",
+            "versions after the pinned date"
+          ]
+        }
+      ],
       "dependsOn": [
         "pilot-cc"
-      ]
+      ],
+      "comparators": "not-applicable",
+      "boundary": "not-applicable",
+      "properties": "not-applicable"
     },
     {
       "act": "Criminal Code (C-46)",
@@ -1628,6 +1664,21 @@
           "scope": "all rules, round 1 on 23 rules (184 fields) against the full English and French text of ss. 287 to 295 with docs/rule-shape.md; the readers saw no drafting notes",
           "found": "Round 1: 0 wrong, 7 defensible; round 2 on the 4 rules touched for defensible points: 0 wrong, 2 defensible.",
           "artifact": "second-reading verdict files (two rounds), summarized in the block's pull request; not committed",
+          "notChecked": [
+            "case law",
+            "guidance divergence",
+            "provisions outside the closure",
+            "versions after the pinned date"
+          ]
+        },
+        {
+          "layer": "cross-family-judge",
+          "who": "independent cross-family lawyer agent: OpenAI Codex (gpt-6-luna runner)",
+          "date": "2026-12-12",
+          "sourceVersion": "Criminal Code (C-46), Justice Canada laws-lois-xml snapshot 855cdfc65207a6906c414e09a77d7f93267c5356 held in src-data; English and French; lims:pit-date 2026-07-18, lims:current-date 2026-07-21, consolidation dated 2026-07-22",
+          "scope": "all 23 rules and 184 fields (kind, actor, statement, conditions, amounts, formula, overrides, defLinks) in ss. 290-295; English and French statutory text",
+          "found": "9 wrong fields on 5 rules: kind x4 and actor x5; 9 contestable fields: kind x5 and defLinks x4; 0 missing. Findings and statutory quotations are in the raw verdict artifact and summary.",
+          "artifact": "verifications/cc-conjugal-marriage/openai-codex-2026-12-12.json",
           "notChecked": [
             "case law",
             "guidance divergence",
@@ -2901,6 +2952,21 @@
             "Case law on s. 68 surplus income discretion, s. 68(10) court applications, and s. 68(11) related-person orders",
             "Provisions outside the closure: unencoded BIA sections (e.g. ss. 4, 11.1(2), 43, 49, 50.4, 57, 61, 66.11-66.4, 67, 168.1)",
             "Versions after the pinned Justice Canada XML date (lims:pit-date 2026-06-20, lims:current-date 2026-06-21)"
+          ]
+        },
+        {
+          "layer": "cross-family-judge",
+          "who": "lawyer agent, independent cross-family judge: OpenAI Codex (GPT-6 Luna)",
+          "date": "2026-12-12",
+          "sourceVersion": "Bankruptcy and Insolvency Act (B-3), Justice Canada XML snapshot 855cdfc (2026-11-16), lims:pit-date 2026-06-20, lims:current-date 2026-06-21; English and French",
+          "scope": "28 of 28 rules, 224 of 224 fields (kind, actor, statement, conditions, amounts, formula, overrides, defLinks), bilingual EN/FR pass; one packet per rule; every wrong, missing, or contestable field anchored to official XML or rule-shape text",
+          "found": "208 ok; 16 non-ok: conditions missing 2, wrong 1, contestable 5; statement wrong 1, contestable 5; actor contestable 1; overrides contestable 1. Wrong: BIA-68-11 statement and conditions incorrectly treat the related-person condition as unresolved although FR plural “si ces personnes sont liées au failli” governs both branches. Missing: BIA-68-2-SI and BIA-68-2-TI omit the s. 68(2) scope chapeau. Contestable: standards-force divergence in ss. 68(3), 68(4)(a)(i), 68(5.1), 68(10); s. 68(8) actor; s. 68(10) conditions-field placement; s. 68(13) service scope; s. 68(16) edge targets; s. 68(16)-S saved-power scope. The reviewer confirmed .saving is supported by CaLaw/Rules.lean and the emitted rule; docs/rule-shape.md has a stale seven-kind list. The kind verdict is corrected to ok. Mechanical layers passed. Full disagreements with the prior two judge runs are in the summary and raw artifact.",
+          "artifact": "verifications/bia-surplus-income/openai-codex-2026-12-12.md, verifications/bia-surplus-income/openai-codex-2026-12-12.json, and verifications/bia-surplus-income/packets-2026-12-12.json",
+          "notChecked": [
+            "case law",
+            "guidance divergence",
+            "provisions outside the closure",
+            "versions after the pinned date"
           ]
         }
       ],
