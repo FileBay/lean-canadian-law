@@ -162,6 +162,24 @@
             "Versions after the pinned date",
             "Whether this run is cross-family: the pilot's writer family is not recorded"
           ]
+        },
+        {
+          "layer": "second-reading",
+          "who": "lawyer agent, independent verification run: OpenAI Codex GPT-6, two blind provision batches (rules 1–16 and 17–31). Filed as second-reading because pilot-ita's writer family is not recorded in this registry entry.",
+          "model": "openai-codex-gpt-6",
+          "date": "2026-12-12",
+          "sourceVersion": "Income Tax Act (I-3.3) as consolidated 2026-10-30 (lims pit-date 2026-06-18), justicecanada/laws-lois-xml snapshot 855cdfc (2026-11-16), English and French",
+          "scope": "31 of 31 rules; 155 represented fields judged (kind, actor, statement, conditions, overrides); amounts, formula and defLinks not applicable because the pilot data records do not carry those fields. Bilingual comparison on all 31 encoded provisions.",
+          "found": "Represented fields: 137 ok, 9 wrong, 4 missing, 5 contestable; 18 rules ok on all represented fields. Wrong: ITA-18-1A statement/conditions; ITA-38-A override note; ITA-104-2 conditions; ITA-241-1 override target; ITA-245-1TB statement; ITA-245-4 statement/conditions; ITA-248-TCG statement. Missing: ITA-4-1 conditions; ITA-104-2 saving edge; ITA-117-2 upper thresholds; ITA-241-1 paragraph (c) use condition. Contestable: ITA-4-1 statement; ITA-163-2 actor; ITA-231-1 purpose condition; ITA-231-1C kind; ITA-245-2 actor. Bilingual: 26 agree, 3 shared-meaning divergences, 2 escalations (ITA-231.1(1) purpose limb; ITA-245(4) misuse/abuse wording). Layer 1 accounting: 53 unaccounted items, fully attached and explained as pilot scope/data-shape gaps; golden, counts, quote/override/section checks and Lean build pass.",
+          "artifact": "verifications/pilot-ita/openai-codex-gpt-6-2026-12-12.md and verifications/pilot-ita/openai-codex-gpt-6-2026-12-12.json; packet: verifications/pilot-ita/openai-codex-gpt-6-packet-2026-12-12.json; accounting report: verifications/pilot-ita/accounting-2026-12-12.json",
+          "notChecked": [
+            "French version: checked for all 31 encoded provisions; two wording issues escalated",
+            "Case law: not checked",
+            "Guidance divergence: no administrative guidance consulted",
+            "Provisions outside the closure: named gaps recorded; not independently judged",
+            "Versions after the pinned date: not checked"
+          ],
+          "statementHash": "stmt-32704352 (verify in docs/rules-blocks.json)"
         }
       ],
       "dependsOn": []
