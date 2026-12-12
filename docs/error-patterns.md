@@ -241,3 +241,25 @@ reverse check groups rules by shared provision text, so a
 sibling rule carrying the correct number masks the corrupted
 one. A number check that never reads the formula is not a
 check of the computation.
+
+### 22. Statutory conditions omitted from a rule's conditions field
+
+A rule's statement may paraphrase its trigger while its
+`conditions` field remains empty, leaving the structured record
+without prerequisites the provision expressly attaches.
+Instance: Income Tax Act s. 125(10), rule `ITA-125-10`, whose
+empty conditions omitted both the active-business service or
+property income requirement in paragraph (a) and the
+associated-corporation non-deductibility alternatives in
+paragraphs (b)(i)-(ii). The omission was confirmed in Finding
+#588 against the official English and French subsection.
+Check: no complete mechanical check exists. The current
+`tools/accounting.py` scans triggers, definition links, and
+numbers, but does not compare statutory condition clauses with
+the rule's `conditions` field. A second reading must compare
+each provision's conditional language (including conjunctive
+lists and carve-outs) against that field; for this instance it
+was a manual bilingual comparison with s. 125(10).
+
+---
+Reviewer of record: Fix author, Finding Protocol Gate 4; OpenAI Codex, GPT-6 Luna; 2026-12-12; Justice Laws Website, Income Tax Act s. 125(10), current to 2026-11-29 / last amended 2026-06-18; repository source snapshot `855cdfc65207a6906c414e09a77d7f93267c5356` (EN/FR).
