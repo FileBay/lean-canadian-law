@@ -241,3 +241,19 @@ reverse check groups rules by shared provision text, so a
 sibling rule carrying the correct number masks the corrupted
 one. A number check that never reads the formula is not a
 check of the computation.
+
+## Rules layer patterns (from confirmed findings)
+
+### 22. A statutory application list replaced by an incomplete shorthand
+
+A rule's statement summarized a closed list of statutory applications
+without carrying every application named in the text. Instance:
+Income Tax Act s. 125(7), definition of Canadian-controlled private
+corporation, paragraph (d), omitted the application to subsection
+125(1) and paragraphs 87(2)(vv) and (ww), including their application
+under paragraph 88(1)(e.2), using "in the stated applications" instead.
+Check: for a provision that enumerates the applications of a definition,
+compare every listed application and qualification in both official
+language texts with the rule statement; a summary must not silently
+narrow the set. There is no complete mechanical check; second reading
+against the enacted text catches it.
