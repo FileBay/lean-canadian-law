@@ -2723,6 +2723,21 @@
             "provisions outside the closure: Canada Student Financial Assistance Regulations (Repayment Assistance Plan and prescribed meanings of s. 2(2) terms), unencoded sibling block csfa-loans, and external statutes (Bank Act, Canada Student Loans Act, Apprentice Loans Act)",
             "versions after the pinned date (lims:pit-date 2026-03-26)"
           ]
+        },
+        {
+          "layer": "cross-family-judge",
+          "who": "independent lawyer agent, OpenAI Codex GPT-6 Luna",
+          "date": "2026-12-12",
+          "sourceVersion": "laws-lois-xml snapshot 855cdfc; S-22.7 EN/FR lims:pit-date 2026-03-26",
+          "scope": "39 of 39 rules, 312 of 312 fields (kind, actor, statement, conditions, amounts, formula, overrides, defLinks); full EN/FR review",
+          "found": "299 ok, 5 wrong, 0 missing, 8 contestable; 0 anchor failures. Wrong: CSFA-D-FT-STUDENT statement (omits uses in 8(2), 20.1(2)); CSFA-7-1.1 kind (unsupported saving); CSFA-9-2 conditions (omits regulated borrower class and adds tautology); CSFA-9.2-2 kind (unsupported applicationGate) and overrides (missing subjectTo gate edge). Contestable: CSFA-D-MINISTER statement; CSFA-D-PRESCRIBED statement; CSFA-8-1 and CSFA-8-2 conditions (endpoint); CSFA-9.1 kind, actor, statement, conditions (EN/FR right/duty divergence).",
+          "artifact": "verifications/csfa-repayment/openai-codex-2026-12-12.md; verifications/csfa-repayment/openai-codex-2026-12-12.json; packet: verifications/csfa-repayment/openai-codex-2026-12-12-packets.json",
+          "notChecked": [
+            "case law",
+            "guidance divergence",
+            "provisions outside the closure",
+            "versions after the pinned date"
+          ]
         }
       ],
       "dependsOn": [
