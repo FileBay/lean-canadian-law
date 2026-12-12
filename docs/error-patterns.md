@@ -368,3 +368,24 @@ the earlier branch. Second-reading checks compare every parallel
 branch (resident vs. non-resident, spouse vs. dependant, earlier vs.
 later paragraph) individually against both official texts for
 repeated parenthetical carve-outs (`"other than..."` / `"sauf..."`).
+
+### 28. Application gate omitting its subjectTo edge to the gated rule
+
+A rule encoded with `kind="applicationGate"` whose operative text
+expressly applies another encoded provision (for example,
+`"Subsection X applies to ..."` / `"Le paragraphe Y s’applique à ..."`)
+carries `overrides: []`, leaving the gate disconnected from the
+gated rule it triggers. Instance: Income Tax Act `s. 112(5.1)`
+(`DIV-112-5.1` in `ita-dividends-integration`, Finding #475, PR #488),
+whose text states `"Subsection 112(5.2) applies to the disposition of
+a share by a taxpayer in a taxation year where"` (`"Le paragraphe
+(5.2) s’applique à la disposition d’une action..."`) while `DIV-112-5.2`
+(`"112(5.2)"`) is encoded in the same slice, yet `DIV-112-5.1` carried
+`overrides: []` until fixed with a `subjectTo` edge targeting
+`"112(5.2)"`. Check: no complete mechanical form. Existing Pattern 18
+targets provisions that replace or displace another provision's amounts
+via T2/T3 in `tools/accounting.py`, which do not check affirmative
+`"Subsection ... applies"` gate phrasing; the second reading checks
+every `applicationGate` rule's `overrides` and `COMBOS` against both
+official texts to ensure an express gate carries a `subjectTo` edge
+to the gated provision.
