@@ -345,7 +345,8 @@ DATA += [
       "bankruptcy' (date de la faillite, s. 2), whereas FR ('après "
       "l’ouverture de la faillite') uses the s. 2 defined French term for "
       "'date of the initial bankruptcy event', reaching back to an "
-      "earlier NOI, proposal, or first bankruptcy application.",
+      "earlier assignment, proposal, notice of intention, first "
+      "bankruptcy application, or CCAA proceeding.",
       ["The claim was acquired after the date of the bankruptcy",
        "Only part of the claim was acquired"],
       "No person is entitled to vote on a claim acquired after the date of "
