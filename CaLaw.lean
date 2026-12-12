@@ -82,3 +82,4 @@ import CaLaw.Rules.MurderManslaughter
 import CaLaw.Rules.OasPensionEligibilityAmount
 import CaLaw.Rules.OasPensionEligibilityAmountProperties
 import CaLaw.Rules.DutiesNegligence
+import CaLaw.Rules.ConjugalMarriage
