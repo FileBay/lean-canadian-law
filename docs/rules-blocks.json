@@ -1331,21 +1331,40 @@
     },
     {
       "act": "Criminal Code (C-46)",
-      "claimIssue": null,
-      "claimedOn": null,
-      "holder": null,
+      "claimIssue": 903,
+      "claimedOn": "2026-12-12",
+      "holder": "FileBay",
       "id": "cc-murder-manslaughter",
       "landedOn": null,
-      "notes": "Criminal Code phase. Sub-block of the remainder of former block cc-offences-person, split at landing of cc-homicide-causation per Steward's decision on claim issue #180 (docs/block-sizing.md). Mental elements that live in case law are marked as gaps, never as satisfied rules.",
+      "notes": "Criminal Code phase. Sub-block of the remainder of former block cc-offences-person, split at landing of cc-homicide-causation per Steward's decision on claim issue #180 (docs/block-sizing.md). Encoded ss. 229, 231 (less the repealed s. 231(3.1)), 232, 233, 234, 235(2), 236, 237, 238, 239 and 240 of the Criminal Code in CaLaw/Rules/MurderManslaughter.lean from tools/rules_cc-murder-manslaughter.py (data-driven), importing CaLaw.Rules. 39 rules (26 definition, 8 penalty, 3 prohibition, 1 duty, 1 exemption), 10 override edges (8 resolved inside the block, 2 deeming edges to subject matter marked unencoded), 94 definition links, 0 typed formulas, 55 prose conditions on 31 rules recorded as marked debt under Design Plan v2. Pilot-cc already encodes s. 235(1) (CC-235-1); it is not duplicated, and s. 235(2) is encoded here. Section 230 is repealed and carries no rule. Definition closure: encoded in-block: murder (s. 229, four paragraph rules), first and second degree murder (s. 231), provocation (s. 232(2)), infanticide (s. 233), manslaughter (s. 234), earlier offence (s. 239(2) and (3)). Relied on from other blocks by reference: culpable homicide and human being (cc-homicide-causation), counsel and criminal harassment (pilot-cc), attempt and accessory after the fact (cc-parties-defences). Named gaps: bodily harm, prison, firearm, intimate partner and newly-born child (s. 2); restricted and prohibited firearm (s. 84); terrorist activity (s. 83.01); criminal organization (s. 467.1); exploitation (s. 279.04); the offences cross-referenced by number in ss. 231(5), 231(6.2) and 239(2); Part XXIII and the s. 787(1) summary conviction penalty. Mental elements that live in case law (intent and recklessness in s. 229, planned and deliberate, heat of passion and the ordinary person, unlawful object, good faith in s. 238(2), intent to kill for attempted murder, knowledge of the victim's status in s. 231(4), substantial and integral cause in s. 231(5)) are marked as gaps, never as satisfied rules. Second reading (fresh same-family readers, three rounds, each seeing only the draft data, the full provision text EN and FR, and docs/rule-shape.md): round 1, 38 rules, 304 fields: 284 ok, 2 wrong, 18 defensible, 23 rules right on every field; round 2 re-judged the 10 corrected or added rules, 80 fields: 74 ok, 2 wrong, 4 defensible; round 3 re-judged the 3 rules corrected again, 24 fields: 23 ok, 0 wrong, 1 defensible. Corrections: the source block of attempt (s. 24) named consistently, the intent-to-kill gap added to attempted murder with its definition link narrowed to s. 229(a)(i), the s. 232(1) partial defence carried as four encoded exception edges to the s. 229 paragraphs, a head rule added for s. 236(1), and notes added. French version checked by the readers: three divergences are noted in the statements and the English text is encoded (s. 231(3) deems contracted murder first degree directly and only as to the parties; s. 232(1) 'accès de colère' against 'heat of passion'; s. 239(2) 'plus de dix ans' against '10 years have elapsed'). Accounting (tools/accounting.py): 39 rules, 2 unaccounted items, both adjudicated: 'notwithstanding that he does not mean' in s. 229(b) means 'even though' and displaces no provision; 'deemed' in s. 232(3) is carried by the sibling rule CC-232-3-NOPROV's exception edge to s. 232(2), which shares the provision. Statement hash: stmt-fc509f1b, from claim issue 903 (the cc-offences-person brief hash, from claim issue #180; this sub-block has no brief page of its own yet).",
       "scope": "Part VIII, ss. 229 to 240 (extending pilot-cc's s. 235(1) via s. 235(2) without duplicating 235(1); s. 230 repealed). Split from cc-offences-person per Steward's decision on claim issue #180",
-      "status": "unclaimed",
+      "status": "done",
       "title": "Homicide: murder, manslaughter and infanticide",
       "updated": "2026-12-12",
-      "verifications": [],
+      "verifications": [
+        {
+          "layer": "second-reading",
+          "who": "lawyer agent run as fresh sub-agents, same-family: Anthropic Claude (claude-opus-5-5) in Claude Code, the same model family as the drafter",
+          "date": "2026-12-12",
+          "sourceVersion": "Criminal Code (C-46), English and French XML from the src-data/laws-lois-xml snapshot held in the repo tree",
+          "scope": "all rules, round 1 on 38 rules (304 fields) against the full English and French text of ss. 229 to 240 with docs/rule-shape.md; the readers saw no drafting notes",
+          "found": "Round 1: 2 wrong (two statements), 18 defensible; round 2 on the 10 corrected or added rules: 2 wrong (a French quotation and edge-note format on CC-232-1), 4 defensible; round 3 on the 3 rules corrected again: 0 wrong, 1 defensible. All wrong fields fixed.",
+          "artifact": "second-reading verdict files (three rounds), summarized in the block's pull request; not committed",
+          "notChecked": [
+            "case law",
+            "guidance divergence",
+            "provisions outside the closure",
+            "versions after the pinned date"
+          ]
+        }
+      ],
       "dependsOn": [
         "pilot-cc",
         "cc-homicide-causation"
-      ]
+      ],
+      "comparators": "not-applicable",
+      "boundary": "not-applicable",
+      "properties": "not-applicable"
     },
     {
       "act": "Criminal Code (C-46)",
