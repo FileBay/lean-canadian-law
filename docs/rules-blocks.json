@@ -1609,20 +1609,39 @@
     },
     {
       "act": "Criminal Code (C-46)",
-      "claimIssue": null,
-      "claimedOn": null,
-      "holder": null,
+      "claimIssue": 915,
+      "claimedOn": "2026-12-12",
+      "holder": "FileBay",
       "id": "cc-conjugal-marriage",
       "landedOn": null,
-      "notes": "Criminal Code phase. Sub-block of the remainder of former block cc-offences-person, split at landing of cc-homicide-causation per Steward's decision on claim issue #180 (docs/block-sizing.md). Mental elements that live in case law are marked as gaps, never as satisfied rules.",
+      "notes": "Criminal Code phase. Split from cc-offences-person per Steward's decision on claim issue #180 (docs/block-sizing.md). Encoded ss. 290 to 295 of the Criminal Code in CaLaw/Rules/ConjugalMarriage.lean from tools/rules_cc-conjugal-marriage.py (data-driven), importing CaLaw.Rules; ss. 287 to 289 are repealed and carry no rule. 23 rules (9 definition, 9 prohibition, 4 exemption, 1 penalty), 17 override edges (16 resolved inside the block: each of the four s. 290(2) matters of defence carries an exception edge to each of the four bigamy branches in s. 290(1); 1 deeming edge to subject matter marked unencoded, s. 290(4)), 31 definition links, 0 typed formulas, 34 prose conditions on 19 rules recorded as marked debt under Design Plan v2. Definition closure: encoded in-block: bigamy (s. 290(1), four branch rules). Relied on by reference: form of marriage (s. 214, cc-duties-negligence, CC-214-FOM). Named gaps: spouse (ordinary meaning), Canadian citizen (Citizenship Act), feigned marriage, polygamy and conjugal union (no statutory definition), lawful authority to solemnize marriage and certificate of marriage (provincial law), the federal and provincial marriage laws in s. 295, and the s. 787(1) summary conviction penalty. Good faith, reasonable grounds and 'against their will' are case-law content, marked as gaps and never as satisfied rules. The exclusion of a defence and the evidence rules (ss. 290(3), 290(5), 291(2), 293(2)) are carried as definitions by convention; the s. 292(2) corroboration rule is a prohibition on the court, following pilot-cc's CC-47-3. CC-293-2-EVID encodes s. 293(2) (the suffix avoids a Lean name clash with s. 293.2). Second reading (fresh same-family readers, each seeing only the draft data, the full provision text EN and FR, and docs/rule-shape.md): round 1, 23 rules, 184 fields: 177 ok, 0 wrong, 7 defensible, 16 rules right on every field; round 2 re-judged the 4 rules touched for defensible points (gap names on ss. 290(2)(a), (b) and 294(b), the one-witness condition on s. 292(2)), 32 fields: 30 ok, 0 wrong, 2 defensible. French version checked by the readers: no divergence changes the meaning of a rule (s. 290(2)(b) counts days, 'jour'; s. 293(1)(b) 'participe' and 'tendant à sanctionner'; 'célébrer' for both celebrates and solemnizes in ss. 293.1 to 295); the English text is encoded. Accounting (tools/accounting.py): 23 rules, 0 unaccounted items. Statement hash: stmt-fc509f1b, from claim issue 915 (the cc-offences-person brief hash, from claim issue #180; this sub-block has no brief page of its own yet).",
       "scope": "Part VIII, ss. 287 to 295 (bigamy, polygamy, forced or underage marriage, unlawful solemnization; ss. 287 to 289 repealed). Split from cc-offences-person per Steward's decision on claim issue #180",
-      "status": "unclaimed",
+      "status": "done",
       "title": "Offences against conjugal rights and marriage",
       "updated": "2026-12-12",
-      "verifications": [],
+      "verifications": [
+        {
+          "layer": "second-reading",
+          "who": "lawyer agent run as fresh sub-agents, same-family: Anthropic Claude (claude-opus-5-5) in Claude Code, the same model family as the drafter",
+          "date": "2026-12-12",
+          "sourceVersion": "Criminal Code (C-46), English and French XML from the src-data/laws-lois-xml snapshot held in the repo tree",
+          "scope": "all rules, round 1 on 23 rules (184 fields) against the full English and French text of ss. 287 to 295 with docs/rule-shape.md; the readers saw no drafting notes",
+          "found": "Round 1: 0 wrong, 7 defensible; round 2 on the 4 rules touched for defensible points: 0 wrong, 2 defensible.",
+          "artifact": "second-reading verdict files (two rounds), summarized in the block's pull request; not committed",
+          "notChecked": [
+            "case law",
+            "guidance divergence",
+            "provisions outside the closure",
+            "versions after the pinned date"
+          ]
+        }
+      ],
       "dependsOn": [
         "pilot-cc"
-      ]
+      ],
+      "comparators": "not-applicable",
+      "boundary": "not-applicable",
+      "properties": "not-applicable"
     },
     {
       "act": "Criminal Code (C-46)",
