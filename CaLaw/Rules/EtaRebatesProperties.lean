@@ -138,4 +138,30 @@ theorem rentalLandAboveThreshold :
     amountEq (rebateValue rule_ETA_256_2_6
       [("landTaxBase", ⟨6250,1⟩), ("siteValue", ⟨125000,1⟩)]) ⟨0,1⟩ = true := by decide
 
+-- SOR/91-37 s. 5.4(2.1) displaces only the (4.3) addition.
+theorem newfoundlandMunicipalitySwitch :
+    [0, 1].all (fun enabled =>
+      amountEq (rebateValue rule_ETA_259_4_3
+        [("ordinaryEntitlement", ⟨70,1⟩), ("hypotheticalEntitlement", ⟨30,1⟩),
+         ("additionApplies", ⟨enabled,1⟩)]) ⟨70 + 30 * enabled,1⟩) = true := by decide
+
+-- Of $300 on the same property only $200 is payable to this claimant.
+-- The $100 belonging to another person never enters the filtered subtotal.
+private def transitionInputs (before after : Int) : List (String × Amount) :=
+  [("federalTax165_1", ⟨1000,1⟩), ("samePersonTransitionRebates", ⟨200,1⟩),
+   ("entitledBefore", ⟨before,1⟩), ("entitledAfter", ⟨after,1⟩),
+   ("taxShare", ⟨1,1⟩), ("unitValue", ⟨300000,1⟩)]
+
+theorem transitionTaxBase :
+    amountEq (rebateValue rule_ETA_256_2_6_1 (transitionInputs 0 1)) ⟨800,1⟩ = true ∧
+    [(0,0), (1,0), (1,1)].all (fun p =>
+      amountEq (rebateValue rule_ETA_256_2_6_1 (transitionInputs p.1 p.2)) ⟨1000,1⟩) = true := by decide
+
+theorem transitionBeforeRentalCalculation :
+    [rule_ETA_256_2_3, rule_ETA_256_2_4, rule_ETA_256_2_5].all (fun r =>
+      amountEq (rebateValue r (transitionInputs 0 1)) ⟨288,1⟩ &&
+      amountEq (rebateValue r (transitionInputs 1 1)) ⟨360,1⟩ &&
+      amountEq (rebateValue r (("samePersonTransitionRebates", ⟨0,1⟩) ::
+        transitionInputs 0 1)) ⟨360,1⟩) = true := by decide
+
 end CaLaw.Rules.EtaRebatesProperties

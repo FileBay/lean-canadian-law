@@ -45,7 +45,7 @@ def rule_ETA_252_2 : Rule :=
     quote := "pay a rebate to the non-resident person equal to the tax paid by the non-resident person",
     formula := some (Expr.var "taxPaid"),
     amounts := [],
-    defLinks := ["ETA-123-DEF-EXPORT", "ETA-123-NON-RESIDENT", "ETA-123-REGISTRANT", "ETA-123-EXCLUSIVE", "ETA-123-CONSUMER", "ETA-123-PROPERTY", "ETA-123-SERVICE", "ETA-123-TAX", "ETA-123-MINISTER"] }
+    defLinks := ["ETA-123-DEF-EXPORT", "ETA-123-NON-RESIDENT", "ETA-123-REGISTRANT", "ETA-123-EXCLUSIVE", "ETA-123-CONSUMER", "ETA-123-PROPERTY", "ETA-123-SERVICE", "ETA-123-TAX", "ETA-123-MINISTER", "ETA-123-PERSON"] }
 
 def rule_ETA_252_3_A : Rule :=
   { id := "ETA-252-3-A",
@@ -59,7 +59,7 @@ def rule_ETA_252_3_A : Rule :=
     quote := "the supplier may claim a deduction under subsection 234(2)",
     formula := some (Expr.var "taxPaid"),
     amounts := [],
-    defLinks := ["ETA-123-RECIPIENT", "ETA-123-SUPPLIER", "ETA-123-PRESCRIBED", "ETA-123-TAX"] }
+    defLinks := ["ETA-123-RECIPIENT", "ETA-123-SUPPLIER", "ETA-123-PRESCRIBED", "ETA-123-TAX", "ETA-123-SUPPLY"] }
 
 def rule_ETA_252_3_B : Rule :=
   { id := "ETA-252-3-B",
@@ -75,7 +75,7 @@ def rule_ETA_252_3_B : Rule :=
     quote := "the recipient is not entitled to any rebate, refund or remission of tax",
     formula := none,
     amounts := [],
-    defLinks := ["ETA-123-RECIPIENT", "ETA-123-SUPPLIER", "ETA-123-PRESCRIBED", "ETA-123-TAX"] }
+    defLinks := ["ETA-123-RECIPIENT", "ETA-123-SUPPLIER", "ETA-123-PRESCRIBED", "ETA-123-TAX", "ETA-123-SUPPLY"] }
 
 def rule_ETA_252_2_GATE : Rule :=
   { id := "ETA-252.2-GATE",
@@ -89,7 +89,7 @@ def rule_ETA_252_2_GATE : Rule :=
     quote := "A rebate shall not be paid under section 252 to a person unless",
     formula := none,
     amounts := [],
-    defLinks := ["ETA-123-DEF-EXPORT", "ETA-123-NON-RESIDENT", "ETA-123-CONSIDERATION", "ETA-123-TAXABLE-SUPPLY", "ETA-123-ZERO-RATED"] }
+    defLinks := ["ETA-123-DEF-EXPORT", "ETA-123-NON-RESIDENT", "ETA-123-CONSIDERATION", "ETA-123-TAXABLE-SUPPLY", "ETA-123-ZERO-RATED", "ETA-123-PERSON", "ETA-123-PROPERTY", "ETA-123-TAX"] }
 
 def rule_ETA_252_3_SITE : Rule :=
   { id := "ETA-252.3-SITE",
@@ -103,7 +103,7 @@ def rule_ETA_252_3_SITE : Rule :=
     quote := "a rebate equal to the tax paid by the person in respect of that supply",
     formula := some (Expr.var "taxPaid"),
     amounts := [],
-    defLinks := ["ETA-123-NON-RESIDENT", "ETA-123-RECIPIENT", "ETA-123-REAL-PROPERTY", "ETA-123-CONVENTION", "ETA-123-BUSINESS", "ETA-123-EXCLUSIVE", "ETA-123-TAX"] }
+    defLinks := ["ETA-123-NON-RESIDENT", "ETA-123-RECIPIENT", "ETA-123-REAL-PROPERTY", "ETA-123-CONVENTION", "ETA-123-BUSINESS", "ETA-123-EXCLUSIVE", "ETA-123-TAX", "ETA-123-PERSON", "ETA-123-SUPPLY"] }
 
 def rule_ETA_252_3_SUPPLIES : Rule :=
   { id := "ETA-252.3-SUPPLIES",
@@ -117,7 +117,7 @@ def rule_ETA_252_3_SUPPLIES : Rule :=
     quote := "a rebate equal to the tax paid by the person in respect of a supply to the person of related convention supplies",
     formula := some (Expr.var "taxPaid"),
     amounts := [],
-    defLinks := ["ETA-123-NON-RESIDENT", "ETA-123-RECIPIENT", "ETA-123-REAL-PROPERTY", "ETA-123-CONVENTION", "ETA-123-RELATED-CONV", "ETA-123-TAX"] }
+    defLinks := ["ETA-123-NON-RESIDENT", "ETA-123-RECIPIENT", "ETA-123-REAL-PROPERTY", "ETA-123-CONVENTION", "ETA-123-RELATED-CONV", "ETA-123-TAX", "ETA-123-PERSON", "ETA-123-SUPPLY"] }
 
 def rule_ETA_253_3 : Rule :=
   { id := "ETA-253-3",
@@ -161,7 +161,7 @@ def rule_ETA_253_6 : Rule :=
     quote := "the Minister may at any time reassess or make an additional assessment",
     formula := none,
     amounts := [],
-    defLinks := ["ETA-123-MINISTER", "ETA-123-PERSON"] }
+    defLinks := ["ETA-123-MINISTER", "ETA-123-PERSON", "ETA-123-DEF-ASSESSMENT"] }
 
 def rule_ETA_254_2_H : Rule :=
   { id := "ETA-254-2-H",
@@ -177,7 +177,7 @@ def rule_ETA_254_2_H : Rule :=
     quote := "the lesser of $6,300 and 36% of the total tax paid by the particular individual",
     formula := some (Expr.lesser (Expr.lit ⟨6300, 1⟩) (Expr.rate ⟨36, 100⟩ (Expr.var "taxPaid"))),
     amounts := [],
-    defLinks := ["ETA-123-BUILDER", "ETA-123-DEF-SUBSTANTIAL-RENOVATION", "ETA-123-RES-CONDO-UNIT", "ETA-123-TAXABLE-SUPPLY", "ETA-123-CONSIDERATION", "ETA-123-TAX", "ETA-123-SALE", "ETA-123-EXEMPT-SUPPLY", "ETA-254-REL", "ETA-254-SINGLE"] }
+    defLinks := ["ETA-123-BUILDER", "ETA-123-DEF-SUBSTANTIAL-RENOVATION", "ETA-123-RES-CONDO-UNIT", "ETA-123-TAXABLE-SUPPLY", "ETA-123-CONSIDERATION", "ETA-123-TAX", "ETA-123-SALE", "ETA-123-EXEMPT-SUPPLY", "ETA-254-REL", "ETA-254-SINGLE", "ETA-123-INDIVIDUAL"] }
 
 def rule_ETA_254_2_I : Rule :=
   { id := "ETA-254-2-I",
@@ -193,7 +193,7 @@ def rule_ETA_254_2_I : Rule :=
     quote := "where the total consideration is more than $350,000 but less than $450,000",
     formula := some (Expr.mul (Expr.lesser (Expr.lit ⟨6300, 1⟩) (Expr.rate ⟨36, 100⟩ (Expr.var "taxPaid"))) (Expr.rate ⟨1, 100000⟩ (Expr.sub (Expr.lit ⟨450000, 1⟩) (Expr.var "totalConsideration")))),
     amounts := [],
-    defLinks := ["ETA-123-BUILDER", "ETA-123-DEF-SUBSTANTIAL-RENOVATION", "ETA-123-RES-CONDO-UNIT", "ETA-123-TAXABLE-SUPPLY", "ETA-123-CONSIDERATION", "ETA-123-TAX", "ETA-123-SALE", "ETA-123-EXEMPT-SUPPLY", "ETA-254-REL", "ETA-254-SINGLE"] }
+    defLinks := ["ETA-123-BUILDER", "ETA-123-DEF-SUBSTANTIAL-RENOVATION", "ETA-123-RES-CONDO-UNIT", "ETA-123-TAXABLE-SUPPLY", "ETA-123-CONSIDERATION", "ETA-123-TAX", "ETA-123-SALE", "ETA-123-EXEMPT-SUPPLY", "ETA-254-REL", "ETA-254-SINGLE", "ETA-123-INDIVIDUAL"] }
 
 def rule_ETA_254_3 : Rule :=
   { id := "ETA-254-3",
@@ -221,7 +221,7 @@ def rule_ETA_259_2 : Rule :=
     quote := "the percentage of government funding of the person for the year is at least 40%",
     formula := none,
     amounts := [],
-    defLinks := ["ETA-123-FISCAL-YEAR", "ETA-123-DEF-GOVERNMENT", "ETA-259-NPO", "ETA-259-FUNDING"] }
+    defLinks := ["ETA-123-FISCAL-YEAR", "ETA-123-DEF-GOVERNMENT", "ETA-259-NPO", "ETA-259-FUNDING", "ETA-123-PERSON"] }
 
 def rule_ETA_263_2 : Rule :=
   { id := "ETA-263.2",
@@ -237,7 +237,7 @@ def rule_ETA_263_2 : Rule :=
     quote := "tax paid in respect of the supply of the service is deemed to have been paid",
     formula := none,
     amounts := [],
-    defLinks := ["ETA-123-RECIPIENT", "ETA-123-SUPPLIER", "ETA-123-TAXABLE-SUPPLY", "ETA-123-SERVICE", "ETA-123-TAX"] }
+    defLinks := ["ETA-123-RECIPIENT", "ETA-123-SUPPLIER", "ETA-123-TAXABLE-SUPPLY", "ETA-123-SERVICE", "ETA-123-TAX", "ETA-123-PERSON", "ETA-123-SUPPLY"] }
 
 def rule_ETA_263_3_1 : Rule :=
   { id := "ETA-263.3-1",
@@ -265,7 +265,7 @@ def rule_ETA_252_4_CAMP : Rule :=
     quote := "the period throughout which the individual is given continuous occupancy of the campsite is less than one month",
     formula := none,
     amounts := [],
-    defLinks := ["ETA-123-DEF-SHORT-TERM-ACCOMMODATION", "ETA-123-DEF-TRAILER-PARK", "ETA-123-MONTH", "ETA-123-INDIVIDUAL", "ETA-123-SUPPLY"] }
+    defLinks := ["ETA-123-DEF-SHORT-TERM-ACCOMMODATION", "ETA-123-DEF-TRAILER-PARK", "ETA-123-MONTH", "ETA-123-INDIVIDUAL", "ETA-123-SUPPLY", "ETA-123-SERVICE", "ETA-252.4-TOUR"] }
 
 def rule_ETA_252_4_TOUR : Rule :=
   { id := "ETA-252.4-TOUR",
@@ -295,7 +295,7 @@ def rule_ETA_252_4_1_D : Rule :=
     quote := "in the case of a supply made by the organizer, the total of",
     formula := some (Expr.add (Expr.var "otherQualifyingTax") (Expr.rate ⟨1, 2⟩ (Expr.var "foodTax"))),
     amounts := [],
-    defLinks := ["ETA-123-DEF-FOREIGN-CONVENTION", "ETA-123-DEF-ORGANIZER", "ETA-123-SPONSOR", "ETA-123-REGISTRANT", "ETA-123-CONV-FACILITY", "ETA-123-RELATED-CONV", "ETA-123-CONSIDERATION", "ETA-123-TAX"] }
+    defLinks := ["ETA-123-DEF-FOREIGN-CONVENTION", "ETA-123-DEF-ORGANIZER", "ETA-123-SPONSOR", "ETA-123-REGISTRANT", "ETA-123-CONV-FACILITY", "ETA-123-RELATED-CONV", "ETA-123-CONSIDERATION", "ETA-123-TAX", "ETA-123-PROPERTY", "ETA-123-SERVICE", "ETA-123-SUPPLY"] }
 
 def rule_ETA_252_4_1_E : Rule :=
   { id := "ETA-252.4-1-E",
@@ -311,7 +311,7 @@ def rule_ETA_252_4_1_E : Rule :=
     quote := "if the property or service is food or beverages or is supplied under a contract for catering",
     formula := some (Expr.add (Expr.var "otherQualifyingTax") (Expr.rate ⟨1, 2⟩ (Expr.var "foodTax"))),
     amounts := [],
-    defLinks := ["ETA-123-DEF-FOREIGN-CONVENTION", "ETA-123-DEF-ORGANIZER", "ETA-123-SPONSOR", "ETA-123-REGISTRANT", "ETA-123-PARTICIPATING-PROV", "ETA-123-RELATED-CONV", "ETA-123-TAX"] }
+    defLinks := ["ETA-123-DEF-FOREIGN-CONVENTION", "ETA-123-DEF-ORGANIZER", "ETA-123-SPONSOR", "ETA-123-REGISTRANT", "ETA-123-PARTICIPATING-PROV", "ETA-123-RELATED-CONV", "ETA-123-TAX", "ETA-123-PROPERTY", "ETA-123-SERVICE", "ETA-123-SUPPLY"] }
 
 def rule_ETA_252_4_2 : Rule :=
   { id := "ETA-252.4-2",
@@ -325,7 +325,7 @@ def rule_ETA_252_4_2 : Rule :=
     quote := "the registrant may claim a deduction under subsection 234(2)",
     formula := some (Expr.var "amountCredited"),
     amounts := [],
-    defLinks := ["ETA-123-DEF-FOREIGN-CONVENTION", "ETA-123-DEF-ORGANIZER", "ETA-123-SPONSOR", "ETA-123-REGISTRANT", "ETA-123-TAX"] }
+    defLinks := ["ETA-123-DEF-FOREIGN-CONVENTION", "ETA-123-DEF-ORGANIZER", "ETA-123-SPONSOR", "ETA-123-REGISTRANT", "ETA-123-TAX", "ETA-123-SUPPLY"] }
 
 def rule_ETA_252_4_2_BAR : Rule :=
   { id := "ETA-252.4-2-BAR",
@@ -341,7 +341,7 @@ def rule_ETA_252_4_2_BAR : Rule :=
     quote := "the sponsor is not entitled to any rebate, refund or remission",
     formula := none,
     amounts := [],
-    defLinks := ["ETA-123-DEF-FOREIGN-CONVENTION", "ETA-123-DEF-ORGANIZER", "ETA-123-SPONSOR", "ETA-123-REGISTRANT", "ETA-123-TAX"] }
+    defLinks := ["ETA-123-DEF-FOREIGN-CONVENTION", "ETA-123-DEF-ORGANIZER", "ETA-123-SPONSOR", "ETA-123-REGISTRANT", "ETA-123-TAX", "ETA-123-SUPPLY"] }
 
 def rule_ETA_252_4_3 : Rule :=
   { id := "ETA-252.4-3",
@@ -355,7 +355,7 @@ def rule_ETA_252_4_3 : Rule :=
     quote := "pay a rebate to the organizer equal to the total of",
     formula := some (Expr.add (Expr.var "otherQualifyingTax") (Expr.rate ⟨1, 2⟩ (Expr.var "foodTax"))),
     amounts := [],
-    defLinks := ["ETA-123-DEF-FOREIGN-CONVENTION", "ETA-123-DEF-ORGANIZER", "ETA-123-CONV-FACILITY", "ETA-123-RELATED-CONV", "ETA-123-PARTICIPATING-PROV", "ETA-123-CONSIDERATION", "ETA-123-TAX"] }
+    defLinks := ["ETA-123-DEF-FOREIGN-CONVENTION", "ETA-123-DEF-ORGANIZER", "ETA-123-CONV-FACILITY", "ETA-123-RELATED-CONV", "ETA-123-PARTICIPATING-PROV", "ETA-123-CONSIDERATION", "ETA-123-TAX", "ETA-123-MINISTER", "ETA-123-PROPERTY", "ETA-123-SERVICE", "ETA-123-SUPPLY"] }
 
 def rule_ETA_252_4_4 : Rule :=
   { id := "ETA-252.4-4",
@@ -369,7 +369,7 @@ def rule_ETA_252_4_4 : Rule :=
     quote := "may claim a deduction under subsection 234(2) in respect of the amount paid or credited",
     formula := some (Expr.var "amountCredited"),
     amounts := [],
-    defLinks := ["ETA-252.4-CAMP", "ETA-123-DEF-FOREIGN-CONVENTION", "ETA-123-DEF-ORGANIZER", "ETA-123-SPONSOR", "ETA-123-CONV-FACILITY", "ETA-123-TAXABLE-SUPPLY", "ETA-123-RELATED-CONV", "ETA-123-REGISTRANT"] }
+    defLinks := ["ETA-252.4-CAMP", "ETA-123-DEF-FOREIGN-CONVENTION", "ETA-123-DEF-ORGANIZER", "ETA-123-SPONSOR", "ETA-123-CONV-FACILITY", "ETA-123-TAXABLE-SUPPLY", "ETA-123-RELATED-CONV", "ETA-123-REGISTRANT", "ETA-123-DEF-SHORT-TERM-ACCOMMODATION", "ETA-123-PERSON", "ETA-123-RECIPIENT", "ETA-123-SUPPLIER", "ETA-123-SUPPLY", "ETA-123-TAX"] }
 
 def rule_ETA_252_4_4_BAR : Rule :=
   { id := "ETA-252.4-4-BAR",
@@ -386,7 +386,7 @@ def rule_ETA_252_4_4_BAR : Rule :=
     quote := "the person is not entitled to any rebate, refund or remission",
     formula := none,
     amounts := [],
-    defLinks := ["ETA-123-DEF-FOREIGN-CONVENTION", "ETA-123-DEF-ORGANIZER", "ETA-123-SPONSOR", "ETA-123-CONV-FACILITY", "ETA-123-TAXABLE-SUPPLY", "ETA-123-REGISTRANT"] }
+    defLinks := ["ETA-123-DEF-FOREIGN-CONVENTION", "ETA-123-DEF-ORGANIZER", "ETA-123-SPONSOR", "ETA-123-CONV-FACILITY", "ETA-123-TAXABLE-SUPPLY", "ETA-123-REGISTRANT", "ETA-123-DEF-SHORT-TERM-ACCOMMODATION", "ETA-123-PERSON", "ETA-123-RECIPIENT", "ETA-123-RELATED-CONV", "ETA-123-SUPPLIER", "ETA-123-SUPPLY", "ETA-123-TAX", "ETA-252.4-CAMP"] }
 
 def rule_ETA_252_4_5 : Rule :=
   { id := "ETA-252.4-5",
@@ -400,7 +400,7 @@ def rule_ETA_252_4_5 : Rule :=
     quote := "the registrant shall file with the Minister prescribed information",
     formula := none,
     amounts := [],
-    defLinks := ["ETA-123-REGISTRANT", "ETA-123-REPORTING-PERIOD", "ETA-123-PRESCRIBED", "ETA-123-MINISTER"] }
+    defLinks := ["ETA-123-REGISTRANT", "ETA-123-REPORTING-PERIOD", "ETA-123-PRESCRIBED", "ETA-123-MINISTER", "ETA-123-PERSON"] }
 
 def rule_ETA_252_41_1_A : Rule :=
   { id := "ETA-252.41-1-A",
@@ -414,7 +414,7 @@ def rule_ETA_252_41_1_A : Rule :=
     quote := "filed within one year after the completion of the service",
     formula := some (Expr.var "taxPaid"),
     amounts := [],
-    defLinks := ["ETA-123-NON-RESIDENT", "ETA-123-SUPPLIER", "ETA-123-REAL-PROPERTY", "ETA-123-RECIPIENT", "ETA-123-TAXABLE-SUPPLY", "ETA-123-TAX"] }
+    defLinks := ["ETA-123-NON-RESIDENT", "ETA-123-SUPPLIER", "ETA-123-REAL-PROPERTY", "ETA-123-RECIPIENT", "ETA-123-TAXABLE-SUPPLY", "ETA-123-TAX", "ETA-123-MINISTER", "ETA-123-SERVICE", "ETA-123-SUPPLY"] }
 
 def rule_ETA_252_41_1_B : Rule :=
   { id := "ETA-252.41-1-B",
@@ -430,7 +430,7 @@ def rule_ETA_252_41_1_B : Rule :=
     quote := "separate from and not incidental to the supply of the property",
     formula := none,
     amounts := [],
-    defLinks := ["ETA-123-NON-RESIDENT", "ETA-123-SUPPLIER", "ETA-123-CONSIDERATION", "ETA-123-TAXABLE-SUPPLY"] }
+    defLinks := ["ETA-123-NON-RESIDENT", "ETA-123-SUPPLIER", "ETA-123-CONSIDERATION", "ETA-123-TAXABLE-SUPPLY", "ETA-123-PERSON", "ETA-123-PERSONAL-PROPERTY", "ETA-123-SERVICE", "ETA-123-SUPPLY"] }
 
 def rule_ETA_252_41_2_PAY : Rule :=
   { id := "ETA-252.41-2-PAY",
@@ -444,7 +444,7 @@ def rule_ETA_252_41_2_PAY : Rule :=
     quote := "the supplier may pay to, or credit in favour of, the non-resident person the amount of the rebate",
     formula := none,
     amounts := [],
-    defLinks := ["ETA-123-NON-RESIDENT", "ETA-123-SUPPLIER", "ETA-123-TAX"] }
+    defLinks := ["ETA-123-NON-RESIDENT", "ETA-123-SUPPLIER", "ETA-123-TAX", "ETA-123-PERSON", "ETA-123-SUPPLY"] }
 
 def rule_ETA_252_41_2_FILE : Rule :=
   { id := "ETA-252.41-2-FILE",
@@ -458,7 +458,7 @@ def rule_ETA_252_41_2_FILE : Rule :=
     quote := "the supplier shall transmit the application to the Minister",
     formula := none,
     amounts := [],
-    defLinks := ["ETA-123-SUPPLIER", "ETA-123-MINISTER", "ETA-123-REPORTING-PERIOD"] }
+    defLinks := ["ETA-123-SUPPLIER", "ETA-123-MINISTER", "ETA-123-REPORTING-PERIOD", "ETA-123-NON-RESIDENT", "ETA-123-PERSON", "ETA-123-SUPPLY", "ETA-123-TAX"] }
 
 def rule_ETA_252_41_2_INT : Rule :=
   { id := "ETA-252.41-2-INT",
@@ -474,7 +474,7 @@ def rule_ETA_252_41_2_INT : Rule :=
     quote := "interest under subsection 297(4) is not payable",
     formula := none,
     amounts := [],
-    defLinks := ["ETA-123-SUPPLIER"] }
+    defLinks := ["ETA-123-SUPPLIER", "ETA-123-MINISTER", "ETA-123-NON-RESIDENT", "ETA-123-PERSON", "ETA-123-SUPPLY", "ETA-123-TAX"] }
 
 def rule_ETA_252_41_3 : Rule :=
   { id := "ETA-252.41-3",
@@ -538,7 +538,7 @@ def rule_ETA_253_1 : Rule :=
     quote := "pay a rebate in respect of the property or service to the individual for each calendar year",
     formula := some (Expr.mul (Expr.var "taxFraction") (Expr.sub (Expr.var "deductibleAmount") (Expr.var "reimbursements"))),
     amounts := [],
-    defLinks := ["ETA-123-DEF-EMPLOYEE", "ETA-123-DEF-EMPLOYER", "ETA-123-DEF-OFFICE", "ETA-123-REGISTRANT", "ETA-123-INDIVIDUAL", "ETA-123-PARTICIPATING-PROV", "ETA-123-TAX", "ETA-123-PRESCRIBED"] }
+    defLinks := ["ETA-123-DEF-EMPLOYEE", "ETA-123-DEF-EMPLOYER", "ETA-123-DEF-OFFICE", "ETA-123-REGISTRANT", "ETA-123-INDIVIDUAL", "ETA-123-PARTICIPATING-PROV", "ETA-123-TAX", "ETA-123-PRESCRIBED", "ETA-123-2-CANADA", "ETA-123-LISTED", "ETA-123-MINISTER", "ETA-123-PERSON", "ETA-123-PROPERTY", "ETA-123-SERVICE", "ETA-123-SUPPLY"] }
 
 def rule_ETA_253_2 : Rule :=
   { id := "ETA-253-2",
@@ -552,7 +552,7 @@ def rule_ETA_253_2 : Rule :=
     quote := "shall not exceed the amount that would be an input tax credit of the partnership",
     formula := some (Expr.lesser (Expr.var "annualRebate") (Expr.var "hypotheticalPartnershipCredit")),
     amounts := [],
-    defLinks := ["ETA-123-FISCAL-YEAR", "ETA-123-CAPITAL-PROPERTY", "ETA-123-COMMERCIAL-ACTIVITY", "ETA-123-REPORTING-PERIOD"] }
+    defLinks := ["ETA-123-FISCAL-YEAR", "ETA-123-CAPITAL-PROPERTY", "ETA-123-COMMERCIAL-ACTIVITY", "ETA-123-REPORTING-PERIOD", "ETA-123-INDIVIDUAL", "ETA-123-PRESCRIBED", "ETA-123-PROPERTY", "ETA-123-SERVICE", "ETA-123-TAX"] }
 
 def rule_ETA_253_5_A : Rule :=
   { id := "ETA-253-5-A",
@@ -630,7 +630,7 @@ def rule_ETA_254_SINGLE : Rule :=
     quote := "a multiple unit residential complex that does not contain more than two residential units",
     formula := none,
     amounts := [],
-    defLinks := ["ETA-123-DEF-MULTIPLE-UNIT-RESIDENTIAL-COMPLEX", "ETA-123-RES-UNIT", "ETA-123-RES-COMPLEX"] }
+    defLinks := ["ETA-123-DEF-MULTIPLE-UNIT-RESIDENTIAL-COMPLEX", "ETA-123-RES-UNIT", "ETA-123-RES-COMPLEX", "ETA-123-SUPPLY"] }
 
 def rule_ETA_259_NPO : Rule :=
   { id := "ETA-259-NPO",
@@ -672,7 +672,7 @@ def rule_ETA_123_CONSUMER : Rule :=
     quote := "personal consumption, use or enjoyment of any other individual at the particular individual’s expense",
     formula := none,
     amounts := [],
-    defLinks := ["ETA-123-DEF-IMPORT", "ETA-123-INDIVIDUAL", "ETA-123-PROPERTY", "ETA-123-SERVICE", "ETA-123-COMMERCIAL-ACTIVITY", "ETA-123-EXEMPT-SUPPLY"] }
+    defLinks := ["ETA-123-DEF-IMPORT", "ETA-123-INDIVIDUAL", "ETA-123-PROPERTY", "ETA-123-SERVICE", "ETA-123-COMMERCIAL-ACTIVITY", "ETA-123-EXEMPT-SUPPLY", "ETA-123-SUPPLY"] }
 
 def rule_ETA_123_EXCISABLE : Rule :=
   { id := "ETA-123-EXCISABLE",
@@ -705,7 +705,7 @@ def rule_ETA_263_3_2 : Rule :=
     quote := "is entitled to the other rebate",
     formula := none,
     amounts := [],
-    defLinks := ["ETA-263.3-1", "ETA-123-DEF-COMMON-LAW-PARTNER"] }
+    defLinks := ["ETA-263.3-1", "ETA-123-DEF-COMMON-LAW-PARTNER", "ETA-123-INDIVIDUAL"] }
 
 def rule_ETA_263_3_3 : Rule :=
   { id := "ETA-263.3-3",
@@ -722,7 +722,7 @@ def rule_ETA_263_3_3 : Rule :=
     quote := "the other individual is deemed, for the purposes of subsection (2)",
     formula := none,
     amounts := [],
-    defLinks := ["ETA-263.3-1", "ETA-123-DEF-COMMON-LAW-PARTNER"] }
+    defLinks := ["ETA-263.3-1", "ETA-123-DEF-COMMON-LAW-PARTNER", "ETA-123-INDIVIDUAL"] }
 
 def rule_ETA_262_1 : Rule :=
   { id := "ETA-262-1",
@@ -854,7 +854,7 @@ def rule_ETA_263_4_1 : Rule :=
     quote := "the holder of which is entitled to possession of a residential unit located in the residential complex",
     formula := none,
     amounts := [],
-    defLinks := ["ETA-123-SALE", "ETA-123-RES-UNIT", "ETA-123-RES-COMPLEX", "ETA-123-DEF-COOPERATIVE-HOUSING-CORPORATION"] }
+    defLinks := ["ETA-123-SALE", "ETA-123-RES-UNIT", "ETA-123-RES-COMPLEX", "ETA-123-DEF-COOPERATIVE-HOUSING-CORPORATION", "ETA-123-BUILDER"] }
 
 def rule_ETA_263_4_2_A : Rule :=
   { id := "ETA-263.4-2-A",
@@ -898,7 +898,7 @@ def rule_ETA_263_4_3 : Rule :=
     quote := "the agreement of sale is later varied, altered or assigned",
     formula := none,
     amounts := [],
-    defLinks := ["ETA-263.4-1"] }
+    defLinks := ["ETA-263.4-1", "ETA-123-RES-COMPLEX"] }
 
 def rule_ETA_263_4_4 : Rule :=
   { id := "ETA-263.4-4",
@@ -914,7 +914,7 @@ def rule_ETA_263_4_4 : Rule :=
     quote := "the other agreement of sale is deemed to have been entered into before March 20, 2025",
     formula := none,
     amounts := [],
-    defLinks := ["ETA-263.4-1", "ETA-263.4-2-A", "ETA-123-DEF-COOPERATIVE-HOUSING-CORPORATION", "ETA-126-1"] }
+    defLinks := ["ETA-263.4-1", "ETA-263.4-2-A", "ETA-123-DEF-COOPERATIVE-HOUSING-CORPORATION", "ETA-126-1", "ETA-123-BUILDER", "ETA-123-INDIVIDUAL", "ETA-123-PERSON", "ETA-123-RES-COMPLEX"] }
 
 def rule_ETA_263_4_5 : Rule :=
   { id := "ETA-263.4-5",
@@ -930,7 +930,7 @@ def rule_ETA_263_4_5 : Rule :=
     quote := "the other agreement of sale is deemed to have been entered into before March 20, 2025",
     formula := none,
     amounts := [],
-    defLinks := ["ETA-263.4-1", "ETA-263.4-2-A", "ETA-263.4-2-B", "ETA-123-DEF-COOPERATIVE-HOUSING-CORPORATION", "ETA-126-1"] }
+    defLinks := ["ETA-263.4-1", "ETA-263.4-2-A", "ETA-263.4-2-B", "ETA-123-DEF-COOPERATIVE-HOUSING-CORPORATION", "ETA-126-1", "ETA-123-BUILDER", "ETA-123-INDIVIDUAL", "ETA-123-PERSON", "ETA-123-RES-COMPLEX"] }
 
 def rule_ETA_263 : Rule :=
   { id := "ETA-263",
@@ -944,7 +944,7 @@ def rule_ETA_263 : Rule :=
     quote := "to the extent that it can reasonably be regarded that",
     formula := none,
     amounts := [],
-    defLinks := ["ETA-123-PERSON", "ETA-123-AMOUNT", "ETA-123-DEF-CREDIT-NOTE", "ETA-123-DEF-DEBIT-NOTE"] }
+    defLinks := ["ETA-123-PERSON", "ETA-123-AMOUNT", "ETA-123-DEF-CREDIT-NOTE", "ETA-123-DEF-DEBIT-NOTE", "ETA-123-TAX"] }
 
 def rule_ETA_263_01_1 : Rule :=
   { id := "ETA-263.01-1",
@@ -972,7 +972,7 @@ def rule_ETA_263_01_1 : Rule :=
     quote := "at a time when the person was a selected listed financial institution",
     formula := none,
     amounts := [],
-    defLinks := ["ETA-123-BUSINESS", "ETA-123-TAX"] }
+    defLinks := ["ETA-123-BUSINESS", "ETA-123-TAX", "ETA-123-PERSON", "ETA-123-PROPERTY", "ETA-123-SELECTED-LISTED", "ETA-123-SERVICE", "ETA-123-SUPPLY"] }
 
 def rule_ETA_263_01_2 : Rule :=
   { id := "ETA-263.01-2",
@@ -988,7 +988,7 @@ def rule_ETA_263_01_2 : Rule :=
     quote := "investigating, settling or defending a claim",
     formula := none,
     amounts := [],
-    defLinks := ["ETA-123-EXCLUSIVE", "ETA-123-TAX", "ETA-123-DEF-INSURER", "ETA-123-DEF-INSURANCE-POLICY"] }
+    defLinks := ["ETA-123-EXCLUSIVE", "ETA-123-TAX", "ETA-123-DEF-INSURER", "ETA-123-DEF-INSURANCE-POLICY", "ETA-123-PROPERTY", "ETA-123-SERVICE", "ETA-123-SUPPLY"] }
 
 def rule_ETA_263_01_3 : Rule :=
   { id := "ETA-263.01-3",
@@ -1004,7 +1004,7 @@ def rule_ETA_263_01_3 : Rule :=
     quote := "the surety’s obligations under a performance bond",
     formula := none,
     amounts := [],
-    defLinks := ["ETA-123-CAPITAL-PROPERTY", "ETA-123-REAL-PROPERTY"] }
+    defLinks := ["ETA-123-CAPITAL-PROPERTY", "ETA-123-REAL-PROPERTY", "ETA-123-2-CANADA", "ETA-123-PERSON", "ETA-123-PROPERTY", "ETA-123-SERVICE", "ETA-123-SUPPLY", "ETA-123-TAX"] }
 
 def rule_ETA_263_01_4 : Rule :=
   { id := "ETA-263.01-4",
@@ -1020,7 +1020,7 @@ def rule_ETA_263_01_4 : Rule :=
     quote := "a rebate under section 261.31 in respect of a prescribed amount of tax may be paid",
     formula := none,
     amounts := [],
-    defLinks := ["ETA-123-PRESCRIBED"] }
+    defLinks := ["ETA-123-PRESCRIBED", "ETA-123-PERSON", "ETA-123-TAX"] }
 
 def rule_ETA_263_02 : Rule :=
   { id := "ETA-263.02",
@@ -1080,7 +1080,7 @@ def rule_ETA_264_2 : Rule :=
     quote := "by reason of section 263, reduced the amount of any other rebate",
     formula := none,
     amounts := [],
-    defLinks := ["ETA-123-AMOUNT"] }
+    defLinks := ["ETA-123-AMOUNT", "ETA-123-PERSON"] }
 
 def rule_ETA_254_2_1_F : Rule :=
   { id := "ETA-254-2.1-F",
@@ -1096,7 +1096,7 @@ def rule_ETA_254_2_1_F : Rule :=
     quote := "in addition to the rebate, if any, payable under subsection (2)",
     formula := some (Expr.sub (Expr.lesser (Expr.lit ⟨50000, 1⟩) (Expr.var "taxPaid")) (Expr.var "ordinaryEntitlement")),
     amounts := [],
-    defLinks := ["ETA-254-SINGLE", "ETA-123-RES-CONDO-UNIT", "ETA-123-FIRST-BUYER", "ETA-123-TAX", "ETA-123-DEF-SUBSTANTIAL-RENOVATION"] }
+    defLinks := ["ETA-254-SINGLE", "ETA-123-RES-CONDO-UNIT", "ETA-123-FIRST-BUYER", "ETA-123-TAX", "ETA-123-DEF-SUBSTANTIAL-RENOVATION", "ETA-123-CONSIDERATION", "ETA-123-INDIVIDUAL"] }
 
 def rule_ETA_254_2_1_G : Rule :=
   { id := "ETA-254-2.1-G",
@@ -1112,7 +1112,7 @@ def rule_ETA_254_2_1_G : Rule :=
     quote := "more than $1,000,000 but less than $1,500,000",
     formula := some (Expr.mul (Expr.lesser (Expr.lit ⟨50000, 1⟩) (Expr.var "taxPaid")) (Expr.rate ⟨1, 500000⟩ (Expr.sub (Expr.lit ⟨1500000, 1⟩) (Expr.var "totalConsideration")))),
     amounts := [],
-    defLinks := ["ETA-254-SINGLE", "ETA-123-RES-CONDO-UNIT", "ETA-123-FIRST-BUYER", "ETA-123-TAX", "ETA-123-CONSIDERATION", "ETA-123-DEF-SUBSTANTIAL-RENOVATION"] }
+    defLinks := ["ETA-254-SINGLE", "ETA-123-RES-CONDO-UNIT", "ETA-123-FIRST-BUYER", "ETA-123-TAX", "ETA-123-CONSIDERATION", "ETA-123-DEF-SUBSTANTIAL-RENOVATION", "ETA-123-INDIVIDUAL"] }
 
 def rule_ETA_254_4 : Rule :=
   { id := "ETA-254-4",
@@ -1126,7 +1126,7 @@ def rule_ETA_254_4 : Rule :=
     quote := "the builder may pay or credit the amount of the rebate",
     formula := none,
     amounts := [],
-    defLinks := ["ETA-254-SINGLE", "ETA-123-PRESCRIBED", "ETA-123-BUILDER"] }
+    defLinks := ["ETA-254-SINGLE", "ETA-123-PRESCRIBED", "ETA-123-BUILDER", "ETA-123-INDIVIDUAL", "ETA-123-RES-CONDO-UNIT", "ETA-123-SALE", "ETA-123-TAX", "ETA-123-TAXABLE-SUPPLY"] }
 
 def rule_ETA_254_5_A : Rule :=
   { id := "ETA-254-5-A",
@@ -1144,7 +1144,7 @@ def rule_ETA_254_5_A : Rule :=
     quote := "the builder shall transmit the application to the Minister",
     formula := none,
     amounts := [],
-    defLinks := ["ETA-123-REPORTING-PERIOD", "ETA-123-BUILDER"] }
+    defLinks := ["ETA-123-REPORTING-PERIOD", "ETA-123-BUILDER", "ETA-123-MINISTER"] }
 
 def rule_ETA_254_5_B : Rule :=
   { id := "ETA-254-5-B",
@@ -1177,7 +1177,7 @@ def rule_ETA_254_6 : Rule :=
     quote := "the builder and the individual are jointly and severally, or solidarily, liable",
     formula := none,
     amounts := [],
-    defLinks := ["ETA-123-BUILDER"] }
+    defLinks := ["ETA-123-BUILDER", "ETA-123-INDIVIDUAL", "ETA-123-RES-CONDO-UNIT", "ETA-254-SINGLE"] }
 
 def rule_ETA_254_1_LEASE : Rule :=
   { id := "ETA-254.1-LEASE",
@@ -1205,7 +1205,7 @@ def rule_ETA_254_1_REL : Rule :=
     quote := "who is related to the particular individual",
     formula := none,
     amounts := [],
-    defLinks := ["ETA-123-DEF-COMMON-LAW-PARTNER"] }
+    defLinks := ["ETA-123-DEF-COMMON-LAW-PARTNER", "ETA-123-INDIVIDUAL"] }
 
 def rule_ETA_254_1_SINGLE : Rule :=
   { id := "ETA-254.1-SINGLE",
@@ -1219,7 +1219,7 @@ def rule_ETA_254_1_SINGLE : Rule :=
     quote := "a multiple unit residential complex that does not contain more than two residential units",
     formula := none,
     amounts := [],
-    defLinks := ["ETA-123-RES-COMPLEX", "ETA-123-DEF-MULTIPLE-UNIT-RESIDENTIAL-COMPLEX"] }
+    defLinks := ["ETA-123-RES-COMPLEX", "ETA-123-DEF-MULTIPLE-UNIT-RESIDENTIAL-COMPLEX", "ETA-123-RES-UNIT", "ETA-123-SUPPLY"] }
 
 def rule_ETA_254_1_CONS : Rule :=
   { id := "ETA-254.1-CONS",
@@ -1233,7 +1233,7 @@ def rule_ETA_254_1_CONS : Rule :=
     quote := "as consideration for the supply of an option to purchase that land",
     formula := none,
     amounts := [],
-    defLinks := ["ETA-123-CONSIDERATION", "ETA-123-BUILDER"] }
+    defLinks := ["ETA-123-CONSIDERATION", "ETA-123-BUILDER", "ETA-123-INDIVIDUAL", "ETA-123-SALE", "ETA-123-SUPPLY"] }
 
 def rule_ETA_254_1_2_H : Rule :=
   { id := "ETA-254.1-2-H",
@@ -1249,7 +1249,7 @@ def rule_ETA_254_1_2_H : Rule :=
     quote := "an amount equal to 1.71% of the total",
     formula := some (Expr.rate ⟨171, 10000⟩ (Expr.var "buildingPrice")),
     amounts := [],
-    defLinks := ["ETA-254.1-LEASE", "ETA-254.1-REL", "ETA-254.1-SINGLE", "ETA-254.1-CONS", "ETA-123-BUILDER", "ETA-123-DEF-FAIR-MARKET-VALUE", "ETA-123-DEF-SUBSTANTIAL-RENOVATION"] }
+    defLinks := ["ETA-254.1-LEASE", "ETA-254.1-REL", "ETA-254.1-SINGLE", "ETA-254.1-CONS", "ETA-123-BUILDER", "ETA-123-DEF-FAIR-MARKET-VALUE", "ETA-123-DEF-SUBSTANTIAL-RENOVATION", "ETA-123-CONSIDERATION", "ETA-123-INDIVIDUAL", "ETA-123-SALE", "ETA-123-SUPPLY"] }
 
 def rule_ETA_254_1_2_I : Rule :=
   { id := "ETA-254.1-2-I",
@@ -1265,7 +1265,7 @@ def rule_ETA_254_1_2_I : Rule :=
     quote := "the lesser of $6,300 and 1.71% of the total consideration",
     formula := some (Expr.mul (Expr.lesser (Expr.lit ⟨6300, 1⟩) (Expr.rate ⟨171, 10000⟩ (Expr.var "buildingPrice"))) (Expr.rate ⟨1, 105000⟩ (Expr.sub (Expr.lit ⟨472500, 1⟩) (Expr.var "possessionValue")))),
     amounts := [],
-    defLinks := ["ETA-254.1-LEASE", "ETA-254.1-REL", "ETA-254.1-SINGLE", "ETA-254.1-CONS", "ETA-123-BUILDER", "ETA-123-DEF-FAIR-MARKET-VALUE", "ETA-123-DEF-SUBSTANTIAL-RENOVATION"] }
+    defLinks := ["ETA-254.1-LEASE", "ETA-254.1-REL", "ETA-254.1-SINGLE", "ETA-254.1-CONS", "ETA-123-BUILDER", "ETA-123-DEF-FAIR-MARKET-VALUE", "ETA-123-DEF-SUBSTANTIAL-RENOVATION", "ETA-123-SUPPLY"] }
 
 def rule_ETA_254_1_2_1_F : Rule :=
   { id := "ETA-254.1-2.1-F",
@@ -1281,7 +1281,7 @@ def rule_ETA_254_1_2_1_F : Rule :=
     quote := "the lesser of $50,000 and 4.77% of the total consideration",
     formula := some (Expr.sub (Expr.lesser (Expr.lit ⟨50000, 1⟩) (Expr.rate ⟨477, 10000⟩ (Expr.var "buildingPrice"))) (Expr.var "ordinaryEntitlement")),
     amounts := [],
-    defLinks := ["ETA-254.1-LEASE", "ETA-254.1-REL", "ETA-254.1-SINGLE", "ETA-254.1-CONS", "ETA-123-FIRST-BUYER", "ETA-123-DEF-SUBSTANTIAL-RENOVATION"] }
+    defLinks := ["ETA-254.1-LEASE", "ETA-254.1-REL", "ETA-254.1-SINGLE", "ETA-254.1-CONS", "ETA-123-FIRST-BUYER", "ETA-123-DEF-SUBSTANTIAL-RENOVATION", "ETA-123-CONSIDERATION", "ETA-123-DEF-FAIR-MARKET-VALUE", "ETA-123-INDIVIDUAL"] }
 
 def rule_ETA_254_1_2_1_G : Rule :=
   { id := "ETA-254.1-2.1-G",
@@ -1297,7 +1297,7 @@ def rule_ETA_254_1_2_1_G : Rule :=
     quote := "more than $1,050,000 but less than $1,575,000",
     formula := some (Expr.mul (Expr.lesser (Expr.lit ⟨50000, 1⟩) (Expr.rate ⟨477, 10000⟩ (Expr.var "buildingPrice"))) (Expr.rate ⟨1, 525000⟩ (Expr.sub (Expr.lit ⟨1575000, 1⟩) (Expr.var "possessionValue")))),
     amounts := [],
-    defLinks := ["ETA-254.1-LEASE", "ETA-254.1-REL", "ETA-254.1-SINGLE", "ETA-254.1-CONS", "ETA-123-FIRST-BUYER", "ETA-123-DEF-SUBSTANTIAL-RENOVATION"] }
+    defLinks := ["ETA-254.1-LEASE", "ETA-254.1-REL", "ETA-254.1-SINGLE", "ETA-254.1-CONS", "ETA-123-FIRST-BUYER", "ETA-123-DEF-SUBSTANTIAL-RENOVATION", "ETA-123-CONSIDERATION", "ETA-123-DEF-FAIR-MARKET-VALUE"] }
 
 def rule_ETA_254_1_2_2 : Rule :=
   { id := "ETA-254.1-2.2",
@@ -1311,7 +1311,7 @@ def rule_ETA_254_1_2_2 : Rule :=
     quote := "the tax that the builder is deemed to have paid and collected under subsection 191(1)",
     formula := none,
     amounts := [],
-    defLinks := ["ETA-123-BUILDER"] }
+    defLinks := ["ETA-123-BUILDER", "ETA-123-RES-COMPLEX", "ETA-123-SUPPLY", "ETA-123-TAX"] }
 
 def rule_ETA_254_1_3 : Rule :=
   { id := "ETA-254.1-3",
@@ -1325,7 +1325,7 @@ def rule_ETA_254_1_3 : Rule :=
     quote := "within two years after the day possession of the complex is transferred",
     formula := none,
     amounts := [],
-    defLinks := [] }
+    defLinks := ["ETA-123-INDIVIDUAL", "ETA-123-RES-COMPLEX"] }
 
 def rule_ETA_254_1_4 : Rule :=
   { id := "ETA-254.1-4",
@@ -1339,7 +1339,7 @@ def rule_ETA_254_1_4 : Rule :=
     quote := "the builder may pay to, or credit in favour of, the individual",
     formula := none,
     amounts := [],
-    defLinks := ["ETA-123-PRESCRIBED", "ETA-254.1-SINGLE", "ETA-123-BUILDER"] }
+    defLinks := ["ETA-123-PRESCRIBED", "ETA-254.1-SINGLE", "ETA-123-BUILDER", "ETA-123-INDIVIDUAL", "ETA-123-RES-CONDO-UNIT", "ETA-123-SUPPLY"] }
 
 def rule_ETA_254_1_5_A : Rule :=
   { id := "ETA-254.1-5-A",
@@ -1356,7 +1356,7 @@ def rule_ETA_254_1_5_A : Rule :=
     quote := "the builder shall transmit the application to the Minister",
     formula := none,
     amounts := [],
-    defLinks := ["ETA-123-BUILDER"] }
+    defLinks := ["ETA-123-BUILDER", "ETA-123-MINISTER", "ETA-123-REPORTING-PERIOD"] }
 
 def rule_ETA_254_1_5_B : Rule :=
   { id := "ETA-254.1-5-B",
@@ -1388,7 +1388,7 @@ def rule_ETA_254_1_6 : Rule :=
     quote := "the builder knows or ought to know that the individual is not entitled to the rebate",
     formula := none,
     amounts := [],
-    defLinks := ["ETA-123-BUILDER"] }
+    defLinks := ["ETA-123-BUILDER", "ETA-123-INDIVIDUAL", "ETA-123-RES-COMPLEX"] }
 
 def rule_ETA_259_3_GENERAL : Rule :=
   { id := "ETA-259-3-GENERAL",
@@ -1407,7 +1407,7 @@ def rule_ETA_259_3_GENERAL : Rule :=
     quote := "the amount equal to the specified provincial percentage",
     formula := some (Expr.add (Expr.mul (Expr.var "federalRate") (Expr.var "federalBase")) (Expr.mul (Expr.var "provincialRate") (Expr.var "provincialBase"))),
     amounts := [],
-    defLinks := ["ETA-259-2", "ETA-259-CLAIM", "ETA-259-CHARITY", "ETA-259-SELECTED", "ETA-259-FEDRATE", "ETA-259-PROVRATE", "ETA-259-NCT", "ETA-123-FISCAL-YEAR", "ETA-123-DEF-PUBLIC-SERVICE-BODY"] }
+    defLinks := ["ETA-259-2", "ETA-259-CLAIM", "ETA-259-CHARITY", "ETA-259-SELECTED", "ETA-259-FEDRATE", "ETA-259-PROVRATE", "ETA-259-NCT", "ETA-123-FISCAL-YEAR", "ETA-123-DEF-PUBLIC-SERVICE-BODY", "ETA-123-LISTED", "ETA-123-MINISTER", "ETA-123-PARTICIPATING-PROV", "ETA-123-PERSON", "ETA-123-PRESCRIBED", "ETA-123-PROPERTY", "ETA-123-REGISTRANT", "ETA-123-SERVICE", "ETA-123-TAX"] }
 
 def rule_ETA_259_3_PRESCRIBED : Rule :=
   { id := "ETA-259-3-PRESCRIBED",
@@ -1426,7 +1426,7 @@ def rule_ETA_259_3_PRESCRIBED : Rule :=
     quote := "in the case of a person of a prescribed class resident in a participating province",
     formula := some (Expr.add (Expr.mul (Expr.var "federalRate") (Expr.var "federalBase")) (Expr.var "prescribedAmount")),
     amounts := [],
-    defLinks := ["ETA-259-2", "ETA-123-PRESCRIBED", "ETA-259-CLAIM", "ETA-259-CHARITY", "ETA-259-SELECTED", "ETA-259-FEDRATE", "ETA-259-NCT", "ETA-123-FISCAL-YEAR", "ETA-123-DEF-PUBLIC-SERVICE-BODY"] }
+    defLinks := ["ETA-259-2", "ETA-123-PRESCRIBED", "ETA-259-CLAIM", "ETA-259-CHARITY", "ETA-259-SELECTED", "ETA-259-FEDRATE", "ETA-259-NCT", "ETA-123-FISCAL-YEAR", "ETA-123-DEF-PUBLIC-SERVICE-BODY", "ETA-123-LISTED", "ETA-123-MINISTER", "ETA-123-NEW-HVAT-SYSTEM", "ETA-123-PARTICIPATING-PROV", "ETA-123-PERSON", "ETA-123-PROPERTY", "ETA-123-REGISTRANT", "ETA-123-SERVICE", "ETA-123-TAX", "ETA-259-PROVRATE"] }
 
 def rule_ETA_255_REL : Rule :=
   { id := "ETA-255-REL",
@@ -1440,7 +1440,7 @@ def rule_ETA_255_REL : Rule :=
     quote := "another individual who is related to the particular individual",
     formula := none,
     amounts := [],
-    defLinks := ["ETA-123-DEF-COMMON-LAW-PARTNER"] }
+    defLinks := ["ETA-123-DEF-COMMON-LAW-PARTNER", "ETA-123-INDIVIDUAL"] }
 
 def rule_ETA_255_2_G : Rule :=
   { id := "ETA-255-2-G",
@@ -1488,7 +1488,7 @@ def rule_ETA_255_2_1_F : Rule :=
     quote := "the lesser of $50,000 and 4.77% of the total consideration",
     formula := some (Expr.sub (Expr.lesser (Expr.lit ⟨50000, 1⟩) (Expr.rate ⟨477, 10000⟩ (Expr.var "totalConsideration"))) (Expr.var "ordinaryEntitlement")),
     amounts := [],
-    defLinks := ["ETA-123-FIRST-BUYER", "ETA-123-CONSIDERATION", "ETA-123-DEF-SUBSTANTIAL-RENOVATION"] }
+    defLinks := ["ETA-123-FIRST-BUYER", "ETA-123-CONSIDERATION", "ETA-123-DEF-SUBSTANTIAL-RENOVATION", "ETA-123-DEF-COOPERATIVE-HOUSING-CORPORATION", "ETA-123-INDIVIDUAL", "ETA-123-RES-COMPLEX"] }
 
 def rule_ETA_255_2_1_G : Rule :=
   { id := "ETA-255-2.1-G",
@@ -1504,7 +1504,7 @@ def rule_ETA_255_2_1_G : Rule :=
     quote := "more than $1,050,000 but less than $1,575,000",
     formula := some (Expr.mul (Expr.lesser (Expr.lit ⟨50000, 1⟩) (Expr.rate ⟨477, 10000⟩ (Expr.var "totalConsideration"))) (Expr.rate ⟨1, 525000⟩ (Expr.sub (Expr.lit ⟨1575000, 1⟩) (Expr.var "totalConsideration")))),
     amounts := [],
-    defLinks := ["ETA-123-FIRST-BUYER", "ETA-123-CONSIDERATION", "ETA-123-DEF-SUBSTANTIAL-RENOVATION"] }
+    defLinks := ["ETA-123-FIRST-BUYER", "ETA-123-CONSIDERATION", "ETA-123-DEF-SUBSTANTIAL-RENOVATION", "ETA-123-DEF-COOPERATIVE-HOUSING-CORPORATION", "ETA-123-RES-COMPLEX"] }
 
 def rule_ETA_255_3 : Rule :=
   { id := "ETA-255-3",
@@ -1518,7 +1518,7 @@ def rule_ETA_255_3 : Rule :=
     quote := "within two years after the day ownership of the share is transferred",
     formula := none,
     amounts := [],
-    defLinks := [] }
+    defLinks := ["ETA-123-DEF-COOPERATIVE-HOUSING-CORPORATION", "ETA-123-INDIVIDUAL"] }
 
 def rule_ETA_259_CLAIM : Rule :=
   { id := "ETA-259-CLAIM",
@@ -1532,7 +1532,7 @@ def rule_ETA_259_CLAIM : Rule :=
     quote := "the reporting period of the person that includes that time",
     formula := none,
     amounts := [],
-    defLinks := ["ETA-123-REGISTRANT", "ETA-123-REPORTING-PERIOD", "ETA-123-FISCAL-YEAR", "ETA-123-DEF-FISCAL-QUARTER"] }
+    defLinks := ["ETA-123-REGISTRANT", "ETA-123-REPORTING-PERIOD", "ETA-123-FISCAL-YEAR", "ETA-123-DEF-FISCAL-QUARTER", "ETA-123-PERSON"] }
 
 def rule_ETA_259_CHARITY : Rule :=
   { id := "ETA-259-CHARITY",
@@ -1560,7 +1560,7 @@ def rule_ETA_259_SELECTED : Rule :=
     quote := "a school authority that is established and operated otherwise than for profit",
     formula := none,
     amounts := [],
-    defLinks := ["ETA-259-OP", "ETA-259-EXTERNAL", "ETA-259-MUNI", "ETA-123-DEF-PUBLIC-COLLEGE", "ETA-123-DEF-SCHOOL-AUTHORITY", "ETA-123-DEF-UNIVERSITY"] }
+    defLinks := ["ETA-259-OP", "ETA-259-EXTERNAL", "ETA-259-MUNI", "ETA-123-DEF-PUBLIC-COLLEGE", "ETA-123-DEF-SCHOOL-AUTHORITY", "ETA-123-DEF-UNIVERSITY", "ETA-123-DEF-HOSPITAL-AUTHORITY"] }
 
 def rule_ETA_259_FEDRATE : Rule :=
   { id := "ETA-259-FEDRATE",
@@ -1574,7 +1574,7 @@ def rule_ETA_259_FEDRATE : Rule :=
     quote := "in the case of a hospital authority, a facility operator or an external supplier, 83%",
     formula := none,
     amounts := [],
-    defLinks := ["ETA-259-SELECTED", "ETA-259-CHARITY", "ETA-259-2", "ETA-123-DEF-PUBLIC-COLLEGE"] }
+    defLinks := ["ETA-259-SELECTED", "ETA-259-CHARITY", "ETA-259-2", "ETA-123-DEF-PUBLIC-COLLEGE", "ETA-123-DEF-HOSPITAL-AUTHORITY", "ETA-123-DEF-SCHOOL-AUTHORITY", "ETA-123-DEF-UNIVERSITY", "ETA-259-EXTERNAL", "ETA-259-OP"] }
 
 def rule_ETA_259_PROVRATE : Rule :=
   { id := "ETA-259-PROVRATE",
@@ -1590,7 +1590,7 @@ def rule_ETA_259_PROVRATE : Rule :=
     quote := "the prescribed percentage for that class in respect of the participating province",
     formula := none,
     amounts := [],
-    defLinks := ["ETA-259-SELECTED", "ETA-259-CHARITY", "ETA-259-2", "ETA-123-PRESCRIBED", "ETA-123-DEF-PUBLIC-COLLEGE"] }
+    defLinks := ["ETA-259-SELECTED", "ETA-259-CHARITY", "ETA-259-2", "ETA-123-PRESCRIBED", "ETA-123-DEF-PUBLIC-COLLEGE", "ETA-123-DEF-GOVERNMENT", "ETA-123-DEF-HOSPITAL-AUTHORITY", "ETA-123-DEF-SCHOOL-AUTHORITY", "ETA-123-DEF-UNIVERSITY", "ETA-123-HARMONIZATION-AGMT", "ETA-123-NEW-HVAT-SYSTEM", "ETA-123-PARTICIPATING-PROV", "ETA-123-PERSON"] }
 
 def rule_ETA_256_REL : Rule :=
   { id := "ETA-256-REL",
@@ -1604,7 +1604,7 @@ def rule_ETA_256_REL : Rule :=
     quote := "another individual who is related to the particular individual",
     formula := none,
     amounts := [],
-    defLinks := ["ETA-123-DEF-COMMON-LAW-PARTNER"] }
+    defLinks := ["ETA-123-DEF-COMMON-LAW-PARTNER", "ETA-123-INDIVIDUAL"] }
 
 def rule_ETA_256_SINGLE : Rule :=
   { id := "ETA-256-SINGLE",
@@ -1618,7 +1618,7 @@ def rule_ETA_256_SINGLE : Rule :=
     quote := "a multiple unit residential complex that does not contain more than two residential units",
     formula := none,
     amounts := [],
-    defLinks := ["ETA-123-RES-COMPLEX"] }
+    defLinks := ["ETA-123-RES-COMPLEX", "ETA-123-RES-UNIT", "ETA-123-SUPPLY"] }
 
 def rule_ETA_256_2_FIVE : Rule :=
   { id := "ETA-256-2-FIVE",
@@ -1634,7 +1634,7 @@ def rule_ETA_256_2_FIVE : Rule :=
     quote := "if all or substantially all of that tax was paid at the rate of 5%",
     formula := some (Expr.mul (Expr.lesser (Expr.rate ⟨36, 100⟩ (Expr.var "taxPaid")) (Expr.lit ⟨6300, 1⟩)) (Expr.rate ⟨1, 100000⟩ (Expr.sub (Expr.lit ⟨450000, 1⟩) (Expr.greater (Expr.lit ⟨350000, 1⟩) (Expr.var "completionValue"))))),
     amounts := [],
-    defLinks := ["ETA-256-REL", "ETA-256-SINGLE", "ETA-123-RES-CONDO-UNIT", "ETA-123-TAX", "ETA-123-DEF-FAIR-MARKET-VALUE"] }
+    defLinks := ["ETA-256-REL", "ETA-256-SINGLE", "ETA-123-RES-CONDO-UNIT", "ETA-123-TAX", "ETA-123-DEF-FAIR-MARKET-VALUE", "ETA-123-DEF-SUBSTANTIAL-RENOVATION", "ETA-123-EXEMPT-SUPPLY", "ETA-123-FLOATING-HOME", "ETA-123-IMPROVEMENT", "ETA-123-INDIVIDUAL", "ETA-123-MINISTER", "ETA-123-MOBILE-HOME", "ETA-123-PERSON", "ETA-123-RECIPIENT", "ETA-123-SALE", "ETA-123-SUPPLY"] }
 
 def rule_ETA_256_2_SIX : Rule :=
   { id := "ETA-256-2-SIX",
@@ -1650,7 +1650,7 @@ def rule_ETA_256_2_SIX : Rule :=
     quote := "if all or substantially all of that tax was paid at the rate of 6%",
     formula := some (Expr.mul (Expr.lesser (Expr.rate ⟨36, 100⟩ (Expr.var "taxPaid")) (Expr.lit ⟨7560, 1⟩)) (Expr.rate ⟨1, 100000⟩ (Expr.sub (Expr.lit ⟨450000, 1⟩) (Expr.greater (Expr.lit ⟨350000, 1⟩) (Expr.var "completionValue"))))),
     amounts := [],
-    defLinks := ["ETA-256-REL", "ETA-256-SINGLE", "ETA-123-RES-CONDO-UNIT", "ETA-123-TAX", "ETA-123-DEF-FAIR-MARKET-VALUE"] }
+    defLinks := ["ETA-256-REL", "ETA-256-SINGLE", "ETA-123-RES-CONDO-UNIT", "ETA-123-TAX", "ETA-123-DEF-FAIR-MARKET-VALUE", "ETA-123-DEF-SUBSTANTIAL-RENOVATION", "ETA-123-EXEMPT-SUPPLY", "ETA-123-FLOATING-HOME", "ETA-123-IMPROVEMENT", "ETA-123-INDIVIDUAL", "ETA-123-MINISTER", "ETA-123-MOBILE-HOME", "ETA-123-PERSON", "ETA-123-RECIPIENT", "ETA-123-SALE", "ETA-123-SUPPLY"] }
 
 def rule_ETA_256_2_MIXED : Rule :=
   { id := "ETA-256-2-MIXED",
@@ -1666,7 +1666,7 @@ def rule_ETA_256_2_MIXED : Rule :=
     quote := "the lesser of $8,750 and the amount determined by the formula",
     formula := some (Expr.mul (Expr.lesser (Expr.rate ⟨36, 100⟩ (Expr.var "taxPaid")) (Expr.lesser (Expr.lit ⟨8750, 1⟩) (Expr.add (Expr.lit ⟨6300, 1⟩) (Expr.add (Expr.mul (Expr.lit ⟨2520, 1⟩) (Expr.var "shareAtSeven")) (Expr.mul (Expr.lit ⟨1260, 1⟩) (Expr.var "shareAtSix")))))) (Expr.rate ⟨1, 100000⟩ (Expr.sub (Expr.lit ⟨450000, 1⟩) (Expr.greater (Expr.lit ⟨350000, 1⟩) (Expr.var "completionValue"))))),
     amounts := [],
-    defLinks := ["ETA-256-REL", "ETA-256-SINGLE", "ETA-123-RES-CONDO-UNIT", "ETA-123-TAX", "ETA-123-DEF-FAIR-MARKET-VALUE"] }
+    defLinks := ["ETA-256-REL", "ETA-256-SINGLE", "ETA-123-RES-CONDO-UNIT", "ETA-123-TAX", "ETA-123-DEF-FAIR-MARKET-VALUE", "ETA-123-DEF-SUBSTANTIAL-RENOVATION", "ETA-123-EXEMPT-SUPPLY", "ETA-123-FLOATING-HOME", "ETA-123-IMPROVEMENT", "ETA-123-INDIVIDUAL", "ETA-123-MINISTER", "ETA-123-MOBILE-HOME", "ETA-123-PERSON", "ETA-123-RECIPIENT", "ETA-123-SALE", "ETA-123-SUPPLY"] }
 
 def rule_ETA_256_2_1 : Rule :=
   { id := "ETA-256-2.1",
@@ -1682,7 +1682,7 @@ def rule_ETA_256_2_1 : Rule :=
     quote := "the earlier of the time at which the residential complex is first occupied",
     formula := some (Expr.sub (Expr.mul (Expr.lesser (Expr.lit ⟨50000, 1⟩) (Expr.var "taxPaid")) (Expr.rate ⟨1, 500000⟩ (Expr.sub (Expr.lit ⟨1500000, 1⟩) (Expr.greater (Expr.lit ⟨1000000, 1⟩) (Expr.var "completionValue"))))) (Expr.var "ordinaryEntitlement")),
     amounts := [],
-    defLinks := ["ETA-123-FIRST-BUYER", "ETA-123-TAX", "ETA-123-DEF-SUBSTANTIAL-RENOVATION"] }
+    defLinks := ["ETA-123-FIRST-BUYER", "ETA-123-TAX", "ETA-123-DEF-SUBSTANTIAL-RENOVATION", "ETA-123-DEF-FAIR-MARKET-VALUE", "ETA-123-INDIVIDUAL", "ETA-123-MINISTER", "ETA-123-RES-COMPLEX", "ETA-123-RES-CONDO-UNIT", "ETA-256-SINGLE"] }
 
 def rule_ETA_256_2_11 : Rule :=
   { id := "ETA-256-2.11",
@@ -1698,7 +1698,7 @@ def rule_ETA_256_2_11 : Rule :=
     quote := "that tax shall not be included",
     formula := none,
     amounts := [],
-    defLinks := ["ETA-123-IMPROVEMENT"] }
+    defLinks := ["ETA-123-IMPROVEMENT", "ETA-123-INDIVIDUAL", "ETA-123-RES-COMPLEX", "ETA-123-TAX"] }
 
 def rule_ETA_256_2_2 : Rule :=
   { id := "ETA-256-2.2",
@@ -1716,7 +1716,7 @@ def rule_ETA_256_2_2 : Rule :=
     quote := "any use or occupation of the home outside Canada",
     formula := none,
     amounts := [],
-    defLinks := ["ETA-256-REL", "ETA-123-MOBILE-HOME", "ETA-123-FLOATING-HOME", "ETA-123-DEF-IMPORT"] }
+    defLinks := ["ETA-256-REL", "ETA-123-MOBILE-HOME", "ETA-123-FLOATING-HOME", "ETA-123-DEF-IMPORT", "ETA-123-2-CANADA", "ETA-123-EXEMPT-SUPPLY", "ETA-123-INDIVIDUAL", "ETA-123-MINISTER", "ETA-123-SALE", "ETA-123-SUPPLIER"] }
 
 def rule_ETA_256_3 : Rule :=
   { id := "ETA-256-3",
@@ -1730,7 +1730,7 @@ def rule_ETA_256_3 : Rule :=
     quote := "any day after the due date that the Minister may allow",
     formula := none,
     amounts := [],
-    defLinks := [] }
+    defLinks := ["ETA-123-DEF-SUBSTANTIAL-RENOVATION", "ETA-123-INDIVIDUAL", "ETA-123-MINISTER", "ETA-123-RES-COMPLEX"] }
 
 def rule_ETA_259_4_A : Rule :=
   { id := "ETA-259-4-A",
@@ -1746,7 +1746,7 @@ def rule_ETA_259_4_A : Rule :=
     quote := "the extent (expressed as a percentage) to which the person intended",
     formula := some (Expr.mul (Expr.var "federalRate") (Expr.var "weightedFederalBase")),
     amounts := [],
-    defLinks := ["ETA-259-CLAIM", "ETA-259-FEDRATE", "ETA-123-FISCAL-YEAR", "ETA-123-DEF-IMPORT", "ETA-123-DEF-MUNICIPALITY", "ETA-123-DEF-SMALL-SUPPLIER"] }
+    defLinks := ["ETA-259-CLAIM", "ETA-259-FEDRATE", "ETA-123-FISCAL-YEAR", "ETA-123-DEF-IMPORT", "ETA-123-DEF-MUNICIPALITY", "ETA-123-DEF-SMALL-SUPPLIER", "ETA-123-PARTICIPATING-PROV", "ETA-123-PERSON", "ETA-123-PROPERTY", "ETA-123-REGISTRANT", "ETA-123-SERVICE", "ETA-123-SUPPLY", "ETA-123-TAX"] }
 
 def rule_ETA_259_4_B : Rule :=
   { id := "ETA-259-4-B",
@@ -1762,7 +1762,7 @@ def rule_ETA_259_4_B : Rule :=
     quote := "D is the specified provincial percentage",
     formula := some (Expr.mul (Expr.var "provincialRate") (Expr.var "weightedProvincialBase")),
     amounts := [],
-    defLinks := ["ETA-259-CLAIM", "ETA-259-PROVRATE", "ETA-123-FISCAL-YEAR", "ETA-123-DEF-IMPORT", "ETA-123-DEF-MUNICIPALITY", "ETA-123-DEF-SMALL-SUPPLIER"] }
+    defLinks := ["ETA-259-CLAIM", "ETA-259-PROVRATE", "ETA-123-FISCAL-YEAR", "ETA-123-DEF-IMPORT", "ETA-123-DEF-MUNICIPALITY", "ETA-123-DEF-SMALL-SUPPLIER", "ETA-123-PARTICIPATING-PROV", "ETA-123-PERSON", "ETA-123-PRESCRIBED", "ETA-123-PROPERTY", "ETA-123-REGISTRANT", "ETA-123-SERVICE", "ETA-123-SUPPLY", "ETA-123-TAX"] }
 
 def rule_ETA_259_4_B_PRESC : Rule :=
   { id := "ETA-259-4-B-PRESC",
@@ -1778,7 +1778,7 @@ def rule_ETA_259_4_B_PRESC : Rule :=
     quote := "the amount determined in prescribed manner for the purpose of the new harmonized value-added tax system",
     formula := some (Expr.var "prescribedAmount"),
     amounts := [],
-    defLinks := ["ETA-123-FISCAL-YEAR", "ETA-123-DEF-IMPORT", "ETA-123-DEF-MUNICIPALITY", "ETA-123-DEF-SMALL-SUPPLIER"] }
+    defLinks := ["ETA-123-FISCAL-YEAR", "ETA-123-DEF-IMPORT", "ETA-123-DEF-MUNICIPALITY", "ETA-123-DEF-SMALL-SUPPLIER", "ETA-123-NEW-HVAT-SYSTEM", "ETA-123-PARTICIPATING-PROV", "ETA-123-PERSON", "ETA-123-PRESCRIBED", "ETA-123-PROPERTY", "ETA-123-REGISTRANT", "ETA-123-SERVICE", "ETA-123-SUPPLY", "ETA-123-TAX", "ETA-259-PROVRATE"] }
 
 def rule_ETA_259_4_01 : Rule :=
   { id := "ETA-259-4.01",
@@ -1792,7 +1792,7 @@ def rule_ETA_259_4_01 : Rule :=
     quote := "An amount shall not be included in determining the value of B or E",
     formula := none,
     amounts := [],
-    defLinks := ["ETA-123-DEF-CREDIT-NOTE", "ETA-123-DEF-DEBIT-NOTE", "ETA-123-DEF-MUNICIPALITY"] }
+    defLinks := ["ETA-123-DEF-CREDIT-NOTE", "ETA-123-DEF-DEBIT-NOTE", "ETA-123-DEF-MUNICIPALITY", "ETA-123-PERSON", "ETA-123-TAX"] }
 
 def rule_ETA_259_5 : Rule :=
   { id := "ETA-259-5",
@@ -1806,7 +1806,7 @@ def rule_ETA_259_5 : Rule :=
     quote := "after the first day in that year that the person is a selected public service body",
     formula := none,
     amounts := [],
-    defLinks := ["ETA-259-CLAIM", "ETA-259-SELECTED", "ETA-259-CHARITY", "ETA-259-2", "ETA-123-FISCAL-YEAR", "ETA-123-DEF-PUBLIC-SERVICE-BODY"] }
+    defLinks := ["ETA-259-CLAIM", "ETA-259-SELECTED", "ETA-259-CHARITY", "ETA-259-2", "ETA-123-FISCAL-YEAR", "ETA-123-DEF-PUBLIC-SERVICE-BODY", "ETA-123-PERSON", "ETA-123-REGISTRANT"] }
 
 def rule_ETA_259_TAX_CHARGED : Rule :=
   { id := "ETA-259-TAX-CHARGED",
@@ -1820,7 +1820,7 @@ def rule_ETA_259_TAX_CHARGED : Rule :=
     quote := "the total tax charged in respect of the property or service",
     formula := none,
     amounts := [],
-    defLinks := ["ETA-259-CLAIM", "ETA-259-CHARITY", "ETA-123-DEF-IMPORT"] }
+    defLinks := ["ETA-259-CLAIM", "ETA-259-CHARITY", "ETA-123-DEF-IMPORT", "ETA-123-PARTICIPATING-PROV", "ETA-123-PERSON", "ETA-123-PROPERTY", "ETA-123-SERVICE", "ETA-123-SUPPLY", "ETA-123-TAX"] }
 
 def rule_ETA_259_NCT : Rule :=
   { id := "ETA-259-NCT",
@@ -1834,7 +1834,7 @@ def rule_ETA_259_NCT : Rule :=
     quote := "means the amount, if any, by which",
     formula := some (Expr.excess (Expr.var "totalTaxCharged") (Expr.var "recoverablePortion")),
     amounts := [],
-    defLinks := ["ETA-259-TAX-CHARGED", "ETA-123-DEF-CREDIT-NOTE", "ETA-123-DEF-DEBIT-NOTE"] }
+    defLinks := ["ETA-259-TAX-CHARGED", "ETA-123-DEF-CREDIT-NOTE", "ETA-123-DEF-DEBIT-NOTE", "ETA-123-PERSON", "ETA-123-PROPERTY", "ETA-123-SERVICE", "ETA-123-TAX"] }
 
 def rule_ETA_259_4_2 : Rule :=
   { id := "ETA-259-4.2",
@@ -1848,7 +1848,7 @@ def rule_ETA_259_4_2 : Rule :=
     quote := "no tax under any of subsection 165(2), sections 212.1 and 218.1 and Division IV.1",
     formula := none,
     amounts := [],
-    defLinks := ["ETA-259-NCT", "ETA-259-PROVRATE", "ETA-259-SELECTED"] }
+    defLinks := ["ETA-259-NCT", "ETA-259-PROVRATE", "ETA-259-SELECTED", "ETA-123-PERSON", "ETA-123-TAX"] }
 
 def rule_ETA_259_4_21 : Rule :=
   { id := "ETA-259-4.21",
@@ -1862,7 +1862,7 @@ def rule_ETA_259_4_21 : Rule :=
     quote := "no tax under any of subsection 165(1) and sections 212 and 218",
     formula := none,
     amounts := [],
-    defLinks := ["ETA-259-NCT"] }
+    defLinks := ["ETA-259-NCT", "ETA-123-PERSON", "ETA-123-TAX"] }
 
 def rule_ETA_259_4_1_PRESC : Rule :=
   { id := "ETA-259-4.1-PRESC",
@@ -1879,7 +1879,7 @@ def rule_ETA_259_4_1_PRESC : Rule :=
     quote := "the amount determined in prescribed manner for the purpose of the new harmonized value-added tax system",
     formula := some (Expr.var "prescribedAmount"),
     amounts := [],
-    defLinks := ["ETA-259-SELECTED", "ETA-259-2", "ETA-259-CHARITY", "ETA-123-DEF-PUBLIC-INSTITUTION", "ETA-123-DEF-PUBLIC-SERVICE-BODY"] }
+    defLinks := ["ETA-259-SELECTED", "ETA-259-2", "ETA-259-CHARITY", "ETA-123-DEF-PUBLIC-INSTITUTION", "ETA-123-DEF-PUBLIC-SERVICE-BODY", "ETA-123-DEF-HOSPITAL-AUTHORITY", "ETA-123-NEW-HVAT-SYSTEM", "ETA-123-PARTICIPATING-PROV", "ETA-123-PERSON", "ETA-123-PRESCRIBED", "ETA-123-PROPERTY", "ETA-123-SERVICE", "ETA-123-TAX", "ETA-259-EXTERNAL", "ETA-259-FEDRATE", "ETA-259-OP", "ETA-259-PROVRATE"] }
 
 def rule_ETA_259_4_1_OTHER : Rule :=
   { id := "ETA-259-4.1-OTHER",
@@ -1896,7 +1896,7 @@ def rule_ETA_259_4_1_OTHER : Rule :=
     quote := "50% of the non-creditable tax charged",
     formula := some (Expr.add (Expr.rate ⟨1, 2⟩ (Expr.var "overlapBase")) (Expr.add (Expr.mul (Expr.sub (Expr.var "federalRate") (Expr.rate ⟨1, 2⟩ (Expr.lit ⟨1, 1⟩))) (Expr.var "weightedFederalBase")) (Expr.mul (Expr.excess (Expr.var "provincialRate") (Expr.rate ⟨1, 2⟩ (Expr.lit ⟨1, 1⟩))) (Expr.var "weightedProvincialBase")))),
     amounts := [],
-    defLinks := ["ETA-259-NCT", "ETA-259-SELECTED", "ETA-259-FEDRATE", "ETA-259-PROVRATE", "ETA-259-ANCILLARY", "ETA-259-FACSUP", "ETA-259-HOME", "ETA-123-DEF-MUNICIPALITY", "ETA-123-DEF-PUBLIC-INSTITUTION", "ETA-123-DEF-PUBLIC-SERVICE-BODY"] }
+    defLinks := ["ETA-259-NCT", "ETA-259-SELECTED", "ETA-259-FEDRATE", "ETA-259-PROVRATE", "ETA-259-ANCILLARY", "ETA-259-FACSUP", "ETA-259-HOME", "ETA-123-DEF-MUNICIPALITY", "ETA-123-DEF-PUBLIC-INSTITUTION", "ETA-123-DEF-PUBLIC-SERVICE-BODY", "ETA-123-DEF-HOSPITAL-AUTHORITY", "ETA-123-PARTICIPATING-PROV", "ETA-123-PERSON", "ETA-123-PRESCRIBED", "ETA-123-PROPERTY", "ETA-123-SERVICE", "ETA-123-TAX", "ETA-259-EXTERNAL", "ETA-259-OP"] }
 
 def rule_ETA_256_1_1 : Rule :=
   { id := "ETA-256.1-1",
@@ -1912,7 +1912,7 @@ def rule_ETA_256_1_1 : Rule :=
     quote := "each person (in this subsection referred to as the “landlord”)",
     formula := some (Expr.sub (Expr.add (Expr.var "acquisitionTax") (Expr.var "improvementTax")) (Expr.var "otherEntitlements")),
     amounts := [],
-    defLinks := [] }
+    defLinks := ["ETA-123-EXEMPT-SUPPLY", "ETA-123-IMPROVEMENT", "ETA-123-INDIVIDUAL", "ETA-123-MINISTER", "ETA-123-PARTICIPATING-PROV", "ETA-123-PERSON", "ETA-123-PROPERTY", "ETA-123-RES-COMPLEX", "ETA-123-RES-UNIT", "ETA-123-SERVICE", "ETA-123-SUPPLY", "ETA-123-TAX"] }
 
 def rule_ETA_256_1_2 : Rule :=
   { id := "ETA-256.1-2",
@@ -1926,7 +1926,7 @@ def rule_ETA_256_1_2 : Rule :=
     quote := "on or before the day that is two years after the particular day",
     formula := none,
     amounts := [],
-    defLinks := [] }
+    defLinks := ["ETA-123-PERSON", "ETA-123-PROPERTY", "ETA-123-SUPPLY"] }
 
 def rule_ETA_256_2_FIRST : Rule :=
   { id := "ETA-256.2-FIRST",
@@ -1940,7 +1940,7 @@ def rule_ETA_256_2_FIRST : Rule :=
     quote := "the first use of the unit after the construction or last substantial renovation",
     formula := none,
     amounts := [],
-    defLinks := ["ETA-123-DEF-SUBSTANTIAL-RENOVATION", "ETA-123-DEF-MULTIPLE-UNIT-RESIDENTIAL-COMPLEX"] }
+    defLinks := ["ETA-123-DEF-SUBSTANTIAL-RENOVATION", "ETA-123-DEF-MULTIPLE-UNIT-RESIDENTIAL-COMPLEX", "ETA-123-RES-COMPLEX", "ETA-123-RES-UNIT"] }
 
 def rule_ETA_256_2_AREA : Rule :=
   { id := "ETA-256.2-AREA",
@@ -1954,7 +1954,7 @@ def rule_ETA_256_2_AREA : Rule :=
     quote := "the total square metres of floor space occupied by all of the residential units",
     formula := none,
     amounts := [],
-    defLinks := [] }
+    defLinks := ["ETA-123-RES-COMPLEX", "ETA-123-RES-UNIT"] }
 
 def rule_ETA_256_2_CONTENT : Rule :=
   { id := "ETA-256.2-CONTENT",
@@ -1968,7 +1968,7 @@ def rule_ETA_256_2_CONTENT : Rule :=
     quote := "without reference to subparagraph (v) of the description of A",
     formula := none,
     amounts := [],
-    defLinks := ["ETA-123-BASIC-A", "ETA-123-BASIC-B"] }
+    defLinks := ["ETA-123-BASIC-A", "ETA-123-BASIC-B", "ETA-123-PROPERTY", "ETA-123-TAX"] }
 
 def rule_ETA_256_2_REL : Rule :=
   { id := "ETA-256.2-REL",
@@ -1996,7 +1996,7 @@ def rule_ETA_256_2_SELF : Rule :=
     quote := "private kitchen facilities, a private bath and a private living area",
     formula := none,
     amounts := [],
-    defLinks := [] }
+    defLinks := ["ETA-123-INDIVIDUAL", "ETA-123-RES-UNIT"] }
 
 def rule_ETA_256_2_UNIT : Rule :=
   { id := "ETA-256.2-UNIT",
@@ -2010,7 +2010,7 @@ def rule_ETA_256_2_UNIT : Rule :=
     quote := "a prescribed residential unit of the person",
     formula := none,
     amounts := [],
-    defLinks := ["ETA-256.2-SELF", "ETA-256.2-FIRST", "ETA-256.2-REL", "ETA-126-1"] }
+    defLinks := ["ETA-256.2-SELF", "ETA-256.2-FIRST", "ETA-256.2-REL", "ETA-126-1", "ETA-123-INDIVIDUAL", "ETA-123-PERSON", "ETA-123-PRESCRIBED", "ETA-123-PROPERTY", "ETA-123-RECIPIENT", "ETA-123-RES-COMPLEX", "ETA-123-RES-UNIT", "ETA-123-SALE", "ETA-123-SERVICE", "ETA-123-SUPPLY"] }
 
 def rule_ETA_256_2_LEASE : Rule :=
   { id := "ETA-256.2-LEASE",
@@ -2038,7 +2038,7 @@ def rule_ETA_256_2_2_01 : Rule :=
     quote := "as a place of residence for students attending the university",
     formula := none,
     amounts := [],
-    defLinks := ["ETA-256.2-UNIT", "ETA-123-DEF-PUBLIC-COLLEGE", "ETA-123-DEF-SCHOOL-AUTHORITY", "ETA-123-DEF-UNIVERSITY"] }
+    defLinks := ["ETA-256.2-UNIT", "ETA-123-DEF-PUBLIC-COLLEGE", "ETA-123-DEF-SCHOOL-AUTHORITY", "ETA-123-DEF-UNIVERSITY", "ETA-123-PERSON", "ETA-123-PRESCRIBED", "ETA-123-PROPERTY", "ETA-123-RES-COMPLEX", "ETA-123-TAXABLE-SUPPLY"] }
 
 def rule_ETA_256_2_2_1 : Rule :=
   { id := "ETA-256.2-2.1",
@@ -2054,7 +2054,7 @@ def rule_ETA_256_2_2_1 : Rule :=
     quote := "is deemed not to be a cooperative housing corporation",
     formula := none,
     amounts := [],
-    defLinks := [] }
+    defLinks := ["ETA-123-DEF-COOPERATIVE-HOUSING-CORPORATION", "ETA-123-PERSON", "ETA-123-PRESCRIBED", "ETA-123-PROPERTY", "ETA-123-TAXABLE-SUPPLY"] }
 
 def rule_ETA_256_2_3 : Rule :=
   { id := "ETA-256.2-3",
@@ -2063,7 +2063,7 @@ def rule_ETA_256_2_3 : Rule :=
     kind := .duty,
     actor := "the Minister",
     statement := "Sum the statutory per-unit amounts for the units qualifying at first tax payable or deemed paid. Under s. 125 count a negative unit result as zero before summing.",
-    conditions := ["A non-cooperative non-builder buys the complex or interest by taxable sale from another person, or a builder leases residential possession or use of a unit causing a s. 191 deemed sale and purchase of the complex/addition. The complex/addition is or includes a qualifying unit. There is no input tax credit entitlement on the actual or deemed purchase.", "For single-unit complexes and condos taxShare is one and unitValue is unit FMV at the statutory time. Otherwise taxShare is unit floor share and unitValue is that share times complex/addition FMV.", "federalTax165_1 is federal 165(1) tax on the actual or deemed purchase."],
+    conditions := ["A non-cooperative non-builder buys the complex or interest by taxable sale from another person, or a builder leases residential possession or use of a unit causing a s. 191 deemed sale and purchase of the complex/addition. The complex/addition is or includes a qualifying unit. There is no input tax credit entitlement on the actual or deemed purchase.", "For single-unit complexes and condos taxShare is one and unitValue is unit FMV at the statutory time. Otherwise taxShare is unit floor share and unitValue is that share times complex/addition FMV.", "federalTax165_1 is federal 165(1) tax on the actual or deemed purchase.", "Use gross federalTax165_1, never a previously reduced base. For 256.2(6.1) set entitledBefore and entitledAfter to 1 for entitlement to this particular rebate, otherwise 0, respectively immediately after the last amendment assented to before February 26, 2008 and immediately after assent to the Budget Implementation Act, 2008. Supply samePersonTransitionRebates as the sum under ss. 256.3–256.77 payable to this same person on this same complex, interest or addition only. Exclude other payees and other property. Reduce the tax once, before the unit calculation, only on a 0 to 1 change."],
     overrides := [
       { kind := .subjectTo, target := "256.2(3.1)", targetEncoded := true, words := "subject to subsections (3.1) to (3.4), (7) and (8)", note := "" },
       { kind := .subjectTo, target := "256.2(3.2)", targetEncoded := true, words := "subject to subsections (3.1) to (3.4), (7) and (8)", note := "" },
@@ -2075,9 +2075,9 @@ def rule_ETA_256_2_3 : Rule :=
       { kind := .subjectTo, target := "256.2(8)(b)", targetEncoded := true, words := "subject to subsections (3.1) to (3.4), (7) and (8)", note := "Encoded subdivision of the cited parent." },
     ],
     quote := "36% of the total tax under subsection 165(1)",
-    formula := some (Expr.greater (Expr.lit ⟨0, 1⟩) (Expr.mul (Expr.lesser (Expr.lit ⟨6300, 1⟩) (Expr.mul (Expr.rate ⟨36, 100⟩ (Expr.var "federalTax165_1")) (Expr.var "taxShare"))) (Expr.rate ⟨1, 100000⟩ (Expr.sub (Expr.lit ⟨450000, 1⟩) (Expr.greater (Expr.lit ⟨350000, 1⟩) (Expr.var "unitValue")))))),
+    formula := some (Expr.greater (Expr.lit ⟨0, 1⟩) (Expr.mul (Expr.lesser (Expr.lit ⟨6300, 1⟩) (Expr.mul (Expr.rate ⟨36, 100⟩ (Expr.sub (Expr.var "federalTax165_1") (Expr.mul (Expr.mul (Expr.sub (Expr.lit ⟨1, 1⟩) (Expr.var "entitledBefore")) (Expr.var "entitledAfter")) (Expr.var "samePersonTransitionRebates")))) (Expr.var "taxShare"))) (Expr.rate ⟨1, 100000⟩ (Expr.sub (Expr.lit ⟨450000, 1⟩) (Expr.greater (Expr.lit ⟨350000, 1⟩) (Expr.var "unitValue")))))),
     amounts := [],
-    defLinks := ["ETA-256.2-UNIT", "ETA-256.2-AREA", "ETA-123-BUILDER", "ETA-123-TAX"] }
+    defLinks := ["ETA-256.2-UNIT", "ETA-256.2-AREA", "ETA-123-BUILDER", "ETA-123-TAX", "ETA-123-DEF-COOPERATIVE-HOUSING-CORPORATION", "ETA-123-DEF-FAIR-MARKET-VALUE", "ETA-123-DEF-SINGLE-UNIT-RESIDENTIAL-COMPLEX", "ETA-123-INDIVIDUAL", "ETA-123-MINISTER", "ETA-123-PERSON", "ETA-123-RECIPIENT", "ETA-123-RES-COMPLEX", "ETA-123-RES-CONDO-UNIT", "ETA-123-RES-UNIT", "ETA-123-SALE", "ETA-123-SUPPLIER", "ETA-123-TAXABLE-SUPPLY", "ETA-256.2-6.1"] }
 
 def rule_ETA_256_2_3_1 : Rule :=
   { id := "ETA-256.2-3.1",
@@ -2091,7 +2091,7 @@ def rule_ETA_256_2_3_1 : Rule :=
     quote := "begins after September 13, 2023 but before 2031",
     formula := none,
     amounts := [],
-    defLinks := ["ETA-123-BUILDER", "ETA-123-DEF-SUBSTANTIAL-RENOVATION"] }
+    defLinks := ["ETA-123-BUILDER", "ETA-123-DEF-SUBSTANTIAL-RENOVATION", "ETA-123-PERSON", "ETA-123-PRESCRIBED", "ETA-123-PROPERTY", "ETA-123-REAL-PROPERTY", "ETA-123-RES-COMPLEX", "ETA-123-SALE", "ETA-123-TAXABLE-SUPPLY"] }
 
 def rule_ETA_256_2_3_2 : Rule :=
   { id := "ETA-256.2-3.2",
@@ -2105,7 +2105,7 @@ def rule_ETA_256_2_3_2 : Rule :=
     quote := "the unit’s percentage of total floor space",
     formula := some (Expr.mul (Expr.var "taxPaid") (Expr.var "floorShare")),
     amounts := [],
-    defLinks := ["ETA-256.2-AREA", "ETA-123-TAX"] }
+    defLinks := ["ETA-256.2-AREA", "ETA-123-TAX", "ETA-123-SUPPLIER"] }
 
 def rule_ETA_256_2_3_3 : Rule :=
   { id := "ETA-256.2-3.3",
@@ -2119,7 +2119,7 @@ def rule_ETA_256_2_3_3 : Rule :=
     quote := "primarily for the purpose of providing a place of residence for students",
     formula := none,
     amounts := [],
-    defLinks := ["ETA-123-BUILDER", "ETA-123-DEF-PUBLIC-COLLEGE", "ETA-123-DEF-SCHOOL-AUTHORITY", "ETA-123-DEF-UNIVERSITY"] }
+    defLinks := ["ETA-123-BUILDER", "ETA-123-DEF-PUBLIC-COLLEGE", "ETA-123-DEF-SCHOOL-AUTHORITY", "ETA-123-DEF-UNIVERSITY", "ETA-123-DEF-SUBSTANTIAL-RENOVATION", "ETA-123-PRESCRIBED", "ETA-123-PROPERTY", "ETA-123-RES-COMPLEX", "ETA-123-RES-UNIT", "ETA-123-SALE", "ETA-123-TAXABLE-SUPPLY"] }
 
 def rule_ETA_256_2_3_4 : Rule :=
   { id := "ETA-256.2-3.4",
@@ -2139,7 +2139,7 @@ def rule_ETA_256_2_3_4 : Rule :=
     quote := "the amount that, in the absence of subsection 191(6)",
     formula := some (Expr.mul (Expr.var "hypotheticalEntitlement") (Expr.var "floorShare")),
     amounts := [],
-    defLinks := ["ETA-256.2-AREA", "ETA-256.2-CONTENT"] }
+    defLinks := ["ETA-256.2-AREA", "ETA-256.2-CONTENT", "ETA-123-BUILDER", "ETA-123-DEF-SUBSTANTIAL-RENOVATION", "ETA-123-PERSON", "ETA-123-RES-COMPLEX", "ETA-123-RES-UNIT", "ETA-123-TAXABLE-SUPPLY"] }
 
 def rule_ETA_256_2_4 : Rule :=
   { id := "ETA-256.2-4",
@@ -2148,7 +2148,7 @@ def rule_ETA_256_2_4 : Rule :=
     kind := .duty,
     actor := "the Minister",
     statement := "Use only subsection 165(1) tax deemed paid at the particular time for federalTax165_1. Sum the per-unit ordinary calculation less the buyer's entitlements under both 254.1(2) and (2.1). Under s. 125 count each negative result after both deductions as zero before summing.",
-    conditions := ["A non-cooperative builder makes an exempt building sale under Schedule V Part I 5.1 and an exempt lease or assignment of land under s. 7 with continuous use/possession for at least twenty years or a purchase option. Section 191 produces a deemed taxable sale/purchase and tax paid. No input credit entitlement. For a multiple unit complex/addition at least one qualifying unit exists at that time; sum only qualifying units. For an exempt single-unit or condo sale the buyer qualifies under 254.1(2).", "For single-unit complexes and condos taxShare is one and unitValue is unit FMV at the statutory time. Otherwise taxShare is unit floor share and unitValue is that share times complex/addition FMV."],
+    conditions := ["A non-cooperative builder makes an exempt building sale under Schedule V Part I 5.1 and an exempt lease or assignment of land under s. 7 with continuous use/possession for at least twenty years or a purchase option. Section 191 produces a deemed taxable sale/purchase and tax paid. No input credit entitlement. For a multiple unit complex/addition at least one qualifying unit exists at that time; sum only qualifying units. For an exempt single-unit or condo sale the buyer qualifies under 254.1(2).", "For single-unit complexes and condos taxShare is one and unitValue is unit FMV at the statutory time. Otherwise taxShare is unit floor share and unitValue is that share times complex/addition FMV.", "Use gross federalTax165_1, never a previously reduced base. For 256.2(6.1) set entitledBefore and entitledAfter to 1 for entitlement to this particular rebate, otherwise 0, respectively immediately after the last amendment assented to before February 26, 2008 and immediately after assent to the Budget Implementation Act, 2008. Supply samePersonTransitionRebates as the sum under ss. 256.3–256.77 payable to this same person on this same complex, interest or addition only. Exclude other payees and other property. Reduce the tax once, before the unit calculation, only on a 0 to 1 change."],
     overrides := [
       { kind := .subjectTo, target := "256.2(7)", targetEncoded := true, words := "subject to subsections (7) and (8)", note := "" },
       { kind := .subjectTo, target := "256.2(8)", targetEncoded := false, words := "subject to subsections (7) and (8)", note := "" },
@@ -2156,9 +2156,9 @@ def rule_ETA_256_2_4 : Rule :=
       { kind := .subjectTo, target := "256.2(8)(b)", targetEncoded := true, words := "subject to subsections (7) and (8)", note := "Encoded subdivision of the cited parent." },
     ],
     quote := "the recipient of that supply is entitled to claim a rebate under subsection 254.1(2)",
-    formula := some (Expr.excess (Expr.mul (Expr.lesser (Expr.lit ⟨6300, 1⟩) (Expr.mul (Expr.rate ⟨36, 100⟩ (Expr.var "federalTax165_1")) (Expr.var "taxShare"))) (Expr.rate ⟨1, 100000⟩ (Expr.sub (Expr.lit ⟨450000, 1⟩) (Expr.greater (Expr.lit ⟨350000, 1⟩) (Expr.var "unitValue"))))) (Expr.add (Expr.var "ordinaryEntitlement") (Expr.var "extraEntitlement"))),
+    formula := some (Expr.excess (Expr.mul (Expr.lesser (Expr.lit ⟨6300, 1⟩) (Expr.mul (Expr.rate ⟨36, 100⟩ (Expr.sub (Expr.var "federalTax165_1") (Expr.mul (Expr.mul (Expr.sub (Expr.lit ⟨1, 1⟩) (Expr.var "entitledBefore")) (Expr.var "entitledAfter")) (Expr.var "samePersonTransitionRebates")))) (Expr.var "taxShare"))) (Expr.rate ⟨1, 100000⟩ (Expr.sub (Expr.lit ⟨450000, 1⟩) (Expr.greater (Expr.lit ⟨350000, 1⟩) (Expr.var "unitValue"))))) (Expr.add (Expr.var "ordinaryEntitlement") (Expr.var "extraEntitlement"))),
     amounts := [],
-    defLinks := ["ETA-256.2-UNIT", "ETA-256.2-AREA", "ETA-123-BUILDER", "ETA-123-TAX"] }
+    defLinks := ["ETA-256.2-UNIT", "ETA-256.2-AREA", "ETA-123-BUILDER", "ETA-123-TAX", "ETA-123-DEF-COOPERATIVE-HOUSING-CORPORATION", "ETA-123-DEF-FAIR-MARKET-VALUE", "ETA-123-DEF-SINGLE-UNIT-RESIDENTIAL-COMPLEX", "ETA-123-EXEMPT-SUPPLY", "ETA-123-MINISTER", "ETA-123-PERSON", "ETA-123-RECIPIENT", "ETA-123-RES-COMPLEX", "ETA-123-RES-CONDO-UNIT", "ETA-123-RES-UNIT", "ETA-123-SALE", "ETA-123-TAXABLE-SUPPLY", "ETA-256.2-6.1"] }
 
 def rule_ETA_256_2_5 : Rule :=
   { id := "ETA-256.2-5",
@@ -2167,7 +2167,7 @@ def rule_ETA_256_2_5 : Rule :=
     kind := .duty,
     actor := "the Minister",
     statement := "For federalTax165_1 use only subsection 165(1) tax payable on the purchase or deemed paid on the deemed purchase. For the qualifying unit pay the per-unit amount less the recipient's 255(2) and (2.1) entitlements. Under s. 125 count a negative result after both deductions as zero.",
-    conditions := ["The cooperative buys a complex or interest by taxable sale as non-builder, or leases as builder under Schedule V Part I s. 6 causing a 191 deemed sale/purchase and tax payment. No input credit entitlement. The cooperative first gives post-construction/last substantial renovation occupancy under a s. 6 exempt supply when the unit qualifies.", "For taxShare use one for a single unit complex only; otherwise use the floor share. For unitValue use own FMV for single units and condos, otherwise floor share times complex FMV, at first tax payable or deemed payment."],
+    conditions := ["The cooperative buys a complex or interest by taxable sale as non-builder, or leases as builder under Schedule V Part I s. 6 causing a 191 deemed sale/purchase and tax payment. No input credit entitlement. The cooperative first gives post-construction/last substantial renovation occupancy under a s. 6 exempt supply when the unit qualifies.", "For taxShare use one for a single unit complex only; otherwise use the floor share. For unitValue use own FMV for single units and condos, otherwise floor share times complex FMV, at first tax payable or deemed payment.", "Use gross federalTax165_1, never a previously reduced base. For 256.2(6.1) set entitledBefore and entitledAfter to 1 for entitlement to this particular rebate, otherwise 0, respectively immediately after the last amendment assented to before February 26, 2008 and immediately after assent to the Budget Implementation Act, 2008. Supply samePersonTransitionRebates as the sum under ss. 256.3–256.77 payable to this same person on this same complex, interest or addition only. Exclude other payees and other property. Reduce the tax once, before the unit calculation, only on a 0 to 1 change."],
     overrides := [
       { kind := .subjectTo, target := "256.2(7)", targetEncoded := true, words := "subject to subsections (7) and (8)", note := "" },
       { kind := .subjectTo, target := "256.2(8)", targetEncoded := false, words := "subject to subsections (7) and (8)", note := "" },
@@ -2175,9 +2175,9 @@ def rule_ETA_256_2_5 : Rule :=
       { kind := .subjectTo, target := "256.2(8)(b)", targetEncoded := true, words := "subject to subsections (7) and (8)", note := "Encoded subdivision of the cited parent." },
     ],
     quote := "the cooperative first gives occupancy of the unit",
-    formula := some (Expr.excess (Expr.mul (Expr.lesser (Expr.lit ⟨6300, 1⟩) (Expr.mul (Expr.rate ⟨36, 100⟩ (Expr.var "federalTax165_1")) (Expr.var "taxShare"))) (Expr.rate ⟨1, 100000⟩ (Expr.sub (Expr.lit ⟨450000, 1⟩) (Expr.greater (Expr.lit ⟨350000, 1⟩) (Expr.var "unitValue"))))) (Expr.add (Expr.var "ordinaryEntitlement") (Expr.var "extraEntitlement"))),
+    formula := some (Expr.excess (Expr.mul (Expr.lesser (Expr.lit ⟨6300, 1⟩) (Expr.mul (Expr.rate ⟨36, 100⟩ (Expr.sub (Expr.var "federalTax165_1") (Expr.mul (Expr.mul (Expr.sub (Expr.lit ⟨1, 1⟩) (Expr.var "entitledBefore")) (Expr.var "entitledAfter")) (Expr.var "samePersonTransitionRebates")))) (Expr.var "taxShare"))) (Expr.rate ⟨1, 100000⟩ (Expr.sub (Expr.lit ⟨450000, 1⟩) (Expr.greater (Expr.lit ⟨350000, 1⟩) (Expr.var "unitValue"))))) (Expr.add (Expr.var "ordinaryEntitlement") (Expr.var "extraEntitlement"))),
     amounts := [],
-    defLinks := ["ETA-256.2-UNIT", "ETA-256.2-AREA", "ETA-123-BUILDER", "ETA-123-TAX", "ETA-123-DEF-SUBSTANTIAL-RENOVATION"] }
+    defLinks := ["ETA-256.2-UNIT", "ETA-256.2-AREA", "ETA-123-BUILDER", "ETA-123-TAX", "ETA-123-DEF-SUBSTANTIAL-RENOVATION", "ETA-123-DEF-COOPERATIVE-HOUSING-CORPORATION", "ETA-123-DEF-FAIR-MARKET-VALUE", "ETA-123-DEF-SINGLE-UNIT-RESIDENTIAL-COMPLEX", "ETA-123-EXEMPT-SUPPLY", "ETA-123-MINISTER", "ETA-123-PERSON", "ETA-123-RECIPIENT", "ETA-123-RES-COMPLEX", "ETA-123-RES-CONDO-UNIT", "ETA-123-RES-UNIT", "ETA-123-SALE", "ETA-123-SUPPLIER", "ETA-123-TAXABLE-SUPPLY", "ETA-256.2-6.1"] }
 
 def rule_ETA_256_2_6 : Rule :=
   { id := "ETA-256.2-6",
@@ -2196,7 +2196,7 @@ def rule_ETA_256_2_6 : Rule :=
     quote := "36% of the qualifying portion of the basic tax content of the land",
     formula := some (Expr.greater (Expr.lit ⟨0, 1⟩) (Expr.mul (Expr.rate ⟨36, 100⟩ (Expr.var "landTaxBase")) (Expr.rate ⟨1, 25000⟩ (Expr.sub (Expr.lit ⟨112500, 1⟩) (Expr.greater (Expr.lit ⟨87500, 1⟩) (Expr.var "siteValue")))))),
     amounts := [],
-    defLinks := ["ETA-256.2-CONTENT", "ETA-123-DEF-TRAILER-PARK", "ETA-123-DEF-RESIDENTIAL-TRAILER-PARK"] }
+    defLinks := ["ETA-256.2-CONTENT", "ETA-123-DEF-TRAILER-PARK", "ETA-123-DEF-RESIDENTIAL-TRAILER-PARK", "ETA-123-DEF-FAIR-MARKET-VALUE", "ETA-123-EXEMPT-SUPPLY", "ETA-123-INDIVIDUAL", "ETA-123-MINISTER", "ETA-123-PERSON", "ETA-123-RES-UNIT", "ETA-123-SALE", "ETA-123-TAX", "ETA-123-TAXABLE-SUPPLY"] }
 
 def rule_ETA_256_2_6_1 : Rule :=
   { id := "ETA-256.2-6.1",
@@ -2204,13 +2204,13 @@ def rule_ETA_256_2_6_1 : Rule :=
     sectionLabel := "256.2",
     kind := .definition,
     actor := "the Act",
-    statement := "Subtract all 256.3–256.77 rebates payable on the complex, interest or addition from the 165(1) tax base for (3)–(5) where the person lacked entitlement under the last pre-February 26, 2008 assented amendment but qualified immediately after assent to the Budget Implementation Act, 2008.",
-    conditions := [],
+    statement := "Subtract all 256.3–256.77 rebates payable to that same person on the complex, interest or addition from the 165(1) tax base for (3)–(5) where the person lacked entitlement under the last pre-February 26, 2008 assented amendment but qualified immediately after assent to the Budget Implementation Act, 2008.",
+    conditions := ["Use gross federalTax165_1, never a previously reduced base. For 256.2(6.1) set entitledBefore and entitledAfter to 1 for entitlement to this particular rebate, otherwise 0, respectively immediately after the last amendment assented to before February 26, 2008 and immediately after assent to the Budget Implementation Act, 2008. Supply samePersonTransitionRebates as the sum under ss. 256.3–256.77 payable to this same person on this same complex, interest or addition only. Exclude other payees and other property. Reduce the tax once, before the unit calculation, only on a 0 to 1 change."],
     overrides := [],
     quote := "shall be reduced by the total of all rebates payable",
-    formula := some (Expr.sub (Expr.var "taxPaid") (Expr.var "transitionRebates")),
+    formula := some (Expr.sub (Expr.var "federalTax165_1") (Expr.mul (Expr.mul (Expr.sub (Expr.lit ⟨1, 1⟩) (Expr.var "entitledBefore")) (Expr.var "entitledAfter")) (Expr.var "samePersonTransitionRebates"))),
     amounts := [],
-    defLinks := ["ETA-123-TAX"] }
+    defLinks := ["ETA-123-TAX", "ETA-123-PERSON", "ETA-123-RES-COMPLEX"] }
 
 def rule_ETA_256_2_7 : Rule :=
   { id := "ETA-256.2-7",
@@ -2224,7 +2224,7 @@ def rule_ETA_256_2_7 : Rule :=
     quote := "files an application for the rebate within two years after",
     formula := none,
     amounts := [],
-    defLinks := [] }
+    defLinks := ["ETA-123-EXEMPT-SUPPLY", "ETA-123-PERSON", "ETA-123-REPORTING-PERIOD", "ETA-123-RES-COMPLEX", "ETA-123-SUPPLY", "ETA-123-TAX", "ETA-123-TAXABLE-SUPPLY"] }
 
 def rule_ETA_256_2_8_A : Rule :=
   { id := "ETA-256.2-8-A",
@@ -2240,7 +2240,7 @@ def rule_ETA_256_2_8_A : Rule :=
     quote := "ten or more residential units",
     formula := none,
     amounts := [],
-    defLinks := ["ETA-256.2-UNIT", "ETA-123-DEF-MULTIPLE-UNIT-RESIDENTIAL-COMPLEX"] }
+    defLinks := ["ETA-256.2-UNIT", "ETA-123-DEF-MULTIPLE-UNIT-RESIDENTIAL-COMPLEX", "ETA-123-RES-UNIT"] }
 
 def rule_ETA_256_2_8_B : Rule :=
   { id := "ETA-256.2-8-B",
@@ -2258,7 +2258,7 @@ def rule_ETA_256_2_8_B : Rule :=
     quote := "direct internal access",
     formula := none,
     amounts := [],
-    defLinks := ["ETA-256.2-SELF", "ETA-123-DEF-MULTIPLE-UNIT-RESIDENTIAL-COMPLEX"] }
+    defLinks := ["ETA-256.2-SELF", "ETA-123-DEF-MULTIPLE-UNIT-RESIDENTIAL-COMPLEX", "ETA-123-DEF-SINGLE-UNIT-RESIDENTIAL-COMPLEX", "ETA-123-RES-COMPLEX", "ETA-123-RES-UNIT"] }
 
 def rule_ETA_256_2_9 : Rule :=
   { id := "ETA-256.2-9",
@@ -2272,7 +2272,7 @@ def rule_ETA_256_2_9 : Rule :=
     quote := "all or part of the tax included in determining the rebate",
     formula := none,
     amounts := [],
-    defLinks := [] }
+    defLinks := ["ETA-123-PERSON", "ETA-123-TAX"] }
 
 def rule_ETA_256_2_9_1 : Rule :=
   { id := "ETA-256.2-9.1",
@@ -2288,7 +2288,7 @@ def rule_ETA_256_2_9_1 : Rule :=
     quote := "no amount of the tax included in determining the rebate under subsection (3)",
     formula := none,
     amounts := [],
-    defLinks := ["ETA-123-DEF-PUBLIC-SERVICE-BODY"] }
+    defLinks := ["ETA-123-DEF-PUBLIC-SERVICE-BODY", "ETA-123-PERSON", "ETA-123-SUPPLIER", "ETA-123-TAX"] }
 
 def rule_ETA_256_2_10 : Rule :=
   { id := "ETA-256.2-10",
@@ -2302,7 +2302,7 @@ def rule_ETA_256_2_10 : Rule :=
     quote := "interest at the prescribed rate less 2% per year",
     formula := none,
     amounts := [],
-    defLinks := ["ETA-256.2-REL", "ETA-256.2-UNIT", "ETA-123-PRESCRIBED"] }
+    defLinks := ["ETA-256.2-REL", "ETA-256.2-UNIT", "ETA-123-PRESCRIBED", "ETA-123-DEF-SUBSTANTIAL-RENOVATION", "ETA-123-PERSON", "ETA-123-RES-COMPLEX", "ETA-123-RES-UNIT", "ETA-123-SALE", "ETA-123-SUPPLY"] }
 
 def rule_ETA_259_ANCILLARY : Rule :=
   { id := "ETA-259-ANCILLARY",
@@ -2316,7 +2316,7 @@ def rule_ETA_259_ANCILLARY : Rule :=
     quote := "an exempt supply of a service of organizing or coordinating",
     formula := none,
     amounts := [],
-    defLinks := ["ETA-259-MEDFUND", "ETA-259-FACSUP", "ETA-259-HOME", "ETA-123-DEF-FINANCIAL-SERVICE"] }
+    defLinks := ["ETA-259-MEDFUND", "ETA-259-FACSUP", "ETA-259-HOME", "ETA-123-DEF-FINANCIAL-SERVICE", "ETA-123-EXEMPT-SUPPLY", "ETA-123-PRESCRIBED", "ETA-123-PROPERTY", "ETA-123-SERVICE", "ETA-123-SUPPLIER", "ETA-123-SUPPLY"] }
 
 def rule_ETA_259_EXTERNAL : Rule :=
   { id := "ETA-259-EXTERNAL",
@@ -2358,7 +2358,7 @@ def rule_ETA_259_FACSUP : Rule :=
     quote := "as part of a medically necessary process of health care",
     formula := none,
     amounts := [],
-    defLinks := ["ETA-259-MEDFUND", "ETA-259-MIDWIFE", "ETA-259-PHYS", "ETA-259-2.1"] }
+    defLinks := ["ETA-259-MEDFUND", "ETA-259-MIDWIFE", "ETA-259-PHYS", "ETA-259-2.1", "ETA-123-EXEMPT-SUPPLY", "ETA-123-INDIVIDUAL", "ETA-123-PERSON", "ETA-123-PRESCRIBED", "ETA-123-PROPERTY", "ETA-123-SERVICE", "ETA-123-SUPPLIER"] }
 
 def rule_ETA_259_HOME : Rule :=
   { id := "ETA-259-HOME",
@@ -2372,7 +2372,7 @@ def rule_ETA_259_HOME : Rule :=
     quote := "on the authorization of a person who is responsible for coordinating the process",
     formula := none,
     amounts := [],
-    defLinks := ["ETA-259-FACSUP", "ETA-259-MEDFUND", "ETA-259-PHYS"] }
+    defLinks := ["ETA-259-FACSUP", "ETA-259-MEDFUND", "ETA-259-PHYS", "ETA-123-EXEMPT-SUPPLY", "ETA-123-INDIVIDUAL", "ETA-123-PERSON", "ETA-123-PRESCRIBED", "ETA-123-PROPERTY", "ETA-123-SERVICE", "ETA-123-SUPPLIER", "ETA-259-2.1"] }
 
 def rule_ETA_259_MEDFUND : Rule :=
   { id := "ETA-259-MEDFUND",
@@ -2386,7 +2386,7 @@ def rule_ETA_259_MEDFUND : Rule :=
     quote := "for the purpose of financially assisting the supplier in making the supply",
     formula := none,
     amounts := [],
-    defLinks := ["ETA-123-FISCAL-YEAR", "ETA-123-DEF-GOVERNMENT", "ETA-123-DEF-PUBLIC-INSTITUTION", "ETA-123-DEF-MONEY"] }
+    defLinks := ["ETA-123-FISCAL-YEAR", "ETA-123-DEF-GOVERNMENT", "ETA-123-DEF-PUBLIC-INSTITUTION", "ETA-123-DEF-MONEY", "ETA-123-CONSIDERATION", "ETA-123-PERSON", "ETA-123-SERVICE", "ETA-123-SUPPLIER", "ETA-123-SUPPLY", "ETA-259-2", "ETA-259-CHARITY"] }
 
 def rule_ETA_259_MIDWIFE : Rule :=
   { id := "ETA-259-MIDWIFE",
@@ -2400,7 +2400,7 @@ def rule_ETA_259_MIDWIFE : Rule :=
     quote := "to practise the profession of midwifery",
     formula := none,
     amounts := [],
-    defLinks := [] }
+    defLinks := ["ETA-123-PERSON", "ETA-123-PROVINCE"] }
 
 def rule_ETA_259_MUNI : Rule :=
   { id := "ETA-259-MUNI",
@@ -2414,7 +2414,7 @@ def rule_ETA_259_MUNI : Rule :=
     quote := "supplies (other than taxable supplies) by the person of municipal services",
     formula := none,
     amounts := [],
-    defLinks := ["ETA-123-DEF-MUNICIPALITY"] }
+    defLinks := ["ETA-123-DEF-MUNICIPALITY", "ETA-123-MINISTER", "ETA-123-PERSON", "ETA-123-SERVICE"] }
 
 def rule_ETA_259_PHYS : Rule :=
   { id := "ETA-259-PHYS",
@@ -2428,7 +2428,7 @@ def rule_ETA_259_PHYS : Rule :=
     quote := "to practise the profession of medicine",
     formula := none,
     amounts := [],
-    defLinks := [] }
+    defLinks := ["ETA-123-PERSON", "ETA-123-PROVINCE"] }
 
 def rule_ETA_259_QUALFUND : Rule :=
   { id := "ETA-259-QUALFUND",
@@ -2442,7 +2442,7 @@ def rule_ETA_259_QUALFUND : Rule :=
     quote := "a readily ascertainable amount of money",
     formula := none,
     amounts := [],
-    defLinks := ["ETA-259-FACSUP", "ETA-123-FISCAL-YEAR", "ETA-123-DEF-GOVERNMENT", "ETA-123-DEF-PUBLIC-INSTITUTION", "ETA-123-DEF-MONEY"] }
+    defLinks := ["ETA-259-FACSUP", "ETA-123-FISCAL-YEAR", "ETA-123-DEF-GOVERNMENT", "ETA-123-DEF-PUBLIC-INSTITUTION", "ETA-123-DEF-MONEY", "ETA-123-CONSIDERATION", "ETA-123-EXEMPT-SUPPLY", "ETA-123-PERSON", "ETA-123-PROPERTY", "ETA-123-SERVICE", "ETA-123-SUPPLY", "ETA-259-2", "ETA-259-CHARITY"] }
 
 def rule_ETA_259_ACTIVITIES : Rule :=
   { id := "ETA-259-ACTIVITIES",
@@ -2470,7 +2470,7 @@ def rule_ETA_259_SPECSUP : Rule :=
     quote := "a taxable supply that the person is deemed under subsection 211(4) to have made after December 30, 2004",
     formula := none,
     amounts := [],
-    defLinks := [] }
+    defLinks := ["ETA-123-PERSON", "ETA-123-PROPERTY", "ETA-123-SALE", "ETA-123-SUPPLY", "ETA-123-TAXABLE-SUPPLY"] }
 
 def rule_ETA_259_2_1 : Rule :=
   { id := "ETA-259-2.1",
@@ -2484,7 +2484,7 @@ def rule_ETA_259_2_1 : Rule :=
     quote := "an accreditation, licence or other authorization",
     formula := none,
     amounts := [],
-    defLinks := ["ETA-259-FACSUP", "ETA-259-QUALFUND", "ETA-123-FISCAL-YEAR"] }
+    defLinks := ["ETA-259-FACSUP", "ETA-259-QUALFUND", "ETA-123-FISCAL-YEAR", "ETA-123-PROVINCE", "ETA-123-SERVICE"] }
 
 def rule_ETA_256_21_1 : Rule :=
   { id := "ETA-256.21-1",
@@ -2498,7 +2498,7 @@ def rule_ETA_256_21_1 : Rule :=
     quote := "equal to an amount determined in prescribed manner",
     formula := some (Expr.var "prescribedAmount"),
     amounts := [],
-    defLinks := ["ETA-123-PRESCRIBED"] }
+    defLinks := ["ETA-123-PRESCRIBED", "ETA-123-DEF-GOVERNMENT", "ETA-123-HARMONIZATION-AGMT", "ETA-123-MINISTER", "ETA-123-NEW-HVAT-SYSTEM", "ETA-123-PARTICIPATING-PROV", "ETA-123-PERSON", "ETA-123-PROPERTY"] }
 
 def rule_ETA_256_21_2 : Rule :=
   { id := "ETA-256.21-2",
@@ -2512,7 +2512,7 @@ def rule_ETA_256_21_2 : Rule :=
     quote := "within the prescribed time",
     formula := none,
     amounts := [],
-    defLinks := [] }
+    defLinks := ["ETA-123-PERSON", "ETA-123-PRESCRIBED"] }
 
 def rule_ETA_256_21_3 : Rule :=
   { id := "ETA-256.21-3",
@@ -2528,7 +2528,7 @@ def rule_ETA_256_21_3 : Rule :=
     quote := "may pay or credit the amount of a rebate",
     formula := none,
     amounts := [],
-    defLinks := [] }
+    defLinks := ["ETA-123-INDIVIDUAL", "ETA-123-PERSON", "ETA-123-PRESCRIBED"] }
 
 def rule_ETA_256_21_4_A : Rule :=
   { id := "ETA-256.21-4-A",
@@ -2542,7 +2542,7 @@ def rule_ETA_256_21_4_A : Rule :=
     quote := "the person shall transmit the application to the Minister in prescribed manner",
     formula := none,
     amounts := [],
-    defLinks := [] }
+    defLinks := ["ETA-123-MINISTER", "ETA-123-PERSON", "ETA-123-PRESCRIBED", "ETA-123-REPORTING-PERIOD"] }
 
 def rule_ETA_256_21_4_B : Rule :=
   { id := "ETA-256.21-4-B",
@@ -2572,7 +2572,7 @@ def rule_ETA_256_21_5 : Rule :=
     quote := "the amount paid or credited exceeds the rebate",
     formula := none,
     amounts := [],
-    defLinks := [] }
+    defLinks := ["ETA-123-PERSON"] }
 
 def rule_ETA_256_21_6 : Rule :=
   { id := "ETA-256.21-6",
@@ -2589,7 +2589,7 @@ def rule_ETA_256_21_6 : Rule :=
     quote := "assign the rebate in prescribed circumstances",
     formula := none,
     amounts := [],
-    defLinks := [] }
+    defLinks := ["ETA-123-NEW-HVAT-SYSTEM", "ETA-123-PERSON", "ETA-123-PRESCRIBED", "ETA-123-PROVINCE"] }
 
 def rule_ETA_256_21_7 : Rule :=
   { id := "ETA-256.21-7",
@@ -2603,7 +2603,7 @@ def rule_ETA_256_21_7 : Rule :=
     quote := "four years after the harmonization date",
     formula := none,
     amounts := [],
-    defLinks := ["ETA-123-DEF-HARMONIZATION-DATE"] }
+    defLinks := ["ETA-123-DEF-HARMONIZATION-DATE", "ETA-123-MINISTER", "ETA-123-PARTICIPATING-PROV", "ETA-123-PRESCRIBED"] }
 
 def rule_ETA_256_21_8 : Rule :=
   { id := "ETA-256.21-8",
@@ -2617,7 +2617,7 @@ def rule_ETA_256_21_8 : Rule :=
     quote := "not binding on Her Majesty in right of Canada",
     formula := none,
     amounts := [],
-    defLinks := [] }
+    defLinks := ["ETA-123-MINISTER"] }
 
 def rule_ETA_256_21_9 : Rule :=
   { id := "ETA-256.21-9",
@@ -2631,7 +2631,7 @@ def rule_ETA_256_21_9 : Rule :=
     quote := "the amount assigned exceeds the rebate",
     formula := none,
     amounts := [],
-    defLinks := [] }
+    defLinks := ["ETA-123-PERSON"] }
 
 def rule_ETA_256_21_10 : Rule :=
   { id := "ETA-256.21-10",
@@ -2645,7 +2645,7 @@ def rule_ETA_256_21_10 : Rule :=
     quote := "The Minister may at any time assess an assignee",
     formula := none,
     amounts := [],
-    defLinks := [] }
+    defLinks := ["ETA-123-DEF-ASSESSMENT", "ETA-123-MINISTER"] }
 
 def rule_ETA_256_3_1 : Rule :=
   { id := "ETA-256.3-1",
@@ -2677,7 +2677,7 @@ def rule_ETA_256_3_2 : Rule :=
     quote := "in respect of any residential unit situated in the complex",
     formula := none,
     amounts := [],
-    defLinks := ["ETA-123-CONSIDERATION", "ETA-123-MINISTER", "ETA-123-RECIPIENT", "ETA-123-RES-COMPLEX", "ETA-123-SALE", "ETA-123-SUPPLY", "ETA-123-TAX", "ETA-123-TAXABLE-SUPPLY", "ETA-123-PERSON", "ETA-123-DEF-COOPERATIVE-HOUSING-CORPORATION"] }
+    defLinks := ["ETA-123-CONSIDERATION", "ETA-123-MINISTER", "ETA-123-RECIPIENT", "ETA-123-RES-COMPLEX", "ETA-123-SALE", "ETA-123-SUPPLY", "ETA-123-TAX", "ETA-123-TAXABLE-SUPPLY", "ETA-123-PERSON", "ETA-123-DEF-COOPERATIVE-HOUSING-CORPORATION", "ETA-123-RES-UNIT"] }
 
 def rule_ETA_256_3_3 : Rule :=
   { id := "ETA-256.3-3",
@@ -2693,7 +2693,7 @@ def rule_ETA_256_3_3 : Rule :=
     quote := "is entitled to claim a rebate under section 259",
     formula := none,
     amounts := [],
-    defLinks := ["ETA-123-CONSIDERATION", "ETA-123-MINISTER", "ETA-123-RECIPIENT", "ETA-123-RES-COMPLEX", "ETA-123-SALE", "ETA-123-SUPPLY", "ETA-123-TAX", "ETA-123-TAXABLE-SUPPLY", "ETA-123-PERSON", "ETA-123-DEF-COOPERATIVE-HOUSING-CORPORATION"] }
+    defLinks := ["ETA-123-CONSIDERATION", "ETA-123-MINISTER", "ETA-123-RECIPIENT", "ETA-123-RES-COMPLEX", "ETA-123-SALE", "ETA-123-SUPPLY", "ETA-123-TAX", "ETA-123-TAXABLE-SUPPLY", "ETA-123-PERSON", "ETA-123-DEF-COOPERATIVE-HOUSING-CORPORATION", "ETA-123-PARTICIPATING-PROV"] }
 
 def rule_ETA_256_3_4_I : Rule :=
   { id := "ETA-256.3-4-I",
@@ -2709,7 +2709,7 @@ def rule_ETA_256_3_4_I : Rule :=
     quote := "if the corporation is entitled to claim a rebate under section 259",
     formula := none,
     amounts := [],
-    defLinks := ["ETA-123-CONSIDERATION", "ETA-123-MINISTER", "ETA-123-RECIPIENT", "ETA-123-RES-COMPLEX", "ETA-123-SALE", "ETA-123-SUPPLY", "ETA-123-TAX", "ETA-123-TAXABLE-SUPPLY", "ETA-123-PERSON", "ETA-123-DEF-COOPERATIVE-HOUSING-CORPORATION"] }
+    defLinks := ["ETA-123-CONSIDERATION", "ETA-123-MINISTER", "ETA-123-RECIPIENT", "ETA-123-RES-COMPLEX", "ETA-123-SALE", "ETA-123-SUPPLY", "ETA-123-TAX", "ETA-123-TAXABLE-SUPPLY", "ETA-123-PERSON", "ETA-123-DEF-COOPERATIVE-HOUSING-CORPORATION", "ETA-123-PARTICIPATING-PROV"] }
 
 def rule_ETA_256_3_4_II : Rule :=
   { id := "ETA-256.3-4-II",
@@ -2725,7 +2725,7 @@ def rule_ETA_256_3_4_II : Rule :=
     quote := "36% of the tax paid under subsection 165(1)",
     formula := none,
     amounts := [],
-    defLinks := ["ETA-255-REL", "ETA-123-INDIVIDUAL", "ETA-123-CONSIDERATION", "ETA-123-MINISTER", "ETA-123-RECIPIENT", "ETA-123-RES-COMPLEX", "ETA-123-SALE", "ETA-123-SUPPLY", "ETA-123-TAX", "ETA-123-TAXABLE-SUPPLY", "ETA-123-PERSON", "ETA-123-DEF-COOPERATIVE-HOUSING-CORPORATION"] }
+    defLinks := ["ETA-255-REL", "ETA-123-INDIVIDUAL", "ETA-123-CONSIDERATION", "ETA-123-MINISTER", "ETA-123-RECIPIENT", "ETA-123-RES-COMPLEX", "ETA-123-SALE", "ETA-123-SUPPLY", "ETA-123-TAX", "ETA-123-TAXABLE-SUPPLY", "ETA-123-PERSON", "ETA-123-DEF-COOPERATIVE-HOUSING-CORPORATION", "ETA-123-RES-UNIT"] }
 
 def rule_ETA_256_3_4_III : Rule :=
   { id := "ETA-256.3-4-III",
@@ -2757,7 +2757,7 @@ def rule_ETA_256_3_5 : Rule :=
     quote := "the total of all amounts, each of which is the consideration payable",
     formula := none,
     amounts := [],
-    defLinks := ["ETA-123-CONSIDERATION", "ETA-123-MINISTER", "ETA-123-RECIPIENT", "ETA-123-RES-COMPLEX", "ETA-123-SALE", "ETA-123-SUPPLY", "ETA-123-TAX", "ETA-123-TAXABLE-SUPPLY", "ETA-123-PERSON"] }
+    defLinks := ["ETA-123-CONSIDERATION", "ETA-123-MINISTER", "ETA-123-RECIPIENT", "ETA-123-RES-COMPLEX", "ETA-123-SALE", "ETA-123-SUPPLY", "ETA-123-TAX", "ETA-123-TAXABLE-SUPPLY", "ETA-123-PERSON", "ETA-123-INDIVIDUAL"] }
 
 def rule_ETA_256_3_6 : Rule :=
   { id := "ETA-256.3-6",
@@ -2771,7 +2771,7 @@ def rule_ETA_256_3_6 : Rule :=
     quote := "as references to all of those individuals as a group",
     formula := none,
     amounts := [],
-    defLinks := [] }
+    defLinks := ["ETA-123-INDIVIDUAL", "ETA-123-RES-COMPLEX", "ETA-123-SUPPLY"] }
 
 def rule_ETA_256_3_7 : Rule :=
   { id := "ETA-256.3-7",
@@ -2785,7 +2785,7 @@ def rule_ETA_256_3_7 : Rule :=
     quote := "within two years after the day on which ownership of the complex is transferred",
     formula := none,
     amounts := [],
-    defLinks := [] }
+    defLinks := ["ETA-123-PERSON", "ETA-123-RES-COMPLEX"] }
 
 def rule_ETA_259_5_1_E : Rule :=
   { id := "ETA-259-5.1-E",
@@ -2801,7 +2801,7 @@ def rule_ETA_259_5_1_E : Rule :=
     quote := "in the person’s claim period in which the person pays that tax",
     formula := none,
     amounts := [],
-    defLinks := ["ETA-259-CLAIM", "ETA-123-DEF-ASSESSMENT"] }
+    defLinks := ["ETA-259-CLAIM", "ETA-123-DEF-ASSESSMENT", "ETA-123-MINISTER", "ETA-123-PERSON", "ETA-123-PROPERTY", "ETA-123-SERVICE", "ETA-123-SUPPLIER", "ETA-123-SUPPLY", "ETA-123-TAX"] }
 
 def rule_ETA_259_5_1_F_I : Rule :=
   { id := "ETA-259-5.1-F-I",
@@ -2817,7 +2817,7 @@ def rule_ETA_259_5_1_F_I : Rule :=
     quote := "be claimed in an application separate",
     formula := none,
     amounts := [],
-    defLinks := ["ETA-259-CLAIM", "ETA-123-DEF-ASSESSMENT"] }
+    defLinks := ["ETA-259-CLAIM", "ETA-123-DEF-ASSESSMENT", "ETA-123-MINISTER", "ETA-123-PERSON", "ETA-123-PROPERTY", "ETA-123-SERVICE", "ETA-123-SUPPLIER", "ETA-123-SUPPLY", "ETA-123-TAX"] }
 
 def rule_ETA_259_5_1_F_II : Rule :=
   { id := "ETA-259-5.1-F-II",
@@ -2831,7 +2831,7 @@ def rule_ETA_259_5_1_F_II : Rule :=
     quote := "within one month after the end of that claim period",
     formula := none,
     amounts := [],
-    defLinks := ["ETA-259-CLAIM", "ETA-123-FISCAL-YEAR", "ETA-259-SELECTED", "ETA-259-CHARITY", "ETA-259-2", "ETA-123-DEF-ASSESSMENT", "ETA-123-DEF-PUBLIC-SERVICE-BODY"] }
+    defLinks := ["ETA-259-CLAIM", "ETA-123-FISCAL-YEAR", "ETA-259-SELECTED", "ETA-259-CHARITY", "ETA-259-2", "ETA-123-DEF-ASSESSMENT", "ETA-123-DEF-PUBLIC-SERVICE-BODY", "ETA-123-MINISTER", "ETA-123-MONTH", "ETA-123-PERSON", "ETA-123-PROPERTY", "ETA-123-REGISTRANT", "ETA-123-SERVICE", "ETA-123-SUPPLIER", "ETA-123-SUPPLY", "ETA-123-TAX"] }
 
 def rule_ETA_259_5_1_G : Rule :=
   { id := "ETA-259-5.1-G",
@@ -2845,7 +2845,7 @@ def rule_ETA_259_5_1_G : Rule :=
     quote := "as if that remaining portion were in respect of a separate property or service",
     formula := none,
     amounts := [],
-    defLinks := ["ETA-259-CLAIM", "ETA-123-DEF-ASSESSMENT"] }
+    defLinks := ["ETA-259-CLAIM", "ETA-123-DEF-ASSESSMENT", "ETA-123-MINISTER", "ETA-123-PERSON", "ETA-123-PROPERTY", "ETA-123-SERVICE", "ETA-123-SUPPLIER", "ETA-123-SUPPLY", "ETA-123-TAX"] }
 
 def rule_ETA_259_6 : Rule :=
   { id := "ETA-259-6",
@@ -2862,7 +2862,7 @@ def rule_ETA_259_6 : Rule :=
     quote := "shall not make more than one application",
     formula := none,
     amounts := [],
-    defLinks := ["ETA-259-CLAIM"] }
+    defLinks := ["ETA-259-CLAIM", "ETA-123-PERSON"] }
 
 def rule_ETA_259_6_1 : Rule :=
   { id := "ETA-259-6.1",
@@ -2876,7 +2876,7 @@ def rule_ETA_259_6_1 : Rule :=
     quote := "the rebate has not been claimed in any application",
     formula := none,
     amounts := [],
-    defLinks := ["ETA-259-CLAIM", "ETA-259-CHARITY", "ETA-259-2", "ETA-259-SELECTED", "ETA-259-FEDRATE", "ETA-259-PROVRATE", "ETA-123-DEF-MUNICIPALITY", "ETA-123-DEF-PUBLIC-INSTITUTION", "ETA-123-DEF-PUBLIC-SERVICE-BODY"] }
+    defLinks := ["ETA-259-CLAIM", "ETA-259-CHARITY", "ETA-259-2", "ETA-259-SELECTED", "ETA-259-FEDRATE", "ETA-259-PROVRATE", "ETA-123-DEF-MUNICIPALITY", "ETA-123-DEF-PUBLIC-INSTITUTION", "ETA-123-DEF-PUBLIC-SERVICE-BODY", "ETA-123-MONTH", "ETA-123-PERSON", "ETA-123-PROPERTY", "ETA-123-REGISTRANT", "ETA-123-SERVICE", "ETA-123-TAX"] }
 
 def rule_ETA_259_10 : Rule :=
   { id := "ETA-259-10",
@@ -2890,7 +2890,7 @@ def rule_ETA_259_10 : Rule :=
     quote := "shall file separate applications under this section",
     formula := none,
     amounts := [],
-    defLinks := ["ETA-259-CLAIM"] }
+    defLinks := ["ETA-259-CLAIM", "ETA-123-PERSON"] }
 
 def rule_ETA_259_11 : Rule :=
   { id := "ETA-259-11",
@@ -2904,7 +2904,7 @@ def rule_ETA_259_11 : Rule :=
     quote := "section 239 applies to the person as if",
     formula := none,
     amounts := [],
-    defLinks := ["ETA-259-CLAIM"] }
+    defLinks := ["ETA-259-CLAIM", "ETA-123-PERSON", "ETA-123-REGISTRANT"] }
 
 def rule_ETA_259_12 : Rule :=
   { id := "ETA-259-12",
@@ -2918,7 +2918,7 @@ def rule_ETA_259_12 : Rule :=
     quote := "in accordance with prescribed rules",
     formula := none,
     amounts := [],
-    defLinks := [] }
+    defLinks := ["ETA-123-PERSON", "ETA-123-PRESCRIBED"] }
 
 def rule_ETA_259_13 : Rule :=
   { id := "ETA-259-13",
@@ -2934,7 +2934,7 @@ def rule_ETA_259_13 : Rule :=
     quote := "release for publication by the Government of Canada",
     formula := none,
     amounts := [],
-    defLinks := ["ETA-259-MUNI", "ETA-259-FEDRATE", "ETA-123-DEF-GOVERNMENT"] }
+    defLinks := ["ETA-259-MUNI", "ETA-259-FEDRATE", "ETA-123-DEF-GOVERNMENT", "ETA-123-MINISTER"] }
 
 def rule_ETA_256_4_1_E_PART : Rule :=
   { id := "ETA-256.4-1-E-PART",
@@ -3076,7 +3076,7 @@ def rule_ETA_256_4_3 : Rule :=
     quote := "only the individual that applied for the rebate under section 254.1",
     formula := none,
     amounts := [],
-    defLinks := [] }
+    defLinks := ["ETA-123-INDIVIDUAL"] }
 
 def rule_ETA_256_4_4 : Rule :=
   { id := "ETA-256.4-4",
@@ -3090,7 +3090,7 @@ def rule_ETA_256_4_4 : Rule :=
     quote := "the end of the month in which the tax",
     formula := none,
     amounts := [],
-    defLinks := ["ETA-123-BUILDER"] }
+    defLinks := ["ETA-123-BUILDER", "ETA-123-PERSON", "ETA-123-RES-COMPLEX", "ETA-123-TAX"] }
 
 def rule_ETA_256_5_1_F_PART : Rule :=
   { id := "ETA-256.5-1-F-PART",
@@ -3138,7 +3138,7 @@ def rule_ETA_256_6_1_PART : Rule :=
     quote := "pay a rebate to the builder equal to the amount determined by the formula",
     formula := none,
     amounts := [],
-    defLinks := ["ETA-123-PARTICIPATING-PROV", "ETA-123-PERSON", "ETA-123-RECIPIENT", "ETA-123-SUPPLY", "ETA-123-EXEMPT-SUPPLY", "ETA-123-SALE", "ETA-123-RES-COMPLEX", "ETA-123-RES-UNIT", "ETA-123-TAX", "ETA-123-MINISTER", "ETA-123-CONSIDERATION", "ETA-123-BUILDER", "ETA-123-DEF-SINGLE-UNIT-RESIDENTIAL-COMPLEX"] }
+    defLinks := ["ETA-123-PARTICIPATING-PROV", "ETA-123-PERSON", "ETA-123-RECIPIENT", "ETA-123-SUPPLY", "ETA-123-EXEMPT-SUPPLY", "ETA-123-SALE", "ETA-123-RES-COMPLEX", "ETA-123-RES-UNIT", "ETA-123-TAX", "ETA-123-MINISTER", "ETA-123-CONSIDERATION", "ETA-123-BUILDER", "ETA-123-DEF-SINGLE-UNIT-RESIDENTIAL-COMPLEX", "ETA-123-DEF-FAIR-MARKET-VALUE", "ETA-123-RES-CONDO-UNIT"] }
 
 def rule_ETA_256_5_1_F_OTHER : Rule :=
   { id := "ETA-256.5-1-F-OTHER",
@@ -3186,7 +3186,7 @@ def rule_ETA_256_6_1_OTHER : Rule :=
     quote := "pay a rebate to the builder equal to the amount determined by the formula",
     formula := none,
     amounts := [],
-    defLinks := ["ETA-123-PARTICIPATING-PROV", "ETA-123-PERSON", "ETA-123-RECIPIENT", "ETA-123-SUPPLY", "ETA-123-EXEMPT-SUPPLY", "ETA-123-SALE", "ETA-123-RES-COMPLEX", "ETA-123-RES-UNIT", "ETA-123-TAX", "ETA-123-MINISTER", "ETA-123-CONSIDERATION", "ETA-123-BUILDER", "ETA-123-DEF-SINGLE-UNIT-RESIDENTIAL-COMPLEX"] }
+    defLinks := ["ETA-123-PARTICIPATING-PROV", "ETA-123-PERSON", "ETA-123-RECIPIENT", "ETA-123-SUPPLY", "ETA-123-EXEMPT-SUPPLY", "ETA-123-SALE", "ETA-123-RES-COMPLEX", "ETA-123-RES-UNIT", "ETA-123-TAX", "ETA-123-MINISTER", "ETA-123-CONSIDERATION", "ETA-123-BUILDER", "ETA-123-DEF-SINGLE-UNIT-RESIDENTIAL-COMPLEX", "ETA-123-DEF-FAIR-MARKET-VALUE", "ETA-123-RES-CONDO-UNIT"] }
 
 def rule_ETA_256_5_2 : Rule :=
   { id := "ETA-256.5-2",
@@ -3200,7 +3200,7 @@ def rule_ETA_256_5_2 : Rule :=
     quote := "as references to all of those individuals as a group",
     formula := none,
     amounts := [],
-    defLinks := [] }
+    defLinks := ["ETA-123-INDIVIDUAL"] }
 
 def rule_ETA_256_5_3 : Rule :=
   { id := "ETA-256.5-3",
@@ -3214,7 +3214,7 @@ def rule_ETA_256_5_3 : Rule :=
     quote := "within two years after the day on which possession of the unit",
     formula := none,
     amounts := [],
-    defLinks := [] }
+    defLinks := ["ETA-123-PERSON", "ETA-123-RES-COMPLEX"] }
 
 def rule_ETA_256_6_2 : Rule :=
   { id := "ETA-256.6-2",
@@ -3228,7 +3228,7 @@ def rule_ETA_256_6_2 : Rule :=
     quote := "within two years after the end of the month",
     formula := none,
     amounts := [],
-    defLinks := ["ETA-123-BUILDER"] }
+    defLinks := ["ETA-123-BUILDER", "ETA-123-RES-COMPLEX", "ETA-123-TAX"] }
 
 def rule_ETA_259_4_11 : Rule :=
   { id := "ETA-259-4.11",
@@ -3246,7 +3246,7 @@ def rule_ETA_259_4_11 : Rule :=
     quote := "except to the extent to which the person intended, at the relevant time",
     formula := none,
     amounts := [],
-    defLinks := ["ETA-259-CHARITY", "ETA-259-NPO", "ETA-259-2", "ETA-259-SELECTED", "ETA-259-MUNI", "ETA-123-DEF-PUBLIC-SERVICE-BODY"] }
+    defLinks := ["ETA-259-CHARITY", "ETA-259-NPO", "ETA-259-2", "ETA-259-SELECTED", "ETA-259-MUNI", "ETA-123-DEF-PUBLIC-SERVICE-BODY", "ETA-123-PERSON", "ETA-123-PROPERTY", "ETA-123-SERVICE", "ETA-123-SUPPLY"] }
 
 def rule_ETA_259_4_12 : Rule :=
   { id := "ETA-259-4.12",
@@ -3260,7 +3260,7 @@ def rule_ETA_259_4_12 : Rule :=
     quote := "the relevant time is",
     formula := none,
     amounts := [],
-    defLinks := ["ETA-123-DEF-IMPORT", "ETA-123-DEF-SMALL-SUPPLIER"] }
+    defLinks := ["ETA-123-DEF-IMPORT", "ETA-123-DEF-SMALL-SUPPLIER", "ETA-123-PARTICIPATING-PROV", "ETA-123-PERSON", "ETA-123-PROPERTY", "ETA-123-REGISTRANT", "ETA-123-SERVICE", "ETA-123-SUPPLY", "ETA-123-TAX"] }
 
 def rule_ETA_259_4_3 : Rule :=
   { id := "ETA-259-4.3",
@@ -3268,15 +3268,15 @@ def rule_ETA_259_4_3 : Rule :=
     sectionLabel := "259",
     kind := .duty,
     actor := "the Minister",
-    statement := "Add to the ordinary (4.1) rebate all hypothetical (4)(a) and (b) amounts using federal 0%, provincial 50% and other activities for designated activities in F. Inputs are the ordinary rebate and the sum after these three substitutions.",
-    conditions := ["A rebate is payable to a Newfoundland-resident selected public service body that is a charity, public institution or qualifying non-profit organization and has other activities.", "For a designated municipality other activities are nondesignated activities. For others they are outside local authority duties; operating a public hospital, elementary or secondary school, post-secondary college or technical institute, recognized degree-granting institution or affiliated college or research body; and making ancillary, facility or home medical supplies or operating a qualifying facility for facility supplies."],
+    statement := "Retain the ordinary (4.1) amount alone when SOR/91-37 s. 5.4(2.1) excludes (4.3). Otherwise add to the ordinary (4.1) rebate all hypothetical (4)(a) and (b) amounts using federal 0%, provincial 50% and other activities for designated activities in F. Inputs are the ordinary rebate and the sum after these three substitutions.",
+    conditions := ["For the new harmonized value-added tax system set additionApplies to 0 for a municipality resident in Newfoundland and Labrador. Subsection (4.3) does not apply there. Test municipality status under 123(1) and the activity-limited extension in 259(1), not designation alone. Set additionApplies to 1 only on the applicable (4.3) branch. Supply ordinaryEntitlement under (4.1) and hypotheticalEntitlement as the substituted subtotal under (e).", "A rebate is payable to a Newfoundland-resident selected public service body that is a charity, public institution or qualifying non-profit organization and has other activities.", "For a designated municipality other activities are nondesignated activities. For others they are outside local authority duties; operating a public hospital, elementary or secondary school, post-secondary college or technical institute, recognized degree-granting institution or affiliated college or research body; and making ancillary, facility or home medical supplies or operating a qualifying facility for facility supplies."],
     overrides := [
       { kind := .notwithstanding, target := "259(4.1)", targetEncoded := true, words := "Despite subsection (4.1)", note := "" },
     ],
     quote := "the amount of the rebate as otherwise determined under subsection (4.1)",
-    formula := some (Expr.add (Expr.var "ordinaryEntitlement") (Expr.var "hypotheticalEntitlement")),
+    formula := some (Expr.add (Expr.var "ordinaryEntitlement") (Expr.mul (Expr.var "additionApplies") (Expr.var "hypotheticalEntitlement"))),
     amounts := [],
-    defLinks := ["ETA-259-MUNI", "ETA-259-CLAIM", "ETA-259-SELECTED", "ETA-259-CHARITY", "ETA-259-2", "ETA-259-ANCILLARY", "ETA-259-FACSUP", "ETA-259-HOME", "ETA-259-2.1", "ETA-259-FEDRATE", "ETA-259-PROVRATE", "ETA-123-DEF-MUNICIPALITY", "ETA-123-DEF-PUBLIC-INSTITUTION", "ETA-123-DEF-PUBLIC-SERVICE-BODY"] }
+    defLinks := ["ETA-259-MUNI", "ETA-259-CLAIM", "ETA-259-SELECTED", "ETA-259-CHARITY", "ETA-259-2", "ETA-259-ANCILLARY", "ETA-259-FACSUP", "ETA-259-HOME", "ETA-259-2.1", "ETA-259-FEDRATE", "ETA-259-PROVRATE", "ETA-123-DEF-MUNICIPALITY", "ETA-123-DEF-PUBLIC-INSTITUTION", "ETA-123-DEF-PUBLIC-SERVICE-BODY", "ETA-123-NEW-HVAT-SYSTEM", "ETA-123-PERSON", "ETA-123-PROPERTY", "ETA-123-SERVICE"] }
 
 def rule_ETA_259_7 : Rule :=
   { id := "ETA-259-7",
@@ -3292,7 +3292,7 @@ def rule_ETA_259_7 : Rule :=
     quote := "the body is deemed to be engaged in those activities",
     formula := none,
     amounts := [],
-    defLinks := ["ETA-259-SELECTED", "ETA-259-NCT", "ETA-259-CLAIM", "ETA-123-DEF-PUBLIC-SERVICE-BODY"] }
+    defLinks := ["ETA-259-SELECTED", "ETA-259-NCT", "ETA-259-CLAIM", "ETA-123-DEF-PUBLIC-SERVICE-BODY", "ETA-123-DEF-IMPORT", "ETA-123-PROPERTY", "ETA-123-SERVICE", "ETA-123-SUPPLY"] }
 
 def rule_ETA_259_8 : Rule :=
   { id := "ETA-259-8",
@@ -3306,7 +3306,7 @@ def rule_ETA_259_8 : Rule :=
     quote := "as if the person were not a selected public service body described in any other",
     formula := none,
     amounts := [],
-    defLinks := ["ETA-259-SELECTED", "ETA-259-NCT", "ETA-259-CLAIM"] }
+    defLinks := ["ETA-259-SELECTED", "ETA-259-NCT", "ETA-259-CLAIM", "ETA-123-DEF-IMPORT", "ETA-123-PERSON", "ETA-123-PROPERTY", "ETA-123-SERVICE", "ETA-123-SUPPLY"] }
 
 def rule_ETA_259_14 : Rule :=
   { id := "ETA-259-14",
@@ -3322,7 +3322,7 @@ def rule_ETA_259_14 : Rule :=
     quote := "the person is deemed to have incurred all of the tax",
     formula := none,
     amounts := [],
-    defLinks := ["ETA-259-NCT", "ETA-259-CLAIM", "ETA-259-OP", "ETA-259-EXTERNAL", "ETA-123-DEF-HOSPITAL-AUTHORITY"] }
+    defLinks := ["ETA-259-NCT", "ETA-259-CLAIM", "ETA-259-OP", "ETA-259-EXTERNAL", "ETA-123-DEF-HOSPITAL-AUTHORITY", "ETA-123-PERSON", "ETA-123-PROPERTY", "ETA-123-SERVICE", "ETA-123-TAX"] }
 
 def rule_ETA_259_15 : Rule :=
   { id := "ETA-259-15",
@@ -3340,7 +3340,7 @@ def rule_ETA_259_15 : Rule :=
     quote := "the fair market value of the property on January 1, 2005",
     formula := none,
     amounts := [],
-    defLinks := ["ETA-259-OP", "ETA-259-EXTERNAL", "ETA-259-SPECSUP", "ETA-259-ACTIVITIES", "ETA-123-DEF-HOSPITAL-AUTHORITY"] }
+    defLinks := ["ETA-259-OP", "ETA-259-EXTERNAL", "ETA-259-SPECSUP", "ETA-259-ACTIVITIES", "ETA-123-DEF-HOSPITAL-AUTHORITY", "ETA-123-DEF-FAIR-MARKET-VALUE", "ETA-123-PERSON", "ETA-123-PROPERTY", "ETA-123-SUPPLY"] }
 
 def rule_ETA_256_7_1 : Rule :=
   { id := "ETA-256.7-1",
@@ -3372,7 +3372,7 @@ def rule_ETA_256_7_2 : Rule :=
     quote := "in respect of any residential unit situated in the complex",
     formula := none,
     amounts := [],
-    defLinks := ["ETA-123-CONSIDERATION", "ETA-123-MINISTER", "ETA-123-RECIPIENT", "ETA-123-RES-COMPLEX", "ETA-123-SALE", "ETA-123-SUPPLY", "ETA-123-TAX", "ETA-123-TAXABLE-SUPPLY", "ETA-123-PERSON", "ETA-123-DEF-COOPERATIVE-HOUSING-CORPORATION"] }
+    defLinks := ["ETA-123-CONSIDERATION", "ETA-123-MINISTER", "ETA-123-RECIPIENT", "ETA-123-RES-COMPLEX", "ETA-123-SALE", "ETA-123-SUPPLY", "ETA-123-TAX", "ETA-123-TAXABLE-SUPPLY", "ETA-123-PERSON", "ETA-123-DEF-COOPERATIVE-HOUSING-CORPORATION", "ETA-123-RES-UNIT"] }
 
 def rule_ETA_256_7_3 : Rule :=
   { id := "ETA-256.7-3",
@@ -3388,7 +3388,7 @@ def rule_ETA_256_7_3 : Rule :=
     quote := "is entitled to claim a rebate under section 259",
     formula := none,
     amounts := [],
-    defLinks := ["ETA-123-CONSIDERATION", "ETA-123-MINISTER", "ETA-123-RECIPIENT", "ETA-123-RES-COMPLEX", "ETA-123-SALE", "ETA-123-SUPPLY", "ETA-123-TAX", "ETA-123-TAXABLE-SUPPLY", "ETA-123-PERSON", "ETA-123-DEF-COOPERATIVE-HOUSING-CORPORATION"] }
+    defLinks := ["ETA-123-CONSIDERATION", "ETA-123-MINISTER", "ETA-123-RECIPIENT", "ETA-123-RES-COMPLEX", "ETA-123-SALE", "ETA-123-SUPPLY", "ETA-123-TAX", "ETA-123-TAXABLE-SUPPLY", "ETA-123-PERSON", "ETA-123-DEF-COOPERATIVE-HOUSING-CORPORATION", "ETA-123-PARTICIPATING-PROV"] }
 
 def rule_ETA_256_7_4_I : Rule :=
   { id := "ETA-256.7-4-I",
@@ -3404,7 +3404,7 @@ def rule_ETA_256_7_4_I : Rule :=
     quote := "if the corporation is entitled to claim a rebate under section 259",
     formula := none,
     amounts := [],
-    defLinks := ["ETA-123-CONSIDERATION", "ETA-123-MINISTER", "ETA-123-RECIPIENT", "ETA-123-RES-COMPLEX", "ETA-123-SALE", "ETA-123-SUPPLY", "ETA-123-TAX", "ETA-123-TAXABLE-SUPPLY", "ETA-123-PERSON", "ETA-123-DEF-COOPERATIVE-HOUSING-CORPORATION"] }
+    defLinks := ["ETA-123-CONSIDERATION", "ETA-123-MINISTER", "ETA-123-RECIPIENT", "ETA-123-RES-COMPLEX", "ETA-123-SALE", "ETA-123-SUPPLY", "ETA-123-TAX", "ETA-123-TAXABLE-SUPPLY", "ETA-123-PERSON", "ETA-123-DEF-COOPERATIVE-HOUSING-CORPORATION", "ETA-123-PARTICIPATING-PROV"] }
 
 def rule_ETA_256_7_4_II : Rule :=
   { id := "ETA-256.7-4-II",
@@ -3420,7 +3420,7 @@ def rule_ETA_256_7_4_II : Rule :=
     quote := "36% of the tax paid under subsection 165(1)",
     formula := none,
     amounts := [],
-    defLinks := ["ETA-255-REL", "ETA-123-INDIVIDUAL", "ETA-123-CONSIDERATION", "ETA-123-MINISTER", "ETA-123-RECIPIENT", "ETA-123-RES-COMPLEX", "ETA-123-SALE", "ETA-123-SUPPLY", "ETA-123-TAX", "ETA-123-TAXABLE-SUPPLY", "ETA-123-PERSON", "ETA-123-DEF-COOPERATIVE-HOUSING-CORPORATION"] }
+    defLinks := ["ETA-255-REL", "ETA-123-INDIVIDUAL", "ETA-123-CONSIDERATION", "ETA-123-MINISTER", "ETA-123-RECIPIENT", "ETA-123-RES-COMPLEX", "ETA-123-SALE", "ETA-123-SUPPLY", "ETA-123-TAX", "ETA-123-TAXABLE-SUPPLY", "ETA-123-PERSON", "ETA-123-DEF-COOPERATIVE-HOUSING-CORPORATION", "ETA-123-RES-UNIT"] }
 
 def rule_ETA_256_7_4_III : Rule :=
   { id := "ETA-256.7-4-III",
@@ -3452,7 +3452,7 @@ def rule_ETA_256_7_5 : Rule :=
     quote := "the total of all amounts, each of which is the consideration payable",
     formula := none,
     amounts := [],
-    defLinks := ["ETA-123-CONSIDERATION", "ETA-123-MINISTER", "ETA-123-RECIPIENT", "ETA-123-RES-COMPLEX", "ETA-123-SALE", "ETA-123-SUPPLY", "ETA-123-TAX", "ETA-123-TAXABLE-SUPPLY", "ETA-123-PERSON"] }
+    defLinks := ["ETA-123-CONSIDERATION", "ETA-123-MINISTER", "ETA-123-RECIPIENT", "ETA-123-RES-COMPLEX", "ETA-123-SALE", "ETA-123-SUPPLY", "ETA-123-TAX", "ETA-123-TAXABLE-SUPPLY", "ETA-123-PERSON", "ETA-123-INDIVIDUAL"] }
 
 def rule_ETA_256_7_6 : Rule :=
   { id := "ETA-256.7-6",
@@ -3466,7 +3466,7 @@ def rule_ETA_256_7_6 : Rule :=
     quote := "as references to all of those individuals as a group",
     formula := none,
     amounts := [],
-    defLinks := [] }
+    defLinks := ["ETA-123-INDIVIDUAL", "ETA-123-RES-COMPLEX", "ETA-123-SUPPLY"] }
 
 def rule_ETA_256_7_7 : Rule :=
   { id := "ETA-256.7-7",
@@ -3480,7 +3480,7 @@ def rule_ETA_256_7_7 : Rule :=
     quote := "within two years after the day on which ownership of the complex is transferred",
     formula := none,
     amounts := [],
-    defLinks := [] }
+    defLinks := ["ETA-123-PERSON", "ETA-123-RES-COMPLEX"] }
 
 def rule_ETA_256_71_1_E_PART : Rule :=
   { id := "ETA-256.71-1-E-PART",
@@ -3622,7 +3622,7 @@ def rule_ETA_256_71_3 : Rule :=
     quote := "only the individual that applied for the rebate under section 254.1",
     formula := none,
     amounts := [],
-    defLinks := [] }
+    defLinks := ["ETA-123-INDIVIDUAL"] }
 
 def rule_ETA_256_71_4 : Rule :=
   { id := "ETA-256.71-4",
@@ -3636,7 +3636,7 @@ def rule_ETA_256_71_4 : Rule :=
     quote := "the end of the month in which the tax",
     formula := none,
     amounts := [],
-    defLinks := ["ETA-123-BUILDER"] }
+    defLinks := ["ETA-123-BUILDER", "ETA-123-PERSON", "ETA-123-RES-COMPLEX", "ETA-123-TAX"] }
 
 def rule_ETA_256_72_1_F_PART : Rule :=
   { id := "ETA-256.72-1-F-PART",
@@ -3714,7 +3714,7 @@ def rule_ETA_256_72_2 : Rule :=
     quote := "as references to all of those individuals as a group",
     formula := none,
     amounts := [],
-    defLinks := [] }
+    defLinks := ["ETA-123-INDIVIDUAL"] }
 
 def rule_ETA_256_72_3 : Rule :=
   { id := "ETA-256.72-3",
@@ -3728,7 +3728,7 @@ def rule_ETA_256_72_3 : Rule :=
     quote := "within two years after the day on which possession of the unit",
     formula := none,
     amounts := [],
-    defLinks := [] }
+    defLinks := ["ETA-123-PERSON", "ETA-123-RES-COMPLEX"] }
 
 def rule_ETA_256_73_1_PART : Rule :=
   { id := "ETA-256.73-1-PART",
@@ -3744,7 +3744,7 @@ def rule_ETA_256_73_1_PART : Rule :=
     quote := "in addition to the rebate payable under subsection 256.6(1)",
     formula := none,
     amounts := [],
-    defLinks := ["ETA-123-PARTICIPATING-PROV", "ETA-123-PERSON", "ETA-123-RECIPIENT", "ETA-123-SUPPLY", "ETA-123-EXEMPT-SUPPLY", "ETA-123-SALE", "ETA-123-RES-COMPLEX", "ETA-123-RES-UNIT", "ETA-123-TAX", "ETA-123-MINISTER", "ETA-123-CONSIDERATION", "ETA-123-BUILDER", "ETA-123-DEF-SINGLE-UNIT-RESIDENTIAL-COMPLEX"] }
+    defLinks := ["ETA-123-PARTICIPATING-PROV", "ETA-123-PERSON", "ETA-123-RECIPIENT", "ETA-123-SUPPLY", "ETA-123-EXEMPT-SUPPLY", "ETA-123-SALE", "ETA-123-RES-COMPLEX", "ETA-123-RES-UNIT", "ETA-123-TAX", "ETA-123-MINISTER", "ETA-123-CONSIDERATION", "ETA-123-BUILDER", "ETA-123-DEF-SINGLE-UNIT-RESIDENTIAL-COMPLEX", "ETA-123-DEF-FAIR-MARKET-VALUE", "ETA-123-RES-CONDO-UNIT"] }
 
 def rule_ETA_256_73_1_OTHER : Rule :=
   { id := "ETA-256.73-1-OTHER",
@@ -3760,7 +3760,7 @@ def rule_ETA_256_73_1_OTHER : Rule :=
     quote := "in addition to the rebate payable under subsection 256.6(1)",
     formula := none,
     amounts := [],
-    defLinks := ["ETA-123-PARTICIPATING-PROV", "ETA-123-PERSON", "ETA-123-RECIPIENT", "ETA-123-SUPPLY", "ETA-123-EXEMPT-SUPPLY", "ETA-123-SALE", "ETA-123-RES-COMPLEX", "ETA-123-RES-UNIT", "ETA-123-TAX", "ETA-123-MINISTER", "ETA-123-CONSIDERATION", "ETA-123-BUILDER", "ETA-123-DEF-SINGLE-UNIT-RESIDENTIAL-COMPLEX"] }
+    defLinks := ["ETA-123-PARTICIPATING-PROV", "ETA-123-PERSON", "ETA-123-RECIPIENT", "ETA-123-SUPPLY", "ETA-123-EXEMPT-SUPPLY", "ETA-123-SALE", "ETA-123-RES-COMPLEX", "ETA-123-RES-UNIT", "ETA-123-TAX", "ETA-123-MINISTER", "ETA-123-CONSIDERATION", "ETA-123-BUILDER", "ETA-123-DEF-SINGLE-UNIT-RESIDENTIAL-COMPLEX", "ETA-123-DEF-FAIR-MARKET-VALUE", "ETA-123-RES-CONDO-UNIT"] }
 
 def rule_ETA_256_73_2 : Rule :=
   { id := "ETA-256.73-2",
@@ -3774,7 +3774,7 @@ def rule_ETA_256_73_2 : Rule :=
     quote := "within two years after the end of the month",
     formula := none,
     amounts := [],
-    defLinks := ["ETA-123-BUILDER"] }
+    defLinks := ["ETA-123-BUILDER", "ETA-123-RES-COMPLEX", "ETA-123-TAX"] }
 
 def rule_ETA_256_74_1 : Rule :=
   { id := "ETA-256.74-1",
@@ -3806,7 +3806,7 @@ def rule_ETA_256_74_2 : Rule :=
     quote := "in respect of any residential unit situated in the complex",
     formula := none,
     amounts := [],
-    defLinks := ["ETA-123-CONSIDERATION", "ETA-123-MINISTER", "ETA-123-RECIPIENT", "ETA-123-RES-COMPLEX", "ETA-123-SALE", "ETA-123-SUPPLY", "ETA-123-TAX", "ETA-123-TAXABLE-SUPPLY", "ETA-123-PERSON", "ETA-123-DEF-COOPERATIVE-HOUSING-CORPORATION"] }
+    defLinks := ["ETA-123-CONSIDERATION", "ETA-123-MINISTER", "ETA-123-RECIPIENT", "ETA-123-RES-COMPLEX", "ETA-123-SALE", "ETA-123-SUPPLY", "ETA-123-TAX", "ETA-123-TAXABLE-SUPPLY", "ETA-123-PERSON", "ETA-123-DEF-COOPERATIVE-HOUSING-CORPORATION", "ETA-123-RES-UNIT"] }
 
 def rule_ETA_256_74_3 : Rule :=
   { id := "ETA-256.74-3",
@@ -3822,7 +3822,7 @@ def rule_ETA_256_74_3 : Rule :=
     quote := "is entitled to claim a rebate under section 259",
     formula := none,
     amounts := [],
-    defLinks := ["ETA-123-CONSIDERATION", "ETA-123-MINISTER", "ETA-123-RECIPIENT", "ETA-123-RES-COMPLEX", "ETA-123-SALE", "ETA-123-SUPPLY", "ETA-123-TAX", "ETA-123-TAXABLE-SUPPLY", "ETA-123-PERSON", "ETA-123-DEF-COOPERATIVE-HOUSING-CORPORATION"] }
+    defLinks := ["ETA-123-CONSIDERATION", "ETA-123-MINISTER", "ETA-123-RECIPIENT", "ETA-123-RES-COMPLEX", "ETA-123-SALE", "ETA-123-SUPPLY", "ETA-123-TAX", "ETA-123-TAXABLE-SUPPLY", "ETA-123-PERSON", "ETA-123-DEF-COOPERATIVE-HOUSING-CORPORATION", "ETA-123-PARTICIPATING-PROV"] }
 
 def rule_ETA_256_74_4_I : Rule :=
   { id := "ETA-256.74-4-I",
@@ -3838,7 +3838,7 @@ def rule_ETA_256_74_4_I : Rule :=
     quote := "if the corporation is entitled to claim a rebate under section 259",
     formula := none,
     amounts := [],
-    defLinks := ["ETA-123-CONSIDERATION", "ETA-123-MINISTER", "ETA-123-RECIPIENT", "ETA-123-RES-COMPLEX", "ETA-123-SALE", "ETA-123-SUPPLY", "ETA-123-TAX", "ETA-123-TAXABLE-SUPPLY", "ETA-123-PERSON", "ETA-123-DEF-COOPERATIVE-HOUSING-CORPORATION"] }
+    defLinks := ["ETA-123-CONSIDERATION", "ETA-123-MINISTER", "ETA-123-RECIPIENT", "ETA-123-RES-COMPLEX", "ETA-123-SALE", "ETA-123-SUPPLY", "ETA-123-TAX", "ETA-123-TAXABLE-SUPPLY", "ETA-123-PERSON", "ETA-123-DEF-COOPERATIVE-HOUSING-CORPORATION", "ETA-123-PARTICIPATING-PROV"] }
 
 def rule_ETA_256_74_4_II : Rule :=
   { id := "ETA-256.74-4-II",
@@ -3854,7 +3854,7 @@ def rule_ETA_256_74_4_II : Rule :=
     quote := "36% of the tax paid under subsection 165(1)",
     formula := none,
     amounts := [],
-    defLinks := ["ETA-255-REL", "ETA-123-INDIVIDUAL", "ETA-123-CONSIDERATION", "ETA-123-MINISTER", "ETA-123-RECIPIENT", "ETA-123-RES-COMPLEX", "ETA-123-SALE", "ETA-123-SUPPLY", "ETA-123-TAX", "ETA-123-TAXABLE-SUPPLY", "ETA-123-PERSON", "ETA-123-DEF-COOPERATIVE-HOUSING-CORPORATION"] }
+    defLinks := ["ETA-255-REL", "ETA-123-INDIVIDUAL", "ETA-123-CONSIDERATION", "ETA-123-MINISTER", "ETA-123-RECIPIENT", "ETA-123-RES-COMPLEX", "ETA-123-SALE", "ETA-123-SUPPLY", "ETA-123-TAX", "ETA-123-TAXABLE-SUPPLY", "ETA-123-PERSON", "ETA-123-DEF-COOPERATIVE-HOUSING-CORPORATION", "ETA-123-RES-UNIT"] }
 
 def rule_ETA_256_74_4_III : Rule :=
   { id := "ETA-256.74-4-III",
@@ -3886,7 +3886,7 @@ def rule_ETA_256_74_5 : Rule :=
     quote := "the total of all amounts, each of which is the consideration payable",
     formula := none,
     amounts := [],
-    defLinks := ["ETA-123-CONSIDERATION", "ETA-123-MINISTER", "ETA-123-RECIPIENT", "ETA-123-RES-COMPLEX", "ETA-123-SALE", "ETA-123-SUPPLY", "ETA-123-TAX", "ETA-123-TAXABLE-SUPPLY", "ETA-123-PERSON"] }
+    defLinks := ["ETA-123-CONSIDERATION", "ETA-123-MINISTER", "ETA-123-RECIPIENT", "ETA-123-RES-COMPLEX", "ETA-123-SALE", "ETA-123-SUPPLY", "ETA-123-TAX", "ETA-123-TAXABLE-SUPPLY", "ETA-123-PERSON", "ETA-123-INDIVIDUAL"] }
 
 def rule_ETA_256_74_6 : Rule :=
   { id := "ETA-256.74-6",
@@ -3900,7 +3900,7 @@ def rule_ETA_256_74_6 : Rule :=
     quote := "as references to all of those individuals as a group",
     formula := none,
     amounts := [],
-    defLinks := [] }
+    defLinks := ["ETA-123-INDIVIDUAL", "ETA-123-RES-COMPLEX", "ETA-123-SUPPLY"] }
 
 def rule_ETA_256_74_7 : Rule :=
   { id := "ETA-256.74-7",
@@ -3914,7 +3914,7 @@ def rule_ETA_256_74_7 : Rule :=
     quote := "within two years after the day on which ownership of the complex is transferred",
     formula := none,
     amounts := [],
-    defLinks := [] }
+    defLinks := ["ETA-123-PERSON", "ETA-123-RES-COMPLEX"] }
 
 def rule_ETA_256_75_1_E_PART : Rule :=
   { id := "ETA-256.75-1-E-PART",
@@ -4056,7 +4056,7 @@ def rule_ETA_256_75_3 : Rule :=
     quote := "only the individual that applied for the rebate under section 254.1",
     formula := none,
     amounts := [],
-    defLinks := [] }
+    defLinks := ["ETA-123-INDIVIDUAL"] }
 
 def rule_ETA_256_75_4 : Rule :=
   { id := "ETA-256.75-4",
@@ -4070,7 +4070,7 @@ def rule_ETA_256_75_4 : Rule :=
     quote := "the end of the month in which the tax",
     formula := none,
     amounts := [],
-    defLinks := ["ETA-123-BUILDER"] }
+    defLinks := ["ETA-123-BUILDER", "ETA-123-PERSON", "ETA-123-RES-COMPLEX", "ETA-123-TAX"] }
 
 def rule_ETA_256_76_1_F_PART : Rule :=
   { id := "ETA-256.76-1-F-PART",
@@ -4148,7 +4148,7 @@ def rule_ETA_256_76_2 : Rule :=
     quote := "as references to all of those individuals as a group",
     formula := none,
     amounts := [],
-    defLinks := [] }
+    defLinks := ["ETA-123-INDIVIDUAL"] }
 
 def rule_ETA_256_76_3 : Rule :=
   { id := "ETA-256.76-3",
@@ -4162,7 +4162,7 @@ def rule_ETA_256_76_3 : Rule :=
     quote := "within two years after the day on which possession of the unit",
     formula := none,
     amounts := [],
-    defLinks := [] }
+    defLinks := ["ETA-123-PERSON", "ETA-123-RES-COMPLEX"] }
 
 def rule_ETA_256_77_1_PART : Rule :=
   { id := "ETA-256.77-1-PART",
@@ -4178,7 +4178,7 @@ def rule_ETA_256_77_1_PART : Rule :=
     quote := "pay a rebate to the builder equal to the amount determined by the formula",
     formula := none,
     amounts := [],
-    defLinks := ["ETA-123-PARTICIPATING-PROV", "ETA-123-PERSON", "ETA-123-RECIPIENT", "ETA-123-SUPPLY", "ETA-123-EXEMPT-SUPPLY", "ETA-123-SALE", "ETA-123-RES-COMPLEX", "ETA-123-RES-UNIT", "ETA-123-TAX", "ETA-123-MINISTER", "ETA-123-CONSIDERATION", "ETA-123-BUILDER", "ETA-123-DEF-SINGLE-UNIT-RESIDENTIAL-COMPLEX"] }
+    defLinks := ["ETA-123-PARTICIPATING-PROV", "ETA-123-PERSON", "ETA-123-RECIPIENT", "ETA-123-SUPPLY", "ETA-123-EXEMPT-SUPPLY", "ETA-123-SALE", "ETA-123-RES-COMPLEX", "ETA-123-RES-UNIT", "ETA-123-TAX", "ETA-123-MINISTER", "ETA-123-CONSIDERATION", "ETA-123-BUILDER", "ETA-123-DEF-SINGLE-UNIT-RESIDENTIAL-COMPLEX", "ETA-123-DEF-FAIR-MARKET-VALUE", "ETA-123-RES-CONDO-UNIT"] }
 
 def rule_ETA_256_77_1_OTHER : Rule :=
   { id := "ETA-256.77-1-OTHER",
@@ -4194,7 +4194,7 @@ def rule_ETA_256_77_1_OTHER : Rule :=
     quote := "pay a rebate to the builder equal to the amount determined by the formula",
     formula := none,
     amounts := [],
-    defLinks := ["ETA-123-PARTICIPATING-PROV", "ETA-123-PERSON", "ETA-123-RECIPIENT", "ETA-123-SUPPLY", "ETA-123-EXEMPT-SUPPLY", "ETA-123-SALE", "ETA-123-RES-COMPLEX", "ETA-123-RES-UNIT", "ETA-123-TAX", "ETA-123-MINISTER", "ETA-123-CONSIDERATION", "ETA-123-BUILDER", "ETA-123-DEF-SINGLE-UNIT-RESIDENTIAL-COMPLEX"] }
+    defLinks := ["ETA-123-PARTICIPATING-PROV", "ETA-123-PERSON", "ETA-123-RECIPIENT", "ETA-123-SUPPLY", "ETA-123-EXEMPT-SUPPLY", "ETA-123-SALE", "ETA-123-RES-COMPLEX", "ETA-123-RES-UNIT", "ETA-123-TAX", "ETA-123-MINISTER", "ETA-123-CONSIDERATION", "ETA-123-BUILDER", "ETA-123-DEF-SINGLE-UNIT-RESIDENTIAL-COMPLEX", "ETA-123-DEF-FAIR-MARKET-VALUE", "ETA-123-RES-CONDO-UNIT"] }
 
 def rule_ETA_256_77_2 : Rule :=
   { id := "ETA-256.77-2",
@@ -4208,7 +4208,7 @@ def rule_ETA_256_77_2 : Rule :=
     quote := "within two years after the end of the month",
     formula := none,
     amounts := [],
-    defLinks := ["ETA-123-BUILDER"] }
+    defLinks := ["ETA-123-BUILDER", "ETA-123-RES-COMPLEX", "ETA-123-TAX"] }
 
 def rule_ETA_257_1 : Rule :=
   { id := "ETA-257-1",
@@ -4255,7 +4255,7 @@ def rule_ETA_257_3 : Rule :=
     quote := "the time limit for redeeming the property expires",
     formula := none,
     amounts := [],
-    defLinks := ["ETA-123-DEF-DEBT-SECURITY"] }
+    defLinks := ["ETA-123-DEF-DEBT-SECURITY", "ETA-123-CONSIDERATION", "ETA-123-PERSON", "ETA-123-PROVINCE", "ETA-123-REAL-PROPERTY", "ETA-123-SUPPLY"] }
 
 def rule_ETA_257_1_1 : Rule :=
   { id := "ETA-257.1-1",
@@ -4301,7 +4301,7 @@ def rule_ETA_257_1_3 : Rule :=
     quote := "the time limit for redeeming the property expires",
     formula := none,
     amounts := [],
-    defLinks := ["ETA-123-DEF-DEBT-SECURITY"] }
+    defLinks := ["ETA-123-DEF-DEBT-SECURITY", "ETA-123-CONSIDERATION", "ETA-123-PERSON", "ETA-123-PERSONAL-PROPERTY", "ETA-123-PROVINCE", "ETA-123-SUPPLY"] }
 
 def rule_ETA_257_LIMIT : Rule :=
   { id := "ETA-257-LIMIT",
@@ -4315,7 +4315,7 @@ def rule_ETA_257_LIMIT : Rule :=
     quote := "the rebate under subsection (1) shall not exceed the lesser of",
     formula := none,
     amounts := [],
-    defLinks := ["ETA-123-BASIC-A", "ETA-123-BASIC-B", "ETA-123-DEF-PUBLIC-SECTOR-BODY", "ETA-126-1"] }
+    defLinks := ["ETA-123-BASIC-A", "ETA-123-BASIC-B", "ETA-123-DEF-PUBLIC-SECTOR-BODY", "ETA-126-1", "ETA-123-PERSON", "ETA-123-TAX", "ETA-123-TAXABLE-SUPPLY"] }
 
 def rule_ETA_258_PLAN : Rule :=
   { id := "ETA-258-PLAN",
@@ -4329,7 +4329,7 @@ def rule_ETA_258_PLAN : Rule :=
     quote := "administered under the authority of the government of a province",
     formula := none,
     amounts := [],
-    defLinks := ["ETA-123-DEF-GOVERNMENT"] }
+    defLinks := ["ETA-123-DEF-GOVERNMENT", "ETA-123-PROVINCE"] }
 
 def rule_ETA_258_2_A : Rule :=
   { id := "ETA-258-2-A",
@@ -4385,7 +4385,7 @@ def rule_ETA_258_1_VEHICLE : Rule :=
     quote := "without having to collapse the wheelchair",
     formula := none,
     amounts := [],
-    defLinks := [] }
+    defLinks := ["ETA-123-INDIVIDUAL"] }
 
 def rule_ETA_258_1_2 : Rule :=
   { id := "ETA-258.1-2",
@@ -4413,7 +4413,7 @@ def rule_ETA_258_1_3 : Rule :=
     quote := "may pay to or credit in favour of the recipient",
     formula := none,
     amounts := [],
-    defLinks := ["ETA-258.1-VEHICLE"] }
+    defLinks := ["ETA-258.1-VEHICLE", "ETA-123-RECIPIENT", "ETA-123-REGISTRANT", "ETA-123-SALE", "ETA-123-SUPPLIER", "ETA-123-TAX", "ETA-123-TAXABLE-SUPPLY"] }
 
 def rule_ETA_258_1_4 : Rule :=
   { id := "ETA-258.1-4",
@@ -4429,7 +4429,7 @@ def rule_ETA_258_1_4 : Rule :=
     quote := "the registrant shall transmit the application",
     formula := none,
     amounts := [],
-    defLinks := [] }
+    defLinks := ["ETA-123-MINISTER", "ETA-123-RECIPIENT", "ETA-123-REGISTRANT", "ETA-123-REPORTING-PERIOD", "ETA-123-SUPPLIER", "ETA-123-TAX"] }
 
 def rule_ETA_258_1_5 : Rule :=
   { id := "ETA-258.1-5",
@@ -4443,7 +4443,7 @@ def rule_ETA_258_1_5 : Rule :=
     quote := "jointly and severally or solidarily liable",
     formula := none,
     amounts := [],
-    defLinks := [] }
+    defLinks := ["ETA-123-RECIPIENT", "ETA-123-REGISTRANT"] }
 
 def rule_ETA_258_2_D : Rule :=
   { id := "ETA-258.2-D",
@@ -4457,7 +4457,7 @@ def rule_ETA_258_2_D : Rule :=
     quote := "that portion of the total tax payable under Division III",
     formula := some (Expr.mul (Expr.var "applicableRate") (Expr.add (Expr.var "attributedValue") (Expr.var "customsCharges"))),
     amounts := [],
-    defLinks := ["ETA-123-DEF-IMPORT"] }
+    defLinks := ["ETA-123-DEF-IMPORT", "ETA-123-PROPERTY", "ETA-123-SERVICE", "ETA-123-SUPPLY", "ETA-123-TAX"] }
 
 def rule_ETA_258_2_E : Rule :=
   { id := "ETA-258.2-E",
@@ -4471,7 +4471,7 @@ def rule_ETA_258_2_E : Rule :=
     quote := "that portion of the total tax payable under Division IV.1",
     formula := some (Expr.mul (Expr.var "applicableRate") (Expr.var "attributedValue")),
     amounts := [],
-    defLinks := ["ETA-123-DEF-IMPORT"] }
+    defLinks := ["ETA-123-DEF-IMPORT", "ETA-123-PARTICIPATING-PROV", "ETA-123-PROPERTY", "ETA-123-SERVICE", "ETA-123-SUPPLY", "ETA-123-TAX", "ETA-123-TAX-RATE"] }
 
 def rule_ETA_259_1_BOOK : Rule :=
   { id := "ETA-259.1-BOOK",
@@ -4485,7 +4485,7 @@ def rule_ETA_259_1_BOOK : Rule :=
     quote := "the main component of which is",
     formula := none,
     amounts := [],
-    defLinks := [] }
+    defLinks := ["ETA-123-PRESCRIBED", "ETA-123-PROPERTY"] }
 
 def rule_ETA_259_1_PERSON : Rule :=
   { id := "ETA-259.1-PERSON",
@@ -4499,7 +4499,7 @@ def rule_ETA_259_1_PERSON : Rule :=
     quote := "the primary purpose of which is the promotion of literacy",
     formula := none,
     amounts := [],
-    defLinks := ["ETA-259-2", "ETA-123-DEF-PUBLIC-INSTITUTION"] }
+    defLinks := ["ETA-259-2", "ETA-123-DEF-PUBLIC-INSTITUTION", "ETA-123-DEF-CHARITY", "ETA-123-DEF-GOVERNMENT", "ETA-123-DEF-MUNICIPALITY", "ETA-123-DEF-SCHOOL-AUTHORITY", "ETA-123-DEF-UNIVERSITY", "ETA-123-PRESCRIBED", "ETA-123-SERVICE", "ETA-259.1-NPO"] }
 
 def rule_ETA_259_1_PROPERTY : Rule :=
   { id := "ETA-259.1-PROPERTY",
@@ -4543,7 +4543,7 @@ def rule_ETA_259_1_3 : Rule :=
     quote := "within four years after the end of the claim period",
     formula := none,
     amounts := [],
-    defLinks := ["ETA-259-CLAIM"] }
+    defLinks := ["ETA-259-CLAIM", "ETA-123-TAX", "ETA-259.1-PERSON"] }
 
 def rule_ETA_259_1_4 : Rule :=
   { id := "ETA-259.1-4",
@@ -4559,7 +4559,7 @@ def rule_ETA_259_1_4 : Rule :=
     quote := "not make more than one application",
     formula := none,
     amounts := [],
-    defLinks := [] }
+    defLinks := ["ETA-259.1-CLAIM"] }
 
 def rule_ETA_259_1_5 : Rule :=
   { id := "ETA-259.1-5",
@@ -4573,7 +4573,7 @@ def rule_ETA_259_1_5 : Rule :=
     quote := "shall file separate applications under this section",
     formula := none,
     amounts := [],
-    defLinks := [] }
+    defLinks := ["ETA-123-PERSON", "ETA-259.1-CLAIM"] }
 
 def rule_ETA_259_2_LEGION : Rule :=
   { id := "ETA-259.2-LEGION",
@@ -4603,7 +4603,7 @@ def rule_ETA_259_2_2 : Rule :=
     quote := "property that is a poppy or wreath",
     formula := some (Expr.var "eligibleTax"),
     amounts := [],
-    defLinks := ["ETA-259.2-LEGION", "ETA-259-CLAIM", "ETA-123-MINISTER", "ETA-123-PARTICIPATING-PROV", "ETA-123-PROPERTY", "ETA-123-TAX"] }
+    defLinks := ["ETA-259.2-LEGION", "ETA-259-CLAIM", "ETA-123-MINISTER", "ETA-123-PARTICIPATING-PROV", "ETA-123-PROPERTY", "ETA-123-TAX", "ETA-123-DEF-IMPORT"] }
 
 def rule_ETA_259_2_3 : Rule :=
   { id := "ETA-259.2-3",
@@ -4617,7 +4617,7 @@ def rule_ETA_259_2_3 : Rule :=
     quote := "within four years after the last day of the claim period",
     formula := none,
     amounts := [],
-    defLinks := [] }
+    defLinks := ["ETA-123-TAX", "ETA-259.2-CLAIM", "ETA-259.2-LEGION"] }
 
 def rule_ETA_259_2_4 : Rule :=
   { id := "ETA-259.2-4",
@@ -4631,7 +4631,7 @@ def rule_ETA_259_2_4 : Rule :=
     quote := "must not make more than one application",
     formula := none,
     amounts := [],
-    defLinks := [] }
+    defLinks := ["ETA-259.2-CLAIM", "ETA-259.2-LEGION"] }
 
 def rule_ETA_260_1 : Rule :=
   { id := "ETA-260-1",
@@ -4679,7 +4679,7 @@ def rule_ETA_261_1 : Rule :=
     quote := "whether the amount was paid by mistake or otherwise",
     formula := some (Expr.var "paidOrApplied"),
     amounts := [],
-    defLinks := [] }
+    defLinks := ["ETA-123-MINISTER", "ETA-123-PERSON", "ETA-123-TAX"] }
 
 def rule_ETA_261_2 : Rule :=
   { id := "ETA-261-2",
@@ -4693,7 +4693,7 @@ def rule_ETA_261_2 : Rule :=
     quote := "to the extent that",
     formula := none,
     amounts := [],
-    defLinks := [] }
+    defLinks := ["ETA-123-MINISTER", "ETA-123-PERSON", "ETA-123-REPORTING-PERIOD", "ETA-123-TAX"] }
 
 def rule_ETA_261_2_1 : Rule :=
   { id := "ETA-261-2.1",
@@ -4707,7 +4707,7 @@ def rule_ETA_261_2_1 : Rule :=
     quote := "the person paid the amount to the Receiver General",
     formula := none,
     amounts := [],
-    defLinks := ["ETA-123-DEF-EMISSION-ALLOWANCE"] }
+    defLinks := ["ETA-123-DEF-EMISSION-ALLOWANCE", "ETA-123-PERSON", "ETA-123-PRESCRIBED", "ETA-123-SUPPLY"] }
 
 def rule_ETA_261_3 : Rule :=
   { id := "ETA-261-3",
@@ -4721,7 +4721,7 @@ def rule_ETA_261_3 : Rule :=
     quote := "within two years after the day the amount was paid or remitted",
     formula := none,
     amounts := [],
-    defLinks := [] }
+    defLinks := ["ETA-123-PERSON"] }
 
 def rule_ETA_261_4 : Rule :=
   { id := "ETA-261-4",
@@ -4738,7 +4738,7 @@ def rule_ETA_261_4 : Rule :=
     quote := "in any calendar month",
     formula := none,
     amounts := [],
-    defLinks := [] }
+    defLinks := ["ETA-123-PERSON"] }
 
 def rule_ETA_261_01_2 : Rule :=
   { id := "ETA-261.01-2",
@@ -4752,7 +4752,7 @@ def rule_ETA_261_01_2 : Rule :=
     quote := "the pension rebate amount of the pension entity",
     formula := some (Expr.sub (Expr.var "pensionAmount") (Expr.var "employerShares")),
     amounts := [],
-    defLinks := ["ETA-261.01-QUAL", "ETA-261.01-AMOUNT", "ETA-261.01-CLAIM", "ETA-261.01-QUAL-EMPLOYER", "ETA-123-DEF-EMPLOYER", "ETA-123-DEF-PENSION-ENTITY"] }
+    defLinks := ["ETA-261.01-QUAL", "ETA-261.01-AMOUNT", "ETA-261.01-CLAIM", "ETA-261.01-QUAL-EMPLOYER", "ETA-123-DEF-EMPLOYER", "ETA-123-DEF-PENSION-ENTITY", "ETA-123-MINISTER"] }
 
 def rule_ETA_261_01_3 : Rule :=
   { id := "ETA-261.01-3",
@@ -4798,7 +4798,7 @@ def rule_ETA_261_1_REBATE : Rule :=
     quote := "equal to the amount determined in prescribed manner",
     formula := some (Expr.var "prescribedAmount"),
     amounts := [],
-    defLinks := ["ETA-123-PRESCRIBED", "ETA-123-TAX"] }
+    defLinks := ["ETA-123-PRESCRIBED", "ETA-123-TAX", "ETA-123-2-CANADA", "ETA-123-FLOATING-HOME", "ETA-123-MINISTER", "ETA-123-MOBILE-HOME", "ETA-123-PARTICIPATING-PROV", "ETA-123-PERSON", "ETA-123-PERSONAL-PROPERTY", "ETA-123-PROPERTY", "ETA-123-PROVINCE", "ETA-123-SALE", "ETA-123-SUPPLY"] }
 
 def rule_ETA_261_2_REBATE : Rule :=
   { id := "ETA-261.2-REBATE",
@@ -4816,7 +4816,7 @@ def rule_ETA_261_2_REBATE : Rule :=
     quote := "equal to the amount determined in prescribed manner",
     formula := some (Expr.var "prescribedAmount"),
     amounts := [],
-    defLinks := ["ETA-123-PRESCRIBED", "ETA-123-TAX"] }
+    defLinks := ["ETA-123-PRESCRIBED", "ETA-123-TAX", "ETA-123-DEF-IMPORT", "ETA-123-MINISTER", "ETA-123-PARTICIPATING-PROV", "ETA-123-PERSON", "ETA-123-PROPERTY", "ETA-123-PROVINCE"] }
 
 def rule_ETA_261_3_REBATE : Rule :=
   { id := "ETA-261.3-REBATE",
@@ -4834,7 +4834,7 @@ def rule_ETA_261_3_REBATE : Rule :=
     quote := "equal to the amount determined in prescribed manner",
     formula := some (Expr.var "prescribedAmount"),
     amounts := [],
-    defLinks := ["ETA-123-PRESCRIBED", "ETA-123-TAX"] }
+    defLinks := ["ETA-123-PRESCRIBED", "ETA-123-TAX", "ETA-123-2-CANADA", "ETA-123-MINISTER", "ETA-123-PARTICIPATING-PROV", "ETA-123-PERSON", "ETA-123-PERSONAL-PROPERTY", "ETA-123-RECIPIENT", "ETA-123-SERVICE", "ETA-123-SUPPLY"] }
 
 def rule_ETA_261_31_REBATE : Rule :=
   { id := "ETA-261.31-REBATE",
@@ -4851,7 +4851,7 @@ def rule_ETA_261_31_REBATE : Rule :=
     quote := "equal to the amount determined in prescribed manner",
     formula := some (Expr.var "prescribedAmount"),
     amounts := [],
-    defLinks := ["ETA-123-PRESCRIBED", "ETA-123-TAX", "ETA-123-SELECTED-LISTED", "ETA-123-LISTED"] }
+    defLinks := ["ETA-123-PRESCRIBED", "ETA-123-TAX", "ETA-123-SELECTED-LISTED", "ETA-123-LISTED", "ETA-123-FINANCIAL", "ETA-123-MINISTER", "ETA-123-PERSON"] }
 
 def rule_ETA_261_1_2 : Rule :=
   { id := "ETA-261.1-2",
@@ -4867,7 +4867,7 @@ def rule_ETA_261_1_2 : Rule :=
     quote := "the period during which the person holds the property in storage",
     formula := none,
     amounts := [],
-    defLinks := [] }
+    defLinks := ["ETA-123-PARTICIPATING-PROV", "ETA-123-PERSON", "ETA-123-PROPERTY"] }
 
 def rule_ETA_261_4_1 : Rule :=
   { id := "ETA-261.4-1",
@@ -4895,7 +4895,7 @@ def rule_ETA_261_4_2 : Rule :=
     quote := "under any of sections 261.1 to 261.3",
     formula := none,
     amounts := [],
-    defLinks := ["ETA-123-LISTED"] }
+    defLinks := ["ETA-123-LISTED", "ETA-123-TAX"] }
 
 def rule_ETA_258_1_6_F : Rule :=
   { id := "ETA-258.1-6-F",
@@ -4909,7 +4909,7 @@ def rule_ETA_258_1_6_F : Rule :=
     quote := "that portion of the total tax payable under Division III",
     formula := some (Expr.mul (Expr.var "applicableRate") (Expr.add (Expr.var "attributedValue") (Expr.var "customsCharges"))),
     amounts := [],
-    defLinks := ["ETA-258.1-VEHICLE", "ETA-123-DEF-IMPORT"] }
+    defLinks := ["ETA-258.1-VEHICLE", "ETA-123-DEF-IMPORT", "ETA-123-TAX"] }
 
 def rule_ETA_258_1_6_G : Rule :=
   { id := "ETA-258.1-6-G",
@@ -4923,7 +4923,7 @@ def rule_ETA_258_1_6_G : Rule :=
     quote := "that portion of the total tax payable under Division IV.1",
     formula := some (Expr.mul (Expr.var "applicableRate") (Expr.var "attributedValue")),
     amounts := [],
-    defLinks := ["ETA-258.1-VEHICLE", "ETA-123-DEF-IMPORT"] }
+    defLinks := ["ETA-258.1-VEHICLE", "ETA-123-DEF-IMPORT", "ETA-123-PARTICIPATING-PROV", "ETA-123-TAX", "ETA-123-TAX-RATE"] }
 
 def rule_ETA_258_1_7 : Rule :=
   { id := "ETA-258.1-7",
@@ -4939,7 +4939,7 @@ def rule_ETA_258_1_7 : Rule :=
     quote := "after April 3, 1998",
     formula := none,
     amounts := [],
-    defLinks := ["ETA-258.1-VEHICLE"] }
+    defLinks := ["ETA-258.1-VEHICLE", "ETA-123-CONSIDERATION", "ETA-123-INDIVIDUAL", "ETA-123-RECIPIENT", "ETA-123-REGISTRANT", "ETA-123-SUPPLIER", "ETA-123-TAX", "ETA-123-TAXABLE-SUPPLY"] }
 
 def rule_ETA_261_5 : Rule :=
   { id := "ETA-261-5",
@@ -4953,7 +4953,7 @@ def rule_ETA_261_5 : Rule :=
     quote := "the person may file separate applications",
     formula := none,
     amounts := [],
-    defLinks := [] }
+    defLinks := ["ETA-123-PERSON"] }
 
 def rule_ETA_261_6 : Rule :=
   { id := "ETA-261-6",
@@ -4967,7 +4967,7 @@ def rule_ETA_261_6 : Rule :=
     quote := "applications under section 261",
     formula := none,
     amounts := [],
-    defLinks := [] }
+    defLinks := ["ETA-123-PERSON", "ETA-123-REGISTRANT"] }
 
 def rule_ETA_261_31_3 : Rule :=
   { id := "ETA-261.31-3",
@@ -4981,7 +4981,7 @@ def rule_ETA_261_31_3 : Rule :=
     quote := "may elect, in prescribed form containing prescribed information",
     formula := none,
     amounts := [],
-    defLinks := ["ETA-123-DEF-INSURER", "ETA-123-DEF-SEGREGATED-FUND"] }
+    defLinks := ["ETA-123-DEF-INSURER", "ETA-123-DEF-SEGREGATED-FUND", "ETA-123-PRESCRIBED"] }
 
 def rule_ETA_261_31_4 : Rule :=
   { id := "ETA-261.31-4",
@@ -4995,7 +4995,7 @@ def rule_ETA_261_31_4 : Rule :=
     quote := "on or before the day the insurer files a return",
     formula := none,
     amounts := [],
-    defLinks := ["ETA-123-DEF-INSURER"] }
+    defLinks := ["ETA-123-DEF-INSURER", "ETA-123-DEF-SEGREGATED-FUND", "ETA-123-MINISTER", "ETA-123-PRESCRIBED", "ETA-123-REPORTING-PERIOD"] }
 
 def rule_ETA_261_31_5 : Rule :=
   { id := "ETA-261.31-5",
@@ -5009,7 +5009,7 @@ def rule_ETA_261_31_5 : Rule :=
     quote := "if the segregated fund complied with section 261.4",
     formula := none,
     amounts := [],
-    defLinks := ["ETA-123-DEF-INSURER"] }
+    defLinks := ["ETA-123-DEF-INSURER", "ETA-123-DEF-SEGREGATED-FUND", "ETA-123-PRESCRIBED", "ETA-123-SUPPLY", "ETA-123-TAX", "ETA-123-TAXABLE-SUPPLY"] }
 
 def rule_ETA_261_31_6 : Rule :=
   { id := "ETA-261.31-6",
@@ -5025,7 +5025,7 @@ def rule_ETA_261_31_6 : Rule :=
     quote := "the insurer shall transmit the application",
     formula := none,
     amounts := [],
-    defLinks := ["ETA-123-DEF-INSURER"] }
+    defLinks := ["ETA-123-DEF-INSURER", "ETA-123-DEF-SEGREGATED-FUND", "ETA-123-MINISTER", "ETA-123-REPORTING-PERIOD"] }
 
 def rule_ETA_261_31_7 : Rule :=
   { id := "ETA-261.31-7",
@@ -5039,7 +5039,7 @@ def rule_ETA_261_31_7 : Rule :=
     quote := "the insurer and the segregated fund are jointly and severally",
     formula := none,
     amounts := [],
-    defLinks := ["ETA-123-DEF-INSURER"] }
+    defLinks := ["ETA-123-DEF-INSURER", "ETA-123-DEF-SEGREGATED-FUND", "ETA-123-REPORTING-PERIOD"] }
 
 def rule_ETA_261_01_ACTIVE : Rule :=
   { id := "ETA-261.01-ACTIVE",
@@ -5095,7 +5095,7 @@ def rule_ETA_261_01_EMPLOYEE_CONTRIB : Rule :=
     quote := "is remitted by the employer",
     formula := none,
     amounts := [],
-    defLinks := ["ETA-123-DEF-EMPLOYEE", "ETA-123-DEF-EMPLOYER"] }
+    defLinks := ["ETA-123-DEF-EMPLOYEE", "ETA-123-DEF-EMPLOYER", "ETA-123-DEF-POOLED-REGISTERED-PENSION-PLAN", "ETA-123-DEF-PRPP-ADMINISTRATOR"] }
 
 def rule_ETA_261_01_QUAL_EMPLOYER : Rule :=
   { id := "ETA-261.01-QUAL-EMPLOYER",
@@ -5109,7 +5109,7 @@ def rule_ETA_261_01_QUAL_EMPLOYER : Rule :=
     quote := "was the employer of one or more active members",
     formula := none,
     amounts := [],
-    defLinks := ["ETA-261.01-EMPLOYER-CONTRIB", "ETA-261.01-ACTIVE", "ETA-123-DEF-EMPLOYER", "ETA-123-DEF-PARTICIPATING-EMPLOYER", "ETA-123-REGISTRANT"] }
+    defLinks := ["ETA-261.01-EMPLOYER-CONTRIB", "ETA-261.01-ACTIVE", "ETA-123-DEF-EMPLOYER", "ETA-123-DEF-PARTICIPATING-EMPLOYER", "ETA-123-REGISTRANT", "ETA-123-DEF-PENSION-PLAN"] }
 
 def rule_ETA_261_01_QUAL : Rule :=
   { id := "ETA-261.01-QUAL",
@@ -5123,7 +5123,7 @@ def rule_ETA_261_01_QUAL : Rule :=
     quote := "listed financial institutions made 10% or more",
     formula := none,
     amounts := [],
-    defLinks := ["ETA-261.01-EMPLOYER-CONTRIB", "ETA-123-LISTED", "ETA-123-DEF-EMPLOYER"] }
+    defLinks := ["ETA-261.01-EMPLOYER-CONTRIB", "ETA-123-LISTED", "ETA-123-DEF-EMPLOYER", "ETA-123-DEF-PENSION-ENTITY", "ETA-123-DEF-PENSION-PLAN"] }
 
 def rule_ETA_261_01_NONQUAL : Rule :=
   { id := "ETA-261.01-NONQUAL",
@@ -5151,7 +5151,7 @@ def rule_ETA_261_01_RECOVERABLE : Rule :=
     quote := "has obtained or is entitled to obtain a rebate, refund or remission",
     formula := none,
     amounts := [],
-    defLinks := ["ETA-123-DEF-CREDIT-NOTE", "ETA-123-DEF-DEBIT-NOTE"] }
+    defLinks := ["ETA-123-DEF-CREDIT-NOTE", "ETA-123-DEF-DEBIT-NOTE", "ETA-123-PERSON", "ETA-123-TAX", "ETA-261.01-CLAIM"] }
 
 def rule_ETA_261_01_ELIGIBLE : Rule :=
   { id := "ETA-261.01-ELIGIBLE",
@@ -5165,7 +5165,7 @@ def rule_ETA_261_01_ELIGIBLE : Rule :=
     quote := "other than a recoverable amount in respect of the claim period",
     formula := none,
     amounts := [],
-    defLinks := ["ETA-261.01-RECOVERABLE", "ETA-261.01-CLAIM", "ETA-123-SELECTED-LISTED"] }
+    defLinks := ["ETA-261.01-RECOVERABLE", "ETA-261.01-CLAIM", "ETA-123-SELECTED-LISTED", "ETA-123-DEF-PENSION-ENTITY", "ETA-123-DEF-PENSION-PLAN", "ETA-123-PARTICIPATING-PROV", "ETA-123-PROPERTY", "ETA-123-RES-COMPLEX", "ETA-123-SERVICE", "ETA-123-SUPPLY", "ETA-123-TAX", "ETA-123-TAXABLE-SUPPLY"] }
 
 def rule_ETA_261_01_RECOVERY : Rule :=
   { id := "ETA-261.01-RECOVERY",
@@ -5179,7 +5179,7 @@ def rule_ETA_261_01_RECOVERY : Rule :=
     quote := "the lesser of",
     formula := none,
     amounts := [],
-    defLinks := ["ETA-261.01-CLAIM", "ETA-123-FISCAL-YEAR", "ETA-123-SELECTED-LISTED"] }
+    defLinks := ["ETA-261.01-CLAIM", "ETA-123-FISCAL-YEAR", "ETA-123-SELECTED-LISTED", "ETA-123-PERSON", "ETA-123-REPORTING-PERIOD", "ETA-123-TAX"] }
 
 def rule_ETA_261_01_AMOUNT : Rule :=
   { id := "ETA-261.01-AMOUNT",
@@ -5193,7 +5193,7 @@ def rule_ETA_261_01_AMOUNT : Rule :=
     quote := "33% × (C/D)",
     formula := some (Expr.mul (Expr.var "pensionRate") (Expr.var "eligibleBase")),
     amounts := [],
-    defLinks := ["ETA-261.01-ELIGIBLE", "ETA-261.01-EMPLOYER-CONTRIB", "ETA-261.01-EMPLOYEE-CONTRIB", "ETA-261.01-CLAIM", "ETA-123-DEF-EMPLOYEE", "ETA-123-DEF-EMPLOYER"] }
+    defLinks := ["ETA-261.01-ELIGIBLE", "ETA-261.01-EMPLOYER-CONTRIB", "ETA-261.01-EMPLOYEE-CONTRIB", "ETA-261.01-CLAIM", "ETA-123-DEF-EMPLOYEE", "ETA-123-DEF-EMPLOYER", "ETA-123-DEF-PENSION-ENTITY", "ETA-123-DEF-PENSION-PLAN", "ETA-123-DEF-POOLED-REGISTERED-PENSION-PLAN", "ETA-123-DEF-REGISTERED-PENSION-PLAN"] }
 
 def rule_ETA_261_01_PROV : Rule :=
   { id := "ETA-261.01-PROV",
@@ -5207,7 +5207,7 @@ def rule_ETA_261_01_PROV : Rule :=
     quote := "the total of all amounts, each of which is determined for a participating province",
     formula := none,
     amounts := [],
-    defLinks := ["ETA-261.01-AMOUNT", "ETA-261.01-CLAIM", "ETA-123-FISCAL-YEAR", "ETA-123-SELECTED-LISTED"] }
+    defLinks := ["ETA-261.01-AMOUNT", "ETA-261.01-CLAIM", "ETA-123-FISCAL-YEAR", "ETA-123-SELECTED-LISTED", "ETA-123-DEF-PENSION-ENTITY", "ETA-123-PARTICIPATING-PROV", "ETA-123-TAX-RATE", "ETA-123-TAXATION-YEAR"] }
 
 def rule_ETA_261_01_3_1 : Rule :=
   { id := "ETA-261.01-3.1",
@@ -5221,7 +5221,7 @@ def rule_ETA_261_01_3_1 : Rule :=
     quote := "the pension entity elects to include",
     formula := none,
     amounts := [],
-    defLinks := ["ETA-261.01-ELIGIBLE", "ETA-261.01-AMOUNT", "ETA-123-DEF-PENSION-ENTITY"] }
+    defLinks := ["ETA-261.01-ELIGIBLE", "ETA-261.01-AMOUNT", "ETA-123-DEF-PENSION-ENTITY", "ETA-261.01-CLAIM"] }
 
 def rule_ETA_261_01_3_2_A : Rule :=
   { id := "ETA-261.01-3.2-A",
@@ -5237,7 +5237,7 @@ def rule_ETA_261_01_3_2_A : Rule :=
     quote := "despite subsection (4)",
     formula := none,
     amounts := [],
-    defLinks := ["ETA-261.01-EXCESS", "ETA-261.01-REMAINDER", "ETA-261.01-ELIGIBLE", "ETA-123-FISCAL-YEAR", "ETA-123-DEF-PENSION-ENTITY", "ETA-123-REGISTRANT"] }
+    defLinks := ["ETA-261.01-EXCESS", "ETA-261.01-REMAINDER", "ETA-261.01-ELIGIBLE", "ETA-123-FISCAL-YEAR", "ETA-123-DEF-PENSION-ENTITY", "ETA-123-REGISTRANT", "ETA-123-TAX", "ETA-261.01-CLAIM"] }
 
 def rule_ETA_261_01_3_2_B : Rule :=
   { id := "ETA-261.01-3.2-B",
@@ -5251,7 +5251,7 @@ def rule_ETA_261_01_3_2_B : Rule :=
     quote := "the particular election is filed at the same time",
     formula := none,
     amounts := [],
-    defLinks := ["ETA-261.01-EXCESS", "ETA-261.01-REMAINDER", "ETA-261.01-ELIGIBLE", "ETA-123-DEF-PENSION-ENTITY"] }
+    defLinks := ["ETA-261.01-EXCESS", "ETA-261.01-REMAINDER", "ETA-261.01-ELIGIBLE", "ETA-123-DEF-PENSION-ENTITY", "ETA-123-TAX", "ETA-261.01-CLAIM"] }
 
 def rule_ETA_261_01_EXCESS : Rule :=
   { id := "ETA-261.01-EXCESS",
@@ -5265,7 +5265,7 @@ def rule_ETA_261_01_EXCESS : Rule :=
     quote := "the only eligible amount of the pension entity",
     formula := none,
     amounts := [],
-    defLinks := ["ETA-261.01-ELIGIBLE", "ETA-261.01-AMOUNT"] }
+    defLinks := ["ETA-261.01-ELIGIBLE", "ETA-261.01-AMOUNT", "ETA-123-DEF-PENSION-ENTITY", "ETA-123-TAX", "ETA-261.01-CLAIM"] }
 
 def rule_ETA_261_01_REMAINDER : Rule :=
   { id := "ETA-261.01-REMAINDER",
@@ -5279,7 +5279,7 @@ def rule_ETA_261_01_REMAINDER : Rule :=
     quote := "remaining pension rebate amount",
     formula := some (Expr.sub (Expr.var "pensionAmount") (Expr.var "separateExcess")),
     amounts := [],
-    defLinks := ["ETA-261.01-EXCESS", "ETA-261.01-AMOUNT"] }
+    defLinks := ["ETA-261.01-EXCESS", "ETA-261.01-AMOUNT", "ETA-123-DEF-PENSION-ENTITY", "ETA-261.01-CLAIM"] }
 
 def rule_ETA_261_01_5 : Rule :=
   { id := "ETA-261.01-5",
@@ -5293,7 +5293,7 @@ def rule_ETA_261_01_5 : Rule :=
     quote := "the percentage specified for the qualifying employer in the election",
     formula := some (Expr.mul (Expr.add (Expr.var "pensionAmount") (Expr.var "provincialPension")) (Expr.var "electedShare")),
     amounts := [],
-    defLinks := ["ETA-261.01-AMOUNT", "ETA-261.01-PROV", "ETA-261.01-QUAL-EMPLOYER", "ETA-261.01-QUAL", "ETA-261.01-7", "ETA-123-MINISTER", "ETA-123-REPORTING-PERIOD", "ETA-123-TAX", "ETA-123-DEF-EMPLOYER", "ETA-123-DEF-PENSION-ENTITY"] }
+    defLinks := ["ETA-261.01-AMOUNT", "ETA-261.01-PROV", "ETA-261.01-QUAL-EMPLOYER", "ETA-261.01-QUAL", "ETA-261.01-7", "ETA-123-MINISTER", "ETA-123-REPORTING-PERIOD", "ETA-123-TAX", "ETA-123-DEF-EMPLOYER", "ETA-123-DEF-PENSION-ENTITY", "ETA-123-DEF-PENSION-PLAN", "ETA-261.01-CLAIM"] }
 
 def rule_ETA_261_01_6_A : Rule :=
   { id := "ETA-261.01-6-A",
@@ -5307,7 +5307,7 @@ def rule_ETA_261_01_6_A : Rule :=
     quote := "a “shared portion”",
     formula := some (Expr.mul (Expr.var "pensionAmount") (Expr.mul (Expr.var "electedShare") (Expr.var "allocationShare"))),
     amounts := [],
-    defLinks := ["ETA-261.01-AMOUNT", "ETA-261.01-QUAL", "ETA-261.01-QUAL-EMPLOYER", "ETA-261.01-ACTIVE", "ETA-261.01-EMPLOYEE-CONTRIB", "ETA-261.01-EMPLOYER-CONTRIB", "ETA-261.01-7", "ETA-123-DEF-EMPLOYEE", "ETA-123-DEF-EMPLOYER", "ETA-123-DEF-PENSION-ENTITY"] }
+    defLinks := ["ETA-261.01-AMOUNT", "ETA-261.01-QUAL", "ETA-261.01-QUAL-EMPLOYER", "ETA-261.01-ACTIVE", "ETA-261.01-EMPLOYEE-CONTRIB", "ETA-261.01-EMPLOYER-CONTRIB", "ETA-261.01-7", "ETA-123-DEF-EMPLOYEE", "ETA-123-DEF-EMPLOYER", "ETA-123-DEF-PENSION-ENTITY", "ETA-123-DEF-PENSION-PLAN", "ETA-123-DEF-POOLED-REGISTERED-PENSION-PLAN", "ETA-123-DEF-REGISTERED-PENSION-PLAN", "ETA-261.01-CLAIM"] }
 
 def rule_ETA_261_01_6_B : Rule :=
   { id := "ETA-261.01-6-B",
@@ -5321,7 +5321,7 @@ def rule_ETA_261_01_6_B : Rule :=
     quote := "the tax recovery rate of the qualifying employer",
     formula := some (Expr.mul (Expr.mul (Expr.add (Expr.var "pensionAmount") (Expr.var "provincialPension")) (Expr.mul (Expr.var "electedShare") (Expr.var "allocationShare"))) (Expr.var "recoveryRate")),
     amounts := [],
-    defLinks := ["ETA-261.01-PROV", "ETA-261.01-RECOVERY", "ETA-261.01-6-A", "ETA-261.01-QUAL-EMPLOYER", "ETA-261.01-7", "ETA-123-MINISTER", "ETA-123-REPORTING-PERIOD", "ETA-123-TAX", "ETA-123-FISCAL-YEAR", "ETA-261.01-AMOUNT", "ETA-123-DEF-EMPLOYEE", "ETA-123-DEF-EMPLOYER", "ETA-123-DEF-PENSION-ENTITY"] }
+    defLinks := ["ETA-261.01-PROV", "ETA-261.01-RECOVERY", "ETA-261.01-6-A", "ETA-261.01-QUAL-EMPLOYER", "ETA-261.01-7", "ETA-123-MINISTER", "ETA-123-REPORTING-PERIOD", "ETA-123-TAX", "ETA-123-FISCAL-YEAR", "ETA-261.01-AMOUNT", "ETA-123-DEF-EMPLOYEE", "ETA-123-DEF-EMPLOYER", "ETA-123-DEF-PENSION-ENTITY", "ETA-123-DEF-PENSION-PLAN", "ETA-123-DEF-POOLED-REGISTERED-PENSION-PLAN", "ETA-123-DEF-REGISTERED-PENSION-PLAN", "ETA-261.01-ACTIVE", "ETA-261.01-CLAIM", "ETA-261.01-EMPLOYEE-CONTRIB", "ETA-261.01-EMPLOYER-CONTRIB", "ETA-261.01-QUAL"] }
 
 def rule_ETA_261_01_7 : Rule :=
   { id := "ETA-261.01-7",
@@ -5335,7 +5335,7 @@ def rule_ETA_261_01_7 : Rule :=
     quote := "all or substantially all of the activities",
     formula := none,
     amounts := [],
-    defLinks := ["ETA-261.01-QUAL-EMPLOYER", "ETA-261.01-CLAIM", "ETA-123-FINANCIAL", "ETA-123-DEF-EMPLOYER"] }
+    defLinks := ["ETA-261.01-QUAL-EMPLOYER", "ETA-261.01-CLAIM", "ETA-123-FINANCIAL", "ETA-123-DEF-EMPLOYER", "ETA-123-DEF-PENSION-ENTITY", "ETA-123-DEF-PENSION-PLAN"] }
 
 def rule_ETA_261_01_8 : Rule :=
   { id := "ETA-261.01-8",
@@ -5349,7 +5349,7 @@ def rule_ETA_261_01_8 : Rule :=
     quote := "the total of which for all qualifying employers shall not exceed 100%",
     formula := none,
     amounts := [],
-    defLinks := ["ETA-261.01-QUAL-EMPLOYER", "ETA-261.01-CLAIM", "ETA-123-DEF-EMPLOYER", "ETA-123-DEF-PENSION-ENTITY"] }
+    defLinks := ["ETA-261.01-QUAL-EMPLOYER", "ETA-261.01-CLAIM", "ETA-123-DEF-EMPLOYER", "ETA-123-DEF-PENSION-ENTITY", "ETA-123-DEF-PENSION-PLAN", "ETA-123-MINISTER", "ETA-123-PRESCRIBED", "ETA-123-REGISTRANT"] }
 
 def rule_ETA_261_01_9 : Rule :=
   { id := "ETA-261.01-9",
@@ -5363,7 +5363,7 @@ def rule_ETA_261_01_9 : Rule :=
     quote := "a non-qualifying pension entity on the last day",
     formula := some (Expr.mul (Expr.mul (Expr.add (Expr.var "pensionAmount") (Expr.var "provincialPension")) (Expr.var "allocationShare")) (Expr.var "recoveryRate")),
     amounts := [],
-    defLinks := ["ETA-261.01-NONQUAL", "ETA-261.01-QUAL-EMPLOYER", "ETA-261.01-AMOUNT", "ETA-261.01-PROV", "ETA-261.01-ACTIVE", "ETA-261.01-RECOVERY", "ETA-261.01-EMPLOYER-CONTRIB", "ETA-261.01-EMPLOYEE-CONTRIB", "ETA-123-MINISTER", "ETA-123-REPORTING-PERIOD", "ETA-123-TAX", "ETA-123-FISCAL-YEAR", "ETA-123-DEF-EMPLOYEE", "ETA-123-DEF-EMPLOYER"] }
+    defLinks := ["ETA-261.01-NONQUAL", "ETA-261.01-QUAL-EMPLOYER", "ETA-261.01-AMOUNT", "ETA-261.01-PROV", "ETA-261.01-ACTIVE", "ETA-261.01-RECOVERY", "ETA-261.01-EMPLOYER-CONTRIB", "ETA-261.01-EMPLOYEE-CONTRIB", "ETA-123-MINISTER", "ETA-123-REPORTING-PERIOD", "ETA-123-TAX", "ETA-123-FISCAL-YEAR", "ETA-123-DEF-EMPLOYEE", "ETA-123-DEF-EMPLOYER", "ETA-123-DEF-PENSION-ENTITY", "ETA-123-DEF-PENSION-PLAN", "ETA-123-DEF-POOLED-REGISTERED-PENSION-PLAN", "ETA-123-DEF-REGISTERED-PENSION-PLAN", "ETA-261.01-CLAIM"] }
 
 def rule_ETA_261_01_10 : Rule :=
   { id := "ETA-261.01-10",
@@ -5377,7 +5377,7 @@ def rule_ETA_261_01_10 : Rule :=
     quote := "the pension entity elects to include in the determination",
     formula := none,
     amounts := [],
-    defLinks := ["ETA-261.01-ELIGIBLE", "ETA-261.01-AMOUNT", "ETA-261.01-CLAIM", "ETA-123-DEF-PENSION-ENTITY", "ETA-123-REGISTRANT"] }
+    defLinks := ["ETA-261.01-ELIGIBLE", "ETA-261.01-AMOUNT", "ETA-261.01-CLAIM", "ETA-123-DEF-PENSION-ENTITY", "ETA-123-REGISTRANT", "ETA-123-MINISTER", "ETA-123-PRESCRIBED"] }
 
 def rule_ETA_261_01_11 : Rule :=
   { id := "ETA-261.01-11",
@@ -5405,7 +5405,7 @@ def rule_ETA_261_01_12 : Rule :=
     quote := "either the qualifying employer or the pension entity",
     formula := none,
     amounts := [],
-    defLinks := ["ETA-261.01-QUAL-EMPLOYER", "ETA-123-DEF-EMPLOYER", "ETA-123-DEF-PENSION-ENTITY"] }
+    defLinks := ["ETA-261.01-QUAL-EMPLOYER", "ETA-123-DEF-EMPLOYER", "ETA-123-DEF-PENSION-ENTITY", "ETA-123-DEF-PENSION-PLAN", "ETA-123-REPORTING-PERIOD"] }
 
 def rule_ETA_259_1_CLAIM : Rule :=
   { id := "ETA-259.1-CLAIM",
@@ -5461,7 +5461,7 @@ def rule_ETA_123_BASIC_A : Rule :=
     quote := "except where paragraph (b) applies, the amount determined by the formula",
     formula := some (Expr.mul (Expr.sub (Expr.var "grossContent") (Expr.var "excludedContent")) (Expr.lesser (Expr.lit ⟨1, 1⟩) (Expr.var "valueRatio"))),
     amounts := [],
-    defLinks := ["ETA-123-PROPERTY", "ETA-123-IMPROVEMENT", "ETA-123-PARTICIPATING-PROV", "ETA-123-TAX", "ETA-123-CONSIDERATION", "ETA-123-CAPITAL-PROPERTY", "ETA-123-BASIC-SLFI-SEVEN", "ETA-123-BASIC-SLFI-SIX", "ETA-123-BASIC-SLFI-FIVE", "ETA-167.11-SUPPLY", "ETA-123-SELECTED-LISTED", "ETA-123-DEF-FAIR-MARKET-VALUE", "ETA-123-DEF-IMPORT"] }
+    defLinks := ["ETA-123-PROPERTY", "ETA-123-IMPROVEMENT", "ETA-123-PARTICIPATING-PROV", "ETA-123-TAX", "ETA-123-CONSIDERATION", "ETA-123-CAPITAL-PROPERTY", "ETA-123-BASIC-SLFI-SEVEN", "ETA-123-BASIC-SLFI-SIX", "ETA-123-BASIC-SLFI-FIVE", "ETA-167.11-SUPPLY", "ETA-123-SELECTED-LISTED", "ETA-123-DEF-FAIR-MARKET-VALUE", "ETA-123-DEF-IMPORT", "ETA-123-PERSON", "ETA-123-SUPPLIER", "ETA-123-SUPPLY"] }
 
 def rule_ETA_123_BASIC_B : Rule :=
   { id := "ETA-123-BASIC-B",
@@ -5475,7 +5475,7 @@ def rule_ETA_123_BASIC_B : Rule :=
     quote := "the basic tax content of the property, determined under paragraph (a), immediately before",
     formula := some (Expr.mul (Expr.sub (Expr.var "grossContent") (Expr.var "excludedContent")) (Expr.lesser (Expr.lit ⟨1, 1⟩) (Expr.var "valueRatio"))),
     amounts := [],
-    defLinks := ["ETA-123-PROPERTY", "ETA-123-IMPROVEMENT", "ETA-123-PARTICIPATING-PROV", "ETA-123-TAX", "ETA-123-CONSIDERATION", "ETA-123-CAPITAL-PROPERTY", "ETA-123-BASIC-A", "ETA-123-BASIC-SLFI-SEVEN", "ETA-123-BASIC-SLFI-SIX", "ETA-123-BASIC-SLFI-FIVE", "ETA-167.11-SUPPLY", "ETA-123-SELECTED-LISTED"] }
+    defLinks := ["ETA-123-PROPERTY", "ETA-123-IMPROVEMENT", "ETA-123-PARTICIPATING-PROV", "ETA-123-TAX", "ETA-123-CONSIDERATION", "ETA-123-CAPITAL-PROPERTY", "ETA-123-BASIC-A", "ETA-123-BASIC-SLFI-SEVEN", "ETA-123-BASIC-SLFI-SIX", "ETA-123-BASIC-SLFI-FIVE", "ETA-167.11-SUPPLY", "ETA-123-SELECTED-LISTED", "ETA-123-DEF-FAIR-MARKET-VALUE", "ETA-123-PERSON", "ETA-123-PROVINCE", "ETA-123-SUPPLIER", "ETA-123-SUPPLY"] }
 
 def rule_ETA_123_FISCAL_YEAR : Rule :=
   { id := "ETA-123-FISCAL-YEAR",
@@ -5503,7 +5503,7 @@ def rule_ETA_123_BASIC_SLFI_SEVEN : Rule :=
     quote := "ends before July 1, 2006",
     formula := some (Expr.rate ⟨100, 7⟩ (Expr.mul (Expr.var "federalSlfiTax") (Expr.mul (Expr.var "provincialAllocation") (Expr.var "provinceRate")))),
     amounts := [],
-    defLinks := ["ETA-123-SELECTED-LISTED", "ETA-123-TAX-RATE"] }
+    defLinks := ["ETA-123-SELECTED-LISTED", "ETA-123-TAX-RATE", "ETA-123-PARTICIPATING-PROV", "ETA-123-PERSON", "ETA-123-REPORTING-PERIOD", "ETA-123-TAX", "ETA-123-TAXATION-YEAR"] }
 
 def rule_ETA_123_BASIC_SLFI_SIX : Rule :=
   { id := "ETA-123-BASIC-SLFI-SIX",
@@ -5517,7 +5517,7 @@ def rule_ETA_123_BASIC_SLFI_SIX : Rule :=
     quote := "ends after June 30, 2006, but before January 1, 2008",
     formula := some (Expr.rate ⟨100, 6⟩ (Expr.mul (Expr.var "federalSlfiTax") (Expr.mul (Expr.var "provincialAllocation") (Expr.var "provinceRate")))),
     amounts := [],
-    defLinks := ["ETA-123-SELECTED-LISTED", "ETA-123-TAX-RATE"] }
+    defLinks := ["ETA-123-SELECTED-LISTED", "ETA-123-TAX-RATE", "ETA-123-PARTICIPATING-PROV", "ETA-123-PERSON", "ETA-123-REPORTING-PERIOD", "ETA-123-TAX", "ETA-123-TAXATION-YEAR"] }
 
 def rule_ETA_123_BASIC_SLFI_FIVE : Rule :=
   { id := "ETA-123-BASIC-SLFI-FIVE",
@@ -5531,7 +5531,7 @@ def rule_ETA_123_BASIC_SLFI_FIVE : Rule :=
     quote := "5%, in any other case",
     formula := some (Expr.rate ⟨100, 5⟩ (Expr.mul (Expr.var "federalSlfiTax") (Expr.mul (Expr.var "provincialAllocation") (Expr.var "provinceRate")))),
     amounts := [],
-    defLinks := ["ETA-123-SELECTED-LISTED", "ETA-123-TAX-RATE"] }
+    defLinks := ["ETA-123-SELECTED-LISTED", "ETA-123-TAX-RATE", "ETA-123-PARTICIPATING-PROV", "ETA-123-PERSON", "ETA-123-REPORTING-PERIOD", "ETA-123-TAX", "ETA-123-TAXATION-YEAR"] }
 
 def rule_ETA_123_TAXATION_YEAR : Rule :=
   { id := "ETA-123-TAXATION-YEAR",
@@ -5545,7 +5545,7 @@ def rule_ETA_123_TAXATION_YEAR : Rule :=
     quote := "the period that would be the taxation year of the person",
     formula := none,
     amounts := [],
-    defLinks := [] }
+    defLinks := ["ETA-123-PERSON"] }
 
 def rule_ETA_123_FINANCIAL : Rule :=
   { id := "ETA-123-FINANCIAL",
@@ -5559,7 +5559,7 @@ def rule_ETA_123_FINANCIAL : Rule :=
     quote := "at that time a financial institution under section 149",
     formula := none,
     amounts := [],
-    defLinks := [] }
+    defLinks := ["ETA-123-PERSON"] }
 
 def rule_ETA_123_LISTED : Rule :=
   { id := "ETA-123-LISTED",
@@ -5573,7 +5573,7 @@ def rule_ETA_123_LISTED : Rule :=
     quote := "listed financial institution means a person referred to in paragraph 149(1)(a)",
     formula := none,
     amounts := [],
-    defLinks := ["ETA-149-LISTED"] }
+    defLinks := ["ETA-149-LISTED", "ETA-123-PERSON"] }
 
 def rule_ETA_149_LISTED : Rule :=
   { id := "ETA-149-LISTED",
@@ -5587,7 +5587,7 @@ def rule_ETA_149_LISTED : Rule :=
     quote := "a segregated fund of an insurer",
     formula := none,
     amounts := [],
-    defLinks := ["ETA-123-DEF-INSURER", "ETA-123-DEF-SEGREGATED-FUND"] }
+    defLinks := ["ETA-123-DEF-INSURER", "ETA-123-DEF-SEGREGATED-FUND", "ETA-123-2-CANADA", "ETA-123-BUSINESS", "ETA-123-DEF-MONEY", "ETA-123-FINANCIAL", "ETA-123-PERSON", "ETA-123-PROVINCE", "ETA-123-SERVICE"] }
 
 def rule_ETA_123_SELECTED_LISTED : Rule :=
   { id := "ETA-123-SELECTED-LISTED",
@@ -5615,7 +5615,7 @@ def rule_ETA_225_2_SELECTED : Rule :=
     quote := "a prescribed financial institution throughout the reporting period",
     formula := none,
     amounts := [],
-    defLinks := ["ETA-123-LISTED", "ETA-123-PRESCRIBED", "ETA-123-REPORTING-PERIOD", "ETA-123-TAXATION-YEAR", "ETA-123-FISCAL-YEAR"] }
+    defLinks := ["ETA-123-LISTED", "ETA-123-PRESCRIBED", "ETA-123-REPORTING-PERIOD", "ETA-123-TAXATION-YEAR", "ETA-123-FISCAL-YEAR", "ETA-123-FINANCIAL"] }
 
 def rule_ETA_167_11_BANK : Rule :=
   { id := "ETA-167.11-BANK",
@@ -5657,7 +5657,7 @@ def rule_ETA_167_11_SUPPLY : Rule :=
     quote := "qualifying supply means a supply of property or a service",
     formula := none,
     amounts := [],
-    defLinks := ["ETA-167.11-BANK", "ETA-167.11-BRANCH", "ETA-123-REGISTRANT", "ETA-123-RECIPIENT", "ETA-123-SUPPLIER", "ETA-123-PROPERTY", "ETA-123-SERVICE", "ETA-123-SUPPLY", "ETA-123-NON-RESIDENT"] }
+    defLinks := ["ETA-167.11-BANK", "ETA-167.11-BRANCH", "ETA-123-REGISTRANT", "ETA-123-RECIPIENT", "ETA-123-SUPPLIER", "ETA-123-PROPERTY", "ETA-123-SERVICE", "ETA-123-SUPPLY", "ETA-123-NON-RESIDENT", "ETA-123-2-CANADA", "ETA-123-BUSINESS", "ETA-123-PERSON"] }
 
 def rule_ETA_244_ELECTED : Rule :=
   { id := "ETA-244-ELECTED",
@@ -5671,7 +5671,7 @@ def rule_ETA_244_ELECTED : Rule :=
     quote := "effective on the first day of a calendar year",
     formula := none,
     amounts := [],
-    defLinks := ["ETA-123-TAXATION-YEAR"] }
+    defLinks := ["ETA-123-TAXATION-YEAR", "ETA-123-PERSON"] }
 
 def rule_ETA_244_PERIOD : Rule :=
   { id := "ETA-244-PERIOD",
@@ -5685,7 +5685,7 @@ def rule_ETA_244_PERIOD : Rule :=
     quote := "effective on the first day of one of those fiscal periods",
     formula := none,
     amounts := [],
-    defLinks := ["ETA-123-TAXATION-YEAR"] }
+    defLinks := ["ETA-123-TAXATION-YEAR", "ETA-123-INDIVIDUAL"] }
 
 def rule_ETA_244_REVOKE : Rule :=
   { id := "ETA-244-REVOKE",
@@ -5699,7 +5699,7 @@ def rule_ETA_244_REVOKE : Rule :=
     quote := "begins more than one year after the day the election became effective",
     formula := none,
     amounts := [],
-    defLinks := ["ETA-123-TAXATION-YEAR"] }
+    defLinks := ["ETA-123-TAXATION-YEAR", "ETA-123-PERSON"] }
 
 def rule_ETA_244_FILE : Rule :=
   { id := "ETA-244-FILE",
@@ -5713,7 +5713,7 @@ def rule_ETA_244_FILE : Rule :=
     quote := "specify the day the election or revocation is to become effective",
     formula := none,
     amounts := [],
-    defLinks := [] }
+    defLinks := ["ETA-123-MINISTER", "ETA-123-PRESCRIBED"] }
 
 def rule_ETA_244_1_START : Rule :=
   { id := "ETA-244.1-START",
@@ -5727,7 +5727,7 @@ def rule_ETA_244_1_START : Rule :=
     quote := "the particular fiscal year ends on the last day of the particular calendar year",
     formula := none,
     amounts := [],
-    defLinks := ["ETA-123-SELECTED-LISTED", "ETA-123-REPORTING-PERIOD"] }
+    defLinks := ["ETA-123-SELECTED-LISTED", "ETA-123-REPORTING-PERIOD", "ETA-123-PERSON"] }
 
 def rule_ETA_244_1_SPECIAL : Rule :=
   { id := "ETA-244.1-SPECIAL",
@@ -5743,7 +5743,7 @@ def rule_ETA_244_1_SPECIAL : Rule :=
     quote := "the following fiscal year of the person begins on a prescribed day",
     formula := none,
     amounts := [],
-    defLinks := ["ETA-123-SELECTED-LISTED", "ETA-123-PRESCRIBED"] }
+    defLinks := ["ETA-123-SELECTED-LISTED", "ETA-123-PRESCRIBED", "ETA-123-PERSON", "ETA-123-REPORTING-PERIOD"] }
 
 def rule_ETA_244_1_CEASE : Rule :=
   { id := "ETA-244.1-CEASE",
@@ -5757,7 +5757,7 @@ def rule_ETA_244_1_CEASE : Rule :=
     quote := "that following fiscal year ends on the day on which it would end",
     formula := none,
     amounts := [],
-    defLinks := ["ETA-123-SELECTED-LISTED"] }
+    defLinks := ["ETA-123-SELECTED-LISTED", "ETA-123-PERSON", "ETA-123-REPORTING-PERIOD"] }
 
 def rule_ETA_244_1_ILP : Rule :=
   { id := "ETA-244.1-ILP",
@@ -5774,7 +5774,7 @@ def rule_ETA_244_1_ILP : Rule :=
     quote := "the particular fiscal year ends on December 31, 2018",
     formula := none,
     amounts := [],
-    defLinks := ["ETA-123-SELECTED-LISTED", "ETA-123-TAXATION-YEAR"] }
+    defLinks := ["ETA-123-SELECTED-LISTED", "ETA-123-TAXATION-YEAR", "ETA-123-FINANCIAL", "ETA-123-PERSON", "ETA-123-REPORTING-PERIOD"] }
 
 def rule_ETA_123_BUILDER : Rule :=
   { id := "ETA-123-BUILDER",
@@ -5788,7 +5788,7 @@ def rule_ETA_123_BUILDER : Rule :=
     quote := "whose only interest in the complex is a right to purchase",
     formula := none,
     amounts := [],
-    defLinks := ["ETA-123-PERSON", "ETA-123-INDIVIDUAL", "ETA-123-SUPPLY", "ETA-123-REAL-PROPERTY", "ETA-123-RES-COMPLEX", "ETA-123-RES-CONDO-UNIT", "ETA-123-SALE", "ETA-123-BUSINESS", "ETA-123-DEF-SUBSTANTIAL-RENOVATION"] }
+    defLinks := ["ETA-123-PERSON", "ETA-123-INDIVIDUAL", "ETA-123-SUPPLY", "ETA-123-REAL-PROPERTY", "ETA-123-RES-COMPLEX", "ETA-123-RES-CONDO-UNIT", "ETA-123-SALE", "ETA-123-BUSINESS", "ETA-123-DEF-SUBSTANTIAL-RENOVATION", "ETA-123-DEF-MULTIPLE-UNIT-RESIDENTIAL-COMPLEX", "ETA-123-FLOATING-HOME", "ETA-123-MOBILE-HOME"] }
 
 def rule_ETA_123_FIRST_BUYER : Rule :=
   { id := "ETA-123-FIRST-BUYER",
@@ -5816,7 +5816,7 @@ def rule_ETA_261_3_NET : Rule :=
     quote := "equal to the amount determined in prescribed manner",
     formula := some (Expr.sub (Expr.var "actualProvincialTax") (Expr.var "allocationTotal")),
     amounts := [],
-    defLinks := [] }
+    defLinks := ["ETA-123-2-CANADA", "ETA-123-PARTICIPATING-PROV", "ETA-123-PERSON", "ETA-123-PERSONAL-PROPERTY", "ETA-123-PRESCRIBED", "ETA-123-RECIPIENT", "ETA-123-SERVICE", "ETA-123-SUPPLY"] }
 
 def rule_ETA_261_31_SERIES : Rule :=
   { id := "ETA-261.31-SERIES",
@@ -5830,7 +5830,7 @@ def rule_ETA_261_31_SERIES : Rule :=
     quote := "equal to the amount determined in prescribed manner",
     formula := some (Expr.mul (Expr.sub (Expr.var "actualProvincialTax") (Expr.var "comparisonTax")) (Expr.var "seriesShare")),
     amounts := [],
-    defLinks := [] }
+    defLinks := ["ETA-123-FINANCIAL", "ETA-123-LISTED", "ETA-123-PERSON", "ETA-123-PRESCRIBED", "ETA-123-SELECTED-LISTED", "ETA-123-TAX"] }
 
 def rule_ETA_259_3_PROV_COMP : Rule :=
   { id := "ETA-259-3-PROV-COMP",
@@ -5844,7 +5844,7 @@ def rule_ETA_259_3_PROV_COMP : Rule :=
     quote := "in the case of a person of a prescribed class resident in a participating province",
     formula := some (Expr.mul (Expr.var "specifiedProvincialRate") (Expr.mul (Expr.var "qualifyingAmount") (Expr.var "intendedShare"))),
     amounts := [],
-    defLinks := ["ETA-259-PROVRATE", "ETA-123-DEF-PUBLIC-SERVICE-BODY"] }
+    defLinks := ["ETA-259-PROVRATE", "ETA-123-DEF-PUBLIC-SERVICE-BODY", "ETA-123-FISCAL-YEAR", "ETA-123-LISTED", "ETA-123-NEW-HVAT-SYSTEM", "ETA-123-PARTICIPATING-PROV", "ETA-123-PERSON", "ETA-123-PRESCRIBED", "ETA-123-PROPERTY", "ETA-123-REGISTRANT", "ETA-123-SERVICE", "ETA-123-TAX", "ETA-259-NCT", "ETA-259-SELECTED"] }
 
 def rule_ETA_259_4_PROV_COMP : Rule :=
   { id := "ETA-259-4-PROV-COMP",
@@ -5858,7 +5858,7 @@ def rule_ETA_259_4_PROV_COMP : Rule :=
     quote := "the amount determined in prescribed manner for the purpose of the new harmonized value-added tax system",
     formula := some (Expr.mul (Expr.var "specifiedProvincialRate") (Expr.mul (Expr.var "qualifyingAmount") (Expr.var "intendedShare"))),
     amounts := [],
-    defLinks := ["ETA-259-PROVRATE", "ETA-123-DEF-IMPORT", "ETA-123-DEF-MUNICIPALITY", "ETA-123-DEF-SMALL-SUPPLIER"] }
+    defLinks := ["ETA-259-PROVRATE", "ETA-123-DEF-IMPORT", "ETA-123-DEF-MUNICIPALITY", "ETA-123-DEF-SMALL-SUPPLIER", "ETA-123-NEW-HVAT-SYSTEM", "ETA-123-PARTICIPATING-PROV", "ETA-123-PERSON", "ETA-123-PRESCRIBED", "ETA-123-PROPERTY", "ETA-123-REGISTRANT", "ETA-123-SERVICE", "ETA-123-SUPPLY", "ETA-123-TAX"] }
 
 def rule_ETA_123_DEF_ASSESSMENT : Rule :=
   { id := "ETA-123-DEF-ASSESSMENT",
@@ -5886,7 +5886,7 @@ def rule_ETA_123_DEF_CALENDAR_QUARTER : Rule :=
     quote := "a period of three months beginning on the",
     formula := none,
     amounts := [],
-    defLinks := [] }
+    defLinks := ["ETA-123-MONTH"] }
 
 def rule_ETA_123_DEF_CHARITY : Rule :=
   { id := "ETA-123-DEF-CHARITY",
@@ -5942,7 +5942,7 @@ def rule_ETA_123_DEF_COOPERATIVE_HOUSING_CORPORATION : Rule :=
     quote := "a corporation that was incorporated, by or under",
     formula := none,
     amounts := [],
-    defLinks := ["ETA-123-DEF-COOPERATIVE-CORPORATION", "ETA-123-RES-UNIT", "ETA-123-SUPPLY", "ETA-123-INDIVIDUAL"] }
+    defLinks := ["ETA-123-DEF-COOPERATIVE-CORPORATION", "ETA-123-RES-UNIT", "ETA-123-SUPPLY", "ETA-123-INDIVIDUAL", "ETA-123-PROVINCE"] }
 
 def rule_ETA_123_DEF_CREDIT_NOTE : Rule :=
   { id := "ETA-123-DEF-CREDIT-NOTE",
@@ -5984,7 +5984,7 @@ def rule_ETA_123_DEF_DEBT_SECURITY : Rule :=
     quote := "a right to be paid money and includes",
     formula := none,
     amounts := [],
-    defLinks := ["ETA-123-PROPERTY"] }
+    defLinks := ["ETA-123-PROPERTY", "ETA-123-DEF-MONEY"] }
 
 def rule_ETA_123_DEF_DESIGNATED_MUNICIPAL_PROPERTY : Rule :=
   { id := "ETA-123-DEF-DESIGNATED-MUNICIPAL-PROPERTY",
@@ -5998,7 +5998,7 @@ def rule_ETA_123_DEF_DESIGNATED_MUNICIPAL_PROPERTY : Rule :=
     quote := "property (a) that is property of a person",
     formula := none,
     amounts := [],
-    defLinks := ["ETA-123-DEF-IMPORT", "ETA-123-DEF-MUNICIPALITY", "ETA-123-PROPERTY", "ETA-123-IMPROVEMENT", "ETA-123-TAX", "ETA-123-SUPPLY", "ETA-123-PARTICIPATING-PROV", "ETA-123-REGISTRANT"] }
+    defLinks := ["ETA-123-DEF-IMPORT", "ETA-123-DEF-MUNICIPALITY", "ETA-123-PROPERTY", "ETA-123-IMPROVEMENT", "ETA-123-TAX", "ETA-123-SUPPLY", "ETA-123-PARTICIPATING-PROV", "ETA-123-REGISTRANT", "ETA-123-PERSON"] }
 
 def rule_ETA_123_DEF_EMPLOYEE : Rule :=
   { id := "ETA-123-DEF-EMPLOYEE",
@@ -6026,7 +6026,7 @@ def rule_ETA_123_DEF_EMPLOYER : Rule :=
     quote := "the person from whom the officer receives remuneration",
     formula := none,
     amounts := [],
-    defLinks := ["ETA-123-DEF-OFFICER"] }
+    defLinks := ["ETA-123-DEF-OFFICER", "ETA-123-PERSON"] }
 
 def rule_ETA_123_DEF_OFFICER : Rule :=
   { id := "ETA-123-DEF-OFFICER",
@@ -6040,7 +6040,7 @@ def rule_ETA_123_DEF_OFFICER : Rule :=
     quote := "a person who holds an office",
     formula := none,
     amounts := [],
-    defLinks := ["ETA-123-DEF-OFFICE"] }
+    defLinks := ["ETA-123-DEF-OFFICE", "ETA-123-PERSON"] }
 
 def rule_ETA_123_DEF_EXPORT : Rule :=
   { id := "ETA-123-DEF-EXPORT",
@@ -6082,7 +6082,7 @@ def rule_ETA_123_DEF_FISCAL_QUARTER : Rule :=
     quote := "a period that is determined under section 243",
     formula := none,
     amounts := [],
-    defLinks := [] }
+    defLinks := ["ETA-123-PERSON"] }
 
 def rule_ETA_123_DEF_FOREIGN_CONVENTION : Rule :=
   { id := "ETA-123-DEF-FOREIGN-CONVENTION",
@@ -6096,7 +6096,7 @@ def rule_ETA_123_DEF_FOREIGN_CONVENTION : Rule :=
     quote := "a convention (a) at least 75% of the",
     formula := none,
     amounts := [],
-    defLinks := ["ETA-123-CONVENTION", "ETA-123-NON-RESIDENT", "ETA-123-PERSON", "ETA-123-2-CANADA"] }
+    defLinks := ["ETA-123-CONVENTION", "ETA-123-NON-RESIDENT", "ETA-123-PERSON", "ETA-123-2-CANADA", "ETA-123-CONSIDERATION", "ETA-123-SPONSOR"] }
 
 def rule_ETA_123_DEF_GOODS : Rule :=
   { id := "ETA-123-DEF-GOODS",
@@ -6124,7 +6124,7 @@ def rule_ETA_123_DEF_GOVERNMENT : Rule :=
     quote := "Her Majesty in right of Canada or a",
     formula := none,
     amounts := [],
-    defLinks := [] }
+    defLinks := ["ETA-123-PROVINCE"] }
 
 def rule_ETA_123_DEF_HARMONIZATION_DATE : Rule :=
   { id := "ETA-123-DEF-HARMONIZATION-DATE",
@@ -6138,7 +6138,7 @@ def rule_ETA_123_DEF_HARMONIZATION_DATE : Rule :=
     quote := "(a) April 1, 1997 in the case of",
     formula := none,
     amounts := [],
-    defLinks := ["ETA-123-PARTICIPATING-PROV", "ETA-123-PRESCRIBED"] }
+    defLinks := ["ETA-123-PARTICIPATING-PROV", "ETA-123-PRESCRIBED", "ETA-123-NL-OFFSHORE", "ETA-123-NS-OFFSHORE"] }
 
 def rule_ETA_123_DEF_HOSPITAL_AUTHORITY : Rule :=
   { id := "ETA-123-DEF-HOSPITAL-AUTHORITY",
@@ -6180,7 +6180,7 @@ def rule_ETA_123_DEF_INSURER : Rule :=
     quote := "a person who is licensed or otherwise authorized",
     formula := none,
     amounts := [],
-    defLinks := ["ETA-123-PERSON", "ETA-123-2-CANADA"] }
+    defLinks := ["ETA-123-PERSON", "ETA-123-2-CANADA", "ETA-123-BUSINESS", "ETA-123-PROVINCE"] }
 
 def rule_ETA_123_DEF_MULTIPLE_UNIT_RESIDENTIAL_COMPLEX : Rule :=
   { id := "ETA-123-DEF-MULTIPLE-UNIT-RESIDENTIAL-COMPLEX",
@@ -6194,7 +6194,7 @@ def rule_ETA_123_DEF_MULTIPLE_UNIT_RESIDENTIAL_COMPLEX : Rule :=
     quote := "a residential complex that contains more than one",
     formula := none,
     amounts := [],
-    defLinks := ["ETA-123-RES-COMPLEX", "ETA-123-RES-UNIT"] }
+    defLinks := ["ETA-123-RES-COMPLEX", "ETA-123-RES-UNIT", "ETA-123-RES-CONDO-UNIT"] }
 
 def rule_ETA_123_DEF_MUNICIPALITY : Rule :=
   { id := "ETA-123-DEF-MUNICIPALITY",
@@ -6222,7 +6222,7 @@ def rule_ETA_123_DEF_NON_PROFIT_ORGANIZATION : Rule :=
     quote := "a person (other than an individual, an estate,",
     formula := none,
     amounts := [],
-    defLinks := ["ETA-123-DEF-GOVERNMENT", "ETA-123-DEF-PUBLIC-INSTITUTION", "ETA-123-PERSON", "ETA-123-INDIVIDUAL", "ETA-123-2-CANADA"] }
+    defLinks := ["ETA-123-DEF-GOVERNMENT", "ETA-123-DEF-PUBLIC-INSTITUTION", "ETA-123-PERSON", "ETA-123-INDIVIDUAL", "ETA-123-2-CANADA", "ETA-123-DEF-CHARITY", "ETA-123-DEF-MUNICIPALITY"] }
 
 def rule_ETA_123_DEF_OFFICE : Rule :=
   { id := "ETA-123-DEF-OFFICE",
@@ -6236,7 +6236,7 @@ def rule_ETA_123_DEF_OFFICE : Rule :=
     quote := "office has the meaning assigned by subsection 248(1)",
     formula := none,
     amounts := [],
-    defLinks := [] }
+    defLinks := ["ETA-123-INDIVIDUAL", "ETA-123-PERSON"] }
 
 def rule_ETA_123_DEF_ORGANIZER : Rule :=
   { id := "ETA-123-DEF-ORGANIZER",
@@ -6250,7 +6250,7 @@ def rule_ETA_123_DEF_ORGANIZER : Rule :=
     quote := "a person who acquires the convention facility or",
     formula := none,
     amounts := [],
-    defLinks := ["ETA-123-CONVENTION", "ETA-123-CONV-FACILITY", "ETA-123-RELATED-CONV", "ETA-123-PERSON"] }
+    defLinks := ["ETA-123-CONVENTION", "ETA-123-CONV-FACILITY", "ETA-123-RELATED-CONV", "ETA-123-PERSON", "ETA-123-SPONSOR"] }
 
 def rule_ETA_123_DEF_PARTICIPATING_EMPLOYER : Rule :=
   { id := "ETA-123-DEF-PARTICIPATING-EMPLOYER",
@@ -6264,7 +6264,7 @@ def rule_ETA_123_DEF_PARTICIPATING_EMPLOYER : Rule :=
     quote := "(a) in the case of a registered pension",
     formula := none,
     amounts := [],
-    defLinks := ["ETA-123-DEF-EMPLOYEE", "ETA-123-DEF-EMPLOYER", "ETA-123-DEF-PRPP-ADMINISTRATOR"] }
+    defLinks := ["ETA-123-DEF-EMPLOYEE", "ETA-123-DEF-EMPLOYER", "ETA-123-DEF-PRPP-ADMINISTRATOR", "ETA-123-DEF-PENSION-PLAN", "ETA-123-DEF-POOLED-REGISTERED-PENSION-PLAN", "ETA-123-DEF-REGISTERED-PENSION-PLAN", "ETA-123-PRESCRIBED"] }
 
 def rule_ETA_123_DEF_PENSION_ENTITY : Rule :=
   { id := "ETA-123-DEF-PENSION-ENTITY",
@@ -6278,7 +6278,7 @@ def rule_ETA_123_DEF_PENSION_ENTITY : Rule :=
     quote := "a person in respect of the pension plan",
     formula := none,
     amounts := [],
-    defLinks := ["ETA-123-PERSON", "ETA-123-PRESCRIBED"] }
+    defLinks := ["ETA-123-PERSON", "ETA-123-PRESCRIBED", "ETA-123-DEF-PENSION-PLAN"] }
 
 def rule_ETA_123_DEF_PENSION_PLAN : Rule :=
   { id := "ETA-123-DEF-PENSION-PLAN",
@@ -6292,7 +6292,7 @@ def rule_ETA_123_DEF_PENSION_PLAN : Rule :=
     quote := "a registered pension plan or a pooled registered",
     formula := none,
     amounts := [],
-    defLinks := ["ETA-123-PRESCRIBED"] }
+    defLinks := ["ETA-123-PRESCRIBED", "ETA-123-DEF-POOLED-REGISTERED-PENSION-PLAN", "ETA-123-DEF-REGISTERED-PENSION-PLAN", "ETA-123-INDIVIDUAL", "ETA-123-MINISTER", "ETA-123-PERSON"] }
 
 def rule_ETA_123_DEF_POOLED_REGISTERED_PENSION_PLAN : Rule :=
   { id := "ETA-123-DEF-POOLED-REGISTERED-PENSION-PLAN",
@@ -6348,7 +6348,7 @@ def rule_ETA_123_DEF_PUBLIC_COLLEGE : Rule :=
     quote := "an organization that operates a post-secondary college or",
     formula := none,
     amounts := [],
-    defLinks := ["ETA-123-DEF-GOVERNMENT", "ETA-123-DEF-MUNICIPALITY"] }
+    defLinks := ["ETA-123-DEF-GOVERNMENT", "ETA-123-DEF-MUNICIPALITY", "ETA-123-SERVICE"] }
 
 def rule_ETA_123_DEF_PUBLIC_INSTITUTION : Rule :=
   { id := "ETA-123-DEF-PUBLIC-INSTITUTION",
@@ -6376,7 +6376,7 @@ def rule_ETA_123_DEF_PUBLIC_SECTOR_BODY : Rule :=
     quote := "a government or a public service body",
     formula := none,
     amounts := [],
-    defLinks := ["ETA-123-DEF-GOVERNMENT"] }
+    defLinks := ["ETA-123-DEF-GOVERNMENT", "ETA-123-DEF-PUBLIC-SERVICE-BODY"] }
 
 def rule_ETA_123_DEF_PUBLIC_SERVICE_BODY : Rule :=
   { id := "ETA-123-DEF-PUBLIC-SERVICE-BODY",
@@ -6404,7 +6404,7 @@ def rule_ETA_123_DEF_SCHOOL_AUTHORITY : Rule :=
     quote := "an organization that operates an elementary or secondary",
     formula := none,
     amounts := [],
-    defLinks := [] }
+    defLinks := ["ETA-123-DEF-GOVERNMENT", "ETA-123-PROVINCE"] }
 
 def rule_ETA_123_DEF_SEGREGATED_FUND : Rule :=
   { id := "ETA-123-DEF-SEGREGATED-FUND",
@@ -6432,7 +6432,7 @@ def rule_ETA_123_DEF_SHORT_TERM_ACCOMMODATION : Rule :=
     quote := "a residential complex or a residential unit that",
     formula := none,
     amounts := [],
-    defLinks := ["ETA-123-RES-COMPLEX", "ETA-123-RES-UNIT", "ETA-123-RECIPIENT", "ETA-123-SUPPLY", "ETA-123-INDIVIDUAL", "ETA-123-MONTH"] }
+    defLinks := ["ETA-123-RES-COMPLEX", "ETA-123-RES-UNIT", "ETA-123-RECIPIENT", "ETA-123-SUPPLY", "ETA-123-INDIVIDUAL", "ETA-123-MONTH", "ETA-123-SERVICE"] }
 
 def rule_ETA_123_DEF_SINGLE_UNIT_RESIDENTIAL_COMPLEX : Rule :=
   { id := "ETA-123-DEF-SINGLE-UNIT-RESIDENTIAL-COMPLEX",
@@ -6460,7 +6460,7 @@ def rule_ETA_123_DEF_SMALL_SUPPLIER : Rule :=
     quote := "small supplier , at any time, means a",
     formula := none,
     amounts := [],
-    defLinks := [] }
+    defLinks := ["ETA-123-PERSON"] }
 
 def rule_ETA_123_DEF_SUBSTANTIAL_RENOVATION : Rule :=
   { id := "ETA-123-DEF-SUBSTANTIAL-RENOVATION",
@@ -6488,7 +6488,7 @@ def rule_ETA_123_DEF_TRAILER_PARK : Rule :=
     quote := "a piece of land that is owned by",
     formula := none,
     amounts := [],
-    defLinks := ["ETA-123-SUPPLY"] }
+    defLinks := ["ETA-123-SUPPLY", "ETA-123-BUSINESS", "ETA-123-INDIVIDUAL", "ETA-123-MOBILE-HOME", "ETA-123-PERSON"] }
 
 def rule_ETA_123_DEF_RESIDENTIAL_TRAILER_PARK : Rule :=
   { id := "ETA-123-DEF-RESIDENTIAL-TRAILER-PARK",
@@ -6502,7 +6502,7 @@ def rule_ETA_123_DEF_RESIDENTIAL_TRAILER_PARK : Rule :=
     quote := "the land that is included in a trailer",
     formula := none,
     amounts := [],
-    defLinks := ["ETA-123-DEF-TRAILER-PARK", "ETA-123-RES-UNIT", "ETA-123-INDIVIDUAL", "ETA-123-MONTH"] }
+    defLinks := ["ETA-123-DEF-TRAILER-PARK", "ETA-123-RES-UNIT", "ETA-123-INDIVIDUAL", "ETA-123-MONTH", "ETA-123-BUSINESS", "ETA-123-MOBILE-HOME", "ETA-123-PERSON"] }
 
 def rule_ETA_123_DEF_UNIVERSITY : Rule :=
   { id := "ETA-123-DEF-UNIVERSITY",
@@ -6530,7 +6530,7 @@ def rule_ETA_123_DEF_EMISSION_ALLOWANCE : Rule :=
     quote := "(a) an allowance, credit or similar instrument (other",
     formula := none,
     amounts := [],
-    defLinks := ["ETA-123-DEF-GOVERNMENT"] }
+    defLinks := ["ETA-123-DEF-GOVERNMENT", "ETA-123-PRESCRIBED", "ETA-123-PROPERTY"] }
 
 def rule_ETA_123_DEF_MONEY : Rule :=
   { id := "ETA-123-DEF-MONEY",
@@ -6544,7 +6544,7 @@ def rule_ETA_123_DEF_MONEY : Rule :=
     quote := "any currency, cheque, promissory note, letter of credit,",
     formula := none,
     amounts := [],
-    defLinks := [] }
+    defLinks := ["ETA-123-DEF-FAIR-MARKET-VALUE"] }
 
 def rule_ETA_123_DEF_PATRONAGE_DIVIDEND : Rule :=
   { id := "ETA-123-DEF-PATRONAGE-DIVIDEND",
@@ -6558,7 +6558,7 @@ def rule_ETA_123_DEF_PATRONAGE_DIVIDEND : Rule :=
     quote := "an amount that is deductible under section 135",
     formula := none,
     amounts := [],
-    defLinks := [] }
+    defLinks := ["ETA-123-PERSON"] }
 
 def rule_ETA_123_DEF_INSURANCE_POLICY : Rule :=
   { id := "ETA-123-DEF-INSURANCE-POLICY",
@@ -6572,7 +6572,7 @@ def rule_ETA_123_DEF_INSURANCE_POLICY : Rule :=
     quote := "(a) a policy or contract of insurance (other",
     formula := none,
     amounts := [],
-    defLinks := ["ETA-123-DEF-INSURER"] }
+    defLinks := ["ETA-123-DEF-INSURER", "ETA-123-PERSON", "ETA-123-PROPERTY"] }
 
 def rule_ETA_123_DEF_FINANCIAL_SERVICE : Rule :=
   { id := "ETA-123-DEF-FINANCIAL-SERVICE",
@@ -6586,7 +6586,7 @@ def rule_ETA_123_DEF_FINANCIAL_SERVICE : Rule :=
     quote := "(a) the exchange, payment, issue, receipt or transfer",
     formula := none,
     amounts := [],
-    defLinks := ["ETA-123-DEF-INSURER", "ETA-123-DEF-MONEY", "ETA-123-DEF-PATRONAGE-DIVIDEND"] }
+    defLinks := ["ETA-123-DEF-INSURER", "ETA-123-DEF-MONEY", "ETA-123-DEF-PATRONAGE-DIVIDEND", "ETA-123-BUSINESS", "ETA-123-CONSIDERATION", "ETA-123-DEF-COOPERATIVE-HOUSING-CORPORATION", "ETA-123-DEF-INSURANCE-POLICY", "ETA-123-PERSON", "ETA-123-PRESCRIBED", "ETA-123-PROPERTY", "ETA-123-PROVINCE", "ETA-123-SERVICE", "ETA-123-SUPPLIER", "ETA-123-SUPPLY", "ETA-123-TAXABLE-SUPPLY"] }
 
 def rule_ETA_123_ZERO_RATED : Rule :=
   { id := "ETA-123-ZERO-RATED",
@@ -6644,7 +6644,7 @@ def rule_ETA_123_PROPERTY : Rule :=
     quote := "property means any property, whether real or personal, movable or immovable, tangible or intangible, corporeal or incorporeal, and includes a right or interest of any kind, a share and a chose in action, but does not include money;",
     formula := none,
     amounts := [],
-    defLinks := [] }
+    defLinks := ["ETA-123-DEF-MONEY"] }
 
 def rule_ETA_123_SERVICE : Rule :=
   { id := "ETA-123-SERVICE",
@@ -6658,7 +6658,7 @@ def rule_ETA_123_SERVICE : Rule :=
     quote := "service means anything other than (a) property, (b) money, and (c) anything that is supplied to an employer by a person who is or agrees to become an employee of the employer in the course of or in relation to the office or employment of that person;",
     formula := none,
     amounts := [],
-    defLinks := ["ETA-123-PROPERTY", "ETA-123-SUPPLY", "ETA-123-PERSON"] }
+    defLinks := ["ETA-123-PROPERTY", "ETA-123-SUPPLY", "ETA-123-PERSON", "ETA-123-DEF-EMPLOYEE", "ETA-123-DEF-EMPLOYER", "ETA-123-DEF-MONEY", "ETA-123-DEF-OFFICE"] }
 
 def rule_ETA_123_PERSON : Rule :=
   { id := "ETA-123-PERSON",
@@ -6686,7 +6686,7 @@ def rule_ETA_123_INDIVIDUAL : Rule :=
     quote := "individual means a natural person;",
     formula := none,
     amounts := [],
-    defLinks := [] }
+    defLinks := ["ETA-123-PERSON"] }
 
 def rule_ETA_123_TAXABLE_SUPPLY : Rule :=
   { id := "ETA-123-TAXABLE-SUPPLY",
@@ -6744,7 +6744,7 @@ def rule_ETA_123_2_CANADA : Rule :=
     quote := "(2) Subject to subsection (3), in this Part, Canada includes (a) the sea bed and subsoil of the submarine areas adjacent to the coasts of Canada in respect of which the government of Canada or of a province may grant a right, licence or privilege to explore for or exploit any minerals;",
     formula := none,
     amounts := [],
-    defLinks := ["ETA-123-PROVINCE"] }
+    defLinks := ["ETA-123-PROVINCE", "ETA-123-DEF-GOVERNMENT"] }
 
 def rule_ETA_123_PROVINCE : Rule :=
   { id := "ETA-123-PROVINCE",
@@ -6772,7 +6772,7 @@ def rule_ETA_123_PARTICIPATING_PROV : Rule :=
     quote := "participating province means (a) a province or area referred to in Schedule VIII, but does not include the Nova Scotia offshore area or the Newfoundland offshore area except to the extent that offshore activities are carried on in that area, and (b) if there is a sales tax harmonization agreement with the government of a province relating to the new harmonized value-added tax system and the province is a prescribed province, that province;",
     formula := none,
     amounts := [],
-    defLinks := ["ETA-123-PROVINCE", "ETA-SCH8", "ETA-123-NS-OFFSHORE", "ETA-123-NL-OFFSHORE", "ETA-123-OFFSHORE-ACTIVITY", "ETA-123-HARMONIZATION-AGMT", "ETA-123-NEW-HVAT-SYSTEM", "ETA-123-PRESCRIBED"] }
+    defLinks := ["ETA-123-PROVINCE", "ETA-SCH8", "ETA-123-NS-OFFSHORE", "ETA-123-NL-OFFSHORE", "ETA-123-OFFSHORE-ACTIVITY", "ETA-123-HARMONIZATION-AGMT", "ETA-123-NEW-HVAT-SYSTEM", "ETA-123-PRESCRIBED", "ETA-123-DEF-GOVERNMENT"] }
 
 def rule_ETA_123_PRESCRIBED : Rule :=
   { id := "ETA-123-PRESCRIBED",
@@ -6898,7 +6898,7 @@ def rule_ETA_123_TAX_RATE : Rule :=
     quote := "tax rate , for or in relation to a participating province, means (a) if there is a sales tax harmonization agreement with the government of the participating province relating to the new harmonized value-added tax system, the rate that is prescribed for the participating province,",
     formula := none,
     amounts := [],
-    defLinks := ["ETA-123-PARTICIPATING-PROV", "ETA-123-HARMONIZATION-AGMT", "ETA-123-NEW-HVAT-SYSTEM", "ETA-123-PRESCRIBED", "ETA-SCH8"] }
+    defLinks := ["ETA-123-PARTICIPATING-PROV", "ETA-123-HARMONIZATION-AGMT", "ETA-123-NEW-HVAT-SYSTEM", "ETA-123-PRESCRIBED", "ETA-SCH8", "ETA-123-DEF-GOVERNMENT"] }
 
 def rule_ETA_123_FLOATING_HOME : Rule :=
   { id := "ETA-123-FLOATING-HOME",
@@ -6968,7 +6968,7 @@ def rule_ETA_123_BUSINESS : Rule :=
     quote := "business includes a profession, calling, trade, manufacture or undertaking of any kind whatever, whether the activity or undertaking is engaged in for profit, and any activity engaged in on a regular or continuous basis that involves the supply of property by way of lease, licence or similar arrangement, but does not include an office or employment;",
     formula := none,
     amounts := [],
-    defLinks := ["ETA-123-SUPPLY", "ETA-123-PROPERTY"] }
+    defLinks := ["ETA-123-SUPPLY", "ETA-123-PROPERTY", "ETA-123-DEF-OFFICE"] }
 
 def rule_ETA_123_TAX : Rule :=
   { id := "ETA-123-TAX",
@@ -7066,7 +7066,7 @@ def rule_ETA_123_RES_COMPLEX : Rule :=
     quote := "residential complex means (a) that part of a building in which one or more residential units are located, together with",
     formula := none,
     amounts := [],
-    defLinks := ["ETA-123-RES-UNIT", "ETA-123-RES-CONDO-UNIT", "ETA-123-INDIVIDUAL", "ETA-123-MOBILE-HOME", "ETA-123-FLOATING-HOME", "ETA-123-PROPERTY", "ETA-123-REAL-PROPERTY", "ETA-123-SALE"] }
+    defLinks := ["ETA-123-RES-UNIT", "ETA-123-RES-CONDO-UNIT", "ETA-123-INDIVIDUAL", "ETA-123-MOBILE-HOME", "ETA-123-FLOATING-HOME", "ETA-123-PROPERTY", "ETA-123-REAL-PROPERTY", "ETA-123-SALE", "ETA-123-DEF-COMMON-LAW-PARTNER", "ETA-123-DEF-RESIDENTIAL-TRAILER-PARK"] }
 
 def rule_ETA_123_REPORTING_PERIOD : Rule :=
   { id := "ETA-123-REPORTING-PERIOD",
@@ -7108,7 +7108,7 @@ def rule_ETA_123_EXCLUSIVE : Rule :=
     quote := "exclusive means (a) in respect of the consumption, use or supply of property or a service by a person that is not a financial institution, all or substantially all of the consumption, use or supply of the property or service, and (b) in respect of the consumption, use or supply of property or a service by a financial institution, all of the consumption, use or supply of the property or service;",
     formula := none,
     amounts := [],
-    defLinks := ["ETA-123-SUPPLY", "ETA-123-PROPERTY", "ETA-123-SERVICE", "ETA-123-PERSON"] }
+    defLinks := ["ETA-123-SUPPLY", "ETA-123-PROPERTY", "ETA-123-SERVICE", "ETA-123-PERSON", "ETA-123-FINANCIAL"] }
 
 def rule_ETA_123_RECIPIENT : Rule :=
   { id := "ETA-123-RECIPIENT",
@@ -7150,7 +7150,7 @@ def rule_ETA_123_AMOUNT : Rule :=
     quote := "amount means money, property or a service, expressed in terms of the amount of money or the value in terms of money of the property or service;",
     formula := none,
     amounts := [],
-    defLinks := ["ETA-123-PROPERTY", "ETA-123-SERVICE"] }
+    defLinks := ["ETA-123-PROPERTY", "ETA-123-SERVICE", "ETA-123-DEF-MONEY"] }
 
 def rule_ETA_123_CONV_FACILITY : Rule :=
   { id := "ETA-123-CONV-FACILITY",
@@ -7164,7 +7164,7 @@ def rule_ETA_123_CONV_FACILITY : Rule :=
     quote := "convention facility means real property that is acquired by way of lease, licence or similar arrangement by the sponsor or organizer of a convention for use exclusively as the site for the convention;",
     formula := none,
     amounts := [],
-    defLinks := ["ETA-123-REAL-PROPERTY", "ETA-123-PROPERTY", "ETA-123-SPONSOR", "ETA-123-CONVENTION", "ETA-123-EXCLUSIVE"] }
+    defLinks := ["ETA-123-REAL-PROPERTY", "ETA-123-PROPERTY", "ETA-123-SPONSOR", "ETA-123-CONVENTION", "ETA-123-EXCLUSIVE", "ETA-123-DEF-ORGANIZER"] }
 
 def rule_ETA_123_REGISTRANT : Rule :=
   { id := "ETA-123-REGISTRANT",
@@ -7234,7 +7234,7 @@ def rule_ETA_123_IMPROVEMENT : Rule :=
     quote := "improvement , in respect of property of a person, means any property or service supplied to, or goods imported by, the person for the purpose of improving the property,",
     formula := none,
     amounts := [],
-    defLinks := ["ETA-123-PROPERTY", "ETA-123-PERSON", "ETA-123-SERVICE", "ETA-123-SUPPLY", "ETA-123-CONSIDERATION", "ETA-123-CAPITAL-PROPERTY"] }
+    defLinks := ["ETA-123-PROPERTY", "ETA-123-PERSON", "ETA-123-SERVICE", "ETA-123-SUPPLY", "ETA-123-CONSIDERATION", "ETA-123-CAPITAL-PROPERTY", "ETA-123-DEF-GOODS"] }
 
 def rule_ETA_123_CAPITAL_PROPERTY : Rule :=
   { id := "ETA-123-CAPITAL-PROPERTY",
@@ -7773,7 +7773,7 @@ theorem late_2008_rental : amountEq (evalExpr [("totalConsideration", ⟨200000,
 theorem late_2008_basic : amountEq (evalExpr [("totalConsideration", ⟨200000,1⟩), ("entitlement", ⟨5040,1⟩)] (rule_ETA_256_74_1.formula.getD (.lit ⟨0,1⟩))) ⟨2000,1⟩ = true := by decide
 theorem early_2008_rental : amountEq (evalExpr [("totalConsideration", ⟨200000,1⟩), ("entitlement", ⟨5040,1⟩)] (Expr.sub (Expr.rate ⟨1, 100⟩ (Expr.var "totalConsideration")) (Expr.rate ⟨1, 7⟩ (Expr.var "entitlement")))) ⟨1280,1⟩ = true := by decide
 theorem early_2008_basic : amountEq (evalExpr [("totalConsideration", ⟨200000,1⟩), ("entitlement", ⟨5040,1⟩)] (rule_ETA_256_7_1.formula.getD (.lit ⟨0,1⟩))) ⟨2000,1⟩ = true := by decide
-theorem newfoundland_other_activities : amountEq (evalExpr [("ordinaryEntitlement", ⟨70,1⟩), ("hypotheticalEntitlement", ⟨30,1⟩)] (rule_ETA_259_4_3.formula.getD (.lit ⟨0,1⟩))) ⟨100,1⟩ = true := by decide
+theorem newfoundland_other_activities : amountEq (evalExpr [("additionApplies", ⟨1,1⟩), ("ordinaryEntitlement", ⟨70,1⟩), ("hypotheticalEntitlement", ⟨30,1⟩)] (rule_ETA_259_4_3.formula.getD (.lit ⟨0,1⟩))) ⟨100,1⟩ = true := by decide
 theorem multi_builder : amountEq (evalExpr [("buildingPrice", ⟨230000,1⟩), ("possessionValue", ⟨300000,1⟩), ("ordinaryEntitlement", ⟨5040,1⟩), ("entitlement", ⟨1400,1⟩)] (Expr.sub (Expr.rate ⟨1, 100⟩ (Expr.sub (Expr.var "possessionValue") (Expr.rate ⟨100, 115⟩ (Expr.var "buildingPrice")))) (Expr.rate ⟨1, 7⟩ (Expr.var "entitlement")))) ⟨800,1⟩ = true := by decide
 theorem multi_purchaser : amountEq (evalExpr [("buildingPrice", ⟨230000,1⟩), ("possessionValue", ⟨300000,1⟩), ("ordinaryEntitlement", ⟨5040,1⟩), ("entitlement", ⟨1400,1⟩)] (Expr.sub (Expr.rate ⟨1, 115⟩ (Expr.var "buildingPrice")) (Expr.rate ⟨1, 7⟩ (Expr.var "ordinaryEntitlement")))) ⟨1280,1⟩ = true := by decide
 theorem builder_transition : amountEq (evalExpr [("buildingPrice", ⟨230000,1⟩), ("possessionValue", ⟨300000,1⟩), ("ordinaryEntitlement", ⟨5040,1⟩), ("entitlement", ⟨1400,1⟩)] (Expr.sub (Expr.rate ⟨1, 100⟩ (Expr.sub (Expr.var "possessionValue") (Expr.rate ⟨100, 115⟩ (Expr.var "buildingPrice")))) (Expr.rate ⟨1, 7⟩ (Expr.var "entitlement")))) ⟨800,1⟩ = true := by decide

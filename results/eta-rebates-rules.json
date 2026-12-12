@@ -83,7 +83,8 @@
    "ETA-123-PROPERTY",
    "ETA-123-SERVICE",
    "ETA-123-TAX",
-   "ETA-123-MINISTER"
+   "ETA-123-MINISTER",
+   "ETA-123-PERSON"
   ]
  },
  {
@@ -108,7 +109,8 @@
    "ETA-123-RECIPIENT",
    "ETA-123-SUPPLIER",
    "ETA-123-PRESCRIBED",
-   "ETA-123-TAX"
+   "ETA-123-TAX",
+   "ETA-123-SUPPLY"
   ]
  },
  {
@@ -139,7 +141,8 @@
    "ETA-123-RECIPIENT",
    "ETA-123-SUPPLIER",
    "ETA-123-PRESCRIBED",
-   "ETA-123-TAX"
+   "ETA-123-TAX",
+   "ETA-123-SUPPLY"
   ]
  },
  {
@@ -164,7 +167,10 @@
    "ETA-123-NON-RESIDENT",
    "ETA-123-CONSIDERATION",
    "ETA-123-TAXABLE-SUPPLY",
-   "ETA-123-ZERO-RATED"
+   "ETA-123-ZERO-RATED",
+   "ETA-123-PERSON",
+   "ETA-123-PROPERTY",
+   "ETA-123-TAX"
   ]
  },
  {
@@ -192,7 +198,9 @@
    "ETA-123-CONVENTION",
    "ETA-123-BUSINESS",
    "ETA-123-EXCLUSIVE",
-   "ETA-123-TAX"
+   "ETA-123-TAX",
+   "ETA-123-PERSON",
+   "ETA-123-SUPPLY"
   ]
  },
  {
@@ -219,7 +227,9 @@
    "ETA-123-REAL-PROPERTY",
    "ETA-123-CONVENTION",
    "ETA-123-RELATED-CONV",
-   "ETA-123-TAX"
+   "ETA-123-TAX",
+   "ETA-123-PERSON",
+   "ETA-123-SUPPLY"
   ]
  },
  {
@@ -280,7 +290,8 @@
   "amounts": [],
   "defLinks": [
    "ETA-123-MINISTER",
-   "ETA-123-PERSON"
+   "ETA-123-PERSON",
+   "ETA-123-DEF-ASSESSMENT"
   ]
  },
  {
@@ -335,7 +346,8 @@
    "ETA-123-SALE",
    "ETA-123-EXEMPT-SUPPLY",
    "ETA-254-REL",
-   "ETA-254-SINGLE"
+   "ETA-254-SINGLE",
+   "ETA-123-INDIVIDUAL"
   ]
  },
  {
@@ -409,7 +421,8 @@
    "ETA-123-SALE",
    "ETA-123-EXEMPT-SUPPLY",
    "ETA-254-REL",
-   "ETA-254-SINGLE"
+   "ETA-254-SINGLE",
+   "ETA-123-INDIVIDUAL"
   ]
  },
  {
@@ -446,7 +459,8 @@
    "ETA-123-FISCAL-YEAR",
    "ETA-123-DEF-GOVERNMENT",
    "ETA-259-NPO",
-   "ETA-259-FUNDING"
+   "ETA-259-FUNDING",
+   "ETA-123-PERSON"
   ]
  },
  {
@@ -477,7 +491,9 @@
    "ETA-123-SUPPLIER",
    "ETA-123-TAXABLE-SUPPLY",
    "ETA-123-SERVICE",
-   "ETA-123-TAX"
+   "ETA-123-TAX",
+   "ETA-123-PERSON",
+   "ETA-123-SUPPLY"
   ]
  },
  {
@@ -517,7 +533,9 @@
    "ETA-123-DEF-TRAILER-PARK",
    "ETA-123-MONTH",
    "ETA-123-INDIVIDUAL",
-   "ETA-123-SUPPLY"
+   "ETA-123-SUPPLY",
+   "ETA-123-SERVICE",
+   "ETA-252.4-TOUR"
   ]
  },
  {
@@ -582,7 +600,10 @@
    "ETA-123-CONV-FACILITY",
    "ETA-123-RELATED-CONV",
    "ETA-123-CONSIDERATION",
-   "ETA-123-TAX"
+   "ETA-123-TAX",
+   "ETA-123-PROPERTY",
+   "ETA-123-SERVICE",
+   "ETA-123-SUPPLY"
   ]
  },
  {
@@ -629,7 +650,10 @@
    "ETA-123-REGISTRANT",
    "ETA-123-PARTICIPATING-PROV",
    "ETA-123-RELATED-CONV",
-   "ETA-123-TAX"
+   "ETA-123-TAX",
+   "ETA-123-PROPERTY",
+   "ETA-123-SERVICE",
+   "ETA-123-SUPPLY"
   ]
  },
  {
@@ -654,7 +678,8 @@
    "ETA-123-DEF-ORGANIZER",
    "ETA-123-SPONSOR",
    "ETA-123-REGISTRANT",
-   "ETA-123-TAX"
+   "ETA-123-TAX",
+   "ETA-123-SUPPLY"
   ]
  },
  {
@@ -685,7 +710,8 @@
    "ETA-123-DEF-ORGANIZER",
    "ETA-123-SPONSOR",
    "ETA-123-REGISTRANT",
-   "ETA-123-TAX"
+   "ETA-123-TAX",
+   "ETA-123-SUPPLY"
   ]
  },
  {
@@ -724,7 +750,11 @@
    "ETA-123-RELATED-CONV",
    "ETA-123-PARTICIPATING-PROV",
    "ETA-123-CONSIDERATION",
-   "ETA-123-TAX"
+   "ETA-123-TAX",
+   "ETA-123-MINISTER",
+   "ETA-123-PROPERTY",
+   "ETA-123-SERVICE",
+   "ETA-123-SUPPLY"
   ]
  },
  {
@@ -753,7 +783,13 @@
    "ETA-123-CONV-FACILITY",
    "ETA-123-TAXABLE-SUPPLY",
    "ETA-123-RELATED-CONV",
-   "ETA-123-REGISTRANT"
+   "ETA-123-REGISTRANT",
+   "ETA-123-DEF-SHORT-TERM-ACCOMMODATION",
+   "ETA-123-PERSON",
+   "ETA-123-RECIPIENT",
+   "ETA-123-SUPPLIER",
+   "ETA-123-SUPPLY",
+   "ETA-123-TAX"
   ]
  },
  {
@@ -793,7 +829,15 @@
    "ETA-123-SPONSOR",
    "ETA-123-CONV-FACILITY",
    "ETA-123-TAXABLE-SUPPLY",
-   "ETA-123-REGISTRANT"
+   "ETA-123-REGISTRANT",
+   "ETA-123-DEF-SHORT-TERM-ACCOMMODATION",
+   "ETA-123-PERSON",
+   "ETA-123-RECIPIENT",
+   "ETA-123-RELATED-CONV",
+   "ETA-123-SUPPLIER",
+   "ETA-123-SUPPLY",
+   "ETA-123-TAX",
+   "ETA-252.4-CAMP"
   ]
  },
  {
@@ -814,7 +858,8 @@
    "ETA-123-REGISTRANT",
    "ETA-123-REPORTING-PERIOD",
    "ETA-123-PRESCRIBED",
-   "ETA-123-MINISTER"
+   "ETA-123-MINISTER",
+   "ETA-123-PERSON"
   ]
  },
  {
@@ -840,7 +885,10 @@
    "ETA-123-REAL-PROPERTY",
    "ETA-123-RECIPIENT",
    "ETA-123-TAXABLE-SUPPLY",
-   "ETA-123-TAX"
+   "ETA-123-TAX",
+   "ETA-123-MINISTER",
+   "ETA-123-SERVICE",
+   "ETA-123-SUPPLY"
   ]
  },
  {
@@ -870,7 +918,11 @@
    "ETA-123-NON-RESIDENT",
    "ETA-123-SUPPLIER",
    "ETA-123-CONSIDERATION",
-   "ETA-123-TAXABLE-SUPPLY"
+   "ETA-123-TAXABLE-SUPPLY",
+   "ETA-123-PERSON",
+   "ETA-123-PERSONAL-PROPERTY",
+   "ETA-123-SERVICE",
+   "ETA-123-SUPPLY"
   ]
  },
  {
@@ -891,7 +943,9 @@
   "defLinks": [
    "ETA-123-NON-RESIDENT",
    "ETA-123-SUPPLIER",
-   "ETA-123-TAX"
+   "ETA-123-TAX",
+   "ETA-123-PERSON",
+   "ETA-123-SUPPLY"
   ]
  },
  {
@@ -912,7 +966,11 @@
   "defLinks": [
    "ETA-123-SUPPLIER",
    "ETA-123-MINISTER",
-   "ETA-123-REPORTING-PERIOD"
+   "ETA-123-REPORTING-PERIOD",
+   "ETA-123-NON-RESIDENT",
+   "ETA-123-PERSON",
+   "ETA-123-SUPPLY",
+   "ETA-123-TAX"
   ]
  },
  {
@@ -939,7 +997,12 @@
   "formula": null,
   "amounts": [],
   "defLinks": [
-   "ETA-123-SUPPLIER"
+   "ETA-123-SUPPLIER",
+   "ETA-123-MINISTER",
+   "ETA-123-NON-RESIDENT",
+   "ETA-123-PERSON",
+   "ETA-123-SUPPLY",
+   "ETA-123-TAX"
   ]
  },
  {
@@ -1086,7 +1149,14 @@
    "ETA-123-INDIVIDUAL",
    "ETA-123-PARTICIPATING-PROV",
    "ETA-123-TAX",
-   "ETA-123-PRESCRIBED"
+   "ETA-123-PRESCRIBED",
+   "ETA-123-2-CANADA",
+   "ETA-123-LISTED",
+   "ETA-123-MINISTER",
+   "ETA-123-PERSON",
+   "ETA-123-PROPERTY",
+   "ETA-123-SERVICE",
+   "ETA-123-SUPPLY"
   ]
  },
  {
@@ -1119,7 +1189,12 @@
    "ETA-123-FISCAL-YEAR",
    "ETA-123-CAPITAL-PROPERTY",
    "ETA-123-COMMERCIAL-ACTIVITY",
-   "ETA-123-REPORTING-PERIOD"
+   "ETA-123-REPORTING-PERIOD",
+   "ETA-123-INDIVIDUAL",
+   "ETA-123-PRESCRIBED",
+   "ETA-123-PROPERTY",
+   "ETA-123-SERVICE",
+   "ETA-123-TAX"
   ]
  },
  {
@@ -1243,7 +1318,8 @@
   "defLinks": [
    "ETA-123-DEF-MULTIPLE-UNIT-RESIDENTIAL-COMPLEX",
    "ETA-123-RES-UNIT",
-   "ETA-123-RES-COMPLEX"
+   "ETA-123-RES-COMPLEX",
+   "ETA-123-SUPPLY"
   ]
  },
  {
@@ -1301,7 +1377,8 @@
    "ETA-123-PROPERTY",
    "ETA-123-SERVICE",
    "ETA-123-COMMERCIAL-ACTIVITY",
-   "ETA-123-EXEMPT-SUPPLY"
+   "ETA-123-EXEMPT-SUPPLY",
+   "ETA-123-SUPPLY"
   ]
  },
  {
@@ -1364,7 +1441,8 @@
   "amounts": [],
   "defLinks": [
    "ETA-263.3-1",
-   "ETA-123-DEF-COMMON-LAW-PARTNER"
+   "ETA-123-DEF-COMMON-LAW-PARTNER",
+   "ETA-123-INDIVIDUAL"
   ]
  },
  {
@@ -1400,7 +1478,8 @@
   "amounts": [],
   "defLinks": [
    "ETA-263.3-1",
-   "ETA-123-DEF-COMMON-LAW-PARTNER"
+   "ETA-123-DEF-COMMON-LAW-PARTNER",
+   "ETA-123-INDIVIDUAL"
   ]
  },
  {
@@ -1600,7 +1679,8 @@
    "ETA-123-SALE",
    "ETA-123-RES-UNIT",
    "ETA-123-RES-COMPLEX",
-   "ETA-123-DEF-COOPERATIVE-HOUSING-CORPORATION"
+   "ETA-123-DEF-COOPERATIVE-HOUSING-CORPORATION",
+   "ETA-123-BUILDER"
   ]
  },
  {
@@ -1660,7 +1740,8 @@
   "formula": null,
   "amounts": [],
   "defLinks": [
-   "ETA-263.4-1"
+   "ETA-263.4-1",
+   "ETA-123-RES-COMPLEX"
   ]
  },
  {
@@ -1693,7 +1774,11 @@
    "ETA-263.4-1",
    "ETA-263.4-2-A",
    "ETA-123-DEF-COOPERATIVE-HOUSING-CORPORATION",
-   "ETA-126-1"
+   "ETA-126-1",
+   "ETA-123-BUILDER",
+   "ETA-123-INDIVIDUAL",
+   "ETA-123-PERSON",
+   "ETA-123-RES-COMPLEX"
   ]
  },
  {
@@ -1727,7 +1812,11 @@
    "ETA-263.4-2-A",
    "ETA-263.4-2-B",
    "ETA-123-DEF-COOPERATIVE-HOUSING-CORPORATION",
-   "ETA-126-1"
+   "ETA-126-1",
+   "ETA-123-BUILDER",
+   "ETA-123-INDIVIDUAL",
+   "ETA-123-PERSON",
+   "ETA-123-RES-COMPLEX"
   ]
  },
  {
@@ -1749,7 +1838,8 @@
    "ETA-123-PERSON",
    "ETA-123-AMOUNT",
    "ETA-123-DEF-CREDIT-NOTE",
-   "ETA-123-DEF-DEBIT-NOTE"
+   "ETA-123-DEF-DEBIT-NOTE",
+   "ETA-123-TAX"
   ]
  },
  {
@@ -1861,7 +1951,12 @@
   "amounts": [],
   "defLinks": [
    "ETA-123-BUSINESS",
-   "ETA-123-TAX"
+   "ETA-123-TAX",
+   "ETA-123-PERSON",
+   "ETA-123-PROPERTY",
+   "ETA-123-SELECTED-LISTED",
+   "ETA-123-SERVICE",
+   "ETA-123-SUPPLY"
   ]
  },
  {
@@ -1888,7 +1983,10 @@
    "ETA-123-EXCLUSIVE",
    "ETA-123-TAX",
    "ETA-123-DEF-INSURER",
-   "ETA-123-DEF-INSURANCE-POLICY"
+   "ETA-123-DEF-INSURANCE-POLICY",
+   "ETA-123-PROPERTY",
+   "ETA-123-SERVICE",
+   "ETA-123-SUPPLY"
   ]
  },
  {
@@ -1915,7 +2013,13 @@
   "amounts": [],
   "defLinks": [
    "ETA-123-CAPITAL-PROPERTY",
-   "ETA-123-REAL-PROPERTY"
+   "ETA-123-REAL-PROPERTY",
+   "ETA-123-2-CANADA",
+   "ETA-123-PERSON",
+   "ETA-123-PROPERTY",
+   "ETA-123-SERVICE",
+   "ETA-123-SUPPLY",
+   "ETA-123-TAX"
   ]
  },
  {
@@ -1941,7 +2045,9 @@
   "formula": null,
   "amounts": [],
   "defLinks": [
-   "ETA-123-PRESCRIBED"
+   "ETA-123-PRESCRIBED",
+   "ETA-123-PERSON",
+   "ETA-123-TAX"
   ]
  },
  {
@@ -2038,7 +2144,8 @@
   "formula": null,
   "amounts": [],
   "defLinks": [
-   "ETA-123-AMOUNT"
+   "ETA-123-AMOUNT",
+   "ETA-123-PERSON"
   ]
  },
  {
@@ -2086,7 +2193,9 @@
    "ETA-123-RES-CONDO-UNIT",
    "ETA-123-FIRST-BUYER",
    "ETA-123-TAX",
-   "ETA-123-DEF-SUBSTANTIAL-RENOVATION"
+   "ETA-123-DEF-SUBSTANTIAL-RENOVATION",
+   "ETA-123-CONSIDERATION",
+   "ETA-123-INDIVIDUAL"
   ]
  },
  {
@@ -2147,7 +2256,8 @@
    "ETA-123-FIRST-BUYER",
    "ETA-123-TAX",
    "ETA-123-CONSIDERATION",
-   "ETA-123-DEF-SUBSTANTIAL-RENOVATION"
+   "ETA-123-DEF-SUBSTANTIAL-RENOVATION",
+   "ETA-123-INDIVIDUAL"
   ]
  },
  {
@@ -2170,7 +2280,12 @@
   "defLinks": [
    "ETA-254-SINGLE",
    "ETA-123-PRESCRIBED",
-   "ETA-123-BUILDER"
+   "ETA-123-BUILDER",
+   "ETA-123-INDIVIDUAL",
+   "ETA-123-RES-CONDO-UNIT",
+   "ETA-123-SALE",
+   "ETA-123-TAX",
+   "ETA-123-TAXABLE-SUPPLY"
   ]
  },
  {
@@ -2211,7 +2326,8 @@
   "amounts": [],
   "defLinks": [
    "ETA-123-REPORTING-PERIOD",
-   "ETA-123-BUILDER"
+   "ETA-123-BUILDER",
+   "ETA-123-MINISTER"
   ]
  },
  {
@@ -2276,7 +2392,10 @@
   "formula": null,
   "amounts": [],
   "defLinks": [
-   "ETA-123-BUILDER"
+   "ETA-123-BUILDER",
+   "ETA-123-INDIVIDUAL",
+   "ETA-123-RES-CONDO-UNIT",
+   "ETA-254-SINGLE"
   ]
  },
  {
@@ -2306,7 +2425,8 @@
   "formula": null,
   "amounts": [],
   "defLinks": [
-   "ETA-123-DEF-COMMON-LAW-PARTNER"
+   "ETA-123-DEF-COMMON-LAW-PARTNER",
+   "ETA-123-INDIVIDUAL"
   ]
  },
  {
@@ -2323,7 +2443,9 @@
   "amounts": [],
   "defLinks": [
    "ETA-123-RES-COMPLEX",
-   "ETA-123-DEF-MULTIPLE-UNIT-RESIDENTIAL-COMPLEX"
+   "ETA-123-DEF-MULTIPLE-UNIT-RESIDENTIAL-COMPLEX",
+   "ETA-123-RES-UNIT",
+   "ETA-123-SUPPLY"
   ]
  },
  {
@@ -2340,7 +2462,10 @@
   "amounts": [],
   "defLinks": [
    "ETA-123-CONSIDERATION",
-   "ETA-123-BUILDER"
+   "ETA-123-BUILDER",
+   "ETA-123-INDIVIDUAL",
+   "ETA-123-SALE",
+   "ETA-123-SUPPLY"
   ]
  },
  {
@@ -2382,7 +2507,11 @@
    "ETA-254.1-CONS",
    "ETA-123-BUILDER",
    "ETA-123-DEF-FAIR-MARKET-VALUE",
-   "ETA-123-DEF-SUBSTANTIAL-RENOVATION"
+   "ETA-123-DEF-SUBSTANTIAL-RENOVATION",
+   "ETA-123-CONSIDERATION",
+   "ETA-123-INDIVIDUAL",
+   "ETA-123-SALE",
+   "ETA-123-SUPPLY"
   ]
  },
  {
@@ -2450,7 +2579,8 @@
    "ETA-254.1-CONS",
    "ETA-123-BUILDER",
    "ETA-123-DEF-FAIR-MARKET-VALUE",
-   "ETA-123-DEF-SUBSTANTIAL-RENOVATION"
+   "ETA-123-DEF-SUBSTANTIAL-RENOVATION",
+   "ETA-123-SUPPLY"
   ]
  },
  {
@@ -2504,7 +2634,10 @@
    "ETA-254.1-SINGLE",
    "ETA-254.1-CONS",
    "ETA-123-FIRST-BUYER",
-   "ETA-123-DEF-SUBSTANTIAL-RENOVATION"
+   "ETA-123-DEF-SUBSTANTIAL-RENOVATION",
+   "ETA-123-CONSIDERATION",
+   "ETA-123-DEF-FAIR-MARKET-VALUE",
+   "ETA-123-INDIVIDUAL"
   ]
  },
  {
@@ -2570,7 +2703,9 @@
    "ETA-254.1-SINGLE",
    "ETA-254.1-CONS",
    "ETA-123-FIRST-BUYER",
-   "ETA-123-DEF-SUBSTANTIAL-RENOVATION"
+   "ETA-123-DEF-SUBSTANTIAL-RENOVATION",
+   "ETA-123-CONSIDERATION",
+   "ETA-123-DEF-FAIR-MARKET-VALUE"
   ]
  },
  {
@@ -2586,7 +2721,10 @@
   "formula": null,
   "amounts": [],
   "defLinks": [
-   "ETA-123-BUILDER"
+   "ETA-123-BUILDER",
+   "ETA-123-RES-COMPLEX",
+   "ETA-123-SUPPLY",
+   "ETA-123-TAX"
   ]
  },
  {
@@ -2601,7 +2739,10 @@
   "quote": "within two years after the day possession of the complex is transferred",
   "formula": null,
   "amounts": [],
-  "defLinks": []
+  "defLinks": [
+   "ETA-123-INDIVIDUAL",
+   "ETA-123-RES-COMPLEX"
+  ]
  },
  {
   "id": "ETA-254.1-4",
@@ -2618,7 +2759,10 @@
   "defLinks": [
    "ETA-123-PRESCRIBED",
    "ETA-254.1-SINGLE",
-   "ETA-123-BUILDER"
+   "ETA-123-BUILDER",
+   "ETA-123-INDIVIDUAL",
+   "ETA-123-RES-CONDO-UNIT",
+   "ETA-123-SUPPLY"
   ]
  },
  {
@@ -2649,7 +2793,9 @@
   "formula": null,
   "amounts": [],
   "defLinks": [
-   "ETA-123-BUILDER"
+   "ETA-123-BUILDER",
+   "ETA-123-MINISTER",
+   "ETA-123-REPORTING-PERIOD"
   ]
  },
  {
@@ -2703,7 +2849,9 @@
   "formula": null,
   "amounts": [],
   "defLinks": [
-   "ETA-123-BUILDER"
+   "ETA-123-BUILDER",
+   "ETA-123-INDIVIDUAL",
+   "ETA-123-RES-COMPLEX"
   ]
  },
  {
@@ -2784,7 +2932,16 @@
    "ETA-259-PROVRATE",
    "ETA-259-NCT",
    "ETA-123-FISCAL-YEAR",
-   "ETA-123-DEF-PUBLIC-SERVICE-BODY"
+   "ETA-123-DEF-PUBLIC-SERVICE-BODY",
+   "ETA-123-LISTED",
+   "ETA-123-MINISTER",
+   "ETA-123-PARTICIPATING-PROV",
+   "ETA-123-PERSON",
+   "ETA-123-PRESCRIBED",
+   "ETA-123-PROPERTY",
+   "ETA-123-REGISTRANT",
+   "ETA-123-SERVICE",
+   "ETA-123-TAX"
   ]
  },
  {
@@ -2859,7 +3016,17 @@
    "ETA-259-FEDRATE",
    "ETA-259-NCT",
    "ETA-123-FISCAL-YEAR",
-   "ETA-123-DEF-PUBLIC-SERVICE-BODY"
+   "ETA-123-DEF-PUBLIC-SERVICE-BODY",
+   "ETA-123-LISTED",
+   "ETA-123-MINISTER",
+   "ETA-123-NEW-HVAT-SYSTEM",
+   "ETA-123-PARTICIPATING-PROV",
+   "ETA-123-PERSON",
+   "ETA-123-PROPERTY",
+   "ETA-123-REGISTRANT",
+   "ETA-123-SERVICE",
+   "ETA-123-TAX",
+   "ETA-259-PROVRATE"
   ]
  },
  {
@@ -2875,7 +3042,8 @@
   "formula": null,
   "amounts": [],
   "defLinks": [
-   "ETA-123-DEF-COMMON-LAW-PARTNER"
+   "ETA-123-DEF-COMMON-LAW-PARTNER",
+   "ETA-123-INDIVIDUAL"
   ]
  },
  {
@@ -3026,7 +3194,10 @@
   "defLinks": [
    "ETA-123-FIRST-BUYER",
    "ETA-123-CONSIDERATION",
-   "ETA-123-DEF-SUBSTANTIAL-RENOVATION"
+   "ETA-123-DEF-SUBSTANTIAL-RENOVATION",
+   "ETA-123-DEF-COOPERATIVE-HOUSING-CORPORATION",
+   "ETA-123-INDIVIDUAL",
+   "ETA-123-RES-COMPLEX"
   ]
  },
  {
@@ -3089,7 +3260,9 @@
   "defLinks": [
    "ETA-123-FIRST-BUYER",
    "ETA-123-CONSIDERATION",
-   "ETA-123-DEF-SUBSTANTIAL-RENOVATION"
+   "ETA-123-DEF-SUBSTANTIAL-RENOVATION",
+   "ETA-123-DEF-COOPERATIVE-HOUSING-CORPORATION",
+   "ETA-123-RES-COMPLEX"
   ]
  },
  {
@@ -3104,7 +3277,10 @@
   "quote": "within two years after the day ownership of the share is transferred",
   "formula": null,
   "amounts": [],
-  "defLinks": []
+  "defLinks": [
+   "ETA-123-DEF-COOPERATIVE-HOUSING-CORPORATION",
+   "ETA-123-INDIVIDUAL"
+  ]
  },
  {
   "id": "ETA-259-CLAIM",
@@ -3122,7 +3298,8 @@
    "ETA-123-REGISTRANT",
    "ETA-123-REPORTING-PERIOD",
    "ETA-123-FISCAL-YEAR",
-   "ETA-123-DEF-FISCAL-QUARTER"
+   "ETA-123-DEF-FISCAL-QUARTER",
+   "ETA-123-PERSON"
   ]
  },
  {
@@ -3161,7 +3338,8 @@
    "ETA-259-MUNI",
    "ETA-123-DEF-PUBLIC-COLLEGE",
    "ETA-123-DEF-SCHOOL-AUTHORITY",
-   "ETA-123-DEF-UNIVERSITY"
+   "ETA-123-DEF-UNIVERSITY",
+   "ETA-123-DEF-HOSPITAL-AUTHORITY"
   ]
  },
  {
@@ -3180,7 +3358,12 @@
    "ETA-259-SELECTED",
    "ETA-259-CHARITY",
    "ETA-259-2",
-   "ETA-123-DEF-PUBLIC-COLLEGE"
+   "ETA-123-DEF-PUBLIC-COLLEGE",
+   "ETA-123-DEF-HOSPITAL-AUTHORITY",
+   "ETA-123-DEF-SCHOOL-AUTHORITY",
+   "ETA-123-DEF-UNIVERSITY",
+   "ETA-259-EXTERNAL",
+   "ETA-259-OP"
   ]
  },
  {
@@ -3211,7 +3394,15 @@
    "ETA-259-CHARITY",
    "ETA-259-2",
    "ETA-123-PRESCRIBED",
-   "ETA-123-DEF-PUBLIC-COLLEGE"
+   "ETA-123-DEF-PUBLIC-COLLEGE",
+   "ETA-123-DEF-GOVERNMENT",
+   "ETA-123-DEF-HOSPITAL-AUTHORITY",
+   "ETA-123-DEF-SCHOOL-AUTHORITY",
+   "ETA-123-DEF-UNIVERSITY",
+   "ETA-123-HARMONIZATION-AGMT",
+   "ETA-123-NEW-HVAT-SYSTEM",
+   "ETA-123-PARTICIPATING-PROV",
+   "ETA-123-PERSON"
   ]
  },
  {
@@ -3227,7 +3418,8 @@
   "formula": null,
   "amounts": [],
   "defLinks": [
-   "ETA-123-DEF-COMMON-LAW-PARTNER"
+   "ETA-123-DEF-COMMON-LAW-PARTNER",
+   "ETA-123-INDIVIDUAL"
   ]
  },
  {
@@ -3243,7 +3435,9 @@
   "formula": null,
   "amounts": [],
   "defLinks": [
-   "ETA-123-RES-COMPLEX"
+   "ETA-123-RES-COMPLEX",
+   "ETA-123-RES-UNIT",
+   "ETA-123-SUPPLY"
   ]
  },
  {
@@ -3317,7 +3511,18 @@
    "ETA-256-SINGLE",
    "ETA-123-RES-CONDO-UNIT",
    "ETA-123-TAX",
-   "ETA-123-DEF-FAIR-MARKET-VALUE"
+   "ETA-123-DEF-FAIR-MARKET-VALUE",
+   "ETA-123-DEF-SUBSTANTIAL-RENOVATION",
+   "ETA-123-EXEMPT-SUPPLY",
+   "ETA-123-FLOATING-HOME",
+   "ETA-123-IMPROVEMENT",
+   "ETA-123-INDIVIDUAL",
+   "ETA-123-MINISTER",
+   "ETA-123-MOBILE-HOME",
+   "ETA-123-PERSON",
+   "ETA-123-RECIPIENT",
+   "ETA-123-SALE",
+   "ETA-123-SUPPLY"
   ]
  },
  {
@@ -3391,7 +3596,18 @@
    "ETA-256-SINGLE",
    "ETA-123-RES-CONDO-UNIT",
    "ETA-123-TAX",
-   "ETA-123-DEF-FAIR-MARKET-VALUE"
+   "ETA-123-DEF-FAIR-MARKET-VALUE",
+   "ETA-123-DEF-SUBSTANTIAL-RENOVATION",
+   "ETA-123-EXEMPT-SUPPLY",
+   "ETA-123-FLOATING-HOME",
+   "ETA-123-IMPROVEMENT",
+   "ETA-123-INDIVIDUAL",
+   "ETA-123-MINISTER",
+   "ETA-123-MOBILE-HOME",
+   "ETA-123-PERSON",
+   "ETA-123-RECIPIENT",
+   "ETA-123-SALE",
+   "ETA-123-SUPPLY"
   ]
  },
  {
@@ -3500,7 +3716,18 @@
    "ETA-256-SINGLE",
    "ETA-123-RES-CONDO-UNIT",
    "ETA-123-TAX",
-   "ETA-123-DEF-FAIR-MARKET-VALUE"
+   "ETA-123-DEF-FAIR-MARKET-VALUE",
+   "ETA-123-DEF-SUBSTANTIAL-RENOVATION",
+   "ETA-123-EXEMPT-SUPPLY",
+   "ETA-123-FLOATING-HOME",
+   "ETA-123-IMPROVEMENT",
+   "ETA-123-INDIVIDUAL",
+   "ETA-123-MINISTER",
+   "ETA-123-MOBILE-HOME",
+   "ETA-123-PERSON",
+   "ETA-123-RECIPIENT",
+   "ETA-123-SALE",
+   "ETA-123-SUPPLY"
   ]
  },
  {
@@ -3573,7 +3800,13 @@
   "defLinks": [
    "ETA-123-FIRST-BUYER",
    "ETA-123-TAX",
-   "ETA-123-DEF-SUBSTANTIAL-RENOVATION"
+   "ETA-123-DEF-SUBSTANTIAL-RENOVATION",
+   "ETA-123-DEF-FAIR-MARKET-VALUE",
+   "ETA-123-INDIVIDUAL",
+   "ETA-123-MINISTER",
+   "ETA-123-RES-COMPLEX",
+   "ETA-123-RES-CONDO-UNIT",
+   "ETA-256-SINGLE"
   ]
  },
  {
@@ -3597,7 +3830,10 @@
   "formula": null,
   "amounts": [],
   "defLinks": [
-   "ETA-123-IMPROVEMENT"
+   "ETA-123-IMPROVEMENT",
+   "ETA-123-INDIVIDUAL",
+   "ETA-123-RES-COMPLEX",
+   "ETA-123-TAX"
   ]
  },
  {
@@ -3641,7 +3877,13 @@
    "ETA-256-REL",
    "ETA-123-MOBILE-HOME",
    "ETA-123-FLOATING-HOME",
-   "ETA-123-DEF-IMPORT"
+   "ETA-123-DEF-IMPORT",
+   "ETA-123-2-CANADA",
+   "ETA-123-EXEMPT-SUPPLY",
+   "ETA-123-INDIVIDUAL",
+   "ETA-123-MINISTER",
+   "ETA-123-SALE",
+   "ETA-123-SUPPLIER"
   ]
  },
  {
@@ -3656,7 +3898,12 @@
   "quote": "any day after the due date that the Minister may allow",
   "formula": null,
   "amounts": [],
-  "defLinks": []
+  "defLinks": [
+   "ETA-123-DEF-SUBSTANTIAL-RENOVATION",
+   "ETA-123-INDIVIDUAL",
+   "ETA-123-MINISTER",
+   "ETA-123-RES-COMPLEX"
+  ]
  },
  {
   "id": "ETA-259-4-A",
@@ -3697,7 +3944,14 @@
    "ETA-123-FISCAL-YEAR",
    "ETA-123-DEF-IMPORT",
    "ETA-123-DEF-MUNICIPALITY",
-   "ETA-123-DEF-SMALL-SUPPLIER"
+   "ETA-123-DEF-SMALL-SUPPLIER",
+   "ETA-123-PARTICIPATING-PROV",
+   "ETA-123-PERSON",
+   "ETA-123-PROPERTY",
+   "ETA-123-REGISTRANT",
+   "ETA-123-SERVICE",
+   "ETA-123-SUPPLY",
+   "ETA-123-TAX"
   ]
  },
  {
@@ -3740,7 +3994,15 @@
    "ETA-123-FISCAL-YEAR",
    "ETA-123-DEF-IMPORT",
    "ETA-123-DEF-MUNICIPALITY",
-   "ETA-123-DEF-SMALL-SUPPLIER"
+   "ETA-123-DEF-SMALL-SUPPLIER",
+   "ETA-123-PARTICIPATING-PROV",
+   "ETA-123-PERSON",
+   "ETA-123-PRESCRIBED",
+   "ETA-123-PROPERTY",
+   "ETA-123-REGISTRANT",
+   "ETA-123-SERVICE",
+   "ETA-123-SUPPLY",
+   "ETA-123-TAX"
   ]
  },
  {
@@ -3775,7 +4037,17 @@
    "ETA-123-FISCAL-YEAR",
    "ETA-123-DEF-IMPORT",
    "ETA-123-DEF-MUNICIPALITY",
-   "ETA-123-DEF-SMALL-SUPPLIER"
+   "ETA-123-DEF-SMALL-SUPPLIER",
+   "ETA-123-NEW-HVAT-SYSTEM",
+   "ETA-123-PARTICIPATING-PROV",
+   "ETA-123-PERSON",
+   "ETA-123-PRESCRIBED",
+   "ETA-123-PROPERTY",
+   "ETA-123-REGISTRANT",
+   "ETA-123-SERVICE",
+   "ETA-123-SUPPLY",
+   "ETA-123-TAX",
+   "ETA-259-PROVRATE"
   ]
  },
  {
@@ -3793,7 +4065,9 @@
   "defLinks": [
    "ETA-123-DEF-CREDIT-NOTE",
    "ETA-123-DEF-DEBIT-NOTE",
-   "ETA-123-DEF-MUNICIPALITY"
+   "ETA-123-DEF-MUNICIPALITY",
+   "ETA-123-PERSON",
+   "ETA-123-TAX"
   ]
  },
  {
@@ -3814,7 +4088,9 @@
    "ETA-259-CHARITY",
    "ETA-259-2",
    "ETA-123-FISCAL-YEAR",
-   "ETA-123-DEF-PUBLIC-SERVICE-BODY"
+   "ETA-123-DEF-PUBLIC-SERVICE-BODY",
+   "ETA-123-PERSON",
+   "ETA-123-REGISTRANT"
   ]
  },
  {
@@ -3836,7 +4112,13 @@
   "defLinks": [
    "ETA-259-CLAIM",
    "ETA-259-CHARITY",
-   "ETA-123-DEF-IMPORT"
+   "ETA-123-DEF-IMPORT",
+   "ETA-123-PARTICIPATING-PROV",
+   "ETA-123-PERSON",
+   "ETA-123-PROPERTY",
+   "ETA-123-SERVICE",
+   "ETA-123-SUPPLY",
+   "ETA-123-TAX"
   ]
  },
  {
@@ -3865,7 +4147,11 @@
   "defLinks": [
    "ETA-259-TAX-CHARGED",
    "ETA-123-DEF-CREDIT-NOTE",
-   "ETA-123-DEF-DEBIT-NOTE"
+   "ETA-123-DEF-DEBIT-NOTE",
+   "ETA-123-PERSON",
+   "ETA-123-PROPERTY",
+   "ETA-123-SERVICE",
+   "ETA-123-TAX"
   ]
  },
  {
@@ -3885,7 +4171,9 @@
   "defLinks": [
    "ETA-259-NCT",
    "ETA-259-PROVRATE",
-   "ETA-259-SELECTED"
+   "ETA-259-SELECTED",
+   "ETA-123-PERSON",
+   "ETA-123-TAX"
   ]
  },
  {
@@ -3903,7 +4191,9 @@
   "formula": null,
   "amounts": [],
   "defLinks": [
-   "ETA-259-NCT"
+   "ETA-259-NCT",
+   "ETA-123-PERSON",
+   "ETA-123-TAX"
   ]
  },
  {
@@ -3944,7 +4234,19 @@
    "ETA-259-2",
    "ETA-259-CHARITY",
    "ETA-123-DEF-PUBLIC-INSTITUTION",
-   "ETA-123-DEF-PUBLIC-SERVICE-BODY"
+   "ETA-123-DEF-PUBLIC-SERVICE-BODY",
+   "ETA-123-DEF-HOSPITAL-AUTHORITY",
+   "ETA-123-NEW-HVAT-SYSTEM",
+   "ETA-123-PARTICIPATING-PROV",
+   "ETA-123-PERSON",
+   "ETA-123-PRESCRIBED",
+   "ETA-123-PROPERTY",
+   "ETA-123-SERVICE",
+   "ETA-123-TAX",
+   "ETA-259-EXTERNAL",
+   "ETA-259-FEDRATE",
+   "ETA-259-OP",
+   "ETA-259-PROVRATE"
   ]
  },
  {
@@ -4048,7 +4350,16 @@
    "ETA-259-HOME",
    "ETA-123-DEF-MUNICIPALITY",
    "ETA-123-DEF-PUBLIC-INSTITUTION",
-   "ETA-123-DEF-PUBLIC-SERVICE-BODY"
+   "ETA-123-DEF-PUBLIC-SERVICE-BODY",
+   "ETA-123-DEF-HOSPITAL-AUTHORITY",
+   "ETA-123-PARTICIPATING-PROV",
+   "ETA-123-PERSON",
+   "ETA-123-PRESCRIBED",
+   "ETA-123-PROPERTY",
+   "ETA-123-SERVICE",
+   "ETA-123-TAX",
+   "ETA-259-EXTERNAL",
+   "ETA-259-OP"
   ]
  },
  {
@@ -4091,7 +4402,20 @@
    ]
   },
   "amounts": [],
-  "defLinks": []
+  "defLinks": [
+   "ETA-123-EXEMPT-SUPPLY",
+   "ETA-123-IMPROVEMENT",
+   "ETA-123-INDIVIDUAL",
+   "ETA-123-MINISTER",
+   "ETA-123-PARTICIPATING-PROV",
+   "ETA-123-PERSON",
+   "ETA-123-PROPERTY",
+   "ETA-123-RES-COMPLEX",
+   "ETA-123-RES-UNIT",
+   "ETA-123-SERVICE",
+   "ETA-123-SUPPLY",
+   "ETA-123-TAX"
+  ]
  },
  {
   "id": "ETA-256.1-2",
@@ -4105,7 +4429,11 @@
   "quote": "on or before the day that is two years after the particular day",
   "formula": null,
   "amounts": [],
-  "defLinks": []
+  "defLinks": [
+   "ETA-123-PERSON",
+   "ETA-123-PROPERTY",
+   "ETA-123-SUPPLY"
+  ]
  },
  {
   "id": "ETA-256.2-FIRST",
@@ -4121,7 +4449,9 @@
   "amounts": [],
   "defLinks": [
    "ETA-123-DEF-SUBSTANTIAL-RENOVATION",
-   "ETA-123-DEF-MULTIPLE-UNIT-RESIDENTIAL-COMPLEX"
+   "ETA-123-DEF-MULTIPLE-UNIT-RESIDENTIAL-COMPLEX",
+   "ETA-123-RES-COMPLEX",
+   "ETA-123-RES-UNIT"
   ]
  },
  {
@@ -4136,7 +4466,10 @@
   "quote": "the total square metres of floor space occupied by all of the residential units",
   "formula": null,
   "amounts": [],
-  "defLinks": []
+  "defLinks": [
+   "ETA-123-RES-COMPLEX",
+   "ETA-123-RES-UNIT"
+  ]
  },
  {
   "id": "ETA-256.2-CONTENT",
@@ -4152,7 +4485,9 @@
   "amounts": [],
   "defLinks": [
    "ETA-123-BASIC-A",
-   "ETA-123-BASIC-B"
+   "ETA-123-BASIC-B",
+   "ETA-123-PROPERTY",
+   "ETA-123-TAX"
   ]
  },
  {
@@ -4183,7 +4518,10 @@
   "quote": "private kitchen facilities, a private bath and a private living area",
   "formula": null,
   "amounts": [],
-  "defLinks": []
+  "defLinks": [
+   "ETA-123-INDIVIDUAL",
+   "ETA-123-RES-UNIT"
+  ]
  },
  {
   "id": "ETA-256.2-UNIT",
@@ -4206,7 +4544,17 @@
    "ETA-256.2-SELF",
    "ETA-256.2-FIRST",
    "ETA-256.2-REL",
-   "ETA-126-1"
+   "ETA-126-1",
+   "ETA-123-INDIVIDUAL",
+   "ETA-123-PERSON",
+   "ETA-123-PRESCRIBED",
+   "ETA-123-PROPERTY",
+   "ETA-123-RECIPIENT",
+   "ETA-123-RES-COMPLEX",
+   "ETA-123-RES-UNIT",
+   "ETA-123-SALE",
+   "ETA-123-SERVICE",
+   "ETA-123-SUPPLY"
   ]
  },
  {
@@ -4239,7 +4587,12 @@
    "ETA-256.2-UNIT",
    "ETA-123-DEF-PUBLIC-COLLEGE",
    "ETA-123-DEF-SCHOOL-AUTHORITY",
-   "ETA-123-DEF-UNIVERSITY"
+   "ETA-123-DEF-UNIVERSITY",
+   "ETA-123-PERSON",
+   "ETA-123-PRESCRIBED",
+   "ETA-123-PROPERTY",
+   "ETA-123-RES-COMPLEX",
+   "ETA-123-TAXABLE-SUPPLY"
   ]
  },
  {
@@ -4265,7 +4618,13 @@
   "quote": "is deemed not to be a cooperative housing corporation",
   "formula": null,
   "amounts": [],
-  "defLinks": []
+  "defLinks": [
+   "ETA-123-DEF-COOPERATIVE-HOUSING-CORPORATION",
+   "ETA-123-PERSON",
+   "ETA-123-PRESCRIBED",
+   "ETA-123-PROPERTY",
+   "ETA-123-TAXABLE-SUPPLY"
+  ]
  },
  {
   "id": "ETA-256.2-3",
@@ -4277,7 +4636,8 @@
   "conditions": [
    "A non-cooperative non-builder buys the complex or interest by taxable sale from another person, or a builder leases residential possession or use of a unit causing a s. 191 deemed sale and purchase of the complex/addition. The complex/addition is or includes a qualifying unit. There is no input tax credit entitlement on the actual or deemed purchase.",
    "For single-unit complexes and condos taxShare is one and unitValue is unit FMV at the statutory time. Otherwise taxShare is unit floor share and unitValue is that share times complex/addition FMV.",
-   "federalTax165_1 is federal 165(1) tax on the actual or deemed purchase."
+   "federalTax165_1 is federal 165(1) tax on the actual or deemed purchase.",
+   "Use gross federalTax165_1, never a previously reduced base. For 256.2(6.1) set entitledBefore and entitledAfter to 1 for entitlement to this particular rebate, otherwise 0, respectively immediately after the last amendment assented to before February 26, 2008 and immediately after assent to the Budget Implementation Act, 2008. Supply samePersonTransitionRebates as the sum under ss. 256.3–256.77 payable to this same person on this same complex, interest or addition only. Exclude other payees and other property. Reduce the tax once, before the unit calculation, only on a 0 to 1 change."
   ],
   "overrides": [
    {
@@ -4356,7 +4716,35 @@
            "rate": [
             "36/100",
             {
-             "var": "federalTax165_1"
+             "sub": [
+              {
+               "var": "federalTax165_1"
+              },
+              {
+               "mul": [
+                {
+                 "mul": [
+                  {
+                   "sub": [
+                    {
+                     "lit": "1"
+                    },
+                    {
+                     "var": "entitledBefore"
+                    }
+                   ]
+                  },
+                  {
+                   "var": "entitledAfter"
+                  }
+                 ]
+                },
+                {
+                 "var": "samePersonTransitionRebates"
+                }
+               ]
+              }
+             ]
             }
            ]
           },
@@ -4398,7 +4786,21 @@
    "ETA-256.2-UNIT",
    "ETA-256.2-AREA",
    "ETA-123-BUILDER",
-   "ETA-123-TAX"
+   "ETA-123-TAX",
+   "ETA-123-DEF-COOPERATIVE-HOUSING-CORPORATION",
+   "ETA-123-DEF-FAIR-MARKET-VALUE",
+   "ETA-123-DEF-SINGLE-UNIT-RESIDENTIAL-COMPLEX",
+   "ETA-123-INDIVIDUAL",
+   "ETA-123-MINISTER",
+   "ETA-123-PERSON",
+   "ETA-123-RECIPIENT",
+   "ETA-123-RES-COMPLEX",
+   "ETA-123-RES-CONDO-UNIT",
+   "ETA-123-RES-UNIT",
+   "ETA-123-SALE",
+   "ETA-123-SUPPLIER",
+   "ETA-123-TAXABLE-SUPPLY",
+   "ETA-256.2-6.1"
   ]
  },
  {
@@ -4419,7 +4821,14 @@
   "amounts": [],
   "defLinks": [
    "ETA-123-BUILDER",
-   "ETA-123-DEF-SUBSTANTIAL-RENOVATION"
+   "ETA-123-DEF-SUBSTANTIAL-RENOVATION",
+   "ETA-123-PERSON",
+   "ETA-123-PRESCRIBED",
+   "ETA-123-PROPERTY",
+   "ETA-123-REAL-PROPERTY",
+   "ETA-123-RES-COMPLEX",
+   "ETA-123-SALE",
+   "ETA-123-TAXABLE-SUPPLY"
   ]
  },
  {
@@ -4445,7 +4854,8 @@
   "amounts": [],
   "defLinks": [
    "ETA-256.2-AREA",
-   "ETA-123-TAX"
+   "ETA-123-TAX",
+   "ETA-123-SUPPLIER"
   ]
  },
  {
@@ -4464,7 +4874,14 @@
    "ETA-123-BUILDER",
    "ETA-123-DEF-PUBLIC-COLLEGE",
    "ETA-123-DEF-SCHOOL-AUTHORITY",
-   "ETA-123-DEF-UNIVERSITY"
+   "ETA-123-DEF-UNIVERSITY",
+   "ETA-123-DEF-SUBSTANTIAL-RENOVATION",
+   "ETA-123-PRESCRIBED",
+   "ETA-123-PROPERTY",
+   "ETA-123-RES-COMPLEX",
+   "ETA-123-RES-UNIT",
+   "ETA-123-SALE",
+   "ETA-123-TAXABLE-SUPPLY"
   ]
  },
  {
@@ -4526,7 +4943,13 @@
   "amounts": [],
   "defLinks": [
    "ETA-256.2-AREA",
-   "ETA-256.2-CONTENT"
+   "ETA-256.2-CONTENT",
+   "ETA-123-BUILDER",
+   "ETA-123-DEF-SUBSTANTIAL-RENOVATION",
+   "ETA-123-PERSON",
+   "ETA-123-RES-COMPLEX",
+   "ETA-123-RES-UNIT",
+   "ETA-123-TAXABLE-SUPPLY"
   ]
  },
  {
@@ -4538,7 +4961,8 @@
   "statement": "Use only subsection 165(1) tax deemed paid at the particular time for federalTax165_1. Sum the per-unit ordinary calculation less the buyer's entitlements under both 254.1(2) and (2.1). Under s. 125 count each negative result after both deductions as zero before summing.",
   "conditions": [
    "A non-cooperative builder makes an exempt building sale under Schedule V Part I 5.1 and an exempt lease or assignment of land under s. 7 with continuous use/possession for at least twenty years or a purchase option. Section 191 produces a deemed taxable sale/purchase and tax paid. No input credit entitlement. For a multiple unit complex/addition at least one qualifying unit exists at that time; sum only qualifying units. For an exempt single-unit or condo sale the buyer qualifies under 254.1(2).",
-   "For single-unit complexes and condos taxShare is one and unitValue is unit FMV at the statutory time. Otherwise taxShare is unit floor share and unitValue is that share times complex/addition FMV."
+   "For single-unit complexes and condos taxShare is one and unitValue is unit FMV at the statutory time. Otherwise taxShare is unit floor share and unitValue is that share times complex/addition FMV.",
+   "Use gross federalTax165_1, never a previously reduced base. For 256.2(6.1) set entitledBefore and entitledAfter to 1 for entitlement to this particular rebate, otherwise 0, respectively immediately after the last amendment assented to before February 26, 2008 and immediately after assent to the Budget Implementation Act, 2008. Supply samePersonTransitionRebates as the sum under ss. 256.3–256.77 payable to this same person on this same complex, interest or addition only. Exclude other payees and other property. Reduce the tax once, before the unit calculation, only on a 0 to 1 change."
   ],
   "overrides": [
    {
@@ -4586,119 +5010,35 @@
            "rate": [
             "36/100",
             {
-             "var": "federalTax165_1"
-            }
-           ]
-          },
-          {
-           "var": "taxShare"
-          }
-         ]
-        }
-       ]
-      },
-      {
-       "rate": [
-        "1/100000",
-        {
-         "sub": [
-          {
-           "lit": "450000"
-          },
-          {
-           "greater": [
-            {
-             "lit": "350000"
-            },
-            {
-             "var": "unitValue"
-            }
-           ]
-          }
-         ]
-        }
-       ]
-      }
-     ]
-    },
-    {
-     "add": [
-      {
-       "var": "ordinaryEntitlement"
-      },
-      {
-       "var": "extraEntitlement"
-      }
-     ]
-    }
-   ]
-  },
-  "amounts": [],
-  "defLinks": [
-   "ETA-256.2-UNIT",
-   "ETA-256.2-AREA",
-   "ETA-123-BUILDER",
-   "ETA-123-TAX"
-  ]
- },
- {
-  "id": "ETA-256.2-5",
-  "provision": "256.2(5)",
-  "section": "256.2",
-  "kind": "duty",
-  "actor": "the Minister",
-  "statement": "For federalTax165_1 use only subsection 165(1) tax payable on the purchase or deemed paid on the deemed purchase. For the qualifying unit pay the per-unit amount less the recipient's 255(2) and (2.1) entitlements. Under s. 125 count a negative result after both deductions as zero.",
-  "conditions": [
-   "The cooperative buys a complex or interest by taxable sale as non-builder, or leases as builder under Schedule V Part I s. 6 causing a 191 deemed sale/purchase and tax payment. No input credit entitlement. The cooperative first gives post-construction/last substantial renovation occupancy under a s. 6 exempt supply when the unit qualifies.",
-   "For taxShare use one for a single unit complex only; otherwise use the floor share. For unitValue use own FMV for single units and condos, otherwise floor share times complex FMV, at first tax payable or deemed payment."
-  ],
-  "overrides": [
-   {
-    "kind": "subjectTo",
-    "target": "256.2(7)",
-    "words": "subject to subsections (7) and (8)",
-    "note": "",
-    "targetEncoded": true
-   },
-   {
-    "kind": "subjectTo",
-    "target": "256.2(8)",
-    "words": "subject to subsections (7) and (8)",
-    "note": "",
-    "targetEncoded": false
-   },
-   {
-    "kind": "subjectTo",
-    "target": "256.2(8)(a)",
-    "words": "subject to subsections (7) and (8)",
-    "note": "Encoded subdivision of the cited parent.",
-    "targetEncoded": true
-   },
-   {
-    "kind": "subjectTo",
-    "target": "256.2(8)(b)",
-    "words": "subject to subsections (7) and (8)",
-    "note": "Encoded subdivision of the cited parent.",
-    "targetEncoded": true
-   }
-  ],
-  "quote": "the cooperative first gives occupancy of the unit",
-  "formula": {
-   "excess": [
-    {
-     "mul": [
-      {
-       "lesser": [
-        {
-         "lit": "6300"
-        },
-        {
-         "mul": [
-          {
-           "rate": [
-            "36/100",
-            {
-             "var": "federalTax165_1"
+             "sub": [
+              {
+               "var": "federalTax165_1"
+              },
+              {
+               "mul": [
+                {
+                 "mul": [
+                  {
+                   "sub": [
+                    {
+                     "lit": "1"
+                    },
+                    {
+                     "var": "entitledBefore"
+                    }
+                   ]
+                  },
+                  {
+                   "var": "entitledAfter"
+                  }
+                 ]
+                },
+                {
+                 "var": "samePersonTransitionRebates"
+                }
+               ]
+              }
+             ]
             }
            ]
           },
@@ -4751,7 +5091,175 @@
    "ETA-256.2-AREA",
    "ETA-123-BUILDER",
    "ETA-123-TAX",
-   "ETA-123-DEF-SUBSTANTIAL-RENOVATION"
+   "ETA-123-DEF-COOPERATIVE-HOUSING-CORPORATION",
+   "ETA-123-DEF-FAIR-MARKET-VALUE",
+   "ETA-123-DEF-SINGLE-UNIT-RESIDENTIAL-COMPLEX",
+   "ETA-123-EXEMPT-SUPPLY",
+   "ETA-123-MINISTER",
+   "ETA-123-PERSON",
+   "ETA-123-RECIPIENT",
+   "ETA-123-RES-COMPLEX",
+   "ETA-123-RES-CONDO-UNIT",
+   "ETA-123-RES-UNIT",
+   "ETA-123-SALE",
+   "ETA-123-TAXABLE-SUPPLY",
+   "ETA-256.2-6.1"
+  ]
+ },
+ {
+  "id": "ETA-256.2-5",
+  "provision": "256.2(5)",
+  "section": "256.2",
+  "kind": "duty",
+  "actor": "the Minister",
+  "statement": "For federalTax165_1 use only subsection 165(1) tax payable on the purchase or deemed paid on the deemed purchase. For the qualifying unit pay the per-unit amount less the recipient's 255(2) and (2.1) entitlements. Under s. 125 count a negative result after both deductions as zero.",
+  "conditions": [
+   "The cooperative buys a complex or interest by taxable sale as non-builder, or leases as builder under Schedule V Part I s. 6 causing a 191 deemed sale/purchase and tax payment. No input credit entitlement. The cooperative first gives post-construction/last substantial renovation occupancy under a s. 6 exempt supply when the unit qualifies.",
+   "For taxShare use one for a single unit complex only; otherwise use the floor share. For unitValue use own FMV for single units and condos, otherwise floor share times complex FMV, at first tax payable or deemed payment.",
+   "Use gross federalTax165_1, never a previously reduced base. For 256.2(6.1) set entitledBefore and entitledAfter to 1 for entitlement to this particular rebate, otherwise 0, respectively immediately after the last amendment assented to before February 26, 2008 and immediately after assent to the Budget Implementation Act, 2008. Supply samePersonTransitionRebates as the sum under ss. 256.3–256.77 payable to this same person on this same complex, interest or addition only. Exclude other payees and other property. Reduce the tax once, before the unit calculation, only on a 0 to 1 change."
+  ],
+  "overrides": [
+   {
+    "kind": "subjectTo",
+    "target": "256.2(7)",
+    "words": "subject to subsections (7) and (8)",
+    "note": "",
+    "targetEncoded": true
+   },
+   {
+    "kind": "subjectTo",
+    "target": "256.2(8)",
+    "words": "subject to subsections (7) and (8)",
+    "note": "",
+    "targetEncoded": false
+   },
+   {
+    "kind": "subjectTo",
+    "target": "256.2(8)(a)",
+    "words": "subject to subsections (7) and (8)",
+    "note": "Encoded subdivision of the cited parent.",
+    "targetEncoded": true
+   },
+   {
+    "kind": "subjectTo",
+    "target": "256.2(8)(b)",
+    "words": "subject to subsections (7) and (8)",
+    "note": "Encoded subdivision of the cited parent.",
+    "targetEncoded": true
+   }
+  ],
+  "quote": "the cooperative first gives occupancy of the unit",
+  "formula": {
+   "excess": [
+    {
+     "mul": [
+      {
+       "lesser": [
+        {
+         "lit": "6300"
+        },
+        {
+         "mul": [
+          {
+           "rate": [
+            "36/100",
+            {
+             "sub": [
+              {
+               "var": "federalTax165_1"
+              },
+              {
+               "mul": [
+                {
+                 "mul": [
+                  {
+                   "sub": [
+                    {
+                     "lit": "1"
+                    },
+                    {
+                     "var": "entitledBefore"
+                    }
+                   ]
+                  },
+                  {
+                   "var": "entitledAfter"
+                  }
+                 ]
+                },
+                {
+                 "var": "samePersonTransitionRebates"
+                }
+               ]
+              }
+             ]
+            }
+           ]
+          },
+          {
+           "var": "taxShare"
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "rate": [
+        "1/100000",
+        {
+         "sub": [
+          {
+           "lit": "450000"
+          },
+          {
+           "greater": [
+            {
+             "lit": "350000"
+            },
+            {
+             "var": "unitValue"
+            }
+           ]
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "add": [
+      {
+       "var": "ordinaryEntitlement"
+      },
+      {
+       "var": "extraEntitlement"
+      }
+     ]
+    }
+   ]
+  },
+  "amounts": [],
+  "defLinks": [
+   "ETA-256.2-UNIT",
+   "ETA-256.2-AREA",
+   "ETA-123-BUILDER",
+   "ETA-123-TAX",
+   "ETA-123-DEF-SUBSTANTIAL-RENOVATION",
+   "ETA-123-DEF-COOPERATIVE-HOUSING-CORPORATION",
+   "ETA-123-DEF-FAIR-MARKET-VALUE",
+   "ETA-123-DEF-SINGLE-UNIT-RESIDENTIAL-COMPLEX",
+   "ETA-123-EXEMPT-SUPPLY",
+   "ETA-123-MINISTER",
+   "ETA-123-PERSON",
+   "ETA-123-RECIPIENT",
+   "ETA-123-RES-COMPLEX",
+   "ETA-123-RES-CONDO-UNIT",
+   "ETA-123-RES-UNIT",
+   "ETA-123-SALE",
+   "ETA-123-SUPPLIER",
+   "ETA-123-TAXABLE-SUPPLY",
+   "ETA-256.2-6.1"
   ]
  },
  {
@@ -4841,7 +5349,16 @@
   "defLinks": [
    "ETA-256.2-CONTENT",
    "ETA-123-DEF-TRAILER-PARK",
-   "ETA-123-DEF-RESIDENTIAL-TRAILER-PARK"
+   "ETA-123-DEF-RESIDENTIAL-TRAILER-PARK",
+   "ETA-123-DEF-FAIR-MARKET-VALUE",
+   "ETA-123-EXEMPT-SUPPLY",
+   "ETA-123-INDIVIDUAL",
+   "ETA-123-MINISTER",
+   "ETA-123-PERSON",
+   "ETA-123-RES-UNIT",
+   "ETA-123-SALE",
+   "ETA-123-TAX",
+   "ETA-123-TAXABLE-SUPPLY"
   ]
  },
  {
@@ -4850,23 +5367,48 @@
   "section": "256.2",
   "kind": "definition",
   "actor": "the Act",
-  "statement": "Subtract all 256.3–256.77 rebates payable on the complex, interest or addition from the 165(1) tax base for (3)–(5) where the person lacked entitlement under the last pre-February 26, 2008 assented amendment but qualified immediately after assent to the Budget Implementation Act, 2008.",
-  "conditions": [],
+  "statement": "Subtract all 256.3–256.77 rebates payable to that same person on the complex, interest or addition from the 165(1) tax base for (3)–(5) where the person lacked entitlement under the last pre-February 26, 2008 assented amendment but qualified immediately after assent to the Budget Implementation Act, 2008.",
+  "conditions": [
+   "Use gross federalTax165_1, never a previously reduced base. For 256.2(6.1) set entitledBefore and entitledAfter to 1 for entitlement to this particular rebate, otherwise 0, respectively immediately after the last amendment assented to before February 26, 2008 and immediately after assent to the Budget Implementation Act, 2008. Supply samePersonTransitionRebates as the sum under ss. 256.3–256.77 payable to this same person on this same complex, interest or addition only. Exclude other payees and other property. Reduce the tax once, before the unit calculation, only on a 0 to 1 change."
+  ],
   "overrides": [],
   "quote": "shall be reduced by the total of all rebates payable",
   "formula": {
    "sub": [
     {
-     "var": "taxPaid"
+     "var": "federalTax165_1"
     },
     {
-     "var": "transitionRebates"
+     "mul": [
+      {
+       "mul": [
+        {
+         "sub": [
+          {
+           "lit": "1"
+          },
+          {
+           "var": "entitledBefore"
+          }
+         ]
+        },
+        {
+         "var": "entitledAfter"
+        }
+       ]
+      },
+      {
+       "var": "samePersonTransitionRebates"
+      }
+     ]
     }
    ]
   },
   "amounts": [],
   "defLinks": [
-   "ETA-123-TAX"
+   "ETA-123-TAX",
+   "ETA-123-PERSON",
+   "ETA-123-RES-COMPLEX"
   ]
  },
  {
@@ -4884,7 +5426,15 @@
   "quote": "files an application for the rebate within two years after",
   "formula": null,
   "amounts": [],
-  "defLinks": []
+  "defLinks": [
+   "ETA-123-EXEMPT-SUPPLY",
+   "ETA-123-PERSON",
+   "ETA-123-REPORTING-PERIOD",
+   "ETA-123-RES-COMPLEX",
+   "ETA-123-SUPPLY",
+   "ETA-123-TAX",
+   "ETA-123-TAXABLE-SUPPLY"
+  ]
  },
  {
   "id": "ETA-256.2-8-A",
@@ -4908,7 +5458,8 @@
   "amounts": [],
   "defLinks": [
    "ETA-256.2-UNIT",
-   "ETA-123-DEF-MULTIPLE-UNIT-RESIDENTIAL-COMPLEX"
+   "ETA-123-DEF-MULTIPLE-UNIT-RESIDENTIAL-COMPLEX",
+   "ETA-123-RES-UNIT"
   ]
  },
  {
@@ -4947,7 +5498,10 @@
   "amounts": [],
   "defLinks": [
    "ETA-256.2-SELF",
-   "ETA-123-DEF-MULTIPLE-UNIT-RESIDENTIAL-COMPLEX"
+   "ETA-123-DEF-MULTIPLE-UNIT-RESIDENTIAL-COMPLEX",
+   "ETA-123-DEF-SINGLE-UNIT-RESIDENTIAL-COMPLEX",
+   "ETA-123-RES-COMPLEX",
+   "ETA-123-RES-UNIT"
   ]
  },
  {
@@ -4962,7 +5516,10 @@
   "quote": "all or part of the tax included in determining the rebate",
   "formula": null,
   "amounts": [],
-  "defLinks": []
+  "defLinks": [
+   "ETA-123-PERSON",
+   "ETA-123-TAX"
+  ]
  },
  {
   "id": "ETA-256.2-9.1",
@@ -4985,7 +5542,10 @@
   "formula": null,
   "amounts": [],
   "defLinks": [
-   "ETA-123-DEF-PUBLIC-SERVICE-BODY"
+   "ETA-123-DEF-PUBLIC-SERVICE-BODY",
+   "ETA-123-PERSON",
+   "ETA-123-SUPPLIER",
+   "ETA-123-TAX"
   ]
  },
  {
@@ -5006,7 +5566,13 @@
   "defLinks": [
    "ETA-256.2-REL",
    "ETA-256.2-UNIT",
-   "ETA-123-PRESCRIBED"
+   "ETA-123-PRESCRIBED",
+   "ETA-123-DEF-SUBSTANTIAL-RENOVATION",
+   "ETA-123-PERSON",
+   "ETA-123-RES-COMPLEX",
+   "ETA-123-RES-UNIT",
+   "ETA-123-SALE",
+   "ETA-123-SUPPLY"
   ]
  },
  {
@@ -5025,7 +5591,13 @@
    "ETA-259-MEDFUND",
    "ETA-259-FACSUP",
    "ETA-259-HOME",
-   "ETA-123-DEF-FINANCIAL-SERVICE"
+   "ETA-123-DEF-FINANCIAL-SERVICE",
+   "ETA-123-EXEMPT-SUPPLY",
+   "ETA-123-PRESCRIBED",
+   "ETA-123-PROPERTY",
+   "ETA-123-SERVICE",
+   "ETA-123-SUPPLIER",
+   "ETA-123-SUPPLY"
   ]
  },
  {
@@ -5091,7 +5663,14 @@
    "ETA-259-MEDFUND",
    "ETA-259-MIDWIFE",
    "ETA-259-PHYS",
-   "ETA-259-2.1"
+   "ETA-259-2.1",
+   "ETA-123-EXEMPT-SUPPLY",
+   "ETA-123-INDIVIDUAL",
+   "ETA-123-PERSON",
+   "ETA-123-PRESCRIBED",
+   "ETA-123-PROPERTY",
+   "ETA-123-SERVICE",
+   "ETA-123-SUPPLIER"
   ]
  },
  {
@@ -5112,7 +5691,15 @@
   "defLinks": [
    "ETA-259-FACSUP",
    "ETA-259-MEDFUND",
-   "ETA-259-PHYS"
+   "ETA-259-PHYS",
+   "ETA-123-EXEMPT-SUPPLY",
+   "ETA-123-INDIVIDUAL",
+   "ETA-123-PERSON",
+   "ETA-123-PRESCRIBED",
+   "ETA-123-PROPERTY",
+   "ETA-123-SERVICE",
+   "ETA-123-SUPPLIER",
+   "ETA-259-2.1"
   ]
  },
  {
@@ -5134,7 +5721,14 @@
    "ETA-123-FISCAL-YEAR",
    "ETA-123-DEF-GOVERNMENT",
    "ETA-123-DEF-PUBLIC-INSTITUTION",
-   "ETA-123-DEF-MONEY"
+   "ETA-123-DEF-MONEY",
+   "ETA-123-CONSIDERATION",
+   "ETA-123-PERSON",
+   "ETA-123-SERVICE",
+   "ETA-123-SUPPLIER",
+   "ETA-123-SUPPLY",
+   "ETA-259-2",
+   "ETA-259-CHARITY"
   ]
  },
  {
@@ -5149,7 +5743,10 @@
   "quote": "to practise the profession of midwifery",
   "formula": null,
   "amounts": [],
-  "defLinks": []
+  "defLinks": [
+   "ETA-123-PERSON",
+   "ETA-123-PROVINCE"
+  ]
  },
  {
   "id": "ETA-259-MUNI",
@@ -5164,7 +5761,10 @@
   "formula": null,
   "amounts": [],
   "defLinks": [
-   "ETA-123-DEF-MUNICIPALITY"
+   "ETA-123-DEF-MUNICIPALITY",
+   "ETA-123-MINISTER",
+   "ETA-123-PERSON",
+   "ETA-123-SERVICE"
   ]
  },
  {
@@ -5179,7 +5779,10 @@
   "quote": "to practise the profession of medicine",
   "formula": null,
   "amounts": [],
-  "defLinks": []
+  "defLinks": [
+   "ETA-123-PERSON",
+   "ETA-123-PROVINCE"
+  ]
  },
  {
   "id": "ETA-259-QUALFUND",
@@ -5201,7 +5804,15 @@
    "ETA-123-FISCAL-YEAR",
    "ETA-123-DEF-GOVERNMENT",
    "ETA-123-DEF-PUBLIC-INSTITUTION",
-   "ETA-123-DEF-MONEY"
+   "ETA-123-DEF-MONEY",
+   "ETA-123-CONSIDERATION",
+   "ETA-123-EXEMPT-SUPPLY",
+   "ETA-123-PERSON",
+   "ETA-123-PROPERTY",
+   "ETA-123-SERVICE",
+   "ETA-123-SUPPLY",
+   "ETA-259-2",
+   "ETA-259-CHARITY"
   ]
  },
  {
@@ -5230,7 +5841,13 @@
   "quote": "a taxable supply that the person is deemed under subsection 211(4) to have made after December 30, 2004",
   "formula": null,
   "amounts": [],
-  "defLinks": []
+  "defLinks": [
+   "ETA-123-PERSON",
+   "ETA-123-PROPERTY",
+   "ETA-123-SALE",
+   "ETA-123-SUPPLY",
+   "ETA-123-TAXABLE-SUPPLY"
+  ]
  },
  {
   "id": "ETA-259-2.1",
@@ -5247,7 +5864,9 @@
   "defLinks": [
    "ETA-259-FACSUP",
    "ETA-259-QUALFUND",
-   "ETA-123-FISCAL-YEAR"
+   "ETA-123-FISCAL-YEAR",
+   "ETA-123-PROVINCE",
+   "ETA-123-SERVICE"
   ]
  },
  {
@@ -5265,7 +5884,14 @@
   },
   "amounts": [],
   "defLinks": [
-   "ETA-123-PRESCRIBED"
+   "ETA-123-PRESCRIBED",
+   "ETA-123-DEF-GOVERNMENT",
+   "ETA-123-HARMONIZATION-AGMT",
+   "ETA-123-MINISTER",
+   "ETA-123-NEW-HVAT-SYSTEM",
+   "ETA-123-PARTICIPATING-PROV",
+   "ETA-123-PERSON",
+   "ETA-123-PROPERTY"
   ]
  },
  {
@@ -5280,7 +5906,10 @@
   "quote": "within the prescribed time",
   "formula": null,
   "amounts": [],
-  "defLinks": []
+  "defLinks": [
+   "ETA-123-PERSON",
+   "ETA-123-PRESCRIBED"
+  ]
  },
  {
   "id": "ETA-256.21-3",
@@ -5302,7 +5931,11 @@
   "quote": "may pay or credit the amount of a rebate",
   "formula": null,
   "amounts": [],
-  "defLinks": []
+  "defLinks": [
+   "ETA-123-INDIVIDUAL",
+   "ETA-123-PERSON",
+   "ETA-123-PRESCRIBED"
+  ]
  },
  {
   "id": "ETA-256.21-4-A",
@@ -5316,7 +5949,12 @@
   "quote": "the person shall transmit the application to the Minister in prescribed manner",
   "formula": null,
   "amounts": [],
-  "defLinks": []
+  "defLinks": [
+   "ETA-123-MINISTER",
+   "ETA-123-PERSON",
+   "ETA-123-PRESCRIBED",
+   "ETA-123-REPORTING-PERIOD"
+  ]
  },
  {
   "id": "ETA-256.21-4-B",
@@ -5352,7 +5990,9 @@
   "quote": "the amount paid or credited exceeds the rebate",
   "formula": null,
   "amounts": [],
-  "defLinks": []
+  "defLinks": [
+   "ETA-123-PERSON"
+  ]
  },
  {
   "id": "ETA-256.21-6",
@@ -5381,7 +6021,12 @@
   "quote": "assign the rebate in prescribed circumstances",
   "formula": null,
   "amounts": [],
-  "defLinks": []
+  "defLinks": [
+   "ETA-123-NEW-HVAT-SYSTEM",
+   "ETA-123-PERSON",
+   "ETA-123-PRESCRIBED",
+   "ETA-123-PROVINCE"
+  ]
  },
  {
   "id": "ETA-256.21-7",
@@ -5396,7 +6041,10 @@
   "formula": null,
   "amounts": [],
   "defLinks": [
-   "ETA-123-DEF-HARMONIZATION-DATE"
+   "ETA-123-DEF-HARMONIZATION-DATE",
+   "ETA-123-MINISTER",
+   "ETA-123-PARTICIPATING-PROV",
+   "ETA-123-PRESCRIBED"
   ]
  },
  {
@@ -5411,7 +6059,9 @@
   "quote": "not binding on Her Majesty in right of Canada",
   "formula": null,
   "amounts": [],
-  "defLinks": []
+  "defLinks": [
+   "ETA-123-MINISTER"
+  ]
  },
  {
   "id": "ETA-256.21-9",
@@ -5425,7 +6075,9 @@
   "quote": "the amount assigned exceeds the rebate",
   "formula": null,
   "amounts": [],
-  "defLinks": []
+  "defLinks": [
+   "ETA-123-PERSON"
+  ]
  },
  {
   "id": "ETA-256.21-10",
@@ -5439,7 +6091,10 @@
   "quote": "The Minister may at any time assess an assignee",
   "formula": null,
   "amounts": [],
-  "defLinks": []
+  "defLinks": [
+   "ETA-123-DEF-ASSESSMENT",
+   "ETA-123-MINISTER"
+  ]
  },
  {
   "id": "ETA-256.3-1",
@@ -5519,7 +6174,8 @@
    "ETA-123-TAX",
    "ETA-123-TAXABLE-SUPPLY",
    "ETA-123-PERSON",
-   "ETA-123-DEF-COOPERATIVE-HOUSING-CORPORATION"
+   "ETA-123-DEF-COOPERATIVE-HOUSING-CORPORATION",
+   "ETA-123-RES-UNIT"
   ]
  },
  {
@@ -5556,7 +6212,8 @@
    "ETA-123-TAX",
    "ETA-123-TAXABLE-SUPPLY",
    "ETA-123-PERSON",
-   "ETA-123-DEF-COOPERATIVE-HOUSING-CORPORATION"
+   "ETA-123-DEF-COOPERATIVE-HOUSING-CORPORATION",
+   "ETA-123-PARTICIPATING-PROV"
   ]
  },
  {
@@ -5593,7 +6250,8 @@
    "ETA-123-TAX",
    "ETA-123-TAXABLE-SUPPLY",
    "ETA-123-PERSON",
-   "ETA-123-DEF-COOPERATIVE-HOUSING-CORPORATION"
+   "ETA-123-DEF-COOPERATIVE-HOUSING-CORPORATION",
+   "ETA-123-PARTICIPATING-PROV"
   ]
  },
  {
@@ -5632,7 +6290,8 @@
    "ETA-123-TAX",
    "ETA-123-TAXABLE-SUPPLY",
    "ETA-123-PERSON",
-   "ETA-123-DEF-COOPERATIVE-HOUSING-CORPORATION"
+   "ETA-123-DEF-COOPERATIVE-HOUSING-CORPORATION",
+   "ETA-123-RES-UNIT"
   ]
  },
  {
@@ -5705,7 +6364,8 @@
    "ETA-123-SUPPLY",
    "ETA-123-TAX",
    "ETA-123-TAXABLE-SUPPLY",
-   "ETA-123-PERSON"
+   "ETA-123-PERSON",
+   "ETA-123-INDIVIDUAL"
   ]
  },
  {
@@ -5720,7 +6380,11 @@
   "quote": "as references to all of those individuals as a group",
   "formula": null,
   "amounts": [],
-  "defLinks": []
+  "defLinks": [
+   "ETA-123-INDIVIDUAL",
+   "ETA-123-RES-COMPLEX",
+   "ETA-123-SUPPLY"
+  ]
  },
  {
   "id": "ETA-256.3-7",
@@ -5734,7 +6398,10 @@
   "quote": "within two years after the day on which ownership of the complex is transferred",
   "formula": null,
   "amounts": [],
-  "defLinks": []
+  "defLinks": [
+   "ETA-123-PERSON",
+   "ETA-123-RES-COMPLEX"
+  ]
  },
  {
   "id": "ETA-259-5.1-E",
@@ -5761,7 +6428,14 @@
   "amounts": [],
   "defLinks": [
    "ETA-259-CLAIM",
-   "ETA-123-DEF-ASSESSMENT"
+   "ETA-123-DEF-ASSESSMENT",
+   "ETA-123-MINISTER",
+   "ETA-123-PERSON",
+   "ETA-123-PROPERTY",
+   "ETA-123-SERVICE",
+   "ETA-123-SUPPLIER",
+   "ETA-123-SUPPLY",
+   "ETA-123-TAX"
   ]
  },
  {
@@ -5789,7 +6463,14 @@
   "amounts": [],
   "defLinks": [
    "ETA-259-CLAIM",
-   "ETA-123-DEF-ASSESSMENT"
+   "ETA-123-DEF-ASSESSMENT",
+   "ETA-123-MINISTER",
+   "ETA-123-PERSON",
+   "ETA-123-PROPERTY",
+   "ETA-123-SERVICE",
+   "ETA-123-SUPPLIER",
+   "ETA-123-SUPPLY",
+   "ETA-123-TAX"
   ]
  },
  {
@@ -5814,7 +6495,16 @@
    "ETA-259-CHARITY",
    "ETA-259-2",
    "ETA-123-DEF-ASSESSMENT",
-   "ETA-123-DEF-PUBLIC-SERVICE-BODY"
+   "ETA-123-DEF-PUBLIC-SERVICE-BODY",
+   "ETA-123-MINISTER",
+   "ETA-123-MONTH",
+   "ETA-123-PERSON",
+   "ETA-123-PROPERTY",
+   "ETA-123-REGISTRANT",
+   "ETA-123-SERVICE",
+   "ETA-123-SUPPLIER",
+   "ETA-123-SUPPLY",
+   "ETA-123-TAX"
   ]
  },
  {
@@ -5834,7 +6524,14 @@
   "amounts": [],
   "defLinks": [
    "ETA-259-CLAIM",
-   "ETA-123-DEF-ASSESSMENT"
+   "ETA-123-DEF-ASSESSMENT",
+   "ETA-123-MINISTER",
+   "ETA-123-PERSON",
+   "ETA-123-PROPERTY",
+   "ETA-123-SERVICE",
+   "ETA-123-SUPPLIER",
+   "ETA-123-SUPPLY",
+   "ETA-123-TAX"
   ]
  },
  {
@@ -5865,7 +6562,8 @@
   "formula": null,
   "amounts": [],
   "defLinks": [
-   "ETA-259-CLAIM"
+   "ETA-259-CLAIM",
+   "ETA-123-PERSON"
   ]
  },
  {
@@ -5892,7 +6590,13 @@
    "ETA-259-PROVRATE",
    "ETA-123-DEF-MUNICIPALITY",
    "ETA-123-DEF-PUBLIC-INSTITUTION",
-   "ETA-123-DEF-PUBLIC-SERVICE-BODY"
+   "ETA-123-DEF-PUBLIC-SERVICE-BODY",
+   "ETA-123-MONTH",
+   "ETA-123-PERSON",
+   "ETA-123-PROPERTY",
+   "ETA-123-REGISTRANT",
+   "ETA-123-SERVICE",
+   "ETA-123-TAX"
   ]
  },
  {
@@ -5908,7 +6612,8 @@
   "formula": null,
   "amounts": [],
   "defLinks": [
-   "ETA-259-CLAIM"
+   "ETA-259-CLAIM",
+   "ETA-123-PERSON"
   ]
  },
  {
@@ -5924,7 +6629,9 @@
   "formula": null,
   "amounts": [],
   "defLinks": [
-   "ETA-259-CLAIM"
+   "ETA-259-CLAIM",
+   "ETA-123-PERSON",
+   "ETA-123-REGISTRANT"
   ]
  },
  {
@@ -5939,7 +6646,10 @@
   "quote": "in accordance with prescribed rules",
   "formula": null,
   "amounts": [],
-  "defLinks": []
+  "defLinks": [
+   "ETA-123-PERSON",
+   "ETA-123-PRESCRIBED"
+  ]
  },
  {
   "id": "ETA-259-13",
@@ -5964,7 +6674,8 @@
   "defLinks": [
    "ETA-259-MUNI",
    "ETA-259-FEDRATE",
-   "ETA-123-DEF-GOVERNMENT"
+   "ETA-123-DEF-GOVERNMENT",
+   "ETA-123-MINISTER"
   ]
  },
  {
@@ -6383,7 +7094,9 @@
   "quote": "only the individual that applied for the rebate under section 254.1",
   "formula": null,
   "amounts": [],
-  "defLinks": []
+  "defLinks": [
+   "ETA-123-INDIVIDUAL"
+  ]
  },
  {
   "id": "ETA-256.4-4",
@@ -6398,7 +7111,10 @@
   "formula": null,
   "amounts": [],
   "defLinks": [
-   "ETA-123-BUILDER"
+   "ETA-123-BUILDER",
+   "ETA-123-PERSON",
+   "ETA-123-RES-COMPLEX",
+   "ETA-123-TAX"
   ]
  },
  {
@@ -6537,7 +7253,9 @@
    "ETA-123-MINISTER",
    "ETA-123-CONSIDERATION",
    "ETA-123-BUILDER",
-   "ETA-123-DEF-SINGLE-UNIT-RESIDENTIAL-COMPLEX"
+   "ETA-123-DEF-SINGLE-UNIT-RESIDENTIAL-COMPLEX",
+   "ETA-123-DEF-FAIR-MARKET-VALUE",
+   "ETA-123-RES-CONDO-UNIT"
   ]
  },
  {
@@ -6676,7 +7394,9 @@
    "ETA-123-MINISTER",
    "ETA-123-CONSIDERATION",
    "ETA-123-BUILDER",
-   "ETA-123-DEF-SINGLE-UNIT-RESIDENTIAL-COMPLEX"
+   "ETA-123-DEF-SINGLE-UNIT-RESIDENTIAL-COMPLEX",
+   "ETA-123-DEF-FAIR-MARKET-VALUE",
+   "ETA-123-RES-CONDO-UNIT"
   ]
  },
  {
@@ -6691,7 +7411,9 @@
   "quote": "as references to all of those individuals as a group",
   "formula": null,
   "amounts": [],
-  "defLinks": []
+  "defLinks": [
+   "ETA-123-INDIVIDUAL"
+  ]
  },
  {
   "id": "ETA-256.5-3",
@@ -6705,7 +7427,10 @@
   "quote": "within two years after the day on which possession of the unit",
   "formula": null,
   "amounts": [],
-  "defLinks": []
+  "defLinks": [
+   "ETA-123-PERSON",
+   "ETA-123-RES-COMPLEX"
+  ]
  },
  {
   "id": "ETA-256.6-2",
@@ -6720,7 +7445,9 @@
   "formula": null,
   "amounts": [],
   "defLinks": [
-   "ETA-123-BUILDER"
+   "ETA-123-BUILDER",
+   "ETA-123-RES-COMPLEX",
+   "ETA-123-TAX"
   ]
  },
  {
@@ -6765,7 +7492,11 @@
    "ETA-259-2",
    "ETA-259-SELECTED",
    "ETA-259-MUNI",
-   "ETA-123-DEF-PUBLIC-SERVICE-BODY"
+   "ETA-123-DEF-PUBLIC-SERVICE-BODY",
+   "ETA-123-PERSON",
+   "ETA-123-PROPERTY",
+   "ETA-123-SERVICE",
+   "ETA-123-SUPPLY"
   ]
  },
  {
@@ -6782,7 +7513,14 @@
   "amounts": [],
   "defLinks": [
    "ETA-123-DEF-IMPORT",
-   "ETA-123-DEF-SMALL-SUPPLIER"
+   "ETA-123-DEF-SMALL-SUPPLIER",
+   "ETA-123-PARTICIPATING-PROV",
+   "ETA-123-PERSON",
+   "ETA-123-PROPERTY",
+   "ETA-123-REGISTRANT",
+   "ETA-123-SERVICE",
+   "ETA-123-SUPPLY",
+   "ETA-123-TAX"
   ]
  },
  {
@@ -6791,8 +7529,9 @@
   "section": "259",
   "kind": "duty",
   "actor": "the Minister",
-  "statement": "Add to the ordinary (4.1) rebate all hypothetical (4)(a) and (b) amounts using federal 0%, provincial 50% and other activities for designated activities in F. Inputs are the ordinary rebate and the sum after these three substitutions.",
+  "statement": "Retain the ordinary (4.1) amount alone when SOR/91-37 s. 5.4(2.1) excludes (4.3). Otherwise add to the ordinary (4.1) rebate all hypothetical (4)(a) and (b) amounts using federal 0%, provincial 50% and other activities for designated activities in F. Inputs are the ordinary rebate and the sum after these three substitutions.",
   "conditions": [
+   "For the new harmonized value-added tax system set additionApplies to 0 for a municipality resident in Newfoundland and Labrador. Subsection (4.3) does not apply there. Test municipality status under 123(1) and the activity-limited extension in 259(1), not designation alone. Set additionApplies to 1 only on the applicable (4.3) branch. Supply ordinaryEntitlement under (4.1) and hypotheticalEntitlement as the substituted subtotal under (e).",
    "A rebate is payable to a Newfoundland-resident selected public service body that is a charity, public institution or qualifying non-profit organization and has other activities.",
    "For a designated municipality other activities are nondesignated activities. For others they are outside local authority duties; operating a public hospital, elementary or secondary school, post-secondary college or technical institute, recognized degree-granting institution or affiliated college or research body; and making ancillary, facility or home medical supplies or operating a qualifying facility for facility supplies."
   ],
@@ -6812,7 +7551,14 @@
      "var": "ordinaryEntitlement"
     },
     {
-     "var": "hypotheticalEntitlement"
+     "mul": [
+      {
+       "var": "additionApplies"
+      },
+      {
+       "var": "hypotheticalEntitlement"
+      }
+     ]
     }
    ]
   },
@@ -6831,7 +7577,11 @@
    "ETA-259-PROVRATE",
    "ETA-123-DEF-MUNICIPALITY",
    "ETA-123-DEF-PUBLIC-INSTITUTION",
-   "ETA-123-DEF-PUBLIC-SERVICE-BODY"
+   "ETA-123-DEF-PUBLIC-SERVICE-BODY",
+   "ETA-123-NEW-HVAT-SYSTEM",
+   "ETA-123-PERSON",
+   "ETA-123-PROPERTY",
+   "ETA-123-SERVICE"
   ]
  },
  {
@@ -6858,7 +7608,11 @@
    "ETA-259-SELECTED",
    "ETA-259-NCT",
    "ETA-259-CLAIM",
-   "ETA-123-DEF-PUBLIC-SERVICE-BODY"
+   "ETA-123-DEF-PUBLIC-SERVICE-BODY",
+   "ETA-123-DEF-IMPORT",
+   "ETA-123-PROPERTY",
+   "ETA-123-SERVICE",
+   "ETA-123-SUPPLY"
   ]
  },
  {
@@ -6876,7 +7630,12 @@
   "defLinks": [
    "ETA-259-SELECTED",
    "ETA-259-NCT",
-   "ETA-259-CLAIM"
+   "ETA-259-CLAIM",
+   "ETA-123-DEF-IMPORT",
+   "ETA-123-PERSON",
+   "ETA-123-PROPERTY",
+   "ETA-123-SERVICE",
+   "ETA-123-SUPPLY"
   ]
  },
  {
@@ -6904,7 +7663,11 @@
    "ETA-259-CLAIM",
    "ETA-259-OP",
    "ETA-259-EXTERNAL",
-   "ETA-123-DEF-HOSPITAL-AUTHORITY"
+   "ETA-123-DEF-HOSPITAL-AUTHORITY",
+   "ETA-123-PERSON",
+   "ETA-123-PROPERTY",
+   "ETA-123-SERVICE",
+   "ETA-123-TAX"
   ]
  },
  {
@@ -6948,7 +7711,11 @@
    "ETA-259-EXTERNAL",
    "ETA-259-SPECSUP",
    "ETA-259-ACTIVITIES",
-   "ETA-123-DEF-HOSPITAL-AUTHORITY"
+   "ETA-123-DEF-HOSPITAL-AUTHORITY",
+   "ETA-123-DEF-FAIR-MARKET-VALUE",
+   "ETA-123-PERSON",
+   "ETA-123-PROPERTY",
+   "ETA-123-SUPPLY"
   ]
  },
  {
@@ -7029,7 +7796,8 @@
    "ETA-123-TAX",
    "ETA-123-TAXABLE-SUPPLY",
    "ETA-123-PERSON",
-   "ETA-123-DEF-COOPERATIVE-HOUSING-CORPORATION"
+   "ETA-123-DEF-COOPERATIVE-HOUSING-CORPORATION",
+   "ETA-123-RES-UNIT"
   ]
  },
  {
@@ -7066,7 +7834,8 @@
    "ETA-123-TAX",
    "ETA-123-TAXABLE-SUPPLY",
    "ETA-123-PERSON",
-   "ETA-123-DEF-COOPERATIVE-HOUSING-CORPORATION"
+   "ETA-123-DEF-COOPERATIVE-HOUSING-CORPORATION",
+   "ETA-123-PARTICIPATING-PROV"
   ]
  },
  {
@@ -7103,7 +7872,8 @@
    "ETA-123-TAX",
    "ETA-123-TAXABLE-SUPPLY",
    "ETA-123-PERSON",
-   "ETA-123-DEF-COOPERATIVE-HOUSING-CORPORATION"
+   "ETA-123-DEF-COOPERATIVE-HOUSING-CORPORATION",
+   "ETA-123-PARTICIPATING-PROV"
   ]
  },
  {
@@ -7142,7 +7912,8 @@
    "ETA-123-TAX",
    "ETA-123-TAXABLE-SUPPLY",
    "ETA-123-PERSON",
-   "ETA-123-DEF-COOPERATIVE-HOUSING-CORPORATION"
+   "ETA-123-DEF-COOPERATIVE-HOUSING-CORPORATION",
+   "ETA-123-RES-UNIT"
   ]
  },
  {
@@ -7215,7 +7986,8 @@
    "ETA-123-SUPPLY",
    "ETA-123-TAX",
    "ETA-123-TAXABLE-SUPPLY",
-   "ETA-123-PERSON"
+   "ETA-123-PERSON",
+   "ETA-123-INDIVIDUAL"
   ]
  },
  {
@@ -7230,7 +8002,11 @@
   "quote": "as references to all of those individuals as a group",
   "formula": null,
   "amounts": [],
-  "defLinks": []
+  "defLinks": [
+   "ETA-123-INDIVIDUAL",
+   "ETA-123-RES-COMPLEX",
+   "ETA-123-SUPPLY"
+  ]
  },
  {
   "id": "ETA-256.7-7",
@@ -7244,7 +8020,10 @@
   "quote": "within two years after the day on which ownership of the complex is transferred",
   "formula": null,
   "amounts": [],
-  "defLinks": []
+  "defLinks": [
+   "ETA-123-PERSON",
+   "ETA-123-RES-COMPLEX"
+  ]
  },
  {
   "id": "ETA-256.71-1-E-PART",
@@ -7662,7 +8441,9 @@
   "quote": "only the individual that applied for the rebate under section 254.1",
   "formula": null,
   "amounts": [],
-  "defLinks": []
+  "defLinks": [
+   "ETA-123-INDIVIDUAL"
+  ]
  },
  {
   "id": "ETA-256.71-4",
@@ -7677,7 +8458,10 @@
   "formula": null,
   "amounts": [],
   "defLinks": [
-   "ETA-123-BUILDER"
+   "ETA-123-BUILDER",
+   "ETA-123-PERSON",
+   "ETA-123-RES-COMPLEX",
+   "ETA-123-TAX"
   ]
  },
  {
@@ -7882,7 +8666,9 @@
   "quote": "as references to all of those individuals as a group",
   "formula": null,
   "amounts": [],
-  "defLinks": []
+  "defLinks": [
+   "ETA-123-INDIVIDUAL"
+  ]
  },
  {
   "id": "ETA-256.72-3",
@@ -7896,7 +8682,10 @@
   "quote": "within two years after the day on which possession of the unit",
   "formula": null,
   "amounts": [],
-  "defLinks": []
+  "defLinks": [
+   "ETA-123-PERSON",
+   "ETA-123-RES-COMPLEX"
+  ]
  },
  {
   "id": "ETA-256.73-1-PART",
@@ -7939,7 +8728,9 @@
    "ETA-123-MINISTER",
    "ETA-123-CONSIDERATION",
    "ETA-123-BUILDER",
-   "ETA-123-DEF-SINGLE-UNIT-RESIDENTIAL-COMPLEX"
+   "ETA-123-DEF-SINGLE-UNIT-RESIDENTIAL-COMPLEX",
+   "ETA-123-DEF-FAIR-MARKET-VALUE",
+   "ETA-123-RES-CONDO-UNIT"
   ]
  },
  {
@@ -7983,7 +8774,9 @@
    "ETA-123-MINISTER",
    "ETA-123-CONSIDERATION",
    "ETA-123-BUILDER",
-   "ETA-123-DEF-SINGLE-UNIT-RESIDENTIAL-COMPLEX"
+   "ETA-123-DEF-SINGLE-UNIT-RESIDENTIAL-COMPLEX",
+   "ETA-123-DEF-FAIR-MARKET-VALUE",
+   "ETA-123-RES-CONDO-UNIT"
   ]
  },
  {
@@ -7999,7 +8792,9 @@
   "formula": null,
   "amounts": [],
   "defLinks": [
-   "ETA-123-BUILDER"
+   "ETA-123-BUILDER",
+   "ETA-123-RES-COMPLEX",
+   "ETA-123-TAX"
   ]
  },
  {
@@ -8080,7 +8875,8 @@
    "ETA-123-TAX",
    "ETA-123-TAXABLE-SUPPLY",
    "ETA-123-PERSON",
-   "ETA-123-DEF-COOPERATIVE-HOUSING-CORPORATION"
+   "ETA-123-DEF-COOPERATIVE-HOUSING-CORPORATION",
+   "ETA-123-RES-UNIT"
   ]
  },
  {
@@ -8117,7 +8913,8 @@
    "ETA-123-TAX",
    "ETA-123-TAXABLE-SUPPLY",
    "ETA-123-PERSON",
-   "ETA-123-DEF-COOPERATIVE-HOUSING-CORPORATION"
+   "ETA-123-DEF-COOPERATIVE-HOUSING-CORPORATION",
+   "ETA-123-PARTICIPATING-PROV"
   ]
  },
  {
@@ -8154,7 +8951,8 @@
    "ETA-123-TAX",
    "ETA-123-TAXABLE-SUPPLY",
    "ETA-123-PERSON",
-   "ETA-123-DEF-COOPERATIVE-HOUSING-CORPORATION"
+   "ETA-123-DEF-COOPERATIVE-HOUSING-CORPORATION",
+   "ETA-123-PARTICIPATING-PROV"
   ]
  },
  {
@@ -8193,7 +8991,8 @@
    "ETA-123-TAX",
    "ETA-123-TAXABLE-SUPPLY",
    "ETA-123-PERSON",
-   "ETA-123-DEF-COOPERATIVE-HOUSING-CORPORATION"
+   "ETA-123-DEF-COOPERATIVE-HOUSING-CORPORATION",
+   "ETA-123-RES-UNIT"
   ]
  },
  {
@@ -8266,7 +9065,8 @@
    "ETA-123-SUPPLY",
    "ETA-123-TAX",
    "ETA-123-TAXABLE-SUPPLY",
-   "ETA-123-PERSON"
+   "ETA-123-PERSON",
+   "ETA-123-INDIVIDUAL"
   ]
  },
  {
@@ -8281,7 +9081,11 @@
   "quote": "as references to all of those individuals as a group",
   "formula": null,
   "amounts": [],
-  "defLinks": []
+  "defLinks": [
+   "ETA-123-INDIVIDUAL",
+   "ETA-123-RES-COMPLEX",
+   "ETA-123-SUPPLY"
+  ]
  },
  {
   "id": "ETA-256.74-7",
@@ -8295,7 +9099,10 @@
   "quote": "within two years after the day on which ownership of the complex is transferred",
   "formula": null,
   "amounts": [],
-  "defLinks": []
+  "defLinks": [
+   "ETA-123-PERSON",
+   "ETA-123-RES-COMPLEX"
+  ]
  },
  {
   "id": "ETA-256.75-1-E-PART",
@@ -8713,7 +9520,9 @@
   "quote": "only the individual that applied for the rebate under section 254.1",
   "formula": null,
   "amounts": [],
-  "defLinks": []
+  "defLinks": [
+   "ETA-123-INDIVIDUAL"
+  ]
  },
  {
   "id": "ETA-256.75-4",
@@ -8728,7 +9537,10 @@
   "formula": null,
   "amounts": [],
   "defLinks": [
-   "ETA-123-BUILDER"
+   "ETA-123-BUILDER",
+   "ETA-123-PERSON",
+   "ETA-123-RES-COMPLEX",
+   "ETA-123-TAX"
   ]
  },
  {
@@ -8933,7 +9745,9 @@
   "quote": "as references to all of those individuals as a group",
   "formula": null,
   "amounts": [],
-  "defLinks": []
+  "defLinks": [
+   "ETA-123-INDIVIDUAL"
+  ]
  },
  {
   "id": "ETA-256.76-3",
@@ -8947,7 +9761,10 @@
   "quote": "within two years after the day on which possession of the unit",
   "formula": null,
   "amounts": [],
-  "defLinks": []
+  "defLinks": [
+   "ETA-123-PERSON",
+   "ETA-123-RES-COMPLEX"
+  ]
  },
  {
   "id": "ETA-256.77-1-PART",
@@ -8990,7 +9807,9 @@
    "ETA-123-MINISTER",
    "ETA-123-CONSIDERATION",
    "ETA-123-BUILDER",
-   "ETA-123-DEF-SINGLE-UNIT-RESIDENTIAL-COMPLEX"
+   "ETA-123-DEF-SINGLE-UNIT-RESIDENTIAL-COMPLEX",
+   "ETA-123-DEF-FAIR-MARKET-VALUE",
+   "ETA-123-RES-CONDO-UNIT"
   ]
  },
  {
@@ -9034,7 +9853,9 @@
    "ETA-123-MINISTER",
    "ETA-123-CONSIDERATION",
    "ETA-123-BUILDER",
-   "ETA-123-DEF-SINGLE-UNIT-RESIDENTIAL-COMPLEX"
+   "ETA-123-DEF-SINGLE-UNIT-RESIDENTIAL-COMPLEX",
+   "ETA-123-DEF-FAIR-MARKET-VALUE",
+   "ETA-123-RES-CONDO-UNIT"
   ]
  },
  {
@@ -9050,7 +9871,9 @@
   "formula": null,
   "amounts": [],
   "defLinks": [
-   "ETA-123-BUILDER"
+   "ETA-123-BUILDER",
+   "ETA-123-RES-COMPLEX",
+   "ETA-123-TAX"
   ]
  },
  {
@@ -9147,7 +9970,12 @@
   "formula": null,
   "amounts": [],
   "defLinks": [
-   "ETA-123-DEF-DEBT-SECURITY"
+   "ETA-123-DEF-DEBT-SECURITY",
+   "ETA-123-CONSIDERATION",
+   "ETA-123-PERSON",
+   "ETA-123-PROVINCE",
+   "ETA-123-REAL-PROPERTY",
+   "ETA-123-SUPPLY"
   ]
  },
  {
@@ -9238,7 +10066,12 @@
   "formula": null,
   "amounts": [],
   "defLinks": [
-   "ETA-123-DEF-DEBT-SECURITY"
+   "ETA-123-DEF-DEBT-SECURITY",
+   "ETA-123-CONSIDERATION",
+   "ETA-123-PERSON",
+   "ETA-123-PERSONAL-PROPERTY",
+   "ETA-123-PROVINCE",
+   "ETA-123-SUPPLY"
   ]
  },
  {
@@ -9257,7 +10090,10 @@
    "ETA-123-BASIC-A",
    "ETA-123-BASIC-B",
    "ETA-123-DEF-PUBLIC-SECTOR-BODY",
-   "ETA-126-1"
+   "ETA-126-1",
+   "ETA-123-PERSON",
+   "ETA-123-TAX",
+   "ETA-123-TAXABLE-SUPPLY"
   ]
  },
  {
@@ -9273,7 +10109,8 @@
   "formula": null,
   "amounts": [],
   "defLinks": [
-   "ETA-123-DEF-GOVERNMENT"
+   "ETA-123-DEF-GOVERNMENT",
+   "ETA-123-PROVINCE"
   ]
  },
  {
@@ -9350,7 +10187,9 @@
   "quote": "without having to collapse the wheelchair",
   "formula": null,
   "amounts": [],
-  "defLinks": []
+  "defLinks": [
+   "ETA-123-INDIVIDUAL"
+  ]
  },
  {
   "id": "ETA-258.1-2",
@@ -9403,7 +10242,13 @@
   "formula": null,
   "amounts": [],
   "defLinks": [
-   "ETA-258.1-VEHICLE"
+   "ETA-258.1-VEHICLE",
+   "ETA-123-RECIPIENT",
+   "ETA-123-REGISTRANT",
+   "ETA-123-SALE",
+   "ETA-123-SUPPLIER",
+   "ETA-123-TAX",
+   "ETA-123-TAXABLE-SUPPLY"
   ]
  },
  {
@@ -9426,7 +10271,14 @@
   "quote": "the registrant shall transmit the application",
   "formula": null,
   "amounts": [],
-  "defLinks": []
+  "defLinks": [
+   "ETA-123-MINISTER",
+   "ETA-123-RECIPIENT",
+   "ETA-123-REGISTRANT",
+   "ETA-123-REPORTING-PERIOD",
+   "ETA-123-SUPPLIER",
+   "ETA-123-TAX"
+  ]
  },
  {
   "id": "ETA-258.1-5",
@@ -9440,7 +10292,10 @@
   "quote": "jointly and severally or solidarily liable",
   "formula": null,
   "amounts": [],
-  "defLinks": []
+  "defLinks": [
+   "ETA-123-RECIPIENT",
+   "ETA-123-REGISTRANT"
+  ]
  },
  {
   "id": "ETA-258.2-D",
@@ -9474,7 +10329,11 @@
   },
   "amounts": [],
   "defLinks": [
-   "ETA-123-DEF-IMPORT"
+   "ETA-123-DEF-IMPORT",
+   "ETA-123-PROPERTY",
+   "ETA-123-SERVICE",
+   "ETA-123-SUPPLY",
+   "ETA-123-TAX"
   ]
  },
  {
@@ -9502,7 +10361,13 @@
   },
   "amounts": [],
   "defLinks": [
-   "ETA-123-DEF-IMPORT"
+   "ETA-123-DEF-IMPORT",
+   "ETA-123-PARTICIPATING-PROV",
+   "ETA-123-PROPERTY",
+   "ETA-123-SERVICE",
+   "ETA-123-SUPPLY",
+   "ETA-123-TAX",
+   "ETA-123-TAX-RATE"
   ]
  },
  {
@@ -9517,7 +10382,10 @@
   "quote": "the main component of which is",
   "formula": null,
   "amounts": [],
-  "defLinks": []
+  "defLinks": [
+   "ETA-123-PRESCRIBED",
+   "ETA-123-PROPERTY"
+  ]
  },
  {
   "id": "ETA-259.1-PERSON",
@@ -9533,7 +10401,15 @@
   "amounts": [],
   "defLinks": [
    "ETA-259-2",
-   "ETA-123-DEF-PUBLIC-INSTITUTION"
+   "ETA-123-DEF-PUBLIC-INSTITUTION",
+   "ETA-123-DEF-CHARITY",
+   "ETA-123-DEF-GOVERNMENT",
+   "ETA-123-DEF-MUNICIPALITY",
+   "ETA-123-DEF-SCHOOL-AUTHORITY",
+   "ETA-123-DEF-UNIVERSITY",
+   "ETA-123-PRESCRIBED",
+   "ETA-123-SERVICE",
+   "ETA-259.1-NPO"
   ]
  },
  {
@@ -9603,7 +10479,9 @@
   "formula": null,
   "amounts": [],
   "defLinks": [
-   "ETA-259-CLAIM"
+   "ETA-259-CLAIM",
+   "ETA-123-TAX",
+   "ETA-259.1-PERSON"
   ]
  },
  {
@@ -9626,7 +10504,9 @@
   "quote": "not make more than one application",
   "formula": null,
   "amounts": [],
-  "defLinks": []
+  "defLinks": [
+   "ETA-259.1-CLAIM"
+  ]
  },
  {
   "id": "ETA-259.1-5",
@@ -9640,7 +10520,10 @@
   "quote": "shall file separate applications under this section",
   "formula": null,
   "amounts": [],
-  "defLinks": []
+  "defLinks": [
+   "ETA-123-PERSON",
+   "ETA-259.1-CLAIM"
+  ]
  },
  {
   "id": "ETA-259.2-LEGION",
@@ -9684,7 +10567,8 @@
    "ETA-123-MINISTER",
    "ETA-123-PARTICIPATING-PROV",
    "ETA-123-PROPERTY",
-   "ETA-123-TAX"
+   "ETA-123-TAX",
+   "ETA-123-DEF-IMPORT"
   ]
  },
  {
@@ -9699,7 +10583,11 @@
   "quote": "within four years after the last day of the claim period",
   "formula": null,
   "amounts": [],
-  "defLinks": []
+  "defLinks": [
+   "ETA-123-TAX",
+   "ETA-259.2-CLAIM",
+   "ETA-259.2-LEGION"
+  ]
  },
  {
   "id": "ETA-259.2-4",
@@ -9713,7 +10601,10 @@
   "quote": "must not make more than one application",
   "formula": null,
   "amounts": [],
-  "defLinks": []
+  "defLinks": [
+   "ETA-259.2-CLAIM",
+   "ETA-259.2-LEGION"
+  ]
  },
  {
   "id": "ETA-260-1",
@@ -9803,7 +10694,11 @@
    "var": "paidOrApplied"
   },
   "amounts": [],
-  "defLinks": []
+  "defLinks": [
+   "ETA-123-MINISTER",
+   "ETA-123-PERSON",
+   "ETA-123-TAX"
+  ]
  },
  {
   "id": "ETA-261-2",
@@ -9817,7 +10712,12 @@
   "quote": "to the extent that",
   "formula": null,
   "amounts": [],
-  "defLinks": []
+  "defLinks": [
+   "ETA-123-MINISTER",
+   "ETA-123-PERSON",
+   "ETA-123-REPORTING-PERIOD",
+   "ETA-123-TAX"
+  ]
  },
  {
   "id": "ETA-261-2.1",
@@ -9832,7 +10732,10 @@
   "formula": null,
   "amounts": [],
   "defLinks": [
-   "ETA-123-DEF-EMISSION-ALLOWANCE"
+   "ETA-123-DEF-EMISSION-ALLOWANCE",
+   "ETA-123-PERSON",
+   "ETA-123-PRESCRIBED",
+   "ETA-123-SUPPLY"
   ]
  },
  {
@@ -9847,7 +10750,9 @@
   "quote": "within two years after the day the amount was paid or remitted",
   "formula": null,
   "amounts": [],
-  "defLinks": []
+  "defLinks": [
+   "ETA-123-PERSON"
+  ]
  },
  {
   "id": "ETA-261-4",
@@ -9876,7 +10781,9 @@
   "quote": "in any calendar month",
   "formula": null,
   "amounts": [],
-  "defLinks": []
+  "defLinks": [
+   "ETA-123-PERSON"
+  ]
  },
  {
   "id": "ETA-261.01-2",
@@ -9905,7 +10812,8 @@
    "ETA-261.01-CLAIM",
    "ETA-261.01-QUAL-EMPLOYER",
    "ETA-123-DEF-EMPLOYER",
-   "ETA-123-DEF-PENSION-ENTITY"
+   "ETA-123-DEF-PENSION-ENTITY",
+   "ETA-123-MINISTER"
   ]
  },
  {
@@ -9983,7 +10891,18 @@
   "amounts": [],
   "defLinks": [
    "ETA-123-PRESCRIBED",
-   "ETA-123-TAX"
+   "ETA-123-TAX",
+   "ETA-123-2-CANADA",
+   "ETA-123-FLOATING-HOME",
+   "ETA-123-MINISTER",
+   "ETA-123-MOBILE-HOME",
+   "ETA-123-PARTICIPATING-PROV",
+   "ETA-123-PERSON",
+   "ETA-123-PERSONAL-PROPERTY",
+   "ETA-123-PROPERTY",
+   "ETA-123-PROVINCE",
+   "ETA-123-SALE",
+   "ETA-123-SUPPLY"
   ]
  },
  {
@@ -10026,7 +10945,13 @@
   "amounts": [],
   "defLinks": [
    "ETA-123-PRESCRIBED",
-   "ETA-123-TAX"
+   "ETA-123-TAX",
+   "ETA-123-DEF-IMPORT",
+   "ETA-123-MINISTER",
+   "ETA-123-PARTICIPATING-PROV",
+   "ETA-123-PERSON",
+   "ETA-123-PROPERTY",
+   "ETA-123-PROVINCE"
   ]
  },
  {
@@ -10070,7 +10995,15 @@
   "amounts": [],
   "defLinks": [
    "ETA-123-PRESCRIBED",
-   "ETA-123-TAX"
+   "ETA-123-TAX",
+   "ETA-123-2-CANADA",
+   "ETA-123-MINISTER",
+   "ETA-123-PARTICIPATING-PROV",
+   "ETA-123-PERSON",
+   "ETA-123-PERSONAL-PROPERTY",
+   "ETA-123-RECIPIENT",
+   "ETA-123-SERVICE",
+   "ETA-123-SUPPLY"
   ]
  },
  {
@@ -10110,7 +11043,10 @@
    "ETA-123-PRESCRIBED",
    "ETA-123-TAX",
    "ETA-123-SELECTED-LISTED",
-   "ETA-123-LISTED"
+   "ETA-123-LISTED",
+   "ETA-123-FINANCIAL",
+   "ETA-123-MINISTER",
+   "ETA-123-PERSON"
   ]
  },
  {
@@ -10133,7 +11069,11 @@
   "quote": "the period during which the person holds the property in storage",
   "formula": null,
   "amounts": [],
-  "defLinks": []
+  "defLinks": [
+   "ETA-123-PARTICIPATING-PROV",
+   "ETA-123-PERSON",
+   "ETA-123-PROPERTY"
+  ]
  },
  {
   "id": "ETA-261.4-1",
@@ -10173,7 +11113,8 @@
   "formula": null,
   "amounts": [],
   "defLinks": [
-   "ETA-123-LISTED"
+   "ETA-123-LISTED",
+   "ETA-123-TAX"
   ]
  },
  {
@@ -10209,7 +11150,8 @@
   "amounts": [],
   "defLinks": [
    "ETA-258.1-VEHICLE",
-   "ETA-123-DEF-IMPORT"
+   "ETA-123-DEF-IMPORT",
+   "ETA-123-TAX"
   ]
  },
  {
@@ -10238,7 +11180,10 @@
   "amounts": [],
   "defLinks": [
    "ETA-258.1-VEHICLE",
-   "ETA-123-DEF-IMPORT"
+   "ETA-123-DEF-IMPORT",
+   "ETA-123-PARTICIPATING-PROV",
+   "ETA-123-TAX",
+   "ETA-123-TAX-RATE"
   ]
  },
  {
@@ -10262,7 +11207,14 @@
   "formula": null,
   "amounts": [],
   "defLinks": [
-   "ETA-258.1-VEHICLE"
+   "ETA-258.1-VEHICLE",
+   "ETA-123-CONSIDERATION",
+   "ETA-123-INDIVIDUAL",
+   "ETA-123-RECIPIENT",
+   "ETA-123-REGISTRANT",
+   "ETA-123-SUPPLIER",
+   "ETA-123-TAX",
+   "ETA-123-TAXABLE-SUPPLY"
   ]
  },
  {
@@ -10277,7 +11229,9 @@
   "quote": "the person may file separate applications",
   "formula": null,
   "amounts": [],
-  "defLinks": []
+  "defLinks": [
+   "ETA-123-PERSON"
+  ]
  },
  {
   "id": "ETA-261-6",
@@ -10291,7 +11245,10 @@
   "quote": "applications under section 261",
   "formula": null,
   "amounts": [],
-  "defLinks": []
+  "defLinks": [
+   "ETA-123-PERSON",
+   "ETA-123-REGISTRANT"
+  ]
  },
  {
   "id": "ETA-261.31-3",
@@ -10307,7 +11264,8 @@
   "amounts": [],
   "defLinks": [
    "ETA-123-DEF-INSURER",
-   "ETA-123-DEF-SEGREGATED-FUND"
+   "ETA-123-DEF-SEGREGATED-FUND",
+   "ETA-123-PRESCRIBED"
   ]
  },
  {
@@ -10323,7 +11281,11 @@
   "formula": null,
   "amounts": [],
   "defLinks": [
-   "ETA-123-DEF-INSURER"
+   "ETA-123-DEF-INSURER",
+   "ETA-123-DEF-SEGREGATED-FUND",
+   "ETA-123-MINISTER",
+   "ETA-123-PRESCRIBED",
+   "ETA-123-REPORTING-PERIOD"
   ]
  },
  {
@@ -10339,7 +11301,12 @@
   "formula": null,
   "amounts": [],
   "defLinks": [
-   "ETA-123-DEF-INSURER"
+   "ETA-123-DEF-INSURER",
+   "ETA-123-DEF-SEGREGATED-FUND",
+   "ETA-123-PRESCRIBED",
+   "ETA-123-SUPPLY",
+   "ETA-123-TAX",
+   "ETA-123-TAXABLE-SUPPLY"
   ]
  },
  {
@@ -10363,7 +11330,10 @@
   "formula": null,
   "amounts": [],
   "defLinks": [
-   "ETA-123-DEF-INSURER"
+   "ETA-123-DEF-INSURER",
+   "ETA-123-DEF-SEGREGATED-FUND",
+   "ETA-123-MINISTER",
+   "ETA-123-REPORTING-PERIOD"
   ]
  },
  {
@@ -10379,7 +11349,9 @@
   "formula": null,
   "amounts": [],
   "defLinks": [
-   "ETA-123-DEF-INSURER"
+   "ETA-123-DEF-INSURER",
+   "ETA-123-DEF-SEGREGATED-FUND",
+   "ETA-123-REPORTING-PERIOD"
   ]
  },
  {
@@ -10447,7 +11419,9 @@
   "amounts": [],
   "defLinks": [
    "ETA-123-DEF-EMPLOYEE",
-   "ETA-123-DEF-EMPLOYER"
+   "ETA-123-DEF-EMPLOYER",
+   "ETA-123-DEF-POOLED-REGISTERED-PENSION-PLAN",
+   "ETA-123-DEF-PRPP-ADMINISTRATOR"
   ]
  },
  {
@@ -10467,7 +11441,8 @@
    "ETA-261.01-ACTIVE",
    "ETA-123-DEF-EMPLOYER",
    "ETA-123-DEF-PARTICIPATING-EMPLOYER",
-   "ETA-123-REGISTRANT"
+   "ETA-123-REGISTRANT",
+   "ETA-123-DEF-PENSION-PLAN"
   ]
  },
  {
@@ -10485,7 +11460,9 @@
   "defLinks": [
    "ETA-261.01-EMPLOYER-CONTRIB",
    "ETA-123-LISTED",
-   "ETA-123-DEF-EMPLOYER"
+   "ETA-123-DEF-EMPLOYER",
+   "ETA-123-DEF-PENSION-ENTITY",
+   "ETA-123-DEF-PENSION-PLAN"
   ]
  },
  {
@@ -10519,7 +11496,10 @@
   "amounts": [],
   "defLinks": [
    "ETA-123-DEF-CREDIT-NOTE",
-   "ETA-123-DEF-DEBIT-NOTE"
+   "ETA-123-DEF-DEBIT-NOTE",
+   "ETA-123-PERSON",
+   "ETA-123-TAX",
+   "ETA-261.01-CLAIM"
   ]
  },
  {
@@ -10537,7 +11517,16 @@
   "defLinks": [
    "ETA-261.01-RECOVERABLE",
    "ETA-261.01-CLAIM",
-   "ETA-123-SELECTED-LISTED"
+   "ETA-123-SELECTED-LISTED",
+   "ETA-123-DEF-PENSION-ENTITY",
+   "ETA-123-DEF-PENSION-PLAN",
+   "ETA-123-PARTICIPATING-PROV",
+   "ETA-123-PROPERTY",
+   "ETA-123-RES-COMPLEX",
+   "ETA-123-SERVICE",
+   "ETA-123-SUPPLY",
+   "ETA-123-TAX",
+   "ETA-123-TAXABLE-SUPPLY"
   ]
  },
  {
@@ -10555,7 +11544,10 @@
   "defLinks": [
    "ETA-261.01-CLAIM",
    "ETA-123-FISCAL-YEAR",
-   "ETA-123-SELECTED-LISTED"
+   "ETA-123-SELECTED-LISTED",
+   "ETA-123-PERSON",
+   "ETA-123-REPORTING-PERIOD",
+   "ETA-123-TAX"
   ]
  },
  {
@@ -10587,7 +11579,11 @@
    "ETA-261.01-EMPLOYEE-CONTRIB",
    "ETA-261.01-CLAIM",
    "ETA-123-DEF-EMPLOYEE",
-   "ETA-123-DEF-EMPLOYER"
+   "ETA-123-DEF-EMPLOYER",
+   "ETA-123-DEF-PENSION-ENTITY",
+   "ETA-123-DEF-PENSION-PLAN",
+   "ETA-123-DEF-POOLED-REGISTERED-PENSION-PLAN",
+   "ETA-123-DEF-REGISTERED-PENSION-PLAN"
   ]
  },
  {
@@ -10606,7 +11602,11 @@
    "ETA-261.01-AMOUNT",
    "ETA-261.01-CLAIM",
    "ETA-123-FISCAL-YEAR",
-   "ETA-123-SELECTED-LISTED"
+   "ETA-123-SELECTED-LISTED",
+   "ETA-123-DEF-PENSION-ENTITY",
+   "ETA-123-PARTICIPATING-PROV",
+   "ETA-123-TAX-RATE",
+   "ETA-123-TAXATION-YEAR"
   ]
  },
  {
@@ -10624,7 +11624,8 @@
   "defLinks": [
    "ETA-261.01-ELIGIBLE",
    "ETA-261.01-AMOUNT",
-   "ETA-123-DEF-PENSION-ENTITY"
+   "ETA-123-DEF-PENSION-ENTITY",
+   "ETA-261.01-CLAIM"
   ]
  },
  {
@@ -10653,7 +11654,9 @@
    "ETA-261.01-ELIGIBLE",
    "ETA-123-FISCAL-YEAR",
    "ETA-123-DEF-PENSION-ENTITY",
-   "ETA-123-REGISTRANT"
+   "ETA-123-REGISTRANT",
+   "ETA-123-TAX",
+   "ETA-261.01-CLAIM"
   ]
  },
  {
@@ -10672,7 +11675,9 @@
    "ETA-261.01-EXCESS",
    "ETA-261.01-REMAINDER",
    "ETA-261.01-ELIGIBLE",
-   "ETA-123-DEF-PENSION-ENTITY"
+   "ETA-123-DEF-PENSION-ENTITY",
+   "ETA-123-TAX",
+   "ETA-261.01-CLAIM"
   ]
  },
  {
@@ -10689,7 +11694,10 @@
   "amounts": [],
   "defLinks": [
    "ETA-261.01-ELIGIBLE",
-   "ETA-261.01-AMOUNT"
+   "ETA-261.01-AMOUNT",
+   "ETA-123-DEF-PENSION-ENTITY",
+   "ETA-123-TAX",
+   "ETA-261.01-CLAIM"
   ]
  },
  {
@@ -10715,7 +11723,9 @@
   "amounts": [],
   "defLinks": [
    "ETA-261.01-EXCESS",
-   "ETA-261.01-AMOUNT"
+   "ETA-261.01-AMOUNT",
+   "ETA-123-DEF-PENSION-ENTITY",
+   "ETA-261.01-CLAIM"
   ]
  },
  {
@@ -10760,7 +11770,9 @@
    "ETA-123-REPORTING-PERIOD",
    "ETA-123-TAX",
    "ETA-123-DEF-EMPLOYER",
-   "ETA-123-DEF-PENSION-ENTITY"
+   "ETA-123-DEF-PENSION-ENTITY",
+   "ETA-123-DEF-PENSION-PLAN",
+   "ETA-261.01-CLAIM"
   ]
  },
  {
@@ -10805,7 +11817,11 @@
    "ETA-261.01-7",
    "ETA-123-DEF-EMPLOYEE",
    "ETA-123-DEF-EMPLOYER",
-   "ETA-123-DEF-PENSION-ENTITY"
+   "ETA-123-DEF-PENSION-ENTITY",
+   "ETA-123-DEF-PENSION-PLAN",
+   "ETA-123-DEF-POOLED-REGISTERED-PENSION-PLAN",
+   "ETA-123-DEF-REGISTERED-PENSION-PLAN",
+   "ETA-261.01-CLAIM"
   ]
  },
  {
@@ -10868,7 +11884,15 @@
    "ETA-261.01-AMOUNT",
    "ETA-123-DEF-EMPLOYEE",
    "ETA-123-DEF-EMPLOYER",
-   "ETA-123-DEF-PENSION-ENTITY"
+   "ETA-123-DEF-PENSION-ENTITY",
+   "ETA-123-DEF-PENSION-PLAN",
+   "ETA-123-DEF-POOLED-REGISTERED-PENSION-PLAN",
+   "ETA-123-DEF-REGISTERED-PENSION-PLAN",
+   "ETA-261.01-ACTIVE",
+   "ETA-261.01-CLAIM",
+   "ETA-261.01-EMPLOYEE-CONTRIB",
+   "ETA-261.01-EMPLOYER-CONTRIB",
+   "ETA-261.01-QUAL"
   ]
  },
  {
@@ -10887,7 +11911,9 @@
    "ETA-261.01-QUAL-EMPLOYER",
    "ETA-261.01-CLAIM",
    "ETA-123-FINANCIAL",
-   "ETA-123-DEF-EMPLOYER"
+   "ETA-123-DEF-EMPLOYER",
+   "ETA-123-DEF-PENSION-ENTITY",
+   "ETA-123-DEF-PENSION-PLAN"
   ]
  },
  {
@@ -10906,7 +11932,11 @@
    "ETA-261.01-QUAL-EMPLOYER",
    "ETA-261.01-CLAIM",
    "ETA-123-DEF-EMPLOYER",
-   "ETA-123-DEF-PENSION-ENTITY"
+   "ETA-123-DEF-PENSION-ENTITY",
+   "ETA-123-DEF-PENSION-PLAN",
+   "ETA-123-MINISTER",
+   "ETA-123-PRESCRIBED",
+   "ETA-123-REGISTRANT"
   ]
  },
  {
@@ -10961,7 +11991,12 @@
    "ETA-123-TAX",
    "ETA-123-FISCAL-YEAR",
    "ETA-123-DEF-EMPLOYEE",
-   "ETA-123-DEF-EMPLOYER"
+   "ETA-123-DEF-EMPLOYER",
+   "ETA-123-DEF-PENSION-ENTITY",
+   "ETA-123-DEF-PENSION-PLAN",
+   "ETA-123-DEF-POOLED-REGISTERED-PENSION-PLAN",
+   "ETA-123-DEF-REGISTERED-PENSION-PLAN",
+   "ETA-261.01-CLAIM"
   ]
  },
  {
@@ -10981,7 +12016,9 @@
    "ETA-261.01-AMOUNT",
    "ETA-261.01-CLAIM",
    "ETA-123-DEF-PENSION-ENTITY",
-   "ETA-123-REGISTRANT"
+   "ETA-123-REGISTRANT",
+   "ETA-123-MINISTER",
+   "ETA-123-PRESCRIBED"
   ]
  },
  {
@@ -11016,7 +12053,9 @@
   "defLinks": [
    "ETA-261.01-QUAL-EMPLOYER",
    "ETA-123-DEF-EMPLOYER",
-   "ETA-123-DEF-PENSION-ENTITY"
+   "ETA-123-DEF-PENSION-ENTITY",
+   "ETA-123-DEF-PENSION-PLAN",
+   "ETA-123-REPORTING-PERIOD"
   ]
  },
  {
@@ -11119,7 +12158,10 @@
    "ETA-167.11-SUPPLY",
    "ETA-123-SELECTED-LISTED",
    "ETA-123-DEF-FAIR-MARKET-VALUE",
-   "ETA-123-DEF-IMPORT"
+   "ETA-123-DEF-IMPORT",
+   "ETA-123-PERSON",
+   "ETA-123-SUPPLIER",
+   "ETA-123-SUPPLY"
   ]
  },
  {
@@ -11173,7 +12215,12 @@
    "ETA-123-BASIC-SLFI-SIX",
    "ETA-123-BASIC-SLFI-FIVE",
    "ETA-167.11-SUPPLY",
-   "ETA-123-SELECTED-LISTED"
+   "ETA-123-SELECTED-LISTED",
+   "ETA-123-DEF-FAIR-MARKET-VALUE",
+   "ETA-123-PERSON",
+   "ETA-123-PROVINCE",
+   "ETA-123-SUPPLIER",
+   "ETA-123-SUPPLY"
   ]
  },
  {
@@ -11235,7 +12282,12 @@
   "amounts": [],
   "defLinks": [
    "ETA-123-SELECTED-LISTED",
-   "ETA-123-TAX-RATE"
+   "ETA-123-TAX-RATE",
+   "ETA-123-PARTICIPATING-PROV",
+   "ETA-123-PERSON",
+   "ETA-123-REPORTING-PERIOD",
+   "ETA-123-TAX",
+   "ETA-123-TAXATION-YEAR"
   ]
  },
  {
@@ -11276,7 +12328,12 @@
   "amounts": [],
   "defLinks": [
    "ETA-123-SELECTED-LISTED",
-   "ETA-123-TAX-RATE"
+   "ETA-123-TAX-RATE",
+   "ETA-123-PARTICIPATING-PROV",
+   "ETA-123-PERSON",
+   "ETA-123-REPORTING-PERIOD",
+   "ETA-123-TAX",
+   "ETA-123-TAXATION-YEAR"
   ]
  },
  {
@@ -11317,7 +12374,12 @@
   "amounts": [],
   "defLinks": [
    "ETA-123-SELECTED-LISTED",
-   "ETA-123-TAX-RATE"
+   "ETA-123-TAX-RATE",
+   "ETA-123-PARTICIPATING-PROV",
+   "ETA-123-PERSON",
+   "ETA-123-REPORTING-PERIOD",
+   "ETA-123-TAX",
+   "ETA-123-TAXATION-YEAR"
   ]
  },
  {
@@ -11332,7 +12394,9 @@
   "quote": "the period that would be the taxation year of the person",
   "formula": null,
   "amounts": [],
-  "defLinks": []
+  "defLinks": [
+   "ETA-123-PERSON"
+  ]
  },
  {
   "id": "ETA-123-FINANCIAL",
@@ -11346,7 +12410,9 @@
   "quote": "at that time a financial institution under section 149",
   "formula": null,
   "amounts": [],
-  "defLinks": []
+  "defLinks": [
+   "ETA-123-PERSON"
+  ]
  },
  {
   "id": "ETA-123-LISTED",
@@ -11361,7 +12427,8 @@
   "formula": null,
   "amounts": [],
   "defLinks": [
-   "ETA-149-LISTED"
+   "ETA-149-LISTED",
+   "ETA-123-PERSON"
   ]
  },
  {
@@ -11378,7 +12445,14 @@
   "amounts": [],
   "defLinks": [
    "ETA-123-DEF-INSURER",
-   "ETA-123-DEF-SEGREGATED-FUND"
+   "ETA-123-DEF-SEGREGATED-FUND",
+   "ETA-123-2-CANADA",
+   "ETA-123-BUSINESS",
+   "ETA-123-DEF-MONEY",
+   "ETA-123-FINANCIAL",
+   "ETA-123-PERSON",
+   "ETA-123-PROVINCE",
+   "ETA-123-SERVICE"
   ]
  },
  {
@@ -11415,7 +12489,8 @@
    "ETA-123-PRESCRIBED",
    "ETA-123-REPORTING-PERIOD",
    "ETA-123-TAXATION-YEAR",
-   "ETA-123-FISCAL-YEAR"
+   "ETA-123-FISCAL-YEAR",
+   "ETA-123-FINANCIAL"
   ]
  },
  {
@@ -11470,7 +12545,10 @@
    "ETA-123-PROPERTY",
    "ETA-123-SERVICE",
    "ETA-123-SUPPLY",
-   "ETA-123-NON-RESIDENT"
+   "ETA-123-NON-RESIDENT",
+   "ETA-123-2-CANADA",
+   "ETA-123-BUSINESS",
+   "ETA-123-PERSON"
   ]
  },
  {
@@ -11486,7 +12564,8 @@
   "formula": null,
   "amounts": [],
   "defLinks": [
-   "ETA-123-TAXATION-YEAR"
+   "ETA-123-TAXATION-YEAR",
+   "ETA-123-PERSON"
   ]
  },
  {
@@ -11502,7 +12581,8 @@
   "formula": null,
   "amounts": [],
   "defLinks": [
-   "ETA-123-TAXATION-YEAR"
+   "ETA-123-TAXATION-YEAR",
+   "ETA-123-INDIVIDUAL"
   ]
  },
  {
@@ -11518,7 +12598,8 @@
   "formula": null,
   "amounts": [],
   "defLinks": [
-   "ETA-123-TAXATION-YEAR"
+   "ETA-123-TAXATION-YEAR",
+   "ETA-123-PERSON"
   ]
  },
  {
@@ -11533,7 +12614,10 @@
   "quote": "specify the day the election or revocation is to become effective",
   "formula": null,
   "amounts": [],
-  "defLinks": []
+  "defLinks": [
+   "ETA-123-MINISTER",
+   "ETA-123-PRESCRIBED"
+  ]
  },
  {
   "id": "ETA-244.1-START",
@@ -11549,7 +12633,8 @@
   "amounts": [],
   "defLinks": [
    "ETA-123-SELECTED-LISTED",
-   "ETA-123-REPORTING-PERIOD"
+   "ETA-123-REPORTING-PERIOD",
+   "ETA-123-PERSON"
   ]
  },
  {
@@ -11574,7 +12659,9 @@
   "amounts": [],
   "defLinks": [
    "ETA-123-SELECTED-LISTED",
-   "ETA-123-PRESCRIBED"
+   "ETA-123-PRESCRIBED",
+   "ETA-123-PERSON",
+   "ETA-123-REPORTING-PERIOD"
   ]
  },
  {
@@ -11590,7 +12677,9 @@
   "formula": null,
   "amounts": [],
   "defLinks": [
-   "ETA-123-SELECTED-LISTED"
+   "ETA-123-SELECTED-LISTED",
+   "ETA-123-PERSON",
+   "ETA-123-REPORTING-PERIOD"
   ]
  },
  {
@@ -11622,7 +12711,10 @@
   "amounts": [],
   "defLinks": [
    "ETA-123-SELECTED-LISTED",
-   "ETA-123-TAXATION-YEAR"
+   "ETA-123-TAXATION-YEAR",
+   "ETA-123-FINANCIAL",
+   "ETA-123-PERSON",
+   "ETA-123-REPORTING-PERIOD"
   ]
  },
  {
@@ -11649,7 +12741,10 @@
    "ETA-123-RES-CONDO-UNIT",
    "ETA-123-SALE",
    "ETA-123-BUSINESS",
-   "ETA-123-DEF-SUBSTANTIAL-RENOVATION"
+   "ETA-123-DEF-SUBSTANTIAL-RENOVATION",
+   "ETA-123-DEF-MULTIPLE-UNIT-RESIDENTIAL-COMPLEX",
+   "ETA-123-FLOATING-HOME",
+   "ETA-123-MOBILE-HOME"
   ]
  },
  {
@@ -11699,7 +12794,16 @@
    ]
   },
   "amounts": [],
-  "defLinks": []
+  "defLinks": [
+   "ETA-123-2-CANADA",
+   "ETA-123-PARTICIPATING-PROV",
+   "ETA-123-PERSON",
+   "ETA-123-PERSONAL-PROPERTY",
+   "ETA-123-PRESCRIBED",
+   "ETA-123-RECIPIENT",
+   "ETA-123-SERVICE",
+   "ETA-123-SUPPLY"
+  ]
  },
  {
   "id": "ETA-261.31-SERIES",
@@ -11733,7 +12837,14 @@
    ]
   },
   "amounts": [],
-  "defLinks": []
+  "defLinks": [
+   "ETA-123-FINANCIAL",
+   "ETA-123-LISTED",
+   "ETA-123-PERSON",
+   "ETA-123-PRESCRIBED",
+   "ETA-123-SELECTED-LISTED",
+   "ETA-123-TAX"
+  ]
  },
  {
   "id": "ETA-259-3-PROV-COMP",
@@ -11771,7 +12882,19 @@
   "amounts": [],
   "defLinks": [
    "ETA-259-PROVRATE",
-   "ETA-123-DEF-PUBLIC-SERVICE-BODY"
+   "ETA-123-DEF-PUBLIC-SERVICE-BODY",
+   "ETA-123-FISCAL-YEAR",
+   "ETA-123-LISTED",
+   "ETA-123-NEW-HVAT-SYSTEM",
+   "ETA-123-PARTICIPATING-PROV",
+   "ETA-123-PERSON",
+   "ETA-123-PRESCRIBED",
+   "ETA-123-PROPERTY",
+   "ETA-123-REGISTRANT",
+   "ETA-123-SERVICE",
+   "ETA-123-TAX",
+   "ETA-259-NCT",
+   "ETA-259-SELECTED"
   ]
  },
  {
@@ -11812,7 +12935,16 @@
    "ETA-259-PROVRATE",
    "ETA-123-DEF-IMPORT",
    "ETA-123-DEF-MUNICIPALITY",
-   "ETA-123-DEF-SMALL-SUPPLIER"
+   "ETA-123-DEF-SMALL-SUPPLIER",
+   "ETA-123-NEW-HVAT-SYSTEM",
+   "ETA-123-PARTICIPATING-PROV",
+   "ETA-123-PERSON",
+   "ETA-123-PRESCRIBED",
+   "ETA-123-PROPERTY",
+   "ETA-123-REGISTRANT",
+   "ETA-123-SERVICE",
+   "ETA-123-SUPPLY",
+   "ETA-123-TAX"
   ]
  },
  {
@@ -11841,7 +12973,9 @@
   "quote": "a period of three months beginning on the",
   "formula": null,
   "amounts": [],
-  "defLinks": []
+  "defLinks": [
+   "ETA-123-MONTH"
+  ]
  },
  {
   "id": "ETA-123-DEF-CHARITY",
@@ -11908,7 +13042,8 @@
    "ETA-123-DEF-COOPERATIVE-CORPORATION",
    "ETA-123-RES-UNIT",
    "ETA-123-SUPPLY",
-   "ETA-123-INDIVIDUAL"
+   "ETA-123-INDIVIDUAL",
+   "ETA-123-PROVINCE"
   ]
  },
  {
@@ -11952,7 +13087,8 @@
   "formula": null,
   "amounts": [],
   "defLinks": [
-   "ETA-123-PROPERTY"
+   "ETA-123-PROPERTY",
+   "ETA-123-DEF-MONEY"
   ]
  },
  {
@@ -11975,7 +13111,8 @@
    "ETA-123-TAX",
    "ETA-123-SUPPLY",
    "ETA-123-PARTICIPATING-PROV",
-   "ETA-123-REGISTRANT"
+   "ETA-123-REGISTRANT",
+   "ETA-123-PERSON"
   ]
  },
  {
@@ -12007,7 +13144,8 @@
   "formula": null,
   "amounts": [],
   "defLinks": [
-   "ETA-123-DEF-OFFICER"
+   "ETA-123-DEF-OFFICER",
+   "ETA-123-PERSON"
   ]
  },
  {
@@ -12023,7 +13161,8 @@
   "formula": null,
   "amounts": [],
   "defLinks": [
-   "ETA-123-DEF-OFFICE"
+   "ETA-123-DEF-OFFICE",
+   "ETA-123-PERSON"
   ]
  },
  {
@@ -12074,7 +13213,9 @@
   "quote": "a period that is determined under section 243",
   "formula": null,
   "amounts": [],
-  "defLinks": []
+  "defLinks": [
+   "ETA-123-PERSON"
+  ]
  },
  {
   "id": "ETA-123-DEF-FOREIGN-CONVENTION",
@@ -12092,7 +13233,9 @@
    "ETA-123-CONVENTION",
    "ETA-123-NON-RESIDENT",
    "ETA-123-PERSON",
-   "ETA-123-2-CANADA"
+   "ETA-123-2-CANADA",
+   "ETA-123-CONSIDERATION",
+   "ETA-123-SPONSOR"
   ]
  },
  {
@@ -12121,7 +13264,9 @@
   "quote": "Her Majesty in right of Canada or a",
   "formula": null,
   "amounts": [],
-  "defLinks": []
+  "defLinks": [
+   "ETA-123-PROVINCE"
+  ]
  },
  {
   "id": "ETA-123-DEF-HARMONIZATION-DATE",
@@ -12137,7 +13282,9 @@
   "amounts": [],
   "defLinks": [
    "ETA-123-PARTICIPATING-PROV",
-   "ETA-123-PRESCRIBED"
+   "ETA-123-PRESCRIBED",
+   "ETA-123-NL-OFFSHORE",
+   "ETA-123-NS-OFFSHORE"
   ]
  },
  {
@@ -12186,7 +13333,9 @@
   "amounts": [],
   "defLinks": [
    "ETA-123-PERSON",
-   "ETA-123-2-CANADA"
+   "ETA-123-2-CANADA",
+   "ETA-123-BUSINESS",
+   "ETA-123-PROVINCE"
   ]
  },
  {
@@ -12203,7 +13352,8 @@
   "amounts": [],
   "defLinks": [
    "ETA-123-RES-COMPLEX",
-   "ETA-123-RES-UNIT"
+   "ETA-123-RES-UNIT",
+   "ETA-123-RES-CONDO-UNIT"
   ]
  },
  {
@@ -12239,7 +13389,9 @@
    "ETA-123-DEF-PUBLIC-INSTITUTION",
    "ETA-123-PERSON",
    "ETA-123-INDIVIDUAL",
-   "ETA-123-2-CANADA"
+   "ETA-123-2-CANADA",
+   "ETA-123-DEF-CHARITY",
+   "ETA-123-DEF-MUNICIPALITY"
   ]
  },
  {
@@ -12254,7 +13406,10 @@
   "quote": "office has the meaning assigned by subsection 248(1)",
   "formula": null,
   "amounts": [],
-  "defLinks": []
+  "defLinks": [
+   "ETA-123-INDIVIDUAL",
+   "ETA-123-PERSON"
+  ]
  },
  {
   "id": "ETA-123-DEF-ORGANIZER",
@@ -12272,7 +13427,8 @@
    "ETA-123-CONVENTION",
    "ETA-123-CONV-FACILITY",
    "ETA-123-RELATED-CONV",
-   "ETA-123-PERSON"
+   "ETA-123-PERSON",
+   "ETA-123-SPONSOR"
   ]
  },
  {
@@ -12290,7 +13446,11 @@
   "defLinks": [
    "ETA-123-DEF-EMPLOYEE",
    "ETA-123-DEF-EMPLOYER",
-   "ETA-123-DEF-PRPP-ADMINISTRATOR"
+   "ETA-123-DEF-PRPP-ADMINISTRATOR",
+   "ETA-123-DEF-PENSION-PLAN",
+   "ETA-123-DEF-POOLED-REGISTERED-PENSION-PLAN",
+   "ETA-123-DEF-REGISTERED-PENSION-PLAN",
+   "ETA-123-PRESCRIBED"
   ]
  },
  {
@@ -12307,7 +13467,8 @@
   "amounts": [],
   "defLinks": [
    "ETA-123-PERSON",
-   "ETA-123-PRESCRIBED"
+   "ETA-123-PRESCRIBED",
+   "ETA-123-DEF-PENSION-PLAN"
   ]
  },
  {
@@ -12323,7 +13484,12 @@
   "formula": null,
   "amounts": [],
   "defLinks": [
-   "ETA-123-PRESCRIBED"
+   "ETA-123-PRESCRIBED",
+   "ETA-123-DEF-POOLED-REGISTERED-PENSION-PLAN",
+   "ETA-123-DEF-REGISTERED-PENSION-PLAN",
+   "ETA-123-INDIVIDUAL",
+   "ETA-123-MINISTER",
+   "ETA-123-PERSON"
   ]
  },
  {
@@ -12391,7 +13557,8 @@
   "amounts": [],
   "defLinks": [
    "ETA-123-DEF-GOVERNMENT",
-   "ETA-123-DEF-MUNICIPALITY"
+   "ETA-123-DEF-MUNICIPALITY",
+   "ETA-123-SERVICE"
   ]
  },
  {
@@ -12428,7 +13595,8 @@
   "formula": null,
   "amounts": [],
   "defLinks": [
-   "ETA-123-DEF-GOVERNMENT"
+   "ETA-123-DEF-GOVERNMENT",
+   "ETA-123-DEF-PUBLIC-SERVICE-BODY"
   ]
  },
  {
@@ -12465,7 +13633,10 @@
   "quote": "an organization that operates an elementary or secondary",
   "formula": null,
   "amounts": [],
-  "defLinks": []
+  "defLinks": [
+   "ETA-123-DEF-GOVERNMENT",
+   "ETA-123-PROVINCE"
+  ]
  },
  {
   "id": "ETA-123-DEF-SEGREGATED-FUND",
@@ -12502,7 +13673,8 @@
    "ETA-123-RECIPIENT",
    "ETA-123-SUPPLY",
    "ETA-123-INDIVIDUAL",
-   "ETA-123-MONTH"
+   "ETA-123-MONTH",
+   "ETA-123-SERVICE"
   ]
  },
  {
@@ -12535,7 +13707,9 @@
   "quote": "small supplier , at any time, means a",
   "formula": null,
   "amounts": [],
-  "defLinks": []
+  "defLinks": [
+   "ETA-123-PERSON"
+  ]
  },
  {
   "id": "ETA-123-DEF-SUBSTANTIAL-RENOVATION",
@@ -12567,7 +13741,11 @@
   "formula": null,
   "amounts": [],
   "defLinks": [
-   "ETA-123-SUPPLY"
+   "ETA-123-SUPPLY",
+   "ETA-123-BUSINESS",
+   "ETA-123-INDIVIDUAL",
+   "ETA-123-MOBILE-HOME",
+   "ETA-123-PERSON"
   ]
  },
  {
@@ -12586,7 +13764,10 @@
    "ETA-123-DEF-TRAILER-PARK",
    "ETA-123-RES-UNIT",
    "ETA-123-INDIVIDUAL",
-   "ETA-123-MONTH"
+   "ETA-123-MONTH",
+   "ETA-123-BUSINESS",
+   "ETA-123-MOBILE-HOME",
+   "ETA-123-PERSON"
   ]
  },
  {
@@ -12616,7 +13797,9 @@
   "formula": null,
   "amounts": [],
   "defLinks": [
-   "ETA-123-DEF-GOVERNMENT"
+   "ETA-123-DEF-GOVERNMENT",
+   "ETA-123-PRESCRIBED",
+   "ETA-123-PROPERTY"
   ]
  },
  {
@@ -12631,7 +13814,9 @@
   "quote": "any currency, cheque, promissory note, letter of credit,",
   "formula": null,
   "amounts": [],
-  "defLinks": []
+  "defLinks": [
+   "ETA-123-DEF-FAIR-MARKET-VALUE"
+  ]
  },
  {
   "id": "ETA-123-DEF-PATRONAGE-DIVIDEND",
@@ -12645,7 +13830,9 @@
   "quote": "an amount that is deductible under section 135",
   "formula": null,
   "amounts": [],
-  "defLinks": []
+  "defLinks": [
+   "ETA-123-PERSON"
+  ]
  },
  {
   "id": "ETA-123-DEF-INSURANCE-POLICY",
@@ -12660,7 +13847,9 @@
   "formula": null,
   "amounts": [],
   "defLinks": [
-   "ETA-123-DEF-INSURER"
+   "ETA-123-DEF-INSURER",
+   "ETA-123-PERSON",
+   "ETA-123-PROPERTY"
   ]
  },
  {
@@ -12678,7 +13867,19 @@
   "defLinks": [
    "ETA-123-DEF-INSURER",
    "ETA-123-DEF-MONEY",
-   "ETA-123-DEF-PATRONAGE-DIVIDEND"
+   "ETA-123-DEF-PATRONAGE-DIVIDEND",
+   "ETA-123-BUSINESS",
+   "ETA-123-CONSIDERATION",
+   "ETA-123-DEF-COOPERATIVE-HOUSING-CORPORATION",
+   "ETA-123-DEF-INSURANCE-POLICY",
+   "ETA-123-PERSON",
+   "ETA-123-PRESCRIBED",
+   "ETA-123-PROPERTY",
+   "ETA-123-PROVINCE",
+   "ETA-123-SERVICE",
+   "ETA-123-SUPPLIER",
+   "ETA-123-SUPPLY",
+   "ETA-123-TAXABLE-SUPPLY"
   ]
  },
  {
@@ -12753,7 +13954,9 @@
   "quote": "property means any property, whether real or personal, movable or immovable, tangible or intangible, corporeal or incorporeal, and includes a right or interest of any kind, a share and a chose in action, but does not include money;",
   "formula": null,
   "amounts": [],
-  "defLinks": []
+  "defLinks": [
+   "ETA-123-DEF-MONEY"
+  ]
  },
  {
   "id": "ETA-123-SERVICE",
@@ -12772,7 +13975,11 @@
   "defLinks": [
    "ETA-123-PROPERTY",
    "ETA-123-SUPPLY",
-   "ETA-123-PERSON"
+   "ETA-123-PERSON",
+   "ETA-123-DEF-EMPLOYEE",
+   "ETA-123-DEF-EMPLOYER",
+   "ETA-123-DEF-MONEY",
+   "ETA-123-DEF-OFFICE"
   ]
  },
  {
@@ -12803,7 +14010,9 @@
   "quote": "individual means a natural person;",
   "formula": null,
   "amounts": [],
-  "defLinks": []
+  "defLinks": [
+   "ETA-123-PERSON"
+  ]
  },
  {
   "id": "ETA-123-TAXABLE-SUPPLY",
@@ -12889,7 +14098,8 @@
   "formula": null,
   "amounts": [],
   "defLinks": [
-   "ETA-123-PROVINCE"
+   "ETA-123-PROVINCE",
+   "ETA-123-DEF-GOVERNMENT"
   ]
  },
  {
@@ -12931,7 +14141,8 @@
    "ETA-123-OFFSHORE-ACTIVITY",
    "ETA-123-HARMONIZATION-AGMT",
    "ETA-123-NEW-HVAT-SYSTEM",
-   "ETA-123-PRESCRIBED"
+   "ETA-123-PRESCRIBED",
+   "ETA-123-DEF-GOVERNMENT"
   ]
  },
  {
@@ -13094,7 +14305,8 @@
    "ETA-123-HARMONIZATION-AGMT",
    "ETA-123-NEW-HVAT-SYSTEM",
    "ETA-123-PRESCRIBED",
-   "ETA-SCH8"
+   "ETA-SCH8",
+   "ETA-123-DEF-GOVERNMENT"
   ]
  },
  {
@@ -13181,7 +14393,8 @@
   "amounts": [],
   "defLinks": [
    "ETA-123-SUPPLY",
-   "ETA-123-PROPERTY"
+   "ETA-123-PROPERTY",
+   "ETA-123-DEF-OFFICE"
   ]
  },
  {
@@ -13309,7 +14522,9 @@
    "ETA-123-FLOATING-HOME",
    "ETA-123-PROPERTY",
    "ETA-123-REAL-PROPERTY",
-   "ETA-123-SALE"
+   "ETA-123-SALE",
+   "ETA-123-DEF-COMMON-LAW-PARTNER",
+   "ETA-123-DEF-RESIDENTIAL-TRAILER-PARK"
   ]
  },
  {
@@ -13378,7 +14593,8 @@
    "ETA-123-SUPPLY",
    "ETA-123-PROPERTY",
    "ETA-123-SERVICE",
-   "ETA-123-PERSON"
+   "ETA-123-PERSON",
+   "ETA-123-FINANCIAL"
   ]
  },
  {
@@ -13433,7 +14649,8 @@
   "amounts": [],
   "defLinks": [
    "ETA-123-PROPERTY",
-   "ETA-123-SERVICE"
+   "ETA-123-SERVICE",
+   "ETA-123-DEF-MONEY"
   ]
  },
  {
@@ -13456,7 +14673,8 @@
    "ETA-123-PROPERTY",
    "ETA-123-SPONSOR",
    "ETA-123-CONVENTION",
-   "ETA-123-EXCLUSIVE"
+   "ETA-123-EXCLUSIVE",
+   "ETA-123-DEF-ORGANIZER"
   ]
  },
  {
@@ -13543,7 +14761,8 @@
    "ETA-123-SERVICE",
    "ETA-123-SUPPLY",
    "ETA-123-CONSIDERATION",
-   "ETA-123-CAPITAL-PROPERTY"
+   "ETA-123-CAPITAL-PROPERTY",
+   "ETA-123-DEF-GOODS"
   ]
  },
  {
