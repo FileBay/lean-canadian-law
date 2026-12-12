@@ -9,7 +9,7 @@
 
 ## Scope and checks
 
-Judged all 28 rules and all 8 fields (224 field verdicts) against one packet per rule. Packets include the encoded record, full EN/FR s. 2 or s. 68 XML, the definitions closure and named gaps, override neighborhoods, available boundary cases, and `docs/error-patterns.md`.
+Judged all 28 rules and all 8 fields (224 field verdicts) against one packet per rule. The auditable packet bundle is `verifications/bia-surplus-income/packets-2026-12-12.json`. Its 28 rule packets include the encoded record, full EN/FR s. 2 or s. 68 XML, definitions closure and named gaps, override neighborhoods, available boundary cases, and `docs/error-patterns.md`.
 
 - `check_golden.py --committed-only`: passed, 0 faults.
 - `check_counts.py`: passed.
