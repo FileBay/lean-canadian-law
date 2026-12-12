@@ -15,7 +15,7 @@ Judged all 28 rules and all 8 fields (224 field verdicts) against one packet per
 - `check_counts.py`: passed.
 - `accounting.py`: no block accounting-vars file exists, so not applicable.
 - Comparator accounting: passed, 1 formula rule, 0 unaccounted, 0 flags; the other 27 prose rules are out of scope.
-- Boundary generator: passed, 2 theorems for the single formula. It generated no literal threshold points because `standardAmount` is an input variable. The formula was checked one unit below, at, and one unit above that input; the existing property proof covers the full input range.
+- Boundary generator: passed and its generated Lean file typechecked, 2 theorems for the single formula. It generated no literal threshold points because `standardAmount` is an input variable. The formula was checked one unit below, at, and one unit above that input; the existing property proof covers the full input range.
 - `lake build CaLaw`: passed (84 jobs).
 
 ## Findings
