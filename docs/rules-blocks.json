@@ -374,6 +374,21 @@
             "provisions outside the closure",
             "versions after the pinned date"
           ]
+        },
+        {
+          "layer": "second-reading",
+          "who": "lawyer agent, independent verification run: OpenAI Codex (GPT-6; exact deployment version not surfaced). Drafter family not recorded in the block entry on main (drafter described only as “Muse agent Moon”); filed as second-reading under the registry rule.",
+          "date": "2026-12-12",
+          "sourceVersion": "Income Tax Act (I-3.3), lims pit-date 2026-06-18, src-data/laws-lois-xml snapshot 855cdfc, English and French",
+          "scope": "84 of 84 rules, 672 of 672 fields (kind, actor, statement, conditions, amounts, formula, overrides, defLinks); English and French; all wrong and contestable fields anchored to statutory XML phrases",
+          "found": "64 non-ok field verdicts. Per-field counts in verifications/ita-income-basics/openai-codex-gpt-6-2026-12-12.json. Compared with Google Gemini 2026-12-10 run: 156 field-level verdict disagreements, each listed in raw artifact. Notable concerns include ITA-6-2 statement omitting liability insurance in F; ITA-56-6 conditions omitting designated-recipient branch (c); ITA-62-1 typed formula omitting paragraph (c)(ii); ITA-63-4 defLink target. No rules modified.",
+          "artifact": "verifications/ita-income-basics/openai-codex-gpt-6-2026-12-12.md and verifications/ita-income-basics/openai-codex-gpt-6-2026-12-12.json",
+          "notChecked": [
+            "case law",
+            "guidance divergence",
+            "provisions outside the closure",
+            "versions after the pinned date"
+          ]
         }
       ],
       "dependsOn": [
