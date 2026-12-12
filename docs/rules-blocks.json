@@ -79,6 +79,22 @@
           "scope": "32 of 32 rules, 256 of 256 fields (kind, actor, statement, conditions, amounts, formula, overrides, defLinks), full EN and FR bilingual pass (R. v. Daoust); Layer 0-1 tools re-run (accounting.py raised 2 D1 items, both recorded as defLinks missing; comparators.py 0 formula rules)",
           "sourceVersion": "Criminal Code (C-46) as consolidated 2026-07-22 (lims:pit-date 2026-07-18, lims:current-date 2026-07-21), justicecanada/laws-lois-xml snapshot 855cdfc (2026-11-16), English and French",
           "who": "independent lawyer agent, Google Gemini (Gemini 4 Hydrogen, High runner; Gemini Pro isolated advisor on escalated second readings), blind to prior runs' raw verdicts; filed as second-reading because pilot-cc drafter family is not recorded (if not Google Gemini, layer may be relabelled cross-family-judge)"
+        },
+        {
+          "artifact": "verifications/pilot-cc/codex-2026-12-12.md and verifications/pilot-cc/codex-2026-12-12.json",
+          "date": "2026-12-12",
+          "layer": "second-reading",
+          "who": "independent lawyer agent, OpenAI Codex (GPT-6), second-reading judge",
+          "sourceVersion": "Criminal Code (C-46), Justice Canada laws-lois-xml snapshot 855cdfc65207a6906c414e09a77d7f93267c5356; lims pit-date 2026-07-18; lims current-date 2026-07-21; English and French",
+          "scope": "32 of 32 rules; kind, actor, statement, conditions, overrides judged (160 fields); amounts, formula and defLinks not applicable under the pilot record shape (96 slots); bilingual provision pass",
+          "found": "160 applicable fields: 140 ok, 8 wrong, 8 contestable, 4 missing. Wrong: actor 1, statement 6, overrides 1. Contestable: kind 3, actor 3, statement 2. Missing: conditions 3, overrides 1. Escalations: CC-22-3 English/French counsel definition; CC-47-3 treason/high treason corroboration scope. Mechanical checks: golden and counts pass; rules_pilot checks pass; no accounting vars; comparator/boundary not applicable; lake build CaLaw passes.",
+          "notChecked": [
+            "case law",
+            "guidance divergence",
+            "provisions outside the closure",
+            "versions after the pinned date"
+          ],
+          "statementHash": "stmt-6334193b (verify in docs/rules-blocks.json)"
         }
       ],
       "dependsOn": []
@@ -355,6 +371,21 @@
           "notChecked": [
             "case law",
             "guidance divergence (CRA Folios / Interpretation Bulletins)",
+            "provisions outside the closure",
+            "versions after the pinned date"
+          ]
+        },
+        {
+          "layer": "second-reading",
+          "who": "lawyer agent, independent verification run: OpenAI Codex (GPT-6; exact deployment version not surfaced). Drafter family not recorded in the block entry on main (drafter described only as “Muse agent Moon”); filed as second-reading under the registry rule.",
+          "date": "2026-12-12",
+          "sourceVersion": "Income Tax Act (I-3.3), lims pit-date 2026-06-18, src-data/laws-lois-xml snapshot 855cdfc, English and French",
+          "scope": "84 of 84 rules, 672 of 672 fields (kind, actor, statement, conditions, amounts, formula, overrides, defLinks); English and French; all wrong and contestable fields anchored to statutory XML phrases",
+          "found": "64 non-ok field verdicts. Per-field counts in verifications/ita-income-basics/openai-codex-gpt-6-2026-12-12.json. Compared with Google Gemini 2026-12-10 run: 156 field-level verdict disagreements, each listed in raw artifact. Notable concerns include ITA-6-2 statement omitting liability insurance in F; ITA-56-6 conditions omitting designated-recipient branch (c); ITA-62-1 typed formula omitting paragraph (c)(ii); ITA-63-4 defLink target. No rules modified.",
+          "artifact": "verifications/ita-income-basics/openai-codex-gpt-6-2026-12-12.md and verifications/ita-income-basics/openai-codex-gpt-6-2026-12-12.json",
+          "notChecked": [
+            "case law",
+            "guidance divergence",
             "provisions outside the closure",
             "versions after the pinned date"
           ]
@@ -718,6 +749,41 @@
           "scope": "All 82 rules of ita-seniors-families across both English and French I-3.3.xml (2 blind audit sittings on v1 + post-fix re-judgment on v2)",
           "sourceVersion": "Income Tax Act (I-3.3) as consolidated 2026-10-29 (lims:pit-date 2026-06-18, current-date 2026-10-29) in src-data/laws-lois-xml/{eng/acts,fra/lois}/I-3.3.xml",
           "who": "independent cross-family blind second reader (pre-PR): Anthropic Claude Fable 5.2 (claude-fable-5-2) via Claude Code CLI judging a Google Gemini (Antigravity) encoding"
+        },
+        {
+          "layer": "cross-family-judge",
+          "who": "independent cross-family lawyer agent: OpenAI Codex (GPT-6)",
+          "date": "2026-12-12",
+          "sourceVersion": "Income Tax Act (I-3.3) consolidated 2026-10-29 (lims:pit-date 2026-06-18; current-date 2026-10-29)",
+          "scope": "All 82 rules × 8 fields; English and French official text; statement hash stmt-6dae7186.",
+          "found": {
+            "kind": {
+              "wrong": 2,
+              "contestable": 1
+            },
+            "statement": {
+              "wrong": 1,
+              "contestable": 4
+            },
+            "conditions": {
+              "wrong": 1,
+              "contestable": 3
+            },
+            "formula": {
+              "contestable": 1
+            },
+            "overrides": {
+              "wrong": 2,
+              "contestable": 10
+            }
+          },
+          "artifact": "verifications/ita-seniors-families/openai-codex-gpt-6-2026-12-12.json; verifications/ita-seniors-families/openai-codex-gpt-6-2026-12-12.md",
+          "notChecked": [
+            "Case law",
+            "Guidance divergence",
+            "Provisions outside the closure",
+            "Versions after the pinned date"
+          ]
         }
       ],
       "dependsOn": [],
@@ -1340,7 +1406,23 @@
       "status": "done",
       "title": "Homicide and causation",
       "updated": "2026-12-12",
-      "verifications": [],
+      "verifications": [
+        {
+          "layer": "cross-family-judge",
+          "who": "independent lawyer agent (cross-family judge), OpenAI Codex",
+          "date": "2026-12-12",
+          "sourceVersion": "Criminal Code (C-46), LIMS pit-date 2026-07-18 (XML current-date 2026-07-21), EN and FR",
+          "scope": "19 of 19 rules; 152 of 152 fields (kind, actor, statement, conditions, amounts, formula, overrides, defLinks); bilingual text, operative phrases, edge direction and definitions.",
+          "found": "149 ok, 0 wrong, 0 missing, 3 contestable. CC-222-6.statement and conditions: EN “by false evidence” vs FR “par de faux témoignages”; common scope requires adjudication. CC-227-4.overrides: application-gate edge convention leaves subjectTo vs exception contestable. No clear statutory transcription defects.",
+          "artifact": "verifications/cc-homicide-causation/openai-codex-2026-12-12.md and verifications/cc-homicide-causation/openai-codex-2026-12-12.json",
+          "notChecked": [
+            "Case law; relevant doctrines recorded as gaps.",
+            "Guidance divergence; packet text only.",
+            "Provisions outside the closure beyond named references and gaps.",
+            "Versions after the pinned date."
+          ]
+        }
+      ],
       "dependsOn": [
         "pilot-cc"
       ],
@@ -1527,20 +1609,39 @@
     },
     {
       "act": "Criminal Code (C-46)",
-      "claimIssue": null,
-      "claimedOn": null,
-      "holder": null,
+      "claimIssue": 915,
+      "claimedOn": "2026-12-12",
+      "holder": "FileBay",
       "id": "cc-conjugal-marriage",
       "landedOn": null,
-      "notes": "Criminal Code phase. Sub-block of the remainder of former block cc-offences-person, split at landing of cc-homicide-causation per Steward's decision on claim issue #180 (docs/block-sizing.md). Mental elements that live in case law are marked as gaps, never as satisfied rules.",
+      "notes": "Criminal Code phase. Split from cc-offences-person per Steward's decision on claim issue #180 (docs/block-sizing.md). Encoded ss. 290 to 295 of the Criminal Code in CaLaw/Rules/ConjugalMarriage.lean from tools/rules_cc-conjugal-marriage.py (data-driven), importing CaLaw.Rules; ss. 287 to 289 are repealed and carry no rule. 23 rules (9 definition, 9 prohibition, 4 exemption, 1 penalty), 17 override edges (16 resolved inside the block: each of the four s. 290(2) matters of defence carries an exception edge to each of the four bigamy branches in s. 290(1); 1 deeming edge to subject matter marked unencoded, s. 290(4)), 31 definition links, 0 typed formulas, 34 prose conditions on 19 rules recorded as marked debt under Design Plan v2. Definition closure: encoded in-block: bigamy (s. 290(1), four branch rules). Relied on by reference: form of marriage (s. 214, cc-duties-negligence, CC-214-FOM). Named gaps: spouse (ordinary meaning), Canadian citizen (Citizenship Act), feigned marriage, polygamy and conjugal union (no statutory definition), lawful authority to solemnize marriage and certificate of marriage (provincial law), the federal and provincial marriage laws in s. 295, and the s. 787(1) summary conviction penalty. Good faith, reasonable grounds and 'against their will' are case-law content, marked as gaps and never as satisfied rules. The exclusion of a defence and the evidence rules (ss. 290(3), 290(5), 291(2), 293(2)) are carried as definitions by convention; the s. 292(2) corroboration rule is a prohibition on the court, following pilot-cc's CC-47-3. CC-293-2-EVID encodes s. 293(2) (the suffix avoids a Lean name clash with s. 293.2). Second reading (fresh same-family readers, each seeing only the draft data, the full provision text EN and FR, and docs/rule-shape.md): round 1, 23 rules, 184 fields: 177 ok, 0 wrong, 7 defensible, 16 rules right on every field; round 2 re-judged the 4 rules touched for defensible points (gap names on ss. 290(2)(a), (b) and 294(b), the one-witness condition on s. 292(2)), 32 fields: 30 ok, 0 wrong, 2 defensible. French version checked by the readers: no divergence changes the meaning of a rule (s. 290(2)(b) counts days, 'jour'; s. 293(1)(b) 'participe' and 'tendant à sanctionner'; 'célébrer' for both celebrates and solemnizes in ss. 293.1 to 295); the English text is encoded. Accounting (tools/accounting.py): 23 rules, 0 unaccounted items. Statement hash: stmt-fc509f1b, from claim issue 915 (the cc-offences-person brief hash, from claim issue #180; this sub-block has no brief page of its own yet).",
       "scope": "Part VIII, ss. 287 to 295 (bigamy, polygamy, forced or underage marriage, unlawful solemnization; ss. 287 to 289 repealed). Split from cc-offences-person per Steward's decision on claim issue #180",
-      "status": "unclaimed",
+      "status": "done",
       "title": "Offences against conjugal rights and marriage",
       "updated": "2026-12-12",
-      "verifications": [],
+      "verifications": [
+        {
+          "layer": "second-reading",
+          "who": "lawyer agent run as fresh sub-agents, same-family: Anthropic Claude (claude-opus-5-5) in Claude Code, the same model family as the drafter",
+          "date": "2026-12-12",
+          "sourceVersion": "Criminal Code (C-46), English and French XML from the src-data/laws-lois-xml snapshot held in the repo tree",
+          "scope": "all rules, round 1 on 23 rules (184 fields) against the full English and French text of ss. 287 to 295 with docs/rule-shape.md; the readers saw no drafting notes",
+          "found": "Round 1: 0 wrong, 7 defensible; round 2 on the 4 rules touched for defensible points: 0 wrong, 2 defensible.",
+          "artifact": "second-reading verdict files (two rounds), summarized in the block's pull request; not committed",
+          "notChecked": [
+            "case law",
+            "guidance divergence",
+            "provisions outside the closure",
+            "versions after the pinned date"
+          ]
+        }
+      ],
       "dependsOn": [
         "pilot-cc"
-      ]
+      ],
+      "comparators": "not-applicable",
+      "boundary": "not-applicable",
+      "properties": "not-applicable"
     },
     {
       "act": "Criminal Code (C-46)",
