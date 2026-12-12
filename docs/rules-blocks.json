@@ -2037,6 +2037,21 @@
             "Case law and ESDC / Social Security Tribunal guidance on severe and prolonged disability",
             "No Lean files or rule encodings were modified by this verification run"
           ]
+        },
+        {
+          "layer": "second-reading",
+          "who": "independent lawyer agent, OpenAI Codex (GPT-6 Luna); two isolated statutory reading batches; main does not record the drafter model family",
+          "date": "2026-12-12",
+          "sourceVersion": "Canada Pension Plan (C-8), Justice Canada XML snapshot 855cdfc; consolidation dated 2026-10-20; lims:pit-date 2024-12-17; lims:current-date 2026-10-19; English and French",
+          "scope": "26 of 26 rules, 208 of 208 fields (kind, actor, statement, conditions, amounts, formula, overrides, defLinks); bilingual EN/FR provision pass",
+          "found": "17 non-ok fields: actor ok 24, contestable 1, wrong 1, statement contestable 5, ok 19, wrong 2, conditions contestable 2, ok 23, wrong 1, amounts ok 25, wrong 1, overrides ok 23, contestable 3, defLinks ok 25, contestable 1; defect and contestable calls recorded per rule; 69 field-status disagreements against the two prior machine-readable runs",
+          "artifact": "verifications/cpp-disability/openai-codex-gpt-6-luna-2026-12-12.json and verifications/cpp-disability/openai-codex-gpt-6-luna-2026-12-12.md",
+          "notChecked": [
+            "case law",
+            "guidance divergence",
+            "provisions outside the closure",
+            "versions after the pinned date"
+          ]
         }
       ],
       "dependsOn": [
