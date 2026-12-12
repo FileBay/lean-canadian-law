@@ -566,6 +566,21 @@
             "provisions outside the closure",
             "versions after the pinned date"
           ]
+        },
+        {
+          "layer": "second-reading",
+          "who": "independent lawyer agent; OpenAI Codex, GPT-6 Luna",
+          "date": "2026-12-12",
+          "sourceVersion": "Income Tax Act (I-3.3), Justice Canada XML snapshot 855cdfc65207a6906c414e09a77d7f93267c5356 (2026-11-16); lims:pit-date 2026-06-18; lims:lastAmendedDate 2026-06-18; lims:current-date 2026-10-29; English and French.",
+          "scope": "115 of 115 rules; all 920 fields (kind, actor, statement, conditions, amounts, formula, overrides, defLinks); English and French bilingual pass per rule.",
+          "found": "889 ok, 1 wrong, 13 contestable, 17 missing across 26 rules; statement wrong x1/contestable x6 (ITA-40-3.16 omission and scope interpretations); conditions missing x11/contestable x1; overrides missing x2/contestable x1; defLinks missing x4/contestable x5. 6 escalations; 50 gap calls. 89 rules all-ok. 61 field-status disagreements with the Google Gemini 4 Hydrogen run (2026-12-12), 49 with the Muse second reading (2026-12-10), and 11 with its 25-rule re-judgment. Mechanical layers clean; no rules changed.",
+          "artifact": "verifications/ita-capital-gains-dispositions/openai-codex-gpt-6-luna-2026-12-12.json and verifications/ita-capital-gains-dispositions/openai-codex-gpt-6-luna-2026-12-12.md",
+          "notChecked": [
+            "case law",
+            "guidance divergence",
+            "provisions outside the closure",
+            "versions after the pinned date"
+          ]
         }
       ]
     },
