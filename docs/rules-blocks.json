@@ -79,6 +79,22 @@
           "scope": "32 of 32 rules, 256 of 256 fields (kind, actor, statement, conditions, amounts, formula, overrides, defLinks), full EN and FR bilingual pass (R. v. Daoust); Layer 0-1 tools re-run (accounting.py raised 2 D1 items, both recorded as defLinks missing; comparators.py 0 formula rules)",
           "sourceVersion": "Criminal Code (C-46) as consolidated 2026-07-22 (lims:pit-date 2026-07-18, lims:current-date 2026-07-21), justicecanada/laws-lois-xml snapshot 855cdfc (2026-11-16), English and French",
           "who": "independent lawyer agent, Google Gemini (Gemini 4 Hydrogen, High runner; Gemini Pro isolated advisor on escalated second readings), blind to prior runs' raw verdicts; filed as second-reading because pilot-cc drafter family is not recorded (if not Google Gemini, layer may be relabelled cross-family-judge)"
+        },
+        {
+          "artifact": "verifications/pilot-cc/codex-2026-12-12.md and verifications/pilot-cc/codex-2026-12-12.json",
+          "date": "2026-12-12",
+          "layer": "second-reading",
+          "who": "independent lawyer agent, OpenAI Codex (GPT-6), second-reading judge",
+          "sourceVersion": "Criminal Code (C-46), Justice Canada laws-lois-xml snapshot 855cdfc65207a6906c414e09a77d7f93267c5356; lims pit-date 2026-07-18; lims current-date 2026-07-21; English and French",
+          "scope": "32 of 32 rules; kind, actor, statement, conditions, overrides judged (160 fields); amounts, formula and defLinks not applicable under the pilot record shape (96 slots); bilingual provision pass",
+          "found": "160 applicable fields: 140 ok, 8 wrong, 8 contestable, 4 missing. Wrong: actor 1, statement 6, overrides 1. Contestable: kind 3, actor 3, statement 2. Missing: conditions 3, overrides 1. Escalations: CC-22-3 English/French counsel definition; CC-47-3 treason/high treason corroboration scope. Mechanical checks: golden and counts pass; rules_pilot checks pass; no accounting vars; comparator/boundary not applicable; lake build CaLaw passes.",
+          "notChecked": [
+            "case law",
+            "guidance divergence",
+            "provisions outside the closure",
+            "versions after the pinned date"
+          ],
+          "statementHash": "stmt-6334193b (verify in docs/rules-blocks.json)"
         }
       ],
       "dependsOn": []
