@@ -368,3 +368,17 @@ the earlier branch. Second-reading checks compare every parallel
 branch (resident vs. non-resident, spouse vs. dependant, earlier vs.
 later paragraph) individually against both official texts for
 repeated parenthetical carve-outs (`"other than..."` / `"sauf..."`).
+
+### 28. Statutory prerequisites omitted from structured application-gate conditions
+
+An `applicationGate` rule's `conditions` list is empty or incomplete even
+though the enacted provision makes the rule's operation depend on a trigger
+and/or mandatory prerequisites. Accurate prose in `statement`, `quote`, or an
+override note does not supply those structured conditions. Instance: Income
+Tax Act s. 89(13) (`DIV-89-13`, Finding #722), where `conditions` was `[]`
+despite the prior s. 89(12) revocation trigger, Ministerial written consent,
+and compliance with Ministerial conditions in paragraphs (a) and (b). Check:
+no complete mechanical form. For every `applicationGate`, the second reading
+compares `conditions` individually against the operative trigger and each
+conjunctive or disjunctive prerequisite in both official English and French
+texts; do not infer structured conditions from prose fields.
