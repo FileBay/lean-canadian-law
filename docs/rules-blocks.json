@@ -2288,20 +2288,39 @@
     },
     {
       "act": "Old Age Security Act (O-9)",
-      "claimIssue": null,
-      "claimedOn": null,
+      "claimIssue": 935,
+      "claimedOn": "2026-12-12",
       "dependsOn": [
         "oas-pension-eligibility-amount"
       ],
-      "holder": null,
+      "holder": "FileBay",
       "id": "oas-pension-payment",
       "landedOn": null,
-      "notes": "Roadmap: Old Age Security 1. Remainder sub-block of the former block oas-pension (Part I, ss. 3–9.3), split at landing of oas-pension-eligibility-amount per Steward's decision on claim issue #756 and docs/block-sizing.md.",
+      "notes": "Roadmap: Old Age Security 1. Remainder sub-block of the former block oas-pension (Part I, ss. 3–9.3), split at landing of oas-pension-eligibility-amount per Steward's decision on claim issue #756 and docs/block-sizing.md. Encoded ss. 8 to 9.3 of the Old Age Security Act in CaLaw/Rules/OasPensionPayment.lean from tools/rules_oas-pension-payment.py (data-driven), importing CaLaw.Rules, closed over the 10 s. 2 definitions those sections use (re-encoded as OASPAY-2-*, as the sibling OAS blocks do). 31 rules (12 definition, 8 duty, 8 permission, 2 exemption, 1 power), 7 override edges (4 resolved inside the block: ss. 8(2) and 8(2.1) notwithstanding s. 8(1), ss. 9(2) and 9(4) excepting ss. 9(1) and 9(3); 3 marked unencoded: the s. 8(3) 'Subject to this Act' edge to the Act as a whole and the two s. 9.3(2) deemings to subject matter), 66 definition links, 0 typed formulas (the 'later of' date choices in ss. 8(2) and 9.1(4) are recorded as conditions; no provision computes an amount), 43 prose conditions on 20 rules recorded as marked debt under Design Plan v2. s. 8(1) is split into the commencement duty and the regulation-dependent earlier effective date; ss. 9(1), 9(3) and 9(5) are each split into the suspension and the resumption. OASPAY-9.2-RESUME encodes s. 9.2 (the suffix avoids a Lean name clash with OASPAY-9-2, s. 9(2)). Definition closure: encoded in-block: pension, pensioner, application, applicant, benefit, Minister, prescribed, supplement, allowance, release (s. 2). Relied on by reference: the s. 5(3) incarceration rule (oas-pension-eligibility-amount, OASP-5-3). Named gaps: residence in Canada and absence from Canada, and the prescribed earlier effective dates, manner and time (Old Age Security Regulations). Second reading (fresh same-family readers, each seeing only the draft data, the full text of ss. 2 and 8 to 9.3 in EN and FR, and docs/rule-shape.md): round 1, 30 rules, 240 fields: 232 ok, 0 wrong, 8 defensible, 23 rules right on every field; round 2 re-judged the 7 rules touched for those points (s. 9(5) now split, so 31 rules), 56 fields: 53 ok, 1 wrong (the French of s. 9(4) quoted with the wording of s. 9(2); fixed), 2 defensible (exemption actors; taken up); round 3 re-judged those 2 rules, 16 fields: 16 ok. French version checked by the readers: ss. 9(2) and 9(4) are mandatory in French and open with 'Malgré le paragraphe (1)/(3)', where the English says payment 'may be continued without suspension'; noted in the statements, the English encoded, and the exception edges carry the same effect. No other divergence changes the meaning of a rule. Accounting (tools/accounting.py): 31 rules, 2 items adjudicated: 'deemed' in the s. 2 definition of applicant describes persons deemed to have applied under other provisions (ss. 5(2), 26.1), not a deeming made by the definition itself; 'prescribed' in s. 8(1) is used by the earlier-effective-date limb, encoded as OASPAY-8-1B which links OASPAY-2-PRESCRIBED, and not by the commencement limb OASPAY-8-1A. Statement hash: stmt-cbe338fd, from claim issue 935 (the oas-pension brief hash, carried by the sibling oas-pension-eligibility-amount from claim issue #756; this remainder sub-block has no brief page of its own).",
       "scope": "Part I in part (ss. 8–9.3): commencement of pension (s. 8), suspension of pension where pensioner leaves Canada (s. 9), request that pension cease to be payable (s. 9.1), resumption of pension (s. 9.2), and request to cancel pension (s. 9.3)",
-      "status": "unclaimed",
+      "status": "done",
       "title": "The pension: commencement, suspension, cessation and cancellation",
       "updated": "2026-12-12",
-      "verifications": []
+      "verifications": [
+        {
+          "layer": "second-reading",
+          "who": "lawyer agent run as fresh sub-agents, same-family: Anthropic Claude (claude-opus-5-5) in Claude Code, the same model family as the drafter",
+          "date": "2026-12-12",
+          "sourceVersion": "Old Age Security Act (O-9), English and French XML from the src-data/laws-lois-xml snapshot held in the repo tree",
+          "scope": "all rules, round 1 on 30 rules (240 fields) against the full English and French text of ss. 2 and 8 to 9.3 with docs/rule-shape.md; the readers saw no drafting notes",
+          "found": "Round 1: 0 wrong, 8 defensible (6 taken up). Round 2 on the 7 rules touched: 1 wrong (fixed), 2 defensible (taken up). Round 3 on those 2 rules: 0 wrong, 0 defensible.",
+          "artifact": "second-reading verdict files (three rounds), summarized in the block's pull request; not committed",
+          "notChecked": [
+            "case law",
+            "guidance divergence",
+            "provisions outside the closure",
+            "versions after the pinned date"
+          ]
+        }
+      ],
+      "comparators": "not-applicable",
+      "boundary": "not-applicable",
+      "properties": "not-applicable"
     },
     {
       "act": "Old Age Security Act (O-9)",
