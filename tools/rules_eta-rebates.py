@@ -2037,7 +2037,7 @@ PART_IX_TERMS = [
     ('credit note', 'ETA-123-DEF-CREDIT-NOTE', 'a credit note issued under subsection 232(3)', 'A credit note for Part IX is one issued under 232(3).'),
     ('debit note', 'ETA-123-DEF-DEBIT-NOTE', 'a debit note issued under subsection 232(3)', 'A debit note for Part IX is one issued under 232(3).'),
     ('debt security', 'ETA-123-DEF-DEBT-SECURITY', 'a right to be paid money and includes', 'Include rights to monetary payment and monetary deposits. Exclude leases, licences or comparable arrangements for use of non-financial-instrument property.'),
-    ('designated municipal property', 'ETA-123-DEF-DESIGNATED-MUNICIPAL-PROPERTY', 'property (a) that is property of a person', 'At the relevant time the owner must be designated a municipality under 259 and intend at least some use, consumption or supply in its designated activities. The gross tax component in 259(1) must include tax on the supply, import or provincial entry of the property or an improvement at that time, tax deemed paid or collected then, a 129(7) small-supplier-division net-tax addition then, or a 171(4)(b) net-tax addition on cessation of registration then.'),
+    ('designated municipal property', 'ETA-123-DEF-DESIGNATED-MUNICIPAL-PROPERTY', 'property (a) that is property of a person', 'At the relevant time the owner must be designated a municipality under 259. At that time the owner must intend to consume, use or supply the property in designated activities and otherwise than exclusively in non-designated activities. Apply the 123(1) exclusive test to the latter activities: all for a financial institution, all or substantially all for any other person. The gross tax component in 259(1) must include tax on the supply, import or provincial entry of the property or an improvement at that time, tax deemed paid or collected then, a 129(7) small-supplier-division net-tax addition then, or a 171(4)(b) net-tax addition on cessation of registration then.'),
     ('employee', 'ETA-123-DEF-EMPLOYEE', 'an officer', 'An officer also counts as an employee.'),
     ('employer', 'ETA-123-DEF-EMPLOYER', 'the person from whom the officer receives remuneration', "For an officer, the employer is the person paying the officer's remuneration."),
     ('officer', 'ETA-123-DEF-OFFICER', 'a person who holds an office', 'A person holding an office is an officer.'),
@@ -2612,6 +2612,15 @@ for row in DATA:
     if row["id"] in {"ETA-256.2-3", "ETA-256.2-4", "ETA-256.2-5"}:
         row["conditions"].append(transition_scope)
         row["defLinks"].append("ETA-256.2-6.1")
+
+# Section 125 applies to each completed fixed-divisor builder amount,
+# including the separate additional rebate under 256.71(2)(f).
+for row in DATA:
+    if row["provision"] in {"256.4(2)(f)", "256.71(2)(f)", "256.75(2)(f)"}:
+        row["formula"] = greater(lit(0), row["formula"])
+        row["statement"] += " Under s. 125 treat a negative result of this formula as zero."
+    if row["id"] == "ETA-123-DEF-DESIGNATED-MUNICIPAL-PROPERTY":
+        row["defLinks"].append("ETA-123-EXCLUSIVE")
 
 COMBOS = [("ETA-252-1","252.2","subjectTo"), ("ETA-252-3-B","252(2)","exception"),
           ("ETA-254-2-I","254(3)","subjectTo")]

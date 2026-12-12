@@ -6822,7 +6822,7 @@
   "section": "256.4",
   "kind": "duty",
   "actor": "the Minister",
-  "statement": "Pay the transitional rebate to the builder.",
+  "statement": "Pay the transitional rebate to the builder. Under s. 125 treat a negative result of this formula as zero.",
   "conditions": [
    "Under a written-evidenced agreement with the builder entered into by May 2, 2006, the recipient receives an exempt land lease or exempt assignment and an exempt sale of the building or part containing the unit in a single unit residential complex or residential condominium unit.",
    "Possession under the agreement passes on or after July 1, 2006. Giving possession triggers the builder's deemed 191(1) supply and receipt and deemed payment of 165(1) tax at 7%.",
@@ -6843,18 +6843,25 @@
   ],
   "quote": "pay a rebate to the builder equal to the amount determined by the formula",
   "formula": {
-   "rate": [
-    "1/100",
+   "greater": [
     {
-     "sub": [
+     "lit": "0"
+    },
+    {
+     "rate": [
+      "1/100",
       {
-       "var": "possessionValue"
-      },
-      {
-       "rate": [
-        "100/115",
+       "sub": [
         {
-         "var": "buildingPrice"
+         "var": "possessionValue"
+        },
+        {
+         "rate": [
+          "100/115",
+          {
+           "var": "buildingPrice"
+          }
+         ]
         }
        ]
       }
@@ -7024,7 +7031,7 @@
   "section": "256.4",
   "kind": "duty",
   "actor": "the Minister",
-  "statement": "Pay the transitional rebate to the builder.",
+  "statement": "Pay the transitional rebate to the builder. Under s. 125 treat a negative result of this formula as zero.",
   "conditions": [
    "Under a written-evidenced agreement with the builder entered into by May 2, 2006, the recipient receives an exempt land lease or exempt assignment and an exempt sale of the building or part containing the unit in a single unit residential complex or residential condominium unit.",
    "Possession under the agreement passes on or after July 1, 2006. Giving possession triggers the builder's deemed 191(1) supply and receipt and deemed payment of 165(1) tax at 7%.",
@@ -7045,18 +7052,25 @@
   ],
   "quote": "pay a rebate to the builder equal to the amount determined by the formula",
   "formula": {
-   "rate": [
-    "1/100",
+   "greater": [
     {
-     "sub": [
+     "lit": "0"
+    },
+    {
+     "rate": [
+      "1/100",
       {
-       "var": "possessionValue"
-      },
-      {
-       "rate": [
-        "100/107",
+       "sub": [
         {
-         "var": "buildingPrice"
+         "var": "possessionValue"
+        },
+        {
+         "rate": [
+          "100/107",
+          {
+           "var": "buildingPrice"
+          }
+         ]
         }
        ]
       }
@@ -8169,7 +8183,7 @@
   "section": "256.71",
   "kind": "duty",
   "actor": "the Minister",
-  "statement": "This amount is in addition to the rebate payable under 256.4(2). Pay the transitional rebate to the builder.",
+  "statement": "This amount is in addition to the rebate payable under 256.4(2). Pay the transitional rebate to the builder. Under s. 125 treat a negative result of this formula as zero.",
   "conditions": [
    "Under a written-evidenced agreement with the builder entered into by May 2, 2006, the recipient receives an exempt land lease or exempt assignment and an exempt sale of the building or part containing the unit in a single unit residential complex or residential condominium unit.",
    "Possession under the agreement passes on or after January 1, 2008. Giving possession triggers the builder's deemed 191(1) supply and receipt and deemed payment of 165(1) tax at 7%.",
@@ -8190,18 +8204,25 @@
   ],
   "quote": "in addition to the rebate payable under subsection 256.4(2)",
   "formula": {
-   "rate": [
-    "1/100",
+   "greater": [
     {
-     "sub": [
+     "lit": "0"
+    },
+    {
+     "rate": [
+      "1/100",
       {
-       "var": "possessionValue"
-      },
-      {
-       "rate": [
-        "100/115",
+       "sub": [
         {
-         "var": "buildingPrice"
+         "var": "possessionValue"
+        },
+        {
+         "rate": [
+          "100/115",
+          {
+           "var": "buildingPrice"
+          }
+         ]
         }
        ]
       }
@@ -8371,7 +8392,7 @@
   "section": "256.71",
   "kind": "duty",
   "actor": "the Minister",
-  "statement": "This amount is in addition to the rebate payable under 256.4(2). Pay the transitional rebate to the builder.",
+  "statement": "This amount is in addition to the rebate payable under 256.4(2). Pay the transitional rebate to the builder. Under s. 125 treat a negative result of this formula as zero.",
   "conditions": [
    "Under a written-evidenced agreement with the builder entered into by May 2, 2006, the recipient receives an exempt land lease or exempt assignment and an exempt sale of the building or part containing the unit in a single unit residential complex or residential condominium unit.",
    "Possession under the agreement passes on or after January 1, 2008. Giving possession triggers the builder's deemed 191(1) supply and receipt and deemed payment of 165(1) tax at 7%.",
@@ -8392,18 +8413,25 @@
   ],
   "quote": "in addition to the rebate payable under subsection 256.4(2)",
   "formula": {
-   "rate": [
-    "1/100",
+   "greater": [
     {
-     "sub": [
+     "lit": "0"
+    },
+    {
+     "rate": [
+      "1/100",
       {
-       "var": "possessionValue"
-      },
-      {
-       "rate": [
-        "100/107",
+       "sub": [
         {
-         "var": "buildingPrice"
+         "var": "possessionValue"
+        },
+        {
+         "rate": [
+          "100/107",
+          {
+           "var": "buildingPrice"
+          }
+         ]
         }
        ]
       }
@@ -9248,7 +9276,7 @@
   "section": "256.75",
   "kind": "duty",
   "actor": "the Minister",
-  "statement": "Pay the transitional rebate to the builder.",
+  "statement": "Pay the transitional rebate to the builder. Under s. 125 treat a negative result of this formula as zero.",
   "conditions": [
    "Under a written-evidenced agreement with the builder entered into after May 2, 2006 and by October 30, 2007, the recipient receives an exempt land lease or exempt assignment and an exempt sale of the building or part containing the unit in a single unit residential complex or residential condominium unit.",
    "Possession under the agreement passes on or after January 1, 2008. Giving possession triggers the builder's deemed 191(1) supply and receipt and deemed payment of 165(1) tax at 6%.",
@@ -9269,18 +9297,25 @@
   ],
   "quote": "pay a rebate to the builder equal to the amount determined by the formula",
   "formula": {
-   "rate": [
-    "1/100",
+   "greater": [
     {
-     "sub": [
+     "lit": "0"
+    },
+    {
+     "rate": [
+      "1/100",
       {
-       "var": "possessionValue"
-      },
-      {
-       "rate": [
-        "100/114",
+       "sub": [
         {
-         "var": "buildingPrice"
+         "var": "possessionValue"
+        },
+        {
+         "rate": [
+          "100/114",
+          {
+           "var": "buildingPrice"
+          }
+         ]
         }
        ]
       }
@@ -9450,7 +9485,7 @@
   "section": "256.75",
   "kind": "duty",
   "actor": "the Minister",
-  "statement": "Pay the transitional rebate to the builder.",
+  "statement": "Pay the transitional rebate to the builder. Under s. 125 treat a negative result of this formula as zero.",
   "conditions": [
    "Under a written-evidenced agreement with the builder entered into after May 2, 2006 and by October 30, 2007, the recipient receives an exempt land lease or exempt assignment and an exempt sale of the building or part containing the unit in a single unit residential complex or residential condominium unit.",
    "Possession under the agreement passes on or after January 1, 2008. Giving possession triggers the builder's deemed 191(1) supply and receipt and deemed payment of 165(1) tax at 6%.",
@@ -9471,18 +9506,25 @@
   ],
   "quote": "pay a rebate to the builder equal to the amount determined by the formula",
   "formula": {
-   "rate": [
-    "1/100",
+   "greater": [
     {
-     "sub": [
+     "lit": "0"
+    },
+    {
+     "rate": [
+      "1/100",
       {
-       "var": "possessionValue"
-      },
-      {
-       "rate": [
-        "100/106",
+       "sub": [
         {
-         "var": "buildingPrice"
+         "var": "possessionValue"
+        },
+        {
+         "rate": [
+          "100/106",
+          {
+           "var": "buildingPrice"
+          }
+         ]
         }
        ]
       }
@@ -13097,7 +13139,7 @@
   "section": "123",
   "kind": "definition",
   "actor": "the Act",
-  "statement": "At the relevant time the owner must be designated a municipality under 259 and intend at least some use, consumption or supply in its designated activities. The gross tax component in 259(1) must include tax on the supply, import or provincial entry of the property or an improvement at that time, tax deemed paid or collected then, a 129(7) small-supplier-division net-tax addition then, or a 171(4)(b) net-tax addition on cessation of registration then.",
+  "statement": "At the relevant time the owner must be designated a municipality under 259. At that time the owner must intend to consume, use or supply the property in designated activities and otherwise than exclusively in non-designated activities. Apply the 123(1) exclusive test to the latter activities: all for a financial institution, all or substantially all for any other person. The gross tax component in 259(1) must include tax on the supply, import or provincial entry of the property or an improvement at that time, tax deemed paid or collected then, a 129(7) small-supplier-division net-tax addition then, or a 171(4)(b) net-tax addition on cessation of registration then.",
   "conditions": [],
   "overrides": [],
   "quote": "property (a) that is property of a person",
@@ -13112,7 +13154,8 @@
    "ETA-123-SUPPLY",
    "ETA-123-PARTICIPATING-PROV",
    "ETA-123-REGISTRANT",
-   "ETA-123-PERSON"
+   "ETA-123-PERSON",
+   "ETA-123-EXCLUSIVE"
   ]
  },
  {

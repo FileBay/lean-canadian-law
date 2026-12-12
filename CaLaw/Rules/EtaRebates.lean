@@ -2990,13 +2990,13 @@ def rule_ETA_256_4_2_F_PART : Rule :=
     sectionLabel := "256.4",
     kind := .duty,
     actor := "the Minister",
-    statement := "Pay the transitional rebate to the builder.",
+    statement := "Pay the transitional rebate to the builder. Under s. 125 treat a negative result of this formula as zero.",
     conditions := ["Under a written-evidenced agreement with the builder entered into by May 2, 2006, the recipient receives an exempt land lease or exempt assignment and an exempt sale of the building or part containing the unit in a single unit residential complex or residential condominium unit.", "Possession under the agreement passes on or after July 1, 2006. Giving possession triggers the builder's deemed 191(1) supply and receipt and deemed payment of 165(1) tax at 7%.", "Building price totals consideration payable to the builder for the sale of the building, relevant part or other structure forming part of the complex; exclude amounts reasonably regarded as land rent or consideration for an option to purchase the land.", "The complex is in a participating province.", "The recipient does not qualify under 254.1(2).", "The builder has no ITC or other rebate on the deemed tax except this subsection.", "Value the complex at fair market value at the time of the deemed supply."],
     overrides := [
       { kind := .subjectTo, target := "256.4(4)", targetEncoded := true, words := "subject to subsection (4)", note := "" },
     ],
     quote := "pay a rebate to the builder equal to the amount determined by the formula",
-    formula := some (Expr.rate ⟨1, 100⟩ (Expr.sub (Expr.var "possessionValue") (Expr.rate ⟨100, 115⟩ (Expr.var "buildingPrice")))),
+    formula := some (Expr.greater (Expr.lit ⟨0, 1⟩) (Expr.rate ⟨1, 100⟩ (Expr.sub (Expr.var "possessionValue") (Expr.rate ⟨100, 115⟩ (Expr.var "buildingPrice"))))),
     amounts := [],
     defLinks := ["ETA-123-CONSIDERATION", "ETA-123-PARTICIPATING-PROV", "ETA-123-PERSON", "ETA-123-RECIPIENT", "ETA-123-SUPPLY", "ETA-123-EXEMPT-SUPPLY", "ETA-123-SALE", "ETA-123-RES-COMPLEX", "ETA-123-RES-UNIT", "ETA-123-TAX", "ETA-123-MINISTER", "ETA-123-BUILDER", "ETA-123-DEF-FAIR-MARKET-VALUE", "ETA-123-DEF-SINGLE-UNIT-RESIDENTIAL-COMPLEX"] }
 
@@ -3054,13 +3054,13 @@ def rule_ETA_256_4_2_F_OTHER : Rule :=
     sectionLabel := "256.4",
     kind := .duty,
     actor := "the Minister",
-    statement := "Pay the transitional rebate to the builder.",
+    statement := "Pay the transitional rebate to the builder. Under s. 125 treat a negative result of this formula as zero.",
     conditions := ["Under a written-evidenced agreement with the builder entered into by May 2, 2006, the recipient receives an exempt land lease or exempt assignment and an exempt sale of the building or part containing the unit in a single unit residential complex or residential condominium unit.", "Possession under the agreement passes on or after July 1, 2006. Giving possession triggers the builder's deemed 191(1) supply and receipt and deemed payment of 165(1) tax at 7%.", "Building price totals consideration payable to the builder for the sale of the building, relevant part or other structure forming part of the complex; exclude amounts reasonably regarded as land rent or consideration for an option to purchase the land.", "The complex is outside participating provinces.", "The recipient does not qualify under 254.1(2).", "The builder has no ITC or other rebate on the deemed tax except this subsection.", "Value the complex at fair market value at the time of the deemed supply."],
     overrides := [
       { kind := .subjectTo, target := "256.4(4)", targetEncoded := true, words := "subject to subsection (4)", note := "" },
     ],
     quote := "pay a rebate to the builder equal to the amount determined by the formula",
-    formula := some (Expr.rate ⟨1, 100⟩ (Expr.sub (Expr.var "possessionValue") (Expr.rate ⟨100, 107⟩ (Expr.var "buildingPrice")))),
+    formula := some (Expr.greater (Expr.lit ⟨0, 1⟩) (Expr.rate ⟨1, 100⟩ (Expr.sub (Expr.var "possessionValue") (Expr.rate ⟨100, 107⟩ (Expr.var "buildingPrice"))))),
     amounts := [],
     defLinks := ["ETA-123-CONSIDERATION", "ETA-123-PARTICIPATING-PROV", "ETA-123-PERSON", "ETA-123-RECIPIENT", "ETA-123-SUPPLY", "ETA-123-EXEMPT-SUPPLY", "ETA-123-SALE", "ETA-123-RES-COMPLEX", "ETA-123-RES-UNIT", "ETA-123-TAX", "ETA-123-MINISTER", "ETA-123-BUILDER", "ETA-123-DEF-FAIR-MARKET-VALUE", "ETA-123-DEF-SINGLE-UNIT-RESIDENTIAL-COMPLEX"] }
 
@@ -3536,13 +3536,13 @@ def rule_ETA_256_71_2_F_PART : Rule :=
     sectionLabel := "256.71",
     kind := .duty,
     actor := "the Minister",
-    statement := "This amount is in addition to the rebate payable under 256.4(2). Pay the transitional rebate to the builder.",
+    statement := "This amount is in addition to the rebate payable under 256.4(2). Pay the transitional rebate to the builder. Under s. 125 treat a negative result of this formula as zero.",
     conditions := ["Under a written-evidenced agreement with the builder entered into by May 2, 2006, the recipient receives an exempt land lease or exempt assignment and an exempt sale of the building or part containing the unit in a single unit residential complex or residential condominium unit.", "Possession under the agreement passes on or after January 1, 2008. Giving possession triggers the builder's deemed 191(1) supply and receipt and deemed payment of 165(1) tax at 7%.", "Building price totals consideration payable to the builder for the sale of the building, relevant part or other structure forming part of the complex; exclude amounts reasonably regarded as land rent or consideration for an option to purchase the land.", "The complex is in a participating province.", "The recipient does not qualify under 254.1(2).", "The builder has no ITC or other rebate on the deemed tax except this subsection and 256.4(2).", "Value the complex at fair market value at the time of the deemed supply."],
     overrides := [
       { kind := .subjectTo, target := "256.71(4)", targetEncoded := true, words := "subject to subsection (4)", note := "" },
     ],
     quote := "in addition to the rebate payable under subsection 256.4(2)",
-    formula := some (Expr.rate ⟨1, 100⟩ (Expr.sub (Expr.var "possessionValue") (Expr.rate ⟨100, 115⟩ (Expr.var "buildingPrice")))),
+    formula := some (Expr.greater (Expr.lit ⟨0, 1⟩) (Expr.rate ⟨1, 100⟩ (Expr.sub (Expr.var "possessionValue") (Expr.rate ⟨100, 115⟩ (Expr.var "buildingPrice"))))),
     amounts := [],
     defLinks := ["ETA-123-CONSIDERATION", "ETA-123-PARTICIPATING-PROV", "ETA-123-PERSON", "ETA-123-RECIPIENT", "ETA-123-SUPPLY", "ETA-123-EXEMPT-SUPPLY", "ETA-123-SALE", "ETA-123-RES-COMPLEX", "ETA-123-RES-UNIT", "ETA-123-TAX", "ETA-123-MINISTER", "ETA-123-BUILDER", "ETA-123-DEF-FAIR-MARKET-VALUE", "ETA-123-DEF-SINGLE-UNIT-RESIDENTIAL-COMPLEX"] }
 
@@ -3600,13 +3600,13 @@ def rule_ETA_256_71_2_F_OTHER : Rule :=
     sectionLabel := "256.71",
     kind := .duty,
     actor := "the Minister",
-    statement := "This amount is in addition to the rebate payable under 256.4(2). Pay the transitional rebate to the builder.",
+    statement := "This amount is in addition to the rebate payable under 256.4(2). Pay the transitional rebate to the builder. Under s. 125 treat a negative result of this formula as zero.",
     conditions := ["Under a written-evidenced agreement with the builder entered into by May 2, 2006, the recipient receives an exempt land lease or exempt assignment and an exempt sale of the building or part containing the unit in a single unit residential complex or residential condominium unit.", "Possession under the agreement passes on or after January 1, 2008. Giving possession triggers the builder's deemed 191(1) supply and receipt and deemed payment of 165(1) tax at 7%.", "Building price totals consideration payable to the builder for the sale of the building, relevant part or other structure forming part of the complex; exclude amounts reasonably regarded as land rent or consideration for an option to purchase the land.", "The complex is outside participating provinces.", "The recipient does not qualify under 254.1(2).", "The builder has no ITC or other rebate on the deemed tax except this subsection and 256.4(2).", "Value the complex at fair market value at the time of the deemed supply."],
     overrides := [
       { kind := .subjectTo, target := "256.71(4)", targetEncoded := true, words := "subject to subsection (4)", note := "" },
     ],
     quote := "in addition to the rebate payable under subsection 256.4(2)",
-    formula := some (Expr.rate ⟨1, 100⟩ (Expr.sub (Expr.var "possessionValue") (Expr.rate ⟨100, 107⟩ (Expr.var "buildingPrice")))),
+    formula := some (Expr.greater (Expr.lit ⟨0, 1⟩) (Expr.rate ⟨1, 100⟩ (Expr.sub (Expr.var "possessionValue") (Expr.rate ⟨100, 107⟩ (Expr.var "buildingPrice"))))),
     amounts := [],
     defLinks := ["ETA-123-CONSIDERATION", "ETA-123-PARTICIPATING-PROV", "ETA-123-PERSON", "ETA-123-RECIPIENT", "ETA-123-SUPPLY", "ETA-123-EXEMPT-SUPPLY", "ETA-123-SALE", "ETA-123-RES-COMPLEX", "ETA-123-RES-UNIT", "ETA-123-TAX", "ETA-123-MINISTER", "ETA-123-BUILDER", "ETA-123-DEF-FAIR-MARKET-VALUE", "ETA-123-DEF-SINGLE-UNIT-RESIDENTIAL-COMPLEX"] }
 
@@ -3970,13 +3970,13 @@ def rule_ETA_256_75_2_F_PART : Rule :=
     sectionLabel := "256.75",
     kind := .duty,
     actor := "the Minister",
-    statement := "Pay the transitional rebate to the builder.",
+    statement := "Pay the transitional rebate to the builder. Under s. 125 treat a negative result of this formula as zero.",
     conditions := ["Under a written-evidenced agreement with the builder entered into after May 2, 2006 and by October 30, 2007, the recipient receives an exempt land lease or exempt assignment and an exempt sale of the building or part containing the unit in a single unit residential complex or residential condominium unit.", "Possession under the agreement passes on or after January 1, 2008. Giving possession triggers the builder's deemed 191(1) supply and receipt and deemed payment of 165(1) tax at 6%.", "Building price totals consideration payable to the builder for the sale of the building, relevant part or other structure forming part of the complex; exclude amounts reasonably regarded as land rent or consideration for an option to purchase the land.", "The complex is in a participating province.", "The recipient does not qualify under 254.1(2).", "The builder has no ITC or other rebate on the deemed tax except this subsection.", "Value the complex at fair market value at the time of the deemed supply."],
     overrides := [
       { kind := .subjectTo, target := "256.75(4)", targetEncoded := true, words := "subject to subsection (4)", note := "" },
     ],
     quote := "pay a rebate to the builder equal to the amount determined by the formula",
-    formula := some (Expr.rate ⟨1, 100⟩ (Expr.sub (Expr.var "possessionValue") (Expr.rate ⟨100, 114⟩ (Expr.var "buildingPrice")))),
+    formula := some (Expr.greater (Expr.lit ⟨0, 1⟩) (Expr.rate ⟨1, 100⟩ (Expr.sub (Expr.var "possessionValue") (Expr.rate ⟨100, 114⟩ (Expr.var "buildingPrice"))))),
     amounts := [],
     defLinks := ["ETA-123-CONSIDERATION", "ETA-123-PARTICIPATING-PROV", "ETA-123-PERSON", "ETA-123-RECIPIENT", "ETA-123-SUPPLY", "ETA-123-EXEMPT-SUPPLY", "ETA-123-SALE", "ETA-123-RES-COMPLEX", "ETA-123-RES-UNIT", "ETA-123-TAX", "ETA-123-MINISTER", "ETA-123-BUILDER", "ETA-123-DEF-FAIR-MARKET-VALUE", "ETA-123-DEF-SINGLE-UNIT-RESIDENTIAL-COMPLEX"] }
 
@@ -4034,13 +4034,13 @@ def rule_ETA_256_75_2_F_OTHER : Rule :=
     sectionLabel := "256.75",
     kind := .duty,
     actor := "the Minister",
-    statement := "Pay the transitional rebate to the builder.",
+    statement := "Pay the transitional rebate to the builder. Under s. 125 treat a negative result of this formula as zero.",
     conditions := ["Under a written-evidenced agreement with the builder entered into after May 2, 2006 and by October 30, 2007, the recipient receives an exempt land lease or exempt assignment and an exempt sale of the building or part containing the unit in a single unit residential complex or residential condominium unit.", "Possession under the agreement passes on or after January 1, 2008. Giving possession triggers the builder's deemed 191(1) supply and receipt and deemed payment of 165(1) tax at 6%.", "Building price totals consideration payable to the builder for the sale of the building, relevant part or other structure forming part of the complex; exclude amounts reasonably regarded as land rent or consideration for an option to purchase the land.", "The complex is outside participating provinces.", "The recipient does not qualify under 254.1(2).", "The builder has no ITC or other rebate on the deemed tax except this subsection.", "Value the complex at fair market value at the time of the deemed supply."],
     overrides := [
       { kind := .subjectTo, target := "256.75(4)", targetEncoded := true, words := "subject to subsection (4)", note := "" },
     ],
     quote := "pay a rebate to the builder equal to the amount determined by the formula",
-    formula := some (Expr.rate ⟨1, 100⟩ (Expr.sub (Expr.var "possessionValue") (Expr.rate ⟨100, 106⟩ (Expr.var "buildingPrice")))),
+    formula := some (Expr.greater (Expr.lit ⟨0, 1⟩) (Expr.rate ⟨1, 100⟩ (Expr.sub (Expr.var "possessionValue") (Expr.rate ⟨100, 106⟩ (Expr.var "buildingPrice"))))),
     amounts := [],
     defLinks := ["ETA-123-CONSIDERATION", "ETA-123-PARTICIPATING-PROV", "ETA-123-PERSON", "ETA-123-RECIPIENT", "ETA-123-SUPPLY", "ETA-123-EXEMPT-SUPPLY", "ETA-123-SALE", "ETA-123-RES-COMPLEX", "ETA-123-RES-UNIT", "ETA-123-TAX", "ETA-123-MINISTER", "ETA-123-BUILDER", "ETA-123-DEF-FAIR-MARKET-VALUE", "ETA-123-DEF-SINGLE-UNIT-RESIDENTIAL-COMPLEX"] }
 
@@ -5992,13 +5992,13 @@ def rule_ETA_123_DEF_DESIGNATED_MUNICIPAL_PROPERTY : Rule :=
     sectionLabel := "123",
     kind := .definition,
     actor := "the Act",
-    statement := "At the relevant time the owner must be designated a municipality under 259 and intend at least some use, consumption or supply in its designated activities. The gross tax component in 259(1) must include tax on the supply, import or provincial entry of the property or an improvement at that time, tax deemed paid or collected then, a 129(7) small-supplier-division net-tax addition then, or a 171(4)(b) net-tax addition on cessation of registration then.",
+    statement := "At the relevant time the owner must be designated a municipality under 259. At that time the owner must intend to consume, use or supply the property in designated activities and otherwise than exclusively in non-designated activities. Apply the 123(1) exclusive test to the latter activities: all for a financial institution, all or substantially all for any other person. The gross tax component in 259(1) must include tax on the supply, import or provincial entry of the property or an improvement at that time, tax deemed paid or collected then, a 129(7) small-supplier-division net-tax addition then, or a 171(4)(b) net-tax addition on cessation of registration then.",
     conditions := [],
     overrides := [],
     quote := "property (a) that is property of a person",
     formula := none,
     amounts := [],
-    defLinks := ["ETA-123-DEF-IMPORT", "ETA-123-DEF-MUNICIPALITY", "ETA-123-PROPERTY", "ETA-123-IMPROVEMENT", "ETA-123-TAX", "ETA-123-SUPPLY", "ETA-123-PARTICIPATING-PROV", "ETA-123-REGISTRANT", "ETA-123-PERSON"] }
+    defLinks := ["ETA-123-DEF-IMPORT", "ETA-123-DEF-MUNICIPALITY", "ETA-123-PROPERTY", "ETA-123-IMPROVEMENT", "ETA-123-TAX", "ETA-123-SUPPLY", "ETA-123-PARTICIPATING-PROV", "ETA-123-REGISTRANT", "ETA-123-PERSON", "ETA-123-EXCLUSIVE"] }
 
 def rule_ETA_123_DEF_EMPLOYEE : Rule :=
   { id := "ETA-123-DEF-EMPLOYEE",

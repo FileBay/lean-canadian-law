@@ -164,4 +164,30 @@ theorem transitionBeforeRentalCalculation :
       amountEq (rebateValue r (("samePersonTransitionRebates", ⟨0,1⟩) ::
         transitionInputs 0 1)) ⟨360,1⟩) = true := by decide
 
+-- ETA 125 applies after the fixed-denominator builder calculation.
+-- With buildingPrice = 1000 × E, the break-even deemed-supply FMV is 100000.
+private def builderFloorCases (r : Rule) (e : Int) : Bool :=
+  [(90000, 0), (100000, 0), (110000, 100)].all fun p =>
+    amountEq (rebateValue r [("possessionValue", ⟨p.1,1⟩), ("buildingPrice", ⟨1000 * e,1⟩)])
+      ⟨p.2,1⟩
+
+theorem builderFloor2564 :
+    builderFloorCases rule_ETA_256_4_2_F_PART 115 = true ∧
+    builderFloorCases rule_ETA_256_4_2_F_OTHER 107 = true := by decide
+
+theorem builderFloor25671 :
+    builderFloorCases rule_ETA_256_71_2_F_PART 115 = true ∧
+    builderFloorCases rule_ETA_256_71_2_F_OTHER 107 = true := by decide
+
+theorem builderFloor25675 :
+    builderFloorCases rule_ETA_256_75_2_F_PART 114 = true ∧
+    builderFloorCases rule_ETA_256_75_2_F_OTHER 106 = true := by decide
+
+-- The designation and exclusivity tests are legal predicates outside evalExpr.
+theorem designatedPropertySaleDependencies :
+    rule_ETA_257_1_1.defLinks.contains "ETA-123-DEF-DESIGNATED-MUNICIPAL-PROPERTY" = true ∧
+    rule_ETA_123_DEF_DESIGNATED_MUNICIPAL_PROPERTY.defLinks.contains "ETA-123-EXCLUSIVE" = true ∧
+    amountEq (rebateValue rule_ETA_257_1_1
+      [("basicContent", ⟨75,1⟩), ("saleTax", ⟨90,1⟩)]) ⟨75,1⟩ = true := by decide
+
 end CaLaw.Rules.EtaRebatesProperties
