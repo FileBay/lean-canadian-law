@@ -3979,6 +3979,7 @@ theorem cond_div_83_3_1a_pos_1 : evalRuleItaDivCond rule_DIV_83_3_1A { facts := 
 theorem cond_div_83_3_1a_neg_1 : evalRuleItaDivCond rule_DIV_83_3_1A { facts := [.relatesToS83_3LateElection] } = false := by decide
 theorem cond_div_83_3_1b_pos_1 : evalRuleItaDivCond rule_DIV_83_3_1B { facts := [.relatesToS83_3LateElection, .writtenRequestServedPersonallyOrByRegisteredMail, .taxpayerDidNotComplyWithin90DaysOfService] } = true := by decide
 theorem cond_div_83_3_1b_neg_1 : evalRuleItaDivCond rule_DIV_83_3_1B { facts := [.writtenRequestServedPersonallyOrByRegisteredMail] } = false := by decide
+theorem cond_div_83_3_1b_neg_2 : evalRuleItaDivCond rule_DIV_83_3_1B { facts := [.writtenRequestServedPersonallyOrByRegisteredMail, .taxpayerDidNotComplyWithin90DaysOfService] } = false := by decide
 theorem cond_div_184_3_pos_1 : evalRuleItaDivCond rule_DIV_184_3 { facts := [.wouldOwePartIIITaxOnS184_2Excess, .electedPrescribedMannerWithin90DaysOfAssessmentNotice] } = true := by decide
 theorem cond_div_184_3_neg_1 : evalRuleItaDivCond rule_DIV_184_3 { facts := [.wouldOwePartIIITaxOnS184_2Excess] } = false := by decide
 theorem cond_div_184_4_pos_1 : evalRuleItaDivCond rule_DIV_184_4 { facts := [.concurrenceOfCorpAndAllKnownAddressEntitledShareholders, .electedOnOrBefore30MonthsAfterOriginalDividendPayable] } = true := by decide
