@@ -2936,6 +2936,21 @@
             "Provisions outside the closure: unencoded BIA sections (e.g. ss. 4, 11.1(2), 43, 49, 50.4, 57, 61, 66.11-66.4, 67, 168.1)",
             "Versions after the pinned Justice Canada XML date (lims:pit-date 2026-06-20, lims:current-date 2026-06-21)"
           ]
+        },
+        {
+          "layer": "cross-family-judge",
+          "who": "lawyer agent, independent cross-family judge: OpenAI Codex (GPT-6 Luna)",
+          "date": "2026-12-12",
+          "sourceVersion": "Bankruptcy and Insolvency Act (B-3), Justice Canada XML snapshot 855cdfc (2026-11-16), lims:pit-date 2026-06-20, lims:current-date 2026-06-21; English and French",
+          "scope": "28 of 28 rules, 224 of 224 fields (kind, actor, statement, conditions, amounts, formula, overrides, defLinks), bilingual EN/FR pass; one packet per rule; every wrong, missing, or contestable field anchored to official XML or rule-shape text",
+          "found": "208 ok; 16 non-ok: conditions missing 2, wrong 1, contestable 5; statement wrong 1, contestable 5; actor contestable 1; overrides contestable 1. Wrong: BIA-68-11 statement and conditions incorrectly treat the related-person condition as unresolved although FR plural “si ces personnes sont liées au failli” governs both branches. Missing: BIA-68-2-SI and BIA-68-2-TI omit the s. 68(2) scope chapeau. Contestable: standards-force divergence in ss. 68(3), 68(4)(a)(i), 68(5.1), 68(10); s. 68(8) actor; s. 68(10) conditions-field placement; s. 68(13) service scope; s. 68(16) edge targets; s. 68(16)-S saved-power scope. The reviewer confirmed .saving is supported by CaLaw/Rules.lean and the emitted rule; docs/rule-shape.md has a stale seven-kind list. The kind verdict is corrected to ok. Mechanical layers passed. Full disagreements with the prior two judge runs are in the summary and raw artifact.",
+          "artifact": "verifications/bia-surplus-income/openai-codex-2026-12-12.md, verifications/bia-surplus-income/openai-codex-2026-12-12.json, and verifications/bia-surplus-income/packets-2026-12-12.json",
+          "notChecked": [
+            "case law",
+            "guidance divergence",
+            "provisions outside the closure",
+            "versions after the pinned date"
+          ]
         }
       ],
       "dependsOn": [],
