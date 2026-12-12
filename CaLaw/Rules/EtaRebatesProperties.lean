@@ -212,4 +212,38 @@ theorem multipleUnitExcludesComplex :
     links.contains "ETA-123-RES-CONDO-UNIT" = false ∧
     rule_ETA_123_BUILDER.defLinks.contains "ETA-123-DEF-CONDOMINIUM-COMPLEX" = true := by decide
 
+private def scopedEffect (r : Rule) (p a c : String) : Prop :=
+  r.provision = p ∧ r.actor = a ∧ r.conditions = [c]
+
+private instance (r : Rule) (p a c : String) : Decidable (scopedEffect r p a c) := by
+  unfold scopedEffect
+  infer_instance
+
+theorem crownAssignmentPriority :
+    rule_ETA_256_21_8.overrides.map (fun e => (e.kind, e.target, e.targetEncoded, e.words)) =
+      [(.subjectTo, "all equitable and statutory rights of set-off in favour of Her Majesty in right of Canada",
+        false, "the rights of the assignee are subject to all equitable and statutory rights of set-off in favour of Her Majesty in right of Canada")] := by decide
+
+theorem supplierForwardingOnly :
+    scopedEffect rule_ETA_258_1_4 "258.1(4)(a)" "the registrant"
+      "The recipient submits its subsection (2) rebate application to the registrant in the circumstances of subsection (3)." ∧
+    rule_ETA_258_1_4.overrides = [] := by decide
+
+theorem insurerForwardingOnly :
+    scopedEffect rule_ETA_261_31_6 "261.31(6)(a)" "the insurer"
+      "The insurer’s segregated fund submits its subsection (2) rebate application to the insurer in the circumstances of subsection (5)." ∧
+    rule_ETA_261_31_6.overrides = [] := by decide
+
+theorem independentInterestBars :
+    [rule_ETA_258_1_4_B, rule_ETA_261_31_6_B].all (fun r =>
+      r.actor == "the Minister" && r.overrides.map (fun e => e.target) == ["297(4)"]) = true ∧
+    rule_ETA_258_1_4_B.conditions = rule_ETA_258_1_4.conditions ∧
+    rule_ETA_261_31_6_B.conditions = rule_ETA_261_31_6.conditions := by decide
+
+theorem recipientCreditBar :
+    rule_ETA_258_1_4_C.actor = "the recipient" ∧
+    rule_ETA_258_1_4_C.kind = .prohibition ∧
+    rule_ETA_258_1_4_C.conditions = rule_ETA_258_1_4.conditions ∧
+    rule_ETA_258_1_4_C.overrides = [] := by decide
+
 end CaLaw.Rules.EtaRebatesProperties

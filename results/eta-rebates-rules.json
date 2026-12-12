@@ -6085,7 +6085,15 @@
   "actor": "the Crown in right of Canada",
   "statement": "The (6) assignment does not bind the Crown. The Minister need not pay the assignee, the Crown incurs no liability to the assignee, and the assignee's rights remain subject to all Crown rights of equitable or statutory set-off.",
   "conditions": [],
-  "overrides": [],
+  "overrides": [
+   {
+    "kind": "subjectTo",
+    "target": "all equitable and statutory rights of set-off in favour of Her Majesty in right of Canada",
+    "words": "the rights of the assignee are subject to all equitable and statutory rights of set-off in favour of Her Majesty in right of Canada",
+    "note": "256.21(8)(c) preserves Crown set-off against the assignee. The text names the rights without specifying a provision.",
+    "targetEncoded": false
+   }
+  ],
   "quote": "not binding on Her Majesty in right of Canada",
   "formula": null,
   "amounts": [],
@@ -10325,12 +10333,36 @@
  },
  {
   "id": "ETA-258.1-4",
-  "provision": "258.1(4)",
+  "provision": "258.1(4)(a)",
   "section": "258.1",
   "kind": "duty",
   "actor": "the registrant",
-  "statement": "Transmit the (3) application with the Division V return for the period of payment or credit. No 297(4) interest is payable and the recipient has no ITC on the corresponding tax.",
-  "conditions": [],
+  "statement": "Transmit the application to the Minister with the registrant’s Division V return for the reporting period in which the registrant paid or credited an amount on account of the rebate to or in favour of the recipient.",
+  "conditions": [
+   "The recipient submits its subsection (2) rebate application to the registrant in the circumstances of subsection (3)."
+  ],
+  "overrides": [],
+  "quote": "the registrant shall transmit the application to the Minister",
+  "formula": null,
+  "amounts": [],
+  "defLinks": [
+   "ETA-123-MINISTER",
+   "ETA-123-RECIPIENT",
+   "ETA-123-REGISTRANT",
+   "ETA-123-REPORTING-PERIOD",
+   "ETA-123-SUPPLIER"
+  ]
+ },
+ {
+  "id": "ETA-258.1-4-B",
+  "provision": "258.1(4)(b)",
+  "section": "258.1",
+  "kind": "prohibition",
+  "actor": "the Minister",
+  "statement": "No interest under subsection 297(4) is payable on this rebate.",
+  "conditions": [
+   "The recipient submits its subsection (2) rebate application to the registrant in the circumstances of subsection (3)."
+  ],
   "overrides": [
    {
     "kind": "exception",
@@ -10340,15 +10372,32 @@
     "targetEncoded": false
    }
   ],
-  "quote": "the registrant shall transmit the application",
+  "quote": "interest under subsection 297(4) is not payable in respect of the rebate",
   "formula": null,
   "amounts": [],
   "defLinks": [
    "ETA-123-MINISTER",
    "ETA-123-RECIPIENT",
+   "ETA-123-REGISTRANT"
+  ]
+ },
+ {
+  "id": "ETA-258.1-4-C",
+  "provision": "258.1(4)(c)",
+  "section": "258.1",
+  "kind": "prohibition",
+  "actor": "the recipient",
+  "statement": "The recipient may claim no input tax credit for the tax to which the rebate amount paid or credited by the registrant relates.",
+  "conditions": [
+   "The recipient submits its subsection (2) rebate application to the registrant in the circumstances of subsection (3)."
+  ],
+  "overrides": [],
+  "quote": "the recipient is not entitled to claim any input tax credit in respect of the tax",
+  "formula": null,
+  "amounts": [],
+  "defLinks": [
+   "ETA-123-RECIPIENT",
    "ETA-123-REGISTRANT",
-   "ETA-123-REPORTING-PERIOD",
-   "ETA-123-SUPPLIER",
    "ETA-123-TAX"
   ]
  },
@@ -11383,12 +11432,35 @@
  },
  {
   "id": "ETA-261.31-6",
-  "provision": "261.31(6)",
+  "provision": "261.31(6)(a)",
   "section": "261.31",
   "kind": "duty",
   "actor": "the insurer",
-  "statement": "Forward the (5) application with the Division V return for the period of payment or credit. No 297(4) interest is payable.",
-  "conditions": [],
+  "statement": "Transmit the application to the Minister with the insurer’s Division V return for the insurer’s reporting period in which the rebate was paid or credited to the segregated fund.",
+  "conditions": [
+   "The insurer’s segregated fund submits its subsection (2) rebate application to the insurer in the circumstances of subsection (5)."
+  ],
+  "overrides": [],
+  "quote": "the insurer shall transmit the application to the Minister",
+  "formula": null,
+  "amounts": [],
+  "defLinks": [
+   "ETA-123-DEF-INSURER",
+   "ETA-123-DEF-SEGREGATED-FUND",
+   "ETA-123-MINISTER",
+   "ETA-123-REPORTING-PERIOD"
+  ]
+ },
+ {
+  "id": "ETA-261.31-6-B",
+  "provision": "261.31(6)(b)",
+  "section": "261.31",
+  "kind": "prohibition",
+  "actor": "the Minister",
+  "statement": "No interest under subsection 297(4) is payable on this rebate.",
+  "conditions": [
+   "The insurer’s segregated fund submits its subsection (2) rebate application to the insurer in the circumstances of subsection (5)."
+  ],
   "overrides": [
    {
     "kind": "exception",
@@ -11398,14 +11470,13 @@
     "targetEncoded": false
    }
   ],
-  "quote": "the insurer shall transmit the application",
+  "quote": "interest under subsection 297(4) is not payable in respect of the rebate",
   "formula": null,
   "amounts": [],
   "defLinks": [
-   "ETA-123-DEF-INSURER",
-   "ETA-123-DEF-SEGREGATED-FUND",
    "ETA-123-MINISTER",
-   "ETA-123-REPORTING-PERIOD"
+   "ETA-123-DEF-SEGREGATED-FUND",
+   "ETA-123-DEF-INSURER"
   ]
  },
  {
