@@ -2331,6 +2331,21 @@
           "scope": "Pass 1: 48 of 48 rules (384 fields), EN + FR (Shard 1 rules 0..23, Shard 2 rules 24..47); Pass 2: blind re-judgment of all 4 changed rules (OASP-4.1, OASP-5-1B, OASP-5-4, OASP-6), EN + FR",
           "sourceVersion": "Old Age Security Act (O-9), Justice Canada laws-lois-xml (eng/acts/O-9.xml and fra/lois/O-9.xml, lims:pit-date 2025-10-01, lims:lastAmendedDate 2025-10-01, lims:current-date 2025-10-14), English and French",
           "who": "Independent blind bilingual second-reading judges (two isolated read-only shard runs + post-fix re-judgment), Google Gemini (google-gemini-4-neon / Antigravity)"
+        },
+        {
+          "layer": "cross-family-judge",
+          "who": "Independent cross-family lawyer agent: OpenAI Codex (gpt-6-luna), judging the Google Gemini drafter family recorded in the main registry notes",
+          "date": "2026-12-12",
+          "sourceVersion": "Old Age Security Act (O-9), Justice Canada laws-lois-xml snapshot; lims:pit-date 2025-10-01, lims:lastAmendedDate 2025-10-01, lims:current-date 2025-10-14; English and French",
+          "scope": "48 of 48 rules, all eight fields per rule (384 fields), English and French, operative phrases, definition links, override direction, and applicable golden coverage.",
+          "found": "48 rules / 384 fields: 357 ok, 27 non-ok (wrong: kind 3, statement 1, conditions 3; contestable: statement 9, defLinks 1, kind 1, actor 3, conditions 3, overrides 2, formula 1). Findings by field are anchored in the raw record. Mechanical pre-pass passed; 3 accounting flags are the documented false positives in the main registry. No rule encodings were changed. Four bilingual or text-meaning escalations are recorded for follow-up.",
+          "artifact": "verifications/oas-pension-eligibility-amount/openai-codex-gpt-6-2026-12-12.md and verifications/oas-pension-eligibility-amount/openai-codex-gpt-6-2026-12-12.json",
+          "notChecked": [
+            "case law",
+            "guidance divergence",
+            "provisions outside the closure",
+            "versions after the pinned date"
+          ]
         }
       ]
     },
