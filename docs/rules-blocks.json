@@ -1751,6 +1751,23 @@
             "provisions outside the closure",
             "versions after the pinned date"
           ]
+        },
+        {
+          "layer": "cross-family-judge",
+          "who": "@djennings016 (google/gemini-4-neon, independent blind bilingual cross-family judge)",
+          "date": "2026-12-13",
+          "sourceVersion": "Criminal Code (C-46), C-46.xml, English and French, lims:pit-date 2026-07-18, lims:current-date 2026-07-21, src-data/laws-lois-xml",
+          "scope": "39 of 39 rules, 312 of 312 fields (kind, actor, statement, conditions, amounts, formula, overrides, defLinks), English and French bilingual pass",
+          "found": "27 of 39 rules ok on all 8 fields (299 ok, 0 wrong, 4 missing, 9 contestable across 312 fields; 0 anchor failures). Missing (4): CC-236-1, CC-237, CC-239-1, CC-240 carry empty conditions. Contestable (9): amounts x7 (sentence minimums/maximums and 10-year lapse), CC-235-2 and CC-239-2 deeming edges without \"deemed\"/\"réputé\". Bilingual pass (39/39): 36 agree, 1 diverge-shared-meaning (CC-232-1), 2 diverge-escalate (CC-231-3, CC-239-2-LAPSE, both flagged by drafter). No rules were modified.",
+          "artifact": "verifications/cc-murder-manslaughter/google-gemini-4-neon-2026-12-13.md and verifications/cc-murder-manslaughter/google-gemini-4-neon-2026-12-13.json",
+          "notChecked": [
+            "Lean build: read-only verification run; no Lean files modified",
+            "comparator accounting, boundary suites, and combination properties: not applicable (0 typed formulas)",
+            "case law",
+            "guidance divergence",
+            "provisions outside the closure",
+            "versions after the pinned date (lims:pit-date 2026-07-18)"
+          ]
         }
       ],
       "dependsOn": [
