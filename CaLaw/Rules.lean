@@ -6504,6 +6504,319 @@ def evalCgDispCond (c : CgDispCase) : CgDispCond → Bool
   | .or a b => evalCgDispCond c a || evalCgDispCond c b
   | .not a => !evalCgDispCond c a
 
+/-- Payment quarter selector for `oas-pension-eligibility-amount`
+    (Old Age Security Act, `O-9`, s. 2): the quarter a payment
+    quarter commences in, or `unspecified`. -/
+inductive OasPensionQuarter where
+  | unspecified
+  | april
+  | july
+  | october
+  | january
+  deriving DecidableEq, Repr
+
+/-- Atomic statutory facts for `oas-pension-eligibility-amount`
+    (Old Age Security Act, `O-9`, Part I in part: ss. 2, 2.1, 3, 4,
+    4.1, 5, 5.1, 6, 7, 7.1) and `oas-pension-payment` (ss. 8 to 9.3).
+    Zero string atoms: numeric and date thresholds live on
+    `OasPensionCase`. -/
+inductive OasPensionFact where
+  -- s. 3(1) status on July 1, 1977 and the s. 4(1) gate
+  | wasPensionerOn19770701
+  | residedInCanadaOn19770701
+  | residedInCanadaAfter18Before19770701
+  | heldValidImmigrationVisaOn19770701
+  | eligibleForFullPensionUnderS3_1
+  | citizenOnDayPrecedingApproval
+  | legallyResidentInCanadaOnDayPrecedingApproval
+  | citizenOnDayPrecedingCeasingResidence
+  | legallyResidentInCanadaOnDayPrecedingCeasingResidence
+  -- residence limbs of s. 3(1)(b)(iii) and s. 3(2)(b)
+  | residedInCanada10YearsPrecedingApproval
+  | residedInCanada1YearPrecedingApproval
+  | residentInCanadaOnDayPrecedingApproval
+  -- ss. 2.1(1), 3(3), 3(4) amount definitions
+  | fullPensionCalculatedUnderSection7
+  | fullAmountExcludesS7_1DeferralIncrease
+  | yearsResidedRoundedPerS3_4
+  | fullMonthlyPensionUnderS7Per2_1_1
+  | calculatingPartialPensionUnderS3_3
+  -- s. 3(5)
+  | partialPensionApplicationApproved
+  | increaseBasedOnPostApprovalResidence
+  -- s. 4(2)
+  | regulationsMadeForS4_1Purposes
+  -- ss. 4.1, 5(4) to 5(8) waiver machinery
+  | ministerIntendsToWaiveApplicationUnderS5_4
+  | availableInfoIncludesPrescribedInfo
+  | noEvidenceToTheContrary
+  | waiverExercisedOnDayAttains65
+  | ministerSatisfiedOnDayAttains65OfQualification
+  | beforeDayAttains65
+  | inaccuraciesInMinisterInfoUnderS5_5
+  | personDeclinesWaiverInWriting
+  -- s. 5(1) payment prerequisites
+  | qualifiedUnderS3_1OrS3_2
+  | applicationMadeOrDeemedOrWaived
+  | applicationApproved
+  | statutoryExceptionAuthorizesPriorPayment
+  -- s. 5(2)
+  | allowanceCeasedPayableUnderPartIII
+  | cessationByReasonOfAttaining65
+  -- s. 5(3) incarceration
+  | federalPenitentiarySentence
+  | provincialAgreementUnderDesdaS41
+  -- s. 5.1 withdrawal
+  | writtenWithdrawalNoticeGivenToMinister
+  | beforePensionPaymentCommences
+  | applicationWithdrawnUnderS5_1_1
+  | proposedUseAfterWithdrawal
+  | useIsEligibilityDetermination
+  -- s. 6 census information
+  | requestToAscertainAgeOfPensionerOrApplicant
+  | oasRegulationConditionsSatisfied
+  -- s. 7(2) indexation inputs
+  | adjustmentInPrescribedManner
+  | cpiRatioIsFirstToSecondAdjustmentQuarter
+  -- ss. 7(5), 7.1 deferral and age-75 inputs
+  | fullPensionBaseCalculatedUnderS7_1To4
+  | appliesAfterQualifiedForFullPension
+  | fullPensionBaseUnderS7_1To4ExcludingS7_5
+  | deferralMonthsCountedPerS7_1_4
+  | appliesAfterQualifiedForPartialPension
+  | partialPensionAtQualUnderS3_3ExcludingS7_5
+  | qualifiedToReceiveMonthlyPension
+  | personDecidesOtherwise
+  | monthWouldBeUnpaidOrSuspendedIfPensioner
+  | deferredFullUnderS7_1_1
+  | deferredPartialUnderS7_1_2
+  -- ss. 8 to 9.3 pension payment (oas-pension-payment)
+  | applicationApprovedAfterLastDayOfReceiptMonth
+  | earlierEffectiveDatePrescribedByRegulation
+  | hasAppliedToReceivePension
+  | attained65BeforeApplicationReceived
+  | describedInS5_3
+  | applicationApprovedWhileIncarcerated
+  | releasedFromIncarceration
+  | notifiesMinisterInWritingBeforeOrAfterRelease
+  | pensionerLeftCanada
+  | pensionerContinuesAbsentFromCanada
+  | pensionSuspendedUnderS9_1
+  | pensionerReturnsToCanada
+  | establishesResided20YearsAfter18WhenLeftCanada
+  | pensionerCeasesToResideInCanada
+  | pensionSuspendedUnderS9_3
+  | pensionerResumesResidenceInCanada
+  | establishesResided20YearsAfter18WhenCeasedResidence
+  | pensionerFailsToComplyWithActOrRegulations
+  | pensionSuspendedUnderS9_5
+  | pensionerHasCompliedWithProvisions
+  | requestMadeToMinisterInWriting
+  | ministerApprovesRequestUnderS9_1_1
+  | pensionCeasedPayableUnderS9_1_2
+  | ministerReceivedRequestUnderS9_1_3
+  | pensionSuspendedByVirtueOfS5_3
+  | pensionPaymentCommenced
+  | cancellationRequestInPrescribedMannerAndTime
+  | cancellationRequestGranted
+  | amountsRepaidWithinPrescribedTime
+  deriving DecidableEq, Repr
+
+/-- Typed case record for evaluating Old Age Security Act (`O-9`)
+    Part I pension conditions (`oas-pension-eligibility-amount`,
+    ss. 2, 2.1, 3, 4, 4.1, 5, 5.1, 6, 7, 7.1).
+    - `paymentQuarter`: the quarter a payment quarter commences in (s. 2).
+    - `paymentQuarterStartYyyymmdd`: payment quarter commencement date as
+      `YYYYMMDD` (s. 7(1): `19850101`; s. 7(2): after `19850331`;
+      ss. 7(5), 7.1(5), 7.1(6): on or after `20220701`).
+    - `yyyymm`: benefit month as `YYYYMM` (zero-guarded `≥ 190001` on `<`
+      checks; s. 2 payment period seams at `199804` and `199907`;
+      s. 7.1(4)(a): before `201307`).
+    - `ageYears`: person's age in whole years (ss. 3(1), 3(2): `≥ 65`).
+    - `ageYearsOn19770701`: person's age in whole years on July 1, 1977
+      (s. 3(1)(b)(i): `≥ 25`).
+    - `canadaResYearsAfter18`: aggregate years of residence in Canada after
+      age 18 (s. 3(1)(c): `≥ 40`; s. 3(2): `10 ≤ years < 40`, with the
+      day-before-approval gate below `20`).
+    - `canadaResAggregateMonths`: the same aggregate in months
+      (s. 3(4): not an exact multiple of 12 when rounding down bites).
+    - `presenceYearsBeforeFinal10` / `absenceYearsDuringFinal10`: aggregate
+      presence in Canada before the final 10 years, and aggregate absences
+      during those 10 years (s. 3(1)(b)(iii)(B): presence `≥ 3 ×` absence).
+    - `attained70Yyyymm` / `attained75Yyyymm`: month the person attains age
+      70 or 75 as `YYYYMM` (ss. 7.1(4)(b), 7(5), 7.1(5), 7.1(6): the benefit
+      month is after that month).
+    - `periodYyyymmdd` / `approvalYyyymmdd`: a claimed payment period day and
+      the application approval day as `YYYYMMDD` (s. 5(1): period before
+      approval day).
+    - `incarcerationPeriodMonth`: which month of an incarceration period a
+      payment is in respect of (s. 5(3): beyond the first month).
+    - `prisonSentenceDays`: provincial prison sentence length in days
+      (s. 5(3)(b): `> 90`).
+    - `yearsSinceCensus`: years between a census and the Minister's request
+      (s. 6: `> 30`).
+    - `cpiFirstAdjQuarterMilli` / `cpiSecondAdjQuarterMilli`: Consumer Price
+      Index for the first and second adjustment quarters, scaled by 1000
+      (s. 7(4): first strictly lower than second).
+    - `cpiDropQuarterSecondAdjQuarterMilli`: Consumer Price Index for the
+      second adjustment quarter of the most recent quarter whose first
+      adjustment quarter CPI dropped below its second (the s. 7(4) drop
+      quarter), scaled by 1000; 0 when there is no earlier drop quarter.
+      A later quarter is the recovery quarter when its first adjustment
+      quarter CPI is strictly higher than this baseline.
+    - `effectiveDateYyyymmdd` / `applicationReceivedYyyymmdd`: the
+      approval's earlier effective date and the application receipt day
+      as `YYYYMMDD` (s. 8(1): the effective date is not before the
+      receipt day).
+    - `oneYearBeforeReceiptYyyymmdd` / `attained65Yyyymmdd`: the day
+      one year before the receipt day and the day the applicant
+      attained 65 as `YYYYMMDD` (s. 8(2): the effective day is not
+      before the later of the two).
+    - `monthsOutsideCanadaAfterPensioner`: consecutive months the
+      pensioner has remained outside Canada after becoming a pensioner,
+      exclusive of the month of leaving (s. 9(1): suspension at `≥ 6`).
+    - `monthsSinceCeasedResidence`: months passed after the end of the
+      month in which the pensioner ceased to reside in Canada
+      (s. 9(3): suspension at `≥ 6`).
+    - `monthAfterReceiptYyyymm` / `monthChosenByPensionerYyyymm` /
+      `paymentCommencementYyyymm`: the month after the Minister
+      receives a reinstatement request, the month the pensioner chose
+      in it, and the month payment actually commences, as `YYYYMM`
+      (s. 9.1(4): commencement is the later of the first two). -/
+structure OasPensionCase where
+  paymentQuarter : OasPensionQuarter := .unspecified
+  paymentQuarterStartYyyymmdd : Nat := 0
+  yyyymm : Nat := 0
+  ageYears : Nat := 0
+  ageYearsOn19770701 : Nat := 0
+  canadaResYearsAfter18 : Nat := 0
+  canadaResAggregateMonths : Nat := 0
+  presenceYearsBeforeFinal10 : Nat := 0
+  absenceYearsDuringFinal10 : Nat := 0
+  attained70Yyyymm : Nat := 0
+  attained75Yyyymm : Nat := 0
+  periodYyyymmdd : Nat := 0
+  approvalYyyymmdd : Nat := 0
+  incarcerationPeriodMonth : Nat := 0
+  prisonSentenceDays : Nat := 0
+  yearsSinceCensus : Nat := 0
+  cpiFirstAdjQuarterMilli : Nat := 0
+  cpiSecondAdjQuarterMilli : Nat := 0
+  cpiDropQuarterSecondAdjQuarterMilli : Nat := 0
+  effectiveDateYyyymmdd : Nat := 0
+  applicationReceivedYyyymmdd : Nat := 0
+  oneYearBeforeReceiptYyyymmdd : Nat := 0
+  attained65Yyyymmdd : Nat := 0
+  monthsOutsideCanadaAfterPensioner : Nat := 0
+  monthsSinceCeasedResidence : Nat := 0
+  monthAfterReceiptYyyymm : Nat := 0
+  monthChosenByPensionerYyyymm : Nat := 0
+  paymentCommencementYyyymm : Nat := 0
+  facts : List OasPensionFact := []
+  deriving DecidableEq, Repr
+
+/-- Whether an atomic `oas-pension-eligibility-amount` fact holds
+    for a case. -/
+def oasPensionFactHolds (c : OasPensionCase) (f : OasPensionFact) : Bool :=
+  c.facts.contains f
+
+/-- Typed condition language for Old Age Security Act (`O-9`) Part I
+    (`oas-pension-eligibility-amount`, ss. 2, 2.1, 3, 4, 4.1, 5, 5.1, 6,
+    7, 7.1, and `oas-pension-payment`, ss. 8 to 9.3). Each rule's
+    `oasPensionCond` evaluates to `true` when that rule's operative
+    legal effect is triggered. Zero string atoms. -/
+inductive OasPensionCond where
+  | hasFact : OasPensionFact → OasPensionCond
+  | paymentQuarterIsSpecified : OasPensionCond
+  | paymentQuarterStartEq : Nat → OasPensionCond
+  | paymentQuarterStartAfter : Nat → OasPensionCond
+  | paymentQuarterStartAtLeast : Nat → OasPensionCond
+  | yyyymmBefore : Nat → OasPensionCond
+  | yyyymmInRange : Nat → Nat → OasPensionCond
+  | yyyymmAfter : Nat → OasPensionCond
+  | ageAtLeast : Nat → OasPensionCond
+  | ageOn19770701AtLeast : Nat → OasPensionCond
+  | canadaResYearsAtLeast : Nat → OasPensionCond
+  | canadaResYearsBelow : Nat → OasPensionCond
+  | presenceAtLeast3xAbsence : OasPensionCond
+  | residenceAggregateNotWholeYears : OasPensionCond
+  | residenceDayBeforeApprovalGate : OasPensionCond
+  | monthAfterAttained70Month : OasPensionCond
+  | monthAfterAttained75Month : OasPensionCond
+  | periodBeforeApprovalDay : OasPensionCond
+  | incarcerationMonthBeyondFirst : OasPensionCond
+  | prisonSentenceDaysAbove : Nat → OasPensionCond
+  | yearsSinceCensusAbove : Nat → OasPensionCond
+  | cpiFirstBelowSecond : OasPensionCond
+  | cpiDropBaselineSet : OasPensionCond
+  | cpiRecoveryAboveDropBaseline : OasPensionCond
+  | effectiveDateNotBeforeReceiptDay : OasPensionCond
+  | effectiveDateNotBeforeLaterFloor : OasPensionCond
+  | monthsOutsideCanadaAtLeast : Nat → OasPensionCond
+  | monthsSinceCeasedResidenceAtLeast : Nat → OasPensionCond
+  | paymentCommencesInLaterOfMonths : OasPensionCond
+  | and : OasPensionCond → OasPensionCond → OasPensionCond
+  | or : OasPensionCond → OasPensionCond → OasPensionCond
+  | not : OasPensionCond → OasPensionCond
+  deriving DecidableEq, Repr
+
+/-- Evaluate a typed `oas-pension-eligibility-amount` condition
+    against an `OasPensionCase`. -/
+def evalOasPensionCond (c : OasPensionCase) : OasPensionCond → Bool
+  | .hasFact f => oasPensionFactHolds c f
+  | .paymentQuarterIsSpecified => c.paymentQuarter != .unspecified
+  | .paymentQuarterStartEq ymd => c.paymentQuarterStartYyyymmdd == ymd
+  | .paymentQuarterStartAfter ymd => ymd < c.paymentQuarterStartYyyymmdd
+  | .paymentQuarterStartAtLeast ymd => ymd ≤ c.paymentQuarterStartYyyymmdd
+  | .yyyymmBefore ym => 190001 ≤ c.yyyymm && c.yyyymm < ym
+  | .yyyymmInRange lo hi => lo ≤ c.yyyymm && c.yyyymm < hi
+  | .yyyymmAfter ym => ym < c.yyyymm
+  | .ageAtLeast n => n ≤ c.ageYears
+  | .ageOn19770701AtLeast n => n ≤ c.ageYearsOn19770701
+  | .canadaResYearsAtLeast n => n ≤ c.canadaResYearsAfter18
+  | .canadaResYearsBelow n => c.canadaResYearsAfter18 < n
+  | .presenceAtLeast3xAbsence =>
+      3 * c.absenceYearsDuringFinal10 ≤ c.presenceYearsBeforeFinal10
+  | .residenceAggregateNotWholeYears => c.canadaResAggregateMonths % 12 != 0
+  | .residenceDayBeforeApprovalGate =>
+      20 ≤ c.canadaResYearsAfter18 ||
+        oasPensionFactHolds c .residentInCanadaOnDayPrecedingApproval
+  | .monthAfterAttained70Month =>
+      190001 ≤ c.attained70Yyyymm && c.attained70Yyyymm < c.yyyymm
+  | .monthAfterAttained75Month =>
+      190001 ≤ c.attained75Yyyymm && c.attained75Yyyymm < c.yyyymm
+  | .periodBeforeApprovalDay =>
+      19000101 ≤ c.periodYyyymmdd && c.periodYyyymmdd < c.approvalYyyymmdd
+  | .incarcerationMonthBeyondFirst => 2 ≤ c.incarcerationPeriodMonth
+  | .prisonSentenceDaysAbove n => n < c.prisonSentenceDays
+  | .yearsSinceCensusAbove n => n < c.yearsSinceCensus
+  | .cpiFirstBelowSecond =>
+      0 < c.cpiFirstAdjQuarterMilli &&
+        c.cpiFirstAdjQuarterMilli < c.cpiSecondAdjQuarterMilli
+  | .cpiDropBaselineSet => 0 < c.cpiDropQuarterSecondAdjQuarterMilli
+  | .cpiRecoveryAboveDropBaseline =>
+      0 < c.cpiDropQuarterSecondAdjQuarterMilli &&
+        c.cpiDropQuarterSecondAdjQuarterMilli < c.cpiFirstAdjQuarterMilli
+  | .effectiveDateNotBeforeReceiptDay =>
+      19000101 ≤ c.applicationReceivedYyyymmdd &&
+        c.applicationReceivedYyyymmdd ≤ c.effectiveDateYyyymmdd
+  | .effectiveDateNotBeforeLaterFloor =>
+      19000101 ≤ c.oneYearBeforeReceiptYyyymmdd &&
+        19000101 ≤ c.attained65Yyyymmdd &&
+        max c.oneYearBeforeReceiptYyyymmdd c.attained65Yyyymmdd ≤
+          c.effectiveDateYyyymmdd
+  | .monthsOutsideCanadaAtLeast n => n ≤ c.monthsOutsideCanadaAfterPensioner
+  | .monthsSinceCeasedResidenceAtLeast n =>
+      n ≤ c.monthsSinceCeasedResidence
+  | .paymentCommencesInLaterOfMonths =>
+      190001 ≤ c.monthAfterReceiptYyyymm &&
+        190001 ≤ c.monthChosenByPensionerYyyymm &&
+        c.paymentCommencementYyyymm ==
+          max c.monthAfterReceiptYyyymm c.monthChosenByPensionerYyyymm
+  | .and a b => evalOasPensionCond c a && evalOasPensionCond c b
+  | .or a b => evalOasPensionCond c a || evalOasPensionCond c b
+  | .not a => !evalOasPensionCond c a
+
 /-- One hand-encoded rule. `provision` is the designation of
     the provision encoded (for example `"25(3)"`); `sectionLabel` is
     its section label in the structural layer (for example
@@ -6545,7 +6858,11 @@ def evalCgDispCond (c : CgDispCase) : CgDispCond → Bool
     prose stays in `conditions` either way. `homicideCond`
     carries the typed `HomicideCond` for Criminal Code
     homicide and causation rules (`cc-homicide-causation`,
-    ss. 222–228); the prose stays in `conditions` either way. -/
+    ss. 222–228); the prose stays in `conditions` either way.
+    `oasPensionCond` carries the typed `OasPensionCond` for Old
+    Age Security Act Part I pension rules
+    (`oas-pension-eligibility-amount` and `oas-pension-payment`);
+    the prose stays in `conditions` either way. -/
 
 structure Rule where
   id : String
@@ -6590,6 +6907,7 @@ structure Rule where
   homicideCond : Option HomicideCond := none
   acbCond : Option AcbCond := none
   cgDispCond : Option CgDispCond := none
+  oasPensionCond : Option OasPensionCond := none
   deriving DecidableEq, Repr
 
 /-- Evaluate a rule's typed `ogrCond` against an `OgrCase`; returns `false`
@@ -6674,6 +6992,14 @@ def evalRuleAcbCond (r : Rule) (c : AcbCase) : Bool :=
 def evalRuleCgDispCond (r : Rule) (c : CgDispCase) : Bool :=
   match r.cgDispCond with
   | some k => evalCgDispCond c k
+  | none => false
+
+/-- Evaluate a rule's typed `oasPensionCond` against an
+    `OasPensionCase`; returns `false` when the rule has no lifted
+    `oasPensionCond`. -/
+def evalRuleOasPensionCond (r : Rule) (c : OasPensionCase) : Bool :=
+  match r.oasPensionCond with
+  | some k => evalOasPensionCond c k
   | none => false
 
 /-- All rule ids in the list are distinct. -/

@@ -78,6 +78,7 @@ import CaLaw.Rules.PartnershipsTrusts
 import CaLaw.Rules.PartnershipsTrustsProperties
 import CaLaw.Rules.HomicideCausation
 import CaLaw.Rules.PartiesDefences
+import CaLaw.Rules.FoundationsGeneral
 import CaLaw.Rules.MurderManslaughter
 import CaLaw.Rules.OasPensionEligibilityAmount
 import CaLaw.Rules.OasPensionEligibilityAmountProperties
