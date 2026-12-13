@@ -547,3 +547,15 @@ only the anchored chapeau; second-reading checks must read every nested
 subparagraph inside `"read-as"` / `"remplacé par"` blocks end-to-end
 against both English and French XML for closing `"except to the extent"`
 (`"sauf dans la mesure où"`) carve-outs.
+
+### 36. Enumerated proxyholders omitted from the actor field
+
+A prohibition names several people whose acts are covered, but the
+`actor` field records only the principal officeholder, making the
+other regulated actors invisible to actor-based lookup. Instance:
+Bankruptcy and Insolvency Act `s. 113(2)` (`BIA-113-2`, Finding
+#467): the text covers the trustee, the trustee's partner, clerk or
+legal counsel, and the clerk of that legal counsel; the original
+actor recorded only `"the trustee"`. Check: compare the actor field
+against every person named in the operative statutory clause in both
+official language versions.
