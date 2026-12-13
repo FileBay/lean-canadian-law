@@ -482,3 +482,27 @@ the second reading compares each rule's attached statutory triggers,
 time limits, and carve-outs against its structured `conditions` field
 in the official English and French texts, even when the statement or
 an override also describes some of them.
+
+### 33. Branch-specific qualifying provisos omitted when compressing subparagraphs
+
+When a multi-branch subsection or paragraph is summarized into one
+rule's `statement` and non-empty `conditions` list, a qualifying
+proviso attached only to specific subparagraphs (`"but only where..."` /
+`"mais seulement dans le cas où..."`) is dropped while the shared
+chapeau conditions are preserved, treating unconditioned branches as
+equivalent to conditioned ones. Because `conditions` is non-empty and
+`quote`, `overrides`, and typed formulas match the chapeau, mechanical
+checks pass. Instance: Income Tax Act s. 37(1)(a) (`ITA-37-1` in
+`ita-sred`, Finding #538, PR #543), where `statement` and `conditions`
+captured paragraph `(a)`'s current-nature, post-1973, Canada, and
+related-to-business elements shared across `(i)`–`(iii)` while omitting
+the third-party payment requirement under subparagraphs `37(1)(a)(i.1)`
+and `37(1)(a)(ii)` (`"but only where the taxpayer is entitled to exploit
+the results of that scientific research and experimental development"` /
+`"mais seulement dans le cas où le contribuable est en droit d’exploiter
+les résultats de ces activités"`), which does not apply to `(i)`,
+`(i.01)`, or `(iii)`. Check: no complete mechanical form; second-reading
+checks compare every enumerated subparagraph or clause of a summarized
+provision against both English and French XML for branch-specific
+`"but only where"` / `"mais seulement dans le cas où"` provisos and
+preserve their exact subparagraph scope.
