@@ -606,8 +606,8 @@ def rule_OAS_11_7 : Rule :=
     sectionLabel := "11",
     kind := .prohibition,
     actor := "the Crown",
-    statement := "No supplement may be paid to a pensioner for: (a) a month more than 11 months before receipt, deeming, or waiver of the application; (b) a month with no pension payable; (c) a month throughout which the pensioner is absent from Canada, having commenced to be absent either before or after becoming a pensioner and remained outside Canada for 6 consecutive months before that month (excluding departure month); (d) a month throughout which the pensioner is not resident in Canada, having ceased to reside in Canada either before or after becoming a pensioner 6 months before the beginning of that month; or (e) a month during which an IRPA sponsorship undertaking is in effect. IRPA sponsorship undertaking rules are outside this block.",
-    conditions := ["(a) month is more than 11 months before the month the application is received, deemed made, or waived", "(b) month for which no pension may be paid to the pensioner", "(c) month throughout which absent from Canada, having commenced to be absent either before or after becoming a pensioner and remained outside Canada for 6 consecutive months before that month (exclusive of departure month)", "(d) month throughout which not resident in Canada, having ceased to reside in Canada either before or after becoming a pensioner 6 months before the beginning of that month", "(e) month during which an undertaking by a sponsor is in effect under the Immigration and Refugee Protection Act"],
+    statement := "No supplement may be paid to a pensioner for: (a) a month more than 11 months before receipt, deeming, or waiver of the application; (b) a month with no pension payable; (c) a month throughout which the pensioner is absent from Canada, having commenced to be absent either before or after becoming a pensioner and remained outside Canada for 6 consecutive months before that month (excluding departure month); (d) a month throughout which the pensioner is not resident in Canada, having ceased to reside in Canada either before or after becoming a pensioner 6 months before the beginning of that month; or (e) a month during which the pensioner is a person in respect of whom an IRPA sponsorship undertaking by a sponsor is in effect. IRPA sponsorship undertaking rules are outside this block.",
+    conditions := ["(a) month is more than 11 months before the month the application is received, deemed made, or waived", "(b) month for which no pension may be paid to the pensioner", "(c) month throughout which absent from Canada, having commenced to be absent either before or after becoming a pensioner and remained outside Canada for 6 consecutive months before that month (exclusive of departure month)", "(d) month throughout which not resident in Canada, having ceased to reside in Canada either before or after becoming a pensioner 6 months before the beginning of that month", "(e) month during which the pensioner is a person in respect of whom an undertaking by a sponsor is in effect as provided under the Immigration and Refugee Protection Act"],
     overrides := [],
     quote := "No supplement may be paid to a pensioner for (a) any month that is more than eleven months before the month in which the application is received or is deemed to have been made or in which the requirement for an application has been waived, as the case may be;",
     formula := none,
@@ -728,8 +728,8 @@ def rule_OAS_12_2 : Rule :=
     sectionLabel := "12",
     kind := .definition,
     actor := "the Act",
-    statement := "Subject to subsections 12(1.1) and 12(1.2), for any month in a payment quarter commencing after June 30, 2005, the supplement is the excess (floored at zero per French 'l’excédent sur') of the immediately preceding three-month period's maximum supplement multiplied by the adjustment-quarter Consumer Price Index ratio over $1 for each full $2 of monthly base income. Because Expr has no division-by-variable or floor-to-multiple-of-2 operator, cpiRatio carries the precomputed CPI ratio and mbiRounded carries monthly base income rounded down to a multiple of $2.",
-    conditions := ["month is in any payment quarter commencing after June 30, 2005"],
+    statement := "Subject to subsections 12(1.1) and 12(1.2), for any month in a payment quarter commencing after June 30, 2005, the supplement is the excess (floored at zero per French 'l’excédent sur') of the immediately preceding three-month period's maximum supplement multiplied by the ratio of the Consumer Price Index for the first adjustment quarter that relates to that payment quarter (numerator) to the Consumer Price Index for the second adjustment quarter that relates to that payment quarter (denominator) over $1 for each full $2 of monthly base income. Because Expr has no division-by-variable or floor-to-multiple-of-2 operator, cpiRatio carries that precomputed CPI ratio (first adjustment quarter CPI divided by second adjustment quarter CPI) and mbiRounded carries monthly base income rounded down to a multiple of $2.",
+    conditions := ["month is in any payment quarter commencing after June 30, 2005", "cpiRatio is the ratio of the Consumer Price Index for the first adjustment quarter to the Consumer Price Index for the second adjustment quarter relating to that payment quarter"],
     overrides := [
       { kind := .subjectTo, target := "12(1.1)", targetEncoded := true, words := "Subject to subsections (1.1) and (1.2)", note := "yields to the January 2006 and January 2007 statutory additions" },
       { kind := .subjectTo, target := "12(1.2)", targetEncoded := true, words := "Subject to subsections (1.1) and (1.2)", note := "" },
@@ -1582,7 +1582,7 @@ def rule_OAS_17 : Rule :=
     sectionLabel := "17",
     kind := .duty,
     actor := "the Crown",
-    statement := "Payment of a supplement for any month shall be made in arrears at the end of the month, except that retroactively approved payments for the approval month and prior months may be paid at the end of the approval month or the immediately following month.",
+    statement := "Payment of a supplement for any month shall be made in arrears at the end of the month, except that retroactively approved payments for the approval month and prior months may be paid at the end of the approval month or the immediately following month. Bilingual wording note: EN (amended English-only by 1998, c. 21, s. 112(E)) triggers the retroactive payment grace period \"where payment of a supplement in respect of months in any payment period is approved\", whereas official FR refers to \"si l’agrément de la demande de supplément intervient\" (read alongside FR s. 16(1) \"approuver un tel versement\"; FR s. 2 \"demandeur\", which includes a person exempted from applying; and s. 26.1, which deems the application to have been made on the day the requirement is waived); EN is provisionally encoded pending Layer 6 adjudication.",
     conditions := ["default timing: in arrears at the end of the month for which the supplement is payable", "retroactive-approval carve-out: applies where payment of a supplement in respect of months in any payment period is approved after the end of the month for which the first payment of the supplement may be made (payments for the approval month and prior months may be made at the end of the approval month or the immediately following month)"],
     overrides := [
       { kind := .exception, target := "end-of-month arrears timing for retroactively approved supplement months", targetEncoded := false, words := "except that where payment of a supplement in respect of months in any payment period is approved after the end of the month for which the first payment of the supplement may be made, payments of the supplement for the month in which payment of the supplement is approved and for months before that month may be made at the end of that month or at the end of the month immediately after that month.", note := "permits retroactive lump payment at the end of the approval month or the next month" },
@@ -1606,7 +1606,7 @@ def rule_OAS_18_A : Rule :=
     formula := some (Expr.excess (Expr.var "paidSupp") (Expr.var "suppOnActual")),
     amounts := [],
     defLinks := ["OAS-2-INCOME", "OAS-10-BASE-CAL-YEAR", "OAS-2-APPLICANT", "OAS-2-SUPPLEMENT", "OAS-2-PAYMENT-PERIOD", "OAS-2-PENSION", "OAS-2-PRESCRIBED"],
-    oasGisCond := some (.actualIncomeDiffersFromShown) }
+    oasGisCond := some (.actualIncomeAboveShown) }
 
 def rule_OAS_18_B : Rule :=
   { id := "OAS-18-B",
@@ -1620,7 +1620,8 @@ def rule_OAS_18_B : Rule :=
     quote := "if the shown income exceeds the actual income, there shall be paid to the applicant any amount by which the supplement that would have been paid to the applicant for months in the payment period if the actual income had been equal to the shown income exceeds the supplement paid to the applicant for those months.",
     formula := some (Expr.excess (Expr.var "suppOnActual") (Expr.var "paidSupp")),
     amounts := [],
-    defLinks := ["OAS-2-INCOME", "OAS-10-BASE-CAL-YEAR", "OAS-2-APPLICANT", "OAS-2-SUPPLEMENT", "OAS-2-PAYMENT-PERIOD"] }
+    defLinks := ["OAS-2-INCOME", "OAS-10-BASE-CAL-YEAR", "OAS-2-APPLICANT", "OAS-2-SUPPLEMENT", "OAS-2-PAYMENT-PERIOD"],
+    oasGisCond := some (.shownIncomeAboveActual) }
 
 def rule_OAS_18_1 : Rule :=
   { id := "OAS-18.1",
@@ -2305,12 +2306,18 @@ theorem cond_oasg_17_applies :
     evalRuleOasGisCond rule_OAS_17 { facts := [.approvedAfterFirstPayableMonthEnd] } = true := by decide
 theorem cond_oasg_17_missing_fails :
     evalRuleOasGisCond rule_OAS_17 { facts := [] } = false := by decide
-theorem cond_oasg_18_actual_gt_shown_applies :
-    evalRuleOasGisCond rule_OAS_18 { actualIncomeCents := 1500000, shownIncomeCents := 1000000 } = true := by decide
-theorem cond_oasg_18_shown_gt_actual_applies :
-    evalRuleOasGisCond rule_OAS_18 { actualIncomeCents := 1000000, shownIncomeCents := 1500000 } = true := by decide
-theorem cond_oasg_18_equal_fails :
-    evalRuleOasGisCond rule_OAS_18 { actualIncomeCents := 1000000, shownIncomeCents := 1000000 } = false := by decide
+theorem cond_oasg_18_a_actual_gt_shown_applies :
+    evalRuleOasGisCond rule_OAS_18_A { actualIncomeCents := 1500000, shownIncomeCents := 1000000 } = true := by decide
+theorem cond_oasg_18_a_shown_gt_actual_fails :
+    evalRuleOasGisCond rule_OAS_18_A { actualIncomeCents := 1000000, shownIncomeCents := 1500000 } = false := by decide
+theorem cond_oasg_18_a_equal_fails :
+    evalRuleOasGisCond rule_OAS_18_A { actualIncomeCents := 1000000, shownIncomeCents := 1000000 } = false := by decide
+theorem cond_oasg_18_b_shown_gt_actual_applies :
+    evalRuleOasGisCond rule_OAS_18_B { actualIncomeCents := 1000000, shownIncomeCents := 1500000 } = true := by decide
+theorem cond_oasg_18_b_actual_gt_shown_fails :
+    evalRuleOasGisCond rule_OAS_18_B { actualIncomeCents := 1500000, shownIncomeCents := 1000000 } = false := by decide
+theorem cond_oasg_18_b_equal_fails :
+    evalRuleOasGisCond rule_OAS_18_B { actualIncomeCents := 1000000, shownIncomeCents := 1000000 } = false := by decide
 theorem cond_oasg_18_1_applies :
     evalRuleOasGisCond rule_OAS_18_1 { facts := [.pensionerRequestedSupplementCessationInWriting, .ministerApprovedCessationRequest] } = true := by decide
 theorem cond_oasg_18_1_no_1_fails :

@@ -567,13 +567,13 @@ DATA = [
     ),
     rule(
         "OAS-11-7", "11(7)", "11", "prohibition", "the Crown",
-        "No supplement may be paid to a pensioner for: (a) a month more than 11 months before receipt, deeming, or waiver of the application; (b) a month with no pension payable; (c) a month throughout which the pensioner is absent from Canada, having commenced to be absent either before or after becoming a pensioner and remained outside Canada for 6 consecutive months before that month (excluding departure month); (d) a month throughout which the pensioner is not resident in Canada, having ceased to reside in Canada either before or after becoming a pensioner 6 months before the beginning of that month; or (e) a month during which an IRPA sponsorship undertaking is in effect. IRPA sponsorship undertaking rules are outside this block.",
+        "No supplement may be paid to a pensioner for: (a) a month more than 11 months before receipt, deeming, or waiver of the application; (b) a month with no pension payable; (c) a month throughout which the pensioner is absent from Canada, having commenced to be absent either before or after becoming a pensioner and remained outside Canada for 6 consecutive months before that month (excluding departure month); (d) a month throughout which the pensioner is not resident in Canada, having ceased to reside in Canada either before or after becoming a pensioner 6 months before the beginning of that month; or (e) a month during which the pensioner is a person in respect of whom an IRPA sponsorship undertaking by a sponsor is in effect. IRPA sponsorship undertaking rules are outside this block.",
         conditions=[
             "(a) month is more than 11 months before the month the application is received, deemed made, or waived",
             "(b) month for which no pension may be paid to the pensioner",
             "(c) month throughout which absent from Canada, having commenced to be absent either before or after becoming a pensioner and remained outside Canada for 6 consecutive months before that month (exclusive of departure month)",
             "(d) month throughout which not resident in Canada, having ceased to reside in Canada either before or after becoming a pensioner 6 months before the beginning of that month",
-            "(e) month during which an undertaking by a sponsor is in effect under the Immigration and Refugee Protection Act",
+            "(e) month during which the pensioner is a person in respect of whom an undertaking by a sponsor is in effect as provided under the Immigration and Refugee Protection Act",
         ],
         quote="No supplement may be paid to a pensioner for (a) any month that is more than eleven months before the month in which the application is received or is deemed to have been made or in which the requirement for an application has been waived, as the case may be;",
         amounts=[
@@ -677,9 +677,10 @@ DATA = [
     ),
     rule(
         "OAS-12-2", "12(2)", "12", "definition", "the Act",
-        "Subject to subsections 12(1.1) and 12(1.2), for any month in a payment quarter commencing after June 30, 2005, the supplement is the excess (floored at zero per French 'l’excédent sur') of the immediately preceding three-month period's maximum supplement multiplied by the adjustment-quarter Consumer Price Index ratio over $1 for each full $2 of monthly base income. Because Expr has no division-by-variable or floor-to-multiple-of-2 operator, cpiRatio carries the precomputed CPI ratio and mbiRounded carries monthly base income rounded down to a multiple of $2.",
+        "Subject to subsections 12(1.1) and 12(1.2), for any month in a payment quarter commencing after June 30, 2005, the supplement is the excess (floored at zero per French 'l’excédent sur') of the immediately preceding three-month period's maximum supplement multiplied by the ratio of the Consumer Price Index for the first adjustment quarter that relates to that payment quarter (numerator) to the Consumer Price Index for the second adjustment quarter that relates to that payment quarter (denominator) over $1 for each full $2 of monthly base income. Because Expr has no division-by-variable or floor-to-multiple-of-2 operator, cpiRatio carries that precomputed CPI ratio (first adjustment quarter CPI divided by second adjustment quarter CPI) and mbiRounded carries monthly base income rounded down to a multiple of $2.",
         conditions=[
             "month is in any payment quarter commencing after June 30, 2005",
+            "cpiRatio is the ratio of the Consumer Price Index for the first adjustment quarter to the Consumer Price Index for the second adjustment quarter relating to that payment quarter",
         ],
         overrides=[
             edge("subjectTo", "12(1.1)", "Subject to subsections (1.1) and (1.2)",
@@ -1491,7 +1492,7 @@ DATA = [
     ),
     rule(
         "OAS-17", "17", "17", "duty", "the Crown",
-        "Payment of a supplement for any month shall be made in arrears at the end of the month, except that retroactively approved payments for the approval month and prior months may be paid at the end of the approval month or the immediately following month.",
+        "Payment of a supplement for any month shall be made in arrears at the end of the month, except that retroactively approved payments for the approval month and prior months may be paid at the end of the approval month or the immediately following month. Bilingual wording note: EN (amended English-only by 1998, c. 21, s. 112(E)) triggers the retroactive payment grace period \"where payment of a supplement in respect of months in any payment period is approved\", whereas official FR refers to \"si l’agrément de la demande de supplément intervient\" (read alongside FR s. 16(1) \"approuver un tel versement\"; FR s. 2 \"demandeur\", which includes a person exempted from applying; and s. 26.1, which deems the application to have been made on the day the requirement is waived); EN is provisionally encoded pending Layer 6 adjudication.",
         conditions=[
             "default timing: in arrears at the end of the month for which the supplement is payable",
             "retroactive-approval carve-out: applies where payment of a supplement in respect of months in any payment period is approved after the end of the month for which the first payment of the supplement may be made (payments for the approval month and prior months may be made at the end of the approval month or the immediately following month)",
@@ -1970,7 +1971,8 @@ OAS_GIS_COND = {
     ),
     "OAS-16-2": _GOR(_GF("applicantRequestsBasisParticulars"), _GF("ministerDeterminesNoSupplementPayable")),
     "OAS-17": _GF("approvedAfterFirstPayableMonthEnd"),
-    "OAS-18": ("actualIncomeDiffersFromShown",),
+    "OAS-18-A": ("actualIncomeAboveShown",),
+    "OAS-18-B": ("shownIncomeAboveActual",),
     "OAS-18.1": _GAND(_GF("pensionerRequestedSupplementCessationInWriting"), _GF("ministerApprovedCessationRequest")),
     "OAS-18.2-1": _GAND(_GF("cancellationInPrescribedManner"), _GF("cancellationWithinPrescribedTimeAfterCommencement")),
     "OAS-18.2-2": _GAND(_GF("cancellationRequestGranted"), _GF("supplementAndAllowanceRepaidWithinPrescribedTime")),
@@ -1981,7 +1983,7 @@ def render_oas_gis_cond(node):
     op = node[0]
     if op == "hasFact":
         return f".hasFact .{node[1]}"
-    if op in ("paymentQuarterIsSpecified", "actualIncomeDiffersFromShown"):
+    if op in ("paymentQuarterIsSpecified", "actualIncomeDiffersFromShown", "actualIncomeAboveShown", "shownIncomeAboveActual"):
         return f".{op}"
     if op == "yyyymmInRange":
         return f".yyyymmInRange {node[1]} {node[2]}"
@@ -1996,7 +1998,7 @@ def oas_gis_cond_to_json(node):
     op = node[0]
     if op == "hasFact":
         return {"op": "hasFact", "fact": node[1]}
-    if op in ("paymentQuarterIsSpecified", "actualIncomeDiffersFromShown"):
+    if op in ("paymentQuarterIsSpecified", "actualIncomeDiffersFromShown", "actualIncomeAboveShown", "shownIncomeAboveActual"):
         return {"op": op}
     if op == "yyyymmInRange":
         return {"op": "yyyymmInRange", "lo": node[1], "hi": node[2]}
@@ -2294,9 +2296,12 @@ def build_oas_gis_theorems():
     add_or("16_2", "OAS-16-2", ["applicantRequestsBasisParticulars", "ministerDeterminesNoSupplementPayable"])
     add_single("17", "OAS-17", "approvedAfterFirstPayableMonthEnd")
 
-    add("18_actual_gt_shown_applies", "OAS-18", _fmt_oasg_case(actualIncomeCents=1500000, shownIncomeCents=1000000), True)
-    add("18_shown_gt_actual_applies", "OAS-18", _fmt_oasg_case(actualIncomeCents=1000000, shownIncomeCents=1500000), True)
-    add("18_equal_fails", "OAS-18", _fmt_oasg_case(actualIncomeCents=1000000, shownIncomeCents=1000000), False)
+    add("18_a_actual_gt_shown_applies", "OAS-18-A", _fmt_oasg_case(actualIncomeCents=1500000, shownIncomeCents=1000000), True)
+    add("18_a_shown_gt_actual_fails", "OAS-18-A", _fmt_oasg_case(actualIncomeCents=1000000, shownIncomeCents=1500000), False)
+    add("18_a_equal_fails", "OAS-18-A", _fmt_oasg_case(actualIncomeCents=1000000, shownIncomeCents=1000000), False)
+    add("18_b_shown_gt_actual_applies", "OAS-18-B", _fmt_oasg_case(actualIncomeCents=1000000, shownIncomeCents=1500000), True)
+    add("18_b_actual_gt_shown_fails", "OAS-18-B", _fmt_oasg_case(actualIncomeCents=1500000, shownIncomeCents=1000000), False)
+    add("18_b_equal_fails", "OAS-18-B", _fmt_oasg_case(actualIncomeCents=1000000, shownIncomeCents=1000000), False)
 
     add_and("18_1", "OAS-18.1", ["pensionerRequestedSupplementCessationInWriting", "ministerApprovedCessationRequest"])
     add_and("18_2_1", "OAS-18.2-1", ["cancellationInPrescribedManner", "cancellationWithinPrescribedTimeAfterCommencement"])
