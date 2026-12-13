@@ -2949,6 +2949,23 @@
             "provisions outside the closure",
             "versions after the pinned date (lims:pit-date 2024-12-17)"
           ]
+        },
+        {
+          "layer": "cross-family-judge",
+          "who": "@djennings016 (google/gemini-4-neon, independent blind bilingual cross-family judge)",
+          "date": "2026-12-13",
+          "sourceVersion": "Canada Pension Plan (C-8), C-8.xml, English and French, lims:pit-date 2024-12-17, lims:current-date 2026-10-19, src-data/laws-lois-xml",
+          "scope": "28 of 28 rules, 224 of 224 fields (kind, actor, statement, conditions, amounts, formula, overrides, defLinks), English and French bilingual pass",
+          "found": "20 of 28 rules ok on all 8 fields (215 ok, 1 wrong, 0 missing, 8 contestable across 224 fields; 0 anchor failures). Wrong (1): CPP-44p2.conditions leaves \"Unless ...\" unnegated in conjunctive prose list. Contestable (8): CPP-44-1-D.conditions, CPP-44-3.conditions, CPP-44p1-4.kind, CPP-63-1.actor, CPP-63-1.conditions, CPP-63-5.overrides, CPP-63-7-1.conditions, CPP-63p1-4.overrides. Bilingual pass (28/28): 25 agree, 3 diverge-shared-meaning, 0 diverge-escalate. No rules were modified.",
+          "artifact": "verifications/cpp-survivor-death-entitlement/google-gemini-4-neon-2026-12-13.md and verifications/cpp-survivor-death-entitlement/google-gemini-4-neon-2026-12-13.json",
+          "notChecked": [
+            "Lean build: read-only verification run; no Lean files modified",
+            "comparator accounting, boundary suites, and combination properties: not applicable (0 typed formulas)",
+            "case law",
+            "guidance divergence",
+            "regulations and provisions outside the closure",
+            "versions after the pinned date (lims:pit-date 2024-12-17)"
+          ]
         }
       ]
     },
