@@ -37,7 +37,11 @@ jobs:
     # A finished check run is what flips a pull request from "checks
     # running" to passed or failed in the data. Regenerate then, but
     # never on this workflow's own publish check, or it would loop.
-    if: github.event_name != 'check_run' || github.event.check_run.name != 'publish'
+    # Fork pull-request runs have a restricted token. The completed
+    # check_run event refreshes their status from the base repository.
+    if: >-
+      (github.event_name != 'pull_request' || github.event.pull_request.head.repo.full_name == github.repository) &&
+      (github.event_name != 'check_run' || github.event.check_run.name != 'publish')
     runs-on: ubuntu-latest
     steps:
       # Always generate from main. A pull request event otherwise
