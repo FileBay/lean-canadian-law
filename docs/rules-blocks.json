@@ -2833,20 +2833,40 @@
     },
     {
       "act": "Canada Pension Plan (C-8)",
-      "claimIssue": null,
-      "claimedOn": null,
+      "claimIssue": 1007,
+      "claimedOn": "2026-12-13",
       "dependsOn": [
         "cpp-survivor-death-entitlement"
       ],
-      "holder": null,
+      "holder": "FileBay",
       "id": "cpp-survivor-death-amounts",
       "landedOn": null,
-      "notes": "Roadmap: Canada Pension Plan 4. Remainder of cpp-survivor-death after Steward's split on claim issue #943. Unclaimed.",
+      "notes": "Roadmap: Canada Pension Plan 4. Second sub-block of cpp-survivor-death after Steward's split on claim issue #943, claimed as issue #1007 (no sizing trigger: 4 sections, sized at 26 rules in the split). Encoded s. 46(5), s. 57(1) to (3), s. 58(1) to (9) and s. 70.1(9) of the Canada Pension Plan in CaLaw/Rules/CppSurvivorDeathAmounts.lean from tools/rules_cpp-survivor-death-amounts.py (data-driven), importing CaLaw.Rules. 38 rules (37 definition, 1 power), 31 typed formulas, 29 override edges (8 resolved inside the block: the s. 57(1.1) and (1.2) notwithstanding edges to s. 57(1)(a) and (b), the s. 57(2)(b) exception edge to s. 46(5), the s. 58(6) subjectTo edge to s. 58(6.1), the s. 58(7) notwithstanding edge to s. 58(6), and the s. 58(6.2) and (8.1) exception edges to s. 58(6) and (8); 21 marked unencoded, to provisions outside the block, to this section, and 2 deemings), 74 definition links, 59 recorded amounts (each checked by the tool to be printed in the rule's quote), 90 prose conditions on 37 rules recorded as marked debt under Design Plan v2. Prose formula debt: s. 57(3) (division by a variable) and s. 58(7) (computation only 'similar to' s. 58(6)). Encoding choices: 'an amount that, when added to X, is equal to Y' (s. 58(2), (6), (6.2), (8), (8.1)) is the excess of Y over X; s. 46(5) 'the amount remaining' and the s. 58(1)(a) age reduction are floored at zero. Definition closure (about 28 terms): encoded in-block: the flat rate benefit (s. 58(1.1)), the s. 57(2) pension and s. 57(3) average, the contributor's base, first and second additional portions (s. 58(3) to (3.6)), and when a survivor first becomes qualified (s. 58(9)). Relied on by reference: cpp-contributions, cpp-retirement (s. 46(1) to (4), ss. 48, 48.1, 48.2, 51, Maximum Pensionable Earnings Average), cpp-disability (s. 56, s. 70.1(7)), cpp-survivor-death-entitlement (s. 44(1)), CPP-3-PPP. Named gaps: survivor, survivor with dependent children, disabled (s. 42); the Pension Index and s. 45(2) adjustment (ss. 43 and 45 where not encoded); s. 80 agreements; ss. 55 to 55.3 (cpp-adjustments-admin); former s. 43.1(2)(a), R.S.C. 1970, c. C-5; the Canada Pension Plan Regulations (prescribed circumstances). Second reading (fresh same-family readers, each seeing only the draft data, the full text of ss. 46, 57, 58 and 70.1 in English and French, and docs/rule-shape.md): round 1, two readers, 38 rules, 342 fields: 314 ok, 4 wrong, 24 defensible (wrong: missing exception edges for 's. 46(3) to (6) and section 47 are not applicable' in s. 57(2)(b), an age missing from s. 58(3) amounts, two stray definition links on s. 58(2)(b), and an incomplete s. 58(8.1) statement; all fixed; 18 of 24 defensible taken up); round 2, 13 changed rules, 117 fields: 109 ok, 2 wrong (deeming edges for the read-as s. 48(1) and s. 51 in s. 57(2)(b); the s. 58(1)(a) age reductions can pass 120 months, now floored at zero), 6 defensible; round 3, 2 rules, 18 fields: 15 ok, 1 wrong (the s. 58(1)(a) disability exception is present tense), 2 defensible (the reduction applies to the whole s. 58(1)(a) amount, as the ContinuedParagraph structure shows: taken up); round 4, 1 rule, 9 fields: 7 ok, 0 wrong, 2 defensible (statement wording, taken up). Golden cases: 20 written before the draft (31 amounts) plus a floor case, and 2 worked fact patterns, all kernel-checked; one case (s. 58(1)(a)) revised after round 3. Comparators (tools/comparators.py, English and French): 31 formula rules, 14 items, all adjudicated in the pull request (2 C3 flags on the s. 58(1)(a) floor, implied but not stated by the text; 8 C3 flags on the excess reading of s. 58(6), (6.2), (8), (8.1), judged right by the readers; 3 on s. 57(1.1), where the tool reads 'shall not exceed $2,500' as an excess phrase rather than a cap; 1 French C3 on s. 46(5), whose English text carries the floor words). Boundary suite: tests/boundary/BoundaryCppSurvivorDeathAmounts.lean, 62 theorems, passing. Accounting (tools/accounting.py): 38 rules, 3 items adjudicated ('subject to the limitation' in ss. 57(2)(c)(ii) and 58(4) is not an override; the 40% flagged on s. 58(2)(b) is in s. 58(2)(a)(i)(B), which the tool's case-blind label lookup reaches for paragraph (b)). Statement hash: stmt-13410e81, from claim issue 1007 (the cpp-survivor-death brief hash, from claim issue #943, as carried by cpp-survivor-death-entitlement and cpp-survivor-death-payment; this sub-block has no brief page of its own yet).",
       "scope": "Part II survivor provisions, amounts: s. 57(1), (1.1), (1.2), (2) and (3); s. 58(1), (1.1), (2), (3), (3.1), (3.2), (3.3), (3.4), (3.5), (3.6), (4), (5), (6), (6.1), (6.2), (7), (8), (8.1) and (9); s. 46(5); s. 70.1(9)",
-      "status": "unclaimed",
+      "status": "done",
       "title": "Survivor and death benefits: amounts",
       "updated": "2026-12-13",
-      "verifications": []
+      "verifications": [
+        {
+          "layer": "second-reading",
+          "who": "lawyer agent run as fresh sub-agents, same-family: Anthropic Claude (claude-opus-5-5) in Claude Code, the same model family as the drafter",
+          "date": "2026-12-13",
+          "sourceVersion": "Canada Pension Plan (C-8), English and French XML from the src-data/laws-lois-xml snapshot held in the repo tree",
+          "scope": "all rules, round 1 on 38 rules (342 fields) by two readers against the full English and French text of ss. 46, 57, 58 and 70.1 with docs/rule-shape.md; the readers saw no drafting notes",
+          "found": "Round 1: 342 fields, 4 wrong, 24 defensible; round 2: 117 fields, 2 wrong, 6 defensible; round 3: 18 fields, 1 wrong, 2 defensible; round 4: 9 fields, 0 wrong, 2 defensible. Every wrong finding fixed; dispositions in the pull request.",
+          "artifact": "second-reading verdict files, summarized in the block's pull request; not committed",
+          "notChecked": [
+            "case law",
+            "guidance divergence",
+            "provisions outside the closure",
+            "versions after the pinned date"
+          ]
+        }
+      ],
+      "comparators": "run-with-findings",
+      "boundary": "suite-passing",
+      "properties": "limits-recorded",
+      "propertiesNote": "Proved over the full input range in CaLaw/Rules/CppSurvivorDeathAmountsProperties.lean: the s. 57(1)(a) death benefit never exceeds six times the pension nor ten per cent of the YMPE, and with s. 57(1.1) never exceeds $2,500 nor the s. 57(1)(a) amount; the s. 58(1)(b) pension is never negative on nonnegative portions and never falls as the base portion rises; the s. 58(1)(a.1) pension is never below the flat rate benefit; the s. 58(1)(a) pension after the age reductions is never negative; the s. 58(2)(b) pension never exceeds the flat rate plus 37.5% of the contributor's portion; the s. 58(6), (6.2), (8) and (8.1) amounts are never negative; the s. 70.1(9) amount is never below the earlier indexed amount nor the amount otherwise computed, and never falls as the earlier amount rises.\nLimits recorded: the s. 58(1)(a) reduced basic amount is floored at zero, with no further property claimed; the C - D and A - B terms of s. 58(2)(a) and (c) stay nonnegative because D is at most 40% of C (not proved); the s. 58(6.1) bare difference rests on its own condition; the s. 57(2), 58(3) to (3.5) and 58(1.1)(b) amounts are plain products, with no property claimed beyond the sampled theorems."
     },
     {
       "act": "Canada Pension Plan (C-8)",
