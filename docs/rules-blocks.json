@@ -1776,20 +1776,39 @@
     },
     {
       "act": "Criminal Code (C-46)",
-      "claimIssue": null,
-      "claimedOn": null,
-      "holder": null,
+      "claimIssue": 963,
+      "claimedOn": "2026-12-13",
+      "holder": "FileBay",
       "id": "cc-kidnapping-trafficking-abduction",
       "landedOn": null,
-      "notes": "Criminal Code phase. Sub-block of the remainder of former block cc-offences-person, split at landing of cc-homicide-causation per Steward's decision on claim issue #180 (docs/block-sizing.md). Mental elements that live in case law are marked as gaps, never as satisfied rules.",
+      "notes": "Criminal Code phase. Sub-block of the remainder of former block cc-offences-person, split at landing of cc-homicide-causation per Steward's decision on claim issue #180 (docs/block-sizing.md). Mental elements that live in case law are marked as gaps, never as satisfied rules. Encoded ss. 279 to 286 of the Criminal Code (ss. 279, 279.01, 279.011, 279.02, 279.03, 279.04, 279.1, 280 to 286; ss. 279(3) and 279.1(3) repealed) in CaLaw/Rules/KidnappingTraffickingAbduction.lean from tools/rules_cc-kidnapping-trafficking-abduction.py (data-driven), importing CaLaw.Rules. Approved whole by Steward on claim issue #963 (one sizing trigger, 14 sections). 40 rules (18 prohibition, 13 definition, 4 penalty, 2 duty, 2 exemption, 1 power), 10 override edges (8 resolved inside the block: 7 exception edges from the s. 284 consent defence to ss. 281, 282(1) and 283(1) and from the s. 285 imminent harm defence to ss. 280(1), 281, 282(1) and 283(1), and 1 forGreaterCertainty edge from s. 279.04(4) to s. 279.04(1); 2 marked unencoded: the s. 279(1.2) and s. 279.1(2.1) earlier-offence deemings), 23 definition links, 0 typed formulas, 15 fixed amounts (the minimum terms in ss. 279(1.1), 279.01(1), 279.011(1), 279.02(2), 279.03(2) and 279.1(2) and the 10-year lapse in ss. 279(1.2) and 279.1(2.1), checked by the tool to be printed with their unit, in figures or words, in the rule's quote), 79 prose conditions on 33 rules recorded as marked debt under Design Plan v2. Offence and penalty in one sentence are one prohibition (ss. 279.01(1), 279.011(1) and 279.1(2) by paragraph); the s. 279(1.1) tiers are penalties because the offence is in s. 279(1); a hybrid indictable-or-summary offence is one rule, as CC-215-3 and CC-291-1 were; 'no consent is valid', the s. 279.01(3) presumption and the s. 286 no-defence rule are definitions, as CC-286.2-3 and CC-290-3 were. Definition closure (36 terms): encoded in-block (5): exploits (s. 279.04(1) and (3)), psychological safety (s. 279.04(4)), taking a person hostage (s. 279.1(1)), guardian (s. 280(2), for ss. 280 to 283 only), and the earlier-offence and sequence-of-convictions rules (ss. 279(1.2), (1.3), 279.1(2.1), (2.2)). Relied on by reference (9): firearm, criminal organization, bodily harm and Attorney General (s. 2), restricted firearm and prohibited firearm (s. 84(1)), aggravated assault (s. 268), aggravated sexual assault (s. 273), and the offences listed in ss. 279(1.2) and 279.1(2.1). Named gaps (22): kidnaps, confines, imprisons, forcibly seizes, detains, lawful authority, unlawfully, labour or service, organ or tissue, travel document, identity or immigration status document, financial or other material benefit, custody order, parenting order, lawful care or charge, possession, young person, imminent harm, consent, the trafficking conduct words, every intent, purpose or knowledge element (case law), and the s. 787(1) summary conviction penalty. Second reading (fresh same-family readers, each seeing only the draft data, the full provision text EN and FR, and docs/rule-shape.md): round 1, 40 rules, 320 fields: 308 ok, 4 wrong, 8 defensible; round 2 re-judged the 13 rules touched, 104 fields: 100 ok, 0 wrong, 4 defensible; round 3 re-judged the 4 rules reworded, 32 fields: 31 ok, 0 wrong, 1 defensible; round 4 re-judged that rule, 8 fields: 8 ok, 0 wrong, 0 defensible. French version checked by the readers: the 10-year lapse in ss. 279(1.2) and 279.1(2.1) diverges at exactly 10 years ('de plus de dix ans'); s. 279.1(1) has no 'other than the hostage' or 'causes any person to receive a threat'; s. 281 has no 'unlawfully'; s. 279.03 reads 'd'une personne' for 'another person'; s. 284 reads 'la personne âgée de moins de quatorze ans' for 'young person' and has no 'lawful possession'. Each is recorded in the statement and the English is encoded. Accounting (tools/accounting.py): 40 rules, 3 unaccounted items, all adjudicated: 'guardian' in ss. 279(1.1)(a.2) and 284 is not linked to CC-280-2 because s. 280(2) defines guardian only for ss. 280 to 283; the 'in the absence of evidence to the contrary' words in s. 279.01(3) state a rebuttable presumption, not an override. Statement hash: stmt-fc509f1b, from claim issue 963 (the cc-offences-person brief hash, from claim issue #180, accepted for this sub-block by Steward on claim issue #963).",
       "scope": "Part VIII, ss. 279 to 286 (kidnapping, trafficking in persons, hostage taking, abduction and defences). Split from cc-offences-person per Steward's decision on claim issue #180",
-      "status": "unclaimed",
+      "status": "done",
       "title": "Kidnapping, trafficking in persons, hostage taking and abduction",
-      "updated": "2026-12-12",
-      "verifications": [],
+      "updated": "2026-12-13",
+      "verifications": [
+        {
+          "layer": "second-reading",
+          "who": "lawyer agent run as fresh sub-agents, same-family: Anthropic Claude (claude-opus-5-5) in Claude Code, the same model family as the drafter",
+          "date": "2026-12-13",
+          "sourceVersion": "Criminal Code (C-46), English and French XML from the src-data/laws-lois-xml snapshot held in the repo tree",
+          "scope": "all rules, round 1 on 40 rules (320 fields) against the full English and French text of ss. 279 to 286 with docs/rule-shape.md; the readers saw no drafting notes",
+          "found": "Round 1: 4 wrong (fixed), 8 defensible (all taken up). Round 2 on the 13 rules touched: 0 wrong, 4 defensible (all taken up). Round 3 on those 4 rules: 0 wrong, 1 defensible (taken up). Round 4 on that rule: 8 fields: 8 ok, 0 wrong, 0 defensible.",
+          "artifact": "second-reading verdict files (four rounds), summarized in the block's pull request; not committed",
+          "notChecked": [
+            "case law",
+            "guidance divergence",
+            "provisions outside the closure",
+            "versions after the pinned date"
+          ]
+        }
+      ],
       "dependsOn": [
         "pilot-cc"
-      ]
+      ],
+      "comparators": "not-applicable",
+      "boundary": "not-applicable",
+      "properties": "not-applicable"
     },
     {
       "act": "Criminal Code (C-46)",
