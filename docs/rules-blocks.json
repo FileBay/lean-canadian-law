@@ -630,6 +630,21 @@
             "provisions outside the closure",
             "versions after the pinned date"
           ]
+        },
+        {
+          "layer": "second-reading",
+          "who": "independent lawyer agent; OpenAI Codex, GPT-6 Luna",
+          "date": "2026-12-12",
+          "sourceVersion": "Income Tax Act (I-3.3), Justice Canada XML snapshot 855cdfc65207a6906c414e09a77d7f93267c5356 (2026-11-16); lims:pit-date 2026-06-18; lims:lastAmendedDate 2026-06-18; lims:current-date 2026-10-29; English and French.",
+          "scope": "115 of 115 rules; all 920 fields (kind, actor, statement, conditions, amounts, formula, overrides, defLinks); English and French bilingual pass per rule.",
+          "found": "889 ok, 1 wrong, 13 contestable, 17 missing across 26 rules; statement wrong x1/contestable x6 (ITA-40-3.16 omission and scope interpretations); conditions missing x11/contestable x1; overrides missing x2/contestable x1; defLinks missing x4/contestable x5. 6 escalations; 50 gap calls. 89 rules all-ok. 61 field-status disagreements with the Google Gemini 4 Hydrogen run (2026-12-12), 49 with the Muse second reading (2026-12-10), and 11 with its 25-rule re-judgment. Mechanical layers clean; no rules changed.",
+          "artifact": "verifications/ita-capital-gains-dispositions/openai-codex-gpt-6-luna-2026-12-12.json and verifications/ita-capital-gains-dispositions/openai-codex-gpt-6-luna-2026-12-12.md",
+          "notChecked": [
+            "case law",
+            "guidance divergence",
+            "provisions outside the closure",
+            "versions after the pinned date"
+          ]
         }
       ]
     },
@@ -903,7 +918,7 @@
       "scope": "s. 20(1)(a) and the CCA system: classes in the Income Tax Regulations (Reg 1100 and Schedule II), half-year rules, recapture (s. 13) and terminal loss",
       "status": "done",
       "title": "Capital cost allowance",
-      "updated": "2026-12-10",
+      "updated": "2026-12-12",
       "verifications": [
         {
           "layer": "second-reading",
@@ -934,6 +949,24 @@
             "Income Tax Regulations Schedule II class asset descriptions (outside packet; class rates in s. 1100(1)(a) were checked)",
             "Provisions outside the closure (e.g., ss. 13(7)(g)-(i) passenger-vehicle cap details, ss. 80(5), 81(6), 1100(12)/(16))",
             "Versions after the pinned consolidation date"
+          ]
+        },
+        {
+          "layer": "second-reading",
+          "who": "independent verification judge, gpt-6.2-sol",
+          "date": "2026-12-12",
+          "sourceVersion": "Income Tax Act (I-3.3), consolidation 2026-10-30, lims pit-date 2026-06-18, and Income Tax Regulations (C.R.C., c. 945), lims pit-date 2026-10-23, EN/FR, snapshot 855cdfc65207a6906c414e09a77d7f93267c5356 (Laws Site Update 2026-11-16)",
+          "scope": "33 of 33 rules, 264 of 264 fields, in prescribed field order; English and French, including typed CCA conditions",
+          "found": "264 fields across all 33 rules. 219 ok, 18 wrong, 27 missing and 0 contestable. 16 gap calls and 0 escalations. Defects by field: actor {'wrong': 1, 'missing': 1}, statement {'missing': 12, 'wrong': 6}, conditions {'wrong': 3, 'missing': 6}, formula {'wrong': 8}, overrides {'missing': 3}, defLinks {'missing': 5}.",
+          "artifact": "verifications/ita-cca/openai-gpt-6-2-sol-2026-12-12.json",
+          "notChecked": [
+            "case law",
+            "guidance divergence",
+            "provisions outside the closure",
+            "versions after the pinned date",
+            "lake build CaLaw was not run in this environment (operator skipped it because the host was too small).",
+            "CCA-specific Lean golden, interaction, boundary and property theorems were inspected as committed evidence but not executed in Lean.",
+            "Accounting was not run because no ita-cca vars file exists in tools/."
           ]
         }
       ],
