@@ -5748,6 +5748,10 @@ inductive ItaDivFact where
   | shareIssuedAfter8pmEdt19870618
   | guarantorSfiObligatedUnderGuaranteeAgreement
   | guaranteeGivenInShareIssuanceSeries
+  | dividendReceivedOnShareOfCorpCapitalStock
+  | dividendRentalArrangementOfParticularCorpInRespectOfShare
+  | dividendRentalArrangementOfPartnershipOfWhichParticularCorpIsDirectOrIndirectMemberInRespectOfShare
+  | dividendRentalArrangementOfTrustUnderWhichParticularCorpIsBeneficiaryInRespectOfShare
   | isNonExemptSubjectShare
   | securedLossReductionUndertakingApplies
   | issuerAcquiredInvestorObligationOrRevertibleRightInSeries
@@ -5840,10 +5844,6 @@ inductive ItaDivFact where
   | moreThan10PctGuaranteedDividendsPaidToCorpOrSpecified
   | guaranteeNotGivenInOrdinaryCourseOfGuarantorBusiness
   | issuerRelatedAtPaymentToBothCorpAndGuarantor
-  | dividendReceivedOnShareOfCorpCapitalStock
-  | dividendRentalArrangementOfParticularCorpInRespectOfShare
-  | dividendRentalArrangementOfPartnershipOfWhichParticularCorpIsDirectOrIndirectMemberInRespectOfShare
-  | dividendRentalArrangementOfTrustUnderWhichParticularCorpIsBeneficiaryInRespectOfShare
   | dividendReceivedOnShare
   | shareIssuedOrAcquiredInSeriesEnablingCorpInvestmentIncome
   | singleYearTaxLowerThanIfInvestmentIncomeSoleIncomeNoS127_5Or127_2

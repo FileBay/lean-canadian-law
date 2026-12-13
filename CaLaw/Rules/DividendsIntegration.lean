@@ -3882,6 +3882,13 @@ theorem cond_div_112_2_2_pos_1 : evalRuleItaDivCond rule_DIV_112_2_2 { facts := 
 theorem cond_div_112_2_2_neg_1 : evalRuleItaDivCond rule_DIV_112_2_2 { facts := [.guaranteeGivenInShareIssuanceSeries, .guarantorSfiObligatedUnderGuaranteeAgreement] } = false := by decide
 theorem cond_div_112_2_2_neg_2 : evalRuleItaDivCond rule_DIV_112_2_2 { facts := [.guaranteeGivenInShareIssuanceSeries, .shareIssuedAfter8pmEdt19870618] } = false := by decide
 theorem cond_div_112_2_2_neg_3 : evalRuleItaDivCond rule_DIV_112_2_2 { facts := [.guarantorSfiObligatedUnderGuaranteeAgreement, .shareIssuedAfter8pmEdt19870618] } = false := by decide
+theorem cond_div_112_2_3_pos_1 : evalRuleItaDivCond rule_DIV_112_2_3 { facts := [.dividendReceivedOnShareOfCorpCapitalStock, .dividendRentalArrangementOfParticularCorpInRespectOfShare] } = true := by decide
+theorem cond_div_112_2_3_pos_2 : evalRuleItaDivCond rule_DIV_112_2_3 { facts := [.dividendReceivedOnShareOfCorpCapitalStock, .dividendRentalArrangementOfPartnershipOfWhichParticularCorpIsDirectOrIndirectMemberInRespectOfShare] } = true := by decide
+theorem cond_div_112_2_3_pos_3 : evalRuleItaDivCond rule_DIV_112_2_3 { facts := [.dividendReceivedOnShareOfCorpCapitalStock, .dividendRentalArrangementOfTrustUnderWhichParticularCorpIsBeneficiaryInRespectOfShare] } = true := by decide
+theorem cond_div_112_2_3_neg_1 : evalRuleItaDivCond rule_DIV_112_2_3 { facts := [.dividendReceivedOnShareOfCorpCapitalStock] } = false := by decide
+theorem cond_div_112_2_3_neg_2 : evalRuleItaDivCond rule_DIV_112_2_3 { facts := [.dividendRentalArrangementOfParticularCorpInRespectOfShare] } = false := by decide
+theorem cond_div_112_2_3_neg_3 : evalRuleItaDivCond rule_DIV_112_2_3 { facts := [.dividendRentalArrangementOfPartnershipOfWhichParticularCorpIsDirectOrIndirectMemberInRespectOfShare] } = false := by decide
+theorem cond_div_112_2_3_neg_4 : evalRuleItaDivCond rule_DIV_112_2_3 { facts := [.dividendRentalArrangementOfTrustUnderWhichParticularCorpIsBeneficiaryInRespectOfShare] } = false := by decide
 theorem cond_div_112_2_4_pos_1 : evalRuleItaDivCond rule_DIV_112_2_4 { facts := [.isNonExemptSubjectShare, .issuerAcquiredInvestorObligationOrRevertibleRightInSeries] } = true := by decide
 theorem cond_div_112_2_4_pos_2 : evalRuleItaDivCond rule_DIV_112_2_4 { facts := [.isNonExemptSubjectShare, .securedLossReductionUndertakingApplies] } = true := by decide
 theorem cond_div_112_2_4_neg_1 : evalRuleItaDivCond rule_DIV_112_2_4 { facts := [.isNonExemptSubjectShare] } = false := by decide
@@ -4013,11 +4020,6 @@ theorem cond_div_112_2_21_pos_2 : evalRuleItaDivCond rule_DIV_112_2_21 { facts :
 theorem cond_div_112_2_21_pos_3 : evalRuleItaDivCond rule_DIV_112_2_21 { facts := [.shareNotAcquiredInOrdinaryCourseOfBusiness, .guaranteeNotGivenInOrdinaryCourseOfGuarantorBusiness, .issuerRelatedAtPaymentToBothCorpAndGuarantor] } = true := by decide
 theorem cond_div_112_2_21_neg_1 : evalRuleItaDivCond rule_DIV_112_2_21 { facts := [.listedPost19871215ShareGuaranteedByIssuerOrRelated, .moreThan10PctGuaranteedDividendsPaidToCorpOrSpecified] } = false := by decide
 theorem cond_div_112_2_21_neg_2 : evalRuleItaDivCond rule_DIV_112_2_21 {} = false := by decide
-theorem cond_div_112_2_3_pos_1 : evalRuleItaDivCond rule_DIV_112_2_3 { facts := [.dividendReceivedOnShareOfCorpCapitalStock, .dividendRentalArrangementOfParticularCorpInRespectOfShare] } = true := by decide
-theorem cond_div_112_2_3_pos_2 : evalRuleItaDivCond rule_DIV_112_2_3 { facts := [.dividendReceivedOnShareOfCorpCapitalStock, .dividendRentalArrangementOfPartnershipOfWhichParticularCorpIsDirectOrIndirectMemberInRespectOfShare] } = true := by decide
-theorem cond_div_112_2_3_pos_3 : evalRuleItaDivCond rule_DIV_112_2_3 { facts := [.dividendReceivedOnShareOfCorpCapitalStock, .dividendRentalArrangementOfTrustUnderWhichParticularCorpIsBeneficiaryInRespectOfShare] } = true := by decide
-theorem cond_div_112_2_3_neg_1 : evalRuleItaDivCond rule_DIV_112_2_3 { facts := [.dividendReceivedOnShareOfCorpCapitalStock] } = false := by decide
-theorem cond_div_112_2_3_neg_2 : evalRuleItaDivCond rule_DIV_112_2_3 { facts := [.dividendRentalArrangementOfParticularCorpInRespectOfShare] } = false := by decide
 theorem cond_div_112_2_5_pos_1 : evalRuleItaDivCond rule_DIV_112_2_5 { facts := [.dividendReceivedOnShare, .shareIssuedOrAcquiredInSeriesEnablingCorpInvestmentIncome, .singleYearTaxLowerThanIfInvestmentIncomeSoleIncomeNoS127_5Or127_2] } = true := by decide
 theorem cond_div_112_2_5_neg_1 : evalRuleItaDivCond rule_DIV_112_2_5 { facts := [.dividendReceivedOnShare, .shareIssuedOrAcquiredInSeriesEnablingCorpInvestmentIncome] } = false := by decide
 theorem cond_div_112_3_01_pos_1 : evalRuleItaDivCond rule_DIV_112_3_01 { facts := [.dividendIsQualifiedDividend, .taxpayerAndNonArmsLengthOwnedLe5PctOfAnyClassAtReceipt, .taxpayerOwnedShare365DaysBeforeDisposition] } = true := by decide
