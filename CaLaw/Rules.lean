@@ -5224,6 +5224,135 @@ inductive ItaDivFact where
   | allThreeS129_4_1ConditionsMet
   | isPrivateOrSubjectCorpInYear
   | partIV1TaxPayableOnAssessableDividend
+  | previouslyNonResidentControlledPrivateCorpInAnyManner
+  | becomesCcpcAtParticularTime
+  | becameCcpcByShareholderResidenceChange
+  | ceasesToBePartITaxExempt
+  | predecessorWasNonCcpcNonDicInPreAmalgamationYear
+  | filedS89_11ElectionInPrescribedForm
+  | filedOnOrBeforeFilingDueDateForYear
+  | hasS89_11Election
+  | filedS89_12RevocationNoticeInPrescribedFormOnOrBeforeFilingDueDate
+  | previouslyRevokedS89_11ElectionUnderS89_12
+  | ministerConsentedInWritingToSubsequentS89_11Or12
+  | corporationCompliedWithMinisterialConditions
+  | corporationPaysDividendAtParticularTime
+  | notifiedEachRecipientInWritingAtPaymentTime
+  | ministerConsidersJustAndEquitable
+  | s89_14DesignationMadeBefore3YearsAfterRequiredDay
+  | consequenceOfS129_4ErdtohSubparaAiii
+  | s89_14DesignationMadeBefore6YearsAfterRequiredDay
+  | receivedTaxableDividendFromResidentCorp
+  | receivedUnderTaxpayerDividendRentalArrangement
+  | receivedTaxableDividendFromNonTccResidentCorp
+  | excludedUnderS82_1cOrD
+  | receivedTaxableDividendOnTccShare
+  | reasonablyIncludedInIncomeOfYearEndNonResidentBeneficiary
+  | shareAcquiredBeforeDividendTimeAndAfterApril1989
+  | qualifyingDividendPaidByPublicCorpOnTaxDeferredPrefShares
+  | taxDeferredPrefShareSeriesOutstandingOn19770331
+  | dividendPayableByPrivateCorpToShareClass
+  | electedFullDividendInPrescribedMannerFormTimely
+  | electedUnderS83_2OnDividendPaidOnCorpShare
+  | purposeWasToDistributeS89_1CdaParaDLifeInsuranceAmount
+  | s83_1Or2WouldApplyButForLateElection
+  | lateS83_3ElectionMadeInPrescribedMannerForm
+  | estimatedPenaltyPaidWhenLateElectionMade
+  | directorsOrAdministratorsAuthorizedBeforeElection
+  | relatesToS83_3LateElection
+  | writtenRequestServedPersonallyOrByRegisteredMail
+  | taxpayerDidNotComplyWithin90DaysOfService
+  | wouldOwePartIIITaxOnS184_2Excess
+  | electedPrescribedMannerWithin90DaysOfAssessmentNotice
+  | concurrenceOfCorpAndAllKnownAddressEntitledShareholders
+  | electedOnOrBefore30MonthsAfterOriginalDividendPayable
+  | allS184_3DeemedRecipientsPartITaxExemptAtTime
+  | eeddDescribedInS185_1_1b
+  | electedPrescribedMannerWithin90DaysOfPartIII1Notice
+  | electedOnOrBefore30MonthsAfterOriginalDividendPaid
+  | allS185_1_2DeemedRecipientsPartITaxExemptAtTime
+  | corpReceivesTaxableDividendInYear
+  | payerIsTaxableCanadianCorp
+  | payerIsResidentCorpControlledByRecipient
+  | payerIsNroOrPartITaxExemptCorp
+  | isFinancialInstitutionAtAnyTimeInYear
+  | shareIsOrWouldBeMarkToMarketPropertyForYear
+  | recipientIsInsuranceCorpInYear
+  | shareHeldForOrdinaryCourseInsuranceContract
+  | shareIsS112_2_02TrackingShare
+  | deemedReceivedViaMftS104_19OnOrdinaryCourseInsuranceUnit
+  | dividendIdentifiedInPartIReturnForYear
+  | recipientIsSpecifiedFinancialInstitution
+  | shareIsTermPreferredShareAtReceipt
+  | shareNotAcquiredInOrdinaryCourseOfBusiness
+  | rfiDividendFromMfcOrIcAfterS131_10Election
+  | shareIsS248_1TermPreferredParaE
+  | shareIsGrandfatheredPre19871216OrPrescribed
+  | listedPost19871215ShareGuaranteedByIssuerOrRelated
+  | moreThan10PctGuaranteedDividendsPaidToCorpOrSpecified
+  | guaranteeNotGivenInOrdinaryCourseOfGuarantorBusiness
+  | issuerRelatedAtPaymentToBothCorpAndGuarantor
+  | dividendReceivedOnShareOfCorpCapitalStock
+  | dividendRentalArrangementOfParticularCorpInRespectOfShare
+  | dividendRentalArrangementOfPartnershipOfWhichParticularCorpIsDirectOrIndirectMemberInRespectOfShare
+  | dividendRentalArrangementOfTrustUnderWhichParticularCorpIsBeneficiaryInRespectOfShare
+  | dividendReceivedOnShare
+  | shareIssuedOrAcquiredInSeriesEnablingCorpInvestmentIncome
+  | singleYearTaxLowerThanIfInvestmentIncomeSoleIncomeNoS127_5Or127_2
+  | dividendIsQualifiedDividend
+  | taxpayerAndNonArmsLengthOwnedLe5PctOfAnyClassAtReceipt
+  | taxpayerOwnedShare365DaysBeforeDisposition
+  | partnershipTaxpayerAndNonArmsLengthHeldLe5PctAtReceipt
+  | partnershipHeldShare365DaysBeforeDisposition
+  | taxableDividendDesignatedUnderS104_19ToPartnershipOrTrust
+  | trustEstablishesDividendReceivedByNonTrustIndividual
+  | trustOwnedShare365DaysBeforeDisposition
+  | designatedUnderS104_19Or20ToBeneficiary
+  | trustBeneficiaryAndBeneficiaryNalOwnedLe5PctAtReceipt
+  | trustAndTrustNalOwnedLe5PctAtReceipt
+  | qualifiedTaxableDividendDesignatedUnderS104_19ToCorpPartnershipOrTrust
+  | shareholderAndNonArmsLengthHeldLe5PctAtReceipt
+  | shareholderHeldShare365DaysEndingAtS112_4_1Time
+  | isFinancialInstitutionInYear
+  | shareIsMarkToMarketPropertyForYear
+  | receivedDividendWhenHoldingGt5PctWithNal
+  | receivedDividendUnderS84_3
+  | actualShareDisposition
+  | taxpayerHeldShare365DaysBeforeDisposition
+  | taxYearBeginsAfterOctober1994
+  | determiningCostOnDeemedReacquisitionAfterDeemedDisposition
+  | s112_5_2AppliesToDisposition
+  | dispositionUnderS142_5_2InYearIncluding19941031
+  | dispositionUnderS142_6_1bAfter19941030
+  | propertyOwnedInRespectOfSyntheticDispositionArrangement
+  | ownedProperty365DaysBeforeSyntheticDispositionPeriod
+  | forPurposeOfS112_5_21b
+  | dividendOnS112_5_2ParaB_aShare
+  | receivedDuringSyntheticDispositionPeriod
+  | partnershipInterestIsNonCapitalProperty
+  | partnershipRealizedCorporateShareLossInCurrentOrPriorPeriod
+  | lossNotPreviouslyReducedPartnershipInterestCost
+  | transfereeAcquiresPartnershipInterestFromTransferor
+  | transferorHadS112_11CostDeductionNotSubjectToS112_3_1
+  | writtenApplicationMadeWithinS152_4Or4_31Period
+  | shareholderControlledCorpUnderS186_2AtDividendTime
+  | controllingShareholderWasBankruptInCorpTaxYear
+  | entitledToS129_1DividendRefund
+  | liableOrAboutToBecomeLiableUnderAct
+  | dividendRefundPaidOrAppliedToLiability
+  | hasPartIVTaxPayableForYear
+  | claimedLossesUnderS186_1cOrD
+  | wouldHaveBothErdtohParaAAndNerdtohParaBAbsentS186_1cOrD
+  | isPredecessorCorpInS87_1Amalgamation
+  | hasRdtohAtEndOfS87_2aYear
+  | newCorpFirstYearSubjectToS129_4Erdtoh
+  | associatedInTaxationYearCommencingAfter1972
+  | amountWouldOtherwiseBeCanadianPropertyIncome
+  | corpWasBankruptAtAnyTimeInYear
+  | corpWasEnumeratedFinancialOrPrescribedInstitutionThroughoutYear
+  | liableForPartIVTaxOnDividendReceivedInYear
+  | liableForPartIVTax
+  | failedToPayPartIVTaxByRequiredDay
   deriving DecidableEq, Repr
 
 /-- Typed case facts for `ita-dividends-integration` predicates. -/
@@ -5963,6 +6092,196 @@ def evalHomicideCond (c : HomicideCase) : HomicideCond → Bool
   | .and a b => evalHomicideCond c a && evalHomicideCond c b
   | .or a b => evalHomicideCond c a || evalHomicideCond c b
   | .not a => !evalHomicideCond c a
+/-- Atomic statutory facts for `ita-capital-gains-acb` (Income Tax Act,
+    `I-3.3`, Division B, Subdivision c — s. 45, s. 46(2)–(4), ss. 47–53).
+    Zero string atoms: numeric and date thresholds live on `AcbCase`. -/
+inductive AcbFact where
+  -- s. 45 change in use
+  | acquiredOtherCommencedIncome
+  | acquiredIncomeCommencedOther
+  | regularlyUsedPartIncomePartOther
+  | propertyDisposedOf
+  | relationIncomeOtherUseChanged
+  | nonResidentTaxpayer
+  | electsInPartIReturn
+  | s45_1a_iOr13_7bApplies
+  | s45_1c_iiOr13_7d_iApplies
+  | rescindsElectionInSubsequentReturn
+  | acquiredInWholeOrPartForIncome
+  | ceasesIncomeBecomesPrincipalResidence
+  | ministerialDemandSent
+  | notifiedOnOrBeforeFilingDueDate
+  | ccaAllowedToTaxpayerSpouseOrTrust
+  -- s. 46(2)-(4) personal-use property
+  | disposedPartOfPupRetainedPart
+  | excludedGiftPupUnder46_5
+  | pupOrdinarilyDisposedAsSet
+  | multiDispToOnePersonOrNonArmLengthGroup
+  | pupFmvDecreaseInCorpPartnershipOrTrust
+  | reasonablyRegardedAffectsShareOrInterestGainLoss
+  -- s. 47 / 47.1 identical properties & ISIP
+  | ownsIdenticalAndAcquiresNewIdentical
+  | identicalDebtObligationsOfDebtor
+  | s7_7Security
+  | s7_1_1Or1_5Or8Or147_10_1Applies
+  | s7_1_31Applies
+  | applying47_1_27Or28Consistent
+  | former47_1_10fAppliedPre1986IsipTerm
+  | isipParticipantOnJan1_1986
+  -- s. 48.1 SBC going public
+  | individualOwnsCapitalShare
+  | sbcCeasesBecauseListedOnDesignatedExchange
+  | electsInPrescribedForm48_1
+  | elected48_1ForYear
+  | notElectedByFilingDueDate
+  | paidEstimatedPenaltyWithLateElection
+  | lateFiled48_1_3aElection
+  | noticeOfAssessmentForUnpaidExcess
+  -- s. 49 options
+  | grantsOption
+  | optionForPrincipalResidence
+  | corpOptionToIssueOwnSharesOrDebt
+  | trustOptionToIssueOwnUnits
+  | s49_1bOptionExpires
+  | armLengthAtGrantAndExpiry
+  | resourceExpenseConsiderationAgreement
+  | s49_1cOptionExpires
+  | nonArmLengthWithTrustAtExpiryOrGrant
+  | optionToAcquireExercised
+  | exercisesOptionToAcquireSpecifiedProperty
+  | optionToDisposeExercised
+  | individualOtherThanTrust
+  | disposesPropertyOnOptionExercise
+  | electsInDispositionYearReturn
+  | optionGrantedInitialExercisedSubsequentYear
+  | filedInitialYearReturnUnder150
+  | filedAmendedInitialReturnBySubsequentDeadline
+  | grantedOriginalOptionUnder49_1Or2Or2_1
+  | grantsExtensionOrRenewalOfOriginalOption
+  -- s. 50 bad debts, insolvent shares, RHOSP
+  | nonPupBadDebtAtYearEnd
+  | nonPupShareCorpBankrupt
+  | nonPupShareWuraS6InsolventWindingUp
+  | nonPupShareInsolventNoBizNilFmvExpectedDissolution
+  | elects50_1InReturn
+  | deemedDisposedUnder50_1b_iii
+  | ownsShareWhenCorpOrControlledResumesBusiness
+  | pupDebtArmLengthDebtorAtYearEnd
+  | establishedBadDebtInYear
+  | trustGovernedByRhospEndOf1985
+  -- s. 51 / 51.1 convertible property & debt
+  | acquiresShareInExchangeForCorpShare
+  | acquiresShareInExchangeForConvertibleCorpDebt
+  | receivedNonShareConsideration
+  | s51_2Applies
+  | s51_4Applies
+  | s51_1WouldOtherwiseApply
+  | excessRegardedAsBenefitToRelatedPerson
+  | s51_2ConditionsACApply
+  | s51_1AppliesToOldShareExchange
+  | atOrAfterExchangeTime
+  | s85_1Or85_2Or86Applies
+  | exchangesDebtorDebtForSameDebtorDebtWithRight
+  -- s. 52 cost of certain property
+  | amountNotPreviouslyAddedToCostOrAcb
+  | excludedPropertyUnder52_1
+  | amountIncludedInIncomeOrPartXIII
+  | shareholderReceivedDividendInKind
+  | isStockDividend
+  | shareholderReceivedStockDividend
+  | shareholderIsIndividual
+  | stockDividendIsDividend
+  | acquiredAsLotteryPrize
+  | corpDisposesUnder219_1lReceivesShare
+  | corpBecomesResidentInCanada
+  | shareholderNonResidentAtTime
+  | shareWasTcpImmediatelyBefore
+  -- s. 53 ACB adjustments
+  | s53_1aBranchApplies
+  | s53_1bBranchApplies
+  | s85ElectionMadeForProperty
+  | considerationIncludedCorpShares
+  | appliedForS53_1rPre2005FlowThrough
+  | totalFmvOfFlowThroughInterestsIsNil
+  | s53_2aBranchApplies
+  | s53_2bBranchApplies
+  | receivesS12_1xAmountForNonDepreciableProperty
+  | elects53_2_1ByReturnDueDate
+  | disposedPropertyBeforeYear
+  | vendorDisposesSpecifiedProperty
+  | proceedsUnderListed53_4Rollover
+  | transfereeAcquiresOrReacquiresProperty
+  | vendorTransfereeNonArmLengthBeforeDisp
+  | amalgamatedCorpAcquiresSpecifiedProperty
+  | predecessor53_2g1NotOtherwiseDeducted
+  deriving DecidableEq, Repr
+
+/-- Typed case record for evaluating Income Tax Act (`I-3.3`) `ita-capital-gains-acb`
+    conditions (s. 45, s. 46(2)–(4), ss. 47–53). Numeric and date fields carry
+    exact `Nat` thresholds (zero-guarded on `<` comparisons). -/
+structure AcbCase where
+  daysAfterDemand : Nat := 0
+  ccaYearEnd : Nat := 0
+  pupSetFmvDollars : Nat := 0
+  eventYear : Nat := 0
+  eventYyyymmdd : Nat := 0
+  yearsAfterFilingDueDate : Nat := 0
+  monthsLate : Nat := 0
+  monthsSinceDeemedDisp : Nat := 0
+  fmvBeforeCents : Nat := 0
+  fmvAfterCents : Nat := 0
+  oldPrincipalCents : Nat := 0
+  newPrincipalCents : Nat := 0
+  receiptYear : Nat := 0
+  acqYear : Nat := 0
+  facts : List AcbFact := []
+  deriving DecidableEq, Repr
+
+/-- Whether an atomic `ita-capital-gains-acb` fact holds for a case. -/
+def acbFactHolds (c : AcbCase) (f : AcbFact) : Bool :=
+  c.facts.contains f
+
+/-- Typed condition language for Income Tax Act (`I-3.3`) `ita-capital-gains-acb`
+    (s. 45, s. 46(2)–(4), ss. 47–53). Zero string atoms. -/
+inductive AcbCond where
+  | hasFact : AcbFact → AcbCond
+  | daysAfterDemandAtMost : Nat → AcbCond
+  | ccaYearEndAfter : Nat → AcbCond
+  | pupSetFmvAbove : Nat → AcbCond
+  | eventYearAfter : Nat → AcbCond
+  | eventDateAfter : Nat → AcbCond
+  | eventDateBefore : Nat → AcbCond
+  | yearsAfterFilingDueDateAtMost : Nat → AcbCond
+  | monthsLatePositive : AcbCond
+  | monthsSinceDeemedDispAtMost : Nat → AcbCond
+  | fmvBeforeExceedsAfter : AcbCond
+  | principalAmountsEqual : AcbCond
+  | acqWithin3PriorOrFollowingYear : AcbCond
+  | and : AcbCond → AcbCond → AcbCond
+  | or : AcbCond → AcbCond → AcbCond
+  | not : AcbCond → AcbCond
+  deriving DecidableEq, Repr
+
+/-- Evaluate a typed `ita-capital-gains-acb` condition against an `AcbCase`. -/
+def evalAcbCond (c : AcbCase) : AcbCond → Bool
+  | .hasFact f => acbFactHolds c f
+  | .daysAfterDemandAtMost n => c.daysAfterDemand ≤ n
+  | .ccaYearEndAfter y => y < c.ccaYearEnd
+  | .pupSetFmvAbove n => n < c.pupSetFmvDollars
+  | .eventYearAfter y => y < c.eventYear
+  | .eventDateAfter ymd => ymd < c.eventYyyymmdd
+  | .eventDateBefore ymd => 19000101 ≤ c.eventYyyymmdd && c.eventYyyymmdd < ymd
+  | .yearsAfterFilingDueDateAtMost n => c.yearsAfterFilingDueDate ≤ n
+  | .monthsLatePositive => 0 < c.monthsLate
+  | .monthsSinceDeemedDispAtMost n => c.monthsSinceDeemedDisp ≤ n
+  | .fmvBeforeExceedsAfter => c.fmvAfterCents < c.fmvBeforeCents
+  | .principalAmountsEqual => c.newPrincipalCents == c.oldPrincipalCents
+  | .acqWithin3PriorOrFollowingYear =>
+      1900 ≤ c.acqYear && 1900 ≤ c.receiptYear &&
+      c.receiptYear ≤ c.acqYear + 3 && c.acqYear ≤ c.receiptYear + 1
+  | .and a b => evalAcbCond c a && evalAcbCond c b
+  | .or a b => evalAcbCond c a || evalAcbCond c b
+  | .not a => !evalAcbCond c a
 
 /-- One hand-encoded rule. `provision` is the designation of
     the provision encoded (for example `"25(3)"`); `sectionLabel` is
@@ -6048,6 +6367,7 @@ structure Rule where
   itaIbCond : Option ItaIbCond := none
   itaDivCond : Option ItaDivCond := none
   homicideCond : Option HomicideCond := none
+  acbCond : Option AcbCond := none
   deriving DecidableEq, Repr
 
 /-- Evaluate a rule's typed `ogrCond` against an `OgrCase`; returns `false`
@@ -6118,6 +6438,13 @@ def evalRuleItaDivCond (r : Rule) (c : ItaDivCase) : Bool :=
 def evalRuleHomicideCond (r : Rule) (c : HomicideCase) : Bool :=
   match r.homicideCond with
   | some k => evalHomicideCond c k
+  | none => false
+
+/-- Evaluate a rule's typed `acbCond` against an `AcbCase`; returns `false`
+    when the rule has no lifted `acbCond`. -/
+def evalRuleAcbCond (r : Rule) (c : AcbCase) : Bool :=
+  match r.acbCond with
+  | some k => evalAcbCond c k
   | none => false
 
 /-- All rule ids in the list are distinct. -/
