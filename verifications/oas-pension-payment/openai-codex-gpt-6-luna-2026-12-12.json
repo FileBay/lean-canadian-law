@@ -35,18 +35,21 @@
     "found": {
       "fieldAndVerdictCounts": {
         "actor.contestable": 14,
-        "statement.contestable": 3,
-        "overrides.contestable": 2
+        "statement.contestable": 2,
+        "overrides.contestable": 2,
+        "statement.wrong": 1
       },
       "nonOkFields": 19,
       "rulesWithAllFieldsOk": 15,
       "totalFields": 248,
       "gapCalls": 21,
-      "escalations": 18
+      "escalations": 18,
+      "wrongFields": 1
     },
     "disagreementsWithPrior": [],
     "priorRunLimit": "The prior second-reading run has no committed raw verdict files. The main registry preserves aggregate counts and says French was checked, but not its field-level calls; exact disagreements cannot be established.",
-    "independentSecondReading": "An isolated fresh Codex reading, restricted to draft rules, official O-9 EN/FR XML, and docs/rule-shape.md, independently confirmed the actor questions and raised the s. 8(2) class and s. 9(2)/(4) bilingual-effect points. This run adopted those as contestable based on the quoted statutory text."
+    "independentSecondReading": "A fresh isolated Codex sub-agent, given only OASPAY-8-2 draft data, the complete English and French s. 8(2) text, and docs/rule-shape.md, independently confirmed that the English condition is accurate but the statement must flag the French same-day birthday boundary. Metadata and field verdict are in verifications/oas-pension-payment/timing-second-reading-2026-12-12.json.",
+    "findingIssue": "https://github.com/richardsondx/lean-canadian-law/issues/949"
   },
   "notChecked": [
     "case law",
@@ -691,7 +694,7 @@
     },
     {
       "rule": "OASPAY-8-2",
-      "bilingualSummary": "The EN and FR provide the age-65 retroactivity, prescribed date, one-year/age-65 floor, and notwithstanding effect.",
+      "bilingualSummary": "The English and French agree on the floor, but diverge on the age-65 trigger: English requires attaining 65 before the receipt day; French requires already being 65 at receipt, potentially including receipt later on the birthday.",
       "fields": {
         "kind": {
           "verdict": "ok",
@@ -702,12 +705,12 @@
           "reason": "s. 8(2) says “the approval of the application may be effective as of such earlier day”; no actor is named as the decision-maker."
         },
         "statement": {
-          "verdict": "contestable",
-          "reason": "The statement says “where an applicant turned 65,” but the provision first limits the class to “a person who has applied to receive a pension.” Because the linked definition of applicant also covers deemed and waived applications, the statement may broaden the retroactivity class beyond that express opening condition; the packet does not settle whether the later “applicant” carries that broader defined scope here."
+          "verdict": "wrong",
+          "reason": "The statement records the English “before the day” trigger but omits a material French difference: “a déjà atteint ... au moment de la réception” may include an application received later on the 65th birthday. The bilingual encoding must identify this boundary separately from the applicant-class question."
         },
         "conditions": {
           "verdict": "ok",
-          "reason": "Application, age, prescribed date, and later-of constraints are all stated."
+          "reason": "Accurately states the English test and its floor. It does not encode the French wording, which is a bilingual statement omission recorded above; keep this condition tied to the English text rather than silently substituting the French test."
         },
         "amounts": {
           "verdict": "ok",
@@ -750,6 +753,13 @@
           "readingB": "The operative condition begins “where a person who has applied to receive a pension”; that express limitation may confine the later “applicant” reference to that person.",
           "basis": "s. 8(2): “where a person who has applied to receive a pension attained the age of sixty-five years” and later “the day on which the applicant attained the age of sixty-five years.”",
           "adjudication": "Contestable: the statement may extend the retroactivity class; the packet text supports both readings."
+        },
+        {
+          "question": "Does French s. 8(2) include an application received on the applicant’s 65th birthday after the birthday, unlike the English before-the-day test?",
+          "readingA": "Yes: “a déjà atteint ... au moment de la réception” asks whether age 65 has already been attained at receipt, and can be satisfied on the birthday after the birthday occurs.",
+          "readingB": "No: the bilingual provision should be read with English’s “before the day” rule, excluding any application received on the birthday.",
+          "basis": "EN “attained ... before the day on which the application was received”; FR “a déjà atteint ... au moment de la réception de la demande.”",
+          "adjudication": "The fresh isolated second reading confirms a distinct same-day boundary in the French wording. Encode the English condition as written and flag the bilingual divergence; do not resolve the statutory interpretation silently in this rule record."
         }
       ],
       "guidanceNotes": [],

@@ -14,13 +14,14 @@ Judged all 31 rules and all 248 fields in the required order: kind, actor, state
 
 ## Findings
 
-- **19 contestable fields:** 14 actor fields (`OASPAY-8-1A`, `8-1B`, `8-2`, `8-2.1`, `8-3`, `9-1A`, `9-1B`, `9-3A`, `9-3B`, `9-5A`, `9-5B`, `9.1-2`, `9.1-4`, `9.2-RESUME`); `OASPAY-8-2.statement`; and `OASPAY-9-2` and `OASPAY-9-4` statement and overrides. The raw verdict file anchors each call to the statutory wording.
+- **19 non-ok fields:** 18 contestable and 1 wrong. The 18 contestable fields are 14 actor fields (`OASPAY-8-1A`, `8-1B`, `8-2`, `8-2.1`, `8-3`, `9-1A`, `9-1B`, `9-3A`, `9-3B`, `9-5A`, `9-5B`, `9.1-2`, `9.1-4`, `9.2-RESUME`) and the `OASPAY-9-2` and `OASPAY-9-4` statement and override fields. The one wrong field is `OASPAY-8-2.statement` for omitting the bilingual timing boundary below; the applicant-scope question on that same statement remains unresolved but is not counted as another field. The raw verdict file anchors each call to the statutory wording.
 - **s. 8(2) scope:** the statement's “where an applicant turned 65” may broaden the opening class, which is “a person who has applied to receive a pension.” The linked definition also includes deemed and waived applications; whether the later “applicant” reference carries that broader scope here remains contestable.
+- **s. 8(2) bilingual birthday boundary:** English requires attaining 65 “before the day” the application is received; French asks whether the applicant has “already attained” 65 “at the time” of receipt. For receipt later on the 65th birthday, the English trigger is not met, while the French wording may meet it. The existing condition is **right for English** because it preserves the statutory before-the-day test. The defect is that the statement did not flag the French divergence; the condition should not silently replace one language's test with the other. A fresh isolated second reading confirmed this distinction; its field-by-field record is [timing-second-reading-2026-12-12.json](timing-second-reading-2026-12-12.json).
 - **Bilingual effect in ss. 9(2) and 9(4):** English says payment “may be continued without suspension”; French says there is no suspension, under “Malgré le paragraphe (1)/(3).” The encoded statements and edges preserve the English permission but do not resolve the stronger mandatory French effect. Both provisions remain contestable on the packet.
 - **s. 9(1) timing:** the independent reading supports the same trigger in both versions: six consecutive months after entitlement opens, excluding the departure month. The French expressly covers departure before or after entitlement opens. No timing defect was found.
-- **No other wrong or missing fields.** The remaining conditions, amounts, formulas, override targets and directions, and definition links track the packet.
+- **No missing fields.** Apart from the bilingual statement omission, the conditions, amounts, formulas, override targets and directions, and definition links track the packet.
 
-The contestable verdicts are findings for the verification record, not proposed edits. Corrections belong in a separate rules PR.
+The contestable verdicts and the s. 8(2) bilingual defect are findings for the verification record, not rule edits. The birthday-boundary finding is filed as issue [#949](https://github.com/richardsondx/lean-canadian-law/issues/949). Corrections belong in a separate rules PR.
 
 ## Mechanical layers
 
@@ -32,7 +33,7 @@ The contestable verdicts are findings for the verification record, not proposed 
 
 ## Against prior runs
 
-The prior same-family run's raw verdicts are not committed, so exact field-level comparison is unavailable. This run newly records the s. 8(2) scope concern and the bilingual effect in ss. 9(2) and 9(4) as contestable. It re-examines French, which the prior run says it checked; case law, guidance divergence, provisions outside the closure, and later versions remain unchecked.
+The prior same-family run's raw verdicts are not committed, so exact field-level comparison is unavailable. This run records the s. 8(2) applicant-scope concern and the bilingual effect in ss. 9(2) and 9(4) as contestable, and identifies the distinct s. 8(2) birthday boundary as a statement defect. It re-examines French, which the prior run says it checked; case law, guidance divergence, provisions outside the closure, and later versions remain unchecked.
 
 ## Not checked
 
