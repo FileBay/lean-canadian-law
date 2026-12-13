@@ -494,15 +494,18 @@ equivalent to conditioned ones. Because `conditions` is non-empty and
 `quote`, `overrides`, and typed formulas match the chapeau, mechanical
 checks pass. Instance: Income Tax Act s. 37(1)(a) (`ITA-37-1` in
 `ita-sred`, Finding #538, PR #543), where `statement` and `conditions`
-captured paragraph `(a)`'s current-nature, post-1973, Canada, and
-related-to-business elements shared across `(i)`–`(iii)` while omitting
+summarized paragraph `(a)`'s current-expenditure rules while omitting
 the third-party payment requirement under subparagraphs `37(1)(a)(i.1)`
 and `37(1)(a)(ii)` (`"but only where the taxpayer is entitled to exploit
 the results of that scientific research and experimental development"` /
 `"mais seulement dans le cas où le contribuable est en droit d’exploiter
 les résultats de ces activités"`), which does not apply to `(i)`,
-`(i.01)`, or `(iii)`. Check: no complete mechanical form; second-reading
-checks compare every enumerated subparagraph or clause of a summarized
+`(i.01)`, or `(iii)`. The shared related-to-business test is not
+applicable to all three branches: `(iii)(A)` modifies the other SR&ED
+activities with which the results are to be used, and `(iii)(B)` separately
+tests potential application to unrelated businesses. Check: no complete
+mechanical form; second-reading checks compare every enumerated subparagraph
+or clause of a summarized
 provision against both English and French XML for branch-specific
 `"but only where"` / `"mais seulement dans le cas où"` provisos and
 preserve their exact subparagraph scope.
