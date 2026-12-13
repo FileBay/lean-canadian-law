@@ -716,7 +716,99 @@ languages, then verifies that each distinct norm is represented
 by a separate rule with one operative statement and the proper
 actor under `docs/rule-shape.md`.
 
-### 46. Non-arm's-length payer narrowed to a related person
+### 40. Bilingual property referents silently conflated across parallel limbs
+
+A rule compresses parallel English and French limbs into one paraphrase without
+recording a difference in their property referents. Instance: Income Tax Act
+s. 74.5(6)(b) (`ITA-74.5-6`, Finding #565): English says “property,” while
+French says “ce bien”; the preceding paragraph (a) says “that property, or
+property substituted therefor” / “ce bien ou un bien y substitué.” The old
+shared paraphrase did not record the wording difference or its context. Check:
+no complete mechanical form. For parallel bilingual limbs, compare the
+referents and antecedents in both official texts, and record textual
+divergences explicitly without resolving legal effect unless the context
+supports that conclusion.
+### 44. Application-gate rules leaving `conditions` empty and encoding their gate edge as `exception`
+
+An `applicationGate` rule — whose entire normative function is
+restricting when another rule applies to the satisfaction of statutory
+prerequisites — leaves `conditions` empty (`[]`), compresses those
+prerequisites in prose inside `statement` (dropping a
+`"having regard to all the circumstances, it may reasonably be
+considered"` standard or distorting a single-year counterfactual tax
+comparison into a multi-year aggregate), and tags its override edge to
+the gated provision as `exception` instead of `subjectTo`
+(`docs/rule-shape.md`). Instance: Income Tax Act `s. 112(2.5)`
+(`DIV-112-2.5` in `ita-dividends-integration`, Finding `#726`, Fix
+`fix-div-112-2-5-conditions`; part of `21` of `24` `applicationGate`
+rules in that block initially carrying `conditions = []`), where
+`DIV-112-2.5` left `conditions = []`, omitted `"having regard to all
+the circumstances, it may reasonably be considered"` (`"il est
+raisonnable de considérer en contexte"`) and `"event"` (`"événement"`),
+compressed the single-year counterfactual comparing taxes payable
+`"for a taxation year"` against what they would be `"for the year"` if
+the investment income were the corporation's only income `"for the year
+and all other taxation years"` with no `ss. 127(5)` or `127.2(1)`
+deductions into `"lower total tax ... across all years"`, omitted the
+French `"dividende reçu sur une action"` (`"received"`), and tagged its
+`112(2.4)` gate edge as `exception` rather than `subjectTo`. Check: no
+complete mechanical form; Layer 0 quote/override checks, Layer 1
+accounting (`tools/accounting.py`, `tools/comparators.py`), and
+`edgeExists` combo checks pass when `quote` and `overrides.words` match
+the XML and `conditions` is empty. Second-reading checks must verify
+that every `applicationGate` rule populates `conditions` with every
+statutory prerequisite, standard of review, and counterfactual test
+from both English and French XML and carries `subjectTo` on its gate
+edge.
+
+### 45. Conditional rules leaving `conditions` empty while compressing prerequisites in `statement`
+
+A conditional rule (`prohibition`, `applicationGate`, or conditional
+`definition`/deeming) carries `conditions = []` and narrates or
+paraphrases its statutory prerequisites only inside `statement`, often
+dropping limiting qualifiers such as a share-specific nexus (`"in
+respect of the share"` / `"relativement à l’action"`), corporate
+capital-stock qualifiers (`"of the capital stock of a corporation"` /
+`"du capital-actions d’une société"`), or cumulative paragraph triggers
+after a chapeau ending in `"where"` or `"if"`. Because `quote` and
+`overrides.words` match the statutory opening text or chapeau verbatim
+and prose-only rules have no typed formulas, Layer 0 quote/override checks, Layer 1
+accounting (`tools/accounting.py`, `tools/comparators.py`), and
+`edgeExists` combo checks pass with zero flags even though
+`conditions` omits every prerequisite that triggers the norm. Instance:
+Income Tax Act `s. 112(2.3)` (`DIV-112-2.3` in
+`ita-dividends-integration`, Finding `#724`, Fix
+`fix-div-112-2-3-conditions`; sibling conditional empty-`conditions`
+findings `#726`, `#727`, and `#728` exemplify the same class across
+`applicationGate` and `definition` rules), where `DIV-112-2.3` left
+`conditions = []` and compressed `statement` to omit `"of the capital
+stock of a corporation"` (`"du capital-actions d’une société"`) and
+`"in respect of the share"` (`"relativement à l’action"`) from EN
+`I-3.3.xml` (`fid="297135"`) and FR `I-3.3.xml` (`fid="289699"`,
+`lims:pit-date="2026-06-18"`). Check: no complete mechanical form;
+Layer 0 and Layer 1 checks do not inspect whether a conditional
+non-definition rule or conditional `"where"`/`"if"` rule populates
+`conditions`. Second-reading checks compare every conditional rule
+whose enacted text introduces prerequisites with `"where"`, `"if"`,
+`"unless"`, `"s’il"`, or `"lorsque"` against both English and French
+XML to verify that every trigger, nexus qualifier, and scope limit
+appears explicitly in `conditions` as well as `statement`.
+
+### 46. Penalty rules naming the sentencing court as actor instead of the person liable
+
+A penalty rule records the court that imposes the sentence as its `actor`,
+although the statute places the liability on the offender. Instance:
+Criminal Code s. 279(1.1)(a), where the encoded actor is “a court
+sentencing a person who commits an offence under s. 279(1)” but the statutory
+chapeau says “Every person who commits an offence under subsection (1) is
+guilty ... and liable to imprisonment”; the same actor error appears in
+paragraphs (a.1), (a.2), and (b) (OpenAI Codex second-reading,
+`cc-kidnapping-trafficking-abduction`, 2026-12-13). Check: no complete
+mechanical form. Compare the `actor` field to the provision's grammatical
+and legal subject of liability, distinguishing that person from the court
+authorized to impose the punishment.
+
+### 47. Non-arm's-length payer narrowed to a related person
 
 A rule paraphrase replaced a payer class based on factual
 non-arm's-length dealing with the narrower related-person
