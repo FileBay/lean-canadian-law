@@ -6282,6 +6282,227 @@ def evalAcbCond (c : AcbCase) : AcbCond → Bool
   | .and a b => evalAcbCond c a && evalAcbCond c b
   | .or a b => evalAcbCond c a || evalAcbCond c b
   | .not a => !evalAcbCond c a
+/-- Atomic statutory facts for `ita-capital-gains-dispositions` (Income Tax Act,
+    `I-3.3`, Division B, Subdivision c — ss. 38.1, 38.2, 39(2)–(13), 39.1,
+    40, 42, 43, 44, 44.1). Zero string atoms: numeric and date thresholds
+    live on `CgDispCase`. -/
+inductive CgDispFact where
+  -- ss. 38.1, 38.2
+  | propInFlowThroughShareClass
+  | listedRolloverApplies
+  | giftingArrOrS98_3OrNonArmLength
+  | transferorReceivesTaxpayerShares
+  | sharesListedOrMutualFundCorp
+  | entitledToAdvantageOnGift
+  | giftOfS38_a1OrA2Property
+  -- s. 39(2)-(13)
+  | fxFluctuationGainOrLoss
+  | s39_1Or1_1WouldApply
+  | ownCapitalStockTransaction
+  | foreignCurrencyDebtObligation
+  | becameParkedObligation
+  | holderNonArmLengthOrSigInterestNow
+  | priorHolderArmLengthNoSigInterest
+  | mainPurposeAvoidS39_2
+  | borrowingFromCreditorAffiliateOrPartnership
+  | loanRepaidInWholeOrPart
+  | electionFiledJointlyByListedPersons
+  | taxpayerIssuedDebtObligation
+  | repurchasedInOpenMarketNormalManner
+  | disposedCanadianSecurityInYear
+  | electsPrescribedFormInReturn39_4
+  | isMutualFundCorpOrTrust
+  | withinS39_5ParasABFG
+  | creditNotDeductedPrecedingYear
+  | taxpayerIsIndividual
+  | taxpayerIsTrust
+  | badDebtDeductionS20_4_2PriorYear
+  | amountReceivedOnAccountOfDebt
+  | paidUnderCorpDebtGuarantee
+  | paidToArmLengthPerson
+  | corpWasSbcAtBothParaCTimes
+  | repaymentOfDescribedAssistanceAfterDisp
+  -- s. 39.1
+  | s104_21DesignationByFlowThroughEntity
+  | acquiredByPartnershipAfterFeb22_1994Under97_2
+  | partnershipFiscalPeriodEndsInYear
+  | gainsFromPostFeb22_1994FteElectionOrAlloc
+  | ceasesToBeMemberShareholderOrBeneficiary
+  -- s. 40(1.01)-(2)
+  | giftOfNonQualifyingSecurityToQualifiedDonee
+  | exceptedGift
+  | claimInPrescribedFormWithReturn
+  | deemedGiftUnderS118_1_13BeforeYearEnd
+  | dispOfCdnResidentCorpSharesToCorp
+  | s84_1_2_31Or2_32ConditionsMet
+  | dispUnderQualifyingBusinessTransfer
+  | dispUnderQualifyingCoopConversion
+  | taxpayerIsCorporation
+  | propIsBondOrDebenture
+  | obligationIsExcludedPropForFaSurplus
+  | threePartiesRelatedUnder80_2j
+  | settlementIncludesOtherCommercialObligations
+  | computingFaExemptOrTaxableSurplus
+  | foreignAffiliateOfOtherTaxpayer
+  | chanceOrRightInLotteryOrPoolBettingS205
+  | controlledCorpControlledInYear
+  | prescribedCorpOrPlanShareOrSubstituted
+  -- s. 40(3)-(16)
+  | limitedPartnerOrAlwaysSpecifiedMember
+  | feb22_1994ExcludedInterestApplies
+  | memberOfProfessionalPartnershipAtPeriodEnd
+  | taxpayerIsGraduatedRateEstate
+  | electedInFiscalPeriodEndReturn
+  | s40_3_13LoanPaymentOrIndebtednessOccurs
+  | partOfDescribedSeries40_3_13
+  | mainReasonAvoidS40_3_1
+  | s40_3_14ParasAToDMet
+  | businessOrPropHeldFromFeb22_1994
+  | substantialCapitalContribOrDebtIncrease
+  | s40_3_16ParasAToDMet
+  | s40_3_18SuccessionOrDocCaseMet
+  | electedUnderS180_01_1
+  | dispInSuperficialLossParasCToG
+  | substitutedPropOwnedAtWindowEnd
+  | s40_3_3Applies
+  | corpAffiliatedAfterDisp
+  | distressPreferredOrExcludedProp
+  | s164_6ElectionCoversEstateLoss
+  | dispAfterCeasingCanadianResidency
+  | dividendsReceivedWhileNonResidentAfterAcq
+  | dispToIndividualUnderS70_6Or73_1
+  | ownedEnd1981AndContinuouslyFrom1982
+  | trustOwnedEnd2016AndContinuouslyFrom2017
+  | trustInPrincipalResSubparaC1_iii1
+  | firstDispByTrustAfter2016
+  | acquiredInSatisfactionOfTrustCapitalInterest
+  | s107_2Applies
+  | s107_4Applies
+  | nonResidentPerson
+  | s115ReadingTestsBCMet
+  | fxDebtFluctuationAfterPriorS111_12Realization
+  | s40_10Applies
+  | subpara38_a1_iOr_iiiApplies
+  | propInClass14_1ForBusiness
+  | s40_13ParasAToDMet
+  | s40_13Applies
+  | s40_15ParasAAndBMet
+  | s40_15Applies
+  -- ss. 42, 43
+  | receivedOrReceivableBySpecifiedDate
+  | receivedOrReceivableAfterSpecifiedDate
+  | outlayPaidOrPayableBySpecifiedDate
+  | outlayPaidOrPayableAfterSpecifiedDate
+  | dispOfCovenantEasementUnder110_1_5Or118_1_12
+  | partDispSolelyFromTrustPaymentRight
+  | preventedOnlyByDispDefParasHI
+  -- s. 44
+  | formerPropInS44_1ParaA
+  | formerPropInS44_1ParaB
+  | formerPropIsCorpShare
+  | replacementDisposedBeforeFormerDisp
+  | electsS44_1InAcqYearReturn
+  | s44_1ElectionInEffect
+  | afterDispOfFormerProp
+  | formerPropIsRealOrImmovable
+  | s73_3And73_3_1AppliedWithChild
+  | compensationDistributedToBeneficiaries
+  | electsS44_6InAcqYearReturn
+  | s44_7CaseAToCMet
+  -- s. 44.1
+  | s44_1_10ExcludesCorp
+  | agreementInWriting
+  | commonShareIssuedToIndividual
+  | eachShareMeetsS44_1QdParasAToC
+  | s44_1_9Applies
+  | designatedInYearReturn44_1
+  | individualMadeQualifyingDispInYear
+  | acquiredOnDeathOfSpouseOrParent
+  | s44_1_4ParaAOrBMet
+  | acquiredOnMarriageOrClpSettlement
+  | eligibleSmallBusShareAndS73_1Applied
+  | newSharesSoleConsideration
+  | listed44_1RolloverApplied
+  | exchangedShareDispWasQualifyingDisp
+  | acquiredForS44_1_8ReasonAToC
+  | canadaActivityTest44_1_9Met
+  | corpWithinS44_1_10ParasAToD
+  | s44_1_12ParasABCMet
+  deriving DecidableEq, Repr
+
+/-- Typed case record for evaluating Income Tax Act (`I-3.3`)
+    `ita-capital-gains-dispositions` conditions (ss. 38.1, 38.2, 39(2)–(13),
+    39.1, 40, 42, 43, 44, 44.1). Numeric and date fields carry exact `Nat`
+    thresholds (zero-guarded on `<` comparisons). -/
+structure CgDispCase where
+  eventYear : Nat := 0
+  eventYyyymmdd : Nat := 0
+  yearsAfterTime : Nat := 0
+  daysFromDisposition : Nat := 0
+  monthsAfterInitialYearEnd : Nat := 0
+  taxYearsAfterInitialYear : Nat := 0
+  daysAfterReceipt : Nat := 0
+  carryingValueBeforeDollars : Nat := 0
+  carryingValueAfterDollars : Nat := 0
+  dispYear : Nat := 0
+  acqYear : Nat := 0
+  monthsBeforeParticularTime : Nat := 0
+  costPlus53_1Cents : Nat := 0
+  s53_2DeductionsCents : Nat := 0
+  proceedsCents : Nat := 0
+  totalAcbCents : Nat := 0
+  facts : List CgDispFact := []
+  deriving DecidableEq, Repr
+
+/-- Whether an atomic `ita-capital-gains-dispositions` fact holds for a case. -/
+def cgDispFactHolds (c : CgDispCase) (f : CgDispFact) : Bool :=
+  c.facts.contains f
+
+/-- Typed condition language for Income Tax Act (`I-3.3`)
+    `ita-capital-gains-dispositions`. Zero string atoms. -/
+inductive CgDispCond where
+  | hasFact : CgDispFact → CgDispCond
+  | eventYearAfter : Nat → CgDispCond
+  | eventYearBefore : Nat → CgDispCond
+  | eventDateAfter : Nat → CgDispCond
+  | eventDateBefore : Nat → CgDispCond
+  | yearsAfterTimeAtMost : Nat → CgDispCond
+  | daysFromDispAtMost : Nat → CgDispCond
+  | s44ParaAWindowMet : CgDispCond
+  | s44OtherWindowMet : CgDispCond
+  | daysAfterReceiptAtMost : Nat → CgDispCond
+  | carryingValueAtMost : Nat → CgDispCond
+  | acqInDispOrFollowingYear : CgDispCond
+  | monthsBeforeTimeAtMost : Nat → CgDispCond
+  | s53_2ExceedsCostPlus53_1 : CgDispCond
+  | proceedsEqualTotalAcb : CgDispCond
+  | and : CgDispCond → CgDispCond → CgDispCond
+  | or : CgDispCond → CgDispCond → CgDispCond
+  | not : CgDispCond → CgDispCond
+  deriving DecidableEq, Repr
+
+/-- Evaluate a typed `ita-capital-gains-dispositions` condition against a `CgDispCase`. -/
+def evalCgDispCond (c : CgDispCase) : CgDispCond → Bool
+  | .hasFact f => cgDispFactHolds c f
+  | .eventYearAfter y => y < c.eventYear
+  | .eventYearBefore y => 1900 ≤ c.eventYear && c.eventYear < y
+  | .eventDateAfter ymd => ymd < c.eventYyyymmdd
+  | .eventDateBefore ymd => 19000101 ≤ c.eventYyyymmdd && c.eventYyyymmdd < ymd
+  | .yearsAfterTimeAtMost n => c.yearsAfterTime ≤ n
+  | .daysFromDispAtMost n => c.daysFromDisposition ≤ n
+  | .s44ParaAWindowMet => c.monthsAfterInitialYearEnd ≤ 24 || c.taxYearsAfterInitialYear ≤ 2
+  | .s44OtherWindowMet => c.monthsAfterInitialYearEnd ≤ 12 || c.taxYearsAfterInitialYear ≤ 1
+  | .daysAfterReceiptAtMost n => c.daysAfterReceipt ≤ n
+  | .carryingValueAtMost lim =>
+      c.carryingValueBeforeDollars ≤ lim && c.carryingValueAfterDollars ≤ lim
+  | .acqInDispOrFollowingYear =>
+      1900 ≤ c.dispYear && (c.acqYear == c.dispYear || c.acqYear == c.dispYear + 1)
+  | .monthsBeforeTimeAtMost n => c.monthsBeforeParticularTime ≤ n
+  | .s53_2ExceedsCostPlus53_1 => c.costPlus53_1Cents < c.s53_2DeductionsCents
+  | .proceedsEqualTotalAcb => c.proceedsCents == c.totalAcbCents
+  | .and a b => evalCgDispCond c a && evalCgDispCond c b
+  | .or a b => evalCgDispCond c a || evalCgDispCond c b
+  | .not a => !evalCgDispCond c a
 
 /-- One hand-encoded rule. `provision` is the designation of
     the provision encoded (for example `"25(3)"`); `sectionLabel` is
@@ -6368,6 +6589,7 @@ structure Rule where
   itaDivCond : Option ItaDivCond := none
   homicideCond : Option HomicideCond := none
   acbCond : Option AcbCond := none
+  cgDispCond : Option CgDispCond := none
   deriving DecidableEq, Repr
 
 /-- Evaluate a rule's typed `ogrCond` against an `OgrCase`; returns `false`
@@ -6445,6 +6667,13 @@ def evalRuleHomicideCond (r : Rule) (c : HomicideCase) : Bool :=
 def evalRuleAcbCond (r : Rule) (c : AcbCase) : Bool :=
   match r.acbCond with
   | some k => evalAcbCond c k
+  | none => false
+
+/-- Evaluate a rule's typed `cgDispCond` against a `CgDispCase`; returns `false`
+    when the rule has no lifted `cgDispCond`. -/
+def evalRuleCgDispCond (r : Rule) (c : CgDispCase) : Bool :=
+  match r.cgDispCond with
+  | some k => evalCgDispCond c k
   | none => false
 
 /-- All rule ids in the list are distinct. -/
