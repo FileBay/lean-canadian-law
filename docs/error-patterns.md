@@ -567,3 +567,20 @@ lettered or numbered statutory branches, compare the branch connector in
 the rule against both official language texts; preserve disjunction,
 conjunction, and additive operators explicitly rather than inferring an
 operator from labels or prose such as “total of”.
+
+## Rules layer patterns (from confirmed findings)
+
+### 36. A defined expenditure class used without its statutory qualifier
+
+A defined category in a reduction was summarized without the narrower
+qualifier attached to that category in the operative provision, making
+the reduction appear to reach expenditures outside its statutory scope.
+Instance: Income Tax Act s. 37(1)(e)(ii) limits the prior subsection
+127(5) deductions in issue to a qualified expenditure of a current
+nature incurred in a preceding taxation year in respect of SR&ED for
+the purposes of s. 127; the original `ITA-37-1` summary dropped that
+qualifier and could include capital-nature qualified expenditures.
+Check: compare each summarized category in a reduction with its full
+operative statutory description, including modifiers and temporal and
+purpose limits, against the official Justice Laws XML; for s. 37(1)(e)
+verify the current-nature, preceding-year, and s. 127 SR&ED limits.
