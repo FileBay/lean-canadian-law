@@ -550,7 +550,7 @@ against both English and French XML for closing `"except to the extent"`
 
 ## Rules layer patterns (from confirmed findings)
 
-### 22. A defined expenditure class used without its statutory qualifier
+### 36. A defined expenditure class used without its statutory qualifier
 
 A defined category in a reduction was summarized without the narrower
 qualifier attached to that category in the operative provision, making
