@@ -68,6 +68,8 @@ import CaLaw.Rules.CapitalCostAllowance
 import CaLaw.Rules.CapitalCostAllowanceProperties
 import CaLaw.Rules.EiSpecialBenefits
 import CaLaw.Rules.EiSpecialBenefitsProperties
+import CaLaw.Rules.EiSelfEmployedBenefits
+import CaLaw.Rules.EiSelfEmployedBenefitsProperties
 import CaLaw.Rules.CppRetirement
 import CaLaw.Rules.CppRetirementProperties
 import CaLaw.Rules.International
