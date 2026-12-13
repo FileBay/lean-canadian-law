@@ -241,3 +241,14 @@ reverse check groups rules by shared provision text, so a
 sibling rule carrying the correct number masks the corrupted
 one. A number check that never reads the formula is not a
 check of the computation.
+
+### 22. Bilingual waiting-period divergence omitted
+
+An encoding preserves one language's waiting-period formulation
+without recording a materially different threshold formulation
+in the other official language. Instance: Bankruptcy and
+Insolvency Act, s. 178(1.1), English "after five years" and
+French "depuis au moins cinq ans". Check: no complete
+mechanical form; bilingual rule review compares temporal
+threshold wording in both official texts and records a
+divergence without deciding which version controls.

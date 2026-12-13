@@ -1304,17 +1304,25 @@ DATA = [
       "any of paragraphs (a) to (g.1)."),
     R("BIA-178-1.1", "178(1.1)", "178", "power", "the court",
       "At any time after five years after the day on which a bankrupt with "
-      "a student or apprentice loan debt ceases to be a student or eligible "
-      "apprentice (English requires strictly more than five years; French "
-      "requires 'depuis au moins cinq ans', i.e., at least five years), "
-      "the court may, on application, order that subsection 178(1) does not "
+      "a debt referred to in paragraph 178(1)(g) or (g.1) ceases to be a "
+      "full- or part-time student or an eligible apprentice, as the case may "
+      "be, under the applicable Act or enactment, the court may, on "
+      "application, order that subsection 178(1) does not "
       "apply to the debt, if satisfied that the bankrupt has acted in good "
       "faith in connection with the debt and has and will continue to "
       "experience financial difficulty to the extent of being unable to "
-      "pay it. The student and apprentice loan statutes are not encoded.",
-      ["At any time after five years after the day on which the bankrupt "
-       "ceases to be a full- or part-time student or an eligible apprentice "
-       "(French: 'depuis au moins cinq ans', >= 5 years; English: strict > 5 years)",
+      "pay it. The statutory debt categories in paragraphs 178(1)(g) and "
+      "(g.1), and the applicable-law student/apprentice eligibility "
+      "reference, are not encoded. The English text says 'after five years'; "
+      "the French text says 'depuis au moins cinq ans' (at least five years). "
+      "This difference is recorded without resolving the exact boundary.",
+      ["At any time after five years after the day on which a bankrupt with "
+       "a debt referred to in paragraph (1)(g) or (g.1) ceases to be a "
+       "full- or part-time student or an eligible apprentice, as the case "
+       "may be, under the "
+       "applicable Act or enactment (French: 'depuis au moins cinq ans', at "
+       "least five years; English: 'after five years'; exact boundary not "
+       "resolved here)",
        "On application",
        "(a) the bankrupt has acted in good faith in connection with the "
        "bankrupt's liabilities under the debt; and",
@@ -1325,8 +1333,8 @@ DATA = [
       "apply to the debt if the court is satisfied that",
       [E("exception", "178(1)(g)",
          "order that subsection (1) does not apply to the debt",
-         "The order lifts the non-release for a student or apprentice loan "
-         "debt."),
+         "The order makes subsection (1) inapplicable to the debt in "
+         "paragraph (1)(g)."),
        E("exception", "178(1)(g.1)",
          "order that subsection (1) does not apply to the debt")],
       amounts=[("period after ceasing to be a student or apprentice (years)",
