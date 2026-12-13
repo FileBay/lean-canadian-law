@@ -2668,6 +2668,23 @@
             "provisions outside the closure",
             "versions after the pinned date"
           ]
+        },
+        {
+          "layer": "cross-family-judge",
+          "who": "@muzammilrahimi (Anthropic Claude Fable 5.2, independent blind bilingual cross-family judge)",
+          "date": "2026-12-13",
+          "sourceVersion": "Canada Pension Plan (C-8), C-8.xml, English and French, lims:pit-date 2024-12-17, lims:current-date 2026-10-19, src-data/laws-lois-xml",
+          "scope": "28 of 28 rules, 224 of 224 fields (kind, actor, statement, conditions, amounts, formula, overrides, defLinks), English and French bilingual pass",
+          "found": "21 of 28 rules right on all 8 fields (216 ok, 0 wrong, 1 missing, 7 contestable across 224 fields; 0 anchor failures). Defects by field: kind: 2 contestable; actor: 2 contestable; amounts: 1 missing, 1 contestable; formula: 2 contestable. Bilingual pass (28/28): 21 agree, 7 diverge-shared-meaning, 0 diverge-escalate. 11 gap calls; 0 escalations. No rules were modified by this run.",
+          "artifact": "verifications/cpp-survivor-death-entitlement/anthropic-claude-fable-5-2-2026-12-13.md",
+          "notChecked": [
+            "Lean build: lake build CaLaw was not run for this read-only verification run; slice kernel theorems are checked by repository CI",
+            "comparator accounting, boundary suites, and combination properties: not applicable (block has 0 typed formulas)",
+            "case law",
+            "guidance divergence",
+            "provisions outside the closure",
+            "versions after the pinned date (lims:pit-date 2024-12-17)"
+          ]
         }
       ]
     },
