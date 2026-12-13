@@ -1643,6 +1643,21 @@
             "provisions outside the closure",
             "versions after the pinned date"
           ]
+        },
+        {
+          "layer": "second-reading",
+          "who": "independent lawyer agent, OpenAI Codex (gpt-6-luna); cross-family to the recorded Anthropic Claude drafter (claude-opus-5-5), but classified as Layer 3 second-reading because the prior registry summary was visible and Layer 4 blindness is not established",
+          "date": "2026-12-12",
+          "sourceVersion": "Criminal Code (C-46), official English and French Justice Canada XML; LIMS PIT date 2026-07-18",
+          "scope": "All 70 rules and 560 fields, bilingual review against ss. 240.1–243. Prior registry summary was visible; therefore recorded as Layer 3 second-reading, not Layer 4 cross-family judging.",
+          "found": "5 wrong fields (actor 2, statement 1, conditions 1, overrides 1); 11 contestable fields (kind 4, statement 1, conditions 1, overrides 2, defLinks 3); 12 gap calls; 9 escalations.",
+          "artifact": "verifications/cc-maid-suicide-organs/openai-codex-gpt-6-luna-2026-12-12.json and .md",
+          "notChecked": [
+            "case law",
+            "guidance divergence",
+            "provisions outside the closure",
+            "versions after the pinned date"
+          ]
         }
       ],
       "dependsOn": [
