@@ -31,7 +31,47 @@
   "defLinks": [
    "CPP-75-2-A",
    "CPP-75-2-B"
-  ]
+  ],
+  "cppSdpCond": {
+   "and": [
+    {
+     "and": [
+      {
+       "and": [
+        {
+         "and": [
+          {
+           "and": [
+            {
+             "hasFact": "benefitWouldHaveBeenPayableBeforeDeath"
+            },
+            {
+             "deathDateAfter": 19771231
+            }
+           ]
+          },
+          {
+           "childAgeAtDeathBelow": 18
+          }
+         ]
+        },
+        {
+         "not": {
+          "hasFact": "applicationMadeBeforeDeath"
+         }
+        }
+       ]
+      },
+      {
+       "monthsAfterDeathAppliedAtMost": 12
+      }
+     ]
+    },
+    {
+     "hasFact": "applicantHasDecisionMakingOrMinisterDirected"
+    }
+   ]
+  }
  },
  {
   "id": "CPP-60-4",
@@ -48,7 +88,17 @@
   "quote": "Where an application is made pursuant to subsection (2) or (3), a benefit that would have been payable to a deceased person referred to in subsection (2) or a deceased child or orphan referred to in subsection (3) shall be paid to the estate or such person as may be prescribed by regulation.",
   "formula": null,
   "amounts": [],
-  "defLinks": []
+  "defLinks": [],
+  "cppSdpCond": {
+   "and": [
+    {
+     "hasFact": "appliedUnderS60_2Or3"
+    },
+    {
+     "hasFact": "benefitWouldHaveBeenPayableToDeceased"
+    }
+   ]
+  }
  },
  {
   "id": "CPP-60-5-A",
@@ -73,7 +123,17 @@
   "quote": "Any application made pursuant to subsection (2) or (3) is deemed to have been received (a) on the date of the death of a person who, prior to his death, would have been entitled, on approval of an application, to payment of a benefit under this Act; or",
   "formula": null,
   "amounts": [],
-  "defLinks": []
+  "defLinks": [],
+  "cppSdpCond": {
+   "and": [
+    {
+     "hasFact": "appliedUnderS60_2Or3"
+    },
+    {
+     "hasFact": "deceasedEntitledBeforeDeath"
+    }
+   ]
+  }
  },
  {
   "id": "CPP-60-5-B",
@@ -102,7 +162,26 @@
   "defLinks": [
    "CPP-75-2-A",
    "CPP-75-2-B"
-  ]
+  ],
+  "cppSdpCond": {
+   "and": [
+    {
+     "and": [
+      {
+       "hasFact": "appliedUnderS60_2Or3"
+      },
+      {
+       "hasFact": "deceasedIsS60_3ChildOrOrphan"
+      }
+     ]
+    },
+    {
+     "not": {
+      "hasFact": "decisionMakerAppliedBeforeDeath"
+     }
+    }
+   ]
+  }
  },
  {
   "id": "CPP-71-1",
@@ -133,7 +212,10 @@
   "quote": "Where payment of a death benefit is approved, the Minister shall, except as provided in subsections (2) and (3), pay the death benefit to the estate of the contributor.",
   "formula": null,
   "amounts": [],
-  "defLinks": []
+  "defLinks": [],
+  "cppSdpCond": {
+   "hasFact": "deathBenefitApproved"
+  }
  },
  {
   "id": "CPP-71-2",
@@ -151,7 +233,45 @@
   "quote": "The Minister may direct payment of a death benefit in whole or in part to such person or body as is prescribed where (a) he is satisfied, after making reasonable inquiries, that there is no estate; (b) the estate has not applied for the death benefit within the prescribed time interval following the contributor’s death; or (c) if the contributor’s death occurs before January 1, 2019, the amount of the death benefit is less than the prescribed amount.",
   "formula": null,
   "amounts": [],
-  "defLinks": []
+  "defLinks": [],
+  "cppSdpCond": {
+   "and": [
+    {
+     "and": [
+      {
+       "hasFact": "deathBenefitApproved"
+      },
+      {
+       "hasFact": "payeePrescribedByReg"
+      }
+     ]
+    },
+    {
+     "or": [
+      {
+       "or": [
+        {
+         "hasFact": "ministerSatisfiedNoEstate"
+        },
+        {
+         "hasFact": "estateDidNotApplyInPrescribedTime"
+        }
+       ]
+      },
+      {
+       "and": [
+        {
+         "deathDateBefore": 20190101
+        },
+        {
+         "hasFact": "deathBenefitBelowPrescribedAmount"
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  }
  },
  {
   "id": "CPP-71-3",
@@ -168,7 +288,17 @@
   "quote": "Where a payment has been made pursuant to subsection (2), the Minister is not liable to make that payment to any subsequent applicant.",
   "formula": null,
   "amounts": [],
-  "defLinks": []
+  "defLinks": [],
+  "cppSdpCond": {
+   "and": [
+    {
+     "hasFact": "paymentMadeUnderS71_2"
+    },
+    {
+     "hasFact": "claimByApplicantAfterPayment"
+    }
+   ]
+  }
  },
  {
   "id": "CPP-72-A",
@@ -206,7 +336,59 @@
     1
    ]
   ],
-  "defLinks": []
+  "defLinks": [],
+  "cppSdpCond": {
+   "and": [
+    {
+     "and": [
+      {
+       "and": [
+        {
+         "hasFact": "survivorPensionApproved"
+        },
+        {
+         "hasFact": "subpara44_1d_iApplies"
+        }
+       ]
+      },
+      {
+       "monthsRetroactiveAtMost": 12
+      }
+     ]
+    },
+    {
+     "or": [
+      {
+       "or": [
+        {
+         "or": [
+          {
+           "survivorAgeAtDeathAtLeast": 35
+          },
+          {
+           "hasFact": "survivorWithDependentChildren"
+          }
+         ]
+        },
+        {
+         "and": [
+          {
+           "survivorAgeBelow": 65
+          },
+          {
+           "hasFact": "survivorIsDisabled"
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "survivorAgeAtLeast": 65
+      }
+     ]
+    }
+   ]
+  }
  },
  {
   "id": "CPP-72-B",
@@ -232,7 +414,24 @@
   "quote": "(b) if subparagraph 44(1)(d)(ii) applies, the month following the month in which the contributor died. However, in no case is the pension payable earlier than for the twelfth-month preceding the month following the month in which the application was received.",
   "formula": null,
   "amounts": [],
-  "defLinks": []
+  "defLinks": [],
+  "cppSdpCond": {
+   "and": [
+    {
+     "and": [
+      {
+       "hasFact": "survivorPensionApproved"
+      },
+      {
+       "hasFact": "subpara44_1d_iiApplies"
+      }
+     ]
+    },
+    {
+     "monthsRetroactiveAtMost": 12
+    }
+   ]
+  }
  },
  {
   "id": "CPP-73-1",
@@ -256,7 +455,10 @@
   "quote": "Subject to this Act, a survivor’s pension shall continue to be paid during the lifetime of the beneficiary, and shall cease with the payment for the month in which the beneficiary dies.",
   "formula": null,
   "amounts": [],
-  "defLinks": []
+  "defLinks": [],
+  "cppSdpCond": {
+   "hasFact": "survivorPensionPayableToBeneficiary"
+  }
  },
  {
   "id": "CPP-73-2",
@@ -282,7 +484,31 @@
   "quote": "If (a) a contributor died on or after January 1, 1998 but before the coming into force of this subsection, and (b) a survivor’s pension was, immediately before that coming into force, payable to a survivor who had been married to the contributor at the time of the contributor’s death, the approval of payment of a survivor’s pension, in respect of that contributor’s death, to a survivor who was the contributor’s common-law partner at the time of the contributor’s death and was not a person described in subparagraph (a)(ii) of the definition spouse in subsection 2(1) as that definition read at that time, does not affect the right of the survivor referred to in paragraph (b) to continue to receive the survivor’s pension in accordance with subsection (1).",
   "formula": null,
   "amounts": [],
-  "defLinks": []
+  "defLinks": [],
+  "cppSdpCond": {
+   "and": [
+    {
+     "and": [
+      {
+       "and": [
+        {
+         "deathDateAtLeast": 19980101
+        },
+        {
+         "hasFact": "deathBeforeS73_2InForce"
+        }
+       ]
+      },
+      {
+       "hasFact": "marriedSurvivorPensionPayableBeforeInForce"
+      }
+     ]
+    },
+    {
+     "hasFact": "clpSurvivorApprovedNotOldSpouseDef"
+    }
+   ]
+  }
  },
  {
   "id": "CPP-73-3",
@@ -313,7 +539,19 @@
     1
    ]
   ],
-  "defLinks": []
+  "defLinks": [],
+  "cppSdpCond": {
+   "and": [
+    {
+     "hasFact": "divisionApprovedUnderS55_1_1b"
+    },
+    {
+     "not": {
+      "newCohabitationMonthsAtLeast": 12
+     }
+    }
+   ]
+  }
  },
  {
   "id": "CPP-74-2-B",
@@ -339,7 +577,17 @@
   "quote": "(b) in the case of an orphan’s benefit, the later of (i) the month following the month in which the contributor died, and (ii) the month next following the month in which the child was born, but in no case earlier than the twelfth month preceding the month following the month in which the application was received.",
   "formula": null,
   "amounts": [],
-  "defLinks": []
+  "defLinks": [],
+  "cppSdpCond": {
+   "and": [
+    {
+     "hasFact": "orphanBenefitApproved"
+    },
+    {
+     "monthsRetroactiveAtMost": 12
+    }
+   ]
+  }
  },
  {
   "id": "CPP-74-3",
@@ -364,7 +612,26 @@
   ],
   "defLinks": [
    "CPP-74-3.1"
-  ]
+  ],
+  "cppSdpCond": {
+   "and": [
+    {
+     "hasFact": "childOrOrphanBenefitAlreadyPayable"
+    },
+    {
+     "or": [
+      {
+       "not": {
+        "hasFact": "otherContributorIsAnotherParent"
+       }
+      },
+      {
+       "totalBenefitContributorsAbove": 2
+      }
+     ]
+    }
+   ]
+  }
  },
  {
   "id": "CPP-74-3.1",
@@ -378,7 +645,8 @@
   "quote": "In subsection (3), parent has the reciprocal meaning to that of “child”.",
   "formula": null,
   "amounts": [],
-  "defLinks": []
+  "defLinks": [],
+  "cppSdpCond": null
  },
  {
   "id": "CPP-75-2-A",
@@ -402,7 +670,26 @@
     1
    ]
   ],
-  "defLinks": []
+  "defLinks": [],
+  "cppSdpCond": {
+   "and": [
+    {
+     "and": [
+      {
+       "not": {
+        "hasFact": "evidenceToTheContrary"
+       }
+      },
+      {
+       "hasFact": "childIsDisabledContributorsChild"
+      }
+     ]
+    },
+    {
+     "parentingTimePercentAtLeast": 20
+    }
+   ]
+  }
  },
  {
   "id": "CPP-75-2-B",
@@ -426,7 +713,26 @@
     1
    ]
   ],
-  "defLinks": []
+  "defLinks": [],
+  "cppSdpCond": {
+   "and": [
+    {
+     "and": [
+      {
+       "not": {
+        "hasFact": "evidenceToTheContrary"
+       }
+      },
+      {
+       "hasFact": "contributorHasSurvivorAndOrphan"
+      }
+     ]
+    },
+    {
+     "parentingTimePercentAtLeast": 20
+    }
+   ]
+  }
  },
  {
   "id": "CPP-76-2",
@@ -443,7 +749,24 @@
   "quote": "An orphan’s benefit ceases to be payable with the payment for the month in which the child ceases to be a dependent child or dies.",
   "formula": null,
   "amounts": [],
-  "defLinks": []
+  "defLinks": [],
+  "cppSdpCond": {
+   "and": [
+    {
+     "hasFact": "orphanBenefitPayable"
+    },
+    {
+     "or": [
+      {
+       "hasFact": "childCeasesToBeDependentChild"
+      },
+      {
+       "hasFact": "childDiesInMonth"
+      }
+     ]
+    }
+   ]
+  }
  },
  {
   "id": "CPP-76-3",
@@ -474,6 +797,16 @@
     1
    ]
   ],
-  "defLinks": []
+  "defLinks": [],
+  "cppSdpCond": {
+   "and": [
+    {
+     "hasFact": "disabledChildBenefitCeasesOnContributorDeath"
+    },
+    {
+     "personAgeAtContributorDeathAtLeast": 18
+    }
+   ]
+  }
  }
 ]
