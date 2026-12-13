@@ -515,8 +515,8 @@
   "statement": "In s. 60.03, “eligible pension income” of an individual for a taxation year means the total of (a) the individual's s. 118(7) eligible pension income (`s118Epi`), (b) if the individual has attained age 65 before the end of the year, the lesser of (i) total payments made in the year to the individual out of or under an RCA that provides benefits that supplement benefits provided under an RPP (where that RPP is not an individual pension plan for Part LXXXIII of the Income Tax Regulations) in respect of a life annuity attributable to employment periods also covered under that RPP (`rcaLifeAnnuityIfAttained65`, which is 0 if under 65) and (ii) the excess, if any, of 35 × the Income Tax Regulations s. 8500(1) defined benefit limit (`dbLimit`) over para. (a), and (c) the lesser of (i) total amounts received in the year on account of a Veterans Well-being Act Part 2 retirement income security benefit or income replacement benefit determined under s. 19.1(1), s. 23(1)(b), or s. 26.1(1) of that Act (as modified, where applicable, under Part 5 of that Act) (`vetBenefits`) and (ii) the excess, if any, of 35 × `dbLimit` over (a) + (b). Veterans Well-being Act and Income Tax Regulations s. 8500(1) / Part LXXXIII are outside this block.",
   "conditions": [
    "(a) s. 118(7) eligible pension income of the individual for the year (`s118Epi`)",
-   "(b) `rcaLifeAnnuityIfAttained65` = 0 unless the individual attained age 65 before the end of the year; when age 65+, payments made in the year out of an RCA that supplements an RPP (where that RPP is not a Part LXXXIII individual pension plan), capped at excess(35 × defined benefit limit, (a))",
-   "(c) no age gate: amounts received in the year on account of Veterans Well-being Act Part 2 RISB or IRB determined under s. 19.1(1), s. 23(1)(b), or s. 26.1(1) of that Act (as modified under Part 5), capped at excess(35 × defined benefit limit, (a) + (b))"
+   "(b) `rcaLifeAnnuityIfAttained65` = 0 unless the individual attained age 65 before the end of the year; when age 65+, payments made in the year to the individual (A) out of or under an RCA providing benefits that supplement an RPP (other than a Part LXXXIII individual pension plan) AND (B) in respect of a life annuity attributable to periods of employment for which benefits are also provided to the individual under that RPP, capped at excess(35 × defined benefit limit, (a))",
+   "(c) no age gate: amounts received by the individual in the year on account of a Veterans Well-being Act Part 2 RISB payable to the individual or IRB payable to the individual determined under s. 19.1(1), s. 23(1)(b), or s. 26.1(1) of that Act (as modified under Part 5), capped at excess(35 × defined benefit limit, (a) + (b))"
   ],
   "overrides": [],
   "quote": "eligible pension income , of an individual for a taxation year, means the total of (a) the eligible pension income (as defined in subsection 118(7)) of the individual for the year,",
@@ -1623,7 +1623,8 @@
   "actor": "individuals claiming s. 118(1)(b)",
   "statement": "One claimant per dependant or domestic establishment under s. 118(1)(b): not more than one individual is entitled to a deduction under s. 118(1)(b) for a taxation year in respect of the same person or the same domestic establishment; if two or more otherwise-entitled individuals fail to agree who claims, no deduction is allowed to any of them.",
   "conditions": [
-   "two or more individuals would otherwise qualify under s. 118(1)(b) for the same person or same domestic establishment"
+   "two or more individuals would otherwise qualify under s. 118(1)(b) for the same person or same domestic establishment",
+   "for total disallowance of all claimants: those otherwise-entitled individuals fail to agree as to the individual by whom the deduction may be made"
   ],
   "overrides": [
    {
@@ -1657,7 +1658,8 @@
   "actor": "individuals claiming s. 118(1)(b.1)",
   "statement": "One claimant per infirm child under s. 118(1)(b.1): not more than one individual is entitled to a deduction under s. 118(1)(b.1) for a taxation year in respect of the same child; if two or more otherwise-entitled individuals fail to agree who claims, no deduction is allowed to any of them.",
   "conditions": [
-   "two or more individuals would otherwise qualify under s. 118(1)(b.1) for the same child"
+   "two or more individuals would otherwise qualify under s. 118(1)(b.1) for the same child",
+   "for total disallowance of all claimants: those otherwise-entitled individuals fail to agree as to the individual by whom the deduction may be made"
   ],
   "overrides": [
    {
@@ -2292,8 +2294,8 @@
   "actor": "the Act",
   "statement": "In s. 118.041, “qualifying expenditure” of an individual means an outlay or expense made or incurred during a taxation year directly attributable to a qualifying renovation — of an eligible dwelling of a qualifying individual or an eligible individual in respect of a qualifying individual — (cost of goods acquired or services received during the year, including permits and equipment rental), EXCLUDING (a) property usable independently of the renovation, (b) annual/recurring/routine repair or maintenance, (c) household appliances, (d) electronic home-entertainment devices, (e) housekeeping/security monitoring/gardening/outdoor maintenance or similar services, (f) financing costs, (g) outlays primarily to increase/maintain dwelling value, (h) outlays to earn business/property income, (i) goods/services from a non-arm's-length person unless registered under ETA Part IX, (j) to the extent that the outlay is reasonably reimbursed (other than federal/provincial government assistance), and (k) amounts included under s. 118.2 medical expenses for any taxpayer for any taxation year (s. 118.2 is outside this block).",
   "conditions": [
-   "outlay or expense made or incurred during the year directly attributable to a qualifying renovation of an eligible dwelling of a qualifying individual or an eligible individual in respect of a qualifying individual (including permits and equipment rental)",
-   "excludes all 11 categories (a)–(k): independent property, routine repair/maintenance, appliances, entertainment electronics, housekeeping/outdoor services, financing, value-increase primary purpose, business/property income purpose, unregistered non-arm's-length provider, (j) to the extent reasonably reimbursed (non-government), and (k) amounts included under s. 118.2 for any taxpayer for any taxation year"
+   "outlay or expense made or incurred during the year directly attributable to a qualifying renovation of an eligible dwelling of a qualifying individual or an eligible individual in respect of a qualifying individual, and that is the cost of goods acquired or services received during the year (including permits and equipment rental)",
+   "excludes all 11 categories (a)–(k): independent property, routine repair/maintenance, appliances, entertainment electronics, housekeeping/outdoor services, financing, value-increase primary purpose, business/property income purpose, unregistered non-arm's-length provider, (j) to the extent reasonably reimbursed otherwise than as assistance from the federal or a provincial government (including a grant, subsidy, forgivable loan, or deduction from tax), and (k) amounts included under s. 118.2 for any taxpayer for any taxation year"
   ],
   "overrides": [],
   "quote": "qualifying expenditure of an individual means an outlay or expense that is made or incurred, during a taxation year, that is directly attributable to a qualifying renovation — of an eligible dwelling of a qualifying individual or an eligible individual in respect of a qualifying individual —",
