@@ -547,3 +547,16 @@ only the anchored chapeau; second-reading checks must read every nested
 subparagraph inside `"read-as"` / `"remplacé par"` blocks end-to-end
 against both English and French XML for closing `"except to the extent"`
 (`"sauf dans la mesure où"`) carve-outs.
+
+### 36. Clause-specific triggers and subject-matter limits flattened
+
+A rule combines several statutory grounds but drops a trigger or scope
+limiter attached to only one ground, broadening when the consequence
+applies. Instance: Bankruptcy and Insolvency Act s. 176(2)
+(`BIA-176-2`, Finding #470): the pre-fix conditions omitted attendance
+“when required to do so” and the limit to questions about earnings,
+income, after-acquired property or dealings; its statement also dropped
+the subsection 176(1) link and those limits. Check: for provisions with
+coordinated grounds, compare each ground clause-by-clause against both
+official language texts, retaining local triggers, cross-references, and
+subject-matter limits in the statement and conditions.
