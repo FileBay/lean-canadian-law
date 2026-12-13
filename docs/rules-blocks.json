@@ -1581,7 +1581,7 @@
           "date": "2026-12-12",
           "sourceVersion": "Criminal Code (C-46) as consolidated 2026-07-22; LIMS pit-date 2026-07-18, current-date 2026-07-21; Justice Canada laws-lois-xml snapshot 855cdfc65207a6906c414e09a77d7f93267c5356; English and French",
           "scope": "All 39 rules; all eight fields (kind, actor, statement, conditions, amounts, formula, overrides, defLinks), 312 field verdicts.",
-          "found": "307 ok and 5 contestable fields; no wrong or missing fields. Contestable: statement x4 (CC-231-3, CC-232-1, CC-232-3, CC-239-2-LAPSE) and conditions x1 (CC-239-2-LAPSE). Four escalations record bilingual shared-meaning questions and the s. 232(3) allegation qualifier. The two accounting trigger items were adjudicated in the existing block record; no rule changes made.",
+          "found": "307 ok and 5 contestable fields; no wrong or missing fields. Contestable: statement x4 (CC-231-3, CC-232-1, CC-232-3, CC-239-2-LAPSE) and conditions x1 (CC-239-2-LAPSE). Five escalations record bilingual shared-meaning questions and the s. 232(3) allegation qualifier. The two accounting trigger items were adjudicated in the existing block record; no rule changes made.",
           "artifact": "verifications/cc-murder-manslaughter/openai-codex-gpt-6-luna-2026-12-12.json; verifications/cc-murder-manslaughter/openai-codex-gpt-6-luna-2026-12-12.md; packet: verifications/cc-murder-manslaughter/openai-codex-gpt-6-luna-packet-2026-12-12.json",
           "notChecked": [
             "French version (EN/FR compared; three shared-meaning questions escalated)",
@@ -3137,6 +3137,22 @@
             "guidance divergence",
             "provisions outside the closure",
             "versions after the pinned date"
+          ]
+        },
+        {
+          "layer": "second-reading",
+          "who": "independent lawyer agent, OpenAI Codex (gpt-6-luna); main registry names Muse Spark but does not explicitly record the drafter model family, so this run is filed as second-reading under the registry rule",
+          "date": "2026-12-13",
+          "sourceVersion": "Canada Student Financial Assistance Act (S-22.7), Justice Canada English and French XML, laws-lois-xml commit 37bd482b1bbcff2da542853f6b14c7cf5b6f836f; lims:pit-date 2026-03-26, lastAmendedDate 2026-03-26, current-date 2026-03-31",
+          "scope": "46 of 46 rules, 368 of 368 fields (kind, actor, statement, conditions, amounts, formula, overrides, defLinks); full EN/FR bilingual pass; Layer 0–2 rerun (golden/counts/build clean; 11 accounting items reported; no typed formulas)",
+          "found": "347 ok, 10 wrong, 5 missing, 6 contestable. Wrong statements: CSFA-D-FINANCIAL-ASSISTANCE, CSFA-D-STUDENT-LOAN, CSFA-3-1A, CSFA-5A, CSFA-5C, CSFA-D-SERVICE-PROVIDER, CSFA-6.2-1, CSFA-6.31. Wrong conditions: CSFA-6.5. Missing conditions: CSFA-3-1A, CSFA-3-2, CSFA-6.2-2, CSFA-6.31. Missing override: CSFA-5C. DefLinks wrong: CSFA-6.2-2. Contestable: CSFA-D-DESIGNATED-INSTITUTION statement/conditions, CSFA-D-QUALIFYING-STUDENT statement/conditions, CSFA-4-1 statement, CSFA-5C actor. Five escalations; nine field disagreements with the prior Anthropic Claude Fable 5.2 run. Statement hash stmt-0845483a.",
+          "artifact": "verifications/csfa-loans-agreements/openai-codex-gpt-6-luna-2026-12-13.md and verifications/csfa-loans-agreements/openai-codex-gpt-6-luna-2026-12-13.json",
+          "notChecked": [
+            "French version: reviewed for all rules; the definition of prescribed is English-only and has no French counterpart.",
+            "case law: not included in the packet or reviewed.",
+            "guidance divergence: CRA, ESDC, and Service Canada guidance was not reviewed.",
+            "provisions outside the closure: regulations, external statutes, sibling blocks, unencoded Act provisions, and the full s. 14 cost regime were not fully reviewed; targeted context checks are identified in the verdict artifact.",
+            "versions after the pinned date: not checked (S-22.7 lims:pit-date 2026-03-26)."
           ]
         }
       ],
