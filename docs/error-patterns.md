@@ -291,6 +291,7 @@ evaluated to `-8,000` at all-zero inputs in
 `Expr.sub` nodes in typed formulas against the Act's general nil
 floor section and verify at zero/small inputs in the boundary
 suite (`tools/boundary.py`).
+
 ### 23. A statement narrows a statutory condition beyond the enacted text
 
 A rule's `statement` paraphrases a statutory condition by
@@ -333,6 +334,7 @@ cross-checks; any irreconcilable divergence must be flagged for
 adjudication and explicitly recorded in `statement` and the affected
 `conditions` with the Step 2 statutory context (here, `s. 207.05(4)`
 agrees across both EN `"RRIF or RRSP"` and FR `"FERR ou un REER"`).
+
 ### 25. An adjacent subsection mis-cited in a prose cross-reference
 
 A rule's `statement` (or named-gap parenthetical) cites an
@@ -354,6 +356,7 @@ resolution, not parenthetical subsection citations inside prose
 `statement` or `conditions` strings; the second reading must
 verify every cited unencoded subsection number against both
 official English and French statutory texts.
+
 ### 26. Statutory deductibility recast as actual claiming
 
 A statement or typed formula variable replaces the statute's
@@ -377,6 +380,7 @@ mechanical form. Formula checks read operators and literals rather
 than variable names, and a prose gloss can mask the mismatch; the
 second reading checks formula variable names, conditions, and
 statements directly against both English and French texts.
+
 ### 27. A statutory exclusion dropped from a parallel branch
 
 A parenthetical exclusion repeated across parallel branches of a
@@ -412,6 +416,7 @@ the trigger and satisfaction limit. Check: no complete mechanical
 form. For every rule nested in a subsection with a shared chapeau,
 compare its conditions to the chapeau in English and French, and to
 sibling records, including powers encoded from the same subsection.
+
 ### 29. Floor-check phrase mismatch silently passes unfloored subtractions in comparator accounting
 
 A mechanical floor check (`C3` in `tools/comparators.py`) tested
@@ -510,6 +515,38 @@ the second reading compares each rule's attached statutory triggers,
 time limits, and carve-outs against its structured `conditions` field
 in the official English and French texts, even when the statement or
 an override also describes some of them.
+
+### 42. Conditional definition or deeming rules leaving `conditions` empty
+
+A rule classified as `kind = definition` (including statutory deeming
+or fictional-computation rules) leaves `conditions` empty (`[]`) even
+though the provision attaches explicit statutory triggers, conjunctive
+prerequisites, purpose tests, or scope limits (`"Where ..."`, `"if ..."`,
+`"for the purposes of ..."` / `"dans le cas où ..."`, `"si ..."`,
+`"s’il ..."`, `"Pour l’application du présent article"`). Because
+`statement` narrates those prerequisites in prose and `overrides` holds
+the deeming edge, Layer 0 quote/override checks and Layer 1 trigger and
+number accounting pass while structured `conditions` remains empty.
+Instance: Income Tax Act `s. 125(6)` (`ITA-125-6` in `ita-corp-basics`,
+Finding #728, Fix `fix-ita-125-6-conditions`), where `ITA-125-6`
+initially carried `conditions = []` while `s. 125(6)` (EN `I-3.3.xml`
+`fid="300066"`, FR `fid="292547"`, `lims:pit-date="2026-06-18"`)
+attaches `"for the purposes of this section"` / `"in respect of those
+partnerships"` scope limits, membership of the corporation in a
+particular partnership in a taxation year, membership of it or an
+associated corporation in one or more other partnerships in the year,
+and the `"one of the main reasons for the separate existence of the
+partnerships is to increase the amount of a deduction of any
+corporation under subsection 125(1)"` purpose prerequisite. Check: no
+complete mechanical form; Layer 0–1 checks (`tools/accounting.py`,
+`tools/comparators.py`) do not flag `kind = definition` rules with
+`conditions = []` when conditional or scope phrases appear in the
+provision text. Second-reading checks inspect every conditional
+`definition` and deeming rule against both official English and French
+XML — never treating `definition` as unconditional by default — and
+verify that every statutory prerequisite, temporal bound, actor
+disjunction, purpose test, and scope limit is explicitly recorded in
+`conditions`.
 
 ### 33. A time-indexed proportional deeming flattened into an aggregate statement
 
