@@ -482,3 +482,7 @@ the second reading compares each rule's attached statutory triggers,
 time limits, and carve-outs against its structured `conditions` field
 in the official English and French texts, even when the statement or
 an override also describes some of them.
+
+### 33. A cross-referenced amount copied as a local literal
+
+A rule copied a numeric amount from a provision it incorporates by reference, making the amount look stated locally and losing the statutory qualifications attached to the reference. Instance: Income Tax Act s. 125(7), definition of “specified partnership business limit,” element M(a) refers to the business limit in s. 125(2) for a corporation not associated with other Canadian-controlled private corporations in a taxation year; `ITA-125-7-SPBL` instead recorded `$500,000` in its statement and amounts. Check: compare each encoded amount and its wording with the exact provision text; where the text incorporates another provision's amount, retain the cross-reference and link, and do not add the incorporated number as a local amount. The s. 125(2) rule owns the `$500,000` literal.
