@@ -828,7 +828,10 @@
     1
    ]
   ],
-  "defLinks": []
+  "defLinks": [],
+  "adminCond": {
+   "fact": "returnFiledWithin3YearsOfYearEnd"
+  }
  },
  {
   "id": "ITA-164-1B",

@@ -1263,8 +1263,10 @@ ADMIN_CONDS = {
     ),
     # s. 163(1.1): person is liable to penalty under s. 163(1)
     "ITA-163-1-1": af("liableToPenaltyUnderS163_1"),
+    # s. 164(1)(a) discretionary refund power: return filed within 3 years from end of year
+    "ITA-164-1A": af("returnFiledWithin3YearsOfYearEnd"),
     # s. 164(1)(b) mandatory refund duty: return filed within 3 years from end of year AND notice of assessment sent AND written application within s. 152(4) period (excluding para (4)(a))
-    "ITA-164-1": aand(
+    "ITA-164-1B": aand(
         af("returnFiledWithin3YearsOfYearEnd"),
         af("noticeOfAssessmentSent"),
         af("writtenRefundApplicationWithinS152_4Excl4a"),
@@ -1592,21 +1594,29 @@ theorem cond_adm_163_1_1_not_liable :
     adminCondHolds rule_ITA_163_1_1 {} = false := by
   decide
 
--- 12. ITA-164-1 (s. 164(1)(b)): mandatory overpayment refund duty
-theorem cond_adm_164_1_mandatory_para_b :
-    adminCondHolds rule_ITA_164_1 { facts := [.returnFiledWithin3YearsOfYearEnd, .noticeOfAssessmentSent, .writtenRefundApplicationWithinS152_4Excl4a] } = true := by
+-- 12. ITA-164-1A/B: discretionary power and mandatory overpayment refund duty
+theorem cond_adm_164_1a_filing_within_3_years :
+    adminCondHolds rule_ITA_164_1A { facts := [.returnFiledWithin3YearsOfYearEnd] } = true := by
   decide
 
-theorem cond_adm_164_1_return_past_3_years_fails :
-    adminCondHolds rule_ITA_164_1 { facts := [.noticeOfAssessmentSent, .writtenRefundApplicationWithinS152_4Excl4a] } = false := by
+theorem cond_adm_164_1a_filing_past_3_years_fails :
+    adminCondHolds rule_ITA_164_1A {} = false := by
   decide
 
-theorem cond_adm_164_1_para_b_no_assessment_fails :
-    adminCondHolds rule_ITA_164_1 { facts := [.returnFiledWithin3YearsOfYearEnd, .writtenRefundApplicationWithinS152_4Excl4a] } = false := by
+theorem cond_adm_164_1b_mandatory_para_b :
+    adminCondHolds rule_ITA_164_1B { facts := [.returnFiledWithin3YearsOfYearEnd, .noticeOfAssessmentSent, .writtenRefundApplicationWithinS152_4Excl4a] } = true := by
   decide
 
-theorem cond_adm_164_1_para_b_no_application_fails :
-    adminCondHolds rule_ITA_164_1 { facts := [.returnFiledWithin3YearsOfYearEnd, .noticeOfAssessmentSent] } = false := by
+theorem cond_adm_164_1b_return_past_3_years_fails :
+    adminCondHolds rule_ITA_164_1B { facts := [.noticeOfAssessmentSent, .writtenRefundApplicationWithinS152_4Excl4a] } = false := by
+  decide
+
+theorem cond_adm_164_1b_para_b_no_assessment_fails :
+    adminCondHolds rule_ITA_164_1B { facts := [.returnFiledWithin3YearsOfYearEnd, .writtenRefundApplicationWithinS152_4Excl4a] } = false := by
+  decide
+
+theorem cond_adm_164_1b_para_b_no_application_fails :
+    adminCondHolds rule_ITA_164_1B { facts := [.returnFiledWithin3YearsOfYearEnd, .noticeOfAssessmentSent] } = false := by
   decide
 
 -- 13. ITA-165-1 (s. 165(1)): notice of objection (90-day boundary + individual/GRE 1-year rule)
