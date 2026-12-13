@@ -406,7 +406,8 @@ blocksSummary.unclaimed = blocksSummary.total - blocksSummary.done - blocksSumma
 // lift claim state comes from the open lift claim issues above, the
 // same source the block claims come from.
 let stageOverlay = {};
-try { stageOverlay = readJson("tools/federal-picture.json").blockStages || {}; } catch { /* no overlay file: every block is prose-encoded */ }
+let layer1Closure = null;
+try { const ov = readJson("tools/federal-picture.json"); stageOverlay = ov.blockStages || {}; layer1Closure = ov.layer1Closure || null; } catch { /* no overlay file: every block is prose-encoded */ }
 const stageOf = b => stageOverlay[b.id] || "prose-encoded";
 const blockStages = {};
 for (const b of blocks) blockStages[b.id] = stageOf(b);
@@ -442,11 +443,17 @@ const federalPicture = {
   layers: {
     structural: {
       sections: fc.sections,
-      tablesResolved: (fc.tableRefs?.total ?? 0) - (fc.tableRefs?.unresolved ?? 0),
+      // The Layer 1 closure overlay in tools/federal-picture.json
+      // carries the confirmed Stage 5 / Stage 5C closure counts under
+      // the wider federal scope (tables resolve in the instrument
+      // they name; definitions defined anywhere in federal law in the
+      // same language, exact, folded, or prose form). Without it, the
+      // counts fall back to the original scopes in results/counts.json.
+      tablesResolved: layer1Closure?.tablesResolved ?? ((fc.tableRefs?.total ?? 0) - (fc.tableRefs?.unresolved ?? 0)),
       tablesTotal: fc.tableRefs?.total ?? 0,
       // A definition is closed when the term is defined somewhere in
       // its Act family, the F2 family scope in results/counts.json.
-      definitionsClosed: fc.defRefs - (fc.defRefsFamily?.scope_family?.faults ?? fc.faults?.defRefs ?? 0),
+      definitionsClosed: layer1Closure?.definitionsClosed ?? (fc.defRefs - (fc.defRefsFamily?.scope_family?.faults ?? fc.faults?.defRefs ?? 0)),
       definitionsTotal: fc.defRefs,
       duplicatesFederal: fc.faults?.duplicates ?? 0,
       danglingRefs: (fc.faults?.internal ?? 0) + (fc.faults?.externalBreakdown?.notInIndex ?? 0),
