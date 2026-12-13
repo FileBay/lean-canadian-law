@@ -1606,7 +1606,7 @@ def rule_OAS_18_A : Rule :=
     formula := some (Expr.excess (Expr.var "paidSupp") (Expr.var "suppOnActual")),
     amounts := [],
     defLinks := ["OAS-2-INCOME", "OAS-10-BASE-CAL-YEAR", "OAS-2-APPLICANT", "OAS-2-SUPPLEMENT", "OAS-2-PAYMENT-PERIOD", "OAS-2-PENSION", "OAS-2-PRESCRIBED"],
-    oasGisCond := some (.actualIncomeDiffersFromShown) }
+    oasGisCond := some (.actualIncomeAboveShown) }
 
 def rule_OAS_18_B : Rule :=
   { id := "OAS-18-B",
@@ -1620,7 +1620,8 @@ def rule_OAS_18_B : Rule :=
     quote := "if the shown income exceeds the actual income, there shall be paid to the applicant any amount by which the supplement that would have been paid to the applicant for months in the payment period if the actual income had been equal to the shown income exceeds the supplement paid to the applicant for those months.",
     formula := some (Expr.excess (Expr.var "suppOnActual") (Expr.var "paidSupp")),
     amounts := [],
-    defLinks := ["OAS-2-INCOME", "OAS-10-BASE-CAL-YEAR", "OAS-2-APPLICANT", "OAS-2-SUPPLEMENT", "OAS-2-PAYMENT-PERIOD"] }
+    defLinks := ["OAS-2-INCOME", "OAS-10-BASE-CAL-YEAR", "OAS-2-APPLICANT", "OAS-2-SUPPLEMENT", "OAS-2-PAYMENT-PERIOD"],
+    oasGisCond := some (.shownIncomeAboveActual) }
 
 def rule_OAS_18_1 : Rule :=
   { id := "OAS-18.1",
@@ -2305,12 +2306,18 @@ theorem cond_oasg_17_applies :
     evalRuleOasGisCond rule_OAS_17 { facts := [.approvedAfterFirstPayableMonthEnd] } = true := by decide
 theorem cond_oasg_17_missing_fails :
     evalRuleOasGisCond rule_OAS_17 { facts := [] } = false := by decide
-theorem cond_oasg_18_actual_gt_shown_applies :
-    evalRuleOasGisCond rule_OAS_18 { actualIncomeCents := 1500000, shownIncomeCents := 1000000 } = true := by decide
-theorem cond_oasg_18_shown_gt_actual_applies :
-    evalRuleOasGisCond rule_OAS_18 { actualIncomeCents := 1000000, shownIncomeCents := 1500000 } = true := by decide
-theorem cond_oasg_18_equal_fails :
-    evalRuleOasGisCond rule_OAS_18 { actualIncomeCents := 1000000, shownIncomeCents := 1000000 } = false := by decide
+theorem cond_oasg_18_a_actual_gt_shown_applies :
+    evalRuleOasGisCond rule_OAS_18_A { actualIncomeCents := 1500000, shownIncomeCents := 1000000 } = true := by decide
+theorem cond_oasg_18_a_shown_gt_actual_fails :
+    evalRuleOasGisCond rule_OAS_18_A { actualIncomeCents := 1000000, shownIncomeCents := 1500000 } = false := by decide
+theorem cond_oasg_18_a_equal_fails :
+    evalRuleOasGisCond rule_OAS_18_A { actualIncomeCents := 1000000, shownIncomeCents := 1000000 } = false := by decide
+theorem cond_oasg_18_b_shown_gt_actual_applies :
+    evalRuleOasGisCond rule_OAS_18_B { actualIncomeCents := 1000000, shownIncomeCents := 1500000 } = true := by decide
+theorem cond_oasg_18_b_actual_gt_shown_fails :
+    evalRuleOasGisCond rule_OAS_18_B { actualIncomeCents := 1500000, shownIncomeCents := 1000000 } = false := by decide
+theorem cond_oasg_18_b_equal_fails :
+    evalRuleOasGisCond rule_OAS_18_B { actualIncomeCents := 1000000, shownIncomeCents := 1000000 } = false := by decide
 theorem cond_oasg_18_1_applies :
     evalRuleOasGisCond rule_OAS_18_1 { facts := [.pensionerRequestedSupplementCessationInWriting, .ministerApprovedCessationRequest] } = true := by decide
 theorem cond_oasg_18_1_no_1_fails :
