@@ -667,7 +667,24 @@
     "quote": "and is entitled to deduct or withhold from any amount paid or credited by that person to the non-resident person or otherwise recover from the non-resident person any amount paid by that person as tax under this Part on behalf thereof.",
     "formula": null,
     "amounts": [],
-    "defLinks": []
+    "defLinks": [],
+    "intlCond": {
+      "and": [
+        {
+          "and": [
+            {
+              "fact": "payeeIsNonResident"
+            },
+            {
+              "fact": "payerFailedToWithholdUnderS215"
+            }
+          ]
+        },
+        {
+          "fact": "payerPaidTaxUnderS215_6"
+        }
+      ]
+    }
   },
   {
     "id": "ITA-216-1",

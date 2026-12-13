@@ -1846,6 +1846,7 @@ inductive IntlFact where
   | taxPayableUnderPartXIII
   | taxWouldBePayableIgnoringS94_3_a_viiiAndS216_1_1
   | payerFailedToWithholdUnderS215
+  | payerPaidTaxUnderS215_6
   | receivedCanadianRealPropertyRent
   | receivedCanadianTimberRoyalty
   | filedPartIReturnInPrescribedForm

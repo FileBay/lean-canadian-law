@@ -261,6 +261,7 @@ def rule_ITA_215_6B : Rule := {
   ]
   overrides := []
   quote := "and is entitled to deduct or withhold from any amount paid or credited by that person to the non-resident person or otherwise recover from the non-resident person any amount paid by that person as tax under this Part on behalf thereof."
+  intlCond := some (.and (.and (.hasFact .payeeIsNonResident) (.hasFact .payerFailedToWithholdUnderS215)) (.hasFact .payerPaidTaxUnderS215_6))
 }
 
 def rule_ITA_216_1 : Rule := {
@@ -1083,20 +1084,41 @@ theorem cond_intl_215_1_no_part_xiii_tax_fails :
       { facts := [.payerPaysCreditsOrProvidesAmount] } = false := by
   decide
 
--- 12. ITA-215-6 (s. 215(6)): Payer liability for failure to withhold
-theorem cond_intl_215_6_applies :
-    evalRuleIntlCond rule_ITA_215_6
+-- 12a. ITA-215-6A (s. 215(6)): Payer liability for failure to withhold
+theorem cond_intl_215_6A_applies :
+    evalRuleIntlCond rule_ITA_215_6A
       { facts := [.payeeIsNonResident, .payerFailedToWithholdUnderS215] } = true := by
   decide
 
-theorem cond_intl_215_6_resident_payee_fails :
-    evalRuleIntlCond rule_ITA_215_6
+theorem cond_intl_215_6A_resident_payee_fails :
+    evalRuleIntlCond rule_ITA_215_6A
       { facts := [.payerFailedToWithholdUnderS215] } = false := by
   decide
 
-theorem cond_intl_215_6_withheld_properly_fails :
-    evalRuleIntlCond rule_ITA_215_6
+theorem cond_intl_215_6A_withheld_properly_fails :
+    evalRuleIntlCond rule_ITA_215_6A
       { facts := [.payeeIsNonResident] } = false := by
+  decide
+
+-- 12b. ITA-215-6B (s. 215(6)): Recovery limited to tax actually paid
+theorem cond_intl_215_6B_applies_after_tax_paid :
+    evalRuleIntlCond rule_ITA_215_6B
+      { facts := [.payeeIsNonResident, .payerFailedToWithholdUnderS215, .payerPaidTaxUnderS215_6] } = true := by
+  decide
+
+theorem cond_intl_215_6B_no_nonresident_payee_fails :
+    evalRuleIntlCond rule_ITA_215_6B
+      { facts := [.payerFailedToWithholdUnderS215, .payerPaidTaxUnderS215_6] } = false := by
+  decide
+
+theorem cond_intl_215_6B_no_withholding_failure_fails :
+    evalRuleIntlCond rule_ITA_215_6B
+      { facts := [.payeeIsNonResident, .payerPaidTaxUnderS215_6] } = false := by
+  decide
+
+theorem cond_intl_215_6B_unpaid_tax_fails :
+    evalRuleIntlCond rule_ITA_215_6B
+      { facts := [.payeeIsNonResident, .payerFailedToWithholdUnderS215] } = false := by
   decide
 
 -- 13. ITA-216-1 (s. 216(1)): Elective Part I return on rent / timber royalties (24m or 6m with s. 216(4))
