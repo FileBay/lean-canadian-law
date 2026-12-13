@@ -62,9 +62,11 @@ semantic/reports/pilot-run.json.
 - `ruleFormula` maps a rule with no formula to the literal 0.
   Silent convention, recorded in CaLaw/Semantics/Conditions.lean.
   Not used by this pilot's rule, which carries a formula.
-- `Amount` has no denominator invariant: with den = 0,
-  `amountEq` equates any two amounts (proved by decide in
-  CaLaw/Semantics/Amounts.lean). The adapter therefore declares
+- `Amount` has no denominator invariant: when both amounts
+  have den = 0, both cross products are 0, so `amountEq`
+  equates any two such amounts (proved by decide in
+  CaLaw/Semantics/Amounts.lean). With den = 0 on only one
+  side, the equation does not collapse in general. The adapter therefore declares
   den > 0 as a restriction. Every amount in this formula
   satisfies it.
 - This repository has no Taxpayer structure and no boolean Cond
