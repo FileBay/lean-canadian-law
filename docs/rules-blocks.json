@@ -2878,6 +2878,21 @@
             "provisions outside the closure",
             "versions after the pinned date"
           ]
+        },
+        {
+          "layer": "cross-family-judge",
+          "who": "lawyer agent, blind bilingual (EN/FR) audit, Google Gemini (google/gemini-4-neon; contributed run, djennings016)",
+          "date": "2026-12-13",
+          "sourceVersion": "Canada Pension Plan (C-8), Justice Canada XML (lims:pit-date 2024-12-17, lims:current-date 2026-10-19), English and French",
+          "scope": "19 of 19 rules, 152 of 152 fields (kind, actor, statement, conditions, amounts, formula, overrides, defLinks), full EN and FR bilingual pass (R. v. Daoust), each non-ok verdict mechanically verified as a contiguous verbatim substring of the official EN/FR XML packet (0 anchor failures)",
+          "found": "13 of 19 rules right on all 8 fields (146 ok, 0 wrong, 0 missing, 6 contestable of 152 fields; 0 anchor failures). Contestable (6): amounts x3 (CPP-72-A, CPP-72-B, CPP-74-2-B omit the 12-month retroactivity limit from amounts); overrides x3 (CPP-73-2 saving uses exception -> 73(1); CPP-75-2-A and CPP-75-2-B rebuttable presumptions carry overrides: [] rather than deeming). Bilingual pass (19/19): 19 agree, 0 diverge-shared-meaning, 0 diverge-escalate. No Lean files or rule encodings were modified by this run.",
+          "artifact": "verifications/cpp-survivor-death-payment/google-gemini-4-neon-2026-12-13.md and verifications/cpp-survivor-death-payment/google-gemini-4-neon-2026-12-13.json",
+          "notChecked": [
+            "Canada Pension Plan Regulations (prescribed persons, bodies, time interval, and prescribed amount under ss. 60(4) and 71(2))",
+            "Case law and Social Security Tribunal decisions on \"reasonable inquiries\", decision-making responsibility, and conjugal cohabitation",
+            "Provisions outside the closure: s. 42(1)-(2) definitions, s. 44(1)(d) entitlement, s. 55.1 credit splitting, s. 62 payment limit, and repealed s. 2(1) spouse definition",
+            "Versions after the pinned Justice Canada XML date (lims:pit-date 2024-12-17, lims:current-date 2026-10-19)"
+          ]
         }
       ],
       "comparators": "not-applicable",
