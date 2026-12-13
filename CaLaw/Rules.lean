@@ -883,6 +883,94 @@ structure BenefitClaimant where
       under Part II. Which Part II rules make it payable stays inside
       this status. -/
   applicantIsPersonOrAgencyToWhomChildBenefitWouldBePayable : Bool := false
+  /-- Calendar year of the month the cpp-survivor-death-entitlement
+      condition is about (a benefit month, a division, or a death).
+      `0` means unset, not year 0. -/
+  eventYear : Nat := 0
+  /-- Whole years of base contributions counted by s. 44(3)(b). -/
+  baseContributionYears : Nat := 0
+  /-- The contributor is dead. -/
+  contributorDeceased : Bool := false
+  /-- s. 42(1) "survivor". Marriage or common-law partnership at death
+      stays inside this status. -/
+  isSurvivor : Bool := false
+  /-- s. 42(1) "survivor with dependent children", including the
+      prescribed meaning of "wholly or substantially". -/
+  isSurvivorWithDependentChildren : Bool := false
+  /-- Had reached 35 at the contributor's death (s. 44(1)(d)(i)(B)(I)). -/
+  reached35AtContributorsDeath : Bool := false
+  /-- Was a survivor with dependent children at the contributor's death. -/
+  wasSurvivorWithDependentChildrenAtContributorsDeath : Bool := false
+  /-- s. 42(2) disability test (CPP-42-2). The severe-and-prolonged
+      criteria stay inside this status. -/
+  isDisabled : Bool := false
+  /-- Deemed, including under s. 44(3), to have made base contributions
+      for at least the minimum qualifying period. -/
+  baseContributionsForMinimumQualifyingPeriod : Bool := false
+  /-- s. 42(1) "orphan". -/
+  isOrphan : Bool := false
+  /-- s. 44(3)(a): at least one third of the contributory-period years,
+      excluding post-65 months at or under the basic exemption, and in
+      no case fewer than three years. The year arithmetic stays inside
+      this status. -/
+  meetsOneThirdMinimumQualifyingPeriod : Bool := false
+  /-- Minister is informed and satisfied of the conviction s. 44.1 names. -/
+  ministerInformedAndSatisfiedOfConviction : Bool := false
+  /-- Convicted of first or second degree murder or manslaughter of the
+      contributor. Criminal Code s. 231 and the manslaughter offence
+      stay inside this status (ss. 44.1(6) and (7)). -/
+  convictedOfMurderOrManslaughterOfContributor : Bool := false
+  /-- Would have been entitled to the death benefit under s. 71. -/
+  wouldHaveBeenEntitledToDeathBenefitUnder71 : Bool := false
+  /-- Received an adult sentence for that murder or manslaughter. -/
+  receivedAdultSentenceForThatOffence : Bool := false
+  claimingSurvivorsPension : Bool := false
+  claimingDeathBenefit : Bool := false
+  claimingOrphansBenefit : Bool := false
+  /-- s. 44.1(2): conviction reversed, charges withdrawn, or proceedings
+      stayed and not recommenced, and all appeal rights exhausted. -/
+  convictionReversedWithdrawnOrStayedAndAppealsExhausted : Bool := false
+  /-- s. 44.1(3): convicted outside Canada of an equivalent offence. -/
+  convictedOutsideCanadaOfEquivalentOffence : Bool := false
+  /-- s. 44.1(4): Minister is subsequently informed and satisfied. -/
+  ministerSubsequentlyInformedAndSatisfiedOfConviction : Bool := false
+  /-- Received a pension or benefit referred to in s. 44.1. -/
+  receivedPensionOrBenefitUnder44_1 : Bool := false
+  /-- s. 44.1(5): Minister is informed of the conviction, whenever that is. -/
+  ministerInformedOfConviction : Bool := false
+  convictedOfManslaughter : Bool := false
+  /-- Released on a probation order under Criminal Code s. 731(1)(a).
+      The prescribed conditions of the order stay inside this status. -/
+  releasedOnProbationUnder731_1_a : Bool := false
+  /-- A division of unadjusted pensionable earnings under s. 55.1(1)(b)
+      between the contributor and the individual. The credit-split
+      provisions are cpp-adjustments-admin. -/
+  divisionUnderParagraph55_1_1_b : Bool := false
+  /-- At the contributor's death, had cohabited in a new conjugal
+      relationship for a continuous period of at least one year. -/
+  cohabitedInNewConjugalRelationshipForAtLeastOneYearAtDeath : Bool := false
+  remarriedWhenNoSurvivorsPensionPayable : Bool := false
+  survivorsPensionBeingPaid : Bool := false
+  remarried : Bool := false
+  laterSpouseDiedAndPensionWouldBePayableOnApplication : Bool := false
+  survivorsPensionDiscontinuedUnder63_2 : Bool := false
+  marriageTerminatedOtherThanByDeath : Bool := false
+  discontinuedPensionAgainPayable : Bool := false
+  moreThanOneSurvivorsPensionWouldBePayableConcurrently : Bool := false
+  contributorDiedWithinOneYearAfterMarriage : Bool := false
+  /-- s. 63(7): the Minister is not satisfied the contributor could
+      expect to survive at least one year after the marriage. -/
+  ministerNotSatisfiedOfOneYearLifeExpectancy : Bool := false
+  /-- s. 63(7.1): the two cohabitation periods aggregate to at least one year. -/
+  aggregateCohabitationAtLeastOneYear : Bool := false
+  applicationUnder63_3PendingOn63_1ComingIntoForce : Bool := false
+  marriageTerminatedBefore63_1ComingIntoForce : Bool := false
+  survivorsPensionPayableUnder63_1 : Bool := false
+  remarriedAfter63_1ComingIntoForce : Bool := false
+  pensionWouldHaveBeenPayableButFor63_1 : Bool := false
+  pensionDiscontinuedUnder63_2Before63_1 : Bool := false
+  notPaidSurvivorsPensionWhen63_1ComesIntoForce : Bool := false
+  applicationUnder63_1_2Approved : Bool := false
   deriving DecidableEq, Repr
 
 /-- Named typed yes-or-no facts over `BenefitClaimant` (no string atoms).
@@ -925,6 +1013,51 @@ inductive BenefitFact where
   | disabledContributorsChildBenefitPayable
   | applicantIsDisabledContributorsChild
   | applicantIsPersonOrAgencyToWhomChildBenefitWouldBePayable
+  -- cpp-survivor-death-entitlement (claim #943). Additive only.
+  | contributorDeceased
+  | isSurvivor
+  | isSurvivorWithDependentChildren
+  | reached35AtContributorsDeath
+  | wasSurvivorWithDependentChildrenAtContributorsDeath
+  | isDisabled
+  | baseContributionsForMinimumQualifyingPeriod
+  | isOrphan
+  | meetsOneThirdMinimumQualifyingPeriod
+  | ministerInformedAndSatisfiedOfConviction
+  | convictedOfMurderOrManslaughterOfContributor
+  | wouldHaveBeenEntitledToDeathBenefitUnder71
+  | receivedAdultSentenceForThatOffence
+  | claimingSurvivorsPension
+  | claimingDeathBenefit
+  | claimingOrphansBenefit
+  | convictionReversedWithdrawnOrStayedAndAppealsExhausted
+  | convictedOutsideCanadaOfEquivalentOffence
+  | ministerSubsequentlyInformedAndSatisfiedOfConviction
+  | receivedPensionOrBenefitUnder44_1
+  | ministerInformedOfConviction
+  | convictedOfManslaughter
+  | releasedOnProbationUnder731_1_a
+  | divisionUnderParagraph55_1_1_b
+  | cohabitedInNewConjugalRelationshipForAtLeastOneYearAtDeath
+  | remarriedWhenNoSurvivorsPensionPayable
+  | survivorsPensionBeingPaid
+  | remarried
+  | laterSpouseDiedAndPensionWouldBePayableOnApplication
+  | survivorsPensionDiscontinuedUnder63_2
+  | marriageTerminatedOtherThanByDeath
+  | discontinuedPensionAgainPayable
+  | moreThanOneSurvivorsPensionWouldBePayableConcurrently
+  | contributorDiedWithinOneYearAfterMarriage
+  | ministerNotSatisfiedOfOneYearLifeExpectancy
+  | aggregateCohabitationAtLeastOneYear
+  | applicationUnder63_3PendingOn63_1ComingIntoForce
+  | marriageTerminatedBefore63_1ComingIntoForce
+  | survivorsPensionPayableUnder63_1
+  | remarriedAfter63_1ComingIntoForce
+  | pensionWouldHaveBeenPayableButFor63_1
+  | pensionDiscontinuedUnder63_2Before63_1
+  | notPaidSurvivorsPensionWhen63_1ComesIntoForce
+  | applicationUnder63_1_2Approved
   deriving DecidableEq, Repr
 
 /-- Whether a named federal-benefit fact holds of a `BenefitClaimant`. -/
@@ -966,6 +1099,67 @@ def benefitFactHolds (c : BenefitClaimant) : BenefitFact → Bool
   | .applicantIsDisabledContributorsChild => c.applicantIsDisabledContributorsChild
   | .applicantIsPersonOrAgencyToWhomChildBenefitWouldBePayable =>
       c.applicantIsPersonOrAgencyToWhomChildBenefitWouldBePayable
+  | .contributorDeceased => c.contributorDeceased
+  | .isSurvivor => c.isSurvivor
+  | .isSurvivorWithDependentChildren => c.isSurvivorWithDependentChildren
+  | .reached35AtContributorsDeath => c.reached35AtContributorsDeath
+  | .wasSurvivorWithDependentChildrenAtContributorsDeath =>
+      c.wasSurvivorWithDependentChildrenAtContributorsDeath
+  | .isDisabled => c.isDisabled
+  | .baseContributionsForMinimumQualifyingPeriod =>
+      c.baseContributionsForMinimumQualifyingPeriod
+  | .isOrphan => c.isOrphan
+  | .meetsOneThirdMinimumQualifyingPeriod => c.meetsOneThirdMinimumQualifyingPeriod
+  | .ministerInformedAndSatisfiedOfConviction =>
+      c.ministerInformedAndSatisfiedOfConviction
+  | .convictedOfMurderOrManslaughterOfContributor =>
+      c.convictedOfMurderOrManslaughterOfContributor
+  | .wouldHaveBeenEntitledToDeathBenefitUnder71 =>
+      c.wouldHaveBeenEntitledToDeathBenefitUnder71
+  | .receivedAdultSentenceForThatOffence => c.receivedAdultSentenceForThatOffence
+  | .claimingSurvivorsPension => c.claimingSurvivorsPension
+  | .claimingDeathBenefit => c.claimingDeathBenefit
+  | .claimingOrphansBenefit => c.claimingOrphansBenefit
+  | .convictionReversedWithdrawnOrStayedAndAppealsExhausted =>
+      c.convictionReversedWithdrawnOrStayedAndAppealsExhausted
+  | .convictedOutsideCanadaOfEquivalentOffence =>
+      c.convictedOutsideCanadaOfEquivalentOffence
+  | .ministerSubsequentlyInformedAndSatisfiedOfConviction =>
+      c.ministerSubsequentlyInformedAndSatisfiedOfConviction
+  | .receivedPensionOrBenefitUnder44_1 => c.receivedPensionOrBenefitUnder44_1
+  | .ministerInformedOfConviction => c.ministerInformedOfConviction
+  | .convictedOfManslaughter => c.convictedOfManslaughter
+  | .releasedOnProbationUnder731_1_a => c.releasedOnProbationUnder731_1_a
+  | .divisionUnderParagraph55_1_1_b => c.divisionUnderParagraph55_1_1_b
+  | .cohabitedInNewConjugalRelationshipForAtLeastOneYearAtDeath =>
+      c.cohabitedInNewConjugalRelationshipForAtLeastOneYearAtDeath
+  | .remarriedWhenNoSurvivorsPensionPayable => c.remarriedWhenNoSurvivorsPensionPayable
+  | .survivorsPensionBeingPaid => c.survivorsPensionBeingPaid
+  | .remarried => c.remarried
+  | .laterSpouseDiedAndPensionWouldBePayableOnApplication =>
+      c.laterSpouseDiedAndPensionWouldBePayableOnApplication
+  | .survivorsPensionDiscontinuedUnder63_2 => c.survivorsPensionDiscontinuedUnder63_2
+  | .marriageTerminatedOtherThanByDeath => c.marriageTerminatedOtherThanByDeath
+  | .discontinuedPensionAgainPayable => c.discontinuedPensionAgainPayable
+  | .moreThanOneSurvivorsPensionWouldBePayableConcurrently =>
+      c.moreThanOneSurvivorsPensionWouldBePayableConcurrently
+  | .contributorDiedWithinOneYearAfterMarriage =>
+      c.contributorDiedWithinOneYearAfterMarriage
+  | .ministerNotSatisfiedOfOneYearLifeExpectancy =>
+      c.ministerNotSatisfiedOfOneYearLifeExpectancy
+  | .aggregateCohabitationAtLeastOneYear => c.aggregateCohabitationAtLeastOneYear
+  | .applicationUnder63_3PendingOn63_1ComingIntoForce =>
+      c.applicationUnder63_3PendingOn63_1ComingIntoForce
+  | .marriageTerminatedBefore63_1ComingIntoForce =>
+      c.marriageTerminatedBefore63_1ComingIntoForce
+  | .survivorsPensionPayableUnder63_1 => c.survivorsPensionPayableUnder63_1
+  | .remarriedAfter63_1ComingIntoForce => c.remarriedAfter63_1ComingIntoForce
+  | .pensionWouldHaveBeenPayableButFor63_1 => c.pensionWouldHaveBeenPayableButFor63_1
+  | .pensionDiscontinuedUnder63_2Before63_1 =>
+      c.pensionDiscontinuedUnder63_2Before63_1
+  | .notPaidSurvivorsPensionWhen63_1ComesIntoForce =>
+      c.notPaidSurvivorsPensionWhen63_1ComesIntoForce
+  | .applicationUnder63_1_2Approved => c.applicationUnder63_1_2Approved
 
 /-- A typed condition over a `BenefitClaimant`, mirroring `Cond` for
     `Taxpayer`. No string atoms: leaves are typed `BenefitFact` values
@@ -987,6 +1181,15 @@ inductive BenefitCond where
   | daysAfterNoticeAtMost : Nat → BenefitCond
   | twoThirdsProvincesAndPopulationConsent : BenefitCond
   | deemedDisabledYearAtLeast : Nat → BenefitCond
+  /-- cpp-survivor-death-entitlement: `eventYear` is at least `n`.
+      An unset year (`0`) does not satisfy it. -/
+  | eventYearAtLeast : Nat → BenefitCond
+  /-- cpp-survivor-death-entitlement: `eventYear` is below `n`.
+      An unset year (`0`) does not satisfy it. -/
+  | eventYearBelow : Nat → BenefitCond
+  /-- cpp-survivor-death-entitlement: s. 44(3)(b) base-contribution
+      years are at least `n`. -/
+  | baseContributionYearsAtLeast : Nat → BenefitCond
   | and : BenefitCond → BenefitCond → BenefitCond
   | or : BenefitCond → BenefitCond → BenefitCond
   | not : BenefitCond → BenefitCond
@@ -1009,9 +1212,32 @@ def evalBenefitCond (c : BenefitClaimant) : BenefitCond → Bool
       0 < c.includedPopulation &&
       2 * c.includedPopulation ≤ 3 * c.consentingPopulation
   | .deemedDisabledYearAtLeast n => 0 < c.deemedDisabledYear && n ≤ c.deemedDisabledYear
+  | .eventYearAtLeast n => 0 < c.eventYear && n ≤ c.eventYear
+  | .eventYearBelow n => 0 < c.eventYear && c.eventYear < n
+  | .baseContributionYearsAtLeast n => n ≤ c.baseContributionYears
   | .and a b => evalBenefitCond c a && evalBenefitCond c b
   | .or a b => evalBenefitCond c a || evalBenefitCond c b
   | .not a => !evalBenefitCond c a
+set_option maxRecDepth 8192
+
+/-- A province of Canada, as a typed value. The property
+    slice (BIA s. 67(1)(b)) names the province where property
+    is situated and the province where the bankrupt resides
+    as two separate values of this type, so the two can
+    differ. -/
+inductive Province where
+  | alberta
+  | britishColumbia
+  | manitoba
+  | newBrunswick
+  | newfoundlandAndLabrador
+  | novaScotia
+  | ontario
+  | princeEdwardIsland
+  | quebec
+  | saskatchewan
+  deriving DecidableEq, Repr
+
 /-- One insolvency matter the surplus-income conditions are
     predicates over: the event that fixes the date of the
     bankruptcy, the amount asked about, and the acts and
@@ -1048,7 +1274,38 @@ def evalBenefitCond (c : BenefitClaimant) : BenefitCond → Bool
     no number is prescribed and the statutory number in the
     condition is used. `prescribedDaysForAutomaticRevival`
     is the separate prescribed number for the revival period
-    in that subsection, or 0 when the statutory number is used. -/
+    in that subsection, or 0 when the statutory number is used.
+    The fields after `inspectorsHaveApprovedConsumerProposal`
+    are the property slice (ss. 67, 95 and 96, machinery
+    issue #885). They default, so a matter literal written
+    for an earlier slice still elaborates. `propertySitus`
+    and `debtorResidence` are the two provinces s. 67(1)(b)
+    names, kept apart: neither is read off the other, and
+    the applicable provincial exemption is its own fact
+    (`propertyExemptUnderApplicableProvincialLaw`), never
+    inferred from the two provinces matching.
+    `transferMonthsBeforeInitialBankruptcyEvent` is whole
+    months from a transfer to the date of the initial
+    bankruptcy event, counted up: a transfer on the day
+    exactly n months before that date counts n, and a
+    transfer one day earlier counts n + 1, so a period that
+    runs from n months before that date includes the first
+    day and excludes the day before it. A transfer that is
+    not before that date carries
+    `transferOnOrAfterInitialEventOnOrBeforeBankruptcy`
+    instead when it falls in the segment from that date to
+    the date of the bankruptcy. The two flags are separate
+    inputs; neither is computed from the other.
+    `contributionMonthsBeforeDateOfBankruptcy` is counted
+    the same way, from a contribution to the date of the
+    bankruptcy, with `contributionBeforeDateOfBankruptcy`
+    marking that the contribution is before that date at
+    all. `considerationValue` and `fairMarketValue` are
+    whole dollars, kept apart: what the debtor received
+    and what the property or services were worth.
+    Insolvency at the transfer, insolvency caused by the
+    transfer, and intent to defraud, defeat or delay a
+    creditor are three separate facts. -/
 structure InsolvencyMatter where
   daysAfterTrusteeInformedCreditor : Nat
   daysAfterThirtyDayPeriodEnds : Nat
@@ -1142,6 +1399,60 @@ structure InsolvencyMatter where
   refusedOrNeglectedCounsellingUnder66_13_2_b : Bool := false
   thereAreInspectors : Bool := false
   inspectorsHaveApprovedConsumerProposal : Bool := false
+  propertySitus : Option Province := none
+  debtorResidence : Option Province := none
+  personIsBankrupt : Bool := false
+  propertyHeldInTrustForAnotherPerson : Bool := false
+  propertyExemptUnderApplicableProvincialLaw : Bool := false
+  paymentIsGstCreditPayment : Bool := false
+  paymentMadeToBankruptInPrescribedCircumstances : Bool := false
+  paymentNotPropertyUnder67_1_a_or_b : Bool := false
+  paymentIsPrescribedEssentialNeedsPayment : Bool := false
+  propertyInRegisteredOrPrescribedPlan : Bool := false
+  propertyOfBankruptAtBankruptcyOrAcquiredBeforeDischarge : Bool := false
+  includesIncomeTaxRefundForYearOfBankruptcy : Bool := false
+  portionNotSubjectToOperationOfAct : Bool := false
+  bankruptIsJudgmentDebtorNamedInFoaeaGarnisheeSummons : Bool := false
+  moneyGarnishablePayableToBankruptUnderSummons : Bool := false
+  powerExercisableByBankruptForOwnBenefitOverProperty : Bool := false
+  statutoryProvisionDeemsPropertyHeldInTrustForHerMajesty : Bool := false
+  propertyWouldNotBeRegardedAsHeldInTrustAbsentDeemingProvision : Bool := false
+  amountsDeemedHeldInTrustUnderFederalProvisionOrQualifyingProvincialLaw : Bool := false
+  provincialLawImposesTaxSimilarToIncomeTaxActTax : Bool := false
+  amountsOfSameNatureAsIta227_4 : Bool := false
+  provinceProvidesComprehensivePensionPlan : Bool := false
+  provincialLawEstablishesProvincialPensionPlan : Bool := false
+  amountsOfSameNatureAsCpp23_3Or4 : Bool := false
+  actByInsolventPerson : Bool := false
+  actInFavourOfArmsLengthCreditorOrPersonInTrustForCreditor : Bool := false
+  actInFavourOfNonArmsLengthCreditorOrPersonInTrustForCreditor : Bool := false
+  actWithViewToGivingCreditorPreferenceOverAnother : Bool := false
+  actHasEffectOfGivingCreditorPreferenceOverAnother : Bool := false
+  actIsReferredToIn95_1_a : Bool := false
+  noEvidenceToContraryOnPreference : Bool := false
+  actIsMarginDepositOrEligibleFinancialContractCollateralTransfer : Bool := false
+  bodyActsAsIntermediaryForClearingMembersInSecuritiesTransactions : Bool := false
+  personInBusinessOfEffectingSecuritiesTransactions : Bool := false
+  personUsesClearingHouseAsIntermediary : Bool := false
+  personIsSuretyOrGuarantorForDebtDueToCreditor : Bool := false
+  paymentDepositOrTransferToClearingHouseUnderItsRules : Bool := false
+  depositToAssureOrFulfilClearingMemberObligationsInSecuritiesTransactions : Bool := false
+  trusteeAppliesUnderSection96 : Bool := false
+  transactionIsTransferAtUndervalue : Bool := false
+  transferMeets96_1_aOr96_1_b : Bool := false
+  partyDealtAtArmsLengthWithDebtor : Bool := false
+  debtorInsolventAtTimeOfTransfer : Bool := false
+  debtorRenderedInsolventByTransfer : Bool := false
+  debtorIntendedToDefraudDefeatOrDelayCreditor : Bool := false
+  personNotDealingAtArmsLengthWithPartyToTransfer : Bool := false
+  personReceivesOrCausesBenefitByReasonOfTransfer : Bool := false
+  transferMonthsBeforeInitialBankruptcyEvent : Nat := 0
+  transferBeforeInitialBankruptcyEvent : Bool := false
+  transferOnOrAfterInitialEventOnOrBeforeBankruptcy : Bool := false
+  contributionMonthsBeforeDateOfBankruptcy : Nat := 0
+  contributionBeforeDateOfBankruptcy : Bool := false
+  considerationValue : Nat := 0
+  fairMarketValue : Nat := 0
   deriving DecidableEq, Repr
 
 /-- A named yes-or-no fact about an insolvency matter.
@@ -1149,8 +1460,9 @@ structure InsolvencyMatter where
     The constructors from `individualBankrupt` on are the
     discharge slice. The constructors from
     `consumerDebtorIsBankrupt` on are the consumer-proposal
-    slice. A leaf is one of these constructors, never a
-    string. -/
+    slice. The constructors from `personIsBankrupt` on are
+    the property slice (ss. 67, 95 and 96). A leaf is one
+    of these constructors, never a string. -/
 inductive InsolvencyFact where
   | bankruptcyOrderGranted
   | assignmentFiled
@@ -1233,6 +1545,51 @@ inductive InsolvencyFact where
   | refusedOrNeglectedCounsellingUnder66_13_2_b
   | thereAreInspectors
   | inspectorsHaveApprovedConsumerProposal
+  | personIsBankrupt
+  | propertyHeldInTrustForAnotherPerson
+  | propertyExemptUnderApplicableProvincialLaw
+  | paymentIsGstCreditPayment
+  | paymentMadeToBankruptInPrescribedCircumstances
+  | paymentNotPropertyUnder67_1_a_or_b
+  | paymentIsPrescribedEssentialNeedsPayment
+  | propertyInRegisteredOrPrescribedPlan
+  | propertyOfBankruptAtBankruptcyOrAcquiredBeforeDischarge
+  | includesIncomeTaxRefundForYearOfBankruptcy
+  | portionNotSubjectToOperationOfAct
+  | bankruptIsJudgmentDebtorNamedInFoaeaGarnisheeSummons
+  | moneyGarnishablePayableToBankruptUnderSummons
+  | powerExercisableByBankruptForOwnBenefitOverProperty
+  | statutoryProvisionDeemsPropertyHeldInTrustForHerMajesty
+  | propertyWouldNotBeRegardedAsHeldInTrustAbsentDeemingProvision
+  | amountsDeemedHeldInTrustUnderFederalProvisionOrQualifyingProvincialLaw
+  | provincialLawImposesTaxSimilarToIncomeTaxActTax
+  | amountsOfSameNatureAsIta227_4
+  | provinceProvidesComprehensivePensionPlan
+  | provincialLawEstablishesProvincialPensionPlan
+  | amountsOfSameNatureAsCpp23_3Or4
+  | actByInsolventPerson
+  | actInFavourOfArmsLengthCreditorOrPersonInTrustForCreditor
+  | actInFavourOfNonArmsLengthCreditorOrPersonInTrustForCreditor
+  | actWithViewToGivingCreditorPreferenceOverAnother
+  | actHasEffectOfGivingCreditorPreferenceOverAnother
+  | actIsReferredToIn95_1_a
+  | noEvidenceToContraryOnPreference
+  | actIsMarginDepositOrEligibleFinancialContractCollateralTransfer
+  | bodyActsAsIntermediaryForClearingMembersInSecuritiesTransactions
+  | personInBusinessOfEffectingSecuritiesTransactions
+  | personUsesClearingHouseAsIntermediary
+  | personIsSuretyOrGuarantorForDebtDueToCreditor
+  | paymentDepositOrTransferToClearingHouseUnderItsRules
+  | depositToAssureOrFulfilClearingMemberObligationsInSecuritiesTransactions
+  | trusteeAppliesUnderSection96
+  | transactionIsTransferAtUndervalue
+  | transferMeets96_1_aOr96_1_b
+  | partyDealtAtArmsLengthWithDebtor
+  | debtorInsolventAtTimeOfTransfer
+  | debtorRenderedInsolventByTransfer
+  | debtorIntendedToDefraudDefeatOrDelayCreditor
+  | personNotDealingAtArmsLengthWithPartyToTransfer
+  | personReceivesOrCausesBenefitByReasonOfTransfer
   deriving DecidableEq, Repr
 
 /-- Whether a named insolvency fact holds of a matter. -/
@@ -1349,6 +1706,51 @@ def insolvencyFactHolds (m : InsolvencyMatter) : InsolvencyFact → Bool
   | .thereAreInspectors => m.thereAreInspectors
   | .inspectorsHaveApprovedConsumerProposal =>
       m.inspectorsHaveApprovedConsumerProposal
+  | .personIsBankrupt => m.personIsBankrupt
+  | .propertyHeldInTrustForAnotherPerson => m.propertyHeldInTrustForAnotherPerson
+  | .propertyExemptUnderApplicableProvincialLaw => m.propertyExemptUnderApplicableProvincialLaw
+  | .paymentIsGstCreditPayment => m.paymentIsGstCreditPayment
+  | .paymentMadeToBankruptInPrescribedCircumstances => m.paymentMadeToBankruptInPrescribedCircumstances
+  | .paymentNotPropertyUnder67_1_a_or_b => m.paymentNotPropertyUnder67_1_a_or_b
+  | .paymentIsPrescribedEssentialNeedsPayment => m.paymentIsPrescribedEssentialNeedsPayment
+  | .propertyInRegisteredOrPrescribedPlan => m.propertyInRegisteredOrPrescribedPlan
+  | .propertyOfBankruptAtBankruptcyOrAcquiredBeforeDischarge => m.propertyOfBankruptAtBankruptcyOrAcquiredBeforeDischarge
+  | .includesIncomeTaxRefundForYearOfBankruptcy => m.includesIncomeTaxRefundForYearOfBankruptcy
+  | .portionNotSubjectToOperationOfAct => m.portionNotSubjectToOperationOfAct
+  | .bankruptIsJudgmentDebtorNamedInFoaeaGarnisheeSummons => m.bankruptIsJudgmentDebtorNamedInFoaeaGarnisheeSummons
+  | .moneyGarnishablePayableToBankruptUnderSummons => m.moneyGarnishablePayableToBankruptUnderSummons
+  | .powerExercisableByBankruptForOwnBenefitOverProperty => m.powerExercisableByBankruptForOwnBenefitOverProperty
+  | .statutoryProvisionDeemsPropertyHeldInTrustForHerMajesty => m.statutoryProvisionDeemsPropertyHeldInTrustForHerMajesty
+  | .propertyWouldNotBeRegardedAsHeldInTrustAbsentDeemingProvision => m.propertyWouldNotBeRegardedAsHeldInTrustAbsentDeemingProvision
+  | .amountsDeemedHeldInTrustUnderFederalProvisionOrQualifyingProvincialLaw => m.amountsDeemedHeldInTrustUnderFederalProvisionOrQualifyingProvincialLaw
+  | .provincialLawImposesTaxSimilarToIncomeTaxActTax => m.provincialLawImposesTaxSimilarToIncomeTaxActTax
+  | .amountsOfSameNatureAsIta227_4 => m.amountsOfSameNatureAsIta227_4
+  | .provinceProvidesComprehensivePensionPlan => m.provinceProvidesComprehensivePensionPlan
+  | .provincialLawEstablishesProvincialPensionPlan => m.provincialLawEstablishesProvincialPensionPlan
+  | .amountsOfSameNatureAsCpp23_3Or4 => m.amountsOfSameNatureAsCpp23_3Or4
+  | .actByInsolventPerson => m.actByInsolventPerson
+  | .actInFavourOfArmsLengthCreditorOrPersonInTrustForCreditor => m.actInFavourOfArmsLengthCreditorOrPersonInTrustForCreditor
+  | .actInFavourOfNonArmsLengthCreditorOrPersonInTrustForCreditor => m.actInFavourOfNonArmsLengthCreditorOrPersonInTrustForCreditor
+  | .actWithViewToGivingCreditorPreferenceOverAnother => m.actWithViewToGivingCreditorPreferenceOverAnother
+  | .actHasEffectOfGivingCreditorPreferenceOverAnother => m.actHasEffectOfGivingCreditorPreferenceOverAnother
+  | .actIsReferredToIn95_1_a => m.actIsReferredToIn95_1_a
+  | .noEvidenceToContraryOnPreference => m.noEvidenceToContraryOnPreference
+  | .actIsMarginDepositOrEligibleFinancialContractCollateralTransfer => m.actIsMarginDepositOrEligibleFinancialContractCollateralTransfer
+  | .bodyActsAsIntermediaryForClearingMembersInSecuritiesTransactions => m.bodyActsAsIntermediaryForClearingMembersInSecuritiesTransactions
+  | .personInBusinessOfEffectingSecuritiesTransactions => m.personInBusinessOfEffectingSecuritiesTransactions
+  | .personUsesClearingHouseAsIntermediary => m.personUsesClearingHouseAsIntermediary
+  | .personIsSuretyOrGuarantorForDebtDueToCreditor => m.personIsSuretyOrGuarantorForDebtDueToCreditor
+  | .paymentDepositOrTransferToClearingHouseUnderItsRules => m.paymentDepositOrTransferToClearingHouseUnderItsRules
+  | .depositToAssureOrFulfilClearingMemberObligationsInSecuritiesTransactions => m.depositToAssureOrFulfilClearingMemberObligationsInSecuritiesTransactions
+  | .trusteeAppliesUnderSection96 => m.trusteeAppliesUnderSection96
+  | .transactionIsTransferAtUndervalue => m.transactionIsTransferAtUndervalue
+  | .transferMeets96_1_aOr96_1_b => m.transferMeets96_1_aOr96_1_b
+  | .partyDealtAtArmsLengthWithDebtor => m.partyDealtAtArmsLengthWithDebtor
+  | .debtorInsolventAtTimeOfTransfer => m.debtorInsolventAtTimeOfTransfer
+  | .debtorRenderedInsolventByTransfer => m.debtorRenderedInsolventByTransfer
+  | .debtorIntendedToDefraudDefeatOrDelayCreditor => m.debtorIntendedToDefraudDefeatOrDelayCreditor
+  | .personNotDealingAtArmsLengthWithPartyToTransfer => m.personNotDealingAtArmsLengthWithPartyToTransfer
+  | .personReceivesOrCausesBenefitByReasonOfTransfer => m.personReceivesOrCausesBenefitByReasonOfTransfer
 
 /-- A typed insolvency condition. `withinDaysAfterTrusteeInformed n`
     holds when the act is on a day that is after the day the
@@ -1389,7 +1791,28 @@ def insolvencyFactHolds (m : InsolvencyMatter) : InsolvencyFact → Bool
     when at least the operative number of days have passed
     after that day (`days ≥ bound`): the bound is n unless
     `prescribedDaysForAutomaticRevival` is positive, in
-    which case that number replaces n. There is no string atom. -/
+    which case that number replaces n.
+    The property-slice leaves sit beside those, and they
+    do not change them. `propertySituatedInDebtorsResidenceProvince`
+    holds when a situs and a residence are both recorded
+    and they are the same province; it says nothing about
+    exemption, which is the separate fact
+    `propertyExemptUnderApplicableProvincialLaw`.
+    `transferWithinMonthsBeforeInitialEvent n` holds when
+    the transfer is in the segment from the date of the
+    initial bankruptcy event to the date of the bankruptcy,
+    or before that date by at most n of the counted months
+    (`months ≤ n`): n is the last month inside, and
+    n + 1 is outside. `transferMoreThanMonthsBeforeInitialEvent n`
+    holds when the transfer is before that date by more
+    than n counted months (`n < months`); the two together
+    carve out the years between the one-year and five-year
+    lines in s. 96(1)(b). `contributionWithinMonthsBeforeDateOfBankruptcy n`
+    is the same comparison counted to the date of the
+    bankruptcy. `considerationLessThanFairMarketValue`
+    holds when the consideration value is strictly below
+    the fair market value (`consideration < value`).
+    There is no string atom. -/
 inductive InsolvencyCond where
   | fact : InsolvencyFact → InsolvencyCond
   | withinDaysAfterTrusteeInformed : Nat → InsolvencyCond
@@ -1403,6 +1826,11 @@ inductive InsolvencyCond where
   | monthsSinceAnyPaymentDefaultAtLeast : Nat → InsolvencyCond
   | withinDaysAfterDeemedAnnulment : Nat → InsolvencyCond
   | daysSinceDeemedAnnulmentAtLeast : Nat → InsolvencyCond
+  | propertySituatedInDebtorsResidenceProvince : InsolvencyCond
+  | transferWithinMonthsBeforeInitialEvent : Nat → InsolvencyCond
+  | transferMoreThanMonthsBeforeInitialEvent : Nat → InsolvencyCond
+  | contributionWithinMonthsBeforeDateOfBankruptcy : Nat → InsolvencyCond
+  | considerationLessThanFairMarketValue : InsolvencyCond
   | and : InsolvencyCond → InsolvencyCond → InsolvencyCond
   | or : InsolvencyCond → InsolvencyCond → InsolvencyCond
   | not : InsolvencyCond → InsolvencyCond
@@ -1444,9 +1872,129 @@ def evalInsolvencyCond (m : InsolvencyMatter) : InsolvencyCond → Bool
         if m.prescribedDaysForAutomaticRevival == 0 then n
         else m.prescribedDaysForAutomaticRevival
       bound ≤ m.daysSinceDeemedAnnulment
+  | .propertySituatedInDebtorsResidenceProvince =>
+      match m.propertySitus, m.debtorResidence with
+      | some p, some q => p == q
+      | _, _ => false
+  | .transferWithinMonthsBeforeInitialEvent n =>
+      m.transferOnOrAfterInitialEventOnOrBeforeBankruptcy
+        || (m.transferBeforeInitialBankruptcyEvent
+          && (m.transferMonthsBeforeInitialBankruptcyEvent ≤ n))
+  | .transferMoreThanMonthsBeforeInitialEvent n =>
+      m.transferBeforeInitialBankruptcyEvent
+        && (n < m.transferMonthsBeforeInitialBankruptcyEvent)
+  | .contributionWithinMonthsBeforeDateOfBankruptcy n =>
+      m.contributionBeforeDateOfBankruptcy
+        && (m.contributionMonthsBeforeDateOfBankruptcy ≤ n)
+  | .considerationLessThanFairMarketValue =>
+      m.considerationValue < m.fairMarketValue
   | .and a b => evalInsolvencyCond m a && evalInsolvencyCond m b
   | .or a b => evalInsolvencyCond m a || evalInsolvencyCond m b
   | .not a => !evalInsolvencyCond m a
+
+/-- The use a proof of claim is put to, under the Bankruptcy and
+    Insolvency Act (B-3), ss. 108 and 124. A proof admitted for
+    voting is not, by that admission alone, a proved claim that
+    shares in a distribution. This is the narrow claim module
+    of machinery issue #884 for block bia-claims-priorities. -/
+inductive ProofUse where
+  | voting
+  | distribution
+  deriving DecidableEq, Repr
+
+/-- Who makes a proof of claim, under s. 124(3): the creditor
+    itself, or a person the creditor authorizes. -/
+inductive ProofActor where
+  | creditor
+  | authorizedRepresentative
+  deriving DecidableEq, Repr
+
+/-- One proof-of-claim situation, typed for ss. 108 and 124.
+    `representativeStatesAuthority` and
+    `representativeStatesMeansOfKnowledge` are the two things
+    s. 124(3) requires an authorized person to state; they are
+    separate fields because either one can be missing alone.
+    Every field defaults, so a case literal names only the
+    facts it sets. -/
+structure ClaimProofCase where
+  proofUse : ProofUse := .voting
+  proofActor : ProofActor := .creditor
+  chairInDoubtAboutAdmission : Bool := false
+  proofAdmitted : Bool := false
+  claimProved : Bool := false
+  proofDeliveredToTrustee : Bool := false
+  proofInPrescribedForm : Bool := false
+  representativeStatesAuthority : Bool := false
+  representativeStatesMeansOfKnowledge : Bool := false
+  proofContainsStatementOfAccount : Bool := false
+  proofSpecifiesVouchersOrEvidence : Bool := false
+  deriving DecidableEq, Repr
+
+/-- A typed proof-of-claim condition, for ss. 108 and 124.
+    `proofDeliveredInPrescribedForm` holds when the proof was
+    delivered to the trustee and is in the prescribed form
+    (s. 124(2)). `representativeInformationStated` holds only
+    for an authorized representative who states both the
+    authority and the means of knowledge (s. 124(3)); a direct
+    proof by the creditor does not carry that predicate.
+    `representativeRequirementMet` is the s. 124(3) rule
+    itself: it holds for a direct proof, and for a
+    representative proof only when the representative
+    information is stated. `proofEvidenceComplete` holds when
+    the proof contains or refers to a statement of account and
+    specifies the vouchers or other evidence (s. 124(4)).
+    `entitledToDistribution` holds only when the claim is
+    proved and the use is distribution (s. 124(1)): a proof
+    admitted only for voting does not satisfy it. There is no
+    string atom. -/
+inductive ClaimProofCond where
+  | useIsVoting
+  | useIsDistribution
+  | actorIsCreditor
+  | actorIsAuthorizedRepresentative
+  | chairInDoubtAboutAdmission
+  | proofAdmitted
+  | claimProved
+  | proofDeliveredInPrescribedForm
+  | representativeInformationStated
+  | representativeRequirementMet
+  | proofEvidenceComplete
+  | entitledToDistribution
+  | and : ClaimProofCond → ClaimProofCond → ClaimProofCond
+  | or : ClaimProofCond → ClaimProofCond → ClaimProofCond
+  | not : ClaimProofCond → ClaimProofCond
+  deriving DecidableEq, Repr
+
+/-- Evaluate a typed proof-of-claim condition against a case. -/
+def evalClaimProofCond (c : ClaimProofCase) : ClaimProofCond → Bool
+  | .useIsVoting => c.proofUse == .voting
+  | .useIsDistribution => c.proofUse == .distribution
+  | .actorIsCreditor => c.proofActor == .creditor
+  | .actorIsAuthorizedRepresentative =>
+      c.proofActor == .authorizedRepresentative
+  | .chairInDoubtAboutAdmission => c.chairInDoubtAboutAdmission
+  | .proofAdmitted => c.proofAdmitted
+  | .claimProved => c.claimProved
+  | .proofDeliveredInPrescribedForm =>
+      c.proofDeliveredToTrustee && c.proofInPrescribedForm
+  | .representativeInformationStated =>
+      c.proofActor == .authorizedRepresentative
+        && c.representativeStatesAuthority
+        && c.representativeStatesMeansOfKnowledge
+  | .representativeRequirementMet =>
+      (c.proofActor == .creditor)
+        || (c.proofActor == .authorizedRepresentative
+          && c.representativeStatesAuthority
+          && c.representativeStatesMeansOfKnowledge)
+  | .proofEvidenceComplete =>
+      c.proofContainsStatementOfAccount
+        && c.proofSpecifiesVouchersOrEvidence
+  | .entitledToDistribution =>
+      c.claimProved && c.proofUse == .distribution
+  | .and a b => evalClaimProofCond c a && evalClaimProofCond c b
+  | .or a b => evalClaimProofCond c a || evalClaimProofCond c b
+  | .not a => !evalClaimProofCond c a
+
 /-- Statutory loss or carryover class under s. 111(1) of the Income Tax Act (I-3.3). -/
 inductive LossKind where
   | nonCapitalLoss          -- s. 111(1)(a): 20 preceding / 3 following
@@ -6909,6 +7457,7 @@ structure Rule where
   acbCond : Option AcbCond := none
   cgDispCond : Option CgDispCond := none
   oasPensionCond : Option OasPensionCond := none
+  claimProofCond : Option ClaimProofCond := none
   deriving DecidableEq, Repr
 
 /-- Evaluate a rule's typed `ogrCond` against an `OgrCase`; returns `false`
@@ -6916,6 +7465,14 @@ structure Rule where
 def evalRuleOgrCond (r : Rule) (c : OgrCase) : Bool :=
   match r.ogrCond with
   | some k => evalOgrCond c k
+  | none => false
+
+/-- Evaluate a rule's typed `claimProofCond` against a
+    `ClaimProofCase`; returns `false` when the rule has no
+    lifted `claimProofCond`. -/
+def evalRuleClaimProofCond (r : Rule) (c : ClaimProofCase) : Bool :=
+  match r.claimProofCond with
+  | some k => evalClaimProofCond c k
   | none => false
 
 /-- Evaluate a rule's typed `eiPremCond` against an `EiPremCase`; returns `false`
