@@ -2476,6 +2476,21 @@
             "provisions outside the closure",
             "versions after the pinned date"
           ]
+        },
+        {
+          "layer": "cross-family-judge",
+          "who": "independent lawyer agent, OpenAI Codex (gpt-6-luna)",
+          "date": "2026-12-12",
+          "sourceVersion": "Old Age Security Act (O-9), Justice Canada XML snapshot; lims:pit-date 2025-10-01, lims:lastAmendedDate 2025-10-01, lims:current-date 2025-10-14; English and French",
+          "scope": "All 31 rules and 248 fields; bilingual text, operative phrase coverage, override directions, definition closure, and gap calls; statement hash stmt-cbe338fd verified in main registry and claim issue #935.",
+          "found": "19 non-ok fields: 18 contestable (14 actor fields and the ss. 9(2) and 9(4) statement and override fields) plus 1 wrong (OASPAY-8-2 statement); 0 missing. That statement also retains an unresolved applicant-scope question, not counted as a separate field. It omitted a distinct French timing test: French “already attained 65 at receipt” may include receipt later on the 65th birthday, while English requires attaining 65 before the receipt day. The condition remains accurate for English; the bilingual divergence is recorded as a statement defect, separate from the applicant-class question. The finding is filed at issue #949. Remaining contestable calls include passive/impersonal payment actors and the force of ss. 9(2) and 9(4).",
+          "artifact": "verifications/oas-pension-payment/openai-codex-gpt-6-luna-2026-12-12.md and .json; timing addendum and isolated blind second reading: verifications/oas-pension-payment/timing-second-reading-2026-12-12.json",
+          "notChecked": [
+            "case law",
+            "guidance divergence",
+            "provisions outside the closure",
+            "versions after the pinned date"
+          ]
         }
       ],
       "comparators": "not-applicable",
