@@ -6282,6 +6282,459 @@ def evalAcbCond (c : AcbCase) : AcbCond → Bool
   | .and a b => evalAcbCond c a && evalAcbCond c b
   | .or a b => evalAcbCond c a || evalAcbCond c b
   | .not a => !evalAcbCond c a
+/-- Atomic statutory facts for `ita-capital-gains-dispositions` (Income Tax Act,
+    `I-3.3`, Division B, Subdivision c — ss. 38.1, 38.2, 39(2)–(13), 39.1,
+    40, 42, 43, 44, 44.1). Zero string atoms: numeric and date thresholds
+    live on `CgDispCase`. -/
+inductive CgDispFact where
+  -- ss. 38.1, 38.2
+  | propInFlowThroughShareClass
+  | listedRolloverApplies
+  | giftingArrOrS98_3OrNonArmLength
+  | transferorReceivesTaxpayerShares
+  | sharesListedOrMutualFundCorp
+  | entitledToAdvantageOnGift
+  | giftOfS38_a1OrA2Property
+  -- s. 39(2)-(13)
+  | fxFluctuationGainOrLoss
+  | s39_1Or1_1WouldApply
+  | ownCapitalStockTransaction
+  | foreignCurrencyDebtObligation
+  | becameParkedObligation
+  | holderNonArmLengthOrSigInterestNow
+  | priorHolderArmLengthNoSigInterest
+  | mainPurposeAvoidS39_2
+  | borrowingFromCreditorAffiliateOrPartnership
+  | loanRepaidInWholeOrPart
+  | electionFiledJointlyByListedPersons
+  | taxpayerIssuedDebtObligation
+  | repurchasedInOpenMarketNormalManner
+  | disposedCanadianSecurityInYear
+  | electsPrescribedFormInReturn39_4
+  | isMutualFundCorpOrTrust
+  | withinS39_5ParasABFG
+  | creditNotDeductedPrecedingYear
+  | taxpayerIsIndividual
+  | taxpayerIsTrust
+  | badDebtDeductionS20_4_2PriorYear
+  | amountReceivedOnAccountOfDebt
+  | paidUnderCorpDebtGuarantee
+  | paidToArmLengthPerson
+  | corpWasSbcAtBothParaCTimes
+  | repaymentOfDescribedAssistanceAfterDisp
+  -- s. 39.1
+  | s104_21DesignationByFlowThroughEntity
+  | acquiredByPartnershipAfterFeb22_1994Under97_2
+  | partnershipFiscalPeriodEndsInYear
+  | gainsFromPostFeb22_1994FteElectionOrAlloc
+  | ceasesToBeMemberShareholderOrBeneficiary
+  -- s. 40(1.01)-(2)
+  | giftOfNonQualifyingSecurityToQualifiedDonee
+  | exceptedGift
+  | claimInPrescribedFormWithReturn
+  | deemedGiftUnderS118_1_13BeforeYearEnd
+  | dispOfCdnResidentCorpSharesToCorp
+  | s84_1_2_31Or2_32ConditionsMet
+  | dispUnderQualifyingBusinessTransfer
+  | dispUnderQualifyingCoopConversion
+  | taxpayerIsCorporation
+  | propIsBondOrDebenture
+  | obligationIsExcludedPropForFaSurplus
+  | threePartiesRelatedUnder80_2j
+  | settlementIncludesOtherCommercialObligations
+  | computingFaExemptOrTaxableSurplus
+  | foreignAffiliateOfOtherTaxpayer
+  | chanceOrRightInLotteryOrPoolBettingS205
+  | controlledCorpControlledInYear
+  | prescribedCorpOrPlanShareOrSubstituted
+  -- s. 40(3)-(16)
+  | limitedPartnerOrAlwaysSpecifiedMember
+  | feb22_1994ExcludedInterestApplies
+  | memberOfProfessionalPartnershipAtPeriodEnd
+  | taxpayerIsGraduatedRateEstate
+  | electedInFiscalPeriodEndReturn
+  | s40_3_13LoanPaymentOrIndebtednessOccurs
+  | partOfDescribedSeries40_3_13
+  | mainReasonAvoidS40_3_1
+  | s40_3_14ParasAToDMet
+  | businessOrPropHeldFromFeb22_1994
+  | substantialCapitalContribOrDebtIncrease
+  | s40_3_16ParasAToDMet
+  | s40_3_18SuccessionOrDocCaseMet
+  | electedUnderS180_01_1
+  | dispInSuperficialLossParasCToG
+  | substitutedPropOwnedAtWindowEnd
+  | s40_3_3Applies
+  | corpAffiliatedAfterDisp
+  | distressPreferredOrExcludedProp
+  | s164_6ElectionCoversEstateLoss
+  | dispAfterCeasingCanadianResidency
+  | dividendsReceivedWhileNonResidentAfterAcq
+  | dispToIndividualUnderS70_6Or73_1
+  | ownedEnd1981AndContinuouslyFrom1982
+  | trustOwnedEnd2016AndContinuouslyFrom2017
+  | trustInPrincipalResSubparaC1_iii1
+  | firstDispByTrustAfter2016
+  | acquiredInSatisfactionOfTrustCapitalInterest
+  | s107_2Applies
+  | s107_4Applies
+  | nonResidentPerson
+  | s115ReadingTestsBCMet
+  | fxDebtFluctuationAfterPriorS111_12Realization
+  | s40_10Applies
+  | subpara38_a1_iOr_iiiApplies
+  | propInClass14_1ForBusiness
+  | s40_13ParasAToDMet
+  | s40_13Applies
+  | s40_15ParasAAndBMet
+  | s40_15Applies
+  -- ss. 42, 43
+  | receivedOrReceivableBySpecifiedDate
+  | receivedOrReceivableAfterSpecifiedDate
+  | outlayPaidOrPayableBySpecifiedDate
+  | outlayPaidOrPayableAfterSpecifiedDate
+  | dispOfCovenantEasementUnder110_1_5Or118_1_12
+  | partDispSolelyFromTrustPaymentRight
+  | preventedOnlyByDispDefParasHI
+  -- s. 44
+  | formerPropInS44_1ParaA
+  | formerPropInS44_1ParaB
+  | formerPropIsCorpShare
+  | replacementDisposedBeforeFormerDisp
+  | electsS44_1InAcqYearReturn
+  | s44_1ElectionInEffect
+  | afterDispOfFormerProp
+  | formerPropIsRealOrImmovable
+  | s73_3And73_3_1AppliedWithChild
+  | compensationDistributedToBeneficiaries
+  | electsS44_6InAcqYearReturn
+  | s44_7CaseAToCMet
+  -- s. 44.1
+  | s44_1_10ExcludesCorp
+  | agreementInWriting
+  | commonShareIssuedToIndividual
+  | eachShareMeetsS44_1QdParasAToC
+  | s44_1_9Applies
+  | designatedInYearReturn44_1
+  | individualMadeQualifyingDispInYear
+  | acquiredOnDeathOfSpouseOrParent
+  | s44_1_4ParaAOrBMet
+  | acquiredOnMarriageOrClpSettlement
+  | eligibleSmallBusShareAndS73_1Applied
+  | newSharesSoleConsideration
+  | listed44_1RolloverApplied
+  | exchangedShareDispWasQualifyingDisp
+  | acquiredForS44_1_8ReasonAToC
+  | canadaActivityTest44_1_9Met
+  | corpWithinS44_1_10ParasAToD
+  | s44_1_12ParasABCMet
+  deriving DecidableEq, Repr
+
+/-- Typed case record for evaluating Income Tax Act (`I-3.3`)
+    `ita-capital-gains-dispositions` conditions (ss. 38.1, 38.2, 39(2)–(13),
+    39.1, 40, 42, 43, 44, 44.1). Numeric and date fields carry exact `Nat`
+    thresholds (zero-guarded on `<` comparisons). -/
+structure CgDispCase where
+  eventYear : Nat := 0
+  eventYyyymmdd : Nat := 0
+  yearsAfterTime : Nat := 0
+  daysFromDisposition : Nat := 0
+  monthsAfterInitialYearEnd : Nat := 0
+  taxYearsAfterInitialYear : Nat := 0
+  daysAfterReceipt : Nat := 0
+  carryingValueBeforeDollars : Nat := 0
+  carryingValueAfterDollars : Nat := 0
+  dispYear : Nat := 0
+  acqYear : Nat := 0
+  monthsBeforeParticularTime : Nat := 0
+  costPlus53_1Cents : Nat := 0
+  s53_2DeductionsCents : Nat := 0
+  proceedsCents : Nat := 0
+  totalAcbCents : Nat := 0
+  facts : List CgDispFact := []
+  deriving DecidableEq, Repr
+
+/-- Whether an atomic `ita-capital-gains-dispositions` fact holds for a case. -/
+def cgDispFactHolds (c : CgDispCase) (f : CgDispFact) : Bool :=
+  c.facts.contains f
+
+/-- Typed condition language for Income Tax Act (`I-3.3`)
+    `ita-capital-gains-dispositions`. Zero string atoms. -/
+inductive CgDispCond where
+  | hasFact : CgDispFact → CgDispCond
+  | eventYearAfter : Nat → CgDispCond
+  | eventYearBefore : Nat → CgDispCond
+  | eventDateAfter : Nat → CgDispCond
+  | eventDateBefore : Nat → CgDispCond
+  | yearsAfterTimeAtMost : Nat → CgDispCond
+  | daysFromDispAtMost : Nat → CgDispCond
+  | s44ParaAWindowMet : CgDispCond
+  | s44OtherWindowMet : CgDispCond
+  | daysAfterReceiptAtMost : Nat → CgDispCond
+  | carryingValueAtMost : Nat → CgDispCond
+  | acqInDispOrFollowingYear : CgDispCond
+  | monthsBeforeTimeAtMost : Nat → CgDispCond
+  | s53_2ExceedsCostPlus53_1 : CgDispCond
+  | proceedsEqualTotalAcb : CgDispCond
+  | and : CgDispCond → CgDispCond → CgDispCond
+  | or : CgDispCond → CgDispCond → CgDispCond
+  | not : CgDispCond → CgDispCond
+  deriving DecidableEq, Repr
+
+/-- Evaluate a typed `ita-capital-gains-dispositions` condition against a `CgDispCase`. -/
+def evalCgDispCond (c : CgDispCase) : CgDispCond → Bool
+  | .hasFact f => cgDispFactHolds c f
+  | .eventYearAfter y => y < c.eventYear
+  | .eventYearBefore y => 1900 ≤ c.eventYear && c.eventYear < y
+  | .eventDateAfter ymd => ymd < c.eventYyyymmdd
+  | .eventDateBefore ymd => 19000101 ≤ c.eventYyyymmdd && c.eventYyyymmdd < ymd
+  | .yearsAfterTimeAtMost n => c.yearsAfterTime ≤ n
+  | .daysFromDispAtMost n => c.daysFromDisposition ≤ n
+  | .s44ParaAWindowMet => c.monthsAfterInitialYearEnd ≤ 24 || c.taxYearsAfterInitialYear ≤ 2
+  | .s44OtherWindowMet => c.monthsAfterInitialYearEnd ≤ 12 || c.taxYearsAfterInitialYear ≤ 1
+  | .daysAfterReceiptAtMost n => c.daysAfterReceipt ≤ n
+  | .carryingValueAtMost lim =>
+      c.carryingValueBeforeDollars ≤ lim && c.carryingValueAfterDollars ≤ lim
+  | .acqInDispOrFollowingYear =>
+      1900 ≤ c.dispYear && (c.acqYear == c.dispYear || c.acqYear == c.dispYear + 1)
+  | .monthsBeforeTimeAtMost n => c.monthsBeforeParticularTime ≤ n
+  | .s53_2ExceedsCostPlus53_1 => c.costPlus53_1Cents < c.s53_2DeductionsCents
+  | .proceedsEqualTotalAcb => c.proceedsCents == c.totalAcbCents
+  | .and a b => evalCgDispCond c a && evalCgDispCond c b
+  | .or a b => evalCgDispCond c a || evalCgDispCond c b
+  | .not a => !evalCgDispCond c a
+
+/-- Payment quarter selector for `oas-pension-eligibility-amount`
+    (Old Age Security Act, `O-9`, s. 2): the quarter a payment
+    quarter commences in, or `unspecified`. -/
+inductive OasPensionQuarter where
+  | unspecified
+  | april
+  | july
+  | october
+  | january
+  deriving DecidableEq, Repr
+
+/-- Atomic statutory facts for `oas-pension-eligibility-amount`
+    (Old Age Security Act, `O-9`, Part I in part: ss. 2, 2.1, 3, 4,
+    4.1, 5, 5.1, 6, 7, 7.1). Zero string atoms: numeric and date
+    thresholds live on `OasPensionCase`. -/
+inductive OasPensionFact where
+  -- s. 3(1) status on July 1, 1977 and the s. 4(1) gate
+  | wasPensionerOn19770701
+  | residedInCanadaOn19770701
+  | residedInCanadaAfter18Before19770701
+  | heldValidImmigrationVisaOn19770701
+  | eligibleForFullPensionUnderS3_1
+  | citizenOnDayPrecedingApproval
+  | legallyResidentInCanadaOnDayPrecedingApproval
+  | citizenOnDayPrecedingCeasingResidence
+  | legallyResidentInCanadaOnDayPrecedingCeasingResidence
+  -- residence limbs of s. 3(1)(b)(iii) and s. 3(2)(b)
+  | residedInCanada10YearsPrecedingApproval
+  | residedInCanada1YearPrecedingApproval
+  | residentInCanadaOnDayPrecedingApproval
+  -- ss. 2.1(1), 3(3), 3(4) amount definitions
+  | fullPensionCalculatedUnderSection7
+  | fullAmountExcludesS7_1DeferralIncrease
+  | yearsResidedRoundedPerS3_4
+  | fullMonthlyPensionUnderS7Per2_1_1
+  | calculatingPartialPensionUnderS3_3
+  -- s. 3(5)
+  | partialPensionApplicationApproved
+  | increaseBasedOnPostApprovalResidence
+  -- s. 4(2)
+  | regulationsMadeForS4_1Purposes
+  -- ss. 4.1, 5(4) to 5(8) waiver machinery
+  | ministerIntendsToWaiveApplicationUnderS5_4
+  | availableInfoIncludesPrescribedInfo
+  | noEvidenceToTheContrary
+  | waiverExercisedOnDayAttains65
+  | ministerSatisfiedOnDayAttains65OfQualification
+  | beforeDayAttains65
+  | inaccuraciesInMinisterInfoUnderS5_5
+  | personDeclinesWaiverInWriting
+  -- s. 5(1) payment prerequisites
+  | qualifiedUnderS3_1OrS3_2
+  | applicationMadeOrDeemedOrWaived
+  | applicationApproved
+  | statutoryExceptionAuthorizesPriorPayment
+  -- s. 5(2)
+  | allowanceCeasedPayableUnderPartIII
+  | cessationByReasonOfAttaining65
+  -- s. 5(3) incarceration
+  | federalPenitentiarySentence
+  | provincialAgreementUnderDesdaS41
+  -- s. 5.1 withdrawal
+  | writtenWithdrawalNoticeGivenToMinister
+  | beforePensionPaymentCommences
+  | applicationWithdrawnUnderS5_1_1
+  | proposedUseAfterWithdrawal
+  | useIsEligibilityDetermination
+  -- s. 6 census information
+  | requestToAscertainAgeOfPensionerOrApplicant
+  | oasRegulationConditionsSatisfied
+  -- s. 7(2) indexation inputs
+  | adjustmentInPrescribedManner
+  | cpiRatioIsFirstToSecondAdjustmentQuarter
+  -- ss. 7(5), 7.1 deferral and age-75 inputs
+  | fullPensionBaseCalculatedUnderS7_1To4
+  | appliesAfterQualifiedForFullPension
+  | fullPensionBaseUnderS7_1To4ExcludingS7_5
+  | deferralMonthsCountedPerS7_1_4
+  | appliesAfterQualifiedForPartialPension
+  | partialPensionAtQualUnderS3_3ExcludingS7_5
+  | qualifiedToReceiveMonthlyPension
+  | personDecidesOtherwise
+  | monthWouldBeUnpaidOrSuspendedIfPensioner
+  | deferredFullUnderS7_1_1
+  | deferredPartialUnderS7_1_2
+  deriving DecidableEq, Repr
+
+/-- Typed case record for evaluating Old Age Security Act (`O-9`)
+    Part I pension conditions (`oas-pension-eligibility-amount`,
+    ss. 2, 2.1, 3, 4, 4.1, 5, 5.1, 6, 7, 7.1).
+    - `paymentQuarter`: the quarter a payment quarter commences in (s. 2).
+    - `paymentQuarterStartYyyymmdd`: payment quarter commencement date as
+      `YYYYMMDD` (s. 7(1): `19850101`; s. 7(2): after `19850331`;
+      ss. 7(5), 7.1(5), 7.1(6): on or after `20220701`).
+    - `yyyymm`: benefit month as `YYYYMM` (zero-guarded `≥ 190001` on `<`
+      checks; s. 2 payment period seams at `199804` and `199907`;
+      s. 7.1(4)(a): before `201307`).
+    - `ageYears`: person's age in whole years (ss. 3(1), 3(2): `≥ 65`).
+    - `ageYearsOn19770701`: person's age in whole years on July 1, 1977
+      (s. 3(1)(b)(i): `≥ 25`).
+    - `canadaResYearsAfter18`: aggregate years of residence in Canada after
+      age 18 (s. 3(1)(c): `≥ 40`; s. 3(2): `10 ≤ years < 40`, with the
+      day-before-approval gate below `20`).
+    - `canadaResAggregateMonths`: the same aggregate in months
+      (s. 3(4): not an exact multiple of 12 when rounding down bites).
+    - `presenceYearsBeforeFinal10` / `absenceYearsDuringFinal10`: aggregate
+      presence in Canada before the final 10 years, and aggregate absences
+      during those 10 years (s. 3(1)(b)(iii)(B): presence `≥ 3 ×` absence).
+    - `attained70Yyyymm` / `attained75Yyyymm`: month the person attains age
+      70 or 75 as `YYYYMM` (ss. 7.1(4)(b), 7(5), 7.1(5), 7.1(6): the benefit
+      month is after that month).
+    - `periodYyyymmdd` / `approvalYyyymmdd`: a claimed payment period day and
+      the application approval day as `YYYYMMDD` (s. 5(1): period before
+      approval day).
+    - `incarcerationPeriodMonth`: which month of an incarceration period a
+      payment is in respect of (s. 5(3): beyond the first month).
+    - `prisonSentenceDays`: provincial prison sentence length in days
+      (s. 5(3)(b): `> 90`).
+    - `yearsSinceCensus`: years between a census and the Minister's request
+      (s. 6: `> 30`).
+    - `cpiFirstAdjQuarterMilli` / `cpiSecondAdjQuarterMilli`: Consumer Price
+      Index for the first and second adjustment quarters, scaled by 1000
+      (s. 7(4): first strictly lower than second).
+    - `cpiDropQuarterSecondAdjQuarterMilli`: Consumer Price Index for the
+      second adjustment quarter of the most recent quarter whose first
+      adjustment quarter CPI dropped below its second (the s. 7(4) drop
+      quarter), scaled by 1000; 0 when there is no earlier drop quarter.
+      A later quarter is the recovery quarter when its first adjustment
+      quarter CPI is strictly higher than this baseline. -/
+structure OasPensionCase where
+  paymentQuarter : OasPensionQuarter := .unspecified
+  paymentQuarterStartYyyymmdd : Nat := 0
+  yyyymm : Nat := 0
+  ageYears : Nat := 0
+  ageYearsOn19770701 : Nat := 0
+  canadaResYearsAfter18 : Nat := 0
+  canadaResAggregateMonths : Nat := 0
+  presenceYearsBeforeFinal10 : Nat := 0
+  absenceYearsDuringFinal10 : Nat := 0
+  attained70Yyyymm : Nat := 0
+  attained75Yyyymm : Nat := 0
+  periodYyyymmdd : Nat := 0
+  approvalYyyymmdd : Nat := 0
+  incarcerationPeriodMonth : Nat := 0
+  prisonSentenceDays : Nat := 0
+  yearsSinceCensus : Nat := 0
+  cpiFirstAdjQuarterMilli : Nat := 0
+  cpiSecondAdjQuarterMilli : Nat := 0
+  cpiDropQuarterSecondAdjQuarterMilli : Nat := 0
+  facts : List OasPensionFact := []
+  deriving DecidableEq, Repr
+
+/-- Whether an atomic `oas-pension-eligibility-amount` fact holds
+    for a case. -/
+def oasPensionFactHolds (c : OasPensionCase) (f : OasPensionFact) : Bool :=
+  c.facts.contains f
+
+/-- Typed condition language for Old Age Security Act (`O-9`) Part I
+    (`oas-pension-eligibility-amount`, ss. 2, 2.1, 3, 4, 4.1, 5, 5.1, 6,
+    7, 7.1). Each rule's `oasPensionCond` evaluates to `true` when that
+    rule's operative legal effect is triggered. Zero string atoms. -/
+inductive OasPensionCond where
+  | hasFact : OasPensionFact → OasPensionCond
+  | paymentQuarterIsSpecified : OasPensionCond
+  | paymentQuarterStartEq : Nat → OasPensionCond
+  | paymentQuarterStartAfter : Nat → OasPensionCond
+  | paymentQuarterStartAtLeast : Nat → OasPensionCond
+  | yyyymmBefore : Nat → OasPensionCond
+  | yyyymmInRange : Nat → Nat → OasPensionCond
+  | yyyymmAfter : Nat → OasPensionCond
+  | ageAtLeast : Nat → OasPensionCond
+  | ageOn19770701AtLeast : Nat → OasPensionCond
+  | canadaResYearsAtLeast : Nat → OasPensionCond
+  | canadaResYearsBelow : Nat → OasPensionCond
+  | presenceAtLeast3xAbsence : OasPensionCond
+  | residenceAggregateNotWholeYears : OasPensionCond
+  | residenceDayBeforeApprovalGate : OasPensionCond
+  | monthAfterAttained70Month : OasPensionCond
+  | monthAfterAttained75Month : OasPensionCond
+  | periodBeforeApprovalDay : OasPensionCond
+  | incarcerationMonthBeyondFirst : OasPensionCond
+  | prisonSentenceDaysAbove : Nat → OasPensionCond
+  | yearsSinceCensusAbove : Nat → OasPensionCond
+  | cpiFirstBelowSecond : OasPensionCond
+  | cpiDropBaselineSet : OasPensionCond
+  | cpiRecoveryAboveDropBaseline : OasPensionCond
+  | and : OasPensionCond → OasPensionCond → OasPensionCond
+  | or : OasPensionCond → OasPensionCond → OasPensionCond
+  | not : OasPensionCond → OasPensionCond
+  deriving DecidableEq, Repr
+
+/-- Evaluate a typed `oas-pension-eligibility-amount` condition
+    against an `OasPensionCase`. -/
+def evalOasPensionCond (c : OasPensionCase) : OasPensionCond → Bool
+  | .hasFact f => oasPensionFactHolds c f
+  | .paymentQuarterIsSpecified => c.paymentQuarter != .unspecified
+  | .paymentQuarterStartEq ymd => c.paymentQuarterStartYyyymmdd == ymd
+  | .paymentQuarterStartAfter ymd => ymd < c.paymentQuarterStartYyyymmdd
+  | .paymentQuarterStartAtLeast ymd => ymd ≤ c.paymentQuarterStartYyyymmdd
+  | .yyyymmBefore ym => 190001 ≤ c.yyyymm && c.yyyymm < ym
+  | .yyyymmInRange lo hi => lo ≤ c.yyyymm && c.yyyymm < hi
+  | .yyyymmAfter ym => ym < c.yyyymm
+  | .ageAtLeast n => n ≤ c.ageYears
+  | .ageOn19770701AtLeast n => n ≤ c.ageYearsOn19770701
+  | .canadaResYearsAtLeast n => n ≤ c.canadaResYearsAfter18
+  | .canadaResYearsBelow n => c.canadaResYearsAfter18 < n
+  | .presenceAtLeast3xAbsence =>
+      3 * c.absenceYearsDuringFinal10 ≤ c.presenceYearsBeforeFinal10
+  | .residenceAggregateNotWholeYears => c.canadaResAggregateMonths % 12 != 0
+  | .residenceDayBeforeApprovalGate =>
+      20 ≤ c.canadaResYearsAfter18 ||
+        oasPensionFactHolds c .residentInCanadaOnDayPrecedingApproval
+  | .monthAfterAttained70Month =>
+      190001 ≤ c.attained70Yyyymm && c.attained70Yyyymm < c.yyyymm
+  | .monthAfterAttained75Month =>
+      190001 ≤ c.attained75Yyyymm && c.attained75Yyyymm < c.yyyymm
+  | .periodBeforeApprovalDay =>
+      19000101 ≤ c.periodYyyymmdd && c.periodYyyymmdd < c.approvalYyyymmdd
+  | .incarcerationMonthBeyondFirst => 2 ≤ c.incarcerationPeriodMonth
+  | .prisonSentenceDaysAbove n => n < c.prisonSentenceDays
+  | .yearsSinceCensusAbove n => n < c.yearsSinceCensus
+  | .cpiFirstBelowSecond =>
+      0 < c.cpiFirstAdjQuarterMilli &&
+        c.cpiFirstAdjQuarterMilli < c.cpiSecondAdjQuarterMilli
+  | .cpiDropBaselineSet => 0 < c.cpiDropQuarterSecondAdjQuarterMilli
+  | .cpiRecoveryAboveDropBaseline =>
+      0 < c.cpiDropQuarterSecondAdjQuarterMilli &&
+        c.cpiDropQuarterSecondAdjQuarterMilli < c.cpiFirstAdjQuarterMilli
+  | .and a b => evalOasPensionCond c a && evalOasPensionCond c b
+  | .or a b => evalOasPensionCond c a || evalOasPensionCond c b
+  | .not a => !evalOasPensionCond c a
 
 /-- One hand-encoded rule. `provision` is the designation of
     the provision encoded (for example `"25(3)"`); `sectionLabel` is
@@ -6324,7 +6777,11 @@ def evalAcbCond (c : AcbCase) : AcbCond → Bool
     prose stays in `conditions` either way. `homicideCond`
     carries the typed `HomicideCond` for Criminal Code
     homicide and causation rules (`cc-homicide-causation`,
-    ss. 222–228); the prose stays in `conditions` either way. -/
+    ss. 222–228); the prose stays in `conditions` either way.
+    `oasPensionCond` carries the typed `OasPensionCond` for Old
+    Age Security Act Part I pension rules
+    (`oas-pension-eligibility-amount`); the prose stays in
+    `conditions` either way. -/
 
 structure Rule where
   id : String
@@ -6368,6 +6825,8 @@ structure Rule where
   itaDivCond : Option ItaDivCond := none
   homicideCond : Option HomicideCond := none
   acbCond : Option AcbCond := none
+  cgDispCond : Option CgDispCond := none
+  oasPensionCond : Option OasPensionCond := none
   deriving DecidableEq, Repr
 
 /-- Evaluate a rule's typed `ogrCond` against an `OgrCase`; returns `false`
@@ -6445,6 +6904,21 @@ def evalRuleHomicideCond (r : Rule) (c : HomicideCase) : Bool :=
 def evalRuleAcbCond (r : Rule) (c : AcbCase) : Bool :=
   match r.acbCond with
   | some k => evalAcbCond c k
+  | none => false
+
+/-- Evaluate a rule's typed `cgDispCond` against a `CgDispCase`; returns `false`
+    when the rule has no lifted `cgDispCond`. -/
+def evalRuleCgDispCond (r : Rule) (c : CgDispCase) : Bool :=
+  match r.cgDispCond with
+  | some k => evalCgDispCond c k
+  | none => false
+
+/-- Evaluate a rule's typed `oasPensionCond` against an
+    `OasPensionCase`; returns `false` when the rule has no lifted
+    `oasPensionCond`. -/
+def evalRuleOasPensionCond (r : Rule) (c : OasPensionCase) : Bool :=
+  match r.oasPensionCond with
+  | some k => evalOasPensionCond c k
   | none => false
 
 /-- All rule ids in the list are distinct. -/
