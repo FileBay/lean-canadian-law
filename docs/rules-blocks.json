@@ -3905,6 +3905,21 @@
             "regulations and provisions outside the closure",
             "versions after the pinned date (lims:pit-date 2026-03-26)"
           ]
+        },
+        {
+          "layer": "cross-family-judge",
+          "who": "lawyer agent, OpenAI Codex (OpenAI GPT-6; fresh-context packet-only cross-family judge)",
+          "date": "2026-12-13",
+          "sourceVersion": "Canada Student Financial Assistance Act (S-22.7), Justice Canada laws-lois-xml snapshot 855cdfc65207a6906c414e09a77d7f93267c5356, English and French, lims:pit-date 2026-03-26, lims:current-date 2026-03-31",
+          "scope": "35 of 35 rules, 280 of 280 fields (kind, actor, statement, conditions, amounts, formula, overrides, defLinks), English and French bilingual pass",
+          "found": "22 of 35 rules ok on all 8 fields (256 ok, 0 wrong, 0 missing, 24 contestable across 280 fields; 0 anchor failures). Contestable fields: CSFA-D-DESIGNATED-INSTITUTION.statement; CSFA-12-4.statement, conditions, formula; CSFA-12-5.kind, formula; CSFA-12-6.statement, conditions; CSFA-12-7.statement, conditions; CSFA-14-3.statement; CSFA-14-4.formula; CSFA-14-5.formula; CSFA-D-NET-COSTS.statement and formula; CSFA-D-NET-PER-CAPITA-COSTS.formula; CSFA-D-TOTAL-PROG-NET-COSTS.statement and formula; CSFA-14-7.statement, conditions, overrides; CSFA-14-8.statement, conditions, formula. Escalations are recorded in the artifact. Mechanical: goldens/counts/accounting clean; comparator scan produced the four documented EN/FR C3 floor-location flags; boundary suite generated 8 theorems for 4 formulas with no comparator-discriminating cases. No rule encodings modified. Targeted lake env lean waited for the shared build slot and was interrupted without a compiler result.",
+          "artifact": "verifications/csfa-loans-certificates-limits/openai-codex-2026-12-13.json and verifications/csfa-loans-certificates-limits/openai-codex-2026-12-13.md",
+          "notChecked": [
+            "case law",
+            "guidance divergence",
+            "provisions outside the closure",
+            "versions after the pinned date (lims:pit-date 2026-03-26)"
+          ]
         }
       ],
       "dependsOn": [
