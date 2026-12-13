@@ -547,3 +547,17 @@ only the anchored chapeau; second-reading checks must read every nested
 subparagraph inside `"read-as"` / `"remplacé par"` blocks end-to-end
 against both English and French XML for closing `"except to the extent"`
 (`"sauf dans la mesure où"`) carve-outs.
+
+### 36. Bilingual property referents silently conflated across parallel limbs
+
+A rule compresses parallel English and French limbs into one paraphrase even
+though the English uses a general property noun and the French points back to
+the particular property, leaving the scope difference unrecorded. Instance:
+Income Tax Act s. 74.5(6)(b) (`ITA-74.5-6`, Finding #565): English says
+“property,” while French says “ce bien”; the preceding French paragraph (a)
+expressly includes “ce bien ou un bien y substitué,” unlike paragraph (b).
+The old shared paraphrase said “such a third-party loan/transfer” without
+recording either the broader English reach or narrower French referent. Check:
+no complete mechanical form. For parallel bilingual limbs, compare the
+referents and antecedents in both official texts; state any scope divergence
+explicitly in the rule rather than silently merging the two versions.
