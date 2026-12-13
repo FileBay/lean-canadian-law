@@ -403,12 +403,15 @@ DATA = [
     ),
     rule(
         "SF-248-RCA", "248(1)", "248", "definition", "the Act",
-        "In this Act, “retirement compensation arrangement” means a plan or arrangement under which contributions (other than payments made to acquire an interest in a life insurance policy) are made by an employer or former employer of a taxpayer, or a non-arm's-length person, to another person or partnership (the 'custodian') in connection with benefits that are to be or may be received or enjoyed by any person on, after, or in contemplation of any substantial change in services rendered by the taxpayer, retirement, or loss of office or employment, excluding paras. (a)–(n); and where a particular person holds property in trust under an arrangement that would be an RCA if held by another person, it is deemed to be an RCA of which the particular person is the custodian.",
+        "In this Act, “retirement compensation arrangement” means a plan or arrangement under which contributions (other than payments made to acquire an interest in a life insurance policy) are made by an employer or former employer of a taxpayer, or by a person with whom the employer or former employer does not deal at arm's length, to another person or partnership (the 'custodian') in connection with benefits that are to be or may be received or enjoyed by any person on, after, or in contemplation of any substantial change in services rendered by the taxpayer, retirement, or loss of office or employment, excluding paras. (a)–(n); and where a particular person holds property in trust under an arrangement that would be an RCA if held by another person, it is deemed to be an RCA of which the particular person is the custodian.",
         conditions=[
-            "excludes: (a) RPP, (a.1) PRPP, (b) disability or income maintenance insurance plan with an insurance corporation, (c) DPSP, (d) employees profit sharing plan, (e) RRSP, (f) employee trust, (f.1) employee life and health trust, (g) group sickness or accident insurance plan, (h) supplementary unemployment benefit plan, (i) s. 149(1)(y) vacation pay trust, (j) qualifying professional athlete's salary-deferral plan, (k) salary deferral arrangement, (l) non-athlete plan maintained primarily for non-residents for services outside Canada, (m) insurance policy, (n) prescribed plan or arrangement (external definitions outside this block)",
+            "excludes: (a) RPP, (a.1) PRPP, (b) disability or income maintenance insurance plan with an insurance corporation, (c) DPSP, (d) employees profit sharing plan, (e) RRSP, (f) employee trust, (f.1) employee life and health trust, (g) group sickness or accident insurance plan, (h) supplementary unemployment benefit plan, (i) s. 149(1)(y) vacation pay trust, (j) a plan or arrangement established to defer the salary or wages of a professional athlete for services with a team participating in a league having regularly scheduled games ('athlete's plan'), where (i) it would be a salary deferral arrangement but for para. (j) of the s. 248(1) definition 'salary deferral arrangement' and (ii) for a Canadian team, the custodian carries on business through a fixed place of business in Canada and is licensed or otherwise authorized under federal or provincial law to carry on in Canada the business of offering to the public its services as trustee, (k) a salary deferral arrangement, whether or not deferred amounts thereunder are required to be included as benefits under s. 6(1)(a) in computing a taxpayer's income, (l) non-athlete plan maintained primarily for non-residents for services outside Canada, (m) insurance policy, (n) prescribed plan or arrangement (external definitions outside this block)",
             "closing deeming: if a particular person holds property in trust under an arrangement that would be an RCA if held by another person, the arrangement is deemed an RCA with that particular person as custodian",
         ],
         overrides=[
+            edge("exception", "paragraph (j) of the definition salary deferral arrangement in subsection 248(1)",
+                 "the plan or arrangement would, but for paragraph (j) of the definition salary deferral arrangement in this subsection, be a salary deferral arrangement",
+                 "counterfactual disapplication of para. (j) of the unencoded s. 248(1) 'salary deferral arrangement' definition when testing the para. (j)(i) athlete's-plan exclusion"),
             edge("deeming", "property held in trust deemed a retirement compensation arrangement with holder as custodian",
                  "the arrangement shall be deemed to be a retirement compensation arrangement of which the particular person is the custodian",
                  "treats self-trusteed arrangements as RCAs for s. 248(1) and Part XI.3"),
@@ -1114,6 +1117,12 @@ DATA = [
             "(c) for a qualifying individual age 65+ before year-end, claimed s. 118(1)(b) or s. 118(1)(d) for a listed relative (EN followed over FR 'particulier déterminé' anomaly), OR could have claimed under cumulative assumptions (A) zero income AND (B) unmarried/not in CLP for (b) AND (C) infirm for s. 118(6) dependant under (d)",
         ],
         overrides=[
+            edge("exception", "118.3(1)",
+                 "or would be if no amount was claimed for the year by the qualifying individual under subsection 118.3(1) or by the qualifying individual’s spouse or common-law partner under section 118.8",
+                 "counterfactual disregard of the qualifying individual's s. 118.3(1) disability tax credit claim (outside this block) and the spouse/common-law partner's s. 118.8 unused-credit transfer claim (SF-118.8) when testing s. 118.3(2) entitlement under para. (b)"),
+            edge("exception", "118.8",
+                 "or would be if no amount was claimed for the year by the qualifying individual under subsection 118.3(1) or by the qualifying individual’s spouse or common-law partner under section 118.8",
+                 ""),
             edge("exception", "118(1)(b)",
                  "could have claimed for the year a deduction referred to in subparagraph (i) in respect of the qualifying individual if",
                  "counterfactual modification of s. 118(1)(b) income and marital-status conditions under (c)(ii)(A)-(B)"),
@@ -1163,7 +1172,7 @@ DATA = [
     ),
     rule(
         "SF-118.041-1-QR", "118.041(1)", "118.041", "definition", "the Act",
-        "In s. 118.041, “qualifying renovation” means a renovation or alteration of an eligible dwelling of a qualifying individual or eligible individual that (a) is of an enduring nature and integral to the eligible dwelling, and (b) is undertaken to (i) enable the qualifying individual to gain access to, or be mobile or functional within, the dwelling, or (ii) reduce the risk of harm to the qualifying individual within or in gaining access to the dwelling.",
+        "In s. 118.041, “qualifying renovation” means a renovation or alteration of an eligible dwelling of a qualifying individual or eligible individual that (a) is of an enduring nature and integral to the eligible dwelling, and (b) is undertaken to (i) enable the qualifying individual to gain access to, or be mobile or functional within, the dwelling, or (ii) reduce the risk of harm to the qualifying individual within or in gaining access to the dwelling. Bilingual note (R. v. Daoust, 2004 SCC 6) in para. (b) of official FR I-3.3.xml (\"travaux de rénovation admissibles\"): in (b)(ii), EN \"reduce the risk of harm\" encompasses non-injury harms whereas FR \"réduire le risque que le particulier déterminé ne se blesse à l’intérieur du logement admissible ou en y accédant\" refers specifically to physical injury; in (b)(i), as a drafting difference, FR renders EN \"be ... functional within\" idiomatically as \"d’y accomplir les tâches de la vie quotidienne\". Under R. v. Daoust, Step 1 identifies the narrower text while Step 2 tests legislative intent; both texts are recorded neutrally and EN is provisionally encoded pending Layer 6 adjudication.",
         conditions=[
             "(a) enduring nature and integral to the eligible dwelling",
             "(b) undertaken to (i) enable access, mobility, or functionality within the dwelling, OR (ii) reduce risk of harm within or in accessing the dwelling",
@@ -1377,6 +1386,7 @@ COMBOS = [
     ("SF-118.041-6", "118.041(5)(b)", "deeming"),
     ("SF-118.041-6", "118.041(5)(c)", "deeming"),
     ("SF-118.041-7", "118.041(1)", "deeming"),
+    ("SF-118.041-1-EI", "118.8", "exception"),
 ]
 
 EVALUATOR = r'''
