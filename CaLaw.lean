@@ -44,6 +44,8 @@ import CaLaw.Rules.DividendsIntegration
 import CaLaw.Rules.DividendsIntegrationProperties
 import CaLaw.Rules.EtaRegistrationFiling
 import CaLaw.Rules.EtaRegistrationFilingProperties
+import CaLaw.Rules.EtaImportGoods
+import CaLaw.Rules.EtaImportGoodsProperties
 import CaLaw.Rules.AntiAvoidance
 import CaLaw.Rules.AntiAvoidanceProperties
 import CaLaw.Rules.LossesCarryovers
