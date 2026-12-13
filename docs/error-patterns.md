@@ -600,3 +600,16 @@ compares each operative clause and its actor in both official
 languages, then verifies that each distinct norm is represented
 by a separate rule with one operative statement and the proper
 actor under `docs/rule-shape.md`.
+
+### 40. Bilingual property referents silently conflated across parallel limbs
+
+A rule compresses parallel English and French limbs into one paraphrase without
+recording a difference in their property referents. Instance: Income Tax Act
+s. 74.5(6)(b) (`ITA-74.5-6`, Finding #565): English says “property,” while
+French says “ce bien”; the preceding paragraph (a) says “that property, or
+property substituted therefor” / “ce bien ou un bien y substitué.” The old
+shared paraphrase did not record the wording difference or its context. Check:
+no complete mechanical form. For parallel bilingual limbs, compare the
+referents and antecedents in both official texts, and record textual
+divergences explicitly without resolving legal effect unless the context
+supports that conclusion.
