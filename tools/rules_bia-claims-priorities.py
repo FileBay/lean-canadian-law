@@ -393,22 +393,23 @@ DATA += [
     R("BIA-113-3", "113(3)", "113", "prohibition",
       "the bankrupt's father, mother, child, sister, brother, uncle or aunt "
       "by blood, adoption, marriage or common-law partnership, or the "
-      "bankrupt's spouse or common-law partner; any person who has been "
-      "employed by the bankrupt; or, if the bankrupt is a corporation, any "
-      "wholly owned subsidiary corporation or any officer, director or "
-      "employee of that subsidiary",
+      "bankrupt's spouse or common-law partner; where the bankrupt is a "
+      "corporation, any officer, director or employee of the bankrupt "
+      "corporation; and where the bankrupt is a corporation, any wholly owned "
+      "subsidiary corporation or any officer, director or employee of that "
+      "subsidiary",
       "The bankrupt's father, mother, child, sister, brother, uncle or aunt "
       "by blood, adoption, marriage or common-law partnership, or the "
-      "bankrupt's spouse or common-law partner, any person who has been "
-      "employed by the bankrupt, or, if the bankrupt is a corporation, any "
-      "wholly owned subsidiary corporation or any officer, director or "
-      "employee of that subsidiary, is not entitled to vote on the "
-      "appointment of a trustee or on the appointment of inspectors, except "
-      "only with the court's permission, subject to any conditions the "
-      "court may impose.",
-      ["The voter is a person listed in 113(3)(a), (b) or (c)",
-       "The vote is permitted only with the court's permission, subject to "
-       "any conditions the court may impose"],
+      "bankrupt's spouse or common-law partner, and, where the bankrupt is a "
+      "corporation, any officer, director or employee of the bankrupt "
+      "corporation and any wholly owned subsidiary corporation or any "
+      "officer, director or employee of that subsidiary, are not entitled to "
+      "vote on the appointment of a trustee, and are not entitled to vote on "
+      "the appointment of inspectors except with the permission of the court "
+      "and on any condition that the court may impose.",
+      ["The voter is a person described in 113(3)(a), (b) or (c)",
+       "For voting on the appointment of inspectors: the court has not "
+       "granted permission (or any condition imposed by the court is not met)"],
       "persons are not entitled to vote on the appointment of a trustee"),
     R("BIA-114-1", "114(1)", "114", "definition", "the Act",
       "A minute of a meeting signed at that or the next meeting by a "
