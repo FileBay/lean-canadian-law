@@ -466,3 +466,19 @@ no complete mechanical form. For every `applicationGate`, the second reading
 compares `conditions` individually against the operative trigger and each
 conjunctive or disjunctive prerequisite in both official English and French
 texts; do not infer structured conditions from prose fields.
+
+### 32. Attached statutory conditions omitted from the structured conditions field
+
+A rule's prose statement may describe a provision's trigger or limits
+while its structured `conditions` field remains empty, losing the
+conditions from the field whose contract is to record conditions the
+provision attaches. Instance: Income Tax Act s. 82(1.1)
+(`DIV-82-1.1`, Finding #717), where the statement described a taxable
+dividend received as part of a dividend rental arrangement and a share
+acquired before receipt and after April 1989, but `conditions` was
+`[]`. The statutory trigger and acquisition bounds were therefore not
+present in the structured field. Check: no complete mechanical form;
+the second reading compares each rule's attached statutory triggers,
+time limits, and carve-outs against its structured `conditions` field
+in the official English and French texts, even when the statement or
+an override also describes some of them.
