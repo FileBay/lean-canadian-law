@@ -3638,21 +3638,22 @@ theorem combo_edge_38 : edgeExists rules "DIV-112-3B" "112(5.5)" .subjectTo = tr
 theorem combo_edge_39 : edgeExists rules "DIV-112-3.01" "112(3)(a)" .exception = true := by decide
 theorem combo_edge_40 : edgeExists rules "DIV-112-3.01" "112(3)(b)" .exception = true := by decide
 theorem combo_edge_41 : edgeExists rules "DIV-112-3.3" "112(3.2)" .notwithstanding = true := by decide
-theorem combo_edge_42 : edgeExists rules "DIV-112-5.2" "112(5.3)" .subjectTo = true := by decide
-theorem combo_edge_43 : edgeExists rules "DIV-112-5.3" "112(5.2)" .exception = true := by decide
-theorem combo_edge_44 : edgeExists rules "DIV-112-5.5" "112(3)(a)" .exception = true := by decide
-theorem combo_edge_45 : edgeExists rules "DIV-112-5.5" "112(3)(b)" .exception = true := by decide
-theorem combo_edge_46 : edgeExists rules "DIV-112-5.6" "112(3.01)" .exception = true := by decide
-theorem combo_edge_47 : edgeExists rules "DIV-112-9" "112(8)" .exception = true := by decide
-theorem combo_edge_48 : edgeExists rules "DIV-129-1.1" "129(1)(a)" .exception = true := by decide
-theorem combo_edge_49 : edgeExists rules "DIV-129-2" "129(1)(a)" .exception = true := by decide
-theorem combo_edge_50 : edgeExists rules "DIV-129-4-FII" "129(4)" .exception = true := by decide
-theorem combo_edge_51 : edgeExists rules "DIV-129-6A" "129(4)" .exception = true := by decide
-theorem combo_edge_52 : edgeExists rules "DIV-129-7" "89(1)" .exception = true := by decide
-theorem combo_edge_53 : edgeExists rules "DIV-186-1.1" "186(1)" .notwithstanding = true := by decide
-theorem combo_edge_54 : edgeExists rules "DIV-186-5" "129(4)" .exception = true := by decide
-theorem combo_edge_55 : edgeExists rules "DIV-186-7" "186(4)" .forGreaterCertainty = true := by decide
-theorem combo_edge_56 : edgeExists rules "DIV-186.1-EXEMPT" "186(1)" .exception = true := by decide
+theorem combo_edge_42 : edgeExists rules "DIV-112-5" "112(5.2)" .subjectTo = true := by decide
+theorem combo_edge_43 : edgeExists rules "DIV-112-5.2" "112(5.3)" .subjectTo = true := by decide
+theorem combo_edge_44 : edgeExists rules "DIV-112-5.3" "112(5.2)" .exception = true := by decide
+theorem combo_edge_45 : edgeExists rules "DIV-112-5.5" "112(3)(a)" .exception = true := by decide
+theorem combo_edge_46 : edgeExists rules "DIV-112-5.5" "112(3)(b)" .exception = true := by decide
+theorem combo_edge_47 : edgeExists rules "DIV-112-5.6" "112(3.01)" .exception = true := by decide
+theorem combo_edge_48 : edgeExists rules "DIV-112-9" "112(8)" .exception = true := by decide
+theorem combo_edge_49 : edgeExists rules "DIV-129-1.1" "129(1)(a)" .exception = true := by decide
+theorem combo_edge_50 : edgeExists rules "DIV-129-2" "129(1)(a)" .exception = true := by decide
+theorem combo_edge_51 : edgeExists rules "DIV-129-4-FII" "129(4)" .exception = true := by decide
+theorem combo_edge_52 : edgeExists rules "DIV-129-6A" "129(4)" .exception = true := by decide
+theorem combo_edge_53 : edgeExists rules "DIV-129-7" "89(1)" .exception = true := by decide
+theorem combo_edge_54 : edgeExists rules "DIV-186-1.1" "186(1)" .notwithstanding = true := by decide
+theorem combo_edge_55 : edgeExists rules "DIV-186-5" "129(4)" .exception = true := by decide
+theorem combo_edge_56 : edgeExists rules "DIV-186-7" "186(4)" .forGreaterCertainty = true := by decide
+theorem combo_edge_57 : edgeExists rules "DIV-186.1-EXEMPT" "186(1)" .exception = true := by decide
 
 /-- Whole dollars as an amount, for golden cases. -/
 def d (n : Int) : Amount := Amount.ofInt n

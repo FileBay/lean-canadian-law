@@ -2889,6 +2889,7 @@ COMBOS = [
     ("DIV-112-3.01", "112(3)(a)", "exception"),
     ("DIV-112-3.01", "112(3)(b)", "exception"),
     ("DIV-112-3.3", "112(3.2)", "notwithstanding"),
+    ("DIV-112-5", "112(5.2)", "subjectTo"),
     ("DIV-112-5.2", "112(5.3)", "subjectTo"),
     ("DIV-112-5.3", "112(5.2)", "exception"),
     ("DIV-112-5.5", "112(3)(a)", "exception"),
