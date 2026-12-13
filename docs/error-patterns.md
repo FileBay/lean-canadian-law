@@ -574,4 +574,3 @@ definition-level granularity; the second reading must verify every
 `"without ..."` / `"compte non tenu de ..."` counterfactual in prose
 `statement` and `conditions` against both official English and French
 texts.
-
