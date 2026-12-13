@@ -1074,17 +1074,22 @@ DATA = [
 
     R("ITA-74.1-3", "74.1(3)", "74.1", "definition", "the Act",
       "For subsections 74.1(1) and (2), where lent or transferred property "
-      "(or substituted property) is used to (a) repay borrowed money used to "
-      "acquire other property or (b) reduce an amount payable for other "
-      "property, the proportion of income or loss derived after that time "
+      "(or substituted property) is used to (a) repay, in whole or in part, "
+      "borrowed money used to "
+      "acquire other property, or (b) reduce an amount "
+      "payable for other property, the proportion of income or loss derived "
+      "after that time "
       "from the other property (or substituted property) equal to the FMV at "
-      "that time of the property so used divided by the cost of the other "
-      "property at acquisition is included in income from the lent or "
+      "that time of the property so used divided by that person's cost of "
+      "the other property at the time of its acquisition is included in "
+      "income from the lent or "
       "transferred property; for greater certainty, this does not affect "
       "subsections 74.1(1) and (2) on the other property. The ratio divides "
       "by a variable (cost), so it is carried in prose.",
       ["Lent or transferred property (or substituted property) is used to "
-       "repay acquisition debt or reduce an amount payable for other property",
+       "repay, in whole or in part, borrowed money used to acquire other property",
+       "Lent or transferred property (or substituted property) is used to "
+       "reduce an amount payable for other property",
        "Only income or loss derived after that time (when the property is so "
        "used) from the other property or substituted property is attributed, "
        "using the FMV at that time of the property so used"],

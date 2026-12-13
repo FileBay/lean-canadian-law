@@ -482,3 +482,17 @@ the second reading compares each rule's attached statutory triggers,
 time limits, and carve-outs against its structured `conditions` field
 in the official English and French texts, even when the statement or
 an override also describes some of them.
+
+### 33. Temporal scope and valuation time omitted from an attribution rule
+
+A rule attributes income or loss under a statutory ratio but omits both
+the period limitation on the income or loss and the time at which the
+property value is measured. Instance: Income Tax Act s. 74.1(3)
+(`ITA-74.1-3`, Finding #567), where the encoded proportion omitted income
+or loss "derived after that time" / « dérivé après ce moment » and described
+FMV without the statutory "at that time" / « à ce moment » anchor. Applying
+the ratio to income earned before the property was used can overstate
+attribution, and valuing at another time can change the ratio. Check: no
+complete mechanical form; the second reading compares both the income
+period and valuation time in the statement and structured conditions
+against the official English and French text of the provision.
