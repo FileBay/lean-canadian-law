@@ -1085,7 +1085,7 @@
       "holder": "djennings016",
       "id": "ita-losses",
       "landedOn": "2026-12-10",
-      "notes": "Roadmap: Businesses 4. 27 rules across ITA (I-3.3) ss. 111, 111.1, 251.2(2)-(3), and 256(7)-(8); 52 override edges (21 encoded, 31 unencoded), 29 definition links, 8 typed formulas (RIFE cap, restricted farm loss cap, s. 111(3) available carryover, s. 111(5.1) LRE UCC write-down, farm loss, net capital loss, non-capital loss, and s. 111(12) FX debt ACB). Data in tools/rules_ita-losses.py, rendered to CaLaw/Rules/LossesCarryovers.lean, full-range properties in CaLaw/Rules/LossesCarryoversProperties.lean. Statement hash: stmt-0c79a26d, from claim issue 85.",
+      "notes": "Roadmap: Businesses 4. 27 rules across ITA (I-3.3) ss. 111, 111.1, 251.2(2)-(3), and 256(7)-(8); 54 override edges (23 encoded, 31 unencoded), 29 definition links, 8 typed formulas (RIFE cap, restricted farm loss cap, s. 111(3) available carryover, s. 111(5.1) LRE UCC write-down, farm loss, net capital loss, non-capital loss, and s. 111(12) FX debt ACB). Data in tools/rules_ita-losses.py, rendered to CaLaw/Rules/LossesCarryovers.lean, full-range properties in CaLaw/Rules/LossesCarryoversProperties.lean. Statement hash: stmt-0c79a26d, from claim issue 85.",
       "scope": "ss. 111 and 111.1 (non-capital and net capital loss carryovers), loss restrictions on change of control (ss. 111(4)-(5), 256(7) area), and the provisions they point to",
       "status": "done",
       "title": "Losses and carryovers",
