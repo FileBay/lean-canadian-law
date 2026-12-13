@@ -1640,17 +1640,26 @@
     },
     {
       "act": "Criminal Code (C-46)",
-      "claimIssue": null,
-      "claimedOn": null,
-      "holder": null,
+      "claimIssue": 1011,
+      "claimedOn": "2026-12-13",
+      "holder": "djennings016",
       "id": "cc-extraterritorial-jurisdiction",
-      "landedOn": null,
-      "notes": "Registered as an unclaimed sub-block when cc-parties-defences landed, per Steward's split decision on claim issue #888 (the split first approved on claim issue #164). Sized at the claim: 1 section, 36 live subsections plus 23 local definitions, about 55 estimated rules.",
+      "landedOn": "2026-12-13",
+      "notes": "Claim #1011, statement hash stmt-619e39ee (inherited from parent cc-foundations per Steward's split on #888). Criminal Code (C-46) Part I s. 7 (36 live subsections; repealed ss. 7(2.32), 7(3.2)-(3.6), 7(3.76)-(3.77) omitted): 49 rules (44 definition, 4 prohibition, 1 permission), 53 override edges (7 resolved inside the block, 46 marked unencoded), 53 defLinks, 8 combination theorems, 3 golden cases, 0 typed formulas. Definition closure = 32 terms (18 encoded in-block, 14 named external gaps). Drafting & bilingual EN/FR second-reading model family: Google Gemini (google/gemini-4-neon; same-family second reading, no cross-family judge yet). Prose conditions marked debt under Design Plan v2. Statement hash: stmt-619e39ee, from claim issue 1011 (inherited from parent cc-foundations; this sub-block has no brief page of its own yet).",
       "scope": "Part I: s. 7 (offences committed on aircraft, hijacking, war crimes and crimes against humanity, space station, terrorism offences, and offences committed outside Canada). Split from cc-foundations per Steward's decision on claim issue #888 (docs/block-sizing.md)",
-      "status": "unclaimed",
+      "status": "done",
       "title": "Extraterritorial jurisdiction",
-      "updated": "2026-12-12",
-      "verifications": [],
+      "updated": "2026-12-13",
+      "verifications": [
+        {
+          "layer": "second-reading",
+          "who": "bilingual (EN/FR) second reading, same-family: Google Gemini (google/gemini-4-neon), the same model family as the drafter",
+          "date": "2026-12-13",
+          "sourceVersion": "Criminal Code (C-46), English and French XML from the src-data/laws-lois-xml snapshot held in the repo tree",
+          "scope": "all 36 live subsections of s. 7, English and French",
+          "found": "0 substantive discrepancies; exact age and time constants and prohibition trigger polarity confirmed in both languages. Recorded by Steward at merge from the note on this entry and PR #1013; the reading was filed with the block and stands as a second reading, so the block stays in the judgement queue."
+        }
+      ],
       "dependsOn": [
         "pilot-cc"
       ]
