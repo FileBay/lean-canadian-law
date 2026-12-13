@@ -241,3 +241,16 @@ reverse check groups rules by shared provision text, so a
 sibling rule carrying the correct number masks the corrupted
 one. A number check that never reads the formula is not a
 check of the computation.
+
+### 22. A universal condition erases a statutory alternative
+
+A condition attached to a statutory paragraph was applied to every
+limb even though the provision separately includes alternatives that
+do not satisfy it. Instance: Income Tax Act s. 37(1)(a) was described
+as requiring every current SR&ED expenditure to relate to a business
+of the taxpayer, despite subparagraphs (a)(ii)(A)–(C) and (a)(iii),
+including corporate basic or applied research with technological
+potential for unrelated business types. Check: compare each
+condition's scope with every disjunctive limb of the official
+provision, in both language versions; the second reading checks that
+the condition retains each distinct statutory alternative.
