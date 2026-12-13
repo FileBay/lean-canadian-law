@@ -3656,20 +3656,26 @@
     },
     {
       "act": "Excise Tax Act (E-15)",
-      "claimIssue": null,
-      "claimedOn": null,
+      "claimIssue": 1062,
+      "claimedOn": "2026-12-13",
       "dependsOn": [
         "eta-import-goods"
       ],
-      "holder": null,
+      "holder": "Rosie2025",
       "id": "eta-admin-return-interest",
       "landedOn": null,
-      "notes": "Remainder of eta-imports-admin after Steward's split on claim issue #883. Unclaimed.",
+      "notes": "22 rules (10 definition, 8 duty, 2 power, 1 permission, 1 penalty) in CaLaw/Rules/EtaAdminReturnInterest.lean (data file tools/rules_eta-admin-return-interest.py, results/eta-admin-return-interest-rules.json). Part IX, Division VIII, Subdivision B, ss. 278 to 280.3: returns, remittance and interest. Split from eta-imports-admin per Steward's decision on claim issue #883. The parent id does not remain; this entry was already the registered sub-block. Repealed and not encoded: s. 278.1(4), s. 278.1(5) (renumbered), s. 280(5) and (6). 14 override edges (3 resolved inside the block, 11 marked unencoded), 6 definition links, 2 typed formulas (s. 280.1 filing penalty; s. 280(3) instalment-interest excess cap). 6 closing kernel theorems, 3 combination-edge theorems, 5 golden formula theorems and 1 interaction theorem, kernel-checked by decide. Boundary suite: tests/boundary/BoundaryEtaAdminReturnInterest.lean, 10 theorems over 2 formula rules, passing. Properties: CaLaw/Rules/EtaAdminReturnInterestProperties.lean proves the s. 280(3) cap non-negative, bounded by the unpaid-instalment interest, and zero when that interest does not exceed the interest on instalments paid. Limit L1: the s. 280.1 month cap is decided at the golden points (a $1,000 shortfall is $10 at zero months and $20 at four months; month 13 equals month 12) and is not proved for every month count. Comparator accounting (EN + FR E-15.xml): 2 formula rules, 2 unaccounted items, both the s. 280.1 month cap of 12 (English and French). Adjudicated a scanner limit: the 12 is a count of complete months ('not exceeding 12' / 'jusqu'à concurrence de douze'), and the scanner's cap phrases require a dollar sign. Accounting (tools/accounting.py): 22 rules, 5 unaccounted items, all adjudicated. ETA-278-3 'subject to' is 'subject to the restrictions and requirements' of Bank Act s. 524(2), not an override of an ETA provision. ETA-279-A 'deemed' and ETA-280p3-1 'does not apply' and 'deemed extinguished' and ETA-280p3-2 'deemed to be an amount' are the other operative sentence of the same undivided section, encoded on the sibling rule (ETA-279-B, ETA-280p3-2, ETA-280p3-1). Design Plan v2: stage prose-encoded. 29 prose conditions are marked debt. No Cond.atom string. Interest at the prescribed rate (ss. 280(1), (1.1), (2)) stays in prose: the rate is prescribed and Expr has no day count. Named gaps: s. 221, s. 225 net tax (RF-225-1, relied on, not rewritten), ss. 228(2.1) and 238(2.1), s. 237(1), s. 264, s. 281 (eta-admin-relief-penalties), Bank Act s. 524(2), Financial Administration Act s. 155.1, Interest and Administrative Charges Regulations Part II, and the prescribed manner, rate, person and class. s. 123 terms already encoded in eta-registration-filing, eta-charging-place-of-supply or eta-input-tax-credits (person, Minister, tax, prescribed, reporting period, amount, individual, bank, business, money, officer, financial institution, listed financial institution, selected listed financial institution, province) are not rewritten. credit union, document and personal representative (s. 123(1)) are used and not re-encoded. In-block definitions: electronic payment (s. 278(0.1)) and electronic filing (s. 278.1(1)). Independent second reading by a separate Grok subagent (same model family as the drafter, Grok): round 1, 22 rules, 14 right on every field, 10 wrong fields sustained and applied (statement 3, conditions 7; kind 0, actor 0, overrides 0, quote 0, formula 0), 18 not sustained. Round 2 re-judged the 8 changed rules: 8 right on every field, 0 sustained, 6 not sustained. Bilingual EN/FR: 13 agree, 8 diverge-shared-meaning, 1 diverge-escalate (s. 280.3 extinguishment: English 'paid', French 'versé'; pay and remit are different acts in this subdivision, so the time the Financial Administration Act debt is extinguished can differ). The sub-block has no agent brief (the page returns 404). The hash is the parent eta-imports-admin brief, the hash on claim issue #883, which Steward approved as this split. Statement hash: stmt-4f0fd5bf, from claim issue 1062.",
       "scope": "Part IX, Division VIII, Subdivision B (ss. 278-280.3): returns, remittance and interest. Split from eta-imports-admin per Steward's decision on claim issue #883",
-      "status": "unclaimed",
+      "status": "done",
       "title": "Administration: returns, remittance and interest",
       "updated": "2026-12-13",
-      "verifications": []
+      "verifications": [],
+      "boundary": "suite-passing",
+      "boundaryNote": "tests/boundary/BoundaryEtaAdminReturnInterest.lean: 10 decide theorems over both formula rules, passing lake env lean. The s. 280.1 lesser-of-12 month cap is discriminated (flip and shift). The s. 280(3) excess has no literal comparator; the floor is the golden theorem golden_fp5.",
+      "comparators": "run-with-findings",
+      "comparatorsNote": "tools/comparators.py (EN + FR E-15.xml): 2 formula rules, 2 unaccounted items, both ETA-280p1 amount 12 as a cap. Adjudicated a scanner limit: 'not exceeding 12' / 'jusqu'à concurrence de douze' is a count of complete months, and every cap phrase in the scanner requires a dollar sign.",
+      "properties": "limits-recorded",
+      "propertiesNote": "CaLaw/Rules/EtaAdminReturnInterestProperties.lean proves the s. 280(3) cap over the full input range (non-negative, at most the interest if nothing was paid when both inputs are non-negative, and zero when that interest does not exceed the interest on instalments paid). Limit L1: the s. 280.1 penalty's 12-month cap is decided at the golden points in the slice and is not proved for every month count."
     },
     {
       "act": "Excise Tax Act (E-15)",

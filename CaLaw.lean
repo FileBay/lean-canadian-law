@@ -46,6 +46,8 @@ import CaLaw.Rules.EtaRegistrationFiling
 import CaLaw.Rules.EtaRegistrationFilingProperties
 import CaLaw.Rules.EtaImportGoods
 import CaLaw.Rules.EtaImportGoodsProperties
+import CaLaw.Rules.EtaAdminReturnInterest
+import CaLaw.Rules.EtaAdminReturnInterestProperties
 import CaLaw.Rules.AntiAvoidance
 import CaLaw.Rules.AntiAvoidanceProperties
 import CaLaw.Rules.LossesCarryovers
