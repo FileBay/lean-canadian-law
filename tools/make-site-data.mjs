@@ -193,22 +193,7 @@ const prRulesCount = async pr => {
   return found ? total : null;
 };
 async function checksState(sha) {
-  const url = `https://api.github.com/repos/${OWNER}/${REPO}/commits/${sha}/check-runs?per_page=100`;
-  let d;
-  const r = await fetch(url, { headers });
-  if (r.status === 403 && headers.Authorization) {
-    // Fork pull request tokens can be denied check-run access even for
-    // this public repository. Retry the public read without a token.
-    const publicHeaders = { Accept: headers.Accept, "User-Agent": headers["User-Agent"] };
-    const publicResponse = await fetch(url, { headers: publicHeaders });
-    if (publicResponse.status === 204 || publicResponse.status === 404) return "none";
-    if (!publicResponse.ok) throw new Error(`${url} -> ${publicResponse.status}`);
-    d = await publicResponse.json();
-  } else {
-    if (r.status === 204 || r.status === 404) return "none";
-    if (!r.ok) throw new Error(`${url} -> ${r.status}`);
-    d = await r.json();
-  }
+  const d = await get(`https://api.github.com/repos/${OWNER}/${REPO}/commits/${sha}/check-runs?per_page=100`);
   const runs = d?.check_runs || [];
   if (!runs.length) return "none";
   if (runs.some(r => r.status !== "completed")) return "running";
