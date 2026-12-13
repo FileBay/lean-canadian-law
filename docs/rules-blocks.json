@@ -570,6 +570,21 @@
             "External ITA provisions (ss. 13, 53, 95(1), 249, 251, 251.1, 252) and Income Tax Regulations",
             "No Lean files or rule encodings were modified by this verification run"
           ]
+        },
+        {
+          "layer": "second-reading",
+          "who": "independent lawyer agent, OpenAI Codex (gpt-6-luna runner; isolated same-family batch readings and bilingual/statutory adjudication)",
+          "date": "2026-12-12",
+          "sourceVersion": "Income Tax Act (I-3.3), Justice Canada XML snapshot 855cdfc (2026-11-16), lims:pit-date 2026-06-18, lims:lastAmendedDate 2026-06-18, lims:current-date 2026-10-29, English and French",
+          "scope": "46 of 46 rules, 368 of 368 fields (kind, actor, statement, conditions, amounts, formula, overrides, defLinks); full English/French comparison",
+          "found": "348 ok, 4 wrong, 16 missing, 0 contestable. Wrong: statement 2 (ITA-248-DISP, ITA-54.1-2), overrides 1 (ITA-54.1-1 target), amounts 1 (ITA-41-2 carryback/carryforward reversal). Missing: conditions 6, statement 1 (ITA-54-PR), defLinks 9. One bilingual divergence with shared meaning (ITA-54-PR s.54(c.1)(iv)); adjudicated text-only. 13 gap calls.",
+          "artifact": "verifications/ita-capital-gains-core/openai-codex-gpt-6-luna-2026-12-12.json; verifications/ita-capital-gains-core/openai-codex-gpt-6-luna-packets-2026-12-12.json; verifications/ita-capital-gains-core/openai-codex-gpt-6-luna-2026-12-12.md",
+          "notChecked": [
+            "case law",
+            "guidance divergence",
+            "provisions outside the closure",
+            "versions after the pinned date"
+          ]
         }
       ],
       "dependsOn": [
