@@ -103,4 +103,6 @@ import CaLaw.Rules.HateConversionTherapy
 import CaLaw.Rules.CppSurvivorDeathPayment
 import CaLaw.Rules.CppSurvivorDeathAmounts
 import CaLaw.Rules.CppSurvivorDeathAmountsProperties
+import CaLaw.Rules.CppPostRetirementSharing
+import CaLaw.Rules.CppPostRetirementSharingProperties
 import CaLaw.Rules.ExtraterritorialJurisdiction
