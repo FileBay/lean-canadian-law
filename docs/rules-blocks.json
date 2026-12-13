@@ -689,6 +689,22 @@
             "External ITA provisions outside ss. 45-53",
             "Case law and CRA administrative guidance"
           ]
+        },
+        {
+          "layer": "cross-family-judge",
+          "who": "independent cross-family lawyer agent: OpenAI Codex GPT-6-Luna (judging Google Gemini (Antigravity) drafter)",
+          "date": "2026-12-13",
+          "sourceVersion": "laws-lois-xml 855cdfc (Income Tax Act I-3.3 EN/FR, pit-date 2026-06-18; consolidated 2026-10-30)",
+          "scope": "59/59 rules; all 472 fields; English and French; 63 additional exact-rational Lean boundary theorems.",
+          "found": "457 ok, 8 wrong, 7 contestable, 0 missing. Wrong: kind x2, statement x1, overrides x5. Contestable: kind x1, statement x4, conditions x1, formula x1. All non-ok findings have quoted anchors.",
+          "artifact": "verifications/ita-capital-gains-acb/openai-codex-gpt-6-luna-2026-12-13.md; verifications/ita-capital-gains-acb/openai-codex-gpt-6-luna-2026-12-13.json",
+          "notChecked": [
+            "French version: checked against English; bilingual discrepancies noted in verdicts.",
+            "case law: not checked.",
+            "guidance divergence: CRA guidance and administrative interpretations not checked.",
+            "provisions outside the closure: external provisions and regulations not independently checked.",
+            "versions after the pinned date: not checked."
+          ]
         }
       ],
       "dependsOn": [
