@@ -126,9 +126,37 @@ Instance: 1,232 of the first publication's divergence rows were
 this pattern. Check: tagging gaps are filed separately
 (results/tagging-gaps.csv) and never counted as divergences.
 
+### 13. Second-direction exception override edges omitted in a paired carryforward/carryback rule
+
+A single prohibition rule encoding paired directional paragraphs —
+carryforward restrictions in the first paragraph and carryback
+restrictions in the second — populates `overrides` with `exception`
+edges quoting only the first paragraph's prohibition words while
+omitting the second paragraph's separate carryback override edges and
+distinct target set. Because the first paragraph's edges already point
+to shared encoded deduction targets, `edgeExists` combo checks and
+section-level trigger scans pass even though the second paragraph's
+override words and asymmetric scope are absent from `overrides`.
+Instance: Income Tax Act s. 111(5) (`ITA-111-5` in `ita-losses`,
+Finding #731, Fix `fix-ita-111-5-carryback-edges`), whose `overrides`
+initially carried three `exception` edges targeting `111(1)(a)`,
+`111(1)(a.1)`, and `111(1)(d)` from paragraph `111(5)(a)`'s
+carryforward bar while omitting both `111(5)(b)` carryback
+`exception` edges targeting `111(1)(a)` and `111(1)(d)` (and excluding
+`111(1)(a.1)`, since restricted interest and financing expenses are
+carried forward only). Check: no complete mechanical form; Layer 1
+trigger accounting (`tools/accounting.py`) does not flag
+`"no amount ... is deductible"` prohibitions or distinguish which
+paragraph's words populate existing `exception` edges, and
+`edgeExists` proves only `(rule, target, kind)` existence. Second-reading
+checks inspect every paragraph of a multi-paragraph override rule
+individually against both official English and French texts to verify
+that each directional bar has its own verbatim `overrides` edges and
+exact target list.
+
 ## Rules layer patterns (from the F6 pilot)
 
-### 13. A gate encoded as an exemption
+### 14. A gate encoded as an exemption
 
 A provision that fixes when another rule applies at all was
 encoded as an exemption, inventing an exempt class that does not
@@ -139,7 +167,7 @@ the application of another provision must be kind
 applicationGate; the second reading checks kind against text
 first, before any other field.
 
-### 14. A saving encoded as a condition
+### 15. A saving encoded as a condition
 
 A provision that preserves a right or power from another rule's
 effect was encoded as a condition of the rule it saves from.
@@ -148,7 +176,7 @@ Check: no complete mechanical form. Trigger accounting (Layer 1)
 confirms the saving's edge exists; the kind call is the second
 reading's.
 
-### 15. A second deeming in one provision missed
+### 16. A second deeming in one provision missed
 
 A provision with two deeming sentences carried one deeming edge.
 Instance: Income Tax Act s. 104(2) in the pilot; the second
@@ -158,7 +186,7 @@ deeming edges (Layer 1, T1 family).
 
 ## Rules layer patterns (from stage 1, Canada Workers Benefit)
 
-### 16. The dropped formula floor
+### 17. The dropped formula floor
 
 A benefit formula whose statute deems paid "the amount, if any"
 was drafted as a bare subtraction, which can go negative.
@@ -170,7 +198,7 @@ where the floor words appear, a formula whose top operation is
 a bare subtraction is flagged. The lawyer agent's step 4
 (operative-phrase accounting) is the reading-level form.
 
-### 17. Dropped definition links
+### 18. Dropped definition links
 
 A rule used a defined term, or a quantity another provision
 deems, without linking the definition. Instance: 10 of stage 1's
@@ -181,7 +209,7 @@ spouse-adjusted net income their formulas consume. Check:
 Layer 1 definition-closure accounting (D1 and D3 in
 tools/accounting.py).
 
-### 18. Missing override edges
+### 19. Missing override edges
 
 A provision that replaces or displaces another provision's
 amounts carried no edge. Instance: s. 122.71 (replaces the
@@ -191,7 +219,7 @@ s. 122.72(1)), both with empty override lists in the draft.
 Check: Layer 1 replacement and displacement accounting (T2 and
 T3 in tools/accounting.py).
 
-### 19. A surplus definition link
+### 20. A surplus definition link
 
 The mirror of pattern 17: a link to a definition the rule does
 not use. Instance: the stage 1 re-read found the s. 122.7(3)(c)
@@ -205,7 +233,7 @@ other side: inside one shared provision text, a machine cannot
 attribute a mention to the branch that uses it. The re-reading
 is the check.
 
-### 20. A flipped comparator in a typed formula
+### 21. A flipped comparator in a typed formula
 
 A cap encoded with the wrong direction: the formula takes the
 greater of the cap and the computed amount where the text
@@ -222,7 +250,7 @@ fail on the seeded copy). Number accounting does not catch
 this class: every number is present and correct, only the
 direction is wrong.
 
-### 21. A threshold corrupted inside the formula only
+### 22. A threshold corrupted inside the formula only
 
 The formula's literal threshold diverges from the text while
 the rule's amounts list still carries the correct number, so
@@ -242,7 +270,7 @@ sibling rule carrying the correct number masks the corrupted
 one. A number check that never reads the formula is not a
 check of the computation.
 
-### 22. Algebraic formulas missing the general statutory nil floor (ITA s. 257)
+### 23. Algebraic formulas missing the general statutory nil floor (ITA s. 257)
 
 An algebraic formula lacking an express `"positive or negative"`
 (`"positif ou négatif"`) carve-out was encoded with unfloored
@@ -263,7 +291,8 @@ evaluated to `-8,000` at all-zero inputs in
 `Expr.sub` nodes in typed formulas against the Act's general nil
 floor section and verify at zero/small inputs in the boundary
 suite (`tools/boundary.py`).
-### 23. A statement narrows a statutory condition beyond the enacted text
+
+### 24. A statement narrows a statutory condition beyond the enacted text
 
 A rule's `statement` paraphrases a statutory condition by
 substituting a narrower qualifying phrase than both the rule's
@@ -285,7 +314,7 @@ comparing `statement` against both `conditions` and the bilingual
 enacted text catches the paraphrase narrowing.
 ## Rules layer patterns (from bilingual judging and the finding protocol)
 
-### 24. Silent single-language encoding of a disjoint bilingual divergence
+### 25. Silent single-language encoding of a disjoint bilingual divergence
 
 A rule follows only one official language version where the English and
 French statutory texts designate irreconcilable, disjoint categories
@@ -305,7 +334,8 @@ cross-checks; any irreconcilable divergence must be flagged for
 adjudication and explicitly recorded in `statement` and the affected
 `conditions` with the Step 2 statutory context (here, `s. 207.05(4)`
 agrees across both EN `"RRIF or RRSP"` and FR `"FERR ou un REER"`).
-### 25. An adjacent subsection mis-cited in a prose cross-reference
+
+### 26. An adjacent subsection mis-cited in a prose cross-reference
 
 A rule's `statement` (or named-gap parenthetical) cites an
 adjacent subsection rather than the subsection that actually
@@ -326,7 +356,8 @@ resolution, not parenthetical subsection citations inside prose
 `statement` or `conditions` strings; the second reading must
 verify every cited unencoded subsection number against both
 official English and French statutory texts.
-### 26. Statutory deductibility recast as actual claiming
+
+### 27. Statutory deductibility recast as actual claiming
 
 A statement or typed formula variable replaces the statute's
 legal eligibility test ("deductible" / "not deductible") with an
@@ -349,7 +380,8 @@ mechanical form. Formula checks read operators and literals rather
 than variable names, and a prose gloss can mask the mismatch; the
 second reading checks formula variable names, conditions, and
 statements directly against both English and French texts.
-### 27. A statutory exclusion dropped from a parallel branch
+
+### 28. A statutory exclusion dropped from a parallel branch
 
 A parenthetical exclusion repeated across parallel branches of a
 definition or multi-limb rule is preserved in the first branch and
@@ -369,7 +401,42 @@ branch (resident vs. non-resident, spouse vs. dependant, earlier vs.
 later paragraph) individually against both official texts for
 repeated parenthetical carve-outs (`"other than..."` / `"sauf..."`).
 
-### 28. A shared subsection chapeau omitted from a nested power
+### 29. Enumerated-paragraph conditional deeming rules leaving `conditions` empty after a chapeau `quote`
+
+A rule classified as `kind = definition` carrying a statutory deeming
+(`overrides` containing a `deeming` edge) quotes only the opening
+chapeau ending at `"if"` (`"dans les cas suivants :"`) and summarizes the
+enumerated paragraphs in `statement`, while leaving `conditions` empty
+(`[]`) and omitting the provision's scope restriction and cumulative
+anti-avoidance prerequisites. Because `statement` narrates the
+paragraphs in prose and `quote` and `overrides.words` match the chapeau
+verbatim, Layer 0 quote/override checks and Layer 1 trigger, definition,
+and number accounting pass with zero flags (and typed-formula
+comparator accounting does not run on formula-less deeming rules) even
+though `conditions` omits every statutory trigger. Instance: Income Tax
+Act `s. 125(5.2)` (`ITA-125-5.2` in `ita-corp-basics`, Finding #727, Fix
+`fix-ita-125-5-2-conditions`), where `ITA-125-5.2` carried
+`conditions = []` and quoted only `"A particular corporation and
+another corporation are deemed to be associated with each other at a
+particular time for the purposes of paragraph (5.1)(b) if"`, omitting
+the `"for the purposes of paragraph (5.1)(b)"` scope limit and
+cumulative paragraphs `(a)` (direct or indirect loan or transfer of
+property), `(b)` (other corporation related at the particular time but
+not associated), and `(c)` (`"one of the reasons"` — `"l’une des
+raisons"` — being to reduce element `E` in `125(5.1)(b)`) in EN
+`I-3.3.xml` (`fid="300061"`) and FR `I-3.3.xml` (`fid="292542"`,
+`lims:pit-date="2026-06-18"`). Check: no complete mechanical form;
+Layer 0 checks and Layer 1 accounting (`tools/accounting.py`) do not
+inspect whether a conditional `definition`/deeming rule whose chapeau
+ends in `"if"` or `"dans les cas suivants :"` populates `conditions`.
+Second-reading checks inspect every conditional `definition` and
+deeming rule against both official English and French XML to verify
+that all scope limits, cumulative or disjunctive paragraph triggers,
+and purpose thresholds (preserving statutory distinctions such as `"one
+of the reasons"` vs. `"one of the main reasons"`) appear explicitly in
+`conditions`.
+
+### 30. A shared subsection chapeau omitted from a nested power
 
 A rule encoding a power in a paragraph inherits the parent subsection's
 trigger and duration, but the power record omits one or both limits,
@@ -384,7 +451,8 @@ the trigger and satisfaction limit. Check: no complete mechanical
 form. For every rule nested in a subsection with a shared chapeau,
 compare its conditions to the chapeau in English and French, and to
 sibling records, including powers encoded from the same subsection.
-### 29. Floor-check phrase mismatch silently passes unfloored subtractions in comparator accounting
+
+### 31. Floor-check phrase mismatch silently passes unfloored subtractions in comparator accounting
 
 A mechanical floor check (`C3` in `tools/comparators.py`) tested
 unfloored `sub` formulas only against two narrow exact strings
@@ -422,7 +490,7 @@ as `DIV-89-8`), and structural subtrahend-cap preservation
 (`is_bounded_sub`, preserving controls such as `ITA-41-2`), verified by
 `tests/test_comparators_c3.py`.
 
-### 30. Conditional non-definition rules leaving `conditions` empty
+### 32. Conditional non-definition rules leaving `conditions` empty
 
 A conditional non-definition rule (`applicationGate`, `duty`,
 `exemption`, `permission`, `power`, or `prohibition`) carries
@@ -453,7 +521,7 @@ both English and French XML so every trigger, temporal bound,
 carve-out, and extent limit appears in `conditions` (and typed
 `Cond` predicates where lifted).
 
-### 31. Statutory prerequisites omitted from structured application-gate conditions
+### 33. Statutory prerequisites omitted from structured application-gate conditions
 
 An `applicationGate` rule's `conditions` list is empty or incomplete even
 though the enacted provision makes the rule's operation depend on a trigger
@@ -467,7 +535,7 @@ compares `conditions` individually against the operative trigger and each
 conjunctive or disjunctive prerequisite in both official English and French
 texts; do not infer structured conditions from prose fields.
 
-### 32. Attached statutory conditions omitted from the structured conditions field
+### 34. Attached statutory conditions omitted from the structured conditions field
 
 A rule's prose statement may describe a provision's trigger or limits
 while its structured `conditions` field remains empty, losing the
@@ -483,7 +551,7 @@ time limits, and carve-outs against its structured `conditions` field
 in the official English and French texts, even when the statement or
 an override also describes some of them.
 
-### 33. Paragraph chapeau cutoff and carve-out omitted from a compressed multi-paragraph definition
+### 35. Paragraph chapeau cutoff and carve-out omitted from a compressed multi-paragraph definition
 
 A `definition` rule summarizing a multi-paragraph enumeration drops a
 paragraph chapeau's temporal acquisition gate and internal
@@ -504,7 +572,7 @@ multi-paragraph definitions, check each paragraph's own chapeau
 individually in English and French for temporal cutoffs and internal
 carve-outs, not only its inner subparagraph thresholds.
 
-### 34. Trailing subparagraph-scoped exception generalized across sibling subparagraphs
+### 36. Trailing subparagraph-scoped exception generalized across sibling subparagraphs
 
 A statutory exception placed after a multi-subparagraph list and
 expressly limited to named subparagraphs (`"other than any property
@@ -522,7 +590,40 @@ text limits it strictly to `(e)(i)` and `(e)(ii)`. Check: no complete
 mechanical form; second-reading checks must verify the exact
 subparagraph scope (`(i) or (ii)` vs. `(i)–(iv)`) of every trailing
 exception in both English and French XML.
-### 35. A time-indexed proportional deeming flattened into an aggregate statement
+
+### 37. Conditional definition or deeming rules leaving `conditions` empty
+
+A rule classified as `kind = definition` (including statutory deeming
+or fictional-computation rules) leaves `conditions` empty (`[]`) even
+though the provision attaches explicit statutory triggers, conjunctive
+prerequisites, purpose tests, or scope limits (`"Where ..."`, `"if ..."`,
+`"for the purposes of ..."` / `"dans le cas où ..."`, `"si ..."`,
+`"s’il ..."`, `"Pour l’application du présent article"`). Because
+`statement` narrates those prerequisites in prose and `overrides` holds
+the deeming edge, Layer 0 quote/override checks and Layer 1 trigger and
+number accounting pass while structured `conditions` remains empty.
+Instance: Income Tax Act `s. 125(6)` (`ITA-125-6` in `ita-corp-basics`,
+Finding #728, Fix `fix-ita-125-6-conditions`), where `ITA-125-6`
+initially carried `conditions = []` while `s. 125(6)` (EN `I-3.3.xml`
+`fid="300066"`, FR `fid="292547"`, `lims:pit-date="2026-06-18"`)
+attaches `"for the purposes of this section"` / `"in respect of those
+partnerships"` scope limits, membership of the corporation in a
+particular partnership in a taxation year, membership of it or an
+associated corporation in one or more other partnerships in the year,
+and the `"one of the main reasons for the separate existence of the
+partnerships is to increase the amount of a deduction of any
+corporation under subsection 125(1)"` purpose prerequisite. Check: no
+complete mechanical form; Layer 0–1 checks (`tools/accounting.py`,
+`tools/comparators.py`) do not flag `kind = definition` rules with
+`conditions = []` when conditional or scope phrases appear in the
+provision text. Second-reading checks inspect every conditional
+`definition` and deeming rule against both official English and French
+XML — never treating `definition` as unconditional by default — and
+verify that every statutory prerequisite, temporal bound, actor
+disjunction, purpose test, and scope limit is explicitly recorded in
+`conditions`.
+
+### 38. A time-indexed proportional deeming flattened into an aggregate statement
 
 A rule paraphrases a statutory look-through or attribution deeming as a
 general proportional relationship, dropping the time at which the deemed
@@ -547,7 +648,7 @@ verify that phrases such as “at any time,” “at that time,” and “the pe
 that includes that time” retain the same temporal anchor throughout the
 calculation.
 
-### 36. A numeric eligibility threshold omitted from a typed rule's amounts
+### 39. A numeric eligibility threshold omitted from a typed rule's amounts
 
 A typed rule preserves the calculation operator but omits a numeric
 threshold that limits when the calculation applies, so the recorded rule
@@ -562,7 +663,7 @@ mechanical form. In a typed rule, the second reading checks numeric
 eligibility thresholds in the official text against `amounts` even when
 the same number is absent from the formula operands and the comparator
 matches.
-### 37. A closing carve-out omitted inside a "read-as" replacement provision
+### 40. A closing carve-out omitted inside a "read-as" replacement provision
 
 A provision that directs another provision to be "read as" or replaced
 for a special case (`"shall be read as"` / `"est remplacé par ce qui
@@ -587,7 +688,22 @@ subparagraph inside `"read-as"` / `"remplacé par"` blocks end-to-end
 against both English and French XML for closing `"except to the extent"`
 (`"sauf dans la mesure où"`) carve-outs.
 
-### 38. An enacted disjunction between nested alternatives encoded as a sum
+### 41. An application gate omits its edge to the gated rule
+
+An `applicationGate` states that another encoded provision applies under
+specified circumstances but carries no override edge to that provision,
+leaving the rule graph disconnected from the gate it describes. Instance:
+Income Tax Act s. 112(5) (`DIV-112-5`, Finding #474), which says
+“Subsection 112(5.2) applies to the disposition of a share by a taxpayer in a
+taxation year where” but had `overrides: []` despite encoded s. 112(5.2).
+Pattern 18 concerns missing edges for provisions that replace or displace
+another provision's amounts; this pattern covers the application relation
+declared by a gate. Check: no complete mechanical form. For each
+`applicationGate`, the second reading identifies provisions named as
+applying in the operative English and French text and verifies that each
+encoded target has the corresponding override edge on the gate, quoting the
+operative words.
+### 42. An enacted disjunction between nested alternatives encoded as a sum
 
 When a statutory amount is stated as “equal to (iii) ... or (iv) ...” (or
 the French equivalent “égal : (iii) soit ... (iv) soit ...”), an encoding
@@ -609,7 +725,7 @@ operator from labels or prose such as “total of”.
 
 ## Rules layer patterns (from confirmed findings)
 
-### 39. A defined expenditure class used without its statutory qualifier
+### 43. A defined expenditure class used without its statutory qualifier
 
 A defined category in a reduction was summarized without the narrower
 qualifier attached to that category in the operative provision, making
@@ -624,7 +740,7 @@ operative statutory description, including modifiers and temporal and
 purpose limits, against the official Justice Laws XML; for s. 37(1)(e)
 verify the current-nature, preceding-year, and s. 127 SR&ED limits.
 
-### 40. Multiple statutory norms and actors collapsed into one rule
+### 44. Multiple statutory norms and actors collapsed into one rule
 
 A provision's separate operative clauses are encoded as one rule
 with a combined actor or statement, merging distinct legal effects
@@ -639,3 +755,81 @@ compares each operative clause and its actor in both official
 languages, then verifies that each distinct norm is represented
 by a separate rule with one operative statement and the proper
 actor under `docs/rule-shape.md`.
+
+### 45. Bilingual property referents silently conflated across parallel limbs
+
+A rule compresses parallel English and French limbs into one paraphrase without
+recording a difference in their property referents. Instance: Income Tax Act
+s. 74.5(6)(b) (`ITA-74.5-6`, Finding #565): English says “property,” while
+French says “ce bien”; the preceding paragraph (a) says “that property, or
+property substituted therefor” / “ce bien ou un bien y substitué.” The old
+shared paraphrase did not record the wording difference or its context. Check:
+no complete mechanical form. For parallel bilingual limbs, compare the
+referents and antecedents in both official texts, and record textual
+divergences explicitly without resolving legal effect unless the context
+supports that conclusion.
+### 46. Application-gate rules leaving `conditions` empty and encoding their gate edge as `exception`
+
+An `applicationGate` rule — whose entire normative function is
+restricting when another rule applies to the satisfaction of statutory
+prerequisites — leaves `conditions` empty (`[]`), compresses those
+prerequisites in prose inside `statement` (dropping a
+`"having regard to all the circumstances, it may reasonably be
+considered"` standard or distorting a single-year counterfactual tax
+comparison into a multi-year aggregate), and tags its override edge to
+the gated provision as `exception` instead of `subjectTo`
+(`docs/rule-shape.md`). Instance: Income Tax Act `s. 112(2.5)`
+(`DIV-112-2.5` in `ita-dividends-integration`, Finding `#726`, Fix
+`fix-div-112-2-5-conditions`; part of `21` of `24` `applicationGate`
+rules in that block initially carrying `conditions = []`), where
+`DIV-112-2.5` left `conditions = []`, omitted `"having regard to all
+the circumstances, it may reasonably be considered"` (`"il est
+raisonnable de considérer en contexte"`) and `"event"` (`"événement"`),
+compressed the single-year counterfactual comparing taxes payable
+`"for a taxation year"` against what they would be `"for the year"` if
+the investment income were the corporation's only income `"for the year
+and all other taxation years"` with no `ss. 127(5)` or `127.2(1)`
+deductions into `"lower total tax ... across all years"`, omitted the
+French `"dividende reçu sur une action"` (`"received"`), and tagged its
+`112(2.4)` gate edge as `exception` rather than `subjectTo`. Check: no
+complete mechanical form; Layer 0 quote/override checks, Layer 1
+accounting (`tools/accounting.py`, `tools/comparators.py`), and
+`edgeExists` combo checks pass when `quote` and `overrides.words` match
+the XML and `conditions` is empty. Second-reading checks must verify
+that every `applicationGate` rule populates `conditions` with every
+statutory prerequisite, standard of review, and counterfactual test
+from both English and French XML and carries `subjectTo` on its gate
+edge.
+
+### 47. Conditional rules leaving `conditions` empty while compressing prerequisites in `statement`
+
+A conditional rule (`prohibition`, `applicationGate`, or conditional
+`definition`/deeming) carries `conditions = []` and narrates or
+paraphrases its statutory prerequisites only inside `statement`, often
+dropping limiting qualifiers such as a share-specific nexus (`"in
+respect of the share"` / `"relativement à l’action"`), corporate
+capital-stock qualifiers (`"of the capital stock of a corporation"` /
+`"du capital-actions d’une société"`), or cumulative paragraph triggers
+after a chapeau ending in `"where"` or `"if"`. Because `quote` and
+`overrides.words` match the statutory opening text or chapeau verbatim
+and prose-only rules have no typed formulas, Layer 0 quote/override checks, Layer 1
+accounting (`tools/accounting.py`, `tools/comparators.py`), and
+`edgeExists` combo checks pass with zero flags even though
+`conditions` omits every prerequisite that triggers the norm. Instance:
+Income Tax Act `s. 112(2.3)` (`DIV-112-2.3` in
+`ita-dividends-integration`, Finding `#724`, Fix
+`fix-div-112-2-3-conditions`; sibling conditional empty-`conditions`
+findings `#726`, `#727`, and `#728` exemplify the same class across
+`applicationGate` and `definition` rules), where `DIV-112-2.3` left
+`conditions = []` and compressed `statement` to omit `"of the capital
+stock of a corporation"` (`"du capital-actions d’une société"`) and
+`"in respect of the share"` (`"relativement à l’action"`) from EN
+`I-3.3.xml` (`fid="297135"`) and FR `I-3.3.xml` (`fid="289699"`,
+`lims:pit-date="2026-06-18"`). Check: no complete mechanical form;
+Layer 0 and Layer 1 checks do not inspect whether a conditional
+non-definition rule or conditional `"where"`/`"if"` rule populates
+`conditions`. Second-reading checks compare every conditional rule
+whose enacted text introduces prerequisites with `"where"`, `"if"`,
+`"unless"`, `"s’il"`, or `"lorsque"` against both English and French
+XML to verify that every trigger, nexus qualifier, and scope limit
+appears explicitly in `conditions` as well as `statement`.
