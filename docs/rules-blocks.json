@@ -1673,6 +1673,23 @@
           "sourceVersion": "Criminal Code (C-46), English and French XML from the src-data/laws-lois-xml snapshot held in the repo tree",
           "scope": "all 36 live subsections of s. 7, English and French",
           "found": "0 substantive discrepancies; exact age and time constants and prohibition trigger polarity confirmed in both languages. Recorded by Steward at merge from the note on this entry and PR #1013; the reading was filed with the block and stands as a second reading, so the block stays in the judgement queue."
+        },
+        {
+          "layer": "cross-family-judge",
+          "who": "independent blind bilingual judge, Anthropic Claude (claude-fable-5-2, two blind sittings via Claude Code CLI under @muzammilrahimi); cross-family to the recorded Google Gemini drafter (google/gemini-4-neon)",
+          "date": "2026-12-13",
+          "sourceVersion": "Criminal Code (C-46), C-46.xml, English and French, lims:pit-date 2026-07-18, lims:current-date 2026-07-21, src-data/laws-lois-xml",
+          "scope": "49 of 49 rules, 392 of 392 fields (kind, actor, statement, conditions, amounts, formula, overrides, defLinks), English and French bilingual pass",
+          "found": "40 of 49 rules right on all 8 fields (382 ok, 1 wrong, 0 missing, 9 contestable across 392 fields; 0 anchor failures). Defects by field: kind: 2 contestable; conditions: 4 contestable; overrides: 1 wrong, 3 contestable. Bilingual pass (49/49): 30 agree, 16 diverge-shared-meaning, 3 diverge-escalate. 22 gap calls; 3 escalations. No rules were modified by this run.",
+          "artifact": "verifications/cc-extraterritorial-jurisdiction/claude-fable-5-2-2026-12-13.md",
+          "notChecked": [
+            "Lean build: lake build CaLaw was not run for this read-only verification run; slice kernel theorems are checked by repository CI",
+            "comparator accounting, boundary suites, and combination properties: not applicable (block has 0 typed formulas)",
+            "case law",
+            "guidance divergence",
+            "provisions outside the closure",
+            "versions after the pinned date (lims:pit-date 2026-07-18)"
+          ]
         }
       ],
       "dependsOn": [
