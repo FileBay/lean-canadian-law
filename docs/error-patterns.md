@@ -368,3 +368,18 @@ the earlier branch. Second-reading checks compare every parallel
 branch (resident vs. non-resident, spouse vs. dependant, earlier vs.
 later paragraph) individually against both official texts for
 repeated parenthetical carve-outs (`"other than..."` / `"sauf..."`).
+
+### 28. Applicability prerequisites omitted beside a typed formula
+
+A typed formula records the calculation after a statutory trigger but
+omits the trigger's eligibility conditions and numeric threshold. The
+arithmetic can be correct while the rule is exposed to cases where the
+statute does not apply. Instance: Income Tax Act s. 125(5)(a)
+(`ITA-125-5A`, Finding #493): `lesser(blFirst, blPart)` represented the
+lesser-of calculation, but `conditions` and `amounts` were empty despite
+the requirement for more than one taxation year ending in the same
+calendar year and association in 2 or more of those years. Check: no
+complete mechanical form. Formula and comparator checks validate the
+calculation's operators and literals; a second reading must separately
+account for the provision's applicability language and put each trigger
+in `conditions` and each operative numeric threshold in `amounts`.
