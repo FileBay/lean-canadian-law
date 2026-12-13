@@ -1730,6 +1730,22 @@
             "provisions outside the closure",
             "versions after the pinned date"
           ]
+        },
+        {
+          "layer": "second-reading",
+          "who": "independent lawyer agent: OpenAI Codex",
+          "date": "2026-12-13",
+          "sourceVersion": "Criminal Code (C-46), Justice Canada laws-lois-xml snapshot 37bd482b1bbcff2da542853f6b14c7cf5b6f836f (2026-12-11), English and French; lims:pit-date 2026-07-18, lims:current-date 2026-07-21; consolidation dated 2026-07-22",
+          "scope": "45/45 rules, 360/360 fields (kind, actor, statement, conditions, amounts, formula, overrides, defLinks), English and French.",
+          "found": "346 ok, 3 wrong, 11 contestable, 0 missing. Wrong: conditions x2 (CC-245-1-a/b add a sibling-subsection exemption as an offence condition); overrides x1 (CC-263.1-4 target is broader than the stated paragraphs). Contestable: statement x6 and conditions x5 on bilingual scope/wording. Every wrong or contestable field has a quoted statutory anchor.",
+          "artifact": "verifications/cc-bodily-harm-threats/openai-codex-2026-12-13.md; verifications/cc-bodily-harm-threats/openai-codex-2026-12-13.json; verifications/cc-bodily-harm-threats/packets-openai-codex-2026-12-13.json",
+          "notChecked": [
+            "French version: checked against English for all rules; unresolved bilingual points are recorded.",
+            "case law: not checked; no case extracts in packet.",
+            "guidance divergence: not checked; no guidance in packet.",
+            "provisions outside the closure: not independently checked beyond named closure and explicit references.",
+            "versions after the pinned date: not checked."
+          ]
         }
       ],
       "dependsOn": [
@@ -2551,7 +2567,25 @@
       "status": "done",
       "title": "Survivor and death benefits: entitlement",
       "updated": "2026-12-13",
-      "verifications": []
+      "verifications": [
+        {
+          "layer": "cross-family-judge",
+          "who": "independent lawyer agent: OpenAI Codex (GPT-6 Luna)",
+          "modelFamily": "OpenAI Codex",
+          "drafterFamily": "Grok (Grok Bot), declared on claim #943",
+          "date": "2026-12-13",
+          "sourceVersion": "Canada Pension Plan (C-8), LIMS pit-date 2026-10-31, lastAmendedDate 2026-10-31, current-date 2026-11-12; official English and French XML",
+          "scope": "28 of 28 rules; 224 of 224 fields (kind, actor, statement, conditions, amounts, formula, overrides, defLinks); bilingual review",
+          "found": "151 of 224 fields ok and 73 wrong: conditions x1 (CPP-63-1 omits the later-spouse death/application trigger); historical/non-operative source mismatch x72 across CPP-63-3, -4, -5, -6, -7, -7-1, -8, -9 and -10. Those texts are in the XML Related Provisions material, labelled 2016, c. 14, s. 63; operative Body/Section 63 has only subsections (1) and (2). Independent blind second reading agreed with CPP-63-1 conditions finding.",
+          "artifact": "verifications/cpp-survivor-death-entitlement/openai-codex-gpt-6-luna-2026-12-13.json and .md",
+          "notChecked": [
+            "case law",
+            "guidance divergence",
+            "provisions outside the closure",
+            "versions after the pinned date"
+          ]
+        }
+      ]
     },
     {
       "act": "Canada Pension Plan (C-8)",
@@ -2897,6 +2931,29 @@
             "provisions outside the closure: OAS Parts I-III, s. 2 first/second adjustment quarter (encoded in oas-gis), OAS Regulations, ITA s. 180.2 recovery tax, and external statutes (DESDA, Tax Court of Canada Act, Federal Courts Act, FAA, Interpretation Act, Criminal Code, Citizenship Act, IRPA, CCRA, Statistics Act, Old Age Pensions Act 1927)",
             "versions after the pinned date (lims:pit-date 2026-06-18)"
           ]
+        },
+        {
+          "layer": "cross-family-judge",
+          "who": "independent cross-family lawyer agent: OpenAI Codex (GPT-6; gpt-6-luna runner)",
+          "modelFamily": "OpenAI Codex",
+          "modelVersion": "GPT-6 / gpt-6-luna",
+          "drafterFamily": "Google Gemini (recorded in upstream/main:docs/rules-blocks.json)",
+          "date": "2026-12-13",
+          "sourceVersion": "Old Age Security Act (O-9), Justice Canada laws-lois-xml snapshot 855cdfc, lims:pit-date 2025-10-01, lims:current-date 2025-10-14, English and French",
+          "scope": "120 of 120 rules; 960 of 960 fields (kind, actor, statement, conditions, amounts, formula, overrides, defLinks), full English and French review; 245 hand-authored fact patterns included in packet; every non-ok verdict has an XML substring anchor.",
+          "found": "92 of 120 rules ok on all eight fields. 960 fields: 920 ok, 12 wrong, 8 missing, 20 contestable. Wrong: kind 8, actor 1, statement 1, conditions 1, overrides 1. Missing: conditions 4, statement 1, overrides 1, defLinks 2. Contestable: statement 9, actor 5, conditions 3, overrides 2, kind 1. Main findings include unsupported gate/saving kinds, s. 27 mandatory CPI adjustment, the two distinct s. 30(2) deemings, s. 31(4) saving direction, s. 37(2.1) amount distinction, and missing statutory conditions in ss. 38(1), 44.1(4), 44.2(2), 44.2(11). Nine bilingual shared-meaning questions are escalated. Amounts and formula fields: 120/120 ok. Prior-run field differences: 45 vs Anthropic Claude Fable 5.2 (2026-12-11), 36 vs Google Gemini (2026-12-10), 41 vs Google Gemini 4 Neon (2026-12-10). No rules changed.",
+          "artifact": "verifications/oas-general-recovery/openai-codex-2026-12-13.json; verifications/oas-general-recovery/openai-codex-2026-12-13.md; verifications/oas-general-recovery/packet-openai-codex-2026-12-13.json",
+          "notChecked": [
+            "case law",
+            "guidance divergence",
+            "provisions outside the closure",
+            "versions after the pinned date"
+          ],
+          "checked": [
+            "French version"
+          ],
+          "statementHash": "stmt-27c1ae7e",
+          "mechanical": "Block checker 120 rules/60 edges, quote/override/section checks pass; check_golden and check_counts pass; lake build CaLaw and targeted Lean slice check pass; no sorry/native_decide; accounting/comparators/boundary not applicable as recorded."
         }
       ],
       "dependsOn": []

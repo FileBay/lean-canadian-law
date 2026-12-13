@@ -1218,6 +1218,26 @@ def evalBenefitCond (c : BenefitClaimant) : BenefitCond → Bool
   | .and a b => evalBenefitCond c a && evalBenefitCond c b
   | .or a b => evalBenefitCond c a || evalBenefitCond c b
   | .not a => !evalBenefitCond c a
+set_option maxRecDepth 8192
+
+/-- A province of Canada, as a typed value. The property
+    slice (BIA s. 67(1)(b)) names the province where property
+    is situated and the province where the bankrupt resides
+    as two separate values of this type, so the two can
+    differ. -/
+inductive Province where
+  | alberta
+  | britishColumbia
+  | manitoba
+  | newBrunswick
+  | newfoundlandAndLabrador
+  | novaScotia
+  | ontario
+  | princeEdwardIsland
+  | quebec
+  | saskatchewan
+  deriving DecidableEq, Repr
+
 /-- One insolvency matter the surplus-income conditions are
     predicates over: the event that fixes the date of the
     bankruptcy, the amount asked about, and the acts and
@@ -1254,7 +1274,38 @@ def evalBenefitCond (c : BenefitClaimant) : BenefitCond → Bool
     no number is prescribed and the statutory number in the
     condition is used. `prescribedDaysForAutomaticRevival`
     is the separate prescribed number for the revival period
-    in that subsection, or 0 when the statutory number is used. -/
+    in that subsection, or 0 when the statutory number is used.
+    The fields after `inspectorsHaveApprovedConsumerProposal`
+    are the property slice (ss. 67, 95 and 96, machinery
+    issue #885). They default, so a matter literal written
+    for an earlier slice still elaborates. `propertySitus`
+    and `debtorResidence` are the two provinces s. 67(1)(b)
+    names, kept apart: neither is read off the other, and
+    the applicable provincial exemption is its own fact
+    (`propertyExemptUnderApplicableProvincialLaw`), never
+    inferred from the two provinces matching.
+    `transferMonthsBeforeInitialBankruptcyEvent` is whole
+    months from a transfer to the date of the initial
+    bankruptcy event, counted up: a transfer on the day
+    exactly n months before that date counts n, and a
+    transfer one day earlier counts n + 1, so a period that
+    runs from n months before that date includes the first
+    day and excludes the day before it. A transfer that is
+    not before that date carries
+    `transferOnOrAfterInitialEventOnOrBeforeBankruptcy`
+    instead when it falls in the segment from that date to
+    the date of the bankruptcy. The two flags are separate
+    inputs; neither is computed from the other.
+    `contributionMonthsBeforeDateOfBankruptcy` is counted
+    the same way, from a contribution to the date of the
+    bankruptcy, with `contributionBeforeDateOfBankruptcy`
+    marking that the contribution is before that date at
+    all. `considerationValue` and `fairMarketValue` are
+    whole dollars, kept apart: what the debtor received
+    and what the property or services were worth.
+    Insolvency at the transfer, insolvency caused by the
+    transfer, and intent to defraud, defeat or delay a
+    creditor are three separate facts. -/
 structure InsolvencyMatter where
   daysAfterTrusteeInformedCreditor : Nat
   daysAfterThirtyDayPeriodEnds : Nat
@@ -1348,6 +1399,60 @@ structure InsolvencyMatter where
   refusedOrNeglectedCounsellingUnder66_13_2_b : Bool := false
   thereAreInspectors : Bool := false
   inspectorsHaveApprovedConsumerProposal : Bool := false
+  propertySitus : Option Province := none
+  debtorResidence : Option Province := none
+  personIsBankrupt : Bool := false
+  propertyHeldInTrustForAnotherPerson : Bool := false
+  propertyExemptUnderApplicableProvincialLaw : Bool := false
+  paymentIsGstCreditPayment : Bool := false
+  paymentMadeToBankruptInPrescribedCircumstances : Bool := false
+  paymentNotPropertyUnder67_1_a_or_b : Bool := false
+  paymentIsPrescribedEssentialNeedsPayment : Bool := false
+  propertyInRegisteredOrPrescribedPlan : Bool := false
+  propertyOfBankruptAtBankruptcyOrAcquiredBeforeDischarge : Bool := false
+  includesIncomeTaxRefundForYearOfBankruptcy : Bool := false
+  portionNotSubjectToOperationOfAct : Bool := false
+  bankruptIsJudgmentDebtorNamedInFoaeaGarnisheeSummons : Bool := false
+  moneyGarnishablePayableToBankruptUnderSummons : Bool := false
+  powerExercisableByBankruptForOwnBenefitOverProperty : Bool := false
+  statutoryProvisionDeemsPropertyHeldInTrustForHerMajesty : Bool := false
+  propertyWouldNotBeRegardedAsHeldInTrustAbsentDeemingProvision : Bool := false
+  amountsDeemedHeldInTrustUnderFederalProvisionOrQualifyingProvincialLaw : Bool := false
+  provincialLawImposesTaxSimilarToIncomeTaxActTax : Bool := false
+  amountsOfSameNatureAsIta227_4 : Bool := false
+  provinceProvidesComprehensivePensionPlan : Bool := false
+  provincialLawEstablishesProvincialPensionPlan : Bool := false
+  amountsOfSameNatureAsCpp23_3Or4 : Bool := false
+  actByInsolventPerson : Bool := false
+  actInFavourOfArmsLengthCreditorOrPersonInTrustForCreditor : Bool := false
+  actInFavourOfNonArmsLengthCreditorOrPersonInTrustForCreditor : Bool := false
+  actWithViewToGivingCreditorPreferenceOverAnother : Bool := false
+  actHasEffectOfGivingCreditorPreferenceOverAnother : Bool := false
+  actIsReferredToIn95_1_a : Bool := false
+  noEvidenceToContraryOnPreference : Bool := false
+  actIsMarginDepositOrEligibleFinancialContractCollateralTransfer : Bool := false
+  bodyActsAsIntermediaryForClearingMembersInSecuritiesTransactions : Bool := false
+  personInBusinessOfEffectingSecuritiesTransactions : Bool := false
+  personUsesClearingHouseAsIntermediary : Bool := false
+  personIsSuretyOrGuarantorForDebtDueToCreditor : Bool := false
+  paymentDepositOrTransferToClearingHouseUnderItsRules : Bool := false
+  depositToAssureOrFulfilClearingMemberObligationsInSecuritiesTransactions : Bool := false
+  trusteeAppliesUnderSection96 : Bool := false
+  transactionIsTransferAtUndervalue : Bool := false
+  transferMeets96_1_aOr96_1_b : Bool := false
+  partyDealtAtArmsLengthWithDebtor : Bool := false
+  debtorInsolventAtTimeOfTransfer : Bool := false
+  debtorRenderedInsolventByTransfer : Bool := false
+  debtorIntendedToDefraudDefeatOrDelayCreditor : Bool := false
+  personNotDealingAtArmsLengthWithPartyToTransfer : Bool := false
+  personReceivesOrCausesBenefitByReasonOfTransfer : Bool := false
+  transferMonthsBeforeInitialBankruptcyEvent : Nat := 0
+  transferBeforeInitialBankruptcyEvent : Bool := false
+  transferOnOrAfterInitialEventOnOrBeforeBankruptcy : Bool := false
+  contributionMonthsBeforeDateOfBankruptcy : Nat := 0
+  contributionBeforeDateOfBankruptcy : Bool := false
+  considerationValue : Nat := 0
+  fairMarketValue : Nat := 0
   deriving DecidableEq, Repr
 
 /-- A named yes-or-no fact about an insolvency matter.
@@ -1355,8 +1460,9 @@ structure InsolvencyMatter where
     The constructors from `individualBankrupt` on are the
     discharge slice. The constructors from
     `consumerDebtorIsBankrupt` on are the consumer-proposal
-    slice. A leaf is one of these constructors, never a
-    string. -/
+    slice. The constructors from `personIsBankrupt` on are
+    the property slice (ss. 67, 95 and 96). A leaf is one
+    of these constructors, never a string. -/
 inductive InsolvencyFact where
   | bankruptcyOrderGranted
   | assignmentFiled
@@ -1439,6 +1545,51 @@ inductive InsolvencyFact where
   | refusedOrNeglectedCounsellingUnder66_13_2_b
   | thereAreInspectors
   | inspectorsHaveApprovedConsumerProposal
+  | personIsBankrupt
+  | propertyHeldInTrustForAnotherPerson
+  | propertyExemptUnderApplicableProvincialLaw
+  | paymentIsGstCreditPayment
+  | paymentMadeToBankruptInPrescribedCircumstances
+  | paymentNotPropertyUnder67_1_a_or_b
+  | paymentIsPrescribedEssentialNeedsPayment
+  | propertyInRegisteredOrPrescribedPlan
+  | propertyOfBankruptAtBankruptcyOrAcquiredBeforeDischarge
+  | includesIncomeTaxRefundForYearOfBankruptcy
+  | portionNotSubjectToOperationOfAct
+  | bankruptIsJudgmentDebtorNamedInFoaeaGarnisheeSummons
+  | moneyGarnishablePayableToBankruptUnderSummons
+  | powerExercisableByBankruptForOwnBenefitOverProperty
+  | statutoryProvisionDeemsPropertyHeldInTrustForHerMajesty
+  | propertyWouldNotBeRegardedAsHeldInTrustAbsentDeemingProvision
+  | amountsDeemedHeldInTrustUnderFederalProvisionOrQualifyingProvincialLaw
+  | provincialLawImposesTaxSimilarToIncomeTaxActTax
+  | amountsOfSameNatureAsIta227_4
+  | provinceProvidesComprehensivePensionPlan
+  | provincialLawEstablishesProvincialPensionPlan
+  | amountsOfSameNatureAsCpp23_3Or4
+  | actByInsolventPerson
+  | actInFavourOfArmsLengthCreditorOrPersonInTrustForCreditor
+  | actInFavourOfNonArmsLengthCreditorOrPersonInTrustForCreditor
+  | actWithViewToGivingCreditorPreferenceOverAnother
+  | actHasEffectOfGivingCreditorPreferenceOverAnother
+  | actIsReferredToIn95_1_a
+  | noEvidenceToContraryOnPreference
+  | actIsMarginDepositOrEligibleFinancialContractCollateralTransfer
+  | bodyActsAsIntermediaryForClearingMembersInSecuritiesTransactions
+  | personInBusinessOfEffectingSecuritiesTransactions
+  | personUsesClearingHouseAsIntermediary
+  | personIsSuretyOrGuarantorForDebtDueToCreditor
+  | paymentDepositOrTransferToClearingHouseUnderItsRules
+  | depositToAssureOrFulfilClearingMemberObligationsInSecuritiesTransactions
+  | trusteeAppliesUnderSection96
+  | transactionIsTransferAtUndervalue
+  | transferMeets96_1_aOr96_1_b
+  | partyDealtAtArmsLengthWithDebtor
+  | debtorInsolventAtTimeOfTransfer
+  | debtorRenderedInsolventByTransfer
+  | debtorIntendedToDefraudDefeatOrDelayCreditor
+  | personNotDealingAtArmsLengthWithPartyToTransfer
+  | personReceivesOrCausesBenefitByReasonOfTransfer
   deriving DecidableEq, Repr
 
 /-- Whether a named insolvency fact holds of a matter. -/
@@ -1555,6 +1706,51 @@ def insolvencyFactHolds (m : InsolvencyMatter) : InsolvencyFact → Bool
   | .thereAreInspectors => m.thereAreInspectors
   | .inspectorsHaveApprovedConsumerProposal =>
       m.inspectorsHaveApprovedConsumerProposal
+  | .personIsBankrupt => m.personIsBankrupt
+  | .propertyHeldInTrustForAnotherPerson => m.propertyHeldInTrustForAnotherPerson
+  | .propertyExemptUnderApplicableProvincialLaw => m.propertyExemptUnderApplicableProvincialLaw
+  | .paymentIsGstCreditPayment => m.paymentIsGstCreditPayment
+  | .paymentMadeToBankruptInPrescribedCircumstances => m.paymentMadeToBankruptInPrescribedCircumstances
+  | .paymentNotPropertyUnder67_1_a_or_b => m.paymentNotPropertyUnder67_1_a_or_b
+  | .paymentIsPrescribedEssentialNeedsPayment => m.paymentIsPrescribedEssentialNeedsPayment
+  | .propertyInRegisteredOrPrescribedPlan => m.propertyInRegisteredOrPrescribedPlan
+  | .propertyOfBankruptAtBankruptcyOrAcquiredBeforeDischarge => m.propertyOfBankruptAtBankruptcyOrAcquiredBeforeDischarge
+  | .includesIncomeTaxRefundForYearOfBankruptcy => m.includesIncomeTaxRefundForYearOfBankruptcy
+  | .portionNotSubjectToOperationOfAct => m.portionNotSubjectToOperationOfAct
+  | .bankruptIsJudgmentDebtorNamedInFoaeaGarnisheeSummons => m.bankruptIsJudgmentDebtorNamedInFoaeaGarnisheeSummons
+  | .moneyGarnishablePayableToBankruptUnderSummons => m.moneyGarnishablePayableToBankruptUnderSummons
+  | .powerExercisableByBankruptForOwnBenefitOverProperty => m.powerExercisableByBankruptForOwnBenefitOverProperty
+  | .statutoryProvisionDeemsPropertyHeldInTrustForHerMajesty => m.statutoryProvisionDeemsPropertyHeldInTrustForHerMajesty
+  | .propertyWouldNotBeRegardedAsHeldInTrustAbsentDeemingProvision => m.propertyWouldNotBeRegardedAsHeldInTrustAbsentDeemingProvision
+  | .amountsDeemedHeldInTrustUnderFederalProvisionOrQualifyingProvincialLaw => m.amountsDeemedHeldInTrustUnderFederalProvisionOrQualifyingProvincialLaw
+  | .provincialLawImposesTaxSimilarToIncomeTaxActTax => m.provincialLawImposesTaxSimilarToIncomeTaxActTax
+  | .amountsOfSameNatureAsIta227_4 => m.amountsOfSameNatureAsIta227_4
+  | .provinceProvidesComprehensivePensionPlan => m.provinceProvidesComprehensivePensionPlan
+  | .provincialLawEstablishesProvincialPensionPlan => m.provincialLawEstablishesProvincialPensionPlan
+  | .amountsOfSameNatureAsCpp23_3Or4 => m.amountsOfSameNatureAsCpp23_3Or4
+  | .actByInsolventPerson => m.actByInsolventPerson
+  | .actInFavourOfArmsLengthCreditorOrPersonInTrustForCreditor => m.actInFavourOfArmsLengthCreditorOrPersonInTrustForCreditor
+  | .actInFavourOfNonArmsLengthCreditorOrPersonInTrustForCreditor => m.actInFavourOfNonArmsLengthCreditorOrPersonInTrustForCreditor
+  | .actWithViewToGivingCreditorPreferenceOverAnother => m.actWithViewToGivingCreditorPreferenceOverAnother
+  | .actHasEffectOfGivingCreditorPreferenceOverAnother => m.actHasEffectOfGivingCreditorPreferenceOverAnother
+  | .actIsReferredToIn95_1_a => m.actIsReferredToIn95_1_a
+  | .noEvidenceToContraryOnPreference => m.noEvidenceToContraryOnPreference
+  | .actIsMarginDepositOrEligibleFinancialContractCollateralTransfer => m.actIsMarginDepositOrEligibleFinancialContractCollateralTransfer
+  | .bodyActsAsIntermediaryForClearingMembersInSecuritiesTransactions => m.bodyActsAsIntermediaryForClearingMembersInSecuritiesTransactions
+  | .personInBusinessOfEffectingSecuritiesTransactions => m.personInBusinessOfEffectingSecuritiesTransactions
+  | .personUsesClearingHouseAsIntermediary => m.personUsesClearingHouseAsIntermediary
+  | .personIsSuretyOrGuarantorForDebtDueToCreditor => m.personIsSuretyOrGuarantorForDebtDueToCreditor
+  | .paymentDepositOrTransferToClearingHouseUnderItsRules => m.paymentDepositOrTransferToClearingHouseUnderItsRules
+  | .depositToAssureOrFulfilClearingMemberObligationsInSecuritiesTransactions => m.depositToAssureOrFulfilClearingMemberObligationsInSecuritiesTransactions
+  | .trusteeAppliesUnderSection96 => m.trusteeAppliesUnderSection96
+  | .transactionIsTransferAtUndervalue => m.transactionIsTransferAtUndervalue
+  | .transferMeets96_1_aOr96_1_b => m.transferMeets96_1_aOr96_1_b
+  | .partyDealtAtArmsLengthWithDebtor => m.partyDealtAtArmsLengthWithDebtor
+  | .debtorInsolventAtTimeOfTransfer => m.debtorInsolventAtTimeOfTransfer
+  | .debtorRenderedInsolventByTransfer => m.debtorRenderedInsolventByTransfer
+  | .debtorIntendedToDefraudDefeatOrDelayCreditor => m.debtorIntendedToDefraudDefeatOrDelayCreditor
+  | .personNotDealingAtArmsLengthWithPartyToTransfer => m.personNotDealingAtArmsLengthWithPartyToTransfer
+  | .personReceivesOrCausesBenefitByReasonOfTransfer => m.personReceivesOrCausesBenefitByReasonOfTransfer
 
 /-- A typed insolvency condition. `withinDaysAfterTrusteeInformed n`
     holds when the act is on a day that is after the day the
@@ -1595,7 +1791,28 @@ def insolvencyFactHolds (m : InsolvencyMatter) : InsolvencyFact → Bool
     when at least the operative number of days have passed
     after that day (`days ≥ bound`): the bound is n unless
     `prescribedDaysForAutomaticRevival` is positive, in
-    which case that number replaces n. There is no string atom. -/
+    which case that number replaces n.
+    The property-slice leaves sit beside those, and they
+    do not change them. `propertySituatedInDebtorsResidenceProvince`
+    holds when a situs and a residence are both recorded
+    and they are the same province; it says nothing about
+    exemption, which is the separate fact
+    `propertyExemptUnderApplicableProvincialLaw`.
+    `transferWithinMonthsBeforeInitialEvent n` holds when
+    the transfer is in the segment from the date of the
+    initial bankruptcy event to the date of the bankruptcy,
+    or before that date by at most n of the counted months
+    (`months ≤ n`): n is the last month inside, and
+    n + 1 is outside. `transferMoreThanMonthsBeforeInitialEvent n`
+    holds when the transfer is before that date by more
+    than n counted months (`n < months`); the two together
+    carve out the years between the one-year and five-year
+    lines in s. 96(1)(b). `contributionWithinMonthsBeforeDateOfBankruptcy n`
+    is the same comparison counted to the date of the
+    bankruptcy. `considerationLessThanFairMarketValue`
+    holds when the consideration value is strictly below
+    the fair market value (`consideration < value`).
+    There is no string atom. -/
 inductive InsolvencyCond where
   | fact : InsolvencyFact → InsolvencyCond
   | withinDaysAfterTrusteeInformed : Nat → InsolvencyCond
@@ -1609,6 +1826,11 @@ inductive InsolvencyCond where
   | monthsSinceAnyPaymentDefaultAtLeast : Nat → InsolvencyCond
   | withinDaysAfterDeemedAnnulment : Nat → InsolvencyCond
   | daysSinceDeemedAnnulmentAtLeast : Nat → InsolvencyCond
+  | propertySituatedInDebtorsResidenceProvince : InsolvencyCond
+  | transferWithinMonthsBeforeInitialEvent : Nat → InsolvencyCond
+  | transferMoreThanMonthsBeforeInitialEvent : Nat → InsolvencyCond
+  | contributionWithinMonthsBeforeDateOfBankruptcy : Nat → InsolvencyCond
+  | considerationLessThanFairMarketValue : InsolvencyCond
   | and : InsolvencyCond → InsolvencyCond → InsolvencyCond
   | or : InsolvencyCond → InsolvencyCond → InsolvencyCond
   | not : InsolvencyCond → InsolvencyCond
@@ -1650,6 +1872,22 @@ def evalInsolvencyCond (m : InsolvencyMatter) : InsolvencyCond → Bool
         if m.prescribedDaysForAutomaticRevival == 0 then n
         else m.prescribedDaysForAutomaticRevival
       bound ≤ m.daysSinceDeemedAnnulment
+  | .propertySituatedInDebtorsResidenceProvince =>
+      match m.propertySitus, m.debtorResidence with
+      | some p, some q => p == q
+      | _, _ => false
+  | .transferWithinMonthsBeforeInitialEvent n =>
+      m.transferOnOrAfterInitialEventOnOrBeforeBankruptcy
+        || (m.transferBeforeInitialBankruptcyEvent
+          && (m.transferMonthsBeforeInitialBankruptcyEvent ≤ n))
+  | .transferMoreThanMonthsBeforeInitialEvent n =>
+      m.transferBeforeInitialBankruptcyEvent
+        && (n < m.transferMonthsBeforeInitialBankruptcyEvent)
+  | .contributionWithinMonthsBeforeDateOfBankruptcy n =>
+      m.contributionBeforeDateOfBankruptcy
+        && (m.contributionMonthsBeforeDateOfBankruptcy ≤ n)
+  | .considerationLessThanFairMarketValue =>
+      m.considerationValue < m.fairMarketValue
   | .and a b => evalInsolvencyCond m a && evalInsolvencyCond m b
   | .or a b => evalInsolvencyCond m a || evalInsolvencyCond m b
   | .not a => !evalInsolvencyCond m a
