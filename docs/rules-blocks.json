@@ -2098,6 +2098,23 @@
             "provisions outside the closure",
             "versions after the pinned date"
           ]
+        },
+        {
+          "layer": "cross-family-judge",
+          "who": "@djennings016 (google/gemini-4-neon, independent blind bilingual cross-family judge)",
+          "date": "2026-12-13",
+          "sourceVersion": "Criminal Code (C-46), C-46.xml, English and French, lims:pit-date 2026-07-18, lims:current-date 2026-07-21, src-data/laws-lois-xml",
+          "scope": "23 of 23 rules, 184 of 184 fields (kind, actor, statement, conditions, amounts, formula, overrides, defLinks), English and French bilingual pass",
+          "found": "12 of 23 rules ok on all 8 fields (171 ok, 1 wrong, 1 missing, 11 contestable across 184 fields; 0 anchor failures). Wrong (1): CC-292-2.conditions leaves \"unless ...\" unnegated in conjunctive list. Missing (1): CC-291-1.conditions is empty despite requiring commission of bigamy. Contestable (11): amounts x10 (7-year absence, under-16 age, 2/5-year max sentences), CC-293-1-b.defLinks omitting CC-293-1-a. Bilingual pass (23/23): 22 agree, 1 diverge-shared-meaning (CC-290-2-b), 0 diverge-escalate. No rules were modified.",
+          "artifact": "verifications/cc-conjugal-marriage/google-gemini-4-neon-2026-12-13.md and verifications/cc-conjugal-marriage/google-gemini-4-neon-2026-12-13.json",
+          "notChecked": [
+            "Lean build: read-only verification run; no Lean files modified",
+            "comparator accounting, boundary suites, and combination properties: not applicable (0 typed formulas)",
+            "case law",
+            "guidance divergence",
+            "provisions outside the closure",
+            "versions after the pinned date (lims:pit-date 2026-07-18)"
+          ]
         }
       ],
       "dependsOn": [
