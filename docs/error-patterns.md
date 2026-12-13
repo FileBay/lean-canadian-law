@@ -453,7 +453,62 @@ both English and French XML so every trigger, temporal bound,
 carve-out, and extent limit appears in `conditions` (and typed
 `Cond` predicates where lifted).
 
-### 31. Umbrella paraphrase mislabeling a mixed multi-limb branch and omitting a cross-referenced subclause
+### 31. Statutory prerequisites omitted from structured application-gate conditions
+
+An `applicationGate` rule's `conditions` list is empty or incomplete even
+though the enacted provision makes the rule's operation depend on a trigger
+and/or mandatory prerequisites. Accurate prose in `statement`, `quote`, or an
+override note does not supply those structured conditions. Instance: Income
+Tax Act s. 89(13) (`DIV-89-13`, Finding #722), where `conditions` was `[]`
+despite the prior s. 89(12) revocation trigger, Ministerial written consent,
+and compliance with Ministerial conditions in paragraphs (a) and (b). Check:
+no complete mechanical form. For every `applicationGate`, the second reading
+compares `conditions` individually against the operative trigger and each
+conjunctive or disjunctive prerequisite in both official English and French
+texts; do not infer structured conditions from prose fields.
+
+### 32. Attached statutory conditions omitted from the structured conditions field
+
+A rule's prose statement may describe a provision's trigger or limits
+while its structured `conditions` field remains empty, losing the
+conditions from the field whose contract is to record conditions the
+provision attaches. Instance: Income Tax Act s. 82(1.1)
+(`DIV-82-1.1`, Finding #717), where the statement described a taxable
+dividend received as part of a dividend rental arrangement and a share
+acquired before receipt and after April 1989, but `conditions` was
+`[]`. The statutory trigger and acquisition bounds were therefore not
+present in the structured field. Check: no complete mechanical form;
+the second reading compares each rule's attached statutory triggers,
+time limits, and carve-outs against its structured `conditions` field
+in the official English and French texts, even when the statement or
+an override also describes some of them.
+
+### 33. A time-indexed proportional deeming flattened into an aggregate statement
+
+A rule paraphrases a statutory look-through or attribution deeming as a
+general proportional relationship, dropping the time at which the deemed
+ownership is measured, the statutory quantity being apportioned, or the
+period that supplies the proportion's numerator and denominator. Instance:
+Income Tax Act s. 186(6) (`DIV-186-6`, Finding #691, draft fix PR #695):
+paragraph (b) deems each partnership member to own at any time a proportion
+of the number of shares held by the partnership at that time, calculated
+using the member's share of dividends received in the partnership's fiscal
+period that includes that time over the total of those dividends. The
+pre-fix statement reduced this to owning shares held by the partnership in
+proportion to dividend share “in that fiscal period,” losing the time anchor,
+share-count object, and the independently anchored measurement period; its
+empty `conditions` field also carried none of these limits. Pattern 32 covers
+missing structured conditions when the prose may describe the statutory
+limits; it does not cover a statement that itself flattens a time-indexed
+ratio. Check: no complete mechanical form. For each multi-clause deeming or
+look-through provision, compare every actor, point-in-time property test,
+quantity being apportioned, and numerator/denominator period in the rule's
+statement and conditions against both official language texts. In particular,
+verify that phrases such as “at any time,” “at that time,” and “the period
+that includes that time” retain the same temporal anchor throughout the
+calculation.
+
+### 34. Umbrella paraphrase mislabeling a mixed multi-limb branch and omitting a cross-referenced subclause
 
 A rule's `statement` summarizes an enumerated multi-subclause branch
 under a narrower umbrella phrase generalized from adjacent limbs,
