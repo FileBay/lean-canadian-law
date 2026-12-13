@@ -245,12 +245,12 @@ def rule_ITA_164_1A : Rule :=
     sectionLabel := "164",
     kind := .power,
     actor := "the Minister",
-    statement := "If a taxpayer's return of income for a taxation year is filed within 3 years from the end of the year, the Minister may (discretionary power) refund qualifying pre-assessment refundable credits (ss. 127.1, 125.4–125.6) under subparagraphs (i)–(ii) and, on or after sending the notice of assessment under subparagraph (iii), refund any remaining overpayment. Unencoded overpayment and credit definitions (ss. 164(7), 127.1, 125.4–125.6) are named gaps.",
+    statement := "If a taxpayer's return of income for a taxation year is filed within 3 years from the end of the year, the Minister may (discretionary power), before sending the notice of assessment, refund specified amounts under subparagraphs (i) and (ii), including qualifying refundable credits (ss. 127.1, 125.4–125.6), and, on or after sending the notice of assessment under subparagraph (iii), refund any overpayment only to the extent it was not refunded under subparagraph (i) or (ii). Unencoded overpayment and credit definitions (ss. 164(7), 127.1, 125.4–125.6) are named gaps.",
     conditions := ["Return of income for the taxation year is filed within 3 years from the end of the year"],
     overrides := [],
-    quote := "If the return of a taxpayer’s income for a taxation year has been made within 3 years from the end of the year, the Minister (a) may,",
+    quote := "on or after sending the notice of assessment for the year, refund any overpayment for the year, to the extent that the overpayment was not refunded pursuant to subparagraph (i) or (ii);",
     formula := none,
-    amounts := [("3 years from year-end filing deadline for refunds", ⟨3, 1⟩)],
+    amounts := [("3-year return-filing condition for refunds under subsection (1)", ⟨3, 1⟩)],
     defLinks := [],
     adminCond := some (.hasFact .returnFiledWithin3YearsOfYearEnd) }
 
@@ -267,7 +267,7 @@ def rule_ITA_164_1B : Rule :=
     ],
     quote := "shall, with all due dispatch, make the refund referred to in subparagraph (a)(iii) after sending the notice of assessment if application for it is made in writing by the taxpayer within the period within which the Minister would be allowed under subsection 152(4) to assess tax payable under this Part by the taxpayer for the year if that subsection were read without reference to paragraph 152(4)(a).",
     formula := none,
-    amounts := [("3 years from year-end filing deadline for refunds", ⟨3, 1⟩)],
+    amounts := [("3-year return-filing condition for refunds under subsection (1)", ⟨3, 1⟩)],
     defLinks := [],
     adminCond := some (.and (.and (.hasFact .returnFiledWithin3YearsOfYearEnd) (.hasFact .noticeOfAssessmentSent)) (.hasFact .writtenRefundApplicationWithinS152_4Excl4a)) }
 

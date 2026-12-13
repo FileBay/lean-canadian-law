@@ -814,16 +814,16 @@
   "section": "164",
   "kind": "power",
   "actor": "the Minister",
-  "statement": "If a taxpayer's return of income for a taxation year is filed within 3 years from the end of the year, the Minister may (discretionary power) refund qualifying pre-assessment refundable credits (ss. 127.1, 125.4–125.6) under subparagraphs (i)–(ii) and, on or after sending the notice of assessment under subparagraph (iii), refund any remaining overpayment. Unencoded overpayment and credit definitions (ss. 164(7), 127.1, 125.4–125.6) are named gaps.",
+  "statement": "If a taxpayer's return of income for a taxation year is filed within 3 years from the end of the year, the Minister may (discretionary power), before sending the notice of assessment, refund specified amounts under subparagraphs (i) and (ii), including qualifying refundable credits (ss. 127.1, 125.4–125.6), and, on or after sending the notice of assessment under subparagraph (iii), refund any overpayment only to the extent it was not refunded under subparagraph (i) or (ii). Unencoded overpayment and credit definitions (ss. 164(7), 127.1, 125.4–125.6) are named gaps.",
   "conditions": [
    "Return of income for the taxation year is filed within 3 years from the end of the year"
   ],
   "overrides": [],
-  "quote": "If the return of a taxpayer’s income for a taxation year has been made within 3 years from the end of the year, the Minister (a) may,",
+  "quote": "on or after sending the notice of assessment for the year, refund any overpayment for the year, to the extent that the overpayment was not refunded pursuant to subparagraph (i) or (ii);",
   "formula": null,
   "amounts": [
    [
-    "3 years from year-end filing deadline for refunds",
+    "3-year return-filing condition for refunds under subsection (1)",
     3,
     1
    ]
@@ -857,7 +857,7 @@
   "formula": null,
   "amounts": [
    [
-    "3 years from year-end filing deadline for refunds",
+    "3-year return-filing condition for refunds under subsection (1)",
     3,
     1
    ]
