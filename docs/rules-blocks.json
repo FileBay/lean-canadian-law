@@ -422,6 +422,22 @@
             "provisions outside the closure",
             "versions after the pinned date"
           ]
+        },
+        {
+          "layer": "second-reading",
+          "who": "@muzammilrahimi (Anthropic Claude Fable 5.2)",
+          "model": "claude-fable-5-2",
+          "date": "2026-12-11",
+          "sourceVersion": "Justice Canada laws-lois-xml snapshot 855cdfc65207a6906c414e09a77d7f93267c5356 (Income Tax Act, I-3.3, EN and FR; lims:pit-date 2026-06-18)",
+          "scope": "84 of 84 rules, 672 of 672 fields (kind, actor, statement, conditions, amounts, formula, overrides, defLinks), each non-ok verdict mechanically anchored to a verbatim substring of the official EN or FR XML packet",
+          "found": "84 rules (52 all-eight-fields ok), 672 fields: 616 ok, 12 wrong, 19 missing, 25 contestable. Wrong: kind 1, statement 5, conditions 4, overrides 2. Missing: statement 2, conditions 9, amounts 3, formula 1, overrides 4. Contestable: kind 9, actor 3, statement 9, amounts 2, formula 1, overrides 1. Bilingual: agree: 56, diverge-escalate: 2, diverge-shared-meaning: 26.",
+          "artifact": "verifications/ita-income-basics/claude-fable-5-2-2026-12-11.md and verifications/ita-income-basics/claude-fable-5-2-2026-12-11.json",
+          "notChecked": [
+            "External Income Tax Act sections outside the encoded packet and Income Tax Regulations.",
+            "Lean 4 property proofs and boundary suites (verified separately by the Lean kernel).",
+            "Rules were not modified by this verification run."
+          ],
+          "statementHash": "stmt-8a9bf759"
         }
       ],
       "dependsOn": [
