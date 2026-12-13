@@ -3478,7 +3478,8 @@ INTERACTIONS = [
 # remaining debt: the stay, vesting, security, dividend and
 # reviewable-transaction rules in ss. 68.1 to 101.1.
 # Drafter: Steward, Muse Spark (Meta family)
-# Reader: not yet read (second reading still owed)
+# Reader: Anthropic Claude, Muse Spark (separate run, same-family
+# second reading of the lifted fields, Dec 13, 2026: 27 of 27 sustained)
 def _and(*parts):
     out = parts[-1]
     for p in reversed(parts[:-1]):
