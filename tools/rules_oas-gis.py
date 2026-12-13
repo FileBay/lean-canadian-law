@@ -51,20 +51,20 @@ VARS = {
     "cpiRatio",
     "empInc",
     "fullPension",
-    "higherSupp",
     "inc",
     "incSpouse",
     "indexedMax",
-    "lowerSupp",
     "maxSupp",
     "mbiRounded",
     "otherPension",
     "otherSupp",
+    "paidSupp",
     "pension",
     "prevMax",
     "sec121",
     "sqf",
     "suppIfSingle",
+    "suppOnActual",
     "taxOtherwise",
     "topupA",
     "yearsRounded",
@@ -267,14 +267,14 @@ DATA = [
     ),
     rule(
         "OAS-2-INCOME", "2", "2", "definition", "the Act",
-        "“income” of a person for a calendar year means income computed in accordance with the Income Tax Act, subject to statutory deductions and inclusions in paragraphs (a) to (e): employment deductions (a) (earnings exemption before July 2020, EI employee premiums, CPP/QPP employee contributions), self-employment deductions (b) (CPP/QPP and EI Part VII.1), post-June 2020 combined earnings exemption (b.1), exclusions (c) and (c.1) (OAS benefits, provincial equivalents, BIA 2021 s. 275 payment, CPP death benefits, means-tested social assistance, post-June 2022 pandemic benefits CERB/CRB/CWLB/EI Part VIII.4), three times excess dividend tax credit (d), and paragraph (e) adjustments (deducting ITA s. 56(1)(q.1) and s. 56(6), including ITA s. 60(y) and (z)). External statutes (ITA, CPP, EI Act, pandemic Acts) are not encoded in this block; the quantified earnings-exemption branches (a)(i)(A), (a)(i)(B), (b.1) and the (d) multiplier are encoded in sibling formula rules OAS-2-INCOME-A1A, OAS-2-INCOME-A1B, OAS-2-INCOME-B1, and OAS-2-INCOME-D.",
+        "“income” of a person for a calendar year means income computed in accordance with the Income Tax Act, subject to statutory deductions and inclusions in paragraphs (a) to (e): employment deductions (a) (earnings exemption before July 2020, EI employee premiums, employee contributions under the Canada Pension Plan or a provincial pension plan as defined in CPP s. 3), self-employment deductions (b) (contributions under the Canada Pension Plan or a provincial pension plan as defined in CPP s. 3 and EI Part VII.1 premiums), post-June 2020 combined earnings exemption (b.1), exclusions (c) and (c.1) (OAS benefits, provincial equivalents, BIA 2021 s. 275 payment, death benefits under the Canada Pension Plan or a provincial pension plan as defined in CPP s. 3, means-tested social assistance; for determining benefits payable for months after June 2022, any payments under the Canada Emergency Response Benefit Act, EI Act Part VIII.4, the Canada Recovery Benefits Act [CRB, CRSB, and CRCB], and the Canada Worker Lockdown Benefit Act), three times excess dividend tax credit (d), and paragraph (e) adjustments (deducting ITA s. 56(1)(q.1) and s. 56(6), including ITA s. 60(y) and (z)). External statutes (ITA, CPP, EI Act, pandemic Acts) are not encoded in this block; the quantified earnings-exemption branches (a)(i)(A), (a)(i)(B), (b.1) and the (d) multiplier are encoded in sibling formula rules OAS-2-INCOME-A1A, OAS-2-INCOME-A1B, OAS-2-INCOME-B1, and OAS-2-INCOME-D.",
         conditions=[
             "starting point is the person's income for the year computed under the Income Tax Act",
-            "deducts (a) employment exemption (pre-July 2020), EI employee premiums, and CPP/QPP employee contributions",
-            "deducts (b) CPP/QPP self-employed contributions and EI Part VII.1 premiums from self-employment earnings",
+            "deducts (a) employment exemption (pre-July 2020), EI employee premiums, and employee contributions under the Canada Pension Plan or a provincial pension plan as defined in section 3 of that Act",
+            "deducts (b) self-employed contributions under the Canada Pension Plan or a provincial pension plan as defined in section 3 of that Act and EI Part VII.1 premiums from self-employment earnings",
             "deducts (b.1) post-June 2020 combined earnings exemption from combined reduced employment and positive reduced self-employment earnings",
-            "deducts (c) OAS/provincial benefits, BIA 2021 s. 275 payment, CPP/QPP death benefits, and social assistance payments made on the basis of a means, needs, or income test by an ITA s. 248(1) registered charity or under a federal or provincial statutory program (excluding programs prescribed under the ITA and programs paying subparagraph (c)(i) amounts), to the extent included in income",
-            "deducts (c.1) for months after June 2022, CERB, EI Part VIII.4, CRB, and CWLB payments",
+            "deducts (c) OAS/provincial benefits, BIA 2021 s. 275 payment, death benefits under the Canada Pension Plan or a provincial pension plan as defined in section 3 of that Act, and social assistance payments made on the basis of a means, needs, or income test by an ITA s. 248(1) registered charity or under a federal or provincial statutory program (excluding programs prescribed under the ITA and programs paying subparagraph (c)(i) amounts), to the extent included in income",
+            "deducts (c.1) for determining benefits payable in respect of any month after June 2022, any payment under the Canada Emergency Response Benefit Act, Part VIII.4 of the Employment Insurance Act, the Canada Recovery Benefits Act (CRB, CRSB, and CRCB), and the Canada Worker Lockdown Benefit Act",
             "deducts (d) three times the excess of ITA s. 121 credits over ITA s. 126(7) tax otherwise payable",
             "deducts (e) ITA s. 56(1)(q.1) and s. 56(6) inclusions and includes ITA s. 60(y) and (z) deductions",
         ],
@@ -448,8 +448,7 @@ DATA = [
         "OAS-11-2", "11(2)", "11", "prohibition", "the Crown",
         "No supplement may be paid to a pensioner for a month in any payment period unless the pensioner has applied for payment of a supplement and payment for months in that year has been approved under Part II, subject to waivers under subsections 11(3.1) and 11(4).",
         conditions=[
-            "an application for payment of a supplement has been made by the pensioner",
-            "payment of the supplement for months in that year has been approved under Part II",
+            "no application for payment of a supplement has been made by the pensioner (unless waived under s. 11(3.1) or s. 11(4)), OR payment of the supplement for months in that year has not been approved under Part II",
         ],
         overrides=[
             edge("subjectTo", "11(3.1)", "Subject to subsections (3.1) and (4)",
@@ -776,7 +775,7 @@ DATA = [
     ),
     rule(
         "OAS-12-6-B", "12(6)", "12", "definition", "the Act",
-        "In section 12, “monthly base income” under paragraph (b) (applicant with a non-pensioner spouse/common-law partner) and subparagraph (c)(i) (applicant whose spouse/common-law partner may be paid a pension for any month in the payment period, for months before the first month that pension may be paid) is A/24 - B/2, where A is the couple's combined base calendar year income and B is the full monthly pension (calculated without regard to s. 7(5), and excluding s. 7.1(1)/(2) increases per s. 2.1(1)) times the applicant's special qualifying factor, rounded up to a multiple of $4. Section 7(5) is in Part I (oas-pension, unencoded); rounding B up to a multiple of $4 is supplied via bRounded.",
+        "In section 12, “monthly base income” under paragraph (b) (applicant with a non-pensioner spouse/common-law partner) and subparagraph (c)(i) (applicant whose spouse/common-law partner may be paid a pension for any month in the payment period, for months before the first month that pension may be paid) is A/24 - B/2, where A is the couple's combined base calendar year income and B is the full monthly pension (calculated without regard to s. 7(5), and excluding s. 7.1(1)/(2) increases per s. 2.1(1)) times the applicant's special qualifying factor, rounded up to a multiple of $4. Section 7(5) is in Part I (oas-pension, unencoded); rounding B up to a multiple of $4 is supplied via bRounded. Bilingual divergence (R. v. Daoust escalation) in subpara. 12(6)(c)(i): official FR reads \"pour les mois de la période de paiement où l’époux ou conjoint de fait ne peut recevoir de pension\" (any month in the payment period in which the spouse/partner cannot receive a pension), whereas EN restricts subpara. (c)(i) to months \"before the first month for which a pension may be paid\". Step 2 context (s. 12(1)(b), where both EN and FR use the first-month transition) favours EN, which is provisionally encoded pending Layer 6 adjudication.",
         conditions=[
             "under para. (b): on the day immediately before the current payment period, applicant was the spouse or common-law partner of a person to whom no pension may be paid for any month in the current payment period",
             "under subpara. (c)(i): on the day immediately before the current payment period, applicant was the spouse or common-law partner of a person to whom a pension may be paid for any month in the payment period, and the month is before the first month for which that pension may be paid",
@@ -803,7 +802,7 @@ DATA = [
     ),
     rule(
         "OAS-12-6-C2", "12(6)", "12", "definition", "the Act",
-        "In section 12, “monthly base income” under subparagraph (c)(ii) for an applicant whose spouse/common-law partner may be paid a pension in the payment period, starting with the first month the spouse/partner's pension may be paid, is 1/24 of the couple's aggregate income for the base calendar year.",
+        "In section 12, “monthly base income” under subparagraph (c)(ii) for an applicant whose spouse/common-law partner may be paid a pension in the payment period, starting with the first month the spouse/partner's pension may be paid, is 1/24 of the couple's aggregate income for the base calendar year. Bilingual divergence (R. v. Daoust escalation) in subpara. 12(6)(c)(ii): official FR reads \"pour les autres mois\" (the complement of FR subpara. (c)(i), excluding post-commencement months in which the spouse/partner cannot receive a pension), whereas EN applies subpara. (c)(ii) to every month \"commencing with the first month for which a pension may be paid\". Step 2 context (s. 12(1)(b), where both EN and FR use the first-month transition) favours EN, which is provisionally encoded pending Layer 6 adjudication.",
         conditions=[
             "on the day immediately before the current payment period, applicant was the spouse or common-law partner of a person to whom a pension may be paid for any month in the payment period",
             "month is on or after the first month for which a pension may be paid to the spouse or common-law partner",
@@ -991,9 +990,12 @@ DATA = [
     # =====================================================================
     rule(
         "OAS-13", "13", "13", "definition", "the Act",
-        "For determining supplement payable for any month before July 1, 1999, income for a calendar year is income computed under the Income Tax Act except that deductions apply for: (a) employment earnings exemption (lesser of $500 and 1/5 of employment income, carried in the typed formula), EI employee premiums, and CPP/QPP employee contributions; (b) CPP/QPP self-employed contributions and EI Part VII.1 premiums; and (c) to the extent included, OAS/provincial benefits, Family Allowances Act / provincial equivalents, CPP/QPP death benefits, prescribed home-insulation/energy-conversion grants (ITA ss. 12(1)(u), 56(1)(s)), and qualifying social assistance. External statutes are not encoded in this block.",
+        "For determining supplement payable for any month before July 1, 1999, income for a calendar year is income computed under the Income Tax Act except that deductions apply for: (a) a single employment earnings deduction in respect of all offices and employments (lesser of $500 and 1/5 of employment income, carried in the typed formula), EI employee premiums, and CPP/QPP employee contributions; (b) CPP/QPP self-employed contributions and EI Part VII.1 premiums; and (c) to the extent included in computing that income, benefits under this Act or similar payments under provincial legislation, Family Allowances Act / provincial equivalents, CPP/QPP death benefits, prescribed home-insulation/energy-conversion grants (ITA ss. 12(1)(u), 56(1)(s)), and social assistance payments made on the basis of a means, a needs, or an income test by an ITA s. 248(1) registered charity or under a federal or provincial statutory program (excluding programs prescribed under the ITA and subpara. (c)(i) programs). External statutes are not encoded in this block.",
         conditions=[
             "applies only for determining the amount of supplement payable for a month before July 1, 1999",
+            "para. (a)(i) employment earnings deduction is a single amount in respect of all offices and employments of the person or applicant",
+            "para. (c) deductions apply only to the extent that those amounts have been included in computing the person's or applicant's income for the year",
+            "subpara. (c)(v) social assistance payments must be made on the basis of a means, a needs, or an income test by an ITA s. 248(1) registered charity or under a federal or provincial statutory program that is neither a program prescribed under the ITA nor a program under which subpara. (c)(i) amounts are paid",
         ],
         overrides=[
             edge("exception", "Income Tax Act computation of income (pre-July 1999)",
@@ -1275,14 +1277,15 @@ DATA = [
     ),
     rule(
         "OAS-15-3.1B", "15(3.1)", "15", "power", "the Minister",
-        "After any investigation of the circumstances that the Minister considers necessary, the Minister may cancel a direction continued under subsection 15(3.1).",
+        "After any investigation of the circumstances that the Minister considers necessary, the Minister may cancel a direction made under subsection 15(3) (which subsection 15(3.1) otherwise deems to apply to every subsequent payment period).",
         conditions=[
+            "a direction has been made under subsection 15(3)",
             "after any investigation of the circumstances that the Minister considers necessary",
         ],
         overrides=[
             edge("exception", "15(3.1)",
                  "but the Minister may, after any investigation of the circumstances that the Minister considers necessary, cancel the direction.",
-                 "allows the Minister to terminate the automatic continuation of a s. 15(3) direction"),
+                 "allows the Minister to cancel a subsection 15(3) direction (and its automatic continuation under subsection 15(3.1))"),
         ],
         quote="but the Minister may, after any investigation of the circumstances that the Minister considers necessary, cancel the direction.",
         def_links=["OAS-2-MINISTER"],
@@ -1313,14 +1316,15 @@ DATA = [
     ),
     rule(
         "OAS-15-3.3B", "15(3.3)", "15", "power", "the Minister",
-        "However, after any investigation of the circumstances that the Minister considers necessary, the Minister may cancel a direction continued under subsection 15(3.3).",
+        "However, after any investigation of the circumstances that the Minister considers necessary, the Minister may cancel a direction made under subsection 15(3.2) (which subsection 15(3.3) otherwise continues to every subsequent month until the month before the month in which the spouse or common-law partner is released).",
         conditions=[
+            "a direction has been made under subsection 15(3.2)",
             "after any investigation of the circumstances that the Minister considers necessary",
         ],
         overrides=[
             edge("exception", "15(3.3)",
                  "However, the Minister may, after any investigation of the circumstances that the Minister considers necessary, cancel the direction.",
-                 "allows the Minister to terminate the automatic monthly continuation of a s. 15(3.2) incarceration direction"),
+                 "allows the Minister to cancel a subsection 15(3.2) incarceration direction (and its automatic monthly continuation under subsection 15(3.3))"),
         ],
         quote="However, the Minister may, after any investigation of the circumstances that the Minister considers necessary, cancel the direction.",
         def_links=["OAS-2-MINISTER"],
@@ -1396,10 +1400,10 @@ DATA = [
     ),
     rule(
         "OAS-15-6.1", "15(6.1)", "15", "definition", "the Act",
-        "For a payment period commencing after June 30, 1999, where an applicant (a) did not have a spouse/common-law partner immediately before a particular month but has one at the end of that month, (b) ceases to meet involuntary-separation conditions under paragraph 15(3)(b), or (c) ceases to be separated under subsection 15(4.1), the supplement shall be calculated, for any month after the month in which the person began to have a spouse or common-law partner, as though they had a spouse or common-law partner on the last day of the previous payment period. (Note: s. 15(6) is repealed; the statutory text in both EN and FR omits separate trigger-month wording for paras. (b) and (c).)",
+        "For a payment period commencing after June 30, 1999, where an applicant (a) did not have a spouse/common-law partner immediately before a particular month but has one at the end of that month, (b) is a person in respect of whom a direction is made under subsection 15(3) based on paragraph 15(3)(b) who no longer meets the conditions set out in that paragraph, or (c) is a person described in subsection 15(4.1) who ceases to be separated from their spouse (FR: resumes cohabitation during a payment period), the supplement shall be calculated, for any month after the month in which the person began to have a spouse or common-law partner, as though they had a spouse or common-law partner on the last day of the previous payment period. (Note: s. 15(6) is repealed; the statutory text in both EN and FR omits separate trigger-month wording for paras. (b) and (c).)",
         conditions=[
             "payment period commences after June 30, 1999",
-            "(a) did not have a spouse or common-law partner immediately before a particular month in the payment period but has one at the end of that month, OR (b) no longer meets s. 15(3)(b) conditions, OR (c) ceases to be separated from their spouse under s. 15(4.1)",
+            "(a) did not have a spouse or common-law partner immediately before a particular month in the payment period but has one at the end of that month, OR (b) a direction is made under subsection 15(3) based on paragraph 15(3)(b) in respect of the person and the person no longer meets the conditions set out in that paragraph, OR (c) is a person described in subsection 15(4.1) who ceases to be separated from their spouse (FR: resumes cohabitation during a payment period)",
             "applies to any month after the month in which the person began to have a spouse or common-law partner",
         ],
         overrides=[
@@ -1501,16 +1505,27 @@ DATA = [
         def_links=["OAS-2-SUPPLEMENT", "OAS-2-PAYMENT-PERIOD"],
     ),
     rule(
-        "OAS-18", "18", "18", "duty", "the Crown",
-        "Where an applicant's actual base calendar year income (“actual income”) differs from the income based on a section 14 statement or estimate (“shown income”): (a) if actual exceeds shown, any excess supplement paid shall be deducted and retained from subsequent supplement or pension payments in any prescribed manner; (b) if shown exceeds actual, the underpayment shortfall (French 'le moins-perçu est versé au demandeur'; English literal text transposes actual/shown in the counterfactual, escalated for adjudication in PR #37) shall be paid to the applicant. The typed formula expresses the excess of the higher supplement figure over the lower (paidSupp over suppOnActual for (a), or suppOnActual over paidSupp for (b)). Prescribed recovery rules in the regulations are outside this block.",
+        "OAS-18-A", "18(a)", "18", "duty", "the Crown",
+        "Where an applicant's actual base calendar year income (“actual income”) exceeds the income calculated on the basis of a section 14 statement or estimate (“shown income”), any amount by which the supplement paid to the applicant for months in the payment period (paidSupp) exceeds the supplement that would have been paid for those months if shown income had been equal to actual income (suppOnActual) shall be deducted and retained out of any subsequent payments of supplement or pension made to the applicant, in any prescribed manner. Prescribed recovery rules in the regulations are outside this block.",
         conditions=[
-            "actual income for the base calendar year does not accord with shown income calculated from a s. 14 statement or estimate",
-            "(a) actual income > shown income -> excess supplement deducted and retained from subsequent supplement or pension payments as prescribed",
-            "(b) shown income > actual income -> underpaid supplement shortfall paid to applicant",
+            "actual income for the base calendar year does not accord with shown income calculated on the basis of a statement or an estimate made under section 14",
+            "actual income exceeds shown income",
+            "deducted and retained out of any subsequent payments of supplement or pension made to the applicant in any manner that may be prescribed",
         ],
-        quote="Where it is determined that the income for a base calendar year (in this section referred to as the “actual income”) of an applicant for a supplement does not accord with the income of the applicant (in this section referred to as the “shown income”) calculated on the basis of a statement or an estimate made under section 14, the following adjustments shall be made:",
-        formula=excess(var("higherSupp"), var("lowerSupp")),
+        quote="if the actual income exceeds the shown income, any amount by which the supplement paid to the applicant for months in the payment period exceeds the supplement that would have been paid to the applicant for those months if the shown income had been equal to the actual income shall be deducted and retained out of any subsequent payments of supplement or pension made to the applicant, in any manner that may be prescribed;",
+        formula=excess(var("paidSupp"), var("suppOnActual")),
         def_links=["OAS-2-INCOME", "OAS-10-BASE-CAL-YEAR", "OAS-2-APPLICANT", "OAS-2-SUPPLEMENT", "OAS-2-PAYMENT-PERIOD", "OAS-2-PENSION", "OAS-2-PRESCRIBED"],
+    ),
+    rule(
+        "OAS-18-B", "18(b)", "18", "duty", "the Crown",
+        "Where an applicant's income calculated on the basis of a section 14 statement or estimate (“shown income”) exceeds actual base calendar year income (“actual income”), the underpayment shortfall by which the supplement payable on actual income (suppOnActual) exceeds the supplement paid (paidSupp) shall be paid to the applicant. Bilingual divergence (R. v. Daoust escalation, previously flagged in PR #37): official FR ('si le revenu déclaré dépasse le revenu réel, le moins-perçu est versé au demandeur') unambiguously requires paying the underpayment excess(suppOnActual, paidSupp), whereas literal EN s. 18(b) transposes 'actual income' and 'shown income' in the counterfactual ('if the actual income had been equal to the shown income'), which literally yields zero; the FR/purposive underpayment formula is provisionally encoded pending Layer 6 adjudication.",
+        conditions=[
+            "actual income for the base calendar year does not accord with shown income calculated on the basis of a statement or an estimate made under section 14",
+            "shown income exceeds actual income",
+        ],
+        quote="if the shown income exceeds the actual income, there shall be paid to the applicant any amount by which the supplement that would have been paid to the applicant for months in the payment period if the actual income had been equal to the shown income exceeds the supplement paid to the applicant for those months.",
+        formula=excess(var("suppOnActual"), var("paidSupp")),
+        def_links=["OAS-2-INCOME", "OAS-10-BASE-CAL-YEAR", "OAS-2-APPLICANT", "OAS-2-SUPPLEMENT", "OAS-2-PAYMENT-PERIOD"],
     ),
     rule(
         "OAS-18.1", "18.1", "18.1", "prohibition", "the Crown",
