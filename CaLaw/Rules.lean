@@ -7365,6 +7365,164 @@ def evalOasPensionCond (c : OasPensionCase) : OasPensionCond → Bool
   | .or a b => evalOasPensionCond c a || evalOasPensionCond c b
   | .not a => !evalOasPensionCond c a
 
+/-- Atomic statutory facts for Criminal Code (C-46) ss. 240.1 to 243
+    (`cc-maid-suicide-organs`: trafficking in human organs, counselling
+    or aiding suicide, medical assistance in dying eligibility,
+    safeguards, advance consent, witnesses, independence, reporting,
+    forgery/destruction of documents, neglect in childbirth, and
+    concealing body of child). -/
+inductive CcMaidFact where
+  | abetsPersonInDyingBySuicide
+  | actsAtOtherPersonsExplicitRequest
+  | actsOnBehalfAtDirectionOrInAssociationWithRemover
+  | aidsPersonToDieBySuicide
+  | assessmentsCompleted
+  | beforeAnyPharmacistDispensesSubstance
+  | beforeProvidingMaid
+  | bothPractitionersOpineCapacityLossImminent
+  | capableOfHealthDecisions
+  | carriesOutParticipatesOrFacilitatesOrganRemoval
+  | causesEnduringIntolerableUnrelievableSuffering
+  | childDiesNearBirthAsResultOfFailure
+  | childPermanentlyInjuredAsResultOfFailure
+  | commitsForgeryInRelationToMaidRequest
+  | committedOffence240_1_1
+  | committedOffence240_1_2
+  | committedOffence241_4_1
+  | committedOffence241_4_2
+  | conditionIsMentalIllnessOnly
+  | consentedInWrittenArrangementToAdminIfCapacityLost
+  | consultationWithDisabilitiesMinisterAppropriate
+  | counselsPersonToDieBySuicide
+  | demonstratesRefusalOrResistanceByWordsSoundsOrGestures
+  | destroysDocumentRelatingToMaidRequest
+  | directlyInvolvedInProvidingHealthCareToRequester
+  | directlyProvidesPersonalCareToRequester
+  | dispensedFurtherToPractitionerMaidPrescription
+  | disposesOfDeadBodyOfChild
+  | doesAnythingInConnectionWithOrganRemoval
+  | doesAnythingToAidPractitionerProvideMaid
+  | eligibleForCanadianGovFundedHealthServicesOrWaitingPeriod
+  | enteredWrittenArrangementForAdminOnSpecifiedDay
+  | enteredWrittenArrangementForPresenceAndSecondSubstance
+  | entitledToAutonomouslyDiagnoseTestPrescribeAndTreat
+  | entitledUnderProvincialLawAsNpOrEquivalent
+  | exemptedUnderS241_31_3Regulations
+  | failsToProvideReasonableDeliveryAssistance
+  | finalConsentWaiverS241_2_3_2Applies
+  | firstPractitionerConsidersShorterPeriodAppropriate
+  | givesInformedConsentAfterSufferingReliefAndPalliativeInfo
+  | guidelinesConcernDeathCertificatesWhereMaidProvided
+  | hasGrievousAndIrremediableMedicalCondition
+  | hasLostCapacityToConsentToMaid
+  | hasReasonableButMistakenBeliefAboutExemptionFact
+  | hasSeriousAndIncurableIllnessDiseaseOrDisability
+  | healthCareProfessionalProvidesLawfulMaidInfo
+  | inAdvancedStateOfIrreversibleDeclineInCapability
+  | informedOfRiskOfLosingCapacityBeforeSpecifiedDay
+  | intendsChildShallNotLive
+  | intendsInterfereWithAccessToMaid
+  | intendsInterfereWithInvokingMaidExemption
+  | intendsInterfereWithLawfulAssessment
+  | intendsInterfereWithS241_31InfoProvision
+  | intendsToConcealBirthOfChild
+  | intendsToConcealMotherDeliveredOfChild
+  | invokesExemptionInS241_2_To_5
+  | isFemalePregnantAndAboutToBeDelivered
+  | isProvidingMaidPractitioner
+  | isRegisteredNurse
+  | isSecondOpinionPractitioner
+  | knowinglyContravenesS241_31_3Regulations
+  | knowinglyFailsNonWaivableSafeguardOrS241_2_8
+  | knowinglyFailsS241_2_3_h
+  | knowsNeitherDonorNorAuthorizedGaveInformedConsent
+  | knowsOrBelievesBeneficiaryOrMaterialBenefitFromDeath
+  | knowsOrganObtainedForConsideration
+  | lostCapacityAfterSelfAdministeringS241_2Substance
+  | madeVoluntaryRequestFreeOfExternalPressure
+  | maidProvidedInAccordanceWithS241_2
+  | maidProvidedOnBasisOfAdvanceConsentS241_2_3_2_a_iv
+  | metS241_2_1AndOtherS241_2_3SafeguardsBeforeCapacityLoss
+  | ministerConsidersRegulationsNecessary
+  | ministerConsultedProvincialHealthRepresentatives
+  | ministerPerformingS241_31_3FunctionsOrDuties
+  | naturalDeathReasonablyForeseeable
+  | obtainsOrganForTransplantIntoSelfOrOther
+  | obtainsParticipatesOrFacilitatesObtainingOrganFromOther
+  | ownsOrOperatesRequesterCareOrResidenceFacility
+  | paidToProvideCareToRequester
+  | personHasDifficultyCommunicating
+  | pharmacistDispensesSubstanceInConnectionWithMaid
+  | pharmacistDispensesSubstanceToNonPractitioner
+  | pharmacistOrTechKnowinglyFailsS241_31_2
+  | pharmacyTechnicianDispensesSubstanceToAidPractitionerMaid
+  | practitionerAdministersLethalSubstanceAtRequest
+  | practitionerCarriesOutS241_2_1Assessment
+  | practitionerConnectedAffectingObjectivity
+  | practitionerIsMentorOrSupervisorOfOther
+  | practitionerKnowinglyFailsS241_31_1
+  | practitionerKnowsOrBelievesNonStandardBenefitFromDeath
+  | practitionerPrescribesOrObtainsSubstanceForMaid
+  | practitionerPrescribesOrProvidesSubstanceForSelfAdminAtRequest
+  | practitionerProvidesMaidToPerson
+  | practitionerReceivesWrittenMaidRequest
+  | preliminaryAssessorKnowinglyFailsS241_31_1_1
+  | providesHealthOrPersonalCareAsPrimaryOccupation
+  | providingPractitionerHasConditionExpertise
+  | purposeIsAidSelfAdministerPrescribedMaidSubstance
+  | purposeIsTransplantIntoSelfOrOther
+  | recklessAsToConsideration
+  | recklessAsToInformedConsent
+  | regsCoverClassExemptionsFromS241_31_1_To_2
+  | regsCoverDisposal
+  | regsCoverMonitoringProvisionAndCollection
+  | regsCoverProtectionPublicationAndDisclosure
+  | regsCoverUseAnalysisAndInterpretation
+  | requestInWritingSignedDatedByProxyUnderS241_2_4
+  | requestInWritingSignedDatedByRequester
+  | requestSignedDatedAfterInformedOfGimcByPractitioner
+  | requesterUnableToSignAndDateRequest
+  | responsibleForPreliminaryS241_2_1Assessments
+  | secondPractitionerHasConditionExpertise
+  | secondSubstanceAdministeredPerArrangementTerms
+  | selfAdministeredFirstSubstanceAndDidNotDieWithinPeriod
+  | signsAndDatesInPresenceOnBehalfAndExpressDirection
+  | substanceAdministeredPerArrangementTerms
+  | understandsNatureOfMaidRequest
+  | wordsSoundsGesturesInvoluntaryResponseToContact
+  deriving DecidableEq, Repr
+
+/-- Typed evaluation scenario for Criminal Code ss. 240.1 to 243
+    (`cc-maid-suicide-organs`). Carries boolean statutory facts plus the
+    statutory age threshold (`ageYears`, >= 18 in ss. 241.2(1)(b),
+    241.2(4), 241.2(5), and 241.2(5.1)) and clear-day waiting-period count
+    (`clearDaysSinceFirstAssessment`, >= 90 in s. 241.2(3.1)(i)). -/
+structure CcMaidCase where
+  facts : List CcMaidFact := []
+  ageYears : Nat := 0
+  clearDaysSinceFirstAssessment : Nat := 0
+  deriving DecidableEq, Repr
+
+/-- Typed condition AST for Criminal Code ss. 240.1 to 243
+    (`cc-maid-suicide-organs`). -/
+inductive CcMaidCond where
+  | fact : CcMaidFact → CcMaidCond
+  | ageYearsAtLeast : Nat → CcMaidCond
+  | clearDaysAtLeast : Nat → CcMaidCond
+  | not : CcMaidCond → CcMaidCond
+  | and : CcMaidCond → CcMaidCond → CcMaidCond
+  | or : CcMaidCond → CcMaidCond → CcMaidCond
+  deriving DecidableEq, Repr
+
+/-- Evaluate a `CcMaidCond` against a `CcMaidCase`. -/
+def evalCcMaidCond (c : CcMaidCase) : CcMaidCond → Bool
+  | .fact f => c.facts.contains f
+  | .ageYearsAtLeast n => decide (c.ageYears ≥ n)
+  | .clearDaysAtLeast n => decide (c.clearDaysSinceFirstAssessment ≥ n)
+  | .not a => !(evalCcMaidCond c a)
+  | .and a b => evalCcMaidCond c a && evalCcMaidCond c b
+  | .or a b => evalCcMaidCond c a || evalCcMaidCond c b
+
 /-- One hand-encoded rule. `provision` is the designation of
     the provision encoded (for example `"25(3)"`); `sectionLabel` is
     its section label in the structural layer (for example
@@ -7410,7 +7568,10 @@ def evalOasPensionCond (c : OasPensionCase) : OasPensionCond → Bool
     `oasPensionCond` carries the typed `OasPensionCond` for Old
     Age Security Act Part I pension rules
     (`oas-pension-eligibility-amount` and `oas-pension-payment`);
-    the prose stays in `conditions` either way. -/
+    the prose stays in `conditions` either way. 
+    `ccMaidCond` carries the typed `CcMaidCond` for Criminal Code
+    ss. 240.1 to 243 (`cc-maid-suicide-organs`); the prose stays in
+    `conditions` either way. -/
 
 structure Rule where
   id : String
@@ -7457,6 +7618,7 @@ structure Rule where
   cgDispCond : Option CgDispCond := none
   oasPensionCond : Option OasPensionCond := none
   claimProofCond : Option ClaimProofCond := none
+  ccMaidCond : Option CcMaidCond := none
   deriving DecidableEq, Repr
 
 /-- Evaluate a rule's typed `ogrCond` against an `OgrCase`; returns `false`
@@ -7608,5 +7770,12 @@ def edgeExists (rules : List Rule) (id target : String)
     (kind : OverrideKind) : Bool :=
   rules.any (fun r => r.id == id && r.overrides.any
     (fun o => o.target == target && o.kind == kind))
+
+/-- Evaluate a rule's typed `ccMaidCond` against a `CcMaidCase`; returns `false`
+    when the rule has no lifted `ccMaidCond`. -/
+def evalRuleCcMaidCond (r : Rule) (c : CcMaidCase) : Bool :=
+  match r.ccMaidCond with
+  | some k => evalCcMaidCond c k
+  | none => false
 
 end CaLaw.Rules
