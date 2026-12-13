@@ -256,6 +256,7 @@ def rule_ITA_215_6B : Rule := {
   statement := "Where a person liable under subsection 215(6) has paid Part XIII tax on behalf of the non-resident person, that person is entitled to deduct or withhold from any amount paid or credited by that person to the non-resident person, or otherwise recover from the non-resident person, any amount paid by that person as Part XIII tax on behalf thereof (prose conditions marked debt)."
   conditions := [
     "Person failed to deduct or withhold an amount required by section 215 from an amount paid or credited (or deemed paid or credited) to a non-resident person",
+    "Person paid an amount as Part XIII tax on behalf of the non-resident person",
     "Recovery is limited to any amount paid by that person as Part XIII tax on behalf of the non-resident person",
   ]
   overrides := []

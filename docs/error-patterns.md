@@ -547,3 +547,18 @@ only the anchored chapeau; second-reading checks must read every nested
 subparagraph inside `"read-as"` / `"remplacé par"` blocks end-to-end
 against both English and French XML for closing `"except to the extent"`
 (`"sauf dans la mesure où"`) carve-outs.
+
+### 36. A statutory recovery permission merged into the payer's payment duty
+
+A provision that requires a payer to remit tax on another person's behalf
+was encoded as one duty together with the payer's separate permission to
+recover tax already paid from that person. Instance: Income Tax Act
+s. 215(6) in the first `ita-international` rules draft combined the
+liability for the whole amount that should have been withheld with the
+entitlement to deduct, withhold, or otherwise recover amounts actually paid
+as tax; the recovery limit and the full range of payment or credit routes
+were not captured as a separate rule. Check: when a provision states a
+liability and a distinct entitlement, encode each operative statement under
+its own rule kind, quote the complete language for each, and carry any
+actual-payment limit into the permission's conditions. The second reading
+checks the rule kinds and scopes against the statutory verbs and limits.

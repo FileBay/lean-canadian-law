@@ -578,6 +578,7 @@ DATA = [
             "Person failed to deduct or withhold an amount required by "
             "section 215 from an amount paid or credited (or deemed paid or "
             "credited) to a non-resident person",
+            "Person paid an amount as Part XIII tax on behalf of the non-resident person",
             "Recovery is limited to any amount paid by that person as Part XIII "
             "tax on behalf of the non-resident person",
         ],
