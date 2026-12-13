@@ -1574,6 +1574,23 @@
             "provisions outside the closure",
             "versions after the pinned date (lims:pit-date 2026-07-18)"
           ]
+        },
+        {
+          "layer": "cross-family-judge",
+          "who": "@djennings016 (google/gemini-4-neon, independent blind bilingual cross-family judge)",
+          "date": "2026-12-13",
+          "sourceVersion": "Criminal Code (C-46), C-46.xml, English and French, lims:pit-date 2026-07-18, lims:current-date 2026-07-21, src-data/laws-lois-xml",
+          "scope": "22 of 22 rules, 176 of 176 fields (kind, actor, statement, conditions, amounts, formula, overrides, defLinks), English and French bilingual pass",
+          "found": "16 of 22 rules ok on all 8 fields (169 ok, 2 wrong, 0 missing, 5 contestable across 176 fields; 0 anchor failures). Wrong (2): CC-35-2.overrides and CC-35-3.overrides use subjectTo targeting 35(1) on \"Subsection (1) does not apply if\" instead of exception, inverting edge direction. Contestable (5): CC-24-1.kind, CC-33.1-1.kind, CC-33.1-1.overrides, CC-34-2.statement, CC-46-4.overrides. Bilingual pass (22/22): 16 agree, 4 diverge-shared-meaning, 2 diverge-escalate (CC-22.2-FAULT, CC-35-2, both flagged by drafter). No rules were modified.",
+          "artifact": "verifications/cc-parties-defences/google-gemini-4-neon-2026-12-13.md and verifications/cc-parties-defences/google-gemini-4-neon-2026-12-13.json",
+          "notChecked": [
+            "Lean build: read-only verification run; no Lean files modified",
+            "comparator accounting, boundary suites, and combination properties: not applicable (0 typed formulas)",
+            "case law",
+            "guidance divergence",
+            "provisions outside the closure",
+            "versions after the pinned date (lims:pit-date 2026-07-18)"
+          ]
         }
       ],
       "dependsOn": [
