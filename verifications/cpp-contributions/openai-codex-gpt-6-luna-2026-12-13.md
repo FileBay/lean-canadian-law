@@ -14,19 +14,7 @@ All 231 rules were reviewed across all eight fields (1,848 field judgments).
 
 | Field verdict | Count |
 |---|---:|
-|
- 
-O
-K
- 
-|
- 
-1
-7
-5
-7
- 
-|
+| OK | 1,757 |
 | Wrong | 26 |
 | Missing | 41 |
 | Contestable | 24 |
