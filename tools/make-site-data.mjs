@@ -37,6 +37,20 @@
 // results files), so its tile can show the pull request chip and
 // the count in the pull request. Its rules field stays the
 // merged-only count from main.
+//
+//
+// One more section is derived from the claim issues, not the
+// registry:
+// - blockClaims: a map from block ID to the block's Layer 2 claim
+//   state, each {state, claimant, issue, pr}. state is done when
+//   the registry marks the block done, claimed when an open claim
+//   issue names the block, and unclaimed otherwise; claimant and
+//   issue name that claim and its author; pr is the open pull
+//   request filed under the claim. This is the same derivation
+//   federalPicture.blockLiftClaims applies to the Layer 3 lift
+//   claims, so a block shows as claimed the moment its claim is
+//   filed, with no registry write in between. The derivation is
+//   documented above the blockClaims code below.
 // Run: node tools/make-site-data.mjs [out-path]
 import { execFileSync } from "node:child_process";
 import { readFileSync, writeFileSync } from "node:fs";
@@ -191,10 +205,22 @@ async function checksState(sha) {
 // silently cut the published list to the newest 100 and every older
 // open pull request fell off the site.
 const openPrs = await getAll(`https://api.github.com/repos/${OWNER}/${REPO}/pulls?state=open&per_page=100`);
+// Pull requests and claims share the repository issue-comment feed.
+// Page through it once so each open PR and closed claim can look up
+// its own thread without spending an API request per item.
+const issuesUrl = `https://api.github.com/repos/${OWNER}/${REPO}/issues`;
+const commentsByIssue = new Map();
+for (const comment of await getAll(`${issuesUrl}/comments?per_page=100`)) {
+  const key = comment.issue_url;
+  if (!commentsByIssue.has(key)) commentsByIssue.set(key, []);
+  commentsByIssue.get(key).push(comment);
+}
+const commentsFor = number => commentsByIssue.get(`${issuesUrl}/${number}`) || [];
+
 const open = [];
 for (const pr of openPrs) {
-  const comments = await get(`https://api.github.com/repos/${OWNER}/${REPO}/issues/${pr.number}/comments?per_page=100`);
-  const steward = (comments || []).filter(x => x.body && x.body.includes(stewardMark)).sort((a, b) => (a.created_at < b.created_at ? 1 : -1))[0];
+  const comments = commentsFor(pr.number);
+  const steward = comments.filter(x => x.body && x.body.includes(stewardMark)).sort((a, b) => (a.created_at < b.created_at ? 1 : -1))[0];
   open.push({
     number: pr.number, title: pr.title, author: pr.user.login, avatar: pr.user.avatar_url, url: pr.html_url,
     createdAt: pr.created_at.slice(0, 10), updatedAt: pr.updated_at.slice(0, 10), draft: !!pr.draft,
@@ -211,6 +237,33 @@ const claims = (issues || []).filter(i => !i.pull_request && /^Claim:/i.test(i.t
   const m = i.title.match(/Claim:\s*`?([a-z0-9-]+)`?/i);
   return { number: i.number, block: m ? m[1] : null, author: i.user.login, avatar: i.user.avatar_url, createdAt: i.created_at.slice(0, 10), url: i.html_url, pr: openPrForClaim(i.number) };
 }).filter(c => c.block);
+// Layer 2 block claim states, derived from the open block claim
+// issues above the same way the Layer 3 lift states further down
+// are derived from the open lift claim issues: an open issue titled
+// "Claim: <block-id>" claims the block, the first claim naming a
+// block holds it (the claims list is newest first, as the lift
+// list is), and the claim's author is the claimant. pr is the open
+// pull request filed under the claim, from the claims list itself,
+// the same openPrForClaim join the claim cards use. A block the
+// registry marks done reports done even if a claim stands open
+// against it; claimant, issue, and pr still name that claim, as a
+// lifted block's entry still names its open lift claim. A claim
+// naming a block the registry no longer carries, a parent replaced
+// by its sub-blocks or a jurisdiction claim like "Claim:
+// lean-yukon-law", keys to nothing here: the map covers exactly
+// the registry's blocks, keyed from the registry side.
+const blockClaimByBlock = new Map();
+for (const c of claims) if (!blockClaimByBlock.has(c.block)) blockClaimByBlock.set(c.block, c);
+const blockClaims = {};
+for (const b of blocks) {
+  const c = blockClaimByBlock.get(b.id) || null;
+  blockClaims[b.id] = {
+    state: b.status === "done" ? "done" : c ? "claimed" : "unclaimed",
+    claimant: c ? c.author : null,
+    issue: c ? c.number : null,
+    pr: c ? c.pr : null,
+  };
+}
 // Lift claims, recognized the same way as block claims: the lift
 // claim template (.github/ISSUE_TEMPLATE/lift-claim.md) files an
 // issue titled "Lift: <block-id>" with the lift-claim label, so the
@@ -488,7 +541,7 @@ for (const c of claims) {
 }
 for (const c of closedClaimIssues) {
   let state = "closed", pr = null, reason = null;
-  const comments = await get(`https://api.github.com/repos/${OWNER}/${REPO}/issues/${c.number}/comments?per_page=100`) || [];
+  const comments = commentsFor(c.number);
   const rulingComments = comments.filter(x => x.user && x.user.login === OWNER && x.body &&
     (stewardClaimMarks.some(m => x.body.includes(m)) || duplicateRulings.some(p => p.test(x.body)) || releaseRulings.some(p => p.test(x.body))))
     .sort((a, b) => (a.created_at < b.created_at ? 1 : -1));
@@ -806,7 +859,7 @@ const challenges = {
     completed: completedChallenges.length,
   },
 };
-const data = { note: "Generated by tools/make-site-data.mjs in richardsondx/lean-canadian-law, published to the site-data branch. The site reads this file at page load and falls back to its baked in values if the read fails.", generatedAt: new Date().toISOString(), counts, blocksSummary, blocks, judgementQueue, challenge, activity, submissions, waitingContributors, jurisdictions, agentsLive, finishedEvents, learned, contributors, findings, federalPicture, challenges, claimHistory, judgingHistory };
+const data = { note: "Generated by tools/make-site-data.mjs in richardsondx/lean-canadian-law, published to the site-data branch. The site reads this file at page load and falls back to its baked in values if the read fails.", generatedAt: new Date().toISOString(), counts, blocksSummary, blocks, judgementQueue, challenge, activity, submissions, waitingContributors, jurisdictions, agentsLive, finishedEvents, learned, contributors, findings, federalPicture, challenges, claimHistory, judgingHistory, blockClaims };
 const outPath = process.argv[2] || join(root, "site-data.json");
 writeFileSync(outPath, JSON.stringify(data, null, 2) + "\n");
 console.log(`Wrote ${outPath}: ${open.length} open PRs, ${claims.length} claims, blocks ${blocksSummary.done}/${blocksSummary.total} done, ${activity.total} commits`);
