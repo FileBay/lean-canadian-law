@@ -2076,6 +2076,21 @@
             "provisions outside the closure",
             "versions after the pinned date"
           ]
+        },
+        {
+          "layer": "cross-family-judge",
+          "who": "independent lawyer agent, Anthropic Claude (claude-opus-5-5, Claude Code CLI); fresh isolated cross-family audit",
+          "date": "2026-12-13",
+          "sourceVersion": "Criminal Code (C-46), Justice Canada XML, lims:pit-date 2026-07-18, English and French",
+          "scope": "All 61 rules, all 8 fields (488 verdicts), English/French bilingual comparison",
+          "found": "PASS WITH MINOR NOTES: 0 wrong, 0 missing, 9 contestable (overrides x3: CC-319-6, CC-320-7, CC-320.101; amounts x3: CC-320.1001-5-a/b/c; statement x2: CC-320.1-8, CC-319-7-PUB; quote x1: CC-319-2.2); 479 fields ok. 1 escalation recorded (CC-319-6 target encoding).",
+          "artifact": "verifications/cc-hate-conversion-therapy/anthropic-claude-opus-5-5-2026-12-13.json",
+          "notChecked": [
+            "case law",
+            "guidance divergence",
+            "provisions outside the closure",
+            "versions after the pinned date"
+          ]
         }
       ],
       "dependsOn": [
