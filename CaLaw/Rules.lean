@@ -883,6 +883,94 @@ structure BenefitClaimant where
       under Part II. Which Part II rules make it payable stays inside
       this status. -/
   applicantIsPersonOrAgencyToWhomChildBenefitWouldBePayable : Bool := false
+  /-- Calendar year of the month the cpp-survivor-death-entitlement
+      condition is about (a benefit month, a division, or a death).
+      `0` means unset, not year 0. -/
+  eventYear : Nat := 0
+  /-- Whole years of base contributions counted by s. 44(3)(b). -/
+  baseContributionYears : Nat := 0
+  /-- The contributor is dead. -/
+  contributorDeceased : Bool := false
+  /-- s. 42(1) "survivor". Marriage or common-law partnership at death
+      stays inside this status. -/
+  isSurvivor : Bool := false
+  /-- s. 42(1) "survivor with dependent children", including the
+      prescribed meaning of "wholly or substantially". -/
+  isSurvivorWithDependentChildren : Bool := false
+  /-- Had reached 35 at the contributor's death (s. 44(1)(d)(i)(B)(I)). -/
+  reached35AtContributorsDeath : Bool := false
+  /-- Was a survivor with dependent children at the contributor's death. -/
+  wasSurvivorWithDependentChildrenAtContributorsDeath : Bool := false
+  /-- s. 42(2) disability test (CPP-42-2). The severe-and-prolonged
+      criteria stay inside this status. -/
+  isDisabled : Bool := false
+  /-- Deemed, including under s. 44(3), to have made base contributions
+      for at least the minimum qualifying period. -/
+  baseContributionsForMinimumQualifyingPeriod : Bool := false
+  /-- s. 42(1) "orphan". -/
+  isOrphan : Bool := false
+  /-- s. 44(3)(a): at least one third of the contributory-period years,
+      excluding post-65 months at or under the basic exemption, and in
+      no case fewer than three years. The year arithmetic stays inside
+      this status. -/
+  meetsOneThirdMinimumQualifyingPeriod : Bool := false
+  /-- Minister is informed and satisfied of the conviction s. 44.1 names. -/
+  ministerInformedAndSatisfiedOfConviction : Bool := false
+  /-- Convicted of first or second degree murder or manslaughter of the
+      contributor. Criminal Code s. 231 and the manslaughter offence
+      stay inside this status (ss. 44.1(6) and (7)). -/
+  convictedOfMurderOrManslaughterOfContributor : Bool := false
+  /-- Would have been entitled to the death benefit under s. 71. -/
+  wouldHaveBeenEntitledToDeathBenefitUnder71 : Bool := false
+  /-- Received an adult sentence for that murder or manslaughter. -/
+  receivedAdultSentenceForThatOffence : Bool := false
+  claimingSurvivorsPension : Bool := false
+  claimingDeathBenefit : Bool := false
+  claimingOrphansBenefit : Bool := false
+  /-- s. 44.1(2): conviction reversed, charges withdrawn, or proceedings
+      stayed and not recommenced, and all appeal rights exhausted. -/
+  convictionReversedWithdrawnOrStayedAndAppealsExhausted : Bool := false
+  /-- s. 44.1(3): convicted outside Canada of an equivalent offence. -/
+  convictedOutsideCanadaOfEquivalentOffence : Bool := false
+  /-- s. 44.1(4): Minister is subsequently informed and satisfied. -/
+  ministerSubsequentlyInformedAndSatisfiedOfConviction : Bool := false
+  /-- Received a pension or benefit referred to in s. 44.1. -/
+  receivedPensionOrBenefitUnder44_1 : Bool := false
+  /-- s. 44.1(5): Minister is informed of the conviction, whenever that is. -/
+  ministerInformedOfConviction : Bool := false
+  convictedOfManslaughter : Bool := false
+  /-- Released on a probation order under Criminal Code s. 731(1)(a).
+      The prescribed conditions of the order stay inside this status. -/
+  releasedOnProbationUnder731_1_a : Bool := false
+  /-- A division of unadjusted pensionable earnings under s. 55.1(1)(b)
+      between the contributor and the individual. The credit-split
+      provisions are cpp-adjustments-admin. -/
+  divisionUnderParagraph55_1_1_b : Bool := false
+  /-- At the contributor's death, had cohabited in a new conjugal
+      relationship for a continuous period of at least one year. -/
+  cohabitedInNewConjugalRelationshipForAtLeastOneYearAtDeath : Bool := false
+  remarriedWhenNoSurvivorsPensionPayable : Bool := false
+  survivorsPensionBeingPaid : Bool := false
+  remarried : Bool := false
+  laterSpouseDiedAndPensionWouldBePayableOnApplication : Bool := false
+  survivorsPensionDiscontinuedUnder63_2 : Bool := false
+  marriageTerminatedOtherThanByDeath : Bool := false
+  discontinuedPensionAgainPayable : Bool := false
+  moreThanOneSurvivorsPensionWouldBePayableConcurrently : Bool := false
+  contributorDiedWithinOneYearAfterMarriage : Bool := false
+  /-- s. 63(7): the Minister is not satisfied the contributor could
+      expect to survive at least one year after the marriage. -/
+  ministerNotSatisfiedOfOneYearLifeExpectancy : Bool := false
+  /-- s. 63(7.1): the two cohabitation periods aggregate to at least one year. -/
+  aggregateCohabitationAtLeastOneYear : Bool := false
+  applicationUnder63_3PendingOn63_1ComingIntoForce : Bool := false
+  marriageTerminatedBefore63_1ComingIntoForce : Bool := false
+  survivorsPensionPayableUnder63_1 : Bool := false
+  remarriedAfter63_1ComingIntoForce : Bool := false
+  pensionWouldHaveBeenPayableButFor63_1 : Bool := false
+  pensionDiscontinuedUnder63_2Before63_1 : Bool := false
+  notPaidSurvivorsPensionWhen63_1ComesIntoForce : Bool := false
+  applicationUnder63_1_2Approved : Bool := false
   deriving DecidableEq, Repr
 
 /-- Named typed yes-or-no facts over `BenefitClaimant` (no string atoms).
@@ -925,6 +1013,51 @@ inductive BenefitFact where
   | disabledContributorsChildBenefitPayable
   | applicantIsDisabledContributorsChild
   | applicantIsPersonOrAgencyToWhomChildBenefitWouldBePayable
+  -- cpp-survivor-death-entitlement (claim #943). Additive only.
+  | contributorDeceased
+  | isSurvivor
+  | isSurvivorWithDependentChildren
+  | reached35AtContributorsDeath
+  | wasSurvivorWithDependentChildrenAtContributorsDeath
+  | isDisabled
+  | baseContributionsForMinimumQualifyingPeriod
+  | isOrphan
+  | meetsOneThirdMinimumQualifyingPeriod
+  | ministerInformedAndSatisfiedOfConviction
+  | convictedOfMurderOrManslaughterOfContributor
+  | wouldHaveBeenEntitledToDeathBenefitUnder71
+  | receivedAdultSentenceForThatOffence
+  | claimingSurvivorsPension
+  | claimingDeathBenefit
+  | claimingOrphansBenefit
+  | convictionReversedWithdrawnOrStayedAndAppealsExhausted
+  | convictedOutsideCanadaOfEquivalentOffence
+  | ministerSubsequentlyInformedAndSatisfiedOfConviction
+  | receivedPensionOrBenefitUnder44_1
+  | ministerInformedOfConviction
+  | convictedOfManslaughter
+  | releasedOnProbationUnder731_1_a
+  | divisionUnderParagraph55_1_1_b
+  | cohabitedInNewConjugalRelationshipForAtLeastOneYearAtDeath
+  | remarriedWhenNoSurvivorsPensionPayable
+  | survivorsPensionBeingPaid
+  | remarried
+  | laterSpouseDiedAndPensionWouldBePayableOnApplication
+  | survivorsPensionDiscontinuedUnder63_2
+  | marriageTerminatedOtherThanByDeath
+  | discontinuedPensionAgainPayable
+  | moreThanOneSurvivorsPensionWouldBePayableConcurrently
+  | contributorDiedWithinOneYearAfterMarriage
+  | ministerNotSatisfiedOfOneYearLifeExpectancy
+  | aggregateCohabitationAtLeastOneYear
+  | applicationUnder63_3PendingOn63_1ComingIntoForce
+  | marriageTerminatedBefore63_1ComingIntoForce
+  | survivorsPensionPayableUnder63_1
+  | remarriedAfter63_1ComingIntoForce
+  | pensionWouldHaveBeenPayableButFor63_1
+  | pensionDiscontinuedUnder63_2Before63_1
+  | notPaidSurvivorsPensionWhen63_1ComesIntoForce
+  | applicationUnder63_1_2Approved
   deriving DecidableEq, Repr
 
 /-- Whether a named federal-benefit fact holds of a `BenefitClaimant`. -/
@@ -966,6 +1099,67 @@ def benefitFactHolds (c : BenefitClaimant) : BenefitFact → Bool
   | .applicantIsDisabledContributorsChild => c.applicantIsDisabledContributorsChild
   | .applicantIsPersonOrAgencyToWhomChildBenefitWouldBePayable =>
       c.applicantIsPersonOrAgencyToWhomChildBenefitWouldBePayable
+  | .contributorDeceased => c.contributorDeceased
+  | .isSurvivor => c.isSurvivor
+  | .isSurvivorWithDependentChildren => c.isSurvivorWithDependentChildren
+  | .reached35AtContributorsDeath => c.reached35AtContributorsDeath
+  | .wasSurvivorWithDependentChildrenAtContributorsDeath =>
+      c.wasSurvivorWithDependentChildrenAtContributorsDeath
+  | .isDisabled => c.isDisabled
+  | .baseContributionsForMinimumQualifyingPeriod =>
+      c.baseContributionsForMinimumQualifyingPeriod
+  | .isOrphan => c.isOrphan
+  | .meetsOneThirdMinimumQualifyingPeriod => c.meetsOneThirdMinimumQualifyingPeriod
+  | .ministerInformedAndSatisfiedOfConviction =>
+      c.ministerInformedAndSatisfiedOfConviction
+  | .convictedOfMurderOrManslaughterOfContributor =>
+      c.convictedOfMurderOrManslaughterOfContributor
+  | .wouldHaveBeenEntitledToDeathBenefitUnder71 =>
+      c.wouldHaveBeenEntitledToDeathBenefitUnder71
+  | .receivedAdultSentenceForThatOffence => c.receivedAdultSentenceForThatOffence
+  | .claimingSurvivorsPension => c.claimingSurvivorsPension
+  | .claimingDeathBenefit => c.claimingDeathBenefit
+  | .claimingOrphansBenefit => c.claimingOrphansBenefit
+  | .convictionReversedWithdrawnOrStayedAndAppealsExhausted =>
+      c.convictionReversedWithdrawnOrStayedAndAppealsExhausted
+  | .convictedOutsideCanadaOfEquivalentOffence =>
+      c.convictedOutsideCanadaOfEquivalentOffence
+  | .ministerSubsequentlyInformedAndSatisfiedOfConviction =>
+      c.ministerSubsequentlyInformedAndSatisfiedOfConviction
+  | .receivedPensionOrBenefitUnder44_1 => c.receivedPensionOrBenefitUnder44_1
+  | .ministerInformedOfConviction => c.ministerInformedOfConviction
+  | .convictedOfManslaughter => c.convictedOfManslaughter
+  | .releasedOnProbationUnder731_1_a => c.releasedOnProbationUnder731_1_a
+  | .divisionUnderParagraph55_1_1_b => c.divisionUnderParagraph55_1_1_b
+  | .cohabitedInNewConjugalRelationshipForAtLeastOneYearAtDeath =>
+      c.cohabitedInNewConjugalRelationshipForAtLeastOneYearAtDeath
+  | .remarriedWhenNoSurvivorsPensionPayable => c.remarriedWhenNoSurvivorsPensionPayable
+  | .survivorsPensionBeingPaid => c.survivorsPensionBeingPaid
+  | .remarried => c.remarried
+  | .laterSpouseDiedAndPensionWouldBePayableOnApplication =>
+      c.laterSpouseDiedAndPensionWouldBePayableOnApplication
+  | .survivorsPensionDiscontinuedUnder63_2 => c.survivorsPensionDiscontinuedUnder63_2
+  | .marriageTerminatedOtherThanByDeath => c.marriageTerminatedOtherThanByDeath
+  | .discontinuedPensionAgainPayable => c.discontinuedPensionAgainPayable
+  | .moreThanOneSurvivorsPensionWouldBePayableConcurrently =>
+      c.moreThanOneSurvivorsPensionWouldBePayableConcurrently
+  | .contributorDiedWithinOneYearAfterMarriage =>
+      c.contributorDiedWithinOneYearAfterMarriage
+  | .ministerNotSatisfiedOfOneYearLifeExpectancy =>
+      c.ministerNotSatisfiedOfOneYearLifeExpectancy
+  | .aggregateCohabitationAtLeastOneYear => c.aggregateCohabitationAtLeastOneYear
+  | .applicationUnder63_3PendingOn63_1ComingIntoForce =>
+      c.applicationUnder63_3PendingOn63_1ComingIntoForce
+  | .marriageTerminatedBefore63_1ComingIntoForce =>
+      c.marriageTerminatedBefore63_1ComingIntoForce
+  | .survivorsPensionPayableUnder63_1 => c.survivorsPensionPayableUnder63_1
+  | .remarriedAfter63_1ComingIntoForce => c.remarriedAfter63_1ComingIntoForce
+  | .pensionWouldHaveBeenPayableButFor63_1 => c.pensionWouldHaveBeenPayableButFor63_1
+  | .pensionDiscontinuedUnder63_2Before63_1 =>
+      c.pensionDiscontinuedUnder63_2Before63_1
+  | .notPaidSurvivorsPensionWhen63_1ComesIntoForce =>
+      c.notPaidSurvivorsPensionWhen63_1ComesIntoForce
+  | .applicationUnder63_1_2Approved => c.applicationUnder63_1_2Approved
 
 /-- A typed condition over a `BenefitClaimant`, mirroring `Cond` for
     `Taxpayer`. No string atoms: leaves are typed `BenefitFact` values
@@ -987,6 +1181,15 @@ inductive BenefitCond where
   | daysAfterNoticeAtMost : Nat → BenefitCond
   | twoThirdsProvincesAndPopulationConsent : BenefitCond
   | deemedDisabledYearAtLeast : Nat → BenefitCond
+  /-- cpp-survivor-death-entitlement: `eventYear` is at least `n`.
+      An unset year (`0`) does not satisfy it. -/
+  | eventYearAtLeast : Nat → BenefitCond
+  /-- cpp-survivor-death-entitlement: `eventYear` is below `n`.
+      An unset year (`0`) does not satisfy it. -/
+  | eventYearBelow : Nat → BenefitCond
+  /-- cpp-survivor-death-entitlement: s. 44(3)(b) base-contribution
+      years are at least `n`. -/
+  | baseContributionYearsAtLeast : Nat → BenefitCond
   | and : BenefitCond → BenefitCond → BenefitCond
   | or : BenefitCond → BenefitCond → BenefitCond
   | not : BenefitCond → BenefitCond
@@ -1009,6 +1212,9 @@ def evalBenefitCond (c : BenefitClaimant) : BenefitCond → Bool
       0 < c.includedPopulation &&
       2 * c.includedPopulation ≤ 3 * c.consentingPopulation
   | .deemedDisabledYearAtLeast n => 0 < c.deemedDisabledYear && n ≤ c.deemedDisabledYear
+  | .eventYearAtLeast n => 0 < c.eventYear && n ≤ c.eventYear
+  | .eventYearBelow n => 0 < c.eventYear && c.eventYear < n
+  | .baseContributionYearsAtLeast n => n ≤ c.baseContributionYears
   | .and a b => evalBenefitCond c a && evalBenefitCond c b
   | .or a b => evalBenefitCond c a || evalBenefitCond c b
   | .not a => !evalBenefitCond c a

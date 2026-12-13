@@ -72,6 +72,7 @@ import CaLaw.Rules.EiRegularBenefits
 import CaLaw.Rules.EiRegularBenefitsProperties
 import CaLaw.Rules.CppDisability
 import CaLaw.Rules.CppDisabilityProperties
+import CaLaw.Rules.CppSurvivorDeathEntitlement
 import CaLaw.Rules.BiaProposals
 import CaLaw.Rules.BiaProposalsProperties
 import CaLaw.Rules.PartnershipsTrusts
