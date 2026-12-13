@@ -31,6 +31,13 @@
 //   date (or the block's only verification pull request), else
 //   null; cleared is true only on the earliest cross-family entry
 //   of a block that no longer stands in the judgement queue.
+// A block whose status reads "in-review" also carries pr (the
+// open pull request that submitted its work) and prRules (the
+// rule count counted from that pull request's own changed
+// results files), so its tile can show the pull request chip and
+// the count in the pull request. Its rules field stays the
+// merged-only count from main.
+//
 //
 // One more section is derived from the claim issues, not the
 // registry:
@@ -137,12 +144,54 @@ const blockFromText = (title, body) => {
   return m ? m[1] : null;
 };
 const kindOf = title => /verification/i.test(title) ? "verification" : /rules block/i.test(title) ? "rules" : "other";
-const claimFromBody = body => { const m = (body || "").match(/[Cc]laim(?:\s+issue)?\s*#(\d+)/); return m ? parseInt(m[1], 10) : null; };
+// The claim a pull request names, read tolerantly: contributors
+// write the reference in the title as often as the body, and with a
+// colon or backticks as often as bare ("Claim issue: #756",
+// "Claim `#756`", "(claim #69)"), and a plain "Closes #69" is a
+// claim reference too. The strict body-only form this replaces
+// missed PRs #874 and #168 entirely, so their blocks showed In
+// review with no pull request chip. Safety: the result is only
+// ever matched against real open Claim: issue numbers
+// (openPrForClaim), so a broader match cannot attach a pull
+// request to a claim that does not exist.
+const claimFromText = (title, body) => {
+  const text = `${title || ""}\n${body || ""}`;
+  const m = text.match(/[Cc]laim(?:\s+issue)?\s*:?\s*`?#(\d+)/) ||
+            text.match(/(?:Closes?|Fixes|Resolves?)\s+#(\d+)/i);
+  return m ? parseInt(m[1], 10) : null;
+};
 // The open pull request filed under a claim issue, for the claim
 // card's pull request icon: the earliest-filed open pull request
 // whose body names the claim, else null. Defined once here; the
 // open list itself is built below, so this only runs after it.
 const openPrForClaim = n => { const ps = open.filter(p => p.claimIssue === n); return ps.length ? Math.min(...ps.map(p => p.number)) : null; };
+// The rule count a pull request itself carries: the lengths of
+// the results/*-rules.json files the pull request changes, read
+// from the pull request's head repository at its head sha (both
+// In review heads live in contributor forks, so the base repo
+// does not hold these files). Counting the changed files, not
+// the registry block id, is what makes split blocks work: PR
+// #874's file is results/oas-pension-eligibility-amount-rules.json
+// while its tile block is oas-pension. Returns null when the pull
+// request changes no results file, so non-rules pull requests
+// publish no count. Called only for the pull requests of blocks
+// that read In review, a handful per run, not for every open PR.
+const prRulesCount = async pr => {
+  if (!pr.headRepo || !pr.headSha) return null;
+  const files = await get(`https://api.github.com/repos/${OWNER}/${REPO}/pulls/${pr.number}/files?per_page=100`) || [];
+  let total = 0, found = false;
+  for (const f of files) {
+    if (!/^results\/.+-rules\.json$/.test(f.filename)) continue;
+    const fc = await get(`https://api.github.com/repos/${pr.headRepo}/contents/${f.filename}?ref=${pr.headSha}`);
+    if (!fc?.content) continue;
+    try {
+      const data = JSON.parse(Buffer.from(fc.content, "base64").toString("utf8"));
+      const list = Array.isArray(data) ? data : data?.rules;
+      if (Array.isArray(list)) { total += list.length; found = true; }
+    } catch {}
+  }
+  return found ? total : null;
+};
 async function checksState(sha) {
   const d = await get(`https://api.github.com/repos/${OWNER}/${REPO}/commits/${sha}/check-runs?per_page=100`);
   const runs = d?.check_runs || [];
@@ -175,7 +224,8 @@ for (const pr of openPrs) {
   open.push({
     number: pr.number, title: pr.title, author: pr.user.login, avatar: pr.user.avatar_url, url: pr.html_url,
     createdAt: pr.created_at.slice(0, 10), updatedAt: pr.updated_at.slice(0, 10), draft: !!pr.draft,
-    block: blockFromText(pr.title, pr.body), kind: kindOf(pr.title), awaitingDetermination: /awaiting determination/i.test(pr.title), claimIssue: claimFromBody(pr.body),
+    block: blockFromText(pr.title, pr.body), kind: kindOf(pr.title), awaitingDetermination: /awaiting determination/i.test(pr.title), claimIssue: claimFromText(pr.title, pr.body),
+    headRepo: pr.head?.repo?.full_name ?? null, headSha: pr.head?.sha ?? null,
     stewardReviewed: !!steward, stewardReviewedAt: steward ? steward.created_at.slice(0, 10) : null, stewardUrl: steward ? steward.html_url : null,
     checks: await checksState(pr.head.sha),
   });
@@ -240,7 +290,7 @@ const closedLiftClaims = (closedIssuesForLifts || []).filter(i => !i.pull_reques
 const mergedPrsForLifts = (await getAll(`https://api.github.com/repos/${OWNER}/${REPO}/pulls?state=closed&per_page=100`)).filter(p => p.merged_at);
 // The PR that closed a lift claim: a merged PR whose body closes,
 // fixes, or resolves the issue, or whose claim reference names it
-// (the same claimFromBody match the open PR list uses). A pull
+// (the same claimFromText match the open PR list uses). A pull
 // request body can mention a claim for many reasons, including
 // documenting a generator change (PR #876 named claim #670 as a
 // fixture case), without being the PR that closed it. So when
@@ -251,7 +301,7 @@ const mergedPrsForLifts = (await getAll(`https://api.github.com/repos/${OWNER}/$
 const closingPrFor = claim => {
   const matches = mergedPrsForLifts.filter(p =>
     new RegExp(`(?:Closes?|Fixes|Resolves?)\\s+#${claim.number}\\b`, "i").test(p.body || "") ||
-    claimFromBody(p.body) === claim.number);
+    claimFromText(p.title, p.body) === claim.number);
   if (!matches.length) return null;
   const closedMs = Date.parse(claim.closedAt);
   matches.sort((a, b) =>
@@ -323,6 +373,23 @@ const lifterByBlock = new Map();
 const readyBlocks = new Set();
 for (const p of open) if (p.block && !p.draft) readyBlocks.add(p.block);
 for (const b of blocks) if (b.status !== "done" && b.status !== "in-review" && readyBlocks.has(b.id)) b.status = "in-review";
+// An In review block also publishes its pull request and the rule
+// count that pull request carries (pr and prRules), so its tile
+// can show the chip and "N rules in PR #X" instead of the merged
+// count, which is still 0 for work that has not landed. b.rules
+// stays the merged-only count, so blocksSummary.rulesWritten
+// keeps counting merged work only. The pull request is the
+// earliest-filed open, non-draft pull request naming the block;
+// prRules is counted from that pull request's own changed
+// results files (prRulesCount), and stays null when it changes
+// none, so the site can fall back to the plain chip.
+for (const b of blocks) {
+  if (b.status !== "in-review") continue;
+  const ps = open.filter(p => p.block === b.id && !p.draft).sort((a, b2) => a.number - b2.number);
+  if (!ps.length) continue;
+  b.pr = ps[0].number;
+  b.prRules = await prRulesCount(ps[0]);
+}
 const takenBlocks = new Set();
 for (const cl of claims) if (cl.block && blocks.some(b => b.id === cl.block)) takenBlocks.add(cl.block);
 for (const p of open) if (p.block) takenBlocks.add(p.block);
@@ -555,7 +622,13 @@ const waitingContributors = [...byAuthor.values()].sort((a, b) => (b.prs.length 
 const JUR = [["federal", REPO], ["ontario", "lean-ontario-law"], ["alberta", "lean-alberta-law"], ["british-columbia", "lean-british-columbia-law"], ["quebec", "lean-quebec-law"], ["manitoba", "lean-manitoba-law"], ["saskatchewan", "lean-saskatchewan-law"], ["nova-scotia", "lean-nova-scotia-law"], ["new-brunswick", "lean-new-brunswick-law"], ["newfoundland-and-labrador", "lean-newfoundland-law"], ["prince-edward-island", "lean-pei-law"], ["yukon", "lean-yukon-law"], ["northwest-territories", "lean-northwest-territories-law"], ["nunavut", "lean-nunavut-law"]];
 const jurisdictions = [];
 const learned = [];
-const learnedFrom = (slug, j) => { if (!j) return; const total = j.instruments && typeof j.instruments === 'object' ? Object.values(j.instruments).reduce((a,b)=>a+b,0) : j.instruments; const faults = [{ key: 'internalUnmatched', count: j.faults?.internal ?? 0 }, { key: 'defUnmatched', count: j.faults?.defRefs ?? 0 }, { key: 'duplicates', count: j.faults?.duplicates ?? 0 }, { key: 'divergences', count: j.divergences ?? 0 }]; if (slug === 'federal') { faults.push({ key: 'dangling', count: (j.faults?.internal ?? 0) + (j.faults?.externalBreakdown?.notInIndex ?? 0) }, { key: 'defLocal', count: j.defRefsFamily?.scope_local?.faults ?? j.faults?.defRefs ?? 0 }, { key: 'defFamily', count: j.defRefsFamily?.scope_family?.faults ?? 0 }, { key: 'tombstoneRefs', count: j.refsToTombstones ?? 0 }, { key: 'tableUnresolved', count: j.tableRefs?.unresolved ?? 0 }); } learned.push({ slug, sections: j.sections ?? null, subdivisions: j.subdivisions ?? null, refsChecked: (j.internalRefs ?? 0) + (j.externalRefs ?? 0) + (j.defRefs ?? 0), instruments: total ?? null, faults, externalUnresolved: j.faults?.externalBreakdown?.notInIndex ?? null }); };
+// Each repo's results/counts.json has its own shape: the federal
+// family reports flat numbers, the Northwest Territories reports
+// per-language objects, and the instrument counts come as a total,
+// an inventory, or a set of parts to add. numOr accepts a plain
+// number or an {en, fr} pair and returns the corpus total either way.
+const numOr = (v) => typeof v === "number" ? v : (v && typeof v === "object" && (typeof v.en === "number" || typeof v.fr === "number")) ? (v.en ?? 0) + (v.fr ?? 0) : null;
+const learnedFrom = (slug, j) => { if (!j) return; const inst = j.instruments; const total = typeof inst === "number" ? inst : (inst && typeof inst === "object" ? (inst.total ?? inst.inventory ?? Object.values(inst).reduce((a, b) => a + b, 0)) : (j.totalInstruments ?? null)); const refs = (typeof j.internalRefs === "number" || typeof j.externalRefs === "number") ? (j.internalRefs ?? 0) + (j.externalRefs ?? 0) + (j.defRefs ?? 0) : numOr(j.references); const faults = [{ key: 'internalUnmatched', count: j.faults?.internal ?? numOr(j.danglingReferences) ?? 0 }, { key: 'defUnmatched', count: j.faults?.defRefs ?? 0 }, { key: 'duplicates', count: j.faults?.duplicates ?? 0 }, { key: 'divergences', count: j.divergences ?? 0 }, { key: 'external', count: j.faults?.external ?? 0 }, { key: 'externalCited', count: j.faults?.externalBreakdown?.citedDocuments ?? 0 }, { key: 'externalNotInIndex', count: j.faults?.externalBreakdown?.notInIndex ?? 0 }, { key: 'structural', count: j.faults?.structuralDifferences ?? 0 }, { key: 'namedChapters', count: j.faults?.namedChaptersNotInIndex ?? 0 }]; if (slug === 'federal') { faults.push({ key: 'dangling', count: (j.faults?.internal ?? 0) + (j.faults?.externalBreakdown?.notInIndex ?? 0) }, { key: 'defLocal', count: j.defRefsFamily?.scope_local?.faults ?? j.faults?.defRefs ?? 0 }, { key: 'defFamily', count: j.defRefsFamily?.scope_family?.faults ?? 0 }, { key: 'tombstoneRefs', count: j.refsToTombstones ?? 0 }, { key: 'tableUnresolved', count: j.tableRefs?.unresolved ?? 0 }); } const entry = { slug, sections: numOr(j.sections), subdivisions: numOr(j.subdivisions), refsChecked: refs, instruments: total ?? null, faults, externalUnresolved: j.faults?.externalBreakdown?.notInIndex ?? null }; if (j.sections && typeof j.sections === "object") { entry.sectionsEn = j.sections.en ?? null; entry.sectionsFr = j.sections.fr ?? null; } if (j.sectionsByLang && typeof j.sectionsByLang === "object") { entry.sectionsEn = j.sectionsByLang.en ?? null; entry.sectionsFr = j.sectionsByLang.fr ?? null; } if (j.danglingReferences && typeof j.danglingReferences === "object") { entry.danglingEn = j.danglingReferences.en ?? null; entry.danglingFr = j.danglingReferences.fr ?? null; } if (inst && typeof inst === "object" && typeof inst.en === "number") entry.instrumentsParsed = inst.en; learned.push(entry); };
 
 // A provincial repo may carry results/status.json, written by its own
 // build run at close-out: build state, Lean and Lake versions, shard

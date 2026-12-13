@@ -483,7 +483,72 @@ time limits, and carve-outs against its structured `conditions` field
 in the official English and French texts, even when the statement or
 an override also describes some of them.
 
-### 33. Application gate omitting its subjectTo edge to the gated rule
+### 33. A time-indexed proportional deeming flattened into an aggregate statement
+
+A rule paraphrases a statutory look-through or attribution deeming as a
+general proportional relationship, dropping the time at which the deemed
+ownership is measured, the statutory quantity being apportioned, or the
+period that supplies the proportion's numerator and denominator. Instance:
+Income Tax Act s. 186(6) (`DIV-186-6`, Finding #691, draft fix PR #695):
+paragraph (b) deems each partnership member to own at any time a proportion
+of the number of shares held by the partnership at that time, calculated
+using the member's share of dividends received in the partnership's fiscal
+period that includes that time over the total of those dividends. The
+pre-fix statement reduced this to owning shares held by the partnership in
+proportion to dividend share “in that fiscal period,” losing the time anchor,
+share-count object, and the independently anchored measurement period; its
+empty `conditions` field also carried none of these limits. Pattern 32 covers
+missing structured conditions when the prose may describe the statutory
+limits; it does not cover a statement that itself flattens a time-indexed
+ratio. Check: no complete mechanical form. For each multi-clause deeming or
+look-through provision, compare every actor, point-in-time property test,
+quantity being apportioned, and numerator/denominator period in the rule's
+statement and conditions against both official language texts. In particular,
+verify that phrases such as “at any time,” “at that time,” and “the period
+that includes that time” retain the same temporal anchor throughout the
+calculation.
+
+### 34. A numeric eligibility threshold omitted from a typed rule's amounts
+
+A typed rule preserves the calculation operator but omits a numeric
+threshold that limits when the calculation applies, so the recorded rule
+can be applied without the statutory eligibility floor. Instance: Income
+Tax Act s. 125(5)(a) (`ITA-125-5A`, Finding #493): the formula correctly
+uses `lesser(blFirst, blPart)`, but `amounts` was empty despite the
+statutory requirement that association occur in “2 or more” taxation
+years. Pattern 32 covers missing structured applicability conditions;
+this pattern tracks the distinct numeric threshold missing from
+`amounts` while the typed arithmetic itself is intact. Check: no complete
+mechanical form. In a typed rule, the second reading checks numeric
+eligibility thresholds in the official text against `amounts` even when
+the same number is absent from the formula operands and the comparator
+matches.
+### 35. A closing carve-out omitted inside a "read-as" replacement provision
+
+A provision that directs another provision to be "read as" or replaced
+for a special case (`"shall be read as"` / `"est remplacé par ce qui
+suit"`) has its chapeau and replacement lead-in captured by `quote` and
+`overrides`, while a closing exception (`"except to the extent that..."`
+/ `"sauf dans la mesure où..."`) inside the substituted text is omitted
+from both `statement` and `conditions`, turning a conditional offset into
+an unconditional reduction. Instance: Income Tax Act `s. 111(2)(b)`
+(`ITA-111-2` in `ita-losses`, Finding #564, fixed in PR #571), where
+read-as subparagraph `111(1.1)(b)(iii)` offsets prior `ss. 110.6`,
+`110.61`, or `110.62` deductions `"except to the extent that, where the
+particular year is the year in which the taxpayer died,"` the
+immediately preceding year's subparagraph `(i)` amount exceeded its
+subparagraph `(ii)` amount (`"sauf dans la mesure où, l’année donnée
+étant l’année du décès du contribuable..."`), preventing the same
+exemption from reducing deductions in both years; `ITA-111-2` omitted
+the carve-out completely. Check: `tools/accounting.py` records zero
+findings when the rule already carries `exception` override edges for
+the read-as lead-in (`"shall be read as follows:"`), and `quote` checks
+only the anchored chapeau; second-reading checks must read every nested
+subparagraph inside `"read-as"` / `"remplacé par"` blocks end-to-end
+against both English and French XML for closing `"except to the extent"`
+(`"sauf dans la mesure où"`) carve-outs.
+
+### 36. Application gate omitting its subjectTo edge to the gated rule
 
 A rule encoded with `kind="applicationGate"` whose operative text
 expressly applies another encoded provision (for example,
