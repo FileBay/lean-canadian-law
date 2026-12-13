@@ -407,10 +407,13 @@ DATA += [
       "vote on the appointment of a trustee, and are not entitled to vote on "
       "the appointment of inspectors except with the permission of the court "
       "and on any condition that the court may impose.",
-      ["The voter is a person described in 113(3)(a), (b) or (c)",
-       "For voting on the appointment of inspectors: the court has not "
-       "granted permission (or any condition imposed by the court is not met)"],
-      "persons are not entitled to vote on the appointment of a trustee"),
+      ["For voting on the appointment of inspectors, the court has not "
+       "given permission", "If the court gives permission, any condition "
+       "it imposes must be met"],
+      "The following persons are not entitled to vote on the appointment "
+      "of a trustee — and except with the permission of the court and on "
+      "any condition that the court may impose, the following persons are "
+      "not entitled to vote on the appointment of inspectors"),
     R("BIA-114-1", "114(1)", "114", "definition", "the Act",
       "A minute of a meeting signed at that or the next meeting by a "
       "person describing itself as or appearing to be its chair is "
