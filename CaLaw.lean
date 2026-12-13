@@ -90,3 +90,4 @@ import CaLaw.Rules.OasPensionPayment
 import CaLaw.Rules.MaidSuicideOrgans
 import CaLaw.Rules.BodilyHarmThreats
 import CaLaw.Rules.KidnappingTraffickingAbduction
+import CaLaw.Rules.DefamatoryLibel
