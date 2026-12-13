@@ -25,7 +25,6 @@ on:
   workflow_dispatch:
 
 permissions:
-  checks: read
   contents: write
 
 concurrency:
