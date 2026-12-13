@@ -46,8 +46,8 @@ The claims, and their status:
    fall as the capital or revenue amount rises
    (limitCCPC_bounds, limitECPC_bounds, qil_bounds,
    limitCCPC_antitone, limitECPC_antitone, qil_antitone).
-5. The pool with no transfer out is the sum of its first
-   two variables (poolAmount_zero_out).
+5. With no transfer out and nonnegative A + B, the pool
+   equals A + B (poolAmount_zero_out).
 6. The s. 37(9.1) specified-employee cap rises with the
    number of days (cap91_monotone_days).
 7. The enhanced-rate identity: where the amount claimed
