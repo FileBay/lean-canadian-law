@@ -517,4 +517,4 @@ quantity being apportioned, and numerator/denominator period in the rule's
 statement and conditions against both official language texts. In particular,
 verify that phrases such as “at any time,” “at that time,” and “the period
 that includes that time” retain the same temporal anchor throughout the
- calculation.
+calculation.
