@@ -1448,6 +1448,23 @@
             "versions after the pinned date"
           ],
           "statementHash": "stmt-619e39ee (claim issue 888; verify in docs/rules-blocks.json)"
+        },
+        {
+          "layer": "cross-family-judge",
+          "who": "@muzammilrahimi (Anthropic Claude Fable 5.2, independent blind bilingual cross-family judge)",
+          "date": "2026-12-13",
+          "sourceVersion": "Criminal Code (C-46), C-46.xml, English and French, lims:pit-date 2026-07-18, lims:current-date 2026-07-21, src-data/laws-lois-xml",
+          "scope": "22 of 22 rules, 176 of 176 fields (kind, actor, statement, conditions, amounts, formula, overrides, defLinks), English and French bilingual pass",
+          "found": "14 of 22 rules right on all 8 fields (163 ok, 5 wrong, 1 missing, 7 contestable across 176 fields; 0 anchor failures). Defects by field: kind: 2 wrong, 1 contestable; statement: 1 wrong, 2 contestable; conditions: 1 contestable; overrides: 2 wrong, 2 contestable; defLinks: 1 missing, 1 contestable. Bilingual pass (22/22): 12 agree, 9 diverge-shared-meaning, 1 diverge-escalate. 10 gap calls; 2 escalations. No rules were modified by this run.",
+          "artifact": "verifications/cc-parties-defences/anthropic-claude-fable-5-2-2026-12-13.md",
+          "notChecked": [
+            "Lean build: lake build CaLaw was not run for this read-only verification run; slice kernel theorems are checked by repository CI",
+            "comparator accounting, boundary suites, and combination properties: not applicable (block has 0 typed formulas)",
+            "case law",
+            "guidance divergence",
+            "provisions outside the closure",
+            "versions after the pinned date (lims:pit-date 2026-07-18)"
+          ]
         }
       ],
       "dependsOn": [
