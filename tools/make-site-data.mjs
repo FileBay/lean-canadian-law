@@ -42,7 +42,7 @@
 // One more section is derived from the claim issues, not the
 // registry:
 // - blockClaims: a map from block ID to the block's Layer 2 claim
-//   state, each {state, claimant, issue, pr}. state is done when
+//   state, each {state, claimant, issue, pr, lastProgress}. state is done when
 //   the registry marks the block done, claimed when an open claim
 //   issue names the block, and unclaimed otherwise; claimant and
 //   issue name that claim and its author; pr is the open pull
@@ -216,6 +216,37 @@ for (const comment of await getAll(`${issuesUrl}/comments?per_page=100`)) {
   commentsByIssue.get(key).push(comment);
 }
 const commentsFor = number => commentsByIssue.get(`${issuesUrl}/${number}`) || [];
+// Last recorded progress on a claim, for the claim clock on the site.
+// The claim lease (CONTRIBUTING) renews for 48 hours from each
+// recorded progress event: a commit on the linked work, a rising
+// rules count, a filed check. On the claim issue itself, those
+// events arrive as comments by the claim's holder reporting the
+// work, and as activity on the open pull request filed under the
+// claim. So lastProgress is the latest of: the dates of the holder's
+// own comments on the claim issue, and the last update date of the
+// holder's open pull request under the claim. Every value traces to
+// a GitHub timestamp already fetched above (the shared issue
+// comment feed, the open pull request list); nothing is estimated.
+// What does not count, on purpose: the claim filing itself (that is
+// createdAt, already the clock's base), comments by anyone else,
+// and Steward's comments. A Steward decision or feedback post is
+// the maintainer starting or judging work, not the holder's
+// progress; counting it would renew a lease the holder let lapse,
+// and a waitlist or question comment by another contributor is not
+// the holder's work either. Null when the holder has recorded no
+// progress since filing, so the site falls back to the filing and
+// registry dates it already uses.
+const lastProgressFor = (issueNumber, holder, prUpdatedAt) => {
+  let last = null;
+  for (const c of commentsFor(issueNumber)) {
+    if (!c.user || c.user.login !== holder || !c.created_at) continue;
+    const d = c.created_at.slice(0, 10);
+    if (!last || d > last) last = d;
+  }
+  if (prUpdatedAt && (!last || prUpdatedAt > last)) last = prUpdatedAt;
+  return last;
+};
+const prUpdatedAtForClaim = (n, holder) => { const ps = open.filter(p => p.claimIssue === n && p.author === holder); return ps.length ? ps.map(p => p.updatedAt).sort().slice(-1)[0] : null; };
 
 const open = [];
 for (const pr of openPrs) {
@@ -235,7 +266,7 @@ const mergedRecent = (closedPrs || []).filter(p => p.merged_at).slice(0, 10).map
 const issues = await getAll(`https://api.github.com/repos/${OWNER}/${REPO}/issues?state=open&per_page=100`);
 const claims = (issues || []).filter(i => !i.pull_request && /^Claim:/i.test(i.title)).map(i => {
   const m = i.title.match(/Claim:\s*`?([a-z0-9-]+)`?/i);
-  return { number: i.number, block: m ? m[1] : null, author: i.user.login, avatar: i.user.avatar_url, createdAt: i.created_at.slice(0, 10), url: i.html_url, pr: openPrForClaim(i.number) };
+  return { number: i.number, block: m ? m[1] : null, author: i.user.login, avatar: i.user.avatar_url, createdAt: i.created_at.slice(0, 10), url: i.html_url, pr: openPrForClaim(i.number), lastProgress: lastProgressFor(i.number, i.user.login, prUpdatedAtForClaim(i.number, i.user.login)) };
 }).filter(c => c.block);
 // Layer 2 block claim states, derived from the open block claim
 // issues above the same way the Layer 3 lift states further down
@@ -262,6 +293,7 @@ for (const b of blocks) {
     claimant: c ? c.author : null,
     issue: c ? c.number : null,
     pr: c ? c.pr : null,
+    lastProgress: c ? c.lastProgress : null,
   };
 }
 // Lift claims, recognized the same way as block claims: the lift
@@ -271,7 +303,7 @@ for (const b of blocks) {
 // open lift claim naming a block holds it, as with block claims.
 const liftClaims = (issues || []).filter(i => !i.pull_request && /^Lift:/i.test(i.title)).map(i => {
   const m = i.title.match(/Lift:\s*`?([a-z0-9-]+)`?\s*$/i);
-  return { number: i.number, block: m ? m[1] : null, author: i.user.login, avatar: i.user.avatar_url, createdAt: i.created_at.slice(0, 10), url: i.html_url };
+  return { number: i.number, block: m ? m[1] : null, author: i.user.login, avatar: i.user.avatar_url, createdAt: i.created_at.slice(0, 10), url: i.html_url, lastProgress: lastProgressFor(i.number, i.user.login, prUpdatedAtForClaim(i.number, i.user.login)) };
 }).filter(c => c.block && knownBlocks.has(c.block));
 const liftClaimByBlock = new Map();
 for (const lc of liftClaims) if (!liftClaimByBlock.has(lc.block)) liftClaimByBlock.set(lc.block, lc);
@@ -431,6 +463,7 @@ for (const b of blocks) {
     claimant: lc ? lc.author : null,
     issue: lc ? lc.number : null,
     pr: lc ? openPrForClaim(lc.number) : null,
+    lastProgress: lc ? lc.lastProgress : null,
     ...(lifted ? (lifterByBlock.get(b.id) || { lifter: null, liftPr: null }) : {}),
   };
 }
@@ -544,7 +577,7 @@ const closedClaimIssues = (closedIssuesForLifts || []).filter(i => !i.pull_reque
 const claimHistory = {};
 for (const b of blocks) claimHistory[b.id] = [];
 for (const c of claims) {
-  if (claimHistory[c.block]) claimHistory[c.block].push({ claimant: c.author, issue: c.number, opened: c.createdAt, closed: null, state: "held", pr: null, reason: null });
+  if (claimHistory[c.block]) claimHistory[c.block].push({ claimant: c.author, issue: c.number, opened: c.createdAt, closed: null, state: "held", pr: null, reason: null, lastProgress: c.lastProgress });
 }
 for (const c of closedClaimIssues) {
   let state = "closed", pr = null, reason = null;
