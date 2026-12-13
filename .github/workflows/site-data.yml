@@ -25,6 +25,8 @@ on:
   workflow_dispatch:
 
 permissions:
+  # make-site-data reads check-runs for open pull requests.
+  checks: read
   contents: write
 
 concurrency:
