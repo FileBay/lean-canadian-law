@@ -3532,6 +3532,21 @@
       "boundary": "suite-passing",
       "properties": "limits-recorded",
       "propertiesNote": "Proved over the full input range in CaLaw/Rules/BiaClaimsPrioritiesProperties.lean: the s. 136(1)(f) rent priority never exceeds the realization from the property on the leased premises nor the rent claimed, and never falls as the realization rises; the s. 136(1)(e) municipal tax priority never exceeds the declared value nor the taxes; the s. 136(1)(g) and (i) priorities never exceed the realization or guarantor money that caps them; the capped priorities are never negative on nonnegative inputs; the (d.02) shortfall carries the (d.01) formula; the s. 147 levy is never negative and never falls as the payment rises.\nLimits recorded: the (d.01), (d.02) and s. 122(1) differences have no floor in the text and their sign rests on facts the expression type cannot state; no property is claimed for them, or for the floored s. 112, 127(1) and 128(2) balances, beyond the sampled theorems in the slice."
+    },
+    {
+      "act": "Proceeds of Crime (Money Laundering) and Terrorist Financing Act (P-24.501)",
+      "claimIssue": null,
+      "claimedOn": null,
+      "holder": null,
+      "id": "pcmltfr-msb-vasp-reporting",
+      "landedOn": null,
+      "notes": "New Act family, proposed in issue #699. The scope provisions sit in the Proceeds of Crime (Money Laundering) and Terrorist Financing Regulations (SOR/2002-184). Claim issue #700 covers this block. Steward's split decision on claim issue #700 approves sub-block pcmltfr-msb-vasp-reporting-a (ss. 29.1 to 35.1) first, with pcmltfr-msb-vasp-reporting-b (ss. 124 to 132) standing unclaimed.",
+      "scope": "SOR/2002-184 ss. 29.1, 30, 31, 32, 32.1, 33, 34, 35, 35.1, 124, 124.1, 125, 126, 127, 128, 129, 131, 132 (18 live sections)",
+      "status": "unclaimed",
+      "title": "FINTRAC: money services business reporting, records and the 24-hour rule (PCMLTFR)",
+      "updated": "2026-12-13",
+      "verifications": [],
+      "dependsOn": []
     }
   ],
   "claimRule": "To claim a block, open a GitHub issue titled 'Claim: <block-id>' from the block-claim issue template BEFORE starting any encoding, and check first that no open claim issue exists for the same block ID. A claim lapses 30 days after its last update if no pull request has appeared; posting any progress update on the claim issue restarts the 30 days. A lapsed claim is closed and the block returns to unclaimed. The block's landing pull request updates this entry to done (the change takes effect at merge) and closes the claim issue by naming it with 'Closes #N' in the pull request body. Maintainers may set a block to in-review while its pull request is under active review, and mirror fresh claims into this file so the record does not lag the issues.",
