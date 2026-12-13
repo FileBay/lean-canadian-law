@@ -794,7 +794,21 @@ whose enacted text introduces prerequisites with `"where"`, `"if"`,
 XML to verify that every trigger, nexus qualifier, and scope limit
 appears explicitly in `conditions` as well as `statement`.
 
-### 46. A shared subsection chapeau omitted from a nested power
+### 46. Penalty rules naming the sentencing court as actor instead of the person liable
+
+A penalty rule records the court that imposes the sentence as its `actor`,
+although the statute places the liability on the offender. Instance:
+Criminal Code s. 279(1.1)(a), where the encoded actor is “a court
+sentencing a person who commits an offence under s. 279(1)” but the statutory
+chapeau says “Every person who commits an offence under subsection (1) is
+guilty ... and liable to imprisonment”; the same actor error appears in
+paragraphs (a.1), (a.2), and (b) (OpenAI Codex second-reading,
+`cc-kidnapping-trafficking-abduction`, 2026-12-13). Check: no complete
+mechanical form. Compare the `actor` field to the provision's grammatical
+and legal subject of liability, distinguishing that person from the court
+authorized to impose the punishment.
+
+### 47. A shared subsection chapeau omitted from a nested power
 
 A rule encoding a power in a paragraph inherits the parent subsection's
 trigger and duration, but the power record omits one or both limits,
@@ -810,7 +824,7 @@ form. For every rule nested in a subsection with a shared chapeau,
 compare its conditions to the chapeau in English and French, and to
 sibling records, including powers encoded from the same subsection.
 
-### 47. Floor-check phrase mismatch silently passes unfloored subtractions in comparator accounting
+### 48. Floor-check phrase mismatch silently passes unfloored subtractions in comparator accounting
 
 A mechanical floor check (`C3` in `tools/comparators.py`) tested
 unfloored `sub` formulas only against two narrow exact strings
@@ -848,31 +862,7 @@ as `DIV-89-8`), and structural subtrahend-cap preservation
 (`is_bounded_sub`, preserving controls such as `ITA-41-2`), verified by
 `tests/test_comparators_c3.py`.
 
-### 51. Anaphoric shorthand flips a statutory connective across parallel limbs
-
-A rule's `statement` replaces a later paragraph's spelled-out limbs
-with an anaphoric shorthand (`"believe so"`, `"otherwise"`, `"the
-contrary"`) whose antecedent in an earlier paragraph uses a
-different boolean connective (`and` vs. `or`), silently inverting the
-second limb's logic and narrowing a statutory condition or defence
-beyond the enacted text (a connective-inversion counterpart to
-Pattern 23). Instance: Bankruptcy and Insolvency Act `s. 101(5)`
-(`BIA-101-5` in `bia-property-exemptions`, Finding #511, fixed in
-PR #519). Paragraph `(a)` requires directors to prove the corporation
-`"was not insolvent ... and ... did not render the corporation
-insolvable"` (`"n’était pas insolvable ... et ... ne la rendait pas
-insolvable"`), whereas paragraph `(b)` requires reasonable grounds to
-believe it `"was not insolvent or ... would not render the
-corporation insolvent"` (`"n’était pas insolvable ou ne la rendait
-pas insolvable"`). Summarizing `(b)` as `"or (b) they had reasonable
-grounds to believe so"` made `"believe so"` inherit `(a)`'s
-conjunction instead of `(b)`'s disjunction. Check: no mechanical
-form; quote and trigger accounting pass on prose rules. The second
-reading must resolve every anaphoric shorthand (`"so"`,
-`"otherwise"`, `"the contrary"`) against each limb's `and`/`or`
-(`et`/`ou`) connective in both English and French statutory texts.
-
-### 48. Conditional non-definition rules leaving `conditions` empty
+### 49. Conditional non-definition rules leaving `conditions` empty
 
 A conditional non-definition rule (`applicationGate`, `duty`,
 `exemption`, `permission`, `power`, or `prohibition`) carries
@@ -903,7 +893,7 @@ both English and French XML so every trigger, temporal bound,
 carve-out, and extent limit appears in `conditions` (and typed
 `Cond` predicates where lifted).
 
-### 49. Statutory prerequisites omitted from structured application-gate conditions
+### 50. Statutory prerequisites omitted from structured application-gate conditions
 
 An `applicationGate` rule's `conditions` list is empty or incomplete even
 though the enacted provision makes the rule's operation depend on a trigger
@@ -917,7 +907,7 @@ compares `conditions` individually against the operative trigger and each
 conjunctive or disjunctive prerequisite in both official English and French
 texts; do not infer structured conditions from prose fields.
 
-### 50. Attached statutory conditions omitted from the structured conditions field
+### 51. Attached statutory conditions omitted from the structured conditions field
 
 A rule's prose statement may describe a provision's trigger or limits
 while its structured `conditions` field remains empty, losing the
@@ -932,3 +922,28 @@ the second reading compares each rule's attached statutory triggers,
 time limits, and carve-outs against its structured `conditions` field
 in the official English and French texts, even when the statement or
 an override also describes some of them.
+
+### 52. Anaphoric shorthand flips a statutory connective across parallel limbs
+
+A rule's `statement` replaces a later paragraph's spelled-out limbs
+with an anaphoric shorthand (`"believe so"`, `"otherwise"`, `"the
+contrary"`) whose antecedent in an earlier paragraph uses a
+different boolean connective (`and` vs. `or`), silently inverting the
+second limb's logic and narrowing a statutory condition or defence
+beyond the enacted text (a connective-inversion counterpart to
+Pattern 23). Instance: Bankruptcy and Insolvency Act `s. 101(5)`
+(`BIA-101-5` in `bia-property-exemptions`, Finding #511, fixed in
+PR #519). Paragraph `(a)` requires directors to prove the corporation
+`"was not insolvent ... and ... did not render the corporation
+insolvable"` (`"n’était pas insolvable ... et ... ne la rendait pas
+insolvable"`), whereas paragraph `(b)` requires reasonable grounds to
+believe it `"was not insolvent or ... would not render the
+corporation insolvent"` (`"n’était pas insolvable ou ne la rendait
+pas insolvable"`). Summarizing `(b)` as `"or (b) they had reasonable
+grounds to believe so"` made `"believe so"` inherit `(a)`'s
+conjunction instead of `(b)`'s disjunction. Check: no mechanical
+form; quote and trigger accounting pass on prose rules. The second
+reading must resolve every anaphoric shorthand (`"so"`,
+`"otherwise"`, `"the contrary"`) against each limb's `and`/`or`
+(`et`/`ou`) connective in both English and French statutory texts.
+
