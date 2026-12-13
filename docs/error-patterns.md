@@ -241,3 +241,14 @@ reverse check groups rules by shared provision text, so a
 sibling rule carrying the correct number masks the corrupted
 one. A number check that never reads the formula is not a
 check of the computation.
+
+### 22. Non-arm's-length payer narrowed to a related person
+
+A rule paraphrase replaced a payer class based on factual
+non-arm's-length dealing with the narrower related-person
+class, excluding unrelated persons who do not deal at arm's
+length with the taxpayer. Instance: Income Tax Act
+s. 6(1)(e)(ii), rule ITA-6-1E. Check: compare the payer class
+in every operative limb and its structured conditions against
+both official language texts; do not substitute a narrower
+defined related-person class.
