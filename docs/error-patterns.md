@@ -794,7 +794,7 @@ whose enacted text introduces prerequisites with `"where"`, `"if"`,
 XML to verify that every trigger, nexus qualifier, and scope limit
 appears explicitly in `conditions` as well as `statement`.
 
-### 46. An application gate omits edges to provisions inside its scope
+### 47. An application gate omits edges to provisions inside its scope
 
 A provision that extends the application of rules to a named schedule,
 Part, or class is encoded with no `subjectTo` edges to the affected
