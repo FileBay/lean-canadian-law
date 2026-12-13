@@ -21,7 +21,7 @@
 ## Findings
 
 Of 256 field verdicts: 227 ok, 11 wrong, 9 missing, 9 contestable. The raw JSON gives the per-field reasoning and quoted anchors for every wrong or contestable call.
-The review records provision-level gaps and escalations in the raw file. The English/French divergence in s. 67(3.1)(b)-(c) is escalated there. No rules were edited.
+The review records provision-level gaps and escalations in the raw file. The English/French divergence in s. 67(3.1)(b)-(c) is escalated there. No rules were edited. No material CBCA or provincial securities intersection was identified in this CPP block; federal Income Tax Act treatment of CPP benefits remains outside the packet and was not reviewed.
 
 ## Disagreements with earlier runs
 
