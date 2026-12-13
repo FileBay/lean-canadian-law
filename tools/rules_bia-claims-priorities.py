@@ -1726,6 +1726,9 @@ def check_expr(e, rid, failures):
 # The proof-of-claim slice. Typed ClaimProofCond values over a
 # ClaimProofCase, produced here so the generator, the results
 # file and the slice stay in step. No string atoms.
+# Drafter: Steward, Muse Spark (Meta family)
+# Reader: Anthropic Claude, Muse Spark (separate run, same-family
+# second reading of the lifted fields, Dec 13, 2026: 7 of 7 sustained)
 
 def _leaf(name):
     return {"leaf": name}
