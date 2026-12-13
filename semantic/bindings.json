@@ -51,7 +51,7 @@
         "unit metadata (dollars carried by variable names only)"
       ],
       "restriction": "wi and ani supplied (complete environment, proved); amounts well-formed (den > 0) for the rational reading",
-      "binder": "wi ani : Amount",
+      "binder": "wi ani : CaLaw.Rules.Amount",
       "preserved_proposition": "(benefit2Single wi ani = CaLaw.Semantics.cwbSingleReference wi ani)",
       "proof_theorem": "CaLaw.Semantics.benefit2Single_eq_reference"
     },
