@@ -483,7 +483,125 @@ time limits, and carve-outs against its structured `conditions` field
 in the official English and French texts, even when the statement or
 an override also describes some of them.
 
-### 33. An application gate missing subjectTo edges to its gated provisions
+### 33. A time-indexed proportional deeming flattened into an aggregate statement
+
+A rule paraphrases a statutory look-through or attribution deeming as a
+general proportional relationship, dropping the time at which the deemed
+ownership is measured, the statutory quantity being apportioned, or the
+period that supplies the proportion's numerator and denominator. Instance:
+Income Tax Act s. 186(6) (`DIV-186-6`, Finding #691, draft fix PR #695):
+paragraph (b) deems each partnership member to own at any time a proportion
+of the number of shares held by the partnership at that time, calculated
+using the member's share of dividends received in the partnership's fiscal
+period that includes that time over the total of those dividends. The
+pre-fix statement reduced this to owning shares held by the partnership in
+proportion to dividend share “in that fiscal period,” losing the time anchor,
+share-count object, and the independently anchored measurement period; its
+empty `conditions` field also carried none of these limits. Pattern 32 covers
+missing structured conditions when the prose may describe the statutory
+limits; it does not cover a statement that itself flattens a time-indexed
+ratio. Check: no complete mechanical form. For each multi-clause deeming or
+look-through provision, compare every actor, point-in-time property test,
+quantity being apportioned, and numerator/denominator period in the rule's
+statement and conditions against both official language texts. In particular,
+verify that phrases such as “at any time,” “at that time,” and “the period
+that includes that time” retain the same temporal anchor throughout the
+calculation.
+
+### 34. A numeric eligibility threshold omitted from a typed rule's amounts
+
+A typed rule preserves the calculation operator but omits a numeric
+threshold that limits when the calculation applies, so the recorded rule
+can be applied without the statutory eligibility floor. Instance: Income
+Tax Act s. 125(5)(a) (`ITA-125-5A`, Finding #493): the formula correctly
+uses `lesser(blFirst, blPart)`, but `amounts` was empty despite the
+statutory requirement that association occur in “2 or more” taxation
+years. Pattern 32 covers missing structured applicability conditions;
+this pattern tracks the distinct numeric threshold missing from
+`amounts` while the typed arithmetic itself is intact. Check: no complete
+mechanical form. In a typed rule, the second reading checks numeric
+eligibility thresholds in the official text against `amounts` even when
+the same number is absent from the formula operands and the comparator
+matches.
+### 35. A closing carve-out omitted inside a "read-as" replacement provision
+
+A provision that directs another provision to be "read as" or replaced
+for a special case (`"shall be read as"` / `"est remplacé par ce qui
+suit"`) has its chapeau and replacement lead-in captured by `quote` and
+`overrides`, while a closing exception (`"except to the extent that..."`
+/ `"sauf dans la mesure où..."`) inside the substituted text is omitted
+from both `statement` and `conditions`, turning a conditional offset into
+an unconditional reduction. Instance: Income Tax Act `s. 111(2)(b)`
+(`ITA-111-2` in `ita-losses`, Finding #564, fixed in PR #571), where
+read-as subparagraph `111(1.1)(b)(iii)` offsets prior `ss. 110.6`,
+`110.61`, or `110.62` deductions `"except to the extent that, where the
+particular year is the year in which the taxpayer died,"` the
+immediately preceding year's subparagraph `(i)` amount exceeded its
+subparagraph `(ii)` amount (`"sauf dans la mesure où, l’année donnée
+étant l’année du décès du contribuable..."`), preventing the same
+exemption from reducing deductions in both years; `ITA-111-2` omitted
+the carve-out completely. Check: `tools/accounting.py` records zero
+findings when the rule already carries `exception` override edges for
+the read-as lead-in (`"shall be read as follows:"`), and `quote` checks
+only the anchored chapeau; second-reading checks must read every nested
+subparagraph inside `"read-as"` / `"remplacé par"` blocks end-to-end
+against both English and French XML for closing `"except to the extent"`
+(`"sauf dans la mesure où"`) carve-outs.
+
+### 39. An enacted disjunction between nested alternatives encoded as a sum
+
+When a statutory amount is stated as “equal to (iii) ... or (iv) ...” (or
+the French equivalent “égal : (iii) soit ... (iv) soit ...”), an encoding
+can replace the alternatives with “the total of (iii) ... and (iv) ...”,
+making both amounts additive. Instance: Income Tax Act s. 8(1)(c),
+`ITA-8-1C` in `ita-income-basics` (Finding #453, fix PR #460): the rule
+said “equal to the total of (iii) ... and (iv) ...”, while Justice Canada
+I-3.3 (consolidation 2026-10-30, `lims:pit-date="2026-06-18"`,
+`laws-lois-xml` snapshot `855cdfc65207a6906c414e09a77d7f93267c5356`) EN ends
+subparagraph (iii) with “or” before (iv), and FR marks (iii) and (iv) with
+“soit” respectively. A taxpayer with $10,000 under (iii)
+and a capped $6,000 under (iv) would be described as deducting $16,000 by
+the erroneous sum wording, though the enacted text states alternatives.
+Check: no complete mechanical form. For every encoded amount composed of
+lettered or numbered statutory branches, compare the branch connector in
+the rule against both official language texts; preserve disjunction,
+conjunction, and additive operators explicitly rather than inferring an
+operator from labels or prose such as “total of”.
+
+## Rules layer patterns (from confirmed findings)
+
+### 36. A defined expenditure class used without its statutory qualifier
+
+A defined category in a reduction was summarized without the narrower
+qualifier attached to that category in the operative provision, making
+the reduction appear to reach expenditures outside its statutory scope.
+Instance: Income Tax Act s. 37(1)(e)(ii) limits the prior subsection
+127(5) deductions in issue to a qualified expenditure of a current
+nature incurred in a preceding taxation year in respect of SR&ED for
+the purposes of s. 127; the original `ITA-37-1` summary dropped that
+qualifier and could include capital-nature qualified expenditures.
+Check: compare each summarized category in a reduction with its full
+operative statutory description, including modifiers and temporal and
+purpose limits, against the official Justice Laws XML; for s. 37(1)(e)
+verify the current-nature, preceding-year, and s. 127 SR&ED limits.
+
+### 37. Multiple statutory norms and actors collapsed into one rule
+
+A provision's separate operative clauses are encoded as one rule
+with a combined actor or statement, merging distinct legal effects
+and the parties that bear them. Instance: Income Tax Act
+s. 218.3(2) (`ITA-218.3-2`, Finding #569, fixed in PR #577), where
+paragraph (a) deems a disposition by operation of law, paragraph
+(b) makes the non-resident investor liable for tax on the gain, and
+paragraph (c) imposes withholding, remittance, and reporting duties
+on the payer; the original single `duty` rule named both investor
+and payer. Check: no complete mechanical form. Second reading
+compares each operative clause and its actor in both official
+languages, then verifies that each distinct norm is represented
+by a separate rule with one operative statement and the proper
+actor under `docs/rule-shape.md`.
+
+### 40. An application gate missing subjectTo edges to its gated provisions
 
 An `applicationGate` rule carries a `deeming` edge (or no edges)
 for the clause extending another rule, while omitting `subjectTo`
