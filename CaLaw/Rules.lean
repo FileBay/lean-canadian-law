@@ -7800,6 +7800,77 @@ def evalCcDnCond (c : CcDnCase) : CcDnCond → Bool
   | .or a b => evalCcDnCond c a || evalCcDnCond c b
   | .not a => !evalCcDnCond c a
 
+/-- Atomic statutory facts for `cc-sexual-commodification` (Criminal Code,
+    `C-46`, Part VIII ss. 286.1–286.5). Zero string atoms: the under-18
+    threshold lives on `CcScCase` as a typed `Nat`. -/
+inductive CcScFact where
+  | obtainsSexualServicesForConsideration
+  | communicatesToObtainSexualServicesForConsideration
+  | prosecutedByIndictment
+  | prosecutedBySummaryConviction
+  | inPublicPlaceOrOpenToPublicView
+  | placeIsOrNextToProtectedPlace
+  | caseUnder286_1_1_a_i
+  | earlierConviction286_1_2
+  | earlierConvictionFormer212_4
+  | receivesMaterialBenefit
+  | knowsBenefitDerivedFrom286_1_1
+  | knowsBenefitDerivedFrom286_1_2
+  | evidenceLivesWithOrHabituallyInCompanyOfProvider
+  | evidenceToTheContrary
+  | benefitInLegitimateLivingArrangement
+  | benefitFromLegalOrMoralObligation
+  | benefitForServiceOrGoodOfferedToGeneralPublicOnSameTerms
+  | benefitForServiceOrGoodNotOfferedToGeneralPublic
+  | counselledOrEncouragedProvider
+  | benefitProportionateToValue
+  | commitsOffence286_2_1Or2
+  | usedOrThreatenedViolenceIntimidationCoercion
+  | abusedPositionOfTrustPowerAuthority
+  | providedIntoxicatingSubstanceToAidProvider
+  | engagedInConduct286_3Offence
+  | benefitInCommercialEnterprise
+  | convictedOf286_2Offence
+  | procuresPersonToOfferSexualServices
+  | facilitates286_1_1ByRecruitingHoldingOrControl
+  | facilitates286_1_2ByRecruitingHoldingOrControl
+  | knowinglyAdvertisesSexualServicesOffer
+  | benefitDerivedFromOwnSexualServices
+  | advertisementRelatesToOwnSexualServices
+  | prosecutedAsPartyNotPrincipal
+  | offenceRelatesToOwnSexualServices
+  deriving DecidableEq, Repr
+
+/-- Typed case record for evaluating Criminal Code (`C-46`) Part VIII
+    `cc-sexual-commodification` conditions (ss. 286.1–286.5). -/
+structure CcScCase where
+  providerAge : Nat := 0
+  facts : List CcScFact := []
+  deriving DecidableEq, Repr
+
+/-- Whether an atomic `cc-sexual-commodification` fact holds for a case. -/
+def ccScFactHolds (c : CcScCase) (f : CcScFact) : Bool :=
+  c.facts.contains f
+
+/-- Typed condition language for `cc-sexual-commodification` (C-46,
+    ss. 286.1–286.5). Zero string atoms. -/
+inductive CcScCond where
+  | hasFact : CcScFact → CcScCond
+  | providerAgeBelow : Nat → CcScCond
+  | and : CcScCond → CcScCond → CcScCond
+  | or : CcScCond → CcScCond → CcScCond
+  | not : CcScCond → CcScCond
+  deriving DecidableEq, Repr
+
+/-- Evaluate a typed `cc-sexual-commodification` condition against a
+    `CcScCase`. -/
+def evalCcScCond (c : CcScCase) : CcScCond → Bool
+  | .hasFact f => ccScFactHolds c f
+  | .providerAgeBelow n => c.providerAge < n
+  | .and a b => evalCcScCond c a && evalCcScCond c b
+  | .or a b => evalCcScCond c a || evalCcScCond c b
+  | .not a => !evalCcScCond c a
+
 /-- One hand-encoded rule. `provision` is the designation of
     the provision encoded (for example `"25(3)"`); `sectionLabel` is
     its section label in the structural layer (for example
@@ -7902,6 +7973,7 @@ structure Rule where
   csfaLaCond : Option CsfaLaCond := none
   cppSdpCond : Option CppSdpCond := none
   ccDnCond : Option CcDnCond := none
+  ccScCond : Option CcScCond := none
   deriving DecidableEq, Repr
 
 /-- Evaluate a rule's typed `ogrCond` against an `OgrCase`; returns `false`
@@ -8080,6 +8152,13 @@ def evalRuleCppSdpCond (r : Rule) (c : CppSdpCase) : Bool :=
 def evalRuleCcDnCond (r : Rule) (c : CcDnCase) : Bool :=
   match r.ccDnCond with
   | some k => evalCcDnCond c k
+  | none => false
+
+/-- Evaluate a rule's typed `ccScCond` against a `CcScCase`; returns `false`
+    when the rule has no lifted `ccScCond`. -/
+def evalRuleCcScCond (r : Rule) (c : CcScCase) : Bool :=
+  match r.ccScCond with
+  | some k => evalCcScCond c k
   | none => false
 
 end CaLaw.Rules
