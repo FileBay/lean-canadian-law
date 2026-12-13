@@ -1835,6 +1835,23 @@
             "provisions outside the closure",
             "versions after the pinned date"
           ]
+        },
+        {
+          "layer": "cross-family-judge",
+          "who": "@muzammilrahimi (Google Gemini 4 Neon, independent blind bilingual cross-family judge)",
+          "date": "2026-12-13",
+          "sourceVersion": "Criminal Code (C-46), C-46.xml, English and French, lims:pit-date 2026-07-18, lims:current-date 2026-07-21, src-data/laws-lois-xml",
+          "scope": "40 of 40 rules, 320 of 320 fields (kind, actor, statement, conditions, amounts, formula, overrides, defLinks), English and French bilingual pass",
+          "found": "18 of 40 rules right on all 8 fields (294 ok, 0 wrong, 17 missing, 9 contestable across 320 fields; 0 anchor failures). Defects by field: kind: 3 contestable; actor: 4 contestable; conditions: 1 missing, 2 contestable; amounts: 13 missing; overrides: 1 missing; defLinks: 2 missing. Bilingual pass (40/40): 31 agree, 5 diverge-shared-meaning, 4 diverge-escalate. 10 gap calls; 4 escalations. No rules were modified by this run.",
+          "artifact": "verifications/cc-kidnapping-trafficking-abduction/google-gemini-4-neon-2026-12-13.md",
+          "notChecked": [
+            "Lean build: lake build CaLaw was not run for this read-only verification run; slice kernel theorems are checked by repository CI",
+            "comparator accounting, boundary suites, and combination properties: not applicable (block has 0 typed formulas)",
+            "case law",
+            "guidance divergence",
+            "provisions outside the closure",
+            "versions after the pinned date (lims:pit-date 2026-07-18)"
+          ]
         }
       ],
       "dependsOn": [
