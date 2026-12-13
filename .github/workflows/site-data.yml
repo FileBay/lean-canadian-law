@@ -26,6 +26,9 @@ on:
 
 permissions:
   contents: write
+  checks: read
+  pull-requests: read
+  issues: read
 
 concurrency:
   group: site-data
