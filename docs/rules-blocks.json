@@ -3420,6 +3420,23 @@
             "provisions outside the closure: regulations, external statutes, sibling blocks, unencoded Act provisions, and the full s. 14 cost regime were not fully reviewed; targeted context checks are identified in the verdict artifact.",
             "versions after the pinned date: not checked (S-22.7 lims:pit-date 2026-03-26)."
           ]
+        },
+        {
+          "layer": "cross-family-judge",
+          "who": "@djennings016 (google/gemini-4-neon, independent blind bilingual cross-family judge)",
+          "date": "2026-12-13",
+          "sourceVersion": "Canada Student Financial Assistance Act (S-22.7), S-22.7.xml, English and French, lims:pit-date 2026-03-26, lims:current-date 2026-03-31, src-data/laws-lois-xml",
+          "scope": "46 of 46 rules, 368 of 368 fields (kind, actor, statement, conditions, amounts, formula, overrides, defLinks), English and French bilingual pass",
+          "found": "41 of 46 rules ok on all 8 fields (362 ok, 0 wrong, 1 missing, 5 contestable across 368 fields; 0 anchor failures). Missing (1): CSFA-5C.overrides omits subjectTo edge on \"subject to the regulations\". Contestable (5): CSFA-D-DESIGNATED-INSTITUTION.conditions, CSFA-5A.conditions, CSFA-6.2-1.conditions, CSFA-6.2-2.conditions, CSFA-6.2-2.amounts. Bilingual pass (46/46): 39 agree, 7 diverge-shared-meaning, 0 diverge-escalate. No rules were modified.",
+          "artifact": "verifications/csfa-loans-agreements/google-gemini-4-neon-2026-12-13.md and verifications/csfa-loans-agreements/google-gemini-4-neon-2026-12-13.json",
+          "notChecked": [
+            "Lean build: read-only verification run; no Lean files modified",
+            "comparator accounting, boundary suites, and combination properties: not applicable (0 typed formulas)",
+            "case law",
+            "guidance divergence",
+            "regulations and provisions outside the closure",
+            "versions after the pinned date (lims:pit-date 2026-03-26)"
+          ]
         }
       ],
       "dependsOn": [],
