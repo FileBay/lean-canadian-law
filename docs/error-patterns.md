@@ -241,3 +241,17 @@ reverse check groups rules by shared provision text, so a
 sibling rule carrying the correct number masks the corrupted
 one. A number check that never reads the formula is not a
 check of the computation.
+
+### 22. Continuing threshold collapsed into recurrence shorthand
+
+A provision's ongoing test was shortened to whether a breach
+"remains" or "recurs," dropping a duration that still governs
+whether an uncured default is permitted. Instance: Bankruptcy
+and Insolvency Act s. 69.2(4)(b), where "only while none
+remains so" / "only while none recurs" omitted the requirement
+that another default remain uncured for more than six months;
+the ongoing interest-arrears test also applies to any arrears,
+not only arrears older than six months. Check: second reading
+compares each continuing condition separately with the official
+English and French text, preserving both the threshold and any
+different tests for distinct kinds of defaults.
