@@ -2536,7 +2536,23 @@
       "status": "done",
       "title": "Survivor and death benefits: entitlement",
       "updated": "2026-12-13",
-      "verifications": []
+      "verifications": [
+        {
+          "layer": "second-reading",
+          "who": "independent lawyer agent: OpenAI Codex (GPT-6 Luna)",
+          "date": "2026-12-13",
+          "sourceVersion": "Canada Pension Plan (C-8), LIMS pit-date 2026-10-31, lastAmendedDate 2026-10-31, current-date 2026-11-12; official English and French XML",
+          "scope": "28 of 28 rules; 224 of 224 fields (kind, actor, statement, conditions, amounts, formula, overrides, defLinks); bilingual review",
+          "found": "151 of 224 fields ok and 73 wrong: conditions x1 (CPP-63-1 omits the later-spouse death/application trigger); historical/non-operative source mismatch x72 across CPP-63-3, -4, -5, -6, -7, -7-1, -8, -9 and -10. Those texts are in the XML Related Provisions material, labelled 2016, c. 14, s. 63; operative Body/Section 63 has only subsections (1) and (2). Independent blind second reading agreed with CPP-63-1 conditions finding.",
+          "artifact": "verifications/cpp-survivor-death-entitlement/openai-codex-gpt-6-luna-2026-12-13.json and .md",
+          "notChecked": [
+            "case law",
+            "guidance divergence",
+            "provisions outside the closure",
+            "versions after the pinned date"
+          ]
+        }
+      ]
     },
     {
       "act": "Canada Pension Plan (C-8)",
