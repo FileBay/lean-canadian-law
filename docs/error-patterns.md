@@ -508,7 +508,23 @@ verify that phrases such as “at any time,” “at that time,” and “the pe
 that includes that time” retain the same temporal anchor throughout the
 calculation.
 
-### 34. A universal condition erases a statutory alternative
+### 34. A numeric eligibility threshold omitted from a typed rule's amounts
+
+A typed rule preserves the calculation operator but omits a numeric
+threshold that limits when the calculation applies, so the recorded rule
+can be applied without the statutory eligibility floor. Instance: Income
+Tax Act s. 125(5)(a) (`ITA-125-5A`, Finding #493): the formula correctly
+uses `lesser(blFirst, blPart)`, but `amounts` was empty despite the
+statutory requirement that association occur in “2 or more” taxation
+years. Pattern 32 covers missing structured applicability conditions;
+this pattern tracks the distinct numeric threshold missing from
+`amounts` while the typed arithmetic itself is intact. Check: no complete
+mechanical form. In a typed rule, the second reading checks numeric
+eligibility thresholds in the official text against `amounts` even when
+the same number is absent from the formula operands and the comparator
+matches.
+
+### 35. A universal condition erases a statutory alternative
 
 A condition attached to a statutory paragraph was applied to every
 limb even though the provision separately includes alternatives that
