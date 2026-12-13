@@ -483,7 +483,32 @@ time limits, and carve-outs against its structured `conditions` field
 in the official English and French texts, even when the statement or
 an override also describes some of them.
 
-### 33. Branch-specific qualifying provisos omitted when compressing subparagraphs
+### 33. A time-indexed proportional deeming flattened into an aggregate statement
+
+A rule paraphrases a statutory look-through or attribution deeming as a
+general proportional relationship, dropping the time at which the deemed
+ownership is measured, the statutory quantity being apportioned, or the
+period that supplies the proportion's numerator and denominator. Instance:
+Income Tax Act s. 186(6) (`DIV-186-6`, Finding #691, draft fix PR #695):
+paragraph (b) deems each partnership member to own at any time a proportion
+of the number of shares held by the partnership at that time, calculated
+using the member's share of dividends received in the partnership's fiscal
+period that includes that time over the total of those dividends. The
+pre-fix statement reduced this to owning shares held by the partnership in
+proportion to dividend share “in that fiscal period,” losing the time anchor,
+share-count object, and the independently anchored measurement period; its
+empty `conditions` field also carried none of these limits. Pattern 32 covers
+missing structured conditions when the prose may describe the statutory
+limits; it does not cover a statement that itself flattens a time-indexed
+ratio. Check: no complete mechanical form. For each multi-clause deeming or
+look-through provision, compare every actor, point-in-time property test,
+quantity being apportioned, and numerator/denominator period in the rule's
+statement and conditions against both official language texts. In particular,
+verify that phrases such as “at any time,” “at that time,” and “the period
+that includes that time” retain the same temporal anchor throughout the
+calculation.
+
+### 34. Branch-specific qualifying provisos omitted when compressing subparagraphs
 
 When a multi-branch subsection or paragraph is summarized into one
 rule's `statement` and non-empty `conditions` list, a qualifying
@@ -505,7 +530,6 @@ applicable to all three branches: `(iii)(A)` modifies the other SR&ED
 activities with which the results are to be used, and `(iii)(B)` separately
 tests potential application to unrelated businesses. Check: no complete
 mechanical form; second-reading checks compare every enumerated subparagraph
-or clause of a summarized
-provision against both English and French XML for branch-specific
-`"but only where"` / `"mais seulement dans le cas où"` provisos and
-preserve their exact subparagraph scope.
+or clause of a summarized provision against both English and French XML for
+branch-specific `"but only where"` / `"mais seulement dans le cas où"`
+provisos and preserve their exact subparagraph scope.
