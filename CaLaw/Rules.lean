@@ -4614,6 +4614,8 @@ inductive OasGisCond where
   | separationMonthsAtLeast : Nat → OasGisCond
   | separationMonthsAbove : Nat → OasGisCond
   | actualIncomeDiffersFromShown : OasGisCond
+  | actualIncomeAboveShown : OasGisCond
+  | shownIncomeAboveActual : OasGisCond
   | and : OasGisCond → OasGisCond → OasGisCond
   | or : OasGisCond → OasGisCond → OasGisCond
   | not : OasGisCond → OasGisCond
@@ -4641,6 +4643,8 @@ def evalOasGisCond (c : OasGisCase) : OasGisCond → Bool
   | .separationMonthsAtLeast n => n ≤ c.separationMonths
   | .separationMonthsAbove n => n < c.separationMonths
   | .actualIncomeDiffersFromShown => c.actualIncomeCents != c.shownIncomeCents
+  | .actualIncomeAboveShown => c.shownIncomeCents < c.actualIncomeCents
+  | .shownIncomeAboveActual => c.actualIncomeCents < c.shownIncomeCents
   | .and a b => evalOasGisCond c a && evalOasGisCond c b
   | .or a b => evalOasGisCond c a || evalOasGisCond c b
   | .not a => !evalOasGisCond c a
@@ -5748,6 +5752,10 @@ inductive ItaDivFact where
   | shareIssuedAfter8pmEdt19870618
   | guarantorSfiObligatedUnderGuaranteeAgreement
   | guaranteeGivenInShareIssuanceSeries
+  | dividendReceivedOnShareOfCorpCapitalStock
+  | dividendRentalArrangementOfParticularCorpInRespectOfShare
+  | dividendRentalArrangementOfPartnershipOfWhichParticularCorpIsDirectOrIndirectMemberInRespectOfShare
+  | dividendRentalArrangementOfTrustUnderWhichParticularCorpIsBeneficiaryInRespectOfShare
   | isNonExemptSubjectShare
   | securedLossReductionUndertakingApplies
   | issuerAcquiredInvestorObligationOrRevertibleRightInSeries
@@ -5840,10 +5848,6 @@ inductive ItaDivFact where
   | moreThan10PctGuaranteedDividendsPaidToCorpOrSpecified
   | guaranteeNotGivenInOrdinaryCourseOfGuarantorBusiness
   | issuerRelatedAtPaymentToBothCorpAndGuarantor
-  | dividendReceivedOnShareOfCorpCapitalStock
-  | dividendRentalArrangementOfParticularCorpInRespectOfShare
-  | dividendRentalArrangementOfPartnershipOfWhichParticularCorpIsDirectOrIndirectMemberInRespectOfShare
-  | dividendRentalArrangementOfTrustUnderWhichParticularCorpIsBeneficiaryInRespectOfShare
   | dividendReceivedOnShare
   | shareIssuedOrAcquiredInSeriesEnablingCorpInvestmentIncome
   | singleYearTaxLowerThanIfInvestmentIncomeSoleIncomeNoS127_5Or127_2
@@ -7365,6 +7369,437 @@ def evalOasPensionCond (c : OasPensionCase) : OasPensionCond → Bool
   | .or a b => evalOasPensionCond c a || evalOasPensionCond c b
   | .not a => !evalOasPensionCond c a
 
+/-- Atomic statutory facts for Criminal Code (C-46) ss. 240.1 to 243
+    (`cc-maid-suicide-organs`: trafficking in human organs, counselling
+    or aiding suicide, medical assistance in dying eligibility,
+    safeguards, advance consent, witnesses, independence, reporting,
+    forgery/destruction of documents, neglect in childbirth, and
+    concealing body of child). -/
+inductive CcMaidFact where
+  | abetsPersonInDyingBySuicide
+  | actsAtOtherPersonsExplicitRequest
+  | actsOnBehalfAtDirectionOrInAssociationWithRemover
+  | aidsPersonToDieBySuicide
+  | assessmentsCompleted
+  | beforeAnyPharmacistDispensesSubstance
+  | beforeProvidingMaid
+  | bothPractitionersOpineCapacityLossImminent
+  | capableOfHealthDecisions
+  | carriesOutParticipatesOrFacilitatesOrganRemoval
+  | causesEnduringIntolerableUnrelievableSuffering
+  | childDiesNearBirthAsResultOfFailure
+  | childPermanentlyInjuredAsResultOfFailure
+  | commitsForgeryInRelationToMaidRequest
+  | committedOffence240_1_1
+  | committedOffence240_1_2
+  | committedOffence241_4_1
+  | committedOffence241_4_2
+  | conditionIsMentalIllnessOnly
+  | consentedInWrittenArrangementToAdminIfCapacityLost
+  | consultationWithDisabilitiesMinisterAppropriate
+  | counselsPersonToDieBySuicide
+  | demonstratesRefusalOrResistanceByWordsSoundsOrGestures
+  | destroysDocumentRelatingToMaidRequest
+  | directlyInvolvedInProvidingHealthCareToRequester
+  | directlyProvidesPersonalCareToRequester
+  | dispensedFurtherToPractitionerMaidPrescription
+  | disposesOfDeadBodyOfChild
+  | doesAnythingInConnectionWithOrganRemoval
+  | doesAnythingToAidPractitionerProvideMaid
+  | eligibleForCanadianGovFundedHealthServicesOrWaitingPeriod
+  | enteredWrittenArrangementForAdminOnSpecifiedDay
+  | enteredWrittenArrangementForPresenceAndSecondSubstance
+  | entitledToAutonomouslyDiagnoseTestPrescribeAndTreat
+  | entitledUnderProvincialLawAsNpOrEquivalent
+  | exemptedUnderS241_31_3Regulations
+  | failsToProvideReasonableDeliveryAssistance
+  | finalConsentWaiverS241_2_3_2Applies
+  | firstPractitionerConsidersShorterPeriodAppropriate
+  | givesInformedConsentAfterSufferingReliefAndPalliativeInfo
+  | guidelinesConcernDeathCertificatesWhereMaidProvided
+  | hasGrievousAndIrremediableMedicalCondition
+  | hasLostCapacityToConsentToMaid
+  | hasReasonableButMistakenBeliefAboutExemptionFact
+  | hasSeriousAndIncurableIllnessDiseaseOrDisability
+  | healthCareProfessionalProvidesLawfulMaidInfo
+  | inAdvancedStateOfIrreversibleDeclineInCapability
+  | informedOfRiskOfLosingCapacityBeforeSpecifiedDay
+  | intendsChildShallNotLive
+  | intendsInterfereWithAccessToMaid
+  | intendsInterfereWithInvokingMaidExemption
+  | intendsInterfereWithLawfulAssessment
+  | intendsInterfereWithS241_31InfoProvision
+  | intendsToConcealBirthOfChild
+  | intendsToConcealMotherDeliveredOfChild
+  | invokesExemptionInS241_2_To_5
+  | isFemalePregnantAndAboutToBeDelivered
+  | isProvidingMaidPractitioner
+  | isRegisteredNurse
+  | isSecondOpinionPractitioner
+  | knowinglyContravenesS241_31_3Regulations
+  | knowinglyFailsNonWaivableSafeguardOrS241_2_8
+  | knowinglyFailsS241_2_3_h
+  | knowsNeitherDonorNorAuthorizedGaveInformedConsent
+  | knowsOrBelievesBeneficiaryOrMaterialBenefitFromDeath
+  | knowsOrganObtainedForConsideration
+  | lostCapacityAfterSelfAdministeringS241_2Substance
+  | madeVoluntaryRequestFreeOfExternalPressure
+  | maidProvidedInAccordanceWithS241_2
+  | maidProvidedOnBasisOfAdvanceConsentS241_2_3_2_a_iv
+  | metS241_2_1AndOtherS241_2_3SafeguardsBeforeCapacityLoss
+  | ministerConsidersRegulationsNecessary
+  | ministerConsultedProvincialHealthRepresentatives
+  | ministerPerformingS241_31_3FunctionsOrDuties
+  | naturalDeathReasonablyForeseeable
+  | obtainsOrganForTransplantIntoSelfOrOther
+  | obtainsParticipatesOrFacilitatesObtainingOrganFromOther
+  | ownsOrOperatesRequesterCareOrResidenceFacility
+  | paidToProvideCareToRequester
+  | personHasDifficultyCommunicating
+  | pharmacistDispensesSubstanceInConnectionWithMaid
+  | pharmacistDispensesSubstanceToNonPractitioner
+  | pharmacistOrTechKnowinglyFailsS241_31_2
+  | pharmacyTechnicianDispensesSubstanceToAidPractitionerMaid
+  | practitionerAdministersLethalSubstanceAtRequest
+  | practitionerCarriesOutS241_2_1Assessment
+  | practitionerConnectedAffectingObjectivity
+  | practitionerIsMentorOrSupervisorOfOther
+  | practitionerKnowinglyFailsS241_31_1
+  | practitionerKnowsOrBelievesNonStandardBenefitFromDeath
+  | practitionerPrescribesOrObtainsSubstanceForMaid
+  | practitionerPrescribesOrProvidesSubstanceForSelfAdminAtRequest
+  | practitionerProvidesMaidToPerson
+  | practitionerReceivesWrittenMaidRequest
+  | preliminaryAssessorKnowinglyFailsS241_31_1_1
+  | providesHealthOrPersonalCareAsPrimaryOccupation
+  | providingPractitionerHasConditionExpertise
+  | purposeIsAidSelfAdministerPrescribedMaidSubstance
+  | purposeIsTransplantIntoSelfOrOther
+  | recklessAsToConsideration
+  | recklessAsToInformedConsent
+  | regsCoverClassExemptionsFromS241_31_1_To_2
+  | regsCoverDisposal
+  | regsCoverMonitoringProvisionAndCollection
+  | regsCoverProtectionPublicationAndDisclosure
+  | regsCoverUseAnalysisAndInterpretation
+  | requestInWritingSignedDatedByProxyUnderS241_2_4
+  | requestInWritingSignedDatedByRequester
+  | requestSignedDatedAfterInformedOfGimcByPractitioner
+  | requesterUnableToSignAndDateRequest
+  | responsibleForPreliminaryS241_2_1Assessments
+  | secondPractitionerHasConditionExpertise
+  | secondSubstanceAdministeredPerArrangementTerms
+  | selfAdministeredFirstSubstanceAndDidNotDieWithinPeriod
+  | signsAndDatesInPresenceOnBehalfAndExpressDirection
+  | substanceAdministeredPerArrangementTerms
+  | understandsNatureOfMaidRequest
+  | wordsSoundsGesturesInvoluntaryResponseToContact
+  deriving DecidableEq, Repr
+
+/-- Typed evaluation scenario for Criminal Code ss. 240.1 to 243
+    (`cc-maid-suicide-organs`). Carries boolean statutory facts plus the
+    statutory age threshold (`ageYears`, >= 18 in ss. 241.2(1)(b),
+    241.2(4), 241.2(5), and 241.2(5.1)) and clear-day waiting-period count
+    (`clearDaysSinceFirstAssessment`, >= 90 in s. 241.2(3.1)(i)). -/
+structure CcMaidCase where
+  facts : List CcMaidFact := []
+  ageYears : Nat := 0
+  clearDaysSinceFirstAssessment : Nat := 0
+  deriving DecidableEq, Repr
+
+/-- Typed condition AST for Criminal Code ss. 240.1 to 243
+    (`cc-maid-suicide-organs`). -/
+inductive CcMaidCond where
+  | fact : CcMaidFact → CcMaidCond
+  | ageYearsAtLeast : Nat → CcMaidCond
+  | clearDaysAtLeast : Nat → CcMaidCond
+  | not : CcMaidCond → CcMaidCond
+  | and : CcMaidCond → CcMaidCond → CcMaidCond
+  | or : CcMaidCond → CcMaidCond → CcMaidCond
+  deriving DecidableEq, Repr
+
+/-- Evaluate a `CcMaidCond` against a `CcMaidCase`. -/
+def evalCcMaidCond (c : CcMaidCase) : CcMaidCond → Bool
+  | .fact f => c.facts.contains f
+  | .ageYearsAtLeast n => decide (c.ageYears ≥ n)
+  | .clearDaysAtLeast n => decide (c.clearDaysSinceFirstAssessment ≥ n)
+  | .not a => !(evalCcMaidCond c a)
+  | .and a b => evalCcMaidCond c a && evalCcMaidCond c b
+  | .or a b => evalCcMaidCond c a || evalCcMaidCond c b
+/-- Atomic statutory facts for Canada Student Financial Assistance Act
+    (S-22.7) ss. 2 to 6.5 (`csfa-loans-agreements`: definitions,
+    authorities, lender agreements, qualifying-student agreements,
+    service-provider agreements, electronic public-money deposits,
+    mandatory denial for foreign private for-profit institutions, and
+    Minister's suspension/denial and provincial-alignment powers). -/
+inductive CsfaLaFact where
+  | agreementRespectsAdministrationOfMinisterLoansOrAssistance
+  | applicationMadeByQualifyingStudent
+  | authorityDesignatedForProvinceUnderS3_1
+  | biaAssignmentFiledNotCancelledOrDeemedOrBankruptcyOrder
+  | biaDiv1Or2ProposalApprovedOrDeemedApproved
+  | biaPartXConsolidationOrderGranted
+  | carriesOnBusinessInCanada
+  | collectedOrReceivedElectronicallyUnderS6_2_1Agreement
+  | compliesWithRegulations
+  | counterpartyIsServiceProvider
+  | designatedByGovernorInCouncilAsMinister
+  | designatedInstitutionOutsideCanada
+  | directiveGivenUnderS4_2
+  | enrolledAtDesignatedInstitution
+  | incorporatedUnderFederalLaw
+  | incorporatedUnderProvincialLaw
+  | insolvencyEventBeforeMonthFollowingFtCessation
+  | institutionDesignatedUnderS3_1
+  | institutionIsForProfit
+  | institutionIsPrivate
+  | institutionOffersPostSecondaryCourses
+  | intendsToAttendDesignatedInstitutionIfFinanciallyPossible
+  | isAdjustedAmountForLenderInadvertentError
+  | isAmountPaidUnderReg15_1_l
+  | isBankActFinancialInstitution
+  | isCanadianCitizen
+  | isFormOrInfoGivenOnForm
+  | isFullTimeStudent
+  | isInterestReceivedByServiceProviderOnSuchMoney
+  | isLossOnFullTimeStudentLoan
+  | isMemberOfPrivyCouncilForCanada
+  | isOtherAmountMinisterConsidersAppropriate
+  | isOtherCorporation
+  | isPartTimeStudent
+  | isPartyToS5AgreementWithMinister
+  | isPayableStudentLoanForPurchase
+  | isPermanentResidentUnderIRPA
+  | isPreApr2023Reg15_1_nInterestEquivalent
+  | isPreApr2023S7_1InterestEquivalent
+  | isPrincipalAndInterestTerminatedUnderS10OrS11
+  | isProtectedPersonUnderIRPA
+  | isPublicMoney
+  | isRegisteredIndianUnderIndianAct
+  | isRepaidAssistanceOrCslaGuaranteedLoanOrInterest
+  | isRiskPremiumForLendingRisks
+  | meaningAssignedByRegulations
+  | ministerConsidersAgreementAppropriate
+  | ministerOfFinanceConcurs
+  | ministerSatisfiedCompellingReasonsExist
+  | periodOfStudiesAtPostSecondaryLevel
+  | prescribedByMinister
+  | prescribedByRegulations
+  | provinceSuspendedOrDeniedForClass
+  | provincialOrderlyPaymentOfDebtsReliefGranted
+  | qualifiedForEnrolmentAtDesignatedInstitution
+  | specifiedEducationalInstitutionUnderCSLA
+  | termsCouldHaveFinancialImpactOnCrown
+  | usedInRespectOfLoanYearBeforeS2InForce
+  | wouldConstituteRiskToIntegrityOfAssistance
+  | wouldExposeStudentsOrCrownToFinancialRisk
+  | wouldExposeStudentsOrCrownToSignificantFinancialRisk
+  | wouldFacilitateInstitutionOffenceUnderActOfParliament
+  | wouldFacilitateStudentOrInstitutionOffenceUnderActOfParliament
+  deriving DecidableEq, Repr
+
+/-- Typed evaluation scenario for CSFA ss. 2 to 6.5
+    (`csfa-loans-agreements`). Carries boolean statutory facts plus
+    `yearsWithoutBorrowerPayment` (>= 1 in s. 5(a)(vi)),
+    `businessDaysSinceCollection` (<= 2 in s. 6.2(2)), and
+    `requestedAssistanceCents` / `s12MaximumCents` (s. 5(c)). -/
+structure CsfaLaCase where
+  facts : List CsfaLaFact := []
+  yearsWithoutBorrowerPayment : Nat := 0
+  businessDaysSinceCollection : Nat := 0
+  requestedAssistanceCents : Nat := 0
+  s12MaximumCents : Nat := 1000
+  deriving DecidableEq, Repr
+
+/-- Typed condition AST for CSFA ss. 2 to 6.5 (`csfa-loans-agreements`). -/
+inductive CsfaLaCond where
+  | fact : CsfaLaFact → CsfaLaCond
+  | yearsWithoutPaymentAtLeast : Nat → CsfaLaCond
+  | businessDaysSinceCollectionAtMost : Nat → CsfaLaCond
+  | amountNotExceedingS12Max : CsfaLaCond
+  | not : CsfaLaCond → CsfaLaCond
+  | and : CsfaLaCond → CsfaLaCond → CsfaLaCond
+  | or : CsfaLaCond → CsfaLaCond → CsfaLaCond
+  deriving DecidableEq, Repr
+
+/-- Evaluate a `CsfaLaCond` against a `CsfaLaCase`. -/
+def evalCsfaLaCond (c : CsfaLaCase) : CsfaLaCond → Bool
+  | .fact f => c.facts.contains f
+  | .yearsWithoutPaymentAtLeast n => decide (c.yearsWithoutBorrowerPayment ≥ n)
+  | .businessDaysSinceCollectionAtMost n => decide (c.businessDaysSinceCollection ≤ n)
+  | .amountNotExceedingS12Max => decide (c.requestedAssistanceCents ≤ c.s12MaximumCents)
+  | .not a => !(evalCsfaLaCond c a)
+  | .and a b => evalCsfaLaCond c a && evalCsfaLaCond c b
+  | .or a b => evalCsfaLaCond c a || evalCsfaLaCond c b
+
+/-- Atomic statutory facts for `cpp-survivor-death-payment` (Canada Pension Plan,
+    `C-8`, Part II — s. 60(3)–(5), ss. 71–73, s. 74(2)(b)/(3)/(3.1), s. 75(2),
+    s. 76(2)–(3)). Zero string atoms: numeric and date thresholds live on
+    `CppSdpCase`. -/
+inductive CppSdpFact where
+  | benefitWouldHaveBeenPayableBeforeDeath
+  | applicationMadeBeforeDeath
+  | applicantHasDecisionMakingOrMinisterDirected
+  | appliedUnderS60_2Or3
+  | benefitWouldHaveBeenPayableToDeceased
+  | deceasedEntitledBeforeDeath
+  | deceasedIsS60_3ChildOrOrphan
+  | decisionMakerAppliedBeforeDeath
+  | deathBenefitApproved
+  | ministerSatisfiedNoEstate
+  | estateDidNotApplyInPrescribedTime
+  | deathBenefitBelowPrescribedAmount
+  | payeePrescribedByReg
+  | paymentMadeUnderS71_2
+  | claimByApplicantAfterPayment
+  | survivorPensionApproved
+  | subpara44_1d_iApplies
+  | subpara44_1d_iiApplies
+  | survivorWithDependentChildren
+  | survivorIsDisabled
+  | survivorPensionPayableToBeneficiary
+  | deathBeforeS73_2InForce
+  | marriedSurvivorPensionPayableBeforeInForce
+  | clpSurvivorApprovedNotOldSpouseDef
+  | divisionApprovedUnderS55_1_1b
+  | orphanBenefitApproved
+  | childOrOrphanBenefitAlreadyPayable
+  | otherContributorIsAnotherParent
+  | evidenceToTheContrary
+  | childIsDisabledContributorsChild
+  | contributorHasSurvivorAndOrphan
+  | orphanBenefitPayable
+  | childCeasesToBeDependentChild
+  | childDiesInMonth
+  | disabledChildBenefitCeasesOnContributorDeath
+  deriving DecidableEq, Repr
+
+/-- Typed case record for evaluating Canada Pension Plan (`C-8`) Part II
+    `cpp-survivor-death-payment` conditions. Numeric and date fields carry
+    exact `Nat` thresholds (zero-guarded on `<` date comparisons). -/
+structure CppSdpCase where
+  deathYyyymmdd : Nat := 0
+  childAgeAtDeath : Nat := 0
+  monthsAfterDeathApplied : Nat := 0
+  survivorAgeAtDeath : Nat := 0
+  survivorAge : Nat := 0
+  monthsRetroactive : Nat := 0
+  newCohabitationMonths : Nat := 0
+  totalBenefitContributors : Nat := 0
+  parentingTimePercent : Nat := 0
+  personAgeAtContributorDeath : Nat := 0
+  facts : List CppSdpFact := []
+  deriving DecidableEq, Repr
+
+/-- Whether an atomic `cpp-survivor-death-payment` fact holds for a case. -/
+def cppSdpFactHolds (c : CppSdpCase) (f : CppSdpFact) : Bool :=
+  c.facts.contains f
+
+/-- Typed condition language for `cpp-survivor-death-payment` (CPP `C-8`).
+    Zero string atoms. -/
+inductive CppSdpCond where
+  | hasFact : CppSdpFact → CppSdpCond
+  | deathDateAfter : Nat → CppSdpCond
+  | deathDateBefore : Nat → CppSdpCond
+  | deathDateAtLeast : Nat → CppSdpCond
+  | childAgeAtDeathBelow : Nat → CppSdpCond
+  | monthsAfterDeathAppliedAtMost : Nat → CppSdpCond
+  | survivorAgeAtDeathAtLeast : Nat → CppSdpCond
+  | survivorAgeBelow : Nat → CppSdpCond
+  | survivorAgeAtLeast : Nat → CppSdpCond
+  | monthsRetroactiveAtMost : Nat → CppSdpCond
+  | newCohabitationMonthsAtLeast : Nat → CppSdpCond
+  | totalBenefitContributorsAbove : Nat → CppSdpCond
+  | parentingTimePercentAtLeast : Nat → CppSdpCond
+  | personAgeAtContributorDeathAtLeast : Nat → CppSdpCond
+  | and : CppSdpCond → CppSdpCond → CppSdpCond
+  | or : CppSdpCond → CppSdpCond → CppSdpCond
+  | not : CppSdpCond → CppSdpCond
+  deriving DecidableEq, Repr
+
+/-- Evaluate a typed `cpp-survivor-death-payment` condition against a `CppSdpCase`. -/
+def evalCppSdpCond (c : CppSdpCase) : CppSdpCond → Bool
+  | .hasFact f => cppSdpFactHolds c f
+  | .deathDateAfter ymd => ymd < c.deathYyyymmdd
+  | .deathDateBefore ymd => 19000101 ≤ c.deathYyyymmdd && c.deathYyyymmdd < ymd
+  | .deathDateAtLeast ymd => ymd ≤ c.deathYyyymmdd
+  | .childAgeAtDeathBelow n => c.childAgeAtDeath < n
+  | .monthsAfterDeathAppliedAtMost n => c.monthsAfterDeathApplied ≤ n
+  | .survivorAgeAtDeathAtLeast n => n ≤ c.survivorAgeAtDeath
+  | .survivorAgeBelow n => c.survivorAge < n
+  | .survivorAgeAtLeast n => n ≤ c.survivorAge
+  | .monthsRetroactiveAtMost n => c.monthsRetroactive ≤ n
+  | .newCohabitationMonthsAtLeast n => n ≤ c.newCohabitationMonths
+  | .totalBenefitContributorsAbove n => n < c.totalBenefitContributors
+  | .parentingTimePercentAtLeast n => n ≤ c.parentingTimePercent
+  | .personAgeAtContributorDeathAtLeast n => n ≤ c.personAgeAtContributorDeath
+  | .and a b => evalCppSdpCond c a && evalCppSdpCond c b
+  | .or a b => evalCppSdpCond c a || evalCppSdpCond c b
+  | .not a => !evalCppSdpCond c a
+/-- Atomic statutory facts for `cc-duties-negligence` (Criminal Code,
+    `C-46`, Part VIII ss. 214–221). Zero string atoms: age and maintenance-
+    failure duration thresholds live on `CcDnCase`. -/
+inductive CcDnFact where
+  | personUnderCharge
+  | unableToWithdrawFromCharge
+  | unableToProvideSelfNecessaries
+  | dutyUnder215_1aOr1b
+  | dutyUnder215_1c
+  | failsToPerformDuty
+  | hasLawfulExcuse
+  | inDestituteOrNecessitousCircumstances
+  | endangersLife
+  | causesOrLikelyPermanentHealthEndangerment
+  | causesOrLikelyPermanentHealthInjury
+  | proceedingsUnderS215
+  | evidenceRecognizedChild
+  | evidenceToTheContrary
+  | receivedNecessariesFromPersonWithoutLegalDuty
+  | undertakesMedicalOrLifeEndangeringAct
+  | isCaseOfNecessity
+  | undertakesToDoAct
+  | omissionMayBeDangerousToLife
+  | undertakesOrHasAuthorityToDirectWork
+  | unlawfullyAbandonsOrExposesChild
+  | actsOrOmitsLegalDuty
+  | showsWantonOrRecklessDisregardForLifeOrSafety
+  | causesDeathByCriminalNegligence
+  | firearmUsedInOffence
+  | causesBodilyHarmByCriminalNegligence
+  deriving DecidableEq, Repr
+
+/-- Typed case record for evaluating Criminal Code (`C-46`) Part VIII
+    `cc-duties-negligence` conditions (ss. 214–221). -/
+structure CcDnCase where
+  childAge : Nat := 0
+  maintenanceFailureMonths : Nat := 0
+  facts : List CcDnFact := []
+  deriving DecidableEq, Repr
+
+/-- Whether an atomic `cc-duties-negligence` fact holds for a case. -/
+def ccDnFactHolds (c : CcDnCase) (f : CcDnFact) : Bool :=
+  c.facts.contains f
+
+/-- Typed condition language for `cc-duties-negligence` (C-46, ss. 214–221).
+    Zero string atoms. -/
+inductive CcDnCond where
+  | hasFact : CcDnFact → CcDnCond
+  | childAgeBelow : Nat → CcDnCond
+  | maintenanceFailureMonthsAtLeast : Nat → CcDnCond
+  | and : CcDnCond → CcDnCond → CcDnCond
+  | or : CcDnCond → CcDnCond → CcDnCond
+  | not : CcDnCond → CcDnCond
+  deriving DecidableEq, Repr
+
+/-- Evaluate a typed `cc-duties-negligence` condition against a `CcDnCase`. -/
+def evalCcDnCond (c : CcDnCase) : CcDnCond → Bool
+  | .hasFact f => ccDnFactHolds c f
+  | .childAgeBelow n => c.childAge < n
+  | .maintenanceFailureMonthsAtLeast n => n ≤ c.maintenanceFailureMonths
+  | .and a b => evalCcDnCond c a && evalCcDnCond c b
+  | .or a b => evalCcDnCond c a || evalCcDnCond c b
+  | .not a => !evalCcDnCond c a
+
 /-- One hand-encoded rule. `provision` is the designation of
     the provision encoded (for example `"25(3)"`); `sectionLabel` is
     its section label in the structural layer (for example
@@ -7410,6 +7845,12 @@ def evalOasPensionCond (c : OasPensionCase) : OasPensionCond → Bool
     `oasPensionCond` carries the typed `OasPensionCond` for Old
     Age Security Act Part I pension rules
     (`oas-pension-eligibility-amount` and `oas-pension-payment`);
+    the prose stays in `conditions` either way. 
+    `ccMaidCond` carries the typed `CcMaidCond` for Criminal Code
+    ss. 240.1 to 243 (`cc-maid-suicide-organs`); the prose stays in
+    `conditions` either way.
+    `csfaLaCond` carries the typed `CsfaLaCond` for Canada Student
+    Financial Assistance Act ss. 2 to 6.5 (`csfa-loans-agreements`);
     the prose stays in `conditions` either way. -/
 
 structure Rule where
@@ -7457,6 +7898,10 @@ structure Rule where
   cgDispCond : Option CgDispCond := none
   oasPensionCond : Option OasPensionCond := none
   claimProofCond : Option ClaimProofCond := none
+  ccMaidCond : Option CcMaidCond := none
+  csfaLaCond : Option CsfaLaCond := none
+  cppSdpCond : Option CppSdpCond := none
+  ccDnCond : Option CcDnCond := none
   deriving DecidableEq, Repr
 
 /-- Evaluate a rule's typed `ogrCond` against an `OgrCase`; returns `false`
@@ -7608,5 +8053,33 @@ def edgeExists (rules : List Rule) (id target : String)
     (kind : OverrideKind) : Bool :=
   rules.any (fun r => r.id == id && r.overrides.any
     (fun o => o.target == target && o.kind == kind))
+
+/-- Evaluate a rule's typed `ccMaidCond` against a `CcMaidCase`; returns `false`
+    when the rule has no lifted `ccMaidCond`. -/
+def evalRuleCcMaidCond (r : Rule) (c : CcMaidCase) : Bool :=
+  match r.ccMaidCond with
+  | some k => evalCcMaidCond c k
+  | none => false
+
+/-- Evaluate a rule's typed `csfaLaCond` against a `CsfaLaCase`; returns `false`
+    when the rule has no lifted `csfaLaCond`. -/
+def evalRuleCsfaLaCond (r : Rule) (c : CsfaLaCase) : Bool :=
+  match r.csfaLaCond with
+  | some k => evalCsfaLaCond c k
+  | none => false
+
+/-- Evaluate a rule's typed `cppSdpCond` against a `CppSdpCase`; returns `false`
+    when the rule has no lifted `cppSdpCond`. -/
+def evalRuleCppSdpCond (r : Rule) (c : CppSdpCase) : Bool :=
+  match r.cppSdpCond with
+  | some k => evalCppSdpCond c k
+  | none => false
+
+/-- Evaluate a rule's typed `ccDnCond` against a `CcDnCase`; returns `false`
+    when the rule has no lifted `ccDnCond`. -/
+def evalRuleCcDnCond (r : Rule) (c : CcDnCase) : Bool :=
+  match r.ccDnCond with
+  | some k => evalCcDnCond c k
+  | none => false
 
 end CaLaw.Rules
