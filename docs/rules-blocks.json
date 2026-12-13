@@ -1655,20 +1655,39 @@
     },
     {
       "act": "Criminal Code (C-46)",
-      "claimIssue": null,
-      "claimedOn": null,
-      "holder": null,
+      "claimIssue": 947,
+      "claimedOn": "2026-12-13",
+      "holder": "FileBay",
       "id": "cc-bodily-harm-threats",
       "landedOn": null,
-      "notes": "Criminal Code phase. Sub-block of the remainder of former block cc-offences-person, split at landing of cc-homicide-causation per Steward's decision on claim issue #180 (docs/block-sizing.md). Mental elements that live in case law are marked as gaps, never as satisfied rules.",
+      "notes": "Criminal Code phase. Sub-block of the remainder of former block cc-offences-person, split at landing of cc-homicide-causation per Steward's decision on claim issue #180 (docs/block-sizing.md). Mental elements that live in case law are marked as gaps, never as satisfied rules. Encoded ss. 244 to 264 of the Criminal Code (live: 244, 244.1, 244.2, 245, 246, 247, 248, 262, 263, 263.1 and 264(2), (4), (5); ss. 249 to 261 repealed) in CaLaw/Rules/BodilyHarmThreats.lean from tools/rules_cc-bodily-harm-threats.py (data-driven), importing CaLaw.Rules. s. 264(1), (3) and (6) are pilot-cc's CC-264-1, CC-264-3 and CC-264-6, relied on and not duplicated. 45 rules (23 prohibition, 8 penalty, 7 definition, 4 duty, 2 exemption, 1 applicationGate), 13 override edges (11 resolved inside the block: 7 subjectTo from the s. 263.1(4) gate to s. 263.1(1), (2)(a), (2)(b) and (3)(a) to (d), 4 exception from the s. 245(2) medical assistance in dying exemptions to both tiers of s. 245(1); 2 marked unencoded: the s. 244(3) and s. 244.2(4) earlier-offence deemings), 7 definition links, 0 typed formulas, 6 fixed amounts (the five-year and seven-year minimum terms in ss. 244(2)(a) and 244.2(3)(a) and the 10-year lapse in ss. 244(3) and 244.2(4), checked by the tool to be printed with their unit, in figures or words, in the rule's quote), 86 prose conditions on 41 rules recorded as marked debt under Design Plan v2. Offence and penalty in one sentence are one prohibition; ss. 244(2), 244.2(3) and 263.1(3) are penalty rules; the aggravated trap offences in s. 247(2) to (5) and the s. 263(3) failures are prohibitions; s. 263(1) and (2) are duties; s. 263.1(4) is an applicationGate. The id CC-244.1-AIRGUN avoids a Lean name clash with CC-244-1. Definition closure (34 terms): encoded in-block: place (s. 244.2(2), for s. 244.2(1)(a) only), the earlier-offence and sequence-of-convictions rules (ss. 244(3), (4), 244.2(4), (5)), the s. 245(3) meanings by reference to s. 241.1, and the s. 264(2) prohibited conduct. Relied on by reference: firearm, bodily harm, criminal organization, intimate partner, motor vehicle and dwelling-house (s. 2), restricted firearm and prohibited firearm (s. 84(1)), telecommunications (Interpretation Act ss. 35(1) and 33(3)), the s. 241.2 conditions (cc-maid-suicide-organs), manslaughter (s. 234, cc-murder-manslaughter), the s. 269 offence, the offences listed in ss. 244(3) and 244.2(4), the orders and recognizances in s. 264(4)(a), and criminal harassment (s. 264(1), pilot-cc). Named gaps: intent, knowledge and recklessness (case law), air or compressed gas gun or pistol, poison and destructive or noxious thing, stupefying or overpowering drug, trap or device, place in s. 247, opening in ice, excavation, reasonable cause, violence, the included offence's maximum term, repeatedly, monitoring, besetting and threatening conduct, building, structure, vessel, aircraft, railway vehicle, container and trailer, similar in effect (s. 264(4)(b)) and the s. 787(1) summary conviction penalty; also named, as an open question rather than a term: whether s. 263(3)(c) applies only where no death or bodily harm results. Second reading (fresh same-family readers, each seeing only the draft data, the full provision text EN and FR, and docs/rule-shape.md): round 1, 45 rules, 360 fields: 345 ok, 0 wrong, 15 defensible, 30 rules right on every field; round 2 re-judged the 13 rules touched, 104 fields: 101 ok, 0 wrong, 3 defensible; round 3 re-judged the 3 rules reworded, 24 fields: 23 ok, 0 wrong, 1 defensible (telecommunications is defined in the Interpretation Act, now relied on by reference); round 4 re-judged that rule, 8 fields: 8 ok, 0 wrong, 0 defensible. French version checked by the readers: the 10-year lapse in ss. 244(3) and 244.2(4) diverges at exactly 10 years ('de plus de dix ans'), s. 244.2(2) uses 'matériel ferroviaire' (the s. 2 term railway equipment) for the English railway vehicle, and s. 247(4) says 'une autre personne'; each is recorded in the statement and the English is encoded. Other French differences (s. 244.2(1)(a) 'en direction d’un lieu'; s. 264(2)(a) without 'from place to place'; s. 264(5) without 'satisfied of the existence') do not change a rule. Accounting (tools/accounting.py): 45 rules, 6 unaccounted items, all adjudicated: 'place' in ss. 247, 248 and 264(2) is not linked to CC-244.2-2 because that definition applies only for s. 244.2(1)(a). Statement hash: stmt-fc509f1b, from claim issue 947 (the cc-offences-person brief hash, from claim issue #180; this sub-block has no brief page of its own yet, as for its merged siblings).",
       "scope": "Part VIII, ss. 244 to 264 (extending pilot-cc's ss. 264(1),(3),(6) via ss. 264(2),(4),(5) without duplicating them; ss. 249 to 261 repealed). Split from cc-offences-person per Steward's decision on claim issue #180",
-      "status": "unclaimed",
+      "status": "done",
       "title": "Bodily harm, conveyances/vessels/aircraft offences and criminal harassment",
-      "updated": "2026-12-12",
-      "verifications": [],
+      "updated": "2026-12-13",
+      "verifications": [
+        {
+          "layer": "second-reading",
+          "who": "lawyer agent run as fresh sub-agents, same-family: Anthropic Claude (claude-opus-5-5) in Claude Code, the same model family as the drafter",
+          "date": "2026-12-13",
+          "sourceVersion": "Criminal Code (C-46), English and French XML from the src-data/laws-lois-xml snapshot held in the repo tree",
+          "scope": "all rules, round 1 on 45 rules (360 fields) against the full English and French text of ss. 244 to 264 in scope with docs/rule-shape.md; the readers saw no drafting notes",
+          "found": "Round 1: 0 wrong, 15 defensible (13 taken up). Round 2 on the 13 rules touched: 0 wrong, 3 defensible (all taken up). Round 3 on those 3 rules: 0 wrong, 1 defensible (taken up). Round 4 on that rule: 8 fields: 8 ok, 0 wrong, 0 defensible.",
+          "artifact": "second-reading verdict files (four rounds), summarized in the block's pull request; not committed",
+          "notChecked": [
+            "case law",
+            "guidance divergence",
+            "provisions outside the closure",
+            "versions after the pinned date"
+          ]
+        }
+      ],
       "dependsOn": [
         "pilot-cc"
-      ]
+      ],
+      "comparators": "not-applicable",
+      "boundary": "not-applicable",
+      "properties": "not-applicable"
     },
     {
       "act": "Criminal Code (C-46)",
