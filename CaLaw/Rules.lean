@@ -7870,6 +7870,76 @@ def evalCcScCond (c : CcScCase) : CcScCond → Bool
   | .and a b => evalCcScCond c a && evalCcScCond c b
   | .or a b => evalCcScCond c a || evalCcScCond c b
   | .not a => !evalCcScCond c a
+/-- Atomic statutory facts for `cc-parties-defences` (Criminal Code,
+    `C-46`, ss. 21–24, 33.1–35, 43, 45 and 46(4)). Zero string atoms:
+    this block carries no numeric thresholds, so every lifted fact
+    lives on `CcPdCase` as a `CcPdFact`. Evaluative standards the
+    text states in words (marked departure, reasonableness) are
+    carried as fact atoms; their case-law content stays in the
+    rules' statements, as before. -/
+inductive CcPdFact where
+  | counselsAnotherToBeParty
+  | otherCommitsOffenceInConsequenceOfCounselling
+  | knewOrOughtToHaveKnownOffenceLikely
+  | offenceRequiresProofOfNegligence
+  | representativePartyWithinAuthority
+  | seniorOfficerMarkedlyDepartsStandardOfCare
+  | offenceRequiresProofOfFaultOtherThanNegligence
+  | intentAtLeastInPartToBenefitOrganization
+  | seniorOfficerPartyWithinAuthority
+  | seniorOfficerDirectsWorkOfRepresentatives
+  | seniorOfficerFailsToStopRepresentative
+  | knowsOtherHasBeenPartyToOffence
+  | receivesComfortsOrAssistsToEnableEscape
+  | intentToCommitOffence
+  | actOrOmissionToCarryOutIntention
+  | offenceWithin33_1_3
+  | lacksGeneralIntentOrVoluntarinessByExtremeIntoxication
+  | allOtherElementsOfOffencePresent
+  | markedDepartureBeforeExtremeIntoxication
+  | beliefOnReasonableGroundsPeaceablePossession
+  | beliefOnReasonableGroundsOtherEnteringTakingOrDamaging
+  | actForPurposeOfPreventingOrRetaking
+  | actReasonableInCircumstances
+  | possessorHasNoClaimOfRight
+  | otherEntitledToPossessionByLaw
+  | otherActingUnderLawInAdministrationOrEnforcement
+  | beliefOnReasonableGroundsOtherActingUnlawfully
+  | forceUsedByWayOfCorrection
+  | forceTowardPupilOrChildUnderCare
+  | forceDoesNotExceedReasonable
+  | operationForBenefitOfPerson
+  | operationWithReasonableCareAndSkill
+  | reasonableToPerformOperation
+  | treasonToConspire
+  deriving DecidableEq, Repr
+
+/-- Typed case record for evaluating Criminal Code (`C-46`)
+    `cc-parties-defences` conditions (ss. 21–24, 33.1–35, 43, 45
+    and 46(4)). -/
+structure CcPdCase where
+  facts : List CcPdFact := []
+  deriving DecidableEq, Repr
+
+/-- Whether an atomic `cc-parties-defences` fact holds for a case. -/
+def ccPdFactHolds (c : CcPdCase) (f : CcPdFact) : Bool :=
+  c.facts.contains f
+
+/-- Typed condition language for `cc-parties-defences` (C-46,
+    ss. 21–24, 33.1–35, 43, 45 and 46(4)). Zero string atoms. -/
+inductive CcPdCond where
+  | hasFact : CcPdFact → CcPdCond
+  | and : CcPdCond → CcPdCond → CcPdCond
+  | or : CcPdCond → CcPdCond → CcPdCond
+  | not : CcPdCond → CcPdCond
+  deriving DecidableEq, Repr
+
+/-- Evaluate a typed `cc-parties-defences` condition against a `CcPdCase`. -/
+def evalCcPdCond (c : CcPdCase) : CcPdCond → Bool
+  | .hasFact f => ccPdFactHolds c f
+  | .and a b => evalCcPdCond c a && evalCcPdCond c b
+  | .or a b => evalCcPdCond c a || evalCcPdCond c b
+  | .not a => !evalCcPdCond c a
 
 /-- One hand-encoded rule. `provision` is the designation of
     the provision encoded (for example `"25(3)"`); `sectionLabel` is
@@ -7974,6 +8044,7 @@ structure Rule where
   cppSdpCond : Option CppSdpCond := none
   ccDnCond : Option CcDnCond := none
   ccScCond : Option CcScCond := none
+  ccPdCond : Option CcPdCond := none
   deriving DecidableEq, Repr
 
 /-- Evaluate a rule's typed `ogrCond` against an `OgrCase`; returns `false`
@@ -8159,6 +8230,13 @@ def evalRuleCcDnCond (r : Rule) (c : CcDnCase) : Bool :=
 def evalRuleCcScCond (r : Rule) (c : CcScCase) : Bool :=
   match r.ccScCond with
   | some k => evalCcScCond c k
+  | none => false
+
+/-- Evaluate a rule's typed `ccPdCond` against a `CcPdCase`; returns `false`
+    when the rule has no lifted `ccPdCond`. -/
+def evalRuleCcPdCond (r : Rule) (c : CcPdCase) : Bool :=
+  match r.ccPdCond with
+  | some k => evalCcPdCond c k
   | none => false
 
 end CaLaw.Rules
