@@ -7736,6 +7736,69 @@ def evalCppSdpCond (c : CppSdpCase) : CppSdpCond → Bool
   | .and a b => evalCppSdpCond c a && evalCppSdpCond c b
   | .or a b => evalCppSdpCond c a || evalCppSdpCond c b
   | .not a => !evalCppSdpCond c a
+/-- Atomic statutory facts for `cc-duties-negligence` (Criminal Code,
+    `C-46`, Part VIII ss. 214–221). Zero string atoms: age and maintenance-
+    failure duration thresholds live on `CcDnCase`. -/
+inductive CcDnFact where
+  | personUnderCharge
+  | unableToWithdrawFromCharge
+  | unableToProvideSelfNecessaries
+  | dutyUnder215_1aOr1b
+  | dutyUnder215_1c
+  | failsToPerformDuty
+  | hasLawfulExcuse
+  | inDestituteOrNecessitousCircumstances
+  | endangersLife
+  | causesOrLikelyPermanentHealthEndangerment
+  | causesOrLikelyPermanentHealthInjury
+  | proceedingsUnderS215
+  | evidenceRecognizedChild
+  | evidenceToTheContrary
+  | receivedNecessariesFromPersonWithoutLegalDuty
+  | undertakesMedicalOrLifeEndangeringAct
+  | isCaseOfNecessity
+  | undertakesToDoAct
+  | omissionMayBeDangerousToLife
+  | undertakesOrHasAuthorityToDirectWork
+  | unlawfullyAbandonsOrExposesChild
+  | actsOrOmitsLegalDuty
+  | showsWantonOrRecklessDisregardForLifeOrSafety
+  | causesDeathByCriminalNegligence
+  | firearmUsedInOffence
+  | causesBodilyHarmByCriminalNegligence
+  deriving DecidableEq, Repr
+
+/-- Typed case record for evaluating Criminal Code (`C-46`) Part VIII
+    `cc-duties-negligence` conditions (ss. 214–221). -/
+structure CcDnCase where
+  childAge : Nat := 0
+  maintenanceFailureMonths : Nat := 0
+  facts : List CcDnFact := []
+  deriving DecidableEq, Repr
+
+/-- Whether an atomic `cc-duties-negligence` fact holds for a case. -/
+def ccDnFactHolds (c : CcDnCase) (f : CcDnFact) : Bool :=
+  c.facts.contains f
+
+/-- Typed condition language for `cc-duties-negligence` (C-46, ss. 214–221).
+    Zero string atoms. -/
+inductive CcDnCond where
+  | hasFact : CcDnFact → CcDnCond
+  | childAgeBelow : Nat → CcDnCond
+  | maintenanceFailureMonthsAtLeast : Nat → CcDnCond
+  | and : CcDnCond → CcDnCond → CcDnCond
+  | or : CcDnCond → CcDnCond → CcDnCond
+  | not : CcDnCond → CcDnCond
+  deriving DecidableEq, Repr
+
+/-- Evaluate a typed `cc-duties-negligence` condition against a `CcDnCase`. -/
+def evalCcDnCond (c : CcDnCase) : CcDnCond → Bool
+  | .hasFact f => ccDnFactHolds c f
+  | .childAgeBelow n => c.childAge < n
+  | .maintenanceFailureMonthsAtLeast n => n ≤ c.maintenanceFailureMonths
+  | .and a b => evalCcDnCond c a && evalCcDnCond c b
+  | .or a b => evalCcDnCond c a || evalCcDnCond c b
+  | .not a => !evalCcDnCond c a
 
 /-- One hand-encoded rule. `provision` is the designation of
     the provision encoded (for example `"25(3)"`); `sectionLabel` is
@@ -7838,6 +7901,7 @@ structure Rule where
   ccMaidCond : Option CcMaidCond := none
   csfaLaCond : Option CsfaLaCond := none
   cppSdpCond : Option CppSdpCond := none
+  ccDnCond : Option CcDnCond := none
   deriving DecidableEq, Repr
 
 /-- Evaluate a rule's typed `ogrCond` against an `OgrCase`; returns `false`
@@ -8009,6 +8073,13 @@ def evalRuleCsfaLaCond (r : Rule) (c : CsfaLaCase) : Bool :=
 def evalRuleCppSdpCond (r : Rule) (c : CppSdpCase) : Bool :=
   match r.cppSdpCond with
   | some k => evalCppSdpCond c k
+  | none => false
+
+/-- Evaluate a rule's typed `ccDnCond` against a `CcDnCase`; returns `false`
+    when the rule has no lifted `ccDnCond`. -/
+def evalRuleCcDnCond (r : Rule) (c : CcDnCase) : Bool :=
+  match r.ccDnCond with
+  | some k => evalCcDnCond c k
   | none => false
 
 end CaLaw.Rules
