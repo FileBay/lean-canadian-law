@@ -1,6 +1,6 @@
 // Run with node tests/site-data/check-comments.mjs. No network or token needed.
 import assert from "node:assert/strict";
-import { mkdtempSync, readFileSync, unlinkSync, rmdirSync } from "node:fs";
+import { existsSync, mkdtempSync, readFileSync, rmSync, rmdirSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 
@@ -20,6 +20,7 @@ rows[0] = comment(1, mark);
 rows[100] = comment(3, "This claim is released.");
 rows[199] = comment(1, mark, later);
 const pages = [];
+let failPageTwo = false;
 const ok = data => ({ ok: true, status: 200, json: async () => data });
 globalThis.fetch = async url => {
   const path = url.slice(repo.length);
@@ -29,6 +30,7 @@ globalThis.fetch = async url => {
     const page = Number(params.get("page"));
     assert.equal(page, pages.length + 1);
     pages.push(page);
+    if (failPageTwo && page === 2) return { ok: false, status: 403 };
     return ok(rows.slice((page - 1) * 100, page * 100));
   }
   assert.doesNotMatch(path, /^\/issues\/\d+\/comments/);
@@ -42,6 +44,12 @@ const dir = mkdtempSync(join(tmpdir(), "site-comments-"));
 const out = join(dir, "data.json");
 process.argv[2] = out;
 try {
+  // If a later page fails, publishing the first page alone would hide rulings.
+  failPageTwo = true;
+  await assert.rejects(import("../../tools/make-site-data.mjs?failed"), /page=2 -> 403/);
+  assert.equal(existsSync(out), false);
+  failPageTwo = false;
+  pages.length = 0;
   await import("../../tools/make-site-data.mjs");
   const data = JSON.parse(readFileSync(out, "utf8"));
   assert.deepEqual(pages, [1, 2, 3]);
@@ -51,6 +59,6 @@ try {
   const history = data.claimHistory["bia-surplus-income"];
   assert.equal(history.find(c => c.issue === 3).state, "released");
 } finally {
-  try { unlinkSync(out); } catch (err) { if (err.code !== "ENOENT") throw err; }
+  rmSync(out, { force: true });
   rmdirSync(dir);
 }
