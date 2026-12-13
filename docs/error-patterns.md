@@ -523,19 +523,6 @@ mechanical form. In a typed rule, the second reading checks numeric
 eligibility thresholds in the official text against `amounts` even when
 the same number is absent from the formula operands and the comparator
 matches.
-### 36. Distinct statutory norms with different actors and modalities merged into one rule
-
-Two operative norms in one provision are represented by a single rule even
-though they assign different acts to different actors or use different
-modalities, causing one actor or norm to be misattributed or omitted from the
-structured rule. Instance: *Bankruptcy and Insolvency Act* s. 105(1)
-(`BIA-105-1`, Finding #540), where the official receiver's mandatory duty to
-chair the first meeting and decide disputes was merged with any creditor's
-permission to appeal, under one `power` rule attributed to the official
-receiver and quoting only the duty clause. Check: for provisions with multiple
-operative clauses, compare each clause's actor and modality against the rule
-records; split distinct norms when their actors or modalities differ, and
-verify each rule's quote covers its own operative text.
 ### 35. A closing carve-out omitted inside a "read-as" replacement provision
 
 A provision that directs another provision to be "read as" or replaced
@@ -558,5 +545,39 @@ findings when the rule already carries `exception` override edges for
 the read-as lead-in (`"shall be read as follows:"`), and `quote` checks
 only the anchored chapeau; second-reading checks must read every nested
 subparagraph inside `"read-as"` / `"remplacé par"` blocks end-to-end
- against both English and French XML for closing `"except to the extent"`
- (`"sauf dans la mesure où"`) carve-outs.
+against both English and French XML for closing `"except to the extent"`
+(`"sauf dans la mesure où"`) carve-outs.
+
+### 36. Distinct statutory norms with different actors and modalities merged into one rule
+
+Two operative norms in one provision are represented by a single rule even
+though they assign different acts to different actors or use different
+modalities, causing one actor or norm to be misattributed or omitted from the
+structured rule. Instance: *Bankruptcy and Insolvency Act* s. 105(1)
+(`BIA-105-1`, Finding #540), where the official receiver's mandatory duty to
+chair the first meeting and decide disputes was merged with any creditor's
+permission to appeal, under one `power` rule attributed to the official
+receiver and quoting only the duty clause. Check: for provisions with multiple
+operative clauses, compare each clause's actor and modality against the rule
+records; split distinct norms when their actors or modalities differ, and
+verify each rule's quote covers its own operative text.
+
+### 39. An enacted disjunction between nested alternatives encoded as a sum
+
+When a statutory amount is stated as “equal to (iii) ... or (iv) ...” (or
+the French equivalent “égal : (iii) soit ... (iv) soit ...”), an encoding
+can replace the alternatives with “the total of (iii) ... and (iv) ...”,
+making both amounts additive. Instance: Income Tax Act s. 8(1)(c),
+`ITA-8-1C` in `ita-income-basics` (Finding #453, fix PR #460): the rule
+said “equal to the total of (iii) ... and (iv) ...”, while Justice Canada
+I-3.3 (consolidation 2026-10-30, `lims:pit-date="2026-06-18"`,
+`laws-lois-xml` snapshot `855cdfc65207a6906c414e09a77d7f93267c5356`) EN ends
+subparagraph (iii) with “or” before (iv), and FR marks (iii) and (iv) with
+“soit” respectively. A taxpayer with $10,000 under (iii)
+and a capped $6,000 under (iv) would be described as deducting $16,000 by
+the erroneous sum wording, though the enacted text states alternatives.
+Check: no complete mechanical form. For every encoded amount composed of
+lettered or numbered statutory branches, compare the branch connector in
+the rule against both official language texts; preserve disjunction,
+conjunction, and additive operators explicitly rather than inferring an
+operator from labels or prose such as “total of”.
