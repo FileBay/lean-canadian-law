@@ -7,7 +7,7 @@ Statement hash: stmt-db3056e9.
 
 Design Plan v2 (docs/design-plan.md) notice:
 - Stage: logic-lifted (Lift claim #825).
-- Typed conditions: all 28 conditional rules carry typed `IntlCond` predicates
+- Typed conditions: all 30 conditional rules carry typed `IntlCond` predicates
   (`intlCond := some ...`) evaluated over `IntlCase` and `ForeignSurplusBucket`
   with kernel-checked `decide` theorems (`cond_intl_*`) plus
   `all_conditional_rules_lifted`; 0 conditional rules remain as prose debt
@@ -653,21 +653,25 @@ DATA = [
         "credits an amount as, on account of, in lieu of payment of or in "
         "satisfaction of an assessable distribution to a non-resident investor "
         "holding a Canadian property mutual fund investment (terms defined in "
-        "s. 218.3(1), named gaps), the investor is deemed for the purposes of "
-        "the Act (other than section 150, named gap) to have disposed at that "
-        "time, for proceeds equal to the assessable distribution, of a "
-        "property that is taxable Canadian property with nil adjusted cost "
-        "base (s. 248(1), named gaps) and otherwise identical to the "
-        "investment (prose conditions marked debt).",
+        "s. 218.3(1)), the investor is deemed for the purposes of the Act "
+        "(other than section 150) to have disposed at that time, for proceeds "
+        "equal to the assessable distribution, of a property that is taxable "
+        "Canadian property with nil adjusted cost base immediately before that "
+        "time and otherwise identical to the investment (prose conditions "
+        "marked debt).",
         [
-            "Payer pays or credits an amount (as, on account of, in lieu of "
-            "payment of or in satisfaction of an assessable distribution) to a "
+            "Payer pays or credits an amount as, on account of, in lieu of "
+            "payment of or in satisfaction of an assessable distribution to a "
             "non-resident investor holding a Canadian property mutual fund "
             "investment"
         ],
         "the non-resident investor is deemed for the purposes of this Act, "
         "other than section 150, to have disposed at that time, for proceeds "
-        "equal to the amount of the assessable distribution, of a property",
+        "equal to the amount of the assessable distribution, of a property (i) that "
+        "is a taxable Canadian property the adjusted cost base of which to the "
+        "non-resident investor immediately before that time is nil, and (ii) that "
+        "is in all other respects identical to the Canadian property mutual fund "
+        "investment",
         overrides=[
             E(
                 "deeming",
@@ -684,8 +688,8 @@ DATA = [
                 "exception",
                 "150",
                 "other than section 150",
-                "Excludes Part I return-filing obligations under section 150 "
-                "from the paragraph 218.3(2)(a) deemed disposition (outside "
+                "Excludes section 150 from the purposes of the "
+                "paragraph 218.3(2)(a) deeming (outside "
                 "this block).",
             ),
         ],
@@ -698,18 +702,17 @@ DATA = [
         "duty",
         "a non-resident investor holding a Canadian property mutual fund "
         "investment receiving an assessable distribution",
-        "Part XIII.2 investor tax liability: where at any time a payer pays "
-        "or credits an amount as, on account of, in lieu of payment of or in "
-        "satisfaction of an assessable distribution to a non-resident investor "
-        "holding a Canadian property mutual fund investment (terms defined in "
-        "s. 218.3(1), named gaps), the investor is liable to pay an income "
-        "tax of 15% on the amount of any gain (for greater certainty as "
-        "determined under section 40, named gap) from the paragraph "
-        "218.3(2)(a) deemed disposition. Typed formula computes 15% x gain "
-        "(prose conditions marked debt).",
+        "Part XIII.2 investor tax liability: where a payer pays or credits an "
+        "amount as, on account of, in lieu of payment of or in satisfaction of "
+        "an assessable distribution to a non-resident investor holding a "
+        "Canadian property mutual fund investment (terms defined in "
+        "s. 218.3(1)), the investor is liable to pay an income tax of 15% on "
+        "the amount of any gain (for greater certainty as determined under "
+        "section 40) from the paragraph 218.3(2)(a) deemed disposition. Typed "
+        "formula computes 15% x gain (prose conditions marked debt).",
         [
-            "Payer pays or credits an amount (as, on account of, in lieu of "
-            "payment of or in satisfaction of an assessable distribution) to a "
+            "Payer pays or credits an amount as, on account of, in lieu of "
+            "payment of or in satisfaction of an assessable distribution to a "
             "non-resident investor holding a Canadian property mutual fund "
             "investment"
         ],
@@ -732,41 +735,103 @@ DATA = [
     ),
     R(
         "ITA-218.3-2C",
-        "218.3(2)(c)",
+        "218.3(2)(c)(i)",
         "218.3",
         "duty",
         "a payer paying or crediting an assessable distribution to a "
         "non-resident investor",
-        "Part XIII.2 withholding duty: where at any time a payer pays or "
-        "credits an amount as, on account of, in lieu of payment of or in "
-        "satisfaction of an assessable distribution to a non-resident investor "
-        "holding a Canadian property mutual fund investment (terms defined in "
-        "s. 218.3(1), named gaps), the payer shall, notwithstanding any "
-        "agreement or law to the contrary, (i) deduct or withhold 15% from "
-        "the amount paid or credited, (ii) immediately remit that amount to "
-        "the Receiver General on behalf of the investor on account of the "
-        "tax, and (iii) submit with the remittance a statement in prescribed "
-        "form ('immediately' and 'prescribed form' are named gaps). Typed "
-        "formula computes 15% x amountPaidOrCredited (prose conditions "
-        "marked debt).",
+        "Part XIII.2 withholding duty: where a payer pays or credits an amount "
+        "as, on account of, in lieu of payment of or in satisfaction of an "
+        "assessable distribution to a non-resident investor holding a Canadian "
+        "property mutual fund investment (terms defined in s. 218.3(1)), the "
+        "payer shall, notwithstanding any agreement or law to the contrary, "
+        "deduct or withhold 15% from the amount paid or credited (prose "
+        "conditions marked debt).",
         [
-            "Payer pays or credits an amount (as, on account of, in lieu of "
-            "payment of or in satisfaction of an assessable distribution) to a "
+            "Payer pays or credits an amount as, on account of, in lieu of "
+            "payment of or in satisfaction of an assessable distribution to a "
             "non-resident investor holding a Canadian property mutual fund "
             "investment"
         ],
-        "the payer shall, notwithstanding any agreement or law to the contrary,",
+        "the payer shall, notwithstanding any agreement or law to the contrary, "
+        "(i) deduct or withhold 15% from the amount paid or credited",
         overrides=[
             E(
                 "notwithstanding",
                 "any agreement or law to the contrary",
                 "notwithstanding any agreement or law to the contrary",
-                "Part XIII.2 15% withholding duty overrides private contracts "
-                "and contrary laws.",
+                "Part XIII.2 withholding duty overrides private contracts and "
+                "contrary laws.",
             ),
         ],
         formula={"rate": ["15/100", {"var": "amountPaidOrCredited"}]},
         amounts=[["15% Part XIII.2 withholding rate", 15, 100]],
+        intlCond=AND(F("payeeIsNonResidentInvestor"), F("holdsCanadianPropertyMutualFundInvestment"), F("paidAssessableDistribution")),
+    ),
+    R(
+        "ITA-218.3-2D",
+        "218.3(2)(c)(ii)",
+        "218.3",
+        "duty",
+        "a payer paying or crediting an assessable distribution to a "
+        "non-resident investor",
+        "Part XIII.2 remittance duty: where a payer pays or credits an amount "
+        "as, on account of, in lieu of payment of or in satisfaction of an "
+        "assessable distribution to a non-resident investor holding a Canadian "
+        "property mutual fund investment, the payer shall, notwithstanding any "
+        "agreement or law to the contrary, immediately remit the 15% amount "
+        "withheld to the Receiver General on behalf of the investor on account "
+        "of the tax (prose conditions marked debt).",
+        [
+            "Payer pays or credits an amount as, on account of, in lieu of "
+            "payment of or in satisfaction of an assessable distribution to a "
+            "non-resident investor holding a Canadian property mutual fund "
+            "investment"
+        ],
+        "immediately remit that amount to the Receiver General on behalf of the "
+        "non-resident investor on account of the tax",
+        overrides=[
+            E(
+                "notwithstanding",
+                "any agreement or law to the contrary",
+                "notwithstanding any agreement or law to the contrary",
+                "Part XIII.2 remittance duty overrides private contracts and "
+                "contrary laws.",
+            ),
+        ],
+        formula={"rate": ["15/100", {"var": "amountPaidOrCredited"}]},
+        amounts=[["15% Part XIII.2 amount immediately remitted", 15, 100]],
+        intlCond=AND(F("payeeIsNonResidentInvestor"), F("holdsCanadianPropertyMutualFundInvestment"), F("paidAssessableDistribution")),
+    ),
+    R(
+        "ITA-218.3-2E",
+        "218.3(2)(c)(iii)",
+        "218.3",
+        "duty",
+        "a payer paying or crediting an assessable distribution to a "
+        "non-resident investor",
+        "Part XIII.2 reporting duty: where a payer pays or credits an amount "
+        "as, on account of, in lieu of payment of or in satisfaction of an "
+        "assessable distribution to a non-resident investor holding a Canadian "
+        "property mutual fund investment, the payer shall, notwithstanding any "
+        "agreement or law to the contrary, submit with the remittance a "
+        "statement in prescribed form (prose conditions marked debt).",
+        [
+            "Payer pays or credits an amount as, on account of, in lieu of "
+            "payment of or in satisfaction of an assessable distribution to a "
+            "non-resident investor holding a Canadian property mutual fund "
+            "investment"
+        ],
+        "submit with the remittance a statement in prescribed form",
+        overrides=[
+            E(
+                "notwithstanding",
+                "any agreement or law to the contrary",
+                "notwithstanding any agreement or law to the contrary",
+                "Part XIII.2 reporting duty overrides private contracts and "
+                "contrary laws.",
+            ),
+        ],
         intlCond=AND(F("payeeIsNonResidentInvestor"), F("holdsCanadianPropertyMutualFundInvestment"), F("paidAssessableDistribution")),
     ),
     # =========================================================================
@@ -1590,6 +1655,11 @@ theorem golden_218_3_2_pmfi :
     isEq (evalRule rule_ITA_218_3_2C [("amountPaidOrCredited", ⟨20000, 1⟩)]) ⟨3000, 1⟩ = true := by
   decide
 
+-- 7c. s. 218.3(2)(c)(ii): payer remits the same 15% amount withheld
+theorem golden_218_3_2d_remittance :
+    isEq (evalRule rule_ITA_218_3_2D [("amountPaidOrCredited", ⟨20000, 1⟩)]) ⟨3000, 1⟩ = true := by
+  decide
+
 -- 8. s. 91(4): corporate RTF=4, FAT=$15,000 -> grossed-up $60,000 vs $100,000 FAPI -> $60,000 deduction
 theorem golden_91_4_fat_below_cap :
     isEq (evalRule rule_ITA_91_4 [
@@ -2150,6 +2220,48 @@ theorem cond_intl_218_3_2c_no_pmfi_fails :
 
 theorem cond_intl_218_3_2c_no_assessable_distribution_fails :
     evalRuleIntlCond rule_ITA_218_3_2C
+      { facts := [.payeeIsNonResidentInvestor, .holdsCanadianPropertyMutualFundInvestment] } = false := by
+  decide
+
+-- 15d. ITA-218.3-2D (s. 218.3(2)(c)(ii)): immediate payer remittance duty
+theorem cond_intl_218_3_2d_applies :
+    evalRuleIntlCond rule_ITA_218_3_2D
+      { facts := [.payeeIsNonResidentInvestor, .holdsCanadianPropertyMutualFundInvestment, .paidAssessableDistribution] } = true := by
+  decide
+
+theorem cond_intl_218_3_2d_resident_investor_fails :
+    evalRuleIntlCond rule_ITA_218_3_2D
+      { facts := [.holdsCanadianPropertyMutualFundInvestment, .paidAssessableDistribution] } = false := by
+  decide
+
+theorem cond_intl_218_3_2d_no_pmfi_fails :
+    evalRuleIntlCond rule_ITA_218_3_2D
+      { facts := [.payeeIsNonResidentInvestor, .paidAssessableDistribution] } = false := by
+  decide
+
+theorem cond_intl_218_3_2d_no_assessable_distribution_fails :
+    evalRuleIntlCond rule_ITA_218_3_2D
+      { facts := [.payeeIsNonResidentInvestor, .holdsCanadianPropertyMutualFundInvestment] } = false := by
+  decide
+
+-- 15e. ITA-218.3-2E (s. 218.3(2)(c)(iii)): payer prescribed-form reporting duty
+theorem cond_intl_218_3_2e_applies :
+    evalRuleIntlCond rule_ITA_218_3_2E
+      { facts := [.payeeIsNonResidentInvestor, .holdsCanadianPropertyMutualFundInvestment, .paidAssessableDistribution] } = true := by
+  decide
+
+theorem cond_intl_218_3_2e_resident_investor_fails :
+    evalRuleIntlCond rule_ITA_218_3_2E
+      { facts := [.holdsCanadianPropertyMutualFundInvestment, .paidAssessableDistribution] } = false := by
+  decide
+
+theorem cond_intl_218_3_2e_no_pmfi_fails :
+    evalRuleIntlCond rule_ITA_218_3_2E
+      { facts := [.payeeIsNonResidentInvestor, .paidAssessableDistribution] } = false := by
+  decide
+
+theorem cond_intl_218_3_2e_no_assessable_distribution_fails :
+    evalRuleIntlCond rule_ITA_218_3_2E
       { facts := [.payeeIsNonResidentInvestor, .holdsCanadianPropertyMutualFundInvestment] } = false := by
   decide
 

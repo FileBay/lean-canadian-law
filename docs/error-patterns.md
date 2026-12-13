@@ -547,3 +547,19 @@ only the anchored chapeau; second-reading checks must read every nested
 subparagraph inside `"read-as"` / `"remplacé par"` blocks end-to-end
 against both English and French XML for closing `"except to the extent"`
 (`"sauf dans la mesure où"`) carve-outs.
+
+### 36. Multiple statutory norms and actors collapsed into one rule
+
+A provision's separate operative clauses are encoded as one rule
+with a combined actor or statement, merging distinct legal effects
+and the parties that bear them. Instance: Income Tax Act
+s. 218.3(2) (`ITA-218.3-2`, Finding #569, fixed in PR #577), where
+paragraph (a) deems a disposition by operation of law, paragraph
+(b) makes the non-resident investor liable for tax on the gain, and
+paragraph (c) imposes withholding, remittance, and reporting duties
+on the payer; the original single `duty` rule named both investor
+and payer. Check: no complete mechanical form. Second reading
+compares each operative clause and its actor in both official
+languages, then verifies that each distinct norm is represented
+by a separate rule with one operative statement and the proper
+actor under `docs/rule-shape.md`.
