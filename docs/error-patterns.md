@@ -507,3 +507,17 @@ statement and conditions against both official language texts. In particular,
 verify that phrases such as “at any time,” “at that time,” and “the period
 that includes that time” retain the same temporal anchor throughout the
 calculation.
+
+### 34. Distinct statutory norms with different actors and modalities merged into one rule
+
+Two operative norms in one provision are represented by a single rule even
+though they assign different acts to different actors or use different
+modalities, causing one actor or norm to be misattributed or omitted from the
+structured rule. Instance: *Bankruptcy and Insolvency Act* s. 105(1)
+(`BIA-105-1`, Finding #540), where the official receiver's mandatory duty to
+chair the first meeting and decide disputes was merged with any creditor's
+permission to appeal, under one `power` rule attributed to the official
+receiver and quoting only the duty clause. Check: for provisions with multiple
+operative clauses, compare each clause's actor and modality against the rule
+records; split distinct norms when their actors or modalities differ, and
+verify each rule's quote covers its own operative text.
