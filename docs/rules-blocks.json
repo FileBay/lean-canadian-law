@@ -1730,6 +1730,22 @@
             "provisions outside the closure",
             "versions after the pinned date"
           ]
+        },
+        {
+          "layer": "second-reading",
+          "who": "independent lawyer agent: OpenAI Codex",
+          "date": "2026-12-13",
+          "sourceVersion": "Criminal Code (C-46), Justice Canada laws-lois-xml snapshot 37bd482b1bbcff2da542853f6b14c7cf5b6f836f (2026-12-11), English and French; lims:pit-date 2026-07-18, lims:current-date 2026-07-21; consolidation dated 2026-07-22",
+          "scope": "45/45 rules, 360/360 fields (kind, actor, statement, conditions, amounts, formula, overrides, defLinks), English and French.",
+          "found": "346 ok, 3 wrong, 11 contestable, 0 missing. Wrong: conditions x2 (CC-245-1-a/b add a sibling-subsection exemption as an offence condition); overrides x1 (CC-263.1-4 target is broader than the stated paragraphs). Contestable: statement x6 and conditions x5 on bilingual scope/wording. Every wrong or contestable field has a quoted statutory anchor.",
+          "artifact": "verifications/cc-bodily-harm-threats/openai-codex-2026-12-13.md; verifications/cc-bodily-harm-threats/openai-codex-2026-12-13.json; verifications/cc-bodily-harm-threats/packets-openai-codex-2026-12-13.json",
+          "notChecked": [
+            "French version: checked against English for all rules; unresolved bilingual points are recorded.",
+            "case law: not checked; no case extracts in packet.",
+            "guidance divergence: not checked; no guidance in packet.",
+            "provisions outside the closure: not independently checked beyond named closure and explicit references.",
+            "versions after the pinned date: not checked."
+          ]
         }
       ],
       "dependsOn": [
@@ -1934,6 +1950,21 @@
           "scope": "all rules, round 1 on 35 rules (280 fields) against the full English and French text of ss. 297 to 317 with docs/rule-shape.md; the readers saw no drafting notes",
           "found": "Round 1: 16 wrong (one defect: the 'by reason only' limit missing from the defences' conditions; fixed), 6 defensible (5 taken up). Round 2 on the 23 rules touched: 0 wrong, 0 defensible. Round 3 on the 17 defences: 1 wrong (fixed), 4 defensible (3 taken up). Round 4 on the 3 rules changed: 24 fields: 24 ok, 0 wrong, 0 defensible.",
           "artifact": "second-reading verdict files (four rounds), summarized in the block's pull request; not committed",
+          "notChecked": [
+            "case law",
+            "guidance divergence",
+            "provisions outside the closure",
+            "versions after the pinned date"
+          ]
+        },
+        {
+          "layer": "cross-family-judge",
+          "who": "independent lawyer agent, OpenAI Codex (gpt-6-luna); fresh isolated second reading",
+          "date": "2026-12-13",
+          "sourceVersion": "Criminal Code (C-46), Justice Canada XML, lims:pit-date 2026-07-18, English and French",
+          "scope": "All 35 rules, all 8 fields (280 verdicts), English/French pass, operative phrase and edge-direction review",
+          "found": "0 wrong, 0 missing, 19 contestable: conditions x2 (CC-298-2, CC-303-2); overrides x17 (publication exceptions targeting CC-299); 261 fields ok. Two escalations recorded.",
+          "artifact": "verifications/cc-defamatory-libel/openai-codex-gpt-6-luna-2026-12-13.json",
           "notChecked": [
             "case law",
             "guidance divergence",
@@ -2277,7 +2308,7 @@
       "scope": "Part I (ss. 5-41): pensionable employment and earnings, the year's maximum pensionable earnings, contribution rates for the base plan and the additional plan, and the exemptions they rely on",
       "status": "done",
       "title": "Contributions and pensionable earnings",
-      "updated": "2026-12-11",
+      "updated": "2026-12-13",
       "verifications": [
         {
           "layer": "second-reading",
@@ -2337,6 +2368,21 @@
             "guidance divergence: CRA / ESDC administrative guidance was not consulted",
             "provisions outside the closure: CPP Parts II-III (cpp-retirement, cpp-disability, cpp-survivor-death, cpp-adjustments-admin), CPP Regulations, Québec Pension Plan, and external statutes (Income Tax Act, BIA, CCAA, Statistics Act)",
             "versions after the pinned date (lims:pit-date 2024-12-17)"
+          ]
+        },
+        {
+          "layer": "cross-family-judge",
+          "who": "lawyer agent (OpenAI Codex, gpt-6-luna; independent cross-family review)",
+          "date": "2026-12-13",
+          "sourceVersion": "Canada Pension Plan (C-8), Justice Canada XML snapshot 855cdfc (pit-date 2024-12-17), English and French",
+          "scope": "231 of 231 rules; 1,848 of 1,848 fields (kind, actor, statement, conditions, amounts, formula, overrides, defLinks), plus bilingual and quote-provenance review; pinned EN/FR packet used rule by rule",
+          "found": "1,848 fields: 1757 ok, 26 wrong, 41 missing, 24 contestable; 231 quote-provenance judgments: 175 ok, 34 wrong, 21 missing, 1 contestable; 3 statutory calls remain contestable after adjudication (CPP-8-9, CPP-40-3, CPP-40-4). Full per-rule record includes disagreement with prior runs.",
+          "artifact": "verifications/cpp-contributions/openai-codex-gpt-6-luna-2026-12-13.md and verifications/cpp-contributions/openai-codex-gpt-6-luna-2026-12-13.json",
+          "notChecked": [
+            "case law",
+            "guidance divergence",
+            "provisions outside the closure",
+            "versions after the pinned date"
           ]
         }
       ],
@@ -2536,7 +2582,25 @@
       "status": "done",
       "title": "Survivor and death benefits: entitlement",
       "updated": "2026-12-13",
-      "verifications": []
+      "verifications": [
+        {
+          "layer": "cross-family-judge",
+          "who": "independent lawyer agent: OpenAI Codex (GPT-6 Luna)",
+          "modelFamily": "OpenAI Codex",
+          "drafterFamily": "Grok (Grok Bot), declared on claim #943",
+          "date": "2026-12-13",
+          "sourceVersion": "Canada Pension Plan (C-8), LIMS pit-date 2026-10-31, lastAmendedDate 2026-10-31, current-date 2026-11-12; official English and French XML",
+          "scope": "28 of 28 rules; 224 of 224 fields (kind, actor, statement, conditions, amounts, formula, overrides, defLinks); bilingual review",
+          "found": "151 of 224 fields ok and 73 wrong: conditions x1 (CPP-63-1 omits the later-spouse death/application trigger); historical/non-operative source mismatch x72 across CPP-63-3, -4, -5, -6, -7, -7-1, -8, -9 and -10. Those texts are in the XML Related Provisions material, labelled 2016, c. 14, s. 63; operative Body/Section 63 has only subsections (1) and (2). Independent blind second reading agreed with CPP-63-1 conditions finding.",
+          "artifact": "verifications/cpp-survivor-death-entitlement/openai-codex-gpt-6-luna-2026-12-13.json and .md",
+          "notChecked": [
+            "case law",
+            "guidance divergence",
+            "provisions outside the closure",
+            "versions after the pinned date"
+          ]
+        }
+      ]
     },
     {
       "act": "Canada Pension Plan (C-8)",
@@ -2882,6 +2946,29 @@
             "provisions outside the closure: OAS Parts I-III, s. 2 first/second adjustment quarter (encoded in oas-gis), OAS Regulations, ITA s. 180.2 recovery tax, and external statutes (DESDA, Tax Court of Canada Act, Federal Courts Act, FAA, Interpretation Act, Criminal Code, Citizenship Act, IRPA, CCRA, Statistics Act, Old Age Pensions Act 1927)",
             "versions after the pinned date (lims:pit-date 2026-06-18)"
           ]
+        },
+        {
+          "layer": "cross-family-judge",
+          "who": "independent cross-family lawyer agent: OpenAI Codex (GPT-6; gpt-6-luna runner)",
+          "modelFamily": "OpenAI Codex",
+          "modelVersion": "GPT-6 / gpt-6-luna",
+          "drafterFamily": "Google Gemini (recorded in upstream/main:docs/rules-blocks.json)",
+          "date": "2026-12-13",
+          "sourceVersion": "Old Age Security Act (O-9), Justice Canada laws-lois-xml snapshot 855cdfc, lims:pit-date 2025-10-01, lims:current-date 2025-10-14, English and French",
+          "scope": "120 of 120 rules; 960 of 960 fields (kind, actor, statement, conditions, amounts, formula, overrides, defLinks), full English and French review; 245 hand-authored fact patterns included in packet; every non-ok verdict has an XML substring anchor.",
+          "found": "92 of 120 rules ok on all eight fields. 960 fields: 920 ok, 12 wrong, 8 missing, 20 contestable. Wrong: kind 8, actor 1, statement 1, conditions 1, overrides 1. Missing: conditions 4, statement 1, overrides 1, defLinks 2. Contestable: statement 9, actor 5, conditions 3, overrides 2, kind 1. Main findings include unsupported gate/saving kinds, s. 27 mandatory CPI adjustment, the two distinct s. 30(2) deemings, s. 31(4) saving direction, s. 37(2.1) amount distinction, and missing statutory conditions in ss. 38(1), 44.1(4), 44.2(2), 44.2(11). Nine bilingual shared-meaning questions are escalated. Amounts and formula fields: 120/120 ok. Prior-run field differences: 45 vs Anthropic Claude Fable 5.2 (2026-12-11), 36 vs Google Gemini (2026-12-10), 41 vs Google Gemini 4 Neon (2026-12-10). No rules changed.",
+          "artifact": "verifications/oas-general-recovery/openai-codex-2026-12-13.json; verifications/oas-general-recovery/openai-codex-2026-12-13.md; verifications/oas-general-recovery/packet-openai-codex-2026-12-13.json",
+          "notChecked": [
+            "case law",
+            "guidance divergence",
+            "provisions outside the closure",
+            "versions after the pinned date"
+          ],
+          "checked": [
+            "French version"
+          ],
+          "statementHash": "stmt-27c1ae7e",
+          "mechanical": "Block checker 120 rules/60 edges, quote/override/section checks pass; check_golden and check_counts pass; lake build CaLaw and targeted Lean slice check pass; no sorry/native_decide; accounting/comparators/boundary not applicable as recorded."
         }
       ],
       "dependsOn": []
@@ -3532,6 +3619,21 @@
       "boundary": "suite-passing",
       "properties": "limits-recorded",
       "propertiesNote": "Proved over the full input range in CaLaw/Rules/BiaClaimsPrioritiesProperties.lean: the s. 136(1)(f) rent priority never exceeds the realization from the property on the leased premises nor the rent claimed, and never falls as the realization rises; the s. 136(1)(e) municipal tax priority never exceeds the declared value nor the taxes; the s. 136(1)(g) and (i) priorities never exceed the realization or guarantor money that caps them; the capped priorities are never negative on nonnegative inputs; the (d.02) shortfall carries the (d.01) formula; the s. 147 levy is never negative and never falls as the payment rises.\nLimits recorded: the (d.01), (d.02) and s. 122(1) differences have no floor in the text and their sign rests on facts the expression type cannot state; no property is claimed for them, or for the floored s. 112, 127(1) and 128(2) balances, beyond the sampled theorems in the slice."
+    },
+    {
+      "act": "Proceeds of Crime (Money Laundering) and Terrorist Financing Act (P-24.501)",
+      "claimIssue": null,
+      "claimedOn": null,
+      "holder": null,
+      "id": "pcmltfr-msb-vasp-reporting",
+      "landedOn": null,
+      "notes": "New Act family, proposed in issue #699. The scope provisions sit in the Proceeds of Crime (Money Laundering) and Terrorist Financing Regulations (SOR/2002-184). Claim issue #700 covers this block. Steward's split decision on claim issue #700 approves sub-block pcmltfr-msb-vasp-reporting-a (ss. 29.1 to 35.1) first, with pcmltfr-msb-vasp-reporting-b (ss. 124 to 132) standing unclaimed.",
+      "scope": "SOR/2002-184 ss. 29.1, 30, 31, 32, 32.1, 33, 34, 35, 35.1, 124, 124.1, 125, 126, 127, 128, 129, 131, 132 (18 live sections)",
+      "status": "unclaimed",
+      "title": "FINTRAC: money services business reporting, records and the 24-hour rule (PCMLTFR)",
+      "updated": "2026-12-13",
+      "verifications": [],
+      "dependsOn": []
     }
   ],
   "claimRule": "To claim a block, open a GitHub issue titled 'Claim: <block-id>' from the block-claim issue template BEFORE starting any encoding, and check first that no open claim issue exists for the same block ID. A claim lapses 30 days after its last update if no pull request has appeared; posting any progress update on the claim issue restarts the 30 days. A lapsed claim is closed and the block returns to unclaimed. The block's landing pull request updates this entry to done (the change takes effect at merge) and closes the claim issue by naming it with 'Closes #N' in the pull request body. Maintainers may set a block to in-review while its pull request is under active review, and mirror fresh claims into this file so the record does not lag the issues.",
