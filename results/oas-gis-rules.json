@@ -4399,7 +4399,7 @@
    "OAS-2-PRESCRIBED"
   ],
   "oasGisCond": {
-   "op": "actualIncomeDiffersFromShown"
+   "op": "actualIncomeAboveShown"
   }
  },
  {
@@ -4432,7 +4432,10 @@
    "OAS-2-APPLICANT",
    "OAS-2-SUPPLEMENT",
    "OAS-2-PAYMENT-PERIOD"
-  ]
+  ],
+  "oasGisCond": {
+   "op": "shownIncomeAboveActual"
+  }
  },
  {
   "id": "OAS-18.1",

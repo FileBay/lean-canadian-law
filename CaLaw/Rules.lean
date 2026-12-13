@@ -4614,6 +4614,8 @@ inductive OasGisCond where
   | separationMonthsAtLeast : Nat → OasGisCond
   | separationMonthsAbove : Nat → OasGisCond
   | actualIncomeDiffersFromShown : OasGisCond
+  | actualIncomeAboveShown : OasGisCond
+  | shownIncomeAboveActual : OasGisCond
   | and : OasGisCond → OasGisCond → OasGisCond
   | or : OasGisCond → OasGisCond → OasGisCond
   | not : OasGisCond → OasGisCond
@@ -4641,6 +4643,8 @@ def evalOasGisCond (c : OasGisCase) : OasGisCond → Bool
   | .separationMonthsAtLeast n => n ≤ c.separationMonths
   | .separationMonthsAbove n => n < c.separationMonths
   | .actualIncomeDiffersFromShown => c.actualIncomeCents != c.shownIncomeCents
+  | .actualIncomeAboveShown => c.shownIncomeCents < c.actualIncomeCents
+  | .shownIncomeAboveActual => c.actualIncomeCents < c.shownIncomeCents
   | .and a b => evalOasGisCond c a && evalOasGisCond c b
   | .or a b => evalOasGisCond c a || evalOasGisCond c b
   | .not a => !evalOasGisCond c a

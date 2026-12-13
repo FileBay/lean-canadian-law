@@ -1971,7 +1971,8 @@ OAS_GIS_COND = {
     ),
     "OAS-16-2": _GOR(_GF("applicantRequestsBasisParticulars"), _GF("ministerDeterminesNoSupplementPayable")),
     "OAS-17": _GF("approvedAfterFirstPayableMonthEnd"),
-    "OAS-18": ("actualIncomeDiffersFromShown",),
+    "OAS-18-A": ("actualIncomeAboveShown",),
+    "OAS-18-B": ("shownIncomeAboveActual",),
     "OAS-18.1": _GAND(_GF("pensionerRequestedSupplementCessationInWriting"), _GF("ministerApprovedCessationRequest")),
     "OAS-18.2-1": _GAND(_GF("cancellationInPrescribedManner"), _GF("cancellationWithinPrescribedTimeAfterCommencement")),
     "OAS-18.2-2": _GAND(_GF("cancellationRequestGranted"), _GF("supplementAndAllowanceRepaidWithinPrescribedTime")),
@@ -1982,7 +1983,7 @@ def render_oas_gis_cond(node):
     op = node[0]
     if op == "hasFact":
         return f".hasFact .{node[1]}"
-    if op in ("paymentQuarterIsSpecified", "actualIncomeDiffersFromShown"):
+    if op in ("paymentQuarterIsSpecified", "actualIncomeDiffersFromShown", "actualIncomeAboveShown", "shownIncomeAboveActual"):
         return f".{op}"
     if op == "yyyymmInRange":
         return f".yyyymmInRange {node[1]} {node[2]}"
@@ -1997,7 +1998,7 @@ def oas_gis_cond_to_json(node):
     op = node[0]
     if op == "hasFact":
         return {"op": "hasFact", "fact": node[1]}
-    if op in ("paymentQuarterIsSpecified", "actualIncomeDiffersFromShown"):
+    if op in ("paymentQuarterIsSpecified", "actualIncomeDiffersFromShown", "actualIncomeAboveShown", "shownIncomeAboveActual"):
         return {"op": op}
     if op == "yyyymmInRange":
         return {"op": "yyyymmInRange", "lo": node[1], "hi": node[2]}
@@ -2295,9 +2296,12 @@ def build_oas_gis_theorems():
     add_or("16_2", "OAS-16-2", ["applicantRequestsBasisParticulars", "ministerDeterminesNoSupplementPayable"])
     add_single("17", "OAS-17", "approvedAfterFirstPayableMonthEnd")
 
-    add("18_actual_gt_shown_applies", "OAS-18", _fmt_oasg_case(actualIncomeCents=1500000, shownIncomeCents=1000000), True)
-    add("18_shown_gt_actual_applies", "OAS-18", _fmt_oasg_case(actualIncomeCents=1000000, shownIncomeCents=1500000), True)
-    add("18_equal_fails", "OAS-18", _fmt_oasg_case(actualIncomeCents=1000000, shownIncomeCents=1000000), False)
+    add("18_a_actual_gt_shown_applies", "OAS-18-A", _fmt_oasg_case(actualIncomeCents=1500000, shownIncomeCents=1000000), True)
+    add("18_a_shown_gt_actual_fails", "OAS-18-A", _fmt_oasg_case(actualIncomeCents=1000000, shownIncomeCents=1500000), False)
+    add("18_a_equal_fails", "OAS-18-A", _fmt_oasg_case(actualIncomeCents=1000000, shownIncomeCents=1000000), False)
+    add("18_b_shown_gt_actual_applies", "OAS-18-B", _fmt_oasg_case(actualIncomeCents=1000000, shownIncomeCents=1500000), True)
+    add("18_b_actual_gt_shown_fails", "OAS-18-B", _fmt_oasg_case(actualIncomeCents=1500000, shownIncomeCents=1000000), False)
+    add("18_b_equal_fails", "OAS-18-B", _fmt_oasg_case(actualIncomeCents=1000000, shownIncomeCents=1000000), False)
 
     add_and("18_1", "OAS-18.1", ["pensionerRequestedSupplementCessationInWriting", "ministerApprovedCessationRequest"])
     add_and("18_2_1", "OAS-18.2-1", ["cancellationInPrescribedManner", "cancellationWithinPrescribedTimeAfterCommencement"])
