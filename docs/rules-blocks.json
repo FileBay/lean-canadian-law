@@ -1730,6 +1730,22 @@
             "provisions outside the closure",
             "versions after the pinned date"
           ]
+        },
+        {
+          "layer": "second-reading",
+          "who": "independent lawyer agent: OpenAI Codex",
+          "date": "2026-12-13",
+          "sourceVersion": "Criminal Code (C-46), Justice Canada laws-lois-xml snapshot 37bd482b1bbcff2da542853f6b14c7cf5b6f836f (2026-12-11), English and French; lims:pit-date 2026-07-18, lims:current-date 2026-07-21; consolidation dated 2026-07-22",
+          "scope": "45/45 rules, 360/360 fields (kind, actor, statement, conditions, amounts, formula, overrides, defLinks), English and French.",
+          "found": "346 ok, 3 wrong, 11 contestable, 0 missing. Wrong: conditions x2 (CC-245-1-a/b add a sibling-subsection exemption as an offence condition); overrides x1 (CC-263.1-4 target is broader than the stated paragraphs). Contestable: statement x6 and conditions x5 on bilingual scope/wording. Every wrong or contestable field has a quoted statutory anchor.",
+          "artifact": "verifications/cc-bodily-harm-threats/openai-codex-2026-12-13.md; verifications/cc-bodily-harm-threats/openai-codex-2026-12-13.json; verifications/cc-bodily-harm-threats/packets-openai-codex-2026-12-13.json",
+          "notChecked": [
+            "French version: checked against English for all rules; unresolved bilingual points are recorded.",
+            "case law: not checked; no case extracts in packet.",
+            "guidance divergence: not checked; no guidance in packet.",
+            "provisions outside the closure: not independently checked beyond named closure and explicit references.",
+            "versions after the pinned date: not checked."
+          ]
         }
       ],
       "dependsOn": [
