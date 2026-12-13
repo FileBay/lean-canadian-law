@@ -2089,6 +2089,21 @@
             "provisions outside the closure",
             "versions after the pinned date"
           ]
+        },
+        {
+          "layer": "second-reading",
+          "who": "lawyer agent, independent verification run (OpenAI Codex, GPT-6)",
+          "date": "2026-12-12",
+          "sourceVersion": "Employment Insurance Act (E-5.6), Justice Canada XML snapshot 855cdfc (lims:pit-date 2026-06-18), English and French",
+          "scope": "35 of 35 rules; 280 of 280 fields (kind, actor, statement, conditions, amounts, formula, overrides, defLinks); English and French text",
+          "found": "4 wrong fields, 16 missing fields, 21 contestable fields, 239 ok fields. Wrong: EIA-23.2-3/EIA-23.3-3 statement and EIA-23.2-8/EIA-23.3-6 formula. Missing fields include cross-block defLinks, EIA-22-1 override to unencoded 22(4), and certificate/window conditions. All wrong and contestable verdicts anchored to exact official XML text.",
+          "artifact": "verifications/ei-special-benefits/openai-codex-gpt-6-2026-12-12.json and verifications/ei-special-benefits/openai-codex-gpt-6-2026-12-12.md",
+          "notChecked": [
+            "case law",
+            "guidance divergence",
+            "provisions outside the closure",
+            "versions after the pinned date"
+          ]
         }
       ],
       "dependsOn": [
