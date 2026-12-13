@@ -2553,8 +2553,10 @@
       "updated": "2026-12-13",
       "verifications": [
         {
-          "layer": "second-reading",
+          "layer": "cross-family-judge",
           "who": "independent lawyer agent: OpenAI Codex (GPT-6 Luna)",
+          "modelFamily": "OpenAI Codex",
+          "drafterFamily": "Grok (Grok Bot), declared on claim #943",
           "date": "2026-12-13",
           "sourceVersion": "Canada Pension Plan (C-8), LIMS pit-date 2026-10-31, lastAmendedDate 2026-10-31, current-date 2026-11-12; official English and French XML",
           "scope": "28 of 28 rules; 224 of 224 fields (kind, actor, statement, conditions, amounts, formula, overrides, defLinks); bilingual review",
