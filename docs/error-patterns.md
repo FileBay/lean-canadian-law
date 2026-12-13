@@ -547,3 +547,19 @@ only the anchored chapeau; second-reading checks must read every nested
 subparagraph inside `"read-as"` / `"remplacé par"` blocks end-to-end
 against both English and French XML for closing `"except to the extent"`
 (`"sauf dans la mesure où"`) carve-outs.
+
+### 36. An application gate omits its edge to the gated rule
+
+An `applicationGate` states that another encoded provision applies under
+specified circumstances but carries no override edge to that provision,
+leaving the rule graph disconnected from the gate it describes. Instance:
+Income Tax Act s. 112(5) (`DIV-112-5`, Finding #474), which says
+“Subsection 112(5.2) applies to the disposition of a share by a taxpayer in a
+taxation year where” but had `overrides: []` despite encoded s. 112(5.2).
+Pattern 18 concerns missing edges for provisions that replace or displace
+another provision's amounts; this pattern covers the application relation
+declared by a gate. Check: no complete mechanical form. For each
+`applicationGate`, the second reading identifies provisions named as
+applying in the operative English and French text and verifies that each
+encoded target has the corresponding override edge on the gate, quoting the
+operative words.
