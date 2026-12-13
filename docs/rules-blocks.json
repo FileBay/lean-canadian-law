@@ -2850,20 +2850,39 @@
     },
     {
       "act": "Canada Pension Plan (C-8)",
-      "claimIssue": null,
-      "claimedOn": null,
+      "claimIssue": 1004,
+      "claimedOn": "2026-12-13",
       "dependsOn": [
         "cpp-survivor-death-entitlement"
       ],
-      "holder": null,
+      "holder": "FileBay",
       "id": "cpp-survivor-death-payment",
       "landedOn": null,
-      "notes": "Roadmap: Canada Pension Plan 4. Remainder of cpp-survivor-death after Steward's split on claim issue #943. Unclaimed.",
+      "notes": "Roadmap: Canada Pension Plan 4. Third sub-block of cpp-survivor-death after Steward's split on claim issue #943, claimed as issue #1004 (no sizing trigger: 7 sections, sized at 16 rules in the split). Encoded s. 60(3) to (5), s. 71(1) to (3), s. 72, s. 73(1) to (3), s. 74(2)(b), (3) and (3.1), s. 75(2), and s. 76(2) and (3) of the Canada Pension Plan in CaLaw/Rules/CppSurvivorDeathPayment.lean from tools/rules_cpp-survivor-death-payment.py (data-driven), importing CaLaw.Rules. 19 rules (12 definition, 2 duty, 1 permission, 1 power, 1 exemption, 1 saving, 1 prohibition), 11 override edges (4 resolved inside the block: the s. 71(1) exception edges to s. 71(2) and (3), the s. 73(3) notwithstanding edge and the s. 73(2) saving's exception edge to s. 73(1); 7 marked unencoded: 3 subjectTo edges to s. 62, 1 subjectTo edge from s. 73(1) to this Act, and the deemings in ss. 60(5)(a), 60(5)(b) and 76(3)), 5 definition links, 0 typed formulas, 9 fixed amounts (ages, periods, the two-contributor cap and the 20% parenting-time line, each checked by the tool to be printed with its unit in the rule's quote), 46 prose conditions on 18 rules recorded as marked debt under Design Plan v2. Commencement and cessation rules and the s. 75(2) presumptions are carried as definitions by the Act, as in cpp-disability and cpp-survivor-death-entitlement; s. 73(2) is a saving. Definition closure (about 22 terms): encoded in-block: parent (s. 74(3.1)) and the s. 75(2) presumptions of decision-making responsibility. Relied on by reference: contributor and prescribed (cpp-contributions), provincial pension plan (CPP-3-PPP), the survivor's pension, death benefit and orphan's benefit entitlements (cpp-survivor-death-entitlement), CPP-60-1, CPP-60-2, CPP-74-1, CPP-74-2 (paragraph (a)), CPP-75-1 and CPP-76-1 (cpp-retirement and cpp-disability). Named gaps: survivor, survivor with dependent children, orphan, dependent child, child and disabled contributor's child (s. 42(1)); decision-making responsibility and parenting time (s. 42(1), from the Divorce Act); estate; Minister; disabled (s. 42(2)); the s. 62 limit on payment after approval; the division of unadjusted pensionable earnings (ss. 55 to 55.3, cpp-adjustments-admin); the repealed s. 2(1) definition of spouse read by s. 73(2); reasonable inquiries; and the Canada Pension Plan Regulations (prescribed persons, bodies, time interval and amount). Second reading (fresh same-family readers, each seeing only the draft data, the full text of ss. 60 and 71 to 76 in English and French, and docs/rule-shape.md): round 1, 19 rules, 152 fields: 142 ok, 4 wrong, 6 defensible (wrong: the s. 73(1) 'Subject to this Act' edge, the s. 73(2) saving's exception edge, and the kind and actor of s. 73(3); all fixed; 5 of 6 defensible taken up); round 2 re-judged the 6 rules changed, 48 fields: 47 ok, 0 wrong, 1 defensible (taken up); round 3 re-judged s. 73(1), 8 fields: 8 ok. French version checked by the readers: no divergence changes a rule; 'estate' is 'ayants droit', the usual bijural pairing; the English is encoded. Accounting (tools/accounting.py): 19 rules, 0 unaccounted items. Statement hash: stmt-13410e81, from claim issue 1004 (the cpp-survivor-death brief hash, from claim issue #943, as carried by cpp-survivor-death-entitlement; this sub-block has no brief page of its own yet).",
       "scope": "Part II survivor provisions, payment: s. 60(3), (4) and (5); s. 71(1) to (3); s. 72; s. 73(1) to (3); s. 74(2)(b), s. 74(3) and s. 74(3.1); s. 75(2); s. 76(2) and s. 76(3)",
-      "status": "unclaimed",
+      "status": "done",
       "title": "Survivor and death benefits: payment",
       "updated": "2026-12-13",
-      "verifications": []
+      "verifications": [
+        {
+          "layer": "second-reading",
+          "who": "lawyer agent run as fresh sub-agents, same-family: Anthropic Claude (claude-opus-5-5) in Claude Code, the same model family as the drafter",
+          "date": "2026-12-13",
+          "sourceVersion": "Canada Pension Plan (C-8), English and French XML from the src-data/laws-lois-xml snapshot held in the repo tree",
+          "scope": "all rules, round 1 on 19 rules (152 fields) against the full English and French text of ss. 60 and 71 to 76 with docs/rule-shape.md; the readers saw no drafting notes",
+          "found": "Round 1: 4 wrong (the s. 73(1) edge, the s. 73(2) saving edge, the kind and actor of s. 73(3); fixed), 6 defensible (5 taken up). Round 2 on the 6 rules changed: 0 wrong, 1 defensible (taken up). Round 3 on s. 73(1): 8 ok.",
+          "artifact": "second-reading verdict files, summarized in the block's pull request; not committed",
+          "notChecked": [
+            "case law",
+            "guidance divergence",
+            "provisions outside the closure",
+            "versions after the pinned date"
+          ]
+        }
+      ],
+      "comparators": "not-applicable",
+      "boundary": "not-applicable",
+      "properties": "not-applicable"
     },
     {
       "act": "Canada Pension Plan (C-8)",
