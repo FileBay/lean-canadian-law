@@ -5,7 +5,7 @@ import CaLaw.Rules.Properties
 # CaLaw.Rules.OasGisProperties: Guaranteed Income Supplement properties,
 proved over the full input range
 
-Full-range constructive Lean 4 kernel proofs over all 25 typed formulas in
+Full-range constructive Lean 4 kernel proofs over all 26 typed formulas in
 `CaLaw.Rules.OasGis` (Old Age Security Act, `O-9`, Part II ss. 10–18.2 and
 s. 2 `income` / `special qualifying factor`, block `oas-gis`), using
 `CaLaw.Rules.Properties` (including Machinery M1 `ClawbackBound` lemmas) and
@@ -76,15 +76,17 @@ public theorems from the initial slice are preserved verbatim.
      `OAS-12.1-2A = OAS-12.1-1B`, tier dominance `OAS-12.1-2A ≥ OAS-12.1-2B`,
      equal-income parity `topupSingle sqf inc = topupNonPensionerSpouse sqf inc inc`,
      and non-negativity/monotonicity/`≥ topupA` for `OAS-12.1-2.1`.
-7. **Actual vs shown income adjustment (`OAS-18`):**
-   - Unconditional floor, monotonicity in `higherSupp`, antitonicity and rate-`1`
-     `ClawbackBound` in `lowerSupp`, upper bound `≤ higherSupp`, and zero plateau.
+7. **Actual vs shown income adjustment (`OAS-18-A`, `OAS-18-B`):**
+   - For each limb, stated over its own two supplement amounts: unconditional
+     floor, monotonicity in the first amount, antitonicity and rate-`1`
+     `ClawbackBound` in the second amount, upper bound by the first amount,
+     and zero plateau.
 8. **Combined-stacking `ClawbackBound`s (all 7 M2 pairs):**
    - Rate-`1` (`1/2 + 1/2`) bounds for all 5 `mbiRounded` pairs and rate-`1/48`
      (`1/96 + 1/96`) bounds in both `inc` and `incSpouse` for both couple top-up
      pairs.
 9. **Variable isolation (`UsesOnly` / `NoNetting`, M2-090):**
-   - All 25 formulas verified within their exact minimal variable sets across
+   - All 26 formulas verified within their exact minimal variable sets across
      all 9 pairwise variable-disjoint groups.
 
 ## Limits recorded (constructive witnesses, no rules silently altered)
@@ -505,8 +507,8 @@ private theorem not_exclusive_of_pos_witness {f g : Amount → Amount} {x : Amou
     contradiction
 
 -- ============================================================================
--- Evaluation wrappers for the 16 typed formulas not wrapped in `OasGis.lean`
--- (together with the 9 wrappers in `OasGis.lean`, covers all 25/25 formulas)
+-- Evaluation wrappers for the 17 typed formulas not wrapped in `OasGis.lean`
+-- (together with the 9 wrappers in `OasGis.lean`, covers all 26/26 formulas)
 -- ============================================================================
 
 /-- Pre-July 2008 employment earnings exemption (`OAS-2-INCOME-A1A`, s. 2). -/
@@ -573,9 +575,15 @@ def topupJuly2016Add (topupA : Amount) : Amount :=
 def earningsExemptionPre1999 (empInc : Amount) : Amount :=
   evalExpr [("empInc", empInc)] (ruleFormula rule_OAS_13)
 
-/-- Actual vs shown income supplement adjustment magnitude (`OAS-18`, s. 18). -/
-def incomeAdjustmentDiff (higherSupp lowerSupp : Amount) : Amount :=
-  evalExpr [("higherSupp", higherSupp), ("lowerSupp", lowerSupp)] (ruleFormula rule_OAS_18)
+/-- Overpayment recovery amount (`OAS-18-A`, s. 18(a)): the excess of the
+    supplement paid over the supplement that would have been paid on actual income. -/
+def overpaymentRecovery (paidSupp suppOnActual : Amount) : Amount :=
+  evalExpr [("paidSupp", paidSupp), ("suppOnActual", suppOnActual)] (ruleFormula rule_OAS_18_A)
+
+/-- Underpayment shortfall (`OAS-18-B`, s. 18(b)): the excess of the supplement
+    that would have been paid on actual income over the supplement paid. -/
+def underpaymentShortfall (suppOnActual paidSupp : Amount) : Amount :=
+  evalExpr [("suppOnActual", suppOnActual), ("paidSupp", paidSupp)] (ruleFormula rule_OAS_18_B)
 
 -- ============================================================================
 /-! ## 1. Earnings exemptions (`OAS-2-INCOME-B1`, `OAS-2-INCOME-A1A`, `OAS-2-INCOME-A1B`, `OAS-13`) -/
@@ -1954,56 +1962,111 @@ theorem topupJuly2016Add_ge_base (topupA : Amount) :
   exact add_ge_left_of_nonneg (ale_zero_lit (by omega))
 
 -- ============================================================================
-/-! ## 7. Actual vs shown income adjustment (`OAS-18`) -/
+/-! ## 7. Actual vs shown income adjustment (`OAS-18-A`, `OAS-18-B`)
+
+The pre-split `OAS-18` carried one excess formula over an abstract higher and
+lower supplement. Finding #659 split it into the two statutory limbs, so each
+property below is stated once per limb, over that limb's own two amounts:
+`OAS-18-A` recovers the excess of `paidSupp` over `suppOnActual`, and
+`OAS-18-B` pays the excess of `suppOnActual` over `paidSupp`. -/
 -- ============================================================================
 
-private theorem incomeAdjustmentDiff_unfold (higherSupp lowerSupp : Amount) :
-    incomeAdjustmentDiff higherSupp lowerSupp = amountExcess higherSupp lowerSupp := rfl
+private theorem overpaymentRecovery_unfold (paidSupp suppOnActual : Amount) :
+    overpaymentRecovery paidSupp suppOnActual = amountExcess paidSupp suppOnActual := rfl
 
-/-- Income adjustment difference (`OAS-18`) is unconditionally non-negative (M2-073). -/
-theorem incomeAdjustmentDiff_nonneg (lowerSupp : Amount) :
-    Floor (fun higherSupp => incomeAdjustmentDiff higherSupp lowerSupp) := by
-  intro higherSupp
+private theorem underpaymentShortfall_unfold (suppOnActual paidSupp : Amount) :
+    underpaymentShortfall suppOnActual paidSupp = amountExcess suppOnActual paidSupp := rfl
+
+/-- Overpayment recovery (`OAS-18-A`) is unconditionally non-negative (M2-073). -/
+theorem overpaymentRecovery_nonneg (suppOnActual : Amount) :
+    Floor (fun paidSupp => overpaymentRecovery paidSupp suppOnActual) := by
+  intro paidSupp
   dsimp only
-  rw [incomeAdjustmentDiff_unfold]
+  rw [overpaymentRecovery_unfold]
   exact excess_nonneg
 
-/-- Income adjustment difference (`OAS-18`) is monotone in `higherSupp` (M2-074). -/
-theorem incomeAdjustmentDiff_monotone_higher {lowerSupp : Amount} (hlP : Pos lowerSupp) :
-    Monotone (fun higherSupp => incomeAdjustmentDiff higherSupp lowerSupp) := by
+/-- Underpayment shortfall (`OAS-18-B`) is unconditionally non-negative (M2-073). -/
+theorem underpaymentShortfall_nonneg (paidSupp : Amount) :
+    Floor (fun suppOnActual => underpaymentShortfall suppOnActual paidSupp) := by
+  intro suppOnActual
+  dsimp only
+  rw [underpaymentShortfall_unfold]
+  exact excess_nonneg
+
+/-- Overpayment recovery (`OAS-18-A`) is monotone in `paidSupp` (M2-074). -/
+theorem overpaymentRecovery_monotone_paid {suppOnActual : Amount} (hlP : Pos suppOnActual) :
+    Monotone (fun paidSupp => overpaymentRecovery paidSupp suppOnActual) := by
   intro x y _ hy hxy
   dsimp only
-  rw [incomeAdjustmentDiff_unfold, incomeAdjustmentDiff_unfold]
+  rw [overpaymentRecovery_unfold, overpaymentRecovery_unfold]
   exact excess_mono_left hy hlP hxy
 
-/-- Income adjustment difference (`OAS-18`) is antitone in `lowerSupp` (M2-075). -/
-theorem incomeAdjustmentDiff_antitone_lower {higherSupp : Amount} (hhP : Pos higherSupp) :
-    Antitone (fun lowerSupp => incomeAdjustmentDiff higherSupp lowerSupp) := by
+/-- Underpayment shortfall (`OAS-18-B`) is monotone in `suppOnActual` (M2-074). -/
+theorem underpaymentShortfall_monotone_actual {paidSupp : Amount} (hlP : Pos paidSupp) :
+    Monotone (fun suppOnActual => underpaymentShortfall suppOnActual paidSupp) := by
+  intro x y _ hy hxy
+  dsimp only
+  rw [underpaymentShortfall_unfold, underpaymentShortfall_unfold]
+  exact excess_mono_left hy hlP hxy
+
+/-- Overpayment recovery (`OAS-18-A`) is antitone in `suppOnActual` (M2-075). -/
+theorem overpaymentRecovery_antitone_actual {paidSupp : Amount} (hhP : Pos paidSupp) :
+    Antitone (fun suppOnActual => overpaymentRecovery paidSupp suppOnActual) := by
   intro x y hx _ hxy
   dsimp only
-  rw [incomeAdjustmentDiff_unfold, incomeAdjustmentDiff_unfold]
+  rw [overpaymentRecovery_unfold, overpaymentRecovery_unfold]
   exact excess_anti_right hhP hx hxy
 
-/-- Income adjustment difference (`OAS-18`) is zero whenever `higherSupp ≤ lowerSupp`. -/
-theorem incomeAdjustmentDiff_zero_of_le {higherSupp lowerSupp : Amount}
-    (hle : ale higherSupp lowerSupp) :
-    amountEq (incomeAdjustmentDiff higherSupp lowerSupp) (Amount.ofInt 0) = true := by
-  rw [incomeAdjustmentDiff_unfold]
+/-- Underpayment shortfall (`OAS-18-B`) is antitone in `paidSupp` (M2-075). -/
+theorem underpaymentShortfall_antitone_paid {suppOnActual : Amount} (hhP : Pos suppOnActual) :
+    Antitone (fun paidSupp => underpaymentShortfall suppOnActual paidSupp) := by
+  intro x y hx _ hxy
+  dsimp only
+  rw [underpaymentShortfall_unfold, underpaymentShortfall_unfold]
+  exact excess_anti_right hhP hx hxy
+
+/-- Overpayment recovery (`OAS-18-A`) is zero whenever `paidSupp ≤ suppOnActual`. -/
+theorem overpaymentRecovery_zero_of_le {paidSupp suppOnActual : Amount}
+    (hle : ale paidSupp suppOnActual) :
+    amountEq (overpaymentRecovery paidSupp suppOnActual) (Amount.ofInt 0) = true := by
+  rw [overpaymentRecovery_unfold]
   exact excess_eq_zero hle
 
-/-- Income adjustment difference (`OAS-18`) never exceeds `higherSupp` on non-negative inputs. -/
-theorem incomeAdjustmentDiff_le_higher {higherSupp lowerSupp : Amount}
-    (hh0 : ale (Amount.ofInt 0) higherSupp) (hl0 : ale (Amount.ofInt 0) lowerSupp) :
-    ale (incomeAdjustmentDiff higherSupp lowerSupp) higherSupp := by
-  rw [incomeAdjustmentDiff_unfold]
+/-- Underpayment shortfall (`OAS-18-B`) is zero whenever `suppOnActual ≤ paidSupp`. -/
+theorem underpaymentShortfall_zero_of_le {suppOnActual paidSupp : Amount}
+    (hle : ale suppOnActual paidSupp) :
+    amountEq (underpaymentShortfall suppOnActual paidSupp) (Amount.ofInt 0) = true := by
+  rw [underpaymentShortfall_unfold]
+  exact excess_eq_zero hle
+
+/-- Overpayment recovery (`OAS-18-A`) never exceeds `paidSupp` on non-negative inputs. -/
+theorem overpaymentRecovery_le_paid {paidSupp suppOnActual : Amount}
+    (hh0 : ale (Amount.ofInt 0) paidSupp) (hl0 : ale (Amount.ofInt 0) suppOnActual) :
+    ale (overpaymentRecovery paidSupp suppOnActual) paidSupp := by
+  rw [overpaymentRecovery_unfold]
   exact excess_le_left hh0 hl0
 
-/-- Income adjustment difference (`OAS-18`) has rate-`1` `ClawbackBound` in `lowerSupp`. -/
-theorem incomeAdjustmentDiff_clawback_lower {higherSupp : Amount} (hhP : Pos higherSupp) :
-    ClawbackBound (fun lowerSupp => incomeAdjustmentDiff higherSupp lowerSupp) (Amount.ofInt 1) := by
+/-- Underpayment shortfall (`OAS-18-B`) never exceeds `suppOnActual` on non-negative inputs. -/
+theorem underpaymentShortfall_le_actual {suppOnActual paidSupp : Amount}
+    (hh0 : ale (Amount.ofInt 0) suppOnActual) (hl0 : ale (Amount.ofInt 0) paidSupp) :
+    ale (underpaymentShortfall suppOnActual paidSupp) suppOnActual := by
+  rw [underpaymentShortfall_unfold]
+  exact excess_le_left hh0 hl0
+
+/-- Overpayment recovery (`OAS-18-A`) has rate-`1` `ClawbackBound` in `suppOnActual`. -/
+theorem overpaymentRecovery_clawback_actual {paidSupp : Amount} (hhP : Pos paidSupp) :
+    ClawbackBound (fun suppOnActual => overpaymentRecovery paidSupp suppOnActual) (Amount.ofInt 1) := by
   intro x y hx hy hxy
   dsimp only
-  rw [incomeAdjustmentDiff_unfold, incomeAdjustmentDiff_unfold]
+  rw [overpaymentRecovery_unfold, overpaymentRecovery_unfold]
+  exact clawback_excess_self_right hhP x y hx hy hxy
+
+/-- Underpayment shortfall (`OAS-18-B`) has rate-`1` `ClawbackBound` in `paidSupp`. -/
+theorem underpaymentShortfall_clawback_paid {suppOnActual : Amount} (hhP : Pos suppOnActual) :
+    ClawbackBound (fun paidSupp => underpaymentShortfall suppOnActual paidSupp) (Amount.ofInt 1) := by
+  intro x y hx hy hxy
+  dsimp only
+  rw [underpaymentShortfall_unfold, underpaymentShortfall_unfold]
   exact clawback_excess_self_right hhP x y hx hy hxy
 
 -- ============================================================================
@@ -2360,12 +2423,13 @@ theorem usesOnly_group7_coupleFloor :
 theorem usesOnly_group8_topupA :
     UsesOnly (ruleFormula rule_OAS_12_1_2_1) ["topupA"] := rfl
 
-/-- Group 9 (`higherSupp`, `lowerSupp` only): `OAS-18`. -/
+/-- Group 9 (`paidSupp`, `suppOnActual` only): `OAS-18-A`, `OAS-18-B`. -/
 theorem usesOnly_group9_incomeAdj :
-    UsesOnly (ruleFormula rule_OAS_18) ["higherSupp", "lowerSupp"] := rfl
+    UsesOnly (ruleFormula rule_OAS_18_A) ["paidSupp", "suppOnActual"] ∧
+    UsesOnly (ruleFormula rule_OAS_18_B) ["suppOnActual", "paidSupp"] := ⟨rfl, rfl⟩
 
 /-- Pairwise variable-set disjointness across all 9 M2-090 groups (confirming zero
-    cross-group variable sharing across all 25 typed formulas). -/
+    cross-group variable sharing across all 26 typed formulas). -/
 theorem usesOnly_groups_pairwise_disjoint :
     let groups : List (List String) := [
       ["empInc"],
@@ -2377,7 +2441,7 @@ theorem usesOnly_groups_pairwise_disjoint :
       ["baseSupp"],
       ["otherPension", "otherSupp", "suppIfSingle"],
       ["topupA"],
-      ["higherSupp", "lowerSupp"]
+      ["paidSupp", "suppOnActual"]
     ]
     let allVars := groups.flatten
     allVars.eraseDups.length = allVars.length := by decide
