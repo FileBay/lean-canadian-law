@@ -548,7 +548,22 @@ subparagraph inside `"read-as"` / `"remplacé par"` blocks end-to-end
 against both English and French XML for closing `"except to the extent"`
 (`"sauf dans la mesure où"`) carve-outs.
 
-### 39. An enacted disjunction between nested alternatives encoded as a sum
+### 36. An application gate omits its edge to the gated rule
+
+An `applicationGate` states that another encoded provision applies under
+specified circumstances but carries no override edge to that provision,
+leaving the rule graph disconnected from the gate it describes. Instance:
+Income Tax Act s. 112(5) (`DIV-112-5`, Finding #474), which says
+“Subsection 112(5.2) applies to the disposition of a share by a taxpayer in a
+taxation year where” but had `overrides: []` despite encoded s. 112(5.2).
+Pattern 18 concerns missing edges for provisions that replace or displace
+another provision's amounts; this pattern covers the application relation
+declared by a gate. Check: no complete mechanical form. For each
+`applicationGate`, the second reading identifies provisions named as
+applying in the operative English and French text and verifies that each
+encoded target has the corresponding override edge on the gate, quoting the
+operative words.
+### 37. An enacted disjunction between nested alternatives encoded as a sum
 
 When a statutory amount is stated as “equal to (iii) ... or (iv) ...” (or
 the French equivalent “égal : (iii) soit ... (iv) soit ...”), an encoding
@@ -570,7 +585,7 @@ operator from labels or prose such as “total of”.
 
 ## Rules layer patterns (from confirmed findings)
 
-### 36. A defined expenditure class used without its statutory qualifier
+### 38. A defined expenditure class used without its statutory qualifier
 
 A defined category in a reduction was summarized without the narrower
 qualifier attached to that category in the operative provision, making
@@ -585,7 +600,7 @@ operative statutory description, including modifiers and temporal and
 purpose limits, against the official Justice Laws XML; for s. 37(1)(e)
 verify the current-nature, preceding-year, and s. 127 SR&ED limits.
 
-### 37. Multiple statutory norms and actors collapsed into one rule
+### 39. Multiple statutory norms and actors collapsed into one rule
 
 A provision's separate operative clauses are encoded as one rule
 with a combined actor or statement, merging distinct legal effects
