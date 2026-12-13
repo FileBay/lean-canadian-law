@@ -421,3 +421,34 @@ signed provisions such as `DIV-89-1-GRIP` while preserving controls such
 as `DIV-89-8`), and structural subtrahend-cap preservation
 (`is_bounded_sub`, preserving controls such as `ITA-41-2`), verified by
 `tests/test_comparators_c3.py`.
+
+### 30. Conditional non-definition rules leaving `conditions` empty
+
+A conditional non-definition rule (`applicationGate`, `duty`,
+`exemption`, `permission`, `power`, or `prohibition`) carries
+`conditions = []` despite explicit statutory triggers (`"if"`,
+`"where"`, `"unless"`, `"lorsque"`, `"si"`), deadlines, internal
+carve-outs (`"other than..."` / `"sauf..."`), or extent limits (`"to the
+extent that..."` / `"dans la mesure où..."`) in the enacted text,
+leaving `conditions` silent while summarizing or compressing those
+prerequisites only inside `statement`. Because `quote` and
+`overrides.words` match verbatim substrings of the statutory text and
+prose rules carry no typed formulas, Layer 0 quote/override checks,
+Layer 1 accounting (`tools/accounting.py`, `tools/comparators.py`), and
+`edgeExists` combination theorems pass with zero flags. Instance:
+Income Tax Act `ss. 82`–`187` in `ita-dividends-integration` (Finding
+`#479`, Fix `fix-ita-dividends-integration-empty-conditions`), where
+`63` of `64` non-definition rules with `conditions = []` (excluding
+unconditional `DIV-187-3`, `s. 187(3)`) carried statutory conditions in
+EN `I-3.3.xml` and FR `I-3.3.xml` (`lims:pit-date="2026-06-18"`), such as
+`DIV-184-5` (`s. 184(5)`, `"If each person..."` and 30-month validity
+limit), `DIV-129-2` (`s. 129(2)`, `"where the corporation is liable or
+about to become liable..."`), and `DIV-112-5.5` (`s. 112(5.5)`,
+post-October 1994 taxation year and MTM/s. 112(5.2) branches). Check: no
+complete mechanical form without bilingual inspection (an unconditional
+rule like `s. 187(3)` legitimately has `conditions = []`);
+second-reading and lifted-coverage checks (`all_conditional_rules_lifted`)
+must verify every non-definition rule with `conditions = []` against
+both English and French XML so every trigger, temporal bound,
+carve-out, and extent limit appears in `conditions` (and typed
+`Cond` predicates where lifted).
