@@ -7632,6 +7632,111 @@ def evalCsfaLaCond (c : CsfaLaCase) : CsfaLaCond → Bool
   | .and a b => evalCsfaLaCond c a && evalCsfaLaCond c b
   | .or a b => evalCsfaLaCond c a || evalCsfaLaCond c b
 
+/-- Atomic statutory facts for `cpp-survivor-death-payment` (Canada Pension Plan,
+    `C-8`, Part II — s. 60(3)–(5), ss. 71–73, s. 74(2)(b)/(3)/(3.1), s. 75(2),
+    s. 76(2)–(3)). Zero string atoms: numeric and date thresholds live on
+    `CppSdpCase`. -/
+inductive CppSdpFact where
+  | benefitWouldHaveBeenPayableBeforeDeath
+  | applicationMadeBeforeDeath
+  | applicantHasDecisionMakingOrMinisterDirected
+  | appliedUnderS60_2Or3
+  | benefitWouldHaveBeenPayableToDeceased
+  | deceasedEntitledBeforeDeath
+  | deceasedIsS60_3ChildOrOrphan
+  | decisionMakerAppliedBeforeDeath
+  | deathBenefitApproved
+  | ministerSatisfiedNoEstate
+  | estateDidNotApplyInPrescribedTime
+  | deathBenefitBelowPrescribedAmount
+  | payeePrescribedByReg
+  | paymentMadeUnderS71_2
+  | claimByApplicantAfterPayment
+  | survivorPensionApproved
+  | subpara44_1d_iApplies
+  | subpara44_1d_iiApplies
+  | survivorWithDependentChildren
+  | survivorIsDisabled
+  | survivorPensionPayableToBeneficiary
+  | deathBeforeS73_2InForce
+  | marriedSurvivorPensionPayableBeforeInForce
+  | clpSurvivorApprovedNotOldSpouseDef
+  | divisionApprovedUnderS55_1_1b
+  | orphanBenefitApproved
+  | childOrOrphanBenefitAlreadyPayable
+  | otherContributorIsAnotherParent
+  | evidenceToTheContrary
+  | childIsDisabledContributorsChild
+  | contributorHasSurvivorAndOrphan
+  | orphanBenefitPayable
+  | childCeasesToBeDependentChild
+  | childDiesInMonth
+  | disabledChildBenefitCeasesOnContributorDeath
+  deriving DecidableEq, Repr
+
+/-- Typed case record for evaluating Canada Pension Plan (`C-8`) Part II
+    `cpp-survivor-death-payment` conditions. Numeric and date fields carry
+    exact `Nat` thresholds (zero-guarded on `<` date comparisons). -/
+structure CppSdpCase where
+  deathYyyymmdd : Nat := 0
+  childAgeAtDeath : Nat := 0
+  monthsAfterDeathApplied : Nat := 0
+  survivorAgeAtDeath : Nat := 0
+  survivorAge : Nat := 0
+  monthsRetroactive : Nat := 0
+  newCohabitationMonths : Nat := 0
+  totalBenefitContributors : Nat := 0
+  parentingTimePercent : Nat := 0
+  personAgeAtContributorDeath : Nat := 0
+  facts : List CppSdpFact := []
+  deriving DecidableEq, Repr
+
+/-- Whether an atomic `cpp-survivor-death-payment` fact holds for a case. -/
+def cppSdpFactHolds (c : CppSdpCase) (f : CppSdpFact) : Bool :=
+  c.facts.contains f
+
+/-- Typed condition language for `cpp-survivor-death-payment` (CPP `C-8`).
+    Zero string atoms. -/
+inductive CppSdpCond where
+  | hasFact : CppSdpFact → CppSdpCond
+  | deathDateAfter : Nat → CppSdpCond
+  | deathDateBefore : Nat → CppSdpCond
+  | deathDateAtLeast : Nat → CppSdpCond
+  | childAgeAtDeathBelow : Nat → CppSdpCond
+  | monthsAfterDeathAppliedAtMost : Nat → CppSdpCond
+  | survivorAgeAtDeathAtLeast : Nat → CppSdpCond
+  | survivorAgeBelow : Nat → CppSdpCond
+  | survivorAgeAtLeast : Nat → CppSdpCond
+  | monthsRetroactiveAtMost : Nat → CppSdpCond
+  | newCohabitationMonthsAtLeast : Nat → CppSdpCond
+  | totalBenefitContributorsAbove : Nat → CppSdpCond
+  | parentingTimePercentAtLeast : Nat → CppSdpCond
+  | personAgeAtContributorDeathAtLeast : Nat → CppSdpCond
+  | and : CppSdpCond → CppSdpCond → CppSdpCond
+  | or : CppSdpCond → CppSdpCond → CppSdpCond
+  | not : CppSdpCond → CppSdpCond
+  deriving DecidableEq, Repr
+
+/-- Evaluate a typed `cpp-survivor-death-payment` condition against a `CppSdpCase`. -/
+def evalCppSdpCond (c : CppSdpCase) : CppSdpCond → Bool
+  | .hasFact f => cppSdpFactHolds c f
+  | .deathDateAfter ymd => ymd < c.deathYyyymmdd
+  | .deathDateBefore ymd => 19000101 ≤ c.deathYyyymmdd && c.deathYyyymmdd < ymd
+  | .deathDateAtLeast ymd => ymd ≤ c.deathYyyymmdd
+  | .childAgeAtDeathBelow n => c.childAgeAtDeath < n
+  | .monthsAfterDeathAppliedAtMost n => c.monthsAfterDeathApplied ≤ n
+  | .survivorAgeAtDeathAtLeast n => n ≤ c.survivorAgeAtDeath
+  | .survivorAgeBelow n => c.survivorAge < n
+  | .survivorAgeAtLeast n => n ≤ c.survivorAge
+  | .monthsRetroactiveAtMost n => c.monthsRetroactive ≤ n
+  | .newCohabitationMonthsAtLeast n => n ≤ c.newCohabitationMonths
+  | .totalBenefitContributorsAbove n => n < c.totalBenefitContributors
+  | .parentingTimePercentAtLeast n => n ≤ c.parentingTimePercent
+  | .personAgeAtContributorDeathAtLeast n => n ≤ c.personAgeAtContributorDeath
+  | .and a b => evalCppSdpCond c a && evalCppSdpCond c b
+  | .or a b => evalCppSdpCond c a || evalCppSdpCond c b
+  | .not a => !evalCppSdpCond c a
+
 /-- One hand-encoded rule. `provision` is the designation of
     the provision encoded (for example `"25(3)"`); `sectionLabel` is
     its section label in the structural layer (for example
@@ -7732,6 +7837,7 @@ structure Rule where
   claimProofCond : Option ClaimProofCond := none
   ccMaidCond : Option CcMaidCond := none
   csfaLaCond : Option CsfaLaCond := none
+  cppSdpCond : Option CppSdpCond := none
   deriving DecidableEq, Repr
 
 /-- Evaluate a rule's typed `ogrCond` against an `OgrCase`; returns `false`
@@ -7896,6 +8002,13 @@ def evalRuleCcMaidCond (r : Rule) (c : CcMaidCase) : Bool :=
 def evalRuleCsfaLaCond (r : Rule) (c : CsfaLaCase) : Bool :=
   match r.csfaLaCond with
   | some k => evalCsfaLaCond c k
+  | none => false
+
+/-- Evaluate a rule's typed `cppSdpCond` against a `CppSdpCase`; returns `false`
+    when the rule has no lifted `cppSdpCond`. -/
+def evalRuleCppSdpCond (r : Rule) (c : CppSdpCase) : Bool :=
+  match r.cppSdpCond with
+  | some k => evalCppSdpCond c k
   | none => false
 
 end CaLaw.Rules

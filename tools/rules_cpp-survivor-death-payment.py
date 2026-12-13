@@ -821,6 +821,259 @@ def lean_str(s):
     return '"' + s.replace("\\", "\\\\").replace('"', '\\"') + '"'
 
 
+CPPSDP_FACTS = {
+    "benefitWouldHaveBeenPayableBeforeDeath",
+    "applicationMadeBeforeDeath",
+    "applicantHasDecisionMakingOrMinisterDirected",
+    "appliedUnderS60_2Or3",
+    "benefitWouldHaveBeenPayableToDeceased",
+    "deceasedEntitledBeforeDeath",
+    "deceasedIsS60_3ChildOrOrphan",
+    "decisionMakerAppliedBeforeDeath",
+    "deathBenefitApproved",
+    "ministerSatisfiedNoEstate",
+    "estateDidNotApplyInPrescribedTime",
+    "deathBenefitBelowPrescribedAmount",
+    "payeePrescribedByReg",
+    "paymentMadeUnderS71_2",
+    "claimByApplicantAfterPayment",
+    "survivorPensionApproved",
+    "subpara44_1d_iApplies",
+    "subpara44_1d_iiApplies",
+    "survivorWithDependentChildren",
+    "survivorIsDisabled",
+    "survivorPensionPayableToBeneficiary",
+    "deathBeforeS73_2InForce",
+    "marriedSurvivorPensionPayableBeforeInForce",
+    "clpSurvivorApprovedNotOldSpouseDef",
+    "divisionApprovedUnderS55_1_1b",
+    "orphanBenefitApproved",
+    "childOrOrphanBenefitAlreadyPayable",
+    "otherContributorIsAnotherParent",
+    "evidenceToTheContrary",
+    "childIsDisabledContributorsChild",
+    "contributorHasSurvivorAndOrphan",
+    "orphanBenefitPayable",
+    "childCeasesToBeDependentChild",
+    "childDiesInMonth",
+    "disabledChildBenefitCeasesOnContributorDeath",
+}
+
+
+def sf(x):
+    return {"hasFact": x}
+
+
+def sand(a, b):
+    return {"and": [a, b]}
+
+
+def sor(a, b):
+    return {"or": [a, b]}
+
+
+def snot(a):
+    return {"not": a}
+
+
+def sall(*xs):
+    res = xs[0]
+    for x in xs[1:]:
+        res = sand(res, x)
+    return res
+
+
+def sany(*xs):
+    res = xs[0]
+    for x in xs[1:]:
+        res = sor(res, x)
+    return res
+
+
+# Stage 4a typed CppSdpCond predicates for all 18 conditional rules (0 string atoms).
+CPPSDP_CONDS = {
+    "CPP-60-3": sall(
+        sf("benefitWouldHaveBeenPayableBeforeDeath"),
+        {"deathDateAfter": 19771231},
+        {"childAgeAtDeathBelow": 18},
+        snot(sf("applicationMadeBeforeDeath")),
+        {"monthsAfterDeathAppliedAtMost": 12},
+        sf("applicantHasDecisionMakingOrMinisterDirected"),
+    ),
+    "CPP-60-4": sand(sf("appliedUnderS60_2Or3"), sf("benefitWouldHaveBeenPayableToDeceased")),
+    "CPP-60-5-A": sand(sf("appliedUnderS60_2Or3"), sf("deceasedEntitledBeforeDeath")),
+    "CPP-60-5-B": sall(
+        sf("appliedUnderS60_2Or3"),
+        sf("deceasedIsS60_3ChildOrOrphan"),
+        snot(sf("decisionMakerAppliedBeforeDeath")),
+    ),
+    "CPP-71-1": sf("deathBenefitApproved"),
+    "CPP-71-2": sall(
+        sf("deathBenefitApproved"),
+        sf("payeePrescribedByReg"),
+        sany(
+            sf("ministerSatisfiedNoEstate"),
+            sf("estateDidNotApplyInPrescribedTime"),
+            sand({"deathDateBefore": 20190101}, sf("deathBenefitBelowPrescribedAmount")),
+        ),
+    ),
+    "CPP-71-3": sand(sf("paymentMadeUnderS71_2"), sf("claimByApplicantAfterPayment")),
+    "CPP-72-A": sall(
+        sf("survivorPensionApproved"),
+        sf("subpara44_1d_iApplies"),
+        {"monthsRetroactiveAtMost": 12},
+        sany(
+            {"survivorAgeAtDeathAtLeast": 35},
+            sf("survivorWithDependentChildren"),
+            sand({"survivorAgeBelow": 65}, sf("survivorIsDisabled")),
+            {"survivorAgeAtLeast": 65},
+        ),
+    ),
+    "CPP-72-B": sall(
+        sf("survivorPensionApproved"),
+        sf("subpara44_1d_iiApplies"),
+        {"monthsRetroactiveAtMost": 12},
+    ),
+    "CPP-73-1": sf("survivorPensionPayableToBeneficiary"),
+    "CPP-73-2": sall(
+        {"deathDateAtLeast": 19980101},
+        sf("deathBeforeS73_2InForce"),
+        sf("marriedSurvivorPensionPayableBeforeInForce"),
+        sf("clpSurvivorApprovedNotOldSpouseDef"),
+    ),
+    "CPP-73-3": sand(
+        sf("divisionApprovedUnderS55_1_1b"),
+        snot({"newCohabitationMonthsAtLeast": 12}),
+    ),
+    "CPP-74-2-B": sand(sf("orphanBenefitApproved"), {"monthsRetroactiveAtMost": 12}),
+    "CPP-74-3": sand(
+        sf("childOrOrphanBenefitAlreadyPayable"),
+        sor(snot(sf("otherContributorIsAnotherParent")), {"totalBenefitContributorsAbove": 2}),
+    ),
+    "CPP-75-2-A": sall(
+        snot(sf("evidenceToTheContrary")),
+        sf("childIsDisabledContributorsChild"),
+        {"parentingTimePercentAtLeast": 20},
+    ),
+    "CPP-75-2-B": sall(
+        snot(sf("evidenceToTheContrary")),
+        sf("contributorHasSurvivorAndOrphan"),
+        {"parentingTimePercentAtLeast": 20},
+    ),
+    "CPP-76-2": sand(
+        sf("orphanBenefitPayable"),
+        sor(sf("childCeasesToBeDependentChild"), sf("childDiesInMonth")),
+    ),
+    "CPP-76-3": sand(
+        sf("disabledChildBenefitCeasesOnContributorDeath"),
+        {"personAgeAtContributorDeathAtLeast": 18},
+    ),
+}
+
+COND_CASES = [
+    # s. 60(3)-(5) late application for deceased child/orphan
+    ("cond_cppsdp_60_3_valid", "evalRuleCppSdpCond rule_CPP_60_3 { deathYyyymmdd := 19780101, childAgeAtDeath := 17, monthsAfterDeathApplied := 12, facts := [.benefitWouldHaveBeenPayableBeforeDeath, .applicantHasDecisionMakingOrMinisterDirected] } = true"),
+    ("cond_cppsdp_60_3_death_1977_false", "evalRuleCppSdpCond rule_CPP_60_3 { deathYyyymmdd := 19771231, childAgeAtDeath := 17, monthsAfterDeathApplied := 12, facts := [.benefitWouldHaveBeenPayableBeforeDeath, .applicantHasDecisionMakingOrMinisterDirected] } = false"),
+    ("cond_cppsdp_60_3_age_18_false", "evalRuleCppSdpCond rule_CPP_60_3 { deathYyyymmdd := 20250101, childAgeAtDeath := 18, monthsAfterDeathApplied := 6, facts := [.benefitWouldHaveBeenPayableBeforeDeath, .applicantHasDecisionMakingOrMinisterDirected] } = false"),
+    ("cond_cppsdp_60_3_month_13_late_false", "evalRuleCppSdpCond rule_CPP_60_3 { deathYyyymmdd := 20250101, childAgeAtDeath := 10, monthsAfterDeathApplied := 13, facts := [.benefitWouldHaveBeenPayableBeforeDeath, .applicantHasDecisionMakingOrMinisterDirected] } = false"),
+    ("cond_cppsdp_60_3_prior_app_false", "evalRuleCppSdpCond rule_CPP_60_3 { deathYyyymmdd := 20250101, childAgeAtDeath := 10, monthsAfterDeathApplied := 6, facts := [.benefitWouldHaveBeenPayableBeforeDeath, .applicationMadeBeforeDeath, .applicantHasDecisionMakingOrMinisterDirected] } = false"),
+    ("cond_cppsdp_60_4_true", "evalRuleCppSdpCond rule_CPP_60_4 { facts := [.appliedUnderS60_2Or3, .benefitWouldHaveBeenPayableToDeceased] } = true"),
+    ("cond_cppsdp_60_4_false", "evalRuleCppSdpCond rule_CPP_60_4 { facts := [.appliedUnderS60_2Or3] } = false"),
+    ("cond_cppsdp_60_5a_true", "evalRuleCppSdpCond rule_CPP_60_5_A { facts := [.appliedUnderS60_2Or3, .deceasedEntitledBeforeDeath] } = true"),
+    ("cond_cppsdp_60_5a_false", "evalRuleCppSdpCond rule_CPP_60_5_A { facts := [.appliedUnderS60_2Or3] } = false"),
+    ("cond_cppsdp_60_5b_true", "evalRuleCppSdpCond rule_CPP_60_5_B { facts := [.appliedUnderS60_2Or3, .deceasedIsS60_3ChildOrOrphan] } = true"),
+    ("cond_cppsdp_60_5b_applied_before_false", "evalRuleCppSdpCond rule_CPP_60_5_B { facts := [.appliedUnderS60_2Or3, .deceasedIsS60_3ChildOrOrphan, .decisionMakerAppliedBeforeDeath] } = false"),
+    # s. 71 death benefit payment
+    ("cond_cppsdp_71_1_true", "evalRuleCppSdpCond rule_CPP_71_1 { facts := [.deathBenefitApproved] } = true"),
+    ("cond_cppsdp_71_1_false", "evalRuleCppSdpCond rule_CPP_71_1 {} = false"),
+    ("cond_cppsdp_71_2_no_estate_true", "evalRuleCppSdpCond rule_CPP_71_2 { facts := [.deathBenefitApproved, .payeePrescribedByReg, .ministerSatisfiedNoEstate] } = true"),
+    ("cond_cppsdp_71_2_estate_late_true", "evalRuleCppSdpCond rule_CPP_71_2 { facts := [.deathBenefitApproved, .payeePrescribedByReg, .estateDidNotApplyInPrescribedTime] } = true"),
+    ("cond_cppsdp_71_2_pre2019_low_amt_true", "evalRuleCppSdpCond rule_CPP_71_2 { deathYyyymmdd := 20181231, facts := [.deathBenefitApproved, .payeePrescribedByReg, .deathBenefitBelowPrescribedAmount] } = true"),
+    ("cond_cppsdp_71_2_2019_low_amt_false", "evalRuleCppSdpCond rule_CPP_71_2 { deathYyyymmdd := 20190101, facts := [.deathBenefitApproved, .payeePrescribedByReg, .deathBenefitBelowPrescribedAmount] } = false"),
+    ("cond_cppsdp_71_3_true", "evalRuleCppSdpCond rule_CPP_71_3 { facts := [.paymentMadeUnderS71_2, .claimByApplicantAfterPayment] } = true"),
+    ("cond_cppsdp_71_3_false", "evalRuleCppSdpCond rule_CPP_71_3 { facts := [.paymentMadeUnderS71_2] } = false"),
+    # s. 72 survivor's pension commencement
+    ("cond_cppsdp_72_a_age35_at_death_true", "evalRuleCppSdpCond rule_CPP_72_A { survivorAgeAtDeath := 35, monthsRetroactive := 12, facts := [.survivorPensionApproved, .subpara44_1d_iApplies] } = true"),
+    ("cond_cppsdp_72_a_dep_children_true", "evalRuleCppSdpCond rule_CPP_72_A { survivorAgeAtDeath := 30, monthsRetroactive := 6, facts := [.survivorPensionApproved, .subpara44_1d_iApplies, .survivorWithDependentChildren] } = true"),
+    ("cond_cppsdp_72_a_disabled_under65_true", "evalRuleCppSdpCond rule_CPP_72_A { survivorAgeAtDeath := 30, survivorAge := 64, monthsRetroactive := 6, facts := [.survivorPensionApproved, .subpara44_1d_iApplies, .survivorIsDisabled] } = true"),
+    ("cond_cppsdp_72_a_age65_true", "evalRuleCppSdpCond rule_CPP_72_A { survivorAgeAtDeath := 30, survivorAge := 65, monthsRetroactive := 0, facts := [.survivorPensionApproved, .subpara44_1d_iApplies] } = true"),
+    ("cond_cppsdp_72_a_under35_healthy_under65_false", "evalRuleCppSdpCond rule_CPP_72_A { survivorAgeAtDeath := 34, survivorAge := 64, monthsRetroactive := 0, facts := [.survivorPensionApproved, .subpara44_1d_iApplies] } = false"),
+    ("cond_cppsdp_72_a_retro_13m_false", "evalRuleCppSdpCond rule_CPP_72_A { survivorAgeAtDeath := 40, monthsRetroactive := 13, facts := [.survivorPensionApproved, .subpara44_1d_iApplies] } = false"),
+    ("cond_cppsdp_72_b_true", "evalRuleCppSdpCond rule_CPP_72_B { monthsRetroactive := 12, facts := [.survivorPensionApproved, .subpara44_1d_iiApplies] } = true"),
+    ("cond_cppsdp_72_b_retro_13m_false", "evalRuleCppSdpCond rule_CPP_72_B { monthsRetroactive := 13, facts := [.survivorPensionApproved, .subpara44_1d_iiApplies] } = false"),
+    # s. 73 survivor's pension continuation, saving & credit-split cutoff
+    ("cond_cppsdp_73_1_true", "evalRuleCppSdpCond rule_CPP_73_1 { facts := [.survivorPensionPayableToBeneficiary] } = true"),
+    ("cond_cppsdp_73_1_false", "evalRuleCppSdpCond rule_CPP_73_1 {} = false"),
+    ("cond_cppsdp_73_2_1998_true", "evalRuleCppSdpCond rule_CPP_73_2 { deathYyyymmdd := 19980101, facts := [.deathBeforeS73_2InForce, .marriedSurvivorPensionPayableBeforeInForce, .clpSurvivorApprovedNotOldSpouseDef] } = true"),
+    ("cond_cppsdp_73_2_1997_false", "evalRuleCppSdpCond rule_CPP_73_2 { deathYyyymmdd := 19971231, facts := [.deathBeforeS73_2InForce, .marriedSurvivorPensionPayableBeforeInForce, .clpSurvivorApprovedNotOldSpouseDef] } = false"),
+    ("cond_cppsdp_73_3_11m_cohab_true", "evalRuleCppSdpCond rule_CPP_73_3 { newCohabitationMonths := 11, facts := [.divisionApprovedUnderS55_1_1b] } = true"),
+    ("cond_cppsdp_73_3_12m_cohab_false", "evalRuleCppSdpCond rule_CPP_73_3 { newCohabitationMonths := 12, facts := [.divisionApprovedUnderS55_1_1b] } = false"),
+    # s. 74 orphan's benefit start & 2-contributor cap
+    ("cond_cppsdp_74_2b_true", "evalRuleCppSdpCond rule_CPP_74_2_B { monthsRetroactive := 12, facts := [.orphanBenefitApproved] } = true"),
+    ("cond_cppsdp_74_2b_retro_13m_false", "evalRuleCppSdpCond rule_CPP_74_2_B { monthsRetroactive := 13, facts := [.orphanBenefitApproved] } = false"),
+    ("cond_cppsdp_74_3_non_parent_barred", "evalRuleCppSdpCond rule_CPP_74_3 { totalBenefitContributors := 2, facts := [.childOrOrphanBenefitAlreadyPayable] } = true"),
+    ("cond_cppsdp_74_3_third_contributor_barred", "evalRuleCppSdpCond rule_CPP_74_3 { totalBenefitContributors := 3, facts := [.childOrOrphanBenefitAlreadyPayable, .otherContributorIsAnotherParent] } = true"),
+    ("cond_cppsdp_74_3_two_parents_allowed", "evalRuleCppSdpCond rule_CPP_74_3 { totalBenefitContributors := 2, facts := [.childOrOrphanBenefitAlreadyPayable, .otherContributorIsAnotherParent] } = false"),
+    # s. 75(2) 20% parenting-time presumption
+    ("cond_cppsdp_75_2a_20pct_true", "evalRuleCppSdpCond rule_CPP_75_2_A { parentingTimePercent := 20, facts := [.childIsDisabledContributorsChild] } = true"),
+    ("cond_cppsdp_75_2a_19pct_false", "evalRuleCppSdpCond rule_CPP_75_2_A { parentingTimePercent := 19, facts := [.childIsDisabledContributorsChild] } = false"),
+    ("cond_cppsdp_75_2a_contrary_evidence_false", "evalRuleCppSdpCond rule_CPP_75_2_A { parentingTimePercent := 50, facts := [.childIsDisabledContributorsChild, .evidenceToTheContrary] } = false"),
+    ("cond_cppsdp_75_2b_20pct_true", "evalRuleCppSdpCond rule_CPP_75_2_B { parentingTimePercent := 20, facts := [.contributorHasSurvivorAndOrphan] } = true"),
+    ("cond_cppsdp_75_2b_19pct_false", "evalRuleCppSdpCond rule_CPP_75_2_B { parentingTimePercent := 19, facts := [.contributorHasSurvivorAndOrphan] } = false"),
+    # s. 76(2)-(3) orphan's benefit end & deemed application at age 18
+    ("cond_cppsdp_76_2_ceases_dep_true", "evalRuleCppSdpCond rule_CPP_76_2 { facts := [.orphanBenefitPayable, .childCeasesToBeDependentChild] } = true"),
+    ("cond_cppsdp_76_2_dies_true", "evalRuleCppSdpCond rule_CPP_76_2 { facts := [.orphanBenefitPayable, .childDiesInMonth] } = true"),
+    ("cond_cppsdp_76_2_continues_false", "evalRuleCppSdpCond rule_CPP_76_2 { facts := [.orphanBenefitPayable] } = false"),
+    ("cond_cppsdp_76_3_age18_true", "evalRuleCppSdpCond rule_CPP_76_3 { personAgeAtContributorDeath := 18, facts := [.disabledChildBenefitCeasesOnContributorDeath] } = true"),
+    ("cond_cppsdp_76_3_age17_false", "evalRuleCppSdpCond rule_CPP_76_3 { personAgeAtContributorDeath := 17, facts := [.disabledChildBenefitCeasesOnContributorDeath] } = false"),
+]
+
+
+def render_cppsdp_cond(c):
+    (k, v), = c.items()
+    if k == "hasFact":
+        return f"CppSdpCond.hasFact .{v}"
+    if k in ("deathDateAfter", "deathDateBefore", "deathDateAtLeast",
+             "childAgeAtDeathBelow", "monthsAfterDeathAppliedAtMost",
+             "survivorAgeAtDeathAtLeast", "survivorAgeBelow", "survivorAgeAtLeast",
+             "monthsRetroactiveAtMost", "newCohabitationMonthsAtLeast",
+             "totalBenefitContributorsAbove", "parentingTimePercentAtLeast",
+             "personAgeAtContributorDeathAtLeast"):
+        return f"CppSdpCond.{k} {v}"
+    if k == "not":
+        return f"CppSdpCond.not ({render_cppsdp_cond(v)})"
+    a, b = v
+    return f"CppSdpCond.{k} ({render_cppsdp_cond(a)}) ({render_cppsdp_cond(b)})"
+
+
+def check_cppsdp_cond(c, rid, failures):
+    if not isinstance(c, dict) or len(c) != 1:
+        failures.append(f"{rid}: malformed cppSdpCond node {c!r}")
+        return
+    (k, v), = c.items()
+    if k == "hasFact":
+        if v not in CPPSDP_FACTS:
+            failures.append(f"{rid}: unknown CppSdpFact {v!r}")
+    elif k in ("deathDateAfter", "deathDateBefore", "deathDateAtLeast",
+               "childAgeAtDeathBelow", "monthsAfterDeathAppliedAtMost",
+               "survivorAgeAtDeathAtLeast", "survivorAgeBelow", "survivorAgeAtLeast",
+               "monthsRetroactiveAtMost", "newCohabitationMonthsAtLeast",
+               "totalBenefitContributorsAbove", "parentingTimePercentAtLeast",
+               "personAgeAtContributorDeathAtLeast"):
+        if not isinstance(v, int) or isinstance(v, bool) or v < 0:
+            failures.append(f"{rid}: bad numeric bound for {k}: {v!r}")
+    elif k == "not":
+        check_cppsdp_cond(v, rid, failures)
+    elif k in ("and", "or"):
+        if not isinstance(v, list) or len(v) != 2:
+            failures.append(f"{rid}: malformed {k} {v!r}")
+            return
+        check_cppsdp_cond(v[0], rid, failures)
+        check_cppsdp_cond(v[1], rid, failures)
+    else:
+        failures.append(f"{rid}: unknown cppSdpCond node {k!r}")
+
+
 def render(rules, labels, definition_ids, path):
     lines = []
     lines.append(
@@ -884,7 +1137,13 @@ def render(rules, labels, definition_ids, path):
         )
         lines.append(f"    amounts := [{amts}],")
         links = ", ".join(lean_str(x) for x in r["defLinks"])
-        lines.append(f"    defLinks := [{links}] }}")
+        if r.get("cppSdpCond") is not None:
+            lines.append(f"    defLinks := [{links}],")
+            lines.append(
+                f"    cppSdpCond := some ({render_cppsdp_cond(r['cppSdpCond'])}) }}"
+            )
+        else:
+            lines.append(f"    defLinks := [{links}] }}")
         lines.append("")
     lines.append(f"def rules : List Rule := [{', '.join(names)}]")
     lines.append("")
@@ -915,6 +1174,13 @@ def render(rules, labels, definition_ids, path):
         )
     lines.append("")
     for name, stmt in GOLDEN:
+        lines.append(f"theorem {name} : {stmt} := by decide")
+    lines.append("")
+    lines.append(
+        "theorem all_conditional_rules_lifted : "
+        "rules.all (fun r => r.conditions.isEmpty || r.cppSdpCond.isSome) = true := by decide"
+    )
+    for name, stmt in COND_CASES:
         lines.append(f"theorem {name} : {stmt} := by decide")
     lines.append("")
     lines.append("end CaLaw.Rules.CppSurvivorDeathPayment")
@@ -993,6 +1259,14 @@ def main():
                     f"{r['id']}: amount {a[0]!r} ({a[1]}/{a[2]}) is not "
                     f"printed in the quote as {printed!r}"
                 )
+        sc = CPPSDP_CONDS.get(r["id"])
+        r["cppSdpCond"] = sc
+        if sc is not None:
+            check_cppsdp_cond(sc, r["id"], failures)
+        elif r["conditions"]:
+            failures.append(
+                f"{r['id']}: conditional rule missing cppSdpCond"
+            )
     os.makedirs(os.path.dirname(SLICE), exist_ok=True)
     render(rules, labels, definition_ids, SLICE)
     with open(JSON_OUT, "w", encoding="utf-8") as f:
@@ -1002,11 +1276,13 @@ def main():
         1 for r in rules for o in r["overrides"] if o["targetEncoded"]
     )
     unencoded_edges = total_edges - encoded_edges
+    lifted = sum(1 for r in rules if r.get("cppSdpCond") is not None)
     print(
         f"{CHAPTER} cpp-survivor-death-payment: {len(rules)} rules, "
         f"{total_edges} override edges ({encoded_edges} encoded, "
         f"{unencoded_edges} unencoded), "
         f"{sum(len(r['defLinks']) for r in rules)} definition links, "
+        f"{lifted} lifted conditions ({len(COND_CASES)} cond cases + coverage theorem), "
         f"rendered CppSurvivorDeathPayment.lean"
     )
     if failures:
@@ -1015,7 +1291,7 @@ def main():
             print(" -", x)
         sys.exit(1)
     print(
-        "all quote, override-words, section, and defLink checks pass"
+        "all quote, override-words, section, defLink, and cppSdpCond checks pass"
     )
 
 
