@@ -383,6 +383,21 @@
             "Provisions outside the closure: s. 122.6 (outside the two encoded definitions), s. 252(2)(a), s. 117.1, s. 150, s. 164",
             "Versions after the pinned Justice Canada XML date (lims:pit-date 2026-06-18, lims:current-date 2026-10-29)"
           ]
+        },
+        {
+          "layer": "second-reading",
+          "who": "@muzammilrahimi (Anthropic Claude Fable 5.2)",
+          "model": "claude-fable-5-2",
+          "date": "2026-12-11",
+          "sourceVersion": "Justice Canada laws-lois-xml snapshot 855cdfc65207a6906c414e09a77d7f93267c5356 (Income Tax Act, I-3.3, EN and FR; lims:pit-date 2026-06-18)",
+          "scope": "51 of 51 rules, 408 of 408 fields (kind, actor, statement, conditions, amounts, formula, overrides, defLinks), each non-ok verdict mechanically anchored to a verbatim substring of the official EN or FR XML packet",
+          "found": "51 rules (29 all-eight-fields ok), 408 fields: 385 ok, 0 wrong, 0 missing, 23 contestable. Contestable: kind 20, statement 1, conditions 1, overrides 1. Bilingual: agree: 21, diverge-shared-meaning: 30.",
+          "artifact": "verifications/ita-gst-credit/claude-fable-5-2-2026-12-11.md and verifications/ita-gst-credit/claude-fable-5-2-2026-12-11.json",
+          "notChecked": [
+            "External Income Tax Act sections outside ss. 122.5, 122.6, and 252(1) and Income Tax Regulations.",
+            "Lean 4 property proofs in CaLaw/Rules/GstHstCreditProperties.lean (verified separately by the Lean kernel).",
+            "Rules were not modified by this verification run."
+          ]
         }
       ],
       "dependsOn": [],
