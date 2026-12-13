@@ -880,7 +880,8 @@ def rule_DIV_89_1_EEDD_C : Rule :=
     quote := "an amount equal to the amount of the eligible dividend, if it is reasonable to consider that the eligible dividend was paid in a transaction, or as part of a series of transactions, one of the main purposes of which was to artificially maintain or increase the corporation’s general rate income pool, or to artificially maintain or decrease the corporation’s low rate income pool;",
     formula := none,
     amounts := [],
-    defLinks := ["DIV-89-1-ELIG-DIV", "DIV-248-CORPORATION", "DIV-89-1-GRIP", "DIV-89-1-LRIP"] }
+    defLinks := ["DIV-89-1-ELIG-DIV", "DIV-248-CORPORATION", "DIV-89-1-GRIP", "DIV-89-1-LRIP"],
+    itaDivCond := some (ItaDivCond.fact .paraCAntiAvoidanceApplies) }
 
 def rule_DIV_89_1_GRF : Rule :=
   { id := "DIV-89-1-GRF",
@@ -2422,7 +2423,7 @@ def rule_DIV_112_3_2 : Rule :=
     sectionLabel := "112",
     kind := .definition,
     actor := "trust (other than a mutual fund trust)",
-    statement := "Subject to subsections 112(5.5) and (5.6), the loss of a trust (other than a mutual fund trust) on disposing of a capital property share is reduced by (a) the amount, if any, by which non-excluded s. 83(2) capital dividends (capped at the loss determined without reference to s. 112(3.2) minus taxable dividends on the share (A) received by the trust, (B) designated under s. 104(19) to a non-trust individual beneficiary, or (C) qualified dividends designated under s. 104(19) to a corporate, partnership or trust beneficiary where the trust establishes that (I) it owned the share throughout the 365-day period ending immediately before the disposition and (II) the dividend was received while the trust, the beneficiary and persons not dealing at arm's length with the beneficiary owned in total less than 5% of the issued shares of any class of the payer corporation) exceed, if the trust is an individual's graduated rate estate, the share was acquired as a consequence of the individual's death, and the disposition occurs during the trust's first 3 taxation years, 1/2 of the lesser of the loss and the individual's capital gain on death, plus (b) taxable dividends or LICDs designated under s. 104(19)/(20) to a corporate, partnership or trust beneficiary.",
+    statement := "Subject to subsections 112(5.5) and (5.6), the loss of a trust (other than a mutual fund trust) on disposing of a capital property share is reduced by (a) the amount, if any, by which non-excluded s. 83(2) capital dividends (capped at the loss determined without reference to s. 112(3.2) minus taxable dividends on the share (A) received by the trust, (B) designated under s. 104(19) to a non-trust individual beneficiary, or (C) qualified dividends designated under s. 104(19) to a corporate, partnership or trust beneficiary where the trust establishes that (I) it owned the share throughout the 365-day period ending immediately before the disposition and (II) the dividend was received while the trust, the beneficiary and persons not dealing at arm's length with the beneficiary owned in total less than 5% of the issued shares of any class of the payer corporation) exceed, if the trust is an individual's graduated rate estate, the share was acquired as a consequence of the individual's death, and the disposition occurs during the trust's first 3 taxation years, 1/2 of the lesser of the loss and the individual's capital gain on death, plus (b) taxable dividends designated under s. 104(19) and life insurance capital dividends designated under s. 104(20) to a corporate, partnership or trust beneficiary.",
     conditions := ["applies to a trust (other than a mutual fund trust) disposing of a share that is capital property of the trust", "GRE 50% cushion requires three cumulative conditions: (1) graduated rate estate, (2) share acquired as a consequence of the individual's death, and (3) disposition during the trust's first 3 taxation years", "clause (a)(ii)(C) qualified-dividend carve-out requires BOTH cumulative tests established by the trust: (I) share owned throughout the 365-day period ending immediately before the disposition AND (II) strict aggregate ownership ('less than 5%' / 'moins de 5 %', unlike 'not more than 5%' in s. 112(3.01)/(3.31)) by the trust, the beneficiary, and persons not dealing at arm's length with the beneficiary"],
     overrides := [
       { kind := .subjectTo, target := "112(5.5)", targetEncoded := true, words := "Subject to subsections 112(5.5) and 112(5.6),", note := "disapplied for MTM shares / s. 112(5.2)" },
@@ -3149,7 +3150,7 @@ def rule_DIV_129_4_ERDTOH : Rule :=
     sectionLabel := "129",
     kind := .definition,
     actor := "the Act",
-    statement := "In section 129, 'eligible refundable dividend tax on hand' of a particular corporation at the end of a taxation year means the amount, if any, by which the total of (a) Part IV taxes payable for the year on (i) eligible dividends received in the year from non-connected corporations (within s. 186(4), on the assumption that the other corporation is at that time a payer corporation), (ii) taxable dividends received in the year from connected corporations to the extent that such dividends caused a dividend refund to those corporations from their ERDTOH, and (iii) eligible dividends received by the particular corporation in a taxation year that began after 2018 from connected payer corporations to the extent that such dividends caused a dividend refund from the payer's RDTOH at the end of its first taxation year ending after 2018 and are not otherwise included in determining the particular corporation's ERDTOH, plus (b) prior-year-end ERDTOH (if private at prior year-end) exceeds (c) prior-year dividend refunds from ERDTOH under s. 129(1)(a)(i) and (1)(a)(ii)(B).",
+    statement := "In section 129, 'eligible refundable dividend tax on hand' of a particular corporation at the end of a taxation year means the amount, if any, by which the total of (a) Part IV taxes payable for the year in respect of (i) eligible dividends received in the year from non-connected corporations (within s. 186(4), on the assumption that the other corporation is at that time a payer corporation), (ii) taxable dividends received in the year from connected corporations to the extent that such dividends caused a dividend refund to those corporations from their ERDTOH, and (iii) eligible dividends received by the particular corporation in a taxation year that began after 2018 from connected payer corporations to the extent that such dividends caused a dividend refund from the payer's RDTOH at the end of its first taxation year ending after 2018 and are not otherwise included in determining the particular corporation's ERDTOH, plus (b) prior-year-end ERDTOH (if private at prior year-end) exceeds (c) prior-year dividend refunds from ERDTOH under s. 129(1)(a)(i) and (1)(a)(ii)(B).",
     conditions := ["partIvErtdohTaxes = paragraph (a) total (subject to s. 129(4.2) loss allocation when s. 129(4.1) applies)", "prevErtdoh = 0 unless the corporation was a private corporation at the end of its preceding taxation year", "subparagraphs (a)(ii) and (a)(iii) apply proportionally 'to the extent that' ('dans la mesure où') the dividend caused a dividend refund from the payer's ERDTOH or transitional RDTOH; subparagraph (a)(iii) requires receipt in a taxation year of the particular corporation that began after 2018"],
     overrides := [
       { kind := .exception, target := "186(4)", targetEncoded := true, words := "on the assumption that the other corporation is at that time a payer corporation", note := "counterfactual assumption applying s. 186(4) connectedness test in paragraph (a)(i)" },
@@ -3491,7 +3492,8 @@ def rule_DIV_186_6 : Rule :=
     quote := "all amounts received in a fiscal period by a partnership as, on account or in lieu of payment of, or in satisfaction of, taxable dividends shall be deemed to have been received by each member of the partnership",
     formula := none,
     amounts := [],
-    defLinks := ["DIV-89-1-TAXABLE-DIV", "DIV-248-SHARE", "DIV-248-CORPORATION", "DIV-248-PROPERTY", "DIV-248-DIVIDEND"] }
+    defLinks := ["DIV-89-1-TAXABLE-DIV", "DIV-248-SHARE", "DIV-248-CORPORATION", "DIV-248-PROPERTY", "DIV-248-DIVIDEND"],
+    itaDivCond := some (ItaDivCond.fact .taxpayerIsPartnership) }
 
 def rule_DIV_186_7 : Rule :=
   { id := "DIV-186-7",
@@ -3794,6 +3796,8 @@ theorem cond_div_89_1_eedd_a_neg_2 : evalRuleItaDivCond rule_DIV_89_1_EEDD_A { f
 theorem cond_div_89_1_eedd_b_pos_1 : evalRuleItaDivCond rule_DIV_89_1_EEDD_B {} = true := by decide
 theorem cond_div_89_1_eedd_b_neg_1 : evalRuleItaDivCond rule_DIV_89_1_EEDD_B { facts := [.isCcpcOrDepositInsuranceCorp] } = false := by decide
 theorem cond_div_89_1_eedd_b_neg_2 : evalRuleItaDivCond rule_DIV_89_1_EEDD_B { facts := [.paraCAntiAvoidanceApplies] } = false := by decide
+theorem cond_div_89_1_eedd_c_pos_1 : evalRuleItaDivCond rule_DIV_89_1_EEDD_C { facts := [.paraCAntiAvoidanceApplies] } = true := by decide
+theorem cond_div_89_1_eedd_c_neg_1 : evalRuleItaDivCond rule_DIV_89_1_EEDD_C {} = false := by decide
 theorem cond_div_89_1_grip_pos_1 : evalRuleItaDivCond rule_DIV_89_1_GRIP { facts := [.isCcpcOrDepositInsuranceCorp, .isTaxableCanadianCorp] } = true := by decide
 theorem cond_div_89_1_grip_neg_1 : evalRuleItaDivCond rule_DIV_89_1_GRIP { facts := [.isCcpcOrDepositInsuranceCorp] } = false := by decide
 theorem cond_div_89_1_grip_neg_2 : evalRuleItaDivCond rule_DIV_89_1_GRIP { facts := [.isTaxableCanadianCorp] } = false := by decide
@@ -3925,6 +3929,8 @@ theorem cond_div_129_4_2_pos_1 : evalRuleItaDivCond rule_DIV_129_4_2 { facts := 
 theorem cond_div_129_4_2_neg_1 : evalRuleItaDivCond rule_DIV_129_4_2 {} = false := by decide
 theorem cond_div_186_1_pos_1 : evalRuleItaDivCond rule_DIV_186_1 { facts := [.isPrivateOrSubjectCorpInYear] } = true := by decide
 theorem cond_div_186_1_neg_1 : evalRuleItaDivCond rule_DIV_186_1 {} = false := by decide
+theorem cond_div_186_6_pos_1 : evalRuleItaDivCond rule_DIV_186_6 { facts := [.taxpayerIsPartnership] } = true := by decide
+theorem cond_div_186_6_neg_1 : evalRuleItaDivCond rule_DIV_186_6 {} = false := by decide
 theorem cond_div_186_1_1_pos_1 : evalRuleItaDivCond rule_DIV_186_1_1 { facts := [.partIV1TaxPayableOnAssessableDividend] } = true := by decide
 theorem cond_div_186_1_1_neg_1 : evalRuleItaDivCond rule_DIV_186_1_1 {} = false := by decide
 theorem cond_div_89_1_1_pos_1 : evalRuleItaDivCond rule_DIV_89_1_1 { facts := [.previouslyNonResidentControlledPrivateCorpInAnyManner, .becomesCcpcAtParticularTime], dateYmd := 19770401 } = true := by decide

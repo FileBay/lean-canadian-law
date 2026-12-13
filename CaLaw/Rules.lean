@@ -5206,6 +5206,7 @@ inductive ItaDivFact where
   | taxpayerIsNonTrustIndividual
   | shareIsCapitalPropertyNotPartnershipProperty
   | taxpayerIsCorporation
+  | taxpayerIsPartnership
   | taxpayerIsTrust
   | taxpayerIsMutualFundTrust
   | shareIsCapitalPropertyOfTrust

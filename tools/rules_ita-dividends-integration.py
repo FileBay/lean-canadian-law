@@ -1903,7 +1903,7 @@ DATA += [
     ),
     rule(
         "DIV-112-3.2", "112", "112(3.2)", "definition", "trust (other than a mutual fund trust)",
-        "Subject to subsections 112(5.5) and (5.6), the loss of a trust (other than a mutual fund trust) on disposing of a capital property share is reduced by (a) the amount, if any, by which non-excluded s. 83(2) capital dividends (capped at the loss determined without reference to s. 112(3.2) minus taxable dividends on the share (A) received by the trust, (B) designated under s. 104(19) to a non-trust individual beneficiary, or (C) qualified dividends designated under s. 104(19) to a corporate, partnership or trust beneficiary where the trust establishes that (I) it owned the share throughout the 365-day period ending immediately before the disposition and (II) the dividend was received while the trust, the beneficiary and persons not dealing at arm's length with the beneficiary owned in total less than 5% of the issued shares of any class of the payer corporation) exceed, if the trust is an individual's graduated rate estate, the share was acquired as a consequence of the individual's death, and the disposition occurs during the trust's first 3 taxation years, 1/2 of the lesser of the loss and the individual's capital gain on death, plus (b) taxable dividends or LICDs designated under s. 104(19)/(20) to a corporate, partnership or trust beneficiary.",
+        "Subject to subsections 112(5.5) and (5.6), the loss of a trust (other than a mutual fund trust) on disposing of a capital property share is reduced by (a) the amount, if any, by which non-excluded s. 83(2) capital dividends (capped at the loss determined without reference to s. 112(3.2) minus taxable dividends on the share (A) received by the trust, (B) designated under s. 104(19) to a non-trust individual beneficiary, or (C) qualified dividends designated under s. 104(19) to a corporate, partnership or trust beneficiary where the trust establishes that (I) it owned the share throughout the 365-day period ending immediately before the disposition and (II) the dividend was received while the trust, the beneficiary and persons not dealing at arm's length with the beneficiary owned in total less than 5% of the issued shares of any class of the payer corporation) exceed, if the trust is an individual's graduated rate estate, the share was acquired as a consequence of the individual's death, and the disposition occurs during the trust's first 3 taxation years, 1/2 of the lesser of the loss and the individual's capital gain on death, plus (b) taxable dividends designated under s. 104(19) and life insurance capital dividends designated under s. 104(20) to a corporate, partnership or trust beneficiary.",
         "the amount of any loss of a trust (other than a mutual fund trust) from the disposition of a share of the capital stock of a corporation that is capital property of the trust is deemed to be the amount of the loss determined without reference to this subsection minus the total of",
         conditions=[
             "applies to a trust (other than a mutual fund trust) disposing of a share that is capital property of the trust",
@@ -2483,7 +2483,7 @@ DATA += [
     ),
     rule(
         "DIV-129-4-ERDTOH", "129", "129(4)", "definition", "the Act",
-        "In section 129, 'eligible refundable dividend tax on hand' of a particular corporation at the end of a taxation year means the amount, if any, by which the total of (a) Part IV taxes payable for the year on (i) eligible dividends received in the year from non-connected corporations (within s. 186(4), on the assumption that the other corporation is at that time a payer corporation), (ii) taxable dividends received in the year from connected corporations to the extent that such dividends caused a dividend refund to those corporations from their ERDTOH, and (iii) eligible dividends received by the particular corporation in a taxation year that began after 2018 from connected payer corporations to the extent that such dividends caused a dividend refund from the payer's RDTOH at the end of its first taxation year ending after 2018 and are not otherwise included in determining the particular corporation's ERDTOH, plus (b) prior-year-end ERDTOH (if private at prior year-end) exceeds (c) prior-year dividend refunds from ERDTOH under s. 129(1)(a)(i) and (1)(a)(ii)(B).",
+        "In section 129, 'eligible refundable dividend tax on hand' of a particular corporation at the end of a taxation year means the amount, if any, by which the total of (a) Part IV taxes payable for the year in respect of (i) eligible dividends received in the year from non-connected corporations (within s. 186(4), on the assumption that the other corporation is at that time a payer corporation), (ii) taxable dividends received in the year from connected corporations to the extent that such dividends caused a dividend refund to those corporations from their ERDTOH, and (iii) eligible dividends received by the particular corporation in a taxation year that began after 2018 from connected payer corporations to the extent that such dividends caused a dividend refund from the payer's RDTOH at the end of its first taxation year ending after 2018 and are not otherwise included in determining the particular corporation's ERDTOH, plus (b) prior-year-end ERDTOH (if private at prior year-end) exceeds (c) prior-year dividend refunds from ERDTOH under s. 129(1)(a)(i) and (1)(a)(ii)(B).",
         "eligible refundable dividend tax on hand , of a particular corporation at the end of a taxation year, means the amount, if any, by which the total of",
         conditions=[
             "partIvErtdohTaxes = paragraph (a) total (subject to s. 129(4.2) loss allocation when s. 129(4.1) applies)",
@@ -3160,6 +3160,7 @@ ITA_DIV_COND = {
     'DIV-89-1-CDA': ('fact', 'corporationIsPrivateCorpPost1971Period'),
     'DIV-89-1-EEDD-A': ('and', ('not', ('fact', 'paraCAntiAvoidanceApplies')), ('fact', 'isCcpcOrDepositInsuranceCorp')),
     'DIV-89-1-EEDD-B': ('and', ('not', ('fact', 'paraCAntiAvoidanceApplies')), ('not', ('fact', 'isCcpcOrDepositInsuranceCorp'))),
+    'DIV-89-1-EEDD-C': ('fact', 'paraCAntiAvoidanceApplies'),
     'DIV-89-1-GRIP': ('and', ('fact', 'isTaxableCanadianCorp'), ('fact', 'isCcpcOrDepositInsuranceCorp')),
     'DIV-89-1-LRIP': ('and', ('fact', 'isResidentInCanada'), ('not', ('fact', 'isCcpcOrDepositInsuranceCorp'))),
     'DIV-89-4': ('and', ('fact', 'isCcpcOrDepositInsuranceCorp'), ('fact', 'wasNonCcpcNonDicResidentInPrecedingYear')),
@@ -3204,6 +3205,7 @@ ITA_DIV_COND = {
     'DIV-129-4.2': ('fact', 'allThreeS129_4_1ConditionsMet'),
     'DIV-186-1': ('fact', 'isPrivateOrSubjectCorpInYear'),
     'DIV-186-1.1': ('fact', 'partIV1TaxPayableOnAssessableDividend'),
+    'DIV-186-6': ('fact', 'taxpayerIsPartnership'),
     'DIV-89-1.1': ('and', ('and', ('dateGt', 19770331), ('fact', 'previouslyNonResidentControlledPrivateCorpInAnyManner')), ('and', ('fact', 'becomesCcpcAtParticularTime'), ('not', ('fact', 'becameCcpcByShareholderResidenceChange')))),
     'DIV-89-1.2': ('and', ('dateGt', 19871126), ('fact', 'ceasesToBePartITaxExempt')),
     'DIV-89-9A': ('and', ('and', ('and', ('fact', 'isResidentInCanada'), ('not', ('fact', 'isCcpcOrDepositInsuranceCorp'))), ('fact', 'formedByAmalgamationWithTaxableCanadianCorp')), ('fact', 'predecessorWasNonCcpcNonDicInPreAmalgamationYear')),
@@ -3294,6 +3296,8 @@ ITA_DIV_COND_THEOREMS = [
     ('cond_div_89_1_eedd_b_pos_1', 'evalRuleItaDivCond rule_DIV_89_1_EEDD_B {} = true'),
     ('cond_div_89_1_eedd_b_neg_1', 'evalRuleItaDivCond rule_DIV_89_1_EEDD_B { facts := [.isCcpcOrDepositInsuranceCorp] } = false'),
     ('cond_div_89_1_eedd_b_neg_2', 'evalRuleItaDivCond rule_DIV_89_1_EEDD_B { facts := [.paraCAntiAvoidanceApplies] } = false'),
+    ('cond_div_89_1_eedd_c_pos_1', 'evalRuleItaDivCond rule_DIV_89_1_EEDD_C { facts := [.paraCAntiAvoidanceApplies] } = true'),
+    ('cond_div_89_1_eedd_c_neg_1', 'evalRuleItaDivCond rule_DIV_89_1_EEDD_C {} = false'),
     ('cond_div_89_1_grip_pos_1', 'evalRuleItaDivCond rule_DIV_89_1_GRIP { facts := [.isCcpcOrDepositInsuranceCorp, .isTaxableCanadianCorp] } = true'),
     ('cond_div_89_1_grip_neg_1', 'evalRuleItaDivCond rule_DIV_89_1_GRIP { facts := [.isCcpcOrDepositInsuranceCorp] } = false'),
     ('cond_div_89_1_grip_neg_2', 'evalRuleItaDivCond rule_DIV_89_1_GRIP { facts := [.isTaxableCanadianCorp] } = false'),
@@ -3425,6 +3429,8 @@ ITA_DIV_COND_THEOREMS = [
     ('cond_div_129_4_2_neg_1', 'evalRuleItaDivCond rule_DIV_129_4_2 {} = false'),
     ('cond_div_186_1_pos_1', 'evalRuleItaDivCond rule_DIV_186_1 { facts := [.isPrivateOrSubjectCorpInYear] } = true'),
     ('cond_div_186_1_neg_1', 'evalRuleItaDivCond rule_DIV_186_1 {} = false'),
+    ('cond_div_186_6_pos_1', 'evalRuleItaDivCond rule_DIV_186_6 { facts := [.taxpayerIsPartnership] } = true'),
+    ('cond_div_186_6_neg_1', 'evalRuleItaDivCond rule_DIV_186_6 {} = false'),
     ('cond_div_186_1_1_pos_1', 'evalRuleItaDivCond rule_DIV_186_1_1 { facts := [.partIV1TaxPayableOnAssessableDividend] } = true'),
     ('cond_div_186_1_1_neg_1', 'evalRuleItaDivCond rule_DIV_186_1_1 {} = false'),
     ('cond_div_89_1_1_pos_1', 'evalRuleItaDivCond rule_DIV_89_1_1 { facts := [.previouslyNonResidentControlledPrivateCorpInAnyManner, .becomesCcpcAtParticularTime], dateYmd := 19770401 } = true'),
