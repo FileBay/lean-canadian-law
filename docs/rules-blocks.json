@@ -1940,6 +1940,21 @@
             "provisions outside the closure",
             "versions after the pinned date"
           ]
+        },
+        {
+          "layer": "second-reading",
+          "who": "independent lawyer agent, OpenAI Codex (gpt-6-luna); fresh isolated second reading",
+          "date": "2026-12-13",
+          "sourceVersion": "Criminal Code (C-46), Justice Canada XML, lims:pit-date 2026-07-18, English and French",
+          "scope": "All 35 rules, all 8 fields (280 verdicts), English/French pass, operative phrase and edge-direction review",
+          "found": "0 wrong, 0 missing, 19 contestable: conditions x2 (CC-298-2, CC-303-2); overrides x17 (publication exceptions targeting CC-299); 261 fields ok. Two escalations recorded.",
+          "artifact": "verifications/cc-defamatory-libel/openai-codex-gpt-6-luna-2026-12-13.json",
+          "notChecked": [
+            "case law",
+            "guidance divergence",
+            "provisions outside the closure",
+            "versions after the pinned date"
+          ]
         }
       ],
       "dependsOn": [
