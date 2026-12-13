@@ -1754,7 +1754,7 @@ DATA += [
             "as a result, the amount of the corporation's taxes payable under the Act for a taxation year is less than the amount that its taxes payable under the Act would be for the year if that investment income were the only income of the corporation for the year and all other taxation years and no amount were deductible under subsections 127(5) and 127.2(1) in computing its taxes payable under the Act",
         ],
         overrides=[
-            ov("exception", "112(2.4)", "Subsection 112(2.4) applies only in respect of a dividend on a share where,", "gates s. 112(2.4) collateralized-share denial to after-tax financing / tax-shield transactions"),
+            ov("subjectTo", "112(2.4)", "Subsection 112(2.4) applies only in respect of a dividend on a share where,", "gates s. 112(2.4) collateralized-share denial to after-tax financing / tax-shield transactions (EN words; FR: 'Le paragraphe (2.4) ne s’applique à un dividende reçu sur une action que dans le cas où')"),
         ],
         defLinks=["DIV-248-DIVIDEND", "DIV-248-SHARE", "DIV-248-CORPORATION"],
     ),
@@ -2880,7 +2880,7 @@ COMBOS = [
     ("DIV-112-2.21", "112(2.2)", "exception"),
     ("DIV-112-2.3", "112(1)", "exception"),
     ("DIV-112-2.4", "112(1)", "exception"),
-    ("DIV-112-2.5", "112(2.4)", "exception"),
+    ("DIV-112-2.5", "112(2.4)", "subjectTo"),
     ("DIV-112-3A", "112(5.5)", "subjectTo"),
     ("DIV-112-3B", "112(5.5)", "subjectTo"),
     ("DIV-112-3.01", "112(3)(a)", "exception"),
