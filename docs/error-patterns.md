@@ -548,7 +548,28 @@ subparagraph inside `"read-as"` / `"remplacé par"` blocks end-to-end
 against both English and French XML for closing `"except to the extent"`
 (`"sauf dans la mesure où"`) carve-outs.
 
-### 36. Conditional rules leaving `conditions` empty while compressing prerequisites in `statement`
+### 39. An enacted disjunction between nested alternatives encoded as a sum
+
+When a statutory amount is stated as “equal to (iii) ... or (iv) ...” (or
+the French equivalent “égal : (iii) soit ... (iv) soit ...”), an encoding
+can replace the alternatives with “the total of (iii) ... and (iv) ...”,
+making both amounts additive. Instance: Income Tax Act s. 8(1)(c),
+`ITA-8-1C` in `ita-income-basics` (Finding #453, fix PR #460): the rule
+said “equal to the total of (iii) ... and (iv) ...”, while Justice Canada
+I-3.3 (consolidation 2026-10-30, `lims:pit-date="2026-06-18"`,
+`laws-lois-xml` snapshot `855cdfc65207a6906c414e09a77d7f93267c5356`) EN ends
+subparagraph (iii) with “or” before (iv), and FR marks (iii) and (iv) with
+“soit” respectively. A taxpayer with $10,000 under (iii)
+and a capped $6,000 under (iv) would be described as deducting $16,000 by
+the erroneous sum wording, though the enacted text states alternatives.
+Check: no complete mechanical form. For every encoded amount composed of
+lettered or numbered statutory branches, compare the branch connector in
+the rule against both official language texts; preserve disjunction,
+conjunction, and additive operators explicitly rather than inferring an
+operator from labels or prose such as “total of”.
+
+
+### 40. Conditional rules leaving `conditions` empty while compressing prerequisites in `statement`
 
 A conditional rule (`prohibition`, `applicationGate`, or conditional
 `definition`/deeming) carries `conditions = []` and narrates or
@@ -580,3 +601,4 @@ whose enacted text introduces prerequisites with `"where"`, `"if"`,
 `"unless"`, `"s’il"`, or `"lorsque"` against both English and French
 XML to verify that every trigger, nexus qualifier, and scope limit
 appears explicitly in `conditions` as well as `statement`.
+
