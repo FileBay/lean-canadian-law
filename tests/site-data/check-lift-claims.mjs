@@ -11,19 +11,21 @@ import { join } from "node:path";
 const repo = "https://api.github.com/repos/richardsondx/lean-canadian-law";
 const created_at = "2026-12-13T00:00:00Z";
 const claimant = { login: "muzammilrahimi", avatar_url: "" };
-// A closed lift claim for csfa-loans-agreements stands in every
+// A closed lift claim for cc-murder-manslaughter stands in every
 // scenario: on its own it must never make the block read claimed.
+// The two fixture blocks are finished blocks that stand unlifted:
+// a lifted block reads "lifted" whatever stands open against it.
 const closedLiftClaim = {
-  number: 900, title: "Lift: csfa-loans-agreements",
+  number: 900, title: "Lift: cc-murder-manslaughter",
   user: claimant, created_at, closed_at: created_at,
 };
 const openLiftClaim = {
-  number: 988, title: "Lift: cc-maid-suicide-organs",
+  number: 988, title: "Lift: cc-parties-defences",
   user: claimant, created_at, html_url: "issue/988",
 };
 const openLiftPr = {
-  number: 991, title: "Lift csfa-loans-agreements: type all 30 conditional rules",
-  body: "Block: csfa-loans-agreements", user: claimant,
+  number: 991, title: "Lift cc-murder-manslaughter: type the conditional rules",
+  body: "Block: cc-murder-manslaughter", user: claimant,
   created_at, updated_at: created_at, draft: false,
   head: { sha: "def", repo: { full_name: "muzammilrahimi/lean-canadian-law" } },
 };
@@ -54,8 +56,8 @@ try {
   scenario = { openIssues: [], openPrs: [] };
   let data = await run("none");
   let blc = data.federalPicture.blockLiftClaims;
-  assert.equal(blc["cc-maid-suicide-organs"].state, "unclaimed");
-  assert.equal(blc["csfa-loans-agreements"].state, "unclaimed");
+  assert.equal(blc["cc-parties-defences"].state, "unclaimed");
+  assert.equal(blc["cc-murder-manslaughter"].state, "unclaimed");
   assert.equal(Object.values(blc).filter(e => e.state === "claimed").length, 0);
   assert.equal(data.federalPicture.layers.lifting.blocksLiftClaimed, 0);
 
@@ -63,20 +65,20 @@ try {
   scenario = { openIssues: [openLiftClaim], openPrs: [] };
   data = await run("claim");
   blc = data.federalPicture.blockLiftClaims;
-  assert.equal(blc["cc-maid-suicide-organs"].state, "claimed");
-  assert.equal(blc["cc-maid-suicide-organs"].issue, 988);
-  assert.equal(blc["cc-maid-suicide-organs"].claimant, "muzammilrahimi");
-  assert.equal(blc["csfa-loans-agreements"].state, "unclaimed");
+  assert.equal(blc["cc-parties-defences"].state, "claimed");
+  assert.equal(blc["cc-parties-defences"].issue, 988);
+  assert.equal(blc["cc-parties-defences"].claimant, "muzammilrahimi");
+  assert.equal(blc["cc-murder-manslaughter"].state, "unclaimed");
   assert.equal(data.federalPicture.layers.lifting.blocksLiftClaimed, 1);
 
   // An open lift pull request with no claim issue claims its block.
   scenario = { openIssues: [], openPrs: [openLiftPr] };
   data = await run("pr");
   blc = data.federalPicture.blockLiftClaims;
-  assert.equal(blc["csfa-loans-agreements"].state, "claimed");
-  assert.equal(blc["csfa-loans-agreements"].pr, 991);
-  assert.equal(blc["csfa-loans-agreements"].claimant, "muzammilrahimi");
-  assert.equal(blc["cc-maid-suicide-organs"].state, "unclaimed");
+  assert.equal(blc["cc-murder-manslaughter"].state, "claimed");
+  assert.equal(blc["cc-murder-manslaughter"].pr, 991);
+  assert.equal(blc["cc-murder-manslaughter"].claimant, "muzammilrahimi");
+  assert.equal(blc["cc-parties-defences"].state, "unclaimed");
   assert.equal(data.federalPicture.layers.lifting.blocksLiftClaimed, 1);
 } finally {
   rmSync(dir, { recursive: true, force: true });
