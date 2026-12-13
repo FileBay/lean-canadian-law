@@ -2084,6 +2084,21 @@
             "provisions outside the closure",
             "versions after the pinned date (lims:pit-date 2026-07-18)"
           ]
+        },
+        {
+          "layer": "second-reading",
+          "who": "independent lawyer agent: OpenAI Codex (GPT-6 Luna)",
+          "date": "2026-12-13",
+          "sourceVersion": "Criminal Code (C-46), English and French; lims:pit-date 2026-07-18, lims:current-date 2026-07-21; Justice Canada laws-lois-xml snapshot 855cdfc65207a6906c414e09a77d7f93267c5356 (2026-11-16)",
+          "scope": "All 40 rules and all 320 fields; English/French pass on all 40 rules.",
+          "found": "4 wrong actor fields (penalty rules identify the sentencing court rather than the offender liable); 4 missing fields (conditions x2, defLinks x2); 6 contestable fields across 4 bilingual escalations. No amounts, formula, or override defects. Accounting reported the three items already adjudicated in the block notes; no unexplained mechanical finding.",
+          "artifact": "verifications/cc-kidnapping-trafficking-abduction/openai-codex-gpt-6-luna-2026-12-13.json and .md",
+          "notChecked": [
+            "case law",
+            "guidance divergence",
+            "provisions outside the closure",
+            "versions after the pinned date"
+          ]
         }
       ],
       "dependsOn": [
