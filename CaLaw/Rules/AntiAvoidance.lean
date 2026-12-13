@@ -1126,6 +1126,7 @@ theorem golden_69_1_2_fmv_binds : amountEq (deemedProceeds6912 (d 400000) (d 550
 theorem golden_69_1_2_proceeds_binds : amountEq (deemedProceeds6912 (d 600000) (d 550000)) (d 600000) = true := by decide
 theorem golden_69_1_2_equal_boundary : amountEq (deemedProceeds6912 (d 550000) (d 550000)) (d 550000) = true := by decide
 theorem golden_74_4_2_positive : amountEq (corpAttribInterest (d 25000) (d 5000) (d 8000) (d 0)) (d 12000) = true := by decide
+theorem golden_74_4_2_partial_qualifying_dividends : amountEq (corpAttribInterest (d 25000) (d 5000) (d 8000) (d 4000)) (d 8000) = true := by decide
 theorem golden_74_4_2_exact_offset_zero : amountEq (corpAttribInterest (d 25000) (d 5000) (d 10000) (d 10000)) (d 0) = true := by decide
 theorem golden_74_4_2_floored_at_zero : amountEq (corpAttribInterest (d 25000) (d 10000) (d 10000) (d 10000)) (d 0) = true := by decide
 
@@ -1133,6 +1134,7 @@ theorem fp1_gaar_penalty_gross : amountEq (gaarPenalty (d 100000) (d 20000) (d 0
 theorem fp1_gaar_penalty_net_after_163_2 : amountEq (gaarPenalty (d 100000) (d 20000) (d 10000)) (d 20000) = true := by decide
 theorem fp2_corp_attrib_net : amountEq (corpAttribInterest (d 25000) (d 5000) (d 8000) (d 0)) (d 12000) = true := by decide
 theorem fp2_corp_attrib_eliminated_by_tosi_dividends : amountEq (corpAttribInterest (d 25000) (d 5000) (d 8000) (d 15000)) (d 0) = true := by decide
+theorem fp2_corp_attrib_partial_qualifying_dividends : amountEq (corpAttribInterest (d 25000) (d 5000) (d 8000) (d 4000)) (d 8000) = true := by decide
 
 theorem all_conditional_rules_lifted : rules.all (fun r => r.conditions.isEmpty || r.itaAaCond.isSome) = true := by decide
 theorem cond_aa_245_2_pos_1 : evalRuleItaAaCond rule_ITA_245_2 { facts := [.isAvoidanceTransactionS245_3, .misuseOrAbuseGateSatisfiedS245_4] } = true := by decide

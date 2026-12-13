@@ -2005,6 +2005,11 @@ GOLDEN = [
     ("golden_74_4_2_positive",
      "amountEq (corpAttribInterest (d 25000) (d 5000) (d 8000) (d 0)) "
      "(d 12000) = true"),
+    # Only the $4,000 satisfying both paragraph (g) tests is passed as the
+    # split-income dividend offset; the remaining deemed interest is $8,000.
+    ("golden_74_4_2_partial_qualifying_dividends",
+     "amountEq (corpAttribInterest (d 25000) (d 5000) (d 8000) (d 4000)) "
+     "(d 8000) = true"),
     ("golden_74_4_2_exact_offset_zero",
      "amountEq (corpAttribInterest (d 25000) (d 5000) (d 10000) (d 10000)) "
      "(d 0) = true"),
@@ -2026,6 +2031,10 @@ INTERACTIONS = [
     ("fp2_corp_attrib_eliminated_by_tosi_dividends",
      "amountEq (corpAttribInterest (d 25000) (d 5000) (d 8000) (d 15000)) "
      "(d 0) = true"),
+    # $15,000 is split income, but only $4,000 also meets paragraph (g)(i).
+    ("fp2_corp_attrib_partial_qualifying_dividends",
+     "amountEq (corpAttribInterest (d 25000) (d 5000) (d 8000) (d 4000)) "
+     "(d 8000) = true"),
 ]
 
 
