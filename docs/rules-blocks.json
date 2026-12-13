@@ -1555,6 +1555,22 @@
             "provisions outside the closure",
             "versions after the pinned date"
           ]
+        },
+        {
+          "layer": "cross-family-judge",
+          "who": "independent lawyer agent: OpenAI Codex (GPT-6 Luna)",
+          "date": "2026-12-12",
+          "sourceVersion": "Criminal Code (C-46) as consolidated 2026-07-22; LIMS pit-date 2026-07-18, current-date 2026-07-21; Justice Canada laws-lois-xml snapshot 855cdfc65207a6906c414e09a77d7f93267c5356; English and French",
+          "scope": "All 39 rules; all eight fields (kind, actor, statement, conditions, amounts, formula, overrides, defLinks), 312 field verdicts.",
+          "found": "307 ok and 5 contestable fields; no wrong or missing fields. Contestable: statement x4 (CC-231-3, CC-232-1, CC-232-3, CC-239-2-LAPSE) and conditions x1 (CC-239-2-LAPSE). Four escalations record bilingual shared-meaning questions and the s. 232(3) allegation qualifier. The two accounting trigger items were adjudicated in the existing block record; no rule changes made.",
+          "artifact": "verifications/cc-murder-manslaughter/openai-codex-gpt-6-luna-2026-12-12.json; verifications/cc-murder-manslaughter/openai-codex-gpt-6-luna-2026-12-12.md; packet: verifications/cc-murder-manslaughter/openai-codex-gpt-6-luna-packet-2026-12-12.json",
+          "notChecked": [
+            "French version (EN/FR compared; three shared-meaning questions escalated)",
+            "case law",
+            "guidance divergence",
+            "provisions outside the closure",
+            "versions after the pinned date"
+          ]
         }
       ],
       "dependsOn": [
@@ -1637,6 +1653,21 @@
           "scope": "all rules, round 1 on 70 rules (560 fields, two readers in parallel) against the full English and French text of ss. 240.1 to 243 with docs/rule-shape.md; the readers saw no drafting notes",
           "found": "Round 1: 3 wrong, 14 defensible; all 3 fixed. Round 2 on the 16 rules touched: 0 wrong, 3 defensible (2 taken up). Round 3 on those 2 rules: 0 wrong, 0 defensible.",
           "artifact": "second-reading verdict files (three rounds), summarized in the block's pull request; not committed",
+          "notChecked": [
+            "case law",
+            "guidance divergence",
+            "provisions outside the closure",
+            "versions after the pinned date"
+          ]
+        },
+        {
+          "layer": "second-reading",
+          "who": "independent lawyer agent, OpenAI Codex (gpt-6-luna); cross-family to the recorded Anthropic Claude drafter (claude-opus-5-5), but classified as Layer 3 second-reading because the prior registry summary was visible and Layer 4 blindness is not established",
+          "date": "2026-12-12",
+          "sourceVersion": "Criminal Code (C-46), official English and French Justice Canada XML; LIMS PIT date 2026-07-18",
+          "scope": "All 70 rules and 560 fields, bilingual review against ss. 240.1–243. Prior registry summary was visible; therefore recorded as Layer 3 second-reading, not Layer 4 cross-family judging.",
+          "found": "5 wrong fields (actor 2, statement 1, conditions 1, overrides 1); 11 contestable fields (kind 4, statement 1, conditions 1, overrides 2, defLinks 3); 12 gap calls; 9 escalations.",
+          "artifact": "verifications/cc-maid-suicide-organs/openai-codex-gpt-6-luna-2026-12-12.json and .md",
           "notChecked": [
             "case law",
             "guidance divergence",
@@ -2476,6 +2507,21 @@
             "provisions outside the closure",
             "versions after the pinned date"
           ]
+        },
+        {
+          "layer": "cross-family-judge",
+          "who": "independent lawyer agent, OpenAI Codex (gpt-6-luna)",
+          "date": "2026-12-12",
+          "sourceVersion": "Old Age Security Act (O-9), Justice Canada XML snapshot; lims:pit-date 2025-10-01, lims:lastAmendedDate 2025-10-01, lims:current-date 2025-10-14; English and French",
+          "scope": "All 31 rules and 248 fields; bilingual text, operative phrase coverage, override directions, definition closure, and gap calls; statement hash stmt-cbe338fd verified in main registry and claim issue #935.",
+          "found": "19 non-ok fields: 18 contestable (14 actor fields and the ss. 9(2) and 9(4) statement and override fields) plus 1 wrong (OASPAY-8-2 statement); 0 missing. That statement also retains an unresolved applicant-scope question, not counted as a separate field. It omitted a distinct French timing test: French “already attained 65 at receipt” may include receipt later on the 65th birthday, while English requires attaining 65 before the receipt day. The condition remains accurate for English; the bilingual divergence is recorded as a statement defect, separate from the applicant-class question. The finding is filed at issue #949. Remaining contestable calls include passive/impersonal payment actors and the force of ss. 9(2) and 9(4).",
+          "artifact": "verifications/oas-pension-payment/openai-codex-gpt-6-luna-2026-12-12.md and .json; timing addendum and isolated blind second reading: verifications/oas-pension-payment/timing-second-reading-2026-12-12.json",
+          "notChecked": [
+            "case law",
+            "guidance divergence",
+            "provisions outside the closure",
+            "versions after the pinned date"
+          ]
         }
       ],
       "comparators": "not-applicable",
@@ -2821,8 +2867,27 @@
       "scope": "ss. 2-6.5: the definitions the agreements use, the designation of appropriate authorities and designated educational institutions (s. 3), and the agreements and the financial assistance they fund (ss. 4-6.5). Split from csfa-loans per Steward's decision on claim issue #882 (docs/block-sizing.md)",
       "status": "done",
       "title": "Student loans: the agreements and the assistance they fund",
-      "updated": "2026-12-12",
-      "verifications": [],
+      "updated": "2026-12-13",
+      "verifications": [
+        {
+          "layer": "cross-family-judge",
+          "who": "independent blind bilingual judge, Anthropic Claude Fable 5.2 (claude-fable-5-2)",
+          "date": "2026-12-13",
+          "sourceVersion": "S-22.7.xml English and French, lims:pit-date 2026-03-26, from laws-lois-xml commit 37bd482 (Laws Site Update 2026-12-11); the block's entry names the file but records no consolidation date",
+          "scope": "46 of 46 rules, 368 of 368 fields (kind, actor, statement, conditions, amounts, formula, overrides, defLinks), judged against the English and French text; bilingual pass on all 46 rules",
+          "found": "Of 368 fields, 355 are ok, 7 are wrong, 5 are missing and 1 is contestable, with 29 gap calls and 1 escalation; the bilingual pass found 35 rules agreeing, 11 diverging with a shared meaning and none needing escalation. The 13 findings are 6 wrong statements, 4 defective condition lists, 1 missing subject-to edge, 1 missing definition link and 1 contestable actor, all listed in the summary file, and none has been fixed yet.",
+          "artifact": "verifications/csfa-loans-agreements/anthropic-claude-fable-5-2-2026-12-13.md; verifications/csfa-loans-agreements/anthropic-claude-fable-5-2-2026-12-13.json",
+          "notChecked": [
+            "Lean build: lake build CaLaw was not run in this environment, so the slice's kernel, golden and combination theorems were not re-checked",
+            "accounting as a block layer: no accounting vars file exists for this block; the tool was run without one and its 11 flags are attached, not re-decided",
+            "French version of the English-only definition of prescribed (none exists)",
+            "case law",
+            "guidance divergence",
+            "provisions outside the closure",
+            "versions after the pinned date"
+          ]
+        }
+      ],
       "dependsOn": [],
       "comparators": "not-applicable",
       "boundary": "not-applicable",
