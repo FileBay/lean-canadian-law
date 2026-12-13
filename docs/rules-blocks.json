@@ -2476,6 +2476,21 @@
             "provisions outside the closure",
             "versions after the pinned date"
           ]
+        },
+        {
+          "layer": "cross-family-judge",
+          "who": "independent lawyer agent, OpenAI Codex (gpt-6-luna)",
+          "date": "2026-12-12",
+          "sourceVersion": "Old Age Security Act (O-9), Justice Canada XML snapshot; lims:pit-date 2025-10-01, lims:lastAmendedDate 2025-10-01, lims:current-date 2025-10-14; English and French",
+          "scope": "All 31 rules and 248 fields; bilingual text, operative phrase coverage, override directions, definition closure, and gap calls; statement hash stmt-cbe338fd verified in main registry and claim issue #935.",
+          "found": "19 contestable fields (14 actor, OASPAY-8-2.statement, and OASPAY-9-2/-9-4 statement and overrides); 0 wrong, 0 missing. Contestable calls: passive/impersonal payment clauses do not identify the encoded institutional actor; s. 8(2) may broaden the express “person who has applied” class through the defined applicant term; ss. 9(2) and 9(4) differ in force between EN “may be continued without suspension” and FR “il n’y a pas suspension” / “n’est pas suspendu.” No other wrong or missing fields. Isolated independent Codex second reading confirmed those issues.",
+          "artifact": "verifications/oas-pension-payment/openai-codex-gpt-6-luna-2026-12-12.json and verifications/oas-pension-payment/openai-codex-gpt-6-luna-2026-12-12.md",
+          "notChecked": [
+            "case law",
+            "guidance divergence",
+            "provisions outside the closure",
+            "versions after the pinned date"
+          ]
         }
       ],
       "comparators": "not-applicable",
