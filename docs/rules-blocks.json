@@ -1926,6 +1926,23 @@
             "provisions outside the closure",
             "versions after the pinned date"
           ]
+        },
+        {
+          "layer": "cross-family-judge",
+          "who": "independent blind bilingual judge, Google Gemini (google/gemini-4-neon, three blind sittings via Antigravity under @muzammilrahimi); cross-family to the recorded Anthropic Claude drafter (claude-opus-5-5)",
+          "date": "2026-12-13",
+          "sourceVersion": "Criminal Code (C-46), C-46.xml, English and French, lims:pit-date 2026-07-18, lims:current-date 2026-07-21, src-data/laws-lois-xml",
+          "scope": "70 of 70 rules, 560 of 560 fields (kind, actor, statement, conditions, amounts, formula, overrides, defLinks), English and French bilingual pass",
+          "found": "53 of 70 rules right on all 8 fields (539 ok, 1 wrong, 9 missing, 11 contestable across 560 fields; 0 anchor failures). Defects by field: kind: 1 wrong, 2 contestable; actor: 3 contestable; statement: 1 contestable; conditions: 4 missing, 3 contestable; amounts: 4 missing; overrides: 2 contestable; defLinks: 1 missing. Bilingual pass (70/70): 53 agree, 15 diverge-shared-meaning, 2 diverge-escalate. 16 gap calls; 2 escalations. No rules were modified by this run.",
+          "artifact": "verifications/cc-maid-suicide-organs/google-gemini-4-neon-2026-12-13.md",
+          "notChecked": [
+            "Lean build: lake build CaLaw was not run for this read-only verification run; slice kernel theorems are checked by repository CI",
+            "comparator accounting, boundary suites, and combination properties: not applicable (block has 0 typed formulas)",
+            "case law",
+            "guidance divergence",
+            "provisions outside the closure",
+            "versions after the pinned date (lims:pit-date 2026-07-18)"
+          ]
         }
       ],
       "dependsOn": [
