@@ -1891,6 +1891,110 @@ def evalInsolvencyCond (m : InsolvencyMatter) : InsolvencyCond → Bool
   | .and a b => evalInsolvencyCond m a && evalInsolvencyCond m b
   | .or a b => evalInsolvencyCond m a || evalInsolvencyCond m b
   | .not a => !evalInsolvencyCond m a
+
+/-- The use a proof of claim is put to, under the Bankruptcy and
+    Insolvency Act (B-3), ss. 108 and 124. A proof admitted for
+    voting is not, by that admission alone, a proved claim that
+    shares in a distribution. This is the narrow claim module
+    of machinery issue #884 for block bia-claims-priorities. -/
+inductive ProofUse where
+  | voting
+  | distribution
+  deriving DecidableEq, Repr
+
+/-- Who makes a proof of claim, under s. 124(3): the creditor
+    itself, or a person the creditor authorizes. -/
+inductive ProofActor where
+  | creditor
+  | authorizedRepresentative
+  deriving DecidableEq, Repr
+
+/-- One proof-of-claim situation, typed for ss. 108 and 124.
+    `representativeStatesAuthority` and
+    `representativeStatesMeansOfKnowledge` are the two things
+    s. 124(3) requires an authorized person to state; they are
+    separate fields because either one can be missing alone.
+    Every field defaults, so a case literal names only the
+    facts it sets. -/
+structure ClaimProofCase where
+  proofUse : ProofUse := .voting
+  proofActor : ProofActor := .creditor
+  chairInDoubtAboutAdmission : Bool := false
+  proofAdmitted : Bool := false
+  claimProved : Bool := false
+  proofDeliveredToTrustee : Bool := false
+  proofInPrescribedForm : Bool := false
+  representativeStatesAuthority : Bool := false
+  representativeStatesMeansOfKnowledge : Bool := false
+  proofContainsStatementOfAccount : Bool := false
+  proofSpecifiesVouchersOrEvidence : Bool := false
+  deriving DecidableEq, Repr
+
+/-- A typed proof-of-claim condition, for ss. 108 and 124.
+    `proofDeliveredInPrescribedForm` holds when the proof was
+    delivered to the trustee and is in the prescribed form
+    (s. 124(2)). `representativeInformationStated` holds only
+    for an authorized representative who states both the
+    authority and the means of knowledge (s. 124(3)); a direct
+    proof by the creditor does not carry that predicate.
+    `representativeRequirementMet` is the s. 124(3) rule
+    itself: it holds for a direct proof, and for a
+    representative proof only when the representative
+    information is stated. `proofEvidenceComplete` holds when
+    the proof contains or refers to a statement of account and
+    specifies the vouchers or other evidence (s. 124(4)).
+    `entitledToDistribution` holds only when the claim is
+    proved and the use is distribution (s. 124(1)): a proof
+    admitted only for voting does not satisfy it. There is no
+    string atom. -/
+inductive ClaimProofCond where
+  | useIsVoting
+  | useIsDistribution
+  | actorIsCreditor
+  | actorIsAuthorizedRepresentative
+  | chairInDoubtAboutAdmission
+  | proofAdmitted
+  | claimProved
+  | proofDeliveredInPrescribedForm
+  | representativeInformationStated
+  | representativeRequirementMet
+  | proofEvidenceComplete
+  | entitledToDistribution
+  | and : ClaimProofCond → ClaimProofCond → ClaimProofCond
+  | or : ClaimProofCond → ClaimProofCond → ClaimProofCond
+  | not : ClaimProofCond → ClaimProofCond
+  deriving DecidableEq, Repr
+
+/-- Evaluate a typed proof-of-claim condition against a case. -/
+def evalClaimProofCond (c : ClaimProofCase) : ClaimProofCond → Bool
+  | .useIsVoting => c.proofUse == .voting
+  | .useIsDistribution => c.proofUse == .distribution
+  | .actorIsCreditor => c.proofActor == .creditor
+  | .actorIsAuthorizedRepresentative =>
+      c.proofActor == .authorizedRepresentative
+  | .chairInDoubtAboutAdmission => c.chairInDoubtAboutAdmission
+  | .proofAdmitted => c.proofAdmitted
+  | .claimProved => c.claimProved
+  | .proofDeliveredInPrescribedForm =>
+      c.proofDeliveredToTrustee && c.proofInPrescribedForm
+  | .representativeInformationStated =>
+      c.proofActor == .authorizedRepresentative
+        && c.representativeStatesAuthority
+        && c.representativeStatesMeansOfKnowledge
+  | .representativeRequirementMet =>
+      (c.proofActor == .creditor)
+        || (c.proofActor == .authorizedRepresentative
+          && c.representativeStatesAuthority
+          && c.representativeStatesMeansOfKnowledge)
+  | .proofEvidenceComplete =>
+      c.proofContainsStatementOfAccount
+        && c.proofSpecifiesVouchersOrEvidence
+  | .entitledToDistribution =>
+      c.claimProved && c.proofUse == .distribution
+  | .and a b => evalClaimProofCond c a && evalClaimProofCond c b
+  | .or a b => evalClaimProofCond c a || evalClaimProofCond c b
+  | .not a => !evalClaimProofCond c a
+
 /-- Statutory loss or carryover class under s. 111(1) of the Income Tax Act (I-3.3). -/
 inductive LossKind where
   | nonCapitalLoss          -- s. 111(1)(a): 20 preceding / 3 following
@@ -7352,6 +7456,7 @@ structure Rule where
   acbCond : Option AcbCond := none
   cgDispCond : Option CgDispCond := none
   oasPensionCond : Option OasPensionCond := none
+  claimProofCond : Option ClaimProofCond := none
   deriving DecidableEq, Repr
 
 /-- Evaluate a rule's typed `ogrCond` against an `OgrCase`; returns `false`
@@ -7359,6 +7464,14 @@ structure Rule where
 def evalRuleOgrCond (r : Rule) (c : OgrCase) : Bool :=
   match r.ogrCond with
   | some k => evalOgrCond c k
+  | none => false
+
+/-- Evaluate a rule's typed `claimProofCond` against a
+    `ClaimProofCase`; returns `false` when the rule has no
+    lifted `claimProofCond`. -/
+def evalRuleClaimProofCond (r : Rule) (c : ClaimProofCase) : Bool :=
+  match r.claimProofCond with
+  | some k => evalClaimProofCond c k
   | none => false
 
 /-- Evaluate a rule's typed `eiPremCond` against an `EiPremCase`; returns `false`
