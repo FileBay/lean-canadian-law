@@ -7522,6 +7522,111 @@ def evalCcMaidCond (c : CcMaidCase) : CcMaidCond → Bool
   | .not a => !(evalCcMaidCond c a)
   | .and a b => evalCcMaidCond c a && evalCcMaidCond c b
   | .or a b => evalCcMaidCond c a || evalCcMaidCond c b
+/-- Atomic statutory facts for Canada Student Financial Assistance Act
+    (S-22.7) ss. 2 to 6.5 (`csfa-loans-agreements`: definitions,
+    authorities, lender agreements, qualifying-student agreements,
+    service-provider agreements, electronic public-money deposits,
+    mandatory denial for foreign private for-profit institutions, and
+    Minister's suspension/denial and provincial-alignment powers). -/
+inductive CsfaLaFact where
+  | agreementRespectsAdministrationOfMinisterLoansOrAssistance
+  | applicationMadeByQualifyingStudent
+  | authorityDesignatedForProvinceUnderS3_1
+  | biaAssignmentFiledNotCancelledOrDeemedOrBankruptcyOrder
+  | biaDiv1Or2ProposalApprovedOrDeemedApproved
+  | biaPartXConsolidationOrderGranted
+  | carriesOnBusinessInCanada
+  | collectedOrReceivedElectronicallyUnderS6_2_1Agreement
+  | compliesWithRegulations
+  | counterpartyIsServiceProvider
+  | designatedByGovernorInCouncilAsMinister
+  | designatedInstitutionOutsideCanada
+  | directiveGivenUnderS4_2
+  | enrolledAtDesignatedInstitution
+  | incorporatedUnderFederalLaw
+  | incorporatedUnderProvincialLaw
+  | insolvencyEventBeforeMonthFollowingFtCessation
+  | institutionDesignatedUnderS3_1
+  | institutionIsForProfit
+  | institutionIsPrivate
+  | institutionOffersPostSecondaryCourses
+  | intendsToAttendDesignatedInstitutionIfFinanciallyPossible
+  | isAdjustedAmountForLenderInadvertentError
+  | isAmountPaidUnderReg15_1_l
+  | isBankActFinancialInstitution
+  | isCanadianCitizen
+  | isFormOrInfoGivenOnForm
+  | isFullTimeStudent
+  | isInterestReceivedByServiceProviderOnSuchMoney
+  | isLossOnFullTimeStudentLoan
+  | isMemberOfPrivyCouncilForCanada
+  | isOtherAmountMinisterConsidersAppropriate
+  | isOtherCorporation
+  | isPartTimeStudent
+  | isPartyToS5AgreementWithMinister
+  | isPayableStudentLoanForPurchase
+  | isPermanentResidentUnderIRPA
+  | isPreApr2023Reg15_1_nInterestEquivalent
+  | isPreApr2023S7_1InterestEquivalent
+  | isPrincipalAndInterestTerminatedUnderS10OrS11
+  | isProtectedPersonUnderIRPA
+  | isPublicMoney
+  | isRegisteredIndianUnderIndianAct
+  | isRepaidAssistanceOrCslaGuaranteedLoanOrInterest
+  | isRiskPremiumForLendingRisks
+  | meaningAssignedByRegulations
+  | ministerConsidersAgreementAppropriate
+  | ministerOfFinanceConcurs
+  | ministerSatisfiedCompellingReasonsExist
+  | periodOfStudiesAtPostSecondaryLevel
+  | prescribedByMinister
+  | prescribedByRegulations
+  | provinceSuspendedOrDeniedForClass
+  | provincialOrderlyPaymentOfDebtsReliefGranted
+  | qualifiedForEnrolmentAtDesignatedInstitution
+  | specifiedEducationalInstitutionUnderCSLA
+  | termsCouldHaveFinancialImpactOnCrown
+  | usedInRespectOfLoanYearBeforeS2InForce
+  | wouldConstituteRiskToIntegrityOfAssistance
+  | wouldExposeStudentsOrCrownToFinancialRisk
+  | wouldExposeStudentsOrCrownToSignificantFinancialRisk
+  | wouldFacilitateInstitutionOffenceUnderActOfParliament
+  | wouldFacilitateStudentOrInstitutionOffenceUnderActOfParliament
+  deriving DecidableEq, Repr
+
+/-- Typed evaluation scenario for CSFA ss. 2 to 6.5
+    (`csfa-loans-agreements`). Carries boolean statutory facts plus
+    `yearsWithoutBorrowerPayment` (>= 1 in s. 5(a)(vi)),
+    `businessDaysSinceCollection` (<= 2 in s. 6.2(2)), and
+    `requestedAssistanceCents` / `s12MaximumCents` (s. 5(c)). -/
+structure CsfaLaCase where
+  facts : List CsfaLaFact := []
+  yearsWithoutBorrowerPayment : Nat := 0
+  businessDaysSinceCollection : Nat := 0
+  requestedAssistanceCents : Nat := 0
+  s12MaximumCents : Nat := 1000
+  deriving DecidableEq, Repr
+
+/-- Typed condition AST for CSFA ss. 2 to 6.5 (`csfa-loans-agreements`). -/
+inductive CsfaLaCond where
+  | fact : CsfaLaFact → CsfaLaCond
+  | yearsWithoutPaymentAtLeast : Nat → CsfaLaCond
+  | businessDaysSinceCollectionAtMost : Nat → CsfaLaCond
+  | amountNotExceedingS12Max : CsfaLaCond
+  | not : CsfaLaCond → CsfaLaCond
+  | and : CsfaLaCond → CsfaLaCond → CsfaLaCond
+  | or : CsfaLaCond → CsfaLaCond → CsfaLaCond
+  deriving DecidableEq, Repr
+
+/-- Evaluate a `CsfaLaCond` against a `CsfaLaCase`. -/
+def evalCsfaLaCond (c : CsfaLaCase) : CsfaLaCond → Bool
+  | .fact f => c.facts.contains f
+  | .yearsWithoutPaymentAtLeast n => decide (c.yearsWithoutBorrowerPayment ≥ n)
+  | .businessDaysSinceCollectionAtMost n => decide (c.businessDaysSinceCollection ≤ n)
+  | .amountNotExceedingS12Max => decide (c.requestedAssistanceCents ≤ c.s12MaximumCents)
+  | .not a => !(evalCsfaLaCond c a)
+  | .and a b => evalCsfaLaCond c a && evalCsfaLaCond c b
+  | .or a b => evalCsfaLaCond c a || evalCsfaLaCond c b
 
 /-- One hand-encoded rule. `provision` is the designation of
     the provision encoded (for example `"25(3)"`); `sectionLabel` is
@@ -7571,7 +7676,10 @@ def evalCcMaidCond (c : CcMaidCase) : CcMaidCond → Bool
     the prose stays in `conditions` either way. 
     `ccMaidCond` carries the typed `CcMaidCond` for Criminal Code
     ss. 240.1 to 243 (`cc-maid-suicide-organs`); the prose stays in
-    `conditions` either way. -/
+    `conditions` either way.
+    `csfaLaCond` carries the typed `CsfaLaCond` for Canada Student
+    Financial Assistance Act ss. 2 to 6.5 (`csfa-loans-agreements`);
+    the prose stays in `conditions` either way. -/
 
 structure Rule where
   id : String
@@ -7619,6 +7727,7 @@ structure Rule where
   oasPensionCond : Option OasPensionCond := none
   claimProofCond : Option ClaimProofCond := none
   ccMaidCond : Option CcMaidCond := none
+  csfaLaCond : Option CsfaLaCond := none
   deriving DecidableEq, Repr
 
 /-- Evaluate a rule's typed `ogrCond` against an `OgrCase`; returns `false`
@@ -7776,6 +7885,11 @@ def edgeExists (rules : List Rule) (id target : String)
 def evalRuleCcMaidCond (r : Rule) (c : CcMaidCase) : Bool :=
   match r.ccMaidCond with
   | some k => evalCcMaidCond c k
+/-- Evaluate a rule's typed `csfaLaCond` against a `CsfaLaCase`; returns `false`
+    when the rule has no lifted `csfaLaCond`. -/
+def evalRuleCsfaLaCond (r : Rule) (c : CsfaLaCase) : Bool :=
+  match r.csfaLaCond with
+  | some k => evalCsfaLaCond c k
   | none => false
 
 end CaLaw.Rules
