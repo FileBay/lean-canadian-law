@@ -1,4 +1,6 @@
 #!/usr/bin/env python3
+# Drafter: Grok Bot cloud coding agent
+# Reader: Grok Bot cloud coding agent (same family as the drafter)
 """Rules block bia-proposals: Bankruptcy and Insolvency Act (B-3),
 Part III, Proposals, ss. 50 to 66.4: Division I proposals (who may
 make one, classes of creditors, the notice of intention, the
@@ -2691,6 +2693,1002 @@ INTERACTIONS = [
 ]
 
 
+# Consumer-proposal lift (claim #887). Each value is an InsolvencyCond
+# over the vocabulary from the surplus-income and discharge slices,
+# extended only by new fields and constructors. Prose on these rules
+# stays in `conditions`. Every other conditional rule stays prose and
+# is remaining debt: Division I proposals (ss. 50 to 66.13) and
+# consumer-proposal filing, meeting and approval (ss. 66.11 to 66.3).
+# Drafter: Grok Bot cloud coding agent
+# Reader: Grok Bot cloud coding agent (same family as the drafter)
+def _and(*parts):
+    out = parts[-1]
+    for p in reversed(parts[:-1]):
+        out = {"and": [p, out]}
+    return out
+
+
+def _or(*parts):
+    out = parts[-1]
+    for p in reversed(parts[:-1]):
+        out = {"or": [p, out]}
+    return out
+
+
+def fact(name):
+    return {"fact": name}
+
+
+def neg(name):
+    return {"not": fact(name)}
+
+
+def payments_at_least(n):
+    return {"paymentsInDefaultAtLeast": n}
+
+
+def months_since_default_at_least(n):
+    return {"monthsSinceAnyPaymentDefaultAtLeast": n}
+
+
+def within_days_after_deemed(n):
+    return {"withinDaysAfterDeemedAnnulment": n}
+
+
+# Bool facts this slice names. Counts are constructors, not facts.
+FACTS = {
+    "consumerDebtorIsBankrupt",
+    "consumerProposalMadeByBankrupt",
+    "consumerProposalMade",
+    "consumerProposalFiled",
+    "consumerProposalApproved",
+    "consumerProposalDeemedApproved",
+    "consumerProposalWithdrawn",
+    "consumerProposalRefusedByCreditors",
+    "consumerProposalRefusedByCourt",
+    "consumerProposalAnnulled",
+    "consumerProposalDeemedAnnulled",
+    "consumerProposalRevived",
+    "consumerProposalFullyPerformed",
+    "consumerProposalProvidesOtherwise",
+    "amendmentPreviouslyFiled",
+    "amendmentWithdrawn",
+    "amendmentRefusedByCreditors",
+    "amendmentRefusedByCourt",
+    "administratorFilesAmendment",
+    "paymentsMonthlyOrMoreFrequent",
+    "courtPreviouslyOrderedOtherwise",
+    "courtOrderedOtherwise",
+    "administratorSentRevivalNotice",
+    "noticeOfObjectionFiledInPeriod",
+    "allProvedAcceptedClaimsPaidOrExtinguishedUnder178_2",
+    "byReasonOnlyOfInsolvencyOrFiling",
+    "byReasonOnlyOfInsolvencyFilingOrPreFilingServicesOrMaterial",
+    "agreementIsLease",
+    "applicantIsPartyToAnAgreement",
+    "applicantIsPublicUtility",
+    "applicantSatisfiesCourtOperationWouldLikelyCauseSignificantFinancialHardship",
+    "contractIsEligibleFinancialContract",
+    "eligibleFinancialContractEnteredIntoBeforeFiling",
+    "eligibleFinancialContractTerminatedOnOrAfterFiling",
+    "actionInAccordanceWithContract",
+    "netTerminationValuesOwedByConsumerDebtor",
+    "wageAssignmentMadeBeforeFiling",
+    "wagesEarnedAfterFiling",
+    "assignmentExceedsAmountDueUnderProposal",
+    "consumerDebtorAgreesToAssignment",
+    "assignmentMadeUnder66_35_2",
+    "assignmentNoticeServedOnPersonOwing",
+    "disciplineSoleGroundIsConsumerProposalFiling",
+    "refusedOrNeglectedCounsellingUnder66_13_2_b",
+    "thereAreInspectors",
+    "inspectorsHaveApprovedConsumerProposal",
+}
+
+COUNT_NODES = {
+    "paymentsInDefaultAtLeast",
+    "monthsSinceAnyPaymentDefaultAtLeast",
+    "withinDaysAfterDeemedAnnulment",
+    "daysSinceDeemedAnnulmentAtLeast",
+}
+
+# s. 66.31(1) chapeau: the court has not previously ordered otherwise,
+# and no amendment has previously been filed. Repeated on each
+# paragraph because each rule's tree is evaluated on its own.
+GATE_6631_1 = _and(
+    neg("courtPreviouslyOrderedOtherwise"),
+    neg("amendmentPreviouslyFiled"))
+
+# s. 66.31(1)(a): that chapeau, payments monthly or more frequent,
+# and the amount in default is at least three payments.
+DEEMED_THREE_PAYMENTS = _and(
+    GATE_6631_1,
+    fact("paymentsMonthlyOrMoreFrequent"),
+    payments_at_least(3))
+
+# s. 66.31(1)(b): that chapeau, payments less frequent than monthly,
+# and three months have passed after a default on any payment.
+DEEMED_THREE_MONTHS = _and(
+    GATE_6631_1,
+    neg("paymentsMonthlyOrMoreFrequent"),
+    months_since_default_at_least(3))
+
+# s. 66.31(2): an amendment filed before the deemed annulment is
+# withdrawn, or refused by the creditors, or refused by the court.
+AMENDMENT_WITHDRAWN_OR_REFUSED = _and(
+    fact("amendmentPreviouslyFiled"),
+    _or(
+        fact("amendmentWithdrawn"),
+        fact("amendmentRefusedByCreditors"),
+        fact("amendmentRefusedByCourt")))
+
+DEEMED_ANNULLED = fact("consumerProposalDeemedAnnulled")
+IS_BANKRUPT = fact("consumerDebtorIsBankrupt")
+NOT_BANKRUPT = neg("consumerDebtorIsBankrupt")
+
+# s. 66.31(4): the proposal was made by a bankrupt and is deemed annulled.
+# "Made by a bankrupt" is not the current-status fact used in s. 66.31(9).
+BANKRUPT_DEEMED = _and(
+    fact("consumerProposalMadeByBankrupt"),
+    DEEMED_ANNULLED)
+
+def days_since_deemed_at_least(n):
+    return {"daysSinceDeemedAnnulmentAtLeast": n}
+
+
+# s. 66.31(6): a deemed annulment of a proposal made by a person other
+# than a bankrupt, and the day is within 30 days after that day, or
+# within the prescribed number when one is recorded. Sending the notice
+# is the permission, not a condition of it.
+REVIVAL_NOTICE = _and(
+    neg("consumerProposalMadeByBankrupt"),
+    DEEMED_ANNULLED,
+    within_days_after_deemed(30))
+
+# s. 66.31(7): the 66.31(6) notice was sent, no objection was filed in
+# the revival period that subsection refers to, and that period has
+# expired. The period is 60 days after the deemed annulment, or the
+# prescribed number for revival, which is not the sending-window number.
+NO_OBJECTION = _and(
+    fact("administratorSentRevivalNotice"),
+    neg("noticeOfObjectionFiledInPeriod"),
+    days_since_deemed_at_least(60))
+
+# s. 66.31(9): the debtor is not a bankrupt and the proposal was deemed annulled.
+REVIVE_BY_COURT = _and(NOT_BANKRUPT, DEEMED_ANNULLED)
+
+ANNULLED_OR_DEEMED = _or(
+    fact("consumerProposalAnnulled"),
+    fact("consumerProposalDeemedAnnulled"))
+
+# s. 66.32(1): annulled or deemed annulled, the court has not ordered
+# otherwise, and the proved and accepted claims are not all paid in
+# full or extinguished under s. 178(2). One fact covers a mixed
+# resolution, where some claims are paid and the rest are extinguished.
+STILL_BARRED = _and(
+    ANNULLED_OR_DEEMED,
+    neg("courtOrderedOtherwise"),
+    neg("allProvedAcceptedClaimsPaidOrExtinguishedUnder178_2"))
+
+# The s. 66.34 "until" clause, shared by subsections (1) and (3).
+NOT_ENDED = _and(
+    neg("consumerProposalWithdrawn"),
+    neg("consumerProposalRefusedByCreditors"),
+    neg("consumerProposalRefusedByCourt"),
+    neg("consumerProposalAnnulled"),
+    neg("consumerProposalDeemedAnnulled"))
+
+# s. 66.34(1): a proposal has been filed, the only reasons are among
+# insolvency and the filing (either or both, and no other reason),
+# and the proposal has not ended. "By reason only that (a) or (b)"
+# scopes "only" over the disjunction.
+AGREEMENT_BAR = _and(
+    fact("consumerProposalFiled"),
+    fact("byReasonOnlyOfInsolvencyOrFiling"),
+    NOT_ENDED)
+
+# s. 66.34(3): the same shape, and the only reasons are among
+# insolvency, the filing, and non-payment for services rendered or
+# material provided before the filing.
+UTILITY_BAR = _and(
+    fact("consumerProposalFiled"),
+    fact("byReasonOnlyOfInsolvencyFilingOrPreFilingServicesOrMaterial"),
+    NOT_ENDED)
+
+# s. 66.34(8): an eligible financial contract entered into before the
+# filing, terminated on or after it, and the action follows the contract.
+EFC_CONTRACT = _and(
+    fact("contractIsEligibleFinancialContract"),
+    fact("eligibleFinancialContractEnteredIntoBeforeFiling"),
+    fact("eligibleFinancialContractTerminatedOnOrAfterFiling"))
+
+EFC_PERMITTED = _and(EFC_CONTRACT, fact("actionInAccordanceWithContract"))
+
+# s. 66.34(9): net termination values under the subsection (8) contract
+# are owed by the consumer debtor. The "in accordance with the contract"
+# limb is the permission in subsection (8), not this deeming.
+EFC_OWED = _and(
+    EFC_CONTRACT,
+    fact("netTerminationValuesOwedByConsumerDebtor"))
+
+# s. 66.35(1): a wage assignment made before the filing, as to wages
+# earned after the filing.
+WAGE_ASSIGNMENT_DEAD = _and(
+    fact("consumerProposalFiled"),
+    fact("wageAssignmentMadeBeforeFiling"),
+    fact("wagesEarnedAfterFiling"))
+
+# s. 66.35(2): after filing, and the assignment is not for more than is
+# due under the proposal unless the debtor agrees.
+ADMIN_ASSIGNMENT = _and(
+    fact("consumerProposalFiled"),
+    _or(
+        neg("assignmentExceedsAmountDueUnderProposal"),
+        fact("consumerDebtorAgreesToAssignment")))
+
+# s. 66.35(4) and the ending events: refused by the creditors or the
+# court, withdrawn, annulled, or deemed annulled.
+PROPOSAL_ENDED = _or(
+    fact("consumerProposalRefusedByCreditors"),
+    fact("consumerProposalRefusedByCourt"),
+    fact("consumerProposalWithdrawn"),
+    fact("consumerProposalAnnulled"),
+    fact("consumerProposalDeemedAnnulled"))
+
+# s. 66.37: the administrator files an amendment in either statutory
+# window. Before withdrawal, refusal, approval or deemed approval; or
+# after approval or deemed approval and before full performance,
+# annulment or deemed annulment.
+AMENDMENT_WINDOW = _or(
+    _and(
+        fact("consumerProposalFiled"),
+        fact("administratorFilesAmendment"),
+        neg("consumerProposalWithdrawn"),
+        neg("consumerProposalRefusedByCreditors"),
+        neg("consumerProposalRefusedByCourt"),
+        neg("consumerProposalApproved"),
+        neg("consumerProposalDeemedApproved")),
+    _and(
+        fact("consumerProposalFiled"),
+        fact("administratorFilesAmendment"),
+        _or(
+            fact("consumerProposalApproved"),
+            fact("consumerProposalDeemedApproved")),
+        neg("consumerProposalFullyPerformed"),
+        neg("consumerProposalAnnulled"),
+        neg("consumerProposalDeemedAnnulled")))
+
+# s. 66.4(2) chapeau: a consumer proposal made by a consumer debtor
+# who is a bankrupt. Repeated on each paragraph.
+CHAPEAU_664 = _and(
+    fact("consumerProposalMade"),
+    fact("consumerDebtorIsBankrupt"))
+
+# s. 66.4(2)(a): that chapeau, there are inspectors, and they have not
+# yet approved, so further action is still barred.
+INSPECTORS_FIRST = _and(
+    CHAPEAU_664,
+    fact("thereAreInspectors"),
+    neg("inspectorsHaveApprovedConsumerProposal"))
+
+# s. 66.4(2)(d): that chapeau, the proposal is approved or deemed
+# approved, and it does not provide otherwise.
+ANNULS_BANKRUPTCY = _and(
+    CHAPEAU_664,
+    _or(
+        fact("consumerProposalApproved"),
+        fact("consumerProposalDeemedApproved")),
+    neg("consumerProposalProvidesOtherwise"))
+
+CONDS = {
+    "BIA-66.31-1-a": DEEMED_THREE_PAYMENTS,
+    "BIA-66.31-1-b": DEEMED_THREE_MONTHS,
+    "BIA-66.31-2": AMENDMENT_WITHDRAWN_OR_REFUSED,
+    "BIA-66.31-3": DEEMED_ANNULLED,
+    "BIA-66.31-4": BANKRUPT_DEEMED,
+    "BIA-66.31-5": DEEMED_ANNULLED,
+    "BIA-66.31-6": REVIVAL_NOTICE,
+    "BIA-66.31-7": NO_OBJECTION,
+    "BIA-66.31-8": fact("noticeOfObjectionFiledInPeriod"),
+    "BIA-66.31-9": REVIVE_BY_COURT,
+    "BIA-66.31-10": fact("consumerProposalRevived"),
+    "BIA-66.31-11": fact("consumerProposalRevived"),
+    "BIA-66.32-1": STILL_BARRED,
+    "BIA-66.32-2": ANNULLED_OR_DEEMED,
+    "BIA-66.34-1": AGREEMENT_BAR,
+    "BIA-66.34-2": fact("agreementIsLease"),
+    "BIA-66.34-3": UTILITY_BAR,
+    "BIA-66.34-6": _and(
+        _or(
+            fact("applicantIsPartyToAnAgreement"),
+            fact("applicantIsPublicUtility")),
+        fact("applicantSatisfiesCourtOperationWouldLikelyCauseSignificantFinancialHardship")),
+    "BIA-66.34-8": EFC_PERMITTED,
+    "BIA-66.34-9": EFC_OWED,
+    "BIA-66.35-1": WAGE_ASSIGNMENT_DEAD,
+    "BIA-66.35-2": ADMIN_ASSIGNMENT,
+    "BIA-66.35-3": _and(
+        fact("assignmentMadeUnder66_35_2"),
+        neg("assignmentNoticeServedOnPersonOwing")),
+    "BIA-66.35-4": PROPOSAL_ENDED,
+    "BIA-66.36": fact("disciplineSoleGroundIsConsumerProposalFiling"),
+    "BIA-66.37": AMENDMENT_WINDOW,
+    "BIA-66.38-1": fact("consumerProposalFullyPerformed"),
+    "BIA-66.38-2": fact("refusedOrNeglectedCounsellingUnder66_13_2_b"),
+    "BIA-66.4-2-a": INSPECTORS_FIRST,
+    "BIA-66.4-2-b": CHAPEAU_664,
+    "BIA-66.4-2-c": CHAPEAU_664,
+    "BIA-66.4-2-d": ANNULS_BANKRUPTCY,
+}
+
+LIFTED = list(CONDS)
+
+CLAIMED_LIFTED = {
+    "BIA-66.31-1-a", "BIA-66.31-1-b", "BIA-66.31-2", "BIA-66.31-3",
+    "BIA-66.31-4", "BIA-66.31-5", "BIA-66.31-6", "BIA-66.31-7",
+    "BIA-66.31-8", "BIA-66.31-9", "BIA-66.31-10", "BIA-66.31-11",
+    "BIA-66.32-1", "BIA-66.32-2", "BIA-66.34-1", "BIA-66.34-2",
+    "BIA-66.34-3", "BIA-66.34-6", "BIA-66.34-8", "BIA-66.34-9",
+    "BIA-66.35-1", "BIA-66.35-2", "BIA-66.35-3", "BIA-66.35-4",
+    "BIA-66.36", "BIA-66.37", "BIA-66.38-1", "BIA-66.38-2",
+    "BIA-66.4-2-a", "BIA-66.4-2-b", "BIA-66.4-2-c", "BIA-66.4-2-d",
+}
+
+
+def check_icond(c, rid, failures):
+    if not isinstance(c, dict) or len(c) != 1:
+        failures.append(f"{rid}: malformed insolvency cond node {c!r}")
+        return
+    (k, v), = c.items()
+    if k == "fact":
+        if v not in FACTS:
+            failures.append(f"{rid}: undeclared insolvency fact {v!r}")
+    elif k in COUNT_NODES:
+        if isinstance(v, bool) or not isinstance(v, int) or v <= 0:
+            failures.append(f"{rid}: bad count bound {v!r}")
+    elif k in ("and", "or"):
+        if not isinstance(v, list) or len(v) != 2:
+            failures.append(f"{rid}: {k} node needs two parts {c!r}")
+            return
+        check_icond(v[0], rid, failures)
+        check_icond(v[1], rid, failures)
+    elif k == "not":
+        check_icond(v, rid, failures)
+    else:
+        failures.append(f"{rid}: unknown insolvency cond node {k!r}")
+
+
+def render_icond(c):
+    (k, v), = c.items()
+    if k == "fact":
+        return f"InsolvencyCond.fact .{v}"
+    if k in COUNT_NODES:
+        return f"InsolvencyCond.{k} {v}"
+    if k in ("and", "or"):
+        return (f"InsolvencyCond.{k} ({render_icond(v[0])}) "
+                f"({render_icond(v[1])})")
+    if k == "not":
+        return f"InsolvencyCond.not ({render_icond(v)})"
+    raise ValueError(f"unknown insolvency cond node {k!r}")
+
+
+def py_eval(c, kw):
+    """The same comparisons as evalInsolvencyCond, for the case list."""
+    (k, v), = c.items()
+    if k == "fact":
+        return bool(kw.get(v, False))
+    if k == "not":
+        return not py_eval(v, kw)
+    if k == "and":
+        return py_eval(v[0], kw) and py_eval(v[1], kw)
+    if k == "or":
+        return py_eval(v[0], kw) or py_eval(v[1], kw)
+    if k == "paymentsInDefaultAtLeast":
+        return kw.get("paymentsInDefault", 0) >= v
+    if k == "monthsSinceAnyPaymentDefaultAtLeast":
+        return kw.get("monthsSinceAnyPaymentDefault", 0) >= v
+    if k == "withinDaysAfterDeemedAnnulment":
+        prescribed = kw.get("prescribedDaysAfterDeemedAnnulment", 0)
+        bound = v if prescribed == 0 else prescribed
+        days = kw.get("daysSinceDeemedAnnulment", 0)
+        return 0 < days <= bound
+    if k == "daysSinceDeemedAnnulmentAtLeast":
+        prescribed = kw.get("prescribedDaysForAutomaticRevival", 0)
+        bound = v if prescribed == 0 else prescribed
+        return kw.get("daysSinceDeemedAnnulment", 0) >= bound
+    raise ValueError(f"unknown insolvency cond node {k!r}")
+
+
+COND_EVALUATOR = r'''
+/-- Whether a rule's lifted insolvency condition holds of a
+    matter; false where the rule carries no lifted condition. -/
+def insolvencyCondHolds (r : Rule) (m : InsolvencyMatter) : Bool :=
+  match r.insolvencyCond with
+  | some c => evalInsolvencyCond m c
+  | none => false
+'''
+
+# Bool fields added by this slice, in structure order. Earlier
+# bools stay false: these conditions do not read them. Day counts
+# from the surplus-income slice stay 0. Discharge counts stay 0.
+PROPOSAL_BOOLS = [
+    "consumerDebtorIsBankrupt",
+    "consumerProposalMadeByBankrupt",
+    "consumerProposalMade",
+    "consumerProposalFiled",
+    "consumerProposalApproved",
+    "consumerProposalDeemedApproved",
+    "consumerProposalWithdrawn",
+    "consumerProposalRefusedByCreditors",
+    "consumerProposalRefusedByCourt",
+    "consumerProposalAnnulled",
+    "consumerProposalDeemedAnnulled",
+    "consumerProposalRevived",
+    "consumerProposalFullyPerformed",
+    "consumerProposalProvidesOtherwise",
+    "amendmentPreviouslyFiled",
+    "amendmentWithdrawn",
+    "amendmentRefusedByCreditors",
+    "amendmentRefusedByCourt",
+    "administratorFilesAmendment",
+    "paymentsMonthlyOrMoreFrequent",
+    "courtPreviouslyOrderedOtherwise",
+    "courtOrderedOtherwise",
+    "administratorSentRevivalNotice",
+    "noticeOfObjectionFiledInPeriod",
+    "allProvedAcceptedClaimsPaidOrExtinguishedUnder178_2",
+    "byReasonOnlyOfInsolvencyOrFiling",
+    "byReasonOnlyOfInsolvencyFilingOrPreFilingServicesOrMaterial",
+    "agreementIsLease",
+    "applicantIsPartyToAnAgreement",
+    "applicantIsPublicUtility",
+    "applicantSatisfiesCourtOperationWouldLikelyCauseSignificantFinancialHardship",
+    "contractIsEligibleFinancialContract",
+    "eligibleFinancialContractEnteredIntoBeforeFiling",
+    "eligibleFinancialContractTerminatedOnOrAfterFiling",
+    "actionInAccordanceWithContract",
+    "netTerminationValuesOwedByConsumerDebtor",
+    "wageAssignmentMadeBeforeFiling",
+    "wagesEarnedAfterFiling",
+    "assignmentExceedsAmountDueUnderProposal",
+    "consumerDebtorAgreesToAssignment",
+    "assignmentMadeUnder66_35_2",
+    "assignmentNoticeServedOnPersonOwing",
+    "disciplineSoleGroundIsConsumerProposalFiling",
+    "refusedOrNeglectedCounsellingUnder66_13_2_b",
+    "thereAreInspectors",
+    "inspectorsHaveApprovedConsumerProposal",
+]
+
+PROPOSAL_NATS = [
+    "paymentsInDefault",
+    "monthsSinceAnyPaymentDefault",
+    "daysSinceDeemedAnnulment",
+    "prescribedDaysAfterDeemedAnnulment",
+    "prescribedDaysForAutomaticRevival",
+]
+
+
+def M(name, **kw):
+    unknown = set(kw) - set(PROPOSAL_BOOLS) - set(PROPOSAL_NATS)
+    if unknown:
+        raise ValueError(f"{name}: unknown matter fields {sorted(unknown)}")
+    return (name, kw)
+
+
+def render_matter(name, kw):
+    def b(field):
+        return "true" if kw.get(field) else "false"
+
+    # Fields of InsolvencyMatter with no default. The discharge
+    # fields have defaults and these conditions do not read them.
+    earlier = [
+        "bankruptcyOrderGranted", "assignmentFiled", "assignmentDeemed",
+        "earnedOrReceivedBetweenBankruptcyAndDischarge",
+        "revenueOfWhateverNature", "wrongfulDismissalDamages",
+        "payEquitySettlement", "workersCompensationAmount",
+        "giftLegacyInheritanceOrOtherWindfall",
+        "trusteeFixedAnotherAmountUnder68_5_1",
+        "trusteeAndBankruptNotInAgreement", "sentWithoutDelay",
+        "inPrescribedForm", "trusteeInformedCreditorOfFixedAmount",
+        "creditorRequestedMediation", "trusteeSentMediationRequest",
+        "officialReceiverRequestedApplication",
+        "trusteeHasNotImplementedRecommendationUnder68_5",
+        "bankruptEntitledToReceiveMoneyFromPerson",
+        "orderServedUnder68_13",
+        "bankruptIndividualRequiredToPayEstate",
+        "oppositionToAutomaticDischargeFiled",
+        "onDayWouldHaveBeenAutomaticallyDischarged",
+    ]
+    head = ", ".join(f"{field} := false" for field in earlier)
+    bools = ", ".join(f"{field} := {b(field)}" for field in PROPOSAL_BOOLS)
+    nats = ", ".join(
+        f"{field} := {kw.get(field, 0)}" for field in PROPOSAL_NATS)
+    return (
+        f"def {name} : InsolvencyMatter :=\n"
+        f"  {{ daysAfterTrusteeInformedCreditor := 0, "
+        f"daysAfterThirtyDayPeriodEnds := 0,\n"
+        f"    {head},\n"
+        f"    {bools},\n"
+        f"    {nats} }}")
+
+
+_PAY3 = dict(paymentsMonthlyOrMoreFrequent=True, paymentsInDefault=3)
+_MONTH3 = dict(monthsSinceAnyPaymentDefault=3)
+_NOTICE30 = dict(
+    consumerProposalDeemedAnnulled=True,
+    daysSinceDeemedAnnulment=30)
+_EFC = dict(
+    contractIsEligibleFinancialContract=True,
+    eligibleFinancialContractEnteredIntoBeforeFiling=True,
+    eligibleFinancialContractTerminatedOnOrAfterFiling=True)
+_OPEN = dict(
+    consumerProposalFiled=True,
+    byReasonOnlyOfInsolvencyOrFiling=True)
+_UTIL = dict(
+    consumerProposalFiled=True,
+    byReasonOnlyOfInsolvencyFilingOrPreFilingServicesOrMaterial=True)
+_BANKRUPT_MADE = dict(
+    consumerProposalMade=True,
+    consumerDebtorIsBankrupt=True)
+
+MATTERS = [
+    M("m_none"),
+    M("m_1a_three", **_PAY3),
+    M("m_1a_two", paymentsMonthlyOrMoreFrequent=True, paymentsInDefault=2),
+    M("m_1a_four", paymentsMonthlyOrMoreFrequent=True, paymentsInDefault=4),
+    M("m_1a_less_often", paymentsInDefault=3),
+    M("m_1a_court", courtPreviouslyOrderedOtherwise=True, **_PAY3),
+    M("m_1a_amended", amendmentPreviouslyFiled=True, **_PAY3),
+    M("m_1b_three", **_MONTH3),
+    M("m_1b_two", monthsSinceAnyPaymentDefault=2),
+    M("m_1b_four", monthsSinceAnyPaymentDefault=4),
+    M("m_1b_monthly", paymentsMonthlyOrMoreFrequent=True, **_MONTH3),
+    M("m_1b_court", courtPreviouslyOrderedOtherwise=True, **_MONTH3),
+    M("m_1b_amended", amendmentPreviouslyFiled=True, **_MONTH3),
+    M("m_2_withdrawn", amendmentPreviouslyFiled=True, amendmentWithdrawn=True),
+    M("m_2_creditors", amendmentPreviouslyFiled=True,
+      amendmentRefusedByCreditors=True),
+    M("m_2_court", amendmentPreviouslyFiled=True,
+      amendmentRefusedByCourt=True),
+    M("m_2_pending", amendmentPreviouslyFiled=True),
+    M("m_2_no_amendment", amendmentWithdrawn=True),
+    M("m_deemed", consumerProposalDeemedAnnulled=True),
+    M("m_4_yes", consumerProposalMadeByBankrupt=True,
+      consumerProposalDeemedAnnulled=True),
+    M("m_4_not_bankrupt", consumerProposalDeemedAnnulled=True),
+    M("m_4_not_deemed", consumerProposalMadeByBankrupt=True),
+    M("m_6_day30", **_NOTICE30),
+    M("m_6_day31", consumerProposalDeemedAnnulled=True,
+      daysSinceDeemedAnnulment=31),
+    M("m_6_day0", consumerProposalDeemedAnnulled=True,
+      daysSinceDeemedAnnulment=0),
+    M("m_6_day1", consumerProposalDeemedAnnulled=True,
+      daysSinceDeemedAnnulment=1),
+    M("m_6_made_by_bankrupt", consumerProposalMadeByBankrupt=True,
+      **_NOTICE30),
+    M("m_6_not_deemed", daysSinceDeemedAnnulment=30),
+    M("m_6_prescribed20", consumerProposalDeemedAnnulled=True,
+      daysSinceDeemedAnnulment=20,
+      prescribedDaysAfterDeemedAnnulment=20),
+    M("m_6_prescribed21", consumerProposalDeemedAnnulled=True,
+      daysSinceDeemedAnnulment=21,
+      prescribedDaysAfterDeemedAnnulment=20),
+    M("m_7_day60", administratorSentRevivalNotice=True,
+      daysSinceDeemedAnnulment=60),
+    M("m_7_day59", administratorSentRevivalNotice=True,
+      daysSinceDeemedAnnulment=59),
+    M("m_7_objection", administratorSentRevivalNotice=True,
+      noticeOfObjectionFiledInPeriod=True, daysSinceDeemedAnnulment=60),
+    M("m_7_not_sent", daysSinceDeemedAnnulment=60),
+    M("m_7_prescribed45", administratorSentRevivalNotice=True,
+      daysSinceDeemedAnnulment=45, prescribedDaysForAutomaticRevival=45),
+    M("m_7_prescribed44", administratorSentRevivalNotice=True,
+      daysSinceDeemedAnnulment=44, prescribedDaysForAutomaticRevival=45),
+    M("m_8_yes", noticeOfObjectionFiledInPeriod=True),
+    M("m_9_yes", consumerProposalDeemedAnnulled=True),
+    M("m_9_bankrupt", consumerDebtorIsBankrupt=True,
+      consumerProposalDeemedAnnulled=True),
+    M("m_revived", consumerProposalRevived=True),
+    M("m_32_annulled", consumerProposalAnnulled=True),
+    M("m_32_deemed", consumerProposalDeemedAnnulled=True),
+    M("m_32_court", consumerProposalAnnulled=True, courtOrderedOtherwise=True),
+    M("m_32_paid", consumerProposalAnnulled=True,
+      allProvedAcceptedClaimsPaidOrExtinguishedUnder178_2=True),
+    M("m_34_insolvent", **_OPEN),
+    M("m_34_other_reason", consumerProposalFiled=True),
+    M("m_34_withdrawn", consumerProposalWithdrawn=True, **_OPEN),
+    M("m_34_refused_creditors", consumerProposalRefusedByCreditors=True,
+      **_OPEN),
+    M("m_34_refused_court", consumerProposalRefusedByCourt=True, **_OPEN),
+    M("m_34_annulled", consumerProposalAnnulled=True, **_OPEN),
+    M("m_34_deemed", consumerProposalDeemedAnnulled=True, **_OPEN),
+    M("m_34_not_filed", byReasonOnlyOfInsolvencyOrFiling=True),
+    M("m_lease", agreementIsLease=True),
+    M("m_util_yes", **_UTIL),
+    M("m_util_ended", consumerProposalDeemedAnnulled=True, **_UTIL),
+    M("m_hardship_party", applicantIsPartyToAnAgreement=True,
+      applicantSatisfiesCourtOperationWouldLikelyCauseSignificantFinancialHardship=True),
+    M("m_hardship_utility", applicantIsPublicUtility=True,
+      applicantSatisfiesCourtOperationWouldLikelyCauseSignificantFinancialHardship=True),
+    M("m_hardship_no_standing",
+      applicantSatisfiesCourtOperationWouldLikelyCauseSignificantFinancialHardship=True),
+    M("m_hardship_no_harm", applicantIsPartyToAnAgreement=True),
+    M("m_efc_yes", actionInAccordanceWithContract=True, **_EFC),
+    M("m_efc_not_efc", actionInAccordanceWithContract=True,
+      eligibleFinancialContractEnteredIntoBeforeFiling=True,
+      eligibleFinancialContractTerminatedOnOrAfterFiling=True),
+    M("m_efc_not_before", actionInAccordanceWithContract=True,
+      contractIsEligibleFinancialContract=True,
+      eligibleFinancialContractTerminatedOnOrAfterFiling=True),
+    M("m_efc_not_terminated", actionInAccordanceWithContract=True,
+      contractIsEligibleFinancialContract=True,
+      eligibleFinancialContractEnteredIntoBeforeFiling=True),
+    M("m_efc_not_accordance", **_EFC),
+    M("m_efc_owed", netTerminationValuesOwedByConsumerDebtor=True, **_EFC),
+    M("m_efc_not_owed", **_EFC),
+    M("m_efc_owed_open", netTerminationValuesOwedByConsumerDebtor=True,
+      contractIsEligibleFinancialContract=True,
+      eligibleFinancialContractEnteredIntoBeforeFiling=True),
+    M("m_wage_yes", consumerProposalFiled=True,
+      wageAssignmentMadeBeforeFiling=True, wagesEarnedAfterFiling=True),
+    M("m_wage_not_before", consumerProposalFiled=True,
+      wagesEarnedAfterFiling=True),
+    M("m_wage_not_after", consumerProposalFiled=True,
+      wageAssignmentMadeBeforeFiling=True),
+    M("m_wage_not_filed", wageAssignmentMadeBeforeFiling=True,
+      wagesEarnedAfterFiling=True),
+    M("m_asg_within", consumerProposalFiled=True),
+    M("m_asg_agreed", consumerProposalFiled=True,
+      assignmentExceedsAmountDueUnderProposal=True,
+      consumerDebtorAgreesToAssignment=True),
+    M("m_asg_over", consumerProposalFiled=True,
+      assignmentExceedsAmountDueUnderProposal=True),
+    M("m_asg_not_filed", consumerDebtorAgreesToAssignment=True),
+    M("m_asg2_unserved", assignmentMadeUnder66_35_2=True),
+    M("m_notice_served", assignmentMadeUnder66_35_2=True,
+      assignmentNoticeServedOnPersonOwing=True),
+    M("m_ended_creditors", consumerProposalRefusedByCreditors=True),
+    M("m_ended_court", consumerProposalRefusedByCourt=True),
+    M("m_ended_withdrawn", consumerProposalWithdrawn=True),
+    M("m_ended_annulled", consumerProposalAnnulled=True),
+    M("m_ended_deemed", consumerProposalDeemedAnnulled=True),
+    M("m_sole", disciplineSoleGroundIsConsumerProposalFiling=True),
+    M("m_37_before", consumerProposalFiled=True,
+      administratorFilesAmendment=True),
+    M("m_37_after_approved", consumerProposalFiled=True,
+      administratorFilesAmendment=True, consumerProposalApproved=True),
+    M("m_37_after_deemed", consumerProposalFiled=True,
+      administratorFilesAmendment=True,
+      consumerProposalDeemedApproved=True),
+    M("m_37_not_filed_amendment", consumerProposalFiled=True),
+    M("m_37_refused", consumerProposalFiled=True,
+      administratorFilesAmendment=True,
+      consumerProposalRefusedByCreditors=True),
+    M("m_37_performed", consumerProposalFiled=True,
+      administratorFilesAmendment=True, consumerProposalApproved=True,
+      consumerProposalFullyPerformed=True),
+    M("m_37_annulled_after", consumerProposalFiled=True,
+      administratorFilesAmendment=True, consumerProposalApproved=True,
+      consumerProposalAnnulled=True),
+    M("m_performed", consumerProposalFullyPerformed=True),
+    M("m_counsel", refusedOrNeglectedCounsellingUnder66_13_2_b=True),
+    M("m_4a_yes", thereAreInspectors=True, **_BANKRUPT_MADE),
+    M("m_4a_approved", thereAreInspectors=True,
+      inspectorsHaveApprovedConsumerProposal=True, **_BANKRUPT_MADE),
+    M("m_4a_no_inspectors", **_BANKRUPT_MADE),
+    M("m_4a_not_bankrupt", consumerProposalMade=True, thereAreInspectors=True),
+    M("m_4a_not_made", consumerDebtorIsBankrupt=True, thereAreInspectors=True),
+    M("m_4bc_yes", **_BANKRUPT_MADE),
+    M("m_4bc_not_bankrupt", consumerProposalMade=True),
+    M("m_4bc_not_made", consumerDebtorIsBankrupt=True),
+    M("m_4d_approved", consumerProposalApproved=True, **_BANKRUPT_MADE),
+    M("m_4d_deemed", consumerProposalDeemedApproved=True, **_BANKRUPT_MADE),
+    M("m_4d_otherwise", consumerProposalApproved=True,
+      consumerProposalProvidesOtherwise=True, **_BANKRUPT_MADE),
+    M("m_4d_not_approved", **_BANKRUPT_MADE),
+    M("m_4d_not_bankrupt", consumerProposalMade=True,
+      consumerProposalApproved=True),
+    M("m_leaf_pay2", paymentsInDefault=2),
+    M("m_leaf_pay3", paymentsInDefault=3),
+    M("m_leaf_pay4", paymentsInDefault=4),
+    M("m_leaf_mo2", monthsSinceAnyPaymentDefault=2),
+    M("m_leaf_mo3", monthsSinceAnyPaymentDefault=3),
+    M("m_leaf_mo4", monthsSinceAnyPaymentDefault=4),
+    M("m_leaf_d0", daysSinceDeemedAnnulment=0),
+    M("m_leaf_d1", daysSinceDeemedAnnulment=1),
+    M("m_leaf_d30", daysSinceDeemedAnnulment=30),
+    M("m_leaf_d31", daysSinceDeemedAnnulment=31),
+    M("m_leaf_d59", daysSinceDeemedAnnulment=59),
+    M("m_leaf_d60", daysSinceDeemedAnnulment=60),
+    M("m_leaf_r44", daysSinceDeemedAnnulment=44,
+      prescribedDaysForAutomaticRevival=45),
+    M("m_leaf_r45", daysSinceDeemedAnnulment=45,
+      prescribedDaysForAutomaticRevival=45),
+    M("m_leaf_p20", daysSinceDeemedAnnulment=20,
+      prescribedDaysAfterDeemedAnnulment=20),
+    M("m_leaf_p21", daysSinceDeemedAnnulment=21,
+      prescribedDaysAfterDeemedAnnulment=20),
+    M("m_leaf_p30", daysSinceDeemedAnnulment=30,
+      prescribedDaysAfterDeemedAnnulment=20),
+]
+
+COND_CASES = [
+    ("cond_1a_three", "m_1a_three", "BIA-66.31-1-a", True),
+    ("cond_1a_two", "m_1a_two", "BIA-66.31-1-a", False),
+    ("cond_1a_four", "m_1a_four", "BIA-66.31-1-a", True),
+    ("cond_1a_less_often", "m_1a_less_often", "BIA-66.31-1-a", False),
+    ("cond_1a_court", "m_1a_court", "BIA-66.31-1-a", False),
+    ("cond_1a_amended", "m_1a_amended", "BIA-66.31-1-a", False),
+    ("cond_1a_none", "m_none", "BIA-66.31-1-a", False),
+    ("cond_1b_three", "m_1b_three", "BIA-66.31-1-b", True),
+    ("cond_1b_two", "m_1b_two", "BIA-66.31-1-b", False),
+    ("cond_1b_four", "m_1b_four", "BIA-66.31-1-b", True),
+    ("cond_1b_monthly", "m_1b_monthly", "BIA-66.31-1-b", False),
+    ("cond_1b_court", "m_1b_court", "BIA-66.31-1-b", False),
+    ("cond_1b_amended", "m_1b_amended", "BIA-66.31-1-b", False),
+    ("cond_1b_none", "m_none", "BIA-66.31-1-b", False),
+    ("cond_2_withdrawn", "m_2_withdrawn", "BIA-66.31-2", True),
+    ("cond_2_creditors", "m_2_creditors", "BIA-66.31-2", True),
+    ("cond_2_court", "m_2_court", "BIA-66.31-2", True),
+    ("cond_2_pending", "m_2_pending", "BIA-66.31-2", False),
+    ("cond_2_no_amendment", "m_2_no_amendment", "BIA-66.31-2", False),
+    ("cond_3_yes", "m_deemed", "BIA-66.31-3", True),
+    ("cond_3_no", "m_none", "BIA-66.31-3", False),
+    ("cond_4_yes", "m_4_yes", "BIA-66.31-4", True),
+    ("cond_4_not_bankrupt", "m_4_not_bankrupt", "BIA-66.31-4", False),
+    ("cond_4_not_deemed", "m_4_not_deemed", "BIA-66.31-4", False),
+    ("cond_5_yes", "m_deemed", "BIA-66.31-5", True),
+    ("cond_5_no", "m_none", "BIA-66.31-5", False),
+    ("cond_6_day30", "m_6_day30", "BIA-66.31-6", True),
+    ("cond_6_day31", "m_6_day31", "BIA-66.31-6", False),
+    ("cond_6_day0", "m_6_day0", "BIA-66.31-6", False),
+    ("cond_6_day1", "m_6_day1", "BIA-66.31-6", True),
+    ("cond_6_made_by_bankrupt", "m_6_made_by_bankrupt", "BIA-66.31-6", False),
+    ("cond_6_not_deemed", "m_6_not_deemed", "BIA-66.31-6", False),
+    ("cond_6_prescribed20", "m_6_prescribed20", "BIA-66.31-6", True),
+    ("cond_6_prescribed21", "m_6_prescribed21", "BIA-66.31-6", False),
+    ("cond_7_day60", "m_7_day60", "BIA-66.31-7", True),
+    ("cond_7_day59", "m_7_day59", "BIA-66.31-7", False),
+    ("cond_7_objection", "m_7_objection", "BIA-66.31-7", False),
+    ("cond_7_not_sent", "m_7_not_sent", "BIA-66.31-7", False),
+    ("cond_7_prescribed45", "m_7_prescribed45", "BIA-66.31-7", True),
+    ("cond_7_prescribed44", "m_7_prescribed44", "BIA-66.31-7", False),
+    ("cond_8_yes", "m_8_yes", "BIA-66.31-8", True),
+    ("cond_8_no", "m_none", "BIA-66.31-8", False),
+    ("cond_9_yes", "m_9_yes", "BIA-66.31-9", True),
+    ("cond_9_bankrupt", "m_9_bankrupt", "BIA-66.31-9", False),
+    ("cond_9_not_deemed", "m_none", "BIA-66.31-9", False),
+    ("cond_10_yes", "m_revived", "BIA-66.31-10", True),
+    ("cond_10_no", "m_none", "BIA-66.31-10", False),
+    ("cond_11_yes", "m_revived", "BIA-66.31-11", True),
+    ("cond_11_no", "m_none", "BIA-66.31-11", False),
+    ("cond_32_annulled", "m_32_annulled", "BIA-66.32-1", True),
+    ("cond_32_deemed", "m_32_deemed", "BIA-66.32-1", True),
+    ("cond_32_court", "m_32_court", "BIA-66.32-1", False),
+    ("cond_32_paid", "m_32_paid", "BIA-66.32-1", False),
+    ("cond_32_neither", "m_none", "BIA-66.32-1", False),
+    ("cond_322_annulled", "m_32_annulled", "BIA-66.32-2", True),
+    ("cond_322_deemed", "m_32_deemed", "BIA-66.32-2", True),
+    ("cond_322_neither", "m_none", "BIA-66.32-2", False),
+    ("cond_341_only_those_reasons", "m_34_insolvent", "BIA-66.34-1", True),
+    ("cond_341_other_reason", "m_34_other_reason", "BIA-66.34-1", False),
+    ("cond_341_withdrawn", "m_34_withdrawn", "BIA-66.34-1", False),
+    ("cond_341_refused_creditors", "m_34_refused_creditors", "BIA-66.34-1", False),
+    ("cond_341_refused_court", "m_34_refused_court", "BIA-66.34-1", False),
+    ("cond_341_annulled", "m_34_annulled", "BIA-66.34-1", False),
+    ("cond_341_deemed", "m_34_deemed", "BIA-66.34-1", False),
+    ("cond_341_not_filed", "m_34_not_filed", "BIA-66.34-1", False),
+    ("cond_342_yes", "m_lease", "BIA-66.34-2", True),
+    ("cond_342_no", "m_none", "BIA-66.34-2", False),
+    ("cond_343_yes", "m_util_yes", "BIA-66.34-3", True),
+    ("cond_343_ended", "m_util_ended", "BIA-66.34-3", False),
+    ("cond_343_no_reason", "m_34_other_reason", "BIA-66.34-3", False),
+    ("cond_346_party", "m_hardship_party", "BIA-66.34-6", True),
+    ("cond_346_utility", "m_hardship_utility", "BIA-66.34-6", True),
+    ("cond_346_no_standing", "m_hardship_no_standing", "BIA-66.34-6", False),
+    ("cond_346_no_harm", "m_hardship_no_harm", "BIA-66.34-6", False),
+    ("cond_348_yes", "m_efc_yes", "BIA-66.34-8", True),
+    ("cond_348_not_efc", "m_efc_not_efc", "BIA-66.34-8", False),
+    ("cond_348_not_before", "m_efc_not_before", "BIA-66.34-8", False),
+    ("cond_348_not_terminated", "m_efc_not_terminated", "BIA-66.34-8", False),
+    ("cond_348_not_accordance", "m_efc_not_accordance", "BIA-66.34-8", False),
+    ("cond_349_yes", "m_efc_owed", "BIA-66.34-9", True),
+    ("cond_349_not_owed", "m_efc_not_owed", "BIA-66.34-9", False),
+    ("cond_349_not_terminated", "m_efc_owed_open", "BIA-66.34-9", False),
+    ("cond_351_yes", "m_wage_yes", "BIA-66.35-1", True),
+    ("cond_351_not_before", "m_wage_not_before", "BIA-66.35-1", False),
+    ("cond_351_not_after", "m_wage_not_after", "BIA-66.35-1", False),
+    ("cond_351_not_filed", "m_wage_not_filed", "BIA-66.35-1", False),
+    ("cond_352_within", "m_asg_within", "BIA-66.35-2", True),
+    ("cond_352_agreed", "m_asg_agreed", "BIA-66.35-2", True),
+    ("cond_352_over", "m_asg_over", "BIA-66.35-2", False),
+    ("cond_352_not_filed", "m_asg_not_filed", "BIA-66.35-2", False),
+    ("cond_353_not_served", "m_asg2_unserved", "BIA-66.35-3", True),
+    ("cond_353_served", "m_notice_served", "BIA-66.35-3", False),
+    ("cond_353_no_assignment", "m_none", "BIA-66.35-3", False),
+    ("cond_354_creditors", "m_ended_creditors", "BIA-66.35-4", True),
+    ("cond_354_court", "m_ended_court", "BIA-66.35-4", True),
+    ("cond_354_withdrawn", "m_ended_withdrawn", "BIA-66.35-4", True),
+    ("cond_354_annulled", "m_ended_annulled", "BIA-66.35-4", True),
+    ("cond_354_deemed", "m_ended_deemed", "BIA-66.35-4", True),
+    ("cond_354_none", "m_none", "BIA-66.35-4", False),
+    ("cond_36_yes", "m_sole", "BIA-66.36", True),
+    ("cond_36_no", "m_none", "BIA-66.36", False),
+    ("cond_37_before", "m_37_before", "BIA-66.37", True),
+    ("cond_37_after_approved", "m_37_after_approved", "BIA-66.37", True),
+    ("cond_37_after_deemed", "m_37_after_deemed", "BIA-66.37", True),
+    ("cond_37_no_amendment", "m_37_not_filed_amendment", "BIA-66.37", False),
+    ("cond_37_refused", "m_37_refused", "BIA-66.37", False),
+    ("cond_37_performed", "m_37_performed", "BIA-66.37", False),
+    ("cond_37_annulled_after", "m_37_annulled_after", "BIA-66.37", False),
+    ("cond_381_yes", "m_performed", "BIA-66.38-1", True),
+    ("cond_381_no", "m_none", "BIA-66.38-1", False),
+    ("cond_382_yes", "m_counsel", "BIA-66.38-2", True),
+    ("cond_382_no", "m_none", "BIA-66.38-2", False),
+    ("cond_42a_yes", "m_4a_yes", "BIA-66.4-2-a", True),
+    ("cond_42a_approved", "m_4a_approved", "BIA-66.4-2-a", False),
+    ("cond_42a_no_inspectors", "m_4a_no_inspectors", "BIA-66.4-2-a", False),
+    ("cond_42a_not_bankrupt", "m_4a_not_bankrupt", "BIA-66.4-2-a", False),
+    ("cond_42a_not_made", "m_4a_not_made", "BIA-66.4-2-a", False),
+    ("cond_42b_yes", "m_4bc_yes", "BIA-66.4-2-b", True),
+    ("cond_42b_not_bankrupt", "m_4bc_not_bankrupt", "BIA-66.4-2-b", False),
+    ("cond_42b_not_made", "m_4bc_not_made", "BIA-66.4-2-b", False),
+    ("cond_42c_yes", "m_4bc_yes", "BIA-66.4-2-c", True),
+    ("cond_42c_not_bankrupt", "m_4bc_not_bankrupt", "BIA-66.4-2-c", False),
+    ("cond_42c_not_made", "m_4bc_not_made", "BIA-66.4-2-c", False),
+    ("cond_42d_approved", "m_4d_approved", "BIA-66.4-2-d", True),
+    ("cond_42d_deemed", "m_4d_deemed", "BIA-66.4-2-d", True),
+    ("cond_42d_otherwise", "m_4d_otherwise", "BIA-66.4-2-d", False),
+    ("cond_42d_not_approved", "m_4d_not_approved", "BIA-66.4-2-d", False),
+    ("cond_42d_not_bankrupt", "m_4d_not_bankrupt", "BIA-66.4-2-d", False),
+]
+
+LEAF_CASES = [
+    ("cond_leaf_pay2", "m_leaf_pay2", "paymentsInDefaultAtLeast", 3, False),
+    ("cond_leaf_pay3", "m_leaf_pay3", "paymentsInDefaultAtLeast", 3, True),
+    ("cond_leaf_pay4", "m_leaf_pay4", "paymentsInDefaultAtLeast", 3, True),
+    ("cond_leaf_mo2", "m_leaf_mo2", "monthsSinceAnyPaymentDefaultAtLeast", 3, False),
+    ("cond_leaf_mo3", "m_leaf_mo3", "monthsSinceAnyPaymentDefaultAtLeast", 3, True),
+    ("cond_leaf_mo4", "m_leaf_mo4", "monthsSinceAnyPaymentDefaultAtLeast", 3, True),
+    ("cond_leaf_d0", "m_leaf_d0", "withinDaysAfterDeemedAnnulment", 30, False),
+    ("cond_leaf_d1", "m_leaf_d1", "withinDaysAfterDeemedAnnulment", 30, True),
+    ("cond_leaf_d30", "m_leaf_d30", "withinDaysAfterDeemedAnnulment", 30, True),
+    ("cond_leaf_d31", "m_leaf_d31", "withinDaysAfterDeemedAnnulment", 30, False),
+    ("cond_leaf_d59", "m_leaf_d59", "daysSinceDeemedAnnulmentAtLeast", 60, False),
+    ("cond_leaf_d60", "m_leaf_d60", "daysSinceDeemedAnnulmentAtLeast", 60, True),
+    ("cond_leaf_r44", "m_leaf_r44", "daysSinceDeemedAnnulmentAtLeast", 60, False),
+    ("cond_leaf_r45", "m_leaf_r45", "daysSinceDeemedAnnulmentAtLeast", 60, True),
+    ("cond_leaf_p20", "m_leaf_p20", "withinDaysAfterDeemedAnnulment", 30, True),
+    ("cond_leaf_p21", "m_leaf_p21", "withinDaysAfterDeemedAnnulment", 30, False),
+    ("cond_leaf_p30_replaced", "m_leaf_p30", "withinDaysAfterDeemedAnnulment", 30, False),
+]
+
+
+def debt_rule_ids(rules):
+    """Conditional rules this lift does not type. Computed from the
+    block so a new conditional rule cannot sit unaccounted."""
+    return [r["id"] for r in rules
+            if r["conditions"] and r["id"] not in CLAIMED_LIFTED]
+
+
+def check_lift(rules, failures):
+    """The slice lifts exactly the 32 claimed rules, each decided
+    both ways, with the three-payment, three-month and 30-day
+    boundaries. Every other conditional rule is remaining debt."""
+    ids = {r["id"] for r in rules}
+    by_id = {r["id"]: r for r in rules}
+    if set(CONDS) != set(LIFTED) or set(LIFTED) != CLAIMED_LIFTED:
+        failures.append("lifted set is not the claim's 32 rules")
+    if len(CLAIMED_LIFTED) != 32:
+        failures.append("claim list is not 32 rules")
+    unknown = [rid for rid in CONDS if rid not in ids]
+    if unknown:
+        failures.append(f"lifted ids not in the block: {unknown}")
+    prose_entries = sum(len(by_id[rid]["conditions"]) for rid in LIFTED
+                        if rid in by_id)
+    if prose_entries != 56:
+        failures.append(
+            f"lifted rules carry {prose_entries} prose entries, not 56")
+    for rid in LIFTED:
+        if not by_id[rid]["conditions"]:
+            failures.append(f"{rid}: lifted rule has no prose conditions")
+        check_icond(CONDS[rid], rid, failures)
+    debt = debt_rule_ids(rules)
+    if len(debt) != 182 or len(set(debt)) != 182:
+        failures.append(f"remaining debt is {len(debt)} rules, not 182")
+    overlap = set(debt) & set(LIFTED)
+    if overlap:
+        failures.append(f"debt overlaps the lift: {sorted(overlap)}")
+    conditional = [r["id"] for r in rules if r["conditions"]]
+    unaccounted = [rid for rid in conditional
+                   if rid not in CLAIMED_LIFTED and rid not in set(debt)]
+    if unaccounted:
+        failures.append(f"conditional rules unaccounted: {unaccounted}")
+    if len(conditional) != 214:
+        failures.append(f"conditional rules are {len(conditional)}, not 214")
+    matters = {name: kw for name, kw in MATTERS}
+    if len(matters) != len(MATTERS):
+        failures.append("duplicate matter names")
+    seen = {}
+    case_names = []
+    for name, matter, rid, expected in COND_CASES:
+        case_names.append(name)
+        if rid not in CONDS:
+            failures.append(f"{name}: rule {rid} is not lifted")
+            continue
+        if matter not in matters:
+            failures.append(f"{name}: unknown matter {matter}")
+            continue
+        got = py_eval(CONDS[rid], matters[matter])
+        if got != bool(expected):
+            failures.append(
+                f"{name}: python eval is {got}, case says {expected}")
+        seen.setdefault(rid, set()).add(bool(expected))
+    for rid in LIFTED:
+        if seen.get(rid) != {True, False}:
+            failures.append(f"{rid}: not decided both ways")
+    if len(case_names) != len(set(case_names)):
+        failures.append("duplicate condition theorem names")
+    # The three boundaries the statute's numbers turn on.
+    expect_case = {name: (matter, rid, expected)
+                   for name, matter, rid, expected in COND_CASES}
+    for name, matter, field, value, expected in [
+            ("cond_1a_three", "m_1a_three", "paymentsInDefault", 3, True),
+            ("cond_1a_two", "m_1a_two", "paymentsInDefault", 2, False),
+            ("cond_1b_three", "m_1b_three",
+             "monthsSinceAnyPaymentDefault", 3, True),
+            ("cond_1b_two", "m_1b_two",
+             "monthsSinceAnyPaymentDefault", 2, False),
+            ("cond_6_day30", "m_6_day30", "daysSinceDeemedAnnulment", 30, True),
+            ("cond_6_day31", "m_6_day31", "daysSinceDeemedAnnulment", 31, False),
+            ("cond_6_day0", "m_6_day0", "daysSinceDeemedAnnulment", 0, False),
+            ("cond_6_prescribed20", "m_6_prescribed20",
+             "prescribedDaysAfterDeemedAnnulment", 20, True),
+            ("cond_6_prescribed21", "m_6_prescribed21",
+             "daysSinceDeemedAnnulment", 21, False),
+            ]:
+        got_matter, _, got_expected = expect_case[name]
+        if got_matter != matter or bool(got_expected) != expected:
+            failures.append(f"{name}: boundary case drifted")
+        if matters[matter].get(field, 0) != value:
+            failures.append(f"{name}: {field} is not {value}")
+    leaf_names = []
+    for name, matter, ctor, n, expected in LEAF_CASES:
+        leaf_names.append(name)
+        if matter not in matters:
+            failures.append(f"{name}: unknown matter {matter}")
+            continue
+        got = py_eval({ctor: n}, matters[matter])
+        if got != bool(expected):
+            failures.append(f"{name}: leaf python eval is {got}, not {expected}")
+    if len(leaf_names) != len(set(leaf_names)):
+        failures.append("duplicate leaf theorem names")
+    # 2 against 3 payments, 2 against 3 months, day 30 against day 31.
+    for name, matter, ctor, n, expected, field, count in [
+            ("cond_leaf_pay2", "m_leaf_pay2",
+             "paymentsInDefaultAtLeast", 3, False, "paymentsInDefault", 2),
+            ("cond_leaf_pay3", "m_leaf_pay3",
+             "paymentsInDefaultAtLeast", 3, True, "paymentsInDefault", 3),
+            ("cond_leaf_mo2", "m_leaf_mo2",
+             "monthsSinceAnyPaymentDefaultAtLeast", 3, False,
+             "monthsSinceAnyPaymentDefault", 2),
+            ("cond_leaf_mo3", "m_leaf_mo3",
+             "monthsSinceAnyPaymentDefaultAtLeast", 3, True,
+             "monthsSinceAnyPaymentDefault", 3),
+            ("cond_leaf_d30", "m_leaf_d30",
+             "withinDaysAfterDeemedAnnulment", 30, True,
+             "daysSinceDeemedAnnulment", 30),
+            ("cond_leaf_d31", "m_leaf_d31",
+             "withinDaysAfterDeemedAnnulment", 30, False,
+             "daysSinceDeemedAnnulment", 31),
+            ("cond_leaf_d0", "m_leaf_d0",
+             "withinDaysAfterDeemedAnnulment", 30, False,
+             "daysSinceDeemedAnnulment", 0),
+            ]:
+        if matters[matter].get(field, 0) != count:
+            failures.append(f"{name}: {field} is not the boundary {count}")
+
 def render(rules, labels, definition_ids, path):
     lines = []
     lines.append("-- Generated by tools/rules_bia-proposals.py from its "
@@ -2698,6 +3696,11 @@ def render(rules, labels, definition_ids, path):
     lines.append("-- Bankruptcy and Insolvency Act (B-3): rules block "
                  "bia-proposals")
     lines.append("-- (Part III, ss. 50 to 66.4).")
+    lines.append("-- Lift slice (claim #887): the 32 rules from ss. 66.31 to")
+    lines.append("-- 66.4 listed in CONDS also carry an InsolvencyCond.")
+    lines.append("-- The other 182 conditional rules stay prose only,")
+    lines.append("-- recorded as marked debt: Division I proposals and the")
+    lines.append("-- consumer-proposal filing, meeting and approval rules.")
     lines.append("import CaLaw.Rules")
     lines.append("")
     lines.append("set_option maxRecDepth 8192")
@@ -2749,7 +3752,12 @@ def render(rules, labels, definition_ids, path):
             f"({lean_str(a[0])}, ⟨{a[1]}, {a[2]}⟩)" for a in r["amounts"])
         lines.append(f"    amounts := [{amts}],")
         links = ", ".join(lean_str(x) for x in r["defLinks"])
-        lines.append(f"    defLinks := [{links}] }}")
+        lines.append(f"    defLinks := [{links}],")
+        cond = CONDS.get(r["id"])
+        if cond is not None:
+            lines.append(f"    insolvencyCond := some ({render_icond(cond)}) }}")
+        else:
+            lines.append("    insolvencyCond := none }")
         lines.append("")
     lines.append(f"def rules : List Rule := [{', '.join(names)}]")
     lines.append("")
@@ -2775,6 +3783,21 @@ def render(rules, labels, definition_ids, path):
     lines.append("")
     for name, stmt in INTERACTIONS:
         lines.append(f"theorem {name} : {stmt} := by decide")
+    lines.append("")
+    lines.append(COND_EVALUATOR)
+    for name, kw in MATTERS:
+        lines.append(render_matter(name, kw))
+        lines.append("")
+    for name, matter, rid, expected in COND_CASES:
+        rname = "rule_" + rid.replace("-", "_").replace(".", "_")
+        lines.append(
+            f"theorem {name} : insolvencyCondHolds {rname} {matter} = "
+            f"{'true' if expected else 'false'} := by decide")
+    for name, matter, ctor, n, expected in LEAF_CASES:
+        lines.append(
+            f"theorem {name} : evalInsolvencyCond {matter} "
+            f"(InsolvencyCond.{ctor} {n}) = "
+            f"{'true' if expected else 'false'} := by decide")
     lines.append("")
     lines.append("end CaLaw.Rules.BiaProposals")
     lines.append("")
@@ -2838,6 +3861,7 @@ def main():
             if len(a) != 3 or not isinstance(a[1], int) \
                     or not isinstance(a[2], int) or a[2] <= 0:
                 failures.append(f"{r['id']}: bad amounts entry {a!r}")
+    check_lift(rules, failures)
     os.makedirs(os.path.dirname(SLICE), exist_ok=True)
     render(rules, labels, definition_ids, SLICE)
     with open(JSON_OUT, "w", encoding="utf-8") as f:
@@ -2845,6 +3869,8 @@ def main():
     print(f"{CHAPTER} bia-proposals: {len(rules)} rules, "
           f"{sum(len(r['overrides']) for r in rules)} override edges, "
           f"{sum(len(r['defLinks']) for r in rules)} definition links, "
+          f"{len(LIFTED)} lifted conditions "
+          f"({len(COND_CASES)} cond cases, {len(LEAF_CASES)} boundary cases), "
           f"rendered BiaProposals.lean")
     if failures:
         print(f"\n{len(failures)} CHECK FAILURES:")

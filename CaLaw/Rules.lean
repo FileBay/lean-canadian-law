@@ -1030,10 +1030,25 @@ def evalBenefitCond (c : BenefitClaimant) : BenefitCond → Bool
     the laws of Canada or of any prescribed jurisdiction.
     `monthsSinceDateOfBankruptcy` is whole months elapsed
     after the date of bankruptcy: 0 is that date, and n
-    is the expiry of n months. `monthsWhenOppositionFiled`
+    is the expiry of n months.     `monthsWhenOppositionFiled`
     and `monthsWhenSection68PaymentsRequired` are the
     month counts of those two acts. Month 0 on either is
-    the date of bankruptcy. -/
+    the date of bankruptcy.
+    The fields after `conditionalOrderProvidesFurtherDividendOrSum`
+    are the consumer-proposal slice (ss. 66.31 to 66.4).
+    They default, so a matter literal written for s. 68 or
+    for the discharge slice still elaborates.
+    `paymentsInDefault` counts payments whose amount is in
+    default. `monthsSinceAnyPaymentDefault` is whole months
+    after the day of a default on any payment: 0 is that
+    day. `daysSinceDeemedAnnulment` is whole days after the
+    day of the deemed annulment: 0 is that day.
+    `prescribedDaysAfterDeemedAnnulment` is the prescribed
+    number of days for the notice in s. 66.31(6), or 0 when
+    no number is prescribed and the statutory number in the
+    condition is used. `prescribedDaysForAutomaticRevival`
+    is the separate prescribed number for the revival period
+    in that subsection, or 0 when the statutory number is used. -/
 structure InsolvencyMatter where
   daysAfterTrusteeInformedCreditor : Nat
   daysAfterThirtyDayPeriodEnds : Nat
@@ -1076,13 +1091,66 @@ structure InsolvencyMatter where
   orderGrantedOnConsentToJudgment : Bool := false
   termsConditionsOrJudgmentSatisfied : Bool := false
   conditionalOrderProvidesFurtherDividendOrSum : Bool := false
+  paymentsInDefault : Nat := 0
+  monthsSinceAnyPaymentDefault : Nat := 0
+  daysSinceDeemedAnnulment : Nat := 0
+  prescribedDaysAfterDeemedAnnulment : Nat := 0
+  prescribedDaysForAutomaticRevival : Nat := 0
+  consumerDebtorIsBankrupt : Bool := false
+  consumerProposalMadeByBankrupt : Bool := false
+  consumerProposalMade : Bool := false
+  consumerProposalFiled : Bool := false
+  consumerProposalApproved : Bool := false
+  consumerProposalDeemedApproved : Bool := false
+  consumerProposalWithdrawn : Bool := false
+  consumerProposalRefusedByCreditors : Bool := false
+  consumerProposalRefusedByCourt : Bool := false
+  consumerProposalAnnulled : Bool := false
+  consumerProposalDeemedAnnulled : Bool := false
+  consumerProposalRevived : Bool := false
+  consumerProposalFullyPerformed : Bool := false
+  consumerProposalProvidesOtherwise : Bool := false
+  amendmentPreviouslyFiled : Bool := false
+  amendmentWithdrawn : Bool := false
+  amendmentRefusedByCreditors : Bool := false
+  amendmentRefusedByCourt : Bool := false
+  administratorFilesAmendment : Bool := false
+  paymentsMonthlyOrMoreFrequent : Bool := false
+  courtPreviouslyOrderedOtherwise : Bool := false
+  courtOrderedOtherwise : Bool := false
+  administratorSentRevivalNotice : Bool := false
+  noticeOfObjectionFiledInPeriod : Bool := false
+  allProvedAcceptedClaimsPaidOrExtinguishedUnder178_2 : Bool := false
+  byReasonOnlyOfInsolvencyOrFiling : Bool := false
+  byReasonOnlyOfInsolvencyFilingOrPreFilingServicesOrMaterial : Bool := false
+  agreementIsLease : Bool := false
+  applicantIsPartyToAnAgreement : Bool := false
+  applicantIsPublicUtility : Bool := false
+  applicantSatisfiesCourtOperationWouldLikelyCauseSignificantFinancialHardship : Bool := false
+  contractIsEligibleFinancialContract : Bool := false
+  eligibleFinancialContractEnteredIntoBeforeFiling : Bool := false
+  eligibleFinancialContractTerminatedOnOrAfterFiling : Bool := false
+  actionInAccordanceWithContract : Bool := false
+  netTerminationValuesOwedByConsumerDebtor : Bool := false
+  wageAssignmentMadeBeforeFiling : Bool := false
+  wagesEarnedAfterFiling : Bool := false
+  assignmentExceedsAmountDueUnderProposal : Bool := false
+  consumerDebtorAgreesToAssignment : Bool := false
+  assignmentMadeUnder66_35_2 : Bool := false
+  assignmentNoticeServedOnPersonOwing : Bool := false
+  disciplineSoleGroundIsConsumerProposalFiling : Bool := false
+  refusedOrNeglectedCounsellingUnder66_13_2_b : Bool := false
+  thereAreInspectors : Bool := false
+  inspectorsHaveApprovedConsumerProposal : Bool := false
   deriving DecidableEq, Repr
 
 /-- A named yes-or-no fact about an insolvency matter.
     The first constructors are the surplus-income slice.
     The constructors from `individualBankrupt` on are the
-    discharge slice. A leaf is one of these constructors,
-    never a string. -/
+    discharge slice. The constructors from
+    `consumerDebtorIsBankrupt` on are the consumer-proposal
+    slice. A leaf is one of these constructors, never a
+    string. -/
 inductive InsolvencyFact where
   | bankruptcyOrderGranted
   | assignmentFiled
@@ -1119,6 +1187,52 @@ inductive InsolvencyFact where
   | orderGrantedOnConsentToJudgment
   | termsConditionsOrJudgmentSatisfied
   | conditionalOrderProvidesFurtherDividendOrSum
+  | consumerDebtorIsBankrupt
+  | consumerProposalMadeByBankrupt
+  | consumerProposalMade
+  | consumerProposalFiled
+  | consumerProposalApproved
+  | consumerProposalDeemedApproved
+  | consumerProposalWithdrawn
+  | consumerProposalRefusedByCreditors
+  | consumerProposalRefusedByCourt
+  | consumerProposalAnnulled
+  | consumerProposalDeemedAnnulled
+  | consumerProposalRevived
+  | consumerProposalFullyPerformed
+  | consumerProposalProvidesOtherwise
+  | amendmentPreviouslyFiled
+  | amendmentWithdrawn
+  | amendmentRefusedByCreditors
+  | amendmentRefusedByCourt
+  | administratorFilesAmendment
+  | paymentsMonthlyOrMoreFrequent
+  | courtPreviouslyOrderedOtherwise
+  | courtOrderedOtherwise
+  | administratorSentRevivalNotice
+  | noticeOfObjectionFiledInPeriod
+  | allProvedAcceptedClaimsPaidOrExtinguishedUnder178_2
+  | byReasonOnlyOfInsolvencyOrFiling
+  | byReasonOnlyOfInsolvencyFilingOrPreFilingServicesOrMaterial
+  | agreementIsLease
+  | applicantIsPartyToAnAgreement
+  | applicantIsPublicUtility
+  | applicantSatisfiesCourtOperationWouldLikelyCauseSignificantFinancialHardship
+  | contractIsEligibleFinancialContract
+  | eligibleFinancialContractEnteredIntoBeforeFiling
+  | eligibleFinancialContractTerminatedOnOrAfterFiling
+  | actionInAccordanceWithContract
+  | netTerminationValuesOwedByConsumerDebtor
+  | wageAssignmentMadeBeforeFiling
+  | wagesEarnedAfterFiling
+  | assignmentExceedsAmountDueUnderProposal
+  | consumerDebtorAgreesToAssignment
+  | assignmentMadeUnder66_35_2
+  | assignmentNoticeServedOnPersonOwing
+  | disciplineSoleGroundIsConsumerProposalFiling
+  | refusedOrNeglectedCounsellingUnder66_13_2_b
+  | thereAreInspectors
+  | inspectorsHaveApprovedConsumerProposal
   deriving DecidableEq, Repr
 
 /-- Whether a named insolvency fact holds of a matter. -/
@@ -1176,6 +1290,65 @@ def insolvencyFactHolds (m : InsolvencyMatter) : InsolvencyFact → Bool
       m.termsConditionsOrJudgmentSatisfied
   | .conditionalOrderProvidesFurtherDividendOrSum =>
       m.conditionalOrderProvidesFurtherDividendOrSum
+  | .consumerDebtorIsBankrupt => m.consumerDebtorIsBankrupt
+  | .consumerProposalMadeByBankrupt => m.consumerProposalMadeByBankrupt
+  | .consumerProposalMade => m.consumerProposalMade
+  | .consumerProposalFiled => m.consumerProposalFiled
+  | .consumerProposalApproved => m.consumerProposalApproved
+  | .consumerProposalDeemedApproved => m.consumerProposalDeemedApproved
+  | .consumerProposalWithdrawn => m.consumerProposalWithdrawn
+  | .consumerProposalRefusedByCreditors => m.consumerProposalRefusedByCreditors
+  | .consumerProposalRefusedByCourt => m.consumerProposalRefusedByCourt
+  | .consumerProposalAnnulled => m.consumerProposalAnnulled
+  | .consumerProposalDeemedAnnulled => m.consumerProposalDeemedAnnulled
+  | .consumerProposalRevived => m.consumerProposalRevived
+  | .consumerProposalFullyPerformed => m.consumerProposalFullyPerformed
+  | .consumerProposalProvidesOtherwise => m.consumerProposalProvidesOtherwise
+  | .amendmentPreviouslyFiled => m.amendmentPreviouslyFiled
+  | .amendmentWithdrawn => m.amendmentWithdrawn
+  | .amendmentRefusedByCreditors => m.amendmentRefusedByCreditors
+  | .amendmentRefusedByCourt => m.amendmentRefusedByCourt
+  | .administratorFilesAmendment => m.administratorFilesAmendment
+  | .paymentsMonthlyOrMoreFrequent => m.paymentsMonthlyOrMoreFrequent
+  | .courtPreviouslyOrderedOtherwise => m.courtPreviouslyOrderedOtherwise
+  | .courtOrderedOtherwise => m.courtOrderedOtherwise
+  | .administratorSentRevivalNotice => m.administratorSentRevivalNotice
+  | .noticeOfObjectionFiledInPeriod => m.noticeOfObjectionFiledInPeriod
+  | .allProvedAcceptedClaimsPaidOrExtinguishedUnder178_2 =>
+      m.allProvedAcceptedClaimsPaidOrExtinguishedUnder178_2
+  | .byReasonOnlyOfInsolvencyOrFiling =>
+      m.byReasonOnlyOfInsolvencyOrFiling
+  | .byReasonOnlyOfInsolvencyFilingOrPreFilingServicesOrMaterial =>
+      m.byReasonOnlyOfInsolvencyFilingOrPreFilingServicesOrMaterial
+  | .agreementIsLease => m.agreementIsLease
+  | .applicantIsPartyToAnAgreement => m.applicantIsPartyToAnAgreement
+  | .applicantIsPublicUtility => m.applicantIsPublicUtility
+  | .applicantSatisfiesCourtOperationWouldLikelyCauseSignificantFinancialHardship =>
+      m.applicantSatisfiesCourtOperationWouldLikelyCauseSignificantFinancialHardship
+  | .contractIsEligibleFinancialContract =>
+      m.contractIsEligibleFinancialContract
+  | .eligibleFinancialContractEnteredIntoBeforeFiling =>
+      m.eligibleFinancialContractEnteredIntoBeforeFiling
+  | .eligibleFinancialContractTerminatedOnOrAfterFiling =>
+      m.eligibleFinancialContractTerminatedOnOrAfterFiling
+  | .actionInAccordanceWithContract => m.actionInAccordanceWithContract
+  | .netTerminationValuesOwedByConsumerDebtor =>
+      m.netTerminationValuesOwedByConsumerDebtor
+  | .wageAssignmentMadeBeforeFiling => m.wageAssignmentMadeBeforeFiling
+  | .wagesEarnedAfterFiling => m.wagesEarnedAfterFiling
+  | .assignmentExceedsAmountDueUnderProposal =>
+      m.assignmentExceedsAmountDueUnderProposal
+  | .consumerDebtorAgreesToAssignment => m.consumerDebtorAgreesToAssignment
+  | .assignmentMadeUnder66_35_2 => m.assignmentMadeUnder66_35_2
+  | .assignmentNoticeServedOnPersonOwing =>
+      m.assignmentNoticeServedOnPersonOwing
+  | .disciplineSoleGroundIsConsumerProposalFiling =>
+      m.disciplineSoleGroundIsConsumerProposalFiling
+  | .refusedOrNeglectedCounsellingUnder66_13_2_b =>
+      m.refusedOrNeglectedCounsellingUnder66_13_2_b
+  | .thereAreInspectors => m.thereAreInspectors
+  | .inspectorsHaveApprovedConsumerProposal =>
+      m.inspectorsHaveApprovedConsumerProposal
 
 /-- A typed insolvency condition. `withinDaysAfterTrusteeInformed n`
     holds when the act is on a day that is after the day the
@@ -1199,7 +1372,24 @@ def insolvencyFactHolds (m : InsolvencyMatter) : InsolvencyFact → Bool
     `oppositionFiledBeforeMonth n` holds when an opposition
     is recorded and its month count is strictly before n
     (`months < n`), which is "before the expiry of n months".
-    There is no string atom. -/
+    The consumer-proposal leaves sit beside those, and they
+    do not change them. `paymentsInDefaultAtLeast n` holds
+    when the count of payments in default is at least n
+    (`payments ≥ n`): three is the s. 66.31(1)(a) line, and
+    two is not. `monthsSinceAnyPaymentDefaultAtLeast n`
+    holds when at least n months have passed after the day
+    of a default on any payment (`months ≥ n`).
+    `withinDaysAfterDeemedAnnulment n` holds when the act
+    is on a day after the day of the deemed annulment and
+    at most the operative number of days after it
+    (`0 < days ≤ bound`). The bound is n unless a prescribed
+    number is recorded, in which case the prescribed number
+    replaces n. The day of the deemed annulment itself does
+    not count. `daysSinceDeemedAnnulmentAtLeast n` holds
+    when at least the operative number of days have passed
+    after that day (`days ≥ bound`): the bound is n unless
+    `prescribedDaysForAutomaticRevival` is positive, in
+    which case that number replaces n. There is no string atom. -/
 inductive InsolvencyCond where
   | fact : InsolvencyFact → InsolvencyCond
   | withinDaysAfterTrusteeInformed : Nat → InsolvencyCond
@@ -1209,6 +1399,10 @@ inductive InsolvencyCond where
   | oppositionFiledWithinMonths : Nat → InsolvencyCond
   | oppositionFiledBeforeMonth : Nat → InsolvencyCond
   | section68PaymentsRequiredWithinMonths : Nat → InsolvencyCond
+  | paymentsInDefaultAtLeast : Nat → InsolvencyCond
+  | monthsSinceAnyPaymentDefaultAtLeast : Nat → InsolvencyCond
+  | withinDaysAfterDeemedAnnulment : Nat → InsolvencyCond
+  | daysSinceDeemedAnnulmentAtLeast : Nat → InsolvencyCond
   | and : InsolvencyCond → InsolvencyCond → InsolvencyCond
   | or : InsolvencyCond → InsolvencyCond → InsolvencyCond
   | not : InsolvencyCond → InsolvencyCond
@@ -1237,6 +1431,19 @@ def evalInsolvencyCond (m : InsolvencyMatter) : InsolvencyCond → Bool
       insolvencyFactHolds m .bankruptIndividualRequiredToPayEstate
         && (0 < m.monthsWhenSection68PaymentsRequired)
         && (m.monthsWhenSection68PaymentsRequired ≤ n)
+  | .paymentsInDefaultAtLeast n => n ≤ m.paymentsInDefault
+  | .monthsSinceAnyPaymentDefaultAtLeast n =>
+      n ≤ m.monthsSinceAnyPaymentDefault
+  | .withinDaysAfterDeemedAnnulment n =>
+      let bound :=
+        if m.prescribedDaysAfterDeemedAnnulment == 0 then n
+        else m.prescribedDaysAfterDeemedAnnulment
+      (0 < m.daysSinceDeemedAnnulment) && (m.daysSinceDeemedAnnulment ≤ bound)
+  | .daysSinceDeemedAnnulmentAtLeast n =>
+      let bound :=
+        if m.prescribedDaysForAutomaticRevival == 0 then n
+        else m.prescribedDaysForAutomaticRevival
+      bound ≤ m.daysSinceDeemedAnnulment
   | .and a b => evalInsolvencyCond m a && evalInsolvencyCond m b
   | .or a b => evalInsolvencyCond m a || evalInsolvencyCond m b
   | .not a => !evalInsolvencyCond m a
@@ -5017,6 +5224,135 @@ inductive ItaDivFact where
   | allThreeS129_4_1ConditionsMet
   | isPrivateOrSubjectCorpInYear
   | partIV1TaxPayableOnAssessableDividend
+  | previouslyNonResidentControlledPrivateCorpInAnyManner
+  | becomesCcpcAtParticularTime
+  | becameCcpcByShareholderResidenceChange
+  | ceasesToBePartITaxExempt
+  | predecessorWasNonCcpcNonDicInPreAmalgamationYear
+  | filedS89_11ElectionInPrescribedForm
+  | filedOnOrBeforeFilingDueDateForYear
+  | hasS89_11Election
+  | filedS89_12RevocationNoticeInPrescribedFormOnOrBeforeFilingDueDate
+  | previouslyRevokedS89_11ElectionUnderS89_12
+  | ministerConsentedInWritingToSubsequentS89_11Or12
+  | corporationCompliedWithMinisterialConditions
+  | corporationPaysDividendAtParticularTime
+  | notifiedEachRecipientInWritingAtPaymentTime
+  | ministerConsidersJustAndEquitable
+  | s89_14DesignationMadeBefore3YearsAfterRequiredDay
+  | consequenceOfS129_4ErdtohSubparaAiii
+  | s89_14DesignationMadeBefore6YearsAfterRequiredDay
+  | receivedTaxableDividendFromResidentCorp
+  | receivedUnderTaxpayerDividendRentalArrangement
+  | receivedTaxableDividendFromNonTccResidentCorp
+  | excludedUnderS82_1cOrD
+  | receivedTaxableDividendOnTccShare
+  | reasonablyIncludedInIncomeOfYearEndNonResidentBeneficiary
+  | shareAcquiredBeforeDividendTimeAndAfterApril1989
+  | qualifyingDividendPaidByPublicCorpOnTaxDeferredPrefShares
+  | taxDeferredPrefShareSeriesOutstandingOn19770331
+  | dividendPayableByPrivateCorpToShareClass
+  | electedFullDividendInPrescribedMannerFormTimely
+  | electedUnderS83_2OnDividendPaidOnCorpShare
+  | purposeWasToDistributeS89_1CdaParaDLifeInsuranceAmount
+  | s83_1Or2WouldApplyButForLateElection
+  | lateS83_3ElectionMadeInPrescribedMannerForm
+  | estimatedPenaltyPaidWhenLateElectionMade
+  | directorsOrAdministratorsAuthorizedBeforeElection
+  | relatesToS83_3LateElection
+  | writtenRequestServedPersonallyOrByRegisteredMail
+  | taxpayerDidNotComplyWithin90DaysOfService
+  | wouldOwePartIIITaxOnS184_2Excess
+  | electedPrescribedMannerWithin90DaysOfAssessmentNotice
+  | concurrenceOfCorpAndAllKnownAddressEntitledShareholders
+  | electedOnOrBefore30MonthsAfterOriginalDividendPayable
+  | allS184_3DeemedRecipientsPartITaxExemptAtTime
+  | eeddDescribedInS185_1_1b
+  | electedPrescribedMannerWithin90DaysOfPartIII1Notice
+  | electedOnOrBefore30MonthsAfterOriginalDividendPaid
+  | allS185_1_2DeemedRecipientsPartITaxExemptAtTime
+  | corpReceivesTaxableDividendInYear
+  | payerIsTaxableCanadianCorp
+  | payerIsResidentCorpControlledByRecipient
+  | payerIsNroOrPartITaxExemptCorp
+  | isFinancialInstitutionAtAnyTimeInYear
+  | shareIsOrWouldBeMarkToMarketPropertyForYear
+  | recipientIsInsuranceCorpInYear
+  | shareHeldForOrdinaryCourseInsuranceContract
+  | shareIsS112_2_02TrackingShare
+  | deemedReceivedViaMftS104_19OnOrdinaryCourseInsuranceUnit
+  | dividendIdentifiedInPartIReturnForYear
+  | recipientIsSpecifiedFinancialInstitution
+  | shareIsTermPreferredShareAtReceipt
+  | shareNotAcquiredInOrdinaryCourseOfBusiness
+  | rfiDividendFromMfcOrIcAfterS131_10Election
+  | shareIsS248_1TermPreferredParaE
+  | shareIsGrandfatheredPre19871216OrPrescribed
+  | listedPost19871215ShareGuaranteedByIssuerOrRelated
+  | moreThan10PctGuaranteedDividendsPaidToCorpOrSpecified
+  | guaranteeNotGivenInOrdinaryCourseOfGuarantorBusiness
+  | issuerRelatedAtPaymentToBothCorpAndGuarantor
+  | dividendReceivedOnShareOfCorpCapitalStock
+  | dividendRentalArrangementOfParticularCorpInRespectOfShare
+  | dividendRentalArrangementOfPartnershipOfWhichParticularCorpIsDirectOrIndirectMemberInRespectOfShare
+  | dividendRentalArrangementOfTrustUnderWhichParticularCorpIsBeneficiaryInRespectOfShare
+  | dividendReceivedOnShare
+  | shareIssuedOrAcquiredInSeriesEnablingCorpInvestmentIncome
+  | singleYearTaxLowerThanIfInvestmentIncomeSoleIncomeNoS127_5Or127_2
+  | dividendIsQualifiedDividend
+  | taxpayerAndNonArmsLengthOwnedLe5PctOfAnyClassAtReceipt
+  | taxpayerOwnedShare365DaysBeforeDisposition
+  | partnershipTaxpayerAndNonArmsLengthHeldLe5PctAtReceipt
+  | partnershipHeldShare365DaysBeforeDisposition
+  | taxableDividendDesignatedUnderS104_19ToPartnershipOrTrust
+  | trustEstablishesDividendReceivedByNonTrustIndividual
+  | trustOwnedShare365DaysBeforeDisposition
+  | designatedUnderS104_19Or20ToBeneficiary
+  | trustBeneficiaryAndBeneficiaryNalOwnedLe5PctAtReceipt
+  | trustAndTrustNalOwnedLe5PctAtReceipt
+  | qualifiedTaxableDividendDesignatedUnderS104_19ToCorpPartnershipOrTrust
+  | shareholderAndNonArmsLengthHeldLe5PctAtReceipt
+  | shareholderHeldShare365DaysEndingAtS112_4_1Time
+  | isFinancialInstitutionInYear
+  | shareIsMarkToMarketPropertyForYear
+  | receivedDividendWhenHoldingGt5PctWithNal
+  | receivedDividendUnderS84_3
+  | actualShareDisposition
+  | taxpayerHeldShare365DaysBeforeDisposition
+  | taxYearBeginsAfterOctober1994
+  | determiningCostOnDeemedReacquisitionAfterDeemedDisposition
+  | s112_5_2AppliesToDisposition
+  | dispositionUnderS142_5_2InYearIncluding19941031
+  | dispositionUnderS142_6_1bAfter19941030
+  | propertyOwnedInRespectOfSyntheticDispositionArrangement
+  | ownedProperty365DaysBeforeSyntheticDispositionPeriod
+  | forPurposeOfS112_5_21b
+  | dividendOnS112_5_2ParaB_aShare
+  | receivedDuringSyntheticDispositionPeriod
+  | partnershipInterestIsNonCapitalProperty
+  | partnershipRealizedCorporateShareLossInCurrentOrPriorPeriod
+  | lossNotPreviouslyReducedPartnershipInterestCost
+  | transfereeAcquiresPartnershipInterestFromTransferor
+  | transferorHadS112_11CostDeductionNotSubjectToS112_3_1
+  | writtenApplicationMadeWithinS152_4Or4_31Period
+  | shareholderControlledCorpUnderS186_2AtDividendTime
+  | controllingShareholderWasBankruptInCorpTaxYear
+  | entitledToS129_1DividendRefund
+  | liableOrAboutToBecomeLiableUnderAct
+  | dividendRefundPaidOrAppliedToLiability
+  | hasPartIVTaxPayableForYear
+  | claimedLossesUnderS186_1cOrD
+  | wouldHaveBothErdtohParaAAndNerdtohParaBAbsentS186_1cOrD
+  | isPredecessorCorpInS87_1Amalgamation
+  | hasRdtohAtEndOfS87_2aYear
+  | newCorpFirstYearSubjectToS129_4Erdtoh
+  | associatedInTaxationYearCommencingAfter1972
+  | amountWouldOtherwiseBeCanadianPropertyIncome
+  | corpWasBankruptAtAnyTimeInYear
+  | corpWasEnumeratedFinancialOrPrescribedInstitutionThroughoutYear
+  | liableForPartIVTaxOnDividendReceivedInYear
+  | liableForPartIVTax
+  | failedToPayPartIVTaxByRequiredDay
   deriving DecidableEq, Repr
 
 /-- Typed case facts for `ita-dividends-integration` predicates. -/
@@ -5700,6 +6036,253 @@ def evalEtaItcCond (env : EtaItcEnv) : EtaItcCond → Bool
   | .costLe limit => decide (env.cost ≤ limit)
   | .completedYearsGe n => decide (env.completedYears ≥ n)
 
+/-- Atomic statutory facts for `cc-homicide-causation` (Criminal Code,
+    `C-46`, Part VIII ss. 222–228). Zero string atoms: every constructor
+    models a statutory element in ss. 222–228. -/
+inductive HomicideFact where
+  | causesDeathOfHumanBeing
+  | homicideIsCulpable
+  | byUnlawfulAct
+  | byCriminalNegligence
+  | byThreatsFearOrDeceptionCausingSelfAct
+  | byWilfullyFrightening
+  | victimIsChildOrSickPerson
+  | solelyByProcuringExecutionViaFalseEvidence
+  | childCompletelyProceededLivingFromMother
+  | causesPreOrDuringBirthInjuryToChild
+  | childDiesAfterBecomingHumanBeingFromInjury
+  | actOrOmissionResultsInDeathOfHumanBeing
+  | causesDangerousBodilyInjury
+  | causesBodilyInjury
+  | deathResultsFromBodilyInjury
+  | isMedicalPractitioner
+  | isNursePractitioner
+  | providesMaidInAccordanceWithS241_2
+  | aidsPractitionerProvidingMaidUnderS241_2
+  | invokesS227_1Or2Exemption
+  | allExemptionFactsTrue
+  | hasReasonableMistakenBeliefOfExemptionFact
+  | consentsToMaidProvidedUnderS241_2
+  | byInfluenceOnMindAlone
+  | byDisorderOrDiseaseFromMindAlone
+  deriving DecidableEq, Repr
+
+/-- Typed case record for evaluating Criminal Code (`C-46`) Part VIII
+    homicide and causation conditions (`cc-homicide-causation`, ss. 222–228). -/
+structure HomicideCase where
+  facts : List HomicideFact := []
+  deriving DecidableEq, Repr
+
+/-- Whether an atomic homicide/causation fact holds for a case. -/
+def homicideFactHolds (c : HomicideCase) (f : HomicideFact) : Bool :=
+  c.facts.contains f
+
+/-- Typed condition language for Criminal Code (`C-46`) Part VIII homicide
+    and causation (`cc-homicide-causation`, ss. 222–228). Zero string atoms. -/
+inductive HomicideCond where
+  | hasFact : HomicideFact → HomicideCond
+  | and : HomicideCond → HomicideCond → HomicideCond
+  | or : HomicideCond → HomicideCond → HomicideCond
+  | not : HomicideCond → HomicideCond
+  deriving DecidableEq, Repr
+
+/-- Evaluate a typed homicide/causation condition against a `HomicideCase`. -/
+def evalHomicideCond (c : HomicideCase) : HomicideCond → Bool
+  | .hasFact f => homicideFactHolds c f
+  | .and a b => evalHomicideCond c a && evalHomicideCond c b
+  | .or a b => evalHomicideCond c a || evalHomicideCond c b
+  | .not a => !evalHomicideCond c a
+/-- Atomic statutory facts for `ita-capital-gains-acb` (Income Tax Act,
+    `I-3.3`, Division B, Subdivision c — s. 45, s. 46(2)–(4), ss. 47–53).
+    Zero string atoms: numeric and date thresholds live on `AcbCase`. -/
+inductive AcbFact where
+  -- s. 45 change in use
+  | acquiredOtherCommencedIncome
+  | acquiredIncomeCommencedOther
+  | regularlyUsedPartIncomePartOther
+  | propertyDisposedOf
+  | relationIncomeOtherUseChanged
+  | nonResidentTaxpayer
+  | electsInPartIReturn
+  | s45_1a_iOr13_7bApplies
+  | s45_1c_iiOr13_7d_iApplies
+  | rescindsElectionInSubsequentReturn
+  | acquiredInWholeOrPartForIncome
+  | ceasesIncomeBecomesPrincipalResidence
+  | ministerialDemandSent
+  | notifiedOnOrBeforeFilingDueDate
+  | ccaAllowedToTaxpayerSpouseOrTrust
+  -- s. 46(2)-(4) personal-use property
+  | disposedPartOfPupRetainedPart
+  | excludedGiftPupUnder46_5
+  | pupOrdinarilyDisposedAsSet
+  | multiDispToOnePersonOrNonArmLengthGroup
+  | pupFmvDecreaseInCorpPartnershipOrTrust
+  | reasonablyRegardedAffectsShareOrInterestGainLoss
+  -- s. 47 / 47.1 identical properties & ISIP
+  | ownsIdenticalAndAcquiresNewIdentical
+  | identicalDebtObligationsOfDebtor
+  | s7_7Security
+  | s7_1_1Or1_5Or8Or147_10_1Applies
+  | s7_1_31Applies
+  | applying47_1_27Or28Consistent
+  | former47_1_10fAppliedPre1986IsipTerm
+  | isipParticipantOnJan1_1986
+  -- s. 48.1 SBC going public
+  | individualOwnsCapitalShare
+  | sbcCeasesBecauseListedOnDesignatedExchange
+  | electsInPrescribedForm48_1
+  | elected48_1ForYear
+  | notElectedByFilingDueDate
+  | paidEstimatedPenaltyWithLateElection
+  | lateFiled48_1_3aElection
+  | noticeOfAssessmentForUnpaidExcess
+  -- s. 49 options
+  | grantsOption
+  | optionForPrincipalResidence
+  | corpOptionToIssueOwnSharesOrDebt
+  | trustOptionToIssueOwnUnits
+  | s49_1bOptionExpires
+  | armLengthAtGrantAndExpiry
+  | resourceExpenseConsiderationAgreement
+  | s49_1cOptionExpires
+  | nonArmLengthWithTrustAtExpiryOrGrant
+  | optionToAcquireExercised
+  | exercisesOptionToAcquireSpecifiedProperty
+  | optionToDisposeExercised
+  | individualOtherThanTrust
+  | disposesPropertyOnOptionExercise
+  | electsInDispositionYearReturn
+  | optionGrantedInitialExercisedSubsequentYear
+  | filedInitialYearReturnUnder150
+  | filedAmendedInitialReturnBySubsequentDeadline
+  | grantedOriginalOptionUnder49_1Or2Or2_1
+  | grantsExtensionOrRenewalOfOriginalOption
+  -- s. 50 bad debts, insolvent shares, RHOSP
+  | nonPupBadDebtAtYearEnd
+  | nonPupShareCorpBankrupt
+  | nonPupShareWuraS6InsolventWindingUp
+  | nonPupShareInsolventNoBizNilFmvExpectedDissolution
+  | elects50_1InReturn
+  | deemedDisposedUnder50_1b_iii
+  | ownsShareWhenCorpOrControlledResumesBusiness
+  | pupDebtArmLengthDebtorAtYearEnd
+  | establishedBadDebtInYear
+  | trustGovernedByRhospEndOf1985
+  -- s. 51 / 51.1 convertible property & debt
+  | acquiresShareInExchangeForCorpShare
+  | acquiresShareInExchangeForConvertibleCorpDebt
+  | receivedNonShareConsideration
+  | s51_2Applies
+  | s51_4Applies
+  | s51_1WouldOtherwiseApply
+  | excessRegardedAsBenefitToRelatedPerson
+  | s51_2ConditionsACApply
+  | s51_1AppliesToOldShareExchange
+  | atOrAfterExchangeTime
+  | s85_1Or85_2Or86Applies
+  | exchangesDebtorDebtForSameDebtorDebtWithRight
+  -- s. 52 cost of certain property
+  | amountNotPreviouslyAddedToCostOrAcb
+  | excludedPropertyUnder52_1
+  | amountIncludedInIncomeOrPartXIII
+  | shareholderReceivedDividendInKind
+  | isStockDividend
+  | shareholderReceivedStockDividend
+  | shareholderIsIndividual
+  | stockDividendIsDividend
+  | acquiredAsLotteryPrize
+  | corpDisposesUnder219_1lReceivesShare
+  | corpBecomesResidentInCanada
+  | shareholderNonResidentAtTime
+  | shareWasTcpImmediatelyBefore
+  -- s. 53 ACB adjustments
+  | s53_1aBranchApplies
+  | s53_1bBranchApplies
+  | s85ElectionMadeForProperty
+  | considerationIncludedCorpShares
+  | appliedForS53_1rPre2005FlowThrough
+  | totalFmvOfFlowThroughInterestsIsNil
+  | s53_2aBranchApplies
+  | s53_2bBranchApplies
+  | receivesS12_1xAmountForNonDepreciableProperty
+  | elects53_2_1ByReturnDueDate
+  | disposedPropertyBeforeYear
+  | vendorDisposesSpecifiedProperty
+  | proceedsUnderListed53_4Rollover
+  | transfereeAcquiresOrReacquiresProperty
+  | vendorTransfereeNonArmLengthBeforeDisp
+  | amalgamatedCorpAcquiresSpecifiedProperty
+  | predecessor53_2g1NotOtherwiseDeducted
+  deriving DecidableEq, Repr
+
+/-- Typed case record for evaluating Income Tax Act (`I-3.3`) `ita-capital-gains-acb`
+    conditions (s. 45, s. 46(2)–(4), ss. 47–53). Numeric and date fields carry
+    exact `Nat` thresholds (zero-guarded on `<` comparisons). -/
+structure AcbCase where
+  daysAfterDemand : Nat := 0
+  ccaYearEnd : Nat := 0
+  pupSetFmvDollars : Nat := 0
+  eventYear : Nat := 0
+  eventYyyymmdd : Nat := 0
+  yearsAfterFilingDueDate : Nat := 0
+  monthsLate : Nat := 0
+  monthsSinceDeemedDisp : Nat := 0
+  fmvBeforeCents : Nat := 0
+  fmvAfterCents : Nat := 0
+  oldPrincipalCents : Nat := 0
+  newPrincipalCents : Nat := 0
+  receiptYear : Nat := 0
+  acqYear : Nat := 0
+  facts : List AcbFact := []
+  deriving DecidableEq, Repr
+
+/-- Whether an atomic `ita-capital-gains-acb` fact holds for a case. -/
+def acbFactHolds (c : AcbCase) (f : AcbFact) : Bool :=
+  c.facts.contains f
+
+/-- Typed condition language for Income Tax Act (`I-3.3`) `ita-capital-gains-acb`
+    (s. 45, s. 46(2)–(4), ss. 47–53). Zero string atoms. -/
+inductive AcbCond where
+  | hasFact : AcbFact → AcbCond
+  | daysAfterDemandAtMost : Nat → AcbCond
+  | ccaYearEndAfter : Nat → AcbCond
+  | pupSetFmvAbove : Nat → AcbCond
+  | eventYearAfter : Nat → AcbCond
+  | eventDateAfter : Nat → AcbCond
+  | eventDateBefore : Nat → AcbCond
+  | yearsAfterFilingDueDateAtMost : Nat → AcbCond
+  | monthsLatePositive : AcbCond
+  | monthsSinceDeemedDispAtMost : Nat → AcbCond
+  | fmvBeforeExceedsAfter : AcbCond
+  | principalAmountsEqual : AcbCond
+  | acqWithin3PriorOrFollowingYear : AcbCond
+  | and : AcbCond → AcbCond → AcbCond
+  | or : AcbCond → AcbCond → AcbCond
+  | not : AcbCond → AcbCond
+  deriving DecidableEq, Repr
+
+/-- Evaluate a typed `ita-capital-gains-acb` condition against an `AcbCase`. -/
+def evalAcbCond (c : AcbCase) : AcbCond → Bool
+  | .hasFact f => acbFactHolds c f
+  | .daysAfterDemandAtMost n => c.daysAfterDemand ≤ n
+  | .ccaYearEndAfter y => y < c.ccaYearEnd
+  | .pupSetFmvAbove n => n < c.pupSetFmvDollars
+  | .eventYearAfter y => y < c.eventYear
+  | .eventDateAfter ymd => ymd < c.eventYyyymmdd
+  | .eventDateBefore ymd => 19000101 ≤ c.eventYyyymmdd && c.eventYyyymmdd < ymd
+  | .yearsAfterFilingDueDateAtMost n => c.yearsAfterFilingDueDate ≤ n
+  | .monthsLatePositive => 0 < c.monthsLate
+  | .monthsSinceDeemedDispAtMost n => c.monthsSinceDeemedDisp ≤ n
+  | .fmvBeforeExceedsAfter => c.fmvAfterCents < c.fmvBeforeCents
+  | .principalAmountsEqual => c.newPrincipalCents == c.oldPrincipalCents
+  | .acqWithin3PriorOrFollowingYear =>
+      1900 ≤ c.acqYear && 1900 ≤ c.receiptYear &&
+      c.receiptYear ≤ c.acqYear + 3 && c.acqYear ≤ c.receiptYear + 1
+  | .and a b => evalAcbCond c a && evalAcbCond c b
+  | .or a b => evalAcbCond c a || evalAcbCond c b
+  | .not a => !evalAcbCond c a
+
 /-- One hand-encoded rule. `provision` is the designation of
     the provision encoded (for example `"25(3)"`); `sectionLabel` is
     its section label in the structural layer (for example
@@ -5738,7 +6321,10 @@ def evalEtaItcCond (env : EtaItcEnv) : EtaItcCond → Bool
     typed `CsfaRepayCond` for CSFA repayment rules; the
     prose stays in `conditions` either way. `sredCond`
     carries the typed `SredCond` for ITA SR&ED rules; the
-    prose stays in `conditions` either way. -/
+    prose stays in `conditions` either way. `homicideCond`
+    carries the typed `HomicideCond` for Criminal Code
+    homicide and causation rules (`cc-homicide-causation`,
+    ss. 222–228); the prose stays in `conditions` either way. -/
 
 structure Rule where
   id : String
@@ -5780,6 +6366,8 @@ structure Rule where
   itaPtCond : Option ItaPtCond := none
   itaIbCond : Option ItaIbCond := none
   itaDivCond : Option ItaDivCond := none
+  homicideCond : Option HomicideCond := none
+  acbCond : Option AcbCond := none
   deriving DecidableEq, Repr
 
 /-- Evaluate a rule's typed `ogrCond` against an `OgrCase`; returns `false`
@@ -5843,6 +6431,20 @@ def evalRuleItaIbCond (r : Rule) (c : ItaIbCase) : Bool :=
 def evalRuleItaDivCond (r : Rule) (c : ItaDivCase) : Bool :=
   match r.itaDivCond with
   | some k => evalItaDivCond c k
+  | none => false
+
+/-- Evaluate a rule's typed `homicideCond` against a `HomicideCase`; returns
+    `false` when the rule has no lifted `homicideCond`. -/
+def evalRuleHomicideCond (r : Rule) (c : HomicideCase) : Bool :=
+  match r.homicideCond with
+  | some k => evalHomicideCond c k
+  | none => false
+
+/-- Evaluate a rule's typed `acbCond` against an `AcbCase`; returns `false`
+    when the rule has no lifted `acbCond`. -/
+def evalRuleAcbCond (r : Rule) (c : AcbCase) : Bool :=
+  match r.acbCond with
+  | some k => evalAcbCond c k
   | none => false
 
 /-- All rule ids in the list are distinct. -/
