@@ -505,9 +505,10 @@ PR #527): the rule carried `kind: "applicationGate"` and only one
 to any amount that is included in the description of F in
 subsection (2) as if that amount were an input tax credit."`,
 omitting `subjectTo` override edges to encoded `169(4)`
-(`ITC-169-4`), `169(5)` (`ITC-169-5`), and `225.2(2)`
-(`ITC-225.2-2`), as well as external `223(2)` (`targetEncoded:
-false`). Check: audit every `applicationGate` rule's `overrides`
+(`ITC-169-4`) and `169(5)` (`ITC-169-5`), as well as external
+`223(2)` (`targetEncoded: false`). Subsection `225.2(2)` supplies
+the formula element F named by the gate; it is not itself an
+overridden target. Check: audit every `applicationGate` rule's `overrides`
 list directly against both English and French statutory texts to
 verify that every provision applied or gated by the clause carries
 a `subjectTo` (or `exception` when disapplying) edge and that
