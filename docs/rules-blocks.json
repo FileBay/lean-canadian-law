@@ -3503,6 +3503,21 @@
           "scope": "41 of 41 rules, 328 fields (kind, actor, statement, conditions, amounts, formula, overrides, defLinks) against the full English and French text of ss. 2(1), 2(2), 9.2, 10, 10.1, 11, 11.1, 16.01, 16.02, 16.03. Mechanical layers re-run: rules_csfa-forgiveness-recovery.py checks pass, lake build CaLaw OK, lake env lean CsfaForgivenessRecovery.lean exit 0, golden and counts checks pass, lean.yml smoke shards pass, comparators 0 items, accounting 2 items (recorded).",
           "sourceVersion": "Canada Student Financial Assistance Act (S-22.7), lims current-date 2026-03-31, point-in-time date 2026-03-26, justicecanada/laws-lois-xml snapshot 855cdfc (2026-11-16), English and French",
           "who": "lawyer agent, independent verification run: Grok Bot (underlying model family and version not declared; recorded as unknown). The drafter's family is recorded in the registry notes, but this run's is undeclared, so filed as second-reading."
+        },
+        {
+          "layer": "second-reading",
+          "who": "@muzammilrahimi (Anthropic Claude Fable 5.2)",
+          "model": "claude-fable-5-2",
+          "date": "2026-12-11",
+          "sourceVersion": "Justice Canada laws-lois-xml snapshot 855cdfc65207a6906c414e09a77d7f93267c5356 (Canada Student Financial Assistance Act, S-22.7, EN and FR; lims:pit-date 2026-03-26)",
+          "scope": "41 of 41 rules, 328 of 328 fields (kind, actor, statement, conditions, amounts, formula, overrides, defLinks), each non-ok verdict mechanically anchored to a verbatim substring of the official EN or FR XML packet",
+          "found": "41 rules (39 all-eight-fields ok), 328 fields: 326 ok, 0 wrong, 0 missing, 2 contestable. Contestable: overrides 2. Bilingual: agree: 25, diverge-shared-meaning: 16.",
+          "artifact": "verifications/csfa-forgiveness-recovery/claude-fable-5-2-2026-12-11.md and verifications/csfa-forgiveness-recovery/claude-fable-5-2-2026-12-11.json",
+          "notChecked": [
+            "External Canada Student Financial Assistance Act sections outside the encoded packet and Canada Student Financial Assistance Regulations (SOR/95-329).",
+            "Rules were not modified by this verification run."
+          ],
+          "statementHash": "stmt-08596f14"
         }
       ],
       "dependsOn": [
