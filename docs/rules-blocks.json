@@ -1603,21 +1603,40 @@
     },
     {
       "act": "Criminal Code (C-46)",
-      "claimIssue": null,
-      "claimedOn": null,
-      "holder": null,
+      "claimIssue": 942,
+      "claimedOn": "2026-12-12",
+      "holder": "FileBay",
       "id": "cc-maid-suicide-organs",
       "landedOn": null,
-      "notes": "Criminal Code phase. Sub-block of the remainder of former block cc-offences-person, split at landing of cc-homicide-causation per Steward's decision on claim issue #180 (docs/block-sizing.md). Mental elements that live in case law are marked as gaps, never as satisfied rules.",
+      "notes": "Criminal Code phase. Sub-block of the remainder of former block cc-offences-person, split at landing of cc-homicide-causation per Steward's decision on claim issue #180 (docs/block-sizing.md). Mental elements that live in case law are marked as gaps, never as satisfied rules. Approved whole by Steward on claim issue #942 (sizing: about 67 estimated rules crossed the 60 line). Encoded ss. 240.1 to 243 of the Criminal Code in CaLaw/Rules/MaidSuicideOrgans.lean from tools/rules_cc-maid-suicide-organs.py (data-driven), importing CaLaw.Rules. 70 rules (28 duty, 16 definition, 14 prohibition, 6 exemption, 3 permission, 2 penalty, 1 applicationGate), 21 override edges (19 resolved inside the block: 9 exception, 7 forGreaterCertainty, 2 subjectTo, 1 notwithstanding; 2 marked unencoded: the s. 241.2(2.1) deeming and the s. 241.2(9) forGreaterCertainty edge to the whole section), 135 definition links, 0 typed formulas, 1 fixed amount (the 90 clear days of s. 241.2(3.1)(i), checked by the tool to be printed with its unit in the rule's quote), 155 prose conditions on 61 rules recorded as marked debt under Design Plan v2. s. 241(1)(a) and (b) are two prohibitions; the exemptions in s. 241(2) to (5) carry exception edges to s. 241(1)(b) only; s. 241(5.1) carries forGreaterCertainty edges to both; s. 241(6) and s. 241.2(3.3) are carried as definitions by convention (as CC-227-3); s. 241(7) is four definition rules, as CC-227-5-*. s. 241.2(1) is an applicationGate with its five criteria as conditions; s. 241.2(3) and (3.1) are 8 and 12 duty rules, each carrying its subsection's chapeau conditions; the s. 241.2(3) 'Subject to subsection (3.2)' edge is carried on (3)(h), the only paragraph the waiver lifts; s. 241.2(3.2) is a permission with an exception edge to (3)(h), and s. 241.2(3.4) a prohibition with an exception edge ending it; s. 241.2(5), (5.1) and (6) are carried as definitions (independent witness, independence). The id CC-241.3-SAFE avoids a Lean name clash with CC-241-3. Definition closure (40 terms): encoded in-block: medical assistance in dying, medical practitioner, nurse practitioner, pharmacist, grievous and irremediable medical condition, the mental illness exclusion, independent witness, independence of practitioners, document by reference to s. 321. Relied on by reference: party and counsel (ss. 21 and 22(3), pilot-cc), the s. 227(1) and (2) exemptions and when a child becomes a human being (cc-homicide-causation). Named gaps: organ, informed consent, consideration, recklessness, aid, abet, suicide, capacity, express consent, natural death reasonably foreseeable, mental illness, palliative care, health services funded by a government, expertise, preliminary assessment, health care professional, reasonable assistance, child, disposes (no statutory definition; case law), the provincial laws, rules and standards and licensing laws, clear days (Interpretation Act s. 27(1)), disability (Accessible Canada Act s. 2), the s. 241.31(3) regulations, the s. 245(2) exemption, forgery (s. 366) and the s. 787(1) summary conviction penalty. Second reading (fresh same-family readers, each seeing only the draft data, the full provision text EN and FR, and docs/rule-shape.md): round 1, two readers in parallel, 70 rules, 560 fields: 543 ok, 3 wrong, 14 defensible, 53 rules right on every field (wrong: missing gaps in the s. 241(1)(b) and s. 243 statements, and the s. 241.31(3)(a)(i)(C) carve-out dropped from the s. 241.31(3) statement); round 2 re-judged the 16 rules touched, 128 fields: 125 ok, 0 wrong, 3 defensible; round 3 re-judged the 2 rules reworded for those points, 16 fields: 16 ok. French version checked by the readers: one divergence, s. 241.31(3)(b) adds 'soit sur l’intersection de telles caractéristiques', recorded in the statement (the English is encoded); no other divergence changes the meaning of a rule (s. 241.2(6) framed as a requirement, 'Pour être indépendant'; s. 241.2(3.4) 'au titre du paragraphe (3.2)' attached to the administration; 'encourage' for abets; 'sous réserve' for unless in s. 241.31). Accounting (tools/accounting.py): 70 rules, 0 unaccounted items. Statement hash: stmt-fc509f1b, from claim issue 942 (the cc-offences-person brief hash, from claim issue #180; this sub-block has no brief page of its own yet, and Steward confirmed the parent hash on #942).",
       "scope": "Part VIII, ss. 240.1 to 243 (trafficking in human organs, suicide, medical assistance in dying definitions and safeguards, neglect in childbirth and concealing dead body). Split from cc-offences-person per Steward's decision on claim issue #180",
-      "status": "unclaimed",
+      "status": "done",
       "title": "Trafficking in human organs, suicide, MAID, neglect in childbirth and dead bodies",
-      "updated": "2026-12-12",
-      "verifications": [],
+      "updated": "2026-12-13",
+      "verifications": [
+        {
+          "layer": "second-reading",
+          "who": "lawyer agent run as fresh sub-agents, same-family: Anthropic Claude (claude-opus-5-5) in Claude Code, the same model family as the drafter",
+          "date": "2026-12-13",
+          "sourceVersion": "Criminal Code (C-46), English and French XML from the src-data/laws-lois-xml snapshot held in the repo tree",
+          "scope": "all rules, round 1 on 70 rules (560 fields, two readers in parallel) against the full English and French text of ss. 240.1 to 243 with docs/rule-shape.md; the readers saw no drafting notes",
+          "found": "Round 1: 3 wrong, 14 defensible; all 3 fixed. Round 2 on the 16 rules touched: 0 wrong, 3 defensible (2 taken up). Round 3 on those 2 rules: 0 wrong, 0 defensible.",
+          "artifact": "second-reading verdict files (three rounds), summarized in the block's pull request; not committed",
+          "notChecked": [
+            "case law",
+            "guidance divergence",
+            "provisions outside the closure",
+            "versions after the pinned date"
+          ]
+        }
+      ],
       "dependsOn": [
         "pilot-cc",
         "cc-homicide-causation"
-      ]
+      ],
+      "comparators": "not-applicable",
+      "boundary": "not-applicable",
+      "properties": "not-applicable"
     },
     {
       "act": "Criminal Code (C-46)",
