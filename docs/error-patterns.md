@@ -392,3 +392,18 @@ every named counterparty (`"another person or partnership"` vs.
 `"the person or partnership to which the expenditure is paid or
 payable"`) and temporal anchor (`"at a time when"` / `"à un moment
 où"`) individually in both English and French texts.
+### 29. A shared subsection chapeau omitted from a nested power
+
+A rule encoding a power in a paragraph inherits the parent subsection's
+trigger and duration, but the power record omits one or both limits,
+even though sibling paragraph rules carry them. Instance: Bankruptcy
+and Insolvency Act s. 176(1), `BIA-176-1-b-X` (Finding #515, draft
+fix PR #523): the examination power followed an order granted on terms
+or conditions or on the bankrupt consenting to judgment, and operated
+until those terms, conditions, or judgment were satisfied. The power's
+record had only "The bankrupt is subject to a conditional order of
+discharge"; sibling rules `BIA-176-1-a` and `BIA-176-1-b` carried both
+the trigger and satisfaction limit. Check: no complete mechanical
+form. For every rule nested in a subsection with a shared chapeau,
+compare its conditions to the chapeau in English and French, and to
+sibling records, including powers encoded from the same subsection.
