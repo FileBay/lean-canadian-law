@@ -547,3 +547,18 @@ only the anchored chapeau; second-reading checks must read every nested
 subparagraph inside `"read-as"` / `"remplacé par"` blocks end-to-end
 against both English and French XML for closing `"except to the extent"`
 (`"sauf dans la mesure où"`) carve-outs.
+
+## Rules layer patterns (from confirmed findings)
+
+### 36. A statutory purpose limitation dropped from a category
+
+A category in the encoded statement was broader than the statutory
+category because the text limiting it by purpose was omitted.
+Instance: Bankruptcy and Insolvency Act s. 152(1)(a)(iv), where
+"money paid to persons related to the trustee" omitted that the
+disbursements must be "for services provided by" those persons.
+Check: compare every enumerated item and its qualifying phrases in
+the official English and French provision texts against the rule's
+statement; there is no complete mechanical form for checking that
+each qualifier survives the paraphrase, so the second reading is
+required.
