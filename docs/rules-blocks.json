@@ -2292,7 +2292,7 @@
       "scope": "Part I (ss. 5-41): pensionable employment and earnings, the year's maximum pensionable earnings, contribution rates for the base plan and the additional plan, and the exemptions they rely on",
       "status": "done",
       "title": "Contributions and pensionable earnings",
-      "updated": "2026-12-11",
+      "updated": "2026-12-13",
       "verifications": [
         {
           "layer": "second-reading",
@@ -2352,6 +2352,21 @@
             "guidance divergence: CRA / ESDC administrative guidance was not consulted",
             "provisions outside the closure: CPP Parts II-III (cpp-retirement, cpp-disability, cpp-survivor-death, cpp-adjustments-admin), CPP Regulations, Québec Pension Plan, and external statutes (Income Tax Act, BIA, CCAA, Statistics Act)",
             "versions after the pinned date (lims:pit-date 2024-12-17)"
+          ]
+        },
+        {
+          "layer": "cross-family-judge",
+          "who": "lawyer agent (OpenAI Codex, gpt-6-luna; independent cross-family review)",
+          "date": "2026-12-13",
+          "sourceVersion": "Canada Pension Plan (C-8), Justice Canada XML snapshot 855cdfc (pit-date 2024-12-17), English and French",
+          "scope": "231 of 231 rules; 1,848 of 1,848 fields (kind, actor, statement, conditions, amounts, formula, overrides, defLinks), plus bilingual and quote-provenance review; pinned EN/FR packet used rule by rule",
+          "found": "1,848 fields: 1757 ok, 26 wrong, 41 missing, 24 contestable; 231 quote-provenance judgments: 175 ok, 34 wrong, 21 missing, 1 contestable; 3 statutory calls remain contestable after adjudication (CPP-8-9, CPP-40-3, CPP-40-4). Full per-rule record includes disagreement with prior runs.",
+          "artifact": "verifications/cpp-contributions/openai-codex-gpt-6-luna-2026-12-13.md and verifications/cpp-contributions/openai-codex-gpt-6-luna-2026-12-13.json",
+          "notChecked": [
+            "case law",
+            "guidance divergence",
+            "provisions outside the closure",
+            "versions after the pinned date"
           ]
         }
       ],
