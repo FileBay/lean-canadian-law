@@ -1,10 +1,12 @@
 {
   "header": {
-    "agentRole": "independent lawyer agent / second reading",
+    "agentRole": "independent lawyer agent / second reading (Layer 3)",
     "modelFamily": "OpenAI Codex",
     "modelVersion": "gpt-6-luna",
     "date": "2026-12-12",
     "sourceVersion": "Criminal Code (C-46), official Justice Canada English and French XML; LIMS PIT date 2026-07-18 in both files",
+    "drafterModelFamily": "Anthropic Claude (claude-opus-5-5), from the existing registry verification record",
+    "classificationNote": "The judge is cross-family by model family, but the prior registry summary was visible during the run, so Layer 4 blindness to earlier reasoning is not established; recorded as Layer 3 second-reading.",
     "packetPath": [
       "results/cc-maid-suicide-organs-rules.json",
       "src-data/laws-lois-xml/eng/acts/C-46.xml",
