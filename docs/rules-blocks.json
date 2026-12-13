@@ -2051,20 +2051,39 @@
     },
     {
       "act": "Criminal Code (C-46)",
-      "claimIssue": null,
-      "claimedOn": null,
-      "holder": null,
+      "claimIssue": 999,
+      "claimedOn": "2026-12-13",
+      "holder": "evengrey",
       "id": "cc-hate-conversion-therapy",
       "landedOn": null,
-      "notes": "Criminal Code phase. Sub-block of the remainder of former block cc-offences-person, split at landing of cc-homicide-causation per Steward's decision on claim issue #180 (docs/block-sizing.md). Mental elements that live in case law are marked as gaps, never as satisfied rules.",
+      "notes": "61 rules (16 definition, 9 prohibition, 8 exemption, 8 applicationGate, 6 power, 6 duty, 5 penalty, 3 permission) in CaLaw/Rules/HateConversionTherapy.lean (data in tools/rules_cc-hate-conversion-therapy.py, rendered results in results/cc-hate-conversion-therapy-rules.json): Criminal Code (C-46), Part VIII, ss. 318 to 320.104 (advocating genocide s. 318; public incitement of hatred, wilful promotion of hatred, antisemitism, terrorism/hate symbols, defences, forfeiture, clarification, consent and definitions s. 319; seizure and forfeiture of hate propaganda s. 320; electronic hate propaganda orders and deletion s. 320.1; hate-motivated offences and tiered maximums s. 320.1001; conversion therapy definition and offences ss. 320.101 to 320.104). Repealed subdivisions s. 319(3)(b), s. 319(3.1)(b), and s. 320(8) court (c) and (c.1) are excluded and noted. 28 override edges (25 encoded, 3 unencoded), 63 definition links, 10 combination edge theorems, and 5 pre-drafting golden theorems in the slice, all by decide. No typed formulas (comparators, boundary, properties: not-applicable); statutory imprisonment ceilings and the 7-day summons deadline in s. 320(2) are carried in amounts and checked against verbatim quotes. Design Plan v2: 73 prose conditions across 42 conditional rules kept as marked debt (19 unconditional rules carry none). Definition closure (30 terms): encoded in-block (14 term-definition rules + 2 clarification definitions = 16 definition rules, plus inline included offence): genocide (s. 318(2), s. 320(8)), identifiable group (s. 318(4), s. 319(7)), communicating, hatred (s. 319(7), s. 320.1001(2)), Holocaust, public place, statements (s. 319(7)), court, hate propaganda, judge (s. 320(8)), conversion therapy (s. 320.101). Relied on by reference (7): Attorney General and provincial court judge (s. 2), listed entity (s. 83.01(1)), computer data and computer system (s. 342.1(2)), incorporated ss. 199(6)-(7) and Part XXI ss. 673-696, and s. 787(1) summary conviction penalty. Named gaps (10): wilfully, knowingly, breach of the peace, private conversation, antisemitism, good faith, public interest/public benefit, reasonable grounds, balance of probabilities, and case-law mental elements. Second reading (independent isolated same-family reader, Google Gemini, seeing only draft data, full EN/FR XML text, docs/rule-shape.md, and golden cases): Round 1 on 61 rules (366 core fields): 355 ok, 1 wrong (CC-320.101 statement overstated para. (e) as repress/reduce and dropped sexual before behaviour in para. (d); fixed), 10 contestable/defensible (5 taken up across CC-319-2.2, CC-320-2, CC-320.1-1, CC-320.1-2-A; 5 defensible overrides notes kept). Round 2 on the 5 modified rules (30 core fields): 30 ok, 0 wrong, 0 contestable. Bilingual EN/FR checked: no divergence changes a rule; s. 320.1001(5) EN less than N years vs FR N ans moins un jour documented in statements. Accounting (tools/accounting.py): 61 rules, 2 unaccounted items (CC-319-4 flagged for CC-320-8-COURT and CC-320-8-JUDGE; both adjudicated as false positives because s. 320(8) definitions apply only to ss. 320 and 320.1, not s. 319; CC-320.1-2-B linked to CC-320-8-COURT). Statement hash: stmt-fc509f1b, from claim issue 999.",
       "scope": "Part VIII, ss. 318 to 320.104 (hate propaganda, hate crime, conversion therapy). Split from cc-offences-person per Steward's decision on claim issue #180",
-      "status": "unclaimed",
+      "status": "done",
       "title": "Hate propaganda, hate crime and conversion therapy",
-      "updated": "2026-12-12",
-      "verifications": [],
+      "updated": "2026-12-13",
+      "verifications": [
+        {
+          "layer": "second-reading",
+          "who": "independent isolated lawyer sub-agent, same-family: Google Gemini (Antigravity, Gemini 4 Neon), the same model family as the drafter",
+          "date": "2026-12-13",
+          "sourceVersion": "Criminal Code (C-46), Justice Canada XML, lims:pit-date 2026-07-18, English and French",
+          "scope": "all 61 rules (366 core fields + amounts and defLinks) against full EN/FR text of ss. 318 to 320.104 and docs/rule-shape.md; reader saw no drafting notes",
+          "found": "Round 1: 355 ok, 1 wrong (CC-320.101 statement; fixed), 10 contestable/defensible (5 taken up, 5 defensible overrides notes kept). Round 2 on 5 modified rules (30 core fields): 30 ok, 0 wrong, 0 contestable.",
+          "artifact": "second-reading verdict report (2 rounds), summarized in the block pull request; not committed",
+          "notChecked": [
+            "case law",
+            "guidance divergence",
+            "provisions outside the closure",
+            "versions after the pinned date"
+          ]
+        }
+      ],
       "dependsOn": [
         "pilot-cc"
-      ]
+      ],
+      "comparators": "not-applicable",
+      "boundary": "not-applicable",
+      "properties": "not-applicable"
     },
     {
       "act": "Criminal Code (C-46)",
