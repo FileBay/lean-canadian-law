@@ -447,3 +447,63 @@ top-level `sub` paired with `"amount, if any"`; audit all
 both English (`"exceeds"`) and French (`"l’excédent de ... sur"`)
 texts, and verify subtrahend-heavy inputs in the boundary suite
 (`tools/boundary.py`).
+### 31. Conditional non-definition rules leaving `conditions` empty
+
+A conditional non-definition rule (`applicationGate`, `duty`,
+`exemption`, `permission`, `power`, or `prohibition`) carries
+`conditions = []` despite explicit statutory triggers (`"if"`,
+`"where"`, `"unless"`, `"lorsque"`, `"si"`), deadlines, internal
+carve-outs (`"other than..."` / `"sauf..."`), or extent limits (`"to the
+extent that..."` / `"dans la mesure où..."`) in the enacted text,
+leaving `conditions` silent while summarizing or compressing those
+prerequisites only inside `statement`. Because `quote` and
+`overrides.words` match verbatim substrings of the statutory text and
+prose rules carry no typed formulas, Layer 0 quote/override checks,
+Layer 1 accounting (`tools/accounting.py`, `tools/comparators.py`), and
+`edgeExists` combination theorems pass with zero flags. Instance:
+Income Tax Act `ss. 82`–`187` in `ita-dividends-integration` (Finding
+`#479`, Fix `fix-ita-dividends-integration-empty-conditions`), where
+`63` of `64` non-definition rules with `conditions = []` (excluding
+unconditional `DIV-187-3`, `s. 187(3)`) carried statutory conditions in
+EN `I-3.3.xml` and FR `I-3.3.xml` (`lims:pit-date="2026-06-18"`), such as
+`DIV-184-5` (`s. 184(5)`, `"If each person..."` and 30-month validity
+limit), `DIV-129-2` (`s. 129(2)`, `"where the corporation is liable or
+about to become liable..."`), and `DIV-112-5.5` (`s. 112(5.5)`,
+post-October 1994 taxation year and MTM/s. 112(5.2) branches). Check: no
+complete mechanical form without bilingual inspection (an unconditional
+rule like `s. 187(3)` legitimately has `conditions = []`);
+second-reading and lifted-coverage checks (`all_conditional_rules_lifted`)
+must verify every non-definition rule with `conditions = []` against
+both English and French XML so every trigger, temporal bound,
+carve-out, and extent limit appears in `conditions` (and typed
+`Cond` predicates where lifted).
+
+### 32. Statutory prerequisites omitted from structured application-gate conditions
+
+An `applicationGate` rule's `conditions` list is empty or incomplete even
+though the enacted provision makes the rule's operation depend on a trigger
+and/or mandatory prerequisites. Accurate prose in `statement`, `quote`, or an
+override note does not supply those structured conditions. Instance: Income
+Tax Act s. 89(13) (`DIV-89-13`, Finding #722), where `conditions` was `[]`
+despite the prior s. 89(12) revocation trigger, Ministerial written consent,
+and compliance with Ministerial conditions in paragraphs (a) and (b). Check:
+no complete mechanical form. For every `applicationGate`, the second reading
+compares `conditions` individually against the operative trigger and each
+conjunctive or disjunctive prerequisite in both official English and French
+texts; do not infer structured conditions from prose fields.
+
+### 33. Attached statutory conditions omitted from the structured conditions field
+
+A rule's prose statement may describe a provision's trigger or limits
+while its structured `conditions` field remains empty, losing the
+conditions from the field whose contract is to record conditions the
+provision attaches. Instance: Income Tax Act s. 82(1.1)
+(`DIV-82-1.1`, Finding #717), where the statement described a taxable
+dividend received as part of a dividend rental arrangement and a share
+acquired before receipt and after April 1989, but `conditions` was
+`[]`. The statutory trigger and acquisition bounds were therefore not
+present in the structured field. Check: no complete mechanical form;
+the second reading compares each rule's attached statutory triggers,
+time limits, and carve-outs against its structured `conditions` field
+in the official English and French texts, even when the statement or
+an override also describes some of them.
