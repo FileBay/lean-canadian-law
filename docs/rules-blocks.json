@@ -1643,6 +1643,21 @@
             "provisions outside the closure",
             "versions after the pinned date"
           ]
+        },
+        {
+          "layer": "second-reading",
+          "who": "independent lawyer agent run as OpenAI Codex (gpt-6-luna)",
+          "date": "2026-12-12",
+          "sourceVersion": "Criminal Code (C-46), official English and French Justice Canada XML; LIMS PIT date 2026-07-18",
+          "scope": "All 70 rules, all 8 fields (560 field verdicts), bilingual review against Criminal Code ss. 240.1–243; source packet includes official EN/FR XML, the encoded rule records, docs/rule-shape.md, and docs/error-patterns.md.",
+          "found": "5 wrong fields (actor 2, statement 1, conditions 1, overrides 1); 11 contestable fields (kind 4, statement 1, conditions 1, overrides 2, defLinks 3); 12 gap calls; 9 escalations.",
+          "artifact": "verifications/cc-maid-suicide-organs/openai-codex-gpt-6-luna-2026-12-12.json and .md",
+          "notChecked": [
+            "case law",
+            "guidance divergence",
+            "provisions outside the closure",
+            "versions after the pinned date"
+          ]
         }
       ],
       "dependsOn": [
