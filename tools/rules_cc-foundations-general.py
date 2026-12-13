@@ -332,8 +332,9 @@ DATA = [
         "CC-2.2-1",
         "2.2(1)",
         "2.2",
-        "definition",
-        "the Act",
+        "permission",
+        "an individual listed in paragraphs (a) to (e) acting on "
+        "a victim's behalf",
         "For the purposes of sections 606, 672.5, 715.37, 722, "
         "737.1 and 745.63, any of the following individuals may "
         "act on the victim's behalf if the victim is dead or "
@@ -388,8 +389,14 @@ DATA = [
         "exclusion is carried as an exemption from the s. 2.2(1) "
         "entitlement, with the exception edge on this rule. "
         "'Mental disorder' is encoded in pilot-cc (CC-2-MD) and "
-        "relied on, not duplicated. Prose conditions marked debt "
-        "(Design Plan v2).",
+        "relied on, not duplicated. 'Unfit to stand trial' is an "
+        "s. 2 term used here and not encoded in this slice. "
+        "Bilingual note: the French text reverses the order of "
+        "the last two disqualifiers (unfit to stand trial before "
+        "not criminally responsible on account of mental "
+        "disorder); the set of disqualifiers and the effect are "
+        "the same, and the English text is encoded. Prose "
+        "conditions marked debt (Design Plan v2).",
         [
             "the individual is an accused in relation to the "
             "offence or alleged offence that resulted in the "
@@ -434,8 +441,9 @@ DATA = [
         "391, 400, 424.1, 431.1, 467.11 or 467.111, or in "
         "relation to any terrorism offence; (b) proceedings in "
         "relation to an offence against a member of United "
-        "Nations personnel or associated personnel under the "
-        "listed sections; (c) proceedings in relation to an "
+        "Nations personnel or associated personnel under "
+        "sections 235, 236, 266 to 269, 269.1, 271 to 273, 279 "
+        "or 279.1; (c) proceedings in relation to an "
         "offence referred to in s. 7(3.71), or a paragraph "
         "83.01(1)(a) terrorist activity offence committed "
         "outside Canada and deemed committed in Canada under "
@@ -445,13 +453,17 @@ DATA = [
         "outside Canada and deemed committed in Canada under "
         "s. 7(3.74) or (3.75); (e) a proceeding in relation to a "
         "s. 811 offence arising out of a breach of a recognizance "
-        "made under s. 810.01 or 810.011, with the consent "
-        "referred to in those sections; and (f) proceedings "
-        "under ss. 83.13, 83.14, 83.222, 83.223 or 83.3. "
+        "made under s. 810.01 or 810.011, if the Attorney "
+        "General has given consent to the information referred "
+        "to in those sections; and (f) proceedings "
+        "under ss. 83.13, 83.14, 83.222, 83.223 or 83.3. The "
+        "deemings in paragraphs (c) and (d) are s. 7's "
+        "deemings, incorporated here by reference; one deeming "
+        "edge records the paragraph (c) incorporation. "
         "External gaps: 'terrorism offence', 'terrorist "
-        "activity', 'criminal organization offence', 'United "
-        "Nations personnel' and 'associated personnel' are "
-        "s. 2 terms used here and not encoded in this slice.",
+        "activity', 'United Nations personnel' and 'associated "
+        "personnel' are s. 2 terms used here and not encoded "
+        "in this slice.",
         [],
         "The proceedings for the purposes of paragraph (a) of "
         "the definition Attorney General in section 2 are "
@@ -459,15 +471,57 @@ DATA = [
         "subsection 7(2.01), (2.3), (2.31), (2.35) or (2.36) or "
         "section 57, 58, 83.12, 103, 104, 121.1, 380, 382, "
         "382.1, 391, 400, 424.1, 431.1, 467.11 or 467.111 or in "
-        "relation to any terrorism offence",
+        "relation to any terrorism offence; (b) proceedings in "
+        "relation to an offence against a member of United "
+        "Nations personnel or associated personnel under "
+        "section 235, 236, 266 to 269, 269.1, 271 to 273, 279 "
+        "or 279.1; (c) proceedings in relation to an offence "
+        "referred to in subsection 7(3.71) or in relation to an "
+        "offence referred to in paragraph (a) of the definition "
+        "terrorist activity in subsection 83.01(1) if the act or "
+        "omission constituting the offence was committed "
+        "outside Canada and is deemed under any of subsections "
+        "7(2), (2.1) to (2.21), (3), (3.1), (3.72) and (3.73) "
+        "to have been committed in Canada; (d) proceedings in "
+        "relation to an offence if the act or omission "
+        "constituting the offence is a terrorist activity "
+        "referred to in paragraph (b) of the definition "
+        "terrorist activity in subsection 83.01(1) and was "
+        "committed outside Canada and is deemed by virtue of "
+        "subsection 7(3.74) or (3.75) to have been committed in "
+        "Canada; (e) a proceeding in relation to an offence "
+        "under section 811 that arises out of a breach of a "
+        "recognizance made under section 810.01 or 810.011, if "
+        "he or she has given consent to the information "
+        "referred to in those sections; and (f) proceedings "
+        "under section 83.13, 83.14, 83.222, 83.223 or 83.3",
+        overrides=[
+            E(
+                "deeming",
+                "an offence committed outside Canada, deemed "
+                "to have been committed in Canada under section 7",
+                "is deemed under any of subsections 7(2), (2.1) "
+                "to (2.21), (3), (3.1), (3.72) and (3.73) to have "
+                "been committed in Canada",
+                "The deeming is s. 7's, not this provision's: "
+                "paragraph (c) incorporates it by reference, "
+                "and the edge records the incorporation. The "
+                "target is a subject matter, not a provision, "
+                "so the edge is never marked encoded "
+                "(docs/rule-shape.md). Paragraph (d)'s deeming "
+                "under s. 7(3.74) or (3.75) is recorded in the "
+                "statement.",
+            )
+        ],
         defLinks=["CC-2-AG"],
     ),
     R(
         "CC-2.3-2",
         "2.3(2)",
         "2.3",
-        "definition",
-        "the Act",
+        "power",
+        "the Attorney General of Canada or his or her lawful "
+        "deputy",
         "For greater certainty, the Attorney General of Canada "
         "or his or her lawful deputy may, in respect of an "
         "offence referred to in subsection 2.3(1) or an offence "
@@ -476,18 +530,48 @@ DATA = [
         "such an Act, exercise all the powers and perform all "
         "the duties and functions assigned to the Attorney "
         "General by or under this Act; those powers include the "
-        "power to commence and to conduct proceedings for "
-        "conspiracy, attempt, accessory after the fact and "
-        "counselling in relation to such an offence, proceedings "
-        "in relation to related criminal organization offences, "
-        "proceedings in relation to related offences under "
-        "ss. 354, 355.2, 355.4 or 462.31, proceedings for breach "
-        "of a court order made in a proceeding the Attorney "
-        "General of Canada commenced or conducted, proceedings "
-        "for failure to comply with a release condition in "
-        "relation to such an offence, and any ancillary "
-        "proceedings in relation to such an offence.",
-        [],
+        "power to commence and to conduct (a) a proceeding for "
+        "conspiring or attempting to commit such an offence or "
+        "for being an accessory after the fact or counselling a "
+        "person to be a party to such an offence; (b) a "
+        "proceeding in relation to a criminal organization "
+        "offence that arises out of conduct that relates, in "
+        "whole or in part, to any offence for which he or she "
+        "has the power to commence and to conduct a proceeding; "
+        "(c) a proceeding in relation to an offence referred to "
+        "in section 354, 355.2, 355.4 or 462.31 that arises out "
+        "of conduct that relates, in whole or in part, to any "
+        "offence for which he or she has the power to commence "
+        "and to conduct a proceeding or out of any act or "
+        "omission that, if it had occurred in Canada, would "
+        "have constituted such an offence; (d) a proceeding for "
+        "the breach of any court order made in the course of a "
+        "proceeding commenced or conducted by him or her; "
+        "(e) a proceeding for the failure to comply with any "
+        "condition associated with the release of a person by "
+        "a peace officer or other competent authority, "
+        "including a condition to appear at a specified time "
+        "and place, in relation to any offence for which he or "
+        "she has the power to commence and to conduct a "
+        "proceeding; and (f) any ancillary proceedings in "
+        "relation to any offence for which he or she has the "
+        "power to commence and to conduct a proceeding. "
+        "Bilingual note: the French text of paragraph (f) "
+        "renders 'any ancillary proceedings' without the "
+        "'ancillary' qualifier; the reach is the same in "
+        "context, and the English text is encoded. Prose "
+        "conditions marked debt (Design Plan v2).",
+        [
+            "for the proceedings described in paragraphs (b), "
+            "(c), (e) and (f), the offence, failure or "
+            "proceeding arises out of conduct that relates, in "
+            "whole or in part, to an offence for which the "
+            "Attorney General of Canada has the power to "
+            "commence and to conduct a proceeding, or, for "
+            "paragraph (c), out of any act or omission that, if "
+            "it had occurred in Canada, would have constituted "
+            "such an offence",
+        ],
         "For greater certainty, the Attorney General of Canada "
         "or his or her lawful deputy may, in respect of an "
         "offence referred to in subsection (1) or an offence "
@@ -495,7 +579,33 @@ DATA = [
         "the Canada Elections Act — or any regulation made under "
         "such an Act, exercise all the powers and perform all "
         "the duties and functions assigned to the Attorney "
-        "General by or under this Act",
+        "General by or under this Act, and those powers include "
+        "the power to commence and to conduct (a) a proceeding "
+        "for conspiring or attempting to commit such an offence "
+        "or for being an accessory after the fact or counselling "
+        "a person to be a party to such an offence; (b) a "
+        "proceeding in relation to a criminal organization "
+        "offence that arises out of conduct that relates, in "
+        "whole or in part, to any offence for which he or she "
+        "has the power to commence and to conduct a proceeding; "
+        "(c) a proceeding in relation to an offence referred to "
+        "in section 354, 355.2, 355.4 or 462.31 that arises out "
+        "of conduct that relates, in whole or in part, to any "
+        "offence for which he or she has the power to commence "
+        "and to conduct a proceeding or out of any act or "
+        "omission that, if it had occurred in Canada, would "
+        "have constituted such an offence; (d) a proceeding for "
+        "the breach of any court order made in the course of a "
+        "proceeding commenced or conducted by him or her; "
+        "(e) a proceeding for the failure to comply with any "
+        "condition associated with the release of a person by a "
+        "peace officer or other competent authority — including "
+        "a condition to appear at a specified time and place — "
+        "in relation to any offence for which he or she has the "
+        "power to commence and to conduct a proceeding; and "
+        "(f) any ancillary proceedings in relation to any "
+        "offence for which he or she has the power to commence "
+        "and to conduct a proceeding",
         overrides=[
             E(
                 "forGreaterCertainty",
@@ -504,9 +614,14 @@ DATA = [
                 "Canada or his or her lawful deputy may, in "
                 "respect of an offence referred to in subsection "
                 "(1)",
-                "The clarification sits on this provision; its "
-                "target is the s. 2 definition of Attorney "
-                "General, encoded in this slice (CC-2-AG).",
+                "The clarification operates on the s. 2 "
+                "definition of Attorney General: subsection (1) "
+                "is itself defined as the list of proceedings "
+                "for the purposes of paragraph (a) of that "
+                "definition, so the powers clarified here are "
+                "powers the definition assigns, and the edge "
+                "targets the definition, encoded in this slice "
+                "(CC-2-AG).",
             )
         ],
         defLinks=["CC-2-AG"],
@@ -515,15 +630,24 @@ DATA = [
         "CC-2.3-3",
         "2.3(3)",
         "2.3",
-        "definition",
-        "the Act",
+        "power",
+        "the Director of Public Prosecutions",
         "For greater certainty, in respect of an offence under "
         "the Canada Elections Act, the Director of Public "
         "Prosecutions, subject to the Director of Public "
         "Prosecutions Act, exercises the powers and performs "
         "the duties and functions of the Attorney General of "
-        "Canada referred to in subsection 2.3(2).",
-        [],
+        "Canada referred to in subsection 2.3(2). The rule "
+        "operates by reference to the s. 2.3(2) powers rule "
+        "(CC-2.3-2, a power rule, not a definition, so it "
+        "carries no defLink) and to the s. 2 definition of "
+        "Attorney General (CC-2-AG, linked). The 'subject to' "
+        "limit is carried as a subjectTo edge and as a "
+        "condition. Prose conditions marked debt (Design Plan "
+        "v2).",
+        [
+            "subject to the Director of Public Prosecutions Act",
+        ],
         "For greater certainty, in respect of an offence under "
         "the Canada Elections Act , the Director of Public "
         "Prosecutions, subject to the Director of Public "
@@ -539,8 +663,18 @@ DATA = [
                 "Public Prosecutions",
                 "The clarification sits on this provision; the "
                 "encoded target is the s. 2.3(2) powers rule.",
-            )
+            ),
+            E(
+                "subjectTo",
+                "the Director of Public Prosecutions Act",
+                "subject to the Director of Public Prosecutions "
+                "Act",
+                "The limit aims at another Act, not at one "
+                "provision in this slice, so the edge is not "
+                "marked encoded.",
+            ),
         ],
+        defLinks=["CC-2-AG"],
     ),
     # ---------------- s. 3: Descriptive cross-references ------------
     R(
@@ -557,7 +691,8 @@ DATA = [
         "form no part of the provision in which they occur but "
         "shall be deemed to have been inserted for convenience "
         "of reference only. A construction rule, carried as a "
-        "definition under docs/rule-shape.md.",
+        "definition under docs/rule-shape.md; the deeming is "
+        "carried as an override edge.",
         [],
         "Where, in any provision of this Act, a reference to "
         "another provision of this Act or a provision of any "
@@ -567,6 +702,19 @@ DATA = [
         "form no part of the provision in which they occur but "
         "shall be deemed to have been inserted for convenience "
         "of reference only",
+        overrides=[
+            E(
+                "deeming",
+                "inserted for convenience of reference only",
+                "shall be deemed to have been inserted for "
+                "convenience of reference only",
+                "A deeming: the descriptive words in "
+                "parenthesis are treated as inserted for "
+                "convenience of reference only. The target is a "
+                "subject matter, not a provision, so the edge is "
+                "never marked encoded (docs/rule-shape.md).",
+            )
+        ],
     ),
     # ---------------- s. 3.1: Effect of judicial acts ---------------
     R(
@@ -742,13 +890,27 @@ DATA = [
         [
             "the offence dealt with in this Act relates to a "
             "subject that is dealt with in another Act",
-            "subject to this Act",
         ],
         "Where an offence that is dealt with in this Act relates "
         "to a subject that is dealt with in another Act, the "
         "words and expressions used in this Act with respect to "
         "that offence have, subject to this Act, the meaning "
         "assigned to them in that other Act",
+        overrides=[
+            E(
+                "subjectTo",
+                "this Act",
+                "subject to this Act",
+                "The borrowing of meaning is subordinated to "
+                "this Act itself; the target names the whole Act, "
+                "not one provision, so the edge is not marked "
+                "encoded. Bilingual note: the French text reads "
+                "'sous réserve des autres dispositions de la "
+                "présente loi' (the other provisions of this "
+                "Act); the subordinating effect is the same, and "
+                "the English text is encoded.",
+            )
+        ],
     ),
     R(
         "CC-4-5",
@@ -760,18 +922,36 @@ DATA = [
         "complete on penetration to even the slightest degree, "
         "notwithstanding that seed is not emitted. The term "
         "'sexual intercourse' is defined by this provision "
-        "itself.",
+        "itself. The 'notwithstanding' is concessive over a "
+        "fact (non-emission), not over a provision, and is "
+        "carried as a fact-based notwithstanding edge, on the "
+        "precedent of CC-23.1-FGC in cc-parties-defences. "
+        "Bilingual note: the French text is concessive without "
+        "the override word ('bien qu'il n'y ait pas émission "
+        "de semence'); the effect is the same, and the English "
+        "text is encoded.",
         [],
         "For the purposes of this Act, sexual intercourse is "
         "complete on penetration to even the slightest degree, "
         "notwithstanding that seed is not emitted",
+        overrides=[
+            E(
+                "notwithstanding",
+                "that seed is not emitted",
+                "notwithstanding that seed is not emitted",
+                "Fact-based notwithstanding edge (not a "
+                "provision override): non-emission does not "
+                "defeat completeness.",
+            )
+        ],
     ),
     R(
         "CC-4-6",
         "4(6)",
         "4",
-        "definition",
-        "the Act",
+        "permission",
+        "the person claiming to have served, given or sent the "
+        "document or notice, or a peace officer",
         "For the purposes of this Act, the service of any "
         "document and the giving or sending of any notice may "
         "be proved (a) by oral evidence given under oath by, or "
@@ -813,8 +993,8 @@ DATA = [
         "CC-4-61",
         "4(6.1)",
         "4",
-        "definition",
-        "the Act",
+        "permission",
+        "a person proving service of documents",
         "Despite subsection 4(6), the service of documents may "
         "be proved in accordance with the laws of a province "
         "relating to offences created by the laws of that "
@@ -915,7 +1095,13 @@ DATA = [
         "government of the Canadian Forces. A saving: the "
         "provision preserves the Canadian Forces law from this "
         "Act, carried with an exception edge naming the "
-        "preserved law, per docs/rule-shape.md.",
+        "preserved law, per docs/rule-shape.md. Bilingual "
+        "note: the French text preserves laws 'relatives à "
+        "l'administration des Forces canadiennes' "
+        "(administration) where the English text says "
+        "'relating to the government of the Canadian Forces'; "
+        "the meaning is shared, and the English text is "
+        "encoded.",
         [],
         "Nothing in this Act affects any law relating to the "
         "government of the Canadian Forces",
@@ -942,26 +1128,23 @@ DATA = [
         "the Act",
         "Where an enactment creates an offence and authorizes a "
         "punishment to be imposed in respect of that offence, "
-        "(a) a person shall be deemed not to be guilty of the "
+        "a person shall be deemed not to be guilty of the "
         "offence until he is convicted or discharged under "
-        "section 730 of the offence; and (b) a person who is "
-        "convicted or discharged under section 730 of the "
-        "offence is not liable to any punishment in respect "
-        "thereof other than the punishment prescribed by this "
-        "Act or by the enactment that creates the offence. The "
-        "deeming in paragraph (a) is carried as an override "
-        "edge, per docs/rule-shape.md; 'enactment' is defined "
-        "by s. 6(3), encoded in this slice (CC-6-3).",
-        [],
+        "section 730 of the offence. The deeming is carried as "
+        "an override edge, per docs/rule-shape.md. Paragraph "
+        "(b) of s. 6(1), the punishment limit, is a free-"
+        "standing prohibition and is encoded separately as "
+        "CC-6-1B. 'Enactment' is defined by s. 6(3), encoded "
+        "in this slice (CC-6-3, linked).",
+        [
+            "an enactment creates an offence and authorizes a "
+            "punishment to be imposed in respect of that offence",
+        ],
         "Where an enactment creates an offence and authorizes "
         "a punishment to be imposed in respect of that offence, "
         "(a) a person shall be deemed not to be guilty of the "
         "offence until he is convicted or discharged under "
-        "section 730 of the offence; and (b) a person who is "
-        "convicted or discharged under section 730 of the "
-        "offence is not liable to any punishment in respect "
-        "thereof other than the punishment prescribed by this "
-        "Act or by the enactment that creates the offence",
+        "section 730 of the offence",
         overrides=[
             E(
                 "deeming",
@@ -975,16 +1158,52 @@ DATA = [
                 "never marked encoded (docs/rule-shape.md).",
             )
         ],
+        defLinks=["CC-6-3"],
+    ),
+    R(
+        "CC-6-1B",
+        "6(1)",
+        "6",
+        "prohibition",
+        "a person who is convicted or discharged under section "
+        "730 of the offence",
+        "Where an enactment creates an offence and authorizes a "
+        "punishment to be imposed in respect of that offence, "
+        "a person who is convicted or discharged under section "
+        "730 of the offence is not liable to any punishment in "
+        "respect thereof other than the punishment prescribed "
+        "by this Act or by the enactment that creates the "
+        "offence. This is paragraph (b) of s. 6(1), split from "
+        "CC-6-1 because it is a free-standing limit on "
+        "punishment, not part of the paragraph (a) deeming. "
+        "'Enactment' is defined by s. 6(3), encoded in this "
+        "slice (CC-6-3, linked).",
+        [
+            "an enactment creates an offence and authorizes a "
+            "punishment to be imposed in respect of that offence",
+        ],
+        "a person who is convicted or discharged under section "
+        "730 of the offence is not liable to any punishment in "
+        "respect thereof other than the punishment prescribed "
+        "by this Act or by the enactment that creates the offence",
+        defLinks=["CC-6-3"],
     ),
     R(
         "CC-6-2",
         "6(2)",
         "6",
         "prohibition",
-        "a court",
+        "a person",
         "Subject to this Act or any other Act of Parliament, "
         "no person shall be convicted or discharged under "
-        "section 730 of an offence committed outside Canada.",
+        "section 730 of an offence committed outside Canada. "
+        "Bilingual note: the French text reads 'sous réserve "
+        "des autres dispositions de la présente loi ou de "
+        "toute autre loi fédérale' (the other provisions of "
+        "this Act or any other federal Act) where the English "
+        "text reads 'Subject to this Act or any other Act of "
+        "Parliament'; the subordinating effect is the same, "
+        "and the English text is encoded.",
         [],
         "Subject to this Act or any other Act of Parliament, no "
         "person shall be convicted or discharged under section "
@@ -1012,7 +1231,16 @@ DATA = [
         "province that creates an offence to which Part XXVII "
         "applies, or any regulation made thereunder. The term "
         "is defined by this provision itself, for section 6 "
-        "only.",
+        "only. Bilingual escalation: the French text of "
+        "paragraph (a) includes a regulation made under a "
+        "federal Act within 'disposition' ('une loi fédérale ou "
+        "un règlement d'application de celle-ci'), where the "
+        "English paragraph (a) names an Act of Parliament only "
+        "and puts the regulation limb in paragraph (b), for "
+        "provincial Acts. A federal regulation is an enactment "
+        "for s. 6 on the French text and not on the English "
+        "text; the English text is encoded and the divergence "
+        "is marked pending adjudication.",
         [],
         "In this section, enactment means (a) an Act of "
         "Parliament, or (b) an Act of the legislature of a "
@@ -1031,7 +1259,9 @@ DATA = [
         "judge summarily convicts a person for a contempt of "
         "court committed in the face of the court and imposes "
         "punishment in respect thereof, that person may appeal "
-        "from the conviction or against the punishment imposed.",
+        "from the conviction or against the punishment imposed. "
+        "External gap: 'provincial court judge' is an s. 2 term "
+        "used here and not encoded in this slice.",
         [
             "the conviction is a summary conviction for a "
             "contempt of court committed in the face of the "
@@ -1071,22 +1301,36 @@ DATA = [
         "CC-10-3",
         "10(3)",
         "10",
-        "definition",
+        "applicationGate",
         "the Act",
         "An appeal under section 10 lies to the court of appeal "
         "of the province in which the proceedings take place, "
         "and, for the purposes of section 10, the provisions of "
         "Part XXI apply, with such modifications as the "
-        "circumstances require. An application rule, carried as "
-        "a definition under docs/rule-shape.md. External gap: "
-        "'court of appeal' is an s. 2 term used here and not "
-        "encoded in this slice.",
+        "circumstances require. The provision gates the "
+        "application of Part XXI to a s. 10 appeal and is "
+        "carried as an applicationGate, per docs/rule-shape.md, "
+        "with the gate carried as the exception edge. External "
+        "gap: 'court of appeal' is an s. 2 term used here and "
+        "not encoded in this slice.",
         [],
         "An appeal under this section lies to the court of "
         "appeal of the province in which the proceedings take "
         "place, and, for the purposes of this section, the "
         "provisions of Part XXI apply, with such modifications "
         "as the circumstances require",
+        overrides=[
+            E(
+                "exception",
+                "Part XXI",
+                "the provisions of Part XXI apply, with such "
+                "modifications as the circumstances require",
+                "The gate sits on this provision: Part XXI "
+                "applies to a s. 10 appeal only through this "
+                "subsection. Part XXI is outside this slice, so "
+                "the edge is not marked encoded.",
+            )
+        ],
     ),
     # ---------------- s. 11: Civil remedy not suspended -------------
     R(
@@ -1122,15 +1366,21 @@ DATA = [
         "CC-12",
         "12",
         "12",
-        "definition",
-        "the Act",
+        "prohibition",
+        "a person who does the act or makes the omission",
         "Where an act or omission is an offence under more than "
         "one Act of Parliament, whether punishable by indictment "
         "or on summary conviction, a person who does the act or "
         "makes the omission is, unless a contrary intention "
         "appears, subject to proceedings under any of those "
         "Acts, but is not liable to be punished more than once "
-        "for the same offence. 'Indictment' is encoded in "
+        "for the same offence. The rule is carried as a "
+        "prohibition on the strength of the double-punishment "
+        "bar; the subjection to proceedings under any of the "
+        "Acts is the provision's first limb and rides in the "
+        "same rule, because the two limbs share the one "
+        "condition (an act or omission that is an offence "
+        "under more than one Act). 'Indictment' is encoded in "
         "pilot-cc (CC-2-IND) and relied on, not duplicated. "
         "Prose conditions marked debt (Design Plan v2).",
         [
@@ -1170,7 +1420,8 @@ DATA = [
         "14",
         "14",
         "prohibition",
-        "a person who inflicts death on another person",
+        "a person (as to consenting to death) and a person who "
+        "inflicts death on the person who gave consent",
         "No person is entitled to consent to have death "
         "inflicted on them, and such consent does not affect "
         "the criminal responsibility of any person who inflicts "
@@ -1221,7 +1472,12 @@ DATA = [
         "disorder' is encoded in pilot-cc (CC-2-MD) and relied "
         "on, not duplicated. What makes an act or omission "
         "wrong in a given case is case-law content the text "
-        "does not state and is not encoded. Prose conditions "
+        "does not state and is not encoded. Bilingual note: "
+        "the French text reads 'de savoir que l'acte ou "
+        "l'omission était mauvais' where the English text "
+        "reads 'knowing that it was wrong'; 'mauvais' is wider "
+        "on its face, the two are read together in practice, "
+        "and the English text is encoded. Prose conditions "
         "marked debt (Design Plan v2).",
         [
             "the person was suffering from a mental disorder "
@@ -1246,7 +1502,12 @@ DATA = [
         "disorder so as to be exempt from criminal "
         "responsibility by virtue of subsection 16(1), until "
         "the contrary is proved on the balance of "
-        "probabilities.",
+        "probabilities. The presumption is carried as a "
+        "definition under the convention in docs/rule-shape.md "
+        "that the definition kind also carries principle "
+        "statements; no separate presumption kind exists. "
+        "'Mental disorder' is encoded in pilot-cc (CC-2-MD) "
+        "and relied on, not duplicated.",
         [],
         "Every person is presumed not to suffer from a mental "
         "disorder so as to be exempt from criminal "
@@ -1262,7 +1523,15 @@ DATA = [
         "The burden of proof that an accused was suffering "
         "from a mental disorder so as to be exempt from "
         "criminal responsibility is on the party that raises "
-        "the issue.",
+        "the issue. The actor departs from the definition-rule "
+        "convention ('the Act') because the provision itself "
+        "assigns the burden to the party that raises the "
+        "issue. The burden allocation is carried as a "
+        "definition under the convention in docs/rule-shape.md "
+        "that the definition kind also carries principle "
+        "statements; no separate burden kind exists. 'Mental "
+        "disorder' is encoded in pilot-cc (CC-2-MD) and relied "
+        "on, not duplicated.",
         [],
         "The burden of proof that an accused was suffering "
         "from a mental disorder so as to be exempt from "
@@ -1336,6 +1605,27 @@ DATA = [
         "causing bodily harm, aggravated assault, unlawfully "
         "causing bodily harm, arson or an offence under sections "
         "280 to 283 (abduction and detention of young persons)",
+        overrides=[
+            E(
+                "exception",
+                "17",
+                "but this section does not apply where the "
+                "offence that is committed is",
+                "The excluded-offence limit sits on this "
+                "provision, where the does-not-apply words "
+                "appear; the encoded target is this section "
+                "itself. The excluded list (high treason or "
+                "treason, murder, piracy, attempted murder, "
+                "sexual assault, sexual assault with a weapon, "
+                "threats to a third party or causing bodily "
+                "harm, aggravated sexual assault, forcible "
+                "abduction, hostage taking, robbery, assault "
+                "with a weapon or causing bodily harm, "
+                "aggravated assault, unlawfully causing bodily "
+                "harm, arson, and offences under ss. 280 to 283) "
+                "is also carried in the conditions.",
+            )
+        ],
     ),
     # ---------------- s. 18: Compulsion of spouse -------------------
     R(
@@ -1347,8 +1637,12 @@ DATA = [
         "No presumption arises that a married person who "
         "commits an offence does so under compulsion by reason "
         "only that the offence is committed in the presence of "
-        "the spouse of that married person. External gap: "
-        "'spouse' has no s. 2 definition and is not encoded.",
+        "the spouse of that married person. The presumption-"
+        "negating rule is carried as a definition under the "
+        "convention in docs/rule-shape.md that the definition "
+        "kind also carries principle statements; no separate "
+        "presumption kind exists. External gap: 'spouse' has "
+        "no s. 2 definition and is not encoded.",
         [],
         "No presumption arises that a married person who "
         "commits an offence does so under compulsion by reason "
@@ -1361,9 +1655,9 @@ DATA = [
         "20",
         "20",
         "permission",
-        "a person who executes, issues, gives or enters into a "
-        "warrant, summons, appearance notice, undertaking, "
-        "release order or recognizance authorized by this Act",
+        "a person authorized by this Act to execute, issue, "
+        "give or enter into the instrument (the provision is "
+        "passive and names no actor; the actor is supplied)",
         "A warrant, summons, appearance notice, undertaking, "
         "release order or recognizance that is authorized by "
         "this Act may be executed, issued, given or entered "
@@ -1409,6 +1703,11 @@ COMBOS = [
     ("CC-4-7", "4(6)", "notwithstanding"),
     ("CC-4-7", "4(6.1)", "notwithstanding"),
     ("CC-6-2", "this Act or any other Act of Parliament", "subjectTo"),
+    ("CC-17", "17", "exception"),
+    ("CC-10-3", "Part XXI", "exception"),
+    ("CC-3", "inserted for convenience of reference only", "deeming"),
+    ("CC-2.3-1", "an offence committed outside Canada, deemed "
+     "to have been committed in Canada under section 7", "deeming"),
 ]
 
 # Pre-drafting golden cases fixed from the provision text (no typed

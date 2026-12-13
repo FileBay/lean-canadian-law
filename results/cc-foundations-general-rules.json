@@ -101,8 +101,8 @@
   "id": "CC-2.2-1",
   "provision": "2.2(1)",
   "section": "2.2",
-  "kind": "definition",
-  "actor": "the Act",
+  "kind": "permission",
+  "actor": "an individual listed in paragraphs (a) to (e) acting on a victim's behalf",
   "statement": "For the purposes of sections 606, 672.5, 715.37, 722, 737.1 and 745.63, any of the following individuals may act on the victim's behalf if the victim is dead or incapable of acting on their own behalf: (a) the victim's spouse, or if the victim is dead, their spouse at the time of death; (b) the victim's common-law partner, or if the victim is dead, their common-law partner at the time of death; (c) a relative or dependant of the victim; (d) an individual who has in law or fact custody, or is responsible for the care or support, of the victim; and (e) an individual who has in law or fact custody, or is responsible for the care or support, of a dependant of the victim. External gaps: 'spouse' has no s. 2 definition and is not encoded; 'victim' and 'common-law partner' are encoded in this slice (CC-2-VICTIM, CC-2-CLP). Prose conditions marked debt (Design Plan v2).",
   "conditions": [
    "the provision invoked is one of sections 606, 672.5, 715.37, 722, 737.1 and 745.63",
@@ -123,7 +123,7 @@
   "section": "2.2",
   "kind": "exemption",
   "actor": "an individual who would otherwise act on a victim's behalf",
-  "statement": "An individual is not entitled to act on a victim's behalf if the individual is an accused in relation to the offence or alleged offence that resulted in the victim suffering harm or loss, or is an individual who is found guilty of that offence or who is found not criminally responsible on account of mental disorder or unfit to stand trial in respect of that offence. The exclusion is carried as an exemption from the s. 2.2(1) entitlement, with the exception edge on this rule. 'Mental disorder' is encoded in pilot-cc (CC-2-MD) and relied on, not duplicated. Prose conditions marked debt (Design Plan v2).",
+  "statement": "An individual is not entitled to act on a victim's behalf if the individual is an accused in relation to the offence or alleged offence that resulted in the victim suffering harm or loss, or is an individual who is found guilty of that offence or who is found not criminally responsible on account of mental disorder or unfit to stand trial in respect of that offence. The exclusion is carried as an exemption from the s. 2.2(1) entitlement, with the exception edge on this rule. 'Mental disorder' is encoded in pilot-cc (CC-2-MD) and relied on, not duplicated. 'Unfit to stand trial' is an s. 2 term used here and not encoded in this slice. Bilingual note: the French text reverses the order of the last two disqualifiers (unfit to stand trial before not criminally responsible on account of mental disorder); the set of disqualifiers and the effect are the same, and the English text is encoded. Prose conditions marked debt (Design Plan v2).",
   "conditions": [
    "the individual is an accused in relation to the offence or alleged offence that resulted in the victim suffering harm or loss, or has been found guilty of that offence, or found not criminally responsible on account of mental disorder or unfit to stand trial in respect of that offence"
   ],
@@ -149,10 +149,18 @@
   "section": "2.3",
   "kind": "definition",
   "actor": "the Act",
-  "statement": "The proceedings for the purposes of paragraph (a) of the definition Attorney General in section 2 are: (a) proceedings in relation to the listed offences under ss. 7(2.01), (2.3), (2.31), (2.35) or (2.36) or ss. 57, 58, 83.12, 103, 104, 121.1, 380, 382, 382.1, 391, 400, 424.1, 431.1, 467.11 or 467.111, or in relation to any terrorism offence; (b) proceedings in relation to an offence against a member of United Nations personnel or associated personnel under the listed sections; (c) proceedings in relation to an offence referred to in s. 7(3.71), or a paragraph 83.01(1)(a) terrorist activity offence committed outside Canada and deemed committed in Canada under the listed s. 7 subsections; (d) proceedings in relation to an offence whose act or omission is a paragraph 83.01(1)(b) terrorist activity committed outside Canada and deemed committed in Canada under s. 7(3.74) or (3.75); (e) a proceeding in relation to a s. 811 offence arising out of a breach of a recognizance made under s. 810.01 or 810.011, with the consent referred to in those sections; and (f) proceedings under ss. 83.13, 83.14, 83.222, 83.223 or 83.3. External gaps: 'terrorism offence', 'terrorist activity', 'criminal organization offence', 'United Nations personnel' and 'associated personnel' are s. 2 terms used here and not encoded in this slice.",
+  "statement": "The proceedings for the purposes of paragraph (a) of the definition Attorney General in section 2 are: (a) proceedings in relation to the listed offences under ss. 7(2.01), (2.3), (2.31), (2.35) or (2.36) or ss. 57, 58, 83.12, 103, 104, 121.1, 380, 382, 382.1, 391, 400, 424.1, 431.1, 467.11 or 467.111, or in relation to any terrorism offence; (b) proceedings in relation to an offence against a member of United Nations personnel or associated personnel under sections 235, 236, 266 to 269, 269.1, 271 to 273, 279 or 279.1; (c) proceedings in relation to an offence referred to in s. 7(3.71), or a paragraph 83.01(1)(a) terrorist activity offence committed outside Canada and deemed committed in Canada under the listed s. 7 subsections; (d) proceedings in relation to an offence whose act or omission is a paragraph 83.01(1)(b) terrorist activity committed outside Canada and deemed committed in Canada under s. 7(3.74) or (3.75); (e) a proceeding in relation to a s. 811 offence arising out of a breach of a recognizance made under s. 810.01 or 810.011, if the Attorney General has given consent to the information referred to in those sections; and (f) proceedings under ss. 83.13, 83.14, 83.222, 83.223 or 83.3. The deemings in paragraphs (c) and (d) are s. 7's deemings, incorporated here by reference; one deeming edge records the paragraph (c) incorporation. External gaps: 'terrorism offence', 'terrorist activity', 'United Nations personnel' and 'associated personnel' are s. 2 terms used here and not encoded in this slice.",
   "conditions": [],
-  "overrides": [],
-  "quote": "The proceedings for the purposes of paragraph (a) of the definition Attorney General in section 2 are (a) proceedings in relation to an offence under subsection 7(2.01), (2.3), (2.31), (2.35) or (2.36) or section 57, 58, 83.12, 103, 104, 121.1, 380, 382, 382.1, 391, 400, 424.1, 431.1, 467.11 or 467.111 or in relation to any terrorism offence",
+  "overrides": [
+   {
+    "kind": "deeming",
+    "target": "an offence committed outside Canada, deemed to have been committed in Canada under section 7",
+    "targetEncoded": false,
+    "words": "is deemed under any of subsections 7(2), (2.1) to (2.21), (3), (3.1), (3.72) and (3.73) to have been committed in Canada",
+    "note": "The deeming is s. 7's, not this provision's: paragraph (c) incorporates it by reference, and the edge records the incorporation. The target is a subject matter, not a provision, so the edge is never marked encoded (docs/rule-shape.md). Paragraph (d)'s deeming under s. 7(3.74) or (3.75) is recorded in the statement."
+   }
+  ],
+  "quote": "The proceedings for the purposes of paragraph (a) of the definition Attorney General in section 2 are (a) proceedings in relation to an offence under subsection 7(2.01), (2.3), (2.31), (2.35) or (2.36) or section 57, 58, 83.12, 103, 104, 121.1, 380, 382, 382.1, 391, 400, 424.1, 431.1, 467.11 or 467.111 or in relation to any terrorism offence; (b) proceedings in relation to an offence against a member of United Nations personnel or associated personnel under section 235, 236, 266 to 269, 269.1, 271 to 273, 279 or 279.1; (c) proceedings in relation to an offence referred to in subsection 7(3.71) or in relation to an offence referred to in paragraph (a) of the definition terrorist activity in subsection 83.01(1) if the act or omission constituting the offence was committed outside Canada and is deemed under any of subsections 7(2), (2.1) to (2.21), (3), (3.1), (3.72) and (3.73) to have been committed in Canada; (d) proceedings in relation to an offence if the act or omission constituting the offence is a terrorist activity referred to in paragraph (b) of the definition terrorist activity in subsection 83.01(1) and was committed outside Canada and is deemed by virtue of subsection 7(3.74) or (3.75) to have been committed in Canada; (e) a proceeding in relation to an offence under section 811 that arises out of a breach of a recognizance made under section 810.01 or 810.011, if he or she has given consent to the information referred to in those sections; and (f) proceedings under section 83.13, 83.14, 83.222, 83.223 or 83.3",
   "formula": null,
   "amounts": [],
   "defLinks": [
@@ -163,20 +171,22 @@
   "id": "CC-2.3-2",
   "provision": "2.3(2)",
   "section": "2.3",
-  "kind": "definition",
-  "actor": "the Act",
-  "statement": "For greater certainty, the Attorney General of Canada or his or her lawful deputy may, in respect of an offence referred to in subsection 2.3(1) or an offence under any Act of Parliament, other than this Act or the Canada Elections Act, or any regulation made under such an Act, exercise all the powers and perform all the duties and functions assigned to the Attorney General by or under this Act; those powers include the power to commence and to conduct proceedings for conspiracy, attempt, accessory after the fact and counselling in relation to such an offence, proceedings in relation to related criminal organization offences, proceedings in relation to related offences under ss. 354, 355.2, 355.4 or 462.31, proceedings for breach of a court order made in a proceeding the Attorney General of Canada commenced or conducted, proceedings for failure to comply with a release condition in relation to such an offence, and any ancillary proceedings in relation to such an offence.",
-  "conditions": [],
+  "kind": "power",
+  "actor": "the Attorney General of Canada or his or her lawful deputy",
+  "statement": "For greater certainty, the Attorney General of Canada or his or her lawful deputy may, in respect of an offence referred to in subsection 2.3(1) or an offence under any Act of Parliament, other than this Act or the Canada Elections Act, or any regulation made under such an Act, exercise all the powers and perform all the duties and functions assigned to the Attorney General by or under this Act; those powers include the power to commence and to conduct (a) a proceeding for conspiring or attempting to commit such an offence or for being an accessory after the fact or counselling a person to be a party to such an offence; (b) a proceeding in relation to a criminal organization offence that arises out of conduct that relates, in whole or in part, to any offence for which he or she has the power to commence and to conduct a proceeding; (c) a proceeding in relation to an offence referred to in section 354, 355.2, 355.4 or 462.31 that arises out of conduct that relates, in whole or in part, to any offence for which he or she has the power to commence and to conduct a proceeding or out of any act or omission that, if it had occurred in Canada, would have constituted such an offence; (d) a proceeding for the breach of any court order made in the course of a proceeding commenced or conducted by him or her; (e) a proceeding for the failure to comply with any condition associated with the release of a person by a peace officer or other competent authority, including a condition to appear at a specified time and place, in relation to any offence for which he or she has the power to commence and to conduct a proceeding; and (f) any ancillary proceedings in relation to any offence for which he or she has the power to commence and to conduct a proceeding. Bilingual note: the French text of paragraph (f) renders 'any ancillary proceedings' without the 'ancillary' qualifier; the reach is the same in context, and the English text is encoded. Prose conditions marked debt (Design Plan v2).",
+  "conditions": [
+   "for the proceedings described in paragraphs (b), (c), (e) and (f), the offence, failure or proceeding arises out of conduct that relates, in whole or in part, to an offence for which the Attorney General of Canada has the power to commence and to conduct a proceeding, or, for paragraph (c), out of any act or omission that, if it had occurred in Canada, would have constituted such an offence"
+  ],
   "overrides": [
    {
     "kind": "forGreaterCertainty",
     "target": "2",
     "targetEncoded": true,
     "words": "For greater certainty, the Attorney General of Canada or his or her lawful deputy may, in respect of an offence referred to in subsection (1)",
-    "note": "The clarification sits on this provision; its target is the s. 2 definition of Attorney General, encoded in this slice (CC-2-AG)."
+    "note": "The clarification operates on the s. 2 definition of Attorney General: subsection (1) is itself defined as the list of proceedings for the purposes of paragraph (a) of that definition, so the powers clarified here are powers the definition assigns, and the edge targets the definition, encoded in this slice (CC-2-AG)."
    }
   ],
-  "quote": "For greater certainty, the Attorney General of Canada or his or her lawful deputy may, in respect of an offence referred to in subsection (1) or an offence under any Act of Parliament — other than this Act or the Canada Elections Act — or any regulation made under such an Act, exercise all the powers and perform all the duties and functions assigned to the Attorney General by or under this Act",
+  "quote": "For greater certainty, the Attorney General of Canada or his or her lawful deputy may, in respect of an offence referred to in subsection (1) or an offence under any Act of Parliament — other than this Act or the Canada Elections Act — or any regulation made under such an Act, exercise all the powers and perform all the duties and functions assigned to the Attorney General by or under this Act, and those powers include the power to commence and to conduct (a) a proceeding for conspiring or attempting to commit such an offence or for being an accessory after the fact or counselling a person to be a party to such an offence; (b) a proceeding in relation to a criminal organization offence that arises out of conduct that relates, in whole or in part, to any offence for which he or she has the power to commence and to conduct a proceeding; (c) a proceeding in relation to an offence referred to in section 354, 355.2, 355.4 or 462.31 that arises out of conduct that relates, in whole or in part, to any offence for which he or she has the power to commence and to conduct a proceeding or out of any act or omission that, if it had occurred in Canada, would have constituted such an offence; (d) a proceeding for the breach of any court order made in the course of a proceeding commenced or conducted by him or her; (e) a proceeding for the failure to comply with any condition associated with the release of a person by a peace officer or other competent authority — including a condition to appear at a specified time and place — in relation to any offence for which he or she has the power to commence and to conduct a proceeding; and (f) any ancillary proceedings in relation to any offence for which he or she has the power to commence and to conduct a proceeding",
   "formula": null,
   "amounts": [],
   "defLinks": [
@@ -187,10 +197,12 @@
   "id": "CC-2.3-3",
   "provision": "2.3(3)",
   "section": "2.3",
-  "kind": "definition",
-  "actor": "the Act",
-  "statement": "For greater certainty, in respect of an offence under the Canada Elections Act, the Director of Public Prosecutions, subject to the Director of Public Prosecutions Act, exercises the powers and performs the duties and functions of the Attorney General of Canada referred to in subsection 2.3(2).",
-  "conditions": [],
+  "kind": "power",
+  "actor": "the Director of Public Prosecutions",
+  "statement": "For greater certainty, in respect of an offence under the Canada Elections Act, the Director of Public Prosecutions, subject to the Director of Public Prosecutions Act, exercises the powers and performs the duties and functions of the Attorney General of Canada referred to in subsection 2.3(2). The rule operates by reference to the s. 2.3(2) powers rule (CC-2.3-2, a power rule, not a definition, so it carries no defLink) and to the s. 2 definition of Attorney General (CC-2-AG, linked). The 'subject to' limit is carried as a subjectTo edge and as a condition. Prose conditions marked debt (Design Plan v2).",
+  "conditions": [
+   "subject to the Director of Public Prosecutions Act"
+  ],
   "overrides": [
    {
     "kind": "forGreaterCertainty",
@@ -198,12 +210,21 @@
     "targetEncoded": true,
     "words": "For greater certainty, in respect of an offence under the Canada Elections Act , the Director of Public Prosecutions",
     "note": "The clarification sits on this provision; the encoded target is the s. 2.3(2) powers rule."
+   },
+   {
+    "kind": "subjectTo",
+    "target": "the Director of Public Prosecutions Act",
+    "targetEncoded": false,
+    "words": "subject to the Director of Public Prosecutions Act",
+    "note": "The limit aims at another Act, not at one provision in this slice, so the edge is not marked encoded."
    }
   ],
   "quote": "For greater certainty, in respect of an offence under the Canada Elections Act , the Director of Public Prosecutions, subject to the Director of Public Prosecutions Act , exercises the powers and performs the duties and functions of the Attorney General of Canada referred to in subsection (2)",
   "formula": null,
   "amounts": [],
-  "defLinks": []
+  "defLinks": [
+   "CC-2-AG"
+  ]
  },
  {
   "id": "CC-3",
@@ -211,9 +232,17 @@
   "section": "3",
   "kind": "definition",
   "actor": "the Act",
-  "statement": "Where, in any provision of this Act, a reference to another provision of this Act or a provision of any other Act is followed by words in parenthesis that are or purport to be descriptive of the subject-matter of the provision referred to, the words in parenthesis form no part of the provision in which they occur but shall be deemed to have been inserted for convenience of reference only. A construction rule, carried as a definition under docs/rule-shape.md.",
+  "statement": "Where, in any provision of this Act, a reference to another provision of this Act or a provision of any other Act is followed by words in parenthesis that are or purport to be descriptive of the subject-matter of the provision referred to, the words in parenthesis form no part of the provision in which they occur but shall be deemed to have been inserted for convenience of reference only. A construction rule, carried as a definition under docs/rule-shape.md; the deeming is carried as an override edge.",
   "conditions": [],
-  "overrides": [],
+  "overrides": [
+   {
+    "kind": "deeming",
+    "target": "inserted for convenience of reference only",
+    "targetEncoded": false,
+    "words": "shall be deemed to have been inserted for convenience of reference only",
+    "note": "A deeming: the descriptive words in parenthesis are treated as inserted for convenience of reference only. The target is a subject matter, not a provision, so the edge is never marked encoded (docs/rule-shape.md)."
+   }
+  ],
   "quote": "Where, in any provision of this Act, a reference to another provision of this Act or a provision of any other Act is followed by words in parenthesis that are or purport to be descriptive of the subject-matter of the provision referred to, the words in parenthesis form no part of the provision in which they occur but shall be deemed to have been inserted for convenience of reference only",
   "formula": null,
   "amounts": [],
@@ -324,10 +353,17 @@
   "actor": "the Act",
   "statement": "Where an offence that is dealt with in this Act relates to a subject that is dealt with in another Act, the words and expressions used in this Act with respect to that offence have, subject to this Act, the meaning assigned to them in that other Act.",
   "conditions": [
-   "the offence dealt with in this Act relates to a subject that is dealt with in another Act",
-   "subject to this Act"
+   "the offence dealt with in this Act relates to a subject that is dealt with in another Act"
   ],
-  "overrides": [],
+  "overrides": [
+   {
+    "kind": "subjectTo",
+    "target": "this Act",
+    "targetEncoded": false,
+    "words": "subject to this Act",
+    "note": "The borrowing of meaning is subordinated to this Act itself; the target names the whole Act, not one provision, so the edge is not marked encoded. Bilingual note: the French text reads 'sous réserve des autres dispositions de la présente loi' (the other provisions of this Act); the subordinating effect is the same, and the English text is encoded."
+   }
+  ],
   "quote": "Where an offence that is dealt with in this Act relates to a subject that is dealt with in another Act, the words and expressions used in this Act with respect to that offence have, subject to this Act, the meaning assigned to them in that other Act",
   "formula": null,
   "amounts": [],
@@ -339,9 +375,17 @@
   "section": "4",
   "kind": "definition",
   "actor": "the Act",
-  "statement": "For the purposes of this Act, sexual intercourse is complete on penetration to even the slightest degree, notwithstanding that seed is not emitted. The term 'sexual intercourse' is defined by this provision itself.",
+  "statement": "For the purposes of this Act, sexual intercourse is complete on penetration to even the slightest degree, notwithstanding that seed is not emitted. The term 'sexual intercourse' is defined by this provision itself. The 'notwithstanding' is concessive over a fact (non-emission), not over a provision, and is carried as a fact-based notwithstanding edge, on the precedent of CC-23.1-FGC in cc-parties-defences. Bilingual note: the French text is concessive without the override word ('bien qu'il n'y ait pas émission de semence'); the effect is the same, and the English text is encoded.",
   "conditions": [],
-  "overrides": [],
+  "overrides": [
+   {
+    "kind": "notwithstanding",
+    "target": "that seed is not emitted",
+    "targetEncoded": false,
+    "words": "notwithstanding that seed is not emitted",
+    "note": "Fact-based notwithstanding edge (not a provision override): non-emission does not defeat completeness."
+   }
+  ],
   "quote": "For the purposes of this Act, sexual intercourse is complete on penetration to even the slightest degree, notwithstanding that seed is not emitted",
   "formula": null,
   "amounts": [],
@@ -351,8 +395,8 @@
   "id": "CC-4-6",
   "provision": "4(6)",
   "section": "4",
-  "kind": "definition",
-  "actor": "the Act",
+  "kind": "permission",
+  "actor": "the person claiming to have served, given or sent the document or notice, or a peace officer",
   "statement": "For the purposes of this Act, the service of any document and the giving or sending of any notice may be proved (a) by oral evidence given under oath by, or by the affidavit or solemn declaration of, the person claiming to have served, given or sent it; or (b) in the case of a peace officer, by a statement in writing certifying that the document was served or the notice was given or sent by the peace officer, and such a statement is deemed to be a statement made under oath. The deeming is carried as an override edge, per docs/rule-shape.md. External gap: 'peace officer' is an s. 2 term used here and not encoded in this slice (slated for cc-authority-peace-officers).",
   "conditions": [],
   "overrides": [
@@ -373,8 +417,8 @@
   "id": "CC-4-61",
   "provision": "4(6.1)",
   "section": "4",
-  "kind": "definition",
-  "actor": "the Act",
+  "kind": "permission",
+  "actor": "a person proving service of documents",
   "statement": "Despite subsection 4(6), the service of documents may be proved in accordance with the laws of a province relating to offences created by the laws of that province.",
   "conditions": [],
   "overrides": [
@@ -448,7 +492,7 @@
   "section": "5",
   "kind": "saving",
   "actor": "the Act",
-  "statement": "Nothing in this Act affects any law relating to the government of the Canadian Forces. A saving: the provision preserves the Canadian Forces law from this Act, carried with an exception edge naming the preserved law, per docs/rule-shape.md.",
+  "statement": "Nothing in this Act affects any law relating to the government of the Canadian Forces. A saving: the provision preserves the Canadian Forces law from this Act, carried with an exception edge naming the preserved law, per docs/rule-shape.md. Bilingual note: the French text preserves laws 'relatives à l'administration des Forces canadiennes' (administration) where the English text says 'relating to the government of the Canadian Forces'; the meaning is shared, and the English text is encoded.",
   "conditions": [],
   "overrides": [
    {
@@ -472,8 +516,10 @@
   "section": "6",
   "kind": "definition",
   "actor": "the Act",
-  "statement": "Where an enactment creates an offence and authorizes a punishment to be imposed in respect of that offence, (a) a person shall be deemed not to be guilty of the offence until he is convicted or discharged under section 730 of the offence; and (b) a person who is convicted or discharged under section 730 of the offence is not liable to any punishment in respect thereof other than the punishment prescribed by this Act or by the enactment that creates the offence. The deeming in paragraph (a) is carried as an override edge, per docs/rule-shape.md; 'enactment' is defined by s. 6(3), encoded in this slice (CC-6-3).",
-  "conditions": [],
+  "statement": "Where an enactment creates an offence and authorizes a punishment to be imposed in respect of that offence, a person shall be deemed not to be guilty of the offence until he is convicted or discharged under section 730 of the offence. The deeming is carried as an override edge, per docs/rule-shape.md. Paragraph (b) of s. 6(1), the punishment limit, is a free-standing prohibition and is encoded separately as CC-6-1B. 'Enactment' is defined by s. 6(3), encoded in this slice (CC-6-3, linked).",
+  "conditions": [
+   "an enactment creates an offence and authorizes a punishment to be imposed in respect of that offence"
+  ],
   "overrides": [
    {
     "kind": "deeming",
@@ -483,18 +529,38 @@
     "note": "A deeming: the person is treated as not guilty until conviction or discharge. The target is a subject matter, not a provision, so the edge is never marked encoded (docs/rule-shape.md)."
    }
   ],
-  "quote": "Where an enactment creates an offence and authorizes a punishment to be imposed in respect of that offence, (a) a person shall be deemed not to be guilty of the offence until he is convicted or discharged under section 730 of the offence; and (b) a person who is convicted or discharged under section 730 of the offence is not liable to any punishment in respect thereof other than the punishment prescribed by this Act or by the enactment that creates the offence",
+  "quote": "Where an enactment creates an offence and authorizes a punishment to be imposed in respect of that offence, (a) a person shall be deemed not to be guilty of the offence until he is convicted or discharged under section 730 of the offence",
   "formula": null,
   "amounts": [],
-  "defLinks": []
+  "defLinks": [
+   "CC-6-3"
+  ]
+ },
+ {
+  "id": "CC-6-1B",
+  "provision": "6(1)",
+  "section": "6",
+  "kind": "prohibition",
+  "actor": "a person who is convicted or discharged under section 730 of the offence",
+  "statement": "Where an enactment creates an offence and authorizes a punishment to be imposed in respect of that offence, a person who is convicted or discharged under section 730 of the offence is not liable to any punishment in respect thereof other than the punishment prescribed by this Act or by the enactment that creates the offence. This is paragraph (b) of s. 6(1), split from CC-6-1 because it is a free-standing limit on punishment, not part of the paragraph (a) deeming. 'Enactment' is defined by s. 6(3), encoded in this slice (CC-6-3, linked).",
+  "conditions": [
+   "an enactment creates an offence and authorizes a punishment to be imposed in respect of that offence"
+  ],
+  "overrides": [],
+  "quote": "a person who is convicted or discharged under section 730 of the offence is not liable to any punishment in respect thereof other than the punishment prescribed by this Act or by the enactment that creates the offence",
+  "formula": null,
+  "amounts": [],
+  "defLinks": [
+   "CC-6-3"
+  ]
  },
  {
   "id": "CC-6-2",
   "provision": "6(2)",
   "section": "6",
   "kind": "prohibition",
-  "actor": "a court",
-  "statement": "Subject to this Act or any other Act of Parliament, no person shall be convicted or discharged under section 730 of an offence committed outside Canada.",
+  "actor": "a person",
+  "statement": "Subject to this Act or any other Act of Parliament, no person shall be convicted or discharged under section 730 of an offence committed outside Canada. Bilingual note: the French text reads 'sous réserve des autres dispositions de la présente loi ou de toute autre loi fédérale' (the other provisions of this Act or any other federal Act) where the English text reads 'Subject to this Act or any other Act of Parliament'; the subordinating effect is the same, and the English text is encoded.",
   "conditions": [],
   "overrides": [
    {
@@ -516,7 +582,7 @@
   "section": "6",
   "kind": "definition",
   "actor": "the Act",
-  "statement": "In section 6, “enactment” means (a) an Act of Parliament, or (b) an Act of the legislature of a province that creates an offence to which Part XXVII applies, or any regulation made thereunder. The term is defined by this provision itself, for section 6 only.",
+  "statement": "In section 6, “enactment” means (a) an Act of Parliament, or (b) an Act of the legislature of a province that creates an offence to which Part XXVII applies, or any regulation made thereunder. The term is defined by this provision itself, for section 6 only. Bilingual escalation: the French text of paragraph (a) includes a regulation made under a federal Act within 'disposition' ('une loi fédérale ou un règlement d'application de celle-ci'), where the English paragraph (a) names an Act of Parliament only and puts the regulation limb in paragraph (b), for provincial Acts. A federal regulation is an enactment for s. 6 on the French text and not on the English text; the English text is encoded and the divergence is marked pending adjudication.",
   "conditions": [],
   "overrides": [],
   "quote": "In this section, enactment means (a) an Act of Parliament, or (b) an Act of the legislature of a province that creates an offence to which Part XXVII applies, or any regulation made thereunder",
@@ -530,7 +596,7 @@
   "section": "10",
   "kind": "permission",
   "actor": "a person summarily convicted for a contempt of court committed in the face of the court",
-  "statement": "Where a court, judge, justice or provincial court judge summarily convicts a person for a contempt of court committed in the face of the court and imposes punishment in respect thereof, that person may appeal from the conviction or against the punishment imposed.",
+  "statement": "Where a court, judge, justice or provincial court judge summarily convicts a person for a contempt of court committed in the face of the court and imposes punishment in respect thereof, that person may appeal from the conviction or against the punishment imposed. External gap: 'provincial court judge' is an s. 2 term used here and not encoded in this slice.",
   "conditions": [
    "the conviction is a summary conviction for a contempt of court committed in the face of the court, and punishment is imposed in respect of it"
   ],
@@ -560,11 +626,19 @@
   "id": "CC-10-3",
   "provision": "10(3)",
   "section": "10",
-  "kind": "definition",
+  "kind": "applicationGate",
   "actor": "the Act",
-  "statement": "An appeal under section 10 lies to the court of appeal of the province in which the proceedings take place, and, for the purposes of section 10, the provisions of Part XXI apply, with such modifications as the circumstances require. An application rule, carried as a definition under docs/rule-shape.md. External gap: 'court of appeal' is an s. 2 term used here and not encoded in this slice.",
+  "statement": "An appeal under section 10 lies to the court of appeal of the province in which the proceedings take place, and, for the purposes of section 10, the provisions of Part XXI apply, with such modifications as the circumstances require. The provision gates the application of Part XXI to a s. 10 appeal and is carried as an applicationGate, per docs/rule-shape.md, with the gate carried as the exception edge. External gap: 'court of appeal' is an s. 2 term used here and not encoded in this slice.",
   "conditions": [],
-  "overrides": [],
+  "overrides": [
+   {
+    "kind": "exception",
+    "target": "Part XXI",
+    "targetEncoded": false,
+    "words": "the provisions of Part XXI apply, with such modifications as the circumstances require",
+    "note": "The gate sits on this provision: Part XXI applies to a s. 10 appeal only through this subsection. Part XXI is outside this slice, so the edge is not marked encoded."
+   }
+  ],
   "quote": "An appeal under this section lies to the court of appeal of the province in which the proceedings take place, and, for the purposes of this section, the provisions of Part XXI apply, with such modifications as the circumstances require",
   "formula": null,
   "amounts": [],
@@ -596,9 +670,9 @@
   "id": "CC-12",
   "provision": "12",
   "section": "12",
-  "kind": "definition",
-  "actor": "the Act",
-  "statement": "Where an act or omission is an offence under more than one Act of Parliament, whether punishable by indictment or on summary conviction, a person who does the act or makes the omission is, unless a contrary intention appears, subject to proceedings under any of those Acts, but is not liable to be punished more than once for the same offence. 'Indictment' is encoded in pilot-cc (CC-2-IND) and relied on, not duplicated. Prose conditions marked debt (Design Plan v2).",
+  "kind": "prohibition",
+  "actor": "a person who does the act or makes the omission",
+  "statement": "Where an act or omission is an offence under more than one Act of Parliament, whether punishable by indictment or on summary conviction, a person who does the act or makes the omission is, unless a contrary intention appears, subject to proceedings under any of those Acts, but is not liable to be punished more than once for the same offence. The rule is carried as a prohibition on the strength of the double-punishment bar; the subjection to proceedings under any of the Acts is the provision's first limb and rides in the same rule, because the two limbs share the one condition (an act or omission that is an offence under more than one Act). 'Indictment' is encoded in pilot-cc (CC-2-IND) and relied on, not duplicated. Prose conditions marked debt (Design Plan v2).",
   "conditions": [
    "the act or omission is an offence under more than one Act of Parliament",
    "no contrary intention appears"
@@ -630,7 +704,7 @@
   "provision": "14",
   "section": "14",
   "kind": "prohibition",
-  "actor": "a person who inflicts death on another person",
+  "actor": "a person (as to consenting to death) and a person who inflicts death on the person who gave consent",
   "statement": "No person is entitled to consent to have death inflicted on them, and such consent does not affect the criminal responsibility of any person who inflicts death on the person who gave consent.",
   "conditions": [],
   "overrides": [],
@@ -661,7 +735,7 @@
   "section": "16",
   "kind": "exemption",
   "actor": "a person suffering from a mental disorder",
-  "statement": "No person is criminally responsible for an act committed or an omission made while suffering from a mental disorder that rendered the person incapable of appreciating the nature and quality of the act or omission or of knowing that it was wrong. 'Mental disorder' is encoded in pilot-cc (CC-2-MD) and relied on, not duplicated. What makes an act or omission wrong in a given case is case-law content the text does not state and is not encoded. Prose conditions marked debt (Design Plan v2).",
+  "statement": "No person is criminally responsible for an act committed or an omission made while suffering from a mental disorder that rendered the person incapable of appreciating the nature and quality of the act or omission or of knowing that it was wrong. 'Mental disorder' is encoded in pilot-cc (CC-2-MD) and relied on, not duplicated. What makes an act or omission wrong in a given case is case-law content the text does not state and is not encoded. Bilingual note: the French text reads 'de savoir que l'acte ou l'omission était mauvais' where the English text reads 'knowing that it was wrong'; 'mauvais' is wider on its face, the two are read together in practice, and the English text is encoded. Prose conditions marked debt (Design Plan v2).",
   "conditions": [
    "the person was suffering from a mental disorder when the act was committed or the omission was made",
    "the mental disorder rendered the person incapable of appreciating the nature and quality of the act or omission, or of knowing that it was wrong"
@@ -678,7 +752,7 @@
   "section": "16",
   "kind": "definition",
   "actor": "the Act",
-  "statement": "Every person is presumed not to suffer from a mental disorder so as to be exempt from criminal responsibility by virtue of subsection 16(1), until the contrary is proved on the balance of probabilities.",
+  "statement": "Every person is presumed not to suffer from a mental disorder so as to be exempt from criminal responsibility by virtue of subsection 16(1), until the contrary is proved on the balance of probabilities. The presumption is carried as a definition under the convention in docs/rule-shape.md that the definition kind also carries principle statements; no separate presumption kind exists. 'Mental disorder' is encoded in pilot-cc (CC-2-MD) and relied on, not duplicated.",
   "conditions": [],
   "overrides": [],
   "quote": "Every person is presumed not to suffer from a mental disorder so as to be exempt from criminal responsibility by virtue of subsection (1), until the contrary is proved on the balance of probabilities",
@@ -692,7 +766,7 @@
   "section": "16",
   "kind": "definition",
   "actor": "the party that raises the issue",
-  "statement": "The burden of proof that an accused was suffering from a mental disorder so as to be exempt from criminal responsibility is on the party that raises the issue.",
+  "statement": "The burden of proof that an accused was suffering from a mental disorder so as to be exempt from criminal responsibility is on the party that raises the issue. The actor departs from the definition-rule convention ('the Act') because the provision itself assigns the burden to the party that raises the issue. The burden allocation is carried as a definition under the convention in docs/rule-shape.md that the definition kind also carries principle statements; no separate burden kind exists. 'Mental disorder' is encoded in pilot-cc (CC-2-MD) and relied on, not duplicated.",
   "conditions": [],
   "overrides": [],
   "quote": "The burden of proof that an accused was suffering from a mental disorder so as to be exempt from criminal responsibility is on the party that raises the issue",
@@ -713,7 +787,15 @@
    "the person is not a party to a conspiracy or association whereby the person is subject to compulsion",
    "the offence committed is not one of the offences the section excludes (high treason or treason, murder, piracy, attempted murder, sexual assault, sexual assault with a weapon, threats to a third party or causing bodily harm, aggravated sexual assault, forcible abduction, hostage taking, robbery, assault with a weapon or causing bodily harm, aggravated assault, unlawfully causing bodily harm, arson, or an offence under sections 280 to 283)"
   ],
-  "overrides": [],
+  "overrides": [
+   {
+    "kind": "exception",
+    "target": "17",
+    "targetEncoded": true,
+    "words": "but this section does not apply where the offence that is committed is",
+    "note": "The excluded-offence limit sits on this provision, where the does-not-apply words appear; the encoded target is this section itself. The excluded list (high treason or treason, murder, piracy, attempted murder, sexual assault, sexual assault with a weapon, threats to a third party or causing bodily harm, aggravated sexual assault, forcible abduction, hostage taking, robbery, assault with a weapon or causing bodily harm, aggravated assault, unlawfully causing bodily harm, arson, and offences under ss. 280 to 283) is also carried in the conditions."
+   }
+  ],
   "quote": "A person who commits an offence under compulsion by threats of immediate death or bodily harm from a person who is present when the offence is committed is excused for committing the offence if the person believes that the threats will be carried out and if the person is not a party to a conspiracy or association whereby the person is subject to compulsion, but this section does not apply where the offence that is committed is high treason or treason, murder, piracy, attempted murder, sexual assault, sexual assault with a weapon, threats to a third party or causing bodily harm, aggravated sexual assault, forcible abduction, hostage taking, robbery, assault with a weapon or causing bodily harm, aggravated assault, unlawfully causing bodily harm, arson or an offence under sections 280 to 283 (abduction and detention of young persons)",
   "formula": null,
   "amounts": [],
@@ -725,7 +807,7 @@
   "section": "18",
   "kind": "definition",
   "actor": "the Act",
-  "statement": "No presumption arises that a married person who commits an offence does so under compulsion by reason only that the offence is committed in the presence of the spouse of that married person. External gap: 'spouse' has no s. 2 definition and is not encoded.",
+  "statement": "No presumption arises that a married person who commits an offence does so under compulsion by reason only that the offence is committed in the presence of the spouse of that married person. The presumption-negating rule is carried as a definition under the convention in docs/rule-shape.md that the definition kind also carries principle statements; no separate presumption kind exists. External gap: 'spouse' has no s. 2 definition and is not encoded.",
   "conditions": [],
   "overrides": [],
   "quote": "No presumption arises that a married person who commits an offence does so under compulsion by reason only that the offence is committed in the presence of the spouse of that married person",
@@ -738,7 +820,7 @@
   "provision": "20",
   "section": "20",
   "kind": "permission",
-  "actor": "a person who executes, issues, gives or enters into a warrant, summons, appearance notice, undertaking, release order or recognizance authorized by this Act",
+  "actor": "a person authorized by this Act to execute, issue, give or enter into the instrument (the provision is passive and names no actor; the actor is supplied)",
   "statement": "A warrant, summons, appearance notice, undertaking, release order or recognizance that is authorized by this Act may be executed, issued, given or entered into, as the case may be, on a holiday. External gaps: 'holiday' is defined in the Interpretation Act, not in this Act; 'appearance notice', 'release order', 'summons', 'undertaking' and 'recognizance' are s. 2 terms used here and not encoded in this slice.",
   "conditions": [],
   "overrides": [],

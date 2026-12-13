@@ -1443,20 +1443,23 @@
     },
     {
       "act": "Criminal Code (C-46)",
-      "claimIssue": null,
-      "claimedOn": null,
-      "holder": null,
+      "claimIssue": 960,
+      "claimedOn": "2026-12-13",
+      "holder": "richardsondx",
       "id": "cc-foundations-general",
       "landedOn": null,
-      "notes": "Registered as an unclaimed sub-block when cc-parties-defences landed, per Steward's split decision on claim issue #888 (the split first approved on claim issue #164). Sized at the claim: about 21 live sections, about 45 estimated rules. Section 2 definitions are encoded per sub-block closure, not as one monolith.",
+      "notes": "Encoded ss. 2.1, 2.2, 2.3, 3, 3.1, 4, 5, 6, 10, 11, 12, 13, 14, 15, 16, 17, 18 and 20 of the Criminal Code in CaLaw/Rules/FoundationsGeneral.lean from tools/rules_cc-foundations-general.py (data-driven), importing CaLaw.Rules. 43 rules (21 definition, 7 permission, 5 exemption, 4 prohibition, 3 power, 2 saving, 1 applicationGate), 21 override edges (7 resolved inside the block, 14 marked unencoded), 11 definition links, 0 typed formulas, 24 prose conditions on 17 rules recorded as marked debt under Design Plan v2. Pilot-cc already encodes ss. 8(1) to (3), 9 and 19 of this block's scope and the s. 2 definitions mental disorder, motor vehicle and indictment; none is duplicated. Statement hash: stmt-cca79138, from claim issue 960 (computed by the site's statementHash over this entry's scope; this sub-block has no brief page of its own yet). Claim approved whole by Steward's decision on claim issue #960 (the sections sizing trigger was met and waived by that decision; the rules and closure estimates sat under their lines). Definition closure 38 terms: 6 encoded in-block (Attorney General, Canadian Forces, common-law partner, property, valuable security, victim, all s. 2), 2 relied on from pilot-cc (mental disorder, indictment), 3 defined inside the scope provisions and encoded from them (possession, s. 4(3); enactment, s. 6(3); sexual intercourse, s. 4(5)), and 27 named gaps: 24 s. 2 terms (Act, appearance notice, associated personnel, bodily harm, clerk of the court, court of appeal, criminal organization, criminal organization offence, person, firearm, justice, peace officer (slated for cc-authority-peace-officers), organization, provincial court judge, recognizance, release order, summons, terrorism offence, terrorist activity, undertaking, unfit to stand trial, United Nations personnel, weapon, writing), the s. 84(1) content of the terms s. 2.1 imports by reference, offence and spouse (no s. 2 definition), and holiday (defined in the Interpretation Act); plus case-law content the text does not state (what makes an act or omission wrong under s. 16 in a given case, and the reach of the s. 17 excluded-offence list at its edges). Second reading (separate run, blind, bilingual, 2026-12-13; saw only the draft data, the full provision text EN and FR, and docs/rule-shape.md): 42 rules, 294 fields judged: 255 ok, 11 wrong, 13 missing, 15 contestable; bilingual 35 agree, 6 diverge-shared-meaning, 1 diverge-escalate (s. 6(3): the French 'disposition' includes a regulation under a federal Act where the English 'enactment' does not; marked in CC-6-3, the English text encoded, pending adjudication). Corrections were applied on 25 rules (kinds and actors re-fixed on ss. 2.2(1), 2.3(2), 2.3(3), 4(6), 4(6.1), 10(3) and 12; s. 6(1) split into CC-6-1 and CC-6-1B; edges added on ss. 2.3(3), 3, 4(4), 4(5) and 17; quotes extended to the full text on s. 2.3(1) and (2); gap namings, conditions and bilingual notes completed). Re-judgment of the 25 corrected rules (a further separate run, same inputs, packet limited to the corrected rules): 175 fields, 160 ok, 7 wrong, 2 missing, 6 contestable, 9 of the non-ok verdicts being defLinks or edge verdicts that rest on the s. 2 definition rules being absent from its packet; its remaining corrections were then applied (conditions on CC-6-1, CC-6-1B and CC-2.3-2, the s. 2.3(1) deeming edge and statement fixes, the convention recording on CC-12, the actor-departure recording on CC-16-3, bilingual notes on CC-4-5 and CC-6-2). Two points the drafter of record adjudicated: the re-judgment's defLinks and CC-2.3-2 edge verdicts do not stand against the full slice, where the s. 2 definition rules are present and the checker and the kernel's def_links_resolve and overrides_resolve theorems pass; and CC-2.3-3 links CC-2-AG only, because defLinks must target definition-kind rules and CC-2.3-2 is a power rule, the reference being recorded in its statement instead. The reader and the drafter are both Muse Spark (Meta family), so the readings stand as second readings, earn no cross-family credit, and the block stays in the judgement queue. Drafter of record: Steward run, Muse Spark (Meta family), 2026-12-13; source: Criminal Code (C-46) EN and FR XML from the src-data/laws-lois-xml snapshot held in the repo tree (lims:pit-date 2026-07-18, lims:current-date 2026-07-21).",
       "scope": "Part I: ss. 2.1 to 6 and 8 to 20 (general interpretation, territorial application, presumption of innocence, child under 12, consent to death, mental disorder, compulsion, ignorance of law, holidays), extending pilot-cc's ss. 8, 9 and 19. Split from cc-foundations per Steward's decision on claim issue #888 (docs/block-sizing.md)",
-      "status": "unclaimed",
+      "status": "done",
       "title": "Criminal Code foundations: general provisions",
-      "updated": "2026-12-12",
+      "updated": "2026-12-13",
       "verifications": [],
       "dependsOn": [
         "pilot-cc"
-      ]
+      ],
+      "comparators": "not-applicable",
+      "boundary": "not-applicable",
+      "properties": "not-applicable"
     },
     {
       "act": "Criminal Code (C-46)",
