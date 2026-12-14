@@ -4030,6 +4030,22 @@
             "provisions outside the closure",
             "versions after the pinned date (lims:pit-date 2026-10-29)"
           ]
+        },
+        {
+          "layer": "cross-family-judge",
+          "who": "independent lawyer agent, OpenAI Codex (gpt-6-luna); cross-family to the Anthropic Claude / Muse Spark drafter recorded in the block notes and prior verification record on main",
+          "date": "2026-12-14",
+          "sourceVersion": "Excise Tax Act (E-15), Justice Canada laws-lois-xml snapshot 855cdfc65207a6906c414e09a77d7f93267c5356; English and French E-15.xml, lims:pit-date 2026-10-29, lims:current-date 2026-10-29",
+          "scope": "57 of 57 rules, 456 of 456 fields (kind, actor, statement, conditions, amounts, formula, overrides, defLinks); bilingual EN/FR pass for every provision; three bounded sittings of 19 rules each",
+          "found": "23 wrong, 50 missing, 26 contestable fields across 456: kind wrong 5/contestable 2; actor wrong 1; statement wrong 7/missing 2/contestable 19; conditions wrong 2/missing 15; amounts contestable 3; formula wrong 3/contestable 1; overrides missing 6/contestable 1; defLinks wrong 5/missing 27. Principal classes: omitted conditions and scope, definition closure, kind classification, override coverage, formula semantics, and actor scope. 8 residual accounting flags match documented/adjudicated cases. Golden and counts checks pass; comparators clean (6 formulas, 0 flags); boundary generator emits 12 cases but Lean evaluation unavailable because the shared Lake slot was occupied. See raw artifact for quoted bases, gaps, escalations, and prior-run comparison.",
+          "artifact": "verifications/eta-imported-taxable-supplies/openai-codex-gpt-6-luna-2026-12-14.json",
+          "notChecked": [
+            "case law",
+            "guidance divergence",
+            "provisions outside the closure",
+            "versions after the pinned date (lims:pit-date 2026-10-29)",
+            "Lean compilation: shared Lake slot was occupied by a build in another worktree"
+          ]
         }
       ]
     },
