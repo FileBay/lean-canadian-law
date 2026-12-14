@@ -126,7 +126,7 @@ Instance: 1,232 of the first publication's divergence rows were
 this pattern. Check: tagging gaps are filed separately
 (results/tagging-gaps.csv) and never counted as divergences.
 
-### 13. Second-direction exception override edges omitted in a paired carryforward/carryback rule
+### 41. Second-direction exception override edges omitted in a paired carryforward/carryback rule
 
 A single prohibition rule encoding paired directional paragraphs —
 carryforward restrictions in the first paragraph and carryback
@@ -156,7 +156,7 @@ exact target list.
 
 ## Rules layer patterns (from the F6 pilot)
 
-### 14. A gate encoded as an exemption
+### 13. A gate encoded as an exemption
 
 A provision that fixes when another rule applies at all was
 encoded as an exemption, inventing an exempt class that does not
@@ -167,7 +167,7 @@ the application of another provision must be kind
 applicationGate; the second reading checks kind against text
 first, before any other field.
 
-### 15. A saving encoded as a condition
+### 14. A saving encoded as a condition
 
 A provision that preserves a right or power from another rule's
 effect was encoded as a condition of the rule it saves from.
@@ -176,7 +176,7 @@ Check: no complete mechanical form. Trigger accounting (Layer 1)
 confirms the saving's edge exists; the kind call is the second
 reading's.
 
-### 16. A second deeming in one provision missed
+### 15. A second deeming in one provision missed
 
 A provision with two deeming sentences carried one deeming edge.
 Instance: Income Tax Act s. 104(2) in the pilot; the second
@@ -184,9 +184,23 @@ deeming was found on second reading. Check: trigger accounting
 counts deeming occurrences in the provision text against
 deeming edges (Layer 1, T1 family).
 
+## Accounting source selection
+
+### A nested label shadows the requested direct provision
+
+A document-order lookup selects a nested clause with the same
+label before the requested direct paragraph. In Income Tax Act
+section 39, the nested clause (B) under paragraph 39(1)(a) can
+shadow paragraph 39(1)(b). Instance: [finding #132](https://github.com/richardsondx/lean-canadian-law/issues/132)
+and its [independent determination](https://github.com/richardsondx/lean-canadian-law/issues/132#issuecomment-7607343380).
+Check: compare the selected element's full path with the rule's
+locator. Include an earlier nested match and a real unlabelled
+wrapper, such as the XML wrapper for the paragraphs of Employment Insurance Act
+section 77.1.
+
 ## Rules layer patterns (from stage 1, Canada Workers Benefit)
 
-### 17. The dropped formula floor
+### 16. The dropped formula floor
 
 A benefit formula whose statute deems paid "the amount, if any"
 was drafted as a bare subtraction, which can go negative.
@@ -198,7 +212,7 @@ where the floor words appear, a formula whose top operation is
 a bare subtraction is flagged. The lawyer agent's step 4
 (operative-phrase accounting) is the reading-level form.
 
-### 18. Dropped definition links
+### 17. Dropped definition links
 
 A rule used a defined term, or a quantity another provision
 deems, without linking the definition. Instance: 10 of stage 1's
@@ -209,7 +223,7 @@ spouse-adjusted net income their formulas consume. Check:
 Layer 1 definition-closure accounting (D1 and D3 in
 tools/accounting.py).
 
-### 19. Missing override edges
+### 18. Missing override edges
 
 A provision that replaces or displaces another provision's
 amounts carried no edge. Instance: s. 122.71 (replaces the
@@ -219,7 +233,7 @@ s. 122.72(1)), both with empty override lists in the draft.
 Check: Layer 1 replacement and displacement accounting (T2 and
 T3 in tools/accounting.py).
 
-### 20. A surplus definition link
+### 19. A surplus definition link
 
 The mirror of pattern 17: a link to a definition the rule does
 not use. Instance: the stage 1 re-read found the s. 122.7(3)(c)
@@ -233,7 +247,7 @@ other side: inside one shared provision text, a machine cannot
 attribute a mention to the branch that uses it. The re-reading
 is the check.
 
-### 21. A flipped comparator in a typed formula
+### 20. A flipped comparator in a typed formula
 
 A cap encoded with the wrong direction: the formula takes the
 greater of the cap and the computed amount where the text
@@ -250,7 +264,7 @@ fail on the seeded copy). Number accounting does not catch
 this class: every number is present and correct, only the
 direction is wrong.
 
-### 22. A threshold corrupted inside the formula only
+### 21. A threshold corrupted inside the formula only
 
 The formula's literal threshold diverges from the text while
 the rule's amounts list still carries the correct number, so
@@ -270,7 +284,7 @@ sibling rule carrying the correct number masks the corrupted
 one. A number check that never reads the formula is not a
 check of the computation.
 
-### 23. Algebraic formulas missing the general statutory nil floor (ITA s. 257)
+### 22. Algebraic formulas missing the general statutory nil floor (ITA s. 257 / ETA s. 125)
 
 An algebraic formula lacking an express `"positive or negative"`
 (`"positif ou négatif"`) carve-out was encoded with unfloored
@@ -281,18 +295,23 @@ Unlike Pattern 16, these provisions write `"the amount determined
 by the formula ..."` without `"the amount, if any"` in the local
 subsection, so Layer 1 floor accounting (`T4` in
 `tools/accounting.py`) and checks that look only for local
-floor phrases miss them. Instance: eight formula rules in
+floor phrases miss them. Instances: (1) eight formula rules in
 `ita-registered-plans` (`ITA-146-8.92`, `ITA-146.3-6.3`,
 `ITA-146.2-9-C`, `ITA-146.6-5`, `ITA-146.6-12`, `ITA-204.2-1.2`,
 `ITA-207.01-1-EFA-A` outer and inner `D(ii)`, and
 `ITA-207.01-1-TPIB`; finding #223), where `ITA-207.01-1-EFA-A`
 evaluated to `-8,000` at all-zero inputs in
-`tests/boundary/BoundaryRegisteredPlans.lean`. Check: audit all
+`tests/boundary/BoundaryRegisteredPlans.lean`; (2) four formula
+rules in `eta-input-tax-credits` under Excise Tax Act s. 125
+(`ITC-123-BTC-A`, `ITC-123-BTC-B`, `ITC-177.1-LEVY`, and
+`ITC-201`; finding #238, fixed in PR #243), where
+`ITC-123-BTC-A` and `ITC-123-BTC-B` evaluated to `-100,010` in
+`tests/boundary/BoundaryEtaInputTaxCredits.lean`. Check: audit all
 `Expr.sub` nodes in typed formulas against the Act's general nil
 floor section and verify at zero/small inputs in the boundary
 suite (`tools/boundary.py`).
 
-### 24. A statement narrows a statutory condition beyond the enacted text
+### 23. A statement narrows a statutory condition beyond the enacted text
 
 A rule's `statement` paraphrases a statutory condition by
 substituting a narrower qualifying phrase than both the rule's
@@ -314,7 +333,7 @@ comparing `statement` against both `conditions` and the bilingual
 enacted text catches the paraphrase narrowing.
 ## Rules layer patterns (from bilingual judging and the finding protocol)
 
-### 25. Silent single-language encoding of a disjoint bilingual divergence
+### 24. Silent single-language encoding of a disjoint bilingual divergence
 
 A rule follows only one official language version where the English and
 French statutory texts designate irreconcilable, disjoint categories
@@ -335,7 +354,7 @@ adjudication and explicitly recorded in `statement` and the affected
 `conditions` with the Step 2 statutory context (here, `s. 207.05(4)`
 agrees across both EN `"RRIF or RRSP"` and FR `"FERR ou un REER"`).
 
-### 26. An adjacent subsection mis-cited in a prose cross-reference
+### 25. An adjacent subsection mis-cited in a prose cross-reference
 
 A rule's `statement` (or named-gap parenthetical) cites an
 adjacent subsection rather than the subsection that actually
@@ -357,7 +376,7 @@ resolution, not parenthetical subsection citations inside prose
 verify every cited unencoded subsection number against both
 official English and French statutory texts.
 
-### 27. Statutory deductibility recast as actual claiming
+### 26. Statutory deductibility recast as actual claiming
 
 A statement or typed formula variable replaces the statute's
 legal eligibility test ("deductible" / "not deductible") with an
@@ -381,7 +400,7 @@ than variable names, and a prose gloss can mask the mismatch; the
 second reading checks formula variable names, conditions, and
 statements directly against both English and French texts.
 
-### 28. A statutory exclusion dropped from a parallel branch
+### 27. A statutory exclusion dropped from a parallel branch
 
 A parenthetical exclusion repeated across parallel branches of a
 definition or multi-limb rule is preserved in the first branch and
@@ -401,31 +420,7 @@ branch (resident vs. non-resident, spouse vs. dependant, earlier vs.
 later paragraph) individually against both official texts for
 repeated parenthetical carve-outs (`"other than..."` / `"sauf..."`).
 
-### 29. A relationship or status test attached to the wrong party
-
-When a statutory provision distinguishes two separate actors—such as
-a performer and a payee, or a recipient and a beneficiary—a prose
-paraphrase collapses them and attaches a non-arm's-length or status
-test (and its timing anchor) to the wrong party. Instance: Income
-Tax Act s. 127(9) `"qualified expenditure"` paragraph `(f)`
-(`ITA-127-9-QE`, Finding #376, fixed in PR #386). The statute
-excludes an expenditure for SR&ED `"performed by another person or
-partnership at a time when the taxpayer and the person or partnership
-to which the expenditure is paid or payable do not deal with each
-other at arm’s length"`, testing arm's-length status at performance
-time between the taxpayer and the payee (`"à qui la dépense est
-payée ou payable"`), not the performer; the encoding collapsed the
-clause into `"performed by another person or partnership with which
-the taxpayer does not deal at arm's length"`, reaching the wrong
-result whenever payee and performer differ. Check: no complete
-mechanical form; quote and accounting checks pass because the
-party-binding error sits inside prose. Second-reading checks trace
-every named counterparty (`"another person or partnership"` vs.
-`"the person or partnership to which the expenditure is paid or
-payable"`) and temporal anchor (`"at a time when"` / `"à un moment
-où"`) individually in both English and French texts.
-
-### 30. Enumerated-paragraph conditional deeming rules leaving `conditions` empty after a chapeau `quote`
+### 43. Enumerated-paragraph conditional deeming rules leaving `conditions` empty after a chapeau `quote`
 
 A rule classified as `kind = definition` carrying a statutory deeming
 (`overrides` containing a `deeming` edge) quotes only the opening
@@ -460,7 +455,7 @@ and purpose thresholds (preserving statutory distinctions such as `"one
 of the reasons"` vs. `"one of the main reasons"`) appear explicitly in
 `conditions`.
 
-### 31. A shared subsection chapeau omitted from a nested power
+### 28. A shared subsection chapeau omitted from a nested power
 
 A rule encoding a power in a paragraph inherits the parent subsection's
 trigger and duration, but the power record omits one or both limits,
@@ -476,7 +471,7 @@ form. For every rule nested in a subsection with a shared chapeau,
 compare its conditions to the chapeau in English and French, and to
 sibling records, including powers encoded from the same subsection.
 
-### 32. Floor-check phrase mismatch silently passes unfloored subtractions in comparator accounting
+### 29. Floor-check phrase mismatch silently passes unfloored subtractions in comparator accounting
 
 A mechanical floor check (`C3` in `tools/comparators.py`) tested
 unfloored `sub` formulas only against two narrow exact strings
@@ -514,7 +509,7 @@ as `DIV-89-8`), and structural subtrahend-cap preservation
 (`is_bounded_sub`, preserving controls such as `ITA-41-2`), verified by
 `tests/test_comparators_c3.py`.
 
-### 33. Conditional non-definition rules leaving `conditions` empty
+### 30. Conditional non-definition rules leaving `conditions` empty
 
 A conditional non-definition rule (`applicationGate`, `duty`,
 `exemption`, `permission`, `power`, or `prohibition`) carries
@@ -545,7 +540,7 @@ both English and French XML so every trigger, temporal bound,
 carve-out, and extent limit appears in `conditions` (and typed
 `Cond` predicates where lifted).
 
-### 34. Statutory prerequisites omitted from structured application-gate conditions
+### 31. Statutory prerequisites omitted from structured application-gate conditions
 
 An `applicationGate` rule's `conditions` list is empty or incomplete even
 though the enacted provision makes the rule's operation depend on a trigger
@@ -559,7 +554,7 @@ compares `conditions` individually against the operative trigger and each
 conjunctive or disjunctive prerequisite in both official English and French
 texts; do not infer structured conditions from prose fields.
 
-### 35. Attached statutory conditions omitted from the structured conditions field
+### 32. Attached statutory conditions omitted from the structured conditions field
 
 A rule's prose statement may describe a provision's trigger or limits
 while its structured `conditions` field remains empty, losing the
@@ -575,7 +570,7 @@ time limits, and carve-outs against its structured `conditions` field
 in the official English and French texts, even when the statement or
 an override also describes some of them.
 
-### 36. Conditional definition or deeming rules leaving `conditions` empty
+### 42. Conditional definition or deeming rules leaving `conditions` empty
 
 A rule classified as `kind = definition` (including statutory deeming
 or fictional-computation rules) leaves `conditions` empty (`[]`) even
@@ -607,7 +602,7 @@ verify that every statutory prerequisite, temporal bound, actor
 disjunction, purpose test, and scope limit is explicitly recorded in
 `conditions`.
 
-### 37. A time-indexed proportional deeming flattened into an aggregate statement
+### 33. A time-indexed proportional deeming flattened into an aggregate statement
 
 A rule paraphrases a statutory look-through or attribution deeming as a
 general proportional relationship, dropping the time at which the deemed
@@ -632,7 +627,7 @@ verify that phrases such as “at any time,” “at that time,” and “the pe
 that includes that time” retain the same temporal anchor throughout the
 calculation.
 
-### 38. A numeric eligibility threshold omitted from a typed rule's amounts
+### 34. A numeric eligibility threshold omitted from a typed rule's amounts
 
 A typed rule preserves the calculation operator but omits a numeric
 threshold that limits when the calculation applies, so the recorded rule
@@ -647,7 +642,7 @@ mechanical form. In a typed rule, the second reading checks numeric
 eligibility thresholds in the official text against `amounts` even when
 the same number is absent from the formula operands and the comparator
 matches.
-### 39. A closing carve-out omitted inside a "read-as" replacement provision
+### 35. A closing carve-out omitted inside a "read-as" replacement provision
 
 A provision that directs another provision to be "read as" or replaced
 for a special case (`"shall be read as"` / `"est remplacé par ce qui
@@ -672,7 +667,7 @@ subparagraph inside `"read-as"` / `"remplacé par"` blocks end-to-end
 against both English and French XML for closing `"except to the extent"`
 (`"sauf dans la mesure où"`) carve-outs.
 
-### 40. An application gate omits its edge to the gated rule
+### 36. An application gate omits its edge to the gated rule
 
 An `applicationGate` states that another encoded provision applies under
 specified circumstances but carries no override edge to that provision,
@@ -687,7 +682,7 @@ declared by a gate. Check: no complete mechanical form. For each
 applying in the operative English and French text and verifies that each
 encoded target has the corresponding override edge on the gate, quoting the
 operative words.
-### 41. An enacted disjunction between nested alternatives encoded as a sum
+### 37. An enacted disjunction between nested alternatives encoded as a sum
 
 When a statutory amount is stated as “equal to (iii) ... or (iv) ...” (or
 the French equivalent “égal : (iii) soit ... (iv) soit ...”), an encoding
@@ -709,7 +704,7 @@ operator from labels or prose such as “total of”.
 
 ## Rules layer patterns (from confirmed findings)
 
-### 42. A defined expenditure class used without its statutory qualifier
+### 38. A defined expenditure class used without its statutory qualifier
 
 A defined category in a reduction was summarized without the narrower
 qualifier attached to that category in the operative provision, making
@@ -724,7 +719,7 @@ operative statutory description, including modifiers and temporal and
 purpose limits, against the official Justice Laws XML; for s. 37(1)(e)
 verify the current-nature, preceding-year, and s. 127 SR&ED limits.
 
-### 43. Multiple statutory norms and actors collapsed into one rule
+### 39. Multiple statutory norms and actors collapsed into one rule
 
 A provision's separate operative clauses are encoded as one rule
 with a combined actor or statement, merging distinct legal effects
@@ -740,7 +735,7 @@ languages, then verifies that each distinct norm is represented
 by a separate rule with one operative statement and the proper
 actor under `docs/rule-shape.md`.
 
-### 44. Bilingual property referents silently conflated across parallel limbs
+### 40. Bilingual property referents silently conflated across parallel limbs
 
 A rule compresses parallel English and French limbs into one paraphrase without
 recording a difference in their property referents. Instance: Income Tax Act
@@ -752,7 +747,7 @@ no complete mechanical form. For parallel bilingual limbs, compare the
 referents and antecedents in both official texts, and record textual
 divergences explicitly without resolving legal effect unless the context
 supports that conclusion.
-### 45. Application-gate rules leaving `conditions` empty and encoding their gate edge as `exception`
+### 44. Application-gate rules leaving `conditions` empty and encoding their gate edge as `exception`
 
 An `applicationGate` rule — whose entire normative function is
 restricting when another rule applies to the satisfaction of statutory
@@ -785,7 +780,7 @@ statutory prerequisite, standard of review, and counterfactual test
 from both English and French XML and carries `subjectTo` on its gate
 edge.
 
-### 46. Conditional rules leaving `conditions` empty while compressing prerequisites in `statement`
+### 45. Conditional rules leaving `conditions` empty while compressing prerequisites in `statement`
 
 A conditional rule (`prohibition`, `applicationGate`, or conditional
 `definition`/deeming) carries `conditions = []` and narrates or
@@ -817,3 +812,66 @@ whose enacted text introduces prerequisites with `"where"`, `"if"`,
 `"unless"`, `"s’il"`, or `"lorsque"` against both English and French
 XML to verify that every trigger, nexus qualifier, and scope limit
 appears explicitly in `conditions` as well as `statement`.
+
+### 46. Penalty rules naming the sentencing court as actor instead of the person liable
+
+A penalty rule records the court that imposes the sentence as its `actor`,
+although the statute places the liability on the offender. Instance:
+Criminal Code s. 279(1.1)(a), where the encoded actor is “a court
+sentencing a person who commits an offence under s. 279(1)” but the statutory
+chapeau says “Every person who commits an offence under subsection (1) is
+guilty ... and liable to imprisonment”; the same actor error appears in
+paragraphs (a.1), (a.2), and (b) (OpenAI Codex second-reading,
+`cc-kidnapping-trafficking-abduction`, 2026-12-13). Check: no complete
+mechanical form. Compare the `actor` field to the provision's grammatical
+and legal subject of liability, distinguishing that person from the court
+authorized to impose the punishment.
+
+### 47. A required agreement term recast as an actual performance condition
+
+A rule governing permission to enter an agreement recasts a required
+term of the agreement at the time of entry into a condition requiring
+actual future performance. Instance: Bankruptcy and Insolvency Act
+s. 156.1 (`BIA-156.1` in `bia-claims-priorities`, Finding #258, PR #266),
+where the statute permits an eligible first-time bankrupt to enter a
+trustee fee agreement if the total required under the agreement is not
+more than the prescribed amount and `"that total amount is to be paid
+before the expiry of the 12-month period after the bankrupt’s discharge"`
+(FR: `"un accord prévoyant le paiement par elle, avant l’expiration de la
+période de douze mois suivant sa libération"`), followed by `"The
+agreement may be enforced after the bankrupt’s discharge"` (FR: `"Cet
+accord peut être exécuté après la libération du failli"`). The draft
+encoded `"and is paid within 12 months after discharge"` in `statement`
+and `"Paid before the end of the 12 months after discharge"` in
+`conditions[3]`, which would defeat post-discharge enforcement of an
+unpaid agreement. Check: no mechanical form. Verbatim `quote` checks
+and `amounts` checks pass when the constant (`12`) is present; the
+second reading must verify whether statutory conditions describe
+required terms of an instrument/agreement (`"is to be paid"` /
+`"prévoyant le paiement"`) versus actual performance, and check
+internal coherence with subsequent sentences (such as enforcement upon
+non-payment).
+
+### 48. A relationship or status test attached to the wrong party
+
+When a statutory provision distinguishes two separate actors—such as
+a performer and a payee, or a recipient and a beneficiary—a prose
+paraphrase collapses them and attaches a non-arm's-length or status
+test (and its timing anchor) to the wrong party. Instance: Income
+Tax Act s. 127(9) `"qualified expenditure"` paragraph `(f)`
+(`ITA-127-9-QE`, Finding #376, fixed in PR #386). The statute
+excludes an expenditure for SR&ED `"performed by another person or
+partnership at a time when the taxpayer and the person or partnership
+to which the expenditure is paid or payable do not deal with each
+other at arm’s length"`, testing arm's-length status at performance
+time between the taxpayer and the payee (`"à qui la dépense est
+payée ou payable"`), not the performer; the encoding collapsed the
+clause into `"performed by another person or partnership with which
+the taxpayer does not deal at arm's length"`, reaching the wrong
+result whenever payee and performer differ. Check: no complete
+mechanical form; quote and accounting checks pass because the
+party-binding error sits inside prose. Second-reading checks trace
+every named counterparty (`"another person or partnership"` vs.
+`"the person or partnership to which the expenditure is paid or
+payable"`) and temporal anchor (`"at a time when"` / `"à un moment
+où"`) individually in both English and French texts.
