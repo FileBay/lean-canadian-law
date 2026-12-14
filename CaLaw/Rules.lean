@@ -8708,7 +8708,7 @@ def evalCcDlCond (c : CcDlCase) : CcDlCond → Bool
     `oasPensionCond` carries the typed `OasPensionCond` for Old
     Age Security Act Part I pension rules
     (`oas-pension-eligibility-amount` and `oas-pension-payment`);
-    the prose stays in `conditions` either way.
+    the prose stays in `conditions` either way. 
     `ccMaidCond` carries the typed `CcMaidCond` for Criminal Code
     ss. 240.1 to 243 (`cc-maid-suicide-organs`); the prose stays in
     `conditions` either way.
@@ -8717,7 +8717,7 @@ def evalCcDlCond (c : CcDlCase) : CcDlCond → Bool
     the prose stays in `conditions` either way.
     `ccFgCond` carries the typed `CcFgCond` for Criminal Code
     Part I ss. 2.1–6 and 8–20 (`cc-foundations-general`); the prose
-    stays in `conditions` either way. 
+    stays in `conditions` either way.
     `csfaClCond` carries the typed `CsfaClCond` for Canada Student
     Financial Assistance Act ss. 12 to 14 (`csfa-loans-certificates-limits`);
     the prose stays in `conditions` either way.
@@ -8954,6 +8954,7 @@ def evalRuleCcMaidCond (r : Rule) (c : CcMaidCase) : Bool :=
   match r.ccMaidCond with
   | some k => evalCcMaidCond c k
   | none => false
+
 /-- Evaluate a rule's typed `csfaLaCond` against a `CsfaLaCase`; returns `false`
     when the rule has no lifted `csfaLaCond`. -/
 def evalRuleCsfaLaCond (r : Rule) (c : CsfaLaCase) : Bool :=

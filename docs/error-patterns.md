@@ -914,6 +914,7 @@ capital subclauses; second reading must dereference every
 cross-referenced subclause (`"described in subclause ..."` /
 `"visée à la subdivision ..."`) and verify every limb `(I)`–`(N)`
 individually against both official texts.
+
 ### 50. Branch-specific qualifying provisos omitted when compressing subparagraphs
 
 When a multi-branch subsection or paragraph is summarized into one
@@ -940,7 +941,31 @@ subparagraph or clause of a summarized provision against both English and
 French XML for branch-specific "but only where" / "mais seulement dans le
 cas où" provisos and preserve their exact subparagraph scope.
 
-### 51. Encoded subsections omitted from a ranged override
+### 51. Anaphoric shorthand flips a statutory connective across parallel limbs
+
+A rule's `statement` replaces a later paragraph's spelled-out limbs
+with an anaphoric shorthand (`"believe so"`, `"otherwise"`, `"the
+contrary"`) whose antecedent in an earlier paragraph uses a
+different boolean connective (`and` vs. `or`), silently inverting the
+second limb's logic and narrowing a statutory condition or defence
+beyond the enacted text (a connective-inversion counterpart to
+Pattern 23). Instance: Bankruptcy and Insolvency Act `s. 101(5)`
+(`BIA-101-5` in `bia-property-exemptions`, Finding #511, fixed in
+PR #519). Paragraph `(a)` requires directors to prove the corporation
+`"was not insolvent ... and ... did not render the corporation
+insolvable"` (`"n’était pas insolvable ... et ... ne la rendait pas
+insolvable"`), whereas paragraph `(b)` requires reasonable grounds to
+believe it `"was not insolvent or ... would not render the
+corporation insolvent"` (`"n’était pas insolvable ou ne la rendait
+pas insolvable"`). Summarizing `(b)` as `"or (b) they had reasonable
+grounds to believe so"` made `"believe so"` inherit `(a)`'s
+conjunction instead of `(b)`'s disjunction. Check: no mechanical
+form; quote and trigger accounting pass on prose rules. The second
+reading must resolve every anaphoric shorthand (`"so"`,
+`"otherwise"`, `"the contrary"`) against each limb's `and`/`or`
+(`et`/`ou`) connective in both English and French statutory texts.
+
+### 52. Encoded subsections omitted from a ranged override
 
 An override naming a statutory range was linked only to headline
 provisions, omitting encoded safe-harbour subsections within that range.
