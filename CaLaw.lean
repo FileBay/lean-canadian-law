@@ -93,6 +93,8 @@ import CaLaw.Rules.FoundationsGeneral
 import CaLaw.Rules.MurderManslaughter
 import CaLaw.Rules.OasPensionEligibilityAmount
 import CaLaw.Rules.OasPensionEligibilityAmountProperties
+import CaLaw.Rules.EtaRebates
+import CaLaw.Rules.EtaRebatesProperties
 import CaLaw.Rules.DutiesNegligence
 import CaLaw.Rules.ConjugalMarriage
 import CaLaw.Rules.SexualCommodification
