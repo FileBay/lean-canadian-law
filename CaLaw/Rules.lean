@@ -8717,7 +8717,7 @@ def evalCcDlCond (c : CcDlCase) : CcDlCond → Bool
     the prose stays in `conditions` either way.
     `ccFgCond` carries the typed `CcFgCond` for Criminal Code
     Part I ss. 2.1–6 and 8–20 (`cc-foundations-general`); the prose
-    stays in `conditions` either way. 
+    stays in `conditions` either way.
     `csfaClCond` carries the typed `CsfaClCond` for Canada Student
     Financial Assistance Act ss. 12 to 14 (`csfa-loans-certificates-limits`);
     the prose stays in `conditions` either way.
