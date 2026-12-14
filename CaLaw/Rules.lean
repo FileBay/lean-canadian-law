@@ -8526,6 +8526,142 @@ def evalEtaImpCond (c : EtaImpCase) : EtaImpCond → Bool
   | .and a b => evalEtaImpCond c a && evalEtaImpCond c b
   | .or a b => evalEtaImpCond c a || evalEtaImpCond c b
   | .not a => !evalEtaImpCond c a
+/-- Atomic statutory facts for Criminal Code (C-46) Part VIII ss. 297 to 317
+    (`cc-defamatory-libel`: definitions of newspaper, defamatory libel and
+    publishing; offences of publishing a libel known to be false, publishing
+    a defamatory libel and extortion by libel; newspaper proprietor and seller
+    rules; defences negating publication across judicial, parliamentary,
+    public-meeting, public-benefit, fair-comment, truth, invitation/refutation,
+    inquiry, interested-person and redress contexts; legislature-paper
+    directed verdict and jury verdict rules). -/
+inductive CcDlFact where
+  | accusedAllegedToHavePublishedDefamatoryLibel
+  | actsAsResultOfRefusal
+  | authorizedManagerInsertsDefamatoryMatter
+  | beliefOfTruthOnReasonableGrounds
+  | believesMatterIsTrue
+  | causesLibelToBeReadOrSeen
+  | commentsConfinedToCriticismOfIt
+  | containsAdvertisementsExclusivelyOrPrincipally
+  | containsPublicNewsIntelligenceEventsOrRemarks
+  | contraryToRuleOrderOrPracticeOfHouse
+  | courtSatisfiedMatterInLegislaturePaper
+  | defamatoryMatterInsertedAndPublishedInNewspaper
+  | designedToInsultSubject
+  | exceedsWhatIsReasonablySufficientInCircumstances
+  | exhibitsLibelInPublic
+  | fairAndAccurateReportOfPublicMeeting
+  | fairCommentOnParliamentaryOrPublicCourtProceedings
+  | fairReportOfParliamentaryOrPublicCourtProceedings
+  | forInformationOfPublic
+  | forPurposeOfGivingInfoInAnswerToInquiries
+  | forPurposeOfSeekingRedressForWrongOrGrievance
+  | giversConductReasonableInCircumstances
+  | hasAuthorityOrLeaveOfHouse
+  | hasIllWillToPersonDefamed
+  | hasLawfulJustificationOrExcuse
+  | inquirerHasInterestInKnowingTruth
+  | inquiryByOrderOfHerMajesty
+  | inquiryUnderAuthorityOfAct
+  | inquiryUnderPublicOrProvincialDepartment
+  | intendsReadOrSeenByOtherThanDefamed
+  | intendsToExtortMoney
+  | intendsToInduceAppointmentOrOfficeOfProfitOrTrust
+  | isNewspaperProprietor
+  | isPaperMagazineOrPeriodical
+  | itemIsPeriodical
+  | knowsAtTimeOfSaleItemContainsDefamatoryMatter
+  | knowsDefamatoryMatterHabituallyContainedInNewspaper
+  | knowsLibelIsFalse
+  | knowsNumberOrPartContainsDefamatoryMatter
+  | likelyToInjureReputationByHatredContemptOrRidicule
+  | matterIsTrue
+  | matterPublished
+  | meetingLawfullyConvenedForLawfulPurpose
+  | meetingOpenToPublic
+  | noOtherGroundForLibel
+  | offersToAbstainFromPublishingDefamatoryLibel
+  | offersToPreventPublicationOfDefamatoryLibel
+  | personRefusedAppointmentOrOffice
+  | personRefusedMoneyExtortion
+  | pleaOfNotGuiltyPleaded
+  | printedForSale
+  | printedToBeDispersedAndMadePublic
+  | proprietorGivesGeneralAuthorityToManageNewspaper
+  | proprietorProvesInsertedWithoutKnowledge
+  | proprietorProvesInsertedWithoutNegligence
+  | provedEmployerAuthorizedSaleKnowingDefamatoryMatterContained
+  | provedEmployerAuthorizedSaleKnowingHabituallyContained
+  | provedProprietorContinuedAuthorityAfterKnowingInsertion
+  | provedProprietorIntendedAuthorityToIncludeDefamatoryMatter
+  | provesMatterItselfWasTrue
+  | provesPublicationMannerForPublicBenefitAtTime
+  | publicationForPublicBenefit
+  | publishedInNewspaper
+  | publishedPeriodicallyOrInParts
+  | publisherBelievesOnReasonableGroundsInquirerHasInterest
+  | publisherBelievesOnReasonableGroundsRecipientHasInterest
+  | publisherBelievesOnReasonableGroundsRecipientHasRightOrObligation
+  | publishesAsNecessaryToRefuteSubjectsDefamation
+  | publishesDefamatoryLibel
+  | publishesDefamatoryMatter
+  | publishesExtractOrAbstractOfS306Paper
+  | publishesFairCommentsOnPublicConductOfPublicAffairsPerson
+  | publishesFairCommentsOnPublishedWorkExhibitionOrPublicCommunication
+  | publishesInAnswerToInquiries
+  | publishesInGoodFaith
+  | publishesInInquiry
+  | publishesInJudicialCourtProceeding
+  | publishesOnInvitationOrChallengeOfSubject
+  | publishesPaperByOrderOrAuthorityOfLegislature
+  | publishesPetitionMatterToLegislature
+  | publishesReportOfParliamentaryMarriageOrDivorceEvidence
+  | publishesToAnotherForPurposeOfGivingInfo
+  | recipientHasInterestInKnowingTruth
+  | recipientHasRightOrObligationToRedress
+  | refusedConspicuousReasonableExplanationOrContradiction
+  | relevantToInquiries
+  | relevantToInvitationChallengeOrRefutation
+  | relevantToPublicInterestDiscussionForPublicBenefit
+  | relevantToRedressSought
+  | relevantToSubjectMatter
+  | sellsNonNewspaperItemContainingDefamatoryMatter
+  | sellsNumberOrPartOfNewspaperContainingLibel
+  | servantInCourseOfEmploymentSellsNonNewspaperItem
+  | showsOrDeliversOrCausesShownOrDelivered
+  | threatensToPublishDefamatoryLibel
+  | trialOfIndictmentForPublishingDefamatoryLibel
+  deriving DecidableEq, Repr
+
+/-- Typed case facts for evaluating `CcDlCond` across Criminal Code
+    Part VIII ss. 297 to 317 (`cc-defamatory-libel`). `publicationIntervalDays`
+    carries the interval in days between issues for the s. 297 newspaper
+    definition (≤ 31 days; weekly-or-more-often under the second branch is a
+    subset of ≤ 31 days). Each `CcDlCase` models a single alleged publication,
+    so `noOtherGroundForLibel` captures the 'by reason only' sole-ground gate
+    for whichever defence rule is evaluated. -/
+structure CcDlCase where
+  facts : CcDlFact → Bool := fun _ => false
+  publicationIntervalDays : Nat := 0
+
+/-- Typed condition AST for Criminal Code Part VIII ss. 297 to 317
+    (`cc-defamatory-libel`). Zero string atoms; the s. 297 thirty-one-day
+    publication interval is checked via `publicationIntervalDaysAtMost`. -/
+inductive CcDlCond where
+  | atom (f : CcDlFact)
+  | publicationIntervalDaysAtMost (n : Nat)
+  | not (a : CcDlCond)
+  | and (a b : CcDlCond)
+  | or (a b : CcDlCond)
+  deriving DecidableEq, Repr
+
+/-- Evaluate a `CcDlCond` against a `CcDlCase`. -/
+def evalCcDlCond (c : CcDlCase) : CcDlCond → Bool
+  | .atom f => c.facts f
+  | .publicationIntervalDaysAtMost n => decide (c.publicationIntervalDays ≤ n)
+  | .not a => !(evalCcDlCond c a)
+  | .and a b => evalCcDlCond c a && evalCcDlCond c b
+  | .or a b => evalCcDlCond c a || evalCcDlCond c b
 
 /-- One hand-encoded rule. `provision` is the designation of
     the provision encoded (for example `"25(3)"`); `sectionLabel` is
@@ -8590,7 +8726,10 @@ def evalEtaImpCond (c : EtaImpCase) : EtaImpCond → Bool
     stays in `conditions` either way.
     `etaImpCond` carries the typed `EtaImpCond` for Excise Tax Act
     Part IX Division III (`eta-import-goods`, ss. 212–216); the prose
-    stays in `conditions` either way.-/
+    stays in `conditions` either way.
+    `ccDlCond` carries the typed `CcDlCond` for Criminal Code
+    Part VIII ss. 297 to 317 (`cc-defamatory-libel`); the prose
+    stays in `conditions` either way. -/
 
 structure Rule where
   id : String
@@ -8649,6 +8788,7 @@ structure Rule where
   csfaClCond : Option CsfaClCond := none
   ccKtaCond : Option CcKtaCond := none
   etaImpCond : Option EtaImpCond := none
+  ccDlCond : Option CcDlCond := none
   deriving DecidableEq, Repr
 
 /-- Evaluate a rule's typed `ogrCond` against an `OgrCase`; returns `false`
@@ -8882,6 +9022,12 @@ def evalRuleCcKtaCond (r : Rule) (c : CcKtaCase) : Bool :=
 def evalRuleEtaImpCond (r : Rule) (c : EtaImpCase) : Bool :=
   match r.etaImpCond with
   | some k => evalEtaImpCond c k
+  | none => false
+/-- Evaluate a rule's typed `ccDlCond` against a `CcDlCase`; returns `false`
+    when the rule has no lifted `ccDlCond`. -/
+def evalRuleCcDlCond (r : Rule) (c : CcDlCase) : Bool :=
+  match r.ccDlCond with
+  | some k => evalCcDlCond c k
   | none => false
 
 end CaLaw.Rules
