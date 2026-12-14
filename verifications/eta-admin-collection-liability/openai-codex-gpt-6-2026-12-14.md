@@ -7,6 +7,7 @@
 - **Source version:** Excise Tax Act (E-15), Justice Canada XML, `lims:pit-date=2026-10-29`, English and French.
 - **Claim / statement hash:** #1095 / `stmt-4f0fd5bf` (from `docs/rules-blocks.json`; the hosted block brief is stale).
 - **Scope:** all 52 rules; eight fields per rule (kind, actor, statement, conditions, amounts, formula, overrides, defLinks), Layers 3–7.
+- **Corporate/securities intersection:** no CBCA or provincial Securities Act provision was implicated by the reviewed ETA ss. 321–325 closure.
 
 ## Mechanical layers
 
