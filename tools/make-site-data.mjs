@@ -83,7 +83,7 @@ const reg = readJson("docs/rules-blocks.json");
 const regBlocks = reg.blocks || reg;
 const rulesCount = b => {
   try {
-    const data = readJson(`results/${b.id}-rules.json`);
+    const data = readJson(b.id === "ita-cwb" ? "results/stage1-cwb-rules.json" : `results/${b.id}-rules.json`);
     const list = Array.isArray(data) ? data : data?.rules;
     if (Array.isArray(list)) return list.length;
   } catch {}
@@ -143,7 +143,7 @@ const blockFromText = (title, body) => {
   const m = (body || "").match(/Block\s*(?:id)?\s*[:#]?\s*`?([a-z]{2,}(?:-[a-z0-9]+)+)`?/i);
   return m ? m[1] : null;
 };
-const kindOf = title => /^(?:verification|verify|judge)\b/i.test(title) ? "verification" : /rules block/i.test(title) ? "rules" : "other";
+const kindOf = title => /^(?:(?:cross-family |add \w+ )?verification|verify|judge)\b/i.test(title) ? "verification" : /rules block/i.test(title) ? "rules" : "other";
 // The claim a pull request names, read tolerantly: contributors
 // write the reference in the title as often as the body, and with a
 // colon or backticks as often as bare ("Claim issue: #756",
@@ -897,9 +897,22 @@ finishedEvents.sort((a, b) => (a.date === b.date ? 0 : a.date ? (b.date ? (a.dat
 
 // --- contributors: landed work from merged PRs, in-flight work from
 // open PRs and claim issues, one entry per person ---
-const allClosed = await get(`https://api.github.com/repos/${OWNER}/${REPO}/pulls?state=closed&per_page=100`) || [];
-const allMerged = allClosed.filter(p => p.merged_at);
-const rulesByBlock = new Map(blocks.map(b => [b.id, b.rules]));
+// Reuse the complete paginated history. A claim or rules PR never
+// establishes authorship independently of the completed registry.
+const allMerged = [...new Map(mergedPrsForLifts.map(p => [p.number, p])).values()];
+const doneIds = new Set(blocks.filter(b => b.status === "done").map(b => b.id));
+// Match reports to the merge that introduced them, even on non-linear
+// history. CI checks out full history. A packet or title alone earns nothing.
+const reports = new Map();
+const history = execFileSync("git", ["-C", root, "log", "--full-history",
+  "--diff-merges=first-parent", "--diff-filter=A", "--format=@@%H",
+  "--name-only", "--", "verifications"], { encoding: "utf8", maxBuffer: 64 * 1024 * 1024 });
+for (const entry of history.split("@@").slice(1)) {
+  const [sha, ...paths] = entry.split("\n");
+  const ids = paths.map(path => path.match(/^verifications\/([^/]+)\/.+\.md$/)?.[1])
+    .filter(id => doneIds.has(id));
+  if (ids.length) reports.set(sha, [...new Set(ids)]);
+}
 const people = new Map();
 const person = (login, avatar) => {
   if (!people.has(login)) people.set(login, { login, avatar: avatar || `https://github.com/${login}.png`, landed: { mergedPrs: [], blocksWritten: [], checksRun: [], rulesWritten: 0 }, waiting: { claims: [], openPrs: [] } });
@@ -907,12 +920,12 @@ const person = (login, avatar) => {
 };
 for (const p of allMerged) {
   if (/\[bot\]$/.test(p.user.login)) continue;
-  const block = blockFromText(p.title, p.body);
   const kind = kindOf(p.title);
+  const checked = kind === "verification" ? reports.get(p.merge_commit_sha) ?? [] : [];
+  const block = checked[0] ?? blockFromText(p.title, p.body);
   const w = person(p.user.login, p.user.avatar_url);
   w.landed.mergedPrs.push({ number: p.number, title: p.title, block, kind, mergedAt: p.merged_at.slice(0, 10), url: p.html_url });
-  if (kind === "rules" && block) { w.landed.blocksWritten.push(block); w.landed.rulesWritten += rulesByBlock.get(block) || 0; }
-  if (kind === "verification" && block) w.landed.checksRun.push(block);
+  w.landed.checksRun.push(...checked);
 }
 for (const c of claims) { if (/\[bot\]$/.test(c.author)) continue; const w = person(c.author, c.avatar); w.waiting.claims.push(c); }
 for (const p of submissions.open) { if (/\[bot\]$/.test(p.author)) continue; const w = person(p.author, p.avatar); w.waiting.openPrs.push({ number: p.number, title: p.title, block: p.block, kind: p.kind, draft: p.draft, stewardReviewed: p.stewardReviewed, checks: p.checks, url: p.url }); }
@@ -924,15 +937,14 @@ for (const b of regBlocks) {
 // written by its holder, even when it landed before work arrived by
 // pull request (the two pilot blocks). The holder mapping matches the
 // site's: the text before any parenthesis, with "project maintainers"
-// meaning the repo owner. A block a merged pull request already
-// credited is not counted twice.
+// meaning the repo owner.
 const holderLogin = holder => { if (!holder) return null; const base = holder.replace(/\s*\([^)]*\)\s*$/, "").trim(); if (base === "project maintainers") return OWNER; if (/^[A-Za-z0-9-]+$/.test(base)) return base; return null; };
 for (const b of blocks) {
   if (b.status !== "done") continue;
   const login = holderLogin(b.holder);
   if (!login) continue;
   const w = person(login, null);
-  if (!w.landed.blocksWritten.includes(b.id)) { w.landed.blocksWritten.push(b.id); w.landed.rulesWritten += b.rules || 0; w.landed.registryBlocks = [...(w.landed.registryBlocks || []), { id: b.id, title: b.title, rules: b.rules ?? null }]; }
+  if (!w.landed.blocksWritten.includes(b.id)) { w.landed.blocksWritten.push(b.id); w.landed.rulesWritten += b.rules || 0; if (!w.landed.mergedPrs.some(p => p.kind === "rules" && p.block === b.id)) w.landed.registryBlocks = [...(w.landed.registryBlocks || []), { id: b.id, title: b.title, rules: b.rules ?? null }]; }
 }
 
 const contributors = [...people.values()].sort((a, b) => a.login.localeCompare(b.login));

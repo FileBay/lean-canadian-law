@@ -915,7 +915,68 @@ cross-referenced subclause (`"described in subclause ..."` /
 `"visée à la subdivision ..."`) and verify every limb `(I)`–`(N)`
 individually against both official texts.
 
-### 50. Two deontic modalities (discretionary power and mandatory duty) bundled into one rule
+### 50. Branch-specific qualifying provisos omitted when compressing subparagraphs
+
+When a multi-branch subsection or paragraph is summarized into one
+rule's `statement` and non-empty `conditions` list, a qualifying
+proviso attached only to specific subparagraphs (`"but only where..."` /
+`"mais seulement dans le cas où..."`) is dropped while the shared
+chapeau conditions are preserved, treating unconditioned branches as
+equivalent to conditioned ones. Because `conditions` is non-empty and
+`quote`, `overrides`, and typed formulas match the chapeau, mechanical
+checks pass. Instance: Income Tax Act s. 37(1)(a) (`ITA-37-1` in
+`ita-sred`, Finding #538, PR #543), where `statement` and `conditions`
+summarized paragraph `(a)`'s current-expenditure rules while omitting
+the third-party payment requirement under subparagraphs `37(1)(a)(i.1)`
+and `37(1)(a)(ii)` (`"but only where the taxpayer is entitled to exploit
+the results of that scientific research and experimental development"` /
+`"mais seulement dans le cas où le contribuable est en droit d’exploiter
+les résultats de ces activités"`), which does not apply to `(i)`,
+`(i.01)`, or `(iii)`. The shared related-to-business test is not
+applicable to all three branches: `(iii)(A)` modifies the other SR&ED
+activities with which the results are to be used, and `(iii)(B)` separately
+tests potential application to unrelated businesses. Check: no complete
+mechanical form; second-reading checks compare every enumerated
+subparagraph or clause of a summarized provision against both English and
+French XML for branch-specific "but only where" / "mais seulement dans le
+cas où" provisos and preserve their exact subparagraph scope.
+
+### 51. Anaphoric shorthand flips a statutory connective across parallel limbs
+
+A rule's `statement` replaces a later paragraph's spelled-out limbs
+with an anaphoric shorthand (`"believe so"`, `"otherwise"`, `"the
+contrary"`) whose antecedent in an earlier paragraph uses a
+different boolean connective (`and` vs. `or`), silently inverting the
+second limb's logic and narrowing a statutory condition or defence
+beyond the enacted text (a connective-inversion counterpart to
+Pattern 23). Instance: Bankruptcy and Insolvency Act `s. 101(5)`
+(`BIA-101-5` in `bia-property-exemptions`, Finding #511, fixed in
+PR #519). Paragraph `(a)` requires directors to prove the corporation
+`"was not insolvent ... and ... did not render the corporation
+insolvable"` (`"n’était pas insolvable ... et ... ne la rendait pas
+insolvable"`), whereas paragraph `(b)` requires reasonable grounds to
+believe it `"was not insolvent or ... would not render the
+corporation insolvent"` (`"n’était pas insolvable ou ne la rendait
+pas insolvable"`). Summarizing `(b)` as `"or (b) they had reasonable
+grounds to believe so"` made `"believe so"` inherit `(a)`'s
+conjunction instead of `(b)`'s disjunction. Check: no mechanical
+form; quote and trigger accounting pass on prose rules. The second
+reading must resolve every anaphoric shorthand (`"so"`,
+`"otherwise"`, `"the contrary"`) against each limb's `and`/`or`
+(`et`/`ou`) connective in both English and French statutory texts.
+
+### 52. Encoded subsections omitted from a ranged override
+
+An override naming a statutory range was linked only to headline
+provisions, omitting encoded safe-harbour subsections within that range.
+Instance: Income Tax Act s. 112(5.5) says subsections 112(3) to 112(4)
+do not apply, but `DIV-112-5.5` omitted edges to encoded ss. 112(3.01),
+(3.11), (3.12), (3.31), and (3.32) (Finding #525). Check: enumerate
+the subsections in the stated range and compare them with encoded
+provisions and override targets; each encoded provision in range needs
+the corresponding edge.
+
+### 53. Two deontic modalities (discretionary power and mandatory duty) bundled into one rule
 
 A single rule bundles two distinct operative statements with
 different deontic modalities—such as a discretionary `"may"`
