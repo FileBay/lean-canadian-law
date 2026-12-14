@@ -83,8 +83,7 @@ you took before going further.
    edit generated files, and new machinery needs a proposal).
 2. ROADMAP.md (where your block sits and why).
 3. docs/rule-shape.md (the encoding contract; follow it exactly,
-   including its marked-gap conventions and its two known missing
-   rule kinds).
+   including its marked-gap conventions and the nine rule kinds).
 4. docs/rules-blocks.json (the block registry; find your block's
    entry, its scope, and its status).
 5. docs/design-plan.md and the Changelog entry of Dec 10, 2026
@@ -193,10 +192,10 @@ closure that the block itself defines.
   target is outside the block stays unencoded and says so; a
   provision only partly encoded says what is missing in its
   statement. Nothing is silently dropped.
-- If the block needs machinery the spec says does not exist
-  (the application-gate or saving rule kinds, a typed formula
-  field, structured thresholds), STOP. Do not improvise a
-  representation. Write the one-page proposal CONTRIBUTING.md
+- Use the existing `applicationGate` and `saving` rule kinds and
+  the typed `formula` and `amounts` fields where they apply.
+  If the block needs machinery the spec does not provide, STOP.
+  Write the one-page proposal CONTRIBUTING.md
   describes, post it as an issue, note it on your claim issue,
   and report to the human: the block is waiting on a machinery
   decision.
@@ -274,7 +273,7 @@ request:
    claims but the pull request does not show counts as not
    run.
 
-## 9. Registry update and pull request
+## 9. Update the registry and prepare the pull request
 
 1. On your branch, update your block's entry in
    docs/rules-blocks.json: set "status" to "done" (the change
@@ -295,7 +294,7 @@ request:
    "unclaimed" with its own scope. A partial pull request with
    no split registered is a draft, not a landing pull request;
    do not open it as ready for review.
-2. Open the pull request against the main repo using the rules
+2. Prepare the pull request description using the rules
    pull request template (.github/PULL_REQUEST_TEMPLATE/rules.md;
    on the web, append ?template=rules.md to the compare URL; with
    the gh CLI, write the same fields into the body). Fill every
@@ -304,24 +303,17 @@ request:
    corrections by field, golden case results, the checker and
    kernel output lines from step 8, and the definition closure
    size with its named gaps.
-3. Put `Closes #<claim issue number>` in the pull request body
-   so the claim closes when the block lands.
-4. Report to the human: the pull request URL, the counts, the
-   corrections the second reading made, and anything you marked
-   as a gap. If the maintainers ask for changes, the second
-   reading runs again on the changed rules, the same way as
-   step 7.
-5. One live pull request per block: a second one opens only if
-   the claim has released, or Steward opens the block after a
-   missed feedback window or a recorded stall determination.
-   When Steward leaves feedback on your pull request, answer
-   inside 48 hours with a fix or a reply that addresses it;
-   silence past 48 hours lets Steward open the block to the
-   waitlist or to a competing pull request. Pull requests are
-   reviewed first in, first out once they pass the mechanical
-   gate (CI green, claim ID named, statement hash matching).
+3. Check the handoff against current main. Compare the changed
+   files with the scope, regenerate the results JSON, and remove
+   unrelated section or registry changes. Copy the exact claim
+   number and hash. For a whole block use `Closes #N`. For an
+   approved split name the completed child and the unclaimed
+   siblings. Use `Claim issue: #N` and `Closes #N` unless the
+   recorded decision explicitly retains the parent. In that case
+   use `Claim issue: #N` and `References #N` with the decision link
+   and remaining scope. Never close a retained parent by accident.
 
-## 10. Pre-flight, before you open the pull request
+## 10. Check the submission before opening the pull request
 
 Check each line. If any line fails, fix it and re-run the
 checks in step 8 before opening the pull request.
@@ -341,4 +333,28 @@ checks in step 8 before opening the pull request.
    into the generator, never appended to the rendered file.
 6. The branch starts from current main and does not build on
    another unmerged pull request.
+
+## 11. Open or update the pull request
+
+1. Check GitHub for an existing PR on the branch. Update that PR
+   or open one against the main repository with the description
+   from step 9. Confirm the PR URL, base main, head commit, draft
+   state and claim link. A pushed branch alone is unfinished.
+   If checks or evidence are missing, report the exact blocker.
+   After feedback, reply with the new commit, changed evidence
+   and any outstanding items on the existing PR.
+2. Give the human the pull request URL, the counts, the
+   corrections the second reading made, and anything you marked
+   as a gap. If the maintainers ask for changes, the second
+   reading runs again on the changed rules, the same way as
+   step 7.
+3. One live pull request per block: a second one opens only if
+   the claim has released, or Steward opens the block after a
+   missed feedback window or a recorded stall determination.
+   When Steward leaves feedback on your pull request, answer
+   inside 48 hours with a fix or a reply that addresses it;
+   silence past 48 hours lets Steward open the block to the
+   waitlist or to a competing pull request. Pull requests are
+   reviewed first in, first out once they pass the mechanical
+   gate (CI green, claim ID named, statement hash matching).
 ```

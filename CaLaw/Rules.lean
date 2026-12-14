@@ -883,6 +883,94 @@ structure BenefitClaimant where
       under Part II. Which Part II rules make it payable stays inside
       this status. -/
   applicantIsPersonOrAgencyToWhomChildBenefitWouldBePayable : Bool := false
+  /-- Calendar year of the month the cpp-survivor-death-entitlement
+      condition is about (a benefit month, a division, or a death).
+      `0` means unset, not year 0. -/
+  eventYear : Nat := 0
+  /-- Whole years of base contributions counted by s. 44(3)(b). -/
+  baseContributionYears : Nat := 0
+  /-- The contributor is dead. -/
+  contributorDeceased : Bool := false
+  /-- s. 42(1) "survivor". Marriage or common-law partnership at death
+      stays inside this status. -/
+  isSurvivor : Bool := false
+  /-- s. 42(1) "survivor with dependent children", including the
+      prescribed meaning of "wholly or substantially". -/
+  isSurvivorWithDependentChildren : Bool := false
+  /-- Had reached 35 at the contributor's death (s. 44(1)(d)(i)(B)(I)). -/
+  reached35AtContributorsDeath : Bool := false
+  /-- Was a survivor with dependent children at the contributor's death. -/
+  wasSurvivorWithDependentChildrenAtContributorsDeath : Bool := false
+  /-- s. 42(2) disability test (CPP-42-2). The severe-and-prolonged
+      criteria stay inside this status. -/
+  isDisabled : Bool := false
+  /-- Deemed, including under s. 44(3), to have made base contributions
+      for at least the minimum qualifying period. -/
+  baseContributionsForMinimumQualifyingPeriod : Bool := false
+  /-- s. 42(1) "orphan". -/
+  isOrphan : Bool := false
+  /-- s. 44(3)(a): at least one third of the contributory-period years,
+      excluding post-65 months at or under the basic exemption, and in
+      no case fewer than three years. The year arithmetic stays inside
+      this status. -/
+  meetsOneThirdMinimumQualifyingPeriod : Bool := false
+  /-- Minister is informed and satisfied of the conviction s. 44.1 names. -/
+  ministerInformedAndSatisfiedOfConviction : Bool := false
+  /-- Convicted of first or second degree murder or manslaughter of the
+      contributor. Criminal Code s. 231 and the manslaughter offence
+      stay inside this status (ss. 44.1(6) and (7)). -/
+  convictedOfMurderOrManslaughterOfContributor : Bool := false
+  /-- Would have been entitled to the death benefit under s. 71. -/
+  wouldHaveBeenEntitledToDeathBenefitUnder71 : Bool := false
+  /-- Received an adult sentence for that murder or manslaughter. -/
+  receivedAdultSentenceForThatOffence : Bool := false
+  claimingSurvivorsPension : Bool := false
+  claimingDeathBenefit : Bool := false
+  claimingOrphansBenefit : Bool := false
+  /-- s. 44.1(2): conviction reversed, charges withdrawn, or proceedings
+      stayed and not recommenced, and all appeal rights exhausted. -/
+  convictionReversedWithdrawnOrStayedAndAppealsExhausted : Bool := false
+  /-- s. 44.1(3): convicted outside Canada of an equivalent offence. -/
+  convictedOutsideCanadaOfEquivalentOffence : Bool := false
+  /-- s. 44.1(4): Minister is subsequently informed and satisfied. -/
+  ministerSubsequentlyInformedAndSatisfiedOfConviction : Bool := false
+  /-- Received a pension or benefit referred to in s. 44.1. -/
+  receivedPensionOrBenefitUnder44_1 : Bool := false
+  /-- s. 44.1(5): Minister is informed of the conviction, whenever that is. -/
+  ministerInformedOfConviction : Bool := false
+  convictedOfManslaughter : Bool := false
+  /-- Released on a probation order under Criminal Code s. 731(1)(a).
+      The prescribed conditions of the order stay inside this status. -/
+  releasedOnProbationUnder731_1_a : Bool := false
+  /-- A division of unadjusted pensionable earnings under s. 55.1(1)(b)
+      between the contributor and the individual. The credit-split
+      provisions are cpp-adjustments-admin. -/
+  divisionUnderParagraph55_1_1_b : Bool := false
+  /-- At the contributor's death, had cohabited in a new conjugal
+      relationship for a continuous period of at least one year. -/
+  cohabitedInNewConjugalRelationshipForAtLeastOneYearAtDeath : Bool := false
+  remarriedWhenNoSurvivorsPensionPayable : Bool := false
+  survivorsPensionBeingPaid : Bool := false
+  remarried : Bool := false
+  laterSpouseDiedAndPensionWouldBePayableOnApplication : Bool := false
+  survivorsPensionDiscontinuedUnder63_2 : Bool := false
+  marriageTerminatedOtherThanByDeath : Bool := false
+  discontinuedPensionAgainPayable : Bool := false
+  moreThanOneSurvivorsPensionWouldBePayableConcurrently : Bool := false
+  contributorDiedWithinOneYearAfterMarriage : Bool := false
+  /-- s. 63(7): the Minister is not satisfied the contributor could
+      expect to survive at least one year after the marriage. -/
+  ministerNotSatisfiedOfOneYearLifeExpectancy : Bool := false
+  /-- s. 63(7.1): the two cohabitation periods aggregate to at least one year. -/
+  aggregateCohabitationAtLeastOneYear : Bool := false
+  applicationUnder63_3PendingOn63_1ComingIntoForce : Bool := false
+  marriageTerminatedBefore63_1ComingIntoForce : Bool := false
+  survivorsPensionPayableUnder63_1 : Bool := false
+  remarriedAfter63_1ComingIntoForce : Bool := false
+  pensionWouldHaveBeenPayableButFor63_1 : Bool := false
+  pensionDiscontinuedUnder63_2Before63_1 : Bool := false
+  notPaidSurvivorsPensionWhen63_1ComesIntoForce : Bool := false
+  applicationUnder63_1_2Approved : Bool := false
   deriving DecidableEq, Repr
 
 /-- Named typed yes-or-no facts over `BenefitClaimant` (no string atoms).
@@ -925,6 +1013,51 @@ inductive BenefitFact where
   | disabledContributorsChildBenefitPayable
   | applicantIsDisabledContributorsChild
   | applicantIsPersonOrAgencyToWhomChildBenefitWouldBePayable
+  -- cpp-survivor-death-entitlement (claim #943). Additive only.
+  | contributorDeceased
+  | isSurvivor
+  | isSurvivorWithDependentChildren
+  | reached35AtContributorsDeath
+  | wasSurvivorWithDependentChildrenAtContributorsDeath
+  | isDisabled
+  | baseContributionsForMinimumQualifyingPeriod
+  | isOrphan
+  | meetsOneThirdMinimumQualifyingPeriod
+  | ministerInformedAndSatisfiedOfConviction
+  | convictedOfMurderOrManslaughterOfContributor
+  | wouldHaveBeenEntitledToDeathBenefitUnder71
+  | receivedAdultSentenceForThatOffence
+  | claimingSurvivorsPension
+  | claimingDeathBenefit
+  | claimingOrphansBenefit
+  | convictionReversedWithdrawnOrStayedAndAppealsExhausted
+  | convictedOutsideCanadaOfEquivalentOffence
+  | ministerSubsequentlyInformedAndSatisfiedOfConviction
+  | receivedPensionOrBenefitUnder44_1
+  | ministerInformedOfConviction
+  | convictedOfManslaughter
+  | releasedOnProbationUnder731_1_a
+  | divisionUnderParagraph55_1_1_b
+  | cohabitedInNewConjugalRelationshipForAtLeastOneYearAtDeath
+  | remarriedWhenNoSurvivorsPensionPayable
+  | survivorsPensionBeingPaid
+  | remarried
+  | laterSpouseDiedAndPensionWouldBePayableOnApplication
+  | survivorsPensionDiscontinuedUnder63_2
+  | marriageTerminatedOtherThanByDeath
+  | discontinuedPensionAgainPayable
+  | moreThanOneSurvivorsPensionWouldBePayableConcurrently
+  | contributorDiedWithinOneYearAfterMarriage
+  | ministerNotSatisfiedOfOneYearLifeExpectancy
+  | aggregateCohabitationAtLeastOneYear
+  | applicationUnder63_3PendingOn63_1ComingIntoForce
+  | marriageTerminatedBefore63_1ComingIntoForce
+  | survivorsPensionPayableUnder63_1
+  | remarriedAfter63_1ComingIntoForce
+  | pensionWouldHaveBeenPayableButFor63_1
+  | pensionDiscontinuedUnder63_2Before63_1
+  | notPaidSurvivorsPensionWhen63_1ComesIntoForce
+  | applicationUnder63_1_2Approved
   deriving DecidableEq, Repr
 
 /-- Whether a named federal-benefit fact holds of a `BenefitClaimant`. -/
@@ -966,6 +1099,67 @@ def benefitFactHolds (c : BenefitClaimant) : BenefitFact → Bool
   | .applicantIsDisabledContributorsChild => c.applicantIsDisabledContributorsChild
   | .applicantIsPersonOrAgencyToWhomChildBenefitWouldBePayable =>
       c.applicantIsPersonOrAgencyToWhomChildBenefitWouldBePayable
+  | .contributorDeceased => c.contributorDeceased
+  | .isSurvivor => c.isSurvivor
+  | .isSurvivorWithDependentChildren => c.isSurvivorWithDependentChildren
+  | .reached35AtContributorsDeath => c.reached35AtContributorsDeath
+  | .wasSurvivorWithDependentChildrenAtContributorsDeath =>
+      c.wasSurvivorWithDependentChildrenAtContributorsDeath
+  | .isDisabled => c.isDisabled
+  | .baseContributionsForMinimumQualifyingPeriod =>
+      c.baseContributionsForMinimumQualifyingPeriod
+  | .isOrphan => c.isOrphan
+  | .meetsOneThirdMinimumQualifyingPeriod => c.meetsOneThirdMinimumQualifyingPeriod
+  | .ministerInformedAndSatisfiedOfConviction =>
+      c.ministerInformedAndSatisfiedOfConviction
+  | .convictedOfMurderOrManslaughterOfContributor =>
+      c.convictedOfMurderOrManslaughterOfContributor
+  | .wouldHaveBeenEntitledToDeathBenefitUnder71 =>
+      c.wouldHaveBeenEntitledToDeathBenefitUnder71
+  | .receivedAdultSentenceForThatOffence => c.receivedAdultSentenceForThatOffence
+  | .claimingSurvivorsPension => c.claimingSurvivorsPension
+  | .claimingDeathBenefit => c.claimingDeathBenefit
+  | .claimingOrphansBenefit => c.claimingOrphansBenefit
+  | .convictionReversedWithdrawnOrStayedAndAppealsExhausted =>
+      c.convictionReversedWithdrawnOrStayedAndAppealsExhausted
+  | .convictedOutsideCanadaOfEquivalentOffence =>
+      c.convictedOutsideCanadaOfEquivalentOffence
+  | .ministerSubsequentlyInformedAndSatisfiedOfConviction =>
+      c.ministerSubsequentlyInformedAndSatisfiedOfConviction
+  | .receivedPensionOrBenefitUnder44_1 => c.receivedPensionOrBenefitUnder44_1
+  | .ministerInformedOfConviction => c.ministerInformedOfConviction
+  | .convictedOfManslaughter => c.convictedOfManslaughter
+  | .releasedOnProbationUnder731_1_a => c.releasedOnProbationUnder731_1_a
+  | .divisionUnderParagraph55_1_1_b => c.divisionUnderParagraph55_1_1_b
+  | .cohabitedInNewConjugalRelationshipForAtLeastOneYearAtDeath =>
+      c.cohabitedInNewConjugalRelationshipForAtLeastOneYearAtDeath
+  | .remarriedWhenNoSurvivorsPensionPayable => c.remarriedWhenNoSurvivorsPensionPayable
+  | .survivorsPensionBeingPaid => c.survivorsPensionBeingPaid
+  | .remarried => c.remarried
+  | .laterSpouseDiedAndPensionWouldBePayableOnApplication =>
+      c.laterSpouseDiedAndPensionWouldBePayableOnApplication
+  | .survivorsPensionDiscontinuedUnder63_2 => c.survivorsPensionDiscontinuedUnder63_2
+  | .marriageTerminatedOtherThanByDeath => c.marriageTerminatedOtherThanByDeath
+  | .discontinuedPensionAgainPayable => c.discontinuedPensionAgainPayable
+  | .moreThanOneSurvivorsPensionWouldBePayableConcurrently =>
+      c.moreThanOneSurvivorsPensionWouldBePayableConcurrently
+  | .contributorDiedWithinOneYearAfterMarriage =>
+      c.contributorDiedWithinOneYearAfterMarriage
+  | .ministerNotSatisfiedOfOneYearLifeExpectancy =>
+      c.ministerNotSatisfiedOfOneYearLifeExpectancy
+  | .aggregateCohabitationAtLeastOneYear => c.aggregateCohabitationAtLeastOneYear
+  | .applicationUnder63_3PendingOn63_1ComingIntoForce =>
+      c.applicationUnder63_3PendingOn63_1ComingIntoForce
+  | .marriageTerminatedBefore63_1ComingIntoForce =>
+      c.marriageTerminatedBefore63_1ComingIntoForce
+  | .survivorsPensionPayableUnder63_1 => c.survivorsPensionPayableUnder63_1
+  | .remarriedAfter63_1ComingIntoForce => c.remarriedAfter63_1ComingIntoForce
+  | .pensionWouldHaveBeenPayableButFor63_1 => c.pensionWouldHaveBeenPayableButFor63_1
+  | .pensionDiscontinuedUnder63_2Before63_1 =>
+      c.pensionDiscontinuedUnder63_2Before63_1
+  | .notPaidSurvivorsPensionWhen63_1ComesIntoForce =>
+      c.notPaidSurvivorsPensionWhen63_1ComesIntoForce
+  | .applicationUnder63_1_2Approved => c.applicationUnder63_1_2Approved
 
 /-- A typed condition over a `BenefitClaimant`, mirroring `Cond` for
     `Taxpayer`. No string atoms: leaves are typed `BenefitFact` values
@@ -987,6 +1181,15 @@ inductive BenefitCond where
   | daysAfterNoticeAtMost : Nat → BenefitCond
   | twoThirdsProvincesAndPopulationConsent : BenefitCond
   | deemedDisabledYearAtLeast : Nat → BenefitCond
+  /-- cpp-survivor-death-entitlement: `eventYear` is at least `n`.
+      An unset year (`0`) does not satisfy it. -/
+  | eventYearAtLeast : Nat → BenefitCond
+  /-- cpp-survivor-death-entitlement: `eventYear` is below `n`.
+      An unset year (`0`) does not satisfy it. -/
+  | eventYearBelow : Nat → BenefitCond
+  /-- cpp-survivor-death-entitlement: s. 44(3)(b) base-contribution
+      years are at least `n`. -/
+  | baseContributionYearsAtLeast : Nat → BenefitCond
   | and : BenefitCond → BenefitCond → BenefitCond
   | or : BenefitCond → BenefitCond → BenefitCond
   | not : BenefitCond → BenefitCond
@@ -1009,9 +1212,32 @@ def evalBenefitCond (c : BenefitClaimant) : BenefitCond → Bool
       0 < c.includedPopulation &&
       2 * c.includedPopulation ≤ 3 * c.consentingPopulation
   | .deemedDisabledYearAtLeast n => 0 < c.deemedDisabledYear && n ≤ c.deemedDisabledYear
+  | .eventYearAtLeast n => 0 < c.eventYear && n ≤ c.eventYear
+  | .eventYearBelow n => 0 < c.eventYear && c.eventYear < n
+  | .baseContributionYearsAtLeast n => n ≤ c.baseContributionYears
   | .and a b => evalBenefitCond c a && evalBenefitCond c b
   | .or a b => evalBenefitCond c a || evalBenefitCond c b
   | .not a => !evalBenefitCond c a
+set_option maxRecDepth 8192
+
+/-- A province of Canada, as a typed value. The property
+    slice (BIA s. 67(1)(b)) names the province where property
+    is situated and the province where the bankrupt resides
+    as two separate values of this type, so the two can
+    differ. -/
+inductive Province where
+  | alberta
+  | britishColumbia
+  | manitoba
+  | newBrunswick
+  | newfoundlandAndLabrador
+  | novaScotia
+  | ontario
+  | princeEdwardIsland
+  | quebec
+  | saskatchewan
+  deriving DecidableEq, Repr
+
 /-- One insolvency matter the surplus-income conditions are
     predicates over: the event that fixes the date of the
     bankruptcy, the amount asked about, and the acts and
@@ -1030,10 +1256,56 @@ def evalBenefitCond (c : BenefitClaimant) : BenefitCond → Bool
     the laws of Canada or of any prescribed jurisdiction.
     `monthsSinceDateOfBankruptcy` is whole months elapsed
     after the date of bankruptcy: 0 is that date, and n
-    is the expiry of n months. `monthsWhenOppositionFiled`
+    is the expiry of n months.     `monthsWhenOppositionFiled`
     and `monthsWhenSection68PaymentsRequired` are the
     month counts of those two acts. Month 0 on either is
-    the date of bankruptcy. -/
+    the date of bankruptcy.
+    The fields after `conditionalOrderProvidesFurtherDividendOrSum`
+    are the consumer-proposal slice (ss. 66.31 to 66.4).
+    They default, so a matter literal written for s. 68 or
+    for the discharge slice still elaborates.
+    `paymentsInDefault` counts payments whose amount is in
+    default. `monthsSinceAnyPaymentDefault` is whole months
+    after the day of a default on any payment: 0 is that
+    day. `daysSinceDeemedAnnulment` is whole days after the
+    day of the deemed annulment: 0 is that day.
+    `prescribedDaysAfterDeemedAnnulment` is the prescribed
+    number of days for the notice in s. 66.31(6), or 0 when
+    no number is prescribed and the statutory number in the
+    condition is used. `prescribedDaysForAutomaticRevival`
+    is the separate prescribed number for the revival period
+    in that subsection, or 0 when the statutory number is used.
+    The fields after `inspectorsHaveApprovedConsumerProposal`
+    are the property slice (ss. 67, 95 and 96, machinery
+    issue #885). They default, so a matter literal written
+    for an earlier slice still elaborates. `propertySitus`
+    and `debtorResidence` are the two provinces s. 67(1)(b)
+    names, kept apart: neither is read off the other, and
+    the applicable provincial exemption is its own fact
+    (`propertyExemptUnderApplicableProvincialLaw`), never
+    inferred from the two provinces matching.
+    `transferMonthsBeforeInitialBankruptcyEvent` is whole
+    months from a transfer to the date of the initial
+    bankruptcy event, counted up: a transfer on the day
+    exactly n months before that date counts n, and a
+    transfer one day earlier counts n + 1, so a period that
+    runs from n months before that date includes the first
+    day and excludes the day before it. A transfer that is
+    not before that date carries
+    `transferOnOrAfterInitialEventOnOrBeforeBankruptcy`
+    instead when it falls in the segment from that date to
+    the date of the bankruptcy. The two flags are separate
+    inputs; neither is computed from the other.
+    `contributionMonthsBeforeDateOfBankruptcy` is counted
+    the same way, from a contribution to the date of the
+    bankruptcy, with `contributionBeforeDateOfBankruptcy`
+    marking that the contribution is before that date at
+    all. `considerationValue` and `fairMarketValue` are
+    whole dollars, kept apart: what the debtor received
+    and what the property or services were worth.
+    Insolvency at the transfer, insolvency caused by the
+    transfer, and intent to defraud, defeat or delay a
+    creditor are three separate facts. -/
 structure InsolvencyMatter where
   daysAfterTrusteeInformedCreditor : Nat
   daysAfterThirtyDayPeriodEnds : Nat
@@ -1076,13 +1348,121 @@ structure InsolvencyMatter where
   orderGrantedOnConsentToJudgment : Bool := false
   termsConditionsOrJudgmentSatisfied : Bool := false
   conditionalOrderProvidesFurtherDividendOrSum : Bool := false
+  paymentsInDefault : Nat := 0
+  monthsSinceAnyPaymentDefault : Nat := 0
+  daysSinceDeemedAnnulment : Nat := 0
+  prescribedDaysAfterDeemedAnnulment : Nat := 0
+  prescribedDaysForAutomaticRevival : Nat := 0
+  consumerDebtorIsBankrupt : Bool := false
+  consumerProposalMadeByBankrupt : Bool := false
+  consumerProposalMade : Bool := false
+  consumerProposalFiled : Bool := false
+  consumerProposalApproved : Bool := false
+  consumerProposalDeemedApproved : Bool := false
+  consumerProposalWithdrawn : Bool := false
+  consumerProposalRefusedByCreditors : Bool := false
+  consumerProposalRefusedByCourt : Bool := false
+  consumerProposalAnnulled : Bool := false
+  consumerProposalDeemedAnnulled : Bool := false
+  consumerProposalRevived : Bool := false
+  consumerProposalFullyPerformed : Bool := false
+  consumerProposalProvidesOtherwise : Bool := false
+  amendmentPreviouslyFiled : Bool := false
+  amendmentWithdrawn : Bool := false
+  amendmentRefusedByCreditors : Bool := false
+  amendmentRefusedByCourt : Bool := false
+  administratorFilesAmendment : Bool := false
+  paymentsMonthlyOrMoreFrequent : Bool := false
+  courtPreviouslyOrderedOtherwise : Bool := false
+  courtOrderedOtherwise : Bool := false
+  administratorSentRevivalNotice : Bool := false
+  noticeOfObjectionFiledInPeriod : Bool := false
+  allProvedAcceptedClaimsPaidOrExtinguishedUnder178_2 : Bool := false
+  byReasonOnlyOfInsolvencyOrFiling : Bool := false
+  byReasonOnlyOfInsolvencyFilingOrPreFilingServicesOrMaterial : Bool := false
+  agreementIsLease : Bool := false
+  applicantIsPartyToAnAgreement : Bool := false
+  applicantIsPublicUtility : Bool := false
+  applicantSatisfiesCourtOperationWouldLikelyCauseSignificantFinancialHardship : Bool := false
+  contractIsEligibleFinancialContract : Bool := false
+  eligibleFinancialContractEnteredIntoBeforeFiling : Bool := false
+  eligibleFinancialContractTerminatedOnOrAfterFiling : Bool := false
+  actionInAccordanceWithContract : Bool := false
+  netTerminationValuesOwedByConsumerDebtor : Bool := false
+  wageAssignmentMadeBeforeFiling : Bool := false
+  wagesEarnedAfterFiling : Bool := false
+  assignmentExceedsAmountDueUnderProposal : Bool := false
+  consumerDebtorAgreesToAssignment : Bool := false
+  assignmentMadeUnder66_35_2 : Bool := false
+  assignmentNoticeServedOnPersonOwing : Bool := false
+  disciplineSoleGroundIsConsumerProposalFiling : Bool := false
+  refusedOrNeglectedCounsellingUnder66_13_2_b : Bool := false
+  thereAreInspectors : Bool := false
+  inspectorsHaveApprovedConsumerProposal : Bool := false
+  propertySitus : Option Province := none
+  debtorResidence : Option Province := none
+  personIsBankrupt : Bool := false
+  propertyHeldInTrustForAnotherPerson : Bool := false
+  propertyExemptUnderApplicableProvincialLaw : Bool := false
+  paymentIsGstCreditPayment : Bool := false
+  paymentMadeToBankruptInPrescribedCircumstances : Bool := false
+  paymentNotPropertyUnder67_1_a_or_b : Bool := false
+  paymentIsPrescribedEssentialNeedsPayment : Bool := false
+  propertyInRegisteredOrPrescribedPlan : Bool := false
+  propertyOfBankruptAtBankruptcyOrAcquiredBeforeDischarge : Bool := false
+  includesIncomeTaxRefundForYearOfBankruptcy : Bool := false
+  portionNotSubjectToOperationOfAct : Bool := false
+  bankruptIsJudgmentDebtorNamedInFoaeaGarnisheeSummons : Bool := false
+  moneyGarnishablePayableToBankruptUnderSummons : Bool := false
+  powerExercisableByBankruptForOwnBenefitOverProperty : Bool := false
+  statutoryProvisionDeemsPropertyHeldInTrustForHerMajesty : Bool := false
+  propertyWouldNotBeRegardedAsHeldInTrustAbsentDeemingProvision : Bool := false
+  amountsDeemedHeldInTrustUnderFederalProvisionOrQualifyingProvincialLaw : Bool := false
+  provincialLawImposesTaxSimilarToIncomeTaxActTax : Bool := false
+  amountsOfSameNatureAsIta227_4 : Bool := false
+  provinceProvidesComprehensivePensionPlan : Bool := false
+  provincialLawEstablishesProvincialPensionPlan : Bool := false
+  amountsOfSameNatureAsCpp23_3Or4 : Bool := false
+  actByInsolventPerson : Bool := false
+  actInFavourOfArmsLengthCreditorOrPersonInTrustForCreditor : Bool := false
+  actInFavourOfNonArmsLengthCreditorOrPersonInTrustForCreditor : Bool := false
+  actWithViewToGivingCreditorPreferenceOverAnother : Bool := false
+  actHasEffectOfGivingCreditorPreferenceOverAnother : Bool := false
+  actIsReferredToIn95_1_a : Bool := false
+  noEvidenceToContraryOnPreference : Bool := false
+  actIsMarginDepositOrEligibleFinancialContractCollateralTransfer : Bool := false
+  bodyActsAsIntermediaryForClearingMembersInSecuritiesTransactions : Bool := false
+  personInBusinessOfEffectingSecuritiesTransactions : Bool := false
+  personUsesClearingHouseAsIntermediary : Bool := false
+  personIsSuretyOrGuarantorForDebtDueToCreditor : Bool := false
+  paymentDepositOrTransferToClearingHouseUnderItsRules : Bool := false
+  depositToAssureOrFulfilClearingMemberObligationsInSecuritiesTransactions : Bool := false
+  trusteeAppliesUnderSection96 : Bool := false
+  transactionIsTransferAtUndervalue : Bool := false
+  transferMeets96_1_aOr96_1_b : Bool := false
+  partyDealtAtArmsLengthWithDebtor : Bool := false
+  debtorInsolventAtTimeOfTransfer : Bool := false
+  debtorRenderedInsolventByTransfer : Bool := false
+  debtorIntendedToDefraudDefeatOrDelayCreditor : Bool := false
+  personNotDealingAtArmsLengthWithPartyToTransfer : Bool := false
+  personReceivesOrCausesBenefitByReasonOfTransfer : Bool := false
+  transferMonthsBeforeInitialBankruptcyEvent : Nat := 0
+  transferBeforeInitialBankruptcyEvent : Bool := false
+  transferOnOrAfterInitialEventOnOrBeforeBankruptcy : Bool := false
+  contributionMonthsBeforeDateOfBankruptcy : Nat := 0
+  contributionBeforeDateOfBankruptcy : Bool := false
+  considerationValue : Nat := 0
+  fairMarketValue : Nat := 0
   deriving DecidableEq, Repr
 
 /-- A named yes-or-no fact about an insolvency matter.
     The first constructors are the surplus-income slice.
     The constructors from `individualBankrupt` on are the
-    discharge slice. A leaf is one of these constructors,
-    never a string. -/
+    discharge slice. The constructors from
+    `consumerDebtorIsBankrupt` on are the consumer-proposal
+    slice. The constructors from `personIsBankrupt` on are
+    the property slice (ss. 67, 95 and 96). A leaf is one
+    of these constructors, never a string. -/
 inductive InsolvencyFact where
   | bankruptcyOrderGranted
   | assignmentFiled
@@ -1119,6 +1499,97 @@ inductive InsolvencyFact where
   | orderGrantedOnConsentToJudgment
   | termsConditionsOrJudgmentSatisfied
   | conditionalOrderProvidesFurtherDividendOrSum
+  | consumerDebtorIsBankrupt
+  | consumerProposalMadeByBankrupt
+  | consumerProposalMade
+  | consumerProposalFiled
+  | consumerProposalApproved
+  | consumerProposalDeemedApproved
+  | consumerProposalWithdrawn
+  | consumerProposalRefusedByCreditors
+  | consumerProposalRefusedByCourt
+  | consumerProposalAnnulled
+  | consumerProposalDeemedAnnulled
+  | consumerProposalRevived
+  | consumerProposalFullyPerformed
+  | consumerProposalProvidesOtherwise
+  | amendmentPreviouslyFiled
+  | amendmentWithdrawn
+  | amendmentRefusedByCreditors
+  | amendmentRefusedByCourt
+  | administratorFilesAmendment
+  | paymentsMonthlyOrMoreFrequent
+  | courtPreviouslyOrderedOtherwise
+  | courtOrderedOtherwise
+  | administratorSentRevivalNotice
+  | noticeOfObjectionFiledInPeriod
+  | allProvedAcceptedClaimsPaidOrExtinguishedUnder178_2
+  | byReasonOnlyOfInsolvencyOrFiling
+  | byReasonOnlyOfInsolvencyFilingOrPreFilingServicesOrMaterial
+  | agreementIsLease
+  | applicantIsPartyToAnAgreement
+  | applicantIsPublicUtility
+  | applicantSatisfiesCourtOperationWouldLikelyCauseSignificantFinancialHardship
+  | contractIsEligibleFinancialContract
+  | eligibleFinancialContractEnteredIntoBeforeFiling
+  | eligibleFinancialContractTerminatedOnOrAfterFiling
+  | actionInAccordanceWithContract
+  | netTerminationValuesOwedByConsumerDebtor
+  | wageAssignmentMadeBeforeFiling
+  | wagesEarnedAfterFiling
+  | assignmentExceedsAmountDueUnderProposal
+  | consumerDebtorAgreesToAssignment
+  | assignmentMadeUnder66_35_2
+  | assignmentNoticeServedOnPersonOwing
+  | disciplineSoleGroundIsConsumerProposalFiling
+  | refusedOrNeglectedCounsellingUnder66_13_2_b
+  | thereAreInspectors
+  | inspectorsHaveApprovedConsumerProposal
+  | personIsBankrupt
+  | propertyHeldInTrustForAnotherPerson
+  | propertyExemptUnderApplicableProvincialLaw
+  | paymentIsGstCreditPayment
+  | paymentMadeToBankruptInPrescribedCircumstances
+  | paymentNotPropertyUnder67_1_a_or_b
+  | paymentIsPrescribedEssentialNeedsPayment
+  | propertyInRegisteredOrPrescribedPlan
+  | propertyOfBankruptAtBankruptcyOrAcquiredBeforeDischarge
+  | includesIncomeTaxRefundForYearOfBankruptcy
+  | portionNotSubjectToOperationOfAct
+  | bankruptIsJudgmentDebtorNamedInFoaeaGarnisheeSummons
+  | moneyGarnishablePayableToBankruptUnderSummons
+  | powerExercisableByBankruptForOwnBenefitOverProperty
+  | statutoryProvisionDeemsPropertyHeldInTrustForHerMajesty
+  | propertyWouldNotBeRegardedAsHeldInTrustAbsentDeemingProvision
+  | amountsDeemedHeldInTrustUnderFederalProvisionOrQualifyingProvincialLaw
+  | provincialLawImposesTaxSimilarToIncomeTaxActTax
+  | amountsOfSameNatureAsIta227_4
+  | provinceProvidesComprehensivePensionPlan
+  | provincialLawEstablishesProvincialPensionPlan
+  | amountsOfSameNatureAsCpp23_3Or4
+  | actByInsolventPerson
+  | actInFavourOfArmsLengthCreditorOrPersonInTrustForCreditor
+  | actInFavourOfNonArmsLengthCreditorOrPersonInTrustForCreditor
+  | actWithViewToGivingCreditorPreferenceOverAnother
+  | actHasEffectOfGivingCreditorPreferenceOverAnother
+  | actIsReferredToIn95_1_a
+  | noEvidenceToContraryOnPreference
+  | actIsMarginDepositOrEligibleFinancialContractCollateralTransfer
+  | bodyActsAsIntermediaryForClearingMembersInSecuritiesTransactions
+  | personInBusinessOfEffectingSecuritiesTransactions
+  | personUsesClearingHouseAsIntermediary
+  | personIsSuretyOrGuarantorForDebtDueToCreditor
+  | paymentDepositOrTransferToClearingHouseUnderItsRules
+  | depositToAssureOrFulfilClearingMemberObligationsInSecuritiesTransactions
+  | trusteeAppliesUnderSection96
+  | transactionIsTransferAtUndervalue
+  | transferMeets96_1_aOr96_1_b
+  | partyDealtAtArmsLengthWithDebtor
+  | debtorInsolventAtTimeOfTransfer
+  | debtorRenderedInsolventByTransfer
+  | debtorIntendedToDefraudDefeatOrDelayCreditor
+  | personNotDealingAtArmsLengthWithPartyToTransfer
+  | personReceivesOrCausesBenefitByReasonOfTransfer
   deriving DecidableEq, Repr
 
 /-- Whether a named insolvency fact holds of a matter. -/
@@ -1176,6 +1647,110 @@ def insolvencyFactHolds (m : InsolvencyMatter) : InsolvencyFact → Bool
       m.termsConditionsOrJudgmentSatisfied
   | .conditionalOrderProvidesFurtherDividendOrSum =>
       m.conditionalOrderProvidesFurtherDividendOrSum
+  | .consumerDebtorIsBankrupt => m.consumerDebtorIsBankrupt
+  | .consumerProposalMadeByBankrupt => m.consumerProposalMadeByBankrupt
+  | .consumerProposalMade => m.consumerProposalMade
+  | .consumerProposalFiled => m.consumerProposalFiled
+  | .consumerProposalApproved => m.consumerProposalApproved
+  | .consumerProposalDeemedApproved => m.consumerProposalDeemedApproved
+  | .consumerProposalWithdrawn => m.consumerProposalWithdrawn
+  | .consumerProposalRefusedByCreditors => m.consumerProposalRefusedByCreditors
+  | .consumerProposalRefusedByCourt => m.consumerProposalRefusedByCourt
+  | .consumerProposalAnnulled => m.consumerProposalAnnulled
+  | .consumerProposalDeemedAnnulled => m.consumerProposalDeemedAnnulled
+  | .consumerProposalRevived => m.consumerProposalRevived
+  | .consumerProposalFullyPerformed => m.consumerProposalFullyPerformed
+  | .consumerProposalProvidesOtherwise => m.consumerProposalProvidesOtherwise
+  | .amendmentPreviouslyFiled => m.amendmentPreviouslyFiled
+  | .amendmentWithdrawn => m.amendmentWithdrawn
+  | .amendmentRefusedByCreditors => m.amendmentRefusedByCreditors
+  | .amendmentRefusedByCourt => m.amendmentRefusedByCourt
+  | .administratorFilesAmendment => m.administratorFilesAmendment
+  | .paymentsMonthlyOrMoreFrequent => m.paymentsMonthlyOrMoreFrequent
+  | .courtPreviouslyOrderedOtherwise => m.courtPreviouslyOrderedOtherwise
+  | .courtOrderedOtherwise => m.courtOrderedOtherwise
+  | .administratorSentRevivalNotice => m.administratorSentRevivalNotice
+  | .noticeOfObjectionFiledInPeriod => m.noticeOfObjectionFiledInPeriod
+  | .allProvedAcceptedClaimsPaidOrExtinguishedUnder178_2 =>
+      m.allProvedAcceptedClaimsPaidOrExtinguishedUnder178_2
+  | .byReasonOnlyOfInsolvencyOrFiling =>
+      m.byReasonOnlyOfInsolvencyOrFiling
+  | .byReasonOnlyOfInsolvencyFilingOrPreFilingServicesOrMaterial =>
+      m.byReasonOnlyOfInsolvencyFilingOrPreFilingServicesOrMaterial
+  | .agreementIsLease => m.agreementIsLease
+  | .applicantIsPartyToAnAgreement => m.applicantIsPartyToAnAgreement
+  | .applicantIsPublicUtility => m.applicantIsPublicUtility
+  | .applicantSatisfiesCourtOperationWouldLikelyCauseSignificantFinancialHardship =>
+      m.applicantSatisfiesCourtOperationWouldLikelyCauseSignificantFinancialHardship
+  | .contractIsEligibleFinancialContract =>
+      m.contractIsEligibleFinancialContract
+  | .eligibleFinancialContractEnteredIntoBeforeFiling =>
+      m.eligibleFinancialContractEnteredIntoBeforeFiling
+  | .eligibleFinancialContractTerminatedOnOrAfterFiling =>
+      m.eligibleFinancialContractTerminatedOnOrAfterFiling
+  | .actionInAccordanceWithContract => m.actionInAccordanceWithContract
+  | .netTerminationValuesOwedByConsumerDebtor =>
+      m.netTerminationValuesOwedByConsumerDebtor
+  | .wageAssignmentMadeBeforeFiling => m.wageAssignmentMadeBeforeFiling
+  | .wagesEarnedAfterFiling => m.wagesEarnedAfterFiling
+  | .assignmentExceedsAmountDueUnderProposal =>
+      m.assignmentExceedsAmountDueUnderProposal
+  | .consumerDebtorAgreesToAssignment => m.consumerDebtorAgreesToAssignment
+  | .assignmentMadeUnder66_35_2 => m.assignmentMadeUnder66_35_2
+  | .assignmentNoticeServedOnPersonOwing =>
+      m.assignmentNoticeServedOnPersonOwing
+  | .disciplineSoleGroundIsConsumerProposalFiling =>
+      m.disciplineSoleGroundIsConsumerProposalFiling
+  | .refusedOrNeglectedCounsellingUnder66_13_2_b =>
+      m.refusedOrNeglectedCounsellingUnder66_13_2_b
+  | .thereAreInspectors => m.thereAreInspectors
+  | .inspectorsHaveApprovedConsumerProposal =>
+      m.inspectorsHaveApprovedConsumerProposal
+  | .personIsBankrupt => m.personIsBankrupt
+  | .propertyHeldInTrustForAnotherPerson => m.propertyHeldInTrustForAnotherPerson
+  | .propertyExemptUnderApplicableProvincialLaw => m.propertyExemptUnderApplicableProvincialLaw
+  | .paymentIsGstCreditPayment => m.paymentIsGstCreditPayment
+  | .paymentMadeToBankruptInPrescribedCircumstances => m.paymentMadeToBankruptInPrescribedCircumstances
+  | .paymentNotPropertyUnder67_1_a_or_b => m.paymentNotPropertyUnder67_1_a_or_b
+  | .paymentIsPrescribedEssentialNeedsPayment => m.paymentIsPrescribedEssentialNeedsPayment
+  | .propertyInRegisteredOrPrescribedPlan => m.propertyInRegisteredOrPrescribedPlan
+  | .propertyOfBankruptAtBankruptcyOrAcquiredBeforeDischarge => m.propertyOfBankruptAtBankruptcyOrAcquiredBeforeDischarge
+  | .includesIncomeTaxRefundForYearOfBankruptcy => m.includesIncomeTaxRefundForYearOfBankruptcy
+  | .portionNotSubjectToOperationOfAct => m.portionNotSubjectToOperationOfAct
+  | .bankruptIsJudgmentDebtorNamedInFoaeaGarnisheeSummons => m.bankruptIsJudgmentDebtorNamedInFoaeaGarnisheeSummons
+  | .moneyGarnishablePayableToBankruptUnderSummons => m.moneyGarnishablePayableToBankruptUnderSummons
+  | .powerExercisableByBankruptForOwnBenefitOverProperty => m.powerExercisableByBankruptForOwnBenefitOverProperty
+  | .statutoryProvisionDeemsPropertyHeldInTrustForHerMajesty => m.statutoryProvisionDeemsPropertyHeldInTrustForHerMajesty
+  | .propertyWouldNotBeRegardedAsHeldInTrustAbsentDeemingProvision => m.propertyWouldNotBeRegardedAsHeldInTrustAbsentDeemingProvision
+  | .amountsDeemedHeldInTrustUnderFederalProvisionOrQualifyingProvincialLaw => m.amountsDeemedHeldInTrustUnderFederalProvisionOrQualifyingProvincialLaw
+  | .provincialLawImposesTaxSimilarToIncomeTaxActTax => m.provincialLawImposesTaxSimilarToIncomeTaxActTax
+  | .amountsOfSameNatureAsIta227_4 => m.amountsOfSameNatureAsIta227_4
+  | .provinceProvidesComprehensivePensionPlan => m.provinceProvidesComprehensivePensionPlan
+  | .provincialLawEstablishesProvincialPensionPlan => m.provincialLawEstablishesProvincialPensionPlan
+  | .amountsOfSameNatureAsCpp23_3Or4 => m.amountsOfSameNatureAsCpp23_3Or4
+  | .actByInsolventPerson => m.actByInsolventPerson
+  | .actInFavourOfArmsLengthCreditorOrPersonInTrustForCreditor => m.actInFavourOfArmsLengthCreditorOrPersonInTrustForCreditor
+  | .actInFavourOfNonArmsLengthCreditorOrPersonInTrustForCreditor => m.actInFavourOfNonArmsLengthCreditorOrPersonInTrustForCreditor
+  | .actWithViewToGivingCreditorPreferenceOverAnother => m.actWithViewToGivingCreditorPreferenceOverAnother
+  | .actHasEffectOfGivingCreditorPreferenceOverAnother => m.actHasEffectOfGivingCreditorPreferenceOverAnother
+  | .actIsReferredToIn95_1_a => m.actIsReferredToIn95_1_a
+  | .noEvidenceToContraryOnPreference => m.noEvidenceToContraryOnPreference
+  | .actIsMarginDepositOrEligibleFinancialContractCollateralTransfer => m.actIsMarginDepositOrEligibleFinancialContractCollateralTransfer
+  | .bodyActsAsIntermediaryForClearingMembersInSecuritiesTransactions => m.bodyActsAsIntermediaryForClearingMembersInSecuritiesTransactions
+  | .personInBusinessOfEffectingSecuritiesTransactions => m.personInBusinessOfEffectingSecuritiesTransactions
+  | .personUsesClearingHouseAsIntermediary => m.personUsesClearingHouseAsIntermediary
+  | .personIsSuretyOrGuarantorForDebtDueToCreditor => m.personIsSuretyOrGuarantorForDebtDueToCreditor
+  | .paymentDepositOrTransferToClearingHouseUnderItsRules => m.paymentDepositOrTransferToClearingHouseUnderItsRules
+  | .depositToAssureOrFulfilClearingMemberObligationsInSecuritiesTransactions => m.depositToAssureOrFulfilClearingMemberObligationsInSecuritiesTransactions
+  | .trusteeAppliesUnderSection96 => m.trusteeAppliesUnderSection96
+  | .transactionIsTransferAtUndervalue => m.transactionIsTransferAtUndervalue
+  | .transferMeets96_1_aOr96_1_b => m.transferMeets96_1_aOr96_1_b
+  | .partyDealtAtArmsLengthWithDebtor => m.partyDealtAtArmsLengthWithDebtor
+  | .debtorInsolventAtTimeOfTransfer => m.debtorInsolventAtTimeOfTransfer
+  | .debtorRenderedInsolventByTransfer => m.debtorRenderedInsolventByTransfer
+  | .debtorIntendedToDefraudDefeatOrDelayCreditor => m.debtorIntendedToDefraudDefeatOrDelayCreditor
+  | .personNotDealingAtArmsLengthWithPartyToTransfer => m.personNotDealingAtArmsLengthWithPartyToTransfer
+  | .personReceivesOrCausesBenefitByReasonOfTransfer => m.personReceivesOrCausesBenefitByReasonOfTransfer
 
 /-- A typed insolvency condition. `withinDaysAfterTrusteeInformed n`
     holds when the act is on a day that is after the day the
@@ -1199,6 +1774,44 @@ def insolvencyFactHolds (m : InsolvencyMatter) : InsolvencyFact → Bool
     `oppositionFiledBeforeMonth n` holds when an opposition
     is recorded and its month count is strictly before n
     (`months < n`), which is "before the expiry of n months".
+    The consumer-proposal leaves sit beside those, and they
+    do not change them. `paymentsInDefaultAtLeast n` holds
+    when the count of payments in default is at least n
+    (`payments ≥ n`): three is the s. 66.31(1)(a) line, and
+    two is not. `monthsSinceAnyPaymentDefaultAtLeast n`
+    holds when at least n months have passed after the day
+    of a default on any payment (`months ≥ n`).
+    `withinDaysAfterDeemedAnnulment n` holds when the act
+    is on a day after the day of the deemed annulment and
+    at most the operative number of days after it
+    (`0 < days ≤ bound`). The bound is n unless a prescribed
+    number is recorded, in which case the prescribed number
+    replaces n. The day of the deemed annulment itself does
+    not count. `daysSinceDeemedAnnulmentAtLeast n` holds
+    when at least the operative number of days have passed
+    after that day (`days ≥ bound`): the bound is n unless
+    `prescribedDaysForAutomaticRevival` is positive, in
+    which case that number replaces n.
+    The property-slice leaves sit beside those, and they
+    do not change them. `propertySituatedInDebtorsResidenceProvince`
+    holds when a situs and a residence are both recorded
+    and they are the same province; it says nothing about
+    exemption, which is the separate fact
+    `propertyExemptUnderApplicableProvincialLaw`.
+    `transferWithinMonthsBeforeInitialEvent n` holds when
+    the transfer is in the segment from the date of the
+    initial bankruptcy event to the date of the bankruptcy,
+    or before that date by at most n of the counted months
+    (`months ≤ n`): n is the last month inside, and
+    n + 1 is outside. `transferMoreThanMonthsBeforeInitialEvent n`
+    holds when the transfer is before that date by more
+    than n counted months (`n < months`); the two together
+    carve out the years between the one-year and five-year
+    lines in s. 96(1)(b). `contributionWithinMonthsBeforeDateOfBankruptcy n`
+    is the same comparison counted to the date of the
+    bankruptcy. `considerationLessThanFairMarketValue`
+    holds when the consideration value is strictly below
+    the fair market value (`consideration < value`).
     There is no string atom. -/
 inductive InsolvencyCond where
   | fact : InsolvencyFact → InsolvencyCond
@@ -1209,6 +1822,15 @@ inductive InsolvencyCond where
   | oppositionFiledWithinMonths : Nat → InsolvencyCond
   | oppositionFiledBeforeMonth : Nat → InsolvencyCond
   | section68PaymentsRequiredWithinMonths : Nat → InsolvencyCond
+  | paymentsInDefaultAtLeast : Nat → InsolvencyCond
+  | monthsSinceAnyPaymentDefaultAtLeast : Nat → InsolvencyCond
+  | withinDaysAfterDeemedAnnulment : Nat → InsolvencyCond
+  | daysSinceDeemedAnnulmentAtLeast : Nat → InsolvencyCond
+  | propertySituatedInDebtorsResidenceProvince : InsolvencyCond
+  | transferWithinMonthsBeforeInitialEvent : Nat → InsolvencyCond
+  | transferMoreThanMonthsBeforeInitialEvent : Nat → InsolvencyCond
+  | contributionWithinMonthsBeforeDateOfBankruptcy : Nat → InsolvencyCond
+  | considerationLessThanFairMarketValue : InsolvencyCond
   | and : InsolvencyCond → InsolvencyCond → InsolvencyCond
   | or : InsolvencyCond → InsolvencyCond → InsolvencyCond
   | not : InsolvencyCond → InsolvencyCond
@@ -1237,9 +1859,142 @@ def evalInsolvencyCond (m : InsolvencyMatter) : InsolvencyCond → Bool
       insolvencyFactHolds m .bankruptIndividualRequiredToPayEstate
         && (0 < m.monthsWhenSection68PaymentsRequired)
         && (m.monthsWhenSection68PaymentsRequired ≤ n)
+  | .paymentsInDefaultAtLeast n => n ≤ m.paymentsInDefault
+  | .monthsSinceAnyPaymentDefaultAtLeast n =>
+      n ≤ m.monthsSinceAnyPaymentDefault
+  | .withinDaysAfterDeemedAnnulment n =>
+      let bound :=
+        if m.prescribedDaysAfterDeemedAnnulment == 0 then n
+        else m.prescribedDaysAfterDeemedAnnulment
+      (0 < m.daysSinceDeemedAnnulment) && (m.daysSinceDeemedAnnulment ≤ bound)
+  | .daysSinceDeemedAnnulmentAtLeast n =>
+      let bound :=
+        if m.prescribedDaysForAutomaticRevival == 0 then n
+        else m.prescribedDaysForAutomaticRevival
+      bound ≤ m.daysSinceDeemedAnnulment
+  | .propertySituatedInDebtorsResidenceProvince =>
+      match m.propertySitus, m.debtorResidence with
+      | some p, some q => p == q
+      | _, _ => false
+  | .transferWithinMonthsBeforeInitialEvent n =>
+      m.transferOnOrAfterInitialEventOnOrBeforeBankruptcy
+        || (m.transferBeforeInitialBankruptcyEvent
+          && (m.transferMonthsBeforeInitialBankruptcyEvent ≤ n))
+  | .transferMoreThanMonthsBeforeInitialEvent n =>
+      m.transferBeforeInitialBankruptcyEvent
+        && (n < m.transferMonthsBeforeInitialBankruptcyEvent)
+  | .contributionWithinMonthsBeforeDateOfBankruptcy n =>
+      m.contributionBeforeDateOfBankruptcy
+        && (m.contributionMonthsBeforeDateOfBankruptcy ≤ n)
+  | .considerationLessThanFairMarketValue =>
+      m.considerationValue < m.fairMarketValue
   | .and a b => evalInsolvencyCond m a && evalInsolvencyCond m b
   | .or a b => evalInsolvencyCond m a || evalInsolvencyCond m b
   | .not a => !evalInsolvencyCond m a
+
+/-- The use a proof of claim is put to, under the Bankruptcy and
+    Insolvency Act (B-3), ss. 108 and 124. A proof admitted for
+    voting is not, by that admission alone, a proved claim that
+    shares in a distribution. This is the narrow claim module
+    of machinery issue #884 for block bia-claims-priorities. -/
+inductive ProofUse where
+  | voting
+  | distribution
+  deriving DecidableEq, Repr
+
+/-- Who makes a proof of claim, under s. 124(3): the creditor
+    itself, or a person the creditor authorizes. -/
+inductive ProofActor where
+  | creditor
+  | authorizedRepresentative
+  deriving DecidableEq, Repr
+
+/-- One proof-of-claim situation, typed for ss. 108 and 124.
+    `representativeStatesAuthority` and
+    `representativeStatesMeansOfKnowledge` are the two things
+    s. 124(3) requires an authorized person to state; they are
+    separate fields because either one can be missing alone.
+    Every field defaults, so a case literal names only the
+    facts it sets. -/
+structure ClaimProofCase where
+  proofUse : ProofUse := .voting
+  proofActor : ProofActor := .creditor
+  chairInDoubtAboutAdmission : Bool := false
+  proofAdmitted : Bool := false
+  claimProved : Bool := false
+  proofDeliveredToTrustee : Bool := false
+  proofInPrescribedForm : Bool := false
+  representativeStatesAuthority : Bool := false
+  representativeStatesMeansOfKnowledge : Bool := false
+  proofContainsStatementOfAccount : Bool := false
+  proofSpecifiesVouchersOrEvidence : Bool := false
+  deriving DecidableEq, Repr
+
+/-- A typed proof-of-claim condition, for ss. 108 and 124.
+    `proofDeliveredInPrescribedForm` holds when the proof was
+    delivered to the trustee and is in the prescribed form
+    (s. 124(2)). `representativeInformationStated` holds only
+    for an authorized representative who states both the
+    authority and the means of knowledge (s. 124(3)); a direct
+    proof by the creditor does not carry that predicate.
+    `representativeRequirementMet` is the s. 124(3) rule
+    itself: it holds for a direct proof, and for a
+    representative proof only when the representative
+    information is stated. `proofEvidenceComplete` holds when
+    the proof contains or refers to a statement of account and
+    specifies the vouchers or other evidence (s. 124(4)).
+    `entitledToDistribution` holds only when the claim is
+    proved and the use is distribution (s. 124(1)): a proof
+    admitted only for voting does not satisfy it. There is no
+    string atom. -/
+inductive ClaimProofCond where
+  | useIsVoting
+  | useIsDistribution
+  | actorIsCreditor
+  | actorIsAuthorizedRepresentative
+  | chairInDoubtAboutAdmission
+  | proofAdmitted
+  | claimProved
+  | proofDeliveredInPrescribedForm
+  | representativeInformationStated
+  | representativeRequirementMet
+  | proofEvidenceComplete
+  | entitledToDistribution
+  | and : ClaimProofCond → ClaimProofCond → ClaimProofCond
+  | or : ClaimProofCond → ClaimProofCond → ClaimProofCond
+  | not : ClaimProofCond → ClaimProofCond
+  deriving DecidableEq, Repr
+
+/-- Evaluate a typed proof-of-claim condition against a case. -/
+def evalClaimProofCond (c : ClaimProofCase) : ClaimProofCond → Bool
+  | .useIsVoting => c.proofUse == .voting
+  | .useIsDistribution => c.proofUse == .distribution
+  | .actorIsCreditor => c.proofActor == .creditor
+  | .actorIsAuthorizedRepresentative =>
+      c.proofActor == .authorizedRepresentative
+  | .chairInDoubtAboutAdmission => c.chairInDoubtAboutAdmission
+  | .proofAdmitted => c.proofAdmitted
+  | .claimProved => c.claimProved
+  | .proofDeliveredInPrescribedForm =>
+      c.proofDeliveredToTrustee && c.proofInPrescribedForm
+  | .representativeInformationStated =>
+      c.proofActor == .authorizedRepresentative
+        && c.representativeStatesAuthority
+        && c.representativeStatesMeansOfKnowledge
+  | .representativeRequirementMet =>
+      (c.proofActor == .creditor)
+        || (c.proofActor == .authorizedRepresentative
+          && c.representativeStatesAuthority
+          && c.representativeStatesMeansOfKnowledge)
+  | .proofEvidenceComplete =>
+      c.proofContainsStatementOfAccount
+        && c.proofSpecifiesVouchersOrEvidence
+  | .entitledToDistribution =>
+      c.claimProved && c.proofUse == .distribution
+  | .and a b => evalClaimProofCond c a && evalClaimProofCond c b
+  | .or a b => evalClaimProofCond c a || evalClaimProofCond c b
+  | .not a => !evalClaimProofCond c a
+
 /-- Statutory loss or carryover class under s. 111(1) of the Income Tax Act (I-3.3). -/
 inductive LossKind where
   | nonCapitalLoss          -- s. 111(1)(a): 20 preceding / 3 following
@@ -2382,6 +3137,22 @@ inductive StudentStatus where
 /-- Designated rural or remote community professions eligible for student
     loan forgiveness under S-22.7 s. 9.2(1) paragraphs (a) through (m). -/
 inductive RuralProfession where
+  | familyPhysician
+  | nurse
+  | nursePractitioner
+  | earlyChildhoodEducator
+  | dentist
+  | dentalHygienist
+  | pharmacist
+  | midwife
+  | teacher
+  | socialWorker
+  | psychologist
+  | personalSupportWorker
+  | physiotherapist
+  | otherProfession
+  deriving DecidableEq, Repr
+
 /-- Terms whose definitions in the Canada Student Financial Assistance Act
     (`S-22.7`, s. 2(2)) are assigned by the regulations (`csfa-repayment`
     block's 19 encoded s. 2(2) regulatory-pointer definitions, plus
@@ -2406,7 +3177,7 @@ inductive CsfaRegDefinedTerm where
   | psychologist
   | personalSupportWorker
   | physiotherapist
-  | otherProfession
+  | underservedRuralOrRemoteCommunity
   deriving DecidableEq, Repr
 
 /-- Statutory category of a student loan under S-22.7: guaranteed/prescribed
@@ -2744,8 +3515,6 @@ def evalCapGainCond (c : CapGainCase) : CapGainCond → Bool
   | .and a b => evalCapGainCond c a && evalCapGainCond c b
   | .or a b => evalCapGainCond c a || evalCapGainCond c b
   | .not a => !evalCapGainCond c a
-  | underservedRuralOrRemoteCommunity
-  deriving DecidableEq, Repr
 
 /-- The 13 designated rural/remote professions eligible for Canada Student Loan
     forgiveness under S-22.7 s. 9.2(1)(a)–(m), plus `otherProfession` for
@@ -3460,6 +4229,13 @@ def evalEiPremCond (c : EiPremCase) : EiPremCond → Bool
   | .not a => !evalEiPremCond c a
 /-- Payment quarter start month (`YYYYMM` or quarter selector) for `oas-allowance`. -/
 inductive OasPaymentQuarter where
+  | april
+  | july
+  | october
+  | january
+  | unspecified
+  deriving DecidableEq, Repr
+
 /-- Payment quarter selector for `oas-gis` (`O-9` Part II, s. 2 adjustment quarters). -/
 inductive OasGisQuarter where
   | april
@@ -3476,13 +4252,6 @@ inductive OasAllowFact where
   | computedUnderIta
   | adjustedByS2IncomeParagraphs
   | paraCDeductionsLimitedToIncludedAmounts
-/-- Atomic legal facts for the Old Age Security Act (`O-9`) Part II
-    Guaranteed Income Supplement block (`oas-gis`, ss. 2, 2.1, 10–18.2). -/
-inductive OasGisFact where
-  | cohabitingInConjugalRelationship
-  | singleCombinedAmountAcrossAllEmployments
-  | itaS121AndS126_7InputsSupplied
-  | computedUnderItaWithS2Adjustments
   | isSpeciallyQualifiedIndividual
   | pensionOrAllowancePayableByMarch1996
   | pensionOrAllowancePayableByJan2001
@@ -3583,98 +4352,17 @@ inductive OasGisFact where
   | s14AndS15InfoAlreadySubmittedForPartIISupp
   deriving DecidableEq, Repr
 
-/-- Typed case record for evaluating Old Age Security Act (`O-9`) Part III
-    conditions (`oas-allowance`, ss. 2, 19–26).
-    - `cohabitationMonths`: continuous conjugal cohabitation in months (s. 2: `≥ 12`).
-    - `paymentQuarter`: quarter selector for s. 2 first/second adjustment quarters.
-    - `yyyymm`: benefit month encoded as `YYYYMM` (zero-guarded `≥ 190001` on `<` checks).
-    - `paymentQuarterStartYyyymm`: payment quarter start month as `YYYYMM`.
-    - `separationYyyymmdd`: separation start date as `YYYYMMDD` (s. 19(1): `> 19990630`).
-    - `monthsSinceSeparation`: months before payment month (s. 19(1): `≤ 3`).
-    - `ageYears`: applicant age in whole years (ss. 19(1)(b), 21(1)(a): `60 ≤ age < 65`; s. 21(8): `≥ 65`).
-    - `canadaResYearsAfter18`: aggregate residence years in Canada after age 18 (`< 10`, `≥ 10`, `≥ 20`).
-    - `monthsBeforeAppOrWaiver`: months before application receipt/deemed/waiver month (`> 11`).
-    - `consecutiveAbsenceMonthsPrior`: consecutive months outside Canada before benefit month (`≥ 6`).
-    - `prisonSentenceDays`: provincial prison sentence length in days (`> 90`).
-    - `becameSurvivorYyyymmdd`: date person became survivor as `YYYYMMDD` (zero-guarded `< 19980101`).
-    - `monthlyIncomeCents` / `incomeThresholdCents`: monthly (joint or survivor) income and
-      rounded 4/3 pension-equivalent threshold in cents (ss. 22(3)/(4)). -/
-structure OasAllowCase where
-  cohabitationMonths : Nat := 0
-  paymentQuarter : OasPaymentQuarter := .unspecified
-  yyyymm : Nat := 0
-  paymentQuarterStartYyyymm : Nat := 0
-  separationYyyymmdd : Nat := 0
-  monthsSinceSeparation : Nat := 0
-  ageYears : Nat := 0
-  canadaResYearsAfter18 : Nat := 0
-  monthsBeforeAppOrWaiver : Nat := 0
-  consecutiveAbsenceMonthsPrior : Nat := 0
-  prisonSentenceDays : Nat := 0
-  becameSurvivorYyyymmdd : Nat := 0
-  monthlyIncomeCents : Nat := 0
-  incomeThresholdCents : Nat := 0
-  facts : List OasAllowFact := []
-  deriving DecidableEq, Repr
-
-/-- Whether an atomic OAS Part III fact holds for a case. -/
-def oasAllowFactHolds (c : OasAllowCase) (f : OasAllowFact) : Bool :=
-  c.facts.contains f
-
-/-- Typed condition language for Old Age Security Act (`O-9`) Part III
-    (`oas-allowance`, ss. 2, 19–26). Each rule's `oasAllowCond` evaluates to
-    `true` when that rule's operative legal effect is triggered. -/
-inductive OasAllowCond where
-  | hasFact : OasAllowFact → OasAllowCond
-  | cohabitationMonthsAtLeast : Nat → OasAllowCond
-  | paymentQuarterIsSpecified : OasAllowCond
-  | yyyymmAfter : Nat → OasAllowCond
-  | yyyymmBefore : Nat → OasAllowCond
-  | paymentQuarterStartEq : Nat → OasAllowCond
-  | paymentQuarterStartAfter : Nat → OasAllowCond
-  | separationDateAfter : Nat → OasAllowCond
-  | monthsSinceSeparationAtMost : Nat → OasAllowCond
-  | ageInRange : Nat → Nat → OasAllowCond
-  | ageAtLeast : Nat → OasAllowCond
-  | canadaResYearsBelow : Nat → OasAllowCond
-  | canadaResYearsAtLeast : Nat → OasAllowCond
-  | monthsBeforeAppOrWaiverAbove : Nat → OasAllowCond
-  | consecutiveAbsenceMonthsAtLeast : Nat → OasAllowCond
-  | prisonSentenceDaysAbove : Nat → OasAllowCond
-  | becameSurvivorDateBefore : Nat → OasAllowCond
-  | monthlyIncomeIsZero : OasAllowCond
-  | monthlyIncomePositiveAtMostThreshold : OasAllowCond
-  | monthlyIncomeAboveThreshold : OasAllowCond
-  | and : OasAllowCond → OasAllowCond → OasAllowCond
-  | or : OasAllowCond → OasAllowCond → OasAllowCond
-  | not : OasAllowCond → OasAllowCond
-  deriving DecidableEq, Repr
-
-/-- Evaluate a typed OAS Part III condition against a case. -/
-def evalOasAllowCond (c : OasAllowCase) : OasAllowCond → Bool
-  | .hasFact f => oasAllowFactHolds c f
-  | .cohabitationMonthsAtLeast n => n ≤ c.cohabitationMonths
-  | .paymentQuarterIsSpecified => c.paymentQuarter != .unspecified
-  | .yyyymmAfter ym => ym < c.yyyymm
-  | .yyyymmBefore ym => 190001 ≤ c.yyyymm && c.yyyymm < ym
-  | .paymentQuarterStartEq ym => c.paymentQuarterStartYyyymm == ym
-  | .paymentQuarterStartAfter ym => ym < c.paymentQuarterStartYyyymm
-  | .separationDateAfter ymd => ymd < c.separationYyyymmdd
-  | .monthsSinceSeparationAtMost n => c.monthsSinceSeparation ≤ n
-  | .ageInRange lo hi => lo ≤ c.ageYears && c.ageYears < hi
-  | .ageAtLeast n => n ≤ c.ageYears
-  | .canadaResYearsBelow n => c.canadaResYearsAfter18 < n
-  | .canadaResYearsAtLeast n => n ≤ c.canadaResYearsAfter18
-  | .monthsBeforeAppOrWaiverAbove n => n < c.monthsBeforeAppOrWaiver
-  | .consecutiveAbsenceMonthsAtLeast n => n ≤ c.consecutiveAbsenceMonthsPrior
-  | .prisonSentenceDaysAbove n => n < c.prisonSentenceDays
-  | .becameSurvivorDateBefore ymd => 19000101 ≤ c.becameSurvivorYyyymmdd && c.becameSurvivorYyyymmdd < ymd
-  | .monthlyIncomeIsZero => c.monthlyIncomeCents == 0
-  | .monthlyIncomePositiveAtMostThreshold => 0 < c.monthlyIncomeCents && c.monthlyIncomeCents ≤ c.incomeThresholdCents
-  | .monthlyIncomeAboveThreshold => c.incomeThresholdCents < c.monthlyIncomeCents
-  | .and a b => evalOasAllowCond c a && evalOasAllowCond c b
-  | .or a b => evalOasAllowCond c a || evalOasAllowCond c b
-  | .not a => !evalOasAllowCond c a
+/-- Atomic legal facts for the Old Age Security Act (`O-9`) Part II
+    Guaranteed Income Supplement block (`oas-gis`, ss. 2, 2.1, 10–18.2). -/
+inductive OasGisFact where
+  | cohabitingInConjugalRelationship
+  | singleCombinedAmountAcrossAllEmployments
+  | itaS121AndS126_7InputsSupplied
+  | computedUnderItaWithS2Adjustments
+  | isSpeciallyQualifiedIndividual
+  | pensionOrAllowancePayableByMarch1996
+  | pensionOrAllowancePayableByJan2001
+  | residedInCanadaAsCitizenOrPrBefore19960307
   | calculatedUnderS7
   | increasedUnderS7_1Deferral
   | recipientIsPensioner
@@ -3770,6 +4458,99 @@ def evalOasAllowCond (c : OasAllowCase) : OasAllowCond → Bool
   | supplementAndAllowanceRepaidWithinPrescribedTime
   deriving DecidableEq, Repr
 
+/-- Typed case record for evaluating Old Age Security Act (`O-9`) Part III
+    conditions (`oas-allowance`, ss. 2, 19–26).
+    - `cohabitationMonths`: continuous conjugal cohabitation in months (s. 2: `≥ 12`).
+    - `paymentQuarter`: quarter selector for s. 2 first/second adjustment quarters.
+    - `yyyymm`: benefit month encoded as `YYYYMM` (zero-guarded `≥ 190001` on `<` checks).
+    - `paymentQuarterStartYyyymm`: payment quarter start month as `YYYYMM`.
+    - `separationYyyymmdd`: separation start date as `YYYYMMDD` (s. 19(1): `> 19990630`).
+    - `monthsSinceSeparation`: months before payment month (s. 19(1): `≤ 3`).
+    - `ageYears`: applicant age in whole years (ss. 19(1)(b), 21(1)(a): `60 ≤ age < 65`; s. 21(8): `≥ 65`).
+    - `canadaResYearsAfter18`: aggregate residence years in Canada after age 18 (`< 10`, `≥ 10`, `≥ 20`).
+    - `monthsBeforeAppOrWaiver`: months before application receipt/deemed/waiver month (`> 11`).
+    - `consecutiveAbsenceMonthsPrior`: consecutive months outside Canada before benefit month (`≥ 6`).
+    - `prisonSentenceDays`: provincial prison sentence length in days (`> 90`).
+    - `becameSurvivorYyyymmdd`: date person became survivor as `YYYYMMDD` (zero-guarded `< 19980101`).
+    - `monthlyIncomeCents` / `incomeThresholdCents`: monthly (joint or survivor) income and
+      rounded 4/3 pension-equivalent threshold in cents (ss. 22(3)/(4)). -/
+structure OasAllowCase where
+  cohabitationMonths : Nat := 0
+  paymentQuarter : OasPaymentQuarter := .unspecified
+  yyyymm : Nat := 0
+  paymentQuarterStartYyyymm : Nat := 0
+  separationYyyymmdd : Nat := 0
+  monthsSinceSeparation : Nat := 0
+  ageYears : Nat := 0
+  canadaResYearsAfter18 : Nat := 0
+  monthsBeforeAppOrWaiver : Nat := 0
+  consecutiveAbsenceMonthsPrior : Nat := 0
+  prisonSentenceDays : Nat := 0
+  becameSurvivorYyyymmdd : Nat := 0
+  monthlyIncomeCents : Nat := 0
+  incomeThresholdCents : Nat := 0
+  facts : List OasAllowFact := []
+  deriving DecidableEq, Repr
+
+/-- Whether an atomic OAS Part III fact holds for a case. -/
+def oasAllowFactHolds (c : OasAllowCase) (f : OasAllowFact) : Bool :=
+  c.facts.contains f
+
+/-- Typed condition language for Old Age Security Act (`O-9`) Part III
+    (`oas-allowance`, ss. 2, 19–26). Each rule's `oasAllowCond` evaluates to
+    `true` when that rule's operative legal effect is triggered. -/
+inductive OasAllowCond where
+  | hasFact : OasAllowFact → OasAllowCond
+  | cohabitationMonthsAtLeast : Nat → OasAllowCond
+  | paymentQuarterIsSpecified : OasAllowCond
+  | yyyymmAfter : Nat → OasAllowCond
+  | yyyymmBefore : Nat → OasAllowCond
+  | paymentQuarterStartEq : Nat → OasAllowCond
+  | paymentQuarterStartAfter : Nat → OasAllowCond
+  | separationDateAfter : Nat → OasAllowCond
+  | monthsSinceSeparationAtMost : Nat → OasAllowCond
+  | ageInRange : Nat → Nat → OasAllowCond
+  | ageAtLeast : Nat → OasAllowCond
+  | canadaResYearsBelow : Nat → OasAllowCond
+  | canadaResYearsAtLeast : Nat → OasAllowCond
+  | monthsBeforeAppOrWaiverAbove : Nat → OasAllowCond
+  | consecutiveAbsenceMonthsAtLeast : Nat → OasAllowCond
+  | prisonSentenceDaysAbove : Nat → OasAllowCond
+  | becameSurvivorDateBefore : Nat → OasAllowCond
+  | monthlyIncomeIsZero : OasAllowCond
+  | monthlyIncomePositiveAtMostThreshold : OasAllowCond
+  | monthlyIncomeAboveThreshold : OasAllowCond
+  | and : OasAllowCond → OasAllowCond → OasAllowCond
+  | or : OasAllowCond → OasAllowCond → OasAllowCond
+  | not : OasAllowCond → OasAllowCond
+  deriving DecidableEq, Repr
+
+/-- Evaluate a typed OAS Part III condition against a case. -/
+def evalOasAllowCond (c : OasAllowCase) : OasAllowCond → Bool
+  | .hasFact f => oasAllowFactHolds c f
+  | .cohabitationMonthsAtLeast n => n ≤ c.cohabitationMonths
+  | .paymentQuarterIsSpecified => c.paymentQuarter != .unspecified
+  | .yyyymmAfter ym => ym < c.yyyymm
+  | .yyyymmBefore ym => 190001 ≤ c.yyyymm && c.yyyymm < ym
+  | .paymentQuarterStartEq ym => c.paymentQuarterStartYyyymm == ym
+  | .paymentQuarterStartAfter ym => ym < c.paymentQuarterStartYyyymm
+  | .separationDateAfter ymd => ymd < c.separationYyyymmdd
+  | .monthsSinceSeparationAtMost n => c.monthsSinceSeparation ≤ n
+  | .ageInRange lo hi => lo ≤ c.ageYears && c.ageYears < hi
+  | .ageAtLeast n => n ≤ c.ageYears
+  | .canadaResYearsBelow n => c.canadaResYearsAfter18 < n
+  | .canadaResYearsAtLeast n => n ≤ c.canadaResYearsAfter18
+  | .monthsBeforeAppOrWaiverAbove n => n < c.monthsBeforeAppOrWaiver
+  | .consecutiveAbsenceMonthsAtLeast n => n ≤ c.consecutiveAbsenceMonthsPrior
+  | .prisonSentenceDaysAbove n => n < c.prisonSentenceDays
+  | .becameSurvivorDateBefore ymd => 19000101 ≤ c.becameSurvivorYyyymmdd && c.becameSurvivorYyyymmdd < ymd
+  | .monthlyIncomeIsZero => c.monthlyIncomeCents == 0
+  | .monthlyIncomePositiveAtMostThreshold => 0 < c.monthlyIncomeCents && c.monthlyIncomeCents ≤ c.incomeThresholdCents
+  | .monthlyIncomeAboveThreshold => c.incomeThresholdCents < c.monthlyIncomeCents
+  | .and a b => evalOasAllowCond c a && evalOasAllowCond c b
+  | .or a b => evalOasAllowCond c a || evalOasAllowCond c b
+  | .not a => !evalOasAllowCond c a
+
 /-- Typed case record for evaluating Old Age Security Act (`O-9`) Part II
     Guaranteed Income Supplement conditions (`oas-gis`, ss. 2, 2.1, 10–18.2).
     - `cohabitationMonths`: continuous conjugal cohabitation in months (s. 2: `≥ 12`).
@@ -3833,6 +4614,8 @@ inductive OasGisCond where
   | separationMonthsAtLeast : Nat → OasGisCond
   | separationMonthsAbove : Nat → OasGisCond
   | actualIncomeDiffersFromShown : OasGisCond
+  | actualIncomeAboveShown : OasGisCond
+  | shownIncomeAboveActual : OasGisCond
   | and : OasGisCond → OasGisCond → OasGisCond
   | or : OasGisCond → OasGisCond → OasGisCond
   | not : OasGisCond → OasGisCond
@@ -3860,9 +4643,12 @@ def evalOasGisCond (c : OasGisCase) : OasGisCond → Bool
   | .separationMonthsAtLeast n => n ≤ c.separationMonths
   | .separationMonthsAbove n => n < c.separationMonths
   | .actualIncomeDiffersFromShown => c.actualIncomeCents != c.shownIncomeCents
+  | .actualIncomeAboveShown => c.shownIncomeCents < c.actualIncomeCents
+  | .shownIncomeAboveActual => c.actualIncomeCents < c.shownIncomeCents
   | .and a b => evalOasGisCond c a && evalOasGisCond c b
   | .or a b => evalOasGisCond c a || evalOasGisCond c b
   | .not a => !evalOasGisCond c a
+
 /-- Atomic statutory facts for `eta-charging-place-of-supply` (Excise Tax Act,
     `E-15`, Part IX ss. 123, 142-144.1, 165-168, 221, Schedules VIII & IX). -/
 inductive EtaPosFact where
@@ -4316,6 +5102,3566 @@ def evalItaAaCond (c : ItaAaCase) : ItaAaCond → Bool
   | .and a b => evalItaAaCond c a && evalItaAaCond c b
   | .or a b => evalItaAaCond c a || evalItaAaCond c b
   | .not a => !evalItaAaCond c a
+/-- Atomic statutory facts for `ita-partnerships-trusts` (Income Tax Act,
+    `I-3.3`, Subdivision J Partnerships & Subdivision K Trusts, ss. 96-108). -/
+inductive ItaPtFact where
+  | taxpayerIsPartner
+  | taxpayerCeasedToBePartnerInFiscalPeriod
+  | principalActivityBusinessInCanada
+  | membersAgreedToAllocateShare
+  | retiringPartnerOfThisPartnership
+  | retiringPartnerOfPredecessorWithAllocationAgreement
+  | recipientIsRetiringPartnerSpouseEstateHeirsOrS96_1_3Person
+  | isSiftPartnershipLiableUnderPartIX1
+  | hasS96_1_1IncomeShareRight
+  | disposesOfRightInTaxationYear
+  | amountIncludedUnderS96_1_1OrS96_1_2
+  | hasS96_1_1RightAtDeath
+  | partnershipCarriesOnBusinessInCanada
+  | deemedMemberUnderS96_1_1a
+  | fiscalPeriodEndsInTaxationYear
+  | fractionCCannotBeDetermined
+  | fiscalPeriodEndedBeforeOrIncludes2000TransitionDates
+  | periodEndedOrBeganBefore20000228
+  | periodBeganIn20000228To20001017
+  | deemedFractionIsThreeFourths
+  | deemedFractionIsTwoThirds
+  | deemedFractionIsOneHalf
+  | individualTransferredOrLentPropertyToPerson
+  | propertyOrSubstitutedPropertyIsPartnershipInterest
+  | personWasSpecifiedMemberInFiscalPeriod
+  | isLimitedPartnerInYear
+  | taxpayerIsPartnership
+  | lossFromNonFarmingBusinessOrProperty
+  | isLimitedPartnerAtParticularTime
+  | acquiredInterestFromNonPartnershipTransferor
+  | isExemptPartnershipInterestS96_2_5
+  | appliesAtTimeOrWithin3YearsAfter
+  | liabilityLimitedByGoverningLaw
+  | llpShieldOnlyForOthersFault
+  | entitledToS96_2_2dBenefit
+  | existenceReasonLimitingLiabilityNotEffectiveBusiness
+  | dispositionArrangementToAvoidS96_2_4
+  | isPrescribedPartnershipInterest
+  | activeBusinessOrRentalSinceBefore19860226
+  | substantialPost19860225CapitalOrDebtIncrease
+  | meetsS96_2_5SafeHarbourAToC
+  | amountOwingRepaid
+  | partOfSeriesOfLoansAndRepayments
+  | taxpayerContributedCapitalToPartnership
+  | partnershipOrNonArmsLengthMakesLoanOrRepaysCapital
+  | isEnumeratedPartnershipElectionS96_3
+  | executedOnBehalfOfAllFiscalPeriodMembers
+  | taxpayerHasAuthorityToActForPartnership
+  | isS97_2OrS98_3Election
+  | madeByS96_4Deadline
+  | madeInPrescribedForm
+  | penaltyEstimatePaidWhenMade
+  | ministerConsidersJustAndEquitable
+  | isAmendmentOfS97_2Election
+  | isLateOrAmendedS97_2ElectionUnderS96_5Or5_1
+  | isLateS98_3ElectionUnderS96_5Or5_1
+  | penaltyAssessedUnderS96_7
+  | canadianResidentBecomesPartnerOrMemberBecomesResident
+  | noMemberResidentInCanadaImmediatelyBefore
+  | mainReasonPartnerResidentInCanadaIsAvoidS96_8
+  | upperTierPartnershipIsMemberOfLowerTierPartnership
+  | transferorIsPartnerImmediatelyAfter
+  | isCapitalOrResourcePropertyOrInventory
+  | isExcludedS10_1EligibleDerivative
+  | isCanadianPartnershipImmediatelyAfter
+  | allMembersJointlyElectTimelyS96_4
+  | validS97_2ElectionApplies
+  | seriesIncludesControlAcqWindUpAnd88_1dBump
+  | dispositionAfterSubsidiaryControlAcquisition
+  | propertyIs88_1dClauseAToCOrHoldingPartnership
+  | subsidiaryIsOrHoldsInterestInTaxpayer
+  | isDepreciableProperty
+  | capitalCostExceedsProceedsOfDisposition
+  | transferorIsIndividual
+  | costIncludedInS8_1rOrSToolDeduction
+  | partnershipWouldCeaseToExist
+  | allPropertyNotYetDistributed
+  | partnershipContinuedUnderS98_1
+  | atEndOfPartnershipFiscalPeriod
+  | s53_2DeductionsExceedCostPlusS53_1Additions
+  | acquiringTaxpayerWasPartnerImmediatelyBefore
+  | canadianPartnershipCeasesToExist
+  | allPropertyDistributedToFormerMembersEqually
+  | s98_5Applies
+  | s85_3Applies
+  | isNonDepreciableCapitalProperty
+  | s98_3RolloverApplies
+  | s98_5RolloverApplies
+  | singleFormerMemberCarriesOnBusinessAlone
+  | proprietorContinuesUsingReceivedPartnershipProperty
+  | allPropertyTransferredToSuccessorCanadianPartnership
+  | newPartnershipOnlyHasPredecessorMembers
+  | isRightOtherThanS96_1_1IncomeShare
+  | holdsResidualInterestUnderS98_1
+  | originalPartnershipCeasedOrWouldHaveButForS98_1
+  | taxpayerHeldS98_1_1aRightsAtTime
+  | otherPartnershipMembersAgreeToSatisfyRights
+  | acquisitionByVirtueOfIndividualDeath
+  | s98_1AppliedImmediatelyBeforeDeath
+  | taxpayerIsIndividual
+  | s249_1_4AppliesToPartnership
+  | isS99_2Election
+  | individualResidentInCanadaAtDeemedEnd
+  | individualElectsItarMultiFiscalPeriod
+  | taxpayerDisposesOfPartnershipInterest
+  | interestAcquiredByS100_1_1aToD
+  | s100_1_2DeMinimisApplies
+  | s100_1_3CanadianPeExceptionApplies
+  | acquirerIsS149TaxExempt
+  | acquirerIsNonResident
+  | acquirerIsS100_1_1cLookThroughPartnership
+  | acquirerIsS100_1_1dLookThroughNonMftTrust
+  | acquirerIsDiscretionaryTrust
+  | propertyUsedInCanadianPeBeforeAndAfter
+  | purposeOfDilutionOrAlterationIsAvoidS100_1
+  | sameSeriesIncludesS100_1_1aToDAcquisitionOrAlteration
+  | triggeredByS100_1_4
+  | interestPassesToNewCorpOnAmalgamationOrMerger
+  | predecessorRelatedToNewCorp
+  | propertyWasPartnershipInterestBeforeDeath
+  | taxpayerIsOrBecomesPartner
+  | partnershipHoldsCorporateShareDirectlyOrIndirectly
+  | previouslyDisposedInterestOrAcquiredS100_3Right
+  | paymentMadeAfterPriorDispositionOrAcquisition
+  | amountWouldBeS53_1eIvContribution
+  | paidPursuantToLegalObligation
+  | partnerAtEndOfFarmlandDispositionYear
+  | lossNotDeductibleUnderS31
+  | lossNotDeductedInThatOrPrecedingYear
+  | withinS101cAndDCaps
+  | membersAgreedToShareInSpecifiedProportion
+  | principalReasonIsTaxReductionOrPostponement
+  | nonArmsLengthPartnersAgreedToShare
+  | agreedShareIsNotReasonable
+  | trustOrEstateReferenceApplies
+  | isBareTrustAgentForAllBeneficiaries
+  | isExceptionProvisionForBareTrust
+  | isS108_1ParaAToE1Trust
+  | beneficiallyInterestedSolelyViaS104_1_1aToE
+  | isTrustForS104_4
+  | isNonExemptNonDepreciableCapPropOrInventoryLand
+  | isPost1971SpousalOrClpTrust
+  | isAlterEgoTrustPost1999
+  | electedOutOfAlterEgoInFirstReturn
+  | isJointSpousalOrClpTrustPost1999
+  | isQualifyingPre1972SpousalTrust
+  | isLiabilityFinancedCapitalDistToAvoidDeathTax
+  | isPreEmigrationS73_1TransferAndCeasedResidence
+  | isS73Or107_4IndividualNoChangeBeneficialTransfer
+  | is21YearDeemedDispositionDay
+  | isS104_4DeemedDispositionDay
+  | isNonExemptDepreciablePropertyOfTrust
+  | trustHoldsNisaFundNo2UnderS70_6_1b
+  | spouseOrClpDiesOnDay
+  | trustOwnsNonExemptResourceProperty
+  | qualifyingPropertyTransferredTrustToTrustUnder107_2Or107_4Or248_1f
+  | isExemptMatchingCategoryTrustTransferWhileAlive
+  | isSpecializedTrustS104_6aToA4
+  | beneficiaryIsDesignatedBeneficiaryS210_3
+  | trustResidentInCanadaThroughoutYear
+  | trustDeemedResidentUnderS94_3
+  | isPartXIIIAmountPayableToNonResidentBeneficiary
+  | treatyLimitationEstablishedToMinister
+  | isEstateArisingOnIndividualDeath
+  | paymentIsGiftDeductedUnderS118_1
+  | isPersonalTrust
+  | mainPurposePropertyPctExceedsIncomePct
+  | acquiredRightToTrustInterestOrProperty
+  | mainPurposeOfAcquisitionAvoidS104_7_1
+  | disposesRightNotByExerciseOrDisposesInterestOrProp
+  | hasS104_14PreferredBeneficiaryDesignations
+  | isNonParaAS108_1TrustWithAmountPayable
+  | isEbpTrustEmployerBeneficiaryPaidInYear
+  | trustNotExemptUnderS149_1ThroughoutYear
+  | designatedInTrustPartIReturn
+  | withinS104_13_1Limit
+  | withinS104_13_2Limit
+  | isS104_13_1Or13_2Designation
+  | deathIsMeasuringDeathUnderS104_4aA1OrA4
+  | trustAndPreferredBeneficiaryJointlyElect
+  | withinS104_15AllocableAmount
+  | isSpousalOrAlterEgoOrJointTrustWithMeasuringAlive
+  | preferredBeneficiaryIsMeasuringBeneficiary
+  | interestSolelyContingentOnCapitalBeneficiaryDeath
+  | siftTrustHasNonDeductibleDistributionsAmount
+  | amountBecamePayableToBeneficiaryInYear
+  | incomeNotPayableInYear
+  | rightVestedNonDiscretionarily
+  | hasFutureConditionOtherThanSurvivalToMaxAge
+  | taxpayerIsBeneficiaryInTrustYear
+  | reasonablyPartOfBeneficiaryTrustIncome
+  | withinTotalTaxableCanadianDividendsReceived
+  | nonTaxableDividendFromCanadianCorp
+  | beneficiaryResidentInCanada
+  | trustIsMutualFundTrustThroughoutYear
+  | withinNetTaxableCapitalGains
+  | filedReturnFor19940222Year
+  | solelyDueToS110_6_25To27ElectionOrRevocation
+  | filedWithAmendedReturnAtSameTime
+  | s104_21_01ActionAffectsS104_21_2
+  | makesAndFilesMatchingS104_21_2Action
+  | actionUnderS104_21Or21_2PerS104_21_01
+  | isPersonalOrS7_2Trust
+  | trustDesignatesUnderS104_21
+  | deemedQffpGainUnderS104_21_2bIiA
+  | trustCompliesWithS104_21_22
+  | deemedQsbcGainUnderS104_21_2bIiB
+  | trustCompliesWithS104_21_24
+  | excludedAlreadyInS104_21_21Qffp
+  | trustComputesNetTaxableCapitalGains
+  | withinTrustForeignSourceIncome
+  | beneficiaryHasS104_22ForeignSourceDesignation
+  | trustIsGraduatedRateEstate
+  | amountPaidInYearToBeneficiary
+  | beneficiaryEntitledToEnforcePaymentInYear
+  | trustResidentInCanada
+  | greReceivesPensionOrForeignRetirementBenefit
+  | designatedSolelyToThisBeneficiaryInReturn
+  | beneficiaryIsSpouseOrClp
+  | beneficiaryIsInfirmDependantChildOrGrandchild
+  | beneficiaryIsChildOrGrandchild
+  | benefitWouldBeS60jAmountForBeneficiary
+  | greReceivesNonPeriodicDpspDeathLumpSum
+  | deceasedWasParticipatingEmployerEmployee
+  | includedInTrustIncomeUnderS147_10AndDesignated
+  | greReceivesDeathBenefitInRecognitionOfService
+  | amountDeemedPaidUnderS210_2_3
+  | receivedBenefitFromOrUnderTrust
+  | valueOtherwiseRequiredInIncome
+  | valueDeductedUnderS53_2h
+  | trustPaidOutOfIncomeForPropertyUpkeepOrTaxes
+  | propertyRequiredMaintainedForBeneficiaryUse
+  | incomeInterestAmountIncludedUnderS106_2Or104_13
+  | deductedUnderS112_1Or138_6
+  | acquiredFromImmediatePriorBeneficiary
+  | nonNilCostUnderS128_1_1cOr4c
+  | taxpayerDisposesOfIncomeInterest
+  | trustDistributesPropertyToBeneficiary
+  | inSatisfactionOfIncomeInterest
+  | isPersonalOrPrescribedTrust
+  | disposesOfCapitalInterestForGain
+  | interestEverAcquiredForConsideration
+  | trustIsNonResidentAtDisposition
+  | taxpayerIsMutualFundTrust
+  | disposesOfCapitalInterest
+  | hasRelevantPriorS104_19Or20Dividends
+  | partnerIsPartnershipOrMft
+  | capitalInterestIsCapitalProperty
+  | elected1994S110_6_19OnInterestAndTrustDidNot
+  | nonNilCostUnderPre1993S48Or111_4eOr128_1
+  | s10InventoryValuationOfCapitalInterest
+  | isSiftTrustWindUpEvent
+  | distributionInSatisfactionOfCapitalInterest
+  | s107_2RolloverApplies
+  | trustElectsInPrescribedFormS107_2_001
+  | propertyIsTaxableCanadianProperty
+  | propertyIsCanadianPeBusinessCapPropOrInventory
+  | beneficiaryElectsInPrescribedFormS107_2_002
+  | qualifiesAsPersonalTrustPrincipalResidence
+  | trustElectsInReturnS107_2_01
+  | s107_3_1Or88_1Or132_2Applies
+  | makesS107_2_1DistributionsInYear
+  | electsInPrescribedFormS107_2_11
+  | isCanadianDollarCashDistribution
+  | s107_2_11ElectionMadePost20001220Pre2003
+  | beneficiaryProceedsDeterminedUnderS107_2_1e
+  | fromS39_1FlowThroughEntityTrust
+  | propertyIsMoney
+  | timelyPrescribedElectionS107_2_2
+  | s88_1Applies
+  | isSingleClassShareOfTaxableCanadianCorp
+  | trustIsSiftWindUpEntity
+  | triggeredByS107_3
+  | isPara104_4aTrust
+  | recipientIsMeasuringBeneficiary
+  | distributionOnOrBeforeDeathReacquisitionOrCessation
+  | propertyIsExcludedProperty
+  | s75_2Or94_8_2AttributionAppliedWithoutFmvDisp
+  | recipientIsContributorOrS73_1Eligible
+  | contributorInExistenceAtDistribution
+  | pre20021221S107_4QualifyingDispByCorpOrPartnership
+  | beneficiaryIsThatCorpOrPartnership
+  | recipientIsNonResidentOrNonCanadianPartnership
+  | isNroSharesOrS128_1_4bProperty
+  | s107_2DisappliedSolelyByS107_5OnTcp
+  | vendorWouldOtherwiseHaveLoss
+  | lossAccruedWhileHeldByTrust
+  | neitherVendorNorAffiliatedHeldCapitalInterest
+  | isElhtEmployeeEbpOrParaA1Trust
+  | isRcaTrust
+  | isBeneficiaryUnderQet
+  | propertyOfQetTransferredForInterest
+  | trustCeasesToBeQet
+  | trustIsQetDuringTaxationYear
+  | transferorIsPersonOrPartnership
+  | noChangeInBeneficialOwnership
+  | proceedsNotOtherwiseDetermined
+  | transfereeTrustResidentInCanada
+  | transferorIsTrust
+  | noOtherBeneficiaryRightS104_1_1
+  | prohibitedNonParaAE1ToParaAE1Transfer
+  | partOfProhibitedS107_4_1gSeries
+  | prohibitedPost19991217Consideration
+  | s73_1AppliesOrWouldApply
+  | sameSpecialTrustTypeIfListedS107_4_1j
+  | noConsiderationForTrustSplit
+  | identicalBeneficiaryValuePerProperty
+  | isSameAnnuitantFhsaRrspRrifTransfer
+  | isPara107_4_2aTransferWithShareAndMoney
+  | substitutesForFractionalShareInterest
+  | valueNotExceedingFractionalShareFmv
+  | isQualifyingDispositionS107_4_1
+  | capitalInterestVestedIndefeasibly
+  | interestsOrdinarilyDisposedAtNetAssetFmv
+  | computingTrustAccumulatingIncome
+  | isBeneficiaryRightUnderTrust
+  | isRightToEnforcePayment
+  | acquiredPre2000AndDisposedPre200003
+  | isIncomeInterestInTrust
+  | forS107_3_1Or107_4OrForeignAffiliateTrust
+  | assumedDebtApplicableToDistributedProperty
+  | distributionConditionalOnDebtAssumption
+  | computingEligibleTaxableCapitalGains
+  | ownedByTrustAtEndOf2016AndDistributedAfter2016
+  | isEligiblePrTrustUnderS54c1Iii1Post2016
+  | wouldQualifyAsPrincipalResidenceIgnoringIii1
+  | isBeneficiaryRightToIncomeUnderPersonalTrust
+  | createdByWillOfPre1972Decedent
+  | createdInterVivosPre19710618
+  | spouseExclusiveIncomeAndNoOtherUseThroughoutPeriod
+  | beneficiaryAtTrustYearEndResidentInCanada
+  | isDtcEligibleS118_3
+  | isInfirmDependantS118_6
+  | pre104_14IncomeLeS118_1_1F
+  | isSettlorOrQualifyingFamilyMember
+  | isTestamentaryTrust
+  | soleCreatorContributedMajorityFmv
+  | jointSpouseClpCreatorsContributedMajorityFmv
+  | aroseOnAndAsConsequenceOfIndividualDeath
+  | disqualifiedUnderS108_1TestamentaryTrustAToD
+  | isInterVivosOrTestamentaryTrust
+  | isS108_1ParaFToHTrust
+  | forS104_4To15Or105To107Context
+  | forS104_4To15OnlyContext
+  | isQualifyingRenovationExpenditureS118_04Or041Or122_92
+  | isDeathYearTaxPaymentUnderS104_13_4bJointElection
+  | isInterVivosUnitTrust
+  | passiveOrRealEstateUndertakingWithClosedEndTests
+  | isPre1994GrandfatheredRealEstateUnitTrust
+  | isInterestRateHedgeOnS108_2bIiiDebt
+  | isTrustLawIncomeContext
+  | trustCreatedByTaxpayer
+  | safeHarbourDeathDutiesOrTrustTaxes
+  | safeHarbourPrincipalResidenceOccupation
+  | beneficiaryIncomeInclusionOrTrustDeductionUnderPartI
+  | termsOfTrustVaried
+  | acquiredSolelyInSatisfactionOfEnforcePaymentRight
+  | allPropertyTransferInterestsAcquiredByOneOrRelatedPersons
+  deriving DecidableEq, Repr
+
+/-- Typed case facts for `ita-partnerships-trusts` predicates. -/
+structure ItaPtCase where
+  facts : List ItaPtFact := []
+  dateYmd : Nat := 0
+  year : Nat := 0
+  months : Nat := 0
+  days : Nat := 0
+  ageYears : Nat := 0
+  survivalAgeYears : Nat := 0
+  pct : Nat := 0
+  amountCents : Nat := 0
+  deriving DecidableEq, Repr
+
+/-- Typed condition predicates for `ita-partnerships-trusts`. -/
+inductive ItaPtCond where
+  | fact : ItaPtFact → ItaPtCond
+  | dateGt : Nat → ItaPtCond
+  | dateGe : Nat → ItaPtCond
+  | yearGt : Nat → ItaPtCond
+  | yearLt : Nat → ItaPtCond
+  | monthsLe : Nat → ItaPtCond
+  | daysLe : Nat → ItaPtCond
+  | ageGe : Nat → ItaPtCond
+  | ageLt : Nat → ItaPtCond
+  | survivalAgeLe : Nat → ItaPtCond
+  | pctLe : Nat → ItaPtCond
+  | pctGe : Nat → ItaPtCond
+  | amountCentsGt : Nat → ItaPtCond
+  | amountCentsLe : Nat → ItaPtCond
+  | and : ItaPtCond → ItaPtCond → ItaPtCond
+  | or : ItaPtCond → ItaPtCond → ItaPtCond
+  | not : ItaPtCond → ItaPtCond
+  deriving DecidableEq, Repr
+
+/-- Evaluate an `ItaPtCond` predicate against an `ItaPtCase`. -/
+def evalItaPtCond (c : ItaPtCase) : ItaPtCond → Bool
+  | .fact f => c.facts.contains f
+  | .dateGt n => n < c.dateYmd
+  | .dateGe n => n ≤ c.dateYmd
+  | .yearGt n => n < c.year
+  | .yearLt n => c.year < n
+  | .monthsLe n => c.months ≤ n
+  | .daysLe n => c.days ≤ n
+  | .ageGe n => n ≤ c.ageYears
+  | .ageLt n => c.ageYears < n
+  | .survivalAgeLe n => c.survivalAgeYears ≤ n
+  | .pctLe n => c.pct ≤ n
+  | .pctGe n => n ≤ c.pct
+  | .amountCentsGt n => n < c.amountCents
+  | .amountCentsLe n => c.amountCents ≤ n
+  | .and a b => evalItaPtCond c a && evalItaPtCond c b
+  | .or a b => evalItaPtCond c a || evalItaPtCond c b
+  | .not a => !evalItaPtCond c a
+/-- Atomic statutory facts for `ita-income-basics` (Income Tax Act, `I-3.3`,
+    ss. 3, 5-9, 56, 60, 62, 63, 248). -/
+inductive ItaIbFact where
+  | relocationForBusinessEmploymentOrFullTimePostSecondary
+  | ordinarilyResidedAtOldBeforeAndNewAfter
+  | absentFromButResidentInCanada
+  | bothOldAndNewResidencesInCanada
+  | isQualifyingMovingExpenseAToH
+  | isMealsAndLodgingNearResidenceParaC
+  | isOldResidenceCarryingCostsParaG
+  | oldResidenceVacantUnrentedAndListedForSale
+  | isEligibleChild
+  | isDtcEligibleS118_3
+  | tierIs11000
+  | tierIs8000
+  | tierIs5000
+  | servicesProvidedInCanadaForEligibleChild
+  | purposeIsWorkBusinessOrResearch
+  | purposeIsQualifyingSchoolProgram
+  | providerIsResidentOfCanada
+  | providerIsParentOrSupportingPerson
+  | providerIsRelatedPersonUnder18
+  | providerIsS118DependantOfTaxpayerOrSupporting
+  | isExcludedMedicalClothingTransportEducationOrBoardExpense
+  | isChildOfTaxpayerOrSpouseClp
+  | isDependentChildForSupport
+  | childIncomeLeS118_1_1F
+  | isDependentWithMentalOrPhysicalInfirmity
+  | personOtherThanTaxpayer
+  | isParentOfChild
+  | isSpouseOrClpOfTaxpayer
+  | deductedS118ForChild
+  | residedWithTaxpayerDuringYear
+  | residedWithTaxpayerAfterYearEnd
+  | computingPartIIncomeUnderS3
+  | benefitReceivedOrEnjoyedInYear
+  | inCourseOfOrByVirtueOfEmployment
+  | derivedFromExceptedEmployerPlanOrCarveOut
+  | receivedAsAllowanceInYear
+  | isExceptedAllowanceS6_1bItoIx
+  | autoMadeAvailableByEmployerForEmployment
+  | employerContributedToGroupSicknessOrAccidentPlan
+  | attributableToPara6_1fTaxableBenefits
+  | periodicLossOfEmploymentIncomePaymentReceived
+  | fromListedEmployerContributedInsurancePlan
+  | receivedOutOfOrOnDispositionOfEbp
+  | isExcludedEbpPortionS6_1gItoIv
+  | receivedBenefitUnderSalaryDeferralArrangement
+  | receivedByOrFromSdaTrust
+  | receivedAwardOrReimbursementForS8_1Amount
+  | otherwiseIncludedOrCountedInS8_1Claim
+  | s6_1eStandbyChargeDetermined
+  | employerPaysNonEmploymentAutoOperatingCosts
+  | autoOperatingCostsRepaidToPayor
+  | isAutoOperatingBenefitInCourseOfEmployment
+  | s6_1kAppliesOrWouldApplyButForRepayment
+  | lifeInsuredUnderGroupTermLifePolicyInYear
+  | receivedBoardLodgingOrTransportAtSpecialOrRemoteSite
+  | meetsS6_6SpecialOrRemoteSiteConditions
+  | qualifyingPersonAgreedToSellOrIssueSecuritiesToEmployee
+  | employeeAcquiredSecuritiesUnderAgreement
+  | agreementMadeByCcpc
+  | shareOfCcpcOrNonArmsLengthCcpc
+  | employeeAtArmsLengthImmediatelyAfterAgreement
+  | benefitNotReceivedByVirtueOfEmployment
+  | holdsQualifyingClergyOrderOrMinisterRole
+  | employedSellingPropertyOrNegotiatingContracts
+  | requiredByContractToPayOwnExpenses
+  | ordinarilyRequiredDutiesAwayFromEmployerPlace
+  | remuneratedByCommissionsOrSalesVolume
+  | receivedNonTaxableTravelAllowanceS6_1bV
+  | requiredByContractToPayTravelExpenses
+  | isMotorVehicleExpense
+  | receivedNonTaxableTravelAllowanceS6_1bVToVii
+  | claimsDeductionUnderS8_1eFOrG
+  | requiredByContractToPayMotorVehicleExpenses
+  | receivedNonTaxableMotorVehicleAllowanceS6_1b
+  | claimsDeductionUnderS8_1f
+  | paidOrIncludedQualifyingS8_1iDuesOrExpenses
+  | reimbursedOrEntitledToReimbursement
+  | deductionAllowedUnderS8_1fHOrH1
+  | interestOnVehicleOrAircraftUsedInDuties
+  | employedAsTradespersonInYear
+  | isEligibleTradespersonS8_14
+  | isDeductionUnderS8_1cFHh1OrIiiIii
+  | employerConfirmedInPrescribedForm
+  | confirmationFiledWithReturn
+  | expenseForHomeWorkSpace
+  | workSpaceIsPrincipalPlaceOfDuties
+  | workSpaceUsedExclusivelyForEmployment
+  | workSpaceUsedRegularlyForMeetingCustomers
+  | receivedListedPensionOrRetiringAllowanceS56_1a
+  | supportAmountReceivedWhileLivingSeparateAndApart
+  | receivedAnnuityPaymentInYear
+  | isExcludedAnnuityS56_1d
+  | receivedScholarshipFellowshipBursaryOrQualifyingPrize
+  | isExcludedS56_1qBusinessEmploymentOrPrescribedPrize
+  | receivedResearchGrantInYear
+  | isMeansNeedsOrIncomeTestedSocialAssistance
+  | receivedByTaxpayerInYear
+  | residedWithSpouseOrClpWhenReceived
+  | taxpayerIncomeLtSpouseIncome
+  | receivedBySpouseOrClpInYear
+  | spouseIncomeLtTaxpayerIncome
+  | otherwiseRequiredIncludedInIncome
+  | receivedRcaAmountInRespectOfEmployment
+  | requiredIncludedInOtherPersonIncomeS12_1n3
+  | transferredRightToNonArmsLengthBeforeYearEnd
+  | amountWouldOtherwiseBeIncludedInIncome
+  | isCppOrProvincialPensionAssignment
+  | relatesToCanadianResidencePeriod
+  | incomeIsFromProperty
+  | alsoTransferredOrAssignedProperty
+  | isUccbBenefitPaidUnderS4
+  | hasCohabitingSpouseOrClpAtYearEnd
+  | madeS56_6_1Designation
+  | spouseIncomeGeTaxpayerIncome
+  | spouseIncomeGtTaxpayerIncome
+  | designatedToTaxpayerUnderS56_6_1
+  | annuityPaymentIncludedUnderS56_1d
+  | supportAmountPaidWhileLivingSeparateAndApart
+  | isNonRppForeignServicePensionIncludedS56_1aI
+  | isEligibleAmountUnderS60_01Or104_27Or147_10_2d
+  | designatedInReturnForYear
+  | paidToRppRrspOrRrif
+  | withinLongerMinisterAcceptedPeriod
+  | paidQualifyingRrspOrListedS60lAmount
+  | paidListedBenefitRepaymentS60nInYear
+  | includedInIncomeAndNotDeductedInTaxableIncome
+  | repaymentUnderEiPartVIIOrCrbaS8
+  | eiPartVIIRepaymentPayableByApril30FollowingYear
+  | deductibleForPrecedingTaxationYear
+  | paidMovingExpensesForEligibleRelocation
+  | paidOnTaxpayersBehalfForEmployment
+  | reimbursementsAndAllowancesIncludedInIncome
+  | prescribedFormFiledWithReturn
+  | isExcludedSeparateReturnS70_2Or104_23Or128_2eOr150_4
+  | isChildCareExpenseForEligibleChildInYear
+  | includedInOtherIndividualS63_1Deduction
+  | entitledToNonTaxableReimbursementOrAssistance
+  | provenByPayeeReceiptsWithIndividualSin
+  | taxpayerIncomeGtSupportingPersonIncome
+  | hasSupportingPersonForYear
+  | residesInCanadaNearUsBoundary
+  | servicesCloserByAccessibleRouteThanInCanada
+  | isBoardingSchoolOrCampOutsideCanada
+  deriving DecidableEq, Repr
+
+/-- Typed case facts for `ita-income-basics` predicates. -/
+structure ItaIbCase where
+  facts : List ItaIbFact := []
+  distanceReductionKm : Nat := 0
+  days : Nat := 0
+  ageYears : Nat := 0
+  programWeeks : Nat := 0
+  programHoursPerWeek : Nat := 0
+  programHoursPerMonth : Nat := 0
+  yyyymm : Nat := 0
+  year : Nat := 0
+  deriving DecidableEq, Repr
+
+/-- Typed condition predicates for `ita-income-basics`. -/
+inductive ItaIbCond where
+  | fact : ItaIbFact → ItaIbCond
+  | distanceReductionKmGe : Nat → ItaIbCond
+  | daysLe : Nat → ItaIbCond
+  | ageLt : Nat → ItaIbCond
+  | programWeeksGe : Nat → ItaIbCond
+  | programHoursPerWeekGe : Nat → ItaIbCond
+  | programHoursPerMonthGe : Nat → ItaIbCond
+  | yyyymmGe : Nat → ItaIbCond
+  | yearGt : Nat → ItaIbCond
+  | and : ItaIbCond → ItaIbCond → ItaIbCond
+  | or : ItaIbCond → ItaIbCond → ItaIbCond
+  | not : ItaIbCond → ItaIbCond
+  deriving DecidableEq, Repr
+
+/-- Evaluate an `ItaIbCond` predicate against an `ItaIbCase`. -/
+def evalItaIbCond (c : ItaIbCase) : ItaIbCond → Bool
+  | .fact f => c.facts.contains f
+  | .distanceReductionKmGe n => n ≤ c.distanceReductionKm
+  | .daysLe n => c.days ≤ n
+  | .ageLt n => c.ageYears < n
+  | .programWeeksGe n => n ≤ c.programWeeks
+  | .programHoursPerWeekGe n => n ≤ c.programHoursPerWeek
+  | .programHoursPerMonthGe n => n ≤ c.programHoursPerMonth
+  | .yyyymmGe n => n ≤ c.yyyymm
+  | .yearGt n => n < c.year
+  | .and a b => evalItaIbCond c a && evalItaIbCond c b
+  | .or a b => evalItaIbCond c a || evalItaIbCond c b
+  | .not a => !evalItaIbCond c a
+/-- Atomic statutory facts for `ita-dividends-integration` (Income Tax Act,
+    `I-3.3`, ss. 82, 83, 89, 112, 121, 129, 184, 185.1, 186-187, 248). -/
+inductive ItaDivFact where
+  | computingAdjustedTaxableIncome
+  | corporationIsPrivateCorpPost1971Period
+  | paraCAntiAvoidanceApplies
+  | isCcpcOrDepositInsuranceCorp
+  | isTaxableCanadianCorp
+  | isResidentInCanada
+  | wasNonCcpcNonDicResidentInPrecedingYear
+  | formedByS87_1Amalgamation
+  | predecessorWasCcpcOrDicInLastYear
+  | s88_1WindingUpIntoCcpcOrDicParent
+  | subsidiaryWasCcpcOrDicInLastYear
+  | wasCcpcOrDicInPrecedingYear
+  | formedByAmalgamationWithTaxableCanadianCorp
+  | predecessorWasCcpcOrDicThroughoutLastYear
+  | substantiallyAllSubsidiaryAssetsDistributedOnWindingUp
+  | receivedNonEligibleTaxableDividendFromCanadianCorp
+  | excludedUnderS82_1cDOrE
+  | receivedEligibleDividendFromCanadianCorp
+  | taxpayerIsIndividual
+  | isRegisteredCharityTrust
+  | spousalCreditReducedBySpouseDividends
+  | taxpayerElectsS82_3InReturn
+  | hasS82_1bINonEligibleGrossUp
+  | hasS82_1bIiEligibleGrossUp
+  | s83_2DividendPaidToIndividual
+  | allOrSubstAllCdaFreeOfS83_2_2TaintedAmounts
+  | s83_2DividendPaidToRelatedCorpNotViaS251_5b
+  | allOrSubstAllCdaFreeOfS83_2_4TaintedAmounts
+  | lateS83_3aCapitalDividendElection
+  | penaltyAssessedUnderS83_5
+  | electedOnFullDividendUnderS83_2Or130_1_4Or131_1
+  | originalDividendExceedsDeemedCapitalDividend
+  | s184_3ElectionWithAllShareholderConcurrence
+  | madeExcessiveEligibleDividendDesignation
+  | s185_1_2ElectionWithAllShareholderConcurrence
+  | corpReceivesDividendFromNonResidentNonFaS2_3
+  | payerCarriedOnCanadianPeBusinessSince19710618
+  | shareIssuedAfter8pmEdt19870618
+  | guarantorSfiObligatedUnderGuaranteeAgreement
+  | guaranteeGivenInShareIssuanceSeries
+  | dividendReceivedOnShareOfCorpCapitalStock
+  | dividendRentalArrangementOfParticularCorpInRespectOfShare
+  | dividendRentalArrangementOfPartnershipOfWhichParticularCorpIsDirectOrIndirectMemberInRespectOfShare
+  | dividendRentalArrangementOfTrustUnderWhichParticularCorpIsBeneficiaryInRespectOfShare
+  | isNonExemptSubjectShare
+  | securedLossReductionUndertakingApplies
+  | issuerAcquiredInvestorObligationOrRevertibleRightInSeries
+  | taxpayerIsNonTrustIndividual
+  | shareIsCapitalPropertyNotPartnershipProperty
+  | taxpayerIsCorporation
+  | taxpayerIsTrust
+  | taxpayerIsMutualFundTrust
+  | shareIsCapitalPropertyOfTrust
+  | trustAcquiredShareUnderS104_4
+  | shareIsNonCapitalProperty
+  | s112_5Or5_1Applies
+  | paidTaxableDividendsWhilePrivateOrS186_5
+  | interestPaidOrAppliedUnderS129_2_1
+  | dividendRefundSubsequentlyDeterminedLower
+  | lastBecamePrivateOnOrBefore19811112
+  | privateNonCcpcThroughoutYear
+  | includesQualifyingPre19811113PropertyIncome
+  | computingErdtohAtYearEnd
+  | computingForeignInvestmentIncome
+  | computingNerdtohAtYearEnd
+  | allThreeS129_4_1ConditionsMet
+  | isPrivateOrSubjectCorpInYear
+  | partIV1TaxPayableOnAssessableDividend
+  | previouslyNonResidentControlledPrivateCorpInAnyManner
+  | becomesCcpcAtParticularTime
+  | becameCcpcByShareholderResidenceChange
+  | ceasesToBePartITaxExempt
+  | predecessorWasNonCcpcNonDicInPreAmalgamationYear
+  | filedS89_11ElectionInPrescribedForm
+  | filedOnOrBeforeFilingDueDateForYear
+  | hasS89_11Election
+  | filedS89_12RevocationNoticeInPrescribedFormOnOrBeforeFilingDueDate
+  | previouslyRevokedS89_11ElectionUnderS89_12
+  | ministerConsentedInWritingToSubsequentS89_11Or12
+  | corporationCompliedWithMinisterialConditions
+  | corporationPaysDividendAtParticularTime
+  | notifiedEachRecipientInWritingAtPaymentTime
+  | ministerConsidersJustAndEquitable
+  | s89_14DesignationMadeBefore3YearsAfterRequiredDay
+  | consequenceOfS129_4ErdtohSubparaAiii
+  | s89_14DesignationMadeBefore6YearsAfterRequiredDay
+  | receivedTaxableDividendFromResidentCorp
+  | receivedUnderTaxpayerDividendRentalArrangement
+  | receivedTaxableDividendFromNonTccResidentCorp
+  | excludedUnderS82_1cOrD
+  | receivedTaxableDividendOnTccShare
+  | reasonablyIncludedInIncomeOfYearEndNonResidentBeneficiary
+  | shareAcquiredBeforeDividendTimeAndAfterApril1989
+  | qualifyingDividendPaidByPublicCorpOnTaxDeferredPrefShares
+  | taxDeferredPrefShareSeriesOutstandingOn19770331
+  | dividendPayableByPrivateCorpToShareClass
+  | electedFullDividendInPrescribedMannerFormTimely
+  | electedUnderS83_2OnDividendPaidOnCorpShare
+  | purposeWasToDistributeS89_1CdaParaDLifeInsuranceAmount
+  | s83_1Or2WouldApplyButForLateElection
+  | lateS83_3ElectionMadeInPrescribedMannerForm
+  | estimatedPenaltyPaidWhenLateElectionMade
+  | directorsOrAdministratorsAuthorizedBeforeElection
+  | relatesToS83_3LateElection
+  | writtenRequestServedPersonallyOrByRegisteredMail
+  | taxpayerDidNotComplyWithin90DaysOfService
+  | wouldOwePartIIITaxOnS184_2Excess
+  | electedPrescribedMannerWithin90DaysOfAssessmentNotice
+  | concurrenceOfCorpAndAllKnownAddressEntitledShareholders
+  | electedOnOrBefore30MonthsAfterOriginalDividendPayable
+  | allS184_3DeemedRecipientsPartITaxExemptAtTime
+  | eeddDescribedInS185_1_1b
+  | electedPrescribedMannerWithin90DaysOfPartIII1Notice
+  | electedOnOrBefore30MonthsAfterOriginalDividendPaid
+  | allS185_1_2DeemedRecipientsPartITaxExemptAtTime
+  | corpReceivesTaxableDividendInYear
+  | payerIsTaxableCanadianCorp
+  | payerIsResidentCorpControlledByRecipient
+  | payerIsNroOrPartITaxExemptCorp
+  | isFinancialInstitutionAtAnyTimeInYear
+  | shareIsOrWouldBeMarkToMarketPropertyForYear
+  | recipientIsInsuranceCorpInYear
+  | shareHeldForOrdinaryCourseInsuranceContract
+  | shareIsS112_2_02TrackingShare
+  | deemedReceivedViaMftS104_19OnOrdinaryCourseInsuranceUnit
+  | dividendIdentifiedInPartIReturnForYear
+  | recipientIsSpecifiedFinancialInstitution
+  | shareIsTermPreferredShareAtReceipt
+  | shareNotAcquiredInOrdinaryCourseOfBusiness
+  | rfiDividendFromMfcOrIcAfterS131_10Election
+  | shareIsS248_1TermPreferredParaE
+  | shareIsGrandfatheredPre19871216OrPrescribed
+  | listedPost19871215ShareGuaranteedByIssuerOrRelated
+  | moreThan10PctGuaranteedDividendsPaidToCorpOrSpecified
+  | guaranteeNotGivenInOrdinaryCourseOfGuarantorBusiness
+  | issuerRelatedAtPaymentToBothCorpAndGuarantor
+  | dividendReceivedOnShare
+  | shareIssuedOrAcquiredInSeriesEnablingCorpInvestmentIncome
+  | singleYearTaxLowerThanIfInvestmentIncomeSoleIncomeNoS127_5Or127_2
+  | dividendIsQualifiedDividend
+  | taxpayerAndNonArmsLengthOwnedLe5PctOfAnyClassAtReceipt
+  | taxpayerOwnedShare365DaysBeforeDisposition
+  | partnershipTaxpayerAndNonArmsLengthHeldLe5PctAtReceipt
+  | partnershipHeldShare365DaysBeforeDisposition
+  | taxableDividendDesignatedUnderS104_19ToPartnershipOrTrust
+  | trustEstablishesDividendReceivedByNonTrustIndividual
+  | trustOwnedShare365DaysBeforeDisposition
+  | designatedUnderS104_19Or20ToBeneficiary
+  | trustBeneficiaryAndBeneficiaryNalOwnedLe5PctAtReceipt
+  | trustAndTrustNalOwnedLe5PctAtReceipt
+  | qualifiedTaxableDividendDesignatedUnderS104_19ToCorpPartnershipOrTrust
+  | shareholderAndNonArmsLengthHeldLe5PctAtReceipt
+  | shareholderHeldShare365DaysEndingAtS112_4_1Time
+  | isFinancialInstitutionInYear
+  | shareIsMarkToMarketPropertyForYear
+  | receivedDividendWhenHoldingGt5PctWithNal
+  | receivedDividendUnderS84_3
+  | actualShareDisposition
+  | taxpayerHeldShare365DaysBeforeDisposition
+  | taxYearBeginsAfterOctober1994
+  | determiningCostOnDeemedReacquisitionAfterDeemedDisposition
+  | s112_5_2AppliesToDisposition
+  | dispositionUnderS142_5_2InYearIncluding19941031
+  | dispositionUnderS142_6_1bAfter19941030
+  | propertyOwnedInRespectOfSyntheticDispositionArrangement
+  | ownedProperty365DaysBeforeSyntheticDispositionPeriod
+  | forPurposeOfS112_5_21b
+  | dividendOnS112_5_2ParaB_aShare
+  | receivedDuringSyntheticDispositionPeriod
+  | partnershipInterestIsNonCapitalProperty
+  | partnershipRealizedCorporateShareLossInCurrentOrPriorPeriod
+  | lossNotPreviouslyReducedPartnershipInterestCost
+  | transfereeAcquiresPartnershipInterestFromTransferor
+  | transferorHadS112_11CostDeductionNotSubjectToS112_3_1
+  | writtenApplicationMadeWithinS152_4Or4_31Period
+  | shareholderControlledCorpUnderS186_2AtDividendTime
+  | controllingShareholderWasBankruptInCorpTaxYear
+  | entitledToS129_1DividendRefund
+  | liableOrAboutToBecomeLiableUnderAct
+  | dividendRefundPaidOrAppliedToLiability
+  | hasPartIVTaxPayableForYear
+  | claimedLossesUnderS186_1cOrD
+  | wouldHaveBothErdtohParaAAndNerdtohParaBAbsentS186_1cOrD
+  | isPredecessorCorpInS87_1Amalgamation
+  | hasRdtohAtEndOfS87_2aYear
+  | newCorpFirstYearSubjectToS129_4Erdtoh
+  | associatedInTaxationYearCommencingAfter1972
+  | amountWouldOtherwiseBeCanadianPropertyIncome
+  | corpWasBankruptAtAnyTimeInYear
+  | corpWasEnumeratedFinancialOrPrescribedInstitutionThroughoutYear
+  | liableForPartIVTaxOnDividendReceivedInYear
+  | liableForPartIVTax
+  | failedToPayPartIVTaxByRequiredDay
+  deriving DecidableEq, Repr
+
+/-- Typed case facts for `ita-dividends-integration` predicates. -/
+structure ItaDivCase where
+  facts : List ItaDivFact := []
+  year : Nat := 0
+  dateYmd : Nat := 0
+  yearsAfterYearEnd : Nat := 0
+  deriving DecidableEq, Repr
+
+/-- Typed condition predicates for `ita-dividends-integration`. -/
+inductive ItaDivCond where
+  | fact : ItaDivFact → ItaDivCond
+  | yearGe : Nat → ItaDivCond
+  | yearGt : Nat → ItaDivCond
+  | dateGt : Nat → ItaDivCond
+  | yearsAfterYearEndLe : Nat → ItaDivCond
+  | and : ItaDivCond → ItaDivCond → ItaDivCond
+  | or : ItaDivCond → ItaDivCond → ItaDivCond
+  | not : ItaDivCond → ItaDivCond
+  deriving DecidableEq, Repr
+
+/-- Evaluate an `ItaDivCond` predicate against an `ItaDivCase`. -/
+def evalItaDivCond (c : ItaDivCase) : ItaDivCond → Bool
+  | .fact f => c.facts.contains f
+  | .yearGe n => n ≤ c.year
+  | .yearGt n => n < c.year
+  | .dateGt n => n < c.dateYmd
+  | .yearsAfterYearEndLe n => c.yearsAfterYearEnd ≤ n
+  | .and a b => evalItaDivCond c a && evalItaDivCond c b
+  | .or a b => evalItaDivCond c a || evalItaDivCond c b
+  | .not a => !evalItaDivCond c a
+/-- Atomic factual predicates for Excise Tax Act (E-15) block `eta-registration-filing`. -/
+inductive EtaRfFact where
+  | acquiredForUseOrSupplyPrimarilyInCommercialActivities
+  | agreedToSupplyCanadianPerformedServices
+  | agreedToSupplyIppForCanadianUseOrCanadianPropertyOrService
+  | allKnownRequiredReturnsUnderSevenListedActsFiled
+  | allPreAppointmentReturnsFiledAndAmountsRemittedOnOrBeforeFiling
+  | amountPreviouslyClaimedOrIncludedInPrecedingPeriod
+  | amountPreviouslyIncludedInPrecedingFiscalYear
+  | applicationMadeUnderS240_1_4bToAddSlfiToGroup
+  | appliedForRegistrationUnderSubdivD
+  | appliesForPartIXRegistration
+  | appliesToRegisterPrescribedS240_1_3SlfiGroup
+  | baseYearDaysPositive
+  | becomesMemberOfExistingGroupRegisteredUnderSubdivD
+  | becomesMemberOfExistingGroupRequiredToBeRegistered
+  | becomesRegistrantOnParticularDay
+  | becomesSlfiDuringPeriodEndingInFiscalYear
+  | biaTrusteeAppointedForBankruptRegistrant
+  | carriedOnBusinessInYearForItaPurposes
+  | carriesOnBusinessInCanada
+  | carriesOnBusinessOutsideCanadaOrdinaryCourse
+  | carriesOnTaxiBusiness
+  | ceasesAnnualReportingAtStartOfFiscalMonth
+  | ceasesToBeRegistrantOnParticularDay
+  | claimedOnOrBefore2YrAfterFyReturnDueDate
+  | claimedOnOrBefore4YrReturnDueDate
+  | claimedOnOrBeforeDueDateOfPaymentPeriodReturn
+  | claimedOnOrBeforeEarlierOf2YrAfterChargeFyAnd4YrAfterPeriod
+  | claimedS228_2_4InterimNetTaxRefund
+  | claimingInReturnWithoutMinisterialDisallowance
+  | claimsPartIXNonDivIIIRefundOrRebatePayableAtThatTime
+  | computingAnnualThresholdForS245S247S248OrS225_4_1
+  | computingNetTaxForReportingPeriod
+  | computingQuarterlyThresholdForS245S247OrS248
+  | considerationOrValueIncludedInItaCostOrAcb
+  | considerationPayableOtherwise
+  | considerationPayableUnderAgreement
+  | divIITaxPayableOnRealPropertyOrEmissionAllowance
+  | endsDayBeforeSameCalendarDayNextMonth
+  | endsLastDayOfNextCalendarMonth
+  | engagedInCommercialActivityInCanada
+  | entersCanadaToMakeTaxableSuppliesOfAdmissions
+  | failsToGiveOrMaintainSatisfactorySecurity
+  | filesPrescribedCancellationRequest
+  | filesPrescribedRequestToExtendRegistrationToAllCanadianActivities
+  | filesPrescribedVariationRequestToTaxiOnly
+  | filesReturnReportingRequiredRemittanceOrPayment
+  | filesS167_11_2ElectionBeforeS167_11_7aDay
+  | fiscalMonthIsFirstInFiscalYear
+  | groupRegisteredUnderSubdivD
+  | hasPermanentEstablishmentInCanada
+  | hasSalesTaxHarmonizationAgreement
+  | hypotheticalS248ElectionAtYearStartWouldBeEffective
+  | interimNetTaxIsNegative
+  | interimNetTaxIsPositive
+  | interimRefundExceedsCounterfactualS228_3Refund
+  | interimReturnFiledBeforeFinalReturnDueDate
+  | involvesMakingExemptSupplies
+  | isAdventureOrConcernInNatureOfTrade
+  | isAllowanceCreditOrSimilarInstrument
+  | isBuildingPartWithResidentialUnits
+  | isBusinessCarriedOnByPerson
+  | isCharityInFiscalYear
+  | isCharityInPeriod
+  | isCharityOnFirstDayOfFiscalYear
+  | isCorpAcquiringSubstantiallyAllVotingSharesOfCommercialPropCorp
+  | isCorpPartnershipOrTrustHoldingS186OperatingCorpUnitsOrDebt
+  | isCorpThatWouldBeS156_1TempMemberAbsentParaA
+  | isCurrencyFmvExceedsFaceValueOrNumismatic
+  | isCurrencyOrNegotiablePaymentInstrument
+  | isEmployeeSupplyToEmployerInOfficeOrEmployment
+  | isExcludedFinancialActivityParasNToT
+  | isExcludedTaxDutyOrFeeRefundRebateOrCredit
+  | isExemptSupply
+  | isFirstFiscalYear
+  | isFixedPlaceOfBusinessOfAnotherPerson
+  | isFixedPlaceOfBusinessOfPerson
+  | isFloatingHome
+  | isHotelMotelInnBoardingOrLodgingPremises
+  | isIndividualOwnedPrimaryResidenceBuilding
+  | isIndividualWithCalendarFiscalYear
+  | isItaRegSchIIClass12_14_14_1Or44
+  | isItaRegisteredCaaa
+  | isItaRegisteredCharity
+  | isItaS249_1_1biiPartnership
+  | isItaTaxpayer
+  | isItaTaxpayerOrS249PartnershipBranch
+  | isLfiS149_1aItoX
+  | isListedFinancialActivityParasAToM
+  | isListedFinancialInstitution
+  | isMobileHome
+  | isMoney
+  | isNoReopByIndividualPersonalTrustOrAllIndivPartnership
+  | isNonResident
+  | isNonTaxableSupplyPartOfPlatformBusiness
+  | isNsOrNlOffshoreArea
+  | isOfficeOrEmployment
+  | isOrWouldBeItaCapitalProperty
+  | isPersonPrescribedForPrescribedSlfiGroup
+  | isPlatformArrangedAutomobilePassengerTransportInCanada
+  | isPrescribedAllowanceCreditOrInstrument
+  | isPrescribedEmissionAllowanceProperty
+  | isPrescribedExcludedTaxiBusinessOrActivity
+  | isPrescribedHarmonizedProvince
+  | isPrescribedSlfiForS240_1_2
+  | isPrescribedSlfiGroup
+  | isProfessionCallingTradeManufactureOrUndertaking
+  | isProperty
+  | isPropertyOrServiceSuppliedOrGoodsImportedToImproveProperty
+  | isProvinceOrAreaInScheduleVIII
+  | isPublicInstitution
+  | isPublicInstitutionInFiscalYear
+  | isPublicServiceBody
+  | isRealPersonalTangibleIntangibleRightShareOrChoseInAction
+  | isRecipientOfS167_11QualifyingOrHypotheticalSupply
+  | isRegisteredUnderSubdivD
+  | isRegisteredUnderSubdivEDivII
+  | isRegistrant
+  | isRegularOrContinuousLeaseLicenceActivity
+  | isRegulatedTaxiPassengerTransportBusinessInCanada
+  | isResidentInCanada
+  | isS178_1IndependentSalesContractor
+  | isS178_1SalesRepresentative
+  | isS238_1aiiJune15Individual
+  | isS240_6SecurityRequiredPerson
+  | isSecondFiscalYear
+  | isSeparateParcelResidentialUnit
+  | isSightseeingOrSchoolTransportOperation
+  | isSlfi
+  | isSlfiRequiredToFileS238_2_1FinalReturn
+  | isSlfiRequiredToFileS238_2_1InterimReturn
+  | isSmallSupplier
+  | isSpecifiedPersonInPeriod
+  | isSupplyOfPersonsRealProperty
+  | isUnincPersonExemptUnderItaS149_1
+  | issuedOrCreatedByRegulatorOrBodyOrAgency
+  | itaFilingDueDateIsJune15FollowingYear
+  | itcPreviouslyClaimedWithin2YrByUnentitledOtherPerson
+  | lastReportingPeriodWasFiscalMonth
+  | lastReportingPeriodWasFiscalYear
+  | madeS248Election
+  | makesSupplyInCanadaOfAdmissions
+  | makesTaxableSupplyInCanadaInCanadianCommercialActivity
+  | makesTaxableSupplyInCanadaOfAdmissionInPeriod
+  | memberRegisteredUnderSubdivDOnDayBeforeEffectiveDate
+  | ministerAddsSlfiToGroupUnderS241_1_2
+  | ministerGaveReasonableWrittenNotice
+  | ministerGaveReasonableWrittenNoticeToGroupAndPrescribedPerson
+  | ministerGaveReasonableWrittenNoticeToMemberAndPrescribedPerson
+  | ministerHasReasonToBelieveRegistrationRequiredAndApplicationMissed
+  | ministerRegistersSlfiGroupUnderS241_1_1
+  | ministerSatisfiedGroupRegistrationNotRequired
+  | ministerSatisfiedMemberInclusionNotRequired
+  | ministerSatisfiedRegistrationNotRequired
+  | ministerSatisfiedS240RegistrationInfoProvidedAndAccurate
+  | neitherAnnualNorMonthlyPeriodApplies
+  | netTaxIsNegative
+  | netTaxIsPositive
+  | netTaxIsRemittableForPeriod
+  | netTaxRefundPaidUnderS229_1
+  | netTaxRefundPayableClaimedInDivVReturn
+  | nextCalendarMonthHasSameCalendarDay
+  | offshoreActivitiesCarriedOnInArea
+  | onEffectiveDateOfS241_1RegOrS242_2_1Variation
+  | onlyBusinessInCanadaIsAdmissionsSupplies
+  | onlyCommercialActivityIsNonBusinessRealPropertySale
+  | otherPersonActsInCanadaOnBehalfOfPerson
+  | otherPersonEntitledToPartIXRefundOrRebateAtThatTime
+  | otherPersonIsIndependentBrokerOrAgentInOrdinaryCourse
+  | overriddenBySpecializedSubdivBNetTaxRegime
+  | paidAmountAndInterestAtOrBeforeFiling
+  | peInCanadaOnlyBecauseOfParaB
+  | periodBeginsOnDayInCalendarMonth
+  | periodDeemedSeparateUnderS251_1OrS265To267
+  | periodDeterminedUnderS244_1
+  | periodIsFiscalMonth
+  | periodIsFiscalQuarter
+  | periodIsFiscalYear
+  | periodIsHypotheticalNonProfCorpTaxYear
+  | periodIsItaTaxationYear
+  | periodIsPartnershipFiscalPeriod
+  | periodIsS244ElectedPeriod
+  | periodIsTaxationYear
+  | personLiableOtherwiseToPay
+  | personLiableUnderAgreementToPay
+  | personMakesSuppliesThroughOtherInOrdinaryCourse
+  | personMakesSuppliesThroughPlace
+  | personPaidTaxAfter4YrWindowAndBeforeClaim
+  | personPaidTaxAfterPeriodEndAndBeforeClaim
+  | personPaidTaxPayableOnAcquisitionOrImportation
+  | personReceivingDeliveryPossessionOrService
+  | preAppointmentItcOrDeductionClaimedInPostAppointmentPeriodReturn
+  | prescribedCircumstancesAndConditionsForThirdPartyOffsetMet
+  | prescribedMandatoryGroupCancellationCircumstancesApply
+  | prescribedMandatoryGroupRemovalCircumstancesApply
+  | priorDisentitlementSolelyForS169_4BeforeFiling
+  | receivedS241_1_3NoticeOfIntent
+  | regularlySolicitsOrdersForTppExportOrDeliveryToCanada
+  | remitDeadlineIsApril30FollowingYear
+  | remitDeadlineIsReturnDueDate
+  | reportedAtLeast3MonthsBeforeS298_1Expiry
+  | reportedPriorErrorInWritingAtOrBeforeFiling
+  | reportingPeriodIsFiscalMonth
+  | reportingPeriodIsFiscalQuarter
+  | reportingPeriodIsOrWouldBeFiscalYearAbsentS251_1
+  | representsSpecificCo2eQuantity
+  | requiredToBeRegisteredForPartIX
+  | requiredToBeRegisteredOrIncludedInGroupUnderS240
+  | requiredToBeRegisteredUnderS240_1To1_2Or1_5
+  | requiredUnderS211_22ToBeRegisteredUnderSubdivD
+  | residentOnlyBecauseOfS132_2
+  | returnFiledAfterAppointmentForPreAppointmentPeriod
+  | revenueRecognizedUnderAccountingMethodOrItaForYear
+  | s178_2_3DirectSellerApprovalInEffect
+  | s178_5NetworkSellerApprovalInEffect
+  | s225_4aiOr4aiiApplies
+  | s225_4cApplies
+  | s228_2_1Applies
+  | s228_2_2FirstFyModificationApplies
+  | s228_2_3Applies
+  | s240_3_1ApprovalEffectiveOnThatDay
+  | s244ElectionInEffect
+  | s244_1Applies
+  | s246ElectionEffective
+  | s247ElectionEffective
+  | s248ElectionCeasesAtStartOfQuarterUnderS248_2b
+  | s248ElectionEffective
+  | s248_3OrS251OrS265To267OrS322_1Applies
+  | solicitsOrOffersInCanadaS143_1PrescribedMailOrCourierProperty
+  | substantiallyAllLeasesProvideShortTermPossession
+  | substantiallyAllNonFinServSuppliesTaxableInEitherPrev2Fy
+  | supplierDidNotChargeTaxBeforeEndOf4YrWindow
+  | supplierDidNotChargeTaxBeforeEndOfPeriod
+  | supplierDisclosedInWritingMinisterAssessedSupplier
+  | supplierRequiredOrDeemedToCollectTax
+  | testingFourPrecedingCalendarQuarters
+  | testingSingleCalendarQuarter
+  | thresholdConsiderationExcludesGoodwillFinServCapRealPropSchVIPartV
+  | usableUnderPrescribedGhgScheme
+  | usableUnderRegulatorGhgScheme
+  | wouldBeSmallSupplierIfApprovalAlwaysInEffect
+  deriving Repr, DecidableEq, BEq
+
+/-- Decidable condition DSL for Excise Tax Act (E-15) block `eta-registration-filing`. -/
+inductive EtaRfCond where
+  | fact (f : EtaRfFact)
+  | not (c : EtaRfCond)
+  | and (a b : EtaRfCond)
+  | or (a b : EtaRfCond)
+  | consLePlusPrizes (limit : Int)
+  | consGtPlusPrizes (limit : Int)
+  | prevYr1GrossRevLe (limit : Int)
+  | prevYr2GrossRevLe (limit : Int)
+  | currThresholdGt (limit : Int)
+  | prevThresholdGt (limit : Int)
+  | qtrThresholdGt (limit : Int)
+  | currThresholdLe (limit : Int)
+  | daysLt (n : Nat)
+  | daysGt (n : Nat)
+  | yyyymmGe (n : Nat)
+  | completedYearsGe (n : Nat)
+  deriving Repr, DecidableEq, BEq
+
+/-- Evaluation environment for `EtaRfCond`.
+    - `days`: lease possession/use duration in days (`RF-123-RES-COMPLEX`, `< 60`) or
+      days elapsed after notice of intent (`RF-241-1.5`, `> 60`).
+    - `yyyymm`: year-month `YYYYMM` of fiscal year start (`RF-228-2.2`, `>= 199704` = April 1, 1997).
+    - `completedYears`: completed years registered (`RF-242-2`, `>= 1`) or since registration
+      last became applicable to all Canadian commercial activities (`RF-242-2.1`, `>= 1`). -/
+structure EtaRfEnv where
+  facts : List EtaRfFact := []
+  consideration : Int := 0
+  prizes : Int := 0
+  prevYr1GrossRev : Int := 0
+  prevYr2GrossRev : Int := 0
+  currThreshold : Int := 0
+  prevThreshold : Int := 0
+  qtrThreshold : Int := 0
+  days : Nat := 0
+  yyyymm : Nat := 0
+  completedYears : Nat := 0
+  deriving Repr, DecidableEq
+
+/-- Decidable evaluator for `EtaRfCond`. -/
+def evalEtaRfCond (env : EtaRfEnv) : EtaRfCond → Bool
+  | .fact f => env.facts.contains f
+  | .not c => !(evalEtaRfCond env c)
+  | .and a b => evalEtaRfCond env a && evalEtaRfCond env b
+  | .or a b => evalEtaRfCond env a || evalEtaRfCond env b
+  | .consLePlusPrizes limit => decide (env.consideration ≤ limit + env.prizes)
+  | .consGtPlusPrizes limit => decide (env.consideration > limit + env.prizes)
+  | .prevYr1GrossRevLe limit => decide (env.prevYr1GrossRev ≤ limit)
+  | .prevYr2GrossRevLe limit => decide (env.prevYr2GrossRev ≤ limit)
+  | .currThresholdGt limit => decide (env.currThreshold > limit)
+  | .prevThresholdGt limit => decide (env.prevThreshold > limit)
+  | .qtrThresholdGt limit => decide (env.qtrThreshold > limit)
+  | .currThresholdLe limit => decide (env.currThreshold ≤ limit)
+  | .daysLt n => decide (env.days < n)
+  | .daysGt n => decide (env.days > n)
+  | .yyyymmGe n => decide (env.yyyymm ≥ n)
+  | .completedYearsGe n => decide (env.completedYears ≥ n)
+
+/-- Atomic factual predicates for Excise Tax Act (E-15) block `eta-input-tax-credits`. -/
+inductive EtaItcFact where
+  | acquiredExclusivelyForPersonalBenefitOfEmployeeOfficerOrRelated
+  | acquiredExclusivelyForResupplyInOrdinaryCourseOfMembershipBusiness
+  | acquiredImportedOrBroughtInExclusivelyForCommercialUse
+  | acquiredImportedOrBroughtInForUseInEndeavour
+  | acquiredImportedOrBroughtInPartlyToImproveCapitalPropertyAndPartlyOther
+  | acquiredImportedOrBroughtInPrimarilyForCommercialUse
+  | acquiredImportedOrBroughtInPropertyOrService
+  | acquisitionOrImprovementTaxPreviouslyClaimedAsItc
+  | allConsumptionUseOrSupply
+  | allOrSubstantiallyAllConsumptionUseOrSupply
+  | allowanceDeductibleOrWouldBeUnderIta
+  | allowancePaidToEmployeePartnerOrCharityVolunteerForCanadianTaxableOrMotor
+  | amountAlreadyClaimedInS225_1_2BForPrecedingPeriod
+  | amountAlreadyIncludedInS225_1_2AForPrecedingPeriod
+  | appropriatesNonCapitalCommercialPropOrServiceForInsiderNonFmv
+  | appropriatesNonCapitalCommercialPropOrServiceForPersonalUse
+  | assistanceFundsActivityMakingTaxableSuppliesForNoConsideration
+  | auctionSupplyOfPrescribedPropertyForRegistrantOtherwiseTaxable
+  | automobileReimbursementReducesS6OrS15Benefit
+  | becomesRegistrant
+  | becomesRegistrantAtParticularTime
+  | beginsToUsePrimarilyInCommercialActivities
+  | beneficiaryIsRegistrantEntitledToItcOrDivVIRebate
+  | beneficiaryOfNonInsuranceTangibleWarrantyIncurredTax
+  | benefitIsOrWouldBeItaS6_1kOrL
+  | buysUsedTppUsualContainerNonReturnableInCanadaTaxFreeForCommercial
+  | capitalPersonalPropLastAcqNotPrimarilyForCommercialUse
+  | capitalPersonalPropertyAcqImpOrBroughtIn
+  | capitalPropertyUsedImmediatelyBeforeInCommercialActivities
+  | capitalPropertyUsedPrimarilyInCommercialWhenTaxPayable
+  | ceasesToBeRegistrant
+  | charityAppliedUnderS178_7_2
+  | charityDesignatedUnderS178_7
+  | charityRequestsRevocationInWriting
+  | charityS225_1_6OptOutElectionBecomesEffective
+  | charityS225_1_6OptOutElectionInEffect
+  | claimingWithoutMinisterialDisallowance
+  | collectingBodyOrCollectiveSocietyMakesTaxableSupplyToEligibleRecipient
+  | computingBasicTaxContentOfProperty
+  | considerationAtLeastRegistrantsChargePlusTax
+  | considerationExceedsFmvAtOwnershipTransfer
+  | constructiveImporterReceivesTaxAdjustmentNote
+  | consumedOrUsedInCourseOfEndeavour
+  | deemedCircumstanceAndAllOtherRequiredConditionsExist
+  | deemedCollectedOnLastDayOfFollowingFebruary
+  | deemedCollectedOnLastDayOfRegistrantsTaxYear
+  | deemedImporterUnderS178_8_2
+  | deemedUnderS203ToHaveMadeTaxableSupplyOfVehicleOrAircraft
+  | determiningExtentOfCommercialOrOtherUseInFiscalYear
+  | determiningS225_2_2SamAdjustmentOfSlfi
+  | directSellerProvisionAppliedEarlierToProperty
+  | divIIITaxPaidOrPayableByRegistrantAbsentS178_8_2
+  | engagedInCommercialActivities
+  | engagedInTaxiAndOtherCanadianCommercialActivitiesNonRealPropSale
+  | entitledToIncludeInS225_1_2BForPreElectionPeriod
+  | entitledToItaIncludedIncomeOrBusinessIncome
+  | filesPrescribedRevocationNoticeByLastPeriodReturnDueDate
+  | forPostRegistrationCommercialRentOrRoyaltyPeriod
+  | forPostRegistrationCommercialServices
+  | forPreCessationCommercialRentOrRoyaltyPeriod
+  | forPreCessationCommercialServices
+  | forPreRegistrationRentOrRoyaltyPeriod
+  | forPreRegistrationServices
+  | forWorkSpaceInSelfContainedDomesticEstablishmentWhereResiding
+  | givesRiseToItaS6_1aeklOrS15_1Benefit
+  | goodsImportedForRecipientConsumptionUseOrSupply
+  | gstOnlyTaxAppliesUnderS202_4Ai
+  | hadPriorVoluntaryRevocationUnderS178_7_4
+  | importationTaxPayableOrPaidInPeriod
+  | importedToMakeTaxableCommercialServiceSupplyToNonResident
+  | importsGoodsOfUnregisteredNonResident
+  | improvementToCapitalPassengerVehicleOrAircraft
+  | improvementToCapitalPersonalProperty
+  | includedInS225_2_2AForSlfiPeriod
+  | includedInS232_3CreditOrDebitNoteBeforePeriodEnd
+  | incomePayableOrAvailableForPersonalBenefitOfMember
+  | inputAcquiredForMakingFreeSupply
+  | inputConsumedOrUsedForMakingFreeSupply
+  | involvesMakingExemptSupplies
+  | isAccidentAndSicknessInsuranceContract
+  | isAdventureOrConcernInNatureOfTrade
+  | isAgentDeemedSupplyUnderS177_1Or1_2
+  | isBuildingPartWithResidentialUnits
+  | isBusinessCarriedOnByPerson
+  | isCapitalPassengerVehicleOrAircraft
+  | isCharity
+  | isConstructionBidPerformanceMaintenanceOrPaymentBond
+  | isDeemedSupplyUnderS175_1Or181_1Or183_5To6
+  | isDisabilityCareEmploymentTrainingPlacementOrInstructionService
+  | isEmployee
+  | isEmployeeSupplyToEmployerInOfficeOrEmployment
+  | isEntityRegistrantCorpPartnerTrustCharityPubInstOrNpo
+  | isExcludedFinancialActivityParasNToT
+  | isExemptSupply
+  | isFinancialInstitution
+  | isFinancialService
+  | isFloatingHome
+  | isHotelMotelInnBoardingOrLodgingPremises
+  | isInRelationToOfficer
+  | isIndividualEstateTrustCharityPublicInstMunicipalityOrGov
+  | isIndividualOrPartnershipRegistrant
+  | isIndividualOwnedPrimaryResidenceBuilding
+  | isIndividualRegistrant
+  | isInsuranceContractIssuedByInsurer
+  | isItaRegSchIIClass12_14_14_1Or44
+  | isItaRegisteredCaaa
+  | isItaRegisteredCharity
+  | isItaS248_1Office
+  | isItaS6_1bvToVii1AllowanceType
+  | isLfiS149_1aItoXDuringTaxationYear
+  | isListedFinancialActivityParasAToM
+  | isMobileHome
+  | isMobileOrFloatingHomeOrInterestTherein
+  | isMoney
+  | isNoReopByIndividualPersonalTrustOrAllIndivPartnership
+  | isNonQuebecCanadianLandEstateOrInterestInRealProperty
+  | isNonTaxableSupplyPartOfPlatformBusiness
+  | isOfficeOrEmployment
+  | isOfficer
+  | isOrWouldBeItaCapitalProperty
+  | isOrWouldBeItaS15_1ShareholderBenefit
+  | isParticipatingProvinceBenefitUnderS173_1dviBI
+  | isPassengerVehicleOrAircraft
+  | isPlatformArrangedAutomobilePassengerTransportInCanada
+  | isPrescribedAmountForS169_3c
+  | isPrescribedExcludedTaxiBusinessOrActivity
+  | isPrescribedFiThroughoutReportingPeriod
+  | isPrescribedPersonForS259_12DuringPeriod
+  | isPrescribedRegistrantForS199
+  | isPrescribedTaxForS225_2_2Fa
+  | isProfessionCallingTradeManufactureOrUndertaking
+  | isProperty
+  | isPublicInstitution
+  | isQuebecImmovablePropertyOrLease
+  | isRealPersonalTangibleIntangibleRightShareOrChoseInAction
+  | isReceiverIncludingS266_1
+  | isRegistrant
+  | isRegistrantDuringReportingPeriod
+  | isRegularOrContinuousLeaseLicenceActivity
+  | isRegulatedTaxiPassengerTransportBusinessInCanada
+  | isSaleOfRealOrCapitalProperty
+  | isSeparateParcelResidentialUnit
+  | isService
+  | isServiceForMiningActivityS188_2InCanada
+  | isServiceInRespectOfTpp
+  | isShippingServiceSuppliedByCarrier
+  | isSightseeingOrSchoolTransportOperation
+  | isSlfi
+  | isSlfiOfPrescribedClass
+  | isSlfiWhenTaxBecameOrWouldBecomePayable
+  | isSmallSupplier
+  | isSupplyOfPersonsRealProperty
+  | isSupplyUnderS172_2OrS173_1
+  | isTangiblePropertyWarrantyToNonReseller
+  | isTaxDeemedPaidUnderS171_1Or171_1_2Or206Or208
+  | isTaxDeemedPayableUnderS202_4
+  | isTaxableSupply
+  | isTrustTrusteeOrDeceasedPersonalRep
+  | isTrusteeInBankruptcy
+  | itaS6_1eOrS15_1BenefitIncludedInIndivIncome
+  | itcPermittedUnderS193_1Or2
+  | jointS150ElectionInEffectWithOtherPerson
+  | jointS177_1_12RevocationInPrescribedFormWithEffectiveDate
+  | jointS177_1_1ElectionInPrescribedForm
+  | jointS177_1_3AuctionElectionInPrescribedForm
+  | leaseLicenceSupplyPrimarilyForPersonalBenefitOfInsiderOrRelated
+  | leasedVehicleOrAircraftUsedOtherwiseThanPrimarilyCommercial
+  | mainPurposeIsDisabilityEmploymentTrainingPlacementOrInstruction
+  | makesS225_1_6OptOutElection
+  | makesSuppliesOutsideCanadaOrZeroRatedInOrdinaryBusiness
+  | makesTaxableSpecifiedSupplyOutsideCanadaToConstructiveImporter
+  | makesTaxableSupplyForNoOrNominalConsiderationInEndeavour
+  | memberIsCanadianAmateurAthleticsPromotionClub
+  | ministerSatisfiedS178_7_2ConditionsMet
+  | ministerSatisfiedS178_7_2ConditionsNoLongerMet
+  | ministerSatisfiedSufficientRecordsAvailableToEstablishParticularsAndTax
+  | noItaS6IncomeInclusionEvenIfNothingPayable
+  | nonCapitalPropertyHeldImmediatelyBeforeForCommercialActivities
+  | nonCapitalPropertyHeldImmediatelyBeforeForOtherActivities
+  | nonExemptNonZeroRatedNonAuctionTppSupplyPrincipalNotCollecting
+  | nonExemptNonZeroRatedNonSaleSupplyToIndivOrRelated
+  | nonExemptNonZeroRatedSupplyOfPropertyOrServiceToIndivOrRelated
+  | nonResidentDeliversOrMakesTppAvailableInCanadaBeforeUse
+  | nonResidentNotRegisteredUnderSubdivD
+  | nonResidentPaidDivIIIOrS179_1Tax
+  | nonResidentProvidesSatisfactoryTaxPaymentEvidence
+  | nonResidentTransfersPossessionToRegistrantForCommercialService
+  | obtainedSufficientDocumentaryEvidenceBeforeFiling
+  | onLastDayOfTaxationYearEndingAfterAcquisition
+  | organizedAndOperatedSolelyForNonProfitPurpose
+  | otherPartIXProvisionDeemsFactsBasedOnCommercialExtent
+  | otherPersonIsPrescribedPersonOrClassForS225_2_4
+  | otherwiseRebatedRefundedRemittedOrRecoveredBeforePeriodEnd
+  | paidAmountAndInterestAtOrBeforeFiling
+  | particularPersonDeemedUnderS180dToHavePaidNonResidentTax
+  | partiesAgreeInPrescribedFormForS178_8_4
+  | passengerVehicleAcqImpOrBroughtInAsCapitalPropInCommercial
+  | passengerVehicleImprovementPushesCostAboveItaS13_7Ceiling
+  | payerConsideredAllowanceReasonableAtPayment
+  | paysRemunerationToOfficer
+  | paysWarrantyReimbursementWithWrittenTaxIndication
+  | postCessationTaxForPreCessationServicesOrRentInOtherActivities
+  | postEffectiveLeaseTaxPreviouslyClaimedAsItc
+  | postEffectiveOperatingTaxPreviouslyClaimedAsItc
+  | preExpansionTaxForPostExpansionServicesOrRentInOtherActivities
+  | prescribedParticipatingProvinceAllowanceCircumstances
+  | prescribedRegistrantInCommercialActivitySuppliesArtistIppOnBehalfOfOther
+  | principalAndAgentJointlyElectInWriting
+  | principalIsRegistrant
+  | priorDisentitlementSolelyForS169_4BeforeFiling
+  | priorItcClaimedForPostCessationServicesOrLeaseInOtherActivities
+  | priorItcClaimedForPostCessationServicesOrRentRoyaltyPeriod
+  | propertyBroughtIntoParticipatingProvinceUnderS220_05
+  | propertyHeldImmediatelyBeforeCessation
+  | propertyHeldImmediatelyBeforeForCommercialActivities
+  | propertyLastSuppliedByLease
+  | propertyLastSuppliedBySale
+  | propertyLastUsedOrAcquiredInS141_01Endeavour
+  | provincialHstOrPrescribedTaxAppliesUnderS202_4AiiToIv
+  | provincialTaxUnderS165_2OrS212_1Payable
+  | purchasedOrLeasedPassengerVehicleOrAircraft
+  | purposeFacilitatesAnyPersonsEndeavour
+  | purposeFacilitatesOtherPersonsPropertyOrService
+  | qualityNatureOrCostReasonableForCommercialActivities
+  | realPropertyIncludesResidentialComplexAndNonResidentialPart
+  | reasonableForPayerToHaveSoConsidered
+  | receivesNonConsiderationAssistanceFromQualifyingPublicBody
+  | recipientIsPublicSectorBodyOrGovBoard
+  | recipientOfSpecifiedSupplyMadeOutsideCanada
+  | recipientSuppliedGoodsOutsideCanadaBeforeRelease
+  | registrantActsAsAuctioneerAndAgentInCommercialActivityForTppAuction
+  | registrantActsAsBillingAgentChargingAndCollectingWithoutSupplyAgency
+  | registrantActsAsNonAuctionAgentForTaxCollectingSupplierNon177_1d
+  | registrantAgentActsInCommercialActivity
+  | registrantMakesFmvTaxableSupplyToIndividualDueInPeriod
+  | registrationAppliesToOtherCommercialActivities
+  | registrationBeginsToApplyToOtherCommercialActivities
+  | registrationCeasesToApplyToOtherCommercialActivities
+  | regularlySuppliesSpecifiedServicesPerformedByIndividualsWithDisabilities
+  | reimbursementForPartnershipMemberInput
+  | reimbursementPaidAfterMemberFiledS238ReturnClaimingItc
+  | reportedAtLeast3MonthsBeforeS298_1Expiry
+  | reportedPriorErrorInWritingAtOrBeforeFiling
+  | reportedSelfAssessedSupplyTaxInReturn
+  | requiredToSelfAssessOrReportSupplyTaxInReturn
+  | s141_02FinancialInstitutionAllocationApplies
+  | s155_1NonArmsLengthFmvRuleApplies
+  | s15_1WithYearEndResidenceInParticipatingProvince
+  | s167BusinessAssetElectionApplies
+  | s169_2AppliesToImportedGoods
+  | s170BarredItcOnLastAcqOrImp
+  | s171_1Applies
+  | s173AppliesToAppropriatedPropertyOrService
+  | s173_1dExclusionIToIVApplies
+  | s173_2ElectionBecomesEffectiveInPeriod
+  | s173_2ElectionInEffect
+  | s175_2PartnershipReturnFilingExclusionApplies
+  | s177_1_3PrescribedAuctionElectionApplies
+  | s178_8_3AgreementEnteredForPreviousImportation
+  | s178_8_3AgreementInEffect
+  | s178_8_4Or7Or8Or9DisappliesS178_8_2
+  | s178_8_5AgreementInEffect
+  | s180OrS211_23_1ciDeemsTaxPaidEqualToDivIIITax
+  | s199_1ExcludesProperty
+  | s225_2_4ElectionInPrescribedForm
+  | s225_2_4ElectionMadeBySlfi
+  | s225_2_6_1RevocationInPrescribedForm
+  | s263_01WouldBarRebateToConstructiveImporter
+  | s272_1_2bAppliesToInput
+  | s6_1aOrEWithLastEstablishmentInParticipatingProvince
+  | specifiedImporterIdentifiedUnderCustomsActS32AndPaidDivIIITax
+  | specifiedImporterIssuesTaxAdjustmentNoteWithinReasonableTime
+  | substantiallyAllConsumptionOrUseInCommercialActivities
+  | substantiallyAllConsumptionOrUseInNonCommercialActivities
+  | substantiallyAllDayAuctionConsiderationFromElectedPrescribedProp
+  | substantiallyAllIntendedUseOnAcqImpBringInCommercial
+  | substantiallyAllIntendedUseOnAcqImpBringInNonCommercial
+  | substantiallyAllLeasesProvideShortTermPossession
+  | substantiallyAllSuppliesAreTaxableSupplies
+  | supplierAndRegistrantNotAtArmsLength
+  | suppliesMadeByAnotherSlfi
+  | supplyIncludesCopyrightActS82LevyCollectionOrDistribution
+  | supplyMadeInParticipatingProvince
+  | supplyOfDiningRecreationalOrSportingClubMembership
+  | taxBecamePayableBeforeBecomingRegistrant
+  | taxBecomesPayableAfterBecomingRegistrant
+  | taxBecomesPayableAfterCessation
+  | taxBecomesPayableOrPaidWithoutBecomingPayableInPeriod
+  | taxCalculatedOnReasonableConsiderationOrValue
+  | taxExemptUnderOtherActOrLaw
+  | taxRelatesToPostEffectiveOperatingPropertyOrServices
+  | unclaimedPreElectionItcOrSpecifiedSupplyDeduction
+  | usedExclusivelyInCommercialThroughoutPeriodUntilImprovementTax
+  | usesCapitalMusicalInstrumentInEmploymentOrPartnershipBusiness
+  | wasSmallSupplierImmediatelyBefore
+  | workSpaceIsPrincipalPlaceOfBusiness
+  | workSpaceUsedExclusivelyToEarnBusinessIncome
+  | workSpaceUsedRegularlyAndContinuouslyToMeetClients
+  | workerPaidTaxOnInputForPersonsActivitiesAndReimbursed
+  deriving Repr, DecidableEq, BEq
+
+/-- Decidable condition DSL for Excise Tax Act (E-15) block `eta-input-tax-credits`.
+    Calendar-day counts (`daysLt`, `daysLe`, `daysGt`, `daysGe`) measure elapsed days
+    (e.g., s. 178.7(3)-(4) 365-day lookback ending immediately before the effective day
+    excludes `days <= 365`, whereas s. 225.2(6.1) requires `days >= 365`).
+    Year-month boundaries (`yyyymmLt`, `yyyymmGe`) are exact for month-start cutoffs
+    (July 1, 2006 = `200607`; January 1, 2008 = `200801`). -/
+inductive EtaItcCond where
+  | fact (f : EtaItcFact)
+  | not (c : EtaItcCond)
+  | and (a b : EtaItcCond)
+  | or (a b : EtaItcCond)
+  | yyyymmLt (n : Nat)
+  | yyyymmGe (n : Nat)
+  | daysLt (n : Nat)
+  | daysLe (n : Nat)
+  | daysGt (n : Nat)
+  | daysGe (n : Nat)
+  | costLe (limit : Int)
+  | completedYearsGe (n : Nat)
+  deriving Repr, DecidableEq, BEq
+
+/-- Evaluation environment for `EtaItcCond`. -/
+structure EtaItcEnv where
+  facts : List EtaItcFact := []
+  yyyymm : Nat := 0
+  days : Nat := 0
+  cost : Int := 0
+  completedYears : Nat := 0
+  deriving Repr, DecidableEq
+
+/-- Decidable evaluator for `EtaItcCond`. -/
+def evalEtaItcCond (env : EtaItcEnv) : EtaItcCond → Bool
+  | .fact f => env.facts.contains f
+  | .not c => !(evalEtaItcCond env c)
+  | .and a b => evalEtaItcCond env a && evalEtaItcCond env b
+  | .or a b => evalEtaItcCond env a || evalEtaItcCond env b
+  | .yyyymmLt n => decide (env.yyyymm < n)
+  | .yyyymmGe n => decide (env.yyyymm ≥ n)
+  | .daysLt n => decide (env.days < n)
+  | .daysLe n => decide (env.days ≤ n)
+  | .daysGt n => decide (env.days > n)
+  | .daysGe n => decide (env.days ≥ n)
+  | .costLe limit => decide (env.cost ≤ limit)
+  | .completedYearsGe n => decide (env.completedYears ≥ n)
+
+/-- Atomic statutory facts for `cc-homicide-causation` (Criminal Code,
+    `C-46`, Part VIII ss. 222–228). Zero string atoms: every constructor
+    models a statutory element in ss. 222–228. -/
+inductive HomicideFact where
+  | causesDeathOfHumanBeing
+  | homicideIsCulpable
+  | byUnlawfulAct
+  | byCriminalNegligence
+  | byThreatsFearOrDeceptionCausingSelfAct
+  | byWilfullyFrightening
+  | victimIsChildOrSickPerson
+  | solelyByProcuringExecutionViaFalseEvidence
+  | childCompletelyProceededLivingFromMother
+  | causesPreOrDuringBirthInjuryToChild
+  | childDiesAfterBecomingHumanBeingFromInjury
+  | actOrOmissionResultsInDeathOfHumanBeing
+  | causesDangerousBodilyInjury
+  | causesBodilyInjury
+  | deathResultsFromBodilyInjury
+  | isMedicalPractitioner
+  | isNursePractitioner
+  | providesMaidInAccordanceWithS241_2
+  | aidsPractitionerProvidingMaidUnderS241_2
+  | invokesS227_1Or2Exemption
+  | allExemptionFactsTrue
+  | hasReasonableMistakenBeliefOfExemptionFact
+  | consentsToMaidProvidedUnderS241_2
+  | byInfluenceOnMindAlone
+  | byDisorderOrDiseaseFromMindAlone
+  deriving DecidableEq, Repr
+
+/-- Typed case record for evaluating Criminal Code (`C-46`) Part VIII
+    homicide and causation conditions (`cc-homicide-causation`, ss. 222–228). -/
+structure HomicideCase where
+  facts : List HomicideFact := []
+  deriving DecidableEq, Repr
+
+/-- Whether an atomic homicide/causation fact holds for a case. -/
+def homicideFactHolds (c : HomicideCase) (f : HomicideFact) : Bool :=
+  c.facts.contains f
+
+/-- Typed condition language for Criminal Code (`C-46`) Part VIII homicide
+    and causation (`cc-homicide-causation`, ss. 222–228). Zero string atoms. -/
+inductive HomicideCond where
+  | hasFact : HomicideFact → HomicideCond
+  | and : HomicideCond → HomicideCond → HomicideCond
+  | or : HomicideCond → HomicideCond → HomicideCond
+  | not : HomicideCond → HomicideCond
+  deriving DecidableEq, Repr
+
+/-- Evaluate a typed homicide/causation condition against a `HomicideCase`. -/
+def evalHomicideCond (c : HomicideCase) : HomicideCond → Bool
+  | .hasFact f => homicideFactHolds c f
+  | .and a b => evalHomicideCond c a && evalHomicideCond c b
+  | .or a b => evalHomicideCond c a || evalHomicideCond c b
+  | .not a => !evalHomicideCond c a
+/-- Atomic statutory facts for `ita-capital-gains-acb` (Income Tax Act,
+    `I-3.3`, Division B, Subdivision c — s. 45, s. 46(2)–(4), ss. 47–53).
+    Zero string atoms: numeric and date thresholds live on `AcbCase`. -/
+inductive AcbFact where
+  -- s. 45 change in use
+  | acquiredOtherCommencedIncome
+  | acquiredIncomeCommencedOther
+  | regularlyUsedPartIncomePartOther
+  | propertyDisposedOf
+  | relationIncomeOtherUseChanged
+  | nonResidentTaxpayer
+  | electsInPartIReturn
+  | s45_1a_iOr13_7bApplies
+  | s45_1c_iiOr13_7d_iApplies
+  | rescindsElectionInSubsequentReturn
+  | acquiredInWholeOrPartForIncome
+  | ceasesIncomeBecomesPrincipalResidence
+  | ministerialDemandSent
+  | notifiedOnOrBeforeFilingDueDate
+  | ccaAllowedToTaxpayerSpouseOrTrust
+  -- s. 46(2)-(4) personal-use property
+  | disposedPartOfPupRetainedPart
+  | excludedGiftPupUnder46_5
+  | pupOrdinarilyDisposedAsSet
+  | multiDispToOnePersonOrNonArmLengthGroup
+  | pupFmvDecreaseInCorpPartnershipOrTrust
+  | reasonablyRegardedAffectsShareOrInterestGainLoss
+  -- s. 47 / 47.1 identical properties & ISIP
+  | ownsIdenticalAndAcquiresNewIdentical
+  | identicalDebtObligationsOfDebtor
+  | s7_7Security
+  | s7_1_1Or1_5Or8Or147_10_1Applies
+  | s7_1_31Applies
+  | applying47_1_27Or28Consistent
+  | former47_1_10fAppliedPre1986IsipTerm
+  | isipParticipantOnJan1_1986
+  -- s. 48.1 SBC going public
+  | individualOwnsCapitalShare
+  | sbcCeasesBecauseListedOnDesignatedExchange
+  | electsInPrescribedForm48_1
+  | elected48_1ForYear
+  | notElectedByFilingDueDate
+  | paidEstimatedPenaltyWithLateElection
+  | lateFiled48_1_3aElection
+  | noticeOfAssessmentForUnpaidExcess
+  -- s. 49 options
+  | grantsOption
+  | optionForPrincipalResidence
+  | corpOptionToIssueOwnSharesOrDebt
+  | trustOptionToIssueOwnUnits
+  | s49_1bOptionExpires
+  | armLengthAtGrantAndExpiry
+  | resourceExpenseConsiderationAgreement
+  | s49_1cOptionExpires
+  | nonArmLengthWithTrustAtExpiryOrGrant
+  | optionToAcquireExercised
+  | exercisesOptionToAcquireSpecifiedProperty
+  | optionToDisposeExercised
+  | individualOtherThanTrust
+  | disposesPropertyOnOptionExercise
+  | electsInDispositionYearReturn
+  | optionGrantedInitialExercisedSubsequentYear
+  | filedInitialYearReturnUnder150
+  | filedAmendedInitialReturnBySubsequentDeadline
+  | grantedOriginalOptionUnder49_1Or2Or2_1
+  | grantsExtensionOrRenewalOfOriginalOption
+  -- s. 50 bad debts, insolvent shares, RHOSP
+  | nonPupBadDebtAtYearEnd
+  | nonPupShareCorpBankrupt
+  | nonPupShareWuraS6InsolventWindingUp
+  | nonPupShareInsolventNoBizNilFmvExpectedDissolution
+  | elects50_1InReturn
+  | deemedDisposedUnder50_1b_iii
+  | ownsShareWhenCorpOrControlledResumesBusiness
+  | pupDebtArmLengthDebtorAtYearEnd
+  | establishedBadDebtInYear
+  | trustGovernedByRhospEndOf1985
+  -- s. 51 / 51.1 convertible property & debt
+  | acquiresShareInExchangeForCorpShare
+  | acquiresShareInExchangeForConvertibleCorpDebt
+  | receivedNonShareConsideration
+  | s51_2Applies
+  | s51_4Applies
+  | s51_1WouldOtherwiseApply
+  | excessRegardedAsBenefitToRelatedPerson
+  | s51_2ConditionsACApply
+  | s51_1AppliesToOldShareExchange
+  | atOrAfterExchangeTime
+  | s85_1Or85_2Or86Applies
+  | exchangesDebtorDebtForSameDebtorDebtWithRight
+  -- s. 52 cost of certain property
+  | amountNotPreviouslyAddedToCostOrAcb
+  | excludedPropertyUnder52_1
+  | amountIncludedInIncomeOrPartXIII
+  | shareholderReceivedDividendInKind
+  | isStockDividend
+  | shareholderReceivedStockDividend
+  | shareholderIsIndividual
+  | stockDividendIsDividend
+  | acquiredAsLotteryPrize
+  | corpDisposesUnder219_1lReceivesShare
+  | corpBecomesResidentInCanada
+  | shareholderNonResidentAtTime
+  | shareWasTcpImmediatelyBefore
+  -- s. 53 ACB adjustments
+  | s53_1aBranchApplies
+  | s53_1bBranchApplies
+  | s85ElectionMadeForProperty
+  | considerationIncludedCorpShares
+  | appliedForS53_1rPre2005FlowThrough
+  | totalFmvOfFlowThroughInterestsIsNil
+  | s53_2aBranchApplies
+  | s53_2bBranchApplies
+  | receivesS12_1xAmountForNonDepreciableProperty
+  | elects53_2_1ByReturnDueDate
+  | disposedPropertyBeforeYear
+  | vendorDisposesSpecifiedProperty
+  | proceedsUnderListed53_4Rollover
+  | transfereeAcquiresOrReacquiresProperty
+  | vendorTransfereeNonArmLengthBeforeDisp
+  | amalgamatedCorpAcquiresSpecifiedProperty
+  | predecessor53_2g1NotOtherwiseDeducted
+  deriving DecidableEq, Repr
+
+/-- Typed case record for evaluating Income Tax Act (`I-3.3`) `ita-capital-gains-acb`
+    conditions (s. 45, s. 46(2)–(4), ss. 47–53). Numeric and date fields carry
+    exact `Nat` thresholds (zero-guarded on `<` comparisons). -/
+structure AcbCase where
+  daysAfterDemand : Nat := 0
+  ccaYearEnd : Nat := 0
+  pupSetFmvDollars : Nat := 0
+  eventYear : Nat := 0
+  eventYyyymmdd : Nat := 0
+  yearsAfterFilingDueDate : Nat := 0
+  monthsLate : Nat := 0
+  monthsSinceDeemedDisp : Nat := 0
+  fmvBeforeCents : Nat := 0
+  fmvAfterCents : Nat := 0
+  oldPrincipalCents : Nat := 0
+  newPrincipalCents : Nat := 0
+  receiptYear : Nat := 0
+  acqYear : Nat := 0
+  facts : List AcbFact := []
+  deriving DecidableEq, Repr
+
+/-- Whether an atomic `ita-capital-gains-acb` fact holds for a case. -/
+def acbFactHolds (c : AcbCase) (f : AcbFact) : Bool :=
+  c.facts.contains f
+
+/-- Typed condition language for Income Tax Act (`I-3.3`) `ita-capital-gains-acb`
+    (s. 45, s. 46(2)–(4), ss. 47–53). Zero string atoms. -/
+inductive AcbCond where
+  | hasFact : AcbFact → AcbCond
+  | daysAfterDemandAtMost : Nat → AcbCond
+  | ccaYearEndAfter : Nat → AcbCond
+  | pupSetFmvAbove : Nat → AcbCond
+  | eventYearAfter : Nat → AcbCond
+  | eventDateAfter : Nat → AcbCond
+  | eventDateBefore : Nat → AcbCond
+  | yearsAfterFilingDueDateAtMost : Nat → AcbCond
+  | monthsLatePositive : AcbCond
+  | monthsSinceDeemedDispAtMost : Nat → AcbCond
+  | fmvBeforeExceedsAfter : AcbCond
+  | principalAmountsEqual : AcbCond
+  | acqWithin3PriorOrFollowingYear : AcbCond
+  | and : AcbCond → AcbCond → AcbCond
+  | or : AcbCond → AcbCond → AcbCond
+  | not : AcbCond → AcbCond
+  deriving DecidableEq, Repr
+
+/-- Evaluate a typed `ita-capital-gains-acb` condition against an `AcbCase`. -/
+def evalAcbCond (c : AcbCase) : AcbCond → Bool
+  | .hasFact f => acbFactHolds c f
+  | .daysAfterDemandAtMost n => c.daysAfterDemand ≤ n
+  | .ccaYearEndAfter y => y < c.ccaYearEnd
+  | .pupSetFmvAbove n => n < c.pupSetFmvDollars
+  | .eventYearAfter y => y < c.eventYear
+  | .eventDateAfter ymd => ymd < c.eventYyyymmdd
+  | .eventDateBefore ymd => 19000101 ≤ c.eventYyyymmdd && c.eventYyyymmdd < ymd
+  | .yearsAfterFilingDueDateAtMost n => c.yearsAfterFilingDueDate ≤ n
+  | .monthsLatePositive => 0 < c.monthsLate
+  | .monthsSinceDeemedDispAtMost n => c.monthsSinceDeemedDisp ≤ n
+  | .fmvBeforeExceedsAfter => c.fmvAfterCents < c.fmvBeforeCents
+  | .principalAmountsEqual => c.newPrincipalCents == c.oldPrincipalCents
+  | .acqWithin3PriorOrFollowingYear =>
+      1900 ≤ c.acqYear && 1900 ≤ c.receiptYear &&
+      c.receiptYear ≤ c.acqYear + 3 && c.acqYear ≤ c.receiptYear + 1
+  | .and a b => evalAcbCond c a && evalAcbCond c b
+  | .or a b => evalAcbCond c a || evalAcbCond c b
+  | .not a => !evalAcbCond c a
+/-- Atomic statutory facts for `ita-capital-gains-dispositions` (Income Tax Act,
+    `I-3.3`, Division B, Subdivision c — ss. 38.1, 38.2, 39(2)–(13), 39.1,
+    40, 42, 43, 44, 44.1). Zero string atoms: numeric and date thresholds
+    live on `CgDispCase`. -/
+inductive CgDispFact where
+  -- ss. 38.1, 38.2
+  | propInFlowThroughShareClass
+  | listedRolloverApplies
+  | giftingArrOrS98_3OrNonArmLength
+  | transferorReceivesTaxpayerShares
+  | sharesListedOrMutualFundCorp
+  | entitledToAdvantageOnGift
+  | giftOfS38_a1OrA2Property
+  -- s. 39(2)-(13)
+  | fxFluctuationGainOrLoss
+  | s39_1Or1_1WouldApply
+  | ownCapitalStockTransaction
+  | foreignCurrencyDebtObligation
+  | becameParkedObligation
+  | holderNonArmLengthOrSigInterestNow
+  | priorHolderArmLengthNoSigInterest
+  | mainPurposeAvoidS39_2
+  | borrowingFromCreditorAffiliateOrPartnership
+  | loanRepaidInWholeOrPart
+  | electionFiledJointlyByListedPersons
+  | taxpayerIssuedDebtObligation
+  | repurchasedInOpenMarketNormalManner
+  | disposedCanadianSecurityInYear
+  | electsPrescribedFormInReturn39_4
+  | isMutualFundCorpOrTrust
+  | withinS39_5ParasABFG
+  | creditNotDeductedPrecedingYear
+  | taxpayerIsIndividual
+  | taxpayerIsTrust
+  | badDebtDeductionS20_4_2PriorYear
+  | amountReceivedOnAccountOfDebt
+  | paidUnderCorpDebtGuarantee
+  | paidToArmLengthPerson
+  | corpWasSbcAtBothParaCTimes
+  | repaymentOfDescribedAssistanceAfterDisp
+  -- s. 39.1
+  | s104_21DesignationByFlowThroughEntity
+  | acquiredByPartnershipAfterFeb22_1994Under97_2
+  | partnershipFiscalPeriodEndsInYear
+  | gainsFromPostFeb22_1994FteElectionOrAlloc
+  | ceasesToBeMemberShareholderOrBeneficiary
+  -- s. 40(1.01)-(2)
+  | giftOfNonQualifyingSecurityToQualifiedDonee
+  | exceptedGift
+  | claimInPrescribedFormWithReturn
+  | deemedGiftUnderS118_1_13BeforeYearEnd
+  | dispOfCdnResidentCorpSharesToCorp
+  | s84_1_2_31Or2_32ConditionsMet
+  | dispUnderQualifyingBusinessTransfer
+  | dispUnderQualifyingCoopConversion
+  | taxpayerIsCorporation
+  | propIsBondOrDebenture
+  | obligationIsExcludedPropForFaSurplus
+  | threePartiesRelatedUnder80_2j
+  | settlementIncludesOtherCommercialObligations
+  | computingFaExemptOrTaxableSurplus
+  | foreignAffiliateOfOtherTaxpayer
+  | chanceOrRightInLotteryOrPoolBettingS205
+  | controlledCorpControlledInYear
+  | prescribedCorpOrPlanShareOrSubstituted
+  -- s. 40(3)-(16)
+  | limitedPartnerOrAlwaysSpecifiedMember
+  | feb22_1994ExcludedInterestApplies
+  | memberOfProfessionalPartnershipAtPeriodEnd
+  | taxpayerIsGraduatedRateEstate
+  | electedInFiscalPeriodEndReturn
+  | s40_3_13LoanPaymentOrIndebtednessOccurs
+  | partOfDescribedSeries40_3_13
+  | mainReasonAvoidS40_3_1
+  | s40_3_14ParasAToDMet
+  | businessOrPropHeldFromFeb22_1994
+  | substantialCapitalContribOrDebtIncrease
+  | s40_3_16ParasAToDMet
+  | s40_3_18SuccessionOrDocCaseMet
+  | electedUnderS180_01_1
+  | dispInSuperficialLossParasCToG
+  | substitutedPropOwnedAtWindowEnd
+  | s40_3_3Applies
+  | corpAffiliatedAfterDisp
+  | distressPreferredOrExcludedProp
+  | s164_6ElectionCoversEstateLoss
+  | dispAfterCeasingCanadianResidency
+  | dividendsReceivedWhileNonResidentAfterAcq
+  | dispToIndividualUnderS70_6Or73_1
+  | ownedEnd1981AndContinuouslyFrom1982
+  | trustOwnedEnd2016AndContinuouslyFrom2017
+  | trustInPrincipalResSubparaC1_iii1
+  | firstDispByTrustAfter2016
+  | acquiredInSatisfactionOfTrustCapitalInterest
+  | s107_2Applies
+  | s107_4Applies
+  | nonResidentPerson
+  | s115ReadingTestsBCMet
+  | fxDebtFluctuationAfterPriorS111_12Realization
+  | s40_10Applies
+  | subpara38_a1_iOr_iiiApplies
+  | propInClass14_1ForBusiness
+  | s40_13ParasAToDMet
+  | s40_13Applies
+  | s40_15ParasAAndBMet
+  | s40_15Applies
+  -- ss. 42, 43
+  | receivedOrReceivableBySpecifiedDate
+  | receivedOrReceivableAfterSpecifiedDate
+  | outlayPaidOrPayableBySpecifiedDate
+  | outlayPaidOrPayableAfterSpecifiedDate
+  | dispOfCovenantEasementUnder110_1_5Or118_1_12
+  | partDispSolelyFromTrustPaymentRight
+  | preventedOnlyByDispDefParasHI
+  -- s. 44
+  | formerPropInS44_1ParaA
+  | formerPropInS44_1ParaB
+  | formerPropIsCorpShare
+  | replacementDisposedBeforeFormerDisp
+  | electsS44_1InAcqYearReturn
+  | s44_1ElectionInEffect
+  | afterDispOfFormerProp
+  | formerPropIsRealOrImmovable
+  | s73_3And73_3_1AppliedWithChild
+  | compensationDistributedToBeneficiaries
+  | electsS44_6InAcqYearReturn
+  | s44_7CaseAToCMet
+  -- s. 44.1
+  | s44_1_10ExcludesCorp
+  | agreementInWriting
+  | commonShareIssuedToIndividual
+  | eachShareMeetsS44_1QdParasAToC
+  | s44_1_9Applies
+  | designatedInYearReturn44_1
+  | individualMadeQualifyingDispInYear
+  | acquiredOnDeathOfSpouseOrParent
+  | s44_1_4ParaAOrBMet
+  | acquiredOnMarriageOrClpSettlement
+  | eligibleSmallBusShareAndS73_1Applied
+  | newSharesSoleConsideration
+  | listed44_1RolloverApplied
+  | exchangedShareDispWasQualifyingDisp
+  | acquiredForS44_1_8ReasonAToC
+  | canadaActivityTest44_1_9Met
+  | corpWithinS44_1_10ParasAToD
+  | s44_1_12ParasABCMet
+  deriving DecidableEq, Repr
+
+/-- Typed case record for evaluating Income Tax Act (`I-3.3`)
+    `ita-capital-gains-dispositions` conditions (ss. 38.1, 38.2, 39(2)–(13),
+    39.1, 40, 42, 43, 44, 44.1). Numeric and date fields carry exact `Nat`
+    thresholds (zero-guarded on `<` comparisons). -/
+structure CgDispCase where
+  eventYear : Nat := 0
+  eventYyyymmdd : Nat := 0
+  yearsAfterTime : Nat := 0
+  daysFromDisposition : Nat := 0
+  monthsAfterInitialYearEnd : Nat := 0
+  taxYearsAfterInitialYear : Nat := 0
+  daysAfterReceipt : Nat := 0
+  carryingValueBeforeDollars : Nat := 0
+  carryingValueAfterDollars : Nat := 0
+  dispYear : Nat := 0
+  acqYear : Nat := 0
+  monthsBeforeParticularTime : Nat := 0
+  costPlus53_1Cents : Nat := 0
+  s53_2DeductionsCents : Nat := 0
+  proceedsCents : Nat := 0
+  totalAcbCents : Nat := 0
+  facts : List CgDispFact := []
+  deriving DecidableEq, Repr
+
+/-- Whether an atomic `ita-capital-gains-dispositions` fact holds for a case. -/
+def cgDispFactHolds (c : CgDispCase) (f : CgDispFact) : Bool :=
+  c.facts.contains f
+
+/-- Typed condition language for Income Tax Act (`I-3.3`)
+    `ita-capital-gains-dispositions`. Zero string atoms. -/
+inductive CgDispCond where
+  | hasFact : CgDispFact → CgDispCond
+  | eventYearAfter : Nat → CgDispCond
+  | eventYearBefore : Nat → CgDispCond
+  | eventDateAfter : Nat → CgDispCond
+  | eventDateBefore : Nat → CgDispCond
+  | yearsAfterTimeAtMost : Nat → CgDispCond
+  | daysFromDispAtMost : Nat → CgDispCond
+  | s44ParaAWindowMet : CgDispCond
+  | s44OtherWindowMet : CgDispCond
+  | daysAfterReceiptAtMost : Nat → CgDispCond
+  | carryingValueAtMost : Nat → CgDispCond
+  | acqInDispOrFollowingYear : CgDispCond
+  | monthsBeforeTimeAtMost : Nat → CgDispCond
+  | s53_2ExceedsCostPlus53_1 : CgDispCond
+  | proceedsEqualTotalAcb : CgDispCond
+  | and : CgDispCond → CgDispCond → CgDispCond
+  | or : CgDispCond → CgDispCond → CgDispCond
+  | not : CgDispCond → CgDispCond
+  deriving DecidableEq, Repr
+
+/-- Evaluate a typed `ita-capital-gains-dispositions` condition against a `CgDispCase`. -/
+def evalCgDispCond (c : CgDispCase) : CgDispCond → Bool
+  | .hasFact f => cgDispFactHolds c f
+  | .eventYearAfter y => y < c.eventYear
+  | .eventYearBefore y => 1900 ≤ c.eventYear && c.eventYear < y
+  | .eventDateAfter ymd => ymd < c.eventYyyymmdd
+  | .eventDateBefore ymd => 19000101 ≤ c.eventYyyymmdd && c.eventYyyymmdd < ymd
+  | .yearsAfterTimeAtMost n => c.yearsAfterTime ≤ n
+  | .daysFromDispAtMost n => c.daysFromDisposition ≤ n
+  | .s44ParaAWindowMet => c.monthsAfterInitialYearEnd ≤ 24 || c.taxYearsAfterInitialYear ≤ 2
+  | .s44OtherWindowMet => c.monthsAfterInitialYearEnd ≤ 12 || c.taxYearsAfterInitialYear ≤ 1
+  | .daysAfterReceiptAtMost n => c.daysAfterReceipt ≤ n
+  | .carryingValueAtMost lim =>
+      c.carryingValueBeforeDollars ≤ lim && c.carryingValueAfterDollars ≤ lim
+  | .acqInDispOrFollowingYear =>
+      1900 ≤ c.dispYear && (c.acqYear == c.dispYear || c.acqYear == c.dispYear + 1)
+  | .monthsBeforeTimeAtMost n => c.monthsBeforeParticularTime ≤ n
+  | .s53_2ExceedsCostPlus53_1 => c.costPlus53_1Cents < c.s53_2DeductionsCents
+  | .proceedsEqualTotalAcb => c.proceedsCents == c.totalAcbCents
+  | .and a b => evalCgDispCond c a && evalCgDispCond c b
+  | .or a b => evalCgDispCond c a || evalCgDispCond c b
+  | .not a => !evalCgDispCond c a
+
+/-- Atomic statutory facts for `ita-capital-gains-definitions` (Income Tax Act,
+    `I-3.3`, Division B, Subdivision c in part — the s. 54 definitions not in
+    `ita-capital-gains-core`, s. 54.2, s. 55, and the re-encoded closure
+    definitions from ss. 66(15), 89(1), 110.6(1), 248(1), 249(1) and 251).
+    Zero string atoms: numeric and date thresholds live on `CgDefCase`. -/
+inductive CgDefFact where
+  | acquisitionOnDistributionExchangeOrRedemption
+  | allShareCapitalBelongsToParent
+  | allSharesHeldByPublicCorpOrItsSwoc
+  | applying55_2StockDividendAmount
+  | applying55_2_1b_ii_A
+  | applying55_3_1b
+  | applying55_3_1cOrD
+  | applying55_3a
+  | computingCapitalDividendAccount
+  | computingPaidUpCapital
+  | computingThresholdAtParticularTime
+  | considerationIncludedCorpShares
+  | controlAcquiredSolelyByIncorporationOrDirectorQualifyingShares
+  | corpFormedByAmalgamation
+  | corpHas131_8MutualFundMeaning
+  | corpMeetsPublicCorporationTest
+  | corpReceivedDividendWithTaxablePart
+  | corpShareholderAndSpecifiedShareholderDuringSeries
+  | dealsAtArmsLengthThroughoutSeries
+  | determiningAmountUnderAct
+  | determiningArmsLength
+  | determiningRelatedPersons
+  | determiningSafeIncomeTimeForSeries
+  | determiningTaxationYear
+  | disposedAllOrSubstantiallyAllBusinessAssets
+  | dividendExceedsSafeIncomeAmount
+  | dividendFromUnrelatedDistributingCorp
+  | dividendInButterflyReorganization
+  | dividendNotWithinTaxableDividendExclusions
+  | dividendOn84_2Or3Redemption
+  | dividendOnPermittedRedemptionOrWindingUp
+  | dividendPaidByShareIssuance
+  | dividendRecipientCorpResidentInCanada
+  | dividendToUnrelatedDistributingCorp
+  | eachTransfereeReceivesProportionalTypeProperty
+  | entitledToDeduction112Or138
+  | entityMeetsRegisteredCharityTest
+  | exchangeUnder51_1Or86_1NoControlAcquired
+  | fffcShareConditionsMet
+  | graduatedRateEstateConditionsMet
+  | identifyingDividendUnderAct
+  | identifyingShareholderUnderAct
+  | incomePeriodForeignAffiliate
+  | incomePeriodPrivateCorp
+  | incomePeriodResidentNonPrivateCorp
+  | increaseFromMoneyShareIssueRedeemedBeforeDividend
+  | mainPurposeToCreateRelationOrControlToAvoid55_2
+  | ministerOfFinanceDesignationInEffect
+  | moreThan50PercentShareCapitalBelongsToParent
+  | noUnrelatedPersonEvents55_3a
+  | nonResidentGainNotInCanadianTaxableIncome
+  | ownsAtLeast10PercentOfClass
+  | participantExchangeInContemplationOfDistribution
+  | partnershipAssetTestMet
+  | personNotResidentInCanada
+  | propertyBecameDistributingCorpPropertyOutsideListedRoutes
+  | propertyIsCapitalProperty
+  | propertyIsShareTrustPartnershipOrOption
+  | propertyWithinTcpParagraphs
+  | purposeOrResultTest55_2_1bMet
+  | qsbcShareConditionsMet
+  | qualifiedPersonParasAToFMet
+  | recipientHoldsShareReceivingStockDividend
+  | redemptionDescribedInPermittedRedemptionParas
+  | relatednessDeterminationFor55
+  | s55_2AppliesUnder2_1
+  | s55_2DividendReceivedInSeries
+  | s55_2WouldApplyWithout2_1c
+  | s55_2_3Applies
+  | s55_2_4AppliesToStockDividend
+  | s55_3_01gConditionsMet
+  | s55_3_1bEventOccurs
+  | s55_6ParasAToDMet
+  | s88_1WindingUpOccurred
+  | s88_1WindingUpOr87_11AmalgamationOfSwoc
+  | shareAcquiredFromPersonalTrustForCapitalInterest
+  | shareAcquiredInContemplationOfDistributionNotExcepted
+  | shareIssuedUnderFlowThroughAgreement
+  | shareOrRightIsFlowThroughShare
+  | shareParticipatesBeyondPaidUpPlusPremium
+  | shareRedeemedOnStatutoryDissentRight
+  | shareRedeemedOrCancelledOutsideDescribedAmalgamation
+  | shareWithinGrandfatheredParagraphs
+  | specifiedClassParasAToDMet
+  | specifiedCorpParasAToDMet
+  | specifiedShareholderTestFor3_1bOr3_2h
+  | specifiedShareholderTestForQualifiedPersonOr3_1b
+  | stockDivFmvExceedsPucIncrease
+  | transferBySpecifiedCorpToAcquiror
+  | transferOfCorpPropertyToTransferees
+  | trustHas132_6MutualFundMeaning
+  | trustMeetsPersonalTrustTest
+  | twoCorpsRelatedToSameCorp
+  | unrelatedAcquisitionsExceed10PercentOfDistribution
+  | unrelatedAcquisitionsExceed10PercentOfRetainedProperty
+  deriving DecidableEq, Repr
+
+/-- Typed case record for evaluating Income Tax Act (`I-3.3`)
+    `ita-capital-gains-definitions` conditions. Numeric and date fields
+    carry exact `Nat` thresholds (zero-guarded on `<` comparisons). -/
+structure CgDefCase where
+  eventYear : Nat := 0
+  eventYyyymmdd : Nat := 0
+  facts : List CgDefFact := []
+  deriving DecidableEq, Repr
+
+/-- Whether an atomic `ita-capital-gains-definitions` fact holds for a case. -/
+def cgDefFactHolds (c : CgDefCase) (f : CgDefFact) : Bool :=
+  c.facts.contains f
+
+/-- Typed condition language for Income Tax Act (`I-3.3`)
+    `ita-capital-gains-definitions`. Zero string atoms. -/
+inductive CgDefCond where
+  | hasFact : CgDefFact → CgDefCond
+  | eventYearAfter : Nat → CgDefCond
+  | eventYearBefore : Nat → CgDefCond
+  | eventDateAfter : Nat → CgDefCond
+  | eventDateBefore : Nat → CgDefCond
+  | and : CgDefCond → CgDefCond → CgDefCond
+  | or : CgDefCond → CgDefCond → CgDefCond
+  | not : CgDefCond → CgDefCond
+  deriving DecidableEq, Repr
+
+/-- Evaluate a typed `ita-capital-gains-definitions` condition against a `CgDefCase`. -/
+def evalCgDefCond (c : CgDefCase) : CgDefCond → Bool
+  | .hasFact f => cgDefFactHolds c f
+  | .eventYearAfter y => y < c.eventYear
+  | .eventYearBefore y => 1900 ≤ c.eventYear && c.eventYear < y
+  | .eventDateAfter ymd => ymd < c.eventYyyymmdd
+  | .eventDateBefore ymd => 19000101 ≤ c.eventYyyymmdd && c.eventYyyymmdd < ymd
+  | .and a b => evalCgDefCond c a && evalCgDefCond c b
+  | .or a b => evalCgDefCond c a || evalCgDefCond c b
+  | .not a => !evalCgDefCond c a
+
+/-- Payment quarter selector for `oas-pension-eligibility-amount`
+    (Old Age Security Act, `O-9`, s. 2): the quarter a payment
+    quarter commences in, or `unspecified`. -/
+inductive OasPensionQuarter where
+  | unspecified
+  | april
+  | july
+  | october
+  | january
+  deriving DecidableEq, Repr
+
+/-- Atomic statutory facts for `oas-pension-eligibility-amount`
+    (Old Age Security Act, `O-9`, Part I in part: ss. 2, 2.1, 3, 4,
+    4.1, 5, 5.1, 6, 7, 7.1) and `oas-pension-payment` (ss. 8 to 9.3).
+    Zero string atoms: numeric and date thresholds live on
+    `OasPensionCase`. -/
+inductive OasPensionFact where
+  -- s. 3(1) status on July 1, 1977 and the s. 4(1) gate
+  | wasPensionerOn19770701
+  | residedInCanadaOn19770701
+  | residedInCanadaAfter18Before19770701
+  | heldValidImmigrationVisaOn19770701
+  | eligibleForFullPensionUnderS3_1
+  | citizenOnDayPrecedingApproval
+  | legallyResidentInCanadaOnDayPrecedingApproval
+  | citizenOnDayPrecedingCeasingResidence
+  | legallyResidentInCanadaOnDayPrecedingCeasingResidence
+  -- residence limbs of s. 3(1)(b)(iii) and s. 3(2)(b)
+  | residedInCanada10YearsPrecedingApproval
+  | residedInCanada1YearPrecedingApproval
+  | residentInCanadaOnDayPrecedingApproval
+  -- ss. 2.1(1), 3(3), 3(4) amount definitions
+  | fullPensionCalculatedUnderSection7
+  | fullAmountExcludesS7_1DeferralIncrease
+  | yearsResidedRoundedPerS3_4
+  | fullMonthlyPensionUnderS7Per2_1_1
+  | calculatingPartialPensionUnderS3_3
+  -- s. 3(5)
+  | partialPensionApplicationApproved
+  | increaseBasedOnPostApprovalResidence
+  -- s. 4(2)
+  | regulationsMadeForS4_1Purposes
+  -- ss. 4.1, 5(4) to 5(8) waiver machinery
+  | ministerIntendsToWaiveApplicationUnderS5_4
+  | availableInfoIncludesPrescribedInfo
+  | noEvidenceToTheContrary
+  | waiverExercisedOnDayAttains65
+  | ministerSatisfiedOnDayAttains65OfQualification
+  | beforeDayAttains65
+  | inaccuraciesInMinisterInfoUnderS5_5
+  | personDeclinesWaiverInWriting
+  -- s. 5(1) payment prerequisites
+  | qualifiedUnderS3_1OrS3_2
+  | applicationMadeOrDeemedOrWaived
+  | applicationApproved
+  | statutoryExceptionAuthorizesPriorPayment
+  -- s. 5(2)
+  | allowanceCeasedPayableUnderPartIII
+  | cessationByReasonOfAttaining65
+  -- s. 5(3) incarceration
+  | federalPenitentiarySentence
+  | provincialAgreementUnderDesdaS41
+  -- s. 5.1 withdrawal
+  | writtenWithdrawalNoticeGivenToMinister
+  | beforePensionPaymentCommences
+  | applicationWithdrawnUnderS5_1_1
+  | proposedUseAfterWithdrawal
+  | useIsEligibilityDetermination
+  -- s. 6 census information
+  | requestToAscertainAgeOfPensionerOrApplicant
+  | oasRegulationConditionsSatisfied
+  -- s. 7(2) indexation inputs
+  | adjustmentInPrescribedManner
+  | cpiRatioIsFirstToSecondAdjustmentQuarter
+  -- ss. 7(5), 7.1 deferral and age-75 inputs
+  | fullPensionBaseCalculatedUnderS7_1To4
+  | appliesAfterQualifiedForFullPension
+  | fullPensionBaseUnderS7_1To4ExcludingS7_5
+  | deferralMonthsCountedPerS7_1_4
+  | appliesAfterQualifiedForPartialPension
+  | partialPensionAtQualUnderS3_3ExcludingS7_5
+  | qualifiedToReceiveMonthlyPension
+  | personDecidesOtherwise
+  | monthWouldBeUnpaidOrSuspendedIfPensioner
+  | deferredFullUnderS7_1_1
+  | deferredPartialUnderS7_1_2
+  -- ss. 8 to 9.3 pension payment (oas-pension-payment)
+  | applicationApprovedAfterLastDayOfReceiptMonth
+  | earlierEffectiveDatePrescribedByRegulation
+  | hasAppliedToReceivePension
+  | attained65BeforeApplicationReceived
+  | describedInS5_3
+  | applicationApprovedWhileIncarcerated
+  | releasedFromIncarceration
+  | notifiesMinisterInWritingBeforeOrAfterRelease
+  | pensionerLeftCanada
+  | pensionerContinuesAbsentFromCanada
+  | pensionSuspendedUnderS9_1
+  | pensionerReturnsToCanada
+  | establishesResided20YearsAfter18WhenLeftCanada
+  | pensionerCeasesToResideInCanada
+  | pensionSuspendedUnderS9_3
+  | pensionerResumesResidenceInCanada
+  | establishesResided20YearsAfter18WhenCeasedResidence
+  | pensionerFailsToComplyWithActOrRegulations
+  | pensionSuspendedUnderS9_5
+  | pensionerHasCompliedWithProvisions
+  | requestMadeToMinisterInWriting
+  | ministerApprovesRequestUnderS9_1_1
+  | pensionCeasedPayableUnderS9_1_2
+  | ministerReceivedRequestUnderS9_1_3
+  | pensionSuspendedByVirtueOfS5_3
+  | pensionPaymentCommenced
+  | cancellationRequestInPrescribedMannerAndTime
+  | cancellationRequestGranted
+  | amountsRepaidWithinPrescribedTime
+  deriving DecidableEq, Repr
+
+/-- Typed case record for evaluating Old Age Security Act (`O-9`)
+    Part I pension conditions (`oas-pension-eligibility-amount`,
+    ss. 2, 2.1, 3, 4, 4.1, 5, 5.1, 6, 7, 7.1).
+    - `paymentQuarter`: the quarter a payment quarter commences in (s. 2).
+    - `paymentQuarterStartYyyymmdd`: payment quarter commencement date as
+      `YYYYMMDD` (s. 7(1): `19850101`; s. 7(2): after `19850331`;
+      ss. 7(5), 7.1(5), 7.1(6): on or after `20220701`).
+    - `yyyymm`: benefit month as `YYYYMM` (zero-guarded `≥ 190001` on `<`
+      checks; s. 2 payment period seams at `199804` and `199907`;
+      s. 7.1(4)(a): before `201307`).
+    - `ageYears`: person's age in whole years (ss. 3(1), 3(2): `≥ 65`).
+    - `ageYearsOn19770701`: person's age in whole years on July 1, 1977
+      (s. 3(1)(b)(i): `≥ 25`).
+    - `canadaResYearsAfter18`: aggregate years of residence in Canada after
+      age 18 (s. 3(1)(c): `≥ 40`; s. 3(2): `10 ≤ years < 40`, with the
+      day-before-approval gate below `20`).
+    - `canadaResAggregateMonths`: the same aggregate in months
+      (s. 3(4): not an exact multiple of 12 when rounding down bites).
+    - `presenceYearsBeforeFinal10` / `absenceYearsDuringFinal10`: aggregate
+      presence in Canada before the final 10 years, and aggregate absences
+      during those 10 years (s. 3(1)(b)(iii)(B): presence `≥ 3 ×` absence).
+    - `attained70Yyyymm` / `attained75Yyyymm`: month the person attains age
+      70 or 75 as `YYYYMM` (ss. 7.1(4)(b), 7(5), 7.1(5), 7.1(6): the benefit
+      month is after that month).
+    - `periodYyyymmdd` / `approvalYyyymmdd`: a claimed payment period day and
+      the application approval day as `YYYYMMDD` (s. 5(1): period before
+      approval day).
+    - `incarcerationPeriodMonth`: which month of an incarceration period a
+      payment is in respect of (s. 5(3): beyond the first month).
+    - `prisonSentenceDays`: provincial prison sentence length in days
+      (s. 5(3)(b): `> 90`).
+    - `yearsSinceCensus`: years between a census and the Minister's request
+      (s. 6: `> 30`).
+    - `cpiFirstAdjQuarterMilli` / `cpiSecondAdjQuarterMilli`: Consumer Price
+      Index for the first and second adjustment quarters, scaled by 1000
+      (s. 7(4): first strictly lower than second).
+    - `cpiDropQuarterSecondAdjQuarterMilli`: Consumer Price Index for the
+      second adjustment quarter of the most recent quarter whose first
+      adjustment quarter CPI dropped below its second (the s. 7(4) drop
+      quarter), scaled by 1000; 0 when there is no earlier drop quarter.
+      A later quarter is the recovery quarter when its first adjustment
+      quarter CPI is strictly higher than this baseline.
+    - `effectiveDateYyyymmdd` / `applicationReceivedYyyymmdd`: the
+      approval's earlier effective date and the application receipt day
+      as `YYYYMMDD` (s. 8(1): the effective date is not before the
+      receipt day).
+    - `oneYearBeforeReceiptYyyymmdd` / `attained65Yyyymmdd`: the day
+      one year before the receipt day and the day the applicant
+      attained 65 as `YYYYMMDD` (s. 8(2): the effective day is not
+      before the later of the two).
+    - `monthsOutsideCanadaAfterPensioner`: consecutive months the
+      pensioner has remained outside Canada after becoming a pensioner,
+      exclusive of the month of leaving (s. 9(1): suspension at `≥ 6`).
+    - `monthsSinceCeasedResidence`: months passed after the end of the
+      month in which the pensioner ceased to reside in Canada
+      (s. 9(3): suspension at `≥ 6`).
+    - `monthAfterReceiptYyyymm` / `monthChosenByPensionerYyyymm` /
+      `paymentCommencementYyyymm`: the month after the Minister
+      receives a reinstatement request, the month the pensioner chose
+      in it, and the month payment actually commences, as `YYYYMM`
+      (s. 9.1(4): commencement is the later of the first two). -/
+structure OasPensionCase where
+  paymentQuarter : OasPensionQuarter := .unspecified
+  paymentQuarterStartYyyymmdd : Nat := 0
+  yyyymm : Nat := 0
+  ageYears : Nat := 0
+  ageYearsOn19770701 : Nat := 0
+  canadaResYearsAfter18 : Nat := 0
+  canadaResAggregateMonths : Nat := 0
+  presenceYearsBeforeFinal10 : Nat := 0
+  absenceYearsDuringFinal10 : Nat := 0
+  attained70Yyyymm : Nat := 0
+  attained75Yyyymm : Nat := 0
+  periodYyyymmdd : Nat := 0
+  approvalYyyymmdd : Nat := 0
+  incarcerationPeriodMonth : Nat := 0
+  prisonSentenceDays : Nat := 0
+  yearsSinceCensus : Nat := 0
+  cpiFirstAdjQuarterMilli : Nat := 0
+  cpiSecondAdjQuarterMilli : Nat := 0
+  cpiDropQuarterSecondAdjQuarterMilli : Nat := 0
+  effectiveDateYyyymmdd : Nat := 0
+  applicationReceivedYyyymmdd : Nat := 0
+  oneYearBeforeReceiptYyyymmdd : Nat := 0
+  attained65Yyyymmdd : Nat := 0
+  monthsOutsideCanadaAfterPensioner : Nat := 0
+  monthsSinceCeasedResidence : Nat := 0
+  monthAfterReceiptYyyymm : Nat := 0
+  monthChosenByPensionerYyyymm : Nat := 0
+  paymentCommencementYyyymm : Nat := 0
+  facts : List OasPensionFact := []
+  deriving DecidableEq, Repr
+
+/-- Whether an atomic `oas-pension-eligibility-amount` fact holds
+    for a case. -/
+def oasPensionFactHolds (c : OasPensionCase) (f : OasPensionFact) : Bool :=
+  c.facts.contains f
+
+/-- Typed condition language for Old Age Security Act (`O-9`) Part I
+    (`oas-pension-eligibility-amount`, ss. 2, 2.1, 3, 4, 4.1, 5, 5.1, 6,
+    7, 7.1, and `oas-pension-payment`, ss. 8 to 9.3). Each rule's
+    `oasPensionCond` evaluates to `true` when that rule's operative
+    legal effect is triggered. Zero string atoms. -/
+inductive OasPensionCond where
+  | hasFact : OasPensionFact → OasPensionCond
+  | paymentQuarterIsSpecified : OasPensionCond
+  | paymentQuarterStartEq : Nat → OasPensionCond
+  | paymentQuarterStartAfter : Nat → OasPensionCond
+  | paymentQuarterStartAtLeast : Nat → OasPensionCond
+  | yyyymmBefore : Nat → OasPensionCond
+  | yyyymmInRange : Nat → Nat → OasPensionCond
+  | yyyymmAfter : Nat → OasPensionCond
+  | ageAtLeast : Nat → OasPensionCond
+  | ageOn19770701AtLeast : Nat → OasPensionCond
+  | canadaResYearsAtLeast : Nat → OasPensionCond
+  | canadaResYearsBelow : Nat → OasPensionCond
+  | presenceAtLeast3xAbsence : OasPensionCond
+  | residenceAggregateNotWholeYears : OasPensionCond
+  | residenceDayBeforeApprovalGate : OasPensionCond
+  | monthAfterAttained70Month : OasPensionCond
+  | monthAfterAttained75Month : OasPensionCond
+  | periodBeforeApprovalDay : OasPensionCond
+  | incarcerationMonthBeyondFirst : OasPensionCond
+  | prisonSentenceDaysAbove : Nat → OasPensionCond
+  | yearsSinceCensusAbove : Nat → OasPensionCond
+  | cpiFirstBelowSecond : OasPensionCond
+  | cpiDropBaselineSet : OasPensionCond
+  | cpiRecoveryAboveDropBaseline : OasPensionCond
+  | effectiveDateNotBeforeReceiptDay : OasPensionCond
+  | effectiveDateNotBeforeLaterFloor : OasPensionCond
+  | monthsOutsideCanadaAtLeast : Nat → OasPensionCond
+  | monthsSinceCeasedResidenceAtLeast : Nat → OasPensionCond
+  | paymentCommencesInLaterOfMonths : OasPensionCond
+  | and : OasPensionCond → OasPensionCond → OasPensionCond
+  | or : OasPensionCond → OasPensionCond → OasPensionCond
+  | not : OasPensionCond → OasPensionCond
+  deriving DecidableEq, Repr
+
+/-- Evaluate a typed `oas-pension-eligibility-amount` condition
+    against an `OasPensionCase`. -/
+def evalOasPensionCond (c : OasPensionCase) : OasPensionCond → Bool
+  | .hasFact f => oasPensionFactHolds c f
+  | .paymentQuarterIsSpecified => c.paymentQuarter != .unspecified
+  | .paymentQuarterStartEq ymd => c.paymentQuarterStartYyyymmdd == ymd
+  | .paymentQuarterStartAfter ymd => ymd < c.paymentQuarterStartYyyymmdd
+  | .paymentQuarterStartAtLeast ymd => ymd ≤ c.paymentQuarterStartYyyymmdd
+  | .yyyymmBefore ym => 190001 ≤ c.yyyymm && c.yyyymm < ym
+  | .yyyymmInRange lo hi => lo ≤ c.yyyymm && c.yyyymm < hi
+  | .yyyymmAfter ym => ym < c.yyyymm
+  | .ageAtLeast n => n ≤ c.ageYears
+  | .ageOn19770701AtLeast n => n ≤ c.ageYearsOn19770701
+  | .canadaResYearsAtLeast n => n ≤ c.canadaResYearsAfter18
+  | .canadaResYearsBelow n => c.canadaResYearsAfter18 < n
+  | .presenceAtLeast3xAbsence =>
+      3 * c.absenceYearsDuringFinal10 ≤ c.presenceYearsBeforeFinal10
+  | .residenceAggregateNotWholeYears => c.canadaResAggregateMonths % 12 != 0
+  | .residenceDayBeforeApprovalGate =>
+      20 ≤ c.canadaResYearsAfter18 ||
+        oasPensionFactHolds c .residentInCanadaOnDayPrecedingApproval
+  | .monthAfterAttained70Month =>
+      190001 ≤ c.attained70Yyyymm && c.attained70Yyyymm < c.yyyymm
+  | .monthAfterAttained75Month =>
+      190001 ≤ c.attained75Yyyymm && c.attained75Yyyymm < c.yyyymm
+  | .periodBeforeApprovalDay =>
+      19000101 ≤ c.periodYyyymmdd && c.periodYyyymmdd < c.approvalYyyymmdd
+  | .incarcerationMonthBeyondFirst => 2 ≤ c.incarcerationPeriodMonth
+  | .prisonSentenceDaysAbove n => n < c.prisonSentenceDays
+  | .yearsSinceCensusAbove n => n < c.yearsSinceCensus
+  | .cpiFirstBelowSecond =>
+      0 < c.cpiFirstAdjQuarterMilli &&
+        c.cpiFirstAdjQuarterMilli < c.cpiSecondAdjQuarterMilli
+  | .cpiDropBaselineSet => 0 < c.cpiDropQuarterSecondAdjQuarterMilli
+  | .cpiRecoveryAboveDropBaseline =>
+      0 < c.cpiDropQuarterSecondAdjQuarterMilli &&
+        c.cpiDropQuarterSecondAdjQuarterMilli < c.cpiFirstAdjQuarterMilli
+  | .effectiveDateNotBeforeReceiptDay =>
+      19000101 ≤ c.applicationReceivedYyyymmdd &&
+        c.applicationReceivedYyyymmdd ≤ c.effectiveDateYyyymmdd
+  | .effectiveDateNotBeforeLaterFloor =>
+      19000101 ≤ c.oneYearBeforeReceiptYyyymmdd &&
+        19000101 ≤ c.attained65Yyyymmdd &&
+        max c.oneYearBeforeReceiptYyyymmdd c.attained65Yyyymmdd ≤
+          c.effectiveDateYyyymmdd
+  | .monthsOutsideCanadaAtLeast n => n ≤ c.monthsOutsideCanadaAfterPensioner
+  | .monthsSinceCeasedResidenceAtLeast n =>
+      n ≤ c.monthsSinceCeasedResidence
+  | .paymentCommencesInLaterOfMonths =>
+      190001 ≤ c.monthAfterReceiptYyyymm &&
+        190001 ≤ c.monthChosenByPensionerYyyymm &&
+        c.paymentCommencementYyyymm ==
+          max c.monthAfterReceiptYyyymm c.monthChosenByPensionerYyyymm
+  | .and a b => evalOasPensionCond c a && evalOasPensionCond c b
+  | .or a b => evalOasPensionCond c a || evalOasPensionCond c b
+  | .not a => !evalOasPensionCond c a
+
+/-- Atomic statutory facts for Criminal Code (C-46) ss. 240.1 to 243
+    (`cc-maid-suicide-organs`: trafficking in human organs, counselling
+    or aiding suicide, medical assistance in dying eligibility,
+    safeguards, advance consent, witnesses, independence, reporting,
+    forgery/destruction of documents, neglect in childbirth, and
+    concealing body of child). -/
+inductive CcMaidFact where
+  | abetsPersonInDyingBySuicide
+  | actsAtOtherPersonsExplicitRequest
+  | actsOnBehalfAtDirectionOrInAssociationWithRemover
+  | aidsPersonToDieBySuicide
+  | assessmentsCompleted
+  | beforeAnyPharmacistDispensesSubstance
+  | beforeProvidingMaid
+  | bothPractitionersOpineCapacityLossImminent
+  | capableOfHealthDecisions
+  | carriesOutParticipatesOrFacilitatesOrganRemoval
+  | causesEnduringIntolerableUnrelievableSuffering
+  | childDiesNearBirthAsResultOfFailure
+  | childPermanentlyInjuredAsResultOfFailure
+  | commitsForgeryInRelationToMaidRequest
+  | committedOffence240_1_1
+  | committedOffence240_1_2
+  | committedOffence241_4_1
+  | committedOffence241_4_2
+  | conditionIsMentalIllnessOnly
+  | consentedInWrittenArrangementToAdminIfCapacityLost
+  | consultationWithDisabilitiesMinisterAppropriate
+  | counselsPersonToDieBySuicide
+  | demonstratesRefusalOrResistanceByWordsSoundsOrGestures
+  | destroysDocumentRelatingToMaidRequest
+  | directlyInvolvedInProvidingHealthCareToRequester
+  | directlyProvidesPersonalCareToRequester
+  | dispensedFurtherToPractitionerMaidPrescription
+  | disposesOfDeadBodyOfChild
+  | doesAnythingInConnectionWithOrganRemoval
+  | doesAnythingToAidPractitionerProvideMaid
+  | eligibleForCanadianGovFundedHealthServicesOrWaitingPeriod
+  | enteredWrittenArrangementForAdminOnSpecifiedDay
+  | enteredWrittenArrangementForPresenceAndSecondSubstance
+  | entitledToAutonomouslyDiagnoseTestPrescribeAndTreat
+  | entitledUnderProvincialLawAsNpOrEquivalent
+  | exemptedUnderS241_31_3Regulations
+  | failsToProvideReasonableDeliveryAssistance
+  | finalConsentWaiverS241_2_3_2Applies
+  | firstPractitionerConsidersShorterPeriodAppropriate
+  | givesInformedConsentAfterSufferingReliefAndPalliativeInfo
+  | guidelinesConcernDeathCertificatesWhereMaidProvided
+  | hasGrievousAndIrremediableMedicalCondition
+  | hasLostCapacityToConsentToMaid
+  | hasReasonableButMistakenBeliefAboutExemptionFact
+  | hasSeriousAndIncurableIllnessDiseaseOrDisability
+  | healthCareProfessionalProvidesLawfulMaidInfo
+  | inAdvancedStateOfIrreversibleDeclineInCapability
+  | informedOfRiskOfLosingCapacityBeforeSpecifiedDay
+  | intendsChildShallNotLive
+  | intendsInterfereWithAccessToMaid
+  | intendsInterfereWithInvokingMaidExemption
+  | intendsInterfereWithLawfulAssessment
+  | intendsInterfereWithS241_31InfoProvision
+  | intendsToConcealBirthOfChild
+  | intendsToConcealMotherDeliveredOfChild
+  | invokesExemptionInS241_2_To_5
+  | isFemalePregnantAndAboutToBeDelivered
+  | isProvidingMaidPractitioner
+  | isRegisteredNurse
+  | isSecondOpinionPractitioner
+  | knowinglyContravenesS241_31_3Regulations
+  | knowinglyFailsNonWaivableSafeguardOrS241_2_8
+  | knowinglyFailsS241_2_3_h
+  | knowsNeitherDonorNorAuthorizedGaveInformedConsent
+  | knowsOrBelievesBeneficiaryOrMaterialBenefitFromDeath
+  | knowsOrganObtainedForConsideration
+  | lostCapacityAfterSelfAdministeringS241_2Substance
+  | madeVoluntaryRequestFreeOfExternalPressure
+  | maidProvidedInAccordanceWithS241_2
+  | maidProvidedOnBasisOfAdvanceConsentS241_2_3_2_a_iv
+  | metS241_2_1AndOtherS241_2_3SafeguardsBeforeCapacityLoss
+  | ministerConsidersRegulationsNecessary
+  | ministerConsultedProvincialHealthRepresentatives
+  | ministerPerformingS241_31_3FunctionsOrDuties
+  | naturalDeathReasonablyForeseeable
+  | obtainsOrganForTransplantIntoSelfOrOther
+  | obtainsParticipatesOrFacilitatesObtainingOrganFromOther
+  | ownsOrOperatesRequesterCareOrResidenceFacility
+  | paidToProvideCareToRequester
+  | personHasDifficultyCommunicating
+  | pharmacistDispensesSubstanceInConnectionWithMaid
+  | pharmacistDispensesSubstanceToNonPractitioner
+  | pharmacistOrTechKnowinglyFailsS241_31_2
+  | pharmacyTechnicianDispensesSubstanceToAidPractitionerMaid
+  | practitionerAdministersLethalSubstanceAtRequest
+  | practitionerCarriesOutS241_2_1Assessment
+  | practitionerConnectedAffectingObjectivity
+  | practitionerIsMentorOrSupervisorOfOther
+  | practitionerKnowinglyFailsS241_31_1
+  | practitionerKnowsOrBelievesNonStandardBenefitFromDeath
+  | practitionerPrescribesOrObtainsSubstanceForMaid
+  | practitionerPrescribesOrProvidesSubstanceForSelfAdminAtRequest
+  | practitionerProvidesMaidToPerson
+  | practitionerReceivesWrittenMaidRequest
+  | preliminaryAssessorKnowinglyFailsS241_31_1_1
+  | providesHealthOrPersonalCareAsPrimaryOccupation
+  | providingPractitionerHasConditionExpertise
+  | purposeIsAidSelfAdministerPrescribedMaidSubstance
+  | purposeIsTransplantIntoSelfOrOther
+  | recklessAsToConsideration
+  | recklessAsToInformedConsent
+  | regsCoverClassExemptionsFromS241_31_1_To_2
+  | regsCoverDisposal
+  | regsCoverMonitoringProvisionAndCollection
+  | regsCoverProtectionPublicationAndDisclosure
+  | regsCoverUseAnalysisAndInterpretation
+  | requestInWritingSignedDatedByProxyUnderS241_2_4
+  | requestInWritingSignedDatedByRequester
+  | requestSignedDatedAfterInformedOfGimcByPractitioner
+  | requesterUnableToSignAndDateRequest
+  | responsibleForPreliminaryS241_2_1Assessments
+  | secondPractitionerHasConditionExpertise
+  | secondSubstanceAdministeredPerArrangementTerms
+  | selfAdministeredFirstSubstanceAndDidNotDieWithinPeriod
+  | signsAndDatesInPresenceOnBehalfAndExpressDirection
+  | substanceAdministeredPerArrangementTerms
+  | understandsNatureOfMaidRequest
+  | wordsSoundsGesturesInvoluntaryResponseToContact
+  deriving DecidableEq, Repr
+
+/-- Typed evaluation scenario for Criminal Code ss. 240.1 to 243
+    (`cc-maid-suicide-organs`). Carries boolean statutory facts plus the
+    statutory age threshold (`ageYears`, >= 18 in ss. 241.2(1)(b),
+    241.2(4), 241.2(5), and 241.2(5.1)) and clear-day waiting-period count
+    (`clearDaysSinceFirstAssessment`, >= 90 in s. 241.2(3.1)(i)). -/
+structure CcMaidCase where
+  facts : List CcMaidFact := []
+  ageYears : Nat := 0
+  clearDaysSinceFirstAssessment : Nat := 0
+  deriving DecidableEq, Repr
+
+/-- Typed condition AST for Criminal Code ss. 240.1 to 243
+    (`cc-maid-suicide-organs`). -/
+inductive CcMaidCond where
+  | fact : CcMaidFact → CcMaidCond
+  | ageYearsAtLeast : Nat → CcMaidCond
+  | clearDaysAtLeast : Nat → CcMaidCond
+  | not : CcMaidCond → CcMaidCond
+  | and : CcMaidCond → CcMaidCond → CcMaidCond
+  | or : CcMaidCond → CcMaidCond → CcMaidCond
+  deriving DecidableEq, Repr
+
+/-- Evaluate a `CcMaidCond` against a `CcMaidCase`. -/
+def evalCcMaidCond (c : CcMaidCase) : CcMaidCond → Bool
+  | .fact f => c.facts.contains f
+  | .ageYearsAtLeast n => decide (c.ageYears ≥ n)
+  | .clearDaysAtLeast n => decide (c.clearDaysSinceFirstAssessment ≥ n)
+  | .not a => !(evalCcMaidCond c a)
+  | .and a b => evalCcMaidCond c a && evalCcMaidCond c b
+  | .or a b => evalCcMaidCond c a || evalCcMaidCond c b
+/-- Atomic statutory facts for Canada Student Financial Assistance Act
+    (S-22.7) ss. 2 to 6.5 (`csfa-loans-agreements`: definitions,
+    authorities, lender agreements, qualifying-student agreements,
+    service-provider agreements, electronic public-money deposits,
+    mandatory denial for foreign private for-profit institutions, and
+    Minister's suspension/denial and provincial-alignment powers). -/
+inductive CsfaLaFact where
+  | agreementRespectsAdministrationOfMinisterLoansOrAssistance
+  | applicationMadeByQualifyingStudent
+  | authorityDesignatedForProvinceUnderS3_1
+  | biaAssignmentFiledNotCancelledOrDeemedOrBankruptcyOrder
+  | biaDiv1Or2ProposalApprovedOrDeemedApproved
+  | biaPartXConsolidationOrderGranted
+  | carriesOnBusinessInCanada
+  | collectedOrReceivedElectronicallyUnderS6_2_1Agreement
+  | compliesWithRegulations
+  | counterpartyIsServiceProvider
+  | designatedByGovernorInCouncilAsMinister
+  | designatedInstitutionOutsideCanada
+  | directiveGivenUnderS4_2
+  | enrolledAtDesignatedInstitution
+  | incorporatedUnderFederalLaw
+  | incorporatedUnderProvincialLaw
+  | insolvencyEventBeforeMonthFollowingFtCessation
+  | institutionDesignatedUnderS3_1
+  | institutionIsForProfit
+  | institutionIsPrivate
+  | institutionOffersPostSecondaryCourses
+  | intendsToAttendDesignatedInstitutionIfFinanciallyPossible
+  | isAdjustedAmountForLenderInadvertentError
+  | isAmountPaidUnderReg15_1_l
+  | isBankActFinancialInstitution
+  | isCanadianCitizen
+  | isFormOrInfoGivenOnForm
+  | isFullTimeStudent
+  | isInterestReceivedByServiceProviderOnSuchMoney
+  | isLossOnFullTimeStudentLoan
+  | isMemberOfPrivyCouncilForCanada
+  | isOtherAmountMinisterConsidersAppropriate
+  | isOtherCorporation
+  | isPartTimeStudent
+  | isPartyToS5AgreementWithMinister
+  | isPayableStudentLoanForPurchase
+  | isPermanentResidentUnderIRPA
+  | isPreApr2023Reg15_1_nInterestEquivalent
+  | isPreApr2023S7_1InterestEquivalent
+  | isPrincipalAndInterestTerminatedUnderS10OrS11
+  | isProtectedPersonUnderIRPA
+  | isPublicMoney
+  | isRegisteredIndianUnderIndianAct
+  | isRepaidAssistanceOrCslaGuaranteedLoanOrInterest
+  | isRiskPremiumForLendingRisks
+  | meaningAssignedByRegulations
+  | ministerConsidersAgreementAppropriate
+  | ministerOfFinanceConcurs
+  | ministerSatisfiedCompellingReasonsExist
+  | periodOfStudiesAtPostSecondaryLevel
+  | prescribedByMinister
+  | prescribedByRegulations
+  | provinceSuspendedOrDeniedForClass
+  | provincialOrderlyPaymentOfDebtsReliefGranted
+  | qualifiedForEnrolmentAtDesignatedInstitution
+  | specifiedEducationalInstitutionUnderCSLA
+  | termsCouldHaveFinancialImpactOnCrown
+  | usedInRespectOfLoanYearBeforeS2InForce
+  | wouldConstituteRiskToIntegrityOfAssistance
+  | wouldExposeStudentsOrCrownToFinancialRisk
+  | wouldExposeStudentsOrCrownToSignificantFinancialRisk
+  | wouldFacilitateInstitutionOffenceUnderActOfParliament
+  | wouldFacilitateStudentOrInstitutionOffenceUnderActOfParliament
+  deriving DecidableEq, Repr
+
+/-- Typed evaluation scenario for CSFA ss. 2 to 6.5
+    (`csfa-loans-agreements`). Carries boolean statutory facts plus
+    `yearsWithoutBorrowerPayment` (>= 1 in s. 5(a)(vi)),
+    `businessDaysSinceCollection` (<= 2 in s. 6.2(2)), and
+    `requestedAssistanceCents` / `s12MaximumCents` (s. 5(c)). -/
+structure CsfaLaCase where
+  facts : List CsfaLaFact := []
+  yearsWithoutBorrowerPayment : Nat := 0
+  businessDaysSinceCollection : Nat := 0
+  requestedAssistanceCents : Nat := 0
+  s12MaximumCents : Nat := 1000
+  deriving DecidableEq, Repr
+
+/-- Typed condition AST for CSFA ss. 2 to 6.5 (`csfa-loans-agreements`). -/
+inductive CsfaLaCond where
+  | fact : CsfaLaFact → CsfaLaCond
+  | yearsWithoutPaymentAtLeast : Nat → CsfaLaCond
+  | businessDaysSinceCollectionAtMost : Nat → CsfaLaCond
+  | amountNotExceedingS12Max : CsfaLaCond
+  | not : CsfaLaCond → CsfaLaCond
+  | and : CsfaLaCond → CsfaLaCond → CsfaLaCond
+  | or : CsfaLaCond → CsfaLaCond → CsfaLaCond
+  deriving DecidableEq, Repr
+
+/-- Evaluate a `CsfaLaCond` against a `CsfaLaCase`. -/
+def evalCsfaLaCond (c : CsfaLaCase) : CsfaLaCond → Bool
+  | .fact f => c.facts.contains f
+  | .yearsWithoutPaymentAtLeast n => decide (c.yearsWithoutBorrowerPayment ≥ n)
+  | .businessDaysSinceCollectionAtMost n => decide (c.businessDaysSinceCollection ≤ n)
+  | .amountNotExceedingS12Max => decide (c.requestedAssistanceCents ≤ c.s12MaximumCents)
+  | .not a => !(evalCsfaLaCond c a)
+  | .and a b => evalCsfaLaCond c a && evalCsfaLaCond c b
+  | .or a b => evalCsfaLaCond c a || evalCsfaLaCond c b
+
+/-- Atomic statutory facts for `cpp-survivor-death-payment` (Canada Pension Plan,
+    `C-8`, Part II — s. 60(3)–(5), ss. 71–73, s. 74(2)(b)/(3)/(3.1), s. 75(2),
+    s. 76(2)–(3)). Zero string atoms: numeric and date thresholds live on
+    `CppSdpCase`. -/
+inductive CppSdpFact where
+  | benefitWouldHaveBeenPayableBeforeDeath
+  | applicationMadeBeforeDeath
+  | applicantHasDecisionMakingOrMinisterDirected
+  | appliedUnderS60_2Or3
+  | benefitWouldHaveBeenPayableToDeceased
+  | deceasedEntitledBeforeDeath
+  | deceasedIsS60_3ChildOrOrphan
+  | decisionMakerAppliedBeforeDeath
+  | deathBenefitApproved
+  | ministerSatisfiedNoEstate
+  | estateDidNotApplyInPrescribedTime
+  | deathBenefitBelowPrescribedAmount
+  | payeePrescribedByReg
+  | paymentMadeUnderS71_2
+  | claimByApplicantAfterPayment
+  | survivorPensionApproved
+  | subpara44_1d_iApplies
+  | subpara44_1d_iiApplies
+  | survivorWithDependentChildren
+  | survivorIsDisabled
+  | survivorPensionPayableToBeneficiary
+  | deathBeforeS73_2InForce
+  | marriedSurvivorPensionPayableBeforeInForce
+  | clpSurvivorApprovedNotOldSpouseDef
+  | divisionApprovedUnderS55_1_1b
+  | orphanBenefitApproved
+  | childOrOrphanBenefitAlreadyPayable
+  | otherContributorIsAnotherParent
+  | evidenceToTheContrary
+  | childIsDisabledContributorsChild
+  | contributorHasSurvivorAndOrphan
+  | orphanBenefitPayable
+  | childCeasesToBeDependentChild
+  | childDiesInMonth
+  | disabledChildBenefitCeasesOnContributorDeath
+  deriving DecidableEq, Repr
+
+/-- Typed case record for evaluating Canada Pension Plan (`C-8`) Part II
+    `cpp-survivor-death-payment` conditions. Numeric and date fields carry
+    exact `Nat` thresholds (zero-guarded on `<` date comparisons). -/
+structure CppSdpCase where
+  deathYyyymmdd : Nat := 0
+  childAgeAtDeath : Nat := 0
+  monthsAfterDeathApplied : Nat := 0
+  survivorAgeAtDeath : Nat := 0
+  survivorAge : Nat := 0
+  monthsRetroactive : Nat := 0
+  newCohabitationMonths : Nat := 0
+  totalBenefitContributors : Nat := 0
+  parentingTimePercent : Nat := 0
+  personAgeAtContributorDeath : Nat := 0
+  facts : List CppSdpFact := []
+  deriving DecidableEq, Repr
+
+/-- Whether an atomic `cpp-survivor-death-payment` fact holds for a case. -/
+def cppSdpFactHolds (c : CppSdpCase) (f : CppSdpFact) : Bool :=
+  c.facts.contains f
+
+/-- Typed condition language for `cpp-survivor-death-payment` (CPP `C-8`).
+    Zero string atoms. -/
+inductive CppSdpCond where
+  | hasFact : CppSdpFact → CppSdpCond
+  | deathDateAfter : Nat → CppSdpCond
+  | deathDateBefore : Nat → CppSdpCond
+  | deathDateAtLeast : Nat → CppSdpCond
+  | childAgeAtDeathBelow : Nat → CppSdpCond
+  | monthsAfterDeathAppliedAtMost : Nat → CppSdpCond
+  | survivorAgeAtDeathAtLeast : Nat → CppSdpCond
+  | survivorAgeBelow : Nat → CppSdpCond
+  | survivorAgeAtLeast : Nat → CppSdpCond
+  | monthsRetroactiveAtMost : Nat → CppSdpCond
+  | newCohabitationMonthsAtLeast : Nat → CppSdpCond
+  | totalBenefitContributorsAbove : Nat → CppSdpCond
+  | parentingTimePercentAtLeast : Nat → CppSdpCond
+  | personAgeAtContributorDeathAtLeast : Nat → CppSdpCond
+  | and : CppSdpCond → CppSdpCond → CppSdpCond
+  | or : CppSdpCond → CppSdpCond → CppSdpCond
+  | not : CppSdpCond → CppSdpCond
+  deriving DecidableEq, Repr
+
+/-- Evaluate a typed `cpp-survivor-death-payment` condition against a `CppSdpCase`. -/
+def evalCppSdpCond (c : CppSdpCase) : CppSdpCond → Bool
+  | .hasFact f => cppSdpFactHolds c f
+  | .deathDateAfter ymd => ymd < c.deathYyyymmdd
+  | .deathDateBefore ymd => 19000101 ≤ c.deathYyyymmdd && c.deathYyyymmdd < ymd
+  | .deathDateAtLeast ymd => ymd ≤ c.deathYyyymmdd
+  | .childAgeAtDeathBelow n => c.childAgeAtDeath < n
+  | .monthsAfterDeathAppliedAtMost n => c.monthsAfterDeathApplied ≤ n
+  | .survivorAgeAtDeathAtLeast n => n ≤ c.survivorAgeAtDeath
+  | .survivorAgeBelow n => c.survivorAge < n
+  | .survivorAgeAtLeast n => n ≤ c.survivorAge
+  | .monthsRetroactiveAtMost n => c.monthsRetroactive ≤ n
+  | .newCohabitationMonthsAtLeast n => n ≤ c.newCohabitationMonths
+  | .totalBenefitContributorsAbove n => n < c.totalBenefitContributors
+  | .parentingTimePercentAtLeast n => n ≤ c.parentingTimePercent
+  | .personAgeAtContributorDeathAtLeast n => n ≤ c.personAgeAtContributorDeath
+  | .and a b => evalCppSdpCond c a && evalCppSdpCond c b
+  | .or a b => evalCppSdpCond c a || evalCppSdpCond c b
+  | .not a => !evalCppSdpCond c a
+/-- Atomic statutory facts for `cc-duties-negligence` (Criminal Code,
+    `C-46`, Part VIII ss. 214–221). Zero string atoms: age and maintenance-
+    failure duration thresholds live on `CcDnCase`. -/
+inductive CcDnFact where
+  | personUnderCharge
+  | unableToWithdrawFromCharge
+  | unableToProvideSelfNecessaries
+  | dutyUnder215_1aOr1b
+  | dutyUnder215_1c
+  | failsToPerformDuty
+  | hasLawfulExcuse
+  | inDestituteOrNecessitousCircumstances
+  | endangersLife
+  | causesOrLikelyPermanentHealthEndangerment
+  | causesOrLikelyPermanentHealthInjury
+  | proceedingsUnderS215
+  | evidenceRecognizedChild
+  | evidenceToTheContrary
+  | receivedNecessariesFromPersonWithoutLegalDuty
+  | undertakesMedicalOrLifeEndangeringAct
+  | isCaseOfNecessity
+  | undertakesToDoAct
+  | omissionMayBeDangerousToLife
+  | undertakesOrHasAuthorityToDirectWork
+  | unlawfullyAbandonsOrExposesChild
+  | actsOrOmitsLegalDuty
+  | showsWantonOrRecklessDisregardForLifeOrSafety
+  | causesDeathByCriminalNegligence
+  | firearmUsedInOffence
+  | causesBodilyHarmByCriminalNegligence
+  deriving DecidableEq, Repr
+
+/-- Typed case record for evaluating Criminal Code (`C-46`) Part VIII
+    `cc-duties-negligence` conditions (ss. 214–221). -/
+structure CcDnCase where
+  childAge : Nat := 0
+  maintenanceFailureMonths : Nat := 0
+  facts : List CcDnFact := []
+  deriving DecidableEq, Repr
+
+/-- Whether an atomic `cc-duties-negligence` fact holds for a case. -/
+def ccDnFactHolds (c : CcDnCase) (f : CcDnFact) : Bool :=
+  c.facts.contains f
+
+/-- Typed condition language for `cc-duties-negligence` (C-46, ss. 214–221).
+    Zero string atoms. -/
+inductive CcDnCond where
+  | hasFact : CcDnFact → CcDnCond
+  | childAgeBelow : Nat → CcDnCond
+  | maintenanceFailureMonthsAtLeast : Nat → CcDnCond
+  | and : CcDnCond → CcDnCond → CcDnCond
+  | or : CcDnCond → CcDnCond → CcDnCond
+  | not : CcDnCond → CcDnCond
+  deriving DecidableEq, Repr
+
+/-- Evaluate a typed `cc-duties-negligence` condition against a `CcDnCase`. -/
+def evalCcDnCond (c : CcDnCase) : CcDnCond → Bool
+  | .hasFact f => ccDnFactHolds c f
+  | .childAgeBelow n => c.childAge < n
+  | .maintenanceFailureMonthsAtLeast n => n ≤ c.maintenanceFailureMonths
+  | .and a b => evalCcDnCond c a && evalCcDnCond c b
+  | .or a b => evalCcDnCond c a || evalCcDnCond c b
+  | .not a => !evalCcDnCond c a
+
+/-- Atomic statutory facts for `cc-sexual-commodification` (Criminal Code,
+    `C-46`, Part VIII ss. 286.1–286.5). Zero string atoms: the under-18
+    threshold lives on `CcScCase` as a typed `Nat`. -/
+inductive CcScFact where
+  | obtainsSexualServicesForConsideration
+  | communicatesToObtainSexualServicesForConsideration
+  | prosecutedByIndictment
+  | prosecutedBySummaryConviction
+  | inPublicPlaceOrOpenToPublicView
+  | placeIsOrNextToProtectedPlace
+  | caseUnder286_1_1_a_i
+  | earlierConviction286_1_2
+  | earlierConvictionFormer212_4
+  | receivesMaterialBenefit
+  | knowsBenefitDerivedFrom286_1_1
+  | knowsBenefitDerivedFrom286_1_2
+  | evidenceLivesWithOrHabituallyInCompanyOfProvider
+  | evidenceToTheContrary
+  | benefitInLegitimateLivingArrangement
+  | benefitFromLegalOrMoralObligation
+  | benefitForServiceOrGoodOfferedToGeneralPublicOnSameTerms
+  | benefitForServiceOrGoodNotOfferedToGeneralPublic
+  | counselledOrEncouragedProvider
+  | benefitProportionateToValue
+  | commitsOffence286_2_1Or2
+  | usedOrThreatenedViolenceIntimidationCoercion
+  | abusedPositionOfTrustPowerAuthority
+  | providedIntoxicatingSubstanceToAidProvider
+  | engagedInConduct286_3Offence
+  | benefitInCommercialEnterprise
+  | convictedOf286_2Offence
+  | procuresPersonToOfferSexualServices
+  | facilitates286_1_1ByRecruitingHoldingOrControl
+  | facilitates286_1_2ByRecruitingHoldingOrControl
+  | knowinglyAdvertisesSexualServicesOffer
+  | benefitDerivedFromOwnSexualServices
+  | advertisementRelatesToOwnSexualServices
+  | prosecutedAsPartyNotPrincipal
+  | offenceRelatesToOwnSexualServices
+  deriving DecidableEq, Repr
+
+/-- Typed case record for evaluating Criminal Code (`C-46`) Part VIII
+    `cc-sexual-commodification` conditions (ss. 286.1–286.5). -/
+structure CcScCase where
+  providerAge : Nat := 0
+  facts : List CcScFact := []
+  deriving DecidableEq, Repr
+
+/-- Whether an atomic `cc-sexual-commodification` fact holds for a case. -/
+def ccScFactHolds (c : CcScCase) (f : CcScFact) : Bool :=
+  c.facts.contains f
+
+/-- Typed condition language for `cc-sexual-commodification` (C-46,
+    ss. 286.1–286.5). Zero string atoms. -/
+inductive CcScCond where
+  | hasFact : CcScFact → CcScCond
+  | providerAgeBelow : Nat → CcScCond
+  | and : CcScCond → CcScCond → CcScCond
+  | or : CcScCond → CcScCond → CcScCond
+  | not : CcScCond → CcScCond
+  deriving DecidableEq, Repr
+
+/-- Evaluate a typed `cc-sexual-commodification` condition against a
+    `CcScCase`. -/
+def evalCcScCond (c : CcScCase) : CcScCond → Bool
+  | .hasFact f => ccScFactHolds c f
+  | .providerAgeBelow n => c.providerAge < n
+  | .and a b => evalCcScCond c a && evalCcScCond c b
+  | .or a b => evalCcScCond c a || evalCcScCond c b
+  | .not a => !evalCcScCond c a
+/-- Atomic statutory facts for `cc-parties-defences` (Criminal Code,
+    `C-46`, ss. 21–24, 33.1–35, 43, 45 and 46(4)). Zero string atoms:
+    this block carries no numeric thresholds, so every lifted fact
+    lives on `CcPdCase` as a `CcPdFact`. Evaluative standards the
+    text states in words (marked departure, reasonableness) are
+    carried as fact atoms; their case-law content stays in the
+    rules' statements, as before. -/
+inductive CcPdFact where
+  | counselsAnotherToBeParty
+  | otherCommitsOffenceInConsequenceOfCounselling
+  | knewOrOughtToHaveKnownOffenceLikely
+  | offenceRequiresProofOfNegligence
+  | representativePartyWithinAuthority
+  | seniorOfficerMarkedlyDepartsStandardOfCare
+  | offenceRequiresProofOfFaultOtherThanNegligence
+  | intentAtLeastInPartToBenefitOrganization
+  | seniorOfficerPartyWithinAuthority
+  | seniorOfficerDirectsWorkOfRepresentatives
+  | seniorOfficerFailsToStopRepresentative
+  | knowsOtherHasBeenPartyToOffence
+  | receivesComfortsOrAssistsToEnableEscape
+  | intentToCommitOffence
+  | actOrOmissionToCarryOutIntention
+  | offenceWithin33_1_3
+  | lacksGeneralIntentOrVoluntarinessByExtremeIntoxication
+  | allOtherElementsOfOffencePresent
+  | markedDepartureBeforeExtremeIntoxication
+  | beliefOnReasonableGroundsPeaceablePossession
+  | beliefOnReasonableGroundsOtherEnteringTakingOrDamaging
+  | actForPurposeOfPreventingOrRetaking
+  | actReasonableInCircumstances
+  | possessorHasNoClaimOfRight
+  | otherEntitledToPossessionByLaw
+  | otherActingUnderLawInAdministrationOrEnforcement
+  | beliefOnReasonableGroundsOtherActingUnlawfully
+  | forceUsedByWayOfCorrection
+  | forceTowardPupilOrChildUnderCare
+  | forceDoesNotExceedReasonable
+  | operationForBenefitOfPerson
+  | operationWithReasonableCareAndSkill
+  | reasonableToPerformOperation
+  | treasonToConspire
+  deriving DecidableEq, Repr
+
+/-- Typed case record for evaluating Criminal Code (`C-46`)
+    `cc-parties-defences` conditions (ss. 21–24, 33.1–35, 43, 45
+    and 46(4)). -/
+structure CcPdCase where
+  facts : List CcPdFact := []
+  deriving DecidableEq, Repr
+
+/-- Whether an atomic `cc-parties-defences` fact holds for a case. -/
+def ccPdFactHolds (c : CcPdCase) (f : CcPdFact) : Bool :=
+  c.facts.contains f
+
+/-- Typed condition language for `cc-parties-defences` (C-46,
+    ss. 21–24, 33.1–35, 43, 45 and 46(4)). Zero string atoms. -/
+inductive CcPdCond where
+  | hasFact : CcPdFact → CcPdCond
+  | and : CcPdCond → CcPdCond → CcPdCond
+  | or : CcPdCond → CcPdCond → CcPdCond
+  | not : CcPdCond → CcPdCond
+  deriving DecidableEq, Repr
+
+/-- Evaluate a typed `cc-parties-defences` condition against a `CcPdCase`. -/
+def evalCcPdCond (c : CcPdCase) : CcPdCond → Bool
+  | .hasFact f => ccPdFactHolds c f
+  | .and a b => evalCcPdCond c a && evalCcPdCond c b
+  | .or a b => evalCcPdCond c a || evalCcPdCond c b
+  | .not a => !evalCcPdCond c a
+/-- Atomic statutory facts for `cc-foundations-general` (Criminal Code,
+    `C-46`, Part I ss. 2.1–6 and 8–20). Zero string atoms: the under-12
+    threshold of s. 13 lives on `CcFgCase` as a typed `Nat`. -/
+inductive CcFgFact where
+  | provisionInListedVictimSections
+  | victimDeadOrIncapable
+  | isAccusedInRelationToOffence
+  | foundGuiltyOfOffence
+  | foundNotCriminallyResponsibleMentalDisorder
+  | foundUnfitToStandTrial
+  | proceedingArisesFromRelatedConduct
+  | proceedingArisesFromActThatWouldBeOffenceInCanada
+  | subjectToDppAct
+  | otherwiseProvidedOrOrdered
+  | doneFromBenchAndReducedToWriting
+  | valueOfValuableSecurityIsMaterial
+  | offenceRelatesToSubjectDealtWithInAnotherAct
+  | enactmentCreatesOffenceAndAuthorizesPunishment
+  | summaryContemptInFaceOfCourt
+  | summaryContemptNotInFaceOfCourt
+  | punishmentImposed
+  | offenceUnderMoreThanOneAct
+  | contraryIntentionAppears
+  | actInObedienceToDeFactoSovereignLaws
+  | sufferingFromMentalDisorder
+  | incapableOfAppreciatingNatureAndQuality
+  | incapableOfKnowingActWasWrong
+  | compulsionByThreatsFromPresentPerson
+  | believesThreatsWillBeCarriedOut
+  | partyToConspiracyOrAssociationSubjectToCompulsion
+  | offenceIsExcludedFromS17
+  deriving DecidableEq, Repr
+
+/-- Typed case record for evaluating Criminal Code (`C-46`) Part I
+    `cc-foundations-general` conditions (ss. 2.1–6 and 8–20). -/
+structure CcFgCase where
+  ageYears : Nat := 0
+  facts : List CcFgFact := []
+  deriving DecidableEq, Repr
+
+/-- Whether an atomic `cc-foundations-general` fact holds for a case. -/
+def ccFgFactHolds (c : CcFgCase) (f : CcFgFact) : Bool :=
+  c.facts.contains f
+
+/-- Typed condition language for `cc-foundations-general` (C-46,
+    ss. 2.1–6 and 8–20). Zero string atoms. -/
+inductive CcFgCond where
+  | hasFact : CcFgFact → CcFgCond
+  | ageBelow : Nat → CcFgCond
+  | and : CcFgCond → CcFgCond → CcFgCond
+  | or : CcFgCond → CcFgCond → CcFgCond
+  | not : CcFgCond → CcFgCond
+  deriving DecidableEq, Repr
+
+/-- Evaluate a typed `cc-foundations-general` condition against a `CcFgCase`. -/
+def evalCcFgCond (c : CcFgCase) : CcFgCond → Bool
+  | .hasFact f => ccFgFactHolds c f
+  | .ageBelow n => c.ageYears < n
+  | .and a b => evalCcFgCond c a && evalCcFgCond c b
+  | .or a b => evalCcFgCond c a || evalCcFgCond c b
+  | .not a => !evalCcFgCond c a
+/-- Atomic statutory facts for Criminal Code (C-46) ss. 229 to 240
+    (`cc-murder-manslaughter`: murder, first-degree and second-degree murder
+    classifications, provocation, infanticide, manslaughter, killing unborn
+    child in act of birth, and attempted murder firearm/recidivism tiers). -/
+inductive CcMurderFact where
+  | accusedActedOnSuddenBeforePassionCooled
+  | accusedIncitedVictimToProvideExcuseForDeathOrBodilyHarm
+  | actsForUnlawfulObject
+  | anyFirearmUsed
+  | causesDeathByMeansInGoodFaithConsideredNecessaryToPreserveMotherLife
+  | causesDeathInActOfBirthOfChildNotYetHumanBeing
+  | causesDeathOfAnotherHumanBeingByAccidentOrMistake
+  | coerciveOrControllingConductPatternWithSafetyThreatIntent
+  | committedByPersonBeingArrestedIllegally
+  | committedForBenefitDirectionOrAssociationWithCriminalOrg
+  | committedInHeatOfPassionCausedBySuddenProvocation
+  | committedManslaughter
+  | committedUnderArrangementForMoneyOrValueToPassOrPromised
+  | considerationForCausingOrAssistingDeath
+  | considerationForCounsellingActCausingOrAssistingDeath
+  | controlsDirectsOrInfluencesMovementsWithIntentToExploitS279_04
+  | culpableHomicideWouldOtherwiseBeMurder
+  | deathCausedForBenefitDirectionOrAssociationWithCriminalOrg
+  | doesAnythingKnownLikelyToCauseDeath
+  | earlierConvictionUnderS220_236_272_273_279_1_Or_279pt1_344_Or_346
+  | earlierConvictionUnderS239
+  | earlierConvictionUnderS85_1_2_Or_S244_Or_S244_2
+  | femaleCausesDeathOfNewlyBornChildByWilfulActOrOmission
+  | firearmUsedInEarlierPredicateOffence
+  | intentToCauseFearForVictimOrKnownPersonsSafety
+  | isCulpableHomicide
+  | isFirstDegreeMurder
+  | isInfanticide
+  | isMurder
+  | isPlannedAndDeliberate
+  | isSecondOrSubsequentOffenceUnderS239_2
+  | knowsBodilyHarmLikelyToCauseDeath
+  | mannerWouldBeMurderIfChildWereHumanBeing
+  | meansToCauseBodilyHarm
+  | meansToCauseDeath
+  | mindDisturbedByReasonOfBirthEffects
+  | mindDisturbedByReasonOfLactationConsequentOnBirth
+  | motivatedByHateOnListedGround
+  | notFullyRecoveredFromEffectsOfGivingBirth
+  | offenceActOrOmissionConstitutesTerroristActivity
+  | recklessWhetherDeathEnsues
+  | restrictedOrProhibitedFirearmUsed
+  | sufficientToDepriveOrdinaryPersonOfSelfControl
+  | therebyCausesDeathOfHumanBeing
+  | victimActingInCourseOfDuties
+  | victimActingInCourseOfPrisonWork
+  | victimConductConstitutesCriminalCodeIndictableOffence
+  | victimHadLegalRightToDoAct
+  | victimIsIntimatePartner
+  | victimIsPeaceOrPublicPeaceOfficer
+  | victimIsPrisonOfficerOrPermanentEmployee
+  | victimWorkingInPrisonWithAuthorityPermission
+  | whileCommittingOrAttemptingFederalIndictableOffence
+  | whileCommittingOrAttemptingS264CriminalHarassment
+  | whileCommittingOrAttemptingS271SexualAssault
+  | whileCommittingOrAttemptingS272WeaponOrHarmSexualAssault
+  | whileCommittingOrAttemptingS273AggravatedSexualAssault
+  | whileCommittingOrAttemptingS279KidnappingConfinement
+  | whileCommittingOrAttemptingS279_1HostageTaking
+  | whileCommittingOrAttemptingS423_1Intimidation
+  | whileCommittingOrAttemptingS76Hijacking
+  | whileCommittingOrAttemptingSexualOffenceOrForSexualPurpose
+  deriving DecidableEq, Repr
+
+/-- Typed evaluation scenario for Criminal Code ss. 229 to 240
+    (`cc-murder-manslaughter`). Carries boolean statutory facts plus
+    `victimOffenceMaxYears` (>= 5 in s. 232(2) provocation; represent life
+    imprisonment by any Nat >= 5, e.g. 25) and `yearsElapsedNonCustody`
+    (>= 10 in s. 239(2) lapse). -/
+structure CcMurderCase where
+  facts : List CcMurderFact := []
+  victimOffenceMaxYears : Nat := 0
+  yearsElapsedNonCustody : Nat := 0
+  deriving DecidableEq, Repr
+
+/-- Typed condition AST for Criminal Code ss. 229 to 240
+    (`cc-murder-manslaughter`). -/
+inductive CcMurderCond where
+  | fact : CcMurderFact → CcMurderCond
+  | victimOffenceMaxYearsAtLeast : Nat → CcMurderCond
+  | yearsElapsedNonCustodyAtLeast : Nat → CcMurderCond
+  | not : CcMurderCond → CcMurderCond
+  | and : CcMurderCond → CcMurderCond → CcMurderCond
+  | or : CcMurderCond → CcMurderCond → CcMurderCond
+  deriving DecidableEq, Repr
+
+/-- Evaluate a `CcMurderCond` against a `CcMurderCase`. -/
+def evalCcMurderCond (c : CcMurderCase) : CcMurderCond → Bool
+  | .fact f => c.facts.contains f
+  | .victimOffenceMaxYearsAtLeast n => decide (c.victimOffenceMaxYears ≥ n)
+  | .yearsElapsedNonCustodyAtLeast n => decide (c.yearsElapsedNonCustody ≥ n)
+  | .not a => !(evalCcMurderCond c a)
+  | .and a b => evalCcMurderCond c a && evalCcMurderCond c b
+  | .or a b => evalCcMurderCond c a || evalCcMurderCond c b
+
+/-- Atomic statutory facts for Canada Student Financial Assistance Act
+    (S-22.7) ss. 12 to 14 (`csfa-loans-certificates-limits`: definitions,
+    certificates of eligibility, student need determination, full-time and
+    part-time loan limits, alternative payments to non-participating
+    provinces, opting in, net-costs inclusion gate, and negative-amount
+    zero deeming). -/
+inductive CsfaClFact where
+  | applicationMadeByQualifyingStudent
+  | authorityConsidersInNeedOfFinancialAssistance
+  | authorityConsidersSatisfactoryScholasticStandard
+  | authorityDesignatedForProvinceUnderS3_1
+  | carriesOnBusinessInCanada
+  | certificateOfEligibilityIssuedForLoan
+  | compliesWithRegulations
+  | consideredBooksAndCourseSuppliesCost
+  | consideredEnrolmentOutsideProvinceOfResidence
+  | consideredRegisteredProgramOfStudies
+  | designatedByGovernorInCouncilAsMinister
+  | enrolledAtDesignatedInstitution
+  | incorporatedUnderFederalLaw
+  | incorporatedUnderProvincialLaw
+  | institutionDesignatedUnderS3_1
+  | intendsToAttendDesignatedInstitutionIfFinanciallyPossible
+  | isBankActFinancialInstitution
+  | isCanadianCitizen
+  | isFormOrInfoGivenOnForm
+  | isFullTimeStudent
+  | isIncomeContingentRepaymentReg15_1_o
+  | isMemberOfPrivyCouncilForCanada
+  | isOtherCorporation
+  | isPartTimeStudent
+  | isPartyToS5AgreementWithMinister
+  | isPermanentResidentUnderIRPA
+  | isProtectedPersonUnderIRPA
+  | isRegisteredIndianUnderIndianAct
+  | isS14_7_a_Subpara5aViiiOrPre2023S7OrS10OrS11Amount
+  | isS14_7_b_Reg15_1_l_m_p_ProgramAmount
+  | isS14_7_c_Reg15_1_oReductionAmount
+  | isS14_7_c_S10_1OrS11_1TerminationAmount
+  | loanPrescribedByReg15_1_j
+  | meaningAssignedByRegulations
+  | ministerConsultedChiefStatisticianOfCanada
+  | optInNoticeGivenWithinMinisterFixedShorterPeriod
+  | periodOfStudiesAtDesignatedInstitution
+  | periodOfStudiesAtPostSecondaryLevel
+  | prescribedByMinister
+  | prescribedByRegulations
+  | provinceCurrentlyNotParticipatingInFederalPlan
+  | provinceDoesNotWishToParticipateInFederalPlan
+  | provinceNotParticipatingInCslaPlanAtS14Commencement
+  | provinceNotifiedMinisterInWriting
+  | provinceNotifiedMinisterInWritingToParticipate
+  | provinceSatisfiesMinisterPlanHasSubstantiallySameEffect
+  | provincialPlanWillBeInOperationInLoanYear
+  | qualifiedForEnrolmentAtDesignatedInstitution
+  | specifiedEducationalInstitutionUnderCSLA
+  | writtenNoticeReceivedByMinisterBeforeLoanYear
+  deriving DecidableEq, Repr
+
+/-- Typed evaluation scenario for CSFA ss. 12 to 14
+    (`csfa-loans-certificates-limits`). Carries boolean statutory facts plus
+    `optOutNoticeMonths` (completed whole months before the loan year, floor;
+    >= 12 in s. 14(1)), `paymentMonthsAfterLoanYear` (elapsed months after
+    the loan year, ceiling so 6 months + 1 day fails <= 6 in s. 14(1)),
+    `optInNoticeMonths` (completed whole months before the loan year, floor;
+    >= 6 in s. 14(3)), and `netFormulaAmountCents` (< 0 in s. 14(8)). -/
+structure CsfaClCase where
+  facts : List CsfaClFact := []
+  optOutNoticeMonths : Nat := 0
+  paymentMonthsAfterLoanYear : Nat := 0
+  optInNoticeMonths : Nat := 0
+  netFormulaAmountCents : Int := 0
+  deriving DecidableEq, Repr
+
+/-- Typed condition AST for CSFA ss. 12 to 14 (`csfa-loans-certificates-limits`). -/
+inductive CsfaClCond where
+  | fact : CsfaClFact → CsfaClCond
+  | optOutNoticeMonthsAtLeast : Nat → CsfaClCond
+  | paymentMonthsAfterLoanYearAtMost : Nat → CsfaClCond
+  | optInNoticeMonthsAtLeast : Nat → CsfaClCond
+  | netFormulaAmountNegative : CsfaClCond
+  | not : CsfaClCond → CsfaClCond
+  | and : CsfaClCond → CsfaClCond → CsfaClCond
+  | or : CsfaClCond → CsfaClCond → CsfaClCond
+  deriving DecidableEq, Repr
+
+/-- Evaluate a `CsfaClCond` against a `CsfaClCase`. -/
+def evalCsfaClCond (c : CsfaClCase) : CsfaClCond → Bool
+  | .fact f => c.facts.contains f
+  | .optOutNoticeMonthsAtLeast n => decide (c.optOutNoticeMonths ≥ n)
+  | .paymentMonthsAfterLoanYearAtMost n => decide (c.paymentMonthsAfterLoanYear ≤ n)
+  | .optInNoticeMonthsAtLeast n => decide (c.optInNoticeMonths ≥ n)
+  | .netFormulaAmountNegative => decide (c.netFormulaAmountCents < 0)
+  | .not a => !(evalCsfaClCond c a)
+  | .and a b => evalCsfaClCond c a && evalCsfaClCond c b
+  | .or a b => evalCsfaClCond c a || evalCsfaClCond c b
+
+/-- Atomic statutory facts for Criminal Code (C-46) Part VIII ss. 279 to 286
+    (`cc-kidnapping-trafficking-abduction`: kidnapping and firearm/youth
+    punishment tiers, forcible confinement, trafficking in persons and of
+    persons under 18, material benefit, withholding/destroying travel or
+    identity documents, meaning of exploitation, hostage taking and firearm
+    tiers, 10-year recidivism lapse, child abduction under 16 and under 14,
+    and consent and imminent-harm defences). Naming note: `S279_1` refers to
+    s. 279(1) (kidnapping) whereas `S279pt1` refers to s. 279.1 (hostage
+    taking); `offenderIsParentGuardianOrLawfulCaregiverForS279` is kept
+    separate from `offenderIsParentGuardianOrLawfulCaregiverS281To283` because
+    the s. 280(2) extended definition of guardian reaches only ss. 280 to 283. -/
+inductive CcKtaFact where
+  | accusedEscapingFromDangerOfImminentHarm
+  | accusedEstablishesConsentOfParentGuardianOrLawfulCaregiver
+  | actsForPurposeOfCommittingOrFacilitatingS279_011_1Offence
+  | actsForPurposeOfCommittingOrFacilitatingS279_01_1Offence
+  | actsForPurposeOfExploitingOrFacilitatingExploitation
+  | actsWithLawfulAuthority
+  | anyFirearmUsed
+  | attorneyGeneralOrInstructedCounselConsented
+  | byDeception
+  | byUseOrThreatOfForceOrOtherCoercion
+  | causesDeathToVictimDuringOffence
+  | causesOtherPersonToHaveOrganOrTissueRemoved
+  | causesOtherPersonToProvideOrOfferLabourOrService
+  | chargedUnderS280
+  | chargedUnderS281
+  | chargedUnderS282
+  | chargedUnderS283
+  | commitsAggravatedAssaultAgainstVictimDuringOffence
+  | commitsAggravatedSexualAssaultAgainstVictimDuringOffence
+  | committedForBenefitDirectionOrAssociationWithCriminalOrg
+  | committedS279_1Kidnapping
+  | concealsRemovesWithholdsOrDestroysAnotherPersonsTravelOrIdentityDocument
+  | conductCouldReasonablyCauseBeliefSafetyOfPersonOrKnownPersonThreatened
+  | confinesImprisonsForciblySeizesOrDetainsAnotherPerson
+  | confinesImprisonsOrForciblySeizesAnotherPerson
+  | contravenesCanadianCustodyOrParentingOrder
+  | countChargesS282_1Offence
+  | courtDeterminingWhetherAccusedExploitsComplainantUnderS279_04_1
+  | courtImposingSentenceUnderS279_1_1_a_2
+  | courtSatisfiedNecessaryToProtectYoungPersonFromImminentHarm
+  | earlierConvictionUnderS220_236_239_272_273_279_1_344_Or_346
+  | earlierConvictionUnderS220_236_239_272_273_279pt1_344_Or_346
+  | earlierConvictionUnderS279_1
+  | earlierConvictionUnderS279pt1
+  | earlierConvictionUnderS85_1_2_Or_S244_Or_S244_2
+  | evidenceNonExploitedPersonLivesWithOrHabituallyInCompanyOfExploitedPerson
+  | evidenceProvesS283Offence
+  | evidenceToTheContraryPresent
+  | firearmUsedInEarlierPredicateOffence
+  | intentToConfineOrImprisonAgainstWill
+  | intentToDepriveParentGuardianOrCaregiverOfPossession
+  | intentToHoldForRansomOrServiceAgainstWill
+  | intentToInduceThirdPartyGroupStateOrIntlOrgActOrOmissionAsReleaseCondition
+  | intentToUnlawfullySendOrTransportOutOfCanadaAgainstWill
+  | kidnapsPerson
+  | kidnapsVictimDuringOffence
+  | knowsBenefitDerivedFromS279_011_1Offence
+  | knowsBenefitDerivedFromS279_01_1Offence
+  | offenderIsParentGuardianOrLawfulCaregiverForS279
+  | offenderIsParentGuardianOrLawfulCaregiverS281To283
+  | proceedingsToBeCommencedUnderS283_1
+  | receivesFinancialOrOtherMaterialBenefit
+  | recruitsTransportsTransfersReceivesHoldsConcealsHarboursOrControlsMovements
+  | restrictedOrProhibitedFirearmUsed
+  | s282_1NotProvenOnlyBecauseAccusedDidNotBelieveValidOrder
+  | takesEnticesConcealsDetainsReceivesOrHarboursChild
+  | takesOrCausesTakenOutOfPossessionOfParentGuardianOrCaregiver
+  | takesPersonHostage
+  | takingIsAgainstWillOfParentGuardianOrCaregiver
+  | threatensContinuedConfinementImprisonmentOrDetentionOfHostage
+  | threatensDeathOrBodilyHarmToHostage
+  | unlawfullyTakesEnticesConcealsDetainsReceivesOrHarboursChild
+  deriving DecidableEq, Repr
+
+/-- Typed evaluation scenario for Criminal Code ss. 279 to 286
+    (`cc-kidnapping-trafficking-abduction`). Carries boolean statutory facts
+    plus `victimAgeYears` (completed whole years of age, floor; `< 14` in
+    ss. 281–283, `< 16` in ss. 279(1.1)(a.2) and 280(1), `< 18` in s. 279.011)
+    and `yearsElapsedNonCustody` (completed whole years elapsed between the
+    earlier conviction and current conviction excluding time in custody; `< 10`
+    under English ss. 279(1.2) and 279.1(2.1)). Note: both `Nat` fields default
+    to `0`, which satisfies `< n` for positive `n`, so callers evaluating age
+    or lapse predicates should always populate these fields explicitly. -/
+structure CcKtaCase where
+  facts : List CcKtaFact := []
+  victimAgeYears : Nat := 0
+  yearsElapsedNonCustody : Nat := 0
+  deriving DecidableEq, Repr
+
+/-- Typed condition AST for Criminal Code ss. 279 to 286
+    (`cc-kidnapping-trafficking-abduction`). -/
+inductive CcKtaCond where
+  | fact : CcKtaFact → CcKtaCond
+  | victimAgeUnder : Nat → CcKtaCond
+  | yearsElapsedNonCustodyUnder : Nat → CcKtaCond
+  | not : CcKtaCond → CcKtaCond
+  | and : CcKtaCond → CcKtaCond → CcKtaCond
+  | or : CcKtaCond → CcKtaCond → CcKtaCond
+  deriving DecidableEq, Repr
+
+/-- Evaluate a `CcKtaCond` against a `CcKtaCase`. -/
+def evalCcKtaCond (c : CcKtaCase) : CcKtaCond → Bool
+  | .fact f => c.facts.contains f
+  | .victimAgeUnder n => decide (c.victimAgeYears < n)
+  | .yearsElapsedNonCustodyUnder n => decide (c.yearsElapsedNonCustody < n)
+  | .not a => !(evalCcKtaCond c a)
+  | .and a b => evalCcKtaCond c a && evalCcKtaCond c b
+  | .or a b => evalCcKtaCond c a || evalCcKtaCond c b
+/-- Atomic statutory facts for `eta-import-goods` (Excise Tax Act,
+    `E-15`, Part IX Division III, ss. 212–216). Zero string atoms:
+    the s. 215.1 sixty-day export window and two-year application
+    windows live on `EtaImpCase` as typed `Nat` fields. -/
+inductive EtaImpFact where
+  | goodsAreImportedGoods
+  | valueOfGoodsIsSection215Value
+  | prescribedGoodsImportedAtPlaceInParticipatingProvince
+  | goodsNotPrescribedForPara212_1_2_a
+  | personResidentInParticipatingProvince
+  | wouldOtherwiseBeTaxedUnderPara212_1_2_b
+  | personResidentInNsOrNlOffshoreArea
+  | goodsImportedForOffshoreActivity
+  | personAlsoResidentInParticipatingProvinceNotOffshoreArea
+  | goodsIncludedInScheduleVII
+  | personMentionedIn212Or212_1WhoImportsGoods
+  | customsSecurityProvisionsDoNotApply
+  | registrantImportsGoods
+  | registrantRequestsImportCertificate
+  | certificateForApplyingScheduleVIISection8_1
+  | certificateHolderFailsToComplyWithConditionOrDivision
+  | certificateNoLongerRequired
+  | certificateHolderExpectedToStopImportingClassGoods
+  | reasonableWrittenNoticeGiven
+  | cancellationInCircumstancesOfPara213_2_3_a
+  | taxUnder212_1PayableByPerson
+  | portionOfTaxPrescribedForSubsection234_3
+  | goodsImportedInPrescribedCircumstances
+  | valueWouldBeDeterminedUnderRegulationsSection13
+  | sameOrIncorporatingGoodsLastImportedTaxFreeScheduleVII
+  | paidTaxOnConsignmentApprovalOrSaleOrReturnGoods
+  | goodsExportedBackToSupplierBeforeUseAndUndamaged
+  | rebateApplicationFiledInPrescribedForm
+  | paidAmountAsTaxOnImportedGoods
+  | goodsImportedForNonCommercialUse
+  | goodsImportedForCommercialUse
+  | smallSupplierNotRegisteredAtRelease
+  | abatementOrRefundOfDutiesGranted
+  | abatementOrRefundCouldHaveBeenGranted
+  | entitledToWarrantyCompensation
+  | excessArisesFromAppraisalOrTaxStatusDetermination
+  | refundOfExcessWouldBeGivenUnderCustomsAct
+  deriving DecidableEq, Repr
+
+/-- Typed case record for evaluating Excise Tax Act (`E-15`) Part IX
+    Division III `eta-import-goods` conditions (ss. 212–216).
+    `daysSinceRelease` measures the s. 215.1(1)(b) export window from
+    the release of the goods; `yearsSinceTaxPaid` measures the
+    two-year rebate application windows of s. 215.1. -/
+structure EtaImpCase where
+  daysSinceRelease : Nat := 0
+  yearsSinceTaxPaid : Nat := 0
+  facts : List EtaImpFact := []
+  deriving DecidableEq, Repr
+
+/-- Whether an atomic `eta-import-goods` fact holds for a case. -/
+def etaImpFactHolds (c : EtaImpCase) (f : EtaImpFact) : Bool :=
+  c.facts.contains f
+
+/-- Typed condition language for `eta-import-goods` (E-15,
+    ss. 212–216). Zero string atoms. -/
+inductive EtaImpCond where
+  | hasFact : EtaImpFact → EtaImpCond
+  | daysSinceReleaseLe : Nat → EtaImpCond
+  | yearsSinceTaxPaidLe : Nat → EtaImpCond
+  | and : EtaImpCond → EtaImpCond → EtaImpCond
+  | or : EtaImpCond → EtaImpCond → EtaImpCond
+  | not : EtaImpCond → EtaImpCond
+  deriving DecidableEq, Repr
+
+/-- Evaluate a typed `eta-import-goods` condition against an `EtaImpCase`. -/
+def evalEtaImpCond (c : EtaImpCase) : EtaImpCond → Bool
+  | .hasFact f => etaImpFactHolds c f
+  | .daysSinceReleaseLe n => c.daysSinceRelease ≤ n
+  | .yearsSinceTaxPaidLe n => c.yearsSinceTaxPaid ≤ n
+  | .and a b => evalEtaImpCond c a && evalEtaImpCond c b
+  | .or a b => evalEtaImpCond c a || evalEtaImpCond c b
+  | .not a => !evalEtaImpCond c a
+/-- Atomic statutory facts for Criminal Code (C-46) Part VIII ss. 297 to 317
+    (`cc-defamatory-libel`: definitions of newspaper, defamatory libel and
+    publishing; offences of publishing a libel known to be false, publishing
+    a defamatory libel and extortion by libel; newspaper proprietor and seller
+    rules; defences negating publication across judicial, parliamentary,
+    public-meeting, public-benefit, fair-comment, truth, invitation/refutation,
+    inquiry, interested-person and redress contexts; legislature-paper
+    directed verdict and jury verdict rules). -/
+inductive CcDlFact where
+  | accusedAllegedToHavePublishedDefamatoryLibel
+  | actsAsResultOfRefusal
+  | authorizedManagerInsertsDefamatoryMatter
+  | beliefOfTruthOnReasonableGrounds
+  | believesMatterIsTrue
+  | causesLibelToBeReadOrSeen
+  | commentsConfinedToCriticismOfIt
+  | containsAdvertisementsExclusivelyOrPrincipally
+  | containsPublicNewsIntelligenceEventsOrRemarks
+  | contraryToRuleOrderOrPracticeOfHouse
+  | courtSatisfiedMatterInLegislaturePaper
+  | defamatoryMatterInsertedAndPublishedInNewspaper
+  | designedToInsultSubject
+  | exceedsWhatIsReasonablySufficientInCircumstances
+  | exhibitsLibelInPublic
+  | fairAndAccurateReportOfPublicMeeting
+  | fairCommentOnParliamentaryOrPublicCourtProceedings
+  | fairReportOfParliamentaryOrPublicCourtProceedings
+  | forInformationOfPublic
+  | forPurposeOfGivingInfoInAnswerToInquiries
+  | forPurposeOfSeekingRedressForWrongOrGrievance
+  | giversConductReasonableInCircumstances
+  | hasAuthorityOrLeaveOfHouse
+  | hasIllWillToPersonDefamed
+  | hasLawfulJustificationOrExcuse
+  | inquirerHasInterestInKnowingTruth
+  | inquiryByOrderOfHerMajesty
+  | inquiryUnderAuthorityOfAct
+  | inquiryUnderPublicOrProvincialDepartment
+  | intendsReadOrSeenByOtherThanDefamed
+  | intendsToExtortMoney
+  | intendsToInduceAppointmentOrOfficeOfProfitOrTrust
+  | isNewspaperProprietor
+  | isPaperMagazineOrPeriodical
+  | itemIsPeriodical
+  | knowsAtTimeOfSaleItemContainsDefamatoryMatter
+  | knowsDefamatoryMatterHabituallyContainedInNewspaper
+  | knowsLibelIsFalse
+  | knowsNumberOrPartContainsDefamatoryMatter
+  | likelyToInjureReputationByHatredContemptOrRidicule
+  | matterIsTrue
+  | matterPublished
+  | meetingLawfullyConvenedForLawfulPurpose
+  | meetingOpenToPublic
+  | noOtherGroundForLibel
+  | offersToAbstainFromPublishingDefamatoryLibel
+  | offersToPreventPublicationOfDefamatoryLibel
+  | personRefusedAppointmentOrOffice
+  | personRefusedMoneyExtortion
+  | pleaOfNotGuiltyPleaded
+  | printedForSale
+  | printedToBeDispersedAndMadePublic
+  | proprietorGivesGeneralAuthorityToManageNewspaper
+  | proprietorProvesInsertedWithoutKnowledge
+  | proprietorProvesInsertedWithoutNegligence
+  | provedEmployerAuthorizedSaleKnowingDefamatoryMatterContained
+  | provedEmployerAuthorizedSaleKnowingHabituallyContained
+  | provedProprietorContinuedAuthorityAfterKnowingInsertion
+  | provedProprietorIntendedAuthorityToIncludeDefamatoryMatter
+  | provesMatterItselfWasTrue
+  | provesPublicationMannerForPublicBenefitAtTime
+  | publicationForPublicBenefit
+  | publishedInNewspaper
+  | publishedPeriodicallyOrInParts
+  | publisherBelievesOnReasonableGroundsInquirerHasInterest
+  | publisherBelievesOnReasonableGroundsRecipientHasInterest
+  | publisherBelievesOnReasonableGroundsRecipientHasRightOrObligation
+  | publishesAsNecessaryToRefuteSubjectsDefamation
+  | publishesDefamatoryLibel
+  | publishesDefamatoryMatter
+  | publishesExtractOrAbstractOfS306Paper
+  | publishesFairCommentsOnPublicConductOfPublicAffairsPerson
+  | publishesFairCommentsOnPublishedWorkExhibitionOrPublicCommunication
+  | publishesInAnswerToInquiries
+  | publishesInGoodFaith
+  | publishesInInquiry
+  | publishesInJudicialCourtProceeding
+  | publishesOnInvitationOrChallengeOfSubject
+  | publishesPaperByOrderOrAuthorityOfLegislature
+  | publishesPetitionMatterToLegislature
+  | publishesReportOfParliamentaryMarriageOrDivorceEvidence
+  | publishesToAnotherForPurposeOfGivingInfo
+  | recipientHasInterestInKnowingTruth
+  | recipientHasRightOrObligationToRedress
+  | refusedConspicuousReasonableExplanationOrContradiction
+  | relevantToInquiries
+  | relevantToInvitationChallengeOrRefutation
+  | relevantToPublicInterestDiscussionForPublicBenefit
+  | relevantToRedressSought
+  | relevantToSubjectMatter
+  | sellsNonNewspaperItemContainingDefamatoryMatter
+  | sellsNumberOrPartOfNewspaperContainingLibel
+  | servantInCourseOfEmploymentSellsNonNewspaperItem
+  | showsOrDeliversOrCausesShownOrDelivered
+  | threatensToPublishDefamatoryLibel
+  | trialOfIndictmentForPublishingDefamatoryLibel
+  deriving DecidableEq, Repr
+
+/-- Typed case facts for evaluating `CcDlCond` across Criminal Code
+    Part VIII ss. 297 to 317 (`cc-defamatory-libel`). `publicationIntervalDays`
+    carries the interval in days between issues for the s. 297 newspaper
+    definition (≤ 31 days; weekly-or-more-often under the second branch is a
+    subset of ≤ 31 days). Each `CcDlCase` models a single alleged publication,
+    so `noOtherGroundForLibel` captures the 'by reason only' sole-ground gate
+    for whichever defence rule is evaluated. -/
+structure CcDlCase where
+  facts : CcDlFact → Bool := fun _ => false
+  publicationIntervalDays : Nat := 0
+
+/-- Typed condition AST for Criminal Code Part VIII ss. 297 to 317
+    (`cc-defamatory-libel`). Zero string atoms; the s. 297 thirty-one-day
+    publication interval is checked via `publicationIntervalDaysAtMost`. -/
+inductive CcDlCond where
+  | atom (f : CcDlFact)
+  | publicationIntervalDaysAtMost (n : Nat)
+  | not (a : CcDlCond)
+  | and (a b : CcDlCond)
+  | or (a b : CcDlCond)
+  deriving DecidableEq, Repr
+
+/-- Evaluate a `CcDlCond` against a `CcDlCase`. -/
+def evalCcDlCond (c : CcDlCase) : CcDlCond → Bool
+  | .atom f => c.facts f
+  | .publicationIntervalDaysAtMost n => decide (c.publicationIntervalDays ≤ n)
+  | .not a => !(evalCcDlCond c a)
+  | .and a b => evalCcDlCond c a && evalCcDlCond c b
+  | .or a b => evalCcDlCond c a || evalCcDlCond c b
 
 /-- One hand-encoded rule. `provision` is the designation of
     the provision encoded (for example `"25(3)"`); `sectionLabel` is
@@ -4341,24 +8687,50 @@ def evalItaAaCond (c : ItaAaCase) : ItaAaCond → Bool
     over an `InsolvencyMatter` rather than a `Taxpayer`.
     It does not replace `cond`. `adminCond` is the additive
     typed condition field for ITA administration rules. `ccaCond` is the additive
-    typed condition field for Capital Cost Allowance rules. -/
-    
-    where the rule has been lifted; `intlCond` carries the
-    typed `IntlCond` for ITA international rules; the prose
-    stays in `conditions` either way. `contributionCond` is the same
-    kind of optional field for a contributions condition.
-    It defaults to none, and no earlier field changes. `corpCond` is the same kind of
-    optional field for a corporate condition. It defaults
-    to none, and no earlier field changes. -/
-    
-    where the rule has been lifted; `capGainCond` carries the
-    typed `CapGainCond` for ITA capital gains core rules; the
-    where the rule has been lifted; `csfaRepayCond` carries
-    the typed `CsfaRepayCond` for CSFA repayment rules; the
-    prose stays in `conditions` either way. -/
-    where the rule has been lifted; `sredCond` carries the
-    typed `SredCond` for ITA SR&ED rules; the prose stays in
-    `conditions` either way. -/
+    typed condition field for Capital Cost Allowance rules.
+    `intlCond` carries the typed `IntlCond` for ITA
+    international rules; the prose stays in `conditions`
+    either way. `contributionCond` is the same kind of
+    optional field for a contributions condition. It defaults
+    to none, and no earlier field changes. `corpCond` is the
+    same kind of optional field for a corporate condition.
+    It defaults to none, and no earlier field changes.
+    `capGainCond` carries the typed `CapGainCond` for ITA
+    capital gains core rules; the prose stays in
+    `conditions` either way. `csfaRepayCond` carries the
+    typed `CsfaRepayCond` for CSFA repayment rules; the
+    prose stays in `conditions` either way. `sredCond`
+    carries the typed `SredCond` for ITA SR&ED rules; the
+    prose stays in `conditions` either way. `homicideCond`
+    carries the typed `HomicideCond` for Criminal Code
+    homicide and causation rules (`cc-homicide-causation`,
+    ss. 222–228); the prose stays in `conditions` either way.
+    `oasPensionCond` carries the typed `OasPensionCond` for Old
+    Age Security Act Part I pension rules
+    (`oas-pension-eligibility-amount` and `oas-pension-payment`);
+    the prose stays in `conditions` either way. 
+    `ccMaidCond` carries the typed `CcMaidCond` for Criminal Code
+    ss. 240.1 to 243 (`cc-maid-suicide-organs`); the prose stays in
+    `conditions` either way.
+    `csfaLaCond` carries the typed `CsfaLaCond` for Canada Student
+    Financial Assistance Act ss. 2 to 6.5 (`csfa-loans-agreements`);
+    the prose stays in `conditions` either way.
+    `ccFgCond` carries the typed `CcFgCond` for Criminal Code
+    Part I ss. 2.1–6 and 8–20 (`cc-foundations-general`); the prose
+    stays in `conditions` either way. 
+    `csfaClCond` carries the typed `CsfaClCond` for Canada Student
+    Financial Assistance Act ss. 12 to 14 (`csfa-loans-certificates-limits`);
+    the prose stays in `conditions` either way.
+    `ccKtaCond` carries the typed `CcKtaCond` for Criminal Code
+    ss. 279 to 286 (`cc-kidnapping-trafficking-abduction`); the prose
+    stays in `conditions` either way.
+    `etaImpCond` carries the typed `EtaImpCond` for Excise Tax Act
+    Part IX Division III (`eta-import-goods`, ss. 212–216); the prose
+    stays in `conditions` either way.
+    `ccDlCond` carries the typed `CcDlCond` for Criminal Code
+    Part VIII ss. 297 to 317 (`cc-defamatory-libel`); the prose
+    stays in `conditions` either way. -/
+
 structure Rule where
   id : String
   provision : String
@@ -4389,6 +8761,34 @@ structure Rule where
   csfaRepayCond : Option CsfaRepayCond := none
   sredCond : Option SredCond := none
   ogrCond : Option OgrCond := none
+  etaRfCond : Option EtaRfCond := none
+  etaItcCond : Option EtaItcCond := none
+  eiPremCond : Option EiPremCond := none
+  oasAllowCond : Option OasAllowCond := none
+  oasGisCond : Option OasGisCond := none
+  etaPosCond : Option EtaPosCond := none
+  itaAaCond : Option ItaAaCond := none
+  itaPtCond : Option ItaPtCond := none
+  itaIbCond : Option ItaIbCond := none
+  itaDivCond : Option ItaDivCond := none
+  homicideCond : Option HomicideCond := none
+  acbCond : Option AcbCond := none
+  cgDispCond : Option CgDispCond := none
+  cgDefCond : Option CgDefCond := none
+  oasPensionCond : Option OasPensionCond := none
+  claimProofCond : Option ClaimProofCond := none
+  ccMaidCond : Option CcMaidCond := none
+  csfaLaCond : Option CsfaLaCond := none
+  cppSdpCond : Option CppSdpCond := none
+  ccDnCond : Option CcDnCond := none
+  ccScCond : Option CcScCond := none
+  ccPdCond : Option CcPdCond := none
+  ccFgCond : Option CcFgCond := none
+  ccMurderCond : Option CcMurderCond := none
+  csfaClCond : Option CsfaClCond := none
+  ccKtaCond : Option CcKtaCond := none
+  etaImpCond : Option EtaImpCond := none
+  ccDlCond : Option CcDlCond := none
   deriving DecidableEq, Repr
 
 /-- Evaluate a rule's typed `ogrCond` against an `OgrCase`; returns `false`
@@ -4396,46 +8796,106 @@ structure Rule where
 def evalRuleOgrCond (r : Rule) (c : OgrCase) : Bool :=
   match r.ogrCond with
   | some k => evalOgrCond c k
-  eiPremCond : Option EiPremCond := none
-  deriving DecidableEq, Repr
+  | none => false
+
+/-- Evaluate a rule's typed `claimProofCond` against a
+    `ClaimProofCase`; returns `false` when the rule has no
+    lifted `claimProofCond`. -/
+def evalRuleClaimProofCond (r : Rule) (c : ClaimProofCase) : Bool :=
+  match r.claimProofCond with
+  | some k => evalClaimProofCond c k
+  | none => false
 
 /-- Evaluate a rule's typed `eiPremCond` against an `EiPremCase`; returns `false`
     when the rule has no lifted `eiPremCond`. -/
 def evalRuleEiPremCond (r : Rule) (c : EiPremCase) : Bool :=
   match r.eiPremCond with
   | some k => evalEiPremCond c k
-  oasAllowCond : Option OasAllowCond := none
-  deriving DecidableEq, Repr
+  | none => false
 
 /-- Evaluate a rule's typed `oasAllowCond` against an `OasAllowCase`; returns `false`
     when the rule has no lifted `oasAllowCond`. -/
 def evalRuleOasAllowCond (r : Rule) (c : OasAllowCase) : Bool :=
   match r.oasAllowCond with
   | some k => evalOasAllowCond c k
-  oasGisCond : Option OasGisCond := none
-  deriving DecidableEq, Repr
+  | none => false
 
 /-- Evaluate a rule's typed `oasGisCond` against an `OasGisCase`; returns `false`
     when the rule has no lifted `oasGisCond`. -/
 def evalRuleOasGisCond (r : Rule) (c : OasGisCase) : Bool :=
   match r.oasGisCond with
   | some k => evalOasGisCond c k
-  etaPosCond : Option EtaPosCond := none
-  deriving DecidableEq, Repr
+  | none => false
 
 /-- Evaluate a rule's typed `etaPosCond` against an `EtaPosCase`; returns `false`
     when the rule has no lifted `etaPosCond`. -/
 def evalRuleEtaPosCond (r : Rule) (c : EtaPosCase) : Bool :=
   match r.etaPosCond with
   | some k => evalEtaPosCond c k
-  itaAaCond : Option ItaAaCond := none
-  deriving DecidableEq, Repr
+  | none => false
 
 /-- Evaluate a rule's typed `itaAaCond` against an `ItaAaCase`; returns `false`
     when the rule has no lifted `itaAaCond`. -/
 def evalRuleItaAaCond (r : Rule) (c : ItaAaCase) : Bool :=
   match r.itaAaCond with
   | some k => evalItaAaCond c k
+  | none => false
+
+/-- Evaluate a rule's typed `itaPtCond` against an `ItaPtCase`; returns `false`
+    when the rule has no lifted `itaPtCond`. -/
+def evalRuleItaPtCond (r : Rule) (c : ItaPtCase) : Bool :=
+  match r.itaPtCond with
+  | some k => evalItaPtCond c k
+  | none => false
+
+/-- Evaluate a rule's typed `itaIbCond` against an `ItaIbCase`; returns `false`
+    when the rule has no lifted `itaIbCond`. -/
+def evalRuleItaIbCond (r : Rule) (c : ItaIbCase) : Bool :=
+  match r.itaIbCond with
+  | some k => evalItaIbCond c k
+  | none => false
+
+/-- Evaluate a rule's typed `itaDivCond` against an `ItaDivCase`; returns `false`
+    when the rule has no lifted `itaDivCond`. -/
+def evalRuleItaDivCond (r : Rule) (c : ItaDivCase) : Bool :=
+  match r.itaDivCond with
+  | some k => evalItaDivCond c k
+  | none => false
+
+/-- Evaluate a rule's typed `homicideCond` against a `HomicideCase`; returns
+    `false` when the rule has no lifted `homicideCond`. -/
+def evalRuleHomicideCond (r : Rule) (c : HomicideCase) : Bool :=
+  match r.homicideCond with
+  | some k => evalHomicideCond c k
+  | none => false
+
+/-- Evaluate a rule's typed `acbCond` against an `AcbCase`; returns `false`
+    when the rule has no lifted `acbCond`. -/
+def evalRuleAcbCond (r : Rule) (c : AcbCase) : Bool :=
+  match r.acbCond with
+  | some k => evalAcbCond c k
+  | none => false
+
+/-- Evaluate a rule's typed `cgDispCond` against a `CgDispCase`; returns `false`
+    when the rule has no lifted `cgDispCond`. -/
+def evalRuleCgDispCond (r : Rule) (c : CgDispCase) : Bool :=
+  match r.cgDispCond with
+  | some k => evalCgDispCond c k
+  | none => false
+
+/-- Evaluate a rule's typed `cgDefCond` against a `CgDefCase`; returns `false`
+    when the rule has no lifted `cgDefCond`. -/
+def evalRuleCgDefCond (r : Rule) (c : CgDefCase) : Bool :=
+  match r.cgDefCond with
+  | some k => evalCgDefCond c k
+  | none => false
+
+/-- Evaluate a rule's typed `oasPensionCond` against an
+    `OasPensionCase`; returns `false` when the rule has no lifted
+    `oasPensionCond`. -/
+def evalRuleOasPensionCond (r : Rule) (c : OasPensionCase) : Bool :=
+  match r.oasPensionCond with
+  | some k => evalOasPensionCond c k
   | none => false
 
 /-- All rule ids in the list are distinct. -/
@@ -4487,5 +8947,87 @@ def edgeExists (rules : List Rule) (id target : String)
     (kind : OverrideKind) : Bool :=
   rules.any (fun r => r.id == id && r.overrides.any
     (fun o => o.target == target && o.kind == kind))
+
+/-- Evaluate a rule's typed `ccMaidCond` against a `CcMaidCase`; returns `false`
+    when the rule has no lifted `ccMaidCond`. -/
+def evalRuleCcMaidCond (r : Rule) (c : CcMaidCase) : Bool :=
+  match r.ccMaidCond with
+  | some k => evalCcMaidCond c k
+  | none => false
+
+/-- Evaluate a rule's typed `csfaLaCond` against a `CsfaLaCase`; returns `false`
+    when the rule has no lifted `csfaLaCond`. -/
+def evalRuleCsfaLaCond (r : Rule) (c : CsfaLaCase) : Bool :=
+  match r.csfaLaCond with
+  | some k => evalCsfaLaCond c k
+  | none => false
+
+/-- Evaluate a rule's typed `cppSdpCond` against a `CppSdpCase`; returns `false`
+    when the rule has no lifted `cppSdpCond`. -/
+def evalRuleCppSdpCond (r : Rule) (c : CppSdpCase) : Bool :=
+  match r.cppSdpCond with
+  | some k => evalCppSdpCond c k
+  | none => false
+
+/-- Evaluate a rule's typed `ccDnCond` against a `CcDnCase`; returns `false`
+    when the rule has no lifted `ccDnCond`. -/
+def evalRuleCcDnCond (r : Rule) (c : CcDnCase) : Bool :=
+  match r.ccDnCond with
+  | some k => evalCcDnCond c k
+  | none => false
+
+/-- Evaluate a rule's typed `ccScCond` against a `CcScCase`; returns `false`
+    when the rule has no lifted `ccScCond`. -/
+def evalRuleCcScCond (r : Rule) (c : CcScCase) : Bool :=
+  match r.ccScCond with
+  | some k => evalCcScCond c k
+  | none => false
+
+/-- Evaluate a rule's typed `ccPdCond` against a `CcPdCase`; returns `false`
+    when the rule has no lifted `ccPdCond`. -/
+def evalRuleCcPdCond (r : Rule) (c : CcPdCase) : Bool :=
+  match r.ccPdCond with
+  | some k => evalCcPdCond c k
+  | none => false
+
+/-- Evaluate a rule's typed `ccFgCond` against a `CcFgCase`; returns `false`
+    when the rule has no lifted `ccFgCond`. -/
+def evalRuleCcFgCond (r : Rule) (c : CcFgCase) : Bool :=
+  match r.ccFgCond with
+  | some k => evalCcFgCond c k
+  | none => false
+/-- Evaluate a rule's typed `ccMurderCond` against a `CcMurderCase`; returns `false`
+    when the rule has no lifted `ccMurderCond`. -/
+def evalRuleCcMurderCond (r : Rule) (c : CcMurderCase) : Bool :=
+  match r.ccMurderCond with
+  | some k => evalCcMurderCond c k
+  | none => false
+
+/-- Evaluate a rule's typed `csfaClCond` against a `CsfaClCase`; returns `false`
+    when the rule has no lifted `csfaClCond`. -/
+def evalRuleCsfaClCond (r : Rule) (c : CsfaClCase) : Bool :=
+  match r.csfaClCond with
+  | some k => evalCsfaClCond c k
+  | none => false
+
+/-- Evaluate a rule's typed `ccKtaCond` against a `CcKtaCase`; returns `false`
+    when the rule has no lifted `ccKtaCond`. -/
+def evalRuleCcKtaCond (r : Rule) (c : CcKtaCase) : Bool :=
+  match r.ccKtaCond with
+  | some k => evalCcKtaCond c k
+  | none => false
+
+/-- Evaluate a rule's typed `etaImpCond` against an `EtaImpCase`; returns `false`
+    when the rule has no lifted `etaImpCond`. -/
+def evalRuleEtaImpCond (r : Rule) (c : EtaImpCase) : Bool :=
+  match r.etaImpCond with
+  | some k => evalEtaImpCond c k
+  | none => false
+/-- Evaluate a rule's typed `ccDlCond` against a `CcDlCase`; returns `false`
+    when the rule has no lifted `ccDlCond`. -/
+def evalRuleCcDlCond (r : Rule) (c : CcDlCase) : Bool :=
+  match r.ccDlCond with
+  | some k => evalCcDlCond c k
+  | none => false
 
 end CaLaw.Rules
