@@ -4051,20 +4051,39 @@
     },
     {
       "act": "Excise Tax Act (E-15)",
-      "claimIssue": null,
-      "claimedOn": null,
+      "claimIssue": 1092,
+      "claimedOn": "2026-12-13",
       "dependsOn": [
         "eta-import-goods"
       ],
-      "holder": null,
+      "holder": "evengrey",
       "id": "eta-admin-offences",
       "landedOn": null,
-      "notes": "Remainder of eta-imports-admin after Steward's split on claim issue #883. Unclaimed.",
+      "notes": "24 rules (9 prohibition, 5 power, 3 exemption, 3 definition, 2 penalty, 1 permission, 1 applicationGate) in CaLaw/Rules/EtaAdminOffences.lean (data in tools/rules_eta-admin-offences.py, rendered results in results/eta-admin-offences-rules.json): Excise Tax Act (E-15), Part IX, Division VIII, Subdivision F (ss. 326 to 332). 7 override edges (0 encoded, 7 unencoded), 3 definition links, 3 combination edge theorems, and 3 pre-drafting golden theorems in the slice, all by decide. No typed formulas (comparators, boundary, properties: not-applicable); statutory imprisonment maxima and the 8-year summary limitation period are carried in amounts, while judicial sentencing fine ranges remain in prose. Design Plan v2: 29 prose conditions across 18 conditional rules kept as marked debt (6 unconditional rules carry none). Definition closure (18 terms): 3 cross-reference definition rules encoded in-block (s. 327.1(1) incorporating s. 285.01(1), and s. 328(3) official and confidential information incorporating s. 295(1)); 9 relied on by reference outside this block; 6 named gaps. Second reading (independent isolated same-family reader, Google Gemini): Round 1 on 24 rules (144 core fields): 136 ok, 1 wrong (ETA-326-3 misclassified as saving from marginal note; fixed to exemption matching s. 327(3) and s. 327.1(4)), 7 contestable (1 taken up on ETA-327.1-5 statement; 6 kept as defensible). Round 2 on 2 modified rules (12 core fields): 12 ok, 0 wrong, 0 contestable. Accounting (tools/accounting.py): 24 rules, 0 unaccounted items. Statement hash: stmt-4f0fd5bf, from claim issue 1092.",
       "scope": "Part IX, Division VIII, Subdivision F (ss. 326-332): offences. Split from eta-imports-admin per Steward's decision on claim issue #883",
-      "status": "unclaimed",
+      "status": "done",
       "title": "Administration: offences",
       "updated": "2026-12-13",
-      "verifications": []
+      "verifications": [
+        {
+          "layer": "second-reading",
+          "who": "independent isolated lawyer sub-agent, same-family: Google Gemini (Antigravity, Gemini 4 Neon), the same model family as the drafter",
+          "date": "2026-12-13",
+          "sourceVersion": "Excise Tax Act (E-15), Justice Canada XML, lims:pit-date 2026-10-29, English and French",
+          "scope": "all 24 rules (144 core fields + amounts and defLinks) against full EN/FR text of ss. 326 to 332 and docs/rule-shape.md",
+          "found": "Round 1: 136 ok, 1 wrong (ETA-326-3 kind saving->exemption; fixed), 7 contestable (1 taken up, 6 kept). Round 2 on 2 modified rules (12 core fields): 12 ok, 0 wrong, 0 contestable.",
+          "artifact": "second-reading verdict report (2 rounds), summarized in the block pull request; not committed",
+          "notChecked": [
+            "case law",
+            "guidance divergence",
+            "provisions outside the closure",
+            "versions after the pinned date"
+          ]
+        }
+      ],
+      "comparators": "not-applicable",
+      "boundary": "not-applicable",
+      "properties": "not-applicable"
     },
     {
       "act": "Excise Tax Act (E-15)",
