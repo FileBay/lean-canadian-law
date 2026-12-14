@@ -184,6 +184,20 @@ deeming was found on second reading. Check: trigger accounting
 counts deeming occurrences in the provision text against
 deeming edges (Layer 1, T1 family).
 
+## Accounting source selection
+
+### A nested label shadows the requested direct provision
+
+A document-order lookup selects a nested clause with the same
+label before the requested direct paragraph. In Income Tax Act
+section 39, the nested clause (B) under paragraph 39(1)(a) can
+shadow paragraph 39(1)(b). Instance: [finding #132](https://github.com/richardsondx/lean-canadian-law/issues/132)
+and its [independent determination](https://github.com/richardsondx/lean-canadian-law/issues/132#issuecomment-7607343380).
+Check: compare the selected element's full path with the rule's
+locator. Include an earlier nested match and a real unlabelled
+wrapper, such as the XML wrapper for the paragraphs of Employment Insurance Act
+section 77.1.
+
 ## Rules layer patterns (from stage 1, Canada Workers Benefit)
 
 ### 17. The dropped formula floor
@@ -270,7 +284,7 @@ sibling rule carrying the correct number masks the corrupted
 one. A number check that never reads the formula is not a
 check of the computation.
 
-### 23. Algebraic formulas missing the general statutory nil floor (ITA s. 257)
+### 23. Algebraic formulas missing the general statutory nil floor (ITA s. 257 / ETA s. 125)
 
 An algebraic formula lacking an express `"positive or negative"`
 (`"positif ou négatif"`) carve-out was encoded with unfloored
@@ -814,3 +828,42 @@ whose enacted text introduces prerequisites with `"where"`, `"if"`,
 `"unless"`, `"s’il"`, or `"lorsque"` against both English and French
 XML to verify that every trigger, nexus qualifier, and scope limit
 appears explicitly in `conditions` as well as `statement`.
+
+### 47. Penalty rules naming the sentencing court as actor instead of the person liable
+
+A penalty rule records the court that imposes the sentence as its `actor`,
+although the statute places the liability on the offender. Instance:
+Criminal Code s. 279(1.1)(a), where the encoded actor is “a court
+sentencing a person who commits an offence under s. 279(1)” but the statutory
+chapeau says “Every person who commits an offence under subsection (1) is
+guilty ... and liable to imprisonment”; the same actor error appears in
+paragraphs (a.1), (a.2), and (b) (OpenAI Codex second-reading,
+`cc-kidnapping-trafficking-abduction`, 2026-12-13). Check: no complete
+mechanical form. Compare the `actor` field to the provision's grammatical
+and legal subject of liability, distinguishing that person from the court
+authorized to impose the punishment.
+
+### 48. A required agreement term recast as an actual performance condition
+
+A rule governing permission to enter an agreement recasts a required
+term of the agreement at the time of entry into a condition requiring
+actual future performance. Instance: Bankruptcy and Insolvency Act
+s. 156.1 (`BIA-156.1` in `bia-claims-priorities`, Finding #258, PR #266),
+where the statute permits an eligible first-time bankrupt to enter a
+trustee fee agreement if the total required under the agreement is not
+more than the prescribed amount and `"that total amount is to be paid
+before the expiry of the 12-month period after the bankrupt’s discharge"`
+(FR: `"un accord prévoyant le paiement par elle, avant l’expiration de la
+période de douze mois suivant sa libération"`), followed by `"The
+agreement may be enforced after the bankrupt’s discharge"` (FR: `"Cet
+accord peut être exécuté après la libération du failli"`). The draft
+encoded `"and is paid within 12 months after discharge"` in `statement`
+and `"Paid before the end of the 12 months after discharge"` in
+`conditions[3]`, which would defeat post-discharge enforcement of an
+unpaid agreement. Check: no mechanical form. Verbatim `quote` checks
+and `amounts` checks pass when the constant (`12`) is present; the
+second reading must verify whether statutory conditions describe
+required terms of an instrument/agreement (`"is to be paid"` /
+`"prévoyant le paiement"`) versus actual performance, and check
+internal coherence with subsequent sentences (such as enforcement upon
+non-payment).
