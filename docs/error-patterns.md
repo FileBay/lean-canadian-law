@@ -808,7 +808,7 @@ mechanical form. Compare the `actor` field to the provision's grammatical
 and legal subject of liability, distinguishing that person from the court
 authorized to impose the punishment.
 
-### 47. A bilingual statutory divergence omitted from a rule
+### 48. A bilingual statutory divergence omitted from a rule
 
 A rule recorded one language's operative threshold without recording
 that the other official language uses a distinct statutory term and
