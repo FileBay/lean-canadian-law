@@ -125,7 +125,7 @@ const judgementQueue = (jqRaw.items || []).map(it => ({ id: it.id, kind: it.kind
 // --- activity from git history ---
 let activity = { total: 0, days: [] };
 try {
-  const out = execFileSync("git", ["-C", root, "log", "--date=short", "--pretty=%ad"], { encoding: "utf8" });
+  const out = execFileSync("git", ["-C", root, "log", "--date=short", "--pretty=%ad"], { encoding: "utf8", stdio: ["ignore", "pipe", "pipe"] });
   const map = new Map();
   for (const line of out.split("\n")) { const d = line.trim(); if (d) map.set(d, (map.get(d) ?? 0) + 1); }
   const days = [...map.entries()].sort((a, b) => (a[0] < b[0] ? -1 : 1)).map(([date, commits]) => ({ date, commits }));
@@ -133,7 +133,7 @@ try {
 } catch { /* shallow checkout in some runs: activity stays empty, site falls back */ }
 
 // --- pull requests, Steward reviews, checks, claim issues ---
-const stewardMark = "I'm Steward. I review pull requests";
+const stewardMark = /^I(?:'m| am) Steward\. I review (?:claims and )?pull requests\b/i;
 const knownBlocks = new Set(blocks.map(b => b.id));
 const blockFromText = (title, body) => {
   const text = `${title || ""} ${body || ""}`;
@@ -143,7 +143,7 @@ const blockFromText = (title, body) => {
   const m = (body || "").match(/Block\s*(?:id)?\s*[:#]?\s*`?([a-z]{2,}(?:-[a-z0-9]+)+)`?/i);
   return m ? m[1] : null;
 };
-const kindOf = title => /verification/i.test(title) ? "verification" : /rules block/i.test(title) ? "rules" : "other";
+const kindOf = title => /^(?:verification|verify|judge)\b/i.test(title) ? "verification" : /rules block/i.test(title) ? "rules" : "other";
 // The claim a pull request names, read tolerantly: contributors
 // write the reference in the title as often as the body, and with a
 // colon or backticks as often as bare ("Claim issue: #756",
@@ -156,8 +156,9 @@ const kindOf = title => /verification/i.test(title) ? "verification" : /rules bl
 // request to a claim that does not exist.
 const claimFromText = (title, body) => {
   const text = `${title || ""}\n${body || ""}`;
-  const m = text.match(/[Cc]laim(?:\s+issue)?\s*:?\s*`?#(\d+)/) ||
-            text.match(/(?:Closes?|Fixes|Resolves?)\s+#(\d+)/i);
+  const m = text.match(/^\s*(?:[-*]\s*)?(?:Lift )?Claim(?: issue)?\s*:\s*`?#(\d+)/im) ||
+            text.match(/[Cc]laim(?:\s+issue)?\s*:?\s*`?#(\d+)/) ||
+            text.match(/(?:^Ref(?:erences)?|\bCloses?|\bFixes|\bResolves?)\s+#(\d+)/im);
   return m ? parseInt(m[1], 10) : null;
 };
 // The open pull requests filed under a claim issue, for the claim
@@ -170,15 +171,19 @@ const claimFromText = (title, body) => {
 // under the claim: a reference by block and claimant, the way the
 // registry notes record work in prose. Defined once here; the
 // open list itself is built below, so this only runs after it.
-const prsForClaim = (n, block, author) => {
-  const explicit = open.filter(p => p.claimIssue === n);
+const prsForClaim = (n, block, author, lift = false) => {
+  const eligible = open.filter(p => p.kind !== "verification" &&
+    (lift ? p.kind !== "rules" : !/^Lift[: ]/i.test(p.title)));
+  const explicit = eligible.filter(p => p.claimIssue === n);
   if (explicit.length) return explicit;
-  if (block && author) return open.filter(p => p.block === block && p.author === author);
+  if (block && author) return eligible.filter(p => !p.claimIssue && p.block === block && p.author === author && /^Lift[: ]/i.test(p.title) === lift);
   return [];
 };
-// The claim's pull request is the earliest filed of its tier, so
-// the first claimant's first pull request carries the credit.
-const openPrForClaim = (n, block, author) => { const ps = prsForClaim(n, block, author); return ps.length ? Math.min(...ps.map(p => p.number)) : null; };
+// Show a ready submission before a draft, then the earliest in that tier.
+const openPrForClaim = (...args) => {
+  const ps = prsForClaim(...args);
+  return ps.sort((a,b) => Number(a.draft) - Number(b.draft) || a.number - b.number)[0]?.number ?? null;
+};
 // The rule count a pull request itself carries: the lengths of
 // the results/*-rules.json files the pull request changes, read
 // from the pull request's head repository at its head sha (both
@@ -208,9 +213,11 @@ const prRulesCount = async pr => {
 };
 async function checksState(sha) {
   const d = await get(`https://api.github.com/repos/${OWNER}/${REPO}/commits/${sha}/check-runs?per_page=100`);
-  const runs = d?.check_runs || [];
-  if (!runs.length) return "none";
+  // Publishing the board is independent of validating the contribution.
+  const runs = (d?.check_runs || []).filter(r => r.name !== "publish");
+  if (runs.some(r => ["failure", "timed_out", "action_required"].includes(r.conclusion))) return "failed";
   if (runs.some(r => r.status !== "completed")) return "running";
+  if (!runs.some(r => r.name === "build")) return "none";
   if (runs.every(r => r.conclusion === "success")) return "green";
   return "failed";
 }
@@ -260,13 +267,15 @@ const lastProgressFor = (issueNumber, holder, prUpdatedAt) => {
   if (prUpdatedAt && (!last || prUpdatedAt > last)) last = prUpdatedAt;
   return last;
 };
-const prUpdatedAtForClaim = (n, holder, block) => { const ps = prsForClaim(n, block, holder); return ps.length ? ps.map(p => p.updatedAt).sort().slice(-1)[0] : null; };
+const prUpdatedAtForClaim = (n, holder, block, lift = false) => { const ps = prsForClaim(n, block, holder, lift); return ps.length ? ps.map(p => p.updatedAt).sort().slice(-1)[0] : null; };
 
 const open = [];
 for (const pr of openPrs) {
   const comments = commentsFor(pr.number);
-  const steward = comments.filter(x => x.body && x.body.includes(stewardMark)).sort((a, b) => (a.created_at < b.created_at ? 1 : -1))[0];
+  const steward = comments.filter(x => x.user?.login === OWNER && stewardMark.test(x.body?.trim())).sort((a, b) => (a.created_at < b.created_at ? 1 : -1))[0];
+  const reply = steward && comments.some(x => x.user?.login === pr.user.login && x.created_at > steward.created_at && !stewardMark.test(x.body?.trim()));
   open.push({
+    authorReplied: !!reply,
     number: pr.number, title: pr.title, author: pr.user.login, avatar: pr.user.avatar_url, url: pr.html_url,
     createdAt: pr.created_at.slice(0, 10), updatedAt: pr.updated_at.slice(0, 10), draft: !!pr.draft,
     block: blockFromText(pr.title, pr.body), kind: kindOf(pr.title), awaitingDetermination: /awaiting determination/i.test(pr.title), claimIssue: claimFromText(pr.title, pr.body),
@@ -325,7 +334,7 @@ for (const b of blocks) {
 const liftClaims = (issues || []).filter(i => !i.pull_request && /^Lift:/i.test(i.title)).map(i => {
   const m = i.title.match(/Lift:\s*`?([a-z0-9-]+)`?\s*$/i);
   const block = m ? m[1] : null;
-  return { number: i.number, block, author: i.user.login, avatar: i.user.avatar_url, createdAt: i.created_at.slice(0, 10), url: i.html_url, lastProgress: lastProgressFor(i.number, i.user.login, prUpdatedAtForClaim(i.number, i.user.login, block)) };
+  return { number: i.number, block, author: i.user.login, avatar: i.user.avatar_url, createdAt: i.created_at.slice(0, 10), url: i.html_url, lastProgress: lastProgressFor(i.number, i.user.login, prUpdatedAtForClaim(i.number, i.user.login, block, true)) };
 }).filter(c => c.block && knownBlocks.has(c.block));
 const liftClaimByBlock = new Map();
 for (const lc of liftClaims) { const cur = liftClaimByBlock.get(lc.block); if (!cur || earlierClaim(lc, cur)) liftClaimByBlock.set(lc.block, lc); }
@@ -338,7 +347,29 @@ for (const lc of liftClaims) { const cur = liftClaimByBlock.get(lc.block); if (!
 const liftPrByBlock = new Map();
 for (const p of open) {
   if (!/^Lift[:\s]/i.test(p.title) || !p.block) continue;
-  if (!liftPrByBlock.has(p.block)) liftPrByBlock.set(p.block, p);
+  const cur = liftPrByBlock.get(p.block);
+  if (!cur || (cur.draft && !p.draft) || (cur.draft === p.draft && p.number < cur.number)) liftPrByBlock.set(p.block, p);
+}
+// A pushed branch is a hint only. Never reserve a block, renew a lease
+// or award credit from a branch name. Require the holder's signed-in
+// GitHub identity and an explicit claim in the tip commit subject.
+const pending = new Map([...blockClaimByBlock.values(), ...liftClaimByBlock.values()]
+  .filter(c => knownBlocks.has(c.block) && !c.pr)
+  .map(c => [c.number, c]));
+if (pending.size) {
+  const repo = `https://api.github.com/repos/${OWNER}/${REPO}`;
+  const branches = await getAll(`${repo}/branches?per_page=100`);
+  for (const { name, commit } of branches) {
+    if (!/^(rules|lift)\/[a-z0-9-]+$/.test(name) || open.some(p => p.headSha === commit.sha)) continue;
+    const tip = await get(`${repo}/commits/${commit.sha}`);
+    const subject = tip?.commit?.message?.split("\n")[0];
+    if (!subject) continue;
+    const c = pending.get(claimFromText(subject, ""));
+    if (!c || c.author !== tip.author?.login || name.startsWith("lift/") !== liftClaims.includes(c)) continue;
+    if (tip.commit.committer.date < issues.find(i => i.number === c.number).created_at) continue;
+    c.branch = name;
+    if (!liftClaims.includes(c)) blockClaims[c.block].branch = name;
+  }
 }
 // Closed lift claims, for the lifter record below: merging a lift
 // closes its claim, so the person who lifted a block is found on the
@@ -463,8 +494,13 @@ const lifterByBlock = new Map();
 // block, so the block stays reserved against duplicate work; only the
 // state moves. Derived here from the pull request list, so no registry
 // bookkeeping has to run for the state to show.
+// A split PR may name only the new child, absent from main until merge.
 const readyBlocks = new Set();
-for (const p of open) if (p.block && !p.draft) readyBlocks.add(p.block);
+for (const [block,c] of blockClaimByBlock) {
+  const p = open.find(p => p.number === c.pr);
+  if (p && !p.draft) readyBlocks.add(block);
+}
+for (const p of open) if (p.block && !p.draft && p.kind !== "verification" && !/^Lift[: ]/i.test(p.title) && !blockClaimByBlock.has(p.block)) readyBlocks.add(p.block);
 for (const b of blocks) if (b.status !== "done" && b.status !== "in-review" && readyBlocks.has(b.id)) b.status = "in-review";
 // An In review block also publishes its pull request and the rule
 // count that pull request carries (pr and prRules), so its tile
@@ -478,14 +514,15 @@ for (const b of blocks) if (b.status !== "done" && b.status !== "in-review" && r
 // none, so the site can fall back to the plain chip.
 for (const b of blocks) {
   if (b.status !== "in-review") continue;
-  const ps = open.filter(p => p.block === b.id && !p.draft).sort((a, b2) => a.number - b2.number);
+  const holder = blockClaimByBlock.get(b.id);
+  const ps = open.filter(p => !p.draft && (holder ? p.number === holder.pr : p.block === b.id && p.kind !== "verification" && !/^Lift[: ]/i.test(p.title))).sort((a, b2) => a.number - b2.number);
   if (!ps.length) continue;
   b.pr = ps[0].number;
   b.prRules = await prRulesCount(ps[0]);
 }
 const takenBlocks = new Set();
 for (const cl of claims) if (cl.block && blocks.some(b => b.id === cl.block)) takenBlocks.add(cl.block);
-for (const p of open) if (p.block) takenBlocks.add(p.block);
+for (const p of open) if (p.block && p.kind !== "verification" && !/^Lift[: ]/i.test(p.title)) takenBlocks.add(p.block);
 blocksSummary.claimed = blocks.filter(b => b.status !== "done" && (b.status === "claimed" || b.status === "in-review" || takenBlocks.has(b.id))).length;
 blocksSummary.unclaimed = blocksSummary.total - blocksSummary.done - blocksSummary.claimed;
 
@@ -525,13 +562,18 @@ for (const b of blocks) {
   const lc = liftClaimByBlock.get(b.id) || null;
   const lp = liftPrByBlock.get(b.id) || null;
   const lifted = liftedStage(stageOf(b));
+  // A plain claim reference does not auto-close the issue on merge.
+  const landed = lifted && lc && mergedPrsForLifts.find(p =>
+    /^Lift[: ]/i.test(p.title) && blockFromText(p.title,p.body) === b.id &&
+    claimFromText(p.title,p.body) === lc.number && p.merged_at >= issues.find(i => i.number === lc.number).created_at);
   blockLiftClaims[b.id] = {
+    ...(lc?.branch && !lifted ? { branch: lc.branch } : {}),
     state: lifted ? "lifted" : lc || lp ? "claimed" : "unclaimed",
     claimant: lc ? lc.author : lp ? lp.author : null,
     issue: lc ? lc.number : lp ? lp.claimIssue : null,
-    pr: lc ? openPrForClaim(lc.number, lc.block, lc.author) : lp ? lp.number : null,
+    pr: lc ? openPrForClaim(lc.number, lc.block, lc.author, true) : lp ? lp.number : null,
     lastProgress: lc ? lc.lastProgress : lp ? lp.updatedAt : null,
-    ...(lifted ? (lifterByBlock.get(b.id) || { lifter: null, liftPr: null }) : {}),
+    ...(landed ? { lifter: landed.user.login, liftPr: landed.number } : lifted ? (lifterByBlock.get(b.id) || { lifter: null, liftPr: null }) : {}),
   };
 }
 const blocksLiftClaimed = blocks.filter(b => b.status === "done" && !liftedStage(stageOf(b)) && (liftClaimByBlock.has(b.id) || liftPrByBlock.has(b.id))).length;
@@ -587,6 +629,12 @@ const federalPicture = {
   blockStages,
   blockLiftClaims,
 };
+// Retired parents remain visible for reconciliation without claiming siblings.
+for (const c of claims) {
+  if (knownBlocks.has(c.block)) continue;
+  const landed = regBlocks.filter(b => b.status === "done" && Number(b.claimIssue) === c.number);
+  if (landed.length) c.landedChildren = landed.map(b => b.id);
+}
 const submissions = { counts: { open: open.length, unreviewed: open.filter(p => !p.stewardReviewed).length, reviewed: open.filter(p => p.stewardReviewed).length, mergedRecent: mergedRecent.length, openClaims: claims.length }, open, mergedRecent, claims };
 
 // --- claim history, for the Activity section on each block page ---
@@ -659,7 +707,7 @@ const closedClaimIssues = (closedIssuesForLifts || []).filter(i => !i.pull_reque
 const claimHistory = {};
 for (const b of blocks) claimHistory[b.id] = [];
 for (const c of claims) {
-  if (claimHistory[c.block]) claimHistory[c.block].push({ claimant: c.author, issue: c.number, opened: c.createdAt, closed: null, state: "held", pr: null, reason: null, lastProgress: c.lastProgress });
+  if (claimHistory[c.block]) claimHistory[c.block].push({ claimant: c.author, issue: c.number, opened: c.createdAt, closed: null, state: "held", pr: c.pr, reason: null, lastProgress: c.lastProgress });
 }
 for (const c of closedClaimIssues) {
   let state = "closed", pr = null, reason = null, home = knownBlocks.has(c.block) ? c.block : null;
