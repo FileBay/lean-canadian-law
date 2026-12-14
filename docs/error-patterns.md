@@ -794,7 +794,21 @@ whose enacted text introduces prerequisites with `"where"`, `"if"`,
 XML to verify that every trigger, nexus qualifier, and scope limit
 appears explicitly in `conditions` as well as `statement`.
 
-### 46. A formula amount conflated with the tax deduction that uses it
+### 46. Penalty rules naming the sentencing court as actor instead of the person liable
+
+A penalty rule records the court that imposes the sentence as its `actor`,
+although the statute places the liability on the offender. Instance:
+Criminal Code s. 279(1.1)(a), where the encoded actor is “a court
+sentencing a person who commits an offence under s. 279(1)” but the statutory
+chapeau says “Every person who commits an offence under subsection (1) is
+guilty ... and liable to imprisonment”; the same actor error appears in
+paragraphs (a.1), (a.2), and (b) (OpenAI Codex second-reading,
+`cc-kidnapping-trafficking-abduction`, 2026-12-13). Check: no complete
+mechanical form. Compare the `actor` field to the provision's grammatical
+and legal subject of liability, distinguishing that person from the court
+authorized to impose the punishment.
+
+### 47. A formula amount conflated with the tax deduction that uses it
 
 A rule describes a statutory formula input as the amount of tax deducted,
 instead of preserving the statute's condition that a deduction was made and
