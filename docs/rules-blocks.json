@@ -4109,6 +4109,21 @@
             "provisions outside the closure",
             "versions after the pinned date"
           ]
+        },
+        {
+          "layer": "cross-family-judge",
+          "who": "independent lawyer agent, cross-family judge: OpenAI Codex (gpt-6-luna)",
+          "date": "2026-12-14",
+          "sourceVersion": "Excise Tax Act (E-15), Justice Canada XML, lims:pit-date 2026-10-29, English and French; justicecanada/laws-lois-xml snapshot 855cdfc65207a6906c414e09a77d7f93267c5356",
+          "scope": "All 19 rules, all eight fields per rule (152 field verdicts), against full EN/FR text of ss. 275, 276, 277 and 277.1",
+          "found": "148 ok, 2 wrong statements, 2 contestable fields, 0 missing. Wrong statements: ETA-277-1 omits matters determined by regulation and prescribed return parts; ETA-277.1-1 omits paid-as and paid-or-deemed-paid qualifications. Contestable: ETA-275-2 actor is inferred from a passive duty; ETA-275-4 bilingual purpose scope (‘for the purposes of’ / ‘exigés’) escalated. Two escalations and provision-specific gap calls are in the raw verdicts. Mechanical: golden and counts passed; block quote/override/section/defLink check passed; accounting had only the two documented non-operative-trigger false positives; no typed formulas; lake build CaLaw passed (127 jobs). No rules were modified.",
+          "artifact": "verifications/eta-admin-general/openai-codex-2026-12-14.json; verifications/eta-admin-general/openai-codex-2026-12-14.md; packet: verifications/eta-admin-general/openai-codex-2026-12-14-packet.json",
+          "notChecked": [
+            "case law",
+            "guidance divergence",
+            "provisions outside the closure",
+            "versions after the pinned date"
+          ]
         }
       ],
       "comparators": "not-applicable",
