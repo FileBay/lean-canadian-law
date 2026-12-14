@@ -2417,16 +2417,223 @@
     },
     {
       "act": "Criminal Code (C-46)",
+      "claimIssue": 975,
+      "claimedOn": "2026-12-13",
+      "holder": "richardsondx",
+      "id": "cc-sentencing-principles",
+      "landedOn": null,
+      "notes": "Encoded ss. 718.01 to 718.07, 718.1, 718.2, 718.201, 718.21 and 718.3 of the Criminal Code in CaLaw/Rules/SentencingPrinciples.lean from tools/rules_cc-sentencing-principles.py (data-driven), importing CaLaw.Rules. 46 rules (27 duty, 16 definition, 2 power, 1 prohibition), 14 override edges (0 resolved inside the block, 14 marked unencoded: the 12 deemings in s. 718.2(a)(i) to (viii), whose target is a subject matter, and the 2 subjectTo edges in s. 718.3(1) and (2), whose target is the enactment's own limitations), 14 definition links, 0 typed formulas, 25 prose conditions on 24 rules recorded as marked debt under Design Plan v2. Pilot-cc already encodes s. 718 (the fundamental purpose of sentencing); it is not duplicated. Section 718.3(8) is repealed and carries no rule. First sub-block of the split of cc-procedure-sentencing approved on claim issue #975; the eleven remainder sub-blocks stand as unclaimed entries. Definition closure 8 terms: 2 encoded in-block (organization in s. 2, criminal organization in s. 467.1(1)), 6 named gaps (intimate partner, peace officer in s. 2 consumed by s. 718.3(4), offence and every one and victim with no s. 2 definition encoded here, serious offence in s. 467.1(1) named inside the criminal organization definition, and the case-law weighing of Aboriginal offender circumstances under s. 718.2(e)). Accounting (tools/accounting.py): 46 rules, 6 unaccounted items, all adjudicated: 3 D1 flags for 'organization' are substring matches inside 'criminal organization', whose definition CC-467.1-CO is linked on each flagged rule; 2 T1 flags for 'subject to' are the phrase 'subject to a conditional sentence order' in s. 718.2(a)(vi), which states the offender's status and is not an override trigger; 1 T1 flag for 'deemed' on CC-718.2-A is the closing words of s. 718.2(a), carried by the 12 deeming edges on the subparagraph rules. Comparators (tools/comparators.py, EN and FR): 0 formula rules, 0 unaccounted items. Second reading (separate pass, same family, bilingual, 2026-12-13; the reader saw only the draft data, the full provision text EN and FR, and docs/rule-shape.md): 46 rules, 368 fields judged: 356 ok, 1 wrong, 0 missing, 11 contestable; bilingual 41 agree, 5 diverge-shared-meaning (ss. 718.01, 718.05, 718.06, 718.2(a) and 718.21(b)), 0 diverge-escalate. The 1 wrong field (CC-718.2-A statement naming the deeming sub-rules as a range that skipped the .1 and .2 subparagraphs) was corrected and re-rendered. Contestable: the actor on CC-718.1 and the duty kind on the ten s. 718.21 factor rules, whose duty sits in the chapeau rule CC-718.21. The reader and the drafter are both Muse Spark (Meta family), so the reading stands as a second reading, earns no cross-family credit, and the block stays in the judgement queue. Local Lean build skipped on this VM (about 1.5 GB free memory); CI runs the full build. Drafter of record: Steward run, Muse Spark (Meta family), 2026-12-13; source: Criminal Code (C-46) EN and FR XML from the src-data/laws-lois-xml snapshot held in the repo tree. Statement hash: stmt-59db87ce, from claim issue 975.",
+      "scope": "Part XXIII: ss. 718.01 to 718.07, 718.1, 718.2, 718.201, 718.21 and 718.3 (sentencing objectives for listed offences, the fundamental proportionality principle, the other sentencing principles including the deemed aggravating circumstances, the intimate-partner vulnerability consideration, the organization factors, and degrees of punishment), extending pilot-cc's s. 718. Split from cc-procedure-sentencing per Steward's decision on claim issue #975",
+      "status": "done",
+      "title": "Sentencing principles",
+      "updated": "2026-12-13",
+      "verifications": [
+        {
+          "layer": "second-reading",
+          "who": "lawyer agent run as a separate pass, same family: Anthropic Claude, Muse Spark, the same model family as the drafter",
+          "date": "2026-12-13",
+          "sourceVersion": "Criminal Code (C-46), English and French XML from the src-data/laws-lois-xml snapshot held in the repo tree (French path fra/lois/)",
+          "scope": "46 of 46 rules, 368 of 368 fields (kind, actor, statement, conditions, amounts, formula, overrides, defLinks), English and French bilingual pass",
+          "found": "356 ok, 1 wrong, 0 missing, 11 contestable. The 1 wrong field (CC-718.2-A statement) was corrected and re-rendered. Bilingual pass (46/46): 41 agree, 5 diverge-shared-meaning, 0 diverge-escalate. No rule was changed by the reading itself.",
+          "artifact": "second-reading verdict summary, recorded in this entry and in the block's pull request; not committed",
+          "notChecked": [
+            "case law",
+            "guidance divergence",
+            "provisions outside the closure",
+            "versions after the pinned date"
+          ],
+          "statementHash": "stmt-59db87ce (claim issue 975; verify in docs/rules-blocks.json)"
+        }
+      ],
+      "dependsOn": [
+        "pilot-cc"
+      ],
+      "comparators": "not-applicable",
+      "boundary": "not-applicable",
+      "properties": "not-applicable"
+    },
+    {
+      "act": "Criminal Code (C-46)",
       "claimIssue": null,
       "claimedOn": null,
       "holder": null,
-      "id": "cc-procedure-sentencing",
+      "id": "cc-sentencing-procedure",
       "landedOn": null,
-      "notes": "Criminal Code phase.",
-      "scope": "Parts XVIII-XXVII procedure and Part XXIII sentencing beyond the pilot slice (the pilot covered ss. 718 and 235's penalty): powers of arrest and search, court orders, sentencing principles and tiers",
+      "notes": "Criminal Code phase. Sub-block of the split of cc-procedure-sentencing approved on claim issue #975.",
+      "scope": "Part XXIII: ss. 716, 718.4, 719 to 729.2 (sentencing procedure). Split from cc-procedure-sentencing per Steward's decision on claim issue #975",
       "status": "unclaimed",
-      "title": "Procedure and sentencing",
-      "updated": "2026-12-09",
+      "title": "Sentencing procedure",
+      "updated": "2026-12-13",
+      "verifications": [],
+      "dependsOn": [
+        "pilot-cc"
+      ]
+    },
+    {
+      "act": "Criminal Code (C-46)",
+      "claimIssue": null,
+      "claimedOn": null,
+      "holder": null,
+      "id": "cc-sentencing-dispositions",
+      "landedOn": null,
+      "notes": "Criminal Code phase. Sub-block of the split of cc-procedure-sentencing approved on claim issue #975.",
+      "scope": "Part XXIII: ss. 730 to 741.2 (sentencing dispositions). Split from cc-procedure-sentencing per Steward's decision on claim issue #975",
+      "status": "unclaimed",
+      "title": "Sentencing dispositions",
+      "updated": "2026-12-13",
+      "verifications": [],
+      "dependsOn": [
+        "pilot-cc"
+      ]
+    },
+    {
+      "act": "Criminal Code (C-46)",
+      "claimIssue": null,
+      "claimedOn": null,
+      "holder": null,
+      "id": "cc-sentencing-custody",
+      "landedOn": null,
+      "notes": "Criminal Code phase. Sub-block of the split of cc-procedure-sentencing approved on claim issue #975.",
+      "scope": "Part XXIII: ss. 742 to 751.1 (conditional sentences, custody and related orders). Split from cc-procedure-sentencing per Steward's decision on claim issue #975",
+      "status": "unclaimed",
+      "title": "Conditional sentences and custody",
+      "updated": "2026-12-13",
+      "verifications": [],
+      "dependsOn": [
+        "pilot-cc"
+      ]
+    },
+    {
+      "act": "Criminal Code (C-46)",
+      "claimIssue": null,
+      "claimedOn": null,
+      "holder": null,
+      "id": "cc-dangerous-offenders",
+      "landedOn": null,
+      "notes": "Criminal Code phase. Sub-block of the split of cc-procedure-sentencing approved on claim issue #975.",
+      "scope": "Part XXIV, ss. 752 to 761 (dangerous offenders and long-term offenders). Split from cc-procedure-sentencing per Steward's decision on claim issue #975",
+      "status": "unclaimed",
+      "title": "Dangerous offenders",
+      "updated": "2026-12-13",
+      "verifications": [],
+      "dependsOn": [
+        "pilot-cc"
+      ]
+    },
+    {
+      "act": "Criminal Code (C-46)",
+      "claimIssue": null,
+      "claimedOn": null,
+      "holder": null,
+      "id": "cc-preliminary-inquiry-trial",
+      "landedOn": null,
+      "notes": "Criminal Code phase. Sub-block of the split of cc-procedure-sentencing approved on claim issue #975.",
+      "scope": "Parts XVIII, XVIII.1, XIX, XIX.1, ss. 535 to 573.2 (preliminary inquiry and trial procedure). Split from cc-procedure-sentencing per Steward's decision on claim issue #975",
+      "status": "unclaimed",
+      "title": "Preliminary inquiry and trial procedure",
+      "updated": "2026-12-13",
+      "verifications": [],
+      "dependsOn": [
+        "pilot-cc"
+      ]
+    },
+    {
+      "act": "Criminal Code (C-46)",
+      "claimIssue": null,
+      "claimedOn": null,
+      "holder": null,
+      "id": "cc-jury-trials",
+      "landedOn": null,
+      "notes": "Criminal Code phase. Sub-block of the split of cc-procedure-sentencing approved on claim issue #975.",
+      "scope": "Part XX, ss. 574 to 672 (jury trials). Split from cc-procedure-sentencing per Steward's decision on claim issue #975",
+      "status": "unclaimed",
+      "title": "Jury trials",
+      "updated": "2026-12-13",
+      "verifications": [],
+      "dependsOn": [
+        "pilot-cc"
+      ]
+    },
+    {
+      "act": "Criminal Code (C-46)",
+      "claimIssue": null,
+      "claimedOn": null,
+      "holder": null,
+      "id": "cc-mental-disorder",
+      "landedOn": null,
+      "notes": "Criminal Code phase. Sub-block of the split of cc-procedure-sentencing approved on claim issue #975.",
+      "scope": "Part XX.1, ss. 672.1 to 672.95 (mental disorder). Split from cc-procedure-sentencing per Steward's decision on claim issue #975",
+      "status": "unclaimed",
+      "title": "Mental disorder",
+      "updated": "2026-12-13",
+      "verifications": [],
+      "dependsOn": [
+        "pilot-cc"
+      ]
+    },
+    {
+      "act": "Criminal Code (C-46)",
+      "claimIssue": null,
+      "claimedOn": null,
+      "holder": null,
+      "id": "cc-appeals-review",
+      "landedOn": null,
+      "notes": "Criminal Code phase. Sub-block of the split of cc-procedure-sentencing approved on claim issue #975.",
+      "scope": "Parts XXI, XXI.1, XXI.2, ss. 673 to 696.87 (appeals and review). Split from cc-procedure-sentencing per Steward's decision on claim issue #975",
+      "status": "unclaimed",
+      "title": "Appeals and review",
+      "updated": "2026-12-13",
+      "verifications": [],
+      "dependsOn": [
+        "pilot-cc"
+      ]
+    },
+    {
+      "act": "Criminal Code (C-46)",
+      "claimIssue": null,
+      "claimedOn": null,
+      "holder": null,
+      "id": "cc-attendance-remediation",
+      "landedOn": null,
+      "notes": "Criminal Code phase. Sub-block of the split of cc-procedure-sentencing approved on claim issue #975.",
+      "scope": "Parts XXII, XXII.01, XXII.1, XXII.2, ss. 697 to 715.6. Split from cc-procedure-sentencing per Steward's decision on claim issue #975",
+      "status": "unclaimed",
+      "title": "Attendance, remediation and related orders",
+      "updated": "2026-12-13",
+      "verifications": [],
+      "dependsOn": [
+        "pilot-cc"
+      ]
+    },
+    {
+      "act": "Criminal Code (C-46)",
+      "claimIssue": null,
+      "claimedOn": null,
+      "holder": null,
+      "id": "cc-undertakings-remedies",
+      "landedOn": null,
+      "notes": "Criminal Code phase. Sub-block of the split of cc-procedure-sentencing approved on claim issue #975.",
+      "scope": "Parts XXV to XXVI, ss. 762 to 784. Split from cc-procedure-sentencing per Steward's decision on claim issue #975",
+      "status": "unclaimed",
+      "title": "Undertakings, recognizances and remedies",
+      "updated": "2026-12-13",
+      "verifications": [],
+      "dependsOn": [
+        "pilot-cc"
+      ]
+    },
+    {
+      "act": "Criminal Code (C-46)",
+      "claimIssue": null,
+      "claimedOn": null,
+      "holder": null,
+      "id": "cc-summary-convictions",
+      "landedOn": null,
+      "notes": "Criminal Code phase. Sub-block of the split of cc-procedure-sentencing approved on claim issue #975.",
+      "scope": "Part XXVII, ss. 785 to 840 (summary conviction offences). Split from cc-procedure-sentencing per Steward's decision on claim issue #975",
+      "status": "unclaimed",
+      "title": "Summary convictions",
+      "updated": "2026-12-13",
       "verifications": [],
       "dependsOn": [
         "pilot-cc"
