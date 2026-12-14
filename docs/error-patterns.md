@@ -284,6 +284,16 @@ sibling rule carrying the correct number masks the corrupted
 one. A number check that never reads the formula is not a
 check of the computation.
 
+### A named rational amount read as separate integers
+
+The number checker treats the numerator and denominator of a
+named amount as independent values. For example, `['half', 1, 2]`
+should account for the statutory fraction `1/2`; it should leave a
+separately unencoded `$2` flagged. Instance: [finding #127](https://github.com/richardsondx/lean-canadian-law/issues/127)
+and its [independent determination](https://github.com/richardsondx/lean-canadian-law/issues/127#issuecomment-7607478460).
+Check: exercise a correct fraction beside an unrelated integer, a
+wrong fraction, and the legacy scalar and list forms.
+
 ### 22. Algebraic formulas missing the general statutory nil floor (ITA s. 257 / ETA s. 125)
 
 An algebraic formula lacking an express `"positive or negative"`
@@ -723,17 +733,21 @@ verify the current-nature, preceding-year, and s. 127 SR&ED limits.
 
 A provision's separate operative clauses are encoded as one rule
 with a combined actor or statement, merging distinct legal effects
-and the parties that bear them. Instance: Income Tax Act
+and the parties that bear them. Instances: Income Tax Act
 s. 218.3(2) (`ITA-218.3-2`, Finding #569, fixed in PR #577), where
 paragraph (a) deems a disposition by operation of law, paragraph
 (b) makes the non-resident investor liable for tax on the gain, and
 paragraph (c) imposes withholding, remittance, and reporting duties
 on the payer; the original single `duty` rule named both investor
-and payer. Check: no complete mechanical form. Second reading
-compares each operative clause and its actor in both official
-languages, then verifies that each distinct norm is represented
-by a separate rule with one operative statement and the proper
-actor under `docs/rule-shape.md`.
+and payer; and Bankruptcy and Insolvency Act s. 105(1)
+(`BIA-105-1`, Finding #540), where the official receiver's mandatory
+duty to chair the first meeting and decide disputes was merged with
+any creditor's permission to appeal, under one `power` rule attributed
+to the official receiver and quoting only the duty clause. Check: no
+complete mechanical form. Second reading compares each operative
+clause, actor, and modality in both official languages, then verifies
+that each distinct norm is represented by a separate rule with one
+operative statement and the proper actor under `docs/rule-shape.md`.
 
 ### 40. Bilingual property referents silently conflated across parallel limbs
 
@@ -852,7 +866,30 @@ required terms of an instrument/agreement (`"is to be paid"` /
 internal coherence with subsequent sentences (such as enforcement upon
 non-payment).
 
-### 48. A relationship or status test attached to the wrong party
+### 48. Shared chapeau override edges omitted from a sibling branch rule
+
+When a multi-paragraph subsection opens with a shared chapeau
+stating an override (`"Notwithstanding ..."` / `"Malgré ..."`) and
+is split into separate rules per paragraph, the chapeau's override
+edges are attached only to the first branch rule and omitted from
+sibling branch rules whose `quote` begins inside their own
+paragraph. Instance: Income Tax Act `s. 125(5)` (`ITA-125-5A` and
+`ITA-125-5B` in `ita-corp-basics`, Finding #478, PR #491):
+`s. 125(5)` opens `"Notwithstanding subsections (2), (3) and (4),"`
+(`"Malgré les paragraphes (2), (3) et (4) :"`), governing both
+paragraph `(a)` (`ITA-125-5A`) and paragraph `(b)` (`ITA-125-5B`,
+short-taxation-year proration). `ITA-125-5A` carried all three
+`notwithstanding` edges targeting `125(2)`, `125(3)`, and `125(4)`,
+while `ITA-125-5B` had `overrides: []` even though a standalone
+CCPC with a short taxation year triggers `125(5)(b)` independently
+of `125(5)(a)`. Check: Layer 0 block checks validate only `overrides.words`
+substrings and `targetEncoded`, and Layer 1 trigger accounting (`T1` in
+`tools/accounting.py`) is not run automatically by block renderers and
+does not check that every listed target in a compound chapeau phrase
+has its own edge; cross-branch override audits and second readings
+must verify shared chapeau overrides on every split branch rule.
+
+### 49. A relationship or status test attached to the wrong party
 
 When a statutory provision distinguishes two separate actors—such as
 a performer and a payee, or a recipient and a beneficiary—a prose
