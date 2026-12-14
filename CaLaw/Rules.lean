@@ -8101,6 +8101,103 @@ def evalCcMurderCond (c : CcMurderCase) : CcMurderCond → Bool
   | .and a b => evalCcMurderCond c a && evalCcMurderCond c b
   | .or a b => evalCcMurderCond c a || evalCcMurderCond c b
 
+/-- Atomic statutory facts for Canada Student Financial Assistance Act
+    (S-22.7) ss. 12 to 14 (`csfa-loans-certificates-limits`: definitions,
+    certificates of eligibility, student need determination, full-time and
+    part-time loan limits, alternative payments to non-participating
+    provinces, opting in, net-costs inclusion gate, and negative-amount
+    zero deeming). -/
+inductive CsfaClFact where
+  | applicationMadeByQualifyingStudent
+  | authorityConsidersInNeedOfFinancialAssistance
+  | authorityConsidersSatisfactoryScholasticStandard
+  | authorityDesignatedForProvinceUnderS3_1
+  | carriesOnBusinessInCanada
+  | certificateOfEligibilityIssuedForLoan
+  | compliesWithRegulations
+  | consideredBooksAndCourseSuppliesCost
+  | consideredEnrolmentOutsideProvinceOfResidence
+  | consideredRegisteredProgramOfStudies
+  | designatedByGovernorInCouncilAsMinister
+  | enrolledAtDesignatedInstitution
+  | incorporatedUnderFederalLaw
+  | incorporatedUnderProvincialLaw
+  | institutionDesignatedUnderS3_1
+  | intendsToAttendDesignatedInstitutionIfFinanciallyPossible
+  | isBankActFinancialInstitution
+  | isCanadianCitizen
+  | isFormOrInfoGivenOnForm
+  | isFullTimeStudent
+  | isIncomeContingentRepaymentReg15_1_o
+  | isMemberOfPrivyCouncilForCanada
+  | isOtherCorporation
+  | isPartTimeStudent
+  | isPartyToS5AgreementWithMinister
+  | isPermanentResidentUnderIRPA
+  | isProtectedPersonUnderIRPA
+  | isRegisteredIndianUnderIndianAct
+  | isS14_7_a_Subpara5aViiiOrPre2023S7OrS10OrS11Amount
+  | isS14_7_b_Reg15_1_l_m_p_ProgramAmount
+  | isS14_7_c_Reg15_1_oReductionAmount
+  | isS14_7_c_S10_1OrS11_1TerminationAmount
+  | loanPrescribedByReg15_1_j
+  | meaningAssignedByRegulations
+  | ministerConsultedChiefStatisticianOfCanada
+  | optInNoticeGivenWithinMinisterFixedShorterPeriod
+  | periodOfStudiesAtDesignatedInstitution
+  | periodOfStudiesAtPostSecondaryLevel
+  | prescribedByMinister
+  | prescribedByRegulations
+  | provinceCurrentlyNotParticipatingInFederalPlan
+  | provinceDoesNotWishToParticipateInFederalPlan
+  | provinceNotParticipatingInCslaPlanAtS14Commencement
+  | provinceNotifiedMinisterInWriting
+  | provinceNotifiedMinisterInWritingToParticipate
+  | provinceSatisfiesMinisterPlanHasSubstantiallySameEffect
+  | provincialPlanWillBeInOperationInLoanYear
+  | qualifiedForEnrolmentAtDesignatedInstitution
+  | specifiedEducationalInstitutionUnderCSLA
+  | writtenNoticeReceivedByMinisterBeforeLoanYear
+  deriving DecidableEq, Repr
+
+/-- Typed evaluation scenario for CSFA ss. 12 to 14
+    (`csfa-loans-certificates-limits`). Carries boolean statutory facts plus
+    `optOutNoticeMonths` (completed whole months before the loan year, floor;
+    >= 12 in s. 14(1)), `paymentMonthsAfterLoanYear` (elapsed months after
+    the loan year, ceiling so 6 months + 1 day fails <= 6 in s. 14(1)),
+    `optInNoticeMonths` (completed whole months before the loan year, floor;
+    >= 6 in s. 14(3)), and `netFormulaAmountCents` (< 0 in s. 14(8)). -/
+structure CsfaClCase where
+  facts : List CsfaClFact := []
+  optOutNoticeMonths : Nat := 0
+  paymentMonthsAfterLoanYear : Nat := 0
+  optInNoticeMonths : Nat := 0
+  netFormulaAmountCents : Int := 0
+  deriving DecidableEq, Repr
+
+/-- Typed condition AST for CSFA ss. 12 to 14 (`csfa-loans-certificates-limits`). -/
+inductive CsfaClCond where
+  | fact : CsfaClFact → CsfaClCond
+  | optOutNoticeMonthsAtLeast : Nat → CsfaClCond
+  | paymentMonthsAfterLoanYearAtMost : Nat → CsfaClCond
+  | optInNoticeMonthsAtLeast : Nat → CsfaClCond
+  | netFormulaAmountNegative : CsfaClCond
+  | not : CsfaClCond → CsfaClCond
+  | and : CsfaClCond → CsfaClCond → CsfaClCond
+  | or : CsfaClCond → CsfaClCond → CsfaClCond
+  deriving DecidableEq, Repr
+
+/-- Evaluate a `CsfaClCond` against a `CsfaClCase`. -/
+def evalCsfaClCond (c : CsfaClCase) : CsfaClCond → Bool
+  | .fact f => c.facts.contains f
+  | .optOutNoticeMonthsAtLeast n => decide (c.optOutNoticeMonths ≥ n)
+  | .paymentMonthsAfterLoanYearAtMost n => decide (c.paymentMonthsAfterLoanYear ≤ n)
+  | .optInNoticeMonthsAtLeast n => decide (c.optInNoticeMonths ≥ n)
+  | .netFormulaAmountNegative => decide (c.netFormulaAmountCents < 0)
+  | .not a => !(evalCsfaClCond c a)
+  | .and a b => evalCsfaClCond c a && evalCsfaClCond c b
+  | .or a b => evalCsfaClCond c a || evalCsfaClCond c b
+
 /-- One hand-encoded rule. `provision` is the designation of
     the provision encoded (for example `"25(3)"`); `sectionLabel` is
     its section label in the structural layer (for example
@@ -8155,7 +8252,10 @@ def evalCcMurderCond (c : CcMurderCase) : CcMurderCond → Bool
     the prose stays in `conditions` either way.
     `ccFgCond` carries the typed `CcFgCond` for Criminal Code
     Part I ss. 2.1–6 and 8–20 (`cc-foundations-general`); the prose
-    stays in `conditions` either way. -/
+    stays in `conditions` either way. 
+    `csfaClCond` carries the typed `CsfaClCond` for Canada Student
+    Financial Assistance Act ss. 12 to 14 (`csfa-loans-certificates-limits`);
+    the prose stays in `conditions` either way.-/
 
 structure Rule where
   id : String
@@ -8210,6 +8310,7 @@ structure Rule where
   ccPdCond : Option CcPdCond := none
   ccFgCond : Option CcFgCond := none
   ccMurderCond : Option CcMurderCond := none
+  csfaClCond : Option CsfaClCond := none
   deriving DecidableEq, Repr
 
 /-- Evaluate a rule's typed `ogrCond` against an `OgrCase`; returns `false`
@@ -8415,6 +8516,13 @@ def evalRuleCcFgCond (r : Rule) (c : CcFgCase) : Bool :=
 def evalRuleCcMurderCond (r : Rule) (c : CcMurderCase) : Bool :=
   match r.ccMurderCond with
   | some k => evalCcMurderCond c k
+  | none => false
+
+/-- Evaluate a rule's typed `csfaClCond` against a `CsfaClCase`; returns `false`
+    when the rule has no lifted `csfaClCond`. -/
+def evalRuleCsfaClCond (r : Rule) (c : CsfaClCase) : Bool :=
+  match r.csfaClCond with
+  | some k => evalCsfaClCond c k
   | none => false
 
 end CaLaw.Rules
