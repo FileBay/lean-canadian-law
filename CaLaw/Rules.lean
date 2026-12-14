@@ -8198,6 +8198,117 @@ def evalCsfaClCond (c : CsfaClCase) : CsfaClCond → Bool
   | .and a b => evalCsfaClCond c a && evalCsfaClCond c b
   | .or a b => evalCsfaClCond c a || evalCsfaClCond c b
 
+/-- Atomic statutory facts for Criminal Code (C-46) Part VIII ss. 279 to 286
+    (`cc-kidnapping-trafficking-abduction`: kidnapping and firearm/youth
+    punishment tiers, forcible confinement, trafficking in persons and of
+    persons under 18, material benefit, withholding/destroying travel or
+    identity documents, meaning of exploitation, hostage taking and firearm
+    tiers, 10-year recidivism lapse, child abduction under 16 and under 14,
+    and consent and imminent-harm defences). Naming note: `S279_1` refers to
+    s. 279(1) (kidnapping) whereas `S279pt1` refers to s. 279.1 (hostage
+    taking); `offenderIsParentGuardianOrLawfulCaregiverForS279` is kept
+    separate from `offenderIsParentGuardianOrLawfulCaregiverS281To283` because
+    the s. 280(2) extended definition of guardian reaches only ss. 280 to 283. -/
+inductive CcKtaFact where
+  | accusedEscapingFromDangerOfImminentHarm
+  | accusedEstablishesConsentOfParentGuardianOrLawfulCaregiver
+  | actsForPurposeOfCommittingOrFacilitatingS279_011_1Offence
+  | actsForPurposeOfCommittingOrFacilitatingS279_01_1Offence
+  | actsForPurposeOfExploitingOrFacilitatingExploitation
+  | actsWithLawfulAuthority
+  | anyFirearmUsed
+  | attorneyGeneralOrInstructedCounselConsented
+  | byDeception
+  | byUseOrThreatOfForceOrOtherCoercion
+  | causesDeathToVictimDuringOffence
+  | causesOtherPersonToHaveOrganOrTissueRemoved
+  | causesOtherPersonToProvideOrOfferLabourOrService
+  | chargedUnderS280
+  | chargedUnderS281
+  | chargedUnderS282
+  | chargedUnderS283
+  | commitsAggravatedAssaultAgainstVictimDuringOffence
+  | commitsAggravatedSexualAssaultAgainstVictimDuringOffence
+  | committedForBenefitDirectionOrAssociationWithCriminalOrg
+  | committedS279_1Kidnapping
+  | concealsRemovesWithholdsOrDestroysAnotherPersonsTravelOrIdentityDocument
+  | conductCouldReasonablyCauseBeliefSafetyOfPersonOrKnownPersonThreatened
+  | confinesImprisonsForciblySeizesOrDetainsAnotherPerson
+  | confinesImprisonsOrForciblySeizesAnotherPerson
+  | contravenesCanadianCustodyOrParentingOrder
+  | countChargesS282_1Offence
+  | courtDeterminingWhetherAccusedExploitsComplainantUnderS279_04_1
+  | courtImposingSentenceUnderS279_1_1_a_2
+  | courtSatisfiedNecessaryToProtectYoungPersonFromImminentHarm
+  | earlierConvictionUnderS220_236_239_272_273_279_1_344_Or_346
+  | earlierConvictionUnderS220_236_239_272_273_279pt1_344_Or_346
+  | earlierConvictionUnderS279_1
+  | earlierConvictionUnderS279pt1
+  | earlierConvictionUnderS85_1_2_Or_S244_Or_S244_2
+  | evidenceNonExploitedPersonLivesWithOrHabituallyInCompanyOfExploitedPerson
+  | evidenceProvesS283Offence
+  | evidenceToTheContraryPresent
+  | firearmUsedInEarlierPredicateOffence
+  | intentToConfineOrImprisonAgainstWill
+  | intentToDepriveParentGuardianOrCaregiverOfPossession
+  | intentToHoldForRansomOrServiceAgainstWill
+  | intentToInduceThirdPartyGroupStateOrIntlOrgActOrOmissionAsReleaseCondition
+  | intentToUnlawfullySendOrTransportOutOfCanadaAgainstWill
+  | kidnapsPerson
+  | kidnapsVictimDuringOffence
+  | knowsBenefitDerivedFromS279_011_1Offence
+  | knowsBenefitDerivedFromS279_01_1Offence
+  | offenderIsParentGuardianOrLawfulCaregiverForS279
+  | offenderIsParentGuardianOrLawfulCaregiverS281To283
+  | proceedingsToBeCommencedUnderS283_1
+  | receivesFinancialOrOtherMaterialBenefit
+  | recruitsTransportsTransfersReceivesHoldsConcealsHarboursOrControlsMovements
+  | restrictedOrProhibitedFirearmUsed
+  | s282_1NotProvenOnlyBecauseAccusedDidNotBelieveValidOrder
+  | takesEnticesConcealsDetainsReceivesOrHarboursChild
+  | takesOrCausesTakenOutOfPossessionOfParentGuardianOrCaregiver
+  | takesPersonHostage
+  | takingIsAgainstWillOfParentGuardianOrCaregiver
+  | threatensContinuedConfinementImprisonmentOrDetentionOfHostage
+  | threatensDeathOrBodilyHarmToHostage
+  | unlawfullyTakesEnticesConcealsDetainsReceivesOrHarboursChild
+  deriving DecidableEq, Repr
+
+/-- Typed evaluation scenario for Criminal Code ss. 279 to 286
+    (`cc-kidnapping-trafficking-abduction`). Carries boolean statutory facts
+    plus `victimAgeYears` (completed whole years of age, floor; `< 14` in
+    ss. 281–283, `< 16` in ss. 279(1.1)(a.2) and 280(1), `< 18` in s. 279.011)
+    and `yearsElapsedNonCustody` (completed whole years elapsed between the
+    earlier conviction and current conviction excluding time in custody; `< 10`
+    under English ss. 279(1.2) and 279.1(2.1)). Note: both `Nat` fields default
+    to `0`, which satisfies `< n` for positive `n`, so callers evaluating age
+    or lapse predicates should always populate these fields explicitly. -/
+structure CcKtaCase where
+  facts : List CcKtaFact := []
+  victimAgeYears : Nat := 0
+  yearsElapsedNonCustody : Nat := 0
+  deriving DecidableEq, Repr
+
+/-- Typed condition AST for Criminal Code ss. 279 to 286
+    (`cc-kidnapping-trafficking-abduction`). -/
+inductive CcKtaCond where
+  | fact : CcKtaFact → CcKtaCond
+  | victimAgeUnder : Nat → CcKtaCond
+  | yearsElapsedNonCustodyUnder : Nat → CcKtaCond
+  | not : CcKtaCond → CcKtaCond
+  | and : CcKtaCond → CcKtaCond → CcKtaCond
+  | or : CcKtaCond → CcKtaCond → CcKtaCond
+  deriving DecidableEq, Repr
+
+/-- Evaluate a `CcKtaCond` against a `CcKtaCase`. -/
+def evalCcKtaCond (c : CcKtaCase) : CcKtaCond → Bool
+  | .fact f => c.facts.contains f
+  | .victimAgeUnder n => decide (c.victimAgeYears < n)
+  | .yearsElapsedNonCustodyUnder n => decide (c.yearsElapsedNonCustody < n)
+  | .not a => !(evalCcKtaCond c a)
+  | .and a b => evalCcKtaCond c a && evalCcKtaCond c b
+  | .or a b => evalCcKtaCond c a || evalCcKtaCond c b
+
 /-- One hand-encoded rule. `provision` is the designation of
     the provision encoded (for example `"25(3)"`); `sectionLabel` is
     its section label in the structural layer (for example
@@ -8255,7 +8366,10 @@ def evalCsfaClCond (c : CsfaClCase) : CsfaClCond → Bool
     stays in `conditions` either way. 
     `csfaClCond` carries the typed `CsfaClCond` for Canada Student
     Financial Assistance Act ss. 12 to 14 (`csfa-loans-certificates-limits`);
-    the prose stays in `conditions` either way.-/
+    the prose stays in `conditions` either way.
+    `ccKtaCond` carries the typed `CcKtaCond` for Criminal Code
+    ss. 279 to 286 (`cc-kidnapping-trafficking-abduction`); the prose
+    stays in `conditions` either way. -/
 
 structure Rule where
   id : String
@@ -8311,6 +8425,7 @@ structure Rule where
   ccFgCond : Option CcFgCond := none
   ccMurderCond : Option CcMurderCond := none
   csfaClCond : Option CsfaClCond := none
+  ccKtaCond : Option CcKtaCond := none
   deriving DecidableEq, Repr
 
 /-- Evaluate a rule's typed `ogrCond` against an `OgrCase`; returns `false`
@@ -8523,6 +8638,13 @@ def evalRuleCcMurderCond (r : Rule) (c : CcMurderCase) : Bool :=
 def evalRuleCsfaClCond (r : Rule) (c : CsfaClCase) : Bool :=
   match r.csfaClCond with
   | some k => evalCsfaClCond c k
+  | none => false
+
+/-- Evaluate a rule's typed `ccKtaCond` against a `CcKtaCase`; returns `false`
+    when the rule has no lifted `ccKtaCond`. -/
+def evalRuleCcKtaCond (r : Rule) (c : CcKtaCase) : Bool :=
+  match r.ccKtaCond with
+  | some k => evalCcKtaCond c k
   | none => false
 
 end CaLaw.Rules
