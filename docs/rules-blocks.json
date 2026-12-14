@@ -3253,7 +3253,24 @@
       "status": "done",
       "title": "Post-retirement benefit, drop-outs, pension sharing and credit splitting",
       "updated": "2026-12-13",
-      "verifications": []
+      "verifications": [
+        {
+          "layer": "cross-family-judge",
+          "who": "independent blind bilingual judge, Google Gemini (google/gemini-4-neon, three blind sittings via Antigravity under @muzammilrahimi); cross-family to the recorded Anthropic Claude / Muse Spark drafter",
+          "date": "2026-12-13",
+          "sourceVersion": "Canada Pension Plan (C-8), C-8.xml, English and French, lims:pit-date 2024-12-17, lims:current-date 2026-10-19, src-data/laws-lois-xml",
+          "scope": "77 of 77 rules, 616 of 616 fields (kind, actor, statement, conditions, amounts, formula, overrides, defLinks), English and French bilingual pass",
+          "found": "37 of 77 rules right on all 8 fields (559 ok, 3 wrong, 44 missing, 10 contestable across 616 fields; 0 anchor failures). Defects by field: kind: 3 contestable; actor: 2 contestable; statement: 2 wrong, 4 missing, 2 contestable; conditions: 14 missing; amounts: 12 missing; formula: 3 contestable; overrides: 1 wrong, 10 missing; defLinks: 4 missing. Bilingual pass (77/77): 63 agree, 12 diverge-shared-meaning, 2 diverge-escalate. 15 gap calls; 2 escalations. No rules were modified by this run.",
+          "artifact": "verifications/cpp-post-retirement-sharing/google-gemini-4-neon-2026-12-13.md",
+          "notChecked": [
+            "Lean build: lake build CaLaw was not run for this read-only verification run; slice kernel theorems are checked by repository CI",
+            "case law",
+            "guidance divergence",
+            "provisions outside the closure",
+            "versions after the pinned date (lims:pit-date 2024-12-17)"
+          ]
+        }
+      ]
     },
     {
       "act": "Canada Pension Plan (C-8)",
