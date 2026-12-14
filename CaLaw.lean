@@ -108,3 +108,5 @@ import CaLaw.Rules.CppSurvivorDeathAmountsProperties
 import CaLaw.Rules.CppPostRetirementSharing
 import CaLaw.Rules.CppPostRetirementSharingProperties
 import CaLaw.Rules.ExtraterritorialJurisdiction
+import CaLaw.Rules.EiBenefitRepayment
+import CaLaw.Rules.EiBenefitRepaymentProperties

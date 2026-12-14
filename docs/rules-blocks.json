@@ -2684,16 +2684,70 @@
     },
     {
       "act": "Employment Insurance Act (E-5.6)",
+      "claimIssue": 1023,
+      "claimedOn": "2026-12-13",
+      "holder": "FileBay",
+      "id": "ei-benefit-repayment",
+      "landedOn": null,
+      "notes": "Roadmap: Employment Insurance 5. Split from ei-admin-repayment (Part VI ss. 111-143 and Part VII ss. 144-152) per Steward's decision on claim issue #1023 (docs/block-sizing.md; the same split was approved on the earlier claim #163): ei-benefit-repayment (Part VII), ei-admin-reconsideration (ss. 111 to 125) and ei-admin-enforcement (ss. 126 to 143). First sub-block, claimed under issue #1023 (the claim stays open for the whole block). Encoded Part VII, ss. 144 to 152, of the Employment Insurance Act in CaLaw/Rules/EiBenefitRepayment.lean from tools/rules_ei-benefit-repayment.py (data-driven), importing CaLaw.Rules. 22 rules (13 definition, 6 duty, 1 exemption, 1 permission, 1 power), 1 typed formula (s. 145(1): 30% of the lesser of the benefits counted and the excess of income over 1.25 times the maximum yearly insurable earnings), 9 override edges (2 resolved inside the block: the s. 145(2) exception edge to s. 145(1) and the s. 145(5) for-greater-certainty edge to s. 145(2); 7 marked unencoded: the s. 151(1) notwithstanding edge to Income Tax Act s. 241(1) and 6 deemings, the five s. 149 read-as directions and the s. 151(2) official), 26 definition links, 6 recorded amounts (each checked by the tool to be printed in the rule's quote), 20 on 12 rules prose conditions recorded as marked debt under Design Plan v2. Definition closure (about 18 terms): encoded in-block: the s. 144 definitions (benefit repayment, benefits, income, Minister, person, taxation year). Relied on by reference: special benefits (EI-2-SPECIAL), Commission (EI-2-COMMISSION) and the Part VII exclusion from overpayment of benefits (EI-2-OVERPAY), in ei-premiums-earnings. Named gaps: claimant and regular benefits (s. 2(1)); the maximum yearly insurable earnings (s. 4); Part VII.1 benefits (ei-self-employed-fishing); s. 43; and the Income Tax Act terms and provisions Part VII uses or applies. Second reading (fresh same-family readers, each seeing only the draft data, the full English and French text of ss. 144 to 152 and docs/rule-shape.md): round 1, one reader, 22 rules, 198 fields: 183 right, 8 wrong, 7 defensible (wrong: the s. 145(1) quote ran into the s. 145(2) marginal note; the s. 144 income computation assumptions were written as conditions; s. 149 needed one deeming edge per read-as paragraph; s. 151(2) needed a deeming edge (FR 'est réputée'); four rules lacked the link to the s. 144 person definition; all fixed; 5 of 7 defensible taken up); round 2, the 11 changed rules, 99 fields: 92 right, 0 wrong, 7 defensible (wording on ss. 146(b) and (c) taken up). Golden cases: 7 written before the draft plus 2 worked fact patterns, all kernel-checked. Comparators (tools/comparators.py, English and French): 1 formula rule, 0 items. Boundary suite: tests/boundary/BoundaryEiBenefitRepayment.lean, 2 theorems, passing. Accounting (tools/accounting.py): 22 rules, 14 items, all adjudicated as term matches that are not uses of the s. 144 definitions: 'income' inside 'Income Tax Act' (6) and 'return of income' (1); 'benefits' matching 'regular benefits' (3, a s. 2(1) term) and 'benefit repayment' (3, linked where used as EIA-144-BR); and 'person' inside the s. 149 read-as quotation of Income Tax Act words (1). Statement hash: stmt-55cbac08, from claim issue 1023 (the ei-admin-repayment hash; Steward confirmed it on claim issue #1023 for the block and its registry scope).",
+      "scope": "Part VII (ss. 144 to 152, benefit repayment: the s. 144 definitions, the s. 145 earnings-based repayment of benefits at year's end and its exception and timing, the return and estimate in ss. 146 and 147, administration and the Income Tax Act provisions applied in ss. 148 and 149, recovery in s. 150, communication of information in s. 151, and regulations in s. 152)",
+      "status": "done",
+      "title": "Benefit repayment",
+      "updated": "2026-12-13",
+      "verifications": [
+        {
+          "layer": "second-reading",
+          "who": "lawyer agent run as fresh sub-agents, same-family: Anthropic Claude (claude-opus-5-5) in Claude Code, the same model family as the drafter",
+          "date": "2026-12-13",
+          "sourceVersion": "Employment Insurance Act (E-5.6), English and French XML from the src-data/laws-lois-xml snapshot held in the repo tree",
+          "scope": "all rules, round 1 on 22 rules (198 fields) by one reader against the full English and French text of ss. 144 to 152 with docs/rule-shape.md; the reader saw no drafting notes",
+          "found": "Round 1: 198 fields, 8 wrong, 7 defensible; round 2: 99 fields, 0 wrong, 7 defensible. Every wrong finding fixed; dispositions in the pull request.",
+          "artifact": "second-reading verdict files, summarized in the block's pull request; not committed",
+          "notChecked": [
+            "case law",
+            "guidance divergence",
+            "provisions outside the closure",
+            "versions after the pinned date"
+          ]
+        }
+      ],
+      "dependsOn": [
+        "ei-regular-benefits"
+      ],
+      "comparators": "run-clean",
+      "boundary": "suite-passing",
+      "properties": "proved",
+      "propertiesNote": "Proved over the full input range in CaLaw/Rules/EiBenefitRepaymentProperties.lean: the s. 145(1) repayment never exceeds 30% of the benefits counted nor 30% of the income above 1.25 times the maximum yearly insurable earnings; it is never negative on nonnegative benefits; it is nil at or below the threshold, where s. 145(1) does not apply; and it never falls as income or the benefits counted rise. The s. 145(2) exception is an edge and a condition, not part of the formula, and the inputs are variables."
+    },
+    {
+      "act": "Employment Insurance Act (E-5.6)",
       "claimIssue": null,
       "claimedOn": null,
       "holder": null,
-      "id": "ei-admin-repayment",
+      "id": "ei-admin-reconsideration",
       "landedOn": null,
-      "notes": "Roadmap: Employment Insurance 5. New Act added Dec 9, 2026, open for claims.",
-      "scope": "Part VI (ss. 111-143, administrative provisions, reconsideration and appeals) and Part VII (ss. 144-152, benefit repayment, the earnings-based repayment of benefits at year's end)",
+      "notes": "Roadmap: Employment Insurance 5. Split from ei-admin-repayment (Part VI ss. 111-143 and Part VII ss. 144-152) per Steward's decision on claim issue #1023 (docs/block-sizing.md; the same split was approved on the earlier claim #163): ei-benefit-repayment (Part VII), ei-admin-reconsideration (ss. 111 to 125) and ei-admin-enforcement (ss. 126 to 143). Remainder sub-block, registered unclaimed by the pull request that landed ei-benefit-repayment. 8 live sections, about 30 rules (claim #163 estimate). Statement hash on record: stmt-55cbac08 (the ei-admin-repayment hash, claim issue #1023).",
+      "scope": "Part VI, ss. 111 to 125 (live: s. 111 rescission or amendment of decisions, ss. 112 and 112.1 reconsideration by the Commission, s. 113 appeal, s. 114 payment of benefit pending appeal, s. 115 regulations, s. 124 investigation, s. 125 information or complaint; ss. 116 to 123 repealed)",
       "status": "unclaimed",
-      "title": "Administration, appeals and benefit repayment",
-      "updated": "2026-12-09",
+      "title": "Administration: rescission, reconsideration and appeals",
+      "updated": "2026-12-13",
+      "verifications": [],
+      "dependsOn": [
+        "ei-regular-benefits"
+      ]
+    },
+    {
+      "act": "Employment Insurance Act (E-5.6)",
+      "claimIssue": null,
+      "claimedOn": null,
+      "holder": null,
+      "id": "ei-admin-enforcement",
+      "landedOn": null,
+      "notes": "Roadmap: Employment Insurance 5. Split from ei-admin-repayment (Part VI ss. 111-143 and Part VII ss. 144-152) per Steward's decision on claim issue #1023 (docs/block-sizing.md; the same split was approved on the earlier claim #163): ei-benefit-repayment (Part VII), ei-admin-reconsideration (ss. 111 to 125) and ei-admin-enforcement (ss. 126 to 143). Remainder sub-block, registered unclaimed by the pull request that landed ei-benefit-repayment. 13 live sections, about 43 rules (claim #163 estimate). Statement hash on record: stmt-55cbac08 (the ei-admin-repayment hash, claim issue #1023).",
+      "scope": "Part VI, ss. 126 to 143 (live: s. 126 certificates, ss. 129 to 132 privilege, default and questions, s. 134 evidence, ss. 135 to 137 offences and penalties, ss. 138 to 140 obligations, change of name and regulations, s. 142 reports; ss. 127, 128, 133, 141 and 143 repealed)",
+      "status": "unclaimed",
+      "title": "Administration: certificates, evidence, offences and reports",
+      "updated": "2026-12-13",
       "verifications": [],
       "dependsOn": [
         "ei-regular-benefits"
