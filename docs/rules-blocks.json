@@ -4255,6 +4255,21 @@
             "provisions outside the closure",
             "versions after the pinned date"
           ]
+        },
+        {
+          "layer": "second-reading",
+          "who": "independent lawyer agent (second-reading): OpenAI Codex (GPT-6)",
+          "date": "2026-12-14",
+          "sourceVersion": "Excise Tax Act (E-15), Justice Canada XML, lims:pit-date 2026-10-29, English and French",
+          "scope": "all 52 rules (eight fields each) against official EN/FR text of ETA ss. 321–325, rule-shape and error-pattern library",
+          "found": "14 wrong fields (kind 2, actor 3, statement 4, conditions 5); 2 contestable fields (statement 1, conditions 1). Findings include collapsed norms/actors in ETA-322-1, ETA-323-7 and ETA-325-3; incomplete structured scope/prerequisite conditions; loss of hearing-date fiscal-quarter anchor; and bilingual officer-list divergence in ETA-324-1.",
+          "artifact": "verifications/eta-admin-collection-liability/openai-codex-gpt-6-2026-12-14.json; packets: verifications/eta-admin-collection-liability/packets-openai-codex-gpt-6-2026-12-14.json",
+          "notChecked": [
+            "case law",
+            "guidance divergence",
+            "provisions outside the closure",
+            "versions after the pinned date"
+          ]
         }
       ],
       "comparators": "not-applicable",
