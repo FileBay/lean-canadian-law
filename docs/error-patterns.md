@@ -284,6 +284,16 @@ sibling rule carrying the correct number masks the corrupted
 one. A number check that never reads the formula is not a
 check of the computation.
 
+### A named rational amount read as separate integers
+
+The number checker treats the numerator and denominator of a
+named amount as independent values. For example, `['half', 1, 2]`
+should account for the statutory fraction `1/2`; it should leave a
+separately unencoded `$2` flagged. Instance: [finding #127](https://github.com/richardsondx/lean-canadian-law/issues/127)
+and its [independent determination](https://github.com/richardsondx/lean-canadian-law/issues/127#issuecomment-7607478460).
+Check: exercise a correct fraction beside an unrelated integer, a
+wrong fraction, and the legacy scalar and list forms.
+
 ### 23. Algebraic formulas missing the general statutory nil floor (ITA s. 257 / ETA s. 125)
 
 An algebraic formula lacking an express `"positive or negative"`
@@ -867,3 +877,26 @@ required terms of an instrument/agreement (`"is to be paid"` /
 `"prévoyant le paiement"`) versus actual performance, and check
 internal coherence with subsequent sentences (such as enforcement upon
 non-payment).
+
+### 49. Shared chapeau override edges omitted from a sibling branch rule
+
+When a multi-paragraph subsection opens with a shared chapeau
+stating an override (`"Notwithstanding ..."` / `"Malgré ..."`) and
+is split into separate rules per paragraph, the chapeau's override
+edges are attached only to the first branch rule and omitted from
+sibling branch rules whose `quote` begins inside their own
+paragraph. Instance: Income Tax Act `s. 125(5)` (`ITA-125-5A` and
+`ITA-125-5B` in `ita-corp-basics`, Finding #478, PR #491):
+`s. 125(5)` opens `"Notwithstanding subsections (2), (3) and (4),"`
+(`"Malgré les paragraphes (2), (3) et (4) :"`), governing both
+paragraph `(a)` (`ITA-125-5A`) and paragraph `(b)` (`ITA-125-5B`,
+short-taxation-year proration). `ITA-125-5A` carried all three
+`notwithstanding` edges targeting `125(2)`, `125(3)`, and `125(4)`,
+while `ITA-125-5B` had `overrides: []` even though a standalone
+CCPC with a short taxation year triggers `125(5)(b)` independently
+of `125(5)(a)`. Check: Layer 0 block checks validate only `overrides.words`
+substrings and `targetEncoded`, and Layer 1 trigger accounting (`T1` in
+`tools/accounting.py`) is not run automatically by block renderers and
+does not check that every listed target in a compound chapeau phrase
+has its own edge; cross-branch override audits and second readings
+must verify shared chapeau overrides on every split branch rule.
