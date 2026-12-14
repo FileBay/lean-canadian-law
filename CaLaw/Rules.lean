@@ -8198,6 +8198,85 @@ def evalCsfaClCond (c : CsfaClCase) : CsfaClCond → Bool
   | .and a b => evalCsfaClCond c a && evalCsfaClCond c b
   | .or a b => evalCsfaClCond c a || evalCsfaClCond c b
 
+/-- Atomic statutory facts for `eta-import-goods` (Excise Tax Act,
+    `E-15`, Part IX Division III, ss. 212–216). Zero string atoms:
+    the s. 215.1 sixty-day export window and two-year application
+    windows live on `EtaImpCase` as typed `Nat` fields. -/
+inductive EtaImpFact where
+  | goodsAreImportedGoods
+  | valueOfGoodsIsSection215Value
+  | prescribedGoodsImportedAtPlaceInParticipatingProvince
+  | goodsNotPrescribedForPara212_1_2_a
+  | personResidentInParticipatingProvince
+  | wouldOtherwiseBeTaxedUnderPara212_1_2_b
+  | personResidentInNsOrNlOffshoreArea
+  | goodsImportedForOffshoreActivity
+  | personAlsoResidentInParticipatingProvinceNotOffshoreArea
+  | goodsIncludedInScheduleVII
+  | personMentionedIn212Or212_1WhoImportsGoods
+  | customsSecurityProvisionsDoNotApply
+  | registrantImportsGoods
+  | registrantRequestsImportCertificate
+  | certificateForApplyingScheduleVIISection8_1
+  | certificateHolderFailsToComplyWithConditionOrDivision
+  | certificateNoLongerRequired
+  | certificateHolderExpectedToStopImportingClassGoods
+  | reasonableWrittenNoticeGiven
+  | cancellationInCircumstancesOfPara213_2_3_a
+  | taxUnder212_1PayableByPerson
+  | portionOfTaxPrescribedForSubsection234_3
+  | goodsImportedInPrescribedCircumstances
+  | valueWouldBeDeterminedUnderRegulationsSection13
+  | sameOrIncorporatingGoodsLastImportedTaxFreeScheduleVII
+  | paidTaxOnConsignmentApprovalOrSaleOrReturnGoods
+  | goodsExportedBackToSupplierBeforeUseAndUndamaged
+  | rebateApplicationFiledInPrescribedForm
+  | paidAmountAsTaxOnImportedGoods
+  | goodsImportedForNonCommercialUse
+  | goodsImportedForCommercialUse
+  | smallSupplierNotRegisteredAtRelease
+  | abatementOrRefundOfDutiesGranted
+  | abatementOrRefundCouldHaveBeenGranted
+  | entitledToWarrantyCompensation
+  | excessArisesFromAppraisalOrTaxStatusDetermination
+  | refundOfExcessWouldBeGivenUnderCustomsAct
+  deriving DecidableEq, Repr
+
+/-- Typed case record for evaluating Excise Tax Act (`E-15`) Part IX
+    Division III `eta-import-goods` conditions (ss. 212–216).
+    `daysSinceRelease` measures the s. 215.1(1)(b) export window from
+    the release of the goods; `yearsSinceTaxPaid` measures the
+    two-year rebate application windows of s. 215.1. -/
+structure EtaImpCase where
+  daysSinceRelease : Nat := 0
+  yearsSinceTaxPaid : Nat := 0
+  facts : List EtaImpFact := []
+  deriving DecidableEq, Repr
+
+/-- Whether an atomic `eta-import-goods` fact holds for a case. -/
+def etaImpFactHolds (c : EtaImpCase) (f : EtaImpFact) : Bool :=
+  c.facts.contains f
+
+/-- Typed condition language for `eta-import-goods` (E-15,
+    ss. 212–216). Zero string atoms. -/
+inductive EtaImpCond where
+  | hasFact : EtaImpFact → EtaImpCond
+  | daysSinceReleaseLe : Nat → EtaImpCond
+  | yearsSinceTaxPaidLe : Nat → EtaImpCond
+  | and : EtaImpCond → EtaImpCond → EtaImpCond
+  | or : EtaImpCond → EtaImpCond → EtaImpCond
+  | not : EtaImpCond → EtaImpCond
+  deriving DecidableEq, Repr
+
+/-- Evaluate a typed `eta-import-goods` condition against an `EtaImpCase`. -/
+def evalEtaImpCond (c : EtaImpCase) : EtaImpCond → Bool
+  | .hasFact f => etaImpFactHolds c f
+  | .daysSinceReleaseLe n => c.daysSinceRelease ≤ n
+  | .yearsSinceTaxPaidLe n => c.yearsSinceTaxPaid ≤ n
+  | .and a b => evalEtaImpCond c a && evalEtaImpCond c b
+  | .or a b => evalEtaImpCond c a || evalEtaImpCond c b
+  | .not a => !evalEtaImpCond c a
+
 /-- One hand-encoded rule. `provision` is the designation of
     the provision encoded (for example `"25(3)"`); `sectionLabel` is
     its section label in the structural layer (for example
@@ -8255,7 +8334,10 @@ def evalCsfaClCond (c : CsfaClCase) : CsfaClCond → Bool
     stays in `conditions` either way. 
     `csfaClCond` carries the typed `CsfaClCond` for Canada Student
     Financial Assistance Act ss. 12 to 14 (`csfa-loans-certificates-limits`);
-    the prose stays in `conditions` either way.-/
+    the prose stays in `conditions` either way.
+    `etaImpCond` carries the typed `EtaImpCond` for Excise Tax Act
+    Part IX Division III (`eta-import-goods`, ss. 212–216); the prose
+    stays in `conditions` either way.-/
 
 structure Rule where
   id : String
@@ -8311,6 +8393,7 @@ structure Rule where
   ccFgCond : Option CcFgCond := none
   ccMurderCond : Option CcMurderCond := none
   csfaClCond : Option CsfaClCond := none
+  etaImpCond : Option EtaImpCond := none
   deriving DecidableEq, Repr
 
 /-- Evaluate a rule's typed `ogrCond` against an `OgrCase`; returns `false`
@@ -8523,6 +8606,13 @@ def evalRuleCcMurderCond (r : Rule) (c : CcMurderCase) : Bool :=
 def evalRuleCsfaClCond (r : Rule) (c : CsfaClCase) : Bool :=
   match r.csfaClCond with
   | some k => evalCsfaClCond c k
+  | none => false
+
+/-- Evaluate a rule's typed `etaImpCond` against an `EtaImpCase`; returns `false`
+    when the rule has no lifted `etaImpCond`. -/
+def evalRuleEtaImpCond (r : Rule) (c : EtaImpCase) : Bool :=
+  match r.etaImpCond with
+  | some k => evalEtaImpCond c k
   | none => false
 
 end CaLaw.Rules
