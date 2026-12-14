@@ -119,4 +119,5 @@ import CaLaw.Rules.EiBenefitRepayment
 import CaLaw.Rules.EiBenefitRepaymentProperties
 import CaLaw.Rules.EtaAdminGeneral
 import CaLaw.Rules.EtaAdminOffences
+import CaLaw.Rules.EtaAdminCollectionLiability
 import CaLaw.Rules.EtaAdminService
