@@ -794,7 +794,31 @@ whose enacted text introduces prerequisites with `"where"`, `"if"`,
 XML to verify that every trigger, nexus qualifier, and scope limit
 appears explicitly in `conditions` as well as `statement`.
 
-### 46. Penalty rules naming the sentencing court as actor instead of the person liable
+### 46. A required agreement term recast as an actual performance condition
+
+A rule governing permission to enter an agreement recasts a required
+term of the agreement at the time of entry into a condition requiring
+actual future performance. Instance: Bankruptcy and Insolvency Act
+s. 156.1 (`BIA-156.1` in `bia-claims-priorities`, Finding #258, PR #266),
+where the statute permits an eligible first-time bankrupt to enter a
+trustee fee agreement if the total required under the agreement is not
+more than the prescribed amount and `"that total amount is to be paid
+before the expiry of the 12-month period after the bankrupt’s discharge"`
+(FR: `"un accord prévoyant le paiement par elle, avant l’expiration de la
+période de douze mois suivant sa libération"`), followed by `"The
+agreement may be enforced after the bankrupt’s discharge"` (FR: `"Cet
+accord peut être exécuté après la libération du failli"`). The draft
+encoded `"and is paid within 12 months after discharge"` in `statement`
+and `"Paid before the end of the 12 months after discharge"` in
+`conditions[3]`, which would defeat post-discharge enforcement of an
+unpaid agreement. Check: no mechanical form. Verbatim `quote` checks
+and `amounts` checks pass when the constant (`12`) is present; the
+second reading must verify whether statutory conditions describe
+required terms of an instrument/agreement (`"is to be paid"` /
+`"prévoyant le paiement"`) versus actual performance, and check
+internal coherence with subsequent sentences (such as enforcement upon
+non-payment).
+### 47. Penalty rules naming the sentencing court as actor instead of the person liable
 
 A penalty rule records the court that imposes the sentence as its `actor`,
 although the statute places the liability on the offender. Instance:
