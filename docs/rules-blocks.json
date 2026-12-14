@@ -2638,20 +2638,34 @@
     },
     {
       "act": "Employment Insurance Act (E-5.6)",
-      "claimIssue": null,
-      "claimedOn": null,
+      "claimIssue": 1081,
+      "claimedOn": "2026-12-13",
       "dependsOn": [
         "ei-self-employed-benefits"
       ],
-      "holder": null,
+      "holder": "richardsondx",
       "id": "ei-fishing-provincial-plans",
       "landedOn": null,
-      "notes": "Remainder of ei-self-employed-fishing after Steward's split on claim issue #1041. Unclaimed.",
+      "notes": "11 rules (6 definition, 3 power, 2 duty) in CaLaw/Rules/EiFishingProvincialPlans.lean (data file tools/rules_ei-fishing-provincial-plans.py, rendered results in results/ei-fishing-provincial-plans-rules.json): Part VIII complete, s. 153 (the Commission's regulation power, with Governor in Council approval, for an employment insurance scheme for self-employed persons engaged in fishing, including the inclusions of related or incidental activities and of contractual or commercial counterparties as employers; the scheme may differ from the Act; tabling in the House of Commons within three sitting days; coming into force on the 10th sitting day unless a repeal motion signed by not fewer than 30 members is filed; consideration within five sitting days; a debate of not more than four hours; repeal on adoption, coming into force on defeat, and repeal on prorogation or dissolution; and the definition of sitting day in s. 153(9)) and Part VIII.2 complete, s. 153.2 (the Commission's regulation power, despite any other provision of the Act, where Canada has an agreement with a province whose law reduces or eliminates special benefits or Part VII.1 benefits payable as described in s. 69(2): regulations implementing the agreement, respecting how and how far Act provisions apply and adapting them, and regulations providing for financial adjustments credited or charged to the Employment Insurance Operating Account, information exchange, and the administration, increase or decrease of benefits for persons in the province). Sections 153.1 and 153.3 are outside this block's scope. This block depends on ei-self-employed-benefits: the s. 152.01(1) definition of self-employed person (EIA-152.01-SEP) and the Part VII.1 benefits are used and not written again. 2 override edges (0 resolved inside the block, 2 marked unencoded: both notwithstanding edges target the Act at large), 7 definition links, 0 typed Expr formulas, 5 prose conditions across 3 conditional rules kept as marked debt, 2 combination edge theorems, 6 golden theorems and 2 interaction theorems in the slice, all by decide. Accounting scan (EN E-5.6.xml): 11 rules, 0 unaccounted items. Comparator scan (EN and FR E-5.6.xml): 0 formula rules, 0 unaccounted items; all 11 rules are prose and out of the comparator scope. Design Plan v2: stage prose-encoded; neither s. 153 nor s. 153.2 states an arithmetic formula the Expr type can carry (their numbers are sitting-day deadlines, a signature count and a debate length, carried in amounts), and no typed Cond is claimed, so a lift is a separate Lift claim. Named gaps: the regulations the two powers authorize, s. 69(2) in Part III, and the provincial laws and Canada-province agreements s. 153.2 works from. Second reading by a separate same-family pass (Anthropic Claude, Muse Spark; the block stays in the judgement queue): 11 rules, 88 fields judged; tallies ok 11, wrong 0, missing 0, contestable 1 (the definition kind for the s. 153(4) to (8) timing rules, raised and not sustained on the ei-self-employed-benefits precedent, which encodes the s. 152.02 and s. 152.04 timing rules as definitions). Bilingual check: EN and FR agree on every encoded unit, including the three, five and four sitting-day and hour figures in ss. 153(3), (5) and (6), the 10th sitting day and 30 signatures in s. 153(4), and the s. 153.2(2)(a) financial adjustments. Statement hash: stmt-34f24673.",
       "scope": "Part VIII (s. 153, self-employed persons engaged in fishing) and Part VIII.2 (s. 153.2, provincial plans). Split from ei-self-employed-fishing per Steward's decision on claim issue #1041",
-      "status": "unclaimed",
+      "status": "done",
       "title": "Benefits for fishers and provincial plans",
       "updated": "2026-12-13",
-      "verifications": []
+      "verifications": [
+        {
+          "layer": "second-reading",
+          "who": "second reading by a separate same-family pass (Anthropic Claude, Muse Spark, the drafter's own family, so this files as a second reading and the block stays in the judgement queue); read the encoded rules against the official EN and FR E-5.6 XML text, docs/rule-shape.md, and the accounting and comparator scan outputs",
+          "date": "2026-12-13",
+          "sourceVersion": "Employment Insurance Act (E-5.6), Justice Canada XML snapshot 855cdfc (lims:pit-date 2026-06-18), English and French",
+          "scope": "11 of 11 rules, 88 of 88 fields (kind, actor, conditions, statement, overrides, quote, formula/amounts, defLinks), plus a subsection-by-subsection coverage check of ss. 153 and 153.2",
+          "found": "Tallies: ok 11, wrong 0, missing 0, contestable 1. The one contestable item, the definition kind for the s. 153(4) to (8) timing and repeal-outcome rules, was raised and not sustained: the landed ei-self-employed-benefits sibling encodes its timing rules (ss. 152.02(5) to (7), 152.04(2)) as definitions, and this block follows that precedent. Coverage: every operative unit of s. 153(1) to (9) and s. 153.2(1) to (2) has a rule; ss. 153.1 and 153.3 are outside the block's registered scope. Bilingual check: EN and FR agree on every encoded unit, including the sitting-day figures in s. 153(3), (4), (5), the four-hour debate cap in s. 153(6), and the financial-adjustment content of s. 153.2(2)(a). Accounting scan: 11 rules, 0 unaccounted items. Comparator scan: 0 formula rules, 0 unaccounted items.",
+          "artifact": "the pull request body for this block (no separate verifications file in this pull request)",
+          "notChecked": [
+            "the Employment Insurance Regulations content the two powers authorize",
+            "s. 69(2) and the provincial laws and agreements s. 153.2 refers to, beyond their EN/FR text at the cross-reference points"
+          ]
+        }
+      ]
     },
     {
       "act": "Employment Insurance Act (E-5.6)",
