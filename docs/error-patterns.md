@@ -733,17 +733,21 @@ verify the current-nature, preceding-year, and s. 127 SR&ED limits.
 
 A provision's separate operative clauses are encoded as one rule
 with a combined actor or statement, merging distinct legal effects
-and the parties that bear them. Instance: Income Tax Act
+and the parties that bear them. Instances: Income Tax Act
 s. 218.3(2) (`ITA-218.3-2`, Finding #569, fixed in PR #577), where
 paragraph (a) deems a disposition by operation of law, paragraph
 (b) makes the non-resident investor liable for tax on the gain, and
 paragraph (c) imposes withholding, remittance, and reporting duties
 on the payer; the original single `duty` rule named both investor
-and payer. Check: no complete mechanical form. Second reading
-compares each operative clause and its actor in both official
-languages, then verifies that each distinct norm is represented
-by a separate rule with one operative statement and the proper
-actor under `docs/rule-shape.md`.
+and payer; and Bankruptcy and Insolvency Act s. 105(1)
+(`BIA-105-1`, Finding #540), where the official receiver's mandatory
+duty to chair the first meeting and decide disputes was merged with
+any creditor's permission to appeal, under one `power` rule attributed
+to the official receiver and quoting only the duty clause. Check: no
+complete mechanical form. Second reading compares each operative
+clause, actor, and modality in both official languages, then verifies
+that each distinct norm is represented by a separate rule with one
+operative statement and the proper actor under `docs/rule-shape.md`.
 
 ### 40. Bilingual property referents silently conflated across parallel limbs
 
