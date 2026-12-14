@@ -8409,6 +8409,7 @@ def evalRuleCcPdCond (r : Rule) (c : CcPdCase) : Bool :=
 def evalRuleCcFgCond (r : Rule) (c : CcFgCase) : Bool :=
   match r.ccFgCond with
   | some k => evalCcFgCond c k
+  | none => false
 /-- Evaluate a rule's typed `ccMurderCond` against a `CcMurderCase`; returns `false`
     when the rule has no lifted `ccMurderCond`. -/
 def evalRuleCcMurderCond (r : Rule) (c : CcMurderCase) : Bool :=
