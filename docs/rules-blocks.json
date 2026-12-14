@@ -3892,20 +3892,39 @@
     },
     {
       "act": "Excise Tax Act (E-15)",
-      "claimIssue": null,
-      "claimedOn": null,
+      "claimIssue": 1091,
+      "claimedOn": "2026-12-13",
       "dependsOn": [
         "eta-import-goods"
       ],
-      "holder": null,
+      "holder": "evengrey",
       "id": "eta-admin-general",
       "landedOn": null,
-      "notes": "Remainder of eta-imports-admin after Steward's split on claim issue #883. Unclaimed.",
+      "notes": "19 rules (9 power, 4 duty, 2 permission, 2 applicationGate, 1 prohibition, 1 definition) in CaLaw/Rules/EtaAdminGeneral.lean (data in tools/rules_eta-admin-general.py, rendered results in results/eta-admin-general-rules.json): Excise Tax Act (E-15), Part IX, Division VIII, Subdivision A (ss. 275 to 277.1). 2 override edges (1 encoded, 1 unencoded), 4 definition links, 2 combination edge theorems, and 3 pre-drafting golden theorems in the slice, all by decide. No typed formulas (comparators, boundary, properties: not-applicable); the 24-hour notice period in s. 276(4) is carried in amounts. Design Plan v2: 20 prose conditions across 10 conditional rules kept as marked debt (9 unconditional rules carry none). Definition closure (15 terms): 1 definition rule encoded in-block (new harmonized value-added tax system, s. 277.1(1)) plus inline provincial tax policy flexibility; 9 relied on by reference (s. 123(1) terms and Inquiries Act ss. 4, 5, 11); 4 named gaps. Second reading (independent isolated same-family reader, Google Gemini): Round 1 on 19 rules (114 core fields): 107 ok, 1 wrong (ETA-277.1-3 statement over-narrowed chapeau; fixed), 6 contestable (3 taken up across ETA-276-1, ETA-277-1, ETA-277-2; 3 kept as defensible). Round 2 on 4 modified rules (24 core fields): 24 ok, 0 wrong, 0 contestable. Accounting (tools/accounting.py): 19 rules, 2 unaccounted items (ETA-277.1-1 'deemed' inside definition text and ETA-277.1-4 'does not apply' inside regulation-making power; both adjudicated non-operative mentions, not statutory override triggers). Statement hash: stmt-4f0fd5bf, from claim issue 1091.",
       "scope": "Part IX, Division VIII, Subdivision A (ss. 275-277.1): administration, general provisions. Split from eta-imports-admin per Steward's decision on claim issue #883",
-      "status": "unclaimed",
+      "status": "done",
       "title": "Administration: general provisions",
       "updated": "2026-12-13",
-      "verifications": []
+      "verifications": [
+        {
+          "layer": "second-reading",
+          "who": "independent isolated lawyer sub-agent, same-family: Google Gemini (Antigravity, Gemini 4 Neon), the same model family as the drafter",
+          "date": "2026-12-13",
+          "sourceVersion": "Excise Tax Act (E-15), Justice Canada XML, lims:pit-date 2026-10-29, English and French",
+          "scope": "all 19 rules (114 core fields + amounts and defLinks) against full EN/FR text of ss. 275 to 277.1 and docs/rule-shape.md",
+          "found": "Round 1: 107 ok, 1 wrong (ETA-277.1-3 statement; fixed), 6 contestable (3 taken up, 3 kept). Round 2 on 4 modified rules (24 core fields): 24 ok, 0 wrong, 0 contestable.",
+          "artifact": "second-reading verdict report (2 rounds), summarized in the block pull request; not committed",
+          "notChecked": [
+            "case law",
+            "guidance divergence",
+            "provisions outside the closure",
+            "versions after the pinned date"
+          ]
+        }
+      ],
+      "comparators": "not-applicable",
+      "boundary": "not-applicable",
+      "properties": "not-applicable"
     },
     {
       "act": "Excise Tax Act (E-15)",
