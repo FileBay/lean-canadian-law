@@ -2061,6 +2061,9 @@ DATA += [
             "(b) share is a mark-to-market property for the taxation year",
             "(c) taxpayer received (i) a dividend on the share when the taxpayer and non-arm's-length persons held in total more than 5% of the issued shares of any class of the payer's capital stock, or (ii) a dividend on the share under subsection 84(3)",
         ],
+        overrides=[
+            ov("subjectTo", "112(5.2)", "Subsection 112(5.2) applies to the disposition of a share by a taxpayer in a taxation year", "triggers s. 112(5.2) MTM proceeds adjustment on dividend-triggered dispositions"),
+        ],
         amounts=[("ownershipTriggerPct", 5, 100)],
         defLinks=["DIV-248-SHARE", "DIV-248-TAXPAYER", "DIV-112-6C", "DIV-248-DIVIDEND", "DIV-248-CORPORATION"],
     ),
@@ -2891,6 +2894,7 @@ COMBOS = [
     ("DIV-112-3.01", "112(3)(a)", "exception"),
     ("DIV-112-3.01", "112(3)(b)", "exception"),
     ("DIV-112-3.3", "112(3.2)", "notwithstanding"),
+    ("DIV-112-5", "112(5.2)", "subjectTo"),
     ("DIV-112-5.2", "112(5.3)", "subjectTo"),
     ("DIV-112-5.3", "112(5.2)", "exception"),
     ("DIV-112-5.5", "112(3)(a)", "exception"),
