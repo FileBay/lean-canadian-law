@@ -1,3 +1,4 @@
+import { fixture } from "./fixture.mjs";
 // Run with node tests/site-data/check-claim-credit.mjs. No network or token needed.
 // Pins the claim credit rule: the person who claimed a block
 // first holds the block, and their pull request carries the
@@ -40,10 +41,11 @@ globalThis.fetch = async url => {
 };
 
 const dir = mkdtempSync(join(tmpdir(), "site-claim-credit-"));
+const generator = fixture(dir);
 const run = async name => {
   const out = join(dir, name + ".json");
   process.argv[2] = out;
-  await import("../../tools/make-site-data.mjs?credit=" + name);
+  await import(generator + "?credit=" + name);
   return JSON.parse(readFileSync(out, "utf8"));
 };
 try {
