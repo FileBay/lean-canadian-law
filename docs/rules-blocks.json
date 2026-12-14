@@ -4291,6 +4291,21 @@
             "provisions outside the closure",
             "versions after the pinned date"
           ]
+        },
+        {
+          "layer": "cross-family-judge",
+          "who": "lawyer agent, independent cross-family judge: OpenAI Codex (GPT-6 Luna runner)",
+          "date": "2026-12-14",
+          "sourceVersion": "Excise Tax Act (E-15), Justice Canada XML, lims:pit-date 2026-10-29, English and French",
+          "scope": "All 24 rules; all eight fields per rule (192 field verdicts), against the official EN/FR text, rule-shape contract and error-pattern library.",
+          "found": "0 wrong, 0 missing, 2 contestable (ETA-332-2 actor and statement: the second no-objection/sufficiency norm may require a broader actor or separate rule); 1 escalation to Layer 6 on rule granularity.",
+          "artifact": "verifications/eta-admin-offences/openai-codex-2026-12-14.json; packet: verifications/eta-admin-offences/packet-2026-12-14.json; summary: verifications/eta-admin-offences/openai-codex-2026-12-14.md",
+          "notChecked": [
+            "case law",
+            "guidance divergence",
+            "provisions outside the closure",
+            "versions after the pinned date"
+          ]
         }
       ],
       "comparators": "not-applicable",
