@@ -3687,13 +3687,28 @@
       "claimedOn": "2026-12-10",
       "holder": "tdonadei",
       "id": "eta-rebates",
-      "landedOn": null,
-      "notes": "Draft under review. 494 rules, 221 definitions and 102 attached formulas. 3,006 definition links. Author scans on rules JSON SHA-256 e6e2dacda3c5c73e1b99df303d5ca4a8ae1290dd51c24193c894f95a8f9058e2: 759 accounting diagnostics on 493 numeric rules (36 historical questions, 20 held in earlier reconciliation), 64 comparator diagnostics on 101 indexed formulas. Targeted recheck pending for the Crown set-off priority under 256.21(8)(c) and the separate effects under 258.1(4) and 261.31(6). Section 123(1) distinguishes a condominium complex from a residential condominium unit. Section 125 applies to the separate A1 × A2 formula before the cap in 256.2(3)-(5). Historical entitlement and payable offset totals are external. Section 125 floors six fixed-divisor builder amounts under 256.4(2)(f), 256.71(2)(f) and 256.75(2)(f). Designated municipal property requires intended designated consumption, use or supply and the separate limit on exclusive non-designated activities. Eligibility remains external. Section 259(4.3) requires a validated applicability flag under SOR/91-37 s. 5.4(2.1) and externally determined subtotals. Section 256.2(6.1) requires historical entitlement indicators and a same-person, same-property subtotal for the ordinary (3)-(5) calculations. 42 transitional calculations require manual evaluation. Statement hash: stmt-7bbf5bb4, from claim issue 69.",
+      "landedOn": "2026-12-14",
+      "notes": "Landed by PR #168. 494 rules, 221 definitions and 102 attached formulas. 3,006 definition links. Author scans on rules JSON SHA-256 e6e2dacda3c5c73e1b99df303d5ca4a8ae1290dd51c24193c894f95a8f9058e2: 759 accounting diagnostics on 493 numeric rules (36 historical questions, 20 held in earlier reconciliation), 64 comparator diagnostics on 101 indexed formulas. 661 of the 759 accounting diagnostics stand unresolved or unexamined. The targeted recheck is complete: the independent bilingual recheck passed all three targeted repairs, the Crown set-off priority under 256.21(8)(c) and the separate effects under 258.1(4) and 261.31(6). Section 123(1) distinguishes a condominium complex from a residential condominium unit. Section 125 applies to the separate A1 × A2 formula before the cap in 256.2(3)-(5). Historical entitlement and payable offset totals are external. Section 125 floors six fixed-divisor builder amounts under 256.4(2)(f), 256.71(2)(f) and 256.75(2)(f). Designated municipal property requires intended designated consumption, use or supply and the separate limit on exclusive non-designated activities. Eligibility remains external. Section 259(4.3) requires a validated applicability flag under SOR/91-37 s. 5.4(2.1) and externally determined subtotals. Section 256.2(6.1) requires historical entitlement indicators and a same-person, same-property subtotal for the ordinary (3)-(5) calculations. 42 transitional calculations require manual evaluation. Statement hash: stmt-7bbf5bb4, from claim issue 69.",
       "scope": "Part IX, Division VI (ss. 252-264): the new housing rebate (s. 254), public service body rebates (s. 259), and the general rebate rules around them",
-      "status": "claimed",
+      "status": "done",
       "title": "Rebates, including the new housing rebate",
-      "updated": "2026-12-12",
-      "verifications": [],
+      "updated": "2026-12-14",
+      "verifications": [
+        {
+          "artifact": "PR #168 (head 6d2b1424): the PR body and the author's comment of 2026-12-12 with its attached ledger zip PR168-6d2b142-steward.zip. No verifications/eta-rebates/ artifact stands in the repo.",
+          "date": "2026-12-12",
+          "found": "The targeted independent reading checked 36 fields across six affected records. The author combined those decisions with retained historical assessments into a crosswalk over the current export: 1,914 fields supported or quote-checked, 54 judgment pending, 996 limited. Reader agreement remains unmeasured, and the reading carries no sustained, applied, or not-sustained lists of its own. Separately, the independent bilingual recheck of the integration passed all three targeted repairs: the s. 256.21(8)(c) Crown set-off priority and the separate effects under s. 258.1(4) and s. 261.31(6). Recorded by Steward from PR #168's body at this record fix; the detailed ledgers sit in the zip attached to the PR, not in text on the record.",
+          "layer": "second-reading",
+          "notChecked": [
+            "661 of the 759 accounting diagnostics stand unresolved or unexamined, including glossary amount-link question E0473",
+            "Whole-formula correctness: the comparator pass did not sustain the narrow comparator objections, which does not establish it",
+            "The s. 259(4.3) and s. 256.2(6.1) fixes rest on the author's PR body text and the later commits; the completed independent recheck covered three different repairs"
+          ],
+          "scope": "36 fields across six affected records (targeted reading), combined with retained historical assessments over the block's 494 records",
+          "sourceVersion": "Excise Tax Act (E-15), pinned bilingual Justice Canada source 855cdfc65207a6906c414e09a77d7f93267c5356, as recorded in PR #168; rules JSON SHA-256 e6e2dacda3c5c73e1b99df303d5ca4a8ae1290dd51c24193c894f95a8f9058e2",
+          "who": "targeted independent reading recorded in PR #168; the reader is not named in the PR record and no reader model family is recorded, so the reading is filed as a second reading and no cross-family label stands. The PR author (@tdonadei) combined the reading's decisions with retained historical assessments in the crosswalk the PR body reports."
+        }
+      ],
       "dependsOn": []
     },
     {
