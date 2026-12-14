@@ -4080,6 +4080,22 @@
             "provisions outside the closure",
             "versions after the pinned date (lims:pit-date 2026-03-26)"
           ]
+        },
+        {
+          "layer": "cross-family-judge",
+          "who": "independent blind bilingual judge, Anthropic Claude (claude-fable-5-2, two blind sittings via Claude Code CLI under @muzammilrahimi); cross-family to the recorded Meta Muse Spark drafter",
+          "date": "2026-12-13",
+          "sourceVersion": "Canada Student Financial Assistance Act (S-22.7), S-22.7.xml, English and French, lims:pit-date 2026-03-26, lims:current-date 2026-03-31, src-data/laws-lois-xml",
+          "scope": "35 of 35 rules, 280 of 280 fields (kind, actor, statement, conditions, amounts, formula, overrides, defLinks), English and French bilingual pass",
+          "found": "19 of 35 rules right on all 8 fields (258 ok, 1 wrong, 4 missing, 17 contestable across 280 fields; 0 anchor failures). Defects by field: kind: 2 contestable; actor: 1 wrong, 1 contestable; statement: 2 contestable; conditions: 1 missing, 4 contestable; amounts: 2 contestable; formula: 1 contestable; overrides: 3 contestable; defLinks: 3 missing, 2 contestable. Bilingual pass (35/35): 18 agree, 15 diverge-shared-meaning, 2 diverge-escalate. 23 gap calls; 2 escalations. No rules were modified by this run.",
+          "artifact": "verifications/csfa-loans-certificates-limits/claude-fable-5-2-2026-12-13.md",
+          "notChecked": [
+            "Lean build: lake build CaLaw was not run for this read-only verification run; slice kernel theorems are checked by repository CI",
+            "case law",
+            "guidance divergence",
+            "provisions outside the closure",
+            "versions after the pinned date (lims:pit-date 2026-03-26)"
+          ]
         }
       ],
       "dependsOn": [
