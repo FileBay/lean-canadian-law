@@ -1681,20 +1681,39 @@
     },
     {
       "act": "Criminal Code (C-46)",
-      "claimIssue": null,
-      "claimedOn": null,
-      "holder": null,
+      "claimIssue": 1003,
+      "claimedOn": "2026-12-13",
+      "holder": "FileBay",
       "id": "cc-authority-peace-officers",
       "landedOn": null,
-      "notes": "Registered as an unclaimed sub-block when cc-parties-defences landed, per Steward's split decision on claim issue #888 (the split first approved on claim issue #164). Sized at the claim: about 14 live sections, about 46 estimated rules.",
+      "notes": "Registered as an unclaimed sub-block when cc-parties-defences landed, per Steward's split decision on claim issue #888 (the split first approved on claim issue #164). Claimed as issue #1003; Steward approved it whole on 13 Dec 2026 (14 sections). Encoded s. 25(2) and ss. 25.1 to 33 of the Criminal Code (ss. 25.1, 25.2, 25.3, 25.4, 26, 27, 27.1, 28, 29, 30, 31, 32 and 33) in CaLaw/Rules/AuthorityPeaceOfficers.lean from tools/rules_cc-authority-peace-officers.py (data-driven), importing CaLaw.Rules; s. 25(1), (3), (4) and (5) stay in pilot-cc, relied on by reference. 47 rules (13 permission, 8 duty, 6 power, 6 prohibition, 5 definition, 4 saving, 4 exemption, 1 applicationGate), no typed formulas (no provision computes an amount), 17 override edges (8 resolved inside the block: the s. 25.1(9), (11) and (14) exception edges to the s. 25.1(8) and (10) justifications, the s. 25.1(3.1) edge to the s. 25.1(3) designation power, the s. 25.3(2) edge to the s. 25.3(1) report and the s. 25.4(2) edge to the s. 25.4(1) notice; 9 marked unencoded: the s. 25(2) notwithstanding edge to a defective process or sentence (a fact), the exception edges of the four savings (ss. 25.1(12), 25.1(13), 29(3), 33(3)) naming what they preserve, and 4 deemings: s. 25.1(3.2) conclusive evidence and the three s. 28 'as if that person were the person named in the warrant' protections), 38 definition links, 2 recorded amounts (48 hours in s. 25.1(6), one year in s. 25.4(1), each checked by the tool to be printed in the rule's quote), 64 prose conditions on 34 rules recorded as marked debt under Design Plan v2. The s. 25.2 rule is CC-25.2-REPORT because CC-25-2 (s. 25(2)) and CC-25.2 would share a Lean name. Mental elements that live in case law are marked as gaps, never as satisfied rules. Definition closure (about 30 terms): encoded in-block: competent authority, public officer and senior official (s. 25.1(1), applying in ss. 25.1 to 25.4) and 'manifestly unlawful' as a question of law (s. 32(5)). Relied on by reference: pilot-cc's s. 25(1), (3), (4) and (5); the s. 2 definitions (peace officer, public officer, bodily harm), as Steward's decision on #1003 says. Named gaps: riot (s. 64) and ss. 67 and 68 (not yet encoded); reasonable grounds, good faith, as much force as is necessary, reasonable and proportional, excessive force, breach of the peace, criminal activity, exigent circumstances, serious mischief, military law; the Controlled Drugs and Substances Act, the Cannabis Act, the Aeronautics Act and the Corrections and Conditional Release Act. Second reading (fresh same-family readers, each seeing only the draft data, the full English and French text of ss. 25 to 33 and docs/rule-shape.md): round 1, two readers, 47 rules, 423 fields: 403 right, 5 wrong, 15 defensible (wrong: s. 25.1(9) read the direction limb as limited to property-damaging acts, in its statement, conditions and links; the s. 27(b) quote lacked the chapeau's operative words; the s. 29(1) conditions merged the two duties; all fixed; 11 of 15 defensible taken up); round 2, the 14 changed rules, 126 fields: 124 right, 0 wrong, 2 defensible (both taken up). Golden cases: 7 structural cases written before the draft plus 2 worked fact patterns, all kernel-checked. Accounting (tools/accounting.py): 47 rules, 1 item adjudicated ('subject to conditions' in s. 25.1(7) says a designation may carry conditions; it is not an override). Statement hash: stmt-619e39ee, from claim issue 1003 (the cc-foundations brief hash, from claim issue #888, as cc-parties-defences carries; Steward accepted it on #1003, and this block has no brief page of its own yet).",
       "scope": "Part I: ss. 25 to 33 (protection of persons acting under authority, law-enforcement justification and reporting, excessive force, arrest of the wrong person, breach of the peace, suppression of riots), extending pilot-cc's s. 25. Split from cc-foundations per Steward's decision on claim issue #888 (docs/block-sizing.md)",
-      "status": "unclaimed",
+      "status": "done",
       "title": "Authority of peace officers and persons administering the law",
-      "updated": "2026-12-12",
-      "verifications": [],
+      "updated": "2026-12-13",
+      "verifications": [
+        {
+          "layer": "second-reading",
+          "who": "lawyer agent run as fresh sub-agents, same-family: Anthropic Claude (claude-opus-5-5) in Claude Code, the same model family as the drafter",
+          "date": "2026-12-13",
+          "sourceVersion": "Criminal Code (C-46), English and French XML from the src-data/laws-lois-xml snapshot held in the repo tree",
+          "scope": "all rules, round 1 on 47 rules (423 fields) by two readers against the full English and French text of ss. 25 to 33 with docs/rule-shape.md; the readers saw no drafting notes",
+          "found": "Round 1: 423 fields, 5 wrong, 15 defensible; round 2: 126 fields, 0 wrong, 2 defensible. Every wrong finding fixed; dispositions in the pull request.",
+          "artifact": "second-reading verdict files, summarized in the block's pull request; not committed",
+          "notChecked": [
+            "case law",
+            "guidance divergence",
+            "provisions outside the closure",
+            "versions after the pinned date"
+          ]
+        }
+      ],
       "dependsOn": [
         "pilot-cc"
-      ]
+      ],
+      "comparators": "not-applicable",
+      "boundary": "not-applicable",
+      "properties": "not-applicable"
     },
     {
       "act": "Criminal Code (C-46)",
