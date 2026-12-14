@@ -291,8 +291,21 @@ request:
    corrections by field, golden case results, the checker and
    kernel output lines from step 8, and the definition closure
    size with its named gaps.
-3. Put `Closes #<claim issue number>` in the pull request body
-   so the claim closes when the block lands.
+3. Check the handoff against current main. Compare the changed
+   files with the scope, regenerate the results JSON, and remove
+   unrelated section or registry changes. Copy the exact claim
+   number and hash. For a whole block use `Closes #N`. For an
+   approved split name the completed child and the unclaimed
+   siblings. Use `Claim issue: #N` and `Closes #N` unless the
+   recorded decision explicitly retains the parent. In that case
+   use `Claim issue: #N` and `References #N` with the decision link
+   and remaining scope. Never close a retained parent by accident.
+   Check GitHub for an existing PR on the branch before creating
+   one. Confirm the upstream PR URL, base main, head commit, draft
+   state and claim link. A pushed branch alone is unfinished.
+   If checks or evidence are missing, report the exact blocker.
+   After feedback, reply with the new commit, changed evidence
+   and any outstanding items on the existing PR.
 4. Report to the human: the pull request URL, the counts, the
    corrections the second reading made, and anything you marked
    as a gap. If the maintainers ask for changes, the second
