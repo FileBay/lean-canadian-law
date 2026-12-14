@@ -7056,6 +7056,146 @@ def evalCgDispCond (c : CgDispCase) : CgDispCond → Bool
   | .or a b => evalCgDispCond c a || evalCgDispCond c b
   | .not a => !evalCgDispCond c a
 
+/-- Atomic statutory facts for `ita-capital-gains-definitions` (Income Tax Act,
+    `I-3.3`, Division B, Subdivision c in part — the s. 54 definitions not in
+    `ita-capital-gains-core`, s. 54.2, s. 55, and the re-encoded closure
+    definitions from ss. 66(15), 89(1), 110.6(1), 248(1), 249(1) and 251).
+    Zero string atoms: numeric and date thresholds live on `CgDefCase`. -/
+inductive CgDefFact where
+  | acquisitionOnDistributionExchangeOrRedemption
+  | allShareCapitalBelongsToParent
+  | allSharesHeldByPublicCorpOrItsSwoc
+  | applying55_2StockDividendAmount
+  | applying55_2_1b_ii_A
+  | applying55_3_1b
+  | applying55_3_1cOrD
+  | applying55_3a
+  | computingCapitalDividendAccount
+  | computingPaidUpCapital
+  | computingThresholdAtParticularTime
+  | considerationIncludedCorpShares
+  | controlAcquiredSolelyByIncorporationOrDirectorQualifyingShares
+  | corpFormedByAmalgamation
+  | corpHas131_8MutualFundMeaning
+  | corpMeetsPublicCorporationTest
+  | corpReceivedDividendWithTaxablePart
+  | corpShareholderAndSpecifiedShareholderDuringSeries
+  | dealsAtArmsLengthThroughoutSeries
+  | determiningAmountUnderAct
+  | determiningArmsLength
+  | determiningRelatedPersons
+  | determiningSafeIncomeTimeForSeries
+  | determiningTaxationYear
+  | disposedAllOrSubstantiallyAllBusinessAssets
+  | dividendExceedsSafeIncomeAmount
+  | dividendFromUnrelatedDistributingCorp
+  | dividendInButterflyReorganization
+  | dividendNotWithinTaxableDividendExclusions
+  | dividendOn84_2Or3Redemption
+  | dividendOnPermittedRedemptionOrWindingUp
+  | dividendPaidByShareIssuance
+  | dividendRecipientCorpResidentInCanada
+  | dividendToUnrelatedDistributingCorp
+  | eachTransfereeReceivesProportionalTypeProperty
+  | entitledToDeduction112Or138
+  | entityMeetsRegisteredCharityTest
+  | exchangeUnder51_1Or86_1NoControlAcquired
+  | fffcShareConditionsMet
+  | graduatedRateEstateConditionsMet
+  | identifyingDividendUnderAct
+  | identifyingShareholderUnderAct
+  | incomePeriodForeignAffiliate
+  | incomePeriodPrivateCorp
+  | incomePeriodResidentNonPrivateCorp
+  | increaseFromMoneyShareIssueRedeemedBeforeDividend
+  | mainPurposeToCreateRelationOrControlToAvoid55_2
+  | ministerOfFinanceDesignationInEffect
+  | moreThan50PercentShareCapitalBelongsToParent
+  | noUnrelatedPersonEvents55_3a
+  | nonResidentGainNotInCanadianTaxableIncome
+  | ownsAtLeast10PercentOfClass
+  | participantExchangeInContemplationOfDistribution
+  | partnershipAssetTestMet
+  | personNotResidentInCanada
+  | propertyBecameDistributingCorpPropertyOutsideListedRoutes
+  | propertyIsCapitalProperty
+  | propertyIsShareTrustPartnershipOrOption
+  | propertyWithinTcpParagraphs
+  | purposeOrResultTest55_2_1bMet
+  | qsbcShareConditionsMet
+  | qualifiedPersonParasAToFMet
+  | recipientHoldsShareReceivingStockDividend
+  | redemptionDescribedInPermittedRedemptionParas
+  | relatednessDeterminationFor55
+  | s55_2AppliesUnder2_1
+  | s55_2DividendReceivedInSeries
+  | s55_2WouldApplyWithout2_1c
+  | s55_2_3Applies
+  | s55_2_4AppliesToStockDividend
+  | s55_3_01gConditionsMet
+  | s55_3_1bEventOccurs
+  | s55_6ParasAToDMet
+  | s88_1WindingUpOccurred
+  | s88_1WindingUpOr87_11AmalgamationOfSwoc
+  | shareAcquiredFromPersonalTrustForCapitalInterest
+  | shareAcquiredInContemplationOfDistributionNotExcepted
+  | shareIssuedUnderFlowThroughAgreement
+  | shareOrRightIsFlowThroughShare
+  | shareParticipatesBeyondPaidUpPlusPremium
+  | shareRedeemedOnStatutoryDissentRight
+  | shareRedeemedOrCancelledOutsideDescribedAmalgamation
+  | shareWithinGrandfatheredParagraphs
+  | specifiedClassParasAToDMet
+  | specifiedCorpParasAToDMet
+  | specifiedShareholderTestFor3_1bOr3_2h
+  | specifiedShareholderTestForQualifiedPersonOr3_1b
+  | stockDivFmvExceedsPucIncrease
+  | transferBySpecifiedCorpToAcquiror
+  | transferOfCorpPropertyToTransferees
+  | trustHas132_6MutualFundMeaning
+  | trustMeetsPersonalTrustTest
+  | twoCorpsRelatedToSameCorp
+  | unrelatedAcquisitionsExceed10PercentOfDistribution
+  | unrelatedAcquisitionsExceed10PercentOfRetainedProperty
+  deriving DecidableEq, Repr
+
+/-- Typed case record for evaluating Income Tax Act (`I-3.3`)
+    `ita-capital-gains-definitions` conditions. Numeric and date fields
+    carry exact `Nat` thresholds (zero-guarded on `<` comparisons). -/
+structure CgDefCase where
+  eventYear : Nat := 0
+  eventYyyymmdd : Nat := 0
+  facts : List CgDefFact := []
+  deriving DecidableEq, Repr
+
+/-- Whether an atomic `ita-capital-gains-definitions` fact holds for a case. -/
+def cgDefFactHolds (c : CgDefCase) (f : CgDefFact) : Bool :=
+  c.facts.contains f
+
+/-- Typed condition language for Income Tax Act (`I-3.3`)
+    `ita-capital-gains-definitions`. Zero string atoms. -/
+inductive CgDefCond where
+  | hasFact : CgDefFact → CgDefCond
+  | eventYearAfter : Nat → CgDefCond
+  | eventYearBefore : Nat → CgDefCond
+  | eventDateAfter : Nat → CgDefCond
+  | eventDateBefore : Nat → CgDefCond
+  | and : CgDefCond → CgDefCond → CgDefCond
+  | or : CgDefCond → CgDefCond → CgDefCond
+  | not : CgDefCond → CgDefCond
+  deriving DecidableEq, Repr
+
+/-- Evaluate a typed `ita-capital-gains-definitions` condition against a `CgDefCase`. -/
+def evalCgDefCond (c : CgDefCase) : CgDefCond → Bool
+  | .hasFact f => cgDefFactHolds c f
+  | .eventYearAfter y => y < c.eventYear
+  | .eventYearBefore y => 1900 ≤ c.eventYear && c.eventYear < y
+  | .eventDateAfter ymd => ymd < c.eventYyyymmdd
+  | .eventDateBefore ymd => 19000101 ≤ c.eventYyyymmdd && c.eventYyyymmdd < ymd
+  | .and a b => evalCgDefCond c a && evalCgDefCond c b
+  | .or a b => evalCgDefCond c a || evalCgDefCond c b
+  | .not a => !evalCgDefCond c a
+
 /-- Payment quarter selector for `oas-pension-eligibility-amount`
     (Old Age Security Act, `O-9`, s. 2): the quarter a payment
     quarter commences in, or `unspecified`. -/
@@ -8495,6 +8635,7 @@ structure Rule where
   homicideCond : Option HomicideCond := none
   acbCond : Option AcbCond := none
   cgDispCond : Option CgDispCond := none
+  cgDefCond : Option CgDefCond := none
   oasPensionCond : Option OasPensionCond := none
   claimProofCond : Option ClaimProofCond := none
   ccMaidCond : Option CcMaidCond := none
@@ -8600,6 +8741,13 @@ def evalRuleAcbCond (r : Rule) (c : AcbCase) : Bool :=
 def evalRuleCgDispCond (r : Rule) (c : CgDispCase) : Bool :=
   match r.cgDispCond with
   | some k => evalCgDispCond c k
+  | none => false
+
+/-- Evaluate a rule's typed `cgDefCond` against a `CgDefCase`; returns `false`
+    when the rule has no lifted `cgDefCond`. -/
+def evalRuleCgDefCond (r : Rule) (c : CgDefCase) : Bool :=
+  match r.cgDefCond with
+  | some k => evalCgDefCond c k
   | none => false
 
 /-- Evaluate a rule's typed `oasPensionCond` against an

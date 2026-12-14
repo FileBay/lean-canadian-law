@@ -795,17 +795,33 @@
     },
     {
       "act": "Income Tax Act (I-3.3)",
-      "claimIssue": 146,
-      "claimedOn": "2026-12-11",
-      "holder": "ekuutan",
+      "claimIssue": 1083,
+      "claimedOn": "2026-12-13",
+      "holder": "richardsondx",
       "id": "ita-capital-gains-definitions",
       "landedOn": null,
-      "notes": "Roadmap: Individuals 5. Sub-block 3 of the remainder of the former block ita-capital-gains, split at landing of ita-capital-gains-core (PR #78, docs/block-sizing.md). Sized for one landing PR or a further split at claim.",
+      "notes": "82 rules (80 definition, 2 exemption) in CaLaw/Rules/CapitalGainsDefinitions.lean (data file tools/rules_ita-capital-gains-definitions.py), covering the whole registry scope: the s. 54 definitions not in ita-capital-gains-core (exemption threshold, flow-through share class of property, fresh-start date, specified property; the s. 54 definitions disposition and eligible capital property are repealed tombstones and yield no rules), s. 54.2, and s. 55 (the s. 55(1) definitions, the s. 55(2) deeming rule and ss. 55(2.1) to (2.5), the s. 55(3)(a) and (b) exceptions with ss. 55(3.01) and (3.02), the butterfly carve-outs ss. 55(3.1) to (3.5), the s. 55(4) anti-avoidance rule, the s. 55(5)(a) to (f) safe income computation rules, and s. 55(6)), plus 28 re-encoded closure definitions (s. 248(1), s. 89(1), s. 66(15), s. 249(1), s. 251 and s. 110.6(1) terms not encoded in any earlier slice). 72 override edges (32 resolved inside the block, 40 marked unencoded), 182 definition links, 6 typed Expr formulas, 15 combination-edge theorems, 11 golden theorems, 2 interaction theorems and 164 typed-condition cases, all by decide; all 82 conditional rules carry typed CgDefCond predicates (0 prose conditions). Comparator accounting (tools/comparators.py, EN + FR): 6 formula rules, 0 unaccounted items. Layer 1 accounting (tools/accounting.py): 82 rules, 22 unaccounted items, all adjudicated in verifications/ita-capital-gains-definitions/accounting-2026-12-13.md (9 D1 scanner artifacts: the ordinary words period and distribution mapped to encoded terms; 8 T1 triggers carried in statements, conditions or prose debt; 5 N1 fractions carried as amounts pairs or inside prose-debt totals). Prose formula debt: 5 rules carry their computation in prose because the Expr type cannot state it (ITA-55-2.3 lesser split, ITA-55-5B five-part deemed income total, ITA-89-PUC, ITA-89-CDA, ITA-248-TCP derivation tests); each such statement says so. Second reading: a separate same-family bilingual pass (Muse Spark, anthropic/claude-fable-5) over all 82 rules and 656 fields, EN and FR: 77 of 82 rules right on every field (651 ok, 0 wrong, 0 missing, 5 contestable, all the formula field on the prose-debt rules); bilingual pass 81 agree, 1 diverge-shared-meaning (s. 54 exemption threshold: EN 'on or after August 16, 2011' vs FR 'apres le 15 aout 2011', the same day boundary), 0 diverge-escalate. Named gaps: terms already encoded in earlier slices are relied on, not repeated (capital property, adjusted cost base, proceeds of disposition, superficial loss and s. 257 in ita-capital-gains-core; flow-through entity and exempt capital gains balance in ita-capital-gains-dispositions; foreign affiliate in ita-foreign-affiliates; private corporation in ita-corp-basics); the s. 131(8) and s. 132(6) meanings incorporated by reference (ITA-248-MFC, ITA-248-MFT), principal-business corporation (s. 66(15)) and small business corporation (s. 248(1)) are named gaps. Local Lean build skipped (VM memory); CI does the full build. Roadmap: Individuals 5. Statement hash: stmt-4e9afa92, from claim issue 1083.",
       "scope": "the s. 54 definitions not in ita-capital-gains-core (exemption threshold, flow-through share class of property, flow-through entity terms, specified property); s. 54.2; s. 55 (dividend stripping and safe income)",
-      "status": "claimed",
+      "status": "done",
       "title": "Capital gains: remaining definitions, s. 54.2 and s. 55",
-      "updated": "2026-12-10",
-      "verifications": [],
+      "updated": "2026-12-13",
+      "verifications": [
+        {
+          "layer": "second-reading",
+          "who": "Muse Spark (anthropic/claude-fable-5), separate blind bilingual second reading; drafter same family (Muse Spark), filed openly as a second reading",
+          "date": "2026-12-13",
+          "sourceVersion": "Income Tax Act (I-3.3) as consolidated 2026-10-30 (lims:pit-date 2026-06-18, lims:current-date 2026-11-12), from justicecanada/laws-lois-xml snapshot, English and French",
+          "scope": "82 of 82 rules, 656 of 656 fields (kind, actor, statement, conditions, amounts, formula, overrides, defLinks), English and French, with verbatim XML anchor verification (0 failures)",
+          "found": "77 of 82 rules right on all 8 fields (651 ok, 0 wrong, 0 missing, 5 contestable of 656 fields; 0 anchor failures). All 5 contestable items are the formula field on prose-debt rules: ITA-55-2.3 (lesser split stated in prose, typed node carried by ITA-55-5F), ITA-55-5B (five-part deemed income total with windowed branches), ITA-89-PUC and ITA-89-CDA (multi-branch historical computations), ITA-248-TCP (60-month derivation tests). Bilingual pass (82 of 82 rules): 81 agree, 1 diverge-shared-meaning (s. 54 exemption threshold, description of A para. (b)(i)(B): EN 'on or after August 16, 2011' vs FR 'apres le 15 aout 2011', the same day boundary), 0 diverge-escalate. No rules were modified by this run; the encoding already reflected the adjudicated readings.",
+          "artifact": "verifications/ita-capital-gains-definitions/anthropic-claude-fable-5-2026-12-13.md and verifications/ita-capital-gains-definitions/anthropic-claude-fable-5-2026-12-13.json",
+          "notChecked": [
+            "Case law",
+            "Guidance divergence (CRA Folios / Interpretation Bulletins)",
+            "Provisions outside the closure (s. 131(8) and s. 132(6) meanings incorporated by reference, principal-business corporation in s. 66(15), small business corporation in s. 248(1))",
+            "Versions after the pinned consolidation date (2026-10-30; lims:pit-date 2026-06-18)"
+          ]
+        }
+      ],
       "dependsOn": [
         "ita-capital-gains-core"
       ]
