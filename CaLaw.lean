@@ -66,6 +66,7 @@ import CaLaw.Rules.CapitalGainsDispositionsProperties
 import CaLaw.Rules.CapitalGainsProperties
 import CaLaw.Rules.CapitalGainsAcb
 import CaLaw.Rules.CapitalGainsAcbProperties
+import CaLaw.Rules.CapitalGainsDefinitions
 import CaLaw.Rules.Administration
 import CaLaw.Rules.AdministrationProperties
 import CaLaw.Rules.CapitalCostAllowance
