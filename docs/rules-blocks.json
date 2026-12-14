@@ -2400,16 +2400,87 @@
     },
     {
       "act": "Criminal Code (C-46)",
+      "claimIssue": 976,
+      "claimedOn": "2026-12-13",
+      "holder": "richardsondx",
+      "id": "cc-theft-robbery",
+      "landedOn": null,
+      "notes": "43 rules (23 definition, 11 penalty, 6 prohibition, 1 duty, 1 exemption, 1 saving) in CaLaw/Rules/TheftRobbery.lean (data in tools/rules_cc-theft-robbery.py, rendered results in results/cc-theft-robbery-rules.json): ss. 321 (Part IX definitions), 322 (theft), 333.1 (motor vehicle theft), 334 (punishment for theft), 343 (robbery), 344 (robbery punishment), 346 (extortion), 348 (breaking and entering), 349 (being unlawfully in a dwelling-house), 350 (entrance), 354 (possession of property obtained by crime) and 355 (punishment), first sub-block of cc-offences-property per Steward's decision on claim issue #976. 8 override edges (4 resolved inside the block: the ten-year lapse carve-outs of ss. 344(2) and 346(1.2), the s. 346(2) civil-proceedings saving, and the s. 354(4) peace-officer carve-out; 4 marked unencoded: the s. 322(3) notwithstanding, the s. 322(5) and s. 350 deemings, and the s. 334 opening exception), 17 definition links, 8 combination edge theorems and 5 golden theorems in the slice, all by decide. No typed formulas (comparators, boundary, properties: not-applicable); the $5,000 thresholds of ss. 334 and 355 are carried in statements and conditions, and 17 imprisonment-term amounts are recorded in amounts and checked against the quotes. 40 prose conditions across 25 conditional rules are recorded as marked debt under Design Plan v2. Definition closure: encoded in-block are the seven s. 321 terms, s. 348(3) place, s. 350 entrance and deemed breaking and entering, and s. 354(3) vehicle identification number. Named gaps: dwelling-house, motor vehicle, criminal organization, firearm classes, peace officer and testamentary instrument (s. 2 and other Parts, relied on by reference), and colour of right, fraudulent intent, reasonable justification or excuse and lawful excuse (case law). Second reading (separate same-family bilingual pass, Muse Spark): 43 rules, 344 fields: 342 ok, 0 wrong, 0 missing, 2 contestable (CC-346-1 EN/FR means list, CC-349-1 kind). Accounting: 43 rules, 4 items adjudicated as the presumption rules themselves, not overrides. Statement hash: stmt-6f9f8b01, from claim issue 976.",
+      "scope": "Part IX selected sections: ss. 321, 322, 333.1, 334, 343, 344, 346, 348, 349, 350, 354, 355 (theft, motor vehicle theft, robbery, extortion, breaking and entering, possession of property obtained by crime, and their punishment tiers). Split from cc-offences-property per Steward's decision on claim issue #976",
+      "status": "done",
+      "title": "Theft and robbery",
+      "updated": "2026-12-13",
+      "verifications": [
+        {
+          "layer": "second-reading",
+          "who": "Muse Spark, separate same-family bilingual second reading, filed openly as a second reading",
+          "date": "2026-12-13",
+          "sourceVersion": "Criminal Code (C-46), English and French XML from the src-data/laws-lois-xml snapshot held in the repo tree",
+          "scope": "all 43 rules, 344 fields (kind, actor, statement, conditions, amounts, formula, overrides, defLinks), against the full English and French text of ss. 321, 322, 333.1, 334, 343, 344, 346, 348, 349, 350, 354 and 355",
+          "found": "342 ok, 0 wrong, 0 missing, 2 contestable. CC-346-1.statement: EN lists threats, accusations, menaces or violence, FR lists three means (menaces, accusations ou violence); shared meaning under R. v. Daoust Step 1, EN encoded. CC-349-1.kind: s. 349(1) carries offence and penalty in one subsection, kinded prohibition with the penalty in the statement. Bilingual pass: 42 agree, 1 divergence noted (CC-346-1). Accounting scan: 4 items adjudicated (the 'in the absence of' trigger in the presumption rules CC-348-2, CC-349-2, CC-354-2 is the presumption itself, not an override). Comparator scan: 0 formula rules, 0 unaccounted items.",
+          "artifact": "verifications/cc-theft-robbery/claude-fable-5-second-reading-2026-12-13.md",
+          "notChecked": [
+            "case law",
+            "guidance divergence",
+            "provisions outside the scope sections",
+            "versions after the pinned XML snapshot",
+            "Lean build (not run locally; repository CI does the full build)"
+          ]
+        }
+      ],
+      "dependsOn": [
+        "pilot-cc"
+      ],
+      "comparators": "not-applicable",
+      "boundary": "not-applicable",
+      "properties": "not-applicable"
+    },
+    {
+      "act": "Criminal Code (C-46)",
       "claimIssue": null,
       "claimedOn": null,
       "holder": null,
-      "id": "cc-offences-property",
+      "id": "cc-forgery-false-pretences",
       "landedOn": null,
-      "notes": "Criminal Code phase.",
-      "scope": "Part IX and related offence families: theft, fraud (s. 380 was encoded in pilot-cc and is extended, not redone), mischief, forgery, and their penalty tiers",
+      "notes": "Criminal Code phase. Sub-block of cc-offences-property, split per Steward's decision on claim issue #976.",
+      "scope": "Part IX related sections: forgery, false pretences, and related document and currency offences not in cc-theft-robbery. Split from cc-offences-property per Steward's decision on claim issue #976",
       "status": "unclaimed",
-      "title": "Offences against property and public order",
-      "updated": "2026-12-09",
+      "title": "Forgery and false pretences",
+      "updated": "2026-12-13",
+      "verifications": [],
+      "dependsOn": [
+        "pilot-cc"
+      ]
+    },
+    {
+      "act": "Criminal Code (C-46)",
+      "claimIssue": null,
+      "claimedOn": null,
+      "holder": null,
+      "id": "cc-fraud-trade",
+      "landedOn": null,
+      "notes": "Criminal Code phase. Sub-block of cc-offences-property, split per Steward's decision on claim issue #976.",
+      "scope": "Part IX related sections: fraud (s. 380 extended from pilot-cc, not redone) and trade and market offences not in cc-theft-robbery. Split from cc-offences-property per Steward's decision on claim issue #976",
+      "status": "unclaimed",
+      "title": "Fraud and trade offences",
+      "updated": "2026-12-13",
+      "verifications": [],
+      "dependsOn": [
+        "pilot-cc"
+      ]
+    },
+    {
+      "act": "Criminal Code (C-46)",
+      "claimIssue": null,
+      "claimedOn": null,
+      "holder": null,
+      "id": "cc-mischief-arson",
+      "landedOn": null,
+      "notes": "Criminal Code phase. Sub-block of cc-offences-property, split per Steward's decision on claim issue #976.",
+      "scope": "Part IX and related sections: mischief, arson, and related property-damage offences not in cc-theft-robbery. Split from cc-offences-property per Steward's decision on claim issue #976",
+      "status": "unclaimed",
+      "title": "Mischief and arson",
+      "updated": "2026-12-13",
       "verifications": [],
       "dependsOn": [
         "pilot-cc"

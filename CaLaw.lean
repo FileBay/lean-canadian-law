@@ -103,6 +103,7 @@ import CaLaw.Rules.MaidSuicideOrgans
 import CaLaw.Rules.BodilyHarmThreats
 import CaLaw.Rules.KidnappingTraffickingAbduction
 import CaLaw.Rules.DefamatoryLibel
+import CaLaw.Rules.TheftRobbery
 import CaLaw.Rules.HateConversionTherapy
 import CaLaw.Rules.CppSurvivorDeathPayment
 import CaLaw.Rules.CppSurvivorDeathAmounts
