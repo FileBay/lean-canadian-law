@@ -8001,6 +8001,105 @@ def evalCcFgCond (c : CcFgCase) : CcFgCond → Bool
   | .and a b => evalCcFgCond c a && evalCcFgCond c b
   | .or a b => evalCcFgCond c a || evalCcFgCond c b
   | .not a => !evalCcFgCond c a
+/-- Atomic statutory facts for Criminal Code (C-46) ss. 229 to 240
+    (`cc-murder-manslaughter`: murder, first-degree and second-degree murder
+    classifications, provocation, infanticide, manslaughter, killing unborn
+    child in act of birth, and attempted murder firearm/recidivism tiers). -/
+inductive CcMurderFact where
+  | accusedActedOnSuddenBeforePassionCooled
+  | accusedIncitedVictimToProvideExcuseForDeathOrBodilyHarm
+  | actsForUnlawfulObject
+  | anyFirearmUsed
+  | causesDeathByMeansInGoodFaithConsideredNecessaryToPreserveMotherLife
+  | causesDeathInActOfBirthOfChildNotYetHumanBeing
+  | causesDeathOfAnotherHumanBeingByAccidentOrMistake
+  | coerciveOrControllingConductPatternWithSafetyThreatIntent
+  | committedByPersonBeingArrestedIllegally
+  | committedForBenefitDirectionOrAssociationWithCriminalOrg
+  | committedInHeatOfPassionCausedBySuddenProvocation
+  | committedManslaughter
+  | committedUnderArrangementForMoneyOrValueToPassOrPromised
+  | considerationForCausingOrAssistingDeath
+  | considerationForCounsellingActCausingOrAssistingDeath
+  | controlsDirectsOrInfluencesMovementsWithIntentToExploitS279_04
+  | culpableHomicideWouldOtherwiseBeMurder
+  | deathCausedForBenefitDirectionOrAssociationWithCriminalOrg
+  | doesAnythingKnownLikelyToCauseDeath
+  | earlierConvictionUnderS220_236_272_273_279_1_Or_279pt1_344_Or_346
+  | earlierConvictionUnderS239
+  | earlierConvictionUnderS85_1_2_Or_S244_Or_S244_2
+  | femaleCausesDeathOfNewlyBornChildByWilfulActOrOmission
+  | firearmUsedInEarlierPredicateOffence
+  | intentToCauseFearForVictimOrKnownPersonsSafety
+  | isCulpableHomicide
+  | isFirstDegreeMurder
+  | isInfanticide
+  | isMurder
+  | isPlannedAndDeliberate
+  | isSecondOrSubsequentOffenceUnderS239_2
+  | knowsBodilyHarmLikelyToCauseDeath
+  | mannerWouldBeMurderIfChildWereHumanBeing
+  | meansToCauseBodilyHarm
+  | meansToCauseDeath
+  | mindDisturbedByReasonOfBirthEffects
+  | mindDisturbedByReasonOfLactationConsequentOnBirth
+  | motivatedByHateOnListedGround
+  | notFullyRecoveredFromEffectsOfGivingBirth
+  | offenceActOrOmissionConstitutesTerroristActivity
+  | recklessWhetherDeathEnsues
+  | restrictedOrProhibitedFirearmUsed
+  | sufficientToDepriveOrdinaryPersonOfSelfControl
+  | therebyCausesDeathOfHumanBeing
+  | victimActingInCourseOfDuties
+  | victimActingInCourseOfPrisonWork
+  | victimConductConstitutesCriminalCodeIndictableOffence
+  | victimHadLegalRightToDoAct
+  | victimIsIntimatePartner
+  | victimIsPeaceOrPublicPeaceOfficer
+  | victimIsPrisonOfficerOrPermanentEmployee
+  | victimWorkingInPrisonWithAuthorityPermission
+  | whileCommittingOrAttemptingFederalIndictableOffence
+  | whileCommittingOrAttemptingS264CriminalHarassment
+  | whileCommittingOrAttemptingS271SexualAssault
+  | whileCommittingOrAttemptingS272WeaponOrHarmSexualAssault
+  | whileCommittingOrAttemptingS273AggravatedSexualAssault
+  | whileCommittingOrAttemptingS279KidnappingConfinement
+  | whileCommittingOrAttemptingS279_1HostageTaking
+  | whileCommittingOrAttemptingS423_1Intimidation
+  | whileCommittingOrAttemptingS76Hijacking
+  | whileCommittingOrAttemptingSexualOffenceOrForSexualPurpose
+  deriving DecidableEq, Repr
+
+/-- Typed evaluation scenario for Criminal Code ss. 229 to 240
+    (`cc-murder-manslaughter`). Carries boolean statutory facts plus
+    `victimOffenceMaxYears` (>= 5 in s. 232(2) provocation; represent life
+    imprisonment by any Nat >= 5, e.g. 25) and `yearsElapsedNonCustody`
+    (>= 10 in s. 239(2) lapse). -/
+structure CcMurderCase where
+  facts : List CcMurderFact := []
+  victimOffenceMaxYears : Nat := 0
+  yearsElapsedNonCustody : Nat := 0
+  deriving DecidableEq, Repr
+
+/-- Typed condition AST for Criminal Code ss. 229 to 240
+    (`cc-murder-manslaughter`). -/
+inductive CcMurderCond where
+  | fact : CcMurderFact → CcMurderCond
+  | victimOffenceMaxYearsAtLeast : Nat → CcMurderCond
+  | yearsElapsedNonCustodyAtLeast : Nat → CcMurderCond
+  | not : CcMurderCond → CcMurderCond
+  | and : CcMurderCond → CcMurderCond → CcMurderCond
+  | or : CcMurderCond → CcMurderCond → CcMurderCond
+  deriving DecidableEq, Repr
+
+/-- Evaluate a `CcMurderCond` against a `CcMurderCase`. -/
+def evalCcMurderCond (c : CcMurderCase) : CcMurderCond → Bool
+  | .fact f => c.facts.contains f
+  | .victimOffenceMaxYearsAtLeast n => decide (c.victimOffenceMaxYears ≥ n)
+  | .yearsElapsedNonCustodyAtLeast n => decide (c.yearsElapsedNonCustody ≥ n)
+  | .not a => !(evalCcMurderCond c a)
+  | .and a b => evalCcMurderCond c a && evalCcMurderCond c b
+  | .or a b => evalCcMurderCond c a || evalCcMurderCond c b
 
 /-- One hand-encoded rule. `provision` is the designation of
     the provision encoded (for example `"25(3)"`); `sectionLabel` is
@@ -8110,6 +8209,7 @@ structure Rule where
   ccScCond : Option CcScCond := none
   ccPdCond : Option CcPdCond := none
   ccFgCond : Option CcFgCond := none
+  ccMurderCond : Option CcMurderCond := none
   deriving DecidableEq, Repr
 
 /-- Evaluate a rule's typed `ogrCond` against an `OgrCase`; returns `false`
@@ -8309,6 +8409,11 @@ def evalRuleCcPdCond (r : Rule) (c : CcPdCase) : Bool :=
 def evalRuleCcFgCond (r : Rule) (c : CcFgCase) : Bool :=
   match r.ccFgCond with
   | some k => evalCcFgCond c k
+/-- Evaluate a rule's typed `ccMurderCond` against a `CcMurderCase`; returns `false`
+    when the rule has no lifted `ccMurderCond`. -/
+def evalRuleCcMurderCond (r : Rule) (c : CcMurderCase) : Bool :=
+  match r.ccMurderCond with
+  | some k => evalCcMurderCond c k
   | none => false
 
 end CaLaw.Rules
