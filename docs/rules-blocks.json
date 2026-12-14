@@ -2633,6 +2633,22 @@
             "the Employment Insurance Regulations content the Part prescribes",
             "provisions of other Parts the Part applies (ss. 4, 7.1, 22, 23, 23.1 to 23.3, 38, 49, 50, 69(1)) beyond their EN/FR text at the cross-reference points"
           ]
+        },
+        {
+          "layer": "cross-family-judge",
+          "who": "@muzammilrahimi (Google Gemini 4 Neon)",
+          "date": "2026-12-13",
+          "sourceVersion": "Employment Insurance Act (E-5.6), E-5.6.xml, English and French, lims:pit-date 2026-06-18, lims:current-date 2026-06-21, src-data/laws-lois-xml",
+          "scope": "173 of 173 rules, 1384 of 1384 fields (kind, actor, statement, conditions, amounts, formula, overrides, defLinks), English and French bilingual pass",
+          "found": "46 of 173 rules right on all 8 fields (1162 ok, 20 wrong, 152 missing, 50 contestable across 1384 fields; 0 anchor failures). Defects by field: kind: 3 wrong, 11 contestable; actor: 6 wrong, 11 contestable; statement: 4 wrong, 3 missing, 5 contestable; conditions: 1 wrong, 90 missing, 1 contestable; amounts: 3 wrong, 5 missing, 1 contestable; formula: 1 wrong, 2 missing, 10 contestable; overrides: 1 wrong, 18 missing, 11 contestable; defLinks: 1 wrong, 34 missing. Bilingual pass (173/173): 149 agree, 20 diverge-shared-meaning, 4 diverge-escalate. 34 gap calls; 4 escalations. No rules were modified by this run.",
+          "artifact": "verifications/ei-self-employed-benefits/google-gemini-4-neon-2026-12-13.md",
+          "notChecked": [
+            "Lean build: lake build CaLaw was not run for this read-only verification run; slice kernel theorems are checked by repository CI",
+            "case law",
+            "guidance divergence",
+            "provisions outside the closure",
+            "versions after the pinned date (lims:pit-date 2026-06-18)"
+          ]
         }
       ]
     },
