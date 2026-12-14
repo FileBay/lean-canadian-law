@@ -964,3 +964,14 @@ form; quote and trigger accounting pass on prose rules. The second
 reading must resolve every anaphoric shorthand (`"so"`,
 `"otherwise"`, `"the contrary"`) against each limb's `and`/`or`
 (`et`/`ou`) connective in both English and French statutory texts.
+
+### 52. Encoded subsections omitted from a ranged override
+
+An override naming a statutory range was linked only to headline
+provisions, omitting encoded safe-harbour subsections within that range.
+Instance: Income Tax Act s. 112(5.5) says subsections 112(3) to 112(4)
+do not apply, but `DIV-112-5.5` omitted edges to encoded ss. 112(3.01),
+(3.11), (3.12), (3.31), and (3.32) (Finding #525). Check: enumerate
+the subsections in the stated range and compare them with encoded
+provisions and override targets; each encoded provision in range needs
+the corresponding edge.
