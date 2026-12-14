@@ -3823,7 +3823,24 @@
       "status": "done",
       "title": "Administration: returns, remittance and interest",
       "updated": "2026-12-13",
-      "verifications": [],
+      "verifications": [
+        {
+          "layer": "cross-family-judge",
+          "who": "independent blind bilingual judge, Google Gemini (google/gemini-4-neon, via Antigravity under @muzammilrahimi); cross-family to the recorded Grok drafter",
+          "date": "2026-12-13",
+          "sourceVersion": "Excise Tax Act (E-15), E-15.xml, English and French, lims:pit-date 2026-10-29, lims:current-date 2026-10-29, src-data/laws-lois-xml",
+          "scope": "22 of 22 rules, 176 of 176 fields (kind, actor, statement, conditions, amounts, formula, overrides, defLinks), English and French bilingual pass",
+          "found": "17 of 22 rules right on all 8 fields (169 ok, 3 wrong, 1 missing, 3 contestable across 176 fields; 0 anchor failures). Defects by field: statement: 1 contestable; conditions: 2 wrong, 2 contestable; overrides: 1 missing; defLinks: 1 wrong. Bilingual pass (22/22): 17 agree, 4 diverge-shared-meaning, 1 diverge-escalate. 5 gap calls; 1 escalations. No rules were modified by this run.",
+          "artifact": "verifications/eta-admin-return-interest/google-gemini-4-neon-2026-12-13.md",
+          "notChecked": [
+            "Lean build: lake build CaLaw was not run for this read-only verification run; slice kernel theorems are checked by repository CI",
+            "case law",
+            "guidance divergence",
+            "provisions outside the closure",
+            "versions after the pinned date (lims:pit-date 2026-10-29)"
+          ]
+        }
+      ],
       "boundary": "suite-passing",
       "boundaryNote": "tests/boundary/BoundaryEtaAdminReturnInterest.lean: 10 decide theorems over both formula rules, passing lake env lean. The s. 280.1 lesser-of-12 month cap is discriminated (flip and shift). The s. 280(3) excess has no literal comparator; the floor is the golden theorem golden_fp5.",
       "comparators": "run-with-findings",
