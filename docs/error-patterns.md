@@ -915,30 +915,6 @@ cross-referenced subclause (`"described in subclause ..."` /
 `"visée à la subdivision ..."`) and verify every limb `(I)`–`(N)`
 individually against both official texts.
 
-### 53. Hypothetical cross-reference encoded as an override edge
-
-A provision that borrows a time limit, threshold, or measure from
-another provision through a counterfactual or hypothetical
-cross-reference (`"if that subsection were read without reference
-to..."` / `"si ce paragraphe s’appliquait compte non tenu de..."`)
-is encoded with an `exception` override edge targeting the borrowed
-provision, even though the borrowing provision only measures its own
-deadline or rule and never displaces, limits, or modifies the
-referenced provision. Instance: Income Tax Act `s. 164(1)(b)`
-(`ITA-164-1` in `ita-administration`, Finding #373, fixed in PR
-#383), which fixes the taxpayer's written refund-application
-window using the period the Minister could assess `"if that
-subsection were read without reference to paragraph 152(4)(a)"`
-and carried an `exception` edge targeting `152(4)` when it never
-alters Ministerial assessment powers under `s. 152(4)`. Check: no
-complete mechanical form. Trigger accounting (`tools/accounting.py`)
-does not flag counterfactual cross-references, and `overridesResolve`
-passes whenever the cited target exists in the slice. Under
-`docs/rule-shape.md`, cross-references where nothing is overridden
-belong in `statement` (and `conditions`), never `overrides`; the
-second reading must verify that every `override` edge states an
-actual override, saving, clarification, or deeming rather than
-borrowing another provision as a counterfactual yardstick.
 ### 50. Branch-specific qualifying provisos omitted when compressing subparagraphs
 
 When a multi-branch subsection or paragraph is summarized into one
@@ -999,3 +975,28 @@ do not apply, but `DIV-112-5.5` omitted edges to encoded ss. 112(3.01),
 the subsections in the stated range and compare them with encoded
 provisions and override targets; each encoded provision in range needs
 the corresponding edge.
+
+### 53. Hypothetical cross-reference encoded as an override edge
+
+A provision that borrows a time limit, threshold, or measure from
+another provision through a counterfactual or hypothetical
+cross-reference (`"if that subsection were read without reference
+to..."` / `"si ce paragraphe s’appliquait compte non tenu de..."`)
+is encoded with an `exception` override edge targeting the borrowed
+provision, even though the borrowing provision only measures its own
+deadline or rule and never displaces, limits, or modifies the
+referenced provision. Instance: Income Tax Act `s. 164(1)(b)`
+(`ITA-164-1` in `ita-administration`, Finding #373, fixed in PR
+#383), which fixes the taxpayer's written refund-application
+window using the period the Minister could assess `"if that
+subsection were read without reference to paragraph 152(4)(a)"`
+and carried an `exception` edge targeting `152(4)` when it never
+alters Ministerial assessment powers under `s. 152(4)`. Check: no
+complete mechanical form. Trigger accounting (`tools/accounting.py`)
+does not flag counterfactual cross-references, and `overridesResolve`
+passes whenever the cited target exists in the slice. Under
+`docs/rule-shape.md`, cross-references where nothing is overridden
+belong in `statement` (and `conditions`), never `overrides`; the
+second reading must verify that every `override` edge states an
+actual override, saving, clarification, or deeming rather than
+borrowing another provision as a counterfactual yardstick.
