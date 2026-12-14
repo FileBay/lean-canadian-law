@@ -4387,6 +4387,21 @@
             "provisions outside the closure",
             "versions after the pinned date"
           ]
+        },
+        {
+          "layer": "second-reading",
+          "who": "independent lawyer agent, OpenAI Codex (GPT-6; exact deployment version not surfaced)",
+          "date": "2026-12-14",
+          "sourceVersion": "Excise Tax Act (E-15), Justice Canada laws-lois-xml snapshot 855cdfc65207a6906c414e09a77d7f93267c5356, lims:pit-date 2026-10-29, English and French",
+          "scope": "All 23 rules and all eight fields against full EN/FR text of ss. 333-335; operative phrases, edge direction, definitions, and golden coverage; independent Layer 6 adjudication on ss. 335(8), (8.1).",
+          "found": "180 ok field verdicts; 4 contestable (statement and conditions on ETA-335-8 and ETA-335-8.1, bilingual scope divergence); 0 wrong or missing. Layer 6 leaves the English “over the name in writing” / French “au nom ou sous l’autorité” scope issue contestable. Gap calls: adult-person age threshold, mail equivalence, secure-account/Minister-specified procedures, and external s. 278.1 filing mechanism.",
+          "artifact": "verifications/eta-admin-service/openai-codex-2026-12-14.json and .md",
+          "notChecked": [
+            "case law",
+            "guidance divergence",
+            "provisions outside the closure",
+            "versions after the pinned date"
+          ]
         }
       ],
       "comparators": "not-applicable",
