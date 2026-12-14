@@ -83,8 +83,7 @@ you took before going further.
    edit generated files, and new machinery needs a proposal).
 2. ROADMAP.md (where your block sits and why).
 3. docs/rule-shape.md (the encoding contract; follow it exactly,
-   including its marked-gap conventions and its two known missing
-   rule kinds).
+   including its marked-gap conventions and the nine rule kinds).
 4. docs/rules-blocks.json (the block registry; find your block's
    entry, its scope, and its status).
 5. docs/design-plan.md and the Changelog entry of Dec 10, 2026
@@ -191,10 +190,10 @@ closure that the block itself defines.
   target is outside the block stays unencoded and says so; a
   provision only partly encoded says what is missing in its
   statement. Nothing is silently dropped.
-- If the block needs machinery the spec says does not exist
-  (the application-gate or saving rule kinds, a typed formula
-  field, structured thresholds), STOP. Do not improvise a
-  representation. Write the one-page proposal CONTRIBUTING.md
+- Use the existing `applicationGate` and `saving` rule kinds and
+  the typed `formula` and `amounts` fields where they apply.
+  If the block needs machinery the spec does not provide, STOP.
+  Write the one-page proposal CONTRIBUTING.md
   describes, post it as an issue, note it on your claim issue,
   and report to the human: the block is waiting on a machinery
   decision.
@@ -292,8 +291,21 @@ request:
    corrections by field, golden case results, the checker and
    kernel output lines from step 8, and the definition closure
    size with its named gaps.
-3. Put `Closes #<claim issue number>` in the pull request body
-   so the claim closes when the block lands.
+3. Check the handoff against current main. Compare the changed
+   files with the scope, regenerate the results JSON, and remove
+   unrelated section or registry changes. Copy the exact claim
+   number and hash. For a whole block use `Closes #N`. For an
+   approved split name the completed child and the unclaimed
+   siblings. Use `Claim issue: #N` and `Closes #N` unless the
+   recorded decision explicitly retains the parent. In that case
+   use `Claim issue: #N` and `References #N` with the decision link
+   and remaining scope. Never close a retained parent by accident.
+   Check GitHub for an existing PR on the branch before creating
+   one. Confirm the upstream PR URL, base main, head commit, draft
+   state and claim link. A pushed branch alone is unfinished.
+   If checks or evidence are missing, report the exact blocker.
+   After feedback, reply with the new commit, changed evidence
+   and any outstanding items on the existing PR.
 4. Report to the human: the pull request URL, the counts, the
    corrections the second reading made, and anything you marked
    as a gap. If the maintainers ask for changes, the second
