@@ -4162,20 +4162,39 @@
     },
     {
       "act": "Excise Tax Act (E-15)",
-      "claimIssue": null,
-      "claimedOn": null,
+      "claimIssue": 1095,
+      "claimedOn": "2026-12-14",
       "dependsOn": [
         "eta-import-goods"
       ],
-      "holder": null,
+      "holder": "evengrey",
       "id": "eta-admin-collection-liability",
       "landedOn": null,
-      "notes": "Remainder of eta-imports-admin after Steward's split on claim issue #883. Unclaimed.",
+      "notes": "52 rules (19 definition, 10 duty, 7 power, 6 permission, 3 applicationGate, 3 prohibition, 2 exemption, 2 saving) in CaLaw/Rules/EtaAdminCollectionLiability.lean (data in tools/rules_eta-admin-collection-liability.py, rendered results in results/eta-admin-collection-liability-rules.json): Excise Tax Act (E-15), Part IX, Division VIII, Subdivision E (ss. 321 to 325). 28 override edges (4 encoded, 24 unencoded), 35 definition links, 6 combination edge theorems, and 4 pre-drafting golden theorems in the slice, all by decide. No typed formulas (comparators, boundary, properties: not-applicable); the A - B transfer-liability formulas in s. 325(1)(d) and s. 325(5)(c)(ii) depend on open-ended fair market value and external tax-liability inputs and remain prose, while verbatim statutory periods and the age-18 threshold (9 entries) are carried in amounts. Design Plan v2: 66 prose conditions across 42 conditional rules kept as marked debt (10 unconditional rules carry none). Definition closure (27 terms): 6 definition rules encoded in-block (assessed period, assessment date, hearing date, judge in s. 322.1(1); property, transaction in s. 325(0.1)); 15 relied on by reference outside this block; 6 named gaps. Second reading (independent isolated same-family reader, Google Gemini): Round 1 on 52 rules (312 core fields): 301 ok, 1 wrong (ETA-324-1 statement omitted 'member of the body' restriction for tier (a) officers; fixed), 10 contestable (3 taken up across ETA-322-1 actor/statement and ETA-325-3 statement; 7 kept as defensible). Round 2 on 3 modified rules (18 core fields): 17 ok, 0 wrong, 1 contestable (unchanged optional ETA-324-1 overrides note). Accounting (tools/accounting.py): 52 rules, 5 unaccounted D1 items (all for s. 325(0.1) 'property' definition: 3 false positives in s. 321(2)-(4) where s. 325(0.1) is section-scoped to s. 325 only, plus 2 saving-clause rules ETA-325-1-S and ETA-325-4-S whose own operative text does not use 'property'; 0 trigger or number items). Statement hash: stmt-4f0fd5bf, from claim issue 1095.",
       "scope": "Part IX, Division VIII, Subdivision E (ss. 321-325): collection and the liability of directors and others. Split from eta-imports-admin per Steward's decision on claim issue #883",
-      "status": "unclaimed",
+      "status": "done",
       "title": "Administration: collection and liability",
-      "updated": "2026-12-13",
-      "verifications": []
+      "updated": "2026-12-14",
+      "verifications": [
+        {
+          "layer": "second-reading",
+          "who": "independent isolated lawyer sub-agent, same-family: Google Gemini (Antigravity, Gemini 4 Neon), the same model family as the drafter",
+          "date": "2026-12-14",
+          "sourceVersion": "Excise Tax Act (E-15), Justice Canada XML, lims:pit-date 2026-10-29, English and French",
+          "scope": "all 52 rules (312 core fields + amounts and defLinks) against full EN/FR text of ss. 321 to 325 and docs/rule-shape.md",
+          "found": "Round 1: 301 ok, 1 wrong (ETA-324-1 statement; fixed), 10 contestable (3 taken up, 7 kept). Round 2 on 3 modified rules (18 core fields): 17 ok, 0 wrong, 1 contestable.",
+          "artifact": "second-reading verdict report (2 rounds), summarized in the block pull request; not committed",
+          "notChecked": [
+            "case law",
+            "guidance divergence",
+            "provisions outside the closure",
+            "versions after the pinned date"
+          ]
+        }
+      ],
+      "comparators": "not-applicable",
+      "boundary": "not-applicable",
+      "properties": "not-applicable"
     },
     {
       "act": "Excise Tax Act (E-15)",
