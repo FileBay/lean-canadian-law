@@ -65,9 +65,9 @@
     "protocol": "semantica-binding/1",
     "semantic_id": "calaw-oas-7-3-floor",
     "project_id": "lean-canadian-law",
-    "project_revision": "ac31ac8",
-    "lean_module": "CaLaw.Rules.OasPensionEligibilityAmount",
-    "declaration": "rule_OASP_7_3",
+    "project_revision": "6d5088d",
+    "lean_module": "CaLaw.Semantics.Benefits",
+    "declaration": "fullPensionRatchet",
     "sources": [
       {
         "source_id": "laws-lois-xml:O-9:7",
@@ -95,13 +95,30 @@
     "assumptions": [
       "indexed is an input computed under s. 7(2); the CPI ratio and regulation-prescribed manner are not formalized."
     ],
-    "adapter_id": null,
-    "adapter": null,
-    "route": "A",
+    "adapter_id": "calaw-amount-expr-adapter",
+    "adapter": {
+      "adapter_id": "calaw-amount-expr-adapter",
+      "target_declaration": "fullPensionRatchet",
+      "encode_declaration": "CaLaw.Semantics.oasFloorReference",
+      "preserves": [
+        "exact rational value of the s. 7(3) no-decrease floor (the greater of the indexed amount and the previous amount), compared by amountEq (cross-multiplication)"
+      ],
+      "omits": [
+        "the s. 7(2) computation of the indexed amount (the CPI ratio and the regulation-prescribed manner are inputs to this binding, not computed by it)",
+        "s. 7(4) CPI-decrease carry-forward and baseline deeming",
+        "s. 7(5) age-75 increase",
+        "unit metadata (dollars carried by variable names only)"
+      ],
+      "restriction": "indexed and previous supplied (complete environment: the evaluator binds both variables the encoded formula reads, so lookupAmount's missing-variable-is-zero branch is never used); amounts well-formed (den > 0) for the rational reading",
+      "binder": "indexed previous : CaLaw.Rules.Amount",
+      "preserved_proposition": "(CaLaw.Rules.OasPensionEligibilityAmount.fullPensionRatchet indexed previous = CaLaw.Semantics.oasFloorReference indexed previous)",
+      "proof_theorem": "CaLaw.Semantics.fullPensionRatchet_eq_reference"
+    },
+    "route": "B",
     "dependencies": [
       "interp-oas-7-v1"
     ],
-    "expected_scope": "UNBOUND in this pilot: the named module and declaration do not exist in this repository at ac31ac8. The interpretation-level EN/FR equivalence is checked; no Lean correspondence is claimed."
+    "expected_scope": "Arithmetic correspondence of fullPensionRatchet (the evaluator of the encoded s. 7(3) rule, rule_OASP_7_3) to the independent s. 7(3) floor reference max(indexed, previous), for all Amount inputs. Nothing else: not the s. 7(2) CPI computation, not s. 7(4), not s. 7(5), not eligibility."
   },
   {
     "protocol": "semantica-binding/1",

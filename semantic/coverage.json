@@ -1,6 +1,6 @@
 {
   "schema": "calaw-semantic-coverage/1",
-  "project_revision": "ac31ac8",
+  "project_revision": "6d5088d",
   "semantica_freeze": "37958a6",
   "source_snapshot": "855cdfc",
   "denominators": {
@@ -14,17 +14,17 @@
     "registered_blocks": 3,
     "eligible_rules": 3,
     "binding_records": 3,
-    "targets_bound": 1,
-    "verified_at_declared_scope": 1,
+    "targets_bound": 2,
+    "verified_at_declared_scope": 2,
     "partial": 0,
     "refuted_rules": 0,
     "interpretation_level_verified": 2,
-    "unbound": 2,
+    "unbound": 1,
     "competing_interpretations_open": 1,
     "unresolved_dependencies": 5,
     "unsupported_route_attempts": 1,
     "stale": 0,
-    "not_checked_lean_side": 2
+    "not_checked_lean_side": 1
   },
   "blocks": [
     {
@@ -54,16 +54,16 @@
     {
       "block": "oas-pension",
       "in_registry": true,
-      "registry_status": "unclaimed",
-      "context": "registered in docs/rules-blocks.json as oas-pension (Part I, ss. 3-9); the spec's name oas-pension-eligibility-amount is not a block in this repository",
+      "registry_status": "done",
+      "context": "the block oas-pension-eligibility-amount holds 48 rules in CaLaw/Rules/OasPensionEligibilityAmount.lean and is status done in docs/rules-blocks.json; the pilot denominator is the 1 named target rule (s. 7(3)). At the pilot revision ac31ac8 the module did not exist and the registry listed the block as oas-pension, unclaimed; the rebind at 6d5088d binds the now-existing target.",
       "eligible_rules": 1,
       "binding_records": 1,
-      "targets_bound": 0,
-      "verified_at_declared_scope": 0,
+      "targets_bound": 1,
+      "verified_at_declared_scope": 1,
       "partial": 0,
       "refuted_rules": 0,
       "interpretation_level_verified": 1,
-      "unbound": 1,
+      "unbound": 0,
       "competing_interpretations_open": 0,
       "unresolved_dependencies": 1,
       "unresolved_detail": [
