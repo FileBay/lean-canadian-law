@@ -3735,7 +3735,40 @@
       "status": "done",
       "title": "Administration: returns, remittance and interest",
       "updated": "2026-12-13",
-      "verifications": [],
+      "verifications": [
+        {
+          "layer": "cross-family-judge",
+          "who": "independent lawyer agent — OpenAI Codex, gpt-6-luna",
+          "date": "2026-12-13",
+          "sourceVersion": "Excise Tax Act (E-15), Justice Canada XML snapshot 855cdfc65207a6906c414e09a77d7f93267c5356; English and French lims:pit-date 2026-10-29 (consolidation 2026-10-30)",
+          "scope": "22/22 rules; nine fields per rule; English and French provision text. French sections 279 and 280.1-280.3 read in full.",
+          "found": {
+            "byField": {
+              "statement": 9,
+              "conditions": 9,
+              "overrides": 3,
+              "defLinks": 1,
+              "amounts": 1
+            },
+            "classes": [
+              "editorial commentary embedded in statements",
+              "omitted statutory triggers or temporal limits in conditions",
+              "incomplete override wording",
+              "unrelated definition link",
+              "imprecise amount label"
+            ],
+            "contestedBilingualPoint": "A prior aggregate account escalated E-15 s. 280.3 English “paid” / French “versé”. This run and an isolated adjudication found no distinct trigger established by the packet; no prior item-level artifact is registered."
+          },
+          "artifact": "verifications/eta-admin-return-interest/openai-codex-gpt-6-luna-2026-12-13.json, verifications/eta-admin-return-interest/openai-codex-gpt-6-luna-2026-12-13.md, and verifications/eta-admin-return-interest/packets-2026-12-13.json",
+          "notChecked": [
+            "case law",
+            "guidance divergence",
+            "provisions outside the closure",
+            "versions after the pinned date"
+          ],
+          "statementHash": "stmt-4f0fd5bf"
+        }
+      ],
       "boundary": "suite-passing",
       "boundaryNote": "tests/boundary/BoundaryEtaAdminReturnInterest.lean: 10 decide theorems over both formula rules, passing lake env lean. The s. 280.1 lesser-of-12 month cap is discriminated (flip and shift). The s. 280(3) excess has no literal comparator; the floor is the golden theorem golden_fp5.",
       "comparators": "run-with-findings",
