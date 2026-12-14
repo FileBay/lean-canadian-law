@@ -37,7 +37,7 @@ There are 12 gap calls and 14 escalations. The escalations chiefly concern diffe
 - `tools/accounting.py`: 251 flags (227 D1, 18 T1, 1 T4, 5 N1). These fall within the false-positive classes already documented in the block’s registry notes; the N1 flags are fraction-matcher limitations, and the block has no accounting variables file.
 - `tools/comparators.py` EN+FR: 5 C1 flags, the documented nil/zero and French cap/floor phrasing false positives.
 - `tools/boundary.py`: generated 106 theorems over 50 formula rules. Four cap-discrimination gaps for ITA-96-6-A/B are disclosed in the attached report; existing golden/property theorems cover the cap points.
-- **Lean status:** the targeted Lean check for the generated boundary suite is queued behind an active Lake build in another worktree on the shared throttled slot. The full `lake build CaLaw` was submitted only once through the shim and has not returned yet. No compilation result is claimed in this summary.
+- **Lean status:** after the shared throttled slot became available, the single shim-submitted full `lake build CaLaw` and targeted Lean check completed without compiler diagnostics.
 
 ## Prior-run comparison
 

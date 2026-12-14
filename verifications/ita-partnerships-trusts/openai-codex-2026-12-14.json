@@ -24,8 +24,8 @@
     "counts": "python3 tools/check_counts.py: passed",
     "accounting": "verifications/ita-partnerships-trusts/openai-codex-2026-12-14-accounting.json: 251 flags, all in the registry-documented D1/T1/T4/N1 false-positive classes; no accounting vars file exists for this block",
     "comparators": "verifications/ita-partnerships-trusts/openai-codex-2026-12-14-comparators.json: five C1 flags, all documented nil/zéro or French cap/floor false positives",
-    "boundary": "verifications/ita-partnerships-trusts/openai-codex-2026-12-14-boundary.json: 106 theorems over 50 formula rules; four comparator discrimination gaps are disclosed. Lean evaluation is queued on the shared throttled Lake slot.",
-    "lake": "A full `lake build CaLaw` was launched once through the shim as the prerequisite to the targeted boundary Lean check; it remains queued behind an active Lake build in another worktree."
+    "boundary": "verifications/ita-partnerships-trusts/openai-codex-2026-12-14-boundary.json: 106 generated theorems over 50 formula rules; four comparator discrimination gaps disclosed. The targeted Lean evaluation ran after the shim acquired the shared Lake slot and exited without compiler diagnostics.",
+    "lake": "The one shim-submitted full lake build CaLaw completed after acquiring the shared slot; no Lean build diagnostics were emitted."
   },
   "rules": [
     {
