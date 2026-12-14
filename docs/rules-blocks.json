@@ -3767,6 +3767,56 @@
             "versions after the pinned date"
           ],
           "statementHash": "stmt-4f0fd5bf"
+        },
+        {
+          "layer": "second-reading",
+          "who": "independent lawyer agent — OpenAI Codex, gpt-6-luna",
+          "date": "2026-12-14",
+          "sourceVersion": "Excise Tax Act (E-15), Justice Canada XML snapshot 855cdfc65207a6906c414e09a77d7f93267c5356; English and French lims:pit-date 2026-10-29 (consolidation 2026-10-30)",
+          "scope": "22/22 rules; 176/176 judgments across kind, actor, statement, conditions, amounts, formula, overrides and defLinks; English and French provision text read for every rule.",
+          "found": {
+            "byField": {
+              "statement": {
+                "wrong": 9,
+                "contestable": 1
+              },
+              "conditions": {
+                "wrong": 1,
+                "missing": 9
+              },
+              "overrides": {
+                "wrong": 2,
+                "missing": 2
+              },
+              "defLinks": {
+                "wrong": 1
+              },
+              "amounts": {
+                "wrong": 1
+              },
+              "kind": {
+                "contestable": 1
+              }
+            },
+            "classes": [
+              "editorial commentary embedded in statements",
+              "omitted statutory triggers or temporal limits in conditions",
+              "incomplete override wording and missing exception edges",
+              "unrelated definition link",
+              "imprecise amount label",
+              "compound kind and bilingual trigger contestable points",
+              "new error-pattern 46: reviewer commentary embedded in the operative statement"
+            ],
+            "summary": "No rules changed. Two unresolved escalations concern s. 280.3: whether English “paid” includes French “versé” for extinguishment timing, and how one rule kind represents the compound non-application and deeming provision. An isolated same-runner rereading found the bilingual point unresolved; gpt-6.2-sol was unavailable. See raw record for quoted bases and disagreements. New statement-contamination pattern recorded as docs/error-patterns.md #46."
+          },
+          "artifact": "verifications/eta-admin-return-interest/openai-codex-gpt-6-luna-2026-12-14.json and verifications/eta-admin-return-interest/openai-codex-gpt-6-luna-2026-12-14.md and verifications/eta-admin-return-interest/packets-openai-codex-gpt-6-luna-2026-12-14.json",
+          "notChecked": [
+            "case law",
+            "guidance divergence",
+            "provisions outside the closure",
+            "versions after the pinned date"
+          ],
+          "statementHash": "stmt-4f0fd5bf"
         }
       ],
       "boundary": "suite-passing",
