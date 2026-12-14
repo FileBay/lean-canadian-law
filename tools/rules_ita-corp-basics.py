@@ -43,8 +43,8 @@ The Lift of claim #843 types the conditions of five rules
 (ITA-123-1, ITA-123.1-SURTAX, ITA-125-3.2, ITA-125-5B,
 ITA-125-8: 14 prose entries). ITA-123.4-1B stays prose
 because findings #222, #224 and #492 name it. The formulas
-and the override edges are not part of this lift: findings
-#232 and #478 stay open.
+and the other override edges are not part of this lift:
+finding #232 stays open (finding #478 is fixed on ITA-125-5B).
 
 Run: python3 tools/rules_ita-corp-basics.py
 Then: lake build CaLaw (the slice is imported by CaLaw.lean)
@@ -78,6 +78,9 @@ COMBOS = [
     ("ITA-125-5A", "125(2)", "notwithstanding"),
     ("ITA-125-5A", "125(3)", "notwithstanding"),
     ("ITA-125-5A", "125(4)", "notwithstanding"),
+    ("ITA-125-5B", "125(2)", "notwithstanding"),
+    ("ITA-125-5B", "125(3)", "notwithstanding"),
+    ("ITA-125-5B", "125(4)", "notwithstanding"),
     ("ITA-125-5.1", "125(2)", "notwithstanding"),
     ("ITA-125-5.1", "125(5)", "notwithstanding"),
     ("ITA-125-6.2", "this section", "notwithstanding"),
@@ -368,6 +371,10 @@ R("ITA-125-5B", "125(5)", "125", "definition", "the Act",
   "Special rules for business limit, paragraph (b): where a Canadian-controlled private corporation has a taxation year that is less than 51 weeks, its business limit for the year is that proportion of its business limit for the year determined without reference to this paragraph that the number of days in the year is of 365. The typed formula carries the proportion over the constant 365.",
   "where a Canadian-controlled private corporation has a taxation year that is less than 51 weeks, its business limit for the year is that proportion of its business limit for the year determined without reference to this paragraph that the number of days in the year is of 365",
   conditions=["The taxation year is less than 51 weeks"],
+  overrides=[O("notwithstanding", "125(2)", "Notwithstanding subsections (2), (3) and (4)",
+               "One quoted phrase carries the three edges to subsections (2), (3) and (4) from the shared s. 125(5) chapeau; the full note sits on this first edge."),
+             O("notwithstanding", "125(3)", "Notwithstanding subsections (2), (3) and (4)"),
+             O("notwithstanding", "125(4)", "Notwithstanding subsections (2), (3) and (4)")],
   formula={"mul": [{"var": "busLimit"}, {"rate": ["1/365", {"var": "days"}]}]},
   amounts=[["days in a full year", 365, 1]],
   defLinks=["ITA-125-7-CCPC", "ITA-125-2"]),
@@ -1329,8 +1336,8 @@ def render(rules, labels, definition_ids, path):
     lines.append("-- Lifted corporate conditions: ITA-123-1, "
                  "ITA-123.1-SURTAX, ITA-125-3.2, ITA-125-5B, ITA-125-8.")
     lines.append("-- ITA-123.4-1B stays prose (findings #222, #224, #492).")
-    lines.append("-- Formulas and override edges are unchanged "
-                 "(findings #232 and #478 stay open).")
+    lines.append("-- Formulas and other override edges are unchanged "
+                 "(finding #232 stays open; #478 fixed).")
     lines.append("import CaLaw.Rules")
     lines.append("")
     lines.append("set_option maxRecDepth 8192")
