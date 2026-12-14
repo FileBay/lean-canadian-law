@@ -3247,6 +3247,14 @@
             "provisions outside the closure",
             "versions after the pinned date"
           ]
+        },
+        {
+          "kind": "cross-family-judge",
+          "model": "google/gemini-4-neon",
+          "date": "2026-12-14",
+          "bilingual": true,
+          "report": "verifications/cpp-survivor-death-amounts/google-gemini-4-neon-2026-12-14.json",
+          "summary": "38 rules (31 all-ok, 7 with findings: 7 missing overrides on s. 51 deeming / ss. 46(3)-(6) exclusions, 0 wrong, 0 unclear; 5 Daoust diverge-shared-meaning catches)"
         }
       ],
       "comparators": "run-with-findings",
