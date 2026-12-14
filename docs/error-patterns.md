@@ -184,6 +184,20 @@ deeming was found on second reading. Check: trigger accounting
 counts deeming occurrences in the provision text against
 deeming edges (Layer 1, T1 family).
 
+## Accounting source selection
+
+### A nested label shadows the requested direct provision
+
+A document-order lookup selects a nested clause with the same
+label before the requested direct paragraph. In Income Tax Act
+section 39, the nested clause (B) under paragraph 39(1)(a) can
+shadow paragraph 39(1)(b). Instance: [finding #132](https://github.com/richardsondx/lean-canadian-law/issues/132)
+and its [independent determination](https://github.com/richardsondx/lean-canadian-law/issues/132#issuecomment-7607343380).
+Check: compare the selected element's full path with the rule's
+locator. Include an earlier nested match and a real unlabelled
+wrapper, such as the XML wrapper for the paragraphs of Employment Insurance Act
+section 77.1.
+
 ## Rules layer patterns (from stage 1, Canada Workers Benefit)
 
 ### 16. The dropped formula floor
@@ -270,7 +284,17 @@ sibling rule carrying the correct number masks the corrupted
 one. A number check that never reads the formula is not a
 check of the computation.
 
-### 22. Algebraic formulas missing the general statutory nil floor (ITA s. 257)
+### A named rational amount read as separate integers
+
+The number checker treats the numerator and denominator of a
+named amount as independent values. For example, `['half', 1, 2]`
+should account for the statutory fraction `1/2`; it should leave a
+separately unencoded `$2` flagged. Instance: [finding #127](https://github.com/richardsondx/lean-canadian-law/issues/127)
+and its [independent determination](https://github.com/richardsondx/lean-canadian-law/issues/127#issuecomment-7607478460).
+Check: exercise a correct fraction beside an unrelated integer, a
+wrong fraction, and the legacy scalar and list forms.
+
+### 22. Algebraic formulas missing the general statutory nil floor (ITA s. 257 / ETA s. 125)
 
 An algebraic formula lacking an express `"positive or negative"`
 (`"positif ou négatif"`) carve-out was encoded with unfloored
@@ -281,13 +305,18 @@ Unlike Pattern 16, these provisions write `"the amount determined
 by the formula ..."` without `"the amount, if any"` in the local
 subsection, so Layer 1 floor accounting (`T4` in
 `tools/accounting.py`) and checks that look only for local
-floor phrases miss them. Instance: eight formula rules in
+floor phrases miss them. Instances: (1) eight formula rules in
 `ita-registered-plans` (`ITA-146-8.92`, `ITA-146.3-6.3`,
 `ITA-146.2-9-C`, `ITA-146.6-5`, `ITA-146.6-12`, `ITA-204.2-1.2`,
 `ITA-207.01-1-EFA-A` outer and inner `D(ii)`, and
 `ITA-207.01-1-TPIB`; finding #223), where `ITA-207.01-1-EFA-A`
 evaluated to `-8,000` at all-zero inputs in
-`tests/boundary/BoundaryRegisteredPlans.lean`. Check: audit all
+`tests/boundary/BoundaryRegisteredPlans.lean`; (2) four formula
+rules in `eta-input-tax-credits` under Excise Tax Act s. 125
+(`ITC-123-BTC-A`, `ITC-123-BTC-B`, `ITC-177.1-LEVY`, and
+`ITC-201`; finding #238, fixed in PR #243), where
+`ITC-123-BTC-A` and `ITC-123-BTC-B` evaluated to `-100,010` in
+`tests/boundary/BoundaryEtaInputTaxCredits.lean`. Check: audit all
 `Expr.sub` nodes in typed formulas against the Act's general nil
 floor section and verify at zero/small inputs in the boundary
 suite (`tools/boundary.py`).
@@ -704,17 +733,21 @@ verify the current-nature, preceding-year, and s. 127 SR&ED limits.
 
 A provision's separate operative clauses are encoded as one rule
 with a combined actor or statement, merging distinct legal effects
-and the parties that bear them. Instance: Income Tax Act
+and the parties that bear them. Instances: Income Tax Act
 s. 218.3(2) (`ITA-218.3-2`, Finding #569, fixed in PR #577), where
 paragraph (a) deems a disposition by operation of law, paragraph
 (b) makes the non-resident investor liable for tax on the gain, and
 paragraph (c) imposes withholding, remittance, and reporting duties
 on the payer; the original single `duty` rule named both investor
-and payer. Check: no complete mechanical form. Second reading
-compares each operative clause and its actor in both official
-languages, then verifies that each distinct norm is represented
-by a separate rule with one operative statement and the proper
-actor under `docs/rule-shape.md`.
+and payer; and Bankruptcy and Insolvency Act s. 105(1)
+(`BIA-105-1`, Finding #540), where the official receiver's mandatory
+duty to chair the first meeting and decide disputes was merged with
+any creditor's permission to appeal, under one `power` rule attributed
+to the official receiver and quoting only the duty clause. Check: no
+complete mechanical form. Second reading compares each operative
+clause, actor, and modality in both official languages, then verifies
+that each distinct norm is represented by a separate rule with one
+operative statement and the proper actor under `docs/rule-shape.md`.
 
 ### 40. Bilingual property referents silently conflated across parallel limbs
 
@@ -833,7 +866,56 @@ required terms of an instrument/agreement (`"is to be paid"` /
 internal coherence with subsequent sentences (such as enforcement upon
 non-payment).
 
-### 48. Clause-specific triggers and subject-matter limits flattened
+### 48. Shared chapeau override edges omitted from a sibling branch rule
+
+When a multi-paragraph subsection opens with a shared chapeau
+stating an override (`"Notwithstanding ..."` / `"Malgré ..."`) and
+is split into separate rules per paragraph, the chapeau's override
+edges are attached only to the first branch rule and omitted from
+sibling branch rules whose `quote` begins inside their own
+paragraph. Instance: Income Tax Act `s. 125(5)` (`ITA-125-5A` and
+`ITA-125-5B` in `ita-corp-basics`, Finding #478, PR #491):
+`s. 125(5)` opens `"Notwithstanding subsections (2), (3) and (4),"`
+(`"Malgré les paragraphes (2), (3) et (4) :"`), governing both
+paragraph `(a)` (`ITA-125-5A`) and paragraph `(b)` (`ITA-125-5B`,
+short-taxation-year proration). `ITA-125-5A` carried all three
+`notwithstanding` edges targeting `125(2)`, `125(3)`, and `125(4)`,
+while `ITA-125-5B` had `overrides: []` even though a standalone
+CCPC with a short taxation year triggers `125(5)(b)` independently
+of `125(5)(a)`. Check: Layer 0 block checks validate only `overrides.words`
+substrings and `targetEncoded`, and Layer 1 trigger accounting (`T1` in
+`tools/accounting.py`) is not run automatically by block renderers and
+does not check that every listed target in a compound chapeau phrase
+has its own edge; cross-branch override audits and second readings
+must verify shared chapeau overrides on every split branch rule.
+
+### 49. Umbrella paraphrase mislabeling a mixed multi-limb branch and omitting a cross-referenced subclause
+
+A rule's `statement` summarizes an enumerated multi-subclause branch
+under a narrower umbrella phrase generalized from adjacent limbs,
+while dropping subclauses whose character differs—especially when a
+subclause pulls in its substance by cross-referencing an earlier
+clause rather than repeating the words inline. Instance: Income Tax
+Act s. 37(8)(a)(ii)(B) (`ITA-37-8` in `ita-sred`, Finding #374,
+PR #384), where `statement` described the proxy-method branch as
+`"the listed current expenditures, including"` salary or wages,
+materials, and 1/2 of certain lease expenditures—labeling the whole
+branch as `"current"` and omitting both subclause `37(8)(a)(ii)(B)(III)`
+(`"an expenditure described in subclause (A)(III)"` / `"une dépense
+visée à la subdivision (A)(III)"`, which incorporates capital
+expenditures for premises, facilities or equipment other than general
+purpose office equipment or furniture) and subclause
+`37(8)(a)(ii)(B)(II)` (directly undertaken Canadian SR&ED contract
+expenditures, also not limited to current nature). Check: no
+complete mechanical form. Trigger and number accounting check only
+whether the `1/2` fraction and deeming words appear, not whether an
+umbrella label in `statement` mischaracterizes mixed current and
+capital subclauses; second reading must dereference every
+cross-referenced subclause (`"described in subclause ..."` /
+`"visée à la subdivision ..."`) and verify every limb `(I)`–`(N)`
+individually against both official texts.
+
+### 50. Clause-specific triggers and subject-matter limits flattened
 
 A rule combines several statutory grounds but drops a trigger or scope
 limiter attached to only one ground, broadening when the consequence
