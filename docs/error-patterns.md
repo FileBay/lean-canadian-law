@@ -733,17 +733,21 @@ verify the current-nature, preceding-year, and s. 127 SR&ED limits.
 
 A provision's separate operative clauses are encoded as one rule
 with a combined actor or statement, merging distinct legal effects
-and the parties that bear them. Instance: Income Tax Act
+and the parties that bear them. Instances: Income Tax Act
 s. 218.3(2) (`ITA-218.3-2`, Finding #569, fixed in PR #577), where
 paragraph (a) deems a disposition by operation of law, paragraph
 (b) makes the non-resident investor liable for tax on the gain, and
 paragraph (c) imposes withholding, remittance, and reporting duties
 on the payer; the original single `duty` rule named both investor
-and payer. Check: no complete mechanical form. Second reading
-compares each operative clause and its actor in both official
-languages, then verifies that each distinct norm is represented
-by a separate rule with one operative statement and the proper
-actor under `docs/rule-shape.md`.
+and payer; and Bankruptcy and Insolvency Act s. 105(1)
+(`BIA-105-1`, Finding #540), where the official receiver's mandatory
+duty to chair the first meeting and decide disputes was merged with
+any creditor's permission to appeal, under one `power` rule attributed
+to the official receiver and quoting only the duty clause. Check: no
+complete mechanical form. Second reading compares each operative
+clause, actor, and modality in both official languages, then verifies
+that each distinct norm is represented by a separate rule with one
+operative statement and the proper actor under `docs/rule-shape.md`.
 
 ### 40. Bilingual property referents silently conflated across parallel limbs
 
@@ -885,7 +889,33 @@ does not check that every listed target in a compound chapeau phrase
 has its own edge; cross-branch override audits and second readings
 must verify shared chapeau overrides on every split branch rule.
 
-### 49. A bilingual statutory divergence omitted from a rule
+### 49. Umbrella paraphrase mislabeling a mixed multi-limb branch and omitting a cross-referenced subclause
+
+A rule's `statement` summarizes an enumerated multi-subclause branch
+under a narrower umbrella phrase generalized from adjacent limbs,
+while dropping subclauses whose character differs—especially when a
+subclause pulls in its substance by cross-referencing an earlier
+clause rather than repeating the words inline. Instance: Income Tax
+Act s. 37(8)(a)(ii)(B) (`ITA-37-8` in `ita-sred`, Finding #374,
+PR #384), where `statement` described the proxy-method branch as
+`"the listed current expenditures, including"` salary or wages,
+materials, and 1/2 of certain lease expenditures—labeling the whole
+branch as `"current"` and omitting both subclause `37(8)(a)(ii)(B)(III)`
+(`"an expenditure described in subclause (A)(III)"` / `"une dépense
+visée à la subdivision (A)(III)"`, which incorporates capital
+expenditures for premises, facilities or equipment other than general
+purpose office equipment or furniture) and subclause
+`37(8)(a)(ii)(B)(II)` (directly undertaken Canadian SR&ED contract
+expenditures, also not limited to current nature). Check: no
+complete mechanical form. Trigger and number accounting check only
+whether the `1/2` fraction and deeming words appear, not whether an
+umbrella label in `statement` mischaracterizes mixed current and
+capital subclauses; second reading must dereference every
+cross-referenced subclause (`"described in subclause ..."` /
+`"visée à la subdivision ..."`) and verify every limb `(I)`–`(N)`
+individually against both official texts.
+
+### 50. A bilingual statutory divergence omitted from a rule
 
 A rule recorded one language's operative threshold without recording
 that the other official language uses a distinct statutory term and
