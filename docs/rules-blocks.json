@@ -5329,6 +5329,21 @@
             "provisions outside ss. 313-320"
           ],
           "artifact": "verifications/eta-admin-collection-core/claude-fable-5-2-2026-12-15.md"
+        },
+        {
+          "layer": "cross-family-judge",
+          "who": "independent cross-family lawyer judge: OpenAI Codex (GPT-6 Luna)",
+          "date": "2026-12-15",
+          "sourceVersion": "Excise Tax Act (E-15), E-15.xml (English and French), lims:pit-date 2026-10-29, src-data/laws-lois-xml",
+          "scope": "48 of 48 rules, 384 of 384 fields; English and French pass; field-by-field review and Layer 6 adjudication of prior disagreements",
+          "found": "20 non-ok field calls: overrides 3 wrong/1 contestable; kind 2 wrong/3 contestable; actor 1 wrong/4 contestable; statement 1 wrong/1 contestable; conditions 2 wrong/1 missing; defLinks 1 missing. One s. 320(1) local-definition gap call; one unresolved s. 316(8) EN/FR scope escalation. 23 status disagreements with prior Claude run recorded; adjudications in raw artifact.",
+          "notChecked": [
+            "case law",
+            "guidance divergence",
+            "provisions outside the closure",
+            "versions after the pinned date"
+          ],
+          "artifact": "verifications/eta-admin-collection-core/openai-codex-gpt-6-luna-2026-12-15.json"
         }
       ],
       "comparators": "run-flagged",
