@@ -975,3 +975,13 @@ do not apply, but `DIV-112-5.5` omitted edges to encoded ss. 112(3.01),
 the subsections in the stated range and compare them with encoded
 provisions and override targets; each encoded provision in range needs
 the corresponding edge.
+
+### 53. Composite chapeau edge omitted for a named external target
+
+An override phrase names several targets, but the rule records edges only
+for some of them because one target is outside the encoded block. Instance:
+Income Tax Act s. 112(2.4) bars deductions under ss. 112(1), 112(2), and
+138(6), but `DIV-112-2.4` omitted the `.exception` edge to 138(6) (Finding
+#202, fixed in PR #203). Check: enumerate every provision named by a
+composite exception or override phrase and record an edge for each target;
+mark targets outside the slice `targetEncoded := false`.
