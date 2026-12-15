@@ -1231,3 +1231,20 @@ missing second deeming occurrence, which has no edge at all. Check: for each
 edge split from a paired or multi-branch deeming clause, retain the shared
 operative predicate as well as that branch's target and scope; each distinct
 branch edge must carry the operation it encodes.
+
+### 74. A bilingual timing test omits a distinct reference point in one version
+
+A rule records the timing condition from one official-language version but
+does not identify that the parallel version measures the same event at a
+different reference point, leaving a boundary case invisible in the bilingual
+statement. Instance: Old Age Security Act s. 8(2), `OASPAY-8-2` (Finding #949,
+fix claim #1179): English requires age 65 to have been attained before the day
+the application was received, while French says the person has already
+attained 65 at receipt (`"a déjà atteint l’âge de soixante-cinq ans au moment
+de la réception de la demande"`). Receipt on the 65th birthday after the
+birthday has occurred is outside the English test but may fall within the
+French wording; the fix records the difference without deciding shared legal
+meaning. Check: compare timing reference points in both official texts for
+each bilingual condition, test the boundary event where their reference
+points differ, and record the text and unresolved legal meaning in the rule's
+statement and affected condition.
