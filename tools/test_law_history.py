@@ -6,9 +6,9 @@ from generate import historical_difference, repeal_only
 from law_history import ROOT, PIN, changes, parse
 
 
-def pair(body, status="", date="2026-10-01"):
+def pair(body, status="", date="2026-10-01", schedules=""):
     xml = f"""<Statute xmlns:lims="http://justice.gc.ca/lims" in-force="yes"
-      lims:current-date="{date}">{status}<Body>{body}</Body></Statute>"""
+      lims:current-date="{date}">{status}<Body>{body}</Body>{schedules}</Statute>"""
     return {lang: parse(xml.encode(), lang) for lang in ("en", "fr")}
 
 
@@ -32,6 +32,17 @@ class HistoryTests(unittest.TestCase):
         after["fr"] = pair(text, date="2026-11-01")["fr"]
         self.assertIn("language-mismatch", changes(before, after, {"1"}))
         self.assertEqual(changes(before, {}, {"1"}), ["source-missing"])
+
+    def test_missing_schedule_requires_review(self):
+        missing = pair("")
+        present = pair("", schedules="<Schedule><Text>Rate</Text></Schedule>")
+        scope = {"Sch. V"}
+        self.assertEqual(changes(present, present, scope), [])
+        self.assertEqual(changes(missing, missing, scope),
+                         ["en:check-Sch. V", "fr:check-Sch. V"])
+        candidate = present | {"fr": missing["fr"]}
+        self.assertEqual(changes(present, candidate, scope),
+                         ["fr:check-Sch. V", "fr:schedule-0"])
 
     def test_release(self):
         data = json.loads((ROOT / "results/law-history.json").read_text())

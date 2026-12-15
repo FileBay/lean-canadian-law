@@ -917,7 +917,7 @@ for (const entry of history.split("@@").slice(1)) {
 }
 const people = new Map();
 const person = (login, avatar) => {
-  if (!people.has(login)) people.set(login, { login, avatar: avatar || `https://github.com/${login}.png`, landed: { mergedPrs: [], blocksWritten: [], checksRun: [], rulesWritten: 0 }, waiting: { claims: [], openPrs: [] } });
+  if (!people.has(login)) people.set(login, { login, avatar: avatar || `https://github.com/${login}.png`, landed: { commits: 0, mergedPrs: [], blocksWritten: [], checksRun: [], rulesWritten: 0 }, waiting: { claims: [], openPrs: [] } });
   return people.get(login);
 };
 for (const p of allMerged) {
@@ -949,6 +949,15 @@ for (const b of blocks) {
   if (!w.landed.blocksWritten.includes(b.id)) { w.landed.blocksWritten.push(b.id); w.landed.rulesWritten += b.rules || 0; if (!w.landed.mergedPrs.some(p => p.kind === "rules" && p.block === b.id)) w.landed.registryBlocks = [...(w.landed.registryBlocks || []), { id: b.id, title: b.title, rules: b.rules ?? null }]; }
 }
 
+// Pin pagination to the same main checkout as the registry. GitHub resolves
+// author identities across email aliases. Never credit the merge operator.
+const revision = execFileSync("git", ["rev-parse", "HEAD"], { cwd: root, encoding: "utf8" }).trim();
+const commitHistory = await getAll(`https://api.github.com/repos/${OWNER}/${REPO}/commits?sha=${revision}&per_page=100`);
+if (!commitHistory.length) throw new Error("Missing commit history for " + revision);
+for (const { author, parents } of commitHistory) {
+  if (parents.length > 1 || !author?.login || author.type === "Bot" || author.login.endsWith("[bot]")) continue;
+  person(author.login, author.avatar_url).landed.commits++;
+}
 const contributors = [...people.values()].sort((a, b) => a.login.localeCompare(b.login));
 
 // --- findings, from the Finding issues: open waits for validation,
