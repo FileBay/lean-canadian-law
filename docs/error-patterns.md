@@ -1160,7 +1160,64 @@ with the express counterfactual baseline in the official provision;
 retain whether prior amounts were paid to or applied for the person's
 liability.
 
-### 69. Non-arm's-length payer narrowed to a related person
+### 69. A referring CPP or EI collection provision loses its collection filter
+
+A rule that stays the exercise of rights under a provision referring to
+ITA 224(1.2) described the CPP or EI branch as covering any such referring
+provision, without preserving that the provision must provide for collection
+of the enumerated contribution or premium classes and related interest,
+penalties or other amounts. Instance: Bankruptcy and Insolvency Act
+s. 69.1(1)(c), `BIA-69.1-1-c` (Finding #282), which also replaced the
+statutory “in respect of the insolvent person” with “against an insolvent
+person”. Check every CPP/EI cross-reference in a BIA collection stay against
+the full statutory predicate: the referring provision, collection function,
+specified contribution or premium class, related amounts, and the “in respect
+of” nexus to the insolvent person who is a tax debtor under that provision.
+
+### 70. Enumerated deeming substitutions left without individual edges
+
+A provision with one deeming directive in each listed paragraph
+or subparagraph carried an edge for only one directive, leaving
+the remaining substitutions unrepresented. Instance: Excise Tax
+Act s. 167.11(4), where the draft encoded paragraph (a) but omitted
+paragraph (b) and subparagraphs (c)(i)–(vi), each of which makes
+a distinct substitution. Check: compare the count and targets of
+every `shall be read as` / `vaut mention de` directive in the
+provision against its individual deeming edges; the second reading
+checks that each edge quotes the corresponding substitution.
+
+
+### 71. An unguarded formula omits statutory preconditions or caps
+
+A typed formula was encoded without the statutory conditions that
+authorize its use, including a cap whose excess triggers a separate
+nil result. Instance: Income Tax Act s. 125(3), `ITA-125-3`, whose
+`$500,000 × pct` formula lacked the requirement that associated CCPCs
+file the prescribed-form agreement and the condition that total
+assigned percentages not exceed 100%; paragraph (b) makes the amount
+nil in any other case. Check: the second reading compares each typed
+formula with the complete provision and confirms that every statutory
+precondition and cap/cliff is represented in `conditions` or named as
+an unencoded limitation in the statement.
+
+
+### 72. A formula rule loses gates inherited from its parent chapeau
+
+A nested formula rule was stated for a broad class while its
+`conditions` omitted both the parent subsection's temporal scope and
+the paragraph's cumulative eligibility gates. Instance: Income Tax
+Act s. 129(5)(a)(ii), `DIV-129-5A-II` (Finding #406): the NERDTOH
+formula was stated as a transitional split “for CCPCs,” omitting the
+first taxation year to which the s. 129(4) ERDTOH definition applies,
+continuous CCPC status throughout that year and the preceding year,
+and the exclusion for a s. 89(11) election in either year. Check: for
+each nested formula rule, compare its effective scope against the
+complete parent chapeau and branch in both official languages; record
+inherited time limits, status tests, and election carve-outs in the
+conditions. No complete mechanical form.
+
+
+### 73. Non-arm's-length payer narrowed to a related person
 
 A rule paraphrase replaced a payer class based on factual
 non-arm's-length dealing with the narrower related-person
