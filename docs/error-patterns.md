@@ -1032,3 +1032,49 @@ service's ticket or voucher specifies the continuous journey's origin
 stopover condition cannot trigger the negotiation branch. Check a journey
 with a specified origin and a different place of negotiation. Reviewed
 fix: #673.
+
+### 64. A subject-to limitation embedded in a deeming omitted as an edge
+
+A provision recorded a deeming but omitted the separate `subjectTo` relation
+that limits the deemed treatment by another encoded provision. Instance:
+Income Tax Act s. 125.1(5)(b) deems electricity generation and steam
+production to be manufacturing or processing subject to paragraph (l) of
+the definition in subsection (3); `ITA-125.1-5` had the deeming edge but no
+edge to encoded subsection `125.1(3)` (Finding #424). Check every
+“subject to” or “sous réserve de” phrase in a rule's operative text for its
+matching `subjectTo` edge and target, including when nested in a deeming
+clause.
+
+### 65. Subparagraph rules detached from an anaphoric scope in their chapeau
+
+A rule split out for an enumerated subparagraph was written as a
+standalone norm without carrying forward the antecedent that limits
+the chapeau's exception to a specifically identified class. The
+result makes the exception apply to the whole parent paragraph or
+to all property meeting the subparagraph's description. Instance:
+Bankruptcy and Insolvency Act s. 67(1)(c), Finding #392,
+`BIA-67-1-c-i` and `BIA-67-1-c-ii`: French `la partie de ces
+remboursements` ties both exclusions to the bankrupt's specified
+Income Tax Act refund, while the original child rules respectively
+referred to paragraph (c) property generally and to any FOAEAA-
+garnishable money payable under a summons. Check: no complete
+mechanical form; when rules are split by subparagraph, read each
+child with its complete chapeau in both official languages and
+carry any anaphoric antecedent or other scope limit into the child
+rule's statement and conditions.
+
+### 66. Conditions import a neighbouring exception and omit an in-provision extent limit
+
+A rule's conditions included an exception found only in a neighbouring
+subsection, while omitting the statute's own limits on a formula variable.
+Instance: Income Tax Act s. 245(5.1), `ITA-245-5-1`: its conditions
+incorrectly said the s. 245(5.2) reasonable-reliance exception did not
+apply, and omitted both limits on variable C (the penalty must relate to
+the transaction or a series including it, and must not already have
+reduced a prior-year s. 245(5.1) penalty). The exception is already
+encoded on `ITA-245-5-2`; the limits appear in s. 245(5.1) itself.
+Check: compare every condition with the text of its own provision; keep
+cross-subsection exceptions on the provision that states them, and
+account for each statutory "to the extent that" qualification and
+non-duplication limit in the conditions or an equally explicit operative
+statement.
