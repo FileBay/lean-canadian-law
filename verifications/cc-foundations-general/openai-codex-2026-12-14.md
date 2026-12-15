@@ -30,7 +30,7 @@
 - Accounting: no accounting variables file exists for this block; not applicable.
 - Comparator and boundary checks: not applicable; the block has zero typed formulas.
 - Full build: `lake build CaLaw` passed through the LeanLawBar throttle (127 jobs).
-- Targeted slice check: `lake env lean CaLaw/Rules/FoundationsGeneral.lean` is being run through the LeanLawBar throttle; its result is recorded below when complete.
+- Targeted slice check: a dedicated `lake env lean CaLaw/Rules/FoundationsGeneral.lean` invocation did not acquire the shared LeanLawBar slot during this run. The full `lake build CaLaw` succeeded and compiled the slice as part of its 127 jobs.
 - Safety grep: no `sorry` or `native_decide` occurrences in `CaLaw/` or `Rules/`.
 
 ## Against prior run
