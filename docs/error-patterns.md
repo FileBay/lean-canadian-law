@@ -998,3 +998,21 @@ Income Tax Act s. 112(2.4) bars deductions under ss. 112(1), 112(2), and
 composite exception or override phrase and record an edge for each target;
 mark targets outside the slice `targetEncoded := false`.
 
+### 55. Subparagraph rules detached from an anaphoric scope in their chapeau
+
+A rule split out for an enumerated subparagraph was written as a
+standalone norm without carrying forward the antecedent that limits
+the chapeau's exception to a specifically identified class. The
+result makes the exception apply to the whole parent paragraph or
+to all property meeting the subparagraph's description. Instance:
+Bankruptcy and Insolvency Act s. 67(1)(c), Finding #392,
+`BIA-67-1-c-i` and `BIA-67-1-c-ii`: French `la partie de ces
+remboursements` ties both exclusions to the bankrupt's specified
+Income Tax Act refund, while the original child rules respectively
+referred to paragraph (c) property generally and to any FOAEAA-
+garnishable money payable under a summons. Check: no complete
+mechanical form; when rules are split by subparagraph, read each
+child with its complete chapeau in both official languages and
+carry any anaphoric antecedent or other scope limit into the child
+rule's statement and conditions.
+
