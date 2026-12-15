@@ -975,3 +975,15 @@ do not apply, but `DIV-112-5.5` omitted edges to encoded ss. 112(3.01),
 the subsections in the stated range and compare them with encoded
 provisions and override targets; each encoded provision in range needs
 the corresponding edge.
+
+### 53. Negated exceed phrases classified as excess bases
+
+The comparator matched `exceed $A` inside negated ceiling phrases and
+classified a cap as an excess-base rule. Instance: Income Tax Act
+ss. 118.2(2)(b.1) and 118.2(2)(l.5) say expenses "do not exceed"
+$10,000 and "does not exceed" $2,000; Employment Insurance Act
+ss. 96(8.9), (8.93), and (8.96) say refunds "shall not exceed"
+$1,000 (Finding #190, fixed in PR #198). Check: comparator accounting
+must recognize `not (to )? exceed $A` as a cap and exclude the same
+negated phrase from the `excess-base` match, while preserving positive
+"exceed" matches.
