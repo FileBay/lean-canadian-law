@@ -1011,6 +1011,19 @@ named in the deeming provision's scope with the rule's override
 targets; the second reader checks this against the statutory text.
 
 
+## Statutory rate versions
+
+### F-1194. A formula retains a threshold from the previous statutory version
+
+A statutory amendment can change a branch selector and the constants in
+the resulting formulas while leaving the provision numbers intact.
+Finding #1194 affected the first three insufficient-rate cases in Canada
+Pension Plan s. 113.1(11.07)–(11.09). Check quotes, conditions, amounts,
+formula literals and property statements against the same pinned
+consolidation. Include an input whose selected branch changes between
+the old and new thresholds. Check separately dated schedules in their own
+effective-date scope.
+
 ## Statutory quote scope
 
 ### 63. A neighboring subsection masks a mismatched override quote
