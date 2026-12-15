@@ -16,18 +16,8 @@
 #     never as REFUTED);
 #   - no binding is REFUTED.
 #
-# How the job result is decided: the action's check exits 1 on
-# REFUTED and 2 on an error state (INSUFFICIENT, UNSUPPORTED),
-# and one knowingly unbound binding (Criminal Code s. 222: its
-# target declaration does not exist yet) lands in an error state
-# on every run today. So the action step runs with
-# continue-on-error, and tools/semantic_ci_verdict.py reads the
-# check JSON and applies the policy: REFUTED fails as a broken
-# meaning proof; a bound binding that fails to verify fails as
-# an ERROR, reported as an error and never as a refutation; the
-# recorded unbound binding is reported and does not fail the job
-# while it stays unbound.
-#
+# Always summarize the JSON, including failures. Both the action and the
+# verdict must succeed. Missing or duplicate required results fail the job.
 # A fresh checkout carries no stored envelopes under
 # semantic/envelopes/, so `semantica check --changed` verifies
 # every binding in full on every run; nothing is skipped as
@@ -49,12 +39,26 @@ on:
   push:
     paths:
       - "CaLaw/Rules/**"
+      - "CaLaw/Rules.lean"
+      - "CaLawSemantics.lean"
+      - "tools/semantic_ci_verdict.py"
+      - "tests/test_semantic_ci_verdict.py"
+      - "semantica.toml"
+      - "lean-toolchain"
+      - "lakefile.toml"
       - "CaLaw/Semantics/**"
       - "semantic/**"
       - ".github/workflows/semantic-checks.yml"
   pull_request:
     paths:
       - "CaLaw/Rules/**"
+      - "CaLaw/Rules.lean"
+      - "CaLawSemantics.lean"
+      - "tools/semantic_ci_verdict.py"
+      - "tests/test_semantic_ci_verdict.py"
+      - "semantica.toml"
+      - "lean-toolchain"
+      - "lakefile.toml"
       - "CaLaw/Semantics/**"
       - "semantic/**"
       - ".github/workflows/semantic-checks.yml"
@@ -66,13 +70,14 @@ jobs:
     timeout-minutes: 60
     steps:
       - uses: actions/checkout@v4
+      - name: Test verdict policy
+        run: python3 -m unittest discover -s tests -p test_semantic_ci_verdict.py
       - name: Build the library and the semantics library
         uses: leanprover/lean-action@v1
         with:
           build-args: "CaLaw CaLawSemantics"
       - name: Semantica binding checks
         id: semantica
-        continue-on-error: true
         uses: richardsondx/semantica/.github/actions/semantica-check@8b25b04ff58705045480408d93278ff66557d966
         with:
           semantica-ref: "8b25b04ff58705045480408d93278ff66557d966"
