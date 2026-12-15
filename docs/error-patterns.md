@@ -1144,7 +1144,22 @@ complete mechanical form; read each condition against its own
 disjunct in both official languages, and ensure it does not narrow
 another branch unless the text carries it across the disjunction.
 
-### 68. A counterfactual rebate baseline and payment-application trigger omitted
+### 68. A formula rule loses gates inherited from its parent chapeau
+
+A nested formula rule was stated for a broad class while its
+`conditions` omitted both the parent subsection's temporal scope and
+the paragraph's cumulative eligibility gates. Instance: Income Tax
+Act s. 129(5)(a)(ii), `DIV-129-5A-II` (Finding #406): the NERDTOH
+formula was stated as a transitional split “for CCPCs,” omitting the
+first taxation year to which the s. 129(4) ERDTOH definition applies,
+continuous CCPC status throughout that year and the preceding year,
+and the exclusion for a s. 89(11) election in either year. Check: for
+each nested formula rule, compare its effective scope against the
+complete parent chapeau and branch in both official languages; record
+inherited time limits, status tests, and election carve-outs in the
+conditions. No complete mechanical form.
+
+### 69. A counterfactual rebate baseline and payment-application trigger omitted
 
 A rule summarized repayment of an excess rebate without preserving
 that the earlier rebate must have included the amount and been paid to,

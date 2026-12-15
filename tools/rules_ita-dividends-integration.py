@@ -2622,8 +2622,13 @@ DATA += [
     ),
     rule(
         "DIV-129-5A-II", "129", "129(5)(a)(ii)", "definition", "the Act",
-        "2019 transitional RDTOH split for CCPCs: the corporation's preceding-year-end NERDTOH is deemed to be A - B (floored at nil by s. 257), where A is the clause (a)(i)(A) net prior RDTOH and B is the clause (a)(i)(B) GRIP-derived amount 38 1/3% × (prior GRIP minus net prior eligible dividends paid).",
+        "2019 transitional RDTOH split for a corporation that was a CCPC throughout its first taxation year to which ERDTOH applies and its preceding taxation year, with no s. 89(11) election applying in either year: its preceding-year-end NERDTOH is deemed to be A - B (floored at nil by s. 257), where A is the clause (a)(i)(A) net prior RDTOH and B is the clause (a)(i)(B) GRIP-derived amount 38 1/3% × (prior GRIP minus net prior eligible dividends paid).",
         "the corporation’s non-eligible refundable dividend tax on hand at the end of its preceding taxation year is deemed to be the amount determined by the formula",
+        conditions=[
+            "applies to the corporation's first taxation year in respect of which the s. 129(4) ERDTOH definition applies",
+            "corporation is a CCPC throughout both that taxation year and its preceding taxation year",
+            "not a corporation in respect of which an election under subsection 89(11) applies to the taxation year or the preceding taxation year (otherwise s. 129(5)(b) governs)",
+        ],
         overrides=[
             ov("deeming", "129(4)", "is deemed to be the amount determined by the formula", "sets opening 2019 transitional NERDTOH balance for CCPCs"),
         ],
@@ -3272,6 +3277,7 @@ ITA_DIV_COND = {
     'DIV-129-2.1': ('fact', 'dividendRefundPaidOrAppliedToLiability'),
     'DIV-129-2.2B': ('and', ('fact', 'interestPaidOrAppliedUnderS129_2_1'), ('fact', 'dividendRefundSubsequentlyDeterminedLower')),
     'DIV-129-4.1': ('and', ('and', ('fact', 'hasPartIVTaxPayableForYear'), ('fact', 'claimedLossesUnderS186_1cOrD')), ('fact', 'wouldHaveBothErdtohParaAAndNerdtohParaBAbsentS186_1cOrD')),
+    'DIV-129-5A-II': ('and', ('and', ('fact', 'corporationInFirstTaxYearToWhichS129_4ErdtohApplies'), ('fact', 'ccpcThroughoutS129_5FirstAndPrecedingTaxYears')), ('not', ('fact', 's89_11ElectionAppliesInS129_5TaxYearOrPrecedingYear'))),
     'DIV-129-5.1': ('and', ('and', ('fact', 'isPredecessorCorpInS87_1Amalgamation'), ('fact', 'hasRdtohAtEndOfS87_2aYear')), ('fact', 'newCorpFirstYearSubjectToS129_4Erdtoh')),
     'DIV-129-6A': ('and', ('fact', 'associatedInTaxationYearCommencingAfter1972'), ('fact', 'amountWouldOtherwiseBeCanadianPropertyIncome')),
     'DIV-186.1-EXEMPT': ('or', ('fact', 'corpWasBankruptAtAnyTimeInYear'), ('fact', 'corpWasEnumeratedFinancialOrPrescribedInstitutionThroughoutYear')),
@@ -3594,6 +3600,10 @@ ITA_DIV_COND_THEOREMS = [
     ('cond_div_129_4_1_neg_1', 'evalRuleItaDivCond rule_DIV_129_4_1 { facts := [.hasPartIVTaxPayableForYear, .claimedLossesUnderS186_1cOrD] } = false'),
     ('cond_div_129_5_1_pos_1', 'evalRuleItaDivCond rule_DIV_129_5_1 { facts := [.isPredecessorCorpInS87_1Amalgamation, .hasRdtohAtEndOfS87_2aYear, .newCorpFirstYearSubjectToS129_4Erdtoh] } = true'),
     ('cond_div_129_5_1_neg_1', 'evalRuleItaDivCond rule_DIV_129_5_1 { facts := [.isPredecessorCorpInS87_1Amalgamation, .hasRdtohAtEndOfS87_2aYear] } = false'),
+    ('cond_div_129_5a_ii_pos_1', 'evalRuleItaDivCond rule_DIV_129_5A_II { facts := [.corporationInFirstTaxYearToWhichS129_4ErdtohApplies, .ccpcThroughoutS129_5FirstAndPrecedingTaxYears] } = true'),
+    ('cond_div_129_5a_ii_neg_1', 'evalRuleItaDivCond rule_DIV_129_5A_II { facts := [.ccpcThroughoutS129_5FirstAndPrecedingTaxYears] } = false'),
+    ('cond_div_129_5a_ii_neg_2', 'evalRuleItaDivCond rule_DIV_129_5A_II { facts := [.corporationInFirstTaxYearToWhichS129_4ErdtohApplies] } = false'),
+    ('cond_div_129_5a_ii_neg_3', 'evalRuleItaDivCond rule_DIV_129_5A_II { facts := [.corporationInFirstTaxYearToWhichS129_4ErdtohApplies, .ccpcThroughoutS129_5FirstAndPrecedingTaxYears, .s89_11ElectionAppliesInS129_5TaxYearOrPrecedingYear] } = false'),
     ('cond_div_129_6a_pos_1', 'evalRuleItaDivCond rule_DIV_129_6A { facts := [.associatedInTaxationYearCommencingAfter1972, .amountWouldOtherwiseBeCanadianPropertyIncome] } = true'),
     ('cond_div_129_6a_neg_1', 'evalRuleItaDivCond rule_DIV_129_6A { facts := [.associatedInTaxationYearCommencingAfter1972] } = false'),
     ('cond_div_186_1_exempt_pos_1', 'evalRuleItaDivCond rule_DIV_186_1_EXEMPT { facts := [.corpWasBankruptAtAnyTimeInYear] } = true'),
