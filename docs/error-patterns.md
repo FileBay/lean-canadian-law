@@ -1010,3 +1010,9 @@ only the edge to s. 112(2.2), omitting encoded
 named in the deeming provision's scope with the rule's override
 targets; the second reader checks this against the statutory text.
 
+
+## Published board counts
+
+### 56. Unclaimed sizing estimates counted as written rules
+
+An unclaimed block without an exported rules file may still mention an estimated rule count in its registry notes. Counting that number as written rules falsely labels the block as ready for checks. Prefer the actual exported list. With no export on an unclaimed row, count zero. Keep the legacy fallback for completed records. Regression cases exercise both an estimate-only row and an unclaimed row with a real export. Source: confirmed finding #1142.
