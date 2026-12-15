@@ -16,6 +16,7 @@
 
 - **Rules judged:** 22 of 22
 - **Fields judged:** 176 (8 per rule)
+- **Statutory intersection:** none identified with the CBCA or provincial Securities Acts.
 - **Method:** independent field-by-field English and French review using the rule records, the full text of EIA ss.144–152, definition closure, override neighbourhood, goldens, and error-pattern library. Packet: [openai-codex-2026-12-14-packets.json](openai-codex-2026-12-14-packets.json).
 
 ## Findings
