@@ -43,6 +43,8 @@ Three findings are wrong, 50 fields are missing statutory conditions, amounts, s
 
 English and French meanings aligned for the other 74 rules. Three provisions have unresolved text differences: s. 55(1) application timing, s. 55.3(1) incapacity intent, and s. 55.3(2) application/timing language. The readings and effects are recorded in the raw file as escalations.
 
+**Corporate/securities intersection:** none identified; the CPP provisions reviewed do not engage the CBCA or provincial Securities Acts.
+
 ## Disagreements with the prior run
 
 Compared with Google Gemini 4 Neon’s 2026-12-13 cross-family run, this review has 27 field-level verdict disagreements. Each is preserved below with the current disposition.
