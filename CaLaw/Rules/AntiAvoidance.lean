@@ -1097,7 +1097,8 @@ def d (n : Int) : Amount := Amount.ofInt n
 /-- A rule's formula, or zero where the rule does not compute. -/
 def ruleFormula (r : Rule) : Expr := r.formula.getD (Expr.lit (d 0))
 
-/-- The s. 245(5.1) GAAR penalty: (A + B) x 25% - C. -/
+/-- The s. 245(5.1) GAAR penalty: max(0, (A + B) x 25% - C),
+    applying the general nil floor in section 257. -/
 def gaarPenalty (a b c : Amount) : Amount :=
   evalExpr [("a", a), ("b", b), ("c", c)] (ruleFormula rule_ITA_245_5_1)
 
