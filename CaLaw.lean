@@ -3,6 +3,7 @@ import CaLaw.Index
 import CaLaw.Constitution
 import CaLaw.Rules
 import CaLaw.Rules.CanadaWorkersBenefit
+import CaLaw.Rules.CanadaWorkersBenefitAdvances
 import CaLaw.Rules.CanadaChildBenefit
 import CaLaw.Rules.NonRefundableCredits
 import CaLaw.Rules.NonRefundableCreditsProperties
