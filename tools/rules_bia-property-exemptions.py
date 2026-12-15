@@ -2712,13 +2712,52 @@ DATA += [
        E("subjectTo", "87(2)(b)", "to the extent provided in subsection "
          "87(2)")]),
     R("BIA-86-3", "86(3)", "86", "saving", "the Act",
-      "86(1) does not affect (a) ITA 224(1.2) and (1.3), (b) CPP and EI Act "
-      "provisions referring to ITA 224(1.2), or (c) similar provincial "
-      "provisions for withheld income-tax-like sums or CPP-like "
-      "contributions, which are deemed to have the same effect against any "
-      "creditor, however secured, as ITA 224(1.2) or CPP 23(2). A saving." +
-      CROWN,
-      ["The provision is one listed in paragraphs (a) to (c)"],
+      "Subsection 86(1) does not affect the operation of (a) ITA 224(1.2) "
+      "and (1.3), (b) any CPP or EI Act provision that refers to ITA "
+      "224(1.2) and provides for the collection of a contribution (as "
+      "defined in the CPP), an employee's premium or employer's premium "
+      "(as defined in the EI Act), or a premium under Part VII.1 of the EI "
+      "Act, and of any related interest, penalties or other amounts, or "
+      "(c) any provision of provincial legislation that has a similar "
+      "purpose to ITA 224(1.2) or refers to it, to the extent that it "
+      "provides for the collection of a sum, and of any related interest, "
+      "penalties or other amounts, where the sum either (i) has been "
+      "withheld "
+      "or deducted by a person from a payment to another person in respect "
+      "of a tax similar in nature to the income tax imposed on individuals "
+      "under the Income Tax Act, or (ii) is of the same nature as a CPP "
+      "contribution where the province provides a comprehensive pension "
+      "plan as defined in CPP 3(1) and the provincial legislation "
+      "establishes a provincial pension plan as defined in CPP 3(1); and "
+      "for the purpose of paragraph (c), despite any Act of Canada or of a "
+      "province or any other law, the provincial provision is deemed to "
+      "have the same effect and scope against any creditor, however "
+      "secured, as ITA 224(1.2) in respect of a subparagraph (c)(i) sum, "
+      "or as CPP 23(2) in respect of a subparagraph (c)(ii) sum, and in "
+      "respect of any related interest, penalties or other amounts. ITA "
+      "224(1.2) and (1.3), the CPP (including ss. 3(1) and 23(2)) and EI "
+      "Act provisions, the referenced provincial legislation, and external "
+      "laws overridden by the deeming are outside the Act and not encoded.",
+      ["The provision falls within: (a) ITA 224(1.2) or (1.3); (b) a CPP "
+       "or EI Act provision referring to ITA 224(1.2) that provides for "
+       "collecting a CPP contribution, an EI employee's or employer's "
+       "premium, or an EI Part VII.1 premium, and any related interest, "
+       "penalties or other amounts; or (c) a qualifying provincial "
+       "provision",
+       "Under paragraph (c), the provincial provision has a similar "
+       "purpose to ITA 224(1.2) or refers to it",
+       "Under paragraph (c), applies only to the extent that the "
+       "provincial provision provides for the collection of a sum, and of "
+       "any related interest, penalties or other amounts",
+       "Under paragraph (c), the sum either (i) has been withheld or deducted "
+       "by a person from a payment to another person and is in respect of "
+       "a tax similar in nature to the income tax imposed on individuals "
+       "under the Income Tax Act, or (ii) is of the same nature as a "
+       "contribution under the Canada Pension Plan if the province is a "
+       "province providing a comprehensive pension plan as defined in "
+       "subsection 3(1) of the Canada Pension Plan and the provincial "
+       "legislation establishes a provincial pension plan as defined in "
+       "that subsection"],
       "does not affect the operation of",
       [E("exception", "ITA 224(1.2) and (1.3), and the CPP, EI Act and "
          "provincial provisions in 86(3)(b) and (c)",
@@ -2726,12 +2765,19 @@ DATA += [
          "A saving: preserves the source-deduction garnishment provisions "
          "from the effect of 86(1)."),
        E("deeming", "the provincial provision for (c)(i) sums, as ITA "
-         "224(1.2)", "deemed to have the same effect and scope against any "
-         "creditor, however secured, as subsection 224(1.2) of the Income "
-         "Tax Act", ""),
+         "224(1.2)", "deemed to have the same effect and scope against any creditor, "
+         "however secured, as subsection 224(1.2) of the Income Tax Act "
+         "in respect of a sum referred to in subparagraph (c)(i), or as "
+         "subsection 23(2) of the Canada Pension Plan in respect of a sum "
+         "referred to in subparagraph (c)(ii), and in respect of any "
+         "related interest, penalties or other amounts", ""),
        E("deeming", "the provincial provision for (c)(ii) sums, as CPP "
-         "23(2)", "or as subsection 23(2) of the Canada Pension Plan in "
-         "respect of a sum referred to in subparagraph (c)(ii)", ""),
+         "23(2)", "deemed to have the same effect and scope against any creditor, "
+         "however secured, as subsection 224(1.2) of the Income Tax Act "
+         "in respect of a sum referred to in subparagraph (c)(i), or as "
+         "subsection 23(2) of the Canada Pension Plan in respect of a sum "
+         "referred to in subparagraph (c)(ii), and in respect of any "
+         "related interest, penalties or other amounts", ""),
        E("notwithstanding", "any Act of Canada or of a province or any "
          "other law", "despite any Act of Canada or of a province or any "
          "other law")]),
