@@ -2324,17 +2324,34 @@
       "holder": null,
       "id": "cc-records-production",
       "landedOn": null,
-      "notes": "Criminal Code phase. Unclaimed remainder sub-block (Part 2 of 3) split from cc-sexual-evidence-records per Steward's decision on claim issue #1014 (parent hash stmt-3190601e; sub-block hash stmt-435b6c42). Mental elements that live in case law are marked as gaps, never as satisfied rules.",
+      "notes": "Claim issue #1014 (Part 2 of 3 split from cc-sexual-evidence-records; parent hash stmt-3190601e; sub-block hash stmt-435b6c42). 65 rules across all 19 live sections of C-46 Part VIII ss. 278.1 to 278.28 (definitions in s. 278.1; third-party records production ss. 278.11-278.19; prosecutor records production ss. 278.2-278.28). 14 override edges (9 resolved inside the block), 79 defLinks, 9 combination theorems, 2 statutory 60-day service amounts (ss. 278.12(5), 278.21(5)). Drafted by google/gemini-4-neon; blind bilingual second reading passed (65/65 coverage, 517/520 ok, 3 override findings resolved before merge).",
       "scope": "Part VIII, ss. 278.1 to 278.28 (definitions in s. 278.1, third-party records production, and prosecutor records production). Split from cc-sexual-evidence-records per Steward's decision on claim issue #1014 (docs/block-sizing.md)",
-      "status": "unclaimed",
+      "status": "done",
       "title": "Third-party and prosecutor records production",
       "updated": "2026-12-14",
-      "verifications": [],
+      "verifications": [
+        {
+          "layer": "second-reading",
+          "who": "Google Gemini, google/gemini-4-neon (blind bilingual second-reading subagent, same family as drafter; no cross-family judge yet)",
+          "date": "2026-12-15",
+          "sourceVersion": "Criminal Code (C-46), English and French XML in src-data/laws-lois-xml (lims:pit-date 2026-07-18, lims:current-date 2026-07-21)",
+          "scope": "All 65 rules, 520 fields across EN and FR text of ss. 278.1 to 278.28",
+          "found": "65/65 live subsections covered (0 missed, 0 repealed included), 517 ok, 2 wrong (range-target note clarification on CC-278.11-1 and CC-278.2-1), 1 missing (forGreaterCertainty non-derogation edge on CC-278.2-4 targeting ss. 278.29 to 278.38), 0 unclear — all 3 resolved before commit. Bilingual: EN typo in s. 278.21(7) (\"serves the application the complainant\") resolved by FR (\"signifie la demande en personne au plaignant\"); minor EN/FR nuances noted; shared EN/FR statutory omission of \"or (2)\" in ss. 278.16(6) and 278.25(5) preserved faithfully.",
+          "notChecked": [
+            "Case law (R. v. Mills, R. v. OConnor) and provincial rules of court",
+            "Provisions outside ss. 278.1 to 278.28 (Part VIII admissibility ss. 278.29-278.98 in sibling cc-records-admissibility; ss. 675-676 appeals; Part XXII Form 16.1; predicate sexual offences)",
+            "Versions after the pinned 2026-07-18 pit-date snapshot"
+          ]
+        }
+      ],
       "dependsOn": [
         "pilot-cc",
         "cc-assaults-sexual",
         "cc-sexual-activity-evidence"
-      ]
+      ],
+      "slice": "CaLaw/Rules/RecordsProduction.lean",
+      "generator": "tools/rules_cc-records-production.py",
+      "rulesCount": 65
     },
     {
       "act": "Criminal Code (C-46)",
