@@ -51,6 +51,7 @@ import CaLaw.Rules.EtaImportedTaxableSuppliesProperties
 import CaLaw.Rules.EtaInterprovincialImports
 import CaLaw.Rules.EtaInterprovincialImportsProperties
 import CaLaw.Rules.EtaAdminReturnInterest
+import CaLaw.Rules.EtaAdminAssessments
 import CaLaw.Rules.EtaAdminReturnInterestProperties
 import CaLaw.Rules.AntiAvoidance
 import CaLaw.Rules.AntiAvoidanceProperties
@@ -78,6 +79,7 @@ import CaLaw.Rules.EiSpecialBenefitsProperties
 import CaLaw.Rules.EiSelfEmployedBenefits
 import CaLaw.Rules.EiSelfEmployedBenefitsProperties
 import CaLaw.Rules.EiFishingProvincialPlans
+import CaLaw.Rules.EiAdminReconsideration
 import CaLaw.Rules.CppRetirement
 import CaLaw.Rules.CppRetirementProperties
 import CaLaw.Rules.International
@@ -106,8 +108,11 @@ import CaLaw.Rules.SexualCommodification
 import CaLaw.Rules.OasPensionPayment
 import CaLaw.Rules.MaidSuicideOrgans
 import CaLaw.Rules.BodilyHarmThreats
+import CaLaw.Rules.CcAssaults
+import CaLaw.Rules.CcSexualOffences
 import CaLaw.Rules.KidnappingTraffickingAbduction
 import CaLaw.Rules.DefamatoryLibel
+import CaLaw.Rules.TheftRobbery
 import CaLaw.Rules.HateConversionTherapy
 import CaLaw.Rules.CppSurvivorDeathPayment
 import CaLaw.Rules.CppSurvivorDeathAmounts
@@ -124,3 +129,4 @@ import CaLaw.Rules.EtaAdminOffences
 import CaLaw.Rules.EtaAdminCollectionLiability
 import CaLaw.Rules.EtaAdminService
 import CaLaw.Rules.SexualActivityEvidence
+import CaLaw.Rules.PcmltfrMsbVaspReportingA

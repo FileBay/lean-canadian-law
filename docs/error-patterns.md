@@ -998,7 +998,20 @@ Income Tax Act s. 112(2.4) bars deductions under ss. 112(1), 112(2), and
 composite exception or override phrase and record an edge for each target;
 mark targets outside the slice `targetEncoded := false`.
 
-### 55. An exclusion's object dropped from the statement
+### 55. A deeming scope names multiple encoded provisions but records one
+
+A deeming provision expressly applies for the purposes of more
+than one provision, but its override list records an edge for
+only one of them. Instance: Income Tax Act s. 112(2.22) deems a
+share issued at the guarantee time for purposes of both
+ss. 112(2.2) and 112(2.21); `DIV-112-2.22` initially recorded
+only the edge to s. 112(2.2), omitting encoded
+`DIV-112-2.21` (Finding #403). Check: compare each provision
+named in the deeming provision's scope with the rule's override
+targets; the second reader checks this against the statutory text.
+
+
+### 56. An exclusion's object dropped from the statement
 
 A rule's `statement` shortens a statutory exclusion of the form
 `"X, other than X by it"` to `"X, other than by it"` by dropping the
