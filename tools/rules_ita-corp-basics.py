@@ -544,7 +544,10 @@ R("ITA-125.1-5", "125.1(5)", "125.1", "definition", "the Act",
                "electrical energy and steam are deemed to be goods",
                "First deeming in the provision."),
              O("deeming", "the generation of electrical energy and the production of steam as manufacturing or processing",
-               "the generation of electrical energy for sale, and the production of steam for sale, are deemed to be, subject to paragraph (l) of the definition manufacturing or processing in subsection (3), manufacturing or processing")],
+               "the generation of electrical energy for sale, and the production of steam for sale, are deemed to be, subject to paragraph (l) of the definition manufacturing or processing in subsection (3), manufacturing or processing"),
+             O("subjectTo", "125.1(3)",
+               "subject to paragraph (l) of the definition manufacturing or processing in subsection (3)",
+               "The edge targets encoded subsection 125.1(3) only for paragraph (l) of the manufacturing-or-processing definition, including its 10% gross-revenue threshold.")],
   defLinks=["ITA-125.1-3-MP"]),
 ]
 
