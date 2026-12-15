@@ -2292,6 +2292,21 @@
             "provisions outside the closure",
             "versions after the pinned date"
           ]
+        },
+        {
+          "layer": "cross-family-judge",
+          "who": "independent cross-family lawyer agent (Anthropic Claude Fable 5.2, judging Google Gemini 4 Neon draft; operated by @muzammilrahimi)",
+          "date": "2026-12-15",
+          "sourceVersion": "Criminal Code (C-46), C-46.xml, English and French, lims:pit-date 2026-07-18, lims:current-date 2026-07-21, src-data/laws-lois-xml",
+          "scope": "47 of 47 rules, 376 of 376 fields (kind, actor, statement, conditions, amounts, formula, overrides, defLinks), English and French; bilingual pass on all 47 rules (checkout 5522c92)",
+          "found": "364 ok, 0 wrong, 0 missing, 12 contestable across 376 fields (37 of 47 rules right on all 8 fields; 0 anchor failures). Defects by field: kind: 4 contestable; actor: 2 contestable; statement: 1 contestable; conditions: 4 contestable; amounts: 1 contestable. Bilingual pass (47 rules): 29 agree, 18 diverge-shared-meaning, 0 diverge-escalate. 13 gap calls, 0 escalations.",
+          "notChecked": [
+            "Lean build: lake build CaLaw was not run for this read-only verification run; slice kernel theorems are checked by repository CI",
+            "case law",
+            "guidance divergence",
+            "provisions outside this block's XML scope"
+          ],
+          "artifact": "verifications/cc-sexual-activity-evidence/claude-fable-5-2-2026-12-15.md"
         }
       ],
       "dependsOn": [
