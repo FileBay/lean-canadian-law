@@ -241,3 +241,17 @@ reverse check groups rules by shared provision text, so a
 sibling rule carrying the correct number masks the corrupted
 one. A number check that never reads the formula is not a
 check of the computation.
+
+
+### 22. A paired deeming edge omits the shared predicate
+
+A provision with one deeming clause and branch-specific comparators had
+separate edges, but the later edge recorded only its alternative target and
+lost the clause's shared deeming operation. Instance: Bankruptcy and
+Insolvency Act s. 86(3), `BIA-86-3` (Finding #281): the CPP 23(2) edge for
+subparagraph (c)(ii) quoted only “or as subsection 23(2)” and omitted that
+the provincial provision “is deemed to have the same effect and scope
+against any creditor, however secured.” Check: for each edge split from a
+paired or multi-branch deeming clause, retain the shared operative predicate
+as well as that branch's target and scope; distinct branch edges must each
+carry the operation they encode.
