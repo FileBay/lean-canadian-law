@@ -3091,6 +3091,21 @@
             "the Employment Insurance Regulations content the two powers authorize",
             "s. 69(2) and the provincial laws and agreements s. 153.2 refers to, beyond their EN/FR text at the cross-reference points"
           ]
+        },
+        {
+          "layer": "second-reading",
+          "who": "independent lawyer agent, OpenAI Codex gpt-6-luna",
+          "date": "2026-12-14",
+          "sourceVersion": "Employment Insurance Act (E-5.6), Justice Canada XML snapshot 855cdfc (lims:pit-date 2026-06-18), English and French",
+          "scope": "12 of 12 current rules; all eight statutory fields per rule, plus quote evidence coverage (108 verdicts)",
+          "found": "2 wrong quote-coverage findings (EIA-153-1 and EIA-153.2-2); 4 missing conditions findings (EIA-153-4, EIA-153-5, EIA-153-7, EIA-153-8); 2 missing defLinks findings (EIA-153.2-1 and EIA-153.2-2); 0 contestable. Findings and statutory anchors are in the raw artifact. Prior same-family reading was of an earlier 11-rule draft; this run disagrees on EIA-153-1.quote and four conditions fields.",
+          "artifact": "verifications/ei-fishing-provincial-plans/openai-codex-gpt-6-luna-2026-12-14.json and .md",
+          "notChecked": [
+            "case law",
+            "guidance divergence",
+            "provisions outside the closure",
+            "versions after the pinned date"
+          ]
         }
       ]
     },
