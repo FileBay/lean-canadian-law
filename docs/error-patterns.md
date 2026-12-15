@@ -1130,7 +1130,21 @@ account for each statutory "to the extent that" qualification and
 non-duplication limit in the conditions or an equally explicit operative
 statement.
 
-### 67. A statutory recovery permission merged into the payer's payment duty
+### 67. A modifier in one disjunct applied as a rule-wide condition
+
+A condition attached to the first branch of a provision's disjunction
+was recorded as applying to the entire rule, improperly narrowing a
+separate branch. Instance: Bankruptcy and Insolvency Act
+s. 178(1)(a), `BIA-178-1-a` (Finding #380): “imposed by a court in
+respect of an offence” modifies the listed fines and orders before
+“or”, not the separate recognizance or bail debt. The French text
+likewise places “infligée ou rendue par un tribunal” in the first
+branch and specifies “en matière pénale” for the second. Check: no
+complete mechanical form; read each condition against its own
+disjunct in both official languages, and ensure it does not narrow
+another branch unless the text carries it across the disjunction.
+
+### 68. A statutory recovery permission merged into the payer's payment duty
 
 A provision that requires a payer to remit tax on another person's behalf
 was encoded as one duty together with the payer's separate permission to
