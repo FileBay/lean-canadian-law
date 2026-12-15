@@ -4834,6 +4834,22 @@
             "external legislation, eligibility and rate tables"
           ],
           "bilingual": true
+        },
+        {
+          "layer": "second-reading",
+          "who": "lawyer agent, OpenAI Codex (GPT-6 Luna)",
+          "date": "2026-12-15",
+          "sourceVersion": "Justice Canada laws-lois-xml snapshot 37bd482b1bbcff2da542853f6b14c7cf5b6f836f (2026-12-11); Excise Tax Act E-15 EN/FR, lims:pit-date 2026-10-29",
+          "scope": "All 49 rules, all eight fields (392 field verdicts); English and French statutory text reviewed.",
+          "found": "9 wrong field verdicts, 3 missing override verdicts, and 4 contestable verdicts across 10 rules; four escalations recorded with quoted bases. See raw verdicts for per-field findings.",
+          "artifact": "verifications/eta-admin-assessments/openai-codex-2026-12-15.json",
+          "notChecked": [
+            "case law",
+            "guidance divergence",
+            "provisions outside the closure",
+            "versions after the pinned date"
+          ],
+          "bilingual": true
         }
       ],
       "boundary": "suite-passing",
@@ -5609,6 +5625,21 @@
           "scope": "102 of 102 rules, 816 of 816 fields (kind, actor, statement, conditions, amounts, formula, overrides, defLinks), English and French, with verbatim XML anchor verification (0 failures)",
           "found": "87 of 102 rules right on all 8 fields (794 ok, 4 wrong, 6 missing, 12 contestable; 0 anchor failures; 5 escalations). Bilingual pass (all 102 rules): 86 agree, 13 diverge-shared-meaning, 3 diverge-escalate. Wrong (4): BIA-168.1-3.overrides (inverted subjectTo direction); BIA-170.1-2.actor (invented 'the parties'); BIA-176-1-b-X.conditions (omits consent-to-judgment and 'until ... satisfied'); BIA-178-1-a.conditions (unscoped limb 1 modifier). Missing (6): BIA-169-6.conditions (address and recipients); BIA-173-1-b.conditions (sufficiently-disclose prong); BIA-176-2.statement and BIA-176-2.conditions (earnings/income/after-acquired property scope limit); BIA-178-1.1.conditions (precondition/statute/satisfaction); BIA-178-1.1.overrides (omits 178(1) and 178(1)(h)). Disagreements with prior Google Gemini run (24 fields) documented in summary. No rules were modified by this run.",
           "artifact": "verifications/bia-discharge/google-gemini-4-hydrogen-2026-12-10.md",
+          "notChecked": [
+            "case law",
+            "guidance divergence",
+            "provisions outside the closure",
+            "versions after the pinned date"
+          ]
+        },
+        {
+          "layer": "cross-family-judge",
+          "who": "independent lawyer agent, cross-family judge; OpenAI Codex (GPT-6 Luna) (different family from the drafter of record, Anthropic Claude (claude-opus-5-5), declared on claim issue #30)",
+          "date": "2026-12-14",
+          "sourceVersion": "Bankruptcy and Insolvency Act (B-3), Justice Canada XML snapshot 855cdfc (lims:pit-date 2026-06-20; snapshot 2026-11-16), English and French",
+          "scope": "All 102 rules and all 816 fields (kind, actor, statement, conditions, amounts, formula, overrides, defLinks), English and French; five bounded sittings",
+          "found": "791 ok, 3 wrong, 6 missing, 16 contestable. Wrong: BIA-170-3.statement, BIA-170.1-2.actor, BIA-171-1.statement. Missing: BIA-173-1-b.conditions, BIA-176-1-b.conditions, BIA-176-2.statement and .conditions, BIA-178-1-a.1.conditions, BIA-178-1.1.conditions. Contestable: BIA-173-1-b/(g)/(h)/(i) statements, conditions and amounts on bilingual look-back starts; BIA-175-2-A.actor; BIA-178-1.kind, BIA-178-1-a.conditions, BIA-178-1.1.statement, BIA-178-2.kind. Prior Gemini bilingual findings on the s. 173 look-back dates, s. 178(1)(a), and s. 178(1.1) were confirmed. Escalations remain unresolved; see the run artifact.",
+          "artifact": "verifications/bia-discharge/openai-codex-gpt-6-luna-2026-12-14.json",
           "notChecked": [
             "case law",
             "guidance divergence",
