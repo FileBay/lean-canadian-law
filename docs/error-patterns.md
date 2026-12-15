@@ -1378,6 +1378,22 @@ group in both official languages with the statement and conditions; preserve
 the share class, relevant persons, and timing of measurement. No complete
 mechanical form.
 
+### 83. Distinct land tests merged across limbs of a statutory definition
+
+When a definition assigns separate tests to land, common areas, or
+appurtenances in different subparagraphs, a compressed rule can merge
+them and lose a proportion, attribution limit, or limb-specific
+reasonable-necessity condition. Instance: Excise Tax Act s. 123(1),
+“residential complex” (Finding #212; draft fix #218): paragraph (a)(i)
+applies a reasonable-necessity test to common areas, appurtenances,
+and contiguous land, while (a)(ii) includes a proportion of subjacent
+land; paragraph (c)(i) and (ii) then prescribe different additions
+and conditions for buildings and premises. Check every parallel limb
+against the English and French text independently, preserving its
+object, measure, and qualifier. No complete mechanical check; a
+second reading compares each limb and its links to the official
+bilingual XML.
+
 ### Bilingual flags from historical repeal notices
 
 H-5.8 retains six section-level repeal notices in English. French records
