@@ -960,6 +960,17 @@ named in the deeming provision's scope with the rule's override
 targets; the second reader checks this against the statutory text.
 
 
+## Statutory quote scope
+
+### 63. A neighboring subsection masks a mismatched override quote
+
+A section-wide search can validate a phrase that belongs to a neighboring
+subsection. Criminal Code s. 7(3.73) uses “the act or omission,” while
+s. 7(3.72) uses “that act or omission.” Finding #1148 was visible only
+when the deeming edge was checked against its own subsection. In the
+second reading, compare override words against the narrowest cited
+provision before treating a section-level substring hit as confirmation.
+
 ## Published board counts
 
 ### 56. Unclaimed sizing estimates counted as written rules
