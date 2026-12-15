@@ -1,6 +1,6 @@
 # Canada Workers Benefit semantic status
 
-Nine of 42 encoded records have a scoped proof. Seven are new in this increment. The table describes the scope of each successful binding and the work left on the other records.
+Sixteen of 42 encoded records have a scoped proof. The latest seven cover the remaining advance-payment rules under section 122.72. Each proof declares its inputs and scope. The table describes the scope of each successful binding and the work left on the other records.
 
 ## Open interpretation questions
 
@@ -8,7 +8,7 @@ Both language versions of subsection 122.7(3) permit the D(b) predicate to hold 
 
 The ineligible-individual definition also needs bilingual adjudication on counting separate enrolment periods. The eligible-individual theorem takes a supplied ineligibility finding.
 
-Astra 6.3 Light was requested for these difficult readings. The Codex account did not expose the model and the API credential had expired. The escalation returned no review.
+In the eligibility and benefit arithmetic batch, Astra 6.3 Light was requested for these difficult readings. The Codex account did not expose the model and the API credential had expired. The escalation returned no review.
 
 ## Rule inventory
 
@@ -49,15 +49,17 @@ Astra 6.3 Light was requested for these difficult readings. The Codex account di
 | `CWB-122.7-12d` | Needs post-death changes to residency, age, partnership and filing facts. | Unverified |
 | `CWB-122.71` | Needs an agreement input and replacement evaluator. Province-specific amounts depend on the agreement. | Unverified |
 | `CWB-122.72-1` | One sixth of the supplied total of the preceding-year base benefit and disability supplement. | Verified at stated scope |
-| `CWB-122.72-2` | Needs the $33 gate, reasonable expectation for later months, consolidation and prevention of double counting. | Unverified |
-| `CWB-122.72-3a` | Needs the $33 gate, reasonable expectation for later months, consolidation and prevention of double counting. | Unverified |
-| `CWB-122.72-3b` | Needs the $33 gate, reasonable expectation for later months, consolidation and prevention of double counting. | Unverified |
-| `CWB-122.72-4` | Needs an executable schedule with January in the following year. | Unverified |
-| `CWB-122.72-5` | Needs month-specific disqualification, counterfactual notification and recalculation with a disqualified spouse removed. | Unverified |
-| `CWB-122.72-6` | Needs month-specific disqualification, counterfactual notification and recalculation with a disqualified spouse removed. | Unverified |
-| `CWB-122.72-7` | Needs month-specific disqualification, counterfactual notification and recalculation with a disqualified spouse removed. | Unverified |
+| `CWB-122.72-2` | The unconsolidated current payment must be strictly below $33 and the statutory reasonable-expectation finding for all later specified months must hold. | Verified at stated scope |
+| `CWB-122.72-3a` | When consolidation applies, the current specified month receives its original amount plus all later specified amounts. | Verified at stated scope |
+| `CWB-122.72-3b` | A full consolidation preserves the original amounts for subsection (3) and eliminates the duplicate later amounts in the deemed-paid ledger. The ledger stays as supplied if the gate is false. | Verified at stated scope |
+| `CWB-122.72-4` | The ordered schedule is July and October of the given taxation year, then January of the following year. | Verified at stated scope |
+| `CWB-122.72-5` | Any of the three statutory findings disqualifies the individual for the specified month, including confinement of at least 90 days in the taxation year if it started by the first day of the specified month. | Verified at stated scope |
+| `CWB-122.72-6` | The counterfactual payment finding and the qualifying event determine the notifier and the month before whose end notice is due. December rolls into January of the following year. | Verified at stated scope |
+| `CWB-122.72-7` | Recompute the prior-year benefit without the eligible spouse when that spouse is disqualified under subsection (5) for the same specified month, then take one sixth. | Verified at stated scope |
 
-## Model cost for this increment
+## Model cost
+
+### Eligibility and benefit arithmetic batch
 
 GPT-6.2 Sol ran at medium reasoning. The amounts below use the session token counter through completion of the local proofs and status report and [OpenAI Standard short-context API prices](https://developers.openai.com/api/docs/pricing/). They estimate API-equivalent spend in USD. Codex subscription credits and GitHub Actions costs are outside the estimate.
 
@@ -66,3 +68,11 @@ GPT-6.2 Sol ran at medium reasoning. The amounts below use the session token cou
 | 7 | 133,197 | 2,575,935 | 8,780 | $0.6118 | **$0.0874** |
 
 Both Astra requests failed before inference and returned no billable token usage. The denominator excludes the two CWB rules already verified on main.
+
+### Advance-payment batch
+
+GPT-6.2 Sol ran at medium reasoning. The session counters cover the prior PR merge, implementation, and local verification of this batch through generation of the coverage report. The same Standard API rates apply, with reasoning included in output tokens. The estimate excludes GitHub Actions and subsequent review.
+
+| New verified rules | Uncached input tokens | Cached input tokens | Output tokens | Estimated USD | USD per new verified rule |
+|---:|---:|---:|---:|---:|---:|
+| 7 | 34,979 | 4,624,185 | 12,329 | $0.6557 | **$0.0937** |
