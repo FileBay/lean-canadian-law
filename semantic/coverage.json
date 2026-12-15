@@ -3,8 +3,8 @@
   "snapshot": "855cdfc65207a6906c414e09a77d7f93267c5356",
   "totals": {
     "encoded": 7006,
-    "verified": 7,
-    "bindings": 9
+    "verified": 14,
+    "bindings": 16
   },
   "instruments": {
     "acts_with_rules": 9,
@@ -39,7 +39,7 @@
     },
     "Income Tax Act (I-3.3)": {
       "encoded": 1965,
-      "verified": 2
+      "verified": 9
     },
     "Old Age Security Act (O-9)": {
       "encoded": 431,
@@ -487,7 +487,7 @@
       "act": "Income Tax Act (I-3.3)",
       "block": "ita-cwb",
       "encoded": 42,
-      "verified": 2
+      "verified": 9
     },
     {
       "act": "Income Tax Act (I-3.3)",
@@ -719,6 +719,93 @@
         "Assessment of evidence, including significance and cases outside ordinary but-for analysis.",
         "Selection between false evidence and faux témoignages for non-testimonial evidence.",
         "Pathway predicates and offence-specific elements outside section 222."
+      ]
+    },
+    {
+      "semantic_id": "calaw-cwb-122.7-3a",
+      "block": "ita-cwb",
+      "rule": "CWB-122.7-3a",
+      "competing": [],
+      "verdict": "VERIFIED",
+      "scope": "Disability supplement arithmetic with neither an eligible spouse nor an eligible dependant. Also verifies the literal branch predicate on supplied qualification facts.",
+      "unresolved": [
+        "Benefit-year indexation and derivation of incomes, filing, claimant eligibility and entitlement under 118.3(1)."
+      ]
+    },
+    {
+      "semantic_id": "calaw-cwb-122.7-3b",
+      "block": "ita-cwb",
+      "rule": "CWB-122.7-3b",
+      "competing": [
+        "D(b) and D(c) can both apply when there is an eligible dependant and a disability-eligible spouse. Branch priority remains open."
+      ],
+      "verdict": "VERIFIED",
+      "scope": "Disability supplement arithmetic under D(b), using claimant working income and applicable household adjusted net income. Also verifies the literal branch predicate on supplied qualification facts.",
+      "unresolved": [
+        "D(b) and D(c) can both apply when there is an eligible dependant and a disability-eligible spouse. Branch priority remains open.",
+        "Benefit-year indexation and derivation of incomes, filing, claimant eligibility and entitlement under 118.3(1)."
+      ]
+    },
+    {
+      "semantic_id": "calaw-cwb-122.7-3c",
+      "block": "ita-cwb",
+      "rule": "CWB-122.7-3c",
+      "competing": [
+        "D(b) and D(c) can both apply when there is an eligible dependant and a disability-eligible spouse. Branch priority remains open."
+      ],
+      "verdict": "VERIFIED",
+      "scope": "Disability supplement arithmetic under D(c), using the 7.5 percent household phase-out. Also verifies the literal branch predicate on supplied qualification facts.",
+      "unresolved": [
+        "D(b) and D(c) can both apply when there is an eligible dependant and a disability-eligible spouse. Branch priority remains open.",
+        "Benefit-year indexation and derivation of incomes, filing, claimant eligibility and entitlement under 118.3(1)."
+      ]
+    },
+    {
+      "semantic_id": "calaw-cwb-122.7-1.3a",
+      "block": "ita-cwb",
+      "rule": "CWB-122.7-1.3a",
+      "competing": [],
+      "verdict": "VERIFIED",
+      "scope": "Adjusted net income arithmetic once the claimant has been selected as the strictly lower earner.",
+      "unresolved": [
+        "Spouse eligibility and comparison of spouses’ working incomes are inputs to branch selection.",
+        "How the working and adjusted net incomes are derived."
+      ]
+    },
+    {
+      "semantic_id": "calaw-cwb-122.7-1.3b",
+      "block": "ita-cwb",
+      "rule": "CWB-122.7-1.3b",
+      "competing": [],
+      "verdict": "VERIFIED",
+      "scope": "Adjusted net income arithmetic once the spouse has been selected as the lower earner or the working incomes tie.",
+      "unresolved": [
+        "Spouse eligibility and comparison of spouses’ working incomes are inputs to branch selection.",
+        "How the working and adjusted net incomes are derived."
+      ]
+    },
+    {
+      "semantic_id": "calaw-cwb-122.72-1",
+      "block": "ita-cwb",
+      "rule": "CWB-122.72-1",
+      "competing": [],
+      "verdict": "VERIFIED",
+      "scope": "One sixth of the supplied total of the preceding-year base benefit and disability supplement.",
+      "unresolved": [
+        "Specified-month and filing gates, disqualification under subsection (5), the notification duty under (6), spouse recomputation under (7), and small-payment consolidation under (2) and (3).",
+        "Cross-reference inputs are supplied."
+      ]
+    },
+    {
+      "semantic_id": "calaw-cwb-d-eind",
+      "block": "ita-cwb",
+      "rule": "CWB-D-EIND",
+      "competing": [],
+      "verdict": "VERIFIED",
+      "scope": "Eligible individual predicate over supplied residency, ineligibility, year-end age, partner and parent findings.",
+      "unresolved": [
+        "Ineligible individual, residency, cohabitation and parentage findings are supplied. The definition of eligible dependant and its cross-references remain separate.",
+        "Cross-reference inputs are supplied."
       ]
     }
   ]

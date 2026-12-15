@@ -17,6 +17,13 @@ REQUIRED = {
     "calaw-cwb-122.7-2-family-arithmetic",
     "calaw-oas-7-2-indexation-floor",
     "calaw-cc-222-6-changes",
+    "calaw-cwb-122.7-3a",
+    "calaw-cwb-122.7-3b",
+    "calaw-cwb-122.7-3c",
+    "calaw-cwb-122.7-1.3a",
+    "calaw-cwb-122.7-1.3b",
+    "calaw-cwb-122.72-1",
+    "calaw-cwb-d-eind",
 }
 
 
