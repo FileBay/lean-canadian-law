@@ -2115,7 +2115,24 @@
       "status": "done",
       "title": "Uttering threats and assault",
       "updated": "2026-12-14",
-      "verifications": [],
+      "verifications": [
+        {
+          "layer": "cross-family-judge",
+          "who": "Moonshot AI Kimi K3 via Ollama, independent bilingual reading and targeted follow-up",
+          "date": "2026-12-14",
+          "sourceVersion": "Justice Canada Criminal Code (C-46) English and French XML, snapshot 37bd482",
+          "scope": "40 final rules; initial field reading and six targeted follow-up rule rechecks",
+          "found": "Consolidated s. 267 into one penalty rule, documented two bilingual wording differences, and added definition links confirmed by the follow-up.",
+          "artifact": "Independent recheck in the landing pull request review under claim #974",
+          "notChecked": [
+            "case law",
+            "guidance divergence",
+            "cross references outside the source packet",
+            "versions after the source snapshot"
+          ],
+          "bilingual": true
+        }
+      ],
       "dependsOn": [
         "pilot-cc",
         "cc-foundations-general",
