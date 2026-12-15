@@ -1,0 +1,104 @@
+{
+  "schema": "calaw-semantic-coverage/1",
+  "project_revision": "7133bad",
+  "semantica_freeze": "37958a6",
+  "source_snapshot": "855cdfc",
+  "denominators": {
+    "registered_blocks": "Three Part II pilot blocks only.",
+    "eligible_rules": "One original pilot target per block. Further homicide checks are counted separately under supplemental_bindings.",
+    "verified_at_declared_scope": "rules whose binding check passed at exactly the scope the binding declares. Interpretation-level checks are counted separately and never in this field.",
+    "binding_records": "rules that have a binding record in semantic/bindings.json. A record can exist for a rule whose target declaration does not exist in the repository; that alone binds nothing.",
+    "targets_bound": "rules whose binding target is an existing declaration in the repository. targets_bound plus unbound equals eligible_rules. Read binding_records and targets_bound together: a rule with a binding record but no existing target counts in binding_records and in unbound, never in targets_bound."
+  },
+  "totals": {
+    "registered_blocks": 3,
+    "eligible_rules": 3,
+    "binding_records": 3,
+    "targets_bound": 3,
+    "verified_at_declared_scope": 3,
+    "partial": 0,
+    "refuted_rules": 0,
+    "interpretation_level_verified": 2,
+    "unbound": 0,
+    "competing_interpretations_open": 1,
+    "unresolved_dependencies": 5,
+    "unsupported_route_attempts": 1,
+    "stale": 0,
+    "not_checked_lean_side": 0
+  },
+  "blocks": [
+    {
+      "block": "ita-cwb",
+      "in_registry": true,
+      "registry_status": "done",
+      "context": "the block holds 42 rules in CaLaw/Rules/CanadaWorkersBenefit.lean; the pilot denominator is the 1 named target rule",
+      "eligible_rules": 1,
+      "binding_records": 1,
+      "targets_bound": 1,
+      "verified_at_declared_scope": 1,
+      "partial": 0,
+      "refuted_rules": 0,
+      "interpretation_level_verified": 1,
+      "unbound": 0,
+      "competing_interpretations_open": 0,
+      "unresolved_dependencies": 1,
+      "unresolved_detail": [
+        "s. 122.7(5) single-claimant restriction (override edge targetEncoded = false)"
+      ],
+      "unsupported_route_attempts": 1,
+      "unsupported_detail": [
+        "route A extraction on benefit2Single: structure projection outside the fragment; route B used instead"
+      ],
+      "stale": 0
+    },
+    {
+      "block": "oas-pension",
+      "in_registry": true,
+      "registry_status": "done",
+      "context": "the block oas-pension-eligibility-amount holds 48 rules in CaLaw/Rules/OasPensionEligibilityAmount.lean and is status done in docs/rules-blocks.json; the pilot denominator is the 1 named target rule (s. 7(3)). At the pilot revision ac31ac8 the module did not exist and the registry listed the block as oas-pension, unclaimed; the rebind at 6d5088d binds the now-existing target.",
+      "eligible_rules": 1,
+      "binding_records": 1,
+      "targets_bound": 1,
+      "verified_at_declared_scope": 1,
+      "partial": 0,
+      "refuted_rules": 0,
+      "interpretation_level_verified": 1,
+      "unbound": 0,
+      "competing_interpretations_open": 0,
+      "unresolved_dependencies": 1,
+      "unresolved_detail": [
+        "s. 7(2) CPI computation and regulation-prescribed manner are external inputs"
+      ],
+      "unsupported_route_attempts": 0,
+      "stale": 0
+    },
+    {
+      "block": "cc-homicide-causation",
+      "in_registry": true,
+      "registry_status": "done",
+      "context": "19 rules in HomicideCausation. The pilot checks the raw s. 222(1) predicate.",
+      "eligible_rules": 1,
+      "binding_records": 1,
+      "targets_bound": 1,
+      "verified_at_declared_scope": 1,
+      "partial": 0,
+      "refuted_rules": 0,
+      "interpretation_level_verified": 0,
+      "unbound": 0,
+      "competing_interpretations_open": 1,
+      "unresolved_dependencies": 3,
+      "unresolved_detail": [
+        "Assessment of evidence, including significance and cases outside ordinary but-for analysis.",
+        "Selection between false evidence and faux témoignages for non-testimonial evidence.",
+        "Pathway predicates and offence-specific elements outside section 222."
+      ],
+      "unsupported_route_attempts": 0,
+      "stale": 0
+    }
+  ],
+  "supplemental_bindings": [
+    "calaw-cc-222-causation",
+    "calaw-cc-222-5-pathways",
+    "calaw-cc-222-outcome"
+  ]
+}
