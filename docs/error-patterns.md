@@ -1412,6 +1412,24 @@ and preserve discretionary language in the statement. Compare the
 complete operative text in both official languages; a quote limited to an
 earlier notice or authorization clause does not validate a later remedy.
 
+### 87. Election-dependent dividend recharacterization compressed
+
+Where a provision gives an identified amount one treatment for purposes
+of a further election and a different treatment for all purposes of the
+Act only on an additional election, a compressed rule can omit that
+distinction and the amount that remains taxable if the additional
+election is not made. Instance: Income Tax Act s. 184(3), `DIV-184-3`
+(Finding #204): paragraph (b)'s election-purpose deeming and conditional
+all-Act deeming were compressed to a generic separate-dividend treatment,
+and paragraph (c)'s taxable excess was stated only as the “remaining
+excess.” Check paragraphs (a), (b), and (c) independently against the
+official bilingual text; preserve the original-dividend trigger and
+election deadline, the identified-part requirement, the conditional
+all-Act treatment and its effect on paragraph (c), and paragraph (d)'s
+recipient class and pro-rata share measure. No complete mechanical form;
+the second reading compares each operative limb against both official
+language texts.
+
 ### Bilingual flags from historical repeal notices
 
 H-5.8 retains six section-level repeal notices in English. French records
