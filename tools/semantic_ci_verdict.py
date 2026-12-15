@@ -14,6 +14,9 @@ REQUIRED = {
     "calaw-cc-222-causation",
     "calaw-cc-222-5-pathways",
     "calaw-cc-222-outcome",
+    "calaw-cwb-122.7-2-family-arithmetic",
+    "calaw-oas-7-2-indexation-floor",
+    "calaw-cc-222-6-changes",
 }
 
 
