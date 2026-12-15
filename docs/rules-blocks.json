@@ -2388,6 +2388,23 @@
             "Provisions outside ss. 278.1 to 278.28 (Part VIII admissibility ss. 278.29-278.98 in sibling cc-records-admissibility; ss. 675-676 appeals; Part XXII Form 16.1; predicate sexual offences)",
             "Versions after the pinned 2026-07-18 pit-date snapshot"
           ]
+        },
+        {
+          "layer": "cross-family-judge",
+          "who": "independent cross-family lawyer agent; OpenAI Codex, GPT-6 Luna (gpt-6-luna), different family from Google Gemini (google/gemini-4-neon)",
+          "model": "openai-codex-gpt-6-luna",
+          "date": "2026-12-15",
+          "sourceVersion": "Criminal Code (C-46), Justice Canada laws-lois-xml baseline commit 855cdfc65207a6906c414e09a77d7f93267c5356 and compared candidate 37bd482b1bbcff2da542853f6b14c7cf5b6f836f; English and French consolidations dated 2026-07-22; lims:pit-date 2026-07-18; lims:current-date 2026-07-21; EN SHA-256 acfbc183b0281f0e2817193a002a4a1893bb15abf8ebef5e761d3657b794e518; FR SHA-256 b55a7f16c667b5fbe3c6ba37d79570391e8e50f2bdde1f5c5dcf66c91831a679. Applicable interval reviewed [2026-07-18, 2026-07-22); no claim beyond the pinned interval.",
+          "statementHash": "stmt-435b6c42 (verified in docs/rules-blocks.json on main; claim issue #1014)",
+          "scope": "All 65 rules and all eight fields (520 fields), English and French text of all 19 live sections in ss. 278.1 to 278.28, definition closure, override neighborhoods and operative phrase accounting.",
+          "found": "520 fields: 500 ok, 7 wrong, 10 missing, 3 contestable; 54 rules have all fields ok. Wrong: statement 4 (offence scope in ss. 278.11(1), 278.2(1); therapeutic-record related persons in ss. 278.13(2), 278.22(2)), conditions 2 (offence scope), overrides 1 (s. 278.28 deeming target). Missing: conditions 4 (ss. 278.15(3), 278.18(1.1), 278.24(3), 278.27(1.1)); overrides 6 (57 ranged targets in ss. 278.11(1), 278.2(1); service edges in ss. 278.12(7), 278.21(7); positive-application edges in ss. 278.15(3), 278.24(3), with schema gap). Contestable: kind 1 (s. 278.13(2), combined permission/non-compellability); statements 2 (identifying-particulars limb in ss. 278.18(1.1), 278.27(1.1)). Bilingual: 63 versions agree, 2 diverge with shared meaning. Five escalations received isolated same-runner fallback adjudication because gpt-6.2-sol was unavailable; two stay contestable and the application-edge question is a recorded schema gap. Mechanical: golden and counts checks pass; no accounting-vars file or typed formulas; 65 quotes and 14 override phrases validate; `lake build CaLaw` passes (150 jobs).",
+          "artifact": "verifications/cc-records-production/openai-codex-gpt-6-luna-2026-12-15.json; verifications/cc-records-production/openai-codex-gpt-6-luna-2026-12-15.md; packet: verifications/cc-records-production/openai-codex-gpt-6-luna-2026-12-15-packet.json",
+          "notChecked": [
+            "case law",
+            "guidance divergence",
+            "provisions outside the closure",
+            "versions after the pinned date"
+          ]
         }
       ],
       "dependsOn": [
