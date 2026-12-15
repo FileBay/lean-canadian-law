@@ -1084,7 +1084,19 @@ stopover condition cannot trigger the negotiation branch. Check a journey
 with a specified origin and a different place of negotiation. Reviewed
 fix: #673.
 
-### 64. Two deontic modalities (discretionary power and mandatory duty) bundled into one rule
+### 64. A subject-to limitation embedded in a deeming omitted as an edge
+
+A provision recorded a deeming but omitted the separate `subjectTo` relation
+that limits the deemed treatment by another encoded provision. Instance:
+Income Tax Act s. 125.1(5)(b) deems electricity generation and steam
+production to be manufacturing or processing subject to paragraph (l) of
+the definition in subsection (3); `ITA-125.1-5` had the deeming edge but no
+edge to encoded subsection `125.1(3)` (Finding #424). Check every
+“subject to” or “sous réserve de” phrase in a rule's operative text for its
+matching `subjectTo` edge and target, including when nested in a deeming
+clause.
+
+### 65. Two deontic modalities (discretionary power and mandatory duty) bundled into one rule
 
 A single rule bundles two distinct operative statements with
 different deontic modalities—such as a discretionary `"may"`

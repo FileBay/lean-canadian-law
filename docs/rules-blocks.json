@@ -836,6 +836,21 @@
             "Provisions outside the closure (s. 131(8) and s. 132(6) meanings incorporated by reference, principal-business corporation in s. 66(15), small business corporation in s. 248(1))",
             "Versions after the pinned consolidation date (2026-10-30; lims:pit-date 2026-06-18)"
           ]
+        },
+        {
+          "layer": "cross-family-judge",
+          "who": "independent cross-family lawyer agent (Google Gemini 4 Neon, judging Anthropic Claude / Muse Spark draft; operated by @muzammilrahimi)",
+          "date": "2026-12-15",
+          "sourceVersion": "Income Tax Act (I-3.3), I-3.3.xml, English and French, lims:pit-date 2026-06-18, lims:current-date 2026-10-29, src-data/laws-lois-xml",
+          "scope": "82 of 82 rules, 656 of 656 fields (kind, actor, statement, conditions, amounts, formula, overrides, defLinks), English and French; bilingual pass on all 82 rules (checkout c85757a)",
+          "found": "553 ok, 41 wrong, 62 missing, 0 contestable across 656 fields (27 of 82 rules right on all 8 fields; 0 anchor failures). Defects by field: kind: 2 wrong; actor: 2 wrong; statement: 13 wrong, 6 missing; conditions: 1 wrong, 20 missing; amounts: 4 missing; formula: 1 missing; overrides: 11 wrong, 18 missing; defLinks: 12 wrong, 13 missing. Bilingual pass (82 rules): 75 agree, 6 diverge-shared-meaning, 1 diverge-escalate. 10 gap calls, 1 escalations.",
+          "notChecked": [
+            "Lean build: lake build CaLaw was not run for this read-only verification run; slice kernel theorems are checked by repository CI",
+            "case law",
+            "guidance divergence",
+            "provisions outside this block's XML scope"
+          ],
+          "artifact": "verifications/ita-capital-gains-definitions/gemini-4-neon-2026-12-15.md"
         }
       ],
       "dependsOn": [
@@ -4801,6 +4816,21 @@
             "provisions outside the closure",
             "versions after the pinned date"
           ]
+        },
+        {
+          "layer": "cross-family-judge",
+          "who": "independent cross-family lawyer agent (Anthropic Claude Fable 5.2, judging Google Gemini 4 Neon draft; operated by @muzammilrahimi)",
+          "date": "2026-12-15",
+          "sourceVersion": "Excise Tax Act (E-15), E-15.xml, English and French, lims:pit-date 2026-10-29, lims:current-date 2026-10-29, src-data/laws-lois-xml",
+          "scope": "19 of 19 rules, 152 of 152 fields (kind, actor, statement, conditions, amounts, formula, overrides, defLinks), English and French; bilingual pass on all 19 rules (checkout c85757a)",
+          "found": "147 ok, 0 wrong, 0 missing, 5 contestable across 152 fields (14 of 19 rules right on all 8 fields; 0 anchor failures). Defects by field: actor: 1 contestable; statement: 1 contestable; conditions: 2 contestable; overrides: 1 contestable. Bilingual pass (19 rules): 13 agree, 6 diverge-shared-meaning, 0 diverge-escalate. 6 gap calls, 0 escalations.",
+          "notChecked": [
+            "Lean build: lake build CaLaw was not run for this read-only verification run; slice kernel theorems are checked by repository CI",
+            "case law",
+            "guidance divergence",
+            "provisions outside this block's XML scope"
+          ],
+          "artifact": "verifications/eta-admin-general/claude-fable-5-2-2026-12-15.md"
         }
       ],
       "comparators": "not-applicable",
@@ -5118,6 +5148,21 @@
             "provisions outside the closure",
             "versions after the pinned date"
           ]
+        },
+        {
+          "layer": "cross-family-judge",
+          "who": "independent cross-family lawyer agent (Anthropic Claude Fable 5.2, judging Google Gemini 4 Neon draft; operated by @muzammilrahimi)",
+          "date": "2026-12-15",
+          "sourceVersion": "Excise Tax Act (E-15), E-15.xml, English and French, lims:pit-date 2026-10-29, lims:current-date 2026-10-29, src-data/laws-lois-xml",
+          "scope": "23 of 23 rules, 184 of 184 fields (kind, actor, statement, conditions, amounts, formula, overrides, defLinks), English and French; bilingual pass on all 23 rules (checkout c85757a)",
+          "found": "184 ok, 0 wrong, 0 missing, 0 contestable across 184 fields (23 of 23 rules right on all 8 fields; 0 anchor failures). Defects by field: none. Bilingual pass (23 rules): 17 agree, 6 diverge-shared-meaning, 0 diverge-escalate. 5 gap calls, 0 escalations.",
+          "notChecked": [
+            "Lean build: lake build CaLaw was not run for this read-only verification run; slice kernel theorems are checked by repository CI",
+            "case law",
+            "guidance divergence",
+            "provisions outside this block's XML scope"
+          ],
+          "artifact": "verifications/eta-admin-service/claude-fable-5-2-2026-12-15.md"
         }
       ],
       "comparators": "not-applicable",
@@ -5828,6 +5873,21 @@
             "versions after the pinned date"
           ],
           "statementHash": "stmt-96231549 (claim issue 700)"
+        },
+        {
+          "layer": "cross-family-judge",
+          "who": "independent cross-family lawyer agent (Google Gemini 4 Neon, judging Moonshot Kimi kimi-k3.1-pro draft; operated by @muzammilrahimi)",
+          "date": "2026-12-15",
+          "sourceVersion": "Proceeds of Crime (Money Laundering) and Terrorist Financing Act (P-24.501), SOR-2002-184.xml, English and French, lims:pit-date 2026-03-26, lims:current-date 2026-03-31, src-data/laws-lois-xml",
+          "scope": "44 of 44 rules, 352 of 352 fields (kind, actor, statement, conditions, amounts, formula, overrides, defLinks), English and French; bilingual pass on all 44 rules (checkout c85757a)",
+          "found": "337 ok, 8 wrong, 5 missing, 2 contestable across 352 fields (29 of 44 rules right on all 8 fields; 0 anchor failures). Defects by field: statement: 2 wrong, 4 missing, 1 contestable; conditions: 2 wrong, 1 contestable; defLinks: 4 wrong, 1 missing. Bilingual pass (44 rules): 42 agree, 2 diverge-shared-meaning, 0 diverge-escalate. 3 gap calls, 0 escalations.",
+          "notChecked": [
+            "Lean build: lake build CaLaw was not run for this read-only verification run; slice kernel theorems are checked by repository CI",
+            "case law",
+            "guidance divergence",
+            "provisions outside this block's XML scope"
+          ],
+          "artifact": "verifications/pcmltfr-msb-vasp-reporting-a/gemini-4-neon-2026-12-15.md"
         }
       ],
       "dependsOn": [],
