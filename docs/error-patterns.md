@@ -1300,7 +1300,7 @@ complete mechanical form; the second reading compares both the income
 period and valuation time in the statement and structured conditions
 against the official English and French text of the provision.
 
-### 78. Condition subject swapped while the rule quote stops short of the paragraph
+### 79. Condition subject swapped while the rule quote stops short of the paragraph
 
 A multi-paragraph rule's `statement` and `conditions` paraphrase
 a later paragraph by substituting a different limb from a
