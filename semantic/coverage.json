@@ -2,9 +2,9 @@
   "schema": "calaw-semantic-coverage/2",
   "snapshot": "855cdfc65207a6906c414e09a77d7f93267c5356",
   "totals": {
-    "encoded": 7006,
-    "verified": 21,
-    "bindings": 23
+    "encoded": 7048,
+    "verified": 27,
+    "bindings": 29
   },
   "instruments": {
     "acts_with_rules": 9,
@@ -26,7 +26,7 @@
       "verified": 0
     },
     "Criminal Code (C-46)": {
-      "encoded": 878,
+      "encoded": 899,
       "verified": 3
     },
     "Employment Insurance Act (E-5.6)": {
@@ -34,12 +34,12 @@
       "verified": 0
     },
     "Excise Tax Act (E-15)": {
-      "encoded": 1426,
+      "encoded": 1447,
       "verified": 0
     },
     "Income Tax Act (I-3.3)": {
       "encoded": 1965,
-      "verified": 16
+      "verified": 22
     },
     "Old Age Security Act (O-9)": {
       "encoded": 431,
@@ -199,6 +199,12 @@
       "act": "Criminal Code (C-46)",
       "block": "cc-sexual-offences",
       "encoded": 30,
+      "verified": 0
+    },
+    {
+      "act": "Criminal Code (C-46)",
+      "block": "cc-special-theft-rules",
+      "encoded": 21,
       "verified": 0
     },
     {
@@ -377,6 +383,12 @@
     },
     {
       "act": "Excise Tax Act (E-15)",
+      "block": "eta-admin-relief-direct-penalties",
+      "encoded": 21,
+      "verified": 0
+    },
+    {
+      "act": "Excise Tax Act (E-15)",
       "block": "eta-admin-return-interest",
       "encoded": 22,
       "verified": 0
@@ -487,7 +499,7 @@
       "act": "Income Tax Act (I-3.3)",
       "block": "ita-cwb",
       "encoded": 42,
-      "verified": 16
+      "verified": 22
     },
     {
       "act": "Income Tax Act (I-3.3)",
@@ -883,6 +895,76 @@
       "scope": "Recompute the prior-year benefit without the eligible spouse when that spouse is disqualified under subsection (5) for the same specified month, then take one sixth.",
       "unresolved": [
         "Supply a prior-year recalculator that retains all other applicable facts, including an eligible dependant. Supply the spouse finding and the spouse disqualification for the relevant month."
+      ]
+    },
+    {
+      "semantic_id": "calaw-cwb-122.7-5a",
+      "block": "ita-cwb",
+      "rule": "CWB-122.7-5a",
+      "competing": [],
+      "verdict": "VERIFIED",
+      "scope": "For the base benefit, an agreement between the two otherwise eligible spouses restricts eligibility to the agreed claimant.",
+      "unresolved": [
+        "Supply two distinct individuals who satisfy the eligible-spouse and dual ordinary base-benefit eligibility findings, or none when the trigger is outside scope. Identifiers refer to individuals.",
+        "The agreement is supplied. Benefit calculation and filing remain separate."
+      ]
+    },
+    {
+      "semantic_id": "calaw-cwb-122.7-5b",
+      "block": "ita-cwb",
+      "rule": "CWB-122.7-5b",
+      "competing": [],
+      "verdict": "VERIFIED",
+      "scope": "For the base benefit, when two otherwise eligible spouses have no agreement, only the designated claimant qualifies under this restriction.",
+      "unresolved": [
+        "Supply two distinct individuals who satisfy the eligible-spouse and dual ordinary base-benefit eligibility findings, or none when the trigger is outside scope. Identifiers refer to individuals.",
+        "The Minister’s designation is supplied when available. A pending designation yields no final selection. The evaluator does not exercise statutory discretion."
+      ]
+    },
+    {
+      "semantic_id": "calaw-cwb-122.7-10a",
+      "block": "ita-cwb",
+      "rule": "CWB-122.7-10a",
+      "competing": [],
+      "verdict": "VERIFIED",
+      "scope": "When at least two distinct eligible individuals could count the same child, their agreement assigns that child only to the agreed claimant.",
+      "unresolved": [
+        "Supply the otherwise eligible claimants for one child in the year. The restriction feeds the dependant fact used by both the base benefit and the disability supplement.",
+        "The agreement and underlying child and dependant findings are supplied."
+      ]
+    },
+    {
+      "semantic_id": "calaw-cwb-122.7-10b",
+      "block": "ita-cwb",
+      "rule": "CWB-122.7-10b",
+      "competing": [],
+      "verdict": "VERIFIED",
+      "scope": "When at least two distinct eligible individuals could count the same child and there is no agreement, the Minister’s designation restricts the child to one claimant.",
+      "unresolved": [
+        "Supply the otherwise eligible claimants for one child in the year. The restriction feeds the dependant fact used by both the base benefit and the disability supplement.",
+        "The Minister’s designation is supplied when available. A pending designation yields no final selection. The evaluator does not exercise statutory discretion."
+      ]
+    },
+    {
+      "semantic_id": "calaw-cwb-122.7-11a",
+      "block": "ita-cwb",
+      "rule": "CWB-122.7-11a",
+      "competing": [],
+      "verdict": "VERIFIED",
+      "scope": "Within this subdivision the bankruptcy calendar year replaces the ordinary taxation-year reference, except in subsection (11) itself.",
+      "unresolved": [
+        "Supply the calendar year of bankruptcy and whether the reference is within subsection (11). The evaluator does not identify bankruptcy or operate outside the subdivision."
+      ]
+    },
+    {
+      "semantic_id": "calaw-cwb-122.7-11b",
+      "block": "ita-cwb",
+      "rule": "CWB-122.7-11b",
+      "competing": [],
+      "verdict": "VERIFIED",
+      "scope": "For the December 31 period, include the January 1 period’s working income and adjusted net income in their respective totals where subsection (11) applies.",
+      "unresolved": [
+        "Supply the applicable periods and both income components with positive denominators. No other income computations or bankruptcy circumstances are derived."
       ]
     }
   ]

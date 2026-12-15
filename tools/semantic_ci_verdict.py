@@ -31,6 +31,12 @@ REQUIRED = {
     "calaw-cwb-122.72-5",
     "calaw-cwb-122.72-6",
     "calaw-cwb-122.72-7",
+    "calaw-cwb-122.7-5a",
+    "calaw-cwb-122.7-5b",
+    "calaw-cwb-122.7-10a",
+    "calaw-cwb-122.7-10b",
+    "calaw-cwb-122.7-11a",
+    "calaw-cwb-122.7-11b",
 }
 
 
