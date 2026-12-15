@@ -60,7 +60,7 @@
   "actor": "a person who commits the specified offence",
   "statement": "On summary conviction for sexual assault, the maximum is two years less a day. Where the complainant is under 16, the same maximum applies and the minimum is six months. The mixed-unit maximum is carried in prose. (prose conditions marked debt).",
   "conditions": [
-   "Sexual assault prosecuted summarily; the minimum applies only if the complainant is under 16"
+   "Sexual assault prosecuted summarily; the same maximum applies at any age, and the minimum applies only when the complainant is under 16"
   ],
   "overrides": [],
   "quote": "an offence punishable on summary conviction and is liable to imprisonment for a term of not more than two years less a day",
@@ -207,7 +207,7 @@
   "section": "272",
   "kind": "penalty",
   "actor": "a person who commits the specified offence",
-  "statement": "Any other case is indictable and the maximum is fourteen years. (prose conditions marked debt).",
+  "statement": "For a conviction under subsection (1) not covered by the preceding penalty categories, the maximum is fourteen years. (prose conditions marked debt).",
   "conditions": [
    "The case falls outside the preceding penalty categories"
   ],
@@ -229,7 +229,7 @@
   "section": "272",
   "kind": "definition",
   "actor": "the court",
-  "statement": "For paragraph (2)(a), count earlier convictions under this section, ss. 85(1), 85(2), 244 or 244.2, or under ss. 220, 236, 239, 273, 279(1), 279.1, 344 or 346 if a firearm was used in committing the earlier offence. Exclude any conviction ten or more years before the present conviction after excluding time in custody. (prose conditions marked debt).",
+  "statement": "For paragraph (2)(a), an earlier conviction under this section or under ss. 85(1), 85(2), 244 or 244.2 counts as an earlier offence. An earlier conviction under ss. 220, 236, 239, 273, 279(1), 279.1, 344 or 346 counts only if a firearm was used in committing that earlier offence. In either group, exclude the earlier offence if ten years or more elapsed between the two conviction dates, excluding time in custody. (prose conditions marked debt).",
   "conditions": [
    "Determine whether a conviction counts as an earlier offence for paragraph (2)(a)"
   ],
@@ -258,8 +258,8 @@
   "provision": "272(4)",
   "section": "272",
   "kind": "duty",
-  "actor": "the court",
-  "statement": "When applying subsection (3), consider only the order of convictions. The order of the offences and whether an offence preceded or followed a conviction are immaterial.",
+  "actor": "the decision-maker applying subsection (3)",
+  "statement": "When applying subsection (3), consider only the order of convictions. Do not consider the order of commission or whether any offence occurred before or after any conviction.",
   "conditions": [],
   "overrides": [],
   "quote": "the only question to be considered is the sequence of convictions",
@@ -348,7 +348,7 @@
   "section": "273",
   "kind": "penalty",
   "actor": "a person who commits the specified offence",
-  "statement": "Any other case is indictable and the maximum is life imprisonment. (prose conditions marked debt).",
+  "statement": "For a conviction under subsection (1) not covered by the preceding penalty categories, the maximum is life imprisonment. (prose conditions marked debt).",
   "conditions": [
    "The case falls outside the preceding penalty categories"
   ],
@@ -364,7 +364,7 @@
   "section": "273",
   "kind": "definition",
   "actor": "the court",
-  "statement": "For paragraph (2)(a), count earlier convictions under this section, ss. 85(1), 85(2), 244 or 244.2, or under ss. 220, 236, 239, 272, 279(1), 279.1, 344 or 346 if a firearm was used in committing the earlier offence. Exclude any conviction ten or more years before the present conviction after excluding time in custody. (prose conditions marked debt).",
+  "statement": "For paragraph (2)(a), an earlier conviction under this section or under ss. 85(1), 85(2), 244 or 244.2 counts as an earlier offence. An earlier conviction under ss. 220, 236, 239, 272, 279(1), 279.1, 344 or 346 counts only if a firearm was used in committing that earlier offence. In either group, exclude the earlier offence if ten years or more elapsed between the two conviction dates, excluding time in custody. (prose conditions marked debt).",
   "conditions": [
    "Determine whether a conviction counts as an earlier offence for paragraph (2)(a)"
   ],
@@ -393,8 +393,8 @@
   "provision": "273(4)",
   "section": "273",
   "kind": "duty",
-  "actor": "the court",
-  "statement": "When applying subsection (3), consider only the order of convictions. The order of the offences and whether an offence preceded or followed a conviction are immaterial.",
+  "actor": "the decision-maker applying subsection (3)",
+  "statement": "When applying subsection (3), consider only the order of convictions. Do not consider the order of commission or whether any offence occurred before or after any conviction.",
   "conditions": [],
   "overrides": [],
   "quote": "the only question to be considered is the sequence of convictions",
