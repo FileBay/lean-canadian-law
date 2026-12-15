@@ -5919,6 +5919,9 @@ inductive ItaDivFact where
   | hasPartIVTaxPayableForYear
   | claimedLossesUnderS186_1cOrD
   | wouldHaveBothErdtohParaAAndNerdtohParaBAbsentS186_1cOrD
+  | corporationInFirstTaxYearToWhichS129_4ErdtohApplies
+  | ccpcThroughoutS129_5FirstAndPrecedingTaxYears
+  | s89_11ElectionAppliesInS129_5TaxYearOrPrecedingYear
   | isPredecessorCorpInS87_1Amalgamation
   | hasRdtohAtEndOfS87_2aYear
   | newCorpFirstYearSubjectToS129_4Erdtoh
