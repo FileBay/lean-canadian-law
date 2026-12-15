@@ -1084,7 +1084,7 @@ stopover condition cannot trigger the negotiation branch. Check a journey
 with a specified origin and a different place of negotiation. Reviewed
 fix: #673.
 
-### 63. A subject-to limitation embedded in a deeming omitted as an edge
+### 64. A subject-to limitation embedded in a deeming omitted as an edge
 
 A provision recorded a deeming but omitted the separate `subjectTo` relation
 that limits the deemed treatment by another encoded provision. Instance:
