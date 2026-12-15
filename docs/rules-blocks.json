@@ -3610,6 +3610,21 @@
             "Provisions outside ss. 126 to 143 (E-5.6 Parts I, II, IV, VII.1, ss. 19(3), 38, 39, 44, 65.1, 90, 91, 103; Federal Courts Act)",
             "Versions after the pinned 2026-06-18 pit-date snapshot"
           ]
+        },
+        {
+          "layer": "cross-family-judge",
+          "who": "Independent cross-family lawyer agent, OpenAI Codex (gpt-6-luna); three isolated blind batch sittings used the current-runner fallback because gpt-6.2-sol was unavailable",
+          "date": "2026-12-15",
+          "sourceVersion": "Employment Insurance Act (E-5.6), English and French Justice Canada XML; lims:pit-date 2026-06-18; lims:current-date 2026-06-21; EN and FR source SHA-256 values in packet",
+          "scope": "All 44 rules and all 8 fields per rule (352 verdicts), bilingual pass; claim #1186, statement hash stmt-2f4f6cf4 verified on upstream/main",
+          "found": "21 wrong, 4 missing, 21 contestable fields; principal findings and quoted anchors are in the raw verdict file. Unresolved bilingual escalations: ss. 126(1)(a), 126(13), 126(18), 129 and 138. Full details, prior-run disagreements and mechanical status are in the summary.",
+          "artifact": "verifications/ei-admin-enforcement/openai-codex-gpt-6-luna-2026-12-15.json; summary and full per-rule packet alongside",
+          "notChecked": [
+            "case law",
+            "guidance divergence",
+            "provisions outside the closure",
+            "versions after the pinned date"
+          ]
         }
       ],
       "dependsOn": [

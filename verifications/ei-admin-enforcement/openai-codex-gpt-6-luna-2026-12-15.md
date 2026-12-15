@@ -1,0 +1,59 @@
+# Independent verification: ei-admin-enforcement
+
+- **Reviewer role:** Independent cross-family lawyer agent
+- **Model family and version:** OpenAI Codex, gpt-6-luna
+- **Date:** 2026-12-15
+- **Layer:** Cross-family judge (the block entry on `upstream/main` records the drafter as `google/gemini-4-neon`)
+- **Statement hash:** `stmt-2f4f6cf4`, verified in `docs/rules-blocks.json` on `upstream/main`
+- **Source version:** Employment Insurance Act (E-5.6), English and French Justice Canada XML; `lims:pit-date 2026-06-18`, `lims:current-date 2026-06-21`. EN and FR XML SHA-256 hashes are recorded in the packet.
+
+## Scope and method
+
+All 44 rules and all eight encoded fields per rule were reviewed (352 field verdicts), with official English and French text, the rule-shape contract, definition closure, override neighbourhoods, the block's kernel combination checks, and the error-pattern library. The rules were reviewed in three bounded, blind sittings: EI-126 (23 records), EI-129 to EI-134 (11), and EI-135 to EI-142 (10). `gpt-6.2-sol` was unavailable in the model list, so the isolated-subagent fallback used gpt-6-luna.
+
+## Findings
+
+
+| Field | Wrong | Missing | Contestable |
+|---|---:|---:|---:|
+| kind | 5 | 0 | 7 |
+| actor | 1 | 0 | 6 |
+| statement | 9 | 4 | 4 |
+| conditions | 6 | 0 | 1 |
+| amounts | 0 | 0 | 1 |
+| formula | 0 | 0 | 0 |
+| overrides | 0 | 0 | 2 |
+| defLinks | 0 | 0 | 0 |
+| **Total** | **21** | **4** | **21** |
+
+The principal findings are: s. 126(12) does not preserve the reasonable-grounds test for the dwelling-house being a s. 126(10) place; s. 126(13) omits the refusal and document-location predicates; s. 126(20) combines copying authority with certified-copy evidentiary effect under one kind/actor formulation; s. 129 omits the French text's express absence-of-bad-faith qualification; ss. 134(1) to (3) encode evidentiary effects as `applicationGate` and omit certification/appearance predicates; s. 135(1) omits several offence particulars; s. 135(3) conflates its two distinct additional-fine measures; and s. 140 omits all four regulatory subject areas.
+
+All `wrong` and `contestable` field verdicts have exact English or French statutory anchors in the raw JSON. Bilingual escalations address ss. 126(1)(a), 126(13), 126(18), 129 and 138.
+
+## Prior registry run
+
+The only prior run recorded on `upstream/main` is the same-family Gemini bilingual second reading. I did not inspect its raw verdict file. Its registry summary says four findings were fixed before commit and records unresolved bilingual differences at ss. 126(1)(a), 126(13), and 126(18). This run independently agrees that ss. 126(1)(a) and 126(18) remain unresolved; it also finds omitted statutory predicates in s. 126(13). The prior summary's resolved calls for s. 126(12) and s. 126(20) conflict with this run's field readings. The prior summary says the s. 135(1) mens rea/declaration wording was restored; this run agrees those phrases appear but finds other offence particulars omitted. The s. 129 privilege wording receives a stronger unresolved bilingual finding here than the earlier summary's shared-meaning note.
+
+## Mechanical checks
+
+- Block renderer/checker: **PASS** — 44 rules, 4 definitions, 9 override edges (6 internal, 3 external), 11 defLinks; section, quote and override-word checks pass.
+- `python3 tools/check_golden.py --committed-only`: **PASS**, zero faults. The block has no fact-pattern goldens; its Lean slice has four edge-combination theorems.
+- `python3 tools/check_counts.py`: **PASS**.
+- `tools/accounting.py`: not run; there is no `tools/accounting-vars-ei-admin-enforcement.json`.
+- Comparators and boundary suite: not applicable; no typed formulas.
+- Targeted Lean check: pending in the shared throttled Lake queue. Full `lake build CaLaw` remains pending and will be run once before filing.
+
+## Not checked
+
+- Case law
+- Guidance divergence
+- Provisions outside the definition closure
+- Versions after the pinned date
+
+French text was checked for every rule.
+
+## Jurisdiction and priority intersections
+
+This is a federal Employment Insurance Act administration and enforcement block. Its collection, employer-remittance, inspection, CRA-referral, evidence, offence and reporting provisions intersect with business and regulatory compliance. The block does not encode the ITA, ETA, BIA, CBCA or provincial Securities Acts; no CBCA or provincial securities intersection was identified in this run.
+
+Raw per-rule verdicts and the complete packet are in the matching `.json` files.
