@@ -2228,6 +2228,22 @@
             "versions after the source snapshot"
           ],
           "bilingual": true
+        },
+        {
+          "layer": "cross-family-judge",
+          "who": "independent lawyer agent; OpenAI Codex, GPT-6 Luna",
+          "date": "2026-12-15",
+          "sourceVersion": "Justice Canada Criminal Code (C-46), consolidation 2026-07-22; laws-lois-xml commit 37bd482b1bbcff2da542853f6b14c7cf5b6f836f; LIMS pit-date 2026-07-18, current-date 2026-07-21; EN SHA-256 acfbc183b0281f0e2817193a002a4a1893bb15abf8ebef5e761d3657b794e518; FR SHA-256 b55a7f16c667b5fbe3c6ba37d79570391e8e50f2bdde1f5c5dcf66c91831a679",
+          "scope": "40 rules; all eight fields per rule; bilingual comparison and operative-scope review from per-rule official EN/FR packets.",
+          "found": "320 fields: 293 ok, 14 missing conditions, 11 contestable (statement 5, actor 2, conditions 2, overrides 2), and 2 wrong (actor 1, defLinks 1 surplus link). Eight quote-span findings recorded separately. Seven bilingual escalations across six scope questions and two override-target escalations; no rule changes.",
+          "artifact": "verifications/cc-assaults/openai-codex-gpt-6-luna-2026-12-15.json",
+          "notChecked": [
+            "French version",
+            "case law",
+            "guidance divergence",
+            "provisions outside the closure",
+            "versions after the pinned date"
+          ]
         }
       ],
       "dependsOn": [
