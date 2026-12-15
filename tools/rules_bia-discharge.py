@@ -220,7 +220,7 @@ DATA = [
       "to the extent that those provisions are not inconsistent with this "
       "section,",
       [E("exception", "the provisions of this Act concerning the discharge "
-         "of bankrupts",
+         "of bankrupts to the extent they are inconsistent with section 168.1",
          "to the extent that those provisions are not inconsistent with this "
          "section",
          "Priority clause: the general discharge provisions yield to (do not "
