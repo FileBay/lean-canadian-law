@@ -3817,6 +3817,37 @@
             "versions after the pinned date"
           ],
           "statementHash": "stmt-4f0fd5bf"
+        },
+        {
+          "layer": "second-reading",
+          "who": "independent lawyer agent, second reading — OpenAI Codex, gpt-6-luna",
+          "date": "2026-12-14",
+          "sourceVersion": "Excise Tax Act (E-15), Justice Canada XML snapshot 855cdfc65207a6906c414e09a77d7f93267c5356; English and French; consolidation 2026-10-30 (lims:pit-date 2026-10-29)",
+          "scope": "22/22 rules; 176/176 fields across kind, actor, statement, conditions, amounts, formula, overrides and defLinks; English and French provision text read for every rule.",
+          "found": {
+            "byField": {
+              "actor": {
+                "contestable": 1
+              },
+              "amounts": {
+                "wrong": 1
+              }
+            },
+            "classes": [
+              "contestable duty-bearer identity under passive signing language",
+              "amount descriptor reverses statutory upper-limit direction"
+            ],
+            "disagreements": "58 field verdict differences against three prior raw runs; itemized in the summary and raw record.",
+            "summary": "ETA-279-A.actor remains contestable on who bears the signature duty; ETA-280p2.amounts calls the $25 ceiling a minimum. No rules were modified."
+          },
+          "artifact": "verifications/eta-admin-return-interest/openai-codex-gpt-6-luna-independent-reading-2026-12-14.json and verifications/eta-admin-return-interest/openai-codex-gpt-6-luna-independent-reading-2026-12-14.md",
+          "notChecked": [
+            "case law",
+            "guidance divergence",
+            "provisions outside the closure",
+            "versions after the pinned date"
+          ],
+          "statementHash": "stmt-4f0fd5bf"
         }
       ],
       "boundary": "suite-passing",
