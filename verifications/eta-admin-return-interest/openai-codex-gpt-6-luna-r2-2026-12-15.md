@@ -181,7 +181,7 @@ All status disagreements against the five prior raw verdict files are itemized i
 - Provisions outside the closure (named dependencies are gap calls)
 - Versions after the pinned date
 
-French version was checked for all 22 rules.
+French version was checked for all 22 rules; prior raw runs also report bilingual coverage, so no previously unchecked menu item was newly covered.
 
 ## Evidence
 
