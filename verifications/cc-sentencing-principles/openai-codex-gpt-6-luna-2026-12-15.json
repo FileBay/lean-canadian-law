@@ -1218,7 +1218,17 @@
         "verdict": "pass",
         "reason": "No additional definition-scope issue was identified in this packet."
       },
-      "gapCalls": [],
+      "gapCalls": [
+        {
+          "what": "The shared bilingual meaning of the criterion connecting victim-impact evidence to age and personal circumstances cannot be settled from the packet; English may make them considerations while French may make them causal.",
+          "where": "Criminal Code s. 718.2(a)(iii.1), English and French texts in the packet.",
+          "fields": [
+            "statement",
+            "bilingualMeaning"
+          ],
+          "packetQuote": "EN: “considering their age and other personal circumstances”; FR: “en raison de son âge et de tout autre élément de sa situation personnelle”."
+        }
+      ],
       "escalations": [
         {
           "question": "The causal nexus determines the scope of the deemed aggravating evidence.",
@@ -2735,7 +2745,17 @@
         "verdict": "pass",
         "reason": "No additional definition-scope issue was identified in this packet."
       },
-      "gapCalls": [],
+      "gapCalls": [
+        {
+          "what": "The French penalty limb does not expressly identify the regulatory-body issuer required by the English sanction limb, so the covered prior measures cannot be aligned confidently.",
+          "where": "Criminal Code s. 718.21(g), English and French texts in the packet.",
+          "fields": [
+            "statement",
+            "bilingualMeaning"
+          ],
+          "packetQuote": "EN: “sanctioned by a regulatory body for similar conduct”; FR: “les déclarations de culpabilité ou pénalités dont l’organisation” and “a fait l’objet pour des agissements similaires”."
+        }
+      ],
       "escalations": [
         {
           "question": "The source of a qualifying sanction and the range of qualifying prior measures differ across versions.",
@@ -3831,6 +3851,34 @@
         "decision": "resolved; wrong",
         "reason": "The subsection (8) repeal annotation is outside the subsection (7) rule."
       }
-    ]
+    ],
+    "followUp": {
+      "agentRole": "isolated Layer 6 adjudication agent",
+      "modelFamily": "OpenAI Codex",
+      "modelVersion": "gpt-6-luna",
+      "date": "2026-12-15",
+      "sourceVersion": "Criminal Code (C-46), C-46.xml, English and French; lims:pit-date 2026-07-18 and lims:current-date 2026-07-21 in both source files under src-data/laws-lois-xml.",
+      "scope": "Three bilingual escalations, adjudicated from draft rule data, statutory English and French packet text, and docs/rule-shape.md only.",
+      "decisions": [
+        {
+          "rule": "CC-718.2-A-III1",
+          "field": "statement and bilingualMeaning",
+          "decision": "gap call; shared criterion cannot be settled from packet",
+          "reason": "EN “considering their age and other personal circumstances” can describe factors considered in assessing significance; FR “en raison de son âge et de tout autre élément de sa situation personnelle” can make them causal. The difference affects the deemed aggravator criterion, not the deeming edge."
+        },
+        {
+          "rule": "CC-718.21-B",
+          "field": "statement and bilingualMeaning",
+          "decision": "contestable retained",
+          "reason": "EN “degree of planning involved in carrying out the offence and the duration and complexity of the offence”; FR “le degré de complexité des préparatifs reliés à l’infraction et de l’infraction elle-même et la période au cours de laquelle elle a été commise”. Planning and complexity of preparations overlap but are not demonstrably coextensive; the organization-sentence condition is shared."
+        },
+        {
+          "rule": "CC-718.21-G",
+          "field": "statement and bilingualMeaning",
+          "decision": "gap call; covered prior measures cannot be aligned confidently",
+          "reason": "EN “sanctioned by a regulatory body for similar conduct” expressly limits the issuer; FR “les déclarations de culpabilité ou pénalités dont l’organisation” / “a fait l’objet pour des agissements similaires” does not expressly name that issuer. The mismatch affects the sanction factor, while the organization and participating-representative alternatives are parallel."
+        }
+      ]
+    }
   }
 }

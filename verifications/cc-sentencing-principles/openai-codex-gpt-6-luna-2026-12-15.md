@@ -28,7 +28,7 @@ Across the 368 core-field judgments: 2 missing conditions, 1 wrong defLinks fiel
 
 Bilingual pass (46 rules): 26 versions agree, 17 diverge with a shared meaning recorded, and 3 diverge and are escalated. The three escalations are s. 718.2(a)(iii.1) (contextual versus causal connection), s. 718.21(b) (planning versus complexity of preparations), and s. 718.21(g) (regulatory-body sanction versus the French penalty wording). For s. 718.21(f), the narrower shared meaning is regulatory penalties, as specified in EN.
 
-Five gap calls identify the missing definition of “serious offence,” “intimate partner” (used by ss. 718.2(a)(ii) and 718.201), and “peace officer,” plus the case-law interpretation of s. 718.2(e). Three bilingual escalations remain contestable after adjudication. The s. 718.04 condition question was resolved as adequate because the statement retains the example and the condition carries the broader vulnerability test. No guidance-dependent finding was made.
+Seven gap calls identify the missing definition of “serious offence,” “intimate partner” (used by ss. 718.2(a)(ii) and 718.201), and “peace officer,” the case-law interpretation of s. 718.2(e), and two unresolved shared-meaning gaps at ss. 718.2(a)(iii.1) and 718.21(g). A further isolated Layer 6 reading retains s. 718.21(b) as contestable because “degree of planning” and “degree of complexity of preparations” are not demonstrably coextensive. The s. 718.04 condition question was resolved as adequate because the statement retains the example and the condition carries the broader vulnerability test. No guidance-dependent finding was made.
 
 ## Mechanical checks
 
@@ -44,7 +44,7 @@ Five gap calls identify the missing definition of “serious offence,” “inti
 
 Compared after completing this run’s verdicts:
 
-- Against the Gemini cross-family run: agreement on missing `CC-718.3-2.conditions` and `CC-718.3-7.conditions`, and on wrong `CC-718.2-A.defLinks`; fresh adjudication resolves `CC-718.04.conditions` as adequate; `CC-718.2-A-III1.statement` remains contestable rather than missing. This run accepts `CC-718.3-4.amounts` because the five-year lookback appears in the statement and the prose rule has no typed amount; the Gemini run marked it missing. This run marks the subsection (8) repeal annotation appended to `CC-718.3-7.statement` wrong after adjudication; Gemini did not flag it.
+- Against the Gemini cross-family run: agreement on missing `CC-718.3-2.conditions` and `CC-718.3-7.conditions`, and on wrong `CC-718.2-A.defLinks`; fresh adjudication resolves `CC-718.04.conditions` as adequate; the bilingual mismatch at `CC-718.2-A-III1.statement` is now recorded as a gap call rather than treated as a field omission. This run accepts `CC-718.3-4.amounts` because the five-year lookback appears in the statement and the prose rule has no typed amount; the Gemini run marked it missing. This run marks the subsection (8) repeal annotation appended to `CC-718.3-7.statement` wrong after adjudication; Gemini did not flag it.
 - For bilingual readings: this run identifies 13 additional shared-meaning divergences compared with the prior same-family summary; the rule IDs are recorded in the raw `disagreements` array. It escalates the planning/preparation difference in s. 718.21(b), which the Gemini run resolved to a shared meaning; it retains a shared meaning for s. 718.21(f), matching Gemini’s result. It agrees with Gemini that s. 718.21(g) and s. 718.2(a)(iii.1) need escalation. The 13 additional shared-meaning divergences and the two additional escalations on ss. 718.2(a)(iii.1) and 718.21(g) are itemized in the raw `disagreements` array.
 - Against the same-family second reading: it recorded the actor on `CC-718.1` and the kind on the ten s. 718.21 factor rules as contestable; this run records the court as actor and the factors as duties under the express chapeau duty. The corrected `CC-718.2-A.statement` agrees with this run.
 
@@ -56,7 +56,7 @@ Compared after completing this run’s verdicts:
 - provisions outside the closure
 - versions after the pinned date
 
-The fixed menu above is preserved as required by the verification protocol. The bilingual pass itself used the packet’s French XML. The fresh Layer 6 adjudication used only the rule-shape contract, the packet text, and the two quoted readings; `gpt-6.2-sol` was unavailable, so the isolated current-runner fallback was used.
+The fixed menu above is preserved as required by the verification protocol. The bilingual pass itself used the packet’s French XML. Both Layer 6 passes used isolated current-runner fallback agents because `gpt-6.2-sol` was unavailable. The second pass used only the three draft rules, their statutory EN/FR packet text, and `docs/rule-shape.md`; it added two gap calls and retained one contestable divergence.
 
 ## Artifact
 
