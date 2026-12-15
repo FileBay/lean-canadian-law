@@ -1248,3 +1248,14 @@ meaning. Check: compare timing reference points in both official texts for
 each bilingual condition, test the boundary event where their reference
 points differ, and record the text and unresolved legal meaning in the rule's
 statement and affected condition.
+
+### 75. Override edge direction contradicts the priority clause
+
+An override kind can point priority the wrong way even when its target,
+quoted words, and explanatory note are individually plausible. Instance:
+Bankruptcy and Insolvency Act s. 168.1(3) limits general discharge provisions
+to those not inconsistent with s. 168.1; the first record used `subjectTo`
+from s. 168.1(3) to the general provisions, although those provisions yield
+where inconsistent. Check: read the statutory qualifier and note together
+with the direction assigned to the edge kind. Ensure an `exception` target
+names the inconsistent portion to which the exception applies.
