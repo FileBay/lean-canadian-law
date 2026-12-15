@@ -112,9 +112,13 @@ def changes(before, after, sections):
         _, old, refs, placeholders = before[lang]
         _, new, new_refs, new_placeholders = after[lang]
         tracked = set(sections)
+        old_schedules = {key for key in old if key.startswith("schedule-")}
+        new_schedules = {key for key in new if key.startswith("schedule-")}
         for label in sections:
             if label.startswith("Sch."):
-                tracked.update(k for k in old.keys() | new.keys() if k.startswith("schedule-"))
+                if not old_schedules or not new_schedules:
+                    reasons.add(f"{lang}:check-{label}")
+                tracked.update(old_schedules | new_schedules)
                 continue
             if label not in old or label not in new or label in placeholders | new_placeholders:
                 reasons.add(f"{lang}:check-{label}")
