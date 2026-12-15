@@ -1016,3 +1016,16 @@ targets; the second reader checks this against the statutory text.
 ### 56. Unclaimed sizing estimates counted as written rules
 
 An unclaimed block without an exported rules file may still mention an estimated rule count in its registry notes. Counting that number as written rules falsely labels the block as ready for checks. Prefer the actual exported list. With no export on an unclaimed row, count zero. Keep the legacy fallback for completed records. Regression cases exercise both an estimate-only row and an unclaimed row with a real export. Source: confirmed finding #1142.
+
+## Bilingual definition qualifiers
+
+### 57. The same qualification attaches to different actors in a definition
+
+Excise Tax Act s. 123(1), paragraph (b) of the definition of
+“telecommunication service”, qualifies the person whose facilities are made
+available in English and the person making them available in French (Finding
+#682). A supplier can make another person's facilities available, so treating
+the facility provider and the supplier as a single actor can hide the
+difference. Check each language independently for the actor modified by the
+qualification. Record both attachments in the rule and refer unresolved
+shared meaning for adjudication.
