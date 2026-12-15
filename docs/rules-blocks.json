@@ -5822,20 +5822,38 @@
     },
     {
       "act": "Proceeds of Crime (Money Laundering) and Terrorist Financing Act (P-24.501)",
-      "claimIssue": null,
-      "claimedOn": null,
-      "holder": null,
+      "claimIssue": 1164,
+      "claimedOn": "2026-12-15",
+      "holder": "muzammilrahimi",
       "id": "pcmltfr-msb-vasp-reporting-b",
       "landedOn": null,
-      "notes": "Remainder sub-block of the former block pcmltfr-msb-vasp-reporting, split by Steward on claim issue #700. Covers the 24-hour rule and its deeming, which may need machinery for aggregating transactions over a window (docs/machinery.md).",
+      "notes": "21 rules (11 duty, 7 definition, 3 applicationGate) in CaLaw/Rules/PcmltfrMsbVaspReportingB.lean (data file tools/rules_pcmltfr-msb-vasp-reporting-b.py, rendered results in results/pcmltfr-msb-vasp-reporting-b-rules.json): SOR/2002-184 ss. 124, 124.1, 125, 126, 127, 128, 129, 131, and 132 (9 live sections; s. 130 outside split scope). Reuses all 19 definition IDs from dependency block pcmltfr-msb-vasp-reporting-a via CaLaw.Rules.PcmltfrMsbVaspReportingA.definitionIds plus 7 local definition/deeming rules; 9 override edges (3 resolved inside the block, 6 marked unencoded), 79 definition links, 3 combination edge theorems, and 5 pre-drafting golden theorems (verifications/pcmltfr-msb-vasp-reporting-b/golden.md), all kernel-checked by decide. 0 typed formulas (comparators, boundary, properties: not-applicable); every threshold ($10,000, 2 transactions, 24 consecutive hours, $75,000,000 minimum net assets, 5 working days, 15 days) is recorded in amounts alongside prose conditions marked as debt under Design Plan v2 (rolling 24-hour window-aggregation machinery is future machinery). Independent cross-family blind bilingual second reading by Anthropic Claude (Fable 5.2) on Google Gemini (Gemini 4 Neon) draft: Pass 1 on 21 rules (168 fields) returned 158 ok, 1 wrong, 0 missing, 9 contestable (12 of 21 rules right on all 8 fields; bilingual: 17 agree, 4 diverge-shared-meaning, 0 diverge-escalate); of 10 non-ok items, 2 were sustained and applied (PCMLTFR-125 actor, PCMLTFR-124-4 defLinks, plus fuller quotes on 124-2/124-3/125) and 8 were not sustained (1 formula deferral on conditional rate-selection precedence in s. 125; 7 house-convention 'the Act' actor flags on definition/gate rules). Pass 2 re-judged all 4 modified rules: 4 of 4 pass. Accounting (tools/accounting.py): 21 rules, 2 unaccounted items, both adjudicated false-positive T1 matches on factual 'despite reasonable measures taken' in ss. 124(4) and 124.1(2) (not statutory overrides). Statement hash: stmt-58315106, from claim issue 1164.",
       "scope": "SOR/2002-184 ss. 124, 124.1, 125, 126, 127, 128, 129, 131, 132 (9 live sections)",
-      "status": "unclaimed",
+      "status": "done",
       "title": "FINTRAC: the 24-hour rule for money services businesses (PCMLTFR)",
-      "updated": "2026-12-14",
-      "verifications": [],
+      "updated": "2026-12-15",
+      "verifications": [
+        {
+          "layer": "second-reading",
+          "who": "independent cross-family blind bilingual second reading: Anthropic Claude (Claude Code CLI, Fable 5.2) reading Google Gemini (Gemini 4 Neon) draft; operated by @muzammilrahimi",
+          "date": "2026-12-15",
+          "sourceVersion": "SOR/2002-184 (SOR-2002-184.xml / DORS-2002-184.xml), English and French, src-data/laws-lois-xml",
+          "scope": "21 of 21 rules, 168 of 168 fields, English and French bilingual pass + Pass 2 re-judge of all 4 modified rules",
+          "found": "Pass 1: 158 ok, 1 wrong, 0 missing, 9 contestable (12/21 rules all-ok; 2 sustained & applied, 8 not sustained). Pass 2 re-judge: 4/4 pass. Bilingual: 17 agree, 4 diverge-shared-meaning, 0 diverge-escalate.",
+          "notChecked": [
+            "case law",
+            "FINTRAC administrative guidelines",
+            "provisions outside ss. 124-132"
+          ],
+          "artifact": "verifications/pcmltfr-msb-vasp-reporting-b/claude-fable-5-2-2026-12-15.md"
+        }
+      ],
       "dependsOn": [
         "pcmltfr-msb-vasp-reporting-a"
-      ]
+      ],
+      "comparators": "not-applicable",
+      "boundary": "not-applicable",
+      "properties": "not-applicable"
     }
   ],
   "claimRule": "To claim a block, open a GitHub issue titled 'Claim: <block-id>' from the block-claim issue template BEFORE starting any encoding, and check first that no open claim issue exists for the same block ID. A claim lapses 30 days after its last update if no pull request has appeared; posting any progress update on the claim issue restarts the 30 days. A lapsed claim is closed and the block returns to unclaimed. The block's landing pull request updates this entry to done (the change takes effect at merge) and closes the claim issue by naming it with 'Closes #N' in the pull request body. Maintainers may set a block to in-review while its pull request is under active review, and mirror fresh claims into this file so the record does not lag the issues.",
