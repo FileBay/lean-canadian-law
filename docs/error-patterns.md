@@ -1363,6 +1363,21 @@ its own rule kind, quote the complete language for each, and carry any
 actual-payment limit into the permission's conditions. The second reading
 checks the rule kinds and scopes against the statutory verbs and limits.
 
+### 82. A percentage threshold loses its statutory denominator and aggregation group
+
+A prose rule compresses a percentage test to an unqualified ownership
+percentage, dropping both the statutory unit to which the ceiling applies and
+the persons whose ownership must be aggregated. Instance: Income Tax Act
+ss. 112(3.32)(a), 112(4.01)(a), and 112(4.11)(a), `DIV-112-3.32`,
+`DIV-112-4.01`, and `DIV-112-4.11` (Finding #230): each statement reduced the
+test to `<=5% ownership` or `<=5% aggregate ownership`, omitting the shares
+“of any class” and persons not dealing at arm's length (including the trust
+and beneficiary group in s. 112(3.32)). Check: for every statutory percentage
+threshold in a prose rule, compare the complete denominator and aggregation
+group in both official languages with the statement and conditions; preserve
+the share class, relevant persons, and timing of measurement. No complete
+mechanical form.
+
 ### Bilingual flags from historical repeal notices
 
 H-5.8 retains six section-level repeal notices in English. French records
