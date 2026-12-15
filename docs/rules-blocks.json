@@ -2750,6 +2750,23 @@
             "provisions outside this block's XML scope"
           ],
           "artifact": "verifications/cc-theft-robbery/google-gemini-4-neon-2026-12-15.md"
+        },
+        {
+          "layer": "cross-family-judge",
+          "who": "independent lawyer agent, OpenAI Codex, model version gpt-6-luna",
+          "date": "2026-12-15",
+          "sourceVersion": "Criminal Code (C-46), Justice Canada XML, consolidation 2026-07-22; lims:pit-date 2026-07-18; lims:current-date 2026-07-21; English and French src-data snapshot",
+          "scope": "43 of 43 rules; 344 of 344 fields (kind, actor, statement, conditions, amounts, formula, overrides, defLinks); bilingual pass on all 43 provisions",
+          "found": "312 ok, 15 missing, 0 wrong, 17 contestable. Missing: conditions 6, defLinks 9. Contestable: kind 6, statement 2, conditions 1, overrides 4, defLinks 4. See raw artifact for anchors and escalations.",
+          "artifact": "verifications/cc-theft-robbery/openai-codex-gpt-6-luna-2026-12-15.json and verifications/cc-theft-robbery/openai-codex-gpt-6-luna-2026-12-15.md; packet: verifications/cc-theft-robbery/openai-codex-gpt-6-luna-2026-12-15-packets.json",
+          "notChecked": [
+            "French version: bilingual pass run on all provisions; divergences recorded",
+            "case law",
+            "guidance divergence",
+            "provisions outside the closure",
+            "versions after the pinned date",
+            "packet scope manifest is the block's registry note, which carries the same-family second reading's tally line; the packet held no earlier cross-family verdicts and no per-field verdicts from any earlier run"
+          ]
         }
       ],
       "dependsOn": [
