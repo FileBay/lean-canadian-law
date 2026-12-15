@@ -998,9 +998,19 @@ Income Tax Act s. 112(2.4) bars deductions under ss. 112(1), 112(2), and
 composite exception or override phrase and record an edge for each target;
 mark targets outside the slice `targetEncoded := false`.
 
+### 55. A deeming scope names multiple encoded provisions but records one
 
+A deeming provision expressly applies for the purposes of more
+than one provision, but its override list records an edge for
+only one of them. Instance: Income Tax Act s. 112(2.22) deems a
+share issued at the guarantee time for purposes of both
+ss. 112(2.2) and 112(2.21); `DIV-112-2.22` initially recorded
+only the edge to s. 112(2.2), omitting encoded
+`DIV-112-2.21` (Finding #403). Check: compare each provision
+named in the deeming provision's scope with the rule's override
+targets; the second reader checks this against the statutory text.
 
-### 55. Condition subject swapped while the rule quote stops short of the paragraph
+### 56. Condition subject swapped while the rule quote stops short of the paragraph
 
 A multi-paragraph rule's `statement` and `conditions` paraphrase
 a later paragraph by substituting a different limb from a
@@ -1024,20 +1034,3 @@ marginal note) so the verbatim check covers the full span, and on
 second reading verify the grammatical subject of every purpose or
 satisfaction test in `statement` and `conditions` against both
 official texts and any gated sibling rule (`ITA-127.1-2-2`).
-### 40. An enacted disjunction between nested alternatives encoded as a sum
-### 36. An application gate omits its edge to the gated rule
-
-An `applicationGate` states that another encoded provision applies under
-specified circumstances but carries no override edge to that provision,
-leaving the rule graph disconnected from the gate it describes. Instance:
-Income Tax Act s. 112(5) (`DIV-112-5`, Finding #474), which says
-“Subsection 112(5.2) applies to the disposition of a share by a taxpayer in a
-taxation year where” but had `overrides: []` despite encoded s. 112(5.2).
-Pattern 18 concerns missing edges for provisions that replace or displace
-another provision's amounts; this pattern covers the application relation
-declared by a gate. Check: no complete mechanical form. For each
-`applicationGate`, the second reading identifies provisions named as
-applying in the operative English and French text and verifies that each
-encoded target has the corresponding override edge on the gate, quoting the
-operative words.
-### 37. An enacted disjunction between nested alternatives encoded as a sum
