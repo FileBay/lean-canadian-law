@@ -2409,6 +2409,23 @@
             "Provisions outside ss. 278.29 to 278.98 (s. 276 in cc-sexual-activity-evidence; s. 278.1 definitions in cc-records-production; ss. 675-676 appeals; predicate sexual offences)",
             "Versions after the pinned 2026-07-18 pit-date snapshot"
           ]
+        },
+        {
+          "layer": "cross-family-judge",
+          "who": "independent cross-family lawyer agent: OpenAI Codex, GPT-6 Luna (different family from the recorded Google Gemini drafter)",
+          "model": "openai-codex-gpt-6-luna",
+          "date": "2026-12-15",
+          "sourceVersion": "Justice Canada laws-lois-xml snapshot 855cdfc65207a6906c414e09a77d7f93267c5356; Criminal Code (C-46) EN src-data/laws-lois-xml/eng/acts/C-46.xml SHA-256 acfbc183b0281f0e2817193a002a4a1893bb15abf8ebef5e761d3657b794e518 and FR src-data/laws-lois-xml/fra/lois/C-46.xml SHA-256 b55a7f16c667b5fbe3c6ba37d79570391e8e50f2bdde1f5c5dcf66c91831a679; lims pit-date 2026-07-18, current-date 2026-07-21. XML records ss. 278.29-278.38 in force from 2026-07-18 and s. 278.98 from 2021-05-06; applicability is limited to this pinned consolidation.",
+          "statementHash": "stmt-45969c4e (verified in docs/rules-blocks.json)",
+          "scope": "All 36 rules, all eight fields (288 fields), English and French statutory text, definition closure, override neighbourhood and operative phrase accounting.",
+          "found": "262/288 ok; 12 wrong, 11 missing, 3 contestable. Wrong: actor 2, statement 8, overrides 2. Missing: conditions 11. Contestable: kind 1, statement 2. Findings include s. 278.29(3) factor scope; narrowed decision-makers; wrong actors on publication-ban exemptions; omitted conditions/triggers; bilingual divergence in ss. 278.32(1.1)(b) and 278.36(1.1)(b); and the wrong deemed subject in ss. 278.34 and 278.38. The 60-day and 30-day periods are recorded. Case-law, commencement-instrument and external-provision gaps are recorded; no current-law claim after the pinned date.",
+          "artifact": "verifications/cc-records-admissibility/openai-codex-gpt-6-luna-2026-12-15.json, verifications/cc-records-admissibility/openai-codex-gpt-6-luna-2026-12-15.md, verifications/cc-records-admissibility/openai-codex-gpt-6-luna-2026-12-15-packet.json",
+          "notChecked": [
+            "case law",
+            "guidance divergence",
+            "provisions outside the closure",
+            "versions after the pinned date"
+          ]
         }
       ],
       "dependsOn": [
