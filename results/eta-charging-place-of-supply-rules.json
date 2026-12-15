@@ -389,9 +389,9 @@
   "section": "123",
   "kind": "definition",
   "actor": "the Act",
-  "statement": "In section 121, Part IX and Schedules V to X, “emission allowance” means (a) an allowance, credit, or similar instrument (other than a prescribed allowance, credit, or instrument) that (i) is issued or created by or on behalf of a government, political subdivision, supranational/international regulator, or its board, commission, body, or agency, AND (ii) can be used to satisfy a requirement under a greenhouse-gas regulatory scheme or a prescribed scheme, AND (iii) represents a specific quantity of greenhouse gas emissions expressed as carbon dioxide equivalent; or (b) prescribed property. Prescribed regulations are outside this block.",
+  "statement": "In section 121, Part IX and Schedules V to X, “emission allowance” means (a) an allowance, credit, or similar instrument (other than a prescribed allowance, credit, or instrument) that (i) is issued or created by or on behalf of (A) a government (Her Majesty in right of Canada or a province), a government of a foreign country, a government of a political subdivision of a country, a supranational organization, or an international organization (each a 'regulator'), (B) a board, commission, or other body established by a regulator, or (C) an agency of a regulator, AND (ii) can be used to satisfy a requirement under a scheme or arrangement implemented by, or on behalf of, a regulator to regulate greenhouse gas emissions or a prescribed scheme or arrangement, AND (iii) represents a specific quantity of greenhouse gas emissions expressed as carbon dioxide equivalent; or (b) prescribed property. Prescribed regulations and the s. 123(1) definition of 'government' are outside this block.",
   "conditions": [
-   "(a) non-prescribed allowance, credit, or similar instrument satisfying all three cumulative limbs: (i) issued/created by or on behalf of a regulator or its board/commission/body/agency, (ii) usable to satisfy a requirement under a regulator's greenhouse-gas scheme or prescribed scheme, AND (iii) represents a specific quantity of greenhouse gas emissions expressed as carbon dioxide equivalent",
+   "(a) non-prescribed allowance, credit, or similar instrument satisfying all three cumulative limbs: (i) issued/created by or on behalf of a regulator (a government, a government of a foreign country, a government of a political subdivision of a country, a supranational organization, or an international organization) or a board/commission/body established by or an agency of a regulator, (ii) usable to satisfy a requirement under a scheme or arrangement implemented by, or on behalf of, a regulator to regulate greenhouse gas emissions or a prescribed scheme or arrangement, AND (iii) represents a specific quantity of greenhouse gas emissions expressed as carbon dioxide equivalent",
    "OR (b) prescribed property"
   ],
   "overrides": [],
@@ -1098,14 +1098,29 @@
   "section": "123",
   "kind": "definition",
   "actor": "the Act",
-  "statement": "In section 121, Part IX and Schedules V to X, “related convention supplies” means property or services acquired, imported, or brought into a participating province exclusively for consumption, use, or supply in connection with a convention, excluding (a) transportation services, other than a chartered service acquired solely to transport attendees between convention facilities, attendees' lodging, or transportation terminals, (b) entertainment, (c) food, beverages, or catering (except for s. 167.2(1) and s. 252.4), and (d) property/services supplied in connection with the convention for consideration separate from the convention admission, unless the recipient acquires them exclusively for promoting property, services, or a business of the recipient at the convention. Section 252.4 is outside this block.",
+  "statement": "In section 121, Part IX and Schedules V to X, “related convention supplies” means property or services acquired, imported, or brought into a participating province by a person exclusively for consumption, use, or supply by the person in connection with a convention, excluding (a) transportation services, other than a chartered service acquired by the person solely to transport attendees between convention facilities, attendees' lodging, or transportation terminals, (b) entertainment, (c) except for the purposes of s. 167.2(1) and s. 252.4, property or services that are food or beverages or are supplied to the person under a contract for catering, and (d) property or services supplied by the person in connection with the convention for consideration separate from the convention admission, unless the recipient of the supply is acquiring the property or services exclusively for consumption or use in the course of promoting, at the convention, property or services supplied by, or a business of, the recipient. Bilingual divergence (R. v. Daoust escalation) in para. (d): official FR reads \"de biens ou de services fournis par lui ou par son entreprise\" (attaching \"par son entreprise\" to \"fournis\", narrowing promotion to goods or services supplied by the recipient or its business), whereas EN covers promoting \"property or services supplied by, or a business of, the recipient\" (supported at Step 2 by s. 167.2(2) EN and FR \"de son entreprise ou de biens ou de services qu’elle fournit\"); EN is provisionally encoded pending Layer 6 adjudication. Section 252.4 is outside this block.",
   "conditions": [
-   "acquired, imported, or brought into a participating province exclusively for consumption, use, or supply in connection with a convention",
-   "excludes (a) transportation services except chartered service acquired solely to transport attendees between convention facilities, lodging, or transportation terminals",
-   "excludes (b) entertainment and (c) food/beverages/catering (except for s. 167.2(1) and s. 252.4)",
-   "excludes (d) property/services supplied for consideration separate from admission consideration, UNLESS acquired by recipient exclusively to promote recipient's property, services, or business at the convention"
+   "acquired, imported, or brought into a participating province by a person exclusively for consumption, use, or supply by the person in connection with a convention",
+   "excludes (a) transportation services except a chartered service acquired by the person solely to transport attendees between convention facilities, attendees' lodging, or transportation terminals",
+   "excludes (b) entertainment and (c) (except for s. 167.2(1) and s. 252.4) property or services that are food or beverages or are supplied to the person under a contract for catering",
+   "excludes (d) property or services supplied by the person in connection with the convention for consideration separate from admission consideration, UNLESS the recipient of the supply is acquiring the property or services exclusively for consumption or use in the course of promoting, at the convention, property or services supplied by, or a business of, the recipient"
   ],
-  "overrides": [],
+  "overrides": [
+   {
+    "kind": "exception",
+    "target": "167.2(1)",
+    "words": "except for the purposes of subsection 167.2(1) and section 252.4",
+    "note": "preserves food, beverages, and catering-contract property/services within 'related convention supplies' for non-resident convention admission exclusions under s. 167.2(1) and convention rebates under s. 252.4 (unencoded)",
+    "targetEncoded": true
+   },
+   {
+    "kind": "exception",
+    "target": "252.4",
+    "words": "except for the purposes of subsection 167.2(1) and section 252.4",
+    "note": "",
+    "targetEncoded": false
+   }
+  ],
   "quote": "related convention supplies means property or services acquired, imported or brought into a participating province by a person exclusively for consumption, use or supply by the person in connection with a convention, but does not include",
   "formula": null,
   "amounts": [],
@@ -1635,7 +1650,7 @@
   "section": "123",
   "kind": "definition",
   "actor": "the Act",
-  "statement": "In section 121, Part IX and Schedules V to X, “telecommunication service” means (a) emitting, transmitting, or receiving signs, signals, writing, images, sounds, or intelligence by wire, cable, radio, optical, electromagnetic, or similar technical system, or (b) making available for such emission, transmission, or reception telecommunications facilities of a person carrying on the business of supplying para. (a) services.",
+  "statement": "In section 121, Part IX and Schedules V to X, “telecommunication service” means (a) emitting, transmitting, or receiving signs, signals, writing, images, sounds, or intelligence by wire, cable, radio, optical, electromagnetic, or similar technical system, or (b) making available for such emission, transmission, or reception telecommunications facilities of a person carrying on the business of supplying para. (a) services. Bilingual divergence (R. v. Daoust escalation) in para. (b): EN qualifies the person whose facilities are made available (\"telecommunications facilities of a person who carries on the business of supplying services referred to in paragraph (a)\"), whereas official FR qualifies the person making them available (\"le fait, pour une personne qui exploite une entreprise qui consiste à fournir des services visés à l’alinéa a), de mettre à la disposition de quiconque des installations de télécommunication\") without attaching that business qualification to whose facilities they are; neither text subsumes the other, and EN is provisionally encoded pending Layer 6 adjudication.",
   "conditions": [],
   "overrides": [],
   "quote": "telecommunication service means (a) the service of emitting, transmitting or receiving signs, signals, writing, images or sounds or intelligence of any nature by wire, cable, radio, optical or other electromagnetic system, or by any similar technical system,",
@@ -3656,10 +3671,10 @@
   "section": "Sch. IX, Part VI",
   "kind": "definition",
   "actor": "the Act",
-  "statement": "Passenger transportation service in a continuous journey: made in a province if (a) the ticket/voucher for the first passenger transportation service specifies the origin, that origin is in the province, and the termination and all stopovers are in Canada, or (b) in any other case, the place of negotiation is in the province.",
+  "statement": "Passenger transportation service in a continuous journey: made in a province if (a) where the ticket or voucher issued in respect of the first passenger transportation service included in the continuous journey specifies the origin of the continuous journey, the origin is a place in the province and the termination and all stopovers are in Canada; and (b) in any other case (where that first ticket or voucher does not specify the origin), the place of negotiation of the supply is in the province.",
   "conditions": [
-   "(a) first ticket/voucher specifies origin in the province AND termination and all stopovers are in Canada",
-   "(b) otherwise -> place of negotiation is in the province"
+   "(a) where the ticket/voucher for the first passenger transportation service specifies the origin of the continuous journey: that origin is a place in the province AND the termination and all stopovers are in Canada",
+   "(b) in any other case (first ticket/voucher does not specify the origin): the place of negotiation of the supply is in the province"
   ],
   "overrides": [],
   "quote": "A supply of a passenger transportation service that is part of a continuous journey is made in a province if, (a) where the ticket or voucher issued in respect of the passenger transportation service included in the continuous journey that is provided first specifies the origin of the continuous journey, the origin is a place in the province and the termination, and all stopovers, in respect of the continuous journey are in Canada; and (b) in any other case, the place of negotiation of the supply is in the province.",
@@ -4118,10 +4133,10 @@
   "section": "Sch. IX, Part VIII",
   "kind": "definition",
   "actor": "the Act",
-  "statement": "In Schedule IX Part VIII, “billing location” for a telecommunication service supplied to a recipient is in a province if (a) consideration paid or payable for the service is charged or applied to an account that the recipient has with a person carrying on the business of supplying telecommunication services and the account relates to telecommunications facilities that are used or are available for use by the recipient to obtain telecommunication services and all of which are ordinarily located in the province, or (b) in any other case, the telecommunications facility used to initiate the service is located in the province.",
+  "statement": "In Schedule IX Part VIII, “billing location” for a telecommunication service supplied to a recipient is in a province if (a) where the consideration paid or payable for the service is charged or applied to an account that the recipient has with a person who carries on the business of supplying telecommunication services and the account relates to telecommunications facilities that are used or are available for use by the recipient to obtain telecommunication services, all those telecommunications facilities are ordinarily located in the province; and (b) in any other case (where the consideration is not so charged or applied to such an account), the telecommunications facility used to initiate the service is located in the province.",
   "conditions": [
-   "(a) consideration paid or payable is charged or applied to recipient's account with a telecom supplier relating to telecommunications facilities used or available for use by recipient to obtain telecom services, all of which are ordinarily located in the province",
-   "(b) in any other case -> telecommunications facility used to initiate the service is located in the province"
+   "(a) where the consideration paid or payable for the service is charged or applied to an account that the recipient has with a person carrying on the business of supplying telecommunication services and the account relates to telecommunications facilities used or available for use by the recipient to obtain telecommunication services: all those telecommunications facilities are ordinarily located in the province",
+   "(b) in any other case (consideration is not so charged or applied to such an account): the telecommunications facility used to initiate the service is located in the province"
   ],
   "overrides": [],
   "quote": "For the purposes of this Part, the billing location for a telecommunication service supplied to a recipient is in a province if,",
@@ -7496,18 +7511,18 @@
   "provision": "221(3)",
   "section": "221",
   "kind": "exemption",
-  "actor": "a carrier supplying a freight transportation service for export",
-  "statement": "Carrier export-declaration collection exception: a carrier supplying a TPP transportation service (and incidental supplies) is not required to collect tax where (a) provided a Schedule VI Part VII s. 7 shipper declaration, and (b) at or before tax becomes payable the carrier did not know and could not reasonably be expected to know that the property was not shipped for export, the transportation by the carrier was not part of a continuous outbound freight movement in respect of the property, or there had been or was to be any diversion of the property to a final destination in Canada. Schedule VI Part VII is outside this block.",
+  "actor": "a carrier making a particular taxable supply of a service of transporting tangible personal property",
+  "statement": "Carrier export-declaration collection exception: a carrier making a particular taxable supply of a TPP transportation service is not required to collect tax in respect of the particular supply (or any incidental supply) where (a) provided a Schedule VI Part VII s. 7 shipper declaration, and (b) at or before the time the tax in respect of the particular supply becomes payable the carrier did not know and could not reasonably be expected to know that the property was not shipped for export, the transportation by the carrier was not part of a continuous outbound freight movement in respect of the property, or there had been or was to be any diversion of the property to a final destination in Canada. Schedule VI Part VII is outside this block.",
   "conditions": [
    "(a) shipper provides a Schedule VI Part VII s. 7 declaration",
-   "(b) at or before tax becomes payable, carrier did not know and could not reasonably be expected to know that the property was not shipped for export, the transportation by the carrier was not part of a continuous outbound freight movement in respect of the property, or there had been or was to be any diversion to a final destination in Canada"
+   "(b) at or before the time the tax in respect of the particular supply becomes payable, carrier did not know and could not reasonably be expected to know that the property was not shipped for export, the transportation by the carrier was not part of a continuous outbound freight movement in respect of the property, or there had been or was to be any diversion to a final destination in Canada"
   ],
   "overrides": [
    {
     "kind": "exception",
     "target": "221(1)",
     "words": "the carrier is not required to collect tax in respect of the particular supply or any supply that is incidental to the particular supply",
-    "note": "protects good-faith export carriers from collection liability on shipper declarations",
+    "note": "protects carriers relying in good faith on the specified shipper declaration from collection liability",
     "targetEncoded": true
    }
   ],

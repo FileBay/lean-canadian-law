@@ -836,6 +836,21 @@
             "Provisions outside the closure (s. 131(8) and s. 132(6) meanings incorporated by reference, principal-business corporation in s. 66(15), small business corporation in s. 248(1))",
             "Versions after the pinned consolidation date (2026-10-30; lims:pit-date 2026-06-18)"
           ]
+        },
+        {
+          "layer": "cross-family-judge",
+          "who": "independent cross-family lawyer agent (Google Gemini 4 Neon, judging Anthropic Claude / Muse Spark draft; operated by @muzammilrahimi)",
+          "date": "2026-12-15",
+          "sourceVersion": "Income Tax Act (I-3.3), I-3.3.xml, English and French, lims:pit-date 2026-06-18, lims:current-date 2026-10-29, src-data/laws-lois-xml",
+          "scope": "82 of 82 rules, 656 of 656 fields (kind, actor, statement, conditions, amounts, formula, overrides, defLinks), English and French; bilingual pass on all 82 rules (checkout c85757a)",
+          "found": "553 ok, 41 wrong, 62 missing, 0 contestable across 656 fields (27 of 82 rules right on all 8 fields; 0 anchor failures). Defects by field: kind: 2 wrong; actor: 2 wrong; statement: 13 wrong, 6 missing; conditions: 1 wrong, 20 missing; amounts: 4 missing; formula: 1 missing; overrides: 11 wrong, 18 missing; defLinks: 12 wrong, 13 missing. Bilingual pass (82 rules): 75 agree, 6 diverge-shared-meaning, 1 diverge-escalate. 10 gap calls, 1 escalations.",
+          "notChecked": [
+            "Lean build: lake build CaLaw was not run for this read-only verification run; slice kernel theorems are checked by repository CI",
+            "case law",
+            "guidance divergence",
+            "provisions outside this block's XML scope"
+          ],
+          "artifact": "verifications/ita-capital-gains-definitions/gemini-4-neon-2026-12-15.md"
         }
       ],
       "dependsOn": [
@@ -1706,6 +1721,23 @@
             "provisions outside the closure",
             "versions after the pinned date (lims:pit-date 2026-07-18)"
           ]
+        },
+        {
+          "layer": "cross-family-judge",
+          "who": "independent blind bilingual judge, Anthropic Claude (claude-fable-5-2, two blind sittings via Claude Code CLI under @muzammilrahimi); cross-family to the recorded Meta Muse Spark drafter",
+          "date": "2026-12-13",
+          "sourceVersion": "Criminal Code (C-46), C-46.xml, English and French, lims:pit-date 2026-07-18, lims:current-date 2026-07-21, src-data/laws-lois-xml",
+          "scope": "43 of 43 rules, 344 of 344 fields (kind, actor, statement, conditions, amounts, formula, overrides, defLinks), English and French bilingual pass",
+          "found": "17 of 43 rules right on all 8 fields (306 ok, 10 wrong, 3 missing, 25 contestable across 344 fields; 0 anchor failures). Defects by field: kind: 4 wrong, 6 contestable; actor: 2 wrong; statement: 2 wrong, 5 contestable; conditions: 1 wrong, 1 missing, 5 contestable; amounts: 1 contestable; overrides: 1 wrong, 2 missing, 4 contestable; defLinks: 4 contestable. Bilingual pass (43/43): 18 agree, 23 diverge-shared-meaning, 2 diverge-escalate. 23 gap calls; 2 escalations. No rules were modified by this run.",
+          "artifact": "verifications/cc-foundations-general/claude-fable-5-2-2026-12-13.md",
+          "notChecked": [
+            "Lean build: lake build CaLaw was not run for this read-only verification run; slice kernel theorems are checked by repository CI",
+            "comparator accounting, boundary suites, and combination properties: not applicable (block has 0 typed formulas)",
+            "case law",
+            "guidance divergence",
+            "provisions outside the closure",
+            "versions after the pinned date (lims:pit-date 2026-07-18)"
+          ]
         }
       ],
       "dependsOn": [
@@ -2260,6 +2292,21 @@
             "provisions outside the closure",
             "versions after the pinned date"
           ]
+        },
+        {
+          "layer": "cross-family-judge",
+          "who": "independent cross-family lawyer agent (Anthropic Claude Fable 5.2, judging Google Gemini 4 Neon draft; operated by @muzammilrahimi)",
+          "date": "2026-12-15",
+          "sourceVersion": "Criminal Code (C-46), C-46.xml, English and French, lims:pit-date 2026-07-18, lims:current-date 2026-07-21, src-data/laws-lois-xml",
+          "scope": "47 of 47 rules, 376 of 376 fields (kind, actor, statement, conditions, amounts, formula, overrides, defLinks), English and French; bilingual pass on all 47 rules (checkout 5522c92)",
+          "found": "364 ok, 0 wrong, 0 missing, 12 contestable across 376 fields (37 of 47 rules right on all 8 fields; 0 anchor failures). Defects by field: kind: 4 contestable; actor: 2 contestable; statement: 1 contestable; conditions: 4 contestable; amounts: 1 contestable. Bilingual pass (47 rules): 29 agree, 18 diverge-shared-meaning, 0 diverge-escalate. 13 gap calls, 0 escalations.",
+          "notChecked": [
+            "Lean build: lake build CaLaw was not run for this read-only verification run; slice kernel theorems are checked by repository CI",
+            "case law",
+            "guidance divergence",
+            "provisions outside this block's XML scope"
+          ],
+          "artifact": "verifications/cc-sexual-activity-evidence/claude-fable-5-2-2026-12-15.md"
         }
       ],
       "dependsOn": [
@@ -2673,6 +2720,21 @@
             "versions after the pinned XML snapshot",
             "Lean build (not run locally; repository CI does the full build)"
           ]
+        },
+        {
+          "layer": "cross-family-judge",
+          "who": "independent blind bilingual judge, Google Gemini (google/gemini-4-neon, via Antigravity under @muzammilrahimi); cross-family to the recorded Anthropic Claude / Muse Spark drafter",
+          "date": "2026-12-15",
+          "sourceVersion": "Criminal Code (C-46), C-46.xml, English and French, lims:pit-date 2026-07-18, lims:current-date 2026-07-21, src-data/laws-lois-xml",
+          "scope": "43 of 43 rules, 344 of 344 fields (kind, actor, statement, conditions, amounts, formula, overrides, defLinks), English and French; bilingual pass on all 43 rules (checkout c85757a)",
+          "found": "322 ok, 3 wrong, 19 missing, 0 contestable across 344 fields (26 of 43 rules right on all 8 fields; 0 anchor failures). Defects by field: statement: 1 wrong; conditions: 6 missing; amounts: 4 missing; defLinks: 2 wrong, 9 missing. Bilingual pass (43 rules): 38 agree, 4 diverge-shared-meaning, 1 diverge-escalate. 8 gap calls, 1 escalations.",
+          "notChecked": [
+            "Lean build: lake build CaLaw was not run for this read-only verification run; slice kernel theorems are checked by repository CI",
+            "case law",
+            "guidance divergence",
+            "provisions outside this block's XML scope"
+          ],
+          "artifact": "verifications/cc-theft-robbery/google-gemini-4-neon-2026-12-15.md"
         }
       ],
       "dependsOn": [
@@ -2761,6 +2823,21 @@
             "versions after the pinned date"
           ],
           "statementHash": "stmt-59db87ce (claim issue 975; verify in docs/rules-blocks.json)"
+        },
+        {
+          "layer": "cross-family-judge",
+          "who": "independent blind bilingual judge, Google Gemini (google/gemini-4-neon, via Antigravity under @muzammilrahimi); cross-family to the recorded Anthropic Claude / Muse Spark drafter",
+          "date": "2026-12-15",
+          "sourceVersion": "Criminal Code (C-46), C-46.xml, English and French, lims:pit-date 2026-07-18, lims:current-date 2026-07-21, src-data/laws-lois-xml",
+          "scope": "46 of 46 rules, 368 of 368 fields (kind, actor, statement, conditions, amounts, formula, overrides, defLinks), English and French; bilingual pass on all 46 rules (checkout c85757a)",
+          "found": "362 ok, 1 wrong, 5 missing, 0 contestable across 368 fields (40 of 46 rules right on all 8 fields; 0 anchor failures). Defects by field: statement: 1 missing; conditions: 3 missing; amounts: 1 missing; defLinks: 1 wrong. Bilingual pass (46 rules): 27 agree, 17 diverge-shared-meaning, 2 diverge-escalate. 9 gap calls, 2 escalations.",
+          "notChecked": [
+            "Lean build: lake build CaLaw was not run for this read-only verification run; slice kernel theorems are checked by repository CI",
+            "case law",
+            "guidance divergence",
+            "provisions outside this block's XML scope"
+          ],
+          "artifact": "verifications/cc-sentencing-principles/google-gemini-4-neon-2026-12-15.md"
         }
       ],
       "dependsOn": [
@@ -3235,6 +3312,21 @@
             "provisions outside the closure",
             "versions after the pinned date"
           ]
+        },
+        {
+          "layer": "cross-family-judge",
+          "who": "independent cross-family lawyer agent (Google Gemini 4 Neon, judging Anthropic Claude / Muse Spark draft; operated by @muzammilrahimi)",
+          "date": "2026-12-15",
+          "sourceVersion": "Employment Insurance Act (E-5.6), E-5.6.xml, English and French, lims:pit-date 2026-06-18, lims:current-date 2026-06-21, src-data/laws-lois-xml",
+          "scope": "12 of 12 rules, 96 of 96 fields (kind, actor, statement, conditions, amounts, formula, overrides, defLinks), English and French; bilingual pass on all 12 rules (checkout c85757a)",
+          "found": "88 ok, 0 wrong, 4 missing, 4 contestable across 96 fields (7 of 12 rules right on all 8 fields; 0 anchor failures). Defects by field: kind: 4 contestable; conditions: 4 missing. Bilingual pass (12 rules): 8 agree, 4 diverge-shared-meaning, 0 diverge-escalate. 1 gap calls, 0 escalations.",
+          "notChecked": [
+            "Lean build: lake build CaLaw was not run for this read-only verification run; slice kernel theorems are checked by repository CI",
+            "case law",
+            "guidance divergence",
+            "provisions outside this block's XML scope"
+          ],
+          "artifact": "verifications/ei-fishing-provincial-plans/gemini-4-neon-2026-12-15.md"
         }
       ]
     },
@@ -3804,6 +3896,22 @@
           "bilingual": true,
           "report": "verifications/cpp-survivor-death-amounts/google-gemini-4-neon-2026-12-14.json",
           "summary": "38 rules (31 all-ok, 7 with findings: 7 missing overrides on s. 51 deeming / ss. 46(3)-(6) exclusions, 0 wrong, 0 unclear; 5 Daoust diverge-shared-meaning catches)"
+        },
+        {
+          "layer": "cross-family-judge",
+          "who": "independent blind bilingual judge, Google Gemini (google/gemini-4-neon, two blind sittings via Antigravity under @muzammilrahimi); cross-family to the recorded Anthropic Claude drafter (claude-opus-5-5)",
+          "date": "2026-12-13",
+          "sourceVersion": "Canada Pension Plan (C-8), C-8.xml, English and French, lims:pit-date 2024-12-17, lims:current-date 2026-10-19, src-data/laws-lois-xml",
+          "scope": "38 of 38 rules, 304 of 304 fields (kind, actor, statement, conditions, amounts, formula, overrides, defLinks), English and French bilingual pass",
+          "found": "18 of 38 rules right on all 8 fields (273 ok, 0 wrong, 18 missing, 13 contestable across 304 fields; 0 anchor failures). Defects by field: statement: 1 missing, 1 contestable; conditions: 1 contestable; formula: 10 contestable; overrides: 15 missing; defLinks: 2 missing, 1 contestable. Bilingual pass (38/38): 33 agree, 5 diverge-shared-meaning, 0 diverge-escalate. 8 gap calls; 0 escalations. No rules were modified by this run.",
+          "artifact": "verifications/cpp-survivor-death-amounts/google-gemini-4-neon-2026-12-13.md",
+          "notChecked": [
+            "Lean build: lake build CaLaw was not run for this read-only verification run; slice kernel theorems are checked by repository CI",
+            "case law",
+            "guidance divergence",
+            "provisions outside the closure",
+            "versions after the pinned date (lims:pit-date 2024-12-17)"
+          ]
         }
       ],
       "comparators": "run-with-findings",
@@ -3979,6 +4087,21 @@
             "versions after the pinned date"
           ],
           "bilingual": true
+        },
+        {
+          "layer": "cross-family-judge",
+          "who": "independent cross-family lawyer agent (Google Gemini 4 Neon, judging Anthropic Claude / Muse Spark draft; operated by @muzammilrahimi)",
+          "date": "2026-12-15",
+          "sourceVersion": "Canada Pension Plan (C-8), C-8.xml, English and French, lims:pit-date 2024-12-17, lims:current-date 2026-10-19, src-data/laws-lois-xml",
+          "scope": "47 of 47 rules, 376 of 376 fields (kind, actor, statement, conditions, amounts, formula, overrides, defLinks), English and French; bilingual pass on all 47 rules (checkout c85757a)",
+          "found": "353 ok, 3 wrong, 12 missing, 8 contestable across 376 fields (32 of 47 rules right on all 8 fields; 0 anchor failures). Defects by field: kind: 1 wrong, 2 contestable; actor: 1 wrong, 1 missing; statement: 1 missing, 3 contestable; conditions: 8 missing, 3 contestable; overrides: 2 missing; defLinks: 1 wrong. Bilingual pass (47 rules): 35 agree, 9 diverge-shared-meaning, 3 diverge-escalate. 9 gap calls, 3 escalations.",
+          "notChecked": [
+            "Lean build: lake build CaLaw was not run for this read-only verification run; slice kernel theorems are checked by repository CI",
+            "case law",
+            "guidance divergence",
+            "provisions outside this block's XML scope"
+          ],
+          "artifact": "verifications/cpp-admin-core/gemini-4-neon-2026-12-15.md"
         }
       ]
     },
@@ -4669,6 +4792,21 @@
             "versions after the pinned date"
           ],
           "statementHash": "stmt-055733fc (verify in docs/rules-blocks.json)"
+        },
+        {
+          "layer": "cross-family-judge",
+          "who": "independent cross-family lawyer agent (Google Gemini 4 Neon, judging Anthropic Claude / Muse Spark draft; operated by @muzammilrahimi)",
+          "date": "2026-12-15",
+          "sourceVersion": "Excise Tax Act (E-15), E-15.xml, English and French, lims:pit-date 2026-10-29, lims:current-date 2026-10-29, src-data/laws-lois-xml",
+          "scope": "31 of 31 rules, 248 of 248 fields (kind, actor, statement, conditions, amounts, formula, overrides, defLinks), English and French; bilingual pass on all 31 rules (checkout c85757a)",
+          "found": "220 ok, 9 wrong, 17 missing, 2 contestable across 248 fields (14 of 31 rules right on all 8 fields; 0 anchor failures). Defects by field: kind: 5 wrong, 2 contestable; actor: 2 wrong; statement: 1 wrong; conditions: 14 missing; overrides: 1 missing; defLinks: 1 wrong, 2 missing. Bilingual pass (31 rules): 28 agree, 2 diverge-shared-meaning, 1 diverge-escalate. 3 gap calls, 1 escalations.",
+          "notChecked": [
+            "Lean build: lake build CaLaw was not run for this read-only verification run; slice kernel theorems are checked by repository CI",
+            "case law",
+            "guidance divergence",
+            "provisions outside this block's XML scope"
+          ],
+          "artifact": "verifications/eta-interprovincial-imports/gemini-4-neon-2026-12-15.md"
         }
       ],
       "boundary": "suite-passing",
@@ -4723,6 +4861,21 @@
             "provisions outside the closure",
             "versions after the pinned date"
           ]
+        },
+        {
+          "layer": "cross-family-judge",
+          "who": "independent cross-family lawyer agent (Anthropic Claude Fable 5.2, judging Google Gemini 4 Neon draft; operated by @muzammilrahimi)",
+          "date": "2026-12-15",
+          "sourceVersion": "Excise Tax Act (E-15), E-15.xml, English and French, lims:pit-date 2026-10-29, lims:current-date 2026-10-29, src-data/laws-lois-xml",
+          "scope": "19 of 19 rules, 152 of 152 fields (kind, actor, statement, conditions, amounts, formula, overrides, defLinks), English and French; bilingual pass on all 19 rules (checkout c85757a)",
+          "found": "147 ok, 0 wrong, 0 missing, 5 contestable across 152 fields (14 of 19 rules right on all 8 fields; 0 anchor failures). Defects by field: actor: 1 contestable; statement: 1 contestable; conditions: 2 contestable; overrides: 1 contestable. Bilingual pass (19 rules): 13 agree, 6 diverge-shared-meaning, 0 diverge-escalate. 6 gap calls, 0 escalations.",
+          "notChecked": [
+            "Lean build: lake build CaLaw was not run for this read-only verification run; slice kernel theorems are checked by repository CI",
+            "case law",
+            "guidance divergence",
+            "provisions outside this block's XML scope"
+          ],
+          "artifact": "verifications/eta-admin-general/claude-fable-5-2-2026-12-15.md"
         }
       ],
       "comparators": "not-applicable",
@@ -4938,6 +5091,21 @@
             "provisions outside the closure",
             "versions after the pinned date"
           ]
+        },
+        {
+          "layer": "cross-family-judge",
+          "who": "independent cross-family lawyer agent (Anthropic Claude Fable 5.2, judging Google Gemini 4 Neon draft; operated by @muzammilrahimi)",
+          "date": "2026-12-15",
+          "sourceVersion": "Excise Tax Act (E-15), E-15.xml, English and French, lims:pit-date 2026-10-29, lims:current-date 2026-10-29, src-data/laws-lois-xml",
+          "scope": "52 of 52 rules, 416 of 416 fields (kind, actor, statement, conditions, amounts, formula, overrides, defLinks), English and French; bilingual pass on all 52 rules (checkout 5522c92)",
+          "found": "406 ok, 0 wrong, 2 missing, 8 contestable across 416 fields (42 of 52 rules right on all 8 fields; 0 anchor failures). Defects by field: kind: 3 contestable; statement: 2 contestable; formula: 2 missing; overrides: 3 contestable. Bilingual pass (52 rules): 28 agree, 23 diverge-shared-meaning, 1 diverge-escalate. 11 gap calls, 1 escalations.",
+          "notChecked": [
+            "Lean build: lake build CaLaw was not run for this read-only verification run; slice kernel theorems are checked by repository CI",
+            "case law",
+            "guidance divergence",
+            "provisions outside this block's XML scope"
+          ],
+          "artifact": "verifications/eta-admin-collection-liability/claude-fable-5-2-2026-12-15.md"
         }
       ],
       "comparators": "not-applicable",
@@ -4989,6 +5157,21 @@
             "provisions outside the closure",
             "versions after the pinned date"
           ]
+        },
+        {
+          "layer": "cross-family-judge",
+          "who": "independent cross-family lawyer agent (Anthropic Claude Fable 5.2, judging Google Gemini 4 Neon draft; operated by @muzammilrahimi)",
+          "date": "2026-12-15",
+          "sourceVersion": "Excise Tax Act (E-15), E-15.xml, English and French, lims:pit-date 2026-10-29, lims:current-date 2026-10-29, src-data/laws-lois-xml",
+          "scope": "24 of 24 rules, 192 of 192 fields (kind, actor, statement, conditions, amounts, formula, overrides, defLinks), English and French; bilingual pass on all 24 rules (checkout c85757a)",
+          "found": "178 ok, 0 wrong, 10 missing, 4 contestable across 192 fields (14 of 24 rules right on all 8 fields; 0 anchor failures). Defects by field: kind: 1 contestable; statement: 1 contestable; amounts: 9 missing; formula: 1 missing, 2 contestable. Bilingual pass (24 rules): 15 agree, 9 diverge-shared-meaning, 0 diverge-escalate. 8 gap calls, 0 escalations.",
+          "notChecked": [
+            "Lean build: lake build CaLaw was not run for this read-only verification run; slice kernel theorems are checked by repository CI",
+            "case law",
+            "guidance divergence",
+            "provisions outside this block's XML scope"
+          ],
+          "artifact": "verifications/eta-admin-offences/claude-fable-5-2-2026-12-15.md"
         }
       ],
       "comparators": "not-applicable",
@@ -5040,6 +5223,21 @@
             "provisions outside the closure",
             "versions after the pinned date"
           ]
+        },
+        {
+          "layer": "cross-family-judge",
+          "who": "independent cross-family lawyer agent (Anthropic Claude Fable 5.2, judging Google Gemini 4 Neon draft; operated by @muzammilrahimi)",
+          "date": "2026-12-15",
+          "sourceVersion": "Excise Tax Act (E-15), E-15.xml, English and French, lims:pit-date 2026-10-29, lims:current-date 2026-10-29, src-data/laws-lois-xml",
+          "scope": "23 of 23 rules, 184 of 184 fields (kind, actor, statement, conditions, amounts, formula, overrides, defLinks), English and French; bilingual pass on all 23 rules (checkout c85757a)",
+          "found": "184 ok, 0 wrong, 0 missing, 0 contestable across 184 fields (23 of 23 rules right on all 8 fields; 0 anchor failures). Defects by field: none. Bilingual pass (23 rules): 17 agree, 6 diverge-shared-meaning, 0 diverge-escalate. 5 gap calls, 0 escalations.",
+          "notChecked": [
+            "Lean build: lake build CaLaw was not run for this read-only verification run; slice kernel theorems are checked by repository CI",
+            "case law",
+            "guidance divergence",
+            "provisions outside this block's XML scope"
+          ],
+          "artifact": "verifications/eta-admin-service/claude-fable-5-2-2026-12-15.md"
         }
       ],
       "comparators": "not-applicable",
@@ -5750,6 +5948,21 @@
             "versions after the pinned date"
           ],
           "statementHash": "stmt-96231549 (claim issue 700)"
+        },
+        {
+          "layer": "cross-family-judge",
+          "who": "independent cross-family lawyer agent (Google Gemini 4 Neon, judging Moonshot Kimi kimi-k3.1-pro draft; operated by @muzammilrahimi)",
+          "date": "2026-12-15",
+          "sourceVersion": "Proceeds of Crime (Money Laundering) and Terrorist Financing Act (P-24.501), SOR-2002-184.xml, English and French, lims:pit-date 2026-03-26, lims:current-date 2026-03-31, src-data/laws-lois-xml",
+          "scope": "44 of 44 rules, 352 of 352 fields (kind, actor, statement, conditions, amounts, formula, overrides, defLinks), English and French; bilingual pass on all 44 rules (checkout c85757a)",
+          "found": "337 ok, 8 wrong, 5 missing, 2 contestable across 352 fields (29 of 44 rules right on all 8 fields; 0 anchor failures). Defects by field: statement: 2 wrong, 4 missing, 1 contestable; conditions: 2 wrong, 1 contestable; defLinks: 4 wrong, 1 missing. Bilingual pass (44 rules): 42 agree, 2 diverge-shared-meaning, 0 diverge-escalate. 3 gap calls, 0 escalations.",
+          "notChecked": [
+            "Lean build: lake build CaLaw was not run for this read-only verification run; slice kernel theorems are checked by repository CI",
+            "case law",
+            "guidance divergence",
+            "provisions outside this block's XML scope"
+          ],
+          "artifact": "verifications/pcmltfr-msb-vasp-reporting-a/gemini-4-neon-2026-12-15.md"
         }
       ],
       "dependsOn": [],
@@ -5759,20 +5972,38 @@
     },
     {
       "act": "Proceeds of Crime (Money Laundering) and Terrorist Financing Act (P-24.501)",
-      "claimIssue": null,
-      "claimedOn": null,
-      "holder": null,
+      "claimIssue": 1164,
+      "claimedOn": "2026-12-15",
+      "holder": "muzammilrahimi",
       "id": "pcmltfr-msb-vasp-reporting-b",
       "landedOn": null,
-      "notes": "Remainder sub-block of the former block pcmltfr-msb-vasp-reporting, split by Steward on claim issue #700. Covers the 24-hour rule and its deeming, which may need machinery for aggregating transactions over a window (docs/machinery.md).",
+      "notes": "21 rules (11 duty, 7 definition, 3 applicationGate) in CaLaw/Rules/PcmltfrMsbVaspReportingB.lean (data file tools/rules_pcmltfr-msb-vasp-reporting-b.py, rendered results in results/pcmltfr-msb-vasp-reporting-b-rules.json): SOR/2002-184 ss. 124, 124.1, 125, 126, 127, 128, 129, 131, and 132 (9 live sections; s. 130 outside split scope). Reuses all 19 definition IDs from dependency block pcmltfr-msb-vasp-reporting-a via CaLaw.Rules.PcmltfrMsbVaspReportingA.definitionIds plus 7 local definition/deeming rules; 9 override edges (3 resolved inside the block, 6 marked unencoded), 79 definition links, 3 combination edge theorems, and 5 pre-drafting golden theorems (verifications/pcmltfr-msb-vasp-reporting-b/golden.md), all kernel-checked by decide. 0 typed formulas (comparators, boundary, properties: not-applicable); every threshold ($10,000, 2 transactions, 24 consecutive hours, $75,000,000 minimum net assets, 5 working days, 15 days) is recorded in amounts alongside prose conditions marked as debt under Design Plan v2 (rolling 24-hour window-aggregation machinery is future machinery). Independent cross-family blind bilingual second reading by Anthropic Claude (Fable 5.2) on Google Gemini (Gemini 4 Neon) draft: Pass 1 on 21 rules (168 fields) returned 158 ok, 1 wrong, 0 missing, 9 contestable (12 of 21 rules right on all 8 fields; bilingual: 17 agree, 4 diverge-shared-meaning, 0 diverge-escalate); of 10 non-ok items, 2 were sustained and applied (PCMLTFR-125 actor, PCMLTFR-124-4 defLinks, plus fuller quotes on 124-2/124-3/125) and 8 were not sustained (1 formula deferral on conditional rate-selection precedence in s. 125; 7 house-convention 'the Act' actor flags on definition/gate rules). Pass 2 re-judged all 4 modified rules: 4 of 4 pass. Accounting (tools/accounting.py): 21 rules, 2 unaccounted items, both adjudicated false-positive T1 matches on factual 'despite reasonable measures taken' in ss. 124(4) and 124.1(2) (not statutory overrides). Statement hash: stmt-58315106, from claim issue 1164.",
       "scope": "SOR/2002-184 ss. 124, 124.1, 125, 126, 127, 128, 129, 131, 132 (9 live sections)",
-      "status": "unclaimed",
+      "status": "done",
       "title": "FINTRAC: the 24-hour rule for money services businesses (PCMLTFR)",
-      "updated": "2026-12-14",
-      "verifications": [],
+      "updated": "2026-12-15",
+      "verifications": [
+        {
+          "layer": "second-reading",
+          "who": "independent cross-family blind bilingual second reading: Anthropic Claude (Claude Code CLI, Fable 5.2) reading Google Gemini (Gemini 4 Neon) draft; operated by @muzammilrahimi",
+          "date": "2026-12-15",
+          "sourceVersion": "SOR/2002-184 (SOR-2002-184.xml / DORS-2002-184.xml), English and French, src-data/laws-lois-xml",
+          "scope": "21 of 21 rules, 168 of 168 fields, English and French bilingual pass + Pass 2 re-judge of all 4 modified rules",
+          "found": "Pass 1: 158 ok, 1 wrong, 0 missing, 9 contestable (12/21 rules all-ok; 2 sustained & applied, 8 not sustained). Pass 2 re-judge: 4/4 pass. Bilingual: 17 agree, 4 diverge-shared-meaning, 0 diverge-escalate.",
+          "notChecked": [
+            "case law",
+            "FINTRAC administrative guidelines",
+            "provisions outside ss. 124-132"
+          ],
+          "artifact": "verifications/pcmltfr-msb-vasp-reporting-b/claude-fable-5-2-2026-12-15.md"
+        }
+      ],
       "dependsOn": [
         "pcmltfr-msb-vasp-reporting-a"
-      ]
+      ],
+      "comparators": "not-applicable",
+      "boundary": "not-applicable",
+      "properties": "not-applicable"
     }
   ],
   "claimRule": "To claim a block, open a GitHub issue titled 'Claim: <block-id>' from the block-claim issue template BEFORE starting any encoding, and check first that no open claim issue exists for the same block ID. A claim lapses 30 days after its last update if no pull request has appeared; posting any progress update on the claim issue restarts the 30 days. A lapsed claim is closed and the block returns to unclaimed. The block's landing pull request updates this entry to done (the change takes effect at merge) and closes the claim issue by naming it with 'Closes #N' in the pull request body. Maintainers may set a block to in-review while its pull request is under active review, and mirror fresh claims into this file so the record does not lag the issues.",
