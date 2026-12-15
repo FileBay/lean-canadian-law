@@ -4072,6 +4072,21 @@
             "versions after the pinned date"
           ],
           "bilingual": true
+        },
+        {
+          "layer": "cross-family-judge",
+          "who": "independent cross-family lawyer agent (Google Gemini 4 Neon, judging Anthropic Claude / Muse Spark draft; operated by @muzammilrahimi)",
+          "date": "2026-12-15",
+          "sourceVersion": "Canada Pension Plan (C-8), C-8.xml, English and French, lims:pit-date 2024-12-17, lims:current-date 2026-10-19, src-data/laws-lois-xml",
+          "scope": "47 of 47 rules, 376 of 376 fields (kind, actor, statement, conditions, amounts, formula, overrides, defLinks), English and French; bilingual pass on all 47 rules (checkout c85757a)",
+          "found": "353 ok, 3 wrong, 12 missing, 8 contestable across 376 fields (32 of 47 rules right on all 8 fields; 0 anchor failures). Defects by field: kind: 1 wrong, 2 contestable; actor: 1 wrong, 1 missing; statement: 1 missing, 3 contestable; conditions: 8 missing, 3 contestable; overrides: 2 missing; defLinks: 1 wrong. Bilingual pass (47 rules): 35 agree, 9 diverge-shared-meaning, 3 diverge-escalate. 9 gap calls, 3 escalations.",
+          "notChecked": [
+            "Lean build: lake build CaLaw was not run for this read-only verification run; slice kernel theorems are checked by repository CI",
+            "case law",
+            "guidance divergence",
+            "provisions outside this block's XML scope"
+          ],
+          "artifact": "verifications/cpp-admin-core/gemini-4-neon-2026-12-15.md"
         }
       ]
     },
