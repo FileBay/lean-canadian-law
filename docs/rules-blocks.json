@@ -2797,19 +2797,73 @@
     },
     {
       "act": "Criminal Code (C-46)",
+      "claimIssue": 1139,
+      "claimedOn": "2026-12-15",
+      "holder": "richardsondx",
+      "id": "cc-special-theft-rules",
+      "landedOn": "2026-12-15",
+      "notes": "21 rules and 6 override edges in CaLaw/Rules/CcSpecialTheftRules.lean, covering ten live sections. Section 329 and subsection 326(2) are repealed. Separate bilingual second reading and the single adjudicated s. 328 accounting T1 flag are recorded in verifications/cc-special-theft-rules/second-reading-2026-12-15.md. Statement hash: stmt-6f9f8b01, from claim issue 1139.",
+      "scope": "Part IX, ss. 323–333 (10 live sections)",
+      "status": "done",
+      "title": "Specialized theft and related offences",
+      "updated": "2026-12-15",
+      "verifications": [],
+      "dependsOn": [
+        "cc-theft-robbery"
+      ],
+      "comparators": "not-applicable",
+      "boundary": "not-applicable",
+      "properties": "not-applicable"
+    },
+    {
+      "act": "Criminal Code (C-46)",
       "claimIssue": null,
       "claimedOn": null,
       "holder": null,
-      "id": "cc-forgery-false-pretences",
+      "id": "cc-theft-devices-misappropriation",
       "landedOn": null,
-      "notes": "Criminal Code phase. Sub-block of cc-offences-property, split per Steward's decision on claim issue #976.",
-      "scope": "Part IX related sections: forgery, false pretences, and related document and currency offences not in cc-theft-robbery. Split from cc-offences-property per Steward's decision on claim issue #976",
+      "notes": "Proposed subdivision of the Part IX scope approved in #976. See the scope decision on #1139. Section 333.1 remains in cc-theft-robbery.",
+      "scope": "Part IX, ss. 333.11–333.2 and 335–342.2 (12 live sections)",
       "status": "unclaimed",
-      "title": "Forgery and false pretences",
-      "updated": "2026-12-13",
+      "title": "Theft devices and misappropriation",
+      "updated": "2026-12-15",
       "verifications": [],
       "dependsOn": [
-        "pilot-cc"
+        "cc-theft-robbery"
+      ]
+    },
+    {
+      "act": "Criminal Code (C-46)",
+      "claimIssue": null,
+      "claimedOn": null,
+      "holder": null,
+      "id": "cc-false-pretences",
+      "landedOn": null,
+      "notes": "Proposed subdivision of the Part IX scope approved in #976. See the scope decision on #1139. Section 333.1 remains in cc-theft-robbery.",
+      "scope": "Part IX, ss. 361–365 (4 live sections)",
+      "status": "unclaimed",
+      "title": "False pretences",
+      "updated": "2026-12-15",
+      "verifications": [],
+      "dependsOn": [
+        "cc-theft-robbery"
+      ]
+    },
+    {
+      "act": "Criminal Code (C-46)",
+      "claimIssue": null,
+      "claimedOn": null,
+      "holder": null,
+      "id": "cc-forgery-documents",
+      "landedOn": null,
+      "notes": "Proposed subdivision of the Part IX scope approved in #976. See the scope decision on #1139. Section 333.1 remains in cc-theft-robbery.",
+      "scope": "Part IX, ss. 366–378 (12 live sections)",
+      "status": "unclaimed",
+      "title": "Forgery and related document offences",
+      "updated": "2026-12-15",
+      "verifications": [],
+      "dependsOn": [
+        "cc-theft-robbery"
       ]
     },
     {
@@ -3609,6 +3663,21 @@
             "Case law and Federal Court Rules",
             "Provisions outside ss. 126 to 143 (E-5.6 Parts I, II, IV, VII.1, ss. 19(3), 38, 39, 44, 65.1, 90, 91, 103; Federal Courts Act)",
             "Versions after the pinned 2026-06-18 pit-date snapshot"
+          ]
+        },
+        {
+          "layer": "cross-family-judge",
+          "who": "Independent cross-family lawyer agent, OpenAI Codex (gpt-6-luna); three isolated blind batch sittings used the current-runner fallback because gpt-6.2-sol was unavailable",
+          "date": "2026-12-15",
+          "sourceVersion": "Employment Insurance Act (E-5.6), English and French Justice Canada XML; lims:pit-date 2026-06-18; lims:current-date 2026-06-21; EN and FR source SHA-256 values in packet",
+          "scope": "All 44 rules and all 8 fields per rule (352 verdicts), bilingual pass; claim #1186, statement hash stmt-2f4f6cf4 verified on upstream/main",
+          "found": "22 wrong, 4 missing, 22 contestable fields; eight named external gap calls. The primary run’s field verdicts and anchors are in the raw file. Fresh isolated same-family fallback readings and unresolved field disagreements are recorded in the summary. Bilingual escalations: ss. 126(1)(a), 126(13), 126(18), 129 and 138.",
+          "artifact": "verifications/ei-admin-enforcement/openai-codex-gpt-6-luna-2026-12-15.json; summary and full per-rule packet alongside",
+          "notChecked": [
+            "case law",
+            "guidance divergence",
+            "provisions outside the closure",
+            "versions after the pinned date"
           ]
         }
       ],
@@ -5073,19 +5142,40 @@
     },
     {
       "act": "Excise Tax Act (E-15)",
+      "claimIssue": 1136,
+      "claimedOn": "2026-12-15",
+      "dependsOn": [
+        "eta-import-goods"
+      ],
+      "holder": "richardsondx",
+      "id": "eta-admin-relief-direct-penalties",
+      "landedOn": "2026-12-15",
+      "notes": "21 rules, 5 override edges and 3 typed formulas in CaLaw/Rules/EtaAdminReliefDirectPenalties.lean. Accounting found zero unaccounted items. Comparator scan identified three French C1 pattern gaps adjudicated in the separate bilingual reading at verifications/eta-admin-relief-direct-penalties/second-reading-2026-12-15.md. Generated boundary suite passes six cases with one cap-shift gap, addressed by targeted cap-edge cases in the slice. Statement hash: stmt-cb1b0747, from claim issue 1136.",
+      "scope": "Part IX, Division VIII, Subdivision B (ss. 281–285, including decimal sections). First child approved on #1136 under parent #883.",
+      "status": "done",
+      "title": "Administration: relief and direct penalties",
+      "updated": "2026-12-15",
+      "verifications": [],
+      "comparators": "run-with-findings",
+      "boundary": "suite-passing",
+      "properties": "limits-recorded",
+      "propertiesNote": "Exact formula evaluation and reviewed boundary cases. Caller must zero both values of irrelevant section 285 branches and supply correct statutory intermediate amounts. No general property proof is claimed."
+    },
+    {
+      "act": "Excise Tax Act (E-15)",
       "claimIssue": null,
       "claimedOn": null,
       "dependsOn": [
         "eta-import-goods"
       ],
       "holder": null,
-      "id": "eta-admin-relief-penalties",
+      "id": "eta-admin-penalty-special-regimes",
       "landedOn": null,
-      "notes": "Remainder of eta-imports-admin after Steward's split on claim issue #883. Unclaimed.",
-      "scope": "Part IX, Division VIII, Subdivision B (ss. 281-285.1): relief of tax and penalties. Split from eta-imports-admin per Steward's decision on claim issue #883",
+      "notes": "Unclaimed child of the split approved on #1136. The administrative imports parent #883 remains open.",
+      "scope": "Part IX, Division VIII, Subdivision B (ss. 285.01–285.1). Second child approved on #1136 under parent #883.",
       "status": "unclaimed",
-      "title": "Administration: relief and penalties",
-      "updated": "2026-12-13",
+      "title": "Administration: special penalty regimes",
+      "updated": "2026-12-15",
       "verifications": []
     },
     {
