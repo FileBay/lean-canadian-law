@@ -410,13 +410,18 @@ DATA = [
         "the contributor in "
         "prescribed manner, and a contributor who is not satisfied "
         "with the reduction may request reconsideration, to which "
-        "sections 81 and 82 apply as though it were an application "
-        "for a benefit, with the modifications the circumstances "
-        "require. Sections 81 and 82 are outside this block's scope "
+        "sections 81 and 82 must govern that request as though it "
+        "were an application for a benefit, with the modifications "
+        "the circumstances require. Sections 81 and 82 are outside this block's scope "
         "(prose conditions marked debt).",
         conditions=[
             "A reduction has been made in the unadjusted pensionable earnings shown to the contributor's account",
             "The contributor had been informed under section 96 of the amount shown to their account before the reduction",
+        ],
+        overrides=[
+            edge("deeming", "application for a benefit under sections 81 and 82",
+                 "as though it were an application for a benefit",
+                 "The reconsideration request is treated as a benefit application under the modified ss. 81 and 82 procedure."),
         ],
         def_links=["CPP-91-MIN"],
     ),
@@ -769,7 +774,11 @@ DATA += [
         "in this section (prose conditions marked debt).",
         conditions=[
             "The information was obtained under s. 104.1 and would be released to another person or body",
-            "The prohibition does not apply if release is only for the same purpose and on any conditions the Minister specifies",
+        ],
+        overrides=[
+            edge("exception", "release only for the same purpose and on the Minister's conditions",
+                 "unless the information is made available only for the same purpose and on any conditions that the Minister may specify",
+                 "A secondary release escapes the prohibition only when both statutory requirements are met."),
         ],
         def_links=["CPP-104-PO", "CPP-91-MIN"],
     ),
