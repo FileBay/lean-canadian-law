@@ -1,0 +1,482 @@
+[
+  {
+    "protocol": "semantica-binding/1",
+    "semantic_id": "calaw-cwb-122.7-2-single-arithmetic",
+    "project_id": "lean-canadian-law",
+    "project_revision": "ac31ac8",
+    "lean_module": "CaLaw.Semantics.Tax",
+    "declaration": "benefit2Single",
+    "sources": [
+      {
+        "source_id": "laws-lois-xml:I-3.3:122.7(2)",
+        "revision": "855cdfc",
+        "sha256": "741b619c5732106ca92262d5064ccb7caf8797a4e0b5e357e872001c00e7940b",
+        "language": "en"
+      },
+      {
+        "source_id": "laws-lois-xml:I-3.3:122.7(2)",
+        "revision": "855cdfc",
+        "sha256": "f4555d705685ba13f31938d964a1323fce5dfd60c8daaf9ad683db6e279437d7",
+        "language": "fr"
+      }
+    ],
+    "interpretation_bundle_id": "interp-ita-122.7-2-single-v1",
+    "reference_representation": "max(0, min(1395, 27/100 * max(0, wi - 3000)) - 15/100 * max(0, ani - 22944))",
+    "variable_mapping": {
+      "working income": "wi",
+      "adjusted net income": "ani"
+    },
+    "domain": {
+      "wi": "dollars, >= 0 in the probe grid",
+      "ani": "dollars, >= 0 in the probe grid"
+    },
+    "assumptions": [
+      "Input completeness: wi and ani are supplied. env4 completeness for the encoded formula is proved in CaLaw.Semantics.Tax (env4_complete_for_single), so the missing-variable-is-zero convention of lookupAmount is not relied on.",
+      "Amounts are read as exact rationals only under the adapter restriction den > 0 (CaLaw.Semantics.Amounts). All amounts in this formula satisfy it.",
+      "The spouse variables wiS and aniS are bound to zero by env4 itself; the single-branch formula does not read them. The branch is defined by having neither an eligible spouse nor an eligible dependant."
+    ],
+    "adapter_id": "calaw-amount-expr-adapter",
+    "adapter": {
+      "adapter_id": "calaw-amount-expr-adapter",
+      "target_declaration": "benefit2Single",
+      "encode_declaration": "CaLaw.Semantics.cwbSingleReference",
+      "preserves": [
+        "exact rational value of the s. 122.7(2) single-branch deemed-payment formula, compared by amountEq (cross-multiplication)"
+      ],
+      "omits": [
+        "eligibility conditions in s. 122.7(1)",
+        "the s. 122.7(5) single-claimant restriction",
+        "filing requirement",
+        "disability supplement s. 122.7(3)",
+        "unit metadata (dollars carried by variable names only)"
+      ],
+      "restriction": "wi and ani supplied (complete environment, proved); amounts well-formed (den > 0) for the rational reading",
+      "binder": "wi ani : CaLaw.Rules.Amount",
+      "preserved_proposition": "(benefit2Single wi ani = CaLaw.Semantics.cwbSingleReference wi ani)",
+      "proof_theorem": "CaLaw.Semantics.benefit2Single_eq_reference"
+    },
+    "route": "B",
+    "dependencies": [
+      "interp-ita-122.7-2-single-v1"
+    ],
+    "expected_scope": "Arithmetic correspondence of benefit2Single to the independent s. 122.7(2) single-branch reference formula, for all Amount inputs. Nothing else: not eligibility, not s. 122.7(5), not the family branch, not the disability supplement."
+  },
+  {
+    "protocol": "semantica-binding/1",
+    "semantic_id": "calaw-oas-7-3-floor",
+    "project_id": "lean-canadian-law",
+    "project_revision": "6d5088d",
+    "lean_module": "CaLaw.Semantics.Benefits",
+    "declaration": "fullPensionRatchet",
+    "sources": [
+      {
+        "source_id": "laws-lois-xml:O-9:7",
+        "revision": "855cdfc",
+        "sha256": "d93589315898c29154b2e522db2d2f7900281c55a8399aff77206282fd0eb411",
+        "language": "en"
+      },
+      {
+        "source_id": "laws-lois-xml:O-9:7",
+        "revision": "855cdfc",
+        "sha256": "a84f801a89a378107bcc986f1126d470c452288fe3368bc546620efd4dfc227b",
+        "language": "fr"
+      }
+    ],
+    "interpretation_bundle_id": "interp-oas-7-v1",
+    "reference_representation": "max(indexed, previous)",
+    "variable_mapping": {
+      "indexed amount under s. 7(2)": "indexed",
+      "amount for the preceding three-month period": "previous"
+    },
+    "domain": {
+      "indexed": "dollars, >= 0 in the probe grid",
+      "previous": "dollars, >= 0 in the probe grid"
+    },
+    "assumptions": [
+      "indexed is an input computed under s. 7(2); the CPI ratio and regulation-prescribed manner are not formalized."
+    ],
+    "adapter_id": "calaw-amount-expr-adapter",
+    "adapter": {
+      "adapter_id": "calaw-amount-expr-adapter",
+      "target_declaration": "fullPensionRatchet",
+      "encode_declaration": "CaLaw.Semantics.oasFloorReference",
+      "preserves": [
+        "exact rational value of the s. 7(3) no-decrease floor (the greater of the indexed amount and the previous amount), compared by amountEq (cross-multiplication)"
+      ],
+      "omits": [
+        "the s. 7(2) computation of the indexed amount (the CPI ratio and the regulation-prescribed manner are inputs to this binding, not computed by it)",
+        "s. 7(4) CPI-decrease carry-forward and baseline deeming",
+        "s. 7(5) age-75 increase",
+        "unit metadata (dollars carried by variable names only)"
+      ],
+      "restriction": "indexed and previous supplied (complete environment: the evaluator binds both variables the encoded formula reads, so lookupAmount's missing-variable-is-zero branch is never used); amounts well-formed (den > 0) for the rational reading",
+      "binder": "indexed previous : CaLaw.Rules.Amount",
+      "preserved_proposition": "(CaLaw.Rules.OasPensionEligibilityAmount.fullPensionRatchet indexed previous = CaLaw.Semantics.oasFloorReference indexed previous)",
+      "proof_theorem": "CaLaw.Semantics.fullPensionRatchet_eq_reference"
+    },
+    "route": "B",
+    "dependencies": [
+      "interp-oas-7-v1"
+    ],
+    "expected_scope": "Arithmetic correspondence of fullPensionRatchet (the evaluator of the encoded s. 7(3) rule, rule_OASP_7_3) to the independent s. 7(3) floor reference max(indexed, previous), for all Amount inputs. Nothing else: not the s. 7(2) CPI computation, not s. 7(4), not s. 7(5), not eligibility."
+  },
+  {
+    "protocol": "semantica-binding/1",
+    "semantic_id": "calaw-cc-222-1-homicide",
+    "project_id": "lean-canadian-law",
+    "project_revision": "7133bad",
+    "lean_module": "CaLaw.Semantics.Criminal",
+    "declaration": "CaLaw.Rules.HomicideCausation.rule_CC_222_1",
+    "sources": [
+      {
+        "source_id": "laws-lois-xml:C-46:222",
+        "revision": "855cdfc",
+        "sha256": "daa9e7cbd1d47c1ef16162ea0873399f82d328772124a95148a7c647ba6867a6",
+        "language": "en"
+      },
+      {
+        "source_id": "laws-lois-xml:C-46:222",
+        "revision": "855cdfc",
+        "sha256": "7043c5e944e82d937f74941e05a1c5d6b0897ca09b84293a53ceee5dd5b0ff5c",
+        "language": "fr"
+      }
+    ],
+    "interpretation_bundle_id": "interp-cc-222-v2",
+    "reference_representation": {
+      "binder": "c : CaLaw.Rules.HomicideCase",
+      "proposition": "CaLaw.Semantics.homicideDeclared (CaLaw.Semantics.declaredFacts c) = true",
+      "target": "CaLaw.Rules.evalRuleHomicideCond CaLaw.Rules.HomicideCausation.rule_CC_222_1 c = true",
+      "relation": "iff"
+    },
+    "variable_mapping": {
+      "causesDeathOfHumanBeing": "c.facts.contains .causesDeathOfHumanBeing"
+    },
+    "domain": {
+      "input": "c : CaLaw.Rules.HomicideCase"
+    },
+    "assumptions": [
+      "Causation is declared for this pilot."
+    ],
+    "adapter_id": null,
+    "adapter": null,
+    "native_theorem": "CaLaw.Semantics.homicide_iff",
+    "route": "C",
+    "dependencies": [
+      "interp-cc-222-v2"
+    ],
+    "expected_scope": "Raw s. 222(1) before overrides for every fact list."
+  },
+  {
+    "protocol": "semantica-binding/1",
+    "semantic_id": "calaw-cc-222-causation",
+    "project_id": "lean-canadian-law",
+    "project_revision": "7133bad",
+    "lean_module": "CaLaw.Semantics.Criminal",
+    "declaration": "CaLaw.Semantics.caseFromFindings",
+    "sources": [
+      {
+        "source_id": "laws-lois-xml:C-46:222",
+        "revision": "855cdfc",
+        "sha256": "daa9e7cbd1d47c1ef16162ea0873399f82d328772124a95148a7c647ba6867a6",
+        "language": "en"
+      },
+      {
+        "source_id": "laws-lois-xml:C-46:222",
+        "revision": "855cdfc",
+        "sha256": "7043c5e944e82d937f74941e05a1c5d6b0897ca09b84293a53ceee5dd5b0ff5c",
+        "language": "fr"
+      }
+    ],
+    "interpretation_bundle_id": "interp-cc-222-v2",
+    "reference_representation": {
+      "binder": "f : CaLaw.Semantics.CausalFindings",
+      "proposition": "CaLaw.Semantics.causalReference f",
+      "target": "CaLaw.Rules.evalRuleHomicideCond CaLaw.Rules.HomicideCausation.rule_CC_222_1 (CaLaw.Semantics.caseFromFindings f) = true",
+      "relation": "iff"
+    },
+    "variable_mapping": {
+      "directly or indirectly": "directContribution or indirectContribution",
+      "death": "humanDied",
+      "but for": "negate wouldHaveDiedWhenTheyDidWithoutConduct",
+      "legal causation": "significantContributionAtDeath"
+    },
+    "domain": {
+      "input": "f : CaLaw.Semantics.CausalFindings"
+    },
+    "assumptions": [
+      "Complete findings after any intervention. Excludes overdetermination and evaluation of raw evidence."
+    ],
+    "adapter_id": null,
+    "adapter": null,
+    "native_theorem": "CaLaw.Semantics.findings_iff",
+    "route": "C",
+    "dependencies": [
+      "interp-cc-222-v2"
+    ],
+    "expected_scope": "Ordinary but-for and significant contribution findings under Nette and Maybin, before overrides."
+  },
+  {
+    "protocol": "semantica-binding/1",
+    "semantic_id": "calaw-cc-222-5-pathways",
+    "project_id": "lean-canadian-law",
+    "project_revision": "7133bad",
+    "lean_module": "CaLaw.Semantics.Criminal",
+    "declaration": "CaLaw.Rules.HomicideCausation.rule_CC_222_5",
+    "sources": [
+      {
+        "source_id": "laws-lois-xml:C-46:222",
+        "revision": "855cdfc",
+        "sha256": "daa9e7cbd1d47c1ef16162ea0873399f82d328772124a95148a7c647ba6867a6",
+        "language": "en"
+      },
+      {
+        "source_id": "laws-lois-xml:C-46:222",
+        "revision": "855cdfc",
+        "sha256": "7043c5e944e82d937f74941e05a1c5d6b0897ca09b84293a53ceee5dd5b0ff5c",
+        "language": "fr"
+      }
+    ],
+    "interpretation_bundle_id": "interp-cc-222-v2",
+    "reference_representation": {
+      "binder": "c : CaLaw.Rules.HomicideCase",
+      "proposition": "CaLaw.Semantics.culpableReference c",
+      "target": "CaLaw.Rules.evalRuleHomicideCond CaLaw.Rules.HomicideCausation.rule_CC_222_5 c = true",
+      "relation": "iff"
+    },
+    "variable_mapping": {
+      "a": "byUnlawfulAct",
+      "b": "byCriminalNegligence",
+      "c": "byThreatsFearOrDeceptionCausingSelfAct",
+      "d": "byWilfullyFrightening and victimIsChildOrSickPerson"
+    },
+    "domain": {
+      "input": "c : CaLaw.Rules.HomicideCase"
+    },
+    "assumptions": [
+      "Each means is a finding about the same death."
+    ],
+    "adapter_id": null,
+    "adapter": null,
+    "native_theorem": "CaLaw.Semantics.pathways_iff",
+    "route": "C",
+    "dependencies": [
+      "interp-cc-222-v2"
+    ],
+    "expected_scope": "All four s. 222(5) alternatives before exceptions."
+  },
+  {
+    "protocol": "semantica-binding/1",
+    "semantic_id": "calaw-cc-222-outcome",
+    "project_id": "lean-canadian-law",
+    "project_revision": "7133bad",
+    "lean_module": "CaLaw.Semantics.Criminal",
+    "declaration": "CaLaw.Semantics.sectionOutcome",
+    "sources": [
+      {
+        "source_id": "laws-lois-xml:C-46:222",
+        "revision": "855cdfc",
+        "sha256": "daa9e7cbd1d47c1ef16162ea0873399f82d328772124a95148a7c647ba6867a6",
+        "language": "en"
+      },
+      {
+        "source_id": "laws-lois-xml:C-46:222",
+        "revision": "855cdfc",
+        "sha256": "7043c5e944e82d937f74941e05a1c5d6b0897ca09b84293a53ceee5dd5b0ff5c",
+        "language": "fr"
+      }
+    ],
+    "interpretation_bundle_id": "interp-cc-222-v2",
+    "reference_representation": {
+      "binder": "q : CaLaw.Semantics.SectionCase × CaLaw.Semantics.Outcome",
+      "proposition": "CaLaw.Semantics.outcomeReference q.1 = q.2",
+      "target": "CaLaw.Semantics.sectionOutcome q.1 = q.2",
+      "relation": "iff"
+    },
+    "variable_mapping": {
+      "by reason only": "no otherBasis",
+      "false evidence / faux témoignages": "reading and evidence",
+      "conviction and death by sentence": "procuredConvictionAndDeathBySentence",
+      "classification": "possibleKinds"
+    },
+    "domain": {
+      "input": "q : CaLaw.Semantics.SectionCase × CaLaw.Semantics.Outcome"
+    },
+    "assumptions": [
+      "Detailed procurement findings supersede the summary flag. No offence selection or external exemptions."
+    ],
+    "adapter_id": null,
+    "adapter": null,
+    "native_theorem": "CaLaw.Semantics.outcome_iff",
+    "route": "C",
+    "dependencies": [
+      "interp-cc-222-v2"
+    ],
+    "expected_scope": "Section 222(6) overrides (1) and (5) under both readings, with (4) possible categories."
+  },
+  {
+    "protocol": "semantica-binding/1",
+    "semantic_id": "calaw-cwb-122.7-2-family-arithmetic",
+    "project_id": "lean-canadian-law",
+    "project_revision": "7fc46a24",
+    "lean_module": "CaLaw.Semantics.Tax",
+    "declaration": "benefit2Family",
+    "sources": [
+      {
+        "source_id": "laws-lois-xml:I-3.3:122.7(2)",
+        "revision": "855cdfc",
+        "sha256": "741b619c5732106ca92262d5064ccb7caf8797a4e0b5e357e872001c00e7940b",
+        "language": "en"
+      },
+      {
+        "source_id": "laws-lois-xml:I-3.3:122.7(2)",
+        "revision": "855cdfc",
+        "sha256": "f4555d705685ba13f31938d964a1323fce5dfd60c8daaf9ad683db6e279437d7",
+        "language": "fr"
+      }
+    ],
+    "interpretation_bundle_id": "interp-cwb-122.7-2-family-arithmetic-v1",
+    "reference_representation": "max(0, min(2403, 27/100 * max(0, wi + wiS - 3000)) - 15/100 * max(0, ani + aniS - 26177))",
+    "variable_mapping": {
+      "working income": "wi",
+      "spouse working income": "wiS",
+      "adjusted net income": "ani",
+      "spouse adjusted net income": "aniS"
+    },
+    "domain": {
+      "wi": "exact Amount with positive denominator",
+      "wiS": "exact Amount with positive denominator",
+      "ani": "exact Amount with positive denominator",
+      "aniS": "exact Amount with positive denominator"
+    },
+    "assumptions": [
+      "Supply all incomes after applicable adjustments. Use zero spouse inputs for a lone parent. Assume eligibility and filing."
+    ],
+    "adapter_id": "calaw-amount-expr-adapter",
+    "adapter": {
+      "adapter_id": "calaw-amount-expr-adapter",
+      "target_declaration": "benefit2Family",
+      "encode_declaration": "CaLaw.Semantics.cwbFamilyReference",
+      "preserves": [
+        "Family arithmetic under A(b) and B(b), with both household totals and a zero floor."
+      ],
+      "omits": [
+        "Eligibility, filing and claimant selection under (5)",
+        "Deriving incomes under (1.3), disability supplement and annual adjustments"
+      ],
+      "restriction": "All inputs supplied with positive denominators.",
+      "binder": "wi wiS ani aniS : CaLaw.Rules.Amount",
+      "preserved_proposition": "(benefit2Family wi wiS ani aniS = CaLaw.Semantics.cwbFamilyReference wi wiS ani aniS)",
+      "proof_theorem": "CaLaw.Semantics.benefit2Family_eq_reference"
+    },
+    "route": "B",
+    "dependencies": [
+      "interp-cwb-122.7-2-family-arithmetic-v1"
+    ],
+    "expected_scope": "Family arithmetic under A(b) and B(b), with both household totals and a zero floor."
+  },
+  {
+    "protocol": "semantica-binding/1",
+    "semantic_id": "calaw-oas-7-2-indexation-floor",
+    "project_id": "lean-canadian-law",
+    "project_revision": "7fc46a24",
+    "lean_module": "CaLaw.Semantics.Benefits",
+    "declaration": "CaLaw.Semantics.pensionStages",
+    "sources": [
+      {
+        "source_id": "laws-lois-xml:O-9:7",
+        "revision": "855cdfc",
+        "sha256": "d93589315898c29154b2e522db2d2f7900281c55a8399aff77206282fd0eb411",
+        "language": "en"
+      },
+      {
+        "source_id": "laws-lois-xml:O-9:7",
+        "revision": "855cdfc",
+        "sha256": "a84f801a89a378107bcc986f1126d470c452288fe3368bc546620efd4dfc227b",
+        "language": "fr"
+      }
+    ],
+    "interpretation_bundle_id": "interp-oas-7-2-indexation-floor-v1",
+    "reference_representation": "(previous * ratio, max(previous * ratio, previous))",
+    "variable_mapping": {
+      "previous monthly pension": "previous",
+      "first over second adjustment quarter CPI": "ratio"
+    },
+    "domain": {
+      "previous": "exact Amount with positive denominator",
+      "ratio": "exact Amount with positive denominator"
+    },
+    "assumptions": [
+      "Supply the previous amount and applicable CPI ratio. Use exact multiplication before applying the floor."
+    ],
+    "adapter_id": "calaw-amount-expr-adapter",
+    "adapter": {
+      "adapter_id": "calaw-amount-expr-adapter",
+      "target_declaration": "CaLaw.Semantics.pensionStages",
+      "encode_declaration": "CaLaw.Semantics.pensionReference",
+      "preserves": [
+        "Section 7(2) indexed amount and section 7(3) protected amount as an ordered pair."
+      ],
+      "omits": [
+        "Regulatory rounding and CPI construction",
+        "Baseline after decreases under (4) and age adjustment under (5)"
+      ],
+      "restriction": "All inputs supplied with positive denominators.",
+      "binder": "previous ratio : CaLaw.Rules.Amount",
+      "preserved_proposition": "(CaLaw.Semantics.pensionStages previous ratio = CaLaw.Semantics.pensionReference previous ratio)",
+      "proof_theorem": "CaLaw.Semantics.pensionStages_eq_reference"
+    },
+    "route": "B",
+    "dependencies": [
+      "interp-oas-7-2-indexation-floor-v1"
+    ],
+    "expected_scope": "Section 7(2) indexed amount and section 7(3) protected amount as an ordered pair."
+  },
+  {
+    "protocol": "semantica-binding/1",
+    "semantic_id": "calaw-cc-222-6-changes",
+    "project_id": "lean-canadian-law",
+    "project_revision": "7fc46a24",
+    "lean_module": "CaLaw.Semantics.Criminal",
+    "declaration": "CaLaw.Semantics.changedFindings",
+    "sources": [
+      {
+        "source_id": "laws-lois-xml:C-46:222",
+        "revision": "855cdfc",
+        "sha256": "daa9e7cbd1d47c1ef16162ea0873399f82d328772124a95148a7c647ba6867a6",
+        "language": "en"
+      },
+      {
+        "source_id": "laws-lois-xml:C-46:222",
+        "revision": "855cdfc",
+        "sha256": "7043c5e944e82d937f74941e05a1c5d6b0897ca09b84293a53ceee5dd5b0ff5c",
+        "language": "fr"
+      }
+    ],
+    "interpretation_bundle_id": "interp-cc-222-v2",
+    "reference_representation": {
+      "binder": "q : CaLaw.Semantics.SectionCase × (Bool × Bool)",
+      "proposition": "CaLaw.Semantics.changedReference q.1 = q.2",
+      "target": "CaLaw.Semantics.changedFindings q.1 = q.2",
+      "relation": "iff"
+    },
+    "variable_mapping": {
+      "by reason only": "no otherBasis",
+      "false evidence / faux témoignages": "reading and evidence",
+      "conviction and death by sentence": "procuredConvictionAndDeathBySentence"
+    },
+    "domain": {
+      "input": "q : CaLaw.Semantics.SectionCase × (Bool × Bool)"
+    },
+    "assumptions": [
+      "Detailed procurement findings supersede the summary flag. No offence selection or external exemptions."
+    ],
+    "adapter_id": null,
+    "adapter": null,
+    "native_theorem": "CaLaw.Semantics.changed_iff",
+    "route": "C",
+    "dependencies": [
+      "interp-cc-222-v2"
+    ],
+    "expected_scope": "Compared with raw (1) and (5), (6) changes homicide exactly on exclusion and culpability exactly on exclusion with statutory means, under each reading."
+  }
+]
