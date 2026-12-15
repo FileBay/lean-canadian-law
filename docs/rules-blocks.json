@@ -5615,6 +5615,21 @@
             "provisions outside the closure",
             "versions after the pinned date"
           ]
+        },
+        {
+          "layer": "second-reading",
+          "who": "independent lawyer agent, OpenAI Codex (GPT-6 Luna)",
+          "date": "2026-12-14",
+          "sourceVersion": "Bankruptcy and Insolvency Act (B-3), Justice Canada XML snapshot 855cdfc (lims:pit-date 2026-06-20; snapshot 2026-11-16), English and French",
+          "scope": "All 102 rules and all 816 fields (kind, actor, statement, conditions, amounts, formula, overrides, defLinks), English and French; five bounded sittings",
+          "found": "791 ok, 3 wrong, 6 missing, 16 contestable. Wrong: BIA-170-3.statement, BIA-170.1-2.actor, BIA-171-1.statement. Missing: BIA-173-1-b.conditions, BIA-176-1-b.conditions, BIA-176-2.statement and .conditions, BIA-178-1-a.1.conditions, BIA-178-1.1.conditions. Contestable: BIA-173-1-b/(g)/(h)/(i) statements, conditions and amounts on bilingual look-back starts; BIA-175-2-A.actor; BIA-178-1.kind, BIA-178-1-a.conditions, BIA-178-1.1.statement, BIA-178-2.kind. Prior Gemini bilingual findings on the s. 173 look-back dates, s. 178(1)(a), and s. 178(1.1) were confirmed. Escalations remain unresolved; see the run artifact.",
+          "artifact": "verifications/bia-discharge/openai-codex-gpt-6-luna-2026-12-14.json",
+          "notChecked": [
+            "case law",
+            "guidance divergence",
+            "provisions outside the closure",
+            "versions after the pinned date"
+          ]
         }
       ],
       "dependsOn": [
