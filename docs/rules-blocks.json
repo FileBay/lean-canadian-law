@@ -1706,6 +1706,23 @@
             "provisions outside the closure",
             "versions after the pinned date (lims:pit-date 2026-07-18)"
           ]
+        },
+        {
+          "layer": "cross-family-judge",
+          "who": "independent blind bilingual judge, Anthropic Claude (claude-fable-5-2, two blind sittings via Claude Code CLI under @muzammilrahimi); cross-family to the recorded Meta Muse Spark drafter",
+          "date": "2026-12-13",
+          "sourceVersion": "Criminal Code (C-46), C-46.xml, English and French, lims:pit-date 2026-07-18, lims:current-date 2026-07-21, src-data/laws-lois-xml",
+          "scope": "43 of 43 rules, 344 of 344 fields (kind, actor, statement, conditions, amounts, formula, overrides, defLinks), English and French bilingual pass",
+          "found": "17 of 43 rules right on all 8 fields (306 ok, 10 wrong, 3 missing, 25 contestable across 344 fields; 0 anchor failures). Defects by field: kind: 4 wrong, 6 contestable; actor: 2 wrong; statement: 2 wrong, 5 contestable; conditions: 1 wrong, 1 missing, 5 contestable; amounts: 1 contestable; overrides: 1 wrong, 2 missing, 4 contestable; defLinks: 4 contestable. Bilingual pass (43/43): 18 agree, 23 diverge-shared-meaning, 2 diverge-escalate. 23 gap calls; 2 escalations. No rules were modified by this run.",
+          "artifact": "verifications/cc-foundations-general/claude-fable-5-2-2026-12-13.md",
+          "notChecked": [
+            "Lean build: lake build CaLaw was not run for this read-only verification run; slice kernel theorems are checked by repository CI",
+            "comparator accounting, boundary suites, and combination properties: not applicable (block has 0 typed formulas)",
+            "case law",
+            "guidance divergence",
+            "provisions outside the closure",
+            "versions after the pinned date (lims:pit-date 2026-07-18)"
+          ]
         }
       ],
       "dependsOn": [
