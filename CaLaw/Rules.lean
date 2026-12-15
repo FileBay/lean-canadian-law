@@ -8771,6 +8771,57 @@ def evalCcCmCond (c : CcCmCase) : CcCmCond → Bool
   | .and a b => evalCcCmCond c a && evalCcCmCond c b
   | .or a b => evalCcCmCond c a || evalCcCmCond c b
 
+
+/-- Atomic statutory facts for Employment Insurance Act (E-5.6) Part VII
+    ss. 144 to 152 (`ei-benefit-repayment`). -/
+inductive EiBrFact where
+  | claimantOrRepFiledReturn
+  | claimantUnableToFile
+  | diedAfterOctBeforeMayNextYear
+  | filerIsAlternativeLegalRep
+  | governorInCouncilApprovesRegulations
+  | ministerRequiredByWrittenNotice
+  | necessaryForPartVIIAndS43
+  | obtainedUnderITA
+  | obtainedUnderS151_1
+  | personAuthorizedByCommission
+  | recipientIsCommissionOrAuthorized
+  | regularBenefitsBeforeJune30_1996
+  | requiredToMakeBenefitRepayment
+  deriving DecidableEq, Repr
+
+/-- Typed case facts for evaluating `EiBrCond` across Employment Insurance Act
+    Part VII ss. 144 to 152 (`ei-benefit-repayment`). `income` (Int, whole
+    dollars) and `maxYearlyInsurableEarnings` (Nat, whole dollars) test s. 145(1)'s
+    strict clawback inequality `4 * income > 5 * maxYearlyInsurableEarnings`
+    (exact `income > 1.25 * MYIE` without floating-point rounding);
+    `prior10YrRegularBenefitWeeks` tests s. 145(2)'s `< 1` week exemption. -/
+structure EiBrCase where
+  facts : List EiBrFact := []
+  income : Int := 0
+  maxYearlyInsurableEarnings : Nat := 0
+  prior10YrRegularBenefitWeeks : Nat := 0
+  deriving DecidableEq, Repr
+
+/-- Typed condition AST for `ei-benefit-repayment`. -/
+inductive EiBrCond where
+  | atom (f : EiBrFact)
+  | incomeExceeds125PctMyie
+  | prior10YrRegularWeeksLt1
+  | and (a b : EiBrCond)
+  | or (a b : EiBrCond)
+  | not (a : EiBrCond)
+  deriving DecidableEq, Repr
+
+/-- Evaluate a typed `EiBrCond` against an `EiBrCase`. -/
+def evalEiBrCond (c : EiBrCase) : EiBrCond → Bool
+  | .atom f => c.facts.contains f
+  | .incomeExceeds125PctMyie => decide (4 * c.income > 5 * (c.maxYearlyInsurableEarnings : Int))
+  | .prior10YrRegularWeeksLt1 => decide (c.prior10YrRegularBenefitWeeks < 1)
+  | .and a b => evalEiBrCond c a && evalEiBrCond c b
+  | .or a b => evalEiBrCond c a || evalEiBrCond c b
+  | .not a => !evalEiBrCond c a
+
 /-- One hand-encoded rule. `provision` is the designation of
     the provision encoded (for example `"25(3)"`); `sectionLabel` is
     its section label in the structural layer (for example
@@ -8840,6 +8891,9 @@ def evalCcCmCond (c : CcCmCase) : CcCmCond → Bool
     stays in `conditions` either way.
     `ccCmCond` carries the typed `CcCmCond` for Criminal Code
     Part VIII ss. 290 to 295 (`cc-conjugal-marriage`); the prose
+    stays in `conditions` either way.
+    `eiBrCond` carries the typed `EiBrCond` for Employment Insurance Act
+    Part VII ss. 144 to 152 (`ei-benefit-repayment`); the prose
     stays in `conditions` either way. -/
 
 structure Rule where
@@ -8901,6 +8955,7 @@ structure Rule where
   etaImpCond : Option EtaImpCond := none
   ccDlCond : Option CcDlCond := none
   ccCmCond : Option CcCmCond := none
+  eiBrCond : Option EiBrCond := none
   deriving DecidableEq, Repr
 
 /-- Evaluate a rule's typed `ogrCond` against an `OgrCase`; returns `false`
@@ -9147,6 +9202,13 @@ def evalRuleCcDlCond (r : Rule) (c : CcDlCase) : Bool :=
 def evalRuleCcCmCond (r : Rule) (c : CcCmCase) : Bool :=
   match r.ccCmCond with
   | some k => evalCcCmCond c k
+  | none => false
+
+/-- Evaluate a rule's typed `eiBrCond` against an `EiBrCase`; returns `false`
+    when the rule has no lifted `eiBrCond`. -/
+def evalRuleEiBrCond (r : Rule) (c : EiBrCase) : Bool :=
+  match r.eiBrCond with
+  | some k => evalEiBrCond c k
   | none => false
 
 end CaLaw.Rules
