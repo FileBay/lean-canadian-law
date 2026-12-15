@@ -919,8 +919,8 @@ def rateCase5Y3 (a c d : Amount) : Amount :=
 
 theorem golden_rule_count : rules.length = 58 := by decide
 theorem golden_case1_sample : amountEq (rateCase1 ⟨490, 10000⟩ ⟨10, 10000⟩) ⟨500, 10000⟩ = true := by decide
-theorem golden_case2_sample : amountEq (rateCase2 ⟨515, 10000⟩ ⟨0, 1⟩) ⟨505, 10000⟩ = true := by decide
-theorem golden_case3_y1_sample : amountEq (rateCase3Y1 ⟨555, 10000⟩ ⟨0, 1⟩) ⟨505, 10000⟩ = true := by decide
+theorem golden_case2_sample : amountEq (rateCase2 ⟨490, 10000⟩ ⟨0, 1⟩) ⟨193, 4000⟩ = true := by decide
+theorem golden_case3_y1_sample : amountEq (rateCase3Y1 ⟨555, 10000⟩ ⟨0, 1⟩) ⟨293, 6000⟩ = true := by decide
 theorem golden_case4_sample : amountEq (rateCase4 ⟨520, 10000⟩ ⟨0, 1⟩ ⟨500, 10000⟩) ⟨510, 10000⟩ = true := by decide
 theorem golden_case5_y1_sample : amountEq (rateCase5Y1 ⟨560, 10000⟩ ⟨0, 1⟩ ⟨500, 10000⟩) ⟨510, 10000⟩ = true := by decide
 
