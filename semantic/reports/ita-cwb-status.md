@@ -1,0 +1,68 @@
+# Canada Workers Benefit semantic status
+
+Nine of 42 encoded records have a scoped proof. Seven are new in this increment. The table describes the scope of each successful binding and the work left on the other records.
+
+## Open interpretation questions
+
+Both language versions of subsection 122.7(3) permit the D(b) predicate to hold through an eligible dependant and D(c) to hold through a disability-eligible spouse. Lean proves the two literal predicates and the precise overlap. The choice of amount for that combination remains open.
+
+The ineligible-individual definition also needs bilingual adjudication on counting separate enrolment periods. The eligible-individual theorem takes a supplied ineligibility finding.
+
+Astra 6.3 Light was requested for these difficult readings. The Codex account did not expose the model and the API credential had expired. The escalation returned no review.
+
+## Rule inventory
+
+| Rule | Scope or remaining work | Status |
+|---|---|---|
+| `CWB-D-ANI` | Needs executable income construction and cross-reference inputs. | Unverified |
+| `CWB-D-COHAB` | Needs relationship and separation timing, with explicit spouse eligibility. | Unverified |
+| `CWB-D-DEI` | Needs executable institution and student definitions. | Unverified |
+| `CWB-D-EDEP` | Needs executable child, parent and dependant definitions and claimant assignment. | Unverified |
+| `CWB-D-EIND` | Eligible individual predicate over supplied residency, ineligibility, year-end age, partner and parent findings. | Verified at stated scope |
+| `CWB-D-ESPOUSE` | Needs relationship and separation timing, with explicit spouse eligibility. | Unverified |
+| `CWB-D-IIND` | English explicitly totals enrolment weeks. French uses a period formulation. Adjudicate treatment of separated periods. | Open interpretation |
+| `CWB-D-ROI` | Needs an executable filing predicate and excluded return types. | Unverified |
+| `CWB-D-WI` | Needs executable income construction and cross-reference inputs. | Unverified |
+| `CWB-D-COHAB-1226` | Needs relationship and separation timing, with explicit spouse eligibility. | Unverified |
+| `CWB-D-DEI-1186` | Needs executable institution and student definitions. | Unverified |
+| `CWB-D-QSTUD-1186` | Needs executable institution and student definitions. | Unverified |
+| `CWB-D-CHILD-252` | Needs executable child, parent and dependant definitions and claimant assignment. | Unverified |
+| `CWB-D-PARENT-252` | Needs executable child, parent and dependant definitions and claimant assignment. | Unverified |
+| `CWB-122.7-1.1` | Needs executable election and saving provisions. | Unverified |
+| `CWB-122.7-1.2` | Needs executable election and saving provisions. | Unverified |
+| `CWB-122.7-1.3a` | Adjusted net income arithmetic once the claimant has been selected as the strictly lower earner. | Verified at stated scope |
+| `CWB-122.7-1.3b` | Adjusted net income arithmetic once the spouse has been selected as the lower earner or the working incomes tie. | Verified at stated scope |
+| `CWB-122.7-2-single` | Arithmetic correspondence of benefit2Single to the independent s. 122.7(2) single-branch reference formula, for all Amount inputs. Nothing else: not eligibility, not s. 122.7(5), not the family branch, not the disability supplement. | Verified at stated scope |
+| `CWB-122.7-2-family` | Family arithmetic under A(b) and B(b), with both household totals and a zero floor. | Verified at stated scope |
+| `CWB-122.7-3a` | Disability supplement arithmetic with neither an eligible spouse nor an eligible dependant. Also verifies the literal branch predicate on supplied qualification facts. | Verified at stated scope |
+| `CWB-122.7-3b` | Disability supplement arithmetic under D(b), using claimant working income and applicable household adjusted net income. Also verifies the literal branch predicate on supplied qualification facts. | Verified at stated scope |
+| `CWB-122.7-3c` | Disability supplement arithmetic under D(c), using the 7.5 percent household phase-out. Also verifies the literal branch predicate on supplied qualification facts. | Verified at stated scope |
+| `CWB-122.7-5a` | Needs the single-claimant gate and its effect on subsection (2). | Unverified |
+| `CWB-122.7-5b` | Needs the single-claimant gate and its effect on subsection (2). | Unverified |
+| `CWB-122.7-10a` | Needs dependant assignment shared by the base benefit and supplement. | Unverified |
+| `CWB-122.7-10b` | Needs dependant assignment shared by the base benefit and supplement. | Unverified |
+| `CWB-122.7-11a` | Needs calendar-year and combined income treatment in bankruptcy. | Unverified |
+| `CWB-122.7-11b` | Needs calendar-year and combined income treatment in bankruptcy. | Unverified |
+| `CWB-122.7-12a` | Needs post-death changes to residency, age, partnership and filing facts. | Unverified |
+| `CWB-122.7-12b` | Needs post-death changes to residency, age, partnership and filing facts. | Unverified |
+| `CWB-122.7-12c` | Needs post-death changes to residency, age, partnership and filing facts. | Unverified |
+| `CWB-122.7-12d` | Needs post-death changes to residency, age, partnership and filing facts. | Unverified |
+| `CWB-122.71` | Needs an agreement input and replacement evaluator. Province-specific amounts depend on the agreement. | Unverified |
+| `CWB-122.72-1` | One sixth of the supplied total of the preceding-year base benefit and disability supplement. | Verified at stated scope |
+| `CWB-122.72-2` | Needs the $33 gate, reasonable expectation for later months, consolidation and prevention of double counting. | Unverified |
+| `CWB-122.72-3a` | Needs the $33 gate, reasonable expectation for later months, consolidation and prevention of double counting. | Unverified |
+| `CWB-122.72-3b` | Needs the $33 gate, reasonable expectation for later months, consolidation and prevention of double counting. | Unverified |
+| `CWB-122.72-4` | Needs an executable schedule with January in the following year. | Unverified |
+| `CWB-122.72-5` | Needs month-specific disqualification, counterfactual notification and recalculation with a disqualified spouse removed. | Unverified |
+| `CWB-122.72-6` | Needs month-specific disqualification, counterfactual notification and recalculation with a disqualified spouse removed. | Unverified |
+| `CWB-122.72-7` | Needs month-specific disqualification, counterfactual notification and recalculation with a disqualified spouse removed. | Unverified |
+
+## Model cost for this increment
+
+GPT-6.2 Sol ran at medium reasoning. The amounts below use the session token counter through completion of the local proofs and status report and [OpenAI Standard short-context API prices](https://developers.openai.com/api/docs/pricing/). They estimate API-equivalent spend in USD. Codex subscription credits and GitHub Actions costs are outside the estimate.
+
+| New verified rules | Uncached input tokens | Cached input tokens | Output tokens | Estimated USD | USD per new verified rule |
+|---:|---:|---:|---:|---:|---:|
+| 7 | 133,197 | 2,575,935 | 8,780 | $0.6118 | **$0.0874** |
+
+Both Astra requests failed before inference and returned no billable token usage. The denominator excludes the two CWB rules already verified on main.

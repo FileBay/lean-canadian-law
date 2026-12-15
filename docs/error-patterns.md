@@ -1363,7 +1363,89 @@ its own rule kind, quote the complete language for each, and carry any
 actual-payment limit into the permission's conditions. The second reading
 checks the rule kinds and scopes against the statutory verbs and limits.
 
-### 82. A judicial liability rule omits a transaction gate cross-referenced to another subsection
+### 82. A percentage threshold loses its statutory denominator and aggregation group
+
+A prose rule compresses a percentage test to an unqualified ownership
+percentage, dropping both the statutory unit to which the ceiling applies and
+the persons whose ownership must be aggregated. Instance: Income Tax Act
+ss. 112(3.32)(a), 112(4.01)(a), and 112(4.11)(a), `DIV-112-3.32`,
+`DIV-112-4.01`, and `DIV-112-4.11` (Finding #230): each statement reduced the
+test to `<=5% ownership` or `<=5% aggregate ownership`, omitting the shares
+“of any class” and persons not dealing at arm's length (including the trust
+and beneficiary group in s. 112(3.32)). Check: for every statutory percentage
+threshold in a prose rule, compare the complete denominator and aggregation
+group in both official languages with the statement and conditions; preserve
+the share class, relevant persons, and timing of measurement. No complete
+mechanical form.
+
+### 83. Distinct land tests merged across limbs of a statutory definition
+
+When a definition assigns separate tests to land, common areas, or
+appurtenances in different subparagraphs, a compressed rule can merge
+them and lose a proportion, attribution limit, or limb-specific
+reasonable-necessity condition. Instance: Excise Tax Act s. 123(1),
+“residential complex” (Finding #212; draft fix #218): paragraph (a)(i)
+applies a reasonable-necessity test to common areas, appurtenances,
+and contiguous land, while (a)(ii) includes a proportion of subjacent
+land; paragraph (c)(i) and (ii) then prescribe different additions
+and conditions for buildings and premises. Check every parallel limb
+against the English and French text independently, preserving its
+object, measure, and qualifier. No complete mechanical check; a
+second reading compares each limb and its links to the official
+bilingual XML.
+### 84. A second actor's application is conflated with the first application
+
+A provision names one party's application to authorize a proceeding and
+then separately makes a later remedy available on another party's
+application, subject to the decision-maker's discretion. The encoding
+carries only the first application as the condition for both steps and
+omits the second actor's application or the separate discretionary
+standard. Instance: Bankruptcy and Insolvency Act s. 85(3),
+`BIA-85-3` (Finding #210): the trustee's application for authority to
+commence an action under s. 85(2) was the only recorded condition, while
+the partner's `"on his application"` / `"à sa demande"` and the court's
+`"if it thinks fit"` / `"s’il l’estime utile"` limits on a share of the
+action's proceeds were absent. Check: where a provision refers to more
+than one application, identify the applicant and remedy attached to each;
+record each distinct application in the conditions for its own remedy,
+and preserve discretionary language in the statement. Compare the
+complete operative text in both official languages; a quote limited to an
+earlier notice or authorization clause does not validate a later remedy.
+
+
+### Bilingual flags from historical repeal notices
+
+H-5.8 retains six section-level repeal notices in English. French records
+the repeal at Part III.1. Inspect direct instrument repeal elements before
+relying on the root in-force attribute. Preserve the raw labels in
+results/historical-differences.csv. Escalate conflicting language status.
+See [the source protocol](law-sources.md).
+
+### 85. Schedule provisions omitted from section lookup
+
+Schedule and Part provisions encoded outside `<Section>` elements
+were absent from the accounting tools' section index. Instance:
+Excise Tax Act Schedule VIII and Schedule IX Parts I to IX in
+`eta-charging-place-of-supply` (finding #214); 10 labels covering
+44 rules failed lookup in both languages. Check: schedule headings
+and their grouped provisions are indexed by the slice's canonical
+`Sch.` labels, and packet selection includes their XML structure.
+
+### 86. Clause-specific triggers and subject-matter limits flattened
+
+A rule combines several statutory grounds but drops a trigger or scope
+limiter attached to only one ground, broadening when the consequence
+applies. Instance: Bankruptcy and Insolvency Act s. 176(2)
+(`BIA-176-2`, Finding #470): the pre-fix conditions omitted attendance
+“when required to do so” and the limit to questions about earnings,
+income, after-acquired property or dealings; its statement also dropped
+the subsection 176(1) link and those limits. Check: for provisions with
+coordinated grounds, compare each ground clause-by-clause against both
+official language texts, retaining local triggers, cross-references, and
+subject-matter limits in the statement and conditions.
+
+
+### 87. A judicial liability rule omits a transaction gate cross-referenced to another subsection
 
 A judicial liability provision paraphrases its operative test but omits a
 transaction threshold incorporated by an opening cross-reference to another
@@ -1376,12 +1458,3 @@ lookback-window, transaction-type, and recipient requirements in s. 101(1).
 Check: trace each opening cross-reference in a judicial liability rule to its
 source provision and carry all transaction-class and timing requirements
 into its `statement` and `conditions`; inspect both official languages.
-
-
-### Bilingual flags from historical repeal notices
-
-H-5.8 retains six section-level repeal notices in English. French records
-the repeal at Part III.1. Inspect direct instrument repeal elements before
-relying on the root in-force attribute. Preserve the raw labels in
-results/historical-differences.csv. Escalate conflicting language status.
-See [the source protocol](law-sources.md).
