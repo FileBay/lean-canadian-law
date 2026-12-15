@@ -5,7 +5,7 @@
   "act_title": "Canada Pension Plan",
   "source_version": "Canada Pension Plan (C-8), English and French Justice Laws XML, consolidation stage 2026-11-13 (lims:pit-date 2026-10-31); snapshot src-data/laws-lois-xml commit 37bd482b1bbcff2da542853f6b14c7cf5b6f836f",
   "reviewer_role": "independent cross-family lawyer agent",
-  "reviewer_model": "OpenAI Codex (gpt-6-luna runner)",
+  "reviewer_model": "OpenAI Codex (gpt-6-luna)",
   "reviewer_family": "OpenAI Codex",
   "reviewed_at": "2026-12-15",
   "independent_of_drafter": true,
@@ -33,7 +33,7 @@
     "counts": "PASS: python3 tools/check_counts.py; counts agree with recountable CSVs",
     "sorry_native_decide": "PASS: no sorry or native_decide in CaLaw/Rules",
     "accounting": "38 rules; 2 flags, both explicitly adjudicated in docs/rules-blocks.json: ‘subject to the limitation’ in CPP-57-2-C-ii and CPP-58-4 is not an override",
-    "comparators": "31 formula rules; 14 flags, all explicitly adjudicated in docs/rules-blocks.json (known cap/excess/floor interpretation flags)",
+    "comparators": "31 formula rules; 12 flags, all within the comparator/floor interpretation items documented in the block registry. The current checker no longer flags the English ‘shall not exceed $2,500’ cap as an excess base (error pattern 53); the French cap phrase remains unaccounted.",
     "boundary": "62 theorems over 31 formula rules generated successfully; suite passing in registry, Lean evaluation pending shared lake slot",
     "slice_lean": "pending shared lake slot",
     "lake_build": "pending shared lake slot"
@@ -48,7 +48,7 @@
       "english_sha256": "d58d0345179cc0063aa43653852f907f27c2546dfbaacd17919a2b29335f0a41",
       "french_sha256": "4d16a4feb0116ae0b29a97a0887b22d7b939bde58dfca77c7aced1730e6a37e4"
     },
-    "error_patterns_source_version": "docs/error-patterns.md at main commit d964d80c4d808fee6a6c987c7d30a427f1ba70df, including patterns 53–55"
+    "error_patterns_source_version": "docs/error-patterns.md at upstream/main commit 1a191e60, including patterns 53–56"
   },
   "rules": [
     {
@@ -99,7 +99,9 @@
           "readingA": "The payable remainder is floored at zero because a pension amount cannot be negative.",
           "readingB": "The provision directs subtraction and states no floor; use the arithmetic remainder.",
           "basis": "‘the amount remaining when that basic monthly amount is reduced by the product’",
-          "whatTurnsOnIt": "Whether excess (max with zero) matches the provision."
+      "whatTurnsOnIt": "Whether excess (max with zero) matches the provision.",
+      "independentReading": "An isolated packet-only second reading on gpt-6-luna reached the same contestable result: English ‘the amount remaining when ... reduced by the product’ and French ‘le montant obtenu par la soustraction’ direct subtraction but state no nil floor. The payable-amount rationale supports zero as an operational reading, but does not make the floor unambiguous from the quoted text.",
+      "adjudicationStatus": "unresolved; gpt-6.2-sol was unavailable, so this same-runner second reading is corroboration, not Layer 6 adjudication"
         }
       ],
       "guidanceNotes": [],
@@ -2059,8 +2061,8 @@
     }
   ],
   "prior_run_comparison": {
-    "agreement": "Gemini's missing-edge findings on CPP-57-3, CPP-58-3.3, CPP-58-3.6 and CPP-58-2(a)–(d) are sustained. Its five EN/FR divergence locations are sustained, and CPP-70.1-9 adds a sixth divergence with shared meaning.",
-    "additional_findings": "This run also finds the s. 46(5) adjustment-factor edges to 46(3), 46(3.1), 46(4), and the s. 58(5) exception edge for provincial-plan provisions, neither flagged in the earlier run. The CPP-46-5 formula floor is additionally recorded as contestable; the earlier run treated it as ok."
+    "agreement": "2026-12-14 Gemini: all seven missing-overrides fields on CPP-57-3, CPP-58-3.3, CPP-58-3.6, and CPP-58-2-A through -D are sustained; its five bilingual divergence locations are sustained, with CPP-70.1-9 a sixth shared-meaning divergence here. 2026-12-13 Gemini: the CPP-46-5 formula and overrides findings and missing-overrides findings on CPP-57-3, CPP-58-2-A through -D, CPP-58-3.3, CPP-58-3.6, and CPP-58-5 are sustained.",
+    "additional_findings": "Against 2026-12-14 Gemini, this run additionally finds s. 46(5) adjustment-factor edges to 46(3), 46(3.1), and 46(4), and the s. 58(5) exception edge for provincial-plan provisions; it also contests the s. 46(5) formula floor. Against 2026-12-13 Gemini, 22 field calls are not sustained: CPP-57-1.1 defLinks; CPP-57-2-C-ii overrides; CPP-58-1-A conditions and formula; CPP-58-2-A, -B, -C, and -D formula; CPP-58-2-D statement; CPP-58-3 statement; CPP-58-3.1 and -3.4 defLinks; CPP-58-4 overrides; and CPP-58-6, -6.2, -8, and -8.1 formula and overrides. In particular, the earlier ranges' alleged s. 45(2) deeming edges are not found necessary here. The isolated same-runner statutory re-reading confirms the CPP-46-5 floor remains contestable; it is not a Layer 6 adjudication."
   },
   "applicable_error_patterns": [
     {
@@ -2075,5 +2077,6 @@
       "pattern": 54,
       "applies": "CPP-58-5: the external provincial-plan provisions named by the composite “without regard” phrase have no exception edge."
     }
-  ]
+  ],
+  "registry_source_main_commit": "1a191e60"
 }
