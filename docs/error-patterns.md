@@ -1024,3 +1024,16 @@ definition-level granularity; the second reading must verify every
 `"without ..."` / `"compte non tenu de ..."` counterfactual in prose
 `statement` and `conditions` against both official English and French
 texts.
+
+### 56. A deeming scope names multiple encoded provisions but records one
+
+A deeming provision expressly applies for the purposes of more
+than one provision, but its override list records an edge for
+only one of them. Instance: Income Tax Act s. 112(2.22) deems a
+share issued at the guarantee time for purposes of both
+ss. 112(2.2) and 112(2.21); `DIV-112-2.22` initially recorded
+only the edge to s. 112(2.2), omitting encoded
+`DIV-112-2.21` (Finding #403). Check: compare each provision
+named in the deeming provision's scope with the rule's override
+targets; the second reader checks this against the statutory text.
+
