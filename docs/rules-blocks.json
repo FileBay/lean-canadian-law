@@ -2461,6 +2461,21 @@
             "provisions outside the closure",
             "versions after the pinned date"
           ]
+        },
+        {
+          "layer": "cross-family-judge",
+          "who": "independent lawyer agent, OpenAI Codex (GPT-6 Luna runner); cross-family from the Google Gemini drafter recorded in the main registry",
+          "date": "2026-12-14",
+          "sourceVersion": "Criminal Code (C-46), Justice Canada XML, lims:pit-date 2026-07-18, English and French",
+          "scope": "All 61 rules, 549 field verdicts (kind, actor, statement, conditions, amounts, formula, overrides, defLinks, quote); bilingual EN/FR pass.",
+          "found": "2 wrong (CC-320-7.overrides; CC-320.1-4.overrides); 7 contestable (CC-319-6.overrides, CC-319-7-PUB.statement, CC-320.1-8.overrides, CC-320.1001-5-a/b/c.amounts, CC-320.101.overrides); 0 missing; 540 ok. Layer 6 adjudicated CC-320-7 target scope and CC-320.1-8 incorporation by reference (schema gap).",
+          "artifact": "verifications/cc-hate-conversion-therapy/openai-codex-gpt-6-luna-2026-12-14.json and verifications/cc-hate-conversion-therapy/openai-codex-gpt-6-luna-2026-12-14.md",
+          "notChecked": [
+            "case law",
+            "guidance divergence",
+            "provisions outside the closure",
+            "versions after the pinned date"
+          ]
         }
       ],
       "dependsOn": [
