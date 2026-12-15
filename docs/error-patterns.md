@@ -1412,7 +1412,7 @@ and preserve discretionary language in the statement. Compare the
 complete operative text in both official languages; a quote limited to an
 earlier notice or authorization clause does not validate a later remedy.
 
-### 87. Election-dependent dividend recharacterization compressed
+### 88. Election-dependent dividend recharacterization compressed
 
 Where a provision gives an identified amount one treatment for purposes
 of a further election and a different treatment for all purposes of the
