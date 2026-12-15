@@ -3,7 +3,7 @@
 - Reviewer role: maintenance reviewer; independent blind second reader
 - Model family and version: OpenAI Codex, GPT-6 Luna (GPT-6.2 Sol was unavailable; the project-directed same-runner fallback was used)
 - Date: 2026-12-15
-- Repository source version: `e1735c0e4fd8d27aca729c55d13b095f2812013f` plus this maintenance patch, based on `upstream/main` `1a191e606cd154d57baf732ae5a44a0560c496ec`
+- Repository source version: `ff647345ccb07fdf84537cae74998b5bc5ae03f2`, based on current `upstream/main` `3e6203dabed407f73b8aa7c4df78894b2c35e7a4`
 - Official statutory source: Justice Canada `laws-lois-xml` snapshot `37bd482b1bbcff2da542853f6b14c7cf5b6f836f`; Income Tax Act (I-3.3), English and French, consolidation `lims:pit-date="2026-06-18"`, `lims:current-date="2026-11-12"`
 - Jurisdiction: Federal (Canada)
 
