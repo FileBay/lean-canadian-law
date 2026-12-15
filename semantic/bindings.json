@@ -1603,5 +1603,275 @@
       "interp-cwb-122.7-11b-v1"
     ],
     "expected_scope": "For the December 31 period, include the January 1 period’s working income and adjusted net income in their respective totals where subsection (11) applies."
+  },
+  {
+    "protocol": "semantica-binding/1",
+    "semantic_id": "calaw-cwb-122.7-12a",
+    "project_id": "lean-canadian-law",
+    "project_revision": "dacd621f",
+    "lean_module": "CaLaw.Semantics.CwbFilingAndDeath",
+    "declaration": "CaLaw.Rules.CanadaWorkersBenefit.deemedResidenceAfterDeath",
+    "sources": [
+      {
+        "source_id": "laws-lois-xml:I-3.3:122.7(12)",
+        "language": "en",
+        "sha256": "6f0606322399e09d787124a10e527050888bf18f2f71589997d75f0a66ecffa6",
+        "revision": "855cdfc"
+      },
+      {
+        "source_id": "laws-lois-xml:I-3.3:122.7(12)",
+        "language": "fr",
+        "sha256": "0ba60a4b7cff0ad3e605d93d0d8db2154bc367a4bb546d4d3060c709d76dd7c4",
+        "revision": "855cdfc"
+      }
+    ],
+    "interpretation_bundle_id": "interp-cwb-122.7-12a-v1",
+    "reference_representation": "For a death after June 30, Canadian residence is deemed for the period from death to year-end, at the supplied pre-death Canadian place when known.",
+    "variable_mapping": {
+      "findings": "death : CaLaw.Rules.CanadaWorkersBenefit.CwbDeathDate) (place : Option Nat"
+    },
+    "domain": {
+      "inputs": "death : CaLaw.Rules.CanadaWorkersBenefit.CwbDeathDate) (place : Option Nat"
+    },
+    "assumptions": [
+      "Supply a valid death month and any known Canadian place of residence immediately before death. Whole-year or pre-death residency is evaluated separately. The evaluator supplies no place when a Canadian place is not supplied."
+    ],
+    "adapter_id": "calaw-cwb-filing-and-death-adapter",
+    "adapter": {
+      "adapter_id": "calaw-cwb-filing-and-death-adapter",
+      "target_declaration": "CaLaw.Rules.CanadaWorkersBenefit.deemedResidenceAfterDeath",
+      "encode_declaration": "CaLaw.Semantics.CwbFilingAndDeath.residenceReference",
+      "preserves": [
+        "For a death after June 30, Canadian residence is deemed for the period from death to year-end, at the supplied pre-death Canadian place when known."
+      ],
+      "omits": [
+        "Supply a valid death month and any known Canadian place of residence immediately before death. Whole-year or pre-death residency is evaluated separately. The evaluator supplies no place when a Canadian place is not supplied."
+      ],
+      "restriction": "Supply a valid death month and any known Canadian place of residence immediately before death. Whole-year or pre-death residency is evaluated separately. The evaluator supplies no place when a Canadian place is not supplied.",
+      "binder": "death : CaLaw.Rules.CanadaWorkersBenefit.CwbDeathDate) (place : Option Nat",
+      "preserved_proposition": "(CaLaw.Rules.CanadaWorkersBenefit.deemedResidenceAfterDeath death place = CaLaw.Semantics.CwbFilingAndDeath.residenceReference death place)",
+      "proof_theorem": "CaLaw.Semantics.CwbFilingAndDeath.residence_eq"
+    },
+    "route": "B",
+    "dependencies": [
+      "interp-cwb-122.7-12a-v1"
+    ],
+    "expected_scope": "For a death after June 30, Canadian residence is deemed for the period from death to year-end, at the supplied pre-death Canadian place when known."
+  },
+  {
+    "protocol": "semantica-binding/1",
+    "semantic_id": "calaw-cwb-122.7-12b",
+    "project_id": "lean-canadian-law",
+    "project_revision": "dacd621f",
+    "lean_module": "CaLaw.Semantics.CwbFilingAndDeath",
+    "declaration": "CaLaw.Rules.CanadaWorkersBenefit.deemedAgeAfterDeath",
+    "sources": [
+      {
+        "source_id": "laws-lois-xml:I-3.3:122.7(12)",
+        "language": "en",
+        "sha256": "6f0606322399e09d787124a10e527050888bf18f2f71589997d75f0a66ecffa6",
+        "revision": "855cdfc"
+      },
+      {
+        "source_id": "laws-lois-xml:I-3.3:122.7(12)",
+        "language": "fr",
+        "sha256": "0ba60a4b7cff0ad3e605d93d0d8db2154bc367a4bb546d4d3060c709d76dd7c4",
+        "revision": "855cdfc"
+      }
+    ],
+    "interpretation_bundle_id": "interp-cwb-122.7-12b-v1",
+    "reference_representation": "For a death after June 30, the year-end age is the age the person would have attained if alive on December 31.",
+    "variable_mapping": {
+      "findings": "death : CaLaw.Rules.CanadaWorkersBenefit.CwbDeathDate) (birthYear : Nat"
+    },
+    "domain": {
+      "inputs": "death : CaLaw.Rules.CanadaWorkersBenefit.CwbDeathDate) (birthYear : Nat"
+    },
+    "assumptions": [
+      "Supply the birth year and death year, with birth year at or before death year. The evaluator derives age by taking the year difference and does not establish date-of-birth facts."
+    ],
+    "adapter_id": "calaw-cwb-filing-and-death-adapter",
+    "adapter": {
+      "adapter_id": "calaw-cwb-filing-and-death-adapter",
+      "target_declaration": "CaLaw.Rules.CanadaWorkersBenefit.deemedAgeAfterDeath",
+      "encode_declaration": "CaLaw.Semantics.CwbFilingAndDeath.ageReference",
+      "preserves": [
+        "For a death after June 30, the year-end age is the age the person would have attained if alive on December 31."
+      ],
+      "omits": [
+        "Supply the birth year and death year, with birth year at or before death year. The evaluator derives age by taking the year difference and does not establish date-of-birth facts."
+      ],
+      "restriction": "Supply the birth year and death year, with birth year at or before death year. The evaluator derives age by taking the year difference and does not establish date-of-birth facts.",
+      "binder": "death : CaLaw.Rules.CanadaWorkersBenefit.CwbDeathDate) (birthYear : Nat",
+      "preserved_proposition": "(CaLaw.Rules.CanadaWorkersBenefit.deemedAgeAfterDeath death birthYear = CaLaw.Semantics.CwbFilingAndDeath.ageReference death birthYear)",
+      "proof_theorem": "CaLaw.Semantics.CwbFilingAndDeath.age_eq"
+    },
+    "route": "B",
+    "dependencies": [
+      "interp-cwb-122.7-12b-v1"
+    ],
+    "expected_scope": "For a death after June 30, the year-end age is the age the person would have attained if alive on December 31."
+  },
+  {
+    "protocol": "semantica-binding/1",
+    "semantic_id": "calaw-cwb-122.7-12c",
+    "project_id": "lean-canadian-law",
+    "project_revision": "dacd621f",
+    "lean_module": "CaLaw.Semantics.CwbFilingAndDeath",
+    "declaration": "CaLaw.Rules.CanadaWorkersBenefit.deemedPartnerAfterDeath",
+    "sources": [
+      {
+        "source_id": "laws-lois-xml:I-3.3:122.7(12)",
+        "language": "en",
+        "sha256": "6f0606322399e09d787124a10e527050888bf18f2f71589997d75f0a66ecffa6",
+        "revision": "855cdfc"
+      },
+      {
+        "source_id": "laws-lois-xml:I-3.3:122.7(12)",
+        "language": "fr",
+        "sha256": "0ba60a4b7cff0ad3e605d93d0d8db2154bc367a4bb546d4d3060c709d76dd7c4",
+        "revision": "855cdfc"
+      }
+    ],
+    "interpretation_bundle_id": "interp-cwb-122.7-12c-v1",
+    "reference_representation": "For a death after June 30, the deceased is deemed to be the surviving person’s year-end cohabiting spouse or common-law partner if the relationship existed immediately before death and the survivor has no other such partner at year-end.",
+    "variable_mapping": {
+      "findings": "death : CaLaw.Rules.CanadaWorkersBenefit.CwbDeathDate) (cohabitedBeforeDeath survivorHasOtherPartner : Bool"
+    },
+    "domain": {
+      "inputs": "death : CaLaw.Rules.CanadaWorkersBenefit.CwbDeathDate) (cohabitedBeforeDeath survivorHasOtherPartner : Bool"
+    },
+    "assumptions": [
+      "Supply both relationship findings for the particular surviving person. The evaluator takes the underlying cohabitation definition as an input."
+    ],
+    "adapter_id": "calaw-cwb-filing-and-death-adapter",
+    "adapter": {
+      "adapter_id": "calaw-cwb-filing-and-death-adapter",
+      "target_declaration": "CaLaw.Rules.CanadaWorkersBenefit.deemedPartnerAfterDeath",
+      "encode_declaration": "CaLaw.Semantics.CwbFilingAndDeath.partnerReference",
+      "preserves": [
+        "For a death after June 30, the deceased is deemed to be the surviving person’s year-end cohabiting spouse or common-law partner if the relationship existed immediately before death and the survivor has no other such partner at year-end."
+      ],
+      "omits": [
+        "Supply both relationship findings for the particular surviving person. The evaluator takes the underlying cohabitation definition as an input."
+      ],
+      "restriction": "Supply both relationship findings for the particular surviving person. The evaluator takes the underlying cohabitation definition as an input.",
+      "binder": "death : CaLaw.Rules.CanadaWorkersBenefit.CwbDeathDate) (cohabitedBeforeDeath survivorHasOtherPartner : Bool",
+      "preserved_proposition": "(CaLaw.Rules.CanadaWorkersBenefit.deemedPartnerAfterDeath death cohabitedBeforeDeath survivorHasOtherPartner = CaLaw.Semantics.CwbFilingAndDeath.partnerReference death cohabitedBeforeDeath survivorHasOtherPartner)",
+      "proof_theorem": "CaLaw.Semantics.CwbFilingAndDeath.partner_eq"
+    },
+    "route": "B",
+    "dependencies": [
+      "interp-cwb-122.7-12c-v1"
+    ],
+    "expected_scope": "For a death after June 30, the deceased is deemed to be the surviving person’s year-end cohabiting spouse or common-law partner if the relationship existed immediately before death and the survivor has no other such partner at year-end."
+  },
+  {
+    "protocol": "semantica-binding/1",
+    "semantic_id": "calaw-cwb-122.7-12d",
+    "project_id": "lean-canadian-law",
+    "project_revision": "dacd621f",
+    "lean_module": "CaLaw.Semantics.CwbFilingAndDeath",
+    "declaration": "CaLaw.Rules.CanadaWorkersBenefit.representativeFilingAttributed",
+    "sources": [
+      {
+        "source_id": "laws-lois-xml:I-3.3:122.7(12)",
+        "language": "en",
+        "sha256": "6f0606322399e09d787124a10e527050888bf18f2f71589997d75f0a66ecffa6",
+        "revision": "855cdfc"
+      },
+      {
+        "source_id": "laws-lois-xml:I-3.3:122.7(12)",
+        "language": "fr",
+        "sha256": "0ba60a4b7cff0ad3e605d93d0d8db2154bc367a4bb546d4d3060c709d76dd7c4",
+        "revision": "855cdfc"
+      }
+    ],
+    "interpretation_bundle_id": "interp-cwb-122.7-12d-v1",
+    "reference_representation": "For a death after June 30, attribute an actual return filed by the deceased’s legal representative to the deceased.",
+    "variable_mapping": {
+      "findings": "death : CaLaw.Rules.CanadaWorkersBenefit.CwbDeathDate) (filed : Bool"
+    },
+    "domain": {
+      "inputs": "death : CaLaw.Rules.CanadaWorkersBenefit.CwbDeathDate) (filed : Bool"
+    },
+    "assumptions": [
+      "Supply that the representative had legal authority and filed the particular return. The return-definition exclusion and the actual filing deadline are separate from attribution."
+    ],
+    "adapter_id": "calaw-cwb-filing-and-death-adapter",
+    "adapter": {
+      "adapter_id": "calaw-cwb-filing-and-death-adapter",
+      "target_declaration": "CaLaw.Rules.CanadaWorkersBenefit.representativeFilingAttributed",
+      "encode_declaration": "CaLaw.Semantics.CwbFilingAndDeath.filingAttributionReference",
+      "preserves": [
+        "For a death after June 30, attribute an actual return filed by the deceased’s legal representative to the deceased."
+      ],
+      "omits": [
+        "Supply that the representative had legal authority and filed the particular return. The return-definition exclusion and the actual filing deadline are separate from attribution."
+      ],
+      "restriction": "Supply that the representative had legal authority and filed the particular return. The return-definition exclusion and the actual filing deadline are separate from attribution.",
+      "binder": "death : CaLaw.Rules.CanadaWorkersBenefit.CwbDeathDate) (filed : Bool",
+      "preserved_proposition": "(CaLaw.Rules.CanadaWorkersBenefit.representativeFilingAttributed death filed = CaLaw.Semantics.CwbFilingAndDeath.filingAttributionReference death filed)",
+      "proof_theorem": "CaLaw.Semantics.CwbFilingAndDeath.filingAttribution_eq"
+    },
+    "route": "B",
+    "dependencies": [
+      "interp-cwb-122.7-12d-v1"
+    ],
+    "expected_scope": "For a death after June 30, attribute an actual return filed by the deceased’s legal representative to the deceased."
+  },
+  {
+    "protocol": "semantica-binding/1",
+    "semantic_id": "calaw-cwb-d-roi",
+    "project_id": "lean-canadian-law",
+    "project_revision": "dacd621f",
+    "lean_module": "CaLaw.Semantics.CwbFilingAndDeath",
+    "declaration": "CaLaw.Rules.CanadaWorkersBenefit.countsAsCwbReturn",
+    "sources": [
+      {
+        "source_id": "laws-lois-xml:I-3.3:122.7(1)",
+        "language": "en",
+        "sha256": "0c394b7fafaf70aa0799c3dcfee30b71d9eed9ab6d99812af1cf25397f151629",
+        "revision": "855cdfc"
+      },
+      {
+        "source_id": "laws-lois-xml:I-3.3:122.7(1)",
+        "language": "fr",
+        "sha256": "6cddbedf9a265d98588c0466e71fab317adb77730e365e346d1fbd3a3bfdf49f",
+        "revision": "855cdfc"
+      }
+    ],
+    "interpretation_bundle_id": "interp-cwb-d-roi-v1",
+    "reference_representation": "The return must be required or would be required if Part I tax were payable, and must fall outside all four listed excluded return categories.",
+    "variable_mapping": {
+      "findings": "kind : CaLaw.Rules.CanadaWorkersBenefit.CwbReturnKind) (required wouldBeRequiredIfTaxPayable : Bool"
+    },
+    "domain": {
+      "inputs": "kind : CaLaw.Rules.CanadaWorkersBenefit.CwbReturnKind) (required wouldBeRequiredIfTaxPayable : Bool"
+    },
+    "assumptions": [
+      "Supply the return’s classification and the actual and counterfactual obligation findings. The evaluator does not establish the underlying filing duties or that a return has been filed."
+    ],
+    "adapter_id": "calaw-cwb-filing-and-death-adapter",
+    "adapter": {
+      "adapter_id": "calaw-cwb-filing-and-death-adapter",
+      "target_declaration": "CaLaw.Rules.CanadaWorkersBenefit.countsAsCwbReturn",
+      "encode_declaration": "CaLaw.Semantics.CwbFilingAndDeath.returnReference",
+      "preserves": [
+        "The return must be required or would be required if Part I tax were payable, and must fall outside all four listed excluded return categories."
+      ],
+      "omits": [
+        "Supply the return’s classification and the actual and counterfactual obligation findings. The evaluator does not establish the underlying filing duties or that a return has been filed."
+      ],
+      "restriction": "Supply the return’s classification and the actual and counterfactual obligation findings. The evaluator does not establish the underlying filing duties or that a return has been filed.",
+      "binder": "kind : CaLaw.Rules.CanadaWorkersBenefit.CwbReturnKind) (required wouldBeRequiredIfTaxPayable : Bool",
+      "preserved_proposition": "(CaLaw.Rules.CanadaWorkersBenefit.countsAsCwbReturn kind required wouldBeRequiredIfTaxPayable = CaLaw.Semantics.CwbFilingAndDeath.returnReference kind required wouldBeRequiredIfTaxPayable)",
+      "proof_theorem": "CaLaw.Semantics.CwbFilingAndDeath.return_eq"
+    },
+    "route": "B",
+    "dependencies": [
+      "interp-cwb-d-roi-v1"
+    ],
+    "expected_scope": "The return must be required or would be required if Part I tax were payable, and must fall outside all four listed excluded return categories."
   }
 ]
