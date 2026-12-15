@@ -1370,3 +1370,14 @@ the repeal at Part III.1. Inspect direct instrument repeal elements before
 relying on the root in-force attribute. Preserve the raw labels in
 results/historical-differences.csv. Escalate conflicting language status.
 See [the source protocol](law-sources.md).
+
+### 82. Operative limits compressed out of a statutory definition
+
+A shorthand summary retained the broad category but dropped the conditions
+that define its boundary. Instance: Income Tax Act s. 112(2.6),
+`DIV-112-2.6-EXEMPT`, reduced paragraph (b)'s exception to “issuer-held or
+pre-committed subscription shares,” omitting that the holding is tested
+“at that time,” the holder and agreement conditions, and the alternative
+“contribution of capital” route. Check: compare each conjunct, temporal
+qualifier, holder class, and alternative in the source definition with the
+rule statement; verify the rule against both official language texts.
