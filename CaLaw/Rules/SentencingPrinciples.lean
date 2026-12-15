@@ -641,7 +641,7 @@ def rule_CC_718_3_4 : Rule :=
     quote := "The court that sentences an accused shall consider directing (a) that the term of imprisonment that it imposes be served consecutively to a sentence of imprisonment to which the accused is subject at the time of sentencing; and (b) that the terms of imprisonment that it imposes at the same time for more than one offence be served consecutively, including when (i) the offences do not arise out of the same event or series of events, (ii) one of the offences was committed while the accused was on judicial interim release, including pending the determination of an appeal, (iii) one of the offences was committed while the accused was fleeing from a peace officer, or (iv) one of the offences was committed with the use of violence, threats or attempts of violence against another person and the accused has been convicted, within the previous five years, of one or more such offences.",
     formula := none,
     amounts := [],
-    defLinks := [] }
+    defLinks := ["CC-718.3-5", "CC-718.3-6"] }
 
 def rule_CC_718_3_5 : Rule :=
   { id := "CC-718.3-5",
@@ -703,7 +703,7 @@ theorem golden_718_2_deemed_aggravating_circumstances : (rule_CC_718_2_A_I.kind 
 theorem golden_718_07_criminal_organization_defined_and_linked : (rule_CC_718_07.defLinks.contains "CC-467.1-CO" && rule_CC_467_1_CO.kind == .definition && rule_CC_718_2_A_IV.defLinks.contains "CC-467.1-CO") = true := by decide
 theorem golden_718_21_organization_factors_close_on_definition : (rule_CC_718_21.defLinks.contains "CC-2-ORG" && rule_CC_718_21_A.defLinks.contains "CC-2-ORG" && rule_CC_718_21_J.defLinks.contains "CC-2-ORG" && rule_CC_2_ORG.kind == .definition) = true := by decide
 theorem golden_718_3_discretion_subject_to_enactment_limits : (rule_CC_718_3_1.kind == .power && edgeExists rules "CC-718.3-1" "the limitations prescribed in the enactment" .subjectTo && edgeExists rules "CC-718.3-2" "the limitations prescribed in the enactment" .subjectTo) = true := by decide
-theorem golden_718_3_distinct_applicability : (rule_CC_718_3_1.conditions == ["An enactment prescribes different degrees or kinds of punishment for the offence"] && rule_CC_718_3_2.conditions == ["An enactment prescribes a punishment for the offence"] && rule_CC_718_3_4.conditions == ["Either (a) the court imposes a term of imprisonment and the accused is already subject to an imprisonment sentence at sentencing, or (b) the court imposes terms of imprisonment at the same time for more than one offence"]) = true := by decide
+theorem golden_718_3_distinct_applicability : (rule_CC_718_3_1.conditions == ["An enactment prescribes different degrees or kinds of punishment for the offence"] && rule_CC_718_3_2.conditions == ["An enactment prescribes a punishment for the offence"] && rule_CC_718_3_4.conditions == ["Either (a) the court imposes a term of imprisonment and the accused is already subject to an imprisonment sentence at sentencing, or (b) the court imposes terms of imprisonment at the same time for more than one offence"] && rule_CC_718_3_4.defLinks == ["CC-718.3-5", "CC-718.3-6"]) = true := by decide
 theorem golden_718_3_7_mandatory_consecutive_child_sexual_offences : (rule_CC_718_3_7.kind == .duty && rule_CC_718_1.kind == .duty && rule_CC_718_3_3.kind == .prohibition) = true := by decide
 
 end CaLaw.Rules.SentencingPrinciples

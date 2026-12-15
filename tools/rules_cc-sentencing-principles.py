@@ -837,6 +837,7 @@ DATA += [
         "against another person and the accused has been convicted, "
         "within the previous five years, of one or more such "
         "offences.",
+        defLinks=["CC-718.3-5", "CC-718.3-6"],
     ),
     R(
         "CC-718.3-5",
@@ -983,7 +984,8 @@ GOLDEN = [
         'rule_CC_718_3_2.conditions == ["An enactment prescribes a punishment for the offence"] && '
         'rule_CC_718_3_4.conditions == ["Either (a) the court imposes a term of imprisonment '
         'and the accused is already subject to an imprisonment sentence at sentencing, '
-        'or (b) the court imposes terms of imprisonment at the same time for more than one offence"]) = true',
+        'or (b) the court imposes terms of imprisonment at the same time for more than one offence"] && '
+        'rule_CC_718_3_4.defLinks == ["CC-718.3-5", "CC-718.3-6"]) = true',
     ),
     (
         "golden_718_3_7_mandatory_consecutive_child_sexual_offences",
