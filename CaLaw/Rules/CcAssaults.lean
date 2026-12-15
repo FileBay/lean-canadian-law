@@ -142,7 +142,7 @@ def rule_CC_265_2 : Rule :=
     quote := "This section applies to all forms of assault, including sexual assault, sexual assault with a weapon, threats to a third party or causing bodily harm and aggravated sexual assault.",
     formula := none,
     amounts := [],
-    defLinks := [] }
+    defLinks := ["CC-2-WPN", "CC-2-BH"] }
 
 def rule_CC_265_3 : Rule :=
   { id := "CC-265-3",
@@ -517,7 +517,7 @@ def rule_CC_270_02 : Rule :=
     quote := "Everyone who, in committing an assault referred to in section 270, wounds, maims, disfigures or endangers the life of the complainant is guilty of an indictable offence and liable to imprisonment for a term of not more than 14 years.",
     formula := none,
     amounts := [],
-    defLinks := ["CC-2-COMP"] }
+    defLinks := ["CC-2-COMP", "CC-2-PO"] }
 
 def rule_CC_270_02_P : Rule :=
   { id := "CC-270.02-P",
@@ -531,7 +531,7 @@ def rule_CC_270_02_P : Rule :=
     quote := "is guilty of an indictable offence and liable to imprisonment for a term of not more than 14 years.",
     formula := none,
     amounts := [("max_indictable_years", ⟨14, 1⟩)],
-    defLinks := ["CC-2-COMP"] }
+    defLinks := ["CC-2-COMP", "CC-2-PO"] }
 
 def rule_CC_270_03 : Rule :=
   { id := "CC-270.03",

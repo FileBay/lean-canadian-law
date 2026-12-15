@@ -221,6 +221,7 @@ DATA = [
         'CC-265-2', '265(2)', '265', 'definition', 'the Act',
         'Section 265 applies to all forms of assault, including sexual assault, sexual assault with a weapon, threats to a third party or causing bodily harm, and aggravated sexual assault. Carried as a definition of the reach of s. 265, per the scope-provision convention in docs/rule-shape.md; the sexual assault offences themselves are in the cc-sexual-offences sub-block, not here.',
         quote='This section applies to all forms of assault, including sexual assault, sexual assault with a weapon, threats to a third party or causing bodily harm and aggravated sexual assault.',
+        def_links=["CC-2-WPN", "CC-2-BH"],
     ),
     rule(
         'CC-265-3', '265(3)', '265', 'definition', 'the Act',
@@ -447,14 +448,14 @@ DATA = [
         'CC-270.02', '270.02', '270.02', 'prohibition', 'everyone',
         'Everyone who, in committing an assault referred to in s. 270, wounds, maims, disfigures or endangers the life of the complainant commits the aggravated assault of a peace officer under s. 270.02. The punishment is carried in CC-270.02-P. "Wounds", "maims" and "disfigures" carry their ordinary meaning; no statutory definition is encoded, and that is a named gap.',
         quote='Everyone who, in committing an assault referred to in section 270, wounds, maims, disfigures or endangers the life of the complainant is guilty of an indictable offence and liable to imprisonment for a term of not more than 14 years.',
-        def_links=['CC-2-COMP'],
+        def_links=['CC-2-COMP', 'CC-2-PO'],
     ),
     rule(
         'CC-270.02-P', '270.02', '270.02', 'penalty', 'everyone who commits the s. 270.02 offence',
         'Everyone who commits the s. 270.02 offence is guilty of an indictable offence and liable to imprisonment for a term of not more than 14 years.',
         quote='is guilty of an indictable offence and liable to imprisonment for a term of not more than 14 years.',
         amounts=[('max_indictable_years', 14, 1)],
-        def_links=['CC-2-COMP'],
+        def_links=['CC-2-COMP', 'CC-2-PO'],
     ),
     rule(
         'CC-270.03', '270.03', '270.03', 'penalty', 'a court imposing a sentence',

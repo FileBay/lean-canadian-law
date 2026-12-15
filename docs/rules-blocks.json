@@ -2105,19 +2105,42 @@
     },
     {
       "act": "Criminal Code (C-46)",
+      "claimIssue": 974,
+      "claimedOn": "2026-12-13",
+      "holder": "richardsondx",
+      "id": "cc-assaults",
+      "landedOn": null,
+      "notes": "40 rules, 6 override edges (4 resolved), 39 definition links, 29 prose conditions, 0 typed formulas. Three combination and six golden theorems. Part VIII ss. 264.1 to 270.1 complete for the approved first slice. Reuses five definitions from landed slices; the remaining definition gaps include the external legislation referenced by s. 2, law enforcement officer in s. 445.01(4), and case-law mental elements. Four accounting flags infer a weapon link from s. 270.1(2) outside its express scope; the affected rules use the general definition from cc-parties-defences. Approved split on #974, which stays open for its other slice. Statement hash: stmt-fc509f1b, from claim issue 974.",
+      "scope": "Criminal Code Part VIII, ss. 264.1 to 270.1. First sub-block of the Steward split approved in #974.",
+      "status": "done",
+      "title": "Uttering threats and assault",
+      "updated": "2026-12-14",
+      "verifications": [],
+      "dependsOn": [
+        "pilot-cc",
+        "cc-foundations-general",
+        "cc-parties-defences",
+        "cc-sentencing-principles"
+      ],
+      "comparators": "not-applicable",
+      "boundary": "not-applicable",
+      "properties": "not-applicable"
+    },
+    {
+      "act": "Criminal Code (C-46)",
       "claimIssue": null,
       "claimedOn": null,
       "holder": null,
-      "id": "cc-assaults-sexual",
+      "id": "cc-sexual-offences",
       "landedOn": null,
-      "notes": "Criminal Code phase. Sub-block of the remainder of former block cc-offences-person, split at landing of cc-homicide-causation per Steward's decision on claim issue #180 (docs/block-sizing.md). Mental elements that live in case law are marked as gaps, never as satisfied rules.",
-      "scope": "Part VIII, ss. 264.1 to 275 (uttering threats, assault, torture, assaulting peace officer, sexual assault, consent and abrogated rules; may split at claim time). Split from cc-offences-person per Steward's decision on claim issue #180",
+      "notes": "Unclaimed sibling from the approved split on #974.",
+      "scope": "Criminal Code Part VIII, ss. 271 to 275. Remaining sub-block of the Steward split approved in #974.",
       "status": "unclaimed",
-      "title": "Uttering threats, assault and sexual offences",
-      "updated": "2026-12-12",
+      "title": "Sexual offences and consent",
+      "updated": "2026-12-14",
       "verifications": [],
       "dependsOn": [
-        "pilot-cc"
+        "cc-assaults"
       ]
     },
     {
