@@ -222,11 +222,11 @@
   ],
   "overrides": [
    {
-    "kind": "subjectTo",
-    "target": "the provisions of this Act concerning the discharge of bankrupts",
+    "kind": "exception",
+    "target": "the provisions of this Act concerning the discharge of bankrupts to the extent they are inconsistent with section 168.1",
     "targetEncoded": false,
     "words": "to the extent that those provisions are not inconsistent with this section",
-    "note": "Priority clause: the general discharge provisions yield to section 168.1 where they are inconsistent with it."
+    "note": "Priority clause: the general discharge provisions yield to (do not apply where inconsistent with) section 168.1."
    }
   ],
   "quote": "The provisions of this Act concerning the discharge of bankrupts apply in respect of an individual bankrupt who has never before been bankrupt under the laws of Canada or of any prescribed jurisdiction, to the extent that those provisions are not inconsistent with this section,",
@@ -1884,9 +1884,9 @@
   "section": "176",
   "kind": "power",
   "actor": "the court",
-  "statement": "If the bankrupt fails to give information, file a statement, attend for examination, or answer fully and accurately as required, the court may, on the application of the trustee or a creditor, revoke the order of discharge.",
+  "statement": "Where the bankrupt fails to give information or to file a statement as required by subsection 176(1), to attend for examination when required to do so, or to answer all questions fully and accurately with respect to the bankrupt's earnings, income, after-acquired property or dealings, the court may, on the application of the trustee or a creditor, revoke the order of discharge.",
   "conditions": [
-   "The bankrupt fails to give information or file a statement under subsection 176(1), to attend for examination, or to answer all questions fully and accurately",
+   "The bankrupt fails to give information or to file a statement as required by subsection 176(1), to attend for examination when required to do so, or to answer all questions fully and accurately with respect to the bankrupt's earnings, income, after-acquired property or dealings",
    "On the application of the trustee or of any creditor"
   ],
   "overrides": [],
