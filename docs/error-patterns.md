@@ -1011,6 +1011,19 @@ named in the deeming provision's scope with the rule's override
 targets; the second reader checks this against the statutory text.
 
 
+## Statutory rate versions
+
+### 78. A formula retains a threshold from the previous statutory version
+
+A statutory amendment can change a branch selector and the constants in
+the resulting formulas while leaving the provision numbers intact.
+Finding #1194 affected the first three insufficient-rate cases in Canada
+Pension Plan s. 113.1(11.07)–(11.09). Check quotes, conditions, amounts,
+formula literals and property statements against the same pinned
+consolidation. Include an input whose selected branch changes between
+the old and new thresholds. Check separately dated schedules in their own
+effective-date scope.
+
 ## Statutory quote scope
 
 ### 63. A neighboring subsection masks a mismatched override quote
@@ -1259,3 +1272,30 @@ from s. 168.1(3) to the general provisions, although those provisions yield
 where inconsistent. Check: read the statutory qualifier and note together
 with the direction assigned to the edge kind. Ensure an `exception` target
 names the inconsistent portion to which the exception applies.
+
+### 76. A shared bilingual phrase is omitted while an extra-language limb is retained
+
+A rule silently follows only the extra limb in one language and loses a phrase
+that both official texts share, without recording the express-text divergence.
+Instance: Excise Tax Act s. 171.1(1)(a), `ITC-171.1-1` (Finding #325): the
+English text covers things done “in the course of that business or in
+connection with it,” while French says “dans le cadre de cette entreprise.”
+The published rule retained only “in connection with it,” omitting the shared
+course-of-business phrase and leaving the extra English wording unmarked. Check:
+compare each operative phrase in both official-language texts; preserve shared
+meaning in the rule and explicitly record any additional or absent limb in the
+statement and affected edge note. No complete mechanical form.
+
+### 77. Temporal scope and valuation time omitted from an attribution rule
+
+A rule attributes income or loss under a statutory ratio but omits both
+the period limitation on the income or loss and the time at which the
+property value is measured. Instance: Income Tax Act s. 74.1(3)
+(`ITA-74.1-3`, Finding #567), where the encoded proportion omitted income
+or loss "derived after that time" / « dérivé après ce moment » and described
+FMV without the statutory "at that time" / « à ce moment » anchor. Applying
+the ratio to income earned before the property was used can overstate
+attribution, and valuing at another time can change the ratio. Check: no
+complete mechanical form; the second reading compares both the income
+period and valuation time in the statement and structured conditions
+against the official English and French text of the provision.
