@@ -3821,6 +3821,22 @@
           "bilingual": true,
           "report": "verifications/cpp-survivor-death-amounts/google-gemini-4-neon-2026-12-14.json",
           "summary": "38 rules (31 all-ok, 7 with findings: 7 missing overrides on s. 51 deeming / ss. 46(3)-(6) exclusions, 0 wrong, 0 unclear; 5 Daoust diverge-shared-meaning catches)"
+        },
+        {
+          "layer": "cross-family-judge",
+          "who": "independent blind bilingual judge, Google Gemini (google/gemini-4-neon, two blind sittings via Antigravity under @muzammilrahimi); cross-family to the recorded Anthropic Claude drafter (claude-opus-5-5)",
+          "date": "2026-12-13",
+          "sourceVersion": "Canada Pension Plan (C-8), C-8.xml, English and French, lims:pit-date 2024-12-17, lims:current-date 2026-10-19, src-data/laws-lois-xml",
+          "scope": "38 of 38 rules, 304 of 304 fields (kind, actor, statement, conditions, amounts, formula, overrides, defLinks), English and French bilingual pass",
+          "found": "18 of 38 rules right on all 8 fields (273 ok, 0 wrong, 18 missing, 13 contestable across 304 fields; 0 anchor failures). Defects by field: statement: 1 missing, 1 contestable; conditions: 1 contestable; formula: 10 contestable; overrides: 15 missing; defLinks: 2 missing, 1 contestable. Bilingual pass (38/38): 33 agree, 5 diverge-shared-meaning, 0 diverge-escalate. 8 gap calls; 0 escalations. No rules were modified by this run.",
+          "artifact": "verifications/cpp-survivor-death-amounts/google-gemini-4-neon-2026-12-13.md",
+          "notChecked": [
+            "Lean build: lake build CaLaw was not run for this read-only verification run; slice kernel theorems are checked by repository CI",
+            "case law",
+            "guidance divergence",
+            "provisions outside the closure",
+            "versions after the pinned date (lims:pit-date 2024-12-17)"
+          ]
         }
       ],
       "comparators": "run-with-findings",
