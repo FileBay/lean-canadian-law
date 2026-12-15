@@ -87,6 +87,8 @@ const rulesCount = b => {
     const list = Array.isArray(data) ? data : data?.rules;
     if (Array.isArray(list)) return list.length;
   } catch {}
+  // Unclaimed registry notes can contain sizing estimates rather than rule counts.
+  if (b.status === "unclaimed") return 0;
   const lead = (b.notes || "").match(/^(\d+)\s+rules/);
   if (lead) return parseInt(lead[1], 10);
   for (const v of b.verifications || []) { const m = (v.scope || "").match(/of\s+(\d+)\s+rules/); if (m) return parseInt(m[1], 10); }

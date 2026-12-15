@@ -975,3 +975,44 @@ do not apply, but `DIV-112-5.5` omitted edges to encoded ss. 112(3.01),
 the subsections in the stated range and compare them with encoded
 provisions and override targets; each encoded provision in range needs
 the corresponding edge.
+
+### 53. Negated exceed phrases classified as excess bases
+
+The comparator matched `exceed $A` inside negated ceiling phrases and
+classified a cap as an excess-base rule. Instance: Income Tax Act
+ss. 118.2(2)(b.1) and 118.2(2)(l.5) say expenses "do not exceed"
+$10,000 and "does not exceed" $2,000; Employment Insurance Act
+ss. 96(8.9), (8.93), and (8.96) say refunds "shall not exceed"
+$1,000 (Finding #190, fixed in PR #198). Check: comparator accounting
+must recognize `not (to )? exceed $A` as a cap and exclude the same
+negated phrase from the `excess-base` match, while preserving positive
+"exceed" matches.
+
+### 54. Composite chapeau edge omitted for a named external target
+
+An override phrase names several targets, but the rule records edges only
+for some of them because one target is outside the encoded block. Instance:
+Income Tax Act s. 112(2.4) bars deductions under ss. 112(1), 112(2), and
+138(6), but `DIV-112-2.4` omitted the `.exception` edge to 138(6) (Finding
+#202, fixed in PR #203). Check: enumerate every provision named by a
+composite exception or override phrase and record an edge for each target;
+mark targets outside the slice `targetEncoded := false`.
+
+### 55. A deeming scope names multiple encoded provisions but records one
+
+A deeming provision expressly applies for the purposes of more
+than one provision, but its override list records an edge for
+only one of them. Instance: Income Tax Act s. 112(2.22) deems a
+share issued at the guarantee time for purposes of both
+ss. 112(2.2) and 112(2.21); `DIV-112-2.22` initially recorded
+only the edge to s. 112(2.2), omitting encoded
+`DIV-112-2.21` (Finding #403). Check: compare each provision
+named in the deeming provision's scope with the rule's override
+targets; the second reader checks this against the statutory text.
+
+
+## Published board counts
+
+### 56. Unclaimed sizing estimates counted as written rules
+
+An unclaimed block without an exported rules file may still mention an estimated rule count in its registry notes. Counting that number as written rules falsely labels the block as ready for checks. Prefer the actual exported list. With no export on an unclaimed row, count zero. Keep the legacy fallback for completed records. Regression cases exercise both an estimate-only row and an unclaimed row with a real export. Source: confirmed finding #1142.
