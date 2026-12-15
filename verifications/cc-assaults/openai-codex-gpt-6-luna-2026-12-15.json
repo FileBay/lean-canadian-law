@@ -83,7 +83,25 @@
       "date": "2026-12-15",
       "scope": "Five disputed rule packets; draft data, official EN/FR statutory text, and docs/rule-shape.md only.",
       "modelAvailability": "gpt-6.2-sol was unavailable; this same-runner isolated review was used per task fallback."
-    }
+    },
+    "isolatedSecondReaderResults": [
+      {
+        "rule": "CC-269.1-1 and CC-269.1-1P",
+        "result": "The English actor phrase “Every official, or every person acting at the instigation of or with the consent or acquiescence of an official” expressly includes both actor classes; French emphasizes the torturer with official request/consent. The bilingual scope issue remains contestable."
+      },
+      {
+        "rule": "CC-270.03",
+        "result": "“A sentence imposed on a person” supports the sentenced person as actor, not the court; the current actor verdict wrong is confirmed. EN “same event or series of events” and FR “les mêmes faits” differ in wording; retain the bilingual escalation."
+      },
+      {
+        "rule": "CC-268-4",
+        "result": "Corrected independent reading: “For the purposes of this section and section 265” supports a section 268 scope as well as section 265. It does not name subsection 268(1); the target 268(1) may be too narrow unless the edge convention uses it as a section-level proxy. Contestable verdict retained."
+      },
+      {
+        "rule": "CC-270.02-P",
+        "result": "Penalty-only text does not use “peace officer”; CC-2-PO is surplus. The draft rule’s direct “the complainant” wording supports CC-2-COMP; no broader penalty-only links were justified."
+      }
+    ]
   },
   "rules": [
     {
