@@ -1,9 +1,8 @@
 # CI for the semantic bindings (Semantica).
 #
-# This workflow runs automatically on pushes and pull requests
-# that touch the rules, the semantics library, or the semantic
-# records, and by hand through workflow_dispatch. It uses no
-# secrets, and its token is read only.
+# Every PR to main must report the required semantic-checks context.
+# Push runs remain limited to changes affecting semantic verification.
+# The workflow uses no secrets and its token is read only.
 #
 # What a green run proves:
 #   - every binding that semantic/coverage.json counts as bound
@@ -58,26 +57,7 @@ on:
       - "semantic/**"
       - ".github/workflows/semantic-checks.yml"
   pull_request:
-    paths:
-      - "CaLaw/Rules/**"
-      - "CaLaw/Rules.lean"
-      - "CaLawSemantics.lean"
-      - "tools/semantic_ci_verdict.py"
-      - "tools/semantic_coverage.py"
-      - "tools/semantics/**"
-      - "tests/test_semantic_coverage.py"
-      - "docs/source-commit.txt"
-      - "docs/rules-blocks.json"
-      - "results/*-rules.json"
-      - "results/counts.json"
-      - "Rules/**"
-      - "tests/test_semantic_ci_verdict.py"
-      - "semantica.toml"
-      - "lean-toolchain"
-      - "lakefile.toml"
-      - "CaLaw/Semantics/**"
-      - "semantic/**"
-      - ".github/workflows/semantic-checks.yml"
+    branches: [main]
   workflow_dispatch:
 
 jobs:
