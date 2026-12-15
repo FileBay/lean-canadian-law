@@ -1482,7 +1482,7 @@
       "holder": "djennings016",
       "id": "ita-administration",
       "landedOn": "2026-12-10",
-      "notes": "23 rules in CaLaw/Rules/Administration.lean (data file tools/rules_ita-administration.py): filing (ss. 150(1), (1.1), (2)), assessment & normal reassessment period (ss. 152(2), (3.1), (4), (7), (8)), payment (s. 158), arrears interest (s. 161(1)), penalties (ss. 162(1), (2), (7), 163(1.1)), refunds (s. 164(1)), objections & extensions & appeals (ss. 165(1), (3), 166.1(1), (7), 169(1)), taxpayer relief (s. 220(3.1)), record retention (s. 230(4)), and requirement for information (s. 231.2(1)). Extends pilot-ita (ss. 152(1), 153(1), 163(1)-(2), 230(1), 231.1(1)/(1)(c), 241(1)-(3)) without redoing them. 20 override edges (9 resolved inside the block, 11 marked unencoded), 1 defLink (ITA-152-4 -> ITA-152-3-1), 4 typed penalty formulas (ss. 162(1), 162(2), 162(7), 163(1.1)), 13 golden cases and 4 worked fact-pattern theorems kernel-checked by decide. Boundary suite: 23 theorems over 4 formula rules in tests/boundary/BoundaryAdministration.lean, passing. Comparator audit (EN/FR): 7 C1 flags, all adjudicated as duration-cap / French currency-regex false positives (verifications/ita-administration/second-reading-2026-12-10.md). Independent blind second reading checked 23/23 rules (184 fields) against English official XML, raising 19 findings (2 errors, 8 gaps, 9 minor), all 19 fixed before commit. Statement hash: stmt-0da2d4c1, from claim issue 90. Roadmap: Machinery 2.",
+      "notes": "24 rules in CaLaw/Rules/Administration.lean (data file tools/rules_ita-administration.py): filing (ss. 150(1), (1.1), (2)), assessment & normal reassessment period (ss. 152(2), (3.1), (4), (7), (8)), payment (s. 158), arrears interest (s. 161(1)), penalties (ss. 162(1), (2), (7), 163(1.1)), refunds (s. 164(1), split as ITA-164-1A (discretionary power under para. (a)) and ITA-164-1B (mandatory duty under para. (b))), objections & extensions & appeals (ss. 165(1), (3), 166.1(1), (7), 169(1)), taxpayer relief (s. 220(3.1)), record retention (s. 230(4)), and requirement for information (s. 231.2(1)). Extends pilot-ita (ss. 152(1), 153(1), 163(1)-(2), 230(1), 231.1(1)/(1)(c), 241(1)-(3)) without redoing them. 20 override edges (9 resolved inside the block, 11 marked unencoded), 1 defLink (ITA-152-4 -> ITA-152-3-1), 4 typed penalty formulas (ss. 162(1), 162(2), 162(7), 163(1.1)), 13 golden cases and 4 worked fact-pattern theorems kernel-checked by decide. Boundary suite: 23 theorems over 4 formula rules in tests/boundary/BoundaryAdministration.lean, passing. Comparator audit (EN/FR): 7 C1 flags, all adjudicated as duration-cap / French currency-regex false positives (verifications/ita-administration/second-reading-2026-12-10.md). Independent blind second reading checked 23/23 rules (184 fields) against English official XML, raising 19 findings (2 errors, 8 gaps, 9 minor), all 19 fixed before commit. Statement hash: stmt-0da2d4c1, from claim issue 90. Roadmap: Machinery 2. Targeted blind second reading (2026-12-13) of ITA-164-1A/B corrected the statement to preserve pre-assessment timing in (i)/(ii) and the not-previously-refunded limit in (iii); the amount label now identifies the three-year filing condition. Tallies reconcile at 24 rules, 20 edges, 1 defLink, and 4 typed formulas.",
       "properties": "proved",
       "propertiesNote": "Proved over the full input range in CaLaw/Rules/AdministrationProperties.lean (11 theorems, zero sorry/native_decide): s. 162(1) late-filing penalty is at least 5% and at most 17% of unpaid tax and monotone in months; s. 162(2) repeated late-filing penalty is at least 10% and at most 50% of unpaid tax and monotone in months; s. 162(7) information return penalty is at least $100, at most $2,500, and monotone in days; s. 163(1.1) repeated failure-to-report penalty never exceeds 10% of the unreported amount and never exceeds 50% of (understatedTax - withheldTax).",
       "scope": "Divisions I and J and their neighbours: filing (s. 150), assessment (s. 152), withholding (s. 153), penalties (ss. 162-163), records and inspection (ss. 230-231.1), confidentiality (s. 241), objections and appeals; several provisions were encoded in pilot-ita and are extended, not redone",
@@ -1533,6 +1533,21 @@
             "guidance divergence (e.g., CRA Information Circular IC07-1R1)",
             "provisions outside the closure (e.g., pilot-ita rules, ss. 150(1.2)/(3), 152(4.01)-(6.1), 162(10)/(10.1), 163(2.22), 166.1(5), 171, 191.5(9), 231.2(1.1)/(2), 257, Income Tax Regulations)",
             "versions after the pinned date (lims:pit-date 2026-06-18)"
+          ]
+        },
+        {
+          "layer": "targeted-second-reading",
+          "who": "independent blind second reader, OpenAI Codex GPT-6 Luna; isolated to the two draft rule records, statutory text, and docs/rule-shape.md",
+          "date": "2026-12-13",
+          "sourceVersion": "Income Tax Act (I-3.3), Justice Canada laws-lois-xml commit 855cdfc65207a6906c414e09a77d7f93267c5356; lims:pit-date 2026-06-18, lims:current-date 2026-10-29; English text read, French file available",
+          "scope": "ITA-164-1A and ITA-164-1B; 16 fields across two changed rules",
+          "found": "One ITA-164-1A statement correction: specified refunds under (i)/(ii) occur before assessment; under (iii), post-assessment refund is limited to overpayment not refunded under (i)/(ii). Quote now anchors the (iii) limitation; amount label clarified. Other reviewed fields were supported. Tallies reconcile: 24 rules, 20 edges (9 encoded, 11 unencoded), 1 defLink, 4 typed formulas; no formula or tally change.",
+          "artifact": "verifications/ita-administration/openai-codex-gpt-6-luna-2026-12-13.md and verifications/ita-administration/openai-codex-gpt-6-luna-2026-12-13.json",
+          "notChecked": [
+            "French full-text independent legal reading",
+            "Case law and CRA guidance",
+            "Cross-referenced provisions outside the encoded slice",
+            "Versions after the pinned source snapshot"
           ]
         },
         {
@@ -2842,77 +2857,6 @@
       "comparators": "not-applicable",
       "boundary": "not-applicable",
       "properties": "not-applicable"
-    },
-    {
-      "act": "Criminal Code (C-46)",
-      "claimIssue": 1139,
-      "claimedOn": "2026-12-15",
-      "holder": "richardsondx",
-      "id": "cc-special-theft-rules",
-      "landedOn": "2026-12-15",
-      "notes": "21 rules and 6 override edges in CaLaw/Rules/CcSpecialTheftRules.lean, covering ten live sections. Section 329 and subsection 326(2) are repealed. Separate bilingual second reading and the single adjudicated s. 328 accounting T1 flag are recorded in verifications/cc-special-theft-rules/second-reading-2026-12-15.md. Statement hash: stmt-6f9f8b01, from claim issue 1139.",
-      "scope": "Part IX, ss. 323–333 (10 live sections)",
-      "status": "done",
-      "title": "Specialized theft and related offences",
-      "updated": "2026-12-15",
-      "verifications": [],
-      "dependsOn": [
-        "cc-theft-robbery"
-      ],
-      "comparators": "not-applicable",
-      "boundary": "not-applicable",
-      "properties": "not-applicable"
-    },
-    {
-      "act": "Criminal Code (C-46)",
-      "claimIssue": null,
-      "claimedOn": null,
-      "holder": null,
-      "id": "cc-theft-devices-misappropriation",
-      "landedOn": null,
-      "notes": "Proposed subdivision of the Part IX scope approved in #976. See the scope decision on #1139. Section 333.1 remains in cc-theft-robbery.",
-      "scope": "Part IX, ss. 333.11–333.2 and 335–342.2 (12 live sections)",
-      "status": "unclaimed",
-      "title": "Theft devices and misappropriation",
-      "updated": "2026-12-15",
-      "verifications": [],
-      "dependsOn": [
-        "cc-theft-robbery"
-      ]
-    },
-    {
-      "act": "Criminal Code (C-46)",
-      "claimIssue": null,
-      "claimedOn": null,
-      "holder": null,
-      "id": "cc-false-pretences",
-      "landedOn": null,
-      "notes": "Proposed subdivision of the Part IX scope approved in #976. See the scope decision on #1139. Section 333.1 remains in cc-theft-robbery.",
-      "scope": "Part IX, ss. 361–365 (4 live sections)",
-      "status": "unclaimed",
-      "title": "False pretences",
-      "updated": "2026-12-15",
-      "verifications": [],
-      "dependsOn": [
-        "cc-theft-robbery"
-      ]
-    },
-    {
-      "act": "Criminal Code (C-46)",
-      "claimIssue": null,
-      "claimedOn": null,
-      "holder": null,
-      "id": "cc-forgery-documents",
-      "landedOn": null,
-      "notes": "Proposed subdivision of the Part IX scope approved in #976. See the scope decision on #1139. Section 333.1 remains in cc-theft-robbery.",
-      "scope": "Part IX, ss. 366–378 (12 live sections)",
-      "status": "unclaimed",
-      "title": "Forgery and related document offences",
-      "updated": "2026-12-15",
-      "verifications": [],
-      "dependsOn": [
-        "cc-theft-robbery"
-      ]
     },
     {
       "act": "Criminal Code (C-46)",
@@ -5205,44 +5149,6 @@
     },
     {
       "act": "Excise Tax Act (E-15)",
-      "claimIssue": 1136,
-      "claimedOn": "2026-12-15",
-      "dependsOn": [
-        "eta-import-goods"
-      ],
-      "holder": "richardsondx",
-      "id": "eta-admin-relief-direct-penalties",
-      "landedOn": "2026-12-15",
-      "notes": "21 rules, 5 override edges and 3 typed formulas in CaLaw/Rules/EtaAdminReliefDirectPenalties.lean. Accounting found zero unaccounted items. Comparator scan identified three French C1 pattern gaps adjudicated in the separate bilingual reading at verifications/eta-admin-relief-direct-penalties/second-reading-2026-12-15.md. Generated boundary suite passes six cases with one cap-shift gap, addressed by targeted cap-edge cases in the slice. Statement hash: stmt-cb1b0747, from claim issue 1136.",
-      "scope": "Part IX, Division VIII, Subdivision B (ss. 281–285, including decimal sections). First child approved on #1136 under parent #883.",
-      "status": "done",
-      "title": "Administration: relief and direct penalties",
-      "updated": "2026-12-15",
-      "verifications": [],
-      "comparators": "run-with-findings",
-      "boundary": "suite-passing",
-      "properties": "limits-recorded",
-      "propertiesNote": "Exact formula evaluation and reviewed boundary cases. Caller must zero both values of irrelevant section 285 branches and supply correct statutory intermediate amounts. No general property proof is claimed."
-    },
-    {
-      "act": "Excise Tax Act (E-15)",
-      "claimIssue": null,
-      "claimedOn": null,
-      "dependsOn": [
-        "eta-import-goods"
-      ],
-      "holder": null,
-      "id": "eta-admin-penalty-special-regimes",
-      "landedOn": null,
-      "notes": "Unclaimed child of the split approved on #1136. The administrative imports parent #883 remains open.",
-      "scope": "Part IX, Division VIII, Subdivision B (ss. 285.01–285.1). Second child approved on #1136 under parent #883.",
-      "status": "unclaimed",
-      "title": "Administration: special penalty regimes",
-      "updated": "2026-12-15",
-      "verifications": []
-    },
-    {
-      "act": "Excise Tax Act (E-15)",
       "claimIssue": null,
       "claimedOn": null,
       "dependsOn": [
@@ -6390,6 +6296,115 @@
       "comparators": "not-applicable",
       "boundary": "not-applicable",
       "properties": "not-applicable"
+    },
+    {
+      "act": "Criminal Code (C-46)",
+      "claimIssue": 1139,
+      "claimedOn": "2026-12-15",
+      "holder": "richardsondx",
+      "id": "cc-special-theft-rules",
+      "landedOn": "2026-12-15",
+      "notes": "21 rules and 6 override edges in CaLaw/Rules/CcSpecialTheftRules.lean, covering ten live sections. Section 329 and subsection 326(2) are repealed. Separate bilingual second reading and the single adjudicated s. 328 accounting T1 flag are recorded in verifications/cc-special-theft-rules/second-reading-2026-12-15.md. Statement hash: stmt-6f9f8b01, from claim issue 1139.",
+      "scope": "Part IX, ss. 323–333 (10 live sections)",
+      "status": "done",
+      "title": "Specialized theft and related offences",
+      "updated": "2026-12-15",
+      "verifications": [],
+      "dependsOn": [
+        "cc-theft-robbery"
+      ],
+      "comparators": "not-applicable",
+      "boundary": "not-applicable",
+      "properties": "not-applicable"
+    },
+    {
+      "act": "Criminal Code (C-46)",
+      "claimIssue": null,
+      "claimedOn": null,
+      "holder": null,
+      "id": "cc-theft-devices-misappropriation",
+      "landedOn": null,
+      "notes": "Proposed subdivision of the Part IX scope approved in #976. See the scope decision on #1139. Section 333.1 remains in cc-theft-robbery.",
+      "scope": "Part IX, ss. 333.11–333.2 and 335–342.2 (12 live sections)",
+      "status": "unclaimed",
+      "title": "Theft devices and misappropriation",
+      "updated": "2026-12-15",
+      "verifications": [],
+      "dependsOn": [
+        "cc-theft-robbery"
+      ]
+    },
+    {
+      "act": "Criminal Code (C-46)",
+      "claimIssue": null,
+      "claimedOn": null,
+      "holder": null,
+      "id": "cc-false-pretences",
+      "landedOn": null,
+      "notes": "Proposed subdivision of the Part IX scope approved in #976. See the scope decision on #1139. Section 333.1 remains in cc-theft-robbery.",
+      "scope": "Part IX, ss. 361–365 (4 live sections)",
+      "status": "unclaimed",
+      "title": "False pretences",
+      "updated": "2026-12-15",
+      "verifications": [],
+      "dependsOn": [
+        "cc-theft-robbery"
+      ]
+    },
+    {
+      "act": "Criminal Code (C-46)",
+      "claimIssue": null,
+      "claimedOn": null,
+      "holder": null,
+      "id": "cc-forgery-documents",
+      "landedOn": null,
+      "notes": "Proposed subdivision of the Part IX scope approved in #976. See the scope decision on #1139. Section 333.1 remains in cc-theft-robbery.",
+      "scope": "Part IX, ss. 366–378 (12 live sections)",
+      "status": "unclaimed",
+      "title": "Forgery and related document offences",
+      "updated": "2026-12-15",
+      "verifications": [],
+      "dependsOn": [
+        "cc-theft-robbery"
+      ]
+    },
+    {
+      "act": "Excise Tax Act (E-15)",
+      "claimIssue": 1136,
+      "claimedOn": "2026-12-15",
+      "dependsOn": [
+        "eta-import-goods"
+      ],
+      "holder": "richardsondx",
+      "id": "eta-admin-relief-direct-penalties",
+      "landedOn": "2026-12-15",
+      "notes": "21 rules, 5 override edges and 3 typed formulas in CaLaw/Rules/EtaAdminReliefDirectPenalties.lean. Accounting found zero unaccounted items. Comparator scan identified three French C1 pattern gaps adjudicated in the separate bilingual reading at verifications/eta-admin-relief-direct-penalties/second-reading-2026-12-15.md. Generated boundary suite passes six cases with one cap-shift gap, addressed by targeted cap-edge cases in the slice. Statement hash: stmt-cb1b0747, from claim issue 1136.",
+      "scope": "Part IX, Division VIII, Subdivision B (ss. 281–285, including decimal sections). First child approved on #1136 under parent #883.",
+      "status": "done",
+      "title": "Administration: relief and direct penalties",
+      "updated": "2026-12-15",
+      "verifications": [],
+      "comparators": "run-with-findings",
+      "boundary": "suite-passing",
+      "properties": "limits-recorded",
+      "propertiesNote": "Exact formula evaluation and reviewed boundary cases. Caller must zero both values of irrelevant section 285 branches and supply correct statutory intermediate amounts. No general property proof is claimed."
+    },
+    {
+      "act": "Excise Tax Act (E-15)",
+      "claimIssue": null,
+      "claimedOn": null,
+      "dependsOn": [
+        "eta-import-goods"
+      ],
+      "holder": null,
+      "id": "eta-admin-penalty-special-regimes",
+      "landedOn": null,
+      "notes": "Unclaimed child of the split approved on #1136. The administrative imports parent #883 remains open.",
+      "scope": "Part IX, Division VIII, Subdivision B (ss. 285.01–285.1). Second child approved on #1136 under parent #883.",
+      "status": "unclaimed",
+      "title": "Administration: special penalty regimes",
+      "updated": "2026-12-15",
+      "verifications": []
     }
   ],
   "claimRule": "To claim a block, open a GitHub issue titled 'Claim: <block-id>' from the block-claim issue template BEFORE starting any encoding, and check first that no open claim issue exists for the same block ID. A claim lapses 30 days after its last update if no pull request has appeared; posting any progress update on the claim issue restarts the 30 days. A lapsed claim is closed and the block returns to unclaimed. The block's landing pull request updates this entry to done (the change takes effect at merge) and closes the claim issue by naming it with 'Closes #N' in the pull request body. Maintainers may set a block to in-review while its pull request is under active review, and mirror fresh claims into this file so the record does not lag the issues.",
