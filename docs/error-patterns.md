@@ -1216,7 +1216,23 @@ complete parent chapeau and branch in both official languages; record
 inherited time limits, status tests, and election carve-outs in the
 conditions. No complete mechanical form.
 
-### 73. An exclusion's object dropped from the statement
+
+
+### 73. A paired deeming edge omits the shared operation
+
+A single deeming clause with branch-specific target comparators was split into
+separate edges, but a later edge recorded only its alternate target and lost
+the operation shared by the clause. Instance: Bankruptcy and Insolvency Act
+s. 86(3), `BIA-86-3` (Finding #281): the CPP 23(2) edge for subparagraph
+(c)(ii) did not carry the full shared operation that the provincial provision
+“is deemed to have the same effect and scope against any creditor, however
+secured,” together with its (c)(ii) target and scope. This differs from a
+missing second deeming occurrence, which has no edge at all. Check: for each
+edge split from a paired or multi-branch deeming clause, retain the shared
+operative predicate as well as that branch's target and scope; each distinct
+branch edge must carry the operation it encodes.
+
+### 74. An exclusion's object dropped from the statement
 
 A rule's `statement` shortens a statutory exclusion of the form
 `"X, other than X by it"` to `"X, other than by it"` by dropping the
