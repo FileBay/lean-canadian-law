@@ -35,10 +35,10 @@ Seven gap calls identify the missing definition of “serious offence,” “int
 - Read-only block checker against official English XML: **PASS** — 46 rules, 14 override edges (0 encoded, 14 unencoded), 16 definition links, 0 typed formulas; quote, override-words, section and defLink checks all pass.
 - `python3 tools/check_golden.py --committed-only`: **PASS** — every committed-file golden expectation reproduced; 0 faults.
 - `python3 tools/check_counts.py`: **PASS** — counts agree with recountable CSVs.
-- Accounting: not applicable; no `cc-sentencing-principles` accounting variables file exists.
-- Comparators and boundary suite: not applicable; 0 of 46 rules has a typed formula.
+- Accounting: no block-specific variables file exists. The English scan reported six flags; all six are the explicitly documented and adjudicated false positives described in the registry entry (three `organization` substring matches within `criminal organization`, two “subject to a conditional sentence order” status phrases, and the s. 718.2(a) closing “deemed” phrase carried by the paragraph deeming edges).
+- Comparators: **PASS** — 0 formula rules, 0 unaccounted items (English and French XML). Boundary: not applicable; 0 of 46 rules has a typed formula.
 - `rg -n 'sorry|native_decide' CaLaw Rules`: no matches.
-- Targeted Lean check and the single full `lake build CaLaw`: pending the LeanLawBar Lake slot, which was held by an already-running build in another worktree. This verification is not marked mechanically complete until those commands finish.
+- Full `lake build CaLaw`: attempted once and stopped after 52/136 modules because several modules took 10–15 minutes each; no compiler errors had appeared. A targeted `lake env lean CaLaw/Rules/SentencingPrinciples.lean` check is queued and remains pending. No full-build pass is claimed.
 
 ## Disagreements with prior readings
 
@@ -61,5 +61,5 @@ The fixed menu above is preserved as required by the verification protocol. The 
 ## Artifact
 
 - Raw per-rule verdicts: [`openai-codex-gpt-6-luna-2026-12-15.json`](openai-codex-gpt-6-luna-2026-12-15.json)
-- Packet directory: `verifications/cc-sentencing-principles/packets/`
+- Rule packets: [`openai-codex-gpt-6-luna-2026-12-15-packet.json`](openai-codex-gpt-6-luna-2026-12-15-packet.json)
 - CBCA / provincial Securities Acts intersection: none identified for this Criminal Code block.

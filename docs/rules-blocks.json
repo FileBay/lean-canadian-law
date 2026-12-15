@@ -2845,7 +2845,7 @@
           "date": "2026-12-15",
           "sourceVersion": "Criminal Code (C-46), C-46.xml, English and French, lims:pit-date 2026-07-18 and lims:current-date 2026-07-21, src-data/laws-lois-xml",
           "scope": "46 of 46 rules, 368 of 368 fields (kind, actor, statement, conditions, amounts, formula, overrides, defLinks); bilingual shared-meaning pass on all 46 rules; operative-phrase accounting on all rules",
-          "found": "Core fields: 2 missing conditions, 1 wrong defLinks, 1 wrong statement, 1 contestable statement (5 non-ok judgments across 368 fields). Bilingual: 26 agree, 17 diverge-shared-meaning, 3 diverge-escalate. Seven gap calls; three bilingual escalations received fresh isolated adjudication: two gap calls and one contestable result (s. 718.21(b)). Fresh Layer 6 fallback adjudication resolved CC-718.04.conditions as adequate and CC-718.3-7.statement as wrong because the subsection (8) repeal annotation is outside rule (7). No anchor failures; full field counts and comparative disagreements are in the artifact.",
+          "found": "Core fields: 2 missing conditions, 1 wrong defLinks, 1 wrong statement, 1 contestable statement (5 non-ok judgments across 368 fields). Bilingual: 26 agree, 17 diverge-shared-meaning, 3 diverge-escalate. Seven gap calls; three bilingual escalations received fresh isolated adjudication: two gap calls and one contestable result (s. 718.21(b)). Fresh Layer 6 fallback adjudication resolved CC-718.04.conditions as adequate and CC-718.3-7.statement as wrong because the subsection (8) repeal annotation is outside rule (7). No anchor failures; full field counts and comparative disagreements are in the raw artifact; the packet JSON preserves the 46 rule-specific source packets.",
           "notChecked": [
             "French version",
             "case law",
@@ -2854,7 +2854,7 @@
             "versions after the pinned date"
           ],
           "statementHash": "stmt-59db87ce (claim issue 975; verify in docs/rules-blocks.json)",
-          "artifact": "verifications/cc-sentencing-principles/openai-codex-gpt-6-luna-2026-12-15.json; verifications/cc-sentencing-principles/openai-codex-gpt-6-luna-2026-12-15.md"
+          "artifact": "verifications/cc-sentencing-principles/openai-codex-gpt-6-luna-2026-12-15.json; verifications/cc-sentencing-principles/openai-codex-gpt-6-luna-2026-12-15-packet.json; verifications/cc-sentencing-principles/openai-codex-gpt-6-luna-2026-12-15.md"
         }
       ],
       "dependsOn": [

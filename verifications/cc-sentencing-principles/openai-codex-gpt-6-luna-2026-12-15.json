@@ -22,7 +22,7 @@
       "overrides",
       "defLinks"
     ],
-    "packetDirectory": "verifications/cc-sentencing-principles/packets/",
+    "packetDirectory": "verifications/cc-sentencing-principles/openai-codex-gpt-6-luna-2026-12-15-packet.json",
     "definitionClosure": {
       "terms": 8,
       "encodedInBlock": 2,
@@ -39,10 +39,10 @@
     "mechanical": {
       "golden": "python3 tools/check_golden.py --committed-only: PASS (0 faults)",
       "counts": "python3 tools/check_counts.py: PASS",
-      "accounting": "not applicable: no cc-sentencing-principles accounting vars file",
-      "comparators": "not applicable: 0 typed formula rules",
-      "boundary": "not applicable: 0 typed formula rules",
-      "lean": "queued on LeanLawBar Lake slot; pending. Do not treat as passed until the queued targeted check and single full `lake build CaLaw` complete.",
+      "accounting": "EN accounting: 6 documented flags, all explicitly adjudicated false positives in the block registry note (3 D1 substring matches for organization inside criminal organization; 2 T1 subject to a conditional sentence order status phrases; 1 T1 closing deemed phrase carried by the 12 paragraph deeming edges). No accounting vars file exists.",
+      "comparators": "PASS: 0 typed formula rules; English and French source texts checked.",
+      "boundary": "not applicable: 0 typed formula rules.",
+      "lean": "Full lake build CaLaw was attempted once but stopped after 52/136 modules because several modules took 10–15 minutes each; no compiler errors had appeared. A targeted lake env lean check for CaLaw/Rules/SentencingPrinciples.lean is queued and remains pending.",
       "blockChecker": "46 rules; 14 override edges (0 encoded, 14 unencoded); 16 definition links; 0 typed formulas. All quote, override-words, section and defLink checks pass (read-only validation against official EN XML)."
     }
   },
