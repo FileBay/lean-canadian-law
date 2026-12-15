@@ -5972,6 +5972,7 @@ inductive EtaRfFact where
   | applicationMadeUnderS240_1_4bToAddSlfiToGroup
   | appliedForRegistrationUnderSubdivD
   | appliesForPartIXRegistration
+  | appliesToMinisterForRegistration
   | appliesToRegisterPrescribedS240_1_3SlfiGroup
   | baseYearDaysPositive
   | becomesMemberOfExistingGroupRegisteredUnderSubdivD
@@ -6111,6 +6112,7 @@ inductive EtaRfFact where
   | ministerGaveReasonableWrittenNoticeToGroupAndPrescribedPerson
   | ministerGaveReasonableWrittenNoticeToMemberAndPrescribedPerson
   | ministerHasReasonToBelieveRegistrationRequiredAndApplicationMissed
+  | ministerRegistersPerson
   | ministerRegistersSlfiGroupUnderS241_1_1
   | ministerSatisfiedGroupRegistrationNotRequired
   | ministerSatisfiedMemberInclusionNotRequired
@@ -8686,6 +8688,89 @@ def evalCcDlCond (c : CcDlCase) : CcDlCond → Bool
   | .and a b => evalCcDlCond c a && evalCcDlCond c b
   | .or a b => evalCcDlCond c a || evalCcDlCond c b
 
+/-- Atomic statutory facts for Criminal Code (C-46) Part VIII ss. 290 to 295
+    (including ss. 293.1 and 293.2, `cc-conjugal-marriage`: bigamy in Canada
+    and outside Canada, matters of defence including 7-year continuous absence,
+    presumption of validity, certificate of marriage, procuring feigned marriage
+    and single-witness corroboration bar, polygamy, forced marriage, marriage
+    under age 16, pretending to solemnize marriage, and marriage contrary to
+    law). -/
+inductive CcCmFact where
+  | accusedEstablishesMarriageOrFormInvalid
+  | actTakesPlaceInCanada
+  | actsPursuantToThatIntent
+  | agreesOrConsentsToPolygamyOrMultiConjugalUnion
+  | beliefInGoodFaith
+  | beliefOnReasonableGrounds
+  | believesSpouseIsDead
+  | celebratesAidsOrParticipatesInMarriageRiteOrCeremony
+  | celebratesAssistsOrPartyToRiteCeremonyContractOrConsent
+  | certificateOfMarriageIssuedUnderAuthorityOfLaw
+  | divorcedFromBondOfFirstMarriage
+  | formerMarriageDeclaredVoidByCompetentCourt
+  | goesThroughFormOfMarriageWithAnotherPerson
+  | goesThroughFormOfMarriageWithMoreThanOnePerson
+  | goesThroughFormOfMarriageWithThatPerson
+  | hasLawfulAuthorityToSolemnizeMarriage
+  | isCanadianCitizen
+  | isResidentInCanada
+  | knewSpouseAliveDuringSevenYears
+  | knowinglyAidsInProcuringFeignedMarriageWithAnother
+  | knowinglyContravenesFederalOrProvincialMarriageLaw
+  | knowsOtherPersonIsMarried
+  | knowsOtherPersonLacksLawfulAuthorityToSolemnize
+  | knowsPersonBeingMarriedIsUnder16
+  | knowsPersonMarryingAgainstTheirWill
+  | leavesCanadaWithIntentToDoS290_1_a
+  | offenceUnderS292
+  | onSameDayOrSimultaneously
+  | oneWitnessCorroboratedInMaterialParticularImplicatingAccused
+  | personIsMarried
+  | practisesOrEntersIntoPolygamyOrMultiConjugalUnion
+  | pretendsToSolemnizeMarriage
+  | procuresAnotherToSolemnizeMarriage
+  | procuresFeignedMarriageWithAnother
+  | ritePurportsToSanctionS293_1_aRelationship
+  | solemnizesMarriage
+  | spouseContinuouslyAbsentImmediatelyPreceding
+  deriving DecidableEq, Repr
+
+/-- Typed case facts for evaluating `CcCmCond` across Criminal Code
+    Part VIII ss. 290 to 295 (`cc-conjugal-marriage`). `spouseContinuousAbsenceYears`
+    carries the years of continuous absence for s. 290(2)(b) (≥ 7 years);
+    `witnessCount` carries the count of prosecution witnesses for s. 292(2)
+    (`= 1` triggers the corroboration bar); `spouseAgeYears` carries the age in
+    years of a person being married for s. 293.2 (`< 16` years). -/
+structure CcCmCase where
+  facts : CcCmFact → Bool := fun _ => false
+  spouseContinuousAbsenceYears : Nat := 0
+  witnessCount : Nat := 0
+  spouseAgeYears : Nat := 18
+
+/-- Typed condition AST for Criminal Code Part VIII ss. 290 to 295
+    (`cc-conjugal-marriage`). Zero string atoms; statutory numeric thresholds
+    are checked via `spouseAbsentYearsAtLeast`, `witnessCountEquals`, and
+    `spouseAgeUnder`. -/
+inductive CcCmCond where
+  | atom (f : CcCmFact)
+  | spouseAbsentYearsAtLeast (n : Nat)
+  | witnessCountEquals (n : Nat)
+  | spouseAgeUnder (n : Nat)
+  | not (a : CcCmCond)
+  | and (a b : CcCmCond)
+  | or (a b : CcCmCond)
+  deriving DecidableEq, Repr
+
+/-- Evaluate a `CcCmCond` against a `CcCmCase`. -/
+def evalCcCmCond (c : CcCmCase) : CcCmCond → Bool
+  | .atom f => c.facts f
+  | .spouseAbsentYearsAtLeast n => decide (c.spouseContinuousAbsenceYears ≥ n)
+  | .witnessCountEquals n => decide (c.witnessCount = n)
+  | .spouseAgeUnder n => decide (c.spouseAgeYears < n)
+  | .not a => !(evalCcCmCond c a)
+  | .and a b => evalCcCmCond c a && evalCcCmCond c b
+  | .or a b => evalCcCmCond c a || evalCcCmCond c b
+
 /-- One hand-encoded rule. `provision` is the designation of
     the provision encoded (for example `"25(3)"`); `sectionLabel` is
     its section label in the structural layer (for example
@@ -8752,6 +8837,9 @@ def evalCcDlCond (c : CcDlCase) : CcDlCond → Bool
     stays in `conditions` either way.
     `ccDlCond` carries the typed `CcDlCond` for Criminal Code
     Part VIII ss. 297 to 317 (`cc-defamatory-libel`); the prose
+    stays in `conditions` either way.
+    `ccCmCond` carries the typed `CcCmCond` for Criminal Code
+    Part VIII ss. 290 to 295 (`cc-conjugal-marriage`); the prose
     stays in `conditions` either way. -/
 
 structure Rule where
@@ -8812,6 +8900,7 @@ structure Rule where
   ccKtaCond : Option CcKtaCond := none
   etaImpCond : Option EtaImpCond := none
   ccDlCond : Option CcDlCond := none
+  ccCmCond : Option CcCmCond := none
   deriving DecidableEq, Repr
 
 /-- Evaluate a rule's typed `ogrCond` against an `OgrCase`; returns `false`
@@ -9051,6 +9140,13 @@ def evalRuleEtaImpCond (r : Rule) (c : EtaImpCase) : Bool :=
 def evalRuleCcDlCond (r : Rule) (c : CcDlCase) : Bool :=
   match r.ccDlCond with
   | some k => evalCcDlCond c k
+  | none => false
+
+/-- Evaluate a rule's typed `ccCmCond` against a `CcCmCase`; returns `false`
+    when the rule has no lifted `ccCmCond`. -/
+def evalRuleCcCmCond (r : Rule) (c : CcCmCase) : Bool :=
+  match r.ccCmCond with
+  | some k => evalCcCmCond c k
   | none => false
 
 end CaLaw.Rules
