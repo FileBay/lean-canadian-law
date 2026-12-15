@@ -1471,3 +1471,14 @@ s. 6(1)(e)(ii), rule ITA-6-1E. Check: compare the payer class
 in every operative limb and its structured conditions against
 both official language texts; do not substitute a narrower
 defined related-person class.
+
+### 89. Operative limits compressed out of a statutory definition
+
+A shorthand summary retained the broad category but dropped the conditions
+that define its boundary. Instance: Income Tax Act s. 112(2.6),
+`DIV-112-2.6-EXEMPT`, reduced paragraph (b)'s exception to “issuer-held or
+pre-committed subscription shares,” omitting that the holding is tested
+“at that time,” the holder and agreement conditions, and the alternative
+“contribution of capital” route. Check: compare each conjunct, temporal
+qualifier, holder class, and alternative in the source definition with the
+rule statement; verify the rule against both official language texts.
