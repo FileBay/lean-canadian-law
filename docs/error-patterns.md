@@ -1160,3 +1160,15 @@ with the express counterfactual baseline in the official provision;
 retain whether prior amounts were paid to or applied for the person's
 liability.
 
+### 69. Use limitations dropped from eligibility and tie-breaker scope
+
+A rule preserved a geographic predominance test but dropped the
+statute's limitation on where rights could be used, and broadened
+the population counted by a related tie-breaker. Instance: Excise
+Tax Act, Schedule IX, Part III, s. 3(d)(i) and the closing clause
+of (d), in `ETA-SCH9-P3-3`; the source requires Canadian rights
+that cannot be used otherwise than primarily in participating
+provinces and counts only rights usable only there. Check: no
+complete mechanical form; the second reading compares every
+qualifier and the tie-breaker denominator in both official
+language versions against the encoded statement and conditions.
