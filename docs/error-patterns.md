@@ -1324,8 +1324,54 @@ marginal note) so the verbatim check covers the full span, and on
 second reading verify the grammatical subject of every purpose or
 satisfaction test in `statement` and `conditions` against both
 official texts and any gated sibling rule (`ITA-127.1-2-2`).
+### 80. An exclusion's object dropped from the statement
 
-### 80. Conditional statutory fallback collapsed into an unconditional paraphrase
+A rule's `statement` shortens a statutory exclusion of the form
+`"X, other than X by it"` to `"X, other than by it"` by dropping the
+repeated noun phrase, leaving the exclusion free to attach to the
+wrong antecedent (such as the activity verb rather than the excluded
+goods) and reversing or distorting the statutory carve-out. Instance:
+Income Tax Act `s. 125.1(3)(l)(ii)` (`ITA-125.1-3-MP` in
+`ita-corp-basics`, Finding #253, `fix-ita-125-1-3-mp`, PR #261), where
+`statement` dropped subparagraph labels `(i)` and `(ii)` and shortened
+`"the manufacturing or processing in Canada of goods for sale or
+lease, other than goods for sale or lease by it"` (`"sauf des
+marchandises qu’elle devait vendre ou louer elle-même"`) to `"the
+manufacturing or processing in Canada of goods for sale or lease,
+other than by it"`, which could be read to exclude M&P performed by
+the corporation itself rather than goods for sale or lease by it.
+Check: screen exclusion phrases (`"other than"`, `"except"`,
+`"unless"`) together with their following words against the English
+section text and verify the object of every carve-out against both
+English and French statutory texts on second reading (Layer 0 quote
+checks miss defects in `statement` when `quote` stops earlier in the
+definition).
+
+
+### 81. A statutory recovery permission merged into the payer's payment duty
+
+A provision that requires a payer to remit tax on another person's behalf
+was encoded as one duty together with the payer's separate permission to
+recover tax already paid from that person. Instance: Income Tax Act
+s. 215(6) in the first `ita-international` rules draft combined the
+liability for the whole amount that should have been withheld with the
+entitlement to deduct, withhold, or otherwise recover amounts actually paid
+as tax; the recovery limit and the full range of payment or credit routes
+were not captured as a separate rule. Check: when a provision states a
+liability and a distinct entitlement, encode each operative statement under
+its own rule kind, quote the complete language for each, and carry any
+actual-payment limit into the permission's conditions. The second reading
+checks the rule kinds and scopes against the statutory verbs and limits.
+
+### Bilingual flags from historical repeal notices
+
+H-5.8 retains six section-level repeal notices in English. French records
+the repeal at Part III.1. Inspect direct instrument repeal elements before
+relying on the root in-force attribute. Preserve the raw labels in
+results/historical-differences.csv. Escalate conflicting language status.
+See [the source protocol](law-sources.md).
+
+### 82. Conditional statutory fallback collapsed into an unconditional paraphrase
 
 A `statement` drops the statutory trigger condition for a fallback
 rule and substitutes an invented business-day or administrative
