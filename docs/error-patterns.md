@@ -1525,3 +1525,15 @@ parenthetical qualifiers, and branch-specific actors or triggers, and
 ensure `(i)`/`(ii)` disjunctions keep limb-specific qualifiers (such as
 withholding) attached only to their own limb.
 
+
+### 92. Dollar amounts with scale words missed or matched as numeric prefixes
+
+Comparator checks rendered a statutory amount such as `$60 million` only
+as `60,000,000`, so correct formula values were reported as mismatches;
+matching the bare `$1` in `$1 billion` could also accept an incorrect
+formula literal of `1`. Instance: Income Tax Act ss. 125(5.1)(a),
+127(10.2)(b), 127(10.6)(b), 127.1(2)(b), and 190.15(3), Finding #191
+and the blind second reading of PR #199. Check: parse the scale word into
+the exact amount and require the complete numeric expression, including
+its multiplier and trailing boundary, when matching an amount to a
+comparator phrase (`tools/comparators.py`).
