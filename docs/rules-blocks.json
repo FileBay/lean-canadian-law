@@ -3617,7 +3617,7 @@
           "date": "2026-12-15",
           "sourceVersion": "Employment Insurance Act (E-5.6), English and French Justice Canada XML; lims:pit-date 2026-06-18; lims:current-date 2026-06-21; EN and FR source SHA-256 values in packet",
           "scope": "All 44 rules and all 8 fields per rule (352 verdicts), bilingual pass; claim #1186, statement hash stmt-2f4f6cf4 verified on upstream/main",
-          "found": "21 wrong, 4 missing, 21 contestable fields; eight named external gap calls. Principal findings and quoted anchors are in the raw verdict file. Unresolved bilingual escalations: ss. 126(1)(a), 126(13), 126(18), 129 and 138. Full details, prior-run disagreements and mechanical status are in the summary.",
+          "found": "22 wrong, 4 missing, 22 contestable fields; eight named external gap calls. The primary run’s field verdicts and anchors are in the raw file. Fresh isolated same-family fallback readings and unresolved field disagreements are recorded in the summary. Bilingual escalations: ss. 126(1)(a), 126(13), 126(18), 129 and 138.",
           "artifact": "verifications/ei-admin-enforcement/openai-codex-gpt-6-luna-2026-12-15.json; summary and full per-rule packet alongside",
           "notChecked": [
             "case law",

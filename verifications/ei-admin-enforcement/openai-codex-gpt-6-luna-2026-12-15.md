@@ -16,17 +16,17 @@ All 44 rules and all eight encoded fields per rule were reviewed (352 field verd
 
 | Field | Wrong | Missing | Contestable |
 |---|---:|---:|---:|
-| kind | 5 | 0 | 7 |
+| kind | 4 | 0 | 8 |
 | actor | 1 | 0 | 6 |
 | statement | 9 | 4 | 4 |
-| conditions | 6 | 0 | 1 |
+| conditions | 8 | 0 | 1 |
 | amounts | 0 | 0 | 1 |
 | formula | 0 | 0 | 0 |
 | overrides | 0 | 0 | 2 |
 | defLinks | 0 | 0 | 0 |
-| **Total** | **21** | **4** | **21** |
+| **Total** | **22** | **4** | **22** |
 
-The principal findings are: s. 126(12) does not preserve the reasonable-grounds test for the dwelling-house being a s. 126(10) place; s. 126(13) omits the refusal and document-location predicates; s. 126(20) combines copying authority with certified-copy evidentiary effect under one kind/actor formulation; s. 129 omits the French text's express absence-of-bad-faith qualification; ss. 134(1) to (3) encode evidentiary effects as `applicationGate` and omit certification/appearance predicates; s. 135(1) omits several offence particulars; s. 135(3) conflates its two distinct additional-fine measures; and s. 140 omits all four regulatory subject areas.
+The principal findings are: s. 126(5) omits Part-specific limits from conditions; s. 126(12) does not preserve the reasonable-grounds test for the dwelling-house being a s. 126(10) place; s. 126(13) omits the refusal and document-location predicates; s. 126(20) combines copying authority with certified-copy evidentiary effect under one kind/actor formulation; s. 126(21) omits the inability qualification from structured conditions; s. 129 omits the French text's express absence-of-bad-faith qualification and has a contestable kind; ss. 134(1) to (3) encode evidentiary effects as `applicationGate` and omit certification/appearance predicates; s. 135(1) omits several offence particulars; s. 135(2) has contestable kind and override classifications; s. 135(3) conflates its two distinct additional-fine measures; and s. 140 omits all four regulatory subject areas.
 
 All `wrong` and `contestable` field verdicts have exact English or French statutory anchors in the raw JSON. Bilingual escalations address ss. 126(1)(a), 126(13), 126(18), 129 and 138.
 
@@ -44,7 +44,7 @@ The only prior run recorded on `upstream/main` is the same-family Gemini bilingu
 - `python3 tools/check_golden.py --committed-only`: **PASS**, zero faults. The block has no fact-pattern goldens; its Lean slice has four edge-combination theorems.
 - `python3 tools/check_counts.py`: **PASS**.
 - `tools/accounting.py`: not run; there is no `tools/accounting-vars-ei-admin-enforcement.json`.
-- Anchor audit: 92 English/French anchors on wrong/contestable fields checked against the packet text; 0 unmatched.
+- Anchor audit: 94 English/French anchors on wrong/contestable fields checked against the packet text; 0 unmatched.
 - Comparators, boundary suite, and combination properties: `not-applicable`; the block has no typed formulas or candidate combination properties.
 - Targeted Lean check: pending in the shared throttled Lake queue. Full `lake build CaLaw` is queued behind another checkout’s active build; its result will be recorded before filing.
 
@@ -52,7 +52,7 @@ The only prior run recorded on `upstream/main` is the same-family Gemini bilingu
 
 `gpt-6.2-sol` was unavailable, so three fresh isolated `gpt-6-luna` reviewers read the bounded batches using only the draft packets, official EN/FR text, and `docs/rule-shape.md`. These same-family readings are recorded as corroboration, not as Layer 6 adjudications. They agreed with the primary run on s. 126(13), the bilingual concerns at ss. 126(1)(a) and 126(18), the French good-faith qualification in s. 129, evidentiary defects in s. 134, and the distinct s. 135(3) fine measures.
 
-Material differences remain unresolved: the fallback reviewers did not flag s. 126(20), where this run finds kind, actor, and statement issues; they found additional s. 126(5) Part-specific limits and s. 126(21) inability qualification; they treated s. 126(3)'s actor and s. 126(6)'s kind as contestable rather than wrong/contestable in the primary run; and they flagged the s. 135(2) kind and override. This run keeps its field verdicts and quotes in the raw record. A different model family was unavailable for adjudication, so disputed calls remain documented rather than collapsed.
+Material differences remain unresolved: the fallback reviewers did not flag s. 126(20), where this run finds kind, actor, and statement issues; they found additional s. 126(5) Part-specific limits and s. 126(21) inability qualification; they treated s. 126(3)'s actor and s. 126(6)'s kind as contestable rather than wrong/contestable in the primary run; and they flagged the s. 135(2) kind and override. After checking the additional quoted bases, this run added s. 126(5) and 126(21) structured-condition findings, changed the s. 129 kind to contestable, and recorded the s. 135(2) kind and override as contestable. The unresolved differences are s. 126(20) (the fallback reviewers did not flag this run’s kind, actor, and statement concerns); s. 126(2) (the fallback reviewer accepts kind and actor while this run contests kind and the actor inference, and the reviewers differ on whether the omitted proceedings phrase is wrong or missing); and s. 126(3) actor (contestable in fallback vs wrong here). The s. 126(6) kind call is contestable in both readings. A different model family was unavailable for adjudication, so disputed calls remain documented rather than collapsed.
 
 ## Not checked
 

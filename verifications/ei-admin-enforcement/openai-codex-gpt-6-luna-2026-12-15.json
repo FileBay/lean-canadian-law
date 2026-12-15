@@ -37,29 +37,29 @@
       "rules": 44,
       "fields": 352,
       "verdicts": {
-        "ok": 306,
-        "contestable": 21,
+        "ok": 304,
+        "contestable": 22,
         "missing": 4,
-        "wrong": 21
+        "wrong": 22
       },
       "byField": {
         "kind:ok": 32,
         "actor:ok": 37,
         "statement:contestable": 4,
-        "conditions:ok": 37,
+        "conditions:ok": 35,
         "amounts:ok": 43,
         "formula:ok": 44,
         "overrides:ok": 42,
         "defLinks:ok": 44,
-        "kind:contestable": 7,
+        "kind:contestable": 8,
         "statement:missing": 4,
         "actor:wrong": 1,
         "statement:ok": 27,
+        "conditions:wrong": 8,
         "statement:wrong": 9,
-        "conditions:wrong": 6,
         "actor:contestable": 6,
         "amounts:contestable": 1,
-        "kind:wrong": 5,
+        "kind:wrong": 4,
         "conditions:contestable": 1,
         "overrides:contestable": 2
       },
@@ -220,7 +220,49 @@
         "findingSummary": "Concerns on 134(1)-(3) kind, statement, and conditions; 135(1), 135(3) statement; 135(2) kind and override. No bilingual escalations in this batch."
       }
     ],
-    "advisorAvailability": "gpt-6.2-sol was unavailable in the model list; isolated current-runner fallback readings were used as instructed. These are same-family corroborating readings, not different-family Layer 6 adjudications."
+    "advisorAvailability": "gpt-6.2-sol was unavailable in the model list; isolated current-runner fallback readings were used as instructed. These are same-family corroborating readings, not different-family Layer 6 adjudications.",
+    "fallbackDisagreements": [
+      {
+        "rule": "EI-126-2",
+        "field": "actor",
+        "primaryVerdict": "ok",
+        "fallbackVerdict": "contestable",
+        "primaryBasis": "The Federal Court is the apparent registration actor on production to that Court.",
+        "fallbackBasis": "The provision uses passive wording and does not expressly assign the act to the Court.",
+        "anchors": [
+          "EN: “On production to the Federal Court, the resulting certificate shall be registered in the Court”",
+          "FR: “Le certificat en cause est enregistré à la Cour fédérale sur production à celle-ci”"
+        ],
+        "disposition": "Unresolved; record the actor inference as a disagreement."
+      },
+      {
+        "rule": "EI-126-3",
+        "field": "actor",
+        "primaryVerdict": "wrong",
+        "fallbackVerdict": "contestable",
+        "primaryBasis": "The subsection says costs are recoverable but does not assign recovery to the Commission.",
+        "fallbackBasis": "The Commission is plausible from the surrounding certificate process, but not expressly named in this subsection.",
+        "anchors": [
+          "EN: “All reasonable costs and charges attendant on the registration of the certificate are recoverable”",
+          "FR: “Tous les frais et dépens raisonnables afférents à l’enregistrement du certificat sont recouvrables”"
+        ],
+        "disposition": "Unresolved; the primary run retains wrong."
+      },
+      {
+        "rule": "EI-126-20",
+        "field": "kind, actor, statement",
+        "primaryVerdict": "contestable / contestable / missing",
+        "fallbackVerdict": "ok / ok / ok",
+        "primaryBasis": "The rule combines copy-making permission and certified-copy evidentiary effect; its statement omits the option to have copies made and the ordinary-proof comparison.",
+        "fallbackBasis": "The supplied statement adequately covers copy-making, evidentiary effect, and actors.",
+        "anchors": [
+          "EN: “may make one or more copies, or have them made”",
+          "EN: “as the original document would have if it were proven in the ordinary way”",
+          "FR: “peut en faire ou en faire faire une ou plusieurs copies”"
+        ],
+        "disposition": "Unresolved; preserve the field disagreement and primary verdicts."
+      }
+    ]
   },
   "rules": [
     {
@@ -463,8 +505,12 @@
           ]
         },
         "conditions": {
-          "verdict": "ok",
-          "reason": "subsection (4) employer garnishment antecedent stated."
+          "verdict": "wrong",
+          "reason": "Conditions omit the statutory Part-specific liabilities attached to the employer's continuing garnish. The statute distinguishes an insured person's liability under Part I or II from an individual's liability under Part VII.1, and continues until liability under that Part is satisfied.",
+          "anchors": [
+            "EN: “on account of an insured person’s liability under Part I or II or an individual’s liability under Part VII.I”",
+            "EN: “until the liability under that Part is satisfied”"
+          ]
         },
         "amounts": {
           "verdict": "ok",
@@ -1292,8 +1338,12 @@
           "reason": "captures both norms; duty is left untyped under prohibition."
         },
         "conditions": {
-          "verdict": "ok",
-          "reason": "“unless unable” preserved."
+          "verdict": "wrong",
+          "reason": "The conditions field is empty although the second norm is expressly qualified by inability; the statement's paraphrase does not supply the structured condition.",
+          "anchors": [
+            "EN: “unless unable to do so”",
+            "FR: “sauf impossibilité”"
+          ]
         },
         "amounts": {
           "verdict": "ok",
@@ -1421,11 +1471,11 @@
       "rule": "EI-129",
       "fields": {
         "kind": {
-          "verdict": "wrong",
-          "reason": "Saving is defined as preserving a right, power, status, or liability that another rule would otherwise affect. Section 129 creates qualified privilege; it does not preserve such a rule. The listed kind taxonomy has no exact fit; exemption is the closest protection-oriented candidate.",
+          "verdict": "contestable",
+          "reason": "The text creates qualified privilege, while `saving` conventionally preserves a right, power, status, or liability from another rule. The provision does not identify the displaced rule, and the taxonomy has no exact privilege kind; the proper kind is contestable.",
           "anchors": [
-            "the giving of the evidence is an occasion of qualified privilege",
-            "Sont couverts par une immunité, en l’absence de mauvaise foi"
+            "EN: “the giving of the evidence is an occasion of qualified privilege”",
+            "FR: “Sont couverts par une immunité, en l’absence de mauvaise foi”"
           ]
         },
         "actor": {
@@ -2175,10 +2225,9 @@
       "fields": {
         "kind": {
           "verdict": "contestable",
-          "reason": "This is a prosecution bar and does not preserve a right, power, status, or liability; prohibition is a better fit than saving under the rule-shape convention.",
+          "reason": "The rule bars prosecution after an administrative penalty, but it does not plainly preserve a right, power, status, or liability as `saving` defines it. A prohibition or application gate may fit the procedural bar better; the available kind remains contestable.",
           "anchors": [
-            "EN: “No prosecution for an offence under this section shall be instituted if a penalty for that offence has been imposed under section 38, 39 or 65.1.”",
-            "FR: “Il ne peut être intenté de poursuite pour une infraction prévue au présent article si une pénalité a été infligée pour cette infraction en vertu de l’article 38, 39 ou 65.1.”"
+            "EN: “No prosecution for an offence under this section shall be instituted if a penalty for that offence has been imposed”"
           ]
         },
         "actor": {
@@ -2203,10 +2252,9 @@
         },
         "overrides": {
           "verdict": "contestable",
-          "reason": "The subsection bars institution of prosecution; it does not create an exception to the substantive offence in 135(1). The edge to 135(1) therefore appears to identify the wrong relation/target.",
+          "reason": "The exception edge points to the encoded offence rule, but the subsection bars prosecution after a separate penalty rather than excluding the offence itself. Whether this procedural bar should be represented as an exception edge to s. 135(1) is contestable.",
           "anchors": [
-            "EN: “No prosecution for an offence under this section shall be instituted if a penalty for that offence has been imposed under section 38, 39 or 65.1.”",
-            "FR: “Il ne peut être intenté de poursuite pour une infraction prévue au présent article si une pénalité a été infligée pour cette infraction en vertu de l’article 38, 39 ou 65.1.”"
+            "EN: “No prosecution for an offence under this section shall be instituted if a penalty for that offence has been imposed under section 38, 39 or 65.1”"
           ]
         },
         "defLinks": {
