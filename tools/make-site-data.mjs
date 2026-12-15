@@ -127,10 +127,15 @@ const judgementQueue = (jqRaw.items || []).map(it => ({ id: it.id, kind: it.kind
 // --- activity from git history ---
 let activity = { total: 0, days: [] };
 try {
-  const out = execFileSync("git", ["-C", root, "log", "--date=short", "--pretty=%ad"], { encoding: "utf8", stdio: ["ignore", "pipe", "pipe"] });
-  const map = new Map();
-  for (const line of out.split("\n")) { const d = line.trim(); if (d) map.set(d, (map.get(d) ?? 0) + 1); }
-  const days = [...map.entries()].sort((a, b) => (a[0] < b[0] ? -1 : 1)).map(([date, commits]) => ({ date, commits }));
+  const out = execFileSync("git", ["-C", root, "log", "--date=short", "--pretty=%ad%x00%H%x00%an%x00%s"], { maxBuffer: 64 * 1024 * 1024, encoding: "utf8" });
+  const entries = new Map();
+  for (const line of out.trimEnd().split("\n")) {
+    const [date, sha, name, ...subject] = line.split("\0");
+    if (!date) continue;
+    if (!entries.has(date)) entries.set(date, []);
+    entries.get(date).push({ sha, name, title: subject.join(" ") });
+  }
+  const days = [...entries.keys()].sort().map(date => ({ date, commits: entries.get(date).length, updates: entries.get(date) }));
   activity = { total: days.reduce((n, d) => n + d.commits, 0), days };
 } catch { /* shallow checkout in some runs: activity stays empty, site falls back */ }
 
@@ -954,6 +959,10 @@ for (const b of blocks) {
 const revision = execFileSync("git", ["rev-parse", "HEAD"], { cwd: root, encoding: "utf8" }).trim();
 const commitHistory = await getAll(`https://api.github.com/repos/${OWNER}/${REPO}/commits?sha=${revision}&per_page=100`);
 if (!commitHistory.length) throw new Error("Missing commit history for " + revision);
+const logins = new Map(commitHistory.map(c => [c.sha, c.author?.login]));
+for (const day of activity.days) {
+  for (const update of day.updates) update.github = logins.get(update.sha);
+}
 for (const { author, parents } of commitHistory) {
   if (parents.length > 1 || !author?.login || author.type === "Bot" || author.login.endsWith("[bot]")) continue;
   person(author.login, author.avatar_url).landed.commits++;
