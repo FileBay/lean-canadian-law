@@ -39,6 +39,10 @@ private theorem rate25_nonneg : ale (Amount.ofInt 0) (⟨25, 100⟩ : Amount) :=
   show (0 : Int) * (100 : Int) ≤ 25 * (1 : Int)
   decide
 
+private theorem rate25_pos : Pos (⟨25, 100⟩ : Amount) := by
+  change 0 < 100
+  decide
+
 private theorem max_ge_left {a b : Amount} : ale a (amountMax a b) := by
   unfold amountMax
   by_cases h : amountLe a b = true
@@ -80,7 +84,7 @@ theorem gaarPenalty_monotone_a {a1 a2 b c : Amount}
   simp only [Option.getD, evalExpr, lookupAmount, beq_self_eq_true,
     reduceIte, beq_iff_eq]
   exact excess_mono_left
-    (pos_mul (by decide : Pos (⟨25, 100⟩ : Amount)) (pos_add ha2 hb)) hc
+    (pos_mul rate25_pos (pos_add ha2 hb)) hc
     (mul_mono_right rate25_nonneg (add_mono_left h))
 
 theorem gaarPenalty_monotone_b {a b1 b2 c : Amount}
@@ -91,7 +95,7 @@ theorem gaarPenalty_monotone_b {a b1 b2 c : Amount}
   simp only [Option.getD, evalExpr, lookupAmount, beq_self_eq_true,
     reduceIte, beq_iff_eq]
   exact excess_mono_left
-    (pos_mul (by decide : Pos (⟨25, 100⟩ : Amount)) (pos_add ha hb2)) hc
+    (pos_mul rate25_pos (pos_add ha hb2)) hc
     (mul_mono_right rate25_nonneg (add_mono_right h))
 
 theorem gaarPenalty_antitone_c {a b c1 c2 : Amount}
@@ -101,7 +105,7 @@ theorem gaarPenalty_antitone_c {a b c1 c2 : Amount}
   simp only [Option.getD, evalExpr, lookupAmount, beq_self_eq_true,
     reduceIte, beq_iff_eq]
   exact excess_anti_right
-    (pos_mul (by decide : Pos (⟨25, 100⟩ : Amount)) (pos_add ha hb)) hc1 h
+    (pos_mul rate25_pos (pos_add ha hb)) hc1 h
 
 /-! ## 2. s. 69(1.2) deemed proceeds -/
 
