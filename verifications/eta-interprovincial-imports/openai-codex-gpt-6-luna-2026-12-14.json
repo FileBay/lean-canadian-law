@@ -358,7 +358,6 @@
     ]
   },
   "notChecked": [
-    "French version",
     "case law",
     "guidance divergence",
     "provisions outside the closure",
@@ -1263,6 +1262,29 @@
           "verdict": "ok"
         }
       }
+    }
+  ],
+  "notCheckedMenu": [
+    {
+      "item": "French version",
+      "checked": true,
+      "note": "Operative text in French read for all 31 rules."
+    },
+    {
+      "item": "case law",
+      "checked": false
+    },
+    {
+      "item": "guidance divergence",
+      "checked": false
+    },
+    {
+      "item": "provisions outside the closure",
+      "checked": false
+    },
+    {
+      "item": "versions after the pinned date",
+      "checked": false
     }
   ]
 }
