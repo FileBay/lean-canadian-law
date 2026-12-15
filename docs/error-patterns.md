@@ -1083,3 +1083,15 @@ service's ticket or voucher specifies the continuous journey's origin
 stopover condition cannot trigger the negotiation branch. Check a journey
 with a specified origin and a different place of negotiation. Reviewed
 fix: #673.
+
+### 63. A subject-to limitation embedded in a deeming omitted as an edge
+
+A provision recorded a deeming but omitted the separate `subjectTo` relation
+that limits the deemed treatment by another encoded provision. Instance:
+Income Tax Act s. 125.1(5)(b) deems electricity generation and steam
+production to be manufacturing or processing subject to paragraph (l) of
+the definition in subsection (3); `ITA-125.1-5` had the deeming edge but no
+edge to encoded subsection `125.1(3)` (Finding #424). Check every
+“subject to” or “sous réserve de” phrase in a rule's operative text for its
+matching `subjectTo` edge and target, including when nested in a deeming
+clause.
