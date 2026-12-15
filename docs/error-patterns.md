@@ -1442,3 +1442,14 @@ the subsection 176(1) link and those limits. Check: for provisions with
 coordinated grounds, compare each ground clause-by-clause against both
 official language texts, retaining local triggers, cross-references, and
 subject-matter limits in the statement and conditions.
+
+### 87. Non-arm's-length payer narrowed to a related person
+
+A rule paraphrase replaced a payer class based on factual
+non-arm's-length dealing with the narrower related-person
+class, excluding unrelated persons who do not deal at arm's
+length with the taxpayer. Instance: Income Tax Act
+s. 6(1)(e)(ii), rule ITA-6-1E. Check: compare the payer class
+in every operative limb and its structured conditions against
+both official language texts; do not substitute a narrower
+defined related-person class.
