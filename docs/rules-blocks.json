@@ -4722,20 +4722,43 @@
     },
     {
       "act": "Excise Tax Act (E-15)",
-      "claimIssue": null,
-      "claimedOn": null,
+      "claimIssue": 1134,
+      "claimedOn": "2026-12-15",
       "dependsOn": [
-        "eta-import-goods"
+        "eta-import-goods",
+        "eta-registration-filing"
       ],
-      "holder": null,
+      "holder": "richardsondx",
       "id": "eta-admin-assessments",
       "landedOn": null,
-      "notes": "Remainder of eta-imports-admin after Steward's split on claim issue #883. Unclaimed.",
+      "notes": "49 rules, 6 definitions, 33 override edges (6 resolved), 4 definition links, 38 prose conditions and one typed formula. All seven live sections in Subdivision D are covered; s. 297(5) is repealed. The prescribed interest rate, detailed external credit and rebate eligibility, and contract and fiscal-arrangement terms are external inputs. Accounting returned zero flags. Statement hash: stmt-d6370077, from claim issue 1134.",
       "scope": "Part IX, Division VIII, Subdivision D (ss. 296-300.1): assessments. Split from eta-imports-admin per Steward's decision on claim issue #883",
-      "status": "unclaimed",
+      "status": "done",
       "title": "Administration: assessments",
-      "updated": "2026-12-13",
-      "verifications": []
+      "updated": "2026-12-15",
+      "verifications": [
+        {
+          "layer": "cross-family-judge",
+          "who": "Moonshot AI Kimi K3 via Ollama",
+          "date": "2026-12-15",
+          "sourceVersion": "Justice Canada E-15 English and French XML snapshot 37bd482",
+          "scope": "49 rules with targeted recheck of the assessment, deeming, time-limit and collection corrections",
+          "found": "Added missing deeming and subordination edges, clarified the alternative amount provisions in s. 298(1)(a.1), and stated that the s. 300.1 deeming ends on collection.",
+          "artifact": "Independent bilingual review in the landing PR",
+          "notChecked": [
+            "case law",
+            "later amendments",
+            "external legislation, eligibility and rate tables"
+          ],
+          "bilingual": true
+        }
+      ],
+      "boundary": "suite-passing",
+      "properties": "proved",
+      "comparators": "run-clean",
+      "boundaryNote": "Two generated evaluator checks and separate statutory worked cases cover positive excess and the zero floor under s. 296(8).",
+      "propertiesNote": "The generated Lean slice proves overpayment_nonnegative for all integer inputs.",
+      "comparatorsNote": "One typed formula and zero unaccounted comparator items in the English and French XML."
     },
     {
       "act": "Excise Tax Act (E-15)",
