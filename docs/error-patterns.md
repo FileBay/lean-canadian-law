@@ -1011,6 +1011,19 @@ named in the deeming provision's scope with the rule's override
 targets; the second reader checks this against the statutory text.
 
 
+## Statutory rate versions
+
+### 78. A formula retains a threshold from the previous statutory version
+
+A statutory amendment can change a branch selector and the constants in
+the resulting formulas while leaving the provision numbers intact.
+Finding #1194 affected the first three insufficient-rate cases in Canada
+Pension Plan s. 113.1(11.07)–(11.09). Check quotes, conditions, amounts,
+formula literals and property statements against the same pinned
+consolidation. Include an input whose selected branch changes between
+the old and new thresholds. Check separately dated schedules in their own
+effective-date scope.
+
 ## Statutory quote scope
 
 ### 56. A neighboring subsection masks a mismatched override quote
@@ -1260,9 +1273,99 @@ where inconsistent. Check: read the statutory qualifier and note together
 with the direction assigned to the edge kind. Ensure an `exception` target
 names the inconsistent portion to which the exception applies.
 
+### 76. A shared bilingual phrase is omitted while an extra-language limb is retained
+
+A rule silently follows only the extra limb in one language and loses a phrase
+that both official texts share, without recording the express-text divergence.
+Instance: Excise Tax Act s. 171.1(1)(a), `ITC-171.1-1` (Finding #325): the
+English text covers things done “in the course of that business or in
+connection with it,” while French says “dans le cadre de cette entreprise.”
+The published rule retained only “in connection with it,” omitting the shared
+course-of-business phrase and leaving the extra English wording unmarked. Check:
+compare each operative phrase in both official-language texts; preserve shared
+meaning in the rule and explicitly record any additional or absent limb in the
+statement and affected edge note. No complete mechanical form.
+
+### 77. Temporal scope and valuation time omitted from an attribution rule
+
+A rule attributes income or loss under a statutory ratio but omits both
+the period limitation on the income or loss and the time at which the
+property value is measured. Instance: Income Tax Act s. 74.1(3)
+(`ITA-74.1-3`, Finding #567), where the encoded proportion omitted income
+or loss "derived after that time" / « dérivé après ce moment » and described
+FMV without the statutory "at that time" / « à ce moment » anchor. Applying
+the ratio to income earned before the property was used can overstate
+attribution, and valuing at another time can change the ratio. Check: no
+complete mechanical form; the second reading compares both the income
+period and valuation time in the statement and structured conditions
+against the official English and French text of the provision.
+
+### 79. Condition subject swapped while the rule quote stops short of the paragraph
+
+A multi-paragraph rule's `statement` and `conditions` paraphrase
+a later paragraph by substituting a different limb from a
+cross-referenced provision as the grammatical subject of the test,
+while the rule's `quote` stops at an earlier paragraph so the
+verbatim substring checker never reads the swapped paragraph.
+Instance: Income Tax Act s. 127.1(2.3)(b) (`ITA-127.1-2-3` in
+`ita-sred`, Finding #186, fixed in PR #194): `statement` and
+`conditions[1]` tested whether `"the cross-shareholding described
+in subsection (2.2)"` (common shareholders, the first limb of
+s. 127.1(2.2)) was for the purpose of satisfying subsection (2.2)
+or 127(10.22), instead of `"the existence of one or more
+shareholders of the particular corporation who is not a
+shareholder of the other corporation"` or vice versa (`"le fait
+qu’il existe un ou plusieurs actionnaires de la société donnée
+qui ne sont pas actionnaires de l’autre société, ou inversement"`),
+while `quote` ended at paragraph `(a)`. Check: extend `quote` across
+every paragraph that the rule's `statement` and `conditions`
+restate (where operative text is contiguous without an intervening
+marginal note) so the verbatim check covers the full span, and on
+second reading verify the grammatical subject of every purpose or
+satisfaction test in `statement` and `conditions` against both
+official texts and any gated sibling rule (`ITA-127.1-2-2`).
+### 80. An exclusion's object dropped from the statement
+
+A rule's `statement` shortens a statutory exclusion of the form
+`"X, other than X by it"` to `"X, other than by it"` by dropping the
+repeated noun phrase, leaving the exclusion free to attach to the
+wrong antecedent (such as the activity verb rather than the excluded
+goods) and reversing or distorting the statutory carve-out. Instance:
+Income Tax Act `s. 125.1(3)(l)(ii)` (`ITA-125.1-3-MP` in
+`ita-corp-basics`, Finding #253, `fix-ita-125-1-3-mp`, PR #261), where
+`statement` dropped subparagraph labels `(i)` and `(ii)` and shortened
+`"the manufacturing or processing in Canada of goods for sale or
+lease, other than goods for sale or lease by it"` (`"sauf des
+marchandises qu’elle devait vendre ou louer elle-même"`) to `"the
+manufacturing or processing in Canada of goods for sale or lease,
+other than by it"`, which could be read to exclude M&P performed by
+the corporation itself rather than goods for sale or lease by it.
+Check: screen exclusion phrases (`"other than"`, `"except"`,
+`"unless"`) together with their following words against the English
+section text and verify the object of every carve-out against both
+English and French statutory texts on second reading (Layer 0 quote
+checks miss defects in `statement` when `quote` stops earlier in the
+definition).
+
+
+### 81. A statutory recovery permission merged into the payer's payment duty
+
+A provision that requires a payer to remit tax on another person's behalf
+was encoded as one duty together with the payer's separate permission to
+recover tax already paid from that person. Instance: Income Tax Act
+s. 215(6) in the first `ita-international` rules draft combined the
+liability for the whole amount that should have been withheld with the
+entitlement to deduct, withhold, or otherwise recover amounts actually paid
+as tax; the recovery limit and the full range of payment or credit routes
+were not captured as a separate rule. Check: when a provision states a
+liability and a distinct entitlement, encode each operative statement under
+its own rule kind, quote the complete language for each, and carry any
+actual-payment limit into the permission's conditions. The second reading
+checks the rule kinds and scopes against the statutory verbs and limits.
+
 ## Statutory quote scope
 
-### 76. A neighboring subsection masks a mismatched override quote
+### 82. A neighboring subsection masks a mismatched override quote
 
 A section-wide search can validate a phrase that belongs to a neighboring
 subsection. Criminal Code s. 7(3.73) uses “the act or omission,” while

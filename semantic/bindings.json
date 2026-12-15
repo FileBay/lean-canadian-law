@@ -124,8 +124,8 @@
     "protocol": "semantica-binding/1",
     "semantic_id": "calaw-cc-222-1-homicide",
     "project_id": "lean-canadian-law",
-    "project_revision": "ac31ac8",
-    "lean_module": "CaLaw.Rules.HomicideCausation",
+    "project_revision": "7133bad",
+    "lean_module": "CaLaw.Semantics.Criminal",
     "declaration": "CaLaw.Rules.HomicideCausation.rule_CC_222_1",
     "sources": [
       {
@@ -141,29 +141,176 @@
         "language": "fr"
       }
     ],
-    "interpretation_bundle_id": "interp-cc-222-v1",
+    "interpretation_bundle_id": "interp-cc-222-v2",
     "reference_representation": {
-      "binder": "f : CaLaw.Semantics.DeclaredCausationFacts",
-      "proposition": "CaLaw.Semantics.homicideDeclared f = true",
-      "target": "CaLaw.Rules.HomicideCausation.rule_CC_222_1 f",
+      "binder": "c : CaLaw.Rules.HomicideCase",
+      "proposition": "CaLaw.Semantics.homicideDeclared (CaLaw.Semantics.declaredFacts c) = true",
+      "target": "CaLaw.Rules.evalRuleHomicideCond CaLaw.Rules.HomicideCausation.rule_CC_222_1 c = true",
       "relation": "iff"
     },
     "variable_mapping": {
-      "causes the death of a human being": "causesDeathOfHumanBeing (declared, opaque)"
+      "causesDeathOfHumanBeing": "c.facts.contains .causesDeathOfHumanBeing"
     },
     "domain": {
-      "causesDeathOfHumanBeing": "declared Bool fact"
+      "input": "c : CaLaw.Rules.HomicideCase"
     },
     "assumptions": [
-      "The causation fact is declared and opaque; no causation test is formalized."
+      "Causation is declared for this pilot."
     ],
     "adapter_id": null,
     "adapter": null,
-    "native_theorem": "CaLaw.Rules.HomicideCausation.interpretation_equivalent",
+    "native_theorem": "CaLaw.Semantics.homicide_iff",
     "route": "C",
     "dependencies": [
-      "interp-cc-222-v1"
+      "interp-cc-222-v2"
     ],
-    "expected_scope": "UNBOUND in this pilot: the named module and declaration do not exist in this repository at ac31ac8. Only the interpretation-level EN/FR agreement and the unresolved dependency record are delivered."
+    "expected_scope": "Raw s. 222(1) before overrides for every fact list."
+  },
+  {
+    "protocol": "semantica-binding/1",
+    "semantic_id": "calaw-cc-222-causation",
+    "project_id": "lean-canadian-law",
+    "project_revision": "7133bad",
+    "lean_module": "CaLaw.Semantics.Criminal",
+    "declaration": "CaLaw.Semantics.caseFromFindings",
+    "sources": [
+      {
+        "source_id": "laws-lois-xml:C-46:222",
+        "revision": "855cdfc",
+        "sha256": "daa9e7cbd1d47c1ef16162ea0873399f82d328772124a95148a7c647ba6867a6",
+        "language": "en"
+      },
+      {
+        "source_id": "laws-lois-xml:C-46:222",
+        "revision": "855cdfc",
+        "sha256": "7043c5e944e82d937f74941e05a1c5d6b0897ca09b84293a53ceee5dd5b0ff5c",
+        "language": "fr"
+      }
+    ],
+    "interpretation_bundle_id": "interp-cc-222-v2",
+    "reference_representation": {
+      "binder": "f : CaLaw.Semantics.CausalFindings",
+      "proposition": "CaLaw.Semantics.causalReference f",
+      "target": "CaLaw.Rules.evalRuleHomicideCond CaLaw.Rules.HomicideCausation.rule_CC_222_1 (CaLaw.Semantics.caseFromFindings f) = true",
+      "relation": "iff"
+    },
+    "variable_mapping": {
+      "directly or indirectly": "directContribution or indirectContribution",
+      "death": "humanDied",
+      "but for": "negate wouldHaveDiedWhenTheyDidWithoutConduct",
+      "legal causation": "significantContributionAtDeath"
+    },
+    "domain": {
+      "input": "f : CaLaw.Semantics.CausalFindings"
+    },
+    "assumptions": [
+      "Complete findings after any intervention. Excludes overdetermination and evaluation of raw evidence."
+    ],
+    "adapter_id": null,
+    "adapter": null,
+    "native_theorem": "CaLaw.Semantics.findings_iff",
+    "route": "C",
+    "dependencies": [
+      "interp-cc-222-v2"
+    ],
+    "expected_scope": "Ordinary but-for and significant contribution findings under Nette and Maybin, before overrides."
+  },
+  {
+    "protocol": "semantica-binding/1",
+    "semantic_id": "calaw-cc-222-5-pathways",
+    "project_id": "lean-canadian-law",
+    "project_revision": "7133bad",
+    "lean_module": "CaLaw.Semantics.Criminal",
+    "declaration": "CaLaw.Rules.HomicideCausation.rule_CC_222_5",
+    "sources": [
+      {
+        "source_id": "laws-lois-xml:C-46:222",
+        "revision": "855cdfc",
+        "sha256": "daa9e7cbd1d47c1ef16162ea0873399f82d328772124a95148a7c647ba6867a6",
+        "language": "en"
+      },
+      {
+        "source_id": "laws-lois-xml:C-46:222",
+        "revision": "855cdfc",
+        "sha256": "7043c5e944e82d937f74941e05a1c5d6b0897ca09b84293a53ceee5dd5b0ff5c",
+        "language": "fr"
+      }
+    ],
+    "interpretation_bundle_id": "interp-cc-222-v2",
+    "reference_representation": {
+      "binder": "c : CaLaw.Rules.HomicideCase",
+      "proposition": "CaLaw.Semantics.culpableReference c",
+      "target": "CaLaw.Rules.evalRuleHomicideCond CaLaw.Rules.HomicideCausation.rule_CC_222_5 c = true",
+      "relation": "iff"
+    },
+    "variable_mapping": {
+      "a": "byUnlawfulAct",
+      "b": "byCriminalNegligence",
+      "c": "byThreatsFearOrDeceptionCausingSelfAct",
+      "d": "byWilfullyFrightening and victimIsChildOrSickPerson"
+    },
+    "domain": {
+      "input": "c : CaLaw.Rules.HomicideCase"
+    },
+    "assumptions": [
+      "Each means is a finding about the same death."
+    ],
+    "adapter_id": null,
+    "adapter": null,
+    "native_theorem": "CaLaw.Semantics.pathways_iff",
+    "route": "C",
+    "dependencies": [
+      "interp-cc-222-v2"
+    ],
+    "expected_scope": "All four s. 222(5) alternatives before exceptions."
+  },
+  {
+    "protocol": "semantica-binding/1",
+    "semantic_id": "calaw-cc-222-outcome",
+    "project_id": "lean-canadian-law",
+    "project_revision": "7133bad",
+    "lean_module": "CaLaw.Semantics.Criminal",
+    "declaration": "CaLaw.Semantics.sectionOutcome",
+    "sources": [
+      {
+        "source_id": "laws-lois-xml:C-46:222",
+        "revision": "855cdfc",
+        "sha256": "daa9e7cbd1d47c1ef16162ea0873399f82d328772124a95148a7c647ba6867a6",
+        "language": "en"
+      },
+      {
+        "source_id": "laws-lois-xml:C-46:222",
+        "revision": "855cdfc",
+        "sha256": "7043c5e944e82d937f74941e05a1c5d6b0897ca09b84293a53ceee5dd5b0ff5c",
+        "language": "fr"
+      }
+    ],
+    "interpretation_bundle_id": "interp-cc-222-v2",
+    "reference_representation": {
+      "binder": "q : CaLaw.Semantics.SectionCase × CaLaw.Semantics.Outcome",
+      "proposition": "CaLaw.Semantics.outcomeReference q.1 = q.2",
+      "target": "CaLaw.Semantics.sectionOutcome q.1 = q.2",
+      "relation": "iff"
+    },
+    "variable_mapping": {
+      "by reason only": "no otherBasis",
+      "false evidence / faux témoignages": "reading and evidence",
+      "conviction and death by sentence": "procuredConvictionAndDeathBySentence",
+      "classification": "possibleKinds"
+    },
+    "domain": {
+      "input": "q : CaLaw.Semantics.SectionCase × CaLaw.Semantics.Outcome"
+    },
+    "assumptions": [
+      "Detailed procurement findings supersede the summary flag. No offence selection or external exemptions."
+    ],
+    "adapter_id": null,
+    "adapter": null,
+    "native_theorem": "CaLaw.Semantics.outcome_iff",
+    "route": "C",
+    "dependencies": [
+      "interp-cc-222-v2"
+    ],
+    "expected_scope": "Section 222(6) overrides (1) and (5) under both readings, with (4) possible categories."
   }
 ]
