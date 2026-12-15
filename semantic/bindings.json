@@ -886,5 +886,390 @@
       "preserved_proposition": "(condHolds rule_CWB_D_EIND t = CaLaw.Semantics.cwbEligibleReference t)",
       "proof_theorem": "CaLaw.Semantics.eligibleIndividual_eq_reference"
     }
+  },
+  {
+    "protocol": "semantica-binding/1",
+    "semantic_id": "calaw-cwb-122.72-2",
+    "project_id": "lean-canadian-law",
+    "project_revision": "7bb7f2f7",
+    "lean_module": "CaLaw.Semantics.CwbAdvances",
+    "declaration": "CaLaw.Rules.CanadaWorkersBenefit.smallAdvanceApplies",
+    "sources": [
+      {
+        "source_id": "laws-lois-xml:I-3.3:122.72(2)",
+        "language": "en",
+        "sha256": "fe1d7d0822ca9574eb267f1381a8166fa8106604400a6323ee3038d677b17a89",
+        "revision": "855cdfc"
+      },
+      {
+        "source_id": "laws-lois-xml:I-3.3:122.72(2)",
+        "language": "fr",
+        "sha256": "3f3d66b814fb78c96e831900fb8bafa45a4ee939400a20188d26ac49655ecf03",
+        "revision": "855cdfc"
+      }
+    ],
+    "interpretation_bundle_id": "interp-cwb-122.72-2-v1",
+    "reference_representation": "The unconsolidated current payment must be strictly below $33 and the statutory reasonable-expectation finding for all later specified months must hold.",
+    "variable_mapping": {
+      "current": "current",
+      "laterExpectedSmall": "laterExpectedSmall"
+    },
+    "domain": {
+      "inputs": "current : CaLaw.Rules.Amount) (laterExpectedSmall : Bool"
+    },
+    "assumptions": [
+      "Reasonableness is a supplied finding. The current amount has a positive denominator."
+    ],
+    "adapter_id": "calaw-cwb-advance-adapter",
+    "adapter": {
+      "adapter_id": "calaw-cwb-advance-adapter",
+      "target_declaration": "CaLaw.Rules.CanadaWorkersBenefit.smallAdvanceApplies",
+      "encode_declaration": "CaLaw.Semantics.CwbAdvances.smallAdvanceAppliesReference",
+      "preserves": [
+        "The unconsolidated current payment must be strictly below $33 and the statutory reasonable-expectation finding for all later specified months must hold."
+      ],
+      "omits": [
+        "Reasonableness is a supplied finding. The current amount has a positive denominator."
+      ],
+      "restriction": "Reasonableness is a supplied finding. The current amount has a positive denominator.",
+      "binder": "current : CaLaw.Rules.Amount) (laterExpectedSmall : Bool",
+      "preserved_proposition": "(CaLaw.Rules.CanadaWorkersBenefit.smallAdvanceApplies current laterExpectedSmall = CaLaw.Semantics.CwbAdvances.smallAdvanceAppliesReference current laterExpectedSmall)",
+      "proof_theorem": "CaLaw.Semantics.CwbAdvances.smallAdvance_eq"
+    },
+    "route": "B",
+    "dependencies": [
+      "interp-cwb-122.72-2-v1"
+    ],
+    "expected_scope": "The unconsolidated current payment must be strictly below $33 and the statutory reasonable-expectation finding for all later specified months must hold."
+  },
+  {
+    "protocol": "semantica-binding/1",
+    "semantic_id": "calaw-cwb-122.72-3a",
+    "project_id": "lean-canadian-law",
+    "project_revision": "7bb7f2f7",
+    "lean_module": "CaLaw.Semantics.CwbAdvances",
+    "declaration": "CaLaw.Rules.CanadaWorkersBenefit.consolidatedAdvance",
+    "sources": [
+      {
+        "source_id": "laws-lois-xml:I-3.3:122.72(3)",
+        "language": "en",
+        "sha256": "e337bd79b7dd545eb52b1286f961b60342023c72864d6f56e626d541bc06165c",
+        "revision": "855cdfc"
+      },
+      {
+        "source_id": "laws-lois-xml:I-3.3:122.72(3)",
+        "language": "fr",
+        "sha256": "ed54153727c2d9b0bd57e7c56eb0b487ea89ed19cadb8b84822814a7e1f659ae",
+        "revision": "855cdfc"
+      }
+    ],
+    "interpretation_bundle_id": "interp-cwb-122.72-3a-v1",
+    "reference_representation": "When consolidation applies, the current specified month receives its original amount plus all later specified amounts.",
+    "variable_mapping": {
+      "remaining": "remaining"
+    },
+    "domain": {
+      "inputs": "remaining : CaLaw.Rules.CanadaWorkersBenefit.RemainingAdvances"
+    },
+    "assumptions": [
+      "Supply the complete chronological suffix of unconsolidated payments under subsection (1), including zero amounts for months without payment. Denominators are positive. The subsection (2) gate has its own proof."
+    ],
+    "adapter_id": "calaw-cwb-advance-adapter",
+    "adapter": {
+      "adapter_id": "calaw-cwb-advance-adapter",
+      "target_declaration": "CaLaw.Rules.CanadaWorkersBenefit.consolidatedAdvance",
+      "encode_declaration": "CaLaw.Semantics.CwbAdvances.consolidatedAdvanceReference",
+      "preserves": [
+        "When consolidation applies, the current specified month receives its original amount plus all later specified amounts."
+      ],
+      "omits": [
+        "Supply the complete chronological suffix of unconsolidated payments under subsection (1), including zero amounts for months without payment. Denominators are positive. The subsection (2) gate has its own proof."
+      ],
+      "restriction": "Supply the complete chronological suffix of unconsolidated payments under subsection (1), including zero amounts for months without payment. Denominators are positive. The subsection (2) gate has its own proof.",
+      "binder": "remaining : CaLaw.Rules.CanadaWorkersBenefit.RemainingAdvances",
+      "preserved_proposition": "(CaLaw.Rules.CanadaWorkersBenefit.consolidatedAdvance remaining = CaLaw.Semantics.CwbAdvances.consolidatedAdvanceReference remaining)",
+      "proof_theorem": "CaLaw.Semantics.CwbAdvances.consolidatedAdvance_eq"
+    },
+    "route": "B",
+    "dependencies": [
+      "interp-cwb-122.72-3a-v1"
+    ],
+    "expected_scope": "When consolidation applies, the current specified month receives its original amount plus all later specified amounts."
+  },
+  {
+    "protocol": "semantica-binding/1",
+    "semantic_id": "calaw-cwb-122.72-3b",
+    "project_id": "lean-canadian-law",
+    "project_revision": "7bb7f2f7",
+    "lean_module": "CaLaw.Semantics.CwbAdvances",
+    "declaration": "CaLaw.Rules.CanadaWorkersBenefit.applyAdvanceConsolidation",
+    "sources": [
+      {
+        "source_id": "laws-lois-xml:I-3.3:122.72(3)",
+        "language": "en",
+        "sha256": "e337bd79b7dd545eb52b1286f961b60342023c72864d6f56e626d541bc06165c",
+        "revision": "855cdfc"
+      },
+      {
+        "source_id": "laws-lois-xml:I-3.3:122.72(3)",
+        "language": "fr",
+        "sha256": "ed54153727c2d9b0bd57e7c56eb0b487ea89ed19cadb8b84822814a7e1f659ae",
+        "revision": "855cdfc"
+      }
+    ],
+    "interpretation_bundle_id": "interp-cwb-122.72-3b-v1",
+    "reference_representation": "A full consolidation preserves the original amounts for subsection (3) and eliminates the duplicate later amounts in the deemed-paid ledger. The ledger stays as supplied if the gate is false.",
+    "variable_mapping": {
+      "applies": "applies",
+      "remaining": "remaining"
+    },
+    "domain": {
+      "inputs": "applies : Bool) (remaining : CaLaw.Rules.CanadaWorkersBenefit.RemainingAdvances"
+    },
+    "assumptions": [
+      "The supplied original ledger contains the current and all later specified amounts. All later amounts are included in full under paragraph (a)."
+    ],
+    "adapter_id": "calaw-cwb-advance-adapter",
+    "adapter": {
+      "adapter_id": "calaw-cwb-advance-adapter",
+      "target_declaration": "CaLaw.Rules.CanadaWorkersBenefit.applyAdvanceConsolidation",
+      "encode_declaration": "CaLaw.Semantics.CwbAdvances.applyAdvanceConsolidationReference",
+      "preserves": [
+        "A full consolidation preserves the original amounts for subsection (3) and eliminates the duplicate later amounts in the deemed-paid ledger. The ledger stays as supplied if the gate is false."
+      ],
+      "omits": [
+        "The supplied original ledger contains the current and all later specified amounts. All later amounts are included in full under paragraph (a)."
+      ],
+      "restriction": "The supplied original ledger contains the current and all later specified amounts. All later amounts are included in full under paragraph (a).",
+      "binder": "applies : Bool) (remaining : CaLaw.Rules.CanadaWorkersBenefit.RemainingAdvances",
+      "preserved_proposition": "(CaLaw.Rules.CanadaWorkersBenefit.applyAdvanceConsolidation applies remaining = CaLaw.Semantics.CwbAdvances.applyAdvanceConsolidationReference applies remaining)",
+      "proof_theorem": "CaLaw.Semantics.CwbAdvances.advancePaymentView_eq"
+    },
+    "route": "B",
+    "dependencies": [
+      "interp-cwb-122.72-3b-v1"
+    ],
+    "expected_scope": "A full consolidation preserves the original amounts for subsection (3) and eliminates the duplicate later amounts in the deemed-paid ledger. The ledger stays as supplied if the gate is false."
+  },
+  {
+    "protocol": "semantica-binding/1",
+    "semantic_id": "calaw-cwb-122.72-4",
+    "project_id": "lean-canadian-law",
+    "project_revision": "7bb7f2f7",
+    "lean_module": "CaLaw.Semantics.CwbAdvances",
+    "declaration": "CaLaw.Rules.CanadaWorkersBenefit.specifiedMonths",
+    "sources": [
+      {
+        "source_id": "laws-lois-xml:I-3.3:122.72(4)",
+        "language": "en",
+        "sha256": "b75286a6c207476695b529e3bf08bbccaa7f66e36beb112480859604bc7d7524",
+        "revision": "855cdfc"
+      },
+      {
+        "source_id": "laws-lois-xml:I-3.3:122.72(4)",
+        "language": "fr",
+        "sha256": "aca56307637be471ff39e045fd689d2abec67ce7c22c20b4873ce99f77c7a22b",
+        "revision": "855cdfc"
+      }
+    ],
+    "interpretation_bundle_id": "interp-cwb-122.72-4-v1",
+    "reference_representation": "The ordered schedule is July and October of the given taxation year, then January of the following year.",
+    "variable_mapping": {
+      "year": "year"
+    },
+    "domain": {
+      "inputs": "year : Nat"
+    },
+    "assumptions": [
+      "Calendar years are represented by natural numbers and month numbers are zero-based."
+    ],
+    "adapter_id": "calaw-cwb-advance-adapter",
+    "adapter": {
+      "adapter_id": "calaw-cwb-advance-adapter",
+      "target_declaration": "CaLaw.Rules.CanadaWorkersBenefit.specifiedMonths",
+      "encode_declaration": "CaLaw.Semantics.CwbAdvances.specifiedMonthsReference",
+      "preserves": [
+        "The ordered schedule is July and October of the given taxation year, then January of the following year."
+      ],
+      "omits": [
+        "Calendar years are represented by natural numbers and month numbers are zero-based."
+      ],
+      "restriction": "Calendar years are represented by natural numbers and month numbers are zero-based.",
+      "binder": "year : Nat",
+      "preserved_proposition": "(CaLaw.Rules.CanadaWorkersBenefit.specifiedMonths year = CaLaw.Semantics.CwbAdvances.specifiedMonthsReference year)",
+      "proof_theorem": "CaLaw.Semantics.CwbAdvances.specifiedMonths_eq"
+    },
+    "route": "B",
+    "dependencies": [
+      "interp-cwb-122.72-4-v1"
+    ],
+    "expected_scope": "The ordered schedule is July and October of the given taxation year, then January of the following year."
+  },
+  {
+    "protocol": "semantica-binding/1",
+    "semantic_id": "calaw-cwb-122.72-5",
+    "project_id": "lean-canadian-law",
+    "project_revision": "7bb7f2f7",
+    "lean_module": "CaLaw.Semantics.CwbAdvances",
+    "declaration": "CaLaw.Rules.CanadaWorkersBenefit.advanceDisqualified",
+    "sources": [
+      {
+        "source_id": "laws-lois-xml:I-3.3:122.72(5)",
+        "language": "en",
+        "sha256": "fd9c3b2edfe9f1daad0d077ee721a276987d0912a89eedc6111596d492896c13",
+        "revision": "855cdfc"
+      },
+      {
+        "source_id": "laws-lois-xml:I-3.3:122.72(5)",
+        "language": "fr",
+        "sha256": "47a3497858d64d1c7ad399af3c572d6a6061ab3c5d442369efe16104e7e5b16e",
+        "revision": "855cdfc"
+      }
+    ],
+    "interpretation_bundle_id": "interp-cwb-122.72-5-v1",
+    "reference_representation": "Any of the three statutory findings disqualifies the individual for the specified month, including confinement of at least 90 days in the taxation year if it started by the first day of the specified month.",
+    "variable_mapping": {
+      "facts": "facts"
+    },
+    "domain": {
+      "inputs": "facts : CaLaw.Rules.CanadaWorkersBenefit.AdvanceDisqualification"
+    },
+    "assumptions": [
+      "Supply date comparisons and the in-year length of one qualifying confinement period. The evaluator does not derive calendar facts or aggregate separate periods."
+    ],
+    "adapter_id": "calaw-cwb-advance-adapter",
+    "adapter": {
+      "adapter_id": "calaw-cwb-advance-adapter",
+      "target_declaration": "CaLaw.Rules.CanadaWorkersBenefit.advanceDisqualified",
+      "encode_declaration": "CaLaw.Semantics.CwbAdvances.advanceDisqualifiedReference",
+      "preserves": [
+        "Any of the three statutory findings disqualifies the individual for the specified month, including confinement of at least 90 days in the taxation year if it started by the first day of the specified month."
+      ],
+      "omits": [
+        "Supply date comparisons and the in-year length of one qualifying confinement period. The evaluator does not derive calendar facts or aggregate separate periods."
+      ],
+      "restriction": "Supply date comparisons and the in-year length of one qualifying confinement period. The evaluator does not derive calendar facts or aggregate separate periods.",
+      "binder": "facts : CaLaw.Rules.CanadaWorkersBenefit.AdvanceDisqualification",
+      "preserved_proposition": "(CaLaw.Rules.CanadaWorkersBenefit.advanceDisqualified facts = CaLaw.Semantics.CwbAdvances.advanceDisqualifiedReference facts)",
+      "proof_theorem": "CaLaw.Semantics.CwbAdvances.advanceDisqualified_eq"
+    },
+    "route": "B",
+    "dependencies": [
+      "interp-cwb-122.72-5-v1"
+    ],
+    "expected_scope": "Any of the three statutory findings disqualifies the individual for the specified month, including confinement of at least 90 days in the taxation year if it started by the first day of the specified month."
+  },
+  {
+    "protocol": "semantica-binding/1",
+    "semantic_id": "calaw-cwb-122.72-6",
+    "project_id": "lean-canadian-law",
+    "project_revision": "7bb7f2f7",
+    "lean_module": "CaLaw.Semantics.CwbAdvances",
+    "declaration": "CaLaw.Rules.CanadaWorkersBenefit.advanceNotice",
+    "sources": [
+      {
+        "source_id": "laws-lois-xml:I-3.3:122.72(6)",
+        "language": "en",
+        "sha256": "12b3f2a63f471369f3e25b61d4d8e83584db620e2706e2beaf200230105fb937",
+        "revision": "855cdfc"
+      },
+      {
+        "source_id": "laws-lois-xml:I-3.3:122.72(6)",
+        "language": "fr",
+        "sha256": "b771ccebf0fe9592c39591cdde8c60741a15d714008e67a0a4fc27b11c2bf48e",
+        "revision": "855cdfc"
+      }
+    ],
+    "interpretation_bundle_id": "interp-cwb-122.72-6-v1",
+    "reference_representation": "The counterfactual payment finding and the qualifying event determine the notifier and the month before whose end notice is due. December rolls into January of the following year.",
+    "variable_mapping": {
+      "individualWouldReceive": "individualWouldReceive",
+      "partnerWouldReceive": "partnerWouldReceive",
+      "event": "event",
+      "month": "month"
+    },
+    "domain": {
+      "inputs": "individualWouldReceive partnerWouldReceive : Bool) (event : CaLaw.Rules.CanadaWorkersBenefit.AdvanceNoticeEvent) (month : CaLaw.Rules.CanadaWorkersBenefit.AdvanceMonth"
+    },
+    "assumptions": [
+      "Supply the individual and prior year-end partner payment findings computed in the absence of subsection (5), and the month in the taxation year of the reportable event. This model evaluates the duty and deadline month, leaving the actual giving of notice outside scope."
+    ],
+    "adapter_id": "calaw-cwb-advance-adapter",
+    "adapter": {
+      "adapter_id": "calaw-cwb-advance-adapter",
+      "target_declaration": "CaLaw.Rules.CanadaWorkersBenefit.advanceNotice",
+      "encode_declaration": "CaLaw.Semantics.CwbAdvances.noticeReference",
+      "preserves": [
+        "The counterfactual payment finding and the qualifying event determine the notifier and the month before whose end notice is due. December rolls into January of the following year."
+      ],
+      "omits": [
+        "Supply the individual and prior year-end partner payment findings computed in the absence of subsection (5), and the month in the taxation year of the reportable event. This model evaluates the duty and deadline month, leaving the actual giving of notice outside scope."
+      ],
+      "restriction": "Supply the individual and prior year-end partner payment findings computed in the absence of subsection (5), and the month in the taxation year of the reportable event. This model evaluates the duty and deadline month, leaving the actual giving of notice outside scope.",
+      "binder": "individualWouldReceive partnerWouldReceive : Bool) (event : CaLaw.Rules.CanadaWorkersBenefit.AdvanceNoticeEvent) (month : CaLaw.Rules.CanadaWorkersBenefit.AdvanceMonth",
+      "preserved_proposition": "(CaLaw.Rules.CanadaWorkersBenefit.advanceNotice individualWouldReceive partnerWouldReceive event month = CaLaw.Semantics.CwbAdvances.noticeReference individualWouldReceive partnerWouldReceive event month)",
+      "proof_theorem": "CaLaw.Semantics.CwbAdvances.advanceNotice_eq"
+    },
+    "route": "B",
+    "dependencies": [
+      "interp-cwb-122.72-6-v1"
+    ],
+    "expected_scope": "The counterfactual payment finding and the qualifying event determine the notifier and the month before whose end notice is due. December rolls into January of the following year."
+  },
+  {
+    "protocol": "semantica-binding/1",
+    "semantic_id": "calaw-cwb-122.72-7",
+    "project_id": "lean-canadian-law",
+    "project_revision": "7bb7f2f7",
+    "lean_module": "CaLaw.Semantics.CwbAdvances",
+    "declaration": "CaLaw.Rules.CanadaWorkersBenefit.advanceWithSpouseRule",
+    "sources": [
+      {
+        "source_id": "laws-lois-xml:I-3.3:122.72(7)",
+        "language": "en",
+        "sha256": "907065984116dc356bbd157789592df936d9e31948721e9627a08dca7de7a37b",
+        "revision": "855cdfc"
+      },
+      {
+        "source_id": "laws-lois-xml:I-3.3:122.72(7)",
+        "language": "fr",
+        "sha256": "714767a7de3484833f60ff56e199ff2b17309dc649670df391c046062d9a78ca",
+        "revision": "855cdfc"
+      }
+    ],
+    "interpretation_bundle_id": "interp-cwb-122.72-7-v1",
+    "reference_representation": "Recompute the prior-year benefit without the eligible spouse when that spouse is disqualified under subsection (5) for the same specified month, then take one sixth.",
+    "variable_mapping": {
+      "hadEligibleSpouse": "hadEligibleSpouse",
+      "spouseDisqualified": "spouseDisqualified",
+      "priorTotal": "priorTotal"
+    },
+    "domain": {
+      "inputs": "hadEligibleSpouse spouseDisqualified : Bool) (priorTotal : Bool → CaLaw.Rules.Amount"
+    },
+    "assumptions": [
+      "Supply a prior-year recalculator that retains all other applicable facts, including an eligible dependant. Supply the spouse finding and the spouse disqualification for the relevant month."
+    ],
+    "adapter_id": "calaw-cwb-advance-adapter",
+    "adapter": {
+      "adapter_id": "calaw-cwb-advance-adapter",
+      "target_declaration": "CaLaw.Rules.CanadaWorkersBenefit.advanceWithSpouseRule",
+      "encode_declaration": "CaLaw.Semantics.CwbAdvances.advanceWithSpouseRuleReference",
+      "preserves": [
+        "Recompute the prior-year benefit without the eligible spouse when that spouse is disqualified under subsection (5) for the same specified month, then take one sixth."
+      ],
+      "omits": [
+        "Supply a prior-year recalculator that retains all other applicable facts, including an eligible dependant. Supply the spouse finding and the spouse disqualification for the relevant month."
+      ],
+      "restriction": "Supply a prior-year recalculator that retains all other applicable facts, including an eligible dependant. Supply the spouse finding and the spouse disqualification for the relevant month.",
+      "binder": "hadEligibleSpouse spouseDisqualified : Bool) (priorTotal : Bool → CaLaw.Rules.Amount",
+      "preserved_proposition": "(CaLaw.Rules.CanadaWorkersBenefit.advanceWithSpouseRule hadEligibleSpouse spouseDisqualified priorTotal = CaLaw.Semantics.CwbAdvances.advanceWithSpouseRuleReference hadEligibleSpouse spouseDisqualified priorTotal)",
+      "proof_theorem": "CaLaw.Semantics.CwbAdvances.advanceWithSpouseRule_eq"
+    },
+    "route": "B",
+    "dependencies": [
+      "interp-cwb-122.72-7-v1"
+    ],
+    "expected_scope": "Recompute the prior-year benefit without the eligible spouse when that spouse is disqualified under subsection (5) for the same specified month, then take one sixth."
   }
 ]

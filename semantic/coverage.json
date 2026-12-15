@@ -3,8 +3,8 @@
   "snapshot": "855cdfc65207a6906c414e09a77d7f93267c5356",
   "totals": {
     "encoded": 7006,
-    "verified": 14,
-    "bindings": 16
+    "verified": 21,
+    "bindings": 23
   },
   "instruments": {
     "acts_with_rules": 9,
@@ -39,7 +39,7 @@
     },
     "Income Tax Act (I-3.3)": {
       "encoded": 1965,
-      "verified": 9
+      "verified": 16
     },
     "Old Age Security Act (O-9)": {
       "encoded": 431,
@@ -487,7 +487,7 @@
       "act": "Income Tax Act (I-3.3)",
       "block": "ita-cwb",
       "encoded": 42,
-      "verified": 9
+      "verified": 16
     },
     {
       "act": "Income Tax Act (I-3.3)",
@@ -806,6 +806,83 @@
       "unresolved": [
         "Ineligible individual, residency, cohabitation and parentage findings are supplied. The definition of eligible dependant and its cross-references remain separate.",
         "Cross-reference inputs are supplied."
+      ]
+    },
+    {
+      "semantic_id": "calaw-cwb-122.72-2",
+      "block": "ita-cwb",
+      "rule": "CWB-122.72-2",
+      "competing": [],
+      "verdict": "VERIFIED",
+      "scope": "The unconsolidated current payment must be strictly below $33 and the statutory reasonable-expectation finding for all later specified months must hold.",
+      "unresolved": [
+        "Reasonableness is a supplied finding. The current amount has a positive denominator."
+      ]
+    },
+    {
+      "semantic_id": "calaw-cwb-122.72-3a",
+      "block": "ita-cwb",
+      "rule": "CWB-122.72-3a",
+      "competing": [],
+      "verdict": "VERIFIED",
+      "scope": "When consolidation applies, the current specified month receives its original amount plus all later specified amounts.",
+      "unresolved": [
+        "Supply the complete chronological suffix of unconsolidated payments under subsection (1), including zero amounts for months without payment. Denominators are positive. The subsection (2) gate has its own proof."
+      ]
+    },
+    {
+      "semantic_id": "calaw-cwb-122.72-3b",
+      "block": "ita-cwb",
+      "rule": "CWB-122.72-3b",
+      "competing": [],
+      "verdict": "VERIFIED",
+      "scope": "A full consolidation preserves the original amounts for subsection (3) and eliminates the duplicate later amounts in the deemed-paid ledger. The ledger stays as supplied if the gate is false.",
+      "unresolved": [
+        "The supplied original ledger contains the current and all later specified amounts. All later amounts are included in full under paragraph (a)."
+      ]
+    },
+    {
+      "semantic_id": "calaw-cwb-122.72-4",
+      "block": "ita-cwb",
+      "rule": "CWB-122.72-4",
+      "competing": [],
+      "verdict": "VERIFIED",
+      "scope": "The ordered schedule is July and October of the given taxation year, then January of the following year.",
+      "unresolved": [
+        "Calendar years are represented by natural numbers and month numbers are zero-based."
+      ]
+    },
+    {
+      "semantic_id": "calaw-cwb-122.72-5",
+      "block": "ita-cwb",
+      "rule": "CWB-122.72-5",
+      "competing": [],
+      "verdict": "VERIFIED",
+      "scope": "Any of the three statutory findings disqualifies the individual for the specified month, including confinement of at least 90 days in the taxation year if it started by the first day of the specified month.",
+      "unresolved": [
+        "Supply date comparisons and the in-year length of one qualifying confinement period. The evaluator does not derive calendar facts or aggregate separate periods."
+      ]
+    },
+    {
+      "semantic_id": "calaw-cwb-122.72-6",
+      "block": "ita-cwb",
+      "rule": "CWB-122.72-6",
+      "competing": [],
+      "verdict": "VERIFIED",
+      "scope": "The counterfactual payment finding and the qualifying event determine the notifier and the month before whose end notice is due. December rolls into January of the following year.",
+      "unresolved": [
+        "Supply the individual and prior year-end partner payment findings computed in the absence of subsection (5), and the month in the taxation year of the reportable event. This model evaluates the duty and deadline month, leaving the actual giving of notice outside scope."
+      ]
+    },
+    {
+      "semantic_id": "calaw-cwb-122.72-7",
+      "block": "ita-cwb",
+      "rule": "CWB-122.72-7",
+      "competing": [],
+      "verdict": "VERIFIED",
+      "scope": "Recompute the prior-year benefit without the eligible spouse when that spouse is disqualified under subsection (5) for the same specified month, then take one sixth.",
+      "unresolved": [
+        "Supply a prior-year recalculator that retains all other applicable facts, including an eligible dependant. Supply the spouse finding and the spouse disqualification for the relevant month."
       ]
     }
   ]
