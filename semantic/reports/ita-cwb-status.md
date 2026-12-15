@@ -1,6 +1,6 @@
 # Canada Workers Benefit semantic status
 
-Sixteen of 42 encoded records have a scoped proof. The latest seven cover the remaining advance-payment rules under section 122.72. Each proof declares its inputs and scope. The table describes the scope of each successful binding and the work left on the other records.
+Twenty-two of 42 encoded records have a scoped proof. The latest six cover claimant coordination and bankruptcy under subsections 122.7(5), (10) and (11). Each proof declares its inputs and scope. The table describes the scope of each successful binding and the work left on the other records.
 
 ## Open interpretation questions
 
@@ -37,12 +37,12 @@ In the eligibility and benefit arithmetic batch, Astra 6.3 Light was requested f
 | `CWB-122.7-3a` | Disability supplement arithmetic with neither an eligible spouse nor an eligible dependant. Also verifies the literal branch predicate on supplied qualification facts. | Verified at stated scope |
 | `CWB-122.7-3b` | Disability supplement arithmetic under D(b), using claimant working income and applicable household adjusted net income. Also verifies the literal branch predicate on supplied qualification facts. | Verified at stated scope |
 | `CWB-122.7-3c` | Disability supplement arithmetic under D(c), using the 7.5 percent household phase-out. Also verifies the literal branch predicate on supplied qualification facts. | Verified at stated scope |
-| `CWB-122.7-5a` | Needs the single-claimant gate and its effect on subsection (2). | Unverified |
-| `CWB-122.7-5b` | Needs the single-claimant gate and its effect on subsection (2). | Unverified |
-| `CWB-122.7-10a` | Needs dependant assignment shared by the base benefit and supplement. | Unverified |
-| `CWB-122.7-10b` | Needs dependant assignment shared by the base benefit and supplement. | Unverified |
-| `CWB-122.7-11a` | Needs calendar-year and combined income treatment in bankruptcy. | Unverified |
-| `CWB-122.7-11b` | Needs calendar-year and combined income treatment in bankruptcy. | Unverified |
+| `CWB-122.7-5a` | For the base benefit, an agreement between the two otherwise eligible spouses restricts eligibility to the agreed claimant. | Verified at stated scope |
+| `CWB-122.7-5b` | For the base benefit, when two otherwise eligible spouses have no agreement, only the designated claimant qualifies under this restriction. | Verified at stated scope |
+| `CWB-122.7-10a` | When at least two distinct eligible individuals could count the same child, their agreement assigns that child only to the agreed claimant. | Verified at stated scope |
+| `CWB-122.7-10b` | When at least two distinct eligible individuals could count the same child and there is no agreement, the Minister’s designation restricts the child to one claimant. | Verified at stated scope |
+| `CWB-122.7-11a` | Within this subdivision the bankruptcy calendar year replaces the ordinary taxation-year reference, except in subsection (11) itself. | Verified at stated scope |
+| `CWB-122.7-11b` | For the December 31 period, include the January 1 period’s working income and adjusted net income in their respective totals where subsection (11) applies. | Verified at stated scope |
 | `CWB-122.7-12a` | Needs post-death changes to residency, age, partnership and filing facts. | Unverified |
 | `CWB-122.7-12b` | Needs post-death changes to residency, age, partnership and filing facts. | Unverified |
 | `CWB-122.7-12c` | Needs post-death changes to residency, age, partnership and filing facts. | Unverified |
@@ -76,3 +76,11 @@ GPT-6.2 Sol ran at medium reasoning. The session counters cover the prior PR mer
 | New verified rules | Uncached input tokens | Cached input tokens | Output tokens | Estimated USD | USD per new verified rule |
 |---:|---:|---:|---:|---:|---:|
 | 7 | 34,979 | 4,624,185 | 12,329 | $0.6557 | **$0.0937** |
+
+### Claimant coordination and bankruptcy batch
+
+GPT-6.2 Sol ran at medium reasoning. The cumulative session counters cover the prior PR check and merge, implementation and local verification through this coverage snapshot. The same Standard API rates apply, with reasoning included in output tokens. The estimate excludes GitHub Actions and subsequent review.
+
+| New verified rules | Uncached input tokens | Cached input tokens | Output tokens | Estimated USD | USD per new verified rule |
+|---:|---:|---:|---:|---:|---:|
+| 6 | 34,574 | 12,477,671 | 14,734 | $1.4643 | **$0.2440** |

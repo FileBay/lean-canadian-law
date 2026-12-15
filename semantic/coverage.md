@@ -1,6 +1,6 @@
 # Federal semantic coverage
 
-**21 of 7,006 encoded rules** have a proof at the stated scope across 23 verified bindings. Each block and rule ID counts once. Shared definitions in different modules count separately. Findings alone add no rule.
+**27 of 7,048 encoded rules** have a proof at the stated scope across 29 verified bindings. Each block and rule ID counts once. Shared definitions in different modules count separately. Findings alone add no rule.
 
 Some rules are encoded in **9 of 973 Acts** and **1 of 4,901 regulations**. Each instrument counts once across languages. Presence does not imply complete encoding. PCMLTFR blocks appear under the parent Act and include SOR/2002-184.
 
@@ -13,10 +13,10 @@ Some rules are encoded in **9 of 973 Acts** and **1 of 4,901 regulations**. Each
 | Bankruptcy and Insolvency Act (B-3) | 0 | 805 |
 | Canada Pension Plan (C-8) | 0 | 582 |
 | Canada Student Financial Assistance Act (S-22.7) | 0 | 161 |
-| Criminal Code (C-46) | 3 | 878 |
+| Criminal Code (C-46) | 3 | 899 |
 | Employment Insurance Act (E-5.6) | 0 | 693 |
-| Excise Tax Act (E-15) | 0 | 1426 |
-| Income Tax Act (I-3.3) | 16 | 1965 |
+| Excise Tax Act (E-15) | 0 | 1447 |
+| Income Tax Act (I-3.3) | 22 | 1965 |
 | Old Age Security Act (O-9) | 2 | 431 |
 | Proceeds of Crime (Money Laundering) and Terrorist Financing Act (P-24.501) | 0 | 65 |
 
@@ -49,6 +49,7 @@ Some rules are encoded in **9 of 973 Acts** and **1 of 4,901 regulations**. Each
 | cc-sexual-activity-evidence | 0 | 47 |
 | cc-sexual-commodification | 0 | 24 |
 | cc-sexual-offences | 0 | 30 |
+| cc-special-theft-rules | 0 | 21 |
 | cc-theft-robbery | 0 | 43 |
 | cpp-admin-core | 0 | 47 |
 | cpp-admin-finance | 0 | 26 |
@@ -78,6 +79,7 @@ Some rules are encoded in **9 of 973 Acts** and **1 of 4,901 regulations**. Each
 | eta-admin-general | 0 | 19 |
 | eta-admin-objections-appeals | 0 | 46 |
 | eta-admin-offences | 0 | 24 |
+| eta-admin-relief-direct-penalties | 0 | 21 |
 | eta-admin-return-interest | 0 | 22 |
 | eta-admin-service | 0 | 23 |
 | eta-charging-place-of-supply | 0 | 156 |
@@ -96,7 +98,7 @@ Some rules are encoded in **9 of 973 Acts** and **1 of 4,901 regulations**. Each
 | ita-cca | 0 | 33 |
 | ita-ccb | 0 | 57 |
 | ita-corp-basics | 0 | 61 |
-| ita-cwb | 16 | 42 |
+| ita-cwb | 22 | 42 |
 | ita-dividends-integration | 0 | 223 |
 | ita-gst-credit | 0 | 51 |
 | ita-income-basics | 0 | 84 |

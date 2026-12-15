@@ -1271,5 +1271,337 @@
       "interp-cwb-122.72-7-v1"
     ],
     "expected_scope": "Recompute the prior-year benefit without the eligible spouse when that spouse is disqualified under subsection (5) for the same specified month, then take one sixth."
+  },
+  {
+    "protocol": "semantica-binding/1",
+    "semantic_id": "calaw-cwb-122.7-5a",
+    "project_id": "lean-canadian-law",
+    "project_revision": "3e5f522a",
+    "lean_module": "CaLaw.Semantics.CwbCoordination",
+    "declaration": "CaLaw.Rules.CanadaWorkersBenefit.baseBenefitClaimant",
+    "sources": [
+      {
+        "source_id": "laws-lois-xml:I-3.3:122.7(5)",
+        "language": "en",
+        "sha256": "a089e3031161a372ed66a52552a42842519acd2eae173904d7f4a90b66aee286",
+        "revision": "855cdfc"
+      },
+      {
+        "source_id": "laws-lois-xml:I-3.3:122.7(5)",
+        "language": "fr",
+        "sha256": "e63bdd0a140895350e162a19e6483afa1e78d266cdc22cd370d9494c9215c1b3",
+        "revision": "855cdfc"
+      }
+    ],
+    "interpretation_bundle_id": "interp-cwb-122.7-5a-v1",
+    "reference_representation": "For the base benefit, an agreement between the two otherwise eligible spouses restricts eligibility to the agreed claimant.",
+    "variable_mapping": {
+      "findings": "pair : Option (Nat × Nat)) (choice : Nat) (designation : Option Nat"
+    },
+    "domain": {
+      "inputs": "pair : Option (Nat × Nat)) (choice : Nat) (designation : Option Nat"
+    },
+    "assumptions": [
+      "Supply two distinct individuals who satisfy the eligible-spouse and dual ordinary base-benefit eligibility findings, or none when the trigger is outside scope. Identifiers refer to individuals.",
+      "The agreement is supplied. Benefit calculation and filing remain separate."
+    ],
+    "adapter_id": "calaw-cwb-coordination-adapter",
+    "adapter": {
+      "adapter_id": "calaw-cwb-coordination-adapter",
+      "target_declaration": "CaLaw.Rules.CanadaWorkersBenefit.baseBenefitClaimant",
+      "encode_declaration": "CaLaw.Semantics.CwbCoordination.baseAgreementReference",
+      "preserves": [
+        "For the base benefit, an agreement between the two otherwise eligible spouses restricts eligibility to the agreed claimant."
+      ],
+      "omits": [
+        "Supply two distinct individuals who satisfy the eligible-spouse and dual ordinary base-benefit eligibility findings, or none when the trigger is outside scope. Identifiers refer to individuals.",
+        "The agreement is supplied. Benefit calculation and filing remain separate."
+      ],
+      "restriction": "Supply two distinct individuals who satisfy the eligible-spouse and dual ordinary base-benefit eligibility findings, or none when the trigger is outside scope. Identifiers refer to individuals.",
+      "binder": "pair : Option (Nat × Nat)) (choice : Nat) (designation : Option Nat",
+      "preserved_proposition": "(CaLaw.Rules.CanadaWorkersBenefit.baseBenefitClaimant pair (some choice) designation = CaLaw.Semantics.CwbCoordination.baseAgreementReference pair choice)",
+      "proof_theorem": "CaLaw.Semantics.CwbCoordination.baseAgreement_eq"
+    },
+    "route": "B",
+    "dependencies": [
+      "interp-cwb-122.7-5a-v1"
+    ],
+    "expected_scope": "For the base benefit, an agreement between the two otherwise eligible spouses restricts eligibility to the agreed claimant."
+  },
+  {
+    "protocol": "semantica-binding/1",
+    "semantic_id": "calaw-cwb-122.7-5b",
+    "project_id": "lean-canadian-law",
+    "project_revision": "3e5f522a",
+    "lean_module": "CaLaw.Semantics.CwbCoordination",
+    "declaration": "CaLaw.Rules.CanadaWorkersBenefit.baseBenefitClaimant",
+    "sources": [
+      {
+        "source_id": "laws-lois-xml:I-3.3:122.7(5)",
+        "language": "en",
+        "sha256": "a089e3031161a372ed66a52552a42842519acd2eae173904d7f4a90b66aee286",
+        "revision": "855cdfc"
+      },
+      {
+        "source_id": "laws-lois-xml:I-3.3:122.7(5)",
+        "language": "fr",
+        "sha256": "e63bdd0a140895350e162a19e6483afa1e78d266cdc22cd370d9494c9215c1b3",
+        "revision": "855cdfc"
+      }
+    ],
+    "interpretation_bundle_id": "interp-cwb-122.7-5b-v1",
+    "reference_representation": "For the base benefit, when two otherwise eligible spouses have no agreement, only the designated claimant qualifies under this restriction.",
+    "variable_mapping": {
+      "findings": "pair : Option (Nat × Nat)) (designee : Option Nat"
+    },
+    "domain": {
+      "inputs": "pair : Option (Nat × Nat)) (designee : Option Nat"
+    },
+    "assumptions": [
+      "Supply two distinct individuals who satisfy the eligible-spouse and dual ordinary base-benefit eligibility findings, or none when the trigger is outside scope. Identifiers refer to individuals.",
+      "The Minister’s designation is supplied when available. A pending designation yields no final selection. The evaluator does not exercise statutory discretion."
+    ],
+    "adapter_id": "calaw-cwb-coordination-adapter",
+    "adapter": {
+      "adapter_id": "calaw-cwb-coordination-adapter",
+      "target_declaration": "CaLaw.Rules.CanadaWorkersBenefit.baseBenefitClaimant",
+      "encode_declaration": "CaLaw.Semantics.CwbCoordination.baseDesignationReference",
+      "preserves": [
+        "For the base benefit, when two otherwise eligible spouses have no agreement, only the designated claimant qualifies under this restriction."
+      ],
+      "omits": [
+        "Supply two distinct individuals who satisfy the eligible-spouse and dual ordinary base-benefit eligibility findings, or none when the trigger is outside scope. Identifiers refer to individuals.",
+        "The Minister’s designation is supplied when available. A pending designation yields no final selection. The evaluator does not exercise statutory discretion."
+      ],
+      "restriction": "Supply two distinct individuals who satisfy the eligible-spouse and dual ordinary base-benefit eligibility findings, or none when the trigger is outside scope. Identifiers refer to individuals.",
+      "binder": "pair : Option (Nat × Nat)) (designee : Option Nat",
+      "preserved_proposition": "(CaLaw.Rules.CanadaWorkersBenefit.baseBenefitClaimant pair none designee = CaLaw.Semantics.CwbCoordination.baseDesignationReference pair designee)",
+      "proof_theorem": "CaLaw.Semantics.CwbCoordination.baseDesignation_eq"
+    },
+    "route": "B",
+    "dependencies": [
+      "interp-cwb-122.7-5b-v1"
+    ],
+    "expected_scope": "For the base benefit, when two otherwise eligible spouses have no agreement, only the designated claimant qualifies under this restriction."
+  },
+  {
+    "protocol": "semantica-binding/1",
+    "semantic_id": "calaw-cwb-122.7-10a",
+    "project_id": "lean-canadian-law",
+    "project_revision": "3e5f522a",
+    "lean_module": "CaLaw.Semantics.CwbCoordination",
+    "declaration": "CaLaw.Rules.CanadaWorkersBenefit.dependantClaimant",
+    "sources": [
+      {
+        "source_id": "laws-lois-xml:I-3.3:122.7(10)",
+        "language": "en",
+        "sha256": "fbb1f379b21088bab4fbe45d0e994a2b55a62013be537445f13a1d5f8660ef81",
+        "revision": "855cdfc"
+      },
+      {
+        "source_id": "laws-lois-xml:I-3.3:122.7(10)",
+        "language": "fr",
+        "sha256": "2c3dcec982023200395f6e1da2cfdecf36ec82284ed33d1958e25fd4d1169da8",
+        "revision": "855cdfc"
+      }
+    ],
+    "interpretation_bundle_id": "interp-cwb-122.7-10a-v1",
+    "reference_representation": "When at least two distinct eligible individuals could count the same child, their agreement assigns that child only to the agreed claimant.",
+    "variable_mapping": {
+      "findings": "candidates : List Nat) (choice : Nat) (designation : Option Nat"
+    },
+    "domain": {
+      "inputs": "candidates : List Nat) (choice : Nat) (designation : Option Nat"
+    },
+    "assumptions": [
+      "Supply the otherwise eligible claimants for one child in the year. The restriction feeds the dependant fact used by both the base benefit and the disability supplement.",
+      "The agreement and underlying child and dependant findings are supplied."
+    ],
+    "adapter_id": "calaw-cwb-coordination-adapter",
+    "adapter": {
+      "adapter_id": "calaw-cwb-coordination-adapter",
+      "target_declaration": "CaLaw.Rules.CanadaWorkersBenefit.dependantClaimant",
+      "encode_declaration": "CaLaw.Semantics.CwbCoordination.dependantAgreementReference",
+      "preserves": [
+        "When at least two distinct eligible individuals could count the same child, their agreement assigns that child only to the agreed claimant."
+      ],
+      "omits": [
+        "Supply the otherwise eligible claimants for one child in the year. The restriction feeds the dependant fact used by both the base benefit and the disability supplement.",
+        "The agreement and underlying child and dependant findings are supplied."
+      ],
+      "restriction": "Supply the otherwise eligible claimants for one child in the year. The restriction feeds the dependant fact used by both the base benefit and the disability supplement.",
+      "binder": "candidates : List Nat) (choice : Nat) (designation : Option Nat",
+      "preserved_proposition": "(CaLaw.Rules.CanadaWorkersBenefit.dependantClaimant candidates (some choice) designation = CaLaw.Semantics.CwbCoordination.dependantAgreementReference candidates choice)",
+      "proof_theorem": "CaLaw.Semantics.CwbCoordination.dependantAgreement_eq"
+    },
+    "route": "B",
+    "dependencies": [
+      "interp-cwb-122.7-10a-v1"
+    ],
+    "expected_scope": "When at least two distinct eligible individuals could count the same child, their agreement assigns that child only to the agreed claimant."
+  },
+  {
+    "protocol": "semantica-binding/1",
+    "semantic_id": "calaw-cwb-122.7-10b",
+    "project_id": "lean-canadian-law",
+    "project_revision": "3e5f522a",
+    "lean_module": "CaLaw.Semantics.CwbCoordination",
+    "declaration": "CaLaw.Rules.CanadaWorkersBenefit.dependantClaimant",
+    "sources": [
+      {
+        "source_id": "laws-lois-xml:I-3.3:122.7(10)",
+        "language": "en",
+        "sha256": "fbb1f379b21088bab4fbe45d0e994a2b55a62013be537445f13a1d5f8660ef81",
+        "revision": "855cdfc"
+      },
+      {
+        "source_id": "laws-lois-xml:I-3.3:122.7(10)",
+        "language": "fr",
+        "sha256": "2c3dcec982023200395f6e1da2cfdecf36ec82284ed33d1958e25fd4d1169da8",
+        "revision": "855cdfc"
+      }
+    ],
+    "interpretation_bundle_id": "interp-cwb-122.7-10b-v1",
+    "reference_representation": "When at least two distinct eligible individuals could count the same child and there is no agreement, the Minister’s designation restricts the child to one claimant.",
+    "variable_mapping": {
+      "findings": "candidates : List Nat) (designee : Option Nat"
+    },
+    "domain": {
+      "inputs": "candidates : List Nat) (designee : Option Nat"
+    },
+    "assumptions": [
+      "Supply the otherwise eligible claimants for one child in the year. The restriction feeds the dependant fact used by both the base benefit and the disability supplement.",
+      "The Minister’s designation is supplied when available. A pending designation yields no final selection. The evaluator does not exercise statutory discretion."
+    ],
+    "adapter_id": "calaw-cwb-coordination-adapter",
+    "adapter": {
+      "adapter_id": "calaw-cwb-coordination-adapter",
+      "target_declaration": "CaLaw.Rules.CanadaWorkersBenefit.dependantClaimant",
+      "encode_declaration": "CaLaw.Semantics.CwbCoordination.dependantDesignationReference",
+      "preserves": [
+        "When at least two distinct eligible individuals could count the same child and there is no agreement, the Minister’s designation restricts the child to one claimant."
+      ],
+      "omits": [
+        "Supply the otherwise eligible claimants for one child in the year. The restriction feeds the dependant fact used by both the base benefit and the disability supplement.",
+        "The Minister’s designation is supplied when available. A pending designation yields no final selection. The evaluator does not exercise statutory discretion."
+      ],
+      "restriction": "Supply the otherwise eligible claimants for one child in the year. The restriction feeds the dependant fact used by both the base benefit and the disability supplement.",
+      "binder": "candidates : List Nat) (designee : Option Nat",
+      "preserved_proposition": "(CaLaw.Rules.CanadaWorkersBenefit.dependantClaimant candidates none designee = CaLaw.Semantics.CwbCoordination.dependantDesignationReference candidates designee)",
+      "proof_theorem": "CaLaw.Semantics.CwbCoordination.dependantDesignation_eq"
+    },
+    "route": "B",
+    "dependencies": [
+      "interp-cwb-122.7-10b-v1"
+    ],
+    "expected_scope": "When at least two distinct eligible individuals could count the same child and there is no agreement, the Minister’s designation restricts the child to one claimant."
+  },
+  {
+    "protocol": "semantica-binding/1",
+    "semantic_id": "calaw-cwb-122.7-11a",
+    "project_id": "lean-canadian-law",
+    "project_revision": "3e5f522a",
+    "lean_module": "CaLaw.Semantics.CwbCoordination",
+    "declaration": "CaLaw.Rules.CanadaWorkersBenefit.bankruptcyReferenceYear",
+    "sources": [
+      {
+        "source_id": "laws-lois-xml:I-3.3:122.7(11)",
+        "language": "en",
+        "sha256": "7da0ca3cebff8e6458042fab27d197dd9004ead58d74e5f1b328ba591c27ae5a",
+        "revision": "855cdfc"
+      },
+      {
+        "source_id": "laws-lois-xml:I-3.3:122.7(11)",
+        "language": "fr",
+        "sha256": "97f97aa08bdae9c6a4c044904bab66f6218f66ffa6fb88f93b8b7dc588a2c334",
+        "revision": "855cdfc"
+      }
+    ],
+    "interpretation_bundle_id": "interp-cwb-122.7-11a-v1",
+    "reference_representation": "Within this subdivision the bankruptcy calendar year replaces the ordinary taxation-year reference, except in subsection (11) itself.",
+    "variable_mapping": {
+      "findings": "ordinary : CaLaw.Rules.TaxYear) (bankruptcy : Option Nat) (withinSubsection11 : Bool"
+    },
+    "domain": {
+      "inputs": "ordinary : CaLaw.Rules.TaxYear) (bankruptcy : Option Nat) (withinSubsection11 : Bool"
+    },
+    "assumptions": [
+      "Supply the calendar year of bankruptcy and whether the reference is within subsection (11). The evaluator does not identify bankruptcy or operate outside the subdivision."
+    ],
+    "adapter_id": "calaw-cwb-coordination-adapter",
+    "adapter": {
+      "adapter_id": "calaw-cwb-coordination-adapter",
+      "target_declaration": "CaLaw.Rules.CanadaWorkersBenefit.bankruptcyReferenceYear",
+      "encode_declaration": "CaLaw.Semantics.CwbCoordination.bankruptcyYearReference",
+      "preserves": [
+        "Within this subdivision the bankruptcy calendar year replaces the ordinary taxation-year reference, except in subsection (11) itself."
+      ],
+      "omits": [
+        "Supply the calendar year of bankruptcy and whether the reference is within subsection (11). The evaluator does not identify bankruptcy or operate outside the subdivision."
+      ],
+      "restriction": "Supply the calendar year of bankruptcy and whether the reference is within subsection (11). The evaluator does not identify bankruptcy or operate outside the subdivision.",
+      "binder": "ordinary : CaLaw.Rules.TaxYear) (bankruptcy : Option Nat) (withinSubsection11 : Bool",
+      "preserved_proposition": "(CaLaw.Rules.CanadaWorkersBenefit.bankruptcyReferenceYear ordinary bankruptcy withinSubsection11 = CaLaw.Semantics.CwbCoordination.bankruptcyYearReference ordinary bankruptcy withinSubsection11)",
+      "proof_theorem": "CaLaw.Semantics.CwbCoordination.bankruptcyYear_eq"
+    },
+    "route": "B",
+    "dependencies": [
+      "interp-cwb-122.7-11a-v1"
+    ],
+    "expected_scope": "Within this subdivision the bankruptcy calendar year replaces the ordinary taxation-year reference, except in subsection (11) itself."
+  },
+  {
+    "protocol": "semantica-binding/1",
+    "semantic_id": "calaw-cwb-122.7-11b",
+    "project_id": "lean-canadian-law",
+    "project_revision": "3e5f522a",
+    "lean_module": "CaLaw.Semantics.CwbCoordination",
+    "declaration": "CaLaw.Rules.CanadaWorkersBenefit.bankruptcyIncomeTotals",
+    "sources": [
+      {
+        "source_id": "laws-lois-xml:I-3.3:122.7(11)",
+        "language": "en",
+        "sha256": "7da0ca3cebff8e6458042fab27d197dd9004ead58d74e5f1b328ba591c27ae5a",
+        "revision": "855cdfc"
+      },
+      {
+        "source_id": "laws-lois-xml:I-3.3:122.7(11)",
+        "language": "fr",
+        "sha256": "97f97aa08bdae9c6a4c044904bab66f6218f66ffa6fb88f93b8b7dc588a2c334",
+        "revision": "855cdfc"
+      }
+    ],
+    "interpretation_bundle_id": "interp-cwb-122.7-11b-v1",
+    "reference_representation": "For the December 31 period, include the January 1 period’s working income and adjusted net income in their respective totals where subsection (11) applies.",
+    "variable_mapping": {
+      "findings": "yearEnd : CaLaw.Rules.CanadaWorkersBenefit.CwbIncomeTotals) (january : Option CaLaw.Rules.CanadaWorkersBenefit.CwbIncomeTotals"
+    },
+    "domain": {
+      "inputs": "yearEnd : CaLaw.Rules.CanadaWorkersBenefit.CwbIncomeTotals) (january : Option CaLaw.Rules.CanadaWorkersBenefit.CwbIncomeTotals"
+    },
+    "assumptions": [
+      "Supply the applicable periods and both income components with positive denominators. No other income computations or bankruptcy circumstances are derived."
+    ],
+    "adapter_id": "calaw-cwb-coordination-adapter",
+    "adapter": {
+      "adapter_id": "calaw-cwb-coordination-adapter",
+      "target_declaration": "CaLaw.Rules.CanadaWorkersBenefit.bankruptcyIncomeTotals",
+      "encode_declaration": "CaLaw.Semantics.CwbCoordination.bankruptcyIncomeReference",
+      "preserves": [
+        "For the December 31 period, include the January 1 period’s working income and adjusted net income in their respective totals where subsection (11) applies."
+      ],
+      "omits": [
+        "Supply the applicable periods and both income components with positive denominators. No other income computations or bankruptcy circumstances are derived."
+      ],
+      "restriction": "Supply the applicable periods and both income components with positive denominators. No other income computations or bankruptcy circumstances are derived.",
+      "binder": "yearEnd : CaLaw.Rules.CanadaWorkersBenefit.CwbIncomeTotals) (january : Option CaLaw.Rules.CanadaWorkersBenefit.CwbIncomeTotals",
+      "preserved_proposition": "(CaLaw.Rules.CanadaWorkersBenefit.bankruptcyIncomeTotals yearEnd january = CaLaw.Semantics.CwbCoordination.bankruptcyIncomeReference yearEnd january)",
+      "proof_theorem": "CaLaw.Semantics.CwbCoordination.bankruptcyIncome_eq"
+    },
+    "route": "B",
+    "dependencies": [
+      "interp-cwb-122.7-11b-v1"
+    ],
+    "expected_scope": "For the December 31 period, include the January 1 period’s working income and adjusted net income in their respective totals where subsection (11) applies."
   }
 ]
