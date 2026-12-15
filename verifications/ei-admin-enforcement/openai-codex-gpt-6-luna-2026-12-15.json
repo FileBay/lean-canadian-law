@@ -64,16 +64,46 @@
         "overrides:contestable": 2
       },
       "gapCalls": [
-        "126(1): bilingual wording of evasion criterion",
-        "126(2): proceedings-equivalence omission",
-        "126(3): actor/kind imply Commission power absent from text",
-        "126(5): which Part’s liability remains underspecified",
-        "126(6), 126(7): kind classification contestable",
-        "126(12), 126(13): warrant/order predicates or scope omitted",
-        "126(16): whose compliance criterion",
-        "126(18): material EN/FR review trigger divergence",
-        "126(20): copy/evidentiary norm compressed; kind classification",
-        "126(21): prohibition and affirmative duty combined under one kind"
+        {
+          "what": "Definitions and status rules for amounts/liable persons under Employment Insurance Act Parts I, II and VII.1 and Act s. 2.",
+          "where": "Employment Insurance Act s. 2 and Parts I, II and VII.1.",
+          "ruleFields": "EI-126-1, EI-126-4, EI-126-5 statement/conditions; EI-138 actor/conditions."
+        },
+        {
+          "what": "Special warrant issuance, payee and return requirements.",
+          "where": "Employment Insurance Act s. 44.",
+          "ruleFields": "EI-135-1 statement."
+        },
+        {
+          "what": "Earnings period and claim-period specification for the s. 135(1)(b.1) offence.",
+          "where": "Employment Insurance Regulations, provision(s) prescribing the period.",
+          "ruleFields": "EI-135-1 statement/conditions."
+        },
+        {
+          "what": "Benefit reduction calculation and the content of the anti-duplication penalty regime.",
+          "where": "Employment Insurance Act s. 19(3).",
+          "ruleFields": "EI-135-3 statement/amounts."
+        },
+        {
+          "what": "Administrative penalty regimes that bar prosecution.",
+          "where": "Employment Insurance Act ss. 38, 39 and 65.1.",
+          "ruleFields": "EI-135-2 statement/conditions/overrides."
+        },
+        {
+          "what": "Insurability, earnings and appeal decision procedures incorporated by cross-reference.",
+          "where": "Employment Insurance Act ss. 90, 91 and 103.",
+          "ruleFields": "EI-131-1, EI-131-2 statement/conditions."
+        },
+        {
+          "what": "Review or appeal procedure qualifying the conclusiveness of a Commission decision.",
+          "where": "Federal Courts Act.",
+          "ruleFields": "EI-132-3 statement/overrides."
+        },
+        {
+          "what": "Assignment rules and meaning of a Social Insurance Number assigned under another Act of Parliament.",
+          "where": "The applicable federal Social Insurance Number legislation.",
+          "ruleFields": "EI-138 statement/conditions."
+        }
       ],
       "escalations": [
         {
@@ -124,6 +154,48 @@
       "Earlier registry summary recorded unresolved EN/FR differences at EI-126-1(a), EI-126-18 and EI-126-13. This run independently agrees the differences at EI-126-1 and EI-126-18 remain unresolved and finds the EI-126-13 statutory order predicates incomplete; its access/visit divergence also remains for adjudication.",
       "The prior summary records EI-135-1 mens rea and declaration wording fixed. This run agrees those listed points are present but finds other omitted particulars in the same statement: attempted negotiation/payee status, return of the warrant amount, and “act or omission”.",
       "Earlier summary records a minor shared-meaning note for EI-129; this run finds the EN qualified-privilege formulation and the FR express absence-of-bad-faith limit are not safely resolved from the statutory packet alone and marks the statement/conditions wrong pending adjudication."
+    ],
+    "gapCalls": [
+      {
+        "what": "Definitions and status rules for amounts/liable persons under Employment Insurance Act Parts I, II and VII.1 and Act s. 2.",
+        "where": "Employment Insurance Act s. 2 and Parts I, II and VII.1.",
+        "ruleFields": "EI-126-1, EI-126-4, EI-126-5 statement/conditions; EI-138 actor/conditions."
+      },
+      {
+        "what": "Special warrant issuance, payee and return requirements.",
+        "where": "Employment Insurance Act s. 44.",
+        "ruleFields": "EI-135-1 statement."
+      },
+      {
+        "what": "Earnings period and claim-period specification for the s. 135(1)(b.1) offence.",
+        "where": "Employment Insurance Regulations, provision(s) prescribing the period.",
+        "ruleFields": "EI-135-1 statement/conditions."
+      },
+      {
+        "what": "Benefit reduction calculation and the content of the anti-duplication penalty regime.",
+        "where": "Employment Insurance Act s. 19(3).",
+        "ruleFields": "EI-135-3 statement/amounts."
+      },
+      {
+        "what": "Administrative penalty regimes that bar prosecution.",
+        "where": "Employment Insurance Act ss. 38, 39 and 65.1.",
+        "ruleFields": "EI-135-2 statement/conditions/overrides."
+      },
+      {
+        "what": "Insurability, earnings and appeal decision procedures incorporated by cross-reference.",
+        "where": "Employment Insurance Act ss. 90, 91 and 103.",
+        "ruleFields": "EI-131-1, EI-131-2 statement/conditions."
+      },
+      {
+        "what": "Review or appeal procedure qualifying the conclusiveness of a Commission decision.",
+        "where": "Federal Courts Act.",
+        "ruleFields": "EI-132-3 statement/overrides."
+      },
+      {
+        "what": "Assignment rules and meaning of a Social Insurance Number assigned under another Act of Parliament.",
+        "where": "The applicable federal Social Insurance Number legislation.",
+        "ruleFields": "EI-138 statement/conditions."
+      }
     ]
   },
   "rules": [
@@ -167,7 +239,13 @@
           "reason": "no defined terms relied on requiring internal link."
         }
       },
-      "gapCalls": [],
+      "gapCalls": [
+        {
+          "what": "Definitions and status rules for amounts/liable persons under Employment Insurance Act Parts I, II and VII.1 and Act s. 2.",
+          "where": "Employment Insurance Act s. 2 and Parts I, II and VII.1.",
+          "ruleFields": "EI-126-1, EI-126-4, EI-126-5 statement/conditions; EI-138 actor/conditions."
+        }
+      ],
       "escalations": [
         {
           "question": "Does the English “avoid payment” and French “avoid payment of contributions” have a shared scope for all amounts collectible under this subsection?",
@@ -1481,7 +1559,13 @@
           "reason": "No definition links are encoded in this rule."
         }
       },
-      "gapCalls": [],
+      "gapCalls": [
+        {
+          "what": "Insurability, earnings and appeal decision procedures incorporated by cross-reference.",
+          "where": "Employment Insurance Act ss. 90, 91 and 103.",
+          "ruleFields": "EI-131-1, EI-131-2 statement/conditions."
+        }
+      ],
       "escalations": [],
       "guidanceNotes": [
         "Expand quote to include the operative referral/defer and resume requirements represented in the statement."
@@ -1703,7 +1787,12 @@
         }
       },
       "gapCalls": [
-        "The rule does not encode the content of the Federal Courts Act qualification."
+        "The rule does not encode the content of the Federal Courts Act qualification.",
+        {
+          "what": "Review or appeal procedure qualifying the conclusiveness of a Commission decision.",
+          "where": "Federal Courts Act.",
+          "ruleFields": "EI-132-3 statement/overrides."
+        }
       ],
       "escalations": [
         "Confirm the desired edge target convention for an external statutory qualification to conclusive effect."
@@ -2032,7 +2121,18 @@
           "reason": "No definition links are encoded for this rule."
         }
       },
-      "gapCalls": [],
+      "gapCalls": [
+        {
+          "what": "Special warrant issuance, payee and return requirements.",
+          "where": "Employment Insurance Act s. 44.",
+          "ruleFields": "EI-135-1 statement."
+        },
+        {
+          "what": "Earnings period and claim-period specification for the s. 135(1)(b.1) offence.",
+          "where": "Employment Insurance Regulations, provision(s) prescribing the period.",
+          "ruleFields": "EI-135-1 statement/conditions."
+        }
+      ],
       "escalations": [],
       "guidanceNotes": [],
       "notChecked": [
@@ -2091,7 +2191,13 @@
           "reason": "No definition links are encoded for this rule."
         }
       },
-      "gapCalls": [],
+      "gapCalls": [
+        {
+          "what": "Administrative penalty regimes that bar prosecution.",
+          "where": "Employment Insurance Act ss. 38, 39 and 65.1.",
+          "ruleFields": "EI-135-2 statement/conditions/overrides."
+        }
+      ],
       "escalations": [
         "Review whether the edge vocabulary has a procedural-bar relation; if not, remove the exception edge rather than treating s. 135(2) as an exception to s. 135(1)."
       ],
@@ -2151,7 +2257,13 @@
           "reason": "No definition links are encoded for this rule."
         }
       },
-      "gapCalls": [],
+      "gapCalls": [
+        {
+          "what": "Benefit reduction calculation and the content of the anti-duplication penalty regime.",
+          "where": "Employment Insurance Act s. 19(3).",
+          "ruleFields": "EI-135-3 statement/amounts."
+        }
+      ],
       "escalations": [],
       "guidanceNotes": [],
       "notChecked": [
@@ -2355,7 +2467,13 @@
           "reason": "No definition links are encoded for this rule."
         }
       },
-      "gapCalls": [],
+      "gapCalls": [
+        {
+          "what": "Assignment rules and meaning of a Social Insurance Number assigned under another Act of Parliament.",
+          "where": "The applicable federal Social Insurance Number legislation.",
+          "ruleFields": "EI-138 statement/conditions."
+        }
+      ],
       "escalations": [
         {
           "question": "Does the French text’s unqualified reference to every self-employed person share the English Part VII.1 scope limitation?",

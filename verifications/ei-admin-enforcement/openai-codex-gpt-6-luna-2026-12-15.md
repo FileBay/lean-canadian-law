@@ -30,6 +30,10 @@ The principal findings are: s. 126(12) does not preserve the reasonable-grounds 
 
 All `wrong` and `contestable` field verdicts have exact English or French statutory anchors in the raw JSON. Bilingual escalations address ss. 126(1)(a), 126(13), 126(18), 129 and 138.
 
+## Gap calls
+
+The packet records eight external gaps: EIA s. 2 and Parts I, II and VII.1 definitions/status rules; s. 44 special-warrant requirements; the regulations prescribing the s. 135(1)(b.1) period; s. 19(3) benefit reductions; ss. 38, 39 and 65.1 penalty regimes; ss. 90, 91 and 103 appeal/decision procedures; the Federal Courts Act review route; and the federal legislation assigning Social Insurance Numbers. Affected rules and fields are listed in the raw verdict JSON.
+
 ## Prior registry run
 
 The only prior run recorded on `upstream/main` is the same-family Gemini bilingual second reading. I did not inspect its raw verdict file. Its registry summary says four findings were fixed before commit and records unresolved bilingual differences at ss. 126(1)(a), 126(13), and 126(18). This run independently agrees that ss. 126(1)(a) and 126(18) remain unresolved; it also finds omitted statutory predicates in s. 126(13). The prior summary's resolved calls for s. 126(12) and s. 126(20) conflict with this run's field readings. The prior summary says the s. 135(1) mens rea/declaration wording was restored; this run agrees those phrases appear but finds other offence particulars omitted. The s. 129 privilege wording receives a stronger unresolved bilingual finding here than the earlier summary's shared-meaning note.
