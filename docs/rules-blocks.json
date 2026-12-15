@@ -4832,6 +4832,26 @@
           "scope": "36 fields across six affected records (targeted reading), combined with retained historical assessments over the block's 494 records",
           "sourceVersion": "Excise Tax Act (E-15), pinned bilingual Justice Canada source 855cdfc65207a6906c414e09a77d7f93267c5356, as recorded in PR #168; rules JSON SHA-256 e6e2dacda3c5c73e1b99df303d5ca4a8ae1290dd51c24193c894f95a8f9058e2",
           "who": "targeted independent reading recorded in PR #168; the reader is not named in the PR record and no reader model family is recorded, so the reading is filed as a second reading and no cross-family label stands. The PR author (@tdonadei) combined the reading's decisions with retained historical assessments in the crosswalk the PR body reports."
+        },
+        {
+          "layer": "adversarial",
+          "who": "lawyer agent, Layer 5 adversarial and bilingual EN/FR parity attempt: OpenAI Codex (GPT-6 Luna)",
+          "date": "2026-12-15",
+          "sourceVersion": "Registry pin: Excise Tax Act (E-15), Justice Canada snapshot 855cdfc65207a6906c414e09a77d7f93267c5356, consolidation 2026-10-29; checked-out XML submodule 37bd482b1bbcff2da542853f6b14c7cf5b6f836f (mismatch; run stopped)",
+          "scope": "Intended: all 494 rules, all eight fields, English and French, error patterns 1-91. Actual: no rule fields judged; run blocked at source-pin and mechanical pre-pass.",
+          "found": "Blocked, not a substantive verdict. check_golden.py and check_counts.py pass; accounting.py reports 763 unadjudicated flags; comparators.py reports 72 unadjudicated flags across 102 formula rules. Boundary suite queued on a global Lake slot held by another worktree and stopped; full lake build not run. No rule-level verdicts, bilingual conclusions, defects, gaps, or escalations are asserted.",
+          "notChecked": [
+            "source-pinned packet unavailable: checked-out XML commit differs from registry pin",
+            "all rule fields and patterns 1-91",
+            "French statutory judgment (comparator scanner read both XML files)",
+            "case law",
+            "guidance divergence",
+            "provisions outside the closure",
+            "versions after the pinned date",
+            "boundary suite",
+            "full lake build"
+          ],
+          "artifact": "verifications/eta-rebates/openai-codex-gpt-6-luna-2026-12-15.json and verifications/eta-rebates/openai-codex-gpt-6-luna-2026-12-15.md"
         }
       ],
       "dependsOn": []
