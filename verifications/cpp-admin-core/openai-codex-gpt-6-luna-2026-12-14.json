@@ -51,8 +51,8 @@
           "draftValue": "the Act"
         },
         "statement": {
-          "verdict": "ok",
-          "reason": "Tracks the enumerated benefit portions and contributions. “Referred to” paraphrases English “that are referred to”; French “visées” confirms the meaning. Cross-block references are expressly named as used by reference.",
+          "verdict": "wrong",
+          "reason": "The definition text is otherwise represented, but the statement omits its express Part III scope. EN: “The following definitions apply in this Part.” FR: “Les définitions qui suivent s’appliquent à la présente partie.”",
           "draftValue": "Definition, additional Canada Pension Plan: the part of the Canada Pension Plan relating to the portions of benefits referred to in paragraphs 46(1)(b) and (c), subparagraphs 56(1)(b)(ii) and (iii), clauses 58(1)(a)(ii)(B) and (C) and (a.1)(ii)(B) and (C), subparagraphs 58(1)(b)(ii) and (iii) and subsections 59.1(3) and (5), and all contributions in respect of those portions of benefits. The benefit provisions named are encoded in the cpp-retirement, cpp-disability, cpp-survivor-death and cpp-post-retirement-sharing blocks, used here by reference."
         },
         "conditions": {
@@ -133,8 +133,8 @@
           "draftValue": "the Act"
         },
         "statement": {
-          "verdict": "ok",
-          "reason": "Accurately states benefits and contributions under the Act, excluding portions included in the additional plan; this accords with both official texts.",
+          "verdict": "wrong",
+          "reason": "The definition text is otherwise represented, but the statement omits its express Part III scope. EN: “The following definitions apply in this Part.” FR: “Les définitions qui suivent s’appliquent à la présente partie.”",
           "draftValue": "Definition, base Canada Pension Plan: the part of the Canada Pension Plan relating to benefits and contributions under this Act, other than the portions of those benefits and contributions that are included in the additional Canada Pension Plan."
         },
         "conditions": {
@@ -219,8 +219,8 @@
           "draftValue": "the Act"
         },
         "statement": {
-          "verdict": "ok",
-          "reason": "Correctly identifies the Canada Pension Plan Investment Board and its establishment under s. 3 of its Act; the outside Act is expressly named as a gap.",
+          "verdict": "wrong",
+          "reason": "The definition text is otherwise represented, but the statement omits its express Part III scope. EN: “The following definitions apply in this Part.” FR: “Les définitions qui suivent s’appliquent à la présente partie.”",
           "draftValue": "Definition, Investment Board: the Canada Pension Plan Investment Board established by section 3 of the Canada Pension Plan Investment Board Act (that Act is a named gap, not encoded in any block)."
         },
         "conditions": {
@@ -899,8 +899,8 @@
           "draftValue": "Statement of earnings and reconsideration: subject to the provisions of any agreement entered into under s. 105, every contributor may require the Minister, by application made in the prescribed manner, to furnish or make available a statement of the unadjusted pensionable earnings shown to the contributor's account in the Record of Earnings, and a contributor who is not satisfied with the statement may request that it be reconsidered by the Minister (prose conditions marked debt)."
         },
         "conditions": {
-          "verdict": "ok",
-          "reason": "Prescribed-manner application requirement is stated; s. 105 qualification is separately recorded as override.",
+          "verdict": "missing",
+          "reason": "The conditions field lists only the application manner and omits the dissatisfaction trigger for reconsideration. EN: “if a contributor is not satisfied with the statement”; FR: “S’il n’est pas satisfait de ce relevé”. The statement includes the trigger, but conditions is empty of it.",
           "draftValue": [
             "Application is made in the prescribed manner"
           ]
@@ -1070,7 +1070,7 @@
       "fields": {
         "kind": {
           "verdict": "contestable",
-          "reason": "The rule establishes conclusive presumed accuracy and a bar on challenge. Saving may represent preservation of entry status, though ensure it captures this operative conclusiveness under the rule-shape convention. Evidence: “shall be conclusively presumed to be accurate and may not be called into question after four years.”",
+          "reason": "The provision establishes a conclusive presumption and bars later challenges. EN: “shall be conclusively presumed to be accurate and may not be called into question”; FR: “il existe une présomption irréfragable que toute inscription ... est exacte et ne peut être contestée”. Whether saving is the best kind remains contestable under the rule-shape convention.",
           "draftValue": "saving"
         },
         "actor": {
@@ -1190,7 +1190,7 @@
         },
         "conditions": {
           "verdict": "contestable",
-          "reason": "Shortfall condition is necessary but omits the alternative bases that qualify action: information from listed sources after the time in (1), or any other reason. State them in condition or statement. Evidence: EN “from information … after the time specified in subsection (1)” or “for any other reason.”",
+          "reason": "The shortfall condition is stated, but the statutory qualifying information sources and the alternative reason are not captured in conditions. EN: “from information furnished by or obtained from the records of an employer or a former employer”; “or for any other reason”.",
           "draftValue": [
             "It appears to the Minister that the unadjusted pensionable earnings shown to the contributor's account are less than the amount that should be shown"
           ]
@@ -2006,8 +2006,8 @@
           "draftValue": "Employee to provide the number: every employee who is required under s. 98(5) to inform the employer of their Social Insurance Number shall do so within 30 days after the day on which they are required to do so by the employer."
         },
         "conditions": {
-          "verdict": "ok",
-          "reason": "Empty list is acceptable because subsection (5) requirement is built into the actor and operative statement.",
+          "verdict": "missing",
+          "reason": "The conditions field is empty although the duty applies only to an employee required under subsection (5). EN: “Every employee who is required under subsection (5)”; FR: “Tout employé tenu par le paragraphe (5)”. The statement includes this qualification, but conditions does not.",
           "draftValue": []
         },
         "amounts": {
@@ -2827,7 +2827,7 @@
         },
         "overrides": {
           "verdict": "contestable",
-          "reason": "As an applicationGate the five-year limitation gates prosecution of offences but names no target edge; as a standalone limitation it can reasonably remain edge-free. EN “A prosecution for an offence under this Act … within … five years”; FR “Les poursuites visant une infraction à la présente loi se prescrivent par cinq ans.” Evidence: EN “A prosecution for an offence under this Act … five years”; FR “Les poursuites visant une infraction à la présente loi se prescrivent par cinq ans.”",
+          "reason": "As an applicationGate the five-year limit gates prosecutions but no target edge is recorded; as a standalone limitation it can reasonably remain edge-free. EN: “A prosecution for an offence under this Act may be commenced at any time within, but not later than, five years”; FR: “Les poursuites visant une infraction ... se prescrivent par cinq ans”.",
           "draftValue": []
         },
         "defLinks": {
@@ -3396,8 +3396,8 @@
           "draftValue": "permission"
         },
         "actor": {
-          "verdict": "ok",
-          "reason": "‘A public officer’ omits that the provision distinguishes public officers of four source institutions and public officers of specified recipient institutions. Statement contains the lists; actor should identify the source officer or otherwise name the role precisely.",
+          "verdict": "contestable",
+          "reason": "The actor is recorded only as “a public officer”, while the enacted permission identifies source officers of specified institutions. EN: “obtained by a public officer of the Canada Revenue Agency, the Department of Finance, the Department of Public Works and Government Services or the Department of Citizenship and Immigration”; FR likewise limits the source officer to listed institutions. The statement carries the list, but the actor field omits that statutory scope.",
           "draftValue": "a public officer"
         },
         "statement": {
@@ -3496,8 +3496,8 @@
           "draftValue": "Secondary release of information: information obtained under s. 104.1 shall not be made available to any other person or body unless the information is made available only for the same purpose and on any conditions that the Minister may specify."
         },
         "conditions": {
-          "verdict": "ok",
-          "reason": "The statement carries the full disclosure restriction; the empty conditions list does not omit it from the rule. EN “only for the same purpose and on any conditions that the Minister may specify”; FR “qu’aux mêmes fins et conformément aux conditions que le ministre peut fixer.”",
+          "verdict": "missing",
+          "reason": "The conditions field is empty although secondary disclosure is allowed only for the same purpose and subject to any Minister-specified conditions. EN: “only for the same purpose and on any conditions that the Minister may specify”; FR: “aux mêmes fins et conformément aux conditions que le ministre peut fixer”.",
           "draftValue": []
         },
         "overrides": {
@@ -3772,8 +3772,8 @@
           "draftValue": "Acceptance of oaths: for the purposes of the administration of Part I or its regulations, a person described in paragraph 106(1)(a), and for the purposes of the administration of this Part or Part II or their regulations, a person described in paragraph 106(1)(b), may accept any oath administered or affidavit, declaration or solemn affirmation given by an officer or employee of a specified federal or provincial department who has all the powers of a commissioner for taking affidavits."
         },
         "conditions": {
-          "verdict": "ok",
-          "reason": "The statement already states the two purpose pairings with subsection (1)(a)/(b); the conditions field need not duplicate those same limits. EN “for the purposes of the administration of (a) Part I … or (b) this Part or Part II”; FR “dans le cadre de l’application … de la partie I … de la présente partie ou de la partie II.”",
+          "verdict": "missing",
+          "reason": "The conditions field is empty although acceptance authority is limited to the purposes and persons assigned to each Part. EN: “For the purposes of the administration of (a) Part I ... or (b) this Part or Part II”; FR: “Pour l’application (a) de la partie I ... ou (b) de la présente partie ou de la partie II”.",
           "draftValue": []
         },
         "overrides": {
@@ -4612,9 +4612,15 @@
       "CPP-98-4 kind: this run marks the combined mandatory number assignment and discretionary card issuance contestable; Gemini Neon marked kind ok.",
       "CPP-104-ADMIN bilingual meaning: both runs note the English/French list difference; Gemini Neon resolves the shared meaning as all four functional elements and the encoding as matching, which this run also accepts.",
       "CPP-106-1 statement: this run finds the commissioner-power scope needs to be stated; Gemini Neon marked statement ok.",
-      "CPP-107p1 kind/statement: this run escalates the English mandatory disposal/French permissive treatment; Gemini Neon resolves the common meaning as a power and marked the fields ok."
+      "CPP-107p1 kind/statement: this run escalates the English mandatory disposal/French permissive treatment; Gemini Neon resolves the common meaning as a power and marked the fields ok.",
+      "CPP-91-ADD, CPP-91-BASE and CPP-91-IB statement: this run finds the shared “definitions apply in this Part” scope omitted; Gemini marked statements ok.",
+      "CPP-96-1 conditions: this run finds the “if a contributor is not satisfied” trigger absent from conditions; Gemini marked conditions ok.",
+      "CPP-98-6 conditions: this run finds the subsection (5) employee qualification absent from conditions; Gemini marked conditions ok.",
+      "CPP-104p1-1 actor: this run finds the generic “a public officer” actor omits the listed source-institution scope; Gemini marked actor ok (both runs find the missing override).",
+      "CPP-104p1-2 conditions: this run finds the same-purpose and Minister-specified-conditions limits absent from conditions; Gemini marked conditions ok.",
+      "CPP-106-2 conditions: this run finds the Part-specific purpose and person limits absent from conditions; Gemini marked conditions ok (Gemini separately finds the surplus administration defLink)."
     ],
-    "summary": "Compare independently after blind judgments. Shared findings include missing overrides at CPP-92-3, CPP-104p1-1 and CPP-106-1; surplus defLinks at CPP-106-1 and CPP-106-2; bilingual shared-meaning reviews at CPP-97-2, CPP-103-1, CPP-104-ADMIN, CPP-104p1-2 and CPP-106-1/2. New additional override finding: CPP-97-1 exception edge. This pass additionally finds CPP-103-3 deeming edge.",
+    "summary": "Compare independently after blind judgments. Shared findings include missing overrides at CPP-92-3, CPP-104p1-1 and CPP-106-1; surplus defLinks at CPP-106-1 and CPP-106-2; bilingual shared-meaning reviews at CPP-97-2, CPP-103-1, CPP-104-ADMIN, CPP-104p1-2 and CPP-106-1/2. New additional override finding: CPP-97-1 exception edge. This pass additionally finds CPP-103-3 deeming edge. This run also identifies Part-scope omissions in three s. 91 definitions, and missing conditions in ss. 96(1), 98(6), 104.1(2) and 106(2); Gemini marked those fields ok. It flags the general actor in s. 104.1(1) as contestable; Gemini marked it ok.",
     "earlierNotCheckedCovered": "Gemini Neon checked all 47 rules bilingually; no earlier not-checked items were recorded in its raw file.",
     "agreements": [
       "Missing override edges in CPP-92-3, CPP-103-3 and CPP-104p1-1; external-law subjectTo edge in CPP-106-1.",
@@ -4624,13 +4630,16 @@
   },
   "aggregate": {
     "fieldVerdicts": {
-      "ok": 350,
-      "wrong": 13,
-      "contestable": 9,
-      "missing": 4
+      "ok": 342,
+      "wrong": 16,
+      "contestable": 10,
+      "missing": 8
     },
-    "rulesAllOk": 31,
+    "rulesAllOk": 26,
     "findingRules": [
+      "CPP-91-ADD",
+      "CPP-91-BASE",
+      "CPP-91-IB",
       "CPP-92-3",
       "CPP-96-1",
       "CPP-96-2",
@@ -4638,9 +4647,11 @@
       "CPP-97-2",
       "CPP-97-4",
       "CPP-98-4",
+      "CPP-98-6",
       "CPP-103-1",
       "CPP-103-3",
       "CPP-104p1-1",
+      "CPP-104p1-2",
       "CPP-106-1",
       "CPP-106-2",
       "CPP-107-1",
