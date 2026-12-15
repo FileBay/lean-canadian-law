@@ -213,12 +213,12 @@ def r_CPP_113_1_11_07 : Rule :=
     sectionLabel := "113.1",
     kind := .definition,
     actor := "the Act",
-    statement := "Insufficient-rate 1st case: if neither A nor D exceeds 4.95% and A > D, the employee/employer contribution rate for each year after October 1 is A + C.",
-    conditions := ["Neither A nor D is greater than 4.95%", "A is greater than D"],
+    statement := "Insufficient-rate 1st case: if neither A nor D exceeds 4.75% and A > D, the employee/employer contribution rate for each year after October 1 is A + C.",
+    conditions := ["Neither A nor D is greater than 4.75%", "A is greater than D"],
     overrides := [],
-    quote := "If neither A nor D is greater than 4.95% and A is greater than D, the contribution rate for employees and employers for each year after the October 1 date referred to in subsection (11.05) is A plus C.",
+    quote := "If neither A nor D is greater than 4.75% and A is greater than D, the contribution rate for employees and employers for each year after the October 1 date referred to in subsection (11.05) is A plus C.",
     formula := some (.add (.var "rateA") (.var "rateC")),
-    amounts := [("base rate threshold, %", ⟨495, 10000⟩)],
+    amounts := [("base rate threshold, %", ⟨475, 10000⟩)],
     defLinks := ["CPP-113.1-11.06"] }
 
 def r_CPP_113_1_11_08 : Rule :=
@@ -227,12 +227,12 @@ def r_CPP_113_1_11_08 : Rule :=
     sectionLabel := "113.1",
     kind := .definition,
     actor := "the Act",
-    statement := "Insufficient-rate 2nd case: if A > 4.95%, D <= 4.95%, and 1/2(A - D) <= 0.1%, the employee/employer rate for each year after October 1 is 4.95% + 1/2(A - 4.95%) + C.",
-    conditions := ["A is greater than 4.95%", "D is less than or equal to 4.95%", "1/2(A - D) is less than or equal to 0.1%"],
+    statement := "Insufficient-rate 2nd case: if A > 4.75%, D <= 4.75%, and 1/2(A - D) <= 0.1%, the employee/employer rate for each year after October 1 is 4.75% + 1/2(A - 4.75%) + C.",
+    conditions := ["A is greater than 4.75%", "D is less than or equal to 4.75%", "1/2(A - D) is less than or equal to 0.1%"],
     overrides := [],
-    quote := "If A is greater than 4.95%, D is less than or equal to 4.95% and the percentage determined by the formula 1/2(A - D) is less than or equal to 0.1%, then the contribution rate for employees and employers for each year after the October 1 date referred to in subsection (11.05) is the rate determined by the formula 4.95% + 1/2(A - 4.95%) + C",
-    formula := some (.add (.add (.lit ⟨495, 10000⟩) (.rate ⟨1, 2⟩ (.sub (.var "rateA") (.lit ⟨495, 10000⟩)))) (.var "rateC")),
-    amounts := [("base rate threshold, %", ⟨495, 10000⟩), ("half-gap step limit, %", ⟨1, 1000⟩), ("phase-in fraction, fraction", ⟨1, 2⟩)],
+    quote := "If A is greater than 4.75%, D is less than or equal to 4.75% and the percentage determined by the formula 1 ÷ 2(A − D) is less than or equal to 0.1%, then the contribution rate for employees and employers for each year after the October 1 date referred to in subsection (11.05) is the rate determined by the formula 4.75% + 1 ÷ 2(A − 4.75%) + C",
+    formula := some (.add (.add (.lit ⟨475, 10000⟩) (.rate ⟨1, 2⟩ (.sub (.var "rateA") (.lit ⟨475, 10000⟩)))) (.var "rateC")),
+    amounts := [("base rate threshold, %", ⟨475, 10000⟩), ("half-gap step limit, %", ⟨1, 1000⟩), ("phase-in fraction, fraction", ⟨1, 2⟩)],
     defLinks := ["CPP-113.1-11.06"] }
 
 def r_CPP_113_1_11_09_A : Rule :=
@@ -241,12 +241,12 @@ def r_CPP_113_1_11_09_A : Rule :=
     sectionLabel := "113.1",
     kind := .definition,
     actor := "the Act",
-    statement := "Insufficient-rate 3rd case (year 1): if A > 4.95%, D <= 4.95%, and 1/2(A - D) > 0.1%, the employee/employer rate for the first year after October 1 is 4.95% + 1/6(A - 4.95%) + C.",
-    conditions := ["A is greater than 4.95%", "D is less than or equal to 4.95%", "1/2(A - D) is greater than 0.1%", "First year after the October 1 date"],
+    statement := "Insufficient-rate 3rd case (year 1): if A > 4.75%, D <= 4.75%, and 1/2(A - D) > 0.1%, the employee/employer rate for the first year after October 1 is 4.75% + 1/6(A - 4.75%) + C.",
+    conditions := ["A is greater than 4.75%", "D is less than or equal to 4.75%", "1/2(A - D) is greater than 0.1%", "First year after the October 1 date"],
     overrides := [],
-    quote := "If A is greater than 4.95%, D is less than or equal to 4.95% and the percentage determined by the formula 1/2(A - D) is greater than 0.1%, then the contribution rate for employees and employers is (a) for the first year after the October 1 date referred to in subsection (11.05), the rate determined by the formula 4.95% + 1/6(A - 4.95%) + C",
-    formula := some (.add (.add (.lit ⟨495, 10000⟩) (.rate ⟨1, 6⟩ (.sub (.var "rateA") (.lit ⟨495, 10000⟩)))) (.var "rateC")),
-    amounts := [("base rate threshold, %", ⟨495, 10000⟩), ("half-gap step threshold, %", ⟨1, 1000⟩), ("year 1 phase-in fraction, fraction", ⟨1, 6⟩)],
+    quote := "If A is greater than 4.75%, D is less than or equal to 4.75% and the percentage determined by the formula 1 ÷ 2(A − D) is greater than 0.1%, then the contribution rate for employees and employers is (a) for the first year after the October 1 date referred to in subsection (11.05), the rate determined by the formula 4.75% + 1 ÷ 6(A − 4.75%) + C",
+    formula := some (.add (.add (.lit ⟨475, 10000⟩) (.rate ⟨1, 6⟩ (.sub (.var "rateA") (.lit ⟨475, 10000⟩)))) (.var "rateC")),
+    amounts := [("base rate threshold, %", ⟨475, 10000⟩), ("half-gap step threshold, %", ⟨1, 1000⟩), ("year 1 phase-in fraction, fraction", ⟨1, 6⟩)],
     defLinks := ["CPP-113.1-11.06"] }
 
 def r_CPP_113_1_11_09_B : Rule :=
@@ -255,12 +255,12 @@ def r_CPP_113_1_11_09_B : Rule :=
     sectionLabel := "113.1",
     kind := .definition,
     actor := "the Act",
-    statement := "Insufficient-rate 3rd case (year 2): if A > 4.95%, D <= 4.95%, and 1/2(A - D) > 0.1%, the employee/employer rate for the second year after October 1 is 4.95% + 1/3(A - 4.95%) + C.",
-    conditions := ["A is greater than 4.95%", "D is less than or equal to 4.95%", "1/2(A - D) is greater than 0.1%", "Second year after the October 1 date"],
+    statement := "Insufficient-rate 3rd case (year 2): if A > 4.75%, D <= 4.75%, and 1/2(A - D) > 0.1%, the employee/employer rate for the second year after October 1 is 4.75% + 1/3(A - 4.75%) + C.",
+    conditions := ["A is greater than 4.75%", "D is less than or equal to 4.75%", "1/2(A - D) is greater than 0.1%", "Second year after the October 1 date"],
     overrides := [],
-    quote := "(b) for the next year, the rate determined by the formula 4.95% + 1/3(A - 4.95%) + C",
-    formula := some (.add (.add (.lit ⟨495, 10000⟩) (.rate ⟨1, 3⟩ (.sub (.var "rateA") (.lit ⟨495, 10000⟩)))) (.var "rateC")),
-    amounts := [("base rate threshold, %", ⟨495, 10000⟩), ("half-gap step threshold, %", ⟨1, 1000⟩), ("year 2 phase-in fraction, fraction", ⟨1, 3⟩)],
+    quote := "(b) for the next year, the rate determined by the formula 4.75% + 1 ÷ 3(A − 4.75%) + C",
+    formula := some (.add (.add (.lit ⟨475, 10000⟩) (.rate ⟨1, 3⟩ (.sub (.var "rateA") (.lit ⟨475, 10000⟩)))) (.var "rateC")),
+    amounts := [("base rate threshold, %", ⟨475, 10000⟩), ("half-gap step threshold, %", ⟨1, 1000⟩), ("year 2 phase-in fraction, fraction", ⟨1, 3⟩)],
     defLinks := ["CPP-113.1-11.06"] }
 
 def r_CPP_113_1_11_09_C : Rule :=
@@ -269,12 +269,12 @@ def r_CPP_113_1_11_09_C : Rule :=
     sectionLabel := "113.1",
     kind := .definition,
     actor := "the Act",
-    statement := "Insufficient-rate 3rd case (subsequent years): if A > 4.95%, D <= 4.95%, and 1/2(A - D) > 0.1%, the employee/employer rate for each subsequent year is 4.95% + 1/2(A - 4.95%) + C.",
-    conditions := ["A is greater than 4.95%", "D is less than or equal to 4.95%", "1/2(A - D) is greater than 0.1%", "Third or subsequent year after the October 1 date"],
+    statement := "Insufficient-rate 3rd case (subsequent years): if A > 4.75%, D <= 4.75%, and 1/2(A - D) > 0.1%, the employee/employer rate for each subsequent year is 4.75% + 1/2(A - 4.75%) + C.",
+    conditions := ["A is greater than 4.75%", "D is less than or equal to 4.75%", "1/2(A - D) is greater than 0.1%", "Third or subsequent year after the October 1 date"],
     overrides := [],
-    quote := "(c) for each subsequent year, the rate determined by the formula 4.95% + 1/2(A - 4.95%) + C",
-    formula := some (.add (.add (.lit ⟨495, 10000⟩) (.rate ⟨1, 2⟩ (.sub (.var "rateA") (.lit ⟨495, 10000⟩)))) (.var "rateC")),
-    amounts := [("base rate threshold, %", ⟨495, 10000⟩), ("half-gap step threshold, %", ⟨1, 1000⟩), ("subsequent year phase-in fraction, fraction", ⟨1, 2⟩)],
+    quote := "(c) for each subsequent year, the rate determined by the formula 4.75% + 1 ÷ 2(A − 4.75%) + C",
+    formula := some (.add (.add (.lit ⟨475, 10000⟩) (.rate ⟨1, 2⟩ (.sub (.var "rateA") (.lit ⟨475, 10000⟩)))) (.var "rateC")),
+    amounts := [("base rate threshold, %", ⟨475, 10000⟩), ("half-gap step threshold, %", ⟨1, 1000⟩), ("subsequent year phase-in fraction, fraction", ⟨1, 2⟩)],
     defLinks := ["CPP-113.1-11.06"] }
 
 def r_CPP_113_1_11_1 : Rule :=
