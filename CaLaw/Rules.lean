@@ -5972,6 +5972,7 @@ inductive EtaRfFact where
   | applicationMadeUnderS240_1_4bToAddSlfiToGroup
   | appliedForRegistrationUnderSubdivD
   | appliesForPartIXRegistration
+  | appliesToMinisterForRegistration
   | appliesToRegisterPrescribedS240_1_3SlfiGroup
   | baseYearDaysPositive
   | becomesMemberOfExistingGroupRegisteredUnderSubdivD
@@ -6111,6 +6112,7 @@ inductive EtaRfFact where
   | ministerGaveReasonableWrittenNoticeToGroupAndPrescribedPerson
   | ministerGaveReasonableWrittenNoticeToMemberAndPrescribedPerson
   | ministerHasReasonToBelieveRegistrationRequiredAndApplicationMissed
+  | ministerRegistersPerson
   | ministerRegistersSlfiGroupUnderS241_1_1
   | ministerSatisfiedGroupRegistrationNotRequired
   | ministerSatisfiedMemberInclusionNotRequired
