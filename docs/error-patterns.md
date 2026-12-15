@@ -1299,3 +1299,28 @@ attribution, and valuing at another time can change the ratio. Check: no
 complete mechanical form; the second reading compares both the income
 period and valuation time in the statement and structured conditions
 against the official English and French text of the provision.
+
+### 79. Condition subject swapped while the rule quote stops short of the paragraph
+
+A multi-paragraph rule's `statement` and `conditions` paraphrase
+a later paragraph by substituting a different limb from a
+cross-referenced provision as the grammatical subject of the test,
+while the rule's `quote` stops at an earlier paragraph so the
+verbatim substring checker never reads the swapped paragraph.
+Instance: Income Tax Act s. 127.1(2.3)(b) (`ITA-127.1-2-3` in
+`ita-sred`, Finding #186, fixed in PR #194): `statement` and
+`conditions[1]` tested whether `"the cross-shareholding described
+in subsection (2.2)"` (common shareholders, the first limb of
+s. 127.1(2.2)) was for the purpose of satisfying subsection (2.2)
+or 127(10.22), instead of `"the existence of one or more
+shareholders of the particular corporation who is not a
+shareholder of the other corporation"` or vice versa (`"le fait
+qu’il existe un ou plusieurs actionnaires de la société donnée
+qui ne sont pas actionnaires de l’autre société, ou inversement"`),
+while `quote` ended at paragraph `(a)`. Check: extend `quote` across
+every paragraph that the rule's `statement` and `conditions`
+restate (where operative text is contiguous without an intervening
+marginal note) so the verbatim check covers the full span, and on
+second reading verify the grammatical subject of every purpose or
+satisfaction test in `statement` and `conditions` against both
+official texts and any gated sibling rule (`ITA-127.1-2-2`).
