@@ -123,6 +123,8 @@ import CaLaw.Rules.CppPostRetirementSharingProperties
 import CaLaw.Rules.CppAdminCore
 import CaLaw.Rules.CppAdminFinance
 import CaLaw.Rules.CppAdminFinanceProperties
+import CaLaw.Rules.CppAdminReview
+import CaLaw.Rules.CppAdminReviewProperties
 import CaLaw.Rules.ExtraterritorialJurisdiction
 import CaLaw.Rules.AuthorityPeaceOfficers
 import CaLaw.Rules.EiBenefitRepayment

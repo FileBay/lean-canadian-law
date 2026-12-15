@@ -4261,15 +4261,32 @@
       "dependsOn": [
         "cpp-admin-core"
       ],
-      "holder": null,
+      "holder": "djennings016",
       "id": "cpp-admin-review",
       "landedOn": null,
-      "notes": "Split from cpp-admin-appeals per Steward's split decision on claim issue #1082. Unclaimed.",
+      "notes": "Claim issue #1184 (Ref #1082; final slice of the 3-way split of cpp-admin-appeals). Statement hash: stmt-5df0c641. 58 rules across all 5 live sections of C-8 Part III ss. 113.1 to 118 (triennial review and insufficient-rate fallback formulas s. 113.1; major-amendment coming-into-force and two-thirds provincial consent s. 114; Chief Actuary reports s. 115; joint annual report s. 117; Crown employer contributions s. 118; repealed ss. 113.1(11)-(11.04), 115(1.1)(c.1), 115(4)-(7), and 116 omitted). 9 typed Expr formulas (ss. 113.1(11.07)-(11.11)) with 12 full-range constructive Lean 4 kernel proofs in CaLaw/Rules/CppAdminReviewProperties.lean, 19 override edges (13 resolved inside the block), 21 defLinks, 13 combination theorems. Drafted by google/gemini-4-neon; blind bilingual second reading passed (58/58 coverage, 461/464 ok, all 3 findings resolved before merge). Section 113.1(11.14) (rounding a rate to the nearest multiple of 0.005%) is recorded in prose only: the typed nearest-multiple operation is machinery issue #1127, still open, and no typed formula is claimed for it.",
       "scope": "Part III, ss. 113.1 to 118: the triennial review and the amendment and related machinery at the end of Part III. Split from cpp-admin-appeals per Steward's decision on claim issue #1082",
-      "status": "unclaimed",
+      "status": "done",
       "title": "Review and amendments",
       "updated": "2026-12-13",
-      "verifications": []
+      "verifications": [
+        {
+          "layer": "second-reading",
+          "who": "Google Gemini, google/gemini-4-neon (blind bilingual second-reading subagent, same family as drafter; no cross-family judge yet)",
+          "date": "2026-12-15",
+          "sourceVersion": "Canada Pension Plan (C-8), English and French XML in src-data/laws-lois-xml (lims:pit-date 2024-12-17, lims:current-date 2026-10-19)",
+          "scope": "All 58 rules, 464 fields across EN and FR text of ss. 113.1 to 118",
+          "found": "58/58 live provisions/sub-branches covered (0 missed, 0 repealed included), all 9 typed formulas verified exact; 461 ok, 1 wrong (CPP-113.1-8 deeming target clarified to \"regulation under 113.1(6)\"), 2 missing (0.1% half-gap threshold amount added to CPP-113.1-11.09-B and -C), 0 unclear — all 3 findings resolved before commit. Bilingual: 2 substantive Daoust diverge-shared-meaning catches on s. 113.1(7)(c)-(d) (EN additive 0.1/0.2 percentage points vs FR multiplicative \"0,1 pour cent de ce qu ils etaient\") and s. 117(2) (EN 15 sitting days per House vs FR immediate when sitting / 15 sitting days when not sitting); encoding matches EN shared meaning.",
+          "notChecked": [
+            "Case law and federal-provincial triennial review agreements",
+            "Provisions outside ss. 113.1 to 118 (C-8 Schedules 1 and 2, ss. 4(3), 8-10, 21(2), 45(2), 46(7), 56(2), 58(1.1), 59, 91, 108-112; CPPIB Act; Statutory Instruments Act ss. 3, 5, 11)",
+            "Versions after the pinned 2024-12-17 pit-date snapshot"
+          ]
+        }
+      ],
+      "slice": "CaLaw/Rules/CppAdminReview.lean",
+      "generator": "tools/rules_cpp-admin-review.py",
+      "rulesCount": 58
     },
     {
       "act": "Old Age Security Act (O-9)",
