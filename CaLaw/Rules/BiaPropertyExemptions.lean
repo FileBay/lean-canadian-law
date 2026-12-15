@@ -125,7 +125,7 @@ def rule_BIA_67_1_c : Rule :=
     statement := "The divisible property comprises all property of the bankrupt, wherever situated, at the date of the bankruptcy or acquired by or devolving on the bankrupt before discharge, including any Income Tax Act refund for the year (calendar year, or the bankrupt's fiscal year if different) in which the person became bankrupt, except the portions in subparagraphs (i) and (ii).",
     conditions := ["Property of the bankrupt at the date of the bankruptcy, wherever situated, or property acquired by or devolving on the bankrupt before discharge", "Includes the income tax refund for the year of the bankruptcy"],
     overrides := [
-      { kind := .exception, target := "67(1)(c)(i)", targetEncoded := true, words := "except the portion that", note := "The portions in (c)(i) and (c)(ii) are taken out of the property the paragraph brings in." },
+      { kind := .exception, target := "67(1)(c)(i)", targetEncoded := true, words := "except the portion that", note := "Only the qualifying portions of the Income Tax Act refund in (c) that meet (c)(i) or (c)(ii) are excluded from the refund included by the paragraph." },
       { kind := .exception, target := "67(1)(c)(ii)", targetEncoded := true, words := "except the portion that", note := "" },
     ],
     quote := "all property wherever situated of the bankrupt at the date of the bankruptcy or that may be acquired by or devolve on the bankrupt before their discharge",

@@ -171,8 +171,9 @@ DATA += [
       "bankruptcy or that may be acquired by or devolve on the bankrupt "
       "before their discharge",
       [E("exception", "67(1)(c)(i)", "except the portion that",
-         "The portions in (c)(i) and (c)(ii) are taken out of the property "
-         "the paragraph brings in."),
+         "Only the qualifying portions of the Income Tax Act refund in (c) "
+         "that meet (c)(i) or (c)(ii) are excluded from the refund included "
+         "by the paragraph."),
        E("exception", "67(1)(c)(ii)", "except the portion that")]),
     R("BIA-67-1-c-i", "67(1)(c)(i)", "67", "exemption", "the Act",
       "Excludes from the bankrupt's Income Tax Act refund included under "
@@ -4225,9 +4226,9 @@ def check_lift(rules, failures):
         failures.append(f"lifted ids not in the block: {unknown}")
     prose_entries = sum(len(by_id[rid]["conditions"]) for rid in LIFTED
                         if rid in by_id)
-    if prose_entries != 57:
+    if prose_entries != 59:
         failures.append(
-            f"lifted rules carry {prose_entries} prose entries, not 57")
+            f"lifted rules carry {prose_entries} prose entries, not 59")
     for rid in LIFTED:
         if not by_id[rid]["conditions"]:
             failures.append(f"{rid}: lifted rule has no prose conditions")
