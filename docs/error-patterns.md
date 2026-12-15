@@ -1260,7 +1260,20 @@ where inconsistent. Check: read the statutory qualifier and note together
 with the direction assigned to the edge kind. Ensure an `exception` target
 names the inconsistent portion to which the exception applies.
 
-### 76. Clause-specific triggers and subject-matter limits flattened
+### 76. A shared bilingual phrase is omitted while an extra-language limb is retained
+
+A rule silently follows only the extra limb in one language and loses a phrase
+that both official texts share, without recording the express-text divergence.
+Instance: Excise Tax Act s. 171.1(1)(a), `ITC-171.1-1` (Finding #325): the
+English text covers things done “in the course of that business or in
+connection with it,” while French says “dans le cadre de cette entreprise.”
+The published rule retained only “in connection with it,” omitting the shared
+course-of-business phrase and leaving the extra English wording unmarked. Check:
+compare each operative phrase in both official-language texts; preserve shared
+meaning in the rule and explicitly record any additional or absent limb in the
+statement and affected edge note. No complete mechanical form.
+
+### 77. Clause-specific triggers and subject-matter limits flattened
 
 A rule combines several statutory grounds but drops a trigger or scope
 limiter attached to only one ground, broadening when the consequence
