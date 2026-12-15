@@ -130,3 +130,5 @@ import CaLaw.Rules.EtaAdminCollectionLiability
 import CaLaw.Rules.EtaAdminService
 import CaLaw.Rules.SexualActivityEvidence
 import CaLaw.Rules.PcmltfrMsbVaspReportingA
+import CaLaw.Rules.PcmltfrMsbVaspReportingB
+import CaLaw.Rules.EtaAdminCollectionCore
