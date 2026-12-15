@@ -1160,3 +1160,17 @@ with the express counterfactual baseline in the official provision;
 retain whether prior amounts were paid to or applied for the person's
 liability.
 
+### 69. A referring CPP or EI collection provision loses its collection filter
+
+A rule that stays the exercise of rights under a provision referring to
+ITA 224(1.2) described the CPP or EI branch as covering any such referring
+provision, without preserving that the provision must provide for collection
+of the enumerated contribution or premium classes and related interest,
+penalties or other amounts. Instance: Bankruptcy and Insolvency Act
+s. 69.1(1)(c), `BIA-69.1-1-c` (Finding #282), which also replaced the
+statutory “in respect of the insolvent person” with “against an insolvent
+person”. Check every CPP/EI cross-reference in a BIA collection stay against
+the full statutory predicate: the referring provision, collection function,
+specified contribution or premium class, related amounts, and the “in respect
+of” nexus to the insolvent person who is a tax debtor under that provision.
+
