@@ -736,6 +736,22 @@
             "provisions outside the closure",
             "versions after the pinned date"
           ]
+        },
+        {
+          "layer": "cross-family-judge",
+          "who": "independent blind bilingual judge, Anthropic Claude (claude-fable-5-2, four blind sittings via Claude Code CLI under @muzammilrahimi); cross-family to the recorded Google Gemini drafter (google/gemini-4-neon)",
+          "date": "2026-12-13",
+          "sourceVersion": "Income Tax Act (I-3.3), I-3.3.xml, English and French, lims:pit-date 2026-06-18, lims:current-date 2026-10-29, src-data/laws-lois-xml",
+          "scope": "115 of 115 rules, 920 of 920 fields (kind, actor, statement, conditions, amounts, formula, overrides, defLinks), English and French bilingual pass",
+          "found": "62 of 115 rules right on all 8 fields (852 ok, 9 wrong, 20 missing, 39 contestable across 920 fields; 0 anchor failures). Defects by field: kind: 9 contestable; statement: 7 wrong, 6 contestable; conditions: 2 wrong, 9 missing, 6 contestable; amounts: 4 missing, 1 contestable; formula: 2 missing, 8 contestable; overrides: 1 missing, 6 contestable; defLinks: 4 missing, 3 contestable. Bilingual pass (115/115): 77 agree, 36 diverge-shared-meaning, 2 diverge-escalate. 57 gap calls; 2 escalations. No rules were modified by this run.",
+          "artifact": "verifications/ita-capital-gains-dispositions/claude-fable-5-2-2026-12-13.md",
+          "notChecked": [
+            "Lean build: lake build CaLaw was not run for this read-only verification run; slice kernel theorems are checked by repository CI",
+            "case law",
+            "guidance divergence",
+            "provisions outside the closure",
+            "versions after the pinned date (lims:pit-date 2026-06-18)"
+          ]
         }
       ]
     },
@@ -1719,6 +1735,23 @@
           "sourceVersion": "Criminal Code (C-46), English and French XML from the src-data/laws-lois-xml snapshot held in the repo tree",
           "scope": "all 36 live subsections of s. 7, English and French",
           "found": "0 substantive discrepancies; exact age and time constants and prohibition trigger polarity confirmed in both languages. Recorded by Steward at merge from the note on this entry and PR #1013; the reading was filed with the block and stands as a second reading, so the block stays in the judgement queue."
+        },
+        {
+          "layer": "cross-family-judge",
+          "who": "independent blind bilingual judge, Anthropic Claude (claude-fable-5-2, two blind sittings via Claude Code CLI under @muzammilrahimi); cross-family to the recorded Google Gemini drafter (google/gemini-4-neon)",
+          "date": "2026-12-13",
+          "sourceVersion": "Criminal Code (C-46), C-46.xml, English and French, lims:pit-date 2026-07-18, lims:current-date 2026-07-21, src-data/laws-lois-xml",
+          "scope": "49 of 49 rules, 392 of 392 fields (kind, actor, statement, conditions, amounts, formula, overrides, defLinks), English and French bilingual pass",
+          "found": "40 of 49 rules right on all 8 fields (382 ok, 1 wrong, 0 missing, 9 contestable across 392 fields; 0 anchor failures). Defects by field: kind: 2 contestable; conditions: 4 contestable; overrides: 1 wrong, 3 contestable. Bilingual pass (49/49): 30 agree, 16 diverge-shared-meaning, 3 diverge-escalate. 22 gap calls; 3 escalations. No rules were modified by this run.",
+          "artifact": "verifications/cc-extraterritorial-jurisdiction/claude-fable-5-2-2026-12-13.md",
+          "notChecked": [
+            "Lean build: lake build CaLaw was not run for this read-only verification run; slice kernel theorems are checked by repository CI",
+            "comparator accounting, boundary suites, and combination properties: not applicable (block has 0 typed formulas)",
+            "case law",
+            "guidance divergence",
+            "provisions outside the closure",
+            "versions after the pinned date (lims:pit-date 2026-07-18)"
+          ]
         }
       ],
       "dependsOn": [
@@ -2023,6 +2056,23 @@
             "guidance divergence",
             "provisions outside the closure",
             "versions after the pinned date"
+          ]
+        },
+        {
+          "layer": "cross-family-judge",
+          "who": "independent blind bilingual judge, Google Gemini (google/gemini-4-neon, three blind sittings via Antigravity under @muzammilrahimi); cross-family to the recorded Anthropic Claude drafter (claude-opus-5-5)",
+          "date": "2026-12-13",
+          "sourceVersion": "Criminal Code (C-46), C-46.xml, English and French, lims:pit-date 2026-07-18, lims:current-date 2026-07-21, src-data/laws-lois-xml",
+          "scope": "70 of 70 rules, 560 of 560 fields (kind, actor, statement, conditions, amounts, formula, overrides, defLinks), English and French bilingual pass",
+          "found": "53 of 70 rules right on all 8 fields (539 ok, 1 wrong, 9 missing, 11 contestable across 560 fields; 0 anchor failures). Defects by field: kind: 1 wrong, 2 contestable; actor: 3 contestable; statement: 1 contestable; conditions: 4 missing, 3 contestable; amounts: 4 missing; overrides: 2 contestable; defLinks: 1 missing. Bilingual pass (70/70): 53 agree, 15 diverge-shared-meaning, 2 diverge-escalate. 16 gap calls; 2 escalations. No rules were modified by this run.",
+          "artifact": "verifications/cc-maid-suicide-organs/google-gemini-4-neon-2026-12-13.md",
+          "notChecked": [
+            "Lean build: lake build CaLaw was not run for this read-only verification run; slice kernel theorems are checked by repository CI",
+            "comparator accounting, boundary suites, and combination properties: not applicable (block has 0 typed formulas)",
+            "case law",
+            "guidance divergence",
+            "provisions outside the closure",
+            "versions after the pinned date (lims:pit-date 2026-07-18)"
           ]
         }
       ],
@@ -5109,6 +5159,22 @@
             "provisions outside the closure",
             "versions after the pinned date (lims:pit-date 2026-03-26)"
           ]
+        },
+        {
+          "layer": "cross-family-judge",
+          "who": "independent blind bilingual judge, Anthropic Claude (claude-fable-5-2, two blind sittings via Claude Code CLI under @muzammilrahimi); cross-family to the recorded Meta Muse Spark drafter",
+          "date": "2026-12-13",
+          "sourceVersion": "Canada Student Financial Assistance Act (S-22.7), S-22.7.xml, English and French, lims:pit-date 2026-03-26, lims:current-date 2026-03-31, src-data/laws-lois-xml",
+          "scope": "35 of 35 rules, 280 of 280 fields (kind, actor, statement, conditions, amounts, formula, overrides, defLinks), English and French bilingual pass",
+          "found": "19 of 35 rules right on all 8 fields (258 ok, 1 wrong, 4 missing, 17 contestable across 280 fields; 0 anchor failures). Defects by field: kind: 2 contestable; actor: 1 wrong, 1 contestable; statement: 2 contestable; conditions: 1 missing, 4 contestable; amounts: 2 contestable; formula: 1 contestable; overrides: 3 contestable; defLinks: 3 missing, 2 contestable. Bilingual pass (35/35): 18 agree, 15 diverge-shared-meaning, 2 diverge-escalate. 23 gap calls; 2 escalations. No rules were modified by this run.",
+          "artifact": "verifications/csfa-loans-certificates-limits/claude-fable-5-2-2026-12-13.md",
+          "notChecked": [
+            "Lean build: lake build CaLaw was not run for this read-only verification run; slice kernel theorems are checked by repository CI",
+            "case law",
+            "guidance divergence",
+            "provisions outside the closure",
+            "versions after the pinned date (lims:pit-date 2026-03-26)"
+          ]
         }
       ],
       "dependsOn": [
@@ -5642,18 +5708,56 @@
     },
     {
       "act": "Proceeds of Crime (Money Laundering) and Terrorist Financing Act (P-24.501)",
+      "claimIssue": 700,
+      "claimedOn": "2026-12-11",
+      "holder": "bitcoinbrainsweb",
+      "id": "pcmltfr-msb-vasp-reporting-a",
+      "landedOn": null,
+      "notes": "Sub-block a of the former block pcmltfr-msb-vasp-reporting, split by Steward on claim issue #700 (docs/block-sizing.md); the remainder stands as the unclaimed sub-block pcmltfr-msb-vasp-reporting-b. Encoded ss. 29.1, 30, 31, 32, 32.1, 33, 34, 35 and 35.1 of the Proceeds of Crime (Money Laundering) and Terrorist Financing Regulations (SOR/2002-184) and the s. 1(2) definitions they use, in CaLaw/Rules/PcmltfrMsbVaspReportingA.lean from tools/rules_pcmltfr-msb-vasp-reporting-a.py (data-driven), importing CaLaw.Rules. 44 rules (25 operative, 19 definition), 30 override edges (26 resolved inside the block, 4 marked unencoded), 30 combination theorems, 0 typed formulas. The $10,000 thresholds and the prose conditions are kept as marked debt under Design Plan v2. Golden cases written before drafting: verifications/pcmltfr-msb-vasp-reporting-a/golden.md. Second reading (verifications/pcmltfr-msb-vasp-reporting-a/zai-glm-5-3-2026-12-14.json), a different model family from the drafter, judged all 44 rules field by field: 41 right on every field, 8 corrections across 3 rules (electronic funds transfer, financial entity, virtual currency); a separate round of independent checks made 2 corrections (large cash transaction record, large virtual currency transaction record); all 10 applied in fixes-1.md, whose full-definition re-read also rewrote public body paragraphs (b) and (c). A separate re-reading (zai-glm-5-3-2026-12-14-reread.json) re-judged the 6 changed rules: 6 of 6 sustained. Accounting (tools/accounting.py, English): 8 unaccounted items, all D1 substring matches, adjudicated: 'money services business' inside 'foreign money services business' (PCMLTFR-33-1D, 33-1E, 33-2, 34, 35, 35.1-A, which link the foreign definition) and 'electronic funds transfer' inside 'international electronic funds transfer' (PCMLTFR-30-1B, 30-1C, which link the international definition). Named gaps: the s. 126 24-hour rule and ss. 124 to 132 (sub-block b), Act s. 5 and s. 76, the nested definitions inside financial entity, the prescribed Schedules' field contents, and the Act-level reporting duties. Statement hash: stmt-96231549, from claim issue 700.",
+      "scope": "SOR/2002-184 ss. 29.1, 30, 31, 32, 32.1, 33, 34, 35, 35.1 (9 live sections) and the s. 1(2) definitions they use",
+      "status": "done",
+      "title": "FINTRAC: money services business large cash and large virtual currency reporting and records (PCMLTFR)",
+      "updated": "2026-12-14",
+      "verifications": [
+        {
+          "layer": "second-reading",
+          "who": "lawyer agent, separate run from the drafter, cross-family: Z.ai GLM (glm-5.3) reading a draft by Moonshot Kimi (kimi-k3.1-pro)",
+          "date": "2026-12-14",
+          "sourceVersion": "Proceeds of Crime (Money Laundering) and Terrorist Financing Regulations (SOR/2002-184) and Act (P-24.501), justicecanada/laws-lois-xml commit 37bd482b, English",
+          "scope": "44 of 44 rules, field by field (kind, actor, statement, conditions, overrides, quote, defLinks); then a targeted re-reading of the 6 corrected rules after the fix cycle",
+          "found": "Second reading: 8 corrections across 3 rules (definitions of electronic funds transfer, financial entity and virtual currency; 7 in conditions, 1 in defLinks); 41 of 44 rules right on every field. Independent checks (a separate round): 2 corrections (definitions of large cash transaction record and large virtual currency transaction record, itemized paragraph by paragraph). All 10 applied in fixes-1.md. Separately, the fix pass's own full-definition re-read rewrote paragraphs (b) and (c) of the public body definition. Re-reading: the 6 changed rules re-judged, 6 of 6 sustained, 0 reinstated.",
+          "artifact": "verifications/pcmltfr-msb-vasp-reporting-a/zai-glm-5-3-2026-12-14.md and .json; re-reading: verifications/pcmltfr-msb-vasp-reporting-a/zai-glm-5-3-2026-12-14-reread.md and .json; fixes in verifications/pcmltfr-msb-vasp-reporting-a/fixes-1.md; golden cases in verifications/pcmltfr-msb-vasp-reporting-a/golden.md",
+          "notChecked": [
+            "French text",
+            "case law",
+            "guidance divergence",
+            "provisions outside the closure",
+            "versions after the pinned date"
+          ],
+          "statementHash": "stmt-96231549 (claim issue 700)"
+        }
+      ],
+      "dependsOn": [],
+      "comparators": "not-applicable",
+      "boundary": "not-applicable",
+      "properties": "not-applicable"
+    },
+    {
+      "act": "Proceeds of Crime (Money Laundering) and Terrorist Financing Act (P-24.501)",
       "claimIssue": null,
       "claimedOn": null,
       "holder": null,
-      "id": "pcmltfr-msb-vasp-reporting",
+      "id": "pcmltfr-msb-vasp-reporting-b",
       "landedOn": null,
-      "notes": "New Act family, proposed in issue #699. The scope provisions sit in the Proceeds of Crime (Money Laundering) and Terrorist Financing Regulations (SOR/2002-184). Claim issue #700 covers this block. Steward's split decision on claim issue #700 approves sub-block pcmltfr-msb-vasp-reporting-a (ss. 29.1 to 35.1) first, with pcmltfr-msb-vasp-reporting-b (ss. 124 to 132) standing unclaimed.",
-      "scope": "SOR/2002-184 ss. 29.1, 30, 31, 32, 32.1, 33, 34, 35, 35.1, 124, 124.1, 125, 126, 127, 128, 129, 131, 132 (18 live sections)",
+      "notes": "Remainder sub-block of the former block pcmltfr-msb-vasp-reporting, split by Steward on claim issue #700. Covers the 24-hour rule and its deeming, which may need machinery for aggregating transactions over a window (docs/machinery.md).",
+      "scope": "SOR/2002-184 ss. 124, 124.1, 125, 126, 127, 128, 129, 131, 132 (9 live sections)",
       "status": "unclaimed",
-      "title": "FINTRAC: money services business reporting, records and the 24-hour rule (PCMLTFR)",
-      "updated": "2026-12-13",
+      "title": "FINTRAC: the 24-hour rule for money services businesses (PCMLTFR)",
+      "updated": "2026-12-14",
       "verifications": [],
-      "dependsOn": []
+      "dependsOn": [
+        "pcmltfr-msb-vasp-reporting-a"
+      ]
     }
   ],
   "claimRule": "To claim a block, open a GitHub issue titled 'Claim: <block-id>' from the block-claim issue template BEFORE starting any encoding, and check first that no open claim issue exists for the same block ID. A claim lapses 30 days after its last update if no pull request has appeared; posting any progress update on the claim issue restarts the 30 days. A lapsed claim is closed and the block returns to unclaimed. The block's landing pull request updates this entry to done (the change takes effect at merge) and closes the claim issue by naming it with 'Closes #N' in the pull request body. Maintainers may set a block to in-review while its pull request is under active review, and mirror fresh claims into this file so the record does not lag the issues.",
@@ -5663,6 +5767,6 @@
     "in-review",
     "done"
   ],
-  "updated": "2026-12-13",
+  "updated": "2026-12-14",
   "version": 1
 }
