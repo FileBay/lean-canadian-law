@@ -726,8 +726,8 @@ DATA += [
         "of punishment in respect of an offence, the punishment to "
         "be imposed is, subject to the limitations prescribed in "
         "the enactment, in the discretion of the court that convicts "
-        "a person who commits the offence.",
-        [],
+        "a person who commits the offence. Prose conditions marked debt (Design Plan v2).",
+        ["An enactment prescribes different degrees or kinds of punishment for the offence"],
         "Where an enactment prescribes different degrees or kinds "
         "of punishment in respect of an offence, the punishment to "
         "be imposed is, subject to the limitations prescribed in the "
@@ -753,8 +753,8 @@ DATA += [
         "the limitations prescribed in the enactment, in the "
         "discretion of the court that convicts a person who commits "
         "the offence, but no punishment is a minimum punishment "
-        "unless it is declared to be a minimum punishment.",
-        [],
+        "unless it is declared to be a minimum punishment. Prose conditions marked debt (Design Plan v2).",
+        ["An enactment prescribes a punishment for the offence"],
         "Where an enactment prescribes a punishment in respect of "
         "an offence, the punishment to be imposed is, subject to "
         "the limitations prescribed in the enactment, in the "
@@ -818,8 +818,8 @@ DATA += [
         "or attempts of violence against another person and the "
         "accused has been convicted, within the previous five "
         "years, of one or more such offences. External gap: 'peace "
-        "officer' (s. 2) is not encoded in this slice.",
-        [],
+        "officer' (s. 2) is not encoded in this slice. Prose conditions marked debt (Design Plan v2).",
+        ["Either (a) the court imposes a term of imprisonment and the accused is already subject to an imprisonment sentence at sentencing, or (b) the court imposes terms of imprisonment at the same time for more than one offence"],
         "The court that sentences an accused shall consider "
         "directing (a) that the term of imprisonment that it imposes "
         "be served consecutively to a sentence of imprisonment to "
@@ -975,6 +975,15 @@ GOLDEN = [
         'in the enactment" .subjectTo && '
         'edgeExists rules "CC-718.3-2" "the limitations prescribed '
         'in the enactment" .subjectTo) = true',
+    ),
+    (
+        "golden_718_3_distinct_applicability",
+        '(rule_CC_718_3_1.conditions == '
+        '["An enactment prescribes different degrees or kinds of punishment for the offence"] && '
+        'rule_CC_718_3_2.conditions == ["An enactment prescribes a punishment for the offence"] && '
+        'rule_CC_718_3_4.conditions == ["Either (a) the court imposes a term of imprisonment '
+        'and the accused is already subject to an imprisonment sentence at sentencing, '
+        'or (b) the court imposes terms of imprisonment at the same time for more than one offence"]) = true',
     ),
     (
         "golden_718_3_7_mandatory_consecutive_child_sexual_offences",

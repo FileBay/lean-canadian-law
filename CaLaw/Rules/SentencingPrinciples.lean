@@ -589,8 +589,8 @@ def rule_CC_718_3_1 : Rule :=
     sectionLabel := "718.3",
     kind := .power,
     actor := "the court",
-    statement := "Where an enactment prescribes different degrees or kinds of punishment in respect of an offence, the punishment to be imposed is, subject to the limitations prescribed in the enactment, in the discretion of the court that convicts a person who commits the offence.",
-    conditions := [],
+    statement := "Where an enactment prescribes different degrees or kinds of punishment in respect of an offence, the punishment to be imposed is, subject to the limitations prescribed in the enactment, in the discretion of the court that convicts a person who commits the offence. Prose conditions marked debt (Design Plan v2).",
+    conditions := ["An enactment prescribes different degrees or kinds of punishment for the offence"],
     overrides := [
       { kind := .subjectTo, target := "the limitations prescribed in the enactment", targetEncoded := false, words := "subject to the limitations prescribed in the enactment", note := "The discretion is bounded by the enactment's own limitations; the target is a subject matter, not an encoded provision, so the edge is not marked encoded." },
     ],
@@ -605,8 +605,8 @@ def rule_CC_718_3_2 : Rule :=
     sectionLabel := "718.3",
     kind := .power,
     actor := "the court",
-    statement := "Where an enactment prescribes a punishment in respect of an offence, the punishment to be imposed is, subject to the limitations prescribed in the enactment, in the discretion of the court that convicts a person who commits the offence, but no punishment is a minimum punishment unless it is declared to be a minimum punishment.",
-    conditions := [],
+    statement := "Where an enactment prescribes a punishment in respect of an offence, the punishment to be imposed is, subject to the limitations prescribed in the enactment, in the discretion of the court that convicts a person who commits the offence, but no punishment is a minimum punishment unless it is declared to be a minimum punishment. Prose conditions marked debt (Design Plan v2).",
+    conditions := ["An enactment prescribes a punishment for the offence"],
     overrides := [
       { kind := .subjectTo, target := "the limitations prescribed in the enactment", targetEncoded := false, words := "subject to the limitations prescribed in the enactment", note := "The discretion is bounded by the enactment's own limitations; the target is a subject matter, not an encoded provision, so the edge is not marked encoded." },
     ],
@@ -635,8 +635,8 @@ def rule_CC_718_3_4 : Rule :=
     sectionLabel := "718.3",
     kind := .duty,
     actor := "the court",
-    statement := "The court that sentences an accused shall consider directing that the term of imprisonment that it imposes be served consecutively to a sentence of imprisonment to which the accused is subject at the time of sentencing, and that the terms of imprisonment that it imposes at the same time for more than one offence be served consecutively, including when the offences do not arise out of the same event or series of events, one of the offences was committed while the accused was on judicial interim release (including pending the determination of an appeal), one of the offences was committed while the accused was fleeing from a peace officer, or one of the offences was committed with the use of violence, threats or attempts of violence against another person and the accused has been convicted, within the previous five years, of one or more such offences. External gap: 'peace officer' (s. 2) is not encoded in this slice.",
-    conditions := [],
+    statement := "The court that sentences an accused shall consider directing that the term of imprisonment that it imposes be served consecutively to a sentence of imprisonment to which the accused is subject at the time of sentencing, and that the terms of imprisonment that it imposes at the same time for more than one offence be served consecutively, including when the offences do not arise out of the same event or series of events, one of the offences was committed while the accused was on judicial interim release (including pending the determination of an appeal), one of the offences was committed while the accused was fleeing from a peace officer, or one of the offences was committed with the use of violence, threats or attempts of violence against another person and the accused has been convicted, within the previous five years, of one or more such offences. External gap: 'peace officer' (s. 2) is not encoded in this slice. Prose conditions marked debt (Design Plan v2).",
+    conditions := ["Either (a) the court imposes a term of imprisonment and the accused is already subject to an imprisonment sentence at sentencing, or (b) the court imposes terms of imprisonment at the same time for more than one offence"],
     overrides := [],
     quote := "The court that sentences an accused shall consider directing (a) that the term of imprisonment that it imposes be served consecutively to a sentence of imprisonment to which the accused is subject at the time of sentencing; and (b) that the terms of imprisonment that it imposes at the same time for more than one offence be served consecutively, including when (i) the offences do not arise out of the same event or series of events, (ii) one of the offences was committed while the accused was on judicial interim release, including pending the determination of an appeal, (iii) one of the offences was committed while the accused was fleeing from a peace officer, or (iv) one of the offences was committed with the use of violence, threats or attempts of violence against another person and the accused has been convicted, within the previous five years, of one or more such offences.",
     formula := none,
@@ -703,6 +703,7 @@ theorem golden_718_2_deemed_aggravating_circumstances : (rule_CC_718_2_A_I.kind 
 theorem golden_718_07_criminal_organization_defined_and_linked : (rule_CC_718_07.defLinks.contains "CC-467.1-CO" && rule_CC_467_1_CO.kind == .definition && rule_CC_718_2_A_IV.defLinks.contains "CC-467.1-CO") = true := by decide
 theorem golden_718_21_organization_factors_close_on_definition : (rule_CC_718_21.defLinks.contains "CC-2-ORG" && rule_CC_718_21_A.defLinks.contains "CC-2-ORG" && rule_CC_718_21_J.defLinks.contains "CC-2-ORG" && rule_CC_2_ORG.kind == .definition) = true := by decide
 theorem golden_718_3_discretion_subject_to_enactment_limits : (rule_CC_718_3_1.kind == .power && edgeExists rules "CC-718.3-1" "the limitations prescribed in the enactment" .subjectTo && edgeExists rules "CC-718.3-2" "the limitations prescribed in the enactment" .subjectTo) = true := by decide
+theorem golden_718_3_distinct_applicability : (rule_CC_718_3_1.conditions == ["An enactment prescribes different degrees or kinds of punishment for the offence"] && rule_CC_718_3_2.conditions == ["An enactment prescribes a punishment for the offence"] && rule_CC_718_3_4.conditions == ["Either (a) the court imposes a term of imprisonment and the accused is already subject to an imprisonment sentence at sentencing, or (b) the court imposes terms of imprisonment at the same time for more than one offence"]) = true := by decide
 theorem golden_718_3_7_mandatory_consecutive_child_sexual_offences : (rule_CC_718_3_7.kind == .duty && rule_CC_718_1.kind == .duty && rule_CC_718_3_3.kind == .prohibition) = true := by decide
 
 end CaLaw.Rules.SentencingPrinciples

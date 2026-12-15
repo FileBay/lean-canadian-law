@@ -719,8 +719,10 @@
   "section": "718.3",
   "kind": "power",
   "actor": "the court",
-  "statement": "Where an enactment prescribes different degrees or kinds of punishment in respect of an offence, the punishment to be imposed is, subject to the limitations prescribed in the enactment, in the discretion of the court that convicts a person who commits the offence.",
-  "conditions": [],
+  "statement": "Where an enactment prescribes different degrees or kinds of punishment in respect of an offence, the punishment to be imposed is, subject to the limitations prescribed in the enactment, in the discretion of the court that convicts a person who commits the offence. Prose conditions marked debt (Design Plan v2).",
+  "conditions": [
+   "An enactment prescribes different degrees or kinds of punishment for the offence"
+  ],
   "overrides": [
    {
     "kind": "subjectTo",
@@ -741,8 +743,10 @@
   "section": "718.3",
   "kind": "power",
   "actor": "the court",
-  "statement": "Where an enactment prescribes a punishment in respect of an offence, the punishment to be imposed is, subject to the limitations prescribed in the enactment, in the discretion of the court that convicts a person who commits the offence, but no punishment is a minimum punishment unless it is declared to be a minimum punishment.",
-  "conditions": [],
+  "statement": "Where an enactment prescribes a punishment in respect of an offence, the punishment to be imposed is, subject to the limitations prescribed in the enactment, in the discretion of the court that convicts a person who commits the offence, but no punishment is a minimum punishment unless it is declared to be a minimum punishment. Prose conditions marked debt (Design Plan v2).",
+  "conditions": [
+   "An enactment prescribes a punishment for the offence"
+  ],
   "overrides": [
    {
     "kind": "subjectTo",
@@ -780,8 +784,10 @@
   "section": "718.3",
   "kind": "duty",
   "actor": "the court",
-  "statement": "The court that sentences an accused shall consider directing that the term of imprisonment that it imposes be served consecutively to a sentence of imprisonment to which the accused is subject at the time of sentencing, and that the terms of imprisonment that it imposes at the same time for more than one offence be served consecutively, including when the offences do not arise out of the same event or series of events, one of the offences was committed while the accused was on judicial interim release (including pending the determination of an appeal), one of the offences was committed while the accused was fleeing from a peace officer, or one of the offences was committed with the use of violence, threats or attempts of violence against another person and the accused has been convicted, within the previous five years, of one or more such offences. External gap: 'peace officer' (s. 2) is not encoded in this slice.",
-  "conditions": [],
+  "statement": "The court that sentences an accused shall consider directing that the term of imprisonment that it imposes be served consecutively to a sentence of imprisonment to which the accused is subject at the time of sentencing, and that the terms of imprisonment that it imposes at the same time for more than one offence be served consecutively, including when the offences do not arise out of the same event or series of events, one of the offences was committed while the accused was on judicial interim release (including pending the determination of an appeal), one of the offences was committed while the accused was fleeing from a peace officer, or one of the offences was committed with the use of violence, threats or attempts of violence against another person and the accused has been convicted, within the previous five years, of one or more such offences. External gap: 'peace officer' (s. 2) is not encoded in this slice. Prose conditions marked debt (Design Plan v2).",
+  "conditions": [
+   "Either (a) the court imposes a term of imprisonment and the accused is already subject to an imprisonment sentence at sentencing, or (b) the court imposes terms of imprisonment at the same time for more than one offence"
+  ],
   "overrides": [],
   "quote": "The court that sentences an accused shall consider directing (a) that the term of imprisonment that it imposes be served consecutively to a sentence of imprisonment to which the accused is subject at the time of sentencing; and (b) that the terms of imprisonment that it imposes at the same time for more than one offence be served consecutively, including when (i) the offences do not arise out of the same event or series of events, (ii) one of the offences was committed while the accused was on judicial interim release, including pending the determination of an appeal, (iii) one of the offences was committed while the accused was fleeing from a peace officer, or (iv) one of the offences was committed with the use of violence, threats or attempts of violence against another person and the accused has been convicted, within the previous five years, of one or more such offences.",
   "formula": null,
