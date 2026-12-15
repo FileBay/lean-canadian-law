@@ -325,7 +325,11 @@ theorem sections_exist : sectionsExist sectionLabels rules = true := by decide
 theorem provisions_match_sections : provisionsMatchSections rules = true := by decide
 theorem quotes_present : quotesPresent rules = true := by decide
 theorem overrides_resolve : overridesResolve rules = true := by decide
+theorem def_links_resolve : defLinksResolve definitionIds rules = true := by decide
 
+theorem combo_edge_1 : edgeExists rules "ETA-RP-284-WAIVER" "284" .exception = true := by decide
+theorem combo_edge_2 : edgeExists rules "ETA-RP-284-EFFORT" "284" .exception = true := by decide
+theorem combo_edge_3 : edgeExists rules "ETA-RP-284.1-1-ESTIMATE" "284.1(1)" .exception = true := by decide
 
 def penalty (rule : Rule) (values : List (String × Amount)) : Amount :=
   evalExpr values (rule.formula.getD (.lit (Amount.ofInt 0)))
@@ -336,6 +340,7 @@ theorem false_statement_floor : amountEq (penalty rule_ETA_RP_285 [("actualNetTa
 theorem false_statement_total : amountEq (penalty rule_ETA_RP_285 [("actualNetTax", ⟨200, 1⟩), ("representedNetTax", ⟨400, 1⟩), ("actualTaxPayable", ⟨1000, 1⟩), ("representedRebate", ⟨400, 1⟩)]) ⟨350, 1⟩ = true := by decide
 theorem actual_cap_edge : amountEq (penalty rule_ETA_RP_284_1_1 [("actualAmount", ⟨100000, 1⟩)]) ⟨1000, 1⟩ = true := by decide
 theorem actual_below_cap : amountEq (penalty rule_ETA_RP_284_1_1 [("actualAmount", ⟨99999, 1⟩)]) ⟨99999, 100⟩ = true := by decide
+theorem actual_above_cap : amountEq (penalty rule_ETA_RP_284_1_1 [("actualAmount", ⟨100100, 1⟩)]) ⟨1000, 1⟩ = true := by decide
 theorem estimate_below_cap : amountEq (penalty rule_ETA_RP_284_1_2 [("divisionIITax", ⟨99999, 1⟩)]) ⟨99999, 100⟩ = true := by decide
 theorem estimate_cap_edge : amountEq (penalty rule_ETA_RP_284_1_2 [("divisionIITax", ⟨100000, 1⟩)]) ⟨1000, 1⟩ = true := by decide
 theorem nil_floor_applies_before_aggregation : amountEq (penalty rule_ETA_RP_285 [("representedNetTax", ⟨500, 1⟩), ("actualTaxPayable", ⟨2000, 1⟩)]) ⟨500, 1⟩ = true := by decide

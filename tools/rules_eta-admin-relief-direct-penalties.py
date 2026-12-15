@@ -214,7 +214,11 @@ DATA = [
       formula=greater(lit("250"),rate("25/100",total)), amounts=[["dollars minimum",250,1],["percent",25,1]], def_links=["ETA-RP-285-RETURN"]),
 ]
 
-COMBOS = []
+COMBOS = [
+    ("ETA-RP-284-WAIVER", "284", "exception"),
+    ("ETA-RP-284-EFFORT", "284", "exception"),
+    ("ETA-RP-284.1-1-ESTIMATE", "284.1(1)", "exception"),
+]
 EVALUATOR = """
 def penalty (rule : Rule) (values : List (String × Amount)) : Amount :=
   evalExpr values (rule.formula.getD (.lit (Amount.ofInt 0)))
@@ -226,6 +230,7 @@ GOLDEN = [
     ("false_statement_total", 'amountEq (penalty rule_ETA_RP_285 [("actualNetTax", ⟨200, 1⟩), ("representedNetTax", ⟨400, 1⟩), ("actualTaxPayable", ⟨1000, 1⟩), ("representedRebate", ⟨400, 1⟩)]) ⟨350, 1⟩ = true'),
     ("actual_cap_edge", 'amountEq (penalty rule_ETA_RP_284_1_1 [("actualAmount", ⟨100000, 1⟩)]) ⟨1000, 1⟩ = true'),
     ("actual_below_cap", 'amountEq (penalty rule_ETA_RP_284_1_1 [("actualAmount", ⟨99999, 1⟩)]) ⟨99999, 100⟩ = true'),
+    ("actual_above_cap", 'amountEq (penalty rule_ETA_RP_284_1_1 [("actualAmount", ⟨100100, 1⟩)]) ⟨1000, 1⟩ = true'),
     ("estimate_below_cap", 'amountEq (penalty rule_ETA_RP_284_1_2 [("divisionIITax", ⟨99999, 1⟩)]) ⟨99999, 100⟩ = true'),
     ("estimate_cap_edge", 'amountEq (penalty rule_ETA_RP_284_1_2 [("divisionIITax", ⟨100000, 1⟩)]) ⟨1000, 1⟩ = true'),
     ("nil_floor_applies_before_aggregation", 'amountEq (penalty rule_ETA_RP_285 [("representedNetTax", ⟨500, 1⟩), ("actualTaxPayable", ⟨2000, 1⟩)]) ⟨500, 1⟩ = true'),
@@ -386,6 +391,7 @@ def render(rules, labels, definition_ids, combos, path):
         "theorem provisions_match_sections : provisionsMatchSections rules = true := by decide",
         "theorem quotes_present : quotesPresent rules = true := by decide",
         "theorem overrides_resolve : overridesResolve rules = true := by decide",
+        "theorem def_links_resolve : defLinksResolve definitionIds rules = true := by decide",
         "",
     ]
     for i, (rid, target, kind) in enumerate(combos):
