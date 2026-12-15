@@ -241,3 +241,19 @@ reverse check groups rules by shared provision text, so a
 sibling rule carrying the correct number masks the corrupted
 one. A number check that never reads the formula is not a
 check of the computation.
+
+### 22. Conditions import a neighbouring exception and omit an in-provision extent limit
+
+A rule's conditions included an exception found only in a neighbouring
+subsection, while omitting the statute's own limits on a formula variable.
+Instance: Income Tax Act s. 245(5.1), `ITA-245-5-1`: its conditions
+incorrectly said the s. 245(5.2) reasonable-reliance exception did not
+apply, and omitted both limits on variable C (the penalty must relate to
+the transaction or a series including it, and must not already have
+reduced a prior-year s. 245(5.1) penalty). The exception is already
+encoded on `ITA-245-5-2`; the limits appear in s. 245(5.1) itself.
+Check: compare every condition with the text of its own provision; keep
+cross-subsection exceptions on the provision that states them, and
+account for each statutory "to the extent that" qualification and
+non-duplication limit in the conditions or an equally explicit operative
+statement.
