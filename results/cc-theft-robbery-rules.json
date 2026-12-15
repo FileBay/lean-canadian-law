@@ -203,7 +203,7 @@
   "section": "333.1",
   "kind": "penalty",
   "actor": "everyone who commits theft of a motor vehicle",
-  "statement": "Everyone who commits theft is, if the property stolen is a motor vehicle, guilty of an offence and liable (a) on proceedings by way of indictment, to imprisonment for not more than 10 years, and to a minimum punishment of imprisonment for six months in the case of a third or subsequent offence under this subsection; or (b) on summary conviction, to imprisonment for not more than two years less a day. External gap: 'motor vehicle' (s. 2, cc-foundations). Prose conditions marked debt (Design Plan v2).",
+  "statement": "Everyone who commits theft is, if the property stolen is a motor vehicle, guilty of an offence and liable (a) on proceedings by way of indictment, to imprisonment for not more than 10 years, and to a minimum punishment of imprisonment for six months in the case of a third or subsequent offence under this subsection; or (b) on summary conviction, to imprisonment for not more than two years less a day. This mixed-unit duration is recorded in prose. External gap: 'motor vehicle' (s. 2, cc-foundations). Prose conditions marked debt (Design Plan v2).",
   "conditions": [
    "the person commits theft",
    "the property stolen is a motor vehicle"
@@ -220,11 +220,6 @@
    [
     "minimum term of imprisonment for a third or subsequent offence, months",
     6,
-    1
-   ],
-   [
-    "maximum term of imprisonment on summary conviction, years",
-    2,
     1
    ]
   ],

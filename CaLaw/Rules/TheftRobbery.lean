@@ -191,12 +191,12 @@ def rule_CC_333_1_1 : Rule :=
     sectionLabel := "333.1",
     kind := .penalty,
     actor := "everyone who commits theft of a motor vehicle",
-    statement := "Everyone who commits theft is, if the property stolen is a motor vehicle, guilty of an offence and liable (a) on proceedings by way of indictment, to imprisonment for not more than 10 years, and to a minimum punishment of imprisonment for six months in the case of a third or subsequent offence under this subsection; or (b) on summary conviction, to imprisonment for not more than two years less a day. External gap: 'motor vehicle' (s. 2, cc-foundations). Prose conditions marked debt (Design Plan v2).",
+    statement := "Everyone who commits theft is, if the property stolen is a motor vehicle, guilty of an offence and liable (a) on proceedings by way of indictment, to imprisonment for not more than 10 years, and to a minimum punishment of imprisonment for six months in the case of a third or subsequent offence under this subsection; or (b) on summary conviction, to imprisonment for not more than two years less a day. This mixed-unit duration is recorded in prose. External gap: 'motor vehicle' (s. 2, cc-foundations). Prose conditions marked debt (Design Plan v2).",
     conditions := ["the person commits theft", "the property stolen is a motor vehicle"],
     overrides := [],
     quote := "(1) Everyone who commits theft is, if the property stolen is a motor vehicle, guilty of an offence and liable (a) on proceedings by way of indictment, to imprisonment for a term of not more than 10 years, and to a minimum punishment of imprisonment for a term of six months in the case of a third or subsequent offence under this subsection; or (b) on summary conviction, to imprisonment for a term of not more than two years less a day.",
     formula := none,
-    amounts := [("maximum term of imprisonment on indictment, years", ⟨10, 1⟩), ("minimum term of imprisonment for a third or subsequent offence, months", ⟨6, 1⟩), ("maximum term of imprisonment on summary conviction, years", ⟨2, 1⟩)],
+    amounts := [("maximum term of imprisonment on indictment, years", ⟨10, 1⟩), ("minimum term of imprisonment for a third or subsequent offence, months", ⟨6, 1⟩)],
     defLinks := [] }
 
 def rule_CC_333_1_2 : Rule :=
@@ -664,7 +664,7 @@ theorem combo_edge_14 : edgeExists rules "CC-350-B" "a person who obtained entra
 theorem combo_edge_15 : edgeExists rules "CC-354-4" "354(1)" .exception = true := by decide
 
 theorem golden_321_definitions_close_part_ix_terms : (rule_CC_321_BREAK.kind == .definition && rule_CC_321_DOCUMENT.defLinks == ["CC-321-CREDIT-CARD"] && rule_CC_321_FALSE_DOCUMENT.defLinks == ["CC-321-DOCUMENT"]) = true := by decide
-theorem golden_322_theft_and_333_1_motor_vehicle_tiers : (rule_CC_322_1.kind == .prohibition && rule_CC_333_1_1.kind == .penalty && rule_CC_333_1_1.amounts.map (·.2) = [⟨10, 1⟩, ⟨6, 1⟩, ⟨2, 1⟩]) = true := by decide
+theorem golden_322_theft_and_333_1_motor_vehicle_tiers : (rule_CC_322_1.kind == .prohibition && rule_CC_333_1_1.kind == .penalty && rule_CC_333_1_1.amounts.map (·.2) = [⟨10, 1⟩, ⟨6, 1⟩]) = true := by decide
 theorem golden_334_b_otherwise_provided_motor_vehicle_penalty : (rule_CC_334_B.amounts.map (·.2) = [⟨2, 1⟩] && rule_CC_333_1_1.amounts.head?.map (·.2) == some ⟨10, 1⟩ && edgeExists rules "CC-334-B" "333.1(1)" .exception && edgeExists rules "CC-334-A" "333.1(1)" .exception && edgeExists rules "CC-334-B" "theft punishment otherwise provided by law" .exception) = true := by decide
 theorem golden_343_robbery_and_344_minimums : (rule_CC_343.kind == .prohibition && rule_CC_344_1.kind == .penalty && rule_CC_344_1.amounts.map (·.2) = [⟨5, 1⟩, ⟨7, 1⟩] && edgeExists rules "CC-344-2" "344(1)" .exception) = true := by decide
 theorem golden_346_extortion_saving_and_354_peace_officer_carveout : (rule_CC_346_1.kind == .prohibition && rule_CC_346_2.kind == .saving && edgeExists rules "CC-346-2" "346(1)" .exception && edgeExists rules "CC-354-4" "354(1)" .exception) = true := by decide

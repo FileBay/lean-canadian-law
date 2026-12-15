@@ -383,7 +383,8 @@ DATA = [
         "than 10 years, and to a minimum punishment of imprisonment for "
         "six months in the case of a third or subsequent offence under "
         "this subsection; or (b) on summary conviction, to imprisonment "
-        "for not more than two years less a day. External gap: 'motor "
+        "for not more than two years less a day. This mixed-unit "
+        "duration is recorded in prose. External gap: 'motor "
         "vehicle' (s. 2, cc-foundations)." + DEBT,
         [
             "the person commits theft",
@@ -400,7 +401,6 @@ DATA = [
         amounts=[
             ("maximum term of imprisonment on indictment, years", 10, 1),
             ("minimum term of imprisonment for a third or subsequent offence, months", 6, 1),
-            ("maximum term of imprisonment on summary conviction, years", 2, 1),
         ],
     ),
     R(
@@ -1206,7 +1206,7 @@ GOLDEN = [
         "golden_322_theft_and_333_1_motor_vehicle_tiers",
         '(rule_CC_322_1.kind == .prohibition && '
         'rule_CC_333_1_1.kind == .penalty && '
-        'rule_CC_333_1_1.amounts.map (·.2) = [⟨10, 1⟩, ⟨6, 1⟩, ⟨2, 1⟩]) = true',
+        'rule_CC_333_1_1.amounts.map (·.2) = [⟨10, 1⟩, ⟨6, 1⟩]) = true',
     ),
     (
         "golden_334_b_otherwise_provided_motor_vehicle_penalty",
