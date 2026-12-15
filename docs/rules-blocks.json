@@ -2172,7 +2172,25 @@
       "status": "done",
       "title": "Sexual activity evidence, hearings, publication bans, reputation and spouse charging",
       "updated": "2026-12-14",
-      "verifications": [],
+      "verifications": [
+        {
+          "layer": "cross-family-judge",
+          "who": "independent lawyer agent, cross-family judge; OpenAI Codex, GPT-6 Luna (different family from recorded drafter google/gemini-4-neon)",
+          "date": "2026-12-14",
+          "sourceVersion": "Criminal Code (C-46) as consolidated 2026-07-22; Justice Canada laws-lois-xml snapshot 855cdfc65207a6906c414e09a77d7f93267c5356; lims:pit-date 2026-07-18; lims:current-date 2026-07-21; English and French",
+          "statementHash": "stmt-51087ba1 (verify in docs/rules-blocks.json; parent claim issue #1014 hash stmt-3190601e)",
+          "scope": "All 47 rules and all 8 fields (376 fields), with a bilingual pass, definition closure, override neighborhoods, available rule assertions, and the error-pattern library.",
+          "found": "376 fields: 370 ok, 5 wrong, 1 contestable, 0 missing. Wrong: statement 2 (repeated relevance phrase; multiple norms combined, error pattern 39), conditions 3 (identifying-particulars limits omitted in ss. 276.03 and 276.07; spouse/offence scope omitted in s. 278). Contestable: kind 1 (s. 276.02-2 combines non-compellability and participation permission). Bilingual: 38 agree, 9 diverge with shared meaning, 0 unresolved. 85 recorded gap calls. Four escalations were adjudicated by an isolated same-family fallback because GPT-6.2-Sol was unavailable; three resolved, one kind question remains contestable.",
+          "artifact": "verifications/cc-sexual-activity-evidence/openai-codex-gpt-6-luna-2026-12-14.md; verifications/cc-sexual-activity-evidence/openai-codex-gpt-6-luna-2026-12-14.json; packet: verifications/cc-sexual-activity-evidence/openai-codex-gpt-6-luna-2026-12-14-packet.json",
+          "notChecked": [
+            "French version",
+            "case law",
+            "guidance divergence",
+            "provisions outside the closure",
+            "versions after the pinned date"
+          ]
+        }
+      ],
       "dependsOn": [
         "pilot-cc",
         "cc-assaults-sexual"
