@@ -3270,6 +3270,21 @@
           "bilingual": true,
           "report": "verifications/cpp-survivor-death-amounts/google-gemini-4-neon-2026-12-14.json",
           "summary": "38 rules (31 all-ok, 7 with findings: 7 missing overrides on s. 51 deeming / ss. 46(3)-(6) exclusions, 0 wrong, 0 unclear; 5 Daoust diverge-shared-meaning catches)"
+        },
+        {
+          "layer": "cross-family-judge",
+          "who": "independent cross-family lawyer agent: OpenAI Codex (gpt-6-luna runner)",
+          "date": "2026-12-15",
+          "sourceVersion": "Canada Pension Plan (C-8), English and French Justice Laws XML, consolidation stage 2026-11-13 (lims:pit-date 2026-10-31); src-data/laws-lois-xml snapshot 37bd482b1bbcff2da542853f6b14c7cf5b6f836f",
+          "scope": "all 38 rules and all eight fields (304 verdicts), bilingual review; statement hash stmt-13410e81, claim issue #1007",
+          "found": "9 override-field findings with 25 missing edges; 1 contestable formula floor on CPP-46-5; 0 wrong fields. The prior Gemini run’s 7 missing-edge findings and five bilingual divergence locations are sustained; this run additionally finds s. 46(5) and s. 58(5) edges and contests the s. 46(5) floor. Bilingual review: 32 agree, 6 diverge-shared-meaning, 0 unresolved.",
+          "artifact": "verifications/cpp-survivor-death-amounts/openai-codex-gpt-6-luna-2026-12-15.json",
+          "notChecked": [
+            "case law",
+            "guidance divergence",
+            "provisions outside the closure",
+            "versions after the pinned date"
+          ]
         }
       ],
       "comparators": "run-with-findings",
