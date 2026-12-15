@@ -1078,3 +1078,34 @@ cross-subsection exceptions on the provision that states them, and
 account for each statutory "to the extent that" qualification and
 non-duplication limit in the conditions or an equally explicit operative
 statement.
+
+### 67. A modifier in one disjunct applied as a rule-wide condition
+
+A condition attached to the first branch of a provision's disjunction
+was recorded as applying to the entire rule, improperly narrowing a
+separate branch. Instance: Bankruptcy and Insolvency Act
+s. 178(1)(a), `BIA-178-1-a` (Finding #380): “imposed by a court in
+respect of an offence” modifies the listed fines and orders before
+“or”, not the separate recognizance or bail debt. The French text
+likewise places “infligée ou rendue par un tribunal” in the first
+branch and specifies “en matière pénale” for the second. Check: no
+complete mechanical form; read each condition against its own
+disjunct in both official languages, and ensure it does not narrow
+another branch unless the text carries it across the disjunction.
+
+### 68. A counterfactual rebate baseline and payment-application trigger omitted
+
+A rule summarized repayment of an excess rebate without preserving
+that the earlier rebate must have included the amount and been paid to,
+or applied to a liability of, the person before the triggering event,
+and that excess is measured against the rebate entitlement assuming
+the underlying amount had not been paid. Instance: Excise Tax Act
+s. 178.8(7)(c)(iii), `ITC-178.8-7C` (Finding #327): the rule said an
+excess Division VI rebate previously paid/applied must be repaid, but
+omitted the inclusion trigger, application-to-liability branch, and
+counterfactual entitlement baseline. Check: for recapture or repayment
+rules, account for every statutory trigger and compare the amount owing
+with the express counterfactual baseline in the official provision;
+retain whether prior amounts were paid to or applied for the person's
+liability.
+
