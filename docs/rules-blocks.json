@@ -5996,6 +5996,22 @@
             "provisions outside ss. 124-132"
           ],
           "artifact": "verifications/pcmltfr-msb-vasp-reporting-b/claude-fable-5-2-2026-12-15.md"
+        },
+        {
+          "layer": "cross-family-judge",
+          "who": "independent cross-family lawyer agent: OpenAI Codex (GPT-6 Luna)",
+          "date": "2026-12-15",
+          "sourceVersion": "SOR/2002-184 (SOR-2002-184.xml / DORS-2002-184.xml), English and French, consolidation 2026-04-01; Justice Canada XML snapshot in src-data/laws-lois-xml",
+          "scope": "21 of 21 rules, 168 of 168 fields; bilingual EN/FR operative-text comparison; definitions and override relationships",
+          "found": "162 ok, 0 wrong, 0 missing, 6 contestable: PCMLTFR-125 actor; PCMLTFR-126, PCMLTFR-127-1 and PCMLTFR-129-1 statements (Daoust case-law rationale outside packet); PCMLTFR-132-1 statement and conditions (EN/FR transfer and recipient terminology with French linked-definition gap). Bilingual: 8 agree, 11 diverge/shared meaning, 2 diverge/contestable shared meaning.",
+          "notChecked": [
+            "French version",
+            "case law",
+            "guidance divergence",
+            "provisions outside the closure",
+            "versions after the pinned date"
+          ],
+          "artifact": "verifications/pcmltfr-msb-vasp-reporting-b/openai-codex-gpt-6-luna-2026-12-15.json"
         }
       ],
       "dependsOn": [
