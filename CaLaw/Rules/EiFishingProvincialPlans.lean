@@ -28,7 +28,8 @@ def rule_EIA_153_1 : Rule :=
     quote := "the Commission may, with the approval of the Governor in Council, make such regulations as it deems necessary respecting the establishment and operation of a scheme of employment insurance for self-employed persons engaged in fishing",
     formula := none,
     amounts := [],
-    defLinks := [] }
+    defLinks := [],
+    eiFishingCond := some { allOf := [.governorInCouncilApproved] } }
 
 def rule_EIA_153_2 : Rule :=
   { id := "EIA-153-2",
@@ -112,7 +113,8 @@ def rule_EIA_153_6_SPEAKER : Rule :=
     quote := "at the end of the debate the Speaker of the House of Commons shall, without delay or further debate or amendment, put every question necessary for the disposition of the motion",
     formula := none,
     amounts := [],
-    defLinks := ["EIA-153-4"] }
+    defLinks := ["EIA-153-4"],
+    eiFishingCond := some { allOf := [.repealDebateEnded] } }
 
 def rule_EIA_153_7 : Rule :=
   { id := "EIA-153-7",
@@ -170,7 +172,8 @@ def rule_EIA_153_2_1 : Rule :=
     quote := "the Commission may, with the approval of the Governor in Council, for the purposes of implementing the agreement and taking into account the application or effect of the provincial law, make any regulations that it considers necessary, including regulations (a) respecting the manner in which and the extent to which any provision of this Act or the regulations applies; and (b) adapting any provision of this Act or the regulations",
     formula := none,
     amounts := [],
-    defLinks := [] }
+    defLinks := [],
+    eiFishingCond := some { allOf := [.canadaAgreedWithProvinceOnLaw, .provincialLawReducesOrEliminatesBenefitsUnder69_2, .governorInCouncilApproved] } }
 
 def rule_EIA_153_2_2 : Rule :=
   { id := "EIA-153.2-2",
@@ -184,7 +187,8 @@ def rule_EIA_153_2_2 : Rule :=
     quote := "The regulations may provide for (a) the making of any financial adjustments and for the crediting or charging of the amount of any of those adjustments to the Employment Insurance Operating Account",
     formula := none,
     amounts := [],
-    defLinks := [] }
+    defLinks := [],
+    eiFishingCond := some { allOf := [.regulationsMadeUnder153_2_1] } }
 
 def rules : List Rule := [rule_EIA_153_1, rule_EIA_153_2, rule_EIA_153_3, rule_EIA_153_4, rule_EIA_153_5, rule_EIA_153_6, rule_EIA_153_6_SPEAKER, rule_EIA_153_7, rule_EIA_153_8, rule_EIA_153_9, rule_EIA_153_2_1, rule_EIA_153_2_2]
 
@@ -207,5 +211,18 @@ theorem golden_fp6_provincial_plan_powers_and_block_size : (rule_EIA_153_2_1.kin
 
 theorem combo_tabling_uses_sitting_day_definition : rule_EIA_153_5.defLinks.contains "EIA-153-9" = true := by decide
 theorem combo_repeal_outcomes_link_to_in_force_rule : (rule_EIA_153_7.defLinks.contains "EIA-153-4" && rule_EIA_153_8.defLinks.contains "EIA-153-4") = true := by decide
+
+theorem all_explicit_conditions_lifted :
+    rules.all (fun r => r.conditions.isEmpty == r.eiFishingCond.isNone) = true := by decide
+theorem rule_EIA_153_1_all : evalRuleEiFishingCond rule_EIA_153_1 [.governorInCouncilApproved] = true := by decide
+theorem rule_EIA_153_1_without_governorInCouncilApproved : evalRuleEiFishingCond rule_EIA_153_1 [] = false := by decide
+theorem rule_EIA_153_6_SPEAKER_all : evalRuleEiFishingCond rule_EIA_153_6_SPEAKER [.repealDebateEnded] = true := by decide
+theorem rule_EIA_153_6_SPEAKER_without_repealDebateEnded : evalRuleEiFishingCond rule_EIA_153_6_SPEAKER [] = false := by decide
+theorem rule_EIA_153_2_1_all : evalRuleEiFishingCond rule_EIA_153_2_1 [.canadaAgreedWithProvinceOnLaw, .provincialLawReducesOrEliminatesBenefitsUnder69_2, .governorInCouncilApproved] = true := by decide
+theorem rule_EIA_153_2_1_without_canadaAgreedWithProvinceOnLaw : evalRuleEiFishingCond rule_EIA_153_2_1 [.provincialLawReducesOrEliminatesBenefitsUnder69_2, .governorInCouncilApproved] = false := by decide
+theorem rule_EIA_153_2_1_without_provincialLawReducesOrEliminatesBenefitsUnder69_2 : evalRuleEiFishingCond rule_EIA_153_2_1 [.canadaAgreedWithProvinceOnLaw, .governorInCouncilApproved] = false := by decide
+theorem rule_EIA_153_2_1_without_governorInCouncilApproved : evalRuleEiFishingCond rule_EIA_153_2_1 [.canadaAgreedWithProvinceOnLaw, .provincialLawReducesOrEliminatesBenefitsUnder69_2] = false := by decide
+theorem rule_EIA_153_2_2_all : evalRuleEiFishingCond rule_EIA_153_2_2 [.regulationsMadeUnder153_2_1] = true := by decide
+theorem rule_EIA_153_2_2_without_regulationsMadeUnder153_2_1 : evalRuleEiFishingCond rule_EIA_153_2_2 [] = false := by decide
 
 end CaLaw.Rules.EiFishingProvincialPlans
