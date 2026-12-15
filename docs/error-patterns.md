@@ -965,3 +965,59 @@ targets; the second reader checks this against the statutory text.
 ### 56. Unclaimed sizing estimates counted as written rules
 
 An unclaimed block without an exported rules file may still mention an estimated rule count in its registry notes. Counting that number as written rules falsely labels the block as ready for checks. Prefer the actual exported list. With no export on an unclaimed row, count zero. Keep the legacy fallback for completed records. Regression cases exercise both an estimate-only row and an unclaimed row with a real export. Source: confirmed finding #1142.
+
+## Bilingual definition qualifiers
+
+### 57. The same qualification attaches to different actors in a definition
+
+Excise Tax Act s. 123(1), paragraph (b) of the definition of
+“telecommunication service”, qualifies the person whose facilities are made
+available in English and the person making them available in French (Finding
+#682). A supplier can make another person's facilities available, so treating
+the facility provider and the supplier as a single actor can hide the
+difference. Check each language independently for the actor modified by the
+qualification. Record both attachments in the rule and refer unresolved
+shared meaning for adjudication.
+
+## Excise Tax Act charging and place of supply
+
+### 58. A collection exception imports its factual protection into the actor
+
+Section 221(3) names a carrier making a particular taxable supply and
+separately applies the declaration and knowledge tests (Finding #680).
+Check the actor independently of the protected circumstances, and tie the
+knowledge deadline to tax on the particular supply even if the collection
+exception also covers incidental supplies. Reviewed fix: #681.
+
+### 59. A defined class loses exclusions or switches the person performing a test
+
+The definition of “related convention supplies” in s. 123(1) carries the
+same person through acquisition, use and supply, with a separate recipient
+test for promotional use (Finding #678). Trace each actor through the
+clauses. Retain both citations that disapply the catering exclusion and
+record the English and French attachment in paragraph (d). Reviewed fix:
+#679.
+
+### 60. A listed foreign issuer and an on-behalf-of scheme fall out of a definition
+
+The definition of “emission allowance” lists foreign national governments
+separately and permits a scheme implemented on a regulator's behalf
+(Finding #676). Check the eligible issuer and the eligible scheme
+independently. Preserve the prescribed-scheme and prescribed-property
+alternatives. Reviewed fix: #677.
+
+### 61. Failed location test incorrectly selects the billing fallback
+
+Schedule IX, Part VIII, s. 1 selects a branch based on whether the charge
+uses a qualifying account (Finding #674). Once that branch is selected, a
+failed ordinary-location test cannot trigger the initiating-facility test.
+Check an account whose facilities span two provinces. Reviewed fix: #675.
+
+### 62. Failed journey-location test incorrectly selects negotiation location
+
+Schedule IX, Part VI, s. 2 selects the origin branch when the first
+service's ticket or voucher specifies the continuous journey's origin
+(Finding #672). A specified origin with a failed origin or domestic
+stopover condition cannot trigger the negotiation branch. Check a journey
+with a specified origin and a different place of negotiation. Reviewed
+fix: #673.
