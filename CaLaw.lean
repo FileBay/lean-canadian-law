@@ -113,6 +113,7 @@ import CaLaw.Rules.CcAssaults
 import CaLaw.Rules.CcSexualOffences
 import CaLaw.Rules.KidnappingTraffickingAbduction
 import CaLaw.Rules.DefamatoryLibel
+import CaLaw.Rules.CcSpecialTheftRules
 import CaLaw.Rules.TheftRobbery
 import CaLaw.Rules.HateConversionTherapy
 import CaLaw.Rules.CppSurvivorDeathPayment
