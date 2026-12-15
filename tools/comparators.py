@@ -222,6 +222,7 @@ EN_PATTERNS = [
     ("excess-base", r"(?<!\bnot )(?<!\bnot to )exceed \${A}\b"),
     ("excess-base", r"in excess of \${A}\b"),
     ("excess-base", r"excess over \${A}\b"),
+    ("excess-base", r"\bc\s*[−–-]\s*\${A}\b"),
     ("floor-value", r"greater of \${A}\b"),
     ("floor-value", r"greater of (?:(?!\$)[^.;]){0,90}\${A}\b"),
     ("ge", r"at least \${A}\b"),
