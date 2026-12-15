@@ -9,6 +9,7 @@
 - Drafter family recorded on `main`: Grok, in the block notes (“same model family as the drafter, Grok”) and the recorded verifier description. This run is a different family.
 - Source: Excise Tax Act (E-15), Justice Canada XML snapshot `855cdfc65207a6906c414e09a77d7f93267c5356`; EN/FR LIMS pit date 2026-10-29; consolidation 2026-10-30.
 - EN SHA-256: `a7177f17c66f30b37dc47c9bc38f672540840dd3fb86714b90cecaf49c9fbbac`; FR SHA-256: `442c23e426c2eba8989870e11078136c0960f623043de1c950cb065cbe192c61`.
+- Priority-area intersection: no direct CBCA or provincial Securities Act intersection was identified in this federal ETA provisions packet.
 - Applicable-period limit: the consolidation says application provisions are omitted for ss. 279, 280.1, 280.2 and 280.3. This run judges the pinned consolidation text only and does not assert those provisions’ effective dates.
 
 ## Scope
