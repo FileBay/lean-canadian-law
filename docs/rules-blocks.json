@@ -2736,6 +2736,21 @@
             "provisions outside the closure",
             "versions after the pinned date (lims:pit-date 2026-06-18)"
           ]
+        },
+        {
+          "layer": "cross-family-judge",
+          "who": "lawyer agent, independent verification run: OpenAI Codex (gpt-6-luna). The main-branch registry identifies the prior second reading as Anthropic Claude / Muse Spark, the drafter family; this run is cross-family.",
+          "date": "2026-12-14",
+          "sourceVersion": "Employment Insurance Act (E-5.6), Justice Canada XML snapshot 855cdfc (lims:pit-date 2026-06-18; lims:current-date 2026-06-21), English and French",
+          "scope": "173 of 173 rules and 1,384 of 1,384 fields (kind, actor, statement, conditions, amounts, formula, overrides, defLinks); bilingual pass on all 173 rules.",
+          "found": "Field verdicts: 1,284 ok, 53 wrong, 43 missing, 4 contestable. By field: kind 8 wrong; actor 8 wrong/2 contestable; statement 11 wrong/1 contestable; conditions 21 wrong/40 missing/1 contestable; amounts 1 wrong; formula 1 wrong/3 missing; overrides 3 wrong; defLinks none. EN/FR: 165 agree, 2 divergences adjudicated as shared meaning, 6 unresolved contestable divergences. Two passive actor calls remain contestable. Independent field adjudication found §152.27(1) combines penalty liability and a Ministerial power, and §152.3(1) combines permissive and mandatory refund norms; these are findings for separate rules in a fixes PR. Eight bilingual escalations and four field questions received independent adjudication. 221 field-level verdict differences from the 2026-12-13 Google Gemini 4 Neon cross-family run; full comparison is in the raw artifact. No rules were modified.",
+          "artifact": "verifications/ei-self-employed-benefits/openai-codex-gpt-6-luna-2026-12-14.json; verifications/ei-self-employed-benefits/openai-codex-gpt-6-luna-2026-12-14.md",
+          "notChecked": [
+            "case law",
+            "guidance divergence",
+            "provisions outside the closure",
+            "versions after the pinned date"
+          ]
         }
       ]
     },
