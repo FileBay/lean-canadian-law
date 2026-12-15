@@ -1217,9 +1217,52 @@ inherited time limits, status tests, and election carve-outs in the
 conditions. No complete mechanical form.
 
 
+
+### 73. A paired deeming edge omits the shared operation
+
+A single deeming clause with branch-specific target comparators was split into
+separate edges, but a later edge recorded only its alternate target and lost
+the operation shared by the clause. Instance: Bankruptcy and Insolvency Act
+s. 86(3), `BIA-86-3` (Finding #281): the CPP 23(2) edge for subparagraph
+(c)(ii) did not carry the full shared operation that the provincial provision
+“is deemed to have the same effect and scope against any creditor, however
+secured,” together with its (c)(ii) target and scope. This differs from a
+missing second deeming occurrence, which has no edge at all. Check: for each
+edge split from a paired or multi-branch deeming clause, retain the shared
+operative predicate as well as that branch's target and scope; each distinct
+branch edge must carry the operation it encodes.
+
+### 74. A bilingual timing test omits a distinct reference point in one version
+
+A rule records the timing condition from one official-language version but
+does not identify that the parallel version measures the same event at a
+different reference point, leaving a boundary case invisible in the bilingual
+statement. Instance: Old Age Security Act s. 8(2), `OASPAY-8-2` (Finding #949,
+fix claim #1179): English requires age 65 to have been attained before the day
+the application was received, while French says the person has already
+attained 65 at receipt (`"a déjà atteint l’âge de soixante-cinq ans au moment
+de la réception de la demande"`). Receipt on the 65th birthday after the
+birthday has occurred is outside the English test but may fall within the
+French wording; the fix records the difference without deciding shared legal
+meaning. Check: compare timing reference points in both official texts for
+each bilingual condition, test the boundary event where their reference
+points differ, and record the text and unresolved legal meaning in the rule's
+statement and affected condition.
+
+### 75. Override edge direction contradicts the priority clause
+
+An override kind can point priority the wrong way even when its target,
+quoted words, and explanatory note are individually plausible. Instance:
+Bankruptcy and Insolvency Act s. 168.1(3) limits general discharge provisions
+to those not inconsistent with s. 168.1; the first record used `subjectTo`
+from s. 168.1(3) to the general provisions, although those provisions yield
+where inconsistent. Check: read the statutory qualifier and note together
+with the direction assigned to the edge kind. Ensure an `exception` target
+names the inconsistent portion to which the exception applies.
+
 ## Statutory quote scope
 
-### 73. A neighboring subsection masks a mismatched override quote
+### 76. A neighboring subsection masks a mismatched override quote
 
 A section-wide search can validate a phrase that belongs to a neighboring
 subsection. Criminal Code s. 7(3.73) uses “the act or omission,” while
