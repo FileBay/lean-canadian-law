@@ -134,10 +134,7 @@ DATA = [
         "and (b) including as an employer of such a person any "
         "person with whom the person enters into a contractual "
         "or other commercial relationship in respect of the "
-        "fishing occupation. “self-employed person” takes its "
-        "s. 152.01(1) meaning from rule EIA-152.01-SEP in the "
-        "ei-self-employed-benefits block and is not written "
-        "again here" + DEBT + ".",
+        "fishing occupation" + DEBT + ".",
         "the Commission may, with the approval of the Governor "
         "in Council, make such regulations as it deems "
         "necessary respecting the establishment and operation "
@@ -209,20 +206,25 @@ DATA = [
         def_links=["EIA-153-9", "EIA-153-4"],
     ),
     rule(
-        "EIA-153-6", "153(6)", "153", "definition", ACT,
-        "Disposition of the motion: the motion is taken up "
-        "after the ordinary hour of daily adjournment for not "
-        "more than four hours, and at the end of the debate "
-        "the Speaker shall, without delay or further debate "
-        "or amendment, put every question necessary for the "
-        "disposition of the motion.",
+        "EIA-153-6", "153(6)", "153", "duty", "the House of Commons",
+        "The House of Commons must take up the repeal motion after "
+        "the ordinary hour of daily adjournment for a period of no "
+        "more than four hours.",
         "The motion shall be taken up after the ordinary hour "
-        "of daily adjournment, for a period of not more than "
-        "four hours, and at the end of the debate the Speaker "
-        "of the House of Commons shall, without delay or "
-        "further debate or amendment, put every question "
-        "necessary for the disposition of the motion",
+        "of daily adjournment, for a period of not more than four hours",
         amounts=[("four hours, maximum debate on a repeal motion", 4, 1)],
+        def_links=["EIA-153-4"],
+    ),
+    rule(
+        "EIA-153-6-SPEAKER", "153(6)", "153", "duty",
+        "the Speaker of the House of Commons",
+        "At the end of the debate on the repeal motion, the Speaker "
+        "must put every question necessary to dispose of the motion "
+        "without delay or further debate or amendment" + DEBT + ".",
+        "at the end of the debate the Speaker of the House of Commons "
+        "shall, without delay or further debate or amendment, put every "
+        "question necessary for the disposition of the motion",
+        conditions=["The debate on the repeal motion has ended"],
         def_links=["EIA-153-4"],
     ),
     rule(
@@ -244,7 +246,10 @@ DATA = [
         "repealed if Parliament is prorogued or dissolved "
         "before the motion is disposed of or, if no motion "
         "has been filed, before the end of the period "
-        "mentioned in subsection (4).",
+        "mentioned in subsection (4). The French text states the two "
+        "deadlines without expressly limiting the second to cases where "
+        "no motion has been filed. The English qualifier makes explicit "
+        "which deadline applies when a motion is pending.",
         "The regulations are repealed if Parliament is "
         "prorogued or dissolved before the motion is disposed "
         "of or, if no motion has been filed, before the end "
@@ -321,12 +326,13 @@ DATA = [
         "this Act; and (c) the administration of benefits "
         "payable under this Act to persons employed or "
         "residing in the province, or who claimed under the "
-        "provincial law (including self-employed persons "
-        "within the meaning of subsection 152.01(1), encoded "
-        "at EIA-152.01-SEP in the ei-self-employed-benefits "
-        "block), and the increase or decrease of the amounts "
-        "of those benefits and of the number of weeks for "
-        "which they may be paid" + DEBT + ".",
+        "provincial law, and separately to self-employed persons "
+        "within the meaning of subsection 152.01(1) who work or "
+        "reside in the province or claimed under the provincial law. "
+        "The regulations may increase or decrease both benefit amounts "
+        "and the number of weeks of benefits for either group. The "
+        "French text groups both populations under a common test of "
+        "working, residing, or having made a provincial claim" + DEBT + ".",
         "The regulations may provide for (a) the making of "
         "any financial adjustments and for the crediting or "
         "charging of the amount of any of those adjustments "
@@ -352,10 +358,12 @@ GOLDEN = [
      'rule_EIA_153_4.defLinks == ["EIA-153-9"]) = true'),
     ("golden_fp3_motion_five_days_four_hours",
      '(rule_EIA_153_5.amounts.map (·.2) = [⟨5, 1⟩] && '
-     'rule_EIA_153_6.amounts.map (·.2) = [⟨4, 1⟩]) = true'),
+     'rule_EIA_153_6.amounts.map (·.2) = [⟨4, 1⟩] && '
+     'rule_EIA_153_6_SPEAKER.kind == .duty && '
+     'rule_EIA_153_6_SPEAKER.actor == "the Speaker of the House of Commons") = true'),
     ("golden_fp4_sitting_day_is_the_local_definition",
      '(rule_EIA_153_9.kind == .definition && '
-     'definitionIds == ["EIA-153-2", "EIA-153-4", "EIA-153-6", '
+     'definitionIds == ["EIA-153-2", "EIA-153-4", '
      '"EIA-153-7", "EIA-153-8", "EIA-153-9"]) = true'),
     ("golden_fp5_both_powers_notwithstanding_unencoded",
      '(edgeExists rules "EIA-153-1" "this Act" .notwithstanding && '
@@ -365,7 +373,7 @@ GOLDEN = [
     ("golden_fp6_provincial_plan_powers_and_block_size",
      '(rule_EIA_153_2_1.kind == .power && rule_EIA_153_2_2.kind == .power && '
      'rule_EIA_153_2_1.actor == "the Commission" && '
-     'rules.length == 11) = true'),
+     'rules.length == 12) = true'),
 ]
 
 INTERACTIONS = [

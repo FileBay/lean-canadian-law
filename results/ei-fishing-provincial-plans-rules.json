@@ -5,7 +5,7 @@
   "section": "153",
   "kind": "power",
   "actor": "the Commission",
-  "statement": "Fishing scheme regulation power: notwithstanding anything in this Act, the Commission may, with the approval of the Governor in Council, make the regulations it deems necessary for establishing and operating an employment insurance scheme for self-employed persons engaged in fishing, including regulations (a) including as a self-employed person engaged in fishing any person engaged in an activity or occupation related to or incidental to fishing, and (b) including as an employer of such a person any person with whom the person enters into a contractual or other commercial relationship in respect of the fishing occupation. “self-employed person” takes its s. 152.01(1) meaning from rule EIA-152.01-SEP in the ei-self-employed-benefits block and is not written again here (prose conditions marked debt).",
+  "statement": "Fishing scheme regulation power: notwithstanding anything in this Act, the Commission may, with the approval of the Governor in Council, make the regulations it deems necessary for establishing and operating an employment insurance scheme for self-employed persons engaged in fishing, including regulations (a) including as a self-employed person engaged in fishing any person engaged in an activity or occupation related to or incidental to fishing, and (b) including as an employer of such a person any person with whom the person enters into a contractual or other commercial relationship in respect of the fishing occupation (prose conditions marked debt).",
   "conditions": [
    "The regulations are approved by the Governor in Council"
   ],
@@ -113,12 +113,12 @@
   "id": "EIA-153-6",
   "provision": "153(6)",
   "section": "153",
-  "kind": "definition",
-  "actor": "the Act",
-  "statement": "Disposition of the motion: the motion is taken up after the ordinary hour of daily adjournment for not more than four hours, and at the end of the debate the Speaker shall, without delay or further debate or amendment, put every question necessary for the disposition of the motion.",
+  "kind": "duty",
+  "actor": "the House of Commons",
+  "statement": "The House of Commons must take up the repeal motion after the ordinary hour of daily adjournment for a period of no more than four hours.",
   "conditions": [],
   "overrides": [],
-  "quote": "The motion shall be taken up after the ordinary hour of daily adjournment, for a period of not more than four hours, and at the end of the debate the Speaker of the House of Commons shall, without delay or further debate or amendment, put every question necessary for the disposition of the motion",
+  "quote": "The motion shall be taken up after the ordinary hour of daily adjournment, for a period of not more than four hours",
   "formula": null,
   "amounts": [
    [
@@ -127,6 +127,24 @@
     1
    ]
   ],
+  "defLinks": [
+   "EIA-153-4"
+  ]
+ },
+ {
+  "id": "EIA-153-6-SPEAKER",
+  "provision": "153(6)",
+  "section": "153",
+  "kind": "duty",
+  "actor": "the Speaker of the House of Commons",
+  "statement": "At the end of the debate on the repeal motion, the Speaker must put every question necessary to dispose of the motion without delay or further debate or amendment (prose conditions marked debt).",
+  "conditions": [
+   "The debate on the repeal motion has ended"
+  ],
+  "overrides": [],
+  "quote": "at the end of the debate the Speaker of the House of Commons shall, without delay or further debate or amendment, put every question necessary for the disposition of the motion",
+  "formula": null,
+  "amounts": [],
   "defLinks": [
    "EIA-153-4"
   ]
@@ -153,7 +171,7 @@
   "section": "153",
   "kind": "definition",
   "actor": "the Act",
-  "statement": "Prorogation or dissolution: the regulations are repealed if Parliament is prorogued or dissolved before the motion is disposed of or, if no motion has been filed, before the end of the period mentioned in subsection (4).",
+  "statement": "Prorogation or dissolution: the regulations are repealed if Parliament is prorogued or dissolved before the motion is disposed of or, if no motion has been filed, before the end of the period mentioned in subsection (4). The French text states the two deadlines without expressly limiting the second to cases where no motion has been filed. The English qualifier makes explicit which deadline applies when a motion is pending.",
   "conditions": [],
   "overrides": [],
   "quote": "The regulations are repealed if Parliament is prorogued or dissolved before the motion is disposed of or, if no motion has been filed, before the end of the period mentioned in subsection (4)",
@@ -209,7 +227,7 @@
   "section": "153.2",
   "kind": "power",
   "actor": "the Commission",
-  "statement": "Content of provincial plan regulations: the regulations may provide for (a) financial adjustments and the crediting or charging of their amounts to the Employment Insurance Operating Account, including refunds of overpayments of employees' premiums and Part VII.1 premiums, adjustment payments between the province and the Government of Canada on premiums, and provincial reimbursement of benefits Canada paid under an administrative agreement; (b) the exchange of information obtained under the provincial law or this Act; and (c) the administration of benefits payable under this Act to persons employed or residing in the province, or who claimed under the provincial law (including self-employed persons within the meaning of subsection 152.01(1), encoded at EIA-152.01-SEP in the ei-self-employed-benefits block), and the increase or decrease of the amounts of those benefits and of the number of weeks for which they may be paid (prose conditions marked debt).",
+  "statement": "Content of provincial plan regulations: the regulations may provide for (a) financial adjustments and the crediting or charging of their amounts to the Employment Insurance Operating Account, including refunds of overpayments of employees' premiums and Part VII.1 premiums, adjustment payments between the province and the Government of Canada on premiums, and provincial reimbursement of benefits Canada paid under an administrative agreement; (b) the exchange of information obtained under the provincial law or this Act; and (c) the administration of benefits payable under this Act to persons employed or residing in the province, or who claimed under the provincial law, and separately to self-employed persons within the meaning of subsection 152.01(1) who work or reside in the province or claimed under the provincial law. The regulations may increase or decrease both benefit amounts and the number of weeks of benefits for either group. The French text groups both populations under a common test of working, residing, or having made a provincial claim (prose conditions marked debt).",
   "conditions": [
    "The regulations are made under subsection 153.2(1)"
   ],
