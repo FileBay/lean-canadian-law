@@ -2187,13 +2187,13 @@ def rule_DIV_112_2_4 : Rule :=
     provision := "112(2.4)",
     sectionLabel := "112",
     kind := .prohibition,
-    actor := "corporation receiving dividend on collateralized preferred share",
-    statement := "No deduction may be made under subsection 112(1), (2) or 138(6) on a dividend on a non-exempt subject share where (a) any person or partnership was obligated (absolutely or contingently) under an undertaking enabling an investor to reduce the impact of any loss on the subject share and any property is used (in whole or in part, directly or indirectly in any manner whatever) to secure the undertaking, or (b) the consideration for the subject share, or any other property received directly or indirectly by an issuer from an investor (or substituted property), is or includes (i) an investor obligation yielding income to the issuer (other than an obligation of a corporation that immediately before the subject share was issued would be related to the corporation that issued the subject share if this Act were read without reference to paragraph 251(5)(b)) or (ii) a revertible right to income payments, where that obligation or right was acquired by the issuer as part of a transaction or series including the issuance or acquisition of the subject share (or a share substituted therefor).",
+    actor := "particular corporation computing taxable income in respect of dividend on non-exempt share",
+    statement := "No deduction may be made under subsection 112(1), (2) or 138(6) in computing the taxable income of a particular corporation in respect of a dividend on a non-exempt subject share where (a) any person or partnership was obligated (absolutely or contingently) under an undertaking under which an investor is entitled (immediately or in the future) to receive or obtain any amount or benefit for the purpose of reducing the impact (in whole or in part) of any loss that an investor may sustain by virtue of the ownership, holding or disposition of the subject share and any property is used (in whole or in part, directly or indirectly in any manner whatever) to secure the undertaking, or (b) the consideration for the subject share, or any other property received directly or indirectly by an issuer from an investor (or substituted property), is or includes (i) an investor obligation to make payments required to be included, in whole or in part, in computing the income of the issuer (other than an obligation of a corporation that, immediately before the subject share was issued, would be related to the corporation that issued the subject share if this Act were read without reference to paragraph 251(5)(b)) or (ii) a right to receive payments required to be included, in whole or in part, in computing the income of the issuer, held on condition that the right or property substituted therefor may revert or pass to an investor or a person or partnership to be determined by an investor, where that obligation or right was acquired by the issuer as part of a transaction or series including the issuance or acquisition of the subject share (or a share substituted therefor).",
     conditions := ["para (a) covers only loss-impact reduction (not earnings assurance) and applies where ANY person or partnership is obligated", "Bilingual discrepancy (EN vs FR): EN para (b)(i) reads 'paragraph 251(5)(b)', whereas FR reads 'l'alinéa 251(1)b)'; encoding follows EN (consistent with s. 112(2.21))"],
     overrides := [
-      { kind := .exception, target := "112(1)", targetEncoded := true, words := "No deduction may be made under subsection 112(1) or 112(2) or subsection 138(6)", note := "denies s. 112(1) deduction on collateralized preferred shares" },
-      { kind := .exception, target := "112(2)", targetEncoded := true, words := "No deduction may be made under subsection 112(1) or 112(2) or subsection 138(6)", note := "denies s. 112(2) deduction on collateralized preferred shares" },
-      { kind := .exception, target := "251(5)(b)", targetEncoded := false, words := "if this Act were read without reference to paragraph 251(5)(b)", note := "counterfactual in para (b)(i) excluding option-based relatedness" },
+      { kind := .exception, target := "112(1)", targetEncoded := true, words := "No deduction may be made under subsection 112(1) or 112(2) or subsection 138(6)", note := "denies s. 112(1) deduction on collateralized shares" },
+      { kind := .exception, target := "112(2)", targetEncoded := true, words := "No deduction may be made under subsection 112(1) or 112(2) or subsection 138(6)", note := "denies s. 112(2) deduction on collateralized shares" },
+      { kind := .exception, target := "138(6)", targetEncoded := false, words := "No deduction may be made under subsection 112(1) or 112(2) or subsection 138(6)", note := "denies s. 138(6) insurer deduction on collateralized shares" },
     ],
     quote := "No deduction may be made under subsection 112(1) or 112(2) or subsection 138(6) in computing the taxable income of a particular corporation in respect of a dividend received on a share (in this subsection referred to as the “subject share”), other than an exempt share, of the capital stock of another corporation where",
     formula := none,
@@ -2618,7 +2618,9 @@ def rule_DIV_112_5 : Rule :=
     actor := "financial institution",
     statement := "Subsection 112(5.2) applies to a share disposition in a taxation year where (a) the taxpayer is a financial institution, (b) the share is mark-to-market property, and (c) the taxpayer received either a dividend while holding >5% (with non-arm's-length persons) of any class or a s. 84(3) deemed redemption dividend.",
     conditions := ["(a) taxpayer is a financial institution in the taxation year", "(b) share is a mark-to-market property for the taxation year", "(c) taxpayer received (i) a dividend on the share when the taxpayer and non-arm's-length persons held in total more than 5% of the issued shares of any class of the payer's capital stock, or (ii) a dividend on the share under subsection 84(3)"],
-    overrides := [],
+    overrides := [
+      { kind := .subjectTo, target := "112(5.2)", targetEncoded := true, words := "Subsection 112(5.2) applies to the disposition of a share by a taxpayer in a taxation year", note := "triggers s. 112(5.2) MTM proceeds adjustment on dividend-triggered dispositions" },
+    ],
     quote := "Subsection 112(5.2) applies to the disposition of a share by a taxpayer in a taxation year where",
     formula := none,
     amounts := [("ownershipTriggerPct", ⟨5, 100⟩)],
@@ -2720,9 +2722,14 @@ def rule_DIV_112_5_5 : Rule :=
     overrides := [
       { kind := .exception, target := "112(3)(a)", targetEncoded := true, words := "Subsections 112(3) to 112(4) and 112(4.2) do not apply", note := "yields general stop-loss rules to MTM regime" },
       { kind := .exception, target := "112(3)(b)", targetEncoded := true, words := "Subsections 112(3) to 112(4) and 112(4.2) do not apply", note := "yields corporate stop-loss rules to MTM regime" },
+      { kind := .exception, target := "112(3.01)", targetEncoded := true, words := "Subsections 112(3) to 112(4) and 112(4.2) do not apply", note := "yields s. 112(3.01) safe harbour inside range (3)-(4) to MTM regime" },
       { kind := .exception, target := "112(3.1)", targetEncoded := true, words := "Subsections 112(3) to 112(4) and 112(4.2) do not apply", note := "yields partnership stop-loss rules to MTM regime" },
+      { kind := .exception, target := "112(3.11)", targetEncoded := true, words := "Subsections 112(3) to 112(4) and 112(4.2) do not apply", note := "yields s. 112(3.11) safe harbour inside range (3)-(4) to MTM regime" },
+      { kind := .exception, target := "112(3.12)", targetEncoded := true, words := "Subsections 112(3) to 112(4) and 112(4.2) do not apply", note := "yields s. 112(3.12) safe harbour inside range (3)-(4) to MTM regime" },
       { kind := .exception, target := "112(3.2)", targetEncoded := true, words := "Subsections 112(3) to 112(4) and 112(4.2) do not apply", note := "yields trust stop-loss rules to MTM regime" },
       { kind := .exception, target := "112(3.3)", targetEncoded := true, words := "Subsections 112(3) to 112(4) and 112(4.2) do not apply", note := "yields post-s. 104(4) trust stop-loss rules to MTM regime" },
+      { kind := .exception, target := "112(3.31)", targetEncoded := true, words := "Subsections 112(3) to 112(4) and 112(4.2) do not apply", note := "yields s. 112(3.31) safe harbour inside range (3)-(4) to MTM regime" },
+      { kind := .exception, target := "112(3.32)", targetEncoded := true, words := "Subsections 112(3) to 112(4) and 112(4.2) do not apply", note := "yields s. 112(3.32) safe harbour inside range (3)-(4) to MTM regime" },
       { kind := .exception, target := "112(4)", targetEncoded := true, words := "Subsections 112(3) to 112(4) and 112(4.2) do not apply", note := "yields non-capital stop-loss rules to MTM regime" },
       { kind := .exception, target := "112(4.2)", targetEncoded := true, words := "Subsections 112(3) to 112(4) and 112(4.2) do not apply", note := "yields trust non-capital stop-loss rules to MTM regime" },
     ],
@@ -3636,21 +3643,32 @@ theorem combo_edge_38 : edgeExists rules "DIV-112-3B" "112(5.5)" .subjectTo = tr
 theorem combo_edge_39 : edgeExists rules "DIV-112-3.01" "112(3)(a)" .exception = true := by decide
 theorem combo_edge_40 : edgeExists rules "DIV-112-3.01" "112(3)(b)" .exception = true := by decide
 theorem combo_edge_41 : edgeExists rules "DIV-112-3.3" "112(3.2)" .notwithstanding = true := by decide
-theorem combo_edge_42 : edgeExists rules "DIV-112-5.2" "112(5.3)" .subjectTo = true := by decide
-theorem combo_edge_43 : edgeExists rules "DIV-112-5.3" "112(5.2)" .exception = true := by decide
-theorem combo_edge_44 : edgeExists rules "DIV-112-5.5" "112(3)(a)" .exception = true := by decide
-theorem combo_edge_45 : edgeExists rules "DIV-112-5.5" "112(3)(b)" .exception = true := by decide
-theorem combo_edge_46 : edgeExists rules "DIV-112-5.6" "112(3.01)" .exception = true := by decide
-theorem combo_edge_47 : edgeExists rules "DIV-112-9" "112(8)" .exception = true := by decide
-theorem combo_edge_48 : edgeExists rules "DIV-129-1.1" "129(1)(a)" .exception = true := by decide
-theorem combo_edge_49 : edgeExists rules "DIV-129-2" "129(1)(a)" .exception = true := by decide
-theorem combo_edge_50 : edgeExists rules "DIV-129-4-FII" "129(4)" .exception = true := by decide
-theorem combo_edge_51 : edgeExists rules "DIV-129-6A" "129(4)" .exception = true := by decide
-theorem combo_edge_52 : edgeExists rules "DIV-129-7" "89(1)" .exception = true := by decide
-theorem combo_edge_53 : edgeExists rules "DIV-186-1.1" "186(1)" .notwithstanding = true := by decide
-theorem combo_edge_54 : edgeExists rules "DIV-186-5" "129(4)" .exception = true := by decide
-theorem combo_edge_55 : edgeExists rules "DIV-186-7" "186(4)" .forGreaterCertainty = true := by decide
-theorem combo_edge_56 : edgeExists rules "DIV-186.1-EXEMPT" "186(1)" .exception = true := by decide
+theorem combo_edge_42 : edgeExists rules "DIV-112-5" "112(5.2)" .subjectTo = true := by decide
+theorem combo_edge_43 : edgeExists rules "DIV-112-5.2" "112(5.3)" .subjectTo = true := by decide
+theorem combo_edge_44 : edgeExists rules "DIV-112-5.3" "112(5.2)" .exception = true := by decide
+theorem combo_edge_45 : edgeExists rules "DIV-112-5.5" "112(3)(a)" .exception = true := by decide
+theorem combo_edge_46 : edgeExists rules "DIV-112-5.5" "112(3)(b)" .exception = true := by decide
+theorem combo_edge_47 : edgeExists rules "DIV-112-5.5" "112(3.01)" .exception = true := by decide
+theorem combo_edge_48 : edgeExists rules "DIV-112-5.5" "112(3.1)" .exception = true := by decide
+theorem combo_edge_49 : edgeExists rules "DIV-112-5.5" "112(3.11)" .exception = true := by decide
+theorem combo_edge_50 : edgeExists rules "DIV-112-5.5" "112(3.12)" .exception = true := by decide
+theorem combo_edge_51 : edgeExists rules "DIV-112-5.5" "112(3.2)" .exception = true := by decide
+theorem combo_edge_52 : edgeExists rules "DIV-112-5.5" "112(3.3)" .exception = true := by decide
+theorem combo_edge_53 : edgeExists rules "DIV-112-5.5" "112(3.31)" .exception = true := by decide
+theorem combo_edge_54 : edgeExists rules "DIV-112-5.5" "112(3.32)" .exception = true := by decide
+theorem combo_edge_55 : edgeExists rules "DIV-112-5.5" "112(4)" .exception = true := by decide
+theorem combo_edge_56 : edgeExists rules "DIV-112-5.5" "112(4.2)" .exception = true := by decide
+theorem combo_edge_57 : edgeExists rules "DIV-112-5.6" "112(3.01)" .exception = true := by decide
+theorem combo_edge_58 : edgeExists rules "DIV-112-9" "112(8)" .exception = true := by decide
+theorem combo_edge_59 : edgeExists rules "DIV-129-1.1" "129(1)(a)" .exception = true := by decide
+theorem combo_edge_60 : edgeExists rules "DIV-129-2" "129(1)(a)" .exception = true := by decide
+theorem combo_edge_61 : edgeExists rules "DIV-129-4-FII" "129(4)" .exception = true := by decide
+theorem combo_edge_62 : edgeExists rules "DIV-129-6A" "129(4)" .exception = true := by decide
+theorem combo_edge_63 : edgeExists rules "DIV-129-7" "89(1)" .exception = true := by decide
+theorem combo_edge_64 : edgeExists rules "DIV-186-1.1" "186(1)" .notwithstanding = true := by decide
+theorem combo_edge_65 : edgeExists rules "DIV-186-5" "129(4)" .exception = true := by decide
+theorem combo_edge_66 : edgeExists rules "DIV-186-7" "186(4)" .forGreaterCertainty = true := by decide
+theorem combo_edge_67 : edgeExists rules "DIV-186.1-EXEMPT" "186(1)" .exception = true := by decide
 
 /-- Whole dollars as an amount, for golden cases. -/
 def d (n : Int) : Amount := Amount.ofInt n
