@@ -3207,15 +3207,21 @@ DATA += [
     R("BIA-101-2", "101(2)", "101", "power", "court",
       "If a transaction referred to in subsection 101(1) has occurred "
       "(bankrupt corporation paying a non-stock dividend or redeeming or "
-      "purchasing shares for cancellation within one year before the initial "
-      "bankruptcy event through bankruptcy), the court may give judgment to "
+      "purchasing shares for cancellation during the period beginning on the "
+      "day that is one year before the initial bankruptcy event and ending "
+      "on the date of the bankruptcy, both dates included), the court may "
+      "give judgment to "
       "the trustee against the directors, jointly and severally "
       "(solidarily), for the unrepaid dividend or redemption or purchase "
       "price with interest, if it finds (a) the transaction occurred when "
       "the corporation was insolvent or rendered it insolvent, and (b) the "
       "directors had no reasonable grounds to believe otherwise. The "
       "judgment amount is an input (the unrepaid amount), not a computation.",
-      ["A transaction referred to in subsection 101(1) has occurred",
+      ["A corporation that is bankrupt paid a non-stock dividend, or "
+       "redeemed or purchased shares for cancellation, during the period "
+       "beginning on the day that is one year before the date of the initial "
+       "bankruptcy event and ending on the date of the bankruptcy, both "
+       "dates included",
        "(a) Insolvent at the time, or rendered insolvent",
        "(b) No reasonable grounds for the directors to believe the "
        "corporation was not, or would not be rendered, insolvent"],
@@ -3226,8 +3232,11 @@ DATA += [
     R("BIA-101-2.01", "101(2.01)", "101", "power", "court",
       "If a transaction referred to in subsection 101(1) has occurred "
       "(bankrupt corporation paying termination, severance, incentive or "
-      "other benefits to a director, officer or manager within one year "
-      "before the initial bankruptcy event through bankruptcy), the court "
+      "other benefits to a director, an officer, or any person who manages or "
+      "supervises the management of the business and affairs of the "
+      "corporation, during the period beginning on the day that is one year "
+      "before the initial bankruptcy event and ending on the date of the "
+      "bankruptcy, both dates included), the court "
       "may give judgment to the trustee against the directors, jointly and "
       "severally (solidarily), for the unrepaid termination, severance, "
       "incentive or other benefits with interest, if it finds (a) the "
@@ -3236,7 +3245,12 @@ DATA += [
       "corporation received, and was outside the ordinary course of "
       "business, and (b) the directors had no reasonable grounds to believe "
       "otherwise on each point.",
-      ["A transaction referred to in subsection 101(1) has occurred",
+      ["A corporation that is bankrupt paid termination pay, severance pay, "
+       "incentive benefits or other benefits to a director, an officer, or "
+       "any person who manages or supervises the management of the business "
+       "and affairs of the corporation, during the period beginning on the "
+       "day that is one year before the date of the initial bankruptcy event "
+       "and ending on the date of the bankruptcy, both dates included",
        "(a) Insolvent or rendered insolvent, conspicuously over fair market "
        "value, and outside the ordinary course of business (all)",
        "(b) No reasonable grounds for the directors to believe the "
