@@ -998,8 +998,6 @@ Income Tax Act s. 112(2.4) bars deductions under ss. 112(1), 112(2), and
 composite exception or override phrase and record an edge for each target;
 mark targets outside the slice `targetEncoded := false`.
 
-
-
 ### 55. A deeming scope names multiple encoded provisions but records one
 
 A deeming provision expressly applies for the purposes of more
@@ -1218,6 +1216,8 @@ complete parent chapeau and branch in both official languages; record
 inherited time limits, status tests, and election carve-outs in the
 conditions. No complete mechanical form.
 
+
+
 ### 73. A paired deeming edge omits the shared operation
 
 A single deeming clause with branch-specific target comparators was split into
@@ -1260,7 +1260,20 @@ where inconsistent. Check: read the statutory qualifier and note together
 with the direction assigned to the edge kind. Ensure an `exception` target
 names the inconsistent portion to which the exception applies.
 
-### 76. An application gate omits edges to provisions inside its scope
+### 76. A shared bilingual phrase is omitted while an extra-language limb is retained
+
+A rule silently follows only the extra limb in one language and loses a phrase
+that both official texts share, without recording the express-text divergence.
+Instance: Excise Tax Act s. 171.1(1)(a), `ITC-171.1-1` (Finding #325): the
+English text covers things done “in the course of that business or in
+connection with it,” while French says “dans le cadre de cette entreprise.”
+The published rule retained only “in connection with it,” omitting the shared
+course-of-business phrase and leaving the extra English wording unmarked. Check:
+compare each operative phrase in both official-language texts; preserve shared
+meaning in the rule and explicitly record any additional or absent limb in the
+statement and affected edge note. No complete mechanical form.
+
+### F-745. An application gate omits edges to provisions inside its scope
 
 A provision that extends the application of rules to a named schedule,
 Part, or class is encoded with no `subjectTo` edges to the affected
@@ -1276,7 +1289,7 @@ target. Verify the target inventory and edge words against the official
 text. This differs from Pattern 18's missing edges for replacement or
 displacement.
 
-### 77. A prior-period prohibition loses its extent and exception gates
+### F-744. A prior-period prohibition loses its extent and exception gates
 
 A prohibition rule captures an exception but omits the main trigger's
 prior-period condition or its extent limit, or broadens a nested timing
@@ -1288,7 +1301,7 @@ months” to “within 3 months.” Check each operative clause and exception
 against the rule conditions, including whether the statutory comparison
 is strict or inclusive.
 
-### 78. A direct prohibition is mislabeled as an application gate
+### F-746. A direct prohibition is mislabeled as an application gate
 
 A rule that directly bars an actor from acting before a stated time is
 encoded as an `applicationGate`, obscuring the regulated actor and the
