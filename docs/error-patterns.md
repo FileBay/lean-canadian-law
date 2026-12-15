@@ -976,7 +976,7 @@ the subsections in the stated range and compare them with encoded
 provisions and override targets; each encoded provision in range needs
 the corresponding edge.
 
-### 53. Hypothetical cross-reference encoded as an override edge
+### 55. Hypothetical cross-reference encoded as an override edge
 
 A provision that borrows a time limit, threshold, or measure from
 another provision through a counterfactual or hypothetical
