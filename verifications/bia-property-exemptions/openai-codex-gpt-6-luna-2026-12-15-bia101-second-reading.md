@@ -2,7 +2,7 @@
 
 **Reviewer of record:** Independent second reader; OpenAI Codex (GPT-6); 2026-12-15.
 
-**Source version:** Justice Canada `laws-lois-xml` snapshot `855cdfc65207a6906c414e09a77d7f93267c5356`, BIA B-3, pit date 2026-06-20; draft source repo `richardsondx/lean-canadian-law` commit `587a82974b408955d35ffba69d22bff3b2815db7`.
+**Source version:** Justice Canada `laws-lois-xml` snapshot `855cdfc65207a6906c414e09a77d7f93267c5356`, BIA B-3, pit date 2026-06-20; draft source repo `richardsondx/lean-canadian-law` commit `e193e48b2eeb4963491231c39fad649f38b1af3f`.
 
 **Scope:** Blind field-by-field review of `BIA-101-2` and `BIA-101-2.01` against the full English and French text of BIA subsections 101(1), 101(2), and 101(2.01), with `docs/rule-shape.md`. The reader received the draft rules and statutory text only, without drafting notes.
 
