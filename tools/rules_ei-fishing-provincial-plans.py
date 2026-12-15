@@ -329,8 +329,11 @@ DATA = [
         "provincial law, and separately to self-employed persons "
         "within the meaning of subsection 152.01(1) who work or "
         "reside in the province or claimed under the provincial law. "
-        "The regulations may increase or decrease both benefit amounts "
-        "and the number of weeks of benefits for either group. The "
+        "For those persons, the regulations may increase or decrease "
+        "the amount of benefits payable and the number of weeks for "
+        "which benefits may be paid to or in respect of them. The "
+        "incorporated definition is EIA-152.01-SEP in "
+        "ei-self-employed-benefits. The "
         "French text groups both populations under a common test of "
         "working, residing, or having made a provincial claim" + DEBT + ".",
         "The regulations may provide for (a) the making of "
