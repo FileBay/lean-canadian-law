@@ -106,6 +106,7 @@ import CaLaw.Rules.SexualCommodification
 import CaLaw.Rules.OasPensionPayment
 import CaLaw.Rules.MaidSuicideOrgans
 import CaLaw.Rules.BodilyHarmThreats
+import CaLaw.Rules.CcAssaults
 import CaLaw.Rules.KidnappingTraffickingAbduction
 import CaLaw.Rules.DefamatoryLibel
 import CaLaw.Rules.TheftRobbery
