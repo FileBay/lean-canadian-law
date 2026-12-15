@@ -521,12 +521,29 @@ DATA += [
       "has any force or effect until the trustee has been discharged or the "
       "insolvent person becomes bankrupt;"),
     R("BIA-69.1-1-c", "69.1(1)(c)", "69.1", "prohibition", "Her Majesty in right of Canada",
-      "Her Majesty in right of Canada may not exercise her rights under ITA "
-      "224(1.2) or a referring CPP or EI Act provision against an insolvent "
-      "person who is a tax debtor under it, until the trustee is "
-      "discharged, six months have elapsed after court approval of the "
-      "proposal, or the insolvent person becomes bankrupt." + CROWN,
-      ["The insolvent person is a tax debtor under the provision",
+      "Subject to BIA 69.1(2) to (6) and sections 69.4, 69.5 and 69.6, "
+      "on the filing of a proposal under BIA 62(1) in respect of an "
+      "insolvent person, Her Majesty in right of Canada may not exercise "
+      "her rights under ITA "
+      "224(1.2) or any CPP or EI Act provision that refers to ITA 224(1.2) "
+      "and provides for the collection of a contribution (as defined in the "
+      "CPP), an employee's premium or employer's premium (as defined in the "
+      "EI Act), or a premium under Part VII.1 of the EI Act, and of any "
+      "related interest, penalties or other amounts, in respect of an "
+      "insolvent person who is a tax debtor under that subsection or "
+      "provision, until the trustee is discharged, six months have elapsed "
+      "after court approval of the proposal, or the insolvent person becomes "
+      "bankrupt." + CROWN,
+      ["A proposal under BIA 62(1) has been filed in respect of an "
+       "insolvent person; the stay is subject to BIA 69.1(2) to (6) and "
+       "sections 69.4, 69.5 and 69.6",
+       "The rights exercised are under ITA 224(1.2), or under a CPP or EI "
+       "Act provision referring to ITA 224(1.2) that provides for "
+       "collecting a CPP contribution, an EI employee's or employer's "
+       "premium, or an EI Part VII.1 premium, and any related interest, "
+       "penalties or other amounts",
+       "The insolvent person is a tax debtor under that subsection or "
+       "provision (rights exercised in respect of the insolvent person)",
        "Ends at the earliest of: trustee discharged; six months after court "
        "approval of the proposal; bankruptcy"],
       "six months have elapsed following court approval of the proposal, "
