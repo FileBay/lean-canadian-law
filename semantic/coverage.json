@@ -3,8 +3,8 @@
   "snapshot": "855cdfc65207a6906c414e09a77d7f93267c5356",
   "totals": {
     "encoded": 7048,
-    "verified": 27,
-    "bindings": 29
+    "verified": 32,
+    "bindings": 34
   },
   "instruments": {
     "acts_with_rules": 9,
@@ -39,7 +39,7 @@
     },
     "Income Tax Act (I-3.3)": {
       "encoded": 1965,
-      "verified": 22
+      "verified": 27
     },
     "Old Age Security Act (O-9)": {
       "encoded": 431,
@@ -499,7 +499,7 @@
       "act": "Income Tax Act (I-3.3)",
       "block": "ita-cwb",
       "encoded": 42,
-      "verified": 22
+      "verified": 27
     },
     {
       "act": "Income Tax Act (I-3.3)",
@@ -965,6 +965,61 @@
       "scope": "For the December 31 period, include the January 1 period’s working income and adjusted net income in their respective totals where subsection (11) applies.",
       "unresolved": [
         "Supply the applicable periods and both income components with positive denominators. No other income computations or bankruptcy circumstances are derived."
+      ]
+    },
+    {
+      "semantic_id": "calaw-cwb-122.7-12a",
+      "block": "ita-cwb",
+      "rule": "CWB-122.7-12a",
+      "competing": [],
+      "verdict": "VERIFIED",
+      "scope": "For a death after June 30, Canadian residence is deemed for the period from death to year-end, at the supplied pre-death Canadian place when known.",
+      "unresolved": [
+        "Supply a valid death month and any known Canadian place of residence immediately before death. Whole-year or pre-death residency is evaluated separately. The evaluator supplies no place when a Canadian place is not supplied."
+      ]
+    },
+    {
+      "semantic_id": "calaw-cwb-122.7-12b",
+      "block": "ita-cwb",
+      "rule": "CWB-122.7-12b",
+      "competing": [],
+      "verdict": "VERIFIED",
+      "scope": "For a death after June 30, the year-end age is the age the person would have attained if alive on December 31.",
+      "unresolved": [
+        "Supply the birth year and death year, with birth year at or before death year. The evaluator derives age by taking the year difference and does not establish date-of-birth facts."
+      ]
+    },
+    {
+      "semantic_id": "calaw-cwb-122.7-12c",
+      "block": "ita-cwb",
+      "rule": "CWB-122.7-12c",
+      "competing": [],
+      "verdict": "VERIFIED",
+      "scope": "For a death after June 30, the deceased is deemed to be the surviving person’s year-end cohabiting spouse or common-law partner if the relationship existed immediately before death and the survivor has no other such partner at year-end.",
+      "unresolved": [
+        "Supply both relationship findings for the particular surviving person. The evaluator takes the underlying cohabitation definition as an input."
+      ]
+    },
+    {
+      "semantic_id": "calaw-cwb-122.7-12d",
+      "block": "ita-cwb",
+      "rule": "CWB-122.7-12d",
+      "competing": [],
+      "verdict": "VERIFIED",
+      "scope": "For a death after June 30, attribute an actual return filed by the deceased’s legal representative to the deceased.",
+      "unresolved": [
+        "Supply that the representative had legal authority and filed the particular return. The return-definition exclusion and the actual filing deadline are separate from attribution."
+      ]
+    },
+    {
+      "semantic_id": "calaw-cwb-d-roi",
+      "block": "ita-cwb",
+      "rule": "CWB-D-ROI",
+      "competing": [],
+      "verdict": "VERIFIED",
+      "scope": "The return must be required or would be required if Part I tax were payable, and must fall outside all four listed excluded return categories.",
+      "unresolved": [
+        "Supply the return’s classification and the actual and counterfactual obligation findings. The evaluator does not establish the underlying filing duties or that a return has been filed."
       ]
     }
   ]
