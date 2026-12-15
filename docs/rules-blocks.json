@@ -5858,6 +5858,21 @@
             "versions after the pinned date"
           ],
           "statementHash": "stmt-96231549 (claim issue 700)"
+        },
+        {
+          "layer": "cross-family-judge",
+          "who": "independent cross-family lawyer agent (Google Gemini 4 Neon, judging Moonshot Kimi kimi-k3.1-pro draft; operated by @muzammilrahimi)",
+          "date": "2026-12-15",
+          "sourceVersion": "Proceeds of Crime (Money Laundering) and Terrorist Financing Act (P-24.501), SOR-2002-184.xml, English and French, lims:pit-date 2026-03-26, lims:current-date 2026-03-31, src-data/laws-lois-xml",
+          "scope": "44 of 44 rules, 352 of 352 fields (kind, actor, statement, conditions, amounts, formula, overrides, defLinks), English and French; bilingual pass on all 44 rules (checkout c85757a)",
+          "found": "337 ok, 8 wrong, 5 missing, 2 contestable across 352 fields (29 of 44 rules right on all 8 fields; 0 anchor failures). Defects by field: statement: 2 wrong, 4 missing, 1 contestable; conditions: 2 wrong, 1 contestable; defLinks: 4 wrong, 1 missing. Bilingual pass (44 rules): 42 agree, 2 diverge-shared-meaning, 0 diverge-escalate. 3 gap calls, 0 escalations.",
+          "notChecked": [
+            "Lean build: lake build CaLaw was not run for this read-only verification run; slice kernel theorems are checked by repository CI",
+            "case law",
+            "guidance divergence",
+            "provisions outside this block's XML scope"
+          ],
+          "artifact": "verifications/pcmltfr-msb-vasp-reporting-a/gemini-4-neon-2026-12-15.md"
         }
       ],
       "dependsOn": [],
