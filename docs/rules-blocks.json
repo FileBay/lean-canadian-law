@@ -4756,6 +4756,21 @@
             "provisions outside the closure",
             "versions after the pinned date"
           ]
+        },
+        {
+          "layer": "cross-family-judge",
+          "who": "independent cross-family lawyer agent (Anthropic Claude Fable 5.2, judging Google Gemini 4 Neon draft; operated by @muzammilrahimi)",
+          "date": "2026-12-15",
+          "sourceVersion": "Excise Tax Act (E-15), E-15.xml, English and French, lims:pit-date 2026-10-29, lims:current-date 2026-10-29, src-data/laws-lois-xml",
+          "scope": "19 of 19 rules, 152 of 152 fields (kind, actor, statement, conditions, amounts, formula, overrides, defLinks), English and French; bilingual pass on all 19 rules (checkout c85757a)",
+          "found": "147 ok, 0 wrong, 0 missing, 5 contestable across 152 fields (14 of 19 rules right on all 8 fields; 0 anchor failures). Defects by field: actor: 1 contestable; statement: 1 contestable; conditions: 2 contestable; overrides: 1 contestable. Bilingual pass (19 rules): 13 agree, 6 diverge-shared-meaning, 0 diverge-escalate. 6 gap calls, 0 escalations.",
+          "notChecked": [
+            "Lean build: lake build CaLaw was not run for this read-only verification run; slice kernel theorems are checked by repository CI",
+            "case law",
+            "guidance divergence",
+            "provisions outside this block's XML scope"
+          ],
+          "artifact": "verifications/eta-admin-general/claude-fable-5-2-2026-12-15.md"
         }
       ],
       "comparators": "not-applicable",
