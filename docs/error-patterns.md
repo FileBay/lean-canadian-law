@@ -1271,7 +1271,7 @@ where inconsistent. Check: read the statutory qualifier and note together
 with the direction assigned to the edge kind. Ensure an `exception` target
 names the inconsistent portion to which the exception applies.
 
-### 91. Two deontic modalities (discretionary power and mandatory duty) bundled into one rule
+### 92. Two deontic modalities (discretionary power and mandatory duty) bundled into one rule
 
 A single rule bundles two distinct operative statements with
 different deontic modalities—such as a discretionary `"may"`
