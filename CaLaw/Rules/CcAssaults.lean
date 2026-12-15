@@ -24,7 +24,7 @@ def rule_CC_2_BH : Rule :=
     sectionLabel := "2",
     kind := .definition,
     actor := "the Act",
-    statement := "In the Criminal Code, \"bodily harm\" means any hurt or injury to a person that interferes with the health or comfort of the person and that is more than merely transient or trifling in nature.",
+    statement := "In the Criminal Code, \"bodily harm\" means any hurt or injury to a person that interferes with the health or comfort of the person and that is more than merely transient or trifling in nature. The French uses blessure and refers to health or well-being.",
     conditions := [],
     overrides := [],
     quote := "bodily harm means any hurt or injury to a person that interferes with the health or comfort of the person and that is more than merely transient or trifling in nature;",
@@ -192,29 +192,15 @@ def rule_CC_267 : Rule :=
   { id := "CC-267",
     provision := "267",
     sectionLabel := "267",
-    kind := .prohibition,
-    actor := "every person",
-    statement := "Every person commits the offence under s. 267 who, in committing an assault, carries, uses or threatens to use a weapon or an imitation of one, causes bodily harm to the complainant, or chokes, suffocates or strangles the complainant. The punishment is carried in CC-267-P.",
-    conditions := ["the person is committing an assault (s. 265)", "and carries, uses or threatens to use a weapon or an imitation of one, or causes bodily harm to the complainant, or chokes, suffocates or strangles the complainant"],
-    overrides := [],
-    quote := "who, in committing an assault, (a) carries, uses or threatens to use a weapon or an imitation thereof, (b) causes bodily harm to the complainant, or (c) chokes, suffocates or strangles the complainant.",
-    formula := none,
-    amounts := [],
-    defLinks := ["CC-2-WPN", "CC-2-BH", "CC-2-COMP"] }
-
-def rule_CC_267_P : Rule :=
-  { id := "CC-267-P",
-    provision := "267",
-    sectionLabel := "267",
     kind := .penalty,
-    actor := "every person who commits the s. 267 offence",
-    statement := "Every person who commits the s. 267 offence is guilty of an indictable offence and liable to imprisonment for a term of not more than 10 years, or is guilty of an offence punishable on summary conviction.",
-    conditions := [],
+    actor := "every person",
+    statement := "A person who, in committing an assault, carries, uses or threatens to use a weapon or an imitation of one, causes bodily harm to the complainant, or chokes, suffocates or strangles the complainant is liable on indictment to imprisonment for at most ten years or is guilty of an offence punishable on summary conviction (prose conditions marked debt).",
+    conditions := ["The person commits an assault", "The person carries, uses or threatens to use a weapon or an imitation, causes bodily harm to the complainant, or chokes, suffocates or strangles the complainant"],
     overrides := [],
     quote := "Every person is guilty of an indictable offence and liable to imprisonment for a term of not more than 10 years or is guilty of an offence punishable on summary conviction who, in committing an assault,",
     formula := none,
-    amounts := [("max_indictable_years", ⟨10, 1⟩)],
-    defLinks := ["CC-2-COMP"] }
+    amounts := [("maximum imprisonment on indictment, years", ⟨10, 1⟩)],
+    defLinks := ["CC-2-WPN", "CC-2-BH", "CC-2-COMP"] }
 
 def rule_CC_268_1 : Rule :=
   { id := "CC-268-1",
@@ -355,7 +341,7 @@ def rule_CC_269_01_EMPLOYEE : Rule :=
     sectionLabel := "269.01",
     kind := .definition,
     actor := "the Act",
-    statement := "In s. 269.01, a public transit employee is an individual working for or contracted to work for an organization that provides passenger transportation services to the public.",
+    statement := "In s. 269.01, a public transit employee is an individual working for or contracted to work for an organization that provides passenger transportation services to the public. The French includes contractors within a common clause.",
     conditions := [],
     overrides := [],
     quote := "public transit employee means an individual who works for, or is contracted to work for, an organization that provides passenger transportation services to the public",
@@ -603,7 +589,7 @@ def rule_CC_270_1_3 : Rule :=
     amounts := [("maximum imprisonment on indictment, years", ⟨5, 1⟩)],
     defLinks := [] }
 
-def rules : List Rule := [rule_CC_2_BH, rule_CC_2_COMP, rule_CC_2_PO, rule_CC_2_PUBO, rule_CC_264_1_1, rule_CC_264_1_2, rule_CC_264_1_3, rule_CC_265_1, rule_CC_265_2, rule_CC_265_3, rule_CC_265_4, rule_CC_266, rule_CC_267, rule_CC_267_P, rule_CC_268_1, rule_CC_268_2, rule_CC_268_3, rule_CC_268_4, rule_CC_268_1_1, rule_CC_268_1_2, rule_CC_269, rule_CC_269_P, rule_CC_269_01_1, rule_CC_269_01_EMPLOYEE, rule_CC_269_01_VEHICLE, rule_CC_269_1_1, rule_CC_269_1_1P, rule_CC_269_1_OFFICIAL, rule_CC_269_1_TORTURE, rule_CC_269_1_3, rule_CC_269_1_4, rule_CC_270_1, rule_CC_270_2, rule_CC_270_01_1, rule_CC_270_01_2, rule_CC_270_02, rule_CC_270_02_P, rule_CC_270_03, rule_CC_270_1_1, rule_CC_270_1_2, rule_CC_270_1_3]
+def rules : List Rule := [rule_CC_2_BH, rule_CC_2_COMP, rule_CC_2_PO, rule_CC_2_PUBO, rule_CC_264_1_1, rule_CC_264_1_2, rule_CC_264_1_3, rule_CC_265_1, rule_CC_265_2, rule_CC_265_3, rule_CC_265_4, rule_CC_266, rule_CC_267, rule_CC_268_1, rule_CC_268_2, rule_CC_268_3, rule_CC_268_4, rule_CC_268_1_1, rule_CC_268_1_2, rule_CC_269, rule_CC_269_P, rule_CC_269_01_1, rule_CC_269_01_EMPLOYEE, rule_CC_269_01_VEHICLE, rule_CC_269_1_1, rule_CC_269_1_1P, rule_CC_269_1_OFFICIAL, rule_CC_269_1_TORTURE, rule_CC_269_1_3, rule_CC_269_1_4, rule_CC_270_1, rule_CC_270_2, rule_CC_270_01_1, rule_CC_270_01_2, rule_CC_270_02, rule_CC_270_02_P, rule_CC_270_03, rule_CC_270_1_1, rule_CC_270_1_2, rule_CC_270_1_3]
 
 theorem ids_unique : idsUnique rules = true := by decide
 theorem sections_exist : sectionsExist sectionLabels rules = true := by decide

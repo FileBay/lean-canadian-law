@@ -142,7 +142,7 @@ DATA = [
     # =====================================================================
     rule(
         'CC-2-BH', '2', '2', 'definition', 'the Act',
-        'In the Criminal Code, "bodily harm" means any hurt or injury to a person that interferes with the health or comfort of the person and that is more than merely transient or trifling in nature.',
+        'In the Criminal Code, "bodily harm" means any hurt or injury to a person that interferes with the health or comfort of the person and that is more than merely transient or trifling in nature. The French uses blessure and refers to health or well-being.',
         quote='bodily harm means any hurt or injury to a person that interferes with the health or comfort of the person and that is more than merely transient or trifling in nature;',
     ),
     rule(
@@ -255,21 +255,20 @@ DATA = [
         amounts=[('max_indictable_years', 5, 1)],
     ),
     rule(
-        'CC-267', '267', '267', 'prohibition', 'every person',
-        'Every person commits the offence under s. 267 who, in committing an assault, carries, uses or threatens to use a weapon or an imitation of one, causes bodily harm to the complainant, or chokes, suffocates or strangles the complainant. The punishment is carried in CC-267-P.',
+        "CC-267", "267", "267", "penalty", "every person",
+        "A person who, in committing an assault, carries, uses or "
+        "threatens to use a weapon or an imitation of one, causes bodily "
+        "harm to the complainant, or chokes, suffocates or strangles the "
+        "complainant is liable on indictment to imprisonment for at most "
+        "ten years or is guilty of an offence punishable on summary "
+        "conviction (prose conditions marked debt).",
         conditions=[
-            'the person is committing an assault (s. 265)',
-            'and carries, uses or threatens to use a weapon or an imitation of one, or causes bodily harm to the complainant, or chokes, suffocates or strangles the complainant',
+            "The person commits an assault",
+            "The person carries, uses or threatens to use a weapon or an imitation, causes bodily harm to the complainant, or chokes, suffocates or strangles the complainant",
         ],
-        quote='who, in committing an assault, (a) carries, uses or threatens to use a weapon or an imitation thereof, (b) causes bodily harm to the complainant, or (c) chokes, suffocates or strangles the complainant.',
-        def_links=['CC-2-WPN', 'CC-2-BH', 'CC-2-COMP'],
-    ),
-    rule(
-        'CC-267-P', '267', '267', 'penalty', 'every person who commits the s. 267 offence',
-        'Every person who commits the s. 267 offence is guilty of an indictable offence and liable to imprisonment for a term of not more than 10 years, or is guilty of an offence punishable on summary conviction.',
-        quote='Every person is guilty of an indictable offence and liable to imprisonment for a term of not more than 10 years or is guilty of an offence punishable on summary conviction who, in committing an assault,',
-        amounts=[('max_indictable_years', 10, 1)],
-        def_links=['CC-2-COMP'],
+        quote="Every person is guilty of an indictable offence and liable to imprisonment for a term of not more than 10 years or is guilty of an offence punishable on summary conviction who, in committing an assault,",
+        amounts=[("maximum imprisonment on indictment, years", 10, 1)],
+        def_links=["CC-2-WPN", "CC-2-BH", "CC-2-COMP"],
     ),
     rule(
         'CC-268-1', '268(1)', '268', 'prohibition', 'every one',
@@ -356,7 +355,8 @@ DATA = [
         "CC-269.01-EMPLOYEE", "269.01(2)", "269.01", "definition", "the Act",
         "In s. 269.01, a public transit employee is an individual "
         "working for or contracted to work for an organization that "
-        "provides passenger transportation services to the public.",
+        "provides passenger transportation services to the public. "
+        "The French includes contractors within a common clause.",
         quote="public transit employee means an individual who works for, or is contracted to work for, an organization that provides passenger transportation services to the public",
         def_links=["CC-2-ORG"],
     ),
