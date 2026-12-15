@@ -2496,6 +2496,9 @@ structure ContributionCase where
   hasContributorySelfEmployedEarnings : Bool := false
   sectExistedInCanadaOn1966Jan1 : Bool := false
   sectMaintainedTenetsSince1966Jan1 : Bool := false
+  sectIsReligiousOrganizationOpposingInsuranceBenefits : Bool := false
+  sectMakesReasonableProvisionForDependentMembers : Bool := false
+  sectAppliedInPrescribedFormForCertification : Bool := false
   electionMadeUnderSubsection13_3 : Bool := false
   isIndianAsDefinedInIndianAct : Bool := false
   withinExtentProvidedByRegulations : Bool := false
@@ -2544,6 +2547,20 @@ inductive ContributionFact where
       the tenets, teachings and practices of subparagraphs (i)
       and (ii) since that date. -/
   | sectMaintainedTenetsSince1966Jan1
+  /-- s. 11(6)(a)(i): the sect is a religious organization that
+      has established tenets and teachings opposing acceptance
+      of benefits from private or public insurance that provides
+      for payments on death, disability, old age or retirement. -/
+  | sectIsReligiousOrganizationOpposingInsuranceBenefits
+  /-- s. 11(6)(a)(ii): the sect does, as a practice, make
+      provisions for the support of dependent members that are
+      reasonable in view of their general level of living. -/
+  | sectMakesReasonableProvisionForDependentMembers
+  /-- s. 11(6)(b): the religious sect or a division of it has
+      applied to the Minister in prescribed form for
+      certification. The enacted English says "to him"; the
+      Minister is the person subsection (6) addresses. -/
+  | sectAppliedInPrescribedFormForCertification
   /-- s. 13(3.1) and (3.2): the person or their representative
       has made an election under subsection 13(3). -/
   | electionMadeUnderSubsection13_3
@@ -2593,6 +2610,12 @@ def contributionFactHolds (c : ContributionCase) : ContributionFact → Bool
   | .hasContributorySelfEmployedEarnings => c.hasContributorySelfEmployedEarnings
   | .sectExistedInCanadaOn1966Jan1 => c.sectExistedInCanadaOn1966Jan1
   | .sectMaintainedTenetsSince1966Jan1 => c.sectMaintainedTenetsSince1966Jan1
+  | .sectIsReligiousOrganizationOpposingInsuranceBenefits =>
+      c.sectIsReligiousOrganizationOpposingInsuranceBenefits
+  | .sectMakesReasonableProvisionForDependentMembers =>
+      c.sectMakesReasonableProvisionForDependentMembers
+  | .sectAppliedInPrescribedFormForCertification =>
+      c.sectAppliedInPrescribedFormForCertification
   | .electionMadeUnderSubsection13_3 => c.electionMadeUnderSubsection13_3
   | .isIndianAsDefinedInIndianAct => c.isIndianAsDefinedInIndianAct
   | .withinExtentProvidedByRegulations => c.withinExtentProvidedByRegulations

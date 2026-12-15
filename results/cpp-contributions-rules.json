@@ -1783,7 +1783,11 @@
   "actor": "the Minister",
   "statement": "The Minister shall certify a religious sect or division for the purposes of section 11 where satisfied that the sect is a religious organization that has established tenets and teachings opposing acceptance of benefits from private or public insurance providing payments on death, disability, old age or retirement, does as a practice make reasonable provision for the support of dependent members, and was in existence in Canada on January 1, 1966 and has maintained those tenets, teachings and practices since that date, and that the sect or division has applied in prescribed form for certification.",
   "conditions": [
-   "the sect was in existence in Canada on January 1, 1966"
+   "the religious sect is a religious organization that has established tenets and teachings that oppose the acceptance of benefits from any private or public insurance that provides for payments in the event of death, disability, old age or retirement",
+   "the religious sect does, as a practice, make provisions for the support of dependent members that are reasonable in view of their general level of living",
+   "the sect was in existence in Canada on January 1, 1966",
+   "the religious sect has been maintaining the tenets, teachings and practices referred to in subparagraphs (i) and (ii) since January 1, 1966",
+   "the religious sect or division thereof has applied to the Minister in prescribed form for certification"
   ],
   "overrides": [],
   "quote": "The Minister shall certify a religious sect or a division of a religious sect for the purposes of this section where (a) he is satisfied that the religious sect (i) is a religious organization that has established tenets and teachings that oppose the acceptance of benefits from any private or public insurance that provides for payments in the event of death, disability, old age or retirement, (ii) does, as a practice, make provisions for the support of dependent members that are reasonable in view of their general level of living, and (iii) was in existence in Canada on January 1, 1966 and has been maintaining the tenets, teachings and practices referred to in subparagraphs (i) and (ii) since that date;",
@@ -1793,10 +1797,31 @@
   "contributionCond": {
    "and": [
     {
-     "fact": "sectExistedInCanadaOn1966Jan1"
+     "and": [
+      {
+       "and": [
+        {
+         "and": [
+          {
+           "fact": "sectIsReligiousOrganizationOpposingInsuranceBenefits"
+          },
+          {
+           "fact": "sectMakesReasonableProvisionForDependentMembers"
+          }
+         ]
+        },
+        {
+         "fact": "sectExistedInCanadaOn1966Jan1"
+        }
+       ]
+      },
+      {
+       "fact": "sectMaintainedTenetsSince1966Jan1"
+      }
+     ]
     },
     {
-     "fact": "sectMaintainedTenetsSince1966Jan1"
+     "fact": "sectAppliedInPrescribedFormForCertification"
     }
    ]
   }
