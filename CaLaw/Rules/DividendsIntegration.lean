@@ -1951,6 +1951,7 @@ def rule_DIV_185_1_2 : Rule :=
     overrides := [
       { kind := .exception, target := "185.1(1)", targetEncoded := true, words := "if this Act were read without reference to this subsection, be required to pay a tax under subsection (1),", note := "eliminates Part III.1 20% tax (not available for para (1)(b) 30% anti-avoidance designations)" },
       { kind := .notwithstanding, target := "89(1)", targetEncoded := true, words := "notwithstanding the definition eligible dividend in subsection 89(1),", note := "overrides eligible dividend amount to split off excess" },
+      { kind := .deeming, target := "amount of the original dividend", targetEncoded := false, words := "the amount of the original dividend paid by the corporation is deemed to be the amount, if any, by which", note := "paragraph (a) deems the original dividend amount to the excess after subtracting the election amount, capped at the excessive eligible dividend designation" },
       { kind := .deeming, target := "89(1)", targetEncoded := false, words := "is deemed to be a separate taxable dividend (other than an eligible dividend) that was paid by the corporation immediately before the particular time;", note := "recharacterizes claimed excess as ordinary non-eligible taxable dividend" },
       { kind := .deeming, target := "82(1)(a.1)", targetEncoded := false, words := "is deemed (i) not to have received the original dividend, and (ii) to have received at the particular time", note := "paragraph (c) shareholder pro-rata receipt deeming" },
     ],
@@ -2158,6 +2159,7 @@ def rule_DIV_112_2_22 : Rule :=
     conditions := [],
     overrides := [
       { kind := .deeming, target := "112(2.2)", targetEncoded := false, words := "the share is deemed to have been issued at the particular time", note := "brings post-June 18, 1987 guarantees on existing shares within s. 112(2.2)" },
+      { kind := .deeming, target := "112(2.21)", targetEncoded := false, words := "the share is deemed to have been issued at the particular time", note := "applies deemed issuance time under s. 112(2.21) (pre-Dec 16, 1987 vs post-Dec 15, 1987 issuance tests)" },
     ],
     quote := "the share is deemed to have been issued at the particular time and the guarantee agreement is deemed to have been given as part of a series of transactions that included the issuance of the share;",
     formula := none,
@@ -2187,13 +2189,13 @@ def rule_DIV_112_2_4 : Rule :=
     provision := "112(2.4)",
     sectionLabel := "112",
     kind := .prohibition,
-    actor := "corporation receiving dividend on collateralized preferred share",
-    statement := "No deduction may be made under subsection 112(1), (2) or 138(6) on a dividend on a non-exempt subject share where (a) any person or partnership was obligated (absolutely or contingently) under an undertaking enabling an investor to reduce the impact of any loss on the subject share and any property is used (in whole or in part, directly or indirectly in any manner whatever) to secure the undertaking, or (b) the consideration for the subject share, or any other property received directly or indirectly by an issuer from an investor (or substituted property), is or includes (i) an investor obligation yielding income to the issuer (other than an obligation of a corporation that immediately before the subject share was issued would be related to the corporation that issued the subject share if this Act were read without reference to paragraph 251(5)(b)) or (ii) a revertible right to income payments, where that obligation or right was acquired by the issuer as part of a transaction or series including the issuance or acquisition of the subject share (or a share substituted therefor).",
+    actor := "particular corporation computing taxable income in respect of dividend on non-exempt share",
+    statement := "No deduction may be made under subsection 112(1), (2) or 138(6) in computing the taxable income of a particular corporation in respect of a dividend on a non-exempt subject share where (a) any person or partnership was obligated (absolutely or contingently) under an undertaking under which an investor is entitled (immediately or in the future) to receive or obtain any amount or benefit for the purpose of reducing the impact (in whole or in part) of any loss that an investor may sustain by virtue of the ownership, holding or disposition of the subject share and any property is used (in whole or in part, directly or indirectly in any manner whatever) to secure the undertaking, or (b) the consideration for the subject share, or any other property received directly or indirectly by an issuer from an investor (or substituted property), is or includes (i) an investor obligation to make payments required to be included, in whole or in part, in computing the income of the issuer (other than an obligation of a corporation that, immediately before the subject share was issued, would be related to the corporation that issued the subject share if this Act were read without reference to paragraph 251(5)(b)) or (ii) a right to receive payments required to be included, in whole or in part, in computing the income of the issuer, held on condition that the right or property substituted therefor may revert or pass to an investor or a person or partnership to be determined by an investor, where that obligation or right was acquired by the issuer as part of a transaction or series including the issuance or acquisition of the subject share (or a share substituted therefor).",
     conditions := ["para (a) covers only loss-impact reduction (not earnings assurance) and applies where ANY person or partnership is obligated", "Bilingual discrepancy (EN vs FR): EN para (b)(i) reads 'paragraph 251(5)(b)', whereas FR reads 'l'alinéa 251(1)b)'; encoding follows EN (consistent with s. 112(2.21))"],
     overrides := [
-      { kind := .exception, target := "112(1)", targetEncoded := true, words := "No deduction may be made under subsection 112(1) or 112(2) or subsection 138(6)", note := "denies s. 112(1) deduction on collateralized preferred shares" },
-      { kind := .exception, target := "112(2)", targetEncoded := true, words := "No deduction may be made under subsection 112(1) or 112(2) or subsection 138(6)", note := "denies s. 112(2) deduction on collateralized preferred shares" },
-      { kind := .exception, target := "251(5)(b)", targetEncoded := false, words := "if this Act were read without reference to paragraph 251(5)(b)", note := "counterfactual in para (b)(i) excluding option-based relatedness" },
+      { kind := .exception, target := "112(1)", targetEncoded := true, words := "No deduction may be made under subsection 112(1) or 112(2) or subsection 138(6)", note := "denies s. 112(1) deduction on collateralized shares" },
+      { kind := .exception, target := "112(2)", targetEncoded := true, words := "No deduction may be made under subsection 112(1) or 112(2) or subsection 138(6)", note := "denies s. 112(2) deduction on collateralized shares" },
+      { kind := .exception, target := "138(6)", targetEncoded := false, words := "No deduction may be made under subsection 112(1) or 112(2) or subsection 138(6)", note := "denies s. 138(6) insurer deduction on collateralized shares" },
     ],
     quote := "No deduction may be made under subsection 112(1) or 112(2) or subsection 138(6) in computing the taxable income of a particular corporation in respect of a dividend received on a share (in this subsection referred to as the “subject share”), other than an exempt share, of the capital stock of another corporation where",
     formula := none,
@@ -2210,7 +2212,7 @@ def rule_DIV_112_2_5 : Rule :=
     statement := "Subsection 112(2.4) applies only in respect of a dividend received on a share (EN: 'a dividend on a share'; FR: 'un dividende reçu sur une action') where, having regard to all the circumstances, it may reasonably be considered that the share was issued or acquired as part of a transaction or event or a series of transactions or events that enabled any corporation to earn investment income (or any income substituted therefor) and, as a result, the amount of the corporation's taxes payable under the Act for a taxation year is less than the amount that its taxes payable under the Act would be for the year if that investment income were the only income of the corporation for the year and all other taxation years and no amount were deductible under subsections 127(5) and 127.2(1) in computing its taxes payable under the Act.",
     conditions := ["dividend received on a share (EN: 'a dividend on a share'; FR: 'un dividende reçu sur une action')", "having regard to all the circumstances, it may reasonably be considered that the share was issued or acquired as part of a transaction or event or a series of transactions or events that enabled any corporation to earn investment income (or any income substituted therefor)", "as a result, the amount of the corporation's taxes payable under the Act for a taxation year is less than the amount that its taxes payable under the Act would be for the year if that investment income were the only income of the corporation for the year and all other taxation years and no amount were deductible under subsections 127(5) and 127.2(1) in computing its taxes payable under the Act"],
     overrides := [
-      { kind := .exception, target := "112(2.4)", targetEncoded := true, words := "Subsection 112(2.4) applies only in respect of a dividend on a share where,", note := "gates s. 112(2.4) collateralized-share denial to after-tax financing / tax-shield transactions" },
+      { kind := .subjectTo, target := "112(2.4)", targetEncoded := true, words := "Subsection 112(2.4) applies only in respect of a dividend on a share where,", note := "gates s. 112(2.4) collateralized-share denial to after-tax financing / tax-shield transactions (EN words; FR: 'Le paragraphe (2.4) ne s’applique à un dividende reçu sur une action que dans le cas où')" },
     ],
     quote := "Subsection 112(2.4) applies only in respect of a dividend on a share where, having regard to all the circumstances, it may reasonably be considered that the share was issued or acquired as part of a transaction or event or a series of transactions or events that enabled any corporation to earn investment income,",
     formula := none,
@@ -2618,7 +2620,9 @@ def rule_DIV_112_5 : Rule :=
     actor := "financial institution",
     statement := "Subsection 112(5.2) applies to a share disposition in a taxation year where (a) the taxpayer is a financial institution, (b) the share is mark-to-market property, and (c) the taxpayer received either a dividend while holding >5% (with non-arm's-length persons) of any class or a s. 84(3) deemed redemption dividend.",
     conditions := ["(a) taxpayer is a financial institution in the taxation year", "(b) share is a mark-to-market property for the taxation year", "(c) taxpayer received (i) a dividend on the share when the taxpayer and non-arm's-length persons held in total more than 5% of the issued shares of any class of the payer's capital stock, or (ii) a dividend on the share under subsection 84(3)"],
-    overrides := [],
+    overrides := [
+      { kind := .subjectTo, target := "112(5.2)", targetEncoded := true, words := "Subsection 112(5.2) applies to the disposition of a share by a taxpayer in a taxation year", note := "triggers s. 112(5.2) MTM proceeds adjustment on dividend-triggered dispositions" },
+    ],
     quote := "Subsection 112(5.2) applies to the disposition of a share by a taxpayer in a taxation year where",
     formula := none,
     amounts := [("ownershipTriggerPct", ⟨5, 100⟩)],
@@ -2720,9 +2724,14 @@ def rule_DIV_112_5_5 : Rule :=
     overrides := [
       { kind := .exception, target := "112(3)(a)", targetEncoded := true, words := "Subsections 112(3) to 112(4) and 112(4.2) do not apply", note := "yields general stop-loss rules to MTM regime" },
       { kind := .exception, target := "112(3)(b)", targetEncoded := true, words := "Subsections 112(3) to 112(4) and 112(4.2) do not apply", note := "yields corporate stop-loss rules to MTM regime" },
+      { kind := .exception, target := "112(3.01)", targetEncoded := true, words := "Subsections 112(3) to 112(4) and 112(4.2) do not apply", note := "yields s. 112(3.01) safe harbour inside range (3)-(4) to MTM regime" },
       { kind := .exception, target := "112(3.1)", targetEncoded := true, words := "Subsections 112(3) to 112(4) and 112(4.2) do not apply", note := "yields partnership stop-loss rules to MTM regime" },
+      { kind := .exception, target := "112(3.11)", targetEncoded := true, words := "Subsections 112(3) to 112(4) and 112(4.2) do not apply", note := "yields s. 112(3.11) safe harbour inside range (3)-(4) to MTM regime" },
+      { kind := .exception, target := "112(3.12)", targetEncoded := true, words := "Subsections 112(3) to 112(4) and 112(4.2) do not apply", note := "yields s. 112(3.12) safe harbour inside range (3)-(4) to MTM regime" },
       { kind := .exception, target := "112(3.2)", targetEncoded := true, words := "Subsections 112(3) to 112(4) and 112(4.2) do not apply", note := "yields trust stop-loss rules to MTM regime" },
       { kind := .exception, target := "112(3.3)", targetEncoded := true, words := "Subsections 112(3) to 112(4) and 112(4.2) do not apply", note := "yields post-s. 104(4) trust stop-loss rules to MTM regime" },
+      { kind := .exception, target := "112(3.31)", targetEncoded := true, words := "Subsections 112(3) to 112(4) and 112(4.2) do not apply", note := "yields s. 112(3.31) safe harbour inside range (3)-(4) to MTM regime" },
+      { kind := .exception, target := "112(3.32)", targetEncoded := true, words := "Subsections 112(3) to 112(4) and 112(4.2) do not apply", note := "yields s. 112(3.32) safe harbour inside range (3)-(4) to MTM regime" },
       { kind := .exception, target := "112(4)", targetEncoded := true, words := "Subsections 112(3) to 112(4) and 112(4.2) do not apply", note := "yields non-capital stop-loss rules to MTM regime" },
       { kind := .exception, target := "112(4.2)", targetEncoded := true, words := "Subsections 112(3) to 112(4) and 112(4.2) do not apply", note := "yields trust non-capital stop-loss rules to MTM regime" },
     ],
@@ -3264,15 +3273,16 @@ def rule_DIV_129_5A_II : Rule :=
     sectionLabel := "129",
     kind := .definition,
     actor := "the Act",
-    statement := "2019 transitional RDTOH split for CCPCs: the corporation's preceding-year-end NERDTOH is deemed to be A - B (floored at nil by s. 257), where A is the clause (a)(i)(A) net prior RDTOH and B is the clause (a)(i)(B) GRIP-derived amount 38 1/3% × (prior GRIP minus net prior eligible dividends paid).",
-    conditions := [],
+    statement := "2019 transitional RDTOH split for a corporation that was a CCPC throughout its first taxation year to which ERDTOH applies and its preceding taxation year, with no s. 89(11) election applying in either year: its preceding-year-end NERDTOH is deemed to be A - B (floored at nil by s. 257), where A is the clause (a)(i)(A) net prior RDTOH and B is the clause (a)(i)(B) GRIP-derived amount 38 1/3% × (prior GRIP minus net prior eligible dividends paid).",
+    conditions := ["applies to the corporation's first taxation year in respect of which the s. 129(4) ERDTOH definition applies", "corporation is a CCPC throughout both that taxation year and its preceding taxation year", "not a corporation in respect of which an election under subsection 89(11) applies to the taxation year or the preceding taxation year (otherwise s. 129(5)(b) governs)"],
     overrides := [
       { kind := .deeming, target := "129(4)", targetEncoded := false, words := "is deemed to be the amount determined by the formula", note := "sets opening 2019 transitional NERDTOH balance for CCPCs" },
     ],
     quote := "the corporation’s non-eligible refundable dividend tax on hand at the end of its preceding taxation year is deemed to be the amount determined by the formula",
     formula := some (Expr.excess (Expr.excess (Expr.var "prevRdtoh2018") (Expr.var "prevDivRefund2018")) (Expr.rate ⟨115, 300⟩ (Expr.excess (Expr.var "prevGrip2018") (Expr.excess (Expr.var "prevEligDivs2018") (Expr.var "prevEedd2018"))))),
     amounts := [("transitionalNerdtohGripRate", ⟨115, 300⟩)],
-    defLinks := ["DIV-248-CORPORATION", "DIV-129-4-NERDTOH"] }
+    defLinks := ["DIV-248-CORPORATION", "DIV-129-4-NERDTOH"],
+    itaDivCond := some (ItaDivCond.and (ItaDivCond.and (ItaDivCond.fact .corporationInFirstTaxYearToWhichS129_4ErdtohApplies) (ItaDivCond.fact .ccpcThroughoutS129_5FirstAndPrecedingTaxYears)) (ItaDivCond.not (ItaDivCond.fact .s89_11ElectionAppliesInS129_5TaxYearOrPrecedingYear))) }
 
 def rule_DIV_129_5B : Rule :=
   { id := "DIV-129-5B",
@@ -3630,27 +3640,38 @@ theorem combo_edge_32 : edgeExists rules "DIV-112-2.2" "112(1)" .exception = tru
 theorem combo_edge_33 : edgeExists rules "DIV-112-2.21" "112(2.2)" .exception = true := by decide
 theorem combo_edge_34 : edgeExists rules "DIV-112-2.3" "112(1)" .exception = true := by decide
 theorem combo_edge_35 : edgeExists rules "DIV-112-2.4" "112(1)" .exception = true := by decide
-theorem combo_edge_36 : edgeExists rules "DIV-112-2.5" "112(2.4)" .exception = true := by decide
+theorem combo_edge_36 : edgeExists rules "DIV-112-2.5" "112(2.4)" .subjectTo = true := by decide
 theorem combo_edge_37 : edgeExists rules "DIV-112-3A" "112(5.5)" .subjectTo = true := by decide
 theorem combo_edge_38 : edgeExists rules "DIV-112-3B" "112(5.5)" .subjectTo = true := by decide
 theorem combo_edge_39 : edgeExists rules "DIV-112-3.01" "112(3)(a)" .exception = true := by decide
 theorem combo_edge_40 : edgeExists rules "DIV-112-3.01" "112(3)(b)" .exception = true := by decide
 theorem combo_edge_41 : edgeExists rules "DIV-112-3.3" "112(3.2)" .notwithstanding = true := by decide
-theorem combo_edge_42 : edgeExists rules "DIV-112-5.2" "112(5.3)" .subjectTo = true := by decide
-theorem combo_edge_43 : edgeExists rules "DIV-112-5.3" "112(5.2)" .exception = true := by decide
-theorem combo_edge_44 : edgeExists rules "DIV-112-5.5" "112(3)(a)" .exception = true := by decide
-theorem combo_edge_45 : edgeExists rules "DIV-112-5.5" "112(3)(b)" .exception = true := by decide
-theorem combo_edge_46 : edgeExists rules "DIV-112-5.6" "112(3.01)" .exception = true := by decide
-theorem combo_edge_47 : edgeExists rules "DIV-112-9" "112(8)" .exception = true := by decide
-theorem combo_edge_48 : edgeExists rules "DIV-129-1.1" "129(1)(a)" .exception = true := by decide
-theorem combo_edge_49 : edgeExists rules "DIV-129-2" "129(1)(a)" .exception = true := by decide
-theorem combo_edge_50 : edgeExists rules "DIV-129-4-FII" "129(4)" .exception = true := by decide
-theorem combo_edge_51 : edgeExists rules "DIV-129-6A" "129(4)" .exception = true := by decide
-theorem combo_edge_52 : edgeExists rules "DIV-129-7" "89(1)" .exception = true := by decide
-theorem combo_edge_53 : edgeExists rules "DIV-186-1.1" "186(1)" .notwithstanding = true := by decide
-theorem combo_edge_54 : edgeExists rules "DIV-186-5" "129(4)" .exception = true := by decide
-theorem combo_edge_55 : edgeExists rules "DIV-186-7" "186(4)" .forGreaterCertainty = true := by decide
-theorem combo_edge_56 : edgeExists rules "DIV-186.1-EXEMPT" "186(1)" .exception = true := by decide
+theorem combo_edge_42 : edgeExists rules "DIV-112-5" "112(5.2)" .subjectTo = true := by decide
+theorem combo_edge_43 : edgeExists rules "DIV-112-5.2" "112(5.3)" .subjectTo = true := by decide
+theorem combo_edge_44 : edgeExists rules "DIV-112-5.3" "112(5.2)" .exception = true := by decide
+theorem combo_edge_45 : edgeExists rules "DIV-112-5.5" "112(3)(a)" .exception = true := by decide
+theorem combo_edge_46 : edgeExists rules "DIV-112-5.5" "112(3)(b)" .exception = true := by decide
+theorem combo_edge_47 : edgeExists rules "DIV-112-5.5" "112(3.01)" .exception = true := by decide
+theorem combo_edge_48 : edgeExists rules "DIV-112-5.5" "112(3.1)" .exception = true := by decide
+theorem combo_edge_49 : edgeExists rules "DIV-112-5.5" "112(3.11)" .exception = true := by decide
+theorem combo_edge_50 : edgeExists rules "DIV-112-5.5" "112(3.12)" .exception = true := by decide
+theorem combo_edge_51 : edgeExists rules "DIV-112-5.5" "112(3.2)" .exception = true := by decide
+theorem combo_edge_52 : edgeExists rules "DIV-112-5.5" "112(3.3)" .exception = true := by decide
+theorem combo_edge_53 : edgeExists rules "DIV-112-5.5" "112(3.31)" .exception = true := by decide
+theorem combo_edge_54 : edgeExists rules "DIV-112-5.5" "112(3.32)" .exception = true := by decide
+theorem combo_edge_55 : edgeExists rules "DIV-112-5.5" "112(4)" .exception = true := by decide
+theorem combo_edge_56 : edgeExists rules "DIV-112-5.5" "112(4.2)" .exception = true := by decide
+theorem combo_edge_57 : edgeExists rules "DIV-112-5.6" "112(3.01)" .exception = true := by decide
+theorem combo_edge_58 : edgeExists rules "DIV-112-9" "112(8)" .exception = true := by decide
+theorem combo_edge_59 : edgeExists rules "DIV-129-1.1" "129(1)(a)" .exception = true := by decide
+theorem combo_edge_60 : edgeExists rules "DIV-129-2" "129(1)(a)" .exception = true := by decide
+theorem combo_edge_61 : edgeExists rules "DIV-129-4-FII" "129(4)" .exception = true := by decide
+theorem combo_edge_62 : edgeExists rules "DIV-129-6A" "129(4)" .exception = true := by decide
+theorem combo_edge_63 : edgeExists rules "DIV-129-7" "89(1)" .exception = true := by decide
+theorem combo_edge_64 : edgeExists rules "DIV-186-1.1" "186(1)" .notwithstanding = true := by decide
+theorem combo_edge_65 : edgeExists rules "DIV-186-5" "129(4)" .exception = true := by decide
+theorem combo_edge_66 : edgeExists rules "DIV-186-7" "186(4)" .forGreaterCertainty = true := by decide
+theorem combo_edge_67 : edgeExists rules "DIV-186.1-EXEMPT" "186(1)" .exception = true := by decide
 
 /-- Whole dollars as an amount, for golden cases. -/
 def d (n : Int) : Amount := Amount.ofInt n
@@ -3882,6 +3903,13 @@ theorem cond_div_112_2_2_pos_1 : evalRuleItaDivCond rule_DIV_112_2_2 { facts := 
 theorem cond_div_112_2_2_neg_1 : evalRuleItaDivCond rule_DIV_112_2_2 { facts := [.guaranteeGivenInShareIssuanceSeries, .guarantorSfiObligatedUnderGuaranteeAgreement] } = false := by decide
 theorem cond_div_112_2_2_neg_2 : evalRuleItaDivCond rule_DIV_112_2_2 { facts := [.guaranteeGivenInShareIssuanceSeries, .shareIssuedAfter8pmEdt19870618] } = false := by decide
 theorem cond_div_112_2_2_neg_3 : evalRuleItaDivCond rule_DIV_112_2_2 { facts := [.guarantorSfiObligatedUnderGuaranteeAgreement, .shareIssuedAfter8pmEdt19870618] } = false := by decide
+theorem cond_div_112_2_3_pos_1 : evalRuleItaDivCond rule_DIV_112_2_3 { facts := [.dividendReceivedOnShareOfCorpCapitalStock, .dividendRentalArrangementOfParticularCorpInRespectOfShare] } = true := by decide
+theorem cond_div_112_2_3_pos_2 : evalRuleItaDivCond rule_DIV_112_2_3 { facts := [.dividendReceivedOnShareOfCorpCapitalStock, .dividendRentalArrangementOfPartnershipOfWhichParticularCorpIsDirectOrIndirectMemberInRespectOfShare] } = true := by decide
+theorem cond_div_112_2_3_pos_3 : evalRuleItaDivCond rule_DIV_112_2_3 { facts := [.dividendReceivedOnShareOfCorpCapitalStock, .dividendRentalArrangementOfTrustUnderWhichParticularCorpIsBeneficiaryInRespectOfShare] } = true := by decide
+theorem cond_div_112_2_3_neg_1 : evalRuleItaDivCond rule_DIV_112_2_3 { facts := [.dividendReceivedOnShareOfCorpCapitalStock] } = false := by decide
+theorem cond_div_112_2_3_neg_2 : evalRuleItaDivCond rule_DIV_112_2_3 { facts := [.dividendRentalArrangementOfParticularCorpInRespectOfShare] } = false := by decide
+theorem cond_div_112_2_3_neg_3 : evalRuleItaDivCond rule_DIV_112_2_3 { facts := [.dividendRentalArrangementOfPartnershipOfWhichParticularCorpIsDirectOrIndirectMemberInRespectOfShare] } = false := by decide
+theorem cond_div_112_2_3_neg_4 : evalRuleItaDivCond rule_DIV_112_2_3 { facts := [.dividendRentalArrangementOfTrustUnderWhichParticularCorpIsBeneficiaryInRespectOfShare] } = false := by decide
 theorem cond_div_112_2_4_pos_1 : evalRuleItaDivCond rule_DIV_112_2_4 { facts := [.isNonExemptSubjectShare, .issuerAcquiredInvestorObligationOrRevertibleRightInSeries] } = true := by decide
 theorem cond_div_112_2_4_pos_2 : evalRuleItaDivCond rule_DIV_112_2_4 { facts := [.isNonExemptSubjectShare, .securedLossReductionUndertakingApplies] } = true := by decide
 theorem cond_div_112_2_4_neg_1 : evalRuleItaDivCond rule_DIV_112_2_4 { facts := [.isNonExemptSubjectShare] } = false := by decide
@@ -4013,11 +4041,6 @@ theorem cond_div_112_2_21_pos_2 : evalRuleItaDivCond rule_DIV_112_2_21 { facts :
 theorem cond_div_112_2_21_pos_3 : evalRuleItaDivCond rule_DIV_112_2_21 { facts := [.shareNotAcquiredInOrdinaryCourseOfBusiness, .guaranteeNotGivenInOrdinaryCourseOfGuarantorBusiness, .issuerRelatedAtPaymentToBothCorpAndGuarantor] } = true := by decide
 theorem cond_div_112_2_21_neg_1 : evalRuleItaDivCond rule_DIV_112_2_21 { facts := [.listedPost19871215ShareGuaranteedByIssuerOrRelated, .moreThan10PctGuaranteedDividendsPaidToCorpOrSpecified] } = false := by decide
 theorem cond_div_112_2_21_neg_2 : evalRuleItaDivCond rule_DIV_112_2_21 {} = false := by decide
-theorem cond_div_112_2_3_pos_1 : evalRuleItaDivCond rule_DIV_112_2_3 { facts := [.dividendReceivedOnShareOfCorpCapitalStock, .dividendRentalArrangementOfParticularCorpInRespectOfShare] } = true := by decide
-theorem cond_div_112_2_3_pos_2 : evalRuleItaDivCond rule_DIV_112_2_3 { facts := [.dividendReceivedOnShareOfCorpCapitalStock, .dividendRentalArrangementOfPartnershipOfWhichParticularCorpIsDirectOrIndirectMemberInRespectOfShare] } = true := by decide
-theorem cond_div_112_2_3_pos_3 : evalRuleItaDivCond rule_DIV_112_2_3 { facts := [.dividendReceivedOnShareOfCorpCapitalStock, .dividendRentalArrangementOfTrustUnderWhichParticularCorpIsBeneficiaryInRespectOfShare] } = true := by decide
-theorem cond_div_112_2_3_neg_1 : evalRuleItaDivCond rule_DIV_112_2_3 { facts := [.dividendReceivedOnShareOfCorpCapitalStock] } = false := by decide
-theorem cond_div_112_2_3_neg_2 : evalRuleItaDivCond rule_DIV_112_2_3 { facts := [.dividendRentalArrangementOfParticularCorpInRespectOfShare] } = false := by decide
 theorem cond_div_112_2_5_pos_1 : evalRuleItaDivCond rule_DIV_112_2_5 { facts := [.dividendReceivedOnShare, .shareIssuedOrAcquiredInSeriesEnablingCorpInvestmentIncome, .singleYearTaxLowerThanIfInvestmentIncomeSoleIncomeNoS127_5Or127_2] } = true := by decide
 theorem cond_div_112_2_5_neg_1 : evalRuleItaDivCond rule_DIV_112_2_5 { facts := [.dividendReceivedOnShare, .shareIssuedOrAcquiredInSeriesEnablingCorpInvestmentIncome] } = false := by decide
 theorem cond_div_112_3_01_pos_1 : evalRuleItaDivCond rule_DIV_112_3_01 { facts := [.dividendIsQualifiedDividend, .taxpayerAndNonArmsLengthOwnedLe5PctOfAnyClassAtReceipt, .taxpayerOwnedShare365DaysBeforeDisposition] } = true := by decide
@@ -4082,6 +4105,10 @@ theorem cond_div_129_4_1_pos_1 : evalRuleItaDivCond rule_DIV_129_4_1 { facts := 
 theorem cond_div_129_4_1_neg_1 : evalRuleItaDivCond rule_DIV_129_4_1 { facts := [.hasPartIVTaxPayableForYear, .claimedLossesUnderS186_1cOrD] } = false := by decide
 theorem cond_div_129_5_1_pos_1 : evalRuleItaDivCond rule_DIV_129_5_1 { facts := [.isPredecessorCorpInS87_1Amalgamation, .hasRdtohAtEndOfS87_2aYear, .newCorpFirstYearSubjectToS129_4Erdtoh] } = true := by decide
 theorem cond_div_129_5_1_neg_1 : evalRuleItaDivCond rule_DIV_129_5_1 { facts := [.isPredecessorCorpInS87_1Amalgamation, .hasRdtohAtEndOfS87_2aYear] } = false := by decide
+theorem cond_div_129_5a_ii_pos_1 : evalRuleItaDivCond rule_DIV_129_5A_II { facts := [.corporationInFirstTaxYearToWhichS129_4ErdtohApplies, .ccpcThroughoutS129_5FirstAndPrecedingTaxYears] } = true := by decide
+theorem cond_div_129_5a_ii_neg_1 : evalRuleItaDivCond rule_DIV_129_5A_II { facts := [.ccpcThroughoutS129_5FirstAndPrecedingTaxYears] } = false := by decide
+theorem cond_div_129_5a_ii_neg_2 : evalRuleItaDivCond rule_DIV_129_5A_II { facts := [.corporationInFirstTaxYearToWhichS129_4ErdtohApplies] } = false := by decide
+theorem cond_div_129_5a_ii_neg_3 : evalRuleItaDivCond rule_DIV_129_5A_II { facts := [.corporationInFirstTaxYearToWhichS129_4ErdtohApplies, .ccpcThroughoutS129_5FirstAndPrecedingTaxYears, .s89_11ElectionAppliesInS129_5TaxYearOrPrecedingYear] } = false := by decide
 theorem cond_div_129_6a_pos_1 : evalRuleItaDivCond rule_DIV_129_6A { facts := [.associatedInTaxationYearCommencingAfter1972, .amountWouldOtherwiseBeCanadianPropertyIncome] } = true := by decide
 theorem cond_div_129_6a_neg_1 : evalRuleItaDivCond rule_DIV_129_6A { facts := [.associatedInTaxationYearCommencingAfter1972] } = false := by decide
 theorem cond_div_186_1_exempt_pos_1 : evalRuleItaDivCond rule_DIV_186_1_EXEMPT { facts := [.corpWasBankruptAtAnyTimeInYear] } = true := by decide

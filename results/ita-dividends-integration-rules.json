@@ -4785,6 +4785,13 @@
    },
    {
     "kind": "deeming",
+    "target": "amount of the original dividend",
+    "words": "the amount of the original dividend paid by the corporation is deemed to be the amount, if any, by which",
+    "note": "paragraph (a) deems the original dividend amount to the excess after subtracting the election amount, capped at the excessive eligible dividend designation",
+    "targetEncoded": false
+   },
+   {
+    "kind": "deeming",
     "target": "89(1)",
     "words": "is deemed to be a separate taxable dividend (other than an eligible dividend) that was paid by the corporation immediately before the particular time;",
     "note": "recharacterizes claimed excess as ordinary non-eligible taxable dividend",
@@ -5469,6 +5476,13 @@
     "words": "the share is deemed to have been issued at the particular time",
     "note": "brings post-June 18, 1987 guarantees on existing shares within s. 112(2.2)",
     "targetEncoded": false
+   },
+   {
+    "kind": "deeming",
+    "target": "112(2.21)",
+    "words": "the share is deemed to have been issued at the particular time",
+    "note": "applies deemed issuance time under s. 112(2.21) (pre-Dec 16, 1987 vs post-Dec 15, 1987 issuance tests)",
+    "targetEncoded": false
    }
   ],
   "quote": "the share is deemed to have been issued at the particular time and the guarantee agreement is deemed to have been given as part of a series of transactions that included the issuance of the share;",
@@ -5547,8 +5561,8 @@
   "section": "112",
   "provision": "112(2.4)",
   "kind": "prohibition",
-  "actor": "corporation receiving dividend on collateralized preferred share",
-  "statement": "No deduction may be made under subsection 112(1), (2) or 138(6) on a dividend on a non-exempt subject share where (a) any person or partnership was obligated (absolutely or contingently) under an undertaking enabling an investor to reduce the impact of any loss on the subject share and any property is used (in whole or in part, directly or indirectly in any manner whatever) to secure the undertaking, or (b) the consideration for the subject share, or any other property received directly or indirectly by an issuer from an investor (or substituted property), is or includes (i) an investor obligation yielding income to the issuer (other than an obligation of a corporation that immediately before the subject share was issued would be related to the corporation that issued the subject share if this Act were read without reference to paragraph 251(5)(b)) or (ii) a revertible right to income payments, where that obligation or right was acquired by the issuer as part of a transaction or series including the issuance or acquisition of the subject share (or a share substituted therefor).",
+  "actor": "particular corporation computing taxable income in respect of dividend on non-exempt share",
+  "statement": "No deduction may be made under subsection 112(1), (2) or 138(6) in computing the taxable income of a particular corporation in respect of a dividend on a non-exempt subject share where (a) any person or partnership was obligated (absolutely or contingently) under an undertaking under which an investor is entitled (immediately or in the future) to receive or obtain any amount or benefit for the purpose of reducing the impact (in whole or in part) of any loss that an investor may sustain by virtue of the ownership, holding or disposition of the subject share and any property is used (in whole or in part, directly or indirectly in any manner whatever) to secure the undertaking, or (b) the consideration for the subject share, or any other property received directly or indirectly by an issuer from an investor (or substituted property), is or includes (i) an investor obligation to make payments required to be included, in whole or in part, in computing the income of the issuer (other than an obligation of a corporation that, immediately before the subject share was issued, would be related to the corporation that issued the subject share if this Act were read without reference to paragraph 251(5)(b)) or (ii) a right to receive payments required to be included, in whole or in part, in computing the income of the issuer, held on condition that the right or property substituted therefor may revert or pass to an investor or a person or partnership to be determined by an investor, where that obligation or right was acquired by the issuer as part of a transaction or series including the issuance or acquisition of the subject share (or a share substituted therefor).",
   "conditions": [
    "para (a) covers only loss-impact reduction (not earnings assurance) and applies where ANY person or partnership is obligated",
    "Bilingual discrepancy (EN vs FR): EN para (b)(i) reads 'paragraph 251(5)(b)', whereas FR reads 'l'alinéa 251(1)b)'; encoding follows EN (consistent with s. 112(2.21))"
@@ -5558,21 +5572,21 @@
     "kind": "exception",
     "target": "112(1)",
     "words": "No deduction may be made under subsection 112(1) or 112(2) or subsection 138(6)",
-    "note": "denies s. 112(1) deduction on collateralized preferred shares",
+    "note": "denies s. 112(1) deduction on collateralized shares",
     "targetEncoded": true
    },
    {
     "kind": "exception",
     "target": "112(2)",
     "words": "No deduction may be made under subsection 112(1) or 112(2) or subsection 138(6)",
-    "note": "denies s. 112(2) deduction on collateralized preferred shares",
+    "note": "denies s. 112(2) deduction on collateralized shares",
     "targetEncoded": true
    },
    {
     "kind": "exception",
-    "target": "251(5)(b)",
-    "words": "if this Act were read without reference to paragraph 251(5)(b)",
-    "note": "counterfactual in para (b)(i) excluding option-based relatedness",
+    "target": "138(6)",
+    "words": "No deduction may be made under subsection 112(1) or 112(2) or subsection 138(6)",
+    "note": "denies s. 138(6) insurer deduction on collateralized shares",
     "targetEncoded": false
    }
   ],
@@ -5623,10 +5637,10 @@
   ],
   "overrides": [
    {
-    "kind": "exception",
+    "kind": "subjectTo",
     "target": "112(2.4)",
     "words": "Subsection 112(2.4) applies only in respect of a dividend on a share where,",
-    "note": "gates s. 112(2.4) collateralized-share denial to after-tax financing / tax-shield transactions",
+    "note": "gates s. 112(2.4) collateralized-share denial to after-tax financing / tax-shield transactions (EN words; FR: 'Le paragraphe (2.4) ne s’applique à un dividende reçu sur une action que dans le cas où')",
     "targetEncoded": true
    }
   ],
@@ -6878,7 +6892,15 @@
    "(b) share is a mark-to-market property for the taxation year",
    "(c) taxpayer received (i) a dividend on the share when the taxpayer and non-arm's-length persons held in total more than 5% of the issued shares of any class of the payer's capital stock, or (ii) a dividend on the share under subsection 84(3)"
   ],
-  "overrides": [],
+  "overrides": [
+   {
+    "kind": "subjectTo",
+    "target": "112(5.2)",
+    "words": "Subsection 112(5.2) applies to the disposition of a share by a taxpayer in a taxation year",
+    "note": "triggers s. 112(5.2) MTM proceeds adjustment on dividend-triggered dispositions",
+    "targetEncoded": true
+   }
+  ],
   "quote": "Subsection 112(5.2) applies to the disposition of a share by a taxpayer in a taxation year where",
   "formula": null,
   "amounts": [
@@ -7207,9 +7229,30 @@
    },
    {
     "kind": "exception",
+    "target": "112(3.01)",
+    "words": "Subsections 112(3) to 112(4) and 112(4.2) do not apply",
+    "note": "yields s. 112(3.01) safe harbour inside range (3)-(4) to MTM regime",
+    "targetEncoded": true
+   },
+   {
+    "kind": "exception",
     "target": "112(3.1)",
     "words": "Subsections 112(3) to 112(4) and 112(4.2) do not apply",
     "note": "yields partnership stop-loss rules to MTM regime",
+    "targetEncoded": true
+   },
+   {
+    "kind": "exception",
+    "target": "112(3.11)",
+    "words": "Subsections 112(3) to 112(4) and 112(4.2) do not apply",
+    "note": "yields s. 112(3.11) safe harbour inside range (3)-(4) to MTM regime",
+    "targetEncoded": true
+   },
+   {
+    "kind": "exception",
+    "target": "112(3.12)",
+    "words": "Subsections 112(3) to 112(4) and 112(4.2) do not apply",
+    "note": "yields s. 112(3.12) safe harbour inside range (3)-(4) to MTM regime",
     "targetEncoded": true
    },
    {
@@ -7224,6 +7267,20 @@
     "target": "112(3.3)",
     "words": "Subsections 112(3) to 112(4) and 112(4.2) do not apply",
     "note": "yields post-s. 104(4) trust stop-loss rules to MTM regime",
+    "targetEncoded": true
+   },
+   {
+    "kind": "exception",
+    "target": "112(3.31)",
+    "words": "Subsections 112(3) to 112(4) and 112(4.2) do not apply",
+    "note": "yields s. 112(3.31) safe harbour inside range (3)-(4) to MTM regime",
+    "targetEncoded": true
+   },
+   {
+    "kind": "exception",
+    "target": "112(3.32)",
+    "words": "Subsections 112(3) to 112(4) and 112(4.2) do not apply",
+    "note": "yields s. 112(3.32) safe harbour inside range (3)-(4) to MTM regime",
     "targetEncoded": true
    },
    {
@@ -8942,8 +8999,12 @@
   "provision": "129(5)(a)(ii)",
   "kind": "definition",
   "actor": "the Act",
-  "statement": "2019 transitional RDTOH split for CCPCs: the corporation's preceding-year-end NERDTOH is deemed to be A - B (floored at nil by s. 257), where A is the clause (a)(i)(A) net prior RDTOH and B is the clause (a)(i)(B) GRIP-derived amount 38 1/3% × (prior GRIP minus net prior eligible dividends paid).",
-  "conditions": [],
+  "statement": "2019 transitional RDTOH split for a corporation that was a CCPC throughout its first taxation year to which ERDTOH applies and its preceding taxation year, with no s. 89(11) election applying in either year: its preceding-year-end NERDTOH is deemed to be A - B (floored at nil by s. 257), where A is the clause (a)(i)(A) net prior RDTOH and B is the clause (a)(i)(B) GRIP-derived amount 38 1/3% × (prior GRIP minus net prior eligible dividends paid).",
+  "conditions": [
+   "applies to the corporation's first taxation year in respect of which the s. 129(4) ERDTOH definition applies",
+   "corporation is a CCPC throughout both that taxation year and its preceding taxation year",
+   "not a corporation in respect of which an election under subsection 89(11) applies to the taxation year or the preceding taxation year (otherwise s. 129(5)(b) governs)"
+  ],
   "overrides": [
    {
     "kind": "deeming",
@@ -9000,6 +9061,27 @@
   "defLinks": [
    "DIV-248-CORPORATION",
    "DIV-129-4-NERDTOH"
+  ],
+  "itaDivCond": [
+   "and",
+   [
+    "and",
+    [
+     "fact",
+     "corporationInFirstTaxYearToWhichS129_4ErdtohApplies"
+    ],
+    [
+     "fact",
+     "ccpcThroughoutS129_5FirstAndPrecedingTaxYears"
+    ]
+   ],
+   [
+    "not",
+    [
+     "fact",
+     "s89_11ElectionAppliesInS129_5TaxYearOrPrecedingYear"
+    ]
+   ]
   ]
  },
  {
