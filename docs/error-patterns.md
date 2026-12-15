@@ -1157,19 +1157,8 @@ omitted the inclusion trigger, application-to-liability branch, and
 counterfactual entitlement baseline. Check: for recapture or repayment
 rules, account for every statutory trigger and compare the amount owing
 with the express counterfactual baseline in the official provision;
-
-### 69. An unguarded formula omits statutory preconditions or caps
-
-A typed formula was encoded without the statutory conditions that
-authorize its use, including a cap whose excess triggers a separate
-nil result. Instance: Income Tax Act s. 125(3), `ITA-125-3`, whose
-`$500,000 × pct` formula lacked the requirement that associated CCPCs
-file the prescribed-form agreement and the condition that total
-assigned percentages not exceed 100%; paragraph (b) makes the amount
-nil in any other case. Check: the second reading compares each typed
-formula with the complete provision and confirms that every statutory
-precondition and cap/cliff is represented in `conditions` or named as
-an unencoded limitation in the statement.
+retain whether prior amounts were paid to or applied for the person's
+liability.
 
 ### 69. A referring CPP or EI collection provision loses its collection filter
 
@@ -1196,4 +1185,18 @@ a distinct substitution. Check: compare the count and targets of
 every `shall be read as` / `vaut mention de` directive in the
 provision against its individual deeming edges; the second reading
 checks that each edge quotes the corresponding substitution.
+
+
+### 71. An unguarded formula omits statutory preconditions or caps
+
+A typed formula was encoded without the statutory conditions that
+authorize its use, including a cap whose excess triggers a separate
+nil result. Instance: Income Tax Act s. 125(3), `ITA-125-3`, whose
+`$500,000 × pct` formula lacked the requirement that associated CCPCs
+file the prescribed-form agreement and the condition that total
+assigned percentages not exceed 100%; paragraph (b) makes the amount
+nil in any other case. Check: the second reading compares each typed
+formula with the complete provision and confirms that every statutory
+precondition and cap/cliff is represented in `conditions` or named as
+an unencoded limitation in the statement.
 
