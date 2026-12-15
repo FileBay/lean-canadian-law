@@ -4490,6 +4490,22 @@
           "bilingual": true,
           "report": "verifications/eta-interprovincial-imports/google-gemini-4-neon-2026-12-14.json",
           "summary": "31 rules (29 all-ok, 2 with findings: 1 missing override on IPI-220.09-4, 2 unclear on IPI-220.09-2 kind/actor, 0 wrong; 3 Daoust diverge-shared-meaning catches)"
+        },
+        {
+          "layer": "cross-family-judge",
+          "who": "independent cross-family lawyer agent, OpenAI Codex (GPT-6 Luna runner)",
+          "date": "2026-12-14",
+          "sourceVersion": "Excise Tax Act (E-15), consolidation 2026-10-29 (lims:pit-date 2026-10-29), English and French",
+          "scope": "31 of 31 rules; 248 fields (kind, actor, statement, conditions, amounts, formula, overrides, defLinks); bilingual comparison of every provision",
+          "found": "17 non-ok fields: wrong 8 (kind 6, actor 2); missing 5 (conditions 3, overrides 1, defLinks 1); contestable 4 (kind 1, statement 2, overrides 1). Kind findings: 220.02 and 220.03 deeming rules typed applicationGate; 220.05(4), 220.06(4), 220.07(5), 220.08(4) offshore application gates typed exemption. Actor wrong: 220.09(2), 220.09(4). Conditions missing: 220.06(1) paragraph (a) arm’s-length sale prerequisite; 220.09(2), (4) triggers. Overrides: 220.09(4) missing exception edge to 220.09(1); 220.06(1) paragraph (b) edge target granularity contestable. DefLinks: 220.07(1) missing link to encoded 220.07(3) value rule. Bilingual: 220.03 EN time anchors absent from FR (escalated); 220.06(1) B(b) prescribed manner vs Minister wording (escalated); 220.02 and 220.07(1) differences recorded as shared meaning. Mechanical checks: golden and counts pass; accounting 6 documented pension-deeming false positives; comparator 2 documented C3 false positives on 220.09(3); six boundary theorems and the slice compile; full lake build CaLaw passes. Disagreements with prior runs are itemized in the summary.",
+          "artifact": "verifications/eta-interprovincial-imports/openai-codex-gpt-6-luna-2026-12-14.json; packet set verifications/eta-interprovincial-imports/openai-codex-gpt-6-luna-2026-12-14-packets.json",
+          "notChecked": [
+            "case law",
+            "guidance divergence",
+            "provisions outside the closure",
+            "versions after the pinned date"
+          ],
+          "statementHash": "stmt-055733fc (verify in docs/rules-blocks.json)"
         }
       ],
       "boundary": "suite-passing",
