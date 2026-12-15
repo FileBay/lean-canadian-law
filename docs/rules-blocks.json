@@ -3949,6 +3949,60 @@
             "versions after the pinned date"
           ],
           "statementHash": "stmt-4f0fd5bf"
+        },
+        {
+          "layer": "cross-family-judge",
+          "who": "independent cross-family lawyer agent — OpenAI Codex, gpt-6-luna",
+          "date": "2026-12-15",
+          "sourceVersion": "Excise Tax Act (E-15), Justice Canada XML snapshot 855cdfc65207a6906c414e09a77d7f93267c5356; EN and FR lims:pit-date 2026-10-29; consolidation 2026-10-30",
+          "scope": "22/22 rules; 176/176 fields across kind, actor, statement, conditions, amounts, formula, overrides and defLinks; English and French text read for every rule.",
+          "found": {
+            "byField": {
+              "kind": {
+                "contestable": 1
+              },
+              "actor": {
+                "contestable": 1
+              },
+              "statement": {
+                "wrong": 7,
+                "contestable": 1
+              },
+              "conditions": {
+                "missing": 2
+              },
+              "amounts": {
+                "wrong": 1
+              },
+              "overrides": {
+                "contestable": 1,
+                "wrong": 1
+              },
+              "defLinks": {
+                "wrong": 1,
+                "missing": 3
+              }
+            },
+            "classes": [
+              "narrowed definition scope",
+              "reviewer commentary embedded in statements",
+              "incomplete override wording",
+              "unrelated or missing definition links",
+              "upper limit mislabeled as minimum",
+              "missing trigger conditions",
+              "compound rule-kind question",
+              "bilingual extinguishment trigger unresolved"
+            ],
+            "summary": "157 ok; 10 wrong, 5 missing and 4 contestable. Findings and disagreements are itemized in the artifact."
+          },
+          "artifact": "verifications/eta-admin-return-interest/openai-codex-gpt-6-luna-r2-2026-12-15.json, verifications/eta-admin-return-interest/openai-codex-gpt-6-luna-r2-2026-12-15.md, and verifications/eta-admin-return-interest/packets-openai-codex-gpt-6-luna-r2-2026-12-15.json",
+          "notChecked": [
+            "case law",
+            "guidance divergence",
+            "provisions outside the closure",
+            "versions after the pinned date"
+          ],
+          "statementHash": "stmt-4f0fd5bf"
         }
       ],
       "boundary": "suite-passing",
