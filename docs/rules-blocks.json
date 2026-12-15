@@ -3558,15 +3558,32 @@
       "holder": null,
       "id": "ei-admin-enforcement",
       "landedOn": null,
-      "notes": "Roadmap: Employment Insurance 5. Split from ei-admin-repayment (Part VI ss. 111-143 and Part VII ss. 144-152) per Steward's decision on claim issue #1023 (docs/block-sizing.md; the same split was approved on the earlier claim #163): ei-benefit-repayment (Part VII), ei-admin-reconsideration (ss. 111 to 125) and ei-admin-enforcement (ss. 126 to 143). Remainder sub-block, registered unclaimed by the pull request that landed ei-benefit-repayment. 13 live sections, about 43 rules (claim #163 estimate). Statement hash on record: stmt-55cbac08 (the ei-admin-repayment hash, claim issue #1023).",
+      "notes": "Claim issue #1186. Statement hash: stmt-2f4f6cf4. 44 rules across all 13 live sections of E-5.6 Part VI ss. 126 to 143 (certificates, garnishment, inspections, dwelling-house warrants, document requirements and unnamed-persons judicial authorization s. 126; qualified privilege s. 129; payment despite default s. 130; CRA/Commission referrals ss. 131-132; documentary/postal/electronic evidence s. 134; offences and penalties ss. 135-137; SIN obligations, name change, regulations ss. 138-140; reports through Minister s. 142; repealed ss. 127, 128, 133, 141, 143 omitted). 9 override edges (6 resolved inside the block), 11 defLinks, 4 combination theorems. Drafted by google/gemini-4-neon; blind bilingual second reading passed (44/44 coverage, 348/352 ok, all 4 findings resolved before merge).",
       "scope": "Part VI, ss. 126 to 143 (live: s. 126 certificates, ss. 129 to 132 privilege, default and questions, s. 134 evidence, ss. 135 to 137 offences and penalties, ss. 138 to 140 obligations, change of name and regulations, s. 142 reports; ss. 127, 128, 133, 141 and 143 repealed)",
-      "status": "unclaimed",
+      "status": "done",
       "title": "Administration: certificates, evidence, offences and reports",
       "updated": "2026-12-13",
-      "verifications": [],
+      "verifications": [
+        {
+          "layer": "second-reading",
+          "who": "Google Gemini, google/gemini-4-neon (blind bilingual second-reading subagent, same family as drafter; no cross-family judge yet)",
+          "date": "2026-12-15",
+          "sourceVersion": "Employment Insurance Act (E-5.6), English and French XML in src-data/laws-lois-xml (lims:pit-date 2026-06-18, lims:current-date 2026-06-21)",
+          "scope": "All 44 rules, 352 fields across EN and FR text of ss. 126 to 143",
+          "found": "44/44 live subsections/definitions covered (0 missed, 0 repealed included), 348 ok, 3 wrong, 1 missing, 0 unclear — all 4 findings resolved before commit (EI-134-4 forGreaterCertainty expanded to 134(1)-(3); EI-135-1 para (c) mens rea \"known\" and \"or declaration\" restored; EI-126-10 reasonable-grounds entry threshold added; EI-126-20 actor widened to cover para (a) copyists). Bilingual: 3 Daoust diverge-unresolved catches in ss. 126(1)(a) (EN \"avoid payment\" vs FR \"éluder le paiement de cotisations\"), 126(18) (EN \"after it is served\" vs FR \"signification ou d envoi\"), and 126(13) (EN refusal of access vs FR refusal of entry \"la visite\"), plus 3 minor diverge-shared-meaning notes (ss. 126(1)(b), 126(4)/(14), 129).",
+          "notChecked": [
+            "Case law and Federal Court Rules",
+            "Provisions outside ss. 126 to 143 (E-5.6 Parts I, II, IV, VII.1, ss. 19(3), 38, 39, 44, 65.1, 90, 91, 103; Federal Courts Act)",
+            "Versions after the pinned 2026-06-18 pit-date snapshot"
+          ]
+        }
+      ],
       "dependsOn": [
         "ei-regular-benefits"
-      ]
+      ],
+      "slice": "CaLaw/Rules/EiAdminEnforcement.lean",
+      "generator": "tools/rules_ei-admin-enforcement.py",
+      "rulesCount": 44
     },
     {
       "act": "Canada Pension Plan (C-8)",
