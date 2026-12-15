@@ -36,7 +36,8 @@ This run agrees with Gemini Neon on missing override edges in ss. 92(3), 103(3),
 - `check_counts.py`: pass.
 - `accounting.py`: 11 flags (7 D1, 4 T1), itemized in the raw record. The D1 flags are the registry-documented scope/packet-selection false positives. Three external-law T1 flags match missing edges in ss. 92(3), 104.1(1) and 106(1); the s. 107.1 donor-terms flag is not an edge to another provision. Manual review also found the s. 103(3) deeming edge absent.
 - Comparator accounting, boundary suite and properties: not applicable; 0 typed formulas.
-- Full `lake build CaLaw`: queued at the LeanLawBar single build slot; result will be recorded after completion.
+- `lake build CaLaw`: passed (127 jobs).
+- `lake env lean CaLaw/Rules/CppAdminCore.lean`: passed.
 
 No intersection with the CBCA or provincial Securities Acts was identified in this block.
 
