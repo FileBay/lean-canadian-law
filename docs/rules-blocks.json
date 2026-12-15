@@ -4081,6 +4081,21 @@
             "provisions outside the closure",
             "versions after the pinned date (lims:pit-date 2024-12-17)"
           ]
+        },
+        {
+          "layer": "cross-family-judge",
+          "who": "independent cross-family lawyer agent: OpenAI Codex (gpt-6-luna)",
+          "date": "2026-12-15",
+          "sourceVersion": "Canada Pension Plan (C-8), English and French Justice Laws XML, consolidation stage 2026-11-13 (lims:pit-date 2026-10-31); src-data/laws-lois-xml snapshot 37bd482b1bbcff2da542853f6b14c7cf5b6f836f",
+          "scope": "all 38 rules and all eight fields (304 verdicts), bilingual review; statement hash stmt-13410e81, claim issue #1007",
+          "found": "9 override-field findings with 25 missing edges; 1 contestable formula floor on CPP-46-5; 0 wrong fields. Sustains the 2026-12-14 Gemini missing-edge findings and adds the s. 46(5) and s. 58(5) edges; the s. 46(5) floor is contestable. The 2026-12-13 Gemini run's 22 other non-ok field calls are not sustained. Bilingual review: 32 agree, 6 diverge-shared-meaning, 0 unresolved.",
+          "artifact": "verifications/cpp-survivor-death-amounts/openai-codex-gpt-6-luna-2026-12-15.json",
+          "notChecked": [
+            "case law",
+            "guidance divergence",
+            "provisions outside the closure",
+            "versions after the pinned date"
+          ]
         }
       ],
       "comparators": "run-with-findings",
