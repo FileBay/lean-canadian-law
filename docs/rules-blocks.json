@@ -2800,16 +2800,67 @@
       "claimIssue": null,
       "claimedOn": null,
       "holder": null,
-      "id": "cc-forgery-false-pretences",
+      "id": "cc-special-theft-rules",
       "landedOn": null,
-      "notes": "Criminal Code phase. Sub-block of cc-offences-property, split per Steward's decision on claim issue #976.",
-      "scope": "Part IX related sections: forgery, false pretences, and related document and currency offences not in cc-theft-robbery. Split from cc-offences-property per Steward's decision on claim issue #976",
+      "notes": "Proposed subdivision of the Part IX scope approved in #976. See the scope decision on #1139. Section 333.1 remains in cc-theft-robbery.",
+      "scope": "Part IX, ss. 323–333 (10 live sections)",
       "status": "unclaimed",
-      "title": "Forgery and false pretences",
-      "updated": "2026-12-13",
+      "title": "Specialized theft and related offences",
+      "updated": "2026-12-15",
       "verifications": [],
       "dependsOn": [
-        "pilot-cc"
+        "cc-theft-robbery"
+      ]
+    },
+    {
+      "act": "Criminal Code (C-46)",
+      "claimIssue": null,
+      "claimedOn": null,
+      "holder": null,
+      "id": "cc-theft-devices-misappropriation",
+      "landedOn": null,
+      "notes": "Proposed subdivision of the Part IX scope approved in #976. See the scope decision on #1139. Section 333.1 remains in cc-theft-robbery.",
+      "scope": "Part IX, ss. 333.11–333.2 and 335–342.2 (12 live sections)",
+      "status": "unclaimed",
+      "title": "Theft devices and misappropriation",
+      "updated": "2026-12-15",
+      "verifications": [],
+      "dependsOn": [
+        "cc-theft-robbery"
+      ]
+    },
+    {
+      "act": "Criminal Code (C-46)",
+      "claimIssue": null,
+      "claimedOn": null,
+      "holder": null,
+      "id": "cc-false-pretences",
+      "landedOn": null,
+      "notes": "Proposed subdivision of the Part IX scope approved in #976. See the scope decision on #1139. Section 333.1 remains in cc-theft-robbery.",
+      "scope": "Part IX, ss. 361–365 (4 live sections)",
+      "status": "unclaimed",
+      "title": "False pretences",
+      "updated": "2026-12-15",
+      "verifications": [],
+      "dependsOn": [
+        "cc-theft-robbery"
+      ]
+    },
+    {
+      "act": "Criminal Code (C-46)",
+      "claimIssue": null,
+      "claimedOn": null,
+      "holder": null,
+      "id": "cc-forgery-documents",
+      "landedOn": null,
+      "notes": "Proposed subdivision of the Part IX scope approved in #976. See the scope decision on #1139. Section 333.1 remains in cc-theft-robbery.",
+      "scope": "Part IX, ss. 366–378 (12 live sections)",
+      "status": "unclaimed",
+      "title": "Forgery and related document offences",
+      "updated": "2026-12-15",
+      "verifications": [],
+      "dependsOn": [
+        "cc-theft-robbery"
       ]
     },
     {
