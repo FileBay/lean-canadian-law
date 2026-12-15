@@ -2145,20 +2145,41 @@
     },
     {
       "act": "Criminal Code (C-46)",
-      "claimIssue": null,
-      "claimedOn": null,
-      "holder": null,
+      "claimIssue": 1129,
+      "claimedOn": "2026-12-14",
+      "holder": "richardsondx",
       "id": "cc-sexual-offences",
       "landedOn": null,
-      "notes": "Unclaimed sibling from the approved split on #974.",
+      "notes": "30 rules for all eight live sections 271–275; four definitions, four override edges, 21 definition links, 23 marked prose conditions, and three golden theorems. The single accounting flag in s. 274 is wording within the rule against requiring corroboration, not an override. The English and French ten-year conviction thresholds are recorded separately at the exact boundary. Statutory penalty text is encoded; enforceability, case law, cross-Act firearm classifications and the general offence vocabulary are outside the verified closure. Statement hash: stmt-fc509f1b, from claim issue 1129.",
       "scope": "Criminal Code Part VIII, ss. 271 to 275. Remaining sub-block of the Steward split approved in #974.",
-      "status": "unclaimed",
+      "status": "done",
       "title": "Sexual offences and consent",
-      "updated": "2026-12-14",
-      "verifications": [],
+      "updated": "2026-12-15",
+      "verifications": [
+        {
+          "layer": "cross-family-judge",
+          "who": "Moonshot AI Kimi K3 via Ollama",
+          "date": "2026-12-15",
+          "sourceVersion": "Justice Canada C-46, EN/FR XML snapshot 37bd482",
+          "scope": "30 rules; field coverage and corrected-record recheck",
+          "found": "Clarified the residual tiers and earlier conviction rules; recorded EN/FR divergence at the exact ten-year boundary.",
+          "artifact": "Independent bilingual reading in the claim 1129 landing PR",
+          "notChecked": [
+            "case law and constitutional enforceability",
+            "later consolidations",
+            "external definitions outside the review packet"
+          ],
+          "bilingual": true
+        }
+      ],
       "dependsOn": [
-        "cc-assaults"
-      ]
+        "cc-assaults",
+        "cc-parties-defences",
+        "cc-sentencing-principles"
+      ],
+      "boundary": "not-applicable",
+      "properties": "not-applicable",
+      "comparators": "not-applicable"
     },
     {
       "act": "Criminal Code (C-46)",
