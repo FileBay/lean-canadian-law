@@ -2394,6 +2394,7 @@ inductive IntlFact where
   | taxPayableUnderPartXIII
   | taxWouldBePayableIgnoringS94_3_a_viiiAndS216_1_1
   | payerFailedToWithholdUnderS215
+  | payerPaidTaxUnderS215_6
   | receivedCanadianRealPropertyRent
   | receivedCanadianTimberRoyalty
   | filedPartIReturnInPrescribedForm
@@ -8940,6 +8941,26 @@ def evalCcBhtCond (c : CcBhtCase) : CcBhtCond → Bool
   | .and a b => evalCcBhtCond c a && evalCcBhtCond c b
   | .or a b => evalCcBhtCond c a || evalCcBhtCond c b
 
+inductive IpiFact where
+  | acquiredForUseConsumptionOrSupplyInOtherParticipatingProvince
+  | deliveredOrMadeAvailableInParticipatingProvince
+  | divisionTaxPayable
+  | liableForCustomsDuties
+  | mailedOrCourieredToParticipatingProvince
+  | noNonIncidentalStorageInProvince
+  | pensionSupplyFromParticipatingEmployer
+  | portionOfThisDivisionTaxPrescribedUnder234_3
+  | positiveAmountUnderCompleteSection172_1Branch
+  | qualifyingTaxableTangibleSupply
+  | residentInParticipatingProvince
+  | specifiedVehicleOrAccountedCommercialGoodsBroughtIntoParticipatingProvinceFromAbroad
+  | tangibleGoodsBroughtIntoParticipatingProvinceFromAnotherProvince
+  | taxableIntangibleOrServiceSupply
+  | tangiblePropertyBroughtInTransitBetweenOutsidePlaces
+  | unregisteredNonresidentSupplier
+  | wouldBeLiableIfDutiable
+  deriving DecidableEq, Repr
+
 inductive EiFishingFact where
   | governorInCouncilApproved
   | repealDebateEnded
@@ -9090,6 +9111,8 @@ structure Rule where
   ccCmCond : Option CcCmCond := none
   eiBrCond : Option EiBrCond := none
   eiFishingCond : Option EiFishingCond := none
+  /-- Alternative sets of jointly required facts for Division IV.1 applicability. -/
+  ipiCond : Option (List (List IpiFact)) := none
   ccBhtCond : Option CcBhtCond := none
   deriving DecidableEq, Repr
 
@@ -9356,6 +9379,12 @@ def evalRuleCcBhtCond (r : Rule) (c : CcBhtCase) : Bool :=
 def evalRuleEiFishingCond (r : Rule) (facts : List EiFishingFact) : Bool :=
   match r.eiFishingCond with
   | some condition => condition.allOf.all (fun fact => facts.contains fact)
+  | none => false
+
+/-- A Division IV.1 gate holds when all facts of at least one alternative hold. -/
+def evalRuleIpiCond (r : Rule) (facts : List IpiFact) : Bool :=
+  match r.ipiCond with
+  | some alternatives => alternatives.any (fun required => required.all (fun fact => facts.contains fact))
   | none => false
 
 end CaLaw.Rules

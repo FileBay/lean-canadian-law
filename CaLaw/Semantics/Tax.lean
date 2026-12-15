@@ -57,4 +57,21 @@ theorem env4_complete_for_single (wi ani : Amount) :
       (fun n => ((env4 wi (d 0) ani (d 0)).map Prod.fst).contains n) = true := by
   rfl
 
+/-- A(b) and B(b) use household totals. With no eligible spouse the
+caller supplies zero for both spouse inputs. -/
+def cwbFamilyReference (wi wiS ani aniS : Amount) : Amount :=
+  let a := amountMin ⟨2403, 1⟩
+    (amountMul ⟨27, 100⟩ (amountExcess (amountAdd wi wiS) ⟨3000, 1⟩))
+  let b := amountMul ⟨15, 100⟩ (amountExcess (amountAdd ani aniS) ⟨26177, 1⟩)
+  amountExcess a b
+
+theorem benefit2Family_eq_reference (wi wiS ani aniS : Amount) :
+    benefit2Family wi wiS ani aniS = cwbFamilyReference wi wiS ani aniS := by
+  rfl
+
+theorem env4_complete_for_family (wi wiS ani aniS : Amount) :
+    (varsOf (ruleFormula rule_CWB_122_7_2_family)).all
+      (fun n => ((env4 wi wiS ani aniS).map Prod.fst).contains n) = true := by
+  rfl
+
 end CaLaw.Semantics
