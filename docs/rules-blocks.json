@@ -2806,7 +2806,7 @@
       "scope": "Part XXIII: ss. 718.01 to 718.07, 718.1, 718.2, 718.201, 718.21 and 718.3 (sentencing objectives for listed offences, the fundamental proportionality principle, the other sentencing principles including the deemed aggravating circumstances, the intimate-partner vulnerability consideration, the organization factors, and degrees of punishment), extending pilot-cc's s. 718. Split from cc-procedure-sentencing per Steward's decision on claim issue #975",
       "status": "done",
       "title": "Sentencing principles",
-      "updated": "2026-12-13",
+      "updated": "2026-12-15",
       "verifications": [
         {
           "layer": "second-reading",
@@ -2838,6 +2838,22 @@
             "provisions outside this block's XML scope"
           ],
           "artifact": "verifications/cc-sentencing-principles/google-gemini-4-neon-2026-12-15.md"
+        },
+        {
+          "layer": "cross-family-judge",
+          "who": "independent cross-family lawyer agent, OpenAI Codex (gpt-6-luna); cross-family to the recorded Meta / Muse Spark drafter",
+          "date": "2026-12-15",
+          "sourceVersion": "Criminal Code (C-46), C-46.xml, English and French, lims:pit-date 2026-07-18 and lims:current-date 2026-07-21, src-data/laws-lois-xml",
+          "scope": "46 of 46 rules, 368 of 368 fields (kind, actor, statement, conditions, amounts, formula, overrides, defLinks); bilingual shared-meaning pass on all 46 rules; operative-phrase accounting on all rules",
+          "found": "Core fields: 2 missing conditions, 1 wrong defLinks, 1 wrong statement, 1 contestable statement (5 non-ok judgments across 368 fields). Bilingual: 26 agree, 17 diverge-shared-meaning, 3 diverge-escalate. Seven gap calls; three bilingual escalations received fresh isolated adjudication: two gap calls and one contestable result (s. 718.21(b)). Fresh Layer 6 fallback adjudication resolved CC-718.04.conditions as adequate and CC-718.3-7.statement as wrong because the subsection (8) repeal annotation is outside rule (7). No anchor failures; full field counts and comparative disagreements are in the raw artifact; the packet JSON preserves the 46 rule-specific source packets.",
+          "notChecked": [
+            "case law",
+            "guidance divergence",
+            "provisions outside the closure",
+            "versions after the pinned date"
+          ],
+          "statementHash": "stmt-59db87ce (claim issue 975; verify in docs/rules-blocks.json)",
+          "artifact": "verifications/cc-sentencing-principles/openai-codex-gpt-6-luna-2026-12-15.json; verifications/cc-sentencing-principles/openai-codex-gpt-6-luna-2026-12-15-packet.json; verifications/cc-sentencing-principles/openai-codex-gpt-6-luna-2026-12-15.md"
         }
       ],
       "dependsOn": [
@@ -3493,6 +3509,22 @@
             "external Acts and regulations beyond packet references"
           ],
           "bilingual": true
+        },
+        {
+          "layer": "second-reading",
+          "who": "independent lawyer agent, OpenAI Codex gpt-6-luna; the main registry does not record the drafter family, so this run is filed as second-reading",
+          "date": "2026-12-15",
+          "sourceVersion": "Employment Insurance Act (E-5.6), Justice Canada bilingual XML snapshot 37bd482b1bbcff2da542853f6b14c7cf5b6f836f (2026-12-11); lims:pit-date 2026-06-18; lims:current-date 2026-06-21; English and French",
+          "scope": "32 rules; all eight semantic fields per rule (256 field verdicts), plus bilingual comparison and quote audit",
+          "found": "225 ok, 0 wrong, 29 missing, 2 contestable. Missing: defLinks x27 (s. 2 definition closure absent), overrides x2 (s. 125(12), (13) challenge exceptions); contestable: kind x2 (s. 125(2), (17)). The s. 125(16) EN/FR scope divergence remains unresolved. Mechanical note: one documented accounting false positive; see raw artifact.",
+          "artifact": "verifications/ei-admin-reconsideration/openai-codex-gpt-6-luna-2026-12-15.json and .md; per-rule packets: verifications/ei-admin-reconsideration/openai-codex-gpt-6-luna-2026-12-15-packet.json",
+          "notChecked": [
+            "case law",
+            "guidance divergence",
+            "provisions outside the closure",
+            "versions after the pinned date"
+          ],
+          "bilingual": true
         }
       ],
       "dependsOn": [
@@ -4005,7 +4037,7 @@
       "scope": "Part II machinery: the child-rearing and general drop-out provisions (s. 48(2)-(5)), child-rearing attribution for the additional tiers (ss. 53.3-53.6), division-year adjustments (ss. 54-54.2), credit splitting on breakdown of a relationship (ss. 55-55.3), the post-retirement benefit (s. 44(1)(g), s. 59.1), and pension sharing (s. 65.1). Split from cpp-adjustments-admin per Steward's decision on claim issue #1040",
       "status": "done",
       "title": "Post-retirement benefit, drop-outs, pension sharing and credit splitting",
-      "updated": "2026-12-13",
+      "updated": "2026-12-15",
       "verifications": [
         {
           "layer": "cross-family-judge",
@@ -4017,6 +4049,21 @@
           "artifact": "verifications/cpp-post-retirement-sharing/google-gemini-4-neon-2026-12-13.md",
           "notChecked": [
             "Lean build: lake build CaLaw was not run for this read-only verification run; slice kernel theorems are checked by repository CI",
+            "case law",
+            "guidance divergence",
+            "provisions outside the closure",
+            "versions after the pinned date (lims:pit-date 2024-12-17)"
+          ]
+        },
+        {
+          "layer": "cross-family-judge",
+          "who": "independent lawyer-agent judge, OpenAI Codex (GPT-6 Luna), cross-family to the recorded Anthropic Claude / Muse Spark drafter",
+          "date": "2026-12-15",
+          "sourceVersion": "Canada Pension Plan (C-8), Justice Canada C-8.xml EN/FR; laws-lois-xml snapshot 855cdfc65207a6906c414e09a77d7f93267c5356 (2026-11-16); lims:pit-date 2024-12-17; lims:current-date 2026-10-19.",
+          "scope": "77 of 77 rules, 616 of 616 fields (kind, actor, statement, conditions, amounts, formula, overrides, defLinks), with English/French comparison for all 77 rules. Statement hash stmt-e245908d (registry note; claim issue #1040).",
+          "found": "77 rules, 616 fields: 545 ok, 3 wrong, 50 missing, 18 contestable; wrong: statement 2, overrides 1; missing: statement 5, conditions 20, amounts 12, overrides 10, defLinks 3; contestable: kind 5, actor 5, statement 3, conditions 3, formula 2. Bilingual divergences left contestable for ss. 55(1), 55.3(1) and (2). Mechanical flags are the registry-documented accounting/comparator false positives.",
+          "artifact": "verifications/cpp-post-retirement-sharing/openai-codex-gpt-6-luna-2026-12-15.json; summary: verifications/cpp-post-retirement-sharing/openai-codex-gpt-6-luna-2026-12-15.md",
+          "notChecked": [
             "case law",
             "guidance divergence",
             "provisions outside the closure",
@@ -6034,6 +6081,6 @@
     "in-review",
     "done"
   ],
-  "updated": "2026-12-14",
+  "updated": "2026-12-15",
   "version": 1
 }

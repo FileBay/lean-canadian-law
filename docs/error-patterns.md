@@ -1144,8 +1144,23 @@ complete mechanical form; read each condition against its own
 disjunct in both official languages, and ensure it does not narrow
 another branch unless the text carries it across the disjunction.
 
+### 68. A counterfactual rebate baseline and payment-application trigger omitted
 
-### 68. Non-arm's-length payer narrowed to a related person
+A rule summarized repayment of an excess rebate without preserving
+that the earlier rebate must have included the amount and been paid to,
+or applied to a liability of, the person before the triggering event,
+and that excess is measured against the rebate entitlement assuming
+the underlying amount had not been paid. Instance: Excise Tax Act
+s. 178.8(7)(c)(iii), `ITC-178.8-7C` (Finding #327): the rule said an
+excess Division VI rebate previously paid/applied must be repaid, but
+omitted the inclusion trigger, application-to-liability branch, and
+counterfactual entitlement baseline. Check: for recapture or repayment
+rules, account for every statutory trigger and compare the amount owing
+with the express counterfactual baseline in the official provision;
+retain whether prior amounts were paid to or applied for the person's
+liability.
+
+### 69. Non-arm's-length payer narrowed to a related person
 
 A rule paraphrase replaced a payer class based on factual
 non-arm's-length dealing with the narrower related-person
