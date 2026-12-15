@@ -51,6 +51,7 @@ import CaLaw.Rules.EtaImportedTaxableSuppliesProperties
 import CaLaw.Rules.EtaInterprovincialImports
 import CaLaw.Rules.EtaInterprovincialImportsProperties
 import CaLaw.Rules.EtaAdminReturnInterest
+import CaLaw.Rules.EtaAdminAssessments
 import CaLaw.Rules.EtaAdminReturnInterestProperties
 import CaLaw.Rules.AntiAvoidance
 import CaLaw.Rules.AntiAvoidanceProperties
@@ -77,6 +78,8 @@ import CaLaw.Rules.EiSpecialBenefits
 import CaLaw.Rules.EiSpecialBenefitsProperties
 import CaLaw.Rules.EiSelfEmployedBenefits
 import CaLaw.Rules.EiSelfEmployedBenefitsProperties
+import CaLaw.Rules.EiFishingProvincialPlans
+import CaLaw.Rules.EiAdminReconsideration
 import CaLaw.Rules.CppRetirement
 import CaLaw.Rules.CppRetirementProperties
 import CaLaw.Rules.International
@@ -92,6 +95,7 @@ import CaLaw.Rules.PartnershipsTrusts
 import CaLaw.Rules.PartnershipsTrustsProperties
 import CaLaw.Rules.HomicideCausation
 import CaLaw.Rules.PartiesDefences
+import CaLaw.Rules.SentencingPrinciples
 import CaLaw.Rules.FoundationsGeneral
 import CaLaw.Rules.MurderManslaughter
 import CaLaw.Rules.OasPensionEligibilityAmount
@@ -104,8 +108,11 @@ import CaLaw.Rules.SexualCommodification
 import CaLaw.Rules.OasPensionPayment
 import CaLaw.Rules.MaidSuicideOrgans
 import CaLaw.Rules.BodilyHarmThreats
+import CaLaw.Rules.CcAssaults
+import CaLaw.Rules.CcSexualOffences
 import CaLaw.Rules.KidnappingTraffickingAbduction
 import CaLaw.Rules.DefamatoryLibel
+import CaLaw.Rules.TheftRobbery
 import CaLaw.Rules.HateConversionTherapy
 import CaLaw.Rules.CppSurvivorDeathPayment
 import CaLaw.Rules.CppSurvivorDeathAmounts
