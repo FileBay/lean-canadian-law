@@ -2690,6 +2690,21 @@
             "versions after the pinned XML snapshot",
             "Lean build (not run locally; repository CI does the full build)"
           ]
+        },
+        {
+          "layer": "cross-family-judge",
+          "who": "independent blind bilingual judge, Google Gemini (google/gemini-4-neon, via Antigravity under @muzammilrahimi); cross-family to the recorded Anthropic Claude / Muse Spark drafter",
+          "date": "2026-12-15",
+          "sourceVersion": "Criminal Code (C-46), C-46.xml, English and French, lims:pit-date 2026-07-18, lims:current-date 2026-07-21, src-data/laws-lois-xml",
+          "scope": "43 of 43 rules, 344 of 344 fields (kind, actor, statement, conditions, amounts, formula, overrides, defLinks), English and French; bilingual pass on all 43 rules (checkout c85757a)",
+          "found": "322 ok, 3 wrong, 19 missing, 0 contestable across 344 fields (26 of 43 rules right on all 8 fields; 0 anchor failures). Defects by field: statement: 1 wrong; conditions: 6 missing; amounts: 4 missing; defLinks: 2 wrong, 9 missing. Bilingual pass (43 rules): 38 agree, 4 diverge-shared-meaning, 1 diverge-escalate. 8 gap calls, 1 escalations.",
+          "notChecked": [
+            "Lean build: lake build CaLaw was not run for this read-only verification run; slice kernel theorems are checked by repository CI",
+            "case law",
+            "guidance divergence",
+            "provisions outside this block's XML scope"
+          ],
+          "artifact": "verifications/cc-theft-robbery/google-gemini-4-neon-2026-12-15.md"
         }
       ],
       "dependsOn": [
@@ -2778,6 +2793,21 @@
             "versions after the pinned date"
           ],
           "statementHash": "stmt-59db87ce (claim issue 975; verify in docs/rules-blocks.json)"
+        },
+        {
+          "layer": "cross-family-judge",
+          "who": "independent blind bilingual judge, Google Gemini (google/gemini-4-neon, via Antigravity under @muzammilrahimi); cross-family to the recorded Anthropic Claude / Muse Spark drafter",
+          "date": "2026-12-15",
+          "sourceVersion": "Criminal Code (C-46), C-46.xml, English and French, lims:pit-date 2026-07-18, lims:current-date 2026-07-21, src-data/laws-lois-xml",
+          "scope": "46 of 46 rules, 368 of 368 fields (kind, actor, statement, conditions, amounts, formula, overrides, defLinks), English and French; bilingual pass on all 46 rules (checkout c85757a)",
+          "found": "362 ok, 1 wrong, 5 missing, 0 contestable across 368 fields (40 of 46 rules right on all 8 fields; 0 anchor failures). Defects by field: statement: 1 missing; conditions: 3 missing; amounts: 1 missing; defLinks: 1 wrong. Bilingual pass (46 rules): 27 agree, 17 diverge-shared-meaning, 2 diverge-escalate. 9 gap calls, 2 escalations.",
+          "notChecked": [
+            "Lean build: lake build CaLaw was not run for this read-only verification run; slice kernel theorems are checked by repository CI",
+            "case law",
+            "guidance divergence",
+            "provisions outside this block's XML scope"
+          ],
+          "artifact": "verifications/cc-sentencing-principles/google-gemini-4-neon-2026-12-15.md"
         }
       ],
       "dependsOn": [
