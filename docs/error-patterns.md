@@ -1174,3 +1174,15 @@ the full statutory predicate: the referring provision, collection function,
 specified contribution or premium class, related amounts, and the “in respect
 of” nexus to the insolvent person who is a tax debtor under that provision.
 
+### 70. Enumerated deeming substitutions left without individual edges
+
+A provision with one deeming directive in each listed paragraph
+or subparagraph carried an edge for only one directive, leaving
+the remaining substitutions unrepresented. Instance: Excise Tax
+Act s. 167.11(4), where the draft encoded paragraph (a) but omitted
+paragraph (b) and subparagraphs (c)(i)–(vi), each of which makes
+a distinct substitution. Check: compare the count and targets of
+every `shall be read as` / `vaut mention de` directive in the
+provision against its individual deeming edges; the second reading
+checks that each edge quotes the corresponding substitution.
+
