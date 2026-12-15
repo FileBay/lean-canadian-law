@@ -998,35 +998,7 @@ Income Tax Act s. 112(2.4) bars deductions under ss. 112(1), 112(2), and
 composite exception or override phrase and record an edge for each target;
 mark targets outside the slice `targetEncoded := false`.
 
-### 55. Extent limits and branch-specific triggers compressed in an enumerated cross-reference list
-
-When a provision lists multiple external statutes or cross-referenced
-branches, summarizing a qualified branch with a generic category label
-drops `"to the extent that"` statutory bounds and branch-specific
-triggers or actors, silently widening the rule's reach in both
-`statement` and `conditions` and misstating when the trigger runs.
-Instance: Bankruptcy and Insolvency Act s. 149(3) (`BIA-149-3` in
-`bia-claims-priorities`, Finding #259, fixed in PR #267). The original
-encoding compressed paragraph 149(3)(c) to `"similar provincial
-legislation"` and the trigger to `"the minister's attention"`, omitting
-both the `"to the extent that"` bounds restricting paragraph (c) to
-collecting sums (and related interest, penalties, or other amounts)
-either (i) withheld or deducted from a payment for a tax similar to
-individual income tax under the Income Tax Act or (ii) of the same
-nature as a CPP contribution under a provincial pension plan in a CPP
-s. 3(1) comprehensive-plan province, and the branch-specific trigger
-(`"the minister in that province responsible for the legislation"` /
-`"le ministre provincial chargé de l’application du texte en cause"`).
-Check: no complete mechanical form; Layer 0 (`quote`, `overrides.words`)
-and Layer 1 (`accounting.py`) pass because the chapeau quote is
-verbatim and external Acts are marked gaps. Second-reading checks inspect
-every item of an enumerated statutory list individually against both
-official English and French texts for `"to the extent that"` bounds,
-parenthetical qualifiers, and branch-specific actors or triggers, and
-ensure `(i)`/`(ii)` disjunctions keep limb-specific qualifiers (such as
-withholding) attached only to their own limb.
-
-### 56. A deeming scope names multiple encoded provisions but records one
+### 55. A deeming scope names multiple encoded provisions but records one
 
 A deeming provision expressly applies for the purposes of more
 than one provision, but its override list records an edge for
@@ -1038,6 +1010,17 @@ only the edge to s. 112(2.2), omitting encoded
 named in the deeming provision's scope with the rule's override
 targets; the second reader checks this against the statutory text.
 
+
+## Statutory quote scope
+
+### 56. A neighboring subsection masks a mismatched override quote
+
+A section-wide search can validate a phrase that belongs to a neighboring
+subsection. Criminal Code s. 7(3.73) uses “the act or omission,” while
+s. 7(3.72) uses “that act or omission.” Finding #1148 was visible only
+when the deeming edge was checked against its own subsection. In the
+second reading, compare override words against the narrowest cited
+provision before treating a section-level substring hit as confirmation.
 
 ## Published board counts
 
@@ -1101,9 +1084,55 @@ stopover condition cannot trigger the negotiation branch. Check a journey
 with a specified origin and a different place of negotiation. Reviewed
 fix: #673.
 
+### 64. A subject-to limitation embedded in a deeming omitted as an edge
+
+A provision recorded a deeming but omitted the separate `subjectTo` relation
+that limits the deemed treatment by another encoded provision. Instance:
+Income Tax Act s. 125.1(5)(b) deems electricity generation and steam
+production to be manufacturing or processing subject to paragraph (l) of
+the definition in subsection (3); `ITA-125.1-5` had the deeming edge but no
+edge to encoded subsection `125.1(3)` (Finding #424). Check every
+“subject to” or “sous réserve de” phrase in a rule's operative text for its
+matching `subjectTo` edge and target, including when nested in a deeming
+clause.
+
+### 65. Subparagraph rules detached from an anaphoric scope in their chapeau
+
+A rule split out for an enumerated subparagraph was written as a
+standalone norm without carrying forward the antecedent that limits
+the chapeau's exception to a specifically identified class. The
+result makes the exception apply to the whole parent paragraph or
+to all property meeting the subparagraph's description. Instance:
+Bankruptcy and Insolvency Act s. 67(1)(c), Finding #392,
+`BIA-67-1-c-i` and `BIA-67-1-c-ii`: French `la partie de ces
+remboursements` ties both exclusions to the bankrupt's specified
+Income Tax Act refund, while the original child rules respectively
+referred to paragraph (c) property generally and to any FOAEAA-
+garnishable money payable under a summons. Check: no complete
+mechanical form; when rules are split by subparagraph, read each
+child with its complete chapeau in both official languages and
+carry any anaphoric antecedent or other scope limit into the child
+rule's statement and conditions.
+
+### 66. Conditions import a neighbouring exception and omit an in-provision extent limit
+
+A rule's conditions included an exception found only in a neighbouring
+subsection, while omitting the statute's own limits on a formula variable.
+Instance: Income Tax Act s. 245(5.1), `ITA-245-5-1`: its conditions
+incorrectly said the s. 245(5.2) reasonable-reliance exception did not
+apply, and omitted both limits on variable C (the penalty must relate to
+the transaction or a series including it, and must not already have
+reduced a prior-year s. 245(5.1) penalty). The exception is already
+encoded on `ITA-245-5-2`; the limits appear in s. 245(5.1) itself.
+Check: compare every condition with the text of its own provision; keep
+cross-subsection exceptions on the provision that states them, and
+account for each statutory "to the extent that" qualification and
+non-duplication limit in the conditions or an equally explicit operative
+statement.
+
 ## Statutory quote scope
 
-### 64. A neighboring subsection masks a mismatched override quote
+### 67. A neighboring subsection masks a mismatched override quote
 
 A section-wide search can validate a phrase that belongs to a neighboring
 subsection. Criminal Code s. 7(3.73) uses “the act or omission,” while
