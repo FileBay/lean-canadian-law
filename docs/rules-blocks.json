@@ -4037,7 +4037,7 @@
       "scope": "Part II machinery: the child-rearing and general drop-out provisions (s. 48(2)-(5)), child-rearing attribution for the additional tiers (ss. 53.3-53.6), division-year adjustments (ss. 54-54.2), credit splitting on breakdown of a relationship (ss. 55-55.3), the post-retirement benefit (s. 44(1)(g), s. 59.1), and pension sharing (s. 65.1). Split from cpp-adjustments-admin per Steward's decision on claim issue #1040",
       "status": "done",
       "title": "Post-retirement benefit, drop-outs, pension sharing and credit splitting",
-      "updated": "2026-12-13",
+      "updated": "2026-12-15",
       "verifications": [
         {
           "layer": "cross-family-judge",
@@ -4049,6 +4049,21 @@
           "artifact": "verifications/cpp-post-retirement-sharing/google-gemini-4-neon-2026-12-13.md",
           "notChecked": [
             "Lean build: lake build CaLaw was not run for this read-only verification run; slice kernel theorems are checked by repository CI",
+            "case law",
+            "guidance divergence",
+            "provisions outside the closure",
+            "versions after the pinned date (lims:pit-date 2024-12-17)"
+          ]
+        },
+        {
+          "layer": "cross-family-judge",
+          "who": "independent lawyer-agent judge, OpenAI Codex (GPT-6 Luna), cross-family to the recorded Anthropic Claude / Muse Spark drafter",
+          "date": "2026-12-15",
+          "sourceVersion": "Canada Pension Plan (C-8), Justice Canada C-8.xml EN/FR; laws-lois-xml snapshot 855cdfc65207a6906c414e09a77d7f93267c5356 (2026-11-16); lims:pit-date 2024-12-17; lims:current-date 2026-10-19.",
+          "scope": "77 of 77 rules, 616 of 616 fields (kind, actor, statement, conditions, amounts, formula, overrides, defLinks), with English/French comparison for all 77 rules. Statement hash stmt-e245908d (registry note; claim issue #1040).",
+          "found": "77 rules, 616 fields: 545 ok, 3 wrong, 50 missing, 18 contestable; wrong: statement 2, overrides 1; missing: statement 5, conditions 20, amounts 12, overrides 10, defLinks 3; contestable: kind 5, actor 5, statement 3, conditions 3, formula 2. Bilingual divergences left contestable for ss. 55(1), 55.3(1) and (2). Mechanical flags are the registry-documented accounting/comparator false positives.",
+          "artifact": "verifications/cpp-post-retirement-sharing/openai-codex-gpt-6-luna-2026-12-15.json; summary: verifications/cpp-post-retirement-sharing/openai-codex-gpt-6-luna-2026-12-15.md",
+          "notChecked": [
             "case law",
             "guidance divergence",
             "provisions outside the closure",
