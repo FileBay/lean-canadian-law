@@ -1,0 +1,355 @@
+{
+  "header": {
+    "agentRole": "Layer 5 adversarial bilingual EN/FR verifier",
+    "modelFamily": "OpenAI Codex",
+    "modelVersion": "GPT-6 Luna",
+    "date": "2026-12-15",
+    "jurisdiction": "Federal (Canada)",
+    "sourceVersion": "Justice Canada laws-lois-xml baseline 855cdfc65207a6906c414e09a77d7f93267c5356; Excise Tax Act E-15, lims:pit-date 2026-10-29; English src-data/laws-lois-xml/eng/acts/E-15.xml SHA-256 a7177f17c66f30b37dc47c9bc38f672540840dd3fb86714b90cecaf49c9fbbac; French src-data/laws-lois-xml/fra/lois/E-15.xml SHA-256 442c23e426c2eba8989870e11078136c0960f623043de1c950cb065cbe192c61",
+    "block": "eta-admin-objections-appeals",
+    "layer": "adversarial",
+    "drafterModelFamily": "Google Gemini (Gemini 4 Neon)",
+    "sameFamilyAsDrafter": false,
+    "statementHash": "stmt-85ac70cd",
+    "scope": "46 rules / 368 rule fields; full English and French statutory pass; Layers 0-2 preflight and adversarial patterns screened"
+  },
+  "mechanicalLayers": {
+    "generatorLayer0": "PASS: python3 tools/rules_eta-admin-objections-appeals.py; 46 rules; all quote, override-word, section, and defLink checks pass.",
+    "golden": "PASS: python3 tools/check_golden.py --committed-only; all committed golden expectations reproduced.",
+    "counts": "PASS: python3 tools/check_counts.py.",
+    "accounting": "46 rules, 4 flags: AOA-301-1.21/T1 ('does not apply'), AOA-307/T0 quote packet unavailable, AOA-311-7/T1 ('subject to'), AOA-312/T0 quote packet unavailable. Review: 301(1.21) negative scope is expressly in conditions, not an override; 311(7) 'not subject to any appeal' describes the endpoint, not a priority clause; 307/312 quote misses arise from accounting packet selection/text normalization and do not contradict the generator's verbatim quote checks. No substantive defect established by these four flags.",
+    "comparators": "NOT APPLICABLE: 0 typed formulas.",
+    "boundary": "NOT APPLICABLE: 0 typed formulas.",
+    "properties": "NOT APPLICABLE: 0 typed formulas.",
+    "lake": "PASS: LEANLAWBAR_LAKE_SHIM build CaLaw.Rules.EtaAdminObjectionsAppeals; build completed successfully (3 jobs)."
+  },
+  "bilingualReview": {
+    "method": "Compared each provision's official English and French text in the pinned E-15 XML and applied the shared-meaning approach in R. v. Daoust.",
+    "findings": [
+      {
+        "rule": "AOA-304-4",
+        "result": "versions diverge; shared meaning is limited to deeming a notice of objection valid as of the order date",
+        "english": "order that the notice of objection or the request be deemed to be a valid objection or request as of the date of the order",
+        "french": "ordonner que l’avis d’opposition soit réputé valide à compter de la date de l’ordonnance",
+        "adjudication": "The supplied French wording has no request/request-validity limb. The encoded request deeming and 274(6) deeming edge are unsupported on the shared text. A wider contextual meaning would require additional statutory context not present in the supplied quotations."
+      },
+      {
+        "rule": "AOA-310-2",
+        "result": "versions diverge and shared start date is contestable on this text alone",
+        "english": "the day proceedings are instituted in the Tax Court to have a question determined under subsection (1)",
+        "french": "la date à laquelle une question est soumise à la Cour canadienne de l’impôt",
+        "adjudication": "The rule follows the English trigger. The French trigger is phrased as submission of the question; the cited provision text does not establish whether the two dates are always identical."
+      },
+      {
+        "rule": "AOA-303-1",
+        "result": "no material bilingual scope divergence; English and French separate the applicant's request/application and Minister's extension/grant authority"
+      }
+    ]
+  },
+  "rules": [
+    {
+      "rule": "AOA-301-1.3",
+      "fields": {
+        "kind": {
+          "status": "wrong",
+          "reason": "The provision joins two operative norms: EN 'the Minister may in writing request' and 'those paragraphs shall be deemed'; FR 'le ministre peut demander' and 'La personne est réputée'. Split the Minister's power from the deeming rule."
+        },
+        "actor": {
+          "status": "wrong",
+          "reason": "The encoded subject 'Minister' bears the request power but not the second norm, whose subject is the person's notice/information deemed compliant (EN 'those paragraphs'; FR 'La personne')."
+        },
+        "statement": {
+          "status": "wrong",
+          "reason": "The statement combines the discretionary request and conditional deemed-compliance effects that both official versions state separately."
+        }
+      },
+      "patterns": [
+        39
+      ]
+    },
+    {
+      "rule": "AOA-301-1.4",
+      "fields": {
+        "conditions": {
+          "status": "missing",
+          "reason": "The conditions list omits the court-order carve-out although EN says 'except where ... in accordance with an order of a court' and FR says 'sauf si ... en conformité avec l’ordonnance d’un tribunal'. The statement and auxiliary exceptions list carry it, but the required conditions field does not."
+        },
+        "overrides": {
+          "status": "missing",
+          "reason": "The only exception edge targets s. 274(8), while its words also cover the separate court-order exception: EN 'or in accordance with an order of a court'; FR 'ou en conformité avec l’ordonnance d’un tribunal'. Add a separate external target edge for that exception."
+        }
+      },
+      "patterns": [
+        18,
+        32
+      ]
+    },
+    {
+      "rule": "AOA-303-1",
+      "fields": {
+        "kind": {
+          "status": "wrong",
+          "reason": "The applicant's permission and Minister's power are distinct: EN 'a person may make an application' and 'the Minister may grant'; FR 'lui présente une demande' and 'Le ministre peut proroger'."
+        },
+        "actor": {
+          "status": "wrong",
+          "reason": "The subject 'person and Minister' combines the applicant and Minister although the two versions assign separate acts to them."
+        },
+        "statement": {
+          "status": "wrong",
+          "reason": "One statement bundles the application permission/request and Minister's extension decision; separate operative statements are required."
+        }
+      },
+      "patterns": [
+        39
+      ]
+    },
+    {
+      "rule": "AOA-303-6",
+      "fields": {
+        "kind": {
+          "status": "wrong",
+          "reason": "This provision deems a filing date: EN 'shall be considered to have been filed'; FR 'est réputé produit'. Under the rule-shape convention for deeming provisions, this is a definition-kind deeming rule, not an application gate."
+        }
+      },
+      "patterns": [
+        15
+      ]
+    },
+    {
+      "rule": "AOA-303-7",
+      "fields": {
+        "kind": {
+          "status": "wrong",
+          "reason": "On the rule-shape definition and independent kind adjudication, s. 303(7) is an applicationGate on the grant power in s. 303(1): EN 'No application shall be granted ... unless'; FR 'Il n’est fait droit à la demande que si'."
+        },
+        "conditions": {
+          "status": "missing",
+          "reason": "The conditions field contains only 'An application is considered under section 303', omitting the one-year deadline and the cumulative paragraph (b) tests stated in EN and FR. The text remains in the prose statement/auxiliary exceptions, but is absent from the rule's conditions field."
+        },
+        "overrides": {
+          "status": "missing",
+          "reason": "As an application gate, the rule needs an edge to the encoded s. 303(1) grant power. EN 'No application shall be granted under this section unless' and FR 'Il n’est fait droit à la demande que si' identify the gated rule."
+        }
+      },
+      "patterns": [
+        13,
+        31,
+        36,
+        45,
+        50
+      ]
+    },
+    {
+      "rule": "AOA-304-4",
+      "fields": {
+        "statement": {
+          "status": "wrong",
+          "reason": "English includes a request limb ('the notice of objection or the request'); French only allows the notice ('l’avis d’opposition soit réputé valide'). The adjudicated common meaning does not support deeming a request valid."
+        },
+        "overrides": {
+          "status": "wrong",
+          "reason": "The deeming edge to the s. 274(6) request has no French counterpart; only the notice-of-objection deeming is shared by the two texts."
+        }
+      },
+      "patterns": [
+        40,
+        70
+      ],
+      "escalation": "Adjudication on the quoted evidence concluded that the request limb is unsupported; any argument that French 'avis d’opposition' includes requests requires additional statutory context and remains a gap."
+    },
+    {
+      "rule": "AOA-304-5",
+      "fields": {
+        "kind": {
+          "status": "wrong",
+          "reason": "The provision gates the grant power in s. 304(4), rather than stating a free-standing prohibition: EN 'No application shall be granted under this section unless'; FR 'Il n’est fait droit à la demande que si'."
+        },
+        "conditions": {
+          "status": "missing",
+          "reason": "The conditions list identifies only an application under s. 304, omitting the one-year limit and the tests in paragraphs (a) and (b)(i)-(iii), despite EN 'unless' and FR 'que si'."
+        },
+        "overrides": {
+          "status": "missing",
+          "reason": "As an applicationGate, it has no edge to the encoded s. 304(4) power that its statutory criteria limit."
+        }
+      },
+      "patterns": [
+        31,
+        36,
+        45
+      ]
+    },
+    {
+      "rule": "AOA-305-1",
+      "fields": {
+        "kind": {
+          "status": "wrong",
+          "reason": "The person’s permission to apply and the Court’s order-making power are distinct modalities: EN 'a person may make an application' / 'the Court may make an order'; FR 'La personne ... peut présenter' / 'Cette cour peut faire droit'."
+        },
+        "actor": {
+          "status": "wrong",
+          "reason": "The combined subject 'person and Tax Court' joins two different actors who bear separate norms in both texts."
+        },
+        "statement": {
+          "status": "wrong",
+          "reason": "The statement contains both the applicant's permission and the Court's discretionary power in one operative statement."
+        }
+      },
+      "patterns": [
+        39
+      ]
+    },
+    {
+      "rule": "AOA-305-5",
+      "fields": {
+        "kind": {
+          "status": "wrong",
+          "reason": "The provision gates the extension-order power in s. 305(1): EN 'No order shall be made under this section unless'; FR 'Il n’est fait droit à la demande que si'."
+        },
+        "conditions": {
+          "status": "missing",
+          "reason": "The conditions field names only an extension application, omitting the one-year limit and all four statutory tests, including reasonable grounds: EN 'there are reasonable grounds'; FR 'l’appel est raisonnablement fondé'."
+        },
+        "overrides": {
+          "status": "missing",
+          "reason": "As an applicationGate, the provision has no edge to the encoded s. 305(1) extension-order power it restricts."
+        }
+      },
+      "patterns": [
+        31,
+        36,
+        45
+      ]
+    },
+    {
+      "rule": "AOA-310-2",
+      "fields": {
+        "statement": {
+          "status": "contestable",
+          "reason": "The start date is 'proceedings are instituted' in English, but 'une question est soumise à la Cour' in French. The encoding follows English; the shared start date cannot be established from this provision alone."
+        }
+      },
+      "patterns": [
+        74
+      ],
+      "escalation": "Gap: Tax Court filing/procedure material and any interpretive authority needed to establish whether institution and submission identify the same date are outside this block's supplied statutory text."
+    },
+    {
+      "rule": "AOA-311-6",
+      "fields": {
+        "conditions": {
+          "status": "missing",
+          "reason": "The field is empty although the operative rule applies to parties bound by a s. 311(4) determination who are parties to an appeal under s. 311(5): EN 'bound by a determination under subsection (4)' / 'under subsection (5)'; FR 'liées par une décision ... paragraphe (4)' / 'à un appel de cette décision'."
+        }
+      },
+      "patterns": [
+        30,
+        31
+      ]
+    },
+    {
+      "rule": "AOA-311-7",
+      "fields": {
+        "overrides": {
+          "status": "ok",
+          "reason": "The phrase 'not subject to any appeal' describes an endpoint for the excluded time period; it does not state an override or priority relation. French 'définitive et sans appel' likewise describes finality."
+        }
+      },
+      "patterns": []
+    }
+  ],
+  "additionalRuleChecks": {
+    "AOA-309-1": "No conditions defect: adjudication determined 'appeal from an assessment' / 'appel concernant une cotisation' states the object of the Court power directly in the statement, not a separate prerequisite.",
+    "AOA-301-1.21": "No override edge defect: 'subsection (1.2) does not apply' / 'le paragraphe (1.2) ne s’applique pas' is a negative scope condition already carried in conditions, not an override.",
+    "AOA-307": "English/French meaning agrees on the s. 18.3001 carve-out; the rule's statement and exception capture it. Accounting T0 quote-unavailable flag does not establish a statutory defect.",
+    "AOA-312": "The recovery prohibition and three express statutory exceptions are carried in the statement and exception edges; accounting T0 quote-unavailable flag does not establish a statutory defect."
+  },
+  "gapCalls": [
+    {
+      "what": "The consolidation snapshot does not establish the complete applicable interval for the target facts, commencement of each amendment, or savings/transitional rules affecting ss. 301-312.",
+      "whereItLives": "Amending Acts, commencement orders, and applicable transition/savings provisions (including Interpretation Act s. 43 where relevant), outside the pinned consolidated E-15 text.",
+      "fieldsLimited": "Current-law applicability of all 46 rules and the timing rules in ss. 303-311. The report verifies the encoded text against the 2026-10-29 consolidation only."
+    },
+    {
+      "what": "Whether the French s. 310(2) timing phrase 'une question est soumise' denotes exactly the English institution-of-proceedings date.",
+      "whereItLives": "Tax Court filing procedure or interpretive authority outside the provided E-15 provision texts.",
+      "fieldsLimited": "AOA-310-2 statement and conditions."
+    },
+    {
+      "what": "Whether additional context gives the English s. 304(4) request limb a French counterpart beyond 'l’avis d’opposition'.",
+      "whereItLives": "Broader statutory context beyond the quoted s. 304(4) texts.",
+      "fieldsLimited": "AOA-304-4 statement and deeming overrides."
+    }
+  ],
+  "escalations": [
+    {
+      "question": "Does ETA s. 304(4) permit a request under s. 274(6) to be deemed valid under the shared bilingual meaning?",
+      "readingA": "English expressly includes 'the notice of objection or the request' and 'a valid objection or request'.",
+      "readingB": "French says only 'l’avis d’opposition soit réputé valide'.",
+      "decision": "The shared text supports only the notice-of-objection deeming. The request limb is unsupported absent further context."
+    },
+    {
+      "question": "What kind best describes ss. 303(7), 304(5), and 305(5)?",
+      "readingA": "A prohibition, as in the original encoding, because the clauses say no application/order shall be granted/made unless criteria are met.",
+      "readingB": "An applicationGate because each provision fixes when the grant/order power in ss. 303(1), 304(4), or 305(1) may operate.",
+      "decision": "The isolated adjudication applying docs/rule-shape selected applicationGate for all three. Each lacks its edge to the encoded gated power."
+    }
+  ],
+  "guidanceNotes": [],
+  "patternsScreened": "All patterns in docs/error-patterns.md were screened against the 46 rules. Structural-layer patterns 1-12 do not apply to these direct E-15 host provisions; typed-formula patterns are not applicable (0 formulas). Rule findings are identified above, including patterns 15, 18, 30-32, 36, 39-40, 45, 50, 70, and 74.",
+  "notChecked": [
+    "case law",
+    "guidance divergence",
+    "provisions outside the closure",
+    "versions after the pinned date"
+  ],
+  "reviewedRules": [
+    "AOA-301-1",
+    "AOA-301-1.1",
+    "AOA-301-1.2",
+    "AOA-301-1.21",
+    "AOA-301-1.3",
+    "AOA-301-1.4",
+    "AOA-301-1.5",
+    "AOA-301-1.6",
+    "AOA-301-2",
+    "AOA-301-3",
+    "AOA-301-4",
+    "AOA-301-5",
+    "AOA-302",
+    "AOA-303-1",
+    "AOA-303-2",
+    "AOA-303-3",
+    "AOA-303-4",
+    "AOA-303-5",
+    "AOA-303-6",
+    "AOA-303-7",
+    "AOA-304-1",
+    "AOA-304-2",
+    "AOA-304-3",
+    "AOA-304-4",
+    "AOA-304-5",
+    "AOA-305-1",
+    "AOA-305-2",
+    "AOA-305-3",
+    "AOA-305-4",
+    "AOA-305-5",
+    "AOA-306",
+    "AOA-306.1-1",
+    "AOA-306.1-2",
+    "AOA-307",
+    "AOA-308-1",
+    "AOA-309-1",
+    "AOA-310-1",
+    "AOA-310-2",
+    "AOA-311-1",
+    "AOA-311-2",
+    "AOA-311-3",
+    "AOA-311-4",
+    "AOA-311-5",
+    "AOA-311-6",
+    "AOA-311-7",
+    "AOA-312"
+  ]
+}

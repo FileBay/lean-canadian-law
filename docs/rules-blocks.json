@@ -5248,6 +5248,21 @@
             "Tax Court of Canada Rules (General Procedure / Informal Procedure)",
             "provisions outside ss. 301-312"
           ]
+        },
+        {
+          "artifact": "verifications/eta-admin-objections-appeals/openai-codex-gpt-6-luna-2026-12-15.md and verifications/eta-admin-objections-appeals/openai-codex-gpt-6-luna-2026-12-15.json",
+          "layer": "adversarial",
+          "who": "Layer 5 adversarial bilingual verifier, OpenAI Codex GPT-6 Luna; independent of the Google Gemini 4 Neon drafter",
+          "date": "2026-12-15",
+          "sourceVersion": "Excise Tax Act (E-15), Justice Canada laws-lois-xml baseline 855cdfc65207a6906c414e09a77d7f93267c5356, lims:pit-date 2026-10-29, English and French; EN SHA-256 a7177f17c66f30b37dc47c9bc38f672540840dd3fb86714b90cecaf49c9fbbac; FR SHA-256 442c23e426c2eba8989870e11078136c0960f623043de1c950cb065cbe192c61",
+          "scope": "46/46 rules, 368/368 fields; bilingual R. v. Daoust pass; Layer 5 error-pattern pass",
+          "found": "Substantive findings: mixed actor/modality rules AOA-301-1.3, AOA-303-1, AOA-305-1; missing exception condition/edge on AOA-301-1.4; deeming misclassified on AOA-303-6; application-gate kind, conditions and gate-edge defects on AOA-303-7, AOA-304-5, AOA-305-5; bilingual request limb and deeming edge unsupported on AOA-304-4; contestable bilingual timing start on AOA-310-2; missing conditions on AOA-311-6. Pattern classes 15, 18, 30-32, 36, 39-40, 45, 50, 70, 74. Accounting produced four flags, reviewed as non-substantive scanner misses/false positives. Layer 0, golden, counts, and targeted Lake build passed; formula layers not applicable.",
+          "notChecked": [
+            "case law",
+            "guidance divergence",
+            "provisions outside the closure",
+            "versions after the pinned date"
+          ]
         }
       ],
       "comparators": "not-applicable",
