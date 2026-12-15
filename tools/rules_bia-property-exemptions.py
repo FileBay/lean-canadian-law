@@ -3211,33 +3211,96 @@ DATA += [
       "transaction",
       amounts=[("years before the initial bankruptcy event", 1, 1)]),
     R("BIA-101-2", "101(2)", "101", "power", "court",
-      "The court may give judgment to the trustee against the directors, "
-      "jointly and severally (solidarily), for the unrepaid dividend or "
-      "redemption or purchase price with interest, if it finds (a) the "
-      "transaction occurred when the corporation was insolvent or rendered "
-      "it insolvent, and (b) the directors had no reasonable grounds to "
-      "believe otherwise. The judgment amount is an input (the unrepaid "
-      "amount), not a computation.",
-      ["(a) Insolvent at the time, or rendered insolvent",
-       "(b) No reasonable grounds for the directors to believe the "
-       "corporation was not, or would not be rendered, insolvent"],
+      "If a transaction referred to in subsection 101(1) has occurred "
+      "(bankrupt corporation paying a non-stock dividend or redeeming or "
+      "purchasing shares for cancellation during the period beginning on the "
+      "day that is one year before the date of the initial bankruptcy event and ending "
+      "on the date of the bankruptcy, both dates included), the court may "
+      "give judgment to "
+      "the trustee against the directors, jointly and severally "
+      "(solidarily), for the unrepaid dividend or redemption or purchase "
+      "price with interest, if it finds (a) the transaction occurred when "
+      "the corporation was insolvent or rendered it insolvent, and (b) the "
+      "directors did not have reasonable grounds to believe that the "
+      "transaction was occurring at a time when the corporation was not "
+      "insolvent or the transaction would not render it insolvent. "
+      "The judgment amount is an input (the unrepaid amount), not a computation. "
+      "The English and French versions of subsection 101(1) describe different "
+      "start dates for this period: one year before the date of the initial "
+      "bankruptcy event in English, and the first day of the year preceding "
+      "the opening of bankruptcy in French. The English subsection 101(2) "
+      "expressly requires a transaction referred to in subsection (1); the "
+      "French subsection does not state that opening condition.",
+      ["A corporation that is bankrupt paid a non-stock dividend, or "
+       "redeemed or purchased shares for cancellation, during the period "
+       "beginning on the day that is one year before the date of the initial "
+       "bankruptcy event and ending on the date of the bankruptcy, both "
+       "dates included",
+       "Bilingual timing divergence in subsection 101(1): English begins "
+       "one year before the date of the initial bankruptcy event; French "
+       "begins on the first day of the year preceding the opening of "
+       "bankruptcy. The English subsection 101(2) requires a transaction "
+       "referred to in subsection (1); the French subsection does not state "
+       "that opening condition",
+       "(a) Insolvent at the time, or rendered insolvent",
+       "(b) The directors did not have reasonable grounds to believe that the "
+       "transaction was occurring at a time when the corporation was not "
+       "insolvent or the transaction would not render it insolvent"],
       "the court may give judgment to the trustee against the directors of "
       "the corporation, jointly and severally, or solidarily, in the amount "
       "of the dividend or redemption or purchase price",
       []),
     R("BIA-101-2.01", "101(2.01)", "101", "power", "court",
-      "For compensation payments, the court may give judgment against the "
-      "directors, jointly and severally, for the unrepaid termination, "
-      "severance, incentive or other benefits with interest, if it finds "
-      "(a) the payment occurred when insolvent or rendered the corporation "
-      "insolvent, was conspicuously over the fair market value of what the "
-      "corporation received, and was outside the ordinary course of "
-      "business, and (b) the directors had no reasonable grounds to believe "
-      "otherwise on each point.",
-      ["(a) Insolvent or rendered insolvent, conspicuously over fair market "
-       "value, and outside the ordinary course of business (all)",
-       "(b) No reasonable grounds for the directors to believe the "
-       "contrary"],
+      "If a transaction referred to in subsection 101(1) has occurred "
+      "(bankrupt corporation paying termination, severance, incentive or "
+      "other benefits to a director, an officer, or any person who manages or "
+      "supervises the management of the business and affairs of the "
+      "corporation, during the period beginning on the day that is one year "
+      "before the date of the initial bankruptcy event and ending on the date of the "
+      "bankruptcy, both dates included), the court "
+      "may give judgment to the trustee against the directors, jointly and "
+      "severally (solidarily), for the unrepaid termination, severance, "
+      "incentive or other benefits with interest, if it finds (a) the "
+      "payment occurred when insolvent or rendered the corporation "
+      "insolvent, was conspicuously over the fair market value of the consideration "
+      "received by the corporation, and was made outside the ordinary course of "
+      "business, and (b) the directors did not have reasonable grounds to "
+      "believe that the payment (i) occurred at a time when the corporation "
+      "was not insolvent or would not render the corporation insolvent, "
+      "(ii) was not conspicuously over the fair market value of the "
+      "consideration received by the corporation, and (iii) was made in the "
+      "ordinary course of business. The English and French "
+      "versions of subsection 101(1) describe different start dates for this "
+      "period: one year before the date of the initial bankruptcy event in "
+      "English, and the first day of the year preceding the opening of "
+      "bankruptcy in French. The English subsection 101(2.01) expressly "
+      "requires a transaction referred to in subsection (1); the French "
+      "subsection does not state that opening condition. The French uses "
+      "“manifestement supérieur à la juste valeur marchande” for English "
+      "“conspicuously over the fair market value” in the overvaluation test.",
+      ["A corporation that is bankrupt paid termination pay, severance pay, "
+       "incentive benefits or other benefits to a director, an officer, or "
+       "any person who manages or supervises the management of the business "
+       "and affairs of the corporation, during the period beginning on the "
+       "day that is one year before the date of the initial bankruptcy event "
+       "and ending on the date of the bankruptcy, both dates included",
+       "Bilingual timing divergence in subsection 101(1): English begins "
+       "one year before the date of the initial bankruptcy event; French "
+       "begins on the first day of the year preceding the opening of "
+       "bankruptcy. English subsection 101(2.01) requires a transaction "
+       "referred to in subsection (1); the French subsection does not state "
+       "that opening condition. French uses “manifestement supérieur à la "
+       "juste valeur marchande” for English “conspicuously over the fair "
+       "market value” in the overvaluation test",
+       "(a) Insolvent or rendered insolvent, conspicuously over the fair market "
+       "value of the consideration received by the corporation, and made "
+       "outside the ordinary course of business (all)",
+       "(b) The directors did not have reasonable grounds to believe that the "
+       "payment (i) occurred at a time when the corporation was not insolvent "
+       "or would not render the corporation insolvent, (ii) was not "
+       "conspicuously over the fair market value of the consideration received "
+       "by the corporation, and (iii) was made in the ordinary course of "
+       "business"],
       "in the amount of the termination pay, severance pay or incentive "
       "benefits or other benefits, with interest on the amount, that has "
       "not been paid to the corporation"),

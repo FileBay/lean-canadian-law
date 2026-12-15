@@ -5972,6 +5972,21 @@
             "Provisions outside the closure: unencoded BIA sections (e.g. ss. 2, 4, 34, 37, 68, 121, 243-244) and external federal Acts (Income Tax Act, CPP, EI Act, PBSA, WURA, Patent Act)",
             "Versions after the pinned Justice Canada XML date (lims:pit-date 2026-06-20, lims:current-date 2026-06-21)"
           ]
+        },
+        {
+          "layer": "focused-second-reading",
+          "who": "Independent second reader; OpenAI Codex (GPT-6)",
+          "date": "2026-12-15",
+          "sourceVersion": "Justice Canada laws-lois-xml 855cdfc65207a6906c414e09a77d7f93267c5356 (BIA B-3, pit-date 2026-06-20); draft repo richardsondx/lean-canadian-law e193e48b2eeb4963491231c39fad649f38b1af3f",
+          "scope": "Blind field-by-field reading of BIA-101-2 and BIA-101-2.01 against the full English and French text of BIA 101(1), 101(2), 101(2.01), and docs/rule-shape.md; the reader received no drafting notes.",
+          "found": "Final complete-source verdict: 2 rules, 12 fields assessed (kind, actor, statement, conditions, overrides, quote): 12 right, 0 wrong, 0 corrections applied, 0 not sustained. Both rules record the English/French timing and opening-cross-reference divergences; BIA-101-2.01 also records the translated overvaluation wording. Preliminary passes based on an abbreviated excerpt were superseded and are not counted.",
+          "artifact": "verifications/bia-property-exemptions/openai-codex-gpt-6-luna-2026-12-15-bia101-second-reading.md",
+          "notChecked": [
+            "case law",
+            "regulations and external cross-referenced instruments",
+            "provisions outside BIA s. 101(1), (2), and (2.01)",
+            "versions after the pinned source date"
+          ]
         }
       ],
       "dependsOn": [],

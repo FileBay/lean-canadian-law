@@ -1482,3 +1482,17 @@ pre-committed subscription shares,” omitting that the holding is tested
 “contribution of capital” route. Check: compare each conjunct, temporal
 qualifier, holder class, and alternative in the source definition with the
 rule statement; verify the rule against both official language texts.
+
+### 90. A judicial liability rule omits a transaction gate cross-referenced to another subsection
+
+A judicial liability provision paraphrases its operative test but omits a
+transaction threshold incorporated by an opening cross-reference to another
+subsection, leaving the liable transaction class and its timing outside both
+`statement` and `conditions`. Instance: Bankruptcy and Insolvency Act
+s. 101(2) and s. 101(2.01), `BIA-101-2` and `BIA-101-2.01` (Finding #209,
+fixed in PR #215), whose English opening condition, “If a transaction
+referred to in subsection (1) has occurred,” imports the bankrupt-corporation,
+lookback-window, transaction-type, and recipient requirements in s. 101(1).
+Check: trace each opening cross-reference in a judicial liability rule to its
+source provision and carry all transaction-class and timing requirements
+into its `statement` and `conditions`; inspect both official languages.
