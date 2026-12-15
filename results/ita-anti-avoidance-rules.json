@@ -1482,9 +1482,11 @@
   "section": "74.1",
   "kind": "definition",
   "actor": "the Act",
-  "statement": "For subsections 74.1(1) and (2), where lent or transferred property (or substituted property) is used to (a) repay borrowed money used to acquire other property or (b) reduce an amount payable for other property, the proportion of income or loss from the other property (or substituted property) equal to the FMV of the property so used divided by the cost of the other property at acquisition is included in income from the lent or transferred property; for greater certainty, this does not affect subsections 74.1(1) and (2) on the other property. The ratio divides by a variable (cost), so it is carried in prose.",
+  "statement": "For subsections 74.1(1) and (2), where an individual has lent or transferred property, directly or indirectly, by means of a trust or any other means, to or for the benefit of a person, and the lent or transferred property or property substituted therefor is used (a) to repay, in whole or in part, borrowed money with which other property was acquired, or (b) to reduce an amount payable for other property, there is included in computing income from the lent or transferred property, or from property substituted therefor, that is so used, the proportion of income or loss derived after that time from the other property or from property substituted therefor that the fair market value at that time of the lent or transferred property, or property substituted therefor, that is so used is of the cost to that person of the other property at the time of its acquisition. For greater certainty, this does not affect subsections 74.1(1) and (2) on the other property. The variable-denominator ratio is carried in prose.",
   "conditions": [
-   "Lent or transferred property (or substituted property) is used to repay acquisition debt or reduce an amount payable for other property"
+   "An individual lent or transferred property, directly or indirectly, by means of a trust or any other means, to or for the benefit of a person",
+   "The lent or transferred property or property substituted therefor is used either to repay, in whole or in part, borrowed money with which other property was acquired, or to reduce an amount payable for other property",
+   "Income or loss from the other property or property substituted therefor is derived strictly after the time the property is so used"
   ],
   "overrides": [
    {
@@ -1502,13 +1504,33 @@
     "note": ""
    }
   ],
-  "quote": "For the purposes of subsections 74.1(1) and (2), where, at any time, an individual has lent or transferred property",
+  "quote": "derived after that time from the other property or from property substituted therefor that the fair market value at that time of the lent or transferred property, or property substituted therefor, that is so used is of the cost to that person of the other property at the time of its acquisition",
   "formula": null,
   "amounts": [],
   "defLinks": [],
   "itaAaCond": [
-   "fact",
-   "lentOrTransferredPropUsedToRepayOtherPropDebt"
+   "and",
+   [
+    "and",
+    [
+     "fact",
+     "individualLentTransferredPropertyToPerson"
+    ],
+    [
+     "or",
+     [
+      "fact",
+      "lentOrTransferredPropUsedToRepayOtherPropDebt"
+     ],
+     [
+      "fact",
+      "lentOrTransferredPropUsedToReduceOtherPropPayable"
+     ]
+    ]
+   ],
+   [
+    "incomeDerivedAfterUseTime"
+   ]
   ]
  },
  {
