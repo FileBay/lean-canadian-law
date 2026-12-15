@@ -19,7 +19,7 @@
 
 The sustained issues include the non-compliance liabilities in ss. 317(7)–(8) classified as duties instead of penalties; s. 317(2) employment timing and s. 317(3) payment timing conditions; incomplete s. 317(11) conditions; absent local definition rule/link for “tax debtor” in s. 320(1); and exception/subject-to edges that encode factual prerequisites or ministerial terms rather than another provision. The exact field calls and statutory anchors are in the raw JSON.
 
-One gap call is recorded for the missing s. 320 “tax debtor” definition record. One unresolved bilingual escalation remains for s. 316(8): EN “pursuant to any process issued” and FR “par suite de l’émission d’un bref”. The field statement accurately records the textual difference; shared legal scope remains contestable on this text-only packet.
+One gap call is recorded for the missing s. 320 “tax debtor” definition record. The s. 316(8) bilingual escalation was adjudicated in an isolated text-only reading: both versions cover dispositions pursuant to an issued writ, while whether the English also reaches non-writ processes remains contestable because the French specifies a writ and repeats that reference in the retroactivity clause. The field statement records the difference and the unresolved scope.
 
 ## Mechanical layers
 

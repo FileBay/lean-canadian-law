@@ -1351,10 +1351,17 @@
           "rule": "ETA-316-8",
           "field": "statement",
           "question": "Do “pursuant to any process issued” (EN) and “par suite de l’émission d’un bref” (FR) have the same shared legal scope?",
-          "readingA": "English may cover enforcement processes beyond writs; the draft records this as wider English scope.",
-          "readingB": "The French wording may use “bref” as the corresponding enforcement-process category, yielding a shared meaning no narrower than the English phrase.",
+          "readingA": "The English phrase ordinarily reaches a disposition under any issued process in a collection proceeding, potentially including non-writ enforcement processes. The French phrase ties the disposition to an issued writ, and its retroactivity clause repeats that reference to issuance of a writ.",
+          "readingB": "The narrowest shared core is a disposition pursuant to or resulting from an issued writ in a proceeding to collect the certified amount, interest, penalty, or costs. The French text does not resolve whether the English additionally reaches non-writ processes.",
           "quotedBasis": "EN: “pursuant to any process issued”; FR: “par suite de l’émission d’un bref”.",
-          "whatTurnsOnIt": "Which process types are covered by the prohibition and retroactive consent rule."
+          "whatTurnsOnIt": "Whether the prohibition and retroactive consent rule extend beyond writs to other issued processes.",
+          "adjudication": {
+            "result": "Shared core identified; scope beyond writs remains contestable and is preserved as an escalation.",
+            "basis": "An issued writ falls within the ordinary scope of both versions; the English uses the broader “any process” while the French specifies a writ, and the later retroactivity clauses repeat the same difference.",
+            "adjudicatorRole": "independent isolated text-only statutory reader",
+            "modelFamily": "OpenAI Codex",
+            "modelVersion": "GPT-6 Luna"
+          }
         }
       ],
       "guidanceNotes": [],
