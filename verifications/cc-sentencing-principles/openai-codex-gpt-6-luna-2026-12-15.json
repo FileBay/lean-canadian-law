@@ -42,7 +42,7 @@
       "accounting": "EN accounting: 6 documented flags, all explicitly adjudicated false positives in the block registry note (3 D1 substring matches for organization inside criminal organization; 2 T1 subject to a conditional sentence order status phrases; 1 T1 closing deemed phrase carried by the 12 paragraph deeming edges). No accounting vars file exists.",
       "comparators": "PASS: 0 typed formula rules; English and French source texts checked.",
       "boundary": "not applicable: 0 typed formula rules.",
-      "lean": "Full lake build CaLaw was attempted once but stopped after 52/136 modules because several modules took 10–15 minutes each; no compiler errors had appeared. A targeted lake env lean check for CaLaw/Rules/SentencingPrinciples.lean is queued and remains pending.",
+      "lean": "Full lake build CaLaw was attempted once but stopped after 52/136 modules because several modules took 10–15 minutes each; no compiler errors had appeared. A targeted lake env lean check for CaLaw/Rules/SentencingPrinciples.lean was attempted, remained queued behind another build, and was stopped without running.",
       "blockChecker": "46 rules; 14 override edges (0 encoded, 14 unencoded); 16 definition links; 0 typed formulas. All quote, override-words, section and defLink checks pass (read-only validation against official EN XML)."
     }
   },

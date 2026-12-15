@@ -38,7 +38,7 @@ Seven gap calls identify the missing definition of “serious offence,” “int
 - Accounting: no block-specific variables file exists. The English scan reported six flags; all six are the explicitly documented and adjudicated false positives described in the registry entry (three `organization` substring matches within `criminal organization`, two “subject to a conditional sentence order” status phrases, and the s. 718.2(a) closing “deemed” phrase carried by the paragraph deeming edges).
 - Comparators: **PASS** — 0 formula rules, 0 unaccounted items (English and French XML). Boundary: not applicable; 0 of 46 rules has a typed formula.
 - `rg -n 'sorry|native_decide' CaLaw Rules`: no matches.
-- Full `lake build CaLaw`: attempted once and stopped after 52/136 modules because several modules took 10–15 minutes each; no compiler errors had appeared. A targeted `lake env lean CaLaw/Rules/SentencingPrinciples.lean` check is queued and remains pending. No full-build pass is claimed.
+- Full `lake build CaLaw`: attempted once and stopped after 52/136 modules because several modules took 10–15 minutes each; no compiler errors had appeared. A targeted `lake env lean CaLaw/Rules/SentencingPrinciples.lean` check was requested but remained queued behind another build and was stopped without running. No Lean pass is claimed.
 
 ## Disagreements with prior readings
 
