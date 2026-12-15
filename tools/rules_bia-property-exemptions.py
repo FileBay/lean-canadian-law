@@ -171,25 +171,41 @@ DATA += [
       "bankruptcy or that may be acquired by or devolve on the bankrupt "
       "before their discharge",
       [E("exception", "67(1)(c)(i)", "except the portion that",
-         "The portions in (c)(i) and (c)(ii) are taken out of the property "
-         "the paragraph brings in."),
+         "Only the qualifying portions of the Income Tax Act refund in (c) "
+         "that meet (c)(i) or (c)(ii) are excluded from the refund included "
+         "by the paragraph."),
        E("exception", "67(1)(c)(ii)", "except the portion that")]),
     R("BIA-67-1-c-i", "67(1)(c)(i)", "67", "exemption", "the Act",
-      "The portion of the property in paragraph (c) that is not subject to "
-      "the operation of the Act is not part of the divisible property.",
-      ["The portion is not subject to the operation of this Act"],
+      "Excludes from the bankrupt's Income Tax Act refund included under "
+      "paragraph (c) (for the calendar year, or fiscal year if different, "
+      "in which the bankrupt became a bankrupt) the portion of that refund "
+      "that is not subject to the operation of the Act (following the "
+      "unambiguous French 'la partie de ces remboursements'). The Income "
+      "Tax Act is not encoded.",
+      ["Property is a refund owing to the bankrupt under the Income Tax "
+       "Act in respect of the calendar year (or fiscal year if different) "
+       "in which the bankrupt became a bankrupt",
+       "That portion of the refund is not subject to the operation of "
+       "this Act"],
       "is not subject to the operation of this Act, or"),
     R("BIA-67-1-c-ii", "67(1)(c)(ii)", "67", "exemption", "the Act",
-      "Where the bankrupt is the judgment debtor named in a garnishee "
-      "summons served on Her Majesty under the Family Orders and Agreements "
-      "Enforcement Assistance Act, the garnishable money payable to the "
-      "bankrupt and to be paid under the summons is not part of the "
-      "divisible property. That Act is not encoded.",
-      ["The bankrupt is the judgment debtor named in a garnishee summons "
+      "Excludes from the bankrupt's Income Tax Act refund included under "
+      "paragraph (c) (for the calendar year, or fiscal year if different, "
+      "in which the bankrupt became a bankrupt) the portion of that refund "
+      "that, where the bankrupt is the judgment debtor named in a "
+      "garnishee summons served on Her Majesty under the Family Orders "
+      "and Agreements Enforcement Assistance Act, is garnishable money "
+      "payable to the bankrupt and to be paid under the summons "
+      "(following the unambiguous French 'la partie de ces "
+      "remboursements'). Both external Acts are not encoded.",
+      ["Property is a refund owing to the bankrupt under the Income Tax "
+       "Act in respect of the calendar year (or fiscal year if different) "
+       "in which the bankrupt became a bankrupt",
+       "The bankrupt is the judgment debtor named in a garnishee summons "
        "served on Her Majesty under the Family Orders and Agreements "
        "Enforcement Assistance Act",
-       "The money is garnishable, payable to the bankrupt, and to be paid "
-       "under the garnishee summons"],
+       "That portion of the refund is garnishable money payable to the "
+       "bankrupt and to be paid under the garnishee summons"],
       "is garnishable money that is payable to the bankrupt and is to be "
       "paid under the garnishee summons"),
     R("BIA-67-1-d", "67(1)(d)", "67", "definition", "the Act",
@@ -4210,9 +4226,9 @@ def check_lift(rules, failures):
         failures.append(f"lifted ids not in the block: {unknown}")
     prose_entries = sum(len(by_id[rid]["conditions"]) for rid in LIFTED
                         if rid in by_id)
-    if prose_entries != 57:
+    if prose_entries != 59:
         failures.append(
-            f"lifted rules carry {prose_entries} prose entries, not 57")
+            f"lifted rules carry {prose_entries} prose entries, not 59")
     for rid in LIFTED:
         if not by_id[rid]["conditions"]:
             failures.append(f"{rid}: lifted rule has no prose conditions")

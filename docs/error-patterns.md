@@ -1096,7 +1096,55 @@ edge to encoded subsection `125.1(3)` (Finding #424). Check every
 matching `subjectTo` edge and target, including when nested in a deeming
 clause.
 
-### 65. An exclusion's object dropped from the statement
+### 65. Subparagraph rules detached from an anaphoric scope in their chapeau
+
+A rule split out for an enumerated subparagraph was written as a
+standalone norm without carrying forward the antecedent that limits
+the chapeau's exception to a specifically identified class. The
+result makes the exception apply to the whole parent paragraph or
+to all property meeting the subparagraph's description. Instance:
+Bankruptcy and Insolvency Act s. 67(1)(c), Finding #392,
+`BIA-67-1-c-i` and `BIA-67-1-c-ii`: French `la partie de ces
+remboursements` ties both exclusions to the bankrupt's specified
+Income Tax Act refund, while the original child rules respectively
+referred to paragraph (c) property generally and to any FOAEAA-
+garnishable money payable under a summons. Check: no complete
+mechanical form; when rules are split by subparagraph, read each
+child with its complete chapeau in both official languages and
+carry any anaphoric antecedent or other scope limit into the child
+rule's statement and conditions.
+
+### 66. Conditions import a neighbouring exception and omit an in-provision extent limit
+
+A rule's conditions included an exception found only in a neighbouring
+subsection, while omitting the statute's own limits on a formula variable.
+Instance: Income Tax Act s. 245(5.1), `ITA-245-5-1`: its conditions
+incorrectly said the s. 245(5.2) reasonable-reliance exception did not
+apply, and omitted both limits on variable C (the penalty must relate to
+the transaction or a series including it, and must not already have
+reduced a prior-year s. 245(5.1) penalty). The exception is already
+encoded on `ITA-245-5-2`; the limits appear in s. 245(5.1) itself.
+Check: compare every condition with the text of its own provision; keep
+cross-subsection exceptions on the provision that states them, and
+account for each statutory "to the extent that" qualification and
+non-duplication limit in the conditions or an equally explicit operative
+statement.
+
+### 67. A modifier in one disjunct applied as a rule-wide condition
+
+A condition attached to the first branch of a provision's disjunction
+was recorded as applying to the entire rule, improperly narrowing a
+separate branch. Instance: Bankruptcy and Insolvency Act
+s. 178(1)(a), `BIA-178-1-a` (Finding #380): “imposed by a court in
+respect of an offence” modifies the listed fines and orders before
+“or”, not the separate recognizance or bail debt. The French text
+likewise places “infligée ou rendue par un tribunal” in the first
+branch and specifies “en matière pénale” for the second. Check: no
+complete mechanical form; read each condition against its own
+disjunct in both official languages, and ensure it does not narrow
+another branch unless the text carries it across the disjunction.
+
+### 68. An exclusion's object dropped from the statement
 
 A rule's `statement` shortens a statutory exclusion of the form
 `"X, other than X by it"` to `"X, other than by it"` by dropping the
