@@ -1769,6 +1769,22 @@
             "provisions outside the closure",
             "versions after the pinned date (lims:pit-date 2026-07-18)"
           ]
+        },
+        {
+          "layer": "cross-family-judge",
+          "who": "independent lawyer agent, OpenAI Codex (gpt-6-luna runner)",
+          "date": "2026-12-14",
+          "sourceVersion": "Criminal Code (C-46) as consolidated 2026-07-22, English and French XML, lims:pit-date 2026-07-18, lims:current-date 2026-07-21, src-data/laws-lois-xml snapshot 855cdfc65207a6906c414e09a77d7f93267c5356 (2026-11-16)",
+          "scope": "47 of 47 rules, 376 of 376 fields (kind, actor, statement, conditions, amounts, formula, overrides, defLinks), English and French bilingual pass; three isolated fallback readings covered bounded batches of 16, 16 and 15 rules",
+          "found": "340 fields ok, 1 wrong, 24 missing, 11 contestable; 14 escalations. Defects: actor contestable x2 (CC-25.1-11, CC-28-2-b); kind contestable x1 (CC-26); statement missing x3 and contestable x2; conditions missing x6, contestable x1; overrides wrong x1, missing x2, contestable x4; defLinks missing x13, contestable x1. Bilingual pass across all rules; 8 divergence-escalations. Differences from the prior Google Gemini run and isolated bounded readings are documented in the raw verdict file. No rules were modified.",
+          "artifact": "verifications/cc-authority-peace-officers/openai-codex-2026-12-14.md",
+          "notChecked": [
+            "French version: checked against English for all 47 rules",
+            "case law",
+            "guidance divergence",
+            "provisions outside the closure",
+            "versions after the pinned date"
+          ]
         }
       ],
       "dependsOn": [
