@@ -14,7 +14,9 @@ CACHE = os.path.join(ROOT, "src-data", "cache.json")
 XML_DIR = os.path.join(ROOT, "src-data", "laws-lois-xml", "eng", "acts")
 CHAPTER = "E-15"
 BLOCK = "eta-admin-assessments"
-EXTERNAL_DEFINITIONS = {}
+EXTERNAL_DEFINITIONS = {
+    "eta-registration-filing": ("EtaRegistrationFiling", ["RF-123-REPORTING-PERIOD", "RF-225-1"]),
+}
 SLICE = os.path.join(ROOT, "CaLaw", "Rules", "EtaAdminAssessments.lean")
 NAMESPACE = "CaLaw.Rules.EtaAdminAssessments"
 EXPORT = os.path.join(ROOT, "results", f"{BLOCK}-rules.json")
@@ -136,7 +138,7 @@ DATA = [
     p("296-2", "296(2)", "duty",
       "In assessing net tax for a period, the Minister must allow an unclaimed or previously disallowed input tax credit or deduction as though the person had claimed it in the period’s return, if it qualified on the return due date assuming required documentation, and would still qualify on the notice date or fail then only because the claim period expired.",
       "the Minister shall take the allowable credit into account in assessing the net tax",
-      when="The Minister makes each determination specified in s. 296(2)(a) to (c), including the documentation and two-date allowance tests",
+      when="The Minister makes the eligibility determinations in s. 296(2)(a) and (c), and the credit was either unclaimed before notice or claimed but disallowed",
       overrides=[edge_to("deeming","claim of allowable credit in the period return","as if the person had claimed the allowable credit")]),
     p("296-2.1", "296(2.1)", "duty",
       "In assessing period net tax or an overdue Part IX amount, the Minister must apply an allowable unclaimed rebate as though the person paid the amount applied on the return due date or the date the overdue amount became payable, respectively. The hypothetical rebate must qualify at that date assuming payment if it relates to the assessed amount. It must also qualify at the notice date or fail then only because its claim period expired.",
@@ -166,8 +168,12 @@ DATA = [
     p("296-5", "296(5)", "definition",
       "An allowable amount taken into account under subsection (2) or applied or refunded under subsection (2.1), (3) or (3.1) is deemed claimed in a return or application. To the extent set off against Part IX tax or another payable or remittable amount, the Minister is deemed to have paid or refunded it and the person is deemed to have paid or remitted the liability.",
       "the person is deemed to have claimed the amount", actor=ACT,
-      overrides=[edge_to("deeming","claim, refund or payment and remittance of applied amount","the person is deemed to have claimed the amount")],
-      when="One of the specified allowance, application or refund events occurs"),
+      overrides=[
+          edge_to("deeming","claim in return or application","the person is deemed to have claimed the amount"),
+          edge_to("deeming","Minister refunded or paid the amount","the Minister is deemed to have refunded or paid the amount"),
+          edge_to("deeming","person paid or remitted the liability","the person is deemed to have paid or remitted the tax or other amount"),
+      ],
+      when="The Minister is assessing net tax, tax or another payable amount and one of the specified allowance, application or refund events occurs"),
     p("296-6", "296(6)", "duty",
       "Refund the excess of the amount paid over the amount established on reassessment and add prescribed interest from the day the person paid to the day the refund is paid.",
       "the Minister shall refund to the person the amount of the excess",
@@ -182,10 +188,10 @@ DATA = [
       "An amount under this section shall not be refunded to a person at any time unless",
       when="An amount under s. 296 would be refunded"),
     p("296-8", "296(8)", "definition",
-      "For s. 296, overpayment of net tax is the positive excess of remitted net tax plus the net-tax refund for a negative-tax period over the positive net tax plus net-tax refunds already paid for the period. The net-tax inputs are zero when their respective signs do not apply.",
+      "For s. 296, overpayment of net tax is the positive excess of remitted net tax plus the net-tax refund for a negative-tax period over the positive net tax plus net-tax refunds already paid for the period. The net-tax inputs are zero when their respective signs do not apply. The net tax determination is under s. 225 and the net tax refund is the refund under s. 229.",
       "means the amount, if any, by which the total of", actor=ACT,
       formula=excess(add(var("remittedNetTax"),var("negativeNetTaxRefund")),
-                     add(var("positiveNetTax"),var("netTaxRefundPaid")))),
+                     add(var("positiveNetTax"),var("netTaxRefundPaid"))), links=["RF-123-REPORTING-PERIOD","RF-225-1"]),
     p("297-1", "297(1)", "duty",
       "On receiving a rebate application under s. 215.1 or Division VI, consider it with all due dispatch and assess any rebate payable.",
       "the Minister shall, with all due dispatch, consider the application and assess", when="Receipt of the specified application"),
@@ -201,7 +207,7 @@ DATA = [
       "Pay any rebate determined payable on assessment under s. 297.",
       "the Minister shall pay the rebate to the person", when="An assessment determines a rebate is payable"),
     p("297-4", "297(4)", "duty",
-      "Pay prescribed interest on a rebate under s. 215.1 or Division VI other than s. 253, from 30 days after the date the person filed the application to the date of payment.",
+      "Pay prescribed interest to the person on a rebate under s. 215.1 or Division VI other than s. 253, from 30 days after the date the person filed the application to the date of payment.",
       "the Minister shall pay interest at the prescribed rate",
       amounts=[("interest start offset, days",30,1)],
       when="A qualifying rebate is paid under s. 297(3)"),
@@ -220,7 +226,7 @@ DATA = [
 BASE_298 = [
     ("A","a","Net tax and the s. 230.1 refund and refund-interest amounts specified in paragraph (a)","the later of the s. 238 return due date and actual filing date",4,"an assessment of net tax of the person for a reporting period"),
     ("A01","a.01","Net tax assessed solely to account for s. 218.01 tax","the later of the s. 238 return due date and actual filing date",7,"despite paragraph (a)"),
-    ("A1","a.1","Amounts payable under ss. 228(2.1)(b), 228(2.3)(d), 232.01(5)(c) and 232.02(4)(c)","the required payment date",4,"more than four years after that day"),
+    ("A1","a.1","An amount payable under any of ss. 228(2.1)(b), 228(2.3)(d), 232.01(5)(c) or 232.02(4)(c)","the required payment date",4,"more than four years after that day"),
     ("B","b","Division II tax on a supply to which s. 221(2) or (2.1) applies","the later of the reporting return due date and actual filing",4,"in respect of a supply to which subsection 221(2) or (2.1) applies"),
     ("C","c","Other Division II tax","the date the tax became payable",4,"more than four years after the tax became payable"),
     ("DI","d)(i","Division IV tax under s. 218.01 or s. 218.1(1.2)","the later of the reporting return due date and actual filing",7,"if the tax is payable under section 218.01 or subsection 218.1(1.2)"),
@@ -235,7 +241,10 @@ for rid, paragraph, items, start, years, anchor in BASE_298:
         f"Subject to ss. 298(3) to (6.1), an assessment under s. 296 for {items} is barred more than {years} years after {start}.",
         anchor, when=items,
         amounts=[("assessment period, years",years,1)],
-        overrides=[edge_to("notwithstanding","298(1)(a)","despite paragraph (a)")] if rid=="A01" else (),
+        overrides=[
+            edge_to("subjectTo","subsections 298(3) to (6.1)","Subject to subsections (3) to (6.1)"),
+            *([edge_to("notwithstanding","298(1)(a)","despite paragraph (a)")] if rid=="A01" else []),
+        ],
     ))
 
 DATA += [
@@ -246,7 +255,8 @@ DATA += [
     p("298-2", "298(2)", "applicationGate",
       "Subject to ss. 298(3) to (6.1), an initial rebate assessment under s. 297(1) may be made at any time. Reassessments and additional assessments under s. 297, and s. 297(2.1) assessments of paid or applied rebates or related interest, are barred more than four years after the rebate application was filed in accordance with Part IX.",
       "shall not be made more than four years after the day the application",
-      amounts=[("reassessment period, years",4,1)]),
+      amounts=[("reassessment period, years",4,1)],
+      overrides=[edge_to("subjectTo","subsections 298(3) to (6.1)","Subject to subsections (3) to (6.1)")]),
     p("298-3", "298(3)", "exemption",
       "The periods in subsections (1) and (2) do not apply to a reassessment implementing an objection or appeal decision, disposing of an appeal with the person’s written consent, or carrying out an alternative basis or argument under subsection (6.1).",
       "Subsections (1) and (2) do not apply in respect of a reassessment",
@@ -299,7 +309,8 @@ DATA += [
     p("299-3.1", "299(3.1)", "applicationGate",
       "An assessment of a body other than an individual or corporation is not invalid merely because its liable representatives did not receive notice. It binds each representative subject to reassessment of the body and the body’s objection and appeal rights. A same-matter assessment of the representative binds subject to their reassessment and their objection or appeal on the grounds of lack of representative liability, reassessment of the body on that matter, or vacation of the body’s assessment on that matter.",
       "the assessment is binding on each representative of the body", actor=ACT,
-      when="An assessment concerns a body other than an individual or corporation and a representative liable for obligations of the body"),
+      when="An assessment concerns a body other than an individual or corporation and a representative liable for obligations of the body",
+      overrides=[edge_to("subjectTo","reassessment of the body and rights of the body to object or appeal","subject to a reassessment of the body and the rights of the body")]),
     p("299-4", "299(4)", "definition",
       "An assessment is deemed valid and binding despite errors, defects or omissions in the assessment or related Part IX proceedings, subject to reassessment or vacation as a result of objection or appeal.",
       "notwithstanding any error, defect or omission", actor=ACT,
@@ -318,7 +329,7 @@ DATA += [
     p("300.1-COLLECTED", "300.1", "definition",
       "For an agreement under s. 8.3 of the Federal-Provincial Fiscal Arrangements Act, and despite any other Part IX provision, an assessed amount is deemed not payable or remittable as a result of assessment until the Minister collects it where relevant information was provided to CRA under a contract in its tax non-compliance information program.",
       "until the amount is collected by the Minister", actor=ACT,
-      when="Relevant information was supplied under the specified CRA contract and the consideration is for an agreement under s. 8.3",
+      when="Relevant information was supplied under the specified CRA contract, the amount has not yet been collected, and the question is for an agreement under s. 8.3",
       overrides=[edge_to("notwithstanding","other provisions of Part IX","Despite any other provision of this Part"),
                  edge_to("deeming","amount not payable or remittable as a result of assessment for the specified agreement","deemed for the purpose of any agreement")]),
 ]

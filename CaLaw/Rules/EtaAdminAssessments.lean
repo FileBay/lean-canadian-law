@@ -2,6 +2,7 @@
 -- Excise Tax Act (E-15): rules block eta-admin-assessments (first sub-block of cc-offences-person),
 -- assault and its tiers, torture, and assaults on peace officers and others (ss. 265-270.03).
 import CaLaw.Rules
+import CaLaw.Rules.EtaRegistrationFiling
 
 set_option maxRecDepth 16384
 set_option maxHeartbeats 0
@@ -13,7 +14,7 @@ open CaLaw.Rules
 def sectionLabels : List String := ["1", "2", "3", "4", "5", "6", "7", "8", "9", "10", "11", "12", "13", "13.1", "14", "15", "16", "16.1", "17", "18", "19", "20", "20.1", "20.2", "21", "21.1", "21.11", "21.12", "21.13", "21.14", "21.15", "21.16", "21.17", "21.18", "21.19", "21.2", "21.21", "21.22", "21.23", "21.24", "21.25", "21.26", "21.27", "21.28", "21.29", "21.3", "21.31", "21.32", "21.33", "21.34", "22", "23", "23.01", "23.1", "23.11", "23.12", "23.13", "23.2", "23.21", "23.22", "23.3", "23.31", "23.33", "23.35", "23.36", "23.4", "23.5", "24", "25", "26", "27", "28", "28.1", "29", "30", "31", "32", "33", "34", "42", "43", "43.1", "44", "45", "45.1", "46", "47", "48", "49", "50", "50.1", "51", "52", "53", "54", "55", "56", "57", "58", "58.1", "59", "60", "61", "62", "63", "64", "65", "66", "66.1", "67", "68", "68.01", "68.02", "68.1", "68.11", "68.12", "68.13", "68.14", "68.15", "68.151", "68.152", "68.153", "68.16", "68.161", "68.17", "68.171", "68.172", "68.18", "68.19", "68.2", "68.21", "68.22", "68.23", "68.24", "68.25", "68.26", "68.27", "68.28", "68.29", "68.3", "68.4", "68.5", "69", "70", "70.1", "71", "72", "73", "73.1", "74", "75", "75.1", "76", "77", "78", "78.1", "79", "79.01", "79.02", "79.03", "79.04", "79.05", "79.1", "79.2", "80", "80.1", "81", "81.1", "81.11", "81.12", "81.13", "81.14", "81.15", "81.16", "81.17", "81.18", "81.19", "81.2", "81.21", "81.22", "81.23", "81.24", "81.25", "81.26", "81.27", "81.28", "81.29", "81.3", "81.31", "81.32", "81.33", "81.34", "81.35", "81.36", "81.37", "81.38", "81.39", "81.4", "82", "83", "84", "85", "86", "87", "88", "89", "95", "95.1", "95.2", "96", "97", "97.1", "97.2", "97.3", "97.4", "97.5", "98", "98.1", "98.2", "99", "100", "101", "102", "102.1", "103", "104", "105", "106", "106.1", "107", "108", "109", "110", "111", "112", "113", "114", "115", "116", "117", "118", "119", "120", "121", "121.1", "122", "123", "124", "125", "126", "127", "128", "129", "129.1", "130", "130.1", "131", "132", "132.1", "133", "134", "135", "136", "136.1", "136.2", "136.3", "136.4", "137", "138", "139", "140", "141", "141.01", "141.02", "141.1", "141.2", "142", "142.1", "143", "143.1", "144", "144.01", "144.1", "145", "146", "147", "148", "148.1", "149", "150", "151", "152", "153", "154", "155", "156", "157", "158", "159", "160", "161", "162", "162.1", "163", "164", "164.1", "164.2", "165", "165.1", "165.2", "166", "167", "167.1", "167.11", "167.2", "168", "169", "170", "171", "171.1", "172", "172.1", "172.11", "172.2", "173", "174", "175", "175.1", "176", "177", "177.1", "178", "178.1", "178.2", "178.3", "178.4", "178.5", "178.6", "178.7", "178.8", "179", "180", "180.01", "180.1", "181", "181.1", "181.2", "181.3", "182", "183", "184", "184.1", "185", "186", "187", "188", "188.1", "188.2", "189", "189.1", "189.2", "190", "190.1", "191", "191.1", "192", "192.1", "193", "194", "195", "195.1", "195.2", "196", "196.1", "197", "198", "198.1", "198.2", "199", "200", "200.1", "201", "202", "203", "204", "205", "206", "207", "208", "209", "210", "211", "211.1", "211.11", "211.12", "211.13", "211.14", "211.15", "211.16", "211.17", "211.18", "211.19", "211.2", "211.21", "211.22", "211.23", "211.24", "211.25", "212", "212.1", "213", "213.1", "213.2", "214", "214.1", "215", "215.1", "216", "217", "217.1", "217.2", "218", "218.01", "218.1", "218.2", "218.3", "219", "220", "220.01", "220.02", "220.03", "220.04", "220.05", "220.06", "220.07", "220.08", "220.09", "221", "221.1", "222", "222.1", "223", "224", "224.1", "225", "225.1", "225.2", "225.3", "225.4", "226", "226.01", "226.1", "227", "228", "229", "230", "230.1", "230.2", "231", "231.1", "232", "232.01", "232.02", "232.1", "233", "234", "235", "236", "236.01", "236.1", "236.2", "236.3", "236.4", "236.5", "237", "238", "238.1", "239", "240", "241", "242", "243", "244", "244.1", "245", "246", "247", "248", "249", "250", "251", "252", "252.1", "252.2", "252.3", "252.4", "252.41", "252.5", "253", "254", "254.1", "255", "256", "256.1", "256.2", "256.21", "256.3", "256.4", "256.5", "256.6", "256.7", "256.71", "256.72", "256.73", "256.74", "256.75", "256.76", "256.77", "257", "257.1", "258", "258.1", "258.2", "259", "259.1", "259.2", "260", "261", "261.01", "261.1", "261.2", "261.3", "261.31", "261.4", "261.5", "262", "263", "263.01", "263.02", "263.1", "263.2", "263.3", "263.4", "264", "265", "266", "267", "267.1", "268", "269", "270", "271", "272", "272.1", "273", "273.1", "273.2", "273.3", "274", "274.1", "274.11", "274.2", "275", "276", "277", "277.1", "278", "278.1", "279", "280", "280.1", "280.11", "280.12", "280.2", "280.3", "281", "281.1", "282", "283", "284", "284.01", "284.1", "285", "285.01", "285.02", "285.03", "285.1", "286", "287", "288", "289", "289.1", "289.2", "290", "290.1", "290.2", "291", "292", "293", "294", "295", "296", "297", "297.1", "298", "299", "300", "300.1", "301", "302", "303", "304", "305", "306", "306.1", "307", "308", "309", "310", "311", "312", "313", "314", "315", "316", "317", "318", "319", "320", "321", "322", "322.1", "323", "324", "325", "326", "327", "327.1", "328", "329", "330", "331", "332", "333", "334", "335", "336", "337", "338", "339", "340", "340.1", "341", "341.1", "342", "343", "344", "345", "346", "347", "348", "349", "350", "351", "352", "353", "354", "354.1", "355", "356", "357", "358", "359", "360", "361", "362", "363", "363.1", "363.2"]
 
 def definitionIds : List String := ["ETA-296-5", "ETA-296-8", "ETA-297.1-1", "ETA-299-3", "ETA-299-4", "ETA-300.1-COLLECTED"] ++
-  []
+  [CaLaw.Rules.EtaRegistrationFiling.rule_RF_123_REPORTING_PERIOD.id, CaLaw.Rules.EtaRegistrationFiling.rule_RF_225_1.id]
 
 def rule_ETA_296_1 : Rule :=
   { id := "ETA-296-1",
@@ -36,7 +37,7 @@ def rule_ETA_296_2 : Rule :=
     kind := .duty,
     actor := "the Minister",
     statement := "In assessing net tax for a period, the Minister must allow an unclaimed or previously disallowed input tax credit or deduction as though the person had claimed it in the period’s return, if it qualified on the return due date assuming required documentation, and would still qualify on the notice date or fail then only because the claim period expired. (prose conditions marked debt).",
-    conditions := ["The Minister makes each determination specified in s. 296(2)(a) to (c), including the documentation and two-date allowance tests"],
+    conditions := ["The Minister makes the eligibility determinations in s. 296(2)(a) and (c), and the credit was either unclaimed before notice or claimed but disallowed"],
     overrides := [
       { kind := .deeming, target := "claim of allowable credit in the period return", targetEncoded := false, words := "as if the person had claimed the allowable credit", note := "" },
     ],
@@ -128,9 +129,11 @@ def rule_ETA_296_5 : Rule :=
     kind := .definition,
     actor := "the Act",
     statement := "An allowable amount taken into account under subsection (2) or applied or refunded under subsection (2.1), (3) or (3.1) is deemed claimed in a return or application. To the extent set off against Part IX tax or another payable or remittable amount, the Minister is deemed to have paid or refunded it and the person is deemed to have paid or remitted the liability. (prose conditions marked debt).",
-    conditions := ["One of the specified allowance, application or refund events occurs"],
+    conditions := ["The Minister is assessing net tax, tax or another payable amount and one of the specified allowance, application or refund events occurs"],
     overrides := [
-      { kind := .deeming, target := "claim, refund or payment and remittance of applied amount", targetEncoded := false, words := "the person is deemed to have claimed the amount", note := "" },
+      { kind := .deeming, target := "claim in return or application", targetEncoded := false, words := "the person is deemed to have claimed the amount", note := "" },
+      { kind := .deeming, target := "Minister refunded or paid the amount", targetEncoded := false, words := "the Minister is deemed to have refunded or paid the amount", note := "" },
+      { kind := .deeming, target := "person paid or remitted the liability", targetEncoded := false, words := "the person is deemed to have paid or remitted the tax or other amount", note := "" },
     ],
     quote := "the person is deemed to have claimed the amount",
     formula := none,
@@ -187,13 +190,13 @@ def rule_ETA_296_8 : Rule :=
     sectionLabel := "296",
     kind := .definition,
     actor := "the Act",
-    statement := "For s. 296, overpayment of net tax is the positive excess of remitted net tax plus the net-tax refund for a negative-tax period over the positive net tax plus net-tax refunds already paid for the period. The net-tax inputs are zero when their respective signs do not apply.",
+    statement := "For s. 296, overpayment of net tax is the positive excess of remitted net tax plus the net-tax refund for a negative-tax period over the positive net tax plus net-tax refunds already paid for the period. The net-tax inputs are zero when their respective signs do not apply. The net tax determination is under s. 225 and the net tax refund is the refund under s. 229.",
     conditions := [],
     overrides := [],
     quote := "means the amount, if any, by which the total of",
     formula := some (Expr.excess (Expr.add (Expr.var "remittedNetTax") (Expr.var "negativeNetTaxRefund")) (Expr.add (Expr.var "positiveNetTax") (Expr.var "netTaxRefundPaid"))),
     amounts := [],
-    defLinks := [] }
+    defLinks := ["RF-123-REPORTING-PERIOD", "RF-225-1"] }
 
 def rule_ETA_297_1 : Rule :=
   { id := "ETA-297-1",
@@ -261,7 +264,7 @@ def rule_ETA_297_4 : Rule :=
     sectionLabel := "297",
     kind := .duty,
     actor := "the Minister",
-    statement := "Pay prescribed interest on a rebate under s. 215.1 or Division VI other than s. 253, from 30 days after the date the person filed the application to the date of payment. (prose conditions marked debt).",
+    statement := "Pay prescribed interest to the person on a rebate under s. 215.1 or Division VI other than s. 253, from 30 days after the date the person filed the application to the date of payment. (prose conditions marked debt).",
     conditions := ["A qualifying rebate is paid under s. 297(3)"],
     overrides := [],
     quote := "the Minister shall pay interest at the prescribed rate",
@@ -309,7 +312,9 @@ def rule_ETA_298_1_A : Rule :=
     actor := "the Minister",
     statement := "Subject to ss. 298(3) to (6.1), an assessment under s. 296 for Net tax and the s. 230.1 refund and refund-interest amounts specified in paragraph (a) is barred more than 4 years after the later of the s. 238 return due date and actual filing date. (prose conditions marked debt).",
     conditions := ["Net tax and the s. 230.1 refund and refund-interest amounts specified in paragraph (a)"],
-    overrides := [],
+    overrides := [
+      { kind := .subjectTo, target := "subsections 298(3) to (6.1)", targetEncoded := false, words := "Subject to subsections (3) to (6.1)", note := "" },
+    ],
     quote := "an assessment of net tax of the person for a reporting period",
     formula := none,
     amounts := [("assessment period, years", ⟨4, 1⟩)],
@@ -324,6 +329,7 @@ def rule_ETA_298_1_A01 : Rule :=
     statement := "Subject to ss. 298(3) to (6.1), an assessment under s. 296 for Net tax assessed solely to account for s. 218.01 tax is barred more than 7 years after the later of the s. 238 return due date and actual filing date. (prose conditions marked debt).",
     conditions := ["Net tax assessed solely to account for s. 218.01 tax"],
     overrides := [
+      { kind := .subjectTo, target := "subsections 298(3) to (6.1)", targetEncoded := false, words := "Subject to subsections (3) to (6.1)", note := "" },
       { kind := .notwithstanding, target := "298(1)(a)", targetEncoded := true, words := "despite paragraph (a)", note := "" },
     ],
     quote := "despite paragraph (a)",
@@ -337,9 +343,11 @@ def rule_ETA_298_1_A1 : Rule :=
     sectionLabel := "298",
     kind := .prohibition,
     actor := "the Minister",
-    statement := "Subject to ss. 298(3) to (6.1), an assessment under s. 296 for Amounts payable under ss. 228(2.1)(b), 228(2.3)(d), 232.01(5)(c) and 232.02(4)(c) is barred more than 4 years after the required payment date. (prose conditions marked debt).",
-    conditions := ["Amounts payable under ss. 228(2.1)(b), 228(2.3)(d), 232.01(5)(c) and 232.02(4)(c)"],
-    overrides := [],
+    statement := "Subject to ss. 298(3) to (6.1), an assessment under s. 296 for An amount payable under any of ss. 228(2.1)(b), 228(2.3)(d), 232.01(5)(c) or 232.02(4)(c) is barred more than 4 years after the required payment date. (prose conditions marked debt).",
+    conditions := ["An amount payable under any of ss. 228(2.1)(b), 228(2.3)(d), 232.01(5)(c) or 232.02(4)(c)"],
+    overrides := [
+      { kind := .subjectTo, target := "subsections 298(3) to (6.1)", targetEncoded := false, words := "Subject to subsections (3) to (6.1)", note := "" },
+    ],
     quote := "more than four years after that day",
     formula := none,
     amounts := [("assessment period, years", ⟨4, 1⟩)],
@@ -353,7 +361,9 @@ def rule_ETA_298_1_B : Rule :=
     actor := "the Minister",
     statement := "Subject to ss. 298(3) to (6.1), an assessment under s. 296 for Division II tax on a supply to which s. 221(2) or (2.1) applies is barred more than 4 years after the later of the reporting return due date and actual filing. (prose conditions marked debt).",
     conditions := ["Division II tax on a supply to which s. 221(2) or (2.1) applies"],
-    overrides := [],
+    overrides := [
+      { kind := .subjectTo, target := "subsections 298(3) to (6.1)", targetEncoded := false, words := "Subject to subsections (3) to (6.1)", note := "" },
+    ],
     quote := "in respect of a supply to which subsection 221(2) or (2.1) applies",
     formula := none,
     amounts := [("assessment period, years", ⟨4, 1⟩)],
@@ -367,7 +377,9 @@ def rule_ETA_298_1_C : Rule :=
     actor := "the Minister",
     statement := "Subject to ss. 298(3) to (6.1), an assessment under s. 296 for Other Division II tax is barred more than 4 years after the date the tax became payable. (prose conditions marked debt).",
     conditions := ["Other Division II tax"],
-    overrides := [],
+    overrides := [
+      { kind := .subjectTo, target := "subsections 298(3) to (6.1)", targetEncoded := false, words := "Subject to subsections (3) to (6.1)", note := "" },
+    ],
     quote := "more than four years after the tax became payable",
     formula := none,
     amounts := [("assessment period, years", ⟨4, 1⟩)],
@@ -381,7 +393,9 @@ def rule_ETA_298_1_DI : Rule :=
     actor := "the Minister",
     statement := "Subject to ss. 298(3) to (6.1), an assessment under s. 296 for Division IV tax under s. 218.01 or s. 218.1(1.2) is barred more than 7 years after the later of the reporting return due date and actual filing. (prose conditions marked debt).",
     conditions := ["Division IV tax under s. 218.01 or s. 218.1(1.2)"],
-    overrides := [],
+    overrides := [
+      { kind := .subjectTo, target := "subsections 298(3) to (6.1)", targetEncoded := false, words := "Subject to subsections (3) to (6.1)", note := "" },
+    ],
     quote := "if the tax is payable under section 218.01 or subsection 218.1(1.2)",
     formula := none,
     amounts := [("assessment period, years", ⟨7, 1⟩)],
@@ -395,7 +409,9 @@ def rule_ETA_298_1_DII : Rule :=
     actor := "the Minister",
     statement := "Subject to ss. 298(3) to (6.1), an assessment under s. 296 for Other Division IV tax is barred more than 4 years after the later of the reporting return due date and actual filing. (prose conditions marked debt).",
     conditions := ["Other Division IV tax"],
-    overrides := [],
+    overrides := [
+      { kind := .subjectTo, target := "subsections 298(3) to (6.1)", targetEncoded := false, words := "Subject to subsections (3) to (6.1)", note := "" },
+    ],
     quote := "in any other case, more than four years after the later",
     formula := none,
     amounts := [("assessment period, years", ⟨4, 1⟩)],
@@ -409,7 +425,9 @@ def rule_ETA_298_1_D1 : Rule :=
     actor := "the Minister",
     statement := "Subject to ss. 298(3) to (6.1), an assessment under s. 296 for Division IV.1 tax is barred more than 4 years after the later of the return due and filing dates if reportable in a return, or the required date of payment to the Receiver General otherwise. (prose conditions marked debt).",
     conditions := ["Division IV.1 tax"],
-    overrides := [],
+    overrides := [
+      { kind := .subjectTo, target := "subsections 298(3) to (6.1)", targetEncoded := false, words := "Subject to subsections (3) to (6.1)", note := "" },
+    ],
     quote := "in the case of an assessment of tax payable by the person under Division IV.1",
     formula := none,
     amounts := [("assessment period, years", ⟨4, 1⟩)],
@@ -423,7 +441,9 @@ def rule_ETA_298_1_E : Rule :=
     actor := "the Minister",
     statement := "Subject to ss. 298(3) to (6.1), an assessment under s. 296 for A penalty other than under ss. 280.1, 285, 285.01, 285.02, 285.03 or 285.1 is barred more than 4 years after the date liability for the penalty arose. (prose conditions marked debt).",
     conditions := ["A penalty other than under ss. 280.1, 285, 285.01, 285.02, 285.03 or 285.1"],
-    overrides := [],
+    overrides := [
+      { kind := .subjectTo, target := "subsections 298(3) to (6.1)", targetEncoded := false, words := "Subject to subsections (3) to (6.1)", note := "" },
+    ],
     quote := "more than four years after the person became liable to pay the penalty",
     formula := none,
     amounts := [("assessment period, years", ⟨4, 1⟩)],
@@ -437,7 +457,9 @@ def rule_ETA_298_1_F : Rule :=
     actor := "the Minister",
     statement := "Subject to ss. 298(3) to (6.1), an assessment under s. 296 for Amounts under ss. 177(1.1), 266, 267.1, 270(4) or Subdivision B.1 of Division VII is barred more than 4 years after the date liability arose. (prose conditions marked debt).",
     conditions := ["Amounts under ss. 177(1.1), 266, 267.1, 270(4) or Subdivision B.1 of Division VII"],
-    overrides := [],
+    overrides := [
+      { kind := .subjectTo, target := "subsections 298(3) to (6.1)", targetEncoded := false, words := "Subject to subsections (3) to (6.1)", note := "" },
+    ],
     quote := "more than four years after the person became liable",
     formula := none,
     amounts := [("assessment period, years", ⟨4, 1⟩)],
@@ -465,7 +487,9 @@ def rule_ETA_298_2 : Rule :=
     actor := "the Minister",
     statement := "Subject to ss. 298(3) to (6.1), an initial rebate assessment under s. 297(1) may be made at any time. Reassessments and additional assessments under s. 297, and s. 297(2.1) assessments of paid or applied rebates or related interest, are barred more than four years after the rebate application was filed in accordance with Part IX.",
     conditions := [],
-    overrides := [],
+    overrides := [
+      { kind := .subjectTo, target := "subsections 298(3) to (6.1)", targetEncoded := false, words := "Subject to subsections (3) to (6.1)", note := "" },
+    ],
     quote := "shall not be made more than four years after the day the application",
     formula := none,
     amounts := [("reassessment period, years", ⟨4, 1⟩)],
@@ -655,7 +679,9 @@ def rule_ETA_299_3_1 : Rule :=
     actor := "the Act",
     statement := "An assessment of a body other than an individual or corporation is not invalid merely because its liable representatives did not receive notice. It binds each representative subject to reassessment of the body and the body’s objection and appeal rights. A same-matter assessment of the representative binds subject to their reassessment and their objection or appeal on the grounds of lack of representative liability, reassessment of the body on that matter, or vacation of the body’s assessment on that matter. (prose conditions marked debt).",
     conditions := ["An assessment concerns a body other than an individual or corporation and a representative liable for obligations of the body"],
-    overrides := [],
+    overrides := [
+      { kind := .subjectTo, target := "reassessment of the body and rights of the body to object or appeal", targetEncoded := false, words := "subject to a reassessment of the body and the rights of the body", note := "" },
+    ],
     quote := "the assessment is binding on each representative of the body",
     formula := none,
     amounts := [],
@@ -727,7 +753,7 @@ def rule_ETA_300_1_COLLECTED : Rule :=
     kind := .definition,
     actor := "the Act",
     statement := "For an agreement under s. 8.3 of the Federal-Provincial Fiscal Arrangements Act, and despite any other Part IX provision, an assessed amount is deemed not payable or remittable as a result of assessment until the Minister collects it where relevant information was provided to CRA under a contract in its tax non-compliance information program. (prose conditions marked debt).",
-    conditions := ["Relevant information was supplied under the specified CRA contract and the consideration is for an agreement under s. 8.3"],
+    conditions := ["Relevant information was supplied under the specified CRA contract, the amount has not yet been collected, and the question is for an agreement under s. 8.3"],
     overrides := [
       { kind := .notwithstanding, target := "other provisions of Part IX", targetEncoded := false, words := "Despite any other provision of this Part", note := "" },
       { kind := .deeming, target := "amount not payable or remittable as a result of assessment for the specified agreement", targetEncoded := false, words := "deemed for the purpose of any agreement", note := "" },

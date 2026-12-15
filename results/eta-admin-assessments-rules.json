@@ -21,7 +21,7 @@
   "actor": "the Minister",
   "statement": "In assessing net tax for a period, the Minister must allow an unclaimed or previously disallowed input tax credit or deduction as though the person had claimed it in the period’s return, if it qualified on the return due date assuming required documentation, and would still qualify on the notice date or fail then only because the claim period expired. (prose conditions marked debt).",
   "conditions": [
-   "The Minister makes each determination specified in s. 296(2)(a) to (c), including the documentation and two-date allowance tests"
+   "The Minister makes the eligibility determinations in s. 296(2)(a) and (c), and the credit was either unclaimed before notice or claimed but disallowed"
   ],
   "overrides": [
    {
@@ -171,13 +171,27 @@
   "actor": "the Act",
   "statement": "An allowable amount taken into account under subsection (2) or applied or refunded under subsection (2.1), (3) or (3.1) is deemed claimed in a return or application. To the extent set off against Part IX tax or another payable or remittable amount, the Minister is deemed to have paid or refunded it and the person is deemed to have paid or remitted the liability. (prose conditions marked debt).",
   "conditions": [
-   "One of the specified allowance, application or refund events occurs"
+   "The Minister is assessing net tax, tax or another payable amount and one of the specified allowance, application or refund events occurs"
   ],
   "overrides": [
    {
     "kind": "deeming",
-    "target": "claim, refund or payment and remittance of applied amount",
+    "target": "claim in return or application",
     "words": "the person is deemed to have claimed the amount",
+    "note": "",
+    "targetEncoded": false
+   },
+   {
+    "kind": "deeming",
+    "target": "Minister refunded or paid the amount",
+    "words": "the Minister is deemed to have refunded or paid the amount",
+    "note": "",
+    "targetEncoded": false
+   },
+   {
+    "kind": "deeming",
+    "target": "person paid or remitted the liability",
+    "words": "the person is deemed to have paid or remitted the tax or other amount",
     "note": "",
     "targetEncoded": false
    }
@@ -255,7 +269,7 @@
   "section": "296",
   "kind": "definition",
   "actor": "the Act",
-  "statement": "For s. 296, overpayment of net tax is the positive excess of remitted net tax plus the net-tax refund for a negative-tax period over the positive net tax plus net-tax refunds already paid for the period. The net-tax inputs are zero when their respective signs do not apply.",
+  "statement": "For s. 296, overpayment of net tax is the positive excess of remitted net tax plus the net-tax refund for a negative-tax period over the positive net tax plus net-tax refunds already paid for the period. The net-tax inputs are zero when their respective signs do not apply. The net tax determination is under s. 225 and the net tax refund is the refund under s. 229.",
   "conditions": [],
   "overrides": [],
   "quote": "means the amount, if any, by which the total of",
@@ -284,7 +298,10 @@
    ]
   },
   "amounts": [],
-  "defLinks": []
+  "defLinks": [
+   "RF-123-REPORTING-PERIOD",
+   "RF-225-1"
+  ]
  },
  {
   "id": "ETA-297-1",
@@ -368,7 +385,7 @@
   "section": "297",
   "kind": "duty",
   "actor": "the Minister",
-  "statement": "Pay prescribed interest on a rebate under s. 215.1 or Division VI other than s. 253, from 30 days after the date the person filed the application to the date of payment. (prose conditions marked debt).",
+  "statement": "Pay prescribed interest to the person on a rebate under s. 215.1 or Division VI other than s. 253, from 30 days after the date the person filed the application to the date of payment. (prose conditions marked debt).",
   "conditions": [
    "A qualifying rebate is paid under s. 297(3)"
   ],
@@ -454,7 +471,15 @@
   "conditions": [
    "Net tax and the s. 230.1 refund and refund-interest amounts specified in paragraph (a)"
   ],
-  "overrides": [],
+  "overrides": [
+   {
+    "kind": "subjectTo",
+    "target": "subsections 298(3) to (6.1)",
+    "words": "Subject to subsections (3) to (6.1)",
+    "note": "",
+    "targetEncoded": false
+   }
+  ],
   "quote": "an assessment of net tax of the person for a reporting period",
   "formula": null,
   "amounts": [
@@ -477,6 +502,13 @@
    "Net tax assessed solely to account for s. 218.01 tax"
   ],
   "overrides": [
+   {
+    "kind": "subjectTo",
+    "target": "subsections 298(3) to (6.1)",
+    "words": "Subject to subsections (3) to (6.1)",
+    "note": "",
+    "targetEncoded": false
+   },
    {
     "kind": "notwithstanding",
     "target": "298(1)(a)",
@@ -502,11 +534,19 @@
   "section": "298",
   "kind": "prohibition",
   "actor": "the Minister",
-  "statement": "Subject to ss. 298(3) to (6.1), an assessment under s. 296 for Amounts payable under ss. 228(2.1)(b), 228(2.3)(d), 232.01(5)(c) and 232.02(4)(c) is barred more than 4 years after the required payment date. (prose conditions marked debt).",
+  "statement": "Subject to ss. 298(3) to (6.1), an assessment under s. 296 for An amount payable under any of ss. 228(2.1)(b), 228(2.3)(d), 232.01(5)(c) or 232.02(4)(c) is barred more than 4 years after the required payment date. (prose conditions marked debt).",
   "conditions": [
-   "Amounts payable under ss. 228(2.1)(b), 228(2.3)(d), 232.01(5)(c) and 232.02(4)(c)"
+   "An amount payable under any of ss. 228(2.1)(b), 228(2.3)(d), 232.01(5)(c) or 232.02(4)(c)"
   ],
-  "overrides": [],
+  "overrides": [
+   {
+    "kind": "subjectTo",
+    "target": "subsections 298(3) to (6.1)",
+    "words": "Subject to subsections (3) to (6.1)",
+    "note": "",
+    "targetEncoded": false
+   }
+  ],
   "quote": "more than four years after that day",
   "formula": null,
   "amounts": [
@@ -528,7 +568,15 @@
   "conditions": [
    "Division II tax on a supply to which s. 221(2) or (2.1) applies"
   ],
-  "overrides": [],
+  "overrides": [
+   {
+    "kind": "subjectTo",
+    "target": "subsections 298(3) to (6.1)",
+    "words": "Subject to subsections (3) to (6.1)",
+    "note": "",
+    "targetEncoded": false
+   }
+  ],
   "quote": "in respect of a supply to which subsection 221(2) or (2.1) applies",
   "formula": null,
   "amounts": [
@@ -550,7 +598,15 @@
   "conditions": [
    "Other Division II tax"
   ],
-  "overrides": [],
+  "overrides": [
+   {
+    "kind": "subjectTo",
+    "target": "subsections 298(3) to (6.1)",
+    "words": "Subject to subsections (3) to (6.1)",
+    "note": "",
+    "targetEncoded": false
+   }
+  ],
   "quote": "more than four years after the tax became payable",
   "formula": null,
   "amounts": [
@@ -572,7 +628,15 @@
   "conditions": [
    "Division IV tax under s. 218.01 or s. 218.1(1.2)"
   ],
-  "overrides": [],
+  "overrides": [
+   {
+    "kind": "subjectTo",
+    "target": "subsections 298(3) to (6.1)",
+    "words": "Subject to subsections (3) to (6.1)",
+    "note": "",
+    "targetEncoded": false
+   }
+  ],
   "quote": "if the tax is payable under section 218.01 or subsection 218.1(1.2)",
   "formula": null,
   "amounts": [
@@ -594,7 +658,15 @@
   "conditions": [
    "Other Division IV tax"
   ],
-  "overrides": [],
+  "overrides": [
+   {
+    "kind": "subjectTo",
+    "target": "subsections 298(3) to (6.1)",
+    "words": "Subject to subsections (3) to (6.1)",
+    "note": "",
+    "targetEncoded": false
+   }
+  ],
   "quote": "in any other case, more than four years after the later",
   "formula": null,
   "amounts": [
@@ -616,7 +688,15 @@
   "conditions": [
    "Division IV.1 tax"
   ],
-  "overrides": [],
+  "overrides": [
+   {
+    "kind": "subjectTo",
+    "target": "subsections 298(3) to (6.1)",
+    "words": "Subject to subsections (3) to (6.1)",
+    "note": "",
+    "targetEncoded": false
+   }
+  ],
   "quote": "in the case of an assessment of tax payable by the person under Division IV.1",
   "formula": null,
   "amounts": [
@@ -638,7 +718,15 @@
   "conditions": [
    "A penalty other than under ss. 280.1, 285, 285.01, 285.02, 285.03 or 285.1"
   ],
-  "overrides": [],
+  "overrides": [
+   {
+    "kind": "subjectTo",
+    "target": "subsections 298(3) to (6.1)",
+    "words": "Subject to subsections (3) to (6.1)",
+    "note": "",
+    "targetEncoded": false
+   }
+  ],
   "quote": "more than four years after the person became liable to pay the penalty",
   "formula": null,
   "amounts": [
@@ -660,7 +748,15 @@
   "conditions": [
    "Amounts under ss. 177(1.1), 266, 267.1, 270(4) or Subdivision B.1 of Division VII"
   ],
-  "overrides": [],
+  "overrides": [
+   {
+    "kind": "subjectTo",
+    "target": "subsections 298(3) to (6.1)",
+    "words": "Subject to subsections (3) to (6.1)",
+    "note": "",
+    "targetEncoded": false
+   }
+  ],
   "quote": "more than four years after the person became liable",
   "formula": null,
   "amounts": [
@@ -702,7 +798,15 @@
   "actor": "the Minister",
   "statement": "Subject to ss. 298(3) to (6.1), an initial rebate assessment under s. 297(1) may be made at any time. Reassessments and additional assessments under s. 297, and s. 297(2.1) assessments of paid or applied rebates or related interest, are barred more than four years after the rebate application was filed in accordance with Part IX.",
   "conditions": [],
-  "overrides": [],
+  "overrides": [
+   {
+    "kind": "subjectTo",
+    "target": "subsections 298(3) to (6.1)",
+    "words": "Subject to subsections (3) to (6.1)",
+    "note": "",
+    "targetEncoded": false
+   }
+  ],
   "quote": "shall not be made more than four years after the day the application",
   "formula": null,
   "amounts": [
@@ -948,7 +1052,15 @@
   "conditions": [
    "An assessment concerns a body other than an individual or corporation and a representative liable for obligations of the body"
   ],
-  "overrides": [],
+  "overrides": [
+   {
+    "kind": "subjectTo",
+    "target": "reassessment of the body and rights of the body to object or appeal",
+    "words": "subject to a reassessment of the body and the rights of the body",
+    "note": "",
+    "targetEncoded": false
+   }
+  ],
   "quote": "the assessment is binding on each representative of the body",
   "formula": null,
   "amounts": [],
@@ -1035,7 +1147,7 @@
   "actor": "the Act",
   "statement": "For an agreement under s. 8.3 of the Federal-Provincial Fiscal Arrangements Act, and despite any other Part IX provision, an assessed amount is deemed not payable or remittable as a result of assessment until the Minister collects it where relevant information was provided to CRA under a contract in its tax non-compliance information program. (prose conditions marked debt).",
   "conditions": [
-   "Relevant information was supplied under the specified CRA contract and the consideration is for an agreement under s. 8.3"
+   "Relevant information was supplied under the specified CRA contract, the amount has not yet been collected, and the question is for an agreement under s. 8.3"
   ],
   "overrides": [
    {
