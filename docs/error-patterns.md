@@ -987,3 +987,14 @@ $1,000 (Finding #190, fixed in PR #198). Check: comparator accounting
 must recognize `not (to )? exceed $A` as a cap and exclude the same
 negated phrase from the `excess-base` match, while preserving positive
 "exceed" matches.
+
+### 54. Composite chapeau edge omitted for a named external target
+
+An override phrase names several targets, but the rule records edges only
+for some of them because one target is outside the encoded block. Instance:
+Income Tax Act s. 112(2.4) bars deductions under ss. 112(1), 112(2), and
+138(6), but `DIV-112-2.4` omitted the `.exception` edge to 138(6) (Finding
+#202, fixed in PR #203). Check: enumerate every provision named by a
+composite exception or override phrase and record an edge for each target;
+mark targets outside the slice `targetEncoded := false`.
+
