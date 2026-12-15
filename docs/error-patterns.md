@@ -1419,3 +1419,13 @@ the repeal at Part III.1. Inspect direct instrument repeal elements before
 relying on the root in-force attribute. Preserve the raw labels in
 results/historical-differences.csv. Escalate conflicting language status.
 See [the source protocol](law-sources.md).
+
+### 85. Schedule provisions omitted from section lookup
+
+Schedule and Part provisions encoded outside `<Section>` elements
+were absent from the accounting tools' section index. Instance:
+Excise Tax Act Schedule VIII and Schedule IX Parts I to IX in
+`eta-charging-place-of-supply` (finding #214); 10 labels covering
+44 rules failed lookup in both languages. Check: schedule headings
+and their grouped provisions are indexed by the slice's canonical
+`Sch.` labels, and packet selection includes their XML structure.
