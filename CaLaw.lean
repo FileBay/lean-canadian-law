@@ -120,6 +120,8 @@ import CaLaw.Rules.CppSurvivorDeathAmountsProperties
 import CaLaw.Rules.CppPostRetirementSharing
 import CaLaw.Rules.CppPostRetirementSharingProperties
 import CaLaw.Rules.CppAdminCore
+import CaLaw.Rules.CppAdminFinance
+import CaLaw.Rules.CppAdminFinanceProperties
 import CaLaw.Rules.ExtraterritorialJurisdiction
 import CaLaw.Rules.AuthorityPeaceOfficers
 import CaLaw.Rules.EiBenefitRepayment

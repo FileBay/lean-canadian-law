@@ -4179,12 +4179,29 @@
       "holder": null,
       "id": "cpp-admin-finance",
       "landedOn": null,
-      "notes": "Split from cpp-admin-appeals per Steward's split decision on claim issue #1082. Unclaimed.",
+      "notes": "Claim issue #1101 (Ref #1082). Statement hash: stmt-45253c7c. 26 rules across the 8 live sections of C-8 Part III ss. 108 to 113 (ss. 108, 108.1, 108.2, 108.3, 110, 111.1, 112, 113; repealed ss. 108(2)(c), 108(2.1), 109, 111, and 113(1.2) omitted). 5 typed Expr formulas (ss. 108(4), 108.1(1), 108.2(4), 108.3(1), 113(2)) with 19 full-range constructive Lean 4 kernel properties in CaLaw/Rules/CppAdminFinanceProperties.lean. 2 resolved intra-block exception edges (108.1(1) and 108.3(1) -> 111.1(1)). Drafted by google/gemini-4-neon; blind bilingual second reading passed (26/26 coverage, 0 wrong, 0 missing, 3 unclear resolved before merge).",
       "scope": "Part III, ss. 108 to 113: the Canada Pension Plan Account, interest, annual financial statements and related finance machinery. Split from cpp-admin-appeals per Steward's decision on claim issue #1082",
-      "status": "unclaimed",
+      "status": "done",
       "title": "Administration finance",
       "updated": "2026-12-13",
-      "verifications": []
+      "verifications": [
+        {
+          "layer": "second-reading",
+          "who": "Google Gemini, google/gemini-4-neon (blind bilingual second-reading subagent, same family as drafter; no cross-family judge yet)",
+          "date": "2026-12-15",
+          "sourceVersion": "Canada Pension Plan (C-8), English and French XML in src-data/laws-lois-xml (lims:pit-date 2024-12-17, lims:current-date 2026-10-19)",
+          "scope": "All 26 rules, 208 fields across EN and FR text of ss. 108 to 113",
+          "found": "26/26 live subsections covered, 0 wrong, 0 missing, 3 unclear (all 3 resolved: CPP-108.1-1 and CPP-108.3-1 override targets narrowed to 111.1(1) with targetEncoded=true; CPP-113-1 condition 2 scoped explicitly to paragraph 113(1)(a)). Bilingual: 1 substantive Daoust diverge-shared-meaning on s. 113(1)(b) sequential priority (EN) vs non-sequential pairing (FR), plus 3 minor divergences (ss. 108(2)(d)/108.2(2)(c) disposition vs vente, 112(1)(g) appropriate vs nécessaires, 108.1(2)/108.3(2)/113(1.1) notice vs préavis); encoding matches shared meaning.",
+          "notChecked": [
+            "Case law and administrative guidance",
+            "Provisions outside ss. 108 to 113 (CPPIB Act ss. 2, 39(4), 56, 57, 57.1; DESDA Part 5; C-8 ss. 3, 8-10, 39, 80, 89, 91, 107.1)",
+            "Versions after the pinned 2024-12-17 pit-date snapshot"
+          ]
+        }
+      ],
+      "slice": "CaLaw/Rules/CppAdminFinance.lean",
+      "generator": "tools/rules_cpp-admin-finance.py",
+      "rulesCount": 26
     },
     {
       "act": "Canada Pension Plan (C-8)",
