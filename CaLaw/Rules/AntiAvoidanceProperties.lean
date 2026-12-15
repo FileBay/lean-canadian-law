@@ -80,7 +80,7 @@ theorem gaarPenalty_monotone_a {a1 a2 b c : Amount}
   simp only [Option.getD, evalExpr, lookupAmount, beq_self_eq_true,
     reduceIte, beq_iff_eq]
   exact excess_mono_left
-    (mul_pos (by decide : Pos (⟨25, 100⟩ : Amount)) (add_pos ha2 hb)) hc
+    (pos_mul (by decide : Pos (⟨25, 100⟩ : Amount)) (add_pos ha2 hb)) hc
     (mul_mono_right rate25_nonneg (add_mono_left h))
 
 theorem gaarPenalty_monotone_b {a b1 b2 c : Amount}
@@ -91,7 +91,7 @@ theorem gaarPenalty_monotone_b {a b1 b2 c : Amount}
   simp only [Option.getD, evalExpr, lookupAmount, beq_self_eq_true,
     reduceIte, beq_iff_eq]
   exact excess_mono_left
-    (mul_pos (by decide : Pos (⟨25, 100⟩ : Amount)) (add_pos ha hb2)) hc
+    (pos_mul (by decide : Pos (⟨25, 100⟩ : Amount)) (add_pos ha hb2)) hc
     (mul_mono_right rate25_nonneg (add_mono_right h))
 
 theorem gaarPenalty_antitone_c {a b c1 c2 : Amount}
@@ -101,7 +101,7 @@ theorem gaarPenalty_antitone_c {a b c1 c2 : Amount}
   simp only [Option.getD, evalExpr, lookupAmount, beq_self_eq_true,
     reduceIte, beq_iff_eq]
   exact excess_anti_right
-    (mul_pos (by decide : Pos (⟨25, 100⟩ : Amount)) (add_pos ha hb)) hc1 h
+    (pos_mul (by decide : Pos (⟨25, 100⟩ : Amount)) (add_pos ha hb)) hc1 h
 
 /-! ## 2. s. 69(1.2) deemed proceeds -/
 
