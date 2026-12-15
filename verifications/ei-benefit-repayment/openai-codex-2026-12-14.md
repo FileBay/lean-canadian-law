@@ -44,6 +44,7 @@
 - Accounting: 14 substring items, all adjudicated as known false positives in the block's main-registry notes.
 - Comparator accounting: 1 formula rule, 0 unaccounted items (English and French).
 - Boundary suite: 2 theorems over the formula rule; generated suite Lean check passed.
+- Full build: `lake build CaLaw` completed successfully (127 jobs). Existing linter warnings and a transient shim stderr line appeared; exit status was 0.
 - Slice Lean check: `lake env lean CaLaw/Rules/EiBenefitRepayment.lean` passed.
 - Registry entry: added to the block's `verifications` array.
 
