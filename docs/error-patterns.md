@@ -1362,3 +1362,11 @@ liability and a distinct entitlement, encode each operative statement under
 its own rule kind, quote the complete language for each, and carry any
 actual-payment limit into the permission's conditions. The second reading
 checks the rule kinds and scopes against the statutory verbs and limits.
+
+### Bilingual flags from historical repeal notices
+
+H-5.8 retains six section-level repeal notices in English. French records
+the repeal at Part III.1. Inspect direct instrument repeal elements before
+relying on the root in-force attribute. Preserve the raw labels in
+results/historical-differences.csv. Escalate conflicting language status.
+See [the source protocol](law-sources.md).

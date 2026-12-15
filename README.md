@@ -188,7 +188,7 @@ Executable checks found:
   (3 instruments, each in both languages; one, the New
   Nuclear Projects Act's section 15.1, is a real duplicate in
   the source itself: two distinct sections carry the number)
-- English/French structural divergence rows: 13
+- English/French structural candidates for review: 7. Another 6 [historical differences](results/historical-differences.csv) concern repealed H-5.8. See the [correction and source history](docs/law-events.json).
   - section present in English only: 8
   - section present in French only: 2
   - schedule numbering differs between the versions: 1
