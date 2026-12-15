@@ -1534,6 +1534,21 @@
             "provisions outside the closure (e.g., pilot-ita rules, ss. 150(1.2)/(3), 152(4.01)-(6.1), 162(10)/(10.1), 163(2.22), 166.1(5), 171, 191.5(9), 231.2(1.1)/(2), 257, Income Tax Regulations)",
             "versions after the pinned date (lims:pit-date 2026-06-18)"
           ]
+        },
+        {
+          "layer": "adversarial",
+          "who": "lawyer agent, adversarial bilingual verifier: OpenAI Codex (gpt-6-luna); included isolated fresh same-runner second reading on draft data, EN/FR statutory text, and docs/rule-shape.md because gpt-6.2-sol was unavailable",
+          "date": "2026-12-15",
+          "sourceVersion": "Income Tax Act (I-3.3), English and French, src-data/laws-lois-xml snapshot 855cdfc65207a6906c414e09a77d7f93267c5356, lims:pit-date 2026-06-18 (XML lims:current-date 2026-11-12; post-pin changes not reviewed)",
+          "scope": "23 of 23 rules; bilingual statutory reading and adversarial pattern check; disagreements with both prior bilingual runs adjudicated from quoted evidence",
+          "found": "Wrong: ITA-150-1-1 conditions; ITA-164-1 kind, conditions, overrides; ITA-163-1-1 formula (ITA s. 257 nil floor); ITA-166.1-7 overrides; ITA-169-1 conditions; ITA-220-3-1 overrides. Contestable: ITA-150-1-1 actor; ITA-161-1 statement. ITA-166.1-7 kind affirmed as applicationGate. Accounting: two documented s. 164(1) deemed-trigger flags. Comparators: seven documented duration/currency false positives. Boundary suite generated and targeted Lean check passed; full lake build not run because another worktree was using the shared slot.",
+          "artifact": "verifications/ita-administration/openai-codex-2026-12-15.md and verifications/ita-administration/openai-codex-2026-12-15.json",
+          "notChecked": [
+            "Case law",
+            "Guidance divergence, including CRA IC07-1R1",
+            "Provisions outside the closure, including ITA ss. 150(1.2), 152(4.01)-(6.1), 166.1(5), 191.5(9), 257, and Income Tax Regulations",
+            "Versions after the pinned point-in-time date; XML has newer current-date metadata, later legislative changes not reviewed"
+          ]
         }
       ],
       "dependsOn": [
