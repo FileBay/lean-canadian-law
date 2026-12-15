@@ -250,7 +250,10 @@ def rule_CC_334_A : Rule :=
     statement := "Except where otherwise provided by law, every one who commits theft, if the property stolen is a testamentary instrument or the value of what is stolen is more than $5,000, is guilty of (i) an indictable offence and liable to imprisonment for not more than 10 years, or (ii) an offence punishable on summary conviction. External gap: 'testamentary instrument' (s. 2, cc-foundations). Prose conditions marked debt (Design Plan v2).",
     conditions := ["the person commits theft", "the property stolen is a testamentary instrument or the value of what is stolen is more than $5,000"],
     overrides := [
-      { kind := .exception, target := "theft punishment otherwise provided by law", targetEncoded := false, words := "Except where otherwise provided by law", note := "Opening exception: s. 334 yields to theft punishments provided elsewhere by law (not encoded in this block)." },
+      { kind := .exception, target := "theft punishment otherwise provided by law", targetEncoded := false, words := "Except where otherwise provided by law", note := "Section 334 yields to applicable theft punishments elsewhere in law. This residual edge records alternatives outside the block." },
+      { kind := .exception, target := "333.1(1)", targetEncoded := true, words := "Except where otherwise provided by law", note := "Section 333.1(1) provides the ordinary motor vehicle theft penalty." },
+      { kind := .exception, target := "333.1(3)", targetEncoded := true, words := "Except where otherwise provided by law", note := "Section 333.1(3) provides the penalty for motor vehicle theft involving violence." },
+      { kind := .exception, target := "333.1(4)", targetEncoded := true, words := "Except where otherwise provided by law", note := "Section 333.1(4) provides the penalty for motor vehicle theft connected to a criminal organization." },
     ],
     quote := "Except where otherwise provided by law, every one who commits theft (a) if the property stolen is a testamentary instrument or the value of what is stolen is more than $5,000, is guilty of (i) an indictable offence and liable to imprisonment for a term of not more than 10 years, or (ii) an offence punishable on summary conviction;",
     formula := none,
@@ -263,9 +266,14 @@ def rule_CC_334_B : Rule :=
     sectionLabel := "334",
     kind := .penalty,
     actor := "every one who commits theft",
-    statement := "Every one who commits theft, if the value of what is stolen is not more than $5,000, is guilty (i) of an indictable offence and liable to imprisonment for a term not exceeding two years, or (ii) of an offence punishable on summary conviction. Prose conditions marked debt (Design Plan v2).",
+    statement := "Except where otherwise provided by law, every one who commits theft, if the value of what is stolen is not more than $5,000, is guilty (i) of an indictable offence and liable to imprisonment for a term not exceeding two years, or (ii) of an offence punishable on summary conviction. Prose conditions marked debt (Design Plan v2).",
     conditions := ["the person commits theft", "the value of what is stolen is not more than $5,000"],
-    overrides := [],
+    overrides := [
+      { kind := .exception, target := "theft punishment otherwise provided by law", targetEncoded := false, words := "Except where otherwise provided by law", note := "Section 334 yields to applicable theft punishments elsewhere in law. This residual edge records alternatives outside the block." },
+      { kind := .exception, target := "333.1(1)", targetEncoded := true, words := "Except where otherwise provided by law", note := "Section 333.1(1) provides the ordinary motor vehicle theft penalty." },
+      { kind := .exception, target := "333.1(3)", targetEncoded := true, words := "Except where otherwise provided by law", note := "Section 333.1(3) provides the penalty for motor vehicle theft involving violence." },
+      { kind := .exception, target := "333.1(4)", targetEncoded := true, words := "Except where otherwise provided by law", note := "Section 333.1(4) provides the penalty for motor vehicle theft connected to a criminal organization." },
+    ],
     quote := "(b) if the value of what is stolen is not more than $5,000, is guilty (i) of an indictable offence and is liable to imprisonment for a term not exceeding two years, or (ii) of an offence punishable on summary conviction.",
     formula := none,
     amounts := [("maximum term of imprisonment on indictment, years", ⟨2, 1⟩)],
@@ -642,14 +650,22 @@ theorem def_links_resolve : defLinksResolve definitionIds rules = true := by dec
 theorem combo_edge_1 : edgeExists rules "CC-322-3" "secrecy or attempt at concealment in the taking or conversion" .notwithstanding = true := by decide
 theorem combo_edge_2 : edgeExists rules "CC-322-5" "a person who has a wild living creature in captivity, deemed to have a special property or interest in it" .deeming = true := by decide
 theorem combo_edge_3 : edgeExists rules "CC-334-A" "theft punishment otherwise provided by law" .exception = true := by decide
-theorem combo_edge_4 : edgeExists rules "CC-344-2" "344(1)" .exception = true := by decide
-theorem combo_edge_5 : edgeExists rules "CC-346-1_2" "346(1.1)" .exception = true := by decide
-theorem combo_edge_6 : edgeExists rules "CC-346-2" "346(1)" .exception = true := by decide
-theorem combo_edge_7 : edgeExists rules "CC-350-B" "a person who obtained entrance by threat, artifice or collusion, or who entered without lawful justification or excuse by a permanent or temporary opening, deemed to have broken and entered" .deeming = true := by decide
-theorem combo_edge_8 : edgeExists rules "CC-354-4" "354(1)" .exception = true := by decide
+theorem combo_edge_4 : edgeExists rules "CC-334-A" "333.1(1)" .exception = true := by decide
+theorem combo_edge_5 : edgeExists rules "CC-334-A" "333.1(3)" .exception = true := by decide
+theorem combo_edge_6 : edgeExists rules "CC-334-A" "333.1(4)" .exception = true := by decide
+theorem combo_edge_7 : edgeExists rules "CC-334-B" "theft punishment otherwise provided by law" .exception = true := by decide
+theorem combo_edge_8 : edgeExists rules "CC-334-B" "333.1(1)" .exception = true := by decide
+theorem combo_edge_9 : edgeExists rules "CC-334-B" "333.1(3)" .exception = true := by decide
+theorem combo_edge_10 : edgeExists rules "CC-334-B" "333.1(4)" .exception = true := by decide
+theorem combo_edge_11 : edgeExists rules "CC-344-2" "344(1)" .exception = true := by decide
+theorem combo_edge_12 : edgeExists rules "CC-346-1_2" "346(1.1)" .exception = true := by decide
+theorem combo_edge_13 : edgeExists rules "CC-346-2" "346(1)" .exception = true := by decide
+theorem combo_edge_14 : edgeExists rules "CC-350-B" "a person who obtained entrance by threat, artifice or collusion, or who entered without lawful justification or excuse by a permanent or temporary opening, deemed to have broken and entered" .deeming = true := by decide
+theorem combo_edge_15 : edgeExists rules "CC-354-4" "354(1)" .exception = true := by decide
 
 theorem golden_321_definitions_close_part_ix_terms : (rule_CC_321_BREAK.kind == .definition && rule_CC_321_DOCUMENT.defLinks == ["CC-321-CREDIT-CARD"] && rule_CC_321_FALSE_DOCUMENT.defLinks == ["CC-321-DOCUMENT"]) = true := by decide
 theorem golden_322_theft_and_333_1_motor_vehicle_tiers : (rule_CC_322_1.kind == .prohibition && rule_CC_333_1_1.kind == .penalty && rule_CC_333_1_1.amounts.map (·.2) = [⟨10, 1⟩, ⟨6, 1⟩, ⟨2, 1⟩]) = true := by decide
+theorem golden_334_b_otherwise_provided_motor_vehicle_penalty : (rule_CC_334_B.amounts.map (·.2) = [⟨2, 1⟩] && rule_CC_333_1_1.amounts.head?.map (·.2) == some ⟨10, 1⟩ && edgeExists rules "CC-334-B" "333.1(1)" .exception && edgeExists rules "CC-334-A" "333.1(1)" .exception && edgeExists rules "CC-334-B" "theft punishment otherwise provided by law" .exception) = true := by decide
 theorem golden_343_robbery_and_344_minimums : (rule_CC_343.kind == .prohibition && rule_CC_344_1.kind == .penalty && rule_CC_344_1.amounts.map (·.2) = [⟨5, 1⟩, ⟨7, 1⟩] && edgeExists rules "CC-344-2" "344(1)" .exception) = true := by decide
 theorem golden_346_extortion_saving_and_354_peace_officer_carveout : (rule_CC_346_1.kind == .prohibition && rule_CC_346_2.kind == .saving && edgeExists rules "CC-346-2" "346(1)" .exception && edgeExists rules "CC-354-4" "354(1)" .exception) = true := by decide
 theorem golden_348_350_place_break_and_entrance_links : (rule_CC_348_1.defLinks == ["CC-321-BREAK", "CC-348-3"] && rule_CC_349_1.defLinks == ["CC-350-A", "CC-350-B"] && rule_CC_350_B.defLinks == ["CC-321-BREAK"]) = true := by decide

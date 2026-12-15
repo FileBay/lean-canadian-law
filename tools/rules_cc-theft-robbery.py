@@ -109,6 +109,22 @@ DEBT = " Prose conditions marked debt (Design Plan v2)."
 BREAK = ["CC-321-BREAK"]
 PLACE = ["CC-348-3"]
 
+
+def theft_punishment_exceptions():
+    words = "Except where otherwise provided by law"
+    return [
+        E("exception", "theft punishment otherwise provided by law", words,
+          "Section 334 yields to applicable theft punishments elsewhere "
+          "in law. This residual edge records alternatives outside the block."),
+        E("exception", "333.1(1)", words,
+          "Section 333.1(1) provides the ordinary motor vehicle theft penalty."),
+        E("exception", "333.1(3)", words,
+          "Section 333.1(3) provides the penalty for motor vehicle theft involving violence."),
+        E("exception", "333.1(4)", words,
+          "Section 333.1(4) provides the penalty for motor vehicle theft connected to a criminal organization."),
+    ]
+
+
 DATA = [
     # ---------------- s. 321: definitions for Part IX ----------------
     R(
@@ -478,14 +494,7 @@ DATA = [
         "of (i) an indictable offence and liable to imprisonment for a "
         "term of not more than 10 years, or (ii) an offence punishable "
         "on summary conviction;",
-        overrides=[
-            E(
-                "exception",
-                "theft punishment otherwise provided by law",
-                "Except where otherwise provided by law",
-                "Opening exception: s. 334 yields to theft punishments provided elsewhere by law (not encoded in this block).",
-            ),
-        ],
+        overrides=theft_punishment_exceptions(),
         amounts=[
             ("maximum term of imprisonment on indictment, years", 10, 1),
         ],
@@ -496,7 +505,8 @@ DATA = [
         "334",
         "penalty",
         "every one who commits theft",
-        "Every one who commits theft, if the value of what is stolen is "
+        "Except where otherwise provided by law, every one who commits "
+        "theft, if the value of what is stolen is "
         "not more than $5,000, is guilty (i) of an indictable offence "
         "and liable to imprisonment for a term not exceeding two years, "
         "or (ii) of an offence punishable on summary conviction." + DEBT,
@@ -508,6 +518,7 @@ DATA = [
         "is guilty (i) of an indictable offence and is liable to "
         "imprisonment for a term not exceeding two years, or (ii) of an "
         "offence punishable on summary conviction.",
+        overrides=theft_punishment_exceptions(),
         amounts=[
             ("maximum term of imprisonment on indictment, years", 2, 1),
         ],
@@ -1173,7 +1184,9 @@ DATA = [
 COMBOS = [
     ("CC-322-3", "secrecy or attempt at concealment in the taking or conversion", "notwithstanding"),
     ("CC-322-5", "a person who has a wild living creature in captivity, deemed to have a special property or interest in it", "deeming"),
-    ("CC-334-A", "theft punishment otherwise provided by law", "exception"),
+    *((rid, edge["target"], edge["kind"])
+      for rid in ("CC-334-A", "CC-334-B")
+      for edge in theft_punishment_exceptions()),
     ("CC-344-2", "344(1)", "exception"),
     ("CC-346-1_2", "346(1.1)", "exception"),
     ("CC-346-2", "346(1)", "exception"),
@@ -1194,6 +1207,15 @@ GOLDEN = [
         '(rule_CC_322_1.kind == .prohibition && '
         'rule_CC_333_1_1.kind == .penalty && '
         'rule_CC_333_1_1.amounts.map (·.2) = [⟨10, 1⟩, ⟨6, 1⟩, ⟨2, 1⟩]) = true',
+    ),
+    (
+        "golden_334_b_otherwise_provided_motor_vehicle_penalty",
+        '(rule_CC_334_B.amounts.map (·.2) = [⟨2, 1⟩] && '
+        'rule_CC_333_1_1.amounts.head?.map (·.2) == some ⟨10, 1⟩ && '
+        'edgeExists rules "CC-334-B" "333.1(1)" .exception && '
+        'edgeExists rules "CC-334-A" "333.1(1)" .exception && '
+        'edgeExists rules "CC-334-B" '
+        '"theft punishment otherwise provided by law" .exception) = true',
     ),
     (
         "golden_343_robbery_and_344_minimums",
