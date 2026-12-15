@@ -478,5 +478,413 @@
       "interp-cc-222-v2"
     ],
     "expected_scope": "Compared with raw (1) and (5), (6) changes homicide exactly on exclusion and culpability exactly on exclusion with statutory means, under each reading."
+  },
+  {
+    "protocol": "semantica-binding/1",
+    "semantic_id": "calaw-cwb-122.7-3a",
+    "project_id": "lean-canadian-law",
+    "project_revision": "587a8297",
+    "lean_module": "CaLaw.Semantics.Tax",
+    "declaration": "supp3Single",
+    "sources": [
+      {
+        "source_id": "laws-lois-xml:I-3.3:122.7(3)",
+        "language": "en",
+        "sha256": "0eb77a1c0f82a870fbef49a5384aace2efd694c8ed892a351d8458df728ce1c4",
+        "revision": "855cdfc"
+      },
+      {
+        "source_id": "laws-lois-xml:I-3.3:122.7(3)",
+        "language": "fr",
+        "sha256": "6c39072e6441570134aa9ab9f442f85e1b45a0c13d0dc0aa9cb553c3c5b136bc",
+        "revision": "855cdfc"
+      }
+    ],
+    "interpretation_bundle_id": "interp-cwb-122.7-3a-v1",
+    "reference_representation": "Disability supplement arithmetic with neither an eligible spouse nor an eligible dependant.",
+    "variable_mapping": {
+      "wi": "wi",
+      "ani": "ani"
+    },
+    "domain": {
+      "wi": "Amount",
+      "ani": "Amount",
+      "t": "Statutory findings represented by Taxpayer"
+    },
+    "assumptions": [
+      "Supply exact amounts with positive denominators and select the stated branch where applicable."
+    ],
+    "adapter_id": "calaw-amount-expr-adapter",
+    "route": "B",
+    "dependencies": [
+      "interp-cwb-122.7-3a-v1"
+    ],
+    "expected_scope": "Disability supplement arithmetic with neither an eligible spouse nor an eligible dependant. Also verifies the literal branch predicate on supplied qualification facts.",
+    "adapter": {
+      "adapter_id": "calaw-amount-expr-adapter",
+      "target_declaration": "supp3Single",
+      "encode_declaration": "CaLaw.Semantics.cwbSuppSingleReference",
+      "preserves": [
+        "Disability supplement arithmetic with neither an eligible spouse nor an eligible dependant.",
+        "Literal branch predicate on supplied qualification facts."
+      ],
+      "omits": [
+        "Benefit-year indexation and derivation of incomes, filing, claimant eligibility and entitlement under 118.3(1)."
+      ],
+      "restriction": "Supply exact amounts with positive denominators and select the stated branch where applicable.",
+      "binder": "wi ani : CaLaw.Rules.Amount) (t : CaLaw.Rules.Taxpayer",
+      "preserved_proposition": "(supp3Single wi ani = CaLaw.Semantics.cwbSuppSingleReference wi ani) ∧ (condHolds rule_CWB_122_7_3a t = (CaLaw.Semantics.cwbEligibleReference t && (t.filesReturn && (t.mayDeductDisabilityAmount && (!t.hasEligibleSpouse && !t.hasEligibleDependant)))))",
+      "proof_theorem": "CaLaw.Semantics.supp3Single_branch_and_amount"
+    }
+  },
+  {
+    "protocol": "semantica-binding/1",
+    "semantic_id": "calaw-cwb-122.7-3b",
+    "project_id": "lean-canadian-law",
+    "project_revision": "587a8297",
+    "lean_module": "CaLaw.Semantics.Tax",
+    "declaration": "supp3Family",
+    "sources": [
+      {
+        "source_id": "laws-lois-xml:I-3.3:122.7(3)",
+        "language": "en",
+        "sha256": "0eb77a1c0f82a870fbef49a5384aace2efd694c8ed892a351d8458df728ce1c4",
+        "revision": "855cdfc"
+      },
+      {
+        "source_id": "laws-lois-xml:I-3.3:122.7(3)",
+        "language": "fr",
+        "sha256": "6c39072e6441570134aa9ab9f442f85e1b45a0c13d0dc0aa9cb553c3c5b136bc",
+        "revision": "855cdfc"
+      }
+    ],
+    "interpretation_bundle_id": "interp-cwb-122.7-3b-v1",
+    "reference_representation": "Disability supplement arithmetic under D(b), using claimant working income and applicable household adjusted net income.",
+    "variable_mapping": {
+      "wi": "wi",
+      "wiS": "wiS",
+      "ani": "ani",
+      "aniS": "aniS"
+    },
+    "domain": {
+      "wi": "Amount",
+      "wiS": "Amount",
+      "ani": "Amount",
+      "aniS": "Amount",
+      "t": "Statutory findings represented by Taxpayer"
+    },
+    "assumptions": [
+      "Supply exact amounts with positive denominators and select the stated branch where applicable. Working income of the spouse is unused. Where no eligible spouse exists, use zero spouse adjusted net income."
+    ],
+    "adapter_id": "calaw-amount-expr-adapter",
+    "route": "B",
+    "dependencies": [
+      "interp-cwb-122.7-3b-v1"
+    ],
+    "expected_scope": "Disability supplement arithmetic under D(b), using claimant working income and applicable household adjusted net income. Also verifies the literal branch predicate on supplied qualification facts.",
+    "adapter": {
+      "adapter_id": "calaw-amount-expr-adapter",
+      "target_declaration": "supp3Family",
+      "encode_declaration": "CaLaw.Semantics.cwbSuppFamilyReference",
+      "preserves": [
+        "Disability supplement arithmetic under D(b), using claimant working income and applicable household adjusted net income.",
+        "Literal branch predicate on supplied qualification facts."
+      ],
+      "omits": [
+        "D(b) and D(c) can both apply when there is an eligible dependant and a disability-eligible spouse. Branch priority remains open.",
+        "Benefit-year indexation and derivation of incomes, filing, claimant eligibility and entitlement under 118.3(1)."
+      ],
+      "restriction": "Supply exact amounts with positive denominators and select the stated branch where applicable. Working income of the spouse is unused. Where no eligible spouse exists, use zero spouse adjusted net income.",
+      "binder": "wi wiS ani aniS : CaLaw.Rules.Amount) (t : CaLaw.Rules.Taxpayer",
+      "preserved_proposition": "(supp3Family wi wiS ani aniS = CaLaw.Semantics.cwbSuppFamilyReference wi ani aniS) ∧ (condHolds rule_CWB_122_7_3b t = (CaLaw.Semantics.cwbEligibleReference t && (t.filesReturn && (t.mayDeductDisabilityAmount && ((t.hasEligibleSpouse && !t.spouseMayDeductDisabilityAmount) || t.hasEligibleDependant)))))",
+      "proof_theorem": "CaLaw.Semantics.supp3Family_branch_and_amount"
+    }
+  },
+  {
+    "protocol": "semantica-binding/1",
+    "semantic_id": "calaw-cwb-122.7-3c",
+    "project_id": "lean-canadian-law",
+    "project_revision": "587a8297",
+    "lean_module": "CaLaw.Semantics.Tax",
+    "declaration": "supp3SpouseDTC",
+    "sources": [
+      {
+        "source_id": "laws-lois-xml:I-3.3:122.7(3)",
+        "language": "en",
+        "sha256": "0eb77a1c0f82a870fbef49a5384aace2efd694c8ed892a351d8458df728ce1c4",
+        "revision": "855cdfc"
+      },
+      {
+        "source_id": "laws-lois-xml:I-3.3:122.7(3)",
+        "language": "fr",
+        "sha256": "6c39072e6441570134aa9ab9f442f85e1b45a0c13d0dc0aa9cb553c3c5b136bc",
+        "revision": "855cdfc"
+      }
+    ],
+    "interpretation_bundle_id": "interp-cwb-122.7-3c-v1",
+    "reference_representation": "Disability supplement arithmetic under D(c), using the 7.5 percent household phase-out.",
+    "variable_mapping": {
+      "wi": "wi",
+      "wiS": "wiS",
+      "ani": "ani",
+      "aniS": "aniS"
+    },
+    "domain": {
+      "wi": "Amount",
+      "wiS": "Amount",
+      "ani": "Amount",
+      "aniS": "Amount",
+      "t": "Statutory findings represented by Taxpayer"
+    },
+    "assumptions": [
+      "Supply exact amounts with positive denominators and select the stated branch where applicable. Working income of the spouse is unused. Where no eligible spouse exists, use zero spouse adjusted net income."
+    ],
+    "adapter_id": "calaw-amount-expr-adapter",
+    "route": "B",
+    "dependencies": [
+      "interp-cwb-122.7-3c-v1"
+    ],
+    "expected_scope": "Disability supplement arithmetic under D(c), using the 7.5 percent household phase-out. Also verifies the literal branch predicate on supplied qualification facts.",
+    "adapter": {
+      "adapter_id": "calaw-amount-expr-adapter",
+      "target_declaration": "supp3SpouseDTC",
+      "encode_declaration": "CaLaw.Semantics.cwbSuppSpouseReference",
+      "preserves": [
+        "Disability supplement arithmetic under D(c), using the 7.5 percent household phase-out.",
+        "Literal branch predicate on supplied qualification facts."
+      ],
+      "omits": [
+        "D(b) and D(c) can both apply when there is an eligible dependant and a disability-eligible spouse. Branch priority remains open.",
+        "Benefit-year indexation and derivation of incomes, filing, claimant eligibility and entitlement under 118.3(1)."
+      ],
+      "restriction": "Supply exact amounts with positive denominators and select the stated branch where applicable. Working income of the spouse is unused. Where no eligible spouse exists, use zero spouse adjusted net income.",
+      "binder": "wi wiS ani aniS : CaLaw.Rules.Amount) (t : CaLaw.Rules.Taxpayer",
+      "preserved_proposition": "(supp3SpouseDTC wi wiS ani aniS = CaLaw.Semantics.cwbSuppSpouseReference wi ani aniS) ∧ (condHolds rule_CWB_122_7_3c t = (CaLaw.Semantics.cwbEligibleReference t && (t.filesReturn && (t.mayDeductDisabilityAmount && (t.hasEligibleSpouse && t.spouseMayDeductDisabilityAmount)))))",
+      "proof_theorem": "CaLaw.Semantics.supp3SpouseDTC_branch_and_amount"
+    }
+  },
+  {
+    "protocol": "semantica-binding/1",
+    "semantic_id": "calaw-cwb-122.7-1.3a",
+    "project_id": "lean-canadian-law",
+    "project_revision": "587a8297",
+    "lean_module": "CaLaw.Semantics.Tax",
+    "declaration": "CaLaw.Semantics.deemedAniClaimant",
+    "sources": [
+      {
+        "source_id": "laws-lois-xml:I-3.3:122.7(1.3)",
+        "language": "en",
+        "sha256": "602d2e475d9f87226bb862b435bd2e8c5a162f9440cd73d4144c4740b41dd45b",
+        "revision": "855cdfc"
+      },
+      {
+        "source_id": "laws-lois-xml:I-3.3:122.7(1.3)",
+        "language": "fr",
+        "sha256": "5cfa053770d5ec9d948bfabd02e86d9266e3b8e28990fe673b62222920fd81ef",
+        "revision": "855cdfc"
+      }
+    ],
+    "interpretation_bundle_id": "interp-cwb-122.7-1.3a-v1",
+    "reference_representation": "Adjusted net income arithmetic once the claimant has been selected as the strictly lower earner.",
+    "variable_mapping": {
+      "ani": "ani",
+      "wi": "wi"
+    },
+    "domain": {
+      "ani": "Amount",
+      "wi": "Amount"
+    },
+    "assumptions": [
+      "Supply exact amounts with positive denominators and select the stated branch where applicable."
+    ],
+    "adapter_id": "calaw-amount-expr-adapter",
+    "route": "B",
+    "dependencies": [
+      "interp-cwb-122.7-1.3a-v1"
+    ],
+    "expected_scope": "Adjusted net income arithmetic once the claimant has been selected as the strictly lower earner.",
+    "adapter": {
+      "adapter_id": "calaw-amount-expr-adapter",
+      "target_declaration": "CaLaw.Semantics.deemedAniClaimant",
+      "encode_declaration": "CaLaw.Semantics.cwbSecondaryEarnerReference",
+      "preserves": [
+        "Adjusted net income arithmetic once the claimant has been selected as the strictly lower earner."
+      ],
+      "omits": [
+        "Spouse eligibility and comparison of spouses’ working incomes are inputs to branch selection.",
+        "How the working and adjusted net incomes are derived."
+      ],
+      "restriction": "Supply exact amounts with positive denominators and select the stated branch where applicable.",
+      "binder": "ani wi : CaLaw.Rules.Amount",
+      "preserved_proposition": "(CaLaw.Semantics.deemedAniClaimant ani wi = CaLaw.Semantics.cwbSecondaryEarnerReference ani wi)",
+      "proof_theorem": "CaLaw.Semantics.deemedAniClaimant_eq_reference"
+    }
+  },
+  {
+    "protocol": "semantica-binding/1",
+    "semantic_id": "calaw-cwb-122.7-1.3b",
+    "project_id": "lean-canadian-law",
+    "project_revision": "587a8297",
+    "lean_module": "CaLaw.Semantics.Tax",
+    "declaration": "deemedAniSpouse",
+    "sources": [
+      {
+        "source_id": "laws-lois-xml:I-3.3:122.7(1.3)",
+        "language": "en",
+        "sha256": "602d2e475d9f87226bb862b435bd2e8c5a162f9440cd73d4144c4740b41dd45b",
+        "revision": "855cdfc"
+      },
+      {
+        "source_id": "laws-lois-xml:I-3.3:122.7(1.3)",
+        "language": "fr",
+        "sha256": "5cfa053770d5ec9d948bfabd02e86d9266e3b8e28990fe673b62222920fd81ef",
+        "revision": "855cdfc"
+      }
+    ],
+    "interpretation_bundle_id": "interp-cwb-122.7-1.3b-v1",
+    "reference_representation": "Adjusted net income arithmetic once the spouse has been selected as the lower earner or the working incomes tie.",
+    "variable_mapping": {
+      "aniS": "aniS",
+      "wiS": "wiS"
+    },
+    "domain": {
+      "aniS": "Amount",
+      "wiS": "Amount"
+    },
+    "assumptions": [
+      "Supply exact amounts with positive denominators and select the stated branch where applicable."
+    ],
+    "adapter_id": "calaw-amount-expr-adapter",
+    "route": "B",
+    "dependencies": [
+      "interp-cwb-122.7-1.3b-v1"
+    ],
+    "expected_scope": "Adjusted net income arithmetic once the spouse has been selected as the lower earner or the working incomes tie.",
+    "adapter": {
+      "adapter_id": "calaw-amount-expr-adapter",
+      "target_declaration": "deemedAniSpouse",
+      "encode_declaration": "CaLaw.Semantics.cwbSecondaryEarnerReference",
+      "preserves": [
+        "Adjusted net income arithmetic once the spouse has been selected as the lower earner or the working incomes tie."
+      ],
+      "omits": [
+        "Spouse eligibility and comparison of spouses’ working incomes are inputs to branch selection.",
+        "How the working and adjusted net incomes are derived."
+      ],
+      "restriction": "Supply exact amounts with positive denominators and select the stated branch where applicable.",
+      "binder": "aniS wiS : CaLaw.Rules.Amount",
+      "preserved_proposition": "(deemedAniSpouse aniS wiS = CaLaw.Semantics.cwbSecondaryEarnerReference aniS wiS)",
+      "proof_theorem": "CaLaw.Semantics.deemedAniSpouse_eq_reference"
+    }
+  },
+  {
+    "protocol": "semantica-binding/1",
+    "semantic_id": "calaw-cwb-122.72-1",
+    "project_id": "lean-canadian-law",
+    "project_revision": "587a8297",
+    "lean_module": "CaLaw.Semantics.Tax",
+    "declaration": "advanceMonthly",
+    "sources": [
+      {
+        "source_id": "laws-lois-xml:I-3.3:122.72(1)",
+        "language": "en",
+        "sha256": "fc447c3587a143d048da21d56f4723b8fa368502e88b203fb1d419f9bc894cb2",
+        "revision": "855cdfc"
+      },
+      {
+        "source_id": "laws-lois-xml:I-3.3:122.72(1)",
+        "language": "fr",
+        "sha256": "2844ec19e25169b9aa79a2f169ad12d31336aa57f9cc79a6d71decd9f6d0e39b",
+        "revision": "855cdfc"
+      }
+    ],
+    "interpretation_bundle_id": "interp-cwb-122.72-1-v1",
+    "reference_representation": "One sixth of the supplied total of the preceding-year base benefit and disability supplement.",
+    "variable_mapping": {
+      "prev": "prev"
+    },
+    "domain": {
+      "prev": "Amount"
+    },
+    "assumptions": [
+      "Supply exact amounts with positive denominators and select the stated branch where applicable."
+    ],
+    "adapter_id": "calaw-amount-expr-adapter",
+    "route": "B",
+    "dependencies": [
+      "interp-cwb-122.72-1-v1"
+    ],
+    "expected_scope": "One sixth of the supplied total of the preceding-year base benefit and disability supplement.",
+    "adapter": {
+      "adapter_id": "calaw-amount-expr-adapter",
+      "target_declaration": "advanceMonthly",
+      "encode_declaration": "CaLaw.Semantics.cwbAdvanceReference",
+      "preserves": [
+        "One sixth of the supplied total of the preceding-year base benefit and disability supplement."
+      ],
+      "omits": [
+        "Specified-month and filing gates, disqualification under subsection (5), the notification duty under (6), spouse recomputation under (7), and small-payment consolidation under (2) and (3).",
+        "Cross-reference inputs are supplied."
+      ],
+      "restriction": "Supply exact amounts with positive denominators and select the stated branch where applicable.",
+      "binder": "prev : CaLaw.Rules.Amount",
+      "preserved_proposition": "(advanceMonthly prev = CaLaw.Semantics.cwbAdvanceReference prev)",
+      "proof_theorem": "CaLaw.Semantics.advanceMonthly_eq_reference"
+    }
+  },
+  {
+    "protocol": "semantica-binding/1",
+    "semantic_id": "calaw-cwb-d-eind",
+    "project_id": "lean-canadian-law",
+    "project_revision": "587a8297",
+    "lean_module": "CaLaw.Semantics.Tax",
+    "declaration": "condHolds",
+    "sources": [
+      {
+        "source_id": "laws-lois-xml:I-3.3:122.7(1)",
+        "language": "en",
+        "sha256": "0c394b7fafaf70aa0799c3dcfee30b71d9eed9ab6d99812af1cf25397f151629",
+        "revision": "855cdfc"
+      },
+      {
+        "source_id": "laws-lois-xml:I-3.3:122.7(1)",
+        "language": "fr",
+        "sha256": "6cddbedf9a265d98588c0466e71fab317adb77730e365e346d1fbd3a3bfdf49f",
+        "revision": "855cdfc"
+      }
+    ],
+    "interpretation_bundle_id": "interp-cwb-d-eind-v1",
+    "reference_representation": "Eligible individual predicate over supplied residency, ineligibility, year-end age, partner and parent findings.",
+    "variable_mapping": {
+      "t": "t"
+    },
+    "domain": {
+      "t": "Taxpayer findings"
+    },
+    "assumptions": [
+      "The taxpayer supplies each statutory finding."
+    ],
+    "adapter_id": "calaw-cwb-eligibility-adapter",
+    "route": "B",
+    "dependencies": [
+      "interp-cwb-d-eind-v1"
+    ],
+    "expected_scope": "Eligible individual predicate over supplied residency, ineligibility, year-end age, partner and parent findings.",
+    "adapter": {
+      "adapter_id": "calaw-cwb-eligibility-adapter",
+      "target_declaration": "condHolds",
+      "encode_declaration": "CaLaw.Semantics.cwbEligibleReference",
+      "preserves": [
+        "Eligible individual predicate over supplied residency, ineligibility, year-end age, partner and parent findings."
+      ],
+      "omits": [
+        "Ineligible individual, residency, cohabitation and parentage findings are supplied. The definition of eligible dependant and its cross-references remain separate.",
+        "Cross-reference inputs are supplied."
+      ],
+      "restriction": "The taxpayer supplies each statutory finding.",
+      "binder": "t : CaLaw.Rules.Taxpayer",
+      "preserved_proposition": "(condHolds rule_CWB_D_EIND t = CaLaw.Semantics.cwbEligibleReference t)",
+      "proof_theorem": "CaLaw.Semantics.eligibleIndividual_eq_reference"
+    }
   }
 ]
