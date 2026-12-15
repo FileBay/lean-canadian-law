@@ -2204,7 +2204,7 @@
           "found": "376 fields: 370 ok, 5 wrong, 1 contestable, 0 missing. Wrong: statement 2 (repeated relevance phrase; multiple norms combined, error pattern 39), conditions 3 (identifying-particulars limits omitted in ss. 276.03 and 276.07; spouse/offence scope omitted in s. 278). Contestable: kind 1 (s. 276.02-2 combines non-compellability and participation permission). Bilingual: 38 agree, 9 diverge with shared meaning, 0 unresolved. 85 recorded gap calls. Four escalations were adjudicated by an isolated same-family fallback because GPT-6.2-Sol was unavailable; three resolved, one kind question remains contestable.",
           "artifact": "verifications/cc-sexual-activity-evidence/openai-codex-gpt-6-luna-2026-12-14.md; verifications/cc-sexual-activity-evidence/openai-codex-gpt-6-luna-2026-12-14.json; packet: verifications/cc-sexual-activity-evidence/openai-codex-gpt-6-luna-2026-12-14-packet.json",
           "notChecked": [
-            "French version",
+            "full independent French-only encoding audit (the bilingual comparison was completed)",
             "case law",
             "guidance divergence",
             "provisions outside the closure",
