@@ -1549,6 +1549,21 @@
             "Cross-referenced provisions outside the encoded slice",
             "Versions after the pinned source snapshot"
           ]
+        },
+        {
+          "layer": "adversarial",
+          "who": "lawyer agent, adversarial bilingual verifier: OpenAI Codex (gpt-6-luna); included isolated fresh same-runner second reading on draft data, EN/FR statutory text, and docs/rule-shape.md because gpt-6.2-sol was unavailable",
+          "date": "2026-12-15",
+          "sourceVersion": "Income Tax Act (I-3.3), English and French, src-data/laws-lois-xml snapshot 855cdfc65207a6906c414e09a77d7f93267c5356, lims:pit-date 2026-06-18 (XML lims:current-date 2026-11-12; post-pin changes not reviewed)",
+          "scope": "23 of 23 rules; bilingual statutory reading and adversarial pattern check; disagreements with both prior bilingual runs adjudicated from quoted evidence",
+          "found": "Wrong: ITA-150-1-1 conditions; ITA-164-1 kind, conditions, overrides; ITA-163-1-1 formula (ITA s. 257 nil floor); ITA-166.1-7 overrides; ITA-169-1 conditions; ITA-220-3-1 overrides. Contestable: ITA-150-1-1 actor; ITA-161-1 statement. ITA-166.1-7 kind affirmed as applicationGate. Accounting: two documented s. 164(1) deemed-trigger flags. Comparators: seven documented duration/currency false positives. Boundary suite generated and targeted Lean check passed; full lake build not run because another worktree was using the shared slot.",
+          "artifact": "verifications/ita-administration/openai-codex-2026-12-15.md and verifications/ita-administration/openai-codex-2026-12-15.json",
+          "notChecked": [
+            "Case law",
+            "Guidance divergence, including CRA IC07-1R1",
+            "Provisions outside the closure, including ITA ss. 150(1.2), 152(4.01)-(6.1), 166.1(5), 191.5(9), 257, and Income Tax Regulations",
+            "Versions after the pinned point-in-time date; XML has newer current-date metadata, later legislative changes not reviewed"
+          ]
         }
       ],
       "dependsOn": [
@@ -2815,23 +2830,6 @@
       "claimIssue": null,
       "claimedOn": null,
       "holder": null,
-      "id": "cc-forgery-false-pretences",
-      "landedOn": null,
-      "notes": "Criminal Code phase. Sub-block of cc-offences-property, split per Steward's decision on claim issue #976.",
-      "scope": "Part IX related sections: forgery, false pretences, and related document and currency offences not in cc-theft-robbery. Split from cc-offences-property per Steward's decision on claim issue #976",
-      "status": "unclaimed",
-      "title": "Forgery and false pretences",
-      "updated": "2026-12-13",
-      "verifications": [],
-      "dependsOn": [
-        "pilot-cc"
-      ]
-    },
-    {
-      "act": "Criminal Code (C-46)",
-      "claimIssue": null,
-      "claimedOn": null,
-      "holder": null,
       "id": "cc-fraud-trade",
       "landedOn": null,
       "notes": "Criminal Code phase. Sub-block of cc-offences-property, split per Steward's decision on claim issue #976.",
@@ -3625,6 +3623,21 @@
             "Provisions outside ss. 126 to 143 (E-5.6 Parts I, II, IV, VII.1, ss. 19(3), 38, 39, 44, 65.1, 90, 91, 103; Federal Courts Act)",
             "Versions after the pinned 2026-06-18 pit-date snapshot"
           ]
+        },
+        {
+          "layer": "cross-family-judge",
+          "who": "Independent cross-family lawyer agent, OpenAI Codex (gpt-6-luna); three isolated blind batch sittings used the current-runner fallback because gpt-6.2-sol was unavailable",
+          "date": "2026-12-15",
+          "sourceVersion": "Employment Insurance Act (E-5.6), English and French Justice Canada XML; lims:pit-date 2026-06-18; lims:current-date 2026-06-21; EN and FR source SHA-256 values in packet",
+          "scope": "All 44 rules and all 8 fields per rule (352 verdicts), bilingual pass; claim #1186, statement hash stmt-2f4f6cf4 verified on upstream/main",
+          "found": "22 wrong, 4 missing, 22 contestable fields; eight named external gap calls. The primary run’s field verdicts and anchors are in the raw file. Fresh isolated same-family fallback readings and unresolved field disagreements are recorded in the summary. Bilingual escalations: ss. 126(1)(a), 126(13), 126(18), 129 and 138.",
+          "artifact": "verifications/ei-admin-enforcement/openai-codex-gpt-6-luna-2026-12-15.json; summary and full per-rule packet alongside",
+          "notChecked": [
+            "case law",
+            "guidance divergence",
+            "provisions outside the closure",
+            "versions after the pinned date"
+          ]
         }
       ],
       "dependsOn": [
@@ -4026,6 +4039,21 @@
             "guidance divergence",
             "provisions outside the closure",
             "versions after the pinned date (lims:pit-date 2024-12-17)"
+          ]
+        },
+        {
+          "layer": "cross-family-judge",
+          "who": "independent cross-family lawyer agent: OpenAI Codex (gpt-6-luna)",
+          "date": "2026-12-15",
+          "sourceVersion": "Canada Pension Plan (C-8), English and French Justice Laws XML, consolidation stage 2026-11-13 (lims:pit-date 2026-10-31); src-data/laws-lois-xml snapshot 37bd482b1bbcff2da542853f6b14c7cf5b6f836f",
+          "scope": "all 38 rules and all eight fields (304 verdicts), bilingual review; statement hash stmt-13410e81, claim issue #1007",
+          "found": "9 override-field findings with 25 missing edges; 1 contestable formula floor on CPP-46-5; 0 wrong fields. Sustains the 2026-12-14 Gemini missing-edge findings and adds the s. 46(5) and s. 58(5) edges; the s. 46(5) floor is contestable. The 2026-12-13 Gemini run's 22 other non-ok field calls are not sustained. Bilingual review: 32 agree, 6 diverge-shared-meaning, 0 unresolved.",
+          "artifact": "verifications/cpp-survivor-death-amounts/openai-codex-gpt-6-luna-2026-12-15.json",
+          "notChecked": [
+            "case law",
+            "guidance divergence",
+            "provisions outside the closure",
+            "versions after the pinned date"
           ]
         }
       ],
@@ -5094,23 +5122,6 @@
         "eta-import-goods"
       ],
       "holder": null,
-      "id": "eta-admin-relief-penalties",
-      "landedOn": null,
-      "notes": "Remainder of eta-imports-admin after Steward's split on claim issue #883. Unclaimed.",
-      "scope": "Part IX, Division VIII, Subdivision B (ss. 281-285.1): relief of tax and penalties. Split from eta-imports-admin per Steward's decision on claim issue #883",
-      "status": "unclaimed",
-      "title": "Administration: relief and penalties",
-      "updated": "2026-12-13",
-      "verifications": []
-    },
-    {
-      "act": "Excise Tax Act (E-15)",
-      "claimIssue": null,
-      "claimedOn": null,
-      "dependsOn": [
-        "eta-import-goods"
-      ],
-      "holder": null,
       "id": "eta-admin-records-enforcement",
       "landedOn": null,
       "notes": "Remainder of eta-imports-admin after Steward's split on claim issue #883. Unclaimed.",
@@ -5239,6 +5250,21 @@
             "provisions outside ss. 313-320"
           ],
           "artifact": "verifications/eta-admin-collection-core/claude-fable-5-2-2026-12-15.md"
+        },
+        {
+          "layer": "cross-family-judge",
+          "who": "independent cross-family lawyer judge: OpenAI Codex (GPT-6 Luna)",
+          "date": "2026-12-15",
+          "sourceVersion": "Excise Tax Act (E-15), E-15.xml (English and French), lims:pit-date 2026-10-29, src-data/laws-lois-xml",
+          "scope": "48 of 48 rules, 384 of 384 fields; English and French pass; field-by-field review and Layer 6 adjudication of prior disagreements",
+          "found": "20 non-ok field calls: overrides 3 wrong/1 contestable; kind 2 wrong/3 contestable; actor 1 wrong/4 contestable; statement 1 wrong/1 contestable; conditions 2 wrong/1 missing; defLinks 1 missing. One s. 320(1) local-definition gap call; one unresolved s. 316(8) EN/FR scope escalation. 23 status disagreements with prior Claude run recorded; adjudications in raw artifact.",
+          "notChecked": [
+            "case law",
+            "guidance divergence",
+            "provisions outside the closure",
+            "versions after the pinned date"
+          ],
+          "artifact": "verifications/eta-admin-collection-core/openai-codex-gpt-6-luna-2026-12-15.json"
         }
       ],
       "comparators": "run-flagged",
@@ -5867,6 +5893,21 @@
             "Provisions outside the closure: unencoded BIA sections (e.g. ss. 2, 4, 34, 37, 68, 121, 243-244) and external federal Acts (Income Tax Act, CPP, EI Act, PBSA, WURA, Patent Act)",
             "Versions after the pinned Justice Canada XML date (lims:pit-date 2026-06-20, lims:current-date 2026-06-21)"
           ]
+        },
+        {
+          "layer": "focused-second-reading",
+          "who": "Independent second reader; OpenAI Codex (GPT-6)",
+          "date": "2026-12-15",
+          "sourceVersion": "Justice Canada laws-lois-xml 855cdfc65207a6906c414e09a77d7f93267c5356 (BIA B-3, pit-date 2026-06-20); draft repo richardsondx/lean-canadian-law e193e48b2eeb4963491231c39fad649f38b1af3f",
+          "scope": "Blind field-by-field reading of BIA-101-2 and BIA-101-2.01 against the full English and French text of BIA 101(1), 101(2), 101(2.01), and docs/rule-shape.md; the reader received no drafting notes.",
+          "found": "Final complete-source verdict: 2 rules, 12 fields assessed (kind, actor, statement, conditions, overrides, quote): 12 right, 0 wrong, 0 corrections applied, 0 not sustained. Both rules record the English/French timing and opening-cross-reference divergences; BIA-101-2.01 also records the translated overvaluation wording. Preliminary passes based on an abbreviated excerpt were superseded and are not counted.",
+          "artifact": "verifications/bia-property-exemptions/openai-codex-gpt-6-luna-2026-12-15-bia101-second-reading.md",
+          "notChecked": [
+            "case law",
+            "regulations and external cross-referenced instruments",
+            "provisions outside BIA s. 101(1), (2), and (2.01)",
+            "versions after the pinned source date"
+          ]
         }
       ],
       "dependsOn": [],
@@ -6222,6 +6263,115 @@
       "comparators": "not-applicable",
       "boundary": "not-applicable",
       "properties": "not-applicable"
+    },
+    {
+      "act": "Criminal Code (C-46)",
+      "claimIssue": 1139,
+      "claimedOn": "2026-12-15",
+      "holder": "richardsondx",
+      "id": "cc-special-theft-rules",
+      "landedOn": "2026-12-15",
+      "notes": "21 rules and 6 override edges in CaLaw/Rules/CcSpecialTheftRules.lean, covering ten live sections. Section 329 and subsection 326(2) are repealed. Separate bilingual second reading and the single adjudicated s. 328 accounting T1 flag are recorded in verifications/cc-special-theft-rules/second-reading-2026-12-15.md. Statement hash: stmt-6f9f8b01, from claim issue 1139.",
+      "scope": "Part IX, ss. 323–333 (10 live sections)",
+      "status": "done",
+      "title": "Specialized theft and related offences",
+      "updated": "2026-12-15",
+      "verifications": [],
+      "dependsOn": [
+        "cc-theft-robbery"
+      ],
+      "comparators": "not-applicable",
+      "boundary": "not-applicable",
+      "properties": "not-applicable"
+    },
+    {
+      "act": "Criminal Code (C-46)",
+      "claimIssue": null,
+      "claimedOn": null,
+      "holder": null,
+      "id": "cc-theft-devices-misappropriation",
+      "landedOn": null,
+      "notes": "Proposed subdivision of the Part IX scope approved in #976. See the scope decision on #1139. Section 333.1 remains in cc-theft-robbery.",
+      "scope": "Part IX, ss. 333.11–333.2 and 335–342.2 (12 live sections)",
+      "status": "unclaimed",
+      "title": "Theft devices and misappropriation",
+      "updated": "2026-12-15",
+      "verifications": [],
+      "dependsOn": [
+        "cc-theft-robbery"
+      ]
+    },
+    {
+      "act": "Criminal Code (C-46)",
+      "claimIssue": null,
+      "claimedOn": null,
+      "holder": null,
+      "id": "cc-false-pretences",
+      "landedOn": null,
+      "notes": "Proposed subdivision of the Part IX scope approved in #976. See the scope decision on #1139. Section 333.1 remains in cc-theft-robbery.",
+      "scope": "Part IX, ss. 361–365 (4 live sections)",
+      "status": "unclaimed",
+      "title": "False pretences",
+      "updated": "2026-12-15",
+      "verifications": [],
+      "dependsOn": [
+        "cc-theft-robbery"
+      ]
+    },
+    {
+      "act": "Criminal Code (C-46)",
+      "claimIssue": null,
+      "claimedOn": null,
+      "holder": null,
+      "id": "cc-forgery-documents",
+      "landedOn": null,
+      "notes": "Proposed subdivision of the Part IX scope approved in #976. See the scope decision on #1139. Section 333.1 remains in cc-theft-robbery.",
+      "scope": "Part IX, ss. 366–378 (12 live sections)",
+      "status": "unclaimed",
+      "title": "Forgery and related document offences",
+      "updated": "2026-12-15",
+      "verifications": [],
+      "dependsOn": [
+        "cc-theft-robbery"
+      ]
+    },
+    {
+      "act": "Excise Tax Act (E-15)",
+      "claimIssue": 1136,
+      "claimedOn": "2026-12-15",
+      "dependsOn": [
+        "eta-import-goods"
+      ],
+      "holder": "richardsondx",
+      "id": "eta-admin-relief-direct-penalties",
+      "landedOn": "2026-12-15",
+      "notes": "21 rules, 5 override edges and 3 typed formulas in CaLaw/Rules/EtaAdminReliefDirectPenalties.lean. Accounting found zero unaccounted items. Comparator scan identified three French C1 pattern gaps adjudicated in the separate bilingual reading at verifications/eta-admin-relief-direct-penalties/second-reading-2026-12-15.md. Generated boundary suite passes six cases with one cap-shift gap, addressed by targeted cap-edge cases in the slice. Statement hash: stmt-cb1b0747, from claim issue 1136.",
+      "scope": "Part IX, Division VIII, Subdivision B (ss. 281–285, including decimal sections). First child approved on #1136 under parent #883.",
+      "status": "done",
+      "title": "Administration: relief and direct penalties",
+      "updated": "2026-12-15",
+      "verifications": [],
+      "comparators": "run-with-findings",
+      "boundary": "suite-passing",
+      "properties": "limits-recorded",
+      "propertiesNote": "Exact formula evaluation and reviewed boundary cases. Caller must zero both values of irrelevant section 285 branches and supply correct statutory intermediate amounts. No general property proof is claimed."
+    },
+    {
+      "act": "Excise Tax Act (E-15)",
+      "claimIssue": null,
+      "claimedOn": null,
+      "dependsOn": [
+        "eta-import-goods"
+      ],
+      "holder": null,
+      "id": "eta-admin-penalty-special-regimes",
+      "landedOn": null,
+      "notes": "Unclaimed child of the split approved on #1136. The administrative imports parent #883 remains open.",
+      "scope": "Part IX, Division VIII, Subdivision B (ss. 285.01–285.1). Second child approved on #1136 under parent #883.",
+      "status": "unclaimed",
+      "title": "Administration: special penalty regimes",
+      "updated": "2026-12-15",
+      "verifications": []
     }
   ],
   "claimRule": "To claim a block, open a GitHub issue titled 'Claim: <block-id>' from the block-claim issue template BEFORE starting any encoding, and check first that no open claim issue exists for the same block ID. A claim lapses 30 days after its last update if no pull request has appeared; posting any progress update on the claim issue restarts the 30 days. A lapsed claim is closed and the block returns to unclaimed. The block's landing pull request updates this entry to done (the change takes effect at merge) and closes the claim issue by naming it with 'Closes #N' in the pull request body. Maintainers may set a block to in-review while its pull request is under active review, and mirror fresh claims into this file so the record does not lag the issues.",

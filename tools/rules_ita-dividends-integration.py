@@ -1458,12 +1458,12 @@ DATA += [
     ),
     rule(
         "DIV-184-3", "184", "184(3)", "permission", "corporation",
-        "If a corporation would otherwise owe Part III tax under subsection 184(2) on an excessive election and elects in prescribed manner within 90 days after sending of the notice of assessment, (a) the valid capital dividend portion is deemed a separate dividend at the particular time, (b) any identified part of the excess is deemed a separate dividend immediately after for re-election, (c) the remaining excess is deemed a separate taxable dividend, and (d) shareholders are deemed not to have received the original dividend and instead to have received pro-rata portions of the separate dividends (with Part XIII deemed paid on the election day).",
+        "For an original dividend payable at a particular time, where a corporation would, but for subsection 184(3), be required to pay Part III tax in respect of an excess referred to in subsection (2), and the corporation elects in the prescribed manner on or before the day that is 90 days after the day of sending of the notice of assessment for that tax, the following rules apply: (a) the portion of the original dividend deemed under subsection 83(2), 130.1(4) or 131(1) to be a capital dividend or capital gains dividend, as the case may be, is deemed for the purposes of this Act to be a separate dividend payable at that time; (b) if the corporation identifies in its election any part of the excess, that part is deemed, for the purposes of any election under subsection 83(2), 130.1(4) or 131(1) in respect of that part, and, where the corporation has so elected, for all purposes of the Act, to be a separate dividend payable immediately after; (c) the excess over any portion deemed under paragraph (b) to be a separate dividend for all purposes of the Act is deemed to be a separate taxable dividend payable at that time; and (d) each person who held issued shares of the class in respect of which the original dividend was paid is deemed not to have received any portion of it and to have received, when each separate dividend became payable, the proportion represented by that person's shares of the class at the particular time over the number of the class's shares outstanding at the particular time; for Part XIII, each separate dividend is deemed paid on the election day.",
         "If, in respect of an original dividend payable at a particular time, a corporation would, but for this subsection, be required to pay a tax under this Part in respect of an excess referred to in subsection (2), and the corporation elects in prescribed manner on or before the day that is 90 days after the day of sending of the notice of assessment in respect of the tax that would otherwise be payable under this Part, the following rules apply:",
         conditions=[
             "corporation would, but for subsection 184(3), be required to pay Part III tax in respect of an excess referred to in subsection 184(2) on an original dividend payable at a particular time",
             "corporation elects in prescribed manner on or before the day that is 90 days after the day of sending of the notice of assessment for the Part III tax",
-            "paragraph (b) requires the corporation to identify the part of the excess in its election (and separately elect for all-Act purposes)",
+            "paragraph (b) applies to a part the corporation identifies in its election; that part is separate for all purposes of the Act only where the corporation has so elected in respect of it, otherwise it remains in the paragraph (c) taxable excess",
         ],
         overrides=[
             ov("exception", "184(2)", "would, but for this subsection, be required to pay a tax under this Part", "eliminates Part III tax by recharacterizing excessive CDA election as separate taxable dividend"),
@@ -1762,7 +1762,7 @@ DATA += [
     ),
     rule(
         "DIV-112-2.6-EXEMPT", "112", "112(2.6)", "definition", "the Act",
-        "For subsections 112(2.6) and 112(2.4), 'exempt share' means (a) a prescribed share, (b) a share issued before 5:00 p.m. EST November 27, 1986 (other than issuer-held or pre-committed subscription shares), or (c) a financial-difficulty share in paragraph (e) of 'term preferred share' during its applicable period.",
+        "For subsections 112(2.6) and 112(2.4), 'exempt share' means (a) a prescribed share, (b) a share of the capital stock of a corporation issued before 5:00 p.m. EST November 27, 1986, other than a share held at that time (i) by the issuer or (ii) by any person or partnership where the issuer may become entitled to receive any amount after that time by way of subscription proceeds or contribution of capital with respect to that share pursuant to an agreement made before that time, or (c) a financial-difficulty share in paragraph (e) of 'term preferred share' during its applicable period.",
         "exempt share means (a) a prescribed share,",
         defLinks=["DIV-248-PRESCRIBED", "DIV-248-SHARE", "DIV-248-CORPORATION", "DIV-112-2.6-ISSUER", "DIV-248-PERSON", "DIV-248-DIVIDEND"],
     ),
@@ -1947,7 +1947,7 @@ DATA += [
     ),
     rule(
         "DIV-112-3.32", "112", "112(3.32)", "exemption", "trust",
-        "A qualified taxable dividend designated under s. 104(19) by a trust to a corporate, partnership or trust beneficiary is excluded from paragraph 112(3.2)(b) or (3.3)(b) if the trust establishes it was received by an individual (other than a trust) OR met the <=5% ownership and 365-day holding conditions.",
+        "A qualified dividend that is a taxable dividend received on the share and designated under subsection 104(19) by the trust in respect of a beneficiary that was a corporation, partnership or trust is excluded from paragraph 112(3.2)(b) or (3.3)(b) if the trust establishes that the dividend was received by an individual (other than a trust) OR that (a) it was received when the trust, the beneficiary, and persons with whom the beneficiary was not dealing at arm's length did not own in total more than 5% of the issued shares of any class of the capital stock of the payer corporation, and (b) it was received on a share that the trust owned throughout the 365-day period ending immediately before the disposition.",
         "A qualified dividend that is a taxable dividend received on the share and that is designated under subsection 104(19) by the trust in respect of a beneficiary that was a corporation, partnership or trust, shall not be included under paragraph (3.2)(b) or (3.3)(b) if the trust establishes",
         conditions=[
             "dividend is a qualified taxable dividend received on the share and designated under subsection 104(19) by the trust in respect of a corporate, partnership, or trust beneficiary",
@@ -1976,7 +1976,7 @@ DATA += [
     ),
     rule(
         "DIV-112-4.01", "112", "112(4.01)", "exemption", "taxpayer disposing of non-capital-property share",
-        "A qualified dividend is excluded from paragraph 112(4)(a), (b) or (c) if the taxpayer establishes <=5% aggregate ownership when received and continuous 365-day ownership ending immediately before disposition.",
+        "A qualified dividend is not included in the total determined under paragraph 112(4)(a), (b) or (c) if the taxpayer establishes that (a) it was received when the taxpayer and persons with whom the taxpayer was not dealing at arm's length did not own in total more than 5% of the issued shares of any class of the capital stock of the payer corporation, and (b) it was received on a share that the taxpayer owned throughout the 365-day period ending immediately before the disposition.",
         "A qualified dividend shall not be included in the total determined under paragraph (4)(a), (b) or (c) if the taxpayer establishes that",
         conditions=[
             "dividend is a qualified dividend (within subsection 112(6))",
@@ -2000,7 +2000,7 @@ DATA += [
     ),
     rule(
         "DIV-112-4.11", "112", "112(4.11)", "exemption", "shareholder holding shares as inventory",
-        "A qualified dividend is excluded from paragraph 112(4.1)(a), (b) or (c) if the shareholder establishes <=5% aggregate ownership when received and continuous 365-day holding ending at the valuation time.",
+        "A qualified dividend is not included in the total determined under paragraph 112(4.1)(a), (b) or (c) if the shareholder establishes that (a) it was received while the shareholder and persons with whom the shareholder was not dealing at arm's length did not hold in total more than 5% of the issued shares of any class of the capital stock of the payer corporation, and (b) it was received on a share that the shareholder held throughout the 365-day period ending at the time referred to in subsection 112(4.1).",
         "A qualified dividend shall not be included in the total determined under paragraph (4.1)(a), (b) or (c) if the shareholder establishes that",
         conditions=[
             "dividend is a qualified dividend (within subsection 112(6))",

@@ -1,6 +1,8 @@
 import CaLaw.Semantics.Amounts
 import CaLaw.Semantics.Conditions
 import CaLaw.Semantics.Tax
+import CaLaw.Semantics.CwbAdvances
+import CaLaw.Semantics.CwbCoordination
 import CaLaw.Semantics.Benefits
 import CaLaw.Semantics.Criminal
 

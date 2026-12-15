@@ -1271,7 +1271,7 @@ where inconsistent. Check: read the statutory qualifier and note together
 with the direction assigned to the edge kind. Ensure an `exception` target
 names the inconsistent portion to which the exception applies.
 
-### 82. Two deontic modalities (discretionary power and mandatory duty) bundled into one rule
+### 91. Two deontic modalities (discretionary power and mandatory duty) bundled into one rule
 
 A single rule bundles two distinct operative statements with
 different deontic modalities—such as a discretionary `"may"`
@@ -1386,6 +1386,73 @@ its own rule kind, quote the complete language for each, and carry any
 actual-payment limit into the permission's conditions. The second reading
 checks the rule kinds and scopes against the statutory verbs and limits.
 
+### 82. A percentage threshold loses its statutory denominator and aggregation group
+
+A prose rule compresses a percentage test to an unqualified ownership
+percentage, dropping both the statutory unit to which the ceiling applies and
+the persons whose ownership must be aggregated. Instance: Income Tax Act
+ss. 112(3.32)(a), 112(4.01)(a), and 112(4.11)(a), `DIV-112-3.32`,
+`DIV-112-4.01`, and `DIV-112-4.11` (Finding #230): each statement reduced the
+test to `<=5% ownership` or `<=5% aggregate ownership`, omitting the shares
+“of any class” and persons not dealing at arm's length (including the trust
+and beneficiary group in s. 112(3.32)). Check: for every statutory percentage
+threshold in a prose rule, compare the complete denominator and aggregation
+group in both official languages with the statement and conditions; preserve
+the share class, relevant persons, and timing of measurement. No complete
+mechanical form.
+
+### 83. Distinct land tests merged across limbs of a statutory definition
+
+When a definition assigns separate tests to land, common areas, or
+appurtenances in different subparagraphs, a compressed rule can merge
+them and lose a proportion, attribution limit, or limb-specific
+reasonable-necessity condition. Instance: Excise Tax Act s. 123(1),
+“residential complex” (Finding #212; draft fix #218): paragraph (a)(i)
+applies a reasonable-necessity test to common areas, appurtenances,
+and contiguous land, while (a)(ii) includes a proportion of subjacent
+land; paragraph (c)(i) and (ii) then prescribe different additions
+and conditions for buildings and premises. Check every parallel limb
+against the English and French text independently, preserving its
+object, measure, and qualifier. No complete mechanical check; a
+second reading compares each limb and its links to the official
+bilingual XML.
+### 84. A second actor's application is conflated with the first application
+
+A provision names one party's application to authorize a proceeding and
+then separately makes a later remedy available on another party's
+application, subject to the decision-maker's discretion. The encoding
+carries only the first application as the condition for both steps and
+omits the second actor's application or the separate discretionary
+standard. Instance: Bankruptcy and Insolvency Act s. 85(3),
+`BIA-85-3` (Finding #210): the trustee's application for authority to
+commence an action under s. 85(2) was the only recorded condition, while
+the partner's `"on his application"` / `"à sa demande"` and the court's
+`"if it thinks fit"` / `"s’il l’estime utile"` limits on a share of the
+action's proceeds were absent. Check: where a provision refers to more
+than one application, identify the applicant and remedy attached to each;
+record each distinct application in the conditions for its own remedy,
+and preserve discretionary language in the statement. Compare the
+complete operative text in both official languages; a quote limited to an
+earlier notice or authorization clause does not validate a later remedy.
+
+### 88. Election-dependent dividend recharacterization compressed
+
+Where a provision gives an identified amount one treatment for purposes
+of a further election and a different treatment for all purposes of the
+Act only on an additional election, a compressed rule can omit that
+distinction and the amount that remains taxable if the additional
+election is not made. Instance: Income Tax Act s. 184(3), `DIV-184-3`
+(Finding #204): paragraph (b)'s election-purpose deeming and conditional
+all-Act deeming were compressed to a generic separate-dividend treatment,
+and paragraph (c)'s taxable excess was stated only as the “remaining
+excess.” Check paragraphs (a), (b), and (c) independently against the
+official bilingual text; preserve the original-dividend trigger and
+election deadline, the identified-part requirement, the conditional
+all-Act treatment and its effect on paragraph (c), and paragraph (d)'s
+recipient class and pro-rata share measure. No complete mechanical form;
+the second reading compares each operative limb against both official
+language texts.
+
 ### Bilingual flags from historical repeal notices
 
 H-5.8 retains six section-level repeal notices in English. French records
@@ -1393,3 +1460,62 @@ the repeal at Part III.1. Inspect direct instrument repeal elements before
 relying on the root in-force attribute. Preserve the raw labels in
 results/historical-differences.csv. Escalate conflicting language status.
 See [the source protocol](law-sources.md).
+
+### 85. Schedule provisions omitted from section lookup
+
+Schedule and Part provisions encoded outside `<Section>` elements
+were absent from the accounting tools' section index. Instance:
+Excise Tax Act Schedule VIII and Schedule IX Parts I to IX in
+`eta-charging-place-of-supply` (finding #214); 10 labels covering
+44 rules failed lookup in both languages. Check: schedule headings
+and their grouped provisions are indexed by the slice's canonical
+`Sch.` labels, and packet selection includes their XML structure.
+
+### 86. Clause-specific triggers and subject-matter limits flattened
+
+A rule combines several statutory grounds but drops a trigger or scope
+limiter attached to only one ground, broadening when the consequence
+applies. Instance: Bankruptcy and Insolvency Act s. 176(2)
+(`BIA-176-2`, Finding #470): the pre-fix conditions omitted attendance
+“when required to do so” and the limit to questions about earnings,
+income, after-acquired property or dealings; its statement also dropped
+the subsection 176(1) link and those limits. Check: for provisions with
+coordinated grounds, compare each ground clause-by-clause against both
+official language texts, retaining local triggers, cross-references, and
+subject-matter limits in the statement and conditions.
+
+### 87. Non-arm's-length payer narrowed to a related person
+
+A rule paraphrase replaced a payer class based on factual
+non-arm's-length dealing with the narrower related-person
+class, excluding unrelated persons who do not deal at arm's
+length with the taxpayer. Instance: Income Tax Act
+s. 6(1)(e)(ii), rule ITA-6-1E. Check: compare the payer class
+in every operative limb and its structured conditions against
+both official language texts; do not substitute a narrower
+defined related-person class.
+
+### 89. Operative limits compressed out of a statutory definition
+
+A shorthand summary retained the broad category but dropped the conditions
+that define its boundary. Instance: Income Tax Act s. 112(2.6),
+`DIV-112-2.6-EXEMPT`, reduced paragraph (b)'s exception to “issuer-held or
+pre-committed subscription shares,” omitting that the holding is tested
+“at that time,” the holder and agreement conditions, and the alternative
+“contribution of capital” route. Check: compare each conjunct, temporal
+qualifier, holder class, and alternative in the source definition with the
+rule statement; verify the rule against both official language texts.
+
+### 90. A judicial liability rule omits a transaction gate cross-referenced to another subsection
+
+A judicial liability provision paraphrases its operative test but omits a
+transaction threshold incorporated by an opening cross-reference to another
+subsection, leaving the liable transaction class and its timing outside both
+`statement` and `conditions`. Instance: Bankruptcy and Insolvency Act
+s. 101(2) and s. 101(2.01), `BIA-101-2` and `BIA-101-2.01` (Finding #209,
+fixed in PR #215), whose English opening condition, “If a transaction
+referred to in subsection (1) has occurred,” imports the bankrupt-corporation,
+lookback-window, transaction-type, and recipient requirements in s. 101(1).
+Check: trace each opening cross-reference in a judicial liability rule to its
+source provision and carry all transaction-class and timing requirements
+into its `statement` and `conditions`; inspect both official languages.

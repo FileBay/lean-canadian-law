@@ -1,17 +1,11 @@
 # Semantic CI
 
-Run `lake build CaLaw CaLawSemantics` with the pinned toolchain. Use
-Semantica at 8b25b04ff58705045480408d93278ff66557d966 in a fresh checkout,
-then run `semantica check --changed --project . --json > semantica-check.json`
-and `python3 tools/semantic_ci_verdict.py`. Both commands must succeed.
+[The merged pilot run](https://github.com/richardsondx/lean-canadian-law/actions/runs/49599671782)
+verified six bindings, including the original three. The expansion adds
+family arithmetic, indexation with the floor, and the effect of section
+222(6) on each raw finding. All nine require explicit fresh verdicts for
+coverage publication. An operational error and a refutation both fail CI.
 
-The original denominator remains three pilot targets. CI requires a separate
-VERIFIED outcome for Canada Workers Benefit single-branch arithmetic, Old
-Age Security's floor and the raw homicide predicate. Three further mandatory
-Route C checks cover causal findings, culpable pathways and the combined
-section 222 outcome. See [scope and examples](cc-homicide-causation.md).
-
-Missing, duplicate, malformed or non-verified results fail. REFUTED is
-reported separately from operational failures. The policy test checks the
-required IDs against the binding registry and exercises each failure mode.
-The workflow uploads the machine-readable results even on failure.
+See the [replay instructions](../README.md), [coverage by Act and block](../coverage.md)
+and [homicide scope](cc-homicide-causation.md). Historical pilot reports
+use the earlier three-target denominator.
