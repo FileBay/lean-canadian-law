@@ -4785,6 +4785,13 @@
    },
    {
     "kind": "deeming",
+    "target": "amount of the original dividend",
+    "words": "the amount of the original dividend paid by the corporation is deemed to be the amount, if any, by which",
+    "note": "paragraph (a) deems the original dividend amount to the excess after subtracting the election amount, capped at the excessive eligible dividend designation",
+    "targetEncoded": false
+   },
+   {
+    "kind": "deeming",
     "target": "89(1)",
     "words": "is deemed to be a separate taxable dividend (other than an eligible dividend) that was paid by the corporation immediately before the particular time;",
     "note": "recharacterizes claimed excess as ordinary non-eligible taxable dividend",
