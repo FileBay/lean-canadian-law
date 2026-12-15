@@ -35,15 +35,16 @@ Golden expectations, fixed from the statute before the draft:
    notwithstanding edge, and no override edge in the block is
    marked encoded (both targets are the Act at large).
 6. s. 153.2(1) and (2) are powers of the Commission; the
-   block holds 11 rules in total.
+   original drafting run expected 11 rules.
 
 Design Plan v2: neither Part states an arithmetic formula
 the Expr type can carry: the numbers in ss. 153 and 153.2
 are sitting-day deadlines, a signature count and a debate
-length, carried in amounts. Every rule is prose, kept as
-marked debt beside the rules; no typed Cond is claimed, so
-this block lands at stage prose-encoded and a lift is a
-separate Lift claim. The regulations the two powers
+length, carried in amounts. Lift #1197 types the four
+rule-level gates in FISHING_CONDS. Substantive limits and
+parliamentary procedure remain in the existing prose and are
+accounted for by rule in the lift's second-reading report.
+The regulations the two powers
 authorize are a named gap, as are s. 69(2) (Part III) and
 the provincial laws and agreements s. 153.2 works from.
 
@@ -352,6 +353,19 @@ COMBOS = [
     ("EIA-153.2-1", "any other provisions of this Act", "notwithstanding"),
 ]
 
+# Lift claim #1197. Drafter: OpenAI Codex (GPT-6).
+# Reader: a separate OpenAI Codex (GPT-6) run, same-family second reading.
+FISHING_CONDS = {
+    "EIA-153-1": ["governorInCouncilApproved"],
+    "EIA-153-6-SPEAKER": ["repealDebateEnded"],
+    "EIA-153.2-1": [
+        "canadaAgreedWithProvinceOnLaw",
+        "provincialLawReducesOrEliminatesBenefitsUnder69_2",
+        "governorInCouncilApproved",
+    ],
+    "EIA-153.2-2": ["regulationsMadeUnder153_2_1"],
+}
+
 GOLDEN = [
     ("golden_fp1_tabling_three_sitting_days",
      '(rule_EIA_153_3.kind == .duty && rule_EIA_153_3.actor == "the Minister" && '
@@ -466,7 +480,13 @@ def render(rules, labels, definition_ids, combos, path):
             f"({lean_str(a[0])}, ⟨{a[1]}, {a[2]}⟩)" for a in r["amounts"])
         lines.append(f"    amounts := [{amts}],")
         links = ", ".join(lean_str(x) for x in r["defLinks"])
-        lines.append(f"    defLinks := [{links}] }}")
+        facts = r.get("eiFishingCond")
+        if facts:
+            lines.append(f"    defLinks := [{links}],")
+            atoms = ", ".join(f".{fact}" for fact in facts)
+            lines.append(f"    eiFishingCond := some {{ allOf := [{atoms}] }} }}")
+        else:
+            lines.append(f"    defLinks := [{links}] }}")
         lines.append("")
     lines.append(f"def rules : List Rule := [{', '.join(names)}]")
     lines.append("")
@@ -489,6 +509,23 @@ def render(rules, labels, definition_ids, combos, path):
     lines.append("")
     for name, stmt in INTERACTIONS:
         lines.append(f"theorem {name} : {stmt} := by decide")
+    lines += [
+        "",
+        "theorem all_explicit_conditions_lifted :",
+        "    rules.all (fun r => r.conditions.isEmpty == r.eiFishingCond.isNone) = true := by decide",
+    ]
+    for rid, facts in FISHING_CONDS.items():
+        name = lean_name(rid)
+        cases = [("all", facts, "true")]
+        for missing in facts:
+            present = [fact for fact in facts if fact != missing]
+            cases.append((f"without_{missing}", present, "false"))
+        for suffix, present, expected in cases:
+            atoms = ", ".join(f".{fact}" for fact in present)
+            lines.append(
+                f"theorem {name}_{suffix} : "
+                f"evalRuleEiFishingCond {name} [{atoms}] = {expected} := by decide"
+            )
     lines += ["", f"end {NAMESPACE}", ""]
     with open(path, "w", encoding="utf-8") as f:
         f.write("\n".join(lines))
@@ -501,6 +538,12 @@ def main():
     labels = [s["label"] for s in inst["sections"] if s["ctx"] == "body"]
     texts = section_texts(os.path.join(XML_DIR, inst["file"]))
     rules = DATA
+    conditional_ids = {r["id"] for r in rules if r["conditions"]}
+    if conditional_ids != FISHING_CONDS.keys():
+        raise ValueError("The typed condition map must cover every explicit conditional rule")
+    for r in rules:
+        if r["id"] in FISHING_CONDS:
+            r["eiFishingCond"] = FISHING_CONDS[r["id"]]
     failures = []
     ids = [r["id"] for r in rules]
     if len(ids) != len(set(ids)):

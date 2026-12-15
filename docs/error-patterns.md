@@ -1011,6 +1011,19 @@ named in the deeming provision's scope with the rule's override
 targets; the second reader checks this against the statutory text.
 
 
+## Statutory rate versions
+
+### 78. A formula retains a threshold from the previous statutory version
+
+A statutory amendment can change a branch selector and the constants in
+the resulting formulas while leaving the provision numbers intact.
+Finding #1194 affected the first three insufficient-rate cases in Canada
+Pension Plan s. 113.1(11.07)–(11.09). Check quotes, conditions, amounts,
+formula literals and property statements against the same pinned
+consolidation. Include an input whose selected branch changes between
+the old and new thresholds. Check separately dated schedules in their own
+effective-date scope.
+
 ## Statutory quote scope
 
 ### 63. A neighboring subsection masks a mismatched override quote
@@ -1216,6 +1229,8 @@ complete parent chapeau and branch in both official languages; record
 inherited time limits, status tests, and election carve-outs in the
 conditions. No complete mechanical form.
 
+
+
 ### 73. A paired deeming edge omits the shared operation
 
 A single deeming clause with branch-specific target comparators was split into
@@ -1258,7 +1273,59 @@ where inconsistent. Check: read the statutory qualifier and note together
 with the direction assigned to the edge kind. Ensure an `exception` target
 names the inconsistent portion to which the exception applies.
 
-### 76. Conditional statutory fallback collapsed into an unconditional paraphrase
+### 76. A shared bilingual phrase is omitted while an extra-language limb is retained
+
+A rule silently follows only the extra limb in one language and loses a phrase
+that both official texts share, without recording the express-text divergence.
+Instance: Excise Tax Act s. 171.1(1)(a), `ITC-171.1-1` (Finding #325): the
+English text covers things done “in the course of that business or in
+connection with it,” while French says “dans le cadre de cette entreprise.”
+The published rule retained only “in connection with it,” omitting the shared
+course-of-business phrase and leaving the extra English wording unmarked. Check:
+compare each operative phrase in both official-language texts; preserve shared
+meaning in the rule and explicitly record any additional or absent limb in the
+statement and affected edge note. No complete mechanical form.
+
+### 77. Temporal scope and valuation time omitted from an attribution rule
+
+A rule attributes income or loss under a statutory ratio but omits both
+the period limitation on the income or loss and the time at which the
+property value is measured. Instance: Income Tax Act s. 74.1(3)
+(`ITA-74.1-3`, Finding #567), where the encoded proportion omitted income
+or loss "derived after that time" / « dérivé après ce moment » and described
+FMV without the statutory "at that time" / « à ce moment » anchor. Applying
+the ratio to income earned before the property was used can overstate
+attribution, and valuing at another time can change the ratio. Check: no
+complete mechanical form; the second reading compares both the income
+period and valuation time in the statement and structured conditions
+against the official English and French text of the provision.
+
+### 79. Condition subject swapped while the rule quote stops short of the paragraph
+
+A multi-paragraph rule's `statement` and `conditions` paraphrase
+a later paragraph by substituting a different limb from a
+cross-referenced provision as the grammatical subject of the test,
+while the rule's `quote` stops at an earlier paragraph so the
+verbatim substring checker never reads the swapped paragraph.
+Instance: Income Tax Act s. 127.1(2.3)(b) (`ITA-127.1-2-3` in
+`ita-sred`, Finding #186, fixed in PR #194): `statement` and
+`conditions[1]` tested whether `"the cross-shareholding described
+in subsection (2.2)"` (common shareholders, the first limb of
+s. 127.1(2.2)) was for the purpose of satisfying subsection (2.2)
+or 127(10.22), instead of `"the existence of one or more
+shareholders of the particular corporation who is not a
+shareholder of the other corporation"` or vice versa (`"le fait
+qu’il existe un ou plusieurs actionnaires de la société donnée
+qui ne sont pas actionnaires de l’autre société, ou inversement"`),
+while `quote` ended at paragraph `(a)`. Check: extend `quote` across
+every paragraph that the rule's `statement` and `conditions`
+restate (where operative text is contiguous without an intervening
+marginal note) so the verbatim check covers the full span, and on
+second reading verify the grammatical subject of every purpose or
+satisfaction test in `statement` and `conditions` against both
+official texts and any gated sibling rule (`ITA-127.1-2-2`).
+
+### 80. Conditional statutory fallback collapsed into an unconditional paraphrase
 
 A `statement` drops the statutory trigger condition for a fallback
 rule and substitutes an invented business-day or administrative
