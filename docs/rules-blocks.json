@@ -3272,20 +3272,39 @@
     },
     {
       "act": "Employment Insurance Act (E-5.6)",
-      "claimIssue": null,
-      "claimedOn": null,
-      "holder": null,
+      "claimIssue": 1131,
+      "claimedOn": "2026-12-15",
+      "holder": "richardsondx",
       "id": "ei-admin-reconsideration",
       "landedOn": null,
-      "notes": "Roadmap: Employment Insurance 5. Split from ei-admin-repayment (Part VI ss. 111-143 and Part VII ss. 144-152) per Steward's decision on claim issue #1023 (docs/block-sizing.md; the same split was approved on the earlier claim #163): ei-benefit-repayment (Part VII), ei-admin-reconsideration (ss. 111 to 125) and ei-admin-enforcement (ss. 126 to 143). Remainder sub-block, registered unclaimed by the pull request that landed ei-benefit-repayment. 8 live sections, about 30 rules (claim #163 estimate). Statement hash on record: stmt-55cbac08 (the ei-admin-repayment hash, claim issue #1023).",
+      "notes": "32 rules, 9 override edges (4 resolved and 5 unencoded), 30 prose conditions. All eight live main-body sections are covered. Sections 116 to 123 and s. 125(15) are repealed. The accounting scan sees s. 125(1)'s deeming phrase in both the authorization and deeming records; the latter carries the edge. The prescribed procedure, external laws and s. 36 disentitlement are external inputs. In s. 125(16), English names fines, penalties, interest and repayment of benefit overpayments, and French names contributions. Both formulations are recorded and the divergence is unresolved. Statement hash: stmt-4718e36e, from claim issue 1131.",
       "scope": "Part VI, ss. 111 to 125 (live: s. 111 rescission or amendment of decisions, ss. 112 and 112.1 reconsideration by the Commission, s. 113 appeal, s. 114 payment of benefit pending appeal, s. 115 regulations, s. 124 investigation, s. 125 information or complaint; ss. 116 to 123 repealed)",
-      "status": "unclaimed",
+      "status": "done",
       "title": "Administration: rescission, reconsideration and appeals",
-      "updated": "2026-12-13",
-      "verifications": [],
+      "updated": "2026-12-15",
+      "verifications": [
+        {
+          "layer": "cross-family-judge",
+          "who": "Moonshot AI Kimi K3 via Ollama",
+          "date": "2026-12-15",
+          "sourceVersion": "Justice Canada E-5.6, bilingual XML snapshot 37bd482",
+          "scope": "32 rules; field coverage and corrected-record recheck",
+          "found": "Clarified investigation, certificates and challenge rights; preserved the unresolved bilingual remittance scope in s. 125(16).",
+          "artifact": "Independent bilingual review in the landing PR",
+          "notChecked": [
+            "case law",
+            "later amendments",
+            "external Acts and regulations beyond packet references"
+          ],
+          "bilingual": true
+        }
+      ],
       "dependsOn": [
         "ei-regular-benefits"
-      ]
+      ],
+      "boundary": "not-applicable",
+      "properties": "not-applicable",
+      "comparators": "not-applicable"
     },
     {
       "act": "Employment Insurance Act (E-5.6)",

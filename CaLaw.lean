@@ -78,6 +78,7 @@ import CaLaw.Rules.EiSpecialBenefitsProperties
 import CaLaw.Rules.EiSelfEmployedBenefits
 import CaLaw.Rules.EiSelfEmployedBenefitsProperties
 import CaLaw.Rules.EiFishingProvincialPlans
+import CaLaw.Rules.EiAdminReconsideration
 import CaLaw.Rules.CppRetirement
 import CaLaw.Rules.CppRetirementProperties
 import CaLaw.Rules.International
