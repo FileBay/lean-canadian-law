@@ -77,6 +77,7 @@ import CaLaw.Rules.EiSpecialBenefits
 import CaLaw.Rules.EiSpecialBenefitsProperties
 import CaLaw.Rules.EiSelfEmployedBenefits
 import CaLaw.Rules.EiSelfEmployedBenefitsProperties
+import CaLaw.Rules.EiFishingProvincialPlans
 import CaLaw.Rules.CppRetirement
 import CaLaw.Rules.CppRetirementProperties
 import CaLaw.Rules.International
@@ -92,6 +93,7 @@ import CaLaw.Rules.PartnershipsTrusts
 import CaLaw.Rules.PartnershipsTrustsProperties
 import CaLaw.Rules.HomicideCausation
 import CaLaw.Rules.PartiesDefences
+import CaLaw.Rules.SentencingPrinciples
 import CaLaw.Rules.FoundationsGeneral
 import CaLaw.Rules.MurderManslaughter
 import CaLaw.Rules.OasPensionEligibilityAmount
