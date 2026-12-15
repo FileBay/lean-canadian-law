@@ -976,7 +976,31 @@ the subsections in the stated range and compare them with encoded
 provisions and override targets; each encoded provision in range needs
 the corresponding edge.
 
-### 53. Condition subject swapped while the rule quote stops short of the paragraph
+### 53. Negated exceed phrases classified as excess bases
+
+The comparator matched `exceed $A` inside negated ceiling phrases and
+classified a cap as an excess-base rule. Instance: Income Tax Act
+ss. 118.2(2)(b.1) and 118.2(2)(l.5) say expenses "do not exceed"
+$10,000 and "does not exceed" $2,000; Employment Insurance Act
+ss. 96(8.9), (8.93), and (8.96) say refunds "shall not exceed"
+$1,000 (Finding #190, fixed in PR #198). Check: comparator accounting
+must recognize `not (to )? exceed $A` as a cap and exclude the same
+negated phrase from the `excess-base` match, while preserving positive
+"exceed" matches.
+
+### 54. Composite chapeau edge omitted for a named external target
+
+An override phrase names several targets, but the rule records edges only
+for some of them because one target is outside the encoded block. Instance:
+Income Tax Act s. 112(2.4) bars deductions under ss. 112(1), 112(2), and
+138(6), but `DIV-112-2.4` omitted the `.exception` edge to 138(6) (Finding
+#202, fixed in PR #203). Check: enumerate every provision named by a
+composite exception or override phrase and record an edge for each target;
+mark targets outside the slice `targetEncoded := false`.
+
+
+
+### 55. Condition subject swapped while the rule quote stops short of the paragraph
 
 A multi-paragraph rule's `statement` and `conditions` paraphrase
 a later paragraph by substituting a different limb from a

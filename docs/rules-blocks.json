@@ -1675,6 +1675,21 @@
             "provisions outside the closure",
             "versions after the pinned date (lims:pit-date 2026-07-18)"
           ]
+        },
+        {
+          "layer": "cross-family-judge",
+          "who": "lawyer agent, independent cross-family judge, OpenAI Codex",
+          "date": "2026-12-14",
+          "sourceVersion": "Criminal Code (C-46), Justice Canada EN/FR XML, lims:pit-date 2026-07-18, lims:current-date 2026-07-21, laws-lois-xml snapshot 855cdfc65207a6906c414e09a77d7f93267c5356",
+          "scope": "43 of 43 rules, 344 of 344 fields (kind, actor, statement, conditions, amounts, formula, overrides, defLinks), bilingual EN/FR pass; statement hash stmt-cca79138, claim issue #960; drafter family recorded on main as Muse Spark (Meta family), different from this reviewer",
+          "found": "19 missing, 4 wrong, 3 contestable fields. Conditions missing x14; overrides missing x1, wrong x2, contestable x1; statement wrong x1, contestable x2; kind wrong x1; defLinks missing x4. Layer 6 resolved CC-6-3 shared meaning to include federal regulations; CC-12 operative effects require separate records; CC-4-5 has no permitted override target; CC-4-8 has no permitted forGreaterCertainty target. Contestable points remain on CC-2.3-2(f), CC-16-1 wrong/mauvais, and CC-17 self-target exception edge. Golden, counts, rule checker and full lake build pass; no accounting variables or typed formulas. No rules modified.",
+          "artifact": "verifications/cc-foundations-general/openai-codex-2026-12-14.json and verifications/cc-foundations-general/openai-codex-2026-12-14.md",
+          "notChecked": [
+            "case law",
+            "guidance divergence",
+            "provisions outside the closure",
+            "versions after the pinned date (lims:pit-date 2026-07-18)"
+          ]
         }
       ],
       "dependsOn": [
@@ -2461,6 +2476,21 @@
             "provisions outside the closure",
             "versions after the pinned date"
           ]
+        },
+        {
+          "layer": "cross-family-judge",
+          "who": "independent lawyer agent, OpenAI Codex (GPT-6 Luna runner); cross-family from the Google Gemini drafter recorded in the main registry",
+          "date": "2026-12-14",
+          "sourceVersion": "Criminal Code (C-46), Justice Canada XML, lims:pit-date 2026-07-18, English and French",
+          "scope": "All 61 rules, 549 field verdicts (kind, actor, statement, conditions, amounts, formula, overrides, defLinks, quote); bilingual EN/FR pass.",
+          "found": "2 wrong (CC-320-7.overrides; CC-320.1-4.overrides); 7 contestable (CC-319-6.overrides, CC-319-7-PUB.statement, CC-320.1-8.overrides, CC-320.1001-5-a/b/c.amounts, CC-320.101.overrides); 0 missing; 540 ok. Layer 6 adjudicated CC-320-7 target scope and CC-320.1-8 incorporation by reference (schema gap).",
+          "artifact": "verifications/cc-hate-conversion-therapy/openai-codex-gpt-6-luna-2026-12-14.json and verifications/cc-hate-conversion-therapy/openai-codex-gpt-6-luna-2026-12-14.md",
+          "notChecked": [
+            "case law",
+            "guidance divergence",
+            "provisions outside the closure",
+            "versions after the pinned date"
+          ]
         }
       ],
       "dependsOn": [
@@ -2721,6 +2751,21 @@
             "provisions outside the closure",
             "versions after the pinned date (lims:pit-date 2026-06-18)"
           ]
+        },
+        {
+          "layer": "cross-family-judge",
+          "who": "lawyer agent, independent verification run: OpenAI Codex (gpt-6-luna). The main-branch registry identifies the prior second reading as Anthropic Claude / Muse Spark, the drafter family; this run is cross-family.",
+          "date": "2026-12-14",
+          "sourceVersion": "Employment Insurance Act (E-5.6), Justice Canada XML snapshot 855cdfc (lims:pit-date 2026-06-18; lims:current-date 2026-06-21), English and French",
+          "scope": "173 of 173 rules and 1,384 of 1,384 fields (kind, actor, statement, conditions, amounts, formula, overrides, defLinks); bilingual pass on all 173 rules.",
+          "found": "Field verdicts: 1,284 ok, 53 wrong, 43 missing, 4 contestable. By field: kind 8 wrong; actor 8 wrong/2 contestable; statement 11 wrong/1 contestable; conditions 21 wrong/40 missing/1 contestable; amounts 1 wrong; formula 1 wrong/3 missing; overrides 3 wrong; defLinks none. EN/FR: 165 agree, 2 divergences adjudicated as shared meaning, 6 unresolved contestable divergences. Two passive actor calls remain contestable. Independent field adjudication found §152.27(1) combines penalty liability and a Ministerial power, and §152.3(1) combines permissive and mandatory refund norms; these are findings for separate rules in a fixes PR. Eight bilingual escalations and four field questions received independent adjudication. 221 field-level verdict differences from the 2026-12-13 Google Gemini 4 Neon cross-family run; full comparison is in the raw artifact. No rules were modified.",
+          "artifact": "verifications/ei-self-employed-benefits/openai-codex-gpt-6-luna-2026-12-14.json; verifications/ei-self-employed-benefits/openai-codex-gpt-6-luna-2026-12-14.md",
+          "notChecked": [
+            "case law",
+            "guidance divergence",
+            "provisions outside the closure",
+            "versions after the pinned date"
+          ]
         }
       ]
     },
@@ -2849,6 +2894,24 @@
             "provisions outside the closure",
             "versions after the pinned date (lims:pit-date 2026-06-18)"
           ]
+        },
+        {
+          "layer": "cross-family-judge",
+          "who": "independent cross-family lawyer agent, OpenAI Codex (GPT-6)",
+          "date": "2026-12-14",
+          "sourceVersion": "Employment Insurance Act (E-5.6), English and French Justice Canada XML snapshot 855cdfc6; lims:pit-date 2026-06-18, lims:current-date 2026-06-21",
+          "scope": "22 of 22 rules, 176 of 176 fields (kind, actor, statement, conditions, amounts, formula, overrides, defLinks); bilingual review against §§144–152 and packet, Layer 0–2 checks run; full lake build CaLaw succeeded (127 jobs), targeted slice and boundary Lean checks succeeded; no CBCA or provincial Securities Acts intersection identified",
+          "statementHash": "stmt-55cbac08 (verified in main registry notes; the live block brief states stmt-5d123c67)",
+          "found": "165 ok, 6 wrong, 1 missing, 4 contestable. Wrong: EIA-145-2 defLinks (145(3) counting rule is not a definition), EIA-145-4-A and EIA-145-4-B kind/actor (mandatory repayment deadlines encoded as definitions with actor the Act), and EIA-146-B actor (alternate filers omitted). Missing: EIA-145-3 exception edge to s.145(2). Contestable: EIA-145-1 conditions (inline excluded-benefit carve-out), EIA-145-2 actor, EIA-149 excluded-ITA-provision exception edges, and EIA-150 mixed debt-status/recovery kind. No rule changes made.",
+          "artifact": "verifications/ei-benefit-repayment/openai-codex-2026-12-14.json and verifications/ei-benefit-repayment/openai-codex-2026-12-14-packets.json",
+          "notChecked": [
+            "French version: all provisions compared bilingually; no independent French-only interpretation beyond shared-meaning comparison.",
+            "case law: not checked; no case extracts in packet.",
+            "guidance divergence: no administrative guidance consulted.",
+            "provisions outside the closure: ITA and other EIA provisions in the gap calls were not independently packeted or interpreted.",
+            "versions after the pinned date: not checked (2026-06-18)."
+          ],
+          "disagreementsWithPriorRun": "No substantive disagreement with Google Gemini 4 Neon cross-family run (2026-12-13); independently reached the same field-level findings."
         }
       ],
       "dependsOn": [
@@ -3321,6 +3384,21 @@
             "Case law and Social Security Tribunal decisions on \"reasonable inquiries\", decision-making responsibility, and conjugal cohabitation",
             "Provisions outside the closure: s. 42(1)-(2) definitions, s. 44(1)(d) entitlement, s. 55.1 credit splitting, s. 62 payment limit, and repealed s. 2(1) spouse definition",
             "Versions after the pinned Justice Canada XML date (lims:pit-date 2024-12-17, lims:current-date 2026-10-19)"
+          ]
+        },
+        {
+          "layer": "cross-family-judge",
+          "who": "independent cross-family lawyer agent, OpenAI Codex (GPT-6)",
+          "date": "2026-12-14",
+          "sourceVersion": "Canada Pension Plan (C-8), Justice Canada XML (lims:pit-date 2024-12-17, lims:current-date 2026-10-19), English and French",
+          "scope": "19 of 19 rules, 152 of 152 fields (kind, actor, statement, conditions, amounts, formula, overrides, defLinks), English/French shared-meaning pass (19/19); anchor-checked contestable calls",
+          "found": "148 ok, 0 wrong, 0 missing, 4 contestable fields in 2 rules: kind and overrides for CPP-75-2-A/B (rebuttable presumption classification and whether it requires deeming edges). No edits to rule encodings. Disagrees with prior amounts contestables on CPP-72-A, CPP-72-B and CPP-74-2-B; those limits are represented in statement/conditions.",
+          "artifact": "verifications/cpp-survivor-death-payment/openai-codex-gpt-6-2026-12-14.md and verifications/cpp-survivor-death-payment/openai-codex-gpt-6-2026-12-14.json",
+          "notChecked": [
+            "case law and Social Security Tribunal decisions on reasonable inquiries, decision-making responsibility, and conjugal cohabitation",
+            "guidance divergence",
+            "provisions outside the closure, including regulations, s. 42 definitions, s. 44(1)(d), ss. 55 to 55.3, s. 62 and repealed s. 2(1) spouse definition",
+            "versions after the pinned Justice Canada XML date (lims:pit-date 2024-12-17, lims:current-date 2026-10-19)"
           ]
         }
       ],
