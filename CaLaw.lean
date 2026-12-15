@@ -51,6 +51,7 @@ import CaLaw.Rules.EtaImportedTaxableSuppliesProperties
 import CaLaw.Rules.EtaInterprovincialImports
 import CaLaw.Rules.EtaInterprovincialImportsProperties
 import CaLaw.Rules.EtaAdminReturnInterest
+import CaLaw.Rules.EtaAdminAssessments
 import CaLaw.Rules.EtaAdminReturnInterestProperties
 import CaLaw.Rules.AntiAvoidance
 import CaLaw.Rules.AntiAvoidanceProperties
