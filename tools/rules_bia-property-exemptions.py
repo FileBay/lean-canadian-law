@@ -2654,14 +2654,17 @@ DATA += [
       "Notice of the application under 85(2) must be given to the "
       "bankrupt's partner, who may show cause; on the partner's "
       "application the court may, if it thinks fit, direct that the "
-      "partner receive a proper share of the proceeds, and a partner who "
-      "claims no benefit is to be indemnified against costs as the court "
-      "directs.",
+      "partner receive a proper share of the proceeds of the action, and a "
+      "partner who claims no benefit is to be indemnified against costs in "
+      "respect of the action as the court directs.",
       ["An application under 85(2) is made",
-       "For a proceeds order: the partner applies ('on his application') "
-       "and the court thinks fit"],
-      "shall be given to the bankrupt’s partner, who may show cause against "
-      "it"),
+       "For a proceeds order: the bankrupt's partner applies"],
+      "Notice of the application for authority to commence an action under "
+      "subsection (2) shall be given to the bankrupt’s partner, who may show "
+      "cause against it, and on his application the court may, if it thinks "
+      "fit, direct that he shall receive his proper share of the proceeds of "
+      "the action, and, if he does not claim any benefit therefrom, he shall "
+      "be indemnified against costs in respect thereof as the court directs."),
 ]
 
 
