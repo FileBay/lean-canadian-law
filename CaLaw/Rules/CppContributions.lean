@@ -1126,13 +1126,13 @@ def rule_CPP_11_6 : Rule :=
     kind := .power,
     actor := "the Minister",
     statement := "The Minister shall certify a religious sect or division for the purposes of section 11 where satisfied that the sect is a religious organization that has established tenets and teachings opposing acceptance of benefits from private or public insurance providing payments on death, disability, old age or retirement, does as a practice make reasonable provision for the support of dependent members, and was in existence in Canada on January 1, 1966 and has maintained those tenets, teachings and practices since that date, and that the sect or division has applied in prescribed form for certification.",
-    conditions := ["the sect was in existence in Canada on January 1, 1966"],
+    conditions := ["the religious sect is a religious organization that has established tenets and teachings that oppose the acceptance of benefits from any private or public insurance that provides for payments in the event of death, disability, old age or retirement", "the religious sect does, as a practice, make provisions for the support of dependent members that are reasonable in view of their general level of living", "the sect was in existence in Canada on January 1, 1966", "the religious sect has been maintaining the tenets, teachings and practices referred to in subparagraphs (i) and (ii) since January 1, 1966", "the religious sect or division thereof has applied to the Minister in prescribed form for certification"],
     overrides := [],
     quote := "The Minister shall certify a religious sect or a division of a religious sect for the purposes of this section where (a) he is satisfied that the religious sect (i) is a religious organization that has established tenets and teachings that oppose the acceptance of benefits from any private or public insurance that provides for payments in the event of death, disability, old age or retirement, (ii) does, as a practice, make provisions for the support of dependent members that are reasonable in view of their general level of living, and (iii) was in existence in Canada on January 1, 1966 and has been maintaining the tenets, teachings and practices referred to in subparagraphs (i) and (ii) since that date;",
     formula := none,
     amounts := [],
     defLinks := [],
-    contributionCond := some (ContributionCond.and (ContributionCond.fact .sectExistedInCanadaOn1966Jan1) (ContributionCond.fact .sectMaintainedTenetsSince1966Jan1)) }
+    contributionCond := some (ContributionCond.and (ContributionCond.and (ContributionCond.and (ContributionCond.and (ContributionCond.fact .sectIsReligiousOrganizationOpposingInsuranceBenefits) (ContributionCond.fact .sectMakesReasonableProvisionForDependentMembers)) (ContributionCond.fact .sectExistedInCanadaOn1966Jan1)) (ContributionCond.fact .sectMaintainedTenetsSince1966Jan1)) (ContributionCond.fact .sectAppliedInPrescribedFormForCertification)) }
 
 def rule_CPP_11_1_1 : Rule :=
   { id := "CPP-11.1-1",
@@ -3571,7 +3571,17 @@ def case_cpp_10_2024 : ContributionCase := { year := 2024, residentInCanadaForIt
 
 def case_cpp_10_2024_nonresident : ContributionCase := { year := 2024, hasContributorySelfEmployedEarnings := true }
 
-def case_cpp_11_6_both : ContributionCase := { sectExistedInCanadaOn1966Jan1 := true, sectMaintainedTenetsSince1966Jan1 := true }
+def case_cpp_11_6_all : ContributionCase := { sectIsReligiousOrganizationOpposingInsuranceBenefits := true, sectMakesReasonableProvisionForDependentMembers := true, sectExistedInCanadaOn1966Jan1 := true, sectMaintainedTenetsSince1966Jan1 := true, sectAppliedInPrescribedFormForCertification := true }
+
+def case_cpp_11_6_no_organization : ContributionCase := { sectIsReligiousOrganizationOpposingInsuranceBenefits := false, sectMakesReasonableProvisionForDependentMembers := true, sectExistedInCanadaOn1966Jan1 := true, sectMaintainedTenetsSince1966Jan1 := true, sectAppliedInPrescribedFormForCertification := true }
+
+def case_cpp_11_6_no_support : ContributionCase := { sectIsReligiousOrganizationOpposingInsuranceBenefits := true, sectMakesReasonableProvisionForDependentMembers := false, sectExistedInCanadaOn1966Jan1 := true, sectMaintainedTenetsSince1966Jan1 := true, sectAppliedInPrescribedFormForCertification := true }
+
+def case_cpp_11_6_no_existence : ContributionCase := { sectIsReligiousOrganizationOpposingInsuranceBenefits := true, sectMakesReasonableProvisionForDependentMembers := true, sectExistedInCanadaOn1966Jan1 := false, sectMaintainedTenetsSince1966Jan1 := true, sectAppliedInPrescribedFormForCertification := true }
+
+def case_cpp_11_6_no_maintenance : ContributionCase := { sectIsReligiousOrganizationOpposingInsuranceBenefits := true, sectMakesReasonableProvisionForDependentMembers := true, sectExistedInCanadaOn1966Jan1 := true, sectMaintainedTenetsSince1966Jan1 := false, sectAppliedInPrescribedFormForCertification := true }
+
+def case_cpp_11_6_no_application : ContributionCase := { sectIsReligiousOrganizationOpposingInsuranceBenefits := true, sectMakesReasonableProvisionForDependentMembers := true, sectExistedInCanadaOn1966Jan1 := true, sectMaintainedTenetsSince1966Jan1 := true, sectAppliedInPrescribedFormForCertification := false }
 
 def case_cpp_11_6_existence_only : ContributionCase := { sectExistedInCanadaOn1966Jan1 := true }
 
@@ -3658,7 +3668,12 @@ theorem cond_cpp_10_1_2_2023 : contribCondHolds rule_CPP_10_1_2 case_cpp_10_2023
 theorem cond_cpp_10_1_2_2024 : contribCondHolds rule_CPP_10_1_2 case_cpp_10_2024 = true := by decide
 theorem cond_cpp_10_1_2_2026 : contribCondHolds rule_CPP_10_1_2 case_cpp_10_2026 = true := by decide
 theorem cond_cpp_10_1_2_2024_nonresident : contribCondHolds rule_CPP_10_1_2 case_cpp_10_2024_nonresident = false := by decide
-theorem cond_cpp_11_6_both : contribCondHolds rule_CPP_11_6 case_cpp_11_6_both = true := by decide
+theorem cond_cpp_11_6_all : contribCondHolds rule_CPP_11_6 case_cpp_11_6_all = true := by decide
+theorem cond_cpp_11_6_no_organization : contribCondHolds rule_CPP_11_6 case_cpp_11_6_no_organization = false := by decide
+theorem cond_cpp_11_6_no_support : contribCondHolds rule_CPP_11_6 case_cpp_11_6_no_support = false := by decide
+theorem cond_cpp_11_6_no_existence : contribCondHolds rule_CPP_11_6 case_cpp_11_6_no_existence = false := by decide
+theorem cond_cpp_11_6_no_maintenance : contribCondHolds rule_CPP_11_6 case_cpp_11_6_no_maintenance = false := by decide
+theorem cond_cpp_11_6_no_application : contribCondHolds rule_CPP_11_6 case_cpp_11_6_no_application = false := by decide
 theorem cond_cpp_11_6_existence_only : contribCondHolds rule_CPP_11_6 case_cpp_11_6_existence_only = false := by decide
 theorem cond_cpp_11_6_maintenance_only : contribCondHolds rule_CPP_11_6 case_cpp_11_6_maintenance_only = false := by decide
 theorem cond_cpp_13_3_1_2018 : contribCondHolds rule_CPP_13_3_1 case_cpp_13_2018 = false := by decide
