@@ -1013,7 +1013,7 @@ targets; the second reader checks this against the statutory text.
 
 ## Statutory quote scope
 
-### F-1148. A neighboring subsection masks a mismatched override quote
+### 63. A neighboring subsection masks a mismatched override quote
 
 A section-wide search can validate a phrase that belongs to a neighboring
 subsection. Criminal Code s. 7(3.73) uses “the act or omission,” while
