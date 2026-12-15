@@ -610,17 +610,17 @@ def rule_ITA_74_1_3 : Rule :=
     sectionLabel := "74.1",
     kind := .definition,
     actor := "the Act",
-    statement := "For subsections 74.1(1) and (2), where lent or transferred property (or substituted property) is used to (a) repay, in whole or in part, borrowed money used to acquire other property, or (b) reduce an amount payable for other property, the proportion of income or loss derived after that time from the other property (or substituted property) equal to the FMV at that time of the property so used divided by that person's cost of the other property at the time of its acquisition is included in income from the lent or transferred property; for greater certainty, this does not affect subsections 74.1(1) and (2) on the other property. The ratio divides by a variable (cost), so it is carried in prose.",
-    conditions := ["Lent or transferred property (or substituted property) is used to repay, in whole or in part, borrowed money used to acquire other property", "Lent or transferred property (or substituted property) is used to reduce an amount payable for other property", "Only income or loss derived after that time (when the property is so used) from the other property or substituted property is attributed, using the FMV at that time of the property so used"],
+    statement := "For subsections 74.1(1) and (2), where an individual has lent or transferred property, directly or indirectly, by means of a trust or any other means, to or for the benefit of a person, and the lent or transferred property or property substituted therefor is used (a) to repay, in whole or in part, borrowed money with which other property was acquired, or (b) to reduce an amount payable for other property, there is included in computing income from the lent or transferred property, or from property substituted therefor, that is so used, the proportion of income or loss derived after that time from the other property or from property substituted therefor that the fair market value at that time of the lent or transferred property, or property substituted therefor, that is so used is of the cost to that person of the other property at the time of its acquisition. For greater certainty, this does not affect subsections 74.1(1) and (2) on the other property. The variable-denominator ratio is carried in prose.",
+    conditions := ["An individual lent or transferred property, directly or indirectly, by means of a trust or any other means, to or for the benefit of a person", "The lent or transferred property or property substituted therefor is used either to repay, in whole or in part, borrowed money with which other property was acquired, or to reduce an amount payable for other property", "Income or loss from the other property or property substituted therefor is derived strictly after the time the property is so used"],
     overrides := [
       { kind := .forGreaterCertainty, target := "74.1(1)", targetEncoded := true, words := "for greater certainty nothing in this subsection shall affect the application of subsections 74.1(1) and (2) to any income or loss derived from the other property or from property substituted therefor", note := "Clarifies that debt-repayment tracing does not limit subsections 74.1(1) or (2)." },
       { kind := .forGreaterCertainty, target := "74.1(2)", targetEncoded := true, words := "for greater certainty nothing in this subsection shall affect the application of subsections 74.1(1) and (2) to any income or loss derived from the other property or from property substituted therefor", note := "" },
     ],
-    quote := "For the purposes of subsections 74.1(1) and (2), where, at any time, an individual has lent or transferred property",
+    quote := "derived after that time from the other property or from property substituted therefor that the fair market value at that time of the lent or transferred property, or property substituted therefor, that is so used is of the cost to that person of the other property at the time of its acquisition",
     formula := none,
     amounts := [],
     defLinks := [],
-    itaAaCond := some (ItaAaCond.fact .lentOrTransferredPropUsedToRepayOtherPropDebt) }
+    itaAaCond := some (ItaAaCond.and (ItaAaCond.and (ItaAaCond.fact .individualLentTransferredPropertyToPerson) (ItaAaCond.or (ItaAaCond.fact .lentOrTransferredPropUsedToRepayOtherPropDebt) (ItaAaCond.fact .lentOrTransferredPropUsedToReduceOtherPropPayable))) (ItaAaCond.incomeDerivedAfterUseTime)) }
 
 def rule_ITA_74_2_1 : Rule :=
   { id := "ITA-74.2-1",
@@ -1135,6 +1135,9 @@ theorem fp2_corp_attrib_net : amountEq (corpAttribInterest (d 25000) (d 5000) (d
 theorem fp2_corp_attrib_eliminated_by_tosi_dividends : amountEq (corpAttribInterest (d 25000) (d 5000) (d 8000) (d 15000)) (d 0) = true := by decide
 
 theorem all_conditional_rules_lifted : rules.all (fun r => r.conditions.isEmpty || r.itaAaCond.isSome) = true := by decide
+theorem cond_aa_74_1_3_after : evalRuleItaAaCond rule_ITA_74_1_3 { facts := [.individualLentTransferredPropertyToPerson, .lentOrTransferredPropUsedToRepayOtherPropDebt], propertyUsedAt := 5, incomeDerivedAt := 6 } = true := by decide
+theorem cond_aa_74_1_3_at : evalRuleItaAaCond rule_ITA_74_1_3 { facts := [.individualLentTransferredPropertyToPerson, .lentOrTransferredPropUsedToReduceOtherPropPayable], propertyUsedAt := 5, incomeDerivedAt := 5 } = false := by decide
+theorem cond_aa_74_1_3_before : evalRuleItaAaCond rule_ITA_74_1_3 { facts := [.individualLentTransferredPropertyToPerson, .lentOrTransferredPropUsedToRepayOtherPropDebt], propertyUsedAt := 5, incomeDerivedAt := 4 } = false := by decide
 theorem cond_aa_245_2_pos_1 : evalRuleItaAaCond rule_ITA_245_2 { facts := [.isAvoidanceTransactionS245_3, .misuseOrAbuseGateSatisfiedS245_4] } = true := by decide
 theorem cond_aa_245_2_neg_1 : evalRuleItaAaCond rule_ITA_245_2 { facts := [.isAvoidanceTransactionS245_3] } = false := by decide
 theorem cond_aa_245_2_neg_2 : evalRuleItaAaCond rule_ITA_245_2 { facts := [.misuseOrAbuseGateSatisfiedS245_4] } = false := by decide
@@ -1234,7 +1237,8 @@ theorem cond_aa_74_1_2_neg_2 : evalRuleItaAaCond rule_ITA_74_1_2 { facts := [.in
 theorem cond_aa_74_1_2_neg_3 : evalRuleItaAaCond rule_ITA_74_1_2 { facts := [.recipientIsNieceOrNephew, .transferredOrLentPropertyToMinor], ageYears := 17 } = false := by decide
 theorem cond_aa_74_1_2_neg_4 : evalRuleItaAaCond rule_ITA_74_1_2 { facts := [.individualResidentInCanadaDuringPeriod, .recipientIsNieceOrNephew, .transferredOrLentPropertyToMinor], ageYears := 18 } = false := by decide
 theorem cond_aa_74_1_2_neg_5 : evalRuleItaAaCond rule_ITA_74_1_2 { facts := [.individualResidentInCanadaDuringPeriod, .isCcbOrUccbAmount, .recipientIsNieceOrNephew, .transferredOrLentPropertyToMinor], ageYears := 17 } = false := by decide
-theorem cond_aa_74_1_3_pos_1 : evalRuleItaAaCond rule_ITA_74_1_3 { facts := [.lentOrTransferredPropUsedToRepayOtherPropDebt] } = true := by decide
+theorem cond_aa_74_1_3_pos_1 : evalRuleItaAaCond rule_ITA_74_1_3 { facts := [.individualLentTransferredPropertyToPerson, .lentOrTransferredPropUsedToRepayOtherPropDebt], propertyUsedAt := 5, incomeDerivedAt := 6 } = true := by decide
+theorem cond_aa_74_1_3_pos_2 : evalRuleItaAaCond rule_ITA_74_1_3 { facts := [.individualLentTransferredPropertyToPerson, .lentOrTransferredPropUsedToReduceOtherPropPayable], propertyUsedAt := 5, incomeDerivedAt := 6 } = true := by decide
 theorem cond_aa_74_1_3_neg_1 : evalRuleItaAaCond rule_ITA_74_1_3 {} = false := by decide
 theorem cond_aa_74_2_1_pos_1 : evalRuleItaAaCond rule_ITA_74_2_1 { facts := [.dispositionsDuringSpousalAttributionPeriod, .transferredOrLentPropertyToSpouseOrClp] } = true := by decide
 theorem cond_aa_74_2_1_neg_1 : evalRuleItaAaCond rule_ITA_74_2_1 { facts := [.dispositionsDuringSpousalAttributionPeriod] } = false := by decide

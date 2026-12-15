@@ -5059,7 +5059,9 @@ inductive ItaAaFact where
   | isCcbOrUccbAmount
   | recipientNonArmsLength
   | recipientIsNieceOrNephew
+  | individualLentTransferredPropertyToPerson
   | lentOrTransferredPropUsedToRepayOtherPropDebt
+  | lentOrTransferredPropUsedToReduceOtherPropPayable
   | dispositionsDuringSpousalAttributionPeriod
   | amountDeemedGainOrLossUnderAttributionRule
   | isEmigrationDispositionS128_1_4b
@@ -5103,6 +5105,8 @@ structure ItaAaCase where
   days : Nat := 0
   years : Nat := 0
   ageYears : Nat := 0
+  incomeDerivedAt : Nat := 0
+  propertyUsedAt : Nat := 0
   deriving DecidableEq, Repr
 
 /-- Typed condition predicates for `ita-anti-avoidance`. -/
@@ -5111,6 +5115,7 @@ inductive ItaAaCond where
   | daysLe : Nat → ItaAaCond
   | yearsLt : Nat → ItaAaCond
   | ageLt : Nat → ItaAaCond
+  | incomeDerivedAfterUseTime : ItaAaCond
   | and : ItaAaCond → ItaAaCond → ItaAaCond
   | or : ItaAaCond → ItaAaCond → ItaAaCond
   | not : ItaAaCond → ItaAaCond
@@ -5122,6 +5127,7 @@ def evalItaAaCond (c : ItaAaCase) : ItaAaCond → Bool
   | .daysLe n => c.days ≤ n
   | .yearsLt n => c.years < n
   | .ageLt n => c.ageYears < n
+  | .incomeDerivedAfterUseTime => c.propertyUsedAt < c.incomeDerivedAt
   | .and a b => evalItaAaCond c a && evalItaAaCond c b
   | .or a b => evalItaAaCond c a || evalItaAaCond c b
   | .not a => !evalItaAaCond c a
