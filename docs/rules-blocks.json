@@ -2801,16 +2801,19 @@
       "claimedOn": "2026-12-15",
       "holder": "richardsondx",
       "id": "cc-special-theft-rules",
-      "landedOn": null,
-      "notes": "Subdivision approved in #1139 under the Part IX scope in #976. Section 333.1 remains in cc-theft-robbery.",
+      "landedOn": "2026-12-15",
+      "notes": "21 rules and 6 override edges in CaLaw/Rules/CcSpecialTheftRules.lean, covering ten live sections. Section 329 and subsection 326(2) are repealed. Separate bilingual second reading and the single adjudicated s. 328 accounting T1 flag are recorded in verifications/cc-special-theft-rules/second-reading-2026-12-15.md. Statement hash: stmt-6f9f8b01, from claim issue 1139.",
       "scope": "Part IX, ss. 323–333 (10 live sections)",
-      "status": "claimed",
+      "status": "done",
       "title": "Specialized theft and related offences",
       "updated": "2026-12-15",
       "verifications": [],
       "dependsOn": [
         "cc-theft-robbery"
-      ]
+      ],
+      "comparators": "not-applicable",
+      "boundary": "not-applicable",
+      "properties": "not-applicable"
     },
     {
       "act": "Criminal Code (C-46)",
