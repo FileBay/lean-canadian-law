@@ -21,7 +21,10 @@
   "quote": "the Commission may, with the approval of the Governor in Council, make such regulations as it deems necessary respecting the establishment and operation of a scheme of employment insurance for self-employed persons engaged in fishing",
   "formula": null,
   "amounts": [],
-  "defLinks": []
+  "defLinks": [],
+  "eiFishingCond": [
+   "governorInCouncilApproved"
+  ]
  },
  {
   "id": "EIA-153-2",
@@ -147,6 +150,9 @@
   "amounts": [],
   "defLinks": [
    "EIA-153-4"
+  ],
+  "eiFishingCond": [
+   "repealDebateEnded"
   ]
  },
  {
@@ -219,7 +225,12 @@
   "quote": "the Commission may, with the approval of the Governor in Council, for the purposes of implementing the agreement and taking into account the application or effect of the provincial law, make any regulations that it considers necessary, including regulations (a) respecting the manner in which and the extent to which any provision of this Act or the regulations applies; and (b) adapting any provision of this Act or the regulations",
   "formula": null,
   "amounts": [],
-  "defLinks": []
+  "defLinks": [],
+  "eiFishingCond": [
+   "canadaAgreedWithProvinceOnLaw",
+   "provincialLawReducesOrEliminatesBenefitsUnder69_2",
+   "governorInCouncilApproved"
+  ]
  },
  {
   "id": "EIA-153.2-2",
@@ -235,6 +246,9 @@
   "quote": "The regulations may provide for (a) the making of any financial adjustments and for the crediting or charging of the amount of any of those adjustments to the Employment Insurance Operating Account",
   "formula": null,
   "amounts": [],
-  "defLinks": []
+  "defLinks": [],
+  "eiFishingCond": [
+   "regulationsMadeUnder153_2_1"
+  ]
  }
 ]
