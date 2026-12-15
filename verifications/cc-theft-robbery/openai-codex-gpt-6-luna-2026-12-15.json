@@ -18,8 +18,8 @@
       "accounting": "43 rules; 4 flags on rebuttable-presumption phrases (‘in the absence of’), documented in registry as false positives, not overrides.",
       "comparators": "not-applicable: no typed formulas.",
       "boundary": "not-applicable: no typed formulas.",
-      "targetedLean": "lake env lean CaLaw/Rules/TheftRobbery.lean passed.",
-      "fullLean": "lake build CaLaw passed, 137 jobs."
+      "targetedLean": "lake env lean CaLaw/Rules/TheftRobbery.lean passed before rebasing to latest main; the post-rebase attempt stayed queued behind another worktree build and was stopped before execution.",
+      "fullLean": "lake build CaLaw passed before rebasing to latest main, 137 jobs."
     },
     "priorRunComparison": {
       "Muse Spark second-reading": {

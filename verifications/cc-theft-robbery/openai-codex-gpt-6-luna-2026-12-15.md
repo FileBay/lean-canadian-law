@@ -19,8 +19,8 @@ The block page brief supplied `stmt-ab962c5c`; the registry on `upstream/main` r
 - `check_counts.py`: passed.
 - `accounting.py`: 43 rules, four `in the absence of` flags in CC-348-2 (two), CC-349-2 and CC-354-2. The registry documents these as false positives: the rebuttable presumption is the rule itself, not an override.
 - Comparators and boundary: not applicable; there are no typed formula rules.
-- `lake env lean CaLaw/Rules/TheftRobbery.lean`: passed.
-- `lake build CaLaw`: passed (137 jobs).
+- `lake env lean CaLaw/Rules/TheftRobbery.lean`: passed before rebasing to the latest main. A post-rebase attempt remained queued behind another worktree build and was stopped before execution.
+- `lake build CaLaw`: passed before the latest-main rebase (137 jobs).
 
 ## Results
 
