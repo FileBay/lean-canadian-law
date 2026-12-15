@@ -1,5 +1,7 @@
 # Pilot A: Canada Workers Benefit (ita-cwb)
 
+[Current block status and outstanding work](ita-cwb-status.md).
+
 Target: `rule_CWB_122_7_2_single` and `benefit2Single`
 (CaLaw/Rules/CanadaWorkersBenefit.lean, module
 CaLaw.Rules.CanadaWorkersBenefit, declarations at top level).

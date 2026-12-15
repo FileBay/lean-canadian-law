@@ -77,4 +77,19 @@ theorem ratchet_after_indexation_eq_reference (previous ratio : Amount) :
   rw [fullPensionRatchet_eq_reference]
   congr 1
 
+open CaLaw.Rules.OasPensionEligibilityAmount
+
+/-- Observe both stages so the floor cannot mask incorrect indexation. -/
+def pensionStages (previous ratio : Amount) : Amount × Amount :=
+  let indexed := indexedFullMonthlyPension previous ratio
+  (indexed, fullPensionRatchet indexed previous)
+
+def pensionReference (previous ratio : Amount) : Amount × Amount :=
+  let indexed := amountMul previous ratio
+  (indexed, oasFloorReference indexed previous)
+
+theorem pensionStages_eq_reference (previous ratio : Amount) :
+    pensionStages previous ratio = pensionReference previous ratio := by
+  exact Prod.ext rfl (ratchet_after_indexation_eq_reference previous ratio)
+
 end CaLaw.Semantics
