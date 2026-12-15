@@ -1363,6 +1363,25 @@ its own rule kind, quote the complete language for each, and carry any
 actual-payment limit into the permission's conditions. The second reading
 checks the rule kinds and scopes against the statutory verbs and limits.
 
+### 82. A second actor's application is conflated with the first application
+
+A provision names one party's application to authorize a proceeding and
+then separately makes a later remedy available on another party's
+application, subject to the decision-maker's discretion. The encoding
+carries only the first application as the condition for both steps and
+omits the second actor's application or the separate discretionary
+standard. Instance: Bankruptcy and Insolvency Act s. 85(3),
+`BIA-85-3` (Finding #210): the trustee's application for authority to
+commence an action under s. 85(2) was the only recorded condition, while
+the partner's `"on his application"` / `"à sa demande"` and the court's
+`"if it thinks fit"` / `"s’il l’estime utile"` limits on a share of the
+action's proceeds were absent. Check: where a provision refers to more
+than one application, identify the applicant and remedy attached to each;
+record each distinct application in the conditions for its own remedy,
+and preserve discretionary language in the statement. Compare the
+complete operative text in both official languages; a quote limited to an
+earlier notice or authorization clause does not validate a later remedy.
+
 ### Bilingual flags from historical repeal notices
 
 H-5.8 retains six section-level repeal notices in English. French records
