@@ -976,6 +976,28 @@ the subsections in the stated range and compare them with encoded
 provisions and override targets; each encoded provision in range needs
 the corresponding edge.
 
+### 53. Negated exceed phrases classified as excess bases
+
+The comparator matched `exceed $A` inside negated ceiling phrases and
+classified a cap as an excess-base rule. Instance: Income Tax Act
+ss. 118.2(2)(b.1) and 118.2(2)(l.5) say expenses "do not exceed"
+$10,000 and "does not exceed" $2,000; Employment Insurance Act
+ss. 96(8.9), (8.93), and (8.96) say refunds "shall not exceed"
+$1,000 (Finding #190, fixed in PR #198). Check: comparator accounting
+must recognize `not (to )? exceed $A` as a cap and exclude the same
+negated phrase from the `excess-base` match, while preserving positive
+"exceed" matches.
+
+### 54. Composite chapeau edge omitted for a named external target
+
+An override phrase names several targets, but the rule records edges only
+for some of them because one target is outside the encoded block. Instance:
+Income Tax Act s. 112(2.4) bars deductions under ss. 112(1), 112(2), and
+138(6), but `DIV-112-2.4` omitted the `.exception` edge to 138(6) (Finding
+#202, fixed in PR #203). Check: enumerate every provision named by a
+composite exception or override phrase and record an edge for each target;
+mark targets outside the slice `targetEncoded := false`.
+
 ### 55. A deeming scope names multiple encoded provisions but records one
 
 A deeming provision expressly applies for the purposes of more
@@ -988,7 +1010,93 @@ only the edge to s. 112(2.2), omitting encoded
 named in the deeming provision's scope with the rule's override
 targets; the second reader checks this against the statutory text.
 
-### 56. Hypothetical cross-reference encoded as an override edge
+
+## Statutory quote scope
+
+### 63. A neighboring subsection masks a mismatched override quote
+
+A section-wide search can validate a phrase that belongs to a neighboring
+subsection. Criminal Code s. 7(3.73) uses “the act or omission,” while
+s. 7(3.72) uses “that act or omission.” Finding #1148 was visible only
+when the deeming edge was checked against its own subsection. In the
+second reading, compare override words against the narrowest cited
+provision before treating a section-level substring hit as confirmation.
+
+## Published board counts
+
+### 56. Unclaimed sizing estimates counted as written rules
+
+An unclaimed block without an exported rules file may still mention an estimated rule count in its registry notes. Counting that number as written rules falsely labels the block as ready for checks. Prefer the actual exported list. With no export on an unclaimed row, count zero. Keep the legacy fallback for completed records. Regression cases exercise both an estimate-only row and an unclaimed row with a real export. Source: confirmed finding #1142.
+
+## Bilingual definition qualifiers
+
+### 57. The same qualification attaches to different actors in a definition
+
+Excise Tax Act s. 123(1), paragraph (b) of the definition of
+“telecommunication service”, qualifies the person whose facilities are made
+available in English and the person making them available in French (Finding
+#682). A supplier can make another person's facilities available, so treating
+the facility provider and the supplier as a single actor can hide the
+difference. Check each language independently for the actor modified by the
+qualification. Record both attachments in the rule and refer unresolved
+shared meaning for adjudication.
+
+## Excise Tax Act charging and place of supply
+
+### 58. A collection exception imports its factual protection into the actor
+
+Section 221(3) names a carrier making a particular taxable supply and
+separately applies the declaration and knowledge tests (Finding #680).
+Check the actor independently of the protected circumstances, and tie the
+knowledge deadline to tax on the particular supply even if the collection
+exception also covers incidental supplies. Reviewed fix: #681.
+
+### 59. A defined class loses exclusions or switches the person performing a test
+
+The definition of “related convention supplies” in s. 123(1) carries the
+same person through acquisition, use and supply, with a separate recipient
+test for promotional use (Finding #678). Trace each actor through the
+clauses. Retain both citations that disapply the catering exclusion and
+record the English and French attachment in paragraph (d). Reviewed fix:
+#679.
+
+### 60. A listed foreign issuer and an on-behalf-of scheme fall out of a definition
+
+The definition of “emission allowance” lists foreign national governments
+separately and permits a scheme implemented on a regulator's behalf
+(Finding #676). Check the eligible issuer and the eligible scheme
+independently. Preserve the prescribed-scheme and prescribed-property
+alternatives. Reviewed fix: #677.
+
+### 61. Failed location test incorrectly selects the billing fallback
+
+Schedule IX, Part VIII, s. 1 selects a branch based on whether the charge
+uses a qualifying account (Finding #674). Once that branch is selected, a
+failed ordinary-location test cannot trigger the initiating-facility test.
+Check an account whose facilities span two provinces. Reviewed fix: #675.
+
+### 62. Failed journey-location test incorrectly selects negotiation location
+
+Schedule IX, Part VI, s. 2 selects the origin branch when the first
+service's ticket or voucher specifies the continuous journey's origin
+(Finding #672). A specified origin with a failed origin or domestic
+stopover condition cannot trigger the negotiation branch. Check a journey
+with a specified origin and a different place of negotiation. Reviewed
+fix: #673.
+
+### 64. A subject-to limitation embedded in a deeming omitted as an edge
+
+A provision recorded a deeming but omitted the separate `subjectTo` relation
+that limits the deemed treatment by another encoded provision. Instance:
+Income Tax Act s. 125.1(5)(b) deems electricity generation and steam
+production to be manufacturing or processing subject to paragraph (l) of
+the definition in subsection (3); `ITA-125.1-5` had the deeming edge but no
+edge to encoded subsection `125.1(3)` (Finding #424). Check every
+“subject to” or “sous réserve de” phrase in a rule's operative text for its
+matching `subjectTo` edge and target, including when nested in a deeming
+clause.
+
+### 65. Hypothetical cross-reference encoded as an override edge
 
 A provision that borrows a time limit, threshold, or measure from
 another provision through a counterfactual or hypothetical
