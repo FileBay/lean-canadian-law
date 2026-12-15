@@ -1,36 +1,5 @@
 #!/usr/bin/env python3
-"""Decide the semantic-checks CI job result from the Semantica
-check output.
-
-The reusable Semantica action runs `semantica check --changed`,
-which exits nonzero when any binding is REFUTED (its exit 1) or
-when any binding lands in an error state such as INSUFFICIENT or
-UNSUPPORTED (its exit 2). One exit code for two different events
-is not a job policy, so the workflow runs the action with
-continue-on-error and this script reads the JSON the check wrote
-(semantica-check.json, tee'd into the workspace by the action)
-and applies the policy:
-
-  - REFUTED, for any binding: fail. A meaning proof broke; the
-    code and the recorded interpretation disagree.
-  - A binding that semantic/coverage.json counts as bound and
-    verified at declared scope returns anything other than
-    VERIFIED: fail as an ERROR. The check could not be carried
-    out. An error is never a refutation, and this script never
-    reports one as REFUTED.
-  - The bindings named in EXPECTED_UNBOUND are recorded in
-    semantic/coverage.json as unbound: their target declarations
-    do not exist in the repository yet, so a non-verified state
-    is the expected result today. It is reported in the summary
-    and does not fail the job. A REFUTED verdict for one of them
-    still fails the job, under the first rule.
-  - No readable check JSON at all: fail as an ERROR. The run
-    broke before or during the check (install, doctor, or the
-    check itself), which says nothing about any meaning.
-
-Exit code 0 means every bound binding verified and nothing was
-refuted.
-"""
+"""Require one VERIFIED outcome per binding, distinguishing errors from refutations."""
 
 import json
 import os
@@ -38,13 +7,16 @@ import sys
 
 CHECK_JSON = "semantica-check.json"
 
-# Bindings recorded as unbound in semantic/coverage.json (the
-# cc-homicide-causation block: no s. 222 rule exists in the
-# Criminal Code rules slice yet). Keep this list in step with
-# that file: a binding leaves this list when its target
-# declaration lands and the binding verifies.
-EXPECTED_UNBOUND = {
+REQUIRED = {
+    "calaw-cwb-122.7-2-single-arithmetic",
+    "calaw-oas-7-3-floor",
     "calaw-cc-222-1-homicide",
+    "calaw-cc-222-causation",
+    "calaw-cc-222-5-pathways",
+    "calaw-cc-222-outcome",
+    "calaw-cwb-122.7-2-family-arithmetic",
+    "calaw-oas-7-2-indexation-floor",
+    "calaw-cc-222-6-changes",
 }
 
 
@@ -69,6 +41,11 @@ def main() -> int:
         with open(CHECK_JSON, encoding="utf-8") as fh:
             payload = json.load(fh)
         outcomes = payload["bindings"]
+        if not isinstance(outcomes, list) or not all(
+            isinstance(row, dict) and isinstance(row.get("semantic_id"), str)
+            for row in outcomes
+        ):
+            raise ValueError("invalid bindings array")
     except Exception as exc:  # missing file, bad JSON, wrong shape
         emit(f"ERROR: no readable check output at {CHECK_JSON} ({exc}).")
         emit("The run broke before or during the check. This is an")
@@ -81,23 +58,18 @@ def main() -> int:
         emit("treat this as an operational error, not a refutation.")
         return finish(1)
 
+    seen = set()
     refuted = []
     errors = []
     for outcome in outcomes:
         semantic_id = outcome.get("semantic_id")
         state = outcome.get("state")
         emit(f"- {semantic_id}: {state} ({outcome.get('action')})")
+        if semantic_id in seen:
+            errors.append((semantic_id, "duplicate"))
+        seen.add(semantic_id)
         if state == "REFUTED":
             refuted.append(semantic_id)
-        elif semantic_id in EXPECTED_UNBOUND:
-            if state == "VERIFIED":
-                emit("  Note: this binding is recorded as unbound in")
-                emit("  semantic/coverage.json but now verifies.")
-                emit("  Update semantic/coverage.json and this script's")
-                emit("  EXPECTED_UNBOUND list.")
-            else:
-                emit(f"  Expected while unbound: state {state} does not")
-                emit("  fail this job. See semantic/coverage.json.")
         elif state != "VERIFIED":
             errors.append((semantic_id, state))
         if state != "VERIFIED":
@@ -105,6 +77,7 @@ def main() -> int:
                 emit(f"  - {str(reason)[:500]}")
 
     emit("")
+    errors.extend((sid, "missing") for sid in sorted(REQUIRED - seen))
     if refuted:
         emit(f"FAIL: REFUTED: {', '.join(refuted)}.")
         emit("A meaning proof broke: the code and the recorded")
@@ -113,11 +86,8 @@ def main() -> int:
     if errors:
         detail = ", ".join(f"{sid} ({state})" for sid, state in errors)
         emit(f"FAIL (error, not a refutation): {detail}.")
-        emit("These bindings are recorded as bound and verified in")
-        emit("semantic/coverage.json, and the check could not carry")
-        emit("that verdict out this run. The reasons above say why.")
         return finish(1)
-    emit("PASS: every bound binding verified; nothing was refuted.")
+    emit("PASS: all required bindings verified.")
     return finish(0)
 
 
