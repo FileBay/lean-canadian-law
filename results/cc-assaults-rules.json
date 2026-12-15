@@ -33,13 +33,15 @@
   "section": "2",
   "kind": "definition",
   "actor": "the Act",
-  "statement": "In the Criminal Code, \"peace officer\" includes mayors, wardens, reeves, sheriffs and their officers, justices of the peace, designated Correctional Service of Canada members, wardens, deputy wardens, instructors, keepers, jailers, guards and other officers or permanent employees of a prison other than a penitentiary as defined in Part I of the Corrections and Conditional Release Act, police officers, constables, bailiffs and other persons employed for the preservation and maintenance of the public peace or for the service or execution of civil process, designated officers under para. (c.1), and the further classes listed in the definition. Only the opening classes are quoted; the full list in s. 2 is the definition.",
+  "statement": "The Criminal Code defines peace officer by an inclusive list. It covers the officers and office holders in paragraphs (a) to (c), designated cross-border officers during operations or incidental activity, authorized customs, excise and immigration officers on the terms stated, designated fishery guardians and officers carrying out their specified duties, pilots in command of the aircraft described in paragraph (f) while in flight, and Canadian Forces personnel appointed or assigned duties under paragraph (g). The appointments, designations and aircraft qualification requirements refer to the legislation in the quote.",
   "conditions": [],
   "overrides": [],
-  "quote": "peace officer includes (a) a mayor, warden, reeve, sheriff, deputy sheriff, sheriff’s officer and justice of the peace,",
+  "quote": "peace officer includes (a) a mayor, warden, reeve, sheriff, deputy sheriff, sheriff’s officer and justice of the peace, (b) a member of the Correctional Service of Canada who is designated as a peace officer pursuant to Part I of the Corrections and Conditional Release Act , and a warden, deputy warden, instructor, keeper, jailer, guard and any other officer or permanent employee of a prison other than a penitentiary as defined in Part I of the Corrections and Conditional Release Act , (c) a police officer, police constable, bailiff, constable, or other person employed for the preservation and maintenance of the public peace or for the service or execution of civil process, (c.1) a designated officer as defined in section 2 of the Integrated Cross-border Law Enforcement Operations Act , when (i) participating in an integrated cross-border operation, as defined in section 2 of that Act, or (ii) engaging in an activity incidental to such an operation, including travel for the purpose of participating in the operation and appearances in court arising from the operation, (d) an officer within the meaning of the Customs Act , the Excise Act or the Excise Act, 2001 , or a person having the powers of such an officer, when performing any duty in the administration of any of those Acts, (d.1) an officer authorized under subsection 138(1) of the Immigration and Refugee Protection Act , (e) a person designated as a fishery guardian under the Fisheries Act when performing any duties or functions under that Act and a person designated as a fishery officer under the Fisheries Act when performing any duties or functions under that Act or the Coastal Fisheries Protection Act , (f) the pilot in command of an aircraft (i) registered in Canada under regulations made under the Aeronautics Act , or (ii) leased without crew and operated by a person who is qualified under regulations made under the Aeronautics Act to be registered as owner of an aircraft registered in Canada under those regulations, while the aircraft is in flight, and (g) officers and non-commissioned members of the Canadian Forces who are (i) appointed for the purposes of section 156 of the National Defence Act , or (ii) employed on duties that the Governor in Council, in regulations made under the National Defence Act for the purposes of this paragraph, has prescribed to be of such a kind as to necessitate that the officers and non-commissioned members performing them have the powers of peace officers",
   "formula": null,
   "amounts": [],
-  "defLinks": []
+  "defLinks": [
+   "CC-2-CF"
+  ]
  },
  {
   "id": "CC-2-PUBO",
@@ -58,34 +60,6 @@
   ]
  },
  {
-  "id": "CC-2-WEAPON",
-  "provision": "2",
-  "section": "2",
-  "kind": "definition",
-  "actor": "the Act",
-  "statement": "In the Criminal Code, \"weapon\" means any thing used, designed to be used or intended for use in causing death or injury to any person, or for the purpose of threatening or intimidating any person, and includes a firearm and, for the purposes of sections 88, 267 and 272, any thing used, designed to be used or intended for use in binding or tying up a person against their will.",
-  "conditions": [],
-  "overrides": [],
-  "quote": "weapon means any thing used, designed to be used or intended for use (a) in causing death or injury to any person, or (b) for the purpose of threatening or intimidating any person",
-  "formula": null,
-  "amounts": [],
-  "defLinks": []
- },
- {
-  "id": "CC-2-CF",
-  "provision": "2",
-  "section": "2",
-  "kind": "definition",
-  "actor": "the Act",
-  "statement": "In the Criminal Code, \"Canadian Forces\" means the armed forces of Her Majesty raised by Canada.",
-  "conditions": [],
-  "overrides": [],
-  "quote": "Canadian Forces means the armed forces of Her Majesty raised by Canada;",
-  "formula": null,
-  "amounts": [],
-  "defLinks": []
- },
- {
   "id": "CC-264.1-1",
   "provision": "264.1(1)",
   "section": "264.1",
@@ -100,7 +74,8 @@
   "formula": null,
   "amounts": [],
   "defLinks": [
-   "CC-2-BH"
+   "CC-2-BH",
+   "CC-2-PROP"
   ]
  },
  {
@@ -164,7 +139,7 @@
   "formula": null,
   "amounts": [],
   "defLinks": [
-   "CC-2-WEAPON"
+   "CC-2-WPN"
   ]
  },
  {
@@ -265,7 +240,7 @@
   "formula": null,
   "amounts": [],
   "defLinks": [
-   "CC-2-WEAPON",
+   "CC-2-WPN",
    "CC-2-BH",
    "CC-2-COMP"
   ]
@@ -486,7 +461,8 @@
   "formula": null,
   "amounts": [],
   "defLinks": [
-   "CC-269.01-EMPLOYEE"
+   "CC-269.01-EMPLOYEE",
+   "CC-2-VICTIM"
   ]
  },
  {
@@ -501,7 +477,9 @@
   "quote": "public transit employee means an individual who works for, or is contracted to work for, an organization that provides passenger transportation services to the public",
   "formula": null,
   "amounts": [],
-  "defLinks": []
+  "defLinks": [
+   "CC-2-ORG"
+  ]
  },
  {
   "id": "CC-269.01-VEHICLE",
@@ -686,7 +664,7 @@
   "formula": null,
   "amounts": [],
   "defLinks": [
-   "CC-2-WEAPON",
+   "CC-2-WPN",
    "CC-2-BH",
    "CC-2-COMP"
   ]

@@ -3,7 +3,8 @@
 sub-block of cc-assaults-sexual under claim #974, statement hash
 stmt-fc509f1b. It adopts the generator from e1dc527ff3c5 (claim #181)
 and expands the statutory scope to ss. 264.1 to 270.1. Closure
-includes the six s. 2 definitions in the earlier slice and the local
+reuses s. 2 definitions from earlier blocks as well as four local
+s. 2 definitions and the local
 definitions in ss. 268.1(2), 269.01(2), 269.1(2) and 270.1(2).
 Case-law mental elements, the definition in s. 445.01(4), and
 general terms defined outside the block remain named gaps.
@@ -54,6 +55,11 @@ CACHE = os.path.join(ROOT, "src-data", "cache.json")
 XML_DIR = os.path.join(ROOT, "src-data", "laws-lois-xml", "eng", "acts")
 CHAPTER = "C-46"
 BLOCK = "cc-assaults"
+EXTERNAL_DEFINITIONS = {
+    "cc-foundations-general": ("FoundationsGeneral", ["CC-2-CF", "CC-2-PROP", "CC-2-VICTIM"]),
+    "cc-parties-defences": ("PartiesDefences", ["CC-2-WPN"]),
+    "cc-sentencing-principles": ("SentencingPrinciples", ["CC-2-ORG"]),
+}
 SLICE = os.path.join(ROOT, "CaLaw", "Rules", "CcAssaults.lean")
 NAMESPACE = "CaLaw.Rules.CcAssaults"
 EXPORT = os.path.join(ROOT, "results", f"{BLOCK}-rules.json")
@@ -145,25 +151,25 @@ DATA = [
         quote='complainant means the victim of an alleged offence;',
     ),
     rule(
-        'CC-2-PO', '2', '2', 'definition', 'the Act',
-        'In the Criminal Code, "peace officer" includes mayors, wardens, reeves, sheriffs and their officers, justices of the peace, designated Correctional Service of Canada members, wardens, deputy wardens, instructors, keepers, jailers, guards and other officers or permanent employees of a prison other than a penitentiary as defined in Part I of the Corrections and Conditional Release Act, police officers, constables, bailiffs and other persons employed for the preservation and maintenance of the public peace or for the service or execution of civil process, designated officers under para. (c.1), and the further classes listed in the definition. Only the opening classes are quoted; the full list in s. 2 is the definition.',
-        quote='peace officer includes (a) a mayor, warden, reeve, sheriff, deputy sheriff, sheriff\u2019s officer and justice of the peace,',
+        "CC-2-PO", "2", "2", "definition", "the Act",
+        "The Criminal Code defines peace officer by an inclusive list. "
+        "It covers the officers and office holders in paragraphs (a) "
+        "to (c), designated cross-border officers during operations "
+        "or incidental activity, authorized customs, excise and immigration "
+        "officers on the terms stated, designated fishery guardians and "
+        "officers carrying out their specified duties, pilots in command "
+        "of the aircraft described in paragraph (f) while in flight, and "
+        "Canadian Forces personnel appointed or assigned duties under "
+        "paragraph (g). The appointments, designations and aircraft "
+        "qualification requirements refer to the legislation in the quote.",
+        quote='peace officer includes (a) a mayor, warden, reeve, sheriff, deputy sheriff, sheriff’s officer and justice of the peace, (b) a member of the Correctional Service of Canada who is designated as a peace officer pursuant to Part I of the Corrections and Conditional Release Act , and a warden, deputy warden, instructor, keeper, jailer, guard and any other officer or permanent employee of a prison other than a penitentiary as defined in Part I of the Corrections and Conditional Release Act , (c) a police officer, police constable, bailiff, constable, or other person employed for the preservation and maintenance of the public peace or for the service or execution of civil process, (c.1) a designated officer as defined in section 2 of the Integrated Cross-border Law Enforcement Operations Act , when (i) participating in an integrated cross-border operation, as defined in section 2 of that Act, or (ii) engaging in an activity incidental to such an operation, including travel for the purpose of participating in the operation and appearances in court arising from the operation, (d) an officer within the meaning of the Customs Act , the Excise Act or the Excise Act, 2001 , or a person having the powers of such an officer, when performing any duty in the administration of any of those Acts, (d.1) an officer authorized under subsection 138(1) of the Immigration and Refugee Protection Act , (e) a person designated as a fishery guardian under the Fisheries Act when performing any duties or functions under that Act and a person designated as a fishery officer under the Fisheries Act when performing any duties or functions under that Act or the Coastal Fisheries Protection Act , (f) the pilot in command of an aircraft (i) registered in Canada under regulations made under the Aeronautics Act , or (ii) leased without crew and operated by a person who is qualified under regulations made under the Aeronautics Act to be registered as owner of an aircraft registered in Canada under those regulations, while the aircraft is in flight, and (g) officers and non-commissioned members of the Canadian Forces who are (i) appointed for the purposes of section 156 of the National Defence Act , or (ii) employed on duties that the Governor in Council, in regulations made under the National Defence Act for the purposes of this paragraph, has prescribed to be of such a kind as to necessitate that the officers and non-commissioned members performing them have the powers of peace officers',
+        def_links=["CC-2-CF"],
     ),
     rule(
         'CC-2-PUBO', '2', '2', 'definition', 'the Act',
         'In the Criminal Code, "public officer" includes an officer of customs or excise, an officer of the Canadian Forces, an officer of the Royal Canadian Mounted Police, and any officer while engaged in enforcing the laws of Canada relating to revenue, customs, excise, trade or navigation.',
         quote='public officer includes (a) an officer of customs or excise, (b) an officer of the Canadian Forces, (c) an officer of the Royal Canadian Mounted Police, and (d) any officer while the officer is engaged in enforcing the laws of Canada relating to revenue, customs, excise, trade or navigation;',
         def_links=['CC-2-CF'],
-    ),
-    rule(
-        'CC-2-WEAPON', '2', '2', 'definition', 'the Act',
-        'In the Criminal Code, "weapon" means any thing used, designed to be used or intended for use in causing death or injury to any person, or for the purpose of threatening or intimidating any person, and includes a firearm and, for the purposes of sections 88, 267 and 272, any thing used, designed to be used or intended for use in binding or tying up a person against their will.',
-        quote='weapon means any thing used, designed to be used or intended for use (a) in causing death or injury to any person, or (b) for the purpose of threatening or intimidating any person',
-    ),
-    rule(
-        'CC-2-CF', '2', '2', 'definition', 'the Act',
-        'In the Criminal Code, "Canadian Forces" means the armed forces of Her Majesty raised by Canada.',
-        quote='Canadian Forces means the armed forces of Her Majesty raised by Canada;',
     ),
     # =====================================================================
     # Part B: s. 265, assault defined (4 rules)
@@ -178,7 +184,7 @@ DATA = [
         "of the mental element is a named gap (prose conditions marked debt).",
         conditions=["The person knowingly utters, conveys or causes someone to receive a threat in one of the three categories in s. 264.1(1)"],
         quote="Every one commits an offence who, in any manner, knowingly utters, conveys or causes any person to receive a threat",
-        def_links=["CC-2-BH"],
+        def_links=["CC-2-BH", "CC-2-PROP"],
     ),
     rule(
         "CC-264.1-2", "264.1(2)", "264.1", "penalty", "everyone who commits the offence",
@@ -209,7 +215,7 @@ DATA = [
             'mode (c): while openly wearing or carrying a weapon or an imitation of one, the person accosts or impedes another person or begs',
         ],
         quote='A person commits an assault when (a) without the consent of another person, he applies force intentionally to that other person, directly or indirectly;',
-        def_links=['CC-2-WEAPON'],
+        def_links=['CC-2-WPN'],
     ),
     rule(
         'CC-265-2', '265(2)', '265', 'definition', 'the Act',
@@ -256,7 +262,7 @@ DATA = [
             'and carries, uses or threatens to use a weapon or an imitation of one, or causes bodily harm to the complainant, or chokes, suffocates or strangles the complainant',
         ],
         quote='who, in committing an assault, (a) carries, uses or threatens to use a weapon or an imitation thereof, (b) causes bodily harm to the complainant, or (c) chokes, suffocates or strangles the complainant.',
-        def_links=['CC-2-WEAPON', 'CC-2-BH', 'CC-2-COMP'],
+        def_links=['CC-2-WPN', 'CC-2-BH', 'CC-2-COMP'],
     ),
     rule(
         'CC-267-P', '267', '267', 'penalty', 'every person who commits the s. 267 offence',
@@ -344,7 +350,7 @@ DATA = [
             "At the time of the offence the victim was a public transit employee performing their duty",
         ],
         quote="it shall consider as an aggravating circumstance the fact that the victim of the offence was, at the time of the commission of the offence, a public transit employee engaged in the performance of his or her duty",
-        def_links=["CC-269.01-EMPLOYEE"],
+        def_links=["CC-269.01-EMPLOYEE", "CC-2-VICTIM"],
     ),
     rule(
         "CC-269.01-EMPLOYEE", "269.01(2)", "269.01", "definition", "the Act",
@@ -352,6 +358,7 @@ DATA = [
         "working for or contracted to work for an organization that "
         "provides passenger transportation services to the public.",
         quote="public transit employee means an individual who works for, or is contracted to work for, an organization that provides passenger transportation services to the public",
+        def_links=["CC-2-ORG"],
     ),
     rule(
         "CC-269.01-VEHICLE", "269.01(2)", "269.01", "definition", "the Act",
@@ -428,7 +435,7 @@ DATA = [
             'and the person carries, uses or threatens to use a weapon or an imitation of one, or causes bodily harm to the complainant',
         ],
         quote='Everyone commits an offence who, in committing an assault referred to in section 270, (a) carries, uses or threatens to use a weapon or an imitation of one; or (b) causes bodily harm to the complainant.',
-        def_links=['CC-2-WEAPON', 'CC-2-BH', 'CC-2-COMP'],
+        def_links=['CC-2-WPN', 'CC-2-BH', 'CC-2-COMP'],
     ),
     rule(
         'CC-270.01-2', '270.01(2)', '270.01', 'penalty', 'everyone who commits an offence under s. 270.01(1)',
@@ -615,6 +622,7 @@ def render(rules, labels, definition_ids, combos, path):
         "-- Criminal Code (C-46): rules block cc-assaults (first sub-block of cc-offences-person),",
         "-- assault and its tiers, torture, and assaults on peace officers and others (ss. 265-270.03).",
         "import CaLaw.Rules",
+        *(f"import CaLaw.Rules.{module}" for module, _ids in EXTERNAL_DEFINITIONS.values()),
         "",
         "set_option maxRecDepth 16384",
         "set_option maxHeartbeats 0",
@@ -625,7 +633,11 @@ def render(rules, labels, definition_ids, combos, path):
         "",
         f"def sectionLabels : List String := [{', '.join(lean_str(x) for x in labels)}]",
         "",
-        f"def definitionIds : List String := [{', '.join(lean_str(x) for x in definition_ids)}]",
+        f"def definitionIds : List String := [{', '.join(lean_str(x) for x in definition_ids)}] ++",
+        "  [" + ", ".join(
+            f"CaLaw.Rules.{module}.{lean_name(rid)}.id"
+            for module, ids in EXTERNAL_DEFINITIONS.values() for rid in ids
+        ) + "]",
         "",
     ]
     names = []
@@ -712,6 +724,14 @@ def main():
         failures.append("duplicate Lean definition names")
     definition_ids = [r["id"] for r in rules if r["kind"] == "definition"]
     provisions = {r["provision"] for r in rules}
+    linked_definitions = set(definition_ids)
+    for block, (_module, ids) in EXTERNAL_DEFINITIONS.items():
+        with open(os.path.join(ROOT, "results", f"{block}-rules.json"), encoding="utf-8") as source:
+            definitions = {r["id"] for r in json.load(source) if r["kind"] == "definition"}
+        missing = set(ids) - definitions
+        if missing:
+            failures.append(f"{block}: missing reused definitions {sorted(missing)}")
+        linked_definitions.update(set(ids) & definitions)
     for r in rules:
         if r["kind"] not in KINDS:
             failures.append(f"{r['id']}: bad kind {r['kind']}")
@@ -732,7 +752,7 @@ def main():
                 failures.append(f"{r['id']}: override words for target {o['target']} not a verbatim substring of s. {r['section']} text")
             o["targetEncoded"] = (o["kind"] != "deeming" and o["target"] in provisions)
         for link in r["defLinks"]:
-            if link not in definition_ids:
+            if link not in linked_definitions:
                 failures.append(f"{r['id']}: defLink {link} is not an encoded definition rule")
         if r["formula"] is not None:
             check_expr(r["formula"], r["id"], failures)
