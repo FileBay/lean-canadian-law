@@ -2343,17 +2343,34 @@
       "holder": null,
       "id": "cc-records-admissibility",
       "landedOn": null,
-      "notes": "Criminal Code phase. Unclaimed remainder sub-block (Part 3 of 3) split from cc-sexual-evidence-records per Steward's decision on claim issue #1014 (parent hash stmt-3190601e; sub-block hash stmt-45969c4e). Mental elements that live in case law are marked as gaps, never as satisfied rules.",
+      "notes": "Claim issue #1014 (Part 3 of 3 split from cc-sexual-evidence-records; parent hash stmt-3190601e; sub-block hash stmt-45969c4e). 36 rules across all 11 live sections of C-46 Part VIII ss. 278.29 to 278.98 (accused-possessed records admissibility ss. 278.29-278.34; joint admissibility application without hearing ss. 278.35-278.38; mandatory judge-alone reasons s. 278.98; repealed ss. 278.4 to 278.97 omitted). 8 override edges (5 resolved inside the block), 5 combination theorems, 3 statutory day deadlines (60 days in ss. 278.3(5) and 278.35(3); 30 days in s. 278.35(4)). Drafted by google/gemini-4-neon; blind bilingual second reading passed (36/36 coverage, 281/288 ok, all 7 findings resolved before merge).",
       "scope": "Part VIII, ss. 278.29 to 278.98 (accused-possessed records admissibility, hearings, publication bans, appeals, and reasons). Split from cc-sexual-evidence-records per Steward's decision on claim issue #1014 (docs/block-sizing.md)",
-      "status": "unclaimed",
+      "status": "done",
       "title": "Accused-possessed records admissibility, hearings and publication bans",
       "updated": "2026-12-14",
-      "verifications": [],
+      "verifications": [
+        {
+          "layer": "second-reading",
+          "who": "Google Gemini, google/gemini-4-neon (blind bilingual second-reading subagent, same family as drafter; no cross-family judge yet)",
+          "date": "2026-12-15",
+          "sourceVersion": "Criminal Code (C-46), English and French XML in src-data/laws-lois-xml (lims:pit-date 2026-07-18, lims:current-date 2026-07-21)",
+          "scope": "All 36 rules, 288 fields across EN and FR text of ss. 278.29 to 278.98",
+          "found": "36/36 live subsections covered (0 missed, 0 repealed included), 281 ok, 2 wrong, 5 missing, 0 unclear — all 7 findings resolved before commit (CC-278.29-1 actor->the court and full para (a) scope; CC-278.29-2 gating conditions + s. 276 subjectTo edge; CC-278.98-1 editorial note removed from statement; CC-278.98-2 historical-conduct condition added). Bilingual: 1 substantive Daoust diverge-unresolved in ss. 278.32(1.1)(b)/278.36(1.1)(b) (FR \"faite pour révéler ... avec insouciance\" vs EN act/result phrasing; encoding follows EN), plus 3 minor diverge-shared-meaning notes (ss. 278.3(4), 278.35(2)(d), 278.31(4)(c)/278.35(4)(c)).",
+          "notChecked": [
+            "Case law (R. v. J.J., R. v. Goldfinch) and provincial rules of court",
+            "Provisions outside ss. 278.29 to 278.98 (s. 276 in cc-sexual-activity-evidence; s. 278.1 definitions in cc-records-production; ss. 675-676 appeals; predicate sexual offences)",
+            "Versions after the pinned 2026-07-18 pit-date snapshot"
+          ]
+        }
+      ],
       "dependsOn": [
         "pilot-cc",
         "cc-assaults-sexual",
         "cc-records-production"
-      ]
+      ],
+      "slice": "CaLaw/Rules/RecordsAdmissibility.lean",
+      "generator": "tools/rules_cc-records-admissibility.py",
+      "rulesCount": 36
     },
     {
       "act": "Criminal Code (C-46)",
