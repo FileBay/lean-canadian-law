@@ -1144,3 +1144,16 @@ complete mechanical form; read each condition against its own
 disjunct in both official languages, and ensure it does not narrow
 another branch unless the text carries it across the disjunction.
 
+### 68. An unguarded formula omits statutory preconditions or caps
+
+A typed formula was encoded without the statutory conditions that
+authorize its use, including a cap whose excess triggers a separate
+nil result. Instance: Income Tax Act s. 125(3), `ITA-125-3`, whose
+`$500,000 × pct` formula lacked the requirement that associated CCPCs
+file the prescribed-form agreement and the condition that total
+assigned percentages not exceed 100%; paragraph (b) makes the amount
+nil in any other case. Check: the second reading compares each typed
+formula with the complete provision and confirms that every statutory
+precondition and cap/cliff is represented in `conditions` or named as
+an unencoded limitation in the statement.
+
