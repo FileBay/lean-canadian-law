@@ -180,4 +180,28 @@ example : caseFromFindings ⟨true, false, false, true, true⟩ =
 example : caseFromFindings ⟨true, false, true, false, false⟩ = {} := by decide
 example : caseFromFindings ⟨true, true, true, false, true⟩ = {} := by decide
 
+/-- Compare the two raw findings with the result after applying the edges. -/
+def changedFindings (x : SectionCase) : Bool × Bool :=
+  let result := sectionOutcome x
+  (evalRuleHomicideCond rule_CC_222_1 x.base != result.homicide,
+   evalRuleHomicideCond rule_CC_222_5 x.base != result.culpable)
+
+def changedReference (x : SectionCase) : Bool × Bool :=
+  (exceptionReference x, exceptionReference x && statutoryMeans x.base)
+
+theorem changed_eq (x : SectionCase) : changedFindings x = changedReference x := by
+  have logic (death sole means : Bool) :
+      (death != (death && !(death && sole)),
+       (death && means) != (death && !(death && sole) && means)) =
+      (death && sole, death && sole && means) := by
+    cases death <;> cases sole <;> cases means <;> rfl
+  unfold changedFindings
+  rw [outcome_eq]
+  unfold changedReference outcomeReference exceptionReference
+  apply logic
+
+theorem changed_iff (q : SectionCase × (Bool × Bool)) :
+    changedReference q.1 = q.2 ↔ changedFindings q.1 = q.2 := by
+  rw [changed_eq]
+
 end CaLaw.Semantics
