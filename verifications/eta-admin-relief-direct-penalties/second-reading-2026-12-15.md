@@ -11,3 +11,24 @@ Separate OpenAI Codex (GPT-6) runs drafted and reviewed the rules against the pi
 Definitions and cross-references retained outside this slice include Part IX Minister, person, tax, net tax, reporting period, return, fiscal year, rebate, and input tax credit under section 123 and its links, the nil rule under 125, reporting institution and actual amount under 273.2, and interest and filing penalties under 280, 280.1 and 280.11. Reasonableness, due diligence, knowledge, and gross negligence remain prose. This encodes the consolidated provisions. Commencement, transitional instruments, prescribed rules, and independently established inputs remain outside the slice.
 
 [Excise Tax Act, s. 125](https://laws-lois.justice.gc.ca/eng/acts/E-15/section-125.html) · [Excise Tax Act, s. 284.1](https://laws-lois.justice.gc.ca/eng/acts/E-15/section-284.1.html)
+
+## Correction verdicts
+
+The initial reading found 11 field issues in nine of 17 records and one coverage omission in a tenth record. Seven records were clear across both field and coverage checks. All 11 field findings and the coverage omission were sustained and corrected. The reader rechecked all 21 final records.
+
+| Original record | Field | Applied correction |
+| --- | --- | --- |
+| ETA-RP-281-1 | Conditions | Use the Part IX scope without an additional requirement. |
+| ETA-RP-281-2-B | Statement | Restore the payable qualifier. |
+| ETA-RP-281-2-C | Overrides | Name the deeming's payment-deadline subject matter. |
+| ETA-RP-281-2-D | Overrides | Name the deeming's filing-deadline subject matter. |
+| ETA-RP-282 | Scope | Add the recipient duty as ETA-RP-282-DUTY. |
+| ETA-RP-284 | Overrides | Add separate waiver and reasonable-effort records and edges. |
+| ETA-RP-284.01 | Statement | Express statutory delegation of the amount calculation. |
+| ETA-RP-284.01 | Conditions | Tie nonfiling to the statutory reporting or information failure. |
+| ETA-RP-284.1-1 | Overrides | Add the separate estimate exception and edge. |
+| ETA-RP-284.1-2 | Statement | Tie qualifying tax and credits to the same institution, period and filed returns. |
+| ETA-RP-285 | Statement | Preserve the Part IX scope, period, return-based inputs, and separate relevance gates. |
+| ETA-RP-285 | Formula | Render all three oriented branches with their applicable nil floors. |
+
+The initial suggestion to retain signed netting in 285(a) was superseded by the reread of section 125. The final rule applies the nil floor at the component level before aggregation. The [property record](properties.md) documents the exact scope of the checked cases.
