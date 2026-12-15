@@ -1429,3 +1429,16 @@ Excise Tax Act Schedule VIII and Schedule IX Parts I to IX in
 44 rules failed lookup in both languages. Check: schedule headings
 and their grouped provisions are indexed by the slice's canonical
 `Sch.` labels, and packet selection includes their XML structure.
+
+### 86. Clause-specific triggers and subject-matter limits flattened
+
+A rule combines several statutory grounds but drops a trigger or scope
+limiter attached to only one ground, broadening when the consequence
+applies. Instance: Bankruptcy and Insolvency Act s. 176(2)
+(`BIA-176-2`, Finding #470): the pre-fix conditions omitted attendance
+“when required to do so” and the limit to questions about earnings,
+income, after-acquired property or dealings; its statement also dropped
+the subsection 176(1) link and those limits. Check: for provisions with
+coordinated grounds, compare each ground clause-by-clause against both
+official language texts, retaining local triggers, cross-references, and
+subject-matter limits in the statement and conditions.
