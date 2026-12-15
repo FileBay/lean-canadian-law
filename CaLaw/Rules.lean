@@ -8940,6 +8940,19 @@ def evalCcBhtCond (c : CcBhtCase) : CcBhtCond → Bool
   | .and a b => evalCcBhtCond c a && evalCcBhtCond c b
   | .or a b => evalCcBhtCond c a || evalCcBhtCond c b
 
+inductive EiFishingFact where
+  | governorInCouncilApproved
+  | repealDebateEnded
+  | canadaAgreedWithProvinceOnLaw
+  | provincialLawReducesOrEliminatesBenefitsUnder69_2
+  | regulationsMadeUnder153_2_1
+  deriving DecidableEq, Repr
+
+/-- The rule applies when every listed statutory fact holds. -/
+structure EiFishingCond where
+  allOf : List EiFishingFact
+  deriving DecidableEq, Repr
+
 /-- One hand-encoded rule. `provision` is the designation of
     the provision encoded (for example `"25(3)"`); `sectionLabel` is
     its section label in the structural layer (for example
@@ -9076,6 +9089,7 @@ structure Rule where
   ccDlCond : Option CcDlCond := none
   ccCmCond : Option CcCmCond := none
   eiBrCond : Option EiBrCond := none
+  eiFishingCond : Option EiFishingCond := none
   ccBhtCond : Option CcBhtCond := none
   deriving DecidableEq, Repr
 
@@ -9336,6 +9350,12 @@ def evalRuleEiBrCond (r : Rule) (c : EiBrCase) : Bool :=
 def evalRuleCcBhtCond (r : Rule) (c : CcBhtCase) : Bool :=
   match r.ccBhtCond with
   | some k => evalCcBhtCond c k
+  | none => false
+
+/-- Evaluate a lifted fishing or provincial-plan condition on established facts. -/
+def evalRuleEiFishingCond (r : Rule) (facts : List EiFishingFact) : Bool :=
+  match r.eiFishingCond with
+  | some condition => condition.allOf.all (fun fact => facts.contains fact)
   | none => false
 
 end CaLaw.Rules
