@@ -126,6 +126,36 @@ Instance: 1,232 of the first publication's divergence rows were
 this pattern. Check: tagging gaps are filed separately
 (results/tagging-gaps.csv) and never counted as divergences.
 
+### 41. Second-direction exception override edges omitted in a paired carryforward/carryback rule
+
+A single prohibition rule encoding paired directional paragraphs —
+carryforward restrictions in the first paragraph and carryback
+restrictions in the second — populates `overrides` with `exception`
+edges quoting only the first paragraph's prohibition words while
+omitting the second paragraph's separate carryback override edges and
+distinct target set. Because the first paragraph's edges already point
+to shared encoded deduction targets, `edgeExists` combo checks and
+section-level trigger scans pass even though the second paragraph's
+override words and asymmetric scope are absent from `overrides`.
+Instance: Income Tax Act s. 111(5) (`ITA-111-5` in `ita-losses`,
+Finding #731, Fix `fix-ita-111-5-carryback-edges`), whose `overrides`
+initially carried three `exception` edges targeting `111(1)(a)`,
+`111(1)(a.1)`, and `111(1)(d)` from paragraph `111(5)(a)`'s
+carryforward bar while omitting both `111(5)(b)` carryback
+`exception` edges targeting `111(1)(a)` and `111(1)(d)` (and excluding
+`111(1)(a.1)`, since restricted interest and financing expenses are
+carried forward only). Check: no complete mechanical form; Layer 1
+trigger accounting (`tools/accounting.py`) does not flag
+`"no amount ... is deductible"` prohibitions or distinguish which
+paragraph's words populate existing `exception` edges, and
+`edgeExists` proves only `(rule, target, kind)` existence. Second-reading
+checks inspect every paragraph of a multi-paragraph override rule
+individually against both official English and French texts to verify
+that each directional bar has its own verbatim `overrides` edges and
+exact target list.
+
+## Rules layer patterns (from the F6 pilot)
+
 ### 13. A gate encoded as an exemption
 
 A provision that fixes when another rule applies at all was
@@ -399,6 +429,41 @@ the earlier branch. Second-reading checks compare every parallel
 branch (resident vs. non-resident, spouse vs. dependant, earlier vs.
 later paragraph) individually against both official texts for
 repeated parenthetical carve-outs (`"other than..."` / `"sauf..."`).
+
+### 43. Enumerated-paragraph conditional deeming rules leaving `conditions` empty after a chapeau `quote`
+
+A rule classified as `kind = definition` carrying a statutory deeming
+(`overrides` containing a `deeming` edge) quotes only the opening
+chapeau ending at `"if"` (`"dans les cas suivants :"`) and summarizes the
+enumerated paragraphs in `statement`, while leaving `conditions` empty
+(`[]`) and omitting the provision's scope restriction and cumulative
+anti-avoidance prerequisites. Because `statement` narrates the
+paragraphs in prose and `quote` and `overrides.words` match the chapeau
+verbatim, Layer 0 quote/override checks and Layer 1 trigger, definition,
+and number accounting pass with zero flags (and typed-formula
+comparator accounting does not run on formula-less deeming rules) even
+though `conditions` omits every statutory trigger. Instance: Income Tax
+Act `s. 125(5.2)` (`ITA-125-5.2` in `ita-corp-basics`, Finding #727, Fix
+`fix-ita-125-5-2-conditions`), where `ITA-125-5.2` carried
+`conditions = []` and quoted only `"A particular corporation and
+another corporation are deemed to be associated with each other at a
+particular time for the purposes of paragraph (5.1)(b) if"`, omitting
+the `"for the purposes of paragraph (5.1)(b)"` scope limit and
+cumulative paragraphs `(a)` (direct or indirect loan or transfer of
+property), `(b)` (other corporation related at the particular time but
+not associated), and `(c)` (`"one of the reasons"` — `"l’une des
+raisons"` — being to reduce element `E` in `125(5.1)(b)`) in EN
+`I-3.3.xml` (`fid="300061"`) and FR `I-3.3.xml` (`fid="292542"`,
+`lims:pit-date="2026-06-18"`). Check: no complete mechanical form;
+Layer 0 checks and Layer 1 accounting (`tools/accounting.py`) do not
+inspect whether a conditional `definition`/deeming rule whose chapeau
+ends in `"if"` or `"dans les cas suivants :"` populates `conditions`.
+Second-reading checks inspect every conditional `definition` and
+deeming rule against both official English and French XML to verify
+that all scope limits, cumulative or disjunctive paragraph triggers,
+and purpose thresholds (preserving statutory distinctions such as `"one
+of the reasons"` vs. `"one of the main reasons"`) appear explicitly in
+`conditions`.
 
 ### 28. A shared subsection chapeau omitted from a nested power
 
@@ -762,21 +827,7 @@ whose enacted text introduces prerequisites with `"where"`, `"if"`,
 XML to verify that every trigger, nexus qualifier, and scope limit
 appears explicitly in `conditions` as well as `statement`.
 
-### 46. Temporal scope and valuation time omitted from an attribution rule
-
-A rule attributes income or loss under a statutory ratio but omits both
-the period limitation on the income or loss and the time at which the
-property value is measured. Instance: Income Tax Act s. 74.1(3)
-(`ITA-74.1-3`, Finding #567), where the encoded proportion omitted income
-or loss "derived after that time" / « dérivé après ce moment » and described
-FMV without the statutory "at that time" / « à ce moment » anchor. Applying
-the ratio to income earned before the property was used can overstate
-attribution, and valuing at another time can change the ratio. Check: no
-complete mechanical form; the second reading compares both the income
-period and valuation time in the statement and structured conditions
-against the official English and French text of the provision.
-
-### 47. Penalty rules naming the sentencing court as actor instead of the person liable
+### 46. Penalty rules naming the sentencing court as actor instead of the person liable
 
 A penalty rule records the court that imposes the sentence as its `actor`,
 although the statute places the liability on the offender. Instance:
@@ -1221,3 +1272,17 @@ course-of-business phrase and leaving the extra English wording unmarked. Check:
 compare each operative phrase in both official-language texts; preserve shared
 meaning in the rule and explicitly record any additional or absent limb in the
 statement and affected edge note. No complete mechanical form.
+
+### 77. Temporal scope and valuation time omitted from an attribution rule
+
+A rule attributes income or loss under a statutory ratio but omits both
+the period limitation on the income or loss and the time at which the
+property value is measured. Instance: Income Tax Act s. 74.1(3)
+(`ITA-74.1-3`, Finding #567), where the encoded proportion omitted income
+or loss "derived after that time" / « dérivé après ce moment » and described
+FMV without the statutory "at that time" / « à ce moment » anchor. Applying
+the ratio to income earned before the property was used can overstate
+attribution, and valuing at another time can change the ratio. Check: no
+complete mechanical form; the second reading compares both the income
+period and valuation time in the statement and structured conditions
+against the official English and French text of the provision.
