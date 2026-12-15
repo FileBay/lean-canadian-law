@@ -44,8 +44,15 @@ The only prior run recorded on `upstream/main` is the same-family Gemini bilingu
 - `python3 tools/check_golden.py --committed-only`: **PASS**, zero faults. The block has no fact-pattern goldens; its Lean slice has four edge-combination theorems.
 - `python3 tools/check_counts.py`: **PASS**.
 - `tools/accounting.py`: not run; there is no `tools/accounting-vars-ei-admin-enforcement.json`.
+- Anchor audit: 92 English/French anchors on wrong/contestable fields checked against the packet text; 0 unmatched.
 - Comparators and boundary suite: not applicable; no typed formulas.
-- Targeted Lean check: pending in the shared throttled Lake queue. Full `lake build CaLaw` remains pending and will be run once before filing.
+- Targeted Lean check: pending in the shared throttled Lake queue. Full `lake build CaLaw` is queued behind another checkout’s active build; its result will be recorded before filing.
+
+## Isolated fallback readings
+
+`gpt-6.2-sol` was unavailable, so three fresh isolated `gpt-6-luna` reviewers read the bounded batches using only the draft packets, official EN/FR text, and `docs/rule-shape.md`. These same-family readings are recorded as corroboration, not as Layer 6 adjudications. They agreed with the primary run on s. 126(13), the bilingual concerns at ss. 126(1)(a) and 126(18), the French good-faith qualification in s. 129, evidentiary defects in s. 134, and the distinct s. 135(3) fine measures.
+
+Material differences remain unresolved: the fallback reviewers did not flag s. 126(20), where this run finds kind, actor, and statement issues; they found additional s. 126(5) Part-specific limits and s. 126(21) inability qualification; they treated s. 126(3)'s actor and s. 126(6)'s kind as contestable rather than wrong/contestable in the primary run; and they flagged the s. 135(2) kind and override. This run keeps its field verdicts and quotes in the raw record. A different model family was unavailable for adjudication, so disputed calls remain documented rather than collapsed.
 
 ## Not checked
 
