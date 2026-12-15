@@ -976,7 +976,19 @@ the subsections in the stated range and compare them with encoded
 provisions and override targets; each encoded provision in range needs
 the corresponding edge.
 
-### 55. Hypothetical cross-reference encoded as an override edge
+### 55. A deeming scope names multiple encoded provisions but records one
+
+A deeming provision expressly applies for the purposes of more
+than one provision, but its override list records an edge for
+only one of them. Instance: Income Tax Act s. 112(2.22) deems a
+share issued at the guarantee time for purposes of both
+ss. 112(2.2) and 112(2.21); `DIV-112-2.22` initially recorded
+only the edge to s. 112(2.2), omitting encoded
+`DIV-112-2.21` (Finding #403). Check: compare each provision
+named in the deeming provision's scope with the rule's override
+targets; the second reader checks this against the statutory text.
+
+### 56. Hypothetical cross-reference encoded as an override edge
 
 A provision that borrows a time limit, threshold, or measure from
 another provision through a counterfactual or hypothetical
