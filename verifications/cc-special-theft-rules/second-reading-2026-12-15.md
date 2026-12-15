@@ -9,3 +9,31 @@ Separate OpenAI Codex (GPT-6) runs drafted and reviewed the rules against the pi
 Closure reuses the previously landed Part IX context. Device is defined here. Computer program under 342.1(2), the organizational terms in section 2, peace officer, public officer, telecommunication terms, colour of right, power of attorney, debtor-creditor account and the remaining property terms retain external definitions or ordinary legal meaning. Section 325's sum is part of a comparison that governs applicability. It does not calculate a remedy. No rule in this slice has a typed arithmetic formula.
 
 [Criminal Code, s. 327](https://laws-lois.justice.gc.ca/eng/acts/C-46/section-327.html) · [Criminal Code, s. 328](https://laws-lois.justice.gc.ca/eng/acts/C-46/section-328.html)
+
+## Correction verdicts
+
+The initial pass found 18 rule-field findings in 11 of 20 records. Nine records were correct across the reviewed fields. The reread added one statement finding. All 19 sustained findings were applied and all 21 final records were reread. The separate 324 exception is the added record.
+
+| Rule | Field | Applied correction |
+| --- | --- | --- |
+| CC-323-2 | Actor | Identify the court assessing the indictment. |
+| CC-323-2 | Quote | Include the territorial-division qualifier. |
+| CC-323-2 | Statement | State the indictment's legal sufficiency. |
+| CC-324 | Conditions | Keep the seizure in force at the time of failure. |
+| CC-324 | Overrides | Move the exception to CC-324-EX. |
+| CC-325 | Statement | Add the amount of the qualifying bill. |
+| CC-326-1-A | Statement | Preserve the causation wording for waste or diversion. |
+| CC-327-2-FORFEIT | Statement | Preserve both languages and the separate possession limb. |
+| CC-327-2-FORFEIT | Overrides | Remove the inferred edge. |
+| CC-327-3 | Statement | Apply the nonparty condition to both relationships. |
+| CC-327-3 | Conditions | Specify a provider serving the public. |
+| CC-328 | Statement | Explain why the factual chapeau names no overridden provision. |
+| CC-328 | Conditions | Restore special interest in both directions. |
+| CC-330-2 | Conditions | Identify the account parties and the person entitled to accounting or payment. |
+| CC-330-2 | Overrides | Quote sufficient accounting and the full negative deeming. |
+| CC-331 | Conditions | Name the power of attorney. |
+| CC-332-1 | Conditions | Name the power of attorney and preserve the money and proceeds branches. |
+| CC-332-2 | Kind | Use the application gate. |
+| CC-332-2 | Overrides | Explain section-wide wording and the written-direction limit. |
+
+Two proposed changes were considered and set aside. Section 325's comparison remains prose and section 328's factual chapeau stays in the statement.
