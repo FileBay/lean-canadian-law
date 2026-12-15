@@ -1675,6 +1675,21 @@
             "provisions outside the closure",
             "versions after the pinned date (lims:pit-date 2026-07-18)"
           ]
+        },
+        {
+          "layer": "cross-family-judge",
+          "who": "lawyer agent, independent cross-family judge, OpenAI Codex",
+          "date": "2026-12-14",
+          "sourceVersion": "Criminal Code (C-46), Justice Canada EN/FR XML, lims:pit-date 2026-07-18, lims:current-date 2026-07-21, laws-lois-xml snapshot 855cdfc65207a6906c414e09a77d7f93267c5356",
+          "scope": "43 of 43 rules, 344 of 344 fields (kind, actor, statement, conditions, amounts, formula, overrides, defLinks), bilingual EN/FR pass; statement hash stmt-cca79138, claim issue #960; drafter family recorded on main as Muse Spark (Meta family), different from this reviewer",
+          "found": "19 missing, 4 wrong, 3 contestable fields. Conditions missing x14; overrides missing x1, wrong x2, contestable x1; statement wrong x1, contestable x2; kind wrong x1; defLinks missing x4. Layer 6 resolved CC-6-3 shared meaning to include federal regulations; CC-12 operative effects require separate records; CC-4-5 has no permitted override target; CC-4-8 has no permitted forGreaterCertainty target. Contestable points remain on CC-2.3-2(f), CC-16-1 wrong/mauvais, and CC-17 self-target exception edge. Golden, counts, rule checker, targeted slice check and full lake build pass; no accounting variables or typed formulas. No rules modified.",
+          "artifact": "verifications/cc-foundations-general/openai-codex-2026-12-14.json and verifications/cc-foundations-general/openai-codex-2026-12-14.md",
+          "notChecked": [
+            "case law",
+            "guidance divergence",
+            "provisions outside the closure",
+            "versions after the pinned date (lims:pit-date 2026-07-18)"
+          ]
         }
       ],
       "dependsOn": [
