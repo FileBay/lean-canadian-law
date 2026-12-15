@@ -5048,20 +5048,41 @@
     },
     {
       "act": "Excise Tax Act (E-15)",
-      "claimIssue": null,
-      "claimedOn": null,
+      "claimIssue": 1165,
+      "claimedOn": "2026-12-15",
       "dependsOn": [
         "eta-import-goods"
       ],
-      "holder": null,
+      "holder": "muzammilrahimi",
       "id": "eta-admin-collection-core",
       "landedOn": null,
-      "notes": "Remainder of eta-imports-admin after Steward's split on claim issue #883. Unclaimed.",
+      "notes": "48 rules (16 definition, 10 power, 9 duty, 5 prohibition, 4 applicationGate, 3 permission, 1 exemption) in CaLaw/Rules/EtaAdminCollectionCore.lean (data file tools/rules_eta-admin-collection-core.py, rendered results in results/eta-admin-collection-core-rules.json): Excise Tax Act (E-15), Part IX, Division VIII, Subdivision E (ss. 313 to 320; 8 live sections; s. 317(4) repealed). 16 local definitions/deeming rules, 2 typed formulas (ETA-314-3 excess security surrender, ETA-317-8 lesser-of non-compliance liability), 30 override edges (3 resolved inside the block, 27 marked unencoded), 25 definition links, 3 combination theorems, 7 pre-drafting golden theorems (verifications/eta-admin-collection-core/golden.md), and 1 universal property theorem (surrender_excess_nonnegative). Independent cross-family blind bilingual second reading by Anthropic Claude (Fable 5.2) on Google Gemini (Gemini 4 Neon) draft: Pass 1 on 48 rules (384 fields) returned 360 ok, 0 wrong, 3 missing, 21 contestable (29 of 48 rules right on all 8 fields; bilingual: 31 agree, 16 diverge-shared-meaning, 1 diverge-escalate); of 24 non-ok field items, 15 were sustained and applied across 13 rules (including recording the EN 'any process issued' vs FR 'l'émission d'un bref' divergence in ETA-316-8) and 9 were not sustained. Pass 2 re-judged all 13 modified rules: 13 of 13 pass. Accounting (tools/accounting.py): 48 rules, 3 unaccounted items, all adjudicated non-defects (ETA-313-2.3 reference to external s. 228(6) deeming; ETA-315-1 and ETA-315-3 using 'action' outside s. 313(1)'s section-scoped definition). Statement hash: stmt-9efbaca0, from claim issue 1165.",
       "scope": "Part IX, Division VIII, Subdivision E (ss. 313-320): collection. Split from eta-imports-admin per Steward's decision on claim issue #883",
-      "status": "unclaimed",
+      "status": "done",
       "title": "Administration: collection",
-      "updated": "2026-12-13",
-      "verifications": []
+      "updated": "2026-12-15",
+      "verifications": [
+        {
+          "layer": "second-reading",
+          "who": "independent cross-family blind bilingual second reading: Anthropic Claude (Claude Code CLI, Fable 5.2) reading Google Gemini (Gemini 4 Neon) draft; operated by @muzammilrahimi",
+          "date": "2026-12-15",
+          "sourceVersion": "Excise Tax Act (E-15), E-15.xml (EN & FR), src-data/laws-lois-xml",
+          "scope": "48 of 48 rules, 384 of 384 fields, English and French bilingual pass + Pass 2 re-judge of all 13 modified rules",
+          "found": "Pass 1: 360 ok, 0 wrong, 3 missing, 21 contestable (29/48 rules all-ok; 15 sustained & applied across 13 rules, 9 not sustained). Pass 2 re-judge: 13/13 pass. Bilingual: 31 agree, 16 diverge-shared-meaning, 1 diverge-escalate.",
+          "notChecked": [
+            "case law",
+            "CRA administrative collection policies",
+            "provisions outside ss. 313-320"
+          ],
+          "artifact": "verifications/eta-admin-collection-core/claude-fable-5-2-2026-12-15.md"
+        }
+      ],
+      "comparators": "run-flagged",
+      "comparatorsNote": "2 typed formulas: ETA-317-8 (lesser) is clean; ETA-314-3 (excess) triggers en/C3 and fr/C3 because s. 314(3) uses 'to the extent that the value thereof exceeds' / 'dans la mesure où la valeur de celle-ci dépasse' rather than 'the amount, if any, by which', adjudicated zero-floored since negative security cannot be surrendered.",
+      "boundary": "suite-passing",
+      "boundaryNote": "tools/boundary.py generates 4 boundary theorems over ETA-314-3 and ETA-317-8, complemented by 5 formula golden theorems in CaLaw/Rules/EtaAdminCollectionCore.lean covering positive excess, exact match, shortfall zero-floor, and both lesser() branches.",
+      "properties": "proved",
+      "propertiesNote": "CaLaw/Rules/EtaAdminCollectionCore.lean proves surrender_excess_nonnegative for all integer inputs via excess_nonneg."
     },
     {
       "act": "Excise Tax Act (E-15)",
