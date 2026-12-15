@@ -3848,6 +3848,51 @@
             "versions after the pinned date"
           ],
           "statementHash": "stmt-4f0fd5bf"
+        },
+        {
+          "layer": "cross-family-judge",
+          "who": "independent lawyer agent, cross-family judge: OpenAI Codex, gpt-6-luna",
+          "date": "2026-12-14",
+          "sourceVersion": "Excise Tax Act (E-15), Justice Canada XML snapshot 855cdfc65207a6906c414e09a77d7f93267c5356; consolidation 2026-10-30; lims:pit-date 2026-10-29; English and French",
+          "scope": "22/22 rules; 176/176 field verdicts; bilingual pass on every provision",
+          "found": {
+            "byField": {
+              "statement": {
+                "wrong": 2
+              },
+              "conditions": {
+                "missing": 2
+              },
+              "amounts": {
+                "wrong": 1
+              },
+              "defLinks": {
+                "missing": 2
+              },
+              "kind": {
+                "contestable": 1
+              },
+              "actor": {
+                "contestable": 1
+              }
+            },
+            "classes": [
+              "reviewer commentary embedded in statement (error-pattern 46)",
+              "upper limit mislabeled as minimum",
+              "missing conditional trigger",
+              "missing external definition links",
+              "compound rule kind and bilingual payment trigger escalated"
+            ],
+            "summary": "167 ok, 3 wrong, 4 missing, 2 contestable. ETA-278-1 statement contains editorial commentary; ETA-280p2 amount descriptor reverses $25 ceiling; ETA-280-3 and ETA-280p3-2 conditions omit predicates; ETA-280-11 and ETA-280-401 omit selected-listed-financial-institution definition links; ETA-279-A actor and ETA-280p3-2 kind remain contestable. No rules modified."
+          },
+          "artifact": "verifications/eta-admin-return-interest/openai-codex-gpt-6-luna-cross-family-2026-12-14.json and verifications/eta-admin-return-interest/openai-codex-gpt-6-luna-cross-family-2026-12-14.md",
+          "notChecked": [
+            "case law",
+            "guidance divergence",
+            "provisions outside the closure",
+            "versions after the pinned date"
+          ],
+          "statementHash": "stmt-4f0fd5bf"
         }
       ],
       "boundary": "suite-passing",
