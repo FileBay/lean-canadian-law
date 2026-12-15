@@ -45,7 +45,7 @@ The only prior run recorded on `upstream/main` is the same-family Gemini bilingu
 - `python3 tools/check_counts.py`: **PASS**.
 - `tools/accounting.py`: not run; there is no `tools/accounting-vars-ei-admin-enforcement.json`.
 - Anchor audit: 92 English/French anchors on wrong/contestable fields checked against the packet text; 0 unmatched.
-- Comparators and boundary suite: not applicable; no typed formulas.
+- Comparators, boundary suite, and combination properties: `not-applicable`; the block has no typed formulas or candidate combination properties.
 - Targeted Lean check: pending in the shared throttled Lake queue. Full `lake build CaLaw` is queued behind another checkout’s active build; its result will be recorded before filing.
 
 ## Isolated fallback readings
