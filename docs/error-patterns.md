@@ -1160,3 +1160,15 @@ with the express counterfactual baseline in the official provision;
 retain whether prior amounts were paid to or applied for the person's
 liability.
 
+### 69. Enumerated deeming substitutions left without individual edges
+
+A provision with one deeming directive in each listed paragraph
+or subparagraph carried an edge for only one directive, leaving
+the remaining substitutions unrepresented. Instance: Excise Tax
+Act s. 167.11(4), where the draft encoded paragraph (a) but omitted
+paragraph (b) and subparagraphs (c)(i)–(vi), each of which makes
+a distinct substitution. Check: compare the count and targets of
+every `shall be read as` / `vaut mention de` directive in the
+provision against its individual deeming edges; the second reading
+checks that each edge quotes the corresponding substitution.
+
