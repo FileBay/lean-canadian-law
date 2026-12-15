@@ -1144,6 +1144,7 @@ complete mechanical form; read each condition against its own
 disjunct in both official languages, and ensure it does not narrow
 another branch unless the text carries it across the disjunction.
 
+
 ### 68. A counterfactual rebate baseline and payment-application trigger omitted
 
 A rule summarized repayment of an excess rebate without preserving
@@ -1172,3 +1173,74 @@ provinces and counts only rights usable only there. Check: no
 complete mechanical form; the second reading compares every
 qualifier and the tie-breaker denominator in both official
 language versions against the encoded statement and conditions.
+
+
+### 70. A referring CPP or EI collection provision loses its collection filter
+
+A rule that stays the exercise of rights under a provision referring to
+ITA 224(1.2) described the CPP or EI branch as covering any such referring
+provision, without preserving that the provision must provide for collection
+of the enumerated contribution or premium classes and related interest,
+penalties or other amounts. Instance: Bankruptcy and Insolvency Act
+s. 69.1(1)(c), `BIA-69.1-1-c` (Finding #282), which also replaced the
+statutory “in respect of the insolvent person” with “against an insolvent
+person”. Check every CPP/EI cross-reference in a BIA collection stay against
+the full statutory predicate: the referring provision, collection function,
+specified contribution or premium class, related amounts, and the “in respect
+of” nexus to the insolvent person who is a tax debtor under that provision.
+
+### 71. Enumerated deeming substitutions left without individual edges
+
+A provision with one deeming directive in each listed paragraph
+or subparagraph carried an edge for only one directive, leaving
+the remaining substitutions unrepresented. Instance: Excise Tax
+Act s. 167.11(4), where the draft encoded paragraph (a) but omitted
+paragraph (b) and subparagraphs (c)(i)–(vi), each of which makes
+a distinct substitution. Check: compare the count and targets of
+every `shall be read as` / `vaut mention de` directive in the
+provision against its individual deeming edges; the second reading
+checks that each edge quotes the corresponding substitution.
+
+### 72. An unguarded formula omits statutory preconditions or caps
+
+A typed formula was encoded without the statutory conditions that
+authorize its use, including a cap whose excess triggers a separate
+nil result. Instance: Income Tax Act s. 125(3), `ITA-125-3`, whose
+`$500,000 × pct` formula lacked the requirement that associated CCPCs
+file the prescribed-form agreement and the condition that total
+assigned percentages not exceed 100%; paragraph (b) makes the amount
+nil in any other case. Check: the second reading compares each typed
+formula with the complete provision and confirms that every statutory
+precondition and cap/cliff is represented in `conditions` or named as
+an unencoded limitation in the statement.
+
+
+### 73. A formula rule loses gates inherited from its parent chapeau
+
+A nested formula rule was stated for a broad class while its
+`conditions` omitted both the parent subsection's temporal scope and
+the paragraph's cumulative eligibility gates. Instance: Income Tax
+Act s. 129(5)(a)(ii), `DIV-129-5A-II` (Finding #406): the NERDTOH
+formula was stated as a transitional split “for CCPCs,” omitting the
+first taxation year to which the s. 129(4) ERDTOH definition applies,
+continuous CCPC status throughout that year and the preceding year,
+and the exclusion for a s. 89(11) election in either year. Check: for
+each nested formula rule, compare its effective scope against the
+complete parent chapeau and branch in both official languages; record
+inherited time limits, status tests, and election carve-outs in the
+conditions. No complete mechanical form.
+
+
+### 74. A paired deeming edge omits the shared operation
+
+A single deeming clause with branch-specific target comparators was split into
+separate edges, but a later edge recorded only its alternate target and lost
+the operation shared by the clause. Instance: Bankruptcy and Insolvency Act
+s. 86(3), `BIA-86-3` (Finding #281): the CPP 23(2) edge for subparagraph
+(c)(ii) did not carry the full shared operation that the provincial provision
+“is deemed to have the same effect and scope against any creditor, however
+secured,” together with its (c)(ii) target and scope. This differs from a
+missing second deeming occurrence, which has no edge at all. Check: for each
+edge split from a paired or multi-branch deeming clause, retain the shared
+operative predicate as well as that branch's target and scope; each distinct
+branch edge must carry the operation it encodes.
