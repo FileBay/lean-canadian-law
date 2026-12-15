@@ -3509,6 +3509,22 @@
             "external Acts and regulations beyond packet references"
           ],
           "bilingual": true
+        },
+        {
+          "layer": "second-reading",
+          "who": "independent lawyer agent, OpenAI Codex gpt-6-luna; the main registry does not record the drafter family, so this run is filed as second-reading",
+          "date": "2026-12-15",
+          "sourceVersion": "Employment Insurance Act (E-5.6), Justice Canada bilingual XML snapshot 37bd482b1bbcff2da542853f6b14c7cf5b6f836f (2026-12-11); lims:pit-date 2026-06-18; lims:current-date 2026-06-21; English and French",
+          "scope": "32 rules; all eight semantic fields per rule (256 field verdicts), plus bilingual comparison and quote audit",
+          "found": "225 ok, 0 wrong, 29 missing, 2 contestable. Missing: defLinks x27 (s. 2 definition closure absent), overrides x2 (s. 125(12), (13) challenge exceptions); contestable: kind x2 (s. 125(2), (17)). The s. 125(16) EN/FR scope divergence remains unresolved. Mechanical note: one documented accounting false positive; see raw artifact.",
+          "artifact": "verifications/ei-admin-reconsideration/openai-codex-gpt-6-luna-2026-12-15.json and .md; per-rule packets: verifications/ei-admin-reconsideration/openai-codex-gpt-6-luna-2026-12-15-packet.json",
+          "notChecked": [
+            "case law",
+            "guidance divergence",
+            "provisions outside the closure",
+            "versions after the pinned date"
+          ],
+          "bilingual": true
         }
       ],
       "dependsOn": [
