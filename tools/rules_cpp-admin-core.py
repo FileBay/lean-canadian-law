@@ -336,6 +336,9 @@ DATA = [
             edge("notwithstanding", "96",
                  "Notwithstanding section 96",
                  "The presumption overrides the s. 96 statement and reconsideration route as a whole; the target is section 96 as a whole, not one encoded provision, so the edge is marked unencoded."),
+            edge("exception", "97",
+                 "except as provided in this section",
+                 "The exception applies to section 97 as a whole; the edges below identify the in-block rectification powers."),
             edge("exception", "97(2)", "except as provided in this section",
                  "Section 97(2) permits rectification for understated earnings."),
             edge("exception", "97(2.1)", "except as provided in this section",
@@ -403,7 +406,8 @@ DATA = [
         "shown to a contributor's account, whether under s. 97(3) "
         "or otherwise, and it appears from the Record of Earnings "
         "that the contributor had been informed under s. 96 of the "
-        "amount shown, the Minister must notify the contributor in "
+        "amount shown before the reduction, the Minister must notify "
+        "the contributor in "
         "prescribed manner, and a contributor who is not satisfied "
         "with the reduction may request reconsideration, to which "
         "sections 81 and 82 apply as though it were an application "
@@ -412,7 +416,7 @@ DATA = [
         "(prose conditions marked debt).",
         conditions=[
             "A reduction has been made in the unadjusted pensionable earnings shown to the contributor's account",
-            "The contributor had been informed under section 96 of the amount shown to their account",
+            "The contributor had been informed under section 96 of the amount shown to their account before the reduction",
         ],
         def_links=["CPP-91-MIN"],
     ),
@@ -737,7 +741,9 @@ DATA += [
         "Department of Public Works and Government Services, the "
         "Department of Citizenship and Immigration or the Office "
         "of the Superintendent of Financial Institutions for the "
-        "purpose of the administration of this Act. Sections "
+        "purpose of the administration of this Act. The French text "
+        "expresses making information available as rendering it "
+        "accessible. Sections "
         "104.01 to 104.09, 104.101, 104.102 and 104.11 are "
         "repealed and carry no rule.",
         conditions=[
@@ -757,7 +763,10 @@ DATA += [
         "under s. 104.1 shall not be made available to any other "
         "person or body unless the information is made available "
         "only for the same purpose and on any conditions that the "
-        "Minister may specify (prose conditions marked debt).",
+        "Minister may specify. The English text refers to information "
+        "obtained under the section, and the French text expressly "
+        "identifies subsection (1), the information-sharing authority "
+        "in this section (prose conditions marked debt).",
         conditions=[
             "The information was obtained under s. 104.1 and would be released to another person or body",
             "The prohibition does not apply if release is only for the same purpose and on any conditions the Minister specifies",
@@ -802,8 +811,10 @@ DATA += [
         "receive affidavits, declarations and solemn affirmations, "
         "and every person so authorized has all the powers of a "
         "commissioner for taking affidavits with respect to those "
-        "oaths, affidavits, declarations and solemn affirmations "
-        "(prose conditions marked debt).",
+        "oaths, affidavits, declarations and solemn affirmations. "
+        "The French text specifies that those acts are required for "
+        "administering the Act or its regulations and identifies "
+        "commissioner powers for that purpose (prose conditions marked debt).",
         conditions=[
             "Either the person administers or enforces Part I or its regulations and is authorized by the Minister of National Revenue, or the person administers or enforces this Part and Part II or their regulations and is authorized by the Minister",
             "The person acts in the course of their employment",
@@ -829,7 +840,10 @@ DATA += [
         "administration specified in Schedule I, IV or V to the "
         "Financial Administration Act, or of a provincial government "
         "department, who has all the powers of a commissioner for "
-        "taking affidavits (prose conditions marked debt).",
+        "taking affidavits. The French identifies agents of the Crown "
+        "or of a listed sector of the federal public administration "
+        "and provincial ministry officials and employees "
+        "(prose conditions marked debt).",
         conditions=[
             "Either the accepting person is described in s. 106(1)(a) and acts for Part I or its regulations, or the accepting person is described in s. 106(1)(b) and acts for this Part, Part II or regulations under either",
             "The officer or employee meets the statutory institutional requirement and has all the powers of a commissioner for taking affidavits",
@@ -854,7 +868,10 @@ DATA += [
         "either law and increase or decrease amounts payable to or in "
         "respect of people employed or resident in that country. Subject "
         "to s. 107(4), any such agreement may extend to similar "
-        "arrangements for a provincial pension plan.",
+        "arrangements for a provincial pension plan. Where the English "
+        "text says foreign law provides for the payments, the French "
+        "text describes funds allocated to those payments under that "
+        "law. Any difference in the trigger remains for adjudication.",
         conditions=[
             "Law of a country other than Canada makes provision for the payment of old age or other benefits including survivors' or disability benefits",
             "Terms and conditions are approved by the Governor in Council",
