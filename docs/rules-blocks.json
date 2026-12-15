@@ -3893,6 +3893,62 @@
             "versions after the pinned date"
           ],
           "statementHash": "stmt-4f0fd5bf"
+        },
+        {
+          "layer": "cross-family-judge",
+          "who": "independent cross-family lawyer agent — OpenAI Codex, gpt-6-luna",
+          "date": "2026-12-15",
+          "sourceVersion": "Excise Tax Act (E-15), Justice Canada XML snapshot 855cdfc65207a6906c414e09a77d7f93267c5356; English and French lims:pit-date 2026-10-29 (consolidation 2026-10-30)",
+          "scope": "22/22 rules; 176/176 fields across kind, actor, statement, conditions, amounts, formula, overrides and defLinks; English and French text read for every rule.",
+          "found": {
+            "byField": {
+              "statement": {
+                "wrong": 2,
+                "contestable": 8
+              },
+              "overrides": {
+                "contestable": 7
+              },
+              "defLinks": {
+                "contestable": 3,
+                "wrong": 1,
+                "missing": 2
+              },
+              "kind": {
+                "contestable": 2
+              },
+              "conditions": {
+                "contestable": 8,
+                "missing": 2
+              },
+              "actor": {
+                "contestable": 2
+              },
+              "formula": {
+                "contestable": 1
+              },
+              "amounts": {
+                "wrong": 1
+              }
+            },
+            "classes": [
+              "reviewer commentary embedded in statement (error-pattern 46)",
+              "omitted conditions and narrowed operative scope (error-patterns 42 and 45)",
+              "incomplete override/deeming wording",
+              "missing or unrelated definition links",
+              "upper-limit amount mislabeled as minimum",
+              "compound-kind and bilingual-text contestable points"
+            ],
+            "summary": "137 fields ok; 39 non-ok: 4 wrong, 4 missing and 31 contestable. Wrong: ETA-278-1 statement contains reviewer commentary; ETA-279-B defLinks points to an unrelated electronic-filing definition; ETA-280p2 amounts labels a $25 upper limit as a minimum; ETA-280p3-2 statement omits “applicable”. Missing: ETA-280-11 and ETA-280-401 selected-listed-financial-institution defLinks; ETA-280p3-1 and ETA-280p3-2 conditions. See raw verdicts for all anchored reasons, gap calls and disagreements."
+          },
+          "artifact": "verifications/eta-admin-return-interest/openai-codex-gpt-6-luna-2026-12-15.json and verifications/eta-admin-return-interest/openai-codex-gpt-6-luna-2026-12-15.md",
+          "notChecked": [
+            "case law",
+            "guidance divergence",
+            "provisions outside the closure",
+            "versions after the pinned date"
+          ],
+          "statementHash": "stmt-4f0fd5bf"
         }
       ],
       "boundary": "suite-passing",
