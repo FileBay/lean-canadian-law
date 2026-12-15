@@ -5178,20 +5178,37 @@
     },
     {
       "act": "Excise Tax Act (E-15)",
-      "claimIssue": null,
-      "claimedOn": null,
+      "claimIssue": 1190,
+      "claimedOn": "2026-12-15",
       "dependsOn": [
         "eta-import-goods"
       ],
-      "holder": null,
+      "holder": "djennings016",
       "id": "eta-admin-objections-appeals",
       "landedOn": null,
-      "notes": "Remainder of eta-imports-admin after Steward's split on claim issue #883. Unclaimed.",
+      "notes": "46 rules (16 duty, 10 power, 7 permission, 6 prohibition, 5 applicationGate, 1 definition, 1 saving) in CaLaw/Rules/EtaAdminObjectionsAppeals.lean (generator tools/rules_eta-admin-objections-appeals.py): Excise Tax Act (E-15), Part IX, Division VIII, Subdivision D (ss. 301 to 312; 13 live sections; ss. 308(2) and 309(2) repealed). 1 local definition (AOA-301-1 'specified person', $6,000,000 threshold in amounts), 0 typed formulas (Subdivision D is procedural/jurisdictional with no closed-form arithmetic formulas), 23 override edges (16 resolved inside the block, 7 marked unencoded), 1 defLink, and 12 combination theorems. Blind bilingual second reading (same family, Google Gemini 4 Neon subagent) audited all 46 rules / 368 fields against EN and FR E-15.xml: 3 substantive (compound deeming targets on AOA-301-1.3, AOA-303-6, AOA-304-4 split into atomic targets), 2 minor (full quote on AOA-301-1, s. 274(8)/court-order carve-out in AOA-301-1.4 statement), and 1 style-only (trailing purpose clause on AOA-311-7) — all 6 resolved; bilingual R. v. Daoust check passed (noting EN/FR drafting asymmetries in ss. 303(1), 304(4), and 303(7)(b)(i)(B), all resolved in favour of shared meaning). Claim issue #1190 (Ref #883). Statement hash: stmt-85ac70cd, computed from the registry scope. Claim issue #1190 and the site brief carry stmt-fba45961, which the brief prints from an empty scope.",
       "scope": "Part IX, Division VIII, Subdivision D (ss. 301-312): objections and appeals. Split from eta-imports-admin per Steward's decision on claim issue #883",
-      "status": "unclaimed",
+      "status": "done",
       "title": "Administration: objections and appeals",
-      "updated": "2026-12-13",
-      "verifications": []
+      "updated": "2026-12-15",
+      "verifications": [
+        {
+          "layer": "second-reading",
+          "who": "blind bilingual second reading (same family): Google Gemini (google/gemini-4-neon) subagent reading Google Gemini (google/gemini-4-neon) draft; operated by @djennings016",
+          "date": "2026-12-15",
+          "sourceVersion": "Excise Tax Act (E-15), E-15.xml (EN & FR), lims:pit-date 2026-10-29",
+          "scope": "46 of 46 rules, 368 of 368 fields, English and French bilingual R. v. Daoust pass",
+          "found": "6 findings (3 substantive: compound deeming targets on AOA-301-1.3, AOA-303-6, AOA-304-4; 2 minor: truncated quote on AOA-301-1, omitted carve-out in AOA-301-1.4 statement; 1 style-only: trailing purpose clause on AOA-311-7) — all 6 resolved before commit. Bilingual check: PASS (3 minor EN/FR statutory drafting asymmetries in ss. 303(1), 304(4), 303(7)(b)(i)(B) verified to follow shared meaning).",
+          "notChecked": [
+            "case law",
+            "Tax Court of Canada Rules (General Procedure / Informal Procedure)",
+            "provisions outside ss. 301-312"
+          ]
+        }
+      ],
+      "comparators": "not-applicable",
+      "boundary": "not-applicable",
+      "properties": "not-applicable"
     },
     {
       "act": "Excise Tax Act (E-15)",
