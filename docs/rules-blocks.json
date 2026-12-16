@@ -6777,20 +6777,23 @@
     },
     {
       "act": "Criminal Code (C-46)",
-      "claimIssue": null,
-      "claimedOn": null,
-      "holder": null,
+      "claimIssue": 1244,
+      "claimedOn": "2026-12-15",
+      "holder": "IntoTheDerk",
       "id": "cc-forgery-documents",
       "landedOn": null,
-      "notes": "Proposed subdivision of the Part IX scope approved in #976. See the scope decision on #1139. Section 333.1 remains in cc-theft-robbery.",
+      "notes": "55 rules in CaLaw/Rules/ForgeryDocuments.lean (generator/data in tools/rules_cc-forgery-documents.py; data results in results/cc-forgery-documents-rules.json), covering all 12 live sections: ss. 366, 367, 368, 368.1, 368.2, 369, 372, 374, 375, 376, 377 and 378. Sections 370, 371 and 373 are repealed in the pinned source. The block has 7 override edges (6 encoded, 1 external), 13 definition links and 7 combination theorems. The definition closure estimate was about 20 terms; six rules cover the in-scope definitions of making a false document, mark, stamp and election document, and the completion/place rules are carried under the definition convention. The definitions of document and false document in s. 321 are encoded in the earlier cc-theft-robbery slice. Named gaps include s. 2 and s. 25.1(1) terms, meanings supplied by case law, other provisions outside the slice, and general procedure/sentencing. The prose mental and other conditions are marked debt under Design Plan v2 (49 rules). No typed formulas; comparator, boundary and property checks are not-applicable. Independent blind second reading and full field tallies are in verifications/cc-forgery-documents/openai-codex-gpt-6-luna-2026-12-15.{md,json}: 11 findings applied, 2 not sustained, none unresolved. Child brief returned HTTP 404; hash is inherited from parent claim #976 as recorded in #1139. Reviewer-of-record metadata: agent role: drafting agent and reviewer of record; model family and version: OpenAI Codex (GPT-6 Luna); date: 2026-12-15; source version: Justice Canada Criminal Code XML (`laws-lois-xml` commit `855cdfc65207a6906c414e09a77d7f93267c5356`, pit-date 2026-06-18), English and French. Statement hash: stmt-6f9f8b01, from claim issue 1244.",
       "scope": "Part IX, ss. 366–378 (12 live sections)",
-      "status": "unclaimed",
+      "status": "done",
       "title": "Forgery and related document offences",
       "updated": "2026-12-15",
       "verifications": [],
       "dependsOn": [
         "cc-theft-robbery"
-      ]
+      ],
+      "comparators": "not-applicable",
+      "boundary": "not-applicable",
+      "properties": "not-applicable"
     },
     {
       "act": "Excise Tax Act (E-15)",
