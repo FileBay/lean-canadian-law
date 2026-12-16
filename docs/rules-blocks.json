@@ -3362,20 +3362,42 @@
     },
     {
       "act": "Criminal Code (C-46)",
-      "claimIssue": null,
-      "claimedOn": null,
-      "holder": null,
+      "claimIssue": 1303,
+      "claimedOn": "2026-12-16",
+      "holder": "FileBay",
       "id": "cc-sentencing-dispositions-surcharges",
       "landedOn": null,
-      "notes": "Unclaimed child of the split approved on claim issue #1280. The parent claim remains open.",
+      "notes": "Child 5 of the split approved on claim issue #1280 (the parent claim remains open). Claimed as issue #1303. Encoded ss. 735, 736, 737 and 737.1 of the Criminal Code in CaLaw/Rules/SentencingSurcharges.lean from tools/rules_cc-sentencing-dispositions-surcharges.py (data-driven), importing CaLaw.Rules. 33 rules (10 duty, 9 definition, 5 permission, 4 power, 3 applicationGate, 2 penalty), 1 typed formula (s. 737(2)(a): the victim surcharge on an offence for which a fine is imposed = 30% of that fine); the s. 737(2)(b) amounts ($100 summary, $200 indictable, where no fine is imposed), the s. 735(1)(b) organization maximum (one hundred thousand dollars, printed in words) and the s. 736(1) two-year period are recorded in amounts without a formula. 34 override edges (17 resolved inside the block; 17 marked unencoded: the gate edges to ss. 734(3) to (7), 734.3, 734.5, 734.6, 734.7 and 734.8 in cc-sentencing-dispositions-fines, the deemings of ss. 736(3) and 737(7), and the s. 735(1) opening words), 2 definition links, 51 prose conditions on 28 rules recorded as marked debt under Design Plan v2. Definition closure: encoded in-block is undue hardship (s. 737(2.2), for s. 737(2.1)). Relied on by reference: default of payment (s. 734(3)) and ss. 734 to 734.8 (cc-sentencing-dispositions-fines), s. 730 discharges (cc-sentencing-dispositions-discharge), ss. 738 and 739 restitution orders (cc-sentencing-dispositions-restitution), Form 34.1 (Part XXVIII), the s. 2 terms organization, offender and victim, and the Controlled Drugs and Substances Act and Cannabis Act. Named gaps: appropriate agreement, admissible to a program, gravity of the offence and degree of responsibility, reasonable time, readily ascertainable, and anything that lives in case law. French: s. 737(5) 'victimes d'actes criminels' (acte criminel is the Code's French term for an indictable offence) is flagged, not adjudicated; the English is encoded. Second reading: same-family, fresh Anthropic Claude readers with the English and French text (round 1: 297 fields, 6 wrong, 12 defensible; round 2: 90 fields, 0 wrong, 4 defensible); every wrong finding applied; record in verifications/cc-sentencing-dispositions-surcharges/second-reading-2026-12-16.md. Comparators (tools/comparators.py, English and French): 1 formula rule, 0 unaccounted items. Accounting (tools/accounting.py): 33 rules, 1 item adjudicated, not a defect: 'deemed' in s. 737(7) is covered by the deeming edge on CC-737-7-b, which encodes para. (b). Statement hash: stmt-7f28dbe9, from claim issue 1303.",
       "scope": "Part XXIII: ss. 735 to 737.1 (organization fines, fine options and surcharges). Split from cc-sentencing-dispositions per Steward's decision on claim issue #1280",
-      "status": "unclaimed",
+      "status": "done",
       "title": "Organization fines, fine options and surcharges",
       "updated": "2026-12-16",
-      "verifications": [],
+      "verifications": [
+        {
+          "layer": "second-reading",
+          "who": "lawyer agent run as fresh sub-agents, same-family: Anthropic Claude (claude-opus-5-5) in Claude Code, the same model family as the drafter",
+          "date": "2026-12-16",
+          "sourceVersion": "Criminal Code (C-46), Justice Canada laws-lois-xml commit 855cdfc65207a6906c414e09a77d7f93267c5356; English eng/acts/C-46.xml and French fra/lois/C-46.xml, lims:pit-date 2026-07-18, lims:current-date 2026-07-21",
+          "scope": "all 33 rules, 9 fields each, English and French, in round 1 (297 fields), with the typed formula worked by hand; revised rules in round 2",
+          "found": "Round 1: 6 wrong (2 overrides, 4 conditions), 12 defensible; round 2: 0 wrong, 4 defensible. No formula finding was wrong. All wrong findings applied.",
+          "artifact": "verifications/cc-sentencing-dispositions-surcharges/second-reading-2026-12-16.md and the three verdict files beside it",
+          "notChecked": [
+            "case law",
+            "guidance divergence",
+            "provisions outside the closure",
+            "versions after the pinned date"
+          ]
+        }
+      ],
       "dependsOn": [
         "pilot-cc"
-      ]
+      ],
+      "comparators": "run-clean",
+      "boundary": "suite-passing",
+      "properties": "proved",
+      "comparatorsNote": "1 formula rule and 0 unaccounted comparator items in the English and French XML.",
+      "boundaryNote": "tests/boundary/BoundarySentencingSurcharges.lean: 2 generated theorems over the s. 737(2)(a) formula, by decide.",
+      "propertiesNote": "Proved over the full input range in CaLaw/Rules/SentencingSurchargesProperties.lean: the s. 737(2)(a) surcharge is 30% of the fine, never negative on a nonnegative fine, and never falls as the fine rises. The s. 737(2)(b) and s. 735(1)(b) amounts are fixed and carry no formula; which paragraph applies is a condition; the waiver, reduction and increase powers are court discretions."
     },
     {
       "act": "Criminal Code (C-46)",
