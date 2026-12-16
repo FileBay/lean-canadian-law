@@ -1587,3 +1587,24 @@ belong in `statement` (and `conditions`), never `overrides`; the
 second reading must verify that every `override` edge states an
 actual override, saving, clarification, or deeming rather than
 borrowing another provision as a counterfactual yardstick.
+
+### 95. Reviewer commentary embedded in the operative statement
+
+A rule's `statement` carries internal drafting or review notes as if
+they were part of the operative proposition. Instance: the Excise Tax
+Act `s. 278(1)` rule (`ETA-278-1` in `eta-admin-return-interest`),
+whose statement correctly summarizes the duty to file in the
+`"prescribed manner"` but then appends `"For the manner of filing a
+form, s. 123(1) 'prescribed' means authorized by the Minister
+(RF-123-PRESCRIBED). French says the modalities the Minister
+determines. The particular manner is a named gap. Prose conditions
+marked debt."` The enacted subsection says only that every person
+required under Part IX to file `"shall file the return with the Minister
+in the prescribed manner"`; the appended note is commentary, not a
+second operative rule. The same reviewer marker `"Prose conditions
+marked debt"` appears in statements across this 22-rule block. Check:
+no complete mechanical form. A marker scan for phrases such as
+`"Prose conditions marked debt"`, `"named gap"`, or `"stays in
+prose"` can flag likely contamination, but a second reading must
+compare every statement against the provision and distinguish useful
+interpretive explanation from non-operative editorial text.

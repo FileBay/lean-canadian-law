@@ -5211,6 +5211,326 @@
       "verifications": [
         {
           "layer": "cross-family-judge",
+          "who": "independent lawyer agent — OpenAI Codex, gpt-6-luna",
+          "date": "2026-12-13",
+          "sourceVersion": "Excise Tax Act (E-15), Justice Canada XML snapshot 855cdfc65207a6906c414e09a77d7f93267c5356; English and French lims:pit-date 2026-10-29 (consolidation 2026-10-30)",
+          "scope": "22/22 rules; nine fields per rule; English and French provision text. French sections 279 and 280.1-280.3 read in full.",
+          "found": {
+            "byField": {
+              "statement": 9,
+              "conditions": 9,
+              "overrides": 3,
+              "defLinks": 1,
+              "amounts": 1
+            },
+            "classes": [
+              "editorial commentary embedded in statements",
+              "omitted statutory triggers or temporal limits in conditions",
+              "incomplete override wording",
+              "unrelated definition link",
+              "imprecise amount label"
+            ],
+            "contestedBilingualPoint": "A prior aggregate account escalated E-15 s. 280.3 English “paid” / French “versé”. This run and an isolated adjudication found no distinct trigger established by the packet; no prior item-level artifact is registered."
+          },
+          "artifact": "verifications/eta-admin-return-interest/openai-codex-gpt-6-luna-2026-12-13.json, verifications/eta-admin-return-interest/openai-codex-gpt-6-luna-2026-12-13.md, and verifications/eta-admin-return-interest/packets-2026-12-13.json",
+          "notChecked": [
+            "case law",
+            "guidance divergence",
+            "provisions outside the closure",
+            "versions after the pinned date"
+          ],
+          "statementHash": "stmt-4f0fd5bf"
+        },
+        {
+          "layer": "second-reading",
+          "who": "independent lawyer agent — OpenAI Codex, gpt-6-luna",
+          "date": "2026-12-14",
+          "sourceVersion": "Excise Tax Act (E-15), Justice Canada XML snapshot 855cdfc65207a6906c414e09a77d7f93267c5356; English and French lims:pit-date 2026-10-29 (consolidation 2026-10-30)",
+          "scope": "22/22 rules; 176/176 judgments across kind, actor, statement, conditions, amounts, formula, overrides and defLinks; English and French provision text read for every rule.",
+          "found": {
+            "byField": {
+              "statement": {
+                "wrong": 9,
+                "contestable": 1
+              },
+              "conditions": {
+                "wrong": 1,
+                "missing": 9
+              },
+              "overrides": {
+                "wrong": 2,
+                "missing": 2
+              },
+              "defLinks": {
+                "wrong": 1
+              },
+              "amounts": {
+                "wrong": 1
+              },
+              "kind": {
+                "contestable": 1
+              }
+            },
+            "classes": [
+              "editorial commentary embedded in statements",
+              "omitted statutory triggers or temporal limits in conditions",
+              "incomplete override wording and missing exception edges",
+              "unrelated definition link",
+              "imprecise amount label",
+              "compound kind and bilingual trigger contestable points",
+              "new error-pattern 46: reviewer commentary embedded in the operative statement"
+            ],
+            "summary": "No rules changed. Two unresolved escalations concern s. 280.3: whether English “paid” includes French “versé” for extinguishment timing, and how one rule kind represents the compound non-application and deeming provision. An isolated same-runner rereading found the bilingual point unresolved; gpt-6.2-sol was unavailable. See raw record for quoted bases and disagreements. New statement-contamination pattern recorded as docs/error-patterns.md #46."
+          },
+          "artifact": "verifications/eta-admin-return-interest/openai-codex-gpt-6-luna-2026-12-14.json and verifications/eta-admin-return-interest/openai-codex-gpt-6-luna-2026-12-14.md and verifications/eta-admin-return-interest/packets-openai-codex-gpt-6-luna-2026-12-14.json",
+          "notChecked": [
+            "case law",
+            "guidance divergence",
+            "provisions outside the closure",
+            "versions after the pinned date"
+          ],
+          "statementHash": "stmt-4f0fd5bf"
+        },
+        {
+          "layer": "second-reading",
+          "who": "independent lawyer agent, second reading — OpenAI Codex, gpt-6-luna",
+          "date": "2026-12-14",
+          "sourceVersion": "Excise Tax Act (E-15), Justice Canada XML snapshot 855cdfc65207a6906c414e09a77d7f93267c5356; English and French; consolidation 2026-10-30 (lims:pit-date 2026-10-29)",
+          "scope": "22/22 rules; 176/176 fields across kind, actor, statement, conditions, amounts, formula, overrides and defLinks; English and French provision text read for every rule.",
+          "found": {
+            "byField": {
+              "actor": {
+                "contestable": 1
+              },
+              "amounts": {
+                "wrong": 1
+              }
+            },
+            "classes": [
+              "contestable duty-bearer identity under passive signing language",
+              "amount descriptor reverses statutory upper-limit direction"
+            ],
+            "disagreements": "58 field verdict differences against three prior raw runs; itemized in the summary and raw record.",
+            "summary": "ETA-279-A.actor remains contestable on who bears the signature duty; ETA-280p2.amounts calls the $25 ceiling a minimum. No rules were modified."
+          },
+          "artifact": "verifications/eta-admin-return-interest/openai-codex-gpt-6-luna-independent-reading-2026-12-14.json and verifications/eta-admin-return-interest/openai-codex-gpt-6-luna-independent-reading-2026-12-14.md",
+          "notChecked": [
+            "case law",
+            "guidance divergence",
+            "provisions outside the closure",
+            "versions after the pinned date"
+          ],
+          "statementHash": "stmt-4f0fd5bf"
+        },
+        {
+          "layer": "cross-family-judge",
+          "who": "independent lawyer agent, cross-family judge: OpenAI Codex, gpt-6-luna",
+          "date": "2026-12-14",
+          "sourceVersion": "Excise Tax Act (E-15), Justice Canada XML snapshot 855cdfc65207a6906c414e09a77d7f93267c5356; consolidation 2026-10-30; lims:pit-date 2026-10-29; English and French",
+          "scope": "22/22 rules; 176/176 field verdicts; bilingual pass on every provision",
+          "found": {
+            "byField": {
+              "statement": {
+                "wrong": 2
+              },
+              "conditions": {
+                "missing": 2
+              },
+              "amounts": {
+                "wrong": 1
+              },
+              "defLinks": {
+                "missing": 2
+              },
+              "kind": {
+                "contestable": 1
+              },
+              "actor": {
+                "contestable": 1
+              }
+            },
+            "classes": [
+              "reviewer commentary embedded in statement (error-pattern 46)",
+              "upper limit mislabeled as minimum",
+              "missing conditional trigger",
+              "missing external definition links",
+              "compound rule kind and bilingual payment trigger escalated"
+            ],
+            "summary": "167 ok, 3 wrong, 4 missing, 2 contestable. ETA-278-1 statement contains editorial commentary; ETA-280p2 amount descriptor reverses $25 ceiling; ETA-280-3 and ETA-280p3-2 conditions omit predicates; ETA-280-11 and ETA-280-401 omit selected-listed-financial-institution definition links; ETA-279-A actor and ETA-280p3-2 kind remain contestable. No rules modified."
+          },
+          "artifact": "verifications/eta-admin-return-interest/openai-codex-gpt-6-luna-cross-family-2026-12-14.json and verifications/eta-admin-return-interest/openai-codex-gpt-6-luna-cross-family-2026-12-14.md",
+          "notChecked": [
+            "case law",
+            "guidance divergence",
+            "provisions outside the closure",
+            "versions after the pinned date"
+          ],
+          "statementHash": "stmt-4f0fd5bf"
+        },
+        {
+          "layer": "cross-family-judge",
+          "who": "independent cross-family lawyer agent — OpenAI Codex, gpt-6-luna",
+          "date": "2026-12-15",
+          "sourceVersion": "Excise Tax Act (E-15), Justice Canada XML snapshot 855cdfc65207a6906c414e09a77d7f93267c5356; English and French lims:pit-date 2026-10-29 (consolidation 2026-10-30)",
+          "scope": "22/22 rules; 176/176 fields across kind, actor, statement, conditions, amounts, formula, overrides and defLinks; English and French text read for every rule.",
+          "found": {
+            "byField": {
+              "statement": {
+                "wrong": 2,
+                "contestable": 8
+              },
+              "overrides": {
+                "contestable": 7
+              },
+              "defLinks": {
+                "contestable": 3,
+                "wrong": 1,
+                "missing": 2
+              },
+              "kind": {
+                "contestable": 2
+              },
+              "conditions": {
+                "contestable": 8,
+                "missing": 2
+              },
+              "actor": {
+                "contestable": 2
+              },
+              "formula": {
+                "contestable": 1
+              },
+              "amounts": {
+                "wrong": 1
+              }
+            },
+            "classes": [
+              "reviewer commentary embedded in statement (error-pattern 46)",
+              "omitted conditions and narrowed operative scope (error-patterns 42 and 45)",
+              "incomplete override/deeming wording",
+              "missing or unrelated definition links",
+              "upper-limit amount mislabeled as minimum",
+              "compound-kind and bilingual-text contestable points"
+            ],
+            "summary": "137 fields ok; 39 non-ok: 4 wrong, 4 missing and 31 contestable. Wrong: ETA-278-1 statement contains reviewer commentary; ETA-279-B defLinks points to an unrelated electronic-filing definition; ETA-280p2 amounts labels a $25 upper limit as a minimum; ETA-280p3-2 statement omits “applicable”. Missing: ETA-280-11 and ETA-280-401 selected-listed-financial-institution defLinks; ETA-280p3-1 and ETA-280p3-2 conditions. See raw verdicts for all anchored reasons, gap calls and disagreements."
+          },
+          "artifact": "verifications/eta-admin-return-interest/openai-codex-gpt-6-luna-2026-12-15.json and verifications/eta-admin-return-interest/openai-codex-gpt-6-luna-2026-12-15.md",
+          "notChecked": [
+            "case law",
+            "guidance divergence",
+            "provisions outside the closure",
+            "versions after the pinned date"
+          ],
+          "statementHash": "stmt-4f0fd5bf"
+        },
+        {
+          "layer": "cross-family-judge",
+          "who": "independent cross-family lawyer agent — OpenAI Codex, gpt-6-luna",
+          "date": "2026-12-15",
+          "sourceVersion": "Excise Tax Act (E-15), Justice Canada XML snapshot 855cdfc65207a6906c414e09a77d7f93267c5356; EN and FR lims:pit-date 2026-10-29; consolidation 2026-10-30",
+          "scope": "22/22 rules; 176/176 fields across kind, actor, statement, conditions, amounts, formula, overrides and defLinks; English and French text read for every rule.",
+          "found": {
+            "byField": {
+              "kind": {
+                "contestable": 1
+              },
+              "actor": {
+                "contestable": 1
+              },
+              "statement": {
+                "wrong": 7,
+                "contestable": 1
+              },
+              "conditions": {
+                "missing": 2
+              },
+              "amounts": {
+                "wrong": 1
+              },
+              "overrides": {
+                "contestable": 1,
+                "wrong": 1
+              },
+              "defLinks": {
+                "wrong": 1,
+                "missing": 3
+              }
+            },
+            "classes": [
+              "narrowed definition scope",
+              "reviewer commentary embedded in statements",
+              "incomplete override wording",
+              "unrelated or missing definition links",
+              "upper limit mislabeled as minimum",
+              "missing trigger conditions",
+              "compound rule-kind question",
+              "bilingual extinguishment trigger unresolved"
+            ],
+            "summary": "157 ok; 10 wrong, 5 missing and 4 contestable. Findings and disagreements are itemized in the artifact."
+          },
+          "artifact": "verifications/eta-admin-return-interest/openai-codex-gpt-6-luna-r2-2026-12-15.json, verifications/eta-admin-return-interest/openai-codex-gpt-6-luna-r2-2026-12-15.md, and verifications/eta-admin-return-interest/packets-openai-codex-gpt-6-luna-r2-2026-12-15.json",
+          "notChecked": [
+            "case law",
+            "guidance divergence",
+            "provisions outside the closure",
+            "versions after the pinned date"
+          ],
+          "statementHash": "stmt-4f0fd5bf"
+        },
+        {
+          "layer": "cross-family-judge",
+          "who": "independent cross-family lawyer agent — OpenAI Codex, gpt-6-luna",
+          "date": "2026-12-15",
+          "sourceVersion": "Excise Tax Act (E-15), Justice Canada XML snapshot 855cdfc65207a6906c414e09a77d7f93267c5356; English and French lims:pit-date 2026-10-29 (consolidation 2026-10-30)",
+          "scope": "22/22 rules; 176/176 field judgments across kind, actor, statement, conditions, amounts, formula, overrides and defLinks; English and French text read for every rule.",
+          "found": {
+            "byField": {
+              "statement": {
+                "wrong": 20,
+                "contestable": 2
+              },
+              "defLinks": {
+                "missing": 4,
+                "wrong": 1,
+                "contestable": 1
+              },
+              "overrides": {
+                "wrong": 1,
+                "contestable": 6
+              },
+              "conditions": {
+                "missing": 3,
+                "contestable": 4
+              },
+              "actor": {
+                "contestable": 2
+              },
+              "amounts": {
+                "wrong": 1
+              },
+              "kind": {
+                "contestable": 1
+              }
+            },
+            "classes": [
+              "editorial commentary embedded in statements",
+              "narrowed statutory timing or scope",
+              "missing or irrelevant definition links",
+              "incomplete override/deeming coverage",
+              "bilingual wording divergence",
+              "upper-limit amount mislabeled as minimum",
+              "compound-kind question"
+            ],
+            "summary": "130 fields ok; 46 non-ok: 23 wrong, 16 contestable and 7 missing. Main pattern: reviewer and implementation commentary embedded in operative statements. Additional findings concern definition links, s. 280 override/deeming edges, s. 280.3 conditions, and the $25 upper limit."
+          },
+          "artifact": "verifications/eta-admin-return-interest/openai-codex-gpt-6-luna-r3-2026-12-15.json, verifications/eta-admin-return-interest/openai-codex-gpt-6-luna-r3-2026-12-15.md, and verifications/eta-admin-return-interest/packets-openai-codex-gpt-6-luna-r3-2026-12-15.json",
+          "notChecked": [
+            "case law",
+            "guidance divergence",
+            "provisions outside the closure",
+            "versions after the pinned date"
+          ],
+          "statementHash": "stmt-4f0fd5bf",
           "who": "independent blind bilingual judge, Google Gemini (google/gemini-4-neon, via Antigravity under @muzammilrahimi); cross-family to the recorded Grok drafter",
           "date": "2026-12-13",
           "sourceVersion": "Excise Tax Act (E-15), E-15.xml, English and French, lims:pit-date 2026-10-29, lims:current-date 2026-10-29, src-data/laws-lois-xml",
