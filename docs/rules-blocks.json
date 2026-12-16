@@ -5649,6 +5649,61 @@
     },
     {
       "act": "Excise Tax Act (E-15)",
+      "claimIssue": 1136,
+      "claimedOn": "2026-12-15",
+      "dependsOn": [
+        "eta-import-goods"
+      ],
+      "holder": "richardsondx",
+      "id": "eta-admin-relief-direct-penalties",
+      "landedOn": "2026-12-15",
+      "notes": "21 rules, 5 override edges and 3 typed formulas in CaLaw/Rules/EtaAdminReliefDirectPenalties.lean. Accounting found zero unaccounted items. Comparator scan identified three French C1 pattern gaps adjudicated in the separate bilingual reading at verifications/eta-admin-relief-direct-penalties/second-reading-2026-12-15.md. Generated boundary suite passes six cases with one cap-shift gap, addressed by targeted cap-edge cases in the slice. Statement hash: stmt-cb1b0747, from claim issue 1136.",
+      "scope": "Part IX, Division VIII, Subdivision B (ss. 281–285, including decimal sections). First child approved on #1136 under parent #883.",
+      "status": "done",
+      "title": "Administration: relief and direct penalties",
+      "updated": "2026-12-15",
+      "verifications": [
+        {
+          "layer": "second-reading",
+          "who": "independent lawyer agent, OpenAI Codex (GPT-6 Luna), second-reading judge",
+          "date": "2026-12-15",
+          "sourceVersion": "Justice Canada laws-lois-xml commit 855cdfc65207a6906c414e09a77d7f93267c5356; Excise Tax Act (E-15) English and French consolidations 2026-10-29; EN SHA-256 a7177f17c66f30b37dc47c9bc38f672540840dd3fb86714b90cecaf49c9fbbac; FR SHA-256 442c23e426c2eba8989870e11078136c0960f623043de1c950cb065cbe192c61",
+          "scope": "All 21 rules; all eight fields (168 fields); bilingual EN/FR text pass.",
+          "found": "1 field finding: conditions contestable 1 (ETA-RP-284.01). Escalation: 1 (whether nonfiling independently triggers s. 284.01 or must cause failure to report prescribed material in a prescribed return). Golden/counts/accounting clean; comparator has 3 documented French C1 pattern notices; boundary suite 6 cases with documented s. 284.1(1) cap-shift gap and targeted cap-edge cases. Targeted boundary Lean check and full CaLaw build PASS (148 jobs).",
+          "artifact": "verifications/eta-admin-relief-direct-penalties/openai-codex-gpt-6-luna-2026-12-15.md and verifications/eta-admin-relief-direct-penalties/openai-codex-gpt-6-luna-2026-12-15.json",
+          "notChecked": [
+            "case law",
+            "guidance divergence",
+            "provisions outside the closure",
+            "versions after the pinned date"
+          ],
+          "statementHash": "stmt-cb1b0747 (verify in docs/rules-blocks.json)"
+        }
+      ],
+      "comparators": "run-with-findings",
+      "boundary": "suite-passing",
+      "properties": "limits-recorded",
+      "propertiesNote": "Exact formula evaluation and reviewed boundary cases. Caller must zero both values of irrelevant section 285 branches and supply correct statutory intermediate amounts. No general property proof is claimed."
+    },
+    {
+      "act": "Excise Tax Act (E-15)",
+      "claimIssue": null,
+      "claimedOn": null,
+      "dependsOn": [
+        "eta-import-goods"
+      ],
+      "holder": null,
+      "id": "eta-admin-penalty-special-regimes",
+      "landedOn": null,
+      "notes": "Unclaimed child of the split approved on #1136. The administrative imports parent #883 remains open.",
+      "scope": "Part IX, Division VIII, Subdivision B (ss. 285.01–285.1). Second child approved on #1136 under parent #883.",
+      "status": "unclaimed",
+      "title": "Administration: special penalty regimes",
+      "updated": "2026-12-15",
+      "verifications": []
+    },
+    {
+      "act": "Excise Tax Act (E-15)",
       "claimIssue": null,
       "claimedOn": null,
       "dependsOn": [
@@ -6840,8 +6895,29 @@
       "scope": "Part IX, ss. 323–333 (10 live sections)",
       "status": "done",
       "title": "Specialized theft and related offences",
-      "updated": "2026-12-15",
-      "verifications": [],
+      "updated": "2026-12-16",
+      "verifications": [
+        {
+          "layer": "cross-family-judge",
+          "who": "independent blind bilingual judge, Anthropic Claude Fable 5.2 (claude-fable-5-2)",
+          "date": "2026-12-16",
+          "sourceVersion": "Criminal Code (C-46), Justice Canada laws-lois-xml commit 855cdfc65207a6906c414e09a77d7f93267c5356; English eng/acts/C-46.xml, lims:pit-date 2026-07-18, lims:current-date 2026-07-21; French fra/lois/C-46.xml, lims:pit-date 2026-07-18, lims:current-date 2026-07-21",
+          "scope": "21 of 21 rules, 168 of 168 fields (kind, actor, statement, conditions, amounts, formula, overrides, defLinks), each judged against the English and French text of sections 323 to 333; bilingual pass on all 21 rules",
+          "found": "Across 21 rules and 168 fields, 155 fields match the pinned consolidation, 3 are wrong, 5 are missing something and 5 are contestable. The French text agrees for 18 rules, differs with a shared meaning for 1 and is escalated for 2.",
+          "artifact": "verifications/cc-special-theft-rules/anthropic-claude-fable-5-2-2026-12-16.md and verifications/cc-special-theft-rules/anthropic-claude-fable-5-2-2026-12-16.json",
+          "notChecked": [
+            "Lean build: lake build CaLaw was not run in this environment (the operator skipped it because the host is too small). The slice's kernel, combination and golden theorems were read, not checked",
+            "block golden check: the block's three golden theorems live in the Lean slice and depend on that build; the repository-wide golden check passed but reports nothing specific to this block",
+            "accounting as a block layer: the block has no accounting vars file; the tool was run without one and its output is attached, not re-decided",
+            "comparator accounting, boundary suites and combination properties: the registry marks them not applicable, as the block has no typed formulas",
+            "applicability after the pinned text: amending Acts, commencement orders and the Justice Laws website are not in the checkout, so no rule is confirmed as current law",
+            "case law",
+            "guidance divergence",
+            "provisions outside the closure: sections 322, 333.1, 334, 581, 583 and 787 were read for context, not judged; section 2 and section 342.1 definitions were read only where a rule uses them",
+            "versions after the pinned date (lims:pit-date 2026-07-18, lims:current-date 2026-07-21)"
+          ]
+        }
+      ],
       "dependsOn": [
         "cc-theft-robbery"
       ],
@@ -6904,44 +6980,6 @@
       "properties": "not-applicable"
     },
     {
-      "act": "Excise Tax Act (E-15)",
-      "claimIssue": 1136,
-      "claimedOn": "2026-12-15",
-      "dependsOn": [
-        "eta-import-goods"
-      ],
-      "holder": "richardsondx",
-      "id": "eta-admin-relief-direct-penalties",
-      "landedOn": "2026-12-15",
-      "notes": "21 rules, 5 override edges and 3 typed formulas in CaLaw/Rules/EtaAdminReliefDirectPenalties.lean. Accounting found zero unaccounted items. Comparator scan identified three French C1 pattern gaps adjudicated in the separate bilingual reading at verifications/eta-admin-relief-direct-penalties/second-reading-2026-12-15.md. Generated boundary suite passes six cases with one cap-shift gap, addressed by targeted cap-edge cases in the slice. Statement hash: stmt-cb1b0747, from claim issue 1136.",
-      "scope": "Part IX, Division VIII, Subdivision B (ss. 281–285, including decimal sections). First child approved on #1136 under parent #883.",
-      "status": "done",
-      "title": "Administration: relief and direct penalties",
-      "updated": "2026-12-15",
-      "verifications": [],
-      "comparators": "run-with-findings",
-      "boundary": "suite-passing",
-      "properties": "limits-recorded",
-      "propertiesNote": "Exact formula evaluation and reviewed boundary cases. Caller must zero both values of irrelevant section 285 branches and supply correct statutory intermediate amounts. No general property proof is claimed."
-    },
-    {
-      "act": "Excise Tax Act (E-15)",
-      "claimIssue": null,
-      "claimedOn": null,
-      "dependsOn": [
-        "eta-import-goods"
-      ],
-      "holder": null,
-      "id": "eta-admin-penalty-special-regimes",
-      "landedOn": null,
-      "notes": "Unclaimed child of the split approved on #1136. The administrative imports parent #883 remains open.",
-      "scope": "Part IX, Division VIII, Subdivision B (ss. 285.01–285.1). Second child approved on #1136 under parent #883.",
-      "status": "unclaimed",
-      "title": "Administration: special penalty regimes",
-      "updated": "2026-12-15",
-      "verifications": []
-    },
-    {
       "act": "Canada Labour Code (L-2)",
       "claimIssue": null,
       "claimedOn": "2026-12-15",
@@ -6954,7 +6992,25 @@
       "status": "done",
       "title": "Individual termination of employment (semantic pilot)",
       "updated": "2026-12-15",
-      "verifications": []
+      "verifications": [
+        {
+          "layer": "second-reading",
+          "who": "independent lawyer agent, OpenAI Codex (GPT-6 Luna runner)",
+          "model": "openai-codex-gpt-6-luna",
+          "date": "2026-12-15",
+          "sourceVersion": "Canada Labour Code (L-2), Justice Canada laws-lois-xml commit 855cdfc65207a6906c414e09a77d7f93267c5356; EN/FR consolidation 2026-10-30 (lims pit-date 2026-10-20; current-date 2026-10-29); XML SHA-256 EN 91159c8df7dadc1815582a3349893dbc4c01a5c56aaf665c67a331d6379ad73e, FR c46ef8c6be95a93f27050b9efca6ca62a8a55ccc92a18ce4264ec048ac8418e4",
+          "scope": "4 of 4 rules; 32 of 32 fields (kind, actor, statement, conditions, amounts, formula, overrides, defLinks); full English/French s. 230 comparison",
+          "found": "0 wrong, 0 missing, 0 contestable fields; 4 gap calls; 0 escalations. Golden and counts checks passed; no block accounting vars or typed formulas; lake build CaLaw passed. No prior run to disagree with.",
+          "artifact": "verifications/clc-termination/openai-codex-gpt-6-luna-2026-12-15.json and verifications/clc-termination/openai-codex-gpt-6-luna-2026-12-15.md",
+          "notChecked": [
+            "case law",
+            "guidance divergence",
+            "provisions outside the closure",
+            "versions after the pinned date"
+          ],
+          "statementHash": "stmt-302b8f43 (verify in docs/rules-blocks.json)"
+        }
+      ]
     }
   ],
   "claimRule": "To claim a block, open a GitHub issue titled 'Claim: <block-id>' from the block-claim issue template BEFORE starting any encoding, and check first that no open claim issue exists for the same block ID. A claim lapses 30 days after its last update if no pull request has appeared; posting any progress update on the claim issue restarts the 30 days. A lapsed claim is closed and the block returns to unclaimed. The block's landing pull request updates this entry to done (the change takes effect at merge) and closes the claim issue by naming it with 'Closes #N' in the pull request body. Maintainers may set a block to in-review while its pull request is under active review, and mirror fresh claims into this file so the record does not lag the issues.",

@@ -5009,8 +5009,7 @@ inductive ItaAaFact where
   | entireOrAlmostEntirePurposeTaxBenefit
   | otherEconomicSubstanceLackFactor
   | s245_2AppliesToAvoidanceTransaction
-  | disclosedUnderS237_3Or237_4
-  | s245_5_2RelianceExceptionApplies
+  | personDisclosedUnderS237_3Or237_4
   | reasonableToConcludeS245_2WouldNotApply
   | reliedOnPublishedAdminGuidance
   | reliedOnCourtDecisions
