@@ -115,7 +115,7 @@ def R(rid, provision, section, kind, actor, statement, *,
 def source_exception():
     return E(
         "exception",
-        "receipt from a financial entity or public body or from a person acting for such a client",
+        "receipt from a financial entity or public body or from a person acting on behalf of a client that is a financial entity or public body",
         "unless the amount is received from a financial entity or public body or from a person who is acting on behalf of a client that is a financial entity or public body",
         "The excluded source category is a fact pattern, not an encoded provision.",
     )
@@ -183,13 +183,13 @@ DATA = [
     ),
     R(
         D_CENTRE, "2(1)", "2", "definition", "the Act",
-        "Centre means the Financial Transactions and Reports Analysis Centre of Canada established by section 41 of the Act. That section is not encoded in this block.",
+        "In subsection 2(1) of the Act, Centre means the Financial Transactions and Reports Analysis Centre of Canada established by section 41 of the Act. That section is not encoded in this block.",
         quote="Centre means the Financial Transactions and Reports Analysis Centre of Canada established by section 41",
         instrument="act", defined_term=True,
     ),
     R(
         D_CLIENT, "2(1)", "2", "definition", "the Act",
-        "Client includes a person or entity that engages in a financial transaction with another person or entity.",
+        "In subsection 2(1) of the Act, client includes a person or entity that engages in a financial transaction with another person or entity.",
         conditions=["the person or entity engages in a financial transaction with another person or entity"],
         quote="client includes a person or entity that engages in a financial transaction with another person or entity",
         def_links=PERSON_ENTITY, instrument="act", defined_term=True,
@@ -208,6 +208,7 @@ DATA = [
         D_EFT, "1(2)", "1", "definition", "the Act",
         "Electronic funds transfer means electronic, magnetic, or optical transmission of instructions to transfer funds, including transmission initiated and finally received by the same person or entity, with the stated SWIFT limitation and exclusions. Repealed paragraph (a) carries no rule. The nested funds and SWIFT definitions, and paragraphs 5(a) to (h.1) of the Act referred to in paragraph (f), are named gaps.",
         conditions=[
+            "the transmission is of instructions for the transfer of funds, by any electronic, magnetic or optical means",
             "a transmission of instructions that is initiated and finally received by the same person or entity is included",
             "in the case of SWIFT messages, only SWIFT MT-103 messages and their equivalent are included",
             "paragraph (b) excludes a transmission that involves the beneficiary withdrawing cash from their account",
@@ -221,7 +222,7 @@ DATA = [
     ),
     R(
         D_ENTITY, "2(1)", "2", "definition", "the Act",
-        "Entity means a body corporate, trust, partnership, fund, or unincorporated association or organization.",
+        "In subsection 2(1) of the Act, entity means a body corporate, trust, partnership, fund, or unincorporated association or organization.",
         conditions=["the thing is a body corporate, trust, partnership, fund, or unincorporated association or organization"],
         quote="entity means a body corporate, a trust, a partnership, a fund or an unincorporated association or organization",
         instrument="act", defined_term=True,
@@ -300,7 +301,7 @@ DATA = [
     ),
     R(
         D_LVC, "1(2)", "1", "definition", "the Act",
-        "Large virtual currency transaction record means a record of receipt of at least $10,000 in virtual currency in a single transaction containing the listed receipt, account, party, currency, exchange rate, reference, transaction identifier, and precious metals information. Nested dealer in precious metals and precious stones, precious metal, precious stones, and jewellery definitions are named gaps. Bilingual note: in paragraph (e) the French text requires the exchange rates used and their source “le cas échéant” (if applicable); the English text states no such qualifier there. The shared meaning is not resolved here.",
+        "Large virtual currency transaction record means a record of receipt of at least $10,000 in virtual currency in a single transaction containing the listed receipt, account, party, currency, exchange rate, reference, transaction identifier, and precious metals information. Nested dealer in precious metals and precious stones, precious metal, precious stones, and jewellery definitions are named gaps.",
         conditions=[
             "the record indicates receipt of at least $10,000 in virtual currency in a single transaction",
             "paragraph (a) requires the date of the receipt",
@@ -329,23 +330,23 @@ DATA = [
     ),
     R(
         D_PERSON, "2(1)", "2", "definition", "the Act",
-        "Person means an individual.",
+        "In subsection 2(1) of the Act, person means an individual.",
         conditions=["the person is an individual"],
         quote="person means an individual",
         instrument="act", defined_term=True,
     ),
     R(
         D_PRESCRIBED, "2(1)", "2", "definition", "the Act",
-        "Prescribed means prescribed by regulations made by the Governor in Council.",
+        "In subsection 2(1) of the Act, prescribed means prescribed by regulations made by the Governor in Council.",
         conditions=["the prescription is made by regulations made by the Governor in Council"],
         quote="prescribed means prescribed by regulations made by the Governor in Council",
         instrument="act", defined_term=True,
     ),
     R(
         D_PUBLIC, "1(2)", "1", "definition", "the Act",
-        "Public body means the listed federal or provincial departments and agents, incorporated municipal bodies and their agents, and designated public hospital organizations and their agents. The Excise Tax Act hospital-authority designation is not encoded.",
+        "Public body means a department or an agent of His Majesty in right of Canada or an agent or mandatary of His Majesty in right of a province, an incorporated municipal body in Canada or its agent or mandatary in Canada, or an organization that operates a public hospital and is designated as a hospital authority, or its agent or mandatary. The Excise Tax Act hospital-authority designation is not encoded.",
         conditions=[
-            "paragraph (a) covers a department or an agent of His Majesty in right of Canada or an agent or mandatary of His Majesty in right of a province",
+            "paragraph (a) covers a department or an agent of His Majesty in right of Canada or an agent or mandatary of His Majesty in right of a province; the French text, “d’un ministère ou d’un mandataire de Sa Majesté du chef du Canada ou d’une province”, can also be read to cover a provincial department",
             "paragraph (b) covers an incorporated city or town, village, metropolitan authority, township, district, county, rural municipality or other incorporated municipal body in Canada or an agent or mandatary in Canada of any of them",
             "paragraph (c) covers an organization that operates a public hospital and that is designated by the Minister of National Revenue as a hospital authority under the Excise Tax Act, or an agent or mandatary of such an organization",
         ],
@@ -368,11 +369,12 @@ DATA = [
         "PCMLTFR-29.1", "29.1", "29.1", "definition", "the Act",
         "For Act subparagraphs 5(h)(v) and (h.1)(v), crowdfunding platform services and cheque-cashing services are prescribed services. Those Act subparagraphs are not encoded in this block. This scope provision is carried as a definition of prescribed services. Cheque-cashing services has no definition in regulation section 1 or Act section 2.",
         quote="For the purposes of subparagraphs 5(h)(v) and (h.1)(v) of the Act, crowdfunding platform services and cheque-cashing services are prescribed services.",
+        conditions=["the services are prescribed for the purposes of subparagraphs 5(h)(v) and (h.1)(v) of the Act"],
         def_links=[D_ACT, D_CPS, D_PRESCRIBED],
     ),
     R(
         "PCMLTFR-30-1A", "30(1)(a)", "30", "duty", "a money services business",
-        "Report receipt from a person or entity of at least $10,000 in cash in a single transaction to the Centre with Schedule 1 information. Schedule 1 is not encoded.",
+        "Report receipt from a person or entity of at least $10,000 in cash in a single transaction to the Centre with Schedule 1 information. Schedule 1 is not encoded. Under section 5, this Part is subject to Parts 5 and 6. This block does not encode those Parts, including section 126 (cash amounts within 24 consecutive hours), section 140 (receipt through an authorized person or entity) and section 152 (Schedule information that need not be reported).",
         conditions=[
             "the amount received is $10,000 or more in cash",
             "the receipt is from a person or entity in a single transaction",
@@ -383,7 +385,7 @@ DATA = [
     ),
     R(
         "PCMLTFR-30-1B", "30(1)(b)", "30", "duty", "a money services business",
-        "Report initiation at the request of a person or entity of an international electronic funds transfer of at least $10,000 in a single transaction to the Centre with Schedule 2 information. Schedule 2 is not encoded.",
+        "Report initiation at the request of a person or entity of an international electronic funds transfer of at least $10,000 in a single transaction to the Centre with Schedule 2 information. Schedule 2 is not encoded. Under section 5, this Part is subject to Parts 5 and 6. This block does not encode those Parts, including section 127 (transfers initiated within 24 consecutive hours) and section 152 (Schedule information that need not be reported).",
         conditions=[
             "the business initiates the transfer at the request of a person or entity",
             "the international electronic funds transfer is $10,000 or more in a single transaction",
@@ -394,7 +396,7 @@ DATA = [
     ),
     R(
         "PCMLTFR-30-1C", "30(1)(c)", "30", "duty", "a money services business",
-        "Report final receipt of an international electronic funds transfer of at least $10,000 in a single transaction to the Centre with Schedule 3 information. Schedule 3 is not encoded.",
+        "Report final receipt of an international electronic funds transfer of at least $10,000 in a single transaction to the Centre with Schedule 3 information. Schedule 3 is not encoded. Under section 5, this Part is subject to Parts 5 and 6. This block does not encode those Parts, including section 128 (transfers finally received within 24 consecutive hours) and section 152 (Schedule information that need not be reported).",
         conditions=[
             "the business finally receives the international electronic funds transfer",
             "the transfer is $10,000 or more in a single transaction",
@@ -405,7 +407,7 @@ DATA = [
     ),
     R(
         "PCMLTFR-30-1D", "30(1)(d)", "30", "duty", "a money services business",
-        "Report to the Centre the initiation of a qualifying international electronic funds transfer with Schedule 2 information when the business also finally receives or is to finally receive it, even though paragraph (b) also states an initiation report duty. Schedule 2 is not encoded.",
+        "Report to the Centre the initiation of a qualifying international electronic funds transfer with Schedule 2 information when the business also finally receives or is to finally receive it. Schedule 2 is not encoded. Under section 5, this Part is subject to Parts 5 and 6. This block does not encode those Parts, including section 127 (transfers initiated within 24 consecutive hours) and section 152 (Schedule information that need not be reported).",
         conditions=[
             "the business initiates the transfer at the request of a person or entity",
             "the international electronic funds transfer is $10,000 or more in a single transaction",
@@ -417,7 +419,7 @@ DATA = [
     ),
     R(
         "PCMLTFR-30-1E", "30(1)(e)", "30", "duty", "a money services business",
-        "Report to the Centre the final receipt of a qualifying international electronic funds transfer with Schedule 3 information when the business also initiated it, even though paragraph (c) also states a final receipt report duty. Schedule 3 is not encoded.",
+        "Report to the Centre the final receipt of a qualifying international electronic funds transfer with Schedule 3 information when the business also initiated it. Schedule 3 is not encoded. Under section 5, this Part is subject to Parts 5 and 6. This block does not encode those Parts, including section 128 (transfers finally received within 24 consecutive hours) and section 152 (Schedule information that need not be reported).",
         conditions=[
             "the business finally receives the international electronic funds transfer",
             "the transfer is $10,000 or more in a single transaction",
@@ -429,7 +431,7 @@ DATA = [
     ),
     R(
         "PCMLTFR-30-1F", "30(1)(f)", "30", "duty", "a money services business",
-        "Report receipt from a person or entity of at least $10,000 in virtual currency in a single transaction to the Centre with Schedule 4 information. Schedule 4 is not encoded.",
+        "Report receipt from a person or entity of at least $10,000 in virtual currency in a single transaction to the Centre with Schedule 4 information. Schedule 4 is not encoded. Under section 5, this Part is subject to Parts 5 and 6. This block does not encode those Parts, including section 129 (virtual currency amounts within 24 consecutive hours), section 141 (receipt through an authorized person or entity), section 151 (exception for virtual currency moved to validate transactions) and section 152 (Schedule information that need not be reported).",
         conditions=[
             "the amount received is $10,000 or more in virtual currency",
             "the receipt is from a person or entity in a single transaction",
@@ -440,7 +442,7 @@ DATA = [
     ),
     R(
         "PCMLTFR-30-2", "30(2)", "30", "exemption", "a money services business",
-        "The paragraph 30(1)(a) cash report is not required when the amount comes from a financial entity or public body or from a person acting on behalf of such a client.",
+        "The paragraph 30(1)(a) cash report is not required when the amount comes from a financial entity or public body or from a person acting on behalf of a client that is a financial entity or public body.",
         conditions=[
             "the amount is received from a financial entity or public body, or from a person acting on behalf of a client that is a financial entity or public body",
         ],
@@ -454,11 +456,11 @@ DATA = [
     ),
     R(
         "PCMLTFR-31", "31", "31", "duty", "a money services business",
-        "Keep a large cash transaction record for each amount of at least $10,000 in cash received from a person or entity in a single transaction, subject to the stated source exclusion and the section 32.1 transport exemptions.",
+        "Keep a large cash transaction record for each amount of at least $10,000 in cash received from a person or entity in a single transaction, subject to the stated source exclusion and the section 32.1 transport exemptions. Under section 5, this Part is subject to Parts 5 and 6. This block does not encode those Parts, including section 126 (cash amounts within 24 consecutive hours), section 142 (receipt through an authorized person or entity) and section 153 (information readily obtainable from other required records).",
         conditions=[
             "the amount is $10,000 or more in cash",
             "the business receives it from a person or entity in a single transaction",
-            "the amount is not received from a financial entity or public body or from a person acting on behalf of such a client",
+            "the amount is not received from a financial entity or public body or from a person acting on behalf of a client that is a financial entity or public body",
         ],
         overrides=[source_exception()],
         quote="A money services business shall keep a large cash transaction record in respect of every amount of $10,000 or more in cash that they receive from a person or entity in a single transaction, unless the amount is received from a financial entity or public body or from a person who is acting on behalf of a client that is a financial entity or public body.",
@@ -467,11 +469,11 @@ DATA = [
     ),
     R(
         "PCMLTFR-32", "32", "32", "duty", "a money services business",
-        "Keep a large virtual currency transaction record for each amount of at least $10,000 in virtual currency received from a person or entity in a single transaction, subject to the stated source exclusion and the section 32.1 transport exemptions.",
+        "Keep a large virtual currency transaction record for each amount of at least $10,000 in virtual currency received from a person or entity in a single transaction, subject to the stated source exclusion and the section 32.1 transport exemptions. Under section 5, this Part is subject to Parts 5 and 6. This block does not encode those Parts, including section 129 (virtual currency amounts within 24 consecutive hours), section 143 (receipt through an authorized person or entity), section 151 (exception for virtual currency moved to validate transactions) and section 153 (information readily obtainable from other required records).",
         conditions=[
             "the amount is $10,000 or more in virtual currency",
             "the business receives it from a person or entity in a single transaction",
-            "the amount is not received from a financial entity or public body or from a person acting on behalf of such a client",
+            "the amount is not received from a financial entity or public body or from a person acting on behalf of a client that is a financial entity or public body",
         ],
         overrides=[source_exception()],
         quote="A money services business shall keep a large virtual currency transaction record in respect of every amount of $10,000 or more in virtual currency that they receive from a person or entity in a single transaction, unless the amount is received from a financial entity or public body or from a person who is acting on behalf of a client that is a financial entity or public body.",
@@ -482,7 +484,7 @@ DATA = [
         "PCMLTFR-32.1-A", "a", False,
         [
             "the cash or virtual currency is received only for transport to or from a person or entity referred to in section 5 of the Act",
-            "the transport is carried out at the request of a person or entity referred to in section 5 of the Act, not necessarily the one to or from whom the cash or virtual currency is transported",
+            "the transport is carried out at the request of such a person or entity, that is, any person or entity referred to in section 5 of the Act",
             "the amount is not declared to the money services business and the business cannot readily determine it",
         ],
         "to or from a person or entity referred to in section 5 of the Act, if the transport is carried out at the request of such a person or entity and the cash or virtual currency is of an amount that is not declared to the money services business and that they cannot readily determine;",
@@ -502,7 +504,7 @@ DATA = [
     ),
     R(
         "PCMLTFR-33-1A", "33(1)(a)", "33", "duty", "a foreign money services business",
-        "Report receipt from a person or entity in Canada of at least $10,000 in cash in a single transaction to the Centre with Schedule 1 information. Schedule 1 is not encoded.",
+        "Report receipt from a person or entity in Canada of at least $10,000 in cash in a single transaction to the Centre with Schedule 1 information. Schedule 1 is not encoded. Under section 5, this Part is subject to Parts 5 and 6. This block does not encode those Parts, including section 126 (cash amounts within 24 consecutive hours), section 140 (receipt through an authorized person or entity) and section 152 (Schedule information that need not be reported).",
         conditions=[
             "the amount received is $10,000 or more in cash",
             "the receipt is from a person or entity in Canada in a single transaction",
@@ -513,7 +515,7 @@ DATA = [
     ),
     R(
         "PCMLTFR-33-1B", "33(1)(b)", "33", "duty", "a foreign money services business",
-        "Report initiation at the request of a person or entity in Canada of an electronic funds transfer of at least $10,000 in a single transaction to the Centre with Schedule 2 information if it is sent or to be sent internationally. Schedule 2 is not encoded.",
+        "Report initiation at the request of a person or entity in Canada of an electronic funds transfer of at least $10,000 in a single transaction to the Centre with Schedule 2 information if it is sent or is to be sent from one country to another. Schedule 2 is not encoded. Under section 5, this Part is subject to Parts 5 and 6. This block does not encode those Parts, including section 127 (transfers initiated within 24 consecutive hours) and section 152 (Schedule information that need not be reported).",
         conditions=[
             "the business initiates the transfer at the request of a person or entity in Canada",
             "the electronic funds transfer is $10,000 or more in a single transaction",
@@ -525,7 +527,7 @@ DATA = [
     ),
     R(
         "PCMLTFR-33-1C", "33(1)(c)", "33", "duty", "a foreign money services business",
-        "Report final receipt of an electronic funds transfer of at least $10,000 in a single transaction to the Centre with Schedule 3 information if it was sent internationally and the beneficiary is in Canada. Schedule 3 is not encoded.",
+        "Report final receipt of an electronic funds transfer of at least $10,000 in a single transaction to the Centre with Schedule 3 information if it was sent from one country to another and the beneficiary is in Canada. Schedule 3 is not encoded. Under section 5, this Part is subject to Parts 5 and 6. This block does not encode those Parts, including section 128 (transfers finally received within 24 consecutive hours) and section 152 (Schedule information that need not be reported).",
         conditions=[
             "the business finally receives the electronic funds transfer",
             "the transfer is $10,000 or more in a single transaction",
@@ -537,7 +539,7 @@ DATA = [
     ),
     R(
         "PCMLTFR-33-1D", "33(1)(d)", "33", "duty", "a foreign money services business",
-        "Report to the Centre the initiation of a qualifying international electronic funds transfer with Schedule 2 information when the foreign business also finally receives or is to finally receive it. Schedule 2 is not encoded.",
+        "Report to the Centre the initiation of a qualifying international electronic funds transfer with Schedule 2 information when the foreign business also finally receives or is to finally receive it. Schedule 2 is not encoded. Under section 5, this Part is subject to Parts 5 and 6. This block does not encode those Parts, including section 127 (transfers initiated within 24 consecutive hours) and section 152 (Schedule information that need not be reported).",
         conditions=[
             "the business initiates the transfer at the request of a person or entity in Canada",
             "the international electronic funds transfer is $10,000 or more in a single transaction",
@@ -549,7 +551,7 @@ DATA = [
     ),
     R(
         "PCMLTFR-33-1E", "33(1)(e)", "33", "duty", "a foreign money services business",
-        "Report to the Centre the final receipt of a qualifying international electronic funds transfer with Schedule 3 information when the foreign business also initiated it and the beneficiary is in Canada. Schedule 3 is not encoded.",
+        "Report to the Centre the final receipt of a qualifying international electronic funds transfer with Schedule 3 information when the foreign business also initiated it and the beneficiary is in Canada. Schedule 3 is not encoded. Under section 5, this Part is subject to Parts 5 and 6. This block does not encode those Parts, including section 128 (transfers finally received within 24 consecutive hours) and section 152 (Schedule information that need not be reported).",
         conditions=[
             "the business finally receives the international electronic funds transfer",
             "the transfer is $10,000 or more in a single transaction",
@@ -561,7 +563,7 @@ DATA = [
     ),
     R(
         "PCMLTFR-33-1F", "33(1)(f)", "33", "duty", "a foreign money services business",
-        "Report receipt from a person or entity in Canada of at least $10,000 in virtual currency in a single transaction to the Centre with Schedule 4 information. Schedule 4 is not encoded.",
+        "Report receipt from a person or entity in Canada of at least $10,000 in virtual currency in a single transaction to the Centre with Schedule 4 information. Schedule 4 is not encoded. Under section 5, this Part is subject to Parts 5 and 6. This block does not encode those Parts, including section 129 (virtual currency amounts within 24 consecutive hours), section 141 (receipt through an authorized person or entity), section 151 (exception for virtual currency moved to validate transactions) and section 152 (Schedule information that need not be reported).",
         conditions=[
             "the amount received is $10,000 or more in virtual currency",
             "the receipt is from a person or entity in Canada in a single transaction",
@@ -572,7 +574,7 @@ DATA = [
     ),
     R(
         "PCMLTFR-33-2", "33(2)", "33", "exemption", "a foreign money services business",
-        "The paragraph 33(1)(a) cash report is not required when the amount comes from a financial entity or public body or from a person acting on behalf of such a client.",
+        "The paragraph 33(1)(a) cash report is not required when the amount comes from a financial entity or public body or from a person acting on behalf of a client that is a financial entity or public body.",
         conditions=[
             "the amount is received from a financial entity or public body, or from a person acting on behalf of a client that is a financial entity or public body",
         ],
@@ -586,11 +588,11 @@ DATA = [
     ),
     R(
         "PCMLTFR-34", "34", "34", "duty", "a foreign money services business",
-        "Keep a large cash transaction record for each amount of at least $10,000 in cash received from a person or entity in Canada in a single transaction, subject to the stated source exclusion and the section 35.1 transport exemptions.",
+        "Keep a large cash transaction record for each amount of at least $10,000 in cash received from a person or entity in Canada in a single transaction, subject to the stated source exclusion and the section 35.1 transport exemptions. Under section 5, this Part is subject to Parts 5 and 6. This block does not encode those Parts, including section 126 (cash amounts within 24 consecutive hours), section 142 (receipt through an authorized person or entity) and section 153 (information readily obtainable from other required records).",
         conditions=[
             "the amount is $10,000 or more in cash",
             "the business receives it from a person or entity in Canada in a single transaction",
-            "the amount is not received from a financial entity or public body or from a person acting on behalf of such a client",
+            "the amount is not received from a financial entity or public body or from a person acting on behalf of a client that is a financial entity or public body",
         ],
         overrides=[source_exception()],
         quote="A foreign money services business shall keep a large cash transaction record in respect of every amount of $10,000 or more in cash that they receive from a person or entity in Canada in a single transaction, unless the amount is received from a financial entity or public body or from a person who is acting on behalf of a client that is a financial entity or public body.",
@@ -599,11 +601,11 @@ DATA = [
     ),
     R(
         "PCMLTFR-35", "35", "35", "duty", "a foreign money services business",
-        "Keep a large virtual currency transaction record for each amount of at least $10,000 in virtual currency received from a person or entity in Canada in a single transaction, subject to the stated source exclusion and the section 35.1 transport exemptions.",
+        "Keep a large virtual currency transaction record for each amount of at least $10,000 in virtual currency received from a person or entity in Canada in a single transaction, subject to the stated source exclusion and the section 35.1 transport exemptions. Under section 5, this Part is subject to Parts 5 and 6. This block does not encode those Parts, including section 129 (virtual currency amounts within 24 consecutive hours), section 143 (receipt through an authorized person or entity), section 151 (exception for virtual currency moved to validate transactions) and section 153 (information readily obtainable from other required records).",
         conditions=[
             "the amount is $10,000 or more in virtual currency",
             "the business receives it from a person or entity in Canada in a single transaction",
-            "the amount is not received from a financial entity or public body or from a person acting on behalf of such a client",
+            "the amount is not received from a financial entity or public body or from a person acting on behalf of a client that is a financial entity or public body",
         ],
         overrides=[source_exception()],
         quote="A foreign money services business shall keep a large virtual currency transaction record in respect of every amount of $10,000 or more in virtual currency that they receive from a person or entity in Canada in a single transaction, unless the amount is received from a financial entity or public body or from a person who is acting on behalf of a client that is a financial entity or public body.",
@@ -614,7 +616,7 @@ DATA = [
         "PCMLTFR-35.1-A", "a", True,
         [
             "the cash or virtual currency is received only for transport to or from a person or entity referred to in section 5 of the Act",
-            "the transport is carried out at the request of a person or entity referred to in section 5 of the Act, not necessarily the one to or from whom the cash or virtual currency is transported",
+            "the transport is carried out at the request of such a person or entity, that is, any person or entity referred to in section 5 of the Act",
             "the amount is not declared to the foreign money services business and the business cannot readily determine it",
         ],
         "to or from a person or entity referred to in section 5 of the Act, if the transport is carried out at the request of such a person or entity and the cash or virtual currency is of an amount that is not declared to the foreign money services business and that they cannot readily determine;",
@@ -661,10 +663,10 @@ for prefix, foreign in (("PCMLTFR-32.1", False), ("PCMLTFR-35.1", True)):
 COMBOS.extend([
     ("PCMLTFR-30-2", "30(1)(a)", "exception"),
     ("PCMLTFR-33-2", "33(1)(a)", "exception"),
-    ("PCMLTFR-31", "receipt from a financial entity or public body or from a person acting for such a client", "exception"),
-    ("PCMLTFR-32", "receipt from a financial entity or public body or from a person acting for such a client", "exception"),
-    ("PCMLTFR-34", "receipt from a financial entity or public body or from a person acting for such a client", "exception"),
-    ("PCMLTFR-35", "receipt from a financial entity or public body or from a person acting for such a client", "exception"),
+    ("PCMLTFR-31", "receipt from a financial entity or public body or from a person acting on behalf of a client that is a financial entity or public body", "exception"),
+    ("PCMLTFR-32", "receipt from a financial entity or public body or from a person acting on behalf of a client that is a financial entity or public body", "exception"),
+    ("PCMLTFR-34", "receipt from a financial entity or public body or from a person acting on behalf of a client that is a financial entity or public body", "exception"),
+    ("PCMLTFR-35", "receipt from a financial entity or public body or from a person acting on behalf of a client that is a financial entity or public body", "exception"),
 ])
 
 
