@@ -6,7 +6,8 @@
 - **Jurisdiction:** Federal (Canada)
 - **Source:** Justice Canada XML baseline `855cdfc65207a6906c414e09a77d7f93267c5356`; Excise Tax Act (E-15), `lims:pit-date` 2026-10-29, English and French. XML hashes and full source details are in the JSON record.
 - **Claim:** #1190; registry statement hash `stmt-85ac70cd`
-- **Scope:** 46/46 rules and 368/368 fields; both official languages; all error patterns screened.
+- **Scope:** 46/46 rules and 368/368 field verdicts; both official languages; all error patterns screened. The raw JSON contains each field verdict.
+- **Field totals:** 343 ok, 15 wrong, 9 missing, and 1 contestable.
 - **Prior artifacts:** No files existed under `verifications/eta-admin-objections-appeals/` before this run. The registry contains one prior same-family second-reading summary but no raw verdict file.
 
 ## Checks
