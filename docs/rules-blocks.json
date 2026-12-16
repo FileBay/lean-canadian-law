@@ -3409,6 +3409,21 @@
             "provisions outside the closure",
             "versions after the pinned date"
           ]
+        },
+        {
+          "layer": "adversarial",
+          "who": "OpenAI Codex, GPT-6 Luna runner (OpenAI Codex model family)",
+          "date": "2026-12-16",
+          "sourceVersion": "Criminal Code (C-46), Justice Canada laws-lois-xml commit 855cdfc65207a6906c414e09a77d7f93267c5356; eng/acts/C-46.xml and fra/lois/C-46.xml; lims:pit-date 2026-07-18, lims:current-date 2026-07-21",
+          "scope": "Layer 5 adversarial pass over all 33 rules and the applicable entries in docs/error-patterns.md; English and French source text checked for ss. 735 to 737.1",
+          "found": "No new rule defect. One accounting flag (s. 737(7), 'deemed') is adjudicated as already covered by CC-737-7-b's deeming edge for paragraph (b); see report. The unresolved bilingual scope question at s. 737(5) remains an escalation, not silently resolved.",
+          "artifact": "verifications/cc-sentencing-dispositions-surcharges/openai-codex-2026-12-16.md and .json",
+          "notChecked": [
+            "case law",
+            "guidance divergence",
+            "provisions outside the closure",
+            "versions after the pinned date"
+          ]
         }
       ],
       "dependsOn": [
