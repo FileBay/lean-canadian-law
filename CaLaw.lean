@@ -121,6 +121,7 @@ import CaLaw.Rules.CcSexualOffences
 import CaLaw.Rules.KidnappingTraffickingAbduction
 import CaLaw.Rules.DefamatoryLibel
 import CaLaw.Rules.CcSpecialTheftRules
+import CaLaw.Rules.TheftDevicesMisappropriation
 import CaLaw.Rules.TheftRobbery
 import CaLaw.Rules.ForgeryDocuments
 import CaLaw.Rules.HateConversionTherapy
