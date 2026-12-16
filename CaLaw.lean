@@ -109,6 +109,7 @@ import CaLaw.Rules.FoundationsGeneral
 import CaLaw.Rules.MurderManslaughter
 import CaLaw.Rules.SentencingProcedureCommencement
 import CaLaw.Rules.SentencingProcedureCommencementProperties
+import CaLaw.Rules.SentencingImpactStatements
 import CaLaw.Rules.OasPensionEligibilityAmount
 import CaLaw.Rules.OasPensionEligibilityAmountProperties
 import CaLaw.Rules.EtaRebates
