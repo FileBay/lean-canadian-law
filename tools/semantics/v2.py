@@ -17,7 +17,7 @@ SEM = ROOT / "semantic"
 PROJECT = ROOT / ".lake/semantic-v2"
 RULES = ("CanadaWorkersBenefit", "CanadaWorkersBenefitAdvances",
          "CanadaWorkersBenefitCoordination", "CanadaWorkersBenefitFilingAndDeath",
-         "HomicideCausation", "OasPensionEligibilityAmount")
+         "Labour", "HomicideCausation", "OasPensionEligibilityAmount")
 
 
 def read(path):
@@ -79,7 +79,7 @@ def prepare(project):
     for name in files:
         (project / name).parent.mkdir(parents=True, exist_ok=True)
         shutil.copyfile(ROOT / name, project / name)
-    for folder in ("CaLaw/Semantics", "semantic/bundles", "semantic/interpretations"):
+    for folder in ("vendor/LawLib", "CaLaw/Semantics", "semantic/bundles", "semantic/interpretations"):
         shutil.copytree(ROOT / folder, project / folder, ignore=shutil.ignore_patterns("__pycache__"))
     lake = (ROOT / "lakefile.toml").read_text()
     if lake.count('defaultTargets = ["CaLaw"]') != 1:

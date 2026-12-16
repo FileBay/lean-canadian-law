@@ -430,5 +430,54 @@
     },
     "evaluator": "CaLaw.Rules.CanadaWorkersBenefit.countsAsCwbReturn",
     "correspondence": "CaLaw.Semantics.CwbFilingAndDeath.return_eq"
+  },
+  "calaw-clc-230-1": {
+    "bundle": "interp-clc-230-v2",
+    "sha256": "f9194fda550be441d740b54028d29a25986cf69c9742f3cd4a9c7129478d7e0c",
+    "input_context": [
+      "Termination established under the pilot",
+      "A service tier applies"
+    ],
+    "original_domain": {
+      "input": "q : CaLaw.Labour.Offer"
+    },
+    "evaluator": "CaLaw.Labour.violation",
+    "correspondence": "CaLaw.Labour.violation_iff"
+  },
+  "calaw-clc-230-1.1": {
+    "bundle": "interp-clc-230-v2",
+    "sha256": "f9194fda550be441d740b54028d29a25986cf69c9742f3cd4a9c7129478d7e0c",
+    "input_context": [
+      "At least three consecutive months"
+    ],
+    "original_domain": {
+      "input": "q : CaLaw.Labour.Period"
+    },
+    "evaluator": "CaLaw.Labour.matchesTier",
+    "correspondence": "CaLaw.Labour.tier_iff"
+  },
+  "calaw-clc-230-2.2": {
+    "bundle": "interp-clc-230-v2",
+    "sha256": "f9194fda550be441d740b54028d29a25986cf69c9742f3cd4a9c7129478d7e0c",
+    "input_context": [
+      "Covered termination and a supplied valid route"
+    ],
+    "original_domain": {
+      "input": "q : CaLaw.Labour.Statement"
+    },
+    "evaluator": "CaLaw.Labour.missed",
+    "correspondence": "CaLaw.Labour.missed_iff"
+  },
+  "calaw-clc-230-3": {
+    "bundle": "interp-clc-230-v2",
+    "sha256": "f9194fda550be441d740b54028d29a25986cf69c9742f3cd4a9c7129478d7e0c",
+    "input_context": [
+      "Independent termination or a layoff with a resolved exception finding"
+    ],
+    "original_domain": {
+      "input": "q : CaLaw.Labour.Employment"
+    },
+    "evaluator": "CaLaw.Labour.covered",
+    "correspondence": "CaLaw.Labour.covered_iff"
   }
 }

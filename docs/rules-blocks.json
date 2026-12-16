@@ -6940,6 +6940,21 @@
       "title": "Administration: special penalty regimes",
       "updated": "2026-12-15",
       "verifications": []
+    },
+    {
+      "act": "Canada Labour Code (L-2)",
+      "claimIssue": null,
+      "claimedOn": "2026-12-15",
+      "dependsOn": [],
+      "holder": "project maintainers (semantic pilot)",
+      "id": "clc-termination",
+      "landedOn": null,
+      "notes": "Owner-requested pilot. See semantic/labour.md. SHA-256 of scope: stmt-302b8f43.",
+      "scope": "Canada Labour Code s. 230(1), (1.1), (2.2) and (3). Verify alternative performance, service tiers, statement deadlines and layoff deeming.",
+      "status": "done",
+      "title": "Individual termination of employment (semantic pilot)",
+      "updated": "2026-12-15",
+      "verifications": []
     }
   ],
   "claimRule": "To claim a block, open a GitHub issue titled 'Claim: <block-id>' from the block-claim issue template BEFORE starting any encoding, and check first that no open claim issue exists for the same block ID. A claim lapses 30 days after its last update if no pull request has appeared; posting any progress update on the claim issue restarts the 30 days. A lapsed claim is closed and the block returns to unclaimed. The block's landing pull request updates this entry to done (the change takes effect at merge) and closes the claim issue by naming it with 'Closes #N' in the pull request body. Maintainers may set a block to in-review while its pull request is under active review, and mirror fresh claims into this file so the record does not lag the issues.",

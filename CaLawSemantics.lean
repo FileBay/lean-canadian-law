@@ -1,3 +1,5 @@
+import CaLaw.Rules.Labour
+import CaLaw.Semantics.Labour
 import CaLaw.Semantics.Bindings
 import CaLaw.Semantics.Adapters
 
