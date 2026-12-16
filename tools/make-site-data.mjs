@@ -124,13 +124,24 @@ try {
 const jqRaw = readJson("docs/judgement-queue.json");
 const judgementQueue = (jqRaw.items || []).map(it => ({ id: it.id, kind: it.kind || "block", title: it.title, claim: it.claim ?? null, writer: it.writer ?? null, writerGithub: /maintainer/i.test(it.writer || "") ? OWNER : (/^[A-Za-z0-9-]+$/.test((it.writer || "").trim()) ? it.writer.trim() : null), writerFamily: it.writerFamily ?? null, sinceDate: it.sinceDate ?? it.since ?? null, briefUrl: it.briefUrl }));
 
+const calendar = new Intl.DateTimeFormat("en-CA", {
+  timeZone: "America/Toronto", year: "numeric", month: "2-digit", day: "2-digit",
+});
+const torontoDay = value => calendar.format(new Date(value));
+
 // --- activity from git history ---
 let activity = { total: 0, days: [] };
 try {
-  const out = execFileSync("git", ["-C", root, "log", "--date=short", "--pretty=%ad"], { encoding: "utf8", stdio: ["ignore", "pipe", "pipe"] });
-  const map = new Map();
-  for (const line of out.split("\n")) { const d = line.trim(); if (d) map.set(d, (map.get(d) ?? 0) + 1); }
-  const days = [...map.entries()].sort((a, b) => (a[0] < b[0] ? -1 : 1)).map(([date, commits]) => ({ date, commits }));
+  const out = execFileSync("git", ["-C", root, "log", "--pretty=%aI%x00%H%x00%an%x00%s"], { maxBuffer: 64 * 1024 * 1024, encoding: "utf8" });
+  const entries = new Map();
+  for (const line of out.trimEnd().split("\n")) {
+    const [authoredAt, sha, name, ...subject] = line.split("\0");
+    if (!authoredAt) continue;
+    const date = torontoDay(authoredAt);
+    if (!entries.has(date)) entries.set(date, []);
+    entries.get(date).push({ sha, name, title: subject.join(" ") });
+  }
+  const days = [...entries.keys()].sort().map(date => ({ date, commits: entries.get(date).length, updates: entries.get(date) }));
   activity = { total: days.reduce((n, d) => n + d.commits, 0), days };
 } catch { /* shallow checkout in some runs: activity stays empty, site falls back */ }
 
@@ -263,7 +274,7 @@ const lastProgressFor = (issueNumber, holder, prUpdatedAt) => {
   let last = null;
   for (const c of commentsFor(issueNumber)) {
     if (!c.user || c.user.login !== holder || !c.created_at) continue;
-    const d = c.created_at.slice(0, 10);
+    const d = torontoDay(c.created_at);
     if (!last || d > last) last = d;
   }
   if (prUpdatedAt && (!last || prUpdatedAt > last)) last = prUpdatedAt;
@@ -279,20 +290,20 @@ for (const pr of openPrs) {
   open.push({
     authorReplied: !!reply,
     number: pr.number, title: pr.title, author: pr.user.login, avatar: pr.user.avatar_url, url: pr.html_url,
-    createdAt: pr.created_at.slice(0, 10), updatedAt: pr.updated_at.slice(0, 10), draft: !!pr.draft,
+    createdAt: torontoDay(pr.created_at), updatedAt: torontoDay(pr.updated_at), draft: !!pr.draft,
     block: blockFromText(pr.title, pr.body), kind: kindOf(pr.title), awaitingDetermination: /awaiting determination/i.test(pr.title), claimIssue: claimFromText(pr.title, pr.body),
     headRepo: pr.head?.repo?.full_name ?? null, headSha: pr.head?.sha ?? null,
-    stewardReviewed: !!steward, stewardReviewedAt: steward ? steward.created_at.slice(0, 10) : null, stewardUrl: steward ? steward.html_url : null,
+    stewardReviewed: !!steward, stewardReviewedAt: steward ? torontoDay(steward.created_at) : null, stewardUrl: steward ? steward.html_url : null,
     checks: await checksState(pr.head.sha),
   });
 }
 const closedPrs = await get(`https://api.github.com/repos/${OWNER}/${REPO}/pulls?state=closed&per_page=30`);
-const mergedRecent = (closedPrs || []).filter(p => p.merged_at).slice(0, 10).map(p => ({ number: p.number, title: p.title, author: p.user.login, avatar: p.user.avatar_url, url: p.html_url, mergedAt: p.merged_at.slice(0, 10), block: blockFromText(p.title, p.body), kind: kindOf(p.title) }));
+const mergedRecent = (closedPrs || []).filter(p => p.merged_at).slice(0, 10).map(p => ({ number: p.number, title: p.title, author: p.user.login, avatar: p.user.avatar_url, url: p.html_url, mergedAt: torontoDay(p.merged_at), block: blockFromText(p.title, p.body), kind: kindOf(p.title) }));
 const issues = await getAll(`https://api.github.com/repos/${OWNER}/${REPO}/issues?state=open&per_page=100`);
 const claims = (issues || []).filter(i => !i.pull_request && /^Claim:/i.test(i.title)).map(i => {
   const m = i.title.match(/Claim:\s*`?([a-z0-9-]+)`?/i);
   const block = m ? m[1] : null;
-  return { number: i.number, block, author: i.user.login, avatar: i.user.avatar_url, createdAt: i.created_at.slice(0, 10), url: i.html_url, pr: openPrForClaim(i.number, block, i.user.login), lastProgress: lastProgressFor(i.number, i.user.login, prUpdatedAtForClaim(i.number, i.user.login, block)) };
+  return { number: i.number, block, author: i.user.login, avatar: i.user.avatar_url, createdAt: torontoDay(i.created_at), url: i.html_url, pr: openPrForClaim(i.number, block, i.user.login), lastProgress: lastProgressFor(i.number, i.user.login, prUpdatedAtForClaim(i.number, i.user.login, block)) };
 }).filter(c => c.block);
 // Layer 2 block claim states, derived from the open block claim
 // issues above the same way the Layer 3 lift states further down
@@ -336,7 +347,7 @@ for (const b of blocks) {
 const liftClaims = (issues || []).filter(i => !i.pull_request && /^Lift:/i.test(i.title)).map(i => {
   const m = i.title.match(/Lift:\s*`?([a-z0-9-]+)`?\s*$/i);
   const block = m ? m[1] : null;
-  return { number: i.number, block, author: i.user.login, avatar: i.user.avatar_url, createdAt: i.created_at.slice(0, 10), url: i.html_url, lastProgress: lastProgressFor(i.number, i.user.login, prUpdatedAtForClaim(i.number, i.user.login, block, true)) };
+  return { number: i.number, block, author: i.user.login, avatar: i.user.avatar_url, createdAt: torontoDay(i.created_at), url: i.html_url, lastProgress: lastProgressFor(i.number, i.user.login, prUpdatedAtForClaim(i.number, i.user.login, block, true)) };
 }).filter(c => c.block && knownBlocks.has(c.block));
 const liftClaimByBlock = new Map();
 for (const lc of liftClaims) { const cur = liftClaimByBlock.get(lc.block); if (!cur || earlierClaim(lc, cur)) liftClaimByBlock.set(lc.block, lc); }
@@ -704,7 +715,7 @@ const duplicateRulings = [/closed as (?:the |a )?duplicate/i, /is the duplicate/
 const releaseRulings = [/this claim is released/i, /releasing this claim/i, /claim releases on/i, /release the claims that have no code/i, /released under the 48/i];
 const closedClaimIssues = (closedIssuesForLifts || []).filter(i => !i.pull_request && /^Claim:/i.test(i.title)).map(i => {
   const m = i.title.match(/Claim:\s*`?([a-z0-9-]+)`?/i);
-  return { number: i.number, block: m ? m[1] : null, author: i.user.login, createdAt: i.created_at.slice(0, 10), closedAt: i.closed_at ? i.closed_at.slice(0, 10) : null, openedAt: i.created_at, closedAtFull: i.closed_at };
+  return { number: i.number, block: m ? m[1] : null, author: i.user.login, createdAt: torontoDay(i.created_at), closedAt: i.closed_at ? torontoDay(i.closed_at) : null, openedAt: i.created_at, closedAtFull: i.closed_at };
 }).filter(c => c.block);
 const claimHistory = {};
 for (const b of blocks) claimHistory[b.id] = [];
@@ -728,7 +739,7 @@ for (const c of closedClaimIssues) {
   }
   if (state === "closed") {
     const closer = closingPrFor(c);
-    if (closer && closer.merged_at.slice(0, 10) === c.closedAt) {
+    if (closer && torontoDay(closer.merged_at) === c.closedAt) {
       state = "completed"; pr = closer.number;
       if (!home) { const pb = blockFromText(closer.title, closer.body); if (pb && knownBlocks.has(pb)) home = pb; }
     }
@@ -765,7 +776,7 @@ for (const b of blocks) {
     const at = who.match(/@([A-Za-z0-9-]+)/);
     const runner = who.match(/contributed run,?\s*(?:by\s+)?@?([A-Za-z0-9-]+)/i);
     const cands = mergedPrsForLifts.filter(p => blockFromText(p.title, p.body) === b.id && kindOf(p.title) === "verification");
-    const exact = v.date ? cands.filter(p => p.merged_at.slice(0, 10) === v.date).sort((a, b) => a.number - b.number) : [];
+    const exact = v.date ? cands.filter(p => torontoDay(p.merged_at) === v.date).sort((a, b) => a.number - b.number) : [];
     return {
       judge: at ? at[1] : runner ? runner[1] : null,
       pr: exact.length ? exact[0].number : cands.length === 1 ? cands[0].number : null,
@@ -870,7 +881,7 @@ for (const [slug, repo] of JUR) {
   const contribs = await get(`https://api.github.com/repos/${OWNER}/${repo}/contributors?per_page=30`);
   const people = Array.isArray(contribs) ? contribs.filter(x => !/\[bot\]$/i.test(x.login)).map(x => ({ login: x.login, avatar: x.avatar_url })) : [];
   if (claimant && !people.some(x => x.login === claimant.login)) people.unshift(claimant);
-  jurisdictions.push({ slug, status: statusFile ? (statusFile.complete ? "Done" : "In progress") : (slug === "federal" && c ? "Done" : "In progress"), repoUrl: meta.html_url, counts: c, createdAt: meta.created_at.slice(0, 10), pushedAt: meta.pushed_at.slice(0, 10), claimedBy: claimant, people, statusFile });
+  jurisdictions.push({ slug, status: statusFile ? (statusFile.complete ? "Done" : "In progress") : (slug === "federal" && c ? "Done" : "In progress"), repoUrl: meta.html_url, counts: c, createdAt: torontoDay(meta.created_at), pushedAt: torontoDay(meta.pushed_at), claimedBy: claimant, people, statusFile });
   if (f?.content) learnedFrom(slug, JSON.parse(Buffer.from(f.content, "base64").toString("utf8")));
 }
 
@@ -917,7 +928,7 @@ for (const entry of history.split("@@").slice(1)) {
 }
 const people = new Map();
 const person = (login, avatar) => {
-  if (!people.has(login)) people.set(login, { login, avatar: avatar || `https://github.com/${login}.png`, landed: { mergedPrs: [], blocksWritten: [], checksRun: [], rulesWritten: 0 }, waiting: { claims: [], openPrs: [] } });
+  if (!people.has(login)) people.set(login, { login, avatar: avatar || `https://github.com/${login}.png`, landed: { commits: 0, mergedPrs: [], blocksWritten: [], checksRun: [], rulesWritten: 0 }, waiting: { claims: [], openPrs: [] } });
   return people.get(login);
 };
 for (const p of allMerged) {
@@ -926,7 +937,7 @@ for (const p of allMerged) {
   const checked = kind === "verification" ? reports.get(p.merge_commit_sha) ?? [] : [];
   const block = checked[0] ?? blockFromText(p.title, p.body);
   const w = person(p.user.login, p.user.avatar_url);
-  w.landed.mergedPrs.push({ number: p.number, title: p.title, block, kind, mergedAt: p.merged_at.slice(0, 10), url: p.html_url });
+  w.landed.mergedPrs.push({ number: p.number, title: p.title, block, kind, mergedAt: torontoDay(p.merged_at), url: p.html_url });
   w.landed.checksRun.push(...checked);
 }
 for (const c of claims) { if (/\[bot\]$/.test(c.author)) continue; const w = person(c.author, c.avatar); w.waiting.claims.push(c); }
@@ -949,6 +960,19 @@ for (const b of blocks) {
   if (!w.landed.blocksWritten.includes(b.id)) { w.landed.blocksWritten.push(b.id); w.landed.rulesWritten += b.rules || 0; if (!w.landed.mergedPrs.some(p => p.kind === "rules" && p.block === b.id)) w.landed.registryBlocks = [...(w.landed.registryBlocks || []), { id: b.id, title: b.title, rules: b.rules ?? null }]; }
 }
 
+// Pin pagination to the same main checkout as the registry. GitHub resolves
+// author identities across email aliases. Never credit the merge operator.
+const revision = execFileSync("git", ["rev-parse", "HEAD"], { cwd: root, encoding: "utf8" }).trim();
+const commitHistory = await getAll(`https://api.github.com/repos/${OWNER}/${REPO}/commits?sha=${revision}&per_page=100`);
+if (!commitHistory.length) throw new Error("Missing commit history for " + revision);
+const logins = new Map(commitHistory.map(c => [c.sha, c.author?.login]));
+for (const day of activity.days) {
+  for (const update of day.updates) update.github = logins.get(update.sha);
+}
+for (const { author, parents } of commitHistory) {
+  if (parents.length > 1 || !author?.login || author.type === "Bot" || author.login.endsWith("[bot]")) continue;
+  person(author.login, author.avatar_url).landed.commits++;
+}
 const contributors = [...people.values()].sort((a, b) => a.login.localeCompare(b.login));
 
 // --- findings, from the Finding issues: open waits for validation,
@@ -975,10 +999,10 @@ for (const i of [...(issues || []), ...closedIssues]) {
   let status = "awaiting-validation", fixedBy = null, fixDate = null, fixUrl = null;
   if (i.state === "closed") {
     const fix = allMerged.find(pr => new RegExp(`\\b${id.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")}\\b`).test(pr.title || ""));
-    if (fix) { status = "fixed"; fixedBy = fix.user.login; fixDate = fix.merged_at.slice(0, 10); fixUrl = fix.html_url; }
+    if (fix) { status = "fixed"; fixedBy = fix.user.login; fixDate = torontoDay(fix.merged_at); fixUrl = fix.html_url; }
     else status = "confirmed";
   }
-  findings.push({ id, claim: { en: claimTxt, fr: claimTxt }, repo, repoUrl: `https://github.com/${repoFull}`, jurisdiction: JUR_BY_REPO[repo] || "Federal", reporterGithub: i.user.login, sampleSize: sizeM ? Number(sizeM[1]) : null, sample: { en: sampleBullets.join(" "), fr: sampleBullets.join(" ") }, status, filedOn: i.created_at.slice(0, 10), issueUrl: i.html_url, source: { en: sourceTxt, fr: sourceTxt }, fixedBy, fixDate, fixUrl, determinationBy: null });
+  findings.push({ id, claim: { en: claimTxt, fr: claimTxt }, repo, repoUrl: `https://github.com/${repoFull}`, jurisdiction: JUR_BY_REPO[repo] || "Federal", reporterGithub: i.user.login, sampleSize: sizeM ? Number(sizeM[1]) : null, sample: { en: sampleBullets.join(" "), fr: sampleBullets.join(" ") }, status, filedOn: torontoDay(i.created_at), issueUrl: i.html_url, source: { en: sourceTxt, fr: sourceTxt }, fixedBy, fixDate, fixUrl, determinationBy: null });
 }
 findings.sort((a, b) => a.filedOn < b.filedOn ? -1 : 1);
 

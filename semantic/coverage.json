@@ -1,104 +1,1026 @@
 {
-  "schema": "calaw-semantic-coverage/1",
-  "project_revision": "7133bad",
-  "semantica_freeze": "37958a6",
-  "source_snapshot": "855cdfc",
-  "denominators": {
-    "registered_blocks": "Three Part II pilot blocks only.",
-    "eligible_rules": "One original pilot target per block. Further homicide checks are counted separately under supplemental_bindings.",
-    "verified_at_declared_scope": "rules whose binding check passed at exactly the scope the binding declares. Interpretation-level checks are counted separately and never in this field.",
-    "binding_records": "rules that have a binding record in semantic/bindings.json. A record can exist for a rule whose target declaration does not exist in the repository; that alone binds nothing.",
-    "targets_bound": "rules whose binding target is an existing declaration in the repository. targets_bound plus unbound equals eligible_rules. Read binding_records and targets_bound together: a rule with a binding record but no existing target counts in binding_records and in unbound, never in targets_bound."
-  },
+  "schema": "calaw-semantic-coverage/2",
+  "snapshot": "855cdfc65207a6906c414e09a77d7f93267c5356",
   "totals": {
-    "registered_blocks": 3,
-    "eligible_rules": 3,
-    "binding_records": 3,
-    "targets_bound": 3,
-    "verified_at_declared_scope": 3,
-    "partial": 0,
-    "refuted_rules": 0,
-    "interpretation_level_verified": 2,
-    "unbound": 0,
-    "competing_interpretations_open": 1,
-    "unresolved_dependencies": 5,
-    "unsupported_route_attempts": 1,
-    "stale": 0,
-    "not_checked_lean_side": 0
+    "encoded": 7048,
+    "verified": 32,
+    "bindings": 34
+  },
+  "instruments": {
+    "acts_with_rules": 9,
+    "acts": 973,
+    "regulations_with_rules": 1,
+    "regulations": 4901
+  },
+  "acts": {
+    "Bankruptcy and Insolvency Act (B-3)": {
+      "encoded": 805,
+      "verified": 0
+    },
+    "Canada Pension Plan (C-8)": {
+      "encoded": 582,
+      "verified": 0
+    },
+    "Canada Student Financial Assistance Act (S-22.7)": {
+      "encoded": 161,
+      "verified": 0
+    },
+    "Criminal Code (C-46)": {
+      "encoded": 899,
+      "verified": 3
+    },
+    "Employment Insurance Act (E-5.6)": {
+      "encoded": 693,
+      "verified": 0
+    },
+    "Excise Tax Act (E-15)": {
+      "encoded": 1447,
+      "verified": 0
+    },
+    "Income Tax Act (I-3.3)": {
+      "encoded": 1965,
+      "verified": 27
+    },
+    "Old Age Security Act (O-9)": {
+      "encoded": 431,
+      "verified": 2
+    },
+    "Proceeds of Crime (Money Laundering) and Terrorist Financing Act (P-24.501)": {
+      "encoded": 65,
+      "verified": 0
+    }
   },
   "blocks": [
     {
-      "block": "ita-cwb",
-      "in_registry": true,
-      "registry_status": "done",
-      "context": "the block holds 42 rules in CaLaw/Rules/CanadaWorkersBenefit.lean; the pilot denominator is the 1 named target rule",
-      "eligible_rules": 1,
-      "binding_records": 1,
-      "targets_bound": 1,
-      "verified_at_declared_scope": 1,
-      "partial": 0,
-      "refuted_rules": 0,
-      "interpretation_level_verified": 1,
-      "unbound": 0,
-      "competing_interpretations_open": 0,
-      "unresolved_dependencies": 1,
-      "unresolved_detail": [
-        "s. 122.7(5) single-claimant restriction (override edge targetEncoded = false)"
-      ],
-      "unsupported_route_attempts": 1,
-      "unsupported_detail": [
-        "route A extraction on benefit2Single: structure projection outside the fragment; route B used instead"
-      ],
-      "stale": 0
+      "act": "Bankruptcy and Insolvency Act (B-3)",
+      "block": "bia-claims-priorities",
+      "encoded": 166,
+      "verified": 0
     },
     {
-      "block": "oas-pension",
-      "in_registry": true,
-      "registry_status": "done",
-      "context": "the block oas-pension-eligibility-amount holds 48 rules in CaLaw/Rules/OasPensionEligibilityAmount.lean and is status done in docs/rules-blocks.json; the pilot denominator is the 1 named target rule (s. 7(3)). At the pilot revision ac31ac8 the module did not exist and the registry listed the block as oas-pension, unclaimed; the rebind at 6d5088d binds the now-existing target.",
-      "eligible_rules": 1,
-      "binding_records": 1,
-      "targets_bound": 1,
-      "verified_at_declared_scope": 1,
-      "partial": 0,
-      "refuted_rules": 0,
-      "interpretation_level_verified": 1,
-      "unbound": 0,
-      "competing_interpretations_open": 0,
-      "unresolved_dependencies": 1,
-      "unresolved_detail": [
-        "s. 7(2) CPI computation and regulation-prescribed manner are external inputs"
-      ],
-      "unsupported_route_attempts": 0,
-      "stale": 0
+      "act": "Bankruptcy and Insolvency Act (B-3)",
+      "block": "bia-discharge",
+      "encoded": 102,
+      "verified": 0
     },
     {
+      "act": "Bankruptcy and Insolvency Act (B-3)",
+      "block": "bia-property-exemptions",
+      "encoded": 238,
+      "verified": 0
+    },
+    {
+      "act": "Bankruptcy and Insolvency Act (B-3)",
+      "block": "bia-proposals",
+      "encoded": 271,
+      "verified": 0
+    },
+    {
+      "act": "Bankruptcy and Insolvency Act (B-3)",
+      "block": "bia-surplus-income",
+      "encoded": 28,
+      "verified": 0
+    },
+    {
+      "act": "Criminal Code (C-46)",
+      "block": "cc-assaults",
+      "encoded": 40,
+      "verified": 0
+    },
+    {
+      "act": "Criminal Code (C-46)",
+      "block": "cc-authority-peace-officers",
+      "encoded": 47,
+      "verified": 0
+    },
+    {
+      "act": "Criminal Code (C-46)",
+      "block": "cc-bodily-harm-threats",
+      "encoded": 45,
+      "verified": 0
+    },
+    {
+      "act": "Criminal Code (C-46)",
+      "block": "cc-conjugal-marriage",
+      "encoded": 23,
+      "verified": 0
+    },
+    {
+      "act": "Criminal Code (C-46)",
+      "block": "cc-defamatory-libel",
+      "encoded": 35,
+      "verified": 0
+    },
+    {
+      "act": "Criminal Code (C-46)",
+      "block": "cc-duties-negligence",
+      "encoded": 22,
+      "verified": 0
+    },
+    {
+      "act": "Criminal Code (C-46)",
+      "block": "cc-extraterritorial-jurisdiction",
+      "encoded": 49,
+      "verified": 0
+    },
+    {
+      "act": "Criminal Code (C-46)",
+      "block": "cc-foundations-general",
+      "encoded": 43,
+      "verified": 0
+    },
+    {
+      "act": "Criminal Code (C-46)",
+      "block": "cc-hate-conversion-therapy",
+      "encoded": 61,
+      "verified": 0
+    },
+    {
+      "act": "Criminal Code (C-46)",
       "block": "cc-homicide-causation",
-      "in_registry": true,
-      "registry_status": "done",
-      "context": "19 rules in HomicideCausation. The pilot checks the raw s. 222(1) predicate.",
-      "eligible_rules": 1,
-      "binding_records": 1,
-      "targets_bound": 1,
-      "verified_at_declared_scope": 1,
-      "partial": 0,
-      "refuted_rules": 0,
-      "interpretation_level_verified": 0,
-      "unbound": 0,
-      "competing_interpretations_open": 1,
-      "unresolved_dependencies": 3,
-      "unresolved_detail": [
+      "encoded": 19,
+      "verified": 3
+    },
+    {
+      "act": "Criminal Code (C-46)",
+      "block": "cc-kidnapping-trafficking-abduction",
+      "encoded": 40,
+      "verified": 0
+    },
+    {
+      "act": "Criminal Code (C-46)",
+      "block": "cc-maid-suicide-organs",
+      "encoded": 70,
+      "verified": 0
+    },
+    {
+      "act": "Criminal Code (C-46)",
+      "block": "cc-murder-manslaughter",
+      "encoded": 39,
+      "verified": 0
+    },
+    {
+      "act": "Criminal Code (C-46)",
+      "block": "cc-parties-defences",
+      "encoded": 22,
+      "verified": 0
+    },
+    {
+      "act": "Criminal Code (C-46)",
+      "block": "cc-records-admissibility",
+      "encoded": 36,
+      "verified": 0
+    },
+    {
+      "act": "Criminal Code (C-46)",
+      "block": "cc-records-production",
+      "encoded": 65,
+      "verified": 0
+    },
+    {
+      "act": "Criminal Code (C-46)",
+      "block": "cc-sentencing-principles",
+      "encoded": 46,
+      "verified": 0
+    },
+    {
+      "act": "Criminal Code (C-46)",
+      "block": "cc-sexual-activity-evidence",
+      "encoded": 47,
+      "verified": 0
+    },
+    {
+      "act": "Criminal Code (C-46)",
+      "block": "cc-sexual-commodification",
+      "encoded": 24,
+      "verified": 0
+    },
+    {
+      "act": "Criminal Code (C-46)",
+      "block": "cc-sexual-offences",
+      "encoded": 30,
+      "verified": 0
+    },
+    {
+      "act": "Criminal Code (C-46)",
+      "block": "cc-special-theft-rules",
+      "encoded": 21,
+      "verified": 0
+    },
+    {
+      "act": "Criminal Code (C-46)",
+      "block": "cc-theft-robbery",
+      "encoded": 43,
+      "verified": 0
+    },
+    {
+      "act": "Canada Pension Plan (C-8)",
+      "block": "cpp-admin-core",
+      "encoded": 47,
+      "verified": 0
+    },
+    {
+      "act": "Canada Pension Plan (C-8)",
+      "block": "cpp-admin-finance",
+      "encoded": 26,
+      "verified": 0
+    },
+    {
+      "act": "Canada Pension Plan (C-8)",
+      "block": "cpp-admin-review",
+      "encoded": 58,
+      "verified": 0
+    },
+    {
+      "act": "Canada Pension Plan (C-8)",
+      "block": "cpp-contributions",
+      "encoded": 231,
+      "verified": 0
+    },
+    {
+      "act": "Canada Pension Plan (C-8)",
+      "block": "cpp-disability",
+      "encoded": 26,
+      "verified": 0
+    },
+    {
+      "act": "Canada Pension Plan (C-8)",
+      "block": "cpp-post-retirement-sharing",
+      "encoded": 77,
+      "verified": 0
+    },
+    {
+      "act": "Canada Pension Plan (C-8)",
+      "block": "cpp-retirement",
+      "encoded": 32,
+      "verified": 0
+    },
+    {
+      "act": "Canada Pension Plan (C-8)",
+      "block": "cpp-survivor-death-amounts",
+      "encoded": 38,
+      "verified": 0
+    },
+    {
+      "act": "Canada Pension Plan (C-8)",
+      "block": "cpp-survivor-death-entitlement",
+      "encoded": 28,
+      "verified": 0
+    },
+    {
+      "act": "Canada Pension Plan (C-8)",
+      "block": "cpp-survivor-death-payment",
+      "encoded": 19,
+      "verified": 0
+    },
+    {
+      "act": "Canada Student Financial Assistance Act (S-22.7)",
+      "block": "csfa-forgiveness-recovery",
+      "encoded": 41,
+      "verified": 0
+    },
+    {
+      "act": "Canada Student Financial Assistance Act (S-22.7)",
+      "block": "csfa-loans-agreements",
+      "encoded": 46,
+      "verified": 0
+    },
+    {
+      "act": "Canada Student Financial Assistance Act (S-22.7)",
+      "block": "csfa-loans-certificates-limits",
+      "encoded": 35,
+      "verified": 0
+    },
+    {
+      "act": "Canada Student Financial Assistance Act (S-22.7)",
+      "block": "csfa-repayment",
+      "encoded": 39,
+      "verified": 0
+    },
+    {
+      "act": "Employment Insurance Act (E-5.6)",
+      "block": "ei-admin-enforcement",
+      "encoded": 44,
+      "verified": 0
+    },
+    {
+      "act": "Employment Insurance Act (E-5.6)",
+      "block": "ei-admin-reconsideration",
+      "encoded": 32,
+      "verified": 0
+    },
+    {
+      "act": "Employment Insurance Act (E-5.6)",
+      "block": "ei-benefit-repayment",
+      "encoded": 22,
+      "verified": 0
+    },
+    {
+      "act": "Employment Insurance Act (E-5.6)",
+      "block": "ei-fishing-provincial-plans",
+      "encoded": 12,
+      "verified": 0
+    },
+    {
+      "act": "Employment Insurance Act (E-5.6)",
+      "block": "ei-premiums-earnings",
+      "encoded": 329,
+      "verified": 0
+    },
+    {
+      "act": "Employment Insurance Act (E-5.6)",
+      "block": "ei-regular-benefits",
+      "encoded": 46,
+      "verified": 0
+    },
+    {
+      "act": "Employment Insurance Act (E-5.6)",
+      "block": "ei-self-employed-benefits",
+      "encoded": 173,
+      "verified": 0
+    },
+    {
+      "act": "Employment Insurance Act (E-5.6)",
+      "block": "ei-special-benefits",
+      "encoded": 35,
+      "verified": 0
+    },
+    {
+      "act": "Excise Tax Act (E-15)",
+      "block": "eta-admin-assessments",
+      "encoded": 49,
+      "verified": 0
+    },
+    {
+      "act": "Excise Tax Act (E-15)",
+      "block": "eta-admin-collection-core",
+      "encoded": 48,
+      "verified": 0
+    },
+    {
+      "act": "Excise Tax Act (E-15)",
+      "block": "eta-admin-collection-liability",
+      "encoded": 52,
+      "verified": 0
+    },
+    {
+      "act": "Excise Tax Act (E-15)",
+      "block": "eta-admin-general",
+      "encoded": 19,
+      "verified": 0
+    },
+    {
+      "act": "Excise Tax Act (E-15)",
+      "block": "eta-admin-objections-appeals",
+      "encoded": 46,
+      "verified": 0
+    },
+    {
+      "act": "Excise Tax Act (E-15)",
+      "block": "eta-admin-offences",
+      "encoded": 24,
+      "verified": 0
+    },
+    {
+      "act": "Excise Tax Act (E-15)",
+      "block": "eta-admin-relief-direct-penalties",
+      "encoded": 21,
+      "verified": 0
+    },
+    {
+      "act": "Excise Tax Act (E-15)",
+      "block": "eta-admin-return-interest",
+      "encoded": 22,
+      "verified": 0
+    },
+    {
+      "act": "Excise Tax Act (E-15)",
+      "block": "eta-admin-service",
+      "encoded": 23,
+      "verified": 0
+    },
+    {
+      "act": "Excise Tax Act (E-15)",
+      "block": "eta-charging-place-of-supply",
+      "encoded": 156,
+      "verified": 0
+    },
+    {
+      "act": "Excise Tax Act (E-15)",
+      "block": "eta-import-goods",
+      "encoded": 28,
+      "verified": 0
+    },
+    {
+      "act": "Excise Tax Act (E-15)",
+      "block": "eta-imported-taxable-supplies",
+      "encoded": 57,
+      "verified": 0
+    },
+    {
+      "act": "Excise Tax Act (E-15)",
+      "block": "eta-input-tax-credits",
+      "encoded": 205,
+      "verified": 0
+    },
+    {
+      "act": "Excise Tax Act (E-15)",
+      "block": "eta-interprovincial-imports",
+      "encoded": 31,
+      "verified": 0
+    },
+    {
+      "act": "Excise Tax Act (E-15)",
+      "block": "eta-rebates",
+      "encoded": 494,
+      "verified": 0
+    },
+    {
+      "act": "Excise Tax Act (E-15)",
+      "block": "eta-registration-filing",
+      "encoded": 172,
+      "verified": 0
+    },
+    {
+      "act": "Income Tax Act (I-3.3)",
+      "block": "ita-administration",
+      "encoded": 23,
+      "verified": 0
+    },
+    {
+      "act": "Income Tax Act (I-3.3)",
+      "block": "ita-anti-avoidance",
+      "encoded": 62,
+      "verified": 0
+    },
+    {
+      "act": "Income Tax Act (I-3.3)",
+      "block": "ita-capital-gains-acb",
+      "encoded": 59,
+      "verified": 0
+    },
+    {
+      "act": "Income Tax Act (I-3.3)",
+      "block": "ita-capital-gains-core",
+      "encoded": 46,
+      "verified": 0
+    },
+    {
+      "act": "Income Tax Act (I-3.3)",
+      "block": "ita-capital-gains-definitions",
+      "encoded": 82,
+      "verified": 0
+    },
+    {
+      "act": "Income Tax Act (I-3.3)",
+      "block": "ita-capital-gains-dispositions",
+      "encoded": 115,
+      "verified": 0
+    },
+    {
+      "act": "Income Tax Act (I-3.3)",
+      "block": "ita-cca",
+      "encoded": 33,
+      "verified": 0
+    },
+    {
+      "act": "Income Tax Act (I-3.3)",
+      "block": "ita-ccb",
+      "encoded": 57,
+      "verified": 0
+    },
+    {
+      "act": "Income Tax Act (I-3.3)",
+      "block": "ita-corp-basics",
+      "encoded": 61,
+      "verified": 0
+    },
+    {
+      "act": "Income Tax Act (I-3.3)",
+      "block": "ita-cwb",
+      "encoded": 42,
+      "verified": 27
+    },
+    {
+      "act": "Income Tax Act (I-3.3)",
+      "block": "ita-dividends-integration",
+      "encoded": 223,
+      "verified": 0
+    },
+    {
+      "act": "Income Tax Act (I-3.3)",
+      "block": "ita-gst-credit",
+      "encoded": 51,
+      "verified": 0
+    },
+    {
+      "act": "Income Tax Act (I-3.3)",
+      "block": "ita-income-basics",
+      "encoded": 84,
+      "verified": 0
+    },
+    {
+      "act": "Income Tax Act (I-3.3)",
+      "block": "ita-international",
+      "encoded": 37,
+      "verified": 0
+    },
+    {
+      "act": "Income Tax Act (I-3.3)",
+      "block": "ita-losses",
+      "encoded": 27,
+      "verified": 0
+    },
+    {
+      "act": "Income Tax Act (I-3.3)",
+      "block": "ita-non-refundable-credits",
+      "encoded": 194,
+      "verified": 0
+    },
+    {
+      "act": "Income Tax Act (I-3.3)",
+      "block": "ita-partnerships-trusts",
+      "encoded": 196,
+      "verified": 0
+    },
+    {
+      "act": "Income Tax Act (I-3.3)",
+      "block": "ita-registered-plans",
+      "encoded": 400,
+      "verified": 0
+    },
+    {
+      "act": "Income Tax Act (I-3.3)",
+      "block": "ita-seniors-families",
+      "encoded": 82,
+      "verified": 0
+    },
+    {
+      "act": "Income Tax Act (I-3.3)",
+      "block": "ita-sred",
+      "encoded": 60,
+      "verified": 0
+    },
+    {
+      "act": "Old Age Security Act (O-9)",
+      "block": "oas-allowance",
+      "encoded": 127,
+      "verified": 0
+    },
+    {
+      "act": "Old Age Security Act (O-9)",
+      "block": "oas-general-recovery",
+      "encoded": 120,
+      "verified": 0
+    },
+    {
+      "act": "Old Age Security Act (O-9)",
+      "block": "oas-gis",
+      "encoded": 105,
+      "verified": 0
+    },
+    {
+      "act": "Old Age Security Act (O-9)",
+      "block": "oas-pension-eligibility-amount",
+      "encoded": 48,
+      "verified": 2
+    },
+    {
+      "act": "Old Age Security Act (O-9)",
+      "block": "oas-pension-payment",
+      "encoded": 31,
+      "verified": 0
+    },
+    {
+      "act": "Proceeds of Crime (Money Laundering) and Terrorist Financing Act (P-24.501)",
+      "block": "pcmltfr-msb-vasp-reporting-a",
+      "encoded": 44,
+      "verified": 0
+    },
+    {
+      "act": "Proceeds of Crime (Money Laundering) and Terrorist Financing Act (P-24.501)",
+      "block": "pcmltfr-msb-vasp-reporting-b",
+      "encoded": 21,
+      "verified": 0
+    },
+    {
+      "act": "Criminal Code (C-46)",
+      "block": "pilot-cc",
+      "encoded": 32,
+      "verified": 0
+    },
+    {
+      "act": "Income Tax Act (I-3.3)",
+      "block": "pilot-ita",
+      "encoded": 31,
+      "verified": 0
+    }
+  ],
+  "checks": [
+    {
+      "semantic_id": "calaw-cwb-122.7-2-single-arithmetic",
+      "block": "ita-cwb",
+      "rule": "CWB-122.7-2-single",
+      "competing": [],
+      "verdict": "VERIFIED",
+      "scope": "Arithmetic correspondence of benefit2Single to the independent s. 122.7(2) single-branch reference formula, for all Amount inputs. Nothing else: not eligibility, not s. 122.7(5), not the family branch, not the disability supplement.",
+      "unresolved": [
+        "s. 122.7(5) effect (override edge exists in the Lean rule, targetEncoded = false)"
+      ]
+    },
+    {
+      "semantic_id": "calaw-oas-7-3-floor",
+      "block": "oas-pension-eligibility-amount",
+      "rule": "OASP-7-3",
+      "competing": [],
+      "verdict": "VERIFIED",
+      "scope": "Arithmetic correspondence of fullPensionRatchet (the evaluator of the encoded s. 7(3) rule, rule_OASP_7_3) to the independent s. 7(3) floor reference max(indexed, previous), for all Amount inputs. Nothing else: not the s. 7(2) CPI computation, not s. 7(4), not s. 7(5), not eligibility.",
+      "unresolved": [
+        "CPI inputs and the prescribed adjustment method are external to the floor proof.",
+        "s. 7(4) CPI-decrease carry-forward rule and s. 7(5) age-75 increase are outside this bundle."
+      ]
+    },
+    {
+      "semantic_id": "calaw-cc-222-1-homicide",
+      "block": "cc-homicide-causation",
+      "rule": "CC-222-1",
+      "competing": [],
+      "verdict": "VERIFIED",
+      "scope": "Raw s. 222(1) before overrides for every fact list.",
+      "unresolved": [
         "Assessment of evidence, including significance and cases outside ordinary but-for analysis.",
         "Selection between false evidence and faux témoignages for non-testimonial evidence.",
         "Pathway predicates and offence-specific elements outside section 222."
+      ]
+    },
+    {
+      "semantic_id": "calaw-cc-222-causation",
+      "block": "cc-homicide-causation",
+      "rule": null,
+      "competing": [],
+      "verdict": "VERIFIED",
+      "scope": "Ordinary but-for and significant contribution findings under Nette and Maybin, before overrides.",
+      "unresolved": [
+        "Assessment of evidence, including significance and cases outside ordinary but-for analysis.",
+        "Selection between false evidence and faux témoignages for non-testimonial evidence.",
+        "Pathway predicates and offence-specific elements outside section 222."
+      ]
+    },
+    {
+      "semantic_id": "calaw-cc-222-5-pathways",
+      "block": "cc-homicide-causation",
+      "rule": "CC-222-5",
+      "competing": [],
+      "verdict": "VERIFIED",
+      "scope": "All four s. 222(5) alternatives before exceptions.",
+      "unresolved": [
+        "Assessment of evidence, including significance and cases outside ordinary but-for analysis.",
+        "Selection between false evidence and faux témoignages for non-testimonial evidence.",
+        "Pathway predicates and offence-specific elements outside section 222."
+      ]
+    },
+    {
+      "semantic_id": "calaw-cc-222-outcome",
+      "block": "cc-homicide-causation",
+      "rule": "CC-222-6",
+      "competing": [
+        "Broad false evidence versus testimony only for non-testimonial evidence."
       ],
-      "unsupported_route_attempts": 0,
-      "stale": 0
+      "verdict": "VERIFIED",
+      "scope": "Section 222(6) overrides (1) and (5) under both readings, with (4) possible categories.",
+      "unresolved": [
+        "Assessment of evidence, including significance and cases outside ordinary but-for analysis.",
+        "Selection between false evidence and faux témoignages for non-testimonial evidence.",
+        "Pathway predicates and offence-specific elements outside section 222."
+      ]
+    },
+    {
+      "semantic_id": "calaw-cwb-122.7-2-family-arithmetic",
+      "block": "ita-cwb",
+      "rule": "CWB-122.7-2-family",
+      "competing": [],
+      "verdict": "VERIFIED",
+      "scope": "Family arithmetic under A(b) and B(b), with both household totals and a zero floor.",
+      "unresolved": [
+        "Eligibility, filing and claimant selection under (5)",
+        "Deriving incomes under (1.3), disability supplement and annual adjustments"
+      ]
+    },
+    {
+      "semantic_id": "calaw-oas-7-2-indexation-floor",
+      "block": "oas-pension-eligibility-amount",
+      "rule": "OASP-7-2",
+      "competing": [],
+      "verdict": "VERIFIED",
+      "scope": "Section 7(2) indexed amount and section 7(3) protected amount as an ordered pair.",
+      "unresolved": [
+        "Regulatory rounding and CPI construction",
+        "Baseline after decreases under (4) and age adjustment under (5)"
+      ]
+    },
+    {
+      "semantic_id": "calaw-cc-222-6-changes",
+      "block": "cc-homicide-causation",
+      "rule": "CC-222-6",
+      "competing": [
+        "Broad false evidence versus testimony only for non-testimonial evidence."
+      ],
+      "verdict": "VERIFIED",
+      "scope": "Compared with raw (1) and (5), (6) changes homicide exactly on exclusion and culpability exactly on exclusion with statutory means, under each reading.",
+      "unresolved": [
+        "Assessment of evidence, including significance and cases outside ordinary but-for analysis.",
+        "Selection between false evidence and faux témoignages for non-testimonial evidence.",
+        "Pathway predicates and offence-specific elements outside section 222."
+      ]
+    },
+    {
+      "semantic_id": "calaw-cwb-122.7-3a",
+      "block": "ita-cwb",
+      "rule": "CWB-122.7-3a",
+      "competing": [],
+      "verdict": "VERIFIED",
+      "scope": "Disability supplement arithmetic with neither an eligible spouse nor an eligible dependant. Also verifies the literal branch predicate on supplied qualification facts.",
+      "unresolved": [
+        "Benefit-year indexation and derivation of incomes, filing, claimant eligibility and entitlement under 118.3(1)."
+      ]
+    },
+    {
+      "semantic_id": "calaw-cwb-122.7-3b",
+      "block": "ita-cwb",
+      "rule": "CWB-122.7-3b",
+      "competing": [
+        "D(b) and D(c) can both apply when there is an eligible dependant and a disability-eligible spouse. Branch priority remains open."
+      ],
+      "verdict": "VERIFIED",
+      "scope": "Disability supplement arithmetic under D(b), using claimant working income and applicable household adjusted net income. Also verifies the literal branch predicate on supplied qualification facts.",
+      "unresolved": [
+        "D(b) and D(c) can both apply when there is an eligible dependant and a disability-eligible spouse. Branch priority remains open.",
+        "Benefit-year indexation and derivation of incomes, filing, claimant eligibility and entitlement under 118.3(1)."
+      ]
+    },
+    {
+      "semantic_id": "calaw-cwb-122.7-3c",
+      "block": "ita-cwb",
+      "rule": "CWB-122.7-3c",
+      "competing": [
+        "D(b) and D(c) can both apply when there is an eligible dependant and a disability-eligible spouse. Branch priority remains open."
+      ],
+      "verdict": "VERIFIED",
+      "scope": "Disability supplement arithmetic under D(c), using the 7.5 percent household phase-out. Also verifies the literal branch predicate on supplied qualification facts.",
+      "unresolved": [
+        "D(b) and D(c) can both apply when there is an eligible dependant and a disability-eligible spouse. Branch priority remains open.",
+        "Benefit-year indexation and derivation of incomes, filing, claimant eligibility and entitlement under 118.3(1)."
+      ]
+    },
+    {
+      "semantic_id": "calaw-cwb-122.7-1.3a",
+      "block": "ita-cwb",
+      "rule": "CWB-122.7-1.3a",
+      "competing": [],
+      "verdict": "VERIFIED",
+      "scope": "Adjusted net income arithmetic once the claimant has been selected as the strictly lower earner.",
+      "unresolved": [
+        "Spouse eligibility and comparison of spouses’ working incomes are inputs to branch selection.",
+        "How the working and adjusted net incomes are derived."
+      ]
+    },
+    {
+      "semantic_id": "calaw-cwb-122.7-1.3b",
+      "block": "ita-cwb",
+      "rule": "CWB-122.7-1.3b",
+      "competing": [],
+      "verdict": "VERIFIED",
+      "scope": "Adjusted net income arithmetic once the spouse has been selected as the lower earner or the working incomes tie.",
+      "unresolved": [
+        "Spouse eligibility and comparison of spouses’ working incomes are inputs to branch selection.",
+        "How the working and adjusted net incomes are derived."
+      ]
+    },
+    {
+      "semantic_id": "calaw-cwb-122.72-1",
+      "block": "ita-cwb",
+      "rule": "CWB-122.72-1",
+      "competing": [],
+      "verdict": "VERIFIED",
+      "scope": "One sixth of the supplied total of the preceding-year base benefit and disability supplement.",
+      "unresolved": [
+        "Specified-month and filing gates, disqualification under subsection (5), the notification duty under (6), spouse recomputation under (7), and small-payment consolidation under (2) and (3).",
+        "Cross-reference inputs are supplied."
+      ]
+    },
+    {
+      "semantic_id": "calaw-cwb-d-eind",
+      "block": "ita-cwb",
+      "rule": "CWB-D-EIND",
+      "competing": [],
+      "verdict": "VERIFIED",
+      "scope": "Eligible individual predicate over supplied residency, ineligibility, year-end age, partner and parent findings.",
+      "unresolved": [
+        "Ineligible individual, residency, cohabitation and parentage findings are supplied. The definition of eligible dependant and its cross-references remain separate.",
+        "Cross-reference inputs are supplied."
+      ]
+    },
+    {
+      "semantic_id": "calaw-cwb-122.72-2",
+      "block": "ita-cwb",
+      "rule": "CWB-122.72-2",
+      "competing": [],
+      "verdict": "VERIFIED",
+      "scope": "The unconsolidated current payment must be strictly below $33 and the statutory reasonable-expectation finding for all later specified months must hold.",
+      "unresolved": [
+        "Reasonableness is a supplied finding. The current amount has a positive denominator."
+      ]
+    },
+    {
+      "semantic_id": "calaw-cwb-122.72-3a",
+      "block": "ita-cwb",
+      "rule": "CWB-122.72-3a",
+      "competing": [],
+      "verdict": "VERIFIED",
+      "scope": "When consolidation applies, the current specified month receives its original amount plus all later specified amounts.",
+      "unresolved": [
+        "Supply the complete chronological suffix of unconsolidated payments under subsection (1), including zero amounts for months without payment. Denominators are positive. The subsection (2) gate has its own proof."
+      ]
+    },
+    {
+      "semantic_id": "calaw-cwb-122.72-3b",
+      "block": "ita-cwb",
+      "rule": "CWB-122.72-3b",
+      "competing": [],
+      "verdict": "VERIFIED",
+      "scope": "A full consolidation preserves the original amounts for subsection (3) and eliminates the duplicate later amounts in the deemed-paid ledger. The ledger stays as supplied if the gate is false.",
+      "unresolved": [
+        "The supplied original ledger contains the current and all later specified amounts. All later amounts are included in full under paragraph (a)."
+      ]
+    },
+    {
+      "semantic_id": "calaw-cwb-122.72-4",
+      "block": "ita-cwb",
+      "rule": "CWB-122.72-4",
+      "competing": [],
+      "verdict": "VERIFIED",
+      "scope": "The ordered schedule is July and October of the given taxation year, then January of the following year.",
+      "unresolved": [
+        "Calendar years are represented by natural numbers and month numbers are zero-based."
+      ]
+    },
+    {
+      "semantic_id": "calaw-cwb-122.72-5",
+      "block": "ita-cwb",
+      "rule": "CWB-122.72-5",
+      "competing": [],
+      "verdict": "VERIFIED",
+      "scope": "Any of the three statutory findings disqualifies the individual for the specified month, including confinement of at least 90 days in the taxation year if it started by the first day of the specified month.",
+      "unresolved": [
+        "Supply date comparisons and the in-year length of one qualifying confinement period. The evaluator does not derive calendar facts or aggregate separate periods."
+      ]
+    },
+    {
+      "semantic_id": "calaw-cwb-122.72-6",
+      "block": "ita-cwb",
+      "rule": "CWB-122.72-6",
+      "competing": [],
+      "verdict": "VERIFIED",
+      "scope": "The counterfactual payment finding and the qualifying event determine the notifier and the month before whose end notice is due. December rolls into January of the following year.",
+      "unresolved": [
+        "Supply the individual and prior year-end partner payment findings computed in the absence of subsection (5), and the month in the taxation year of the reportable event. This model evaluates the duty and deadline month, leaving the actual giving of notice outside scope."
+      ]
+    },
+    {
+      "semantic_id": "calaw-cwb-122.72-7",
+      "block": "ita-cwb",
+      "rule": "CWB-122.72-7",
+      "competing": [],
+      "verdict": "VERIFIED",
+      "scope": "Recompute the prior-year benefit without the eligible spouse when that spouse is disqualified under subsection (5) for the same specified month, then take one sixth.",
+      "unresolved": [
+        "Supply a prior-year recalculator that retains all other applicable facts, including an eligible dependant. Supply the spouse finding and the spouse disqualification for the relevant month."
+      ]
+    },
+    {
+      "semantic_id": "calaw-cwb-122.7-5a",
+      "block": "ita-cwb",
+      "rule": "CWB-122.7-5a",
+      "competing": [],
+      "verdict": "VERIFIED",
+      "scope": "For the base benefit, an agreement between the two otherwise eligible spouses restricts eligibility to the agreed claimant.",
+      "unresolved": [
+        "Supply two distinct individuals who satisfy the eligible-spouse and dual ordinary base-benefit eligibility findings, or none when the trigger is outside scope. Identifiers refer to individuals.",
+        "The agreement is supplied. Benefit calculation and filing remain separate."
+      ]
+    },
+    {
+      "semantic_id": "calaw-cwb-122.7-5b",
+      "block": "ita-cwb",
+      "rule": "CWB-122.7-5b",
+      "competing": [],
+      "verdict": "VERIFIED",
+      "scope": "For the base benefit, when two otherwise eligible spouses have no agreement, only the designated claimant qualifies under this restriction.",
+      "unresolved": [
+        "Supply two distinct individuals who satisfy the eligible-spouse and dual ordinary base-benefit eligibility findings, or none when the trigger is outside scope. Identifiers refer to individuals.",
+        "The Minister’s designation is supplied when available. A pending designation yields no final selection. The evaluator does not exercise statutory discretion."
+      ]
+    },
+    {
+      "semantic_id": "calaw-cwb-122.7-10a",
+      "block": "ita-cwb",
+      "rule": "CWB-122.7-10a",
+      "competing": [],
+      "verdict": "VERIFIED",
+      "scope": "When at least two distinct eligible individuals could count the same child, their agreement assigns that child only to the agreed claimant.",
+      "unresolved": [
+        "Supply the otherwise eligible claimants for one child in the year. The restriction feeds the dependant fact used by both the base benefit and the disability supplement.",
+        "The agreement and underlying child and dependant findings are supplied."
+      ]
+    },
+    {
+      "semantic_id": "calaw-cwb-122.7-10b",
+      "block": "ita-cwb",
+      "rule": "CWB-122.7-10b",
+      "competing": [],
+      "verdict": "VERIFIED",
+      "scope": "When at least two distinct eligible individuals could count the same child and there is no agreement, the Minister’s designation restricts the child to one claimant.",
+      "unresolved": [
+        "Supply the otherwise eligible claimants for one child in the year. The restriction feeds the dependant fact used by both the base benefit and the disability supplement.",
+        "The Minister’s designation is supplied when available. A pending designation yields no final selection. The evaluator does not exercise statutory discretion."
+      ]
+    },
+    {
+      "semantic_id": "calaw-cwb-122.7-11a",
+      "block": "ita-cwb",
+      "rule": "CWB-122.7-11a",
+      "competing": [],
+      "verdict": "VERIFIED",
+      "scope": "Within this subdivision the bankruptcy calendar year replaces the ordinary taxation-year reference, except in subsection (11) itself.",
+      "unresolved": [
+        "Supply the calendar year of bankruptcy and whether the reference is within subsection (11). The evaluator does not identify bankruptcy or operate outside the subdivision."
+      ]
+    },
+    {
+      "semantic_id": "calaw-cwb-122.7-11b",
+      "block": "ita-cwb",
+      "rule": "CWB-122.7-11b",
+      "competing": [],
+      "verdict": "VERIFIED",
+      "scope": "For the December 31 period, include the January 1 period’s working income and adjusted net income in their respective totals where subsection (11) applies.",
+      "unresolved": [
+        "Supply the applicable periods and both income components with positive denominators. No other income computations or bankruptcy circumstances are derived."
+      ]
+    },
+    {
+      "semantic_id": "calaw-cwb-122.7-12a",
+      "block": "ita-cwb",
+      "rule": "CWB-122.7-12a",
+      "competing": [],
+      "verdict": "VERIFIED",
+      "scope": "For a death after June 30, Canadian residence is deemed for the period from death to year-end, at the supplied pre-death Canadian place when known.",
+      "unresolved": [
+        "Supply a valid death month and any known Canadian place of residence immediately before death. Whole-year or pre-death residency is evaluated separately. The evaluator supplies no place when a Canadian place is not supplied."
+      ]
+    },
+    {
+      "semantic_id": "calaw-cwb-122.7-12b",
+      "block": "ita-cwb",
+      "rule": "CWB-122.7-12b",
+      "competing": [],
+      "verdict": "VERIFIED",
+      "scope": "For a death after June 30, the year-end age is the age the person would have attained if alive on December 31.",
+      "unresolved": [
+        "Supply the birth year and death year, with birth year at or before death year. The evaluator derives age by taking the year difference and does not establish date-of-birth facts."
+      ]
+    },
+    {
+      "semantic_id": "calaw-cwb-122.7-12c",
+      "block": "ita-cwb",
+      "rule": "CWB-122.7-12c",
+      "competing": [],
+      "verdict": "VERIFIED",
+      "scope": "For a death after June 30, the deceased is deemed to be the surviving person’s year-end cohabiting spouse or common-law partner if the relationship existed immediately before death and the survivor has no other such partner at year-end.",
+      "unresolved": [
+        "Supply both relationship findings for the particular surviving person. The evaluator takes the underlying cohabitation definition as an input."
+      ]
+    },
+    {
+      "semantic_id": "calaw-cwb-122.7-12d",
+      "block": "ita-cwb",
+      "rule": "CWB-122.7-12d",
+      "competing": [],
+      "verdict": "VERIFIED",
+      "scope": "For a death after June 30, attribute an actual return filed by the deceased’s legal representative to the deceased.",
+      "unresolved": [
+        "Supply that the representative had legal authority and filed the particular return. The return-definition exclusion and the actual filing deadline are separate from attribution."
+      ]
+    },
+    {
+      "semantic_id": "calaw-cwb-d-roi",
+      "block": "ita-cwb",
+      "rule": "CWB-D-ROI",
+      "competing": [],
+      "verdict": "VERIFIED",
+      "scope": "The return must be required or would be required if Part I tax were payable, and must fall outside all four listed excluded return categories.",
+      "unresolved": [
+        "Supply the return’s classification and the actual and counterfactual obligation findings. The evaluator does not establish the underlying filing duties or that a return has been filed."
+      ]
     }
-  ],
-  "supplemental_bindings": [
-    "calaw-cc-222-causation",
-    "calaw-cc-222-5-pathways",
-    "calaw-cc-222-outcome"
   ]
 }

@@ -1346,3 +1346,279 @@ section text and verify the object of every carve-out against both
 English and French statutory texts on second reading (Layer 0 quote
 checks miss defects in `statement` when `quote` stops earlier in the
 definition).
+
+
+### 81. A statutory recovery permission merged into the payer's payment duty
+
+A provision that requires a payer to remit tax on another person's behalf
+was encoded as one duty together with the payer's separate permission to
+recover tax already paid from that person. Instance: Income Tax Act
+s. 215(6) in the first `ita-international` rules draft combined the
+liability for the whole amount that should have been withheld with the
+entitlement to deduct, withhold, or otherwise recover amounts actually paid
+as tax; the recovery limit and the full range of payment or credit routes
+were not captured as a separate rule. Check: when a provision states a
+liability and a distinct entitlement, encode each operative statement under
+its own rule kind, quote the complete language for each, and carry any
+actual-payment limit into the permission's conditions. The second reading
+checks the rule kinds and scopes against the statutory verbs and limits.
+
+### 82. A percentage threshold loses its statutory denominator and aggregation group
+
+A prose rule compresses a percentage test to an unqualified ownership
+percentage, dropping both the statutory unit to which the ceiling applies and
+the persons whose ownership must be aggregated. Instance: Income Tax Act
+ss. 112(3.32)(a), 112(4.01)(a), and 112(4.11)(a), `DIV-112-3.32`,
+`DIV-112-4.01`, and `DIV-112-4.11` (Finding #230): each statement reduced the
+test to `<=5% ownership` or `<=5% aggregate ownership`, omitting the shares
+“of any class” and persons not dealing at arm's length (including the trust
+and beneficiary group in s. 112(3.32)). Check: for every statutory percentage
+threshold in a prose rule, compare the complete denominator and aggregation
+group in both official languages with the statement and conditions; preserve
+the share class, relevant persons, and timing of measurement. No complete
+mechanical form.
+
+### 83. Distinct land tests merged across limbs of a statutory definition
+
+When a definition assigns separate tests to land, common areas, or
+appurtenances in different subparagraphs, a compressed rule can merge
+them and lose a proportion, attribution limit, or limb-specific
+reasonable-necessity condition. Instance: Excise Tax Act s. 123(1),
+“residential complex” (Finding #212; draft fix #218): paragraph (a)(i)
+applies a reasonable-necessity test to common areas, appurtenances,
+and contiguous land, while (a)(ii) includes a proportion of subjacent
+land; paragraph (c)(i) and (ii) then prescribe different additions
+and conditions for buildings and premises. Check every parallel limb
+against the English and French text independently, preserving its
+object, measure, and qualifier. No complete mechanical check; a
+second reading compares each limb and its links to the official
+bilingual XML.
+### 84. A second actor's application is conflated with the first application
+
+A provision names one party's application to authorize a proceeding and
+then separately makes a later remedy available on another party's
+application, subject to the decision-maker's discretion. The encoding
+carries only the first application as the condition for both steps and
+omits the second actor's application or the separate discretionary
+standard. Instance: Bankruptcy and Insolvency Act s. 85(3),
+`BIA-85-3` (Finding #210): the trustee's application for authority to
+commence an action under s. 85(2) was the only recorded condition, while
+the partner's `"on his application"` / `"à sa demande"` and the court's
+`"if it thinks fit"` / `"s’il l’estime utile"` limits on a share of the
+action's proceeds were absent. Check: where a provision refers to more
+than one application, identify the applicant and remedy attached to each;
+record each distinct application in the conditions for its own remedy,
+and preserve discretionary language in the statement. Compare the
+complete operative text in both official languages; a quote limited to an
+earlier notice or authorization clause does not validate a later remedy.
+
+### 88. Election-dependent dividend recharacterization compressed
+
+Where a provision gives an identified amount one treatment for purposes
+of a further election and a different treatment for all purposes of the
+Act only on an additional election, a compressed rule can omit that
+distinction and the amount that remains taxable if the additional
+election is not made. Instance: Income Tax Act s. 184(3), `DIV-184-3`
+(Finding #204): paragraph (b)'s election-purpose deeming and conditional
+all-Act deeming were compressed to a generic separate-dividend treatment,
+and paragraph (c)'s taxable excess was stated only as the “remaining
+excess.” Check paragraphs (a), (b), and (c) independently against the
+official bilingual text; preserve the original-dividend trigger and
+election deadline, the identified-part requirement, the conditional
+all-Act treatment and its effect on paragraph (c), and paragraph (d)'s
+recipient class and pro-rata share measure. No complete mechanical form;
+the second reading compares each operative limb against both official
+language texts.
+
+### Bilingual flags from historical repeal notices
+
+H-5.8 retains six section-level repeal notices in English. French records
+the repeal at Part III.1. Inspect direct instrument repeal elements before
+relying on the root in-force attribute. Preserve the raw labels in
+results/historical-differences.csv. Escalate conflicting language status.
+See [the source protocol](law-sources.md).
+
+### 85. Schedule provisions omitted from section lookup
+
+Schedule and Part provisions encoded outside `<Section>` elements
+were absent from the accounting tools' section index. Instance:
+Excise Tax Act Schedule VIII and Schedule IX Parts I to IX in
+`eta-charging-place-of-supply` (finding #214); 10 labels covering
+44 rules failed lookup in both languages. Check: schedule headings
+and their grouped provisions are indexed by the slice's canonical
+`Sch.` labels, and packet selection includes their XML structure.
+
+### 86. Clause-specific triggers and subject-matter limits flattened
+
+A rule combines several statutory grounds but drops a trigger or scope
+limiter attached to only one ground, broadening when the consequence
+applies. Instance: Bankruptcy and Insolvency Act s. 176(2)
+(`BIA-176-2`, Finding #470): the pre-fix conditions omitted attendance
+“when required to do so” and the limit to questions about earnings,
+income, after-acquired property or dealings; its statement also dropped
+the subsection 176(1) link and those limits. Check: for provisions with
+coordinated grounds, compare each ground clause-by-clause against both
+official language texts, retaining local triggers, cross-references, and
+subject-matter limits in the statement and conditions.
+
+### 87. Non-arm's-length payer narrowed to a related person
+
+A rule paraphrase replaced a payer class based on factual
+non-arm's-length dealing with the narrower related-person
+class, excluding unrelated persons who do not deal at arm's
+length with the taxpayer. Instance: Income Tax Act
+s. 6(1)(e)(ii), rule ITA-6-1E. Check: compare the payer class
+in every operative limb and its structured conditions against
+both official language texts; do not substitute a narrower
+defined related-person class.
+
+### 89. Operative limits compressed out of a statutory definition
+
+A shorthand summary retained the broad category but dropped the conditions
+that define its boundary. Instance: Income Tax Act s. 112(2.6),
+`DIV-112-2.6-EXEMPT`, reduced paragraph (b)'s exception to “issuer-held or
+pre-committed subscription shares,” omitting that the holding is tested
+“at that time,” the holder and agreement conditions, and the alternative
+“contribution of capital” route. Check: compare each conjunct, temporal
+qualifier, holder class, and alternative in the source definition with the
+rule statement; verify the rule against both official language texts.
+
+### 90. A judicial liability rule omits a transaction gate cross-referenced to another subsection
+
+A judicial liability provision paraphrases its operative test but omits a
+transaction threshold incorporated by an opening cross-reference to another
+subsection, leaving the liable transaction class and its timing outside both
+`statement` and `conditions`. Instance: Bankruptcy and Insolvency Act
+s. 101(2) and s. 101(2.01), `BIA-101-2` and `BIA-101-2.01` (Finding #209,
+fixed in PR #215), whose English opening condition, “If a transaction
+referred to in subsection (1) has occurred,” imports the bankrupt-corporation,
+lookback-window, transaction-type, and recipient requirements in s. 101(1).
+Check: trace each opening cross-reference in a judicial liability rule to its
+source provision and carry all transaction-class and timing requirements
+into its `statement` and `conditions`; inspect both official languages.
+
+### 91. Extent limits and branch-specific triggers compressed in an enumerated cross-reference list
+
+When a provision lists multiple external statutes or cross-referenced
+branches, summarizing a qualified branch with a generic category label
+drops `"to the extent that"` statutory bounds and branch-specific
+triggers or actors, silently widening the rule's reach in both
+`statement` and `conditions` and misstating when the trigger runs.
+Instance: Bankruptcy and Insolvency Act s. 149(3) (`BIA-149-3` in
+`bia-claims-priorities`, Finding #259, fixed in PR #267). The original
+encoding compressed paragraph 149(3)(c) to `"similar provincial
+legislation"` and the trigger to `"the minister's attention"`, omitting
+both the `"to the extent that"` bounds restricting paragraph (c) to
+collecting sums (and related interest, penalties, or other amounts)
+either (i) withheld or deducted from a payment for a tax similar to
+individual income tax under the Income Tax Act or (ii) of the same
+nature as a CPP contribution under a provincial pension plan in a CPP
+s. 3(1) comprehensive-plan province, and the branch-specific trigger
+(`"the minister in that province responsible for the legislation"` /
+`"le ministre provincial chargé de l’application du texte en cause"`).
+Check: no complete mechanical form; Layer 0 (`quote`, `overrides.words`)
+and Layer 1 (`accounting.py`) pass because the chapeau quote is
+verbatim and external Acts are marked gaps. Second-reading checks inspect
+every item of an enumerated statutory list individually against both
+official English and French texts for `"to the extent that"` bounds,
+parenthetical qualifiers, and branch-specific actors or triggers, and
+ensure `(i)`/`(ii)` disjunctions keep limb-specific qualifiers (such as
+withholding) attached only to their own limb.
+
+
+### 92. Dollar amounts with scale words missed or matched as numeric prefixes
+
+Comparator checks rendered a statutory amount such as `$60 million` only
+as `60,000,000`, so correct formula values were reported as mismatches;
+matching the bare `$1` in `$1 billion` could also accept an incorrect
+formula literal of `1`. Instance: Income Tax Act ss. 125(5.1)(a),
+127(10.2)(b), 127(10.6)(b), 127.1(2)(b), and 190.15(3), Finding #191
+and the blind second reading of PR #199. Check: parse the scale word into
+the exact amount and require the complete numeric expression, including
+its multiplier and trailing boundary, when matching an amount to a
+comparator phrase (`tools/comparators.py`).
+
+
+### 93. Two deontic modalities (discretionary power and mandatory duty) bundled into one rule
+
+A single rule bundles two distinct operative statements with
+different deontic modalities—such as a discretionary `"may"`
+(`"peut"`) authorization (`power` or `permission`) and a mandatory
+`"shall"` (`"doit"`) obligation (`duty`)—under a single `kind`,
+violating `docs/rule-shape.md`'s one-operative-statement-per-rule
+rule. Instance: Income Tax Act s. 164(1) (`ITA-164-1` in
+`ita-administration`, Finding #372, fixed in PR #382): paragraph
+`164(1)(a)` confers a discretionary refund `power` (`"the Minister
+(a) may, ... refund"` / `"le ministre : a) peut ... rembourser"`),
+whereas paragraph `164(1)(b)` imposes a mandatory refund `duty`
+(`"and (b) shall, with all due dispatch, make the refund"` /
+`"b) doit effectuer le remboursement ... avec diligence"`), yet
+both were collapsed into one `kind: duty` rule (`ITA-164-1`)
+before being split into `ITA-164-1A` (`164(1)(a)`, `kind: power`)
+and `ITA-164-1B` (`164(1)(b)`, `kind: duty`). Check: no complete
+mechanical form; `tools/rules_*.py` checks `kind` validity and
+verbatim quotes rather than whether a provision mixes `"may"` /
+`"peut"` and `"shall"` / `"doit"` across paragraphs. Second-reading
+checks inspect each paragraph's operative verb in both official
+texts against `kind` and split mixed-modality subsections into
+suffixed rules (`A`, `B`, ...).
+
+### 94. Hypothetical cross-reference encoded as an override edge
+
+A provision that borrows a time limit, threshold, or measure from
+another provision through a counterfactual or hypothetical
+cross-reference (`"if that subsection were read without reference
+to..."` / `"si ce paragraphe s’appliquait compte non tenu de..."`)
+is encoded with an `exception` override edge targeting the borrowed
+provision, even though the borrowing provision only measures its own
+deadline or rule and never displaces, limits, or modifies the
+referenced provision. Instance: Income Tax Act `s. 164(1)(b)`
+(`ITA-164-1` in `ita-administration`, Finding #373, fixed in PR
+#383), which fixes the taxpayer's written refund-application
+window using the period the Minister could assess `"if that
+subsection were read without reference to paragraph 152(4)(a)"`
+and carried an `exception` edge targeting `152(4)` when it never
+alters Ministerial assessment powers under `s. 152(4)`. Check: no
+complete mechanical form. Trigger accounting (`tools/accounting.py`)
+does not flag counterfactual cross-references, and `overridesResolve`
+passes whenever the cited target exists in the slice. Under
+`docs/rule-shape.md`, cross-references where nothing is overridden
+belong in `statement` (and `conditions`), never `overrides`; the
+second reading must verify that every `override` edge states an
+actual override, saving, clarification, or deeming rather than
+borrowing another provision as a counterfactual yardstick.
+
+### 95. Reviewer commentary embedded in the operative statement
+
+A rule's `statement` carries internal drafting or review notes as if
+they were part of the operative proposition. Instance: the Excise Tax
+Act `s. 278(1)` rule (`ETA-278-1` in `eta-admin-return-interest`),
+whose statement correctly summarizes the duty to file in the
+`"prescribed manner"` but then appends `"For the manner of filing a
+form, s. 123(1) 'prescribed' means authorized by the Minister
+(RF-123-PRESCRIBED). French says the modalities the Minister
+determines. The particular manner is a named gap. Prose conditions
+marked debt."` The enacted subsection says only that every person
+required under Part IX to file `"shall file the return with the Minister
+in the prescribed manner"`; the appended note is commentary, not a
+second operative rule. The same reviewer marker `"Prose conditions
+marked debt"` appears in statements across this 22-rule block. Check:
+no complete mechanical form. A marker scan for phrases such as
+`"Prose conditions marked debt"`, `"named gap"`, or `"stays in
+prose"` can flag likely contamination, but a second reading must
+compare every statement against the provision and distinguish useful
+interpretive explanation from non-operative editorial text.
+
+### 96. A deduction total summarized without its statutory scope
+
+A summary of deductions used in a tax-credit calculation can
+drop the current year or an express exclusion when it compresses
+the statute into a short phrase such as "prior deductions".
+Instance: Income Tax Act s. 127.1(2)(e)(i), (g)(i), and
+s. 127.1(2.01) B(a), D(a) each count subsection 127(5)
+deductions for the year or a preceding taxation year, excluding
+amounts deemed deducted under s. 127.1(3); the initial rules
+summary omitted both limits. Check: compare each encoded
+deduction component with its official clause, including the
+period, attribution, and express exceptions. No complete
+mechanical check exists.
