@@ -2,12 +2,12 @@
   "schema": "calaw-semantic-coverage/2",
   "snapshot": "855cdfc65207a6906c414e09a77d7f93267c5356",
   "totals": {
-    "encoded": 7048,
-    "verified": 32,
-    "bindings": 34
+    "encoded": 7108,
+    "verified": 36,
+    "bindings": 38
   },
   "instruments": {
-    "acts_with_rules": 9,
+    "acts_with_rules": 10,
     "acts": 973,
     "regulations_with_rules": 1,
     "regulations": 4901
@@ -16,6 +16,10 @@
     "Bankruptcy and Insolvency Act (B-3)": {
       "encoded": 805,
       "verified": 0
+    },
+    "Canada Labour Code (L-2)": {
+      "encoded": 4,
+      "verified": 4
     },
     "Canada Pension Plan (C-8)": {
       "encoded": 582,
@@ -26,7 +30,7 @@
       "verified": 0
     },
     "Criminal Code (C-46)": {
-      "encoded": 899,
+      "encoded": 954,
       "verified": 3
     },
     "Employment Insurance Act (E-5.6)": {
@@ -38,7 +42,7 @@
       "verified": 0
     },
     "Income Tax Act (I-3.3)": {
-      "encoded": 1965,
+      "encoded": 1966,
       "verified": 27
     },
     "Old Age Security Act (O-9)": {
@@ -121,6 +125,12 @@
       "act": "Criminal Code (C-46)",
       "block": "cc-extraterritorial-jurisdiction",
       "encoded": 49,
+      "verified": 0
+    },
+    {
+      "act": "Criminal Code (C-46)",
+      "block": "cc-forgery-documents",
+      "encoded": 55,
       "verified": 0
     },
     {
@@ -212,6 +222,12 @@
       "block": "cc-theft-robbery",
       "encoded": 43,
       "verified": 0
+    },
+    {
+      "act": "Canada Labour Code (L-2)",
+      "block": "clc-termination",
+      "encoded": 4,
+      "verified": 4
     },
     {
       "act": "Canada Pension Plan (C-8)",
@@ -444,7 +460,7 @@
     {
       "act": "Income Tax Act (I-3.3)",
       "block": "ita-administration",
-      "encoded": 23,
+      "encoded": 24,
       "verified": 0
     },
     {
@@ -623,7 +639,7 @@
       "rule": "CWB-122.7-2-single",
       "competing": [],
       "verdict": "VERIFIED",
-      "scope": "Arithmetic correspondence of benefit2Single to the independent s. 122.7(2) single-branch reference formula, for all Amount inputs. Nothing else: not eligibility, not s. 122.7(5), not the family branch, not the disability supplement.",
+      "scope": "Arithmetic correspondence of benefit2Single to the independent s. 122.7(2) single-branch reference formula, for Amount inputs with positive denominators. Nothing else: not eligibility, not s. 122.7(5), not the family branch, not the disability supplement.",
       "unresolved": [
         "s. 122.7(5) effect (override edge exists in the Lean rule, targetEncoded = false)"
       ]
@@ -634,7 +650,7 @@
       "rule": "OASP-7-3",
       "competing": [],
       "verdict": "VERIFIED",
-      "scope": "Arithmetic correspondence of fullPensionRatchet (the evaluator of the encoded s. 7(3) rule, rule_OASP_7_3) to the independent s. 7(3) floor reference max(indexed, previous), for all Amount inputs. Nothing else: not the s. 7(2) CPI computation, not s. 7(4), not s. 7(5), not eligibility.",
+      "scope": "Arithmetic correspondence of fullPensionRatchet (the evaluator of the encoded s. 7(3) rule, rule_OASP_7_3) to the independent s. 7(3) floor reference max(indexed, previous), for Amount inputs with positive denominators. Nothing else: not the s. 7(2) CPI computation, not s. 7(4), not s. 7(5), not eligibility.",
       "unresolved": [
         "CPI inputs and the prescribed adjustment method are external to the floor proof.",
         "s. 7(4) CPI-decrease carry-forward rule and s. 7(5) age-75 increase are outside this bundle."
@@ -1020,6 +1036,54 @@
       "scope": "The return must be required or would be required if Part I tax were payable, and must fall outside all four listed excluded return categories.",
       "unresolved": [
         "Supply the return’s classification and the actual and counterfactual obligation findings. The evaluator does not establish the underlying filing duties or that a return has been filed."
+      ]
+    },
+    {
+      "semantic_id": "calaw-clc-230-1",
+      "block": "clc-termination",
+      "rule": "CLC-230-1",
+      "competing": [],
+      "verdict": "VERIFIED",
+      "scope": "A covered termination falls short if credited written notice and regular wages in lieu together fall below the applicable whole-week minimum.",
+      "unresolved": [
+        "Regulatory exceptions and independent termination are input findings.",
+        "Promptness, calendar computation, fractional weeks, union notice and displacement are outside the proofs."
+      ]
+    },
+    {
+      "semantic_id": "calaw-clc-230-1.1",
+      "block": "clc-termination",
+      "rule": "CLC-230-1.1",
+      "competing": [],
+      "verdict": "VERIFIED",
+      "scope": "Use the highest completed continuous service tier, from two weeks at three months up to eight weeks at eight years.",
+      "unresolved": [
+        "Regulatory exceptions and independent termination are input findings.",
+        "Promptness, calendar computation, fractional weeks, union notice and displacement are outside the proofs."
+      ]
+    },
+    {
+      "semantic_id": "calaw-clc-230-2.2",
+      "block": "clc-termination",
+      "rule": "CLC-230-2.2",
+      "competing": [],
+      "verdict": "VERIFIED",
+      "scope": "Check the outer deadline for the written benefits statement by route, using the notice day for combined notice shorter than two weeks.",
+      "unresolved": [
+        "Regulatory exceptions and independent termination are input findings.",
+        "Promptness, calendar computation, fractional weeks, union notice and displacement are outside the proofs."
+      ]
+    },
+    {
+      "semantic_id": "calaw-clc-230-3",
+      "block": "clc-termination",
+      "rule": "CLC-230-3",
+      "competing": [],
+      "verdict": "VERIFIED",
+      "scope": "A layoff establishes termination for this Division if the prescribed exception is known to be absent. Independent termination remains sufficient.",
+      "unresolved": [
+        "Regulatory exceptions and independent termination are input findings.",
+        "Promptness, calendar computation, fractional weeks, union notice and displacement are outside the proofs."
       ]
     }
   ]

@@ -1205,7 +1205,7 @@
       "holder": "project maintainers",
       "id": "ita-sred",
       "landedOn": "2026-12-10",
-      "notes": "Encoded by the maintainers by the machine-draft route: machine-drafted first pass, full independent second reading (540 fields: 11 wrong, 9 missing, 27 contestable), fix cycle, re-reading of the 30 changed rules (270 fields: 23 wrong, 3 missing, 6 contestable), second fix cycle. 60 rules, 25 override edges (5 resolve inside the block, 20 marked unencoded), 94 definition links, 23 typed formulas. Closure: 14 defined terms plus the computation provisions they carry (ss. 127(10.1), (10.2), (10.6)); named gaps include SR&ED itself (s. 248(1)), Reg. 2900 prescribed amounts, taxable capital employed in Canada (ss. 181.2, 181.3), CCPC (s. 125(7)), association (s. 256), the subsection 127(11.1) reduction rules behind the prose-carried repayment paragraphs, and the transitional readings in ss. 127(9.01) and (9.02). Floor shape decision: paragraph 127(9)(a.1) and s. 127(10.1)(b) state no 'amount, if any' floor and type plain subtractions; the floor is the definition chapeau's excess, typed on ITA-127-9-ITC. Statement hash: stmt-92c024c0, from claim issue 47.",
+      "notes": "Encoded by the maintainers by the machine-draft route: machine-drafted first pass, full independent second reading (540 fields: 11 wrong, 9 missing, 27 contestable), fix cycle, re-reading of the 30 changed rules (270 fields: 23 wrong, 3 missing, 6 contestable), second fix cycle. 60 rules, 25 override edges (5 resolve inside the block, 20 marked unencoded), 94 definition links, 23 typed formulas. Closure: 14 defined terms plus the computation provisions they carry (ss. 127(10.1), (10.2), (10.6)); named gaps include SR&ED itself (s. 248(1)), Reg. 2900 prescribed amounts, taxable capital employed in Canada (ss. 181.2, 181.3), CCPC (s. 125(7)), association (s. 256), the subsection 127(11.1) reduction rules behind the prose-carried repayment paragraphs, and the transitional readings in ss. 127(9.01) and (9.02). Floor shape decisions: the statutory excesses in ITA-127-9-ITC-A1 and ITA-127-10-1 are zero-floored; s. 257 also supplies nil floors to the s. 127(9) pool, super-allowance benefit amount, s. 127(29)(f), and s. 127.1(2.01) formulas. With no transfer out, the pool equals A + B only when A + B is nonnegative. Comparator accounting rerun on the changed formulas: 24 flags over 23 formulas; the five added flags are explained by s. 257's nil floors on the pool and s. 127.1(2.01) (EN and FR) and on the super-allowance formula (the zero-valued floor is labelled a cap in French); the earlier 19 flags remain as recorded in the pipeline verification. Accounting remains 25 adjudicated items. Statement hash: stmt-92c024c0, from claim issue 47.",
       "scope": "Scientific research and experimental development: s. 37, the investment tax credit (ss. 127(9) definitions, 127.1), and the provisions they point to",
       "status": "done",
       "title": "SR&ED credits",
@@ -1297,7 +1297,7 @@
       "comparators": "run-with-findings",
       "boundary": "suite-passing",
       "properties": "limits-recorded",
-      "propertiesNote": "Proved over the full input range in CaLaw/Rules/SredCreditsProperties.lean: the investment tax credit and refundable credit floors, the s. 37(6.1) nested-excess floor, the s. 127(6) cap floor, the ss. 37(1), 37(1.5), 127(5), 127(13), 127(27), 127(29), 127(34) and 127.1(1) caps, the s. 127(10.1) bound, the grind bounds and antitonicity of both expenditure limits and the qualifying income limit, the pool identity at zero transfer, and the s. 37(9.1) cap's monotonicity in days.\nLimit recorded: the 35 percent enhanced-rate identity is not proved over the full range (the lemma kit lacks an amountEq congruence for amountMin under two-sided order equality and distributivity of amountMul over amountAdd on a common factor); the slice's golden case fp1_total_is_35_percent is the point evidence."
+      "propertiesNote": "Proved over the full input range in CaLaw/Rules/SredCreditsProperties.lean: the investment tax credit, pool, super-allowance benefit amount and refundable credit floors, plus the s. 37(6.1) nested-excess floor and the s. 127(6) cap floor; the ss. 37(1), 37(1.5), 127(5), 127(13), 127(27), 127(29), 127(34) and 127.1(1) caps; the s. 127(10.1) addition bound against 20% of the pool less the super-allowance amounts; the grind bounds and antitonicity of both expenditure limits and the qualifying income limit; with no transfer out and nonnegative A + B, the pool equals A + B; and the s. 37(9.1) cap's monotonicity in days.\nLimit recorded: the zero-transfer pool identity requires nonnegative A + B; it does not claim equality for signed inputs. The s. 127(10.1) bound is a comparison with the algebraic difference and makes no claim that the addition is nonnegative for signed inputs. The 35 percent enhanced-rate identity is not proved over the full range (the lemma kit lacks an amountEq congruence for amountMin under two-sided order equality and distributivity of amountMul over amountAdd on a common factor); the slice's golden case fp1_total_is_35_percent is the point evidence."
     },
     {
       "act": "Income Tax Act (I-3.3)",
@@ -1395,6 +1395,24 @@
           "scope": "All 223 rules of ita-dividends-integration across both English and French I-3.3.xml (3 blind audit sittings on v1 + 3 post-fix re-judgment sittings + targeted Sitting A confirmation on v2)",
           "sourceVersion": "Income Tax Act (I-3.3) as consolidated 2026-06-18 (lims:pit-date 2026-06-18, current-date 2026-10-29) in src-data/laws-lois-xml/{eng/acts,fra/lois}/I-3.3.xml",
           "who": "independent cross-family blind second reader (pre-PR): Anthropic Claude Fable 5.2 (claude-fable-5-2) via Claude Code CLI judging a Google Gemini (Antigravity) encoding"
+        },
+        {
+          "layer": "adversarial",
+          "who": "lawyer agent, Layer 5 adversarial re-reading (OpenAI Codex GPT-6 Luna)",
+          "date": "2026-12-15",
+          "sourceVersion": "Justice Canada laws-lois-xml commit 855cdfc65207a6906c414e09a77d7f93267c5356; Income Tax Act I-3.3, English and French, pit-date 2026-06-18 / current-date 2026-10-29; SHA-256 digests in raw verdict file",
+          "scope": "Pattern-oriented scan across 223 rules and error-patterns 1-96; 11 edge-level verdicts under Pattern 94, based on English rule-packet wording. Not a complete eight-field re-judgment; full Daoust comparison remains outstanding.",
+          "found": "11 wrong exception edges: DIV-248-DRA (1), DIV-89-1-GRIP (1), DIV-89-7 (3), DIV-129-1B (1), DIV-186-1 (2), DIV-129-4-FII (3).",
+          "notChecked": [
+            "case law",
+            "guidance divergence",
+            "provisions outside the closure",
+            "versions after the pinned date",
+            "complete field-by-field review of all 223 rules",
+            "full provision-by-provision Daoust shared-meaning comparison",
+            "French wording for the 11 edge-level findings"
+          ],
+          "artifact": "verifications/ita-dividends-integration/openai-codex-gpt-6-luna-2026-12-15.md and .json"
         }
       ],
       "dependsOn": [
@@ -2330,6 +2348,24 @@
             "case law and constitutional enforceability",
             "later consolidations",
             "external definitions outside the review packet"
+          ],
+          "bilingual": true
+        },
+        {
+          "layer": "adversarial",
+          "who": "lawyer agent, adversarial re-reading (OpenAI Codex GPT-6 Luna)",
+          "date": "2026-12-15",
+          "sourceVersion": "Criminal Code (C-46), EN/FR, Justice Canada laws-lois-xml snapshot 37bd482b1bbcff2da542853f6b14c7cf5b6f836f; lims:pit-date 2026-07-18; lims:current-date 2026-07-21",
+          "statementHash": "stmt-fc509f1b",
+          "scope": "Layer 5 sweep across all 30 rules; 11 pattern-sensitive rules judged across all 8 fields (88 fields); not a full fresh field-by-field second reading",
+          "found": "Four wrong fields and eight missing fields: CC-272-3 and CC-273-3 statement (the narrower shared ten-year exclusion is >10 years); conditions missing on CC-272-4, CC-273-4, CC-273.1-1, 273.1-1.1, 273.1-1.2 and 275; CC-273.1-2 and 273.1-3 missing edges; CC-274 statement combines two distinct norms under pattern 39; CC-275 kind misclassifies abrogation as saving. Accounting's s. 274 ‘in the absence of’ flag adjudicated false positive. Isolated same-runner fallback adjudicated the ten-year boundary, condition fields, gate and saving edges, and prior s. 274 pass because gpt-6.2-sol was unavailable.",
+          "artifact": "verifications/cc-sexual-offences/openai-codex-gpt-6-luna-2026-12-15.md, verifications/cc-sexual-offences/openai-codex-gpt-6-luna-2026-12-15.json, and verifications/cc-sexual-offences/openai-codex-gpt-6-luna-2026-12-15-packet.json",
+          "notChecked": [
+            "full fresh field-by-field reading of all 30 rules",
+            "case law and constitutional enforceability",
+            "guidance divergence",
+            "provisions outside the block closure",
+            "versions after the pinned date"
           ],
           "bilingual": true
         }
@@ -4375,11 +4411,33 @@
             "Provisions outside ss. 108 to 113 (CPPIB Act ss. 2, 39(4), 56, 57, 57.1; DESDA Part 5; C-8 ss. 3, 8-10, 39, 80, 89, 91, 107.1)",
             "Versions after the pinned 2024-12-17 pit-date snapshot"
           ]
+        },
+        {
+          "layer": "adversarial",
+          "who": "independent lawyer agent, OpenAI Codex (GPT-6 Luna / gpt-6-luna), adversarial bilingual pass",
+          "model": "OpenAI Codex (GPT-6 Luna / gpt-6-luna)",
+          "sameFamilyAsDrafter": false,
+          "date": "2026-12-15",
+          "sourceVersion": "Canada Pension Plan (C-8), Justice Canada English and French XML; lims:pit-date 2024-12-17; lims:current-date 2026-10-19; laws-lois-xml baseline 855cdfc65207a6906c414e09a77d7f93267c5356",
+          "scope": "All 26 rules, all 208 fields, English and French text of ss. 108 to 113; adversarial screen of error patterns 13-95 and structural relevance check of 1-12.",
+          "found": "13 wrong, 1 contestable, 0 missing. Twelve statement commentary/precision findings (pattern 95), including CPP-108.1-3 and CPP-108.3-3 interest payment misattachment; CPP-113-1 combines cessation effect and payment duty (statement and actor wrong; kind contestable). EN/FR sequence divergence in CPP-113(1)(b): English explicitly prioritizes provincial securities before Canada securities; French “d’une part ... d’autre part” does not expressly order them; shared sequence unresolved on supplied text. Comparator accounting emitted 4 C3 nil-floor warnings for the two excess-transfer formulas; textually bounded, no formula defect.",
+          "notChecked": [
+            "Case law/context resolving s.113(1)(b) priority",
+            "Administrative guidance divergence",
+            "Provisions outside block closure, including CPPIB Act, DESDA, provincial law and regulations named as dependencies",
+            "Versions after pinned 2024-12-17 pit-date snapshot"
+          ],
+          "artifact": "verifications/cpp-admin-finance/openai-codex-gpt-6-luna-2026-12-15.json and verifications/cpp-admin-finance/openai-codex-gpt-6-luna-2026-12-15.md",
+          "bilingual": true,
+          "mechanical": "Golden and counts passed; accounting 0 flags EN/FR; comparator run-with-findings (4 justified C3 flags); boundary suite generated but generator identifiers mismatched (suite-generated, not passing); lake build CaLaw passed."
         }
       ],
       "slice": "CaLaw/Rules/CppAdminFinance.lean",
       "generator": "tools/rules_cpp-admin-finance.py",
-      "rulesCount": 26
+      "rulesCount": 26,
+      "comparators": "run-with-findings",
+      "boundary": "suite-generated",
+      "properties": "proved"
     },
     {
       "act": "Canada Pension Plan (C-8)",
@@ -4581,11 +4639,29 @@
             "provisions outside the closure: Old Age Security Act Part I (ss. 3-9.3, oas-pension), Part III (ss. 19-26, oas-allowance), Part IV (ss. 26.1-47, oas-general-recovery), Old Age Security Regulations, and external statutes (Income Tax Act, Canada Pension Plan, Employment Insurance Act, Immigration and Refugee Protection Act, Statistics Act, Corrections and Conditional Release Act, Family Allowances Act, Veterans Well-being Act)",
             "versions after the pinned date (lims:pit-date 2025-10-01)"
           ]
+        },
+        {
+          "layer": "adversarial",
+          "who": "lawyer agent, evidence-only third-family adjudication and Layer 5 pattern review; OpenAI Codex gpt-6-luna",
+          "date": "2026-12-15",
+          "sourceVersion": "Justice Canada laws-lois-xml snapshot 855cdfc65207a6906c414e09a77d7f93267c5356; Old Age Security Act O-9 English and French; lims:pit-date 2025-10-01, lims:lastAmendedDate 2025-10-01, lims:current-date 2025-10-14.",
+          "scope": "Two blind same-runner readings covered all 105 current rules × 8 fields (53/52 rules). Third-family evidence-only adjudication records all 55 field-level disagreements from prior JSONs. Full pattern 1–95 sweep; 105-rule current draft includes OAS-18-A/B split.",
+          "found": "Adversarial findings include pattern 95 commentary in OAS-12-6-B/C2, OAS-15-6.1/7.1, OAS-17, OAS-18-B; mixed modalities (patterns 39/93) in OAS-11-3.5, OAS-11-6, OAS-16-1; missing conditions in OAS-16-1 and OAS-15-3.1A/3.3A; surplus defLinks OAS-12-6-A; overbroad override target OAS-11-8; English-only definition scope OAS-2-APPLICATION/PRESCRIBED. OAS-18(b) and OAS-12(6) remain bilingual-contestable. Patterns 16–18 remain pending where mechanical flags require legal field review.",
+          "artifact": "verifications/oas-gis/openai-codex-gpt-6-luna-2026-12-15.md and verifications/oas-gis/openai-codex-gpt-6-luna-2026-12-15.json",
+          "notChecked": [
+            "Case law and purpose-based statutory interpretation beyond cited record evidence",
+            "Guidance divergence (ESDC / Service Canada)",
+            "Provisions outside Part II definition closure and identified dependencies",
+            "Versions after the 2025-10-01 point-in-time date",
+            "Clean field verdicts are not expanded individually in the report; the blind sittings recorded that all other fields appeared supported, with specific non-ok findings included above."
+          ]
         }
       ],
       "dependsOn": [
         "oas-pension-eligibility-amount"
-      ]
+      ],
+      "comparators": "run-with-findings",
+      "boundary": "suite-passing"
     },
     {
       "act": "Old Age Security Act (O-9)",
@@ -4990,6 +5066,21 @@
             "guidance divergence",
             "provisions outside the closure",
             "versions after the pinned date (lims:pit-date 2026-10-29)"
+          ]
+        },
+        {
+          "layer": "cross-family-judge",
+          "who": "independent cross-family lawyer agent, OpenAI Codex",
+          "date": "2026-12-15",
+          "sourceVersion": "Excise Tax Act (E-15), Justice Canada laws-lois-xml commit 855cdfc65207a6906c414e09a77d7f93267c5356; English E-15.xml SHA-256 a7177f17c66f30b37dc47c9bc38f672540840dd3fb86714b90cecaf49c9fbbac; French E-15.xml SHA-256 442c23e426c2eba8989870e11078136c0960f623043de1c950cb065cbe192c61; lims:pit-date 2026-10-29, lims:current-date 2026-10-29",
+          "scope": "28/28 rules; 224/224 fields (kind, actor, statement, conditions, amounts, formula, overrides, defLinks); EN/FR shared-meaning pass on all rules; statement hash stmt-4f0fd5bf",
+          "found": "15 non-ok field verdicts: kind contestable 4; actor contestable 1 and wrong 1; conditions missing 2 and contestable 2; amounts missing 1; overrides missing 1; defLinks missing 3; no statement/formula defects. Bilingual: 22 agree, 6 diverge-shared-meaning, 0 unresolved bilingual escalations. One s.214 kind/actor question remains contestable after a fresh isolated same-runner reading. Against the prior Google Gemini 4 Neon run, one field-class disagreement: IMP-214-1.actor is contestable here vs wrong there; both find the actor incomplete. Other prior non-ok verdicts and bilingual calls reproduced. Source application gap: application enactments, commencement, savings and transitions were not checked; conclusions limited to pinned text.",
+          "artifact": "verifications/eta-import-goods/openai-codex-2026-12-15.md; raw verdicts verifications/eta-import-goods/openai-codex-2026-12-15.json; source packets verifications/eta-import-goods/openai-codex-2026-12-15-packets.json",
+          "notChecked": [
+            "case law",
+            "guidance divergence",
+            "provisions outside the closure",
+            "versions after the pinned date"
           ]
         }
       ]
@@ -6630,7 +6721,7 @@
       "scope": "SOR/2002-184 ss. 29.1, 30, 31, 32, 32.1, 33, 34, 35, 35.1 (9 live sections) and the s. 1(2) definitions they use",
       "status": "done",
       "title": "FINTRAC: money services business large cash and large virtual currency reporting and records (PCMLTFR)",
-      "updated": "2026-12-14",
+      "updated": "2026-12-15",
       "verifications": [
         {
           "layer": "second-reading",
@@ -6663,6 +6754,23 @@
             "provisions outside this block's XML scope"
           ],
           "artifact": "verifications/pcmltfr-msb-vasp-reporting-a/gemini-4-neon-2026-12-15.md"
+        },
+        {
+          "layer": "adversarial",
+          "who": "lawyer agent, Layer 5 adversarial re-reading, OpenAI Codex GPT-6 Luna (OpenAI Codex); supplemental blind read by an isolated fresh same-runner agent",
+          "date": "2026-12-15",
+          "sourceVersion": "Justice Canada laws-lois-xml commit 855cdfc65207a6906c414e09a77d7f93267c5356; PCMLTFR and PCMLTFA English and French, lims:pit-date 2026-03-26, lims:current-date 2026-03-31; SHA-256 digests in the raw verdict file",
+          "scope": "44 of 44 rules, 352 of 352 fields (kind, actor, statement, conditions, amounts, formula, overrides, defLinks); EN/FR shared-meaning comparison on all 44 rules; adversarial review against all 94 numbered and 3 unnumbered error-pattern checks",
+          "found": "339 ok, 7 wrong, 5 missing, 1 contestable. Findings: statement wrong x1 (PCMLTFR-D-CASH); statement missing x4 (30-1D, 30-1E, 33-1D, 33-1E); conditions wrong x2 (32.1-A, 35.1-A); defLinks wrong x4 (31, 32, 34, 35; duplicate PCMLTFR-D-PERSON links); defLinks missing x1 (D-EFT, links to initiation and final receipt); statement contestable x1 (D-CENTRE, section 41 attribution). Bilingual: 42 agree, 2 diverge-shared-meaning, 0 diverge-escalate. Pattern findings 17, 19, 23. No rules changed. No CBCA or provincial Securities Act intersection was identified in this block’s scope.",
+          "artifact": "verifications/pcmltfr-msb-vasp-reporting-a/openai-codex-gpt-6-luna-2026-12-15.md and .json",
+          "notChecked": [
+            "case law beyond applying the Daoust shared-meaning method",
+            "guidance divergence",
+            "provisions outside the encoded closure",
+            "versions after the pinned 2026-03-31 consolidation",
+            "transaction-specific historical applicability"
+          ],
+          "statementHash": "stmt-96231549 (claim issue 700)"
         }
       ],
       "dependsOn": [],
@@ -6777,20 +6885,23 @@
     },
     {
       "act": "Criminal Code (C-46)",
-      "claimIssue": null,
-      "claimedOn": null,
-      "holder": null,
+      "claimIssue": 1244,
+      "claimedOn": "2026-12-15",
+      "holder": "IntoTheDerk",
       "id": "cc-forgery-documents",
       "landedOn": null,
-      "notes": "Proposed subdivision of the Part IX scope approved in #976. See the scope decision on #1139. Section 333.1 remains in cc-theft-robbery.",
+      "notes": "55 rules in CaLaw/Rules/ForgeryDocuments.lean (generator/data in tools/rules_cc-forgery-documents.py; data results in results/cc-forgery-documents-rules.json), covering all 12 live sections: ss. 366, 367, 368, 368.1, 368.2, 369, 372, 374, 375, 376, 377 and 378. Sections 370, 371 and 373 are repealed in the pinned source. The block has 7 override edges (6 encoded, 1 external), 13 definition links and 7 combination theorems. The definition closure estimate was about 20 terms; six rules cover the in-scope definitions of making a false document, mark, stamp and election document, and the completion/place rules are carried under the definition convention. The definitions of document and false document in s. 321 are encoded in the earlier cc-theft-robbery slice. Named gaps include s. 2 and s. 25.1(1) terms, meanings supplied by case law, other provisions outside the slice, and general procedure/sentencing. The prose mental and other conditions are marked debt under Design Plan v2 (49 rules). No typed formulas; comparator, boundary and property checks are not-applicable. Independent blind second reading and full field tallies are in verifications/cc-forgery-documents/openai-codex-gpt-6-luna-2026-12-15.{md,json}: 11 findings applied, 2 not sustained, none unresolved. Child brief returned HTTP 404; hash is inherited from parent claim #976 as recorded in #1139. Reviewer-of-record metadata: agent role: drafting agent and reviewer of record; model family and version: OpenAI Codex (GPT-6 Luna); date: 2026-12-15; source version: Justice Canada Criminal Code XML (`laws-lois-xml` commit `855cdfc65207a6906c414e09a77d7f93267c5356`, pit-date 2026-06-18), English and French. Statement hash: stmt-6f9f8b01, from claim issue 1244.",
       "scope": "Part IX, ss. 366–378 (12 live sections)",
-      "status": "unclaimed",
+      "status": "done",
       "title": "Forgery and related document offences",
       "updated": "2026-12-15",
       "verifications": [],
       "dependsOn": [
         "cc-theft-robbery"
-      ]
+      ],
+      "comparators": "not-applicable",
+      "boundary": "not-applicable",
+      "properties": "not-applicable"
     },
     {
       "act": "Excise Tax Act (E-15)",
@@ -6827,6 +6938,21 @@
       "scope": "Part IX, Division VIII, Subdivision B (ss. 285.01–285.1). Second child approved on #1136 under parent #883.",
       "status": "unclaimed",
       "title": "Administration: special penalty regimes",
+      "updated": "2026-12-15",
+      "verifications": []
+    },
+    {
+      "act": "Canada Labour Code (L-2)",
+      "claimIssue": null,
+      "claimedOn": "2026-12-15",
+      "dependsOn": [],
+      "holder": "project maintainers (semantic pilot)",
+      "id": "clc-termination",
+      "landedOn": null,
+      "notes": "Owner-requested pilot. See semantic/labour.md. SHA-256 of scope: stmt-302b8f43.",
+      "scope": "Canada Labour Code s. 230(1), (1.1), (2.2) and (3). Verify alternative performance, service tiers, statement deadlines and layoff deeming.",
+      "status": "done",
+      "title": "Individual termination of employment (semantic pilot)",
       "updated": "2026-12-15",
       "verifications": []
     }

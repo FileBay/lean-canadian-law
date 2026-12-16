@@ -8,6 +8,10 @@ import sys
 CHECK_JSON = "semantica-check.json"
 
 REQUIRED = {
+    "calaw-clc-230-1",
+    "calaw-clc-230-1.1",
+    "calaw-clc-230-2.2",
+    "calaw-clc-230-3",
     "calaw-cwb-122.7-2-single-arithmetic",
     "calaw-oas-7-3-floor",
     "calaw-cc-222-1-homicide",
