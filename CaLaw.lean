@@ -54,6 +54,8 @@ import CaLaw.Rules.EtaImportedTaxableSuppliesProperties
 import CaLaw.Rules.EtaInterprovincialImports
 import CaLaw.Rules.EtaInterprovincialImportsProperties
 import CaLaw.Rules.EtaAdminReliefDirectPenalties
+import CaLaw.Rules.EtaAdminPenaltySpecialRegimes
+import CaLaw.Rules.EtaAdminPenaltySpecialRegimesProperties
 import CaLaw.Rules.EtaAdminReturnInterest
 import CaLaw.Rules.EtaAdminAssessments
 import CaLaw.Rules.EtaAdminReturnInterestProperties
@@ -101,8 +103,18 @@ import CaLaw.Rules.PartnershipsTrustsProperties
 import CaLaw.Rules.HomicideCausation
 import CaLaw.Rules.PartiesDefences
 import CaLaw.Rules.SentencingPrinciples
+import CaLaw.Rules.SentencingDischarge
+import CaLaw.Rules.SentencingSurcharges
+import CaLaw.Rules.SentencingSurchargesProperties
+import CaLaw.Rules.AttendanceProcessA
+import CaLaw.Rules.ProbationConditions
+import CaLaw.Rules.ProbationAdministration
 import CaLaw.Rules.FoundationsGeneral
 import CaLaw.Rules.MurderManslaughter
+import CaLaw.Rules.SentencingProcedureCommencement
+import CaLaw.Rules.SentencingProcedureCommencementProperties
+import CaLaw.Rules.SentencingImpactStatements
+import CaLaw.Rules.SentencingHearings
 import CaLaw.Rules.OasPensionEligibilityAmount
 import CaLaw.Rules.OasPensionEligibilityAmountProperties
 import CaLaw.Rules.EtaRebates
@@ -118,6 +130,7 @@ import CaLaw.Rules.CcSexualOffences
 import CaLaw.Rules.KidnappingTraffickingAbduction
 import CaLaw.Rules.DefamatoryLibel
 import CaLaw.Rules.CcSpecialTheftRules
+import CaLaw.Rules.TheftDevicesMisappropriation
 import CaLaw.Rules.TheftRobbery
 import CaLaw.Rules.ForgeryDocuments
 import CaLaw.Rules.HateConversionTherapy
@@ -146,3 +159,4 @@ import CaLaw.Rules.PcmltfrMsbVaspReportingA
 import CaLaw.Rules.PcmltfrMsbVaspReportingB
 import CaLaw.Rules.EtaAdminCollectionCore
 import CaLaw.Rules.EtaAdminObjectionsAppeals
+import CaLaw.Rules.CcAppealsIndictableRights
