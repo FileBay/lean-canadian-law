@@ -137,6 +137,7 @@ import CaLaw.Rules.DefamatoryLibel
 import CaLaw.Rules.CcSpecialTheftRules
 import CaLaw.Rules.TheftDevicesMisappropriation
 import CaLaw.Rules.TheftRobbery
+import CaLaw.Rules.FalsePretences
 import CaLaw.Rules.ForgeryDocuments
 import CaLaw.Rules.HateConversionTherapy
 import CaLaw.Rules.CppSurvivorDeathPayment
