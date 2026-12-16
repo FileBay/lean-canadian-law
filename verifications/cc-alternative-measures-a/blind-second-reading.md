@@ -10,6 +10,8 @@
 
 All 16 rules pass every reviewed field after the correction cycle. The JSON artifact contains the per-rule verdict list and per-field tallies derived from that list. The closure count reconciles to 11: 3 terms encoded in this block, 4 linked to earlier rules, and 4 named definition gaps.
 
+The initial first-round all-fields pass count is not derivable: that response did not include a per-rule verdict matrix and its field tallies were internally inconsistent. The final corrected verdict is complete and gives 16/16.
+
 ## Corrections applied
 
 - Reclassified the validity and no-bar provisions as savings; corrected their exception edges and the subsection 715.52(2) subject-to edge.
