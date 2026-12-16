@@ -1395,6 +1395,24 @@
           "scope": "All 223 rules of ita-dividends-integration across both English and French I-3.3.xml (3 blind audit sittings on v1 + 3 post-fix re-judgment sittings + targeted Sitting A confirmation on v2)",
           "sourceVersion": "Income Tax Act (I-3.3) as consolidated 2026-06-18 (lims:pit-date 2026-06-18, current-date 2026-10-29) in src-data/laws-lois-xml/{eng/acts,fra/lois}/I-3.3.xml",
           "who": "independent cross-family blind second reader (pre-PR): Anthropic Claude Fable 5.2 (claude-fable-5-2) via Claude Code CLI judging a Google Gemini (Antigravity) encoding"
+        },
+        {
+          "layer": "adversarial",
+          "who": "lawyer agent, Layer 5 adversarial re-reading (OpenAI Codex GPT-6 Luna)",
+          "date": "2026-12-15",
+          "sourceVersion": "Justice Canada laws-lois-xml commit 855cdfc65207a6906c414e09a77d7f93267c5356; Income Tax Act I-3.3, English and French, pit-date 2026-06-18 / current-date 2026-10-29; SHA-256 digests in raw verdict file",
+          "scope": "Pattern-oriented scan across 223 rules and error-patterns 1-96; 11 edge-level verdicts under Pattern 94, based on English rule-packet wording. Not a complete eight-field re-judgment; full Daoust comparison remains outstanding.",
+          "found": "11 wrong exception edges: DIV-248-DRA (1), DIV-89-1-GRIP (1), DIV-89-7 (3), DIV-129-1B (1), DIV-186-1 (2), DIV-129-4-FII (3).",
+          "notChecked": [
+            "case law",
+            "guidance divergence",
+            "provisions outside the closure",
+            "versions after the pinned date",
+            "complete field-by-field review of all 223 rules",
+            "full provision-by-provision Daoust shared-meaning comparison",
+            "French wording for the 11 edge-level findings"
+          ],
+          "artifact": "verifications/ita-dividends-integration/openai-codex-gpt-6-luna-2026-12-15.md and .json"
         }
       ],
       "dependsOn": [
