@@ -104,6 +104,7 @@ import CaLaw.Rules.HomicideCausation
 import CaLaw.Rules.PartiesDefences
 import CaLaw.Rules.SentencingPrinciples
 import CaLaw.Rules.SentencingDischarge
+import CaLaw.Rules.AttendanceProcessA
 import CaLaw.Rules.FoundationsGeneral
 import CaLaw.Rules.MurderManslaughter
 import CaLaw.Rules.SentencingProcedureCommencement

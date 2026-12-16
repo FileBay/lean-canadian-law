@@ -3405,16 +3405,224 @@
     },
     {
       "act": "Criminal Code (C-46)",
+      "claimIssue": 1221,
+      "claimedOn": "2026-12-16",
+      "holder": "IntoTheDerk",
+      "id": "cc-attendance-process-a",
+      "landedOn": null,
+      "notes": "Encodes ss. 697–703.2, first child of the split approved on claim issue #1221. 22 rules: 10 duty, 5 permission, 2 power, 2 prohibition, 2 definition, 1 applicationGate. Nine override edges (2 resolved within the slice, 7 marked unencoded); two definition links reuse CC-2-PO from cc-assaults and CC-2-ORG from cc-sentencing-principles; definition closure 10 terms (2 reused earlier, 8 named gaps: person, court, provincial court judge, justice, superior court of criminal jurisdiction, court of appeal, court of criminal jurisdiction, appeal court). Thirteen prose conditions on 12 rules remain marked debt under Design Plan v2. No typed formulas or amounts. Three golden cases pass: 698 warrant precondition, 699(5.1)/(7) sexual-record subpoena requirements, and 702/703 territorial reach. Separate independent second reading by OpenAI Codex gpt-6-luna, same family as drafter (no cross-family credit): primary six fields pre-fix 128 pass, 4 issue of 132 judgments, 18/22 rules right on all six; final 131 pass, 1 issue, 21/22 right on all six. Closure metadata final 22/22 accounted. Combined final verdict tally: 153 pass, 1 issue over 154 fields; the sole issue is CC-699-1 statement, which records an unresolved EN/FR divergence: English s. 699(1) includes an appeal court; French does not separately list that category. See verifications/cc-attendance-process-a/blind-second-reading.json and .md. Applicability reviewed at source point-in-time 2026-07-18 only; later versions were not checked. No CBCA or provincial Securities Act intersection identified in this child. Pinned source: Justice Canada Criminal Code (C-46), EN/FR XML snapshot 855cdfc65207a6906c414e09a77d7f93267c5356, point-in-time 2026-07-18; EN SHA-256 acfbc183b0281f0e2817193a002a4a1893bb15abf8ebef5e761d3657b794e518; FR SHA-256 b55a7f16c667b5fbe3c6ba37d79570391e8e50f2bdde1f5c5dcf66c91831a679. Subsection 701(3) is repealed and omitted. Layer scans: comparators EN/FR 0 formula rules, 0 unaccounted; accounting 22 rules, 0 unaccounted; comparator, boundary and properties recorded not-applicable because there are no typed formulas. Statement hash: stmt-bb984339, from claim issue 1221.",
+      "scope": "Part XXII, ss. 697 to 703.2; first child of the split from cc-attendance-remediation approved by Steward on claim issue #1221",
+      "status": "done",
+      "title": "Attendance process A",
+      "updated": "2026-12-16",
+      "verifications": [
+        {
+          "layer": "second-reading",
+          "who": "separate blind second-reading lawyer agent, same model family as drafter: OpenAI Codex, gpt-6-luna (no cross-family credit)",
+          "date": "2026-12-16",
+          "sourceVersion": "Justice Canada Criminal Code (C-46), EN and FR XML snapshot 855cdfc65207a6906c414e09a77d7f93267c5356, point-in-time 2026-07-18; EN SHA-256 acfbc183b0281f0e2817193a002a4a1893bb15abf8ebef5e761d3657b794e518; FR SHA-256 b55a7f16c667b5fbe3c6ba37d79570391e8e50f2bdde1f5c5dcf66c91831a679",
+          "scope": "22 of 22 rules; kind, actor, statement, conditions, overrides, quote, definition closure; bilingual EN/FR comparison",
+          "found": "153 pass, 1 issue across 154 field verdicts. Remaining issue is CC-699-1 statement: English s. 699(1) separately lists an appeal court; French s. 699(1) has no separate equivalent. DATA marks the divergence unresolved. Fixed s. 697 condition, s. 703(1) exclusion and s. 703.2 recipients; closure counts 2 earlier-linked definitions and 8 gaps.",
+          "artifact": "verifications/cc-attendance-process-a/blind-second-reading.json; verifications/cc-attendance-process-a/blind-second-reading.md",
+          "notChecked": [
+            "Case law",
+            "Guidance divergence",
+            "Later source versions after the pinned consolidation date",
+            "Earlier definition target source files were not inspected by the blind reader; the declared IDs and imports were reviewed from draft metadata"
+          ]
+        }
+      ],
+      "dependsOn": [
+        "pilot-cc",
+        "cc-assaults",
+        "cc-sentencing-principles"
+      ],
+      "comparators": "not-applicable",
+      "boundary": "not-applicable",
+      "properties": "not-applicable"
+    },
+    {
+      "act": "Criminal Code (C-46)",
       "claimIssue": null,
       "claimedOn": null,
       "holder": null,
-      "id": "cc-attendance-remediation",
+      "id": "cc-attendance-process-b",
       "landedOn": null,
-      "notes": "Criminal Code phase. Sub-block of the split of cc-procedure-sentencing approved on claim issue #975.",
-      "scope": "Parts XXII, XXII.01, XXII.1, XXII.2, ss. 697 to 715.6. Split from cc-procedure-sentencing per Steward's decision on claim issue #975",
+      "notes": "Unclaimed remainder child of cc-attendance-remediation, split approved by Steward on claim issue #1221 (statement hash stmt-bb984339). Scope: Part XXII, ss. 704 to 708.1. Verify applicable provisions, definition closure, and the July 18, 2026 alternative-measures transition where relevant before encoding.",
+      "scope": "Part XXII, ss. 704 to 708.1; sub-block of cc-attendance-remediation, split approved by Steward on claim issue #1221",
       "status": "unclaimed",
-      "title": "Attendance, remediation and related orders",
-      "updated": "2026-12-13",
+      "title": "Attendance process B",
+      "updated": "2026-12-16",
+      "verifications": [],
+      "dependsOn": [
+        "pilot-cc"
+      ]
+    },
+    {
+      "act": "Criminal Code (C-46)",
+      "claimIssue": null,
+      "claimedOn": null,
+      "holder": null,
+      "id": "cc-attendance-evidence-a",
+      "landedOn": null,
+      "notes": "Unclaimed remainder child of cc-attendance-remediation, split approved by Steward on claim issue #1221 (statement hash stmt-bb984339). Scope: Part XXII, ss. 709 to 713.1. Verify applicable provisions, definition closure, and the July 18, 2026 alternative-measures transition where relevant before encoding.",
+      "scope": "Part XXII, ss. 709 to 713.1; sub-block of cc-attendance-remediation, split approved by Steward on claim issue #1221",
+      "status": "unclaimed",
+      "title": "Attendance evidence A",
+      "updated": "2026-12-16",
+      "verifications": [],
+      "dependsOn": [
+        "pilot-cc"
+      ]
+    },
+    {
+      "act": "Criminal Code (C-46)",
+      "claimIssue": null,
+      "claimedOn": null,
+      "holder": null,
+      "id": "cc-attendance-evidence-b",
+      "landedOn": null,
+      "notes": "Unclaimed remainder child of cc-attendance-remediation, split approved by Steward on claim issue #1221 (statement hash stmt-bb984339). Scope: Part XXII, ss. 714 to 714.8. Verify applicable provisions, definition closure, and the July 18, 2026 alternative-measures transition where relevant before encoding.",
+      "scope": "Part XXII, ss. 714 to 714.8; sub-block of cc-attendance-remediation, split approved by Steward on claim issue #1221",
+      "status": "unclaimed",
+      "title": "Attendance evidence B",
+      "updated": "2026-12-16",
+      "verifications": [],
+      "dependsOn": [
+        "pilot-cc"
+      ]
+    },
+    {
+      "act": "Criminal Code (C-46)",
+      "claimIssue": null,
+      "claimedOn": null,
+      "holder": null,
+      "id": "cc-attendance-evidence-c",
+      "landedOn": null,
+      "notes": "Unclaimed remainder child of cc-attendance-remediation, split approved by Steward on claim issue #1221 (statement hash stmt-bb984339). Scope: Part XXII, ss. 715 to 715.2. Verify applicable provisions, definition closure, and the July 18, 2026 alternative-measures transition where relevant before encoding.",
+      "scope": "Part XXII, ss. 715 to 715.2; sub-block of cc-attendance-remediation, split approved by Steward on claim issue #1221",
+      "status": "unclaimed",
+      "title": "Attendance evidence C",
+      "updated": "2026-12-16",
+      "verifications": [],
+      "dependsOn": [
+        "pilot-cc"
+      ]
+    },
+    {
+      "act": "Criminal Code (C-46)",
+      "claimIssue": null,
+      "claimedOn": null,
+      "holder": null,
+      "id": "cc-remote-attendance-a",
+      "landedOn": null,
+      "notes": "Unclaimed remainder child of cc-attendance-remediation, split approved by Steward on claim issue #1221 (statement hash stmt-bb984339). Scope: Part XXII.01, ss. 715.21 to 715.233. Verify applicable provisions, definition closure, and the July 18, 2026 alternative-measures transition where relevant before encoding.",
+      "scope": "Part XXII.01, ss. 715.21 to 715.233; sub-block of cc-attendance-remediation, split approved by Steward on claim issue #1221",
+      "status": "unclaimed",
+      "title": "Remote attendance A",
+      "updated": "2026-12-16",
+      "verifications": [],
+      "dependsOn": [
+        "pilot-cc"
+      ]
+    },
+    {
+      "act": "Criminal Code (C-46)",
+      "claimIssue": null,
+      "claimedOn": null,
+      "holder": null,
+      "id": "cc-remote-attendance-b",
+      "landedOn": null,
+      "notes": "Unclaimed remainder child of cc-attendance-remediation, split approved by Steward on claim issue #1221 (statement hash stmt-bb984339). Scope: Part XXII.01, ss. 715.234 to 715.27. Verify applicable provisions, definition closure, and the July 18, 2026 alternative-measures transition where relevant before encoding.",
+      "scope": "Part XXII.01, ss. 715.234 to 715.27; sub-block of cc-attendance-remediation, split approved by Steward on claim issue #1221",
+      "status": "unclaimed",
+      "title": "Remote attendance B",
+      "updated": "2026-12-16",
+      "verifications": [],
+      "dependsOn": [
+        "pilot-cc"
+      ]
+    },
+    {
+      "act": "Criminal Code (C-46)",
+      "claimIssue": null,
+      "claimedOn": null,
+      "holder": null,
+      "id": "cc-remediation-agreements-a",
+      "landedOn": null,
+      "notes": "Unclaimed remainder child of cc-attendance-remediation, split approved by Steward on claim issue #1221 (statement hash stmt-bb984339). Scope: Part XXII.1, ss. 715.3 to 715.33. Verify applicable provisions, definition closure, and the July 18, 2026 alternative-measures transition where relevant before encoding.",
+      "scope": "Part XXII.1, ss. 715.3 to 715.33; sub-block of cc-attendance-remediation, split approved by Steward on claim issue #1221",
+      "status": "unclaimed",
+      "title": "Remediation agreements A",
+      "updated": "2026-12-16",
+      "verifications": [],
+      "dependsOn": [
+        "pilot-cc"
+      ]
+    },
+    {
+      "act": "Criminal Code (C-46)",
+      "claimIssue": null,
+      "claimedOn": null,
+      "holder": null,
+      "id": "cc-remediation-agreements-approval",
+      "landedOn": null,
+      "notes": "Unclaimed remainder child of cc-attendance-remediation, split approved by Steward on claim issue #1221 (statement hash stmt-bb984339). Scope: Part XXII.1, ss. 715.34 to 715.37. Verify applicable provisions, definition closure, and the July 18, 2026 alternative-measures transition where relevant before encoding.",
+      "scope": "Part XXII.1, ss. 715.34 to 715.37; sub-block of cc-attendance-remediation, split approved by Steward on claim issue #1221",
+      "status": "unclaimed",
+      "title": "Remediation agreements approval",
+      "updated": "2026-12-16",
+      "verifications": [],
+      "dependsOn": [
+        "pilot-cc"
+      ]
+    },
+    {
+      "act": "Criminal Code (C-46)",
+      "claimIssue": null,
+      "claimedOn": null,
+      "holder": null,
+      "id": "cc-remediation-agreements-b",
+      "landedOn": null,
+      "notes": "Unclaimed remainder child of cc-attendance-remediation, split approved by Steward on claim issue #1221 (statement hash stmt-bb984339). Scope: Part XXII.1, ss. 715.38 to 715.43. Verify applicable provisions, definition closure, and the July 18, 2026 alternative-measures transition where relevant before encoding.",
+      "scope": "Part XXII.1, ss. 715.38 to 715.43; sub-block of cc-attendance-remediation, split approved by Steward on claim issue #1221",
+      "status": "unclaimed",
+      "title": "Remediation agreements B",
+      "updated": "2026-12-16",
+      "verifications": [],
+      "dependsOn": [
+        "pilot-cc"
+      ]
+    },
+    {
+      "act": "Criminal Code (C-46)",
+      "claimIssue": null,
+      "claimedOn": null,
+      "holder": null,
+      "id": "cc-alternative-measures-a",
+      "landedOn": null,
+      "notes": "Unclaimed remainder child of cc-attendance-remediation, split approved by Steward on claim issue #1221 (statement hash stmt-bb984339). Scope: Part XXII.2, ss. 715.44 to 715.52. Verify applicable provisions, definition closure, and the July 18, 2026 alternative-measures transition where relevant before encoding.",
+      "scope": "Part XXII.2, ss. 715.44 to 715.52; sub-block of cc-attendance-remediation, split approved by Steward on claim issue #1221",
+      "status": "unclaimed",
+      "title": "Alternative measures A",
+      "updated": "2026-12-16",
+      "verifications": [],
+      "dependsOn": [
+        "pilot-cc"
+      ]
+    },
+    {
+      "act": "Criminal Code (C-46)",
+      "claimIssue": null,
+      "claimedOn": null,
+      "holder": null,
+      "id": "cc-alternative-measures-b",
+      "landedOn": null,
+      "notes": "Unclaimed remainder child of cc-attendance-remediation, split approved by Steward on claim issue #1221 (statement hash stmt-bb984339). Scope: Part XXII.2, ss. 715.53 to 715.6. Verify applicable provisions, definition closure, and the July 18, 2026 alternative-measures transition where relevant before encoding.",
+      "scope": "Part XXII.2, ss. 715.53 to 715.6; sub-block of cc-attendance-remediation, split approved by Steward on claim issue #1221",
+      "status": "unclaimed",
+      "title": "Alternative measures B",
+      "updated": "2026-12-16",
       "verifications": [],
       "dependsOn": [
         "pilot-cc"
