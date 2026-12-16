@@ -175,6 +175,7 @@ import CaLaw.Rules.SentencingProofOrders
 import CaLaw.Rules.AlternativeMeasuresB
 import CaLaw.Rules.CcRemediationAgreementsApproval
 import CaLaw.Rules.CcRemediationAgreementsB
+import CaLaw.Rules.AlternativeMeasuresA
 import CaLaw.Rules.EtaAdminRecordsInspections
 import CaLaw.Rules.EtaAdminPrivilegeConfidentiality
 import CaLaw.Rules.CcRemoteAttendanceA

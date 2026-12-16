@@ -4153,19 +4153,34 @@
     },
     {
       "act": "Criminal Code (C-46)",
-      "claimIssue": null,
-      "claimedOn": null,
-      "holder": null,
+      "claimIssue": 1299,
+      "claimedOn": "2026-12-16",
+      "holder": "IntoTheDerk",
       "id": "cc-alternative-measures-a",
       "landedOn": null,
-      "notes": "Unclaimed remainder child of cc-attendance-remediation, split approved by Steward on claim issue #1221 (statement hash stmt-bb984339). Scope: Part XXII.2, ss. 715.44 to 715.52. Verify applicable provisions, definition closure, and the July 18, 2026 alternative-measures transition where relevant before encoding.",
+      "notes": "16 rules in CaLaw/Rules/AlternativeMeasuresA.lean (generator tools/rules_cc-alternative-measures-a.py), covering the full registry scope, Part XXII.2 ss. 715.44–715.52. Five definition, three duty, four saving, one applicationGate, two prohibition and one power rule; four edges (one resolved in-block, three external); two combination theorems; five golden cases pass. Definition closure: 11 terms, three encoded here, four linked to earlier Criminal Code rules and four named gaps. Six rules carry 21 prose conditions, recorded as Design Plan v2 debt. No typed formulas; comparators, boundary and properties are not-applicable. Accounting: 16 rules, 0 unaccounted items. Comparator scan EN/FR: 0 formula rules, 0 unaccounted items. Independent blind second reading: final 16/16 rules right on all reviewed fields; same-family OpenAI Codex (gpt-6-luna), requested gpt-6.2-sol unavailable. Record: verifications/cc-alternative-measures-a/blind-second-reading.{md,json}. Material EN/FR wording differences are recorded for ss. 715.47–.48, 715.49(c), and 715.52(1)(b). Reviewer-of-record metadata: agent role: independent blind second reader; model family/version: OpenAI Codex (gpt-6-luna); date: 2026-12-16; source version: Justice Canada Criminal Code XML commit 855cdfc65207a6906c414e09a77d7f93267c5356, point-in-time 2026-07-18, EN/FR SHA-256 values in the verification artifact. No identified CBCA or provincial Securities Act intersection. Canonical statement hash: stmt-bb984339, inherited from parent claim #1221. Statement hash: verify in docs/rules-blocks.json, from claim issue 1299.",
       "scope": "Part XXII.2, ss. 715.44 to 715.52; sub-block of cc-attendance-remediation, split approved by Steward on claim issue #1221",
-      "status": "unclaimed",
+      "status": "done",
       "title": "Alternative measures A",
       "updated": "2026-12-16",
-      "verifications": [],
+      "verifications": [
+        {
+          "layer": "second-reading",
+          "who": "independent blind second reader; OpenAI Codex (gpt-6-luna), same family as drafter; requested gpt-6.2-sol unavailable",
+          "date": "2026-12-16",
+          "sourceVersion": "Justice Canada Criminal Code C-46 XML commit 855cdfc65207a6906c414e09a77d7f93267c5356; pit-date 2026-07-18; bilingual EN/FR hashes in verification artifact",
+          "scope": "16 rules, IDs, provisions, section labels, kinds, actors, statements, conditions, overrides, definition links and quotes; full EN/FR scope; 16/16 rules right on all fields after fixes",
+          "found": "All 16 rules passed field-by-field re-judgment. Definition closure count 11 reconciles as 3 local, 4 earlier and 4 gaps. Three bilingual divergences recorded.",
+          "artifact": "verifications/cc-alternative-measures-a/blind-second-reading.md and .json"
+        }
+      ],
+      "comparators": "not-applicable",
+      "boundary": "not-applicable",
+      "properties": "not-applicable",
       "dependsOn": [
-        "pilot-cc"
+        "pilot-cc",
+        "cc-appeals-supreme-court",
+        "cc-foundations-general"
       ]
     },
     {
