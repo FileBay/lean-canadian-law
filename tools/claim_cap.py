@@ -6,7 +6,7 @@ import subprocess
 from pathlib import Path
 
 LIMIT = 2
-TITLE = re.compile(r"(Claim|Lift):\s*`?([a-z0-9-]+)`?\s*", re.I)
+TITLE = re.compile(r"(Claim|Lift|Meaning):\s*`?([a-z0-9-]+)`?\s*", re.I)
 
 
 def excess(issues, registry):
@@ -19,7 +19,7 @@ def excess(issues, registry):
             continue
         layer, block = (s.lower() for s in match.groups())
         # Retired split parents, fixes and jurisdiction claims have no block.
-        if block not in registry or (registry[block] == "done") != (layer == "lift"):
+        if block not in registry or (registry[block] == "done") != (layer in {"lift", "meaning"}):
             continue
         key = (issue["user"]["login"].lower(), layer)
         held = groups.setdefault(key, [])
@@ -75,7 +75,7 @@ def enforce(apply):
             continue
         print(f"Over cap: #{n}, after #{held[0]} and #{held[1]}")
         if apply:
-            name = "rules (Layer 2)" if layer == "claim" else "lift (Layer 3)"
+            name = {"claim": "rules (Layer 2)", "lift": "lift (Layer 3)", "meaning": "Meaning (Layer 4)"}[layer]
             reason = (f"The {name} limit is two open claims per contributor. "
                       f"#{held[0]} and #{held[1]} already occupy those slots. "
                       "This reservation is being released. You can claim the block "
