@@ -111,6 +111,8 @@ import CaLaw.Rules.SentencingFinesProperties
 import CaLaw.Rules.AttendanceProcessA
 import CaLaw.Rules.ProbationConditions
 import CaLaw.Rules.ProbationAdministration
+import CaLaw.Rules.Restitution
+import CaLaw.Rules.RestitutionProperties
 import CaLaw.Rules.FoundationsGeneral
 import CaLaw.Rules.MurderManslaughter
 import CaLaw.Rules.SentencingProcedureCommencement
