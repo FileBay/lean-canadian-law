@@ -335,6 +335,21 @@
             "provisions outside the closure: external ITA provisions (ss. 3, 20(1)(ww), 40(3.21), 56(1)(q.1), 56(6), 60(y)/(z), 63, 70(2), 79, 104(23), 117.1(4), 118(1), 118.3, 122.2(2), 128(2)(e), 149(1)(a)-(b), 150(4), 248(1), 250(1)), Income Tax Regulations, provincial agreements, and external statutes (IRPA including s. 24, Indian Act, CSA Act, TRDA, FAA, FOAEAA)",
             "versions after the pinned date (lims:pit-date 2026-06-18)"
           ]
+        },
+        {
+          "layer": "adversarial",
+          "who": "lawyer agent, OpenAI Codex GPT-6 Luna (fresh isolated GPT-6 Luna readers for rule ranges and hard-call escalation; requested gpt-6.2-sol unavailable)",
+          "date": "2026-12-15",
+          "sourceVersion": "Justice Canada laws-lois-xml 855cdfc65207a6906c414e09a77d7f93267c5356 (Income Tax Act I-3.3 EN/FR lims:pit-date 2026-06-18; current-date 2026-10-29)",
+          "scope": "57/57 rules, 456/456 fields; bilingual EN/FR pass; Layer 5 error-pattern sweep 1–93",
+          "found": "437 ok, 2 wrong, 0 missing, 17 contestable. Wrong: ITA-122.61-1-A.formula and ITA-122.61-1-M.formula omit the general s. 257 nil floor (pattern 22). Contestable fields are listed in raw report; one bilingual escalation remains on ITA-122.6-EI para. (e)(ii) pending IRPA text. Mechanical checks: block checker, golden and counts pass; accounting 63 flags and comparator 5 flags recorded; boundary suite generated (81 theorems), Lean evaluation/build queued and not claimed passing.",
+          "artifact": "verifications/ita-ccb/openai-codex-gpt-6-luna-2026-12-15.md and verifications/ita-ccb/openai-codex-gpt-6-luna-2026-12-15.json",
+          "notChecked": [
+            "case law",
+            "guidance divergence",
+            "provisions outside the closure",
+            "versions after the pinned date"
+          ]
         }
       ],
       "dependsOn": [
