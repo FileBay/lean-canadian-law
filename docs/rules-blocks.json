@@ -5738,20 +5738,42 @@
     },
     {
       "act": "Excise Tax Act (E-15)",
-      "claimIssue": null,
-      "claimedOn": null,
+      "claimIssue": 1250,
+      "claimedOn": "2026-12-16",
       "dependsOn": [
         "eta-import-goods"
       ],
-      "holder": null,
+      "holder": "FileBay",
       "id": "eta-admin-penalty-special-regimes",
       "landedOn": null,
-      "notes": "Unclaimed child of the split approved on #1136. The administrative imports parent #883 remains open.",
+      "notes": "Unclaimed child of the split approved on #1136 under parent #883 (the administrative imports parent, which remains open). Claimed as issue #1250; Steward approved it whole on 16 Dec 2026. Encoded ss. 285.01, 285.02, 285.03 and 285.1 of the Excise Tax Act in CaLaw/Rules/EtaAdminPenaltySpecialRegimes.lean from tools/rules_eta-admin-penalty-special-regimes.py (data-driven), importing CaLaw.Rules. 54 rules (31 definition, 15 penalty, 6 exemption, 1 prohibition, 1 applicationGate), 5 typed formulas (s. 285.02, greater of $250 and 50% of the tax evaded; s. 285.03(2), lesser of 50% of the amount sought to be avoided and $100,000 plus gross entitlements; s. 285.1(3)(a), greater of $1,000 and gross entitlements; s. 285.1(5), greater of $1,000 and the lesser of $100,000 plus gross compensation and 50% of the (A), (B) and (C) amounts, each floored at nil, (A) by the general rule in s. 125; the s. 285.1(14) maximum). The fixed amounts of s. 285.01 ($5,000, $10,000, $50,000, $100,000) and s. 285.1(3)(b) ($1,000) are recorded in amounts without a formula, as s. 283 is in eta-admin-relief-direct-penalties. The s. 285.1(5) formula takes one amount under each of (A), (B) and (C); where a false statement bears on several periods, taxes or rebates, each is floored separately and all are totalled, which is not encoded. 34 override edges (25 resolved inside the block; 9 marked unencoded: 8 deemings and the s. 285.01(5) override of s. 296), 81 definition links, 16 recorded amounts, 74 prose conditions on 33 rules recorded as marked debt under Design Plan v2. Definition closure: encoded in-block are the two s. 285.01(1) terms, the six s. 285.03(1) terms (planning activity and tax benefit take the s. 285.1(1) meaning, linked) and the twelve s. 285.1(1) terms. Relied on by reference: s. 123(1) terms (person, registrant, consumer, supply, service, reporting period, net tax, Minister), ss. 125, 285, 286, 296 and 325, and Income Tax Act ss. 163.3 and 248(1). Named gaps: similar device or software, arm's length, gross negligence, the prescribed percentages of s. 285.1(10), fair market value, good faith, clerical, secretarial and bookkeeping services, specified employee, and knowledge elements that live in case law. Second reading: same-family, four rounds of fresh Anthropic Claude readers with the English and French text (round 1: 486 fields, 11 wrong, 20 defensible; round 2: 144 fields, 3 wrong, 10 defensible; round 3: 45 fields, 0 wrong, 6 defensible); every wrong finding applied; record in verifications/eta-admin-penalty-special-regimes/second-reading-2026-12-16.md. Comparators (tools/comparators.py, English and French): 5 formula rules, 5 items adjudicated, none a defect: the French greater-of wording '250 $ ou, s'il est plus élevé' (s. 285.02), '1 000 $ ou, s'il est plus élevé' (s. 285.1(3)(a)) and 'au plus élevé des montants suivants : a) 1 000 $' (s. 285.1(5)) is not in the tool's phrase list (3 C1 items), and the s. 285.1(5) cap is $100,000 plus gross compensation, a sum, not $100,000 alone (2 C2 items, English and French). Accounting (tools/accounting.py): 54 rules, 4 items adjudicated, none a defect: 'transaction' (2) is defined in s. 285.03(1) for that section only and used in s. 285.01(1); 'property' in s. 285.02 and 'participate' in s. 285.03(2) are defined in s. 285.1(1) for that section only. Statement hash: stmt-d394c393, from claim issue 1250.",
       "scope": "Part IX, Division VIII, Subdivision B (ss. 285.01–285.1). Second child approved on #1136 under parent #883.",
-      "status": "unclaimed",
+      "status": "done",
       "title": "Administration: special penalty regimes",
-      "updated": "2026-12-15",
-      "verifications": []
+      "updated": "2026-12-16",
+      "verifications": [
+        {
+          "layer": "second-reading",
+          "who": "lawyer agent run as fresh sub-agents, same-family: Anthropic Claude (claude-opus-5-5) in Claude Code, the same model family as the drafter",
+          "date": "2026-12-16",
+          "sourceVersion": "Excise Tax Act (E-15), Justice Canada laws-lois-xml commit 855cdfc65207a6906c414e09a77d7f93267c5356; English eng/acts/E-15.xml and French fra/lois/E-15.xml, lims:pit-date 2026-10-29, lims:current-date 2026-10-29",
+          "scope": "all 54 rules, 9 fields each, English and French, in round 1 (486 fields), with every typed formula worked by hand; revised rules in rounds 2 and 3",
+          "found": "Round 1: 11 wrong (5 statements, 2 conditions, 1 overrides, 3 defLinks), 20 defensible; round 2: 3 wrong, 10 defensible; round 3: 0 wrong, 6 defensible. No formula finding was wrong. All wrong findings applied.",
+          "artifact": "verifications/eta-admin-penalty-special-regimes/second-reading-2026-12-16.md and the four verdict files beside it",
+          "notChecked": [
+            "case law",
+            "guidance divergence",
+            "provisions outside the closure",
+            "versions after the pinned date"
+          ]
+        }
+      ],
+      "comparators": "run-with-findings",
+      "boundary": "suite-passing",
+      "properties": "proved",
+      "comparatorsNote": "5 formula rules, 5 unaccounted items in the English and French XML, each adjudicated in the note: French greater-of wording outside the tool's phrase list (3), and a cap that is $100,000 plus gross compensation (2). None is a defect.",
+      "boundaryNote": "tests/boundary/BoundaryEtaAdminPenaltySpecialRegimes.lean: 16 generated theorems over the 5 formula rules, all by decide.",
+      "propertiesNote": "Proved over the full input range in CaLaw/Rules/EtaAdminPenaltySpecialRegimesProperties.lean: the s. 285.02 penalty is never below $250 nor 50% of the tax evaded and never falls as that tax rises; the s. 285.03(2) penalty never exceeds 50% of the amount sought to be avoided nor $100,000 plus gross entitlements; the s. 285.1(3)(a) penalty is never below $1,000 nor the gross entitlements; the s. 285.1(5) penalty is never below $1,000 nor above the greater of $1,000 and $100,000 plus gross compensation; the s. 285.1(14) maximum is at least each total. The fixed amounts carry no formula, and the inputs are variables."
     },
     {
       "act": "Excise Tax Act (E-15)",
