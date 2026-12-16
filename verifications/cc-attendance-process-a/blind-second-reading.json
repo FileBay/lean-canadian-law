@@ -813,5 +813,67 @@
     ],
     "priorSliceTargetsVerified": false,
     "limitation": "Earlier slice contents were not inspected; the declared IDs, blocks, imports, and definitionIds are accounted for."
+  },
+  "revisionAudit": {
+    "primaryFields": [
+      "kind",
+      "actor",
+      "statement",
+      "conditions",
+      "overrides",
+      "quote"
+    ],
+    "preFix": {
+      "pass": 128,
+      "issue": 4,
+      "judgments": 132,
+      "rulesRightOnAllSix": 18,
+      "rules": 22,
+      "issues": [
+        "CC-697.conditions",
+        "CC-699-1.statement",
+        "CC-703-1.statement",
+        "CC-703-2.statement"
+      ]
+    },
+    "final": {
+      "pass": 131,
+      "issue": 1,
+      "judgments": 132,
+      "rulesRightOnAllSix": 21,
+      "rules": 22,
+      "issues": [
+        "CC-699-1.statement"
+      ]
+    },
+    "closureMetadata": {
+      "preFix": "unaccounted",
+      "final": "accounted",
+      "finalDeclaredReused": 2,
+      "finalNamedGaps": 8,
+      "finalTotal": 10
+    },
+    "correctionsByField": [
+      {
+        "field": "conditions",
+        "rule": "CC-697",
+        "correction": "Added the s. 527 carve-out condition; resolved."
+      },
+      {
+        "field": "statement",
+        "rule": "CC-699-1",
+        "correction": "DATA now explicitly marks the English/French appeal-court divergence; retained as the one final issue."
+      },
+      {
+        "field": "statement",
+        "rule": "CC-703-1",
+        "correction": "Statement now preserves the Part XIX provincial-court-judge exclusion; resolved."
+      },
+      {
+        "field": "statement",
+        "rule": "CC-703-2-ORG",
+        "correction": "Recipient text corrected to a senior officer of the organization or one of its branches; resolved. This records correction across revisions, including the intermediate version reviewed."
+      }
+    ]
   }
 }

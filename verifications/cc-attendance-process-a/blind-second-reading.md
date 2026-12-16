@@ -16,3 +16,22 @@ Rejudged the changed DATA fields and `DEFINITION_CLOSURE` metadata against the p
 - **Definition closure and external links — accounted for, with a verification limit.** Metadata declares 2 reused terms and 8 named gaps, matching the count of 10. DATA links `CC-2-PO` from CC-701(1) and `CC-2-ORG` from CC-703.2; the generator declares both IDs and imports their modules. This is sufficient for the second-reading protocol. Earlier slice contents were not inspected, so I cannot independently confirm the target definitions.
 
 The s. 699(1) divergence remains marked as the only open issue. Per-field tallies were recomputed from the verdict list in `blind-second-reading.json`.
+
+## Corrections by field
+
+| Field | Rule | Correction and disposition |
+|---|---|---|
+| Conditions | CC-697 | Added the s. 527 carve-out condition; resolved. |
+| Statement | CC-699-1 | DATA now marks the English/French appeal-court divergence; retained as the one final issue. |
+| Statement | CC-703-1 | Restored the Part XIX provincial-court-judge exclusion; resolved. |
+| Statement | CC-703-2-ORG | Corrected recipients to include a senior officer of the organization or one of its branches; resolved. This also records correction from an earlier intermediate draft. |
+| Definition closure | — | Moved from unaccounted to accounted: 2 declared reused terms plus 8 named gaps, 10 total. Earlier slice contents were not inspected. |
+
+## Revision audit tallies
+
+Across the six primary fields (kind, actor, statement, conditions, overrides, quote):
+
+- Pre-fix: 128 pass, 4 issue across 132 judgments; 18 of 22 rules right on all six.
+- Final: 131 pass, 1 issue across 132 judgments; 21 of 22 rules right on all six. The remaining issue is the CC-699-1 English/French divergence.
+
+These tally structures are also recorded in `revisionAudit` in the JSON so the counts can be derived from that artifact.
