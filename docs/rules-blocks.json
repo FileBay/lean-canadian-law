@@ -7613,6 +7613,21 @@
             "provisions outside the closure",
             "versions after the pinned date"
           ]
+        },
+        {
+          "layer": "adversarial",
+          "who": "Layer 5 adversarial EN/FR parity reviewer; OpenAI Codex (GPT-6 Luna)",
+          "date": "2026-12-16",
+          "sourceVersion": "Criminal Code (C-46), Justice Canada laws-lois-xml commit 855cdfc65207a6906c414e09a77d7f93267c5356; eng/acts/C-46.xml and fra/lois/C-46.xml, lims:pit-date 2026-07-18, lims:current-date 2026-07-21",
+          "scope": "All 60 rules, all 8 fields, English and French; error-pattern sweep 1-98.",
+          "found": "8 bilingual contestable points (CC-333.11-1/-2 conditions, CC-335-1.1 conditions, CC-342-3 conditions, CC-342.1-1-d conditions, CC-342.1-2-CPASS statement, CC-342.01-2 conditions, CC-342.2-2 conditions); 0 wrong and 0 missing fields. Independent reading’s proposed s. 335 edge and s. 342(1)(c) authenticity findings were not sustained; s. 342.1(2) password divergence sustained.",
+          "artifact": "verifications/cc-theft-devices-misappropriation/openai-codex-gpt-6-luna-2026-12-16.md and .json",
+          "notChecked": [
+            "case law",
+            "guidance divergence",
+            "provisions outside the closure",
+            "versions after the pinned date"
+          ]
         }
       ],
       "dependsOn": [
