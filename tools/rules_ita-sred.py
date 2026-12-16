@@ -124,6 +124,19 @@ DATA = [
 {'id': 'ITA-127.1-4', 'provision': '127.1(4)', 'section': '127.1', 'kind': 'definition', 'actor': 'a Canadian-controlled private corporation with a short taxation year', 'statement': "For the purpose of the definition 'qualifying corporation' in subsection 127.1(2), where a Canadian-controlled private corporation has a taxation year that is less than 51 weeks, the taxable income of the corporation for the year shall be determined by multiplying that amount by the ratio that 365 is of the number of days in that year. The computation is a ratio with a variable denominator, which the typed expression language cannot state (it has no division by a variable); it is carried in prose.", 'conditions': ['The taxation year is less than 51 weeks', 'The gross-up applies only for the purpose of the qualifying corporation definition'], 'overrides': [], 'quote': 'where a Canadian-controlled private corporation has a taxation year that is less than 51 weeks, the taxable income of the corporation for the year shall be determined by multiplying that amount by the ratio that 365 is of the number of days in that year.', 'formula': None, 'amounts': [['51 weeks (the short-year threshold)', 51, 1], ['365 (the numerator of the gross-up ratio)', 365, 1]], 'defLinks': ['ITA-127.1-2-QC', 'ITA-127.1-2-QIL']}
 ]
 
+# Section 257 supplies the general nil floor for these formula amounts.
+_S257_FORMULAS = {
+    "ITA-127-9-POOL": {"excess": [{"add": [{"var": "a"}, {"var": "b"}]}, {"var": "c"}]},
+    "ITA-127-9-SAB": {"greater": [{"lit": "0"}, {"mul": [{"sub": [{"var": "a"}, {"var": "b"}]}, {"var": "c"}]}]},
+    "ITA-127-29": {"lesser": [{"var": "e29"}, {"excess": [{"mul": [{"var": "a29"}, {"var": "b29"}]}, {"var": "c29"}]}]},
+    "ITA-127.1-2-01": {"excess": [{"add": [{"rate": ["40/100", {"var": "a"}]}, {"var": "c"}]}, {"add": [{"rate": ["40/100", {"var": "b"}]}, {"var": "d"}]}]},
+}
+for _rule in DATA:
+    if _rule["id"] in _S257_FORMULAS:
+        _rule["formula"] = _S257_FORMULAS[_rule["id"]]
+        _rule["statement"] += " The amount is floored at nil under section 257."
+
+
 
 def F(name):
     return {"fact": name}
