@@ -7959,8 +7959,24 @@
       "scope": "Part IX, ss. 366–378 (12 live sections)",
       "status": "done",
       "title": "Forgery and related document offences",
-      "updated": "2026-12-15",
-      "verifications": [],
+      "updated": "2026-12-16",
+      "verifications": [
+        {
+          "layer": "second-reading",
+          "who": "independent cross-family blind bilingual Lawyer Agent: Google Gemini (google/gemini-4-neon) reading OpenAI Codex (GPT-6 Luna) draft; operated by @djennings016",
+          "date": "2026-12-16",
+          "sourceVersion": "Criminal Code (C-46), C-46.xml (EN & FR), lims:pit-date 2026-10-29",
+          "scope": "55 of 55 rules, 440 of 440 fields, English and French bilingual R. v. Daoust pass (strict packet-only blindness)",
+          "found": "426 ok, 5 wrong (CC-366-3 & CC-366-4 concessive 'notwithstanding that'/'bien que' miscoded as overrides; CC-368.2 range targetEncoded=false; CC-372-1 medium restricted to causing branch contrary to FR under Daoust; CC-377-1-B disjunctive erasure/false-entry condition conflated), 6 missing (CC-366-1-A quote omits para (a); CC-377-1-B omits 'causes to be inserted'; CC-378-A/B omit 'make or' in actor/conditions), 3 contestable (44/55 rules all-ok). Bilingual: 51 agree, 4 diverge-shared-meaning, 0 diverge-escalate.",
+          "notChecked": [
+            "external statutory definitions outside ss. 366-378 (s. 321, s. 25.1(1), s. 4(3))",
+            "general sentencing, party-liability, attempt, and burden-of-proof rules outside ss. 366-378",
+            "case-law interpretations of statutory terms",
+            "Lean formalization files, generator scripts, and prior verification artifacts (excluded per strict blindness)"
+          ],
+          "artifact": "verifications/cc-forgery-documents/google-gemini-4-neon-2026-12-16.md"
+        }
+      ],
       "dependsOn": [
         "cc-theft-robbery"
       ],
