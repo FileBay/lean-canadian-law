@@ -14,16 +14,19 @@ The $10,000 thresholds remain prose conditions. The current Cond type
 has no reporting transaction domain, so no typed condition or formula
 is invented. Every threshold is also carried as an exact amount.
 
-Named gaps: section 5 makes this Part subject to Parts 5 and 6, which
-this block does not encode. Those that bear on these rules include
-sections 125 (conversion into Canadian dollars), 126 to 129 (two or
-more amounts within 24 consecutive hours), 131 and 132 (how and when
-reports are sent), 133 (who reports for an employee or agent), 140 to
-143 (receipt through an authorized person or entity), 151 (virtual
-currency received as compensation for validating a transaction, or a
-nominal amount moved solely to validate one), 152 (Schedule information
-that cannot be obtained) and 153 (information readily obtainable from
-other required records).
+Section 5 makes this Part subject to Parts 5 and 6. Of the sections in
+those Parts that bear on these rules, sections 125 (conversion into
+Canadian dollars), 126 to 129 (two or more amounts within 24
+consecutive hours), 131 and 132 (how and when reports are sent) are
+encoded in sub-block pcmltfr-msb-vasp-reporting-b.
+
+Named gaps, not a complete list: sections 133 (who is responsible when
+an employee or an authorized person or entity acts), 140 to 143 (receipt
+through an authorized person or entity), 144 (keeping a copy of a
+report), 151 (virtual currency received as compensation for validating a
+transaction, or a nominal amount moved solely to validate one), 152
+(Schedule information that cannot be obtained or does not apply) and 153
+(information readily obtainable from other required records).
 
 Run: python3 tools/rules_pcmltfr-msb-vasp-reporting-a.py
 Then: lake env lean CaLaw/Rules/PcmltfrMsbVaspReportingA.lean
@@ -207,7 +210,7 @@ DATA = [
     ),
     R(
         D_CPS, "1(2)", "1", "definition", "the Act",
-        "Crowdfunding platform services means providing and maintaining a crowdfunding platform for others to raise funds or virtual currency for themselves or specified persons or entities. The nested crowdfunding platform and funds definitions are named gaps.",
+        "Crowdfunding platform services means providing and maintaining a crowdfunding platform for use by other persons or entities to raise funds or virtual currency for themselves or for persons or entities they specify. The nested crowdfunding platform and funds definitions are named gaps.",
         conditions=[
             "the service is provision and maintenance of a crowdfunding platform for use by other persons or entities",
             "the purpose is raising funds or virtual currency for those users or persons or entities they specify",
@@ -217,7 +220,7 @@ DATA = [
     ),
     R(
         D_EFT, "1(2)", "1", "definition", "the Act",
-        "Electronic funds transfer means electronic, magnetic, or optical transmission of instructions to transfer funds, including transmission initiated and finally received by the same person or entity, with the stated SWIFT limitation and exclusions. Repealed paragraph (a) carries no rule. The nested funds and SWIFT definitions, and paragraphs 5(a) to (h.1) of the Act referred to in paragraph (f), are named gaps.",
+        "Electronic funds transfer means electronic, magnetic, or optical transmission of instructions to transfer funds, including transmission initiated and finally received by the same person or entity. In the case of SWIFT messages, only SWIFT MT-103 messages and their equivalent are included. The transmissions described in paragraphs (b) to (f) are excluded. Repealed paragraph (a) carries no rule. The nested funds and SWIFT definitions, and paragraphs 5(a) to (h.1) of the Act referred to in paragraph (f), are named gaps.",
         conditions=[
             "the transmission is of instructions for the transfer of funds, by any electronic, magnetic or optical means",
             "a transmission of instructions that is initiated and finally received by the same person or entity is included",
@@ -247,7 +250,7 @@ DATA = [
     ),
     R(
         D_FIN_ENTITY, "1(2)", "1", "definition", "the Act",
-        "Financial entity means the Act entities listed in paragraph (a), financial services cooperatives, specified life insurance businesses, credit union centrals in the stated circumstances, and a department, or an entity that is an agent of His Majesty in right of Canada or an agent or mandatary of His Majesty in right of a province, when it carries out an activity referred to in section 76 of the Regulations. The life insurance exclusions in paragraph (c) apply. Nested financial services cooperative, life insurance company, life insurance broker or agent, credit union central, and prepaid payment product definitions, paragraphs 5(a), (b) and (d) to (f) of the Act, and section 76 of the Regulations are named gaps.",
+        "Financial entity means an entity referred to in any of paragraphs 5(a), (b) and (d) to (f) of the Act; a financial services cooperative; a life insurance company, or an entity that is a life insurance broker or agent, in respect of loans or prepaid payment products that it offers to the public and accounts that it maintains with respect to those loans or prepaid payment products, other than the loans and advance payments described in subparagraphs (c)(i) to (iii); a credit union central when it offers financial services to a person, or to an entity that is not a member of that credit union central; and a department, or an entity that is an agent of His Majesty in right of Canada or an agent or mandatary of His Majesty in right of a province, when it carries out an activity referred to in section 76 of the Regulations. Nested financial services cooperative, life insurance company, life insurance broker or agent, credit union central, and prepaid payment product definitions, paragraphs 5(a), (b) and (d) to (f) of the Act, and section 76 of the Regulations are named gaps.",
         conditions=[
             "paragraph (a) includes an entity that is referred to in any of paragraphs 5(a), (b) and (d) to (f) of the Act",
             "paragraph (b) includes a financial services cooperative",
@@ -312,14 +315,14 @@ DATA = [
     ),
     R(
         D_LVC, "1(2)", "1", "definition", "the Act",
-        "Large virtual currency transaction record means a record of receipt of at least $10,000 in virtual currency in a single transaction containing the listed receipt, account, party, currency, exchange rate, reference, transaction identifier, and precious metals information. Nested dealer in precious metals and precious stones, precious metal, precious stones, and jewellery definitions are named gaps.",
+        "Large virtual currency transaction record means a record of receipt of at least $10,000 in virtual currency in a single transaction containing the listed receipt, account, party, currency, exchange rate, reference, transaction identifier, and precious metals information. The French text of paragraph (e) adds “le cas échéant” (if applicable), which the English text of paragraph (e) does not state. Nested dealer in precious metals and precious stones, precious metal, precious stones, and jewellery definitions are named gaps.",
         conditions=[
             "the record indicates receipt of at least $10,000 in virtual currency in a single transaction",
             "paragraph (a) requires the date of the receipt",
             "paragraph (b), if the amount is received for deposit into an account, requires the name of each account holder",
             "paragraph (c) requires the name and address of every other person or entity that is involved in the transaction, the nature of their principal business or their occupation and, in the case of a person, their date of birth",
             "paragraph (d) requires the type and amount of each virtual currency involved in the receipt",
-            "paragraph (e) requires the exchange rates used and their source; the French text adds “le cas échéant” (if applicable), which the English text of paragraph (e) does not state",
+            "paragraph (e) requires the exchange rates used and their source",
             "paragraph (f) requires the number of every other account that is affected by the transaction, the type of account and the name of each account holder",
             "paragraph (g) requires every reference number that is connected to the transaction and has a function equivalent to that of an account number",
             "paragraph (h) requires every transaction identifier, including the sending and receiving addresses",
