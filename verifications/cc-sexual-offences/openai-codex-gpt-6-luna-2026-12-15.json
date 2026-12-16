@@ -30,7 +30,7 @@
       "divergeEscalate": 0
     },
     "gapCalls": 3,
-    "escalations": 4
+    "escalations": 5
   },
   "patternSweep": {
     "library": "docs/error-patterns.md, all pattern headings reviewed against the block",
@@ -385,6 +385,13 @@
       "readingB": {"position": "The applicationGate in subsection (2) needs its own edge to the encoded definition in subsection (1); the text expressly says the circumstances determine when consent is absent for subsection (1).", "basis": "EN ‘For the purpose of subsection (1), no consent is obtained if’; FR ‘Pour l’application du paragraphe (1), il n’y a pas de consentement ... dans les circonstances suivantes’."},
       "adjudication": "An isolated same-runner fallback found the edge warranted: the text's stated scope runs from subsection (2) to subsection (1), which the outgoing edge and defLink do not encode.",
       "whatTurnsOnIt": "Whether the encoded graph records the application-gate relationship in both directions stated by the statute."
+    },
+    {
+      "question": "Does s. 273.1(3)'s saving require an exception edge to subsection (2), whose limiting construction it disclaims?",
+      "readingA": {"position": "The provision merely states that no-consent circumstances are not exhausted; no target needs an edge.", "basis": "EN ‘Nothing in subsection (2) shall be construed as limiting the circumstances’; FR ‘Le paragraphe (2) n’a pas pour effet de limiter les circonstances’."},
+      "readingB": {"position": "This is a saving preserving broader no-consent circumstances from the limiting effect of subsection (2), so an exception edge should name subsection (2).", "basis": "Rule-shape says a saving preserves a right, power, status or liability and carries an exception edge naming the preserved target; the statutory words expressly name subsection (2)."},
+      "adjudication": "An isolated same-runner fallback found a missing exception edge to subsection (2) warranted under the saving edge convention.",
+      "whatTurnsOnIt": "Whether the rule graph records the preserved broader no-consent circumstances and their statutory target."
     },
     {
       "question": "Do the scoped provisions in ss. 272(4), 273(4), 273.1(1), 273.1(1.1), 273.1(1.2), and 275 require their scope or timing in the structured conditions field?",

@@ -26,7 +26,7 @@ The pinned EN and FR files have matching hashes in the audited `37bd482…` cand
 
 ### Escalations and adjudication
 
-The ten-year boundary, prior s. 274 pass, structured conditions issues and the s. 273.1(2) edge were escalated with both readings and quoted bases in the JSON report. `gpt-6.2-sol` was unavailable in the available model list; an isolated fresh subagent on the current runner performed the fallback readings. It adopted the French threshold as the narrower shared meaning, found s. 274's propositions should be represented separately, confirmed the listed scope and timing belong in conditions, and found an edge from s. 273.1(2) to subsection (1) warranted.
+The ten-year boundary, prior s. 274 pass, structured conditions issues, and s. 273.1(2) and (3) edges were escalated with both readings and quoted bases in the JSON report. `gpt-6.2-sol` was unavailable in the available model list; an isolated fresh subagent on the current runner performed the fallback readings. It adopted the French threshold as the narrower shared meaning, found s. 274's propositions should be represented separately, confirmed the listed scope and timing belong in conditions, and found both s. 273.1 edges warranted.
 
 Defects by field: statement wrong ×3, kind wrong ×1, conditions missing ×6, overrides missing ×2. Gap calls: the separate s. 274 evidentiary rule; case law and constitutional enforceability of minimum penalties; external definitions and cross-Act firearm classifications. No guidance was consulted.
 
