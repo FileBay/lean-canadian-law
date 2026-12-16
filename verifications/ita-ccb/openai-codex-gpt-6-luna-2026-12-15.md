@@ -33,7 +33,8 @@ Patterns **1–93** in `docs/error-patterns.md` were screened. Structural patter
 - `python3 tools/check_counts.py`: passed.
 - `python3 tools/accounting.py`: 63 flags. The block registry records these accounting classes as previously adjudicated false positives; this run retains that note and does not use the scan as a semantic verdict.
 - `python3 tools/comparators.py`: 27 formula rules, 5 flags. Four s. 257 C3 flags on A/M are supported findings; the French s. 122.63(3) C3 flag is a false positive because the clause applies only when the total exceeds 101% and the formula computes the excess.
-- `python3 tools/boundary.py`: generated 81 theorems over 27 formula rules. The targeted Lean evaluation did not complete while the shared slot was occupied; its queued attempt was cancelled. The full `lake build CaLaw` is queued behind that slot; a passing result is not claimed here.
+- `python3 tools/boundary.py`: generated 81 theorems over 27 formula rules. `lake env lean tests/boundary/BoundaryCanadaChildBenefit.lean` passed all 81 theorems.
+- `lake build CaLaw`: passed (150 jobs).
 - `rg '\bsorry\b|native_decide' CaLaw Rules`: no matches.
 
 ## Prior-run disagreements

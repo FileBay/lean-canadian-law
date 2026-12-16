@@ -2981,8 +2981,8 @@
     "counts": "python3 tools/check_counts.py passed.",
     "accounting": "python3 tools/accounting.py --rules results/ita-ccb-rules.json --xml src-data/laws-lois-xml/eng/acts/I-3.3.xml reported 63 unaccounted items; the registry says these diagnostic classes were previously adjudicated false positives. This run records but does not treat that prior classification as independent proof.",
     "comparators": "27 formula rules; 5 flags: C3 on s.122.61(1) A and M in EN/FR, supported as real s.257 nil-floor findings; one French C3 flag on s.122.63(3), treated as a false positive because the provision triggers only when the total exceeds 101% and the formula returns the excess.",
-    "boundary": "Generated 81 theorems over 27 formula rules. Targeted Lean evaluation did not complete while the shared slot was occupied; the queued attempt was cancelled. Full lake build CaLaw is queued; no passing result claimed.",
-    "kernel": "Existing registry records 26 full-range property proofs. Full lake build CaLaw is queued behind the shared throttled slot; no passing result claimed."
+    "boundary": "Generated and evaluated 81 theorems over 27 formula rules; lake env lean tests/boundary/BoundaryCanadaChildBenefit.lean passed.",
+    "kernel": "lake build CaLaw completed successfully (150 jobs)."
   },
   "priorRunDisagreements": [
     {

@@ -342,7 +342,7 @@
           "date": "2026-12-15",
           "sourceVersion": "Justice Canada laws-lois-xml 855cdfc65207a6906c414e09a77d7f93267c5356 (Income Tax Act I-3.3 EN/FR lims:pit-date 2026-06-18; current-date 2026-10-29)",
           "scope": "57/57 rules, 456/456 fields; bilingual EN/FR pass; Layer 5 error-pattern sweep 1–93",
-          "found": "437 ok, 2 wrong, 0 missing, 17 contestable. Wrong: ITA-122.61-1-A.formula and ITA-122.61-1-M.formula omit the general s. 257 nil floor (pattern 22). Contestable fields are listed in raw report; one bilingual escalation remains on ITA-122.6-EI para. (e)(ii) pending IRPA text. Mechanical checks: block checker, golden and counts pass; accounting 63 flags and comparator 5 flags recorded; boundary suite generated (81 theorems), Lean evaluation/build queued and not claimed passing.",
+          "found": "437 ok, 2 wrong, 0 missing, 17 contestable. Wrong: ITA-122.61-1-A.formula and ITA-122.61-1-M.formula omit the general s. 257 nil floor (pattern 22). Contestable fields are listed in raw report; one bilingual escalation remains on ITA-122.6-EI para. (e)(ii) pending IRPA text. Mechanical checks: block checker, golden and counts pass; accounting 63 flags and comparator 5 flags recorded; boundary suite generated (81 theorems), boundary evaluation passed (81 theorems); `lake build CaLaw` passed (150 jobs).",
           "artifact": "verifications/ita-ccb/openai-codex-gpt-6-luna-2026-12-15.md and verifications/ita-ccb/openai-codex-gpt-6-luna-2026-12-15.json",
           "notChecked": [
             "case law",
