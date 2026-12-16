@@ -1,6 +1,6 @@
 # Federal semantic coverage
 
-**32 of 7,048 encoded rules** have a proof at the stated scope across 34 verified bindings. Each block and rule ID counts once. Shared definitions in different modules count separately. Findings alone add no rule.
+**32 of 7,104 encoded rules** have a proof at the stated scope across 34 verified bindings. Each block and rule ID counts once. Shared definitions in different modules count separately. Findings alone add no rule.
 
 Some rules are encoded in **9 of 973 Acts** and **1 of 4,901 regulations**. Each instrument counts once across languages. Presence does not imply complete encoding. PCMLTFR blocks appear under the parent Act and include SOR/2002-184.
 
@@ -13,10 +13,10 @@ Some rules are encoded in **9 of 973 Acts** and **1 of 4,901 regulations**. Each
 | Bankruptcy and Insolvency Act (B-3) | 0 | 805 |
 | Canada Pension Plan (C-8) | 0 | 582 |
 | Canada Student Financial Assistance Act (S-22.7) | 0 | 161 |
-| Criminal Code (C-46) | 3 | 899 |
+| Criminal Code (C-46) | 3 | 954 |
 | Employment Insurance Act (E-5.6) | 0 | 693 |
 | Excise Tax Act (E-15) | 0 | 1447 |
-| Income Tax Act (I-3.3) | 27 | 1965 |
+| Income Tax Act (I-3.3) | 27 | 1966 |
 | Old Age Security Act (O-9) | 2 | 431 |
 | Proceeds of Crime (Money Laundering) and Terrorist Financing Act (P-24.501) | 0 | 65 |
 
@@ -36,6 +36,7 @@ Some rules are encoded in **9 of 973 Acts** and **1 of 4,901 regulations**. Each
 | cc-defamatory-libel | 0 | 35 |
 | cc-duties-negligence | 0 | 22 |
 | cc-extraterritorial-jurisdiction | 0 | 49 |
+| cc-forgery-documents | 0 | 55 |
 | cc-foundations-general | 0 | 43 |
 | cc-hate-conversion-therapy | 0 | 61 |
 | cc-homicide-causation | 3 | 19 |
@@ -89,7 +90,7 @@ Some rules are encoded in **9 of 973 Acts** and **1 of 4,901 regulations**. Each
 | eta-interprovincial-imports | 0 | 31 |
 | eta-rebates | 0 | 494 |
 | eta-registration-filing | 0 | 172 |
-| ita-administration | 0 | 23 |
+| ita-administration | 0 | 24 |
 | ita-anti-avoidance | 0 | 62 |
 | ita-capital-gains-acb | 0 | 59 |
 | ita-capital-gains-core | 0 | 46 |

@@ -2,7 +2,7 @@
   "schema": "calaw-semantic-coverage/2",
   "snapshot": "855cdfc65207a6906c414e09a77d7f93267c5356",
   "totals": {
-    "encoded": 7048,
+    "encoded": 7104,
     "verified": 32,
     "bindings": 34
   },
@@ -26,7 +26,7 @@
       "verified": 0
     },
     "Criminal Code (C-46)": {
-      "encoded": 899,
+      "encoded": 954,
       "verified": 3
     },
     "Employment Insurance Act (E-5.6)": {
@@ -38,7 +38,7 @@
       "verified": 0
     },
     "Income Tax Act (I-3.3)": {
-      "encoded": 1965,
+      "encoded": 1966,
       "verified": 27
     },
     "Old Age Security Act (O-9)": {
@@ -121,6 +121,12 @@
       "act": "Criminal Code (C-46)",
       "block": "cc-extraterritorial-jurisdiction",
       "encoded": 49,
+      "verified": 0
+    },
+    {
+      "act": "Criminal Code (C-46)",
+      "block": "cc-forgery-documents",
+      "encoded": 55,
       "verified": 0
     },
     {
@@ -444,7 +450,7 @@
     {
       "act": "Income Tax Act (I-3.3)",
       "block": "ita-administration",
-      "encoded": 23,
+      "encoded": 24,
       "verified": 0
     },
     {
@@ -623,7 +629,7 @@
       "rule": "CWB-122.7-2-single",
       "competing": [],
       "verdict": "VERIFIED",
-      "scope": "Arithmetic correspondence of benefit2Single to the independent s. 122.7(2) single-branch reference formula, for all Amount inputs. Nothing else: not eligibility, not s. 122.7(5), not the family branch, not the disability supplement.",
+      "scope": "Arithmetic correspondence of benefit2Single to the independent s. 122.7(2) single-branch reference formula, for Amount inputs with positive denominators. Nothing else: not eligibility, not s. 122.7(5), not the family branch, not the disability supplement.",
       "unresolved": [
         "s. 122.7(5) effect (override edge exists in the Lean rule, targetEncoded = false)"
       ]
@@ -634,7 +640,7 @@
       "rule": "OASP-7-3",
       "competing": [],
       "verdict": "VERIFIED",
-      "scope": "Arithmetic correspondence of fullPensionRatchet (the evaluator of the encoded s. 7(3) rule, rule_OASP_7_3) to the independent s. 7(3) floor reference max(indexed, previous), for all Amount inputs. Nothing else: not the s. 7(2) CPI computation, not s. 7(4), not s. 7(5), not eligibility.",
+      "scope": "Arithmetic correspondence of fullPensionRatchet (the evaluator of the encoded s. 7(3) rule, rule_OASP_7_3) to the independent s. 7(3) floor reference max(indexed, previous), for Amount inputs with positive denominators. Nothing else: not the s. 7(2) CPI computation, not s. 7(4), not s. 7(5), not eligibility.",
       "unresolved": [
         "CPI inputs and the prescribed adjustment method are external to the floor proof.",
         "s. 7(4) CPI-decrease carry-forward rule and s. 7(5) age-75 increase are outside this bundle."
