@@ -40,7 +40,12 @@
     },
     "actSection2Start": "2017-06-22",
     "repealCheck": "No in-scope provision is a repeal placeholder in the pinned XML.",
-    "limitation": "Later commencement, savings, transitional effects, and versions after current-to 2026-03-31 are not checked."
+    "limitation": "Later commencement, savings, transitional effects, and versions after current-to 2026-03-31 are not checked.",
+    "actSection2Amendments": {
+      "inForceDate": "2026-03-26",
+      "evidence": "EN and FR s. 2 historical notes: 2026, c. 3, ss. 359 and 577; 2026, c. 4, s. 76. XML marks each in force on 2026-03-26."
+    },
+    "boundaryCheck": "For each in-scope in-force-start date, compared the day-before to the start date using XML in-force metadata; day-before is outside the recorded interval and the effective date is inside. No case-specific historical transaction test was possible without target facts."
   },
   "summary": {
     "ok": 339,
