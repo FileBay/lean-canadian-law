@@ -6971,7 +6971,25 @@
       "status": "done",
       "title": "Individual termination of employment (semantic pilot)",
       "updated": "2026-12-15",
-      "verifications": []
+      "verifications": [
+        {
+          "layer": "second-reading",
+          "who": "independent lawyer agent, OpenAI Codex (GPT-6 Luna runner)",
+          "model": "openai-codex-gpt-6-luna",
+          "date": "2026-12-15",
+          "sourceVersion": "Canada Labour Code (L-2), Justice Canada laws-lois-xml commit 855cdfc65207a6906c414e09a77d7f93267c5356; EN/FR consolidation 2026-10-30 (lims pit-date 2026-10-20; current-date 2026-10-29); XML SHA-256 EN 91159c8df7dadc1815582a3349893dbc4c01a5c56aaf665c67a331d6379ad73e, FR c46ef8c6be95a93f27050b9efca6ca62a8a55ccc92a18ce4264ec048ac8418e4",
+          "scope": "4 of 4 rules; 32 of 32 fields (kind, actor, statement, conditions, amounts, formula, overrides, defLinks); full English/French s. 230 comparison",
+          "found": "0 wrong, 0 missing, 0 contestable fields; 4 gap calls; 0 escalations. Golden and counts checks passed; no block accounting vars or typed formulas; lake build CaLaw passed. No prior run to disagree with.",
+          "artifact": "verifications/clc-termination/openai-codex-gpt-6-luna-2026-12-15.json and verifications/clc-termination/openai-codex-gpt-6-luna-2026-12-15.md",
+          "notChecked": [
+            "case law",
+            "guidance divergence",
+            "provisions outside the closure",
+            "versions after the pinned date"
+          ],
+          "statementHash": "stmt-302b8f43 (verify in docs/rules-blocks.json)"
+        }
+      ]
     }
   ],
   "claimRule": "To claim a block, open a GitHub issue titled 'Claim: <block-id>' from the block-claim issue template BEFORE starting any encoding, and check first that no open claim issue exists for the same block ID. A claim lapses 30 days after its last update if no pull request has appeared; posting any progress update on the claim issue restarts the 30 days. A lapsed claim is closed and the block returns to unclaimed. The block's landing pull request updates this entry to done (the change takes effect at merge) and closes the claim issue by naming it with 'Closes #N' in the pull request body. Maintainers may set a block to in-review while its pull request is under active review, and mirror fresh claims into this file so the record does not lag the issues.",
