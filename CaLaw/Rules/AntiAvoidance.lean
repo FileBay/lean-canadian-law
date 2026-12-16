@@ -171,14 +171,14 @@ def rule_ITA_245_5_1 : Rule :=
     sectionLabel := "245",
     kind := .penalty,
     actor := "a person whose tax consequences for a taxation year are determined under subsection 245(2) in respect of an undisclosed transaction",
-    statement := "If subsection 245(2) applies to determine the tax consequences to a person for a taxation year in respect of a transaction not disclosed to the Minister in accordance with section 237.3 or 237.4, the person is liable to a penalty equal to (A + B) x 25% - C, where A is the increase in tax payable under the Act for the year resulting from subsection 245(2), B is the amount by which the total of amounts that would have been deemed paid on account of the person's Part I tax payable for the year if subsection 245(2) had not applied in respect of the transaction exceeds the total of amounts deemed paid on account of that tax for the year, and C is a subsection 163(2) penalty payable by the person to the extent it is in respect of the transaction or a series that includes it and did not reduce a subsection 245(5.1) penalty payable by the person in a preceding taxation year. Under section 257, a negative algebraic formula result is deemed nil, so the penalty cannot be less than zero.",
-    conditions := ["Subsection 245(2) applies to determine the person's tax consequences for the taxation year in respect of a transaction", "The transaction was not disclosed by the person to the Minister in accordance with section 237.3 or 237.4"],
+    statement := "If subsection 245(2) applies to determine the tax consequences to a person for a taxation year in respect of a transaction not disclosed by the person to the Minister in accordance with section 237.3 or 237.4, the person is liable to a penalty equal to (A + B) x 25% - C, where A is the increase in the amount of tax payable by the person under the Act for the year resulting from the application of subsection 245(2) in respect of the transaction, B is the amount by which the total of amounts that would have been deemed paid on account of the person's Part I tax payable for the year if subsection 245(2) had not applied in respect of the transaction exceeds the total of amounts deemed paid on account of that tax for the year, and C is a subsection 163(2) penalty payable by the person to the extent it is in respect of the transaction or a series that includes it and did not reduce a subsection 245(5.1) penalty payable by the person in a preceding taxation year. Under section 257, a negative algebraic formula result is deemed nil, so the penalty cannot be less than zero.",
+    conditions := ["Subsection 245(2) applies to determine the person's tax consequences for the taxation year in respect of a transaction", "The transaction was not disclosed by the person to the Minister in accordance with section 237.3 or 237.4", "C is limited to a subsection 163(2) penalty payable by the person to the extent that it is in respect of the transaction or a series that includes the transaction", "The subsection 163(2) penalty did not reduce the person's penalty under subsection 245(5.1) in a preceding taxation year"],
     overrides := [],
     quote := "the person is liable to a penalty for the taxation year equal to the amount determined by the formula (A + B) × 25% − C",
     formula := some (Expr.excess (Expr.rate ⟨25, 100⟩ (Expr.add (Expr.var "a") (Expr.var "b"))) (Expr.var "c")),
     amounts := [("25% GAAR penalty rate on (A + B)", ⟨25, 100⟩)],
     defLinks := ["ITA-245-1-TC", "ITA-245-1-TR", "ITA-248-10"],
-    itaAaCond := some (ItaAaCond.and (ItaAaCond.and (ItaAaCond.fact .s245_2AppliesToAvoidanceTransaction) (ItaAaCond.not (ItaAaCond.fact .disclosedUnderS237_3Or237_4))) (ItaAaCond.not (ItaAaCond.fact .s245_5_2RelianceExceptionApplies))) }
+    itaAaCond := some (ItaAaCond.and (ItaAaCond.fact .s245_2AppliesToAvoidanceTransaction) (ItaAaCond.not (ItaAaCond.fact .personDisclosedUnderS237_3Or237_4))) }
 
 def rule_ITA_245_5_2 : Rule :=
   { id := "ITA-245-5-2",
@@ -1161,8 +1161,7 @@ theorem cond_aa_245_5_pos_1 : evalRuleItaAaCond rule_ITA_245_5 { facts := [.s245
 theorem cond_aa_245_5_neg_1 : evalRuleItaAaCond rule_ITA_245_5 {} = false := by decide
 theorem cond_aa_245_5_1_pos_1 : evalRuleItaAaCond rule_ITA_245_5_1 { facts := [.s245_2AppliesToAvoidanceTransaction] } = true := by decide
 theorem cond_aa_245_5_1_neg_1 : evalRuleItaAaCond rule_ITA_245_5_1 {} = false := by decide
-theorem cond_aa_245_5_1_neg_2 : evalRuleItaAaCond rule_ITA_245_5_1 { facts := [.disclosedUnderS237_3Or237_4, .s245_2AppliesToAvoidanceTransaction] } = false := by decide
-theorem cond_aa_245_5_1_neg_3 : evalRuleItaAaCond rule_ITA_245_5_1 { facts := [.s245_2AppliesToAvoidanceTransaction, .s245_5_2RelianceExceptionApplies] } = false := by decide
+theorem cond_aa_245_5_1_neg_2 : evalRuleItaAaCond rule_ITA_245_5_1 { facts := [.personDisclosedUnderS237_3Or237_4, .s245_2AppliesToAvoidanceTransaction] } = false := by decide
 theorem cond_aa_245_5_2_pos_1 : evalRuleItaAaCond rule_ITA_245_5_2 { facts := [.reasonableToConcludeS245_2WouldNotApply, .reliedOnCourtDecisions] } = true := by decide
 theorem cond_aa_245_5_2_pos_2 : evalRuleItaAaCond rule_ITA_245_5_2 { facts := [.reasonableToConcludeS245_2WouldNotApply, .reliedOnPublishedAdminGuidance] } = true := by decide
 theorem cond_aa_245_5_2_neg_1 : evalRuleItaAaCond rule_ITA_245_5_2 { facts := [.reasonableToConcludeS245_2WouldNotApply] } = false := by decide
