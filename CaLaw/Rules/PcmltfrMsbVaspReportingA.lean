@@ -432,7 +432,7 @@ def rule_PCMLTFR_32_d1_A : Rule :=
     sectionLabel := "32.1",
     kind := .exemption,
     actor := "a money services business",
-    statement := "The money services business need not make the section 30 cash or virtual currency receipt reports or keep the section 31 or 32 records when the stated transport conditions hold. Section 5 of the Act is not encoded in this block. Prose conditions are marked debt under Design Plan v2.",
+    statement := "The money services business is not required to report the transaction or information referred to in paragraph 30(1)(a) or (f), or to keep the record referred to in section 31 or 32, when the stated transport conditions hold. Section 5 of the Act is not encoded in this block. Prose conditions are marked debt under Design Plan v2.",
     conditions := ["the cash or virtual currency is received only for transport to or from a person or entity referred to in section 5 of the Act", "the transport is carried out at the request of such a person or entity", "the amount is not declared to the money services business and the business cannot readily determine it"],
     overrides := [
       { kind := .exception, target := "30(1)(a)", targetEncoded := true, words := "A money services business is not required to report the transaction or information referred to in paragraph 30(1)(a) or (f) or to keep the record referred to in section 31 or 32", note := "One transport exemption phrase displaces both receipt reports and both transaction record duties. Each target is encoded in this block." },
@@ -451,7 +451,7 @@ def rule_PCMLTFR_32_d1_B : Rule :=
     sectionLabel := "32.1",
     kind := .exemption,
     actor := "a money services business",
-    statement := "The money services business need not make the section 30 cash or virtual currency receipt reports or keep the section 31 or 32 records when the stated transport conditions hold. Prose conditions are marked debt under Design Plan v2.",
+    statement := "The money services business is not required to report the transaction or information referred to in paragraph 30(1)(a) or (f), or to keep the record referred to in section 31 or 32, when the stated transport conditions hold. Prose conditions are marked debt under Design Plan v2.",
     conditions := ["the cash or virtual currency is received only for transport between the Bank of Canada and a person or entity in Canada"],
     overrides := [
       { kind := .exception, target := "30(1)(a)", targetEncoded := true, words := "A money services business is not required to report the transaction or information referred to in paragraph 30(1)(a) or (f) or to keep the record referred to in section 31 or 32", note := "One transport exemption phrase displaces both receipt reports and both transaction record duties. Each target is encoded in this block." },
@@ -470,7 +470,7 @@ def rule_PCMLTFR_32_d1_C : Rule :=
     sectionLabel := "32.1",
     kind := .exemption,
     actor := "a money services business",
-    statement := "The money services business need not make the section 30 cash or virtual currency receipt reports or keep the section 31 or 32 records when the stated transport conditions hold. Section 5 of the Act is not encoded in this block. Prose conditions are marked debt under Design Plan v2.",
+    statement := "The money services business is not required to report the transaction or information referred to in paragraph 30(1)(a) or (f), or to keep the record referred to in section 31 or 32, when the stated transport conditions hold. Section 5 of the Act is not encoded in this block. Prose conditions are marked debt under Design Plan v2.",
     conditions := ["the cash or virtual currency is received only for transport between two places of business of the same person or entity", "that person or entity is referred to in section 5 of the Act and requests the transport"],
     overrides := [
       { kind := .exception, target := "30(1)(a)", targetEncoded := true, words := "A money services business is not required to report the transaction or information referred to in paragraph 30(1)(a) or (f) or to keep the record referred to in section 31 or 32", note := "One transport exemption phrase displaces both receipt reports and both transaction record duties. Each target is encoded in this block." },
@@ -621,7 +621,7 @@ def rule_PCMLTFR_35_d1_A : Rule :=
     sectionLabel := "35.1",
     kind := .exemption,
     actor := "a foreign money services business",
-    statement := "The foreign money services business need not make the section 33 cash or virtual currency receipt reports or keep the section 34 or 35 records when the stated transport conditions hold. Section 5 of the Act is not encoded in this block. Prose conditions are marked debt under Design Plan v2.",
+    statement := "The foreign money services business is not required to report the transaction or information referred to in paragraph 33(1)(a) or (f), or to keep the record referred to in section 34 or 35, when the stated transport conditions hold. Section 5 of the Act is not encoded in this block. Prose conditions are marked debt under Design Plan v2.",
     conditions := ["the cash or virtual currency is received only for transport to or from a person or entity referred to in section 5 of the Act", "the transport is carried out at the request of such a person or entity", "the amount is not declared to the foreign money services business and the business cannot readily determine it"],
     overrides := [
       { kind := .exception, target := "33(1)(a)", targetEncoded := true, words := "A foreign money services business is not required to report the transaction or information referred to in paragraph 33(1)(a) or (f) or to keep the record referred to in section 34 or 35", note := "One transport exemption phrase displaces both receipt reports and both transaction record duties. Each target is encoded in this block." },
@@ -640,7 +640,7 @@ def rule_PCMLTFR_35_d1_B : Rule :=
     sectionLabel := "35.1",
     kind := .exemption,
     actor := "a foreign money services business",
-    statement := "The foreign money services business need not make the section 33 cash or virtual currency receipt reports or keep the section 34 or 35 records when the stated transport conditions hold. Prose conditions are marked debt under Design Plan v2.",
+    statement := "The foreign money services business is not required to report the transaction or information referred to in paragraph 33(1)(a) or (f), or to keep the record referred to in section 34 or 35, when the stated transport conditions hold. Prose conditions are marked debt under Design Plan v2.",
     conditions := ["the cash or virtual currency is received only for transport between the Bank of Canada and a person or entity in Canada"],
     overrides := [
       { kind := .exception, target := "33(1)(a)", targetEncoded := true, words := "A foreign money services business is not required to report the transaction or information referred to in paragraph 33(1)(a) or (f) or to keep the record referred to in section 34 or 35", note := "One transport exemption phrase displaces both receipt reports and both transaction record duties. Each target is encoded in this block." },
@@ -659,7 +659,7 @@ def rule_PCMLTFR_35_d1_C : Rule :=
     sectionLabel := "35.1",
     kind := .exemption,
     actor := "a foreign money services business",
-    statement := "The foreign money services business need not make the section 33 cash or virtual currency receipt reports or keep the section 34 or 35 records when the stated transport conditions hold. Section 5 of the Act is not encoded in this block. Prose conditions are marked debt under Design Plan v2.",
+    statement := "The foreign money services business is not required to report the transaction or information referred to in paragraph 33(1)(a) or (f), or to keep the record referred to in section 34 or 35, when the stated transport conditions hold. Section 5 of the Act is not encoded in this block. Prose conditions are marked debt under Design Plan v2.",
     conditions := ["the cash or virtual currency is received only for transport between two places of business of the same person or entity", "that person or entity is referred to in section 5 of the Act and requests the transport"],
     overrides := [
       { kind := .exception, target := "33(1)(a)", targetEncoded := true, words := "A foreign money services business is not required to report the transaction or information referred to in paragraph 33(1)(a) or (f) or to keep the record referred to in section 34 or 35", note := "One transport exemption phrase displaces both receipt reports and both transaction record duties. Each target is encoded in this block." },

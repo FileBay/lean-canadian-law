@@ -174,7 +174,7 @@ def transport_rule(rid, paragraph, foreign, conditions, quote):
         section,
         "exemption",
         actor,
-        f"The {business} need not make the section {report_section} cash or virtual currency receipt reports or keep the section {cash_record} or {vc_record} records when the stated transport conditions hold.{gap}",
+        f"The {business} is not required to report the transaction or information referred to in paragraph {report_section}(1)(a) or (f), or to keep the record referred to in section {cash_record} or {vc_record}, when the stated transport conditions hold.{gap}",
         conditions=conditions,
         overrides=overrides,
         quote=quote,
