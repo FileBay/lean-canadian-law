@@ -262,9 +262,7 @@ def rule_ITA_164_1B : Rule :=
     actor := "the Minister",
     statement := "If a taxpayer's return of income for a taxation year is filed within 3 years from the end of the year, the Minister shall, with all due dispatch, make the subparagraph 164(1)(a)(iii) post-assessment overpayment refund if the taxpayer applies in writing within the Minister's subsection 152(4) assessment period (reading s. 152(4) without paragraph 152(4)(a)). 'With all due dispatch' and unencoded overpayment definitions (s. 164(7)) are named gaps.",
     conditions := ["Return of income for the taxation year is filed within 3 years from the end of the year", "Written application for the refund is made by the taxpayer within the s. 152(4) period (read without paragraph 152(4)(a))"],
-    overrides := [
-      { kind := .exception, target := "152(4)", targetEncoded := true, words := "if that subsection were read without reference to paragraph 152(4)(a)", note := "Modifies the s. 152(4) assessment period for refund applications by excluding paragraph 152(4)(a) (misrepresentation, fraud, or waiver)." },
-    ],
+    overrides := [],
     quote := "shall, with all due dispatch, make the refund referred to in subparagraph (a)(iii) after sending the notice of assessment if application for it is made in writing by the taxpayer within the period within which the Minister would be allowed under subsection 152(4) to assess tax payable under this Part by the taxpayer for the year if that subsection were read without reference to paragraph 152(4)(a).",
     formula := none,
     amounts := [("3-year return-filing condition for refunds under subsection (1)", ⟨3, 1⟩)],

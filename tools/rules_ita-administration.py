@@ -685,17 +685,7 @@ DATA = [
         "152(4) to assess tax payable under this Part by the taxpayer for "
         "the year if that subsection were read without reference to "
         "paragraph 152(4)(a).",
-        overrides=[
-            E(
-                "exception",
-                "152(4)",
-                "if that subsection were read without reference to paragraph "
-                "152(4)(a)",
-                "Modifies the s. 152(4) assessment period for refund "
-                "applications by excluding paragraph 152(4)(a) "
-                "(misrepresentation, fraud, or waiver).",
-            )
-        ],
+        overrides=[],
         amounts=[
             ["3-year return-filing condition for refunds under subsection (1)", 3, 1]
         ],

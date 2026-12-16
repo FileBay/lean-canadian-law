@@ -844,15 +844,7 @@
    "Return of income for the taxation year is filed within 3 years from the end of the year",
    "Written application for the refund is made by the taxpayer within the s. 152(4) period (read without paragraph 152(4)(a))"
   ],
-  "overrides": [
-   {
-    "kind": "exception",
-    "target": "152(4)",
-    "targetEncoded": true,
-    "words": "if that subsection were read without reference to paragraph 152(4)(a)",
-    "note": "Modifies the s. 152(4) assessment period for refund applications by excluding paragraph 152(4)(a) (misrepresentation, fraud, or waiver)."
-   }
-  ],
+  "overrides": [],
   "quote": "shall, with all due dispatch, make the refund referred to in subparagraph (a)(iii) after sending the notice of assessment if application for it is made in writing by the taxpayer within the period within which the Minister would be allowed under subsection 152(4) to assess tax payable under this Part by the taxpayer for the year if that subsection were read without reference to paragraph 152(4)(a).",
   "formula": null,
   "amounts": [
