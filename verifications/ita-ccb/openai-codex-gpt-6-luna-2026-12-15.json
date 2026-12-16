@@ -238,8 +238,8 @@
       "rule": "ITA-122.6-EI",
       "provision": "122.6",
       "bilingual": {
-        "status": "diverge-shared-meaning",
-        "note": "Three wording differences. (e)(ii): FR adds 'ou titulaire d’un permis de séjour temporaire' where EN has only 'temporary resident within the meaning of' IRPA, and FR 'durant la période de 18 mois' is looser than EN 'throughout the 18 month period'; the rule flags the permit-holder point. (e)(iv): EN requires that the person 'was determined before that time to be a member of a class', FR says only 'fait partie d’une catégorie précisée'; the rule follows EN and does not flag this. (i): EN 'shall not fail to qualify as a parent ... solely because of the receipt of a social assistance amount', FR 'demeure le père ou la mère ... même si une prestation d’assistance sociale est versée'. Each pair has a common meaning (a permit holder is a temporary resident under IRPA; the EN determination requirement is the narrower shared reading), so no escalation."
+        "status": "diverge-escalate",
+        "note": "EN names a temporary resident within the meaning of IRPA; FR adds a temporary resident permit holder. The shared category depends on IRPA text outside this packet, so the divergence is not resolved here."
       },
       "fields": {
         "kind": {
