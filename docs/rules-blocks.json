@@ -6159,6 +6159,21 @@
             "provisions outside the closure",
             "versions after the pinned date"
           ]
+        },
+        {
+          "layer": "cross-family-judge",
+          "who": "independent cross-family lawyer agent (OpenAI Codex)",
+          "date": "2026-12-16",
+          "sourceVersion": "Justice Canada laws-lois-xml commit 855cdfc65207a6906c414e09a77d7f93267c5356; Excise Tax Act (E-15), English eng/acts/E-15.xml and French fra/lois/E-15.xml; lims:pit-date and lims:current-date 2026-10-29; SHA-256 EN a7177f17c66f30b37dc47c9bc38f672540840dd3fb86714b90cecaf49c9fbbac; FR 442c23e426c2eba8989870e11078136c0960f623043de1c950cb065cbe192c61",
+          "scope": "All 54 rules, all 8 fields per rule (432 fields), English and French; packet with complete EN/FR section texts, per-rule records, definition links and override neighborhoods.",
+          "found": "5 wrong field verdicts: kind 1 (ETA-285.01-6); overrides 4 fields affecting six deeming edges in ETA-285.1-8-a, -10 (two), -12-a (two), and -13. All other 427 fields ok. Disagreements with prior same-family readings: ETA-285.01-6 kind, ETA-285.1-8-a overrides, ETA-285.1-10 overrides.",
+          "artifact": "verifications/eta-admin-penalty-special-regimes/openai-codex-2026-12-16.json; verifications/eta-admin-penalty-special-regimes/openai-codex-2026-12-16.md; verifications/eta-admin-penalty-special-regimes/packets-openai-codex-2026-12-16.json",
+          "notChecked": [
+            "case law",
+            "guidance divergence",
+            "provisions outside the closure",
+            "versions after the pinned date"
+          ]
         }
       ],
       "comparators": "run-with-findings",
