@@ -430,7 +430,7 @@
   "section": "30",
   "kind": "duty",
   "actor": "a money services business",
-  "statement": "Report receipt from a person or entity of at least $10,000 in cash in a single transaction to the Centre with Schedule 1 information. Schedule 1 is not encoded. Under section 5 of these Regulations, this Part is subject to Parts 5 and 6. This block does not encode those Parts, including section 126 (cash amounts within 24 consecutive hours), section 140 (receipt through an authorized person or entity) and section 152 (Schedule information that need not be reported). Prose conditions are marked debt under Design Plan v2. The $10,000 threshold remains prose because Cond has no reporting transaction domain; no formula is encoded.",
+  "statement": "Report receipt from a person or entity of at least $10,000 in cash in a single transaction to the Centre with Schedule 1 information. Schedule 1 is not encoded. Prose conditions are marked debt under Design Plan v2. The $10,000 threshold remains prose because Cond has no reporting transaction domain; no formula is encoded.",
   "conditions": [
    "the amount received is $10,000 or more in cash",
    "the receipt is from a person or entity in a single transaction",
@@ -460,7 +460,7 @@
   "section": "30",
   "kind": "duty",
   "actor": "a money services business",
-  "statement": "Report initiation at the request of a person or entity of an international electronic funds transfer of at least $10,000 in a single transaction to the Centre with Schedule 2 information. Schedule 2 is not encoded. Under section 5 of these Regulations, this Part is subject to Parts 5 and 6. This block does not encode those Parts, including section 127 (transfers initiated within 24 consecutive hours) and section 152 (Schedule information that need not be reported). Prose conditions are marked debt under Design Plan v2. The $10,000 threshold remains prose because Cond has no reporting transaction domain; no formula is encoded.",
+  "statement": "Report initiation at the request of a person or entity of an international electronic funds transfer of at least $10,000 in a single transaction to the Centre with Schedule 2 information. Schedule 2 is not encoded. Prose conditions are marked debt under Design Plan v2. The $10,000 threshold remains prose because Cond has no reporting transaction domain; no formula is encoded.",
   "conditions": [
    "the business initiates the transfer at the request of a person or entity",
    "the international electronic funds transfer is $10,000 or more in a single transaction",
@@ -491,7 +491,7 @@
   "section": "30",
   "kind": "duty",
   "actor": "a money services business",
-  "statement": "Report final receipt of an international electronic funds transfer of at least $10,000 in a single transaction to the Centre with Schedule 3 information. Schedule 3 is not encoded. Under section 5 of these Regulations, this Part is subject to Parts 5 and 6. This block does not encode those Parts, including section 128 (transfers finally received within 24 consecutive hours) and section 152 (Schedule information that need not be reported). Prose conditions are marked debt under Design Plan v2. The $10,000 threshold remains prose because Cond has no reporting transaction domain; no formula is encoded.",
+  "statement": "Report final receipt of an international electronic funds transfer of at least $10,000 in a single transaction to the Centre with Schedule 3 information. Schedule 3 is not encoded. Prose conditions are marked debt under Design Plan v2. The $10,000 threshold remains prose because Cond has no reporting transaction domain; no formula is encoded.",
   "conditions": [
    "the business finally receives the international electronic funds transfer",
    "the transfer is $10,000 or more in a single transaction",
@@ -520,7 +520,7 @@
   "section": "30",
   "kind": "duty",
   "actor": "a money services business",
-  "statement": "Report to the Centre the initiation of a qualifying international electronic funds transfer with Schedule 2 information when the business also finally receives or is to finally receive it. Schedule 2 is not encoded. Under section 5 of these Regulations, this Part is subject to Parts 5 and 6. This block does not encode those Parts, including section 127 (transfers initiated within 24 consecutive hours) and section 152 (Schedule information that need not be reported). Prose conditions are marked debt under Design Plan v2. The $10,000 threshold remains prose because Cond has no reporting transaction domain; no formula is encoded.",
+  "statement": "Report to the Centre the initiation of a qualifying international electronic funds transfer with Schedule 2 information when the business also finally receives or is to finally receive it. Schedule 2 is not encoded. Prose conditions are marked debt under Design Plan v2. The $10,000 threshold remains prose because Cond has no reporting transaction domain; no formula is encoded.",
   "conditions": [
    "the business initiates the transfer at the request of a person or entity",
    "the international electronic funds transfer is $10,000 or more in a single transaction",
@@ -554,7 +554,7 @@
   "section": "30",
   "kind": "duty",
   "actor": "a money services business",
-  "statement": "Report to the Centre the final receipt of a qualifying international electronic funds transfer with Schedule 3 information when the business also initiated it. Schedule 3 is not encoded. Under section 5 of these Regulations, this Part is subject to Parts 5 and 6. This block does not encode those Parts, including section 128 (transfers finally received within 24 consecutive hours) and section 152 (Schedule information that need not be reported). Prose conditions are marked debt under Design Plan v2. The $10,000 threshold remains prose because Cond has no reporting transaction domain; no formula is encoded.",
+  "statement": "Report to the Centre the final receipt of a qualifying international electronic funds transfer with Schedule 3 information when the business also initiated it. Schedule 3 is not encoded. Prose conditions are marked debt under Design Plan v2. The $10,000 threshold remains prose because Cond has no reporting transaction domain; no formula is encoded.",
   "conditions": [
    "the business finally receives the international electronic funds transfer",
    "the transfer is $10,000 or more in a single transaction",
@@ -586,7 +586,7 @@
   "section": "30",
   "kind": "duty",
   "actor": "a money services business",
-  "statement": "Report receipt from a person or entity of at least $10,000 in virtual currency in a single transaction to the Centre with Schedule 4 information. Schedule 4 is not encoded. Under section 5 of these Regulations, this Part is subject to Parts 5 and 6. This block does not encode those Parts, including section 129 (virtual currency amounts within 24 consecutive hours), section 141 (receipt through an authorized person or entity), section 151 (exception for virtual currency moved to validate transactions) and section 152 (Schedule information that need not be reported). Prose conditions are marked debt under Design Plan v2. The $10,000 threshold remains prose because Cond has no reporting transaction domain; no formula is encoded.",
+  "statement": "Report receipt from a person or entity of at least $10,000 in virtual currency in a single transaction to the Centre with Schedule 4 information. Schedule 4 is not encoded. Prose conditions are marked debt under Design Plan v2. The $10,000 threshold remains prose because Cond has no reporting transaction domain; no formula is encoded.",
   "conditions": [
    "the amount received is $10,000 or more in virtual currency",
    "the receipt is from a person or entity in a single transaction",
@@ -646,7 +646,7 @@
   "section": "31",
   "kind": "duty",
   "actor": "a money services business",
-  "statement": "Keep a large cash transaction record for each amount of at least $10,000 in cash received from a person or entity in a single transaction, subject to the stated source exclusion and the section 32.1 transport exemptions. Under section 5 of these Regulations, this Part is subject to Parts 5 and 6. This block does not encode those Parts, including section 126 (cash amounts within 24 consecutive hours), section 142 (receipt through an authorized person or entity) and section 153 (information readily obtainable from other required records). Prose conditions are marked debt under Design Plan v2. The $10,000 threshold remains prose because Cond has no reporting transaction domain; no formula is encoded.",
+  "statement": "Keep a large cash transaction record for each amount of at least $10,000 in cash received from a person or entity in a single transaction, subject to the stated source exclusion and the section 32.1 transport exemptions. Prose conditions are marked debt under Design Plan v2. The $10,000 threshold remains prose because Cond has no reporting transaction domain; no formula is encoded.",
   "conditions": [
    "the amount is $10,000 or more in cash",
    "the business receives it from a person or entity in a single transaction",
@@ -687,7 +687,7 @@
   "section": "32",
   "kind": "duty",
   "actor": "a money services business",
-  "statement": "Keep a large virtual currency transaction record for each amount of at least $10,000 in virtual currency received from a person or entity in a single transaction, subject to the stated source exclusion and the section 32.1 transport exemptions. Under section 5 of these Regulations, this Part is subject to Parts 5 and 6. This block does not encode those Parts, including section 129 (virtual currency amounts within 24 consecutive hours), section 143 (receipt through an authorized person or entity), section 151 (exception for virtual currency moved to validate transactions) and section 153 (information readily obtainable from other required records). Prose conditions are marked debt under Design Plan v2. The $10,000 threshold remains prose because Cond has no reporting transaction domain; no formula is encoded.",
+  "statement": "Keep a large virtual currency transaction record for each amount of at least $10,000 in virtual currency received from a person or entity in a single transaction, subject to the stated source exclusion and the section 32.1 transport exemptions. Prose conditions are marked debt under Design Plan v2. The $10,000 threshold remains prose because Cond has no reporting transaction domain; no formula is encoded.",
   "conditions": [
    "the amount is $10,000 or more in virtual currency",
    "the business receives it from a person or entity in a single transaction",
@@ -886,7 +886,7 @@
   "section": "33",
   "kind": "duty",
   "actor": "a foreign money services business",
-  "statement": "Report receipt from a person or entity in Canada of at least $10,000 in cash in a single transaction to the Centre with Schedule 1 information. Schedule 1 is not encoded. Under section 5 of these Regulations, this Part is subject to Parts 5 and 6. This block does not encode those Parts, including section 126 (cash amounts within 24 consecutive hours), section 140 (receipt through an authorized person or entity) and section 152 (Schedule information that need not be reported). Prose conditions are marked debt under Design Plan v2. The $10,000 threshold remains prose because Cond has no reporting transaction domain; no formula is encoded.",
+  "statement": "Report receipt from a person or entity in Canada of at least $10,000 in cash in a single transaction to the Centre with Schedule 1 information. Schedule 1 is not encoded. Prose conditions are marked debt under Design Plan v2. The $10,000 threshold remains prose because Cond has no reporting transaction domain; no formula is encoded.",
   "conditions": [
    "the amount received is $10,000 or more in cash",
    "the receipt is from a person or entity in Canada in a single transaction",
@@ -916,7 +916,7 @@
   "section": "33",
   "kind": "duty",
   "actor": "a foreign money services business",
-  "statement": "Report initiation at the request of a person or entity in Canada of an electronic funds transfer of at least $10,000 in a single transaction to the Centre with Schedule 2 information if it is sent or is to be sent from one country to another. Schedule 2 is not encoded. Under section 5 of these Regulations, this Part is subject to Parts 5 and 6. This block does not encode those Parts, including section 127 (transfers initiated within 24 consecutive hours) and section 152 (Schedule information that need not be reported). Prose conditions are marked debt under Design Plan v2. The $10,000 threshold remains prose because Cond has no reporting transaction domain; no formula is encoded.",
+  "statement": "Report initiation at the request of a person or entity in Canada of an electronic funds transfer of at least $10,000 in a single transaction to the Centre with Schedule 2 information if it is sent or is to be sent from one country to another. Schedule 2 is not encoded. Prose conditions are marked debt under Design Plan v2. The $10,000 threshold remains prose because Cond has no reporting transaction domain; no formula is encoded.",
   "conditions": [
    "the business initiates the transfer at the request of a person or entity in Canada",
    "the electronic funds transfer is $10,000 or more in a single transaction",
@@ -948,7 +948,7 @@
   "section": "33",
   "kind": "duty",
   "actor": "a foreign money services business",
-  "statement": "Report final receipt of an electronic funds transfer of at least $10,000 in a single transaction to the Centre with Schedule 3 information if it was sent from one country to another and the beneficiary is in Canada. Schedule 3 is not encoded. Under section 5 of these Regulations, this Part is subject to Parts 5 and 6. This block does not encode those Parts, including section 128 (transfers finally received within 24 consecutive hours) and section 152 (Schedule information that need not be reported). Prose conditions are marked debt under Design Plan v2. The $10,000 threshold remains prose because Cond has no reporting transaction domain; no formula is encoded.",
+  "statement": "Report final receipt of an electronic funds transfer of at least $10,000 in a single transaction to the Centre with Schedule 3 information if it was sent from one country to another and the beneficiary is in Canada. Schedule 3 is not encoded. Prose conditions are marked debt under Design Plan v2. The $10,000 threshold remains prose because Cond has no reporting transaction domain; no formula is encoded.",
   "conditions": [
    "the business finally receives the electronic funds transfer",
    "the transfer is $10,000 or more in a single transaction",
@@ -978,7 +978,7 @@
   "section": "33",
   "kind": "duty",
   "actor": "a foreign money services business",
-  "statement": "Report to the Centre the initiation of a qualifying international electronic funds transfer with Schedule 2 information when the foreign business also finally receives or is to finally receive it. Schedule 2 is not encoded. Under section 5 of these Regulations, this Part is subject to Parts 5 and 6. This block does not encode those Parts, including section 127 (transfers initiated within 24 consecutive hours) and section 152 (Schedule information that need not be reported). Prose conditions are marked debt under Design Plan v2. The $10,000 threshold remains prose because Cond has no reporting transaction domain; no formula is encoded.",
+  "statement": "Report to the Centre the initiation of a qualifying international electronic funds transfer with Schedule 2 information when the foreign business also finally receives or is to finally receive it. Schedule 2 is not encoded. Prose conditions are marked debt under Design Plan v2. The $10,000 threshold remains prose because Cond has no reporting transaction domain; no formula is encoded.",
   "conditions": [
    "the business initiates the transfer at the request of a person or entity in Canada",
    "the international electronic funds transfer is $10,000 or more in a single transaction",
@@ -1012,7 +1012,7 @@
   "section": "33",
   "kind": "duty",
   "actor": "a foreign money services business",
-  "statement": "Report to the Centre the final receipt of a qualifying international electronic funds transfer with Schedule 3 information when the foreign business also initiated it and the beneficiary is in Canada. Schedule 3 is not encoded. Under section 5 of these Regulations, this Part is subject to Parts 5 and 6. This block does not encode those Parts, including section 128 (transfers finally received within 24 consecutive hours) and section 152 (Schedule information that need not be reported). Prose conditions are marked debt under Design Plan v2. The $10,000 threshold remains prose because Cond has no reporting transaction domain; no formula is encoded.",
+  "statement": "Report to the Centre the final receipt of a qualifying international electronic funds transfer with Schedule 3 information when the foreign business also initiated it and the beneficiary is in Canada. Schedule 3 is not encoded. Prose conditions are marked debt under Design Plan v2. The $10,000 threshold remains prose because Cond has no reporting transaction domain; no formula is encoded.",
   "conditions": [
    "the business finally receives the international electronic funds transfer",
    "the transfer is $10,000 or more in a single transaction",
@@ -1044,7 +1044,7 @@
   "section": "33",
   "kind": "duty",
   "actor": "a foreign money services business",
-  "statement": "Report receipt from a person or entity in Canada of at least $10,000 in virtual currency in a single transaction to the Centre with Schedule 4 information. Schedule 4 is not encoded. Under section 5 of these Regulations, this Part is subject to Parts 5 and 6. This block does not encode those Parts, including section 129 (virtual currency amounts within 24 consecutive hours), section 141 (receipt through an authorized person or entity), section 151 (exception for virtual currency moved to validate transactions) and section 152 (Schedule information that need not be reported). Prose conditions are marked debt under Design Plan v2. The $10,000 threshold remains prose because Cond has no reporting transaction domain; no formula is encoded.",
+  "statement": "Report receipt from a person or entity in Canada of at least $10,000 in virtual currency in a single transaction to the Centre with Schedule 4 information. Schedule 4 is not encoded. Prose conditions are marked debt under Design Plan v2. The $10,000 threshold remains prose because Cond has no reporting transaction domain; no formula is encoded.",
   "conditions": [
    "the amount received is $10,000 or more in virtual currency",
    "the receipt is from a person or entity in Canada in a single transaction",
@@ -1104,7 +1104,7 @@
   "section": "34",
   "kind": "duty",
   "actor": "a foreign money services business",
-  "statement": "Keep a large cash transaction record for each amount of at least $10,000 in cash received from a person or entity in Canada in a single transaction, subject to the stated source exclusion and the section 35.1 transport exemptions. Under section 5 of these Regulations, this Part is subject to Parts 5 and 6. This block does not encode those Parts, including section 126 (cash amounts within 24 consecutive hours), section 142 (receipt through an authorized person or entity) and section 153 (information readily obtainable from other required records). Prose conditions are marked debt under Design Plan v2. The $10,000 threshold remains prose because Cond has no reporting transaction domain; no formula is encoded.",
+  "statement": "Keep a large cash transaction record for each amount of at least $10,000 in cash received from a person or entity in Canada in a single transaction, subject to the stated source exclusion and the section 35.1 transport exemptions. Prose conditions are marked debt under Design Plan v2. The $10,000 threshold remains prose because Cond has no reporting transaction domain; no formula is encoded.",
   "conditions": [
    "the amount is $10,000 or more in cash",
    "the business receives it from a person or entity in Canada in a single transaction",
@@ -1145,7 +1145,7 @@
   "section": "35",
   "kind": "duty",
   "actor": "a foreign money services business",
-  "statement": "Keep a large virtual currency transaction record for each amount of at least $10,000 in virtual currency received from a person or entity in Canada in a single transaction, subject to the stated source exclusion and the section 35.1 transport exemptions. Under section 5 of these Regulations, this Part is subject to Parts 5 and 6. This block does not encode those Parts, including section 129 (virtual currency amounts within 24 consecutive hours), section 143 (receipt through an authorized person or entity), section 151 (exception for virtual currency moved to validate transactions) and section 153 (information readily obtainable from other required records). Prose conditions are marked debt under Design Plan v2. The $10,000 threshold remains prose because Cond has no reporting transaction domain; no formula is encoded.",
+  "statement": "Keep a large virtual currency transaction record for each amount of at least $10,000 in virtual currency received from a person or entity in Canada in a single transaction, subject to the stated source exclusion and the section 35.1 transport exemptions. Prose conditions are marked debt under Design Plan v2. The $10,000 threshold remains prose because Cond has no reporting transaction domain; no formula is encoded.",
   "conditions": [
    "the amount is $10,000 or more in virtual currency",
    "the business receives it from a person or entity in Canada in a single transaction",

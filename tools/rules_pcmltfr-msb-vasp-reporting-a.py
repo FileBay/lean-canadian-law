@@ -14,6 +14,15 @@ The $10,000 thresholds remain prose conditions. The current Cond type
 has no reporting transaction domain, so no typed condition or formula
 is invented. Every threshold is also carried as an exact amount.
 
+Named gaps: section 5 makes this Part subject to Parts 5 and 6, which
+this block does not encode. Those that bear on these rules are sections
+126 to 129 (two or more amounts within 24 consecutive hours), 140 to
+143 (receipt through an authorized person or entity), 151 (virtual
+currency received as compensation for validating a transaction, or a
+nominal amount moved solely to validate one), 152 (Schedule information
+that cannot be obtained) and 153 (information readily obtainable from
+other required records).
+
 Run: python3 tools/rules_pcmltfr-msb-vasp-reporting-a.py
 Then: lake env lean CaLaw/Rules/PcmltfrMsbVaspReportingA.lean
 """
@@ -374,7 +383,7 @@ DATA = [
     ),
     R(
         "PCMLTFR-30-1A", "30(1)(a)", "30", "duty", "a money services business",
-        "Report receipt from a person or entity of at least $10,000 in cash in a single transaction to the Centre with Schedule 1 information. Schedule 1 is not encoded. Under section 5 of these Regulations, this Part is subject to Parts 5 and 6. This block does not encode those Parts, including section 126 (cash amounts within 24 consecutive hours), section 140 (receipt through an authorized person or entity) and section 152 (Schedule information that need not be reported).",
+        "Report receipt from a person or entity of at least $10,000 in cash in a single transaction to the Centre with Schedule 1 information. Schedule 1 is not encoded.",
         conditions=[
             "the amount received is $10,000 or more in cash",
             "the receipt is from a person or entity in a single transaction",
@@ -385,7 +394,7 @@ DATA = [
     ),
     R(
         "PCMLTFR-30-1B", "30(1)(b)", "30", "duty", "a money services business",
-        "Report initiation at the request of a person or entity of an international electronic funds transfer of at least $10,000 in a single transaction to the Centre with Schedule 2 information. Schedule 2 is not encoded. Under section 5 of these Regulations, this Part is subject to Parts 5 and 6. This block does not encode those Parts, including section 127 (transfers initiated within 24 consecutive hours) and section 152 (Schedule information that need not be reported).",
+        "Report initiation at the request of a person or entity of an international electronic funds transfer of at least $10,000 in a single transaction to the Centre with Schedule 2 information. Schedule 2 is not encoded.",
         conditions=[
             "the business initiates the transfer at the request of a person or entity",
             "the international electronic funds transfer is $10,000 or more in a single transaction",
@@ -396,7 +405,7 @@ DATA = [
     ),
     R(
         "PCMLTFR-30-1C", "30(1)(c)", "30", "duty", "a money services business",
-        "Report final receipt of an international electronic funds transfer of at least $10,000 in a single transaction to the Centre with Schedule 3 information. Schedule 3 is not encoded. Under section 5 of these Regulations, this Part is subject to Parts 5 and 6. This block does not encode those Parts, including section 128 (transfers finally received within 24 consecutive hours) and section 152 (Schedule information that need not be reported).",
+        "Report final receipt of an international electronic funds transfer of at least $10,000 in a single transaction to the Centre with Schedule 3 information. Schedule 3 is not encoded.",
         conditions=[
             "the business finally receives the international electronic funds transfer",
             "the transfer is $10,000 or more in a single transaction",
@@ -407,7 +416,7 @@ DATA = [
     ),
     R(
         "PCMLTFR-30-1D", "30(1)(d)", "30", "duty", "a money services business",
-        "Report to the Centre the initiation of a qualifying international electronic funds transfer with Schedule 2 information when the business also finally receives or is to finally receive it. Schedule 2 is not encoded. Under section 5 of these Regulations, this Part is subject to Parts 5 and 6. This block does not encode those Parts, including section 127 (transfers initiated within 24 consecutive hours) and section 152 (Schedule information that need not be reported).",
+        "Report to the Centre the initiation of a qualifying international electronic funds transfer with Schedule 2 information when the business also finally receives or is to finally receive it. Schedule 2 is not encoded.",
         conditions=[
             "the business initiates the transfer at the request of a person or entity",
             "the international electronic funds transfer is $10,000 or more in a single transaction",
@@ -419,7 +428,7 @@ DATA = [
     ),
     R(
         "PCMLTFR-30-1E", "30(1)(e)", "30", "duty", "a money services business",
-        "Report to the Centre the final receipt of a qualifying international electronic funds transfer with Schedule 3 information when the business also initiated it. Schedule 3 is not encoded. Under section 5 of these Regulations, this Part is subject to Parts 5 and 6. This block does not encode those Parts, including section 128 (transfers finally received within 24 consecutive hours) and section 152 (Schedule information that need not be reported).",
+        "Report to the Centre the final receipt of a qualifying international electronic funds transfer with Schedule 3 information when the business also initiated it. Schedule 3 is not encoded.",
         conditions=[
             "the business finally receives the international electronic funds transfer",
             "the transfer is $10,000 or more in a single transaction",
@@ -431,7 +440,7 @@ DATA = [
     ),
     R(
         "PCMLTFR-30-1F", "30(1)(f)", "30", "duty", "a money services business",
-        "Report receipt from a person or entity of at least $10,000 in virtual currency in a single transaction to the Centre with Schedule 4 information. Schedule 4 is not encoded. Under section 5 of these Regulations, this Part is subject to Parts 5 and 6. This block does not encode those Parts, including section 129 (virtual currency amounts within 24 consecutive hours), section 141 (receipt through an authorized person or entity), section 151 (exception for virtual currency moved to validate transactions) and section 152 (Schedule information that need not be reported).",
+        "Report receipt from a person or entity of at least $10,000 in virtual currency in a single transaction to the Centre with Schedule 4 information. Schedule 4 is not encoded.",
         conditions=[
             "the amount received is $10,000 or more in virtual currency",
             "the receipt is from a person or entity in a single transaction",
@@ -456,7 +465,7 @@ DATA = [
     ),
     R(
         "PCMLTFR-31", "31", "31", "duty", "a money services business",
-        "Keep a large cash transaction record for each amount of at least $10,000 in cash received from a person or entity in a single transaction, subject to the stated source exclusion and the section 32.1 transport exemptions. Under section 5 of these Regulations, this Part is subject to Parts 5 and 6. This block does not encode those Parts, including section 126 (cash amounts within 24 consecutive hours), section 142 (receipt through an authorized person or entity) and section 153 (information readily obtainable from other required records).",
+        "Keep a large cash transaction record for each amount of at least $10,000 in cash received from a person or entity in a single transaction, subject to the stated source exclusion and the section 32.1 transport exemptions.",
         conditions=[
             "the amount is $10,000 or more in cash",
             "the business receives it from a person or entity in a single transaction",
@@ -469,7 +478,7 @@ DATA = [
     ),
     R(
         "PCMLTFR-32", "32", "32", "duty", "a money services business",
-        "Keep a large virtual currency transaction record for each amount of at least $10,000 in virtual currency received from a person or entity in a single transaction, subject to the stated source exclusion and the section 32.1 transport exemptions. Under section 5 of these Regulations, this Part is subject to Parts 5 and 6. This block does not encode those Parts, including section 129 (virtual currency amounts within 24 consecutive hours), section 143 (receipt through an authorized person or entity), section 151 (exception for virtual currency moved to validate transactions) and section 153 (information readily obtainable from other required records).",
+        "Keep a large virtual currency transaction record for each amount of at least $10,000 in virtual currency received from a person or entity in a single transaction, subject to the stated source exclusion and the section 32.1 transport exemptions.",
         conditions=[
             "the amount is $10,000 or more in virtual currency",
             "the business receives it from a person or entity in a single transaction",
@@ -504,7 +513,7 @@ DATA = [
     ),
     R(
         "PCMLTFR-33-1A", "33(1)(a)", "33", "duty", "a foreign money services business",
-        "Report receipt from a person or entity in Canada of at least $10,000 in cash in a single transaction to the Centre with Schedule 1 information. Schedule 1 is not encoded. Under section 5 of these Regulations, this Part is subject to Parts 5 and 6. This block does not encode those Parts, including section 126 (cash amounts within 24 consecutive hours), section 140 (receipt through an authorized person or entity) and section 152 (Schedule information that need not be reported).",
+        "Report receipt from a person or entity in Canada of at least $10,000 in cash in a single transaction to the Centre with Schedule 1 information. Schedule 1 is not encoded.",
         conditions=[
             "the amount received is $10,000 or more in cash",
             "the receipt is from a person or entity in Canada in a single transaction",
@@ -515,7 +524,7 @@ DATA = [
     ),
     R(
         "PCMLTFR-33-1B", "33(1)(b)", "33", "duty", "a foreign money services business",
-        "Report initiation at the request of a person or entity in Canada of an electronic funds transfer of at least $10,000 in a single transaction to the Centre with Schedule 2 information if it is sent or is to be sent from one country to another. Schedule 2 is not encoded. Under section 5 of these Regulations, this Part is subject to Parts 5 and 6. This block does not encode those Parts, including section 127 (transfers initiated within 24 consecutive hours) and section 152 (Schedule information that need not be reported).",
+        "Report initiation at the request of a person or entity in Canada of an electronic funds transfer of at least $10,000 in a single transaction to the Centre with Schedule 2 information if it is sent or is to be sent from one country to another. Schedule 2 is not encoded.",
         conditions=[
             "the business initiates the transfer at the request of a person or entity in Canada",
             "the electronic funds transfer is $10,000 or more in a single transaction",
@@ -527,7 +536,7 @@ DATA = [
     ),
     R(
         "PCMLTFR-33-1C", "33(1)(c)", "33", "duty", "a foreign money services business",
-        "Report final receipt of an electronic funds transfer of at least $10,000 in a single transaction to the Centre with Schedule 3 information if it was sent from one country to another and the beneficiary is in Canada. Schedule 3 is not encoded. Under section 5 of these Regulations, this Part is subject to Parts 5 and 6. This block does not encode those Parts, including section 128 (transfers finally received within 24 consecutive hours) and section 152 (Schedule information that need not be reported).",
+        "Report final receipt of an electronic funds transfer of at least $10,000 in a single transaction to the Centre with Schedule 3 information if it was sent from one country to another and the beneficiary is in Canada. Schedule 3 is not encoded.",
         conditions=[
             "the business finally receives the electronic funds transfer",
             "the transfer is $10,000 or more in a single transaction",
@@ -539,7 +548,7 @@ DATA = [
     ),
     R(
         "PCMLTFR-33-1D", "33(1)(d)", "33", "duty", "a foreign money services business",
-        "Report to the Centre the initiation of a qualifying international electronic funds transfer with Schedule 2 information when the foreign business also finally receives or is to finally receive it. Schedule 2 is not encoded. Under section 5 of these Regulations, this Part is subject to Parts 5 and 6. This block does not encode those Parts, including section 127 (transfers initiated within 24 consecutive hours) and section 152 (Schedule information that need not be reported).",
+        "Report to the Centre the initiation of a qualifying international electronic funds transfer with Schedule 2 information when the foreign business also finally receives or is to finally receive it. Schedule 2 is not encoded.",
         conditions=[
             "the business initiates the transfer at the request of a person or entity in Canada",
             "the international electronic funds transfer is $10,000 or more in a single transaction",
@@ -551,7 +560,7 @@ DATA = [
     ),
     R(
         "PCMLTFR-33-1E", "33(1)(e)", "33", "duty", "a foreign money services business",
-        "Report to the Centre the final receipt of a qualifying international electronic funds transfer with Schedule 3 information when the foreign business also initiated it and the beneficiary is in Canada. Schedule 3 is not encoded. Under section 5 of these Regulations, this Part is subject to Parts 5 and 6. This block does not encode those Parts, including section 128 (transfers finally received within 24 consecutive hours) and section 152 (Schedule information that need not be reported).",
+        "Report to the Centre the final receipt of a qualifying international electronic funds transfer with Schedule 3 information when the foreign business also initiated it and the beneficiary is in Canada. Schedule 3 is not encoded.",
         conditions=[
             "the business finally receives the international electronic funds transfer",
             "the transfer is $10,000 or more in a single transaction",
@@ -563,7 +572,7 @@ DATA = [
     ),
     R(
         "PCMLTFR-33-1F", "33(1)(f)", "33", "duty", "a foreign money services business",
-        "Report receipt from a person or entity in Canada of at least $10,000 in virtual currency in a single transaction to the Centre with Schedule 4 information. Schedule 4 is not encoded. Under section 5 of these Regulations, this Part is subject to Parts 5 and 6. This block does not encode those Parts, including section 129 (virtual currency amounts within 24 consecutive hours), section 141 (receipt through an authorized person or entity), section 151 (exception for virtual currency moved to validate transactions) and section 152 (Schedule information that need not be reported).",
+        "Report receipt from a person or entity in Canada of at least $10,000 in virtual currency in a single transaction to the Centre with Schedule 4 information. Schedule 4 is not encoded.",
         conditions=[
             "the amount received is $10,000 or more in virtual currency",
             "the receipt is from a person or entity in Canada in a single transaction",
@@ -588,7 +597,7 @@ DATA = [
     ),
     R(
         "PCMLTFR-34", "34", "34", "duty", "a foreign money services business",
-        "Keep a large cash transaction record for each amount of at least $10,000 in cash received from a person or entity in Canada in a single transaction, subject to the stated source exclusion and the section 35.1 transport exemptions. Under section 5 of these Regulations, this Part is subject to Parts 5 and 6. This block does not encode those Parts, including section 126 (cash amounts within 24 consecutive hours), section 142 (receipt through an authorized person or entity) and section 153 (information readily obtainable from other required records).",
+        "Keep a large cash transaction record for each amount of at least $10,000 in cash received from a person or entity in Canada in a single transaction, subject to the stated source exclusion and the section 35.1 transport exemptions.",
         conditions=[
             "the amount is $10,000 or more in cash",
             "the business receives it from a person or entity in Canada in a single transaction",
@@ -601,7 +610,7 @@ DATA = [
     ),
     R(
         "PCMLTFR-35", "35", "35", "duty", "a foreign money services business",
-        "Keep a large virtual currency transaction record for each amount of at least $10,000 in virtual currency received from a person or entity in Canada in a single transaction, subject to the stated source exclusion and the section 35.1 transport exemptions. Under section 5 of these Regulations, this Part is subject to Parts 5 and 6. This block does not encode those Parts, including section 129 (virtual currency amounts within 24 consecutive hours), section 143 (receipt through an authorized person or entity), section 151 (exception for virtual currency moved to validate transactions) and section 153 (information readily obtainable from other required records).",
+        "Keep a large virtual currency transaction record for each amount of at least $10,000 in virtual currency received from a person or entity in Canada in a single transaction, subject to the stated source exclusion and the section 35.1 transport exemptions.",
         conditions=[
             "the amount is $10,000 or more in virtual currency",
             "the business receives it from a person or entity in Canada in a single transaction",
