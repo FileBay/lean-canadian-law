@@ -8960,6 +8960,33 @@ inductive IpiFact where
   | wouldBeLiableIfDutiable
   deriving DecidableEq, Repr
 
+/-- Established facts for the Excise Tax Act Part IX Division IV gates.
+    Year, province, reporting period and supply facts refer to the same case. -/
+inductive ImportedSupplyFact where
+  | financialInstitutionInSpecifiedYear
+  | residentInCanadaInSpecifiedYear
+  | qualifyingEstablishmentInCanadaInSpecifiedYear
+  | activityInCanadaWithMajorityResidentBeneficialOwnersInSpecifiedYear
+  | prescribedPersonInSpecifiedYear
+  | qualifyingTaxpayer
+  | residentInCanada
+  | residentInParticipatingProvince
+  | positiveQualifyingExpenditureFromForeignOutlay
+  | registrantInReportingPeriod
+  | expenditureTaxBecamePayableInReportingPeriod
+  | expenditureTaxPaidBeforePayableInReportingPeriod
+  | recipientOfImportedTaxableSupply
+  | electionInEffectForSpecifiedYear
+  | recipientOfImportedTaxableIntangiblePropertyOrService
+  | prescribedExtentOfAcquisitionForConsumptionUseOrSupplyInParticipatingProvinces
+  | registrantWithParagraphBPropertyPossessionTransferredInProvince
+  | paragraphB01ThroughB3PropertyDeliveredOrAvailableInProvince
+  | residentInThatProvince
+  | registrant
+  | recipientOfParagraphC1DOrESupplyMadeInProvince
+  | divisionTaxPayable
+  deriving DecidableEq, Repr
+
 inductive EiFishingFact where
   | governorInCouncilApproved
   | repealDebateEnded
@@ -9113,6 +9140,8 @@ structure Rule where
   /-- Alternative sets of jointly required facts for Division IV.1 applicability. -/
   ipiCond : Option (List (List IpiFact)) := none
   ccBhtCond : Option CcBhtCond := none
+  /-- Alternative sets of jointly required facts for Division IV applicability. -/
+  importedSupplyCond : Option (List (List ImportedSupplyFact)) := none
   deriving DecidableEq, Repr
 
 /-- Evaluate a rule's typed `ogrCond` against an `OgrCase`; returns `false`
@@ -9383,6 +9412,12 @@ def evalRuleEiFishingCond (r : Rule) (facts : List EiFishingFact) : Bool :=
 /-- A Division IV.1 gate holds when all facts of at least one alternative hold. -/
 def evalRuleIpiCond (r : Rule) (facts : List IpiFact) : Bool :=
   match r.ipiCond with
+  | some alternatives => alternatives.any (fun required => required.all (fun fact => facts.contains fact))
+  | none => false
+
+/-- A Division IV gate holds when all facts of at least one alternative hold. -/
+def evalRuleImportedSupplyCond (r : Rule) (facts : List ImportedSupplyFact) : Bool :=
+  match r.importedSupplyCond with
   | some alternatives => alternatives.any (fun required => required.all (fun fact => facts.contains fact))
   | none => false
 
