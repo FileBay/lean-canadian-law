@@ -53,6 +53,7 @@ def rules : List Rule := [rule_CLC_230_1, rule_CLC_230_1_1, rule_CLC_230_2_2, ru
 theorem ids_unique : idsUnique rules = true := by decide
 theorem sections_exist : sectionsExist sectionLabels rules = true := by decide
 theorem provisions_match_sections : provisionsMatchSections rules = true := by decide
+set_option maxRecDepth 8192 in
 theorem quotes_present : quotesPresent rules = true := by decide
 theorem overrides_resolve : overridesResolve rules = true := by decide
 
