@@ -4547,7 +4547,7 @@
       "scope": "Part III (ss. 19-26): the Allowance for a pensioner's spouse or common-law partner and the Allowance for the Survivor, their age windows and income tests",
       "status": "done",
       "title": "The Allowance",
-      "updated": "2026-12-11",
+      "updated": "2026-12-15",
       "verifications": [
         {
           "artifact": "second-reading verdict files (three sittings, A: s. 2 and s. 22(1) definitions; B: ss. 19 to 21; C: ss. 21.1 to 26), adjudicated in the block's fix cycle",
@@ -4625,6 +4625,21 @@
             "Case law and Service Canada administrative guidance",
             "No Lean files or rule encodings were modified by this verification run"
           ]
+        },
+        {
+          "artifact": "verifications/oas-allowance/openai-codex-gpt-6-luna-2026-12-15.md and verifications/oas-allowance/openai-codex-gpt-6-luna-2026-12-15.json",
+          "date": "2026-12-15",
+          "found": "127/127 rules; 1,016 fields: 979 ok, 1 wrong, 36 contestable, 0 missing; all non-ok fields quoted and anchored. Non-ok by field: kind contestable 1; actor wrong 1 and contestable 16; statement contestable 7; conditions contestable 3; overrides contestable 9. Two bilingual scope divergences remain unresolved (OAS-19-6.1 and OAS-22-2); fresh same-family reading did not constitute formal Layer 6 adjudication. Compared with the final post-fix Gemini and Claude full runs: 49 and 129 field/bilingual differences respectively (178 total), exhaustively itemized in raw artifact. Prior Google report gives pit-date 2026-06-18 for commit 855cdfc; checked XML at that commit says 2025-10-01.",
+          "layer": "second-reading",
+          "notChecked": [
+            "case law",
+            "guidance divergence",
+            "provisions outside the closure",
+            "versions after the pinned date"
+          ],
+          "scope": "127/127 rules, 1,016/1,016 fields (kind, actor, statement, conditions, amounts, formula, overrides, defLinks); complete English and French official O-9 packet, all rule and definition/override/defLink/formula fields; statement hash stmt-b3476f9c.",
+          "sourceVersion": "Justice Canada laws-lois-xml commit 855cdfc65207a6906c414e09a77d7f93267c5356; O-9 EN/FR pit-date and lastAmendedDate 2025-10-01, current-date 2025-10-14; EN SHA-256 33934f3746e0104ff258aeef4a95f9a9677b89213954e0fdd07bc88e2c7ecc2f; FR SHA-256 f8d8d0b6fb8730c95b79149685a8551271fc845da9e9041dce0ab9c7eec2f593.",
+          "who": "Independent federal lawyer agent; OpenAI Codex (gpt-6-luna). Drafter model family is not recorded on main, so filed as second-reading."
         }
       ],
       "dependsOn": [
