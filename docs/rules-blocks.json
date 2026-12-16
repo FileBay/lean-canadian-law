@@ -1876,7 +1876,7 @@
           "date": "2026-12-16",
           "sourceVersion": "Criminal Code (C-46), C-46.xml, English and French; lims:pit-date 2026-07-18, lims:current-date 2026-07-21; src-data/laws-lois-xml",
           "scope": "All 49 rules, 392 fields; English/French comparison of every provision; error patterns 1–98 screened.",
-          "found": "335 ok, 46 wrong, 6 contestable, 5 missing field verdicts. 37 statements include reviewer commentary (pattern 95); four bilingual scope questions escalated. Golden and counts checks pass; accounting has 20 unaccounted items; comparator and boundary layers not applicable (0 typed formulas). Full lake build remained queued under the LeanLawBar shared throttle at report time.",
+          "found": "335 ok, 47 wrong, 5 contestable, 5 missing field verdicts. 37 statements include reviewer commentary (pattern 95); four bilingual scope questions escalated. Golden and counts checks pass; accounting has 20 unaccounted items; comparator and boundary layers not applicable (0 typed formulas). Full lake build remained queued under the LeanLawBar shared throttle at report time.",
           "artifact": "verifications/cc-extraterritorial-jurisdiction/openai-codex-gpt-6-luna-2026-12-16.md",
           "notChecked": [
             "case law",
