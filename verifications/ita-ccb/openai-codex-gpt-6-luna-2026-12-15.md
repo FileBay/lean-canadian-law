@@ -10,15 +10,15 @@
 
 ## Findings
 
-Of 456 fields: **437 ok, 2 wrong, 0 missing, 17 contestable**. The 39 rules with no non-ok field are right on all eight fields.
+Of 456 fields: **436 ok, 2 wrong, 0 missing, 18 contestable**. The 38 rules with no non-ok field are right on all eight fields.
 
 - **Formula wrong (2):** `ITA-122.61-1-A` and `ITA-122.61-1-M` encode ordinary subtraction (`E − Q`, `N − O`). ITA s. 257 says a negative amount or number determined under a formula “shall be deemed to be nil”; the French version likewise says a negative result “doit être considéré comme égal à zéro.” The prose note and `ITA-257` link do not floor the executable typed expressions. This is the Act-wide nil-floor pattern (error pattern 22).
 - **Actor contestable (2):** `ITA-122.63-2` and `ITA-122.63-3`. Prior readings disagree about whether the norm attaches to the Minister or to agreement-derived amounts / the agreement parties. Under the quoted-evidence-only adjudication instruction, the conflict remains open where one side does not quote enough of the operative text to support a balanced decision. A fresh bilingual reading particularly questions assigning s. 122.63(2)'s age/count and 85% constraints to the Minister alone.
-- **Other contestable fields (15):** `ITA-122.6-EI.overrides`; `ITA-122.61-1-Q-MID-1/2/3/4.defLinks`; `ITA-122.61-1-Q-HIGH-1/2/3/4.defLinks`; `ITA-122.61-1.2-LOW/HIGH.defLinks`; `ITA-122.61-6.formula/overrides`; and `ITA-122.62-5B/6B.defLinks`. The prior reports disagree on these fields and lack sufficiently balanced quoted evidence to resolve all of them under the required adjudication rule. Each is retained as contestable in the raw record.
+- **Other contestable fields (16):** `ITA-122.6-AI.defLinks`; `ITA-122.6-EI.overrides`; `ITA-122.61-1-Q-MID-1/2/3/4.defLinks`; `ITA-122.61-1-Q-HIGH-1/2/3/4.defLinks`; `ITA-122.61-1.2-LOW/HIGH.defLinks`; `ITA-122.61-6.formula/overrides`; and `ITA-122.62-5B/6B.defLinks`. The prior reports disagree on these fields and lack sufficiently balanced quoted evidence to resolve all of them under the required adjudication rule. Each is retained as contestable in the raw record.
 
 ## Bilingual reading and escalations
 
-Both texts were checked for every rule. The only unresolved shared-meaning question is s. 122.6(e)(ii): English names a “temporary resident within the meaning of” IRPA, while French adds “ou titulaire d’un permis de séjour temporaire.” Whether the additional French category is already included by the English IRPA reference requires IRPA text outside this packet. The divergence is recorded and escalated; no shared meaning is asserted. Five other divergence points from the earlier cross-family report were reviewed against their quoted text and treated as having a shared narrower/plain meaning (s. 252(1), s. 257, s. 122.61(3), (5), and (7)).
+Both texts were checked for every rule. The only unresolved shared-meaning question is s. 122.6(e)(ii): English names a “temporary resident within the meaning of” IRPA, while French adds “ou titulaire d’un permis de séjour temporaire.” Whether the additional French category is already included by the English IRPA reference requires IRPA text outside this packet. The divergence is recorded and escalated; no shared meaning is asserted. Five other divergence points from the cross-family report were reviewed against their quoted text and treated as having a shared narrower/plain meaning (s. 252(1), s. 257, s. 122.61(3), (5), and (7)). The earlier Gemini/Claude disagreement on s. 122.61(6) was adjudicated as agreement on the same historical F reference; the French text supplies added specificity.
 
 The requested `gpt-6.2-sol` advisor was unavailable in this account. Fresh isolated GPT-6 Luna readers reviewed ss. 122.6–122.61 and ss. 122.62–122.64 using only the draft rules, official EN/FR text, and `docs/rule-shape.md`; a further isolated reading addressed the s. 257, actor, death-deeming, and bankruptcy-link questions.
 
@@ -39,7 +39,7 @@ Patterns **1–93** in `docs/error-patterns.md` were screened. Structural patter
 
 ## Prior-run disagreements
 
-The two previous full-block reports disagree on the 17 contestable fields listed above and the two s. 257 formula fields. The s. 257 formula disagreements are resolved as wrong based on the quoted local formula plus s. 257 nil-floor text. The bilingual temporary-resident issue remains escalated. Other disputed fields are left contestable rather than selecting a side without balanced quoted bases. Detailed field records, anchors, and the disagreement list are in the [raw verdict JSON](openai-codex-gpt-6-luna-2026-12-15.json).
+The three prior full-block reports disagree on the 18 contestable fields listed above and the two s. 257 formula fields. The s. 257 formula disagreements are resolved as wrong based on the quoted local formula plus s. 257 nil-floor text. The bilingual temporary-resident issue remains escalated. Other disputed fields are left contestable rather than selecting a side without balanced quoted bases. Detailed field records, anchors, and the disagreement list are in the [raw verdict JSON](openai-codex-gpt-6-luna-2026-12-15.json).
 
 ## Not checked and gaps
 
