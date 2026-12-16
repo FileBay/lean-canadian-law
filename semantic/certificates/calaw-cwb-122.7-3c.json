@@ -85,7 +85,7 @@
   "freshness_inputs": {
     "source_sha256": "229247b49f8a8d3e46b8bd24e199bc5e27f52c273e95c135aebbb0324bff67b8",
     "interpretation_sha256": "ae6b68ab42f1bba524e9ad661ad4a4b022cf6d6cf66161cd7733a15dc6f2988a",
-    "declaration_fingerprint": "adf96ed2186bb7e99d4eca71e60d4f21e377057eaa769cd977b8598dfefdc147",
+    "declaration_fingerprint": "20a46cab14fb6ba2b29c72821c8cee0385f0a924f77fc5967a6b161d61433d03",
     "toolchain": "leanprover/lean4:v4.23.0",
     "binding_sha256": "3e6e21d6893872c0b8f26180a9f623fc310a716b46d675ba5020825ed5ce1e2e"
   },
@@ -161,5 +161,5 @@
     "dependencies": [],
     "expected_scope": "Disability supplement arithmetic under D(c), using the 7.5 percent household phase-out. Also verifies the literal branch predicate on supplied qualification facts."
   },
-  "envelope_id": "81b518f541f8168f63fa67a352869d9fe512fb01e4b0e67b47787e392db29ec2"
+  "envelope_id": "298ef98ebaa2d71e17bcc4f09dbdf18508522b372903a526e0b52025a81eeced"
 }

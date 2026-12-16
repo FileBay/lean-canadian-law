@@ -52,6 +52,10 @@ class MigrationTests(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "invalid source span"):
             v2.resolve(self.semantic, self.revision)
 
+    def test_incomplete_checker_package(self):
+        with self.assertRaisesRegex(ValueError, "missing Semantica binding schema"):
+            v2.check_schema(self.project)
+
     def test_reject_stale_workspace(self):
         v2.check_inputs(self.project)
         self.manifest.write_text("[]")

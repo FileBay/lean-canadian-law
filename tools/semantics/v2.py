@@ -1,6 +1,7 @@
 """Prepare a closed Lake workspace and replay the complete Semantica v2 inventory."""
 import argparse
 import hashlib
+from importlib.resources import files
 import json
 from pathlib import Path
 import re
@@ -104,9 +105,18 @@ def check_inputs(project):
                     raise ValueError(f"{name}: stale workspace, prepare a clean project")
 
 
+def check_schema(package):
+    # A source checkout links this file into schemas/ outside the package.
+    # A partial archive can import successfully but fingerprint a different checker.
+    schema = package.joinpath("binding.schema.json")
+    if not schema.is_file():
+        raise ValueError("missing Semantica binding schema, install the complete pinned package")
+
+
 def replay(project, regenerate):
     from semantica.api import SemanticProject
 
+    check_schema(files("semantica"))
     check_inputs(project)
     expected = {sid + ".json" for sid in REQUIRED}
     issued = project / "semantic/certificates"
@@ -117,8 +127,12 @@ def replay(project, regenerate):
     workspace = SemanticProject.open(project)
     for name in sorted(expected):
         envelope = read(issued / name)
-        if not regenerate and envelope != read(committed / name):
-            raise ValueError(f"{name}: committed evidence differs from fresh verification")
+        if not regenerate:
+            stored = read(committed / name)
+            if envelope != stored:
+                changed = [key for key in sorted(set(stored) | set(envelope))
+                           if stored.get(key) != envelope.get(key)]
+                raise ValueError(f"{name}: fresh verification differs in {changed}")
         if (envelope["binding_id"] + ".json" != name or envelope["state"] != "VERIFIED"
                 or envelope["schema"] != "semantica-certificate-envelope/2"
                 or envelope["proof"]["protocol"] != "semantica-leanproof/2"

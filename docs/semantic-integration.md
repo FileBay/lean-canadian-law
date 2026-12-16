@@ -58,6 +58,11 @@ rule modules used by these proofs. It contains no stored certificates at
 preparation. This keeps unrelated rule additions and local tooling out of
 the fingerprint while retaining the actual checked import closure.
 
+Install Semantica from the complete pinned revision. The package contains
+a linked binding schema whose target lives in the repository's schemas
+directory. Copying the Python directory alone omits that input and changes
+the checker fingerprint. The replay step rejects incomplete packages.
+
 Run verification against **that project**. A different project, even one
 with the same theorem name, does not have the same proof fingerprint.
 The replay command checks that the prepared inputs still match the checkout.
