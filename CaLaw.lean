@@ -117,6 +117,7 @@ import CaLaw.Rules.SentencingProcedureCommencement
 import CaLaw.Rules.SentencingProcedureCommencementProperties
 import CaLaw.Rules.SentencingImpactStatements
 import CaLaw.Rules.SentencingHearings
+import CaLaw.Rules.SentencingProofOrders
 import CaLaw.Rules.OasPensionEligibilityAmount
 import CaLaw.Rules.OasPensionEligibilityAmountProperties
 import CaLaw.Rules.EtaRebates
