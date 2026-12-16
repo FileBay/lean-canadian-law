@@ -6341,8 +6341,8 @@
           ]
         },
         {
-          "layer": "cross-family-judge",
-          "who": "independent cross-family lawyer agent (OpenAI Codex)",
+          "layer": "second-reading",
+          "who": "OpenAI Codex, a different family from the drafter (Anthropic Claude); not a blind reading, because the judging packet carried the prior same-family reading aggregate summary, so Steward records this as a second reading rather than a cross-family judgement",
           "date": "2026-12-16",
           "sourceVersion": "Justice Canada laws-lois-xml commit 855cdfc65207a6906c414e09a77d7f93267c5356; Excise Tax Act (E-15), English eng/acts/E-15.xml and French fra/lois/E-15.xml; lims:pit-date and lims:current-date 2026-10-29; SHA-256 EN a7177f17c66f30b37dc47c9bc38f672540840dd3fb86714b90cecaf49c9fbbac; FR 442c23e426c2eba8989870e11078136c0960f623043de1c950cb065cbe192c61",
           "scope": "All 54 rules, all 8 fields per rule (432 fields), English and French; packet with complete EN/FR section texts, per-rule records, definition links and override neighborhoods.",
