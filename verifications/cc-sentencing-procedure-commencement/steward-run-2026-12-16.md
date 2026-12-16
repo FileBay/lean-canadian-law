@@ -22,3 +22,7 @@ The revision made the cruel-and-unusual assessment offender-specific, distinguis
 Both s. 719 expressions produce exact ceilings in days. The four M2 candidates are the nonnegativity floor and monotonicity of each rate. All four are proved for the stated input range in `CaLaw/Rules/SentencingProcedureCommencementProperties.lean`. The generated boundary suite checks four points across the two formulas. Three additional worked kernel cases verify 12 days, 12 days, and 3/2 days respectively. The judicial credit award, any rounding, and the circumstances that justify enhancement are outside the formulas.
 
 English accounting flagged the French-only s. 716 warrant definition. French accounting reports zero flags for that rule, and the generator verifies the exact French quote in the correct provision. The full bilingual comparator scan reports zero flags.
+
+The [boundary discrimination report](boundary-discrimination.json) records four generated cases. Neither expression contains a comparator or threshold node, so comparator flips and threshold shifts have no mutation candidates here.
+
+Steward retains this block in the Layer 4 judgement queue. The complete clean independent bilingual recheck and the recorded limits allow landing before a different model family judges it.
