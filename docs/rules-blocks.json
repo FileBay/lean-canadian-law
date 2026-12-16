@@ -3688,6 +3688,24 @@
     },
     {
       "id": "cc-appeals-supreme-court",
+      "verifications": [
+        {
+          "layer": "second-reading",
+          "who": "independent lawyer agent, OpenAI Codex (GPT-6 Luna), second-reading judge",
+          "date": "2026-12-16",
+          "sourceVersion": "Criminal Code (C-46), Justice Canada laws-lois-xml commit 855cdfc65207a6906c414e09a77d7f93267c5356; point-in-time 2026-07-18/current-to 2026-07-21; EN SHA-256 acfbc183b0281f0e2817193a002a4a1893bb15abf8ebef5e761d3657b794e518; FR SHA-256 b55a7f16c667b5fbe3c6ba37d79570391e8e50f2bdde1f5c5dcf66c91831a679",
+          "scope": "25 of 25 rules; all eight fields per rule (200 field verdicts); bilingual pass; gap calls for case law and incorporated provisions.",
+          "found": "No defects. Golden, counts, accounting, block quote/override/section checks, and lake build CaLaw pass. No disagreements with the prior corrected-slice second reading; both find all 25 rules defensible.",
+          "artifact": "verifications/cc-appeals-supreme-court/openai-codex-gpt-6-luna-2026-12-16.md and verifications/cc-appeals-supreme-court/openai-codex-gpt-6-luna-2026-12-16.json",
+          "notChecked": [
+            "case law",
+            "guidance divergence",
+            "provisions outside the closure",
+            "versions after the pinned date"
+          ],
+          "statementHash": "stmt-e0f39e28 (verify in docs/rules-blocks.json)"
+        }
+      ],
       "title": "Appeals to the Supreme Court",
       "act": "Criminal Code (C-46)",
       "scope": "Part XXI, ss. 691 to 696 (appeals to the Supreme Court of Canada)",
