@@ -21,9 +21,11 @@ consecutive hours), 131 and 132 (how and when reports are sent) are
 encoded in sub-block pcmltfr-msb-vasp-reporting-b.
 
 Named gaps, not a complete list: sections 133 (who is responsible when
-an employee or an authorized person or entity acts), 140 to 143 (receipt
-through an authorized person or entity), 144 (keeping a copy of a
-report), 151 (virtual currency received as compensation for validating a
+an employee or an authorized person or entity acts), 134 (whether the
+cash or virtual currency is received on behalf of a third party), 140 to
+143 (receipt through an authorized person or entity), 144 (keeping a
+copy of a report), 147 to 149 (how, and for how long, records are kept),
+151 (virtual currency received as compensation for validating a
 transaction, or a nominal amount moved solely to validate one), 152
 (Schedule information that cannot be obtained or does not apply) and 153
 (information readily obtainable from other required records).
