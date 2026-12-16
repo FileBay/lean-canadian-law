@@ -21,7 +21,7 @@
     "fieldsJudged": 88,
     "ok": 76,
     "wrong": 4,
-    "missing": 1,
+    "missing": 8,
     "contestable": 0,
     "anchorFailures": 0,
     "bilingual": {
@@ -86,7 +86,13 @@
     },
     "fullBuild": {
       "command": "$LEANLAWBAR_LAKE_SHIM build CaLaw",
-      "status": "queued"
+      "status": "passed",
+      "output": "Build completed successfully (150 jobs). Existing deprecation and linter warnings were reported; no build errors."
+    },
+    "targetedSlice": {
+      "command": "$LEANLAWBAR_LAKE_SHIM env lean CaLaw/Rules/CcSexualOffences.lean",
+      "exit": 0,
+      "output": "Exited cleanly with no output."
     },
     "sorryScan": {
       "command": "grep -R -n -E '\\b(sorry|native_decide)\\b' CaLaw Rules",

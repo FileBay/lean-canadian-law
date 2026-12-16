@@ -39,7 +39,9 @@ Defects by field: statement wrong ×3, kind wrong ×1, conditions missing ×6, o
 - `python3 tools/accounting.py --rules results/cc-sexual-offences-rules.json --xml src-data/laws-lois-xml/eng/acts/C-46.xml`: one flag on s. 274, adjudicated false positive as above.
 - `python3 tools/comparators.py ...`: zero formula rules, not applicable; the block has prose formulas only. Boundary suite is likewise not applicable.
 - The forbidden-token scan found no `sorry` or `native_decide` in `CaLaw/` or `Rules/`.
-- Full `lake build CaLaw` was queued behind LeanLawBar's single build slot at report preparation. Its result and the targeted slice check will be added before this verification PR is opened.
+- `$LEANLAWBAR_LAKE_SHIM build CaLaw`: passed, 150 jobs. Existing deprecation and linter warnings only.
+- `$LEANLAWBAR_LAKE_SHIM env lean CaLaw/Rules/CcSexualOffences.lean`: exited cleanly with no output.
+- `grep -R -n -E '\\b(sorry|native_decide)\\b' CaLaw Rules`: no matches.
 
 ## Against prior runs
 
