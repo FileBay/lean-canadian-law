@@ -2,7 +2,7 @@
 
 - **Reviewer of record:** lawyer agent, Layer 5 adversarial re-reading; OpenAI Codex GPT-6 Luna; 2026-12-15.
 - **Source:** Justice Canada `laws-lois-xml` commit `855cdfc65207a6906c414e09a77d7f93267c5356`; Income Tax Act I-3.3, EN/FR `pit-date` 2026-06-18 and `current-date` 2026-10-29. SHA-256 digests are in the JSON artifact.
-- **Scope:** Pattern-oriented scan of 223 rule records against the 96 numbered entries in `docs/error-patterns.md`; field verdicts for the 11 Pattern 94 override edges below. This is not a complete eight-field review of all 223 rules, and it does not complete the requested provision-by-provision Daoust pass.
+- **Scope:** Pattern-oriented scan of 223 rule records against the 96 numbered entries in `docs/error-patterns.md`; field verdicts for the 11 Pattern 94 override edges below, based on English rule-packet wording. This is not a complete eight-field review of all 223 rules, and it does not complete the requested provision-by-provision Daoust pass.
 
 ## Findings
 
@@ -20,7 +20,9 @@ Pattern 94 applies to 11 `exception` edges. Their words set hypothetical calcula
 - `DIV-129-4-FII` → `111(1)(b)`: “no amount were deducted under paragraph 111(1)(b) in computing its taxable income for the year”
 - `DIV-129-4-FII` → `129(4)`: “this Act were read without reference to paragraph (a) of the definition income or loss in this subsection.”
 
-These are reported as edge-level findings only. No rule files were changed. No new case-law or guidance authority was used.
+These are reported as edge-level findings only. Their French wording was not independently checked in this pass. No rule files were changed. No new case-law or guidance authority was used.
+
+**Corporate and securities intersection:** this block concerns corporate status, shares, amalgamations and winding-ups, which may intersect the CBCA and provincial corporate statutes. This pass did not analyze those instruments or provincial Securities Acts.
 
 ## Mechanical checks
 
@@ -35,6 +37,6 @@ These are reported as edge-level findings only. No rule files were changed. No n
 
 ## Not checked
 
-Case law; guidance divergence; provisions outside the closure; versions after the pinned date; complete field-by-field review of every rule; full provision-by-provision English/French shared-meaning analysis under *R. v. Daoust*.
+French wording for the 11 edge findings; case law; guidance divergence; provisions outside the closure; versions after the pinned date; complete field-by-field review of every rule; full provision-by-provision English/French shared-meaning analysis under *R. v. Daoust*.
 
 This artifact records a bounded adversarial pass. It does not establish that the block is fully re-verified.

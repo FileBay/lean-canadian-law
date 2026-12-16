@@ -1401,7 +1401,7 @@
           "who": "lawyer agent, Layer 5 adversarial re-reading (OpenAI Codex GPT-6 Luna)",
           "date": "2026-12-15",
           "sourceVersion": "Justice Canada laws-lois-xml commit 855cdfc65207a6906c414e09a77d7f93267c5356; Income Tax Act I-3.3, English and French, pit-date 2026-06-18 / current-date 2026-10-29; SHA-256 digests in raw verdict file",
-          "scope": "Pattern-oriented scan across 223 rules and error-patterns 1-96; 11 edge-level verdicts under Pattern 94. Not a complete eight-field re-judgment; full Daoust comparison remains outstanding.",
+          "scope": "Pattern-oriented scan across 223 rules and error-patterns 1-96; 11 edge-level verdicts under Pattern 94, based on English rule-packet wording. Not a complete eight-field re-judgment; full Daoust comparison remains outstanding.",
           "found": "11 wrong exception edges: DIV-248-DRA (1), DIV-89-1-GRIP (1), DIV-89-7 (3), DIV-129-1B (1), DIV-186-1 (2), DIV-129-4-FII (3).",
           "notChecked": [
             "case law",
@@ -1409,7 +1409,8 @@
             "provisions outside the closure",
             "versions after the pinned date",
             "complete field-by-field review of all 223 rules",
-            "full provision-by-provision Daoust shared-meaning comparison"
+            "full provision-by-provision Daoust shared-meaning comparison",
+            "French wording for the 11 edge-level findings"
           ],
           "artifact": "verifications/ita-dividends-integration/openai-codex-gpt-6-luna-2026-12-15.md and .json"
         }

@@ -16,7 +16,7 @@
     },
     "packetPath": "results/ita-dividends-integration-rules.json",
     "targetJurisdiction": "Federal (Canada)",
-    "scope": "Pattern-oriented adversarial scan across 223 rules and the 96 numbered patterns in docs/error-patterns.md; field verdicts recorded for each implicated override edge under Pattern 94. This artifact is not a complete eight-field re-judgment of all 223 rules.",
+    "scope": "Pattern-oriented adversarial scan across 223 rules and the 96 numbered patterns in docs/error-patterns.md; field verdicts recorded for each implicated override edge under Pattern 94, based on English rule-packet wording. This artifact is not a complete eight-field re-judgment of all 223 rules.",
     "priorVerification": "One prior second-reading entry in docs/rules-blocks.json; no earlier verification artifacts present in verifications/ita-dividends-integration/. No pair of prior verifications to adjudicate."
   },
   "verdicts": [
@@ -239,7 +239,7 @@
   },
   "patternReview": {
     "94": "Found 11 hypothetical-reference edges encoded as exception overrides: DIV-248-DRA (1), DIV-89-1-GRIP (1), DIV-89-7 (3), DIV-129-1B (1), DIV-186-1 (2), DIV-129-4-FII (3). Their quoted words describe counterfactual measurements/calculations; the referenced provisions are not altered.",
-    "otherPatterns": "Screened against block structure and rule data. No further candidate was promoted to a verdict in this bounded pass; remaining eight-field review is incomplete."
+    "otherPatterns": "Screened against block structure and rule data. The French basis for Pattern 94 findings was not independently read in this pass. No further candidate was promoted to a verdict; remaining eight-field review is incomplete."
   },
   "disagreementsWithPriorRuns": "No direct field disagreement established. Earlier second-reading run is the only prior verification.",
   "notChecked": [
@@ -248,7 +248,8 @@
     "provisions outside the closure",
     "versions after the pinned date",
     "complete field-by-field review of all 223 rules",
-    "full provision-by-provision Daoust shared-meaning comparison for every rule"
+    "full provision-by-provision Daoust shared-meaning comparison for every rule",
+    "French-language wording for the 11 edge-level findings"
   ],
   "mechanicalChecks": {
     "golden": "GOLDEN CHECK PASSED (committed-only): every committed-file golden expectation reproduced (0 fault(s) moved to the table class, listed above)",
