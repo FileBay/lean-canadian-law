@@ -3387,21 +3387,154 @@
       ]
     },
     {
+      "id": "cc-appeals-indictable-rights",
+      "title": "Indictable offence appeals: rights",
       "act": "Criminal Code (C-46)",
+      "scope": "Part XXI, ss. 673 to 678.1 (definitions, appeal rights, and initial notice of appeal procedure)",
+      "status": "done",
+      "holder": "IntoTheDerk",
+      "claimIssue": 1218,
+      "claimedOn": "2026-12-16",
+      "landedOn": null,
+      "updated": "2026-12-16",
+      "dependsOn": [
+        "pilot-cc",
+        "cc-foundations-general"
+      ],
+      "comparators": "not-applicable",
+      "boundary": "not-applicable",
+      "properties": "not-applicable",
+      "notes": "First child completed under Steward's approved split on parent claim issue #1218; the parent remains open for the six unclaimed siblings. Encoded all eight live sections 673, 674, 675, 676, 676.1, 677, 678 and 678.1. 32 rules (6 definitions: 5 local s. 673 terms and s. 676(2)'s acquittal definition), 5 override edges (3 resolved, 2 marked unencoded), 51 definition links, no formulas, 3 combination theorems, and 3 kernel-checked golden cases. Definition closure estimate: 23 terms (5 encoded locally, 1 reused from cc-foundations-general, 17 named gaps); s. 673 also cites external CDSA s. 16 and Cannabis Act s. 94 and Criminal Code provisions outside this slice. 24 prose conditions on 24 rules are marked debt under Design Plan v2. Blind same-family second reading: 256 fields (117 right, 117 notApplicable, 18 missing, 3 contestable, 1 wrong); 22 corrections by field (actor 2, statement 2, conditions 16, overrides 2) and 2 quote provenance findings, across 16 rules; fix-check resolved all 31 checks (24 original correction/provenance findings plus 7 targeted follow-ups on accounting fixes). EN/FR source snapshot 855cdfc65207a6906c414e09a77d7f93267c5356, LIMS point-in-time 2026-07-18/current-date 2026-07-21. Reviewer of record: agent role independent second-reading agent; model family/version OpenAI Codex, GPT-6 Luna; date 2026-12-16; source version Justice Canada XML, commit 855cdfc65207a6906c414e09a77d7f93267c5356, EN SHA-256 acfbc183b0281f0e2817193a002a4a1893bb15abf8ebef5e761d3657b794e518, FR SHA-256 b55a7f16c667b5fbe3c6ba37d79570391e8e50f2bdde1f5c5dcf66c91831a679; no human sign-off. Statement hash: stmt-e0f39e28, from claim issue 1218.",
+      "statementHash": "stmt-e0f39e28",
+      "verifications": [
+        {
+          "layer": "second-reading",
+          "who": "independent blind second-reading agent, same-family OpenAI Codex GPT-6 Luna; no cross-family credit and no human sign-off",
+          "date": "2026-12-16",
+          "sourceVersion": "Justice Canada Criminal Code (C-46), laws-lois-xml commit 855cdfc65207a6906c414e09a77d7f93267c5356; EN SHA-256 acfbc183b0281f0e2817193a002a4a1893bb15abf8ebef5e761d3657b794e518; FR SHA-256 b55a7f16c667b5fbe3c6ba37d79570391e8e50f2bdde1f5c5dcf66c91831a679; LIMS PIT 2026-07-18, current-date 2026-07-21",
+          "scope": "32 of 32 rules, 256 of 256 fields, EN/FR; raw verdict tallies: 117 right, 117 notApplicable, 18 missing, 3 contestable, 1 wrong",
+          "found": "Before fixes: 22 corrections across 16 rules (actor 2, statement 2, conditions 16, overrides 2), plus 2 quote provenance findings. Focused post-fix check rejudged all 24 findings: 24 resolved, 0 unresolved. A final focused check added 7 accounting-fix follow-ups; all 7 resolved. No cross-family credit.",
+          "artifact": "verifications/cc-appeals-indictable-rights/second-reading-verdicts-2026-12-16.json; verifications/cc-appeals-indictable-rights/fix-check-2026-12-16.json",
+          "notChecked": [
+            "Case law beyond named definition gaps",
+            "Later source versions after pinned current-date 2026-07-21",
+            "Additional proceedings and incorporated law outside the stated closure"
+          ],
+          "bilingual": true
+        },
+        {
+          "layer": "golden",
+          "who": "drafting agent; three provision-text golden cases checked by generated kernel theorems",
+          "date": "2026-12-16",
+          "sourceVersion": "Justice Canada XML 855cdfc65207a6906c414e09a77d7f93267c5356; EN/FR hashes recorded in the block note",
+          "scope": "Three non-formula cases: conviction appeal thresholds; sentence appeal and fixed-by-law exception; seven-day court determination after refusal of leave",
+          "found": "All three theorems pass in the Lean kernel.",
+          "artifact": "CaLaw/Rules/CcAppealsIndictableRights.lean",
+          "notChecked": []
+        }
+      ]
+    },
+    {
+      "id": "cc-appeals-indictable-procedure",
+      "title": "Indictable offence appeals: procedure",
+      "act": "Criminal Code (C-46)",
+      "scope": "Part XXI, ss. 679 to 685 (release pending appeal, procedure, abandonment, and summary determination)",
+      "status": "unclaimed",
+      "holder": null,
       "claimIssue": null,
       "claimedOn": null,
-      "holder": null,
-      "id": "cc-appeals-review",
       "landedOn": null,
-      "notes": "Criminal Code phase. Sub-block of the split of cc-procedure-sentencing approved on claim issue #975.",
-      "scope": "Parts XXI, XXI.1, XXI.2, ss. 673 to 696.87 (appeals and review). Split from cc-procedure-sentencing per Steward's decision on claim issue #975",
-      "status": "unclaimed",
-      "title": "Appeals and review",
-      "updated": "2026-12-13",
-      "verifications": [],
+      "updated": "2026-12-16",
       "dependsOn": [
-        "pilot-cc"
-      ]
+        "pilot-cc",
+        "cc-foundations-general"
+      ],
+      "notes": "Unclaimed remainder child named in Steward's approved split on claim issue #1218; scope follows the recorded split decision."
+    },
+    {
+      "id": "cc-appeals-indictable-powers",
+      "title": "Indictable offence appeals: court powers",
+      "act": "Criminal Code (C-46)",
+      "scope": "Part XXI, ss. 686 to 690 (court of appeal powers and related disposition provisions)",
+      "status": "unclaimed",
+      "holder": null,
+      "claimIssue": null,
+      "claimedOn": null,
+      "landedOn": null,
+      "updated": "2026-12-16",
+      "dependsOn": [
+        "pilot-cc",
+        "cc-foundations-general"
+      ],
+      "notes": "Unclaimed remainder child named in Steward's approved split on claim issue #1218; scope follows the recorded split decision."
+    },
+    {
+      "id": "cc-appeals-supreme-court",
+      "title": "Appeals to the Supreme Court",
+      "act": "Criminal Code (C-46)",
+      "scope": "Part XXI, ss. 691 to 696 (appeals to the Supreme Court of Canada)",
+      "status": "unclaimed",
+      "holder": null,
+      "claimIssue": null,
+      "claimedOn": null,
+      "landedOn": null,
+      "updated": "2026-12-16",
+      "dependsOn": [
+        "pilot-cc",
+        "cc-foundations-general"
+      ],
+      "notes": "Unclaimed remainder child named in Steward's approved split on claim issue #1218; scope follows the recorded split decision."
+    },
+    {
+      "id": "cc-appeals-miscarriages",
+      "title": "Miscarriages of justice review",
+      "act": "Criminal Code (C-46)",
+      "scope": "Part XXI.1, ss. 696.1 to 696.6 (ministerial review of alleged miscarriages of justice)",
+      "status": "unclaimed",
+      "holder": null,
+      "claimIssue": null,
+      "claimedOn": null,
+      "landedOn": null,
+      "updated": "2026-12-16",
+      "dependsOn": [
+        "pilot-cc",
+        "cc-foundations-general"
+      ],
+      "notes": "Unclaimed remainder child named in Steward's approved split on claim issue #1218; scope follows the recorded split decision."
+    },
+    {
+      "id": "cc-appeals-commission-establishment",
+      "title": "Miscarriage of Justice Review Commission: establishment",
+      "act": "Criminal Code (C-46)",
+      "scope": "Part XXI.2, ss. 696.7 to 696.79 (Commission establishment, mandate, and case-review authority)",
+      "status": "unclaimed",
+      "holder": null,
+      "claimIssue": null,
+      "claimedOn": null,
+      "landedOn": null,
+      "updated": "2026-12-16",
+      "dependsOn": [
+        "pilot-cc",
+        "cc-foundations-general"
+      ],
+      "notes": "Unclaimed remainder child named in Steward's approved split on claim issue #1218; scope follows the recorded split decision. Assess commencement of S.C. 2024, c. 33, s. 3 and transitional provisions before encoding Commission case-review authority."
+    },
+    {
+      "id": "cc-appeals-commission-operations",
+      "title": "Miscarriage of Justice Review Commission: operations",
+      "act": "Criminal Code (C-46)",
+      "scope": "Part XXI.2, ss. 696.8 to 696.87 (Commission operations and related procedures)",
+      "status": "unclaimed",
+      "holder": null,
+      "claimIssue": null,
+      "claimedOn": null,
+      "landedOn": null,
+      "updated": "2026-12-16",
+      "dependsOn": [
+        "pilot-cc",
+        "cc-foundations-general"
+      ],
+      "notes": "Unclaimed remainder child named in Steward's approved split on claim issue #1218; scope follows the recorded split decision."
     },
     {
       "act": "Criminal Code (C-46)",
