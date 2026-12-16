@@ -5,6 +5,7 @@
 # Lean Canadian Law
 
 [![lean](https://github.com/richardsondx/lean-canadian-law/actions/workflows/lean.yml/badge.svg)](https://github.com/richardsondx/lean-canadian-law/actions/workflows/lean.yml)
+[![semantic-checks](https://github.com/richardsondx/lean-canadian-law/actions/workflows/semantic-checks.yml/badge.svg)](https://github.com/richardsondx/lean-canadian-law/actions/workflows/semantic-checks.yml)
 
 **Contribute or sponsor:** [law.nshipyard.com](https://law.nshipyard.com) is the public site for this project: the claim desk, the leaderboard, and the sponsor tiers.
 
@@ -22,6 +23,13 @@ States. Method credit: their writeup,
 [Formally detecting logical errors in US law](https://lexifina.com/blog/logical-errors-in-us-law),
 and their repo, [lexifina/lean-us-law](https://github.com/lexifina/lean-us-law).
 This repo is independent work from the Canadian official sources.
+
+## Semantic coverage
+
+The [federal coverage report](semantic/coverage.md) counts encoded rules
+with a proof by Act and block. It tracks how many instruments have any
+encoding separately. [Add a verification](semantic/README.md) or see the
+[latest CI reports](https://github.com/richardsondx/lean-canadian-law/actions/workflows/semantic-checks.yml?query=branch%3Amain).
 
 ## What was formalized
 
@@ -187,7 +195,7 @@ Executable checks found:
   (3 instruments, each in both languages; one, the New
   Nuclear Projects Act's section 15.1, is a real duplicate in
   the source itself: two distinct sections carry the number)
-- English/French structural divergence rows: 13
+- English/French structural candidates for review: 7. Another 6 [historical differences](results/historical-differences.csv) concern repealed H-5.8. See the [correction and source history](docs/law-events.json).
   - section present in English only: 8
   - section present in French only: 2
   - schedule numbering differs between the versions: 1
