@@ -5049,6 +5049,21 @@
             "provisions outside the closure",
             "versions after the pinned date (lims:pit-date 2026-10-29)"
           ]
+        },
+        {
+          "layer": "cross-family-judge",
+          "who": "independent cross-family lawyer agent, OpenAI Codex",
+          "date": "2026-12-15",
+          "sourceVersion": "Excise Tax Act (E-15), Justice Canada laws-lois-xml commit 855cdfc65207a6906c414e09a77d7f93267c5356; English E-15.xml SHA-256 a7177f17c66f30b37dc47c9bc38f672540840dd3fb86714b90cecaf49c9fbbac; French E-15.xml SHA-256 442c23e426c2eba8989870e11078136c0960f623043de1c950cb065cbe192c61; lims:pit-date 2026-10-29, lims:current-date 2026-10-29",
+          "scope": "28/28 rules; 224/224 fields (kind, actor, statement, conditions, amounts, formula, overrides, defLinks); EN/FR shared-meaning pass on all rules; statement hash stmt-4f0fd5bf",
+          "found": "15 non-ok field verdicts: kind contestable 4; actor contestable 1 and wrong 1; conditions missing 2 and contestable 2; amounts missing 1; overrides missing 1; defLinks missing 3; no statement/formula defects. Bilingual: 22 agree, 6 diverge-shared-meaning, 0 unresolved bilingual escalations. One s.214 kind/actor question remains contestable after a fresh isolated same-runner reading. Against the prior Google Gemini 4 Neon run, one field-class disagreement: IMP-214-1.actor is contestable here vs wrong there; both find the actor incomplete. Other prior non-ok verdicts and bilingual calls reproduced. Source application gap: application enactments, commencement, savings and transitions were not checked; conclusions limited to pinned text.",
+          "artifact": "verifications/eta-import-goods/openai-codex-2026-12-15.md; raw verdicts verifications/eta-import-goods/openai-codex-2026-12-15.json; source packets verifications/eta-import-goods/openai-codex-2026-12-15-packets.json",
+          "notChecked": [
+            "case law",
+            "guidance divergence",
+            "provisions outside the closure",
+            "versions after the pinned date"
+          ]
         }
       ]
     },
