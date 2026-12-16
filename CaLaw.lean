@@ -166,3 +166,4 @@ import CaLaw.Rules.EtaAdminCollectionCore
 import CaLaw.Rules.EtaAdminObjectionsAppeals
 import CaLaw.Rules.CcAppealsIndictableRights
 import CaLaw.Rules.AlternativeMeasuresB
+import CaLaw.Rules.EtaAdminRecordsInspections
