@@ -13,7 +13,8 @@ concurrency:
 on:
   push:
     paths:
-      - "vendor/LawLib/**"
+      - "vendor/**"
+      - "tests/test_semantic_labour.py"
       - "CaLaw/Rules/**"
       - "CaLaw/Rules.lean"
       - "CaLawSemantics.lean"
