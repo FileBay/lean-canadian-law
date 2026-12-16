@@ -1,3 +1,4 @@
+import CaLaw.Semantics.Bindings
 import CaLaw.Semantics.Adapters
 
 /-!
