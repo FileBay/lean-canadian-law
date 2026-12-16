@@ -3,9 +3,9 @@
     "protocol": "semantica-binding/1",
     "semantic_id": "calaw-cwb-122.7-2-single-arithmetic",
     "project_id": "lean-canadian-law",
-    "project_revision": "ac31ac8",
-    "lean_module": "CaLaw.Semantics.Tax",
-    "declaration": "benefit2Single",
+    "project_revision": "calaw-semantics-v2",
+    "lean_module": "CaLaw.Semantics.Bindings",
+    "declaration": "CaLaw.Semantics.Bindings.Single.evaluate",
     "sources": [
       {
         "source_id": "laws-lois-xml:I-3.3:122.7(2)",
@@ -26,20 +26,13 @@
       "working income": "wi",
       "adjusted net income": "ani"
     },
-    "domain": {
-      "wi": "dollars, >= 0 in the probe grid",
-      "ani": "dollars, >= 0 in the probe grid"
-    },
-    "assumptions": [
-      "Input completeness: wi and ani are supplied. env4 completeness for the encoded formula is proved in CaLaw.Semantics.Tax (env4_complete_for_single), so the missing-variable-is-zero convention of lookupAmount is not relied on.",
-      "Amounts are read as exact rationals only under the adapter restriction den > 0 (CaLaw.Semantics.Amounts). All amounts in this formula satisfy it.",
-      "The spouse variables wiS and aniS are bound to zero by env4 itself; the single-branch formula does not read them. The branch is defined by having neither an eligible spouse nor an eligible dependant."
-    ],
+    "domain": {},
+    "assumptions": [],
     "adapter_id": "calaw-amount-expr-adapter",
     "adapter": {
       "adapter_id": "calaw-amount-expr-adapter",
-      "target_declaration": "benefit2Single",
-      "encode_declaration": "CaLaw.Semantics.cwbSingleReference",
+      "target_declaration": "CaLaw.Semantics.Bindings.Single.evaluate",
+      "encode_declaration": "CaLaw.Semantics.Bindings.Single.reference",
       "preserves": [
         "exact rational value of the s. 122.7(2) single-branch deemed-payment formula, compared by amountEq (cross-multiplication)"
       ],
@@ -51,23 +44,21 @@
         "unit metadata (dollars carried by variable names only)"
       ],
       "restriction": "wi and ani supplied (complete environment, proved); amounts well-formed (den > 0) for the rational reading",
-      "binder": "wi ani : CaLaw.Rules.Amount",
-      "preserved_proposition": "(benefit2Single wi ani = CaLaw.Semantics.cwbSingleReference wi ani)",
-      "proof_theorem": "CaLaw.Semantics.benefit2Single_eq_reference"
+      "binder": "x : CaLaw.Semantics.Bindings.Single.Input",
+      "preserved_proposition": "CaLaw.Semantics.Bindings.Single.evaluate x = CaLaw.Semantics.Bindings.Single.reference x",
+      "proof_theorem": "CaLaw.Semantics.Bindings.Single.correct"
     },
     "route": "B",
-    "dependencies": [
-      "interp-ita-122.7-2-single-v1"
-    ],
-    "expected_scope": "Arithmetic correspondence of benefit2Single to the independent s. 122.7(2) single-branch reference formula, for all Amount inputs. Nothing else: not eligibility, not s. 122.7(5), not the family branch, not the disability supplement."
+    "dependencies": [],
+    "expected_scope": "Arithmetic correspondence of benefit2Single to the independent s. 122.7(2) single-branch reference formula, for Amount inputs with positive denominators. Nothing else: not eligibility, not s. 122.7(5), not the family branch, not the disability supplement."
   },
   {
     "protocol": "semantica-binding/1",
     "semantic_id": "calaw-oas-7-3-floor",
     "project_id": "lean-canadian-law",
-    "project_revision": "6d5088d",
-    "lean_module": "CaLaw.Semantics.Benefits",
-    "declaration": "fullPensionRatchet",
+    "project_revision": "calaw-semantics-v2",
+    "lean_module": "CaLaw.Semantics.Bindings",
+    "declaration": "CaLaw.Semantics.Bindings.Floor.evaluate",
     "sources": [
       {
         "source_id": "laws-lois-xml:O-9:7",
@@ -88,18 +79,13 @@
       "indexed amount under s. 7(2)": "indexed",
       "amount for the preceding three-month period": "previous"
     },
-    "domain": {
-      "indexed": "dollars, >= 0 in the probe grid",
-      "previous": "dollars, >= 0 in the probe grid"
-    },
-    "assumptions": [
-      "indexed is an input computed under s. 7(2); the CPI ratio and regulation-prescribed manner are not formalized."
-    ],
+    "domain": {},
+    "assumptions": [],
     "adapter_id": "calaw-amount-expr-adapter",
     "adapter": {
       "adapter_id": "calaw-amount-expr-adapter",
-      "target_declaration": "fullPensionRatchet",
-      "encode_declaration": "CaLaw.Semantics.oasFloorReference",
+      "target_declaration": "CaLaw.Semantics.Bindings.Floor.evaluate",
+      "encode_declaration": "CaLaw.Semantics.Bindings.Floor.reference",
       "preserves": [
         "exact rational value of the s. 7(3) no-decrease floor (the greater of the indexed amount and the previous amount), compared by amountEq (cross-multiplication)"
       ],
@@ -110,23 +96,21 @@
         "unit metadata (dollars carried by variable names only)"
       ],
       "restriction": "indexed and previous supplied (complete environment: the evaluator binds both variables the encoded formula reads, so lookupAmount's missing-variable-is-zero branch is never used); amounts well-formed (den > 0) for the rational reading",
-      "binder": "indexed previous : CaLaw.Rules.Amount",
-      "preserved_proposition": "(CaLaw.Rules.OasPensionEligibilityAmount.fullPensionRatchet indexed previous = CaLaw.Semantics.oasFloorReference indexed previous)",
-      "proof_theorem": "CaLaw.Semantics.fullPensionRatchet_eq_reference"
+      "binder": "x : CaLaw.Semantics.Bindings.Floor.Input",
+      "preserved_proposition": "CaLaw.Semantics.Bindings.Floor.evaluate x = CaLaw.Semantics.Bindings.Floor.reference x",
+      "proof_theorem": "CaLaw.Semantics.Bindings.Floor.correct"
     },
     "route": "B",
-    "dependencies": [
-      "interp-oas-7-v1"
-    ],
-    "expected_scope": "Arithmetic correspondence of fullPensionRatchet (the evaluator of the encoded s. 7(3) rule, rule_OASP_7_3) to the independent s. 7(3) floor reference max(indexed, previous), for all Amount inputs. Nothing else: not the s. 7(2) CPI computation, not s. 7(4), not s. 7(5), not eligibility."
+    "dependencies": [],
+    "expected_scope": "Arithmetic correspondence of fullPensionRatchet (the evaluator of the encoded s. 7(3) rule, rule_OASP_7_3) to the independent s. 7(3) floor reference max(indexed, previous), for Amount inputs with positive denominators. Nothing else: not the s. 7(2) CPI computation, not s. 7(4), not s. 7(5), not eligibility."
   },
   {
     "protocol": "semantica-binding/1",
     "semantic_id": "calaw-cc-222-1-homicide",
     "project_id": "lean-canadian-law",
-    "project_revision": "ac31ac8",
-    "lean_module": "CaLaw.Rules.HomicideCausation",
-    "declaration": "CaLaw.Rules.HomicideCausation.rule_CC_222_1",
+    "project_revision": "calaw-semantics-v2",
+    "lean_module": "CaLaw.Semantics.Criminal",
+    "declaration": "CaLaw.Rules.evalRuleHomicideCond",
     "sources": [
       {
         "source_id": "laws-lois-xml:C-46:222",
@@ -141,29 +125,1838 @@
         "language": "fr"
       }
     ],
-    "interpretation_bundle_id": "interp-cc-222-v1",
+    "interpretation_bundle_id": "interp-cc-222-v2",
     "reference_representation": {
-      "binder": "f : CaLaw.Semantics.DeclaredCausationFacts",
-      "proposition": "CaLaw.Semantics.homicideDeclared f = true",
-      "target": "CaLaw.Rules.HomicideCausation.rule_CC_222_1 f",
+      "binder": "c : CaLaw.Rules.HomicideCase",
+      "proposition": "CaLaw.Semantics.homicideDeclared (CaLaw.Semantics.declaredFacts c) = true",
+      "target": "CaLaw.Rules.evalRuleHomicideCond CaLaw.Rules.HomicideCausation.rule_CC_222_1 c = true",
       "relation": "iff"
     },
     "variable_mapping": {
-      "causes the death of a human being": "causesDeathOfHumanBeing (declared, opaque)"
+      "causesDeathOfHumanBeing": "c.facts.contains .causesDeathOfHumanBeing"
     },
-    "domain": {
-      "causesDeathOfHumanBeing": "declared Bool fact"
-    },
-    "assumptions": [
-      "The causation fact is declared and opaque; no causation test is formalized."
-    ],
+    "domain": {},
+    "assumptions": [],
     "adapter_id": null,
     "adapter": null,
-    "native_theorem": "CaLaw.Rules.HomicideCausation.interpretation_equivalent",
+    "native_theorem": "CaLaw.Semantics.homicide_iff",
     "route": "C",
-    "dependencies": [
-      "interp-cc-222-v1"
+    "dependencies": [],
+    "expected_scope": "Raw s. 222(1) before overrides for every fact list."
+  },
+  {
+    "protocol": "semantica-binding/1",
+    "semantic_id": "calaw-cc-222-causation",
+    "project_id": "lean-canadian-law",
+    "project_revision": "calaw-semantics-v2",
+    "lean_module": "CaLaw.Semantics.Bindings",
+    "declaration": "CaLaw.Semantics.Bindings.findingsResult",
+    "sources": [
+      {
+        "source_id": "laws-lois-xml:C-46:222",
+        "revision": "855cdfc",
+        "sha256": "daa9e7cbd1d47c1ef16162ea0873399f82d328772124a95148a7c647ba6867a6",
+        "language": "en"
+      },
+      {
+        "source_id": "laws-lois-xml:C-46:222",
+        "revision": "855cdfc",
+        "sha256": "7043c5e944e82d937f74941e05a1c5d6b0897ca09b84293a53ceee5dd5b0ff5c",
+        "language": "fr"
+      }
     ],
-    "expected_scope": "UNBOUND in this pilot: the named module and declaration do not exist in this repository at ac31ac8. Only the interpretation-level EN/FR agreement and the unresolved dependency record are delivered."
+    "interpretation_bundle_id": "interp-cc-222-v2",
+    "reference_representation": {
+      "binder": "f : CaLaw.Semantics.CausalFindings",
+      "proposition": "CaLaw.Semantics.causalReference f",
+      "target": "CaLaw.Semantics.Bindings.findingsResult f = true",
+      "relation": "iff"
+    },
+    "variable_mapping": {
+      "directly or indirectly": "directContribution or indirectContribution",
+      "death": "humanDied",
+      "but for": "negate wouldHaveDiedWhenTheyDidWithoutConduct",
+      "legal causation": "significantContributionAtDeath"
+    },
+    "domain": {},
+    "assumptions": [],
+    "adapter_id": null,
+    "adapter": null,
+    "native_theorem": "CaLaw.Semantics.Bindings.findingsResult_iff",
+    "route": "C",
+    "dependencies": [],
+    "expected_scope": "Ordinary but-for and significant contribution findings under Nette and Maybin, before overrides."
+  },
+  {
+    "protocol": "semantica-binding/1",
+    "semantic_id": "calaw-cc-222-5-pathways",
+    "project_id": "lean-canadian-law",
+    "project_revision": "calaw-semantics-v2",
+    "lean_module": "CaLaw.Semantics.Criminal",
+    "declaration": "CaLaw.Rules.evalRuleHomicideCond",
+    "sources": [
+      {
+        "source_id": "laws-lois-xml:C-46:222",
+        "revision": "855cdfc",
+        "sha256": "daa9e7cbd1d47c1ef16162ea0873399f82d328772124a95148a7c647ba6867a6",
+        "language": "en"
+      },
+      {
+        "source_id": "laws-lois-xml:C-46:222",
+        "revision": "855cdfc",
+        "sha256": "7043c5e944e82d937f74941e05a1c5d6b0897ca09b84293a53ceee5dd5b0ff5c",
+        "language": "fr"
+      }
+    ],
+    "interpretation_bundle_id": "interp-cc-222-v2",
+    "reference_representation": {
+      "binder": "c : CaLaw.Rules.HomicideCase",
+      "proposition": "CaLaw.Semantics.culpableReference c",
+      "target": "CaLaw.Rules.evalRuleHomicideCond CaLaw.Rules.HomicideCausation.rule_CC_222_5 c = true",
+      "relation": "iff"
+    },
+    "variable_mapping": {
+      "a": "byUnlawfulAct",
+      "b": "byCriminalNegligence",
+      "c": "byThreatsFearOrDeceptionCausingSelfAct",
+      "d": "byWilfullyFrightening and victimIsChildOrSickPerson"
+    },
+    "domain": {},
+    "assumptions": [],
+    "adapter_id": null,
+    "adapter": null,
+    "native_theorem": "CaLaw.Semantics.pathways_iff",
+    "route": "C",
+    "dependencies": [],
+    "expected_scope": "All four s. 222(5) alternatives before exceptions."
+  },
+  {
+    "protocol": "semantica-binding/1",
+    "semantic_id": "calaw-cc-222-outcome",
+    "project_id": "lean-canadian-law",
+    "project_revision": "calaw-semantics-v2",
+    "lean_module": "CaLaw.Semantics.Bindings",
+    "declaration": "CaLaw.Semantics.Bindings.outcomeMatches",
+    "sources": [
+      {
+        "source_id": "laws-lois-xml:C-46:222",
+        "revision": "855cdfc",
+        "sha256": "daa9e7cbd1d47c1ef16162ea0873399f82d328772124a95148a7c647ba6867a6",
+        "language": "en"
+      },
+      {
+        "source_id": "laws-lois-xml:C-46:222",
+        "revision": "855cdfc",
+        "sha256": "7043c5e944e82d937f74941e05a1c5d6b0897ca09b84293a53ceee5dd5b0ff5c",
+        "language": "fr"
+      }
+    ],
+    "interpretation_bundle_id": "interp-cc-222-v2",
+    "reference_representation": {
+      "binder": "q : CaLaw.Semantics.SectionCase × CaLaw.Semantics.Outcome",
+      "proposition": "CaLaw.Semantics.outcomeReference q.1 = q.2",
+      "target": "CaLaw.Semantics.Bindings.outcomeMatches q",
+      "relation": "iff"
+    },
+    "variable_mapping": {
+      "by reason only": "no otherBasis",
+      "false evidence / faux témoignages": "reading and evidence",
+      "conviction and death by sentence": "procuredConvictionAndDeathBySentence",
+      "classification": "possibleKinds"
+    },
+    "domain": {},
+    "assumptions": [],
+    "adapter_id": null,
+    "adapter": null,
+    "native_theorem": "CaLaw.Semantics.Bindings.outcomeMatches_iff",
+    "route": "C",
+    "dependencies": [],
+    "expected_scope": "Section 222(6) overrides (1) and (5) under both readings, with (4) possible categories."
+  },
+  {
+    "protocol": "semantica-binding/1",
+    "semantic_id": "calaw-cwb-122.7-2-family-arithmetic",
+    "project_id": "lean-canadian-law",
+    "project_revision": "calaw-semantics-v2",
+    "lean_module": "CaLaw.Semantics.Bindings",
+    "declaration": "CaLaw.Semantics.Bindings.Family.evaluate",
+    "sources": [
+      {
+        "source_id": "laws-lois-xml:I-3.3:122.7(2)",
+        "revision": "855cdfc",
+        "sha256": "741b619c5732106ca92262d5064ccb7caf8797a4e0b5e357e872001c00e7940b",
+        "language": "en"
+      },
+      {
+        "source_id": "laws-lois-xml:I-3.3:122.7(2)",
+        "revision": "855cdfc",
+        "sha256": "f4555d705685ba13f31938d964a1323fce5dfd60c8daaf9ad683db6e279437d7",
+        "language": "fr"
+      }
+    ],
+    "interpretation_bundle_id": "interp-cwb-122.7-2-family-arithmetic-v1",
+    "reference_representation": "max(0, min(2403, 27/100 * max(0, wi + wiS - 3000)) - 15/100 * max(0, ani + aniS - 26177))",
+    "variable_mapping": {
+      "working income": "wi",
+      "spouse working income": "wiS",
+      "adjusted net income": "ani",
+      "spouse adjusted net income": "aniS"
+    },
+    "domain": {},
+    "assumptions": [],
+    "adapter_id": "calaw-amount-expr-adapter",
+    "adapter": {
+      "adapter_id": "calaw-amount-expr-adapter",
+      "target_declaration": "CaLaw.Semantics.Bindings.Family.evaluate",
+      "encode_declaration": "CaLaw.Semantics.Bindings.Family.reference",
+      "preserves": [
+        "Family arithmetic under A(b) and B(b), with both household totals and a zero floor."
+      ],
+      "omits": [
+        "Eligibility, filing and claimant selection under (5)",
+        "Deriving incomes under (1.3), disability supplement and annual adjustments"
+      ],
+      "restriction": "All inputs supplied with positive denominators.",
+      "binder": "x : CaLaw.Semantics.Bindings.Family.Input",
+      "preserved_proposition": "CaLaw.Semantics.Bindings.Family.evaluate x = CaLaw.Semantics.Bindings.Family.reference x",
+      "proof_theorem": "CaLaw.Semantics.Bindings.Family.correct"
+    },
+    "route": "B",
+    "dependencies": [],
+    "expected_scope": "Family arithmetic under A(b) and B(b), with both household totals and a zero floor."
+  },
+  {
+    "protocol": "semantica-binding/1",
+    "semantic_id": "calaw-oas-7-2-indexation-floor",
+    "project_id": "lean-canadian-law",
+    "project_revision": "calaw-semantics-v2",
+    "lean_module": "CaLaw.Semantics.Bindings",
+    "declaration": "CaLaw.Semantics.Bindings.Pension.evaluate",
+    "sources": [
+      {
+        "source_id": "laws-lois-xml:O-9:7",
+        "revision": "855cdfc",
+        "sha256": "d93589315898c29154b2e522db2d2f7900281c55a8399aff77206282fd0eb411",
+        "language": "en"
+      },
+      {
+        "source_id": "laws-lois-xml:O-9:7",
+        "revision": "855cdfc",
+        "sha256": "a84f801a89a378107bcc986f1126d470c452288fe3368bc546620efd4dfc227b",
+        "language": "fr"
+      }
+    ],
+    "interpretation_bundle_id": "interp-oas-7-2-indexation-floor-v1",
+    "reference_representation": "(previous * ratio, max(previous * ratio, previous))",
+    "variable_mapping": {
+      "previous monthly pension": "previous",
+      "first over second adjustment quarter CPI": "ratio"
+    },
+    "domain": {},
+    "assumptions": [],
+    "adapter_id": "calaw-amount-expr-adapter",
+    "adapter": {
+      "adapter_id": "calaw-amount-expr-adapter",
+      "target_declaration": "CaLaw.Semantics.Bindings.Pension.evaluate",
+      "encode_declaration": "CaLaw.Semantics.Bindings.Pension.reference",
+      "preserves": [
+        "Section 7(2) indexed amount and section 7(3) protected amount as an ordered pair."
+      ],
+      "omits": [
+        "Regulatory rounding and CPI construction",
+        "Baseline after decreases under (4) and age adjustment under (5)"
+      ],
+      "restriction": "All inputs supplied with positive denominators.",
+      "binder": "x : CaLaw.Semantics.Bindings.Pension.Input",
+      "preserved_proposition": "CaLaw.Semantics.Bindings.Pension.evaluate x = CaLaw.Semantics.Bindings.Pension.reference x",
+      "proof_theorem": "CaLaw.Semantics.Bindings.Pension.correct"
+    },
+    "route": "B",
+    "dependencies": [],
+    "expected_scope": "Section 7(2) indexed amount and section 7(3) protected amount as an ordered pair."
+  },
+  {
+    "protocol": "semantica-binding/1",
+    "semantic_id": "calaw-cc-222-6-changes",
+    "project_id": "lean-canadian-law",
+    "project_revision": "calaw-semantics-v2",
+    "lean_module": "CaLaw.Semantics.Bindings",
+    "declaration": "CaLaw.Semantics.Bindings.changesMatch",
+    "sources": [
+      {
+        "source_id": "laws-lois-xml:C-46:222",
+        "revision": "855cdfc",
+        "sha256": "daa9e7cbd1d47c1ef16162ea0873399f82d328772124a95148a7c647ba6867a6",
+        "language": "en"
+      },
+      {
+        "source_id": "laws-lois-xml:C-46:222",
+        "revision": "855cdfc",
+        "sha256": "7043c5e944e82d937f74941e05a1c5d6b0897ca09b84293a53ceee5dd5b0ff5c",
+        "language": "fr"
+      }
+    ],
+    "interpretation_bundle_id": "interp-cc-222-v2",
+    "reference_representation": {
+      "binder": "q : CaLaw.Semantics.SectionCase × (Bool × Bool)",
+      "proposition": "CaLaw.Semantics.changedReference q.1 = q.2",
+      "target": "CaLaw.Semantics.Bindings.changesMatch q",
+      "relation": "iff"
+    },
+    "variable_mapping": {
+      "by reason only": "no otherBasis",
+      "false evidence / faux témoignages": "reading and evidence",
+      "conviction and death by sentence": "procuredConvictionAndDeathBySentence"
+    },
+    "domain": {},
+    "assumptions": [],
+    "adapter_id": null,
+    "adapter": null,
+    "native_theorem": "CaLaw.Semantics.Bindings.changesMatch_iff",
+    "route": "C",
+    "dependencies": [],
+    "expected_scope": "Compared with raw (1) and (5), (6) changes homicide exactly on exclusion and culpability exactly on exclusion with statutory means, under each reading."
+  },
+  {
+    "protocol": "semantica-binding/1",
+    "semantic_id": "calaw-cwb-122.7-3a",
+    "project_id": "lean-canadian-law",
+    "project_revision": "calaw-semantics-v2",
+    "lean_module": "CaLaw.Semantics.Bindings",
+    "declaration": "CaLaw.Semantics.Bindings.SingleSupplement.evaluate",
+    "sources": [
+      {
+        "source_id": "laws-lois-xml:I-3.3:122.7(3)",
+        "language": "en",
+        "sha256": "0eb77a1c0f82a870fbef49a5384aace2efd694c8ed892a351d8458df728ce1c4",
+        "revision": "855cdfc"
+      },
+      {
+        "source_id": "laws-lois-xml:I-3.3:122.7(3)",
+        "language": "fr",
+        "sha256": "6c39072e6441570134aa9ab9f442f85e1b45a0c13d0dc0aa9cb553c3c5b136bc",
+        "revision": "855cdfc"
+      }
+    ],
+    "interpretation_bundle_id": "interp-cwb-122.7-3a-v1",
+    "reference_representation": "Disability supplement arithmetic with neither an eligible spouse nor an eligible dependant.",
+    "variable_mapping": {
+      "wi": "wi",
+      "ani": "ani"
+    },
+    "domain": {},
+    "assumptions": [],
+    "adapter_id": "calaw-amount-expr-adapter",
+    "route": "B",
+    "dependencies": [],
+    "expected_scope": "Disability supplement arithmetic with neither an eligible spouse nor an eligible dependant. Also verifies the literal branch predicate on supplied qualification facts.",
+    "adapter": {
+      "adapter_id": "calaw-amount-expr-adapter",
+      "target_declaration": "CaLaw.Semantics.Bindings.SingleSupplement.evaluate",
+      "encode_declaration": "CaLaw.Semantics.Bindings.SingleSupplement.reference",
+      "preserves": [
+        "Disability supplement arithmetic with neither an eligible spouse nor an eligible dependant.",
+        "Literal branch predicate on supplied qualification facts."
+      ],
+      "omits": [
+        "Benefit-year indexation and derivation of incomes, filing, claimant eligibility and entitlement under 118.3(1)."
+      ],
+      "restriction": "Supply exact amounts with positive denominators and select the stated branch where applicable.",
+      "binder": "x : CaLaw.Semantics.Bindings.SingleSupplement.Input",
+      "preserved_proposition": "CaLaw.Semantics.Bindings.SingleSupplement.evaluate x = CaLaw.Semantics.Bindings.SingleSupplement.reference x",
+      "proof_theorem": "CaLaw.Semantics.Bindings.SingleSupplement.correct"
+    }
+  },
+  {
+    "protocol": "semantica-binding/1",
+    "semantic_id": "calaw-cwb-122.7-3b",
+    "project_id": "lean-canadian-law",
+    "project_revision": "calaw-semantics-v2",
+    "lean_module": "CaLaw.Semantics.Bindings",
+    "declaration": "CaLaw.Semantics.Bindings.FamilySupplement.evaluate",
+    "sources": [
+      {
+        "source_id": "laws-lois-xml:I-3.3:122.7(3)",
+        "language": "en",
+        "sha256": "0eb77a1c0f82a870fbef49a5384aace2efd694c8ed892a351d8458df728ce1c4",
+        "revision": "855cdfc"
+      },
+      {
+        "source_id": "laws-lois-xml:I-3.3:122.7(3)",
+        "language": "fr",
+        "sha256": "6c39072e6441570134aa9ab9f442f85e1b45a0c13d0dc0aa9cb553c3c5b136bc",
+        "revision": "855cdfc"
+      }
+    ],
+    "interpretation_bundle_id": "interp-cwb-122.7-3b-v1",
+    "reference_representation": "Disability supplement arithmetic under D(b), using claimant working income and applicable household adjusted net income.",
+    "variable_mapping": {
+      "wi": "wi",
+      "wiS": "wiS",
+      "ani": "ani",
+      "aniS": "aniS"
+    },
+    "domain": {},
+    "assumptions": [],
+    "adapter_id": "calaw-amount-expr-adapter",
+    "route": "B",
+    "dependencies": [],
+    "expected_scope": "Disability supplement arithmetic under D(b), using claimant working income and applicable household adjusted net income. Also verifies the literal branch predicate on supplied qualification facts.",
+    "adapter": {
+      "adapter_id": "calaw-amount-expr-adapter",
+      "target_declaration": "CaLaw.Semantics.Bindings.FamilySupplement.evaluate",
+      "encode_declaration": "CaLaw.Semantics.Bindings.FamilySupplement.reference",
+      "preserves": [
+        "Disability supplement arithmetic under D(b), using claimant working income and applicable household adjusted net income.",
+        "Literal branch predicate on supplied qualification facts."
+      ],
+      "omits": [
+        "D(b) and D(c) can both apply when there is an eligible dependant and a disability-eligible spouse. Branch priority remains open.",
+        "Benefit-year indexation and derivation of incomes, filing, claimant eligibility and entitlement under 118.3(1)."
+      ],
+      "restriction": "Supply exact amounts with positive denominators and select the stated branch where applicable. Working income of the spouse is unused. Where no eligible spouse exists, use zero spouse adjusted net income.",
+      "binder": "x : CaLaw.Semantics.Bindings.FamilySupplement.Input",
+      "preserved_proposition": "CaLaw.Semantics.Bindings.FamilySupplement.evaluate x = CaLaw.Semantics.Bindings.FamilySupplement.reference x",
+      "proof_theorem": "CaLaw.Semantics.Bindings.FamilySupplement.correct"
+    }
+  },
+  {
+    "protocol": "semantica-binding/1",
+    "semantic_id": "calaw-cwb-122.7-3c",
+    "project_id": "lean-canadian-law",
+    "project_revision": "calaw-semantics-v2",
+    "lean_module": "CaLaw.Semantics.Bindings",
+    "declaration": "CaLaw.Semantics.Bindings.SpouseSupplement.evaluate",
+    "sources": [
+      {
+        "source_id": "laws-lois-xml:I-3.3:122.7(3)",
+        "language": "en",
+        "sha256": "0eb77a1c0f82a870fbef49a5384aace2efd694c8ed892a351d8458df728ce1c4",
+        "revision": "855cdfc"
+      },
+      {
+        "source_id": "laws-lois-xml:I-3.3:122.7(3)",
+        "language": "fr",
+        "sha256": "6c39072e6441570134aa9ab9f442f85e1b45a0c13d0dc0aa9cb553c3c5b136bc",
+        "revision": "855cdfc"
+      }
+    ],
+    "interpretation_bundle_id": "interp-cwb-122.7-3c-v1",
+    "reference_representation": "Disability supplement arithmetic under D(c), using the 7.5 percent household phase-out.",
+    "variable_mapping": {
+      "wi": "wi",
+      "wiS": "wiS",
+      "ani": "ani",
+      "aniS": "aniS"
+    },
+    "domain": {},
+    "assumptions": [],
+    "adapter_id": "calaw-amount-expr-adapter",
+    "route": "B",
+    "dependencies": [],
+    "expected_scope": "Disability supplement arithmetic under D(c), using the 7.5 percent household phase-out. Also verifies the literal branch predicate on supplied qualification facts.",
+    "adapter": {
+      "adapter_id": "calaw-amount-expr-adapter",
+      "target_declaration": "CaLaw.Semantics.Bindings.SpouseSupplement.evaluate",
+      "encode_declaration": "CaLaw.Semantics.Bindings.SpouseSupplement.reference",
+      "preserves": [
+        "Disability supplement arithmetic under D(c), using the 7.5 percent household phase-out.",
+        "Literal branch predicate on supplied qualification facts."
+      ],
+      "omits": [
+        "D(b) and D(c) can both apply when there is an eligible dependant and a disability-eligible spouse. Branch priority remains open.",
+        "Benefit-year indexation and derivation of incomes, filing, claimant eligibility and entitlement under 118.3(1)."
+      ],
+      "restriction": "Supply exact amounts with positive denominators and select the stated branch where applicable. Working income of the spouse is unused. Where no eligible spouse exists, use zero spouse adjusted net income.",
+      "binder": "x : CaLaw.Semantics.Bindings.SpouseSupplement.Input",
+      "preserved_proposition": "CaLaw.Semantics.Bindings.SpouseSupplement.evaluate x = CaLaw.Semantics.Bindings.SpouseSupplement.reference x",
+      "proof_theorem": "CaLaw.Semantics.Bindings.SpouseSupplement.correct"
+    }
+  },
+  {
+    "protocol": "semantica-binding/1",
+    "semantic_id": "calaw-cwb-122.7-1.3a",
+    "project_id": "lean-canadian-law",
+    "project_revision": "calaw-semantics-v2",
+    "lean_module": "CaLaw.Semantics.Bindings",
+    "declaration": "CaLaw.Semantics.Bindings.ClaimantIncome.evaluate",
+    "sources": [
+      {
+        "source_id": "laws-lois-xml:I-3.3:122.7(1.3)",
+        "language": "en",
+        "sha256": "602d2e475d9f87226bb862b435bd2e8c5a162f9440cd73d4144c4740b41dd45b",
+        "revision": "855cdfc"
+      },
+      {
+        "source_id": "laws-lois-xml:I-3.3:122.7(1.3)",
+        "language": "fr",
+        "sha256": "5cfa053770d5ec9d948bfabd02e86d9266e3b8e28990fe673b62222920fd81ef",
+        "revision": "855cdfc"
+      }
+    ],
+    "interpretation_bundle_id": "interp-cwb-122.7-1.3a-v1",
+    "reference_representation": "Adjusted net income arithmetic once the claimant has been selected as the strictly lower earner.",
+    "variable_mapping": {
+      "ani": "ani",
+      "wi": "wi"
+    },
+    "domain": {},
+    "assumptions": [],
+    "adapter_id": "calaw-amount-expr-adapter",
+    "route": "B",
+    "dependencies": [],
+    "expected_scope": "Adjusted net income arithmetic once the claimant has been selected as the strictly lower earner.",
+    "adapter": {
+      "adapter_id": "calaw-amount-expr-adapter",
+      "target_declaration": "CaLaw.Semantics.Bindings.ClaimantIncome.evaluate",
+      "encode_declaration": "CaLaw.Semantics.Bindings.ClaimantIncome.reference",
+      "preserves": [
+        "Adjusted net income arithmetic once the claimant has been selected as the strictly lower earner."
+      ],
+      "omits": [
+        "Spouse eligibility and comparison of spouses’ working incomes are inputs to branch selection.",
+        "How the working and adjusted net incomes are derived."
+      ],
+      "restriction": "Supply exact amounts with positive denominators and select the stated branch where applicable.",
+      "binder": "x : CaLaw.Semantics.Bindings.ClaimantIncome.Input",
+      "preserved_proposition": "CaLaw.Semantics.Bindings.ClaimantIncome.evaluate x = CaLaw.Semantics.Bindings.ClaimantIncome.reference x",
+      "proof_theorem": "CaLaw.Semantics.Bindings.ClaimantIncome.correct"
+    }
+  },
+  {
+    "protocol": "semantica-binding/1",
+    "semantic_id": "calaw-cwb-122.7-1.3b",
+    "project_id": "lean-canadian-law",
+    "project_revision": "calaw-semantics-v2",
+    "lean_module": "CaLaw.Semantics.Bindings",
+    "declaration": "CaLaw.Semantics.Bindings.SpouseIncome.evaluate",
+    "sources": [
+      {
+        "source_id": "laws-lois-xml:I-3.3:122.7(1.3)",
+        "language": "en",
+        "sha256": "602d2e475d9f87226bb862b435bd2e8c5a162f9440cd73d4144c4740b41dd45b",
+        "revision": "855cdfc"
+      },
+      {
+        "source_id": "laws-lois-xml:I-3.3:122.7(1.3)",
+        "language": "fr",
+        "sha256": "5cfa053770d5ec9d948bfabd02e86d9266e3b8e28990fe673b62222920fd81ef",
+        "revision": "855cdfc"
+      }
+    ],
+    "interpretation_bundle_id": "interp-cwb-122.7-1.3b-v1",
+    "reference_representation": "Adjusted net income arithmetic once the spouse has been selected as the lower earner or the working incomes tie.",
+    "variable_mapping": {
+      "aniS": "aniS",
+      "wiS": "wiS"
+    },
+    "domain": {},
+    "assumptions": [],
+    "adapter_id": "calaw-amount-expr-adapter",
+    "route": "B",
+    "dependencies": [],
+    "expected_scope": "Adjusted net income arithmetic once the spouse has been selected as the lower earner or the working incomes tie.",
+    "adapter": {
+      "adapter_id": "calaw-amount-expr-adapter",
+      "target_declaration": "CaLaw.Semantics.Bindings.SpouseIncome.evaluate",
+      "encode_declaration": "CaLaw.Semantics.Bindings.SpouseIncome.reference",
+      "preserves": [
+        "Adjusted net income arithmetic once the spouse has been selected as the lower earner or the working incomes tie."
+      ],
+      "omits": [
+        "Spouse eligibility and comparison of spouses’ working incomes are inputs to branch selection.",
+        "How the working and adjusted net incomes are derived."
+      ],
+      "restriction": "Supply exact amounts with positive denominators and select the stated branch where applicable.",
+      "binder": "x : CaLaw.Semantics.Bindings.SpouseIncome.Input",
+      "preserved_proposition": "CaLaw.Semantics.Bindings.SpouseIncome.evaluate x = CaLaw.Semantics.Bindings.SpouseIncome.reference x",
+      "proof_theorem": "CaLaw.Semantics.Bindings.SpouseIncome.correct"
+    }
+  },
+  {
+    "protocol": "semantica-binding/1",
+    "semantic_id": "calaw-cwb-122.72-1",
+    "project_id": "lean-canadian-law",
+    "project_revision": "calaw-semantics-v2",
+    "lean_module": "CaLaw.Semantics.Bindings",
+    "declaration": "CaLaw.Semantics.Bindings.Monthly.evaluate",
+    "sources": [
+      {
+        "source_id": "laws-lois-xml:I-3.3:122.72(1)",
+        "language": "en",
+        "sha256": "fc447c3587a143d048da21d56f4723b8fa368502e88b203fb1d419f9bc894cb2",
+        "revision": "855cdfc"
+      },
+      {
+        "source_id": "laws-lois-xml:I-3.3:122.72(1)",
+        "language": "fr",
+        "sha256": "2844ec19e25169b9aa79a2f169ad12d31336aa57f9cc79a6d71decd9f6d0e39b",
+        "revision": "855cdfc"
+      }
+    ],
+    "interpretation_bundle_id": "interp-cwb-122.72-1-v1",
+    "reference_representation": "One sixth of the supplied total of the preceding-year base benefit and disability supplement.",
+    "variable_mapping": {
+      "prev": "prev"
+    },
+    "domain": {},
+    "assumptions": [],
+    "adapter_id": "calaw-amount-expr-adapter",
+    "route": "B",
+    "dependencies": [],
+    "expected_scope": "One sixth of the supplied total of the preceding-year base benefit and disability supplement.",
+    "adapter": {
+      "adapter_id": "calaw-amount-expr-adapter",
+      "target_declaration": "CaLaw.Semantics.Bindings.Monthly.evaluate",
+      "encode_declaration": "CaLaw.Semantics.Bindings.Monthly.reference",
+      "preserves": [
+        "One sixth of the supplied total of the preceding-year base benefit and disability supplement."
+      ],
+      "omits": [
+        "Specified-month and filing gates, disqualification under subsection (5), the notification duty under (6), spouse recomputation under (7), and small-payment consolidation under (2) and (3).",
+        "Cross-reference inputs are supplied."
+      ],
+      "restriction": "Supply exact amounts with positive denominators and select the stated branch where applicable.",
+      "binder": "x : CaLaw.Semantics.Bindings.Monthly.Input",
+      "preserved_proposition": "CaLaw.Semantics.Bindings.Monthly.evaluate x = CaLaw.Semantics.Bindings.Monthly.reference x",
+      "proof_theorem": "CaLaw.Semantics.Bindings.Monthly.correct"
+    }
+  },
+  {
+    "protocol": "semantica-binding/1",
+    "semantic_id": "calaw-cwb-d-eind",
+    "project_id": "lean-canadian-law",
+    "project_revision": "calaw-semantics-v2",
+    "lean_module": "CaLaw.Semantics.Tax",
+    "declaration": "condHolds",
+    "sources": [
+      {
+        "source_id": "laws-lois-xml:I-3.3:122.7(1)",
+        "language": "en",
+        "sha256": "0c394b7fafaf70aa0799c3dcfee30b71d9eed9ab6d99812af1cf25397f151629",
+        "revision": "855cdfc"
+      },
+      {
+        "source_id": "laws-lois-xml:I-3.3:122.7(1)",
+        "language": "fr",
+        "sha256": "6cddbedf9a265d98588c0466e71fab317adb77730e365e346d1fbd3a3bfdf49f",
+        "revision": "855cdfc"
+      }
+    ],
+    "interpretation_bundle_id": "interp-cwb-d-eind-v1",
+    "reference_representation": "Eligible individual predicate over supplied residency, ineligibility, year-end age, partner and parent findings.",
+    "variable_mapping": {
+      "t": "t"
+    },
+    "domain": {},
+    "assumptions": [],
+    "adapter_id": "calaw-cwb-eligibility-adapter",
+    "route": "B",
+    "dependencies": [],
+    "expected_scope": "Eligible individual predicate over supplied residency, ineligibility, year-end age, partner and parent findings.",
+    "adapter": {
+      "adapter_id": "calaw-cwb-eligibility-adapter",
+      "target_declaration": "condHolds",
+      "encode_declaration": "CaLaw.Semantics.cwbEligibleReference",
+      "preserves": [
+        "Eligible individual predicate over supplied residency, ineligibility, year-end age, partner and parent findings."
+      ],
+      "omits": [
+        "Ineligible individual, residency, cohabitation and parentage findings are supplied. The definition of eligible dependant and its cross-references remain separate.",
+        "Cross-reference inputs are supplied."
+      ],
+      "restriction": "The taxpayer supplies each statutory finding.",
+      "binder": "t : CaLaw.Rules.Taxpayer",
+      "preserved_proposition": "(condHolds rule_CWB_D_EIND t = CaLaw.Semantics.cwbEligibleReference t)",
+      "proof_theorem": "CaLaw.Semantics.eligibleIndividual_eq_reference"
+    }
+  },
+  {
+    "protocol": "semantica-binding/1",
+    "semantic_id": "calaw-cwb-122.72-2",
+    "project_id": "lean-canadian-law",
+    "project_revision": "calaw-semantics-v2",
+    "lean_module": "CaLaw.Semantics.Bindings",
+    "declaration": "CaLaw.Semantics.Bindings.Small.evaluate",
+    "sources": [
+      {
+        "source_id": "laws-lois-xml:I-3.3:122.72(2)",
+        "language": "en",
+        "sha256": "fe1d7d0822ca9574eb267f1381a8166fa8106604400a6323ee3038d677b17a89",
+        "revision": "855cdfc"
+      },
+      {
+        "source_id": "laws-lois-xml:I-3.3:122.72(2)",
+        "language": "fr",
+        "sha256": "3f3d66b814fb78c96e831900fb8bafa45a4ee939400a20188d26ac49655ecf03",
+        "revision": "855cdfc"
+      }
+    ],
+    "interpretation_bundle_id": "interp-cwb-122.72-2-v1",
+    "reference_representation": "The unconsolidated current payment must be strictly below $33 and the statutory reasonable-expectation finding for all later specified months must hold.",
+    "variable_mapping": {
+      "current": "current",
+      "laterExpectedSmall": "laterExpectedSmall"
+    },
+    "domain": {},
+    "assumptions": [],
+    "adapter_id": "calaw-cwb-advance-adapter",
+    "adapter": {
+      "adapter_id": "calaw-cwb-advance-adapter",
+      "target_declaration": "CaLaw.Semantics.Bindings.Small.evaluate",
+      "encode_declaration": "CaLaw.Semantics.Bindings.Small.reference",
+      "preserves": [
+        "The unconsolidated current payment must be strictly below $33 and the statutory reasonable-expectation finding for all later specified months must hold."
+      ],
+      "omits": [
+        "Reasonableness is a supplied finding. The current amount has a positive denominator."
+      ],
+      "restriction": "Reasonableness is a supplied finding. The current amount has a positive denominator.",
+      "binder": "x : CaLaw.Semantics.Bindings.Small.Input",
+      "preserved_proposition": "CaLaw.Semantics.Bindings.Small.evaluate x = CaLaw.Semantics.Bindings.Small.reference x",
+      "proof_theorem": "CaLaw.Semantics.Bindings.Small.correct"
+    },
+    "route": "B",
+    "dependencies": [],
+    "expected_scope": "The unconsolidated current payment must be strictly below $33 and the statutory reasonable-expectation finding for all later specified months must hold."
+  },
+  {
+    "protocol": "semantica-binding/1",
+    "semantic_id": "calaw-cwb-122.72-3a",
+    "project_id": "lean-canadian-law",
+    "project_revision": "calaw-semantics-v2",
+    "lean_module": "CaLaw.Semantics.Bindings",
+    "declaration": "CaLaw.Semantics.Bindings.Consolidation.evaluate",
+    "sources": [
+      {
+        "source_id": "laws-lois-xml:I-3.3:122.72(3)",
+        "language": "en",
+        "sha256": "e337bd79b7dd545eb52b1286f961b60342023c72864d6f56e626d541bc06165c",
+        "revision": "855cdfc"
+      },
+      {
+        "source_id": "laws-lois-xml:I-3.3:122.72(3)",
+        "language": "fr",
+        "sha256": "ed54153727c2d9b0bd57e7c56eb0b487ea89ed19cadb8b84822814a7e1f659ae",
+        "revision": "855cdfc"
+      }
+    ],
+    "interpretation_bundle_id": "interp-cwb-122.72-3a-v1",
+    "reference_representation": "When consolidation applies, the current specified month receives its original amount plus all later specified amounts.",
+    "variable_mapping": {
+      "remaining": "remaining"
+    },
+    "domain": {},
+    "assumptions": [],
+    "adapter_id": "calaw-cwb-advance-adapter",
+    "adapter": {
+      "adapter_id": "calaw-cwb-advance-adapter",
+      "target_declaration": "CaLaw.Semantics.Bindings.Consolidation.evaluate",
+      "encode_declaration": "CaLaw.Semantics.Bindings.Consolidation.reference",
+      "preserves": [
+        "When consolidation applies, the current specified month receives its original amount plus all later specified amounts."
+      ],
+      "omits": [
+        "Supply the complete chronological suffix of unconsolidated payments under subsection (1), including zero amounts for months without payment. Denominators are positive. The subsection (2) gate has its own proof."
+      ],
+      "restriction": "Supply the complete chronological suffix of unconsolidated payments under subsection (1), including zero amounts for months without payment. Denominators are positive. The subsection (2) gate has its own proof.",
+      "binder": "x : CaLaw.Semantics.Bindings.Consolidation.Input",
+      "preserved_proposition": "CaLaw.Semantics.Bindings.Consolidation.evaluate x = CaLaw.Semantics.Bindings.Consolidation.reference x",
+      "proof_theorem": "CaLaw.Semantics.Bindings.Consolidation.correct"
+    },
+    "route": "B",
+    "dependencies": [],
+    "expected_scope": "When consolidation applies, the current specified month receives its original amount plus all later specified amounts."
+  },
+  {
+    "protocol": "semantica-binding/1",
+    "semantic_id": "calaw-cwb-122.72-3b",
+    "project_id": "lean-canadian-law",
+    "project_revision": "calaw-semantics-v2",
+    "lean_module": "CaLaw.Semantics.Bindings",
+    "declaration": "CaLaw.Semantics.Bindings.Payment.evaluate",
+    "sources": [
+      {
+        "source_id": "laws-lois-xml:I-3.3:122.72(3)",
+        "language": "en",
+        "sha256": "e337bd79b7dd545eb52b1286f961b60342023c72864d6f56e626d541bc06165c",
+        "revision": "855cdfc"
+      },
+      {
+        "source_id": "laws-lois-xml:I-3.3:122.72(3)",
+        "language": "fr",
+        "sha256": "ed54153727c2d9b0bd57e7c56eb0b487ea89ed19cadb8b84822814a7e1f659ae",
+        "revision": "855cdfc"
+      }
+    ],
+    "interpretation_bundle_id": "interp-cwb-122.72-3b-v1",
+    "reference_representation": "A full consolidation preserves the original amounts for subsection (3) and eliminates the duplicate later amounts in the deemed-paid ledger. The ledger stays as supplied if the gate is false.",
+    "variable_mapping": {
+      "applies": "applies",
+      "remaining": "remaining"
+    },
+    "domain": {},
+    "assumptions": [],
+    "adapter_id": "calaw-cwb-advance-adapter",
+    "adapter": {
+      "adapter_id": "calaw-cwb-advance-adapter",
+      "target_declaration": "CaLaw.Semantics.Bindings.Payment.evaluate",
+      "encode_declaration": "CaLaw.Semantics.Bindings.Payment.reference",
+      "preserves": [
+        "A full consolidation preserves the original amounts for subsection (3) and eliminates the duplicate later amounts in the deemed-paid ledger. The ledger stays as supplied if the gate is false."
+      ],
+      "omits": [
+        "The supplied original ledger contains the current and all later specified amounts. All later amounts are included in full under paragraph (a)."
+      ],
+      "restriction": "The supplied original ledger contains the current and all later specified amounts. All later amounts are included in full under paragraph (a).",
+      "binder": "x : CaLaw.Semantics.Bindings.Payment.Input",
+      "preserved_proposition": "CaLaw.Semantics.Bindings.Payment.evaluate x = CaLaw.Semantics.Bindings.Payment.reference x",
+      "proof_theorem": "CaLaw.Semantics.Bindings.Payment.correct"
+    },
+    "route": "B",
+    "dependencies": [],
+    "expected_scope": "A full consolidation preserves the original amounts for subsection (3) and eliminates the duplicate later amounts in the deemed-paid ledger. The ledger stays as supplied if the gate is false."
+  },
+  {
+    "protocol": "semantica-binding/1",
+    "semantic_id": "calaw-cwb-122.72-4",
+    "project_id": "lean-canadian-law",
+    "project_revision": "calaw-semantics-v2",
+    "lean_module": "CaLaw.Semantics.CwbAdvances",
+    "declaration": "CaLaw.Rules.CanadaWorkersBenefit.specifiedMonths",
+    "sources": [
+      {
+        "source_id": "laws-lois-xml:I-3.3:122.72(4)",
+        "language": "en",
+        "sha256": "b75286a6c207476695b529e3bf08bbccaa7f66e36beb112480859604bc7d7524",
+        "revision": "855cdfc"
+      },
+      {
+        "source_id": "laws-lois-xml:I-3.3:122.72(4)",
+        "language": "fr",
+        "sha256": "aca56307637be471ff39e045fd689d2abec67ce7c22c20b4873ce99f77c7a22b",
+        "revision": "855cdfc"
+      }
+    ],
+    "interpretation_bundle_id": "interp-cwb-122.72-4-v1",
+    "reference_representation": "The ordered schedule is July and October of the given taxation year, then January of the following year.",
+    "variable_mapping": {
+      "year": "year"
+    },
+    "domain": {},
+    "assumptions": [],
+    "adapter_id": "calaw-cwb-advance-adapter",
+    "adapter": {
+      "adapter_id": "calaw-cwb-advance-adapter",
+      "target_declaration": "CaLaw.Rules.CanadaWorkersBenefit.specifiedMonths",
+      "encode_declaration": "CaLaw.Semantics.CwbAdvances.specifiedMonthsReference",
+      "preserves": [
+        "The ordered schedule is July and October of the given taxation year, then January of the following year."
+      ],
+      "omits": [
+        "Calendar years are represented by natural numbers and month numbers are zero-based."
+      ],
+      "restriction": "Calendar years are represented by natural numbers and month numbers are zero-based.",
+      "binder": "year : Nat",
+      "preserved_proposition": "(CaLaw.Rules.CanadaWorkersBenefit.specifiedMonths year = CaLaw.Semantics.CwbAdvances.specifiedMonthsReference year)",
+      "proof_theorem": "CaLaw.Semantics.CwbAdvances.specifiedMonths_eq"
+    },
+    "route": "B",
+    "dependencies": [],
+    "expected_scope": "The ordered schedule is July and October of the given taxation year, then January of the following year."
+  },
+  {
+    "protocol": "semantica-binding/1",
+    "semantic_id": "calaw-cwb-122.72-5",
+    "project_id": "lean-canadian-law",
+    "project_revision": "calaw-semantics-v2",
+    "lean_module": "CaLaw.Semantics.CwbAdvances",
+    "declaration": "CaLaw.Rules.CanadaWorkersBenefit.advanceDisqualified",
+    "sources": [
+      {
+        "source_id": "laws-lois-xml:I-3.3:122.72(5)",
+        "language": "en",
+        "sha256": "fd9c3b2edfe9f1daad0d077ee721a276987d0912a89eedc6111596d492896c13",
+        "revision": "855cdfc"
+      },
+      {
+        "source_id": "laws-lois-xml:I-3.3:122.72(5)",
+        "language": "fr",
+        "sha256": "47a3497858d64d1c7ad399af3c572d6a6061ab3c5d442369efe16104e7e5b16e",
+        "revision": "855cdfc"
+      }
+    ],
+    "interpretation_bundle_id": "interp-cwb-122.72-5-v1",
+    "reference_representation": "Any of the three statutory findings disqualifies the individual for the specified month, including confinement of at least 90 days in the taxation year if it started by the first day of the specified month.",
+    "variable_mapping": {
+      "facts": "facts"
+    },
+    "domain": {},
+    "assumptions": [],
+    "adapter_id": "calaw-cwb-advance-adapter",
+    "adapter": {
+      "adapter_id": "calaw-cwb-advance-adapter",
+      "target_declaration": "CaLaw.Rules.CanadaWorkersBenefit.advanceDisqualified",
+      "encode_declaration": "CaLaw.Semantics.CwbAdvances.advanceDisqualifiedReference",
+      "preserves": [
+        "Any of the three statutory findings disqualifies the individual for the specified month, including confinement of at least 90 days in the taxation year if it started by the first day of the specified month."
+      ],
+      "omits": [
+        "Supply date comparisons and the in-year length of one qualifying confinement period. The evaluator does not derive calendar facts or aggregate separate periods."
+      ],
+      "restriction": "Supply date comparisons and the in-year length of one qualifying confinement period. The evaluator does not derive calendar facts or aggregate separate periods.",
+      "binder": "facts : CaLaw.Rules.CanadaWorkersBenefit.AdvanceDisqualification",
+      "preserved_proposition": "(CaLaw.Rules.CanadaWorkersBenefit.advanceDisqualified facts = CaLaw.Semantics.CwbAdvances.advanceDisqualifiedReference facts)",
+      "proof_theorem": "CaLaw.Semantics.CwbAdvances.advanceDisqualified_eq"
+    },
+    "route": "B",
+    "dependencies": [],
+    "expected_scope": "Any of the three statutory findings disqualifies the individual for the specified month, including confinement of at least 90 days in the taxation year if it started by the first day of the specified month."
+  },
+  {
+    "protocol": "semantica-binding/1",
+    "semantic_id": "calaw-cwb-122.72-6",
+    "project_id": "lean-canadian-law",
+    "project_revision": "calaw-semantics-v2",
+    "lean_module": "CaLaw.Semantics.Bindings",
+    "declaration": "CaLaw.Semantics.Bindings.Notice.evaluate",
+    "sources": [
+      {
+        "source_id": "laws-lois-xml:I-3.3:122.72(6)",
+        "language": "en",
+        "sha256": "12b3f2a63f471369f3e25b61d4d8e83584db620e2706e2beaf200230105fb937",
+        "revision": "855cdfc"
+      },
+      {
+        "source_id": "laws-lois-xml:I-3.3:122.72(6)",
+        "language": "fr",
+        "sha256": "b771ccebf0fe9592c39591cdde8c60741a15d714008e67a0a4fc27b11c2bf48e",
+        "revision": "855cdfc"
+      }
+    ],
+    "interpretation_bundle_id": "interp-cwb-122.72-6-v1",
+    "reference_representation": "The counterfactual payment finding and the qualifying event determine the notifier and the month before whose end notice is due. December rolls into January of the following year.",
+    "variable_mapping": {
+      "individualWouldReceive": "individualWouldReceive",
+      "partnerWouldReceive": "partnerWouldReceive",
+      "event": "event",
+      "month": "month"
+    },
+    "domain": {},
+    "assumptions": [],
+    "adapter_id": "calaw-cwb-advance-adapter",
+    "adapter": {
+      "adapter_id": "calaw-cwb-advance-adapter",
+      "target_declaration": "CaLaw.Semantics.Bindings.Notice.evaluate",
+      "encode_declaration": "CaLaw.Semantics.Bindings.Notice.reference",
+      "preserves": [
+        "The counterfactual payment finding and the qualifying event determine the notifier and the month before whose end notice is due. December rolls into January of the following year."
+      ],
+      "omits": [
+        "Supply the individual and prior year-end partner payment findings computed in the absence of subsection (5), and the month in the taxation year of the reportable event. This model evaluates the duty and deadline month, leaving the actual giving of notice outside scope."
+      ],
+      "restriction": "Supply the individual and prior year-end partner payment findings computed in the absence of subsection (5), and the month in the taxation year of the reportable event. This model evaluates the duty and deadline month, leaving the actual giving of notice outside scope.",
+      "binder": "x : CaLaw.Semantics.Bindings.Notice.Input",
+      "preserved_proposition": "CaLaw.Semantics.Bindings.Notice.evaluate x = CaLaw.Semantics.Bindings.Notice.reference x",
+      "proof_theorem": "CaLaw.Semantics.Bindings.Notice.correct"
+    },
+    "route": "B",
+    "dependencies": [],
+    "expected_scope": "The counterfactual payment finding and the qualifying event determine the notifier and the month before whose end notice is due. December rolls into January of the following year."
+  },
+  {
+    "protocol": "semantica-binding/1",
+    "semantic_id": "calaw-cwb-122.72-7",
+    "project_id": "lean-canadian-law",
+    "project_revision": "calaw-semantics-v2",
+    "lean_module": "CaLaw.Semantics.Bindings",
+    "declaration": "CaLaw.Semantics.Bindings.Recompute.evaluate",
+    "sources": [
+      {
+        "source_id": "laws-lois-xml:I-3.3:122.72(7)",
+        "language": "en",
+        "sha256": "907065984116dc356bbd157789592df936d9e31948721e9627a08dca7de7a37b",
+        "revision": "855cdfc"
+      },
+      {
+        "source_id": "laws-lois-xml:I-3.3:122.72(7)",
+        "language": "fr",
+        "sha256": "714767a7de3484833f60ff56e199ff2b17309dc649670df391c046062d9a78ca",
+        "revision": "855cdfc"
+      }
+    ],
+    "interpretation_bundle_id": "interp-cwb-122.72-7-v1",
+    "reference_representation": "Recompute the prior-year benefit without the eligible spouse when that spouse is disqualified under subsection (5) for the same specified month, then take one sixth.",
+    "variable_mapping": {
+      "hadEligibleSpouse": "hadEligibleSpouse",
+      "spouseDisqualified": "spouseDisqualified",
+      "priorTotal": "priorTotal"
+    },
+    "domain": {},
+    "assumptions": [],
+    "adapter_id": "calaw-cwb-advance-adapter",
+    "adapter": {
+      "adapter_id": "calaw-cwb-advance-adapter",
+      "target_declaration": "CaLaw.Semantics.Bindings.Recompute.evaluate",
+      "encode_declaration": "CaLaw.Semantics.Bindings.Recompute.reference",
+      "preserves": [
+        "Recompute the prior-year benefit without the eligible spouse when that spouse is disqualified under subsection (5) for the same specified month, then take one sixth."
+      ],
+      "omits": [
+        "Supply a prior-year recalculator that retains all other applicable facts, including an eligible dependant. Supply the spouse finding and the spouse disqualification for the relevant month."
+      ],
+      "restriction": "Supply a prior-year recalculator that retains all other applicable facts, including an eligible dependant. Supply the spouse finding and the spouse disqualification for the relevant month.",
+      "binder": "x : CaLaw.Semantics.Bindings.Recompute.Input",
+      "preserved_proposition": "CaLaw.Semantics.Bindings.Recompute.evaluate x = CaLaw.Semantics.Bindings.Recompute.reference x",
+      "proof_theorem": "CaLaw.Semantics.Bindings.Recompute.correct"
+    },
+    "route": "B",
+    "dependencies": [],
+    "expected_scope": "Recompute the prior-year benefit without the eligible spouse when that spouse is disqualified under subsection (5) for the same specified month, then take one sixth."
+  },
+  {
+    "protocol": "semantica-binding/1",
+    "semantic_id": "calaw-cwb-122.7-5a",
+    "project_id": "lean-canadian-law",
+    "project_revision": "calaw-semantics-v2",
+    "lean_module": "CaLaw.Semantics.Bindings",
+    "declaration": "CaLaw.Semantics.Bindings.BaseAgreement.evaluate",
+    "sources": [
+      {
+        "source_id": "laws-lois-xml:I-3.3:122.7(5)",
+        "language": "en",
+        "sha256": "a089e3031161a372ed66a52552a42842519acd2eae173904d7f4a90b66aee286",
+        "revision": "855cdfc"
+      },
+      {
+        "source_id": "laws-lois-xml:I-3.3:122.7(5)",
+        "language": "fr",
+        "sha256": "e63bdd0a140895350e162a19e6483afa1e78d266cdc22cd370d9494c9215c1b3",
+        "revision": "855cdfc"
+      }
+    ],
+    "interpretation_bundle_id": "interp-cwb-122.7-5a-v1",
+    "reference_representation": "For the base benefit, an agreement between the two otherwise eligible spouses restricts eligibility to the agreed claimant.",
+    "variable_mapping": {
+      "findings": "pair : Option (Nat × Nat)) (choice : Nat) (designation : Option Nat"
+    },
+    "domain": {},
+    "assumptions": [],
+    "adapter_id": "calaw-cwb-coordination-adapter",
+    "adapter": {
+      "adapter_id": "calaw-cwb-coordination-adapter",
+      "target_declaration": "CaLaw.Semantics.Bindings.BaseAgreement.evaluate",
+      "encode_declaration": "CaLaw.Semantics.Bindings.BaseAgreement.reference",
+      "preserves": [
+        "For the base benefit, an agreement between the two otherwise eligible spouses restricts eligibility to the agreed claimant."
+      ],
+      "omits": [
+        "Supply two distinct individuals who satisfy the eligible-spouse and dual ordinary base-benefit eligibility findings, or none when the trigger is outside scope. Identifiers refer to individuals.",
+        "The agreement is supplied. Benefit calculation and filing remain separate."
+      ],
+      "restriction": "Supply two distinct individuals who satisfy the eligible-spouse and dual ordinary base-benefit eligibility findings, or none when the trigger is outside scope. Identifiers refer to individuals.",
+      "binder": "x : CaLaw.Semantics.Bindings.BaseAgreement.Input",
+      "preserved_proposition": "CaLaw.Semantics.Bindings.BaseAgreement.evaluate x = CaLaw.Semantics.Bindings.BaseAgreement.reference x",
+      "proof_theorem": "CaLaw.Semantics.Bindings.BaseAgreement.correct"
+    },
+    "route": "B",
+    "dependencies": [],
+    "expected_scope": "For the base benefit, an agreement between the two otherwise eligible spouses restricts eligibility to the agreed claimant."
+  },
+  {
+    "protocol": "semantica-binding/1",
+    "semantic_id": "calaw-cwb-122.7-5b",
+    "project_id": "lean-canadian-law",
+    "project_revision": "calaw-semantics-v2",
+    "lean_module": "CaLaw.Semantics.Bindings",
+    "declaration": "CaLaw.Semantics.Bindings.BaseDesignation.evaluate",
+    "sources": [
+      {
+        "source_id": "laws-lois-xml:I-3.3:122.7(5)",
+        "language": "en",
+        "sha256": "a089e3031161a372ed66a52552a42842519acd2eae173904d7f4a90b66aee286",
+        "revision": "855cdfc"
+      },
+      {
+        "source_id": "laws-lois-xml:I-3.3:122.7(5)",
+        "language": "fr",
+        "sha256": "e63bdd0a140895350e162a19e6483afa1e78d266cdc22cd370d9494c9215c1b3",
+        "revision": "855cdfc"
+      }
+    ],
+    "interpretation_bundle_id": "interp-cwb-122.7-5b-v1",
+    "reference_representation": "For the base benefit, when two otherwise eligible spouses have no agreement, only the designated claimant qualifies under this restriction.",
+    "variable_mapping": {
+      "findings": "pair : Option (Nat × Nat)) (designee : Option Nat"
+    },
+    "domain": {},
+    "assumptions": [],
+    "adapter_id": "calaw-cwb-coordination-adapter",
+    "adapter": {
+      "adapter_id": "calaw-cwb-coordination-adapter",
+      "target_declaration": "CaLaw.Semantics.Bindings.BaseDesignation.evaluate",
+      "encode_declaration": "CaLaw.Semantics.Bindings.BaseDesignation.reference",
+      "preserves": [
+        "For the base benefit, when two otherwise eligible spouses have no agreement, only the designated claimant qualifies under this restriction."
+      ],
+      "omits": [
+        "Supply two distinct individuals who satisfy the eligible-spouse and dual ordinary base-benefit eligibility findings, or none when the trigger is outside scope. Identifiers refer to individuals.",
+        "The Minister’s designation is supplied when available. A pending designation yields no final selection. The evaluator does not exercise statutory discretion."
+      ],
+      "restriction": "Supply two distinct individuals who satisfy the eligible-spouse and dual ordinary base-benefit eligibility findings, or none when the trigger is outside scope. Identifiers refer to individuals.",
+      "binder": "x : CaLaw.Semantics.Bindings.BaseDesignation.Input",
+      "preserved_proposition": "CaLaw.Semantics.Bindings.BaseDesignation.evaluate x = CaLaw.Semantics.Bindings.BaseDesignation.reference x",
+      "proof_theorem": "CaLaw.Semantics.Bindings.BaseDesignation.correct"
+    },
+    "route": "B",
+    "dependencies": [],
+    "expected_scope": "For the base benefit, when two otherwise eligible spouses have no agreement, only the designated claimant qualifies under this restriction."
+  },
+  {
+    "protocol": "semantica-binding/1",
+    "semantic_id": "calaw-cwb-122.7-10a",
+    "project_id": "lean-canadian-law",
+    "project_revision": "calaw-semantics-v2",
+    "lean_module": "CaLaw.Semantics.Bindings",
+    "declaration": "CaLaw.Semantics.Bindings.DependantAgreement.evaluate",
+    "sources": [
+      {
+        "source_id": "laws-lois-xml:I-3.3:122.7(10)",
+        "language": "en",
+        "sha256": "fbb1f379b21088bab4fbe45d0e994a2b55a62013be537445f13a1d5f8660ef81",
+        "revision": "855cdfc"
+      },
+      {
+        "source_id": "laws-lois-xml:I-3.3:122.7(10)",
+        "language": "fr",
+        "sha256": "2c3dcec982023200395f6e1da2cfdecf36ec82284ed33d1958e25fd4d1169da8",
+        "revision": "855cdfc"
+      }
+    ],
+    "interpretation_bundle_id": "interp-cwb-122.7-10a-v1",
+    "reference_representation": "When at least two distinct eligible individuals could count the same child, their agreement assigns that child only to the agreed claimant.",
+    "variable_mapping": {
+      "findings": "candidates : List Nat) (choice : Nat) (designation : Option Nat"
+    },
+    "domain": {},
+    "assumptions": [],
+    "adapter_id": "calaw-cwb-coordination-adapter",
+    "adapter": {
+      "adapter_id": "calaw-cwb-coordination-adapter",
+      "target_declaration": "CaLaw.Semantics.Bindings.DependantAgreement.evaluate",
+      "encode_declaration": "CaLaw.Semantics.Bindings.DependantAgreement.reference",
+      "preserves": [
+        "When at least two distinct eligible individuals could count the same child, their agreement assigns that child only to the agreed claimant."
+      ],
+      "omits": [
+        "Supply the otherwise eligible claimants for one child in the year. The restriction feeds the dependant fact used by both the base benefit and the disability supplement.",
+        "The agreement and underlying child and dependant findings are supplied."
+      ],
+      "restriction": "Supply the otherwise eligible claimants for one child in the year. The restriction feeds the dependant fact used by both the base benefit and the disability supplement.",
+      "binder": "x : CaLaw.Semantics.Bindings.DependantAgreement.Input",
+      "preserved_proposition": "CaLaw.Semantics.Bindings.DependantAgreement.evaluate x = CaLaw.Semantics.Bindings.DependantAgreement.reference x",
+      "proof_theorem": "CaLaw.Semantics.Bindings.DependantAgreement.correct"
+    },
+    "route": "B",
+    "dependencies": [],
+    "expected_scope": "When at least two distinct eligible individuals could count the same child, their agreement assigns that child only to the agreed claimant."
+  },
+  {
+    "protocol": "semantica-binding/1",
+    "semantic_id": "calaw-cwb-122.7-10b",
+    "project_id": "lean-canadian-law",
+    "project_revision": "calaw-semantics-v2",
+    "lean_module": "CaLaw.Semantics.Bindings",
+    "declaration": "CaLaw.Semantics.Bindings.DependantDesignation.evaluate",
+    "sources": [
+      {
+        "source_id": "laws-lois-xml:I-3.3:122.7(10)",
+        "language": "en",
+        "sha256": "fbb1f379b21088bab4fbe45d0e994a2b55a62013be537445f13a1d5f8660ef81",
+        "revision": "855cdfc"
+      },
+      {
+        "source_id": "laws-lois-xml:I-3.3:122.7(10)",
+        "language": "fr",
+        "sha256": "2c3dcec982023200395f6e1da2cfdecf36ec82284ed33d1958e25fd4d1169da8",
+        "revision": "855cdfc"
+      }
+    ],
+    "interpretation_bundle_id": "interp-cwb-122.7-10b-v1",
+    "reference_representation": "When at least two distinct eligible individuals could count the same child and there is no agreement, the Minister’s designation restricts the child to one claimant.",
+    "variable_mapping": {
+      "findings": "candidates : List Nat) (designee : Option Nat"
+    },
+    "domain": {},
+    "assumptions": [],
+    "adapter_id": "calaw-cwb-coordination-adapter",
+    "adapter": {
+      "adapter_id": "calaw-cwb-coordination-adapter",
+      "target_declaration": "CaLaw.Semantics.Bindings.DependantDesignation.evaluate",
+      "encode_declaration": "CaLaw.Semantics.Bindings.DependantDesignation.reference",
+      "preserves": [
+        "When at least two distinct eligible individuals could count the same child and there is no agreement, the Minister’s designation restricts the child to one claimant."
+      ],
+      "omits": [
+        "Supply the otherwise eligible claimants for one child in the year. The restriction feeds the dependant fact used by both the base benefit and the disability supplement.",
+        "The Minister’s designation is supplied when available. A pending designation yields no final selection. The evaluator does not exercise statutory discretion."
+      ],
+      "restriction": "Supply the otherwise eligible claimants for one child in the year. The restriction feeds the dependant fact used by both the base benefit and the disability supplement.",
+      "binder": "x : CaLaw.Semantics.Bindings.DependantDesignation.Input",
+      "preserved_proposition": "CaLaw.Semantics.Bindings.DependantDesignation.evaluate x = CaLaw.Semantics.Bindings.DependantDesignation.reference x",
+      "proof_theorem": "CaLaw.Semantics.Bindings.DependantDesignation.correct"
+    },
+    "route": "B",
+    "dependencies": [],
+    "expected_scope": "When at least two distinct eligible individuals could count the same child and there is no agreement, the Minister’s designation restricts the child to one claimant."
+  },
+  {
+    "protocol": "semantica-binding/1",
+    "semantic_id": "calaw-cwb-122.7-11a",
+    "project_id": "lean-canadian-law",
+    "project_revision": "calaw-semantics-v2",
+    "lean_module": "CaLaw.Semantics.Bindings",
+    "declaration": "CaLaw.Semantics.Bindings.BankruptcyYear.evaluate",
+    "sources": [
+      {
+        "source_id": "laws-lois-xml:I-3.3:122.7(11)",
+        "language": "en",
+        "sha256": "7da0ca3cebff8e6458042fab27d197dd9004ead58d74e5f1b328ba591c27ae5a",
+        "revision": "855cdfc"
+      },
+      {
+        "source_id": "laws-lois-xml:I-3.3:122.7(11)",
+        "language": "fr",
+        "sha256": "97f97aa08bdae9c6a4c044904bab66f6218f66ffa6fb88f93b8b7dc588a2c334",
+        "revision": "855cdfc"
+      }
+    ],
+    "interpretation_bundle_id": "interp-cwb-122.7-11a-v1",
+    "reference_representation": "Within this subdivision the bankruptcy calendar year replaces the ordinary taxation-year reference, except in subsection (11) itself.",
+    "variable_mapping": {
+      "findings": "ordinary : CaLaw.Rules.TaxYear) (bankruptcy : Option Nat) (withinSubsection11 : Bool"
+    },
+    "domain": {},
+    "assumptions": [],
+    "adapter_id": "calaw-cwb-coordination-adapter",
+    "adapter": {
+      "adapter_id": "calaw-cwb-coordination-adapter",
+      "target_declaration": "CaLaw.Semantics.Bindings.BankruptcyYear.evaluate",
+      "encode_declaration": "CaLaw.Semantics.Bindings.BankruptcyYear.reference",
+      "preserves": [
+        "Within this subdivision the bankruptcy calendar year replaces the ordinary taxation-year reference, except in subsection (11) itself."
+      ],
+      "omits": [
+        "Supply the calendar year of bankruptcy and whether the reference is within subsection (11). The evaluator does not identify bankruptcy or operate outside the subdivision."
+      ],
+      "restriction": "Supply the calendar year of bankruptcy and whether the reference is within subsection (11). The evaluator does not identify bankruptcy or operate outside the subdivision.",
+      "binder": "x : CaLaw.Semantics.Bindings.BankruptcyYear.Input",
+      "preserved_proposition": "CaLaw.Semantics.Bindings.BankruptcyYear.evaluate x = CaLaw.Semantics.Bindings.BankruptcyYear.reference x",
+      "proof_theorem": "CaLaw.Semantics.Bindings.BankruptcyYear.correct"
+    },
+    "route": "B",
+    "dependencies": [],
+    "expected_scope": "Within this subdivision the bankruptcy calendar year replaces the ordinary taxation-year reference, except in subsection (11) itself."
+  },
+  {
+    "protocol": "semantica-binding/1",
+    "semantic_id": "calaw-cwb-122.7-11b",
+    "project_id": "lean-canadian-law",
+    "project_revision": "calaw-semantics-v2",
+    "lean_module": "CaLaw.Semantics.Bindings",
+    "declaration": "CaLaw.Semantics.Bindings.BankruptcyTotals.evaluate",
+    "sources": [
+      {
+        "source_id": "laws-lois-xml:I-3.3:122.7(11)",
+        "language": "en",
+        "sha256": "7da0ca3cebff8e6458042fab27d197dd9004ead58d74e5f1b328ba591c27ae5a",
+        "revision": "855cdfc"
+      },
+      {
+        "source_id": "laws-lois-xml:I-3.3:122.7(11)",
+        "language": "fr",
+        "sha256": "97f97aa08bdae9c6a4c044904bab66f6218f66ffa6fb88f93b8b7dc588a2c334",
+        "revision": "855cdfc"
+      }
+    ],
+    "interpretation_bundle_id": "interp-cwb-122.7-11b-v1",
+    "reference_representation": "For the December 31 period, include the January 1 period’s working income and adjusted net income in their respective totals where subsection (11) applies.",
+    "variable_mapping": {
+      "findings": "yearEnd : CaLaw.Rules.CanadaWorkersBenefit.CwbIncomeTotals) (january : Option CaLaw.Rules.CanadaWorkersBenefit.CwbIncomeTotals"
+    },
+    "domain": {},
+    "assumptions": [],
+    "adapter_id": "calaw-cwb-coordination-adapter",
+    "adapter": {
+      "adapter_id": "calaw-cwb-coordination-adapter",
+      "target_declaration": "CaLaw.Semantics.Bindings.BankruptcyTotals.evaluate",
+      "encode_declaration": "CaLaw.Semantics.Bindings.BankruptcyTotals.reference",
+      "preserves": [
+        "For the December 31 period, include the January 1 period’s working income and adjusted net income in their respective totals where subsection (11) applies."
+      ],
+      "omits": [
+        "Supply the applicable periods and both income components with positive denominators. No other income computations or bankruptcy circumstances are derived."
+      ],
+      "restriction": "Supply the applicable periods and both income components with positive denominators. No other income computations or bankruptcy circumstances are derived.",
+      "binder": "x : CaLaw.Semantics.Bindings.BankruptcyTotals.Input",
+      "preserved_proposition": "CaLaw.Semantics.Bindings.BankruptcyTotals.evaluate x = CaLaw.Semantics.Bindings.BankruptcyTotals.reference x",
+      "proof_theorem": "CaLaw.Semantics.Bindings.BankruptcyTotals.correct"
+    },
+    "route": "B",
+    "dependencies": [],
+    "expected_scope": "For the December 31 period, include the January 1 period’s working income and adjusted net income in their respective totals where subsection (11) applies."
+  },
+  {
+    "protocol": "semantica-binding/1",
+    "semantic_id": "calaw-cwb-122.7-12a",
+    "project_id": "lean-canadian-law",
+    "project_revision": "calaw-semantics-v2",
+    "lean_module": "CaLaw.Semantics.Bindings",
+    "declaration": "CaLaw.Semantics.Bindings.Residence.evaluate",
+    "sources": [
+      {
+        "source_id": "laws-lois-xml:I-3.3:122.7(12)",
+        "language": "en",
+        "sha256": "6f0606322399e09d787124a10e527050888bf18f2f71589997d75f0a66ecffa6",
+        "revision": "855cdfc"
+      },
+      {
+        "source_id": "laws-lois-xml:I-3.3:122.7(12)",
+        "language": "fr",
+        "sha256": "0ba60a4b7cff0ad3e605d93d0d8db2154bc367a4bb546d4d3060c709d76dd7c4",
+        "revision": "855cdfc"
+      }
+    ],
+    "interpretation_bundle_id": "interp-cwb-122.7-12a-v1",
+    "reference_representation": "For a death after June 30, Canadian residence is deemed for the period from death to year-end, at the supplied pre-death Canadian place when known.",
+    "variable_mapping": {
+      "findings": "death : CaLaw.Rules.CanadaWorkersBenefit.CwbDeathDate) (place : Option Nat"
+    },
+    "domain": {},
+    "assumptions": [],
+    "adapter_id": "calaw-cwb-filing-and-death-adapter",
+    "adapter": {
+      "adapter_id": "calaw-cwb-filing-and-death-adapter",
+      "target_declaration": "CaLaw.Semantics.Bindings.Residence.evaluate",
+      "encode_declaration": "CaLaw.Semantics.Bindings.Residence.reference",
+      "preserves": [
+        "For a death after June 30, Canadian residence is deemed for the period from death to year-end, at the supplied pre-death Canadian place when known."
+      ],
+      "omits": [
+        "Supply a valid death month and any known Canadian place of residence immediately before death. Whole-year or pre-death residency is evaluated separately. The evaluator supplies no place when a Canadian place is not supplied."
+      ],
+      "restriction": "Supply a valid death month and any known Canadian place of residence immediately before death. Whole-year or pre-death residency is evaluated separately. The evaluator supplies no place when a Canadian place is not supplied.",
+      "binder": "x : CaLaw.Semantics.Bindings.Residence.Input",
+      "preserved_proposition": "CaLaw.Semantics.Bindings.Residence.evaluate x = CaLaw.Semantics.Bindings.Residence.reference x",
+      "proof_theorem": "CaLaw.Semantics.Bindings.Residence.correct"
+    },
+    "route": "B",
+    "dependencies": [],
+    "expected_scope": "For a death after June 30, Canadian residence is deemed for the period from death to year-end, at the supplied pre-death Canadian place when known."
+  },
+  {
+    "protocol": "semantica-binding/1",
+    "semantic_id": "calaw-cwb-122.7-12b",
+    "project_id": "lean-canadian-law",
+    "project_revision": "calaw-semantics-v2",
+    "lean_module": "CaLaw.Semantics.Bindings",
+    "declaration": "CaLaw.Semantics.Bindings.Age.evaluate",
+    "sources": [
+      {
+        "source_id": "laws-lois-xml:I-3.3:122.7(12)",
+        "language": "en",
+        "sha256": "6f0606322399e09d787124a10e527050888bf18f2f71589997d75f0a66ecffa6",
+        "revision": "855cdfc"
+      },
+      {
+        "source_id": "laws-lois-xml:I-3.3:122.7(12)",
+        "language": "fr",
+        "sha256": "0ba60a4b7cff0ad3e605d93d0d8db2154bc367a4bb546d4d3060c709d76dd7c4",
+        "revision": "855cdfc"
+      }
+    ],
+    "interpretation_bundle_id": "interp-cwb-122.7-12b-v1",
+    "reference_representation": "For a death after June 30, the year-end age is the age the person would have attained if alive on December 31.",
+    "variable_mapping": {
+      "findings": "death : CaLaw.Rules.CanadaWorkersBenefit.CwbDeathDate) (birthYear : Nat"
+    },
+    "domain": {},
+    "assumptions": [],
+    "adapter_id": "calaw-cwb-filing-and-death-adapter",
+    "adapter": {
+      "adapter_id": "calaw-cwb-filing-and-death-adapter",
+      "target_declaration": "CaLaw.Semantics.Bindings.Age.evaluate",
+      "encode_declaration": "CaLaw.Semantics.Bindings.Age.reference",
+      "preserves": [
+        "For a death after June 30, the year-end age is the age the person would have attained if alive on December 31."
+      ],
+      "omits": [
+        "Supply the birth year and death year, with birth year at or before death year. The evaluator derives age by taking the year difference and does not establish date-of-birth facts."
+      ],
+      "restriction": "Supply the birth year and death year, with birth year at or before death year. The evaluator derives age by taking the year difference and does not establish date-of-birth facts.",
+      "binder": "x : CaLaw.Semantics.Bindings.Age.Input",
+      "preserved_proposition": "CaLaw.Semantics.Bindings.Age.evaluate x = CaLaw.Semantics.Bindings.Age.reference x",
+      "proof_theorem": "CaLaw.Semantics.Bindings.Age.correct"
+    },
+    "route": "B",
+    "dependencies": [],
+    "expected_scope": "For a death after June 30, the year-end age is the age the person would have attained if alive on December 31."
+  },
+  {
+    "protocol": "semantica-binding/1",
+    "semantic_id": "calaw-cwb-122.7-12c",
+    "project_id": "lean-canadian-law",
+    "project_revision": "calaw-semantics-v2",
+    "lean_module": "CaLaw.Semantics.Bindings",
+    "declaration": "CaLaw.Semantics.Bindings.Partner.evaluate",
+    "sources": [
+      {
+        "source_id": "laws-lois-xml:I-3.3:122.7(12)",
+        "language": "en",
+        "sha256": "6f0606322399e09d787124a10e527050888bf18f2f71589997d75f0a66ecffa6",
+        "revision": "855cdfc"
+      },
+      {
+        "source_id": "laws-lois-xml:I-3.3:122.7(12)",
+        "language": "fr",
+        "sha256": "0ba60a4b7cff0ad3e605d93d0d8db2154bc367a4bb546d4d3060c709d76dd7c4",
+        "revision": "855cdfc"
+      }
+    ],
+    "interpretation_bundle_id": "interp-cwb-122.7-12c-v1",
+    "reference_representation": "For a death after June 30, the deceased is deemed to be the surviving person’s year-end cohabiting spouse or common-law partner if the relationship existed immediately before death and the survivor has no other such partner at year-end.",
+    "variable_mapping": {
+      "findings": "death : CaLaw.Rules.CanadaWorkersBenefit.CwbDeathDate) (cohabitedBeforeDeath survivorHasOtherPartner : Bool"
+    },
+    "domain": {},
+    "assumptions": [],
+    "adapter_id": "calaw-cwb-filing-and-death-adapter",
+    "adapter": {
+      "adapter_id": "calaw-cwb-filing-and-death-adapter",
+      "target_declaration": "CaLaw.Semantics.Bindings.Partner.evaluate",
+      "encode_declaration": "CaLaw.Semantics.Bindings.Partner.reference",
+      "preserves": [
+        "For a death after June 30, the deceased is deemed to be the surviving person’s year-end cohabiting spouse or common-law partner if the relationship existed immediately before death and the survivor has no other such partner at year-end."
+      ],
+      "omits": [
+        "Supply both relationship findings for the particular surviving person. The evaluator takes the underlying cohabitation definition as an input."
+      ],
+      "restriction": "Supply both relationship findings for the particular surviving person. The evaluator takes the underlying cohabitation definition as an input.",
+      "binder": "x : CaLaw.Semantics.Bindings.Partner.Input",
+      "preserved_proposition": "CaLaw.Semantics.Bindings.Partner.evaluate x = CaLaw.Semantics.Bindings.Partner.reference x",
+      "proof_theorem": "CaLaw.Semantics.Bindings.Partner.correct"
+    },
+    "route": "B",
+    "dependencies": [],
+    "expected_scope": "For a death after June 30, the deceased is deemed to be the surviving person’s year-end cohabiting spouse or common-law partner if the relationship existed immediately before death and the survivor has no other such partner at year-end."
+  },
+  {
+    "protocol": "semantica-binding/1",
+    "semantic_id": "calaw-cwb-122.7-12d",
+    "project_id": "lean-canadian-law",
+    "project_revision": "calaw-semantics-v2",
+    "lean_module": "CaLaw.Semantics.Bindings",
+    "declaration": "CaLaw.Semantics.Bindings.Filing.evaluate",
+    "sources": [
+      {
+        "source_id": "laws-lois-xml:I-3.3:122.7(12)",
+        "language": "en",
+        "sha256": "6f0606322399e09d787124a10e527050888bf18f2f71589997d75f0a66ecffa6",
+        "revision": "855cdfc"
+      },
+      {
+        "source_id": "laws-lois-xml:I-3.3:122.7(12)",
+        "language": "fr",
+        "sha256": "0ba60a4b7cff0ad3e605d93d0d8db2154bc367a4bb546d4d3060c709d76dd7c4",
+        "revision": "855cdfc"
+      }
+    ],
+    "interpretation_bundle_id": "interp-cwb-122.7-12d-v1",
+    "reference_representation": "For a death after June 30, attribute an actual return filed by the deceased’s legal representative to the deceased.",
+    "variable_mapping": {
+      "findings": "death : CaLaw.Rules.CanadaWorkersBenefit.CwbDeathDate) (filed : Bool"
+    },
+    "domain": {},
+    "assumptions": [],
+    "adapter_id": "calaw-cwb-filing-and-death-adapter",
+    "adapter": {
+      "adapter_id": "calaw-cwb-filing-and-death-adapter",
+      "target_declaration": "CaLaw.Semantics.Bindings.Filing.evaluate",
+      "encode_declaration": "CaLaw.Semantics.Bindings.Filing.reference",
+      "preserves": [
+        "For a death after June 30, attribute an actual return filed by the deceased’s legal representative to the deceased."
+      ],
+      "omits": [
+        "Supply that the representative had legal authority and filed the particular return. The return-definition exclusion and the actual filing deadline are separate from attribution."
+      ],
+      "restriction": "Supply that the representative had legal authority and filed the particular return. The return-definition exclusion and the actual filing deadline are separate from attribution.",
+      "binder": "x : CaLaw.Semantics.Bindings.Filing.Input",
+      "preserved_proposition": "CaLaw.Semantics.Bindings.Filing.evaluate x = CaLaw.Semantics.Bindings.Filing.reference x",
+      "proof_theorem": "CaLaw.Semantics.Bindings.Filing.correct"
+    },
+    "route": "B",
+    "dependencies": [],
+    "expected_scope": "For a death after June 30, attribute an actual return filed by the deceased’s legal representative to the deceased."
+  },
+  {
+    "protocol": "semantica-binding/1",
+    "semantic_id": "calaw-cwb-d-roi",
+    "project_id": "lean-canadian-law",
+    "project_revision": "calaw-semantics-v2",
+    "lean_module": "CaLaw.Semantics.Bindings",
+    "declaration": "CaLaw.Semantics.Bindings.ReturnKind.evaluate",
+    "sources": [
+      {
+        "source_id": "laws-lois-xml:I-3.3:122.7(1)",
+        "language": "en",
+        "sha256": "0c394b7fafaf70aa0799c3dcfee30b71d9eed9ab6d99812af1cf25397f151629",
+        "revision": "855cdfc"
+      },
+      {
+        "source_id": "laws-lois-xml:I-3.3:122.7(1)",
+        "language": "fr",
+        "sha256": "6cddbedf9a265d98588c0466e71fab317adb77730e365e346d1fbd3a3bfdf49f",
+        "revision": "855cdfc"
+      }
+    ],
+    "interpretation_bundle_id": "interp-cwb-d-roi-v1",
+    "reference_representation": "The return must be required or would be required if Part I tax were payable, and must fall outside all four listed excluded return categories.",
+    "variable_mapping": {
+      "findings": "kind : CaLaw.Rules.CanadaWorkersBenefit.CwbReturnKind) (required wouldBeRequiredIfTaxPayable : Bool"
+    },
+    "domain": {},
+    "assumptions": [],
+    "adapter_id": "calaw-cwb-filing-and-death-adapter",
+    "adapter": {
+      "adapter_id": "calaw-cwb-filing-and-death-adapter",
+      "target_declaration": "CaLaw.Semantics.Bindings.ReturnKind.evaluate",
+      "encode_declaration": "CaLaw.Semantics.Bindings.ReturnKind.reference",
+      "preserves": [
+        "The return must be required or would be required if Part I tax were payable, and must fall outside all four listed excluded return categories."
+      ],
+      "omits": [
+        "Supply the return’s classification and the actual and counterfactual obligation findings. The evaluator does not establish the underlying filing duties or that a return has been filed."
+      ],
+      "restriction": "Supply the return’s classification and the actual and counterfactual obligation findings. The evaluator does not establish the underlying filing duties or that a return has been filed.",
+      "binder": "x : CaLaw.Semantics.Bindings.ReturnKind.Input",
+      "preserved_proposition": "CaLaw.Semantics.Bindings.ReturnKind.evaluate x = CaLaw.Semantics.Bindings.ReturnKind.reference x",
+      "proof_theorem": "CaLaw.Semantics.Bindings.ReturnKind.correct"
+    },
+    "route": "B",
+    "dependencies": [],
+    "expected_scope": "The return must be required or would be required if Part I tax were payable, and must fall outside all four listed excluded return categories."
+  },
+  {
+    "protocol": "semantica-binding/1",
+    "semantic_id": "calaw-clc-230-1",
+    "project_id": "lean-canadian-law",
+    "project_revision": "calaw-semantics-v2",
+    "lean_module": "CaLaw.Semantics.Labour",
+    "declaration": "CaLaw.Labour.violation",
+    "sources": [
+      {
+        "source_id": "laws-lois-xml:L-2:230(1)",
+        "revision": "855cdfc",
+        "sha256": "08bfd43d97de66b05819711cd200ce56da34c4742b521c3ddd48983abeeb0b03",
+        "language": "en"
+      },
+      {
+        "source_id": "laws-lois-xml:L-2:230(1)",
+        "revision": "855cdfc",
+        "sha256": "653f4802f7627c240d959ceb7b887243c559ba8c5e86371de9c3decce994b30b",
+        "language": "fr"
+      },
+      {
+        "source_id": "laws-lois-xml:L-2:230(1.1)",
+        "revision": "855cdfc",
+        "sha256": "98899b3b451d1f733620696abd7afc1ee6f36a4f5570165b948377cf85914bd4",
+        "language": "en"
+      },
+      {
+        "source_id": "laws-lois-xml:L-2:230(1.1)",
+        "revision": "855cdfc",
+        "sha256": "bedd3734d5dc967ccaf40953fc865bea558d01084086209ee8047cacf63859ff",
+        "language": "fr"
+      },
+      {
+        "source_id": "laws-lois-xml:L-2:230(2.2)",
+        "revision": "855cdfc",
+        "sha256": "ca6aca22af3b0582a2528020b02442bf3e1dc8c446f01335c469954014ea2f2e",
+        "language": "en"
+      },
+      {
+        "source_id": "laws-lois-xml:L-2:230(2.2)",
+        "revision": "855cdfc",
+        "sha256": "f7f488544fcf37134ba39dbcdc4ad4238ccfe36f4bcb2ab80a6824000399405b",
+        "language": "fr"
+      },
+      {
+        "source_id": "laws-lois-xml:L-2:230(3)",
+        "revision": "855cdfc",
+        "sha256": "57c8dfa2e2a525086cfc7854ef5647df3a289a4af54e4180a7be6777a60f8034",
+        "language": "en"
+      },
+      {
+        "source_id": "laws-lois-xml:L-2:230(3)",
+        "revision": "855cdfc",
+        "sha256": "916adc9f331e36b6b09353769b6c2fa8d61da68c6fbb3cb38d175805f4e2e9df",
+        "language": "fr"
+      }
+    ],
+    "interpretation_bundle_id": "interp-clc-230-v2",
+    "reference_representation": {
+      "binder": "q : CaLaw.Labour.Offer",
+      "proposition": "CaLaw.Labour.shortfall q",
+      "target": "CaLaw.Labour.violation q = true",
+      "relation": "iff"
+    },
+    "variable_mapping": {
+      "employment": "q.employment",
+      "months": "q.months",
+      "writtenNoticeWeeks": "q.writtenNoticeWeeks",
+      "regularPayWeeks": "q.regularPayWeeks"
+    },
+    "domain": {},
+    "assumptions": [],
+    "adapter_id": null,
+    "adapter": null,
+    "native_theorem": "CaLaw.Labour.violation_iff",
+    "route": "C",
+    "dependencies": [],
+    "expected_scope": "A covered termination falls short if credited written notice and regular wages in lieu together fall below the applicable whole-week minimum."
+  },
+  {
+    "protocol": "semantica-binding/1",
+    "semantic_id": "calaw-clc-230-1.1",
+    "project_id": "lean-canadian-law",
+    "project_revision": "calaw-semantics-v2",
+    "lean_module": "CaLaw.Semantics.Labour",
+    "declaration": "CaLaw.Labour.matchesTier",
+    "sources": [
+      {
+        "source_id": "laws-lois-xml:L-2:230(1)",
+        "revision": "855cdfc",
+        "sha256": "08bfd43d97de66b05819711cd200ce56da34c4742b521c3ddd48983abeeb0b03",
+        "language": "en"
+      },
+      {
+        "source_id": "laws-lois-xml:L-2:230(1)",
+        "revision": "855cdfc",
+        "sha256": "653f4802f7627c240d959ceb7b887243c559ba8c5e86371de9c3decce994b30b",
+        "language": "fr"
+      },
+      {
+        "source_id": "laws-lois-xml:L-2:230(1.1)",
+        "revision": "855cdfc",
+        "sha256": "98899b3b451d1f733620696abd7afc1ee6f36a4f5570165b948377cf85914bd4",
+        "language": "en"
+      },
+      {
+        "source_id": "laws-lois-xml:L-2:230(1.1)",
+        "revision": "855cdfc",
+        "sha256": "bedd3734d5dc967ccaf40953fc865bea558d01084086209ee8047cacf63859ff",
+        "language": "fr"
+      },
+      {
+        "source_id": "laws-lois-xml:L-2:230(2.2)",
+        "revision": "855cdfc",
+        "sha256": "ca6aca22af3b0582a2528020b02442bf3e1dc8c446f01335c469954014ea2f2e",
+        "language": "en"
+      },
+      {
+        "source_id": "laws-lois-xml:L-2:230(2.2)",
+        "revision": "855cdfc",
+        "sha256": "f7f488544fcf37134ba39dbcdc4ad4238ccfe36f4bcb2ab80a6824000399405b",
+        "language": "fr"
+      },
+      {
+        "source_id": "laws-lois-xml:L-2:230(3)",
+        "revision": "855cdfc",
+        "sha256": "57c8dfa2e2a525086cfc7854ef5647df3a289a4af54e4180a7be6777a60f8034",
+        "language": "en"
+      },
+      {
+        "source_id": "laws-lois-xml:L-2:230(3)",
+        "revision": "855cdfc",
+        "sha256": "916adc9f331e36b6b09353769b6c2fa8d61da68c6fbb3cb38d175805f4e2e9df",
+        "language": "fr"
+      }
+    ],
+    "interpretation_bundle_id": "interp-clc-230-v2",
+    "reference_representation": {
+      "binder": "q : CaLaw.Labour.Period",
+      "proposition": "CaLaw.Labour.schedule q",
+      "target": "CaLaw.Labour.matchesTier q = true",
+      "relation": "iff"
+    },
+    "variable_mapping": {
+      "months": "q.months",
+      "weeks": "q.weeks"
+    },
+    "domain": {},
+    "assumptions": [],
+    "adapter_id": null,
+    "adapter": null,
+    "native_theorem": "CaLaw.Labour.tier_iff",
+    "route": "C",
+    "dependencies": [],
+    "expected_scope": "Use the highest completed continuous service tier, from two weeks at three months up to eight weeks at eight years."
+  },
+  {
+    "protocol": "semantica-binding/1",
+    "semantic_id": "calaw-clc-230-2.2",
+    "project_id": "lean-canadian-law",
+    "project_revision": "calaw-semantics-v2",
+    "lean_module": "CaLaw.Semantics.Labour",
+    "declaration": "CaLaw.Labour.missed",
+    "sources": [
+      {
+        "source_id": "laws-lois-xml:L-2:230(1)",
+        "revision": "855cdfc",
+        "sha256": "08bfd43d97de66b05819711cd200ce56da34c4742b521c3ddd48983abeeb0b03",
+        "language": "en"
+      },
+      {
+        "source_id": "laws-lois-xml:L-2:230(1)",
+        "revision": "855cdfc",
+        "sha256": "653f4802f7627c240d959ceb7b887243c559ba8c5e86371de9c3decce994b30b",
+        "language": "fr"
+      },
+      {
+        "source_id": "laws-lois-xml:L-2:230(1.1)",
+        "revision": "855cdfc",
+        "sha256": "98899b3b451d1f733620696abd7afc1ee6f36a4f5570165b948377cf85914bd4",
+        "language": "en"
+      },
+      {
+        "source_id": "laws-lois-xml:L-2:230(1.1)",
+        "revision": "855cdfc",
+        "sha256": "bedd3734d5dc967ccaf40953fc865bea558d01084086209ee8047cacf63859ff",
+        "language": "fr"
+      },
+      {
+        "source_id": "laws-lois-xml:L-2:230(2.2)",
+        "revision": "855cdfc",
+        "sha256": "ca6aca22af3b0582a2528020b02442bf3e1dc8c446f01335c469954014ea2f2e",
+        "language": "en"
+      },
+      {
+        "source_id": "laws-lois-xml:L-2:230(2.2)",
+        "revision": "855cdfc",
+        "sha256": "f7f488544fcf37134ba39dbcdc4ad4238ccfe36f4bcb2ab80a6824000399405b",
+        "language": "fr"
+      },
+      {
+        "source_id": "laws-lois-xml:L-2:230(3)",
+        "revision": "855cdfc",
+        "sha256": "57c8dfa2e2a525086cfc7854ef5647df3a289a4af54e4180a7be6777a60f8034",
+        "language": "en"
+      },
+      {
+        "source_id": "laws-lois-xml:L-2:230(3)",
+        "revision": "855cdfc",
+        "sha256": "916adc9f331e36b6b09353769b6c2fa8d61da68c6fbb3cb38d175805f4e2e9df",
+        "language": "fr"
+      }
+    ],
+    "interpretation_bundle_id": "interp-clc-230-v2",
+    "reference_representation": {
+      "binder": "q : CaLaw.Labour.Statement",
+      "proposition": "CaLaw.Labour.late q",
+      "target": "CaLaw.Labour.missed q = true",
+      "relation": "iff"
+    },
+    "variable_mapping": {
+      "fortnightBefore": "q.fortnightBefore",
+      "route": "q.route",
+      "now": "q.now",
+      "delivered": "q.delivered"
+    },
+    "domain": {},
+    "assumptions": [],
+    "adapter_id": null,
+    "adapter": null,
+    "native_theorem": "CaLaw.Labour.missed_iff",
+    "route": "C",
+    "dependencies": [],
+    "expected_scope": "Check the outer deadline for the written benefits statement by route, using the notice day for combined notice shorter than two weeks."
+  },
+  {
+    "protocol": "semantica-binding/1",
+    "semantic_id": "calaw-clc-230-3",
+    "project_id": "lean-canadian-law",
+    "project_revision": "calaw-semantics-v2",
+    "lean_module": "CaLaw.Semantics.Labour",
+    "declaration": "CaLaw.Labour.covered",
+    "sources": [
+      {
+        "source_id": "laws-lois-xml:L-2:230(1)",
+        "revision": "855cdfc",
+        "sha256": "08bfd43d97de66b05819711cd200ce56da34c4742b521c3ddd48983abeeb0b03",
+        "language": "en"
+      },
+      {
+        "source_id": "laws-lois-xml:L-2:230(1)",
+        "revision": "855cdfc",
+        "sha256": "653f4802f7627c240d959ceb7b887243c559ba8c5e86371de9c3decce994b30b",
+        "language": "fr"
+      },
+      {
+        "source_id": "laws-lois-xml:L-2:230(1.1)",
+        "revision": "855cdfc",
+        "sha256": "98899b3b451d1f733620696abd7afc1ee6f36a4f5570165b948377cf85914bd4",
+        "language": "en"
+      },
+      {
+        "source_id": "laws-lois-xml:L-2:230(1.1)",
+        "revision": "855cdfc",
+        "sha256": "bedd3734d5dc967ccaf40953fc865bea558d01084086209ee8047cacf63859ff",
+        "language": "fr"
+      },
+      {
+        "source_id": "laws-lois-xml:L-2:230(2.2)",
+        "revision": "855cdfc",
+        "sha256": "ca6aca22af3b0582a2528020b02442bf3e1dc8c446f01335c469954014ea2f2e",
+        "language": "en"
+      },
+      {
+        "source_id": "laws-lois-xml:L-2:230(2.2)",
+        "revision": "855cdfc",
+        "sha256": "f7f488544fcf37134ba39dbcdc4ad4238ccfe36f4bcb2ab80a6824000399405b",
+        "language": "fr"
+      },
+      {
+        "source_id": "laws-lois-xml:L-2:230(3)",
+        "revision": "855cdfc",
+        "sha256": "57c8dfa2e2a525086cfc7854ef5647df3a289a4af54e4180a7be6777a60f8034",
+        "language": "en"
+      },
+      {
+        "source_id": "laws-lois-xml:L-2:230(3)",
+        "revision": "855cdfc",
+        "sha256": "916adc9f331e36b6b09353769b6c2fa8d61da68c6fbb3cb38d175805f4e2e9df",
+        "language": "fr"
+      }
+    ],
+    "interpretation_bundle_id": "interp-clc-230-v2",
+    "reference_representation": {
+      "binder": "q : CaLaw.Labour.Employment",
+      "proposition": "CaLaw.Labour.termination q",
+      "target": "CaLaw.Labour.covered q = true",
+      "relation": "iff"
+    },
+    "variable_mapping": {
+      "terminated": "q.terminated",
+      "laidOff": "q.laidOff",
+      "exceptionApplies": "q.exceptionApplies"
+    },
+    "domain": {},
+    "assumptions": [],
+    "adapter_id": null,
+    "adapter": null,
+    "native_theorem": "CaLaw.Labour.covered_iff",
+    "route": "C",
+    "dependencies": [],
+    "expected_scope": "A layoff establishes termination for this Division if the prescribed exception is known to be absent. Independent termination remains sufficient."
   }
 ]
