@@ -31,3 +31,5 @@ The rule changes below implement the semantic findings. The definition-link find
 ## Corrected recheck
 
 The same reader passed all six goldens and the threshold/formula classification. The recheck identified two successive wording refinements to the discharge eligibility explanation and an intermittent-sentence application wording refinement. After these corrections the [final verdict](steward-second-reading-final-2026-12-16.json) reports 136 of 136 judgments ok. The named definition and temporal gaps remain explicit. The verdict addresses the pinned statutory record, with no cross-family credit or separate shared-meaning ruling for the marked bilingual differences.
+
+Steward retains this block in the Layer 4 judgement queue. The complete clean independent bilingual recheck and the recorded limits allow landing before a different model family judges it.
