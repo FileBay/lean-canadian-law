@@ -10,8 +10,10 @@
     "layer": "adversarial",
     "drafterModelFamily": "Google Gemini (Gemini 4 Neon)",
     "sameFamilyAsDrafter": false,
-    "statementHash": "stmt-85ac70cd",
-    "scope": "46 rules / 368 rule fields; full English and French statutory pass; Layers 0-2 preflight and adversarial patterns screened"
+    "statementHash": "stmt-fba45961",
+    "scope": "46 rules / 368 rule fields; full English and French statutory pass; Layers 0-2 preflight and adversarial patterns screened",
+    "registryScopeHash": "stmt-85ac70cd",
+    "statementHashNote": "Claim issue #1190 and the generator header carry stmt-fba45961; the block registry notes additionally report stmt-85ac70cd as a hash computed from registry scope. This run uses the claim issue hash for the PR gate and preserves the registry discrepancy."
   },
   "mechanicalLayers": {
     "generatorLayer0": "PASS: python3 tools/rules_eta-admin-objections-appeals.py; 46 rules; all quote, override-word, section, and defLink checks pass.",
