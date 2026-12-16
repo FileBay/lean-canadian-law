@@ -6978,20 +6978,39 @@
     },
     {
       "act": "Criminal Code (C-46)",
-      "claimIssue": null,
-      "claimedOn": null,
-      "holder": null,
+      "claimIssue": 1249,
+      "claimedOn": "2026-12-16",
+      "holder": "FileBay",
       "id": "cc-theft-devices-misappropriation",
       "landedOn": null,
-      "notes": "Proposed subdivision of the Part IX scope approved in #976. See the scope decision on #1139. Section 333.1 remains in cc-theft-robbery.",
+      "notes": "Proposed subdivision of the Part IX scope approved in #976; scope decision on #1139. Claimed as issue #1249; Steward approved it whole on 16 Dec 2026 (12 live sections in ss. 333.11-333.2 and 335-342.2, s. 337 repealed). Encoded ss. 333.11, 333.2, 335, 336, 338, 339, 340, 341, 342, 342.01, 342.1 and 342.2 of the Criminal Code in CaLaw/Rules/TheftDevicesMisappropriation.lean from tools/rules_cc-theft-devices-misappropriation.py (data-driven), importing CaLaw.Rules; s. 333.1 stays in cc-theft-robbery. 60 rules (29 prohibition, 20 definition, 5 power, 3 penalty, 2 duty, 1 exemption), no typed formulas (no provision computes an amount), 7 override edges, all resolved inside the block (the s. 335(1) subjectTo edges on both limbs to the s. 335(1.1) occupant exception, that exception's edge to s. 335(1), the three 'no order of forfeiture' limits to the forfeiture powers of ss. 333.2(4), 342.01(2) and 342.2(2), and the s. 342(2) consent limit to the forum power), 48 definition links, 12 maximum terms recorded in amounts and checked against the quotes, 97 prose conditions on 44 rules recorded as marked debt under Design Plan v2. Definition closure: encoded in-block are coastal waters of Canada, lumber and lumbering equipment (s. 339(6)), personal authentication information and traffic (s. 342(4)), the nine live s. 342.1(2) terms (data is repealed) and device (s. 342.2(4)). Relied on by reference: credit card (s. 321), theft (s. 322) and ss. 333.1, 334 and 348 (cc-theft-robbery), vessel (s. 320.11), mischief (s. 430), and the s. 2 terms motor vehicle, cattle, peace officer, document of title to goods or lands, valuable security, testamentary instrument and trustee. Named gaps: motor vehicle theft offence and electronic device suitable for committing theft of a motor vehicle (undefined in the Act), same event or series of events, lawful excuse, colour of right, fraudulently, fraudulent purpose, judicial or official document, registered timber mark and knowledge or intent elements that live in case law. Applicability: s. 333.11 in force 15 Jul 2026 (2026, c. 11, s. 9), s. 333.2 in force 20 Jul 2024 (2024, c. 17, s. 370), the rest earlier. Second reading: same-family, four rounds of fresh Anthropic Claude readers with the English and French text (round 1: 540 fields, 7 wrong, 31 defensible; round 2: 140 fields, 3 wrong, 7 defensible; round 3: 45 fields, 0 wrong, 2 defensible); every wrong finding applied; record in verifications/cc-theft-devices-misappropriation/second-reading-2026-12-16.md. Accounting (tools/accounting.py): 60 rules, 11 items adjudicated, none a defect: 'device' (7) and 'traffic' (2) match definitions that apply only in ss. 342.2, 342 and 342.1, not where the word appears; 'in the absence of' (2) in the ss. 338(3) and 339(4) presumptions is not an override. Statement hash: stmt-aa6b1e30, from claim issue 1249.",
       "scope": "Part IX, ss. 333.11–333.2 and 335–342.2 (12 live sections)",
-      "status": "unclaimed",
+      "status": "done",
       "title": "Theft devices and misappropriation",
-      "updated": "2026-12-15",
-      "verifications": [],
+      "updated": "2026-12-16",
+      "verifications": [
+        {
+          "layer": "second-reading",
+          "who": "lawyer agent run as fresh sub-agents, same-family: Anthropic Claude (claude-opus-5-5) in Claude Code, the same model family as the drafter",
+          "date": "2026-12-16",
+          "sourceVersion": "Criminal Code (C-46), Justice Canada laws-lois-xml commit 855cdfc65207a6906c414e09a77d7f93267c5356; English eng/acts/C-46.xml and French fra/lois/C-46.xml, lims:pit-date 2026-07-18, lims:current-date 2026-07-21",
+          "scope": "all 60 rules, 9 fields each, English and French, in round 1 (540 fields); revised rules and every statement in rounds 2 and 3",
+          "found": "Round 1: 7 wrong (6 quotes running into a marginal note or history line, 1 statement), 31 defensible; round 2: 3 wrong (statements damaged by the editorial-note cleanup), 7 defensible; round 3: 0 wrong, 2 defensible. All wrong findings applied.",
+          "artifact": "verifications/cc-theft-devices-misappropriation/second-reading-2026-12-16.md and the four verdict files beside it",
+          "notChecked": [
+            "case law",
+            "guidance divergence",
+            "provisions outside the closure",
+            "versions after the pinned date"
+          ]
+        }
+      ],
       "dependsOn": [
         "cc-theft-robbery"
-      ]
+      ],
+      "comparators": "not-applicable",
+      "boundary": "not-applicable",
+      "properties": "not-applicable"
     },
     {
       "act": "Criminal Code (C-46)",
