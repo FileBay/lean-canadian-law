@@ -15,8 +15,10 @@ has no reporting transaction domain, so no typed condition or formula
 is invented. Every threshold is also carried as an exact amount.
 
 Named gaps: section 5 makes this Part subject to Parts 5 and 6, which
-this block does not encode. Those that bear on these rules are sections
-126 to 129 (two or more amounts within 24 consecutive hours), 140 to
+this block does not encode. Those that bear on these rules include
+sections 125 (conversion into Canadian dollars), 126 to 129 (two or
+more amounts within 24 consecutive hours), 131 and 132 (how and when
+reports are sent), 133 (who reports for an employee or agent), 140 to
 143 (receipt through an authorized person or entity), 151 (virtual
 currency received as compensation for validating a transaction, or a
 nominal amount moved solely to validate one), 152 (Schedule information
