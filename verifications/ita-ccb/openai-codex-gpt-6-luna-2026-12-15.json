@@ -11,13 +11,13 @@
   "scope": "57 of 57 rules, 456 of 456 fields (kind, actor, statement, conditions, amounts, formula, overrides, defLinks), bilingual EN/FR review; pattern sweep 1-93",
   "summary": {
     "rulesTotal": 57,
-    "rulesAllOk": 39,
+    "rulesAllOk": 38,
     "fieldsTotal": 456,
     "countsByVerdict": {
-      "ok": 437,
+      "ok": 436,
       "wrong": 2,
       "missing": 0,
-      "contestable": 17
+      "contestable": 18
     },
     "countsByField": {
       "kind": {
@@ -63,10 +63,10 @@
         "contestable": 2
       },
       "defLinks": {
-        "ok": 45,
+        "ok": 44,
         "wrong": 0,
         "missing": 0,
-        "contestable": 12
+        "contestable": 13
       }
     },
     "anchorFailures": 0,
@@ -128,9 +128,10 @@
           "anchor": ""
         },
         "defLinks": {
-          "verdict": "ok",
-          "reason": "Links the cohabiting-spouse definition and the three in-block rules that feed the two income inputs (ss. 122.61(3), (3.1), 122.62(7)(b)). Sections 122.62(5)(b) and (6)(b) override the result rather than feed it and are linked from the consuming Q, O and (1.2) rules.",
-          "anchor": ""
+          "verdict": "contestable",
+          "reason": "The original Gemini second reading says this definition must directly link the death/separation deemings in s.122.62(5)(b) and (6)(b); the later Claude cross-family reading says those rules displace adjusted income and are linked from consuming rules. The later reading supplied no quotation for its contrary defLinks conclusion, so the difference cannot be resolved under quoted-evidence-only adjudication.",
+          "anchor": "the eligible individual’s adjusted income for the year is deemed to be equal to the eligible individual’s income for the year",
+          "adjudicationNote": "Gemini marked missing; Claude marked ok without a quoted basis. Retained as contestable."
         }
       }
     },
@@ -2986,6 +2987,12 @@
   },
   "priorRunDisagreements": [
     {
+      "rule": "ITA-122.6-AI",
+      "field": "defLinks",
+      "thisRun": "contestable",
+      "basis": "Gemini quoted the adjusted-income deeming in s.122.62(5)(b)/(6)(b); the Claude ok verdict supplied no quotation for the contrary defLinks call."
+    },
+    {
       "rule": "ITA-122.6-EI",
       "field": "overrides",
       "thisRun": "contestable",
@@ -3110,6 +3117,12 @@
       "field": "actor",
       "thisRun": "contestable",
       "basis": "Gemini marked ok without actor reasoning; Anthropic quoted “shall be based on the age...” and marked actor contestable. The conflict is preserved."
+    },
+    {
+      "rule": "ITA-122.61-6",
+      "field": "bilingual meaning",
+      "thisRun": "agree",
+      "basis": "Gemini describes EN “description of F” and FR “l’élément F de la troisième formule”; Claude says these refer to the same historical F. The added French specificity clarifies the same reference; no operative divergence remains."
     }
   ],
   "escalations": [
