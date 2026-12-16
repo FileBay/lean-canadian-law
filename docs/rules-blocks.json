@@ -4003,6 +4003,61 @@
             "versions after the pinned date"
           ],
           "statementHash": "stmt-4f0fd5bf"
+        },
+        {
+          "layer": "cross-family-judge",
+          "who": "independent cross-family lawyer agent — OpenAI Codex, gpt-6-luna",
+          "date": "2026-12-15",
+          "sourceVersion": "Excise Tax Act (E-15), Justice Canada XML snapshot 855cdfc65207a6906c414e09a77d7f93267c5356; English and French lims:pit-date 2026-10-29 (consolidation 2026-10-30)",
+          "scope": "22/22 rules; 176/176 field judgments across kind, actor, statement, conditions, amounts, formula, overrides and defLinks; English and French text read for every rule.",
+          "found": {
+            "byField": {
+              "statement": {
+                "wrong": 20,
+                "contestable": 2
+              },
+              "defLinks": {
+                "missing": 4,
+                "wrong": 1,
+                "contestable": 1
+              },
+              "overrides": {
+                "wrong": 1,
+                "contestable": 6
+              },
+              "conditions": {
+                "missing": 3,
+                "contestable": 4
+              },
+              "actor": {
+                "contestable": 2
+              },
+              "amounts": {
+                "wrong": 1
+              },
+              "kind": {
+                "contestable": 1
+              }
+            },
+            "classes": [
+              "editorial commentary embedded in statements",
+              "narrowed statutory timing or scope",
+              "missing or irrelevant definition links",
+              "incomplete override/deeming coverage",
+              "bilingual wording divergence",
+              "upper-limit amount mislabeled as minimum",
+              "compound-kind question"
+            ],
+            "summary": "130 fields ok; 46 non-ok: 23 wrong, 16 contestable and 7 missing. Main pattern: reviewer and implementation commentary embedded in operative statements. Additional findings concern definition links, s. 280 override/deeming edges, s. 280.3 conditions, and the $25 upper limit."
+          },
+          "artifact": "verifications/eta-admin-return-interest/openai-codex-gpt-6-luna-r3-2026-12-15.json, verifications/eta-admin-return-interest/openai-codex-gpt-6-luna-r3-2026-12-15.md, and verifications/eta-admin-return-interest/packets-openai-codex-gpt-6-luna-r3-2026-12-15.json",
+          "notChecked": [
+            "case law",
+            "guidance divergence",
+            "provisions outside the closure",
+            "versions after the pinned date"
+          ],
+          "statementHash": "stmt-4f0fd5bf"
         }
       ],
       "boundary": "suite-passing",
