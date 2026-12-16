@@ -1234,10 +1234,10 @@
   "section": "123",
   "kind": "definition",
   "actor": "the Act",
-  "statement": "In section 121, Part IX and Schedules V to X, “residential complex” means (a) that part of a building containing one or more residential units with common areas, appurtenances, and reasonably necessary contiguous/subjacent land, (b) a semi-detached house, rowhouse unit, residential condominium unit, or similar separate parcel of real property that is a residential unit with attributable land/common areas, (c) the whole of a para. (a) building or para. (b)(i) premises owned by or sold to an individual and used primarily as a place of residence of the individual, a related individual, or a former spouse/common-law partner, (d) a mobile home (with attributable land where affixed to land other than a site in a residential trailer park), and (e) a floating home; EXCLUDING a hotel, motel, inn, boarding house, lodging house, or similar premises not described in para. (c) where all or substantially all of the leases/licences/similar arrangements provide (or are expected to provide) for continuous possession or use of less than 60 days.",
+  "statement": "In section 121, Part IX and Schedules V to X, “residential complex” means (a) that part of a building in which one or more residential units are located, together with (i) that part of any common areas, other appurtenances to the building, and land immediately contiguous to the building that is reasonably necessary for the use and enjoyment of the building as a place of residence for individuals, and (ii) that proportion of the land subjacent to the building that that part of the building is of the whole building, (b) that part of a building that is (i) the whole or part of a semi-detached house, rowhouse unit, residential condominium unit, or other similar premises that is, or is intended to be, a separate parcel or other division of real property owned, or intended to be owned, apart from any other unit in the building, and (ii) a residential unit, together with that proportion of any common areas, other appurtenances to the building, and land subjacent or immediately contiguous to the building that is attributable to the unit and reasonably necessary for its use and enjoyment as a place of residence for individuals, (c) the whole of a para. (a) building, or the whole of a subpara. (b)(i) premises, owned by or supplied by way of sale to an individual and used primarily as a place of residence of the individual, a related individual, or a former spouse or common-law partner of the individual, together with (i) for a para. (a) building, any appurtenances to the building, the subjacent land, and that part of the immediately contiguous land that are reasonably necessary for the use and enjoyment of the building, and (ii) for a subpara. (b)(i) premises, that part of any common areas, other appurtenances to the building, and subjacent or immediately contiguous land that is attributable to the unit and reasonably necessary for its use and enjoyment, (d) a mobile home, together with any appurtenances and, where affixed to land (other than a site in a residential trailer park) for use and enjoyment as a place of residence for individuals, the attributable subjacent or immediately contiguous land reasonably necessary for that purpose, and (e) a floating home; EXCLUDING a building, or part of a building, that is a hotel, motel, inn, boarding house, lodging house, or other similar premises (and attributable land and appurtenances) where the building is not described in para. (c) and all or substantially all of the leases, licences, or similar arrangements under which residential units in the building or part are supplied provide, or are expected to provide, for periods of continuous possession or use of less than 60 days. ('common-law partner' and 'residential trailer park' (s. 123(1)), and 'related' persons (s. 126), are outside this block.)",
   "conditions": [
-   "includes (a) building part with residential unit(s), (b) semi-detached/rowhouse/condo unit, (c) whole building/premises owned by or sold to an individual used primarily as residence, (d) mobile home (excluding residential trailer park site land), (e) floating home",
-   "excludes hotel, motel, inn, boarding house, lodging house, or similar premises where NOT described in para. (c) AND all or substantially all leases/licences provide or are expected to provide continuous possession or use of < 60 days"
+   "includes (a) building part with residential unit(s) plus reasonably necessary part of common areas/appurtenances/contiguous land for residential use and proportional subjacent land, (b) building part that is (i) whole/part of a semi-detached house, rowhouse unit, residential condo unit, or similar premises that is (or is intended to be) a separate parcel/division of real property owned (or intended to be owned) apart from other units AND (ii) a residential unit, with attributable reasonably necessary proportion of common areas/appurtenances/subjacent or contiguous land for residential use, (c) whole para. (a) building or subpara. (b)(i) premises owned by or supplied by sale to an individual and used primarily as residence of the individual, a related individual, or a former spouse/common-law partner (with para. (c)(i)-(ii) appurtenances/land for use/enjoyment of the building/unit), (d) mobile home with appurtenances and (if affixed to land other than a residential trailer park site for residential use) attributable reasonably necessary subjacent/contiguous land, or (e) floating home",
+   "excludes a building or part of a building that is a hotel, motel, inn, boarding house, lodging house, or similar premises (and attributable land/appurtenances) where the building is NOT described in para. (c) AND all or substantially all leases, licences, or similar arrangements under which residential units in the building or part are supplied provide (or are expected to provide) for continuous possession or use of < 60 days"
   ],
   "overrides": [],
   "quote": "residential complex means (a) that part of a building in which one or more residential units are located, together with",
@@ -1251,7 +1251,8 @@
    "ETA-123-FLOATING-HOME",
    "ETA-123-PROPERTY",
    "ETA-123-REAL-PROPERTY",
-   "ETA-123-SALE"
+   "ETA-123-SALE",
+   "ETA-123-SUPPLY"
   ],
   "etaPosCond": [
    "and",
@@ -6058,9 +6059,58 @@
   "overrides": [
    {
     "kind": "deeming",
-    "target": "paragraphs (a) and (b) of the definition basic tax content in subsection 123(1)",
+    "target": "paragraphs (a) and (b) of the definition basic tax content in subsection 123(1) — para. (a) last acquisition or importation",
     "words": "shall be read as a reference to the last acquisition or importation of the property by the supplier and not the acquisition by the recipient at the time the qualifying supply is made",
-    "note": "reads supplier's acquisition/importation, supply, improvement, and recovery history into s. 123(1) 'basic tax content' (outside this block)",
+    "note": "reads supplier's last acquisition/importation into s. 123(1) 'basic tax content' (outside this block)",
+    "targetEncoded": false
+   },
+   {
+    "kind": "deeming",
+    "target": "paragraph (a) of the definition basic tax content in subsection 123(1) — para. (b) last supply",
+    "words": "shall be read as a reference to the last supply of the property to the supplier and not the supply to the recipient at the time the qualifying supply is made",
+    "note": "reads supplier's last supply into para. (a) of s. 123(1) 'basic tax content'",
+    "targetEncoded": false
+   },
+   {
+    "kind": "deeming",
+    "target": "paragraphs (a) and (b) of the definition basic tax content in subsection 123(1) — para. (c)(i) actions",
+    "words": "shall be read as a reference to actions by the supplier and not actions by the recipient",
+    "note": "attributes post-acquisition actions to supplier",
+    "targetEncoded": false
+   },
+   {
+    "kind": "deeming",
+    "target": "paragraphs (a) and (b) of the definition basic tax content in subsection 123(1) — para. (c)(ii) tax payable",
+    "words": "shall be read as a reference to tax that was payable, that would have been or would have become payable, that became payable or that had been payable by the supplier and not by the recipient",
+    "note": "attributes tax payable/notional tax to supplier",
+    "targetEncoded": false
+   },
+   {
+    "kind": "deeming",
+    "target": "paragraphs (a) and (b) of the definition basic tax content in subsection 123(1) — para. (c)(iii) person and status",
+    "words": "shall be read as a reference to the supplier and not to the recipient",
+    "note": "attributes person/status references to supplier",
+    "targetEncoded": false
+   },
+   {
+    "kind": "deeming",
+    "target": "paragraphs (a) and (b) of the definition basic tax content in subsection 123(1) — para. (c)(iv) exempt tax",
+    "words": "shall be read as a reference to tax that the supplier, and not the recipient, was exempt from paying",
+    "note": "attributes tax exemptions to supplier",
+    "targetEncoded": false
+   },
+   {
+    "kind": "deeming",
+    "target": "paragraphs (a) and (b) of the definition basic tax content in subsection 123(1) — para. (c)(v) SLFI provincial percentage",
+    "words": "shall be read as a reference to the supplier’s percentage for a participating province determined for the purposes of subsection 225.2(2) for the supplier’s taxation year that includes the time that an amount of tax became payable, or would have become payable while the supplier was a selected listed financial institution",
+    "note": "attributes s. 225.2(2) SLFI provincial percentages to supplier",
+    "targetEncoded": false
+   },
+   {
+    "kind": "deeming",
+    "target": "paragraphs (a) and (b) of the definition basic tax content in subsection 123(1) — para. (c)(vi) prior recoveries",
+    "words": "shall be read as a reference to all amounts that the supplier, and not the recipient, was, or would have been, entitled to recover by way of rebate, refund, remission or otherwise in respect of those actions",
+    "note": "attributes prior rebates/refunds/remissions to supplier",
     "targetEncoded": false
    }
   ],
