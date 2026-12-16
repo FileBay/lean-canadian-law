@@ -16,7 +16,7 @@ Judged all 21 rules and all eight fields per rule (168 field verdicts): kind, ac
 | --- | ---: | --- |
 | conditions, contestable | 1 | ETA-RP-284.01 |
 
-The s. 284.01 condition treats nonfiling as relevant where it causes the specified reporting failure. The text requires failure to report or provide prescribed material in a prescribed return, but does not expressly name nonfiling as an independent trigger. I recorded the broader gloss as contestable pending the prescribed-return context.
+The s. 284.01 condition treats nonfiling as relevant where it causes the specified reporting failure. The text requires failure to report or provide prescribed material in a prescribed return, but does not expressly name nonfiling as an independent trigger. I recorded the broader gloss as contestable pending the prescribed-return context. An isolated second reading of the EN/FR text reached the same distinction: nonfiling may cause the stated failure, but is not a separately named trigger; the text alone does not settle every wholly absent-return scenario.
 
 For s. 284.1(1), the two directional excesses calculate the absolute difference. The packet's accounting variable map defines `reportedAmountOrZero` as zero on a reporting failure or the reported amount on a misstatement, matching paragraphs (a) and (b); the formula verdict is ok.
 
@@ -29,7 +29,7 @@ For s. 285(a), both official texts state the component as `A - B`. The packet al
 - `tools/accounting.py`: **PASS**, 21 rules and zero unaccounted items.
 - `tools/comparators.py`: three French C1 parser notices on the $1,000 cap in both s. 284.1 formulas and the $250 floor in s. 285. The registry already documents these French pattern gaps as adjudicated; the bilingual source text confirms the operator directions.
 - `tools/boundary.py`: six theorems over three formula rules. The generated suite does not discriminate an s. 284.1(1) cap shift; the slice's targeted cap-edge cases and existing boundary-discrimination artifact cover that gap.
-- Targeted Lean and full `lake build CaLaw`: pending LeanLawBar's single build slot at the time this summary was drafted; results will be recorded before filing.
+- Targeted Lean check of `tests/boundary/BoundaryEtaAdminReliefDirectPenalties.lean`: **PASS**. Full `lake build CaLaw`: **PASS**, 148 jobs completed. Existing unrelated linter warnings were emitted in previously established modules.
 
 ## Prior readings
 
