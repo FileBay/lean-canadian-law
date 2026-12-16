@@ -1608,3 +1608,17 @@ no complete mechanical form. A marker scan for phrases such as
 prose"` can flag likely contamination, but a second reading must
 compare every statement against the provision and distinguish useful
 interpretive explanation from non-operative editorial text.
+
+### 96. A deduction total summarized without its statutory scope
+
+A summary of deductions used in a tax-credit calculation can
+drop the current year or an express exclusion when it compresses
+the statute into a short phrase such as "prior deductions".
+Instance: Income Tax Act s. 127.1(2)(e)(i), (g)(i), and
+s. 127.1(2.01) B(a), D(a) each count subsection 127(5)
+deductions for the year or a preceding taxation year, excluding
+amounts deemed deducted under s. 127.1(3); the initial rules
+summary omitted both limits. Check: compare each encoded
+deduction component with its official clause, including the
+period, attribution, and express exceptions. No complete
+mechanical check exists.
