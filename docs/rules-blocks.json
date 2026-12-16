@@ -6630,7 +6630,7 @@
       "scope": "SOR/2002-184 ss. 29.1, 30, 31, 32, 32.1, 33, 34, 35, 35.1 (9 live sections) and the s. 1(2) definitions they use",
       "status": "done",
       "title": "FINTRAC: money services business large cash and large virtual currency reporting and records (PCMLTFR)",
-      "updated": "2026-12-14",
+      "updated": "2026-12-15",
       "verifications": [
         {
           "layer": "second-reading",
@@ -6663,6 +6663,23 @@
             "provisions outside this block's XML scope"
           ],
           "artifact": "verifications/pcmltfr-msb-vasp-reporting-a/gemini-4-neon-2026-12-15.md"
+        },
+        {
+          "layer": "adversarial",
+          "who": "lawyer agent, Layer 5 adversarial re-reading, OpenAI Codex GPT-6 Luna (OpenAI Codex); supplemental blind read by an isolated fresh same-runner agent",
+          "date": "2026-12-15",
+          "sourceVersion": "Justice Canada laws-lois-xml commit 855cdfc65207a6906c414e09a77d7f93267c5356; PCMLTFR and PCMLTFA English and French, lims:pit-date 2026-03-26, lims:current-date 2026-03-31; SHA-256 digests in the raw verdict file",
+          "scope": "44 of 44 rules, 352 of 352 fields (kind, actor, statement, conditions, amounts, formula, overrides, defLinks); EN/FR shared-meaning comparison on all 44 rules; adversarial review against all 94 numbered and 3 unnumbered error-pattern checks",
+          "found": "339 ok, 7 wrong, 5 missing, 1 contestable. Findings: statement wrong x1 (PCMLTFR-D-CASH); statement missing x4 (30-1D, 30-1E, 33-1D, 33-1E); conditions wrong x2 (32.1-A, 35.1-A); defLinks wrong x4 (31, 32, 34, 35; duplicate PCMLTFR-D-PERSON links); defLinks missing x1 (D-EFT, links to initiation and final receipt); statement contestable x1 (D-CENTRE, section 41 attribution). Bilingual: 42 agree, 2 diverge-shared-meaning, 0 diverge-escalate. Pattern findings 17, 19, 23. No rules changed. No CBCA or provincial Securities Act intersection was identified in this block’s scope.",
+          "artifact": "verifications/pcmltfr-msb-vasp-reporting-a/openai-codex-gpt-6-luna-2026-12-15.md and .json",
+          "notChecked": [
+            "case law beyond applying the Daoust shared-meaning method",
+            "guidance divergence",
+            "provisions outside the encoded closure",
+            "versions after the pinned 2026-03-31 consolidation",
+            "transaction-specific historical applicability"
+          ],
+          "statementHash": "stmt-96231549 (claim issue 700)"
         }
       ],
       "dependsOn": [],
