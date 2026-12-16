@@ -2,12 +2,12 @@
   "schema": "calaw-semantic-coverage/2",
   "snapshot": "855cdfc65207a6906c414e09a77d7f93267c5356",
   "totals": {
-    "encoded": 7104,
-    "verified": 32,
-    "bindings": 34
+    "encoded": 7108,
+    "verified": 36,
+    "bindings": 38
   },
   "instruments": {
-    "acts_with_rules": 9,
+    "acts_with_rules": 10,
     "acts": 973,
     "regulations_with_rules": 1,
     "regulations": 4901
@@ -16,6 +16,10 @@
     "Bankruptcy and Insolvency Act (B-3)": {
       "encoded": 805,
       "verified": 0
+    },
+    "Canada Labour Code (L-2)": {
+      "encoded": 4,
+      "verified": 4
     },
     "Canada Pension Plan (C-8)": {
       "encoded": 582,
@@ -218,6 +222,12 @@
       "block": "cc-theft-robbery",
       "encoded": 43,
       "verified": 0
+    },
+    {
+      "act": "Canada Labour Code (L-2)",
+      "block": "clc-termination",
+      "encoded": 4,
+      "verified": 4
     },
     {
       "act": "Canada Pension Plan (C-8)",
@@ -1026,6 +1036,54 @@
       "scope": "The return must be required or would be required if Part I tax were payable, and must fall outside all four listed excluded return categories.",
       "unresolved": [
         "Supply the return’s classification and the actual and counterfactual obligation findings. The evaluator does not establish the underlying filing duties or that a return has been filed."
+      ]
+    },
+    {
+      "semantic_id": "calaw-clc-230-1",
+      "block": "clc-termination",
+      "rule": "CLC-230-1",
+      "competing": [],
+      "verdict": "VERIFIED",
+      "scope": "A covered termination falls short if credited written notice and regular wages in lieu together fall below the applicable whole-week minimum.",
+      "unresolved": [
+        "Regulatory exceptions and independent termination are input findings.",
+        "Promptness, calendar computation, fractional weeks, union notice and displacement are outside the proofs."
+      ]
+    },
+    {
+      "semantic_id": "calaw-clc-230-1.1",
+      "block": "clc-termination",
+      "rule": "CLC-230-1.1",
+      "competing": [],
+      "verdict": "VERIFIED",
+      "scope": "Use the highest completed continuous service tier, from two weeks at three months up to eight weeks at eight years.",
+      "unresolved": [
+        "Regulatory exceptions and independent termination are input findings.",
+        "Promptness, calendar computation, fractional weeks, union notice and displacement are outside the proofs."
+      ]
+    },
+    {
+      "semantic_id": "calaw-clc-230-2.2",
+      "block": "clc-termination",
+      "rule": "CLC-230-2.2",
+      "competing": [],
+      "verdict": "VERIFIED",
+      "scope": "Check the outer deadline for the written benefits statement by route, using the notice day for combined notice shorter than two weeks.",
+      "unresolved": [
+        "Regulatory exceptions and independent termination are input findings.",
+        "Promptness, calendar computation, fractional weeks, union notice and displacement are outside the proofs."
+      ]
+    },
+    {
+      "semantic_id": "calaw-clc-230-3",
+      "block": "clc-termination",
+      "rule": "CLC-230-3",
+      "competing": [],
+      "verdict": "VERIFIED",
+      "scope": "A layoff establishes termination for this Division if the prescribed exception is known to be absent. Independent termination remains sufficient.",
+      "unresolved": [
+        "Regulatory exceptions and independent termination are input findings.",
+        "Promptness, calendar computation, fractional weeks, union notice and displacement are outside the proofs."
       ]
     }
   ]

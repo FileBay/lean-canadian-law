@@ -1,8 +1,8 @@
 # Federal semantic coverage
 
-**32 of 7,104 encoded rules** have a proof at the stated scope across 34 verified bindings. Each block and rule ID counts once. Shared definitions in different modules count separately. Findings alone add no rule.
+**36 of 7,108 encoded rules** have a proof at the stated scope across 38 verified bindings. Each block and rule ID counts once. Shared definitions in different modules count separately. Findings alone add no rule.
 
-Some rules are encoded in **9 of 973 Acts** and **1 of 4,901 regulations**. Each instrument counts once across languages. Presence does not imply complete encoding. PCMLTFR blocks appear under the parent Act and include SOR/2002-184.
+Some rules are encoded in **10 of 973 Acts** and **1 of 4,901 regulations**. Each instrument counts once across languages. Presence does not imply complete encoding. PCMLTFR blocks appear under the parent Act and include SOR/2002-184.
 
 [Proof scopes, competing readings and open dependencies](coverage.json) · [Contributor guide](README.md)
 
@@ -11,6 +11,7 @@ Some rules are encoded in **9 of 973 Acts** and **1 of 4,901 regulations**. Each
 | Act | Verified | Encoded |
 |---|---:|---:|
 | Bankruptcy and Insolvency Act (B-3) | 0 | 805 |
+| Canada Labour Code (L-2) | 4 | 4 |
 | Canada Pension Plan (C-8) | 0 | 582 |
 | Canada Student Financial Assistance Act (S-22.7) | 0 | 161 |
 | Criminal Code (C-46) | 3 | 954 |
@@ -52,6 +53,7 @@ Some rules are encoded in **9 of 973 Acts** and **1 of 4,901 regulations**. Each
 | cc-sexual-offences | 0 | 30 |
 | cc-special-theft-rules | 0 | 21 |
 | cc-theft-robbery | 0 | 43 |
+| clc-termination | 4 | 4 |
 | cpp-admin-core | 0 | 47 |
 | cpp-admin-finance | 0 | 26 |
 | cpp-admin-review | 0 | 58 |

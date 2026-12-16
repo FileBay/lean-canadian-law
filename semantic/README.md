@@ -6,6 +6,9 @@ See the [snapshot](coverage.md) and [per-binding limits](coverage.json).
 Each successful semantic CI run publishes current tables in its summary
 and JSON in the semantic-checks-output artifact.
 
+See the [Canada Labour Code pilot](labour.md) for a worked example using
+deontic, defeasible and temporal reasoning.
+
 1. Pick a block in [the registry](../docs/rules-blocks.json) and an exact
    rule ID from its generated module. In [targets.json](targets.json)
    record these under a stable semantic ID. Use a null rule for auxiliary

@@ -13,6 +13,8 @@ concurrency:
 on:
   push:
     paths:
+      - "vendor/**"
+      - "tests/test_semantic_labour.py"
       - "CaLaw/Rules/**"
       - "CaLaw/Rules.lean"
       - "CaLawSemantics.lean"
@@ -66,6 +68,13 @@ jobs:
       - name: Verdict
         if: always()
         run: python3 tools/semantic_ci_verdict.py
+      - name: Save fresh certificates for review
+        uses: actions/upload-artifact@v4
+        with:
+          name: issued-certificates
+          path: .lake/semantic-v2/semantic/certificates/*.json
+          include-hidden-files: true
+          if-no-files-found: error
       - name: Replay each v2 proof and compare committed certificates
         run: python3 tools/semantics/v2.py replay
       - name: Publish scoped federal coverage

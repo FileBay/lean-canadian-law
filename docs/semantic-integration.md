@@ -7,6 +7,14 @@ both use [Semantica 88cd575](https://github.com/richardsondx/semantica/commit/88
 The proof and certificate protocols are v2. The binding, SDK, extension and
 workspace protocols remain v1. The consumer stays on Lean 4.23.0.
 
+## Current coverage
+
+The [Labour Code pilot](../semantic/labour.md) adds four route C checks to
+the migration baseline. The inventory now has 38 bindings (29 route B and
+nine route C), 31 interpretation bundles and 42 distinct text snapshots.
+It covers 36 distinct encoded rules. The pilot uses the pinned LawLib
+sources listed in the [module manifest](../vendor/lawlib.json).
+
 ## Migration record
 
 The v1 manifest listed each local interpretation twice, once as the named
@@ -22,7 +30,7 @@ before any proof runs.
    from the pinned Justice Canada XML. Missing inputs, duplicate IDs,
    conflicting text or remaining external dependencies stop the check.
 2. Materialize each original text under its source ID, revision and language.
-   The 34 bindings use 30 bundles and 34 distinct text snapshots. The
+   The original 34 bindings used 30 bundles and 34 distinct text snapshots. The
    context ledger preserves the previous domain descriptions, supplied
    findings, exclusions and original correspondence theorems. Semantica
    fingerprints both the ledger and the interpretation files.
@@ -43,7 +51,7 @@ before any proof runs.
 5. Require a fresh positive verdict for each binding, replay the full Lean
    proof and compare every regenerated envelope with the committed record.
    The old single v1 envelope is retired. The [coverage report](../semantic/coverage.json)
-   still lists unresolved interpretive questions. The 34 checks cover 32
+   still lists unresolved interpretive questions. The original 34 checks covered 32
    distinct encoded rule records. They do not establish a complete statutory
    interpretation or a decision about a real person.
 
@@ -53,8 +61,8 @@ Follow the [replay and regeneration instructions](../semantic/README.md).
 The normal repository target stays CaLaw. CI builds both CaLaw and
 CaLawSemantics, then prepares a separate, fresh project under
 `.lake/semantic-v2` with CaLawSemantics as the default. The optional
-project copies the original Lean sources and lockfile, including the six
-rule modules used by these proofs. It contains no stored certificates at
+project copies the original Lean sources and lockfile, including seven
+rule modules and the four LawLib sources. It contains no stored certificates at
 preparation. This keeps unrelated rule additions and local tooling out of
 the fingerprint while retaining the actual checked import closure.
 
