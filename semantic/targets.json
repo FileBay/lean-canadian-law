@@ -1,0 +1,200 @@
+{
+  "calaw-cwb-122.7-2-single-arithmetic": {
+    "block": "ita-cwb",
+    "rule": "CWB-122.7-2-single",
+    "competing": []
+  },
+  "calaw-oas-7-3-floor": {
+    "block": "oas-pension-eligibility-amount",
+    "rule": "OASP-7-3",
+    "competing": []
+  },
+  "calaw-cc-222-1-homicide": {
+    "block": "cc-homicide-causation",
+    "rule": "CC-222-1",
+    "competing": []
+  },
+  "calaw-cc-222-causation": {
+    "block": "cc-homicide-causation",
+    "rule": null,
+    "competing": []
+  },
+  "calaw-cc-222-5-pathways": {
+    "block": "cc-homicide-causation",
+    "rule": "CC-222-5",
+    "competing": []
+  },
+  "calaw-cc-222-outcome": {
+    "block": "cc-homicide-causation",
+    "rule": "CC-222-6",
+    "competing": [
+      "Broad false evidence versus testimony only for non-testimonial evidence."
+    ]
+  },
+  "calaw-cwb-122.7-2-family-arithmetic": {
+    "block": "ita-cwb",
+    "rule": "CWB-122.7-2-family",
+    "competing": []
+  },
+  "calaw-oas-7-2-indexation-floor": {
+    "block": "oas-pension-eligibility-amount",
+    "rule": "OASP-7-2",
+    "competing": []
+  },
+  "calaw-cc-222-6-changes": {
+    "block": "cc-homicide-causation",
+    "rule": "CC-222-6",
+    "competing": [
+      "Broad false evidence versus testimony only for non-testimonial evidence."
+    ]
+  },
+  "calaw-cwb-122.7-3a": {
+    "block": "ita-cwb",
+    "rule": "CWB-122.7-3a",
+    "competing": []
+  },
+  "calaw-cwb-122.7-3b": {
+    "block": "ita-cwb",
+    "rule": "CWB-122.7-3b",
+    "competing": [
+      "D(b) and D(c) can both apply when there is an eligible dependant and a disability-eligible spouse. Branch priority remains open."
+    ]
+  },
+  "calaw-cwb-122.7-3c": {
+    "block": "ita-cwb",
+    "rule": "CWB-122.7-3c",
+    "competing": [
+      "D(b) and D(c) can both apply when there is an eligible dependant and a disability-eligible spouse. Branch priority remains open."
+    ]
+  },
+  "calaw-cwb-122.7-1.3a": {
+    "block": "ita-cwb",
+    "rule": "CWB-122.7-1.3a",
+    "competing": []
+  },
+  "calaw-cwb-122.7-1.3b": {
+    "block": "ita-cwb",
+    "rule": "CWB-122.7-1.3b",
+    "competing": []
+  },
+  "calaw-cwb-122.72-1": {
+    "block": "ita-cwb",
+    "rule": "CWB-122.72-1",
+    "competing": []
+  },
+  "calaw-cwb-d-eind": {
+    "block": "ita-cwb",
+    "rule": "CWB-D-EIND",
+    "competing": []
+  },
+  "calaw-cwb-122.72-2": {
+    "block": "ita-cwb",
+    "rule": "CWB-122.72-2",
+    "competing": []
+  },
+  "calaw-cwb-122.72-3a": {
+    "block": "ita-cwb",
+    "rule": "CWB-122.72-3a",
+    "competing": []
+  },
+  "calaw-cwb-122.72-3b": {
+    "block": "ita-cwb",
+    "rule": "CWB-122.72-3b",
+    "competing": []
+  },
+  "calaw-cwb-122.72-4": {
+    "block": "ita-cwb",
+    "rule": "CWB-122.72-4",
+    "competing": []
+  },
+  "calaw-cwb-122.72-5": {
+    "block": "ita-cwb",
+    "rule": "CWB-122.72-5",
+    "competing": []
+  },
+  "calaw-cwb-122.72-6": {
+    "block": "ita-cwb",
+    "rule": "CWB-122.72-6",
+    "competing": []
+  },
+  "calaw-cwb-122.72-7": {
+    "block": "ita-cwb",
+    "rule": "CWB-122.72-7",
+    "competing": []
+  },
+  "calaw-cwb-122.7-5a": {
+    "block": "ita-cwb",
+    "rule": "CWB-122.7-5a",
+    "competing": []
+  },
+  "calaw-cwb-122.7-5b": {
+    "block": "ita-cwb",
+    "rule": "CWB-122.7-5b",
+    "competing": []
+  },
+  "calaw-cwb-122.7-10a": {
+    "block": "ita-cwb",
+    "rule": "CWB-122.7-10a",
+    "competing": []
+  },
+  "calaw-cwb-122.7-10b": {
+    "block": "ita-cwb",
+    "rule": "CWB-122.7-10b",
+    "competing": []
+  },
+  "calaw-cwb-122.7-11a": {
+    "block": "ita-cwb",
+    "rule": "CWB-122.7-11a",
+    "competing": []
+  },
+  "calaw-cwb-122.7-11b": {
+    "block": "ita-cwb",
+    "rule": "CWB-122.7-11b",
+    "competing": []
+  },
+  "calaw-cwb-122.7-12a": {
+    "block": "ita-cwb",
+    "rule": "CWB-122.7-12a",
+    "competing": []
+  },
+  "calaw-cwb-122.7-12b": {
+    "block": "ita-cwb",
+    "rule": "CWB-122.7-12b",
+    "competing": []
+  },
+  "calaw-cwb-122.7-12c": {
+    "block": "ita-cwb",
+    "rule": "CWB-122.7-12c",
+    "competing": []
+  },
+  "calaw-cwb-122.7-12d": {
+    "block": "ita-cwb",
+    "rule": "CWB-122.7-12d",
+    "competing": []
+  },
+  "calaw-cwb-d-roi": {
+    "block": "ita-cwb",
+    "rule": "CWB-D-ROI",
+    "competing": []
+  },
+  "calaw-clc-230-1": {
+    "block": "clc-termination",
+    "rule": "CLC-230-1",
+    "competing": []
+  },
+  "calaw-clc-230-1.1": {
+    "block": "clc-termination",
+    "rule": "CLC-230-1.1",
+    "competing": []
+  },
+  "calaw-clc-230-2.2": {
+    "block": "clc-termination",
+    "rule": "CLC-230-2.2",
+    "competing": []
+  },
+  "calaw-clc-230-3": {
+    "block": "clc-termination",
+    "rule": "CLC-230-3",
+    "competing": []
+  }
+}
