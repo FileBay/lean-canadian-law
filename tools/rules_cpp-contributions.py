@@ -654,7 +654,13 @@ DATA = [
     rule(
         'CPP-11-6', '11(6)', '11', 'power', 'the Minister',
         'The Minister shall certify a religious sect or division for the purposes of section 11 where satisfied that the sect is a religious organization that has established tenets and teachings opposing acceptance of benefits from private or public insurance providing payments on death, disability, old age or retirement, does as a practice make reasonable provision for the support of dependent members, and was in existence in Canada on January 1, 1966 and has maintained those tenets, teachings and practices since that date, and that the sect or division has applied in prescribed form for certification.',
-        conditions=['the sect was in existence in Canada on January 1, 1966'],
+        conditions=[
+            'the religious sect is a religious organization that has established tenets and teachings that oppose the acceptance of benefits from any private or public insurance that provides for payments in the event of death, disability, old age or retirement',
+            'the religious sect does, as a practice, make provisions for the support of dependent members that are reasonable in view of their general level of living',
+            'the sect was in existence in Canada on January 1, 1966',
+            'the religious sect has been maintaining the tenets, teachings and practices referred to in subparagraphs (i) and (ii) since January 1, 1966',
+            'the religious sect or division thereof has applied to the Minister in prescribed form for certification',
+        ],
         quote='The Minister shall certify a religious sect or a division of a religious sect for the purposes of this section where (a) he is satisfied that the religious sect (i) is a religious organization that has established tenets and teachings that oppose the acceptance of benefits from any private or public insurance that provides for payments in the event of death, disability, old age or retirement, (ii) does, as a practice, make provisions for the support of dependent members that are reasonable in view of their general level of living, and (iii) was in existence in Canada on January 1, 1966 and has been maintaining the tenets, teachings and practices referred to in subparagraphs (i) and (ii) since that date;',
     ),
     rule(
@@ -1866,6 +1872,9 @@ CONTRIB_FACTS = {
     "hasContributorySelfEmployedEarnings",
     "sectExistedInCanadaOn1966Jan1",
     "sectMaintainedTenetsSince1966Jan1",
+    "sectIsReligiousOrganizationOpposingInsuranceBenefits",
+    "sectMakesReasonableProvisionForDependentMembers",
+    "sectAppliedInPrescribedFormForCertification",
     "electionMadeUnderSubsection13_3",
     "isIndianAsDefinedInIndianAct",
     "withinExtentProvidedByRegulations",
@@ -1885,9 +1894,8 @@ RESIDENT_WITH_EARNINGS = cand(
 # One tree per rule that carries prose conditions. The prose
 # strings are left in place. A tree may be stricter than the
 # prose where the official text of that condition says more
-# (the industry class in s. 6(2)(a), both limbs of
-# s. 11(6)(a)(iii), the s. 10(1) earnings chapeau, the
-# s. 13(3) election, the s. 21.01(1) "if" limbs).
+# (the industry class in s. 6(2)(a), the s. 10(1) earnings
+# chapeau, the s. 13(3) election, the s. 21.01(1) "if" limbs).
 CONTRIB_CONDS = {
     "CPP-3-2": cand(
         cfact("noticeGivenAsInParagraph3_1_b"),
@@ -1905,9 +1913,13 @@ CONTRIB_CONDS = {
     "CPP-10-1": RESIDENT_WITH_EARNINGS,
     "CPP-10-1.1": cand(year_at_least(2019), RESIDENT_WITH_EARNINGS),
     "CPP-10-1.2": cand(year_at_least(2024), RESIDENT_WITH_EARNINGS),
-    "CPP-11-6": cand(
+    "CPP-11-6": and_all([
+        cfact("sectIsReligiousOrganizationOpposingInsuranceBenefits"),
+        cfact("sectMakesReasonableProvisionForDependentMembers"),
         cfact("sectExistedInCanadaOn1966Jan1"),
-        cfact("sectMaintainedTenetsSince1966Jan1")),
+        cfact("sectMaintainedTenetsSince1966Jan1"),
+        cfact("sectAppliedInPrescribedFormForCertification"),
+    ]),
     "CPP-13-3.1": cand(year_at_least(2019),
                        cfact("electionMadeUnderSubsection13_3")),
     "CPP-13-3.2": cand(year_at_least(2024),
@@ -1936,6 +1948,20 @@ CONTRIB_CONDS = {
 # Every lifted rule is decided true and false. Year and amount
 # boundaries are the year before and the year of the test, or
 # the dollar and the day on each side of "less than".
+def cpp116(*off):
+    """All five s. 11(6) facts true, with the named facts turned off."""
+    fields = {
+        "sectIsReligiousOrganizationOpposingInsuranceBenefits": True,
+        "sectMakesReasonableProvisionForDependentMembers": True,
+        "sectExistedInCanadaOn1966Jan1": True,
+        "sectMaintainedTenetsSince1966Jan1": True,
+        "sectAppliedInPrescribedFormForCertification": True,
+    }
+    for name in off:
+        fields[name] = False
+    return fields
+
+
 CONTRIB_CASES = [
     ("cond_cpp_3_2_both", "case_cpp_3_2_both",
      {"noticeGivenAsInParagraph3_1_b": True,
@@ -2038,10 +2064,24 @@ CONTRIB_CASES = [
     ("cond_cpp_10_1_2_2024_nonresident", "case_cpp_10_2024_nonresident",
      {"year": 2024, "hasContributorySelfEmployedEarnings": True},
      "CPP-10-1.2", False),
-    ("cond_cpp_11_6_both", "case_cpp_11_6_both",
-     {"sectExistedInCanadaOn1966Jan1": True,
-      "sectMaintainedTenetsSince1966Jan1": True},
+    ("cond_cpp_11_6_all", "case_cpp_11_6_all",
+     cpp116(),
      "CPP-11-6", True),
+    ("cond_cpp_11_6_no_organization", "case_cpp_11_6_no_organization",
+     cpp116("sectIsReligiousOrganizationOpposingInsuranceBenefits"),
+     "CPP-11-6", False),
+    ("cond_cpp_11_6_no_support", "case_cpp_11_6_no_support",
+     cpp116("sectMakesReasonableProvisionForDependentMembers"),
+     "CPP-11-6", False),
+    ("cond_cpp_11_6_no_existence", "case_cpp_11_6_no_existence",
+     cpp116("sectExistedInCanadaOn1966Jan1"),
+     "CPP-11-6", False),
+    ("cond_cpp_11_6_no_maintenance", "case_cpp_11_6_no_maintenance",
+     cpp116("sectMaintainedTenetsSince1966Jan1"),
+     "CPP-11-6", False),
+    ("cond_cpp_11_6_no_application", "case_cpp_11_6_no_application",
+     cpp116("sectAppliedInPrescribedFormForCertification"),
+     "CPP-11-6", False),
     ("cond_cpp_11_6_existence_only", "case_cpp_11_6_existence_only",
      {"sectExistedInCanadaOn1966Jan1": True},
      "CPP-11-6", False),

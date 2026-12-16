@@ -7,3 +7,7 @@ name = "CaLaw"
 
 [[lean_lib]]
 name = "CaLawSemantics"
+
+[[lean_lib]]
+name = "LawLib"
+srcDir = "vendor"
