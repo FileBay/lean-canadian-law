@@ -3239,20 +3239,46 @@
     },
     {
       "act": "Criminal Code (C-46)",
-      "claimIssue": null,
-      "claimedOn": null,
-      "holder": null,
+      "claimIssue": 1292,
+      "claimedOn": "2026-12-16",
+      "holder": "richardsondx",
       "id": "cc-sentencing-dispositions-probation-conditions",
       "landedOn": null,
-      "notes": "Unclaimed child of the split approved on claim issue #1280. The parent claim remains open.",
+      "notes": "All live rules of Criminal Code s. 732.1, generated into CaLaw/Rules/ProbationConditions.lean by tools/rules_cc-sentencing-dispositions-probation-conditions.py. 60 rules, 2 local definitions, 20 override edges (2 resolved in the slice), 65 definition links and 92 marked prose conditions, with 3 combination and 7 golden theorems. The three 2019 repeal placeholders are excluded. The provision records distinct demand and scheduled sampling rules and incorporates the externally prescribed limits under SOR/2014-304. Named gaps and English/French divergences are retained in the data and Steward record. No typed formulas. A separate same-family bilingual reading and recheck covered all rule fields. Layer 4 is deferred for landing because the full independent reread found no remaining wrong or missing judgments, the bilingual and temporal limits are explicit, and the kernel checks pass. Keep this block in the cross-family judgement queue. Statement hash: stmt-96d45491, from claim issue 1292.",
       "scope": "Part XXIII: s. 732.1 (probation conditions). Split from cc-sentencing-dispositions per Steward's decision on claim issue #1280",
-      "status": "unclaimed",
+      "status": "done",
       "title": "Probation conditions",
       "updated": "2026-12-16",
-      "verifications": [],
+      "verifications": [
+        {
+          "layer": "second-reading",
+          "who": "Independent bilingual OpenAI Codex GPT-6 family reader, same family as drafter",
+          "date": "2026-12-16",
+          "sourceVersion": "Justice Canada laws-lois-xml commit 855cdfc65207a6906c414e09a77d7f93267c5356. Criminal Code English and French point-in-time 2026-07-18, current-to 2026-07-21. SOR/2014-304 English and French point-in-time 2018-11-23, current-to 2025-07-24.",
+          "scope": "60 of 60 rules, 480 fields per pass; full EN/FR operative section, scoped regulatory dependencies, and pre-draft goldens.",
+          "found": "Initial 443 ok, 2 wrong, 25 missing, 10 contestable. Findings by field: actor: 2, conditions: 18, defLinks: 0, formula: 0, kind: 0, overrides: 9, quote: 0, statement: 8. Final 480 ok, 0 wrong, 0 missing, 0 contestable. All golden cases passed.",
+          "artifact": "verifications/cc-sentencing-dispositions-probation-conditions/steward-second-reading-final-2026-12-16.json",
+          "notChecked": [
+            "Shared-meaning adjudication of explicitly marked bilingual ambiguities",
+            "Cases predating the pinned operative version, provincial designation instruments, and later versions",
+            "Judicial decisions applying the probation-order rules",
+            "Layer 4 different-model-family judging"
+          ],
+          "statementHash": "stmt-96d45491",
+          "clearsJudgementQueue": false
+        }
+      ],
       "dependsOn": [
-        "pilot-cc"
-      ]
+        "pilot-cc",
+        "cc-foundations-general",
+        "cc-parties-defences",
+        "cc-assaults",
+        "cc-sentencing-procedure-commencement",
+        "cc-sentencing-dispositions-discharge"
+      ],
+      "comparators": "not-applicable",
+      "boundary": "not-applicable",
+      "properties": "not-applicable"
     },
     {
       "act": "Criminal Code (C-46)",
