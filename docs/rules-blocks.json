@@ -3299,20 +3299,42 @@
     },
     {
       "act": "Criminal Code (C-46)",
-      "claimIssue": null,
-      "claimedOn": null,
-      "holder": null,
+      "claimIssue": 1302,
+      "claimedOn": "2026-12-16",
+      "holder": "FileBay",
       "id": "cc-sentencing-dispositions-fines",
       "landedOn": null,
-      "notes": "Unclaimed child of the split approved on claim issue #1280. The parent claim remains open.",
+      "notes": "Child 4 of the split approved on claim issue #1280 (the parent claim remains open). Claimed as issue #1302. Encoded ss. 734 and 734.1 to 734.8 of the Criminal Code in CaLaw/Rules/SentencingFines.lean from tools/rules_cc-sentencing-dispositions-fines.py (data-driven), importing CaLaw.Rules. 38 rules (12 definition, 12 power, 6 duty, 4 prohibition, 2 applicationGate, 1 exemption, 1 permission), 1 typed formula (s. 734.8(1): penalty = the fine plus the costs and charges of committing and conveying the defaulter to prison). The s. 734(5)(a) default term (a fraction rounded down to whole days over eight times the provincial minimum hourly wage) and the s. 734.8(2) proportional reduction stay in prose: the formula language has no division by a variable and no rounding; their literal amounts (eight times; five years; two years less a day; one day) are recorded in amounts and checked against the quotes. 62 override edges (46 resolved inside the block; 16 marked unencoded: deemings, ss. 482 and 482.1, s. 736 and Parts XVI and XVIII), 17 definition links, 61 prose conditions on 35 rules recorded as marked debt under Design Plan v2. Definition closure: encoded in-block are default of payment (s. 734(3), for ss. 734 to 737) and penalty (s. 734.8(1), in s. 734.8 only). Relied on by reference: s. 736 fine option programs and the s. 737 victim surcharge (cc-sentencing-dispositions-surcharges), ss. 482 and 482.1, Parts XVI and XVIII, and the s. 2 terms organization, Attorney General and offender. Named gaps: provincial minimum hourly wage, costs and charges of committing and conveying (set by provincial regulation under s. 734(7)), revenue law of Canada, licence, permit or other similar instrument, reasonable excuse, and anything that lives in case law (how ability to pay is assessed). French: s. 734.8(3) ties both limbs to acceptance after the warrant is executed; the rules encode that narrower shared meaning. Second reading: same-family, fresh Anthropic Claude readers with the English and French text (round 1: 342 fields, 14 wrong, 17 defensible; round 2: 144 fields, 4 wrong, 8 defensible; round 3: 54 fields, 0 wrong, 3 defensible); every wrong finding applied; record in verifications/cc-sentencing-dispositions-fines/second-reading-2026-12-16.md. Comparators (tools/comparators.py, English and French): 1 formula rule, 0 unaccounted items. Accounting (tools/accounting.py): 38 rules, 0 unaccounted items. Statement hash: stmt-7f28dbe9, from claim issue 1302.",
       "scope": "Part XXIII: ss. 734 to 734.8 (fines and enforcement). Split from cc-sentencing-dispositions per Steward's decision on claim issue #1280",
-      "status": "unclaimed",
+      "status": "done",
       "title": "Fines and enforcement",
       "updated": "2026-12-16",
-      "verifications": [],
+      "verifications": [
+        {
+          "layer": "second-reading",
+          "who": "lawyer agent run as fresh sub-agents, same-family: Anthropic Claude (claude-opus-5-5) in Claude Code, the same model family as the drafter",
+          "date": "2026-12-16",
+          "sourceVersion": "Criminal Code (C-46), Justice Canada laws-lois-xml commit 855cdfc65207a6906c414e09a77d7f93267c5356; English eng/acts/C-46.xml and French fra/lois/C-46.xml, lims:pit-date 2026-07-18, lims:current-date 2026-07-21",
+          "scope": "all 38 rules, 9 fields each, English and French, in round 1 (342 fields); revised rules in rounds 2 and 3",
+          "found": "Round 1: 14 wrong (7 overrides, 3 conditions, 2 amounts, 1 statement, 1 formula), 17 defensible; round 2: 4 wrong (1 overrides, 1 defLinks, 2 conditions), 8 defensible; round 3: 0 wrong, 3 defensible. All wrong findings applied.",
+          "artifact": "verifications/cc-sentencing-dispositions-fines/second-reading-2026-12-16.md and the four verdict files beside it",
+          "notChecked": [
+            "case law",
+            "guidance divergence",
+            "provisions outside the closure",
+            "versions after the pinned date"
+          ]
+        }
+      ],
       "dependsOn": [
         "pilot-cc"
-      ]
+      ],
+      "comparators": "run-clean",
+      "boundary": "suite-passing",
+      "properties": "proved",
+      "comparatorsNote": "1 formula rule and 0 unaccounted comparator items in the English and French XML.",
+      "boundaryNote": "tests/boundary/BoundarySentencingFines.lean: 2 generated theorems over the s. 734.8(1) formula, by decide.",
+      "propertiesNote": "Proved over the full input range in CaLaw/Rules/SentencingFinesProperties.lean: the s. 734.8(1) penalty is the fine plus the committal costs, never falls as either rises, and is never less than the fine on nonnegative costs nor less than the costs on a nonnegative fine. The s. 734(5)(a) default term and the s. 734.8(2) reduction carry no formula (no division or rounding in the formula language), so no property is claimed for them."
     },
     {
       "act": "Criminal Code (C-46)",
