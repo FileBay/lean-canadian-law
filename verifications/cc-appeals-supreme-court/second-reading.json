@@ -47,5 +47,40 @@
     "sustained": 0,
     "notSustained": 0
   },
-  "humanSignoff": null
+  "humanSignoff": null,
+  "ruleVerdicts": {
+    "CC-2-COURT-OF-APPEAL": "defensible after correction",
+    "CC-2-PERSON": "defensible after correction",
+    "CC-2-ORGANIZATION": "defensible after correction",
+    "CC-2-PROSECUTOR": "defensible after correction",
+    "CC-2-PROVINCIAL-COURT-JUDGE": "defensible after correction",
+    "CC-2-MENTAL-DISORDER": "defensible after correction",
+    "CC-2-UNFIT-TO-STAND-TRIAL": "defensible after correction",
+    "CC-673-1-A": "defensible after correction",
+    "CC-691-1-A": "defensible after correction",
+    "CC-691-1-B": "defensible after correction",
+    "CC-691-2-A": "defensible after correction",
+    "CC-691-2-B": "defensible after correction",
+    "CC-691-2-C": "defensible after correction",
+    "CC-692-1": "defensible after correction",
+    "CC-692-2": "defensible after correction",
+    "CC-692-3-A": "defensible after correction",
+    "CC-692-3-B": "defensible after correction",
+    "CC-693-1-A": "defensible after correction",
+    "CC-693-1-B": "defensible after correction",
+    "CC-693-2": "defensible after correction",
+    "CC-694": "defensible after correction",
+    "CC-695-1": "defensible after correction",
+    "CC-695-2": "defensible after correction",
+    "CC-695-3": "defensible after correction",
+    "CC-696": "defensible after correction"
+  },
+  "linkedDefinitionVerdicts": {
+    "CC-2-AG": "defensible"
+  },
+  "finalCorrectedReview": {
+    "rulesReviewed": 25,
+    "rulesDefensible": 25,
+    "sourceLimitedFields": 0
+  }
 }
