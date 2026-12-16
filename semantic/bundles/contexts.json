@@ -479,5 +479,16 @@
     },
     "evaluator": "CaLaw.Labour.covered",
     "correspondence": "CaLaw.Labour.covered_iff"
+  },
+  "calaw-cc-22-2-consequent-offence": {
+    "bundle": "interp-cc-22-2-consequent-offence-v1",
+    "sha256": "d47a748419d99b414ca18c16701b81840326376f39cdbb825706b849891e76b9",
+    "input_context": [
+      "The counselling, consequence, and fault findings concern the same counselling and the same candidate offence.",
+      "The known-or-ought-to-have-known likelihood fact includes the causal link to the counselling."
+    ],
+    "original_domain": {},
+    "evaluator": "CaLaw.Rules.evalRuleCcPdCond",
+    "correspondence": "CaLaw.Semantics.PartiesDefences.correct"
   }
 }
