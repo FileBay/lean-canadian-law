@@ -5255,7 +5255,7 @@
               },
               "conditions": {
                 "wrong": 1,
-                "missing": 9
+                "missing": 8
               },
               "overrides": {
                 "wrong": 2,
@@ -5388,7 +5388,7 @@
                 "missing": 2
               },
               "kind": {
-                "contestable": 2
+                "contestable": 1
               },
               "conditions": {
                 "contestable": 8,
@@ -5412,7 +5412,7 @@
               "upper-limit amount mislabeled as minimum",
               "compound-kind and bilingual-text contestable points"
             ],
-            "summary": "137 fields ok; 39 non-ok: 4 wrong, 4 missing and 31 contestable. Wrong: ETA-278-1 statement contains reviewer commentary; ETA-279-B defLinks points to an unrelated electronic-filing definition; ETA-280p2 amounts labels a $25 upper limit as a minimum; ETA-280p3-2 statement omits “applicable”. Missing: ETA-280-11 and ETA-280-401 selected-listed-financial-institution defLinks; ETA-280p3-1 and ETA-280p3-2 conditions. See raw verdicts for all anchored reasons, gap calls and disagreements."
+            "summary": "138 fields ok; 38 non-ok: 4 wrong, 4 missing and 30 contestable. Wrong: ETA-278-1 statement contains reviewer commentary; ETA-279-B defLinks points to an unrelated electronic-filing definition; ETA-280p2 amounts labels a $25 upper limit as a minimum; ETA-280p3-2 statement omits “applicable”. Missing: ETA-280-11 and ETA-280-401 selected-listed-financial-institution defLinks; ETA-280p3-1 and ETA-280p3-2 conditions. See raw verdicts for all anchored reasons, gap calls and disagreements."
           },
           "artifact": "verifications/eta-admin-return-interest/openai-codex-gpt-6-luna-2026-12-15.json and verifications/eta-admin-return-interest/openai-codex-gpt-6-luna-2026-12-15.md",
           "notChecked": [
@@ -5530,7 +5530,10 @@
             "provisions outside the closure",
             "versions after the pinned date"
           ],
-          "statementHash": "stmt-4f0fd5bf",
+          "statementHash": "stmt-4f0fd5bf"
+        },
+        {
+          "layer": "cross-family-judge",
           "who": "independent blind bilingual judge, Google Gemini (google/gemini-4-neon, via Antigravity under @muzammilrahimi); cross-family to the recorded Grok drafter",
           "date": "2026-12-13",
           "sourceVersion": "Excise Tax Act (E-15), E-15.xml, English and French, lims:pit-date 2026-10-29, lims:current-date 2026-10-29, src-data/laws-lois-xml",
