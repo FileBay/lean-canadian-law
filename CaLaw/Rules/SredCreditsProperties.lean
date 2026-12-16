@@ -39,7 +39,7 @@ The claims, and their status:
    (deemedPaid_le_credit, deemedPaid_le_designated).
 3. The s. 127(10.1) addition never exceeds 20 percent of
    the amount by which the pool exceeds the
-   super-allowance amounts (addition101_le_rate_of_sub).
+   super-allowance amounts (addition101_le_rate_of_excess).
 4. The expenditure limits (ss. 127(10.2), (10.6)) and the
    qualifying income limit (s. 127.1(2)) sit between zero
    and their unground maxima ($6,000,000 and $500,000), and
@@ -389,17 +389,16 @@ theorem add29_le_e (e29 a29 b29 c29 : Amount) :
 /-! ## The s. 127(10.1) addition bound -/
 
 /-- The addition is 20 percent of the least of three
-    amounts, one of which is the amount by which the pool
-    exceeds the super-allowance amounts, so it never
-    exceeds 20 percent of that amount. -/
-theorem addition101_le_rate_of_sub
+    amounts, one of which is the zero-floored excess of
+    the pool over the super-allowance amounts. -/
+theorem addition101_le_rate_of_excess
     (claim pool super limit : Amount)
     (hc : Pos claim) (hp : Pos pool) (hs : Pos super) :
     ale (addition101 claim pool super limit)
-      (amountMul ⟨20, 100⟩ (amountSub pool super)) := by
+      (amountMul ⟨20, 100⟩ (amountExcess pool super)) := by
   rw [addition101_eq]
   exact mul_mono_right (sred_ale_zero_lit (by omega))
-    (ale_trans (pos_min hc (pos_sub hp hs))
+    (ale_trans (pos_min hc (pos_excess hp hs))
       min_le_left min_le_right)
 
 /-! ## The grind formulas: bounds and antitonicity
