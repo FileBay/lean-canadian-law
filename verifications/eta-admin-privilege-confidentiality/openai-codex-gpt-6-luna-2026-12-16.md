@@ -29,7 +29,7 @@ Error patterns 1–98 were considered. Structural reference patterns 1–12 do n
 - French accounting: one quote-selection warning for APC-294; direct inspection confirms the encoded quote is an exact substring of the official French s. 294 text.
 - Comparator accounting: not applicable, 0 formula rules.
 - Boundary suite: not applicable, 0 formula rules and 0 generated theorems.
-- `lake build CaLaw`: queued at the shared throttled slot while preparing this report; see final status/PR update for its result.
+- `lake build CaLaw`: not completed. It remained queued at the shared throttled slot for over eight minutes while other worktrees held build processes; I stopped the queued command without starting a concurrent build.
 
 ## Against prior run
 

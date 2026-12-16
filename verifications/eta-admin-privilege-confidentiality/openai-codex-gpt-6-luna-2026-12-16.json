@@ -16,7 +16,7 @@
     "accountingFrench": "1 unaccounted item: APC-294 quote unavailable to tool selector; direct XML substring check confirms quote is present verbatim in s. 294.",
     "comparators": "NOT APPLICABLE: 0 typed formula rules.",
     "boundary": "NOT APPLICABLE: 0 typed formula rules; 0 theorems generated.",
-    "leanBuild": "Queued at the shared LeanLawBar build slot; result pending at report preparation."
+  "leanBuild": "Not completed: the command remained queued at the shared LeanLawBar build slot for over eight minutes while other worktrees held build processes; the queued command was stopped without starting a concurrent build."
   },
   "patternReview": {
     "reviewed": "Error-pattern library entries 1-98 considered against the block. Entries 1-12 are structural-reference patterns and do not apply to rule-field encoding. Rule-level potential matches: 17, 18, 23, 24, 25, 95. No formula patterns 16, 20-22 apply because there are no typed formulas.",
