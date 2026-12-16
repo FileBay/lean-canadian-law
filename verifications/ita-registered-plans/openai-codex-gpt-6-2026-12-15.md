@@ -30,6 +30,7 @@ Not adjudicated. The two earlier verifications disagree on many fields, but the 
 - Case law; guidance divergence; provisions outside the closure; versions after the pinned date.
 - All 94 error-pattern checks and all 3,200 rule fields.
 - Boundary Lean evaluation and full `lake build CaLaw`.
+- Potential securities-law intersection through qualified-investment and designated-stock-exchange terms; CBCA and provincial Securities Act texts were not reviewed.
 
 ## Raw record
 

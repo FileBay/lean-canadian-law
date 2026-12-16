@@ -923,7 +923,7 @@
           "who": "lawyer agent, OpenAI Codex (GPT-6), Layer 5 attempt; blocked at mandatory mechanical preflight",
           "sourceVersion": "Income Tax Act (I-3.3), consolidation 2026-10-30; lims:pit-date 2026-06-18; lims:current-date 2026-10-29; src-data/laws-lois-xml snapshot 855cdfc65207a6906c414e09a77d7f93267c5356; English and French",
           "scope": "Preflight only: 0 of 400 rules and 0 of 3,200 fields judged. Planned adversarial screen across all 94 error-pattern entries was blocked.",
-          "found": "Blocked by tools/accounting.py: 648 unaccounted items (624 defLinks/D1, 14 overrides/T1, 9 amounts/N1, 1 formula/T4). The prior Gemini record reports 647 flags adjudicated; the one-item delta remains unreconciled. Golden and counts checks passed. Comparator scan produced 4 raw flags (ITA-146-1-RDL C3 and ITA-207.01-1-EFA-A C2, each EN/FR); not adjudicated after the stop. Boundary generator produced 120 theorems; not evaluated in Lean. No statutory verdicts made.",
+          "found": "Blocked by tools/accounting.py: 648 unaccounted items (624 defLinks/D1, 14 overrides/T1, 9 amounts/N1, 1 formula/T4). The prior Gemini record reports 647 flags adjudicated; the one-item delta remains unreconciled. Golden and counts checks passed. Comparator scan produced 4 raw flags (ITA-146-1-RDL C3 and ITA-207.01-1-EFA-A C2, each EN/FR); not adjudicated after the stop. Boundary generator produced 120 theorems; not evaluated in Lean. No statutory verdicts made. Potential securities-law intersection through qualified-investment and designated-stock-exchange terms; CBCA and provincial Securities Act texts not reviewed.",
           "notChecked": [
             "Field-by-field French bilingual pass",
             "Case law",
