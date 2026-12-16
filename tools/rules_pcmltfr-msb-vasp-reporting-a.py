@@ -357,7 +357,7 @@ DATA = [
         D_PUBLIC, "1(2)", "1", "definition", "the Act",
         "Public body means a department or an agent of His Majesty in right of Canada or an agent or mandatary of His Majesty in right of a province, an incorporated municipal body in Canada or its agent or mandatary in Canada, or an organization that operates a public hospital and is designated by the Minister of National Revenue as a hospital authority, or its agent or mandatary. The Excise Tax Act hospital-authority designation is not encoded.",
         conditions=[
-            "paragraph (a) covers a department or an agent of His Majesty in right of Canada or an agent or mandatary of His Majesty in right of a province; the French text, “d’un ministère ou d’un mandataire de Sa Majesté du chef du Canada ou d’une province”, can also be read to cover a provincial department",
+            "paragraph (a) covers a department or an agent of His Majesty in right of Canada or an agent or mandatary of His Majesty in right of a province",
             "paragraph (b) covers an incorporated city or town, village, metropolitan authority, township, district, county, rural municipality or other incorporated municipal body in Canada or an agent or mandatary in Canada of any of them",
             "paragraph (c) covers an organization that operates a public hospital and that is designated by the Minister of National Revenue as a hospital authority under the Excise Tax Act, or an agent or mandatary of such an organization",
         ],
@@ -366,7 +366,7 @@ DATA = [
     ),
     R(
         D_VC, "1(2)", "1", "definition", "the Act",
-        "Virtual currency means a qualifying digital representation of value or a private key giving access to one. The representation must be usable for payment or investment, not be fiat currency, and be readily exchangeable for funds or for another virtual currency that can be readily exchanged for funds. Nested fiat currency and funds definitions are named gaps.",
+        "Virtual currency means a digital representation of value that can be used for payment or investment purposes, that is not a fiat currency and that can be readily exchanged for funds or for another virtual currency that can be readily exchanged for funds, or a private key of a cryptographic system that enables a person or entity to have access to such a digital representation of value. Nested fiat currency and funds definitions are named gaps.",
         conditions=[
             "paragraph (a) covers a digital representation of value that can be used for payment or investment purposes",
             "the digital representation is not a fiat currency",
@@ -418,7 +418,7 @@ DATA = [
     ),
     R(
         "PCMLTFR-30-1D", "30(1)(d)", "30", "duty", "a money services business",
-        "Report to the Centre the initiation of a qualifying international electronic funds transfer with Schedule 2 information when the business also finally receives or is to finally receive it. Schedule 2 is not encoded.",
+        "Report to the Centre the initiation, at the request of a person or entity, of an international electronic funds transfer of at least $10,000 in a single transaction, with Schedule 2 information, when the business also finally receives or is to finally receive it. Schedule 2 is not encoded.",
         conditions=[
             "the business initiates the transfer at the request of a person or entity",
             "the international electronic funds transfer is $10,000 or more in a single transaction",
@@ -430,7 +430,7 @@ DATA = [
     ),
     R(
         "PCMLTFR-30-1E", "30(1)(e)", "30", "duty", "a money services business",
-        "Report to the Centre the final receipt of a qualifying international electronic funds transfer with Schedule 3 information when the business also initiated it. Schedule 3 is not encoded.",
+        "Report to the Centre the final receipt of an international electronic funds transfer of at least $10,000 in a single transaction, with Schedule 3 information, when the business also initiated it. Schedule 3 is not encoded.",
         conditions=[
             "the business finally receives the international electronic funds transfer",
             "the transfer is $10,000 or more in a single transaction",
@@ -550,7 +550,7 @@ DATA = [
     ),
     R(
         "PCMLTFR-33-1D", "33(1)(d)", "33", "duty", "a foreign money services business",
-        "Report to the Centre the initiation of a qualifying international electronic funds transfer with Schedule 2 information when the foreign business also finally receives or is to finally receive it. Schedule 2 is not encoded.",
+        "Report to the Centre the initiation, at the request of a person or entity in Canada, of an international electronic funds transfer of at least $10,000 in a single transaction, with Schedule 2 information, when the foreign business also finally receives or is to finally receive it. Schedule 2 is not encoded.",
         conditions=[
             "the business initiates the transfer at the request of a person or entity in Canada",
             "the international electronic funds transfer is $10,000 or more in a single transaction",
@@ -562,7 +562,7 @@ DATA = [
     ),
     R(
         "PCMLTFR-33-1E", "33(1)(e)", "33", "duty", "a foreign money services business",
-        "Report to the Centre the final receipt of a qualifying international electronic funds transfer with Schedule 3 information when the foreign business also initiated it and the beneficiary is in Canada. Schedule 3 is not encoded.",
+        "Report to the Centre the final receipt of an international electronic funds transfer of at least $10,000 in a single transaction, with Schedule 3 information, when the foreign business also initiated it and the beneficiary is in Canada. Schedule 3 is not encoded.",
         conditions=[
             "the business finally receives the international electronic funds transfer",
             "the transfer is $10,000 or more in a single transaction",
