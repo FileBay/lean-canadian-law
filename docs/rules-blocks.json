@@ -4621,11 +4621,29 @@
             "provisions outside the closure: Old Age Security Act Part I (ss. 3-9.3, oas-pension), Part III (ss. 19-26, oas-allowance), Part IV (ss. 26.1-47, oas-general-recovery), Old Age Security Regulations, and external statutes (Income Tax Act, Canada Pension Plan, Employment Insurance Act, Immigration and Refugee Protection Act, Statistics Act, Corrections and Conditional Release Act, Family Allowances Act, Veterans Well-being Act)",
             "versions after the pinned date (lims:pit-date 2025-10-01)"
           ]
+        },
+        {
+          "layer": "adversarial",
+          "who": "lawyer agent, evidence-only third-family adjudication and Layer 5 pattern review; OpenAI Codex gpt-6-luna",
+          "date": "2026-12-15",
+          "sourceVersion": "Justice Canada laws-lois-xml snapshot 855cdfc65207a6906c414e09a77d7f93267c5356; Old Age Security Act O-9 English and French; lims:pit-date 2025-10-01, lims:lastAmendedDate 2025-10-01, lims:current-date 2025-10-14.",
+          "scope": "Two blind same-runner readings covered all 105 current rules × 8 fields (53/52 rules). Third-family evidence-only adjudication records all 55 field-level disagreements from prior JSONs. Full pattern 1–95 sweep; 105-rule current draft includes OAS-18-A/B split.",
+          "found": "Adversarial findings include pattern 95 commentary in OAS-12-6-B/C2, OAS-15-6.1/7.1, OAS-17, OAS-18-B; mixed modalities (patterns 39/93) in OAS-11-3.5, OAS-11-6, OAS-16-1; missing conditions in OAS-16-1 and OAS-15-3.1A/3.3A; surplus defLinks OAS-12-6-A; overbroad override target OAS-11-8; English-only definition scope OAS-2-APPLICATION/PRESCRIBED. OAS-18(b) and OAS-12(6) remain bilingual-contestable. Patterns 16–18 remain pending where mechanical flags require legal field review.",
+          "artifact": "verifications/oas-gis/openai-codex-gpt-6-luna-2026-12-15.md and verifications/oas-gis/openai-codex-gpt-6-luna-2026-12-15.json",
+          "notChecked": [
+            "Case law and purpose-based statutory interpretation beyond cited record evidence",
+            "Guidance divergence (ESDC / Service Canada)",
+            "Provisions outside Part II definition closure and identified dependencies",
+            "Versions after the 2025-10-01 point-in-time date",
+            "Clean field verdicts are not expanded individually in the report; the blind sittings recorded that all other fields appeared supported, with specific non-ok findings included above."
+          ]
         }
       ],
       "dependsOn": [
         "oas-pension-eligibility-amount"
-      ]
+      ],
+      "comparators": "run-with-findings",
+      "boundary": "suite-passing"
     },
     {
       "act": "Old Age Security Act (O-9)",
