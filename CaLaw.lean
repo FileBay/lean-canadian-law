@@ -106,6 +106,8 @@ import CaLaw.Rules.SentencingPrinciples
 import CaLaw.Rules.SentencingDischarge
 import CaLaw.Rules.SentencingSurcharges
 import CaLaw.Rules.SentencingSurchargesProperties
+import CaLaw.Rules.SentencingFines
+import CaLaw.Rules.SentencingFinesProperties
 import CaLaw.Rules.AttendanceProcessA
 import CaLaw.Rules.ProbationConditions
 import CaLaw.Rules.ProbationAdministration
