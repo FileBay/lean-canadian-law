@@ -3,8 +3,8 @@
   "snapshot": "855cdfc65207a6906c414e09a77d7f93267c5356",
   "totals": {
     "encoded": 7898,
-    "verified": 37,
-    "bindings": 39
+    "verified": 38,
+    "bindings": 40
   },
   "instruments": {
     "acts_with_rules": 10,
@@ -31,7 +31,7 @@
     },
     "Criminal Code (C-46)": {
       "encoded": 1592,
-      "verified": 4
+      "verified": 5
     },
     "Employment Insurance Act (E-5.6)": {
       "encoded": 693,
@@ -215,7 +215,7 @@
       "act": "Criminal Code (C-46)",
       "block": "cc-parties-defences",
       "encoded": 22,
-      "verified": 0
+      "verified": 1
     },
     {
       "act": "Criminal Code (C-46)",
@@ -1234,6 +1234,18 @@
       "unresolved": [
         "The elements and mental state of the underlying offence.",
         "Other grounds of excuse or defence and how the facts are classified."
+      ]
+    },
+    {
+      "semantic_id": "calaw-cc-22-2-consequent-offence",
+      "block": "cc-parties-defences",
+      "rule": "CC-22-2",
+      "competing": [],
+      "verdict": "VERIFIED",
+      "scope": "Section 22(2) party attribution for a specific offence committed as a consequence of the counselling, evaluated on the three declared findings.",
+      "unresolved": [
+        "How the court reaches each declared finding, including whether the conduct qualifies as counselling under subsection 22(3).",
+        "Constitutional fault requirements for the candidate offence and any circumstance beyond the raw subsection 22(2) gate."
       ]
     }
   ]
