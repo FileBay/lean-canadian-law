@@ -3694,20 +3694,48 @@
     },
     {
       "act": "Criminal Code (C-46)",
-      "claimIssue": null,
-      "claimedOn": null,
-      "holder": null,
+      "claimIssue": 1455,
+      "claimedOn": "2026-12-17",
+      "holder": "richardsondx",
       "id": "cc-conditional-sentence-modification-transfer",
       "landedOn": null,
-      "notes": "Split from cc-sentencing-custody per Steward's decision on claim issue #1451. This partition retains #1451 and earlier sentencing split #975.",
+      "notes": "17 rules cover both operative Body sections. Three edges include one internal target, with 43 definition links, 21 prose conditions, three combinations and nine Lean golden checks. Accounting reports zero unaccounted items. The first blind Steward reading passed 99/119 fields and three whole records. The final reread passed 119/119 fields, all 17 records and eight independent sealed groups. Statement hash: stmt-eaea42af from retained split #1451, filed in claim #1455. Child brief returned HTTP 404. Computed child hash: stmt-23e7dc39.",
       "scope": "Part XXIII: ss. 742.4 and 742.5. Split from cc-sentencing-custody per Steward's decision on claim issue #1451.",
-      "status": "unclaimed",
+      "status": "done",
       "title": "Conditional sentence modification and transfer",
       "updated": "2026-12-17",
-      "verifications": [],
+      "verifications": [
+        {
+          "layer": "second-reading",
+          "who": "Separate blind Steward reviewer, OpenAI Codex GPT-6 family, same family as drafter",
+          "date": "2026-12-17",
+          "sourceVersion": "855cdfc65207a6906c414e09a77d7f93267c5356",
+          "scope": "17 rules and 119 fields across paired operative C-46 ss. 742.4 and 742.5 at the 2026-07-18 source point-in-time",
+          "found": "Initial 99/119 fields and three whole records passed. Final 119/119 fields, 17/17 records and eight independent sealed groups passed.",
+          "artifact": "verifications/cc-conditional-sentence-modification-transfer/steward-second-reading-final.md",
+          "artifactSha256": "387b4d09794cb2c7b410a00a8313ec964c822d834dc216bf6c14a8668a1474ed",
+          "notChecked": [
+            "Prior statutory versions and case-specific notice or hearing timing",
+            "Jurisdictional facts, court practices and local orders",
+            "Cases turning on the recorded French wording and overlapping consent routes",
+            "External Part XXIII provisions beyond the linked context"
+          ],
+          "statementHash": "stmt-eaea42af",
+          "clearsJudgementQueue": false
+        }
+      ],
       "dependsOn": [
-        "pilot-cc"
-      ]
+        "pilot-cc",
+        "cc-conditional-sentence-eligibility",
+        "cc-appeals-supreme-court",
+        "cc-foundations-general",
+        "cc-sentencing-procedure-commencement"
+      ],
+      "date": "2026-12-17",
+      "sourceVersion": "Justice Canada laws-lois-xml 855cdfc65207a6906c414e09a77d7f93267c5356, C-46 EN/FR, point-in-time 2026-07-18, XML current-date 2026-07-21",
+      "comparators": "not-applicable",
+      "boundary": "not-applicable",
+      "properties": "not-applicable"
     },
     {
       "act": "Criminal Code (C-46)",
