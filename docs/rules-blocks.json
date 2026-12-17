@@ -4206,20 +4206,48 @@
     },
     {
       "act": "Criminal Code (C-46)",
-      "claimIssue": null,
-      "claimedOn": null,
-      "holder": null,
+      "claimIssue": 1519,
+      "claimedOn": "2026-12-17",
+      "holder": "richardsondx",
       "id": "cc-jury-counts-particulars",
       "landedOn": null,
-      "notes": "Split from cc-jury-trials per Steward's decision on claim issue #1510. This partition retains #1510 and predecessor #975.",
+      "notes": "38 rules across seven operative bilingual Body sections, 9 descriptive edges, 26 definition links and 58 prose conditions marked Design Plan v2 debt. Preserves exact only-ground omission protections, nonexclusive fair-trial particulars and the separate statutory treatment on delivery. Initial 258/266 fields and 30/38 complete records. Final exact 266/266 fields, 38/38 records and seven independent plus nine author-sealed groups. Raw French four unlettered source-selection flags adjudicated. EN and French source-anchored accounting both report zero flags. Child brief returned HTTP 404; canonical exact scope confirmed stmt-f318c88c and matching claim. References retained #1510 and #975. Statement hash: stmt-f318c88c, from claim issue 1519.",
       "scope": "Part XX: ss. 581 to 587. Split from cc-jury-trials per Steward's decision on claim issue #1510.",
-      "status": "unclaimed",
+      "status": "done",
       "title": "Jury indictment counts and particulars",
       "updated": "2026-12-17",
-      "verifications": [],
+      "verifications": [
+        {
+          "layer": "second-reading",
+          "who": "Separate blind Steward review, OpenAI Codex GPT-6 family, same family as drafter",
+          "date": "2026-12-17",
+          "sourceVersion": "855cdfc65207a6906c414e09a77d7f93267c5356",
+          "scope": "38 rules and 266 fields across bilingual C-46 §§581–587, with 2018 text changes and underlying procedural dependencies.",
+          "found": "Initial 258/266 fields and 30/38 complete records. Final exact 266/266 fields, 38/38 records and seven independent plus nine author-sealed groups. Raw French four unlettered source-selection flags adjudicated. EN and French source-anchored accounting both report zero flags.",
+          "artifact": "verifications/cc-jury-counts-particulars/steward-second-reading-final.md",
+          "artifactSha256": "e42f48553434dc1e6025d1d79aa505805ae08eb5bc7144a885e936e3c124c333",
+          "notChecked": [
+            "Individual count sufficiency, actual validity of a required consent or entitlement to further particulars",
+            "Case-specific constitutional, procedural amendment, offence classification and included-verdict questions",
+            "Outcomes turning on the recorded bilingual charge, fabrication and omission wording",
+            "Legacy or later statutory versions outside the documented comparison"
+          ],
+          "statementHash": "stmt-f318c88c",
+          "clearsJudgementQueue": false
+        }
+      ],
       "dependsOn": [
-        "pilot-cc"
-      ]
+        "pilot-cc",
+        "cc-appeals-supreme-court",
+        "cc-foundations-general",
+        "cc-defamatory-libel",
+        "cc-false-pretences"
+      ],
+      "date": "2026-12-17",
+      "sourceVersion": "Justice Canada laws-lois-xml 855cdfc65207a6906c414e09a77d7f93267c5356, C-46 EN/FR, point in time 2026-07-18; XML current-date 2026-07-21",
+      "comparators": "not-applicable",
+      "boundary": "not-applicable",
+      "properties": "not-applicable"
     },
     {
       "act": "Criminal Code (C-46)",
