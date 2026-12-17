@@ -1,5 +1,5 @@
 {
-  "interpretation_bundle_id": "interp-cc-683-3-costs-gate-v1",
+  "interpretation_bundle_id": "interp-cc-683-3-costs-gate-v2",
   "provision": "Criminal Code 683(3)",
   "snapshot_revision": "855cdfc",
   "spans": [
@@ -17,17 +17,17 @@
     }
   ],
   "readings": {
-    "encoded_statement": "No costs may be allowed to the appellant or respondent on the hearing and determination of an appeal under Part XXI or on any proceedings preliminary or incidental to it.",
+    "encoded_statement": "Where s. 683(3) applies, a court of appeal may not award costs to the appellant or respondent on the hearing and determination of the appeal or in proceedings preliminary or incidental to it.",
     "formal_gate": "p1",
     "scope": "Criminal Code 683(3) (CC-683-3-COSTS). Declared findings for prohibition before overrides. Test: p1."
   },
   "assumptions": [
-    "Same subject, proceeding and relevant period. & requires both, | allows either or both, ! negates.",
-    "The test checks satisfaction of the listed premises only. Each conditional direction is satisfied when inapplicable or complied with.",
-    "p1 = the proceedings are the hearing and determination of an appeal under Part XXI, or proceedings preliminary or incidental to it"
+    "The findings concern the same court, proceeding and relevant period. Each Boolean denotes the stated premise.",
+    "The finding identifies the appeal or related proceeding within s. 683(3). Section 822(1)'s exception and s. 839(2)–(3)'s incorporation and costs override are external to this correspondence proof.",
+    "p1 = the proceedings are the hearing and determination of an appeal to which s. 683(3) applies, or proceedings preliminary or incidental to that appeal"
   ],
   "unresolved": [
-    "Fact finding, cross-references, overrides and ultimate legal result. Independent bilingual review of the reading is required."
+    "Fact finding, statutory applicability and incorporation, overriding provisions and ultimate legal result. Independent bilingual review of the reading is required."
   ],
   "authorities": []
 }

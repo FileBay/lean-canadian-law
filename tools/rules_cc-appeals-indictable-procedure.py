@@ -1024,7 +1024,7 @@ D1 = [
      'actor': 'a court of appeal',
      'statement': 'A court of appeal may exercise, in relation to proceedings in the court, any powers '
                   'not mentioned in s. 683(1) that may be exercised by the court on appeals in civil '
-                  'matters.',
+                  'matters. This residual power does not authorize an award of costs barred by s. 683(3).',
      'conditions': ['the powers are exercised in relation to proceedings in the court',
                     'the powers are not mentioned in s. 683(1)',
                     'the powers may be exercised by the court on appeals in civil matters'],
@@ -1053,17 +1053,17 @@ D1 = [
      'section': '683',
      'kind': 'prohibition',
      'actor': 'a court of appeal',
-     'statement': 'No costs may be allowed to the appellant or respondent on the hearing and '
-                  'determination of an appeal under Part XXI or on any proceedings preliminary or '
-                  'incidental to it.',
-     'conditions': ['the proceedings are the hearing and determination of an appeal under Part XXI, or '
-                    'proceedings preliminary or incidental to it'],
+     'statement': 'Where s. 683(3) applies, a court of appeal may not award costs to the appellant or '
+                  'respondent on the hearing and determination of the appeal or in proceedings '
+                  'preliminary or incidental to it.',
+     'conditions': ['the proceedings are the hearing and determination of an appeal to which s. 683(3) '
+                    'applies, or proceedings preliminary or incidental to that appeal'],
      'overrides': [],
      'quote': 'but no costs shall be allowed to the appellant or respondent on the hearing and '
               'determination of an appeal or on any proceedings preliminary or incidental thereto.',
      'formula': None,
      'amounts': [],
-     'defLinks': []},
+     'defLinks': ['CC-673-1A']},
     {'id': 'CC-683-4',
      'provision': '683(4)',
      'section': '683',

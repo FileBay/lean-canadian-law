@@ -5769,28 +5769,39 @@
     "evaluator": "CaLaw.Semantics.CcAppealsIndictableProcedureMeaning.CC_683_2_3.evaluate",
     "correspondence": "CaLaw.Semantics.CcAppealsIndictableProcedureMeaning.CC_683_2_3.correct"
   },
-  "calaw-cc-683-3-gate": {
-    "bundle": "interp-cc-683-3-gate-v1",
-    "sha256": "5cbce92daa924a4a01dd6ebd4ce9496dee57173f796f52c42148336d8e1c7ecd",
+  "calaw-cc-683-3-civil-gate": {
+    "bundle": "interp-cc-683-3-civil-gate-v1",
+    "sha256": "67282ccd0669f0442f571a29693335f85aefe3e2eab732b65835c0d309b36d27",
     "input_context": [
-      "Same subject, proceeding and relevant period. & requires both, | allows either or both, ! negates.",
-      "The test checks satisfaction of the listed premises only. Each conditional direction is satisfied when inapplicable or complied with.",
+      "The findings concern the same court, proceeding and relevant period. Each Boolean denotes the stated premise.",
+      "The court cannot derive a power to award costs prohibited by this subsection from the residual civil-appeal grant. The independent costs rule is outside this grant's three factual premises.",
       "p1 = the powers are exercised in relation to proceedings in the court",
-      "p2 = the powers are not mentioned in s. 683(1) and may be exercised by the court on appeals in civil matters",
-      "p3 = the process issued is necessary to enforce the orders or sentences of the court",
-      "p4 = the powers do not extend to allowing costs to the appellant or respondent on the hearing and determination of an appeal or on proceedings preliminary or incidental to it"
+      "p2 = the powers are not mentioned in s. 683(1)",
+      "p3 = the powers may be exercised by the court on appeals in civil matters"
     ],
     "original_domain": {},
-    "evaluator": "CaLaw.Semantics.CcAppealsIndictableProcedureMeaning.CC_683_3.evaluate",
-    "correspondence": "CaLaw.Semantics.CcAppealsIndictableProcedureMeaning.CC_683_3.correct"
+    "evaluator": "CaLaw.Semantics.CcAppealsIndictableProcedureMeaning.CC_683_3_CIVIL.evaluate",
+    "correspondence": "CaLaw.Semantics.CcAppealsIndictableProcedureMeaning.CC_683_3_CIVIL.correct"
+  },
+  "calaw-cc-683-3-process-gate": {
+    "bundle": "interp-cc-683-3-process-gate-v1",
+    "sha256": "888663aca9fd6da6d4c13272f2479467f3a03a2b307a3d72f3187dd501805e00",
+    "input_context": [
+      "The findings concern the same court, proceeding and relevant period. Each Boolean denotes the stated premise.",
+      "The enforcing-process grant has its own necessity test. The residual civil-appeal premises and the separate costs prohibition are outside this gate.",
+      "p1 = the process is necessary to enforce the orders or sentences of the court"
+    ],
+    "original_domain": {},
+    "evaluator": "CaLaw.Semantics.CcAppealsIndictableProcedureMeaning.CC_683_3_PROCESS.evaluate",
+    "correspondence": "CaLaw.Semantics.CcAppealsIndictableProcedureMeaning.CC_683_3_PROCESS.correct"
   },
   "calaw-cc-683-3-costs-gate": {
-    "bundle": "interp-cc-683-3-costs-gate-v1",
-    "sha256": "567df56ace463a89a76675f1c7e291b9d1132b5190362ef26fba8063608e0dd8",
+    "bundle": "interp-cc-683-3-costs-gate-v2",
+    "sha256": "0f544f79e7431b823129a0705fd9c43393b0e72022284aa5ba435f4863af007e",
     "input_context": [
-      "Same subject, proceeding and relevant period. & requires both, | allows either or both, ! negates.",
-      "The test checks satisfaction of the listed premises only. Each conditional direction is satisfied when inapplicable or complied with.",
-      "p1 = the proceedings are the hearing and determination of an appeal under Part XXI, or proceedings preliminary or incidental to it"
+      "The findings concern the same court, proceeding and relevant period. Each Boolean denotes the stated premise.",
+      "The finding identifies the appeal or related proceeding within s. 683(3). Section 822(1)'s exception and s. 839(2)–(3)'s incorporation and costs override are external to this correspondence proof.",
+      "p1 = the proceedings are the hearing and determination of an appeal to which s. 683(3) applies, or proceedings preliminary or incidental to that appeal"
     ],
     "original_domain": {},
     "evaluator": "CaLaw.Semantics.CcAppealsIndictableProcedureMeaning.CC_683_3_COSTS.evaluate",

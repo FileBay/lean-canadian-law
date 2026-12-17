@@ -2,6 +2,10 @@ import CaLaw.Semantics.Adapters
 
 /-! Boundary witnesses for each Criminal Code correspondence. -/
 
+/- Additional tests for the civil-power predicates in section 683(3). -/
+#guard CaLaw.Semantics.CcAppealsIndictableProcedureMeaning.CC_683_3_CIVIL.evaluate { p1 := false, p2 := true, p3 := true } == false
+#guard CaLaw.Semantics.CcAppealsIndictableProcedureMeaning.CC_683_3_CIVIL.evaluate { p1 := true, p2 := true, p3 := false } == false
+
 -- calaw-cc-715-44-altmeas-gate
 #guard CaLaw.Semantics.AlternativeMeasuresAMeaning.CC_715_44_ALTMEAS.evaluate { hasAdult := true, hasAllegedOffence := true, hasJudicialProcess := false } == true
 #guard CaLaw.Semantics.AlternativeMeasuresAMeaning.CC_715_44_ALTMEAS.evaluate { hasAdult := false, hasAllegedOffence := false, hasJudicialProcess := false } == false
@@ -850,9 +854,13 @@ import CaLaw.Semantics.Adapters
 #guard CaLaw.Semantics.CcAppealsIndictableProcedureMeaning.CC_683_2_3.evaluate { p1 := true } == true
 #guard CaLaw.Semantics.CcAppealsIndictableProcedureMeaning.CC_683_2_3.evaluate { p1 := false } == false
 
--- calaw-cc-683-3-gate
-#guard CaLaw.Semantics.CcAppealsIndictableProcedureMeaning.CC_683_3.evaluate { p1 := true, p2 := true, p3 := true, p4 := true } == true
-#guard CaLaw.Semantics.CcAppealsIndictableProcedureMeaning.CC_683_3.evaluate { p1 := false, p2 := false, p3 := false, p4 := false } == false
+-- calaw-cc-683-3-civil-gate
+#guard CaLaw.Semantics.CcAppealsIndictableProcedureMeaning.CC_683_3_CIVIL.evaluate { p1 := true, p2 := true, p3 := true } == true
+#guard CaLaw.Semantics.CcAppealsIndictableProcedureMeaning.CC_683_3_CIVIL.evaluate { p1 := true, p2 := false, p3 := true } == false
+
+-- calaw-cc-683-3-process-gate
+#guard CaLaw.Semantics.CcAppealsIndictableProcedureMeaning.CC_683_3_PROCESS.evaluate { p1 := true } == true
+#guard CaLaw.Semantics.CcAppealsIndictableProcedureMeaning.CC_683_3_PROCESS.evaluate { p1 := false } == false
 
 -- calaw-cc-683-3-costs-gate
 #guard CaLaw.Semantics.CcAppealsIndictableProcedureMeaning.CC_683_3_COSTS.evaluate { p1 := true } == true
