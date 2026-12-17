@@ -94,8 +94,8 @@ def rule_CC_715_47_1 : Rule :=
     sectionLabel := "715.47",
     kind := .duty,
     actor := "a police officer",
-    statement := "A police officer must, instead of laying an information, consider taking no further action, issuing a warning, or referring the person to a community program, agency or service provider that may assist them, or if authorized, to an alternative measure.",
-    conditions := ["It is appropriate in the circumstances and poses no risk to public safety", "The officer takes account of victim, society and accused-person interests and has regard to sections 715.45 and 715.46", "The person consents to referral", "The officer is authorized to refer the person to an alternative measure when that option is chosen"],
+    statement := "When appropriate in the circumstances and without risk to public safety, a police officer must, instead of proceeding with the laying of an information, consider taking no further action, issuing a warning, or, with the person's consent, referring them to a program or to an agency or another service provider in the community that may assist them or, if authorized, to an alternative measure. In performing that consideration, the officer takes into account the interests of the victim, society and the person alleged to have committed the offence and has regard to the purpose and principles in sections 715.45 and 715.46.",
+    conditions := ["It is appropriate in the circumstances and does not pose a risk to the safety of the public"],
     overrides := [
     ],
     quote := "A police officer must, if it is appropriate in the circumstances and does not pose a risk to the safety of the public, while taking into account the interests of the victim, of society and of the person alleged to have committed an offence and having regard to the purpose and principles set out in sections 715.45 and 715.46, consider, instead of proceeding with the laying of an information against the person alleged to have committed the offence, (a) taking no further action; (b) issuing a warning to the person; or (c) with the consent of the person, referring them to a program or to an agency or another service provider in the community that may assist them or, if authorized to do so, to an alternative measure.",
@@ -125,8 +125,8 @@ def rule_CC_715_48_1 : Rule :=
     sectionLabel := "715.48",
     kind := .duty,
     actor := "a prosecutor",
-    statement := "Before commencing or continuing judicial proceedings, a prosecutor must consider issuing a warning or, with the person's consent, referring the person to a community program, agency or service provider that may assist them, or to an alternative measure.",
-    conditions := ["It is appropriate in the circumstances and poses no risk to public safety", "The prosecutor takes account of victim, society and accused-person interests and has regard to sections 715.45 and 715.46", "The person consents to referral"],
+    statement := "When appropriate in the circumstances and without risk to public safety, before commencing or continuing judicial proceedings, a prosecutor must consider issuing a warning or, with the person's consent, referring them to a program or to an agency or another service provider in the community that may assist them or to an alternative measure. In performing that consideration, the prosecutor takes into account the interests of the victim, society and the person alleged to have committed the offence and has regard to the purpose and principles in sections 715.45 and 715.46.",
+    conditions := ["It is appropriate in the circumstances and does not pose a risk to the safety of the public"],
     overrides := [
     ],
     quote := "A prosecutor must, if it is appropriate in the circumstances and does not pose a risk to the safety of the public, while taking into account the interests of the victim, of society and of the person alleged to have committed an offence and having regard to the purpose and principles set out in sections 715.45 and 715.46, consider, before commencing or continuing judicial proceedings against the person alleged to have committed the offence, (a) issuing a warning to the person; or (b) with the consent of the person, referring them to a program or to an agency or another service provider in the community that may assist them or to an alternative measure.",
