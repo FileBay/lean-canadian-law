@@ -6094,21 +6094,41 @@
     },
     {
       "act": "Criminal Code (C-46)",
-      "claimIssue": null,
-      "claimedOn": null,
-      "holder": null,
+      "claimIssue": 1520,
+      "claimedOn": "2026-12-17",
+      "holder": "richardsondx",
       "id": "cc-summary-conviction-information-defects",
       "landedOn": null,
-      "notes": "Unclaimed child of Steward-approved split on retained claim #1512, from cc-summary-convictions under #975 (published parent statement hash stmt-972498b6).",
+      "notes": "Seven rules cover the two operative units in ss. 791–797, s. 794(1) and s. 795. The four printed section repeal entries and s. 794(2) are source metadata. Three descriptive exception edges, seven definition links, 13 prose conditions and four Lean golden checks. Section 795 has six records for its distinct incorporated Parts, preserving each statutory gate and necessary adaptations. Accounting reported zero unaccounted items. The dates of the repealers and applicable amendments are sourced. Statement hash: stmt-03cf8ffd, computed over the exact scope, filed in claim #1520. Child brief returned HTTP 404. Retained split #1512 and #975 are referenced.",
       "scope": "Part XXVII, ss. 791–797, including repeal markers at ss. 791, 792, 793 and grouped 796 and 797; Steward-approved split on retained #1512, Ref #975.",
-      "status": "unclaimed",
+      "status": "done",
       "title": "Summary conviction information defects",
       "updated": "2026-12-17",
-      "verifications": [],
+      "verifications": [
+        {
+          "layer": "second-reading",
+          "who": "Separate blind bilingual Steward, OpenAI Codex GPT-6 family, same family as drafter",
+          "date": "2026-12-17",
+          "sourceVersion": "Justice Canada laws-lois-xml 855cdfc65207a6906c414e09a77d7f93267c5356",
+          "scope": "All seven records, paired C-46 ss. 794(1), 795 and the dated metadata for ss. 791–797",
+          "found": "Initial blind pass 37 of 49 ordinary fields. Three findings corrected the information actor and applicability, six bridge actors, and the three inconsistency conditions. Final independent reading passed all 49 fields and all seven records.",
+          "artifact": "verifications/cc-summary-conviction-information-defects/second-reading-final.md",
+          "artifactSha256": "04a19aa3cf8386ab6f0e23c4faf030d176af042f0147f1c079b2751f867a9d9e",
+          "notChecked": [
+            "Individual case applicability of incorporated procedures or historical and saved proceedings",
+            "Cases turning on reserved bilingual wording in subsection 794(1)"
+          ],
+          "clearsJudgementQueue": false,
+          "statementHash": "stmt-03cf8ffd"
+        }
+      ],
       "dependsOn": [
         "pilot-cc",
         "cc-summary-conviction-commencement"
-      ]
+      ],
+      "comparators": "not-applicable",
+      "boundary": "not-applicable",
+      "properties": "not-applicable"
     },
     {
       "act": "Criminal Code (C-46)",

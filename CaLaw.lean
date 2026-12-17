@@ -195,6 +195,7 @@ import CaLaw.Rules.EtaAdminRecordsInspections
 import CaLaw.Rules.EtaAdminPrivilegeConfidentiality
 import CaLaw.Rules.CcRemoteAttendanceA
 import CaLaw.Rules.CcSummaryConvictionCommencement
+import CaLaw.Rules.CcSummaryConvictionInformationDefects
 import CaLaw.Rules.CcAppealsCommissionEstablishment
 import CaLaw.Rules.CcAppealsCommissionOperations
 import CaLaw.Rules.MiscarriagesOfJustice
