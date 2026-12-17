@@ -11,10 +11,10 @@ namespace CaLaw.Rules.AlternativeMeasuresA
 open CaLaw.Rules
 
 def sectionLabels : List String := ["715.44", "715.45", "715.46", "715.47", "715.48", "715.49", "715.5", "715.51", "715.52"]
-def definitionIds : List String := ["CC-715.44-ALTMEAS", "CC-715.44-RJ", "CC-715.44-RJP", "CC-715.45-1", "CC-715.46-1", "CC-2-VICTIM", "CC-2-PERSON", "CC-2-PROSECUTOR", "CC-2-AG"]
+def definitionIds : List String := ["CC-715-44-ALTMEAS", "CC-715-44-RJ", "CC-715-44-RJP", "CC-715-45-1", "CC-715-46-1", "CC-2-VICTIM", "CC-2-PERSON", "CC-2-PROSECUTOR", "CC-2-AG"]
 
 def rule_CC_715_44_ALTMEAS : Rule :=
-  { id := "CC-715.44-ALTMEAS",
+  { id := "CC-715-44-ALTMEAS",
     provision := "715.44",
     sectionLabel := "715.44",
     kind := .definition,
@@ -29,7 +29,7 @@ def rule_CC_715_44_ALTMEAS : Rule :=
     defLinks := ["CC-2-PERSON"] }
 
 def rule_CC_715_44_RJ : Rule :=
-  { id := "CC-715.44-RJ",
+  { id := "CC-715-44-RJ",
     provision := "715.44",
     sectionLabel := "715.44",
     kind := .definition,
@@ -44,7 +44,7 @@ def rule_CC_715_44_RJ : Rule :=
     defLinks := [] }
 
 def rule_CC_715_44_RJP : Rule :=
-  { id := "CC-715.44-RJP",
+  { id := "CC-715-44-RJP",
     provision := "715.44",
     sectionLabel := "715.44",
     kind := .definition,
@@ -59,7 +59,7 @@ def rule_CC_715_44_RJP : Rule :=
     defLinks := ["CC-2-PERSON", "CC-2-VICTIM"] }
 
 def rule_CC_715_45_1 : Rule :=
-  { id := "CC-715.45-1",
+  { id := "CC-715-45-1",
     provision := "715.45",
     sectionLabel := "715.45",
     kind := .definition,
@@ -74,7 +74,7 @@ def rule_CC_715_45_1 : Rule :=
     defLinks := ["CC-2-PERSON", "CC-2-VICTIM"] }
 
 def rule_CC_715_46_1 : Rule :=
-  { id := "CC-715.46-1",
+  { id := "CC-715-46-1",
     provision := "715.46",
     sectionLabel := "715.46",
     kind := .definition,
@@ -89,7 +89,7 @@ def rule_CC_715_46_1 : Rule :=
     defLinks := ["CC-2-PERSON", "CC-2-VICTIM"] }
 
 def rule_CC_715_47_1 : Rule :=
-  { id := "CC-715.47-1",
+  { id := "CC-715-47-1",
     provision := "715.47(1)",
     sectionLabel := "715.47",
     kind := .duty,
@@ -101,10 +101,10 @@ def rule_CC_715_47_1 : Rule :=
     quote := "A police officer must, if it is appropriate in the circumstances and does not pose a risk to the safety of the public, while taking into account the interests of the victim, of society and of the person alleged to have committed an offence and having regard to the purpose and principles set out in sections 715.45 and 715.46, consider, instead of proceeding with the laying of an information against the person alleged to have committed the offence, (a) taking no further action; (b) issuing a warning to the person; or (c) with the consent of the person, referring them to a program or to an agency or another service provider in the community that may assist them or, if authorized to do so, to an alternative measure.",
     formula := none,
     amounts := [],
-    defLinks := ["CC-715.44-ALTMEAS", "CC-2-PERSON", "CC-2-VICTIM"] }
+    defLinks := ["CC-715-44-ALTMEAS", "CC-2-PERSON", "CC-2-VICTIM"] }
 
 def rule_CC_715_47_2 : Rule :=
-  { id := "CC-715.47-2",
+  { id := "CC-715-47-2",
     provision := "715.47(2)",
     sectionLabel := "715.47",
     kind := .saving,
@@ -120,7 +120,7 @@ def rule_CC_715_47_2 : Rule :=
     defLinks := [] }
 
 def rule_CC_715_48_1 : Rule :=
-  { id := "CC-715.48-1",
+  { id := "CC-715-48-1",
     provision := "715.48(1)",
     sectionLabel := "715.48",
     kind := .duty,
@@ -132,10 +132,10 @@ def rule_CC_715_48_1 : Rule :=
     quote := "A prosecutor must, if it is appropriate in the circumstances and does not pose a risk to the safety of the public, while taking into account the interests of the victim, of society and of the person alleged to have committed an offence and having regard to the purpose and principles set out in sections 715.45 and 715.46, consider, before commencing or continuing judicial proceedings against the person alleged to have committed the offence, (a) issuing a warning to the person; or (b) with the consent of the person, referring them to a program or to an agency or another service provider in the community that may assist them or to an alternative measure.",
     formula := none,
     amounts := [],
-    defLinks := ["CC-715.44-ALTMEAS", "CC-2-PERSON", "CC-2-PROSECUTOR", "CC-2-VICTIM"] }
+    defLinks := ["CC-715-44-ALTMEAS", "CC-2-PERSON", "CC-2-PROSECUTOR", "CC-2-VICTIM"] }
 
 def rule_CC_715_48_2 : Rule :=
-  { id := "CC-715.48-2",
+  { id := "CC-715-48-2",
     provision := "715.48(2)",
     sectionLabel := "715.48",
     kind := .saving,
@@ -151,7 +151,7 @@ def rule_CC_715_48_2 : Rule :=
     defLinks := [] }
 
 def rule_CC_715_49_1 : Rule :=
-  { id := "CC-715.49-1",
+  { id := "CC-715-49-1",
     provision := "715.49",
     sectionLabel := "715.49",
     kind := .applicationGate,
@@ -163,10 +163,10 @@ def rule_CC_715_49_1 : Rule :=
     quote := "Alternative measures may be used in respect of a person alleged to have committed an offence if the following conditions are met: (a) the alternative measures are part of a program of alternative measures authorized by the Attorney General or the Attorney General’s delegate or authorized by a person, or a person within a class of persons, designated by the lieutenant governor in council of a province; (b) the person who is considering whether to use the alternative measure is satisfied that it would be appropriate, having regard to the needs of the person alleged to have committed the offence and the interests of the victim and of society; (c) the person alleged to have committed the offence, having been informed of the alternative measure, fully and freely consents to participate in it; (d) the person alleged to have committed the offence has, before consenting to participate in the alternative measure, been advised of the right to be represented by counsel; (e) the person alleged to have committed the offence accepts responsibility for the act or omission that forms the basis of the offence; (f) in the opinion of the Attorney General or the Attorney General’s agent, there is sufficient evidence to proceed with the prosecution of the offence; and (g) the prosecution of the offence is not in any way barred at law.",
     formula := none,
     amounts := [],
-    defLinks := ["CC-715.44-ALTMEAS", "CC-2-PERSON", "CC-2-VICTIM", "CC-2-AG"] }
+    defLinks := ["CC-715-44-ALTMEAS", "CC-2-PERSON", "CC-2-VICTIM", "CC-2-AG"] }
 
 def rule_CC_715_5_1 : Rule :=
-  { id := "CC-715.5-1",
+  { id := "CC-715-5-1",
     provision := "715.5",
     sectionLabel := "715.5",
     kind := .prohibition,
@@ -178,10 +178,10 @@ def rule_CC_715_5_1 : Rule :=
     quote := "Alternative measures must not be used in respect of a person who (a) denies participation or involvement in the commission of the offence; or (b) expresses the wish to have any charge against them dealt with by the court.",
     formula := none,
     amounts := [],
-    defLinks := ["CC-715.44-ALTMEAS", "CC-2-PERSON"] }
+    defLinks := ["CC-715-44-ALTMEAS", "CC-2-PERSON"] }
 
 def rule_CC_715_51_1 : Rule :=
-  { id := "CC-715.51-1",
+  { id := "CC-715-51-1",
     provision := "715.51",
     sectionLabel := "715.51",
     kind := .prohibition,
@@ -193,10 +193,10 @@ def rule_CC_715_51_1 : Rule :=
     quote := "No admission, confession or statement accepting responsibility for a given act or omission made by a person alleged to have committed an offence as a condition of the person being dealt with by an alternative measure is admissible in evidence against that person in any civil or criminal proceedings.",
     formula := none,
     amounts := [],
-    defLinks := ["CC-715.44-ALTMEAS", "CC-2-PERSON"] }
+    defLinks := ["CC-715-44-ALTMEAS", "CC-2-PERSON"] }
 
 def rule_CC_715_52_1 : Rule :=
-  { id := "CC-715.52-1",
+  { id := "CC-715-52-1",
     provision := "715.52(1)",
     sectionLabel := "715.52",
     kind := .saving,
@@ -209,10 +209,10 @@ def rule_CC_715_52_1 : Rule :=
     quote := "The use of alternative measures in respect of a person alleged to have committed an offence is not a bar to proceedings against the person under this Act, but, in the case where a charge is laid against that person in respect of that offence,",
     formula := none,
     amounts := [],
-    defLinks := ["CC-715.44-ALTMEAS"] }
+    defLinks := ["CC-715-44-ALTMEAS"] }
 
 def rule_CC_715_52_2 : Rule :=
-  { id := "CC-715.52-2",
+  { id := "CC-715-52-2",
     provision := "715.52(1)(a)",
     sectionLabel := "715.52",
     kind := .duty,
@@ -224,10 +224,10 @@ def rule_CC_715_52_2 : Rule :=
     quote := "if the court is satisfied on a balance of probabilities that the person has totally complied with the terms and conditions of the alternative measures, the court must dismiss the charge; and",
     formula := none,
     amounts := [],
-    defLinks := ["CC-715.44-ALTMEAS", "CC-2-PERSON"] }
+    defLinks := ["CC-715-44-ALTMEAS", "CC-2-PERSON"] }
 
 def rule_CC_715_52_3 : Rule :=
-  { id := "CC-715.52-3",
+  { id := "CC-715-52-3",
     provision := "715.52(1)(b)",
     sectionLabel := "715.52",
     kind := .power,
@@ -239,10 +239,10 @@ def rule_CC_715_52_3 : Rule :=
     quote := "if the court is satisfied on a balance of probabilities that the person has partially complied with the terms and conditions of the alternative measures, the court may dismiss the charge if, in the opinion of the court, the prosecution of the charge would be unfair, having regard to the circumstances and that person’s compliance with respect to the alternative measures.",
     formula := none,
     amounts := [],
-    defLinks := ["CC-715.44-ALTMEAS", "CC-2-PERSON"] }
+    defLinks := ["CC-715-44-ALTMEAS", "CC-2-PERSON"] }
 
 def rule_CC_715_52_4 : Rule :=
-  { id := "CC-715.52-4",
+  { id := "CC-715-52-4",
     provision := "715.52(2)",
     sectionLabel := "715.52",
     kind := .saving,
@@ -255,7 +255,7 @@ def rule_CC_715_52_4 : Rule :=
     quote := "Subject to subsection (1), nothing in this Part is to be construed as preventing any person from laying an information, obtaining the issue or confirmation of any process or proceeding with the prosecution of any offence, in accordance with the law.",
     formula := none,
     amounts := [],
-    defLinks := ["CC-715.44-ALTMEAS"] }
+    defLinks := ["CC-715-44-ALTMEAS"] }
 
 def rules : List Rule := [rule_CC_715_44_ALTMEAS, rule_CC_715_44_RJ, rule_CC_715_44_RJP, rule_CC_715_45_1, rule_CC_715_46_1, rule_CC_715_47_1, rule_CC_715_47_2, rule_CC_715_48_1, rule_CC_715_48_2, rule_CC_715_49_1, rule_CC_715_5_1, rule_CC_715_51_1, rule_CC_715_52_1, rule_CC_715_52_2, rule_CC_715_52_3, rule_CC_715_52_4]
 
@@ -272,6 +272,6 @@ theorem golden_police_consideration_duty : (rule_CC_715_47_1.kind == .duty && ru
 theorem golden_prosecutor_consideration_duty : (rule_CC_715_48_1.kind == .duty && rule_CC_715_48_1.provision == "715.48(1)") = true := by decide
 theorem golden_total_and_partial_compliance_have_distinct_results : (rule_CC_715_52_2.kind == .duty && rule_CC_715_52_3.kind == .power) = true := by decide
 theorem combo_1 : (rule_CC_715_49_1.kind == .applicationGate && rule_CC_715_5_1.kind == .prohibition) = true := by decide
-theorem combo_2 : (edgeExists rules "CC-715.52-4" "715.52(1)" .subjectTo && rule_CC_715_52_2.kind == .duty) = true := by decide
+theorem combo_2 : (edgeExists rules "CC-715-52-4" "715.52(1)" .subjectTo && rule_CC_715_52_2.kind == .duty) = true := by decide
 
 end CaLaw.Rules.AlternativeMeasuresA

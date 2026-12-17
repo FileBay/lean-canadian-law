@@ -21,6 +21,10 @@ The initial first-round all-fields pass count is not derivable: that response di
 - Added canonical `sectionLabel` fields and corrected the actors on the purpose and principles rules.
 - Recorded the English/French wording differences for ss. 715.47, 715.48, 715.49(c), and 715.52(1)(b) separately from operative statements and conditions.
 
-The final focused re-judgment confirmed the last correction to CC-715.52-3: partial compliance is with the terms and conditions of the alternative measures.
+The final focused re-judgment confirmed the last correction to CC-715-52-3: partial compliance is with the terms and conditions of the alternative measures.
 
 Full field-level verdicts and the tallies derived from them are in [blind-second-reading.json](blind-second-reading.json).
+
+## Fresh isolated re-judgment
+
+A fresh isolated same-family reader flagged the retained decimal separators in all 16 IDs under the rule-shape flattening instruction. The IDs and in-block definition references were normalized; provision and section labels were unchanged. Targeted re-judgment passed all 16 corrected IDs and references with no remaining corrections. This pass did not re-adjudicate substantive fields. The additional bilingual wording difference in s. 715.51 (English “admission, confession or statement”; French “aveux de culpabilité ou déclarations”) is recorded in the JSON artifact.
