@@ -85,7 +85,7 @@
   "freshness_inputs": {
     "source_sha256": "3aebbbd735f47a8a6efd754e2a08ee0ec7d50458f4ca5921e8ebe2a5cf9710d1",
     "interpretation_sha256": "51a76d94f4db25decca3b126e0bd51d1f272c59095d2494a39d6f15c7d1e0278",
-    "declaration_fingerprint": "a86234dd8bad1a87a3b3f6abc7a1585b94bf6148339cea4b6bcbc97153fa9ebc",
+    "declaration_fingerprint": "d631524638bb436b40dfb686585bc2474cab4ab307e7b7468c357b8c2f4419e2",
     "toolchain": "leanprover/lean4:v4.23.0",
     "binding_sha256": "ba11b465210af73e7c747e6a0200dde45d68911f955262a9bb145d91eb91d0c6"
   },
@@ -158,5 +158,5 @@
     "dependencies": [],
     "expected_scope": "Recompute the prior-year benefit without the eligible spouse when that spouse is disqualified under subsection (5) for the same specified month, then take one sixth."
   },
-  "envelope_id": "00aeca0b4366bf8260ecc840fb8eef72ab3e35db5be70a359e45b3d6a26871a1"
+  "envelope_id": "f6320a99c47b0bd4eafa0b6d67e34dc141dbda97bf79cd5b6a7406fbc7380dc9"
 }
