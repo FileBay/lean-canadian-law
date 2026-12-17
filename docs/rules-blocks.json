@@ -1313,7 +1313,7 @@
       "comparators": "run-with-findings",
       "boundary": "suite-passing",
       "properties": "limits-recorded",
-      "propertiesNote": "Proved over the full input range in CaLaw/Rules/SredCreditsProperties.lean: the investment tax credit, pool, super-allowance benefit amount and refundable credit floors, plus the s. 37(6.1) nested-excess floor and the s. 127(6) cap floor; the ss. 37(1), 37(1.5), 127(5), 127(13), 127(27), 127(29), 127(34) and 127.1(1) caps; the s. 127(10.1) addition bound against 20% of the pool less the super-allowance amounts; the grind bounds and antitonicity of both expenditure limits and the qualifying income limit; with no transfer out and nonnegative A + B, the pool equals A + B; and the s. 37(9.1) cap's monotonicity in days.\nLimit recorded: the zero-transfer pool identity requires nonnegative A + B; it does not claim equality for signed inputs. The s. 127(10.1) bound is a comparison with the algebraic difference and makes no claim that the addition is nonnegative for signed inputs. The 35 percent enhanced-rate identity is not proved over the full range (the lemma kit lacks an amountEq congruence for amountMin under two-sided order equality and distributivity of amountMul over amountAdd on a common factor); the slice's golden case fp1_total_is_35_percent is the point evidence."
+      "propertiesNote": "Proved over the full input range in CaLaw/Rules/SredCreditsProperties.lean: the investment tax credit, pool, super-allowance benefit amount and refundable credit floors, plus the s. 37(6.1) nested-excess floor and the s. 127(6) cap floor; the ss. 37(1), 37(1.5), 127(5), 127(13), 127(27), 127(29), 127(34) and 127.1(1) caps; the s. 127(10.1) addition bound against 20% of the zero-floored pool excess; the grind bounds and antitonicity of both expenditure limits and the qualifying income limit; with no transfer out and nonnegative A + B, the pool equals A + B; and the s. 37(9.1) cap's monotonicity in days.\nLimit recorded: the zero-transfer pool identity requires nonnegative A + B; it does not claim equality for signed inputs. The s. 127(10.1) bound uses the zero-floored pool excess under sections 127(10.1) and 257. The 35 percent enhanced-rate identity is not proved over the full range (the lemma kit lacks an amountEq congruence for amountMin under two-sided order equality and distributivity of amountMul over amountAdd on a common factor); the slice's golden case fp1_total_is_35_percent is the point evidence."
     },
     {
       "act": "Income Tax Act (I-3.3)",
@@ -3657,17 +3657,37 @@
       "title": "Indictable offence appeals: procedure",
       "act": "Criminal Code (C-46)",
       "scope": "Part XXI, ss. 679 to 685 (release pending appeal, procedure, abandonment, and summary determination)",
-      "status": "unclaimed",
-      "holder": null,
-      "claimIssue": null,
-      "claimedOn": null,
+      "status": "done",
+      "holder": "FileBay",
+      "claimIssue": 1378,
+      "claimedOn": "2026-12-16",
       "landedOn": null,
-      "updated": "2026-12-16",
+      "updated": "2026-12-17",
       "dependsOn": [
         "pilot-cc",
         "cc-foundations-general"
       ],
-      "notes": "Unclaimed remainder child named in Steward's approved split on claim issue #1218; scope follows the recorded split decision."
+      "notes": "Child of the split approved on claim issue #1218 (the parent claim remains open). Claimed as issue #1378. Encoded ss. 679, 680 and 682 to 685 (s. 681 is repealed) of the Criminal Code in CaLaw/Rules/CcAppealsIndictableProcedure.lean from tools/rules_cc-appeals-indictable-procedure.py (data-driven), importing CaLaw.Rules. 52 rules (30 power, 8 duty, 6 applicationGate, 5 permission, 2 definition, 1 prohibition), no typed formulas (no provision computes an amount). 22 override edges (7 resolved inside the block; 15 marked unencoded), 0 definition links, 108 prose conditions on 52 rules recorded as marked debt under Design Plan v2. Definition closure: no term is defined inside ss. 679 to 685. Relied on by reference: the s. 673 definitions of court of appeal, indictment, registrar, sentence and trial court (cc-appeals-indictable-rights); the s. 2 terms Attorney General, prosecutor, justice and counsel; the s. 515 release order and s. 522 (Part XVI); and the provisions the block borrows (ss. 495.1, 512.3, 524, 714.1 to 714.8, 715.25, 715.26, 696.3, 731, 737, 738, 739 and 742.1). Named gaps: interests of justice, public interest, frivolous or vexatious, sufficient merit and unnecessary hardship, substantial ground of appeal, sufficient means, rules of court, and anything that lives in case law. French: s. 685(1) is limited to appeals against a conviction in French ('un avis d'appel d'une condamnation') and s. 679(7.1) has no 'pending the new trial or new hearing' in French; both are encoded on the shared meaning and recorded in the rules. Accounting (tools/accounting.py): 52 rules, 1 item adjudicated, not a defect: 'subject to' in s. 683(7) describes an offender who is subject to a release order, not an override. Second reading: same-family, fresh Anthropic Claude readers with the English and French text (round 1: 468 fields, 6 wrong, 17 defensible; round 2: 54 fields, 4 wrong, 5 defensible; round 3: 27 fields, 2 wrong, 2 defensible; round 4: 18 fields, 0 wrong, 1 defensible); every wrong finding applied; record in verifications/cc-appeals-indictable-procedure/second-reading-2026-12-17.md. Statement hash: stmt-e0f39e28, from claim issue 1378.",
+      "comparators": "not-applicable",
+      "boundary": "not-applicable",
+      "properties": "not-applicable",
+      "verifications": [
+        {
+          "layer": "second-reading",
+          "who": "lawyer agent run as fresh sub-agents, same-family: Anthropic Claude (claude-opus-5-5) in Claude Code, the same model family as the drafter",
+          "date": "2026-12-17",
+          "sourceVersion": "Criminal Code (C-46), Justice Canada laws-lois-xml commit 855cdfc65207a6906c414e09a77d7f93267c5356; English eng/acts/C-46.xml and French fra/lois/C-46.xml, lims:pit-date 2026-07-18, lims:current-date 2026-07-21",
+          "scope": "all 52 rules, 9 fields each, English and French, in round 1 by two readers; revised rules in later rounds",
+          "found": "Round 1: 6 wrong (2 statement or conditions on s. 685(1), 1 conditions, 1 kind, 1 actor, 1 overrides), 17 defensible; round 2: 4 wrong (the s. 685(1) language difference unrecorded), 5 defensible; round 3: 2 wrong (the s. 679(7.1) language difference unrecorded), 2 defensible; round 4: 0 wrong, 1 defensible. All wrong findings applied.",
+          "artifact": "verifications/cc-appeals-indictable-procedure/second-reading-2026-12-17.md and the verdict files beside it",
+          "notChecked": [
+            "case law",
+            "guidance divergence",
+            "provisions outside the closure",
+            "versions after the pinned date"
+          ]
+        }
+      ]
     },
     {
       "id": "cc-appeals-indictable-powers",
@@ -3885,20 +3905,42 @@
     },
     {
       "act": "Criminal Code (C-46)",
-      "claimIssue": null,
-      "claimedOn": null,
-      "holder": null,
+      "claimIssue": 1384,
+      "claimedOn": "2026-12-16",
+      "holder": "richardsondx",
       "id": "cc-attendance-evidence-b",
       "landedOn": null,
-      "notes": "Unclaimed remainder child of cc-attendance-remediation, split approved by Steward on claim issue #1221 (statement hash stmt-bb984339). Scope: Part XXII, ss. 714 to 714.8. Verify applicable provisions, definition closure, and the July 18, 2026 alternative-measures transition where relevant before encoding.",
+      "notes": "11 rules in CaLaw/Rules/AttendanceEvidenceB.lean, generated by tools/rules_cc-attendance-evidence-b.py. Covers all 10 live sections in ss. 714–714.8 (including s. 714.41). 7 override edges (0 resolved to another rule, 7 marked unencoded), 37 marked prose conditions, 6 combinations and 10 golden theorems. Accounting found 0 unaccounted items. Steward same-family bilingual reading: 73/77 fields initially passed (7/11 fully passing rules). Four field corrections applied (2 conditions, 2 overrides), 0 set aside. Final 77/77 fields passed and five pre-draft golden expectations confirmed. French oath or affirmation timing and instrument cases reserved. The child brief returned 404. Computed child registry hash stmt-6c97da41, and the approved parent brief hash governs the claim. Statement hash: stmt-bb984339, from claim issue 1384.",
       "scope": "Part XXII, ss. 714 to 714.8; sub-block of cc-attendance-remediation, split approved by Steward on claim issue #1221",
-      "status": "unclaimed",
+      "status": "done",
       "title": "Attendance evidence B",
       "updated": "2026-12-16",
-      "verifications": [],
+      "verifications": [
+        {
+          "layer": "second-reading",
+          "who": "Separate blind Steward reviewer, OpenAI Codex GPT-6 family, same family as drafter",
+          "date": "2026-12-16",
+          "sourceVersion": "855cdfc65207a6906c414e09a77d7f93267c5356",
+          "scope": "11 rules × 7 fields, bilingual C-46 point-in-time 2026-07-18",
+          "found": "Steward same-family bilingual reading: 73/77 fields initially passed (7/11 fully passing rules). Four field corrections applied (2 conditions, 2 overrides), 0 set aside. Final 77/77 fields passed and five pre-draft golden expectations confirmed.",
+          "artifact": "verifications/cc-attendance-evidence-b/second-reading-final.md",
+          "artifactSha256": "e38190b47c82ed8a778fc40262cb5f84881ac4d8571cc71be666b6d126928294",
+          "notChecked": [
+            "Later consolidations",
+            "Court rules and complete jurisdiction-specific procedural dependencies",
+            "Saved applications under older law",
+            "Cases turning on the bilingual timing or instrument difference for section 714.5"
+          ],
+          "statementHash": "stmt-bb984339",
+          "clearsJudgementQueue": false
+        }
+      ],
       "dependsOn": [
         "pilot-cc"
-      ]
+      ],
+      "comparators": "not-applicable",
+      "boundary": "not-applicable",
+      "properties": "not-applicable"
     },
     {
       "act": "Criminal Code (C-46)",
@@ -3940,20 +3982,45 @@
     },
     {
       "act": "Criminal Code (C-46)",
-      "claimIssue": null,
-      "claimedOn": null,
-      "holder": null,
+      "claimIssue": 1385,
+      "claimedOn": "2026-12-16",
+      "holder": "richardsondx",
       "id": "cc-remote-attendance-a",
       "landedOn": null,
-      "notes": "Unclaimed remainder child of cc-attendance-remediation, split approved by Steward on claim issue #1221 (statement hash stmt-bb984339). Scope: Part XXII.01, ss. 715.21 to 715.233. Verify applicable provisions, definition closure, and the July 18, 2026 alternative-measures transition where relevant before encoding.",
+      "notes": "10 rules in CaLaw/Rules/CcRemoteAttendanceA.lean, generated by tools/rules_cc-remote-attendance-a.py. Covers all eight live sections of Criminal Code Part XXII.01 ss. 715.21–715.233, an approved child of #1221. Two override edges, one resolved in the slice, seven links to two reusable definitions, 26 prose conditions as Design Plan v2 debt, two kernel combination theorems and eight golden theorems. Accounting: 10 rules and zero unaccounted items. No formulas or computed amounts. Separate same-family OpenAI Codex bilingual Steward reading: 64/70 fields initially passed; five statement findings and one definition closure finding sustained, applied and reread. One override-note precision was also reread. Final 70/70 and 10/10 rules passed. Source, gaps, and limits and the two reading records are in verifications/cc-remote-attendance-a/. The public child brief returned HTTP 404; independently computed child hash stmt-e12bb86b is recorded separately from the operative parent split hash as filed. Statement hash: stmt-bb984339, from claim issue #1385.",
       "scope": "Part XXII.01, ss. 715.21 to 715.233; sub-block of cc-attendance-remediation, split approved by Steward on claim issue #1221",
-      "status": "unclaimed",
+      "status": "done",
       "title": "Remote attendance A",
       "updated": "2026-12-16",
-      "verifications": [],
+      "verifications": [
+        {
+          "layer": "second-reading",
+          "who": "Separate blind Steward reviewer, OpenAI Codex GPT-6 family, same family as drafter",
+          "date": "2026-12-16",
+          "sourceVersion": "855cdfc65207a6906c414e09a77d7f93267c5356",
+          "scope": "10 rules and 70 fields in English and French Criminal Code, point-in-time 2026-07-18",
+          "found": "64/70 fields passed initially, with six findings in five statement fields and one definition-closure field. All six sustained, applied and reread; one additional override-note refinement reread. All 70 fields and all 10 rules passed upon reread, including source golden cases.",
+          "artifact": "verifications/cc-remote-attendance-a/steward-second-reading-final.md",
+          "artifactSha256": "3908f7875e291141dd87f0d91d2399a47c1564738ed3d6f4a5f0e41bf5986352",
+          "notChecked": [
+            "Versions after the pinned source",
+            "Case law and jurisdiction-specific court rules",
+            "Application of section 715.241 to documentary evidence presented to a jury without taking witness evidence",
+            "Case-specific savings and proceedings under earlier law"
+          ],
+          "statementHash": "stmt-bb984339",
+          "clearsJudgementQueue": false
+        }
+      ],
       "dependsOn": [
-        "pilot-cc"
-      ]
+        "pilot-cc",
+        "cc-appeals-supreme-court"
+      ],
+      "comparators": "not-applicable",
+      "boundary": "not-applicable",
+      "properties": "not-applicable",
+      "sourceVersion": "Justice Canada laws-lois-xml 855cdfc65207a6906c414e09a77d7f93267c5356, C-46 EN/FR, point-in-time 2026-07-18, XML current-date 2026-07-21",
+      "date": "2026-12-16"
     },
     {
       "act": "Criminal Code (C-46)",
