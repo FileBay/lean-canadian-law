@@ -3633,16 +3633,179 @@
     },
     {
       "act": "Criminal Code (C-46)",
+      "claimIssue": 1451,
+      "claimedOn": "2026-12-17",
+      "holder": "richardsondx",
+      "id": "cc-conditional-sentence-eligibility",
+      "landedOn": null,
+      "notes": "17 rules across three operative Body sections, 3 external edges, 12 definition links and 27 prose conditions marked Design Plan v2 debt. It preserves the July 15, 2026 offence-date gate for new exclusions, the statutory distinction between sentence length and a minimum term, discretionary eligibility, and independent firearm-order operation. Empty repeal markers have no rules. English and French source-anchored accounting has no unaccounted items. Independent blind Steward second reading initially passed 117/119 fields and 15/17 whole records. Final exact review passed 119/119 fields and all 8 author-sealed cases. The child brief returned HTTP 404. Computed child hash: stmt-117d7d35. References retained #1451 and #975. Statement hash: stmt-eaea42af, from claim issue 1451.",
+      "scope": "Part XXIII: ss. 742 to 742.2 (conditional sentence definitions, eligibility and prohibition orders). Split from cc-sentencing-custody per Steward's decision on claim issue #1451.",
+      "status": "done",
+      "title": "Conditional sentence eligibility",
+      "updated": "2026-12-17",
+      "verifications": [
+        {
+          "layer": "second-reading",
+          "who": "Separate blind Steward reviewer, OpenAI Codex GPT-6 family, same family as drafter",
+          "date": "2026-12-17",
+          "sourceVersion": "855cdfc65207a6906c414e09a77d7f93267c5356",
+          "scope": "17 rules and 119 field judgments, bilingual C-46 ss. 742–742.2, point-in-time 2026-07-18",
+          "found": "Initial 117/119 fields passed, 2 corrected. Final 119/119 fields and 8 author-sealed cases pass.",
+          "artifact": "verifications/cc-conditional-sentence-eligibility/steward-second-reading-final.md",
+          "artifactSha256": "286f509a37414de38aa18ecbb780788e97bc2c8a722deca4e2dfe97a0933da73",
+          "notChecked": [
+            "Individual sentencing discretion, community safety assessments or offence characterization",
+            "Earlier or interval-spanning offences outside the verified version comparison and later versions",
+            "Outcomes turning on EN consider versus FR verifies in subsection 742.2(1)",
+            "Case-specific Charter, minimum-term, firearm-order and external applicability"
+          ],
+          "statementHash": "stmt-eaea42af",
+          "clearsJudgementQueue": false
+        }
+      ],
+      "dependsOn": [
+        "pilot-cc",
+        "cc-foundations-general",
+        "cc-appeals-supreme-court",
+        "cc-sentencing-procedure-commencement"
+      ],
+      "date": "2026-12-17",
+      "sourceVersion": "Justice Canada laws-lois-xml 855cdfc65207a6906c414e09a77d7f93267c5356, C-46 EN/FR, point-in-time 2026-07-18, XML current-date 2026-07-21",
+      "comparators": "not-applicable",
+      "boundary": "not-applicable",
+      "properties": "not-applicable"
+    },
+    {
+      "act": "Criminal Code (C-46)",
       "claimIssue": null,
       "claimedOn": null,
       "holder": null,
-      "id": "cc-sentencing-custody",
+      "id": "cc-conditional-sentence-conditions",
       "landedOn": null,
-      "notes": "Criminal Code phase. Sub-block of the split of cc-procedure-sentencing approved on claim issue #975.",
-      "scope": "Part XXIII: ss. 742 to 751.1 (conditional sentences, custody and related orders). Split from cc-procedure-sentencing per Steward's decision on claim issue #975",
+      "notes": "Split from cc-sentencing-custody per Steward's decision on claim issue #1451. This partition retains #1451 and earlier sentencing split #975.",
+      "scope": "Part XXIII: ss. 742.3 and 742.31. Split from cc-sentencing-custody per Steward's decision on claim issue #1451.",
       "status": "unclaimed",
-      "title": "Conditional sentences and custody",
-      "updated": "2026-12-13",
+      "title": "Conditional sentence conditions",
+      "updated": "2026-12-17",
+      "verifications": [],
+      "dependsOn": [
+        "pilot-cc"
+      ]
+    },
+    {
+      "act": "Criminal Code (C-46)",
+      "claimIssue": null,
+      "claimedOn": null,
+      "holder": null,
+      "id": "cc-conditional-sentence-modification-transfer",
+      "landedOn": null,
+      "notes": "Split from cc-sentencing-custody per Steward's decision on claim issue #1451. This partition retains #1451 and earlier sentencing split #975.",
+      "scope": "Part XXIII: ss. 742.4 and 742.5. Split from cc-sentencing-custody per Steward's decision on claim issue #1451.",
+      "status": "unclaimed",
+      "title": "Conditional sentence modification and transfer",
+      "updated": "2026-12-17",
+      "verifications": [],
+      "dependsOn": [
+        "pilot-cc"
+      ]
+    },
+    {
+      "act": "Criminal Code (C-46)",
+      "claimIssue": null,
+      "claimedOn": null,
+      "holder": null,
+      "id": "cc-conditional-sentence-supervision-breach",
+      "landedOn": null,
+      "notes": "Split from cc-sentencing-custody per Steward's decision on claim issue #1451. This partition retains #1451 and earlier sentencing split #975.",
+      "scope": "Part XXIII: ss. 742.6 and 742.7. Split from cc-sentencing-custody per Steward's decision on claim issue #1451.",
+      "status": "unclaimed",
+      "title": "Conditional sentence supervision and breach",
+      "updated": "2026-12-17",
+      "verifications": [],
+      "dependsOn": [
+        "pilot-cc"
+      ]
+    },
+    {
+      "act": "Criminal Code (C-46)",
+      "claimIssue": null,
+      "claimedOn": null,
+      "holder": null,
+      "id": "cc-custody-sentence-calculation",
+      "landedOn": null,
+      "notes": "Split from cc-sentencing-custody per Steward's decision on claim issue #1451. This partition retains #1451 and earlier sentencing split #975.",
+      "scope": "Part XXIII: ss. 743 to 744. Split from cc-sentencing-custody per Steward's decision on claim issue #1451.",
+      "status": "unclaimed",
+      "title": "Custody sentence calculation",
+      "updated": "2026-12-17",
+      "verifications": [],
+      "dependsOn": [
+        "pilot-cc"
+      ]
+    },
+    {
+      "act": "Criminal Code (C-46)",
+      "claimIssue": null,
+      "claimedOn": null,
+      "holder": null,
+      "id": "cc-parole-ineligibility-orders",
+      "landedOn": null,
+      "notes": "Split from cc-sentencing-custody per Steward's decision on claim issue #1451. This partition retains #1451 and earlier sentencing split #975.",
+      "scope": "Part XXIII: ss. 745 to 745.52. Split from cc-sentencing-custody per Steward's decision on claim issue #1451.",
+      "status": "unclaimed",
+      "title": "Parole ineligibility orders",
+      "updated": "2026-12-17",
+      "verifications": [],
+      "dependsOn": [
+        "pilot-cc"
+      ]
+    },
+    {
+      "act": "Criminal Code (C-46)",
+      "claimIssue": null,
+      "claimedOn": null,
+      "holder": null,
+      "id": "cc-parole-ineligibility-review-application",
+      "landedOn": null,
+      "notes": "Split from cc-sentencing-custody per Steward's decision on claim issue #1451. This partition retains #1451 and earlier sentencing split #975.",
+      "scope": "Part XXIII: ss. 745.6 and 745.61. Split from cc-sentencing-custody per Steward's decision on claim issue #1451.",
+      "status": "unclaimed",
+      "title": "Parole ineligibility review applications",
+      "updated": "2026-12-17",
+      "verifications": [],
+      "dependsOn": [
+        "pilot-cc"
+      ]
+    },
+    {
+      "act": "Criminal Code (C-46)",
+      "claimIssue": null,
+      "claimedOn": null,
+      "holder": null,
+      "id": "cc-parole-ineligibility-review-hearing",
+      "landedOn": null,
+      "notes": "Split from cc-sentencing-custody per Steward's decision on claim issue #1451. This partition retains #1451 and earlier sentencing split #975.",
+      "scope": "Part XXIII: ss. 745.62 to 745.64. Split from cc-sentencing-custody per Steward's decision on claim issue #1451.",
+      "status": "unclaimed",
+      "title": "Parole ineligibility review hearings",
+      "updated": "2026-12-17",
+      "verifications": [],
+      "dependsOn": [
+        "pilot-cc"
+      ]
+    },
+    {
+      "act": "Criminal Code (C-46)",
+      "claimIssue": null,
+      "claimedOn": null,
+      "holder": null,
+      "id": "cc-custody-administration",
+      "landedOn": null,
+      "notes": "Split from cc-sentencing-custody per Steward's decision on claim issue #1451. This partition retains #1451 and earlier sentencing split #975.",
+      "scope": "Part XXIII: ss. 746 to 751.1. Split from cc-sentencing-custody per Steward's decision on claim issue #1451.",
+      "status": "unclaimed",
+      "title": "Custody administration and related orders",
+      "updated": "2026-12-17",
       "verifications": [],
       "dependsOn": [
         "pilot-cc"
