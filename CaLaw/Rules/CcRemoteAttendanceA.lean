@@ -3,6 +3,8 @@
 import CaLaw.Rules
 import CaLaw.Rules.CcAppealsSupremeCourt
 
+set_option maxRecDepth 16384
+
 namespace CaLaw.Rules.CcRemoteAttendanceA
 open CaLaw.Rules
 

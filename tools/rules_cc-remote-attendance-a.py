@@ -208,6 +208,8 @@ def render():
         "import CaLaw.Rules",
         f"import CaLaw.Rules.{PROVIDER}",
         "",
+        "set_option maxRecDepth 16384",
+        "",
         f"namespace CaLaw.Rules.{MODULE}",
         "open CaLaw.Rules",
         "",

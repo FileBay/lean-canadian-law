@@ -3928,7 +3928,26 @@
       "status": "done",
       "title": "Remote attendance A",
       "updated": "2026-12-16",
-      "verifications": [],
+      "verifications": [
+        {
+          "layer": "second-reading",
+          "who": "Separate blind Steward reviewer, OpenAI Codex GPT-6 family, same family as drafter",
+          "date": "2026-12-16",
+          "sourceVersion": "855cdfc65207a6906c414e09a77d7f93267c5356",
+          "scope": "10 rules and 70 fields in English and French Criminal Code, point-in-time 2026-07-18",
+          "found": "64/70 fields passed initially, with six findings in five statement fields and one definition-closure field. All six sustained, applied and reread; one additional override-note refinement reread. All 70 fields and all 10 rules passed upon reread, including source golden cases.",
+          "artifact": "verifications/cc-remote-attendance-a/steward-second-reading-final.md",
+          "artifactSha256": "3908f7875e291141dd87f0d91d2399a47c1564738ed3d6f4a5f0e41bf5986352",
+          "notChecked": [
+            "Versions after the pinned source",
+            "Case law and jurisdiction-specific court rules",
+            "Application of section 715.241 to documentary evidence presented to a jury without taking witness evidence",
+            "Case-specific savings and proceedings under earlier law"
+          ],
+          "statementHash": "stmt-bb984339",
+          "clearsJudgementQueue": false
+        }
+      ],
       "dependsOn": [
         "pilot-cc",
         "cc-appeals-supreme-court"

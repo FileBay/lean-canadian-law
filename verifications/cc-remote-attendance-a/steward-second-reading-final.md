@@ -1,6 +1,6 @@
 # Steward second reading, final
 
-Claim #1385, cc-remote-attendance-a. Separate same-family reviewer, OpenAI Codex GPT-6 family. No cross-family credit. Reviewed December 16, 2026 Toronto time against English and French Criminal Code XML pinned at 855cdfc65207a6906c414e09a77d7f93267c5356, point-in-time July 18, 2026. Exact reviewed generator SHA-256: `4929f4562cee7f0c29133d2ae53607855b1bf75117a0f29fca2c1d0b29308745`. Exact reviewed rule-export SHA-256: `f1e281b5779379b94466dc3045be205476d8a38e30660decb41d7bd6d9edd95f`.
+Claim #1385, cc-remote-attendance-a. Separate same-family reviewer, OpenAI Codex GPT-6 family. No cross-family credit. Reviewed December 16, 2026 Toronto time against English and French Criminal Code XML pinned at 855cdfc65207a6906c414e09a77d7f93267c5356, point-in-time July 18, 2026. Exact reviewed generator SHA-256: `1a43548f29b43adc2941b1c4b466f121ab8514f294d74fdfa0e9f095540e5099`. Exact reviewed rule-export SHA-256: `f1e281b5779379b94466dc3045be205476d8a38e30660decb41d7bd6d9edd95f`.
 
 Second reading: PASS
 
@@ -26,5 +26,7 @@ Final tally: 70 pass, zero unresolved field corrections, 10 of 10 fully pass. In
 Post-revision comparison with the sealed golden expectations confirmed the in-person default and exception, reason recording after denial under this Part, scope and five non-exhaustive considerations in the 715.23 gate, distinct prosecutor-consent requirements for the two 715.232 branches, and the consent-based indictable power and jury bar under 715.233. The accompanying applicability record and pre-draft goldens agree that 715.221 does not govern a decision before January 14, 2023 and that the rule slice is pinned to the later bilingual snapshot. The timing boundary was compared as a source/provenance case rather than a typed Lean date theorem. The 2019 purpose commencement and former-text savings are documented.
 
 Exact-text recheck on the final export confirmed that the s. 715.21 edge note does not add an express-words restriction to the statutory exception and that the s. 715.242 statement uses ability to understand the proceedings, as in the English source. These precision edits do not change the field tally.
+
+The final generator also declares the existing Lean recursion-depth setting in the generated module header. I verified the two-line renderer and Lean header diffs and that the reviewed rule-export digest did not change. The setting does not modify theorem statements or rule fields.
 
 The review checked the exported rule semantics and the bilingual source scope. It did not execute the build, test changes to case law or rules of court, independently adjudicate documentary jury evidence under s. 715.241, or cover versions after the source pin.
