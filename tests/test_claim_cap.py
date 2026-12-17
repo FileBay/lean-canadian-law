@@ -23,6 +23,13 @@ class CapTests(unittest.TestCase):
         self.assertEqual(over[0][-1], [0, 1])
         self.assertEqual(over[-1][-1], [13, 14])
 
+    def test_meaning_has_its_own_slots(self):
+        issues = [claim(1, "Lift: done-0"), claim(2, "Meaning: cc-2")]
+        issues += [claim(3+n, f"Meaning: done-{n}") for n in range(3)]
+        over = list(cap.excess(issues, self.blocks))
+        self.assertEqual([(i["number"], layer, held) for i, layer, _, held in over],
+                         [(5, "meaning", [3, 4])])
+
     def test_only_current_federal_claims(self):
         issues = [claim(1), claim(2, "Claim: `cc-2`", "ALICE"),
                   dict(claim(3), state="closed"), dict(claim(4), pull_request={}),

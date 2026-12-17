@@ -34,7 +34,7 @@ def rule_PCMLTFR_D_CASH : Rule :=
     sectionLabel := "1",
     kind := .definition,
     actor := "the Act",
-    statement := "Cash means coins referred to in section 7 of the Currency Act, notes issued by the Bank of Canada under the Bank of Canada Act that are intended for circulation in Canada, or coins or bank notes of countries other than Canada. The referenced Currency Act and Bank of Canada Act provisions are not encoded.",
+    statement := "Cash means Currency Act coins, Bank of Canada notes intended for circulation in Canada, or coins or bank notes of other countries. The referenced Currency Act and Bank of Canada Act provisions are not encoded.",
     conditions := [],
     overrides := [],
     quote := "cash means coins referred to in section 7 of the Currency Act , notes issued by the Bank of Canada under the Bank of Canada Act that are intended for circulation in Canada or coins or bank notes of countries other than Canada",
@@ -48,7 +48,7 @@ def rule_PCMLTFR_D_CENTRE : Rule :=
     sectionLabel := "2",
     kind := .definition,
     actor := "the Act",
-    statement := "In subsection 2(1) of the Act, Centre means the Financial Transactions and Reports Analysis Centre of Canada established by section 41 of the Act. That section is not encoded in this block.",
+    statement := "Centre means the Financial Transactions and Reports Analysis Centre of Canada established by section 41. Section 41 is not encoded in this block.",
     conditions := [],
     overrides := [],
     quote := "Centre means the Financial Transactions and Reports Analysis Centre of Canada established by section 41",
@@ -62,7 +62,7 @@ def rule_PCMLTFR_D_CLIENT : Rule :=
     sectionLabel := "2",
     kind := .definition,
     actor := "the Act",
-    statement := "In subsection 2(1) of the Act, client includes a person or entity that engages in a financial transaction with another person or entity. Prose conditions are marked debt under Design Plan v2.",
+    statement := "Client includes a person or entity that engages in a financial transaction with another person or entity. Prose conditions are marked debt under Design Plan v2.",
     conditions := ["the person or entity engages in a financial transaction with another person or entity"],
     overrides := [],
     quote := "client includes a person or entity that engages in a financial transaction with another person or entity",
@@ -76,7 +76,7 @@ def rule_PCMLTFR_D_CPS : Rule :=
     sectionLabel := "1",
     kind := .definition,
     actor := "the Act",
-    statement := "Crowdfunding platform services means providing and maintaining a crowdfunding platform for use by other persons or entities to raise funds or virtual currency for themselves or for persons or entities they specify. The nested crowdfunding platform and funds definitions are named gaps. Prose conditions are marked debt under Design Plan v2.",
+    statement := "Crowdfunding platform services means providing and maintaining a crowdfunding platform for others to raise funds or virtual currency for themselves or specified persons or entities. The nested crowdfunding platform and funds definitions are named gaps. Prose conditions are marked debt under Design Plan v2.",
     conditions := ["the service is provision and maintenance of a crowdfunding platform for use by other persons or entities", "the purpose is raising funds or virtual currency for those users or persons or entities they specify"],
     overrides := [],
     quote := "crowdfunding platform services means the provision and maintenance of a crowdfunding platform for use by other persons or entities to raise funds or virtual currency for themselves or for persons or entities specified by them",
@@ -90,13 +90,13 @@ def rule_PCMLTFR_D_EFT : Rule :=
     sectionLabel := "1",
     kind := .definition,
     actor := "the Act",
-    statement := "Electronic funds transfer means electronic, magnetic, or optical transmission of instructions to transfer funds, including transmission initiated and finally received by the same person or entity. In the case of SWIFT messages, only SWIFT MT-103 messages and their equivalent are included. The transmissions described in paragraphs (b) to (f) are excluded. Repealed paragraph (a) carries no rule. The nested funds and SWIFT definitions, and paragraphs 5(a) to (h.1) of the Act referred to in paragraph (f), are named gaps. Prose conditions are marked debt under Design Plan v2.",
-    conditions := ["the transmission is of instructions for the transfer of funds, by any electronic, magnetic or optical means", "a transmission of instructions that is initiated and finally received by the same person or entity is included", "in the case of SWIFT messages, only SWIFT MT-103 messages and their equivalent are included", "paragraph (b) excludes a transmission that involves the beneficiary withdrawing cash from their account", "paragraph (c) excludes a transmission that is carried out by means of a direct deposit or a pre-authorized debit", "paragraph (d) excludes a transmission that is carried out by cheque imaging and presentment", "paragraph (e) excludes a transmission that is both initiated and finally received by persons or entities that are acting to clear or settle payment obligations between themselves", "paragraph (f) excludes a transmission that is initiated or finally received by a person or entity referred to in paragraphs 5(a) to (h.1) of the Act for the purpose of internal treasury management, including the management of their financial assets and liabilities, if one of the parties to the transaction is a subsidiary of the other or if they are subsidiaries of the same corporation"],
+    statement := "Electronic funds transfer means electronic, magnetic, or optical transmission of instructions to transfer funds, including transmission initiated and finally received by the same person or entity, with the stated SWIFT limitation and exclusions. Repealed paragraph (a) carries no rule. The nested funds and SWIFT definitions are named gaps. Prose conditions are marked debt under Design Plan v2.",
+    conditions := ["a transmission of instructions that is initiated and finally received by the same person or entity is included", "in the case of SWIFT messages, only SWIFT MT-103 messages and their equivalent are included", "paragraph (b) excludes a transmission that involves the beneficiary withdrawing cash from their account", "paragraph (c) excludes a transmission that is carried out by means of a direct deposit or a pre-authorized debit", "paragraph (d) excludes a transmission that is carried out by cheque imaging and presentment", "paragraph (e) excludes a transmission that is both initiated and finally received by persons or entities that are acting to clear or settle payment obligations between themselves", "paragraph (f) excludes a transmission that is initiated or finally received by a person or entity referred to in paragraphs 5(a) to (h.1) of the Act for the purpose of internal treasury management, including the management of their financial assets and liabilities, if one of the parties to the transaction is a subsidiary of the other or if they are subsidiaries of the same corporation"],
     overrides := [],
     quote := "electronic funds transfer means the transmission",
     formula := none,
     amounts := [],
-    defLinks := ["PCMLTFR-D-ACT", "PCMLTFR-D-CASH", "PCMLTFR-D-PERSON", "PCMLTFR-D-ENTITY", "PCMLTFR-D-INITIATION", "PCMLTFR-D-FINAL-RECEIPT"] }
+    defLinks := ["PCMLTFR-D-ACT", "PCMLTFR-D-CASH", "PCMLTFR-D-PERSON", "PCMLTFR-D-ENTITY"] }
 
 def rule_PCMLTFR_D_ENTITY : Rule :=
   { id := "PCMLTFR-D-ENTITY",
@@ -104,7 +104,7 @@ def rule_PCMLTFR_D_ENTITY : Rule :=
     sectionLabel := "2",
     kind := .definition,
     actor := "the Act",
-    statement := "In subsection 2(1) of the Act, entity means a body corporate, trust, partnership, fund, or unincorporated association or organization. Prose conditions are marked debt under Design Plan v2.",
+    statement := "Entity means a body corporate, trust, partnership, fund, or unincorporated association or organization. Prose conditions are marked debt under Design Plan v2.",
     conditions := ["the thing is a body corporate, trust, partnership, fund, or unincorporated association or organization"],
     overrides := [],
     quote := "entity means a body corporate, a trust, a partnership, a fund or an unincorporated association or organization",
@@ -132,7 +132,7 @@ def rule_PCMLTFR_D_FINANCIAL_ENTITY : Rule :=
     sectionLabel := "1",
     kind := .definition,
     actor := "the Act",
-    statement := "Financial entity means an entity referred to in any of paragraphs 5(a), (b) and (d) to (f) of the Act; a financial services cooperative; a life insurance company, or an entity that is a life insurance broker or agent, in respect of loans or prepaid payment products that it offers to the public and accounts that it maintains with respect to those loans or prepaid payment products, other than the loans and advance payments described in subparagraphs (c)(i) to (iii); a credit union central when it offers financial services to a person, or to an entity that is not a member of that credit union central; and a department, or an entity that is an agent of His Majesty in right of Canada or an agent or mandatary of His Majesty in right of a province, when it carries out an activity referred to in section 76 of the Regulations. Nested financial services cooperative, life insurance company, life insurance broker or agent, credit union central, and prepaid payment product definitions, paragraphs 5(a), (b) and (d) to (f) of the Act, and section 76 of the Regulations are named gaps. Prose conditions are marked debt under Design Plan v2.",
+    statement := "Financial entity means the Act entities listed in paragraph (a), financial services cooperatives, specified life insurance businesses, credit union centrals in the stated circumstances, and government departments or agents carrying out section 76 activities. The life insurance exclusions in paragraph (c) apply. Nested financial services cooperative, life insurance company, life insurance broker or agent, credit union central, and prepaid payment product definitions, Act section 5(a) to (f), and section 76 are named gaps. Prose conditions are marked debt under Design Plan v2.",
     conditions := ["paragraph (a) includes an entity that is referred to in any of paragraphs 5(a), (b) and (d) to (f) of the Act", "paragraph (b) includes a financial services cooperative", "paragraph (c) includes a life insurance company, or an entity that is a life insurance broker or agent, in respect of loans or prepaid payment products that it offers to the public and accounts that it maintains with respect to those loans or prepaid payment products", "paragraph (c)(i) excludes loans that are made by the insurer to a policy holder if the insured person has a terminal illness that significantly reduces their life expectancy and the loan is secured by the value of an insurance policy", "paragraph (c)(ii) excludes loans that are made by the insurer to the policy holder for the sole purpose of funding the life insurance policy", "paragraph (c)(iii) excludes advance payments to which the policy holder is entitled that are made to them by the insurer", "paragraph (d) includes a credit union central when it offers financial services to a person, or to an entity that is not a member of that credit union central", "paragraph (e) includes a department, or an entity that is an agent of His Majesty in right of Canada or an agent or mandatary of His Majesty in right of a province, when it carries out an activity referred to in section 76"],
     overrides := [],
     quote := "financial entity means (a) an entity that is referred to in any of paragraphs 5(a), (b) and (d) to (f) of the Act;",
@@ -202,7 +202,7 @@ def rule_PCMLTFR_D_LARGE_VC_RECORD : Rule :=
     sectionLabel := "1",
     kind := .definition,
     actor := "the Act",
-    statement := "Large virtual currency transaction record means a record of receipt of at least $10,000 in virtual currency in a single transaction containing the listed receipt, account, party, currency, exchange rate, reference, transaction identifier, and precious metals information. The French text of paragraph (e) adds “le cas échéant” (if applicable), which the English text of paragraph (e) does not state. Nested dealer in precious metals and precious stones, precious metal, precious stones, and jewellery definitions are named gaps. Prose conditions are marked debt under Design Plan v2. The $10,000 threshold remains prose because Cond has no reporting transaction domain; no formula is encoded.",
+    statement := "Large virtual currency transaction record means a record of receipt of at least $10,000 in virtual currency in a single transaction containing the listed receipt, account, party, currency, exchange rate, reference, transaction identifier, and precious metals information. Nested dealer in precious metals and precious stones, precious metal, precious stones, and jewellery definitions are named gaps. Prose conditions are marked debt under Design Plan v2. The $10,000 threshold remains prose because Cond has no reporting transaction domain; no formula is encoded.",
     conditions := ["the record indicates receipt of at least $10,000 in virtual currency in a single transaction", "paragraph (a) requires the date of the receipt", "paragraph (b), if the amount is received for deposit into an account, requires the name of each account holder", "paragraph (c) requires the name and address of every other person or entity that is involved in the transaction, the nature of their principal business or their occupation and, in the case of a person, their date of birth", "paragraph (d) requires the type and amount of each virtual currency involved in the receipt", "paragraph (e) requires the exchange rates used and their source", "paragraph (f) requires the number of every other account that is affected by the transaction, the type of account and the name of each account holder", "paragraph (g) requires every reference number that is connected to the transaction and has a function equivalent to that of an account number", "paragraph (h) requires every transaction identifier, including the sending and receiving addresses", "paragraph (i) applies if the amount is received by a dealer in precious metals and precious stones for the sale of precious metals, precious stones or jewellery", "paragraph (i)(i) requires the type of precious metals, precious stones or jewellery", "paragraph (i)(ii) requires the value of the precious metals, precious stones or jewellery, if different from the amount of virtual currency received", "paragraph (i)(iii) requires the wholesale value of the precious metals, precious stones or jewellery"],
     overrides := [],
     quote := "large virtual currency transaction record means a record that indicates the receipt of an amount of $10,000 or more in virtual currency in a single transaction and that contains the following information:",
@@ -230,7 +230,7 @@ def rule_PCMLTFR_D_PERSON : Rule :=
     sectionLabel := "2",
     kind := .definition,
     actor := "the Act",
-    statement := "In subsection 2(1) of the Act, person means an individual. Prose conditions are marked debt under Design Plan v2.",
+    statement := "Person means an individual. Prose conditions are marked debt under Design Plan v2.",
     conditions := ["the person is an individual"],
     overrides := [],
     quote := "person means an individual",
@@ -244,7 +244,7 @@ def rule_PCMLTFR_D_PRESCRIBED : Rule :=
     sectionLabel := "2",
     kind := .definition,
     actor := "the Act",
-    statement := "In subsection 2(1) of the Act, prescribed means prescribed by regulations made by the Governor in Council. Prose conditions are marked debt under Design Plan v2.",
+    statement := "Prescribed means prescribed by regulations made by the Governor in Council. Prose conditions are marked debt under Design Plan v2.",
     conditions := ["the prescription is made by regulations made by the Governor in Council"],
     overrides := [],
     quote := "prescribed means prescribed by regulations made by the Governor in Council",
@@ -258,7 +258,7 @@ def rule_PCMLTFR_D_PUBLIC_BODY : Rule :=
     sectionLabel := "1",
     kind := .definition,
     actor := "the Act",
-    statement := "Public body means a department or an agent of His Majesty in right of Canada or an agent or mandatary of His Majesty in right of a province, an incorporated municipal body in Canada or its agent or mandatary in Canada, or an organization that operates a public hospital and is designated by the Minister of National Revenue as a hospital authority, or its agent or mandatary. The Excise Tax Act hospital-authority designation is not encoded. Prose conditions are marked debt under Design Plan v2.",
+    statement := "Public body means the listed federal or provincial departments and agents, incorporated municipal bodies and their agents, and designated public hospital organizations and their agents. The Excise Tax Act hospital-authority designation is not encoded. Prose conditions are marked debt under Design Plan v2.",
     conditions := ["paragraph (a) covers a department or an agent of His Majesty in right of Canada or an agent or mandatary of His Majesty in right of a province", "paragraph (b) covers an incorporated city or town, village, metropolitan authority, township, district, county, rural municipality or other incorporated municipal body in Canada or an agent or mandatary in Canada of any of them", "paragraph (c) covers an organization that operates a public hospital and that is designated by the Minister of National Revenue as a hospital authority under the Excise Tax Act, or an agent or mandatary of such an organization"],
     overrides := [],
     quote := "public body means (a) a department or an agent of His Majesty in right of Canada or an agent or mandatary of His Majesty in right of a province;",
@@ -272,7 +272,7 @@ def rule_PCMLTFR_D_VIRTUAL_CURRENCY : Rule :=
     sectionLabel := "1",
     kind := .definition,
     actor := "the Act",
-    statement := "Virtual currency means a digital representation of value that can be used for payment or investment purposes, that is not a fiat currency and that can be readily exchanged for funds or for another virtual currency that can be readily exchanged for funds, or a private key of a cryptographic system that enables a person or entity to have access to such a digital representation of value. Nested fiat currency and funds definitions are named gaps. Prose conditions are marked debt under Design Plan v2.",
+    statement := "Virtual currency means a qualifying digital representation of value or a private key giving access to one. The representation must be usable for payment or investment, not be fiat currency, and be readily exchangeable for funds or another qualifying virtual currency. Nested fiat currency and funds definitions are named gaps. Prose conditions are marked debt under Design Plan v2.",
     conditions := ["paragraph (a) covers a digital representation of value that can be used for payment or investment purposes", "the digital representation is not a fiat currency", "the digital representation can be readily exchanged for funds or for another virtual currency that can be readily exchanged for funds", "paragraph (b) covers a private key of a cryptographic system that enables a person or entity to have access to a digital representation of value referred to in paragraph (a)"],
     overrides := [],
     quote := "virtual currency means (a) a digital representation of value that can be used for payment or investment purposes, that is not a fiat currency and that can be readily exchanged for funds or for another virtual currency that can be readily exchanged for funds;",
@@ -286,8 +286,8 @@ def rule_PCMLTFR_29_d1 : Rule :=
     sectionLabel := "29.1",
     kind := .definition,
     actor := "the Act",
-    statement := "For Act subparagraphs 5(h)(v) and (h.1)(v), crowdfunding platform services and cheque-cashing services are prescribed services. Those Act subparagraphs are not encoded in this block. This scope provision is carried as a definition of prescribed services. Cheque-cashing services has no definition in regulation section 1 or Act section 2. Prose conditions are marked debt under Design Plan v2.",
-    conditions := ["the services are prescribed for the purposes of subparagraphs 5(h)(v) and (h.1)(v) of the Act"],
+    statement := "For Act subparagraphs 5(h)(v) and (h.1)(v), crowdfunding platform services and cheque-cashing services are prescribed services. This scope provision is carried as a definition of prescribed services. Cheque-cashing services has no definition in regulation section 1 or Act section 2.",
+    conditions := [],
     overrides := [],
     quote := "For the purposes of subparagraphs 5(h)(v) and (h.1)(v) of the Act, crowdfunding platform services and cheque-cashing services are prescribed services.",
     formula := none,
@@ -342,7 +342,7 @@ def rule_PCMLTFR_30_1D : Rule :=
     sectionLabel := "30",
     kind := .duty,
     actor := "a money services business",
-    statement := "Report to the Centre the initiation, at the request of a person or entity, of an international electronic funds transfer of at least $10,000 in a single transaction, with Schedule 2 information, when the business also finally receives or is to finally receive it. Schedule 2 is not encoded. Prose conditions are marked debt under Design Plan v2. The $10,000 threshold remains prose because Cond has no reporting transaction domain; no formula is encoded.",
+    statement := "Report initiation of a qualifying international electronic funds transfer with Schedule 2 information when the business also finally receives or is to finally receive it, even though paragraph (b) also states an initiation report duty. Schedule 2 is not encoded. Prose conditions are marked debt under Design Plan v2. The $10,000 threshold remains prose because Cond has no reporting transaction domain; no formula is encoded.",
     conditions := ["the business initiates the transfer at the request of a person or entity", "the international electronic funds transfer is $10,000 or more in a single transaction", "the business also finally receives or is to finally receive the transfer", "the report includes the information set out in Schedule 2"],
     overrides := [],
     quote := "the initiation, at the request of a person or entity, of an international electronic funds transfer of $10,000 or more in a single transaction, together with the information set out in Schedule 2, if the money services business also finally receives or is to finally receive the electronic funds transfer;",
@@ -356,7 +356,7 @@ def rule_PCMLTFR_30_1E : Rule :=
     sectionLabel := "30",
     kind := .duty,
     actor := "a money services business",
-    statement := "Report to the Centre the final receipt of an international electronic funds transfer of at least $10,000 in a single transaction, with Schedule 3 information, when the business also initiated it. Schedule 3 is not encoded. Prose conditions are marked debt under Design Plan v2. The $10,000 threshold remains prose because Cond has no reporting transaction domain; no formula is encoded.",
+    statement := "Report final receipt of a qualifying international electronic funds transfer with Schedule 3 information when the business also initiated it, even though paragraph (c) also states a final receipt report duty. Schedule 3 is not encoded. Prose conditions are marked debt under Design Plan v2. The $10,000 threshold remains prose because Cond has no reporting transaction domain; no formula is encoded.",
     conditions := ["the business finally receives the international electronic funds transfer", "the transfer is $10,000 or more in a single transaction", "the business also initiated the transfer", "the report includes the information set out in Schedule 3"],
     overrides := [],
     quote := "the final receipt of an international electronic funds transfer of $10,000 or more in a single transaction, together with the information set out in Schedule 3, if the money services business also initiated the electronic funds transfer; and",
@@ -384,7 +384,7 @@ def rule_PCMLTFR_30_2 : Rule :=
     sectionLabel := "30",
     kind := .exemption,
     actor := "a money services business",
-    statement := "The paragraph 30(1)(a) cash report is not required when the amount comes from a financial entity or public body or from a person acting on behalf of a client that is a financial entity or public body. Prose conditions are marked debt under Design Plan v2.",
+    statement := "The paragraph 30(1)(a) cash report is not required when the amount comes from a financial entity or public body or from a person acting on behalf of such a client. Prose conditions are marked debt under Design Plan v2.",
     conditions := ["the amount is received from a financial entity or public body, or from a person acting on behalf of a client that is a financial entity or public body"],
     overrides := [
       { kind := .exception, target := "30(1)(a)", targetEncoded := true, words := "is not required to report the transaction and information under paragraph (1)(a)", note := "The exemption targets the encoded domestic cash receipt report." },
@@ -401,14 +401,14 @@ def rule_PCMLTFR_31 : Rule :=
     kind := .duty,
     actor := "a money services business",
     statement := "Keep a large cash transaction record for each amount of at least $10,000 in cash received from a person or entity in a single transaction, subject to the stated source exclusion and the section 32.1 transport exemptions. Prose conditions are marked debt under Design Plan v2. The $10,000 threshold remains prose because Cond has no reporting transaction domain; no formula is encoded.",
-    conditions := ["the amount is $10,000 or more in cash", "the business receives it from a person or entity in a single transaction", "the amount is not received from a financial entity or public body or from a person acting on behalf of a client that is a financial entity or public body"],
+    conditions := ["the amount is $10,000 or more in cash", "the business receives it from a person or entity in a single transaction", "the amount is not received from a financial entity or public body or from a person acting on behalf of such a client"],
     overrides := [
-      { kind := .exception, target := "receipt from a financial entity or public body or from a person acting on behalf of a client that is a financial entity or public body", targetEncoded := false, words := "unless the amount is received from a financial entity or public body or from a person who is acting on behalf of a client that is a financial entity or public body", note := "The excluded source category is a fact pattern, not an encoded provision." },
+      { kind := .exception, target := "receipt from a financial entity or public body or from a person acting for such a client", targetEncoded := false, words := "unless the amount is received from a financial entity or public body or from a person who is acting on behalf of a client that is a financial entity or public body", note := "The excluded source category is a fact pattern, not an encoded provision." },
     ],
     quote := "A money services business shall keep a large cash transaction record in respect of every amount of $10,000 or more in cash that they receive from a person or entity in a single transaction, unless the amount is received from a financial entity or public body or from a person who is acting on behalf of a client that is a financial entity or public body.",
     formula := none,
     amounts := [("large cash threshold in dollars", ⟨10000, 1⟩)],
-    defLinks := ["PCMLTFR-D-MSB", "PCMLTFR-D-LARGE-CASH-RECORD", "PCMLTFR-D-CASH", "PCMLTFR-D-PERSON", "PCMLTFR-D-ENTITY", "PCMLTFR-D-FINANCIAL-ENTITY", "PCMLTFR-D-PUBLIC-BODY", "PCMLTFR-D-CLIENT"] }
+    defLinks := ["PCMLTFR-D-MSB", "PCMLTFR-D-LARGE-CASH-RECORD", "PCMLTFR-D-CASH", "PCMLTFR-D-PERSON", "PCMLTFR-D-ENTITY", "PCMLTFR-D-FINANCIAL-ENTITY", "PCMLTFR-D-PUBLIC-BODY", "PCMLTFR-D-CLIENT", "PCMLTFR-D-PERSON"] }
 
 def rule_PCMLTFR_32 : Rule :=
   { id := "PCMLTFR-32",
@@ -417,14 +417,14 @@ def rule_PCMLTFR_32 : Rule :=
     kind := .duty,
     actor := "a money services business",
     statement := "Keep a large virtual currency transaction record for each amount of at least $10,000 in virtual currency received from a person or entity in a single transaction, subject to the stated source exclusion and the section 32.1 transport exemptions. Prose conditions are marked debt under Design Plan v2. The $10,000 threshold remains prose because Cond has no reporting transaction domain; no formula is encoded.",
-    conditions := ["the amount is $10,000 or more in virtual currency", "the business receives it from a person or entity in a single transaction", "the amount is not received from a financial entity or public body or from a person acting on behalf of a client that is a financial entity or public body"],
+    conditions := ["the amount is $10,000 or more in virtual currency", "the business receives it from a person or entity in a single transaction", "the amount is not received from a financial entity or public body or from a person acting on behalf of such a client"],
     overrides := [
-      { kind := .exception, target := "receipt from a financial entity or public body or from a person acting on behalf of a client that is a financial entity or public body", targetEncoded := false, words := "unless the amount is received from a financial entity or public body or from a person who is acting on behalf of a client that is a financial entity or public body", note := "The excluded source category is a fact pattern, not an encoded provision." },
+      { kind := .exception, target := "receipt from a financial entity or public body or from a person acting for such a client", targetEncoded := false, words := "unless the amount is received from a financial entity or public body or from a person who is acting on behalf of a client that is a financial entity or public body", note := "The excluded source category is a fact pattern, not an encoded provision." },
     ],
     quote := "A money services business shall keep a large virtual currency transaction record in respect of every amount of $10,000 or more in virtual currency that they receive from a person or entity in a single transaction, unless the amount is received from a financial entity or public body or from a person who is acting on behalf of a client that is a financial entity or public body.",
     formula := none,
     amounts := [("large virtual currency threshold in dollars", ⟨10000, 1⟩)],
-    defLinks := ["PCMLTFR-D-MSB", "PCMLTFR-D-LARGE-VC-RECORD", "PCMLTFR-D-VIRTUAL-CURRENCY", "PCMLTFR-D-PERSON", "PCMLTFR-D-ENTITY", "PCMLTFR-D-FINANCIAL-ENTITY", "PCMLTFR-D-PUBLIC-BODY", "PCMLTFR-D-CLIENT"] }
+    defLinks := ["PCMLTFR-D-MSB", "PCMLTFR-D-LARGE-VC-RECORD", "PCMLTFR-D-VIRTUAL-CURRENCY", "PCMLTFR-D-PERSON", "PCMLTFR-D-ENTITY", "PCMLTFR-D-FINANCIAL-ENTITY", "PCMLTFR-D-PUBLIC-BODY", "PCMLTFR-D-CLIENT", "PCMLTFR-D-PERSON"] }
 
 def rule_PCMLTFR_32_d1_A : Rule :=
   { id := "PCMLTFR-32.1-A",
@@ -432,7 +432,7 @@ def rule_PCMLTFR_32_d1_A : Rule :=
     sectionLabel := "32.1",
     kind := .exemption,
     actor := "a money services business",
-    statement := "The money services business is not required to report the transaction or information referred to in paragraph 30(1)(a) or (f), or to keep the record referred to in section 31 or 32, when the stated transport conditions hold. Section 5 of the Act is not encoded in this block. Prose conditions are marked debt under Design Plan v2.",
+    statement := "The money services business need not make the section 30 cash or virtual currency receipt reports or keep the section 31 or 32 records when the stated transport conditions hold. Prose conditions are marked debt under Design Plan v2.",
     conditions := ["the cash or virtual currency is received only for transport to or from a person or entity referred to in section 5 of the Act", "the transport is carried out at the request of such a person or entity", "the amount is not declared to the money services business and the business cannot readily determine it"],
     overrides := [
       { kind := .exception, target := "30(1)(a)", targetEncoded := true, words := "A money services business is not required to report the transaction or information referred to in paragraph 30(1)(a) or (f) or to keep the record referred to in section 31 or 32", note := "One transport exemption phrase displaces both receipt reports and both transaction record duties. Each target is encoded in this block." },
@@ -451,7 +451,7 @@ def rule_PCMLTFR_32_d1_B : Rule :=
     sectionLabel := "32.1",
     kind := .exemption,
     actor := "a money services business",
-    statement := "The money services business is not required to report the transaction or information referred to in paragraph 30(1)(a) or (f), or to keep the record referred to in section 31 or 32, when the stated transport conditions hold. Prose conditions are marked debt under Design Plan v2.",
+    statement := "The money services business need not make the section 30 cash or virtual currency receipt reports or keep the section 31 or 32 records when the stated transport conditions hold. Prose conditions are marked debt under Design Plan v2.",
     conditions := ["the cash or virtual currency is received only for transport between the Bank of Canada and a person or entity in Canada"],
     overrides := [
       { kind := .exception, target := "30(1)(a)", targetEncoded := true, words := "A money services business is not required to report the transaction or information referred to in paragraph 30(1)(a) or (f) or to keep the record referred to in section 31 or 32", note := "One transport exemption phrase displaces both receipt reports and both transaction record duties. Each target is encoded in this block." },
@@ -470,7 +470,7 @@ def rule_PCMLTFR_32_d1_C : Rule :=
     sectionLabel := "32.1",
     kind := .exemption,
     actor := "a money services business",
-    statement := "The money services business is not required to report the transaction or information referred to in paragraph 30(1)(a) or (f), or to keep the record referred to in section 31 or 32, when the stated transport conditions hold. Section 5 of the Act is not encoded in this block. Prose conditions are marked debt under Design Plan v2.",
+    statement := "The money services business need not make the section 30 cash or virtual currency receipt reports or keep the section 31 or 32 records when the stated transport conditions hold. Prose conditions are marked debt under Design Plan v2.",
     conditions := ["the cash or virtual currency is received only for transport between two places of business of the same person or entity", "that person or entity is referred to in section 5 of the Act and requests the transport"],
     overrides := [
       { kind := .exception, target := "30(1)(a)", targetEncoded := true, words := "A money services business is not required to report the transaction or information referred to in paragraph 30(1)(a) or (f) or to keep the record referred to in section 31 or 32", note := "One transport exemption phrase displaces both receipt reports and both transaction record duties. Each target is encoded in this block." },
@@ -503,7 +503,7 @@ def rule_PCMLTFR_33_1B : Rule :=
     sectionLabel := "33",
     kind := .duty,
     actor := "a foreign money services business",
-    statement := "Report initiation at the request of a person or entity in Canada of an electronic funds transfer of at least $10,000 in a single transaction to the Centre with Schedule 2 information if it is sent or is to be sent from one country to another. Schedule 2 is not encoded. Prose conditions are marked debt under Design Plan v2. The $10,000 threshold remains prose because Cond has no reporting transaction domain; no formula is encoded.",
+    statement := "Report initiation at the request of a person or entity in Canada of an electronic funds transfer of at least $10,000 in a single transaction to the Centre with Schedule 2 information if it is sent or to be sent internationally. Schedule 2 is not encoded. Prose conditions are marked debt under Design Plan v2. The $10,000 threshold remains prose because Cond has no reporting transaction domain; no formula is encoded.",
     conditions := ["the business initiates the transfer at the request of a person or entity in Canada", "the electronic funds transfer is $10,000 or more in a single transaction", "the transfer is sent or is to be sent from one country to another", "the report includes the information set out in Schedule 2"],
     overrides := [],
     quote := "the initiation, at the request of a person or entity in Canada, of an electronic funds transfer of $10,000 or more in a single transaction, together with the information set out in Schedule 2, if the electronic funds transfer is sent or is to be sent from one country to another;",
@@ -517,7 +517,7 @@ def rule_PCMLTFR_33_1C : Rule :=
     sectionLabel := "33",
     kind := .duty,
     actor := "a foreign money services business",
-    statement := "Report final receipt of an electronic funds transfer of at least $10,000 in a single transaction to the Centre with Schedule 3 information if it was sent from one country to another and the beneficiary is in Canada. Schedule 3 is not encoded. Prose conditions are marked debt under Design Plan v2. The $10,000 threshold remains prose because Cond has no reporting transaction domain; no formula is encoded.",
+    statement := "Report final receipt of an electronic funds transfer of at least $10,000 in a single transaction to the Centre with Schedule 3 information if it was sent internationally and the beneficiary is in Canada. Schedule 3 is not encoded. Prose conditions are marked debt under Design Plan v2. The $10,000 threshold remains prose because Cond has no reporting transaction domain; no formula is encoded.",
     conditions := ["the business finally receives the electronic funds transfer", "the transfer is $10,000 or more in a single transaction", "the transfer was sent from one country to another and the beneficiary is in Canada", "the report includes the information set out in Schedule 3"],
     overrides := [],
     quote := "the final receipt of an electronic funds transfer of $10,000 or more in a single transaction, together with the information set out in Schedule 3, if the electronic funds transfer was sent from one country to another and the beneficiary is in Canada;",
@@ -531,7 +531,7 @@ def rule_PCMLTFR_33_1D : Rule :=
     sectionLabel := "33",
     kind := .duty,
     actor := "a foreign money services business",
-    statement := "Report to the Centre the initiation, at the request of a person or entity in Canada, of an international electronic funds transfer of at least $10,000 in a single transaction, with Schedule 2 information, when the foreign business also finally receives or is to finally receive it. Schedule 2 is not encoded. Prose conditions are marked debt under Design Plan v2. The $10,000 threshold remains prose because Cond has no reporting transaction domain; no formula is encoded.",
+    statement := "Report initiation of a qualifying international electronic funds transfer with Schedule 2 information when the foreign business also finally receives or is to finally receive it. Schedule 2 is not encoded. Prose conditions are marked debt under Design Plan v2. The $10,000 threshold remains prose because Cond has no reporting transaction domain; no formula is encoded.",
     conditions := ["the business initiates the transfer at the request of a person or entity in Canada", "the international electronic funds transfer is $10,000 or more in a single transaction", "the business also finally receives or is to finally receive the transfer", "the report includes the information set out in Schedule 2"],
     overrides := [],
     quote := "the initiation, at the request of a person or entity in Canada, of an international electronic funds transfer of $10,000 or more in a single transaction, together with the information set out in Schedule 2, if the foreign money services business also finally receives or is to finally receive the electronic funds transfer;",
@@ -545,7 +545,7 @@ def rule_PCMLTFR_33_1E : Rule :=
     sectionLabel := "33",
     kind := .duty,
     actor := "a foreign money services business",
-    statement := "Report to the Centre the final receipt of an international electronic funds transfer of at least $10,000 in a single transaction, with Schedule 3 information, when the foreign business also initiated it and the beneficiary is in Canada. Schedule 3 is not encoded. Prose conditions are marked debt under Design Plan v2. The $10,000 threshold remains prose because Cond has no reporting transaction domain; no formula is encoded.",
+    statement := "Report final receipt of a qualifying international electronic funds transfer with Schedule 3 information when the foreign business also initiated it and the beneficiary is in Canada. Schedule 3 is not encoded. Prose conditions are marked debt under Design Plan v2. The $10,000 threshold remains prose because Cond has no reporting transaction domain; no formula is encoded.",
     conditions := ["the business finally receives the international electronic funds transfer", "the transfer is $10,000 or more in a single transaction", "the business also initiated the transfer and the beneficiary is in Canada", "the report includes the information set out in Schedule 3"],
     overrides := [],
     quote := "the final receipt of an international electronic funds transfer of $10,000 or more in a single transaction, together with the information set out in Schedule 3, if the foreign money services business also initiated the electronic funds transfer and the beneficiary is in Canada; and",
@@ -573,7 +573,7 @@ def rule_PCMLTFR_33_2 : Rule :=
     sectionLabel := "33",
     kind := .exemption,
     actor := "a foreign money services business",
-    statement := "The paragraph 33(1)(a) cash report is not required when the amount comes from a financial entity or public body or from a person acting on behalf of a client that is a financial entity or public body. Prose conditions are marked debt under Design Plan v2.",
+    statement := "The paragraph 33(1)(a) cash report is not required when the amount comes from a financial entity or public body or from a person acting on behalf of such a client. Prose conditions are marked debt under Design Plan v2.",
     conditions := ["the amount is received from a financial entity or public body, or from a person acting on behalf of a client that is a financial entity or public body"],
     overrides := [
       { kind := .exception, target := "33(1)(a)", targetEncoded := true, words := "is not required to report the transaction and information under paragraph (1)(a)", note := "The exemption targets the encoded foreign cash receipt report." },
@@ -590,14 +590,14 @@ def rule_PCMLTFR_34 : Rule :=
     kind := .duty,
     actor := "a foreign money services business",
     statement := "Keep a large cash transaction record for each amount of at least $10,000 in cash received from a person or entity in Canada in a single transaction, subject to the stated source exclusion and the section 35.1 transport exemptions. Prose conditions are marked debt under Design Plan v2. The $10,000 threshold remains prose because Cond has no reporting transaction domain; no formula is encoded.",
-    conditions := ["the amount is $10,000 or more in cash", "the business receives it from a person or entity in Canada in a single transaction", "the amount is not received from a financial entity or public body or from a person acting on behalf of a client that is a financial entity or public body"],
+    conditions := ["the amount is $10,000 or more in cash", "the business receives it from a person or entity in Canada in a single transaction", "the amount is not received from a financial entity or public body or from a person acting on behalf of such a client"],
     overrides := [
-      { kind := .exception, target := "receipt from a financial entity or public body or from a person acting on behalf of a client that is a financial entity or public body", targetEncoded := false, words := "unless the amount is received from a financial entity or public body or from a person who is acting on behalf of a client that is a financial entity or public body", note := "The excluded source category is a fact pattern, not an encoded provision." },
+      { kind := .exception, target := "receipt from a financial entity or public body or from a person acting for such a client", targetEncoded := false, words := "unless the amount is received from a financial entity or public body or from a person who is acting on behalf of a client that is a financial entity or public body", note := "The excluded source category is a fact pattern, not an encoded provision." },
     ],
     quote := "A foreign money services business shall keep a large cash transaction record in respect of every amount of $10,000 or more in cash that they receive from a person or entity in Canada in a single transaction, unless the amount is received from a financial entity or public body or from a person who is acting on behalf of a client that is a financial entity or public body.",
     formula := none,
     amounts := [("large cash threshold in dollars", ⟨10000, 1⟩)],
-    defLinks := ["PCMLTFR-D-FMSB", "PCMLTFR-D-LARGE-CASH-RECORD", "PCMLTFR-D-CASH", "PCMLTFR-D-PERSON", "PCMLTFR-D-ENTITY", "PCMLTFR-D-FINANCIAL-ENTITY", "PCMLTFR-D-PUBLIC-BODY", "PCMLTFR-D-CLIENT"] }
+    defLinks := ["PCMLTFR-D-FMSB", "PCMLTFR-D-LARGE-CASH-RECORD", "PCMLTFR-D-CASH", "PCMLTFR-D-PERSON", "PCMLTFR-D-ENTITY", "PCMLTFR-D-FINANCIAL-ENTITY", "PCMLTFR-D-PUBLIC-BODY", "PCMLTFR-D-CLIENT", "PCMLTFR-D-PERSON"] }
 
 def rule_PCMLTFR_35 : Rule :=
   { id := "PCMLTFR-35",
@@ -606,14 +606,14 @@ def rule_PCMLTFR_35 : Rule :=
     kind := .duty,
     actor := "a foreign money services business",
     statement := "Keep a large virtual currency transaction record for each amount of at least $10,000 in virtual currency received from a person or entity in Canada in a single transaction, subject to the stated source exclusion and the section 35.1 transport exemptions. Prose conditions are marked debt under Design Plan v2. The $10,000 threshold remains prose because Cond has no reporting transaction domain; no formula is encoded.",
-    conditions := ["the amount is $10,000 or more in virtual currency", "the business receives it from a person or entity in Canada in a single transaction", "the amount is not received from a financial entity or public body or from a person acting on behalf of a client that is a financial entity or public body"],
+    conditions := ["the amount is $10,000 or more in virtual currency", "the business receives it from a person or entity in Canada in a single transaction", "the amount is not received from a financial entity or public body or from a person acting on behalf of such a client"],
     overrides := [
-      { kind := .exception, target := "receipt from a financial entity or public body or from a person acting on behalf of a client that is a financial entity or public body", targetEncoded := false, words := "unless the amount is received from a financial entity or public body or from a person who is acting on behalf of a client that is a financial entity or public body", note := "The excluded source category is a fact pattern, not an encoded provision." },
+      { kind := .exception, target := "receipt from a financial entity or public body or from a person acting for such a client", targetEncoded := false, words := "unless the amount is received from a financial entity or public body or from a person who is acting on behalf of a client that is a financial entity or public body", note := "The excluded source category is a fact pattern, not an encoded provision." },
     ],
     quote := "A foreign money services business shall keep a large virtual currency transaction record in respect of every amount of $10,000 or more in virtual currency that they receive from a person or entity in Canada in a single transaction, unless the amount is received from a financial entity or public body or from a person who is acting on behalf of a client that is a financial entity or public body.",
     formula := none,
     amounts := [("large virtual currency threshold in dollars", ⟨10000, 1⟩)],
-    defLinks := ["PCMLTFR-D-FMSB", "PCMLTFR-D-LARGE-VC-RECORD", "PCMLTFR-D-VIRTUAL-CURRENCY", "PCMLTFR-D-PERSON", "PCMLTFR-D-ENTITY", "PCMLTFR-D-FINANCIAL-ENTITY", "PCMLTFR-D-PUBLIC-BODY", "PCMLTFR-D-CLIENT"] }
+    defLinks := ["PCMLTFR-D-FMSB", "PCMLTFR-D-LARGE-VC-RECORD", "PCMLTFR-D-VIRTUAL-CURRENCY", "PCMLTFR-D-PERSON", "PCMLTFR-D-ENTITY", "PCMLTFR-D-FINANCIAL-ENTITY", "PCMLTFR-D-PUBLIC-BODY", "PCMLTFR-D-CLIENT", "PCMLTFR-D-PERSON"] }
 
 def rule_PCMLTFR_35_d1_A : Rule :=
   { id := "PCMLTFR-35.1-A",
@@ -621,7 +621,7 @@ def rule_PCMLTFR_35_d1_A : Rule :=
     sectionLabel := "35.1",
     kind := .exemption,
     actor := "a foreign money services business",
-    statement := "The foreign money services business is not required to report the transaction or information referred to in paragraph 33(1)(a) or (f), or to keep the record referred to in section 34 or 35, when the stated transport conditions hold. Section 5 of the Act is not encoded in this block. Prose conditions are marked debt under Design Plan v2.",
+    statement := "The foreign money services business need not make the section 33 cash or virtual currency receipt reports or keep the section 34 or 35 records when the stated transport conditions hold. Prose conditions are marked debt under Design Plan v2.",
     conditions := ["the cash or virtual currency is received only for transport to or from a person or entity referred to in section 5 of the Act", "the transport is carried out at the request of such a person or entity", "the amount is not declared to the foreign money services business and the business cannot readily determine it"],
     overrides := [
       { kind := .exception, target := "33(1)(a)", targetEncoded := true, words := "A foreign money services business is not required to report the transaction or information referred to in paragraph 33(1)(a) or (f) or to keep the record referred to in section 34 or 35", note := "One transport exemption phrase displaces both receipt reports and both transaction record duties. Each target is encoded in this block." },
@@ -640,7 +640,7 @@ def rule_PCMLTFR_35_d1_B : Rule :=
     sectionLabel := "35.1",
     kind := .exemption,
     actor := "a foreign money services business",
-    statement := "The foreign money services business is not required to report the transaction or information referred to in paragraph 33(1)(a) or (f), or to keep the record referred to in section 34 or 35, when the stated transport conditions hold. Prose conditions are marked debt under Design Plan v2.",
+    statement := "The foreign money services business need not make the section 33 cash or virtual currency receipt reports or keep the section 34 or 35 records when the stated transport conditions hold. Prose conditions are marked debt under Design Plan v2.",
     conditions := ["the cash or virtual currency is received only for transport between the Bank of Canada and a person or entity in Canada"],
     overrides := [
       { kind := .exception, target := "33(1)(a)", targetEncoded := true, words := "A foreign money services business is not required to report the transaction or information referred to in paragraph 33(1)(a) or (f) or to keep the record referred to in section 34 or 35", note := "One transport exemption phrase displaces both receipt reports and both transaction record duties. Each target is encoded in this block." },
@@ -659,7 +659,7 @@ def rule_PCMLTFR_35_d1_C : Rule :=
     sectionLabel := "35.1",
     kind := .exemption,
     actor := "a foreign money services business",
-    statement := "The foreign money services business is not required to report the transaction or information referred to in paragraph 33(1)(a) or (f), or to keep the record referred to in section 34 or 35, when the stated transport conditions hold. Section 5 of the Act is not encoded in this block. Prose conditions are marked debt under Design Plan v2.",
+    statement := "The foreign money services business need not make the section 33 cash or virtual currency receipt reports or keep the section 34 or 35 records when the stated transport conditions hold. Prose conditions are marked debt under Design Plan v2.",
     conditions := ["the cash or virtual currency is received only for transport between two places of business of the same person or entity", "that person or entity is referred to in section 5 of the Act and requests the transport"],
     overrides := [
       { kind := .exception, target := "33(1)(a)", targetEncoded := true, words := "A foreign money services business is not required to report the transaction or information referred to in paragraph 33(1)(a) or (f) or to keep the record referred to in section 34 or 35", note := "One transport exemption phrase displaces both receipt reports and both transaction record duties. Each target is encoded in this block." },
@@ -707,10 +707,10 @@ theorem combo_23 : edgeExists rules "PCMLTFR-35.1-C" "34" .exception = true := b
 theorem combo_24 : edgeExists rules "PCMLTFR-35.1-C" "35" .exception = true := by decide
 theorem combo_25 : edgeExists rules "PCMLTFR-30-2" "30(1)(a)" .exception = true := by decide
 theorem combo_26 : edgeExists rules "PCMLTFR-33-2" "33(1)(a)" .exception = true := by decide
-theorem combo_27 : edgeExists rules "PCMLTFR-31" "receipt from a financial entity or public body or from a person acting on behalf of a client that is a financial entity or public body" .exception = true := by decide
-theorem combo_28 : edgeExists rules "PCMLTFR-32" "receipt from a financial entity or public body or from a person acting on behalf of a client that is a financial entity or public body" .exception = true := by decide
-theorem combo_29 : edgeExists rules "PCMLTFR-34" "receipt from a financial entity or public body or from a person acting on behalf of a client that is a financial entity or public body" .exception = true := by decide
-theorem combo_30 : edgeExists rules "PCMLTFR-35" "receipt from a financial entity or public body or from a person acting on behalf of a client that is a financial entity or public body" .exception = true := by decide
+theorem combo_27 : edgeExists rules "PCMLTFR-31" "receipt from a financial entity or public body or from a person acting for such a client" .exception = true := by decide
+theorem combo_28 : edgeExists rules "PCMLTFR-32" "receipt from a financial entity or public body or from a person acting for such a client" .exception = true := by decide
+theorem combo_29 : edgeExists rules "PCMLTFR-34" "receipt from a financial entity or public body or from a person acting for such a client" .exception = true := by decide
+theorem combo_30 : edgeExists rules "PCMLTFR-35" "receipt from a financial entity or public body or from a person acting for such a client" .exception = true := by decide
 
 theorem golden_large_cash_kind : rule_PCMLTFR_31.kind = .duty := by decide
 theorem golden_large_cash_threshold : rule_PCMLTFR_31.amounts.contains ("large cash threshold in dollars", ⟨10000, 1⟩) = true := by decide

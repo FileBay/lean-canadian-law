@@ -14,22 +14,6 @@ The $10,000 thresholds remain prose conditions. The current Cond type
 has no reporting transaction domain, so no typed condition or formula
 is invented. Every threshold is also carried as an exact amount.
 
-Section 5 makes this Part subject to Parts 5 and 6. Of the sections in
-those Parts that bear on these rules, sections 125 (conversion into
-Canadian dollars), 126 to 129 (two or more amounts within 24
-consecutive hours), 131 and 132 (how and when reports are sent) are
-encoded in sub-block pcmltfr-msb-vasp-reporting-b.
-
-Named gaps, not a complete list: sections 133 (who is responsible when
-an employee or an authorized person or entity acts), 134 (whether the
-cash or virtual currency is received on behalf of a third party), 140 to
-143 (receipt through an authorized person or entity), 144 (keeping a
-copy of a report), 147 to 149 (how, and for how long, records are kept),
-151 (virtual currency received as compensation for validating a
-transaction, or a nominal amount moved solely to validate one), 152
-(Schedule information that cannot be obtained or does not apply) and 153
-(information readily obtainable from other required records).
-
 Run: python3 tools/rules_pcmltfr-msb-vasp-reporting-a.py
 Then: lake env lean CaLaw/Rules/PcmltfrMsbVaspReportingA.lean
 """
@@ -85,7 +69,9 @@ D_PUBLIC = "PCMLTFR-D-PUBLIC-BODY"
 D_VC = "PCMLTFR-D-VIRTUAL-CURRENCY"
 
 PERSON_ENTITY = [D_PERSON, D_ENTITY]
-SOURCE_EXCLUSION = [D_FIN_ENTITY, D_PUBLIC, D_CLIENT]
+SOURCE_EXCLUSION = [
+    D_FIN_ENTITY, D_PUBLIC, D_CLIENT, D_PERSON,
+]
 DOMESTIC_CASH = [D_MSB, D_CENTRE, D_CASH] + PERSON_ENTITY
 DOMESTIC_VC = [D_MSB, D_CENTRE, D_VC] + PERSON_ENTITY
 FOREIGN_CASH = [D_FMSB, D_CENTRE, D_CASH] + PERSON_ENTITY
@@ -131,7 +117,7 @@ def R(rid, provision, section, kind, actor, statement, *,
 def source_exception():
     return E(
         "exception",
-        "receipt from a financial entity or public body or from a person acting on behalf of a client that is a financial entity or public body",
+        "receipt from a financial entity or public body or from a person acting for such a client",
         "unless the amount is received from a financial entity or public body or from a person who is acting on behalf of a client that is a financial entity or public body",
         "The excluded source category is a fact pattern, not an encoded provision.",
     )
@@ -168,19 +154,17 @@ def transport_rule(rid, paragraph, foreign, conditions, quote):
         E("exception", vc_record, words),
     ]
     section = "35.1" if foreign else "32.1"
-    cites_act = paragraph in ("a", "c")
-    gap = " Section 5 of the Act is not encoded in this block." if cites_act else ""
     return R(
         rid,
         f"{section}({paragraph})",
         section,
         "exemption",
         actor,
-        f"The {business} is not required to report the transaction or information referred to in paragraph {report_section}(1)(a) or (f), or to keep the record referred to in section {cash_record} or {vc_record}, when the stated transport conditions hold.{gap}",
+        f"The {business} need not make the section {report_section} cash or virtual currency receipt reports or keep the section {cash_record} or {vc_record} records when the stated transport conditions hold.",
         conditions=conditions,
         overrides=overrides,
         quote=quote,
-        def_links=links + ([D_ACT] if cites_act else []),
+        def_links=links + ([D_ACT] if paragraph in ("a", "c") else []),
     )
 
 
@@ -193,26 +177,26 @@ DATA = [
     ),
     R(
         D_CASH, "1(2)", "1", "definition", "the Act",
-        "Cash means coins referred to in section 7 of the Currency Act, notes issued by the Bank of Canada under the Bank of Canada Act that are intended for circulation in Canada, or coins or bank notes of countries other than Canada. The referenced Currency Act and Bank of Canada Act provisions are not encoded.",
+        "Cash means Currency Act coins, Bank of Canada notes intended for circulation in Canada, or coins or bank notes of other countries. The referenced Currency Act and Bank of Canada Act provisions are not encoded.",
         quote="cash means coins referred to in section 7 of the Currency Act , notes issued by the Bank of Canada under the Bank of Canada Act that are intended for circulation in Canada or coins or bank notes of countries other than Canada",
         defined_term=True,
     ),
     R(
         D_CENTRE, "2(1)", "2", "definition", "the Act",
-        "In subsection 2(1) of the Act, Centre means the Financial Transactions and Reports Analysis Centre of Canada established by section 41 of the Act. That section is not encoded in this block.",
+        "Centre means the Financial Transactions and Reports Analysis Centre of Canada established by section 41. Section 41 is not encoded in this block.",
         quote="Centre means the Financial Transactions and Reports Analysis Centre of Canada established by section 41",
         instrument="act", defined_term=True,
     ),
     R(
         D_CLIENT, "2(1)", "2", "definition", "the Act",
-        "In subsection 2(1) of the Act, client includes a person or entity that engages in a financial transaction with another person or entity.",
+        "Client includes a person or entity that engages in a financial transaction with another person or entity.",
         conditions=["the person or entity engages in a financial transaction with another person or entity"],
         quote="client includes a person or entity that engages in a financial transaction with another person or entity",
         def_links=PERSON_ENTITY, instrument="act", defined_term=True,
     ),
     R(
         D_CPS, "1(2)", "1", "definition", "the Act",
-        "Crowdfunding platform services means providing and maintaining a crowdfunding platform for use by other persons or entities to raise funds or virtual currency for themselves or for persons or entities they specify. The nested crowdfunding platform and funds definitions are named gaps.",
+        "Crowdfunding platform services means providing and maintaining a crowdfunding platform for others to raise funds or virtual currency for themselves or specified persons or entities. The nested crowdfunding platform and funds definitions are named gaps.",
         conditions=[
             "the service is provision and maintenance of a crowdfunding platform for use by other persons or entities",
             "the purpose is raising funds or virtual currency for those users or persons or entities they specify",
@@ -222,9 +206,8 @@ DATA = [
     ),
     R(
         D_EFT, "1(2)", "1", "definition", "the Act",
-        "Electronic funds transfer means electronic, magnetic, or optical transmission of instructions to transfer funds, including transmission initiated and finally received by the same person or entity. In the case of SWIFT messages, only SWIFT MT-103 messages and their equivalent are included. The transmissions described in paragraphs (b) to (f) are excluded. Repealed paragraph (a) carries no rule. The nested funds and SWIFT definitions, and paragraphs 5(a) to (h.1) of the Act referred to in paragraph (f), are named gaps.",
+        "Electronic funds transfer means electronic, magnetic, or optical transmission of instructions to transfer funds, including transmission initiated and finally received by the same person or entity, with the stated SWIFT limitation and exclusions. Repealed paragraph (a) carries no rule. The nested funds and SWIFT definitions are named gaps.",
         conditions=[
-            "the transmission is of instructions for the transfer of funds, by any electronic, magnetic or optical means",
             "a transmission of instructions that is initiated and finally received by the same person or entity is included",
             "in the case of SWIFT messages, only SWIFT MT-103 messages and their equivalent are included",
             "paragraph (b) excludes a transmission that involves the beneficiary withdrawing cash from their account",
@@ -234,11 +217,11 @@ DATA = [
             "paragraph (f) excludes a transmission that is initiated or finally received by a person or entity referred to in paragraphs 5(a) to (h.1) of the Act for the purpose of internal treasury management, including the management of their financial assets and liabilities, if one of the parties to the transaction is a subsidiary of the other or if they are subsidiaries of the same corporation",
         ],
         quote="electronic funds transfer means the transmission",
-        def_links=[D_ACT, D_CASH] + PERSON_ENTITY + [D_INIT, D_FINAL], defined_term=True,
+        def_links=[D_ACT, D_CASH] + PERSON_ENTITY, defined_term=True,
     ),
     R(
         D_ENTITY, "2(1)", "2", "definition", "the Act",
-        "In subsection 2(1) of the Act, entity means a body corporate, trust, partnership, fund, or unincorporated association or organization.",
+        "Entity means a body corporate, trust, partnership, fund, or unincorporated association or organization.",
         conditions=["the thing is a body corporate, trust, partnership, fund, or unincorporated association or organization"],
         quote="entity means a body corporate, a trust, a partnership, a fund or an unincorporated association or organization",
         instrument="act", defined_term=True,
@@ -252,7 +235,7 @@ DATA = [
     ),
     R(
         D_FIN_ENTITY, "1(2)", "1", "definition", "the Act",
-        "Financial entity means an entity referred to in any of paragraphs 5(a), (b) and (d) to (f) of the Act; a financial services cooperative; a life insurance company, or an entity that is a life insurance broker or agent, in respect of loans or prepaid payment products that it offers to the public and accounts that it maintains with respect to those loans or prepaid payment products, other than the loans and advance payments described in subparagraphs (c)(i) to (iii); a credit union central when it offers financial services to a person, or to an entity that is not a member of that credit union central; and a department, or an entity that is an agent of His Majesty in right of Canada or an agent or mandatary of His Majesty in right of a province, when it carries out an activity referred to in section 76 of the Regulations. Nested financial services cooperative, life insurance company, life insurance broker or agent, credit union central, and prepaid payment product definitions, paragraphs 5(a), (b) and (d) to (f) of the Act, and section 76 of the Regulations are named gaps.",
+        "Financial entity means the Act entities listed in paragraph (a), financial services cooperatives, specified life insurance businesses, credit union centrals in the stated circumstances, and government departments or agents carrying out section 76 activities. The life insurance exclusions in paragraph (c) apply. Nested financial services cooperative, life insurance company, life insurance broker or agent, credit union central, and prepaid payment product definitions, Act section 5(a) to (f), and section 76 are named gaps.",
         conditions=[
             "paragraph (a) includes an entity that is referred to in any of paragraphs 5(a), (b) and (d) to (f) of the Act",
             "paragraph (b) includes a financial services cooperative",
@@ -317,7 +300,7 @@ DATA = [
     ),
     R(
         D_LVC, "1(2)", "1", "definition", "the Act",
-        "Large virtual currency transaction record means a record of receipt of at least $10,000 in virtual currency in a single transaction containing the listed receipt, account, party, currency, exchange rate, reference, transaction identifier, and precious metals information. The French text of paragraph (e) adds “le cas échéant” (if applicable), which the English text of paragraph (e) does not state. Nested dealer in precious metals and precious stones, precious metal, precious stones, and jewellery definitions are named gaps.",
+        "Large virtual currency transaction record means a record of receipt of at least $10,000 in virtual currency in a single transaction containing the listed receipt, account, party, currency, exchange rate, reference, transaction identifier, and precious metals information. Nested dealer in precious metals and precious stones, precious metal, precious stones, and jewellery definitions are named gaps.",
         conditions=[
             "the record indicates receipt of at least $10,000 in virtual currency in a single transaction",
             "paragraph (a) requires the date of the receipt",
@@ -346,21 +329,21 @@ DATA = [
     ),
     R(
         D_PERSON, "2(1)", "2", "definition", "the Act",
-        "In subsection 2(1) of the Act, person means an individual.",
+        "Person means an individual.",
         conditions=["the person is an individual"],
         quote="person means an individual",
         instrument="act", defined_term=True,
     ),
     R(
         D_PRESCRIBED, "2(1)", "2", "definition", "the Act",
-        "In subsection 2(1) of the Act, prescribed means prescribed by regulations made by the Governor in Council.",
+        "Prescribed means prescribed by regulations made by the Governor in Council.",
         conditions=["the prescription is made by regulations made by the Governor in Council"],
         quote="prescribed means prescribed by regulations made by the Governor in Council",
         instrument="act", defined_term=True,
     ),
     R(
         D_PUBLIC, "1(2)", "1", "definition", "the Act",
-        "Public body means a department or an agent of His Majesty in right of Canada or an agent or mandatary of His Majesty in right of a province, an incorporated municipal body in Canada or its agent or mandatary in Canada, or an organization that operates a public hospital and is designated by the Minister of National Revenue as a hospital authority, or its agent or mandatary. The Excise Tax Act hospital-authority designation is not encoded.",
+        "Public body means the listed federal or provincial departments and agents, incorporated municipal bodies and their agents, and designated public hospital organizations and their agents. The Excise Tax Act hospital-authority designation is not encoded.",
         conditions=[
             "paragraph (a) covers a department or an agent of His Majesty in right of Canada or an agent or mandatary of His Majesty in right of a province",
             "paragraph (b) covers an incorporated city or town, village, metropolitan authority, township, district, county, rural municipality or other incorporated municipal body in Canada or an agent or mandatary in Canada of any of them",
@@ -371,7 +354,7 @@ DATA = [
     ),
     R(
         D_VC, "1(2)", "1", "definition", "the Act",
-        "Virtual currency means a digital representation of value that can be used for payment or investment purposes, that is not a fiat currency and that can be readily exchanged for funds or for another virtual currency that can be readily exchanged for funds, or a private key of a cryptographic system that enables a person or entity to have access to such a digital representation of value. Nested fiat currency and funds definitions are named gaps.",
+        "Virtual currency means a qualifying digital representation of value or a private key giving access to one. The representation must be usable for payment or investment, not be fiat currency, and be readily exchangeable for funds or another qualifying virtual currency. Nested fiat currency and funds definitions are named gaps.",
         conditions=[
             "paragraph (a) covers a digital representation of value that can be used for payment or investment purposes",
             "the digital representation is not a fiat currency",
@@ -383,9 +366,8 @@ DATA = [
     ),
     R(
         "PCMLTFR-29.1", "29.1", "29.1", "definition", "the Act",
-        "For Act subparagraphs 5(h)(v) and (h.1)(v), crowdfunding platform services and cheque-cashing services are prescribed services. Those Act subparagraphs are not encoded in this block. This scope provision is carried as a definition of prescribed services. Cheque-cashing services has no definition in regulation section 1 or Act section 2.",
+        "For Act subparagraphs 5(h)(v) and (h.1)(v), crowdfunding platform services and cheque-cashing services are prescribed services. This scope provision is carried as a definition of prescribed services. Cheque-cashing services has no definition in regulation section 1 or Act section 2.",
         quote="For the purposes of subparagraphs 5(h)(v) and (h.1)(v) of the Act, crowdfunding platform services and cheque-cashing services are prescribed services.",
-        conditions=["the services are prescribed for the purposes of subparagraphs 5(h)(v) and (h.1)(v) of the Act"],
         def_links=[D_ACT, D_CPS, D_PRESCRIBED],
     ),
     R(
@@ -423,7 +405,7 @@ DATA = [
     ),
     R(
         "PCMLTFR-30-1D", "30(1)(d)", "30", "duty", "a money services business",
-        "Report to the Centre the initiation, at the request of a person or entity, of an international electronic funds transfer of at least $10,000 in a single transaction, with Schedule 2 information, when the business also finally receives or is to finally receive it. Schedule 2 is not encoded.",
+        "Report initiation of a qualifying international electronic funds transfer with Schedule 2 information when the business also finally receives or is to finally receive it, even though paragraph (b) also states an initiation report duty. Schedule 2 is not encoded.",
         conditions=[
             "the business initiates the transfer at the request of a person or entity",
             "the international electronic funds transfer is $10,000 or more in a single transaction",
@@ -435,7 +417,7 @@ DATA = [
     ),
     R(
         "PCMLTFR-30-1E", "30(1)(e)", "30", "duty", "a money services business",
-        "Report to the Centre the final receipt of an international electronic funds transfer of at least $10,000 in a single transaction, with Schedule 3 information, when the business also initiated it. Schedule 3 is not encoded.",
+        "Report final receipt of a qualifying international electronic funds transfer with Schedule 3 information when the business also initiated it, even though paragraph (c) also states a final receipt report duty. Schedule 3 is not encoded.",
         conditions=[
             "the business finally receives the international electronic funds transfer",
             "the transfer is $10,000 or more in a single transaction",
@@ -458,7 +440,7 @@ DATA = [
     ),
     R(
         "PCMLTFR-30-2", "30(2)", "30", "exemption", "a money services business",
-        "The paragraph 30(1)(a) cash report is not required when the amount comes from a financial entity or public body or from a person acting on behalf of a client that is a financial entity or public body.",
+        "The paragraph 30(1)(a) cash report is not required when the amount comes from a financial entity or public body or from a person acting on behalf of such a client.",
         conditions=[
             "the amount is received from a financial entity or public body, or from a person acting on behalf of a client that is a financial entity or public body",
         ],
@@ -468,7 +450,7 @@ DATA = [
             "The exemption targets the encoded domestic cash receipt report.",
         )],
         quote="A money services business is not required to report the transaction and information under paragraph (1)(a) if the amount is received from a financial entity or public body or from a person who is acting on behalf of a client that is a financial entity or public body.",
-        def_links=[D_MSB] + SOURCE_EXCLUSION + [D_PERSON],
+        def_links=[D_MSB] + SOURCE_EXCLUSION,
     ),
     R(
         "PCMLTFR-31", "31", "31", "duty", "a money services business",
@@ -476,7 +458,7 @@ DATA = [
         conditions=[
             "the amount is $10,000 or more in cash",
             "the business receives it from a person or entity in a single transaction",
-            "the amount is not received from a financial entity or public body or from a person acting on behalf of a client that is a financial entity or public body",
+            "the amount is not received from a financial entity or public body or from a person acting on behalf of such a client",
         ],
         overrides=[source_exception()],
         quote="A money services business shall keep a large cash transaction record in respect of every amount of $10,000 or more in cash that they receive from a person or entity in a single transaction, unless the amount is received from a financial entity or public body or from a person who is acting on behalf of a client that is a financial entity or public body.",
@@ -489,7 +471,7 @@ DATA = [
         conditions=[
             "the amount is $10,000 or more in virtual currency",
             "the business receives it from a person or entity in a single transaction",
-            "the amount is not received from a financial entity or public body or from a person acting on behalf of a client that is a financial entity or public body",
+            "the amount is not received from a financial entity or public body or from a person acting on behalf of such a client",
         ],
         overrides=[source_exception()],
         quote="A money services business shall keep a large virtual currency transaction record in respect of every amount of $10,000 or more in virtual currency that they receive from a person or entity in a single transaction, unless the amount is received from a financial entity or public body or from a person who is acting on behalf of a client that is a financial entity or public body.",
@@ -531,7 +513,7 @@ DATA = [
     ),
     R(
         "PCMLTFR-33-1B", "33(1)(b)", "33", "duty", "a foreign money services business",
-        "Report initiation at the request of a person or entity in Canada of an electronic funds transfer of at least $10,000 in a single transaction to the Centre with Schedule 2 information if it is sent or is to be sent from one country to another. Schedule 2 is not encoded.",
+        "Report initiation at the request of a person or entity in Canada of an electronic funds transfer of at least $10,000 in a single transaction to the Centre with Schedule 2 information if it is sent or to be sent internationally. Schedule 2 is not encoded.",
         conditions=[
             "the business initiates the transfer at the request of a person or entity in Canada",
             "the electronic funds transfer is $10,000 or more in a single transaction",
@@ -543,7 +525,7 @@ DATA = [
     ),
     R(
         "PCMLTFR-33-1C", "33(1)(c)", "33", "duty", "a foreign money services business",
-        "Report final receipt of an electronic funds transfer of at least $10,000 in a single transaction to the Centre with Schedule 3 information if it was sent from one country to another and the beneficiary is in Canada. Schedule 3 is not encoded.",
+        "Report final receipt of an electronic funds transfer of at least $10,000 in a single transaction to the Centre with Schedule 3 information if it was sent internationally and the beneficiary is in Canada. Schedule 3 is not encoded.",
         conditions=[
             "the business finally receives the electronic funds transfer",
             "the transfer is $10,000 or more in a single transaction",
@@ -555,7 +537,7 @@ DATA = [
     ),
     R(
         "PCMLTFR-33-1D", "33(1)(d)", "33", "duty", "a foreign money services business",
-        "Report to the Centre the initiation, at the request of a person or entity in Canada, of an international electronic funds transfer of at least $10,000 in a single transaction, with Schedule 2 information, when the foreign business also finally receives or is to finally receive it. Schedule 2 is not encoded.",
+        "Report initiation of a qualifying international electronic funds transfer with Schedule 2 information when the foreign business also finally receives or is to finally receive it. Schedule 2 is not encoded.",
         conditions=[
             "the business initiates the transfer at the request of a person or entity in Canada",
             "the international electronic funds transfer is $10,000 or more in a single transaction",
@@ -567,7 +549,7 @@ DATA = [
     ),
     R(
         "PCMLTFR-33-1E", "33(1)(e)", "33", "duty", "a foreign money services business",
-        "Report to the Centre the final receipt of an international electronic funds transfer of at least $10,000 in a single transaction, with Schedule 3 information, when the foreign business also initiated it and the beneficiary is in Canada. Schedule 3 is not encoded.",
+        "Report final receipt of a qualifying international electronic funds transfer with Schedule 3 information when the foreign business also initiated it and the beneficiary is in Canada. Schedule 3 is not encoded.",
         conditions=[
             "the business finally receives the international electronic funds transfer",
             "the transfer is $10,000 or more in a single transaction",
@@ -590,7 +572,7 @@ DATA = [
     ),
     R(
         "PCMLTFR-33-2", "33(2)", "33", "exemption", "a foreign money services business",
-        "The paragraph 33(1)(a) cash report is not required when the amount comes from a financial entity or public body or from a person acting on behalf of a client that is a financial entity or public body.",
+        "The paragraph 33(1)(a) cash report is not required when the amount comes from a financial entity or public body or from a person acting on behalf of such a client.",
         conditions=[
             "the amount is received from a financial entity or public body, or from a person acting on behalf of a client that is a financial entity or public body",
         ],
@@ -600,7 +582,7 @@ DATA = [
             "The exemption targets the encoded foreign cash receipt report.",
         )],
         quote="A foreign money services business is not required to report the transaction and information under paragraph (1)(a) if the amount is received from a financial entity or public body or from a person who is acting on behalf of a client that is a financial entity or public body.",
-        def_links=[D_FMSB] + SOURCE_EXCLUSION + [D_PERSON],
+        def_links=[D_FMSB] + SOURCE_EXCLUSION,
     ),
     R(
         "PCMLTFR-34", "34", "34", "duty", "a foreign money services business",
@@ -608,7 +590,7 @@ DATA = [
         conditions=[
             "the amount is $10,000 or more in cash",
             "the business receives it from a person or entity in Canada in a single transaction",
-            "the amount is not received from a financial entity or public body or from a person acting on behalf of a client that is a financial entity or public body",
+            "the amount is not received from a financial entity or public body or from a person acting on behalf of such a client",
         ],
         overrides=[source_exception()],
         quote="A foreign money services business shall keep a large cash transaction record in respect of every amount of $10,000 or more in cash that they receive from a person or entity in Canada in a single transaction, unless the amount is received from a financial entity or public body or from a person who is acting on behalf of a client that is a financial entity or public body.",
@@ -621,7 +603,7 @@ DATA = [
         conditions=[
             "the amount is $10,000 or more in virtual currency",
             "the business receives it from a person or entity in Canada in a single transaction",
-            "the amount is not received from a financial entity or public body or from a person acting on behalf of a client that is a financial entity or public body",
+            "the amount is not received from a financial entity or public body or from a person acting on behalf of such a client",
         ],
         overrides=[source_exception()],
         quote="A foreign money services business shall keep a large virtual currency transaction record in respect of every amount of $10,000 or more in virtual currency that they receive from a person or entity in Canada in a single transaction, unless the amount is received from a financial entity or public body or from a person who is acting on behalf of a client that is a financial entity or public body.",
@@ -679,10 +661,10 @@ for prefix, foreign in (("PCMLTFR-32.1", False), ("PCMLTFR-35.1", True)):
 COMBOS.extend([
     ("PCMLTFR-30-2", "30(1)(a)", "exception"),
     ("PCMLTFR-33-2", "33(1)(a)", "exception"),
-    ("PCMLTFR-31", "receipt from a financial entity or public body or from a person acting on behalf of a client that is a financial entity or public body", "exception"),
-    ("PCMLTFR-32", "receipt from a financial entity or public body or from a person acting on behalf of a client that is a financial entity or public body", "exception"),
-    ("PCMLTFR-34", "receipt from a financial entity or public body or from a person acting on behalf of a client that is a financial entity or public body", "exception"),
-    ("PCMLTFR-35", "receipt from a financial entity or public body or from a person acting on behalf of a client that is a financial entity or public body", "exception"),
+    ("PCMLTFR-31", "receipt from a financial entity or public body or from a person acting for such a client", "exception"),
+    ("PCMLTFR-32", "receipt from a financial entity or public body or from a person acting for such a client", "exception"),
+    ("PCMLTFR-34", "receipt from a financial entity or public body or from a person acting for such a client", "exception"),
+    ("PCMLTFR-35", "receipt from a financial entity or public body or from a person acting for such a client", "exception"),
 ])
 
 

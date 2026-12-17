@@ -479,5 +479,48 @@
     },
     "evaluator": "CaLaw.Labour.covered",
     "correspondence": "CaLaw.Labour.covered_iff"
+  },
+  "calaw-cc-19-ignorance": {
+    "bundle": "interp-cc-19-ignorance-v1",
+    "sha256": "27ed7c4ddee51427d83614f8eca807defd02706aba753da43a0883f0f0fe6740",
+    "input_context": [
+      "The input already records whether the person committed the offence.",
+      "Each request concerns one proposed ground of excuse."
+    ],
+    "original_domain": {},
+    "evaluator": "CaLaw.Semantics.CriminalPilot.blocksExcuse",
+    "correspondence": "CaLaw.Semantics.CriminalPilot.correct"
+  },
+  "calaw-cc-22-2-consequent-offence": {
+    "bundle": "interp-cc-22-2-consequent-offence-v1",
+    "sha256": "d47a748419d99b414ca18c16701b81840326376f39cdbb825706b849891e76b9",
+    "input_context": [
+      "The counselling, consequence, and fault findings concern the same counselling and the same candidate offence.",
+      "The known-or-ought-to-have-known likelihood fact includes the causal link to the counselling."
+    ],
+    "original_domain": {},
+    "evaluator": "CaLaw.Rules.evalRuleCcPdCond",
+    "correspondence": "CaLaw.Semantics.PartiesDefences.correct"
+  },
+  "calaw-cc-13-under-twelve": {
+    "bundle": "interp-cc-13-under-twelve-v1",
+    "sha256": "9b3e4d577ada7c3103c1b55f53d2393384e31b08d5361c0659300bba92cf741c",
+    "input_context": [
+      "The recorded age is in completed years when the person's act or omission occurred."
+    ],
+    "original_domain": {},
+    "evaluator": "CaLaw.Rules.evalRuleCcFgCond",
+    "correspondence": "CaLaw.Semantics.FoundationsGeneral.underTwelve_iff"
+  },
+  "calaw-cc-7-7-consent-deadline": {
+    "bundle": "interp-cc-7-7-consent-deadline-v1",
+    "sha256": "e885bf77552de539dcff8e2ef4f6595c880182a06525bd0a3e270f7f6641464d",
+    "input_context": [
+      "The citizenship and section 7 jurisdiction findings apply to the accused and proceedings under consideration.",
+      "When present, the recorded consent is the Attorney General of Canada's consent for these proceedings, in whole-day offsets at or after commencement."
+    ],
+    "original_domain": {},
+    "evaluator": "CaLaw.Semantics.ExtraterritorialJurisdiction.blocksContinuation",
+    "correspondence": "CaLaw.Semantics.ExtraterritorialJurisdiction.blocksContinuation_iff"
   }
 }

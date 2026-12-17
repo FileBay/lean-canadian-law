@@ -1958,5 +1958,170 @@
     "route": "C",
     "dependencies": [],
     "expected_scope": "A layoff establishes termination for this Division if the prescribed exception is known to be absent. Independent termination remains sufficient."
+  },
+  {
+    "protocol": "semantica-binding/1",
+    "semantic_id": "calaw-cc-19-ignorance",
+    "project_id": "lean-canadian-law",
+    "project_revision": "calaw-semantics-v2",
+    "lean_module": "CaLaw.Semantics.CriminalPilot",
+    "declaration": "CaLaw.Semantics.CriminalPilot.blocksExcuse",
+    "sources": [
+      {
+        "source_id": "laws-lois-xml:C-46:19",
+        "revision": "855cdfc",
+        "sha256": "51355b10c80dc63cb3b288178c510b99ff84bb22b00f32f76aad7424a1c3440a",
+        "language": "en"
+      },
+      {
+        "source_id": "laws-lois-xml:C-46:19",
+        "revision": "855cdfc",
+        "sha256": "9869e978f3c8125196f51cb3fce0c1524330fa14135ac5814dcb4081fa3e2889",
+        "language": "fr"
+      }
+    ],
+    "interpretation_bundle_id": "interp-cc-19-ignorance-v1",
+    "reference_representation": {
+      "binder": "findings : CaLaw.Semantics.CriminalPilot.Findings",
+      "proposition": "CaLaw.Semantics.CriminalPilot.reference findings",
+      "target": "CaLaw.Semantics.CriminalPilot.blocksExcuse findings = true",
+      "relation": "iff"
+    },
+    "variable_mapping": {
+      "offence committed": "findings.offenceCommitted",
+      "ground of excuse": "findings.ground"
+    },
+    "domain": {},
+    "assumptions": [],
+    "adapter_id": null,
+    "adapter": null,
+    "native_theorem": "CaLaw.Semantics.CriminalPilot.correct",
+    "route": "C",
+    "dependencies": [],
+    "expected_scope": "Section 19 excludes ignorance of law as a ground of excuse once an offence is found. The proof evaluates only the supplied ground and offence finding."
+  },
+  {
+    "protocol": "semantica-binding/1",
+    "semantic_id": "calaw-cc-22-2-consequent-offence",
+    "project_id": "lean-canadian-law",
+    "project_revision": "calaw-semantics-v2",
+    "lean_module": "CaLaw.Semantics.PartiesDefences",
+    "declaration": "CaLaw.Rules.evalRuleCcPdCond",
+    "sources": [
+      {
+        "source_id": "laws-lois-xml:C-46:22(2)",
+        "revision": "855cdfc",
+        "sha256": "d00af836e78ac0459e3e8d54501693539a3a926fdbc14535f927ae29723eaeba",
+        "language": "en"
+      },
+      {
+        "source_id": "laws-lois-xml:C-46:22(2)",
+        "revision": "855cdfc",
+        "sha256": "3654bc030130b960da75f4690fd537ca4ce985ddf6cd515463962648b6c3d29f",
+        "language": "fr"
+      }
+    ],
+    "interpretation_bundle_id": "interp-cc-22-2-consequent-offence-v1",
+    "reference_representation": {
+      "binder": "caseFacts : CaLaw.Rules.CcPdCase",
+      "proposition": "CaLaw.Semantics.PartiesDefences.reference caseFacts",
+      "target": "CaLaw.Rules.evalRuleCcPdCond CaLaw.Rules.PartiesDefences.rule_CC_22_2 caseFacts = true",
+      "relation": "iff"
+    },
+    "variable_mapping": {
+      "counselling to be a party": "caseFacts.facts.contains .counselsAnotherToBeParty",
+      "commission in consequence": "caseFacts.facts.contains .otherCommitsOffenceInConsequenceOfCounselling",
+      "knowledge or constructive knowledge of likelihood": "caseFacts.facts.contains .knewOrOughtToHaveKnownOffenceLikely"
+    },
+    "domain": {},
+    "assumptions": [],
+    "adapter_id": null,
+    "adapter": null,
+    "native_theorem": "CaLaw.Semantics.PartiesDefences.correct",
+    "route": "C",
+    "dependencies": [],
+    "expected_scope": "Section 22(2) party attribution for a specific offence committed as a consequence of the counselling, evaluated on the three declared findings."
+  },
+  {
+    "protocol": "semantica-binding/1",
+    "semantic_id": "calaw-cc-13-under-twelve",
+    "project_id": "lean-canadian-law",
+    "project_revision": "calaw-semantics-v2",
+    "lean_module": "CaLaw.Semantics.FoundationsGeneral",
+    "declaration": "CaLaw.Rules.evalRuleCcFgCond",
+    "sources": [
+      {
+        "source_id": "laws-lois-xml:C-46:13",
+        "revision": "855cdfc",
+        "sha256": "dc4350c2e063abf6c395939cc77a642124d13e81e9c375e37e6da1200fba93a0",
+        "language": "en"
+      },
+      {
+        "source_id": "laws-lois-xml:C-46:13",
+        "revision": "855cdfc",
+        "sha256": "a276d76fd4b97c78fe6ddfc1e115f32bdfb96f939bd10b340bc0bb9c0d8cdb31",
+        "language": "fr"
+      }
+    ],
+    "interpretation_bundle_id": "interp-cc-13-under-twelve-v1",
+    "reference_representation": {
+      "binder": "caseFacts : CaLaw.Rules.CcFgCase",
+      "proposition": "CaLaw.Semantics.FoundationsGeneral.underTwelve caseFacts",
+      "target": "CaLaw.Rules.evalRuleCcFgCond CaLaw.Rules.FoundationsGeneral.rule_CC_13 caseFacts = true",
+      "relation": "iff"
+    },
+    "variable_mapping": {
+      "age in completed years at the act or omission": "caseFacts.ageYears"
+    },
+    "domain": {},
+    "assumptions": [],
+    "adapter_id": null,
+    "adapter": null,
+    "native_theorem": "CaLaw.Semantics.FoundationsGeneral.underTwelve_iff",
+    "route": "C",
+    "dependencies": [],
+    "expected_scope": "The section 13 conviction bar for a person's own act or omission, using completed years of age at that act or omission."
+  },
+  {
+    "protocol": "semantica-binding/1",
+    "semantic_id": "calaw-cc-7-7-consent-deadline",
+    "project_id": "lean-canadian-law",
+    "project_revision": "calaw-semantics-v2",
+    "lean_module": "CaLaw.Semantics.ExtraterritorialJurisdiction",
+    "declaration": "CaLaw.Semantics.ExtraterritorialJurisdiction.blocksContinuation",
+    "sources": [
+      {
+        "source_id": "laws-lois-xml:C-46:7(7)",
+        "revision": "855cdfc",
+        "sha256": "005a03baa367959e4302b4324e31792340d2094bbaedee45b8e543d71fbc9248",
+        "language": "en"
+      },
+      {
+        "source_id": "laws-lois-xml:C-46:7(7)",
+        "revision": "855cdfc",
+        "sha256": "715c1bf498f8c457ebfc12cf2c1d51a49ef68b3b65d4e0aa9890c5983670d396",
+        "language": "fr"
+      }
+    ],
+    "interpretation_bundle_id": "interp-cc-7-7-consent-deadline-v1",
+    "reference_representation": {
+      "binder": "findings : CaLaw.Semantics.ExtraterritorialJurisdiction.Findings",
+      "proposition": "CaLaw.Semantics.ExtraterritorialJurisdiction.reference findings",
+      "target": "CaLaw.Semantics.ExtraterritorialJurisdiction.blocksContinuation findings = true",
+      "relation": "iff"
+    },
+    "variable_mapping": {
+      "accused is a Canadian citizen": "findings.accusedCanadian",
+      "court has section 7 jurisdiction": "findings.section7Jurisdiction",
+      "day of Attorney General of Canada consent": "findings.consentDay"
+    },
+    "domain": {},
+    "assumptions": [],
+    "adapter_id": null,
+    "adapter": null,
+    "native_theorem": "CaLaw.Semantics.ExtraterritorialJurisdiction.blocksContinuation_iff",
+    "route": "C",
+    "dependencies": [],
+    "expected_scope": "Section 7(7)'s continuation bar on declared citizenship and section 7 jurisdiction findings, using whole-day consent offsets at or after proceedings commence."
   }
 ]
