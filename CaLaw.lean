@@ -175,3 +175,4 @@ import CaLaw.Rules.CcRemediationAgreementsApproval
 import CaLaw.Rules.CcRemediationAgreementsB
 import CaLaw.Rules.EtaAdminRecordsInspections
 import CaLaw.Rules.EtaAdminPrivilegeConfidentiality
+import CaLaw.Rules.CcRemoteAttendanceA
