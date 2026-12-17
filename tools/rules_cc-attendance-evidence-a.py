@@ -12,10 +12,11 @@ commission evidence (s. 713.1).
 
 Block id: cc-attendance-evidence-a. Claim issue #1319 (Ref #1221, Ref #975).
 Statement hash: stmt-bb984339.
-Source: C-46.xml (EN and FR), lims:pit-date 2026-10-29.
+Reread source: C-46.xml (EN and FR), XML repository commit
+855cdfc65207a6906c414e09a77d7f93267c5356, PIT 2026-07-18.
 
 Inventory: 6 live sections in ss. 709-713.1 (11 subsections/sections total,
-1 repealed: s. 712(3)), yielding 10 live operative rules. No local definition
+1 repealed: s. 712(3)), yielding 11 live operative rules. No local definition
 sections and no closed-form arithmetic formulas appear in ss. 709-713.1.
 
 Run: python3 tools/rules_cc-attendance-evidence-a.py
@@ -36,6 +37,7 @@ CHAPTER = "C-46"
 BLOCK = "cc-attendance-evidence-a"
 SLICE = os.path.join(ROOT, "CaLaw", "Rules", "CcAttendanceEvidenceA.lean")
 NAMESPACE = "CaLaw.Rules.CcAttendanceEvidenceA"
+PROVINCIAL_COURT_JUDGE = "CC-2-PROVINCIAL-COURT-JUDGE"
 EXPORT = os.path.join(ROOT, "results", f"{BLOCK}-rules.json")
 
 KINDS = {
@@ -80,8 +82,8 @@ def load_structural_labels():
 
 
 def rule(
-    rid, section, provision, kind, subject, statement,
-    conditions=(), exceptions=(), amounts=(), overrides=(),
+    rid, section, provision, kind, actor, statement,
+    conditions=(), amounts=(), overrides=(),
     quote="", def_links=(),
 ):
     return {
@@ -89,14 +91,14 @@ def rule(
         "section": section,
         "provision": provision,
         "kind": kind,
-        "subject": subject,
+        "actor": actor,
         "statement": statement,
         "conditions": list(conditions),
-        "exceptions": list(exceptions),
+        "formula": None,
         "amounts": [list(a) for a in amounts],
         "overrides": [
-            {"kind": k, "target": t, "words": w, "targetEncoded": False}
-            for (k, t, w) in overrides
+            {"kind": k, "target": t, "words": w, "targetEncoded": False, "note": n}
+            for (k, t, w, n) in overrides
         ],
         "quote": quote,
         "defLinks": list(def_links),
@@ -119,7 +121,7 @@ DATA = [
         "decision made under subsection 709(1)",
         "A decision under s. 709(1) is deemed to have been made at the trial held in relation to the proceedings mentioned in s. 709(1).",
         overrides=[
-            ("deeming", "709(1)", "A decision under subsection (1) is deemed to have been made at the trial held in relation to the proceedings mentioned in that subsection"),
+            ("deeming", "decision under subsection 709(1) as made at the trial", "is deemed to have been made at the trial held in relation to the proceedings mentioned in that subsection", "Treats the decision as made at the trial of the proceedings."),
         ],
         quote="A decision under subsection (1) is deemed to have been made at the trial held in relation to the proceedings mentioned in that subsection.",
     ),
@@ -131,6 +133,7 @@ DATA = [
             "Application is made under paragraph 709(1)(a)",
         ],
         quote="An application under paragraph 709(1)(a) shall be made (a) to a judge of a superior court of the province in which the proceedings are taken; (b) to a judge of a county or district court in the territorial division in which the proceedings are taken; or (c) to a provincial court judge, where (i) at the time the application is made, the accused is before a provincial court judge presiding over a preliminary inquiry under Part XVIII, or (ii) the accused or defendant is to be tried by a provincial court judge acting under Part XIX or XXVII.",
+        def_links=[PROVINCIAL_COURT_JUDGE],
     ),
     rule(
         "AEA-710-2", "710", "710(2)", "power",
@@ -141,6 +144,7 @@ DATA = [
             "Supported by the evidence of a registered medical practitioner",
         ],
         quote="An application under subparagraph 709(1)(a)(i) may be granted on the evidence of a registered medical practitioner.",
+        def_links=[PROVINCIAL_COURT_JUDGE],
     ),
     rule(
         "AEA-711", "711", "711", "permission",
@@ -149,8 +153,8 @@ DATA = [
         conditions=[
             "Evidence of a paragraph 709(1)(a) witness was taken by a commissioner appointed under section 710",
             "(a) Proved by oral evidence or affidavit that witness is unable to attend due to death, physical disability arising out of illness, or other good and sufficient cause",
-            "(b) Transcript of evidence is signed by the commissioner",
-            "(c) Proved to court's satisfaction that reasonable notice was given to the other party and the accused/counsel or prosecutor/counsel had or might have had full opportunity to cross-examine",
+            "(b) Transcript is signed by the commissioner by or before whom the evidence purports to have been taken",
+            "(c) Proved to court's satisfaction that reasonable notice of the time for taking evidence was given to the other party and the accused/counsel or prosecutor/counsel had or might have had full opportunity to cross-examine",
         ],
         quote="Where the evidence of a witness mentioned in paragraph 709(1)(a) is taken by a commissioner appointed under section 710, it may be admitted in evidence in the proceedings if (a) it is proved by oral evidence or by affidavit that the witness is unable to attend by reason of death or physical disability arising out of illness or some other good and sufficient cause; (b) the transcript of the evidence is signed by the commissioner by or before whom it purports to have been taken; and (c) it is proved to the satisfaction of the court that reasonable notice of the time for taking the evidence was given to the other party, and that the accused or his counsel, or the prosecutor or his counsel, as the case may be, had or might have had full opportunity to cross-examine the witness.",
     ),
@@ -162,11 +166,12 @@ DATA = [
             "Application is made under paragraph 709(1)(b)",
         ],
         quote="An application that is made under paragraph 709(1)(b) shall be made (a) to a judge of a superior court of criminal jurisdiction or of a court of criminal jurisdiction before which the accused is to be tried; or (b) to a provincial court judge, where the accused or defendant is to be tried by a provincial court judge acting under Part XIX or XXVII.",
+        def_links=[PROVINCIAL_COURT_JUDGE],
     ),
     rule(
         "AEA-712-2", "712", "712(2)", "permission",
         "court in the proceedings",
-        "Where the evidence of a witness is taken by a commissioner appointed under s. 712, it may be admitted in evidence in the proceedings. (Subsection 712(3) is repealed.)",
+        "Where the evidence of a witness is taken by a commissioner appointed under s. 712, it may be admitted in evidence in the proceedings.",
         conditions=[
             "Evidence of a witness is taken by a commissioner appointed under section 712",
         ],
@@ -175,11 +180,23 @@ DATA = [
     rule(
         "AEA-713-1", "713", "713(1)", "power",
         "judge or provincial court judge who appoints a commissioner",
-        "May make provision in the order to enable an accused to be present or represented by counsel when the evidence is taken; failure of the accused to be present or represented by counsel in accordance with the order does not prevent admission of the evidence in the proceedings if otherwise taken in accordance with the order and Part XXII.",
+        "May make provision in the order to enable an accused to be present or represented by counsel when the evidence is taken.",
+        conditions=["Judge or provincial court judge appoints a commissioner"],
+        quote="may make provision in the order to enable an accused to be present or represented by counsel when the evidence is taken",
+        def_links=[PROVINCIAL_COURT_JUDGE],
+    ),
+    rule(
+        "AEA-713-1-SAVING", "713", "713(1)", "saving",
+        "court in the proceedings",
+        "Failure of the accused to be present or represented by counsel in accordance with the order does not prevent admission of the evidence in the proceedings if the evidence was otherwise taken in accordance with the order and Part XXII.",
         conditions=[
-            "For admissibility despite absence: evidence has otherwise been taken in accordance with the order and with Part XXII",
+            "The accused failed to be present or to be represented by counsel in accordance with the order",
+            "Evidence was otherwise taken in accordance with the order and Part XXII",
         ],
-        quote="A judge or provincial court judge who appoints a commissioner may make provision in the order to enable an accused to be present or represented by counsel when the evidence is taken, but failure of the accused to be present or to be represented by counsel in accordance with the order does not prevent the admission of the evidence in the proceedings if the evidence has otherwise been taken in accordance with the order and with this Part.",
+        overrides=[
+            ("exception", "exclusion for absence of the accused or counsel under the order", "does not prevent the admission of the evidence in the proceedings", "Preserves eligibility for admission despite the specified absence where both compliance predicates hold."),
+        ],
+        quote="failure of the accused to be present or to be represented by counsel in accordance with the order does not prevent the admission of the evidence in the proceedings if the evidence has otherwise been taken in accordance with the order and with this Part.",
     ),
     rule(
         "AEA-713-2", "713", "713(2)", "duty",
@@ -196,13 +213,18 @@ DATA = [
             "Process used to take the evidence is consistent with the law of the country where it was taken",
             "Process used to take the evidence was not contrary to the principles of fundamental justice",
         ],
+        overrides=[
+            ("exception", "exclusion solely for a difference from Canadian evidence-taking procedure", "shall not be excluded by reason only", "Preserves eligibility for admission against the sole procedural-difference ground, subject to both named safeguards."),
+        ],
         quote="Evidence taken by a commissioner appointed under section 712 shall not be excluded by reason only that it would have been taken differently in Canada, provided that the process used to take the evidence is consistent with the law of the country where it was taken and that the process used to take the evidence was not contrary to the principles of fundamental justice.",
     ),
 ]
 
 
 COMBOS = [
-    ("AEA-709-2", "709(1)", "deeming"),
+    ("AEA-709-2", "decision under subsection 709(1) as made at the trial", "deeming"),
+    ("AEA-713-1-SAVING", "exclusion for absence of the accused or counsel under the order", "exception"),
+    ("AEA-713.1", "exclusion solely for a difference from Canadian evidence-taking procedure", "exception"),
 ]
 
 
@@ -215,13 +237,13 @@ def lean_name(rid: str) -> str:
     return "rule_" + re.sub(r"[^A-Za-z0-9]", "_", rid.replace(".", "p")).lower()
 
 
-def render(rules, labels, definition_ids, combos, out_path):
-    sorted_labels = sorted(labels)
+def render(rules, labels, combos, out_path):
+    sorted_labels = sorted({r["section"] for r in rules} & labels)
     lines = [
         "-- Generated by tools/rules_cc-attendance-evidence-a.py from its encoded rule data. Do not edit by hand.",
         f"-- Criminal Code ({CHAPTER}): rules block {BLOCK},",
         "-- Part XXII (ss. 709-713.1): commission evidence.",
-        "import CaLaw.Rules",
+        "import CaLaw.Rules.CcAppealsSupremeCourt",
         "",
         "set_option maxRecDepth 16384",
         "set_option maxHeartbeats 0",
@@ -232,7 +254,7 @@ def render(rules, labels, definition_ids, combos, out_path):
         "",
         f"def sectionLabels : List String := [{', '.join(lean_str(x) for x in sorted_labels)}]",
         "",
-        f"def definitionIds : List String := [{', '.join(lean_str(x) for x in definition_ids)}]",
+        "def definitionIds : List String := [CaLaw.Rules.CcAppealsSupremeCourt.rule_CC_2_PROVINCIAL_COURT_JUDGE.id]",
         "",
     ]
 
@@ -248,7 +270,7 @@ def render(rules, labels, definition_ids, combos, out_path):
             + ", target := " + lean_str(o["target"])
             + ", targetEncoded := " + ("true" if o["targetEncoded"] else "false")
             + ", words := " + lean_str(o["words"])
-            + ", note := \"\" }"
+            + ", note := " + lean_str(o["note"]) + " }"
             for o in r["overrides"]
         )
         links = ", ".join(lean_str(x) for x in r["defLinks"])
@@ -258,7 +280,7 @@ def render(rules, labels, definition_ids, combos, out_path):
             f"    provision := {lean_str(r['provision'])},",
             f"    sectionLabel := {lean_str(r['section'])},",
             f"    kind := .{r['kind']},",
-            f"    actor := {lean_str(r['subject'])},",
+            f"    actor := {lean_str(r['actor'])},",
             f"    statement := {lean_str(r['statement'])},",
             f"    conditions := [{conds}],",
             f"    overrides := [{ovrs}],",
@@ -307,7 +329,7 @@ def main():
     names = [lean_name(r["id"]) for r in rules]
     if len(names) != len(set(names)):
         failures.append("duplicate Lean definition names")
-    definition_ids = [r["id"] for r in rules if r["kind"] == "definition"]
+    definition_ids = {PROVINCIAL_COURT_JUDGE}
     provisions = {r["provision"] for r in rules}
 
     for r in rules:
@@ -351,7 +373,7 @@ def main():
 
     os.makedirs(os.path.dirname(SLICE), exist_ok=True)
     os.makedirs(os.path.dirname(EXPORT), exist_ok=True)
-    render(rules, labels, definition_ids, COMBOS, SLICE)
+    render(rules, labels, COMBOS, SLICE)
     with open(EXPORT, "w", encoding="utf-8", newline="\n") as f:
         json.dump(rules, f, indent=1, ensure_ascii=False)
         f.write("\n")
@@ -359,9 +381,9 @@ def main():
     edges = [o for r in rules for o in r["overrides"]]
     resolved = sum(1 for o in edges if o["targetEncoded"])
     print(
-        f"{CHAPTER} {BLOCK}: {len(rules)} rules ({len(definition_ids)} definitions), "
+        f"{CHAPTER} {BLOCK}: {len(rules)} rules (0 local definitions), "
         f"{len(edges)} override edges ({resolved} resolved inside the block), "
-        f"0 defLinks, 0 typed formulas, {sum(len(r['conditions']) for r in rules)} prose conditions, "
+        f"{sum(len(r['defLinks']) for r in rules)} defLinks, 0 typed formulas, {sum(len(r['conditions']) for r in rules)} prose conditions, "
         f"{len(COMBOS)} combination theorems"
     )
     print("all quote, override-words, section, and defLink checks pass")

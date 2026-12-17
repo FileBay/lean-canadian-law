@@ -1667,3 +1667,83 @@ contribuable ne présente pas..."`) trigger that sibling
 Second-reading checks verify that every limb of an `"except that"`
 / `"Toutefois"` proviso preserves its governing `"if"` / `"si"` /
 `"unless"` trigger in full against both official texts.
+
+### 99. Statutory excess wording encoded as an unfloored subtraction
+
+A provision states that an amount is determined by the amount by which
+one quantity `"exceeds"` another (French `"l’excédent ... sur ..."`),
+but its formula is encoded as bare `Expr.sub`. That makes the statutory
+excess negative when the second quantity is larger, even where the
+provision adds the result to a credit total. Instance: Income Tax Act
+s. 127(9)(a.1) (`ITA-127-9-ITC-A1`) and s. 127(10.1)(b)
+(`ITA-127-10-1`), Finding #236, fixed in PR #241. Check: compare every
+`"amount by which ... exceeds"` / `"excédent ... sur"` formula with
+`Expr.excess` semantics and test inputs where the minuend is below the
+subtrahend, including the value's effect on any containing total.
+
+### 100. A counterfactual reading out one definition broadened to the whole subsection
+
+A rule's `statement` paraphrases a statutory counterfactual that reads
+a section without reference to a single named definition in a
+multi-definition subsection (`"if section X were read without reference
+to the definition '<term>' in subsection X(n)"` / `"compte non tenu de
+la définition de '<terme>' au paragraphe X(n)"`) as reading out the
+entire subsection (`"reading s. X without s. X(n)"`), silently
+stripping all sibling definitions in that subsection from the test.
+Instance: Income Tax Act `s. 69(11)(a)` (`ITA-69-11` in
+`ita-anti-avoidance`, Finding `#254`, `fix-ita-69-11`, PR `#262`),
+where `statement` originally wrote `"(reading s. 251.1 without
+s. 251.1(3))"` when EN (`"if section 251.1 were read without reference
+to the definition controlled in subsection 251.1(3)"`) and FR
+(`"compte non tenu de la définition de contrôlé au paragraphe
+251.1(3)"`) disregard only `controlled` while leaving the other six
+definitions in `s. 251.1(3)` (`affiliated group of persons`,
+`beneficiary`, `contributor`, `majority-interest beneficiary`,
+`majority-interest group of beneficiaries`, `majority-interest group
+of partners`) intact. Check: no mechanical form. Layer 0–2 quote and
+section-existence checks pass because the `quote` sits on the deeming
+clause and prose `statement` citations are not checked at
+definition-level granularity; the second reading must verify every
+`"without ..."` / `"compte non tenu de ..."` counterfactual in prose
+`statement` and `conditions` against both official English and French
+texts.
+
+### 101. Application gate omitting its subjectTo edge to the gated rule
+
+A rule encoded with `kind="applicationGate"` whose operative text
+expressly applies another encoded provision (for example,
+`"Subsection X applies to ..."` / `"Le paragraphe Y s’applique à ..."`)
+carries `overrides: []`, leaving the gate disconnected from the
+gated rule it triggers. Instance: Income Tax Act `s. 112(5.1)`
+(`DIV-112-5.1` in `ita-dividends-integration`, Finding #475, PR #488),
+whose text states `"Subsection 112(5.2) applies to the disposition of
+a share by a taxpayer in a taxation year where"` (`"Le paragraphe
+(5.2) s’applique à la disposition d’une action..."`) while
+`DIV-112-5.2` (`"112(5.2)"`) is encoded in the same slice, yet
+`DIV-112-5.1` carried `overrides: []` until fixed with a `subjectTo`
+edge targeting `"112(5.2)"`. Check: no complete mechanical form. Existing
+Pattern 18 targets provisions that replace or displace another provision's
+amounts via T2/T3 in `tools/accounting.py`, which do not check affirmative
+`"Subsection ... applies"` gate phrasing; the second reading checks
+every `applicationGate` rule's `overrides` and `COMBOS` against both
+official texts to ensure an express gate carries a `subjectTo` edge
+to the gated provision.
+
+### 102. "Such a person" in a condition encoded as "that person"
+
+A rule's `conditions` replace the law's "such a ..." with "that ...",
+which ties a class-wide reference to the one person or entity already
+named. The condition then reads narrower than the law. Pattern 23
+covers the same kind of narrowing in a `statement`; here it is in the
+conditions, so comparing the two fields does not catch it. Instance:
+Proceeds of Crime (Money Laundering) and Terrorist Financing
+Regulations ss. 32.1(a) and 35.1(a) (`PCMLTFR-32.1-A` and
+`PCMLTFR-35.1-A` in `pcmltfr-msb-vasp-reporting-a`, Finding #1269,
+PR #1270). The rules said "that person or entity requests the
+transport"; the law says "at the request of such a person or entity"
+(« à la demande d’une telle personne ou entité »). Paragraph (c) of
+each section does say "that person or entity" (« cette personne ou
+entité »), so the two wordings are distinct in the same section.
+Check: partly mechanical. Flag any rule whose source uses "such a" or
+"such an" (« un tel », « une telle ») where the rule uses "that" for
+the same noun, then read both official texts.

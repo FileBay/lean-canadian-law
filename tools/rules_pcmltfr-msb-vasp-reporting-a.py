@@ -482,7 +482,7 @@ DATA = [
         "PCMLTFR-32.1-A", "a", False,
         [
             "the cash or virtual currency is received only for transport to or from a person or entity referred to in section 5 of the Act",
-            "that person or entity requests the transport",
+            "the transport is carried out at the request of such a person or entity",
             "the amount is not declared to the money services business and the business cannot readily determine it",
         ],
         "to or from a person or entity referred to in section 5 of the Act, if the transport is carried out at the request of such a person or entity and the cash or virtual currency is of an amount that is not declared to the money services business and that they cannot readily determine;",
@@ -614,7 +614,7 @@ DATA = [
         "PCMLTFR-35.1-A", "a", True,
         [
             "the cash or virtual currency is received only for transport to or from a person or entity referred to in section 5 of the Act",
-            "that person or entity requests the transport",
+            "the transport is carried out at the request of such a person or entity",
             "the amount is not declared to the foreign money services business and the business cannot readily determine it",
         ],
         "to or from a person or entity referred to in section 5 of the Act, if the transport is carried out at the request of such a person or entity and the cash or virtual currency is of an amount that is not declared to the foreign money services business and that they cannot readily determine;",

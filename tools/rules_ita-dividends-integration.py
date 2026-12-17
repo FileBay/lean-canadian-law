@@ -2078,6 +2078,9 @@ DATA += [
             "(b) taxpayer did not hold the share throughout the 365-day period ending immediately before the disposition",
             "(c) share was a mark-to-market property of the taxpayer for a taxation year beginning after October 1994 in which the taxpayer was a financial institution",
         ],
+        overrides=[
+            ov("subjectTo", "112(5.2)", "Subsection 112(5.2) applies to the disposition of a share by a taxpayer in a taxation year", "triggers s. 112(5.2) MTM proceeds adjustment on <365-day actual dispositions"),
+        ],
         amounts=[("holdingPeriodDays", 365, 1)],
         defLinks=["DIV-248-SHARE", "DIV-248-TAXPAYER", "DIV-112-6C"],
     ),
@@ -2901,6 +2904,7 @@ COMBOS = [
     ("DIV-112-3.01", "112(3)(b)", "exception"),
     ("DIV-112-3.3", "112(3.2)", "notwithstanding"),
     ("DIV-112-5", "112(5.2)", "subjectTo"),
+    ("DIV-112-5.1", "112(5.2)", "subjectTo"),
     ("DIV-112-5.2", "112(5.3)", "subjectTo"),
     ("DIV-112-5.3", "112(5.2)", "exception"),
     ("DIV-112-5.5", "112(3)(a)", "exception"),
