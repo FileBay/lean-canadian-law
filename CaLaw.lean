@@ -189,3 +189,4 @@ import CaLaw.Rules.CcMentalDisorderDefinitions
 import CaLaw.Rules.CcMentalDisorderReportPrivilege
 import CaLaw.Rules.CcMentalDisorderHearingRecords
 import CaLaw.Rules.CcMentalDisorderStays
+import CaLaw.Rules.CcMentalDisorderPublicationOrders
