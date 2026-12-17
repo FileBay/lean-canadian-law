@@ -5175,6 +5175,23 @@
           "found": "All three theorems pass in the Lean kernel.",
           "artifact": "CaLaw/Rules/CcAppealsIndictableRights.lean",
           "notChecked": []
+        },
+        {
+          "layer": "second-reading",
+          "who": "independent second-reading agent, OpenAI Codex GPT-6; no human sign-off or credentials",
+          "date": "2026-12-17",
+          "sourceVersion": "Justice Canada Criminal Code (C-46), laws-lois-xml commit 855cdfc65207a6906c414e09a77d7f93267c5356; EN SHA-256 acfbc183b0281f0e2817193a002a4a1893bb15abf8ebef5e761d3657b794e518; FR SHA-256 b55a7f16c667b5fbe3c6ba37d79570391e8e50f2bdde1f5c5dcf66c91831a679; LIMS PIT 2026-07-18, current-date 2026-07-21",
+          "scope": "32 of 32 rules, 256 of 256 fields, EN/FR",
+          "found": "Before fixes: defLinks missing x5 (CC-673-1C, CC-675-1A-I, CC-675-1A-III, CC-675-1B, CC-677); overrides missing x1 (CC-675-4); CC-678-1A actor, statement and conditions contestable on passive actor and bilingual period wording. Escalation on s. 678.1 remains contestable. No edits to judged rules.",
+          "artifact": "verifications/cc-appeals-indictable-rights/openai-codex-gpt-6-2026-12-17.json; verifications/cc-appeals-indictable-rights/openai-codex-gpt-6-2026-12-17.md",
+          "notChecked": [
+            "case law",
+            "guidance divergence",
+            "provisions outside the closure",
+            "versions after the pinned date",
+            "commencement, savings, transition and event-specific historical applicability"
+          ],
+          "bilingual": true
         }
       ]
     },
