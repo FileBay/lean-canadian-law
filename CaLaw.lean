@@ -187,7 +187,12 @@ import CaLaw.Rules.ExtraordinaryRemediesEntry
 import CaLaw.Rules.ExtraordinaryRemediesReview
 import CaLaw.Rules.CcMentalDisorderDefinitions
 import CaLaw.Rules.CcMentalDisorderReportPrivilege
+import CaLaw.Rules.CcMentalDisorderVerdictsBoards
 import CaLaw.Rules.CcMentalDisorderHearingRecords
+import CaLaw.Rules.CcMentalDisorderInitialHearings
 import CaLaw.Rules.CcMentalDisorderStays
 import CaLaw.Rules.CcMentalDisorderPublicationOrders
 import CaLaw.Rules.CcMentalDisorderInterprovincialTransfers
+import CaLaw.Rules.CcMentalDisorderTreatmentOrders
+import CaLaw.Rules.CcMentalDisorderAppeals
+import CaLaw.Rules.CcMentalDisorderDispositionReviews
