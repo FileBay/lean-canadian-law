@@ -84,7 +84,7 @@
   "freshness_inputs": {
     "source_sha256": "c85e659c1a5bba7dcbd6331e8a4ffd4956dcaf1d36d2def9609d3ee7d09bb4b3",
     "interpretation_sha256": "5e908c02ca6ac227feadcba56333d7c631d88fdfb8f5397db77fe5945e50358d",
-    "declaration_fingerprint": "cddc5f411a24c61c1607a417e741aeeb6aee32b5d51c7e6ce74e7d60cbfb7b59",
+    "declaration_fingerprint": "fd37f5eaaef4ebcfd6e13aac82bd8a851e92fe3074ac3d318870d245187544de",
     "toolchain": "leanprover/lean4:v4.23.0",
     "binding_sha256": "d5455e16c3120a53b1ab214daee080b2ab2cae65475f18b0ed411fc75ce48f43"
   },
@@ -151,5 +151,5 @@
     "dependencies": [],
     "expected_scope": "Criminal Code s. 22(3) (CC-22-3). Declared-finding interpretation of the definition before overrides. Test: procures | solicits | incites."
   },
-  "envelope_id": "ab951a1b11d0185d1f06c5914a8d062a19d6ae665d5a95d308aada39b37a5dbe"
+  "envelope_id": "05f204042147c0ca6168f02019dd97e8b4860fe251fbff33371c637eaf97d14d"
 }

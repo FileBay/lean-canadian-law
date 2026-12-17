@@ -85,7 +85,7 @@
   "freshness_inputs": {
     "source_sha256": "7146a71d463befaa2c2d79f88598da4eeed399dd4a86fa3a3998966af793cc18",
     "interpretation_sha256": "104adabc1a88c7f8b36f5e5de5da23cd7abb104f8479f0ccfcfd71724ba48cb4",
-    "declaration_fingerprint": "cddc5f411a24c61c1607a417e741aeeb6aee32b5d51c7e6ce74e7d60cbfb7b59",
+    "declaration_fingerprint": "fd37f5eaaef4ebcfd6e13aac82bd8a851e92fe3074ac3d318870d245187544de",
     "toolchain": "leanprover/lean4:v4.23.0",
     "binding_sha256": "24de018f475ee129265e0d7a9dc38d511b4b08f611cf57ab09612fce74f53ddc"
   },
@@ -159,5 +159,5 @@
     "dependencies": [],
     "expected_scope": "The unconsolidated current payment must be strictly below $33 and the statutory reasonable-expectation finding for all later specified months must hold."
   },
-  "envelope_id": "40dd52370ccad6c419fb236375644f8771a915eed063709e83d8de239eced092"
+  "envelope_id": "2accfb5494ddbfbf25ce41d5aa02be98f541ae662ff1a02d749202d0a3dc651c"
 }

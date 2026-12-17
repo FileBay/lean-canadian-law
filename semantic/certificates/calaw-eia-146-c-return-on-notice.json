@@ -84,7 +84,7 @@
   "freshness_inputs": {
     "source_sha256": "2356d00e918f6c0fde0b67ff89490f7821636fbad389ea654a28d708c9bdd41a",
     "interpretation_sha256": "a0fc19f9950c4ef845765881b93872fed4aa61417f5c32eb361737039d938034",
-    "declaration_fingerprint": "cddc5f411a24c61c1607a417e741aeeb6aee32b5d51c7e6ce74e7d60cbfb7b59",
+    "declaration_fingerprint": "fd37f5eaaef4ebcfd6e13aac82bd8a851e92fe3074ac3d318870d245187544de",
     "toolchain": "leanprover/lean4:v4.23.0",
     "binding_sha256": "7394c7c8b5a8963d4f686d8eafb31c5962b17d355904ee1e7875078ef0c5cb27"
   },
@@ -149,5 +149,5 @@
     "dependencies": [],
     "expected_scope": "Section 146(c) on declared findings: a repayment is required, neither the claimant nor their legal representative has filed, and the Minister required the person by written notice to file. The time the notice specifies is not computed."
   },
-  "envelope_id": "34ad32e50fc33356a9c13faa4d1ddd4e74fd5e4497de4483715630a25e367f94"
+  "envelope_id": "9e9c1167ce099df1a98c1f32c99893ae1d64e99a3efa8b7a8cee2745d3f045d0"
 }

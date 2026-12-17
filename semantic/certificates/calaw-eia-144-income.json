@@ -84,7 +84,7 @@
   "freshness_inputs": {
     "source_sha256": "1535506136bcb8d7d6f9788fb17696889c543040364f768d95eb472845ba1084",
     "interpretation_sha256": "767c26dad0810ffe2651704a2c65c124f5d888880c4feec3f954a3cc544e6a05",
-    "declaration_fingerprint": "cddc5f411a24c61c1607a417e741aeeb6aee32b5d51c7e6ce74e7d60cbfb7b59",
+    "declaration_fingerprint": "fd37f5eaaef4ebcfd6e13aac82bd8a851e92fe3074ac3d318870d245187544de",
     "toolchain": "leanprover/lean4:v4.23.0",
     "binding_sha256": "6c7e8d9d99215636873224a74f4276af598439bf3338f8d0222416c3fe646692"
   },
@@ -151,5 +151,5 @@
     "dependencies": [],
     "expected_scope": "The section 144 definition of income as arithmetic on supplied whole-dollar amounts: Income Tax Act income, plus the four listed deductions, less the three listed inclusions. A reading of a prose record, matched to its statement and kind."
   },
-  "envelope_id": "32cfaa7bb562d66b8e87f4330d1a74cbae9abef0c4c546ac336ca1328dae1b42"
+  "envelope_id": "af448dd5f9d55417b066bac7b2923c390d0245345f62514199278f31720cf501"
 }

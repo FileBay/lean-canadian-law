@@ -84,7 +84,7 @@
   "freshness_inputs": {
     "source_sha256": "84a7f42e3b8c42a539e7953b4ca13665e0a7536d80331b78699fc73b409677d9",
     "interpretation_sha256": "c4c299a7829620120abca90fed93557509993d733f1d8d5e9da5da84fed75eaa",
-    "declaration_fingerprint": "cddc5f411a24c61c1607a417e741aeeb6aee32b5d51c7e6ce74e7d60cbfb7b59",
+    "declaration_fingerprint": "fd37f5eaaef4ebcfd6e13aac82bd8a851e92fe3074ac3d318870d245187544de",
     "toolchain": "leanprover/lean4:v4.23.0",
     "binding_sha256": "912060214493f6dbcff306e48300564374bbb9db2bfa34f29aebfffb2f9519fa"
   },
@@ -155,5 +155,5 @@
     "dependencies": [],
     "expected_scope": "Old Age Security Act s. 2 (OASP-2-PAYMENT-QUARTER). Declared-finding interpretation of the definition before overrides. Test: threeMonths & firstDay & (january | april | july | october) & inPaymentPeriod."
   },
-  "envelope_id": "0d911ea9a0182a1b1e9aee73d34170df9fbd69697587c469a83ec5e3395f625c"
+  "envelope_id": "a751c54d41ff64f3d566b5b2f6752394ea81f305c9b257c1425807f60e54e2d1"
 }

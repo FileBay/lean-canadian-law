@@ -84,7 +84,7 @@
   "freshness_inputs": {
     "source_sha256": "0f70d0710a673dd4dddb14b3da38e13e793d8f778aa56e97618ef03e81eadc87",
     "interpretation_sha256": "2e938c82aeea7e6729e79817307cdadd2a82f17d7a871f01eb8b53872fda51ac",
-    "declaration_fingerprint": "cddc5f411a24c61c1607a417e741aeeb6aee32b5d51c7e6ce74e7d60cbfb7b59",
+    "declaration_fingerprint": "fd37f5eaaef4ebcfd6e13aac82bd8a851e92fe3074ac3d318870d245187544de",
     "toolchain": "leanprover/lean4:v4.23.0",
     "binding_sha256": "d1efbb92849ac1dad06b940d9d41244156a41e1ab1639132f44a633ab89cb80a"
   },
@@ -148,5 +148,5 @@
     "dependencies": [],
     "expected_scope": "Criminal Code s. 35(2) (CC-35-2). English absence of claim of right. Not invoking a right under the French text is a separate question. Test: possessorHasNoClaimOfRight & otherEntitledToPossessionByLaw."
   },
-  "envelope_id": "89f9732ec920cb5f5a33623cb74d0c1441420dd0bf94632dcd2f9fd64659add7"
+  "envelope_id": "f44514b6af8cd240a73ec5c2f9c641ed9861c09e10d0b712af1c82881ada70d5"
 }

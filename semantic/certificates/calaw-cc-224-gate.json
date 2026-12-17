@@ -84,7 +84,7 @@
   "freshness_inputs": {
     "source_sha256": "7f6be01239aac17a2eebf09cb1ae7e8b07e05f188c1955e9c96b179f0bf3b51b",
     "interpretation_sha256": "e34ad01f2bd7448b682b2e73261b99865566e5d42bb710785d8665c1fa980a3b",
-    "declaration_fingerprint": "cddc5f411a24c61c1607a417e741aeeb6aee32b5d51c7e6ce74e7d60cbfb7b59",
+    "declaration_fingerprint": "fd37f5eaaef4ebcfd6e13aac82bd8a851e92fe3074ac3d318870d245187544de",
     "toolchain": "leanprover/lean4:v4.23.0",
     "binding_sha256": "d1651758fbe793fbdb42cf7b14c5d7f44c167496a4a128488ea48ad0a50cc879"
   },
@@ -147,5 +147,5 @@
     "dependencies": [],
     "expected_scope": "Criminal Code s. 224 (CC-224). Typed condition before overrides. Test: actOrOmissionResultsInDeathOfHumanBeing."
   },
-  "envelope_id": "065be3b3cd70ff2a1aa039b084cff9f7c588192859949f9445daeeb95d4af4d7"
+  "envelope_id": "657af9d6bf52ce40c8c9835bb30dcb50903551c57b54593d7b7517f35b9922c7"
 }

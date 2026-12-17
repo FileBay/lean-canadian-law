@@ -84,7 +84,7 @@
   "freshness_inputs": {
     "source_sha256": "2927ef8d009aef761da1dc8ab346b72590865973f80903232bb59cc78d102044",
     "interpretation_sha256": "26e8bd9a70e2ac9b9ad0e38f76af8dfa589bd970875b6e3cc09feb0aec650831",
-    "declaration_fingerprint": "cddc5f411a24c61c1607a417e741aeeb6aee32b5d51c7e6ce74e7d60cbfb7b59",
+    "declaration_fingerprint": "fd37f5eaaef4ebcfd6e13aac82bd8a851e92fe3074ac3d318870d245187544de",
     "toolchain": "leanprover/lean4:v4.23.0",
     "binding_sha256": "ad3ff0b432a9c9d1601b25c9fa64dadf013b59dd058cedf21ca9d154a31f9087"
   },
@@ -148,5 +148,5 @@
     "dependencies": [],
     "expected_scope": "Criminal Code s. 10(2) (CC-10-2). Typed condition before overrides. Test: summaryContemptNotInFaceOfCourt & punishmentImposed."
   },
-  "envelope_id": "ca2629c438963687b183c5c62b4d37078d6f2ad67f4ee13a82b20a342ea78e30"
+  "envelope_id": "29aba4c2a8eed35fbaf839ccec51cf74ab426cb8f4148b226ea74837b7fb7f1a"
 }

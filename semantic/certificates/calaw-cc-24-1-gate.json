@@ -84,7 +84,7 @@
   "freshness_inputs": {
     "source_sha256": "5600807f7f9c570800982c7e4786b25fcc4c753b23d96e627b8b38b0abb03929",
     "interpretation_sha256": "36730f0e0df0ac02c365742bd684e830a84255a6950e2076f22d6be5a7af0eca",
-    "declaration_fingerprint": "cddc5f411a24c61c1607a417e741aeeb6aee32b5d51c7e6ce74e7d60cbfb7b59",
+    "declaration_fingerprint": "fd37f5eaaef4ebcfd6e13aac82bd8a851e92fe3074ac3d318870d245187544de",
     "toolchain": "leanprover/lean4:v4.23.0",
     "binding_sha256": "521ce4d7d42a198cfa6e8800100fce5ae8eab7c3f57be1b50c1b92b356dc8f9b"
   },
@@ -148,5 +148,5 @@
     "dependencies": [],
     "expected_scope": "Criminal Code s. 24(1) (CC-24-1). Typed condition before overrides. Test: intentToCommitOffence & actOrOmissionToCarryOutIntention."
   },
-  "envelope_id": "0dfe8fb0af5774847c94c252486200ce4744d4bd5d5c7563bb6e0e5e7ff5cc2d"
+  "envelope_id": "aa82d8142b3dbf714796a2a23a436c645a1b7093470ca48bac31848a6996adcd"
 }

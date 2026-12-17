@@ -84,7 +84,7 @@
   "freshness_inputs": {
     "source_sha256": "8cf4e30f40862f8d192d0646814a1f3a680f3aedb029428a88a2912924c8ecb6",
     "interpretation_sha256": "30321c876f6e1b4f9cab7fcc5a0f2025df72ebdaebe6b6969fc393a5b8700bba",
-    "declaration_fingerprint": "cddc5f411a24c61c1607a417e741aeeb6aee32b5d51c7e6ce74e7d60cbfb7b59",
+    "declaration_fingerprint": "fd37f5eaaef4ebcfd6e13aac82bd8a851e92fe3074ac3d318870d245187544de",
     "toolchain": "leanprover/lean4:v4.23.0",
     "binding_sha256": "091a2594d62f822a0d37c0eb26e1675393434a59c785830bbadbee479025503a"
   },
@@ -149,5 +149,5 @@
     "dependencies": [],
     "expected_scope": "Criminal Code s. 222(4) (CC-222-4). Residual manslaughter classification for a culpable homicide after excluding murder and infanticide. Assumes the three categories are exhaustive and mutually exclusive. Test: culpable & !murder & !infanticide."
   },
-  "envelope_id": "0a23424e359adde3af00a83e34321d048098ac5abbbd0474f25d75b82f5726f6"
+  "envelope_id": "4803dcb544213906e2860ebee257d87a81c13334daf1a869746625f0b495d1f5"
 }

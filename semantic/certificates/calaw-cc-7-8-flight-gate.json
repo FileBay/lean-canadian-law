@@ -84,7 +84,7 @@
   "freshness_inputs": {
     "source_sha256": "2083ed050426c0fde2ffd3aba445eff00c215fc17cf8c2d6365f2e585558cde2",
     "interpretation_sha256": "a5cac6a6ffa57f12928435697bc735801e61f60aae3a6951b52f316ce362ec4b",
-    "declaration_fingerprint": "cddc5f411a24c61c1607a417e741aeeb6aee32b5d51c7e6ce74e7d60cbfb7b59",
+    "declaration_fingerprint": "fd37f5eaaef4ebcfd6e13aac82bd8a851e92fe3074ac3d318870d245187544de",
     "toolchain": "leanprover/lean4:v4.23.0",
     "binding_sha256": "f292f83e436d141eb35f2308cf4a8135a5e015cc7b7fb3ed70d9e07aa18f9b79"
   },
@@ -151,5 +151,5 @@
     "dependencies": [],
     "expected_scope": "Criminal Code s. 7(8) (CC-7-8-FLIGHT). Declared-finding interpretation of the definition before overrides. Test: listedContext & (flying | movingThroughAir)."
   },
-  "envelope_id": "3f9b8745265b410148b91edb8bb5fe54e14ebd69fcdcca8d1464a343ae8876a4"
+  "envelope_id": "4021fd0d86e666627bacc899f69ba25464b84f62e286acaae226da434fcb8116"
 }

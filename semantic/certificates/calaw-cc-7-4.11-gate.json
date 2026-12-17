@@ -84,7 +84,7 @@
   "freshness_inputs": {
     "source_sha256": "d6358ec08e2dc76343e6c6349e85ad0d12a95127936b684fcb2313397ec8c703",
     "interpretation_sha256": "e0b21fa989bb3b349e93b0add389b6ceef197b3bd586f2ce98c140837c605dba",
-    "declaration_fingerprint": "cddc5f411a24c61c1607a417e741aeeb6aee32b5d51c7e6ce74e7d60cbfb7b59",
+    "declaration_fingerprint": "fd37f5eaaef4ebcfd6e13aac82bd8a851e92fe3074ac3d318870d245187544de",
     "toolchain": "leanprover/lean4:v4.23.0",
     "binding_sha256": "d4fd4f73da635b27c07baf872b8a9bffba4cd14d40c5e0758e1706310e2dd7cf"
   },
@@ -151,5 +151,5 @@
     "dependencies": [],
     "expected_scope": "Criminal Code s. 7(4.11) (CC-7-4.11). Declared-finding interpretation of the definition before overrides. Test: foreignTraffickingOffence & (citizen | permanentResident)."
   },
-  "envelope_id": "c9677d5ada050a98807c103c249f4d87e704ab66f5dbd1546a5d4d0ac948b48e"
+  "envelope_id": "128d6655420da80eb4903ed45290651b0c8242f2c0d5ccace5bbcf26e223ec6a"
 }
