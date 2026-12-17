@@ -3702,9 +3702,11 @@
       "updated": "2026-12-17",
       "dependsOn": [
         "pilot-cc",
-        "cc-foundations-general"
+        "cc-foundations-general",
+        "cc-appeals-indictable-rights",
+        "cc-appeals-supreme-court"
       ],
-      "notes": "Child of the split approved on claim issue #1218 (the parent claim remains open). Claimed as issue #1379. Encoded ss. 686 to 689 (s. 690 and s. 686(1)(e) are repealed) of the Criminal Code in CaLaw/Rules/CcAppealsIndictablePowers.lean from tools/rules_cc-appeals-indictable-powers.py (data-driven), importing CaLaw.Rules. 48 rules (22 power, 13 definition, 4 duty, 4 permission, 3 exemption, 2 applicationGate), no typed formulas (no provision computes an amount). 36 override edges (27 resolved inside the block; 9 marked unencoded), 0 definition links, 100 prose conditions on 46 rules recorded as marked debt under Design Plan v2. Definition closure: no term is defined inside ss. 686 to 690. Relied on by reference: the s. 673 definitions of court of appeal, indictment, sentence and trial court (cc-appeals-indictable-rights); the s. 2 terms prosecutor, counsel, provincial court judge and unfit to stand trial; the not-criminally-responsible verdict and s. 672.45 (Part XX.1); special verdict; Part XIX trials, s. 553 and re-election under ss. 561(5) and 561.1; and the orders of ss. 164.2, 462.37, 738 and 739. Named gaps: unreasonable verdict, miscarriage of justice, substantial wrong, prejudice, fitness of sentence, sentence fixed by law, what justice requires, rules of court, and anything that lives in case law. French: s. 686(4)(b)(ii) has no 'but for the error in law' in French, and s. 686(5.01)(b) and (d) say only 'sauf ordonnance contraire' (unless the court of appeal orders otherwise); both are encoded on the shared meaning and recorded in the rules. Accounting (tools/accounting.py): 48 rules, 1 item adjudicated, not a defect: 'deemed' in s. 686(5.2) is covered by the deeming edge on CC-686-5.2-DEEM, the rule for that sentence. Second reading: same-family, fresh Anthropic Claude readers with the English and French text (round 1: 432 fields, 7 wrong, 21 defensible; round 2: 108 fields, 8 wrong, 4 defensible; round 3: 108 fields, 0 wrong, 5 defensible); every wrong finding applied; record in verifications/cc-appeals-indictable-powers/second-reading-2026-12-17.md. Statement hash: stmt-e0f39e28, from claim issue 1379.",
+      "notes": "Child of the split approved on claim issue #1218 (the parent claim remains open). Claimed as issue #1379. Encoded ss. 686 to 689 (s. 690 and s. 686(1)(e) are repealed) of the Criminal Code in CaLaw/Rules/CcAppealsIndictablePowers.lean from tools/rules_cc-appeals-indictable-powers.py (data-driven), importing CaLaw.Rules and the modules of the blocks whose definitions it links (cc-appeals-indictable-rights, cc-appeals-supreme-court, cc-foundations-general). 48 rules (21 power, 13 definition, 4 duty, 4 permission, 3 exemption, 2 applicationGate, 1 saving), no typed formulas (no provision computes an amount). 37 override edges (29 resolved inside the block; 8 marked unencoded), 101 definition links on 38 rules, to definitions landed in those blocks, 104 prose conditions on 47 rules recorded as marked debt under Design Plan v2. Definition closure: no term is defined inside ss. 686 to 690. Linked: the s. 673 definitions of court of appeal, indictment, sentence and trial court (cc-appeals-indictable-rights, which governs Part XXI); the s. 2 definitions of prosecutor, provincial court judge, unfit to stand trial and mental disorder (cc-appeals-supreme-court) and property (cc-foundations-general). Gaps, each with its reason: counsel, audioconference and videoconference (s. 2) are defined in the Code but encoded in no landed block, so there is nothing to link; judge for Part XIX (s. 552) and the not-criminally-responsible verdict (s. 672.1) are defined in other Parts that no landed block encodes as definitions; special verdict and custody are not defined in the Code; Part XIX trials, s. 553, re-election under ss. 561(5) and 561.1, s. 672.45 and the orders of ss. 164.2, 462.37, 738 and 739 are provisions, not definitions, recorded as override edges or conditions; unreasonable verdict, miscarriage of justice, substantial wrong, prejudice, fitness of sentence, sentence fixed by law and what justice requires have no statutory definition (case law); rules of court are made by each court of appeal, outside the Code. After Steward's review and recheck on PR #1381: s. 688(2)(b) and (c) no longer carry edges to s. 688(1), whose entitlement covers only the hearing of the appeal; s. 688(1) is subject to s. 688(2)(a), the hearing limit, which its statement and conditions also carry; s. 688(4) is a saving with exception edges to the sentencing powers it preserves. French: s. 686(4)(b)(ii) has no 'but for the error in law' in French, and s. 686(5.01)(b) and (d) say only 'sauf ordonnance contraire' (unless the court of appeal orders otherwise); both are encoded on the shared meaning and recorded in the rules. Accounting (tools/accounting.py): 48 rules, 1 item adjudicated, not a defect: 'deemed' in s. 686(5.2) is covered by the deeming edge on CC-686-5.2-DEEM, the rule for that sentence. Second reading: same-family, fresh Anthropic Claude readers with the English and French text (round 1: 432 fields, 7 wrong, 21 defensible; round 2: 108 fields, 8 wrong, 4 defensible; round 3: 108 fields, 0 wrong, 5 defensible; after the review, round 4: 96 fields, 1 wrong, 3 defensible; round 5: 54 fields, 0 wrong, 4 defensible; round 6: 18 fields, 0 wrong, 3 defensible; after the recheck, round 7: 9 fields, 0 wrong, 1 defensible); every wrong finding applied; record in verifications/cc-appeals-indictable-powers/second-reading-2026-12-17.md. Statement hash: stmt-e0f39e28, from claim issue 1379.",
       "comparators": "not-applicable",
       "boundary": "not-applicable",
       "properties": "not-applicable",
@@ -3714,8 +3716,8 @@
           "who": "lawyer agent run as fresh sub-agents, same-family: Anthropic Claude (claude-opus-5-5) in Claude Code, the same model family as the drafter",
           "date": "2026-12-17",
           "sourceVersion": "Criminal Code (C-46), Justice Canada laws-lois-xml commit 855cdfc65207a6906c414e09a77d7f93267c5356; English eng/acts/C-46.xml and French fra/lois/C-46.xml, lims:pit-date 2026-07-18, lims:current-date 2026-07-21",
-          "scope": "all 48 rules, 9 fields each, English and French, in round 1 by two readers; revised rules in later rounds",
-          "found": "Round 1: 7 wrong (5 conditions, 1 statement, 1 overrides), 21 defensible; round 2: 8 wrong (4 conditions, 2 statement, 2 overrides), 4 defensible; round 3: 0 wrong, 5 defensible. All wrong findings applied.",
+          "scope": "all 48 rules, 9 fields each, English and French, in round 1 by two readers; revised rules in later rounds; after the maintainer review, the revised rules again and the definition links of every rule",
+          "found": "Round 1: 7 wrong (5 conditions, 1 statement, 1 overrides), 21 defensible; round 2: 8 wrong (4 conditions, 2 statement, 2 overrides), 4 defensible; round 3: 0 wrong, 5 defensible; after the maintainer review, round 4: 1 wrong (conditions), 3 defensible; round 5: 0 wrong, 4 defensible; round 6: 0 wrong, 3 defensible; after the recheck, round 7: 0 wrong, 1 defensible. All wrong findings applied.",
           "artifact": "verifications/cc-appeals-indictable-powers/second-reading-2026-12-17.md and the verdict files beside it",
           "notChecked": [
             "case law",
@@ -3769,17 +3771,39 @@
       "title": "Miscarriages of justice review",
       "act": "Criminal Code (C-46)",
       "scope": "Part XXI.1, ss. 696.1 to 696.6 (ministerial review of alleged miscarriages of justice)",
-      "status": "unclaimed",
-      "holder": null,
-      "claimIssue": null,
-      "claimedOn": null,
+      "status": "done",
+      "holder": "richardsondx",
+      "claimIssue": 1392,
+      "claimedOn": "2026-12-16",
       "landedOn": null,
       "updated": "2026-12-16",
       "dependsOn": [
         "pilot-cc",
         "cc-foundations-general"
       ],
-      "notes": "Unclaimed remainder child named in Steward's approved split on claim issue #1218; scope follows the recorded split decision."
+      "notes": "17 rules in CaLaw/Rules/MiscarriagesOfJustice.lean, generated by tools/rules_cc-appeals-miscarriages.py. All six live ministerial-review sections under Part XXI.1; explicitly excludes the same-numbered future Commission provisions from the operative Body selection. 2 override edges (both marked unencoded), 3 definition links, 21 marked prose conditions, 2 combinations and 9 golden theorems. Accounting: one raw T1 false positive adjudicated for the direct no-appeal clause in s. 696.3(4), no unresolved items. Steward same-family bilingual reading: 116/119 fields initially passed (14/17 fully passing rules). Three field corrections applied (2 conditions, 1 statement), 0 set aside. Final 119/119 fields passed, and five pre-draft expectations agreed. Reserves the omission of a named s. 696.6(b) stage given different wording in the official texts. Child brief returned HTTP 404. Computed child hash stmt-61dbe6ed; the published parent hash is on the claim. Statement hash: stmt-e0f39e28, from claim issue 1392.",
+      "verifications": [
+        {
+          "layer": "second-reading",
+          "who": "Separate blind Steward reviewer, OpenAI Codex GPT-6 family, same family as drafter",
+          "date": "2026-12-16",
+          "sourceVersion": "855cdfc65207a6906c414e09a77d7f93267c5356",
+          "scope": "17 rules × 7 fields, bilingual operative C-46 Body, point-in-time 2026-07-18",
+          "found": "Steward same-family bilingual reading: 116/119 fields initially passed (14/17 fully passing rules). Three field corrections applied (2 conditions, 1 statement), 0 set aside. Final 119/119 fields passed, and five pre-draft expectations agreed.",
+          "artifact": "verifications/cc-appeals-miscarriages/second-reading-final.md",
+          "artifactSha256": "5c663dedf7fa99fcf7cedc7f41439994a19e66a9862666617f18e2a7e4b0dc78",
+          "notChecked": [
+            "Future Commission provisions and later consolidations",
+            "Judicial review and fact-specific appeal exhaustion",
+            "Cases turning on potential omission of a regulatory review stage"
+          ],
+          "statementHash": "stmt-e0f39e28",
+          "clearsJudgementQueue": false
+        }
+      ],
+      "comparators": "not-applicable",
+      "boundary": "not-applicable",
+      "properties": "not-applicable"
     },
     {
       "id": "cc-appeals-commission-establishment",
@@ -4219,16 +4243,88 @@
     },
     {
       "act": "Criminal Code (C-46)",
+      "claimIssue": 1403,
+      "claimedOn": "2026-12-16",
+      "holder": "richardsondx",
+      "id": "cc-extraordinary-remedies-entry",
+      "landedOn": null,
+      "notes": "6 rules in CaLaw/Rules/ExtraordinaryRemediesEntry.lean generated by tools/rules_cc-extraordinary-remedies-entry.py. Covers all four live sections in the first child. 1 Code-wide priority edge marked unencoded, 0 local definition links, 16 marked prose conditions, 1 combination and 9 golden theorems. Accounting: 0 unaccounted items. Steward same-family bilingual reading: 39/42 fields initially pass (3/6 fully passing rules). Three corrections applied (1 statement, 2 conditions), 0 set aside. Final 42/42 fields passed, and five pre-draft expectations agreed. Section 774.1 preserves the common in-person requirement and reserves cases turning on the English writ and French application difference. Remaining children are unclaimed under the retained split. Statement hash: stmt-18be3d27, from claim issue 1403.",
+      "scope": "Part XXVI, ss. 774, 774.1, 775 and 776; Steward-approved split on retained claim #1403, from cc-undertakings-remedies under #975",
+      "status": "done",
+      "title": "Extraordinary remedies entry",
+      "updated": "2026-12-16",
+      "verifications": [
+        {
+          "layer": "second-reading",
+          "who": "Separate blind Steward reviewer, OpenAI Codex GPT-6 family, same family as drafter",
+          "date": "2026-12-16",
+          "sourceVersion": "855cdfc65207a6906c414e09a77d7f93267c5356",
+          "scope": "6 rules × 7 fields, bilingual operative C-46 Body, point-in-time 2026-07-18",
+          "found": "Steward same-family bilingual reading: 39/42 fields initially pass (3/6 fully passing rules). Three corrections applied (1 statement, 2 conditions), 0 set aside. Final 42/42 fields passed, and five pre-draft expectations agreed.",
+          "artifact": "verifications/cc-extraordinary-remedies-entry/second-reading-final.md",
+          "artifactSha256": "6e3c383fac028f75fd43d5ce2026d1b72656c28ecc80d47ca32f851e3a22587b",
+          "notChecked": [
+            "Jurisdiction, court rules and common-law or constitutional application",
+            "Cases turning on the s. 774.1 application/writ difference",
+            "Later consolidations or saved historical proceedings"
+          ],
+          "statementHash": "stmt-18be3d27",
+          "clearsJudgementQueue": false
+        }
+      ],
+      "dependsOn": [
+        "pilot-cc"
+      ],
+      "comparators": "not-applicable",
+      "boundary": "not-applicable",
+      "properties": "not-applicable"
+    },
+    {
+      "act": "Criminal Code (C-46)",
       "claimIssue": null,
       "claimedOn": null,
       "holder": null,
-      "id": "cc-undertakings-remedies",
+      "id": "cc-undertakings-continuity",
       "landedOn": null,
-      "notes": "Criminal Code phase. Sub-block of the split of cc-procedure-sentencing approved on claim issue #975.",
-      "scope": "Parts XXV to XXVI, ss. 762 to 784. Split from cc-procedure-sentencing per Steward's decision on claim issue #975",
+      "notes": "Unclaimed child of Steward-approved split on retained claim #1403, from cc-undertakings-remedies under #975 (parent statement hash stmt-18be3d27). Verify the July 15, 2026 Part XXV schedule boundary and preserve both court and clerk columns.",
+      "scope": "Part XXV, ss. 762–769 including s. 767.1, with the Part XXV schedule through s. 762; Steward-approved split on retained claim #1403, from cc-undertakings-remedies under #975",
       "status": "unclaimed",
-      "title": "Undertakings, recognizances and remedies",
-      "updated": "2026-12-13",
+      "title": "Undertakings and release continuity",
+      "updated": "2026-12-16",
+      "verifications": [],
+      "dependsOn": [
+        "pilot-cc"
+      ]
+    },
+    {
+      "act": "Criminal Code (C-46)",
+      "claimIssue": null,
+      "claimedOn": null,
+      "holder": null,
+      "id": "cc-recognizances-default-enforcement",
+      "landedOn": null,
+      "notes": "Unclaimed child of Steward-approved split on retained claim #1403, from cc-undertakings-remedies under #975 (parent statement hash stmt-18be3d27). Complete the child applicability and definition closure before drafting.",
+      "scope": "Part XXV, ss. 770–773; Steward-approved split on retained claim #1403, from cc-undertakings-remedies under #975",
+      "status": "unclaimed",
+      "title": "Recognizance default and enforcement",
+      "updated": "2026-12-16",
+      "verifications": [],
+      "dependsOn": [
+        "pilot-cc"
+      ]
+    },
+    {
+      "act": "Criminal Code (C-46)",
+      "claimIssue": null,
+      "claimedOn": null,
+      "holder": null,
+      "id": "cc-extraordinary-remedies-review",
+      "landedOn": null,
+      "notes": "Unclaimed child of Steward-approved split on retained claim #1403, from cc-undertakings-remedies under #975 (parent statement hash stmt-18be3d27). Complete the child applicability and definition closure before drafting.",
+      "scope": "Part XXVI, ss. 777–784; Steward-approved split on retained claim #1403, from cc-undertakings-remedies under #975",
+      "status": "unclaimed",
+      "title": "Extraordinary remedies review and appeals",
+      "updated": "2026-12-16",
       "verifications": [],
       "dependsOn": [
         "pilot-cc"
