@@ -4022,16 +4022,246 @@
     },
     {
       "act": "Criminal Code (C-46)",
+      "claimIssue": 1510,
+      "claimedOn": "2026-12-17",
+      "holder": "richardsondx",
+      "id": "cc-jury-indictment-preferral",
+      "landedOn": null,
+      "notes": "36 rules for 9 operative sections among 10 printed Body entries, including a §575 repeal marker. 11 override edges (2 local), 38 definition links, 51 prose conditions marked Design Plan v2 debt and 3 exact literals. Statutory preferral, direct indictments, attendance process and the two distinct stay procedures are encoded with bilateral preclearance dependencies, 2019 version boundaries and bilingual reservations. Separate blind Steward review initially passed 249/252 ordinary fields and 33/36 entire records. Exact final passed 252/252 ordinary fields, 36/36 rules, three typed quantities and all eight independent and nine author-sealed cases. Two English split-record flags and three raw French selection flags adjudicated. Anchored French accounting reported zero flags. Child brief HTTP 404; computed child hash stmt-164d3854. References retained #1510 and #975. Statement hash: stmt-fac3c78f, from claim issue 1510.",
+      "scope": "Part XX: ss. 574 to 580, including 579.001, 579.01 and 579.1, and the s. 575 repeal marker. Split from cc-jury-trials per Steward's decision on claim issue #1510.",
+      "status": "done",
+      "title": "Jury indictment preferral",
+      "updated": "2026-12-17",
+      "verifications": [
+        {
+          "layer": "second-reading",
+          "who": "Separate Steward reviewer, OpenAI Codex GPT-6 family, same family as drafter",
+          "date": "2026-12-17",
+          "sourceVersion": "855cdfc65207a6906c414e09a77d7f93267c5356",
+          "scope": "36 rules and 252 field judgments, bilingual C-46 §§574–580, point in time 2026-07-18.",
+          "found": "Separate blind Steward review initially passed 249/252 ordinary fields and 33/36 entire records. Exact final passed 252/252 ordinary fields, 36/36 rules, three typed quantities and all eight independent and nine author-sealed cases. Two English split-record flags and three raw French selection flags adjudicated. Anchored French accounting reported zero flags.",
+          "artifact": "verifications/cc-jury-indictment-preferral/steward-second-reading-final.md",
+          "artifactSha256": "e8ea50f38828af2e31dff2cf85a067b3925f42028a88c96b62873eb40a5e1fb0",
+          "notChecked": [
+            "Individual preferral, venue, election, authorization or sufficiency decisions",
+            "Legacy proceedings outside the verified statutory version discussions or later versions",
+            "Outcomes turning on the recorded bilingual inquiry request, issuer, venue, procedural power or form differences",
+            "Validity of filing or notices, calendar endpoints or bilateral jurisdiction in a particular proceeding"
+          ],
+          "statementHash": "stmt-fac3c78f",
+          "clearsJudgementQueue": false
+        }
+      ],
+      "dependsOn": [
+        "pilot-cc",
+        "cc-foundations-general",
+        "cc-appeals-supreme-court"
+      ],
+      "date": "2026-12-17",
+      "sourceVersion": "Justice Canada laws-lois-xml 855cdfc65207a6906c414e09a77d7f93267c5356, paired C-46 point in time 2026-07-18, XML current-date 2026-07-21",
+      "comparators": "not-applicable",
+      "boundary": "not-applicable",
+      "properties": "not-applicable"
+    },
+    {
+      "act": "Criminal Code (C-46)",
       "claimIssue": null,
       "claimedOn": null,
       "holder": null,
-      "id": "cc-jury-trials",
+      "id": "cc-jury-counts-particulars",
       "landedOn": null,
-      "notes": "Criminal Code phase. Sub-block of the split of cc-procedure-sentencing approved on claim issue #975.",
-      "scope": "Part XX, ss. 574 to 672 (jury trials). Split from cc-procedure-sentencing per Steward's decision on claim issue #975",
+      "notes": "Split from cc-jury-trials per Steward's decision on claim issue #1510. This partition retains #1510 and predecessor #975.",
+      "scope": "Part XX: ss. 581 to 587. Split from cc-jury-trials per Steward's decision on claim issue #1510.",
       "status": "unclaimed",
-      "title": "Jury trials",
-      "updated": "2026-12-13",
+      "title": "Jury indictment counts and particulars",
+      "updated": "2026-12-17",
+      "verifications": [],
+      "dependsOn": [
+        "pilot-cc"
+      ]
+    },
+    {
+      "act": "Criminal Code (C-46)",
+      "claimIssue": null,
+      "claimedOn": null,
+      "holder": null,
+      "id": "cc-jury-joinder-bench-warrants",
+      "landedOn": null,
+      "notes": "Split from cc-jury-trials per Steward's decision on claim issue #1510. This partition retains #1510 and predecessor #975.",
+      "scope": "Part XX: ss. 588 to 598, including the grouped 594 to 596 repeal marker. Split from cc-jury-trials per Steward's decision on claim issue #1510.",
+      "status": "unclaimed",
+      "title": "Jury joinder, severance and bench warrants",
+      "updated": "2026-12-17",
+      "verifications": [],
+      "dependsOn": [
+        "pilot-cc"
+      ]
+    },
+    {
+      "act": "Criminal Code (C-46)",
+      "claimIssue": null,
+      "claimedOn": null,
+      "holder": null,
+      "id": "cc-jury-venue-amendment-records",
+      "landedOn": null,
+      "notes": "Split from cc-jury-trials per Steward's decision on claim issue #1510. This partition retains #1510 and predecessor #975.",
+      "scope": "Part XX: ss. 599 to 605, including the 602 and 604 repeal markers. Split from cc-jury-trials per Steward's decision on claim issue #1510.",
+      "status": "unclaimed",
+      "title": "Jury trial venue, amendment and records",
+      "updated": "2026-12-17",
+      "verifications": [],
+      "dependsOn": [
+        "pilot-cc"
+      ]
+    },
+    {
+      "act": "Criminal Code (C-46)",
+      "claimIssue": null,
+      "claimedOn": null,
+      "holder": null,
+      "id": "cc-jury-pleas",
+      "landedOn": null,
+      "notes": "Split from cc-jury-trials per Steward's decision on claim issue #1510. This partition retains #1510 and predecessor #975.",
+      "scope": "Part XX: ss. 606 to 610. Split from cc-jury-trials per Steward's decision on claim issue #1510.",
+      "status": "unclaimed",
+      "title": "Jury trial pleas",
+      "updated": "2026-12-17",
+      "verifications": [],
+      "dependsOn": [
+        "pilot-cc"
+      ]
+    },
+    {
+      "act": "Criminal Code (C-46)",
+      "claimIssue": null,
+      "claimedOn": null,
+      "holder": null,
+      "id": "cc-jury-libellous-pleas-organization-records",
+      "landedOn": null,
+      "notes": "Split from cc-jury-trials per Steward's decision on claim issue #1510. This partition retains #1510 and predecessor #975.",
+      "scope": "Part XX: ss. 611 to 625.1, including the grouped 614 to 619 repeal marker. Split from cc-jury-trials per Steward's decision on claim issue #1510.",
+      "status": "unclaimed",
+      "title": "Jury libellous pleas, organization and records",
+      "updated": "2026-12-17",
+      "verifications": [],
+      "dependsOn": [
+        "pilot-cc"
+      ]
+    },
+    {
+      "act": "Criminal Code (C-46)",
+      "claimIssue": null,
+      "claimedOn": null,
+      "holder": null,
+      "id": "cc-jury-qualifications-empanelling",
+      "landedOn": null,
+      "notes": "Split from cc-jury-trials per Steward's decision on claim issue #1510. This partition retains #1510 and predecessor #975.",
+      "scope": "Part XX: ss. 626 to 635, including 626.1 and 631.1 and the 628 and 634 repeal markers. Split from cc-jury-trials per Steward's decision on claim issue #1510.",
+      "status": "unclaimed",
+      "title": "Jury qualifications and empanelling",
+      "updated": "2026-12-17",
+      "verifications": [],
+      "dependsOn": [
+        "pilot-cc"
+      ]
+    },
+    {
+      "act": "Criminal Code (C-46)",
+      "claimIssue": null,
+      "claimedOn": null,
+      "holder": null,
+      "id": "cc-jury-challenges-replacement",
+      "landedOn": null,
+      "notes": "Split from cc-jury-trials per Steward's decision on claim issue #1510. This partition retains #1510 and predecessor #975.",
+      "scope": "Part XX: ss. 636 to 644, including 642.1 and the grouped 636 and 637 repeal marker. Split from cc-jury-trials per Steward's decision on claim issue #1510.",
+      "status": "unclaimed",
+      "title": "Jury challenges and replacement",
+      "updated": "2026-12-17",
+      "verifications": [],
+      "dependsOn": [
+        "pilot-cc"
+      ]
+    },
+    {
+      "act": "Criminal Code (C-46)",
+      "claimIssue": null,
+      "claimedOn": null,
+      "holder": null,
+      "id": "cc-jury-trial-continuity-publication",
+      "landedOn": null,
+      "notes": "Split from cc-jury-trials per Steward's decision on claim issue #1510. This partition retains #1510 and predecessor #975.",
+      "scope": "Part XX: ss. 645 to 649. Split from cc-jury-trials per Steward's decision on claim issue #1510.",
+      "status": "unclaimed",
+      "title": "Jury trial continuity and publication",
+      "updated": "2026-12-17",
+      "verifications": [],
+      "dependsOn": [
+        "pilot-cc"
+      ]
+    },
+    {
+      "act": "Criminal Code (C-46)",
+      "claimIssue": null,
+      "claimedOn": null,
+      "holder": null,
+      "id": "cc-jury-trial-participation-procedure",
+      "landedOn": null,
+      "notes": "Split from cc-jury-trials per Steward's decision on claim issue #1510. This partition retains #1510 and predecessor #975.",
+      "scope": "Part XX: ss. 650 to 654, including 650.01, 650.02, 650.1, 652.1 and 653.1. Split from cc-jury-trials per Steward's decision on claim issue #1510.",
+      "status": "unclaimed",
+      "title": "Jury trial participation and procedure",
+      "updated": "2026-12-17",
+      "verifications": [],
+      "dependsOn": [
+        "pilot-cc"
+      ]
+    },
+    {
+      "act": "Criminal Code (C-46)",
+      "claimIssue": null,
+      "claimedOn": null,
+      "holder": null,
+      "id": "cc-jury-trial-evidence",
+      "landedOn": null,
+      "notes": "Split from cc-jury-trials per Steward's decision on claim issue #1510. This partition retains #1510 and predecessor #975.",
+      "scope": "Part XX: ss. 655 to 659, including 657.1 to 657.4. Split from cc-jury-trials per Steward's decision on claim issue #1510.",
+      "status": "unclaimed",
+      "title": "Jury trial evidence",
+      "updated": "2026-12-17",
+      "verifications": [],
+      "dependsOn": [
+        "pilot-cc"
+      ]
+    },
+    {
+      "act": "Criminal Code (C-46)",
+      "claimIssue": null,
+      "claimedOn": null,
+      "holder": null,
+      "id": "cc-jury-verdicts",
+      "landedOn": null,
+      "notes": "Split from cc-jury-trials per Steward's decision on claim issue #1510. This partition retains #1510 and predecessor #975.",
+      "scope": "Part XX: ss. 660 to 663. Split from cc-jury-trials per Steward's decision on claim issue #1510.",
+      "status": "unclaimed",
+      "title": "Jury trial verdicts",
+      "updated": "2026-12-17",
+      "verifications": [],
+      "dependsOn": [
+        "pilot-cc"
+      ]
+    },
+    {
+      "act": "Criminal Code (C-46)",
+      "claimIssue": null,
+      "claimedOn": null,
+      "holder": null,
+      "id": "cc-jury-prior-convictions-jurisdiction",
+      "landedOn": null,
+      "notes": "Split from cc-jury-trials per Steward's decision on claim issue #1510. This partition retains #1510 and predecessor #975.",
+      "scope": "Part XX: ss. 664 to standalone s. 672, including 669.1 to 669.3 and the 665 and grouped 668 and 669 repeal markers. Split from cc-jury-trials per Steward's decision on claim issue #1510.",
+      "status": "unclaimed",
+      "title": "Jury prior convictions and jurisdiction",
+      "updated": "2026-12-17",
       "verifications": [],
       "dependsOn": [
         "pilot-cc"
