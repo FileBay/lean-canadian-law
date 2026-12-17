@@ -144,6 +144,7 @@ import CaLaw.Rules.HateConversionTherapy
 import CaLaw.Rules.CcMischiefGeneral
 import CaLaw.Rules.CcPartXiProtectedPremisesRecording
 import CaLaw.Rules.CcMaritimePropertyBoundaries
+import CaLaw.Rules.CcAnimalOffencesOrders
 import CaLaw.Rules.CppSurvivorDeathPayment
 import CaLaw.Rules.CppSurvivorDeathAmounts
 import CaLaw.Rules.CppSurvivorDeathAmountsProperties
