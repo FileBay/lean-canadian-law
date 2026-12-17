@@ -479,5 +479,16 @@
     },
     "evaluator": "CaLaw.Labour.covered",
     "correspondence": "CaLaw.Labour.covered_iff"
+  },
+  "calaw-cc-19-ignorance": {
+    "bundle": "interp-cc-19-ignorance-v1",
+    "sha256": "27ed7c4ddee51427d83614f8eca807defd02706aba753da43a0883f0f0fe6740",
+    "input_context": [
+      "The input already records whether the person committed the offence.",
+      "Each request concerns one proposed ground of excuse."
+    ],
+    "original_domain": {},
+    "evaluator": "CaLaw.Semantics.CriminalPilot.blocksExcuse",
+    "correspondence": "CaLaw.Semantics.CriminalPilot.correct"
   }
 }
