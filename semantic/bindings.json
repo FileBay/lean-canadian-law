@@ -2191,6 +2191,371 @@
   },
   {
     "protocol": "semantica-binding/1",
+    "semantic_id": "calaw-oas-7-1-basic-amount",
+    "project_id": "lean-canadian-law",
+    "project_revision": "calaw-semantics-v2",
+    "lean_module": "CaLaw.Semantics.Bindings",
+    "declaration": "CaLaw.Semantics.Bindings.BasicAmount.evaluate",
+    "sources": [
+      {
+        "source_id": "laws-lois-xml:O-9:7(1)",
+        "revision": "855cdfc",
+        "sha256": "c6a71ea9768600d644aa6bb6b46cfe18b9034617be1178d0a3ff94f9a17f85ef",
+        "language": "en"
+      },
+      {
+        "source_id": "laws-lois-xml:O-9:7(1)",
+        "revision": "855cdfc",
+        "sha256": "4d7b48003176524636b39d8f66b528c4b85012f90ae864a9684194b2fccb0d2d",
+        "language": "fr"
+      }
+    ],
+    "interpretation_bundle_id": "interp-oas-7-1-basic-amount-v1",
+    "reference_representation": "(273.80, quarterStart = 1985-01-01)",
+    "variable_mapping": {
+      "day the payment quarter commences": "quarterStart"
+    },
+    "domain": {},
+    "assumptions": [],
+    "adapter_id": "calaw-amount-expr-adapter",
+    "adapter": {
+      "adapter_id": "calaw-amount-expr-adapter",
+      "target_declaration": "CaLaw.Semantics.Bindings.BasicAmount.evaluate",
+      "encode_declaration": "CaLaw.Semantics.Bindings.BasicAmount.reference",
+      "preserves": [
+        "The stated amount of 273 dollars and 80 cents as an exact fraction, paired with whether the payment quarter is the one commencing on January 1, 1985."
+      ],
+      "omits": [
+        "Quarterly adjustment under subsections 7(2) to (4)",
+        "Assignment of a month to a payment quarter"
+      ],
+      "restriction": "quarterStart supplied as a YYYYMMDD number.",
+      "binder": "x : CaLaw.Semantics.Bindings.BasicAmount.Input",
+      "preserved_proposition": "CaLaw.Semantics.Bindings.BasicAmount.evaluate x = CaLaw.Semantics.Bindings.BasicAmount.reference x",
+      "proof_theorem": "CaLaw.Semantics.Bindings.BasicAmount.correct"
+    },
+    "route": "B",
+    "dependencies": [],
+    "expected_scope": "Section 7(1): the stated basic amount of 273.80 dollars and its restriction to the payment quarter commencing on January 1, 1985. Not the amount for any later quarter."
+  },
+  {
+    "protocol": "semantica-binding/1",
+    "semantic_id": "calaw-oas-7-5-age-75-increase",
+    "project_id": "lean-canadian-law",
+    "project_revision": "calaw-semantics-v2",
+    "lean_module": "CaLaw.Semantics.Bindings",
+    "declaration": "CaLaw.Semantics.Bindings.Age75Full.evaluate",
+    "sources": [
+      {
+        "source_id": "laws-lois-xml:O-9:7(5)",
+        "revision": "855cdfc",
+        "sha256": "4c1fefce921c07909d2403fe620ec1f687643a98568dfefabd98c2ae82df4943",
+        "language": "en"
+      },
+      {
+        "source_id": "laws-lois-xml:O-9:7(5)",
+        "revision": "855cdfc",
+        "sha256": "5fefac7988d2bfe4ff3ae1304919c1ba93a6e0db81262dd8444e2a3794af5c28",
+        "language": "fr"
+      }
+    ],
+    "interpretation_bundle_id": "interp-oas-7-5-age-75-increase-v1",
+    "reference_representation": "(base + 10/100 * base, quarterStart >= 2022-07-01 and month > attained75)",
+    "variable_mapping": {
+      "full monthly pension calculated under subsections 7(1) to (4)": "base",
+      "day the payment quarter commences, YYYYMMDD": "timing.quarterStart",
+      "month the amount is for, YYYYMM": "timing.month",
+      "month the person attains 75, YYYYMM, at least 190001": "timing.attained75"
+    },
+    "domain": {},
+    "assumptions": [],
+    "adapter_id": "calaw-amount-expr-adapter",
+    "adapter": {
+      "adapter_id": "calaw-amount-expr-adapter",
+      "target_declaration": "CaLaw.Semantics.Bindings.Age75Full.evaluate",
+      "encode_declaration": "CaLaw.Semantics.Bindings.Age75Full.reference",
+      "preserves": [
+        "The increased amount as base plus ten hundredths of base, paired with whether the month falls in the period the subsection describes."
+      ],
+      "omits": [
+        "Determination of the base amount under subsections 7(1) to (4)",
+        "Determination of the month of attaining 75 and of the payment quarter",
+        "Rounding of the monthly amount to cents"
+      ],
+      "restriction": "base supplied with a positive denominator. Dates supplied as YYYYMMDD and YYYYMM numbers, with the month of attaining 75 at least 190001.",
+      "binder": "x : CaLaw.Semantics.Bindings.Age75Full.Input",
+      "preserved_proposition": "CaLaw.Semantics.Bindings.Age75Full.evaluate x = CaLaw.Semantics.Bindings.Age75Full.reference x",
+      "proof_theorem": "CaLaw.Semantics.Bindings.Age75Full.correct"
+    },
+    "route": "B",
+    "dependencies": [],
+    "expected_scope": "Section 7(5): the 10% increase of the supplied full monthly pension and the period in which it applies, on supplied dates. Not the calculation of the base amount or of the dates."
+  },
+  {
+    "protocol": "semantica-binding/1",
+    "semantic_id": "calaw-oas-7.1-1-deferred-full",
+    "project_id": "lean-canadian-law",
+    "project_revision": "calaw-semantics-v2",
+    "lean_module": "CaLaw.Semantics.Bindings",
+    "declaration": "CaLaw.Semantics.Bindings.DeferredFull.evaluate",
+    "sources": [
+      {
+        "source_id": "laws-lois-xml:O-9:7.1(1)",
+        "revision": "855cdfc",
+        "sha256": "c95937848fd039be82c46ecfe2cef660835573fc263b38ce67962d0e0dd43b03",
+        "language": "en"
+      },
+      {
+        "source_id": "laws-lois-xml:O-9:7.1(1)",
+        "revision": "855cdfc",
+        "sha256": "4e55c00a54a71c7cae67ba20ffc46d2639975b143df3aa3f024171cdfc68e914",
+        "language": "fr"
+      }
+    ],
+    "interpretation_bundle_id": "interp-oas-7.1-1-deferred-full-v1",
+    "reference_representation": "base + months * (6/1000 * base)",
+    "variable_mapping": {
+      "full monthly pension calculated under subsections 7(1) to (4)": "base",
+      "counted months of deferral": "months"
+    },
+    "domain": {},
+    "assumptions": [],
+    "adapter_id": "calaw-amount-expr-adapter",
+    "adapter": {
+      "adapter_id": "calaw-amount-expr-adapter",
+      "target_declaration": "CaLaw.Semantics.Bindings.DeferredFull.evaluate",
+      "encode_declaration": "CaLaw.Semantics.Bindings.DeferredFull.reference",
+      "preserves": [
+        "The deferred amount as base plus months times six thousandths of base, equal field by field to the evaluator's output."
+      ],
+      "omits": [
+        "Counting of months, including the subsection 7.1(4) limits",
+        "Qualification and approval dates",
+        "Determination of the base amount",
+        "Rounding of the monthly amount to cents"
+      ],
+      "restriction": "base supplied with a positive denominator. months supplied as a natural number.",
+      "binder": "x : CaLaw.Semantics.Bindings.DeferredFull.Input",
+      "preserved_proposition": "CaLaw.Semantics.Bindings.DeferredFull.evaluate x = CaLaw.Semantics.Bindings.DeferredFull.reference x",
+      "proof_theorem": "CaLaw.Semantics.Bindings.DeferredFull.correct"
+    },
+    "route": "B",
+    "dependencies": [],
+    "expected_scope": "Section 7.1(1) arithmetic only: the supplied full monthly pension increased by 0.6% of itself for each supplied counted month. Not the counting of months under subsection 7.1(4) and not qualification."
+  },
+  {
+    "protocol": "semantica-binding/1",
+    "semantic_id": "calaw-oas-7.1-2-deferred-partial",
+    "project_id": "lean-canadian-law",
+    "project_revision": "calaw-semantics-v2",
+    "lean_module": "CaLaw.Semantics.Bindings",
+    "declaration": "CaLaw.Semantics.Bindings.DeferredPartial.evaluate",
+    "sources": [
+      {
+        "source_id": "laws-lois-xml:O-9:7.1(2)",
+        "revision": "855cdfc",
+        "sha256": "ee69a86ae37f345ace192df797277d5b3402b8aff76947329a848facbf9e9ec8",
+        "language": "en"
+      },
+      {
+        "source_id": "laws-lois-xml:O-9:7.1(2)",
+        "revision": "855cdfc",
+        "sha256": "0f4d4562db71914e4616bfa92ba1dbc57aa56145a4e27841b6702b455e6f7a21",
+        "language": "fr"
+      }
+    ],
+    "interpretation_bundle_id": "interp-oas-7.1-2-deferred-partial-v1",
+    "reference_representation": "partialAtQualification + months * (6/1000 * partialAtQualification)",
+    "variable_mapping": {
+      "partial monthly pension calculated under subsection 3(3) at qualification": "partialAtQualification",
+      "counted months of deferral": "months"
+    },
+    "domain": {},
+    "assumptions": [],
+    "adapter_id": "calaw-amount-expr-adapter",
+    "adapter": {
+      "adapter_id": "calaw-amount-expr-adapter",
+      "target_declaration": "CaLaw.Semantics.Bindings.DeferredPartial.evaluate",
+      "encode_declaration": "CaLaw.Semantics.Bindings.DeferredPartial.reference",
+      "preserves": [
+        "The deferred amount as the partial pension at qualification plus months times six thousandths of it, equal field by field to the evaluator's output."
+      ],
+      "omits": [
+        "Counting of months, including the subsection 7.1(4) limits",
+        "Qualification and approval dates",
+        "Calculation of the partial pension at qualification",
+        "Rounding of the monthly amount to cents"
+      ],
+      "restriction": "partialAtQualification supplied with a positive denominator. months supplied as a natural number.",
+      "binder": "x : CaLaw.Semantics.Bindings.DeferredPartial.Input",
+      "preserved_proposition": "CaLaw.Semantics.Bindings.DeferredPartial.evaluate x = CaLaw.Semantics.Bindings.DeferredPartial.reference x",
+      "proof_theorem": "CaLaw.Semantics.Bindings.DeferredPartial.correct"
+    },
+    "route": "B",
+    "dependencies": [],
+    "expected_scope": "Section 7.1(2) arithmetic only: the supplied partial monthly pension at qualification increased by 0.6% of itself for each supplied counted month. Not the counting of months under subsection 7.1(4) and not the subsection 3(3) calculation."
+  },
+  {
+    "protocol": "semantica-binding/1",
+    "semantic_id": "calaw-oas-7.1-3-greatest-amount",
+    "project_id": "lean-canadian-law",
+    "project_revision": "calaw-semantics-v2",
+    "lean_module": "CaLaw.Semantics.Bindings",
+    "declaration": "CaLaw.Semantics.Bindings.Greatest.evaluate",
+    "sources": [
+      {
+        "source_id": "laws-lois-xml:O-9:7.1(3)",
+        "revision": "855cdfc",
+        "sha256": "d1fb3c1d663425940ad8fcde933a420f37568b0b932a33be3439816afba8403d",
+        "language": "en"
+      },
+      {
+        "source_id": "laws-lois-xml:O-9:7.1(3)",
+        "revision": "855cdfc",
+        "sha256": "89fcbff9311aaaffa42c7c05688ef5bd6d56e966f6e043daab767d6d9aeb9cb7",
+        "language": "fr"
+      }
+    ],
+    "interpretation_bundle_id": "interp-oas-7.1-3-greatest-amount-v1",
+    "reference_representation": "(greatest of the listed amounts, not decidesOtherwise)",
+    "variable_mapping": {
+      "full monthly pension as increased under subsection (1), when the person is qualified for a full pension": "deferredFull",
+      "partial monthly pension as increased under subsection (2)": "deferredPartial",
+      "partial monthly pension calculated under subsection 3(3) at approval": "approvalPartial",
+      "the person decides otherwise": "decidesOtherwise"
+    },
+    "domain": {},
+    "assumptions": [],
+    "adapter_id": "calaw-amount-expr-adapter",
+    "adapter": {
+      "adapter_id": "calaw-amount-expr-adapter",
+      "target_declaration": "CaLaw.Semantics.Bindings.Greatest.evaluate",
+      "encode_declaration": "CaLaw.Semantics.Bindings.Greatest.reference",
+      "preserves": [
+        "The greatest of the listed amounts, with paragraph (a) on the list only when supplied, paired with whether the duty applies given the person's election."
+      ],
+      "omits": [
+        "Calculation of each listed amount",
+        "The outcome when the person decides otherwise",
+        "Amounts for a person never qualified for a partial pension"
+      ],
+      "restriction": "Amounts supplied with positive denominators and non-negative numerators. The generated rule receives zero in place of an absent paragraph (a), which matches the text only for non-negative amounts.",
+      "binder": "x : CaLaw.Semantics.Bindings.Greatest.Input",
+      "preserved_proposition": "CaLaw.Semantics.Bindings.Greatest.evaluate x = CaLaw.Semantics.Bindings.Greatest.reference x",
+      "proof_theorem": "CaLaw.Semantics.Bindings.Greatest.correct"
+    },
+    "route": "B",
+    "dependencies": [],
+    "expected_scope": "Section 7.1(3): selection of the greatest of the supplied listed amounts, with paragraph (a) optional, and the election gate. Not the calculation of the listed amounts."
+  },
+  {
+    "protocol": "semantica-binding/1",
+    "semantic_id": "calaw-oas-7.1-5-age-75-deferred-full",
+    "project_id": "lean-canadian-law",
+    "project_revision": "calaw-semantics-v2",
+    "lean_module": "CaLaw.Semantics.Bindings",
+    "declaration": "CaLaw.Semantics.Bindings.Age75DeferredFull.evaluate",
+    "sources": [
+      {
+        "source_id": "laws-lois-xml:O-9:7.1(5)",
+        "revision": "855cdfc",
+        "sha256": "48472c0f9afad5b71141c902f5605e207ae6d8316ddc6ade839279f642df319a",
+        "language": "en"
+      },
+      {
+        "source_id": "laws-lois-xml:O-9:7.1(5)",
+        "revision": "855cdfc",
+        "sha256": "eea08954443e5b94f543438ccdb171d5f33bc72e9e3d573375b6f2319fa677c2",
+        "language": "fr"
+      }
+    ],
+    "interpretation_bundle_id": "interp-oas-7.1-5-age-75-deferred-full-v1",
+    "reference_representation": "(deferredFull + 10/100 * deferredFull, quarterStart >= 2022-07-01 and month > attained75)",
+    "variable_mapping": {
+      "full monthly pension as increased under subsection 7.1(1)": "deferredFull",
+      "day the payment quarter commences, YYYYMMDD": "timing.quarterStart",
+      "month the amount is for, YYYYMM": "timing.month",
+      "month the person attains 75, YYYYMM, at least 190001": "timing.attained75"
+    },
+    "domain": {},
+    "assumptions": [],
+    "adapter_id": "calaw-amount-expr-adapter",
+    "adapter": {
+      "adapter_id": "calaw-amount-expr-adapter",
+      "target_declaration": "CaLaw.Semantics.Bindings.Age75DeferredFull.evaluate",
+      "encode_declaration": "CaLaw.Semantics.Bindings.Age75DeferredFull.reference",
+      "preserves": [
+        "The increased amount as the deferred full pension plus ten hundredths of it, paired with whether the month falls in the period the subsection describes."
+      ],
+      "omits": [
+        "Calculation of the deferred full pension under subsection 7.1(1)",
+        "Determination of the month of attaining 75 and of the payment quarter",
+        "Rounding of the monthly amount to cents"
+      ],
+      "restriction": "deferredFull supplied with a positive denominator. Dates supplied as YYYYMMDD and YYYYMM numbers, with the month of attaining 75 at least 190001.",
+      "binder": "x : CaLaw.Semantics.Bindings.Age75DeferredFull.Input",
+      "preserved_proposition": "CaLaw.Semantics.Bindings.Age75DeferredFull.evaluate x = CaLaw.Semantics.Bindings.Age75DeferredFull.reference x",
+      "proof_theorem": "CaLaw.Semantics.Bindings.Age75DeferredFull.correct"
+    },
+    "route": "B",
+    "dependencies": [],
+    "expected_scope": "Section 7.1(5): the 10% increase of the supplied deferred full monthly pension and the period in which it applies, on supplied dates. Not the subsection 7.1(1) calculation or the dates."
+  },
+  {
+    "protocol": "semantica-binding/1",
+    "semantic_id": "calaw-oas-7.1-6-age-75-deferred-partial",
+    "project_id": "lean-canadian-law",
+    "project_revision": "calaw-semantics-v2",
+    "lean_module": "CaLaw.Semantics.Bindings",
+    "declaration": "CaLaw.Semantics.Bindings.Age75DeferredPartial.evaluate",
+    "sources": [
+      {
+        "source_id": "laws-lois-xml:O-9:7.1(6)",
+        "revision": "855cdfc",
+        "sha256": "b5b75f752a1efe03d4194a7fd4e5956712717c594215d6a4d176c82b6220579c",
+        "language": "en"
+      },
+      {
+        "source_id": "laws-lois-xml:O-9:7.1(6)",
+        "revision": "855cdfc",
+        "sha256": "332685d693a41438eb023655cbc1f3ab7f377fc91aa42e52ba26adc2c1dd6857",
+        "language": "fr"
+      }
+    ],
+    "interpretation_bundle_id": "interp-oas-7.1-6-age-75-deferred-partial-v1",
+    "reference_representation": "(deferredPartial + 10/100 * deferredPartial, quarterStart >= 2022-07-01 and month > attained75)",
+    "variable_mapping": {
+      "partial monthly pension as increased under subsection 7.1(2)": "deferredPartial",
+      "day the payment quarter commences, YYYYMMDD": "timing.quarterStart",
+      "month the amount is for, YYYYMM": "timing.month",
+      "month the person attains 75, YYYYMM, at least 190001": "timing.attained75"
+    },
+    "domain": {},
+    "assumptions": [],
+    "adapter_id": "calaw-amount-expr-adapter",
+    "adapter": {
+      "adapter_id": "calaw-amount-expr-adapter",
+      "target_declaration": "CaLaw.Semantics.Bindings.Age75DeferredPartial.evaluate",
+      "encode_declaration": "CaLaw.Semantics.Bindings.Age75DeferredPartial.reference",
+      "preserves": [
+        "The increased amount as the deferred partial pension plus ten hundredths of it, paired with whether the month falls in the period the subsection describes."
+      ],
+      "omits": [
+        "Calculation of the deferred partial pension under subsection 7.1(2)",
+        "Determination of the month of attaining 75 and of the payment quarter",
+        "Rounding of the monthly amount to cents"
+      ],
+      "restriction": "deferredPartial supplied with a positive denominator. Dates supplied as YYYYMMDD and YYYYMM numbers, with the month of attaining 75 at least 190001.",
+      "binder": "x : CaLaw.Semantics.Bindings.Age75DeferredPartial.Input",
+      "preserved_proposition": "CaLaw.Semantics.Bindings.Age75DeferredPartial.evaluate x = CaLaw.Semantics.Bindings.Age75DeferredPartial.reference x",
+      "proof_theorem": "CaLaw.Semantics.Bindings.Age75DeferredPartial.correct"
+    },
+    "route": "B",
+    "dependencies": [],
+    "expected_scope": "Section 7.1(6): the 10% increase of the supplied deferred partial monthly pension and the period in which it applies, on supplied dates. Not the subsection 7.1(2) calculation or the dates."
+  },
+  {
+    "protocol": "semantica-binding/1",
     "semantic_id": "calaw-cc-774-part-scope",
     "project_id": "lean-canadian-law",
     "project_revision": "calaw-semantics-v2",
