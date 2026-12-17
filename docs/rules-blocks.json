@@ -3667,21 +3667,47 @@
     },
     {
       "act": "Criminal Code (C-46)",
-      "claimIssue": null,
-      "claimedOn": null,
-      "holder": null,
+      "claimIssue": 1410,
+      "claimedOn": "2026-12-16",
+      "holder": "richardsondx",
       "id": "cc-mental-disorder-report-privilege",
       "landedOn": null,
-      "notes": "Unclaimed remainder child. Split approved by Steward on retained parent claim #1404 (preceding procedure and sentencing split #975).",
+      "notes": "14 rules covering both operative Body sections. Four assessment-report rules, a protected-statement definition and consent bar, and a chapeau governing seven permissible purposes. Two override edges, 40 definition links, 30 prose conditions, two combination theorems and seven Lean golden checks. Pinned wording begins 2005-06-30 for s. 672.2 and 2014-07-11 for s. 672.21. Section 672.51(3) and the s. 2 counsel definition are named external dependencies. Accounting reports zero unaccounted items. Independent blind same-family Steward review initially passed 92/98 fields. All six field findings were corrected and the final reread passed 98/98, all 14 rules and nine sealed cases. Statement hash: stmt-1ef89170, from retained split claim #1404, filed in issue #1410. Public child brief returned HTTP 404. Computed child hash: stmt-a3196a3b.",
       "scope": "Part XX.1, ss. 672.2 to 672.21. Split approved by Steward on claim issue #1404",
-      "status": "unclaimed",
+      "status": "done",
       "title": "Assessment reports and protected statements",
       "updated": "2026-12-16",
-      "verifications": [],
+      "verifications": [
+        {
+          "layer": "second-reading",
+          "who": "Separate blind Steward reviewer, OpenAI Codex GPT-6 family, same family as drafter",
+          "date": "2026-12-16",
+          "sourceVersion": "855cdfc65207a6906c414e09a77d7f93267c5356",
+          "scope": "14 rules across 98 statutory fields, bilingual C-46 ss. 672.2 and 672.21 operative Body, point-in-time 2026-07-18",
+          "found": "92/98 initial fields passed. Six flagged fields corrected and reread. Final 98/98, all 14 rules and all nine sealed cases pass. No accounting flags.",
+          "artifact": "verifications/cc-mental-disorder-report-privilege/steward-second-reading-final.md",
+          "artifactSha256": "2bae5da84ac184e00526feb4aa13f9c1567b6b59ec8f50fd4261eb1a8a4e3b29",
+          "notChecked": [
+            "Case law or jurisdictional practice",
+            "Historical or later operative versions outside the stated source coverage",
+            "Individual consent, medical facts or competency determinations",
+            "Cases turning on differences in the English and French context or recipient wording in section 672.21(1)",
+            "General admissibility and other Part XX.1 sections beyond the linked dependency context"
+          ],
+          "statementHash": "stmt-1ef89170",
+          "clearsJudgementQueue": false
+        }
+      ],
       "dependsOn": [
         "pilot-cc",
-        "cc-mental-disorder-definitions"
-      ]
+        "cc-mental-disorder-definitions",
+        "cc-appeals-supreme-court"
+      ],
+      "date": "2026-12-16",
+      "sourceVersion": "Justice Canada laws-lois-xml 855cdfc65207a6906c414e09a77d7f93267c5356, C-46 EN/FR, point-in-time 2026-07-18, XML current-date 2026-07-21",
+      "comparators": "not-applicable",
+      "boundary": "not-applicable",
+      "properties": "not-applicable"
     },
     {
       "act": "Criminal Code (C-46)",
