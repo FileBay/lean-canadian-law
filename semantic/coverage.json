@@ -2,7 +2,7 @@
   "schema": "calaw-semantic-coverage/2",
   "snapshot": "855cdfc65207a6906c414e09a77d7f93267c5356",
   "totals": {
-    "encoded": 8884,
+    "encoded": 8989,
     "verified": 310,
     "bindings": 312
   },
@@ -30,7 +30,7 @@
       "verified": 0
     },
     "Criminal Code (C-46)": {
-      "encoded": 2578,
+      "encoded": 2683,
       "verified": 165
     },
     "Employment Insurance Act (E-5.6)": {
@@ -237,6 +237,12 @@
     },
     {
       "act": "Criminal Code (C-46)",
+      "block": "cc-custody-sentence-calculation",
+      "encoded": 26,
+      "verified": 0
+    },
+    {
+      "act": "Criminal Code (C-46)",
       "block": "cc-defamatory-libel",
       "encoded": 35,
       "verified": 0
@@ -294,6 +300,12 @@
       "block": "cc-homicide-causation",
       "encoded": 19,
       "verified": 19
+    },
+    {
+      "act": "Criminal Code (C-46)",
+      "block": "cc-jury-indictment-preferral",
+      "encoded": 36,
+      "verified": 0
     },
     {
       "act": "Criminal Code (C-46)",
@@ -425,6 +437,12 @@
       "act": "Criminal Code (C-46)",
       "block": "cc-parole-ineligibility-review-application",
       "encoded": 34,
+      "verified": 0
+    },
+    {
+      "act": "Criminal Code (C-46)",
+      "block": "cc-parole-ineligibility-review-hearing",
+      "encoded": 18,
       "verified": 0
     },
     {
@@ -563,6 +581,12 @@
       "act": "Criminal Code (C-46)",
       "block": "cc-special-theft-rules",
       "encoded": 21,
+      "verified": 0
+    },
+    {
+      "act": "Criminal Code (C-46)",
+      "block": "cc-summary-conviction-commencement",
+      "encoded": 25,
       "verified": 0
     },
     {

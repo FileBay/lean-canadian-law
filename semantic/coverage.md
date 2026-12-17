@@ -1,6 +1,6 @@
 # Federal semantic coverage
 
-**310 of 8,884 encoded rules** have a proof at the stated scope across 312 verified bindings. Each block and rule ID counts once. Shared definitions in different modules count separately. Findings alone add no rule.
+**310 of 8,989 encoded rules** have a proof at the stated scope across 312 verified bindings. Each block and rule ID counts once. Shared definitions in different modules count separately. Findings alone add no rule.
 
 Some rules are encoded in **10 of 973 Acts** and **1 of 4,901 regulations**. Each instrument counts once across languages. Presence does not imply complete encoding. PCMLTFR blocks appear under the parent Act and include SOR/2002-184.
 
@@ -14,7 +14,7 @@ Some rules are encoded in **10 of 973 Acts** and **1 of 4,901 regulations**. Eac
 | Canada Labour Code (L-2) | 4 | 4 |
 | Canada Pension Plan (C-8) | 0 | 582 |
 | Canada Student Financial Assistance Act (S-22.7) | 0 | 161 |
-| Criminal Code (C-46) | 165 | 2578 |
+| Criminal Code (C-46) | 165 | 2683 |
 | Employment Insurance Act (E-5.6) | 0 | 693 |
 | Excise Tax Act (E-15) | 0 | 1599 |
 | Income Tax Act (I-3.3) | 93 | 1966 |
@@ -55,6 +55,7 @@ Some rules are encoded in **10 of 973 Acts** and **1 of 4,901 regulations**. Eac
 | cc-conditional-sentence-supervision-breach | 0 | 41 |
 | cc-conjugal-marriage | 0 | 23 |
 | cc-custody-administration | 0 | 32 |
+| cc-custody-sentence-calculation | 0 | 26 |
 | cc-defamatory-libel | 0 | 35 |
 | cc-duties-negligence | 0 | 22 |
 | cc-extraordinary-remedies-entry | 0 | 6 |
@@ -65,6 +66,7 @@ Some rules are encoded in **10 of 973 Acts** and **1 of 4,901 regulations**. Eac
 | cc-foundations-general | 43 | 43 |
 | cc-hate-conversion-therapy | 0 | 61 |
 | cc-homicide-causation | 19 | 19 |
+| cc-jury-indictment-preferral | 0 | 36 |
 | cc-kidnapping-trafficking-abduction | 0 | 40 |
 | cc-maid-suicide-organs | 0 | 70 |
 | cc-maritime-property-boundaries | 0 | 24 |
@@ -87,6 +89,7 @@ Some rules are encoded in **10 of 973 Acts** and **1 of 4,901 regulations**. Eac
 | cc-mischief-general | 0 | 44 |
 | cc-murder-manslaughter | 0 | 39 |
 | cc-parole-ineligibility-review-application | 0 | 34 |
+| cc-parole-ineligibility-review-hearing | 0 | 18 |
 | cc-part-xi-protected-premises-recording | 0 | 23 |
 | cc-parties-defences | 22 | 22 |
 | cc-recognizances-default-enforcement | 0 | 23 |
@@ -110,6 +113,7 @@ Some rules are encoded in **10 of 973 Acts** and **1 of 4,901 regulations**. Eac
 | cc-sexual-commodification | 0 | 24 |
 | cc-sexual-offences | 0 | 30 |
 | cc-special-theft-rules | 0 | 21 |
+| cc-summary-conviction-commencement | 0 | 25 |
 | cc-theft-devices-misappropriation | 0 | 60 |
 | cc-theft-robbery | 0 | 43 |
 | cc-undertakings-continuity | 0 | 40 |
