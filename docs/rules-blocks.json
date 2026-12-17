@@ -1313,7 +1313,7 @@
       "comparators": "run-with-findings",
       "boundary": "suite-passing",
       "properties": "limits-recorded",
-      "propertiesNote": "Proved over the full input range in CaLaw/Rules/SredCreditsProperties.lean: the investment tax credit, pool, super-allowance benefit amount and refundable credit floors, plus the s. 37(6.1) nested-excess floor and the s. 127(6) cap floor; the ss. 37(1), 37(1.5), 127(5), 127(13), 127(27), 127(29), 127(34) and 127.1(1) caps; the s. 127(10.1) addition bound against 20% of the pool less the super-allowance amounts; the grind bounds and antitonicity of both expenditure limits and the qualifying income limit; with no transfer out and nonnegative A + B, the pool equals A + B; and the s. 37(9.1) cap's monotonicity in days.\nLimit recorded: the zero-transfer pool identity requires nonnegative A + B; it does not claim equality for signed inputs. The s. 127(10.1) bound is a comparison with the algebraic difference and makes no claim that the addition is nonnegative for signed inputs. The 35 percent enhanced-rate identity is not proved over the full range (the lemma kit lacks an amountEq congruence for amountMin under two-sided order equality and distributivity of amountMul over amountAdd on a common factor); the slice's golden case fp1_total_is_35_percent is the point evidence."
+      "propertiesNote": "Proved over the full input range in CaLaw/Rules/SredCreditsProperties.lean: the investment tax credit, pool, super-allowance benefit amount and refundable credit floors, plus the s. 37(6.1) nested-excess floor and the s. 127(6) cap floor; the ss. 37(1), 37(1.5), 127(5), 127(13), 127(27), 127(29), 127(34) and 127.1(1) caps; the s. 127(10.1) addition bound against 20% of the zero-floored pool excess; the grind bounds and antitonicity of both expenditure limits and the qualifying income limit; with no transfer out and nonnegative A + B, the pool equals A + B; and the s. 37(9.1) cap's monotonicity in days.\nLimit recorded: the zero-transfer pool identity requires nonnegative A + B; it does not claim equality for signed inputs. The s. 127(10.1) bound uses the zero-floored pool excess under sections 127(10.1) and 257. The 35 percent enhanced-rate identity is not proved over the full range (the lemma kit lacks an amountEq congruence for amountMin under two-sided order equality and distributivity of amountMul over amountAdd on a common factor); the slice's golden case fp1_total_is_35_percent is the point evidence."
     },
     {
       "act": "Income Tax Act (I-3.3)",
@@ -1530,6 +1530,22 @@
             "CRA administrative guidance",
             "Provisions outside the closure (e.g., ss. 163(2), 251, 251.1, 257, 110.6–110.62, Income Tax Regulations)",
             "Versions after the pinned consolidation date"
+          ]
+        },
+        {
+          "layer": "adversarial",
+          "who": "Layer 5 adversarial bilingual reviewer; independent Layer 6 adjudicator fallback, OpenAI Codex GPT-6 Luna (GPT-6.2 Sol unavailable)",
+          "date": "2026-12-16",
+          "sourceVersion": "Justice Canada laws-lois-xml commit 855cdfc65207a6906c414e09a77d7f93267c5356; Income Tax Act I-3.3 EN/FR, pit-date 2026-06-18, current-date 2026-10-29; repository source cbe820bfaf66c6c72da378eb8043cdff40a18610",
+          "scope": "All 62 rules screened against all 100 numbered error patterns; targeted quoted-evidence adjudication of two prior EN/FR escalations; not a fresh 496-field pass.",
+          "found": "ITA-56-4-1 s. 56(4.1)(c) actor and temporal divergence remains contestable on quoted evidence. ITA-74.5-6 s. 74.5(6)(b) any-property divergence not established by the excerpts; statement referent remains implicit/contestable. Mechanical checks clean except seven documented accounting flags.",
+          "artifact": "verifications/ita-anti-avoidance/openai-codex-gpt-6-luna-2026-12-16.json",
+          "notChecked": [
+            "Case law",
+            "CRA guidance and guidance divergence",
+            "Provisions outside the block closure",
+            "Versions after the pinned consolidation",
+            "Fresh eight-field verdict for every rule"
           ]
         }
       ],
@@ -3589,19 +3605,360 @@
     },
     {
       "act": "Criminal Code (C-46)",
+      "claimIssue": 1404,
+      "claimedOn": "2026-12-16",
+      "holder": "richardsondx",
+      "id": "cc-mental-disorder-definitions",
+      "landedOn": null,
+      "notes": "15 rules covering the one operative s. 672.1 Body record, 13 paired lexical definitions plus the English-only prescribed definition and an interpretive rule in subsection (2). One external deeming edge, 29 definition links, 17 prose conditions, one combination theorem and seven Lean golden checks. Exact English and French citation and lawful-deputy wording are preserved with the separate s. 2 scope and a reserve for unresolved difference-dependent cases. Pinned wording applies beginning 2014-07-11. Accounting reports 3 lexical/scope flags, all adjudicated in the author response. Separate blind same-family Steward review, 100/105 fields initially passed, five sustained/applied corrections, 105/105 final and all 15 rules passed. Evidence in verifications/cc-mental-disorder-definitions/. Remaining 16 children are separately registered unclaimed pursuant to the ruling on #1404. Statement hash: stmt-1ef89170, from retained split claim #1404.",
+      "scope": "Part XX.1, s. 672.1 only (definitions and interpretation). Split approved by Steward on claim issue #1404",
+      "status": "done",
+      "title": "Part XX.1: definitions and interpretation",
+      "updated": "2026-12-16",
+      "verifications": [
+        {
+          "layer": "second-reading",
+          "who": "Separate blind Steward reviewer, OpenAI Codex GPT-6 family, same family as drafter",
+          "date": "2026-12-16",
+          "sourceVersion": "855cdfc65207a6906c414e09a77d7f93267c5356",
+          "scope": "15 rules across 105 statutory fields, bilingual C-46 s. 672.1 operative Body, point-in-time 2026-07-18",
+          "found": "100/105 initial fields passed. Five fields sustained, corrected and reread. Final 105/105 and all 15 rules pass, including sealed pre-draft cases and accounting adjudication.",
+          "artifact": "verifications/cc-mental-disorder-definitions/steward-second-reading-final.md",
+          "artifactSha256": "f4a4603fba051596f015ea4d56b21ff67d9b67b22c779bd487bb86d21f7490e8",
+          "notChecked": [
+            "Case law or jurisdictional practice",
+            "Consolidations after the pinned source",
+            "Individual appointments, medical qualifications, hospital designations, diagnoses or federal prosecution facts",
+            "Cases turning on the precise effect of the French deputy wording or scope of the subsection 672.86(1) citation",
+            "Later Part XX.1 children beyond the linked dependency context"
+          ],
+          "statementHash": "stmt-1ef89170",
+          "clearsJudgementQueue": false
+        }
+      ],
+      "dependsOn": [
+        "pilot-cc",
+        "cc-foundations-general",
+        "cc-appeals-supreme-court"
+      ],
+      "date": "2026-12-16",
+      "sourceVersion": "Justice Canada laws-lois-xml 855cdfc65207a6906c414e09a77d7f93267c5356, C-46 EN/FR, point-in-time 2026-07-18, XML current-date 2026-07-21",
+      "comparators": "not-applicable",
+      "boundary": "not-applicable",
+      "properties": "not-applicable"
+    },
+    {
+      "act": "Criminal Code (C-46)",
       "claimIssue": null,
       "claimedOn": null,
       "holder": null,
-      "id": "cc-mental-disorder",
+      "id": "cc-mental-disorder-assessment-orders",
       "landedOn": null,
-      "notes": "Criminal Code phase. Sub-block of the split of cc-procedure-sentencing approved on claim issue #975.",
-      "scope": "Part XX.1, ss. 672.1 to 672.95 (mental disorder). Split from cc-procedure-sentencing per Steward's decision on claim issue #975",
+      "notes": "Unclaimed remainder child. Split approved by Steward on retained parent claim #1404 (preceding procedure and sentencing split #975).",
+      "scope": "Part XX.1, ss. 672.11 to 672.191, including 672.121 and 672.191. Split approved by Steward on claim issue #1404",
       "status": "unclaimed",
-      "title": "Mental disorder",
-      "updated": "2026-12-13",
+      "title": "Assessment orders",
+      "updated": "2026-12-16",
       "verifications": [],
       "dependsOn": [
-        "pilot-cc"
+        "pilot-cc",
+        "cc-mental-disorder-definitions"
+      ]
+    },
+    {
+      "act": "Criminal Code (C-46)",
+      "claimIssue": 1410,
+      "claimedOn": "2026-12-16",
+      "holder": "richardsondx",
+      "id": "cc-mental-disorder-report-privilege",
+      "landedOn": null,
+      "notes": "14 rules covering both operative Body sections. Four assessment-report rules, a protected-statement definition and consent bar, and a chapeau governing seven permissible purposes. Two override edges, 40 definition links, 30 prose conditions, two combination theorems and seven Lean golden checks. Pinned wording begins 2005-06-30 for s. 672.2 and 2014-07-11 for s. 672.21. Section 672.51(3) and the s. 2 counsel definition are named external dependencies. Accounting reports zero unaccounted items. Independent blind same-family Steward review initially passed 92/98 fields. All six field findings were corrected and the final reread passed 98/98, all 14 rules and nine sealed cases. Statement hash: stmt-1ef89170, from retained split claim #1404, filed in issue #1410. Public child brief returned HTTP 404. Computed child hash: stmt-a3196a3b.",
+      "scope": "Part XX.1, ss. 672.2 to 672.21. Split approved by Steward on claim issue #1404",
+      "status": "done",
+      "title": "Assessment reports and protected statements",
+      "updated": "2026-12-16",
+      "verifications": [
+        {
+          "layer": "second-reading",
+          "who": "Separate blind Steward reviewer, OpenAI Codex GPT-6 family, same family as drafter",
+          "date": "2026-12-16",
+          "sourceVersion": "855cdfc65207a6906c414e09a77d7f93267c5356",
+          "scope": "14 rules across 98 statutory fields, bilingual C-46 ss. 672.2 and 672.21 operative Body, point-in-time 2026-07-18",
+          "found": "92/98 initial fields passed. Six flagged fields corrected and reread. Final 98/98, all 14 rules and all nine sealed cases pass. No accounting flags.",
+          "artifact": "verifications/cc-mental-disorder-report-privilege/steward-second-reading-final.md",
+          "artifactSha256": "2bae5da84ac184e00526feb4aa13f9c1567b6b59ec8f50fd4261eb1a8a4e3b29",
+          "notChecked": [
+            "Case law or jurisdictional practice",
+            "Historical or later operative versions outside the stated source coverage",
+            "Individual consent, medical facts or competency determinations",
+            "Cases turning on differences in the English and French context or recipient wording in section 672.21(1)",
+            "General admissibility and other Part XX.1 sections beyond the linked dependency context"
+          ],
+          "statementHash": "stmt-1ef89170",
+          "clearsJudgementQueue": false
+        }
+      ],
+      "dependsOn": [
+        "pilot-cc",
+        "cc-mental-disorder-definitions",
+        "cc-appeals-supreme-court"
+      ],
+      "date": "2026-12-16",
+      "sourceVersion": "Justice Canada laws-lois-xml 855cdfc65207a6906c414e09a77d7f93267c5356, C-46 EN/FR, point-in-time 2026-07-18, XML current-date 2026-07-21",
+      "comparators": "not-applicable",
+      "boundary": "not-applicable",
+      "properties": "not-applicable"
+    },
+    {
+      "act": "Criminal Code (C-46)",
+      "claimIssue": null,
+      "claimedOn": null,
+      "holder": null,
+      "id": "cc-mental-disorder-fitness",
+      "landedOn": null,
+      "notes": "Unclaimed remainder child. Split approved by Steward on retained parent claim #1404 (preceding procedure and sentencing split #975).",
+      "scope": "Part XX.1, ss. 672.22 to 672.33. Split approved by Steward on claim issue #1404",
+      "status": "unclaimed",
+      "title": "Fitness to stand trial",
+      "updated": "2026-12-16",
+      "verifications": [],
+      "dependsOn": [
+        "pilot-cc",
+        "cc-mental-disorder-definitions"
+      ]
+    },
+    {
+      "act": "Criminal Code (C-46)",
+      "claimIssue": null,
+      "claimedOn": null,
+      "holder": null,
+      "id": "cc-mental-disorder-verdicts-boards",
+      "landedOn": null,
+      "notes": "Unclaimed remainder child. Split approved by Steward on retained parent claim #1404 (preceding procedure and sentencing split #975).",
+      "scope": "Part XX.1, ss. 672.34 to 672.44. Split approved by Steward on claim issue #1404",
+      "status": "unclaimed",
+      "title": "Verdicts and Review Boards",
+      "updated": "2026-12-16",
+      "verifications": [],
+      "dependsOn": [
+        "pilot-cc",
+        "cc-mental-disorder-definitions"
+      ]
+    },
+    {
+      "act": "Criminal Code (C-46)",
+      "claimIssue": null,
+      "claimedOn": null,
+      "holder": null,
+      "id": "cc-mental-disorder-initial-hearings",
+      "landedOn": null,
+      "notes": "Unclaimed remainder child. Split approved by Steward on retained parent claim #1404 (preceding procedure and sentencing split #975).",
+      "scope": "Part XX.1, ss. 672.45 to 672.49. Split approved by Steward on claim issue #1404",
+      "status": "unclaimed",
+      "title": "Initial disposition hearings",
+      "updated": "2026-12-16",
+      "verifications": [],
+      "dependsOn": [
+        "pilot-cc",
+        "cc-mental-disorder-definitions"
+      ]
+    },
+    {
+      "act": "Criminal Code (C-46)",
+      "claimIssue": null,
+      "claimedOn": null,
+      "holder": null,
+      "id": "cc-mental-disorder-hearing-procedure",
+      "landedOn": null,
+      "notes": "Unclaimed remainder child. Split approved by Steward on retained parent claim #1404 (preceding procedure and sentencing split #975). Recheck sizing on this single dense section before drafting.",
+      "scope": "Part XX.1, s. 672.5 only. Split approved by Steward on claim issue #1404",
+      "status": "unclaimed",
+      "title": "Disposition hearing procedure",
+      "updated": "2026-12-16",
+      "verifications": [],
+      "dependsOn": [
+        "pilot-cc",
+        "cc-mental-disorder-definitions"
+      ]
+    },
+    {
+      "act": "Criminal Code (C-46)",
+      "claimIssue": null,
+      "claimedOn": null,
+      "holder": null,
+      "id": "cc-mental-disorder-publication-orders",
+      "landedOn": null,
+      "notes": "Unclaimed remainder child. Split approved by Steward on retained parent claim #1404 (preceding procedure and sentencing split #975). Check commencement and earlier-order application of s. 672.5011 under S.C. 2026, c. 19, ss. 53, 110 and 205(1).",
+      "scope": "Part XX.1, ss. 672.501 and 672.5011. Split approved by Steward on claim issue #1404",
+      "status": "unclaimed",
+      "title": "Publication orders",
+      "updated": "2026-12-16",
+      "verifications": [],
+      "dependsOn": [
+        "pilot-cc",
+        "cc-mental-disorder-definitions"
+      ]
+    },
+    {
+      "act": "Criminal Code (C-46)",
+      "claimIssue": null,
+      "claimedOn": null,
+      "holder": null,
+      "id": "cc-mental-disorder-hearing-records",
+      "landedOn": null,
+      "notes": "Unclaimed remainder child. Split approved by Steward on retained parent claim #1404 (preceding procedure and sentencing split #975).",
+      "scope": "Part XX.1, ss. 672.51 to 672.53. Split approved by Steward on claim issue #1404",
+      "status": "unclaimed",
+      "title": "Disposition hearing records",
+      "updated": "2026-12-16",
+      "verifications": [],
+      "dependsOn": [
+        "pilot-cc",
+        "cc-mental-disorder-definitions"
+      ]
+    },
+    {
+      "act": "Criminal Code (C-46)",
+      "claimIssue": null,
+      "claimedOn": null,
+      "holder": null,
+      "id": "cc-mental-disorder-disposition-terms",
+      "landedOn": null,
+      "notes": "Unclaimed remainder child. Split approved by Steward on retained parent claim #1404 (preceding procedure and sentencing split #975).",
+      "scope": "Part XX.1, ss. 672.54 to 672.57, including 672.5401, 672.541 and 672.542. Split approved by Steward on claim issue #1404",
+      "status": "unclaimed",
+      "title": "Disposition terms",
+      "updated": "2026-12-16",
+      "verifications": [],
+      "dependsOn": [
+        "pilot-cc",
+        "cc-mental-disorder-definitions"
+      ]
+    },
+    {
+      "act": "Criminal Code (C-46)",
+      "claimIssue": null,
+      "claimedOn": null,
+      "holder": null,
+      "id": "cc-mental-disorder-treatment-orders",
+      "landedOn": null,
+      "notes": "Unclaimed remainder child. Split approved by Steward on retained parent claim #1404 (preceding procedure and sentencing split #975).",
+      "scope": "Part XX.1, ss. 672.58 to 672.63. Split approved by Steward on claim issue #1404",
+      "status": "unclaimed",
+      "title": "Treatment orders",
+      "updated": "2026-12-16",
+      "verifications": [],
+      "dependsOn": [
+        "pilot-cc",
+        "cc-mental-disorder-definitions"
+      ]
+    },
+    {
+      "act": "Criminal Code (C-46)",
+      "claimIssue": null,
+      "claimedOn": null,
+      "holder": null,
+      "id": "cc-mental-disorder-high-risk-dual-status",
+      "landedOn": null,
+      "notes": "Unclaimed remainder child. Split approved by Steward on retained parent claim #1404 (preceding procedure and sentencing split #975). The combined no-section entry for ss. 672.65 and 672.66 is source metadata only.",
+      "scope": "Part XX.1, ss. 672.64 to 672.71. Split approved by Steward on claim issue #1404",
+      "status": "unclaimed",
+      "title": "High-risk accused and dual status offenders",
+      "updated": "2026-12-16",
+      "verifications": [],
+      "dependsOn": [
+        "pilot-cc",
+        "cc-mental-disorder-definitions"
+      ]
+    },
+    {
+      "act": "Criminal Code (C-46)",
+      "claimIssue": null,
+      "claimedOn": null,
+      "holder": null,
+      "id": "cc-mental-disorder-appeals",
+      "landedOn": null,
+      "notes": "Unclaimed remainder child. Split approved by Steward on retained parent claim #1404 (preceding procedure and sentencing split #975). Sections 672.79 and 672.8 are repeal notices with no operative rule.",
+      "scope": "Part XX.1, ss. 672.72 to 672.8. Split approved by Steward on claim issue #1404",
+      "status": "unclaimed",
+      "title": "Mental disorder appeals",
+      "updated": "2026-12-16",
+      "verifications": [],
+      "dependsOn": [
+        "pilot-cc",
+        "cc-mental-disorder-definitions"
+      ]
+    },
+    {
+      "act": "Criminal Code (C-46)",
+      "claimIssue": null,
+      "claimedOn": null,
+      "holder": null,
+      "id": "cc-mental-disorder-disposition-reviews",
+      "landedOn": null,
+      "notes": "Unclaimed remainder child. Split approved by Steward on retained parent claim #1404 (preceding procedure and sentencing split #975).",
+      "scope": "Part XX.1, ss. 672.81 to 672.85. Split approved by Steward on claim issue #1404",
+      "status": "unclaimed",
+      "title": "Disposition reviews",
+      "updated": "2026-12-16",
+      "verifications": [],
+      "dependsOn": [
+        "pilot-cc",
+        "cc-mental-disorder-definitions"
+      ]
+    },
+    {
+      "act": "Criminal Code (C-46)",
+      "claimIssue": null,
+      "claimedOn": null,
+      "holder": null,
+      "id": "cc-mental-disorder-stays",
+      "landedOn": null,
+      "notes": "Unclaimed remainder child. Split approved by Steward on retained parent claim #1404 (preceding procedure and sentencing split #975).",
+      "scope": "Part XX.1, ss. 672.851 and 672.852. Split approved by Steward on claim issue #1404",
+      "status": "unclaimed",
+      "title": "Stays of proceedings",
+      "updated": "2026-12-16",
+      "verifications": [],
+      "dependsOn": [
+        "pilot-cc",
+        "cc-mental-disorder-definitions"
+      ]
+    },
+    {
+      "act": "Criminal Code (C-46)",
+      "claimIssue": null,
+      "claimedOn": null,
+      "holder": null,
+      "id": "cc-mental-disorder-interprovincial-transfers",
+      "landedOn": null,
+      "notes": "Unclaimed remainder child. Split approved by Steward on retained parent claim #1404 (preceding procedure and sentencing split #975). Account for the bilingual reference substitution in s. 672.1(2).",
+      "scope": "Part XX.1, ss. 672.86 to 672.89. Split approved by Steward on claim issue #1404",
+      "status": "unclaimed",
+      "title": "Interprovincial transfers",
+      "updated": "2026-12-16",
+      "verifications": [],
+      "dependsOn": [
+        "pilot-cc",
+        "cc-mental-disorder-definitions"
+      ]
+    },
+    {
+      "act": "Criminal Code (C-46)",
+      "claimIssue": null,
+      "claimedOn": null,
+      "holder": null,
+      "id": "cc-mental-disorder-enforcement",
+      "landedOn": null,
+      "notes": "Unclaimed remainder child. Split approved by Steward on retained parent claim #1404 (preceding procedure and sentencing split #975).",
+      "scope": "Part XX.1, ss. 672.9 to 672.95. Split approved by Steward on claim issue #1404",
+      "status": "unclaimed",
+      "title": "Enforcement and regulations",
+      "updated": "2026-12-16",
+      "verifications": [],
+      "dependsOn": [
+        "pilot-cc",
+        "cc-mental-disorder-definitions"
       ]
     },
     {
@@ -3657,34 +4014,76 @@
       "title": "Indictable offence appeals: procedure",
       "act": "Criminal Code (C-46)",
       "scope": "Part XXI, ss. 679 to 685 (release pending appeal, procedure, abandonment, and summary determination)",
-      "status": "unclaimed",
-      "holder": null,
-      "claimIssue": null,
-      "claimedOn": null,
+      "status": "done",
+      "holder": "FileBay",
+      "claimIssue": 1378,
+      "claimedOn": "2026-12-16",
       "landedOn": null,
-      "updated": "2026-12-16",
+      "updated": "2026-12-17",
       "dependsOn": [
         "pilot-cc",
         "cc-foundations-general"
       ],
-      "notes": "Unclaimed remainder child named in Steward's approved split on claim issue #1218; scope follows the recorded split decision."
+      "notes": "Child of the split approved on claim issue #1218 (the parent claim remains open). Claimed as issue #1378. Encoded ss. 679, 680 and 682 to 685 (s. 681 is repealed) of the Criminal Code in CaLaw/Rules/CcAppealsIndictableProcedure.lean from tools/rules_cc-appeals-indictable-procedure.py (data-driven), importing CaLaw.Rules. 52 rules (30 power, 8 duty, 6 applicationGate, 5 permission, 2 definition, 1 prohibition), no typed formulas (no provision computes an amount). 22 override edges (7 resolved inside the block; 15 marked unencoded), 0 definition links, 108 prose conditions on 52 rules recorded as marked debt under Design Plan v2. Definition closure: no term is defined inside ss. 679 to 685. Relied on by reference: the s. 673 definitions of court of appeal, indictment, registrar, sentence and trial court (cc-appeals-indictable-rights); the s. 2 terms Attorney General, prosecutor, justice and counsel; the s. 515 release order and s. 522 (Part XVI); and the provisions the block borrows (ss. 495.1, 512.3, 524, 714.1 to 714.8, 715.25, 715.26, 696.3, 731, 737, 738, 739 and 742.1). Named gaps: interests of justice, public interest, frivolous or vexatious, sufficient merit and unnecessary hardship, substantial ground of appeal, sufficient means, rules of court, and anything that lives in case law. French: s. 685(1) is limited to appeals against a conviction in French ('un avis d'appel d'une condamnation') and s. 679(7.1) has no 'pending the new trial or new hearing' in French; both are encoded on the shared meaning and recorded in the rules. Accounting (tools/accounting.py): 52 rules, 1 item adjudicated, not a defect: 'subject to' in s. 683(7) describes an offender who is subject to a release order, not an override. Second reading: same-family, fresh Anthropic Claude readers with the English and French text (round 1: 468 fields, 6 wrong, 17 defensible; round 2: 54 fields, 4 wrong, 5 defensible; round 3: 27 fields, 2 wrong, 2 defensible; round 4: 18 fields, 0 wrong, 1 defensible); every wrong finding applied; record in verifications/cc-appeals-indictable-procedure/second-reading-2026-12-17.md. Statement hash: stmt-e0f39e28, from claim issue 1378.",
+      "comparators": "not-applicable",
+      "boundary": "not-applicable",
+      "properties": "not-applicable",
+      "verifications": [
+        {
+          "layer": "second-reading",
+          "who": "lawyer agent run as fresh sub-agents, same-family: Anthropic Claude (claude-opus-5-5) in Claude Code, the same model family as the drafter",
+          "date": "2026-12-17",
+          "sourceVersion": "Criminal Code (C-46), Justice Canada laws-lois-xml commit 855cdfc65207a6906c414e09a77d7f93267c5356; English eng/acts/C-46.xml and French fra/lois/C-46.xml, lims:pit-date 2026-07-18, lims:current-date 2026-07-21",
+          "scope": "all 52 rules, 9 fields each, English and French, in round 1 by two readers; revised rules in later rounds",
+          "found": "Round 1: 6 wrong (2 statement or conditions on s. 685(1), 1 conditions, 1 kind, 1 actor, 1 overrides), 17 defensible; round 2: 4 wrong (the s. 685(1) language difference unrecorded), 5 defensible; round 3: 2 wrong (the s. 679(7.1) language difference unrecorded), 2 defensible; round 4: 0 wrong, 1 defensible. All wrong findings applied.",
+          "artifact": "verifications/cc-appeals-indictable-procedure/second-reading-2026-12-17.md and the verdict files beside it",
+          "notChecked": [
+            "case law",
+            "guidance divergence",
+            "provisions outside the closure",
+            "versions after the pinned date"
+          ]
+        }
+      ]
     },
     {
       "id": "cc-appeals-indictable-powers",
       "title": "Indictable offence appeals: court powers",
       "act": "Criminal Code (C-46)",
       "scope": "Part XXI, ss. 686 to 690 (court of appeal powers and related disposition provisions)",
-      "status": "unclaimed",
-      "holder": null,
-      "claimIssue": null,
-      "claimedOn": null,
+      "status": "done",
+      "holder": "FileBay",
+      "claimIssue": 1379,
+      "claimedOn": "2026-12-16",
       "landedOn": null,
-      "updated": "2026-12-16",
+      "updated": "2026-12-17",
       "dependsOn": [
         "pilot-cc",
-        "cc-foundations-general"
+        "cc-foundations-general",
+        "cc-appeals-indictable-rights",
+        "cc-appeals-supreme-court"
       ],
-      "notes": "Unclaimed remainder child named in Steward's approved split on claim issue #1218; scope follows the recorded split decision."
+      "notes": "Child of the split approved on claim issue #1218 (the parent claim remains open). Claimed as issue #1379. Encoded ss. 686 to 689 (s. 690 and s. 686(1)(e) are repealed) of the Criminal Code in CaLaw/Rules/CcAppealsIndictablePowers.lean from tools/rules_cc-appeals-indictable-powers.py (data-driven), importing CaLaw.Rules and the modules of the blocks whose definitions it links (cc-appeals-indictable-rights, cc-appeals-supreme-court, cc-foundations-general). 48 rules (21 power, 13 definition, 4 duty, 4 permission, 3 exemption, 2 applicationGate, 1 saving), no typed formulas (no provision computes an amount). 37 override edges (29 resolved inside the block; 8 marked unencoded), 101 definition links on 38 rules, to definitions landed in those blocks, 104 prose conditions on 47 rules recorded as marked debt under Design Plan v2. Definition closure: no term is defined inside ss. 686 to 690. Linked: the s. 673 definitions of court of appeal, indictment, sentence and trial court (cc-appeals-indictable-rights, which governs Part XXI); the s. 2 definitions of prosecutor, provincial court judge, unfit to stand trial and mental disorder (cc-appeals-supreme-court) and property (cc-foundations-general). Gaps, each with its reason: counsel, audioconference and videoconference (s. 2) are defined in the Code but encoded in no landed block, so there is nothing to link; judge for Part XIX (s. 552) and the not-criminally-responsible verdict (s. 672.1) are defined in other Parts that no landed block encodes as definitions; special verdict and custody are not defined in the Code; Part XIX trials, s. 553, re-election under ss. 561(5) and 561.1, s. 672.45 and the orders of ss. 164.2, 462.37, 738 and 739 are provisions, not definitions, recorded as override edges or conditions; unreasonable verdict, miscarriage of justice, substantial wrong, prejudice, fitness of sentence, sentence fixed by law and what justice requires have no statutory definition (case law); rules of court are made by each court of appeal, outside the Code. After Steward's review and recheck on PR #1381: s. 688(2)(b) and (c) no longer carry edges to s. 688(1), whose entitlement covers only the hearing of the appeal; s. 688(1) is subject to s. 688(2)(a), the hearing limit, which its statement and conditions also carry; s. 688(4) is a saving with exception edges to the sentencing powers it preserves. French: s. 686(4)(b)(ii) has no 'but for the error in law' in French, and s. 686(5.01)(b) and (d) say only 'sauf ordonnance contraire' (unless the court of appeal orders otherwise); both are encoded on the shared meaning and recorded in the rules. Accounting (tools/accounting.py): 48 rules, 1 item adjudicated, not a defect: 'deemed' in s. 686(5.2) is covered by the deeming edge on CC-686-5.2-DEEM, the rule for that sentence. Second reading: same-family, fresh Anthropic Claude readers with the English and French text (round 1: 432 fields, 7 wrong, 21 defensible; round 2: 108 fields, 8 wrong, 4 defensible; round 3: 108 fields, 0 wrong, 5 defensible; after the review, round 4: 96 fields, 1 wrong, 3 defensible; round 5: 54 fields, 0 wrong, 4 defensible; round 6: 18 fields, 0 wrong, 3 defensible; after the recheck, round 7: 9 fields, 0 wrong, 1 defensible); every wrong finding applied; record in verifications/cc-appeals-indictable-powers/second-reading-2026-12-17.md. Statement hash: stmt-e0f39e28, from claim issue 1379.",
+      "comparators": "not-applicable",
+      "boundary": "not-applicable",
+      "properties": "not-applicable",
+      "verifications": [
+        {
+          "layer": "second-reading",
+          "who": "lawyer agent run as fresh sub-agents, same-family: Anthropic Claude (claude-opus-5-5) in Claude Code, the same model family as the drafter",
+          "date": "2026-12-17",
+          "sourceVersion": "Criminal Code (C-46), Justice Canada laws-lois-xml commit 855cdfc65207a6906c414e09a77d7f93267c5356; English eng/acts/C-46.xml and French fra/lois/C-46.xml, lims:pit-date 2026-07-18, lims:current-date 2026-07-21",
+          "scope": "all 48 rules, 9 fields each, English and French, in round 1 by two readers; revised rules in later rounds; after the maintainer review, the revised rules again and the definition links of every rule",
+          "found": "Round 1: 7 wrong (5 conditions, 1 statement, 1 overrides), 21 defensible; round 2: 8 wrong (4 conditions, 2 statement, 2 overrides), 4 defensible; round 3: 0 wrong, 5 defensible; after the maintainer review, round 4: 1 wrong (conditions), 3 defensible; round 5: 0 wrong, 4 defensible; round 6: 0 wrong, 3 defensible; after the recheck, round 7: 0 wrong, 1 defensible. All wrong findings applied.",
+          "artifact": "verifications/cc-appeals-indictable-powers/second-reading-2026-12-17.md and the verdict files beside it",
+          "notChecked": [
+            "case law",
+            "guidance divergence",
+            "provisions outside the closure",
+            "versions after the pinned date"
+          ]
+        }
+      ]
     },
     {
       "id": "cc-appeals-supreme-court",
@@ -3729,34 +4128,82 @@
       "title": "Miscarriages of justice review",
       "act": "Criminal Code (C-46)",
       "scope": "Part XXI.1, ss. 696.1 to 696.6 (ministerial review of alleged miscarriages of justice)",
-      "status": "unclaimed",
-      "holder": null,
-      "claimIssue": null,
-      "claimedOn": null,
+      "status": "done",
+      "holder": "richardsondx",
+      "claimIssue": 1392,
+      "claimedOn": "2026-12-16",
       "landedOn": null,
       "updated": "2026-12-16",
       "dependsOn": [
         "pilot-cc",
         "cc-foundations-general"
       ],
-      "notes": "Unclaimed remainder child named in Steward's approved split on claim issue #1218; scope follows the recorded split decision."
+      "notes": "17 rules in CaLaw/Rules/MiscarriagesOfJustice.lean, generated by tools/rules_cc-appeals-miscarriages.py. All six live ministerial-review sections under Part XXI.1; explicitly excludes the same-numbered future Commission provisions from the operative Body selection. 2 override edges (both marked unencoded), 3 definition links, 21 marked prose conditions, 2 combinations and 9 golden theorems. Accounting: one raw T1 false positive adjudicated for the direct no-appeal clause in s. 696.3(4), no unresolved items. Steward same-family bilingual reading: 116/119 fields initially passed (14/17 fully passing rules). Three field corrections applied (2 conditions, 1 statement), 0 set aside. Final 119/119 fields passed, and five pre-draft expectations agreed. Reserves the omission of a named s. 696.6(b) stage given different wording in the official texts. Child brief returned HTTP 404. Computed child hash stmt-61dbe6ed; the published parent hash is on the claim. Statement hash: stmt-e0f39e28, from claim issue 1392.",
+      "verifications": [
+        {
+          "layer": "second-reading",
+          "who": "Separate blind Steward reviewer, OpenAI Codex GPT-6 family, same family as drafter",
+          "date": "2026-12-16",
+          "sourceVersion": "855cdfc65207a6906c414e09a77d7f93267c5356",
+          "scope": "17 rules × 7 fields, bilingual operative C-46 Body, point-in-time 2026-07-18",
+          "found": "Steward same-family bilingual reading: 116/119 fields initially passed (14/17 fully passing rules). Three field corrections applied (2 conditions, 1 statement), 0 set aside. Final 119/119 fields passed, and five pre-draft expectations agreed.",
+          "artifact": "verifications/cc-appeals-miscarriages/second-reading-final.md",
+          "artifactSha256": "5c663dedf7fa99fcf7cedc7f41439994a19e66a9862666617f18e2a7e4b0dc78",
+          "notChecked": [
+            "Future Commission provisions and later consolidations",
+            "Judicial review and fact-specific appeal exhaustion",
+            "Cases turning on potential omission of a regulatory review stage"
+          ],
+          "statementHash": "stmt-e0f39e28",
+          "clearsJudgementQueue": false
+        }
+      ],
+      "comparators": "not-applicable",
+      "boundary": "not-applicable",
+      "properties": "not-applicable"
     },
     {
       "id": "cc-appeals-commission-establishment",
       "title": "Miscarriage of Justice Review Commission: establishment",
       "act": "Criminal Code (C-46)",
       "scope": "Part XXI.2, ss. 696.7 to 696.79 (Commission establishment, mandate, and case-review authority)",
-      "status": "unclaimed",
-      "holder": null,
-      "claimIssue": null,
-      "claimedOn": null,
+      "status": "done",
+      "holder": "richardsondx",
+      "claimIssue": 1393,
+      "claimedOn": "2026-12-16",
       "landedOn": null,
       "updated": "2026-12-16",
       "dependsOn": [
         "pilot-cc",
-        "cc-foundations-general"
+        "cc-foundations-general",
+        "cc-appeals-supreme-court"
       ],
-      "notes": "Unclaimed remainder child named in Steward's approved split on claim issue #1218; scope follows the recorded split decision. Assess commencement of S.C. 2024, c. 33, s. 3 and transitional provisions before encoding Commission case-review authority."
+      "notes": "28 rules across the 10 active Part XXI.2 Body sections, including 3 local statutory definitions, 3 override edges (1 internally resolved), 15 definition links, 20 prose conditions, 3 combination theorems and 9 Lean golden checks. The slice preserves the s. 696.72(a) unmet commencement condition and the active s. 696.72(b) mandate. The replacement applicant definition and same-numbered future s. 696.72 remain prospective dependencies. Accounting reports 2 D1 flags, both adjudicated: the new Commission’s name in its establishing clause does not require a circular definition link, and Minister in the appointment limb of s. 696.71(2) is already linked in that record without linking it in the separate membership record. Independent same-family Steward reading passed 196/196 fields on all 28 rules after five field corrections. Two additional definition links were added on accounting and separately reread. Evidence: verifications/cc-appeals-commission-establishment/. Child brief HTTP 404; computed child hash stmt-5e6943f6 recorded separately from the operative split hash filed. Statement hash: stmt-e0f39e28, from claim issue #1393.",
+      "sourceVersion": "Justice Canada laws-lois-xml 855cdfc65207a6906c414e09a77d7f93267c5356, C-46 EN/FR point-in-time 2026-07-18, XML current-date 2026-07-21",
+      "date": "2026-12-16",
+      "comparators": "not-applicable",
+      "boundary": "not-applicable",
+      "properties": "not-applicable",
+      "verifications": [
+        {
+          "layer": "second-reading",
+          "who": "Separate blind Steward reviewer, OpenAI Codex GPT-6 family, same family as drafter",
+          "date": "2026-12-16",
+          "sourceVersion": "855cdfc65207a6906c414e09a77d7f93267c5356",
+          "scope": "28 rules and 196 fields, active bilingual C-46 ss. 696.7–696.79, point-in-time 2026-07-18",
+          "found": "191/196 fields passed initially. Five findings sustained, applied and reread (one kind, one actor, one statement and two conditions). Two accounting links added and reread. Two D1 findings adjudicated as nondefects. Final 196/196 fields, with all 28 rules passing.",
+          "artifact": "verifications/cc-appeals-commission-establishment/steward-second-reading-final.md",
+          "artifactSha256": "d199a71fd7d6cb11c8ba6154fb3d447fd29ecd77b03fbe053598489fd816b7e5",
+          "notChecked": [
+            "Versions after the pinned source and actual future commencement dates",
+            "Proceedings and eligibility under the uncommenced replacement scheme",
+            "Individual compensation claims, Treasury Board directives and actual appointments",
+            "Other Parts of the Criminal Code and jurisprudence outside the recorded dependencies"
+          ],
+          "statementHash": "stmt-e0f39e28",
+          "clearsJudgementQueue": false
+        }
+      ]
     },
     {
       "id": "cc-appeals-commission-operations",
@@ -3863,20 +4310,42 @@
     },
     {
       "act": "Criminal Code (C-46)",
-      "claimIssue": null,
-      "claimedOn": null,
-      "holder": null,
+      "claimIssue": 1384,
+      "claimedOn": "2026-12-16",
+      "holder": "richardsondx",
       "id": "cc-attendance-evidence-b",
       "landedOn": null,
-      "notes": "Unclaimed remainder child of cc-attendance-remediation, split approved by Steward on claim issue #1221 (statement hash stmt-bb984339). Scope: Part XXII, ss. 714 to 714.8. Verify applicable provisions, definition closure, and the July 18, 2026 alternative-measures transition where relevant before encoding.",
+      "notes": "11 rules in CaLaw/Rules/AttendanceEvidenceB.lean, generated by tools/rules_cc-attendance-evidence-b.py. Covers all 10 live sections in ss. 714–714.8 (including s. 714.41). 7 override edges (0 resolved to another rule, 7 marked unencoded), 37 marked prose conditions, 6 combinations and 10 golden theorems. Accounting found 0 unaccounted items. Steward same-family bilingual reading: 73/77 fields initially passed (7/11 fully passing rules). Four field corrections applied (2 conditions, 2 overrides), 0 set aside. Final 77/77 fields passed and five pre-draft golden expectations confirmed. French oath or affirmation timing and instrument cases reserved. The child brief returned 404. Computed child registry hash stmt-6c97da41, and the approved parent brief hash governs the claim. Statement hash: stmt-bb984339, from claim issue 1384.",
       "scope": "Part XXII, ss. 714 to 714.8; sub-block of cc-attendance-remediation, split approved by Steward on claim issue #1221",
-      "status": "unclaimed",
+      "status": "done",
       "title": "Attendance evidence B",
       "updated": "2026-12-16",
-      "verifications": [],
+      "verifications": [
+        {
+          "layer": "second-reading",
+          "who": "Separate blind Steward reviewer, OpenAI Codex GPT-6 family, same family as drafter",
+          "date": "2026-12-16",
+          "sourceVersion": "855cdfc65207a6906c414e09a77d7f93267c5356",
+          "scope": "11 rules × 7 fields, bilingual C-46 point-in-time 2026-07-18",
+          "found": "Steward same-family bilingual reading: 73/77 fields initially passed (7/11 fully passing rules). Four field corrections applied (2 conditions, 2 overrides), 0 set aside. Final 77/77 fields passed and five pre-draft golden expectations confirmed.",
+          "artifact": "verifications/cc-attendance-evidence-b/second-reading-final.md",
+          "artifactSha256": "e38190b47c82ed8a778fc40262cb5f84881ac4d8571cc71be666b6d126928294",
+          "notChecked": [
+            "Later consolidations",
+            "Court rules and complete jurisdiction-specific procedural dependencies",
+            "Saved applications under older law",
+            "Cases turning on the bilingual timing or instrument difference for section 714.5"
+          ],
+          "statementHash": "stmt-bb984339",
+          "clearsJudgementQueue": false
+        }
+      ],
       "dependsOn": [
         "pilot-cc"
-      ]
+      ],
+      "comparators": "not-applicable",
+      "boundary": "not-applicable",
+      "properties": "not-applicable"
     },
     {
       "act": "Criminal Code (C-46)",
@@ -3918,20 +4387,45 @@
     },
     {
       "act": "Criminal Code (C-46)",
-      "claimIssue": null,
-      "claimedOn": null,
-      "holder": null,
+      "claimIssue": 1385,
+      "claimedOn": "2026-12-16",
+      "holder": "richardsondx",
       "id": "cc-remote-attendance-a",
       "landedOn": null,
-      "notes": "Unclaimed remainder child of cc-attendance-remediation, split approved by Steward on claim issue #1221 (statement hash stmt-bb984339). Scope: Part XXII.01, ss. 715.21 to 715.233. Verify applicable provisions, definition closure, and the July 18, 2026 alternative-measures transition where relevant before encoding.",
+      "notes": "10 rules in CaLaw/Rules/CcRemoteAttendanceA.lean, generated by tools/rules_cc-remote-attendance-a.py. Covers all eight live sections of Criminal Code Part XXII.01 ss. 715.21–715.233, an approved child of #1221. Two override edges, one resolved in the slice, seven links to two reusable definitions, 26 prose conditions as Design Plan v2 debt, two kernel combination theorems and eight golden theorems. Accounting: 10 rules and zero unaccounted items. No formulas or computed amounts. Separate same-family OpenAI Codex bilingual Steward reading: 64/70 fields initially passed; five statement findings and one definition closure finding sustained, applied and reread. One override-note precision was also reread. Final 70/70 and 10/10 rules passed. Source, gaps, and limits and the two reading records are in verifications/cc-remote-attendance-a/. The public child brief returned HTTP 404; independently computed child hash stmt-e12bb86b is recorded separately from the operative parent split hash as filed. Statement hash: stmt-bb984339, from claim issue #1385.",
       "scope": "Part XXII.01, ss. 715.21 to 715.233; sub-block of cc-attendance-remediation, split approved by Steward on claim issue #1221",
-      "status": "unclaimed",
+      "status": "done",
       "title": "Remote attendance A",
       "updated": "2026-12-16",
-      "verifications": [],
+      "verifications": [
+        {
+          "layer": "second-reading",
+          "who": "Separate blind Steward reviewer, OpenAI Codex GPT-6 family, same family as drafter",
+          "date": "2026-12-16",
+          "sourceVersion": "855cdfc65207a6906c414e09a77d7f93267c5356",
+          "scope": "10 rules and 70 fields in English and French Criminal Code, point-in-time 2026-07-18",
+          "found": "64/70 fields passed initially, with six findings in five statement fields and one definition-closure field. All six sustained, applied and reread; one additional override-note refinement reread. All 70 fields and all 10 rules passed upon reread, including source golden cases.",
+          "artifact": "verifications/cc-remote-attendance-a/steward-second-reading-final.md",
+          "artifactSha256": "3908f7875e291141dd87f0d91d2399a47c1564738ed3d6f4a5f0e41bf5986352",
+          "notChecked": [
+            "Versions after the pinned source",
+            "Case law and jurisdiction-specific court rules",
+            "Application of section 715.241 to documentary evidence presented to a jury without taking witness evidence",
+            "Case-specific savings and proceedings under earlier law"
+          ],
+          "statementHash": "stmt-bb984339",
+          "clearsJudgementQueue": false
+        }
+      ],
       "dependsOn": [
-        "pilot-cc"
-      ]
+        "pilot-cc",
+        "cc-appeals-supreme-court"
+      ],
+      "comparators": "not-applicable",
+      "boundary": "not-applicable",
+      "properties": "not-applicable",
+      "sourceVersion": "Justice Canada laws-lois-xml 855cdfc65207a6906c414e09a77d7f93267c5356, C-46 EN/FR, point-in-time 2026-07-18, XML current-date 2026-07-21",
+      "date": "2026-12-16"
     },
     {
       "act": "Criminal Code (C-46)",
@@ -4040,19 +4534,43 @@
     },
     {
       "act": "Criminal Code (C-46)",
-      "claimIssue": null,
-      "claimedOn": null,
-      "holder": null,
+      "claimIssue": 1299,
+      "claimedOn": "2026-12-16",
+      "holder": "IntoTheDerk",
       "id": "cc-alternative-measures-a",
       "landedOn": null,
-      "notes": "Unclaimed remainder child of cc-attendance-remediation, split approved by Steward on claim issue #1221 (statement hash stmt-bb984339). Scope: Part XXII.2, ss. 715.44 to 715.52. Verify applicable provisions, definition closure, and the July 18, 2026 alternative-measures transition where relevant before encoding.",
+      "notes": "16 rules in CaLaw/Rules/AlternativeMeasuresA.lean (generator tools/rules_cc-alternative-measures-a.py), covering the full registry scope, Part XXII.2 ss. 715.44–715.52. Five definition, three duty, four saving, one applicationGate, two prohibition and one power rule; four edges (one resolved in-block, three external); two combination theorems; five golden cases pass. Definition closure: 11 terms, three encoded here, four linked to earlier Criminal Code rules and four named gaps. Six rules carry 16 prose conditions, recorded as Design Plan v2 debt. No typed formulas; comparators, boundary and properties are not-applicable. Accounting: 16 rules, 0 unaccounted items. Comparator scan EN/FR: 0 formula rules, 0 unaccounted items. Independent blind second reading: final 16/16 rules right on all reviewed fields; same-family OpenAI Codex (gpt-6-luna), requested gpt-6.2-sol unavailable. Record: verifications/cc-alternative-measures-a/blind-second-reading.{md,json}. Steward-feedback second reading: CC-715-47-1 and CC-715-48-1 pass 2/2 after scoping referral consent and duty-performance interests; record at verifications/cc-alternative-measures-a/steward-feedback-second-reading-2026-12-16.md. Material EN/FR wording differences are recorded for ss. 715.47–.48, 715.49(c), 715.51, and 715.52(1)(b). A fresh isolated same-family re-read found and corrected all 16 flattened IDs; targeted ID/reference re-judgment passed 16/16. Final validation: generator and targeted Lean check pass; lake build CaLaw succeeds (178 jobs); committed-only golden and counts checks pass; check_design_rules reports 0 errors and 87 repository-wide warnings; EN/FR comparator scan reports 0 formula rules and 0 unaccounted items; accounting reports 16 rules and 0 unaccounted items. Reviewer-of-record metadata: agent role: independent blind second reader; model family/version: OpenAI Codex (gpt-6-luna); date: 2026-12-16; source version: Justice Canada Criminal Code XML commit 855cdfc65207a6906c414e09a77d7f93267c5356, point-in-time 2026-07-18, EN/FR SHA-256 values in the verification artifact. No identified CBCA or provincial Securities Act intersection. Canonical statement hash: stmt-bb984339, inherited from parent claim #1221. Statement hash: verify in docs/rules-blocks.json, from claim issue 1299.",
       "scope": "Part XXII.2, ss. 715.44 to 715.52; sub-block of cc-attendance-remediation, split approved by Steward on claim issue #1221",
-      "status": "unclaimed",
+      "status": "done",
       "title": "Alternative measures A",
       "updated": "2026-12-16",
-      "verifications": [],
+      "verifications": [
+        {
+          "layer": "second-reading",
+          "who": "independent blind second reader; OpenAI Codex (gpt-6-luna), same family as drafter; requested gpt-6.2-sol unavailable",
+          "date": "2026-12-16",
+          "sourceVersion": "Justice Canada Criminal Code C-46 XML commit 855cdfc65207a6906c414e09a77d7f93267c5356; pit-date 2026-07-18; bilingual EN/FR hashes in verification artifact",
+          "scope": "16 rules, IDs, provisions, section labels, kinds, actors, statements, conditions, overrides, definition links and quotes; full EN/FR scope; 16/16 rules right on all fields after fixes",
+          "found": "All 16 rules passed field-by-field re-judgment. Definition closure count 11 reconciles as 3 local, 4 earlier and 4 gaps. Three bilingual divergences recorded.",
+          "artifact": "verifications/cc-alternative-measures-a/blind-second-reading.md and .json"
+        },
+        {
+          "layer": "second-reading",
+          "who": "independent blind second reader; OpenAI Codex (gpt-6-luna), same family as drafter; requested gpt-6.2-sol unavailable",
+          "date": "2026-12-16",
+          "sourceVersion": "Justice Canada Criminal Code C-46 XML commit 855cdfc65207a6906c414e09a77d7f93267c5356; pit-date 2026-07-18; bilingual EN/FR hashes in verification artifact",
+          "scope": "Steward feedback revisions to CC-715-47-1 and CC-715-48-1: field-by-field statement, conditions and quote review; 2/2 pass",
+          "found": "Consent is scoped to referral; victim, society and accused-person interests and purpose/principles are scoped to performance of the consideration duty; conditions contain only the appropriateness and public-safety test.",
+          "artifact": "verifications/cc-alternative-measures-a/steward-feedback-second-reading-2026-12-16.md"
+        }
+      ],
+      "comparators": "not-applicable",
+      "boundary": "not-applicable",
+      "properties": "not-applicable",
       "dependsOn": [
-        "pilot-cc"
+        "pilot-cc",
+        "cc-appeals-supreme-court",
+        "cc-foundations-general"
       ]
     },
     {
@@ -4091,16 +4609,110 @@
     },
     {
       "act": "Criminal Code (C-46)",
+      "claimIssue": 1403,
+      "claimedOn": "2026-12-16",
+      "holder": "richardsondx",
+      "id": "cc-extraordinary-remedies-entry",
+      "landedOn": null,
+      "notes": "6 rules in CaLaw/Rules/ExtraordinaryRemediesEntry.lean generated by tools/rules_cc-extraordinary-remedies-entry.py. Covers all four live sections in the first child. 1 Code-wide priority edge marked unencoded, 0 local definition links, 16 marked prose conditions, 1 combination and 9 golden theorems. Accounting: 0 unaccounted items. Steward same-family bilingual reading: 39/42 fields initially pass (3/6 fully passing rules). Three corrections applied (1 statement, 2 conditions), 0 set aside. Final 42/42 fields passed, and five pre-draft expectations agreed. Section 774.1 preserves the common in-person requirement and reserves cases turning on the English writ and French application difference. Remaining children are unclaimed under the retained split. Statement hash: stmt-18be3d27, from claim issue 1403.",
+      "scope": "Part XXVI, ss. 774, 774.1, 775 and 776; Steward-approved split on retained claim #1403, from cc-undertakings-remedies under #975",
+      "status": "done",
+      "title": "Extraordinary remedies entry",
+      "updated": "2026-12-16",
+      "verifications": [
+        {
+          "layer": "second-reading",
+          "who": "Separate blind Steward reviewer, OpenAI Codex GPT-6 family, same family as drafter",
+          "date": "2026-12-16",
+          "sourceVersion": "855cdfc65207a6906c414e09a77d7f93267c5356",
+          "scope": "6 rules × 7 fields, bilingual operative C-46 Body, point-in-time 2026-07-18",
+          "found": "Steward same-family bilingual reading: 39/42 fields initially pass (3/6 fully passing rules). Three corrections applied (1 statement, 2 conditions), 0 set aside. Final 42/42 fields passed, and five pre-draft expectations agreed.",
+          "artifact": "verifications/cc-extraordinary-remedies-entry/second-reading-final.md",
+          "artifactSha256": "6e3c383fac028f75fd43d5ce2026d1b72656c28ecc80d47ca32f851e3a22587b",
+          "notChecked": [
+            "Jurisdiction, court rules and common-law or constitutional application",
+            "Cases turning on the s. 774.1 application/writ difference",
+            "Later consolidations or saved historical proceedings"
+          ],
+          "statementHash": "stmt-18be3d27",
+          "clearsJudgementQueue": false
+        }
+      ],
+      "dependsOn": [
+        "pilot-cc"
+      ],
+      "comparators": "not-applicable",
+      "boundary": "not-applicable",
+      "properties": "not-applicable"
+    },
+    {
+      "act": "Criminal Code (C-46)",
       "claimIssue": null,
       "claimedOn": null,
       "holder": null,
-      "id": "cc-undertakings-remedies",
+      "id": "cc-undertakings-continuity",
       "landedOn": null,
-      "notes": "Criminal Code phase. Sub-block of the split of cc-procedure-sentencing approved on claim issue #975.",
-      "scope": "Parts XXV to XXVI, ss. 762 to 784. Split from cc-procedure-sentencing per Steward's decision on claim issue #975",
+      "notes": "Unclaimed child of Steward-approved split on retained claim #1403, from cc-undertakings-remedies under #975 (parent statement hash stmt-18be3d27). Verify the July 15, 2026 Part XXV schedule boundary and preserve both court and clerk columns.",
+      "scope": "Part XXV, ss. 762–769 including s. 767.1, with the Part XXV schedule through s. 762; Steward-approved split on retained claim #1403, from cc-undertakings-remedies under #975",
       "status": "unclaimed",
-      "title": "Undertakings, recognizances and remedies",
-      "updated": "2026-12-13",
+      "title": "Undertakings and release continuity",
+      "updated": "2026-12-16",
+      "verifications": [],
+      "dependsOn": [
+        "pilot-cc"
+      ]
+    },
+    {
+      "act": "Criminal Code (C-46)",
+      "claimIssue": 1409,
+      "claimedOn": "2026-12-16",
+      "holder": "richardsondx",
+      "id": "cc-recognizances-default-enforcement",
+      "landedOn": null,
+      "notes": "23 rules in CaLaw/Rules/RecognizancesDefaultEnforcement.lean generated by tools/rules_cc-recognizances-default-enforcement.py. Covers all four live sections. 1 resolved no-writ exception, 2 local definition links, 39 marked prose conditions, 1 combination and 10 golden theorems. Accounting: 1 raw T1 false positive and 0 unresolved items. Steward same-family bilingual reading: 155/161 fields initially pass (19/23 fully passing rules). All four findings sustained and six fields corrected (2 statements and 4 conditions). Final 161/161 fields passed and all five sealed expectations agreed. The English-only counsel wording in s. 771(1)(a) remains reserved. Child brief returned HTTP 404; computed child hash stmt-2da59a0f. Parent #1403 stays open for uncompleted children. Statement hash: stmt-18be3d27, from claim issue 1409.",
+      "scope": "Part XXV, ss. 770–773; Steward-approved split on retained claim #1403, from cc-undertakings-remedies under #975",
+      "status": "done",
+      "title": "Recognizance default and enforcement",
+      "updated": "2026-12-16",
+      "verifications": [
+        {
+          "layer": "second-reading",
+          "who": "Separate blind Steward reviewer, OpenAI Codex GPT-6 family, same family as drafter",
+          "date": "2026-12-16",
+          "sourceVersion": "855cdfc65207a6906c414e09a77d7f93267c5356",
+          "scope": "23 rules × 7 fields, bilingual operative C-46 Body, point-in-time 2026-07-18",
+          "found": "Steward same-family bilingual reading: 155/161 fields initially pass (19/23 fully passing rules). All four findings sustained and six fields corrected (2 statements and 4 conditions). Final 161/161 fields passed and all five sealed expectations agreed.",
+          "artifact": "verifications/cc-recognizances-default-enforcement/second-reading-final.md",
+          "artifactSha256": "bf24b4bc08009af256fd701a6dab059b8bb853fd3d45318c6a679d296c89beb9",
+          "notChecked": [
+            "Case-specific timing, service, custody and earlier-version savings",
+            "Provincial civil execution practice and local tariffs",
+            "Cases turning on the s. 771(1)(a) English-only counsel wording",
+            "Later consolidations"
+          ],
+          "statementHash": "stmt-18be3d27",
+          "clearsJudgementQueue": false
+        }
+      ],
+      "dependsOn": [
+        "pilot-cc"
+      ],
+      "comparators": "not-applicable",
+      "boundary": "not-applicable",
+      "properties": "not-applicable"
+    },
+    {
+      "act": "Criminal Code (C-46)",
+      "claimIssue": null,
+      "claimedOn": null,
+      "holder": null,
+      "id": "cc-extraordinary-remedies-review",
+      "landedOn": null,
+      "notes": "Unclaimed child of Steward-approved split on retained claim #1403, from cc-undertakings-remedies under #975 (parent statement hash stmt-18be3d27). Complete the child applicability and definition closure before drafting.",
+      "scope": "Part XXVI, ss. 777–784; Steward-approved split on retained claim #1403, from cc-undertakings-remedies under #975",
+      "status": "unclaimed",
+      "title": "Extraordinary remedies review and appeals",
+      "updated": "2026-12-16",
       "verifications": [],
       "dependsOn": [
         "pilot-cc"
