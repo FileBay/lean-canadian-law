@@ -1,0 +1,172 @@
+[
+ {
+  "id": "AEA-709-1",
+  "section": "709",
+  "provision": "709(1)",
+  "kind": "permission",
+  "subject": "party to proceedings by way of indictment or summary conviction",
+  "statement": "May apply for an order appointing a commissioner to take the evidence of a witness who (a) is not likely to be able to attend at the time the trial is held by reason of (i) physical disability arising out of illness or (ii) any other good and sufficient cause, or (b) is out of Canada.",
+  "conditions": [
+   "Proceedings are by way of indictment or summary conviction",
+   "Witness either (a) is not likely to be able to attend trial due to physical disability arising out of illness or other good and sufficient cause, OR (b) is out of Canada"
+  ],
+  "exceptions": [],
+  "amounts": [],
+  "overrides": [],
+  "quote": "A party to proceedings by way of indictment or summary conviction may apply for an order appointing a commissioner to take the evidence of a witness who (a) is, by reason of (i) physical disability arising out of illness, or (ii) any other good and sufficient cause, not likely to be able to attend at the time the trial is held; or (b) is out of Canada.",
+  "defLinks": []
+ },
+ {
+  "id": "AEA-709-2",
+  "section": "709",
+  "provision": "709(2)",
+  "kind": "applicationGate",
+  "subject": "decision made under subsection 709(1)",
+  "statement": "A decision under s. 709(1) is deemed to have been made at the trial held in relation to the proceedings mentioned in s. 709(1).",
+  "conditions": [],
+  "exceptions": [],
+  "amounts": [],
+  "overrides": [
+   {
+    "kind": "deeming",
+    "target": "709(1)",
+    "words": "A decision under subsection (1) is deemed to have been made at the trial held in relation to the proceedings mentioned in that subsection",
+    "targetEncoded": true
+   }
+  ],
+  "quote": "A decision under subsection (1) is deemed to have been made at the trial held in relation to the proceedings mentioned in that subsection.",
+  "defLinks": []
+ },
+ {
+  "id": "AEA-710-1",
+  "section": "710",
+  "provision": "710(1)",
+  "kind": "duty",
+  "subject": "party applying under paragraph 709(1)(a)",
+  "statement": "An application under para. 709(1)(a) shall be made (a) to a judge of a superior court of the province in which the proceedings are taken; (b) to a judge of a county or district court in the territorial division in which the proceedings are taken; or (c) to a provincial court judge where (i) at the time the application is made, the accused is before a provincial court judge presiding over a Part XVIII preliminary inquiry, or (ii) the accused or defendant is to be tried by a provincial court judge acting under Part XIX or XXVII.",
+  "conditions": [
+   "Application is made under paragraph 709(1)(a)"
+  ],
+  "exceptions": [],
+  "amounts": [],
+  "overrides": [],
+  "quote": "An application under paragraph 709(1)(a) shall be made (a) to a judge of a superior court of the province in which the proceedings are taken; (b) to a judge of a county or district court in the territorial division in which the proceedings are taken; or (c) to a provincial court judge, where (i) at the time the application is made, the accused is before a provincial court judge presiding over a preliminary inquiry under Part XVIII, or (ii) the accused or defendant is to be tried by a provincial court judge acting under Part XIX or XXVII.",
+  "defLinks": []
+ },
+ {
+  "id": "AEA-710-2",
+  "section": "710",
+  "provision": "710(2)",
+  "kind": "power",
+  "subject": "judge or provincial court judge hearing an application under subparagraph 709(1)(a)(i)",
+  "statement": "May grant an application under subpara. 709(1)(a)(i) (physical disability arising out of illness) on the evidence of a registered medical practitioner.",
+  "conditions": [
+   "Application is made under subparagraph 709(1)(a)(i)",
+   "Supported by the evidence of a registered medical practitioner"
+  ],
+  "exceptions": [],
+  "amounts": [],
+  "overrides": [],
+  "quote": "An application under subparagraph 709(1)(a)(i) may be granted on the evidence of a registered medical practitioner.",
+  "defLinks": []
+ },
+ {
+  "id": "AEA-711",
+  "section": "711",
+  "provision": "711",
+  "kind": "permission",
+  "subject": "court in the proceedings",
+  "statement": "Evidence of a witness mentioned in para. 709(1)(a) taken by a commissioner appointed under s. 710 may be admitted in evidence in the proceedings if: (a) proved by oral evidence or affidavit that the witness is unable to attend due to death, physical disability arising out of illness, or other good and sufficient cause; (b) the transcript is signed by the commissioner by or before whom it purports to have been taken; and (c) proved to the satisfaction of the court that reasonable notice of the time for taking the evidence was given to the other party and the accused/counsel or prosecutor/counsel had or might have had full opportunity to cross-examine the witness.",
+  "conditions": [
+   "Evidence of a paragraph 709(1)(a) witness was taken by a commissioner appointed under section 710",
+   "(a) Proved by oral evidence or affidavit that witness is unable to attend due to death, physical disability arising out of illness, or other good and sufficient cause",
+   "(b) Transcript of evidence is signed by the commissioner",
+   "(c) Proved to court's satisfaction that reasonable notice was given to the other party and the accused/counsel or prosecutor/counsel had or might have had full opportunity to cross-examine"
+  ],
+  "exceptions": [],
+  "amounts": [],
+  "overrides": [],
+  "quote": "Where the evidence of a witness mentioned in paragraph 709(1)(a) is taken by a commissioner appointed under section 710, it may be admitted in evidence in the proceedings if (a) it is proved by oral evidence or by affidavit that the witness is unable to attend by reason of death or physical disability arising out of illness or some other good and sufficient cause; (b) the transcript of the evidence is signed by the commissioner by or before whom it purports to have been taken; and (c) it is proved to the satisfaction of the court that reasonable notice of the time for taking the evidence was given to the other party, and that the accused or his counsel, or the prosecutor or his counsel, as the case may be, had or might have had full opportunity to cross-examine the witness.",
+  "defLinks": []
+ },
+ {
+  "id": "AEA-712-1",
+  "section": "712",
+  "provision": "712(1)",
+  "kind": "duty",
+  "subject": "party applying under paragraph 709(1)(b)",
+  "statement": "An application under para. 709(1)(b) (witness out of Canada) shall be made (a) to a judge of a superior court of criminal jurisdiction or of a court of criminal jurisdiction before which the accused is to be tried; or (b) to a provincial court judge where the accused or defendant is to be tried by a provincial court judge acting under Part XIX or XXVII.",
+  "conditions": [
+   "Application is made under paragraph 709(1)(b)"
+  ],
+  "exceptions": [],
+  "amounts": [],
+  "overrides": [],
+  "quote": "An application that is made under paragraph 709(1)(b) shall be made (a) to a judge of a superior court of criminal jurisdiction or of a court of criminal jurisdiction before which the accused is to be tried; or (b) to a provincial court judge, where the accused or defendant is to be tried by a provincial court judge acting under Part XIX or XXVII.",
+  "defLinks": []
+ },
+ {
+  "id": "AEA-712-2",
+  "section": "712",
+  "provision": "712(2)",
+  "kind": "permission",
+  "subject": "court in the proceedings",
+  "statement": "Where the evidence of a witness is taken by a commissioner appointed under s. 712, it may be admitted in evidence in the proceedings. (Subsection 712(3) is repealed.)",
+  "conditions": [
+   "Evidence of a witness is taken by a commissioner appointed under section 712"
+  ],
+  "exceptions": [],
+  "amounts": [],
+  "overrides": [],
+  "quote": "Where the evidence of a witness is taken by a commissioner appointed under this section, it may be admitted in evidence in the proceedings.",
+  "defLinks": []
+ },
+ {
+  "id": "AEA-713-1",
+  "section": "713",
+  "provision": "713(1)",
+  "kind": "power",
+  "subject": "judge or provincial court judge who appoints a commissioner",
+  "statement": "May make provision in the order to enable an accused to be present or represented by counsel when the evidence is taken; failure of the accused to be present or represented by counsel in accordance with the order does not prevent admission of the evidence in the proceedings if otherwise taken in accordance with the order and Part XXII.",
+  "conditions": [
+   "For admissibility despite absence: evidence has otherwise been taken in accordance with the order and with Part XXII"
+  ],
+  "exceptions": [],
+  "amounts": [],
+  "overrides": [],
+  "quote": "A judge or provincial court judge who appoints a commissioner may make provision in the order to enable an accused to be present or represented by counsel when the evidence is taken, but failure of the accused to be present or to be represented by counsel in accordance with the order does not prevent the admission of the evidence in the proceedings if the evidence has otherwise been taken in accordance with the order and with this Part.",
+  "defLinks": []
+ },
+ {
+  "id": "AEA-713-2",
+  "section": "713",
+  "provision": "713(2)",
+  "kind": "duty",
+  "subject": "order for the taking of evidence by commission",
+  "statement": "Shall indicate the officer of the court to whom the evidence taken under the order shall be returned.",
+  "conditions": [],
+  "exceptions": [],
+  "amounts": [],
+  "overrides": [],
+  "quote": "An order for the taking of evidence by commission shall indicate the officer of the court to whom the evidence that is taken under the order shall be returned.",
+  "defLinks": []
+ },
+ {
+  "id": "AEA-713.1",
+  "section": "713.1",
+  "provision": "713.1",
+  "kind": "saving",
+  "subject": "court in the proceedings",
+  "statement": "Evidence taken by a commissioner appointed under s. 712 shall not be excluded by reason only that it would have been taken differently in Canada, provided that the process used to take the evidence is consistent with the law of the country where it was taken and not contrary to the principles of fundamental justice.",
+  "conditions": [
+   "Evidence was taken by a commissioner appointed under section 712",
+   "Process used to take the evidence is consistent with the law of the country where it was taken",
+   "Process used to take the evidence was not contrary to the principles of fundamental justice"
+  ],
+  "exceptions": [],
+  "amounts": [],
+  "overrides": [],
+  "quote": "Evidence taken by a commissioner appointed under section 712 shall not be excluded by reason only that it would have been taken differently in Canada, provided that the process used to take the evidence is consistent with the law of the country where it was taken and that the process used to take the evidence was not contrary to the principles of fundamental justice.",
+  "defLinks": []
+ }
+]
