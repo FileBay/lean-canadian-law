@@ -4003,21 +4003,46 @@
     },
     {
       "act": "Criminal Code (C-46)",
-      "claimIssue": null,
-      "claimedOn": null,
-      "holder": null,
+      "claimIssue": 1441,
+      "claimedOn": "2026-12-16",
+      "holder": "richardsondx",
       "id": "cc-mental-disorder-appeals",
       "landedOn": null,
-      "notes": "Unclaimed remainder child. Split approved by Steward on retained parent claim #1404 (preceding procedure and sentencing split #975). Sections 672.79 and 672.8 are repeal notices with no operative rule.",
+      "notes": "28 rules cover the seven operative appeal sections. Sections 672.79 and 672.8 are repeal notices. Seven override edges include two resolved in-slice, with 95 definition links, 42 prose conditions, four combinations and eleven Lean golden checks. Accounting reports zero unaccounted items. A separate blind Steward read initially passed 180/196 fields and 14 complete rules. The final reread passed 196/196 fields, all 28 rules and eight source-presealed groups. Statement hash: stmt-1ef89170 from retained split claim #1404, filed in issue #1441. The child brief returned HTTP 404. Computed child hash: stmt-a7bd0cdd.",
       "scope": "Part XX.1, ss. 672.72 to 672.8. Split approved by Steward on claim issue #1404",
-      "status": "unclaimed",
+      "status": "done",
       "title": "Mental disorder appeals",
       "updated": "2026-12-16",
-      "verifications": [],
+      "verifications": [
+        {
+          "layer": "second-reading",
+          "who": "Separate blind Steward reviewer, OpenAI Codex GPT-6 family, same family as drafter",
+          "date": "2026-12-16",
+          "sourceVersion": "855cdfc65207a6906c414e09a77d7f93267c5356",
+          "scope": "28 rules and 196 fields across the paired Criminal Code operative Body ss. 672.72–672.78",
+          "found": "Initial 180/196 fields and 14/28 records passed. Final 196/196 fields, 28/28 records and eight independent source-presealed groups passed.",
+          "artifact": "verifications/cc-mental-disorder-appeals/steward-second-reading-final.md",
+          "artifactSha256": "04e88e80595e039e5728aa729a61ab24b0a71ebbed0fcdc02c90bcb17adf3902",
+          "notChecked": [
+            "Case law and case-specific court rules, orders and calendar computation",
+            "Earlier source versions and historical transitions in individual cases",
+            "Outcomes dependent on the recorded bilingual wording reservations",
+            "External cross-references beyond the linked dependency context"
+          ],
+          "statementHash": "stmt-1ef89170",
+          "clearsJudgementQueue": false
+        }
+      ],
       "dependsOn": [
         "pilot-cc",
-        "cc-mental-disorder-definitions"
-      ]
+        "cc-mental-disorder-definitions",
+        "cc-appeals-supreme-court"
+      ],
+      "date": "2026-12-16",
+      "sourceVersion": "Justice Canada laws-lois-xml 855cdfc65207a6906c414e09a77d7f93267c5356, C-46 EN/FR, point-in-time 2026-07-18, XML current-date 2026-07-21",
+      "comparators": "not-applicable",
+      "boundary": "not-applicable",
+      "properties": "not-applicable"
     },
     {
       "act": "Criminal Code (C-46)",
