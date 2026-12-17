@@ -5255,6 +5255,23 @@
           ],
           "statementHash": "stmt-8f0e6a1e",
           "clearsJudgementQueue": false
+        },
+        {
+          "layer": "cross-family-judge",
+          "who": "independent cross-family blind bilingual judge, Google Gemini (Gemini 4 Hydrogen (High) runner; isolated Gemini Pro advisor), judging OpenAI Codex GPT-6 draft",
+          "date": "2026-12-17",
+          "sourceVersion": "Criminal Code (C-46) EN (eng/acts/C-46.xml, sha256 acfbc183b0281f0e2817193a002a4a1893bb15abf8ebef5e761d3657b794e518) and FR (fra/lois/C-46.xml, sha256 b55a7f16c667b5fbe3c6ba37d79570391e8e50f2bdde1f5c5dcf66c91831a679), lims:pit-date 2026-07-18, current-to 2026-07-21, Justice Canada pin 855cdfc65207a6906c414e09a77d7f93267c5356",
+          "scope": "15 of 15 rules, 120 of 120 fields (kind, actor, statement, conditions, amounts, formula, overrides, defLinks), English and French bilingual pass (R. v. Daoust), plus Layer 0-2 mechanical checks",
+          "found": "5 of 15 rules ok on all 8 fields (106 ok, 4 wrong, 5 missing, 5 contestable across 120 fields; 0 anchor failures). Wrong: actor x3 (CC-715-4, CC-715.01-2, CC-715.01-6), statement x1 (CC-715-1 omits cross-examination carve-out). Missing: conditions x4 (CC-715-2 other-offence trigger; CC-715-2.1 purposes of ss. 715(1)-(2); CC-715-3 and CC-715.01-5 section scope limit, pattern 42), overrides x1 (CC-715.01-2 omits exception edge to 715.01(4)). Contestable: statement x1 & conditions x1 (CC-715.2-1 reserved EN/FR difficulty split), overrides x3 (CC-715-1, CC-715.1-1, CC-715.2-1 self-targeting unless edges). Bilingual pass: 9 agree, 5 diverge-shared-meaning, 1 diverge-escalate (715.2(1)). 5 gap calls, 3 escalations, 14 field disagreements with prior second-reading recheck. Mechanical: golden, counts, accounting (0 unaccounted), and Lean checks pass.",
+          "artifact": "verifications/cc-attendance-evidence-c/google-gemini-4-hydrogen-2026-12-17.md and verifications/cc-attendance-evidence-c/google-gemini-4-hydrogen-2026-12-17.json",
+          "artifactSha256": "93000d644576fee32cd52a337a39cfbf99b36f35d155beb1f14fb6db0e347a8f",
+          "notChecked": [
+            "case law",
+            "guidance divergence",
+            "provisions outside the closure",
+            "versions after the pinned date"
+          ],
+          "statementHash": "stmt-8f0e6a1e"
         }
       ],
       "dependsOn": [
