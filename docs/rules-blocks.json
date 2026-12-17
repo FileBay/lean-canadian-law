@@ -3783,21 +3783,48 @@
     },
     {
       "act": "Criminal Code (C-46)",
-      "claimIssue": null,
-      "claimedOn": null,
-      "holder": null,
+      "claimIssue": 1425,
+      "claimedOn": "2026-12-16",
+      "holder": "richardsondx",
       "id": "cc-mental-disorder-publication-orders",
       "landedOn": null,
-      "notes": "Unclaimed remainder child. Split approved by Steward on retained parent claim #1404 (preceding procedure and sentencing split #975). Check commencement and earlier-order application of s. 672.5011 under S.C. 2026, c. 19, ss. 53, 110 and 205(1).",
+      "notes": "23 rules covering both operative Body sections, 11 priority edges, 49 definition links and 36 prose conditions. The original rule begins 2006-01-02, its subsection (2) wording begins 2025-10-10, and the variation and revocation procedure begins 2026-07-18. S.C. 2026, c. 19, s. 110 applies that procedure to earlier section 672.501 orders. Accounting raised 1 raw T1 item on conditions imposed by the Board, explained in the author response. Independent blind same-family Steward review initially passed 141/154 fields and 12/22 whole records. The final reread passed 161/161, all 23 rules and ten sealed cases. Statement hash: stmt-1ef89170 from retained split claim #1404, filed in issue #1425. The child brief returned HTTP 404. Computed child hash: stmt-ebd4af59.",
       "scope": "Part XX.1, ss. 672.501 and 672.5011. Split approved by Steward on claim issue #1404",
-      "status": "unclaimed",
+      "status": "done",
       "title": "Publication orders",
       "updated": "2026-12-16",
-      "verifications": [],
+      "verifications": [
+        {
+          "layer": "second-reading",
+          "who": "Separate blind Steward reviewer, OpenAI Codex GPT-6 family, same family as drafter",
+          "date": "2026-12-16",
+          "sourceVersion": "855cdfc65207a6906c414e09a77d7f93267c5356",
+          "scope": "23 rules across 161 statutory fields, bilingual C-46 ss. 672.501 and 672.5011 operative Body, point-in-time 2026-07-18",
+          "found": "141/154 initial fields passed; thirteen flagged fields adjudicated. Final 161/161, all 23 records and ten sealed cases pass. The accounting flag for conditions attached to an order is adjudicated in the author record.",
+          "artifact": "verifications/cc-mental-disorder-publication-orders/steward-second-reading-final.md",
+          "artifactSha256": "7f43d00adea0c41fc6a3c6cbca420db92dc6c307a105794bcae38bd52b71d838",
+          "notChecked": [
+            "Case law and jurisdictional practice",
+            "Operative versions outside the specified source coverage",
+            "Individual offences, statutory order terms, identity, privacy impacts, and case-specific merits",
+            "Cases turning on identified bilingual risk, significant harm, or privacy wording",
+            "External Part XX.1 sections beyond the linked dependency context"
+          ],
+          "statementHash": "stmt-1ef89170",
+          "clearsJudgementQueue": false
+        }
+      ],
       "dependsOn": [
         "pilot-cc",
-        "cc-mental-disorder-definitions"
-      ]
+        "cc-mental-disorder-definitions",
+        "cc-appeals-supreme-court",
+        "cc-foundations-general"
+      ],
+      "date": "2026-12-16",
+      "sourceVersion": "Justice Canada laws-lois-xml 855cdfc65207a6906c414e09a77d7f93267c5356, C-46 EN/FR, point-in-time 2026-07-18, XML current-date 2026-07-21",
+      "comparators": "not-applicable",
+      "boundary": "not-applicable",
+      "properties": "not-applicable"
     },
     {
       "act": "Criminal Code (C-46)",
