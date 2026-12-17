@@ -1,6 +1,6 @@
 # Federal semantic coverage
 
-**39 of 7,971 encoded rules** have a proof at the stated scope across 41 verified bindings. Each block and rule ID counts once. Shared definitions in different modules count separately. Findings alone add no rule.
+**40 of 8,085 encoded rules** have a proof at the stated scope across 42 verified bindings. Each block and rule ID counts once. Shared definitions in different modules count separately. Findings alone add no rule.
 
 Some rules are encoded in **10 of 973 Acts** and **1 of 4,901 regulations**. Each instrument counts once across languages. Presence does not imply complete encoding. PCMLTFR blocks appear under the parent Act and include SOR/2002-184.
 
@@ -14,7 +14,7 @@ Some rules are encoded in **10 of 973 Acts** and **1 of 4,901 regulations**. Eac
 | Canada Labour Code (L-2) | 4 | 4 |
 | Canada Pension Plan (C-8) | 0 | 582 |
 | Canada Student Financial Assistance Act (S-22.7) | 0 | 161 |
-| Criminal Code (C-46) | 6 | 1665 |
+| Criminal Code (C-46) | 7 | 1779 |
 | Employment Insurance Act (E-5.6) | 0 | 693 |
 | Excise Tax Act (E-15) | 0 | 1599 |
 | Income Tax Act (I-3.3) | 27 | 1966 |
@@ -31,8 +31,11 @@ Some rules are encoded in **10 of 973 Acts** and **1 of 4,901 regulations**. Eac
 | bia-proposals | 0 | 271 |
 | bia-surplus-income | 0 | 28 |
 | cc-alternative-measures-b | 0 | 28 |
+| cc-appeals-commission-establishment | 0 | 28 |
+| cc-appeals-indictable-powers | 0 | 48 |
 | cc-appeals-indictable-procedure | 0 | 52 |
 | cc-appeals-indictable-rights | 0 | 32 |
+| cc-appeals-miscarriages | 0 | 17 |
 | cc-appeals-supreme-court | 0 | 25 |
 | cc-assaults | 0 | 40 |
 | cc-attendance-evidence-b | 0 | 11 |
@@ -44,14 +47,16 @@ Some rules are encoded in **10 of 973 Acts** and **1 of 4,901 regulations**. Eac
 | cc-conjugal-marriage | 0 | 23 |
 | cc-defamatory-libel | 0 | 35 |
 | cc-duties-negligence | 0 | 22 |
+| cc-extraordinary-remedies-entry | 0 | 6 |
 | cc-extraterritorial-jurisdiction | 1 | 49 |
 | cc-false-pretences | 0 | 23 |
 | cc-forgery-documents | 0 | 55 |
-| cc-foundations-general | 0 | 43 |
+| cc-foundations-general | 1 | 43 |
 | cc-hate-conversion-therapy | 0 | 61 |
 | cc-homicide-causation | 3 | 19 |
 | cc-kidnapping-trafficking-abduction | 0 | 40 |
 | cc-maid-suicide-organs | 0 | 70 |
+| cc-mental-disorder-definitions | 0 | 15 |
 | cc-murder-manslaughter | 0 | 39 |
 | cc-parties-defences | 1 | 22 |
 | cc-records-admissibility | 0 | 36 |
