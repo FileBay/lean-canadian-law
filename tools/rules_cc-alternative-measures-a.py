@@ -94,7 +94,7 @@ DATA = [
 
 GOLDEN = [
  ("golden_alternative_measures_adult_definition", '(rule_CC_715_44_ALTMEAS.kind == .definition && rule_CC_715_44_ALTMEAS.provision == "715.44") = true'),
- ("golden_police_failure_does_not_invalidate_charge", 'rule_CC_715_47_2.kind == .saving = true'),
+ ("golden_police_failure_does_not_invalidate_charge", '(rule_CC_715_47_2.kind == .saving) = true'),
  ("golden_police_consideration_duty", '(rule_CC_715_47_1.kind == .duty && rule_CC_715_47_1.provision == "715.47(1)") = true'),
  ("golden_prosecutor_consideration_duty", '(rule_CC_715_48_1.kind == .duty && rule_CC_715_48_1.provision == "715.48(1)") = true'),
  ("golden_total_and_partial_compliance_have_distinct_results", '(rule_CC_715_52_2.kind == .duty && rule_CC_715_52_3.kind == .power) = true'),
