@@ -202,6 +202,7 @@ import CaLaw.Rules.CcMentalDisorderHearingRecords
 import CaLaw.Rules.CcMentalDisorderDispositionTerms
 import CaLaw.Rules.CcMentalDisorderInitialHearings
 import CaLaw.Rules.CcMentalDisorderStays
+import CaLaw.Rules.CcMentalDisorderEnforcement
 import CaLaw.Rules.CcMentalDisorderPublicationOrders
 import CaLaw.Rules.CcMentalDisorderInterprovincialTransfers
 import CaLaw.Rules.CcMentalDisorderTreatmentOrders
