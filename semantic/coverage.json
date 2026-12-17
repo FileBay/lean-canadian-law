@@ -2,9 +2,9 @@
   "schema": "calaw-semantic-coverage/2",
   "snapshot": "855cdfc65207a6906c414e09a77d7f93267c5356",
   "totals": {
-    "encoded": 8070,
-    "verified": 39,
-    "bindings": 41
+    "encoded": 8200,
+    "verified": 40,
+    "bindings": 42
   },
   "instruments": {
     "acts_with_rules": 10,
@@ -30,8 +30,8 @@
       "verified": 0
     },
     "Criminal Code (C-46)": {
-      "encoded": 1764,
-      "verified": 6
+      "encoded": 1894,
+      "verified": 7
     },
     "Employment Insurance Act (E-5.6)": {
       "encoded": 693,
@@ -83,6 +83,12 @@
       "act": "Bankruptcy and Insolvency Act (B-3)",
       "block": "bia-surplus-income",
       "encoded": 28,
+      "verified": 0
+    },
+    {
+      "act": "Criminal Code (C-46)",
+      "block": "cc-alternative-measures-a",
+      "encoded": 16,
       "verified": 0
     },
     {
@@ -195,9 +201,15 @@
     },
     {
       "act": "Criminal Code (C-46)",
+      "block": "cc-extraordinary-remedies-review",
+      "encoded": 28,
+      "verified": 0
+    },
+    {
+      "act": "Criminal Code (C-46)",
       "block": "cc-extraterritorial-jurisdiction",
       "encoded": 49,
-      "verified": 0
+      "verified": 1
     },
     {
       "act": "Criminal Code (C-46)",
@@ -243,6 +255,30 @@
     },
     {
       "act": "Criminal Code (C-46)",
+      "block": "cc-mental-disorder-definitions",
+      "encoded": 15,
+      "verified": 0
+    },
+    {
+      "act": "Criminal Code (C-46)",
+      "block": "cc-mental-disorder-hearing-records",
+      "encoded": 22,
+      "verified": 0
+    },
+    {
+      "act": "Criminal Code (C-46)",
+      "block": "cc-mental-disorder-report-privilege",
+      "encoded": 14,
+      "verified": 0
+    },
+    {
+      "act": "Criminal Code (C-46)",
+      "block": "cc-mental-disorder-stays",
+      "encoded": 12,
+      "verified": 0
+    },
+    {
+      "act": "Criminal Code (C-46)",
       "block": "cc-murder-manslaughter",
       "encoded": 39,
       "verified": 0
@@ -252,6 +288,12 @@
       "block": "cc-parties-defences",
       "encoded": 22,
       "verified": 1
+    },
+    {
+      "act": "Criminal Code (C-46)",
+      "block": "cc-recognizances-default-enforcement",
+      "encoded": 23,
+      "verified": 0
     },
     {
       "act": "Criminal Code (C-46)",
@@ -1299,6 +1341,18 @@
       "scope": "The section 13 conviction bar for a person's own act or omission, using completed years of age at that act or omission.",
       "unresolved": [
         "Establishing age and the time of the act or omission from evidence."
+      ]
+    },
+    {
+      "semantic_id": "calaw-cc-7-7-consent-deadline",
+      "block": "cc-extraterritorial-jurisdiction",
+      "rule": "CC-7-7",
+      "competing": [],
+      "verdict": "VERIFIED",
+      "scope": "Section 7(7)'s continuation bar on declared citizenship and section 7 jurisdiction findings, using whole-day consent offsets at or after proceedings commence.",
+      "unresolved": [
+        "How citizenship and jurisdiction are established.",
+        "Calendar computation of the consent day, including any timing questions outside the stated domain."
       ]
     }
   ]

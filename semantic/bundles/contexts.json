@@ -511,5 +511,16 @@
     "original_domain": {},
     "evaluator": "CaLaw.Rules.evalRuleCcFgCond",
     "correspondence": "CaLaw.Semantics.FoundationsGeneral.underTwelve_iff"
+  },
+  "calaw-cc-7-7-consent-deadline": {
+    "bundle": "interp-cc-7-7-consent-deadline-v1",
+    "sha256": "e885bf77552de539dcff8e2ef4f6595c880182a06525bd0a3e270f7f6641464d",
+    "input_context": [
+      "The citizenship and section 7 jurisdiction findings apply to the accused and proceedings under consideration.",
+      "When present, the recorded consent is the Attorney General of Canada's consent for these proceedings, in whole-day offsets at or after commencement."
+    ],
+    "original_domain": {},
+    "evaluator": "CaLaw.Semantics.ExtraterritorialJurisdiction.blocksContinuation",
+    "correspondence": "CaLaw.Semantics.ExtraterritorialJurisdiction.blocksContinuation_iff"
   }
 }
