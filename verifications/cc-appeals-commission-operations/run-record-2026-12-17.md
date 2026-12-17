@@ -21,10 +21,10 @@ A fresh isolated same-family GPT-6 Luna reader saw only the draft data, full bil
 - `python3 tools/rules_cc-appeals-commission-operations.py` — `C-46 cc-appeals-commission-operations: 22 rules (4 definitions); 1 override edges (0 internal); 33 definition links; 14 prose conditions; 0 formulas; 1 combination theorems; 4 golden cases`; all quote, override-words and section checks pass.
 - `python3 tools/accounting.py --rules results/cc-appeals-commission-operations-rules.json --xml src-data/laws-lois-xml/eng/acts/C-46.xml` — accounting: 22 rules, 0 unaccounted items.
 - `"$LEANLAWBAR_LAKE_SHIM" env lean CaLaw/Rules/CcAppealsCommissionOperations.lean` — exits clean.
-- `python3 tools/check_golden.py --committed-only` — passes (rerun after commit; result pending at record creation).
+- `python3 tools/check_golden.py --committed-only` — GOLDEN CHECK PASSED (committed-only): every committed-file golden expectation reproduced (0 fault(s) moved to the table class).
 - `python3 tools/check_counts.py` — COUNTS CHECK PASSED.
 - `python3 tools/check_design_rules.py` — 0 errors, 87 warnings, all warnings in pre-existing files/records outside this block.
 - `rg -n '\b(sorry|native_decide)\b' CaLaw Rules --glob '*.lean'` — no matches.
 - `git diff --check` — clean.
-- Full `lake build CaLaw` — pending; to be run once after the final slice is committed.
+- `"$LEANLAWBAR_LAKE_SHIM" build CaLaw` — Build completed successfully (216 jobs); `CaLaw.Rules.CcAppealsCommissionOperations` built successfully.
 - Comparators, boundary, and properties scans are not applicable because this block contains no typed formulas.
