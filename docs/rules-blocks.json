@@ -5375,6 +5375,22 @@
             "versions after the pinned date"
           ],
           "statementHash": "stmt-e0f39e28 (verify in docs/rules-blocks.json)"
+        },
+        {
+          "layer": "cross-family-judge",
+          "who": "independent cross-family lawyer agent, Google Gemini (Gemini 4 Hydrogen High; escalated borderline calls to Gemini Pro subagent)",
+          "date": "2026-12-17",
+          "sourceVersion": "Criminal Code (C-46), Justice Canada laws-lois-xml commit 855cdfc65207a6906c414e09a77d7f93267c5356; point-in-time 2026-07-18/current-to 2026-07-21 (consolidation 2026-07-22); EN SHA-256 acfbc183b0281f0e2817193a002a4a1893bb15abf8ebef5e761d3657b794e518; FR SHA-256 b55a7f16c667b5fbe3c6ba37d79570391e8e50f2bdde1f5c5dcf66c91831a679",
+          "scope": "25 of 25 rules; all eight fields per rule (200 field verdicts); bilingual EN/FR pass; scope completeness check of Part XXI ss. 691-696.",
+          "found": "17 non-ok field verdicts across 13 rules (8 wrong: statement x3 [CC-2-ORGANIZATION, CC-693-1-A, CC-693-1-B], defLinks x5 [CC-693-1-A, CC-693-1-B, CC-695-1, CC-695-2, CC-696]; 6 missing: conditions x6 [CC-691-1-A, CC-691-2-A, CC-691-2-B, CC-692-3-A, CC-693-1-A, CC-695-1]; 3 contestable: statement x1 [CC-2-UNFIT-TO-STAND-TRIAL], conditions x1 [CC-691-2-C], overrides x1 [CC-694]); 2 escalations; plus block-scope omission of ss. 694.1 and 694.2 within Part XXI ss. 691-696. Disagrees with prior OpenAI Codex (GPT-6 Luna) second-reading ok verdicts on those 17 fields and scope completeness.",
+          "artifact": "verifications/cc-appeals-supreme-court/google-gemini-4-hydrogen-high-2026-12-17.md and verifications/cc-appeals-supreme-court/google-gemini-4-hydrogen-high-2026-12-17.json",
+          "notChecked": [
+            "case law",
+            "guidance divergence",
+            "provisions outside the closure",
+            "versions after the pinned date"
+          ],
+          "statementHash": "stmt-e0f39e28"
         }
       ],
       "title": "Appeals to the Supreme Court",
