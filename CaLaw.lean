@@ -196,3 +196,4 @@ import CaLaw.Rules.CcMentalDisorderInterprovincialTransfers
 import CaLaw.Rules.CcMentalDisorderTreatmentOrders
 import CaLaw.Rules.CcMentalDisorderAppeals
 import CaLaw.Rules.CcMentalDisorderDispositionReviews
+import CaLaw.Rules.CcMentalDisorderFitness
