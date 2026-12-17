@@ -1,6 +1,6 @@
 # Federal semantic coverage
 
-**281 of 8,862 encoded rules** have a proof at the stated scope across 283 verified bindings. Each block and rule ID counts once. Shared definitions in different modules count separately. Findings alone add no rule.
+**281 of 8,884 encoded rules** have a proof at the stated scope across 283 verified bindings. Each block and rule ID counts once. Shared definitions in different modules count separately. Findings alone add no rule.
 
 Some rules are encoded in **10 of 973 Acts** and **1 of 4,901 regulations**. Each instrument counts once across languages. Presence does not imply complete encoding. PCMLTFR blocks appear under the parent Act and include SOR/2002-184.
 
@@ -14,7 +14,7 @@ Some rules are encoded in **10 of 973 Acts** and **1 of 4,901 regulations**. Eac
 | Canada Labour Code (L-2) | 4 | 4 |
 | Canada Pension Plan (C-8) | 0 | 582 |
 | Canada Student Financial Assistance Act (S-22.7) | 0 | 161 |
-| Criminal Code (C-46) | 165 | 2556 |
+| Criminal Code (C-46) | 165 | 2578 |
 | Employment Insurance Act (E-5.6) | 22 | 693 |
 | Excise Tax Act (E-15) | 0 | 1599 |
 | Income Tax Act (I-3.3) | 42 | 1966 |
@@ -49,6 +49,7 @@ Some rules are encoded in **10 of 973 Acts** and **1 of 4,901 regulations**. Eac
 | cc-attendance-process-b | 0 | 25 |
 | cc-authority-peace-officers | 0 | 47 |
 | cc-bodily-harm-threats | 0 | 45 |
+| cc-conditional-sentence-conditions | 0 | 22 |
 | cc-conditional-sentence-eligibility | 0 | 17 |
 | cc-conditional-sentence-modification-transfer | 0 | 17 |
 | cc-conditional-sentence-supervision-breach | 0 | 41 |
