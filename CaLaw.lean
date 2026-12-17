@@ -112,6 +112,7 @@ import CaLaw.Rules.RecognizancesDefaultEnforcement
 import CaLaw.Rules.UndertakingsContinuity
 import CaLaw.Rules.AttendanceProcessA
 import CaLaw.Rules.AttendanceEvidence
+import CaLaw.Rules.CcAttendanceEvidenceA
 import CaLaw.Rules.AttendanceEvidenceB
 import CaLaw.Rules.ProbationConditions
 import CaLaw.Rules.ProbationAdministration
