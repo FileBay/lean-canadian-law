@@ -11,7 +11,8 @@ evaluator `evalRuleEiBrCond` on the generated record. Section 145(1) also
 carries a typed formula, evaluated by the generated `repayment`. Three
 further records have no condition of their own. Their evaluators here read
 the record's override edges and compose the generated evaluators of the
-rules they refer to.
+rules they refer to. The last seven records are prose only. Their readings
+match the record's statement and kind and then evaluate declared findings.
 
 Whole-dollar income and earnings, the count of weeks and every case fact
 are supplied findings.
@@ -486,5 +487,282 @@ theorem correct (caseFacts : EiBrCase) :
   simp [reference, evalRuleEiBrCond, rule_EIA_152, evalEiBrCond]
 
 end Regulations
+
+/-! ## Prose records: sections 144, 148 and 150
+
+These seven records carry no condition, formula or edge. Each reading below
+applies only while the record keeps the statement and kind it was written
+for, and then evaluates declared findings. The reading itself needs review
+against both language versions. -/
+
+/-- Whether a prose record still has the statement and kind a reading was
+    written for. -/
+def reads (rule : Rule) (statement : String) (kind : RuleKind) : Bool :=
+  rule.statement == statement && rule.kind == kind
+
+/-! ### Section 144, benefits -/
+
+namespace BenefitsDefined
+
+/-- `benefitUnderAct` records that the amount is a benefit under the Act.
+    `repaidUnderPartVII` records that it was later repaid under Part VII. -/
+structure Findings where
+  benefitUnderAct : Bool
+  repaidUnderPartVII : Bool
+
+def statement : String :=
+  "In Part VII, benefits means benefits under the Employment Insurance Act, read without reference to Part VII (benefits are determined without regard to Part VII, so they are not reduced by any benefit repayment)."
+
+/-- Whether the amount counts as benefits in Part VII. -/
+def counts (x : Findings) : Bool :=
+  reads rule_EIA_144_BENEFITS statement .definition && x.benefitUnderAct
+
+/-- Benefits are read without reference to Part VII, so a repayment under
+    that Part changes nothing. -/
+def reference (x : Findings) : Prop :=
+  x.benefitUnderAct = true
+
+theorem reads_record : reads rule_EIA_144_BENEFITS statement .definition = true := by decide
+
+theorem correct (x : Findings) : reference x ↔ counts x = true := by
+  simp [reference, counts, reads_record]
+
+example : counts ⟨true, true⟩ = true := by decide
+example : counts ⟨false, false⟩ = false := by decide
+
+end BenefitsDefined
+
+/-! ### Section 144, income -/
+
+namespace IncomeDefined
+
+/-- Whole-dollar amounts for one person and period. `itaIncome` is income as
+    determined under the Income Tax Act. The next four are the amounts
+    deducted under paragraphs 60(v.1), (w), (y) and (z). The last three are
+    the amounts included for a section 79 gain and under paragraph
+    56(1)(q.1) and subsection 56(6). -/
+structure Input where
+  itaIncome : Int
+  deducted60v1 : Int
+  deducted60w : Int
+  deducted60y : Int
+  deducted60z : Int
+  includedSection79Gain : Int
+  included56_1_q1 : Int
+  included56_6 : Int
+
+def statement : String :=
+  "In Part VII, a person's income for a period is the amount that would be their income for the period under the Income Tax Act if no amount were (a) deductible under ITA paragraphs 60(v.1), (w), (y) and (z), (b) included in respect of a gain from a disposition of property to which ITA s. 79 applies, or (c) included under ITA paragraph 56(1)(q.1) or subsection 56(6). These are computation assumptions (income is computed as if no such amount were deductible or included), not conditions on when the definition applies. The Income Tax Act computation is a named gap."
+
+/-- Income for Part VII: the listed deductions are added back and the listed
+    inclusions are taken out. Nothing is computed if the record has changed. -/
+def income (x : Input) : Option Int :=
+  if reads rule_EIA_144_INCOME statement .definition then
+    some (x.itaIncome
+      + [x.deducted60v1, x.deducted60w, x.deducted60y, x.deducted60z].foldl (· + ·) 0
+      - [x.includedSection79Gain, x.included56_1_q1, x.included56_6].foldl (· + ·) 0)
+  else none
+
+/-- The amount that would be the income if no amount were deductible under
+    the four paragraphs and none were included under the three heads. -/
+def reference (x : Input) : Option Int :=
+  some (x.itaIncome + x.deducted60v1 + x.deducted60w + x.deducted60y + x.deducted60z
+    - x.includedSection79Gain - x.included56_1_q1 - x.included56_6)
+
+theorem reads_record : reads rule_EIA_144_INCOME statement .definition = true := by decide
+
+theorem income_eq_reference (x : Input) : income x = reference x := by
+  simp only [income, reads_record, if_true, reference, List.foldl, Option.some.injEq]
+  omega
+
+def outcomeMatches (q : Input × Option Int) : Prop :=
+  income q.1 = q.2
+
+theorem outcomeMatches_iff (q : Input × Option Int) :
+    reference q.1 = q.2 ↔ outcomeMatches q := by
+  simp [outcomeMatches, income_eq_reference]
+
+example : income ⟨50000, 1000, 0, 0, 500, 2000, 0, 300⟩ = some 49200 := by decide
+
+end IncomeDefined
+
+/-! ### Section 144, Minister -/
+
+inductive Minister where
+  | nationalRevenue
+  | employmentAndSocialDevelopment
+  | other
+  deriving DecidableEq
+
+namespace MinisterDefined
+
+structure Findings where
+  minister : Minister
+  inPartVII : Bool
+
+def statement : String :=
+  "In Part VII, the Minister is the Minister of National Revenue (not the Minister of Employment and Social Development who is the Minister elsewhere in the Act)."
+
+/-- Whether the person is the Minister that Part VII refers to. -/
+def isMinister (x : Findings) : Bool :=
+  reads rule_EIA_144_MINISTER statement .definition && x.inPartVII &&
+    decide (x.minister = .nationalRevenue)
+
+def reference (x : Findings) : Prop :=
+  x.inPartVII = true ∧ x.minister = .nationalRevenue
+
+theorem reads_record : reads rule_EIA_144_MINISTER statement .definition = true := by decide
+
+theorem correct (x : Findings) : reference x ↔ isMinister x = true := by
+  simp [reference, isMinister, reads_record]
+
+example : isMinister ⟨.nationalRevenue, true⟩ = true := by decide
+example : isMinister ⟨.employmentAndSocialDevelopment, true⟩ = false := by decide
+
+end MinisterDefined
+
+/-! ### Section 144, person -/
+
+namespace PersonDefined
+
+structure Findings where
+  personUnderIta248_1 : Bool
+  inPartVII : Bool
+
+def statement : String :=
+  "In Part VII, person has the meaning given in s. 248(1) of the Income Tax Act (a named gap)."
+
+/-- Whether the subject is a person within the meaning Part VII adopts. -/
+def isPerson (x : Findings) : Bool :=
+  reads rule_EIA_144_PERSON statement .definition && x.inPartVII && x.personUnderIta248_1
+
+def reference (x : Findings) : Prop :=
+  x.inPartVII = true ∧ x.personUnderIta248_1 = true
+
+theorem reads_record : reads rule_EIA_144_PERSON statement .definition = true := by decide
+
+theorem correct (x : Findings) : reference x ↔ isPerson x = true := by
+  simp [reference, isPerson, reads_record]
+
+example : isPerson ⟨true, true⟩ = true := by decide
+example : isPerson ⟨false, true⟩ = false := by decide
+
+end PersonDefined
+
+/-! ### Section 144, taxation year -/
+
+namespace TaxationYearDefined
+
+structure Findings where
+  taxationYearUnderIta : Bool
+  inPartVII : Bool
+
+def statement : String :=
+  "In Part VII, a taxation year is a taxation year within the meaning of the Income Tax Act (a named gap; for an individual, the calendar year)."
+
+/-- Whether the period is a taxation year within the meaning Part VII adopts. -/
+def isTaxationYear (x : Findings) : Bool :=
+  reads rule_EIA_144_TY statement .definition && x.inPartVII && x.taxationYearUnderIta
+
+def reference (x : Findings) : Prop :=
+  x.inPartVII = true ∧ x.taxationYearUnderIta = true
+
+theorem reads_record : reads rule_EIA_144_TY statement .definition = true := by decide
+
+theorem correct (x : Findings) : reference x ↔ isTaxationYear x = true := by
+  simp [reference, isTaxationYear, reads_record]
+
+example : isTaxationYear ⟨true, true⟩ = true := by decide
+example : isTaxationYear ⟨false, true⟩ = false := by decide
+
+end TaxationYearDefined
+
+/-! ### Section 148: the responsible Minister -/
+
+namespace ResponsibleMinister
+
+structure Findings where
+  minister : Minister
+  provisionOfPartVII : Bool
+
+def statement : String :=
+  "The Minister of National Revenue shall administer and enforce Part VII."
+
+/-- Whether the duty to administer and enforce the provision falls on this
+    Minister. The record links to the section 144 definition, whose reading
+    identifies the Minister. -/
+def mustAdminister (x : Findings) : Bool :=
+  reads rule_EIA_148 statement .duty && rule_EIA_148.defLinks.contains "EIA-144-MINISTER" &&
+    x.provisionOfPartVII && MinisterDefined.isMinister ⟨x.minister, true⟩
+
+def reference (x : Findings) : Prop :=
+  x.provisionOfPartVII = true ∧ x.minister = .nationalRevenue
+
+theorem reads_record : reads rule_EIA_148 statement .duty = true := by decide
+
+theorem links_definition : rule_EIA_148.defLinks.contains "EIA-144-MINISTER" = true := by decide
+
+theorem correct (x : Findings) : reference x ↔ mustAdminister x = true := by
+  simp only [mustAdminister, reads_record, links_definition, Bool.true_and]
+  simp [reference, MinisterDefined.isMinister, MinisterDefined.reads_record]
+
+example : mustAdminister ⟨.nationalRevenue, true⟩ = true := by decide
+example : mustAdminister ⟨.employmentAndSocialDevelopment, true⟩ = false := by decide
+example : mustAdminister ⟨.nationalRevenue, false⟩ = false := by decide
+
+end ResponsibleMinister
+
+/-! ### Section 150: debts due to Her Majesty -/
+
+namespace CrownDebt
+
+inductive Source where
+  | partVII
+  | incomeTaxActAsApplied
+  | elsewhere
+  deriving DecidableEq
+
+inductive Route where
+  | federalCourt
+  | otherCompetentCourt
+  | incomeTaxActManner
+  | otherRoute
+  deriving DecidableEq
+
+/-- The amount may be a benefit repayment, interest, a penalty or any other
+    amount. Its kind does not matter, so it is not an input. -/
+structure Findings where
+  payableByClaimant : Bool
+  source : Source
+  route : Route
+
+def statement : String :=
+  "All benefit repayments, interest, penalties and other amounts payable by a claimant under Part VII, and under the Income Tax Act provisions as they apply for Part VII, are debts due to Her Majesty, recoverable in the Federal Court or any other court of competent jurisdiction or in any other manner the Income Tax Act provides."
+
+/-- Whether the amount is a debt due to Her Majesty that the proposed route
+    can recover. -/
+def recoverable (x : Findings) : Bool :=
+  reads rule_EIA_150 statement .definition && x.payableByClaimant &&
+    [Source.partVII, Source.incomeTaxActAsApplied].contains x.source &&
+    [Route.federalCourt, Route.otherCompetentCourt, Route.incomeTaxActManner].contains x.route
+
+def reference (x : Findings) : Prop :=
+  x.payableByClaimant = true ∧
+    (x.source = .partVII ∨ x.source = .incomeTaxActAsApplied) ∧
+    (x.route = .federalCourt ∨ x.route = .otherCompetentCourt ∨
+      x.route = .incomeTaxActManner)
+
+theorem reads_record : reads rule_EIA_150 statement .definition = true := by decide
+
+theorem correct (x : Findings) : reference x ↔ recoverable x = true := by
+  rcases x with ⟨payable, source, route⟩
+  cases source <;> cases route <;> simp [reference, recoverable, reads_record]
+
+example : recoverable ⟨true, .partVII, .federalCourt⟩ = true := by decide
+example : recoverable ⟨true, .incomeTaxActAsApplied, .incomeTaxActManner⟩ = true := by decide
+example : recoverable ⟨true, .elsewhere, .federalCourt⟩ = false := by decide
+example : recoverable ⟨false, .partVII, .federalCourt⟩ = false := by decide
+
+end CrownDebt
 
 end CaLaw.Semantics.EiBenefitRepayment
