@@ -2,9 +2,11 @@ import CaLaw.Semantics.Adapters
 
 /-! Boundary witnesses for each Criminal Code correspondence. -/
 
-/- Additional cases for the civil-power predicates and the s. 839 costs override. -/
-#guard CaLaw.Semantics.CcAppealsIndictableProcedureMeaning.CC_683_3_CIVIL.evaluate { p1 := false, p2 := true, p3 := true } == false
-#guard CaLaw.Semantics.CcAppealsIndictableProcedureMeaning.CC_683_3_CIVIL.evaluate { p1 := true, p2 := true, p3 := false } == false
+/- Additional cases for the appeal route, civil-power predicates and the s. 839 costs override. -/
+#guard CaLaw.Semantics.CcAppealsIndictableProcedureMeaning.CC_683_3_PROCESS.evaluate { p1 := true, p2 := false } == false
+#guard CaLaw.Semantics.CcAppealsIndictableProcedureMeaning.CC_683_3_CIVIL.evaluate { p1 := true, p2 := true, p3 := true, p4 := false } == false
+#guard CaLaw.Semantics.CcAppealsIndictableProcedureMeaning.CC_683_3_CIVIL.evaluate { p1 := false, p2 := true, p3 := true, p4 := true } == false
+#guard CaLaw.Semantics.CcAppealsIndictableProcedureMeaning.CC_683_3_CIVIL.evaluate { p1 := true, p2 := true, p3 := false, p4 := true } == false
 #guard CaLaw.Semantics.CcAppealsIndictableProcedureMeaning.CC_683_3_COSTS.evaluate { p1 := true, p2 := false } == false
 
 -- calaw-cc-715-44-altmeas-gate
@@ -856,12 +858,12 @@ import CaLaw.Semantics.Adapters
 #guard CaLaw.Semantics.CcAppealsIndictableProcedureMeaning.CC_683_2_3.evaluate { p1 := false } == false
 
 -- calaw-cc-683-3-civil-gate
-#guard CaLaw.Semantics.CcAppealsIndictableProcedureMeaning.CC_683_3_CIVIL.evaluate { p1 := true, p2 := true, p3 := true } == true
-#guard CaLaw.Semantics.CcAppealsIndictableProcedureMeaning.CC_683_3_CIVIL.evaluate { p1 := true, p2 := false, p3 := true } == false
+#guard CaLaw.Semantics.CcAppealsIndictableProcedureMeaning.CC_683_3_CIVIL.evaluate { p1 := true, p2 := true, p3 := true, p4 := true } == true
+#guard CaLaw.Semantics.CcAppealsIndictableProcedureMeaning.CC_683_3_CIVIL.evaluate { p1 := true, p2 := false, p3 := true, p4 := true } == false
 
 -- calaw-cc-683-3-process-gate
-#guard CaLaw.Semantics.CcAppealsIndictableProcedureMeaning.CC_683_3_PROCESS.evaluate { p1 := true } == true
-#guard CaLaw.Semantics.CcAppealsIndictableProcedureMeaning.CC_683_3_PROCESS.evaluate { p1 := false } == false
+#guard CaLaw.Semantics.CcAppealsIndictableProcedureMeaning.CC_683_3_PROCESS.evaluate { p1 := true, p2 := true } == true
+#guard CaLaw.Semantics.CcAppealsIndictableProcedureMeaning.CC_683_3_PROCESS.evaluate { p1 := false, p2 := true } == false
 
 -- calaw-cc-683-3-costs-gate
 #guard CaLaw.Semantics.CcAppealsIndictableProcedureMeaning.CC_683_3_COSTS.evaluate { p1 := true, p2 := true } == true

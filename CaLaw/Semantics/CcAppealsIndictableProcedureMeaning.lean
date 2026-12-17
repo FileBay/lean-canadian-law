@@ -1055,11 +1055,13 @@ structure Findings where
   p1 : Bool -- the powers are exercised in relation to proceedings in the court
   p2 : Bool -- the powers are not mentioned in s. 683(1)
   p3 : Bool -- the powers may be exercised by the court on appeals in civil matters
+  p4 : Bool -- the proceeding is governed by s. 683(3) under the applicable appeal route
 
 def lookup (x : Findings) (label : String) : Bool :=
   if label = "the powers are exercised in relation to proceedings in the court" then x.p1 else
   if label = "the powers are not mentioned in s. 683(1)" then x.p2 else
   if label = "the powers may be exercised by the court on appeals in civil matters" then x.p3 else
+  if label = "the proceeding is governed by s. 683(3) under the applicable appeal route" then x.p4 else
   false
 
 def evaluate (x : Findings) : Bool :=
@@ -1071,7 +1073,7 @@ def evaluate (x : Findings) : Bool :=
   else false
 
 def reference (x : CaLaw.Semantics.CcAppealsIndictableProcedureMeaning.CC_683_3_CIVIL.Findings) : Prop :=
-  (x.p1 = true) ∧ (x.p2 = true) ∧ (x.p3 = true)
+  (x.p1 = true) ∧ (x.p2 = true) ∧ (x.p3 = true) ∧ (x.p4 = true)
 
 theorem correct (x : CaLaw.Semantics.CcAppealsIndictableProcedureMeaning.CC_683_3_CIVIL.Findings) :
     reference x ↔ CaLaw.Semantics.CcAppealsIndictableProcedureMeaning.CC_683_3_CIVIL.evaluate x = true := by
@@ -1083,9 +1085,11 @@ namespace CC_683_3_PROCESS
 
 structure Findings where
   p1 : Bool -- the process is necessary to enforce the orders or sentences of the court
+  p2 : Bool -- the proceeding is governed by s. 683(3) under the applicable appeal route
 
 def lookup (x : Findings) (label : String) : Bool :=
   if label = "the process is necessary to enforce the orders or sentences of the court" then x.p1 else
+  if label = "the proceeding is governed by s. 683(3) under the applicable appeal route" then x.p2 else
   false
 
 def evaluate (x : Findings) : Bool :=
@@ -1097,7 +1101,7 @@ def evaluate (x : Findings) : Bool :=
   else false
 
 def reference (x : CaLaw.Semantics.CcAppealsIndictableProcedureMeaning.CC_683_3_PROCESS.Findings) : Prop :=
-  (x.p1 = true)
+  (x.p1 = true) ∧ (x.p2 = true)
 
 theorem correct (x : CaLaw.Semantics.CcAppealsIndictableProcedureMeaning.CC_683_3_PROCESS.Findings) :
     reference x ↔ CaLaw.Semantics.CcAppealsIndictableProcedureMeaning.CC_683_3_PROCESS.evaluate x = true := by

@@ -20162,7 +20162,7 @@
         "language": "fr"
       }
     ],
-    "interpretation_bundle_id": "interp-cc-683-3-civil-gate-v1",
+    "interpretation_bundle_id": "interp-cc-683-3-civil-gate-v2",
     "reference_representation": {
       "binder": "x : CaLaw.Semantics.CcAppealsIndictableProcedureMeaning.CC_683_3_CIVIL.Findings",
       "proposition": "CaLaw.Semantics.CcAppealsIndictableProcedureMeaning.CC_683_3_CIVIL.reference x",
@@ -20172,7 +20172,8 @@
     "variable_mapping": {
       "p1": "x.p1 = true",
       "p2": "x.p2 = true",
-      "p3": "x.p3 = true"
+      "p3": "x.p3 = true",
+      "p4": "x.p4 = true"
     },
     "domain": {},
     "assumptions": [],
@@ -20181,7 +20182,7 @@
     "native_theorem": "CaLaw.Semantics.CcAppealsIndictableProcedureMeaning.CC_683_3_CIVIL.correct",
     "route": "C",
     "dependencies": [],
-    "expected_scope": "Criminal Code 683(3) (CC-683-3-CIVIL). Declared findings for power before overrides. Test: p1&p2&p3."
+    "expected_scope": "Criminal Code 683(3) (CC-683-3-CIVIL). Declared appeal-route and branch-specific findings. Test: p1&p2&p3&p4."
   },
   {
     "protocol": "semantica-binding/1",
@@ -20204,7 +20205,7 @@
         "language": "fr"
       }
     ],
-    "interpretation_bundle_id": "interp-cc-683-3-process-gate-v1",
+    "interpretation_bundle_id": "interp-cc-683-3-process-gate-v2",
     "reference_representation": {
       "binder": "x : CaLaw.Semantics.CcAppealsIndictableProcedureMeaning.CC_683_3_PROCESS.Findings",
       "proposition": "CaLaw.Semantics.CcAppealsIndictableProcedureMeaning.CC_683_3_PROCESS.reference x",
@@ -20212,7 +20213,8 @@
       "relation": "iff"
     },
     "variable_mapping": {
-      "p1": "x.p1 = true"
+      "p1": "x.p1 = true",
+      "p2": "x.p2 = true"
     },
     "domain": {},
     "assumptions": [],
@@ -20221,7 +20223,7 @@
     "native_theorem": "CaLaw.Semantics.CcAppealsIndictableProcedureMeaning.CC_683_3_PROCESS.correct",
     "route": "C",
     "dependencies": [],
-    "expected_scope": "Criminal Code 683(3) (CC-683-3-PROCESS). Declared findings for power before overrides. Test: p1."
+    "expected_scope": "Criminal Code 683(3) (CC-683-3-PROCESS). Declared appeal-route and branch-specific findings. Test: p1&p2."
   },
   {
     "protocol": "semantica-binding/1",

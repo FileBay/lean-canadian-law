@@ -5770,26 +5770,30 @@
     "correspondence": "CaLaw.Semantics.CcAppealsIndictableProcedureMeaning.CC_683_2_3.correct"
   },
   "calaw-cc-683-3-civil-gate": {
-    "bundle": "interp-cc-683-3-civil-gate-v1",
-    "sha256": "67282ccd0669f0442f571a29693335f85aefe3e2eab732b65835c0d309b36d27",
+    "bundle": "interp-cc-683-3-civil-gate-v2",
+    "sha256": "8bc33d8f19ca4438ac45477d83c0355b0e0c9b72ae79c34d83897373d6d76725",
     "input_context": [
       "The findings concern the same court, proceeding and relevant period. Each Boolean denotes the stated premise.",
       "The court cannot derive a power to award costs prohibited by this subsection from the residual civil-appeal grant. The independent costs rule is outside this grant's three factual premises.",
       "p1 = the powers are exercised in relation to proceedings in the court",
       "p2 = the powers are not mentioned in s. 683(1)",
-      "p3 = the powers may be exercised by the court on appeals in civil matters"
+      "p3 = the powers may be exercised by the court on appeals in civil matters",
+      "The applicable appeal route must extend s. 683(3) to this proceeding. Section 822(1) excludes s. 683(3) from its s. 813 import. Section 839(2) may supply applicability subject to the required modifications, with costs governed separately by s. 839(3).",
+      "p4 = the proceeding is governed by s. 683(3) under the applicable appeal route"
     ],
     "original_domain": {},
     "evaluator": "CaLaw.Semantics.CcAppealsIndictableProcedureMeaning.CC_683_3_CIVIL.evaluate",
     "correspondence": "CaLaw.Semantics.CcAppealsIndictableProcedureMeaning.CC_683_3_CIVIL.correct"
   },
   "calaw-cc-683-3-process-gate": {
-    "bundle": "interp-cc-683-3-process-gate-v1",
-    "sha256": "888663aca9fd6da6d4c13272f2479467f3a03a2b307a3d72f3187dd501805e00",
+    "bundle": "interp-cc-683-3-process-gate-v2",
+    "sha256": "e268878d0ec965ae119dd64e9d4ae5c699b836972b0745970e1bb641eb0389e7",
     "input_context": [
       "The findings concern the same court, proceeding and relevant period. Each Boolean denotes the stated premise.",
       "The enforcing-process grant has its own necessity test. The residual civil-appeal premises and the separate costs prohibition are outside this gate.",
-      "p1 = the process is necessary to enforce the orders or sentences of the court"
+      "p1 = the process is necessary to enforce the orders or sentences of the court",
+      "The applicable appeal route must extend s. 683(3) to this proceeding. Section 822(1) excludes s. 683(3) from its s. 813 import. Section 839(2) may supply applicability subject to the required modifications, with costs governed separately by s. 839(3).",
+      "p2 = the proceeding is governed by s. 683(3) under the applicable appeal route"
     ],
     "original_domain": {},
     "evaluator": "CaLaw.Semantics.CcAppealsIndictableProcedureMeaning.CC_683_3_PROCESS.evaluate",

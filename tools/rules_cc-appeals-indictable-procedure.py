@@ -1027,7 +1027,8 @@ D1 = [
                   'matters. This residual power does not authorize an award of costs barred by s. 683(3).',
      'conditions': ['the powers are exercised in relation to proceedings in the court',
                     'the powers are not mentioned in s. 683(1)',
-                    'the powers may be exercised by the court on appeals in civil matters'],
+                    'the powers may be exercised by the court on appeals in civil matters',
+                    'the proceeding is governed by s. 683(3) under the applicable appeal route'],
      'overrides': [],
      'quote': 'A court of appeal may exercise, in relation to proceedings in the court, any powers not '
               'mentioned in subsection (1) that may be exercised by the court on appeals in civil '
@@ -1042,7 +1043,8 @@ D1 = [
      'actor': 'a court of appeal',
      'statement': 'A court of appeal may issue any process that is necessary to enforce the orders or '
                   'sentences of the court.',
-     'conditions': ['the process is necessary to enforce the orders or sentences of the court'],
+     'conditions': ['the process is necessary to enforce the orders or sentences of the court',
+                    'the proceeding is governed by s. 683(3) under the applicable appeal route'],
      'overrides': [],
      'quote': 'may issue any process that is necessary to enforce the orders or sentences of the court',
      'formula': None,
@@ -1389,9 +1391,10 @@ GOLDEN = [
      'r.conditions.contains "the court of appeal considers it in the interests of justice") && '
      'rule_CC_683_3_COSTS.kind == .prohibition && rule_CC_683_3_CIVIL.kind == .power && rule_CC_683_3_PROCESS.kind == .power && '
      '[rule_CC_683_3_CIVIL, rule_CC_683_3_PROCESS].all (·.overrides.isEmpty) && '
+     'rule_CC_683_3_CIVIL.conditions.contains "the proceeding is governed by s. 683(3) under the applicable appeal route" && '
      'rule_CC_683_3_CIVIL.conditions.contains "the powers may be exercised by the court on appeals in civil matters" && '
      '!(rule_CC_683_3_CIVIL.conditions.contains "the process is necessary to enforce the orders or sentences of the court") && '
-     'rule_CC_683_3_PROCESS.conditions == ["the process is necessary to enforce the orders or sentences of the court"] && '
+     'rule_CC_683_3_PROCESS.conditions == ["the process is necessary to enforce the orders or sentences of the court", "the proceeding is governed by s. 683(3) under the applicable appeal route"] && '
      'rule_CC_683_5.kind == .power && rule_CC_683_5_1.kind == .power && rule_CC_683_7.kind == .duty) = true'),
     # G7: counsel.
     ("golden_684_counsel",
