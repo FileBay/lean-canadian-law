@@ -192,6 +192,7 @@ import CaLaw.Rules.EtaAdminRecordsInspections
 import CaLaw.Rules.EtaAdminPrivilegeConfidentiality
 import CaLaw.Rules.CcRemoteAttendanceA
 import CaLaw.Rules.CcAppealsCommissionEstablishment
+import CaLaw.Rules.CcAppealsCommissionOperations
 import CaLaw.Rules.MiscarriagesOfJustice
 import CaLaw.Rules.ExtraordinaryRemediesEntry
 import CaLaw.Rules.ExtraordinaryRemediesReview
