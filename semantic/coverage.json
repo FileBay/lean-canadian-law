@@ -2,7 +2,7 @@
   "schema": "calaw-semantic-coverage/2",
   "snapshot": "855cdfc65207a6906c414e09a77d7f93267c5356",
   "totals": {
-    "encoded": 8774,
+    "encoded": 9108,
     "verified": 2562,
     "bindings": 2564
   },
@@ -30,7 +30,7 @@
       "verified": 0
     },
     "Criminal Code (C-46)": {
-      "encoded": 2468,
+      "encoded": 2802,
       "verified": 2468
     },
     "Employment Insurance Act (E-5.6)": {
@@ -111,6 +111,12 @@
     },
     {
       "act": "Criminal Code (C-46)",
+      "block": "cc-appeals-commission-operations",
+      "encoded": 22,
+      "verified": 0
+    },
+    {
+      "act": "Criminal Code (C-46)",
       "block": "cc-appeals-indictable-powers",
       "encoded": 48,
       "verified": 48
@@ -141,9 +147,21 @@
     },
     {
       "act": "Criminal Code (C-46)",
+      "block": "cc-arson-false-alarms",
+      "encoded": 21,
+      "verified": 0
+    },
+    {
+      "act": "Criminal Code (C-46)",
       "block": "cc-assaults",
       "encoded": 40,
       "verified": 40
+    },
+    {
+      "act": "Criminal Code (C-46)",
+      "block": "cc-attendance-evidence-a",
+      "encoded": 11,
+      "verified": 0
     },
     {
       "act": "Criminal Code (C-46)",
@@ -183,6 +201,12 @@
     },
     {
       "act": "Criminal Code (C-46)",
+      "block": "cc-conditional-sentence-conditions",
+      "encoded": 22,
+      "verified": 0
+    },
+    {
+      "act": "Criminal Code (C-46)",
       "block": "cc-conditional-sentence-eligibility",
       "encoded": 17,
       "verified": 17
@@ -210,6 +234,12 @@
       "block": "cc-custody-administration",
       "encoded": 32,
       "verified": 32
+    },
+    {
+      "act": "Criminal Code (C-46)",
+      "block": "cc-custody-sentence-calculation",
+      "encoded": 26,
+      "verified": 0
     },
     {
       "act": "Criminal Code (C-46)",
@@ -270,6 +300,24 @@
       "block": "cc-homicide-causation",
       "encoded": 19,
       "verified": 19
+    },
+    {
+      "act": "Criminal Code (C-46)",
+      "block": "cc-jury-counts-particulars",
+      "encoded": 38,
+      "verified": 0
+    },
+    {
+      "act": "Criminal Code (C-46)",
+      "block": "cc-jury-indictment-preferral",
+      "encoded": 36,
+      "verified": 0
+    },
+    {
+      "act": "Criminal Code (C-46)",
+      "block": "cc-jury-joinder-bench-warrants",
+      "encoded": 39,
+      "verified": 0
     },
     {
       "act": "Criminal Code (C-46)",
@@ -396,6 +444,18 @@
       "block": "cc-murder-manslaughter",
       "encoded": 39,
       "verified": 39
+    },
+    {
+      "act": "Criminal Code (C-46)",
+      "block": "cc-parole-ineligibility-review-application",
+      "encoded": 34,
+      "verified": 0
+    },
+    {
+      "act": "Criminal Code (C-46)",
+      "block": "cc-parole-ineligibility-review-hearing",
+      "encoded": 18,
+      "verified": 0
     },
     {
       "act": "Criminal Code (C-46)",
@@ -534,6 +594,24 @@
       "block": "cc-special-theft-rules",
       "encoded": 21,
       "verified": 21
+    },
+    {
+      "act": "Criminal Code (C-46)",
+      "block": "cc-summary-conviction-commencement",
+      "encoded": 25,
+      "verified": 0
+    },
+    {
+      "act": "Criminal Code (C-46)",
+      "block": "cc-summary-conviction-information-defects",
+      "encoded": 7,
+      "verified": 0
+    },
+    {
+      "act": "Criminal Code (C-46)",
+      "block": "cc-summary-conviction-trials",
+      "encoded": 35,
+      "verified": 0
     },
     {
       "act": "Criminal Code (C-46)",
