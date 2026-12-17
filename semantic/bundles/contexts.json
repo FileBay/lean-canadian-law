@@ -1061,5 +1061,244 @@
     },
     "evaluator": "CaLaw.Rules.GstHstCredit.adjustedIncome",
     "correspondence": "CaLaw.Semantics.GstCredit.adjustedIncome_eq"
+  },
+  "calaw-gst-122.5-1-ei": {
+    "bundle": "interp-gst-122.5-1-ei-v1",
+    "sha256": "61b715c5387799a73ceecc2c5e9a2f87f5fb817de93d51674cb427abc94af5c8",
+    "input_context": [
+      "The four findings are supplied: whether the individual is a trust, whether the individual attained 19 before the specified month, whether the individual was at any earlier time a parent who resided with their child, and whether the individual was at any earlier time married or in a common-law partnership."
+    ],
+    "original_domain": {
+      "t": "taxpayer record"
+    },
+    "evaluator": "CaLaw.Rules.GstHstCredit.eligibleIndividualDefinition",
+    "correspondence": "CaLaw.Semantics.GstCreditStatus.eligibleIndividual_eq"
+  },
+  "calaw-gst-122.5-2": {
+    "bundle": "interp-gst-122.5-2-v1",
+    "sha256": "f62470c5395b09565c5e85f97c2e99d319a2ec69637693fcfde469020aef881d",
+    "input_context": [
+      "The seven findings are supplied. The 90-day confinement test of paragraph (b) is supplied as one finding."
+    ],
+    "original_domain": {
+      "t": "taxpayer record"
+    },
+    "evaluator": "CaLaw.Rules.GstHstCredit.excludedBySubsection2",
+    "correspondence": "CaLaw.Semantics.GstCreditStatus.excluded_eq"
+  },
+  "calaw-gst-122.6-cohab": {
+    "bundle": "interp-gst-122.6-cohab-v1",
+    "sha256": "8335945a58a6d2046a6f78ee794171c148b457bbb3d10890e77090f39c687028",
+    "input_context": [
+      "Whether the person is the individual's spouse or common-law partner at the time is supplied.",
+      "Whether they live separate and apart at the time, and whether that is because of a breakdown, are supplied.",
+      "The length in days of the period of living separate and apart that includes the time is supplied as a whole number."
+    ],
+    "original_domain": {
+      "findings": "three Booleans and a natural number of days"
+    },
+    "evaluator": "CaLaw.Rules.GstHstCredit.cohabitingSpouse",
+    "correspondence": "CaLaw.Semantics.GstCreditStatus.cohabiting_eq"
+  },
+  "calaw-gst-122.5-1-qd": {
+    "bundle": "interp-gst-122.5-1-qd-v1",
+    "sha256": "00bbc0548d27a916573d2fc64d10afb769b71be2e3afda49e72817306d7e16ff",
+    "input_context": [
+      "The findings are supplied as at the beginning of the specified month.",
+      "Age is supplied in completed years.",
+      "Whether the person is an eligible individual, and whether the person is a qualified relation of anyone, are supplied."
+    ],
+    "original_domain": {
+      "findings": "six Booleans and a natural number of years"
+    },
+    "evaluator": "CaLaw.Rules.GstHstCredit.qualifiedDependant",
+    "correspondence": "CaLaw.Semantics.GstCreditStatus.qualifiedDependant_eq"
+  },
+  "calaw-gst-122.6-scp": {
+    "bundle": "interp-gst-122.6-scp-v1",
+    "sha256": "2af7c7c28cbf290655ded121e3ffef575f1d4ba8836225edffc2da2b3df41943",
+    "input_context": [
+      "Whether the paragraph (f) presumption applies, whether the individual is one of the two parents, and whether the parents are cohabiting spouses or common-law partners of each other are supplied.",
+      "The time in the month and each parent's time residing with the dependant are supplied in one common unit.",
+      "Whether the parents reside with the dependant on an approximately equal basis is supplied.",
+      "Whether both parents primarily fulfil the responsibility for care and upbringing when residing with the dependant is supplied."
+    ],
+    "original_domain": {
+      "findings": "five Booleans and three natural numbers"
+    },
+    "evaluator": "CaLaw.Rules.GstHstCredit.sharedCustodyParent",
+    "correspondence": "CaLaw.Semantics.GstCreditStatus.sharedCustody_eq"
+  },
+  "calaw-gst-122.5-1-roi": {
+    "bundle": "interp-gst-122.5-1-roi-v1",
+    "sha256": "990e31833c6a49401a49e3cb632935e7dba78c8dd62421ace5fb7a79f4b7f26d",
+    "input_context": [
+      "Residence at the end of the taxation year is supplied.",
+      "The kind of return is supplied as the ordinary return or one of the four excluded returns.",
+      "Whether the return is required to be filed, and whether it would be required if tax were payable, are supplied.",
+      "Whether the document is a prescribed form containing prescribed information filed with the Minister is supplied."
+    ],
+    "original_domain": {
+      "findings": "four Booleans and a kind of return"
+    },
+    "evaluator": "CaLaw.Rules.GstHstCredit.returnOfIncome",
+    "correspondence": "CaLaw.Semantics.GstCreditStatus.return_eq"
+  },
+  "calaw-gst-122.5-3.1": {
+    "bundle": "interp-gst-122.5-3.1-v1",
+    "sha256": "80434f3f1cf995e4833a420ade22e8ffd5087ea9744dada48239b42d4a28e703",
+    "input_context": [
+      "The amount for the particular month is supplied as an exact amount.",
+      "The amounts it is reasonable to conclude will be deemed paid in each subsequent month are supplied as exact amounts."
+    ],
+    "original_domain": {
+      "particular": "exact amount",
+      "expectedLater": "list of exact amounts"
+    },
+    "evaluator": "CaLaw.Rules.GstHstCredit.advancePaymentApplies",
+    "correspondence": "CaLaw.Semantics.GstCreditStatus.advanceApplies_eq"
+  },
+  "calaw-gst-122.5-3.2a": {
+    "bundle": "interp-gst-122.5-3.2-v1",
+    "sha256": "d5dc517590852c71c99c25bfdba7030e7b7051ac626647bcab8501c871431214",
+    "input_context": [
+      "Whether the subsection applies is supplied. Subsection (3.1) decides it.",
+      "For the particular month and each subsequent month, the amounts that subsections (3) and (3.005) would otherwise deem paid are supplied as exact amounts."
+    ],
+    "original_domain": {
+      "applies": "Boolean",
+      "particular": "pair of exact amounts",
+      "later": "list of pairs of exact amounts"
+    },
+    "evaluator": "CaLaw.Rules.GstHstCredit.advancePayment",
+    "correspondence": "CaLaw.Semantics.GstCreditStatus.advancePayment_eq"
+  },
+  "calaw-gst-122.5-3.2b": {
+    "bundle": "interp-gst-122.5-3.2-v1",
+    "sha256": "d5dc517590852c71c99c25bfdba7030e7b7051ac626647bcab8501c871431214",
+    "input_context": [
+      "Whether the subsection applies is supplied. Subsection (3.1) decides it.",
+      "For the particular month and each subsequent month, the amounts that subsections (3) and (3.005) would otherwise deem paid are supplied as exact amounts."
+    ],
+    "original_domain": {
+      "applies": "Boolean",
+      "later": "list of pairs of exact amounts"
+    },
+    "evaluator": "CaLaw.Rules.GstHstCredit.laterMonthPayments",
+    "correspondence": "CaLaw.Semantics.GstCreditStatus.laterMonths_eq"
+  },
+  "calaw-gst-122.5-4": {
+    "bundle": "interp-gst-122.5-4-v1",
+    "sha256": "9720dfaf8c788bf33a585c21bfc72bce37dce906c767ca9ac731c68bb71bb9ba",
+    "input_context": [
+      "An individual's taxation year is the calendar year, so the taxation year and each month are identified by calendar year."
+    ],
+    "original_domain": {
+      "taxYear": "natural number",
+      "month": "calendar year and month name"
+    },
+    "evaluator": "CaLaw.Rules.GstHstCredit.isSpecifiedMonth",
+    "correspondence": "CaLaw.Semantics.GstCreditStatus.specified_eq"
+  },
+  "calaw-gst-122.5-4.5": {
+    "bundle": "interp-gst-122.5-4.5-v1",
+    "sha256": "b9956336241c4ddafda40238056e4f8c3ddd2c14b7a7154e9525f9c16571d18c",
+    "input_context": [
+      "An individual's taxation year is the calendar year.",
+      "A month is supplied as a calendar year and a month name."
+    ],
+    "original_domain": {
+      "month": "calendar year and month name"
+    },
+    "evaluator": "CaLaw.Rules.GstHstCredit.taxationYearFor3005",
+    "correspondence": "CaLaw.Semantics.GstCreditStatus.taxationYear3005_eq"
+  },
+  "calaw-gst-122.5-4.6": {
+    "bundle": "interp-gst-122.5-4.6-v1",
+    "sha256": "6074bd0d85ae5ea90fe370a462f843e2e454a5107d7a882ed32d0d25110959b8",
+    "input_context": [
+      "The month is supplied as a calendar year and a month name.",
+      "The amount that subsection (3) would deem paid in the month is supplied as an exact amount."
+    ],
+    "original_domain": {
+      "month": "calendar year and month name",
+      "amountUnder3": "exact amount"
+    },
+    "evaluator": "CaLaw.Rules.GstHstCredit.amountUnder3After46",
+    "correspondence": "CaLaw.Semantics.GstCreditStatus.amountUnder3_eq"
+  },
+  "calaw-gst-122.5-5": {
+    "bundle": "interp-gst-122.5-5-v1",
+    "sha256": "95b1dd8c15e3d048bd5335e4cdf4ccb4fdea4ef084fd6514c1b86136c7067785",
+    "input_context": [
+      "Whether one of the two individuals is the qualified relation of the other in relation to the month is supplied.",
+      "Whether each would be an eligible individual but for the subsection is supplied.",
+      "Which of the two the Minister designates is supplied. The designated individual is one of the two."
+    ],
+    "original_domain": {
+      "findings": "four Booleans"
+    },
+    "evaluator": "CaLaw.Rules.GstHstCredit.eligibleAfterSubsection5",
+    "correspondence": "CaLaw.Semantics.GstCreditStatus.oneEligible_eq"
+  },
+  "calaw-gst-122.5-6a": {
+    "bundle": "interp-gst-122.5-6-v1",
+    "sha256": "decfccf8e7fa617bd08bfae1a63d405b9631c91dc57b19c63328efc0f0dc99f8",
+    "input_context": [
+      "The individuals of whom the person would be a qualified dependant are supplied as a list with each individual once.",
+      "The individual agreed on, if any, is supplied. An agreement on someone outside the list is treated as no agreement.",
+      "The individuals who are section 122.6 eligible individuals in respect of the person at the beginning of the month are supplied.",
+      "The individual the Minister designates is supplied."
+    ],
+    "original_domain": {
+      "findings": "two lists of individuals, an optional individual and an individual"
+    },
+    "evaluator": "CaLaw.Rules.GstHstCredit.dependantByAgreement",
+    "correspondence": "CaLaw.Semantics.GstCreditStatus.byAgreement_eq"
+  },
+  "calaw-gst-122.5-6b": {
+    "bundle": "interp-gst-122.5-6-v1",
+    "sha256": "decfccf8e7fa617bd08bfae1a63d405b9631c91dc57b19c63328efc0f0dc99f8",
+    "input_context": [
+      "The individuals of whom the person would be a qualified dependant are supplied as a list with each individual once.",
+      "The individual agreed on, if any, is supplied. An agreement on someone outside the list is treated as no agreement.",
+      "The individuals who are section 122.6 eligible individuals in respect of the person at the beginning of the month are supplied.",
+      "The individual the Minister designates is supplied."
+    ],
+    "original_domain": {
+      "findings": "two lists of individuals, an optional individual and an individual"
+    },
+    "evaluator": "CaLaw.Rules.GstHstCredit.dependantByEligibility",
+    "correspondence": "CaLaw.Semantics.GstCreditStatus.byEligibility_eq"
+  },
+  "calaw-gst-122.5-6c": {
+    "bundle": "interp-gst-122.5-6-v1",
+    "sha256": "decfccf8e7fa617bd08bfae1a63d405b9631c91dc57b19c63328efc0f0dc99f8",
+    "input_context": [
+      "The individuals of whom the person would be a qualified dependant are supplied as a list with each individual once.",
+      "The individual agreed on, if any, is supplied. An agreement on someone outside the list is treated as no agreement.",
+      "The individuals who are section 122.6 eligible individuals in respect of the person at the beginning of the month are supplied.",
+      "The individual the Minister designates is supplied."
+    ],
+    "original_domain": {
+      "findings": "two lists of individuals, an optional individual and an individual"
+    },
+    "evaluator": "CaLaw.Rules.GstHstCredit.dependantByDesignation",
+    "correspondence": "CaLaw.Semantics.GstCreditStatus.byDesignation_eq"
+  },
+  "calaw-gst-122.5-6.1": {
+    "bundle": "interp-gst-122.5-6.1-v1",
+    "sha256": "c37b2ee037feccc47a20c0400ad196dba3ccd32f154a68ea61ed9ecb7d1f88b9",
+    "input_context": [
+      "The event is supplied as one of six kinds, with the reason where a person ceases to be a qualified dependant.",
+      "The month of the event and the month in which notice was given, if it was, are supplied as calendar months."
+    ],
+    "original_domain": {
+      "event": "kind of event",
+      "eventMonth": "calendar year and month name",
+      "notice": "optional calendar year and month name"
+    },
+    "evaluator": "CaLaw.Rules.GstHstCredit.noticeDutyMet",
+    "correspondence": "CaLaw.Semantics.GstCreditStatus.noticeDuty_eq"
   }
 }

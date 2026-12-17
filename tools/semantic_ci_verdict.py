@@ -83,6 +83,23 @@ REQUIRED = {
     "calaw-gst-122.5-3.05",
     "calaw-gst-122.5-3.06",
     "calaw-gst-122.5-1-ai",
+    "calaw-gst-122.5-1-ei",
+    "calaw-gst-122.5-2",
+    "calaw-gst-122.6-cohab",
+    "calaw-gst-122.5-1-qd",
+    "calaw-gst-122.6-scp",
+    "calaw-gst-122.5-1-roi",
+    "calaw-gst-122.5-3.1",
+    "calaw-gst-122.5-3.2a",
+    "calaw-gst-122.5-3.2b",
+    "calaw-gst-122.5-4",
+    "calaw-gst-122.5-4.5",
+    "calaw-gst-122.5-4.6",
+    "calaw-gst-122.5-5",
+    "calaw-gst-122.5-6a",
+    "calaw-gst-122.5-6b",
+    "calaw-gst-122.5-6c",
+    "calaw-gst-122.5-6.1",
 }
 
 

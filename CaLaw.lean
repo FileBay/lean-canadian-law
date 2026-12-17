@@ -16,6 +16,7 @@ import CaLaw.Rules.CsfaLoansCertificatesLimitsProperties
 import CaLaw.Rules.CsfaRepayment
 import CaLaw.Rules.GstHstCredit
 import CaLaw.Rules.GstHstCreditPayments
+import CaLaw.Rules.GstHstCreditStatus
 import CaLaw.Rules.GstHstCreditProperties
 import CaLaw.Rules.CorpBasics
 import CaLaw.Rules.CorpBasicsProperties
