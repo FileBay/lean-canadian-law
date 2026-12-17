@@ -143,6 +143,7 @@ import CaLaw.Rules.ForgeryDocuments
 import CaLaw.Rules.HateConversionTherapy
 import CaLaw.Rules.CcMischiefGeneral
 import CaLaw.Rules.CcPartXiProtectedPremisesRecording
+import CaLaw.Rules.CcMaritimePropertyBoundaries
 import CaLaw.Rules.CppSurvivorDeathPayment
 import CaLaw.Rules.CppSurvivorDeathAmounts
 import CaLaw.Rules.CppSurvivorDeathAmountsProperties
