@@ -9025,6 +9025,36 @@ structure EiReviewCase where
   requestDay : Nat
   extendedThrough : Option Nat := none
 
+/-- The Parts expressly incorporated by Criminal Code s. 795. -/
+inductive SummaryConvictionPart where
+  | xvi | xviii | xviiiOne | xx | xxOne | xxiiPoint01
+  deriving DecidableEq, Repr
+
+/-- Established facts about the information or a specific incorporated provision. -/
+structure SummaryConvictionInformationCase where
+  underPartXXVII : Bool := false
+  /-- Whether the information must set out or negate a prescribed matter within s. 794(1). -/
+  concernsOmissionOfPrescribedMatter : Bool := false
+  incorporatedPart : Option SummaryConvictionPart := none
+  concernsCompellingAccusedAppearanceBeforeJustice : Bool := false
+  notInconsistentWithPartXXVII : Bool := false
+  deriving Repr
+
+inductive SummaryConvictionInformationCond where
+  | omission
+  | incorporation (part : SummaryConvictionPart)
+  deriving DecidableEq, Repr
+
+def SummaryConvictionInformationCond.eval (c : SummaryConvictionInformationCase)
+    (condition : SummaryConvictionInformationCond) : Bool :=
+  c.underPartXXVII && match condition with
+  | .omission => c.concernsOmissionOfPrescribedMatter
+  | .incorporation part =>
+      c.incorporatedPart == some part && match part with
+      | .xvi | .xviii => c.concernsCompellingAccusedAppearanceBeforeJustice
+      | .xviiiOne | .xx | .xxOne => c.notInconsistentWithPartXXVII
+      | .xxiiPoint01 => true
+
 /-- One hand-encoded rule. `provision` is the designation of
     the provision encoded (for example `"25(3)"`); `sectionLabel` is
     its section label in the structural layer (for example
@@ -9165,6 +9195,7 @@ structure Rule where
   /-- Alternative sets of jointly required facts for Division IV.1 applicability. -/
   ipiCond : Option (List (List IpiFact)) := none
   eiReviewCond : Option EiReviewCond := none
+  summaryConvictionInformationCond : Option SummaryConvictionInformationCond := none
   ccBhtCond : Option CcBhtCond := none
   /-- Alternative sets of jointly required facts for Division IV applicability. -/
   importedSupplyCond : Option (List (List ImportedSupplyFact)) := none
