@@ -2041,5 +2041,45 @@
     "route": "C",
     "dependencies": [],
     "expected_scope": "Section 22(2) party attribution for a specific offence committed as a consequence of the counselling, evaluated on the three declared findings."
+  },
+  {
+    "protocol": "semantica-binding/1",
+    "semantic_id": "calaw-cc-13-under-twelve",
+    "project_id": "lean-canadian-law",
+    "project_revision": "calaw-semantics-v2",
+    "lean_module": "CaLaw.Semantics.FoundationsGeneral",
+    "declaration": "CaLaw.Rules.evalRuleCcFgCond",
+    "sources": [
+      {
+        "source_id": "laws-lois-xml:C-46:13",
+        "revision": "855cdfc",
+        "sha256": "dc4350c2e063abf6c395939cc77a642124d13e81e9c375e37e6da1200fba93a0",
+        "language": "en"
+      },
+      {
+        "source_id": "laws-lois-xml:C-46:13",
+        "revision": "855cdfc",
+        "sha256": "a276d76fd4b97c78fe6ddfc1e115f32bdfb96f939bd10b340bc0bb9c0d8cdb31",
+        "language": "fr"
+      }
+    ],
+    "interpretation_bundle_id": "interp-cc-13-under-twelve-v1",
+    "reference_representation": {
+      "binder": "caseFacts : CaLaw.Rules.CcFgCase",
+      "proposition": "CaLaw.Semantics.FoundationsGeneral.underTwelve caseFacts",
+      "target": "CaLaw.Rules.evalRuleCcFgCond CaLaw.Rules.FoundationsGeneral.rule_CC_13 caseFacts = true",
+      "relation": "iff"
+    },
+    "variable_mapping": {
+      "age in completed years at the act or omission": "caseFacts.ageYears"
+    },
+    "domain": {},
+    "assumptions": [],
+    "adapter_id": null,
+    "adapter": null,
+    "native_theorem": "CaLaw.Semantics.FoundationsGeneral.underTwelve_iff",
+    "route": "C",
+    "dependencies": [],
+    "expected_scope": "The section 13 conviction bar for a person's own act or omission, using completed years of age at that act or omission."
   }
 ]

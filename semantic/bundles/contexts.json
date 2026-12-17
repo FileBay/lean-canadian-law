@@ -501,5 +501,15 @@
     "original_domain": {},
     "evaluator": "CaLaw.Rules.evalRuleCcPdCond",
     "correspondence": "CaLaw.Semantics.PartiesDefences.correct"
+  },
+  "calaw-cc-13-under-twelve": {
+    "bundle": "interp-cc-13-under-twelve-v1",
+    "sha256": "9b3e4d577ada7c3103c1b55f53d2393384e31b08d5361c0659300bba92cf741c",
+    "input_context": [
+      "The recorded age is in completed years when the person's act or omission occurred."
+    ],
+    "original_domain": {},
+    "evaluator": "CaLaw.Rules.evalRuleCcFgCond",
+    "correspondence": "CaLaw.Semantics.FoundationsGeneral.underTwelve_iff"
   }
 }
