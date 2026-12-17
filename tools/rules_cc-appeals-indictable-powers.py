@@ -1198,24 +1198,25 @@ D1 = [
      'kind': 'permission',
      'actor': 'an appellant who is in custody',
      'statement': 'An appellant who is in custody is entitled, if the appellant wishes, to be present '
-                  'at the hearing of the appeal.',
-     'conditions': ['the appellant is in custody', 'the appellant wishes to be present'],
+                  'at the hearing of the appeal. Under s. 688(2)(a), an appellant who is represented '
+                  'by counsel is not so entitled where the appeal is on a ground involving a question '
+                  'of law alone, unless rules of court provide that the appellant is entitled to be '
+                  'present or the court of appeal or a judge of that court gives the appellant leave '
+                  'to be present.',
+     'conditions': ['the appellant is in custody',
+                    'the appellant wishes to be present',
+                    'the appellant is not represented by counsel, or the appeal is not on a ground '
+                    'involving a question of law alone, or rules of court provide that the appellant '
+                    'is entitled to be present, or the court of appeal or a judge of that court has '
+                    'given the appellant leave to be present'],
      'overrides': [{'kind': 'subjectTo',
                     'target': '688(2)(a)',
                     'targetEncoded': False,
                     'words': 'Subject to subsection (2)',
-                    'note': 'The effective limit: s. 688(2)(a) removes the entitlement at the hearing '
-                            'of an appeal on a question of law alone for an appellant in custody who '
-                            'is represented by counsel, unless rules of court provide otherwise or '
-                            'leave is given. Paragraphs (b) and (c) concern other proceedings, which '
-                            's. 688(1) does not cover.'},
-                   {'kind': 'subjectTo',
-                    'target': '688(2)',
-                    'targetEncoded': False,
-                    'words': 'Subject to subsection (2)',
-                    'note': 'The literal target, subsection (2) as a whole. It resolves to the leave '
-                            'power (CC-688-2-LEAVE), which restores attendance rather than limiting '
-                            'it; the limit itself is the s. 688(2)(a) edge.'}],
+                    'note': 'The text cites subsection (2) as a whole. Of its paragraphs, only (a) '
+                            'limits the hearing of the appeal, the one proceeding s. 688(1) covers; '
+                            '(b) and (c) concern other proceedings. The rules-of-court and leave '
+                            "qualifications of s. 688(2) are in this rule's conditions."}],
      'quote': 'Subject to subsection (2), an appellant who is in custody is entitled, if he desires, '
               'to be present at the hearing of the appeal.',
      'formula': None,
@@ -1518,7 +1519,6 @@ COMBOS = [
     ("CC-686-5-d", "686(5)(a)", "notwithstanding"),
     ("CC-686-5.01-d", "686(5.01)(a)", "notwithstanding"),
     ("CC-686-6", "686(7)", "subjectTo"),
-    ("CC-688-1", "688(2)", "subjectTo"),
     ("CC-688-2-a", "688(1)", "exception"),
     ("CC-688-1", "688(2)(a)", "subjectTo"),
     ("CC-688-4", "687(1)(a)", "exception"),
@@ -1573,7 +1573,7 @@ GOLDEN = [
      'rule_CC_687_2.kind == .definition && rule_CC_687_2.overrides.any (·.kind == .deeming)) = true'),
     # G8: presence and argument.
     ("golden_688_presence",
-     '(rule_CC_688_1.kind == .permission && edgeExists rules "CC-688-1" "688(2)(a)" .subjectTo && '
+     '(rule_CC_688_1.kind == .permission && edgeExists rules "CC-688-1" "688(2)(a)" .subjectTo && rule_CC_688_1.overrides.length == 1 && '
      'edgeExists rules "CC-688-2-a" "688(1)" .exception && '
      '[rule_CC_688_2_b, rule_CC_688_2_c].all (fun r => r.kind == .exemption && r.overrides.isEmpty && '
      'r.conditions.contains "the court of appeal or a judge of that court has not given the appellant leave to be present") && '

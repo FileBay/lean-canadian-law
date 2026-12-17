@@ -61,6 +61,7 @@ All three were made, and fresh readers re-read the changed fields in both langua
 | 4 | the six s. 688 rules, all fields; the defLinks of every other rule | 96 | 1 | 3 |
 | 5 | the six s. 688 rules, all fields | 54 | 0 | 4 |
 | 6 | CC-688-2-LEAVE and CC-688-4, all fields | 18 | 0 | 3 |
+| 7 | CC-688-1, all fields, after Steward's recheck | 9 | 0 | 1 |
 
 The round 4 reader worked from the checklist items in its brief, because the brief did not list the error-patterns file. Rounds 5 and 6 read the file in full.
 
@@ -86,5 +87,7 @@ Gaps, each with its reason:
 - Part XIX trials, s. 553, re-election under ss. 561(5) and 561.1, s. 672.45 and the orders of ss. 164.2, 462.37, 738 and 739: provisions, not definitions, recorded as override edges or conditions;
 - unreasonable verdict, miscarriage of justice, substantial wrong, prejudice, fitness of sentence, sentence fixed by law and what justice requires: no statutory definition, so their content is case law;
 - rules of court: made by each court of appeal, outside the Code.
+
+After Steward's recheck of 3ed5080f, CC-688-1 changed in three ways. Its statement and conditions now carry the s. 688(2)(a) exception: a represented appellant at a hearing on a question of law alone, unless rules of court provide for presence or leave is given. It keeps the edge to s. 688(2)(a). The broader edge to s. 688(2) is removed; the literal citation of subsection (2) stays in the edge words and the note. Round 7 re-read the rule in English and French: no wrong field. One defensible finding was not taken up: the rule links no definition, because its quote uses no linkable term.
 
 The verdict files of this directory hold every finding with its reason.

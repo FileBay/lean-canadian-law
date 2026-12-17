@@ -559,11 +559,10 @@ def rule_CC_688_1 : Rule :=
     sectionLabel := "688",
     kind := .permission,
     actor := "an appellant who is in custody",
-    statement := "An appellant who is in custody is entitled, if the appellant wishes, to be present at the hearing of the appeal.",
-    conditions := ["the appellant is in custody", "the appellant wishes to be present"],
+    statement := "An appellant who is in custody is entitled, if the appellant wishes, to be present at the hearing of the appeal. Under s. 688(2)(a), an appellant who is represented by counsel is not so entitled where the appeal is on a ground involving a question of law alone, unless rules of court provide that the appellant is entitled to be present or the court of appeal or a judge of that court gives the appellant leave to be present.",
+    conditions := ["the appellant is in custody", "the appellant wishes to be present", "the appellant is not represented by counsel, or the appeal is not on a ground involving a question of law alone, or rules of court provide that the appellant is entitled to be present, or the court of appeal or a judge of that court has given the appellant leave to be present"],
     overrides := [
-      { kind := .subjectTo, target := "688(2)(a)", targetEncoded := true, words := "Subject to subsection (2)", note := "The effective limit: s. 688(2)(a) removes the entitlement at the hearing of an appeal on a question of law alone for an appellant in custody who is represented by counsel, unless rules of court provide otherwise or leave is given. Paragraphs (b) and (c) concern other proceedings, which s. 688(1) does not cover." },
-      { kind := .subjectTo, target := "688(2)", targetEncoded := true, words := "Subject to subsection (2)", note := "The literal target, subsection (2) as a whole. It resolves to the leave power (CC-688-2-LEAVE), which restores attendance rather than limiting it; the limit itself is the s. 688(2)(a) edge." },
+      { kind := .subjectTo, target := "688(2)(a)", targetEncoded := true, words := "Subject to subsection (2)", note := "The text cites subsection (2) as a whole. Of its paragraphs, only (a) limits the hearing of the appeal, the one proceeding s. 688(1) covers; (b) and (c) concern other proceedings. The rules-of-court and leave qualifications of s. 688(2) are in this rule's conditions." },
     ],
     quote := "Subject to subsection (2), an appellant who is in custody is entitled, if he desires, to be present at the hearing of the appeal.",
     formula := none,
@@ -757,10 +756,9 @@ theorem combo_edge_1 : edgeExists rules "CC-686-1-b-iii" "686(1)(a)(ii)" .notwit
 theorem combo_edge_2 : edgeExists rules "CC-686-5-d" "686(5)(a)" .notwithstanding = true := by decide
 theorem combo_edge_3 : edgeExists rules "CC-686-5.01-d" "686(5.01)(a)" .notwithstanding = true := by decide
 theorem combo_edge_4 : edgeExists rules "CC-686-6" "686(7)" .subjectTo = true := by decide
-theorem combo_edge_5 : edgeExists rules "CC-688-1" "688(2)" .subjectTo = true := by decide
-theorem combo_edge_6 : edgeExists rules "CC-688-2-a" "688(1)" .exception = true := by decide
-theorem combo_edge_7 : edgeExists rules "CC-688-1" "688(2)(a)" .subjectTo = true := by decide
-theorem combo_edge_8 : edgeExists rules "CC-688-4" "687(1)(a)" .exception = true := by decide
+theorem combo_edge_5 : edgeExists rules "CC-688-2-a" "688(1)" .exception = true := by decide
+theorem combo_edge_6 : edgeExists rules "CC-688-1" "688(2)(a)" .subjectTo = true := by decide
+theorem combo_edge_7 : edgeExists rules "CC-688-4" "687(1)(a)" .exception = true := by decide
 
 /-! ## Golden cases and worked fact patterns (kernel-checked by decide) -/
 
@@ -771,7 +769,7 @@ theorem golden_686_5_new_trial_mode : (["CC-686-5-a", "CC-686-5-b", "CC-686-5-c"
 theorem golden_686_reelection : (rule_CC_686_5_1_a.kind == .permission && rule_CC_686_5_2_ELECT.kind == .permission && rule_CC_686_5_1_b.overrides.any (·.kind == .deeming) && rule_CC_686_5_2_DEEM.overrides.any (·.kind == .deeming) && rule_CC_686_5_1_c.kind == .applicationGate && rule_CC_686_5_2_APPLY.kind == .applicationGate && edgeExists rules "CC-686-5.1-c" "561(5)" .subjectTo && edgeExists rules "CC-686-5.2-APPLY" "561.1(6)" .subjectTo) = true := by decide
 theorem golden_686_6_7_unfit : (rule_CC_686_6.kind == .duty && edgeExists rules "CC-686-6" "686(7)" .subjectTo && rule_CC_686_7.kind == .power && rule_CC_686_7.overrides.any (·.kind == .notwithstanding) && rule_CC_686_8.kind == .power) = true := by decide
 theorem golden_687_sentence_appeals : (rule_CC_687_1.kind == .duty && rule_CC_687_1.conditions.contains "the sentence is not one fixed by law" && [rule_CC_687_1_a, rule_CC_687_1_b].all (fun r => r.kind == .power && !(r.conditions.contains "the sentence is not one fixed by law")) && rule_CC_687_2.kind == .definition && rule_CC_687_2.overrides.any (·.kind == .deeming)) = true := by decide
-theorem golden_688_presence : (rule_CC_688_1.kind == .permission && edgeExists rules "CC-688-1" "688(2)(a)" .subjectTo && edgeExists rules "CC-688-2-a" "688(1)" .exception && [rule_CC_688_2_b, rule_CC_688_2_c].all (fun r => r.kind == .exemption && r.overrides.isEmpty && r.conditions.contains "the court of appeal or a judge of that court has not given the appellant leave to be present") && rule_CC_688_2_LEAVE.kind == .power && rule_CC_688_3_a.kind == .permission && rule_CC_688_3_b.kind == .duty && rule_CC_688_4.kind == .saving && (["686(1)(c)", "686(3)", "686(4)(b)(ii)", "687(1)(a)"].all (fun t => edgeExists rules "CC-688-4" t .exception))) = true := by decide
+theorem golden_688_presence : (rule_CC_688_1.kind == .permission && edgeExists rules "CC-688-1" "688(2)(a)" .subjectTo && rule_CC_688_1.overrides.length == 1 && edgeExists rules "CC-688-2-a" "688(1)" .exception && [rule_CC_688_2_b, rule_CC_688_2_c].all (fun r => r.kind == .exemption && r.overrides.isEmpty && r.conditions.contains "the court of appeal or a judge of that court has not given the appellant leave to be present") && rule_CC_688_2_LEAVE.kind == .power && rule_CC_688_3_a.kind == .permission && rule_CC_688_3_b.kind == .duty && rule_CC_688_4.kind == .saving && (["686(1)(c)", "686(3)", "686(4)(b)(ii)", "687(1)(a)"].all (fun t => edgeExists rules "CC-688-4" t .exception))) = true := by decide
 theorem golden_689_suspension : (rule_CC_689_1_a.kind == .definition && rule_CC_689_1_b.kind == .definition && rule_CC_689_1_a.conditions.contains "the accused has not waived an appeal" && rule_CC_689_2.kind == .power) = true := by decide
 theorem golden_no_amounts_no_formulas : (rules.all (fun r => r.formula.isNone && r.amounts.isEmpty) && !(rules.any (fun r => r.sectionLabel == "690"))) = true := by decide
 theorem fact_w1_curative_or_quash : (edgeExists rules "CC-686-1-b-iii" "686(1)(a)(ii)" .notwithstanding && rule_CC_686_2.kind == .duty && rule_CC_686_8.conditions.contains "the court of appeal exercises a power conferred by s. 686(2), (4), (6) or (7)") = true := by decide

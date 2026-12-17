@@ -951,10 +951,11 @@
   "section": "688",
   "kind": "permission",
   "actor": "an appellant who is in custody",
-  "statement": "An appellant who is in custody is entitled, if the appellant wishes, to be present at the hearing of the appeal.",
+  "statement": "An appellant who is in custody is entitled, if the appellant wishes, to be present at the hearing of the appeal. Under s. 688(2)(a), an appellant who is represented by counsel is not so entitled where the appeal is on a ground involving a question of law alone, unless rules of court provide that the appellant is entitled to be present or the court of appeal or a judge of that court gives the appellant leave to be present.",
   "conditions": [
    "the appellant is in custody",
-   "the appellant wishes to be present"
+   "the appellant wishes to be present",
+   "the appellant is not represented by counsel, or the appeal is not on a ground involving a question of law alone, or rules of court provide that the appellant is entitled to be present, or the court of appeal or a judge of that court has given the appellant leave to be present"
   ],
   "overrides": [
    {
@@ -962,14 +963,7 @@
     "target": "688(2)(a)",
     "targetEncoded": true,
     "words": "Subject to subsection (2)",
-    "note": "The effective limit: s. 688(2)(a) removes the entitlement at the hearing of an appeal on a question of law alone for an appellant in custody who is represented by counsel, unless rules of court provide otherwise or leave is given. Paragraphs (b) and (c) concern other proceedings, which s. 688(1) does not cover."
-   },
-   {
-    "kind": "subjectTo",
-    "target": "688(2)",
-    "targetEncoded": true,
-    "words": "Subject to subsection (2)",
-    "note": "The literal target, subsection (2) as a whole. It resolves to the leave power (CC-688-2-LEAVE), which restores attendance rather than limiting it; the limit itself is the s. 688(2)(a) edge."
+    "note": "The text cites subsection (2) as a whole. Of its paragraphs, only (a) limits the hearing of the appeal, the one proceeding s. 688(1) covers; (b) and (c) concern other proceedings. The rules-of-court and leave qualifications of s. 688(2) are in this rule's conditions."
    }
   ],
   "quote": "Subject to subsection (2), an appellant who is in custody is entitled, if he desires, to be present at the hearing of the appeal.",
