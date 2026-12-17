@@ -18,7 +18,7 @@ def rule_CC_638_1 : Rule :=
     amounts := [],
     overrides := [],
     quote := "A prosecutor or an accused is entitled to any number of challenges on the ground that",
-    defLinks := [] }
+    defLinks := ["CC-2-PROSECUTOR"] }
 
 def rule_CC_638_1_a_PANEL_NAME : Rule :=
   { id := "CC-638-1-a-PANEL-NAME",
@@ -31,20 +31,20 @@ def rule_CC_638_1_a_PANEL_NAME : Rule :=
     amounts := [],
     overrides := [],
     quote := "the name of a juror does not appear on the panel",
-    defLinks := [] }
+    defLinks := ["CC-2-PROSECUTOR"] }
 
 def rule_CC_638_1_a_MISNOMER : Rule :=
   { id := "CC-638-1-a-MISNOMER",
     provision := "638(1)(a)",
     sectionLabel := "638",
-    kind := .saving,
+    kind := .prohibition,
     actor := "the court",
     statement := "A misnomer or misdescription does not support a challenge when the court finds the panel description sufficiently designates the person referred to.",
     conditions := ["The alleged ground is a misnomer or misdescription.", "The court finds the panel description sufficiently designates the person."],
     amounts := [],
     overrides := [{ kind := .exception, target := "638(1)(a)", targetEncoded := true, words := "but no misnomer or misdescription is a ground of challenge where it appears to the court that the description given on the panel sufficiently designates the person referred to", note := "A misnomer or misdescription is not a challenge ground when the court finds the panel description sufficiently designates the person." }],
     quote := "no misnomer or misdescription is a ground of challenge where it appears to the court that the description given on the panel sufficiently designates the person referred to",
-    defLinks := [] }
+    defLinks := ["CC-2-PERSON"] }
 
 def rule_CC_638_1_b_IMPARTIALITY : Rule :=
   { id := "CC-638-1-b-IMPARTIALITY",
@@ -57,7 +57,7 @@ def rule_CC_638_1_b_IMPARTIALITY : Rule :=
     amounts := [],
     overrides := [],
     quote := "a juror is not impartial",
-    defLinks := [] }
+    defLinks := ["CC-2-PROSECUTOR"] }
 
 def rule_CC_638_1_c_CONVICTION : Rule :=
   { id := "CC-638-1-c-CONVICTION",
@@ -70,7 +70,7 @@ def rule_CC_638_1_c_CONVICTION : Rule :=
     amounts := [],
     overrides := [],
     quote := "a juror has been convicted of an offence for which they were sentenced to a term of imprisonment of two years or more and for which no pardon or record suspension is in effect",
-    defLinks := [] }
+    defLinks := ["CC-2-PROSECUTOR"] }
 
 def rule_CC_638_1_d_CITIZENSHIP : Rule :=
   { id := "CC-638-1-d-CITIZENSHIP",
@@ -83,7 +83,7 @@ def rule_CC_638_1_d_CITIZENSHIP : Rule :=
     amounts := [],
     overrides := [],
     quote := "a juror is not a Canadian citizen",
-    defLinks := [] }
+    defLinks := ["CC-2-PROSECUTOR"] }
 
 def rule_CC_638_1_e_PHYSICAL_ABILITY : Rule :=
   { id := "CC-638-1-e-PHYSICAL-ABILITY",
@@ -92,11 +92,11 @@ def rule_CC_638_1_e_PHYSICAL_ABILITY : Rule :=
     kind := .permission,
     actor := "the prosecutor or accused",
     statement := "A party may challenge a juror who remains physically unable to perform juror duties properly, even with technical, personal, interpretative or other support services provided under section 627.",
-    conditions := ["The juror is physically unable to perform juror duties properly, including with the support services provided under section 627."],
+    conditions := ["The juror remains physically unable to perform juror duties properly when assessed with the support services under section 627."],
     amounts := [],
-    overrides := [{ kind := .exception, target := "physical ability to perform juror duties", targetEncoded := false, words := "even with the aid of technical, personal, interpretative or other support services provided to the juror under section 627", note := "" }],
+    overrides := [],
     quote := "a juror, even with the aid of technical, personal, interpretative or other support services provided to the juror under section 627, is physically unable to perform properly the duties of a juror",
-    defLinks := [] }
+    defLinks := ["CC-2-PROSECUTOR"] }
 
 def rule_CC_638_1_f_LANGUAGE : Rule :=
   { id := "CC-638-1-f-LANGUAGE",
@@ -109,7 +109,7 @@ def rule_CC_638_1_f_LANGUAGE : Rule :=
     amounts := [],
     overrides := [],
     quote := "a juror does not speak the official language of Canada that is the language of the accused or the official language of Canada in which the accused can best give testimony or both official languages of Canada, where the accused is required by reason of an order under section 530 to be tried before a judge and jury who speak the official language of Canada that is the language of the accused or the official language of Canada in which the accused can best give testimony or who speak both official languages of Canada, as the case may be",
-    defLinks := [] }
+    defLinks := ["CC-2-PROSECUTOR"] }
 
 def rule_CC_638_2 : Rule :=
   { id := "CC-638-2",
@@ -118,9 +118,9 @@ def rule_CC_638_2 : Rule :=
     kind := .prohibition,
     actor := "the court",
     statement := "The court may not allow a challenge for cause on a ground outside subsection 638(1).",
-    conditions := [],
+    conditions := ["A challenge for cause is made on a ground outside subsection 638(1)."],
     amounts := [],
-    overrides := [{ kind := .exception, target := "638(1)", targetEncoded := true, words := "not mentioned in subsection (1)", note := "Subsection (1) specifies the grounds on which a challenge for cause may be made." }],
+    overrides := [],
     quote := "No challenge for cause shall be allowed on a ground not mentioned in subsection (1)",
     defLinks := [] }
 
@@ -183,11 +183,11 @@ def rule_CC_640_2 : Rule :=
     kind := .power,
     actor := "the judge",
     statement := "On application by the accused or prosecutor, or on the judge's own motion, the judge may exclude all sworn and unsworn jurors from the courtroom until the truth of the challenge ground is determined, if the judge considers the order necessary to preserve juror impartiality.",
-    conditions := ["The accused or prosecutor applies, or the judge acts on the judge's own motion.", "The judge considers exclusion necessary to preserve juror impartiality."],
+    conditions := ["A challenge on a ground mentioned in section 638 awaits determination.", "The accused or prosecutor applies, or the judge acts on the judge's own motion.", "The judge considers exclusion necessary to preserve juror impartiality."],
     amounts := [],
     overrides := [],
     quote := "the judge may order the exclusion of all jurors, sworn and unsworn, from the court room until it is determined whether the ground of challenge is true if the judge is of the opinion that the order is necessary to preserve the impartiality of the jurors",
-    defLinks := [] }
+    defLinks := ["CC-2-PROSECUTOR"] }
 
 def rule_CC_641_1 : Rule :=
   { id := "CC-641-1",
@@ -195,12 +195,25 @@ def rule_CC_641_1 : Rule :=
     sectionLabel := "641",
     kind := .duty,
     actor := "the court",
-    statement := "If a full jury and any alternate jurors have not been sworn and no cards remain to be drawn, the court must call persons directed to stand by again in card-draw order and swear them unless the judge excuses them or the accused or prosecutor challenges them.",
-    conditions := ["A full jury and any alternate jurors have not been sworn.", "No cards remain to be drawn.", "The person is not excused by the judge or challenged by the accused or prosecutor."],
+    statement := "When the jurors needed for a full jury and any required alternates have not all been sworn and no cards remain to be drawn, the court must recall persons directed to stand by in the order their cards were drawn.",
+    conditions := ["The jurors needed for a full jury and any required alternates have not all been sworn.", "No cards remain to be drawn.", "The person was directed to stand by."],
     amounts := [],
     overrides := [],
-    quote := "the persons who have been directed to stand by shall be called again in the order in which their cards were drawn and shall be sworn",
-    defLinks := [] }
+    quote := "the persons who have been directed to stand by shall be called again in the order in which their cards were drawn",
+    defLinks := ["CC-2-PERSON"] }
+
+def rule_CC_641_1_SWEAR : Rule :=
+  { id := "CC-641-1-SWEAR",
+    provision := "641(1)",
+    sectionLabel := "641",
+    kind := .duty,
+    actor := "the court",
+    statement := "The court must swear the recalled person unless the judge excuses them or the accused or prosecutor challenges them.",
+    conditions := ["The jurors needed for a full jury and any required alternates have not all been sworn.", "No cards remain to be drawn.", "The person was directed to stand by.", "The person has been recalled.", "The judge has not excused the person and neither the accused nor the prosecutor has challenged the person."],
+    amounts := [],
+    overrides := [{ kind := .exception, target := "duty to swear the recalled stand-by person", targetEncoded := false, words := "unless excused by the judge or challenged by the accused or the prosecutor", note := "The exception qualifies swearing under subsection (1)." }],
+    quote := "and shall be sworn, unless excused by the judge or challenged by the accused or the prosecutor",
+    defLinks := ["CC-2-PERSON", "CC-2-PROSECUTOR"] }
 
 def rule_CC_641_2 : Rule :=
   { id := "CC-641-2",
@@ -208,12 +221,25 @@ def rule_CC_641_2 : Rule :=
     sectionLabel := "641",
     kind := .power,
     actor := "the prosecutor",
-    statement := "Before a person is sworn under subsection (1), if other panel persons become available, the prosecutor may require their cards to be put into and drawn from the box under section 631; those persons are dealt with before the previously stood-by persons are recalled.",
+    statement := "If other panel persons become available before a person is sworn under subsection (1), the prosecutor may require their cards to be put into and drawn from the box under section 631.",
     conditions := ["A person has not yet been sworn under subsection (1).", "Other persons in the panel become available."],
     amounts := [],
     overrides := [],
     quote := "the prosecutor may require the cards of those persons to be put into and drawn from the box in accordance with section 631",
-    defLinks := [] }
+    defLinks := ["CC-2-PERSON", "CC-2-PROSECUTOR"] }
+
+def rule_CC_641_2_PRIORITY : Rule :=
+  { id := "CC-641-2-PRIORITY",
+    provision := "641(2)",
+    sectionLabel := "641",
+    kind := .duty,
+    actor := "the court and jury-selection participants",
+    statement := "If the prosecutor uses this card process, the newly available persons must be challenged, directed to stand by, excused or sworn, as applicable, before the original stand-bys are recalled.",
+    conditions := ["Other panel persons became available before a person was sworn under subsection (1), and the prosecutor uses the card process under subsection (2)."],
+    amounts := [],
+    overrides := [],
+    quote := "those persons shall be challenged, directed to stand by, excused or sworn, as the case may be, before the persons who were originally directed to stand by are called again",
+    defLinks := ["CC-2-PERSON", "CC-2-PROSECUTOR"] }
 
 def rule_CC_642_1 : Rule :=
   { id := "CC-642-1",
@@ -224,9 +250,9 @@ def rule_CC_642_1 : Rule :=
     statement := "If a full jury and any alternate jurors considered advisable cannot be provided despite compliance with the relevant Part provisions, the court may, at the prosecutor's request, order the sheriff or other proper officer to summon without delay the number of persons the court directs, whether or not qualified as jurors, to provide the full jury and alternate jurors.",
     conditions := ["The relevant provisions of Part XX have been complied with.", "A full jury and any alternate jurors considered advisable cannot be provided.", "The prosecutor requests the order."],
     amounts := [],
-    overrides := [{ kind := .notwithstanding, target := "relevant provisions of Part XX", targetEncoded := false, words := "notwithstanding that the relevant provisions of this Part have been complied with", note := "" }],
+    overrides := [],
     quote := "the court may, at the request of the prosecutor, order the sheriff or other proper officer to summon without delay as many persons, whether qualified jurors or not, as the court directs",
-    defLinks := [] }
+    defLinks := ["CC-2-PERSON", "CC-2-PROSECUTOR"] }
 
 def rule_CC_642_2 : Rule :=
   { id := "CC-642-2",
@@ -252,7 +278,7 @@ def rule_CC_642_3 : Rule :=
     amounts := [],
     overrides := [],
     quote := "The names of the persons who are summoned under this section shall be added to the general panel for the purposes of the trial",
-    defLinks := [] }
+    defLinks := ["CC-2-PERSON"] }
 
 def rule_CC_642_1_1 : Rule :=
   { id := "CC-642.1-1",
@@ -260,11 +286,24 @@ def rule_CC_642_1_1 : Rule :=
     sectionLabel := "642.1",
     kind := .duty,
     actor := "alternate jurors",
-    statement := "Alternate jurors must attend when presentation of evidence on the merits begins and, if the jury is not full, replace absent jurors in the order their cards were drawn under subsection 631(3).",
-    conditions := ["Presentation of evidence on the merits is commencing.", "The jury is not full for substitution."],
+    statement := "Alternate jurors must attend at the commencement of presentation of evidence on the merits.",
+    conditions := ["Presentation of evidence on the merits is commencing."],
     amounts := [],
     overrides := [],
     quote := "Alternate jurors shall attend at the commencement of the presentation of the evidence on the merits",
+    defLinks := [] }
+
+def rule_CC_642_1_1_SUBSTITUTE : Rule :=
+  { id := "CC-642.1-1-SUBSTITUTE",
+    provision := "642.1(1)",
+    sectionLabel := "642.1",
+    kind := .duty,
+    actor := "alternate jurors",
+    statement := "If the jury is not full at that stage, attending alternates must replace absent jurors in the order their cards were drawn under subsection 631(3).",
+    conditions := ["Presentation of evidence on the merits is commencing.", "The jury is not full."],
+    amounts := [],
+    overrides := [],
+    quote := "shall replace any absent juror, in the order in which their cards were drawn under subsection 631(3)",
     defLinks := [] }
 
 def rule_CC_642_1_2 : Rule :=
@@ -299,11 +338,24 @@ def rule_CC_643_1_1 : Rule :=
     sectionLabel := "643",
     kind := .duty,
     actor := "the court",
-    statement := "The name of each sworn juror, including an alternate, must be kept apart until that juror is excused or the jury returns its verdict or is discharged; the name is then returned to the box as often as occasion arises while an issue remains for jury trial.",
-    conditions := ["A juror, including an alternate juror, has been sworn; the name is kept apart until that juror is excused or the jury gives its verdict or is discharged.", "While an issue remains to be tried before a jury, the name is returned to the box as often as occasion arises."],
+    statement := "Keep the name of each sworn juror, including a sworn alternate, apart until that juror is excused or the jury gives its verdict or is discharged.",
+    conditions := ["A juror, including an alternate juror, has been sworn."],
     amounts := [],
     overrides := [],
-    quote := "The name of each juror, including alternate jurors, who is sworn shall be kept apart",
+    quote := "The name of each juror, including alternate jurors, who is sworn shall be kept apart until the juror is excused or the jury gives its verdict or is discharged",
+    defLinks := [] }
+
+def rule_CC_643_1_1_RETURN : Rule :=
+  { id := "CC-643-1.1-RETURN",
+    provision := "643(1.1)",
+    sectionLabel := "643",
+    kind := .duty,
+    actor := "the court",
+    statement := "Once the sworn juror is excused or the jury gives its verdict or is discharged, return the name to the box as often as occasion arises while an issue remains to be tried by a jury.",
+    conditions := ["The sworn juror has been excused, or the jury has given its verdict or been discharged.", "An occasion to return the name arises while an issue remains to be tried before a jury."],
+    amounts := [],
+    overrides := [],
+    quote := "at which time the name shall be returned to the box as often as occasion arises, as long as an issue remains to be tried before a jury",
     defLinks := [] }
 
 def rule_CC_643_2 : Rule :=
@@ -312,10 +364,10 @@ def rule_CC_643_2 : Rule :=
     sectionLabel := "643",
     kind := .power,
     actor := "the court",
-    statement := "The court may try an issue with all or part of a jury that tried or was drawn to try another issue without re-swearing them.",
-    conditions := ["The court is trying another issue with the same jury, in whole or in part."],
+    statement := "The court may try an issue with all or part of a jury that previously tried or was drawn to try another issue without swearing the jurors again.",
+    conditions := ["The proposed jury, in whole or in part, previously tried or was drawn to try another issue."],
     amounts := [],
-    overrides := [{ kind := .subjectTo, target := "Part XX challenge, excusal and stand-by provisions", targetEncoded := false, words := "subject to the provisions of this Part relating to challenges, orders to excuse and directions to stand by", note := "This subsection-level source edge records the qualification on reconstitution, encoded as a separate duty in CC-643-2-RECONSTITUTE; it does not qualify the permission to try the issue with the same jury." }],
+    overrides := [],
     quote := "The court may try an issue with the same jury in whole or in part that previously tried or was drawn to try another issue, without the jurors being sworn again",
     defLinks := [] }
 
@@ -325,12 +377,25 @@ def rule_CC_643_2_RECONSTITUTE : Rule :=
     sectionLabel := "643",
     kind := .duty,
     actor := "the court",
-    statement := "If the prosecutor or accused objects to any juror, or the court excuses any juror, the court must direct those persons to withdraw and draw enough cards to make up a full jury; subject to Part XX rules on challenges, excusals and stand-by directions, the persons whose cards are drawn must be sworn.",
-    conditions := ["The court is trying another issue with the same jury, in whole or in part.", "The prosecutor or accused objects to a juror, or the court excuses a juror."],
+    statement := "If the prosecutor or accused objects to a juror in the reused jury, or the court excuses a juror, the court must direct those persons to withdraw and direct the drawing of enough cards to make up a full jury.",
+    conditions := ["The court proposes to use all or part of a jury that previously tried or was drawn to try another issue.", "The prosecutor or accused objects to a juror, or the court excuses a juror."],
     amounts := [],
-    overrides := [{ kind := .subjectTo, target := "Part XX challenge, excusal and stand-by provisions", targetEncoded := false, words := "subject to the provisions of this Part relating to challenges, orders to excuse and directions to stand by", note := "" }],
-    quote := "if the prosecutor or the accused objects to any of the jurors or the court excuses any of the jurors, the court shall order those persons to withdraw and shall direct that the required number of cards to make up a full jury be drawn and, subject to the provisions of this Part relating to challenges, orders to excuse and directions to stand by, the persons whose cards are drawn shall be sworn",
-    defLinks := [] }
+    overrides := [],
+    quote := "if the prosecutor or the accused objects to any of the jurors or the court excuses any of the jurors, the court shall order those persons to withdraw and shall direct that the required number of cards to make up a full jury be drawn",
+    defLinks := ["CC-2-PERSON", "CC-2-PROSECUTOR"] }
+
+def rule_CC_643_2_RECONSTITUTE_SWEAR : Rule :=
+  { id := "CC-643-2-RECONSTITUTE-SWEAR",
+    provision := "643(2)",
+    sectionLabel := "643",
+    kind := .duty,
+    actor := "the court",
+    statement := "The court must swear the persons whose cards are drawn to reconstitute the jury, subject to the Part XX provisions on challenges, orders to excuse and directions to stand by.",
+    conditions := ["The court proposes to use all or part of a jury that previously tried or was drawn to try another issue.", "The prosecutor or accused objects to a juror, or the court excuses a juror.", "The persons' cards are drawn as replacements under subsection (2)."],
+    amounts := [],
+    overrides := [{ kind := .subjectTo, target := "Part XX challenge, excusal and stand-by provisions", targetEncoded := false, words := "subject to the provisions of this Part relating to challenges, orders to excuse and directions to stand by", note := "The qualification applies to swearing the replacements." }],
+    quote := "subject to the provisions of this Part relating to challenges, orders to excuse and directions to stand by, the persons whose cards are drawn shall be sworn",
+    defLinks := ["CC-2-PERSON", "CC-2-PROSECUTOR"] }
 
 def rule_CC_643_3 : Rule :=
   { id := "CC-643-3",
@@ -364,12 +429,12 @@ def rule_CC_644_1_1 : Rule :=
     sectionLabel := "644",
     kind := .power,
     actor := "the judge",
-    statement := "Before the jury has begun to hear evidence, the judge may select another juror to replace a juror unable to continue because of illness or another reasonable cause, either by drawing from available summoned jurors at court or using section 642's procedure.",
+    statement := "Before the jury has begun to hear evidence, the judge may select another juror to replace a juror unable to continue because of illness or another reasonable cause, either by drawing a name from a panel of persons summoned to act as jurors and available at the court at the time of replacement, or by using the procedure under section 642.",
     conditions := ["The juror cannot continue because of illness or another reasonable cause.", "The jury has not yet begun to hear evidence."],
     amounts := [],
     overrides := [],
     quote := "A judge may select another juror to take the place of a juror who by reason of illness or other reasonable cause cannot continue to act",
-    defLinks := [] }
+    defLinks := ["CC-2-PERSON"] }
 
 def rule_CC_644_2 : Rule :=
   { id := "CC-644-2",
@@ -377,11 +442,37 @@ def rule_CC_644_2 : Rule :=
     sectionLabel := "644",
     kind := .definition,
     actor := "the Act",
-    statement := "If during trial a juror dies or is discharged under subsection (1), the jury is deemed properly constituted for all trial purposes and the trial proceeds to verdict, unless the judge directs otherwise and provided the jury is not reduced below ten.",
-    conditions := ["During trial a juror dies or is discharged under subsection (1).", "The judge does not direct otherwise.", "The number of jurors is not reduced below ten."],
+    statement := "On a juror's death or discharge under subsection (1) during trial, the jury is deemed to remain properly constituted for all purposes of the trial if at least ten jurors remain and the judge does not direct otherwise.",
+    conditions := ["During trial a juror dies or is discharged under subsection (1).", "The judge does not direct otherwise.", "The number of jurors remains at least ten."],
     amounts := [],
-    overrides := [{ kind := .deeming, target := "jury remains properly constituted for all trial purposes", targetEncoded := false, words := "be deemed to remain properly constituted for all purposes of the trial", note := "" }],
+    overrides := [{ kind := .deeming, target := "jury remains properly constituted for all trial purposes", targetEncoded := false, words := "be deemed to remain properly constituted for all purposes of the trial", note := "" }, { kind := .exception, target := "deemed constitution and continuation of the jury trial under subsection (2)", targetEncoded := false, words := "unless the judge otherwise directs", note := "This qualification applies to the subsection (2) regime, including trial continuation and verdict." }],
     quote := "the jury shall, unless the judge otherwise directs and if the number of jurors is not reduced below ten, be deemed to remain properly constituted for all purposes of the trial",
+    defLinks := [] }
+
+def rule_CC_644_2_CONTINUE : Rule :=
+  { id := "CC-644-2-CONTINUE",
+    provision := "644(2)",
+    sectionLabel := "644",
+    kind := .duty,
+    actor := "the trial court",
+    statement := "The trial must proceed under subsection (2).",
+    conditions := ["During trial a juror dies or is discharged under subsection (1).", "The judge does not direct otherwise.", "The number of jurors remains at least ten."],
+    amounts := [],
+    overrides := [],
+    quote := "the trial shall proceed",
+    defLinks := [] }
+
+def rule_CC_644_2_VERDICT : Rule :=
+  { id := "CC-644-2-VERDICT",
+    provision := "644(2)",
+    sectionLabel := "644",
+    kind := .permission,
+    actor := "the jury",
+    statement := "The jury may give a verdict under subsection (2).",
+    conditions := ["During trial a juror dies or is discharged under subsection (1).", "The judge does not direct otherwise.", "The number of jurors remains at least ten."],
+    amounts := [],
+    overrides := [],
+    quote := "a verdict may be given accordingly",
     defLinks := [] }
 
 def rule_CC_644_3 : Rule :=
@@ -398,8 +489,8 @@ def rule_CC_644_3 : Rule :=
     defLinks := [] }
 
 def sectionLabels : List String := ["638", "639", "640", "641", "642", "642.1", "643", "644"]
-def definitionIds : List String := []
-def rules : List Rule := [rule_CC_638_1, rule_CC_638_1_a_PANEL_NAME, rule_CC_638_1_a_MISNOMER, rule_CC_638_1_b_IMPARTIALITY, rule_CC_638_1_c_CONVICTION, rule_CC_638_1_d_CITIZENSHIP, rule_CC_638_1_e_PHYSICAL_ABILITY, rule_CC_638_1_f_LANGUAGE, rule_CC_638_2, rule_CC_639_1, rule_CC_639_2, rule_CC_639_3, rule_CC_640_1, rule_CC_640_2, rule_CC_641_1, rule_CC_641_2, rule_CC_642_1, rule_CC_642_2, rule_CC_642_3, rule_CC_642_1_1, rule_CC_642_1_2, rule_CC_643_1, rule_CC_643_1_1, rule_CC_643_2, rule_CC_643_2_RECONSTITUTE, rule_CC_643_3, rule_CC_644_1, rule_CC_644_1_1, rule_CC_644_2, rule_CC_644_3]
+def definitionIds : List String := ["CC-2-PROSECUTOR", "CC-2-PERSON"]
+def rules : List Rule := [rule_CC_638_1, rule_CC_638_1_a_PANEL_NAME, rule_CC_638_1_a_MISNOMER, rule_CC_638_1_b_IMPARTIALITY, rule_CC_638_1_c_CONVICTION, rule_CC_638_1_d_CITIZENSHIP, rule_CC_638_1_e_PHYSICAL_ABILITY, rule_CC_638_1_f_LANGUAGE, rule_CC_638_2, rule_CC_639_1, rule_CC_639_2, rule_CC_639_3, rule_CC_640_1, rule_CC_640_2, rule_CC_641_1, rule_CC_641_1_SWEAR, rule_CC_641_2, rule_CC_641_2_PRIORITY, rule_CC_642_1, rule_CC_642_2, rule_CC_642_3, rule_CC_642_1_1, rule_CC_642_1_1_SUBSTITUTE, rule_CC_642_1_2, rule_CC_643_1, rule_CC_643_1_1, rule_CC_643_1_1_RETURN, rule_CC_643_2, rule_CC_643_2_RECONSTITUTE, rule_CC_643_2_RECONSTITUTE_SWEAR, rule_CC_643_3, rule_CC_644_1, rule_CC_644_1_1, rule_CC_644_2, rule_CC_644_2_CONTINUE, rule_CC_644_2_VERDICT, rule_CC_644_3]
 
 theorem ids_unique : idsUnique rules = true := by decide
 theorem sections_exist : sectionsExist sectionLabels rules = true := by decide
@@ -407,17 +498,26 @@ theorem provisions_match_sections : provisionsMatchSections rules = true := by d
 theorem quotes_present : quotesPresent rules = true := by decide
 theorem overrides_resolve : overridesResolve rules = true := by decide
 theorem def_links_resolve : defLinksResolve definitionIds rules = true := by decide
-theorem golden_rule_CC_638_1_a_MISNOMER : (rule_CC_638_1_a_MISNOMER).kind = .saving := by decide
+theorem golden_rule_CC_638_1_a_MISNOMER : (rule_CC_638_1_a_MISNOMER).kind = .prohibition := by decide
 theorem golden_rule_CC_638_1_c_CONVICTION : (rule_CC_638_1_c_CONVICTION).kind = .permission := by decide
 theorem golden_rule_CC_640_1 : (rule_CC_640_1).kind = .duty := by decide
 theorem golden_rule_CC_642_1_1 : (rule_CC_642_1_1).kind = .duty := by decide
+theorem golden_rule_CC_641_1_SWEAR : (rule_CC_641_1_SWEAR).kind = .duty := by decide
+theorem golden_rule_CC_642_1_1_SUBSTITUTE : (rule_CC_642_1_1_SUBSTITUTE).kind = .duty := by decide
+theorem golden_rule_CC_643_1_1_RETURN : (rule_CC_643_1_1_RETURN).kind = .duty := by decide
+theorem golden_rule_CC_643_2_RECONSTITUTE_SWEAR : (rule_CC_643_2_RECONSTITUTE_SWEAR).kind = .duty := by decide
+theorem golden_rule_CC_644_2_CONTINUE : (rule_CC_644_2_CONTINUE).kind = .duty := by decide
+theorem golden_rule_CC_644_2_VERDICT : (rule_CC_644_2_VERDICT).kind = .permission := by decide
 theorem golden_rule_CC_644_2 : (rule_CC_644_2).kind = .definition := by decide
 theorem golden_rule_CC_644_3 : (rule_CC_644_3).kind = .power := by decide
 theorem golden_case_rule_CC_638_1_a_MISNOMER : (rule_CC_638_1_a_MISNOMER).statement = "A misnomer or misdescription does not support a challenge when the court finds the panel description sufficiently designates the person referred to." ∧ (rule_CC_638_1_a_MISNOMER).conditions = ["The alleged ground is a misnomer or misdescription.", "The court finds the panel description sufficiently designates the person."] := by decide
 theorem golden_case_rule_CC_638_1_c_CONVICTION : (rule_CC_638_1_c_CONVICTION).statement = "A party may challenge a juror convicted of an offence for which the juror was sentenced to imprisonment for at least two years, if no pardon or record suspension is in effect for that offence." ∧ (rule_CC_638_1_c_CONVICTION).conditions = ["The juror was convicted of an offence.", "The sentence was imprisonment for at least two years.", "No pardon or record suspension is in effect for the offence."] := by decide
 theorem golden_case_rule_CC_640_1 : (rule_CC_640_1).statement = "On a section 638 challenge, the judge must determine whether the alleged ground is true and, if satisfied it is true, must not swear the juror." ∧ (rule_CC_640_1).conditions = ["A challenge is made on a ground mentioned in section 638."] := by decide
-theorem golden_case_rule_CC_642_1_1 : (rule_CC_642_1_1).statement = "Alternate jurors must attend when presentation of evidence on the merits begins and, if the jury is not full, replace absent jurors in the order their cards were drawn under subsection 631(3)." ∧ (rule_CC_642_1_1).conditions = ["Presentation of evidence on the merits is commencing.", "The jury is not full for substitution."] := by decide
-theorem golden_case_rule_CC_644_2 : (rule_CC_644_2).statement = "If during trial a juror dies or is discharged under subsection (1), the jury is deemed properly constituted for all trial purposes and the trial proceeds to verdict, unless the judge directs otherwise and provided the jury is not reduced below ten." ∧ (rule_CC_644_2).conditions = ["During trial a juror dies or is discharged under subsection (1).", "The judge does not direct otherwise.", "The number of jurors is not reduced below ten."] := by decide
+theorem golden_case_rule_CC_642_1_1_SUBSTITUTE : (rule_CC_642_1_1_SUBSTITUTE).statement = "If the jury is not full at that stage, attending alternates must replace absent jurors in the order their cards were drawn under subsection 631(3)." ∧ (rule_CC_642_1_1_SUBSTITUTE).conditions = ["Presentation of evidence on the merits is commencing.", "The jury is not full."] := by decide
+theorem golden_case_rule_CC_642_1_1 : (rule_CC_642_1_1).statement = "Alternate jurors must attend at the commencement of presentation of evidence on the merits." ∧ (rule_CC_642_1_1).conditions = ["Presentation of evidence on the merits is commencing."] := by decide
+theorem golden_case_rule_CC_641_1 : (rule_CC_641_1).statement = "When the jurors needed for a full jury and any required alternates have not all been sworn and no cards remain to be drawn, the court must recall persons directed to stand by in the order their cards were drawn." ∧ (rule_CC_641_1).conditions = ["The jurors needed for a full jury and any required alternates have not all been sworn.", "No cards remain to be drawn.", "The person was directed to stand by."] := by decide
+theorem golden_case_rule_CC_643_1_1 : (rule_CC_643_1_1).statement = "Keep the name of each sworn juror, including a sworn alternate, apart until that juror is excused or the jury gives its verdict or is discharged." ∧ (rule_CC_643_1_1).conditions = ["A juror, including an alternate juror, has been sworn."] := by decide
+theorem golden_case_rule_CC_644_2 : (rule_CC_644_2).statement = "On a juror's death or discharge under subsection (1) during trial, the jury is deemed to remain properly constituted for all purposes of the trial if at least ten jurors remain and the judge does not direct otherwise." ∧ (rule_CC_644_2).conditions = ["During trial a juror dies or is discharged under subsection (1).", "The judge does not direct otherwise.", "The number of jurors remains at least ten."] := by decide
 theorem golden_case_rule_CC_644_3 : (rule_CC_644_3).statement = "If the jury falls below ten during trial, the judge may, with the parties' consent, discharge the jurors, continue the trial without a jury and render a verdict." ∧ (rule_CC_644_3).conditions = ["During trial, the jury is reduced below ten.", "The parties consent."] := by decide
 
 end CaLaw.Rules.CcJuryChallengesReplacement

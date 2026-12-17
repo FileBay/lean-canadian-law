@@ -4369,7 +4369,7 @@
       "holder": "IntoTheDerk",
       "id": "cc-jury-challenges-replacement",
       "landedOn": null,
-      "notes": "30 rules across all 8 live Body sections in scope (ss. 638–644, including 642.1); the grouped 636 and 637 repeal is metadata. Eight override edges, 2 targeting provisions encoded in this block; 0 definition links required by the provision text; 45 prose conditions marked as Design Plan v2 debt; no typed formulas. Definition closure review found no missing defined terms in ss. 638–644. Related terms and procedures from Part XX jury qualifications and incorporated ss. 530, 627 and 631 remain outside scope; individual discretion and fact-specific outcomes are named gaps. Six golden cases cover the panel misnomer limitation, two-year conviction ground, determination of a true challenge, alternate substitution order, the ten-juror threshold and consent to continue without a jury. They were formalized during drafting, not pre-sealed before drafting. Accounting reports zero unaccounted items; comparator and boundary scans are not applicable to the zero formula rules. Blind second reading by a separate OpenAI Codex (GPT-6 Luna) run, same family as drafter: initial 19/29 rules clean; 10 sustained findings applied. The post-fix reading found 26/30 clean and 4 remaining findings; all 4 were fixed and re-judged, with final 30/30 rules clean. Verdict tallies from verifications/cc-jury-challenges-replacement/second-reading-2026-12-17.json: 14 sustained, 14 applied, 0 not sustained, 0 unresolved; field corrections: statement 4, conditions 6, overrides 5, quote 3. Reviewer-of-record metadata: agent role blind second-reading agent; model family and version OpenAI Codex (GPT-6 Luna); date 2026-12-17; source version Justice Canada laws-lois-xml 855cdfc65207a6906c414e09a77d7f93267c5356, paired EN/FR C-46 point in time 2026-07-18. Child brief returned HTTP 404; per Steward decision on parent claim #1510, the published parent statement hash is used. No distinct child brief hash is available to compute. Statement hash: stmt-fac3c78f, from claim issue 1536.",
+      "notes": "37 rules across eight live bilingual Body sections, §§638–644 including 642.1. §§636 and 637 are one grouped repeal, with separate §638(3)–(4) and §638(5) repeal entries. Six edges, one targeting a provision in scope; 24 definition links; 64 prose conditions marked as Design Plan v2 debt. No formulas or amounts. Original submission and contributor second-reading receipts are preserved. Its six expectations were formalized during drafting. Supplemental Steward review of the exact corrected rule trio passed 37/37 rules and 259/259 fields, with the five English scanner notices adjudicated and French accounting clear. The corrective package distinguishes the original submitter's verification from the later source-focused reread. Published parent fallback statement hash stmt-fac3c78f from claim #1536; child brief HTTP 404; independently computed registered child hash stmt-bd64a6c2. Parent #1510 and predecessor #975 are retained.",
       "scope": "Part XX: ss. 636 to 644, including 642.1 and the grouped 636 and 637 repeal marker. Split from cc-jury-trials per Steward's decision on claim issue #1510.",
       "status": "done",
       "title": "Jury challenges and replacement",
@@ -4392,10 +4392,28 @@
           ],
           "statementHash": "stmt-fac3c78f",
           "clearsJudgementQueue": false
+        },
+        {
+          "layer": "second-reading",
+          "who": "Independent Steward, OpenAI Codex GPT-6, same family and separate implementation context",
+          "date": "2026-12-17",
+          "sourceVersion": "855cdfc65207a6906c414e09a77d7f93267c5356",
+          "scope": "Exact corrected generator, export and Lean for all 37 records across the eight live bilingual §§638–644, including §642.1. Grouped §636/637 repeal and two §638 repeal markers. July 18, 2026 point in time.",
+          "found": "37/37 rules and 259/259 fields pass. Six textual edges, 24 definition links and eight independent presealed source groups. Five raw English T1 notices adjudicated; no French flags. Original contributor findings preserved separately.",
+          "artifact": "verifications/cc-jury-challenges-replacement/steward-corrective-reread.md",
+          "artifactSha256": "32d9b13eb4f2843eae8154fd2fa34ca762c7382912c9b21f55b46b3511421630",
+          "notChecked": [
+            "Fact-specific juror challenge, qualification, support, language or discretion outcomes",
+            "Prior-law proceedings and outcome-sensitive bilingual differences",
+            "Whole-repository continuous integration and merge outcome"
+          ],
+          "statementHash": "stmt-fac3c78f",
+          "clearsJudgementQueue": false
         }
       ],
       "dependsOn": [
-        "pilot-cc"
+        "pilot-cc",
+        "cc-appeals-supreme-court"
       ],
       "date": "2026-12-17",
       "sourceVersion": "Justice Canada laws-lois-xml 855cdfc65207a6906c414e09a77d7f93267c5356, paired English/French C-46 point in time 2026-07-18, XML current-date 2026-07-21",
