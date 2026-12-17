@@ -1,4 +1,6 @@
 #!/usr/bin/env python3
+# Drafter: original OpenAI Codex GPT-6 Luna and corrective OpenAI Codex GPT-6
+# Reader: independent Steward OpenAI Codex GPT-6
 """Check and render Criminal Code ss. 745.62–745.64."""
 
 import json
@@ -15,36 +17,45 @@ SOURCE = ROOT / "src-data" / "laws-lois-xml"
 SCOPE = ("745.62", "745.63", "745.64")
 RULE_JSON = ROOT / "results" / f"{BLOCK}-rules.json"
 LEAN = ROOT / "CaLaw" / "Rules" / f"{MODULE}.lean"
+DEFINITION_PROVIDERS = {
+    "CC-2-AG": "CaLaw.Rules.FoundationsGeneral.rule_CC_2_AG",
+    "CC-2-COURT-OF-APPEAL": "CaLaw.Rules.CcAppealsSupremeCourt.rule_CC_2_COURT_OF_APPEAL",
+    "CC-2-VICTIM": "CaLaw.Rules.FoundationsGeneral.rule_CC_2_VICTIM",
+}
 
 
-def rule(provision, kind, actor, statement, quote, *, suffix="", conditions=(), overrides=()):
+def rule(provision, kind, actor, statement, quote, *, suffix="", conditions=(), overrides=(), def_links=()):
     flat = provision.replace(".", "-").replace("(", "-").replace(")", "")
     return {"id": "CC-" + flat + suffix,
             "provision": provision, "section": provision.split("(")[0],
             "kind": kind, "actor": actor, "statement": statement,
             "conditions": list(conditions), "overrides": list(overrides), "quote": quote,
-            "defLinks": [], "amounts": [], "formula": None}
+            "defLinks": list(def_links), "amounts": [], "formula": None}
 
 
 DATA = [
     rule("745.62(1)", "permission", "the applicant or the Attorney General",
-         "The applicant or the Attorney General may appeal a determination or decision under section 745.61 on a question of law, fact, or mixed law and fact.",
-         "The applicant or the Attorney General may appeal to the Court of Appeal from a determination or a decision made under section 745.61 on any question of law or fact or mixed law and fact"),
+         "The applicant or the Attorney General may appeal to the Court of Appeal from a determination or decision under section 745.61 on a question of law, fact, or mixed law and fact.",
+         "The applicant or the Attorney General may appeal to the Court of Appeal from a determination or a decision made under section 745.61 on any question of law or fact or mixed law and fact",
+         def_links=("CC-2-AG", "CC-2-COURT-OF-APPEAL")),
     rule("745.62(2)", "duty", "the Court of Appeal",
-         "The Court of Appeal must determine the appeal on the specified record, together with any other documents it requires. The English names documents presented to the Chief Justice or judge; the French names documents presented to the judge.",
+         "The Court of Appeal must determine the appeal on the documents presented to the Chief Justice or judge who made the determination or decision, any reasons for the determination or decision, and any other documents the Court requires. The English names documents presented to the Chief Justice or judge; the French names documents presented to the judge.",
          "The appeal shall be determined on the basis of the documents presented to the Chief Justice or judge who made the determination or decision, any reasons for the determination or decision and any other documents that the Court of Appeal requires",
-         conditions=("The record includes documents presented to the Chief Justice or judge who made the determination or decision and the reasons for it.", "The Court of Appeal may require other documents to be included.")),
+         conditions=("An appeal under subsection 745.62(1) is before the Court of Appeal.",),
+         def_links=("CC-2-COURT-OF-APPEAL",)),
     rule("745.62(3)", "applicationGate", "the Act",
          "Sections 673 to 696 apply to the appeal with the modifications required by the circumstances.",
          "Sections 673 to 696 apply, with such modifications as the circumstances require"),
     rule("745.63(1)", "duty", "the jury empanelled under subsection 745.61(5)",
          "The jury must consider the applicant's character, conduct while serving the sentence, the offence, victim information provided at sentencing or the hearing, and any other matter the judge considers relevant; it must determine whether the parole-ineligibility period ought to be reduced. In criterion (d), French says 'any other information' from a victim, while English says 'any information'; in (e), English says 'other matters' the judge considers relevant, while French says 'other information' the judge considers useful.",
          "The jury empanelled under subsection 745.61(5) to hear the application shall consider the following criteria and determine whether the applicant’s number of years of imprisonment without eligibility for parole ought to be reduced",
-         conditions=("The application is heard by a jury empanelled under subsection 745.61(5).", "The jury considers each listed criterion and any other matter the judge considers relevant in the circumstances.")),
+         conditions=("The application is heard by a jury empanelled under subsection 745.61(5).",),
+         def_links=("CC-2-VICTIM",)),
     rule("745.63(1.1)", "permission", "the victim",
          "The victim may provide the information described in paragraph 745.63(1)(d) orally or in writing at the victim's discretion, or in another manner the judge considers appropriate.",
          "Information provided by a victim referred to in paragraph (1)(d) may be provided either orally or in writing, at the discretion of the victim, or in any other manner that the judge considers appropriate",
-         conditions=("The information is provided by a victim referred to in paragraph 745.63(1)(d).",)),
+         conditions=("The information is provided by a victim referred to in paragraph 745.63(1)(d).",),
+         def_links=("CC-2-VICTIM",)),
     rule("745.63(3)", "permission", "the jury hearing the application",
          "The jury may determine that the applicant's parole-ineligibility period ought to be reduced; that determination must be unanimous.",
          "The jury hearing an application under subsection (1) may determine that the applicant’s number of years of imprisonment without eligibility for parole ought to be reduced. The determination to reduce the number of years must be by unanimous vote",
@@ -78,12 +89,13 @@ DATA = [
          "decide that the applicant may not make another application under that subsection", suffix="-b",
          conditions=("The parole-ineligibility period was not reduced.",)),
     rule("745.63(7)", "duty", "the jury",
-         "The jury must make a subsection (6)(a) or (b) decision by a vote of at least two thirds of its members.",
-         "The decision of the jury under paragraph (6)(a) or (b) must be made by not less than two thirds of its members"),
+         "If the jury makes a decision under subsection (6)(a) or (b), it must do so by a vote of at least two thirds of its members.",
+         "The decision of the jury under paragraph (6)(a) or (b) must be made by not less than two thirds of its members",
+         conditions=("The jury makes a decision under subsection (6)(a) or (b).",)),
     rule("745.63(8)", "permission", "the applicant",
-         "If the jury neither sets a time for nor bars a further application, the applicant may make another subsection 745.6(1) application no earlier than five years after the subsection (4) determination or conclusion.",
+         "If the parole-ineligibility period was not reduced and the jury neither sets a time for nor bars a further application, the applicant may make another subsection 745.6(1) application no earlier than five years after the subsection (4) determination or conclusion.",
          "If the jury does not set a date on or after which another application may be made or decide that such an application may not be made, the applicant may make another application no earlier than five years after the date of the determination or conclusion under subsection (4)",
-         conditions=("The jury did not set a date for a further application and did not decide that a further application may not be made.", "The further application is made no earlier than five years after the subsection (4) determination or conclusion.")),
+         conditions=("The parole-ineligibility period was not reduced.", "The jury did not set a date for a further application and did not decide that a further application may not be made.", "The further application is made no earlier than five years after the subsection (4) determination or conclusion.")),
     rule("745.64(1)", "power", "the appropriate Chief Justice in each province or territory",
          "The appropriate Chief Justice may make rules required for sections 745.6 to 745.63.",
          "may make such rules as are required for the purposes of sections 745.6 to 745.63"),
@@ -91,12 +103,14 @@ DATA = [
          "The Statutory Instruments Act does not apply to rules made under subsection (1).",
          "The Statutory Instruments Act does not apply to those rules",
          overrides=({"kind": "exception", "target": "Statutory Instruments Act",
-                     "words": "The Statutory Instruments Act does not apply",
+                     "words": "The Statutory Instruments Act does not apply to those rules",
+                     "targetEncoded": False,
                      "note": "Expressly excludes these rules from that Act's application."},)),
     rule("745.64(2)", "power", "the appropriate Chief Justice",
-         "When designating a judge of the superior court of criminal jurisdiction for a conviction in Yukon, the Northwest Territories, or Nunavut, the appropriate Chief Justice may designate a judge from the named territorial appellate or superior courts, or the Nunavut Court of Justice, to make the judicial-screening decision or empanel the hearing jury.",
+         "When designating a judge of the superior court of criminal jurisdiction for a conviction in Yukon, the Northwest Territories, or Nunavut, the appropriate Chief Justice may designate a judge from the Court of Appeal of Yukon, the Northwest Territories or Nunavut, or from the Supreme Court of Yukon or the Northwest Territories or the Nunavut Court of Justice, as the case may be, to make the judicial-screening decision or empanel the hearing jury.",
          "the appropriate Chief Justice may designate the judge from the Court of Appeal of Yukon, the Northwest Territories or Nunavut, or the Supreme Court of Yukon or the Northwest Territories or the Nunavut Court of Justice, as the case may be",
-         conditions=("The appropriate Chief Justice is designating a judge of the superior court of criminal jurisdiction.", "The conviction took place in Yukon, the Northwest Territories, or Nunavut.", "The designation is for a judicial screening under subsection 745.61(1) or to empanel a jury under subsection 745.61(5).")),
+         conditions=("The appropriate Chief Justice is designating a judge of the superior court of criminal jurisdiction.", "The conviction took place in Yukon, the Northwest Territories, or Nunavut.", "The designation is for a judicial screening under subsection 745.61(1) or to empanel a jury under subsection 745.61(5)."),
+         def_links=("CC-2-COURT-OF-APPEAL",)),
 ]
 
 GOLDEN = [("appeal", "CC-745-62-1", "permission"),
@@ -148,6 +162,8 @@ def main():
                 sec = found
                 if sec is None:
                     raise ValueError(f"Missing bilingual provision {r['provision']}")
+        if any(link not in DEFINITION_PROVIDERS for link in r["defLinks"]):
+            raise ValueError(f"Unknown definition link in {r['id']}")
         sections, parents = sources["en"]
         packet = packet_element(sections[r["section"]], parents, r)
         if packet is None or " ".join(r["quote"].split()) not in " ".join(" ".join(packet.itertext()).split()):
@@ -159,9 +175,10 @@ def main():
 
     out = ["-- Generated by tools/rules_cc-parole-ineligibility-review-hearing.py.",
            "-- Claim #1472, parent statement hash stmt-eaea42af; Criminal Code ss. 745.62–745.64.",
-           "import CaLaw.Rules", "", "set_option maxRecDepth 16384", "",
+           "import CaLaw.Rules.CcAppealsSupremeCourt", "", "set_option maxRecDepth 16384", "",
            f"namespace CaLaw.Rules.{MODULE}", "open CaLaw.Rules", "",
-           "def definitionIds : List String := []", ""]
+           "def definitionIds : List String := ["
+           + ", ".join(provider + ".id" for provider in DEFINITION_PROVIDERS.values()) + "]", ""]
     for r in DATA:
         out += [f"def {lean_name(r['id'])} : Rule :=",
                 f"  {{ id := {lean_str(r['id'])},", f"    provision := {lean_str(r['provision'])},",
@@ -173,7 +190,7 @@ def main():
             + ", targetEncoded := false, words := " + lean_str(edge["words"])
             + ", note := " + lean_str(edge["note"]) + " }"
             for edge in r["overrides"]) + "],",
-                "    quote := " + lean_str(r["quote"]) + ",", "    defLinks := [] }", ""]
+                "    quote := " + lean_str(r["quote"]) + ",", "    defLinks := [" + ", ".join(map(lean_str, r["defLinks"])) + "] }", ""]
     out += ["def sectionLabels : List String := [" + ", ".join(map(lean_str, SCOPE)) + "]",
             "def rules : List Rule := [" + ", ".join(lean_name(r["id"]) for r in DATA) + "]", "",
             "theorem ids_unique : idsUnique rules = true := by decide",

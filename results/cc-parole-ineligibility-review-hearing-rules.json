@@ -5,11 +5,14 @@
   "section": "745.62",
   "kind": "permission",
   "actor": "the applicant or the Attorney General",
-  "statement": "The applicant or the Attorney General may appeal a determination or decision under section 745.61 on a question of law, fact, or mixed law and fact.",
+  "statement": "The applicant or the Attorney General may appeal to the Court of Appeal from a determination or decision under section 745.61 on a question of law, fact, or mixed law and fact.",
   "conditions": [],
   "overrides": [],
   "quote": "The applicant or the Attorney General may appeal to the Court of Appeal from a determination or a decision made under section 745.61 on any question of law or fact or mixed law and fact",
-  "defLinks": [],
+  "defLinks": [
+   "CC-2-AG",
+   "CC-2-COURT-OF-APPEAL"
+  ],
   "amounts": [],
   "formula": null
  },
@@ -19,14 +22,15 @@
   "section": "745.62",
   "kind": "duty",
   "actor": "the Court of Appeal",
-  "statement": "The Court of Appeal must determine the appeal on the specified record, together with any other documents it requires. The English names documents presented to the Chief Justice or judge; the French names documents presented to the judge.",
+  "statement": "The Court of Appeal must determine the appeal on the documents presented to the Chief Justice or judge who made the determination or decision, any reasons for the determination or decision, and any other documents the Court requires. The English names documents presented to the Chief Justice or judge; the French names documents presented to the judge.",
   "conditions": [
-   "The record includes documents presented to the Chief Justice or judge who made the determination or decision and the reasons for it.",
-   "The Court of Appeal may require other documents to be included."
+   "An appeal under subsection 745.62(1) is before the Court of Appeal."
   ],
   "overrides": [],
   "quote": "The appeal shall be determined on the basis of the documents presented to the Chief Justice or judge who made the determination or decision, any reasons for the determination or decision and any other documents that the Court of Appeal requires",
-  "defLinks": [],
+  "defLinks": [
+   "CC-2-COURT-OF-APPEAL"
+  ],
   "amounts": [],
   "formula": null
  },
@@ -52,12 +56,13 @@
   "actor": "the jury empanelled under subsection 745.61(5)",
   "statement": "The jury must consider the applicant's character, conduct while serving the sentence, the offence, victim information provided at sentencing or the hearing, and any other matter the judge considers relevant; it must determine whether the parole-ineligibility period ought to be reduced. In criterion (d), French says 'any other information' from a victim, while English says 'any information'; in (e), English says 'other matters' the judge considers relevant, while French says 'other information' the judge considers useful.",
   "conditions": [
-   "The application is heard by a jury empanelled under subsection 745.61(5).",
-   "The jury considers each listed criterion and any other matter the judge considers relevant in the circumstances."
+   "The application is heard by a jury empanelled under subsection 745.61(5)."
   ],
   "overrides": [],
   "quote": "The jury empanelled under subsection 745.61(5) to hear the application shall consider the following criteria and determine whether the applicant’s number of years of imprisonment without eligibility for parole ought to be reduced",
-  "defLinks": [],
+  "defLinks": [
+   "CC-2-VICTIM"
+  ],
   "amounts": [],
   "formula": null
  },
@@ -73,7 +78,9 @@
   ],
   "overrides": [],
   "quote": "Information provided by a victim referred to in paragraph (1)(d) may be provided either orally or in writing, at the discretion of the victim, or in any other manner that the judge considers appropriate",
-  "defLinks": [],
+  "defLinks": [
+   "CC-2-VICTIM"
+  ],
   "amounts": [],
   "formula": null
  },
@@ -215,8 +222,10 @@
   "section": "745.63",
   "kind": "duty",
   "actor": "the jury",
-  "statement": "The jury must make a subsection (6)(a) or (b) decision by a vote of at least two thirds of its members.",
-  "conditions": [],
+  "statement": "If the jury makes a decision under subsection (6)(a) or (b), it must do so by a vote of at least two thirds of its members.",
+  "conditions": [
+   "The jury makes a decision under subsection (6)(a) or (b)."
+  ],
   "overrides": [],
   "quote": "The decision of the jury under paragraph (6)(a) or (b) must be made by not less than two thirds of its members",
   "defLinks": [],
@@ -229,8 +238,9 @@
   "section": "745.63",
   "kind": "permission",
   "actor": "the applicant",
-  "statement": "If the jury neither sets a time for nor bars a further application, the applicant may make another subsection 745.6(1) application no earlier than five years after the subsection (4) determination or conclusion.",
+  "statement": "If the parole-ineligibility period was not reduced and the jury neither sets a time for nor bars a further application, the applicant may make another subsection 745.6(1) application no earlier than five years after the subsection (4) determination or conclusion.",
   "conditions": [
+   "The parole-ineligibility period was not reduced.",
    "The jury did not set a date for a further application and did not decide that a further application may not be made.",
    "The further application is made no earlier than five years after the subsection (4) determination or conclusion."
   ],
@@ -266,7 +276,8 @@
    {
     "kind": "exception",
     "target": "Statutory Instruments Act",
-    "words": "The Statutory Instruments Act does not apply",
+    "words": "The Statutory Instruments Act does not apply to those rules",
+    "targetEncoded": false,
     "note": "Expressly excludes these rules from that Act's application."
    }
   ],
@@ -281,7 +292,7 @@
   "section": "745.64",
   "kind": "power",
   "actor": "the appropriate Chief Justice",
-  "statement": "When designating a judge of the superior court of criminal jurisdiction for a conviction in Yukon, the Northwest Territories, or Nunavut, the appropriate Chief Justice may designate a judge from the named territorial appellate or superior courts, or the Nunavut Court of Justice, to make the judicial-screening decision or empanel the hearing jury.",
+  "statement": "When designating a judge of the superior court of criminal jurisdiction for a conviction in Yukon, the Northwest Territories, or Nunavut, the appropriate Chief Justice may designate a judge from the Court of Appeal of Yukon, the Northwest Territories or Nunavut, or from the Supreme Court of Yukon or the Northwest Territories or the Nunavut Court of Justice, as the case may be, to make the judicial-screening decision or empanel the hearing jury.",
   "conditions": [
    "The appropriate Chief Justice is designating a judge of the superior court of criminal jurisdiction.",
    "The conviction took place in Yukon, the Northwest Territories, or Nunavut.",
@@ -289,7 +300,9 @@
   ],
   "overrides": [],
   "quote": "the appropriate Chief Justice may designate the judge from the Court of Appeal of Yukon, the Northwest Territories or Nunavut, or the Supreme Court of Yukon or the Northwest Territories or the Nunavut Court of Justice, as the case may be",
-  "defLinks": [],
+  "defLinks": [
+   "CC-2-COURT-OF-APPEAL"
+  ],
   "amounts": [],
   "formula": null
  }
