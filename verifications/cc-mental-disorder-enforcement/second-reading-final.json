@@ -1,0 +1,228 @@
+{
+  "block": "cc-mental-disorder-enforcement",
+  "reader": {
+    "role": "independent blind second reader",
+    "modelFamilyVersion": "OpenAI Codex (GPT-6 Luna)",
+    "sameFamilyAsDrafter": true,
+    "date": "2026-12-16",
+    "sourceVersion": "Justice Canada laws-lois-xml 855cdfc65207a6906c414e09a77d7f93267c5356, C-46 English and French, point-in-time 2026-07-18"
+  },
+  "inputs": [
+    "results/cc-mental-disorder-enforcement-rules.json",
+    "docs/rule-shape.md",
+    "full operative C-46 ss. 672.9, 672.91, 672.92, 672.93, 672.94 and 672.95 in English and French"
+  ],
+  "draftRulesSha256": "a89cec66a3e0e6c8dbdb39ff666cc9a7edbd43b04773c2357738885b4deab6dc",
+  "rulesReviewed": 15,
+  "coreFieldsPerRule": 7,
+  "fieldCount": 105,
+  "rulesClean": 15,
+  "fieldsPassed": 105,
+  "remainingFindings": {
+    "sustained": [],
+    "applied": [],
+    "notSustained": []
+  },
+  "rules": [
+    {
+      "id": "CC-672.9",
+      "fields": {
+        "kind": "pass",
+        "actor": "pass",
+        "statement": "pass",
+        "conditions": "pass",
+        "overrides": "pass",
+        "quote": "pass",
+        "defLinks": "pass"
+      },
+      "result": "pass"
+    },
+    {
+      "id": "CC-672.91",
+      "fields": {
+        "kind": "pass",
+        "actor": "pass",
+        "statement": "pass",
+        "conditions": "pass",
+        "overrides": "pass",
+        "quote": "pass",
+        "defLinks": "pass"
+      },
+      "result": "pass"
+    },
+    {
+      "id": "CC-672.92-1",
+      "fields": {
+        "kind": "pass",
+        "actor": "pass",
+        "statement": "pass",
+        "conditions": "pass",
+        "overrides": "pass",
+        "quote": "pass",
+        "defLinks": "pass"
+      },
+      "result": "pass"
+    },
+    {
+      "id": "CC-672.92-2",
+      "fields": {
+        "kind": "pass",
+        "actor": "pass",
+        "statement": "pass",
+        "conditions": "pass",
+        "overrides": "pass",
+        "quote": "pass",
+        "defLinks": "pass"
+      },
+      "result": "pass"
+    },
+    {
+      "id": "CC-672.92-3",
+      "fields": {
+        "kind": "pass",
+        "actor": "pass",
+        "statement": "pass",
+        "conditions": "pass",
+        "overrides": "pass",
+        "quote": "pass",
+        "defLinks": "pass"
+      },
+      "result": "pass"
+    },
+    {
+      "id": "CC-672.92-4",
+      "fields": {
+        "kind": "pass",
+        "actor": "pass",
+        "statement": "pass",
+        "conditions": "pass",
+        "overrides": "pass",
+        "quote": "pass",
+        "defLinks": "pass"
+      },
+      "result": "pass"
+    },
+    {
+      "id": "CC-672.92-5",
+      "fields": {
+        "kind": "pass",
+        "actor": "pass",
+        "statement": "pass",
+        "conditions": "pass",
+        "overrides": "pass",
+        "quote": "pass",
+        "defLinks": "pass"
+      },
+      "result": "pass"
+    },
+    {
+      "id": "CC-672.93-1",
+      "fields": {
+        "kind": "pass",
+        "actor": "pass",
+        "statement": "pass",
+        "conditions": "pass",
+        "overrides": "pass",
+        "quote": "pass",
+        "defLinks": "pass"
+      },
+      "result": "pass"
+    },
+    {
+      "id": "CC-672.93-1.1",
+      "fields": {
+        "kind": "pass",
+        "actor": "pass",
+        "statement": "pass",
+        "conditions": "pass",
+        "overrides": "pass",
+        "quote": "pass",
+        "defLinks": "pass"
+      },
+      "result": "pass"
+    },
+    {
+      "id": "CC-672.93-2",
+      "fields": {
+        "kind": "pass",
+        "actor": "pass",
+        "statement": "pass",
+        "conditions": "pass",
+        "overrides": "pass",
+        "quote": "pass",
+        "defLinks": "pass"
+      },
+      "result": "pass"
+    },
+    {
+      "id": "CC-672.93-2-NOTICE",
+      "fields": {
+        "kind": "pass",
+        "actor": "pass",
+        "statement": "pass",
+        "conditions": "pass",
+        "overrides": "pass",
+        "quote": "pass",
+        "defLinks": "pass"
+      },
+      "result": "pass"
+    },
+    {
+      "id": "CC-672.94",
+      "fields": {
+        "kind": "pass",
+        "actor": "pass",
+        "statement": "pass",
+        "conditions": "pass",
+        "overrides": "pass",
+        "quote": "pass",
+        "defLinks": "pass"
+      },
+      "result": "pass"
+    },
+    {
+      "id": "CC-672.94-DUTY",
+      "fields": {
+        "kind": "pass",
+        "actor": "pass",
+        "statement": "pass",
+        "conditions": "pass",
+        "overrides": "pass",
+        "quote": "pass",
+        "defLinks": "pass"
+      },
+      "result": "pass"
+    },
+    {
+      "id": "CC-672.95-a",
+      "fields": {
+        "kind": "pass",
+        "actor": "pass",
+        "statement": "pass",
+        "conditions": "pass",
+        "overrides": "pass",
+        "quote": "pass",
+        "defLinks": "pass"
+      },
+      "result": "pass"
+    },
+    {
+      "id": "CC-672.95-b",
+      "fields": {
+        "kind": "pass",
+        "actor": "pass",
+        "statement": "pass",
+        "conditions": "pass",
+        "overrides": "pass",
+        "quote": "pass",
+        "defLinks": "pass"
+      },
+      "result": "pass"
+    }
+  ],
+  "limitsNotChecked": [
+    "Case-specific facts and appointments",
+    "Case law and provincial practice",
+    "Historical or later versions outside the pinned consolidation"
+  ]
+}
