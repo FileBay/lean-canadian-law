@@ -4007,21 +4007,49 @@
     },
     {
       "act": "Criminal Code (C-46)",
-      "claimIssue": null,
-      "claimedOn": null,
-      "holder": null,
+      "claimIssue": 1447,
+      "claimedOn": "2026-12-16",
+      "holder": "richardsondx",
       "id": "cc-mental-disorder-high-risk-dual-status",
       "landedOn": null,
-      "notes": "Unclaimed remainder child. Split approved by Steward on retained parent claim #1404 (preceding procedure and sentencing split #975). The combined no-section entry for ss. 672.65 and 672.66 is source metadata only.",
+      "notes": "24 rules covering six operative Body sections, 9 priority or deeming edges, 94 definition links and 36 prose conditions. The combined 672.65 and 672.66 entry supplies no rule. The slice applies the separately versioned serious personal injury offence definition, high-risk custody and appeal effects, and the distinct dual-status placement, notice and probation priority branches. Three numeric anchors track age and placement deadlines. Accounting raised 2 raw T1 hits, both adjudicated. The independent blind Steward review initially passed 154/168 fields and 13/24 whole records. The final reread passed 168/168, all 24 records and ten sealed cases. Statement hash: stmt-1ef89170 from retained split claim #1404, filed in issue #1447. The child brief returned HTTP 404. Computed child hash: stmt-58b8fa72.",
       "scope": "Part XX.1, ss. 672.64 to 672.71. Split approved by Steward on claim issue #1404",
-      "status": "unclaimed",
+      "status": "done",
       "title": "High-risk accused and dual status offenders",
       "updated": "2026-12-16",
-      "verifications": [],
+      "verifications": [
+        {
+          "layer": "second-reading",
+          "who": "Separate blind Steward reviewer, OpenAI Codex GPT-6 family, same family as drafter",
+          "date": "2026-12-16",
+          "sourceVersion": "855cdfc65207a6906c414e09a77d7f93267c5356",
+          "scope": "24 rules across 168 statutory fields, bilingual C-46 ss. 672.64–672.71 operative Body, point-in-time 2026-07-18",
+          "found": "154/168 initial fields passed; fourteen flagged fields adjudicated. Final 168/168, all 24 records and ten sealed cases pass. Both accounting hits are adjudicated in the author response.",
+          "artifact": "verifications/cc-mental-disorder-high-risk-dual-status/steward-second-reading-final.md",
+          "artifactSha256": "0423d88e6ac4b8317e30badb1939875ca3a69f6468a4bdb0f1f9e3a669962182",
+          "notChecked": [
+            "Case law and jurisdictional practice",
+            "Operative versions outside the specified source coverage",
+            "Individual age, offence, risk, placement, notice, timing or suitability determinations",
+            "Cases turning on the identified bilingual sentencing, notice, risk, treatment-factor, Form 50, service or probation-priority wording",
+            "External Part XX.1 sections beyond the linked dependency context"
+          ],
+          "statementHash": "stmt-1ef89170",
+          "clearsJudgementQueue": false
+        }
+      ],
       "dependsOn": [
         "pilot-cc",
-        "cc-mental-disorder-definitions"
-      ]
+        "cc-mental-disorder-definitions",
+        "cc-appeals-supreme-court",
+        "cc-mental-disorder-disposition-reviews",
+        "cc-mental-disorder-appeals"
+      ],
+      "date": "2026-12-16",
+      "sourceVersion": "Justice Canada laws-lois-xml 855cdfc65207a6906c414e09a77d7f93267c5356, C-46 EN/FR, point-in-time 2026-07-18, XML current-date 2026-07-21",
+      "comparators": "not-applicable",
+      "boundary": "not-applicable",
+      "properties": "not-applicable"
     },
     {
       "act": "Criminal Code (C-46)",
