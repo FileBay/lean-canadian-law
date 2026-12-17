@@ -644,5 +644,422 @@
     },
     "evaluator": "CaLaw.Rules.OasPensionEligibilityAmount.age75DeferredPartialPension",
     "correspondence": "CaLaw.Semantics.OasAmounts.age75DeferredPartialPension_eq_reference"
+  },
+  "calaw-gst-122.5-3-single": {
+    "bundle": "interp-gst-122.5-3-v1",
+    "sha256": "43db7b21f194762bf9781e6dd746f767fb37189c93168c2b0deb01f2d918e69c",
+    "input_context": [
+      "Income, adjusted income are supplied as exact amounts.",
+      "The household findings in relation to the specified month are supplied: whether there is a qualified relation, the number of qualified dependants, and whether the individual is entitled to the subsection 118(1) deduction in respect of a qualified dependant.",
+      "The household has no qualified relation and no qualified dependant."
+    ],
+    "original_domain": {
+      "inc": "exact amount",
+      "adj": "exact amount"
+    },
+    "evaluator": "CaLaw.Rules.GstHstCredit.branchPayment",
+    "correspondence": "CaLaw.Semantics.GstCredit.single_3"
+  },
+  "calaw-gst-122.5-3-couple": {
+    "bundle": "interp-gst-122.5-3-v1",
+    "sha256": "43db7b21f194762bf9781e6dd746f767fb37189c93168c2b0deb01f2d918e69c",
+    "input_context": [
+      "Income, adjusted income are supplied as exact amounts.",
+      "The household findings in relation to the specified month are supplied: whether there is a qualified relation, the number of qualified dependants, and whether the individual is entitled to the subsection 118(1) deduction in respect of a qualified dependant.",
+      "The household has a qualified relation."
+    ],
+    "original_domain": {
+      "dependants": "natural number",
+      "claimsDependantCredit": "Boolean",
+      "inc": "exact amount",
+      "adj": "exact amount"
+    },
+    "evaluator": "CaLaw.Rules.GstHstCredit.branchPayment",
+    "correspondence": "CaLaw.Semantics.GstCredit.couple_3"
+  },
+  "calaw-gst-122.5-3-parent": {
+    "bundle": "interp-gst-122.5-3-v1",
+    "sha256": "43db7b21f194762bf9781e6dd746f767fb37189c93168c2b0deb01f2d918e69c",
+    "input_context": [
+      "Income, adjusted income are supplied as exact amounts.",
+      "The household findings in relation to the specified month are supplied: whether there is a qualified relation, the number of qualified dependants, and whether the individual is entitled to the subsection 118(1) deduction in respect of a qualified dependant.",
+      "The household has no qualified relation and at least one qualified dependant. The number supplied is the number of qualified dependants beyond the first."
+    ],
+    "original_domain": {
+      "otherDependants": "natural number",
+      "claimsDependantCredit": "Boolean",
+      "inc": "exact amount",
+      "adj": "exact amount"
+    },
+    "evaluator": "CaLaw.Rules.GstHstCredit.branchPayment",
+    "correspondence": "CaLaw.Semantics.GstCredit.parent_3"
+  },
+  "calaw-gst-122.5-3.001-single": {
+    "bundle": "interp-gst-122.5-3.001-v1",
+    "sha256": "6665a31b4784b46b0029a8e1c3744ad03e6274b3ca1ad676b841ea92d34b10cc",
+    "input_context": [
+      "Income, adjusted income and the amount C are supplied as exact amounts.",
+      "The household findings in relation to the specified month are supplied: whether there is a qualified relation, the number of qualified dependants, and whether the individual is entitled to the subsection 118(1) deduction in respect of a qualified dependant.",
+      "The household has no qualified relation and no qualified dependant."
+    ],
+    "original_domain": {
+      "inc": "exact amount",
+      "adj": "exact amount",
+      "prior": "exact amount"
+    },
+    "evaluator": "CaLaw.Rules.GstHstCredit.branchPayment",
+    "correspondence": "CaLaw.Semantics.GstCredit.single_3001"
+  },
+  "calaw-gst-122.5-3.001-couple": {
+    "bundle": "interp-gst-122.5-3.001-v1",
+    "sha256": "6665a31b4784b46b0029a8e1c3744ad03e6274b3ca1ad676b841ea92d34b10cc",
+    "input_context": [
+      "Income, adjusted income and the amount C are supplied as exact amounts.",
+      "The household findings in relation to the specified month are supplied: whether there is a qualified relation, the number of qualified dependants, and whether the individual is entitled to the subsection 118(1) deduction in respect of a qualified dependant.",
+      "The household has a qualified relation."
+    ],
+    "original_domain": {
+      "dependants": "natural number",
+      "claimsDependantCredit": "Boolean",
+      "inc": "exact amount",
+      "adj": "exact amount",
+      "prior": "exact amount"
+    },
+    "evaluator": "CaLaw.Rules.GstHstCredit.branchPayment",
+    "correspondence": "CaLaw.Semantics.GstCredit.couple_3001"
+  },
+  "calaw-gst-122.5-3.001-parent": {
+    "bundle": "interp-gst-122.5-3.001-v1",
+    "sha256": "6665a31b4784b46b0029a8e1c3744ad03e6274b3ca1ad676b841ea92d34b10cc",
+    "input_context": [
+      "Income, adjusted income and the amount C are supplied as exact amounts.",
+      "The household findings in relation to the specified month are supplied: whether there is a qualified relation, the number of qualified dependants, and whether the individual is entitled to the subsection 118(1) deduction in respect of a qualified dependant.",
+      "The household has no qualified relation and at least one qualified dependant. The number supplied is the number of qualified dependants beyond the first."
+    ],
+    "original_domain": {
+      "otherDependants": "natural number",
+      "claimsDependantCredit": "Boolean",
+      "inc": "exact amount",
+      "adj": "exact amount",
+      "prior": "exact amount"
+    },
+    "evaluator": "CaLaw.Rules.GstHstCredit.branchPayment",
+    "correspondence": "CaLaw.Semantics.GstCredit.parent_3001"
+  },
+  "calaw-gst-122.5-3.002-single": {
+    "bundle": "interp-gst-122.5-3.002-v1",
+    "sha256": "b7c98572c04e1199efc46cf19cc56eda702e6d58af39dc3d143fd8d8cbe2c7a4",
+    "input_context": [
+      "Income, adjusted income and the amount C are supplied as exact amounts.",
+      "The household findings in relation to the specified month are supplied: whether there is a qualified relation, the number of qualified dependants, and whether the individual is entitled to the subsection 118(1) deduction in respect of a qualified dependant.",
+      "The factor 0.25 is taken as one quarter.",
+      "The household has no qualified relation and no qualified dependant."
+    ],
+    "original_domain": {
+      "inc": "exact amount",
+      "adj": "exact amount",
+      "prior": "exact amount"
+    },
+    "evaluator": "CaLaw.Rules.GstHstCredit.branchPayment",
+    "correspondence": "CaLaw.Semantics.GstCredit.single_3002"
+  },
+  "calaw-gst-122.5-3.002-couple": {
+    "bundle": "interp-gst-122.5-3.002-v1",
+    "sha256": "b7c98572c04e1199efc46cf19cc56eda702e6d58af39dc3d143fd8d8cbe2c7a4",
+    "input_context": [
+      "Income, adjusted income and the amount C are supplied as exact amounts.",
+      "The household findings in relation to the specified month are supplied: whether there is a qualified relation, the number of qualified dependants, and whether the individual is entitled to the subsection 118(1) deduction in respect of a qualified dependant.",
+      "The factor 0.25 is taken as one quarter.",
+      "The household has a qualified relation."
+    ],
+    "original_domain": {
+      "dependants": "natural number",
+      "claimsDependantCredit": "Boolean",
+      "inc": "exact amount",
+      "adj": "exact amount",
+      "prior": "exact amount"
+    },
+    "evaluator": "CaLaw.Rules.GstHstCredit.branchPayment",
+    "correspondence": "CaLaw.Semantics.GstCredit.couple_3002"
+  },
+  "calaw-gst-122.5-3.002-parent": {
+    "bundle": "interp-gst-122.5-3.002-v1",
+    "sha256": "b7c98572c04e1199efc46cf19cc56eda702e6d58af39dc3d143fd8d8cbe2c7a4",
+    "input_context": [
+      "Income, adjusted income and the amount C are supplied as exact amounts.",
+      "The household findings in relation to the specified month are supplied: whether there is a qualified relation, the number of qualified dependants, and whether the individual is entitled to the subsection 118(1) deduction in respect of a qualified dependant.",
+      "The factor 0.25 is taken as one quarter.",
+      "The household has no qualified relation and at least one qualified dependant. The number supplied is the number of qualified dependants beyond the first."
+    ],
+    "original_domain": {
+      "otherDependants": "natural number",
+      "claimsDependantCredit": "Boolean",
+      "inc": "exact amount",
+      "adj": "exact amount",
+      "prior": "exact amount"
+    },
+    "evaluator": "CaLaw.Rules.GstHstCredit.branchPayment",
+    "correspondence": "CaLaw.Semantics.GstCredit.parent_3002"
+  },
+  "calaw-gst-122.5-3.003-single": {
+    "bundle": "interp-gst-122.5-3.003-v1",
+    "sha256": "c3acdf553d817e8486d5bfd7a2d31be5a5522202de704d188e5e5067c4e4e3dd",
+    "input_context": [
+      "Income, adjusted income and the amount C are supplied as exact amounts.",
+      "The household findings in relation to the specified month are supplied: whether there is a qualified relation, the number of qualified dependants, and whether the individual is entitled to the subsection 118(1) deduction in respect of a qualified dependant.",
+      "The factor 0.25 is taken as one quarter.",
+      "The household has no qualified relation and no qualified dependant."
+    ],
+    "original_domain": {
+      "inc": "exact amount",
+      "adj": "exact amount",
+      "prior": "exact amount"
+    },
+    "evaluator": "CaLaw.Rules.GstHstCredit.branchPayment",
+    "correspondence": "CaLaw.Semantics.GstCredit.single_3003"
+  },
+  "calaw-gst-122.5-3.003-couple": {
+    "bundle": "interp-gst-122.5-3.003-v1",
+    "sha256": "c3acdf553d817e8486d5bfd7a2d31be5a5522202de704d188e5e5067c4e4e3dd",
+    "input_context": [
+      "Income, adjusted income and the amount C are supplied as exact amounts.",
+      "The household findings in relation to the specified month are supplied: whether there is a qualified relation, the number of qualified dependants, and whether the individual is entitled to the subsection 118(1) deduction in respect of a qualified dependant.",
+      "The factor 0.25 is taken as one quarter.",
+      "The household has a qualified relation."
+    ],
+    "original_domain": {
+      "dependants": "natural number",
+      "claimsDependantCredit": "Boolean",
+      "inc": "exact amount",
+      "adj": "exact amount",
+      "prior": "exact amount"
+    },
+    "evaluator": "CaLaw.Rules.GstHstCredit.branchPayment",
+    "correspondence": "CaLaw.Semantics.GstCredit.couple_3003"
+  },
+  "calaw-gst-122.5-3.003-parent": {
+    "bundle": "interp-gst-122.5-3.003-v1",
+    "sha256": "c3acdf553d817e8486d5bfd7a2d31be5a5522202de704d188e5e5067c4e4e3dd",
+    "input_context": [
+      "Income, adjusted income and the amount C are supplied as exact amounts.",
+      "The household findings in relation to the specified month are supplied: whether there is a qualified relation, the number of qualified dependants, and whether the individual is entitled to the subsection 118(1) deduction in respect of a qualified dependant.",
+      "The factor 0.25 is taken as one quarter.",
+      "The household has no qualified relation and at least one qualified dependant. The number supplied is the number of qualified dependants beyond the first."
+    ],
+    "original_domain": {
+      "otherDependants": "natural number",
+      "claimsDependantCredit": "Boolean",
+      "inc": "exact amount",
+      "adj": "exact amount",
+      "prior": "exact amount"
+    },
+    "evaluator": "CaLaw.Rules.GstHstCredit.branchPayment",
+    "correspondence": "CaLaw.Semantics.GstCredit.parent_3003"
+  },
+  "calaw-gst-122.5-3.004-single": {
+    "bundle": "interp-gst-122.5-3.004-v1",
+    "sha256": "193a655778874a14a9901bf71d2b2e8b5519fe7acb137056972225e64906465e",
+    "input_context": [
+      "Income, adjusted income and the amount C are supplied as exact amounts.",
+      "The household findings in relation to the specified month are supplied: whether there is a qualified relation, the number of qualified dependants, and whether the individual is entitled to the subsection 118(1) deduction in respect of a qualified dependant.",
+      "The factor 0.25 is taken as one quarter.",
+      "The household has no qualified relation and no qualified dependant."
+    ],
+    "original_domain": {
+      "inc": "exact amount",
+      "adj": "exact amount",
+      "prior": "exact amount"
+    },
+    "evaluator": "CaLaw.Rules.GstHstCredit.branchPayment",
+    "correspondence": "CaLaw.Semantics.GstCredit.single_3004"
+  },
+  "calaw-gst-122.5-3.004-couple": {
+    "bundle": "interp-gst-122.5-3.004-v1",
+    "sha256": "193a655778874a14a9901bf71d2b2e8b5519fe7acb137056972225e64906465e",
+    "input_context": [
+      "Income, adjusted income and the amount C are supplied as exact amounts.",
+      "The household findings in relation to the specified month are supplied: whether there is a qualified relation, the number of qualified dependants, and whether the individual is entitled to the subsection 118(1) deduction in respect of a qualified dependant.",
+      "The factor 0.25 is taken as one quarter.",
+      "The household has a qualified relation."
+    ],
+    "original_domain": {
+      "dependants": "natural number",
+      "claimsDependantCredit": "Boolean",
+      "inc": "exact amount",
+      "adj": "exact amount",
+      "prior": "exact amount"
+    },
+    "evaluator": "CaLaw.Rules.GstHstCredit.branchPayment",
+    "correspondence": "CaLaw.Semantics.GstCredit.couple_3004"
+  },
+  "calaw-gst-122.5-3.004-parent": {
+    "bundle": "interp-gst-122.5-3.004-v1",
+    "sha256": "193a655778874a14a9901bf71d2b2e8b5519fe7acb137056972225e64906465e",
+    "input_context": [
+      "Income, adjusted income and the amount C are supplied as exact amounts.",
+      "The household findings in relation to the specified month are supplied: whether there is a qualified relation, the number of qualified dependants, and whether the individual is entitled to the subsection 118(1) deduction in respect of a qualified dependant.",
+      "The factor 0.25 is taken as one quarter.",
+      "The household has no qualified relation and at least one qualified dependant. The number supplied is the number of qualified dependants beyond the first."
+    ],
+    "original_domain": {
+      "otherDependants": "natural number",
+      "claimsDependantCredit": "Boolean",
+      "inc": "exact amount",
+      "adj": "exact amount",
+      "prior": "exact amount"
+    },
+    "evaluator": "CaLaw.Rules.GstHstCredit.branchPayment",
+    "correspondence": "CaLaw.Semantics.GstCredit.parent_3004"
+  },
+  "calaw-gst-122.5-3.005-single": {
+    "bundle": "interp-gst-122.5-3.005-v1",
+    "sha256": "e41a912fe245138f8b87164547da36deb0c5c59e0ebf4810f8d94bcf2ae03ad8",
+    "input_context": [
+      "Income, adjusted income are supplied as exact amounts.",
+      "The household findings in relation to the specified month are supplied: whether there is a qualified relation, the number of qualified dependants, and whether the individual is entitled to the subsection 118(1) deduction in respect of a qualified dependant.",
+      "The household has no qualified relation and no qualified dependant."
+    ],
+    "original_domain": {
+      "inc": "exact amount",
+      "adj": "exact amount"
+    },
+    "evaluator": "CaLaw.Rules.GstHstCredit.branchPayment",
+    "correspondence": "CaLaw.Semantics.GstCredit.single_3005"
+  },
+  "calaw-gst-122.5-3.005-couple": {
+    "bundle": "interp-gst-122.5-3.005-v1",
+    "sha256": "e41a912fe245138f8b87164547da36deb0c5c59e0ebf4810f8d94bcf2ae03ad8",
+    "input_context": [
+      "Income, adjusted income are supplied as exact amounts.",
+      "The household findings in relation to the specified month are supplied: whether there is a qualified relation, the number of qualified dependants, and whether the individual is entitled to the subsection 118(1) deduction in respect of a qualified dependant.",
+      "The household has a qualified relation."
+    ],
+    "original_domain": {
+      "dependants": "natural number",
+      "claimsDependantCredit": "Boolean",
+      "inc": "exact amount",
+      "adj": "exact amount"
+    },
+    "evaluator": "CaLaw.Rules.GstHstCredit.branchPayment",
+    "correspondence": "CaLaw.Semantics.GstCredit.couple_3005"
+  },
+  "calaw-gst-122.5-3.005-parent": {
+    "bundle": "interp-gst-122.5-3.005-v1",
+    "sha256": "e41a912fe245138f8b87164547da36deb0c5c59e0ebf4810f8d94bcf2ae03ad8",
+    "input_context": [
+      "Income, adjusted income are supplied as exact amounts.",
+      "The household findings in relation to the specified month are supplied: whether there is a qualified relation, the number of qualified dependants, and whether the individual is entitled to the subsection 118(1) deduction in respect of a qualified dependant.",
+      "The household has no qualified relation and at least one qualified dependant. The number supplied is the number of qualified dependants beyond the first."
+    ],
+    "original_domain": {
+      "otherDependants": "natural number",
+      "claimsDependantCredit": "Boolean",
+      "inc": "exact amount",
+      "adj": "exact amount"
+    },
+    "evaluator": "CaLaw.Rules.GstHstCredit.branchPayment",
+    "correspondence": "CaLaw.Semantics.GstCredit.parent_3005"
+  },
+  "calaw-gst-122.5-3.01": {
+    "bundle": "interp-gst-122.5-3.01-v1",
+    "sha256": "9de0f328d6c84203ee7ab1a8e1121654fce0f617c04df9485a2a2867ad9b63cf",
+    "input_context": [
+      "A is supplied as the amount determined by the formula in subsection (3), calculated without reference to subsection (3.01).",
+      "B is supplied as that amount calculated also without reference to subparagraph (b)(ii) of the definition eligible individual in section 122.6."
+    ],
+    "original_domain": {
+      "withDependants": "exact amount",
+      "withoutDependants": "exact amount"
+    },
+    "evaluator": "CaLaw.Rules.GstHstCredit.sharedCustodyPayment",
+    "correspondence": "CaLaw.Semantics.GstCredit.shared_301"
+  },
+  "calaw-gst-122.5-3.02": {
+    "bundle": "interp-gst-122.5-3.02-v1",
+    "sha256": "96b0bea136e4804ed8fe235cf2328d8331786db741ffeef87b46293e4a96a36f",
+    "input_context": [
+      "A is supplied as the amount determined by the formula in subsection (3.001), calculated without reference to subsection (3.02).",
+      "B is supplied as that amount calculated also without reference to subparagraph (b)(ii) of the definition eligible individual in section 122.6.",
+      "The factor 0.5 is taken as one half."
+    ],
+    "original_domain": {
+      "withDependants": "exact amount",
+      "withoutDependants": "exact amount"
+    },
+    "evaluator": "CaLaw.Rules.GstHstCredit.sharedCustodyPayment",
+    "correspondence": "CaLaw.Semantics.GstCredit.shared_302"
+  },
+  "calaw-gst-122.5-3.03": {
+    "bundle": "interp-gst-122.5-3.03-v1",
+    "sha256": "a52b1d6b5a5406f67cc61687c174e3d27d529f9b96a817ba17557e293ee095e4",
+    "input_context": [
+      "A is supplied as the amount determined by the formula in subsection (3.002), calculated without reference to subsection (3.03).",
+      "B is supplied as that amount calculated also without reference to subparagraph (b)(ii) of the definition eligible individual in section 122.6.",
+      "The factor 0.5 is taken as one half."
+    ],
+    "original_domain": {
+      "withDependants": "exact amount",
+      "withoutDependants": "exact amount"
+    },
+    "evaluator": "CaLaw.Rules.GstHstCredit.sharedCustodyPayment",
+    "correspondence": "CaLaw.Semantics.GstCredit.shared_303"
+  },
+  "calaw-gst-122.5-3.04": {
+    "bundle": "interp-gst-122.5-3.04-v1",
+    "sha256": "5db73ac1ce55809c29053ce5f3fdf0f0a952d75300bb3831f3dedccffac94418",
+    "input_context": [
+      "A is supplied as the amount determined by the formula in subsection (3.003), calculated without reference to subsection (3.04).",
+      "B is supplied as that amount calculated also without reference to subparagraph (b)(ii) of the definition eligible individual in section 122.6.",
+      "The factor 0.5 is taken as one half."
+    ],
+    "original_domain": {
+      "withDependants": "exact amount",
+      "withoutDependants": "exact amount"
+    },
+    "evaluator": "CaLaw.Rules.GstHstCredit.sharedCustodyPayment",
+    "correspondence": "CaLaw.Semantics.GstCredit.shared_304"
+  },
+  "calaw-gst-122.5-3.05": {
+    "bundle": "interp-gst-122.5-3.05-v1",
+    "sha256": "5840305bd3e81ddd527742baa273fa724cdc2fd89e5400be654af409de0be44e",
+    "input_context": [
+      "A is supplied as the amount determined by the formula in subsection (3.004), calculated without reference to subsection (3.05).",
+      "B is supplied as that amount calculated also without reference to subparagraph (b)(ii) of the definition eligible individual in section 122.6.",
+      "The factor 0.5 is taken as one half."
+    ],
+    "original_domain": {
+      "withDependants": "exact amount",
+      "withoutDependants": "exact amount"
+    },
+    "evaluator": "CaLaw.Rules.GstHstCredit.sharedCustodyPayment",
+    "correspondence": "CaLaw.Semantics.GstCredit.shared_305"
+  },
+  "calaw-gst-122.5-3.06": {
+    "bundle": "interp-gst-122.5-3.06-v1",
+    "sha256": "7c96febd98d2121571cb78bc200324c17c0a8701956d0b6d87ffa7d46de2af3c",
+    "input_context": [
+      "A is supplied as the amount determined by the formula in subsection (3.005), calculated without reference to subsection (3.06).",
+      "B is supplied as that amount calculated also without reference to subparagraph (b)(ii) of the definition eligible individual in section 122.6.",
+      "The factor 0.5 is taken as one half."
+    ],
+    "original_domain": {
+      "withDependants": "exact amount",
+      "withoutDependants": "exact amount"
+    },
+    "evaluator": "CaLaw.Rules.GstHstCredit.sharedCustodyPayment",
+    "correspondence": "CaLaw.Semantics.GstCredit.shared_306"
+  },
+  "calaw-gst-122.5-1-ai": {
+    "bundle": "interp-gst-122.5-1-ai-v1",
+    "sha256": "2e0e8fc99f33a20a6260be3a92bb2ed77e1bfe247c749103bbcdd4bad8e3e990",
+    "input_context": [
+      "The individual's income and the income of the qualified relation, if there is one, are supplied as exact amounts already computed as the definition requires."
+    ],
+    "original_domain": {
+      "income": "exact amount",
+      "relationIncome": "optional exact amount"
+    },
+    "evaluator": "CaLaw.Rules.GstHstCredit.adjustedIncome",
+    "correspondence": "CaLaw.Semantics.GstCredit.adjustedIncome_eq"
   }
 }

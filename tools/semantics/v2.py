@@ -18,7 +18,8 @@ PROJECT = ROOT / ".lake/semantic-v2"
 RULES = ("CanadaWorkersBenefit", "CanadaWorkersBenefitAdvances",
          "CanadaWorkersBenefitCoordination", "CanadaWorkersBenefitFilingAndDeath",
          "Labour", "HomicideCausation", "OasPensionEligibilityAmount",
-         "PartiesDefences", "FoundationsGeneral", "ExtraterritorialJurisdiction")
+         "PartiesDefences", "FoundationsGeneral", "ExtraterritorialJurisdiction",
+         "GstHstCredit", "GstHstCreditPayments")
 
 
 def read(path):

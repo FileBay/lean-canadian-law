@@ -3,8 +3,8 @@
   "snapshot": "855cdfc65207a6906c414e09a77d7f93267c5356",
   "totals": {
     "encoded": 8774,
-    "verified": 48,
-    "bindings": 50
+    "verified": 73,
+    "bindings": 75
   },
   "instruments": {
     "acts_with_rules": 10,
@@ -43,7 +43,7 @@
     },
     "Income Tax Act (I-3.3)": {
       "encoded": 1966,
-      "verified": 27
+      "verified": 52
     },
     "Old Age Security Act (O-9)": {
       "encoded": 431,
@@ -875,7 +875,7 @@
       "act": "Income Tax Act (I-3.3)",
       "block": "ita-gst-credit",
       "encoded": 51,
-      "verified": 0
+      "verified": 25
     },
     {
       "act": "Income Tax Act (I-3.3)",
@@ -1593,6 +1593,367 @@
         "How the month in which a person attains 75 years of age is determined from a date of birth.",
         "Which payment quarter a month belongs to.",
         "Rounding of the monthly amount to cents for payment. The proof keeps the exact fraction."
+      ]
+    },
+    {
+      "semantic_id": "calaw-gst-122.5-3-single",
+      "block": "ita-gst-credit",
+      "rule": "ITA-122.5-3-single",
+      "competing": [],
+      "verdict": "VERIFIED",
+      "scope": "Arithmetic of the subsection 122.5(3) amount for an individual with no qualified relation and no qualified dependant: A is $213 plus the lesser of $112 and 2% of income over $6,911, B is 5% of adjusted income over $27,749, and the amount is one quarter of the amount, if any, by which A exceeds B. The branch formula is shown equal to the paragraph (a) to (f) total for every such household. Eligibility, filing, the specified month and the inputs are outside the proof.",
+      "unresolved": [
+        "Whether the individual is an eligible individual in relation to the month, has filed a return of income, and which months are specified.",
+        "The shared-custody rule in subsection (3.01), which replaces this amount for a shared-custody parent.",
+        "Subsection (3.2), which can move the amounts to the first specified month, and subsection (4.6), which makes this amount nil for the months specified in subsection (4.5).",
+        "Determination of income and adjusted income, including subsections (6.2) and (7).",
+        "Rounding of the amount for payment. The proof keeps the exact fraction."
+      ]
+    },
+    {
+      "semantic_id": "calaw-gst-122.5-3-couple",
+      "block": "ita-gst-credit",
+      "rule": "ITA-122.5-3-couple",
+      "competing": [],
+      "verdict": "VERIFIED",
+      "scope": "Arithmetic of the subsection 122.5(3) amount for an individual with a qualified relation and any number of qualified dependants: A is $213 twice plus $112 for each qualified dependant, whatever the income and the subsection 118(1) entitlement, B is 5% of adjusted income over $27,749, and the amount is one quarter of the amount, if any, by which A exceeds B. The branch formula is shown equal to the paragraph (a) to (f) total for every such household. Eligibility, filing, the specified month and the inputs are outside the proof.",
+      "unresolved": [
+        "Whether the individual is an eligible individual in relation to the month, has filed a return of income, and which months are specified.",
+        "The shared-custody rule in subsection (3.01), which replaces this amount for a shared-custody parent.",
+        "Subsection (3.2), which can move the amounts to the first specified month, and subsection (4.6), which makes this amount nil for the months specified in subsection (4.5).",
+        "Determination of income and adjusted income, including subsections (6.2) and (7).",
+        "Rounding of the amount for payment. The proof keeps the exact fraction."
+      ]
+    },
+    {
+      "semantic_id": "calaw-gst-122.5-3-parent",
+      "block": "ita-gst-credit",
+      "rule": "ITA-122.5-3-parent",
+      "competing": [],
+      "verdict": "VERIFIED",
+      "scope": "Arithmetic of the subsection 122.5(3) amount for an individual with no qualified relation and at least one qualified dependant: A is $213, a further $213 where the supplied subsection 118(1) entitlement brings in paragraph (c), $112 for each other qualified dependant and a further $112, B is 5% of adjusted income over $27,749, and the amount is one quarter of the amount, if any, by which A exceeds B. The branch formula is shown equal to the paragraph (a) to (f) total for every such household. Eligibility, filing, the specified month and the inputs are outside the proof.",
+      "unresolved": [
+        "Whether the individual is an eligible individual in relation to the month, has filed a return of income, and which months are specified.",
+        "The shared-custody rule in subsection (3.01), which replaces this amount for a shared-custody parent.",
+        "Subsection (3.2), which can move the amounts to the first specified month, and subsection (4.6), which makes this amount nil for the months specified in subsection (4.5).",
+        "Determination of income and adjusted income, including subsections (6.2) and (7).",
+        "Rounding of the amount for payment. The proof keeps the exact fraction."
+      ]
+    },
+    {
+      "semantic_id": "calaw-gst-122.5-3.001-single",
+      "block": "ita-gst-credit",
+      "rule": "ITA-122.5-3.001-single",
+      "competing": [],
+      "verdict": "VERIFIED",
+      "scope": "Arithmetic of the subsection 122.5(3.001) amount for an individual with no qualified relation and no qualified dependant: A is $580 plus the lesser of $306 and 2% of income over $9,412, B is 5% of adjusted income over $37,789, and the amount is A minus B minus C, nil where negative. The branch formula is shown equal to the paragraph (a) to (f) total for every such household. Eligibility, filing, the specified month and the inputs are outside the proof.",
+      "unresolved": [
+        "Whether the individual is an eligible individual in relation to the month, has filed a return of income, and which months are specified.",
+        "The shared-custody rule in subsection (3.02), which replaces this amount for a shared-custody parent.",
+        "The amount C, which depends on what subsection (3) deems paid.",
+        "Determination of income and adjusted income, including subsections (6.2) and (7).",
+        "Rounding of the amount for payment. The proof keeps the exact fraction."
+      ]
+    },
+    {
+      "semantic_id": "calaw-gst-122.5-3.001-couple",
+      "block": "ita-gst-credit",
+      "rule": "ITA-122.5-3.001-couple",
+      "competing": [],
+      "verdict": "VERIFIED",
+      "scope": "Arithmetic of the subsection 122.5(3.001) amount for an individual with a qualified relation and any number of qualified dependants: A is $580 twice plus $306 for each qualified dependant, whatever the income and the subsection 118(1) entitlement, B is 5% of adjusted income over $37,789, and the amount is A minus B minus C, nil where negative. The branch formula is shown equal to the paragraph (a) to (f) total for every such household. Eligibility, filing, the specified month and the inputs are outside the proof.",
+      "unresolved": [
+        "Whether the individual is an eligible individual in relation to the month, has filed a return of income, and which months are specified.",
+        "The shared-custody rule in subsection (3.02), which replaces this amount for a shared-custody parent.",
+        "The amount C, which depends on what subsection (3) deems paid.",
+        "Determination of income and adjusted income, including subsections (6.2) and (7).",
+        "Rounding of the amount for payment. The proof keeps the exact fraction."
+      ]
+    },
+    {
+      "semantic_id": "calaw-gst-122.5-3.001-parent",
+      "block": "ita-gst-credit",
+      "rule": "ITA-122.5-3.001-parent",
+      "competing": [],
+      "verdict": "VERIFIED",
+      "scope": "Arithmetic of the subsection 122.5(3.001) amount for an individual with no qualified relation and at least one qualified dependant: A is $580, a further $580 where the supplied subsection 118(1) entitlement brings in paragraph (c), $306 for each other qualified dependant and a further $306, B is 5% of adjusted income over $37,789, and the amount is A minus B minus C, nil where negative. The branch formula is shown equal to the paragraph (a) to (f) total for every such household. Eligibility, filing, the specified month and the inputs are outside the proof.",
+      "unresolved": [
+        "Whether the individual is an eligible individual in relation to the month, has filed a return of income, and which months are specified.",
+        "The shared-custody rule in subsection (3.02), which replaces this amount for a shared-custody parent.",
+        "The amount C, which depends on what subsection (3) deems paid.",
+        "Determination of income and adjusted income, including subsections (6.2) and (7).",
+        "Rounding of the amount for payment. The proof keeps the exact fraction."
+      ]
+    },
+    {
+      "semantic_id": "calaw-gst-122.5-3.002-single",
+      "block": "ita-gst-credit",
+      "rule": "ITA-122.5-3.002-single",
+      "competing": [],
+      "verdict": "VERIFIED",
+      "scope": "Arithmetic of the subsection 122.5(3.002) amount for an individual with no qualified relation and no qualified dependant: A is $918 plus the lesser of $483 and 6% of income over $9,919, B is 15% of adjusted income over $39,826, and the amount is one quarter of A minus B, less C, nil where negative. The branch formula is shown equal to the paragraph (a) to (f) total for every such household. Eligibility, filing, the specified month and the inputs are outside the proof.",
+      "unresolved": [
+        "Whether the individual is an eligible individual in relation to the month, has filed a return of income, and which months are specified.",
+        "The shared-custody rule in subsection (3.03), which replaces this amount for a shared-custody parent.",
+        "The amount C, which depends on what subsection (3) deems paid.",
+        "Determination of income and adjusted income, including subsections (6.2) and (7).",
+        "Rounding of the amount for payment. The proof keeps the exact fraction."
+      ]
+    },
+    {
+      "semantic_id": "calaw-gst-122.5-3.002-couple",
+      "block": "ita-gst-credit",
+      "rule": "ITA-122.5-3.002-couple",
+      "competing": [],
+      "verdict": "VERIFIED",
+      "scope": "Arithmetic of the subsection 122.5(3.002) amount for an individual with a qualified relation and any number of qualified dependants: A is $918 twice plus $483 for each qualified dependant, whatever the income and the subsection 118(1) entitlement, B is 15% of adjusted income over $39,826, and the amount is one quarter of A minus B, less C, nil where negative. The branch formula is shown equal to the paragraph (a) to (f) total for every such household. Eligibility, filing, the specified month and the inputs are outside the proof.",
+      "unresolved": [
+        "Whether the individual is an eligible individual in relation to the month, has filed a return of income, and which months are specified.",
+        "The shared-custody rule in subsection (3.03), which replaces this amount for a shared-custody parent.",
+        "The amount C, which depends on what subsection (3) deems paid.",
+        "Determination of income and adjusted income, including subsections (6.2) and (7).",
+        "Rounding of the amount for payment. The proof keeps the exact fraction."
+      ]
+    },
+    {
+      "semantic_id": "calaw-gst-122.5-3.002-parent",
+      "block": "ita-gst-credit",
+      "rule": "ITA-122.5-3.002-parent",
+      "competing": [],
+      "verdict": "VERIFIED",
+      "scope": "Arithmetic of the subsection 122.5(3.002) amount for an individual with no qualified relation and at least one qualified dependant: A is $918, a further $918 where the supplied subsection 118(1) entitlement brings in paragraph (c), $483 for each other qualified dependant and a further $483, B is 15% of adjusted income over $39,826, and the amount is one quarter of A minus B, less C, nil where negative. The branch formula is shown equal to the paragraph (a) to (f) total for every such household. Eligibility, filing, the specified month and the inputs are outside the proof.",
+      "unresolved": [
+        "Whether the individual is an eligible individual in relation to the month, has filed a return of income, and which months are specified.",
+        "The shared-custody rule in subsection (3.03), which replaces this amount for a shared-custody parent.",
+        "The amount C, which depends on what subsection (3) deems paid.",
+        "Determination of income and adjusted income, including subsections (6.2) and (7).",
+        "Rounding of the amount for payment. The proof keeps the exact fraction."
+      ]
+    },
+    {
+      "semantic_id": "calaw-gst-122.5-3.003-single",
+      "block": "ita-gst-credit",
+      "rule": "ITA-122.5-3.003-single",
+      "competing": [],
+      "verdict": "VERIFIED",
+      "scope": "Arithmetic of the subsection 122.5(3.003) amount for an individual with no qualified relation and no qualified dependant: A is $918 plus the lesser of $483 and 6% of income over $9,919, B is 15% of adjusted income over $39,826, and the amount is one quarter of A minus B, less C, nil where negative. The branch formula is shown equal to the paragraph (a) to (f) total for every such household. Eligibility, filing, the specified month and the inputs are outside the proof.",
+      "unresolved": [
+        "Whether the individual is an eligible individual in relation to the month, has filed a return of income, and which months are specified.",
+        "The shared-custody rule in subsection (3.04), which replaces this amount for a shared-custody parent.",
+        "The amount C, which depends on what subsection (3) deems paid.",
+        "Determination of income and adjusted income, including subsections (6.2) and (7).",
+        "Rounding of the amount for payment. The proof keeps the exact fraction."
+      ]
+    },
+    {
+      "semantic_id": "calaw-gst-122.5-3.003-couple",
+      "block": "ita-gst-credit",
+      "rule": "ITA-122.5-3.003-couple",
+      "competing": [],
+      "verdict": "VERIFIED",
+      "scope": "Arithmetic of the subsection 122.5(3.003) amount for an individual with a qualified relation and any number of qualified dependants: A is $918 twice plus $483 for each qualified dependant, whatever the income and the subsection 118(1) entitlement, B is 15% of adjusted income over $39,826, and the amount is one quarter of A minus B, less C, nil where negative. The branch formula is shown equal to the paragraph (a) to (f) total for every such household. Eligibility, filing, the specified month and the inputs are outside the proof.",
+      "unresolved": [
+        "Whether the individual is an eligible individual in relation to the month, has filed a return of income, and which months are specified.",
+        "The shared-custody rule in subsection (3.04), which replaces this amount for a shared-custody parent.",
+        "The amount C, which depends on what subsection (3) deems paid.",
+        "Determination of income and adjusted income, including subsections (6.2) and (7).",
+        "Rounding of the amount for payment. The proof keeps the exact fraction."
+      ]
+    },
+    {
+      "semantic_id": "calaw-gst-122.5-3.003-parent",
+      "block": "ita-gst-credit",
+      "rule": "ITA-122.5-3.003-parent",
+      "competing": [],
+      "verdict": "VERIFIED",
+      "scope": "Arithmetic of the subsection 122.5(3.003) amount for an individual with no qualified relation and at least one qualified dependant: A is $918, a further $918 where the supplied subsection 118(1) entitlement brings in paragraph (c), $483 for each other qualified dependant and a further $483, B is 15% of adjusted income over $39,826, and the amount is one quarter of A minus B, less C, nil where negative. The branch formula is shown equal to the paragraph (a) to (f) total for every such household. Eligibility, filing, the specified month and the inputs are outside the proof.",
+      "unresolved": [
+        "Whether the individual is an eligible individual in relation to the month, has filed a return of income, and which months are specified.",
+        "The shared-custody rule in subsection (3.04), which replaces this amount for a shared-custody parent.",
+        "The amount C, which depends on what subsection (3) deems paid.",
+        "Determination of income and adjusted income, including subsections (6.2) and (7).",
+        "Rounding of the amount for payment. The proof keeps the exact fraction."
+      ]
+    },
+    {
+      "semantic_id": "calaw-gst-122.5-3.004-single",
+      "block": "ita-gst-credit",
+      "rule": "ITA-122.5-3.004-single",
+      "competing": [],
+      "verdict": "VERIFIED",
+      "scope": "Arithmetic of the subsection 122.5(3.004) amount for an individual with no qualified relation and no qualified dependant: A is $1,047 plus the lesser of $552 and 6% of income over $11,337, B is 15% of adjusted income over $45,521, and the amount is one quarter of A minus B, less C, nil where negative. The branch formula is shown equal to the paragraph (a) to (f) total for every such household. Eligibility, filing, the specified month and the inputs are outside the proof.",
+      "unresolved": [
+        "Whether the individual is an eligible individual in relation to the month, has filed a return of income, and which months are specified.",
+        "The shared-custody rule in subsection (3.05), which replaces this amount for a shared-custody parent.",
+        "The amount C, which depends on what subsection (3) deems paid.",
+        "Determination of income and adjusted income, including subsections (6.2) and (7).",
+        "Rounding of the amount for payment. The proof keeps the exact fraction."
+      ]
+    },
+    {
+      "semantic_id": "calaw-gst-122.5-3.004-couple",
+      "block": "ita-gst-credit",
+      "rule": "ITA-122.5-3.004-couple",
+      "competing": [],
+      "verdict": "VERIFIED",
+      "scope": "Arithmetic of the subsection 122.5(3.004) amount for an individual with a qualified relation and any number of qualified dependants: A is $1,047 twice plus $552 for each qualified dependant, whatever the income and the subsection 118(1) entitlement, B is 15% of adjusted income over $45,521, and the amount is one quarter of A minus B, less C, nil where negative. The branch formula is shown equal to the paragraph (a) to (f) total for every such household. Eligibility, filing, the specified month and the inputs are outside the proof.",
+      "unresolved": [
+        "Whether the individual is an eligible individual in relation to the month, has filed a return of income, and which months are specified.",
+        "The shared-custody rule in subsection (3.05), which replaces this amount for a shared-custody parent.",
+        "The amount C, which depends on what subsection (3) deems paid.",
+        "Determination of income and adjusted income, including subsections (6.2) and (7).",
+        "Rounding of the amount for payment. The proof keeps the exact fraction."
+      ]
+    },
+    {
+      "semantic_id": "calaw-gst-122.5-3.004-parent",
+      "block": "ita-gst-credit",
+      "rule": "ITA-122.5-3.004-parent",
+      "competing": [],
+      "verdict": "VERIFIED",
+      "scope": "Arithmetic of the subsection 122.5(3.004) amount for an individual with no qualified relation and at least one qualified dependant: A is $1,047, a further $1,047 where the supplied subsection 118(1) entitlement brings in paragraph (c), $552 for each other qualified dependant and a further $552, B is 15% of adjusted income over $45,521, and the amount is one quarter of A minus B, less C, nil where negative. The branch formula is shown equal to the paragraph (a) to (f) total for every such household. Eligibility, filing, the specified month and the inputs are outside the proof.",
+      "unresolved": [
+        "Whether the individual is an eligible individual in relation to the month, has filed a return of income, and which months are specified.",
+        "The shared-custody rule in subsection (3.05), which replaces this amount for a shared-custody parent.",
+        "The amount C, which depends on what subsection (3) deems paid.",
+        "Determination of income and adjusted income, including subsections (6.2) and (7).",
+        "Rounding of the amount for payment. The proof keeps the exact fraction."
+      ]
+    },
+    {
+      "semantic_id": "calaw-gst-122.5-3.005-single",
+      "block": "ita-gst-credit",
+      "rule": "ITA-122.5-3.005-single",
+      "competing": [],
+      "verdict": "VERIFIED",
+      "scope": "Arithmetic of the subsection 122.5(3.005) amount for an individual with no qualified relation and no qualified dependant: A is $445 plus the lesser of $234 and 2% of income over $11,564, B is 5% of adjusted income over $46,432, and the amount is one quarter of the amount, if any, by which A exceeds B. The branch formula is shown equal to the paragraph (a) to (f) total for every such household. Eligibility, filing, the specified month and the inputs are outside the proof.",
+      "unresolved": [
+        "Whether the individual is an eligible individual in relation to the month, has filed a return of income, and which months are specified.",
+        "The shared-custody rule in subsection (3.06), which replaces this amount for a shared-custody parent.",
+        "Subsection (3.2), which can move the amounts to the first specified month.",
+        "Determination of income and adjusted income, including subsections (6.2) and (7).",
+        "Rounding of the amount for payment. The proof keeps the exact fraction."
+      ]
+    },
+    {
+      "semantic_id": "calaw-gst-122.5-3.005-couple",
+      "block": "ita-gst-credit",
+      "rule": "ITA-122.5-3.005-couple",
+      "competing": [],
+      "verdict": "VERIFIED",
+      "scope": "Arithmetic of the subsection 122.5(3.005) amount for an individual with a qualified relation and any number of qualified dependants: A is $445 twice plus $234 for each qualified dependant, whatever the income and the subsection 118(1) entitlement, B is 5% of adjusted income over $46,432, and the amount is one quarter of the amount, if any, by which A exceeds B. The branch formula is shown equal to the paragraph (a) to (f) total for every such household. Eligibility, filing, the specified month and the inputs are outside the proof.",
+      "unresolved": [
+        "Whether the individual is an eligible individual in relation to the month, has filed a return of income, and which months are specified.",
+        "The shared-custody rule in subsection (3.06), which replaces this amount for a shared-custody parent.",
+        "Subsection (3.2), which can move the amounts to the first specified month.",
+        "Determination of income and adjusted income, including subsections (6.2) and (7).",
+        "Rounding of the amount for payment. The proof keeps the exact fraction."
+      ]
+    },
+    {
+      "semantic_id": "calaw-gst-122.5-3.005-parent",
+      "block": "ita-gst-credit",
+      "rule": "ITA-122.5-3.005-parent",
+      "competing": [],
+      "verdict": "VERIFIED",
+      "scope": "Arithmetic of the subsection 122.5(3.005) amount for an individual with no qualified relation and at least one qualified dependant: A is $445, a further $445 where the supplied subsection 118(1) entitlement brings in paragraph (c), $234 for each other qualified dependant and a further $234, B is 5% of adjusted income over $46,432, and the amount is one quarter of the amount, if any, by which A exceeds B. The branch formula is shown equal to the paragraph (a) to (f) total for every such household. Eligibility, filing, the specified month and the inputs are outside the proof.",
+      "unresolved": [
+        "Whether the individual is an eligible individual in relation to the month, has filed a return of income, and which months are specified.",
+        "The shared-custody rule in subsection (3.06), which replaces this amount for a shared-custody parent.",
+        "Subsection (3.2), which can move the amounts to the first specified month.",
+        "Determination of income and adjusted income, including subsections (6.2) and (7).",
+        "Rounding of the amount for payment. The proof keeps the exact fraction."
+      ]
+    },
+    {
+      "semantic_id": "calaw-gst-122.5-3.01",
+      "block": "ita-gst-credit",
+      "rule": "ITA-122.5-3.01",
+      "competing": [],
+      "verdict": "VERIFIED",
+      "scope": "Arithmetic of subsection 122.5(3.01) only: one half of the total of the two supplied subsection (3) formula amounts. Whether the individual is a shared-custody parent and how A and B are computed are outside the proof.",
+      "unresolved": [
+        "Whether the individual is a shared-custody parent in respect of one or more qualified dependants at the beginning of a month.",
+        "The two supplied formula amounts under subsection (3), including which qualified dependants count in each.",
+        "Rounding of the amount for payment. The proof keeps the exact fraction."
+      ]
+    },
+    {
+      "semantic_id": "calaw-gst-122.5-3.02",
+      "block": "ita-gst-credit",
+      "rule": "ITA-122.5-3.02",
+      "competing": [],
+      "verdict": "VERIFIED",
+      "scope": "Arithmetic of subsection 122.5(3.02) only: one half of the total of the two supplied subsection (3.001) formula amounts. Whether the individual is a shared-custody parent and how A and B are computed are outside the proof.",
+      "unresolved": [
+        "Whether the individual is a shared-custody parent in respect of one or more qualified dependants at the beginning of a month.",
+        "The two supplied formula amounts under subsection (3.001), including which qualified dependants count in each.",
+        "Rounding of the amount for payment. The proof keeps the exact fraction."
+      ]
+    },
+    {
+      "semantic_id": "calaw-gst-122.5-3.03",
+      "block": "ita-gst-credit",
+      "rule": "ITA-122.5-3.03",
+      "competing": [],
+      "verdict": "VERIFIED",
+      "scope": "Arithmetic of subsection 122.5(3.03) only: one half of the total of the two supplied subsection (3.002) formula amounts. Whether the individual is a shared-custody parent and how A and B are computed are outside the proof.",
+      "unresolved": [
+        "Whether the individual is a shared-custody parent in respect of one or more qualified dependants at the beginning of a month.",
+        "The two supplied formula amounts under subsection (3.002), including which qualified dependants count in each.",
+        "Rounding of the amount for payment. The proof keeps the exact fraction."
+      ]
+    },
+    {
+      "semantic_id": "calaw-gst-122.5-3.04",
+      "block": "ita-gst-credit",
+      "rule": "ITA-122.5-3.04",
+      "competing": [],
+      "verdict": "VERIFIED",
+      "scope": "Arithmetic of subsection 122.5(3.04) only: one half of the total of the two supplied subsection (3.003) formula amounts. Whether the individual is a shared-custody parent and how A and B are computed are outside the proof.",
+      "unresolved": [
+        "Whether the individual is a shared-custody parent in respect of one or more qualified dependants at the beginning of a month.",
+        "The two supplied formula amounts under subsection (3.003), including which qualified dependants count in each.",
+        "Rounding of the amount for payment. The proof keeps the exact fraction."
+      ]
+    },
+    {
+      "semantic_id": "calaw-gst-122.5-3.05",
+      "block": "ita-gst-credit",
+      "rule": "ITA-122.5-3.05",
+      "competing": [],
+      "verdict": "VERIFIED",
+      "scope": "Arithmetic of subsection 122.5(3.05) only: one half of the total of the two supplied subsection (3.004) formula amounts. Whether the individual is a shared-custody parent and how A and B are computed are outside the proof.",
+      "unresolved": [
+        "Whether the individual is a shared-custody parent in respect of one or more qualified dependants at the beginning of a month.",
+        "The two supplied formula amounts under subsection (3.004), including which qualified dependants count in each.",
+        "Rounding of the amount for payment. The proof keeps the exact fraction."
+      ]
+    },
+    {
+      "semantic_id": "calaw-gst-122.5-3.06",
+      "block": "ita-gst-credit",
+      "rule": "ITA-122.5-3.06",
+      "competing": [],
+      "verdict": "VERIFIED",
+      "scope": "Arithmetic of subsection 122.5(3.06) only: one half of the total of the two supplied subsection (3.005) formula amounts. Whether the individual is a shared-custody parent and how A and B are computed are outside the proof.",
+      "unresolved": [
+        "Whether the individual is a shared-custody parent in respect of one or more qualified dependants at the beginning of a month.",
+        "The two supplied formula amounts under subsection (3.005), including which qualified dependants count in each.",
+        "Rounding of the amount for payment. The proof keeps the exact fraction."
+      ]
+    },
+    {
+      "semantic_id": "calaw-gst-122.5-1-ai",
+      "block": "ita-gst-credit",
+      "rule": "ITA-122.5-1-AI",
+      "competing": [],
+      "verdict": "VERIFIED",
+      "scope": "The total in the adjusted income definition only: the individual's supplied income plus the supplied income of the qualified relation, if any. The evaluator is given nil for an absent qualified relation. The exclusions that shape each income are outside the proof.",
+      "unresolved": [
+        "Computing each income with the listed inclusions and deductions left out.",
+        "Who is the qualified relation in relation to the specified month.",
+        "Subsection (6.2) for a non-resident and subsection (7) for a bankrupt individual."
       ]
     }
   ]

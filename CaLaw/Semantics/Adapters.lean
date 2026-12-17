@@ -10,6 +10,7 @@ import CaLaw.Semantics.Criminal
 import CaLaw.Semantics.PartiesDefences
 import CaLaw.Semantics.FoundationsGeneral
 import CaLaw.Semantics.ExtraterritorialJurisdiction
+import CaLaw.Semantics.GstCredit
 
 /-!
 # CaLaw.Semantics.Adapters
