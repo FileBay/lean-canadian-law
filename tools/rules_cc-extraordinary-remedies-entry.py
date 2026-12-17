@@ -186,8 +186,11 @@ example : applies rule_CC_775_DETENTION
 example : applies rule_CC_775_DETENTION
     { inquiry with legalityDetermined := true } = false := by decide
 
-private def direction := { inquiry with interimDetentionOrdered := true,
-  recipientIsJudgeOrJustice := true, courtConsidersDirectionFurthersJustice := true }
+private def direction :=
+  { inquiry with
+    interimDetentionOrdered := true
+    recipientIsJudgeOrJustice := true
+    courtConsidersDirectionFurthersJustice := true }
 
 example : applies rule_CC_775_DIRECTION direction = true := by decide
 example : applies rule_CC_775_DIRECTION
