@@ -2,7 +2,7 @@
   "schema": "calaw-semantic-coverage/2",
   "snapshot": "855cdfc65207a6906c414e09a77d7f93267c5356",
   "totals": {
-    "encoded": 8989,
+    "encoded": 9108,
     "verified": 2777,
     "bindings": 2779
   },
@@ -30,7 +30,7 @@
       "verified": 0
     },
     "Criminal Code (C-46)": {
-      "encoded": 2683,
+      "encoded": 2802,
       "verified": 2683
     },
     "Employment Insurance Act (E-5.6)": {
@@ -303,9 +303,21 @@
     },
     {
       "act": "Criminal Code (C-46)",
+      "block": "cc-jury-counts-particulars",
+      "encoded": 38,
+      "verified": 0
+    },
+    {
+      "act": "Criminal Code (C-46)",
       "block": "cc-jury-indictment-preferral",
       "encoded": 36,
       "verified": 36
+    },
+    {
+      "act": "Criminal Code (C-46)",
+      "block": "cc-jury-joinder-bench-warrants",
+      "encoded": 39,
+      "verified": 0
     },
     {
       "act": "Criminal Code (C-46)",
@@ -588,6 +600,18 @@
       "block": "cc-summary-conviction-commencement",
       "encoded": 25,
       "verified": 25
+    },
+    {
+      "act": "Criminal Code (C-46)",
+      "block": "cc-summary-conviction-information-defects",
+      "encoded": 7,
+      "verified": 0
+    },
+    {
+      "act": "Criminal Code (C-46)",
+      "block": "cc-summary-conviction-trials",
+      "encoded": 35,
+      "verified": 0
     },
     {
       "act": "Criminal Code (C-46)",
