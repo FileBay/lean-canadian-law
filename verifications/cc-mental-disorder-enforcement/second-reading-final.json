@@ -1,228 +1,131 @@
 {
-  "block": "cc-mental-disorder-enforcement",
-  "reader": {
-    "role": "independent blind second reader",
-    "modelFamilyVersion": "OpenAI Codex (GPT-6 Luna)",
-    "sameFamilyAsDrafter": true,
+  "metadata": {
+    "reader": "independent blind second reader",
+    "model": "OpenAI Codex (GPT-6 Luna)",
     "date": "2026-12-16",
-    "sourceVersion": "Justice Canada laws-lois-xml 855cdfc65207a6906c414e09a77d7f93267c5356, C-46 English and French, point-in-time 2026-07-18"
+    "source_version": "Justice Canada laws-lois-xml commit 855cdfc65207a6906c414e09a77d7f93267c535",
+    "source_pit": "2026-07-18",
+    "sources_present_and_read": [
+      "src-data/laws-lois-xml/eng/acts/C-46.xml",
+      "src-data/laws-lois-xml/fra/lois/C-46.xml"
+    ],
+    "scope": "Criminal Code ss. 672.9–672.95, English and French; full pinned XML files parsed",
+    "export": "results/cc-mental-disorder-enforcement-rules.json",
+    "export_sha256": "df827c21550c6a90e71bcb07dd5d2f7c0be6f78566b33c6f8e60101416dd4dcd"
   },
-  "inputs": [
-    "results/cc-mental-disorder-enforcement-rules.json",
-    "docs/rule-shape.md",
-    "full operative C-46 ss. 672.9, 672.91, 672.92, 672.93, 672.94 and 672.95 in English and French"
-  ],
-  "draftRulesSha256": "a89cec66a3e0e6c8dbdb39ff666cc9a7edbd43b04773c2357738885b4deab6dc",
-  "rulesReviewed": 15,
-  "coreFieldsPerRule": 7,
-  "fieldCount": 105,
-  "rulesClean": 15,
-  "fieldsPassed": 105,
-  "remainingFindings": {
-    "sustained": [],
-    "applied": [],
-    "notSustained": []
+  "tally": {
+    "rules": 15,
+    "review_dimensions": [
+      "identifier/provision",
+      "kind",
+      "actor",
+      "statement",
+      "conditions",
+      "override edges",
+      "quote/source"
+    ],
+    "dimensions_per_rule": 7,
+    "fields_reviewed": 105,
+    "fields_passed": 105,
+    "field_level_defects": 0
   },
   "rules": [
     {
       "id": "CC-672.9",
-      "fields": {
-        "kind": "pass",
-        "actor": "pass",
-        "statement": "pass",
-        "conditions": "pass",
-        "overrides": "pass",
-        "quote": "pass",
-        "defLinks": "pass"
-      },
+      "dimensions_reviewed": 7,
       "result": "pass"
     },
     {
       "id": "CC-672.91",
-      "fields": {
-        "kind": "pass",
-        "actor": "pass",
-        "statement": "pass",
-        "conditions": "pass",
-        "overrides": "pass",
-        "quote": "pass",
-        "defLinks": "pass"
-      },
+      "dimensions_reviewed": 7,
       "result": "pass"
     },
     {
       "id": "CC-672.92-1",
-      "fields": {
-        "kind": "pass",
-        "actor": "pass",
-        "statement": "pass",
-        "conditions": "pass",
-        "overrides": "pass",
-        "quote": "pass",
-        "defLinks": "pass"
-      },
+      "dimensions_reviewed": 7,
       "result": "pass"
     },
     {
       "id": "CC-672.92-2",
-      "fields": {
-        "kind": "pass",
-        "actor": "pass",
-        "statement": "pass",
-        "conditions": "pass",
-        "overrides": "pass",
-        "quote": "pass",
-        "defLinks": "pass"
-      },
+      "dimensions_reviewed": 7,
       "result": "pass"
     },
     {
       "id": "CC-672.92-3",
-      "fields": {
-        "kind": "pass",
-        "actor": "pass",
-        "statement": "pass",
-        "conditions": "pass",
-        "overrides": "pass",
-        "quote": "pass",
-        "defLinks": "pass"
-      },
+      "dimensions_reviewed": 7,
       "result": "pass"
     },
     {
       "id": "CC-672.92-4",
-      "fields": {
-        "kind": "pass",
-        "actor": "pass",
-        "statement": "pass",
-        "conditions": "pass",
-        "overrides": "pass",
-        "quote": "pass",
-        "defLinks": "pass"
-      },
+      "dimensions_reviewed": 7,
       "result": "pass"
     },
     {
       "id": "CC-672.92-5",
-      "fields": {
-        "kind": "pass",
-        "actor": "pass",
-        "statement": "pass",
-        "conditions": "pass",
-        "overrides": "pass",
-        "quote": "pass",
-        "defLinks": "pass"
-      },
+      "dimensions_reviewed": 7,
       "result": "pass"
     },
     {
       "id": "CC-672.93-1",
-      "fields": {
-        "kind": "pass",
-        "actor": "pass",
-        "statement": "pass",
-        "conditions": "pass",
-        "overrides": "pass",
-        "quote": "pass",
-        "defLinks": "pass"
-      },
+      "dimensions_reviewed": 7,
       "result": "pass"
     },
     {
       "id": "CC-672.93-1.1",
-      "fields": {
-        "kind": "pass",
-        "actor": "pass",
-        "statement": "pass",
-        "conditions": "pass",
-        "overrides": "pass",
-        "quote": "pass",
-        "defLinks": "pass"
-      },
+      "dimensions_reviewed": 7,
       "result": "pass"
     },
     {
       "id": "CC-672.93-2",
-      "fields": {
-        "kind": "pass",
-        "actor": "pass",
-        "statement": "pass",
-        "conditions": "pass",
-        "overrides": "pass",
-        "quote": "pass",
-        "defLinks": "pass"
-      },
+      "dimensions_reviewed": 7,
       "result": "pass"
     },
     {
       "id": "CC-672.93-2-NOTICE",
-      "fields": {
-        "kind": "pass",
-        "actor": "pass",
-        "statement": "pass",
-        "conditions": "pass",
-        "overrides": "pass",
-        "quote": "pass",
-        "defLinks": "pass"
-      },
+      "dimensions_reviewed": 7,
       "result": "pass"
     },
     {
       "id": "CC-672.94",
-      "fields": {
-        "kind": "pass",
-        "actor": "pass",
-        "statement": "pass",
-        "conditions": "pass",
-        "overrides": "pass",
-        "quote": "pass",
-        "defLinks": "pass"
-      },
+      "dimensions_reviewed": 7,
       "result": "pass"
     },
     {
       "id": "CC-672.94-DUTY",
-      "fields": {
-        "kind": "pass",
-        "actor": "pass",
-        "statement": "pass",
-        "conditions": "pass",
-        "overrides": "pass",
-        "quote": "pass",
-        "defLinks": "pass"
-      },
+      "dimensions_reviewed": 7,
       "result": "pass"
     },
     {
       "id": "CC-672.95-a",
-      "fields": {
-        "kind": "pass",
-        "actor": "pass",
-        "statement": "pass",
-        "conditions": "pass",
-        "overrides": "pass",
-        "quote": "pass",
-        "defLinks": "pass"
-      },
+      "dimensions_reviewed": 7,
       "result": "pass"
     },
     {
       "id": "CC-672.95-b",
-      "fields": {
-        "kind": "pass",
-        "actor": "pass",
-        "statement": "pass",
-        "conditions": "pass",
-        "overrides": "pass",
-        "quote": "pass",
-        "defLinks": "pass"
-      },
+      "dimensions_reviewed": 7,
       "result": "pass"
     }
   ],
-  "limitsNotChecked": [
-    "Case-specific facts and appointments",
-    "Case law and provincial practice",
-    "Historical or later versions outside the pinned consolidation"
+  "source_checks": {
+    "all_rule_quotes_exact_english_operative_section_substrings": true,
+    "all_override_words_exact_english_operative_section_substrings": true,
+    "self_target_s672_93_1_edge_warranted": false,
+    "self_target_defect_resolved_by_statement_and_conditions": true,
+    "s672_92_5_fallback_wording_supported": true,
+    "s672_92_5_edges_to_subsections_3_and_4_warranted": true,
+    "additional_override_edge_warranted": false,
+    "override_edge_words_checked": 5
+  },
+  "findings": [
+    "s. 672.93(1) exception is adequately represented in statement and conditions; no self-target override edge is warranted.",
+    "s. 672.92(5) fallback is accurately represented; exception edges to subsections (3) and (4) are warranted; no self-target edge is warranted.",
+    "English “a justice” and French “un tel juge de paix” difference is noted and its jurisdictional implication remains reserved.",
+    "s. 672.94 power and duty are correctly split; French adds “à l’égard de l’accusé”, a bilingual scope issue reserved in the export.",
+    "All rule quotes and override words were exact English operative-section substrings."
+  ],
+  "limitations": [
+    "No adjudication of case-law meaning.",
+    "Bilingual wording issues identified by the export remain unresolved.",
+    "Definition-link closure, Lean compilation, and external authorities were outside this reread."
   ]
 }
