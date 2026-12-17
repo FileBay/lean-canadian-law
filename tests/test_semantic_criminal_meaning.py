@@ -7,6 +7,17 @@ from tools.semantic_coverage import inventory
 
 
 class CriminalMeaning(unittest.TestCase):
+    def test_all_criminal_blocks(self):
+        targets = json.loads(Path("semantic/targets.json").read_text())
+        blocks = {block: ids for block, (act, ids) in inventory().items()
+                  if act == "Criminal Code (C-46)"}
+        self.assertTrue(blocks)
+        for block, ids in blocks.items():
+            actual = {t["rule"] for t in targets.values()
+                      if t["block"] == block and t["rule"] is not None}
+            with self.subTest(block=block):
+                self.assertSetEqual(ids, actual)
+
     def test_complete_blocks_and_boundary_cases(self):
         targets = json.loads(Path("semantic/targets.json").read_text())
         bindings = json.loads(Path("semantic/bindings.json").read_text())
