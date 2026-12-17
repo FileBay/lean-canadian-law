@@ -4251,20 +4251,48 @@
     },
     {
       "act": "Criminal Code (C-46)",
-      "claimIssue": null,
-      "claimedOn": null,
-      "holder": null,
+      "claimIssue": 1524,
+      "claimedOn": "2026-12-17",
+      "holder": "richardsondx",
       "id": "cc-jury-joinder-bench-warrants",
       "landedOn": null,
-      "notes": "Split from cc-jury-trials per Steward's decision on claim issue #1510. This partition retains #1510 and predecessor #975.",
+      "notes": "39 rules across eight operative Body sections with one printed §§594–596 grouped repeal marker. 15 edges (1 local), 37 definition links and 69 prose conditions marked Design Plan v2 debt. Preserves confined ownership deeming, distinct joinder and severance routes and their trial effects, limited prior-decision continuation and abstract bench-warrant and trial-election predicates. Independent blind Steward first passed 258/266 fields and 31/38 complete records. Exact corrected review passed 273/273 fields, 39/39 rules, eight independent and seven owner-sealed scenario groups. One EN split-rule T1 and three raw FR source-selection flags adjudicated. Exact French anchored accounting reports zero flags. Child brief HTTP 404 and canonical regulated scope uses stmt-d32e0add. References retained #1510 and #975. Statement hash: stmt-d32e0add, from claim issue 1524.",
       "scope": "Part XX: ss. 588 to 598, including the grouped 594 to 596 repeal marker. Split from cc-jury-trials per Steward's decision on claim issue #1510.",
-      "status": "unclaimed",
+      "status": "done",
       "title": "Jury joinder, severance and bench warrants",
       "updated": "2026-12-17",
-      "verifications": [],
+      "verifications": [
+        {
+          "layer": "second-reading",
+          "who": "Separate blind Steward OpenAI Codex GPT-6 reviewer, same model family as drafter",
+          "date": "2026-12-17",
+          "sourceVersion": "855cdfc65207a6906c414e09a77d7f93267c5356",
+          "scope": "39 rules and 273 fields across bilingual C-46 §§588–598 with grouped 594–596 repeal metadata.",
+          "found": "Independent blind Steward first passed 258/266 fields and 31/38 complete records. Exact corrected review passed 273/273 fields, 39/39 rules, eight independent and seven owner-sealed scenario groups. One EN split-rule T1 and three raw FR source-selection flags adjudicated. Exact French anchored accounting reports zero flags.",
+          "artifact": "verifications/cc-jury-joinder-bench-warrants/steward-second-reading-final.md",
+          "artifactSha256": "abc905059b10da128cf6242d840f3e354363cd63efe981accbf4fd475ccd6c12",
+          "notChecked": [
+            "Underlying substantive charges, individual findings of proof or property and party status",
+            "Case-specific joinder, prejudice, interests of justice, Charter or evidentiary rulings",
+            "Individual attendance facts, release, election or re-election determinations and any warrant execution procedure",
+            "Outcomes turning on unresolved bilingual reservations or historical versions outside the verified source periods"
+          ],
+          "statementHash": "stmt-d32e0add",
+          "clearsJudgementQueue": false
+        }
+      ],
       "dependsOn": [
-        "pilot-cc"
-      ]
+        "pilot-cc",
+        "cc-appeals-supreme-court",
+        "cc-foundations-general",
+        "cc-parties-defences",
+        "cc-murder-manslaughter"
+      ],
+      "date": "2026-12-17",
+      "sourceVersion": "Justice Canada laws-lois-xml 855cdfc65207a6906c414e09a77d7f93267c5356, bilingual C-46 point in time 2026-07-18, XML current-date 2026-07-21",
+      "comparators": "not-applicable",
+      "boundary": "not-applicable",
+      "properties": "not-applicable"
     },
     {
       "act": "Criminal Code (C-46)",
