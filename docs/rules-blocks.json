@@ -4347,20 +4347,45 @@
     },
     {
       "act": "Criminal Code (C-46)",
-      "claimIssue": null,
-      "claimedOn": null,
-      "holder": null,
+      "claimIssue": 1545,
+      "claimedOn": "2026-12-17",
+      "holder": "richardsondx",
       "id": "cc-jury-qualifications-empanelling",
       "landedOn": null,
-      "notes": "Split from cc-jury-trials per Steward's decision on claim issue #1510. This partition retains #1510 and predecessor #975.",
+      "notes": "32 rules: 23 operative rules for all 10 live sections and 9 definition/scope records, including eight s. 2 terms; both repeal markers are retained as source metadata. One external notwithstanding edge, 0 internal edges, 19 prose conditions marked Design Plan v2 debt, 6 golden cases and 6 kernel golden assertions. No formulas; comparators, boundary and properties are not-applicable. Accounting reports 0 unaccounted items. Definition closure: Attorney General, count, organization, person, indictment, prosecutor, clerk of the court and counsel are encoded in this slice; the s. 626(1) qualification rule is also encoded. Named gaps include incorporated provincial jury-qualification/summons laws; the ordinary procedural terms and case-specific standards listed in verifications/cc-jury-qualifications-empanelling/definition-closure.md; the Canada Elections Act and Director of Public Prosecutions Act references; and case-law application. Independent blind second reading, same-family OpenAI Codex GPT-6 Luna: 20 finding groups applied, 0 sustained, 0 not sustained; final reread found no remaining field defects. Golden cases were recorded after the first draft and before the final correction cycle; this timing deviation is disclosed in the verification packet. Child brief returned HTTP 404; inherited parent hash per Steward's #1510 ruling. Statement hash: stmt-fac3c78f, from claim issue #1545.",
       "scope": "Part XX: ss. 626 to 635, including 626.1 and 631.1 and the 628 and 634 repeal markers. Split from cc-jury-trials per Steward's decision on claim issue #1510.",
-      "status": "unclaimed",
+      "status": "done",
       "title": "Jury qualifications and empanelling",
       "updated": "2026-12-17",
-      "verifications": [],
+      "verifications": [
+        {
+          "layer": "second-reading",
+          "who": "independent blind second reader, separate subagent; same model family as drafter",
+          "agentRole": "federal Criminal Code rules-block second reader",
+          "modelFamilyAndVersion": "OpenAI Codex GPT-6 Luna",
+          "date": "2026-12-17",
+          "sourceVersion": "Justice Canada laws-lois-xml commit 855cdfc65207a6906c414e09a77d7f93267c5356; Criminal Code C-46 English and French, point-in-time 2026-07-18, XML current-date 2026-07-21",
+          "scope": "32 records across Criminal Code s. 2 definitions and Part XX ss. 626–635, reviewed field by field against full English and French text; registry scope independently checked by drafter against the approved 12 printed / 10 live / 22 structural-unit child inventory on #1510.",
+          "found": "Final independent blind same-family reread found no remaining field-level defects. Tally across 20 reviewer issue groups: 20 applied, 0 sustained, 0 not sustained. Corrections by field: kind 1, actor 2, statement 6, conditions 10, overrides 0, quote 1, defLinks 0 (defLink fix grouped with actor issue). Bilingual differences remain explicitly reserved in statements.",
+          "artifact": "verifications/cc-jury-qualifications-empanelling/second-reading-final.md and verifications/cc-jury-qualifications-empanelling/second-reading-final.json",
+          "notChecked": [
+            "Individual jury challenge, excusal, stand-by and selection outcomes",
+            "Operation of provincial jury-selection laws",
+            "Constitutional or case-law questions",
+            "Statutory changes after the pinned source date"
+          ],
+          "statementHash": "stmt-fac3c78f",
+          "clearsJudgementQueue": false
+        }
+      ],
       "dependsOn": [
         "pilot-cc"
-      ]
+      ],
+      "sourceVersion": "Justice Canada laws-lois-xml commit 855cdfc65207a6906c414e09a77d7f93267c5356, Criminal Code C-46 EN/FR, point in time 2026-07-18; XML current-date 2026-07-21",
+      "date": "2026-12-17",
+      "comparators": "not-applicable",
+      "boundary": "not-applicable",
+      "properties": "not-applicable"
     },
     {
       "act": "Criminal Code (C-46)",

@@ -203,6 +203,7 @@ import CaLaw.Rules.MiscarriagesOfJustice
 import CaLaw.Rules.ExtraordinaryRemediesEntry
 import CaLaw.Rules.ExtraordinaryRemediesReview
 import CaLaw.Rules.CcJuryIndictmentPreferral
+import CaLaw.Rules.CcJuryQualificationsEmpanelling
 import CaLaw.Rules.CcJuryCountsParticulars
 import CaLaw.Rules.CcJuryJoinderBenchWarrants
 import CaLaw.Rules.CcMentalDisorderDefinitions
