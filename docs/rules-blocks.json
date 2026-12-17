@@ -3887,20 +3887,46 @@
     },
     {
       "act": "Criminal Code (C-46)",
-      "claimIssue": null,
-      "claimedOn": null,
-      "holder": null,
+      "claimIssue": 1504,
+      "claimedOn": "2026-12-17",
+      "holder": "richardsondx",
       "id": "cc-parole-ineligibility-review-application",
       "landedOn": null,
-      "notes": "Split from cc-sentencing-custody per Steward's decision on claim issue #1451. This partition retains #1451 and earlier sentencing split #975.",
+      "notes": "34 rules cover both operative Body sections; s. 745.6(3)(c) is a repeal marker. 8 edges (7 internal), 25 definition links, 57 prose conditions and 16 typed thresholds. Preserves distinct existing-application savings, ordinary and historic filing windows, the July 15, 2026 regional transition, and offence-date Charter boundaries for screening. Same-family separate Steward review initially passed 235/238 ordinary fields and 31/34 whole records. Final 238/238 fields, 34/34 records, 16 amount entries, ten independent presealed groups and twelve author cases. FR raw two unlettered-branch selection hits adjudicated; both source-anchored scans zero. No typed calendar formula. Child brief returned HTTP 404; computed child hash stmt-cd16e126. Retains #1451 and #975. Statement hash: stmt-eaea42af, from claim issue 1504.",
       "scope": "Part XXIII: ss. 745.6 and 745.61. Split from cc-sentencing-custody per Steward's decision on claim issue #1451.",
-      "status": "unclaimed",
+      "status": "done",
       "title": "Parole ineligibility review applications",
       "updated": "2026-12-17",
-      "verifications": [],
+      "verifications": [
+        {
+          "layer": "second-reading",
+          "who": "Separate blind Steward review, OpenAI Codex GPT-6 family, same model family as drafter",
+          "date": "2026-12-17",
+          "sourceVersion": "855cdfc65207a6906c414e09a77d7f93267c5356",
+          "scope": "34 rules, 238 fields and 16 exact amount entries across bilingual Criminal Code §§745.6 and 745.61 with the July 15 court amendment and operative history reservations.",
+          "found": "235/238 and 31/34 initially. Final 238/238 fields, 34/34 entire records, and all 16 amounts. Ten independent and twelve author-sealed groups passed. Two French quote selection hits adjudicated and scoped.",
+          "artifact": "verifications/cc-parole-ineligibility-review-application/steward-second-reading-final.md",
+          "artifactSha256": "ee48771a8b981053e9e58a1135d8c9ee5b5260cdee16c33e015fa763e65913fe",
+          "notChecked": [
+            "Individual application eligibility, screening judgment, parole decision, and disputed jurisdiction or filing fact",
+            "Case-specific calendar calculations and prior-version choices beyond the cited statutory and judicial coverage",
+            "Constitutional consequences in cases or jurisdictions outside the recorded authorities",
+            "Later sections on appeal, hearing, and territorial procedure except through named dependencies"
+          ],
+          "statementHash": "stmt-eaea42af",
+          "clearsJudgementQueue": false
+        }
+      ],
       "dependsOn": [
-        "pilot-cc"
-      ]
+        "pilot-cc",
+        "cc-foundations-general",
+        "cc-appeals-supreme-court"
+      ],
+      "date": "2026-12-17",
+      "sourceVersion": "Justice Canada laws-lois-xml 855cdfc65207a6906c414e09a77d7f93267c5356, bilingual Criminal Code point in time 2026-07-18; XML current-date 2026-07-21",
+      "comparators": "not-applicable",
+      "boundary": "not-applicable",
+      "properties": "not-applicable"
     },
     {
       "act": "Criminal Code (C-46)",
