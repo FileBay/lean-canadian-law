@@ -1,131 +1,131 @@
 {
   "metadata": {
-    "reader": "independent blind second reader",
-    "model": "OpenAI Codex (GPT-6 Luna)",
-    "date": "2026-12-16",
-    "source_version": "Justice Canada laws-lois-xml commit 855cdfc65207a6906c414e09a77d7f93267c535",
-    "source_pit": "2026-07-18",
-    "sources_present_and_read": [
-      "src-data/laws-lois-xml/eng/acts/C-46.xml",
-      "src-data/laws-lois-xml/fra/lois/C-46.xml"
-    ],
-    "scope": "Criminal Code ss. 672.9–672.95, English and French; full pinned XML files parsed",
-    "export": "results/cc-mental-disorder-enforcement-rules.json",
-    "export_sha256": "df827c21550c6a90e71bcb07dd5d2f7c0be6f78566b33c6f8e60101416dd4dcd"
+    "reviewer": "independent blind bilingual second reader",
+    "model_family_version": "OpenAI Codex (GPT-6 Luna)",
+    "date": "2026-12-17",
+    "source_version": "Justice Canada laws-lois-xml commit 855cdfc65207a6906c414e09a77d7f93267c5356, C-46 English/French, PIT 2026-07-18",
+    "authorized_inputs": [
+      "results/cc-mental-disorder-enforcement-rules.json",
+      "official Criminal Code C-46 English and French XML",
+      "docs/rule-shape.md"
+    ]
   },
   "tally": {
     "rules": 15,
-    "review_dimensions": [
-      "identifier/provision",
-      "kind",
-      "actor",
-      "statement",
-      "conditions",
-      "override edges",
-      "quote/source"
-    ],
-    "dimensions_per_rule": 7,
-    "fields_reviewed": 105,
-    "fields_passed": 105,
-    "field_level_defects": 0
+    "record_fields_reviewed": 180,
+    "override_edge_fields_reviewed": 30,
+    "fields_reviewed": 210,
+    "fields_passed": 210,
+    "field_level_defects": 0,
+    "conditions": 17,
+    "override_edges": 6,
+    "definition_links": 38
   },
-  "rules": [
+  "per_rule": [
     {
       "id": "CC-672.9",
-      "dimensions_reviewed": 7,
+      "fields_reviewed": 17,
+      "fields_passed": 17,
       "result": "pass"
     },
     {
       "id": "CC-672.91",
-      "dimensions_reviewed": 7,
+      "fields_reviewed": 12,
+      "fields_passed": 12,
       "result": "pass"
     },
     {
       "id": "CC-672.92-1",
-      "dimensions_reviewed": 7,
+      "fields_reviewed": 12,
+      "fields_passed": 12,
       "result": "pass"
     },
     {
       "id": "CC-672.92-2",
-      "dimensions_reviewed": 7,
+      "fields_reviewed": 12,
+      "fields_passed": 12,
       "result": "pass"
     },
     {
       "id": "CC-672.92-3",
-      "dimensions_reviewed": 7,
+      "fields_reviewed": 12,
+      "fields_passed": 12,
       "result": "pass"
     },
     {
       "id": "CC-672.92-4",
-      "dimensions_reviewed": 7,
+      "fields_reviewed": 12,
+      "fields_passed": 12,
       "result": "pass"
     },
     {
       "id": "CC-672.92-5",
-      "dimensions_reviewed": 7,
+      "fields_reviewed": 22,
+      "fields_passed": 22,
       "result": "pass"
     },
     {
       "id": "CC-672.93-1",
-      "dimensions_reviewed": 7,
+      "fields_reviewed": 17,
+      "fields_passed": 17,
       "result": "pass"
     },
     {
       "id": "CC-672.93-1.1",
-      "dimensions_reviewed": 7,
+      "fields_reviewed": 12,
+      "fields_passed": 12,
       "result": "pass"
     },
     {
       "id": "CC-672.93-2",
-      "dimensions_reviewed": 7,
+      "fields_reviewed": 12,
+      "fields_passed": 12,
       "result": "pass"
     },
     {
       "id": "CC-672.93-2-NOTICE",
-      "dimensions_reviewed": 7,
+      "fields_reviewed": 12,
+      "fields_passed": 12,
       "result": "pass"
     },
     {
       "id": "CC-672.94",
-      "dimensions_reviewed": 7,
+      "fields_reviewed": 17,
+      "fields_passed": 17,
       "result": "pass"
     },
     {
       "id": "CC-672.94-DUTY",
-      "dimensions_reviewed": 7,
+      "fields_reviewed": 17,
+      "fields_passed": 17,
       "result": "pass"
     },
     {
       "id": "CC-672.95-a",
-      "dimensions_reviewed": 7,
+      "fields_reviewed": 12,
+      "fields_passed": 12,
       "result": "pass"
     },
     {
       "id": "CC-672.95-b",
-      "dimensions_reviewed": 7,
+      "fields_reviewed": 12,
+      "fields_passed": 12,
       "result": "pass"
     }
   ],
+  "findings": [],
   "source_checks": {
-    "all_rule_quotes_exact_english_operative_section_substrings": true,
-    "all_override_words_exact_english_operative_section_substrings": true,
-    "self_target_s672_93_1_edge_warranted": false,
-    "self_target_defect_resolved_by_statement_and_conditions": true,
-    "s672_92_5_fallback_wording_supported": true,
-    "s672_92_5_edges_to_subsections_3_and_4_warranted": true,
-    "additional_override_edge_warranted": false,
-    "override_edge_words_checked": 5
+    "full_scope_read": "All live provisions ss. 672.9–672.95 read in English and French.",
+    "all_rule_fields": "Identifiers, provisions/sections, kinds, actors, statements, conditions, override edges and their fields, quotes, and definition links checked across all 15 records.",
+    "672.92_5": "Pass: fallback conditions include both routes, including s. 672.91 arrest and s. 672.54(c) disposition for subsection (4); both exception edges resolve to subsections (3) and (4).",
+    "672.93_1": "Pass: descriptive release-duty target is unencoded; exception words match the source.",
+    "672.94": "Pass: each rule has one intact receipt-of-notice condition. English statements and deeming targets do not assert the French-only scope phrase; both statements record the French «à l’égard de l’accusé» difference.",
+    "quotes_and_override_words": "All quote and edge-word substrings checked against the official English source.",
+    "definition_links": "All 38 exported definition links checked against the records and rule shape; no link defect."
   },
-  "findings": [
-    "s. 672.93(1) exception is adequately represented in statement and conditions; no self-target override edge is warranted.",
-    "s. 672.92(5) fallback is accurately represented; exception edges to subsections (3) and (4) are warranted; no self-target edge is warranted.",
-    "English “a justice” and French “un tel juge de paix” difference is noted and its jurisdictional implication remains reserved.",
-    "s. 672.94 power and duty are correctly split; French adds “à l’égard de l’accusé”, a bilingual scope issue reserved in the export.",
-    "All rule quotes and override words were exact English operative-section substrings."
-  ],
   "limitations": [
-    "No adjudication of case-law meaning.",
-    "Bilingual wording issues identified by the export remain unresolved.",
-    "Definition-link closure, Lean compilation, and external authorities were outside this reread."
+    "Textual bilingual review of this block only; not a legal opinion.",
+    "Definition closure beyond the exported links, referenced definition-rule contents, case law, and provisions outside ss. 672.9–672.95 were not checked.",
+    "Generated Lean compilation and registry completeness were not part of the blind reread."
   ]
 }

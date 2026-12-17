@@ -87,7 +87,7 @@ def rule_CC_672_92_5 : Rule :=
     kind := .duty,
     actor := "the person responsible for taking the accused, not specified by this provision",
     statement := "If a justice described in subsection (3) or (4) is unavailable within 24 hours after arrest, the applicable duty to take the accused before that justice within 24 hours is subject to the fallback duty to take the accused before a justice as soon as practicable. The English text says “a justice”; the French text says “un tel juge de paix” (such a justice). The jurisdictional implication of this wording difference is reserved.",
-    conditions := ["The accused is required to be taken before a justice under subsection 672.92(3) because the peace officer did not release the accused, or under subsection 672.92(4) because the accused is subject to a disposition under paragraph 672.54(c).", "The justice described in the applicable subsection (3) or (4) is unavailable within 24 hours after arrest."],
+    conditions := ["The accused is required to be taken before a justice under subsection 672.92(3) because the peace officer did not release the accused, or under subsection 672.92(4) because a peace officer arrested the accused under section 672.91 and the accused is subject to a disposition under paragraph 672.54(c).", "The justice described in the applicable subsection (3) or (4) is unavailable within 24 hours after arrest."],
     overrides := [{ kind := .exception, target := "672.92(3)", targetEncoded := true, words := "If a justice described in subsection (3) or (4) is not available within twenty-four hours after the arrest", note := "Where subsection (3) applies, the fallback changes both the required destination to a justice and the timing to as soon as practicable." }, { kind := .exception, target := "672.92(4)", targetEncoded := true, words := "If a justice described in subsection (3) or (4) is not available within twenty-four hours after the arrest", note := "Where subsection (4) applies, the fallback changes both the required destination to a justice and the timing to as soon as practicable." }],
     quote := "the accused shall be taken before a justice as soon as practicable",
     defLinks := ["CC-672.1-ACCUSED"] }
@@ -100,7 +100,7 @@ def rule_CC_672_93_1 : Rule :=
     actor := "a justice; the French text specifies a justice of the peace, and cases turning on that difference are reserved",
     statement := "A justice must release an accused brought before the justice under section 672.92 unless the justice is satisfied that reasonable grounds exist to believe the accused contravened or failed to comply with a disposition or assessment order. The French text uses décision for disposition; cases turning on that terminology are reserved.",
     conditions := ["The accused was brought before the justice under section 672.92.", "The justice is not satisfied that reasonable grounds exist to believe the accused contravened or failed to comply with a disposition or assessment order."],
-    overrides := [],
+    overrides := [{ kind := .exception, target := "duty to release an accused brought under section 672.92", targetEncoded := false, words := "unless the justice is satisfied that there are reasonable grounds to believe that the accused has contravened or failed to comply with a disposition or an assessment order", note := "This express exception limits the release duty when the justice is satisfied of the specified reasonable grounds; the target is descriptive because no separate release-duty rule is encoded." }],
     quote := "shall release an accused",
     defLinks := ["CC-672.1-ACCUSED", "CC-672.1-ASSESSMENT", "CC-672.1-DISPOSITION"] }
 
@@ -146,9 +146,9 @@ def rule_CC_672_94 : Rule :=
     sectionLabel := "672.94",
     kind := .power,
     actor := "a Review Board that receives the specified notice",
-    statement := "On receiving notice under subsection 672.93(1.1) or (2), a Review Board may exercise the powers mentioned in sections 672.5 and 672.81 to 672.83 in respect of the accused as if exercising them in a review of a disposition. The French text expressly says the Board exercises these attributions in respect of the accused; cases turning on this added scope phrase are reserved because the English text does not state it expressly. The same sentence's duty to perform the listed duties is encoded as CC-672.94-DUTY.",
-    conditions := ["The Review Board receives notice given under subsection 672.93(1.1) or (2).", "The powers mentioned in sections 672.5 and 672.81 to 672.83 are exercised in respect of the accused."],
-    overrides := [{ kind := .deeming, target := "the Review Board exercising the listed powers in respect of the accused in a review of a disposition", targetEncoded := false, words := "as if the Review Board were reviewing a disposition", note := "The deeming treats the Review Board as reviewing a disposition for the exercise of the listed powers." }],
+    statement := "On receiving notice under subsection 672.93(1.1) or (2), a Review Board may exercise the powers mentioned in sections 672.5 and 672.81 to 672.83 as if exercising them in a review of a disposition. The French text expressly says the Board exercises these attributions in respect of the accused; cases turning on this added scope phrase are reserved because the English text does not state it expressly. The same sentence's duty to perform the listed duties is encoded as CC-672.94-DUTY.",
+    conditions := ["The Review Board receives notice given under subsection 672.93(1.1) or (2)."],
+    overrides := [{ kind := .deeming, target := "the Review Board exercising the listed powers in a review of a disposition", targetEncoded := false, words := "as if the Review Board were reviewing a disposition", note := "The deeming treats the Review Board as reviewing a disposition for the exercise of the listed powers." }],
     quote := "may exercise the powers",
     defLinks := ["CC-672.1-REVIEW-BOARD", "CC-672.1-DISPOSITION", "CC-672.1-ACCUSED"] }
 
@@ -158,9 +158,9 @@ def rule_CC_672_94_DUTY : Rule :=
     sectionLabel := "672.94",
     kind := .duty,
     actor := "a Review Board that receives the specified notice",
-    statement := "On receiving notice under subsection 672.93(1.1) or (2), a Review Board must perform the duties mentioned in sections 672.5 and 672.81 to 672.83 in respect of the accused as if performing them in a review of a disposition. The French text expressly says the Board exercises these attributions in respect of the accused, while the English does not state this scope phrase; cases turning on this bilingual difference are reserved.",
-    conditions := ["The Review Board receives notice given under subsection 672.93(1.1) or (2).", "The duties mentioned in sections 672.5 and 672.81 to 672.83 are performed in respect of the accused."],
-    overrides := [{ kind := .deeming, target := "the Review Board performing the listed duties in respect of the accused in a review of a disposition", targetEncoded := false, words := "as if the Review Board were reviewing a disposition", note := "The deeming treats the Review Board as reviewing a disposition for performance of the listed duties." }],
+    statement := "On receiving notice under subsection 672.93(1.1) or (2), a Review Board must perform the duties mentioned in sections 672.5 and 672.81 to 672.83 as if performing them in a review of a disposition. The French text expressly says the Board exercises these attributions in respect of the accused, while the English does not state this scope phrase; cases turning on this bilingual difference are reserved.",
+    conditions := ["The Review Board receives notice given under subsection 672.93(1.1) or (2)."],
+    overrides := [{ kind := .deeming, target := "the Review Board performing the listed duties in a review of a disposition", targetEncoded := false, words := "as if the Review Board were reviewing a disposition", note := "The deeming treats the Review Board as reviewing a disposition for performance of the listed duties." }],
     quote := "shall perform the duties",
     defLinks := ["CC-672.1-REVIEW-BOARD", "CC-672.1-DISPOSITION", "CC-672.1-ACCUSED"] }
 
