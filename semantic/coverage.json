@@ -2,7 +2,7 @@
   "schema": "calaw-semantic-coverage/2",
   "snapshot": "855cdfc65207a6906c414e09a77d7f93267c5356",
   "totals": {
-    "encoded": 8085,
+    "encoded": 8101,
     "verified": 40,
     "bindings": 42
   },
@@ -30,7 +30,7 @@
       "verified": 0
     },
     "Criminal Code (C-46)": {
-      "encoded": 1779,
+      "encoded": 1795,
       "verified": 7
     },
     "Employment Insurance Act (E-5.6)": {
@@ -83,6 +83,12 @@
       "act": "Bankruptcy and Insolvency Act (B-3)",
       "block": "bia-surplus-income",
       "encoded": 28,
+      "verified": 0
+    },
+    {
+      "act": "Criminal Code (C-46)",
+      "block": "cc-alternative-measures-a",
+      "encoded": 16,
       "verified": 0
     },
     {
