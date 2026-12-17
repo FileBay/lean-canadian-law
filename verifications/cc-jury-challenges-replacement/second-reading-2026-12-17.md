@@ -34,6 +34,6 @@ The final re-judgment covered the four affected rules and confirmed all findings
 
 No definition links were required by the scoped provisions; the independent reader found no missing defined terms in sections 638–644. The separate jury-qualification provisions and incorporated sections 530, 627 and 631 supply related terms and procedures outside this slice. General Part XX selection procedure and fact-specific questions remain outside the encoded rules.
 
-No formulas are present. The block has no amount computations, comparator obligations, or formula boundary cases. Six Lean golden cases exercise the misnomer limitation, the two-year conviction ground, challenge determination, alternate-juror substitution order, the ten-juror continuation threshold, and consent to continue without a jury.
+No formulas are present. The block has no amount computations, comparator obligations, or formula boundary cases. Six Lean golden cases exercise the misnomer limitation, the two-year conviction ground, challenge determination, alternate-juror substitution order, the ten-juror continuation threshold, and consent to continue without a jury. They were formalized during drafting, not pre-sealed before drafting.
 
 Not checked: fact-specific impartiality, juror qualification, language ability, support services, judicial discretion, application of other incorporated Part XX procedures, and individual trial or verdict outcomes beyond the express encoded rules.
