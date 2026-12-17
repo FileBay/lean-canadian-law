@@ -98,6 +98,22 @@ theorem correct (x : Input) : evaluate x = reference x := pensionStages_eq_refer
 
 end Pension
 
+namespace PartialPension
+
+structure Input where
+  years : Nat
+  full : ExactAmount
+
+def evaluate (x : Input) :=
+  OasPensionEligibilityAmount.partialMonthlyPension (Amount.ofInt x.years) x.full.val
+
+def reference (x : Input) :=
+  partialPensionReference x.years x.full.val
+
+theorem correct (x : Input) : evaluate x = reference x := partialMonthlyPension_eq_reference x.years x.full.val
+
+end PartialPension
+
 namespace SingleSupplement
 
 structure Input where

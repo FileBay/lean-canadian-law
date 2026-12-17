@@ -24,6 +24,7 @@ REQUIRED = {
     "calaw-cc-222-outcome",
     "calaw-cwb-122.7-2-family-arithmetic",
     "calaw-oas-7-2-indexation-floor",
+    "calaw-oas-3-3-partial-pension",
     "calaw-cc-222-6-changes",
     "calaw-cwb-122.7-3a",
     "calaw-cwb-122.7-3b",
