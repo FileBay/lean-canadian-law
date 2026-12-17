@@ -85,7 +85,7 @@
   "freshness_inputs": {
     "source_sha256": "0e3712a351d3915dc42989caa2e9d115e1ca79bd6e675c683682a5fe08739ad8",
     "interpretation_sha256": "81c005791135ec7f5051ea5db9b1932cd788cd6a84a908da15a36870f37f9fb9",
-    "declaration_fingerprint": "cbfaddc81b8f445b6a5edd30fc222bc593522ec0ea793bb437788263d9832cb1",
+    "declaration_fingerprint": "fca00b65b75acdd90e1aadc7617a013f5cc0f8a50ae3e9eb708f37fb4dbfc0af",
     "toolchain": "leanprover/lean4:v4.23.0",
     "binding_sha256": "a07e38296f8e6ddc033c632e689fb5781796888b7c98ec7dcb9dce123e4a8041"
   },
@@ -165,5 +165,5 @@
     "dependencies": [],
     "expected_scope": "The first half of subsection 122.5(3.2): the amount deemed paid during the particular month is the total of all the supplied amounts for that month and the subsequent months. Whether the subsection applies and the monthly amounts are outside the proof."
   },
-  "envelope_id": "971945a3183d0b2c24744dafb84540b7e54774f78f099dedcef2d1bfab27889c"
+  "envelope_id": "f2ba19ec4d2b0c8ef9f67dd260910b15c7e03775b90d15d0e1e9c175cfb5120b"
 }

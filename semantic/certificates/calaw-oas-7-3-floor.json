@@ -85,7 +85,7 @@
   "freshness_inputs": {
     "source_sha256": "246935ead2a3ab53755ac940ceabf38d7c7def9eb17af7462af5e42e730df439",
     "interpretation_sha256": "50cd8bb3a5964cb27b493a4ca561399fd1dada5d343c5ddc74f57da141edd079",
-    "declaration_fingerprint": "cbfaddc81b8f445b6a5edd30fc222bc593522ec0ea793bb437788263d9832cb1",
+    "declaration_fingerprint": "fca00b65b75acdd90e1aadc7617a013f5cc0f8a50ae3e9eb708f37fb4dbfc0af",
     "toolchain": "leanprover/lean4:v4.23.0",
     "binding_sha256": "370b0983efb61b0c738fb5110864e18fefa9b4adf2cf1d19b0129c8beadefcf9"
   },
@@ -162,5 +162,5 @@
     "dependencies": [],
     "expected_scope": "Arithmetic correspondence of fullPensionRatchet (the evaluator of the encoded s. 7(3) rule, rule_OASP_7_3) to the independent s. 7(3) floor reference max(indexed, previous), for Amount inputs with positive denominators. Nothing else: not the s. 7(2) CPI computation, not s. 7(4), not s. 7(5), not eligibility."
   },
-  "envelope_id": "282fc9dce155586e79e40e47136dc7d40f82a8153cce5ed4abe5591e0571d3ca"
+  "envelope_id": "704c35c8bc7b36957e2d9cdb1f42b0b5d48227ecb3a5f3eb5629076e8c583aa8"
 }

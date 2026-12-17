@@ -85,7 +85,7 @@
   "freshness_inputs": {
     "source_sha256": "0e3712a351d3915dc42989caa2e9d115e1ca79bd6e675c683682a5fe08739ad8",
     "interpretation_sha256": "64acf39fc5e0c5b4c38e00f84467cba1026f6d914589db10766ab6be2ce518f8",
-    "declaration_fingerprint": "cbfaddc81b8f445b6a5edd30fc222bc593522ec0ea793bb437788263d9832cb1",
+    "declaration_fingerprint": "fca00b65b75acdd90e1aadc7617a013f5cc0f8a50ae3e9eb708f37fb4dbfc0af",
     "toolchain": "leanprover/lean4:v4.23.0",
     "binding_sha256": "c7c9d3259ca7d6b3e311f53b726c6bee062a73b207cd7beb04cf35fa76f53b6a"
   },
@@ -163,5 +163,5 @@
     "dependencies": [],
     "expected_scope": "The second half of subsection 122.5(3.2): the subsequent months' amounts are deemed not paid, in full, because the advance payment includes all of each. A further theorem shows the subsequent months together hold nil. Whether the subsection applies is outside the proof."
   },
-  "envelope_id": "5db52307aa08fe26c706375767a4fbe31e965b0534df216380a0e109453b94ef"
+  "envelope_id": "0083deb8ff95acbf6bba4f22105cd8bcca75ac1a9244bb503c908085a477c40b"
 }

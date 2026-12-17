@@ -85,7 +85,7 @@
   "freshness_inputs": {
     "source_sha256": "e7b15f11f53f6fb7448fbdefaa6da9d243fcf95a3d9f427fcf8be63b8aa85346",
     "interpretation_sha256": "cfa95fe255fa0fdc7aeb9f281620f77e178109b0527ec80191e3e0979b0d0e6b",
-    "declaration_fingerprint": "cbfaddc81b8f445b6a5edd30fc222bc593522ec0ea793bb437788263d9832cb1",
+    "declaration_fingerprint": "fca00b65b75acdd90e1aadc7617a013f5cc0f8a50ae3e9eb708f37fb4dbfc0af",
     "toolchain": "leanprover/lean4:v4.23.0",
     "binding_sha256": "427294d6062c9d79c43372cfaa70fbeea73629aee7f13a4218a60f8e136cd9f1"
   },
@@ -165,5 +165,5 @@
     "dependencies": [],
     "expected_scope": "Subsection 122.5(6.1): which events call for notice and the deadline at the end of the month following the event. Whether and when an event occurred is outside the proof."
   },
-  "envelope_id": "14c29dd874f1d456b8c6ea4a9355aa7cfe7a0fa358c9460d93482b751f711f2c"
+  "envelope_id": "7150fcbb17d64859c22a6edb13a63c18e28270de2f050457fd536fce0722c948"
 }

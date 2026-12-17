@@ -85,7 +85,7 @@
   "freshness_inputs": {
     "source_sha256": "0bf43c6f38ab6f2deafdc1b3ed38858ae4eeea11aeae1c5825e248f4bc9a185f",
     "interpretation_sha256": "1e43fe825c9ed2e9587bc293f87ffadb97d2db1cc5288f3a1c0a03dac3509580",
-    "declaration_fingerprint": "cbfaddc81b8f445b6a5edd30fc222bc593522ec0ea793bb437788263d9832cb1",
+    "declaration_fingerprint": "fca00b65b75acdd90e1aadc7617a013f5cc0f8a50ae3e9eb708f37fb4dbfc0af",
     "toolchain": "leanprover/lean4:v4.23.0",
     "binding_sha256": "157bca93a0b4e990239c53c26c4816522f8613076d618f5ec17a3cf3173a18c7"
   },
@@ -164,5 +164,5 @@
     "dependencies": [],
     "expected_scope": "The definition of eligible individual in subsection 122.5(1) only: not a trust, and one of paragraph (a), subparagraph (b)(i) or subparagraph (b)(ii). Subsections (2) and (5) and the findings themselves are outside the proof."
   },
-  "envelope_id": "fae07e2505bc448101ef7c4df2506a4dd096f29e8d456daa87672bfaf6c61f21"
+  "envelope_id": "5b259c12076eb12f1f573555fe07ff2397f86ce5ffb280b29ddd43680f139671"
 }

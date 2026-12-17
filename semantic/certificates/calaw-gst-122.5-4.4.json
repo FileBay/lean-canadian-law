@@ -85,7 +85,7 @@
   "freshness_inputs": {
     "source_sha256": "856b0589821ecbe40c0ed7ace11d83f72d5d1fe377590298bb2dbe0f58505bdf",
     "interpretation_sha256": "94e9af958dcc7af17fa7f86567fca5f07932c2bccd51026c88ec700af1dce550",
-    "declaration_fingerprint": "cbfaddc81b8f445b6a5edd30fc222bc593522ec0ea793bb437788263d9832cb1",
+    "declaration_fingerprint": "fca00b65b75acdd90e1aadc7617a013f5cc0f8a50ae3e9eb708f37fb4dbfc0af",
     "toolchain": "leanprover/lean4:v4.23.0",
     "binding_sha256": "0bf4de83f0ced6a8d241389814c31f6bdbf773a7f46834737951c64bd2c30e48"
   },
@@ -173,5 +173,5 @@
     "dependencies": [],
     "expected_scope": "Subsection 122.5(4.4): the single month and the taxation year for the subsection (3.004) payment. A further theorem shows the month is in the general schedule for that taxation year. The proof compares two statements of the same fixed values."
   },
-  "envelope_id": "0990ed5dd3bbf8bef9345103880d12a99569f4fcadff17029464a3f7b296f884"
+  "envelope_id": "46209b8bee061c13c1e97dee2b4fc61f74d207fc357a35ec22e8d1c51c946767"
 }
