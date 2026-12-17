@@ -110587,5 +110587,4313 @@
     "route": "C",
     "dependencies": [],
     "expected_scope": "Criminal Code 742.31(4) (CC-742.31-4). Declared findings for penalty before overrides. Test: p1."
+  },
+  {
+    "protocol": "semantica-binding/1",
+    "semantic_id": "calaw-cc-743-gate",
+    "project_id": "lean-canadian-law",
+    "project_revision": "calaw-semantics-v2",
+    "lean_module": "CaLaw.Semantics.CustodySentenceCalculationMeaning",
+    "declaration": "CaLaw.Semantics.CustodySentenceCalculationMeaning.CC_743.evaluate",
+    "sources": [
+      {
+        "source_id": "laws-lois-xml:C-46:743",
+        "revision": "855cdfc",
+        "sha256": "0b1981b8ce0eba6016ff69c8f43e338ec73974f0899f0ccdd8b9a9ecb025d61c",
+        "language": "en"
+      },
+      {
+        "source_id": "laws-lois-xml:C-46:743",
+        "revision": "855cdfc",
+        "sha256": "da6ea6d6b671e9a765d33bc8dded32999791beb439fe3ca93ebe8b46c34f36e5",
+        "language": "fr"
+      }
+    ],
+    "interpretation_bundle_id": "interp-cc-743-gate-v1",
+    "reference_representation": {
+      "binder": "x : CaLaw.Semantics.CustodySentenceCalculationMeaning.CC_743.Findings",
+      "proposition": "CaLaw.Semantics.CustodySentenceCalculationMeaning.CC_743.reference x",
+      "target": "CaLaw.Semantics.CustodySentenceCalculationMeaning.CC_743.evaluate x = true",
+      "relation": "iff"
+    },
+    "variable_mapping": {
+      "p1": "x.p1 = true",
+      "p2": "x.p2 = true"
+    },
+    "domain": {},
+    "assumptions": [],
+    "adapter_id": null,
+    "adapter": null,
+    "native_theorem": "CaLaw.Semantics.CustodySentenceCalculationMeaning.CC_743.correct",
+    "route": "C",
+    "dependencies": [],
+    "expected_scope": "Criminal Code 743 (CC-743). Declared findings for penalty before overrides. Test: p1&p2."
+  },
+  {
+    "protocol": "semantica-binding/1",
+    "semantic_id": "calaw-cc-743.1-1-gate",
+    "project_id": "lean-canadian-law",
+    "project_revision": "calaw-semantics-v2",
+    "lean_module": "CaLaw.Semantics.CustodySentenceCalculationMeaning",
+    "declaration": "CaLaw.Semantics.CustodySentenceCalculationMeaning.CC_743_1_1.evaluate",
+    "sources": [
+      {
+        "source_id": "laws-lois-xml:C-46:743.1(1)",
+        "revision": "855cdfc",
+        "sha256": "c1fbfefe096a49be71ac4cfb64b162ea7f47b5a7c4c46358fc8078d0344bb948",
+        "language": "en"
+      },
+      {
+        "source_id": "laws-lois-xml:C-46:743.1(1)",
+        "revision": "855cdfc",
+        "sha256": "6c7afea3d2fcd7a98f99aabbebaa58151bc7851a168383a69056861018de4e78",
+        "language": "fr"
+      }
+    ],
+    "interpretation_bundle_id": "interp-cc-743.1-1-gate-v1",
+    "reference_representation": {
+      "binder": "x : CaLaw.Semantics.CustodySentenceCalculationMeaning.CC_743_1_1.Findings",
+      "proposition": "CaLaw.Semantics.CustodySentenceCalculationMeaning.CC_743_1_1.reference x",
+      "target": "CaLaw.Semantics.CustodySentenceCalculationMeaning.CC_743_1_1.evaluate x = true",
+      "relation": "iff"
+    },
+    "variable_mapping": {
+      "p1": "x.p1 = true",
+      "p2": "x.p2 = true"
+    },
+    "domain": {},
+    "assumptions": [],
+    "adapter_id": null,
+    "adapter": null,
+    "native_theorem": "CaLaw.Semantics.CustodySentenceCalculationMeaning.CC_743_1_1.correct",
+    "route": "C",
+    "dependencies": [],
+    "expected_scope": "Criminal Code 743.1(1) (CC-743.1-1). Declared findings for duty before overrides. Test: p1&p2."
+  },
+  {
+    "protocol": "semantica-binding/1",
+    "semantic_id": "calaw-cc-743.1-2-gate",
+    "project_id": "lean-canadian-law",
+    "project_revision": "calaw-semantics-v2",
+    "lean_module": "CaLaw.Semantics.CustodySentenceCalculationMeaning",
+    "declaration": "CaLaw.Semantics.CustodySentenceCalculationMeaning.CC_743_1_2.evaluate",
+    "sources": [
+      {
+        "source_id": "laws-lois-xml:C-46:743.1(2)",
+        "revision": "855cdfc",
+        "sha256": "f8f114bf1f008b1e0fc703b71693fa2cc2109e8dc7d8a8c3350e9a0f58c01663",
+        "language": "en"
+      },
+      {
+        "source_id": "laws-lois-xml:C-46:743.1(2)",
+        "revision": "855cdfc",
+        "sha256": "047bc9791d91cfef171d71f8cf9d15b50e2f715097897fa10060c5266db1be2c",
+        "language": "fr"
+      }
+    ],
+    "interpretation_bundle_id": "interp-cc-743.1-2-gate-v1",
+    "reference_representation": {
+      "binder": "x : CaLaw.Semantics.CustodySentenceCalculationMeaning.CC_743_1_2.Findings",
+      "proposition": "CaLaw.Semantics.CustodySentenceCalculationMeaning.CC_743_1_2.reference x",
+      "target": "CaLaw.Semantics.CustodySentenceCalculationMeaning.CC_743_1_2.evaluate x = true",
+      "relation": "iff"
+    },
+    "variable_mapping": {
+      "p1": "x.p1 = true",
+      "p2": "x.p2 = true"
+    },
+    "domain": {},
+    "assumptions": [],
+    "adapter_id": null,
+    "adapter": null,
+    "native_theorem": "CaLaw.Semantics.CustodySentenceCalculationMeaning.CC_743_1_2.correct",
+    "route": "C",
+    "dependencies": [],
+    "expected_scope": "Criminal Code 743.1(2) (CC-743.1-2). Declared findings for duty before overrides. Test: p1&p2."
+  },
+  {
+    "protocol": "semantica-binding/1",
+    "semantic_id": "calaw-cc-743.1-3-gate",
+    "project_id": "lean-canadian-law",
+    "project_revision": "calaw-semantics-v2",
+    "lean_module": "CaLaw.Semantics.CustodySentenceCalculationMeaning",
+    "declaration": "CaLaw.Semantics.CustodySentenceCalculationMeaning.CC_743_1_3.evaluate",
+    "sources": [
+      {
+        "source_id": "laws-lois-xml:C-46:743.1(3)",
+        "revision": "855cdfc",
+        "sha256": "aaef1e174ec15fbd0dab24d960d5e703491b2b930630f38a5222350a1a11681e",
+        "language": "en"
+      },
+      {
+        "source_id": "laws-lois-xml:C-46:743.1(3)",
+        "revision": "855cdfc",
+        "sha256": "8b8bb8afa56abad0b45ddc6fa9fa115838ff9b2ac45b58060ab7b9e0c472b9d2",
+        "language": "fr"
+      }
+    ],
+    "interpretation_bundle_id": "interp-cc-743.1-3-gate-v1",
+    "reference_representation": {
+      "binder": "x : CaLaw.Semantics.CustodySentenceCalculationMeaning.CC_743_1_3.Findings",
+      "proposition": "CaLaw.Semantics.CustodySentenceCalculationMeaning.CC_743_1_3.reference x",
+      "target": "CaLaw.Semantics.CustodySentenceCalculationMeaning.CC_743_1_3.evaluate x = true",
+      "relation": "iff"
+    },
+    "variable_mapping": {
+      "p1": "x.p1 = true",
+      "p2": "x.p2 = true",
+      "p3": "x.p3 = true",
+      "p4": "x.p4 = true"
+    },
+    "domain": {},
+    "assumptions": [],
+    "adapter_id": null,
+    "adapter": null,
+    "native_theorem": "CaLaw.Semantics.CustodySentenceCalculationMeaning.CC_743_1_3.correct",
+    "route": "C",
+    "dependencies": [],
+    "expected_scope": "Criminal Code 743.1(3) (CC-743.1-3). Declared findings for applicationGate before overrides. Test: p1&p2&p3&p4."
+  },
+  {
+    "protocol": "semantica-binding/1",
+    "semantic_id": "calaw-cc-743.1-3.1-gate",
+    "project_id": "lean-canadian-law",
+    "project_revision": "calaw-semantics-v2",
+    "lean_module": "CaLaw.Semantics.CustodySentenceCalculationMeaning",
+    "declaration": "CaLaw.Semantics.CustodySentenceCalculationMeaning.CC_743_1_3_1.evaluate",
+    "sources": [
+      {
+        "source_id": "laws-lois-xml:C-46:743.1(3.1)",
+        "revision": "855cdfc",
+        "sha256": "75d75ecc0be02c25c522c6ef0d661d93b2d1a4fad651e0db1ef493cfa1790cc2",
+        "language": "en"
+      },
+      {
+        "source_id": "laws-lois-xml:C-46:743.1(3.1)",
+        "revision": "855cdfc",
+        "sha256": "63b0ac784cd1872bc189e464f731de68b3287acc3a6fd21c488c75a07818fd3a",
+        "language": "fr"
+      }
+    ],
+    "interpretation_bundle_id": "interp-cc-743.1-3.1-gate-v1",
+    "reference_representation": {
+      "binder": "x : CaLaw.Semantics.CustodySentenceCalculationMeaning.CC_743_1_3_1.Findings",
+      "proposition": "CaLaw.Semantics.CustodySentenceCalculationMeaning.CC_743_1_3_1.reference x",
+      "target": "CaLaw.Semantics.CustodySentenceCalculationMeaning.CC_743_1_3_1.evaluate x = true",
+      "relation": "iff"
+    },
+    "variable_mapping": {
+      "p1": "x.p1 = true",
+      "p2": "x.p2 = true"
+    },
+    "domain": {},
+    "assumptions": [],
+    "adapter_id": null,
+    "adapter": null,
+    "native_theorem": "CaLaw.Semantics.CustodySentenceCalculationMeaning.CC_743_1_3_1.correct",
+    "route": "C",
+    "dependencies": [],
+    "expected_scope": "Criminal Code 743.1(3.1) (CC-743.1-3.1). Declared findings for duty before overrides. Test: p1&p2."
+  },
+  {
+    "protocol": "semantica-binding/1",
+    "semantic_id": "calaw-cc-743.1-4-gate",
+    "project_id": "lean-canadian-law",
+    "project_revision": "calaw-semantics-v2",
+    "lean_module": "CaLaw.Semantics.CustodySentenceCalculationMeaning",
+    "declaration": "CaLaw.Semantics.CustodySentenceCalculationMeaning.CC_743_1_4.evaluate",
+    "sources": [
+      {
+        "source_id": "laws-lois-xml:C-46:743.1(4)",
+        "revision": "855cdfc",
+        "sha256": "439b59db08a671710299d8b9242f88f83be3b6da3e30774aef61b26743be9648",
+        "language": "en"
+      },
+      {
+        "source_id": "laws-lois-xml:C-46:743.1(4)",
+        "revision": "855cdfc",
+        "sha256": "fa44e6e85fb40bab6028d852d2890fbfb4562bde01006775e74c229c38aa027f",
+        "language": "fr"
+      }
+    ],
+    "interpretation_bundle_id": "interp-cc-743.1-4-gate-v1",
+    "reference_representation": {
+      "binder": "x : CaLaw.Semantics.CustodySentenceCalculationMeaning.CC_743_1_4.Findings",
+      "proposition": "CaLaw.Semantics.CustodySentenceCalculationMeaning.CC_743_1_4.reference x",
+      "target": "CaLaw.Semantics.CustodySentenceCalculationMeaning.CC_743_1_4.evaluate x = true",
+      "relation": "iff"
+    },
+    "variable_mapping": {
+      "p1": "x.p1 = true",
+      "p2": "x.p2 = true"
+    },
+    "domain": {},
+    "assumptions": [],
+    "adapter_id": null,
+    "adapter": null,
+    "native_theorem": "CaLaw.Semantics.CustodySentenceCalculationMeaning.CC_743_1_4.correct",
+    "route": "C",
+    "dependencies": [],
+    "expected_scope": "Criminal Code 743.1(4) (CC-743.1-4). Declared findings for duty before overrides. Test: p1&p2."
+  },
+  {
+    "protocol": "semantica-binding/1",
+    "semantic_id": "calaw-cc-743.1-5-gate",
+    "project_id": "lean-canadian-law",
+    "project_revision": "calaw-semantics-v2",
+    "lean_module": "CaLaw.Semantics.CustodySentenceCalculationMeaning",
+    "declaration": "CaLaw.Semantics.CustodySentenceCalculationMeaning.CC_743_1_5.evaluate",
+    "sources": [
+      {
+        "source_id": "laws-lois-xml:C-46:743.1(5)",
+        "revision": "855cdfc",
+        "sha256": "265a47213f74f1edb524b3d5541a9b9ebfe2970ffce632a586c3c6b8c5d72c61",
+        "language": "en"
+      },
+      {
+        "source_id": "laws-lois-xml:C-46:743.1(5)",
+        "revision": "855cdfc",
+        "sha256": "d57696d01bcbfeb479a02c330bb5095c3bb9234f648b83bae4ee2009f0beca2b",
+        "language": "fr"
+      }
+    ],
+    "interpretation_bundle_id": "interp-cc-743.1-5-gate-v1",
+    "reference_representation": {
+      "binder": "x : CaLaw.Semantics.CustodySentenceCalculationMeaning.CC_743_1_5.Findings",
+      "proposition": "CaLaw.Semantics.CustodySentenceCalculationMeaning.CC_743_1_5.reference x",
+      "target": "CaLaw.Semantics.CustodySentenceCalculationMeaning.CC_743_1_5.evaluate x = true",
+      "relation": "iff"
+    },
+    "variable_mapping": {
+      "p1": "x.p1 = true",
+      "p2": "x.p2 = true",
+      "p3": "x.p3 = true"
+    },
+    "domain": {},
+    "assumptions": [],
+    "adapter_id": null,
+    "adapter": null,
+    "native_theorem": "CaLaw.Semantics.CustodySentenceCalculationMeaning.CC_743_1_5.correct",
+    "route": "C",
+    "dependencies": [],
+    "expected_scope": "Criminal Code 743.1(5) (CC-743.1-5). Declared findings for duty before overrides. Test: p1&p2&p3."
+  },
+  {
+    "protocol": "semantica-binding/1",
+    "semantic_id": "calaw-cc-743.1-5-reduced-gate",
+    "project_id": "lean-canadian-law",
+    "project_revision": "calaw-semantics-v2",
+    "lean_module": "CaLaw.Semantics.CustodySentenceCalculationMeaning",
+    "declaration": "CaLaw.Semantics.CustodySentenceCalculationMeaning.CC_743_1_5_REDUCED.evaluate",
+    "sources": [
+      {
+        "source_id": "laws-lois-xml:C-46:743.1(5)",
+        "revision": "855cdfc",
+        "sha256": "265a47213f74f1edb524b3d5541a9b9ebfe2970ffce632a586c3c6b8c5d72c61",
+        "language": "en"
+      },
+      {
+        "source_id": "laws-lois-xml:C-46:743.1(5)",
+        "revision": "855cdfc",
+        "sha256": "d57696d01bcbfeb479a02c330bb5095c3bb9234f648b83bae4ee2009f0beca2b",
+        "language": "fr"
+      }
+    ],
+    "interpretation_bundle_id": "interp-cc-743.1-5-reduced-gate-v1",
+    "reference_representation": {
+      "binder": "x : CaLaw.Semantics.CustodySentenceCalculationMeaning.CC_743_1_5_REDUCED.Findings",
+      "proposition": "CaLaw.Semantics.CustodySentenceCalculationMeaning.CC_743_1_5_REDUCED.reference x",
+      "target": "CaLaw.Semantics.CustodySentenceCalculationMeaning.CC_743_1_5_REDUCED.evaluate x = true",
+      "relation": "iff"
+    },
+    "variable_mapping": {
+      "p1": "x.p1 = true",
+      "p2": "x.p2 = true",
+      "p3": "x.p3 = true"
+    },
+    "domain": {},
+    "assumptions": [],
+    "adapter_id": null,
+    "adapter": null,
+    "native_theorem": "CaLaw.Semantics.CustodySentenceCalculationMeaning.CC_743_1_5_REDUCED.correct",
+    "route": "C",
+    "dependencies": [],
+    "expected_scope": "Criminal Code 743.1(5) (CC-743.1-5-REDUCED). Declared findings for applicationGate before overrides. Test: p1&p2&p3."
+  },
+  {
+    "protocol": "semantica-binding/1",
+    "semantic_id": "calaw-cc-743.1-6-penitentiary-gate",
+    "project_id": "lean-canadian-law",
+    "project_revision": "calaw-semantics-v2",
+    "lean_module": "CaLaw.Semantics.CustodySentenceCalculationMeaning",
+    "declaration": "CaLaw.Semantics.CustodySentenceCalculationMeaning.CC_743_1_6_PENITENTIARY.evaluate",
+    "sources": [
+      {
+        "source_id": "laws-lois-xml:C-46:743.1(6)",
+        "revision": "855cdfc",
+        "sha256": "c0a06400474229314aab4f6162b8e7675d6070c578180dd4102a90c9aede1987",
+        "language": "en"
+      },
+      {
+        "source_id": "laws-lois-xml:C-46:743.1(6)",
+        "revision": "855cdfc",
+        "sha256": "99f082f8a082ff249c23ca4709515d93cd9a997da47078cd5018c5db30ddaba4",
+        "language": "fr"
+      }
+    ],
+    "interpretation_bundle_id": "interp-cc-743.1-6-penitentiary-gate-v1",
+    "reference_representation": {
+      "binder": "x : CaLaw.Semantics.CustodySentenceCalculationMeaning.CC_743_1_6_PENITENTIARY.Findings",
+      "proposition": "CaLaw.Semantics.CustodySentenceCalculationMeaning.CC_743_1_6_PENITENTIARY.reference x",
+      "target": "CaLaw.Semantics.CustodySentenceCalculationMeaning.CC_743_1_6_PENITENTIARY.evaluate x = true",
+      "relation": "iff"
+    },
+    "variable_mapping": {
+      "p1": "x.p1 = true",
+      "p2": "x.p2 = true"
+    },
+    "domain": {},
+    "assumptions": [],
+    "adapter_id": null,
+    "adapter": null,
+    "native_theorem": "CaLaw.Semantics.CustodySentenceCalculationMeaning.CC_743_1_6_PENITENTIARY.correct",
+    "route": "C",
+    "dependencies": [],
+    "expected_scope": "Criminal Code 743.1(6) (CC-743.1-6-PENITENTIARY). Declared findings for definition before overrides. Test: p1&p2."
+  },
+  {
+    "protocol": "semantica-binding/1",
+    "semantic_id": "calaw-cc-743.2-gate",
+    "project_id": "lean-canadian-law",
+    "project_revision": "calaw-semantics-v2",
+    "lean_module": "CaLaw.Semantics.CustodySentenceCalculationMeaning",
+    "declaration": "CaLaw.Semantics.CustodySentenceCalculationMeaning.CC_743_2.evaluate",
+    "sources": [
+      {
+        "source_id": "laws-lois-xml:C-46:743.2",
+        "revision": "855cdfc",
+        "sha256": "6a5e52672377ad88e1fb28a447840b2ffcb5957db9b83ac22e9769e3b8b235ca",
+        "language": "en"
+      },
+      {
+        "source_id": "laws-lois-xml:C-46:743.2",
+        "revision": "855cdfc",
+        "sha256": "52b9370938deaf92a7cf7bedde48a660033c16af0acfbf37fb41879fc691a312",
+        "language": "fr"
+      }
+    ],
+    "interpretation_bundle_id": "interp-cc-743.2-gate-v1",
+    "reference_representation": {
+      "binder": "x : CaLaw.Semantics.CustodySentenceCalculationMeaning.CC_743_2.Findings",
+      "proposition": "CaLaw.Semantics.CustodySentenceCalculationMeaning.CC_743_2.reference x",
+      "target": "CaLaw.Semantics.CustodySentenceCalculationMeaning.CC_743_2.evaluate x = true",
+      "relation": "iff"
+    },
+    "variable_mapping": {
+      "p1": "x.p1 = true"
+    },
+    "domain": {},
+    "assumptions": [],
+    "adapter_id": null,
+    "adapter": null,
+    "native_theorem": "CaLaw.Semantics.CustodySentenceCalculationMeaning.CC_743_2.correct",
+    "route": "C",
+    "dependencies": [],
+    "expected_scope": "Criminal Code 743.2 (CC-743.2). Declared findings for duty before overrides. Test: p1."
+  },
+  {
+    "protocol": "semantica-binding/1",
+    "semantic_id": "calaw-cc-743.21-1-gate",
+    "project_id": "lean-canadian-law",
+    "project_revision": "calaw-semantics-v2",
+    "lean_module": "CaLaw.Semantics.CustodySentenceCalculationMeaning",
+    "declaration": "CaLaw.Semantics.CustodySentenceCalculationMeaning.CC_743_21_1.evaluate",
+    "sources": [
+      {
+        "source_id": "laws-lois-xml:C-46:743.21(1)",
+        "revision": "855cdfc",
+        "sha256": "ff4143a6d74b26f742e9a0d024ae07421e0aa4b95604de15a0541ba5f852784b",
+        "language": "en"
+      },
+      {
+        "source_id": "laws-lois-xml:C-46:743.21(1)",
+        "revision": "855cdfc",
+        "sha256": "fd969cff2dae8a2b68b1bf6ab7fb5def434a08739f5a8797786e31a9182996aa",
+        "language": "fr"
+      }
+    ],
+    "interpretation_bundle_id": "interp-cc-743.21-1-gate-v1",
+    "reference_representation": {
+      "binder": "x : CaLaw.Semantics.CustodySentenceCalculationMeaning.CC_743_21_1.Findings",
+      "proposition": "CaLaw.Semantics.CustodySentenceCalculationMeaning.CC_743_21_1.reference x",
+      "target": "CaLaw.Semantics.CustodySentenceCalculationMeaning.CC_743_21_1.evaluate x = true",
+      "relation": "iff"
+    },
+    "variable_mapping": {
+      "p1": "x.p1 = true",
+      "p2": "x.p2 = true"
+    },
+    "domain": {},
+    "assumptions": [],
+    "adapter_id": null,
+    "adapter": null,
+    "native_theorem": "CaLaw.Semantics.CustodySentenceCalculationMeaning.CC_743_21_1.correct",
+    "route": "C",
+    "dependencies": [],
+    "expected_scope": "Criminal Code 743.21(1) (CC-743.21-1). Declared findings for power before overrides. Test: p1&p2."
+  },
+  {
+    "protocol": "semantica-binding/1",
+    "semantic_id": "calaw-cc-743.21-2-a-gate",
+    "project_id": "lean-canadian-law",
+    "project_revision": "calaw-semantics-v2",
+    "lean_module": "CaLaw.Semantics.CustodySentenceCalculationMeaning",
+    "declaration": "CaLaw.Semantics.CustodySentenceCalculationMeaning.CC_743_21_2_A.evaluate",
+    "sources": [
+      {
+        "source_id": "laws-lois-xml:C-46:743.21(2)",
+        "revision": "855cdfc",
+        "sha256": "1d63cd1de8e8dfcadf4b0c7534b48f18669f4e7c3bbf04b31da4fdf00e532e56",
+        "language": "en"
+      },
+      {
+        "source_id": "laws-lois-xml:C-46:743.21(2)",
+        "revision": "855cdfc",
+        "sha256": "2c6f7676156641fa9b4cd77434cd6a4105986263e62f7f10d799407b58c98082",
+        "language": "fr"
+      }
+    ],
+    "interpretation_bundle_id": "interp-cc-743.21-2-a-gate-v1",
+    "reference_representation": {
+      "binder": "x : CaLaw.Semantics.CustodySentenceCalculationMeaning.CC_743_21_2_A.Findings",
+      "proposition": "CaLaw.Semantics.CustodySentenceCalculationMeaning.CC_743_21_2_A.reference x",
+      "target": "CaLaw.Semantics.CustodySentenceCalculationMeaning.CC_743_21_2_A.evaluate x = true",
+      "relation": "iff"
+    },
+    "variable_mapping": {
+      "p1": "x.p1 = true",
+      "p2": "x.p2 = true"
+    },
+    "domain": {},
+    "assumptions": [],
+    "adapter_id": null,
+    "adapter": null,
+    "native_theorem": "CaLaw.Semantics.CustodySentenceCalculationMeaning.CC_743_21_2_A.correct",
+    "route": "C",
+    "dependencies": [],
+    "expected_scope": "Criminal Code 743.21(2) (CC-743.21-2-A). Declared findings for penalty before overrides. Test: p1&p2."
+  },
+  {
+    "protocol": "semantica-binding/1",
+    "semantic_id": "calaw-cc-743.21-2-b-gate",
+    "project_id": "lean-canadian-law",
+    "project_revision": "calaw-semantics-v2",
+    "lean_module": "CaLaw.Semantics.CustodySentenceCalculationMeaning",
+    "declaration": "CaLaw.Semantics.CustodySentenceCalculationMeaning.CC_743_21_2_B.evaluate",
+    "sources": [
+      {
+        "source_id": "laws-lois-xml:C-46:743.21(2)",
+        "revision": "855cdfc",
+        "sha256": "1d63cd1de8e8dfcadf4b0c7534b48f18669f4e7c3bbf04b31da4fdf00e532e56",
+        "language": "en"
+      },
+      {
+        "source_id": "laws-lois-xml:C-46:743.21(2)",
+        "revision": "855cdfc",
+        "sha256": "2c6f7676156641fa9b4cd77434cd6a4105986263e62f7f10d799407b58c98082",
+        "language": "fr"
+      }
+    ],
+    "interpretation_bundle_id": "interp-cc-743.21-2-b-gate-v1",
+    "reference_representation": {
+      "binder": "x : CaLaw.Semantics.CustodySentenceCalculationMeaning.CC_743_21_2_B.Findings",
+      "proposition": "CaLaw.Semantics.CustodySentenceCalculationMeaning.CC_743_21_2_B.reference x",
+      "target": "CaLaw.Semantics.CustodySentenceCalculationMeaning.CC_743_21_2_B.evaluate x = true",
+      "relation": "iff"
+    },
+    "variable_mapping": {
+      "p1": "x.p1 = true",
+      "p2": "x.p2 = true"
+    },
+    "domain": {},
+    "assumptions": [],
+    "adapter_id": null,
+    "adapter": null,
+    "native_theorem": "CaLaw.Semantics.CustodySentenceCalculationMeaning.CC_743_21_2_B.correct",
+    "route": "C",
+    "dependencies": [],
+    "expected_scope": "Criminal Code 743.21(2) (CC-743.21-2-B). Declared findings for penalty before overrides. Test: p1&p2."
+  },
+  {
+    "protocol": "semantica-binding/1",
+    "semantic_id": "calaw-cc-743.3-gate",
+    "project_id": "lean-canadian-law",
+    "project_revision": "calaw-semantics-v2",
+    "lean_module": "CaLaw.Semantics.CustodySentenceCalculationMeaning",
+    "declaration": "CaLaw.Semantics.CustodySentenceCalculationMeaning.CC_743_3.evaluate",
+    "sources": [
+      {
+        "source_id": "laws-lois-xml:C-46:743.3",
+        "revision": "855cdfc",
+        "sha256": "c1b7766df0dbf1de509acb24dd833f82855ad9df33062cbd983cdebe0094014b",
+        "language": "en"
+      },
+      {
+        "source_id": "laws-lois-xml:C-46:743.3",
+        "revision": "855cdfc",
+        "sha256": "7b0f3be908c0e9a1c616bf07263c4ca1b3173bb53fc004664a11ed58d085349b",
+        "language": "fr"
+      }
+    ],
+    "interpretation_bundle_id": "interp-cc-743.3-gate-v1",
+    "reference_representation": {
+      "binder": "x : CaLaw.Semantics.CustodySentenceCalculationMeaning.CC_743_3.Findings",
+      "proposition": "CaLaw.Semantics.CustodySentenceCalculationMeaning.CC_743_3.reference x",
+      "target": "CaLaw.Semantics.CustodySentenceCalculationMeaning.CC_743_3.evaluate x = true",
+      "relation": "iff"
+    },
+    "variable_mapping": {
+      "sentenceOfImprisonment": "x.hasSentenceOfImprisonment = true",
+      "institutionOfSentence": "x.hasInstitutionOfSentence = true",
+      "applicableEnactmentsAndRules": "x.hasApplicableEnactmentsAndRules = true"
+    },
+    "domain": {},
+    "assumptions": [],
+    "adapter_id": null,
+    "adapter": null,
+    "native_theorem": "CaLaw.Semantics.CustodySentenceCalculationMeaning.CC_743_3.correct",
+    "route": "C",
+    "dependencies": [],
+    "expected_scope": "Criminal Code 743.3 (CC-743.3). Declared findings for duty before overrides. Test: sentenceOfImprisonment&institutionOfSentence&applicableEnactmentsAndRules."
+  },
+  {
+    "protocol": "semantica-binding/1",
+    "semantic_id": "calaw-cc-743.5-1-gate",
+    "project_id": "lean-canadian-law",
+    "project_revision": "calaw-semantics-v2",
+    "lean_module": "CaLaw.Semantics.CustodySentenceCalculationMeaning",
+    "declaration": "CaLaw.Semantics.CustodySentenceCalculationMeaning.CC_743_5_1.evaluate",
+    "sources": [
+      {
+        "source_id": "laws-lois-xml:C-46:743.5(1)",
+        "revision": "855cdfc",
+        "sha256": "d68cee3bca083adb56fb54797e77b0c5be3d63b37d71ca36aabbb55cab15098b",
+        "language": "en"
+      },
+      {
+        "source_id": "laws-lois-xml:C-46:743.5(1)",
+        "revision": "855cdfc",
+        "sha256": "dd80cc8e217d0e695c17fc6b76f6448e01e736ef9c3d6c8182f97ea9bebedfb8",
+        "language": "fr"
+      }
+    ],
+    "interpretation_bundle_id": "interp-cc-743.5-1-gate-v1",
+    "reference_representation": {
+      "binder": "x : CaLaw.Semantics.CustodySentenceCalculationMeaning.CC_743_5_1.Findings",
+      "proposition": "CaLaw.Semantics.CustodySentenceCalculationMeaning.CC_743_5_1.reference x",
+      "target": "CaLaw.Semantics.CustodySentenceCalculationMeaning.CC_743_5_1.evaluate x = true",
+      "relation": "iff"
+    },
+    "variable_mapping": {
+      "p1": "x.p1 = true"
+    },
+    "domain": {},
+    "assumptions": [],
+    "adapter_id": null,
+    "adapter": null,
+    "native_theorem": "CaLaw.Semantics.CustodySentenceCalculationMeaning.CC_743_5_1.correct",
+    "route": "C",
+    "dependencies": [],
+    "expected_scope": "Criminal Code 743.5(1) (CC-743.5-1). Declared findings for definition before overrides. Test: p1."
+  },
+  {
+    "protocol": "semantica-binding/1",
+    "semantic_id": "calaw-cc-743.5-2-gate",
+    "project_id": "lean-canadian-law",
+    "project_revision": "calaw-semantics-v2",
+    "lean_module": "CaLaw.Semantics.CustodySentenceCalculationMeaning",
+    "declaration": "CaLaw.Semantics.CustodySentenceCalculationMeaning.CC_743_5_2.evaluate",
+    "sources": [
+      {
+        "source_id": "laws-lois-xml:C-46:743.5(2)",
+        "revision": "855cdfc",
+        "sha256": "345f5afce73b99fc1440c45ca417551d3886aa1e89ed797664809ce4825b0f3a",
+        "language": "en"
+      },
+      {
+        "source_id": "laws-lois-xml:C-46:743.5(2)",
+        "revision": "855cdfc",
+        "sha256": "a3a535306bfd5ee6f5c781d5bdbbddaecd743679ca9c596cd307cc92dbf264ef",
+        "language": "fr"
+      }
+    ],
+    "interpretation_bundle_id": "interp-cc-743.5-2-gate-v1",
+    "reference_representation": {
+      "binder": "x : CaLaw.Semantics.CustodySentenceCalculationMeaning.CC_743_5_2.Findings",
+      "proposition": "CaLaw.Semantics.CustodySentenceCalculationMeaning.CC_743_5_2.reference x",
+      "target": "CaLaw.Semantics.CustodySentenceCalculationMeaning.CC_743_5_2.evaluate x = true",
+      "relation": "iff"
+    },
+    "variable_mapping": {
+      "p1": "x.p1 = true",
+      "p2": "x.p2 = true"
+    },
+    "domain": {},
+    "assumptions": [],
+    "adapter_id": null,
+    "adapter": null,
+    "native_theorem": "CaLaw.Semantics.CustodySentenceCalculationMeaning.CC_743_5_2.correct",
+    "route": "C",
+    "dependencies": [],
+    "expected_scope": "Criminal Code 743.5(2) (CC-743.5-2). Declared findings for definition before overrides. Test: p1&p2."
+  },
+  {
+    "protocol": "semantica-binding/1",
+    "semantic_id": "calaw-cc-743.5-3-a-gate",
+    "project_id": "lean-canadian-law",
+    "project_revision": "calaw-semantics-v2",
+    "lean_module": "CaLaw.Semantics.CustodySentenceCalculationMeaning",
+    "declaration": "CaLaw.Semantics.CustodySentenceCalculationMeaning.CC_743_5_3_A.evaluate",
+    "sources": [
+      {
+        "source_id": "laws-lois-xml:C-46:743.5(3)",
+        "revision": "855cdfc",
+        "sha256": "666b6335d3cb02ed849923a5ff4810ba01f04d15d84ba805a9f881e6854807e6",
+        "language": "en"
+      },
+      {
+        "source_id": "laws-lois-xml:C-46:743.5(3)",
+        "revision": "855cdfc",
+        "sha256": "185f9f9b7637d100666756ab31216697fc6c5537961d9edc61ebbb2717530656",
+        "language": "fr"
+      }
+    ],
+    "interpretation_bundle_id": "interp-cc-743.5-3-a-gate-v1",
+    "reference_representation": {
+      "binder": "x : CaLaw.Semantics.CustodySentenceCalculationMeaning.CC_743_5_3_A.Findings",
+      "proposition": "CaLaw.Semantics.CustodySentenceCalculationMeaning.CC_743_5_3_A.reference x",
+      "target": "CaLaw.Semantics.CustodySentenceCalculationMeaning.CC_743_5_3_A.evaluate x = true",
+      "relation": "iff"
+    },
+    "variable_mapping": {
+      "p1": "x.p1 = true",
+      "p2": "x.p2 = true",
+      "p3": "x.p3 = true"
+    },
+    "domain": {},
+    "assumptions": [],
+    "adapter_id": null,
+    "adapter": null,
+    "native_theorem": "CaLaw.Semantics.CustodySentenceCalculationMeaning.CC_743_5_3_A.correct",
+    "route": "C",
+    "dependencies": [],
+    "expected_scope": "Criminal Code 743.5(3) (CC-743.5-3-A). Declared findings for definition before overrides. Test: p1&p2&p3."
+  },
+  {
+    "protocol": "semantica-binding/1",
+    "semantic_id": "calaw-cc-743.5-3-b-gate",
+    "project_id": "lean-canadian-law",
+    "project_revision": "calaw-semantics-v2",
+    "lean_module": "CaLaw.Semantics.CustodySentenceCalculationMeaning",
+    "declaration": "CaLaw.Semantics.CustodySentenceCalculationMeaning.CC_743_5_3_B.evaluate",
+    "sources": [
+      {
+        "source_id": "laws-lois-xml:C-46:743.5(3)",
+        "revision": "855cdfc",
+        "sha256": "666b6335d3cb02ed849923a5ff4810ba01f04d15d84ba805a9f881e6854807e6",
+        "language": "en"
+      },
+      {
+        "source_id": "laws-lois-xml:C-46:743.5(3)",
+        "revision": "855cdfc",
+        "sha256": "185f9f9b7637d100666756ab31216697fc6c5537961d9edc61ebbb2717530656",
+        "language": "fr"
+      }
+    ],
+    "interpretation_bundle_id": "interp-cc-743.5-3-b-gate-v1",
+    "reference_representation": {
+      "binder": "x : CaLaw.Semantics.CustodySentenceCalculationMeaning.CC_743_5_3_B.Findings",
+      "proposition": "CaLaw.Semantics.CustodySentenceCalculationMeaning.CC_743_5_3_B.reference x",
+      "target": "CaLaw.Semantics.CustodySentenceCalculationMeaning.CC_743_5_3_B.evaluate x = true",
+      "relation": "iff"
+    },
+    "variable_mapping": {
+      "p1": "x.p1 = true",
+      "p2": "x.p2 = true",
+      "p3": "x.p3 = true",
+      "p4": "x.p4 = true"
+    },
+    "domain": {},
+    "assumptions": [],
+    "adapter_id": null,
+    "adapter": null,
+    "native_theorem": "CaLaw.Semantics.CustodySentenceCalculationMeaning.CC_743_5_3_B.correct",
+    "route": "C",
+    "dependencies": [],
+    "expected_scope": "Criminal Code 743.5(3) (CC-743.5-3-B). Declared findings for definition before overrides. Test: p1&p2&p3&p4."
+  },
+  {
+    "protocol": "semantica-binding/1",
+    "semantic_id": "calaw-cc-743.6-1-gate",
+    "project_id": "lean-canadian-law",
+    "project_revision": "calaw-semantics-v2",
+    "lean_module": "CaLaw.Semantics.CustodySentenceCalculationMeaning",
+    "declaration": "CaLaw.Semantics.CustodySentenceCalculationMeaning.CC_743_6_1.evaluate",
+    "sources": [
+      {
+        "source_id": "laws-lois-xml:C-46:743.6(1)",
+        "revision": "855cdfc",
+        "sha256": "76f49b65ba9cc57a30411af12fed4f98042da24278a994fa71e7b278a5b752f6",
+        "language": "en"
+      },
+      {
+        "source_id": "laws-lois-xml:C-46:743.6(1)",
+        "revision": "855cdfc",
+        "sha256": "9f16b206c1b08c2e3d7ecba39e33ee4595449f1e4e62e6a3df418be7735cf885",
+        "language": "fr"
+      }
+    ],
+    "interpretation_bundle_id": "interp-cc-743.6-1-gate-v1",
+    "reference_representation": {
+      "binder": "x : CaLaw.Semantics.CustodySentenceCalculationMeaning.CC_743_6_1.Findings",
+      "proposition": "CaLaw.Semantics.CustodySentenceCalculationMeaning.CC_743_6_1.reference x",
+      "target": "CaLaw.Semantics.CustodySentenceCalculationMeaning.CC_743_6_1.evaluate x = true",
+      "relation": "iff"
+    },
+    "variable_mapping": {
+      "p1": "x.p1 = true",
+      "p2": "x.p2 = true",
+      "p3": "x.p3 = true",
+      "p4": "x.p4 = true"
+    },
+    "domain": {},
+    "assumptions": [],
+    "adapter_id": null,
+    "adapter": null,
+    "native_theorem": "CaLaw.Semantics.CustodySentenceCalculationMeaning.CC_743_6_1.correct",
+    "route": "C",
+    "dependencies": [],
+    "expected_scope": "Criminal Code 743.6(1) (CC-743.6-1). Declared findings for power before overrides. Test: p1&p2&p3&p4."
+  },
+  {
+    "protocol": "semantica-binding/1",
+    "semantic_id": "calaw-cc-743.6-1.1-gate",
+    "project_id": "lean-canadian-law",
+    "project_revision": "calaw-semantics-v2",
+    "lean_module": "CaLaw.Semantics.CustodySentenceCalculationMeaning",
+    "declaration": "CaLaw.Semantics.CustodySentenceCalculationMeaning.CC_743_6_1_1.evaluate",
+    "sources": [
+      {
+        "source_id": "laws-lois-xml:C-46:743.6(1.1)",
+        "revision": "855cdfc",
+        "sha256": "f975c8d32a531ae97259bc1eda853aea6aaa209e321846e84220dda95c2fde2f",
+        "language": "en"
+      },
+      {
+        "source_id": "laws-lois-xml:C-46:743.6(1.1)",
+        "revision": "855cdfc",
+        "sha256": "58a2e40900692eda69578c4d44d3c97109baaeb0d51554eb53f6b4fd8a0445f5",
+        "language": "fr"
+      }
+    ],
+    "interpretation_bundle_id": "interp-cc-743.6-1.1-gate-v1",
+    "reference_representation": {
+      "binder": "x : CaLaw.Semantics.CustodySentenceCalculationMeaning.CC_743_6_1_1.Findings",
+      "proposition": "CaLaw.Semantics.CustodySentenceCalculationMeaning.CC_743_6_1_1.reference x",
+      "target": "CaLaw.Semantics.CustodySentenceCalculationMeaning.CC_743_6_1_1.evaluate x = true",
+      "relation": "iff"
+    },
+    "variable_mapping": {
+      "p1": "x.p1 = true",
+      "p2": "x.p2 = true"
+    },
+    "domain": {},
+    "assumptions": [],
+    "adapter_id": null,
+    "adapter": null,
+    "native_theorem": "CaLaw.Semantics.CustodySentenceCalculationMeaning.CC_743_6_1_1.correct",
+    "route": "C",
+    "dependencies": [],
+    "expected_scope": "Criminal Code 743.6(1.1) (CC-743.6-1.1). Declared findings for power before overrides. Test: p1&p2."
+  },
+  {
+    "protocol": "semantica-binding/1",
+    "semantic_id": "calaw-cc-743.6-1.2-gate",
+    "project_id": "lean-canadian-law",
+    "project_revision": "calaw-semantics-v2",
+    "lean_module": "CaLaw.Semantics.CustodySentenceCalculationMeaning",
+    "declaration": "CaLaw.Semantics.CustodySentenceCalculationMeaning.CC_743_6_1_2.evaluate",
+    "sources": [
+      {
+        "source_id": "laws-lois-xml:C-46:743.6(1.2)",
+        "revision": "855cdfc",
+        "sha256": "ea8cf07ffacea9d79aaef9b2b89d186dbc3472f3794cb195b825eb3c2f52e080",
+        "language": "en"
+      },
+      {
+        "source_id": "laws-lois-xml:C-46:743.6(1.2)",
+        "revision": "855cdfc",
+        "sha256": "c950a75ea8030fbf031384f8d222c36025b211b816270d40dde1dc14b3154bee",
+        "language": "fr"
+      }
+    ],
+    "interpretation_bundle_id": "interp-cc-743.6-1.2-gate-v1",
+    "reference_representation": {
+      "binder": "x : CaLaw.Semantics.CustodySentenceCalculationMeaning.CC_743_6_1_2.Findings",
+      "proposition": "CaLaw.Semantics.CustodySentenceCalculationMeaning.CC_743_6_1_2.reference x",
+      "target": "CaLaw.Semantics.CustodySentenceCalculationMeaning.CC_743_6_1_2.evaluate x = true",
+      "relation": "iff"
+    },
+    "variable_mapping": {
+      "p1": "x.p1 = true",
+      "p2": "x.p2 = true",
+      "p3": "x.p3 = true"
+    },
+    "domain": {},
+    "assumptions": [],
+    "adapter_id": null,
+    "adapter": null,
+    "native_theorem": "CaLaw.Semantics.CustodySentenceCalculationMeaning.CC_743_6_1_2.correct",
+    "route": "C",
+    "dependencies": [],
+    "expected_scope": "Criminal Code 743.6(1.2) (CC-743.6-1.2). Declared findings for duty before overrides. Test: p1&p2&p3."
+  },
+  {
+    "protocol": "semantica-binding/1",
+    "semantic_id": "calaw-cc-743.6-2-gate",
+    "project_id": "lean-canadian-law",
+    "project_revision": "calaw-semantics-v2",
+    "lean_module": "CaLaw.Semantics.CustodySentenceCalculationMeaning",
+    "declaration": "CaLaw.Semantics.CustodySentenceCalculationMeaning.CC_743_6_2.evaluate",
+    "sources": [
+      {
+        "source_id": "laws-lois-xml:C-46:743.6(2)",
+        "revision": "855cdfc",
+        "sha256": "2db1f400bf811248e9a0ec77e052978226e9b40ee796a8865701a14fa76e8f50",
+        "language": "en"
+      },
+      {
+        "source_id": "laws-lois-xml:C-46:743.6(2)",
+        "revision": "855cdfc",
+        "sha256": "3781720d5b699c3624517512e93b0491856978c28dedd4b863f406cf386fb203",
+        "language": "fr"
+      }
+    ],
+    "interpretation_bundle_id": "interp-cc-743.6-2-gate-v1",
+    "reference_representation": {
+      "binder": "x : CaLaw.Semantics.CustodySentenceCalculationMeaning.CC_743_6_2.Findings",
+      "proposition": "CaLaw.Semantics.CustodySentenceCalculationMeaning.CC_743_6_2.reference x",
+      "target": "CaLaw.Semantics.CustodySentenceCalculationMeaning.CC_743_6_2.evaluate x = true",
+      "relation": "iff"
+    },
+    "variable_mapping": {
+      "p1": "x.p1 = true"
+    },
+    "domain": {},
+    "assumptions": [],
+    "adapter_id": null,
+    "adapter": null,
+    "native_theorem": "CaLaw.Semantics.CustodySentenceCalculationMeaning.CC_743_6_2.correct",
+    "route": "C",
+    "dependencies": [],
+    "expected_scope": "Criminal Code 743.6(2) (CC-743.6-2). Declared findings for definition before overrides. Test: p1."
+  },
+  {
+    "protocol": "semantica-binding/1",
+    "semantic_id": "calaw-cc-744-arrest-gate",
+    "project_id": "lean-canadian-law",
+    "project_revision": "calaw-semantics-v2",
+    "lean_module": "CaLaw.Semantics.CustodySentenceCalculationMeaning",
+    "declaration": "CaLaw.Semantics.CustodySentenceCalculationMeaning.CC_744_ARREST.evaluate",
+    "sources": [
+      {
+        "source_id": "laws-lois-xml:C-46:744",
+        "revision": "855cdfc",
+        "sha256": "e50cc1a635ed481062f79ab98e705e24140d37f0e649519562dbbdce28b81996",
+        "language": "en"
+      },
+      {
+        "source_id": "laws-lois-xml:C-46:744",
+        "revision": "855cdfc",
+        "sha256": "886c519460e8deaa6979dd3cc3f7811c199fa23a8d5855f1a78d3053e6816cdc",
+        "language": "fr"
+      }
+    ],
+    "interpretation_bundle_id": "interp-cc-744-arrest-gate-v1",
+    "reference_representation": {
+      "binder": "x : CaLaw.Semantics.CustodySentenceCalculationMeaning.CC_744_ARREST.Findings",
+      "proposition": "CaLaw.Semantics.CustodySentenceCalculationMeaning.CC_744_ARREST.reference x",
+      "target": "CaLaw.Semantics.CustodySentenceCalculationMeaning.CC_744_ARREST.evaluate x = true",
+      "relation": "iff"
+    },
+    "variable_mapping": {
+      "p1": "x.p1 = true",
+      "p2": "x.p2 = true"
+    },
+    "domain": {},
+    "assumptions": [],
+    "adapter_id": null,
+    "adapter": null,
+    "native_theorem": "CaLaw.Semantics.CustodySentenceCalculationMeaning.CC_744_ARREST.correct",
+    "route": "C",
+    "dependencies": [],
+    "expected_scope": "Criminal Code 744 (CC-744-ARREST). Declared findings for duty before overrides. Test: p1&p2."
+  },
+  {
+    "protocol": "semantica-binding/1",
+    "semantic_id": "calaw-cc-744-convey-gate",
+    "project_id": "lean-canadian-law",
+    "project_revision": "calaw-semantics-v2",
+    "lean_module": "CaLaw.Semantics.CustodySentenceCalculationMeaning",
+    "declaration": "CaLaw.Semantics.CustodySentenceCalculationMeaning.CC_744_CONVEY.evaluate",
+    "sources": [
+      {
+        "source_id": "laws-lois-xml:C-46:744",
+        "revision": "855cdfc",
+        "sha256": "e50cc1a635ed481062f79ab98e705e24140d37f0e649519562dbbdce28b81996",
+        "language": "en"
+      },
+      {
+        "source_id": "laws-lois-xml:C-46:744",
+        "revision": "855cdfc",
+        "sha256": "886c519460e8deaa6979dd3cc3f7811c199fa23a8d5855f1a78d3053e6816cdc",
+        "language": "fr"
+      }
+    ],
+    "interpretation_bundle_id": "interp-cc-744-convey-gate-v1",
+    "reference_representation": {
+      "binder": "x : CaLaw.Semantics.CustodySentenceCalculationMeaning.CC_744_CONVEY.Findings",
+      "proposition": "CaLaw.Semantics.CustodySentenceCalculationMeaning.CC_744_CONVEY.reference x",
+      "target": "CaLaw.Semantics.CustodySentenceCalculationMeaning.CC_744_CONVEY.evaluate x = true",
+      "relation": "iff"
+    },
+    "variable_mapping": {
+      "p1": "x.p1 = true"
+    },
+    "domain": {},
+    "assumptions": [],
+    "adapter_id": null,
+    "adapter": null,
+    "native_theorem": "CaLaw.Semantics.CustodySentenceCalculationMeaning.CC_744_CONVEY.correct",
+    "route": "C",
+    "dependencies": [],
+    "expected_scope": "Criminal Code 744 (CC-744-CONVEY). Declared findings for duty before overrides. Test: p1."
+  },
+  {
+    "protocol": "semantica-binding/1",
+    "semantic_id": "calaw-cc-744-deliver-gate",
+    "project_id": "lean-canadian-law",
+    "project_revision": "calaw-semantics-v2",
+    "lean_module": "CaLaw.Semantics.CustodySentenceCalculationMeaning",
+    "declaration": "CaLaw.Semantics.CustodySentenceCalculationMeaning.CC_744_DELIVER.evaluate",
+    "sources": [
+      {
+        "source_id": "laws-lois-xml:C-46:744",
+        "revision": "855cdfc",
+        "sha256": "e50cc1a635ed481062f79ab98e705e24140d37f0e649519562dbbdce28b81996",
+        "language": "en"
+      },
+      {
+        "source_id": "laws-lois-xml:C-46:744",
+        "revision": "855cdfc",
+        "sha256": "886c519460e8deaa6979dd3cc3f7811c199fa23a8d5855f1a78d3053e6816cdc",
+        "language": "fr"
+      }
+    ],
+    "interpretation_bundle_id": "interp-cc-744-deliver-gate-v1",
+    "reference_representation": {
+      "binder": "x : CaLaw.Semantics.CustodySentenceCalculationMeaning.CC_744_DELIVER.Findings",
+      "proposition": "CaLaw.Semantics.CustodySentenceCalculationMeaning.CC_744_DELIVER.reference x",
+      "target": "CaLaw.Semantics.CustodySentenceCalculationMeaning.CC_744_DELIVER.evaluate x = true",
+      "relation": "iff"
+    },
+    "variable_mapping": {
+      "p1": "x.p1 = true"
+    },
+    "domain": {},
+    "assumptions": [],
+    "adapter_id": null,
+    "adapter": null,
+    "native_theorem": "CaLaw.Semantics.CustodySentenceCalculationMeaning.CC_744_DELIVER.correct",
+    "route": "C",
+    "dependencies": [],
+    "expected_scope": "Criminal Code 744 (CC-744-DELIVER). Declared findings for duty before overrides. Test: p1."
+  },
+  {
+    "protocol": "semantica-binding/1",
+    "semantic_id": "calaw-cc-744-receipt-gate",
+    "project_id": "lean-canadian-law",
+    "project_revision": "calaw-semantics-v2",
+    "lean_module": "CaLaw.Semantics.CustodySentenceCalculationMeaning",
+    "declaration": "CaLaw.Semantics.CustodySentenceCalculationMeaning.CC_744_RECEIPT.evaluate",
+    "sources": [
+      {
+        "source_id": "laws-lois-xml:C-46:744",
+        "revision": "855cdfc",
+        "sha256": "e50cc1a635ed481062f79ab98e705e24140d37f0e649519562dbbdce28b81996",
+        "language": "en"
+      },
+      {
+        "source_id": "laws-lois-xml:C-46:744",
+        "revision": "855cdfc",
+        "sha256": "886c519460e8deaa6979dd3cc3f7811c199fa23a8d5855f1a78d3053e6816cdc",
+        "language": "fr"
+      }
+    ],
+    "interpretation_bundle_id": "interp-cc-744-receipt-gate-v1",
+    "reference_representation": {
+      "binder": "x : CaLaw.Semantics.CustodySentenceCalculationMeaning.CC_744_RECEIPT.Findings",
+      "proposition": "CaLaw.Semantics.CustodySentenceCalculationMeaning.CC_744_RECEIPT.reference x",
+      "target": "CaLaw.Semantics.CustodySentenceCalculationMeaning.CC_744_RECEIPT.evaluate x = true",
+      "relation": "iff"
+    },
+    "variable_mapping": {
+      "p1": "x.p1 = true"
+    },
+    "domain": {},
+    "assumptions": [],
+    "adapter_id": null,
+    "adapter": null,
+    "native_theorem": "CaLaw.Semantics.CustodySentenceCalculationMeaning.CC_744_RECEIPT.correct",
+    "route": "C",
+    "dependencies": [],
+    "expected_scope": "Criminal Code 744 (CC-744-RECEIPT). Declared findings for duty before overrides. Test: p1."
+  },
+  {
+    "protocol": "semantica-binding/1",
+    "semantic_id": "calaw-cc-574-1-gate",
+    "project_id": "lean-canadian-law",
+    "project_revision": "calaw-semantics-v2",
+    "lean_module": "CaLaw.Semantics.CcJuryIndictmentPreferralMeaning",
+    "declaration": "CaLaw.Semantics.CcJuryIndictmentPreferralMeaning.CC_574_1.evaluate",
+    "sources": [
+      {
+        "source_id": "laws-lois-xml:C-46:574(1)",
+        "revision": "855cdfc",
+        "sha256": "768cab20046fd9076ab9817156e4dab88a5168d23209022780322c0e707297e3",
+        "language": "en"
+      },
+      {
+        "source_id": "laws-lois-xml:C-46:574(1)",
+        "revision": "855cdfc",
+        "sha256": "918f1688eac8dfe38eda7a109198e21263c8220fb7d71e6adb37d39b21e4df7d",
+        "language": "fr"
+      }
+    ],
+    "interpretation_bundle_id": "interp-cc-574-1-gate-v1",
+    "reference_representation": {
+      "binder": "x : CaLaw.Semantics.CcJuryIndictmentPreferralMeaning.CC_574_1.Findings",
+      "proposition": "CaLaw.Semantics.CcJuryIndictmentPreferralMeaning.CC_574_1.reference x",
+      "target": "CaLaw.Semantics.CcJuryIndictmentPreferralMeaning.CC_574_1.evaluate x = true",
+      "relation": "iff"
+    },
+    "variable_mapping": {
+      "p1": "x.p1 = true"
+    },
+    "domain": {},
+    "assumptions": [],
+    "adapter_id": null,
+    "adapter": null,
+    "native_theorem": "CaLaw.Semantics.CcJuryIndictmentPreferralMeaning.CC_574_1.correct",
+    "route": "C",
+    "dependencies": [],
+    "expected_scope": "Criminal Code 574(1) (CC-574-1). Declared findings for power before overrides. Test: p1."
+  },
+  {
+    "protocol": "semantica-binding/1",
+    "semantic_id": "calaw-cc-574-1-a-gate",
+    "project_id": "lean-canadian-law",
+    "project_revision": "calaw-semantics-v2",
+    "lean_module": "CaLaw.Semantics.CcJuryIndictmentPreferralMeaning",
+    "declaration": "CaLaw.Semantics.CcJuryIndictmentPreferralMeaning.CC_574_1_a.evaluate",
+    "sources": [
+      {
+        "source_id": "laws-lois-xml:C-46:574(1)",
+        "revision": "855cdfc",
+        "sha256": "768cab20046fd9076ab9817156e4dab88a5168d23209022780322c0e707297e3",
+        "language": "en"
+      },
+      {
+        "source_id": "laws-lois-xml:C-46:574(1)",
+        "revision": "855cdfc",
+        "sha256": "918f1688eac8dfe38eda7a109198e21263c8220fb7d71e6adb37d39b21e4df7d",
+        "language": "fr"
+      }
+    ],
+    "interpretation_bundle_id": "interp-cc-574-1-a-gate-v1",
+    "reference_representation": {
+      "binder": "x : CaLaw.Semantics.CcJuryIndictmentPreferralMeaning.CC_574_1_a.Findings",
+      "proposition": "CaLaw.Semantics.CcJuryIndictmentPreferralMeaning.CC_574_1_a.reference x",
+      "target": "CaLaw.Semantics.CcJuryIndictmentPreferralMeaning.CC_574_1_a.evaluate x = true",
+      "relation": "iff"
+    },
+    "variable_mapping": {
+      "p1": "x.p1 = true",
+      "p2": "x.p2 = true"
+    },
+    "domain": {},
+    "assumptions": [],
+    "adapter_id": null,
+    "adapter": null,
+    "native_theorem": "CaLaw.Semantics.CcJuryIndictmentPreferralMeaning.CC_574_1_a.correct",
+    "route": "C",
+    "dependencies": [],
+    "expected_scope": "Criminal Code 574(1)(a) (CC-574-1-a). Declared findings for power before overrides. Test: p1&p2."
+  },
+  {
+    "protocol": "semantica-binding/1",
+    "semantic_id": "calaw-cc-574-1-b-gate",
+    "project_id": "lean-canadian-law",
+    "project_revision": "calaw-semantics-v2",
+    "lean_module": "CaLaw.Semantics.CcJuryIndictmentPreferralMeaning",
+    "declaration": "CaLaw.Semantics.CcJuryIndictmentPreferralMeaning.CC_574_1_b.evaluate",
+    "sources": [
+      {
+        "source_id": "laws-lois-xml:C-46:574(1)",
+        "revision": "855cdfc",
+        "sha256": "768cab20046fd9076ab9817156e4dab88a5168d23209022780322c0e707297e3",
+        "language": "en"
+      },
+      {
+        "source_id": "laws-lois-xml:C-46:574(1)",
+        "revision": "855cdfc",
+        "sha256": "918f1688eac8dfe38eda7a109198e21263c8220fb7d71e6adb37d39b21e4df7d",
+        "language": "fr"
+      }
+    ],
+    "interpretation_bundle_id": "interp-cc-574-1-b-gate-v1",
+    "reference_representation": {
+      "binder": "x : CaLaw.Semantics.CcJuryIndictmentPreferralMeaning.CC_574_1_b.Findings",
+      "proposition": "CaLaw.Semantics.CcJuryIndictmentPreferralMeaning.CC_574_1_b.reference x",
+      "target": "CaLaw.Semantics.CcJuryIndictmentPreferralMeaning.CC_574_1_b.evaluate x = true",
+      "relation": "iff"
+    },
+    "variable_mapping": {
+      "p1": "x.p1 = true",
+      "p2": "x.p2 = true"
+    },
+    "domain": {},
+    "assumptions": [],
+    "adapter_id": null,
+    "adapter": null,
+    "native_theorem": "CaLaw.Semantics.CcJuryIndictmentPreferralMeaning.CC_574_1_b.correct",
+    "route": "C",
+    "dependencies": [],
+    "expected_scope": "Criminal Code 574(1)(b) (CC-574-1-b). Declared findings for power before overrides. Test: p1&p2."
+  },
+  {
+    "protocol": "semantica-binding/1",
+    "semantic_id": "calaw-cc-574-1.1-gate",
+    "project_id": "lean-canadian-law",
+    "project_revision": "calaw-semantics-v2",
+    "lean_module": "CaLaw.Semantics.CcJuryIndictmentPreferralMeaning",
+    "declaration": "CaLaw.Semantics.CcJuryIndictmentPreferralMeaning.CC_574_1_1.evaluate",
+    "sources": [
+      {
+        "source_id": "laws-lois-xml:C-46:574(1.1)",
+        "revision": "855cdfc",
+        "sha256": "da46ee94a7c7c60cb48e5442e02a14f0ca90f6809b6342a55a36d468e91d865f",
+        "language": "en"
+      },
+      {
+        "source_id": "laws-lois-xml:C-46:574(1.1)",
+        "revision": "855cdfc",
+        "sha256": "776276af8b518f7a276c49861eda6a0b3461952dce0fc1d2ee530bf6ed368032",
+        "language": "fr"
+      }
+    ],
+    "interpretation_bundle_id": "interp-cc-574-1.1-gate-v1",
+    "reference_representation": {
+      "binder": "x : CaLaw.Semantics.CcJuryIndictmentPreferralMeaning.CC_574_1_1.Findings",
+      "proposition": "CaLaw.Semantics.CcJuryIndictmentPreferralMeaning.CC_574_1_1.reference x",
+      "target": "CaLaw.Semantics.CcJuryIndictmentPreferralMeaning.CC_574_1_1.evaluate x = true",
+      "relation": "iff"
+    },
+    "variable_mapping": {
+      "p1": "x.p1 = true",
+      "p2": "x.p2 = true",
+      "p3": "x.p3 = true"
+    },
+    "domain": {},
+    "assumptions": [],
+    "adapter_id": null,
+    "adapter": null,
+    "native_theorem": "CaLaw.Semantics.CcJuryIndictmentPreferralMeaning.CC_574_1_1.correct",
+    "route": "C",
+    "dependencies": [],
+    "expected_scope": "Criminal Code 574(1.1) (CC-574-1.1). Declared findings for power before overrides. Test: p1&p2&p3."
+  },
+  {
+    "protocol": "semantica-binding/1",
+    "semantic_id": "calaw-cc-574-1.2-gate",
+    "project_id": "lean-canadian-law",
+    "project_revision": "calaw-semantics-v2",
+    "lean_module": "CaLaw.Semantics.CcJuryIndictmentPreferralMeaning",
+    "declaration": "CaLaw.Semantics.CcJuryIndictmentPreferralMeaning.CC_574_1_2.evaluate",
+    "sources": [
+      {
+        "source_id": "laws-lois-xml:C-46:574(1.2)",
+        "revision": "855cdfc",
+        "sha256": "83867a8d4bc9d610bfe06f01112b15ca8da669d7bba4526ed7be8d2c733b8c73",
+        "language": "en"
+      },
+      {
+        "source_id": "laws-lois-xml:C-46:574(1.2)",
+        "revision": "855cdfc",
+        "sha256": "f1d30bfe4d2081e51314e3fb71bdbb63f6d8d73d3fc68ee03dd611859fa3cc38",
+        "language": "fr"
+      }
+    ],
+    "interpretation_bundle_id": "interp-cc-574-1.2-gate-v1",
+    "reference_representation": {
+      "binder": "x : CaLaw.Semantics.CcJuryIndictmentPreferralMeaning.CC_574_1_2.Findings",
+      "proposition": "CaLaw.Semantics.CcJuryIndictmentPreferralMeaning.CC_574_1_2.reference x",
+      "target": "CaLaw.Semantics.CcJuryIndictmentPreferralMeaning.CC_574_1_2.evaluate x = true",
+      "relation": "iff"
+    },
+    "variable_mapping": {
+      "p1": "x.p1 = true"
+    },
+    "domain": {},
+    "assumptions": [],
+    "adapter_id": null,
+    "adapter": null,
+    "native_theorem": "CaLaw.Semantics.CcJuryIndictmentPreferralMeaning.CC_574_1_2.correct",
+    "route": "C",
+    "dependencies": [],
+    "expected_scope": "Criminal Code 574(1.2) (CC-574-1.2). Declared findings for power before overrides. Test: p1."
+  },
+  {
+    "protocol": "semantica-binding/1",
+    "semantic_id": "calaw-cc-574-2-gate",
+    "project_id": "lean-canadian-law",
+    "project_revision": "calaw-semantics-v2",
+    "lean_module": "CaLaw.Semantics.CcJuryIndictmentPreferralMeaning",
+    "declaration": "CaLaw.Semantics.CcJuryIndictmentPreferralMeaning.CC_574_2.evaluate",
+    "sources": [
+      {
+        "source_id": "laws-lois-xml:C-46:574(2)",
+        "revision": "855cdfc",
+        "sha256": "032dc180cab66cb0927e8b4ecbba3554a592b418f6036ee1564a82bed305bd91",
+        "language": "en"
+      },
+      {
+        "source_id": "laws-lois-xml:C-46:574(2)",
+        "revision": "855cdfc",
+        "sha256": "0b2d5ddfeee8afcea6735c51394d7fb21acc86ef454dc8bc1fec45a807289711",
+        "language": "fr"
+      }
+    ],
+    "interpretation_bundle_id": "interp-cc-574-2-gate-v1",
+    "reference_representation": {
+      "binder": "x : CaLaw.Semantics.CcJuryIndictmentPreferralMeaning.CC_574_2.Findings",
+      "proposition": "CaLaw.Semantics.CcJuryIndictmentPreferralMeaning.CC_574_2.reference x",
+      "target": "CaLaw.Semantics.CcJuryIndictmentPreferralMeaning.CC_574_2.evaluate x = true",
+      "relation": "iff"
+    },
+    "variable_mapping": {
+      "p1": "x.p1 = true",
+      "p2": "x.p2 = true"
+    },
+    "domain": {},
+    "assumptions": [],
+    "adapter_id": null,
+    "adapter": null,
+    "native_theorem": "CaLaw.Semantics.CcJuryIndictmentPreferralMeaning.CC_574_2.correct",
+    "route": "C",
+    "dependencies": [],
+    "expected_scope": "Criminal Code 574(2) (CC-574-2). Declared findings for permission before overrides. Test: p1&p2."
+  },
+  {
+    "protocol": "semantica-binding/1",
+    "semantic_id": "calaw-cc-574-2-other-province-gate",
+    "project_id": "lean-canadian-law",
+    "project_revision": "calaw-semantics-v2",
+    "lean_module": "CaLaw.Semantics.CcJuryIndictmentPreferralMeaning",
+    "declaration": "CaLaw.Semantics.CcJuryIndictmentPreferralMeaning.CC_574_2_OTHER_PROVINCE.evaluate",
+    "sources": [
+      {
+        "source_id": "laws-lois-xml:C-46:574(2)",
+        "revision": "855cdfc",
+        "sha256": "032dc180cab66cb0927e8b4ecbba3554a592b418f6036ee1564a82bed305bd91",
+        "language": "en"
+      },
+      {
+        "source_id": "laws-lois-xml:C-46:574(2)",
+        "revision": "855cdfc",
+        "sha256": "0b2d5ddfeee8afcea6735c51394d7fb21acc86ef454dc8bc1fec45a807289711",
+        "language": "fr"
+      }
+    ],
+    "interpretation_bundle_id": "interp-cc-574-2-other-province-gate-v1",
+    "reference_representation": {
+      "binder": "x : CaLaw.Semantics.CcJuryIndictmentPreferralMeaning.CC_574_2_OTHER_PROVINCE.Findings",
+      "proposition": "CaLaw.Semantics.CcJuryIndictmentPreferralMeaning.CC_574_2_OTHER_PROVINCE.reference x",
+      "target": "CaLaw.Semantics.CcJuryIndictmentPreferralMeaning.CC_574_2_OTHER_PROVINCE.evaluate x = true",
+      "relation": "iff"
+    },
+    "variable_mapping": {
+      "p1": "x.p1 = true",
+      "p2": "x.p2 = true"
+    },
+    "domain": {},
+    "assumptions": [],
+    "adapter_id": null,
+    "adapter": null,
+    "native_theorem": "CaLaw.Semantics.CcJuryIndictmentPreferralMeaning.CC_574_2_OTHER_PROVINCE.correct",
+    "route": "C",
+    "dependencies": [],
+    "expected_scope": "Criminal Code 574(2) (CC-574-2-OTHER-PROVINCE). Declared findings for applicationGate before overrides. Test: p1&p2."
+  },
+  {
+    "protocol": "semantica-binding/1",
+    "semantic_id": "calaw-cc-574-3-gate",
+    "project_id": "lean-canadian-law",
+    "project_revision": "calaw-semantics-v2",
+    "lean_module": "CaLaw.Semantics.CcJuryIndictmentPreferralMeaning",
+    "declaration": "CaLaw.Semantics.CcJuryIndictmentPreferralMeaning.CC_574_3.evaluate",
+    "sources": [
+      {
+        "source_id": "laws-lois-xml:C-46:574(3)",
+        "revision": "855cdfc",
+        "sha256": "b12762ea090b7fa12eb065ccbaa14efa88f7c3df6b0ea00c1cd2176f4442d7ca",
+        "language": "en"
+      },
+      {
+        "source_id": "laws-lois-xml:C-46:574(3)",
+        "revision": "855cdfc",
+        "sha256": "5c7c361541400fe10ff79e61de4aa45a8808c112374ed3e7f53b237a814ab377",
+        "language": "fr"
+      }
+    ],
+    "interpretation_bundle_id": "interp-cc-574-3-gate-v1",
+    "reference_representation": {
+      "binder": "x : CaLaw.Semantics.CcJuryIndictmentPreferralMeaning.CC_574_3.Findings",
+      "proposition": "CaLaw.Semantics.CcJuryIndictmentPreferralMeaning.CC_574_3.reference x",
+      "target": "CaLaw.Semantics.CcJuryIndictmentPreferralMeaning.CC_574_3.evaluate x = true",
+      "relation": "iff"
+    },
+    "variable_mapping": {
+      "p1": "x.p1 = true",
+      "p2": "x.p2 = true"
+    },
+    "domain": {},
+    "assumptions": [],
+    "adapter_id": null,
+    "adapter": null,
+    "native_theorem": "CaLaw.Semantics.CcJuryIndictmentPreferralMeaning.CC_574_3.correct",
+    "route": "C",
+    "dependencies": [],
+    "expected_scope": "Criminal Code 574(3) (CC-574-3). Declared findings for prohibition before overrides. Test: p1&p2."
+  },
+  {
+    "protocol": "semantica-binding/1",
+    "semantic_id": "calaw-cc-576-1-gate",
+    "project_id": "lean-canadian-law",
+    "project_revision": "calaw-semantics-v2",
+    "lean_module": "CaLaw.Semantics.CcJuryIndictmentPreferralMeaning",
+    "declaration": "CaLaw.Semantics.CcJuryIndictmentPreferralMeaning.CC_576_1.evaluate",
+    "sources": [
+      {
+        "source_id": "laws-lois-xml:C-46:576(1)",
+        "revision": "855cdfc",
+        "sha256": "b35d3063cb9c90dbec767d990b46bb258caa1b7a7e761cf1d8bdb82b783752db",
+        "language": "en"
+      },
+      {
+        "source_id": "laws-lois-xml:C-46:576(1)",
+        "revision": "855cdfc",
+        "sha256": "cc00997119237e6e74d863872a92387eee2a68b64f79fa3cd9235594c6f1c59d",
+        "language": "fr"
+      }
+    ],
+    "interpretation_bundle_id": "interp-cc-576-1-gate-v1",
+    "reference_representation": {
+      "binder": "x : CaLaw.Semantics.CcJuryIndictmentPreferralMeaning.CC_576_1.Findings",
+      "proposition": "CaLaw.Semantics.CcJuryIndictmentPreferralMeaning.CC_576_1.reference x",
+      "target": "CaLaw.Semantics.CcJuryIndictmentPreferralMeaning.CC_576_1.evaluate x = true",
+      "relation": "iff"
+    },
+    "variable_mapping": {
+      "indictment": "x.hasIndictment = true",
+      "proposedPreferral": "x.hasProposedPreferral = true",
+      "authorizedUnderCode": "x.hasAuthorizedUnderCode = true"
+    },
+    "domain": {},
+    "assumptions": [],
+    "adapter_id": null,
+    "adapter": null,
+    "native_theorem": "CaLaw.Semantics.CcJuryIndictmentPreferralMeaning.CC_576_1.correct",
+    "route": "C",
+    "dependencies": [],
+    "expected_scope": "Criminal Code 576(1) (CC-576-1). Declared findings for prohibition before overrides. Test: indictment&proposedPreferral&authorizedUnderCode."
+  },
+  {
+    "protocol": "semantica-binding/1",
+    "semantic_id": "calaw-cc-576-2-criminal-information-gate",
+    "project_id": "lean-canadian-law",
+    "project_revision": "calaw-semantics-v2",
+    "lean_module": "CaLaw.Semantics.CcJuryIndictmentPreferralMeaning",
+    "declaration": "CaLaw.Semantics.CcJuryIndictmentPreferralMeaning.CC_576_2_CRIMINAL_INFORMATION.evaluate",
+    "sources": [
+      {
+        "source_id": "laws-lois-xml:C-46:576(2)",
+        "revision": "855cdfc",
+        "sha256": "9ac5de427283f1f57cbbe7865f6cd9f202d5f955b695e76d29d32ee26260bd4e",
+        "language": "en"
+      },
+      {
+        "source_id": "laws-lois-xml:C-46:576(2)",
+        "revision": "855cdfc",
+        "sha256": "962d32fc441deaeaedee656dca1f520c808063ef9ef7768407df985c03db50fd",
+        "language": "fr"
+      }
+    ],
+    "interpretation_bundle_id": "interp-cc-576-2-criminal-information-gate-v1",
+    "reference_representation": {
+      "binder": "x : CaLaw.Semantics.CcJuryIndictmentPreferralMeaning.CC_576_2_CRIMINAL_INFORMATION.Findings",
+      "proposition": "CaLaw.Semantics.CcJuryIndictmentPreferralMeaning.CC_576_2_CRIMINAL_INFORMATION.reference x",
+      "target": "CaLaw.Semantics.CcJuryIndictmentPreferralMeaning.CC_576_2_CRIMINAL_INFORMATION.evaluate x = true",
+      "relation": "iff"
+    },
+    "variable_mapping": {
+      "historicalCriminalInformation": "x.hasHistoricalCriminalInformation = true",
+      "laying": "x.hasLaying = true",
+      "granting": "x.hasGranting = true"
+    },
+    "domain": {},
+    "assumptions": [],
+    "adapter_id": null,
+    "adapter": null,
+    "native_theorem": "CaLaw.Semantics.CcJuryIndictmentPreferralMeaning.CC_576_2_CRIMINAL_INFORMATION.correct",
+    "route": "C",
+    "dependencies": [],
+    "expected_scope": "Criminal Code 576(2) (CC-576-2-CRIMINAL-INFORMATION). Declared findings for prohibition before overrides. Test: historicalCriminalInformation&(laying|granting)."
+  },
+  {
+    "protocol": "semantica-binding/1",
+    "semantic_id": "calaw-cc-576-2-grand-jury-gate",
+    "project_id": "lean-canadian-law",
+    "project_revision": "calaw-semantics-v2",
+    "lean_module": "CaLaw.Semantics.CcJuryIndictmentPreferralMeaning",
+    "declaration": "CaLaw.Semantics.CcJuryIndictmentPreferralMeaning.CC_576_2_GRAND_JURY.evaluate",
+    "sources": [
+      {
+        "source_id": "laws-lois-xml:C-46:576(2)",
+        "revision": "855cdfc",
+        "sha256": "9ac5de427283f1f57cbbe7865f6cd9f202d5f955b695e76d29d32ee26260bd4e",
+        "language": "en"
+      },
+      {
+        "source_id": "laws-lois-xml:C-46:576(2)",
+        "revision": "855cdfc",
+        "sha256": "962d32fc441deaeaedee656dca1f520c808063ef9ef7768407df985c03db50fd",
+        "language": "fr"
+      }
+    ],
+    "interpretation_bundle_id": "interp-cc-576-2-grand-jury-gate-v1",
+    "reference_representation": {
+      "binder": "x : CaLaw.Semantics.CcJuryIndictmentPreferralMeaning.CC_576_2_GRAND_JURY.Findings",
+      "proposition": "CaLaw.Semantics.CcJuryIndictmentPreferralMeaning.CC_576_2_GRAND_JURY.reference x",
+      "target": "CaLaw.Semantics.CcJuryIndictmentPreferralMeaning.CC_576_2_GRAND_JURY.evaluate x = true",
+      "relation": "iff"
+    },
+    "variable_mapping": {
+      "billOfIndictment": "x.hasBillOfIndictment = true",
+      "preferralBeforeGrandJury": "x.hasPreferralBeforeGrandJury = true"
+    },
+    "domain": {},
+    "assumptions": [],
+    "adapter_id": null,
+    "adapter": null,
+    "native_theorem": "CaLaw.Semantics.CcJuryIndictmentPreferralMeaning.CC_576_2_GRAND_JURY.correct",
+    "route": "C",
+    "dependencies": [],
+    "expected_scope": "Criminal Code 576(2) (CC-576-2-GRAND-JURY). Declared findings for prohibition before overrides. Test: billOfIndictment&preferralBeforeGrandJury."
+  },
+  {
+    "protocol": "semantica-binding/1",
+    "semantic_id": "calaw-cc-576-3-gate",
+    "project_id": "lean-canadian-law",
+    "project_revision": "calaw-semantics-v2",
+    "lean_module": "CaLaw.Semantics.CcJuryIndictmentPreferralMeaning",
+    "declaration": "CaLaw.Semantics.CcJuryIndictmentPreferralMeaning.CC_576_3.evaluate",
+    "sources": [
+      {
+        "source_id": "laws-lois-xml:C-46:576(3)",
+        "revision": "855cdfc",
+        "sha256": "8a6eee1d1b65aeea17719bef65a27378c5c75544a351c3aac09b1716dac18f42",
+        "language": "en"
+      },
+      {
+        "source_id": "laws-lois-xml:C-46:576(3)",
+        "revision": "855cdfc",
+        "sha256": "ecfafe9d17b724ab6b8945ab7a1614501a5ca62dffb9298869d137c3fb4e2167",
+        "language": "fr"
+      }
+    ],
+    "interpretation_bundle_id": "interp-cc-576-3-gate-v1",
+    "reference_representation": {
+      "binder": "x : CaLaw.Semantics.CcJuryIndictmentPreferralMeaning.CC_576_3.Findings",
+      "proposition": "CaLaw.Semantics.CcJuryIndictmentPreferralMeaning.CC_576_3.reference x",
+      "target": "CaLaw.Semantics.CcJuryIndictmentPreferralMeaning.CC_576_3.evaluate x = true",
+      "relation": "iff"
+    },
+    "variable_mapping": {
+      "trialOnCoronersInquisition": "x.hasTrialOnCoronersInquisition = true"
+    },
+    "domain": {},
+    "assumptions": [],
+    "adapter_id": null,
+    "adapter": null,
+    "native_theorem": "CaLaw.Semantics.CcJuryIndictmentPreferralMeaning.CC_576_3.correct",
+    "route": "C",
+    "dependencies": [],
+    "expected_scope": "Criminal Code 576(3) (CC-576-3). Declared findings for prohibition before overrides. Test: trialOnCoronersInquisition."
+  },
+  {
+    "protocol": "semantica-binding/1",
+    "semantic_id": "calaw-cc-577-gate",
+    "project_id": "lean-canadian-law",
+    "project_revision": "calaw-semantics-v2",
+    "lean_module": "CaLaw.Semantics.CcJuryIndictmentPreferralMeaning",
+    "declaration": "CaLaw.Semantics.CcJuryIndictmentPreferralMeaning.CC_577.evaluate",
+    "sources": [
+      {
+        "source_id": "laws-lois-xml:C-46:577",
+        "revision": "855cdfc",
+        "sha256": "6dd7eba4985ed148316d359331f4c4e8c6a4667f68d8b3892fc0a0fee4d2b97b",
+        "language": "en"
+      },
+      {
+        "source_id": "laws-lois-xml:C-46:577",
+        "revision": "855cdfc",
+        "sha256": "4d3de58437db71773266d102f3e315a1a690dea8228e478b50f75b5bc48e6291",
+        "language": "fr"
+      }
+    ],
+    "interpretation_bundle_id": "interp-cc-577-gate-v1",
+    "reference_representation": {
+      "binder": "x : CaLaw.Semantics.CcJuryIndictmentPreferralMeaning.CC_577.Findings",
+      "proposition": "CaLaw.Semantics.CcJuryIndictmentPreferralMeaning.CC_577.reference x",
+      "target": "CaLaw.Semantics.CcJuryIndictmentPreferralMeaning.CC_577.evaluate x = true",
+      "relation": "iff"
+    },
+    "variable_mapping": {
+      "p1": "x.p1 = true"
+    },
+    "domain": {},
+    "assumptions": [],
+    "adapter_id": null,
+    "adapter": null,
+    "native_theorem": "CaLaw.Semantics.CcJuryIndictmentPreferralMeaning.CC_577.correct",
+    "route": "C",
+    "dependencies": [],
+    "expected_scope": "Criminal Code 577 (CC-577). Declared findings for power before overrides. Test: p1."
+  },
+  {
+    "protocol": "semantica-binding/1",
+    "semantic_id": "calaw-cc-577-a-gate",
+    "project_id": "lean-canadian-law",
+    "project_revision": "calaw-semantics-v2",
+    "lean_module": "CaLaw.Semantics.CcJuryIndictmentPreferralMeaning",
+    "declaration": "CaLaw.Semantics.CcJuryIndictmentPreferralMeaning.CC_577_a.evaluate",
+    "sources": [
+      {
+        "source_id": "laws-lois-xml:C-46:577",
+        "revision": "855cdfc",
+        "sha256": "6dd7eba4985ed148316d359331f4c4e8c6a4667f68d8b3892fc0a0fee4d2b97b",
+        "language": "en"
+      },
+      {
+        "source_id": "laws-lois-xml:C-46:577",
+        "revision": "855cdfc",
+        "sha256": "4d3de58437db71773266d102f3e315a1a690dea8228e478b50f75b5bc48e6291",
+        "language": "fr"
+      }
+    ],
+    "interpretation_bundle_id": "interp-cc-577-a-gate-v1",
+    "reference_representation": {
+      "binder": "x : CaLaw.Semantics.CcJuryIndictmentPreferralMeaning.CC_577_a.Findings",
+      "proposition": "CaLaw.Semantics.CcJuryIndictmentPreferralMeaning.CC_577_a.reference x",
+      "target": "CaLaw.Semantics.CcJuryIndictmentPreferralMeaning.CC_577_a.evaluate x = true",
+      "relation": "iff"
+    },
+    "variable_mapping": {
+      "p1": "x.p1 = true"
+    },
+    "domain": {},
+    "assumptions": [],
+    "adapter_id": null,
+    "adapter": null,
+    "native_theorem": "CaLaw.Semantics.CcJuryIndictmentPreferralMeaning.CC_577_a.correct",
+    "route": "C",
+    "dependencies": [],
+    "expected_scope": "Criminal Code 577(a) (CC-577-a). Declared findings for applicationGate before overrides. Test: p1."
+  },
+  {
+    "protocol": "semantica-binding/1",
+    "semantic_id": "calaw-cc-577-b-gate",
+    "project_id": "lean-canadian-law",
+    "project_revision": "calaw-semantics-v2",
+    "lean_module": "CaLaw.Semantics.CcJuryIndictmentPreferralMeaning",
+    "declaration": "CaLaw.Semantics.CcJuryIndictmentPreferralMeaning.CC_577_b.evaluate",
+    "sources": [
+      {
+        "source_id": "laws-lois-xml:C-46:577",
+        "revision": "855cdfc",
+        "sha256": "6dd7eba4985ed148316d359331f4c4e8c6a4667f68d8b3892fc0a0fee4d2b97b",
+        "language": "en"
+      },
+      {
+        "source_id": "laws-lois-xml:C-46:577",
+        "revision": "855cdfc",
+        "sha256": "4d3de58437db71773266d102f3e315a1a690dea8228e478b50f75b5bc48e6291",
+        "language": "fr"
+      }
+    ],
+    "interpretation_bundle_id": "interp-cc-577-b-gate-v1",
+    "reference_representation": {
+      "binder": "x : CaLaw.Semantics.CcJuryIndictmentPreferralMeaning.CC_577_b.Findings",
+      "proposition": "CaLaw.Semantics.CcJuryIndictmentPreferralMeaning.CC_577_b.reference x",
+      "target": "CaLaw.Semantics.CcJuryIndictmentPreferralMeaning.CC_577_b.evaluate x = true",
+      "relation": "iff"
+    },
+    "variable_mapping": {
+      "p1": "x.p1 = true"
+    },
+    "domain": {},
+    "assumptions": [],
+    "adapter_id": null,
+    "adapter": null,
+    "native_theorem": "CaLaw.Semantics.CcJuryIndictmentPreferralMeaning.CC_577_b.correct",
+    "route": "C",
+    "dependencies": [],
+    "expected_scope": "Criminal Code 577(b) (CC-577-b). Declared findings for applicationGate before overrides. Test: p1."
+  },
+  {
+    "protocol": "semantica-binding/1",
+    "semantic_id": "calaw-cc-578-1-gate",
+    "project_id": "lean-canadian-law",
+    "project_revision": "calaw-semantics-v2",
+    "lean_module": "CaLaw.Semantics.CcJuryIndictmentPreferralMeaning",
+    "declaration": "CaLaw.Semantics.CcJuryIndictmentPreferralMeaning.CC_578_1.evaluate",
+    "sources": [
+      {
+        "source_id": "laws-lois-xml:C-46:578(1)",
+        "revision": "855cdfc",
+        "sha256": "c1a9907699e60050d1fe286e7c7ca1268f57a8f9fe15f29d65a8ae0535f8609e",
+        "language": "en"
+      },
+      {
+        "source_id": "laws-lois-xml:C-46:578(1)",
+        "revision": "855cdfc",
+        "sha256": "18a38981474a0b51f9662eddc3e24a21ccb9578ddef69012069b0837eab3daf4",
+        "language": "fr"
+      }
+    ],
+    "interpretation_bundle_id": "interp-cc-578-1-gate-v1",
+    "reference_representation": {
+      "binder": "x : CaLaw.Semantics.CcJuryIndictmentPreferralMeaning.CC_578_1.Findings",
+      "proposition": "CaLaw.Semantics.CcJuryIndictmentPreferralMeaning.CC_578_1.reference x",
+      "target": "CaLaw.Semantics.CcJuryIndictmentPreferralMeaning.CC_578_1.evaluate x = true",
+      "relation": "iff"
+    },
+    "variable_mapping": {
+      "p1": "x.p1 = true",
+      "p2": "x.p2 = true"
+    },
+    "domain": {},
+    "assumptions": [],
+    "adapter_id": null,
+    "adapter": null,
+    "native_theorem": "CaLaw.Semantics.CcJuryIndictmentPreferralMeaning.CC_578_1.correct",
+    "route": "C",
+    "dependencies": [],
+    "expected_scope": "Criminal Code 578(1) (CC-578-1). Declared findings for power before overrides. Test: p1&p2."
+  },
+  {
+    "protocol": "semantica-binding/1",
+    "semantic_id": "calaw-cc-578-1-a-gate",
+    "project_id": "lean-canadian-law",
+    "project_revision": "calaw-semantics-v2",
+    "lean_module": "CaLaw.Semantics.CcJuryIndictmentPreferralMeaning",
+    "declaration": "CaLaw.Semantics.CcJuryIndictmentPreferralMeaning.CC_578_1_a.evaluate",
+    "sources": [
+      {
+        "source_id": "laws-lois-xml:C-46:578(1)",
+        "revision": "855cdfc",
+        "sha256": "c1a9907699e60050d1fe286e7c7ca1268f57a8f9fe15f29d65a8ae0535f8609e",
+        "language": "en"
+      },
+      {
+        "source_id": "laws-lois-xml:C-46:578(1)",
+        "revision": "855cdfc",
+        "sha256": "18a38981474a0b51f9662eddc3e24a21ccb9578ddef69012069b0837eab3daf4",
+        "language": "fr"
+      }
+    ],
+    "interpretation_bundle_id": "interp-cc-578-1-a-gate-v1",
+    "reference_representation": {
+      "binder": "x : CaLaw.Semantics.CcJuryIndictmentPreferralMeaning.CC_578_1_a.Findings",
+      "proposition": "CaLaw.Semantics.CcJuryIndictmentPreferralMeaning.CC_578_1_a.reference x",
+      "target": "CaLaw.Semantics.CcJuryIndictmentPreferralMeaning.CC_578_1_a.evaluate x = true",
+      "relation": "iff"
+    },
+    "variable_mapping": {
+      "p1": "x.p1 = true",
+      "p2": "x.p2 = true"
+    },
+    "domain": {},
+    "assumptions": [],
+    "adapter_id": null,
+    "adapter": null,
+    "native_theorem": "CaLaw.Semantics.CcJuryIndictmentPreferralMeaning.CC_578_1_a.correct",
+    "route": "C",
+    "dependencies": [],
+    "expected_scope": "Criminal Code 578(1)(a) (CC-578-1-a). Declared findings for power before overrides. Test: p1&p2."
+  },
+  {
+    "protocol": "semantica-binding/1",
+    "semantic_id": "calaw-cc-578-1-b-gate",
+    "project_id": "lean-canadian-law",
+    "project_revision": "calaw-semantics-v2",
+    "lean_module": "CaLaw.Semantics.CcJuryIndictmentPreferralMeaning",
+    "declaration": "CaLaw.Semantics.CcJuryIndictmentPreferralMeaning.CC_578_1_b.evaluate",
+    "sources": [
+      {
+        "source_id": "laws-lois-xml:C-46:578(1)",
+        "revision": "855cdfc",
+        "sha256": "c1a9907699e60050d1fe286e7c7ca1268f57a8f9fe15f29d65a8ae0535f8609e",
+        "language": "en"
+      },
+      {
+        "source_id": "laws-lois-xml:C-46:578(1)",
+        "revision": "855cdfc",
+        "sha256": "18a38981474a0b51f9662eddc3e24a21ccb9578ddef69012069b0837eab3daf4",
+        "language": "fr"
+      }
+    ],
+    "interpretation_bundle_id": "interp-cc-578-1-b-gate-v1",
+    "reference_representation": {
+      "binder": "x : CaLaw.Semantics.CcJuryIndictmentPreferralMeaning.CC_578_1_b.Findings",
+      "proposition": "CaLaw.Semantics.CcJuryIndictmentPreferralMeaning.CC_578_1_b.reference x",
+      "target": "CaLaw.Semantics.CcJuryIndictmentPreferralMeaning.CC_578_1_b.evaluate x = true",
+      "relation": "iff"
+    },
+    "variable_mapping": {
+      "p1": "x.p1 = true",
+      "p2": "x.p2 = true"
+    },
+    "domain": {},
+    "assumptions": [],
+    "adapter_id": null,
+    "adapter": null,
+    "native_theorem": "CaLaw.Semantics.CcJuryIndictmentPreferralMeaning.CC_578_1_b.correct",
+    "route": "C",
+    "dependencies": [],
+    "expected_scope": "Criminal Code 578(1)(b) (CC-578-1-b). Declared findings for power before overrides. Test: p1&p2."
+  },
+  {
+    "protocol": "semantica-binding/1",
+    "semantic_id": "calaw-cc-578-2-gate",
+    "project_id": "lean-canadian-law",
+    "project_revision": "calaw-semantics-v2",
+    "lean_module": "CaLaw.Semantics.CcJuryIndictmentPreferralMeaning",
+    "declaration": "CaLaw.Semantics.CcJuryIndictmentPreferralMeaning.CC_578_2.evaluate",
+    "sources": [
+      {
+        "source_id": "laws-lois-xml:C-46:578(2)",
+        "revision": "855cdfc",
+        "sha256": "0c6d42a11d00e78f5b05f782cda14e90c3181d7bbbfc992e489b3f293333435a",
+        "language": "en"
+      },
+      {
+        "source_id": "laws-lois-xml:C-46:578(2)",
+        "revision": "855cdfc",
+        "sha256": "cfba1011327e88a4ec420032e20de7cf982a389d631cbf07247ffc252e1788b4",
+        "language": "fr"
+      }
+    ],
+    "interpretation_bundle_id": "interp-cc-578-2-gate-v1",
+    "reference_representation": {
+      "binder": "x : CaLaw.Semantics.CcJuryIndictmentPreferralMeaning.CC_578_2.Findings",
+      "proposition": "CaLaw.Semantics.CcJuryIndictmentPreferralMeaning.CC_578_2.reference x",
+      "target": "CaLaw.Semantics.CcJuryIndictmentPreferralMeaning.CC_578_2.evaluate x = true",
+      "relation": "iff"
+    },
+    "variable_mapping": {
+      "p1": "x.p1 = true"
+    },
+    "domain": {},
+    "assumptions": [],
+    "adapter_id": null,
+    "adapter": null,
+    "native_theorem": "CaLaw.Semantics.CcJuryIndictmentPreferralMeaning.CC_578_2.correct",
+    "route": "C",
+    "dependencies": [],
+    "expected_scope": "Criminal Code 578(2) (CC-578-2). Declared findings for applicationGate before overrides. Test: p1."
+  },
+  {
+    "protocol": "semantica-binding/1",
+    "semantic_id": "calaw-cc-579-1-gate",
+    "project_id": "lean-canadian-law",
+    "project_revision": "calaw-semantics-v2",
+    "lean_module": "CaLaw.Semantics.CcJuryIndictmentPreferralMeaning",
+    "declaration": "CaLaw.Semantics.CcJuryIndictmentPreferralMeaning.CC_579_1.evaluate",
+    "sources": [
+      {
+        "source_id": "laws-lois-xml:C-46:579(1)",
+        "revision": "855cdfc",
+        "sha256": "35ac8ba30feb3c0964a6f06b1f60a315b203b580c2f9ee89e73111e250714b69",
+        "language": "en"
+      },
+      {
+        "source_id": "laws-lois-xml:C-46:579(1)",
+        "revision": "855cdfc",
+        "sha256": "13eb614ef6ee2e7f068f9729d5da28852ffd37bcac5c1b9682c11f1b979ef415",
+        "language": "fr"
+      }
+    ],
+    "interpretation_bundle_id": "interp-cc-579-1-gate-v1",
+    "reference_representation": {
+      "binder": "x : CaLaw.Semantics.CcJuryIndictmentPreferralMeaning.CC_579_1.Findings",
+      "proposition": "CaLaw.Semantics.CcJuryIndictmentPreferralMeaning.CC_579_1.reference x",
+      "target": "CaLaw.Semantics.CcJuryIndictmentPreferralMeaning.CC_579_1.evaluate x = true",
+      "relation": "iff"
+    },
+    "variable_mapping": {
+      "p1": "x.p1 = true"
+    },
+    "domain": {},
+    "assumptions": [],
+    "adapter_id": null,
+    "adapter": null,
+    "native_theorem": "CaLaw.Semantics.CcJuryIndictmentPreferralMeaning.CC_579_1.correct",
+    "route": "C",
+    "dependencies": [],
+    "expected_scope": "Criminal Code 579(1) (CC-579-1). Declared findings for power before overrides. Test: p1."
+  },
+  {
+    "protocol": "semantica-binding/1",
+    "semantic_id": "calaw-cc-579-1-entry-gate",
+    "project_id": "lean-canadian-law",
+    "project_revision": "calaw-semantics-v2",
+    "lean_module": "CaLaw.Semantics.CcJuryIndictmentPreferralMeaning",
+    "declaration": "CaLaw.Semantics.CcJuryIndictmentPreferralMeaning.CC_579_1_ENTRY.evaluate",
+    "sources": [
+      {
+        "source_id": "laws-lois-xml:C-46:579(1)",
+        "revision": "855cdfc",
+        "sha256": "35ac8ba30feb3c0964a6f06b1f60a315b203b580c2f9ee89e73111e250714b69",
+        "language": "en"
+      },
+      {
+        "source_id": "laws-lois-xml:C-46:579(1)",
+        "revision": "855cdfc",
+        "sha256": "13eb614ef6ee2e7f068f9729d5da28852ffd37bcac5c1b9682c11f1b979ef415",
+        "language": "fr"
+      }
+    ],
+    "interpretation_bundle_id": "interp-cc-579-1-entry-gate-v1",
+    "reference_representation": {
+      "binder": "x : CaLaw.Semantics.CcJuryIndictmentPreferralMeaning.CC_579_1_ENTRY.Findings",
+      "proposition": "CaLaw.Semantics.CcJuryIndictmentPreferralMeaning.CC_579_1_ENTRY.reference x",
+      "target": "CaLaw.Semantics.CcJuryIndictmentPreferralMeaning.CC_579_1_ENTRY.evaluate x = true",
+      "relation": "iff"
+    },
+    "variable_mapping": {
+      "p1": "x.p1 = true"
+    },
+    "domain": {},
+    "assumptions": [],
+    "adapter_id": null,
+    "adapter": null,
+    "native_theorem": "CaLaw.Semantics.CcJuryIndictmentPreferralMeaning.CC_579_1_ENTRY.correct",
+    "route": "C",
+    "dependencies": [],
+    "expected_scope": "Criminal Code 579(1) (CC-579-1-ENTRY). Declared findings for duty before overrides. Test: p1."
+  },
+  {
+    "protocol": "semantica-binding/1",
+    "semantic_id": "calaw-cc-579-1-effect-gate",
+    "project_id": "lean-canadian-law",
+    "project_revision": "calaw-semantics-v2",
+    "lean_module": "CaLaw.Semantics.CcJuryIndictmentPreferralMeaning",
+    "declaration": "CaLaw.Semantics.CcJuryIndictmentPreferralMeaning.CC_579_1_EFFECT.evaluate",
+    "sources": [
+      {
+        "source_id": "laws-lois-xml:C-46:579(1)",
+        "revision": "855cdfc",
+        "sha256": "35ac8ba30feb3c0964a6f06b1f60a315b203b580c2f9ee89e73111e250714b69",
+        "language": "en"
+      },
+      {
+        "source_id": "laws-lois-xml:C-46:579(1)",
+        "revision": "855cdfc",
+        "sha256": "13eb614ef6ee2e7f068f9729d5da28852ffd37bcac5c1b9682c11f1b979ef415",
+        "language": "fr"
+      }
+    ],
+    "interpretation_bundle_id": "interp-cc-579-1-effect-gate-v1",
+    "reference_representation": {
+      "binder": "x : CaLaw.Semantics.CcJuryIndictmentPreferralMeaning.CC_579_1_EFFECT.Findings",
+      "proposition": "CaLaw.Semantics.CcJuryIndictmentPreferralMeaning.CC_579_1_EFFECT.reference x",
+      "target": "CaLaw.Semantics.CcJuryIndictmentPreferralMeaning.CC_579_1_EFFECT.evaluate x = true",
+      "relation": "iff"
+    },
+    "variable_mapping": {
+      "p1": "x.p1 = true"
+    },
+    "domain": {},
+    "assumptions": [],
+    "adapter_id": null,
+    "adapter": null,
+    "native_theorem": "CaLaw.Semantics.CcJuryIndictmentPreferralMeaning.CC_579_1_EFFECT.correct",
+    "route": "C",
+    "dependencies": [],
+    "expected_scope": "Criminal Code 579(1) (CC-579-1-EFFECT). Declared findings for applicationGate before overrides. Test: p1."
+  },
+  {
+    "protocol": "semantica-binding/1",
+    "semantic_id": "calaw-cc-579-2-gate",
+    "project_id": "lean-canadian-law",
+    "project_revision": "calaw-semantics-v2",
+    "lean_module": "CaLaw.Semantics.CcJuryIndictmentPreferralMeaning",
+    "declaration": "CaLaw.Semantics.CcJuryIndictmentPreferralMeaning.CC_579_2.evaluate",
+    "sources": [
+      {
+        "source_id": "laws-lois-xml:C-46:579(2)",
+        "revision": "855cdfc",
+        "sha256": "0445c6dadd7fcdc16cb81a94172c346fbedc19f0c57ff91b2a083456fb52515c",
+        "language": "en"
+      },
+      {
+        "source_id": "laws-lois-xml:C-46:579(2)",
+        "revision": "855cdfc",
+        "sha256": "d4c04fbfe6f0f1ffcb30997981c419a87a5e331971954f94c17dcdf41668e97e",
+        "language": "fr"
+      }
+    ],
+    "interpretation_bundle_id": "interp-cc-579-2-gate-v1",
+    "reference_representation": {
+      "binder": "x : CaLaw.Semantics.CcJuryIndictmentPreferralMeaning.CC_579_2.Findings",
+      "proposition": "CaLaw.Semantics.CcJuryIndictmentPreferralMeaning.CC_579_2.reference x",
+      "target": "CaLaw.Semantics.CcJuryIndictmentPreferralMeaning.CC_579_2.evaluate x = true",
+      "relation": "iff"
+    },
+    "variable_mapping": {
+      "p1": "x.p1 = true",
+      "p2": "x.p2 = true"
+    },
+    "domain": {},
+    "assumptions": [],
+    "adapter_id": null,
+    "adapter": null,
+    "native_theorem": "CaLaw.Semantics.CcJuryIndictmentPreferralMeaning.CC_579_2.correct",
+    "route": "C",
+    "dependencies": [],
+    "expected_scope": "Criminal Code 579(2) (CC-579-2). Declared findings for permission before overrides. Test: p1&p2."
+  },
+  {
+    "protocol": "semantica-binding/1",
+    "semantic_id": "calaw-cc-579-2-late-notice-gate",
+    "project_id": "lean-canadian-law",
+    "project_revision": "calaw-semantics-v2",
+    "lean_module": "CaLaw.Semantics.CcJuryIndictmentPreferralMeaning",
+    "declaration": "CaLaw.Semantics.CcJuryIndictmentPreferralMeaning.CC_579_2_LATE_NOTICE.evaluate",
+    "sources": [
+      {
+        "source_id": "laws-lois-xml:C-46:579(2)",
+        "revision": "855cdfc",
+        "sha256": "0445c6dadd7fcdc16cb81a94172c346fbedc19f0c57ff91b2a083456fb52515c",
+        "language": "en"
+      },
+      {
+        "source_id": "laws-lois-xml:C-46:579(2)",
+        "revision": "855cdfc",
+        "sha256": "d4c04fbfe6f0f1ffcb30997981c419a87a5e331971954f94c17dcdf41668e97e",
+        "language": "fr"
+      }
+    ],
+    "interpretation_bundle_id": "interp-cc-579-2-late-notice-gate-v1",
+    "reference_representation": {
+      "binder": "x : CaLaw.Semantics.CcJuryIndictmentPreferralMeaning.CC_579_2_LATE_NOTICE.Findings",
+      "proposition": "CaLaw.Semantics.CcJuryIndictmentPreferralMeaning.CC_579_2_LATE_NOTICE.reference x",
+      "target": "CaLaw.Semantics.CcJuryIndictmentPreferralMeaning.CC_579_2_LATE_NOTICE.evaluate x = true",
+      "relation": "iff"
+    },
+    "variable_mapping": {
+      "p1": "x.p1 = true",
+      "p2": "x.p2 = true"
+    },
+    "domain": {},
+    "assumptions": [],
+    "adapter_id": null,
+    "adapter": null,
+    "native_theorem": "CaLaw.Semantics.CcJuryIndictmentPreferralMeaning.CC_579_2_LATE_NOTICE.correct",
+    "route": "C",
+    "dependencies": [],
+    "expected_scope": "Criminal Code 579(2) (CC-579-2-LATE-NOTICE). Declared findings for applicationGate before overrides. Test: p1&p2."
+  },
+  {
+    "protocol": "semantica-binding/1",
+    "semantic_id": "calaw-cc-579.001-1-gate",
+    "project_id": "lean-canadian-law",
+    "project_revision": "calaw-semantics-v2",
+    "lean_module": "CaLaw.Semantics.CcJuryIndictmentPreferralMeaning",
+    "declaration": "CaLaw.Semantics.CcJuryIndictmentPreferralMeaning.CC_579_001_1.evaluate",
+    "sources": [
+      {
+        "source_id": "laws-lois-xml:C-46:579.001(1)",
+        "revision": "855cdfc",
+        "sha256": "1ff570cd0952cc97ddc657f4196ebc9aa0f5c50251e23d0570abb3fa0c462d3c",
+        "language": "en"
+      },
+      {
+        "source_id": "laws-lois-xml:C-46:579.001(1)",
+        "revision": "855cdfc",
+        "sha256": "42779f54fa0ae454709234f662912a20f9933fd12d4b7d8db0185c74ac710386",
+        "language": "fr"
+      }
+    ],
+    "interpretation_bundle_id": "interp-cc-579.001-1-gate-v1",
+    "reference_representation": {
+      "binder": "x : CaLaw.Semantics.CcJuryIndictmentPreferralMeaning.CC_579_001_1.Findings",
+      "proposition": "CaLaw.Semantics.CcJuryIndictmentPreferralMeaning.CC_579_001_1.reference x",
+      "target": "CaLaw.Semantics.CcJuryIndictmentPreferralMeaning.CC_579_001_1.evaluate x = true",
+      "relation": "iff"
+    },
+    "variable_mapping": {
+      "p1": "x.p1 = true",
+      "p2": "x.p2 = true"
+    },
+    "domain": {},
+    "assumptions": [],
+    "adapter_id": null,
+    "adapter": null,
+    "native_theorem": "CaLaw.Semantics.CcJuryIndictmentPreferralMeaning.CC_579_001_1.correct",
+    "route": "C",
+    "dependencies": [],
+    "expected_scope": "Criminal Code 579.001(1) (CC-579.001-1). Declared findings for duty before overrides. Test: p1&p2."
+  },
+  {
+    "protocol": "semantica-binding/1",
+    "semantic_id": "calaw-cc-579.001-2-gate",
+    "project_id": "lean-canadian-law",
+    "project_revision": "calaw-semantics-v2",
+    "lean_module": "CaLaw.Semantics.CcJuryIndictmentPreferralMeaning",
+    "declaration": "CaLaw.Semantics.CcJuryIndictmentPreferralMeaning.CC_579_001_2.evaluate",
+    "sources": [
+      {
+        "source_id": "laws-lois-xml:C-46:579.001(2)",
+        "revision": "855cdfc",
+        "sha256": "b695b5860a818d7192bb3eb7e2de89cc2857ac526261ccb8e51c2ddacb511a95",
+        "language": "en"
+      },
+      {
+        "source_id": "laws-lois-xml:C-46:579.001(2)",
+        "revision": "855cdfc",
+        "sha256": "62078594760c908b91406a8116df9a37d544e3135589634dd3519ecafc977ea8",
+        "language": "fr"
+      }
+    ],
+    "interpretation_bundle_id": "interp-cc-579.001-2-gate-v1",
+    "reference_representation": {
+      "binder": "x : CaLaw.Semantics.CcJuryIndictmentPreferralMeaning.CC_579_001_2.Findings",
+      "proposition": "CaLaw.Semantics.CcJuryIndictmentPreferralMeaning.CC_579_001_2.reference x",
+      "target": "CaLaw.Semantics.CcJuryIndictmentPreferralMeaning.CC_579_001_2.evaluate x = true",
+      "relation": "iff"
+    },
+    "variable_mapping": {
+      "p1": "x.p1 = true"
+    },
+    "domain": {},
+    "assumptions": [],
+    "adapter_id": null,
+    "adapter": null,
+    "native_theorem": "CaLaw.Semantics.CcJuryIndictmentPreferralMeaning.CC_579_001_2.correct",
+    "route": "C",
+    "dependencies": [],
+    "expected_scope": "Criminal Code 579.001(2) (CC-579.001-2). Declared findings for duty before overrides. Test: p1."
+  },
+  {
+    "protocol": "semantica-binding/1",
+    "semantic_id": "calaw-cc-579.001-2-effect-gate",
+    "project_id": "lean-canadian-law",
+    "project_revision": "calaw-semantics-v2",
+    "lean_module": "CaLaw.Semantics.CcJuryIndictmentPreferralMeaning",
+    "declaration": "CaLaw.Semantics.CcJuryIndictmentPreferralMeaning.CC_579_001_2_EFFECT.evaluate",
+    "sources": [
+      {
+        "source_id": "laws-lois-xml:C-46:579.001(2)",
+        "revision": "855cdfc",
+        "sha256": "b695b5860a818d7192bb3eb7e2de89cc2857ac526261ccb8e51c2ddacb511a95",
+        "language": "en"
+      },
+      {
+        "source_id": "laws-lois-xml:C-46:579.001(2)",
+        "revision": "855cdfc",
+        "sha256": "62078594760c908b91406a8116df9a37d544e3135589634dd3519ecafc977ea8",
+        "language": "fr"
+      }
+    ],
+    "interpretation_bundle_id": "interp-cc-579.001-2-effect-gate-v1",
+    "reference_representation": {
+      "binder": "x : CaLaw.Semantics.CcJuryIndictmentPreferralMeaning.CC_579_001_2_EFFECT.Findings",
+      "proposition": "CaLaw.Semantics.CcJuryIndictmentPreferralMeaning.CC_579_001_2_EFFECT.reference x",
+      "target": "CaLaw.Semantics.CcJuryIndictmentPreferralMeaning.CC_579_001_2_EFFECT.evaluate x = true",
+      "relation": "iff"
+    },
+    "variable_mapping": {
+      "p1": "x.p1 = true"
+    },
+    "domain": {},
+    "assumptions": [],
+    "adapter_id": null,
+    "adapter": null,
+    "native_theorem": "CaLaw.Semantics.CcJuryIndictmentPreferralMeaning.CC_579_001_2_EFFECT.correct",
+    "route": "C",
+    "dependencies": [],
+    "expected_scope": "Criminal Code 579.001(2) (CC-579.001-2-EFFECT). Declared findings for applicationGate before overrides. Test: p1."
+  },
+  {
+    "protocol": "semantica-binding/1",
+    "semantic_id": "calaw-cc-579.001-3-gate",
+    "project_id": "lean-canadian-law",
+    "project_revision": "calaw-semantics-v2",
+    "lean_module": "CaLaw.Semantics.CcJuryIndictmentPreferralMeaning",
+    "declaration": "CaLaw.Semantics.CcJuryIndictmentPreferralMeaning.CC_579_001_3.evaluate",
+    "sources": [
+      {
+        "source_id": "laws-lois-xml:C-46:579.001(3)",
+        "revision": "855cdfc",
+        "sha256": "50573a0ec650bcc097dc302714e51d938f794689d56d962566f6c0bebe35ca95",
+        "language": "en"
+      },
+      {
+        "source_id": "laws-lois-xml:C-46:579.001(3)",
+        "revision": "855cdfc",
+        "sha256": "860aeef81fe816fa3e5bfd4b4f483eb1a42e31be962fae33c90a632675ffe812",
+        "language": "fr"
+      }
+    ],
+    "interpretation_bundle_id": "interp-cc-579.001-3-gate-v1",
+    "reference_representation": {
+      "binder": "x : CaLaw.Semantics.CcJuryIndictmentPreferralMeaning.CC_579_001_3.Findings",
+      "proposition": "CaLaw.Semantics.CcJuryIndictmentPreferralMeaning.CC_579_001_3.reference x",
+      "target": "CaLaw.Semantics.CcJuryIndictmentPreferralMeaning.CC_579_001_3.evaluate x = true",
+      "relation": "iff"
+    },
+    "variable_mapping": {
+      "p1": "x.p1 = true",
+      "p2": "x.p2 = true"
+    },
+    "domain": {},
+    "assumptions": [],
+    "adapter_id": null,
+    "adapter": null,
+    "native_theorem": "CaLaw.Semantics.CcJuryIndictmentPreferralMeaning.CC_579_001_3.correct",
+    "route": "C",
+    "dependencies": [],
+    "expected_scope": "Criminal Code 579.001(3) (CC-579.001-3). Declared findings for permission before overrides. Test: p1&p2."
+  },
+  {
+    "protocol": "semantica-binding/1",
+    "semantic_id": "calaw-cc-579.001-3-a-gate",
+    "project_id": "lean-canadian-law",
+    "project_revision": "calaw-semantics-v2",
+    "lean_module": "CaLaw.Semantics.CcJuryIndictmentPreferralMeaning",
+    "declaration": "CaLaw.Semantics.CcJuryIndictmentPreferralMeaning.CC_579_001_3_a.evaluate",
+    "sources": [
+      {
+        "source_id": "laws-lois-xml:C-46:579.001(3)",
+        "revision": "855cdfc",
+        "sha256": "50573a0ec650bcc097dc302714e51d938f794689d56d962566f6c0bebe35ca95",
+        "language": "en"
+      },
+      {
+        "source_id": "laws-lois-xml:C-46:579.001(3)",
+        "revision": "855cdfc",
+        "sha256": "860aeef81fe816fa3e5bfd4b4f483eb1a42e31be962fae33c90a632675ffe812",
+        "language": "fr"
+      }
+    ],
+    "interpretation_bundle_id": "interp-cc-579.001-3-a-gate-v1",
+    "reference_representation": {
+      "binder": "x : CaLaw.Semantics.CcJuryIndictmentPreferralMeaning.CC_579_001_3_a.Findings",
+      "proposition": "CaLaw.Semantics.CcJuryIndictmentPreferralMeaning.CC_579_001_3_a.reference x",
+      "target": "CaLaw.Semantics.CcJuryIndictmentPreferralMeaning.CC_579_001_3_a.evaluate x = true",
+      "relation": "iff"
+    },
+    "variable_mapping": {
+      "p1": "x.p1 = true"
+    },
+    "domain": {},
+    "assumptions": [],
+    "adapter_id": null,
+    "adapter": null,
+    "native_theorem": "CaLaw.Semantics.CcJuryIndictmentPreferralMeaning.CC_579_001_3_a.correct",
+    "route": "C",
+    "dependencies": [],
+    "expected_scope": "Criminal Code 579.001(3)(a) (CC-579.001-3-a). Declared findings for applicationGate before overrides. Test: p1."
+  },
+  {
+    "protocol": "semantica-binding/1",
+    "semantic_id": "calaw-cc-579.001-3-b-gate",
+    "project_id": "lean-canadian-law",
+    "project_revision": "calaw-semantics-v2",
+    "lean_module": "CaLaw.Semantics.CcJuryIndictmentPreferralMeaning",
+    "declaration": "CaLaw.Semantics.CcJuryIndictmentPreferralMeaning.CC_579_001_3_b.evaluate",
+    "sources": [
+      {
+        "source_id": "laws-lois-xml:C-46:579.001(3)",
+        "revision": "855cdfc",
+        "sha256": "50573a0ec650bcc097dc302714e51d938f794689d56d962566f6c0bebe35ca95",
+        "language": "en"
+      },
+      {
+        "source_id": "laws-lois-xml:C-46:579.001(3)",
+        "revision": "855cdfc",
+        "sha256": "860aeef81fe816fa3e5bfd4b4f483eb1a42e31be962fae33c90a632675ffe812",
+        "language": "fr"
+      }
+    ],
+    "interpretation_bundle_id": "interp-cc-579.001-3-b-gate-v1",
+    "reference_representation": {
+      "binder": "x : CaLaw.Semantics.CcJuryIndictmentPreferralMeaning.CC_579_001_3_b.Findings",
+      "proposition": "CaLaw.Semantics.CcJuryIndictmentPreferralMeaning.CC_579_001_3_b.reference x",
+      "target": "CaLaw.Semantics.CcJuryIndictmentPreferralMeaning.CC_579_001_3_b.evaluate x = true",
+      "relation": "iff"
+    },
+    "variable_mapping": {
+      "p1": "x.p1 = true",
+      "p2": "x.p2 = true"
+    },
+    "domain": {},
+    "assumptions": [],
+    "adapter_id": null,
+    "adapter": null,
+    "native_theorem": "CaLaw.Semantics.CcJuryIndictmentPreferralMeaning.CC_579_001_3_b.correct",
+    "route": "C",
+    "dependencies": [],
+    "expected_scope": "Criminal Code 579.001(3)(b) (CC-579.001-3-b). Declared findings for applicationGate before overrides. Test: p1&p2."
+  },
+  {
+    "protocol": "semantica-binding/1",
+    "semantic_id": "calaw-cc-579.001-4-gate",
+    "project_id": "lean-canadian-law",
+    "project_revision": "calaw-semantics-v2",
+    "lean_module": "CaLaw.Semantics.CcJuryIndictmentPreferralMeaning",
+    "declaration": "CaLaw.Semantics.CcJuryIndictmentPreferralMeaning.CC_579_001_4.evaluate",
+    "sources": [
+      {
+        "source_id": "laws-lois-xml:C-46:579.001(4)",
+        "revision": "855cdfc",
+        "sha256": "03a9c2167ead22d20bcd17c0f177158ab4f4ca87621bded6c98506ffd3084e44",
+        "language": "en"
+      },
+      {
+        "source_id": "laws-lois-xml:C-46:579.001(4)",
+        "revision": "855cdfc",
+        "sha256": "2efe4637f46d6857970201a2f20319f54f9683091eef3275b0fef7f9de201e0c",
+        "language": "fr"
+      }
+    ],
+    "interpretation_bundle_id": "interp-cc-579.001-4-gate-v1",
+    "reference_representation": {
+      "binder": "x : CaLaw.Semantics.CcJuryIndictmentPreferralMeaning.CC_579_001_4.Findings",
+      "proposition": "CaLaw.Semantics.CcJuryIndictmentPreferralMeaning.CC_579_001_4.reference x",
+      "target": "CaLaw.Semantics.CcJuryIndictmentPreferralMeaning.CC_579_001_4.evaluate x = true",
+      "relation": "iff"
+    },
+    "variable_mapping": {
+      "p1": "x.p1 = true",
+      "p2": "x.p2 = true"
+    },
+    "domain": {},
+    "assumptions": [],
+    "adapter_id": null,
+    "adapter": null,
+    "native_theorem": "CaLaw.Semantics.CcJuryIndictmentPreferralMeaning.CC_579_001_4.correct",
+    "route": "C",
+    "dependencies": [],
+    "expected_scope": "Criminal Code 579.001(4) (CC-579.001-4). Declared findings for applicationGate before overrides. Test: p1&p2."
+  },
+  {
+    "protocol": "semantica-binding/1",
+    "semantic_id": "calaw-cc-579.001-5-gate",
+    "project_id": "lean-canadian-law",
+    "project_revision": "calaw-semantics-v2",
+    "lean_module": "CaLaw.Semantics.CcJuryIndictmentPreferralMeaning",
+    "declaration": "CaLaw.Semantics.CcJuryIndictmentPreferralMeaning.CC_579_001_5.evaluate",
+    "sources": [
+      {
+        "source_id": "laws-lois-xml:C-46:579.001(5)",
+        "revision": "855cdfc",
+        "sha256": "e7864cf4ca24a6a2077f292d78839c1422f3542a4808a02b5db9883b8f3a84b8",
+        "language": "en"
+      },
+      {
+        "source_id": "laws-lois-xml:C-46:579.001(5)",
+        "revision": "855cdfc",
+        "sha256": "a9c8528678212b4785132daf57f5c8b1ed2ee18ad78e6a80d46f7484235cb8c0",
+        "language": "fr"
+      }
+    ],
+    "interpretation_bundle_id": "interp-cc-579.001-5-gate-v1",
+    "reference_representation": {
+      "binder": "x : CaLaw.Semantics.CcJuryIndictmentPreferralMeaning.CC_579_001_5.Findings",
+      "proposition": "CaLaw.Semantics.CcJuryIndictmentPreferralMeaning.CC_579_001_5.reference x",
+      "target": "CaLaw.Semantics.CcJuryIndictmentPreferralMeaning.CC_579_001_5.evaluate x = true",
+      "relation": "iff"
+    },
+    "variable_mapping": {
+      "p1": "x.p1 = true"
+    },
+    "domain": {},
+    "assumptions": [],
+    "adapter_id": null,
+    "adapter": null,
+    "native_theorem": "CaLaw.Semantics.CcJuryIndictmentPreferralMeaning.CC_579_001_5.correct",
+    "route": "C",
+    "dependencies": [],
+    "expected_scope": "Criminal Code 579.001(5) (CC-579.001-5). Declared findings for definition before overrides. Test: p1."
+  },
+  {
+    "protocol": "semantica-binding/1",
+    "semantic_id": "calaw-cc-579.01-gate",
+    "project_id": "lean-canadian-law",
+    "project_revision": "calaw-semantics-v2",
+    "lean_module": "CaLaw.Semantics.CcJuryIndictmentPreferralMeaning",
+    "declaration": "CaLaw.Semantics.CcJuryIndictmentPreferralMeaning.CC_579_01.evaluate",
+    "sources": [
+      {
+        "source_id": "laws-lois-xml:C-46:579.01",
+        "revision": "855cdfc",
+        "sha256": "1bc9f38f1d88adaa7d900d72aabdad164563e06bf5a10308db0fefa5091d7d4e",
+        "language": "en"
+      },
+      {
+        "source_id": "laws-lois-xml:C-46:579.01",
+        "revision": "855cdfc",
+        "sha256": "3e4943eec7ae91e6d95691e1032171b8a174144aec96a969b2b7f8cbe44db8fc",
+        "language": "fr"
+      }
+    ],
+    "interpretation_bundle_id": "interp-cc-579.01-gate-v1",
+    "reference_representation": {
+      "binder": "x : CaLaw.Semantics.CcJuryIndictmentPreferralMeaning.CC_579_01.Findings",
+      "proposition": "CaLaw.Semantics.CcJuryIndictmentPreferralMeaning.CC_579_01.reference x",
+      "target": "CaLaw.Semantics.CcJuryIndictmentPreferralMeaning.CC_579_01.evaluate x = true",
+      "relation": "iff"
+    },
+    "variable_mapping": {
+      "p1": "x.p1 = true"
+    },
+    "domain": {},
+    "assumptions": [],
+    "adapter_id": null,
+    "adapter": null,
+    "native_theorem": "CaLaw.Semantics.CcJuryIndictmentPreferralMeaning.CC_579_01.correct",
+    "route": "C",
+    "dependencies": [],
+    "expected_scope": "Criminal Code 579.01 (CC-579.01). Declared findings for permission before overrides. Test: p1."
+  },
+  {
+    "protocol": "semantica-binding/1",
+    "semantic_id": "calaw-cc-579.1-1-gate",
+    "project_id": "lean-canadian-law",
+    "project_revision": "calaw-semantics-v2",
+    "lean_module": "CaLaw.Semantics.CcJuryIndictmentPreferralMeaning",
+    "declaration": "CaLaw.Semantics.CcJuryIndictmentPreferralMeaning.CC_579_1_1.evaluate",
+    "sources": [
+      {
+        "source_id": "laws-lois-xml:C-46:579.1(1)",
+        "revision": "855cdfc",
+        "sha256": "d310c2c180ea780128169d1dc1876846a1408a4606aba739075456df0e3af7b6",
+        "language": "en"
+      },
+      {
+        "source_id": "laws-lois-xml:C-46:579.1(1)",
+        "revision": "855cdfc",
+        "sha256": "9aa96ebbaec79123b86a25e4bd12f65abb9f1d85ca3a21572402aacb2fb95845",
+        "language": "fr"
+      }
+    ],
+    "interpretation_bundle_id": "interp-cc-579.1-1-gate-v1",
+    "reference_representation": {
+      "binder": "x : CaLaw.Semantics.CcJuryIndictmentPreferralMeaning.CC_579_1_1.Findings",
+      "proposition": "CaLaw.Semantics.CcJuryIndictmentPreferralMeaning.CC_579_1_1.reference x",
+      "target": "CaLaw.Semantics.CcJuryIndictmentPreferralMeaning.CC_579_1_1.evaluate x = true",
+      "relation": "iff"
+    },
+    "variable_mapping": {
+      "p1": "x.p1 = true",
+      "p2": "x.p2 = true",
+      "p3": "x.p3 = true",
+      "p4": "x.p4 = true"
+    },
+    "domain": {},
+    "assumptions": [],
+    "adapter_id": null,
+    "adapter": null,
+    "native_theorem": "CaLaw.Semantics.CcJuryIndictmentPreferralMeaning.CC_579_1_1.correct",
+    "route": "C",
+    "dependencies": [],
+    "expected_scope": "Criminal Code 579.1(1) (CC-579.1-1). Declared findings for power before overrides. Test: p1&p2&p3&p4."
+  },
+  {
+    "protocol": "semantica-binding/1",
+    "semantic_id": "calaw-cc-579.1-2-gate",
+    "project_id": "lean-canadian-law",
+    "project_revision": "calaw-semantics-v2",
+    "lean_module": "CaLaw.Semantics.CcJuryIndictmentPreferralMeaning",
+    "declaration": "CaLaw.Semantics.CcJuryIndictmentPreferralMeaning.CC_579_1_2.evaluate",
+    "sources": [
+      {
+        "source_id": "laws-lois-xml:C-46:579.1(2)",
+        "revision": "855cdfc",
+        "sha256": "ae7162af03bae9ad25fe68b9fe428c4bec75e97d94e6f9b229c89d742348f7c5",
+        "language": "en"
+      },
+      {
+        "source_id": "laws-lois-xml:C-46:579.1(2)",
+        "revision": "855cdfc",
+        "sha256": "a2eb32e27d4d098c0b82db56094ad2728e58e96f6384e9572fbda97444f945b9",
+        "language": "fr"
+      }
+    ],
+    "interpretation_bundle_id": "interp-cc-579.1-2-gate-v1",
+    "reference_representation": {
+      "binder": "x : CaLaw.Semantics.CcJuryIndictmentPreferralMeaning.CC_579_1_2.Findings",
+      "proposition": "CaLaw.Semantics.CcJuryIndictmentPreferralMeaning.CC_579_1_2.reference x",
+      "target": "CaLaw.Semantics.CcJuryIndictmentPreferralMeaning.CC_579_1_2.evaluate x = true",
+      "relation": "iff"
+    },
+    "variable_mapping": {
+      "p1": "x.p1 = true"
+    },
+    "domain": {},
+    "assumptions": [],
+    "adapter_id": null,
+    "adapter": null,
+    "native_theorem": "CaLaw.Semantics.CcJuryIndictmentPreferralMeaning.CC_579_1_2.correct",
+    "route": "C",
+    "dependencies": [],
+    "expected_scope": "Criminal Code 579.1(2) (CC-579.1-2). Declared findings for applicationGate before overrides. Test: p1."
+  },
+  {
+    "protocol": "semantica-binding/1",
+    "semantic_id": "calaw-cc-580-gate",
+    "project_id": "lean-canadian-law",
+    "project_revision": "calaw-semantics-v2",
+    "lean_module": "CaLaw.Semantics.CcJuryIndictmentPreferralMeaning",
+    "declaration": "CaLaw.Semantics.CcJuryIndictmentPreferralMeaning.CC_580.evaluate",
+    "sources": [
+      {
+        "source_id": "laws-lois-xml:C-46:580",
+        "revision": "855cdfc",
+        "sha256": "97f32117bab176dbb076a29ba8625c43e70fbb4926de3ab289c644f35369d43e",
+        "language": "en"
+      },
+      {
+        "source_id": "laws-lois-xml:C-46:580",
+        "revision": "855cdfc",
+        "sha256": "7296c63684ca9cd75ce374daa02548669110e517f31d23f0b528b204415e3ac3",
+        "language": "fr"
+      }
+    ],
+    "interpretation_bundle_id": "interp-cc-580-gate-v1",
+    "reference_representation": {
+      "binder": "x : CaLaw.Semantics.CcJuryIndictmentPreferralMeaning.CC_580.Findings",
+      "proposition": "CaLaw.Semantics.CcJuryIndictmentPreferralMeaning.CC_580.reference x",
+      "target": "CaLaw.Semantics.CcJuryIndictmentPreferralMeaning.CC_580.evaluate x = true",
+      "relation": "iff"
+    },
+    "variable_mapping": {
+      "p1": "x.p1 = true"
+    },
+    "domain": {},
+    "assumptions": [],
+    "adapter_id": null,
+    "adapter": null,
+    "native_theorem": "CaLaw.Semantics.CcJuryIndictmentPreferralMeaning.CC_580.correct",
+    "route": "C",
+    "dependencies": [],
+    "expected_scope": "Criminal Code 580 (CC-580). Declared findings for applicationGate before overrides. Test: p1."
+  },
+  {
+    "protocol": "semantica-binding/1",
+    "semantic_id": "calaw-cc-745-62-1-gate",
+    "project_id": "lean-canadian-law",
+    "project_revision": "calaw-semantics-v2",
+    "lean_module": "CaLaw.Semantics.ParoleIneligibilityReviewHearingMeaning",
+    "declaration": "CaLaw.Semantics.ParoleIneligibilityReviewHearingMeaning.CC_745_62_1.evaluate",
+    "sources": [
+      {
+        "source_id": "laws-lois-xml:C-46:745.62(1)",
+        "revision": "855cdfc",
+        "sha256": "6721aa44d476b3d2d327b0f4c936a7e6d7f209822bf6e1b42693c9ede7dc447b",
+        "language": "en"
+      },
+      {
+        "source_id": "laws-lois-xml:C-46:745.62(1)",
+        "revision": "855cdfc",
+        "sha256": "78267356fa85d7fe4d4560594a674e00331b821f0e11eb293d9916e342c8bb67",
+        "language": "fr"
+      }
+    ],
+    "interpretation_bundle_id": "interp-cc-745-62-1-gate-v1",
+    "reference_representation": {
+      "binder": "x : CaLaw.Semantics.ParoleIneligibilityReviewHearingMeaning.CC_745_62_1.Findings",
+      "proposition": "CaLaw.Semantics.ParoleIneligibilityReviewHearingMeaning.CC_745_62_1.reference x",
+      "target": "CaLaw.Semantics.ParoleIneligibilityReviewHearingMeaning.CC_745_62_1.evaluate x = true",
+      "relation": "iff"
+    },
+    "variable_mapping": {
+      "applicant": "x.hasApplicant = true",
+      "attorneyGeneral": "x.hasAttorneyGeneral = true",
+      "determinationOrDecisionUnder745_61": "x.hasDeterminationOrDecisionUnder745_61 = true",
+      "questionOfLaw": "x.hasQuestionOfLaw = true",
+      "questionOfFact": "x.hasQuestionOfFact = true",
+      "mixedQuestion": "x.hasMixedQuestion = true"
+    },
+    "domain": {},
+    "assumptions": [],
+    "adapter_id": null,
+    "adapter": null,
+    "native_theorem": "CaLaw.Semantics.ParoleIneligibilityReviewHearingMeaning.CC_745_62_1.correct",
+    "route": "C",
+    "dependencies": [],
+    "expected_scope": "Criminal Code 745.62(1) (CC-745-62-1). Declared findings for permission before overrides. Test: (applicant|attorneyGeneral)&determinationOrDecisionUnder745_61&(questionOfLaw|questionOfFact|mixedQuestion)."
+  },
+  {
+    "protocol": "semantica-binding/1",
+    "semantic_id": "calaw-cc-745-62-2-gate",
+    "project_id": "lean-canadian-law",
+    "project_revision": "calaw-semantics-v2",
+    "lean_module": "CaLaw.Semantics.ParoleIneligibilityReviewHearingMeaning",
+    "declaration": "CaLaw.Semantics.ParoleIneligibilityReviewHearingMeaning.CC_745_62_2.evaluate",
+    "sources": [
+      {
+        "source_id": "laws-lois-xml:C-46:745.62(2)",
+        "revision": "855cdfc",
+        "sha256": "2dce7b167518401f58e7f1858044d4cd68a3303e50f76dee7c702b28f2a0df69",
+        "language": "en"
+      },
+      {
+        "source_id": "laws-lois-xml:C-46:745.62(2)",
+        "revision": "855cdfc",
+        "sha256": "1c1d3b0f6e1d64ec84239350e766a21940e3ff3f99c31f63f08191788a3e700f",
+        "language": "fr"
+      }
+    ],
+    "interpretation_bundle_id": "interp-cc-745-62-2-gate-v1",
+    "reference_representation": {
+      "binder": "x : CaLaw.Semantics.ParoleIneligibilityReviewHearingMeaning.CC_745_62_2.Findings",
+      "proposition": "CaLaw.Semantics.ParoleIneligibilityReviewHearingMeaning.CC_745_62_2.reference x",
+      "target": "CaLaw.Semantics.ParoleIneligibilityReviewHearingMeaning.CC_745_62_2.evaluate x = true",
+      "relation": "iff"
+    },
+    "variable_mapping": {
+      "p1": "x.p1 = true"
+    },
+    "domain": {},
+    "assumptions": [],
+    "adapter_id": null,
+    "adapter": null,
+    "native_theorem": "CaLaw.Semantics.ParoleIneligibilityReviewHearingMeaning.CC_745_62_2.correct",
+    "route": "C",
+    "dependencies": [],
+    "expected_scope": "Criminal Code 745.62(2) (CC-745-62-2). Declared findings for duty before overrides. Test: p1."
+  },
+  {
+    "protocol": "semantica-binding/1",
+    "semantic_id": "calaw-cc-745-62-3-gate",
+    "project_id": "lean-canadian-law",
+    "project_revision": "calaw-semantics-v2",
+    "lean_module": "CaLaw.Semantics.ParoleIneligibilityReviewHearingMeaning",
+    "declaration": "CaLaw.Semantics.ParoleIneligibilityReviewHearingMeaning.CC_745_62_3.evaluate",
+    "sources": [
+      {
+        "source_id": "laws-lois-xml:C-46:745.62(3)",
+        "revision": "855cdfc",
+        "sha256": "7e70c8af361c2bf0890b4c5fa1bd84952bfb7f9dff478fcca2bdef0f8c66a0f8",
+        "language": "en"
+      },
+      {
+        "source_id": "laws-lois-xml:C-46:745.62(3)",
+        "revision": "855cdfc",
+        "sha256": "a55b81c3d902274ef3057c47ce10e9323441c372bd2dbac53bbe52840815a5bc",
+        "language": "fr"
+      }
+    ],
+    "interpretation_bundle_id": "interp-cc-745-62-3-gate-v1",
+    "reference_representation": {
+      "binder": "x : CaLaw.Semantics.ParoleIneligibilityReviewHearingMeaning.CC_745_62_3.Findings",
+      "proposition": "CaLaw.Semantics.ParoleIneligibilityReviewHearingMeaning.CC_745_62_3.reference x",
+      "target": "CaLaw.Semantics.ParoleIneligibilityReviewHearingMeaning.CC_745_62_3.evaluate x = true",
+      "relation": "iff"
+    },
+    "variable_mapping": {
+      "appealFrom745_61": "x.hasAppealFrom745_61 = true",
+      "provisions673Through696": "x.hasProvisions673Through696 = true",
+      "withRequiredModifications": "x.hasWithRequiredModifications = true"
+    },
+    "domain": {},
+    "assumptions": [],
+    "adapter_id": null,
+    "adapter": null,
+    "native_theorem": "CaLaw.Semantics.ParoleIneligibilityReviewHearingMeaning.CC_745_62_3.correct",
+    "route": "C",
+    "dependencies": [],
+    "expected_scope": "Criminal Code 745.62(3) (CC-745-62-3). Declared findings for applicationGate before overrides. Test: appealFrom745_61&provisions673Through696&withRequiredModifications."
+  },
+  {
+    "protocol": "semantica-binding/1",
+    "semantic_id": "calaw-cc-745-63-1-gate",
+    "project_id": "lean-canadian-law",
+    "project_revision": "calaw-semantics-v2",
+    "lean_module": "CaLaw.Semantics.ParoleIneligibilityReviewHearingMeaning",
+    "declaration": "CaLaw.Semantics.ParoleIneligibilityReviewHearingMeaning.CC_745_63_1.evaluate",
+    "sources": [
+      {
+        "source_id": "laws-lois-xml:C-46:745.63(1)",
+        "revision": "855cdfc",
+        "sha256": "df83bb06054e01e38e649ecb388503359693f28c008cc2d112b229682979f946",
+        "language": "en"
+      },
+      {
+        "source_id": "laws-lois-xml:C-46:745.63(1)",
+        "revision": "855cdfc",
+        "sha256": "557f81f9358a7a7c1ac90d9f4836ce9f48cb78557e763bb4cbfc4f0f4322ab98",
+        "language": "fr"
+      }
+    ],
+    "interpretation_bundle_id": "interp-cc-745-63-1-gate-v1",
+    "reference_representation": {
+      "binder": "x : CaLaw.Semantics.ParoleIneligibilityReviewHearingMeaning.CC_745_63_1.Findings",
+      "proposition": "CaLaw.Semantics.ParoleIneligibilityReviewHearingMeaning.CC_745_63_1.reference x",
+      "target": "CaLaw.Semantics.ParoleIneligibilityReviewHearingMeaning.CC_745_63_1.evaluate x = true",
+      "relation": "iff"
+    },
+    "variable_mapping": {
+      "p1": "x.p1 = true"
+    },
+    "domain": {},
+    "assumptions": [],
+    "adapter_id": null,
+    "adapter": null,
+    "native_theorem": "CaLaw.Semantics.ParoleIneligibilityReviewHearingMeaning.CC_745_63_1.correct",
+    "route": "C",
+    "dependencies": [],
+    "expected_scope": "Criminal Code 745.63(1) (CC-745-63-1). Declared findings for duty before overrides. Test: p1."
+  },
+  {
+    "protocol": "semantica-binding/1",
+    "semantic_id": "calaw-cc-745-63-1-1-gate",
+    "project_id": "lean-canadian-law",
+    "project_revision": "calaw-semantics-v2",
+    "lean_module": "CaLaw.Semantics.ParoleIneligibilityReviewHearingMeaning",
+    "declaration": "CaLaw.Semantics.ParoleIneligibilityReviewHearingMeaning.CC_745_63_1_1.evaluate",
+    "sources": [
+      {
+        "source_id": "laws-lois-xml:C-46:745.63(1.1)",
+        "revision": "855cdfc",
+        "sha256": "7f30caf42922439d72bafb478b8606492393e76c6dca768c3a2c2e61d66b34a4",
+        "language": "en"
+      },
+      {
+        "source_id": "laws-lois-xml:C-46:745.63(1.1)",
+        "revision": "855cdfc",
+        "sha256": "220bdcfb7fe14399c6ba1bb48edba0b53d18976b7dab9fbef15367597fba5ca2",
+        "language": "fr"
+      }
+    ],
+    "interpretation_bundle_id": "interp-cc-745-63-1-1-gate-v1",
+    "reference_representation": {
+      "binder": "x : CaLaw.Semantics.ParoleIneligibilityReviewHearingMeaning.CC_745_63_1_1.Findings",
+      "proposition": "CaLaw.Semantics.ParoleIneligibilityReviewHearingMeaning.CC_745_63_1_1.reference x",
+      "target": "CaLaw.Semantics.ParoleIneligibilityReviewHearingMeaning.CC_745_63_1_1.evaluate x = true",
+      "relation": "iff"
+    },
+    "variable_mapping": {
+      "p1": "x.p1 = true"
+    },
+    "domain": {},
+    "assumptions": [],
+    "adapter_id": null,
+    "adapter": null,
+    "native_theorem": "CaLaw.Semantics.ParoleIneligibilityReviewHearingMeaning.CC_745_63_1_1.correct",
+    "route": "C",
+    "dependencies": [],
+    "expected_scope": "Criminal Code 745.63(1.1) (CC-745-63-1-1). Declared findings for permission before overrides. Test: p1."
+  },
+  {
+    "protocol": "semantica-binding/1",
+    "semantic_id": "calaw-cc-745-63-3-gate",
+    "project_id": "lean-canadian-law",
+    "project_revision": "calaw-semantics-v2",
+    "lean_module": "CaLaw.Semantics.ParoleIneligibilityReviewHearingMeaning",
+    "declaration": "CaLaw.Semantics.ParoleIneligibilityReviewHearingMeaning.CC_745_63_3.evaluate",
+    "sources": [
+      {
+        "source_id": "laws-lois-xml:C-46:745.63(3)",
+        "revision": "855cdfc",
+        "sha256": "3a7cf458cb8ab8dde849d6f4735467f02920da9bc5ea01c223cadeb92223cb89",
+        "language": "en"
+      },
+      {
+        "source_id": "laws-lois-xml:C-46:745.63(3)",
+        "revision": "855cdfc",
+        "sha256": "958eac2ea346e9b7ecda9747be59ef253598b4ff5529881e1466a4662270310b",
+        "language": "fr"
+      }
+    ],
+    "interpretation_bundle_id": "interp-cc-745-63-3-gate-v1",
+    "reference_representation": {
+      "binder": "x : CaLaw.Semantics.ParoleIneligibilityReviewHearingMeaning.CC_745_63_3.Findings",
+      "proposition": "CaLaw.Semantics.ParoleIneligibilityReviewHearingMeaning.CC_745_63_3.reference x",
+      "target": "CaLaw.Semantics.ParoleIneligibilityReviewHearingMeaning.CC_745_63_3.evaluate x = true",
+      "relation": "iff"
+    },
+    "variable_mapping": {
+      "p1": "x.p1 = true"
+    },
+    "domain": {},
+    "assumptions": [],
+    "adapter_id": null,
+    "adapter": null,
+    "native_theorem": "CaLaw.Semantics.ParoleIneligibilityReviewHearingMeaning.CC_745_63_3.correct",
+    "route": "C",
+    "dependencies": [],
+    "expected_scope": "Criminal Code 745.63(3) (CC-745-63-3). Declared findings for permission before overrides. Test: p1."
+  },
+  {
+    "protocol": "semantica-binding/1",
+    "semantic_id": "calaw-cc-745-63-4-a-gate",
+    "project_id": "lean-canadian-law",
+    "project_revision": "calaw-semantics-v2",
+    "lean_module": "CaLaw.Semantics.ParoleIneligibilityReviewHearingMeaning",
+    "declaration": "CaLaw.Semantics.ParoleIneligibilityReviewHearingMeaning.CC_745_63_4_a.evaluate",
+    "sources": [
+      {
+        "source_id": "laws-lois-xml:C-46:745.63(4)",
+        "revision": "855cdfc",
+        "sha256": "fad0d5802c523509679c116e63840975e3dfbb7367e1f382026e1fed1d2605c3",
+        "language": "en"
+      },
+      {
+        "source_id": "laws-lois-xml:C-46:745.63(4)",
+        "revision": "855cdfc",
+        "sha256": "18cd2315a179a8ad610990fc1695299e0e706e96c5884e112304daebd1680ca3",
+        "language": "fr"
+      }
+    ],
+    "interpretation_bundle_id": "interp-cc-745-63-4-a-gate-v1",
+    "reference_representation": {
+      "binder": "x : CaLaw.Semantics.ParoleIneligibilityReviewHearingMeaning.CC_745_63_4_a.Findings",
+      "proposition": "CaLaw.Semantics.ParoleIneligibilityReviewHearingMeaning.CC_745_63_4_a.reference x",
+      "target": "CaLaw.Semantics.ParoleIneligibilityReviewHearingMeaning.CC_745_63_4_a.evaluate x = true",
+      "relation": "iff"
+    },
+    "variable_mapping": {
+      "p1": "x.p1 = true"
+    },
+    "domain": {},
+    "assumptions": [],
+    "adapter_id": null,
+    "adapter": null,
+    "native_theorem": "CaLaw.Semantics.ParoleIneligibilityReviewHearingMeaning.CC_745_63_4_a.correct",
+    "route": "C",
+    "dependencies": [],
+    "expected_scope": "Criminal Code 745.63(4)(a) (CC-745-63-4-a). Declared findings for prohibition before overrides. Test: p1."
+  },
+  {
+    "protocol": "semantica-binding/1",
+    "semantic_id": "calaw-cc-745-63-4-b-gate",
+    "project_id": "lean-canadian-law",
+    "project_revision": "calaw-semantics-v2",
+    "lean_module": "CaLaw.Semantics.ParoleIneligibilityReviewHearingMeaning",
+    "declaration": "CaLaw.Semantics.ParoleIneligibilityReviewHearingMeaning.CC_745_63_4_b.evaluate",
+    "sources": [
+      {
+        "source_id": "laws-lois-xml:C-46:745.63(4)",
+        "revision": "855cdfc",
+        "sha256": "fad0d5802c523509679c116e63840975e3dfbb7367e1f382026e1fed1d2605c3",
+        "language": "en"
+      },
+      {
+        "source_id": "laws-lois-xml:C-46:745.63(4)",
+        "revision": "855cdfc",
+        "sha256": "18cd2315a179a8ad610990fc1695299e0e706e96c5884e112304daebd1680ca3",
+        "language": "fr"
+      }
+    ],
+    "interpretation_bundle_id": "interp-cc-745-63-4-b-gate-v1",
+    "reference_representation": {
+      "binder": "x : CaLaw.Semantics.ParoleIneligibilityReviewHearingMeaning.CC_745_63_4_b.Findings",
+      "proposition": "CaLaw.Semantics.ParoleIneligibilityReviewHearingMeaning.CC_745_63_4_b.reference x",
+      "target": "CaLaw.Semantics.ParoleIneligibilityReviewHearingMeaning.CC_745_63_4_b.evaluate x = true",
+      "relation": "iff"
+    },
+    "variable_mapping": {
+      "p1": "x.p1 = true"
+    },
+    "domain": {},
+    "assumptions": [],
+    "adapter_id": null,
+    "adapter": null,
+    "native_theorem": "CaLaw.Semantics.ParoleIneligibilityReviewHearingMeaning.CC_745_63_4_b.correct",
+    "route": "C",
+    "dependencies": [],
+    "expected_scope": "Criminal Code 745.63(4)(b) (CC-745-63-4-b). Declared findings for prohibition before overrides. Test: p1."
+  },
+  {
+    "protocol": "semantica-binding/1",
+    "semantic_id": "calaw-cc-745-63-4-c-gate",
+    "project_id": "lean-canadian-law",
+    "project_revision": "calaw-semantics-v2",
+    "lean_module": "CaLaw.Semantics.ParoleIneligibilityReviewHearingMeaning",
+    "declaration": "CaLaw.Semantics.ParoleIneligibilityReviewHearingMeaning.CC_745_63_4_c.evaluate",
+    "sources": [
+      {
+        "source_id": "laws-lois-xml:C-46:745.63(4)",
+        "revision": "855cdfc",
+        "sha256": "fad0d5802c523509679c116e63840975e3dfbb7367e1f382026e1fed1d2605c3",
+        "language": "en"
+      },
+      {
+        "source_id": "laws-lois-xml:C-46:745.63(4)",
+        "revision": "855cdfc",
+        "sha256": "18cd2315a179a8ad610990fc1695299e0e706e96c5884e112304daebd1680ca3",
+        "language": "fr"
+      }
+    ],
+    "interpretation_bundle_id": "interp-cc-745-63-4-c-gate-v1",
+    "reference_representation": {
+      "binder": "x : CaLaw.Semantics.ParoleIneligibilityReviewHearingMeaning.CC_745_63_4_c.Findings",
+      "proposition": "CaLaw.Semantics.ParoleIneligibilityReviewHearingMeaning.CC_745_63_4_c.reference x",
+      "target": "CaLaw.Semantics.ParoleIneligibilityReviewHearingMeaning.CC_745_63_4_c.evaluate x = true",
+      "relation": "iff"
+    },
+    "variable_mapping": {
+      "p1": "x.p1 = true",
+      "p2": "x.p2 = true"
+    },
+    "domain": {},
+    "assumptions": [],
+    "adapter_id": null,
+    "adapter": null,
+    "native_theorem": "CaLaw.Semantics.ParoleIneligibilityReviewHearingMeaning.CC_745_63_4_c.correct",
+    "route": "C",
+    "dependencies": [],
+    "expected_scope": "Criminal Code 745.63(4)(c) (CC-745-63-4-c). Declared findings for prohibition before overrides. Test: p1&p2."
+  },
+  {
+    "protocol": "semantica-binding/1",
+    "semantic_id": "calaw-cc-745-63-5-a-gate",
+    "project_id": "lean-canadian-law",
+    "project_revision": "calaw-semantics-v2",
+    "lean_module": "CaLaw.Semantics.ParoleIneligibilityReviewHearingMeaning",
+    "declaration": "CaLaw.Semantics.ParoleIneligibilityReviewHearingMeaning.CC_745_63_5_a.evaluate",
+    "sources": [
+      {
+        "source_id": "laws-lois-xml:C-46:745.63(5)",
+        "revision": "855cdfc",
+        "sha256": "a30ff3f0c79c273d78685dbe44728baa5ed6681f53be5590092f529d17d006f7",
+        "language": "en"
+      },
+      {
+        "source_id": "laws-lois-xml:C-46:745.63(5)",
+        "revision": "855cdfc",
+        "sha256": "0901fbe09ba51494d78473629e7813c1bc383bb0afb68b64cb40473d2493c646",
+        "language": "fr"
+      }
+    ],
+    "interpretation_bundle_id": "interp-cc-745-63-5-a-gate-v1",
+    "reference_representation": {
+      "binder": "x : CaLaw.Semantics.ParoleIneligibilityReviewHearingMeaning.CC_745_63_5_a.Findings",
+      "proposition": "CaLaw.Semantics.ParoleIneligibilityReviewHearingMeaning.CC_745_63_5_a.reference x",
+      "target": "CaLaw.Semantics.ParoleIneligibilityReviewHearingMeaning.CC_745_63_5_a.evaluate x = true",
+      "relation": "iff"
+    },
+    "variable_mapping": {
+      "p1": "x.p1 = true",
+      "p2": "x.p2 = true"
+    },
+    "domain": {},
+    "assumptions": [],
+    "adapter_id": null,
+    "adapter": null,
+    "native_theorem": "CaLaw.Semantics.ParoleIneligibilityReviewHearingMeaning.CC_745_63_5_a.correct",
+    "route": "C",
+    "dependencies": [],
+    "expected_scope": "Criminal Code 745.63(5)(a) (CC-745-63-5-a). Declared findings for permission before overrides. Test: p1&p2."
+  },
+  {
+    "protocol": "semantica-binding/1",
+    "semantic_id": "calaw-cc-745-63-5-b-gate",
+    "project_id": "lean-canadian-law",
+    "project_revision": "calaw-semantics-v2",
+    "lean_module": "CaLaw.Semantics.ParoleIneligibilityReviewHearingMeaning",
+    "declaration": "CaLaw.Semantics.ParoleIneligibilityReviewHearingMeaning.CC_745_63_5_b.evaluate",
+    "sources": [
+      {
+        "source_id": "laws-lois-xml:C-46:745.63(5)",
+        "revision": "855cdfc",
+        "sha256": "a30ff3f0c79c273d78685dbe44728baa5ed6681f53be5590092f529d17d006f7",
+        "language": "en"
+      },
+      {
+        "source_id": "laws-lois-xml:C-46:745.63(5)",
+        "revision": "855cdfc",
+        "sha256": "0901fbe09ba51494d78473629e7813c1bc383bb0afb68b64cb40473d2493c646",
+        "language": "fr"
+      }
+    ],
+    "interpretation_bundle_id": "interp-cc-745-63-5-b-gate-v1",
+    "reference_representation": {
+      "binder": "x : CaLaw.Semantics.ParoleIneligibilityReviewHearingMeaning.CC_745_63_5_b.Findings",
+      "proposition": "CaLaw.Semantics.ParoleIneligibilityReviewHearingMeaning.CC_745_63_5_b.reference x",
+      "target": "CaLaw.Semantics.ParoleIneligibilityReviewHearingMeaning.CC_745_63_5_b.evaluate x = true",
+      "relation": "iff"
+    },
+    "variable_mapping": {
+      "p1": "x.p1 = true",
+      "p2": "x.p2 = true"
+    },
+    "domain": {},
+    "assumptions": [],
+    "adapter_id": null,
+    "adapter": null,
+    "native_theorem": "CaLaw.Semantics.ParoleIneligibilityReviewHearingMeaning.CC_745_63_5_b.correct",
+    "route": "C",
+    "dependencies": [],
+    "expected_scope": "Criminal Code 745.63(5)(b) (CC-745-63-5-b). Declared findings for permission before overrides. Test: p1&p2."
+  },
+  {
+    "protocol": "semantica-binding/1",
+    "semantic_id": "calaw-cc-745-63-6-a-gate",
+    "project_id": "lean-canadian-law",
+    "project_revision": "calaw-semantics-v2",
+    "lean_module": "CaLaw.Semantics.ParoleIneligibilityReviewHearingMeaning",
+    "declaration": "CaLaw.Semantics.ParoleIneligibilityReviewHearingMeaning.CC_745_63_6_a.evaluate",
+    "sources": [
+      {
+        "source_id": "laws-lois-xml:C-46:745.63(6)",
+        "revision": "855cdfc",
+        "sha256": "40ac2273570d2b35bea11b1bca4bef387c5a9dc8d40a6b4512c115906d7778c5",
+        "language": "en"
+      },
+      {
+        "source_id": "laws-lois-xml:C-46:745.63(6)",
+        "revision": "855cdfc",
+        "sha256": "78d4a7e5eeadf6b52f425b599452a8f0ce1a6fc6ff3c0d6260a630cb4fadbfa1",
+        "language": "fr"
+      }
+    ],
+    "interpretation_bundle_id": "interp-cc-745-63-6-a-gate-v1",
+    "reference_representation": {
+      "binder": "x : CaLaw.Semantics.ParoleIneligibilityReviewHearingMeaning.CC_745_63_6_a.Findings",
+      "proposition": "CaLaw.Semantics.ParoleIneligibilityReviewHearingMeaning.CC_745_63_6_a.reference x",
+      "target": "CaLaw.Semantics.ParoleIneligibilityReviewHearingMeaning.CC_745_63_6_a.evaluate x = true",
+      "relation": "iff"
+    },
+    "variable_mapping": {
+      "p1": "x.p1 = true",
+      "p2": "x.p2 = true"
+    },
+    "domain": {},
+    "assumptions": [],
+    "adapter_id": null,
+    "adapter": null,
+    "native_theorem": "CaLaw.Semantics.ParoleIneligibilityReviewHearingMeaning.CC_745_63_6_a.correct",
+    "route": "C",
+    "dependencies": [],
+    "expected_scope": "Criminal Code 745.63(6) (CC-745-63-6-a). Declared findings for permission before overrides. Test: p1&p2."
+  },
+  {
+    "protocol": "semantica-binding/1",
+    "semantic_id": "calaw-cc-745-63-6-b-gate",
+    "project_id": "lean-canadian-law",
+    "project_revision": "calaw-semantics-v2",
+    "lean_module": "CaLaw.Semantics.ParoleIneligibilityReviewHearingMeaning",
+    "declaration": "CaLaw.Semantics.ParoleIneligibilityReviewHearingMeaning.CC_745_63_6_b.evaluate",
+    "sources": [
+      {
+        "source_id": "laws-lois-xml:C-46:745.63(6)",
+        "revision": "855cdfc",
+        "sha256": "40ac2273570d2b35bea11b1bca4bef387c5a9dc8d40a6b4512c115906d7778c5",
+        "language": "en"
+      },
+      {
+        "source_id": "laws-lois-xml:C-46:745.63(6)",
+        "revision": "855cdfc",
+        "sha256": "78d4a7e5eeadf6b52f425b599452a8f0ce1a6fc6ff3c0d6260a630cb4fadbfa1",
+        "language": "fr"
+      }
+    ],
+    "interpretation_bundle_id": "interp-cc-745-63-6-b-gate-v1",
+    "reference_representation": {
+      "binder": "x : CaLaw.Semantics.ParoleIneligibilityReviewHearingMeaning.CC_745_63_6_b.Findings",
+      "proposition": "CaLaw.Semantics.ParoleIneligibilityReviewHearingMeaning.CC_745_63_6_b.reference x",
+      "target": "CaLaw.Semantics.ParoleIneligibilityReviewHearingMeaning.CC_745_63_6_b.evaluate x = true",
+      "relation": "iff"
+    },
+    "variable_mapping": {
+      "p1": "x.p1 = true"
+    },
+    "domain": {},
+    "assumptions": [],
+    "adapter_id": null,
+    "adapter": null,
+    "native_theorem": "CaLaw.Semantics.ParoleIneligibilityReviewHearingMeaning.CC_745_63_6_b.correct",
+    "route": "C",
+    "dependencies": [],
+    "expected_scope": "Criminal Code 745.63(6) (CC-745-63-6-b). Declared findings for permission before overrides. Test: p1."
+  },
+  {
+    "protocol": "semantica-binding/1",
+    "semantic_id": "calaw-cc-745-63-7-gate",
+    "project_id": "lean-canadian-law",
+    "project_revision": "calaw-semantics-v2",
+    "lean_module": "CaLaw.Semantics.ParoleIneligibilityReviewHearingMeaning",
+    "declaration": "CaLaw.Semantics.ParoleIneligibilityReviewHearingMeaning.CC_745_63_7.evaluate",
+    "sources": [
+      {
+        "source_id": "laws-lois-xml:C-46:745.63(7)",
+        "revision": "855cdfc",
+        "sha256": "3a154936e776f09fb3e9c96ce669fe35ed29edd6112d1da729b5560c7bb4fd88",
+        "language": "en"
+      },
+      {
+        "source_id": "laws-lois-xml:C-46:745.63(7)",
+        "revision": "855cdfc",
+        "sha256": "eca05b5b9be205310d11c3e1b82a263b61a5ca9375158f12a78b88f0a6505423",
+        "language": "fr"
+      }
+    ],
+    "interpretation_bundle_id": "interp-cc-745-63-7-gate-v1",
+    "reference_representation": {
+      "binder": "x : CaLaw.Semantics.ParoleIneligibilityReviewHearingMeaning.CC_745_63_7.Findings",
+      "proposition": "CaLaw.Semantics.ParoleIneligibilityReviewHearingMeaning.CC_745_63_7.reference x",
+      "target": "CaLaw.Semantics.ParoleIneligibilityReviewHearingMeaning.CC_745_63_7.evaluate x = true",
+      "relation": "iff"
+    },
+    "variable_mapping": {
+      "p1": "x.p1 = true"
+    },
+    "domain": {},
+    "assumptions": [],
+    "adapter_id": null,
+    "adapter": null,
+    "native_theorem": "CaLaw.Semantics.ParoleIneligibilityReviewHearingMeaning.CC_745_63_7.correct",
+    "route": "C",
+    "dependencies": [],
+    "expected_scope": "Criminal Code 745.63(7) (CC-745-63-7). Declared findings for duty before overrides. Test: p1."
+  },
+  {
+    "protocol": "semantica-binding/1",
+    "semantic_id": "calaw-cc-745-63-8-gate",
+    "project_id": "lean-canadian-law",
+    "project_revision": "calaw-semantics-v2",
+    "lean_module": "CaLaw.Semantics.ParoleIneligibilityReviewHearingMeaning",
+    "declaration": "CaLaw.Semantics.ParoleIneligibilityReviewHearingMeaning.CC_745_63_8.evaluate",
+    "sources": [
+      {
+        "source_id": "laws-lois-xml:C-46:745.63(8)",
+        "revision": "855cdfc",
+        "sha256": "3654704c2ece420e54268474b6ed44df3dd4016af49a5f82c18777260cba9187",
+        "language": "en"
+      },
+      {
+        "source_id": "laws-lois-xml:C-46:745.63(8)",
+        "revision": "855cdfc",
+        "sha256": "63849b636910f6c9b2c9464a2d80cfc16f37b8fc31cf0e204ca3ed20e491bbb5",
+        "language": "fr"
+      }
+    ],
+    "interpretation_bundle_id": "interp-cc-745-63-8-gate-v1",
+    "reference_representation": {
+      "binder": "x : CaLaw.Semantics.ParoleIneligibilityReviewHearingMeaning.CC_745_63_8.Findings",
+      "proposition": "CaLaw.Semantics.ParoleIneligibilityReviewHearingMeaning.CC_745_63_8.reference x",
+      "target": "CaLaw.Semantics.ParoleIneligibilityReviewHearingMeaning.CC_745_63_8.evaluate x = true",
+      "relation": "iff"
+    },
+    "variable_mapping": {
+      "p1": "x.p1 = true",
+      "p2": "x.p2 = true",
+      "p3": "x.p3 = true"
+    },
+    "domain": {},
+    "assumptions": [],
+    "adapter_id": null,
+    "adapter": null,
+    "native_theorem": "CaLaw.Semantics.ParoleIneligibilityReviewHearingMeaning.CC_745_63_8.correct",
+    "route": "C",
+    "dependencies": [],
+    "expected_scope": "Criminal Code 745.63(8) (CC-745-63-8). Declared findings for permission before overrides. Test: p1&p2&p3."
+  },
+  {
+    "protocol": "semantica-binding/1",
+    "semantic_id": "calaw-cc-745-64-1-gate",
+    "project_id": "lean-canadian-law",
+    "project_revision": "calaw-semantics-v2",
+    "lean_module": "CaLaw.Semantics.ParoleIneligibilityReviewHearingMeaning",
+    "declaration": "CaLaw.Semantics.ParoleIneligibilityReviewHearingMeaning.CC_745_64_1.evaluate",
+    "sources": [
+      {
+        "source_id": "laws-lois-xml:C-46:745.64(1)",
+        "revision": "855cdfc",
+        "sha256": "0a55d93a8c13d58a45dfd7be13e0b92e3c0242fc58ef2fab0f0a46e4633875f7",
+        "language": "en"
+      },
+      {
+        "source_id": "laws-lois-xml:C-46:745.64(1)",
+        "revision": "855cdfc",
+        "sha256": "43d14c70f40dc33d45bcb3f47e80814483f64ba874b3b9f1feadf4dad24b41b2",
+        "language": "fr"
+      }
+    ],
+    "interpretation_bundle_id": "interp-cc-745-64-1-gate-v1",
+    "reference_representation": {
+      "binder": "x : CaLaw.Semantics.ParoleIneligibilityReviewHearingMeaning.CC_745_64_1.Findings",
+      "proposition": "CaLaw.Semantics.ParoleIneligibilityReviewHearingMeaning.CC_745_64_1.reference x",
+      "target": "CaLaw.Semantics.ParoleIneligibilityReviewHearingMeaning.CC_745_64_1.evaluate x = true",
+      "relation": "iff"
+    },
+    "variable_mapping": {
+      "appropriateChiefJustice": "x.hasAppropriateChiefJustice = true",
+      "rulesRequiredUnder745_6To745_63": "x.hasRulesRequiredUnder745_6To745_63 = true"
+    },
+    "domain": {},
+    "assumptions": [],
+    "adapter_id": null,
+    "adapter": null,
+    "native_theorem": "CaLaw.Semantics.ParoleIneligibilityReviewHearingMeaning.CC_745_64_1.correct",
+    "route": "C",
+    "dependencies": [],
+    "expected_scope": "Criminal Code 745.64(1) (CC-745-64-1). Declared findings for power before overrides. Test: appropriateChiefJustice&rulesRequiredUnder745_6To745_63."
+  },
+  {
+    "protocol": "semantica-binding/1",
+    "semantic_id": "calaw-cc-745-64-1-1-gate",
+    "project_id": "lean-canadian-law",
+    "project_revision": "calaw-semantics-v2",
+    "lean_module": "CaLaw.Semantics.ParoleIneligibilityReviewHearingMeaning",
+    "declaration": "CaLaw.Semantics.ParoleIneligibilityReviewHearingMeaning.CC_745_64_1_1.evaluate",
+    "sources": [
+      {
+        "source_id": "laws-lois-xml:C-46:745.64(1.1)",
+        "revision": "855cdfc",
+        "sha256": "8075ec3f14ff6b01925ae48d10b7f7dc965f21d2604d5aed18b005ebff252a28",
+        "language": "en"
+      },
+      {
+        "source_id": "laws-lois-xml:C-46:745.64(1.1)",
+        "revision": "855cdfc",
+        "sha256": "21d3090fa87014c1c5d94d0c5654e77a3cbdff9003083c7cc5c3c65b299e6d61",
+        "language": "fr"
+      }
+    ],
+    "interpretation_bundle_id": "interp-cc-745-64-1-1-gate-v1",
+    "reference_representation": {
+      "binder": "x : CaLaw.Semantics.ParoleIneligibilityReviewHearingMeaning.CC_745_64_1_1.Findings",
+      "proposition": "CaLaw.Semantics.ParoleIneligibilityReviewHearingMeaning.CC_745_64_1_1.reference x",
+      "target": "CaLaw.Semantics.ParoleIneligibilityReviewHearingMeaning.CC_745_64_1_1.evaluate x = true",
+      "relation": "iff"
+    },
+    "variable_mapping": {
+      "rulesUnderSubsectionOne": "x.hasRulesUnderSubsectionOne = true",
+      "statutoryInstrumentsActInquiry": "x.hasStatutoryInstrumentsActInquiry = true"
+    },
+    "domain": {},
+    "assumptions": [],
+    "adapter_id": null,
+    "adapter": null,
+    "native_theorem": "CaLaw.Semantics.ParoleIneligibilityReviewHearingMeaning.CC_745_64_1_1.correct",
+    "route": "C",
+    "dependencies": [],
+    "expected_scope": "Criminal Code 745.64(1.1) (CC-745-64-1-1). Declared findings for exemption before overrides. Test: rulesUnderSubsectionOne&statutoryInstrumentsActInquiry."
+  },
+  {
+    "protocol": "semantica-binding/1",
+    "semantic_id": "calaw-cc-745-64-2-gate",
+    "project_id": "lean-canadian-law",
+    "project_revision": "calaw-semantics-v2",
+    "lean_module": "CaLaw.Semantics.ParoleIneligibilityReviewHearingMeaning",
+    "declaration": "CaLaw.Semantics.ParoleIneligibilityReviewHearingMeaning.CC_745_64_2.evaluate",
+    "sources": [
+      {
+        "source_id": "laws-lois-xml:C-46:745.64(2)",
+        "revision": "855cdfc",
+        "sha256": "e943682180a10fe0eea5acc657d93ba174fec51119fc0264dff2afd48cd6e2f4",
+        "language": "en"
+      },
+      {
+        "source_id": "laws-lois-xml:C-46:745.64(2)",
+        "revision": "855cdfc",
+        "sha256": "61615b6bd89816968b8ac3b9527ed66a6bb1bdb9753e2c0f953e69c1642763d2",
+        "language": "fr"
+      }
+    ],
+    "interpretation_bundle_id": "interp-cc-745-64-2-gate-v1",
+    "reference_representation": {
+      "binder": "x : CaLaw.Semantics.ParoleIneligibilityReviewHearingMeaning.CC_745_64_2.Findings",
+      "proposition": "CaLaw.Semantics.ParoleIneligibilityReviewHearingMeaning.CC_745_64_2.reference x",
+      "target": "CaLaw.Semantics.ParoleIneligibilityReviewHearingMeaning.CC_745_64_2.evaluate x = true",
+      "relation": "iff"
+    },
+    "variable_mapping": {
+      "p1": "x.p1 = true",
+      "p2": "x.p2 = true",
+      "p3": "x.p3 = true"
+    },
+    "domain": {},
+    "assumptions": [],
+    "adapter_id": null,
+    "adapter": null,
+    "native_theorem": "CaLaw.Semantics.ParoleIneligibilityReviewHearingMeaning.CC_745_64_2.correct",
+    "route": "C",
+    "dependencies": [],
+    "expected_scope": "Criminal Code 745.64(2) (CC-745-64-2). Declared findings for power before overrides. Test: p1&p2&p3."
+  },
+  {
+    "protocol": "semantica-binding/1",
+    "semantic_id": "calaw-cc-785-clerk-of-appeal-court-gate",
+    "project_id": "lean-canadian-law",
+    "project_revision": "calaw-semantics-v2",
+    "lean_module": "CaLaw.Semantics.CcSummaryConvictionCommencementMeaning",
+    "declaration": "CaLaw.Semantics.CcSummaryConvictionCommencementMeaning.CC_785_CLERK_OF_APPEAL_COURT.evaluate",
+    "sources": [
+      {
+        "source_id": "laws-lois-xml:C-46:785",
+        "revision": "855cdfc",
+        "sha256": "0558f5785f6c1328fdc9b3fe44d0fcbe6a7a9822a5eb500de15e6971f1234fc0",
+        "language": "en"
+      },
+      {
+        "source_id": "laws-lois-xml:C-46:785",
+        "revision": "855cdfc",
+        "sha256": "5058a6a27ddc6de3e470f7048a3178ec2f855d5feb008f17cb94a1acaed73b22",
+        "language": "fr"
+      }
+    ],
+    "interpretation_bundle_id": "interp-cc-785-clerk-of-appeal-court-gate-v1",
+    "reference_representation": {
+      "binder": "x : CaLaw.Semantics.CcSummaryConvictionCommencementMeaning.CC_785_CLERK_OF_APPEAL_COURT.Findings",
+      "proposition": "CaLaw.Semantics.CcSummaryConvictionCommencementMeaning.CC_785_CLERK_OF_APPEAL_COURT.reference x",
+      "target": "CaLaw.Semantics.CcSummaryConvictionCommencementMeaning.CC_785_CLERK_OF_APPEAL_COURT.evaluate x = true",
+      "relation": "iff"
+    },
+    "variable_mapping": {
+      "partXXVII": "x.hasPartXXVII = true",
+      "localClerkOfAppealCourt": "x.hasLocalClerkOfAppealCourt = true"
+    },
+    "domain": {},
+    "assumptions": [],
+    "adapter_id": null,
+    "adapter": null,
+    "native_theorem": "CaLaw.Semantics.CcSummaryConvictionCommencementMeaning.CC_785_CLERK_OF_APPEAL_COURT.correct",
+    "route": "C",
+    "dependencies": [],
+    "expected_scope": "Criminal Code 785 (CC-785-CLERK-OF-APPEAL-COURT). Declared findings for definition before overrides. Test: partXXVII&localClerkOfAppealCourt."
+  },
+  {
+    "protocol": "semantica-binding/1",
+    "semantic_id": "calaw-cc-785-informant-gate",
+    "project_id": "lean-canadian-law",
+    "project_revision": "calaw-semantics-v2",
+    "lean_module": "CaLaw.Semantics.CcSummaryConvictionCommencementMeaning",
+    "declaration": "CaLaw.Semantics.CcSummaryConvictionCommencementMeaning.CC_785_INFORMANT.evaluate",
+    "sources": [
+      {
+        "source_id": "laws-lois-xml:C-46:785",
+        "revision": "855cdfc",
+        "sha256": "0558f5785f6c1328fdc9b3fe44d0fcbe6a7a9822a5eb500de15e6971f1234fc0",
+        "language": "en"
+      },
+      {
+        "source_id": "laws-lois-xml:C-46:785",
+        "revision": "855cdfc",
+        "sha256": "5058a6a27ddc6de3e470f7048a3178ec2f855d5feb008f17cb94a1acaed73b22",
+        "language": "fr"
+      }
+    ],
+    "interpretation_bundle_id": "interp-cc-785-informant-gate-v1",
+    "reference_representation": {
+      "binder": "x : CaLaw.Semantics.CcSummaryConvictionCommencementMeaning.CC_785_INFORMANT.Findings",
+      "proposition": "CaLaw.Semantics.CcSummaryConvictionCommencementMeaning.CC_785_INFORMANT.reference x",
+      "target": "CaLaw.Semantics.CcSummaryConvictionCommencementMeaning.CC_785_INFORMANT.evaluate x = true",
+      "relation": "iff"
+    },
+    "variable_mapping": {
+      "partXXVII": "x.hasPartXXVII = true",
+      "laysInformation": "x.hasLaysInformation = true"
+    },
+    "domain": {},
+    "assumptions": [],
+    "adapter_id": null,
+    "adapter": null,
+    "native_theorem": "CaLaw.Semantics.CcSummaryConvictionCommencementMeaning.CC_785_INFORMANT.correct",
+    "route": "C",
+    "dependencies": [],
+    "expected_scope": "Criminal Code 785 (CC-785-INFORMANT). Declared findings for definition before overrides. Test: partXXVII&laysInformation."
+  },
+  {
+    "protocol": "semantica-binding/1",
+    "semantic_id": "calaw-cc-785-information-gate",
+    "project_id": "lean-canadian-law",
+    "project_revision": "calaw-semantics-v2",
+    "lean_module": "CaLaw.Semantics.CcSummaryConvictionCommencementMeaning",
+    "declaration": "CaLaw.Semantics.CcSummaryConvictionCommencementMeaning.CC_785_INFORMATION.evaluate",
+    "sources": [
+      {
+        "source_id": "laws-lois-xml:C-46:785",
+        "revision": "855cdfc",
+        "sha256": "0558f5785f6c1328fdc9b3fe44d0fcbe6a7a9822a5eb500de15e6971f1234fc0",
+        "language": "en"
+      },
+      {
+        "source_id": "laws-lois-xml:C-46:785",
+        "revision": "855cdfc",
+        "sha256": "5058a6a27ddc6de3e470f7048a3178ec2f855d5feb008f17cb94a1acaed73b22",
+        "language": "fr"
+      }
+    ],
+    "interpretation_bundle_id": "interp-cc-785-information-gate-v1",
+    "reference_representation": {
+      "binder": "x : CaLaw.Semantics.CcSummaryConvictionCommencementMeaning.CC_785_INFORMATION.Findings",
+      "proposition": "CaLaw.Semantics.CcSummaryConvictionCommencementMeaning.CC_785_INFORMATION.reference x",
+      "target": "CaLaw.Semantics.CcSummaryConvictionCommencementMeaning.CC_785_INFORMATION.evaluate x = true",
+      "relation": "iff"
+    },
+    "variable_mapping": {
+      "partXXVII": "x.hasPartXXVII = true",
+      "countInInformation": "x.hasCountInInformation = true",
+      "complaint": "x.hasComplaint = true",
+      "justiceAuthorizedToOrderUnderFederalLaw": "x.hasJusticeAuthorizedToOrderUnderFederalLaw = true"
+    },
+    "domain": {},
+    "assumptions": [],
+    "adapter_id": null,
+    "adapter": null,
+    "native_theorem": "CaLaw.Semantics.CcSummaryConvictionCommencementMeaning.CC_785_INFORMATION.correct",
+    "route": "C",
+    "dependencies": [],
+    "expected_scope": "Criminal Code 785 (CC-785-INFORMATION). Declared findings for definition before overrides. Test: partXXVII&(countInInformation|(complaint&justiceAuthorizedToOrderUnderFederalLaw))."
+  },
+  {
+    "protocol": "semantica-binding/1",
+    "semantic_id": "calaw-cc-785-order-gate",
+    "project_id": "lean-canadian-law",
+    "project_revision": "calaw-semantics-v2",
+    "lean_module": "CaLaw.Semantics.CcSummaryConvictionCommencementMeaning",
+    "declaration": "CaLaw.Semantics.CcSummaryConvictionCommencementMeaning.CC_785_ORDER.evaluate",
+    "sources": [
+      {
+        "source_id": "laws-lois-xml:C-46:785",
+        "revision": "855cdfc",
+        "sha256": "0558f5785f6c1328fdc9b3fe44d0fcbe6a7a9822a5eb500de15e6971f1234fc0",
+        "language": "en"
+      },
+      {
+        "source_id": "laws-lois-xml:C-46:785",
+        "revision": "855cdfc",
+        "sha256": "5058a6a27ddc6de3e470f7048a3178ec2f855d5feb008f17cb94a1acaed73b22",
+        "language": "fr"
+      }
+    ],
+    "interpretation_bundle_id": "interp-cc-785-order-gate-v1",
+    "reference_representation": {
+      "binder": "x : CaLaw.Semantics.CcSummaryConvictionCommencementMeaning.CC_785_ORDER.Findings",
+      "proposition": "CaLaw.Semantics.CcSummaryConvictionCommencementMeaning.CC_785_ORDER.reference x",
+      "target": "CaLaw.Semantics.CcSummaryConvictionCommencementMeaning.CC_785_ORDER.evaluate x = true",
+      "relation": "iff"
+    },
+    "variable_mapping": {
+      "partXXVII": "x.hasPartXXVII = true",
+      "moneyOrder": "x.hasMoneyOrder = true",
+      "otherOrder": "x.hasOtherOrder = true"
+    },
+    "domain": {},
+    "assumptions": [],
+    "adapter_id": null,
+    "adapter": null,
+    "native_theorem": "CaLaw.Semantics.CcSummaryConvictionCommencementMeaning.CC_785_ORDER.correct",
+    "route": "C",
+    "dependencies": [],
+    "expected_scope": "Criminal Code 785 (CC-785-ORDER). Declared findings for definition before overrides. Test: partXXVII&(moneyOrder|otherOrder)."
+  },
+  {
+    "protocol": "semantica-binding/1",
+    "semantic_id": "calaw-cc-785-proceedings-gate",
+    "project_id": "lean-canadian-law",
+    "project_revision": "calaw-semantics-v2",
+    "lean_module": "CaLaw.Semantics.CcSummaryConvictionCommencementMeaning",
+    "declaration": "CaLaw.Semantics.CcSummaryConvictionCommencementMeaning.CC_785_PROCEEDINGS.evaluate",
+    "sources": [
+      {
+        "source_id": "laws-lois-xml:C-46:785",
+        "revision": "855cdfc",
+        "sha256": "0558f5785f6c1328fdc9b3fe44d0fcbe6a7a9822a5eb500de15e6971f1234fc0",
+        "language": "en"
+      },
+      {
+        "source_id": "laws-lois-xml:C-46:785",
+        "revision": "855cdfc",
+        "sha256": "5058a6a27ddc6de3e470f7048a3178ec2f855d5feb008f17cb94a1acaed73b22",
+        "language": "fr"
+      }
+    ],
+    "interpretation_bundle_id": "interp-cc-785-proceedings-gate-v1",
+    "reference_representation": {
+      "binder": "x : CaLaw.Semantics.CcSummaryConvictionCommencementMeaning.CC_785_PROCEEDINGS.Findings",
+      "proposition": "CaLaw.Semantics.CcSummaryConvictionCommencementMeaning.CC_785_PROCEEDINGS.reference x",
+      "target": "CaLaw.Semantics.CcSummaryConvictionCommencementMeaning.CC_785_PROCEEDINGS.evaluate x = true",
+      "relation": "iff"
+    },
+    "variable_mapping": {
+      "partXXVII": "x.hasPartXXVII = true",
+      "punishableSummarilyUnderFederalLaw": "x.hasPunishableSummarilyUnderFederalLaw = true",
+      "justiceAuthorizedToMakeOrderUnderFederalLaw": "x.hasJusticeAuthorizedToMakeOrderUnderFederalLaw = true"
+    },
+    "domain": {},
+    "assumptions": [],
+    "adapter_id": null,
+    "adapter": null,
+    "native_theorem": "CaLaw.Semantics.CcSummaryConvictionCommencementMeaning.CC_785_PROCEEDINGS.correct",
+    "route": "C",
+    "dependencies": [],
+    "expected_scope": "Criminal Code 785 (CC-785-PROCEEDINGS). Declared findings for definition before overrides. Test: partXXVII&(punishableSummarilyUnderFederalLaw|justiceAuthorizedToMakeOrderUnderFederalLaw)."
+  },
+  {
+    "protocol": "semantica-binding/1",
+    "semantic_id": "calaw-cc-785-prosecutor-gate",
+    "project_id": "lean-canadian-law",
+    "project_revision": "calaw-semantics-v2",
+    "lean_module": "CaLaw.Semantics.CcSummaryConvictionCommencementMeaning",
+    "declaration": "CaLaw.Semantics.CcSummaryConvictionCommencementMeaning.CC_785_PROSECUTOR.evaluate",
+    "sources": [
+      {
+        "source_id": "laws-lois-xml:C-46:785",
+        "revision": "855cdfc",
+        "sha256": "0558f5785f6c1328fdc9b3fe44d0fcbe6a7a9822a5eb500de15e6971f1234fc0",
+        "language": "en"
+      },
+      {
+        "source_id": "laws-lois-xml:C-46:785",
+        "revision": "855cdfc",
+        "sha256": "5058a6a27ddc6de3e470f7048a3178ec2f855d5feb008f17cb94a1acaed73b22",
+        "language": "fr"
+      }
+    ],
+    "interpretation_bundle_id": "interp-cc-785-prosecutor-gate-v1",
+    "reference_representation": {
+      "binder": "x : CaLaw.Semantics.CcSummaryConvictionCommencementMeaning.CC_785_PROSECUTOR.Findings",
+      "proposition": "CaLaw.Semantics.CcSummaryConvictionCommencementMeaning.CC_785_PROSECUTOR.reference x",
+      "target": "CaLaw.Semantics.CcSummaryConvictionCommencementMeaning.CC_785_PROSECUTOR.evaluate x = true",
+      "relation": "iff"
+    },
+    "variable_mapping": {
+      "partXXVII": "x.hasPartXXVII = true",
+      "attorneyGeneral": "x.hasAttorneyGeneral = true",
+      "representativeOfAttorneyGeneral": "x.hasRepresentativeOfAttorneyGeneral = true",
+      "attorneyGeneralIntervenes": "x.hasAttorneyGeneralIntervenes = true",
+      "informant": "x.hasInformant = true",
+      "representativeOfInformant": "x.hasRepresentativeOfInformant = true"
+    },
+    "domain": {},
+    "assumptions": [],
+    "adapter_id": null,
+    "adapter": null,
+    "native_theorem": "CaLaw.Semantics.CcSummaryConvictionCommencementMeaning.CC_785_PROSECUTOR.correct",
+    "route": "C",
+    "dependencies": [],
+    "expected_scope": "Criminal Code 785 (CC-785-PROSECUTOR). Declared findings for definition before overrides. Test: partXXVII&(attorneyGeneral|representativeOfAttorneyGeneral|(!attorneyGeneralIntervenes&(informant|representativeOfInformant)))."
+  },
+  {
+    "protocol": "semantica-binding/1",
+    "semantic_id": "calaw-cc-785-sentence-gate",
+    "project_id": "lean-canadian-law",
+    "project_revision": "calaw-semantics-v2",
+    "lean_module": "CaLaw.Semantics.CcSummaryConvictionCommencementMeaning",
+    "declaration": "CaLaw.Semantics.CcSummaryConvictionCommencementMeaning.CC_785_SENTENCE.evaluate",
+    "sources": [
+      {
+        "source_id": "laws-lois-xml:C-46:785",
+        "revision": "855cdfc",
+        "sha256": "0558f5785f6c1328fdc9b3fe44d0fcbe6a7a9822a5eb500de15e6971f1234fc0",
+        "language": "en"
+      },
+      {
+        "source_id": "laws-lois-xml:C-46:785",
+        "revision": "855cdfc",
+        "sha256": "5058a6a27ddc6de3e470f7048a3178ec2f855d5feb008f17cb94a1acaed73b22",
+        "language": "fr"
+      }
+    ],
+    "interpretation_bundle_id": "interp-cc-785-sentence-gate-v1",
+    "reference_representation": {
+      "binder": "x : CaLaw.Semantics.CcSummaryConvictionCommencementMeaning.CC_785_SENTENCE.Findings",
+      "proposition": "CaLaw.Semantics.CcSummaryConvictionCommencementMeaning.CC_785_SENTENCE.reference x",
+      "target": "CaLaw.Semantics.CcSummaryConvictionCommencementMeaning.CC_785_SENTENCE.evaluate x = true",
+      "relation": "iff"
+    },
+    "variable_mapping": {
+      "partXXVII": "x.hasPartXXVII = true",
+      "listedDeclaration": "x.hasListedDeclaration = true",
+      "listedOrder": "x.hasListedOrder = true",
+      "listedDisposition": "x.hasListedDisposition = true",
+      "otherListedSentenceCategory": "x.hasOtherListedSentenceCategory = true"
+    },
+    "domain": {},
+    "assumptions": [],
+    "adapter_id": null,
+    "adapter": null,
+    "native_theorem": "CaLaw.Semantics.CcSummaryConvictionCommencementMeaning.CC_785_SENTENCE.correct",
+    "route": "C",
+    "dependencies": [],
+    "expected_scope": "Criminal Code 785 (CC-785-SENTENCE). Declared findings for definition before overrides. Test: partXXVII&(listedDeclaration|listedOrder|listedDisposition|otherListedSentenceCategory)."
+  },
+  {
+    "protocol": "semantica-binding/1",
+    "semantic_id": "calaw-cc-785-summary-conviction-court-gate",
+    "project_id": "lean-canadian-law",
+    "project_revision": "calaw-semantics-v2",
+    "lean_module": "CaLaw.Semantics.CcSummaryConvictionCommencementMeaning",
+    "declaration": "CaLaw.Semantics.CcSummaryConvictionCommencementMeaning.CC_785_SUMMARY_CONVICTION_COURT.evaluate",
+    "sources": [
+      {
+        "source_id": "laws-lois-xml:C-46:785",
+        "revision": "855cdfc",
+        "sha256": "0558f5785f6c1328fdc9b3fe44d0fcbe6a7a9822a5eb500de15e6971f1234fc0",
+        "language": "en"
+      },
+      {
+        "source_id": "laws-lois-xml:C-46:785",
+        "revision": "855cdfc",
+        "sha256": "5058a6a27ddc6de3e470f7048a3178ec2f855d5feb008f17cb94a1acaed73b22",
+        "language": "fr"
+      }
+    ],
+    "interpretation_bundle_id": "interp-cc-785-summary-conviction-court-gate-v1",
+    "reference_representation": {
+      "binder": "x : CaLaw.Semantics.CcSummaryConvictionCommencementMeaning.CC_785_SUMMARY_CONVICTION_COURT.Findings",
+      "proposition": "CaLaw.Semantics.CcSummaryConvictionCommencementMeaning.CC_785_SUMMARY_CONVICTION_COURT.reference x",
+      "target": "CaLaw.Semantics.CcSummaryConvictionCommencementMeaning.CC_785_SUMMARY_CONVICTION_COURT.evaluate x = true",
+      "relation": "iff"
+    },
+    "variable_mapping": {
+      "territorialJurisdiction": "x.hasTerritorialJurisdiction = true",
+      "expressGrantToPerson": "x.hasExpressGrantToPerson = true",
+      "expressGrantToAnyone": "x.hasExpressGrantToAnyone = true",
+      "justice": "x.hasJustice = true",
+      "provincialCourtJudge": "x.hasProvincialCourtJudge = true",
+      "grantToMultipleJustices": "x.hasGrantToMultipleJustices = true"
+    },
+    "domain": {},
+    "assumptions": [],
+    "adapter_id": null,
+    "adapter": null,
+    "native_theorem": "CaLaw.Semantics.CcSummaryConvictionCommencementMeaning.CC_785_SUMMARY_CONVICTION_COURT.correct",
+    "route": "C",
+    "dependencies": [],
+    "expected_scope": "Criminal Code 785 (CC-785-SUMMARY-CONVICTION-COURT). Declared findings for definition before overrides. Test: territorialJurisdiction&(expressGrantToPerson|(!expressGrantToAnyone&(justice|provincialCourtJudge))|(grantToMultipleJustices&provincialCourtJudge))."
+  },
+  {
+    "protocol": "semantica-binding/1",
+    "semantic_id": "calaw-cc-785-trial-gate",
+    "project_id": "lean-canadian-law",
+    "project_revision": "calaw-semantics-v2",
+    "lean_module": "CaLaw.Semantics.CcSummaryConvictionCommencementMeaning",
+    "declaration": "CaLaw.Semantics.CcSummaryConvictionCommencementMeaning.CC_785_TRIAL.evaluate",
+    "sources": [
+      {
+        "source_id": "laws-lois-xml:C-46:785",
+        "revision": "855cdfc",
+        "sha256": "0558f5785f6c1328fdc9b3fe44d0fcbe6a7a9822a5eb500de15e6971f1234fc0",
+        "language": "en"
+      },
+      {
+        "source_id": "laws-lois-xml:C-46:785",
+        "revision": "855cdfc",
+        "sha256": "5058a6a27ddc6de3e470f7048a3178ec2f855d5feb008f17cb94a1acaed73b22",
+        "language": "fr"
+      }
+    ],
+    "interpretation_bundle_id": "interp-cc-785-trial-gate-v1",
+    "reference_representation": {
+      "binder": "x : CaLaw.Semantics.CcSummaryConvictionCommencementMeaning.CC_785_TRIAL.Findings",
+      "proposition": "CaLaw.Semantics.CcSummaryConvictionCommencementMeaning.CC_785_TRIAL.reference x",
+      "target": "CaLaw.Semantics.CcSummaryConvictionCommencementMeaning.CC_785_TRIAL.evaluate x = true",
+      "relation": "iff"
+    },
+    "variable_mapping": {
+      "partXXVII": "x.hasPartXXVII = true",
+      "complaintHearing": "x.hasComplaintHearing = true"
+    },
+    "domain": {},
+    "assumptions": [],
+    "adapter_id": null,
+    "adapter": null,
+    "native_theorem": "CaLaw.Semantics.CcSummaryConvictionCommencementMeaning.CC_785_TRIAL.correct",
+    "route": "C",
+    "dependencies": [],
+    "expected_scope": "Criminal Code 785 (CC-785-TRIAL). Declared findings for definition before overrides. Test: partXXVII&complaintHearing."
+  },
+  {
+    "protocol": "semantica-binding/1",
+    "semantic_id": "calaw-cc-786-1-gate",
+    "project_id": "lean-canadian-law",
+    "project_revision": "calaw-semantics-v2",
+    "lean_module": "CaLaw.Semantics.CcSummaryConvictionCommencementMeaning",
+    "declaration": "CaLaw.Semantics.CcSummaryConvictionCommencementMeaning.CC_786_1.evaluate",
+    "sources": [
+      {
+        "source_id": "laws-lois-xml:C-46:786(1)",
+        "revision": "855cdfc",
+        "sha256": "c5cf0ebd8f00dd23346e288345c088af1abb380a1452297c300f39d78e31d1d4",
+        "language": "en"
+      },
+      {
+        "source_id": "laws-lois-xml:C-46:786(1)",
+        "revision": "855cdfc",
+        "sha256": "b36b38e49bfb1159a761838ab56c5b596c9a67f5009b850273bc6ea5cd2308ef",
+        "language": "fr"
+      }
+    ],
+    "interpretation_bundle_id": "interp-cc-786-1-gate-v1",
+    "reference_representation": {
+      "binder": "x : CaLaw.Semantics.CcSummaryConvictionCommencementMeaning.CC_786_1.Findings",
+      "proposition": "CaLaw.Semantics.CcSummaryConvictionCommencementMeaning.CC_786_1.reference x",
+      "target": "CaLaw.Semantics.CcSummaryConvictionCommencementMeaning.CC_786_1.evaluate x = true",
+      "relation": "iff"
+    },
+    "variable_mapping": {
+      "p1": "x.p1 = true",
+      "p2": "x.p2 = true"
+    },
+    "domain": {},
+    "assumptions": [],
+    "adapter_id": null,
+    "adapter": null,
+    "native_theorem": "CaLaw.Semantics.CcSummaryConvictionCommencementMeaning.CC_786_1.correct",
+    "route": "C",
+    "dependencies": [],
+    "expected_scope": "Criminal Code 786(1) (CC-786-1). Declared findings for applicationGate before overrides. Test: p1&p2."
+  },
+  {
+    "protocol": "semantica-binding/1",
+    "semantic_id": "calaw-cc-786-2-gate",
+    "project_id": "lean-canadian-law",
+    "project_revision": "calaw-semantics-v2",
+    "lean_module": "CaLaw.Semantics.CcSummaryConvictionCommencementMeaning",
+    "declaration": "CaLaw.Semantics.CcSummaryConvictionCommencementMeaning.CC_786_2.evaluate",
+    "sources": [
+      {
+        "source_id": "laws-lois-xml:C-46:786(2)",
+        "revision": "855cdfc",
+        "sha256": "72788ecf2b0e5b255c7f85cb7d978d0e8479ffca2a4e388b0d5369748570fe64",
+        "language": "en"
+      },
+      {
+        "source_id": "laws-lois-xml:C-46:786(2)",
+        "revision": "855cdfc",
+        "sha256": "babb599698e498a13094d7f5b5bc495eeb2daa4036e6e1322dd1e780ed42268c",
+        "language": "fr"
+      }
+    ],
+    "interpretation_bundle_id": "interp-cc-786-2-gate-v1",
+    "reference_representation": {
+      "binder": "x : CaLaw.Semantics.CcSummaryConvictionCommencementMeaning.CC_786_2.Findings",
+      "proposition": "CaLaw.Semantics.CcSummaryConvictionCommencementMeaning.CC_786_2.reference x",
+      "target": "CaLaw.Semantics.CcSummaryConvictionCommencementMeaning.CC_786_2.evaluate x = true",
+      "relation": "iff"
+    },
+    "variable_mapping": {
+      "p1": "x.p1 = true",
+      "p2": "x.p2 = true",
+      "p3": "x.p3 = true",
+      "p4": "x.p4 = true"
+    },
+    "domain": {},
+    "assumptions": [],
+    "adapter_id": null,
+    "adapter": null,
+    "native_theorem": "CaLaw.Semantics.CcSummaryConvictionCommencementMeaning.CC_786_2.correct",
+    "route": "C",
+    "dependencies": [],
+    "expected_scope": "Criminal Code 786(2) (CC-786-2). Declared findings for prohibition before overrides. Test: p1&p2&p3&p4."
+  },
+  {
+    "protocol": "semantica-binding/1",
+    "semantic_id": "calaw-cc-786-2-legacy-gate",
+    "project_id": "lean-canadian-law",
+    "project_revision": "calaw-semantics-v2",
+    "lean_module": "CaLaw.Semantics.CcSummaryConvictionCommencementMeaning",
+    "declaration": "CaLaw.Semantics.CcSummaryConvictionCommencementMeaning.CC_786_2_LEGACY.evaluate",
+    "sources": [
+      {
+        "source_id": "laws-lois-xml:C-46:786(2)",
+        "revision": "855cdfc",
+        "sha256": "72788ecf2b0e5b255c7f85cb7d978d0e8479ffca2a4e388b0d5369748570fe64",
+        "language": "en"
+      },
+      {
+        "source_id": "laws-lois-xml:C-46:786(2)",
+        "revision": "855cdfc",
+        "sha256": "babb599698e498a13094d7f5b5bc495eeb2daa4036e6e1322dd1e780ed42268c",
+        "language": "fr"
+      }
+    ],
+    "interpretation_bundle_id": "interp-cc-786-2-legacy-gate-v1",
+    "reference_representation": {
+      "binder": "x : CaLaw.Semantics.CcSummaryConvictionCommencementMeaning.CC_786_2_LEGACY.Findings",
+      "proposition": "CaLaw.Semantics.CcSummaryConvictionCommencementMeaning.CC_786_2_LEGACY.reference x",
+      "target": "CaLaw.Semantics.CcSummaryConvictionCommencementMeaning.CC_786_2_LEGACY.evaluate x = true",
+      "relation": "iff"
+    },
+    "variable_mapping": {
+      "p1": "x.p1 = true",
+      "p2": "x.p2 = true",
+      "p3": "x.p3 = true",
+      "p4": "x.p4 = true"
+    },
+    "domain": {},
+    "assumptions": [],
+    "adapter_id": null,
+    "adapter": null,
+    "native_theorem": "CaLaw.Semantics.CcSummaryConvictionCommencementMeaning.CC_786_2_LEGACY.correct",
+    "route": "C",
+    "dependencies": [],
+    "expected_scope": "Criminal Code 786(2) (CC-786-2-LEGACY). Declared findings for prohibition before overrides. Test: p1&p2&p3&p4."
+  },
+  {
+    "protocol": "semantica-binding/1",
+    "semantic_id": "calaw-cc-787-1-gate",
+    "project_id": "lean-canadian-law",
+    "project_revision": "calaw-semantics-v2",
+    "lean_module": "CaLaw.Semantics.CcSummaryConvictionCommencementMeaning",
+    "declaration": "CaLaw.Semantics.CcSummaryConvictionCommencementMeaning.CC_787_1.evaluate",
+    "sources": [
+      {
+        "source_id": "laws-lois-xml:C-46:787(1)",
+        "revision": "855cdfc",
+        "sha256": "833c797fb3b7d60e9df90686a8bb015ef3a609fe3d6c75f92ee83dd2248b9a2c",
+        "language": "en"
+      },
+      {
+        "source_id": "laws-lois-xml:C-46:787(1)",
+        "revision": "855cdfc",
+        "sha256": "7963c99b6b0f7ed1e685b25aaa0f50c148cd7d4ba1ea4d4d8e4c623524880dd3",
+        "language": "fr"
+      }
+    ],
+    "interpretation_bundle_id": "interp-cc-787-1-gate-v1",
+    "reference_representation": {
+      "binder": "x : CaLaw.Semantics.CcSummaryConvictionCommencementMeaning.CC_787_1.Findings",
+      "proposition": "CaLaw.Semantics.CcSummaryConvictionCommencementMeaning.CC_787_1.reference x",
+      "target": "CaLaw.Semantics.CcSummaryConvictionCommencementMeaning.CC_787_1.evaluate x = true",
+      "relation": "iff"
+    },
+    "variable_mapping": {
+      "p1": "x.p1 = true",
+      "p2": "x.p2 = true"
+    },
+    "domain": {},
+    "assumptions": [],
+    "adapter_id": null,
+    "adapter": null,
+    "native_theorem": "CaLaw.Semantics.CcSummaryConvictionCommencementMeaning.CC_787_1.correct",
+    "route": "C",
+    "dependencies": [],
+    "expected_scope": "Criminal Code 787(1) (CC-787-1). Declared findings for penalty before overrides. Test: p1&p2."
+  },
+  {
+    "protocol": "semantica-binding/1",
+    "semantic_id": "calaw-cc-787-2-gate",
+    "project_id": "lean-canadian-law",
+    "project_revision": "calaw-semantics-v2",
+    "lean_module": "CaLaw.Semantics.CcSummaryConvictionCommencementMeaning",
+    "declaration": "CaLaw.Semantics.CcSummaryConvictionCommencementMeaning.CC_787_2.evaluate",
+    "sources": [
+      {
+        "source_id": "laws-lois-xml:C-46:787(2)",
+        "revision": "855cdfc",
+        "sha256": "909db4324567b99098fda5626bfe6d2fdf7e645c8f3d007a48eaba533c6acd1f",
+        "language": "en"
+      },
+      {
+        "source_id": "laws-lois-xml:C-46:787(2)",
+        "revision": "855cdfc",
+        "sha256": "0e57be8adeaa59c63da590a8be8b0b3142eac55baa2e8457512188872ccfc501",
+        "language": "fr"
+      }
+    ],
+    "interpretation_bundle_id": "interp-cc-787-2-gate-v1",
+    "reference_representation": {
+      "binder": "x : CaLaw.Semantics.CcSummaryConvictionCommencementMeaning.CC_787_2.Findings",
+      "proposition": "CaLaw.Semantics.CcSummaryConvictionCommencementMeaning.CC_787_2.reference x",
+      "target": "CaLaw.Semantics.CcSummaryConvictionCommencementMeaning.CC_787_2.evaluate x = true",
+      "relation": "iff"
+    },
+    "variable_mapping": {
+      "p1": "x.p1 = true",
+      "p2": "x.p2 = true"
+    },
+    "domain": {},
+    "assumptions": [],
+    "adapter_id": null,
+    "adapter": null,
+    "native_theorem": "CaLaw.Semantics.CcSummaryConvictionCommencementMeaning.CC_787_2.correct",
+    "route": "C",
+    "dependencies": [],
+    "expected_scope": "Criminal Code 787(2) (CC-787-2). Declared findings for power before overrides. Test: p1&p2."
+  },
+  {
+    "protocol": "semantica-binding/1",
+    "semantic_id": "calaw-cc-788-1-gate",
+    "project_id": "lean-canadian-law",
+    "project_revision": "calaw-semantics-v2",
+    "lean_module": "CaLaw.Semantics.CcSummaryConvictionCommencementMeaning",
+    "declaration": "CaLaw.Semantics.CcSummaryConvictionCommencementMeaning.CC_788_1.evaluate",
+    "sources": [
+      {
+        "source_id": "laws-lois-xml:C-46:788(1)",
+        "revision": "855cdfc",
+        "sha256": "13608360969cab4e92394ad606f2684322e4b6ea8104ae23cf3a7f6dcae48025",
+        "language": "en"
+      },
+      {
+        "source_id": "laws-lois-xml:C-46:788(1)",
+        "revision": "855cdfc",
+        "sha256": "dc82addb28e12028c0260267e79d9a0b9fbd58b1eacec596b12d18f74538682d",
+        "language": "fr"
+      }
+    ],
+    "interpretation_bundle_id": "interp-cc-788-1-gate-v1",
+    "reference_representation": {
+      "binder": "x : CaLaw.Semantics.CcSummaryConvictionCommencementMeaning.CC_788_1.Findings",
+      "proposition": "CaLaw.Semantics.CcSummaryConvictionCommencementMeaning.CC_788_1.reference x",
+      "target": "CaLaw.Semantics.CcSummaryConvictionCommencementMeaning.CC_788_1.evaluate x = true",
+      "relation": "iff"
+    },
+    "variable_mapping": {
+      "p1": "x.p1 = true"
+    },
+    "domain": {},
+    "assumptions": [],
+    "adapter_id": null,
+    "adapter": null,
+    "native_theorem": "CaLaw.Semantics.CcSummaryConvictionCommencementMeaning.CC_788_1.correct",
+    "route": "C",
+    "dependencies": [],
+    "expected_scope": "Criminal Code 788(1) (CC-788-1). Declared findings for duty before overrides. Test: p1."
+  },
+  {
+    "protocol": "semantica-binding/1",
+    "semantic_id": "calaw-cc-788-2-a-gate",
+    "project_id": "lean-canadian-law",
+    "project_revision": "calaw-semantics-v2",
+    "lean_module": "CaLaw.Semantics.CcSummaryConvictionCommencementMeaning",
+    "declaration": "CaLaw.Semantics.CcSummaryConvictionCommencementMeaning.CC_788_2_a.evaluate",
+    "sources": [
+      {
+        "source_id": "laws-lois-xml:C-46:788(2)",
+        "revision": "855cdfc",
+        "sha256": "9ae02f7e7fa90ebf0c73d69bd6b61ae1f6339b61079dab40fa1fc94bc8c461cf",
+        "language": "en"
+      },
+      {
+        "source_id": "laws-lois-xml:C-46:788(2)",
+        "revision": "855cdfc",
+        "sha256": "208cbd3fbaa570279f991bfd41628fa219f43fd9d3837b07a308be7cf3a49230",
+        "language": "fr"
+      }
+    ],
+    "interpretation_bundle_id": "interp-cc-788-2-a-gate-v1",
+    "reference_representation": {
+      "binder": "x : CaLaw.Semantics.CcSummaryConvictionCommencementMeaning.CC_788_2_a.Findings",
+      "proposition": "CaLaw.Semantics.CcSummaryConvictionCommencementMeaning.CC_788_2_a.reference x",
+      "target": "CaLaw.Semantics.CcSummaryConvictionCommencementMeaning.CC_788_2_a.evaluate x = true",
+      "relation": "iff"
+    },
+    "variable_mapping": {
+      "p1": "x.p1 = true"
+    },
+    "domain": {},
+    "assumptions": [],
+    "adapter_id": null,
+    "adapter": null,
+    "native_theorem": "CaLaw.Semantics.CcSummaryConvictionCommencementMeaning.CC_788_2_a.correct",
+    "route": "C",
+    "dependencies": [],
+    "expected_scope": "Criminal Code 788(2)(a) (CC-788-2-a). Declared findings for power before overrides. Test: p1."
+  },
+  {
+    "protocol": "semantica-binding/1",
+    "semantic_id": "calaw-cc-788-2-b-gate",
+    "project_id": "lean-canadian-law",
+    "project_revision": "calaw-semantics-v2",
+    "lean_module": "CaLaw.Semantics.CcSummaryConvictionCommencementMeaning",
+    "declaration": "CaLaw.Semantics.CcSummaryConvictionCommencementMeaning.CC_788_2_b.evaluate",
+    "sources": [
+      {
+        "source_id": "laws-lois-xml:C-46:788(2)",
+        "revision": "855cdfc",
+        "sha256": "9ae02f7e7fa90ebf0c73d69bd6b61ae1f6339b61079dab40fa1fc94bc8c461cf",
+        "language": "en"
+      },
+      {
+        "source_id": "laws-lois-xml:C-46:788(2)",
+        "revision": "855cdfc",
+        "sha256": "208cbd3fbaa570279f991bfd41628fa219f43fd9d3837b07a308be7cf3a49230",
+        "language": "fr"
+      }
+    ],
+    "interpretation_bundle_id": "interp-cc-788-2-b-gate-v1",
+    "reference_representation": {
+      "binder": "x : CaLaw.Semantics.CcSummaryConvictionCommencementMeaning.CC_788_2_b.Findings",
+      "proposition": "CaLaw.Semantics.CcSummaryConvictionCommencementMeaning.CC_788_2_b.reference x",
+      "target": "CaLaw.Semantics.CcSummaryConvictionCommencementMeaning.CC_788_2_b.evaluate x = true",
+      "relation": "iff"
+    },
+    "variable_mapping": {
+      "p1": "x.p1 = true"
+    },
+    "domain": {},
+    "assumptions": [],
+    "adapter_id": null,
+    "adapter": null,
+    "native_theorem": "CaLaw.Semantics.CcSummaryConvictionCommencementMeaning.CC_788_2_b.correct",
+    "route": "C",
+    "dependencies": [],
+    "expected_scope": "Criminal Code 788(2)(b) (CC-788-2-b). Declared findings for power before overrides. Test: p1."
+  },
+  {
+    "protocol": "semantica-binding/1",
+    "semantic_id": "calaw-cc-788-2-c-gate",
+    "project_id": "lean-canadian-law",
+    "project_revision": "calaw-semantics-v2",
+    "lean_module": "CaLaw.Semantics.CcSummaryConvictionCommencementMeaning",
+    "declaration": "CaLaw.Semantics.CcSummaryConvictionCommencementMeaning.CC_788_2_c.evaluate",
+    "sources": [
+      {
+        "source_id": "laws-lois-xml:C-46:788(2)",
+        "revision": "855cdfc",
+        "sha256": "9ae02f7e7fa90ebf0c73d69bd6b61ae1f6339b61079dab40fa1fc94bc8c461cf",
+        "language": "en"
+      },
+      {
+        "source_id": "laws-lois-xml:C-46:788(2)",
+        "revision": "855cdfc",
+        "sha256": "208cbd3fbaa570279f991bfd41628fa219f43fd9d3837b07a308be7cf3a49230",
+        "language": "fr"
+      }
+    ],
+    "interpretation_bundle_id": "interp-cc-788-2-c-gate-v1",
+    "reference_representation": {
+      "binder": "x : CaLaw.Semantics.CcSummaryConvictionCommencementMeaning.CC_788_2_c.Findings",
+      "proposition": "CaLaw.Semantics.CcSummaryConvictionCommencementMeaning.CC_788_2_c.reference x",
+      "target": "CaLaw.Semantics.CcSummaryConvictionCommencementMeaning.CC_788_2_c.evaluate x = true",
+      "relation": "iff"
+    },
+    "variable_mapping": {
+      "p1": "x.p1 = true"
+    },
+    "domain": {},
+    "assumptions": [],
+    "adapter_id": null,
+    "adapter": null,
+    "native_theorem": "CaLaw.Semantics.CcSummaryConvictionCommencementMeaning.CC_788_2_c.correct",
+    "route": "C",
+    "dependencies": [],
+    "expected_scope": "Criminal Code 788(2)(c) (CC-788-2-c). Declared findings for power before overrides. Test: p1."
+  },
+  {
+    "protocol": "semantica-binding/1",
+    "semantic_id": "calaw-cc-789-1-a-gate",
+    "project_id": "lean-canadian-law",
+    "project_revision": "calaw-semantics-v2",
+    "lean_module": "CaLaw.Semantics.CcSummaryConvictionCommencementMeaning",
+    "declaration": "CaLaw.Semantics.CcSummaryConvictionCommencementMeaning.CC_789_1_a.evaluate",
+    "sources": [
+      {
+        "source_id": "laws-lois-xml:C-46:789(1)",
+        "revision": "855cdfc",
+        "sha256": "1ec2e5b3164a764497a63b88ab70fd2d9f844413ed581b06ca22d7376e535de9",
+        "language": "en"
+      },
+      {
+        "source_id": "laws-lois-xml:C-46:789(1)",
+        "revision": "855cdfc",
+        "sha256": "2de9def0e9b15d947c263905809233ac6c0afa1aa42c7292bfc45219abe8243a",
+        "language": "fr"
+      }
+    ],
+    "interpretation_bundle_id": "interp-cc-789-1-a-gate-v1",
+    "reference_representation": {
+      "binder": "x : CaLaw.Semantics.CcSummaryConvictionCommencementMeaning.CC_789_1_a.Findings",
+      "proposition": "CaLaw.Semantics.CcSummaryConvictionCommencementMeaning.CC_789_1_a.reference x",
+      "target": "CaLaw.Semantics.CcSummaryConvictionCommencementMeaning.CC_789_1_a.evaluate x = true",
+      "relation": "iff"
+    },
+    "variable_mapping": {
+      "p1": "x.p1 = true"
+    },
+    "domain": {},
+    "assumptions": [],
+    "adapter_id": null,
+    "adapter": null,
+    "native_theorem": "CaLaw.Semantics.CcSummaryConvictionCommencementMeaning.CC_789_1_a.correct",
+    "route": "C",
+    "dependencies": [],
+    "expected_scope": "Criminal Code 789(1)(a) (CC-789-1-a). Declared findings for duty before overrides. Test: p1."
+  },
+  {
+    "protocol": "semantica-binding/1",
+    "semantic_id": "calaw-cc-789-1-b-multiple-gate",
+    "project_id": "lean-canadian-law",
+    "project_revision": "calaw-semantics-v2",
+    "lean_module": "CaLaw.Semantics.CcSummaryConvictionCommencementMeaning",
+    "declaration": "CaLaw.Semantics.CcSummaryConvictionCommencementMeaning.CC_789_1_b_MULTIPLE.evaluate",
+    "sources": [
+      {
+        "source_id": "laws-lois-xml:C-46:789(1)",
+        "revision": "855cdfc",
+        "sha256": "1ec2e5b3164a764497a63b88ab70fd2d9f844413ed581b06ca22d7376e535de9",
+        "language": "en"
+      },
+      {
+        "source_id": "laws-lois-xml:C-46:789(1)",
+        "revision": "855cdfc",
+        "sha256": "2de9def0e9b15d947c263905809233ac6c0afa1aa42c7292bfc45219abe8243a",
+        "language": "fr"
+      }
+    ],
+    "interpretation_bundle_id": "interp-cc-789-1-b-multiple-gate-v1",
+    "reference_representation": {
+      "binder": "x : CaLaw.Semantics.CcSummaryConvictionCommencementMeaning.CC_789_1_b_MULTIPLE.Findings",
+      "proposition": "CaLaw.Semantics.CcSummaryConvictionCommencementMeaning.CC_789_1_b_MULTIPLE.reference x",
+      "target": "CaLaw.Semantics.CcSummaryConvictionCommencementMeaning.CC_789_1_b_MULTIPLE.evaluate x = true",
+      "relation": "iff"
+    },
+    "variable_mapping": {
+      "p1": "x.p1 = true"
+    },
+    "domain": {},
+    "assumptions": [],
+    "adapter_id": null,
+    "adapter": null,
+    "native_theorem": "CaLaw.Semantics.CcSummaryConvictionCommencementMeaning.CC_789_1_b_MULTIPLE.correct",
+    "route": "C",
+    "dependencies": [],
+    "expected_scope": "Criminal Code 789(1)(b) (CC-789-1-b-MULTIPLE). Declared findings for permission before overrides. Test: p1."
+  },
+  {
+    "protocol": "semantica-binding/1",
+    "semantic_id": "calaw-cc-789-1-b-counts-gate",
+    "project_id": "lean-canadian-law",
+    "project_revision": "calaw-semantics-v2",
+    "lean_module": "CaLaw.Semantics.CcSummaryConvictionCommencementMeaning",
+    "declaration": "CaLaw.Semantics.CcSummaryConvictionCommencementMeaning.CC_789_1_b_COUNTS.evaluate",
+    "sources": [
+      {
+        "source_id": "laws-lois-xml:C-46:789(1)",
+        "revision": "855cdfc",
+        "sha256": "1ec2e5b3164a764497a63b88ab70fd2d9f844413ed581b06ca22d7376e535de9",
+        "language": "en"
+      },
+      {
+        "source_id": "laws-lois-xml:C-46:789(1)",
+        "revision": "855cdfc",
+        "sha256": "2de9def0e9b15d947c263905809233ac6c0afa1aa42c7292bfc45219abe8243a",
+        "language": "fr"
+      }
+    ],
+    "interpretation_bundle_id": "interp-cc-789-1-b-counts-gate-v1",
+    "reference_representation": {
+      "binder": "x : CaLaw.Semantics.CcSummaryConvictionCommencementMeaning.CC_789_1_b_COUNTS.Findings",
+      "proposition": "CaLaw.Semantics.CcSummaryConvictionCommencementMeaning.CC_789_1_b_COUNTS.reference x",
+      "target": "CaLaw.Semantics.CcSummaryConvictionCommencementMeaning.CC_789_1_b_COUNTS.evaluate x = true",
+      "relation": "iff"
+    },
+    "variable_mapping": {
+      "p1": "x.p1 = true",
+      "p2": "x.p2 = true"
+    },
+    "domain": {},
+    "assumptions": [],
+    "adapter_id": null,
+    "adapter": null,
+    "native_theorem": "CaLaw.Semantics.CcSummaryConvictionCommencementMeaning.CC_789_1_b_COUNTS.correct",
+    "route": "C",
+    "dependencies": [],
+    "expected_scope": "Criminal Code 789(1)(b) (CC-789-1-b-COUNTS). Declared findings for duty before overrides. Test: p1&p2."
+  },
+  {
+    "protocol": "semantica-binding/1",
+    "semantic_id": "calaw-cc-789-2-gate",
+    "project_id": "lean-canadian-law",
+    "project_revision": "calaw-semantics-v2",
+    "lean_module": "CaLaw.Semantics.CcSummaryConvictionCommencementMeaning",
+    "declaration": "CaLaw.Semantics.CcSummaryConvictionCommencementMeaning.CC_789_2.evaluate",
+    "sources": [
+      {
+        "source_id": "laws-lois-xml:C-46:789(2)",
+        "revision": "855cdfc",
+        "sha256": "e2c38a5f4c77096c57196e75c658d7e19cd21e23e06c74c0948206a5b1a127f0",
+        "language": "en"
+      },
+      {
+        "source_id": "laws-lois-xml:C-46:789(2)",
+        "revision": "855cdfc",
+        "sha256": "eb99ba6dc71f603fc21b9cff344af209dc2cf68a9d30b44315a19a5ea1255ba6",
+        "language": "fr"
+      }
+    ],
+    "interpretation_bundle_id": "interp-cc-789-2-gate-v1",
+    "reference_representation": {
+      "binder": "x : CaLaw.Semantics.CcSummaryConvictionCommencementMeaning.CC_789_2.Findings",
+      "proposition": "CaLaw.Semantics.CcSummaryConvictionCommencementMeaning.CC_789_2.reference x",
+      "target": "CaLaw.Semantics.CcSummaryConvictionCommencementMeaning.CC_789_2.evaluate x = true",
+      "relation": "iff"
+    },
+    "variable_mapping": {
+      "p1": "x.p1 = true",
+      "p2": "x.p2 = true"
+    },
+    "domain": {},
+    "assumptions": [],
+    "adapter_id": null,
+    "adapter": null,
+    "native_theorem": "CaLaw.Semantics.CcSummaryConvictionCommencementMeaning.CC_789_2.correct",
+    "route": "C",
+    "dependencies": [],
+    "expected_scope": "Criminal Code 789(2) (CC-789-2). Declared findings for prohibition before overrides. Test: p1&p2."
+  },
+  {
+    "protocol": "semantica-binding/1",
+    "semantic_id": "calaw-cc-790-1-gate",
+    "project_id": "lean-canadian-law",
+    "project_revision": "calaw-semantics-v2",
+    "lean_module": "CaLaw.Semantics.CcSummaryConvictionCommencementMeaning",
+    "declaration": "CaLaw.Semantics.CcSummaryConvictionCommencementMeaning.CC_790_1.evaluate",
+    "sources": [
+      {
+        "source_id": "laws-lois-xml:C-46:790(1)",
+        "revision": "855cdfc",
+        "sha256": "3db54396e49240fd044cd6327eb5cf561250c46fe62c21f4140e297b974783dd",
+        "language": "en"
+      },
+      {
+        "source_id": "laws-lois-xml:C-46:790(1)",
+        "revision": "855cdfc",
+        "sha256": "496dcca61cc477777b1790a60bc1af8105ec8955809a9e7ea3332709d6943c5c",
+        "language": "fr"
+      }
+    ],
+    "interpretation_bundle_id": "interp-cc-790-1-gate-v1",
+    "reference_representation": {
+      "binder": "x : CaLaw.Semantics.CcSummaryConvictionCommencementMeaning.CC_790_1.Findings",
+      "proposition": "CaLaw.Semantics.CcSummaryConvictionCommencementMeaning.CC_790_1.reference x",
+      "target": "CaLaw.Semantics.CcSummaryConvictionCommencementMeaning.CC_790_1.evaluate x = true",
+      "relation": "iff"
+    },
+    "variable_mapping": {
+      "p1": "x.p1 = true"
+    },
+    "domain": {},
+    "assumptions": [],
+    "adapter_id": null,
+    "adapter": null,
+    "native_theorem": "CaLaw.Semantics.CcSummaryConvictionCommencementMeaning.CC_790_1.correct",
+    "route": "C",
+    "dependencies": [],
+    "expected_scope": "Criminal Code 790(1) (CC-790-1). Declared findings for saving before overrides. Test: p1."
+  },
+  {
+    "protocol": "semantica-binding/1",
+    "semantic_id": "calaw-cc-790-2-trial-gate",
+    "project_id": "lean-canadian-law",
+    "project_revision": "calaw-semantics-v2",
+    "lean_module": "CaLaw.Semantics.CcSummaryConvictionCommencementMeaning",
+    "declaration": "CaLaw.Semantics.CcSummaryConvictionCommencementMeaning.CC_790_2_TRIAL.evaluate",
+    "sources": [
+      {
+        "source_id": "laws-lois-xml:C-46:790(2)",
+        "revision": "855cdfc",
+        "sha256": "a1b1f23e3451e6bd2a6a59bf45f65c31dffae41b880753dde42ecad919af312e",
+        "language": "en"
+      },
+      {
+        "source_id": "laws-lois-xml:C-46:790(2)",
+        "revision": "855cdfc",
+        "sha256": "4ee4863332b8e7d8c256e89541bd3c4792c34297c19da435adfd587df6093eb3",
+        "language": "fr"
+      }
+    ],
+    "interpretation_bundle_id": "interp-cc-790-2-trial-gate-v1",
+    "reference_representation": {
+      "binder": "x : CaLaw.Semantics.CcSummaryConvictionCommencementMeaning.CC_790_2_TRIAL.Findings",
+      "proposition": "CaLaw.Semantics.CcSummaryConvictionCommencementMeaning.CC_790_2_TRIAL.reference x",
+      "target": "CaLaw.Semantics.CcSummaryConvictionCommencementMeaning.CC_790_2_TRIAL.evaluate x = true",
+      "relation": "iff"
+    },
+    "variable_mapping": {
+      "p1": "x.p1 = true"
+    },
+    "domain": {},
+    "assumptions": [],
+    "adapter_id": null,
+    "adapter": null,
+    "native_theorem": "CaLaw.Semantics.CcSummaryConvictionCommencementMeaning.CC_790_2_TRIAL.correct",
+    "route": "C",
+    "dependencies": [],
+    "expected_scope": "Criminal Code 790(2) (CC-790-2-TRIAL). Declared findings for duty before overrides. Test: p1."
+  },
+  {
+    "protocol": "semantica-binding/1",
+    "semantic_id": "calaw-cc-790-2-after-gate",
+    "project_id": "lean-canadian-law",
+    "project_revision": "calaw-semantics-v2",
+    "lean_module": "CaLaw.Semantics.CcSummaryConvictionCommencementMeaning",
+    "declaration": "CaLaw.Semantics.CcSummaryConvictionCommencementMeaning.CC_790_2_AFTER.evaluate",
+    "sources": [
+      {
+        "source_id": "laws-lois-xml:C-46:790(2)",
+        "revision": "855cdfc",
+        "sha256": "a1b1f23e3451e6bd2a6a59bf45f65c31dffae41b880753dde42ecad919af312e",
+        "language": "en"
+      },
+      {
+        "source_id": "laws-lois-xml:C-46:790(2)",
+        "revision": "855cdfc",
+        "sha256": "4ee4863332b8e7d8c256e89541bd3c4792c34297c19da435adfd587df6093eb3",
+        "language": "fr"
+      }
+    ],
+    "interpretation_bundle_id": "interp-cc-790-2-after-gate-v1",
+    "reference_representation": {
+      "binder": "x : CaLaw.Semantics.CcSummaryConvictionCommencementMeaning.CC_790_2_AFTER.Findings",
+      "proposition": "CaLaw.Semantics.CcSummaryConvictionCommencementMeaning.CC_790_2_AFTER.reference x",
+      "target": "CaLaw.Semantics.CcSummaryConvictionCommencementMeaning.CC_790_2_AFTER.evaluate x = true",
+      "relation": "iff"
+    },
+    "variable_mapping": {
+      "p1": "x.p1 = true",
+      "p2": "x.p2 = true"
+    },
+    "domain": {},
+    "assumptions": [],
+    "adapter_id": null,
+    "adapter": null,
+    "native_theorem": "CaLaw.Semantics.CcSummaryConvictionCommencementMeaning.CC_790_2_AFTER.correct",
+    "route": "C",
+    "dependencies": [],
+    "expected_scope": "Criminal Code 790(2) (CC-790-2-AFTER). Declared findings for power before overrides. Test: p1&p2."
   }
 ]

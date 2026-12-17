@@ -32402,5 +32402,1315 @@
     "original_domain": {},
     "evaluator": "CaLaw.Semantics.CcConditionalSentenceConditionsMeaning.CC_742p31_4.evaluate",
     "correspondence": "CaLaw.Semantics.CcConditionalSentenceConditionsMeaning.CC_742p31_4.correct"
+  },
+  "calaw-cc-743-gate": {
+    "bundle": "interp-cc-743-gate-v1",
+    "sha256": "00b5f60ce5e6db9c606b7534353b221489b556a812782e2fe77d66344457a1b0",
+    "input_context": [
+      "Same subject, proceeding and relevant period. & requires both, | allows either or both, ! negates.",
+      "The test checks satisfaction of the listed premises only. Each conditional direction is satisfied when inapplicable or complied with.",
+      "p1 = The person is convicted of an indictable offence.",
+      "p2 = No punishment is specially provided for the offence."
+    ],
+    "original_domain": {},
+    "evaluator": "CaLaw.Semantics.CustodySentenceCalculationMeaning.CC_743.evaluate",
+    "correspondence": "CaLaw.Semantics.CustodySentenceCalculationMeaning.CC_743.correct"
+  },
+  "calaw-cc-743.1-1-gate": {
+    "bundle": "interp-cc-743.1-1-gate-v1",
+    "sha256": "3ae7ea2aebf04a85996642b8bda1c24f008d90a97577d2d7c5e02181bb789eb7",
+    "input_context": [
+      "Same subject, proceeding and relevant period. & requires both, | allows either or both, ! negates.",
+      "The test checks satisfaction of the listed premises only. Each conditional direction is satisfied when inapplicable or complied with.",
+      "p1 = No other provision provides otherwise. The French text specifies that the contrary provision is in this Act or another federal Act.",
+      "p2 = The person is sentenced to imprisonment for life, to a term of at least two years, or to consecutive terms each shorter than two years whose aggregate is at least two years."
+    ],
+    "original_domain": {},
+    "evaluator": "CaLaw.Semantics.CustodySentenceCalculationMeaning.CC_743_1_1.evaluate",
+    "correspondence": "CaLaw.Semantics.CustodySentenceCalculationMeaning.CC_743_1_1.correct"
+  },
+  "calaw-cc-743.1-2-gate": {
+    "bundle": "interp-cc-743.1-2-gate-v1",
+    "sha256": "60fe5cba9c5395dc97559d3a5b7928fbcc309c0747f6ca8e64cecf8c260541c8",
+    "input_context": [
+      "Same subject, proceeding and relevant period. & requires both, | allows either or both, ! negates.",
+      "The test checks satisfaction of the listed premises only. Each conditional direction is satisfied when inapplicable or complied with.",
+      "p1 = The person was sentenced to imprisonment in a penitentiary.",
+      "p2 = Before that sentence expires, the person is sentenced to imprisonment for a term of less than two years."
+    ],
+    "original_domain": {},
+    "evaluator": "CaLaw.Semantics.CustodySentenceCalculationMeaning.CC_743_1_2.evaluate",
+    "correspondence": "CaLaw.Semantics.CustodySentenceCalculationMeaning.CC_743_1_2.correct"
+  },
+  "calaw-cc-743.1-3-gate": {
+    "bundle": "interp-cc-743.1-3-gate-v1",
+    "sha256": "c2806609a8bfe91b2aec3cc2ceeb403c50c66a97e007cb9906136d8b016ea920",
+    "input_context": [
+      "Same subject, proceeding and relevant period. & requires both, | allows either or both, ! negates.",
+      "The test checks satisfaction of the listed premises only. Each conditional direction is satisfied when inapplicable or complied with.",
+      "p1 = The person is sentenced to imprisonment.",
+      "p2 = The person is not required to be sentenced under subsection (1) or (2).",
+      "p3 = No special prison is prescribed by law.",
+      "p4 = The provincial prison or other place is one in which the imprisonment may lawfully be executed."
+    ],
+    "original_domain": {},
+    "evaluator": "CaLaw.Semantics.CustodySentenceCalculationMeaning.CC_743_1_3.evaluate",
+    "correspondence": "CaLaw.Semantics.CustodySentenceCalculationMeaning.CC_743_1_3.correct"
+  },
+  "calaw-cc-743.1-3.1-gate": {
+    "bundle": "interp-cc-743.1-3.1-gate-v1",
+    "sha256": "2aec867455f90ac943715f99534f0f451ac71046477387dbd17f61add4336caf",
+    "input_context": [
+      "Same subject, proceeding and relevant period. & requires both, | allows either or both, ! negates.",
+      "The test checks satisfaction of the listed premises only. Each conditional direction is satisfied when inapplicable or complied with.",
+      "p1 = The offender is subject to long-term supervision under Part XXIV.",
+      "p2 = The offender is sentenced for another offence during the supervision period."
+    ],
+    "original_domain": {},
+    "evaluator": "CaLaw.Semantics.CustodySentenceCalculationMeaning.CC_743_1_3_1.evaluate",
+    "correspondence": "CaLaw.Semantics.CustodySentenceCalculationMeaning.CC_743_1_3_1.correct"
+  },
+  "calaw-cc-743.1-4-gate": {
+    "bundle": "interp-cc-743.1-4-gate-v1",
+    "sha256": "db9015f7c8921fd1e26dc7f91a7d831d09688dc9e93d796fe6523eafe0ed4e73",
+    "input_context": [
+      "Same subject, proceeding and relevant period. & requires both, | allows either or both, ! negates.",
+      "The test checks satisfaction of the listed premises only. Each conditional direction is satisfied when inapplicable or complied with.",
+      "p1 = The person is lawfully imprisoned in a place other than a penitentiary when sentenced to penitentiary imprisonment.",
+      "p2 = No provision provides otherwise."
+    ],
+    "original_domain": {},
+    "evaluator": "CaLaw.Semantics.CustodySentenceCalculationMeaning.CC_743_1_4.evaluate",
+    "correspondence": "CaLaw.Semantics.CustodySentenceCalculationMeaning.CC_743_1_4.correct"
+  },
+  "calaw-cc-743.1-5-gate": {
+    "bundle": "interp-cc-743.1-5-gate-v1",
+    "sha256": "cc4eec407bcd6ba3a3221b4c090fa0453a3b684ef5f3a6610860e6cd5dbf548a",
+    "input_context": [
+      "Same subject, proceeding and relevant period. & requires both, | allows either or both, ! negates.",
+      "The test checks satisfaction of the listed premises only. Each conditional direction is satisfied when inapplicable or complied with.",
+      "p1 = The person is imprisoned in a prison or other place of confinement outside a penitentiary.",
+      "p2 = The person is subject to two or more consecutive terms, each shorter than two years.",
+      "p3 = The aggregate unexpired portions at the time in question amount to at least two years."
+    ],
+    "original_domain": {},
+    "evaluator": "CaLaw.Semantics.CustodySentenceCalculationMeaning.CC_743_1_5.evaluate",
+    "correspondence": "CaLaw.Semantics.CustodySentenceCalculationMeaning.CC_743_1_5.correct"
+  },
+  "calaw-cc-743.1-5-reduced-gate": {
+    "bundle": "interp-cc-743.1-5-reduced-gate-v1",
+    "sha256": "b060a627003875a54c6387625493c4f070c85b18589483d9c5888d4431bc9200",
+    "input_context": [
+      "Same subject, proceeding and relevant period. & requires both, | allows either or both, ! negates.",
+      "The test checks satisfaction of the listed premises only. Each conditional direction is satisfied when inapplicable or complied with.",
+      "p1 = The person was transferred under subsection 743.1(5).",
+      "p2 = One or more terms is set aside or reduced.",
+      "p3 = The unexpired portions of the remaining terms on the day the person was transferred amounted to less than two years."
+    ],
+    "original_domain": {},
+    "evaluator": "CaLaw.Semantics.CustodySentenceCalculationMeaning.CC_743_1_5_REDUCED.evaluate",
+    "correspondence": "CaLaw.Semantics.CustodySentenceCalculationMeaning.CC_743_1_5_REDUCED.correct"
+  },
+  "calaw-cc-743.1-6-penitentiary-gate": {
+    "bundle": "interp-cc-743.1-6-penitentiary-gate-v1",
+    "sha256": "aed77197762b36a10ab32b2f399f00774ec9c27b027dafa3c4960fa0db06b320",
+    "input_context": [
+      "Same subject, proceeding and relevant period. & requires both, | allows either or both, ! negates.",
+      "The test checks satisfaction of the listed premises only. Each conditional direction is satisfied when inapplicable or complied with.",
+      "p1 = This definition is limited to subsection 743.1(3).",
+      "p2 = No order of the Governor in Council under this subsection has fixed a day, or the relevant day precedes the day fixed by that order."
+    ],
+    "original_domain": {},
+    "evaluator": "CaLaw.Semantics.CustodySentenceCalculationMeaning.CC_743_1_6_PENITENTIARY.evaluate",
+    "correspondence": "CaLaw.Semantics.CustodySentenceCalculationMeaning.CC_743_1_6_PENITENTIARY.correct"
+  },
+  "calaw-cc-743.2-gate": {
+    "bundle": "interp-cc-743.2-gate-v1",
+    "sha256": "5b5e1afff51c917c6db2e2c2a3f99153ebc947f50f74075de93e23f8b7c43e9d",
+    "input_context": [
+      "Same subject, proceeding and relevant period. & requires both, | allows either or both, ! negates.",
+      "The test checks satisfaction of the listed premises only. Each conditional direction is satisfied when inapplicable or complied with.",
+      "p1 = The court sentences or commits a person to penitentiary."
+    ],
+    "original_domain": {},
+    "evaluator": "CaLaw.Semantics.CustodySentenceCalculationMeaning.CC_743_2.evaluate",
+    "correspondence": "CaLaw.Semantics.CustodySentenceCalculationMeaning.CC_743_2.correct"
+  },
+  "calaw-cc-743.21-1-gate": {
+    "bundle": "interp-cc-743.21-1-gate-v1",
+    "sha256": "f23fe10c7aed82a14888913b9027ff55fad2755201c9b3e8127a3cac3adcc138",
+    "input_context": [
+      "Same subject, proceeding and relevant period. & requires both, | allows either or both, ! negates.",
+      "The test checks satisfaction of the listed premises only. Each conditional direction is satisfied when inapplicable or complied with.",
+      "p1 = The order identifies the victim, witness or other person.",
+      "p2 = The order operates during the custodial period of the sentence."
+    ],
+    "original_domain": {},
+    "evaluator": "CaLaw.Semantics.CustodySentenceCalculationMeaning.CC_743_21_1.evaluate",
+    "correspondence": "CaLaw.Semantics.CustodySentenceCalculationMeaning.CC_743_21_1.correct"
+  },
+  "calaw-cc-743.21-2-a-gate": {
+    "bundle": "interp-cc-743.21-2-a-gate-v1",
+    "sha256": "8090c6acc5371be87df0a906d25af73e0125b74042d89ae04b4ab13e9b3305b4",
+    "input_context": [
+      "Same subject, proceeding and relevant period. & requires both, | allows either or both, ! negates.",
+      "The test checks satisfaction of the listed premises only. Each conditional direction is satisfied when inapplicable or complied with.",
+      "p1 = The person fails to comply with an order under subsection (1).",
+      "p2 = The person has no lawful excuse."
+    ],
+    "original_domain": {},
+    "evaluator": "CaLaw.Semantics.CustodySentenceCalculationMeaning.CC_743_21_2_A.evaluate",
+    "correspondence": "CaLaw.Semantics.CustodySentenceCalculationMeaning.CC_743_21_2_A.correct"
+  },
+  "calaw-cc-743.21-2-b-gate": {
+    "bundle": "interp-cc-743.21-2-b-gate-v1",
+    "sha256": "a42ee151db9c30f37e883f40a3a8dbac742752437019f759a8f54d52c883c4b5",
+    "input_context": [
+      "Same subject, proceeding and relevant period. & requires both, | allows either or both, ! negates.",
+      "The test checks satisfaction of the listed premises only. Each conditional direction is satisfied when inapplicable or complied with.",
+      "p1 = The person fails to comply with an order under subsection (1).",
+      "p2 = The person has no lawful excuse."
+    ],
+    "original_domain": {},
+    "evaluator": "CaLaw.Semantics.CustodySentenceCalculationMeaning.CC_743_21_2_B.evaluate",
+    "correspondence": "CaLaw.Semantics.CustodySentenceCalculationMeaning.CC_743_21_2_B.correct"
+  },
+  "calaw-cc-743.3-gate": {
+    "bundle": "interp-cc-743.3-gate-v1",
+    "sha256": "18ce3ec8990e98a70d3fac9b40d1a1d80a9cf11674b662612f3e72eb1d0185f1",
+    "input_context": [
+      "Same subject, proceeding and relevant period. & requires both, | allows either or both, ! negates.",
+      "Named findings supply a scoped reading of the statement, including any referenced tests. Inclusive definitions cover the stated examples only."
+    ],
+    "original_domain": {},
+    "evaluator": "CaLaw.Semantics.CustodySentenceCalculationMeaning.CC_743_3.evaluate",
+    "correspondence": "CaLaw.Semantics.CustodySentenceCalculationMeaning.CC_743_3.correct"
+  },
+  "calaw-cc-743.5-1-gate": {
+    "bundle": "interp-cc-743.5-1-gate-v1",
+    "sha256": "4966e42aba27a73b32d2669e1da607a3d80249015479ffc1bde7da64da63b261",
+    "input_context": [
+      "Same subject, proceeding and relevant period. & requires both, | allows either or both, ! negates.",
+      "The test checks satisfaction of the listed premises only. Each conditional direction is satisfied when inapplicable or complied with.",
+      "p1 = The young person or adult is or has been sentenced to imprisonment for an offence while subject to a disposition under Young Offenders Act paragraph 20(1)(k) or (k.1), or a Youth Criminal Justice Act sentence under paragraph 42(2)(n), (o), (q) or (r)."
+    ],
+    "original_domain": {},
+    "evaluator": "CaLaw.Semantics.CustodySentenceCalculationMeaning.CC_743_5_1.evaluate",
+    "correspondence": "CaLaw.Semantics.CustodySentenceCalculationMeaning.CC_743_5_1.correct"
+  },
+  "calaw-cc-743.5-2-gate": {
+    "bundle": "interp-cc-743.5-2-gate-v1",
+    "sha256": "701f1ccee12bcd50cd7efb7e1148c1ba43c7a10188c137df495fd2302d2ec07a",
+    "input_context": [
+      "Same subject, proceeding and relevant period. & requires both, | allows either or both, ! negates.",
+      "The test checks satisfaction of the listed premises only. Each conditional direction is satisfied when inapplicable or complied with.",
+      "p1 = The person is a young person or adult under a sentence of imprisonment imposed under a federal Act other than the Youth Criminal Justice Act.",
+      "p2 = While that sentence is in force, the person becomes subject to a disposition under paragraphs 20(1)(k) or (k.1) of the Young Offenders Act, or a youth sentence under paragraphs 42(2)(n), (o), (q) or (r) of the Youth Criminal Justice Act."
+    ],
+    "original_domain": {},
+    "evaluator": "CaLaw.Semantics.CustodySentenceCalculationMeaning.CC_743_5_2.evaluate",
+    "correspondence": "CaLaw.Semantics.CustodySentenceCalculationMeaning.CC_743_5_2.correct"
+  },
+  "calaw-cc-743.5-3-a-gate": {
+    "bundle": "interp-cc-743.5-3-a-gate-v1",
+    "sha256": "ebe3f7a1d7d73b1dae393649a7f218f412e57c2d21fcdc8265a71baa567e0ad8",
+    "input_context": [
+      "Same subject, proceeding and relevant period. & requires both, | allows either or both, ! negates.",
+      "The test checks satisfaction of the listed premises only. Each conditional direction is satisfied when inapplicable or complied with.",
+      "p1 = The rule is applied for section 139 of the Corrections and Conditional Release Act.",
+      "p2 = The person is or has been sentenced to imprisonment for an offence while subject to a Young Offenders Act disposition under paragraph 20(1)(k) or (k.1), or a Youth Criminal Justice Act youth sentence under paragraph 42(2)(n), (o), (q) or (r).",
+      "p3 = This is the paragraph (a) pairing: the remainder of that youth disposition or sentence and the subsequent imprisonment term are deemed to be one sentence."
+    ],
+    "original_domain": {},
+    "evaluator": "CaLaw.Semantics.CustodySentenceCalculationMeaning.CC_743_5_3_A.evaluate",
+    "correspondence": "CaLaw.Semantics.CustodySentenceCalculationMeaning.CC_743_5_3_A.correct"
+  },
+  "calaw-cc-743.5-3-b-gate": {
+    "bundle": "interp-cc-743.5-3-b-gate-v1",
+    "sha256": "55ab74ab254edcaee1ece445a8a4b8d0cee77b770f2ca854947336cd8d845633",
+    "input_context": [
+      "Same subject, proceeding and relevant period. & requires both, | allows either or both, ! negates.",
+      "The test checks satisfaction of the listed premises only. Each conditional direction is satisfied when inapplicable or complied with.",
+      "p1 = The rule is applied for section 139 of the Corrections and Conditional Release Act.",
+      "p2 = The young person or adult is under a sentence of imprisonment imposed under a federal Act other than the Youth Criminal Justice Act.",
+      "p3 = A Young Offenders Act disposition under paragraph 20(1)(k) or (k.1), or a Youth Criminal Justice Act youth sentence under paragraph 42(2)(n), (o), (q) or (r), is imposed while that imprisonment sentence is in force.",
+      "p4 = This is the paragraph (b) pairing: that imprisonment term and the subsequent youth disposition or sentence are deemed to be one sentence."
+    ],
+    "original_domain": {},
+    "evaluator": "CaLaw.Semantics.CustodySentenceCalculationMeaning.CC_743_5_3_B.evaluate",
+    "correspondence": "CaLaw.Semantics.CustodySentenceCalculationMeaning.CC_743_5_3_B.correct"
+  },
+  "calaw-cc-743.6-1-gate": {
+    "bundle": "interp-cc-743.6-1-gate-v1",
+    "sha256": "c4b73ac7217f3aba911a48ced72181a2f28dac989a881a693a2823743bc22f7a",
+    "input_context": [
+      "Same subject, proceeding and relevant period. & requires both, | allows either or both, ! negates.",
+      "The test checks satisfaction of the listed premises only. Each conditional direction is satisfied when inapplicable or complied with.",
+      "p1 = The offender receives the sentence on or after November 1, 1992.",
+      "p2 = The sentence is at least two years, including life imprisonment that is not a minimum punishment.",
+      "p3 = The offence is set out in Schedule I or II to the Corrections and Conditional Release Act and was prosecuted by indictment.",
+      "p4 = Having regard to the offence circumstances and the offender's character and circumstances, the court is satisfied that denunciation or specific or general deterrence so requires."
+    ],
+    "original_domain": {},
+    "evaluator": "CaLaw.Semantics.CustodySentenceCalculationMeaning.CC_743_6_1.evaluate",
+    "correspondence": "CaLaw.Semantics.CustodySentenceCalculationMeaning.CC_743_6_1.correct"
+  },
+  "calaw-cc-743.6-1.1-gate": {
+    "bundle": "interp-cc-743.6-1.1-gate-v1",
+    "sha256": "c2f82f8b8e35dd501056ff23b3711c7959079ef572c6367b421e1fcdb34df6b0",
+    "input_context": [
+      "Same subject, proceeding and relevant period. & requires both, | allows either or both, ! negates.",
+      "The test checks satisfaction of the listed premises only. Each conditional direction is satisfied when inapplicable or complied with.",
+      "p1 = The sentence is at least two years, including life imprisonment imposed otherwise than as a minimum punishment.",
+      "p2 = The offence is a criminal organization offence other than an offence under sections 467.11, 467.111, 467.12 or 467.13."
+    ],
+    "original_domain": {},
+    "evaluator": "CaLaw.Semantics.CustodySentenceCalculationMeaning.CC_743_6_1_1.evaluate",
+    "correspondence": "CaLaw.Semantics.CustodySentenceCalculationMeaning.CC_743_6_1_1.correct"
+  },
+  "calaw-cc-743.6-1.2-gate": {
+    "bundle": "interp-cc-743.6-1.2-gate-v1",
+    "sha256": "2817526fabcfc7ec37399ea18d3a71daa05720aa7df1205b92ffd55771c672e3",
+    "input_context": [
+      "Same subject, proceeding and relevant period. & requires both, | allows either or both, ! negates.",
+      "The test checks satisfaction of the listed premises only. Each conditional direction is satisfied when inapplicable or complied with.",
+      "p1 = The sentence is at least two years, including life imprisonment.",
+      "p2 = The offence is a terrorism offence or an offence under sections 467.11, 467.111, 467.12 or 467.13.",
+      "p3 = The court is not satisfied, having regard to the offence circumstances and offender's character and circumstances, that denunciation and specific and general deterrence would be adequately served by a period determined under the Corrections and Conditional Release Act."
+    ],
+    "original_domain": {},
+    "evaluator": "CaLaw.Semantics.CustodySentenceCalculationMeaning.CC_743_6_1_2.evaluate",
+    "correspondence": "CaLaw.Semantics.CustodySentenceCalculationMeaning.CC_743_6_1_2.correct"
+  },
+  "calaw-cc-743.6-2-gate": {
+    "bundle": "interp-cc-743.6-2-gate-v1",
+    "sha256": "98712bb62a658c84591401247e7fd56ef47b652efaccfba07b632627cf816e09",
+    "input_context": [
+      "Same subject, proceeding and relevant period. & requires both, | allows either or both, ! negates.",
+      "The test checks satisfaction of the listed premises only. Each conditional direction is satisfied when inapplicable or complied with.",
+      "p1 = This priority applies to the court's section 743.6 function."
+    ],
+    "original_domain": {},
+    "evaluator": "CaLaw.Semantics.CustodySentenceCalculationMeaning.CC_743_6_2.evaluate",
+    "correspondence": "CaLaw.Semantics.CustodySentenceCalculationMeaning.CC_743_6_2.correct"
+  },
+  "calaw-cc-744-arrest-gate": {
+    "bundle": "interp-cc-744-arrest-gate-v1",
+    "sha256": "3bd9229d955e692bba06da5f1537143550d2589ab57ea71175a2441db60d2b07",
+    "input_context": [
+      "Same subject, proceeding and relevant period. & requires both, | allows either or both, ! negates.",
+      "The test checks satisfaction of the listed premises only. Each conditional direction is satisfied when inapplicable or complied with.",
+      "p1 = A warrant of committal authorized by this or another federal Act is directed to the person.",
+      "p2 = Arrest is necessary to take the named or described person into custody."
+    ],
+    "original_domain": {},
+    "evaluator": "CaLaw.Semantics.CustodySentenceCalculationMeaning.CC_744_ARREST.evaluate",
+    "correspondence": "CaLaw.Semantics.CustodySentenceCalculationMeaning.CC_744_ARREST.correct"
+  },
+  "calaw-cc-744-convey-gate": {
+    "bundle": "interp-cc-744-convey-gate-v1",
+    "sha256": "4b0c0391066d96fafa4cd8d364b645f039364cc7bfdf2b83762fb8c613a34487",
+    "input_context": [
+      "Same subject, proceeding and relevant period. & requires both, | allows either or both, ! negates.",
+      "The test checks satisfaction of the listed premises only. Each conditional direction is satisfied when inapplicable or complied with.",
+      "p1 = The person is the peace officer or other person to whom the warrant of committal is directed."
+    ],
+    "original_domain": {},
+    "evaluator": "CaLaw.Semantics.CustodySentenceCalculationMeaning.CC_744_CONVEY.evaluate",
+    "correspondence": "CaLaw.Semantics.CustodySentenceCalculationMeaning.CC_744_CONVEY.correct"
+  },
+  "calaw-cc-744-deliver-gate": {
+    "bundle": "interp-cc-744-deliver-gate-v1",
+    "sha256": "82e058792dbf5e81fea87c553b42a653b5038e96937c5008594615e7243c4712",
+    "input_context": [
+      "Same subject, proceeding and relevant period. & requires both, | allows either or both, ! negates.",
+      "The test checks satisfaction of the listed premises only. Each conditional direction is satisfied when inapplicable or complied with.",
+      "p1 = The person is the peace officer or other person to whom the warrant of committal is directed."
+    ],
+    "original_domain": {},
+    "evaluator": "CaLaw.Semantics.CustodySentenceCalculationMeaning.CC_744_DELIVER.evaluate",
+    "correspondence": "CaLaw.Semantics.CustodySentenceCalculationMeaning.CC_744_DELIVER.correct"
+  },
+  "calaw-cc-744-receipt-gate": {
+    "bundle": "interp-cc-744-receipt-gate-v1",
+    "sha256": "b723ae83226133304f2714716754641acc1056f9677330201ed6e6dbffc46274",
+    "input_context": [
+      "Same subject, proceeding and relevant period. & requires both, | allows either or both, ! negates.",
+      "The test checks satisfaction of the listed premises only. Each conditional direction is satisfied when inapplicable or complied with.",
+      "p1 = The prisoner and warrant have been delivered to the keeper."
+    ],
+    "original_domain": {},
+    "evaluator": "CaLaw.Semantics.CustodySentenceCalculationMeaning.CC_744_RECEIPT.evaluate",
+    "correspondence": "CaLaw.Semantics.CustodySentenceCalculationMeaning.CC_744_RECEIPT.correct"
+  },
+  "calaw-cc-574-1-gate": {
+    "bundle": "interp-cc-574-1-gate-v1",
+    "sha256": "8af1140112563ff1192f9ed5efc1a00fc98e7ae03deaa311f1c78d65a34cd015",
+    "input_context": [
+      "Same subject, proceeding and relevant period. & requires both, | allows either or both, ! negates.",
+      "The test checks satisfaction of the listed premises only. Each conditional direction is satisfied when inapplicable or complied with.",
+      "p1 = The person has been ordered to stand trial."
+    ],
+    "original_domain": {},
+    "evaluator": "CaLaw.Semantics.CcJuryIndictmentPreferralMeaning.CC_574_1.evaluate",
+    "correspondence": "CaLaw.Semantics.CcJuryIndictmentPreferralMeaning.CC_574_1.correct"
+  },
+  "calaw-cc-574-1-a-gate": {
+    "bundle": "interp-cc-574-1-a-gate-v1",
+    "sha256": "92513844ade7f23bc44e3053f58139258e98effe941804965a3efc02b9cfc0ed",
+    "input_context": [
+      "Same subject, proceeding and relevant period. & requires both, | allows either or both, ! negates.",
+      "The test checks satisfaction of the listed premises only. Each conditional direction is satisfied when inapplicable or complied with.",
+      "p1 = The person has been ordered to stand trial.",
+      "p2 = The charge is one on which the person was ordered to stand trial."
+    ],
+    "original_domain": {},
+    "evaluator": "CaLaw.Semantics.CcJuryIndictmentPreferralMeaning.CC_574_1_a.evaluate",
+    "correspondence": "CaLaw.Semantics.CcJuryIndictmentPreferralMeaning.CC_574_1_a.correct"
+  },
+  "calaw-cc-574-1-b-gate": {
+    "bundle": "interp-cc-574-1-b-gate-v1",
+    "sha256": "1e019735c08f4693604b3ed6e3ea595913566f2074b7066ff5b9ccf49a038c26",
+    "input_context": [
+      "Same subject, proceeding and relevant period. & requires both, | allows either or both, ! negates.",
+      "The test checks satisfaction of the listed premises only. Each conditional direction is satisfied when inapplicable or complied with.",
+      "p1 = The person has been ordered to stand trial.",
+      "p2 = The preliminary inquiry evidence disclosed facts founding this charge."
+    ],
+    "original_domain": {},
+    "evaluator": "CaLaw.Semantics.CcJuryIndictmentPreferralMeaning.CC_574_1_b.evaluate",
+    "correspondence": "CaLaw.Semantics.CcJuryIndictmentPreferralMeaning.CC_574_1_b.correct"
+  },
+  "calaw-cc-574-1.1-gate": {
+    "bundle": "interp-cc-574-1.1-gate-v1",
+    "sha256": "7c959576830390783056eae42722e0b14c8ad9af1a16553e81c38a8f2bfa5380",
+    "input_context": [
+      "Same subject, proceeding and relevant period. & requires both, | allows either or both, ! negates.",
+      "The test checks satisfaction of the listed premises only. Each conditional direction is satisfied when inapplicable or complied with.",
+      "p1 = The English condition is that the person did not request a preliminary inquiry into the charge under subsection 536(4) or 536.1(3) or was not entitled to request one. The French addresses the request or entitlement of the parties. Apply the two texts with the incorporated inquiry provisions.",
+      "p2 = The person has made an election, re-election or deemed election on the information or informations.",
+      "p3 = The charge was set out in the information or informations or is an included charge."
+    ],
+    "original_domain": {},
+    "evaluator": "CaLaw.Semantics.CcJuryIndictmentPreferralMeaning.CC_574_1_1.evaluate",
+    "correspondence": "CaLaw.Semantics.CcJuryIndictmentPreferralMeaning.CC_574_1_1.correct"
+  },
+  "calaw-cc-574-1.2-gate": {
+    "bundle": "interp-cc-574-1.2-gate-v1",
+    "sha256": "17e800c3333298ec3363e7744e1063cae81978acd8b0296fb278e9ee31e2ac5f",
+    "input_context": [
+      "Same subject, proceeding and relevant period. & requires both, | allows either or both, ! negates.",
+      "The test checks satisfaction of the listed premises only. Each conditional direction is satisfied when inapplicable or complied with.",
+      "p1 = An indictment may be preferred under each of subsections (1) and (1.1)."
+    ],
+    "original_domain": {},
+    "evaluator": "CaLaw.Semantics.CcJuryIndictmentPreferralMeaning.CC_574_1_2.evaluate",
+    "correspondence": "CaLaw.Semantics.CcJuryIndictmentPreferralMeaning.CC_574_1_2.correct"
+  },
+  "calaw-cc-574-2-gate": {
+    "bundle": "interp-cc-574-2-gate-v1",
+    "sha256": "de68ceea2ebf62da32c6b3fff56ec9e443a109b0af878ab9cde093a4d863a18f",
+    "input_context": [
+      "Same subject, proceeding and relevant period. & requires both, | allows either or both, ! negates.",
+      "The test checks satisfaction of the listed premises only. Each conditional direction is satisfied when inapplicable or complied with.",
+      "p1 = An indictment is preferred under subsection (1), (1.1) or (1.2).",
+      "p2 = The added charge is outside those subsections and the accused consents to its inclusion."
+    ],
+    "original_domain": {},
+    "evaluator": "CaLaw.Semantics.CcJuryIndictmentPreferralMeaning.CC_574_2.evaluate",
+    "correspondence": "CaLaw.Semantics.CcJuryIndictmentPreferralMeaning.CC_574_2.correct"
+  },
+  "calaw-cc-574-2-other-province-gate": {
+    "bundle": "interp-cc-574-2-other-province-gate-v1",
+    "sha256": "4b1804b7c75b4cffd9e3d4b4f21795ad43c17d5e657203cffc41b2f370dc1c03",
+    "input_context": [
+      "Same subject, proceeding and relevant period. & requires both, | allows either or both, ! negates.",
+      "The test checks satisfaction of the listed premises only. Each conditional direction is satisfied when inapplicable or complied with.",
+      "p1 = The additional charge falls within the consent and preferral predicate of subsection 574(2).",
+      "p2 = The offence was committed wholly in a province other than the operative forum province, with the English appearance and French trial wording reserved where material."
+    ],
+    "original_domain": {},
+    "evaluator": "CaLaw.Semantics.CcJuryIndictmentPreferralMeaning.CC_574_2_OTHER_PROVINCE.evaluate",
+    "correspondence": "CaLaw.Semantics.CcJuryIndictmentPreferralMeaning.CC_574_2_OTHER_PROVINCE.correct"
+  },
+  "calaw-cc-574-3-gate": {
+    "bundle": "interp-cc-574-3-gate-v1",
+    "sha256": "3ffdfb298008358f3f4d12c9306cbec2c36764f8c5a8208c7ecda38ac0c9c5b1",
+    "input_context": [
+      "Same subject, proceeding and relevant period. & requires both, | allows either or both, ! negates.",
+      "The test checks satisfaction of the listed premises only. Each conditional direction is satisfied when inapplicable or complied with.",
+      "p1 = A prosecutor other than the Attorney General conducts the prosecution and the Attorney General does not intervene.",
+      "p2 = The contemplated preferral before a court is under subsection (1), (1.1) or (1.2)."
+    ],
+    "original_domain": {},
+    "evaluator": "CaLaw.Semantics.CcJuryIndictmentPreferralMeaning.CC_574_3.evaluate",
+    "correspondence": "CaLaw.Semantics.CcJuryIndictmentPreferralMeaning.CC_574_3.correct"
+  },
+  "calaw-cc-576-1-gate": {
+    "bundle": "interp-cc-576-1-gate-v1",
+    "sha256": "362f25732c87c3d5894cc470af818039922bba2597efd5828cffdbc27c3bf9fe",
+    "input_context": [
+      "Same subject, proceeding and relevant period. & requires both, | allows either or both, ! negates.",
+      "Named findings supply a scoped reading of the statement, including any referenced tests. Inclusive definitions cover the stated examples only."
+    ],
+    "original_domain": {},
+    "evaluator": "CaLaw.Semantics.CcJuryIndictmentPreferralMeaning.CC_576_1.evaluate",
+    "correspondence": "CaLaw.Semantics.CcJuryIndictmentPreferralMeaning.CC_576_1.correct"
+  },
+  "calaw-cc-576-2-criminal-information-gate": {
+    "bundle": "interp-cc-576-2-criminal-information-gate-v1",
+    "sha256": "1d6d8c4887bf11d61c14d430b30d16ca6f466e391f943344b3c8491d889ae783",
+    "input_context": [
+      "Same subject, proceeding and relevant period. & requires both, | allows either or both, ! negates.",
+      "Named findings supply a scoped reading of the statement, including any referenced tests. Inclusive definitions cover the stated examples only."
+    ],
+    "original_domain": {},
+    "evaluator": "CaLaw.Semantics.CcJuryIndictmentPreferralMeaning.CC_576_2_CRIMINAL_INFORMATION.evaluate",
+    "correspondence": "CaLaw.Semantics.CcJuryIndictmentPreferralMeaning.CC_576_2_CRIMINAL_INFORMATION.correct"
+  },
+  "calaw-cc-576-2-grand-jury-gate": {
+    "bundle": "interp-cc-576-2-grand-jury-gate-v1",
+    "sha256": "bd8e617fc9aa65fb165752c03424b885bc9a602692ba24978dcf57b9d56b0f7f",
+    "input_context": [
+      "Same subject, proceeding and relevant period. & requires both, | allows either or both, ! negates.",
+      "Named findings supply a scoped reading of the statement, including any referenced tests. Inclusive definitions cover the stated examples only."
+    ],
+    "original_domain": {},
+    "evaluator": "CaLaw.Semantics.CcJuryIndictmentPreferralMeaning.CC_576_2_GRAND_JURY.evaluate",
+    "correspondence": "CaLaw.Semantics.CcJuryIndictmentPreferralMeaning.CC_576_2_GRAND_JURY.correct"
+  },
+  "calaw-cc-576-3-gate": {
+    "bundle": "interp-cc-576-3-gate-v1",
+    "sha256": "2d23049793f12aaa8877a6b0182f5200a8431c1566625e2c1ecaec78780a1241",
+    "input_context": [
+      "Same subject, proceeding and relevant period. & requires both, | allows either or both, ! negates.",
+      "Named findings supply a scoped reading of the statement, including any referenced tests. Inclusive definitions cover the stated examples only."
+    ],
+    "original_domain": {},
+    "evaluator": "CaLaw.Semantics.CcJuryIndictmentPreferralMeaning.CC_576_3.evaluate",
+    "correspondence": "CaLaw.Semantics.CcJuryIndictmentPreferralMeaning.CC_576_3.correct"
+  },
+  "calaw-cc-577-gate": {
+    "bundle": "interp-cc-577-gate-v1",
+    "sha256": "edc96de137e08ba9959384d1d7761ef9d9e4fa3a24c3a033550bb1cb6ab4e321",
+    "input_context": [
+      "Same subject, proceeding and relevant period. & requires both, | allows either or both, ! negates.",
+      "The test checks satisfaction of the listed premises only. Each conditional direction is satisfied when inapplicable or complied with.",
+      "p1 = The authorization in paragraph (a) or (b) for this prosecution is met."
+    ],
+    "original_domain": {},
+    "evaluator": "CaLaw.Semantics.CcJuryIndictmentPreferralMeaning.CC_577.evaluate",
+    "correspondence": "CaLaw.Semantics.CcJuryIndictmentPreferralMeaning.CC_577.correct"
+  },
+  "calaw-cc-577-a-gate": {
+    "bundle": "interp-cc-577-a-gate-v1",
+    "sha256": "3e4c55fc7b3d9c7adccf26db91920853a105205413934c2b64a3e13e5566aa8c",
+    "input_context": [
+      "Same subject, proceeding and relevant period. & requires both, | allows either or both, ! negates.",
+      "The test checks satisfaction of the listed premises only. Each conditional direction is satisfied when inapplicable or complied with.",
+      "p1 = The Attorney General conducts the prosecution or intervenes in it."
+    ],
+    "original_domain": {},
+    "evaluator": "CaLaw.Semantics.CcJuryIndictmentPreferralMeaning.CC_577_a.evaluate",
+    "correspondence": "CaLaw.Semantics.CcJuryIndictmentPreferralMeaning.CC_577_a.correct"
+  },
+  "calaw-cc-577-b-gate": {
+    "bundle": "interp-cc-577-b-gate-v1",
+    "sha256": "d0871df5ae830f4620f23747d88aaa4b6ce631b385410ca9c0bbfffe4b4ec93e",
+    "input_context": [
+      "Same subject, proceeding and relevant period. & requires both, | allows either or both, ! negates.",
+      "The test checks satisfaction of the listed premises only. Each conditional direction is satisfied when inapplicable or complied with.",
+      "p1 = The Attorney General neither conducts the prosecution nor intervenes in it."
+    ],
+    "original_domain": {},
+    "evaluator": "CaLaw.Semantics.CcJuryIndictmentPreferralMeaning.CC_577_b.evaluate",
+    "correspondence": "CaLaw.Semantics.CcJuryIndictmentPreferralMeaning.CC_577_b.correct"
+  },
+  "calaw-cc-578-1-gate": {
+    "bundle": "interp-cc-578-1-gate-v1",
+    "sha256": "4f7358f7d15c5e876cc26009d3d916b61ed65b9fc4560c44e673aed443391b02",
+    "input_context": [
+      "Same subject, proceeding and relevant period. & requires both, | allows either or both, ! negates.",
+      "The test checks satisfaction of the listed premises only. Each conditional direction is satisfied when inapplicable or complied with.",
+      "p1 = Notice of recommencement was given under subsection 579(2), or the indictment was filed with this court.",
+      "p2 = The court considers compelling attendance necessary."
+    ],
+    "original_domain": {},
+    "evaluator": "CaLaw.Semantics.CcJuryIndictmentPreferralMeaning.CC_578_1.evaluate",
+    "correspondence": "CaLaw.Semantics.CcJuryIndictmentPreferralMeaning.CC_578_1.correct"
+  },
+  "calaw-cc-578-1-a-gate": {
+    "bundle": "interp-cc-578-1-a-gate-v1",
+    "sha256": "3728bbf56c4ce68f206a6136b01a01c2d91986a52d921e57ca78fbb31fc0fe4f",
+    "input_context": [
+      "Same subject, proceeding and relevant period. & requires both, | allows either or both, ! negates.",
+      "The test checks satisfaction of the listed premises only. Each conditional direction is satisfied when inapplicable or complied with.",
+      "p1 = Notice of recommencement was given under subsection 579(2), or the indictment was filed with this court.",
+      "p2 = The court considers compelling attendance necessary."
+    ],
+    "original_domain": {},
+    "evaluator": "CaLaw.Semantics.CcJuryIndictmentPreferralMeaning.CC_578_1_a.evaluate",
+    "correspondence": "CaLaw.Semantics.CcJuryIndictmentPreferralMeaning.CC_578_1_a.correct"
+  },
+  "calaw-cc-578-1-b-gate": {
+    "bundle": "interp-cc-578-1-b-gate-v1",
+    "sha256": "eeaa4d35d5d0e3136085573d0bf7b98210ce7cb8af27d3700b738f81f96168de",
+    "input_context": [
+      "Same subject, proceeding and relevant period. & requires both, | allows either or both, ! negates.",
+      "The test checks satisfaction of the listed premises only. Each conditional direction is satisfied when inapplicable or complied with.",
+      "p1 = Notice of recommencement was given under subsection 579(2), or the indictment was filed with this court.",
+      "p2 = The court considers compelling attendance necessary."
+    ],
+    "original_domain": {},
+    "evaluator": "CaLaw.Semantics.CcJuryIndictmentPreferralMeaning.CC_578_1_b.evaluate",
+    "correspondence": "CaLaw.Semantics.CcJuryIndictmentPreferralMeaning.CC_578_1_b.correct"
+  },
+  "calaw-cc-578-2-gate": {
+    "bundle": "interp-cc-578-2-gate-v1",
+    "sha256": "ec1487af557a74df5dc83586e566943b4ef4dcbbe41b914a7b1d8655399a99d4",
+    "input_context": [
+      "Same subject, proceeding and relevant period. & requires both, | allows either or both, ! negates.",
+      "The test checks satisfaction of the listed premises only. Each conditional direction is satisfied when inapplicable or complied with.",
+      "p1 = A summons or warrant is issued under subsection (1)."
+    ],
+    "original_domain": {},
+    "evaluator": "CaLaw.Semantics.CcJuryIndictmentPreferralMeaning.CC_578_2.evaluate",
+    "correspondence": "CaLaw.Semantics.CcJuryIndictmentPreferralMeaning.CC_578_2.correct"
+  },
+  "calaw-cc-579-1-gate": {
+    "bundle": "interp-cc-579-1-gate-v1",
+    "sha256": "31170b09a457eba7e45dcad274ee5b47e14decbd200b385bab5fe475d4005417",
+    "input_context": [
+      "Same subject, proceeding and relevant period. & requires both, | allows either or both, ! negates.",
+      "The test checks satisfaction of the listed premises only. Each conditional direction is satisfied when inapplicable or complied with.",
+      "p1 = Proceedings relating to an accused or defendant have commenced and judgment has not been given."
+    ],
+    "original_domain": {},
+    "evaluator": "CaLaw.Semantics.CcJuryIndictmentPreferralMeaning.CC_579_1.evaluate",
+    "correspondence": "CaLaw.Semantics.CcJuryIndictmentPreferralMeaning.CC_579_1.correct"
+  },
+  "calaw-cc-579-1-entry-gate": {
+    "bundle": "interp-cc-579-1-entry-gate-v1",
+    "sha256": "6a36f136c46c9bb9d20e952c5b56dc706f7bcd55de51fb3fc846bc11b34514cd",
+    "input_context": [
+      "Same subject, proceeding and relevant period. & requires both, | allows either or both, ! negates.",
+      "The test checks satisfaction of the listed premises only. Each conditional direction is satisfied when inapplicable or complied with.",
+      "p1 = The Attorney General or instructed counsel issues the subsection (1) direction."
+    ],
+    "original_domain": {},
+    "evaluator": "CaLaw.Semantics.CcJuryIndictmentPreferralMeaning.CC_579_1_ENTRY.evaluate",
+    "correspondence": "CaLaw.Semantics.CcJuryIndictmentPreferralMeaning.CC_579_1_ENTRY.correct"
+  },
+  "calaw-cc-579-1-effect-gate": {
+    "bundle": "interp-cc-579-1-effect-gate-v1",
+    "sha256": "3271e8f9450c4e79ac801851f80c7b33911ea63ca057c9642c1023ccf918f9f8",
+    "input_context": [
+      "Same subject, proceeding and relevant period. & requires both, | allows either or both, ! negates.",
+      "The test checks satisfaction of the listed premises only. Each conditional direction is satisfied when inapplicable or complied with.",
+      "p1 = The stay direction under subsection (1) is entered on the record."
+    ],
+    "original_domain": {},
+    "evaluator": "CaLaw.Semantics.CcJuryIndictmentPreferralMeaning.CC_579_1_EFFECT.evaluate",
+    "correspondence": "CaLaw.Semantics.CcJuryIndictmentPreferralMeaning.CC_579_1_EFFECT.correct"
+  },
+  "calaw-cc-579-2-gate": {
+    "bundle": "interp-cc-579-2-gate-v1",
+    "sha256": "4019cccbba16570c4e4eef7926fda886e2afa04f40861678e94350c8674be968",
+    "input_context": [
+      "Same subject, proceeding and relevant period. & requires both, | allows either or both, ! negates.",
+      "The test checks satisfaction of the listed premises only. Each conditional direction is satisfied when inapplicable or complied with.",
+      "p1 = The proceedings were stayed under subsection (1).",
+      "p2 = The Attorney General or instructed counsel gives the specified clerk notice within one year after the stay entry or before expiry of the time for commencing the proceedings, whichever is earlier."
+    ],
+    "original_domain": {},
+    "evaluator": "CaLaw.Semantics.CcJuryIndictmentPreferralMeaning.CC_579_2.evaluate",
+    "correspondence": "CaLaw.Semantics.CcJuryIndictmentPreferralMeaning.CC_579_2.correct"
+  },
+  "calaw-cc-579-2-late-notice-gate": {
+    "bundle": "interp-cc-579-2-late-notice-gate-v1",
+    "sha256": "a285d496d4cbc45a86d57a296682bce31f964a58cf145cf077ad460f801ae4d2",
+    "input_context": [
+      "Same subject, proceeding and relevant period. & requires both, | allows either or both, ! negates.",
+      "The test checks satisfaction of the listed premises only. Each conditional direction is satisfied when inapplicable or complied with.",
+      "p1 = The proceedings were stayed under subsection (1).",
+      "p2 = The earlier applicable notice limit passes with no notice under subsection (2)."
+    ],
+    "original_domain": {},
+    "evaluator": "CaLaw.Semantics.CcJuryIndictmentPreferralMeaning.CC_579_2_LATE_NOTICE.evaluate",
+    "correspondence": "CaLaw.Semantics.CcJuryIndictmentPreferralMeaning.CC_579_2_LATE_NOTICE.correct"
+  },
+  "calaw-cc-579.001-1-gate": {
+    "bundle": "interp-cc-579.001-1-gate-v1",
+    "sha256": "c7bf3cc50d8ab14c52b08ba478b62e9a6c269517f8085dc1aa7b9aec7bd5e430",
+    "input_context": [
+      "Same subject, proceeding and relevant period. & requires both, | allows either or both, ! negates.",
+      "The test checks satisfaction of the listed premises only. Each conditional direction is satisfied when inapplicable or complied with.",
+      "p1 = The proceedings concern an act or omission of a preclearance officer as defined in section 5 of the Preclearance Act, 2016 and have commenced but judgment has not been given.",
+      "p2 = The United States government gave Article X(14) notice exercising primary criminal jurisdiction."
+    ],
+    "original_domain": {},
+    "evaluator": "CaLaw.Semantics.CcJuryIndictmentPreferralMeaning.CC_579_001_1.evaluate",
+    "correspondence": "CaLaw.Semantics.CcJuryIndictmentPreferralMeaning.CC_579_001_1.correct"
+  },
+  "calaw-cc-579.001-2-gate": {
+    "bundle": "interp-cc-579.001-2-gate-v1",
+    "sha256": "242b6e7a8fc5a563f84fd5ce8f3957087fbf399d0646bea65f4203ea6d476627",
+    "input_context": [
+      "Same subject, proceeding and relevant period. & requires both, | allows either or both, ! negates.",
+      "The test checks satisfaction of the listed premises only. Each conditional direction is satisfied when inapplicable or complied with.",
+      "p1 = A stay entry is directed under subsection (1)."
+    ],
+    "original_domain": {},
+    "evaluator": "CaLaw.Semantics.CcJuryIndictmentPreferralMeaning.CC_579_001_2.evaluate",
+    "correspondence": "CaLaw.Semantics.CcJuryIndictmentPreferralMeaning.CC_579_001_2.correct"
+  },
+  "calaw-cc-579.001-2-effect-gate": {
+    "bundle": "interp-cc-579.001-2-effect-gate-v1",
+    "sha256": "1e3b778940a55097f8a34f194904d916707babc42ade11f787740188798f99e4",
+    "input_context": [
+      "Same subject, proceeding and relevant period. & requires both, | allows either or both, ! negates.",
+      "The test checks satisfaction of the listed premises only. Each conditional direction is satisfied when inapplicable or complied with.",
+      "p1 = The clerk or other proper court officer enters the stay directed under subsection (1)."
+    ],
+    "original_domain": {},
+    "evaluator": "CaLaw.Semantics.CcJuryIndictmentPreferralMeaning.CC_579_001_2_EFFECT.evaluate",
+    "correspondence": "CaLaw.Semantics.CcJuryIndictmentPreferralMeaning.CC_579_001_2_EFFECT.correct"
+  },
+  "calaw-cc-579.001-3-gate": {
+    "bundle": "interp-cc-579.001-3-gate-v1",
+    "sha256": "254623fbe1885978b88447015f60bd14ae392ff630af13d76caa477de48a3089",
+    "input_context": [
+      "Same subject, proceeding and relevant period. & requires both, | allows either or both, ! negates.",
+      "The test checks satisfaction of the listed premises only. Each conditional direction is satisfied when inapplicable or complied with.",
+      "p1 = A stay was entered under section 579.001.",
+      "p2 = The Attorney General or instructed counsel gives the clerk or other court officer notice of a paragraph (a) or (b) event on or before the first anniversary of the stay entry."
+    ],
+    "original_domain": {},
+    "evaluator": "CaLaw.Semantics.CcJuryIndictmentPreferralMeaning.CC_579_001_3.evaluate",
+    "correspondence": "CaLaw.Semantics.CcJuryIndictmentPreferralMeaning.CC_579_001_3.correct"
+  },
+  "calaw-cc-579.001-3-a-gate": {
+    "bundle": "interp-cc-579.001-3-a-gate-v1",
+    "sha256": "efbcfddca18877f05370c0922785be55d8d4580c2cc8f01318c4d1133eae3173",
+    "input_context": [
+      "Same subject, proceeding and relevant period. & requires both, | allows either or both, ! negates.",
+      "The test checks satisfaction of the listed premises only. Each conditional direction is satisfied when inapplicable or complied with.",
+      "p1 = The United States government has given Article X(15) notice of waiver."
+    ],
+    "original_domain": {},
+    "evaluator": "CaLaw.Semantics.CcJuryIndictmentPreferralMeaning.CC_579_001_3_a.evaluate",
+    "correspondence": "CaLaw.Semantics.CcJuryIndictmentPreferralMeaning.CC_579_001_3_a.correct"
+  },
+  "calaw-cc-579.001-3-b-gate": {
+    "bundle": "interp-cc-579.001-3-b-gate-v1",
+    "sha256": "ea6a4305316a91ee0d7f57b58de76d1ec034c9b4fe105bf2fe264a84c5c7825c",
+    "input_context": [
+      "Same subject, proceeding and relevant period. & requires both, | allows either or both, ! negates.",
+      "The test checks satisfaction of the listed premises only. Each conditional direction is satisfied when inapplicable or complied with.",
+      "p1 = The United States government has declined or is unable to prosecute the accused.",
+      "p2 = The accused has returned to Canada."
+    ],
+    "original_domain": {},
+    "evaluator": "CaLaw.Semantics.CcJuryIndictmentPreferralMeaning.CC_579_001_3_b.evaluate",
+    "correspondence": "CaLaw.Semantics.CcJuryIndictmentPreferralMeaning.CC_579_001_3_b.correct"
+  },
+  "calaw-cc-579.001-4-gate": {
+    "bundle": "interp-cc-579.001-4-gate-v1",
+    "sha256": "dd0e42eeec9130f210488047bd08cb43b8e0df221a5062c99c0a67f419412102",
+    "input_context": [
+      "Same subject, proceeding and relevant period. & requires both, | allows either or both, ! negates.",
+      "The test checks satisfaction of the listed premises only. Each conditional direction is satisfied when inapplicable or complied with.",
+      "p1 = A preclearance stay was entered.",
+      "p2 = No subsection (3) notice was given on or before the first anniversary of its entry."
+    ],
+    "original_domain": {},
+    "evaluator": "CaLaw.Semantics.CcJuryIndictmentPreferralMeaning.CC_579_001_4.evaluate",
+    "correspondence": "CaLaw.Semantics.CcJuryIndictmentPreferralMeaning.CC_579_001_4.correct"
+  },
+  "calaw-cc-579.001-5-gate": {
+    "bundle": "interp-cc-579.001-5-gate-v1",
+    "sha256": "4c8ccfb74c23a4d6b9a76d4bdfda3bdaaccc4e1ccac4899014d9608314b30dfb",
+    "input_context": [
+      "Same subject, proceeding and relevant period. & requires both, | allows either or both, ! negates.",
+      "The test checks satisfaction of the listed premises only. Each conditional direction is satisfied when inapplicable or complied with.",
+      "p1 = The term Agreement is used in section 579.001."
+    ],
+    "original_domain": {},
+    "evaluator": "CaLaw.Semantics.CcJuryIndictmentPreferralMeaning.CC_579_001_5.evaluate",
+    "correspondence": "CaLaw.Semantics.CcJuryIndictmentPreferralMeaning.CC_579_001_5.correct"
+  },
+  "calaw-cc-579.01-gate": {
+    "bundle": "interp-cc-579.01-gate-v1",
+    "sha256": "7c56a6bbeeaf51520ebbd5e7e47dc773157607b59952e934c12061546cbb6d3d",
+    "input_context": [
+      "Same subject, proceeding and relevant period. & requires both, | allows either or both, ! negates.",
+      "The test checks satisfaction of the listed premises only. Each conditional direction is satisfied when inapplicable or complied with.",
+      "p1 = The Attorney General intervenes and does not stay the proceedings under section 579."
+    ],
+    "original_domain": {},
+    "evaluator": "CaLaw.Semantics.CcJuryIndictmentPreferralMeaning.CC_579_01.evaluate",
+    "correspondence": "CaLaw.Semantics.CcJuryIndictmentPreferralMeaning.CC_579_01.correct"
+  },
+  "calaw-cc-579.1-1-gate": {
+    "bundle": "interp-cc-579.1-1-gate-v1",
+    "sha256": "a61db0c7d9384145a957bbbfb9c840473a5db434a78151d0c94bb8fd21554400",
+    "input_context": [
+      "Same subject, proceeding and relevant period. & requires both, | allows either or both, ! negates.",
+      "The test checks satisfaction of the listed premises only. Each conditional direction is satisfied when inapplicable or complied with.",
+      "p1 = The proceeding concerns an offence for which the identified federal authority has the power to commence or conduct a proceeding.",
+      "p2 = The proceedings were not instituted by an Attorney General.",
+      "p3 = Judgment has not been rendered.",
+      "p4 = The provincial Attorney General where proceedings were taken has not intervened."
+    ],
+    "original_domain": {},
+    "evaluator": "CaLaw.Semantics.CcJuryIndictmentPreferralMeaning.CC_579_1_1.evaluate",
+    "correspondence": "CaLaw.Semantics.CcJuryIndictmentPreferralMeaning.CC_579_1_1.correct"
+  },
+  "calaw-cc-579.1-2-gate": {
+    "bundle": "interp-cc-579.1-2-gate-v1",
+    "sha256": "2d6259ea1d298e080ed1498c24cc9455ace5d08da8b48c35c55acc9d591a2e7d",
+    "input_context": [
+      "Same subject, proceeding and relevant period. & requires both, | allows either or both, ! negates.",
+      "The test checks satisfaction of the listed premises only. Each conditional direction is satisfied when inapplicable or complied with.",
+      "p1 = The Attorney General of Canada or the Director of Public Prosecutions intervenes under section 579.1."
+    ],
+    "original_domain": {},
+    "evaluator": "CaLaw.Semantics.CcJuryIndictmentPreferralMeaning.CC_579_1_2.evaluate",
+    "correspondence": "CaLaw.Semantics.CcJuryIndictmentPreferralMeaning.CC_579_1_2.correct"
+  },
+  "calaw-cc-580-gate": {
+    "bundle": "interp-cc-580-gate-v1",
+    "sha256": "252f4df0a16e37fd90b4da16e06a5188ab4000161b8940812bec456a78ed66da",
+    "input_context": [
+      "Same subject, proceeding and relevant period. & requires both, | allows either or both, ! negates.",
+      "The test checks satisfaction of the listed premises only. Each conditional direction is satisfied when inapplicable or complied with.",
+      "p1 = The indictment is on paper in Form 4, with the French written-form wording reserved where material."
+    ],
+    "original_domain": {},
+    "evaluator": "CaLaw.Semantics.CcJuryIndictmentPreferralMeaning.CC_580.evaluate",
+    "correspondence": "CaLaw.Semantics.CcJuryIndictmentPreferralMeaning.CC_580.correct"
+  },
+  "calaw-cc-745-62-1-gate": {
+    "bundle": "interp-cc-745-62-1-gate-v1",
+    "sha256": "d62fd7495ca7428412a21480add57200a90674bac97b1fbdeb7c819b96f88238",
+    "input_context": [
+      "Same subject, proceeding and relevant period. & requires both, | allows either or both, ! negates.",
+      "Named findings supply a scoped reading of the statement, including any referenced tests. Inclusive definitions cover the stated examples only."
+    ],
+    "original_domain": {},
+    "evaluator": "CaLaw.Semantics.ParoleIneligibilityReviewHearingMeaning.CC_745_62_1.evaluate",
+    "correspondence": "CaLaw.Semantics.ParoleIneligibilityReviewHearingMeaning.CC_745_62_1.correct"
+  },
+  "calaw-cc-745-62-2-gate": {
+    "bundle": "interp-cc-745-62-2-gate-v1",
+    "sha256": "a277861168218ecafd8c9e2fd6f96d13b55385b073bbe18cbb918c6630433210",
+    "input_context": [
+      "Same subject, proceeding and relevant period. & requires both, | allows either or both, ! negates.",
+      "The test checks satisfaction of the listed premises only. Each conditional direction is satisfied when inapplicable or complied with.",
+      "p1 = An appeal under subsection 745.62(1) is before the Court of Appeal."
+    ],
+    "original_domain": {},
+    "evaluator": "CaLaw.Semantics.ParoleIneligibilityReviewHearingMeaning.CC_745_62_2.evaluate",
+    "correspondence": "CaLaw.Semantics.ParoleIneligibilityReviewHearingMeaning.CC_745_62_2.correct"
+  },
+  "calaw-cc-745-62-3-gate": {
+    "bundle": "interp-cc-745-62-3-gate-v1",
+    "sha256": "4811a1e0eca46cf9113828b8f16cb6ed42bc94aebe75c45c642cb57f41b3811d",
+    "input_context": [
+      "Same subject, proceeding and relevant period. & requires both, | allows either or both, ! negates.",
+      "Named findings supply a scoped reading of the statement, including any referenced tests. Inclusive definitions cover the stated examples only."
+    ],
+    "original_domain": {},
+    "evaluator": "CaLaw.Semantics.ParoleIneligibilityReviewHearingMeaning.CC_745_62_3.evaluate",
+    "correspondence": "CaLaw.Semantics.ParoleIneligibilityReviewHearingMeaning.CC_745_62_3.correct"
+  },
+  "calaw-cc-745-63-1-gate": {
+    "bundle": "interp-cc-745-63-1-gate-v1",
+    "sha256": "baf00ec190d859e6d453fa86f1ed57484591a0e58001e35cc8d30a83ba8b5e33",
+    "input_context": [
+      "Same subject, proceeding and relevant period. & requires both, | allows either or both, ! negates.",
+      "The test checks satisfaction of the listed premises only. Each conditional direction is satisfied when inapplicable or complied with.",
+      "p1 = The application is heard by a jury empanelled under subsection 745.61(5)."
+    ],
+    "original_domain": {},
+    "evaluator": "CaLaw.Semantics.ParoleIneligibilityReviewHearingMeaning.CC_745_63_1.evaluate",
+    "correspondence": "CaLaw.Semantics.ParoleIneligibilityReviewHearingMeaning.CC_745_63_1.correct"
+  },
+  "calaw-cc-745-63-1-1-gate": {
+    "bundle": "interp-cc-745-63-1-1-gate-v1",
+    "sha256": "6dca0b6606c1335cbdfaae5c1592ee5564e6c88dc2555677b57a792d0f7632eb",
+    "input_context": [
+      "Same subject, proceeding and relevant period. & requires both, | allows either or both, ! negates.",
+      "The test checks satisfaction of the listed premises only. Each conditional direction is satisfied when inapplicable or complied with.",
+      "p1 = The information is provided by a victim referred to in paragraph 745.63(1)(d)."
+    ],
+    "original_domain": {},
+    "evaluator": "CaLaw.Semantics.ParoleIneligibilityReviewHearingMeaning.CC_745_63_1_1.evaluate",
+    "correspondence": "CaLaw.Semantics.ParoleIneligibilityReviewHearingMeaning.CC_745_63_1_1.correct"
+  },
+  "calaw-cc-745-63-3-gate": {
+    "bundle": "interp-cc-745-63-3-gate-v1",
+    "sha256": "647249966fdf3fba5be6b35d68fa53ce3a3e6d644e4b420bb6773c83f5e5ea98",
+    "input_context": [
+      "Same subject, proceeding and relevant period. & requires both, | allows either or both, ! negates.",
+      "The test checks satisfaction of the listed premises only. Each conditional direction is satisfied when inapplicable or complied with.",
+      "p1 = A determination to reduce the period must be unanimous."
+    ],
+    "original_domain": {},
+    "evaluator": "CaLaw.Semantics.ParoleIneligibilityReviewHearingMeaning.CC_745_63_3.evaluate",
+    "correspondence": "CaLaw.Semantics.ParoleIneligibilityReviewHearingMeaning.CC_745_63_3.correct"
+  },
+  "calaw-cc-745-63-4-a-gate": {
+    "bundle": "interp-cc-745-63-4-a-gate-v1",
+    "sha256": "e91b39150f204358bb3ae757caaf8acc4c40f804d0d480de3cf7af8c3695401f",
+    "input_context": [
+      "Same subject, proceeding and relevant period. & requires both, | allows either or both, ! negates.",
+      "The test checks satisfaction of the listed premises only. Each conditional direction is satisfied when inapplicable or complied with.",
+      "p1 = The jury determines that the parole-ineligibility period ought not to be reduced."
+    ],
+    "original_domain": {},
+    "evaluator": "CaLaw.Semantics.ParoleIneligibilityReviewHearingMeaning.CC_745_63_4_a.evaluate",
+    "correspondence": "CaLaw.Semantics.ParoleIneligibilityReviewHearingMeaning.CC_745_63_4_a.correct"
+  },
+  "calaw-cc-745-63-4-b-gate": {
+    "bundle": "interp-cc-745-63-4-b-gate-v1",
+    "sha256": "f77448ecd1c47ac21e2c0c837d36b47de64622f4a18a954b20ed4003933b5512",
+    "input_context": [
+      "Same subject, proceeding and relevant period. & requires both, | allows either or both, ! negates.",
+      "The test checks satisfaction of the listed premises only. Each conditional direction is satisfied when inapplicable or complied with.",
+      "p1 = The jury concludes that it cannot unanimously determine that the period ought to be reduced."
+    ],
+    "original_domain": {},
+    "evaluator": "CaLaw.Semantics.ParoleIneligibilityReviewHearingMeaning.CC_745_63_4_b.evaluate",
+    "correspondence": "CaLaw.Semantics.ParoleIneligibilityReviewHearingMeaning.CC_745_63_4_b.correct"
+  },
+  "calaw-cc-745-63-4-c-gate": {
+    "bundle": "interp-cc-745-63-4-c-gate-v1",
+    "sha256": "f40888de0f7212e6c995656a7e916a3fba054c94a5059780be6c2a912b364818",
+    "input_context": [
+      "Same subject, proceeding and relevant period. & requires both, | allows either or both, ! negates.",
+      "The test checks satisfaction of the listed premises only. Each conditional direction is satisfied when inapplicable or complied with.",
+      "p1 = The jury has deliberated for a reasonable period.",
+      "p2 = The presiding judge concludes that the jury is unable to unanimously determine that the period ought to be reduced."
+    ],
+    "original_domain": {},
+    "evaluator": "CaLaw.Semantics.ParoleIneligibilityReviewHearingMeaning.CC_745_63_4_c.evaluate",
+    "correspondence": "CaLaw.Semantics.ParoleIneligibilityReviewHearingMeaning.CC_745_63_4_c.correct"
+  },
+  "calaw-cc-745-63-5-a-gate": {
+    "bundle": "interp-cc-745-63-5-a-gate-v1",
+    "sha256": "c3b9c73ab1141c27169fb51a5226572f81b51462bdd9f5a71436d4b16810f2c8",
+    "input_context": [
+      "Same subject, proceeding and relevant period. & requires both, | allows either or both, ! negates.",
+      "The test checks satisfaction of the listed premises only. Each conditional direction is satisfied when inapplicable or complied with.",
+      "p1 = The jury has determined under subsection 745.63(3) that the period ought to be reduced.",
+      "p2 = At least two thirds of the jury members vote for the substitution."
+    ],
+    "original_domain": {},
+    "evaluator": "CaLaw.Semantics.ParoleIneligibilityReviewHearingMeaning.CC_745_63_5_a.evaluate",
+    "correspondence": "CaLaw.Semantics.ParoleIneligibilityReviewHearingMeaning.CC_745_63_5_a.correct"
+  },
+  "calaw-cc-745-63-5-b-gate": {
+    "bundle": "interp-cc-745-63-5-b-gate-v1",
+    "sha256": "1e17cb9b5ced4d9b10cd463ed05698a91dd0ad60c81e99f83b4f7e8f98b1e6ed",
+    "input_context": [
+      "Same subject, proceeding and relevant period. & requires both, | allows either or both, ! negates.",
+      "The test checks satisfaction of the listed premises only. Each conditional direction is satisfied when inapplicable or complied with.",
+      "p1 = The jury has determined under subsection 745.63(3) that the period ought to be reduced.",
+      "p2 = At least two thirds of the jury members vote for termination."
+    ],
+    "original_domain": {},
+    "evaluator": "CaLaw.Semantics.ParoleIneligibilityReviewHearingMeaning.CC_745_63_5_b.evaluate",
+    "correspondence": "CaLaw.Semantics.ParoleIneligibilityReviewHearingMeaning.CC_745_63_5_b.correct"
+  },
+  "calaw-cc-745-63-6-a-gate": {
+    "bundle": "interp-cc-745-63-6-a-gate-v1",
+    "sha256": "0bd2dc4319aaa95002ae0a180de815efc286df8720aa0aa417e7cb9fe81ab326",
+    "input_context": [
+      "Same subject, proceeding and relevant period. & requires both, | allows either or both, ! negates.",
+      "The test checks satisfaction of the listed premises only. Each conditional direction is satisfied when inapplicable or complied with.",
+      "p1 = The parole-ineligibility period was not reduced.",
+      "p2 = The time set is no earlier than five years after the subsection (4) determination or conclusion."
+    ],
+    "original_domain": {},
+    "evaluator": "CaLaw.Semantics.ParoleIneligibilityReviewHearingMeaning.CC_745_63_6_a.evaluate",
+    "correspondence": "CaLaw.Semantics.ParoleIneligibilityReviewHearingMeaning.CC_745_63_6_a.correct"
+  },
+  "calaw-cc-745-63-6-b-gate": {
+    "bundle": "interp-cc-745-63-6-b-gate-v1",
+    "sha256": "25aa6d0635dcff3db6f531d593b284682f6496465e848b4b68a4eabd4b420d91",
+    "input_context": [
+      "Same subject, proceeding and relevant period. & requires both, | allows either or both, ! negates.",
+      "The test checks satisfaction of the listed premises only. Each conditional direction is satisfied when inapplicable or complied with.",
+      "p1 = The parole-ineligibility period was not reduced."
+    ],
+    "original_domain": {},
+    "evaluator": "CaLaw.Semantics.ParoleIneligibilityReviewHearingMeaning.CC_745_63_6_b.evaluate",
+    "correspondence": "CaLaw.Semantics.ParoleIneligibilityReviewHearingMeaning.CC_745_63_6_b.correct"
+  },
+  "calaw-cc-745-63-7-gate": {
+    "bundle": "interp-cc-745-63-7-gate-v1",
+    "sha256": "035783dfd9154067d3520f7c66e2c08dbc4bb5c2dd546b8eef2d537e409d8eb9",
+    "input_context": [
+      "Same subject, proceeding and relevant period. & requires both, | allows either or both, ! negates.",
+      "The test checks satisfaction of the listed premises only. Each conditional direction is satisfied when inapplicable or complied with.",
+      "p1 = The jury makes a decision under subsection (6)(a) or (b)."
+    ],
+    "original_domain": {},
+    "evaluator": "CaLaw.Semantics.ParoleIneligibilityReviewHearingMeaning.CC_745_63_7.evaluate",
+    "correspondence": "CaLaw.Semantics.ParoleIneligibilityReviewHearingMeaning.CC_745_63_7.correct"
+  },
+  "calaw-cc-745-63-8-gate": {
+    "bundle": "interp-cc-745-63-8-gate-v1",
+    "sha256": "d53b31e63040a4725bd628b8e95e8ac35722677d3a5b568390fc92975cd02bd8",
+    "input_context": [
+      "Same subject, proceeding and relevant period. & requires both, | allows either or both, ! negates.",
+      "The test checks satisfaction of the listed premises only. Each conditional direction is satisfied when inapplicable or complied with.",
+      "p1 = The parole-ineligibility period was not reduced.",
+      "p2 = The jury did not set a date for a further application and did not decide that a further application may not be made.",
+      "p3 = The further application is made no earlier than five years after the subsection (4) determination or conclusion."
+    ],
+    "original_domain": {},
+    "evaluator": "CaLaw.Semantics.ParoleIneligibilityReviewHearingMeaning.CC_745_63_8.evaluate",
+    "correspondence": "CaLaw.Semantics.ParoleIneligibilityReviewHearingMeaning.CC_745_63_8.correct"
+  },
+  "calaw-cc-745-64-1-gate": {
+    "bundle": "interp-cc-745-64-1-gate-v1",
+    "sha256": "4c1dd57bea39dd5b64bfd1d7414dfc18d1cb1485280309d7a4d8809bd331c13b",
+    "input_context": [
+      "Same subject, proceeding and relevant period. & requires both, | allows either or both, ! negates.",
+      "Named findings supply a scoped reading of the statement, including any referenced tests. Inclusive definitions cover the stated examples only."
+    ],
+    "original_domain": {},
+    "evaluator": "CaLaw.Semantics.ParoleIneligibilityReviewHearingMeaning.CC_745_64_1.evaluate",
+    "correspondence": "CaLaw.Semantics.ParoleIneligibilityReviewHearingMeaning.CC_745_64_1.correct"
+  },
+  "calaw-cc-745-64-1-1-gate": {
+    "bundle": "interp-cc-745-64-1-1-gate-v1",
+    "sha256": "9767021615646cdd612cc74fbce94be120554a38fa0bd6f29aeffcb151615e7c",
+    "input_context": [
+      "Same subject, proceeding and relevant period. & requires both, | allows either or both, ! negates.",
+      "Named findings supply a scoped reading of the statement, including any referenced tests. Inclusive definitions cover the stated examples only."
+    ],
+    "original_domain": {},
+    "evaluator": "CaLaw.Semantics.ParoleIneligibilityReviewHearingMeaning.CC_745_64_1_1.evaluate",
+    "correspondence": "CaLaw.Semantics.ParoleIneligibilityReviewHearingMeaning.CC_745_64_1_1.correct"
+  },
+  "calaw-cc-745-64-2-gate": {
+    "bundle": "interp-cc-745-64-2-gate-v1",
+    "sha256": "ea46851a9199b9e7f633aabd0d1d39927c26c3ec57daf924f8bf2ad41dc85041",
+    "input_context": [
+      "Same subject, proceeding and relevant period. & requires both, | allows either or both, ! negates.",
+      "The test checks satisfaction of the listed premises only. Each conditional direction is satisfied when inapplicable or complied with.",
+      "p1 = The appropriate Chief Justice is designating a judge of the superior court of criminal jurisdiction.",
+      "p2 = The conviction took place in Yukon, the Northwest Territories, or Nunavut.",
+      "p3 = The designation is for a judicial screening under subsection 745.61(1) or to empanel a jury under subsection 745.61(5)."
+    ],
+    "original_domain": {},
+    "evaluator": "CaLaw.Semantics.ParoleIneligibilityReviewHearingMeaning.CC_745_64_2.evaluate",
+    "correspondence": "CaLaw.Semantics.ParoleIneligibilityReviewHearingMeaning.CC_745_64_2.correct"
+  },
+  "calaw-cc-785-clerk-of-appeal-court-gate": {
+    "bundle": "interp-cc-785-clerk-of-appeal-court-gate-v1",
+    "sha256": "1ae5a2c8a6d6e29eb6793cce635524a94267a2b1a2579960588ee75dd0b12837",
+    "input_context": [
+      "Same subject, proceeding and relevant period. & requires both, | allows either or both, ! negates.",
+      "Named findings supply a scoped reading of the statement, including any referenced tests. Inclusive definitions cover the stated examples only."
+    ],
+    "original_domain": {},
+    "evaluator": "CaLaw.Semantics.CcSummaryConvictionCommencementMeaning.CC_785_CLERK_OF_APPEAL_COURT.evaluate",
+    "correspondence": "CaLaw.Semantics.CcSummaryConvictionCommencementMeaning.CC_785_CLERK_OF_APPEAL_COURT.correct"
+  },
+  "calaw-cc-785-informant-gate": {
+    "bundle": "interp-cc-785-informant-gate-v1",
+    "sha256": "13ac7190c4f99e4c94b3feb9a8dcee618d5d1a965c2c85a42422d2979aca0760",
+    "input_context": [
+      "Same subject, proceeding and relevant period. & requires both, | allows either or both, ! negates.",
+      "Named findings supply a scoped reading of the statement, including any referenced tests. Inclusive definitions cover the stated examples only."
+    ],
+    "original_domain": {},
+    "evaluator": "CaLaw.Semantics.CcSummaryConvictionCommencementMeaning.CC_785_INFORMANT.evaluate",
+    "correspondence": "CaLaw.Semantics.CcSummaryConvictionCommencementMeaning.CC_785_INFORMANT.correct"
+  },
+  "calaw-cc-785-information-gate": {
+    "bundle": "interp-cc-785-information-gate-v1",
+    "sha256": "52d434183db92732cc070490c2d888471aa247a796b5da91fc428c47a5fb1b5c",
+    "input_context": [
+      "Same subject, proceeding and relevant period. & requires both, | allows either or both, ! negates.",
+      "Named findings supply a scoped reading of the statement, including any referenced tests. Inclusive definitions cover the stated examples only."
+    ],
+    "original_domain": {},
+    "evaluator": "CaLaw.Semantics.CcSummaryConvictionCommencementMeaning.CC_785_INFORMATION.evaluate",
+    "correspondence": "CaLaw.Semantics.CcSummaryConvictionCommencementMeaning.CC_785_INFORMATION.correct"
+  },
+  "calaw-cc-785-order-gate": {
+    "bundle": "interp-cc-785-order-gate-v1",
+    "sha256": "9024ea452884b82eaa177e985f52cfd8c0b167efb02076fb8674de2c740277c7",
+    "input_context": [
+      "Same subject, proceeding and relevant period. & requires both, | allows either or both, ! negates.",
+      "Named findings supply a scoped reading of the statement, including any referenced tests. Inclusive definitions cover the stated examples only."
+    ],
+    "original_domain": {},
+    "evaluator": "CaLaw.Semantics.CcSummaryConvictionCommencementMeaning.CC_785_ORDER.evaluate",
+    "correspondence": "CaLaw.Semantics.CcSummaryConvictionCommencementMeaning.CC_785_ORDER.correct"
+  },
+  "calaw-cc-785-proceedings-gate": {
+    "bundle": "interp-cc-785-proceedings-gate-v1",
+    "sha256": "106e89e795684f3723d8a39bd84eaff4d9b3d159b31b7826ea1f23946a1dacb9",
+    "input_context": [
+      "Same subject, proceeding and relevant period. & requires both, | allows either or both, ! negates.",
+      "Named findings supply a scoped reading of the statement, including any referenced tests. Inclusive definitions cover the stated examples only."
+    ],
+    "original_domain": {},
+    "evaluator": "CaLaw.Semantics.CcSummaryConvictionCommencementMeaning.CC_785_PROCEEDINGS.evaluate",
+    "correspondence": "CaLaw.Semantics.CcSummaryConvictionCommencementMeaning.CC_785_PROCEEDINGS.correct"
+  },
+  "calaw-cc-785-prosecutor-gate": {
+    "bundle": "interp-cc-785-prosecutor-gate-v1",
+    "sha256": "1e5a2787d07164a1909e468b778f6dccdbd8e0df79883204f0776709be2200f7",
+    "input_context": [
+      "Same subject, proceeding and relevant period. & requires both, | allows either or both, ! negates.",
+      "Named findings supply a scoped reading of the statement, including any referenced tests. Inclusive definitions cover the stated examples only."
+    ],
+    "original_domain": {},
+    "evaluator": "CaLaw.Semantics.CcSummaryConvictionCommencementMeaning.CC_785_PROSECUTOR.evaluate",
+    "correspondence": "CaLaw.Semantics.CcSummaryConvictionCommencementMeaning.CC_785_PROSECUTOR.correct"
+  },
+  "calaw-cc-785-sentence-gate": {
+    "bundle": "interp-cc-785-sentence-gate-v1",
+    "sha256": "3af1c393a4f56b8292791a32fe3bb5bca7555031d52e6b434210b29eac4059f4",
+    "input_context": [
+      "Same subject, proceeding and relevant period. & requires both, | allows either or both, ! negates.",
+      "Named findings supply a scoped reading of the statement, including any referenced tests. Inclusive definitions cover the stated examples only."
+    ],
+    "original_domain": {},
+    "evaluator": "CaLaw.Semantics.CcSummaryConvictionCommencementMeaning.CC_785_SENTENCE.evaluate",
+    "correspondence": "CaLaw.Semantics.CcSummaryConvictionCommencementMeaning.CC_785_SENTENCE.correct"
+  },
+  "calaw-cc-785-summary-conviction-court-gate": {
+    "bundle": "interp-cc-785-summary-conviction-court-gate-v1",
+    "sha256": "24f5bbeb569038fefd89fb368cc304cee8e361eceaf609b89c132a8e7014d335",
+    "input_context": [
+      "Same subject, proceeding and relevant period. & requires both, | allows either or both, ! negates.",
+      "Named findings supply a scoped reading of the statement, including any referenced tests. Inclusive definitions cover the stated examples only."
+    ],
+    "original_domain": {},
+    "evaluator": "CaLaw.Semantics.CcSummaryConvictionCommencementMeaning.CC_785_SUMMARY_CONVICTION_COURT.evaluate",
+    "correspondence": "CaLaw.Semantics.CcSummaryConvictionCommencementMeaning.CC_785_SUMMARY_CONVICTION_COURT.correct"
+  },
+  "calaw-cc-785-trial-gate": {
+    "bundle": "interp-cc-785-trial-gate-v1",
+    "sha256": "2728baddbab86501398207620736fecf442b3e9066399de9cecb32f3e8cea997",
+    "input_context": [
+      "Same subject, proceeding and relevant period. & requires both, | allows either or both, ! negates.",
+      "Named findings supply a scoped reading of the statement, including any referenced tests. Inclusive definitions cover the stated examples only."
+    ],
+    "original_domain": {},
+    "evaluator": "CaLaw.Semantics.CcSummaryConvictionCommencementMeaning.CC_785_TRIAL.evaluate",
+    "correspondence": "CaLaw.Semantics.CcSummaryConvictionCommencementMeaning.CC_785_TRIAL.correct"
+  },
+  "calaw-cc-786-1-gate": {
+    "bundle": "interp-cc-786-1-gate-v1",
+    "sha256": "751a4bf27da52673104f006547bba3f85269f7471aa752f392b75eadf71ffc3f",
+    "input_context": [
+      "Same subject, proceeding and relevant period. & requires both, | allows either or both, ! negates.",
+      "The test checks satisfaction of the listed premises only. Each conditional direction is satisfied when inapplicable or complied with.",
+      "p1 = The matter falls within the section 785 proceedings definition.",
+      "p2 = No applicable law otherwise provides."
+    ],
+    "original_domain": {},
+    "evaluator": "CaLaw.Semantics.CcSummaryConvictionCommencementMeaning.CC_786_1.evaluate",
+    "correspondence": "CaLaw.Semantics.CcSummaryConvictionCommencementMeaning.CC_786_1.correct"
+  },
+  "calaw-cc-786-2-gate": {
+    "bundle": "interp-cc-786-2-gate-v1",
+    "sha256": "abef2c4e0fd0f9944c86cc02fd2e6f6cb2043c635a2c85eca1d0cbd2bbb6c67a",
+    "input_context": [
+      "Same subject, proceeding and relevant period. & requires both, | allows either or both, ! negates.",
+      "The test checks satisfaction of the listed premises only. Each conditional direction is satisfied when inapplicable or complied with.",
+      "p1 = The proceeding is governed by Part XXVII.",
+      "p2 = The proceedings are outside the legacy offence class preserved by section 360 of S.C. 2019, c. 25.",
+      "p3 = Proceedings are instituted more than 12 calendar months after the subject matter arose.",
+      "p4 = The prosecutor and the defendant have not both agreed to depart from the filing limit."
+    ],
+    "original_domain": {},
+    "evaluator": "CaLaw.Semantics.CcSummaryConvictionCommencementMeaning.CC_786_2.evaluate",
+    "correspondence": "CaLaw.Semantics.CcSummaryConvictionCommencementMeaning.CC_786_2.correct"
+  },
+  "calaw-cc-786-2-legacy-gate": {
+    "bundle": "interp-cc-786-2-legacy-gate-v1",
+    "sha256": "ab80713205cb4de218782c2cf168bfb9dc4aa2317fbca86d55f089feb082c6b4",
+    "input_context": [
+      "Same subject, proceeding and relevant period. & requires both, | allows either or both, ! negates.",
+      "The test checks satisfaction of the listed premises only. Each conditional direction is satisfied when inapplicable or complied with.",
+      "p1 = The proceeding is governed by Part XXVII.",
+      "p2 = The summary-conviction offence was committed before September 19, 2019.",
+      "p3 = Proceedings are instituted more than six calendar months after the subject matter arose.",
+      "p4 = The prosecutor and the defendant have not both agreed to depart from the filing limit."
+    ],
+    "original_domain": {},
+    "evaluator": "CaLaw.Semantics.CcSummaryConvictionCommencementMeaning.CC_786_2_LEGACY.evaluate",
+    "correspondence": "CaLaw.Semantics.CcSummaryConvictionCommencementMeaning.CC_786_2_LEGACY.correct"
+  },
+  "calaw-cc-787-1-gate": {
+    "bundle": "interp-cc-787-1-gate-v1",
+    "sha256": "62a5c60382cda7fb754f4e74e4634e8ce4b4f460607b269e6b1b52651b5de87a",
+    "input_context": [
+      "Same subject, proceeding and relevant period. & requires both, | allows either or both, ! negates.",
+      "The test checks satisfaction of the listed premises only. Each conditional direction is satisfied when inapplicable or complied with.",
+      "p1 = The person is convicted of an offence punishable on summary conviction.",
+      "p2 = No applicable law otherwise provides the punishment."
+    ],
+    "original_domain": {},
+    "evaluator": "CaLaw.Semantics.CcSummaryConvictionCommencementMeaning.CC_787_1.evaluate",
+    "correspondence": "CaLaw.Semantics.CcSummaryConvictionCommencementMeaning.CC_787_1.correct"
+  },
+  "calaw-cc-787-2-gate": {
+    "bundle": "interp-cc-787-2-gate-v1",
+    "sha256": "d94c81f20d4afdd3c28e9b2ff0370002b829a60a9aba5db165b2de9389e3a5be",
+    "input_context": [
+      "Same subject, proceeding and relevant period. & requires both, | allows either or both, ! negates.",
+      "The test checks satisfaction of the listed premises only. Each conditional direction is satisfied when inapplicable or complied with.",
+      "p1 = The law authorizes imposing the fine or making the order for payment.",
+      "p2 = The law does not provide for imprisonment upon the corresponding default."
+    ],
+    "original_domain": {},
+    "evaluator": "CaLaw.Semantics.CcSummaryConvictionCommencementMeaning.CC_787_2.evaluate",
+    "correspondence": "CaLaw.Semantics.CcSummaryConvictionCommencementMeaning.CC_787_2.correct"
+  },
+  "calaw-cc-788-1-gate": {
+    "bundle": "interp-cc-788-1-gate-v1",
+    "sha256": "a834c8a15005bed7f693d0d0d0a34ce33c25ba99a5fcefa10027164e017dba52",
+    "input_context": [
+      "Same subject, proceeding and relevant period. & requires both, | allows either or both, ! negates.",
+      "The test checks satisfaction of the listed premises only. Each conditional direction is satisfied when inapplicable or complied with.",
+      "p1 = The proceeding is governed by Part XXVII."
+    ],
+    "original_domain": {},
+    "evaluator": "CaLaw.Semantics.CcSummaryConvictionCommencementMeaning.CC_788_1.evaluate",
+    "correspondence": "CaLaw.Semantics.CcSummaryConvictionCommencementMeaning.CC_788_1.correct"
+  },
+  "calaw-cc-788-2-a-gate": {
+    "bundle": "interp-cc-788-2-a-gate-v1",
+    "sha256": "3e8c7c150cf71bc577fbcbf307ca564f1097f460b92d06bd5e228fe85d3243a5",
+    "input_context": [
+      "Same subject, proceeding and relevant period. & requires both, | allows either or both, ! negates.",
+      "The test checks satisfaction of the listed premises only. Each conditional direction is satisfied when inapplicable or complied with.",
+      "p1 = The proceeding is governed by Part XXVII."
+    ],
+    "original_domain": {},
+    "evaluator": "CaLaw.Semantics.CcSummaryConvictionCommencementMeaning.CC_788_2_a.evaluate",
+    "correspondence": "CaLaw.Semantics.CcSummaryConvictionCommencementMeaning.CC_788_2_a.correct"
+  },
+  "calaw-cc-788-2-b-gate": {
+    "bundle": "interp-cc-788-2-b-gate-v1",
+    "sha256": "6327dd86d9b223a135a2589ef4e40f2e90c9e1925f89ece945a95d468f4d8150",
+    "input_context": [
+      "Same subject, proceeding and relevant period. & requires both, | allows either or both, ! negates.",
+      "The test checks satisfaction of the listed premises only. Each conditional direction is satisfied when inapplicable or complied with.",
+      "p1 = The proceeding is governed by Part XXVII."
+    ],
+    "original_domain": {},
+    "evaluator": "CaLaw.Semantics.CcSummaryConvictionCommencementMeaning.CC_788_2_b.evaluate",
+    "correspondence": "CaLaw.Semantics.CcSummaryConvictionCommencementMeaning.CC_788_2_b.correct"
+  },
+  "calaw-cc-788-2-c-gate": {
+    "bundle": "interp-cc-788-2-c-gate-v1",
+    "sha256": "d9a17de23555cdb18507ac93a71b73612dd28df73ddc6f79f9558663df4ce258",
+    "input_context": [
+      "Same subject, proceeding and relevant period. & requires both, | allows either or both, ! negates.",
+      "The test checks satisfaction of the listed premises only. Each conditional direction is satisfied when inapplicable or complied with.",
+      "p1 = The proceeding is governed by Part XXVII."
+    ],
+    "original_domain": {},
+    "evaluator": "CaLaw.Semantics.CcSummaryConvictionCommencementMeaning.CC_788_2_c.evaluate",
+    "correspondence": "CaLaw.Semantics.CcSummaryConvictionCommencementMeaning.CC_788_2_c.correct"
+  },
+  "calaw-cc-789-1-a-gate": {
+    "bundle": "interp-cc-789-1-a-gate-v1",
+    "sha256": "158cca42603ed486f46383e3fe4912acfc9ea0b2f5a4ad4eb2c74847a61ccf02",
+    "input_context": [
+      "Same subject, proceeding and relevant period. & requires both, | allows either or both, ! negates.",
+      "The test checks satisfaction of the listed premises only. Each conditional direction is satisfied when inapplicable or complied with.",
+      "p1 = The proceeding is governed by Part XXVII."
+    ],
+    "original_domain": {},
+    "evaluator": "CaLaw.Semantics.CcSummaryConvictionCommencementMeaning.CC_789_1_a.evaluate",
+    "correspondence": "CaLaw.Semantics.CcSummaryConvictionCommencementMeaning.CC_789_1_a.correct"
+  },
+  "calaw-cc-789-1-b-multiple-gate": {
+    "bundle": "interp-cc-789-1-b-multiple-gate-v1",
+    "sha256": "fe9d46f655f2d4954a90cec2749919128a245f6bf57ee2818108407584998f87",
+    "input_context": [
+      "Same subject, proceeding and relevant period. & requires both, | allows either or both, ! negates.",
+      "The test checks satisfaction of the listed premises only. Each conditional direction is satisfied when inapplicable or complied with.",
+      "p1 = The proceeding is governed by Part XXVII."
+    ],
+    "original_domain": {},
+    "evaluator": "CaLaw.Semantics.CcSummaryConvictionCommencementMeaning.CC_789_1_b_MULTIPLE.evaluate",
+    "correspondence": "CaLaw.Semantics.CcSummaryConvictionCommencementMeaning.CC_789_1_b_MULTIPLE.correct"
+  },
+  "calaw-cc-789-1-b-counts-gate": {
+    "bundle": "interp-cc-789-1-b-counts-gate-v1",
+    "sha256": "d23616986a7fe8e1bc59cd3863869b9e0b6a9b698dd97b6f45df5e585b059cea",
+    "input_context": [
+      "Same subject, proceeding and relevant period. & requires both, | allows either or both, ! negates.",
+      "The test checks satisfaction of the listed premises only. Each conditional direction is satisfied when inapplicable or complied with.",
+      "p1 = The proceeding is governed by Part XXVII.",
+      "p2 = The information charges more than one offence or relates to more than one matter of complaint."
+    ],
+    "original_domain": {},
+    "evaluator": "CaLaw.Semantics.CcSummaryConvictionCommencementMeaning.CC_789_1_b_COUNTS.evaluate",
+    "correspondence": "CaLaw.Semantics.CcSummaryConvictionCommencementMeaning.CC_789_1_b_COUNTS.correct"
+  },
+  "calaw-cc-789-2-gate": {
+    "bundle": "interp-cc-789-2-gate-v1",
+    "sha256": "364a87a85d4bc44fa36a2080ce7efbcf6ead4939f04da1f6aa9c3c00a275023a",
+    "input_context": [
+      "Same subject, proceeding and relevant period. & requires both, | allows either or both, ! negates.",
+      "The test checks satisfaction of the listed premises only. Each conditional direction is satisfied when inapplicable or complied with.",
+      "p1 = The proceeding is governed by Part XXVII.",
+      "p2 = A greater punishment for the offence may be imposed by reason of previous convictions."
+    ],
+    "original_domain": {},
+    "evaluator": "CaLaw.Semantics.CcSummaryConvictionCommencementMeaning.CC_789_2.evaluate",
+    "correspondence": "CaLaw.Semantics.CcSummaryConvictionCommencementMeaning.CC_789_2.correct"
+  },
+  "calaw-cc-790-1-gate": {
+    "bundle": "interp-cc-790-1-gate-v1",
+    "sha256": "289f87ad30a3612e9c3a71f0d48e40fc90b294f3416d7030f83004993d405223",
+    "input_context": [
+      "Same subject, proceeding and relevant period. & requires both, | allows either or both, ! negates.",
+      "The test checks satisfaction of the listed premises only. Each conditional direction is satisfied when inapplicable or complied with.",
+      "p1 = The justice is the justice before whom proceedings commence or who issues process before or after the trial."
+    ],
+    "original_domain": {},
+    "evaluator": "CaLaw.Semantics.CcSummaryConvictionCommencementMeaning.CC_790_1.evaluate",
+    "correspondence": "CaLaw.Semantics.CcSummaryConvictionCommencementMeaning.CC_790_1.correct"
+  },
+  "calaw-cc-790-2-trial-gate": {
+    "bundle": "interp-cc-790-2-trial-gate-v1",
+    "sha256": "9d9d6b3d232296e0653003abab496c398245aba97f208cf68e6efd3728e5c145",
+    "input_context": [
+      "Same subject, proceeding and relevant period. & requires both, | allows either or both, ! negates.",
+      "The test checks satisfaction of the listed premises only. Each conditional direction is satisfied when inapplicable or complied with.",
+      "p1 = Two or more justices have jurisdiction with respect to the proceeding."
+    ],
+    "original_domain": {},
+    "evaluator": "CaLaw.Semantics.CcSummaryConvictionCommencementMeaning.CC_790_2_TRIAL.evaluate",
+    "correspondence": "CaLaw.Semantics.CcSummaryConvictionCommencementMeaning.CC_790_2_TRIAL.correct"
+  },
+  "calaw-cc-790-2-after-gate": {
+    "bundle": "interp-cc-790-2-after-gate-v1",
+    "sha256": "b20ed7c6b41209a865c7c157ccc4e0aa3810a2fa0ef0625d634a087d09f06086",
+    "input_context": [
+      "Same subject, proceeding and relevant period. & requires both, | allows either or both, ! negates.",
+      "The test checks satisfaction of the listed premises only. Each conditional direction is satisfied when inapplicable or complied with.",
+      "p1 = Two or more justices have jurisdiction with respect to the proceeding.",
+      "p2 = The trial has taken place."
+    ],
+    "original_domain": {},
+    "evaluator": "CaLaw.Semantics.CcSummaryConvictionCommencementMeaning.CC_790_2_AFTER.evaluate",
+    "correspondence": "CaLaw.Semantics.CcSummaryConvictionCommencementMeaning.CC_790_2_AFTER.correct"
   }
 }

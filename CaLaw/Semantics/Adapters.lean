@@ -1,3 +1,7 @@
+import CaLaw.Semantics.CustodySentenceCalculationMeaning
+import CaLaw.Semantics.CcJuryIndictmentPreferralMeaning
+import CaLaw.Semantics.ParoleIneligibilityReviewHearingMeaning
+import CaLaw.Semantics.CcSummaryConvictionCommencementMeaning
 import CaLaw.Semantics.CcAppealsCommissionOperationsMeaning
 import CaLaw.Semantics.CcArsonFalseAlarmsMeaning
 import CaLaw.Semantics.CcAttendanceEvidenceAMeaning
