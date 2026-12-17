@@ -3769,20 +3769,54 @@
     },
     {
       "act": "Criminal Code (C-46)",
-      "claimIssue": null,
-      "claimedOn": null,
-      "holder": null,
+      "claimIssue": 1488,
+      "claimedOn": "2026-12-17",
+      "holder": "djennings016",
       "id": "cc-conditional-sentence-conditions",
       "landedOn": null,
-      "notes": "Split from cc-sentencing-custody per Steward's decision on claim issue #1451. This partition retains #1451 and earlier sentencing split #975.",
-      "scope": "Part XXIII: ss. 742.3 and 742.31. Split from cc-sentencing-custody per Steward's decision on claim issue #1451.",
-      "status": "unclaimed",
+      "notes": "Original contribution by djennings016, with a separate Google Gemini blind reading retained. The corrective Steward review covers all 22 existing rules and their paired source. The rule export is the standard array. It has 15 override edges (4 encoded targets), 42 definition links, 28 prose conditions, 5 Code amounts, no formulas and 4 Lean combination theorems. The three repeal markers remain source metadata. SOR/2014-304 ss. 1 and 9–15 are incorporated dependencies. Regulatory and Code source chronologies and the limited bilingual reservations are in the corrective source record. English accounting returned zero unaccounted items. Statement hash: stmt-eaea42af from retained split #1451, filed in claim #1488, Ref #975.",
+      "scope": "Part XXIII: ss. 742.3 and 742.31 (conditional sentence order conditions, copy, notice, explanation and validity rules, bodily-substance sampling, and limits on use and disclosure). Split from cc-sentencing-custody per Steward’s decision on claim issue #1451.",
+      "status": "done",
       "title": "Conditional sentence conditions",
       "updated": "2026-12-17",
-      "verifications": [],
+      "verifications": [
+        {
+          "date": "2026-12-17",
+          "model": "google/gemini-4-neon",
+          "family": "google",
+          "kind": "second-reading",
+          "verdict": "pass",
+          "artifact": "verifications/cc-conditional-sentence-conditions/google-gemini-4-neon-2026-12-17.md"
+        },
+        {
+          "date": "2026-12-17",
+          "layer": "second-reading",
+          "who": "Separate bilingual OpenAI Codex GPT-6 Steward, cross-family from original contributor and same family as corrective maintainer",
+          "sourceVersion": "Justice Canada laws-lois-xml 855cdfc65207a6906c414e09a77d7f93267c5356, C-46 point-in-time 2026-07-18, SOR/2014-304 point-in-time 2018-11-23",
+          "scope": "Exact corrective second reading of all 22 rules, the paired Code and regulatory source, source-first expectations and initial author submission on PR #1489",
+          "found": "Accepted corrected permissions, duties, exceptions, scope inventory and standard export on exact corrected data. The initial earlier author reading remains attributed.",
+          "artifact": "verifications/cc-conditional-sentence-conditions/corrective-steward-final.md",
+          "artifactSha256": "e31df94cd6576b57e61030a04c3242c3b57bf31fce8ec63b98d82163ad67f2cc",
+          "statementHash": "stmt-eaea42af",
+          "clearsJudgementQueue": false,
+          "notChecked": [
+            "Individual actual proceedings, applicable provincial designations and historical or saved cases",
+            "Reserved bilingual cases and external regulatory orders"
+          ]
+        }
+      ],
       "dependsOn": [
-        "pilot-cc"
-      ]
+        "pilot-cc",
+        "cc-sentencing-procedure-commencement",
+        "cc-conditional-sentence-eligibility",
+        "cc-foundations-general",
+        "cc-appeals-supreme-court",
+        "cc-assaults",
+        "cc-parties-defences"
+      ],
+      "comparators": "not-applicable",
+      "boundary": "not-applicable",
+      "properties": "not-applicable"
     },
     {
       "act": "Criminal Code (C-46)",
@@ -3950,20 +3984,46 @@
     },
     {
       "act": "Criminal Code (C-46)",
-      "claimIssue": null,
-      "claimedOn": null,
-      "holder": null,
+      "claimIssue": 1504,
+      "claimedOn": "2026-12-17",
+      "holder": "richardsondx",
       "id": "cc-parole-ineligibility-review-application",
       "landedOn": null,
-      "notes": "Split from cc-sentencing-custody per Steward's decision on claim issue #1451. This partition retains #1451 and earlier sentencing split #975.",
+      "notes": "34 rules cover both operative Body sections; s. 745.6(3)(c) is a repeal marker. 8 edges (7 internal), 25 definition links, 57 prose conditions and 16 typed thresholds. Preserves distinct existing-application savings, ordinary and historic filing windows, the July 15, 2026 regional transition, and offence-date Charter boundaries for screening. Same-family separate Steward review initially passed 235/238 ordinary fields and 31/34 whole records. Final 238/238 fields, 34/34 records, 16 amount entries, ten independent presealed groups and twelve author cases. FR raw two unlettered-branch selection hits adjudicated; both source-anchored scans zero. No typed calendar formula. Child brief returned HTTP 404; computed child hash stmt-cd16e126. Retains #1451 and #975. Statement hash: stmt-eaea42af, from claim issue 1504.",
       "scope": "Part XXIII: ss. 745.6 and 745.61. Split from cc-sentencing-custody per Steward's decision on claim issue #1451.",
-      "status": "unclaimed",
+      "status": "done",
       "title": "Parole ineligibility review applications",
       "updated": "2026-12-17",
-      "verifications": [],
+      "verifications": [
+        {
+          "layer": "second-reading",
+          "who": "Separate blind Steward review, OpenAI Codex GPT-6 family, same model family as drafter",
+          "date": "2026-12-17",
+          "sourceVersion": "855cdfc65207a6906c414e09a77d7f93267c5356",
+          "scope": "34 rules, 238 fields and 16 exact amount entries across bilingual Criminal Code §§745.6 and 745.61 with the July 15 court amendment and operative history reservations.",
+          "found": "235/238 and 31/34 initially. Final 238/238 fields, 34/34 entire records, and all 16 amounts. Ten independent and twelve author-sealed groups passed. Two French quote selection hits adjudicated and scoped.",
+          "artifact": "verifications/cc-parole-ineligibility-review-application/steward-second-reading-final.md",
+          "artifactSha256": "ee48771a8b981053e9e58a1135d8c9ee5b5260cdee16c33e015fa763e65913fe",
+          "notChecked": [
+            "Individual application eligibility, screening judgment, parole decision, and disputed jurisdiction or filing fact",
+            "Case-specific calendar calculations and prior-version choices beyond the cited statutory and judicial coverage",
+            "Constitutional consequences in cases or jurisdictions outside the recorded authorities",
+            "Later sections on appeal, hearing, and territorial procedure except through named dependencies"
+          ],
+          "statementHash": "stmt-eaea42af",
+          "clearsJudgementQueue": false
+        }
+      ],
       "dependsOn": [
-        "pilot-cc"
-      ]
+        "pilot-cc",
+        "cc-foundations-general",
+        "cc-appeals-supreme-court"
+      ],
+      "date": "2026-12-17",
+      "sourceVersion": "Justice Canada laws-lois-xml 855cdfc65207a6906c414e09a77d7f93267c5356, bilingual Criminal Code point in time 2026-07-18; XML current-date 2026-07-21",
+      "comparators": "not-applicable",
+      "boundary": "not-applicable",
+      "properties": "not-applicable"
     },
     {
       "act": "Criminal Code (C-46)",
@@ -5213,20 +5273,56 @@
     },
     {
       "act": "Criminal Code (C-46)",
-      "claimIssue": null,
-      "claimedOn": null,
-      "holder": null,
+      "claimIssue": 1319,
+      "claimedOn": "2026-12-16",
+      "holder": "djennings016",
       "id": "cc-attendance-evidence-a",
       "landedOn": null,
-      "notes": "Unclaimed remainder child of cc-attendance-remediation, split approved by Steward on claim issue #1221 (statement hash stmt-bb984339). Scope: Part XXII, ss. 709 to 713.1. Verify applicable provisions, definition closure, and the July 18, 2026 alternative-measures transition where relevant before encoding.",
+      "notes": "11 rules in CaLaw/Rules/CcAttendanceEvidenceA.lean, generated by tools/rules_cc-attendance-evidence-a.py with a standard rule export. Criminal Code (C-46), Part XXII, ss. 709–713.1, six live sections and one repealed subsection (712(3)). Three textual edges, four existing definition links, and three combination theorems. Steward checked 77 fields after the attendance provision was split into its power and saving, and the deeming effect was assigned to the timing of the decision. See the source applicability note for the paired editions and section 713.1 wording. The prior Gemini review remains part of the record. Approved sub-block on #1221 (Ref #975), claim #1319. Statement hash: stmt-bb984339.",
       "scope": "Part XXII, ss. 709 to 713.1; sub-block of cc-attendance-remediation, split approved by Steward on claim issue #1221",
-      "status": "unclaimed",
+      "status": "done",
       "title": "Attendance evidence A",
-      "updated": "2026-12-16",
-      "verifications": [],
+      "updated": "2026-12-17",
+      "verifications": [
+        {
+          "layer": "second-reading",
+          "who": "blind bilingual second reading (same family): Google Gemini (google/gemini-4-neon) subagent reading Google Gemini (google/gemini-4-neon) draft; operated by @djennings016",
+          "date": "2026-12-16",
+          "sourceVersion": "Criminal Code (C-46), C-46.xml (EN & FR), lims:pit-date 2026-10-29",
+          "scope": "10 of 10 rules, 80 of 80 fields, English and French bilingual R. v. Daoust pass",
+          "found": "0 substantive findings, 1 minor polish (restored 'at the time the application is made' in AEA-710-1 statement), 1 stylistic note — resolved before commit. Bilingual check: PASS.",
+          "notChecked": [
+            "case law",
+            "provincial criminal rules of practice on commission evidence",
+            "provisions outside ss. 709-713.1"
+          ],
+          "artifact": "verifications/cc-attendance-evidence-a/google-gemini-4-neon-2026-12-16.md"
+        },
+        {
+          "layer": "second-reading",
+          "who": "Separate Steward reviewer, OpenAI Codex GPT-6; independent corrective and reviewer contexts in the same model family",
+          "date": "2026-12-17",
+          "sourceVersion": "855cdfc65207a6906c414e09a77d7f93267c5356",
+          "scope": "EN and FR C-46 point in time 2026-07-18; all 11 rules, 77 fields and seven source-first groups",
+          "found": "77 of 77 final legal fields pass. Three exact textual edges and four prior-definition links pass. This new July review preserves the original October attribution.",
+          "notChecked": [
+            "Equivalence to the contributor’s older source",
+            "Court rules and case-specific application",
+            "Earlier and later operative editions"
+          ],
+          "artifact": "verifications/cc-attendance-evidence-a/steward-corrective-reread.md",
+          "artifactSha256": "85d3e7c2e8e2c98dfeebcd844f59f46e7f94c4d7c7a72dfbd33f173bd9c2abb0",
+          "statementHash": "stmt-bb984339",
+          "clearsJudgementQueue": false
+        }
+      ],
       "dependsOn": [
-        "pilot-cc"
-      ]
+        "pilot-cc",
+        "cc-appeals-supreme-court"
+      ],
+      "comparators": "not-applicable",
+      "boundary": "not-applicable",
+      "properties": "not-applicable"
     },
     {
       "act": "Criminal Code (C-46)",
