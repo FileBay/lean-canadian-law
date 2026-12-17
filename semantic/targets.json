@@ -221,5 +221,44 @@
     "block": "oas-pension-eligibility-amount",
     "rule": "OASP-3-3",
     "competing": []
+  },
+  "calaw-oas-7-1-basic-amount": {
+    "block": "oas-pension-eligibility-amount",
+    "rule": "OASP-7-1",
+    "competing": []
+  },
+  "calaw-oas-7-5-age-75-increase": {
+    "block": "oas-pension-eligibility-amount",
+    "rule": "OASP-7-5",
+    "competing": []
+  },
+  "calaw-oas-7.1-1-deferred-full": {
+    "block": "oas-pension-eligibility-amount",
+    "rule": "OASP-7.1-1",
+    "competing": [
+      "Simple 0.6% of the calculated amount for each month versus compounding each month on the already increased amount. The proof takes the simple reading, under which 60 months gives 36%."
+    ]
+  },
+  "calaw-oas-7.1-2-deferred-partial": {
+    "block": "oas-pension-eligibility-amount",
+    "rule": "OASP-7.1-2",
+    "competing": [
+      "Simple 0.6% of the calculated amount for each month versus compounding each month on the already increased amount. The proof takes the simple reading, under which 60 months gives 36%."
+    ]
+  },
+  "calaw-oas-7.1-3-greatest-amount": {
+    "block": "oas-pension-eligibility-amount",
+    "rule": "OASP-7.1-3",
+    "competing": []
+  },
+  "calaw-oas-7.1-5-age-75-deferred-full": {
+    "block": "oas-pension-eligibility-amount",
+    "rule": "OASP-7.1-5",
+    "competing": []
+  },
+  "calaw-oas-7.1-6-age-75-deferred-partial": {
+    "block": "oas-pension-eligibility-amount",
+    "rule": "OASP-7.1-6",
+    "competing": []
   }
 }

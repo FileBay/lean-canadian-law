@@ -3,8 +3,8 @@
   "snapshot": "855cdfc65207a6906c414e09a77d7f93267c5356",
   "totals": {
     "encoded": 8774,
-    "verified": 41,
-    "bindings": 43
+    "verified": 48,
+    "bindings": 50
   },
   "instruments": {
     "acts_with_rules": 10,
@@ -47,7 +47,7 @@
     },
     "Old Age Security Act (O-9)": {
       "encoded": 431,
-      "verified": 3
+      "verified": 10
     },
     "Proceeds of Crime (Money Laundering) and Terrorist Financing Act (P-24.501)": {
       "encoded": 65,
@@ -947,7 +947,7 @@
       "act": "Old Age Security Act (O-9)",
       "block": "oas-pension-eligibility-amount",
       "encoded": 48,
-      "verified": 3
+      "verified": 10
     },
     {
       "act": "Old Age Security Act (O-9)",
@@ -1493,6 +1493,105 @@
         "How the aggregate period of residence is found and rounded, including the end of the period (EN 'before the day on which the application is approved', FR 'jusqu'à la date d'agrément de la demande') and residence counted under other provisions or agreements.",
         "The subsection 7.1(3) greatest-of selection to which subsection 3(3) is subject, and the deferral increases under subsections 7.1(2) and 7.1(6).",
         "Determination of the full monthly pension for the month under section 7, including indexation and the subsection 7(5) age-75 increase.",
+        "Rounding of the monthly amount to cents for payment. The proof keeps the exact fraction."
+      ]
+    },
+    {
+      "semantic_id": "calaw-oas-7-1-basic-amount",
+      "block": "oas-pension-eligibility-amount",
+      "rule": "OASP-7-1",
+      "competing": [],
+      "verdict": "VERIFIED",
+      "scope": "Section 7(1): the stated basic amount of 273.80 dollars and its restriction to the payment quarter commencing on January 1, 1985. Not the amount for any later quarter.",
+      "unresolved": [
+        "Amounts for later payment quarters, which come from the quarterly adjustment under subsections 7(2) to (4).",
+        "Which payment quarter a month belongs to."
+      ]
+    },
+    {
+      "semantic_id": "calaw-oas-7-5-age-75-increase",
+      "block": "oas-pension-eligibility-amount",
+      "rule": "OASP-7-5",
+      "competing": [],
+      "verdict": "VERIFIED",
+      "scope": "Section 7(5): the 10% increase of the supplied full monthly pension and the period in which it applies, on supplied dates. Not the calculation of the base amount or of the dates.",
+      "unresolved": [
+        "Determination of the full monthly pension under subsections 7(1) to (4), and how the increased amount feeds a partial pension through subsections 2.1(1) and 3(3).",
+        "How the month in which a person attains 75 years of age is determined from a date of birth.",
+        "Which payment quarter a month belongs to.",
+        "Rounding of the monthly amount to cents for payment. The proof keeps the exact fraction."
+      ]
+    },
+    {
+      "semantic_id": "calaw-oas-7.1-1-deferred-full",
+      "block": "oas-pension-eligibility-amount",
+      "rule": "OASP-7.1-1",
+      "competing": [
+        "Simple 0.6% of the calculated amount for each month versus compounding each month on the already increased amount. The proof takes the simple reading, under which 60 months gives 36%."
+      ],
+      "verdict": "VERIFIED",
+      "scope": "Section 7.1(1) arithmetic only: the supplied full monthly pension increased by 0.6% of itself for each supplied counted month. Not the counting of months under subsection 7.1(4) and not qualification.",
+      "unresolved": [
+        "Counting of the months in the period, including the subsection 7.1(4) limits: no month before July 2013, none after the month the person attains 70, and none in which the pension would not be paid or would be suspended.",
+        "Whether and when the person became qualified, and when the application is approved.",
+        "Rounding of the monthly amount to cents for payment. The proof keeps the exact fraction.",
+        "Determination of the base amount under subsections 7(1) to (4)."
+      ]
+    },
+    {
+      "semantic_id": "calaw-oas-7.1-2-deferred-partial",
+      "block": "oas-pension-eligibility-amount",
+      "rule": "OASP-7.1-2",
+      "competing": [
+        "Simple 0.6% of the calculated amount for each month versus compounding each month on the already increased amount. The proof takes the simple reading, under which 60 months gives 36%."
+      ],
+      "verdict": "VERIFIED",
+      "scope": "Section 7.1(2) arithmetic only: the supplied partial monthly pension at qualification increased by 0.6% of itself for each supplied counted month. Not the counting of months under subsection 7.1(4) and not the subsection 3(3) calculation.",
+      "unresolved": [
+        "Counting of the months in the period, including the subsection 7.1(4) limits: no month before July 2013, none after the month the person attains 70, and none in which the pension would not be paid or would be suspended.",
+        "Whether and when the person became qualified, and when the application is approved.",
+        "Rounding of the monthly amount to cents for payment. The proof keeps the exact fraction.",
+        "Calculation of the partial pension at qualification under subsection 3(3), including the exclusion of the subsection 7(5) increase."
+      ]
+    },
+    {
+      "semantic_id": "calaw-oas-7.1-3-greatest-amount",
+      "block": "oas-pension-eligibility-amount",
+      "rule": "OASP-7.1-3",
+      "competing": [],
+      "verdict": "VERIFIED",
+      "scope": "Section 7.1(3): selection of the greatest of the supplied listed amounts, with paragraph (a) optional, and the election gate. Not the calculation of the listed amounts.",
+      "unresolved": [
+        "What the person receives after deciding otherwise.",
+        "How paragraphs (b) and (c) are fixed for a person who was never qualified for a partial pension.",
+        "Calculation of each listed amount under subsections 7.1(1), 7.1(2) and 3(3)."
+      ]
+    },
+    {
+      "semantic_id": "calaw-oas-7.1-5-age-75-deferred-full",
+      "block": "oas-pension-eligibility-amount",
+      "rule": "OASP-7.1-5",
+      "competing": [],
+      "verdict": "VERIFIED",
+      "scope": "Section 7.1(5): the 10% increase of the supplied deferred full monthly pension and the period in which it applies, on supplied dates. Not the subsection 7.1(1) calculation or the dates.",
+      "unresolved": [
+        "Calculation of the deferred full pension under subsection 7.1(1).",
+        "How the month in which a person attains 75 years of age is determined from a date of birth.",
+        "Which payment quarter a month belongs to.",
+        "Rounding of the monthly amount to cents for payment. The proof keeps the exact fraction."
+      ]
+    },
+    {
+      "semantic_id": "calaw-oas-7.1-6-age-75-deferred-partial",
+      "block": "oas-pension-eligibility-amount",
+      "rule": "OASP-7.1-6",
+      "competing": [],
+      "verdict": "VERIFIED",
+      "scope": "Section 7.1(6): the 10% increase of the supplied deferred partial monthly pension and the period in which it applies, on supplied dates. Not the subsection 7.1(2) calculation or the dates.",
+      "unresolved": [
+        "Calculation of the deferred partial pension under subsection 7.1(2).",
+        "How the month in which a person attains 75 years of age is determined from a date of birth.",
+        "Which payment quarter a month belongs to.",
         "Rounding of the monthly amount to cents for payment. The proof keeps the exact fraction."
       ]
     }

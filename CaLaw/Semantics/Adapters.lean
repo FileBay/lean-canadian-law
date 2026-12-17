@@ -5,6 +5,7 @@ import CaLaw.Semantics.CwbAdvances
 import CaLaw.Semantics.CwbCoordination
 import CaLaw.Semantics.CwbFilingAndDeath
 import CaLaw.Semantics.Benefits
+import CaLaw.Semantics.OasAmounts
 import CaLaw.Semantics.Criminal
 import CaLaw.Semantics.PartiesDefences
 import CaLaw.Semantics.FoundationsGeneral
