@@ -3694,17 +3694,37 @@
       "title": "Indictable offence appeals: court powers",
       "act": "Criminal Code (C-46)",
       "scope": "Part XXI, ss. 686 to 690 (court of appeal powers and related disposition provisions)",
-      "status": "unclaimed",
-      "holder": null,
-      "claimIssue": null,
-      "claimedOn": null,
+      "status": "done",
+      "holder": "FileBay",
+      "claimIssue": 1379,
+      "claimedOn": "2026-12-16",
       "landedOn": null,
-      "updated": "2026-12-16",
+      "updated": "2026-12-17",
       "dependsOn": [
         "pilot-cc",
         "cc-foundations-general"
       ],
-      "notes": "Unclaimed remainder child named in Steward's approved split on claim issue #1218; scope follows the recorded split decision."
+      "notes": "Child of the split approved on claim issue #1218 (the parent claim remains open). Claimed as issue #1379. Encoded ss. 686 to 689 (s. 690 and s. 686(1)(e) are repealed) of the Criminal Code in CaLaw/Rules/CcAppealsIndictablePowers.lean from tools/rules_cc-appeals-indictable-powers.py (data-driven), importing CaLaw.Rules. 48 rules (22 power, 13 definition, 4 duty, 4 permission, 3 exemption, 2 applicationGate), no typed formulas (no provision computes an amount). 36 override edges (27 resolved inside the block; 9 marked unencoded), 0 definition links, 100 prose conditions on 46 rules recorded as marked debt under Design Plan v2. Definition closure: no term is defined inside ss. 686 to 690. Relied on by reference: the s. 673 definitions of court of appeal, indictment, sentence and trial court (cc-appeals-indictable-rights); the s. 2 terms prosecutor, counsel, provincial court judge and unfit to stand trial; the not-criminally-responsible verdict and s. 672.45 (Part XX.1); special verdict; Part XIX trials, s. 553 and re-election under ss. 561(5) and 561.1; and the orders of ss. 164.2, 462.37, 738 and 739. Named gaps: unreasonable verdict, miscarriage of justice, substantial wrong, prejudice, fitness of sentence, sentence fixed by law, what justice requires, rules of court, and anything that lives in case law. French: s. 686(4)(b)(ii) has no 'but for the error in law' in French, and s. 686(5.01)(b) and (d) say only 'sauf ordonnance contraire' (unless the court of appeal orders otherwise); both are encoded on the shared meaning and recorded in the rules. Accounting (tools/accounting.py): 48 rules, 1 item adjudicated, not a defect: 'deemed' in s. 686(5.2) is covered by the deeming edge on CC-686-5.2-DEEM, the rule for that sentence. Second reading: same-family, fresh Anthropic Claude readers with the English and French text (round 1: 432 fields, 7 wrong, 21 defensible; round 2: 108 fields, 8 wrong, 4 defensible; round 3: 108 fields, 0 wrong, 5 defensible); every wrong finding applied; record in verifications/cc-appeals-indictable-powers/second-reading-2026-12-17.md. Statement hash: stmt-e0f39e28, from claim issue 1379.",
+      "comparators": "not-applicable",
+      "boundary": "not-applicable",
+      "properties": "not-applicable",
+      "verifications": [
+        {
+          "layer": "second-reading",
+          "who": "lawyer agent run as fresh sub-agents, same-family: Anthropic Claude (claude-opus-5-5) in Claude Code, the same model family as the drafter",
+          "date": "2026-12-17",
+          "sourceVersion": "Criminal Code (C-46), Justice Canada laws-lois-xml commit 855cdfc65207a6906c414e09a77d7f93267c5356; English eng/acts/C-46.xml and French fra/lois/C-46.xml, lims:pit-date 2026-07-18, lims:current-date 2026-07-21",
+          "scope": "all 48 rules, 9 fields each, English and French, in round 1 by two readers; revised rules in later rounds",
+          "found": "Round 1: 7 wrong (5 conditions, 1 statement, 1 overrides), 21 defensible; round 2: 8 wrong (4 conditions, 2 statement, 2 overrides), 4 defensible; round 3: 0 wrong, 5 defensible. All wrong findings applied.",
+          "artifact": "verifications/cc-appeals-indictable-powers/second-reading-2026-12-17.md and the verdict files beside it",
+          "notChecked": [
+            "case law",
+            "guidance divergence",
+            "provisions outside the closure",
+            "versions after the pinned date"
+          ]
+        }
+      ]
     },
     {
       "id": "cc-appeals-supreme-court",
