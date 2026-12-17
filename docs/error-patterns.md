@@ -1729,7 +1729,7 @@ every `applicationGate` rule's `overrides` and `COMBOS` against both
 official texts to ensure an express gate carries a `subjectTo` edge
 to the gated provision.
 
-### F-1269. "Such a person" in a condition encoded as "that person"
+### 102. "Such a person" in a condition encoded as "that person"
 
 A rule's `conditions` replace the law's "such a ..." with "that ...",
 which ties a class-wide reference to the one person or entity already
