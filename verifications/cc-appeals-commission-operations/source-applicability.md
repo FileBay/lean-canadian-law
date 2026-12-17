@@ -18,6 +18,26 @@ and [S.C. 2024, c. 33](https://laws-lois.justice.gc.ca/eng/AnnualStatutes/2024_3
 No intersection with the CBCA or provincial Securities Acts is in this
 criminal-law scope.
 
+## External provision anchors
+
+These external sections identify the relevant legislative context. The scope stays with the Criminal Code Commission duties, powers and exemption.
+
+- Corrections and Conditional Release Act, ss. 5, 103. Institutional references in s. 696.84(1)(a.1).
+  - `eng/acts/C-44.6.xml`, XML current-date `2026-07-21`, SHA-256 `ce6d11bc45a3dc65bf44f0f164f459e8de54022ca45189b684ab8e13f1356653`.
+  - `fra/lois/C-44.6.xml`, XML current-date `2026-07-21`, SHA-256 `189443207c2f9f9478b2857f200ac75cc1dd48523e842a9122cfa89da94be19e`.
+- Financial Administration Act, ss. 2, 7. Fiscal year and Treasury Board context in ss. 696.85 and 696.87.
+  - `eng/acts/F-11.xml`, XML current-date `2026-09-03`, SHA-256 `0d3ee418f8bea52e9e4fb728716b55a04f9bc34551b121ee5910f1b08742876d`.
+  - `fra/lois/F-11.xml`, XML current-date `2026-09-03`, SHA-256 `aafc6049ca1439c98bc3eeefa13778878dbbfd22d2a0bcfa80a196c0b5326f98`.
+- Interpretation Act, ss. 26, 27, 35. Calendar context for s. 696.87, which expressly counts sitting days for tabling.
+  - `eng/acts/I-21.xml`, XML current-date `2025-07-24`, SHA-256 `1e0d75e708e8f79751c982ba2ba48a1da3215885ee74adc41d5601ec87df0097`.
+  - `fra/lois/I-21.xml`, XML current-date `2025-07-24`, SHA-256 `775b35dd6f631b5164181c817d8df0beba833a17b95f22a4a2662eaf17a0402b`.
+- Public Service Employment Act, ss. 29, 30. Appointment authority and merit framework referenced by s. 696.86.
+  - `eng/acts/P-33.01.xml`, XML current-date `2025-07-24`, SHA-256 `48716104d1bfd8ee16fa74972afe48d4078050b6b1378122530f750b00f958c5`.
+  - `fra/lois/P-33.01.xml`, XML current-date `2025-07-24`, SHA-256 `58d156488469015e1f63fa627f55daf42d3fd6934a8aa6287b239783d05836bf`.
+- Statutory Instruments Act, ss. 2, 3. Definition and regulatory review context subject to the Act-wide s. 696.83(4) exemption.
+  - `eng/acts/S-22.xml`, XML current-date `2025-07-24`, SHA-256 `4620d5311838d98f743a60cb4a9ca13e9cee2d6a42e14102fa1e642ce290a5cb`.
+  - `fra/lois/S-22.xml`, XML current-date `2025-07-24`, SHA-256 `a86399563d39dee35be2f3e2502c6a506f50643d307c7848a9d72a1de9f21ee4`.
+
 ## Reviewer of record
 
 - Reviewer role: drafting agent, source-applicability run.

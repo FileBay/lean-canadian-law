@@ -36,13 +36,13 @@ def rule_CC_696_81 : Rule :=
     sectionLabel := "696.81",
     kind := .duty,
     actor := "the Commission",
-    statement := "The Commission must publish information about its mandate on its website and provide the public, including potential applicants, information about its mandate and miscarriages of justice. The linked Criminal Code s. 696.7 definition applies to applicants in an application already made; potential applicants are not defined in the encoded closure.",
+    statement := "The Commission must publish information about its mandate on its website and provide the public, including potential applicants, information about its mandate and miscarriages of justice.",
     conditions := [],
     overrides := [],
     quote := "The Commission must publish information about its mandate on its website and must provide the public, including potential applicants, with information about its mandate and about miscarriages of justice",
     formula := none,
     amounts := [],
-    defLinks := ["CC-696.7-COMMISSION", "CC-696.7-APPLICANT"] }
+    defLinks := ["CC-696.7-COMMISSION"] }
 
 def rule_CC_696_82_1 : Rule :=
   { id := "CC-696.82-1",
@@ -98,7 +98,7 @@ def rule_CC_696_83_2 : Rule :=
     quote := "The Commission must adopt policies respecting (a) the making of applications; (b) each stage of the review process; (c) applications that are made on behalf of persons; (d) the provision of notices and other information to applicants, to their representatives, to attorneys general and to other interested persons, including victims; and (e) meetings of the Commission.",
     formula := none,
     amounts := [],
-    defLinks := ["CC-696.7-COMMISSION", "CC-2-AG", "CC-2-VICTIM"] }
+    defLinks := ["CC-696.7-COMMISSION", "CC-696.7-APPLICANT", "CC-2-AG", "CC-2-VICTIM"] }
 
 def rule_CC_696_83_3 : Rule :=
   { id := "CC-696.83-3",
@@ -177,7 +177,7 @@ def rule_CC_696_84_1_c : Rule :=
     kind := .power,
     actor := "the Commission",
     statement := "In carrying out its mandate, the Commission may provide supports to applicants in need, including by contracting with service providers to provide those supports.",
-    conditions := ["The support is provided in carrying out the Commission's mandate."],
+    conditions := ["The support is provided in carrying out the Commission's mandate.", "The support is for an applicant in need."],
     overrides := [],
     quote := "provide supports to applicants in need, including by entering into contracts with service providers for the provision of those supports",
     formula := none,
@@ -289,7 +289,7 @@ def rule_CC_696_87_1 : Rule :=
     kind := .duty,
     actor := "the Chief Commissioner",
     statement := "Within five months after each fiscal year ends, the Chief Commissioner must submit to the Minister a report for that fiscal year stating the number of applications received; applicant statistics disaggregated, to the extent possible, by gender identity, age, race, ethnic origin, language, disability, income and other identity factors considered in gender-based analysis; investigations started and completed; matters directed to courts for new trials or hearings; matters referred to courts of appeal; applications dismissed; outcomes of directed and referred matters; average time from application receipt to final decision; applicants in need receiving supports; amounts paid to support service providers, disaggregated by support type to the extent possible; and other activity information the Chief Commissioner considers relevant.",
-    conditions := ["The report is submitted within five months after the end of the fiscal year."],
+    conditions := [],
     overrides := [],
     quote := "(1) The Chief Commissioner must, within five months after the end of each fiscal year, submit to the Minister a report that contains the following information for that fiscal year: (a) the number of applications received; (b) statistics on applicants that, to the extent possible, are disaggregated by gender identity, age, race, ethnic origin, language, disability, income and any other identity factor that is considered in the course of a gender-based analysis; (c) the number of investigations started and the number of investigations completed; (d) the number of matters that the Commission directed to courts for new trials or hearings; (e) the number of matters that the Commission referred to courts of appeal for hearings and determinations; (f) the number of applications dismissed; (g) the outcomes of matters that the Commission directed to courts for new trials or hearings; (h) the outcomes of matters that the Commission referred to courts of appeal for hearings and determinations; (i) the average length of time between the receipt of an application and the Commission’s final decision; (j) the number of applicants in need who received supports; (k) the amounts paid to service providers under paragraph 696.84(1)(c), disaggregated, to the extent possible, by the nature of the supports provided by the service providers; and (l) any other information on the Commission’s activities that the Chief Commissioner considers relevant.",
     formula := none,
@@ -302,8 +302,8 @@ def rule_CC_696_87_2 : Rule :=
     sectionLabel := "696.87",
     kind := .duty,
     actor := "the Minister",
-    statement := "The Minister must cause the report to be laid before each House of Parliament on any of its first 30 sitting days after receiving the report.",
-    conditions := ["The report has been received.", "The laying occurs on one of the first 30 days on which the relevant House is sitting after the day of receipt."],
+    statement := "The Minister must cause the report to be laid before each House of Parliament on one of its first 30 sitting days after the day on which the Minister received the report.",
+    conditions := ["The Minister has received the report."],
     overrides := [],
     quote := "The Minister must cause the report to be laid before each House of Parliament on any of the first 30 days on which that House is sitting after the day on which the report is received",
     formula := none,
@@ -341,6 +341,6 @@ theorem golden_policy_power_and_mandatory_subjects : (rule_CC_696_83_1.kind == .
 
 theorem golden_support_without_means_limits : (rule_CC_696_84_2_a.kind == .definition && rule_CC_696_84_2_c.conditions == ["The applicant is without means."] && rule_CC_696_84_2_d.conditions == ["The applicant is without means."]) = true := by decide
 
-theorem golden_annual_report_deadlines : (rule_CC_696_87_1.conditions == ["The report is submitted within five months after the end of the fiscal year."] && rule_CC_696_87_2.conditions.length == 2) = true := by decide
+theorem golden_annual_report_deadlines : (rule_CC_696_87_1.conditions.isEmpty && rule_CC_696_87_2.conditions == ["The Minister has received the report."] && rule_CC_696_87_1.kind == .duty && rule_CC_696_87_2.statement == "The Minister must cause the report to be laid before each House of Parliament on one of its first 30 sitting days after the day on which the Minister received the report.") = true := by decide
 
 end CaLaw.Rules.CcAppealsCommissionOperations
