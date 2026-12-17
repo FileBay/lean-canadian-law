@@ -8766,6 +8766,22 @@
             "versions after the pinned date"
           ],
           "statementHash": "stmt-cb1b0747 (verify in docs/rules-blocks.json)"
+        },
+        {
+          "layer": "second-reading",
+          "who": "independent lawyer agent, Google Gemini (Google Gemini 4 Hydrogen (High) runner + Google Gemini Pro advisor), second-reading judge",
+          "date": "2026-12-17",
+          "sourceVersion": "Justice Canada laws-lois-xml commit 855cdfc65207a6906c414e09a77d7f93267c5356; Excise Tax Act (E-15) English and French consolidations 2026-10-30 (lims:pit-date 2026-10-29); EN SHA-256 a7177f17c66f30b37dc47c9bc38f672540840dd3fb86714b90cecaf49c9fbbac; FR SHA-256 442c23e426c2eba8989870e11078136c0960f623043de1c950cb065cbe192c61",
+          "scope": "All 21 rules; all eight fields (168 fields); bilingual EN/FR text pass.",
+          "found": "13 field findings across 11 rules: conditions wrong 6 (ETA-RP-281-2-B, ETA-RP-281-2-C, ETA-RP-281-2-D, ETA-RP-282, ETA-RP-284, ETA-RP-284.01), conditions missing 1 (ETA-RP-285), conditions contestable 1 (ETA-RP-281.1-2-B), statement wrong 2 (ETA-RP-284.01, ETA-RP-285-RETURN), statement missing 1 (ETA-RP-284-EFFORT), statement contestable 1 (ETA-RP-285), kind contestable 1 (ETA-RP-284-WAIVER). Gap calls: 2. Escalations: 3. Disagreements with prior openai-codex-gpt-6-luna-2026-12-15 run: 13 fields. Golden/counts/accounting/slice/boundary PASS; 3 French C1 comparator notices adjudicated clean.",
+          "artifact": "verifications/eta-admin-relief-direct-penalties/google-gemini-4-hydrogen-high-2026-12-17.md and verifications/eta-admin-relief-direct-penalties/google-gemini-4-hydrogen-high-2026-12-17.json",
+          "notChecked": [
+            "case law",
+            "guidance divergence",
+            "provisions outside the closure",
+            "versions after the pinned date"
+          ],
+          "statementHash": "stmt-cb1b0747 (verify in docs/rules-blocks.json)"
         }
       ],
       "comparators": "run-with-findings",
