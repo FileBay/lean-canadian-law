@@ -1728,3 +1728,22 @@ amounts via T2/T3 in `tools/accounting.py`, which do not check affirmative
 every `applicationGate` rule's `overrides` and `COMBOS` against both
 official texts to ensure an express gate carries a `subjectTo` edge
 to the gated provision.
+
+### F-1269. "Such a person" in a condition encoded as "that person"
+
+A rule's `conditions` replace the law's "such a ..." with "that ...",
+which ties a class-wide reference to the one person or entity already
+named. The condition then reads narrower than the law. Pattern 23
+covers the same kind of narrowing in a `statement`; here it is in the
+conditions, so comparing the two fields does not catch it. Instance:
+Proceeds of Crime (Money Laundering) and Terrorist Financing
+Regulations ss. 32.1(a) and 35.1(a) (`PCMLTFR-32.1-A` and
+`PCMLTFR-35.1-A` in `pcmltfr-msb-vasp-reporting-a`, Finding #1269,
+PR #1270). The rules said "that person or entity requests the
+transport"; the law says "at the request of such a person or entity"
+(« à la demande d’une telle personne ou entité »). Paragraph (c) of
+each section does say "that person or entity" (« cette personne ou
+entité »), so the two wordings are distinct in the same section.
+Check: partly mechanical. Flag any rule whose source uses "such a" or
+"such an" (« un tel », « une telle ») where the rule uses "that" for
+the same noun, then read both official texts.
