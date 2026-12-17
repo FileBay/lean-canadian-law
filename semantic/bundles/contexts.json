@@ -30971,5 +30971,77 @@
     "original_domain": {},
     "evaluator": "CaLaw.Semantics.UndertakingsContinuityMeaning.CC_SCH_XXV_NU.evaluate",
     "correspondence": "CaLaw.Semantics.UndertakingsContinuityMeaning.CC_SCH_XXV_NU.correct"
+  },
+  "calaw-cc-774-part-scope": {
+    "bundle": "interp-cc-774-part-scope-v1",
+    "sha256": "cae702cf4dc90d445640c3ded233a2b059d40690b5067fd7d1d4636a8cfb73f6",
+    "input_context": [
+      "The input already records whether the proceeding is in a criminal matter.",
+      "Each request concerns one proceeding and one route. A route outside the five is recorded as other."
+    ],
+    "original_domain": {},
+    "evaluator": "CaLaw.Semantics.ExtraordinaryRemedies.Scope.withinPart",
+    "correspondence": "CaLaw.Semantics.ExtraordinaryRemedies.Scope.correct"
+  },
+  "calaw-cc-774.1-appearance": {
+    "bundle": "interp-cc-774.1-appearance-v1",
+    "sha256": "6770ccb31924db7b9a1a84518ad905bf6045e269c32699c50d9fd10bce73de18",
+    "input_context": [
+      "The writ and application findings concern the same person and the same habeas corpus proceeding.",
+      "The input records whether another provision of the Criminal Code would otherwise let the person appear other than in person."
+    ],
+    "original_domain": {
+      "input": "q : CaLaw.Semantics.ExtraordinaryRemedies.Appearance.Findings × CaLaw.Semantics.ExtraordinaryRemedies.Appearance.Outcome"
+    },
+    "evaluator": "CaLaw.Semantics.ExtraordinaryRemedies.Appearance.appearance",
+    "correspondence": "CaLaw.Semantics.ExtraordinaryRemedies.Appearance.appearance_eq_reference"
+  },
+  "calaw-cc-775-further-detention": {
+    "bundle": "interp-cc-775-interim-detention-v1",
+    "sha256": "19c307d90c54929374e37cfa02aa530dc662d4d8eb78abf43a7eb911359de398",
+    "input_context": [
+      "The input already records whether Part XXVI applies to the proceeding and whether the judge or court has jurisdiction.",
+      "The custody finding concerns the person by or in respect of whom the proceeding was instituted, and records why that person is in custody.",
+      "For the direction, the input records whether it accompanies a further detention order made without determining legality, who receives it, and the directing judge's or court's own opinion."
+    ],
+    "original_domain": {},
+    "evaluator": "CaLaw.Semantics.ExtraordinaryRemedies.Detention.mayOrderFurtherDetention",
+    "correspondence": "CaLaw.Semantics.ExtraordinaryRemedies.Detention.correct"
+  },
+  "calaw-cc-775-direction": {
+    "bundle": "interp-cc-775-interim-detention-v1",
+    "sha256": "19c307d90c54929374e37cfa02aa530dc662d4d8eb78abf43a7eb911359de398",
+    "input_context": [
+      "The input already records whether Part XXVI applies to the proceeding and whether the judge or court has jurisdiction.",
+      "The custody finding concerns the person by or in respect of whom the proceeding was instituted, and records why that person is in custody.",
+      "For the direction, the input records whether it accompanies a further detention order made without determining legality, who receives it, and the directing judge's or court's own opinion."
+    ],
+    "original_domain": {},
+    "evaluator": "CaLaw.Semantics.ExtraordinaryRemedies.Direction.mayDirect",
+    "correspondence": "CaLaw.Semantics.ExtraordinaryRemedies.Direction.correct"
+  },
+  "calaw-cc-776-a-appeal-taken": {
+    "bundle": "interp-cc-776-certiorari-bar-v1",
+    "sha256": "c11eb1816efc0fe5761105b0ae7f09141f6be62e2cd1731087029365c5406c4b",
+    "input_context": [
+      "Each request concerns one conviction or order sought to be removed by certiorari. The appeal findings concern an appeal from that conviction or order.",
+      "For paragraph (a), the input records whether an appeal was taken and whether it reached a conclusion.",
+      "For paragraph (b), appearance, plea, trial on the merits, availability of an appeal and the defendant's own appeal are separate findings."
+    ],
+    "original_domain": {},
+    "evaluator": "CaLaw.Semantics.ExtraordinaryRemedies.AppealTaken.barsRemoval",
+    "correspondence": "CaLaw.Semantics.ExtraordinaryRemedies.AppealTaken.correct"
+  },
+  "calaw-cc-776-b-appeal-not-taken": {
+    "bundle": "interp-cc-776-certiorari-bar-v1",
+    "sha256": "c11eb1816efc0fe5761105b0ae7f09141f6be62e2cd1731087029365c5406c4b",
+    "input_context": [
+      "Each request concerns one conviction or order sought to be removed by certiorari. The appeal findings concern an appeal from that conviction or order.",
+      "For paragraph (a), the input records whether an appeal was taken and whether it reached a conclusion.",
+      "For paragraph (b), appearance, plea, trial on the merits, availability of an appeal and the defendant's own appeal are separate findings."
+    ],
+    "original_domain": {},
+    "evaluator": "CaLaw.Semantics.ExtraordinaryRemedies.AppealNotTaken.barsRemoval",
+    "correspondence": "CaLaw.Semantics.ExtraordinaryRemedies.AppealNotTaken.correct"
   }
 }

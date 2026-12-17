@@ -105848,5 +105848,262 @@
     "route": "C",
     "dependencies": [],
     "expected_scope": "Criminal Code Sch. [to Part XXV] (CC-SCH-XXV-NU). Declared findings for applicationGate before overrides. Test: p1."
+  },
+  {
+    "protocol": "semantica-binding/1",
+    "semantic_id": "calaw-cc-774-part-scope",
+    "project_id": "lean-canadian-law",
+    "project_revision": "calaw-semantics-v2",
+    "lean_module": "CaLaw.Semantics.ExtraordinaryRemedies",
+    "declaration": "CaLaw.Semantics.ExtraordinaryRemedies.Scope.withinPart",
+    "sources": [
+      {
+        "source_id": "laws-lois-xml:C-46:774",
+        "revision": "855cdfc",
+        "sha256": "cf8fa47937f32f73b8202caf9f3dbba4a7cc853d801a5c908fac89abd40153b2",
+        "language": "en"
+      },
+      {
+        "source_id": "laws-lois-xml:C-46:774",
+        "revision": "855cdfc",
+        "sha256": "642643ed1bbde88a966c86252c192d1539c66ab3441e13169e7f9b995d548348",
+        "language": "fr"
+      }
+    ],
+    "interpretation_bundle_id": "interp-cc-774-part-scope-v1",
+    "reference_representation": {
+      "binder": "findings : CaLaw.Semantics.ExtraordinaryRemedies.Scope.Findings",
+      "proposition": "CaLaw.Semantics.ExtraordinaryRemedies.Scope.reference findings",
+      "target": "CaLaw.Semantics.ExtraordinaryRemedies.Scope.withinPart findings = true",
+      "relation": "iff"
+    },
+    "variable_mapping": {
+      "proceeding in a criminal matter": "findings.criminalMatter",
+      "route of the proceeding": "findings.route"
+    },
+    "domain": {},
+    "assumptions": [],
+    "adapter_id": null,
+    "adapter": null,
+    "native_theorem": "CaLaw.Semantics.ExtraordinaryRemedies.Scope.correct",
+    "route": "C",
+    "dependencies": [],
+    "expected_scope": "Section 774's stated scope on a declared criminal-matter finding and one recorded route. Not whether Part XXVI reaches any other proceeding."
+  },
+  {
+    "protocol": "semantica-binding/1",
+    "semantic_id": "calaw-cc-774.1-appearance",
+    "project_id": "lean-canadian-law",
+    "project_revision": "calaw-semantics-v2",
+    "lean_module": "CaLaw.Semantics.ExtraordinaryRemedies",
+    "declaration": "CaLaw.Semantics.ExtraordinaryRemedies.Appearance.outcomeMatches",
+    "sources": [
+      {
+        "source_id": "laws-lois-xml:C-46:774.1",
+        "revision": "855cdfc",
+        "sha256": "d35cdf373735a0cffd2da6cdb9cc2bcbbffedac7af27dd446c8852179b0ba602",
+        "language": "en"
+      },
+      {
+        "source_id": "laws-lois-xml:C-46:774.1",
+        "revision": "855cdfc",
+        "sha256": "0e76d845825357b6cbb576663a110cab344c2dbc3b5760d13ad82e2f6bd3afa9",
+        "language": "fr"
+      }
+    ],
+    "interpretation_bundle_id": "interp-cc-774.1-appearance-v1",
+    "reference_representation": {
+      "binder": "q : CaLaw.Semantics.ExtraordinaryRemedies.Appearance.Findings × CaLaw.Semantics.ExtraordinaryRemedies.Appearance.Outcome",
+      "proposition": "CaLaw.Semantics.ExtraordinaryRemedies.Appearance.reference q.1 = q.2",
+      "target": "CaLaw.Semantics.ExtraordinaryRemedies.Appearance.outcomeMatches q",
+      "relation": "iff"
+    },
+    "variable_mapping": {
+      "subject of a writ of habeas corpus": "q.1.subjectOfWrit",
+      "demande de bref d’habeas corpus présentée": "q.1.applicationPresented",
+      "any other provision of this Act": "q.1.otherProvisionAllowsAbsence",
+      "proposed result": "q.2"
+    },
+    "domain": {},
+    "assumptions": [],
+    "adapter_id": null,
+    "adapter": null,
+    "native_theorem": "CaLaw.Semantics.ExtraordinaryRemedies.Appearance.outcomeMatches_iff",
+    "route": "C",
+    "dependencies": [],
+    "expected_scope": "Section 774.1's duty to appear in person on declared writ and application findings. The duty holds when both language triggers are met, whatever another Criminal Code provision allows. A case that only one version reaches is reported as reserved."
+  },
+  {
+    "protocol": "semantica-binding/1",
+    "semantic_id": "calaw-cc-775-further-detention",
+    "project_id": "lean-canadian-law",
+    "project_revision": "calaw-semantics-v2",
+    "lean_module": "CaLaw.Semantics.ExtraordinaryRemedies",
+    "declaration": "CaLaw.Semantics.ExtraordinaryRemedies.Detention.mayOrderFurtherDetention",
+    "sources": [
+      {
+        "source_id": "laws-lois-xml:C-46:775",
+        "revision": "855cdfc",
+        "sha256": "98eedc74f7467a06765511c6e494bf897c2ee352e316df1cdea849cbc39ead24",
+        "language": "en"
+      },
+      {
+        "source_id": "laws-lois-xml:C-46:775",
+        "revision": "855cdfc",
+        "sha256": "c65eaffae4bf22b9c5dc097b8d3ae6f4c39438e7445f5ecd38bf544288bf77d2",
+        "language": "fr"
+      }
+    ],
+    "interpretation_bundle_id": "interp-cc-775-interim-detention-v1",
+    "reference_representation": {
+      "binder": "findings : CaLaw.Semantics.ExtraordinaryRemedies.Detention.Findings",
+      "proposition": "CaLaw.Semantics.ExtraordinaryRemedies.Detention.reference findings",
+      "target": "CaLaw.Semantics.ExtraordinaryRemedies.Detention.mayOrderFurtherDetention findings = true",
+      "relation": "iff"
+    },
+    "variable_mapping": {
+      "proceedings to which this Part applies": "findings.partApplies",
+      "judge or court having jurisdiction": "findings.competentForum",
+      "cause of custody": "findings.custody",
+      "to have the legality of the imprisonment determined": "findings.legalityQuestion"
+    },
+    "domain": {},
+    "assumptions": [],
+    "adapter_id": null,
+    "adapter": null,
+    "native_theorem": "CaLaw.Semantics.ExtraordinaryRemedies.Detention.correct",
+    "route": "C",
+    "dependencies": [],
+    "expected_scope": "Availability of section 775's power to order further detention without determining legality, on declared findings about the proceeding, the forum and the cause of custody. Not whether the power should be exercised."
+  },
+  {
+    "protocol": "semantica-binding/1",
+    "semantic_id": "calaw-cc-775-direction",
+    "project_id": "lean-canadian-law",
+    "project_revision": "calaw-semantics-v2",
+    "lean_module": "CaLaw.Semantics.ExtraordinaryRemedies",
+    "declaration": "CaLaw.Semantics.ExtraordinaryRemedies.Direction.mayDirect",
+    "sources": [
+      {
+        "source_id": "laws-lois-xml:C-46:775",
+        "revision": "855cdfc",
+        "sha256": "98eedc74f7467a06765511c6e494bf897c2ee352e316df1cdea849cbc39ead24",
+        "language": "en"
+      },
+      {
+        "source_id": "laws-lois-xml:C-46:775",
+        "revision": "855cdfc",
+        "sha256": "c65eaffae4bf22b9c5dc097b8d3ae6f4c39438e7445f5ecd38bf544288bf77d2",
+        "language": "fr"
+      }
+    ],
+    "interpretation_bundle_id": "interp-cc-775-interim-detention-v1",
+    "reference_representation": {
+      "binder": "findings : CaLaw.Semantics.ExtraordinaryRemedies.Direction.Findings",
+      "proposition": "CaLaw.Semantics.ExtraordinaryRemedies.Direction.reference findings",
+      "target": "CaLaw.Semantics.ExtraordinaryRemedies.Direction.mayDirect findings = true",
+      "relation": "iff"
+    },
+    "variable_mapping": {
+      "proceedings to which this Part applies": "findings.proceeding.partApplies",
+      "judge or court having jurisdiction": "findings.proceeding.competentForum",
+      "cause of custody": "findings.proceeding.custody",
+      "to have the legality of the imprisonment determined": "findings.proceeding.legalityQuestion",
+      "direction accompanies a further detention order": "findings.accompaniesDetentionOrder",
+      "recipient of the direction": "findings.recipient",
+      "opinion that the step will best further the ends of justice": "findings.bestFurthersEnds"
+    },
+    "domain": {},
+    "assumptions": [],
+    "adapter_id": null,
+    "adapter": null,
+    "native_theorem": "CaLaw.Semantics.ExtraordinaryRemedies.Direction.correct",
+    "route": "C",
+    "dependencies": [],
+    "expected_scope": "Availability of section 775's power to direct a judge, justice or provincial court judge, read as accompanying a further detention order. Uses declared findings, including the directing judge's or court's own opinion."
+  },
+  {
+    "protocol": "semantica-binding/1",
+    "semantic_id": "calaw-cc-776-a-appeal-taken",
+    "project_id": "lean-canadian-law",
+    "project_revision": "calaw-semantics-v2",
+    "lean_module": "CaLaw.Semantics.ExtraordinaryRemedies",
+    "declaration": "CaLaw.Semantics.ExtraordinaryRemedies.AppealTaken.barsRemoval",
+    "sources": [
+      {
+        "source_id": "laws-lois-xml:C-46:776",
+        "revision": "855cdfc",
+        "sha256": "3624b8b70c76fa13b03f5c6db98755fcb7798840a385b0c299966903cb2988aa",
+        "language": "en"
+      },
+      {
+        "source_id": "laws-lois-xml:C-46:776",
+        "revision": "855cdfc",
+        "sha256": "512272bbaa8e674018ce67abe8973ea67bc4f801a5dceb759828cb48d9e297e4",
+        "language": "fr"
+      }
+    ],
+    "interpretation_bundle_id": "interp-cc-776-certiorari-bar-v1",
+    "reference_representation": {
+      "binder": "findings : CaLaw.Semantics.ExtraordinaryRemedies.AppealTaken.Findings",
+      "proposition": "CaLaw.Semantics.ExtraordinaryRemedies.AppealTaken.reference findings",
+      "target": "CaLaw.Semantics.ExtraordinaryRemedies.AppealTaken.barsRemoval findings = true",
+      "relation": "iff"
+    },
+    "variable_mapping": {
+      "appeal taken, and whether carried to a conclusion": "findings.appeal"
+    },
+    "domain": {},
+    "assumptions": [],
+    "adapter_id": null,
+    "adapter": null,
+    "native_theorem": "CaLaw.Semantics.ExtraordinaryRemedies.AppealTaken.correct",
+    "route": "C",
+    "dependencies": [],
+    "expected_scope": "Section 776(a)'s bar on removal by certiorari once an appeal was taken, concluded or not. Uses the declared appeal finding only."
+  },
+  {
+    "protocol": "semantica-binding/1",
+    "semantic_id": "calaw-cc-776-b-appeal-not-taken",
+    "project_id": "lean-canadian-law",
+    "project_revision": "calaw-semantics-v2",
+    "lean_module": "CaLaw.Semantics.ExtraordinaryRemedies",
+    "declaration": "CaLaw.Semantics.ExtraordinaryRemedies.AppealNotTaken.barsRemoval",
+    "sources": [
+      {
+        "source_id": "laws-lois-xml:C-46:776",
+        "revision": "855cdfc",
+        "sha256": "3624b8b70c76fa13b03f5c6db98755fcb7798840a385b0c299966903cb2988aa",
+        "language": "en"
+      },
+      {
+        "source_id": "laws-lois-xml:C-46:776",
+        "revision": "855cdfc",
+        "sha256": "512272bbaa8e674018ce67abe8973ea67bc4f801a5dceb759828cb48d9e297e4",
+        "language": "fr"
+      }
+    ],
+    "interpretation_bundle_id": "interp-cc-776-certiorari-bar-v1",
+    "reference_representation": {
+      "binder": "findings : CaLaw.Semantics.ExtraordinaryRemedies.AppealNotTaken.Findings",
+      "proposition": "CaLaw.Semantics.ExtraordinaryRemedies.AppealNotTaken.reference findings",
+      "target": "CaLaw.Semantics.ExtraordinaryRemedies.AppealNotTaken.barsRemoval findings = true",
+      "relation": "iff"
+    },
+    "variable_mapping": {
+      "defendant appeared": "findings.appeared",
+      "defendant pleaded": "findings.pleaded",
+      "merits were tried": "findings.meritsTried",
+      "an appeal might have been taken": "findings.appealAvailable",
+      "defendant appealed": "findings.defendantAppealed"
+    },
+    "domain": {},
+    "assumptions": [],
+    "adapter_id": null,
+    "adapter": null,
+    "native_theorem": "CaLaw.Semantics.ExtraordinaryRemedies.AppealNotTaken.correct",
+    "route": "C",
+    "dependencies": [],
+    "expected_scope": "Section 776(b)'s bar on removal by certiorari, on five declared findings about appearance, plea, trial on the merits, availability of an appeal and the defendant's own appeal."
   }
 ]

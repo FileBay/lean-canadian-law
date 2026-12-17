@@ -12800,5 +12800,45 @@
     "block": "cc-undertakings-continuity",
     "rule": "CC-SCH-XXV-NU",
     "competing": []
+  },
+  "calaw-cc-774-part-scope": {
+    "block": "cc-extraordinary-remedies-entry",
+    "rule": "CC-774",
+    "competing": [
+      "The five named proceedings as the whole scope of Part XXVI versus a list that does not exclude others."
+    ]
+  },
+  "calaw-cc-774.1-appearance": {
+    "block": "cc-extraordinary-remedies-entry",
+    "rule": "CC-774.1",
+    "competing": [
+      "English subject of a writ versus French person for whom an application for a writ was presented, where only one is met."
+    ]
+  },
+  "calaw-cc-775-further-detention": {
+    "block": "cc-extraordinary-remedies-entry",
+    "rule": "CC-775-DETENTION",
+    "competing": [
+      "A further detention order on its own versus only together with a direction."
+    ]
+  },
+  "calaw-cc-775-direction": {
+    "block": "cc-extraordinary-remedies-entry",
+    "rule": "CC-775-DIRECTION",
+    "competing": [
+      "A direction only alongside a further detention order versus a separate power."
+    ]
+  },
+  "calaw-cc-776-a-appeal-taken": {
+    "block": "cc-extraordinary-remedies-entry",
+    "rule": "CC-776-a",
+    "competing": [
+      "An appeal taken by any party versus an appeal taken by the defendant."
+    ]
+  },
+  "calaw-cc-776-b-appeal-not-taken": {
+    "block": "cc-extraordinary-remedies-entry",
+    "rule": "CC-776-b",
+    "competing": []
   }
 }
