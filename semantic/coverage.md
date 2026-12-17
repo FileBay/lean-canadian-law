@@ -1,6 +1,6 @@
 # Federal semantic coverage
 
-**41 of 8,774 encoded rules** have a proof at the stated scope across 43 verified bindings. Each block and rule ID counts once. Shared definitions in different modules count separately. Findings alone add no rule.
+**47 of 8,774 encoded rules** have a proof at the stated scope across 49 verified bindings. Each block and rule ID counts once. Shared definitions in different modules count separately. Findings alone add no rule.
 
 Some rules are encoded in **10 of 973 Acts** and **1 of 4,901 regulations**. Each instrument counts once across languages. Presence does not imply complete encoding. PCMLTFR blocks appear under the parent Act and include SOR/2002-184.
 
@@ -14,7 +14,7 @@ Some rules are encoded in **10 of 973 Acts** and **1 of 4,901 regulations**. Eac
 | Canada Labour Code (L-2) | 4 | 4 |
 | Canada Pension Plan (C-8) | 0 | 582 |
 | Canada Student Financial Assistance Act (S-22.7) | 0 | 161 |
-| Criminal Code (C-46) | 7 | 2468 |
+| Criminal Code (C-46) | 13 | 2468 |
 | Employment Insurance Act (E-5.6) | 0 | 693 |
 | Excise Tax Act (E-15) | 0 | 1599 |
 | Income Tax Act (I-3.3) | 27 | 1966 |
@@ -53,7 +53,7 @@ Some rules are encoded in **10 of 973 Acts** and **1 of 4,901 regulations**. Eac
 | cc-custody-administration | 0 | 32 |
 | cc-defamatory-libel | 0 | 35 |
 | cc-duties-negligence | 0 | 22 |
-| cc-extraordinary-remedies-entry | 0 | 6 |
+| cc-extraordinary-remedies-entry | 6 | 6 |
 | cc-extraordinary-remedies-review | 0 | 28 |
 | cc-extraterritorial-jurisdiction | 1 | 49 |
 | cc-false-pretences | 0 | 23 |

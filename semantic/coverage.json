@@ -3,8 +3,8 @@
   "snapshot": "855cdfc65207a6906c414e09a77d7f93267c5356",
   "totals": {
     "encoded": 8774,
-    "verified": 41,
-    "bindings": 43
+    "verified": 47,
+    "bindings": 49
   },
   "instruments": {
     "acts_with_rules": 10,
@@ -31,7 +31,7 @@
     },
     "Criminal Code (C-46)": {
       "encoded": 2468,
-      "verified": 7
+      "verified": 13
     },
     "Employment Insurance Act (E-5.6)": {
       "encoded": 693,
@@ -227,7 +227,7 @@
       "act": "Criminal Code (C-46)",
       "block": "cc-extraordinary-remedies-entry",
       "encoded": 6,
-      "verified": 0
+      "verified": 6
     },
     {
       "act": "Criminal Code (C-46)",
@@ -1494,6 +1494,96 @@
         "The subsection 7.1(3) greatest-of selection to which subsection 3(3) is subject, and the deferral increases under subsections 7.1(2) and 7.1(6).",
         "Determination of the full monthly pension for the month under section 7, including indexation and the subsection 7(5) age-75 increase.",
         "Rounding of the monthly amount to cents for payment. The proof keeps the exact fraction."
+      ]
+    },
+    {
+      "semantic_id": "calaw-cc-774-part-scope",
+      "block": "cc-extraordinary-remedies-entry",
+      "rule": "CC-774",
+      "competing": [
+        "The five named proceedings as the whole scope of Part XXVI versus a list that does not exclude others."
+      ],
+      "verdict": "VERIFIED",
+      "scope": "Section 774's stated scope on a declared criminal-matter finding and one recorded route. Not whether Part XXVI reaches any other proceeding.",
+      "unresolved": [
+        "What makes a matter criminal, and how a proceeding that uses more than one route is classified.",
+        "Whether the Part reaches any proceeding beyond those section 774 names. Only the stated scope is tested."
+      ]
+    },
+    {
+      "semantic_id": "calaw-cc-774.1-appearance",
+      "block": "cc-extraordinary-remedies-entry",
+      "rule": "CC-774.1",
+      "competing": [
+        "English subject of a writ versus French person for whom an application for a writ was presented, where only one is met."
+      ],
+      "verdict": "VERIFIED",
+      "scope": "Section 774.1's duty to appear in person on declared writ and application findings. The duty holds when both language triggers are met, whatever another Criminal Code provision allows. A case that only one version reaches is reported as reserved.",
+      "unresolved": [
+        "Which trigger governs when an application has been presented and no writ has issued, or the reverse.",
+        "What counts as appearing in court in person, and the effect of law outside the Criminal Code."
+      ]
+    },
+    {
+      "semantic_id": "calaw-cc-775-further-detention",
+      "block": "cc-extraordinary-remedies-entry",
+      "rule": "CC-775-DETENTION",
+      "competing": [
+        "A further detention order on its own versus only together with a direction."
+      ],
+      "verdict": "VERIFIED",
+      "scope": "Availability of section 775's power to order further detention without determining legality, on declared findings about the proceeding, the forum and the cause of custody. Not whether the power should be exercised.",
+      "unresolved": [
+        "Whether a direction may be given without a further detention order, or a further detention order without a direction.",
+        "How jurisdiction and the cause of custody are established.",
+        "Whether and how either power should be exercised. Both are discretionary.",
+        "The terms and length of further detention, and what the directed step may be."
+      ]
+    },
+    {
+      "semantic_id": "calaw-cc-775-direction",
+      "block": "cc-extraordinary-remedies-entry",
+      "rule": "CC-775-DIRECTION",
+      "competing": [
+        "A direction only alongside a further detention order versus a separate power."
+      ],
+      "verdict": "VERIFIED",
+      "scope": "Availability of section 775's power to direct a judge, justice or provincial court judge, read as accompanying a further detention order. Uses declared findings, including the directing judge's or court's own opinion.",
+      "unresolved": [
+        "Whether a direction may be given without a further detention order, or a further detention order without a direction.",
+        "How jurisdiction and the cause of custody are established.",
+        "Whether and how either power should be exercised. Both are discretionary.",
+        "The terms and length of further detention, and what the directed step may be."
+      ]
+    },
+    {
+      "semantic_id": "calaw-cc-776-a-appeal-taken",
+      "block": "cc-extraordinary-remedies-entry",
+      "rule": "CC-776-a",
+      "competing": [
+        "An appeal taken by any party versus an appeal taken by the defendant."
+      ],
+      "verdict": "VERIFIED",
+      "scope": "Section 776(a)'s bar on removal by certiorari once an appeal was taken, concluded or not. Uses the declared appeal finding only.",
+      "unresolved": [
+        "Who must have taken the appeal under paragraph (a), and whether an appeal on another matter counts.",
+        "When an appeal might have been taken, and what counts as a trial on the merits.",
+        "Any limit on the bar from the Constitution, the common law or another enactment.",
+        "How the two paragraphs combine. Each is checked on its own."
+      ]
+    },
+    {
+      "semantic_id": "calaw-cc-776-b-appeal-not-taken",
+      "block": "cc-extraordinary-remedies-entry",
+      "rule": "CC-776-b",
+      "competing": [],
+      "verdict": "VERIFIED",
+      "scope": "Section 776(b)'s bar on removal by certiorari, on five declared findings about appearance, plea, trial on the merits, availability of an appeal and the defendant's own appeal.",
+      "unresolved": [
+        "Who must have taken the appeal under paragraph (a), and whether an appeal on another matter counts.",
+        "When an appeal might have been taken, and what counts as a trial on the merits.",
+        "Any limit on the bar from the Constitution, the common law or another enactment.",
+        "How the two paragraphs combine. Each is checked on its own."
       ]
     }
   ]

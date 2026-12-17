@@ -10,6 +10,12 @@ CHECK_JSON = "semantica-check.json"
 REQUIRED = {
     "calaw-cc-13-under-twelve",
     "calaw-cc-7-7-consent-deadline",
+    "calaw-cc-774-part-scope",
+    "calaw-cc-774.1-appearance",
+    "calaw-cc-775-further-detention",
+    "calaw-cc-775-direction",
+    "calaw-cc-776-a-appeal-taken",
+    "calaw-cc-776-b-appeal-not-taken",
     "calaw-cc-19-ignorance",
     "calaw-cc-22-2-consequent-offence",
     "calaw-clc-230-1",
