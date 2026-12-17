@@ -5015,17 +5015,56 @@
       "title": "Miscarriage of Justice Review Commission: operations",
       "act": "Criminal Code (C-46)",
       "scope": "Part XXI.2, ss. 696.8 to 696.87 (Commission operations and related procedures)",
-      "status": "unclaimed",
-      "holder": null,
-      "claimIssue": null,
-      "claimedOn": null,
+      "status": "done",
+      "holder": "IntoTheDerk",
+      "claimIssue": 1479,
+      "claimedOn": "2026-12-17",
       "landedOn": null,
-      "updated": "2026-12-16",
+      "updated": "2026-12-17",
       "dependsOn": [
         "pilot-cc",
-        "cc-foundations-general"
+        "cc-foundations-general",
+        "cc-appeals-supreme-court",
+        "cc-appeals-commission-establishment"
       ],
-      "notes": "Unclaimed remainder child named in Steward's approved split on claim issue #1218; scope follows the recorded split decision."
+      "notes": "Part XXI.2 operations scope ss. 696.8, 696.81–696.87, all eight live sections: 22 rules (11 duty, 6 power, 4 definition, 1 exemption); 4 local support definitions; 1 external Statutory Instruments Act exception edge; 33 definition links to six definitions encoded in prior slices; 14 prose conditions marked debt under Design Plan v2; no typed formulas; 1 combination theorem and 4 kernel golden cases. Definition closure: 38 terms (10 encoded locally or in prior slices, 28 named gaps), detailed in verifications/cc-appeals-commission-operations/definition-closure.md. The s. 696.7 applicant definition applies only to an application already made; potential applicants remain a named gap. The s. 696.87(1) Chief Commissioner link to a full-time-status record was removed; the office-title gap and passive s. 696.86 appointing actor are named. Applicability and the uncommenced s. 696.72(a) review branch are documented in verifications/cc-appeals-commission-operations/source-applicability.md. Four pre-draft golden cases and no formula fact patterns are recorded in verifications/cc-appeals-commission-operations/pre-draft-golden.md. Blind same-family second reading: first pass 20/22 rules right on every field; 10 sustained field findings, all 10 applied, 0 not sustained; final re-judgment 22/22 rules right, all four goldens pass. Results and reviewer metadata: verifications/cc-appeals-commission-operations/. Source pin: Justice Canada Criminal Code (C-46), laws-lois-xml commit 855cdfc65207a6906c414e09a77d7f93267c5356; English SHA-256 acfbc183b0281f0e2817193a002a4a1893bb15abf8ebef5e761d3657b794e518; French SHA-256 b55a7f16c667b5fbe3c6ba37d79570391e8e50f2bdde1f5c5dcf66c91831a679; point-in-time 2026-07-18. Reviewer of record: agent role: drafting and review run; model family/version: OpenAI Codex, GPT-6 Luna; date: 2026-12-17; source version as above; no human sign-off or credentials recorded. No CBCA or Securities Act intersection is in this criminal-law scope. Parent split statement hash stmt-e0f39e28 from claim issue #1218. Statement hash: verify in docs/rules-blocks.json, from claim issue 1479.",
+      "statementHash": "stmt-e0f39e28",
+      "sourceVersion": "Justice Canada laws-lois-xml 855cdfc65207a6906c414e09a77d7f93267c5356, C-46 EN/FR point-in-time 2026-07-18, XML current-date 2026-07-21",
+      "date": "2026-12-17",
+      "comparators": "not-applicable",
+      "boundary": "not-applicable",
+      "properties": "not-applicable",
+      "verifications": [
+        {
+          "layer": "second-reading",
+          "who": "Fresh blind second-reading agent; OpenAI Codex GPT-6 Luna, same family as drafter; no cross-family credit",
+          "date": "2026-12-17",
+          "sourceVersion": "Justice Canada Criminal Code (C-46), laws-lois-xml commit 855cdfc65207a6906c414e09a77d7f93267c5356; EN SHA-256 acfbc183b0281f0e2817193a002a4a1893bb15abf8ebef5e761d3657b794e518; FR SHA-256 b55a7f16c667b5fbe3c6ba37d79570391e8e50f2bdde1f5c5dcf66c91831a679; LIMS point-in-time 2026-07-18, source current-date 2026-07-21",
+          "scope": "All 22 rules over the 8 scoped provisions; field-by-field EN/FR review, structural labels included; six prior-slice definition links and four golden assertions.",
+          "found": "First pass: 20/22 rules right on every field, two sustained findings. Across the fix cycle: 10 sustained findings, all 10 applied, 0 not sustained. Final re-judgment: 22/22 rules right; 0 contestable, 0 wrong, 0 missing; all four golden assertions pass. All six distinct definition links resolve to prior-slice definitions.",
+          "artifact": "verifications/cc-appeals-commission-operations/second-reading-verdicts-2026-12-17.json",
+          "artifactSha256": "dec93b0624238db025c6e5b96bce244ee3ae00aecdb8b419f07feda51982a7ee",
+          "notChecked": [
+            "Source versions after the pinned current-date 2026-07-21",
+            "Case law and external laws named as gaps",
+            "Actual appointment authority or Commission practice",
+            "Future event-date status of the conditional s. 696.72(a) review branch"
+          ],
+          "statementHash": "stmt-e0f39e28",
+          "bilingual": true
+        },
+        {
+          "layer": "golden",
+          "who": "Drafting agent; four source-derived non-formula golden cases, checked by kernel theorems",
+          "date": "2026-12-17",
+          "sourceVersion": "Justice Canada Criminal Code (C-46), laws-lois-xml commit 855cdfc65207a6906c414e09a77d7f93267c5356; EN SHA-256 acfbc183b0281f0e2817193a002a4a1893bb15abf8ebef5e761d3657b794e518; FR SHA-256 b55a7f16c667b5fbe3c6ba37d79570391e8e50f2bdde1f5c5dcf66c91831a679; LIMS point-in-time 2026-07-18, source current-date 2026-07-21",
+          "scope": "Four cases: accessibility and potential-applicant scope; both s. 696.82(2) publication safeguards; policy power/duties/external exception; supports and annual-report deadlines.",
+          "found": "All four generated golden assertions pass in the kernel. No formula-bearing provision or worked amount case is in scope.",
+          "artifact": "verifications/cc-appeals-commission-operations/pre-draft-golden.md; CaLaw/Rules/CcAppealsCommissionOperations.lean",
+          "notChecked": [],
+          "statementHash": "stmt-e0f39e28"
+        }
+      ]
     },
     {
       "act": "Criminal Code (C-46)",
