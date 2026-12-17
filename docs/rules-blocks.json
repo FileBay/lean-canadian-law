@@ -3936,21 +3936,48 @@
     },
     {
       "act": "Criminal Code (C-46)",
-      "claimIssue": null,
-      "claimedOn": null,
-      "holder": null,
+      "claimIssue": 1421,
+      "claimedOn": "2026-12-16",
+      "holder": "richardsondx",
       "id": "cc-mental-disorder-stays",
       "landedOn": null,
-      "notes": "Unclaimed remainder child. Split approved by Steward on retained parent claim #1404 (preceding procedure and sentencing split #975).",
+      "notes": "12 rules covering both operative Body sections, 3 edges, 40 definition links and 18 prose conditions. Section 672.851 imports the existing disposition-information definition and applies the hearing-records regime to both inquiry routes. The rules distinguish recommendation, inquiry, assessment, stay conditions and outcomes, and appellate discretion. Both provisions commenced on 2005-06-30. Accounting reports 0 unaccounted items. Independent blind same-family Steward review initially passed 81/84 fields and 9/12 whole records. The final reread passed 84/84, all 12 rules and ten sealed cases. Statement hash: stmt-1ef89170 from retained split claim #1404, filed in issue #1421. The child brief returned HTTP 404. Computed child hash: stmt-c79d4357.",
       "scope": "Part XX.1, ss. 672.851 and 672.852. Split approved by Steward on claim issue #1404",
-      "status": "unclaimed",
+      "status": "done",
       "title": "Stays of proceedings",
       "updated": "2026-12-16",
-      "verifications": [],
+      "verifications": [
+        {
+          "layer": "second-reading",
+          "who": "Separate blind Steward reviewer, OpenAI Codex GPT-6 family, same family as drafter",
+          "date": "2026-12-16",
+          "sourceVersion": "855cdfc65207a6906c414e09a77d7f93267c5356",
+          "scope": "12 rules across 84 statutory fields, bilingual C-46 ss. 672.851 and 672.852 operative Body, point-in-time 2026-07-18",
+          "found": "81/84 initial fields passed; three flagged fields adjudicated. Final 84/84, all 12 records and ten sealed cases pass. Accounting reports 0 unaccounted items.",
+          "artifact": "verifications/cc-mental-disorder-stays/steward-second-reading-final.md",
+          "artifactSha256": "36b0f73e52c88cdef93e2f19b8bc309d1175e42733dfef2f5c691fe5f6c04199",
+          "notChecked": [
+            "Case law and jurisdictional practice",
+            "Operative versions outside the specified source coverage",
+            "Individual fitness and public-safety determinations, actual jurisdiction and case-specific merits",
+            "Cases turning on the identified bilingual notice-interest threshold, information standard, or restorative connective",
+            "External Part XX.1 sections beyond the linked dependency context"
+          ],
+          "statementHash": "stmt-1ef89170",
+          "clearsJudgementQueue": false
+        }
+      ],
       "dependsOn": [
         "pilot-cc",
-        "cc-mental-disorder-definitions"
-      ]
+        "cc-mental-disorder-definitions",
+        "cc-appeals-supreme-court",
+        "cc-mental-disorder-hearing-records"
+      ],
+      "date": "2026-12-16",
+      "sourceVersion": "Justice Canada laws-lois-xml 855cdfc65207a6906c414e09a77d7f93267c5356, C-46 EN/FR, point-in-time 2026-07-18, XML current-date 2026-07-21",
+      "comparators": "not-applicable",
+      "boundary": "not-applicable",
+      "properties": "not-applicable"
     },
     {
       "act": "Criminal Code (C-46)",
