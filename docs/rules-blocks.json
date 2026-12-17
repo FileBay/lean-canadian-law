@@ -5744,19 +5744,239 @@
     },
     {
       "act": "Criminal Code (C-46)",
+      "claimIssue": 1512,
+      "claimedOn": "2026-12-17",
+      "holder": "richardsondx",
+      "id": "cc-summary-conviction-commencement",
+      "landedOn": null,
+      "notes": "Covers the six approved Body sections, with 25 rules, nine local definitions, nine edges (one encoded target), 48 definition links, 28 prose conditions, seven amount entries, three combination theorems, and 14 golden theorems. The grouped s. 790(3)/(4) repeal remains metadata. The legacy filing authority is S.C. 2019, c. 25, s. 360, associated with Code s. 786(2). Form 2 and separate historical sentencing applicability are sourced. Accounting reports zero unaccounted items. Published parent statement hash stmt-972498b6 from retained claim #1512, Ref #975. Exact child brief returned HTTP 404. Separately computed child hash stmt-62807433.",
+      "scope": "Part XXVII, ss. 785–790 (Part XXVII definitions, application, limitation, general penalty and commencement); Steward-approved split on retained #1512, Ref #975.",
+      "status": "done",
+      "title": "Summary conviction commencement",
+      "updated": "2026-12-17",
+      "verifications": [
+        {
+          "layer": "second-reading",
+          "who": "Separate blind bilingual Steward, OpenAI Codex GPT-6 family, same family as drafter",
+          "date": "2026-12-17",
+          "sourceVersion": "Justice Canada laws-lois-xml 855cdfc65207a6906c414e09a77d7f93267c5356",
+          "scope": "Exact summary conviction commencement §§785–790, 2019 transition and Form 2, bilingual pinned Body and primary external dependencies",
+          "found": "Initial blind reading passed 171 of 175 ordinary fields and 21 of 25 entire records, and all seven amounts. Three findings led to four field corrections. Exact final reading passed 175 of 175 ordinary fields, 25 of 25 records, seven amounts, nine edges, 48 links and all 14 sealed groups.",
+          "artifact": "verifications/cc-summary-conviction-commencement/second-reading-final.md",
+          "artifactSha256": "3944eb70ee7c99b681d5f88ec120fb1a002bb9538c62df90e21c92be6ac26b07",
+          "notChecked": [
+            "Individual saved or historical proceedings, and case-specific constitutional or external exceptions",
+            "Practical validity or amendment of an information and later statutory editions"
+          ],
+          "statementHash": "stmt-972498b6",
+          "clearsJudgementQueue": false
+        }
+      ],
+      "dependsOn": [
+        "pilot-cc",
+        "cc-foundations-general",
+        "cc-appeals-supreme-court"
+      ],
+      "comparators": "not-applicable",
+      "boundary": "not-applicable",
+      "properties": "not-applicable"
+    },
+    {
+      "act": "Criminal Code (C-46)",
       "claimIssue": null,
       "claimedOn": null,
       "holder": null,
-      "id": "cc-summary-convictions",
+      "id": "cc-summary-conviction-information-defects",
       "landedOn": null,
-      "notes": "Criminal Code phase. Sub-block of the split of cc-procedure-sentencing approved on claim issue #975.",
-      "scope": "Part XXVII, ss. 785 to 840 (summary conviction offences). Split from cc-procedure-sentencing per Steward's decision on claim issue #975",
+      "notes": "Unclaimed child of Steward-approved split on retained claim #1512, from cc-summary-convictions under #975 (published parent statement hash stmt-972498b6).",
+      "scope": "Part XXVII, ss. 791–797, including repeal markers at ss. 791, 792, 793 and grouped 796 and 797; Steward-approved split on retained #1512, Ref #975.",
       "status": "unclaimed",
-      "title": "Summary convictions",
-      "updated": "2026-12-13",
+      "title": "Summary conviction information defects",
+      "updated": "2026-12-17",
       "verifications": [],
       "dependsOn": [
-        "pilot-cc"
+        "pilot-cc",
+        "cc-summary-conviction-commencement"
+      ]
+    },
+    {
+      "act": "Criminal Code (C-46)",
+      "claimIssue": null,
+      "claimedOn": null,
+      "holder": null,
+      "id": "cc-summary-conviction-trials",
+      "landedOn": null,
+      "notes": "Unclaimed child of Steward-approved split on retained claim #1512, from cc-summary-convictions under #975 (published parent statement hash stmt-972498b6).",
+      "scope": "Part XXVII, ss. 798–803, including s. 802.1; Steward-approved split on retained #1512, Ref #975.",
+      "status": "unclaimed",
+      "title": "Summary conviction trials",
+      "updated": "2026-12-17",
+      "verifications": [],
+      "dependsOn": [
+        "pilot-cc",
+        "cc-summary-conviction-commencement"
+      ]
+    },
+    {
+      "act": "Criminal Code (C-46)",
+      "claimIssue": null,
+      "claimedOn": null,
+      "holder": null,
+      "id": "cc-summary-conviction-adjudication",
+      "landedOn": null,
+      "notes": "Unclaimed child of Steward-approved split on retained claim #1512, from cc-summary-convictions under #975 (published parent statement hash stmt-972498b6).",
+      "scope": "Part XXVII, ss. 804–809, including the s. 805 repeal marker; Steward-approved split on retained #1512, Ref #975.",
+      "status": "unclaimed",
+      "title": "Summary conviction adjudication",
+      "updated": "2026-12-17",
+      "verifications": [],
+      "dependsOn": [
+        "pilot-cc",
+        "cc-summary-conviction-commencement"
+      ]
+    },
+    {
+      "act": "Criminal Code (C-46)",
+      "claimIssue": null,
+      "claimedOn": null,
+      "holder": null,
+      "id": "cc-summary-peace-bond-general",
+      "landedOn": null,
+      "notes": "Unclaimed child of Steward-approved split on retained claim #1512, from cc-summary-convictions under #975 (published parent statement hash stmt-972498b6).",
+      "scope": "Part XXVII, ss. 810 and 810.01; Steward-approved split on retained #1512, Ref #975.",
+      "status": "unclaimed",
+      "title": "Summary peace bonds and general recognizances",
+      "updated": "2026-12-17",
+      "verifications": [],
+      "dependsOn": [
+        "pilot-cc",
+        "cc-summary-conviction-commencement"
+      ]
+    },
+    {
+      "act": "Criminal Code (C-46)",
+      "claimIssue": null,
+      "claimedOn": null,
+      "holder": null,
+      "id": "cc-summary-peace-bond-special",
+      "landedOn": null,
+      "notes": "Unclaimed child of Steward-approved split on retained claim #1512, from cc-summary-convictions under #975 (published parent statement hash stmt-972498b6).",
+      "scope": "Part XXVII, ss. 810.011, 810.02 and 810.03; Steward-approved split on retained #1512, Ref #975.",
+      "status": "unclaimed",
+      "title": "Summary peace bonds for special proceedings",
+      "updated": "2026-12-17",
+      "verifications": [],
+      "dependsOn": [
+        "pilot-cc",
+        "cc-summary-conviction-commencement"
+      ]
+    },
+    {
+      "act": "Criminal Code (C-46)",
+      "claimIssue": null,
+      "claimedOn": null,
+      "holder": null,
+      "id": "cc-summary-peace-bond-personal-injury",
+      "landedOn": null,
+      "notes": "Unclaimed child of Steward-approved split on retained claim #1512, from cc-summary-convictions under #975 (published parent statement hash stmt-972498b6).",
+      "scope": "Part XXVII, ss. 810.1 and 810.2; Steward-approved split on retained #1512, Ref #975.",
+      "status": "unclaimed",
+      "title": "Summary personal injury and serious personal injury peace bonds",
+      "updated": "2026-12-17",
+      "verifications": [],
+      "dependsOn": [
+        "pilot-cc",
+        "cc-summary-conviction-commencement"
+      ]
+    },
+    {
+      "act": "Criminal Code (C-46)",
+      "claimIssue": null,
+      "claimedOn": null,
+      "holder": null,
+      "id": "cc-summary-recognizance-administration",
+      "landedOn": null,
+      "notes": "Unclaimed child of Steward-approved split on retained claim #1512, from cc-summary-convictions under #975 (published parent statement hash stmt-972498b6).",
+      "scope": "Part XXVII, ss. 810.21, 810.22, 810.3, 810.4, 810.5, 811 and 811.1; Steward-approved split on retained #1512, Ref #975.",
+      "status": "unclaimed",
+      "title": "Summary recognizance administration",
+      "updated": "2026-12-17",
+      "verifications": [],
+      "dependsOn": [
+        "pilot-cc",
+        "cc-summary-conviction-commencement"
+      ]
+    },
+    {
+      "act": "Criminal Code (C-46)",
+      "claimIssue": null,
+      "claimedOn": null,
+      "holder": null,
+      "id": "cc-summary-appeal-initiation-release",
+      "landedOn": null,
+      "notes": "Unclaimed child of Steward-approved split on retained claim #1512, from cc-summary-convictions under #975 (published parent statement hash stmt-972498b6).",
+      "scope": "Part XXVII, ss. 812–820; Steward-approved split on retained #1512, Ref #975.",
+      "status": "unclaimed",
+      "title": "Summary appeal initiation and release",
+      "updated": "2026-12-17",
+      "verifications": [],
+      "dependsOn": [
+        "pilot-cc",
+        "cc-summary-conviction-commencement"
+      ]
+    },
+    {
+      "act": "Criminal Code (C-46)",
+      "claimIssue": null,
+      "claimedOn": null,
+      "holder": null,
+      "id": "cc-summary-appeal-procedure",
+      "landedOn": null,
+      "notes": "Unclaimed child of Steward-approved split on retained claim #1512, from cc-summary-convictions under #975 (published parent statement hash stmt-972498b6).",
+      "scope": "Part XXVII, ss. 821–828, including the s. 823 repeal marker; Steward-approved split on retained #1512, Ref #975.",
+      "status": "unclaimed",
+      "title": "Summary appeal procedure",
+      "updated": "2026-12-17",
+      "verifications": [],
+      "dependsOn": [
+        "pilot-cc",
+        "cc-summary-conviction-commencement"
+      ]
+    },
+    {
+      "act": "Criminal Code (C-46)",
+      "claimIssue": null,
+      "claimedOn": null,
+      "holder": null,
+      "id": "cc-summary-appeal-transcript",
+      "landedOn": null,
+      "notes": "Unclaimed child of Steward-approved split on retained claim #1512, from cc-summary-convictions under #975 (published parent statement hash stmt-972498b6).",
+      "scope": "Part XXVII, ss. 829–838; Steward-approved split on retained #1512, Ref #975.",
+      "status": "unclaimed",
+      "title": "Summary appeal transcript and hearing",
+      "updated": "2026-12-17",
+      "verifications": [],
+      "dependsOn": [
+        "pilot-cc",
+        "cc-summary-conviction-commencement"
+      ]
+    },
+    {
+      "act": "Criminal Code (C-46)",
+      "claimIssue": null,
+      "claimedOn": null,
+      "holder": null,
+      "id": "cc-summary-appeal-law-fees",
+      "landedOn": null,
+      "notes": "Unclaimed child of Steward-approved split on retained claim #1512, from cc-summary-convictions under #975 (published parent statement hash stmt-972498b6).",
+      "scope": "Part XXVII, ss. 839–840; Steward-approved split on retained #1512, Ref #975.",
+      "status": "unclaimed",
+      "title": "Summary appeals on a question of law and fees",
+      "updated": "2026-12-17",
+      "verifications": [],
+      "dependsOn": [
+        "pilot-cc",
+        "cc-summary-conviction-commencement"
       ]
     },
     {
