@@ -185,3 +185,4 @@ import CaLaw.Rules.MiscarriagesOfJustice
 import CaLaw.Rules.ExtraordinaryRemediesEntry
 import CaLaw.Rules.CcMentalDisorderDefinitions
 import CaLaw.Rules.CcMentalDisorderReportPrivilege
+import CaLaw.Rules.CcMentalDisorderHearingRecords
