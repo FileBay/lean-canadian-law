@@ -3858,7 +3858,7 @@
       "holder": "richardsondx",
       "id": "cc-custody-sentence-calculation",
       "landedOn": null,
-      "notes": "26 rules (2 application gates, 6 definition-kind rules, 12 duties, 3 penalties, 3 powers); 17 override edges (5 resolved inside this block, 12 external or subject-matter targets); 29 definition links; 55 prose conditions carried as Design Plan v2 debt; 3 finite-term typed formulas. Scope is complete for all 9 Body labels ss. 743–744; s. 743.4 is a repeal marker. Definition closure: 7 linked shared terms and 25 named gaps (32 entries); prospective NifProvs s. 743.2 alternate remains outside Body scope. Six local definition-kind records capture the Newfoundland penitentiary exception, youth-sentence transitions/deemings, and s. 743.6 principles. Blind second reading after fixes: 26/26 rules; final rule verdicts 24 sustained, 2 applied, 0 not-sustained; 260 fields 256 sustained, 4 applied, 0 not-sustained, tallied from verifications/cc-custody-sentence-calculation/blind-second-reading.json. Applied fields are the implicit service-duty bearer and prisoner-definition link for s. 743.3, plus the external offence-terms and CCRA-period details for s. 743.6(1.2). Comparator scan found 6 EN/FR warnings: the dollar-oriented detector does not match the literal 10-year cap wording. Accounting raised one T1 false positive: “subject to” in s. 743.1(5) is an ordinary factual relation, not an override. Both findings are retained in the scan outputs and adjudicated in the verification record. Boundary suite has 15 theorems and passes. Formula limits and proofs are in verifications/cc-custody-sentence-calculation/formula-properties.md. No CBCA or provincial Securities Act intersection identified. Source: Justice Canada laws-lois-xml 855cdfc65207a6906c414e09a77d7f93267c5356, Criminal Code EN/FR, point-in-time 2026-07-18; XML hashes recorded in source-packet.md. Statement hash: stmt-eaea42af, verify in docs/rules-blocks.json, from claim issue 1477.",
+      "notes": "26 rules (2 application gates, 6 definition-kind rules, 12 duties, 3 penalties, 3 powers); 17 override edges (3 resolved inside this block, 14 external or subject-matter targets); 29 definition links; 54 prose conditions carried as Design Plan v2 debt; 3 finite-term typed formulas. Scope is complete for all 9 Body labels ss. 743–744; s. 743.4 is a repeal marker. Definition closure: 7 linked shared terms and 25 named gaps (32 entries); prospective NifProvs s. 743.2 alternate remains outside Body scope. Six local definition-kind records capture the Newfoundland penitentiary exception, youth-sentence transitions/deemings, and s. 743.6 principles. Original blind second reading at contributor head a58e4e5b: 26/26 rules; final rule verdicts 24 sustained, 2 applied, 0 not-sustained; 260 fields 256 sustained, 4 applied, 0 not-sustained, tallied from verifications/cc-custody-sentence-calculation/blind-second-reading.json. Applied fields are the implicit service-duty bearer and prisoner-definition link for s. 743.3, plus the external offence-terms and CCRA-period details for s. 743.6(1.2). Comparator scan found 6 EN/FR warnings: the dollar-oriented detector does not match the literal 10-year cap wording. Accounting raised one T1 false positive: “subject to” in s. 743.1(5) is an ordinary factual relation, not an override. Both findings are retained in the scan outputs and adjudicated in the verification record. Boundary suite has 15 theorems and passes. Formula limits and proofs are in verifications/cc-custody-sentence-calculation/formula-properties.md. No CBCA or provincial Securities Act intersection identified. Source: Justice Canada laws-lois-xml 855cdfc65207a6906c414e09a77d7f93267c5356, Criminal Code EN/FR, point-in-time 2026-07-18; XML hashes recorded in source-packet.md. Statement hash: stmt-eaea42af, verify in docs/rules-blocks.json, from claim issue 1477. Separate corrective Steward review for PR #1478 verifies seven amended rules and their timing, duty targets and bilingual reservations. External dependency sources and conditional application under s. 743.1(6) are recorded in corrective-source.md.",
       "scope": "Part XXIII: ss. 743 to 744. Split from cc-sentencing-custody per Steward's decision on claim issue #1451.",
       "status": "done",
       "title": "Custody sentence calculation",
@@ -3878,6 +3878,22 @@
             "Versions after the pinned source date",
             "Provincial correctional rules and institutional practice"
           ]
+        },
+        {
+          "layer": "second-reading",
+          "who": "Separate Steward, OpenAI Codex GPT-6 family, source-first corrective review",
+          "date": "2026-12-17",
+          "sourceVersion": "Justice Canada laws-lois-xml 855cdfc65207a6906c414e09a77d7f93267c5356",
+          "scope": "Differential bilingual corrective review of seven records for PR #1478 from original contributor head a58e4e5b, with independent source-first case evidence",
+          "found": "Exact corrected generator, Lean and export accepted. Pinpoint correction of youth and penitentiary sentence timing, two continuing service exceptions, the conditional Newfoundland facility exclusion and three full-parole formulations. The original review remains credited.",
+          "artifact": "verifications/cc-custody-sentence-calculation/corrective-steward-final.md",
+          "artifactSha256": "fa3a5654d955aafb8a80b3b3081a271d3845a3ee7c1743e7bebb374e9deae1d6",
+          "notChecked": [
+            "A fixing order under s. 743.1(6)",
+            "Individual external CCRA or historic youth applicability, and cases reserved on bilingual formulation"
+          ],
+          "statementHash": "stmt-eaea42af",
+          "clearsJudgementQueue": false
         }
       ],
       "dependsOn": [
