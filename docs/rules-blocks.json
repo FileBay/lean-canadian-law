@@ -4136,6 +4136,21 @@
             "provisions outside the closure",
             "versions after the pinned date"
           ]
+        },
+        {
+          "layer": "adversarial",
+          "who": "Layer 5 adversarial bilingual verifier and third-family adjudicator, OpenAI Codex (GPT-6 Luna)",
+          "date": "2026-12-16",
+          "sourceVersion": "Criminal Code (C-46), Justice Canada laws-lois-xml commit 855cdfc65207a6906c414e09a77d7f93267c5356; English eng/acts/C-46.xml SHA-256 acfbc183b0281f0e2817193a002a4a1893bb15abf8ebef5e761d3657b794e518 and French fra/lois/C-46.xml SHA-256 b55a7f16c667b5fbe3c6ba37d79570391e8e50f2bdde1f5c5dcf66c91831a679; point-in-time 2026-07-18/current to 2026-07-21",
+          "scope": "All 48 current rules in ss. 686-689; all nine fields per rule, including quote; adversarial bilingual EN/FR pass against every entry in docs/error-patterns.md.",
+          "found": "Three wrong statement fields (CC-686-4-b-ii, CC-686-5.01-b and CC-686-5.01-d): duplicated reviewer commentary in the operative statements (pattern 95); the English-specific narrower common reading is accepted. One contestable French-only s. 686(5.01) chapeau scope limb across (a)-(d); escalation recorded. Current main revision reviewed; lake build CaLaw passes (187 jobs).",
+          "artifact": "verifications/cc-appeals-indictable-powers/openai-codex-gpt-6-luna-2026-12-16.md and .json",
+          "notChecked": [
+            "case law",
+            "guidance divergence",
+            "provisions outside the closure",
+            "versions after the pinned consolidation"
+          ]
         }
       ]
     },
