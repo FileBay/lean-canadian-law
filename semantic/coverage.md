@@ -1,6 +1,6 @@
 # Federal semantic coverage
 
-**40 of 8,200 encoded rules** have a proof at the stated scope across 42 verified bindings. Each block and rule ID counts once. Shared definitions in different modules count separately. Findings alone add no rule.
+**41 of 8,774 encoded rules** have a proof at the stated scope across 43 verified bindings. Each block and rule ID counts once. Shared definitions in different modules count separately. Findings alone add no rule.
 
 Some rules are encoded in **10 of 973 Acts** and **1 of 4,901 regulations**. Each instrument counts once across languages. Presence does not imply complete encoding. PCMLTFR blocks appear under the parent Act and include SOR/2002-184.
 
@@ -14,11 +14,11 @@ Some rules are encoded in **10 of 973 Acts** and **1 of 4,901 regulations**. Eac
 | Canada Labour Code (L-2) | 4 | 4 |
 | Canada Pension Plan (C-8) | 0 | 582 |
 | Canada Student Financial Assistance Act (S-22.7) | 0 | 161 |
-| Criminal Code (C-46) | 7 | 1894 |
+| Criminal Code (C-46) | 7 | 2468 |
 | Employment Insurance Act (E-5.6) | 0 | 693 |
 | Excise Tax Act (E-15) | 0 | 1599 |
 | Income Tax Act (I-3.3) | 27 | 1966 |
-| Old Age Security Act (O-9) | 2 | 431 |
+| Old Age Security Act (O-9) | 3 | 431 |
 | Proceeds of Crime (Money Laundering) and Terrorist Financing Act (P-24.501) | 0 | 65 |
 
 ## By block
@@ -32,6 +32,7 @@ Some rules are encoded in **10 of 973 Acts** and **1 of 4,901 regulations**. Eac
 | bia-surplus-income | 0 | 28 |
 | cc-alternative-measures-a | 0 | 16 |
 | cc-alternative-measures-b | 0 | 28 |
+| cc-animal-offences-orders | 0 | 55 |
 | cc-appeals-commission-establishment | 0 | 28 |
 | cc-appeals-indictable-powers | 0 | 48 |
 | cc-appeals-indictable-procedure | 0 | 52 |
@@ -45,7 +46,11 @@ Some rules are encoded in **10 of 973 Acts** and **1 of 4,901 regulations**. Eac
 | cc-attendance-process-b | 0 | 25 |
 | cc-authority-peace-officers | 0 | 47 |
 | cc-bodily-harm-threats | 0 | 45 |
+| cc-conditional-sentence-eligibility | 0 | 17 |
+| cc-conditional-sentence-modification-transfer | 0 | 17 |
+| cc-conditional-sentence-supervision-breach | 0 | 41 |
 | cc-conjugal-marriage | 0 | 23 |
+| cc-custody-administration | 0 | 32 |
 | cc-defamatory-libel | 0 | 35 |
 | cc-duties-negligence | 0 | 22 |
 | cc-extraordinary-remedies-entry | 0 | 6 |
@@ -58,11 +63,26 @@ Some rules are encoded in **10 of 973 Acts** and **1 of 4,901 regulations**. Eac
 | cc-homicide-causation | 3 | 19 |
 | cc-kidnapping-trafficking-abduction | 0 | 40 |
 | cc-maid-suicide-organs | 0 | 70 |
+| cc-maritime-property-boundaries | 0 | 24 |
+| cc-mental-disorder-appeals | 0 | 28 |
+| cc-mental-disorder-assessment-orders | 0 | 41 |
 | cc-mental-disorder-definitions | 0 | 15 |
+| cc-mental-disorder-disposition-reviews | 0 | 25 |
+| cc-mental-disorder-disposition-terms | 0 | 22 |
+| cc-mental-disorder-enforcement | 0 | 15 |
+| cc-mental-disorder-fitness | 0 | 27 |
 | cc-mental-disorder-hearing-records | 0 | 22 |
+| cc-mental-disorder-high-risk-dual-status | 0 | 24 |
+| cc-mental-disorder-initial-hearings | 0 | 17 |
+| cc-mental-disorder-interprovincial-transfers | 0 | 16 |
+| cc-mental-disorder-publication-orders | 0 | 23 |
 | cc-mental-disorder-report-privilege | 0 | 14 |
 | cc-mental-disorder-stays | 0 | 12 |
+| cc-mental-disorder-treatment-orders | 0 | 17 |
+| cc-mental-disorder-verdicts-boards | 0 | 26 |
+| cc-mischief-general | 0 | 44 |
 | cc-murder-manslaughter | 0 | 39 |
+| cc-part-xi-protected-premises-recording | 0 | 23 |
 | cc-parties-defences | 1 | 22 |
 | cc-recognizances-default-enforcement | 0 | 23 |
 | cc-records-admissibility | 0 | 36 |
@@ -87,6 +107,7 @@ Some rules are encoded in **10 of 973 Acts** and **1 of 4,901 regulations**. Eac
 | cc-special-theft-rules | 0 | 21 |
 | cc-theft-devices-misappropriation | 0 | 60 |
 | cc-theft-robbery | 0 | 43 |
+| cc-undertakings-continuity | 0 | 40 |
 | clc-termination | 4 | 4 |
 | cpp-admin-core | 0 | 47 |
 | cpp-admin-finance | 0 | 26 |
@@ -152,7 +173,7 @@ Some rules are encoded in **10 of 973 Acts** and **1 of 4,901 regulations**. Eac
 | oas-allowance | 0 | 127 |
 | oas-general-recovery | 0 | 120 |
 | oas-gis | 0 | 105 |
-| oas-pension-eligibility-amount | 2 | 48 |
+| oas-pension-eligibility-amount | 3 | 48 |
 | oas-pension-payment | 0 | 31 |
 | pcmltfr-msb-vasp-reporting-a | 0 | 44 |
 | pcmltfr-msb-vasp-reporting-b | 0 | 21 |

@@ -522,5 +522,19 @@
     "original_domain": {},
     "evaluator": "CaLaw.Semantics.ExtraterritorialJurisdiction.blocksContinuation",
     "correspondence": "CaLaw.Semantics.ExtraterritorialJurisdiction.blocksContinuation_iff"
+  },
+  "calaw-oas-3-3-partial-pension": {
+    "bundle": "interp-oas-3-3-partial-pension-v1",
+    "sha256": "fd5f8e96be707cb3d16f0430ba24f54ce8f2330d2826e7ba9b13f7f46e035523",
+    "input_context": [
+      "years is supplied as the whole number of years that results from applying subsection 3(4) to the aggregate period of residence in Canada after age 18 and before approval.",
+      "full is supplied as the amount of the full monthly pension for the same month within the meaning of subsection 2.1(1), as an exact amount with a positive denominator."
+    ],
+    "original_domain": {
+      "years": "natural number of whole years",
+      "full": "exact Amount with positive denominator"
+    },
+    "evaluator": "CaLaw.Rules.OasPensionEligibilityAmount.partialMonthlyPension",
+    "correspondence": "CaLaw.Semantics.partialMonthlyPension_eq_reference"
   }
 }

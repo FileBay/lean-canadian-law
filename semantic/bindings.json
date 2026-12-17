@@ -2123,5 +2123,70 @@
     "route": "C",
     "dependencies": [],
     "expected_scope": "Section 7(7)'s continuation bar on declared citizenship and section 7 jurisdiction findings, using whole-day consent offsets at or after proceedings commence."
+  },
+  {
+    "protocol": "semantica-binding/1",
+    "semantic_id": "calaw-oas-3-3-partial-pension",
+    "project_id": "lean-canadian-law",
+    "project_revision": "calaw-semantics-v2",
+    "lean_module": "CaLaw.Semantics.Bindings",
+    "declaration": "CaLaw.Semantics.Bindings.PartialPension.evaluate",
+    "sources": [
+      {
+        "source_id": "laws-lois-xml:O-9:3(3)",
+        "revision": "855cdfc",
+        "sha256": "2f55fd7939bbf0dfeca5dcc6f2281efe90519211681637597c3f00a3120225fb",
+        "language": "en"
+      },
+      {
+        "source_id": "laws-lois-xml:O-9:3(3)",
+        "revision": "855cdfc",
+        "sha256": "c9ffb5785857282c48dafb103ab19149463cb06cd951bdf0aba3ad5af1cf4bf5",
+        "language": "fr"
+      },
+      {
+        "source_id": "laws-lois-xml:O-9:3(4)",
+        "revision": "855cdfc",
+        "sha256": "0b1c00a001f09d5d9b27110257bf627e89e9d39a6370717591ebbbd6ac05bc26",
+        "language": "en"
+      },
+      {
+        "source_id": "laws-lois-xml:O-9:3(4)",
+        "revision": "855cdfc",
+        "sha256": "50f93a4579d6818aab5c52de230dd6d111c47706147fa0e883850985bb2e48b7",
+        "language": "fr"
+      }
+    ],
+    "interpretation_bundle_id": "interp-oas-3-3-partial-pension-v1",
+    "reference_representation": "(years * full) / 40",
+    "variable_mapping": {
+      "aggregate period of residence in Canada, in whole years after subsection 3(4) rounding": "years",
+      "full monthly pension for the month": "full"
+    },
+    "domain": {},
+    "assumptions": [],
+    "adapter_id": "calaw-amount-expr-adapter",
+    "adapter": {
+      "adapter_id": "calaw-amount-expr-adapter",
+      "target_declaration": "CaLaw.Semantics.Bindings.PartialPension.evaluate",
+      "encode_declaration": "CaLaw.Semantics.Bindings.PartialPension.reference",
+      "preserves": [
+        "Exact value of n/40 of the full monthly pension as one numerator and denominator pair, equal field by field to the evaluator's output."
+      ],
+      "omits": [
+        "Eligibility for a partial pension, including the subsection 3(2) range of 10 to fewer than 40 years",
+        "Counting and rounding of the aggregate period of residence",
+        "Determination of the full monthly pension under section 7",
+        "The subsection 7.1(3) greatest-of selection and the section 7.1 deferral increases",
+        "Rounding of the monthly amount to cents"
+      ],
+      "restriction": "years supplied as a natural number of whole years. full supplied with a positive denominator.",
+      "binder": "x : CaLaw.Semantics.Bindings.PartialPension.Input",
+      "preserved_proposition": "CaLaw.Semantics.Bindings.PartialPension.evaluate x = CaLaw.Semantics.Bindings.PartialPension.reference x",
+      "proof_theorem": "CaLaw.Semantics.Bindings.PartialPension.correct"
+    },
+    "route": "B",
+    "dependencies": [],
+    "expected_scope": "Section 3(3) arithmetic only: the partial monthly pension as n/40 of the supplied full monthly pension, for a supplied whole-year count of residence in Canada. Not eligibility under subsection 3(2), not the counting or rounding of residence, not the determination of the full pension and not subsection 7.1(3)."
   }
 ]
