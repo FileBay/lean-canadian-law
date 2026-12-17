@@ -84,7 +84,7 @@
   "freshness_inputs": {
     "source_sha256": "b5a4589037fc978e0532754901f2f81d5203663a4fd1d6abcdd46d181ae332da",
     "interpretation_sha256": "8e7ee66c203026554bc108bce73457e4e5069e66efd20dc667d51d254ba92189",
-    "declaration_fingerprint": "dd27f6ba4273133b05da948bbf0ea5c90cfe825521d3f586a2d71d97b7bf6535",
+    "declaration_fingerprint": "266147588b29fa1a0c5e4c7ea8740f3e8fa8a583e0d7705ff801d72811fdc237",
     "toolchain": "leanprover/lean4:v4.23.0",
     "binding_sha256": "a54dd1150c6b65c616c7c1f1353ce6bd51d774f8bf3f8e8fec65e34db7be4495"
   },
@@ -148,5 +148,5 @@
     "dependencies": [],
     "expected_scope": "Section 19 excludes ignorance of law as a ground of excuse once an offence is found. The proof evaluates only the supplied ground and offence finding."
   },
-  "envelope_id": "8aaaf9bd970c82fe5eb084e134d8cf9dc324e846bdcdafad7e6cd4bd67aa733d"
+  "envelope_id": "e6005df5516d435cd5c4b7db3dfc2ca572f81d954867ebca2ad4eb532d98f1f4"
 }
