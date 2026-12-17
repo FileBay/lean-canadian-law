@@ -1340,4 +1340,157 @@ theorem correct (x : Input) : evaluate x = reference x := GstCreditStatus.notice
 
 end GstNotice
 
+namespace GstCohabiting1225
+
+structure Input where
+  findings : GstHstCredit.CohabitingFindings
+
+def evaluate (x : Input) :=
+  GstHstCredit.cohabitingSpouse1225 x.findings
+
+def reference (x : Input) :=
+  GstCreditDefinitions.cohabiting1225Reference x.findings
+
+theorem correct (x : Input) :
+    evaluate x = reference x := GstCreditDefinitions.cohabiting1225_eq x.findings
+
+end GstCohabiting1225
+
+namespace GstQualifiedRelation
+
+structure Input where
+  findings : GstHstCredit.CohabitingFindings
+
+def evaluate (x : Input) :=
+  GstHstCredit.qualifiedRelation x.findings
+
+def reference (x : Input) :=
+  GstCreditDefinitions.qualifiedRelationReference x.findings
+
+theorem correct (x : Input) :
+    evaluate x = reference x := GstCreditDefinitions.qualifiedRelation_eq x.findings
+
+end GstQualifiedRelation
+
+namespace GstChild
+
+structure Input where
+  findings : GstHstCredit.ChildFindings
+
+def evaluate (x : Input) :=
+  GstHstCredit.childOfTaxpayer x.findings
+
+def reference (x : Input) :=
+  GstCreditDefinitions.childReference x.findings
+
+theorem correct (x : Input) :
+    evaluate x = reference x := GstCreditDefinitions.child_eq x.findings
+
+end GstChild
+
+namespace GstFixed3001
+
+structure Input where
+  designated : Option GstHstCredit.CalendarMonth
+  month : GstHstCredit.CalendarMonth
+  taxYear : Nat
+
+def evaluate (x : Input) :=
+  GstHstCredit.fixedFor3001 x.designated x.month x.taxYear
+
+def reference (x : Input) :=
+  GstCreditDefinitions.fixed3001Reference x.designated x.month x.taxYear
+
+theorem correct (x : Input) :
+    evaluate x = reference x := GstCreditDefinitions.fixed3001_eq x.designated x.month x.taxYear
+
+end GstFixed3001
+
+namespace GstFixed3002
+
+structure Input where
+  month : GstHstCredit.CalendarMonth
+  taxYear : Nat
+
+def evaluate (x : Input) :=
+  GstHstCredit.fixedFor3002 x.month x.taxYear
+
+def reference (x : Input) :=
+  GstCreditDefinitions.fixed3002Reference x.month x.taxYear
+
+theorem correct (x : Input) :
+    evaluate x = reference x := GstCreditDefinitions.fixed3002_eq x.month x.taxYear
+
+end GstFixed3002
+
+namespace GstFixed3003
+
+structure Input where
+  month : GstHstCredit.CalendarMonth
+  taxYear : Nat
+
+def evaluate (x : Input) :=
+  GstHstCredit.fixedFor3003 x.month x.taxYear
+
+def reference (x : Input) :=
+  GstCreditDefinitions.fixed3003Reference x.month x.taxYear
+
+theorem correct (x : Input) :
+    evaluate x = reference x := GstCreditDefinitions.fixed3003_eq x.month x.taxYear
+
+end GstFixed3003
+
+namespace GstFixed3004
+
+structure Input where
+  month : GstHstCredit.CalendarMonth
+  taxYear : Nat
+
+def evaluate (x : Input) :=
+  GstHstCredit.fixedFor3004 x.month x.taxYear
+
+def reference (x : Input) :=
+  GstCreditDefinitions.fixed3004Reference x.month x.taxYear
+
+theorem correct (x : Input) :
+    evaluate x = reference x := GstCreditDefinitions.fixed3004_eq x.month x.taxYear
+
+end GstFixed3004
+
+namespace GstNonResidentIncome
+
+structure Input where
+  nonResidentAtAnyTime : Bool
+  income : Amount
+  incomeAsIfResident : Amount
+
+def evaluate (x : Input) :=
+  GstHstCredit.incomeForSection x.nonResidentAtAnyTime x.income x.incomeAsIfResident
+
+def reference (x : Input) :=
+  GstCreditDefinitions.incomeForSectionReference x.nonResidentAtAnyTime x.income x.incomeAsIfResident
+
+theorem correct (x : Input) :
+    evaluate x = reference x := GstCreditDefinitions.incomeForSection_eq x.nonResidentAtAnyTime x.income x.incomeAsIfResident
+
+end GstNonResidentIncome
+
+namespace GstBankruptIncome
+
+structure Input where
+  becameBankrupt : Bool
+  income : Amount
+  incomeFromJanuary1 : Amount
+
+def evaluate (x : Input) :=
+  GstHstCredit.incomeWithBankruptcy x.becameBankrupt x.income x.incomeFromJanuary1
+
+def reference (x : Input) :=
+  GstCreditDefinitions.bankruptcyReference x.becameBankrupt x.income x.incomeFromJanuary1
+
+theorem correct (x : Input) :
+    evaluate x = reference x := GstCreditDefinitions.bankruptcy_eq x.becameBankrupt x.income x.incomeFromJanuary1
+
+end GstBankruptIncome
+
 end CaLaw.Semantics.Bindings

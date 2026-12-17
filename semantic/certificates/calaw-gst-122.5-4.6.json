@@ -85,7 +85,7 @@
   "freshness_inputs": {
     "source_sha256": "13d06108cdcc785ece4d95595a1e4e8bbee1f53f03f1faab2dd760578cea3e52",
     "interpretation_sha256": "7732b6f1aba054b3f71b9a49ee5db80914116bbdb28ec99e2979d4ce25f03031",
-    "declaration_fingerprint": "bb510bef378aef82045eec02ba96638834002a41bf5395c75a53eee7c5b29193",
+    "declaration_fingerprint": "cbfaddc81b8f445b6a5edd30fc222bc593522ec0ea793bb437788263d9832cb1",
     "toolchain": "leanprover/lean4:v4.23.0",
     "binding_sha256": "ddfcc320fda1bfb6cd0081a2225d510c56b85a8c5ff98e8e37300ba50373d49c"
   },
@@ -173,5 +173,5 @@
     "dependencies": [],
     "expected_scope": "Subsection 122.5(4.6): the subsection (3) amount is nil for the months listed in subsection (4.5) and unchanged otherwise. The amounts themselves are outside the proof."
   },
-  "envelope_id": "93838ded6a8dd554e3c20be6b95af749a32b0a88f7c97fa70443d9b44de1dc91"
+  "envelope_id": "987c57f7f661858e15fb3e0d5223d24ee8c67d8b5a655487dab224a697d35cf7"
 }

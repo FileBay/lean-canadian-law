@@ -84,7 +84,7 @@
   "freshness_inputs": {
     "source_sha256": "c2ca4aff7123921a349fd6e481475094b7e84be4f1398126410325a6e89e4f03",
     "interpretation_sha256": "27664430fa66998966f3f16945c78b398472dacf6e32550ddde76256f412b6d6",
-    "declaration_fingerprint": "bb510bef378aef82045eec02ba96638834002a41bf5395c75a53eee7c5b29193",
+    "declaration_fingerprint": "cbfaddc81b8f445b6a5edd30fc222bc593522ec0ea793bb437788263d9832cb1",
     "toolchain": "leanprover/lean4:v4.23.0",
     "binding_sha256": "0bb880a809377c2aab58ad60f8ff0fee6fe1330051675b18d87992d60609d7ce"
   },
@@ -150,5 +150,5 @@
     "dependencies": [],
     "expected_scope": "Ordinary but-for and significant contribution findings under Nette and Maybin, before overrides."
   },
-  "envelope_id": "d98c06152fd28aa98ddd63d78bdfc8816e7c95715e2fbf50ee1fae9125e2fea9"
+  "envelope_id": "9b299cc40eb704b9dba0226e15956999b7254475f822ac1b5f8db9ea5eacdbd6"
 }

@@ -85,7 +85,7 @@
   "freshness_inputs": {
     "source_sha256": "0bf43c6f38ab6f2deafdc1b3ed38858ae4eeea11aeae1c5825e248f4bc9a185f",
     "interpretation_sha256": "1a80d503714a42dac4e35a3d28d5381a5d8e23ed985fd7cfec0922c0e5c243e4",
-    "declaration_fingerprint": "bb510bef378aef82045eec02ba96638834002a41bf5395c75a53eee7c5b29193",
+    "declaration_fingerprint": "cbfaddc81b8f445b6a5edd30fc222bc593522ec0ea793bb437788263d9832cb1",
     "toolchain": "leanprover/lean4:v4.23.0",
     "binding_sha256": "59a9f14ee7c7fe52f79c9a401bbe64163113715478cb63f70105ef7b2b009916"
   },
@@ -167,5 +167,5 @@
     "dependencies": [],
     "expected_scope": "The five paragraphs of the qualified dependant definition in subsection 122.5(1). Subsections (2) and (6) and the findings are outside the proof."
   },
-  "envelope_id": "caf4a0f58d5ff4b42d02c26235f8c9ddce8c86becfcd8890112dcd8139a5eaf9"
+  "envelope_id": "a5587609bbc9374bc9229a9f04da3d1dc50b1878a2f150bafb5f3025e0b5059b"
 }

@@ -85,7 +85,7 @@
   "freshness_inputs": {
     "source_sha256": "00958790fcb0d836473536b0091c03817920b3ff5b072dbaa85056d8175805bf",
     "interpretation_sha256": "e8802160a8f051ba16501215ed151c5c37918fdf26dcf0d0308754ed636aed56",
-    "declaration_fingerprint": "bb510bef378aef82045eec02ba96638834002a41bf5395c75a53eee7c5b29193",
+    "declaration_fingerprint": "cbfaddc81b8f445b6a5edd30fc222bc593522ec0ea793bb437788263d9832cb1",
     "toolchain": "leanprover/lean4:v4.23.0",
     "binding_sha256": "9a63fad724773f4637f2b05004fc6e5fa25e6dccd83fb2744c80542930ca9f5f"
   },
@@ -174,5 +174,5 @@
     "dependencies": [],
     "expected_scope": "The two-part test in subsection 122.5(3.1) on supplied monthly amounts, each strictly less than $50. Which amounts the test looks at, and the forecast for later months, are outside the proof."
   },
-  "envelope_id": "e8101e1703c6e79aa9a1dd306335610a350373658a9d7f61db7d897ffe111c6f"
+  "envelope_id": "8b67f48f58fd0c8646eec2c5ae6f2ea2517b08d2823729baf91bdb8e2c901982"
 }

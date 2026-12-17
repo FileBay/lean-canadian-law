@@ -85,7 +85,7 @@
   "freshness_inputs": {
     "source_sha256": "fabb5e744659e50f47c1fdd596a9e590e0e5769e4547c929f39864cd241f08b5",
     "interpretation_sha256": "011de21672a0774b5f3d03dc24d4e4bce38f6092a520d6874c38885460f89648",
-    "declaration_fingerprint": "bb510bef378aef82045eec02ba96638834002a41bf5395c75a53eee7c5b29193",
+    "declaration_fingerprint": "cbfaddc81b8f445b6a5edd30fc222bc593522ec0ea793bb437788263d9832cb1",
     "toolchain": "leanprover/lean4:v4.23.0",
     "binding_sha256": "dd902793a45c5938782c6554f504c938e7abb68b6ad7c21ba15ae6a016c3bb56"
   },
@@ -159,5 +159,5 @@
     "dependencies": [],
     "expected_scope": "A full consolidation preserves the original amounts for subsection (3) and eliminates the duplicate later amounts in the deemed-paid ledger. The ledger stays as supplied if the gate is false."
   },
-  "envelope_id": "3f24ddb94e2f94ff328c97939443812c118d2326c4ff34ad686b2586dbfc3b91"
+  "envelope_id": "8fae683ee9989e81ea8b9287afc4e3f7c2c4f707b74eb8037ca56bd064d6d1c3"
 }

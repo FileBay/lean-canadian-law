@@ -3,8 +3,8 @@
   "snapshot": "855cdfc65207a6906c414e09a77d7f93267c5356",
   "totals": {
     "encoded": 8774,
-    "verified": 90,
-    "bindings": 92
+    "verified": 99,
+    "bindings": 101
   },
   "instruments": {
     "acts_with_rules": 10,
@@ -43,7 +43,7 @@
     },
     "Income Tax Act (I-3.3)": {
       "encoded": 1966,
-      "verified": 69
+      "verified": 78
     },
     "Old Age Security Act (O-9)": {
       "encoded": 431,
@@ -875,7 +875,7 @@
       "act": "Income Tax Act (I-3.3)",
       "block": "ita-gst-credit",
       "encoded": 51,
-      "verified": 42
+      "verified": 51
     },
     {
       "act": "Income Tax Act (I-3.3)",
@@ -2187,6 +2187,123 @@
         "The form of notice.",
         "The consequences of failing to notify.",
         "Notice given before the event."
+      ]
+    },
+    {
+      "semantic_id": "calaw-gst-122.5-1-cohab",
+      "block": "ita-gst-credit",
+      "rule": "ITA-122.5-1-COHAB",
+      "competing": [],
+      "verdict": "VERIFIED",
+      "scope": "The cross-reference in subsection 122.5(1): the term has the section 122.6 meaning. The proof is the section 122.6 proof applied again.",
+      "unresolved": [
+        "Who is a spouse or common-law partner.",
+        "Counting the days of the period.",
+        "This binding adds nothing to the section 122.6 binding beyond the cross-reference."
+      ]
+    },
+    {
+      "semantic_id": "calaw-gst-122.5-1-qr",
+      "block": "ita-gst-credit",
+      "rule": "ITA-122.5-1-QR",
+      "competing": [],
+      "verdict": "VERIFIED",
+      "scope": "The qualified relation definition in subsection 122.5(1): the cohabiting spouse or common-law partner at the beginning of the specified month. Subsection (2) and the findings are outside the proof.",
+      "unresolved": [
+        "Subsection (2), which takes certain persons out of the definition.",
+        "Who is a spouse or common-law partner.",
+        "Counting the days of the period."
+      ]
+    },
+    {
+      "semantic_id": "calaw-gst-252-1-child",
+      "block": "ita-gst-credit",
+      "rule": "ITA-252-1-CHILD",
+      "competing": [
+        "French paragraph e) says 'le conjoint d'un enfant du contribuable'. English says 'a spouse or common-law partner of a child of the taxpayer'. The proof follows the English wording."
+      ],
+      "verdict": "VERIFIED",
+      "scope": "Subsection 252(1) over supplied findings: the ordinary meaning and the four extensions, with both parts of paragraph (b). The findings are outside the proof.",
+      "unresolved": [
+        "The ordinary meaning of child.",
+        "Whole dependency for support, and custody and control in law or in fact.",
+        "Who is a spouse or common-law partner.",
+        "Whether French paragraph e) covers a common-law partner of a child."
+      ]
+    },
+    {
+      "semantic_id": "calaw-gst-122.5-4.2",
+      "block": "ita-gst-credit",
+      "rule": "ITA-122.5-4.2",
+      "competing": [],
+      "verdict": "VERIFIED",
+      "scope": "Subsection 122.5(4.2): the single month and the taxation year for the subsection (3.002) payment. A further theorem shows the month is in the general schedule for that taxation year. The proof compares two statements of the same fixed values.",
+      "unresolved": [
+        "The amount under subsection (3.002).",
+        "A taxation year that is not a calendar year."
+      ]
+    },
+    {
+      "semantic_id": "calaw-gst-122.5-4.3",
+      "block": "ita-gst-credit",
+      "rule": "ITA-122.5-4.3",
+      "competing": [],
+      "verdict": "VERIFIED",
+      "scope": "Subsection 122.5(4.3): the single month and the taxation year for the subsection (3.003) payment. A further theorem shows the month is in the general schedule for that taxation year. The proof compares two statements of the same fixed values.",
+      "unresolved": [
+        "The amount under subsection (3.003).",
+        "A taxation year that is not a calendar year."
+      ]
+    },
+    {
+      "semantic_id": "calaw-gst-122.5-4.4",
+      "block": "ita-gst-credit",
+      "rule": "ITA-122.5-4.4",
+      "competing": [],
+      "verdict": "VERIFIED",
+      "scope": "Subsection 122.5(4.4): the single month and the taxation year for the subsection (3.004) payment. A further theorem shows the month is in the general schedule for that taxation year. The proof compares two statements of the same fixed values.",
+      "unresolved": [
+        "The amount under subsection (3.004).",
+        "A taxation year that is not a calendar year."
+      ]
+    },
+    {
+      "semantic_id": "calaw-gst-122.5-4.1",
+      "block": "ita-gst-credit",
+      "rule": "ITA-122.5-4.1",
+      "competing": [],
+      "verdict": "VERIFIED",
+      "scope": "Subsection 122.5(4.1): May 2020 or an earlier designated month, for the 2018 taxation year. The designation itself is outside the proof.",
+      "unresolved": [
+        "The amount under subsection (3.001).",
+        "Whether and how the Minister designated a month.",
+        "A taxation year that is not a calendar year."
+      ]
+    },
+    {
+      "semantic_id": "calaw-gst-122.5-6.2",
+      "block": "ita-gst-credit",
+      "rule": "ITA-122.5-6.2",
+      "competing": [],
+      "verdict": "VERIFIED",
+      "scope": "Subsection 122.5(6.2): the choice between two supplied income amounts. Computing them is outside the proof.",
+      "unresolved": [
+        "Computing either income.",
+        "Residence.",
+        "This binding only selects between two supplied amounts."
+      ]
+    },
+    {
+      "semantic_id": "calaw-gst-122.5-7",
+      "block": "ita-gst-credit",
+      "rule": "ITA-122.5-7",
+      "competing": [],
+      "verdict": "VERIFIED",
+      "scope": "Subsection 122.5(7): the inclusion of the January 1 year's income for a bankrupt individual. Computing the incomes is outside the proof.",
+      "unresolved": [
+        "Which taxation years a bankruptcy creates.",
+        "Computing either income.",
+        "A bankruptcy on January 1, where the two years would be the same year."
       ]
     }
   ]

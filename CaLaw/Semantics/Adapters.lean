@@ -12,6 +12,7 @@ import CaLaw.Semantics.FoundationsGeneral
 import CaLaw.Semantics.ExtraterritorialJurisdiction
 import CaLaw.Semantics.GstCredit
 import CaLaw.Semantics.GstCreditStatus
+import CaLaw.Semantics.GstCreditDefinitions
 
 /-!
 # CaLaw.Semantics.Adapters

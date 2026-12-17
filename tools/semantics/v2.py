@@ -19,7 +19,8 @@ RULES = ("CanadaWorkersBenefit", "CanadaWorkersBenefitAdvances",
          "CanadaWorkersBenefitCoordination", "CanadaWorkersBenefitFilingAndDeath",
          "Labour", "HomicideCausation", "OasPensionEligibilityAmount",
          "PartiesDefences", "FoundationsGeneral", "ExtraterritorialJurisdiction",
-         "GstHstCredit", "GstHstCreditPayments", "GstHstCreditStatus")
+         "GstHstCredit", "GstHstCreditPayments", "GstHstCreditStatus",
+         "GstHstCreditDefinitions")
 
 
 def read(path):

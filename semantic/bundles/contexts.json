@@ -1300,5 +1300,128 @@
     },
     "evaluator": "CaLaw.Rules.GstHstCredit.noticeDutyMet",
     "correspondence": "CaLaw.Semantics.GstCreditStatus.noticeDuty_eq"
+  },
+  "calaw-gst-122.5-1-cohab": {
+    "bundle": "interp-gst-122.5-1-cohab-v1",
+    "sha256": "ba197a7be7483874016eadb4c8943d61aa2521ae299439d137f3307a342c7247",
+    "input_context": [
+      "Whether the person is the individual's spouse or common-law partner at the time is supplied.",
+      "Whether they live separate and apart at the time, and whether that is because of a breakdown, are supplied.",
+      "The length in days of the period of living separate and apart that includes the time is supplied as a whole number."
+    ],
+    "original_domain": {
+      "findings": "three Booleans and a natural number of days"
+    },
+    "evaluator": "CaLaw.Rules.GstHstCredit.cohabitingSpouse1225",
+    "correspondence": "CaLaw.Semantics.GstCreditDefinitions.cohabiting1225_eq"
+  },
+  "calaw-gst-122.5-1-qr": {
+    "bundle": "interp-gst-122.5-1-qr-v1",
+    "sha256": "e252d36cddc7f1061f4f459eb1626ea0cb6221fcce8d223064deda4246b8c1c9",
+    "input_context": [
+      "The section 122.6 findings are supplied as at the beginning of the specified month."
+    ],
+    "original_domain": {
+      "findings": "three Booleans and a natural number of days"
+    },
+    "evaluator": "CaLaw.Rules.GstHstCredit.qualifiedRelation",
+    "correspondence": "CaLaw.Semantics.GstCreditDefinitions.qualifiedRelation_eq"
+  },
+  "calaw-gst-252-1-child": {
+    "bundle": "interp-gst-252-1-child-v1",
+    "sha256": "9b412e06961e11da9a9355587d224906166faf29b604ba3d7025bb6a4f1afcab",
+    "input_context": [
+      "Whether the person is a child of the taxpayer in the ordinary sense is supplied.",
+      "The findings for paragraphs (a), (b), (c) and (e) are supplied. For paragraphs (c) and (e), 'child' in the finding is itself read with this subsection."
+    ],
+    "original_domain": {
+      "findings": "seven Booleans"
+    },
+    "evaluator": "CaLaw.Rules.GstHstCredit.childOfTaxpayer",
+    "correspondence": "CaLaw.Semantics.GstCreditDefinitions.child_eq"
+  },
+  "calaw-gst-122.5-4.2": {
+    "bundle": "interp-gst-122.5-4.2-v1",
+    "sha256": "5a50f3ecb3e25147f835474eb96bec12d9c5bfb097a9639a462857ff22943315",
+    "input_context": [
+      "A month is supplied as a calendar year and a month name, and the taxation year as a calendar year."
+    ],
+    "original_domain": {
+      "month": "calendar year and month name",
+      "taxYear": "natural number"
+    },
+    "evaluator": "CaLaw.Rules.GstHstCredit.fixedFor3002",
+    "correspondence": "CaLaw.Semantics.GstCreditDefinitions.fixed3002_eq"
+  },
+  "calaw-gst-122.5-4.3": {
+    "bundle": "interp-gst-122.5-4.3-v1",
+    "sha256": "87ad2c44816186990d46c73c5de8f1e2e7cdd280c27f0ca7873ca8aec25126a5",
+    "input_context": [
+      "A month is supplied as a calendar year and a month name, and the taxation year as a calendar year."
+    ],
+    "original_domain": {
+      "month": "calendar year and month name",
+      "taxYear": "natural number"
+    },
+    "evaluator": "CaLaw.Rules.GstHstCredit.fixedFor3003",
+    "correspondence": "CaLaw.Semantics.GstCreditDefinitions.fixed3003_eq"
+  },
+  "calaw-gst-122.5-4.4": {
+    "bundle": "interp-gst-122.5-4.4-v1",
+    "sha256": "224de4b251fee76b307a64470b64bf2f26a113e94a91c9fdc098808271641f35",
+    "input_context": [
+      "A month is supplied as a calendar year and a month name, and the taxation year as a calendar year."
+    ],
+    "original_domain": {
+      "month": "calendar year and month name",
+      "taxYear": "natural number"
+    },
+    "evaluator": "CaLaw.Rules.GstHstCredit.fixedFor3004",
+    "correspondence": "CaLaw.Semantics.GstCreditDefinitions.fixed3004_eq"
+  },
+  "calaw-gst-122.5-4.1": {
+    "bundle": "interp-gst-122.5-4.1-v1",
+    "sha256": "baca1034df7a68596b1b1016158de4fb409fe3539b0c90d5d29e36ab162b01a4",
+    "input_context": [
+      "A month is supplied as a calendar year and a month name, and the taxation year as a calendar year.",
+      "The month the Minister designated, if any, is supplied."
+    ],
+    "original_domain": {
+      "designated": "optional calendar year and month name",
+      "month": "calendar year and month name",
+      "taxYear": "natural number"
+    },
+    "evaluator": "CaLaw.Rules.GstHstCredit.fixedFor3001",
+    "correspondence": "CaLaw.Semantics.GstCreditDefinitions.fixed3001_eq"
+  },
+  "calaw-gst-122.5-6.2": {
+    "bundle": "interp-gst-122.5-6.2-v1",
+    "sha256": "e06430f21598153db65e956dad00a32d39e0e5776d2aba971a48bd46e8ea68a5",
+    "input_context": [
+      "Whether the person is non-resident at any time in the year is supplied.",
+      "The person's income for the year and the income the person would have had if resident throughout the year are supplied as exact amounts."
+    ],
+    "original_domain": {
+      "nonResidentAtAnyTime": "Boolean",
+      "income": "exact amount",
+      "incomeAsIfResident": "exact amount"
+    },
+    "evaluator": "CaLaw.Rules.GstHstCredit.incomeForSection",
+    "correspondence": "CaLaw.Semantics.GstCreditDefinitions.incomeForSection_eq"
+  },
+  "calaw-gst-122.5-7": {
+    "bundle": "interp-gst-122.5-7-v1",
+    "sha256": "2775ad3818b12b81082dd7c4f24ab474201614af9236bab0d3c29362c06bf0c6",
+    "input_context": [
+      "Whether the individual became bankrupt in the taxation year is supplied.",
+      "The income for that taxation year and the income for the taxation year that began on January 1 of the calendar year of the bankruptcy are supplied as exact amounts, as two different years."
+    ],
+    "original_domain": {
+      "becameBankrupt": "Boolean",
+      "income": "exact amount",
+      "incomeFromJanuary1": "exact amount"
+    },
+    "evaluator": "CaLaw.Rules.GstHstCredit.incomeWithBankruptcy",
+    "correspondence": "CaLaw.Semantics.GstCreditDefinitions.bankruptcy_eq"
   }
 }

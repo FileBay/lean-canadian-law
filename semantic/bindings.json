@@ -5059,5 +5059,546 @@
     "route": "B",
     "dependencies": [],
     "expected_scope": "Subsection 122.5(6.1): which events call for notice and the deadline at the end of the month following the event. Whether and when an event occurred is outside the proof."
+  },
+  {
+    "protocol": "semantica-binding/1",
+    "semantic_id": "calaw-gst-122.5-1-cohab",
+    "project_id": "lean-canadian-law",
+    "project_revision": "calaw-semantics-v2",
+    "lean_module": "CaLaw.Semantics.Bindings",
+    "declaration": "CaLaw.Semantics.Bindings.GstCohabiting1225.evaluate",
+    "sources": [
+      {
+        "source_id": "laws-lois-xml:I-3.3:122.5(1)",
+        "revision": "855cdfc",
+        "language": "en",
+        "sha256": "f556ee3957817d9a9384ba972251e3123ad4a16c9b76ef38830357fd36532836"
+      },
+      {
+        "source_id": "laws-lois-xml:I-3.3:122.5(1)",
+        "revision": "855cdfc",
+        "language": "fr",
+        "sha256": "740cd21ae7b84fb3b7524972e029c4a7230c2562820c666068df52e468852a15"
+      },
+      {
+        "source_id": "laws-lois-xml:I-3.3:122.6",
+        "revision": "855cdfc",
+        "language": "en",
+        "sha256": "76d05da9e102166449fb7d6e4ee1a2d22b03cf61392874b0e3aecac2a191d010"
+      },
+      {
+        "source_id": "laws-lois-xml:I-3.3:122.6",
+        "revision": "855cdfc",
+        "language": "fr",
+        "sha256": "78921c114457c7a66a2ac5265149bcefdeaaab578c581629c66140346ee598ee"
+      }
+    ],
+    "interpretation_bundle_id": "interp-gst-122.5-1-cohab-v1",
+    "reference_representation": "spouse or partner and not (living apart and because of breakdown and period >= 90 days)",
+    "variable_mapping": {
+      "spouse or common-law partner at that time": "x.findings.spouseOrPartner",
+      "living separate and apart at that time": "x.findings.livingApart",
+      "because of a breakdown of the marriage or common-law partnership": "x.findings.apartBecauseOfBreakdown",
+      "length in days of the period that includes that time": "x.findings.apartPeriodDays"
+    },
+    "domain": {},
+    "assumptions": [],
+    "adapter_id": "calaw-gst-status-adapter",
+    "adapter": {
+      "adapter_id": "calaw-gst-status-adapter",
+      "target_declaration": "CaLaw.Semantics.Bindings.GstCohabiting1225.evaluate",
+      "encode_declaration": "CaLaw.Semantics.Bindings.GstCohabiting1225.reference",
+      "preserves": [
+        "That the section 122.5 term is evaluated by the section 122.6 test, restated over the supplied findings."
+      ],
+      "omits": [
+        "Who is a spouse or common-law partner.",
+        "Counting the days of the period.",
+        "This binding adds nothing to the section 122.6 binding beyond the cross-reference."
+      ],
+      "restriction": "The three findings and the period in days are supplied.",
+      "binder": "x : CaLaw.Semantics.Bindings.GstCohabiting1225.Input",
+      "preserved_proposition": "CaLaw.Semantics.Bindings.GstCohabiting1225.evaluate x = CaLaw.Semantics.Bindings.GstCohabiting1225.reference x",
+      "proof_theorem": "CaLaw.Semantics.Bindings.GstCohabiting1225.correct"
+    },
+    "route": "B",
+    "dependencies": [],
+    "expected_scope": "The cross-reference in subsection 122.5(1): the term has the section 122.6 meaning. The proof is the section 122.6 proof applied again."
+  },
+  {
+    "protocol": "semantica-binding/1",
+    "semantic_id": "calaw-gst-122.5-1-qr",
+    "project_id": "lean-canadian-law",
+    "project_revision": "calaw-semantics-v2",
+    "lean_module": "CaLaw.Semantics.Bindings",
+    "declaration": "CaLaw.Semantics.Bindings.GstQualifiedRelation.evaluate",
+    "sources": [
+      {
+        "source_id": "laws-lois-xml:I-3.3:122.5(1)",
+        "revision": "855cdfc",
+        "language": "en",
+        "sha256": "f556ee3957817d9a9384ba972251e3123ad4a16c9b76ef38830357fd36532836"
+      },
+      {
+        "source_id": "laws-lois-xml:I-3.3:122.5(1)",
+        "revision": "855cdfc",
+        "language": "fr",
+        "sha256": "740cd21ae7b84fb3b7524972e029c4a7230c2562820c666068df52e468852a15"
+      },
+      {
+        "source_id": "laws-lois-xml:I-3.3:122.6",
+        "revision": "855cdfc",
+        "language": "en",
+        "sha256": "76d05da9e102166449fb7d6e4ee1a2d22b03cf61392874b0e3aecac2a191d010"
+      },
+      {
+        "source_id": "laws-lois-xml:I-3.3:122.6",
+        "revision": "855cdfc",
+        "language": "fr",
+        "sha256": "78921c114457c7a66a2ac5265149bcefdeaaab578c581629c66140346ee598ee"
+      }
+    ],
+    "interpretation_bundle_id": "interp-gst-122.5-1-qr-v1",
+    "reference_representation": "at the beginning of the month: spouse or partner and not (living apart and because of breakdown and period >= 90 days)",
+    "variable_mapping": {
+      "spouse or common-law partner at that time": "x.findings.spouseOrPartner",
+      "living separate and apart at that time": "x.findings.livingApart",
+      "because of a breakdown of the marriage or common-law partnership": "x.findings.apartBecauseOfBreakdown",
+      "length in days of the period that includes that time": "x.findings.apartPeriodDays"
+    },
+    "domain": {},
+    "assumptions": [],
+    "adapter_id": "calaw-gst-status-adapter",
+    "adapter": {
+      "adapter_id": "calaw-gst-status-adapter",
+      "target_declaration": "CaLaw.Semantics.Bindings.GstQualifiedRelation.evaluate",
+      "encode_declaration": "CaLaw.Semantics.Bindings.GstQualifiedRelation.reference",
+      "preserves": [
+        "Whether the person is the qualified relation, as the section 122.6 test on the findings at the beginning of the specified month."
+      ],
+      "omits": [
+        "Subsection (2), which takes certain persons out of the definition.",
+        "Who is a spouse or common-law partner.",
+        "Counting the days of the period."
+      ],
+      "restriction": "The findings are supplied as at the beginning of the specified month.",
+      "binder": "x : CaLaw.Semantics.Bindings.GstQualifiedRelation.Input",
+      "preserved_proposition": "CaLaw.Semantics.Bindings.GstQualifiedRelation.evaluate x = CaLaw.Semantics.Bindings.GstQualifiedRelation.reference x",
+      "proof_theorem": "CaLaw.Semantics.Bindings.GstQualifiedRelation.correct"
+    },
+    "route": "B",
+    "dependencies": [],
+    "expected_scope": "The qualified relation definition in subsection 122.5(1): the cohabiting spouse or common-law partner at the beginning of the specified month. Subsection (2) and the findings are outside the proof."
+  },
+  {
+    "protocol": "semantica-binding/1",
+    "semantic_id": "calaw-gst-252-1-child",
+    "project_id": "lean-canadian-law",
+    "project_revision": "calaw-semantics-v2",
+    "lean_module": "CaLaw.Semantics.Bindings",
+    "declaration": "CaLaw.Semantics.Bindings.GstChild.evaluate",
+    "sources": [
+      {
+        "source_id": "laws-lois-xml:I-3.3:252(1)",
+        "revision": "855cdfc",
+        "language": "en",
+        "sha256": "9b973a5c554574dbf23a4408980eb15fa4b3ecddfbb777ec657269c8c8aec9f2"
+      },
+      {
+        "source_id": "laws-lois-xml:I-3.3:252(1)",
+        "revision": "855cdfc",
+        "language": "fr",
+        "sha256": "5e3b89f53de4164708acf3820d6bc141f566deab40032de8a20d2f1b0770fba8"
+      }
+    ],
+    "interpretation_bundle_id": "interp-gst-252-1-child-v1",
+    "reference_representation": "ordinary child or legal parent or (wholly dependent and (has custody and control or had it immediately before 19)) or child of spouse or partner or spouse or partner of a child",
+    "variable_mapping": {
+      "child in the ordinary sense": "x.findings.childInOrdinarySense",
+      "taxpayer is the legal parent": "x.findings.taxpayerIsLegalParent",
+      "wholly dependent on the taxpayer for support": "x.findings.whollyDependentOnTaxpayer",
+      "taxpayer has custody and control": "x.findings.taxpayerHasCustodyAndControl",
+      "taxpayer had custody and control immediately before the person attained 19": "x.findings.taxpayerHadCustodyImmediatelyBefore19",
+      "child of the taxpayer's spouse or common-law partner": "x.findings.childOfSpouseOrPartner",
+      "spouse or common-law partner of a child of the taxpayer": "x.findings.spouseOrPartnerOfChild"
+    },
+    "domain": {},
+    "assumptions": [],
+    "adapter_id": "calaw-gst-status-adapter",
+    "adapter": {
+      "adapter_id": "calaw-gst-status-adapter",
+      "target_declaration": "CaLaw.Semantics.Bindings.GstChild.evaluate",
+      "encode_declaration": "CaLaw.Semantics.Bindings.GstChild.reference",
+      "preserves": [
+        "Whether the person is a child of the taxpayer under the ordinary meaning or one of paragraphs (a), (b), (c) and (e)."
+      ],
+      "omits": [
+        "The ordinary meaning of child.",
+        "Whole dependency for support, and custody and control in law or in fact.",
+        "Who is a spouse or common-law partner.",
+        "Whether French paragraph e) covers a common-law partner of a child."
+      ],
+      "restriction": "The seven findings are supplied.",
+      "binder": "x : CaLaw.Semantics.Bindings.GstChild.Input",
+      "preserved_proposition": "CaLaw.Semantics.Bindings.GstChild.evaluate x = CaLaw.Semantics.Bindings.GstChild.reference x",
+      "proof_theorem": "CaLaw.Semantics.Bindings.GstChild.correct"
+    },
+    "route": "B",
+    "dependencies": [],
+    "expected_scope": "Subsection 252(1) over supplied findings: the ordinary meaning and the four extensions, with both parts of paragraph (b). The findings are outside the proof."
+  },
+  {
+    "protocol": "semantica-binding/1",
+    "semantic_id": "calaw-gst-122.5-4.2",
+    "project_id": "lean-canadian-law",
+    "project_revision": "calaw-semantics-v2",
+    "lean_module": "CaLaw.Semantics.Bindings",
+    "declaration": "CaLaw.Semantics.Bindings.GstFixed3002.evaluate",
+    "sources": [
+      {
+        "source_id": "laws-lois-xml:I-3.3:122.5(4.2)",
+        "revision": "855cdfc",
+        "language": "en",
+        "sha256": "9d54b10c282db0bc5d5d55bcac0c66ac44db5b883571d0f2f5fc0e7fc3f65f8b"
+      },
+      {
+        "source_id": "laws-lois-xml:I-3.3:122.5(4.2)",
+        "revision": "855cdfc",
+        "language": "fr",
+        "sha256": "72a222757bc0379ae55c78e74fe0e24d1e26d114b4b43c76aeb6c54242b2029b"
+      },
+      {
+        "source_id": "laws-lois-xml:I-3.3:122.5(4)",
+        "revision": "855cdfc",
+        "language": "en",
+        "sha256": "e5dd7e6d076ad42db811fe52c4e39c111fc25b2e39603a6bd45cf9b87dd703d5"
+      },
+      {
+        "source_id": "laws-lois-xml:I-3.3:122.5(4)",
+        "revision": "855cdfc",
+        "language": "fr",
+        "sha256": "78a1f99aa51625562241d9046b5eed088559795cc6ba283520416590bdb517d9"
+      }
+    ],
+    "interpretation_bundle_id": "interp-gst-122.5-4.2-v1",
+    "reference_representation": "month is October 2022 and taxation year is 2021",
+    "variable_mapping": {
+      "calendar month": "x.month",
+      "taxation year": "x.taxYear"
+    },
+    "domain": {},
+    "assumptions": [],
+    "adapter_id": "calaw-gst-status-adapter",
+    "adapter": {
+      "adapter_id": "calaw-gst-status-adapter",
+      "target_declaration": "CaLaw.Semantics.Bindings.GstFixed3002.evaluate",
+      "encode_declaration": "CaLaw.Semantics.Bindings.GstFixed3002.reference",
+      "preserves": [
+        "Whether a month and a taxation year are the ones subsection (4.2) fixes."
+      ],
+      "omits": [
+        "The amount under subsection (3.002).",
+        "A taxation year that is not a calendar year."
+      ],
+      "restriction": "The month and the taxation year are supplied.",
+      "binder": "x : CaLaw.Semantics.Bindings.GstFixed3002.Input",
+      "preserved_proposition": "CaLaw.Semantics.Bindings.GstFixed3002.evaluate x = CaLaw.Semantics.Bindings.GstFixed3002.reference x",
+      "proof_theorem": "CaLaw.Semantics.Bindings.GstFixed3002.correct"
+    },
+    "route": "B",
+    "dependencies": [],
+    "expected_scope": "Subsection 122.5(4.2): the single month and the taxation year for the subsection (3.002) payment. A further theorem shows the month is in the general schedule for that taxation year. The proof compares two statements of the same fixed values."
+  },
+  {
+    "protocol": "semantica-binding/1",
+    "semantic_id": "calaw-gst-122.5-4.3",
+    "project_id": "lean-canadian-law",
+    "project_revision": "calaw-semantics-v2",
+    "lean_module": "CaLaw.Semantics.Bindings",
+    "declaration": "CaLaw.Semantics.Bindings.GstFixed3003.evaluate",
+    "sources": [
+      {
+        "source_id": "laws-lois-xml:I-3.3:122.5(4.3)",
+        "revision": "855cdfc",
+        "language": "en",
+        "sha256": "222eaf8ba8d9905a285f00cfbcab954ca3cd4e52b54c4265c983b4f6e9ad2b18"
+      },
+      {
+        "source_id": "laws-lois-xml:I-3.3:122.5(4.3)",
+        "revision": "855cdfc",
+        "language": "fr",
+        "sha256": "b369d5a0f9b602eededa387dab092940a9091892f2325ff4102ed503ffb1b3d3"
+      },
+      {
+        "source_id": "laws-lois-xml:I-3.3:122.5(4)",
+        "revision": "855cdfc",
+        "language": "en",
+        "sha256": "e5dd7e6d076ad42db811fe52c4e39c111fc25b2e39603a6bd45cf9b87dd703d5"
+      },
+      {
+        "source_id": "laws-lois-xml:I-3.3:122.5(4)",
+        "revision": "855cdfc",
+        "language": "fr",
+        "sha256": "78a1f99aa51625562241d9046b5eed088559795cc6ba283520416590bdb517d9"
+      }
+    ],
+    "interpretation_bundle_id": "interp-gst-122.5-4.3-v1",
+    "reference_representation": "month is January 2023 and taxation year is 2021",
+    "variable_mapping": {
+      "calendar month": "x.month",
+      "taxation year": "x.taxYear"
+    },
+    "domain": {},
+    "assumptions": [],
+    "adapter_id": "calaw-gst-status-adapter",
+    "adapter": {
+      "adapter_id": "calaw-gst-status-adapter",
+      "target_declaration": "CaLaw.Semantics.Bindings.GstFixed3003.evaluate",
+      "encode_declaration": "CaLaw.Semantics.Bindings.GstFixed3003.reference",
+      "preserves": [
+        "Whether a month and a taxation year are the ones subsection (4.3) fixes."
+      ],
+      "omits": [
+        "The amount under subsection (3.003).",
+        "A taxation year that is not a calendar year."
+      ],
+      "restriction": "The month and the taxation year are supplied.",
+      "binder": "x : CaLaw.Semantics.Bindings.GstFixed3003.Input",
+      "preserved_proposition": "CaLaw.Semantics.Bindings.GstFixed3003.evaluate x = CaLaw.Semantics.Bindings.GstFixed3003.reference x",
+      "proof_theorem": "CaLaw.Semantics.Bindings.GstFixed3003.correct"
+    },
+    "route": "B",
+    "dependencies": [],
+    "expected_scope": "Subsection 122.5(4.3): the single month and the taxation year for the subsection (3.003) payment. A further theorem shows the month is in the general schedule for that taxation year. The proof compares two statements of the same fixed values."
+  },
+  {
+    "protocol": "semantica-binding/1",
+    "semantic_id": "calaw-gst-122.5-4.4",
+    "project_id": "lean-canadian-law",
+    "project_revision": "calaw-semantics-v2",
+    "lean_module": "CaLaw.Semantics.Bindings",
+    "declaration": "CaLaw.Semantics.Bindings.GstFixed3004.evaluate",
+    "sources": [
+      {
+        "source_id": "laws-lois-xml:I-3.3:122.5(4.4)",
+        "revision": "855cdfc",
+        "language": "en",
+        "sha256": "291510e67c9e485564c5716a2255689e81c51e372dbee804e7ae2be4e29e384e"
+      },
+      {
+        "source_id": "laws-lois-xml:I-3.3:122.5(4.4)",
+        "revision": "855cdfc",
+        "language": "fr",
+        "sha256": "b6e604bb6216aeb339655faa40c5692e76cb3c85da8c609b619e5e5db55a0f12"
+      },
+      {
+        "source_id": "laws-lois-xml:I-3.3:122.5(4)",
+        "revision": "855cdfc",
+        "language": "en",
+        "sha256": "e5dd7e6d076ad42db811fe52c4e39c111fc25b2e39603a6bd45cf9b87dd703d5"
+      },
+      {
+        "source_id": "laws-lois-xml:I-3.3:122.5(4)",
+        "revision": "855cdfc",
+        "language": "fr",
+        "sha256": "78a1f99aa51625562241d9046b5eed088559795cc6ba283520416590bdb517d9"
+      }
+    ],
+    "interpretation_bundle_id": "interp-gst-122.5-4.4-v1",
+    "reference_representation": "month is January 2026 and taxation year is 2024",
+    "variable_mapping": {
+      "calendar month": "x.month",
+      "taxation year": "x.taxYear"
+    },
+    "domain": {},
+    "assumptions": [],
+    "adapter_id": "calaw-gst-status-adapter",
+    "adapter": {
+      "adapter_id": "calaw-gst-status-adapter",
+      "target_declaration": "CaLaw.Semantics.Bindings.GstFixed3004.evaluate",
+      "encode_declaration": "CaLaw.Semantics.Bindings.GstFixed3004.reference",
+      "preserves": [
+        "Whether a month and a taxation year are the ones subsection (4.4) fixes."
+      ],
+      "omits": [
+        "The amount under subsection (3.004).",
+        "A taxation year that is not a calendar year."
+      ],
+      "restriction": "The month and the taxation year are supplied.",
+      "binder": "x : CaLaw.Semantics.Bindings.GstFixed3004.Input",
+      "preserved_proposition": "CaLaw.Semantics.Bindings.GstFixed3004.evaluate x = CaLaw.Semantics.Bindings.GstFixed3004.reference x",
+      "proof_theorem": "CaLaw.Semantics.Bindings.GstFixed3004.correct"
+    },
+    "route": "B",
+    "dependencies": [],
+    "expected_scope": "Subsection 122.5(4.4): the single month and the taxation year for the subsection (3.004) payment. A further theorem shows the month is in the general schedule for that taxation year. The proof compares two statements of the same fixed values."
+  },
+  {
+    "protocol": "semantica-binding/1",
+    "semantic_id": "calaw-gst-122.5-4.1",
+    "project_id": "lean-canadian-law",
+    "project_revision": "calaw-semantics-v2",
+    "lean_module": "CaLaw.Semantics.Bindings",
+    "declaration": "CaLaw.Semantics.Bindings.GstFixed3001.evaluate",
+    "sources": [
+      {
+        "source_id": "laws-lois-xml:I-3.3:122.5(4.1)",
+        "revision": "855cdfc",
+        "language": "en",
+        "sha256": "f75ba994a20c4dc26302685acafdb348afdee17634737cf61f507a3e524e143a"
+      },
+      {
+        "source_id": "laws-lois-xml:I-3.3:122.5(4.1)",
+        "revision": "855cdfc",
+        "language": "fr",
+        "sha256": "f9f8eea6f347575cd5578fa41a3eba385e6893bda5a00d4168dfda8c6b4a6136"
+      },
+      {
+        "source_id": "laws-lois-xml:I-3.3:122.5(4)",
+        "revision": "855cdfc",
+        "language": "en",
+        "sha256": "e5dd7e6d076ad42db811fe52c4e39c111fc25b2e39603a6bd45cf9b87dd703d5"
+      },
+      {
+        "source_id": "laws-lois-xml:I-3.3:122.5(4)",
+        "revision": "855cdfc",
+        "language": "fr",
+        "sha256": "78a1f99aa51625562241d9046b5eed088559795cc6ba283520416590bdb517d9"
+      }
+    ],
+    "interpretation_bundle_id": "interp-gst-122.5-4.1-v1",
+    "reference_representation": "taxation year is 2018 and month is the designated month if it is earlier than May 2020, otherwise May 2020",
+    "variable_mapping": {
+      "month the Minister designated, if any": "x.designated",
+      "calendar month": "x.month",
+      "taxation year": "x.taxYear"
+    },
+    "domain": {},
+    "assumptions": [],
+    "adapter_id": "calaw-gst-status-adapter",
+    "adapter": {
+      "adapter_id": "calaw-gst-status-adapter",
+      "target_declaration": "CaLaw.Semantics.Bindings.GstFixed3001.evaluate",
+      "encode_declaration": "CaLaw.Semantics.Bindings.GstFixed3001.reference",
+      "preserves": [
+        "Whether a month and a taxation year are the ones subsection (4.1) fixes, taking account of an earlier designated month. The evaluator compares month counts and the reference compares year and month."
+      ],
+      "omits": [
+        "The amount under subsection (3.001).",
+        "Whether and how the Minister designated a month.",
+        "A taxation year that is not a calendar year."
+      ],
+      "restriction": "The months and the taxation year are supplied.",
+      "binder": "x : CaLaw.Semantics.Bindings.GstFixed3001.Input",
+      "preserved_proposition": "CaLaw.Semantics.Bindings.GstFixed3001.evaluate x = CaLaw.Semantics.Bindings.GstFixed3001.reference x",
+      "proof_theorem": "CaLaw.Semantics.Bindings.GstFixed3001.correct"
+    },
+    "route": "B",
+    "dependencies": [],
+    "expected_scope": "Subsection 122.5(4.1): May 2020 or an earlier designated month, for the 2018 taxation year. The designation itself is outside the proof."
+  },
+  {
+    "protocol": "semantica-binding/1",
+    "semantic_id": "calaw-gst-122.5-6.2",
+    "project_id": "lean-canadian-law",
+    "project_revision": "calaw-semantics-v2",
+    "lean_module": "CaLaw.Semantics.Bindings",
+    "declaration": "CaLaw.Semantics.Bindings.GstNonResidentIncome.evaluate",
+    "sources": [
+      {
+        "source_id": "laws-lois-xml:I-3.3:122.5(6.2)",
+        "revision": "855cdfc",
+        "language": "en",
+        "sha256": "5db726ef3b1205f2cce8797ced447a6abd7f7dcd2040b2b9e68f6541083137d3"
+      },
+      {
+        "source_id": "laws-lois-xml:I-3.3:122.5(6.2)",
+        "revision": "855cdfc",
+        "language": "fr",
+        "sha256": "34ad48d7982c17b2445be54cce232066694e9bd4c7dc9611f00f53ae83964b4a"
+      }
+    ],
+    "interpretation_bundle_id": "interp-gst-122.5-6.2-v1",
+    "reference_representation": "the as-if-resident income if non-resident at any time in the year; otherwise the income",
+    "variable_mapping": {
+      "non-resident at any time in the taxation year": "x.nonResidentAtAnyTime",
+      "income for the year": "x.income",
+      "income if resident in Canada throughout the year": "x.incomeAsIfResident"
+    },
+    "domain": {},
+    "assumptions": [],
+    "adapter_id": "calaw-gst-status-adapter",
+    "adapter": {
+      "adapter_id": "calaw-gst-status-adapter",
+      "target_declaration": "CaLaw.Semantics.Bindings.GstNonResidentIncome.evaluate",
+      "encode_declaration": "CaLaw.Semantics.Bindings.GstNonResidentIncome.reference",
+      "preserves": [
+        "Which of the two supplied amounts is the income for the purpose of section 122.5."
+      ],
+      "omits": [
+        "Computing either income.",
+        "Residence.",
+        "This binding only selects between two supplied amounts."
+      ],
+      "restriction": "The finding and the two amounts are supplied.",
+      "binder": "x : CaLaw.Semantics.Bindings.GstNonResidentIncome.Input",
+      "preserved_proposition": "CaLaw.Semantics.Bindings.GstNonResidentIncome.evaluate x = CaLaw.Semantics.Bindings.GstNonResidentIncome.reference x",
+      "proof_theorem": "CaLaw.Semantics.Bindings.GstNonResidentIncome.correct"
+    },
+    "route": "B",
+    "dependencies": [],
+    "expected_scope": "Subsection 122.5(6.2): the choice between two supplied income amounts. Computing them is outside the proof."
+  },
+  {
+    "protocol": "semantica-binding/1",
+    "semantic_id": "calaw-gst-122.5-7",
+    "project_id": "lean-canadian-law",
+    "project_revision": "calaw-semantics-v2",
+    "lean_module": "CaLaw.Semantics.Bindings",
+    "declaration": "CaLaw.Semantics.Bindings.GstBankruptIncome.evaluate",
+    "sources": [
+      {
+        "source_id": "laws-lois-xml:I-3.3:122.5(7)",
+        "revision": "855cdfc",
+        "language": "en",
+        "sha256": "8899ef32447075b3266d6ed00e982c179b8cf9befe9a8d17cae2ba605c2df8c8"
+      },
+      {
+        "source_id": "laws-lois-xml:I-3.3:122.5(7)",
+        "revision": "855cdfc",
+        "language": "fr",
+        "sha256": "d9908780593a2e038bcead375734bbdfb893d14f8d1c895fe5e2d37a87c74636"
+      }
+    ],
+    "interpretation_bundle_id": "interp-gst-122.5-7-v1",
+    "reference_representation": "income + income for the year from January 1 if the individual became bankrupt; otherwise income",
+    "variable_mapping": {
+      "became bankrupt in the taxation year": "x.becameBankrupt",
+      "income for the taxation year": "x.income",
+      "income for the taxation year that began on January 1": "x.incomeFromJanuary1"
+    },
+    "domain": {},
+    "assumptions": [],
+    "adapter_id": "calaw-gst-status-adapter",
+    "adapter": {
+      "adapter_id": "calaw-gst-status-adapter",
+      "target_declaration": "CaLaw.Semantics.Bindings.GstBankruptIncome.evaluate",
+      "encode_declaration": "CaLaw.Semantics.Bindings.GstBankruptIncome.reference",
+      "preserves": [
+        "The income for the purpose of section 122.5: the exact total of the two supplied incomes for a bankrupt individual, the supplied income otherwise."
+      ],
+      "omits": [
+        "Which taxation years a bankruptcy creates.",
+        "Computing either income.",
+        "A bankruptcy on January 1, where the two years would be the same year."
+      ],
+      "restriction": "The finding and the two amounts are supplied.",
+      "binder": "x : CaLaw.Semantics.Bindings.GstBankruptIncome.Input",
+      "preserved_proposition": "CaLaw.Semantics.Bindings.GstBankruptIncome.evaluate x = CaLaw.Semantics.Bindings.GstBankruptIncome.reference x",
+      "proof_theorem": "CaLaw.Semantics.Bindings.GstBankruptIncome.correct"
+    },
+    "route": "B",
+    "dependencies": [],
+    "expected_scope": "Subsection 122.5(7): the inclusion of the January 1 year's income for a bankrupt individual. Computing the incomes is outside the proof."
   }
 ]

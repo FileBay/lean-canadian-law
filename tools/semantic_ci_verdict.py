@@ -100,6 +100,15 @@ REQUIRED = {
     "calaw-gst-122.5-6b",
     "calaw-gst-122.5-6c",
     "calaw-gst-122.5-6.1",
+    "calaw-gst-122.5-1-cohab",
+    "calaw-gst-122.5-1-qr",
+    "calaw-gst-252-1-child",
+    "calaw-gst-122.5-4.2",
+    "calaw-gst-122.5-4.3",
+    "calaw-gst-122.5-4.4",
+    "calaw-gst-122.5-4.1",
+    "calaw-gst-122.5-6.2",
+    "calaw-gst-122.5-7",
 }
 
 
