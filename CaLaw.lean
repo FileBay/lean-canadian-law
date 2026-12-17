@@ -194,6 +194,7 @@ import CaLaw.Rules.AlternativeMeasuresA
 import CaLaw.Rules.EtaAdminRecordsInspections
 import CaLaw.Rules.EtaAdminPrivilegeConfidentiality
 import CaLaw.Rules.CcRemoteAttendanceA
+import CaLaw.Rules.CcRemoteAttendanceB
 import CaLaw.Rules.CcSummaryConvictionCommencement
 import CaLaw.Rules.CcSummaryConvictionInformationDefects
 import CaLaw.Rules.CcSummaryConvictionTrials
