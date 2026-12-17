@@ -1668,7 +1668,20 @@ Second-reading checks verify that every limb of an `"except that"`
 / `"Toutefois"` proviso preserves its governing `"if"` / `"si"` /
 `"unless"` trigger in full against both official texts.
 
-### 99. A counterfactual reading out one definition broadened to the whole subsection
+### 99. Statutory excess wording encoded as an unfloored subtraction
+
+A provision states that an amount is determined by the amount by which
+one quantity `"exceeds"` another (French `"l’excédent ... sur ..."`),
+but its formula is encoded as bare `Expr.sub`. That makes the statutory
+excess negative when the second quantity is larger, even where the
+provision adds the result to a credit total. Instance: Income Tax Act
+s. 127(9)(a.1) (`ITA-127-9-ITC-A1`) and s. 127(10.1)(b)
+(`ITA-127-10-1`), Finding #236, fixed in PR #241. Check: compare every
+`"amount by which ... exceeds"` / `"excédent ... sur"` formula with
+`Expr.excess` semantics and test inputs where the minuend is below the
+subtrahend, including the value's effect on any containing total.
+
+### 100. A counterfactual reading out one definition broadened to the whole subsection
 
 A rule's `statement` paraphrases a statutory counterfactual that reads
 a section without reference to a single named definition in a
@@ -1694,3 +1707,17 @@ definition-level granularity; the second reading must verify every
 `"without ..."` / `"compte non tenu de ..."` counterfactual in prose
 `statement` and `conditions` against both official English and French
 texts.
+=======
+### 99. Statutory excess wording encoded as an unfloored subtraction
+
+A provision states that an amount is determined by the amount by which
+one quantity `"exceeds"` another (French `"l’excédent ... sur ..."`),
+but its formula is encoded as bare `Expr.sub`. That makes the statutory
+excess negative when the second quantity is larger, even where the
+provision adds the result to a credit total. Instance: Income Tax Act
+s. 127(9)(a.1) (`ITA-127-9-ITC-A1`) and s. 127(10.1)(b)
+(`ITA-127-10-1`), Finding #236, fixed in PR #241. Check: compare every
+`"amount by which ... exceeds"` / `"excédent ... sur"` formula with
+`Expr.excess` semantics and test inputs where the minuend is below the
+subtrahend, including the value's effect on any containing total.
+>>>>>>> origin/main
