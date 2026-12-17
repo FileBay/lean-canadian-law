@@ -1531,6 +1531,22 @@
             "Provisions outside the closure (e.g., ss. 163(2), 251, 251.1, 257, 110.6–110.62, Income Tax Regulations)",
             "Versions after the pinned consolidation date"
           ]
+        },
+        {
+          "layer": "adversarial",
+          "who": "Layer 5 adversarial bilingual reviewer; independent Layer 6 adjudicator fallback, OpenAI Codex GPT-6 Luna (GPT-6.2 Sol unavailable)",
+          "date": "2026-12-16",
+          "sourceVersion": "Justice Canada laws-lois-xml commit 855cdfc65207a6906c414e09a77d7f93267c5356; Income Tax Act I-3.3 EN/FR, pit-date 2026-06-18, current-date 2026-10-29; repository source cbe820bfaf66c6c72da378eb8043cdff40a18610",
+          "scope": "All 62 rules screened against all 100 numbered error patterns; targeted quoted-evidence adjudication of two prior EN/FR escalations; not a fresh 496-field pass.",
+          "found": "ITA-56-4-1 s. 56(4.1)(c) actor and temporal divergence remains contestable on quoted evidence. ITA-74.5-6 s. 74.5(6)(b) any-property divergence not established by the excerpts; statement referent remains implicit/contestable. Mechanical checks clean except seven documented accounting flags.",
+          "artifact": "verifications/ita-anti-avoidance/openai-codex-gpt-6-luna-2026-12-16.json",
+          "notChecked": [
+            "Case law",
+            "CRA guidance and guidance divergence",
+            "Provisions outside the block closure",
+            "Versions after the pinned consolidation",
+            "Fresh eight-field verdict for every rule"
+          ]
         }
       ],
       "dependsOn": [
