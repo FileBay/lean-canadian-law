@@ -20244,7 +20244,7 @@
         "language": "fr"
       }
     ],
-    "interpretation_bundle_id": "interp-cc-683-3-costs-gate-v2",
+    "interpretation_bundle_id": "interp-cc-683-3-costs-gate-v3",
     "reference_representation": {
       "binder": "x : CaLaw.Semantics.CcAppealsIndictableProcedureMeaning.CC_683_3_COSTS.Findings",
       "proposition": "CaLaw.Semantics.CcAppealsIndictableProcedureMeaning.CC_683_3_COSTS.reference x",
@@ -20252,7 +20252,8 @@
       "relation": "iff"
     },
     "variable_mapping": {
-      "p1": "x.p1 = true"
+      "p1": "x.p1 = true",
+      "p2": "x.p2 = true"
     },
     "domain": {},
     "assumptions": [],
@@ -20261,7 +20262,7 @@
     "native_theorem": "CaLaw.Semantics.CcAppealsIndictableProcedureMeaning.CC_683_3_COSTS.correct",
     "route": "C",
     "dependencies": [],
-    "expected_scope": "Criminal Code 683(3) (CC-683-3-COSTS). Declared findings for prohibition before overrides. Test: p1."
+    "expected_scope": "Criminal Code 683(3) (CC-683-3-COSTS). Declared proceeding and statutory costs-override findings. Test: p1&p2."
   },
   {
     "protocol": "semantica-binding/1",

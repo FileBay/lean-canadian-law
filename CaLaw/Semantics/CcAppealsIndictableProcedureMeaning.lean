@@ -1109,21 +1109,23 @@ namespace CC_683_3_COSTS
 
 structure Findings where
   p1 : Bool -- the proceedings are the hearing and determination of an appeal to which s. 683(3) applies, or proceedings preliminary or incidental to that appeal
+  p2 : Bool -- the contrary costs authority in s. 839(3) does not apply to the appeal
 
 def lookup (x : Findings) (label : String) : Bool :=
   if label = "the proceedings are the hearing and determination of an appeal to which s. 683(3) applies, or proceedings preliminary or incidental to that appeal" then x.p1 else
+  if label = "the contrary costs authority in s. 839(3) does not apply to the appeal" then x.p2 else
   false
 
 def evaluate (x : Findings) : Bool :=
   if CaLaw.Rules.CcAppealsIndictableProcedure.rule_CC_683_3_COSTS.statement =
-      "Where s. 683(3) applies, a court of appeal may not award costs to the appellant or respondent on the hearing and determination of the appeal or in proceedings preliminary or incidental to it." then
+      "Where s. 683(3) applies, a court of appeal may not award costs to the appellant or respondent on the hearing and determination of the appeal or in proceedings preliminary or incidental to it. The prohibition does not apply to an appeal governed by the contrary costs authority in s. 839(3)." then
     match CaLaw.Rules.CcAppealsIndictableProcedure.rule_CC_683_3_COSTS.kind with
     | .prohibition => CaLaw.Rules.CcAppealsIndictableProcedure.rule_CC_683_3_COSTS.conditions.all (lookup x)
     | _ => false
   else false
 
 def reference (x : CaLaw.Semantics.CcAppealsIndictableProcedureMeaning.CC_683_3_COSTS.Findings) : Prop :=
-  (x.p1 = true)
+  (x.p1 = true) ∧ (x.p2 = true)
 
 theorem correct (x : CaLaw.Semantics.CcAppealsIndictableProcedureMeaning.CC_683_3_COSTS.Findings) :
     reference x ↔ CaLaw.Semantics.CcAppealsIndictableProcedureMeaning.CC_683_3_COSTS.evaluate x = true := by
