@@ -203,6 +203,7 @@ import CaLaw.Rules.ExtraordinaryRemediesEntry
 import CaLaw.Rules.ExtraordinaryRemediesReview
 import CaLaw.Rules.CcJuryIndictmentPreferral
 import CaLaw.Rules.CcJuryCountsParticulars
+import CaLaw.Rules.CcJuryJoinderBenchWarrants
 import CaLaw.Rules.CcMentalDisorderDefinitions
 import CaLaw.Rules.CcMentalDisorderAssessmentOrders
 import CaLaw.Rules.CcMentalDisorderReportPrivilege
