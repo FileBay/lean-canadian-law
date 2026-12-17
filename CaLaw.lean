@@ -215,4 +215,5 @@ import CaLaw.Rules.CcMentalDisorderHighRiskDualStatus
 import CaLaw.Rules.CcMentalDisorderAppeals
 import CaLaw.Rules.CcMentalDisorderDispositionReviews
 import CaLaw.Rules.CcMentalDisorderFitness
+import CaLaw.Rules.ParoleIneligibilityReviewHearing
 import CaLaw.Rules.CcConditionalSentenceConditions
