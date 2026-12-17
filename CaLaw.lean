@@ -108,6 +108,7 @@ import CaLaw.Rules.SentencingSurcharges
 import CaLaw.Rules.SentencingSurchargesProperties
 import CaLaw.Rules.SentencingFines
 import CaLaw.Rules.SentencingFinesProperties
+import CaLaw.Rules.RecognizancesDefaultEnforcement
 import CaLaw.Rules.AttendanceProcessA
 import CaLaw.Rules.AttendanceEvidence
 import CaLaw.Rules.AttendanceEvidenceB
