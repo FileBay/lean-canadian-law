@@ -3853,20 +3853,44 @@
     },
     {
       "act": "Criminal Code (C-46)",
-      "claimIssue": null,
-      "claimedOn": null,
-      "holder": null,
+      "claimIssue": 1477,
+      "claimedOn": "2026-12-17",
+      "holder": "richardsondx",
       "id": "cc-custody-sentence-calculation",
       "landedOn": null,
-      "notes": "Split from cc-sentencing-custody per Steward's decision on claim issue #1451. This partition retains #1451 and earlier sentencing split #975.",
+      "notes": "26 rules (2 application gates, 6 definition-kind rules, 12 duties, 3 penalties, 3 powers); 17 override edges (5 resolved inside this block, 12 external or subject-matter targets); 29 definition links; 55 prose conditions carried as Design Plan v2 debt; 3 finite-term typed formulas. Scope is complete for all 9 Body labels ss. 743–744; s. 743.4 is a repeal marker. Definition closure: 7 linked shared terms and 25 named gaps (32 entries); prospective NifProvs s. 743.2 alternate remains outside Body scope. Six local definition-kind records capture the Newfoundland penitentiary exception, youth-sentence transitions/deemings, and s. 743.6 principles. Blind second reading after fixes: 26/26 rules; final rule verdicts 24 sustained, 2 applied, 0 not-sustained; 260 fields 256 sustained, 4 applied, 0 not-sustained, tallied from verifications/cc-custody-sentence-calculation/blind-second-reading.json. Applied fields are the implicit service-duty bearer and prisoner-definition link for s. 743.3, plus the external offence-terms and CCRA-period details for s. 743.6(1.2). Comparator scan found 6 EN/FR warnings: the dollar-oriented detector does not match the literal 10-year cap wording. Accounting raised one T1 false positive: “subject to” in s. 743.1(5) is an ordinary factual relation, not an override. Both findings are retained in the scan outputs and adjudicated in the verification record. Boundary suite has 15 theorems and passes. Formula limits and proofs are in verifications/cc-custody-sentence-calculation/formula-properties.md. No CBCA or provincial Securities Act intersection identified. Source: Justice Canada laws-lois-xml 855cdfc65207a6906c414e09a77d7f93267c5356, Criminal Code EN/FR, point-in-time 2026-07-18; XML hashes recorded in source-packet.md. Statement hash: stmt-eaea42af, verify in docs/rules-blocks.json, from claim issue 1477.",
       "scope": "Part XXIII: ss. 743 to 744. Split from cc-sentencing-custody per Steward's decision on claim issue #1451.",
-      "status": "unclaimed",
+      "status": "done",
       "title": "Custody sentence calculation",
       "updated": "2026-12-17",
-      "verifications": [],
+      "verifications": [
+        {
+          "artifact": "verifications/cc-custody-sentence-calculation/blind-second-reading.json and verifications/cc-custody-sentence-calculation/blind-second-reading.md",
+          "date": "2026-12-17",
+          "layer": "second-reading",
+          "who": "blind independent second reader, OpenAI Codex gpt-6-luna; reviewer role recorded in artifact; no human sign-off",
+          "sourceVersion": "Justice Canada laws-lois-xml 855cdfc65207a6906c414e09a77d7f93267c5356; Criminal Code C-46 English and French; lims:pit-date 2026-07-18, lims:current-date 2026-07-21",
+          "scope": "26 of 26 rules, 260 of 260 fields (provision/section, kind, actor, statement, conditions, overrides, quote, defLinks, amounts, formula); packet-only blind review using full scoped EN/FR text and docs/rule-shape.md",
+          "found": "Final per-rule verdict tally: 24 sustained, 2 applied, 0 not-sustained. Final per-field tally derived from the verdict JSON: 256 sustained, 4 applied, 0 not-sustained. Two applied rules are CC-743.3 and CC-743.6-1.2; explanations are recorded per field in the artifact. An earlier blind read found two missing person definition links on CC-744-CONVEY and CC-744-DELIVER; both were added and the corrected rules were re-judged sustained.",
+          "notChecked": [
+            "Case law beyond the scoped text packet",
+            "External CCRA and YCJA/YOA regimes beyond named gaps",
+            "Versions after the pinned source date",
+            "Provincial correctional rules and institutional practice"
+          ]
+        }
+      ],
       "dependsOn": [
-        "pilot-cc"
-      ]
+        "pilot-cc",
+        "cc-appeals-supreme-court",
+        "cc-foundations-general",
+        "cc-assaults",
+        "cc-sentencing-procedure-commencement"
+      ],
+      "comparators": "run-with-findings",
+      "boundary": "suite-passing",
+      "properties": "limits-recorded",
+      "propertiesNote": "Lean proves the two recorded examples and that the finite-term formula never exceeds 10 years for every Amount input. The formula covers finite sentenceYears values only; statutory life sentences, calendar conversion, release-date arithmetic, and input constraints remain outside the formula. See verifications/cc-custody-sentence-calculation/formula-properties.md."
     },
     {
       "act": "Criminal Code (C-46)",
