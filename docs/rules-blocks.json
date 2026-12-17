@@ -3917,11 +3917,11 @@
       "verifications": [
         {
           "layer": "second-reading",
-          "who": "independent blind second reader; OpenAI Codex (gpt-6-luna), same family as drafter",
+          "who": "independent blind second reader; OpenAI Codex (gpt-6-luna), same family as drafter; requested gpt-6.2-sol unavailable",
           "date": "2026-12-17",
           "sourceVersion": "Justice Canada Criminal Code XML commit 855cdfc65207a6906c414e09a77d7f93267c5356; point-in-time 2026-07-18; bilingual EN/FR; EN SHA-256 acfbc183b0281f0e2817193a002a4a1893bb15abf8ebef5e761d3657b794e518; FR SHA-256 b55a7f16c667b5fbe3c6ba37d79570391e8e50f2bdde1f5c5dcf66c91831a679",
           "scope": "18 rules, 216 field entries across all records, full ss. 745.62–745.64 in English and French, and docs/rule-shape.md",
-          "found": "Initial: 5 sustained corrections and 1 flag not sustained (ID 18 rules, kind 1, statement 2, conditions 1); 0/18 rules passed every field due the ID convention. Five corrections applied; targeted re-judgment passed 216/216 fields with no new corrections. Later added conditions in s. 745.63(3), (4)(a)–(c), (6)(a)–(b) and (8) separately re-judged: 7/7 changed condition fields pass. Later bilingual statement clarifications in ss. 745.62(2) and 745.63(1)(d)–(e) passed targeted re-judgment with both quotes anchored; overall remains 216/216.",
+          "found": "Initial: 5 sustained corrections and 1 flag not sustained (ID 18 rules, kind 1, statement 2, conditions 1); 0/18 rules passed every field due the ID convention. Five corrections applied; targeted re-judgment passed 216/216 fields with no new corrections. Later added conditions in s. 745.63(3), (4)(a)–(c), (6)(a)–(b) and (8) separately re-judged: 7/7 changed condition fields pass. The requested gpt-6.2-sol model was unavailable, so a fresh same-family subagent read the blind packet. Later bilingual statement clarifications in ss. 745.62(2) and 745.63(1)(d)–(e) passed targeted re-judgment with both quotes anchored; overall remains 216/216.",
           "artifact": "verifications/cc-parole-ineligibility-review-hearing/blind-second-reading.md and .json",
           "notChecked": [
             "Case-specific judicial application of the review criteria",

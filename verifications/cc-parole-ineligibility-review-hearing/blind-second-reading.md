@@ -2,7 +2,7 @@
 
 ## Scope and method
 
-An isolated independent reader saw only the draft data, full English and French Criminal Code ss. 745.62–745.64, and `docs/rule-shape.md`. The reader reviewed 18 rules field by field (216 field entries).
+An isolated independent reader saw only the draft data, full English and French Criminal Code ss. 745.62–745.64, and `docs/rule-shape.md`. The requested `gpt-6.2-sol` model was unavailable (available overrides were `gpt-6-luna` and `gpt-5.6-luna`), so a fresh same-family `gpt-6-luna` subagent performed the reading. The reader reviewed 18 rules field by field (216 field entries).
 
 ## First pass and correction cycle
 
