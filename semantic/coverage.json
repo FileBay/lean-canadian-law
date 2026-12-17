@@ -2,7 +2,7 @@
   "schema": "calaw-semantic-coverage/2",
   "snapshot": "855cdfc65207a6906c414e09a77d7f93267c5356",
   "totals": {
-    "encoded": 8774,
+    "encoded": 8862,
     "verified": 281,
     "bindings": 283
   },
@@ -30,7 +30,7 @@
       "verified": 0
     },
     "Criminal Code (C-46)": {
-      "encoded": 2468,
+      "encoded": 2556,
       "verified": 165
     },
     "Employment Insurance Act (E-5.6)": {
@@ -111,6 +111,12 @@
     },
     {
       "act": "Criminal Code (C-46)",
+      "block": "cc-appeals-commission-operations",
+      "encoded": 22,
+      "verified": 0
+    },
+    {
+      "act": "Criminal Code (C-46)",
       "block": "cc-appeals-indictable-powers",
       "encoded": 48,
       "verified": 0
@@ -141,8 +147,20 @@
     },
     {
       "act": "Criminal Code (C-46)",
+      "block": "cc-arson-false-alarms",
+      "encoded": 21,
+      "verified": 0
+    },
+    {
+      "act": "Criminal Code (C-46)",
       "block": "cc-assaults",
       "encoded": 40,
+      "verified": 0
+    },
+    {
+      "act": "Criminal Code (C-46)",
+      "block": "cc-attendance-evidence-a",
+      "encoded": 11,
       "verified": 0
     },
     {
@@ -395,6 +413,12 @@
       "act": "Criminal Code (C-46)",
       "block": "cc-murder-manslaughter",
       "encoded": 39,
+      "verified": 0
+    },
+    {
+      "act": "Criminal Code (C-46)",
+      "block": "cc-parole-ineligibility-review-application",
+      "encoded": 34,
       "verified": 0
     },
     {

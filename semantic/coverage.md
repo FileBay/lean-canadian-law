@@ -1,6 +1,6 @@
 # Federal semantic coverage
 
-**281 of 8,774 encoded rules** have a proof at the stated scope across 283 verified bindings. Each block and rule ID counts once. Shared definitions in different modules count separately. Findings alone add no rule.
+**281 of 8,862 encoded rules** have a proof at the stated scope across 283 verified bindings. Each block and rule ID counts once. Shared definitions in different modules count separately. Findings alone add no rule.
 
 Some rules are encoded in **10 of 973 Acts** and **1 of 4,901 regulations**. Each instrument counts once across languages. Presence does not imply complete encoding. PCMLTFR blocks appear under the parent Act and include SOR/2002-184.
 
@@ -14,7 +14,7 @@ Some rules are encoded in **10 of 973 Acts** and **1 of 4,901 regulations**. Eac
 | Canada Labour Code (L-2) | 4 | 4 |
 | Canada Pension Plan (C-8) | 0 | 582 |
 | Canada Student Financial Assistance Act (S-22.7) | 0 | 161 |
-| Criminal Code (C-46) | 165 | 2468 |
+| Criminal Code (C-46) | 165 | 2556 |
 | Employment Insurance Act (E-5.6) | 22 | 693 |
 | Excise Tax Act (E-15) | 0 | 1599 |
 | Income Tax Act (I-3.3) | 42 | 1966 |
@@ -34,12 +34,15 @@ Some rules are encoded in **10 of 973 Acts** and **1 of 4,901 regulations**. Eac
 | cc-alternative-measures-b | 0 | 28 |
 | cc-animal-offences-orders | 0 | 55 |
 | cc-appeals-commission-establishment | 0 | 28 |
+| cc-appeals-commission-operations | 0 | 22 |
 | cc-appeals-indictable-powers | 0 | 48 |
 | cc-appeals-indictable-procedure | 0 | 52 |
 | cc-appeals-indictable-rights | 0 | 32 |
 | cc-appeals-miscarriages | 0 | 17 |
 | cc-appeals-supreme-court | 0 | 25 |
+| cc-arson-false-alarms | 0 | 21 |
 | cc-assaults | 0 | 40 |
+| cc-attendance-evidence-a | 0 | 11 |
 | cc-attendance-evidence-b | 0 | 11 |
 | cc-attendance-evidence-c | 0 | 15 |
 | cc-attendance-process-a | 0 | 22 |
@@ -82,6 +85,7 @@ Some rules are encoded in **10 of 973 Acts** and **1 of 4,901 regulations**. Eac
 | cc-mental-disorder-verdicts-boards | 0 | 26 |
 | cc-mischief-general | 0 | 44 |
 | cc-murder-manslaughter | 0 | 39 |
+| cc-parole-ineligibility-review-application | 0 | 34 |
 | cc-part-xi-protected-premises-recording | 0 | 23 |
 | cc-parties-defences | 22 | 22 |
 | cc-recognizances-default-enforcement | 0 | 23 |
