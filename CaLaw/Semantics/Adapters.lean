@@ -1,3 +1,9 @@
+import CaLaw.Semantics.HomicideCausationGates
+import CaLaw.Semantics.PartiesDefencesGates
+import CaLaw.Semantics.FoundationsGeneralGates
+import CaLaw.Semantics.ExtraterritorialJurisdictionGates
+import CaLaw.Semantics.OasPensionEligibilityAmountGates
+import CaLaw.Semantics.CanadaWorkersBenefitGates
 import CaLaw.Semantics.Amounts
 import CaLaw.Semantics.Conditions
 import CaLaw.Semantics.Tax
@@ -5,6 +11,7 @@ import CaLaw.Semantics.CwbAdvances
 import CaLaw.Semantics.CwbCoordination
 import CaLaw.Semantics.CwbFilingAndDeath
 import CaLaw.Semantics.Benefits
+import CaLaw.Semantics.OasAmounts
 import CaLaw.Semantics.Criminal
 import CaLaw.Semantics.PartiesDefences
 import CaLaw.Semantics.FoundationsGeneral
