@@ -85,7 +85,7 @@
   "freshness_inputs": {
     "source_sha256": "2a94a31fc395abc21f082579cf9182c6d90b8c213bce139f1702db902bbb27bd",
     "interpretation_sha256": "b46aa768e92d86841263fbf9fc831eea6f82ca0a55026c04aea42acdffd43e3f",
-    "declaration_fingerprint": "fca00b65b75acdd90e1aadc7617a013f5cc0f8a50ae3e9eb708f37fb4dbfc0af",
+    "declaration_fingerprint": "8d8c5bebe91547c8d1f548dde3bf443ada54553f7f60a4b8b452e9e88c3265c9",
     "toolchain": "leanprover/lean4:v4.23.0",
     "binding_sha256": "4b736b111331bab4000ddb97e48b19ba7f90959c73f6b3677b48776124f059ee"
   },
@@ -163,5 +163,5 @@
     "dependencies": [],
     "expected_scope": "The section 122.6 definition of cohabiting spouse or common-law partner: the spouse or partner, unless living apart because of a breakdown for at least 90 days. Who is a spouse or common-law partner and how the period is measured are outside the proof."
   },
-  "envelope_id": "d69c0e2ba033400703b827f5362768111abc29c1f3f7e28b29a917a06d7f466d"
+  "envelope_id": "a9cf268f728d9f30080d05a6843a69f096d9f720600ff3c821bf25ed79e5973c"
 }

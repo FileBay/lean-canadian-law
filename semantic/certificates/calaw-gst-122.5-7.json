@@ -85,7 +85,7 @@
   "freshness_inputs": {
     "source_sha256": "5c79ee5785f160cd5af17ec53cb709afbc498140534279541e8e516218f5bbb0",
     "interpretation_sha256": "d26d9f4e2ce099e0b7d541b994b148f3678765882621febb94d5751527f173ec",
-    "declaration_fingerprint": "fca00b65b75acdd90e1aadc7617a013f5cc0f8a50ae3e9eb708f37fb4dbfc0af",
+    "declaration_fingerprint": "8d8c5bebe91547c8d1f548dde3bf443ada54553f7f60a4b8b452e9e88c3265c9",
     "toolchain": "leanprover/lean4:v4.23.0",
     "binding_sha256": "5218b3682fdc18ca375797a3646fe593ac3830228ca259cc18ecd0787ccee842"
   },
@@ -162,5 +162,5 @@
     "dependencies": [],
     "expected_scope": "Subsection 122.5(7): the inclusion of the January 1 year's income for a bankrupt individual. Computing the incomes is outside the proof."
   },
-  "envelope_id": "f1244e8df889d7905dcbec3b4ef054e54e557d97be0271e9db03ea94741441c6"
+  "envelope_id": "f372dc45f616b34acb6bccd6bd28e72841c9a2919d8bf2fd442aac2f4c0da138"
 }

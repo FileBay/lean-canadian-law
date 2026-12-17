@@ -84,7 +84,7 @@
   "freshness_inputs": {
     "source_sha256": "f4ee00dfc0ea4f3d8e357d7ff624f10fa3fd24b0b8d00eba9a64d8b5244c2d6b",
     "interpretation_sha256": "3a11d842ae37fae8b244bc67bfee0864ea09aece46de7b0075cf2904ce59f24f",
-    "declaration_fingerprint": "fca00b65b75acdd90e1aadc7617a013f5cc0f8a50ae3e9eb708f37fb4dbfc0af",
+    "declaration_fingerprint": "8d8c5bebe91547c8d1f548dde3bf443ada54553f7f60a4b8b452e9e88c3265c9",
     "toolchain": "leanprover/lean4:v4.23.0",
     "binding_sha256": "1aa52bc0307cbd4871cedd4d7ecad75d47065aa89a5b233f7c9e57ef1ff7207e"
   },
@@ -148,5 +148,5 @@
     "dependencies": [],
     "expected_scope": "Criminal Code s. 222(3) (CC-222-3). Typed condition before overrides. Test: causesDeathOfHumanBeing & !homicideIsCulpable."
   },
-  "envelope_id": "32ada3288ed9d338ccee1cdb266c47b01a7a37a0ea205dfda29a3970c4606724"
+  "envelope_id": "c533ced1445d27f9574fc09a021e6db79f7639bf074bdc55f86931a413c890e5"
 }

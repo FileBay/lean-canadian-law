@@ -85,7 +85,7 @@
   "freshness_inputs": {
     "source_sha256": "cbd2672f2a41cdc6406c0b7a03870f0eb91866c535c894f8ef96299a152f7a84",
     "interpretation_sha256": "3d942528613aa883813bbc6a85c8b19f1d34406dc7ea7b54a841a054411ffa7a",
-    "declaration_fingerprint": "fca00b65b75acdd90e1aadc7617a013f5cc0f8a50ae3e9eb708f37fb4dbfc0af",
+    "declaration_fingerprint": "8d8c5bebe91547c8d1f548dde3bf443ada54553f7f60a4b8b452e9e88c3265c9",
     "toolchain": "leanprover/lean4:v4.23.0",
     "binding_sha256": "54ee3da66769268147fd4cc4bcd5966d3fedbf7202bee3f0fcf5efd342c1855b"
   },
@@ -160,5 +160,5 @@
     "dependencies": [],
     "expected_scope": "Subsection 122.5(6.2): the choice between two supplied income amounts. Computing them is outside the proof."
   },
-  "envelope_id": "8520036b997c8bd369d459f29956ad9a907bb4d9929f94f510435ca27dabf33c"
+  "envelope_id": "b4b33d10bfb7ddaa315a11838d9bd8e051e8e0fc1cda23e22c4ed14e6c2884b4"
 }

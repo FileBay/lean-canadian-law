@@ -84,7 +84,7 @@
   "freshness_inputs": {
     "source_sha256": "7b34d8c333ac6fc039fb585818f447605e3698fb94a0001dd1bc2c8da6aca162",
     "interpretation_sha256": "82c42b54f26587839980afe59958f850ce69a3d122b5644831da9ca067fdb001",
-    "declaration_fingerprint": "fca00b65b75acdd90e1aadc7617a013f5cc0f8a50ae3e9eb708f37fb4dbfc0af",
+    "declaration_fingerprint": "8d8c5bebe91547c8d1f548dde3bf443ada54553f7f60a4b8b452e9e88c3265c9",
     "toolchain": "leanprover/lean4:v4.23.0",
     "binding_sha256": "64e58ccc095ce9c60d4de5b37ba06c5fd0b6d869b3748352ea72df9e8b656718"
   },
@@ -154,5 +154,5 @@
     "dependencies": [],
     "expected_scope": "Income Tax Act s. 118.6(1) (CWB-D-QSTUD-1186). Declared-finding interpretation of the definition before overrides. Test: (qualifyingFullTime | specifiedAtLeast12Hours) & (!certificateRequested | certificateProvided) & occupationalConditionsMet & borderConditionsMet."
   },
-  "envelope_id": "5bbff7c5c4d71eaa8fa197a8baf8100f31dd0ff693ce077109ecf17ed2ccbcd0"
+  "envelope_id": "333265980934a2f58a21b7e7cb971bbf6c661634c7fc7543eff23f3d419fa165"
 }

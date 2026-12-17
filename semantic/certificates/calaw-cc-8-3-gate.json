@@ -84,7 +84,7 @@
   "freshness_inputs": {
     "source_sha256": "678a0ec18294ddd27f2a43e8085e5d03a2778be15922087a9a966a492c5cfe55",
     "interpretation_sha256": "e53e2b1fe18d622819509320c5eb948091b3302745be080319243d43317b2784",
-    "declaration_fingerprint": "fca00b65b75acdd90e1aadc7617a013f5cc0f8a50ae3e9eb708f37fb4dbfc0af",
+    "declaration_fingerprint": "8d8c5bebe91547c8d1f548dde3bf443ada54553f7f60a4b8b452e9e88c3265c9",
     "toolchain": "leanprover/lean4:v4.23.0",
     "binding_sha256": "8340013199c77d3a1ecded787a31b14da3c4b2bb2a63d87364768fc4ed460a56"
   },
@@ -154,5 +154,5 @@
     "dependencies": [],
     "expected_scope": "Criminal Code s. 8(3) (CC-8-3). Declared-finding interpretation of the permission before overrides. Test: federalProceeding & (justification | excuse | defence) & !altered & !inconsistent."
   },
-  "envelope_id": "baa19347e2889952f1e54c6efc810e9120ed0c4094084096032541f6e8eecfef"
+  "envelope_id": "083649a3e3ef8e40fbbb6bbcc8c9736cbe6739efaff4b89ddb1fb7f6d17cdd66"
 }

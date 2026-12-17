@@ -85,7 +85,7 @@
   "freshness_inputs": {
     "source_sha256": "79cd6c5ef42f5adfaa6a42f75ed2f736613b444124636a201a5c6d02d6a05e03",
     "interpretation_sha256": "7c15e4150ddcc36e9a584ac4240b4b170c93105c916e8c8adb34982d37d95e4b",
-    "declaration_fingerprint": "fca00b65b75acdd90e1aadc7617a013f5cc0f8a50ae3e9eb708f37fb4dbfc0af",
+    "declaration_fingerprint": "8d8c5bebe91547c8d1f548dde3bf443ada54553f7f60a4b8b452e9e88c3265c9",
     "toolchain": "leanprover/lean4:v4.23.0",
     "binding_sha256": "bcffb5036a4f6cfa44bfb718c29cc8088ad6a448ff779c4b5e7c0a5c20f3ce8b"
   },
@@ -167,5 +167,5 @@
     "dependencies": [],
     "expected_scope": "The five exclusions in subsection 122.5(2) and the exception inside paragraph (c). The findings, including the 90-day period, are outside the proof."
   },
-  "envelope_id": "fc547d1fe953e5647c563b2d1f8d55f7e998412037a414198f76c179ac2b8a77"
+  "envelope_id": "dd1b6993b6a1dbc8295d31f105d1273ebf8b067df1efcd793d7dfa2e345cee15"
 }
