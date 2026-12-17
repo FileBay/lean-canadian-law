@@ -190,6 +190,7 @@ import CaLaw.Rules.CcMentalDisorderAssessmentOrders
 import CaLaw.Rules.CcMentalDisorderReportPrivilege
 import CaLaw.Rules.CcMentalDisorderVerdictsBoards
 import CaLaw.Rules.CcMentalDisorderHearingRecords
+import CaLaw.Rules.CcMentalDisorderDispositionTerms
 import CaLaw.Rules.CcMentalDisorderInitialHearings
 import CaLaw.Rules.CcMentalDisorderStays
 import CaLaw.Rules.CcMentalDisorderPublicationOrders
