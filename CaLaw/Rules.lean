@@ -9106,6 +9106,87 @@ def SummaryConvictionInformationCond.eval (c : SummaryConvictionInformationCase)
       | .xviiiOne | .xx | .xxOne => c.notInconsistentWithPartXXVII
       | .xxiiPoint01 => true
 
+/-- The paragraph and, for domestic inability, subparagraph of s. 709(1)
+    under which this application was made. -/
+inductive CommissionApplicationGround where
+  | illnessDisability | otherSufficientCause | outsideCanada
+  deriving DecidableEq, Repr
+
+inductive CommissionProceeding where
+  | indictment | summaryConviction
+  deriving DecidableEq, Repr
+
+/-- Established facts about one proceeding, application, witness and taking
+    of evidence under Criminal Code ss. 709–713.1. -/
+structure CommissionEvidenceCase where
+  proceeding : Option CommissionProceeding := none
+  applicantIsParty : Bool := false
+  witnessUnlikelyToAttendTrial : Bool := false
+  /-- Unlikely attendance is due to physical disability arising out of illness. -/
+  unlikelyAttendanceDueToIllnessDisability : Bool := false
+  unlikelyAttendanceDueToOtherSufficientCause : Bool := false
+  witnessOutsideCanada : Bool := false
+  applicationGround : Option CommissionApplicationGround := none
+  registeredMedicalPractitionerEvidence : Bool := false
+  /-- The evidence was taken by a commissioner appointed under s. 710. -/
+  evidenceTakenUnderSection710 : Bool := false
+  /-- The evidence was taken by a commissioner appointed under s. 712. -/
+  evidenceTakenUnderSection712 : Bool := false
+  witnessWithin709DomesticBranch : Bool := false
+  /-- Inability due to death, illness-related physical disability, or other
+      good and sufficient cause has been proved by testimony or affidavit. -/
+  inabilityProvedByOralEvidenceOrAffidavit : Bool := false
+  /-- The transcript is signed by the commissioner by or before whom it purports
+      to have been taken. -/
+  signedByCommissionerNamedInTranscript : Bool := false
+  /-- The court is satisfied that the other party received reasonable notice of
+      the time for taking the evidence. -/
+  reasonableNoticeProvedToCourt : Bool := false
+  /-- The court is satisfied that the relevant accused or prosecutor, or their
+      counsel, had or might have had a full opportunity to cross-examine. -/
+  fullCrossExaminationOpportunityProvedToCourt : Bool := false
+  judgeAppointsCommissioner : Bool := false
+  failureOfPresenceOrRepresentationUnderOrder : Bool := false
+  evidenceOtherwiseConformsToOrder : Bool := false
+  evidenceOtherwiseConformsToPartXXII : Bool := false
+  processConformsToLocalLaw : Bool := false
+  /-- The taking process satisfies the fundamental-justice safeguard in s. 713.1. -/
+  processNotContraryToFundamentalJustice : Bool := false
+  deriving Repr
+
+inductive CommissionEvidenceCond where
+  | mayApply | domesticApplication | grantOnMedicalEvidence | domesticAdmission
+  | foreignApplication | foreignAdmission | provideForPresenceOrCounsel
+  | absenceSaving | foreignProcedureSaving
+  deriving DecidableEq, Repr
+
+def CommissionEvidenceCond.eval (c : CommissionEvidenceCase) :
+    CommissionEvidenceCond → Bool
+  | .mayApply =>
+      c.proceeding.isSome && c.applicantIsParty &&
+        ((c.witnessUnlikelyToAttendTrial &&
+          (c.unlikelyAttendanceDueToIllnessDisability ||
+            c.unlikelyAttendanceDueToOtherSufficientCause)) || c.witnessOutsideCanada)
+  | .domesticApplication =>
+      c.applicationGround == some .illnessDisability ||
+        c.applicationGround == some .otherSufficientCause
+  | .grantOnMedicalEvidence =>
+      c.applicationGround == some .illnessDisability && c.registeredMedicalPractitionerEvidence
+  | .domesticAdmission =>
+      c.witnessWithin709DomesticBranch && c.evidenceTakenUnderSection710 &&
+        c.inabilityProvedByOralEvidenceOrAffidavit &&
+        c.signedByCommissionerNamedInTranscript && c.reasonableNoticeProvedToCourt &&
+        c.fullCrossExaminationOpportunityProvedToCourt
+  | .foreignApplication => c.applicationGround == some .outsideCanada
+  | .foreignAdmission => c.evidenceTakenUnderSection712
+  | .provideForPresenceOrCounsel => c.judgeAppointsCommissioner
+  | .absenceSaving =>
+      c.failureOfPresenceOrRepresentationUnderOrder &&
+        c.evidenceOtherwiseConformsToOrder && c.evidenceOtherwiseConformsToPartXXII
+  | .foreignProcedureSaving =>
+      c.evidenceTakenUnderSection712 && c.processConformsToLocalLaw &&
+        c.processNotContraryToFundamentalJustice
+
 /-- One hand-encoded rule. `provision` is the designation of
     the provision encoded (for example `"25(3)"`); `sectionLabel` is
     its section label in the structural layer (for example
@@ -9248,6 +9329,7 @@ structure Rule where
   eiReviewCond : Option EiReviewCond := none
   extraordinaryRemedyCond : Option ExtraordinaryRemedyCond := none
   summaryConvictionInformationCond : Option SummaryConvictionInformationCond := none
+  commissionEvidenceCond : Option CommissionEvidenceCond := none
   ccBhtCond : Option CcBhtCond := none
   /-- Alternative sets of jointly required facts for Division IV applicability. -/
   importedSupplyCond : Option (List (List ImportedSupplyFact)) := none
