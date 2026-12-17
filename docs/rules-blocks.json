@@ -3589,19 +3589,334 @@
     },
     {
       "act": "Criminal Code (C-46)",
+      "claimIssue": 1404,
+      "claimedOn": "2026-12-16",
+      "holder": "richardsondx",
+      "id": "cc-mental-disorder-definitions",
+      "landedOn": null,
+      "notes": "15 rules covering the one operative s. 672.1 Body record, 13 paired lexical definitions plus the English-only prescribed definition and an interpretive rule in subsection (2). One external deeming edge, 29 definition links, 17 prose conditions, one combination theorem and seven Lean golden checks. Exact English and French citation and lawful-deputy wording are preserved with the separate s. 2 scope and a reserve for unresolved difference-dependent cases. Pinned wording applies beginning 2014-07-11. Accounting reports 3 lexical/scope flags, all adjudicated in the author response. Separate blind same-family Steward review, 100/105 fields initially passed, five sustained/applied corrections, 105/105 final and all 15 rules passed. Evidence in verifications/cc-mental-disorder-definitions/. Remaining 16 children are separately registered unclaimed pursuant to the ruling on #1404. Statement hash: stmt-1ef89170, from retained split claim #1404.",
+      "scope": "Part XX.1, s. 672.1 only (definitions and interpretation). Split approved by Steward on claim issue #1404",
+      "status": "done",
+      "title": "Part XX.1: definitions and interpretation",
+      "updated": "2026-12-16",
+      "verifications": [
+        {
+          "layer": "second-reading",
+          "who": "Separate blind Steward reviewer, OpenAI Codex GPT-6 family, same family as drafter",
+          "date": "2026-12-16",
+          "sourceVersion": "855cdfc65207a6906c414e09a77d7f93267c5356",
+          "scope": "15 rules across 105 statutory fields, bilingual C-46 s. 672.1 operative Body, point-in-time 2026-07-18",
+          "found": "100/105 initial fields passed. Five fields sustained, corrected and reread. Final 105/105 and all 15 rules pass, including sealed pre-draft cases and accounting adjudication.",
+          "artifact": "verifications/cc-mental-disorder-definitions/steward-second-reading-final.md",
+          "artifactSha256": "f4a4603fba051596f015ea4d56b21ff67d9b67b22c779bd487bb86d21f7490e8",
+          "notChecked": [
+            "Case law or jurisdictional practice",
+            "Consolidations after the pinned source",
+            "Individual appointments, medical qualifications, hospital designations, diagnoses or federal prosecution facts",
+            "Cases turning on the precise effect of the French deputy wording or scope of the subsection 672.86(1) citation",
+            "Later Part XX.1 children beyond the linked dependency context"
+          ],
+          "statementHash": "stmt-1ef89170",
+          "clearsJudgementQueue": false
+        }
+      ],
+      "dependsOn": [
+        "pilot-cc",
+        "cc-foundations-general",
+        "cc-appeals-supreme-court"
+      ],
+      "date": "2026-12-16",
+      "sourceVersion": "Justice Canada laws-lois-xml 855cdfc65207a6906c414e09a77d7f93267c5356, C-46 EN/FR, point-in-time 2026-07-18, XML current-date 2026-07-21",
+      "comparators": "not-applicable",
+      "boundary": "not-applicable",
+      "properties": "not-applicable"
+    },
+    {
+      "act": "Criminal Code (C-46)",
       "claimIssue": null,
       "claimedOn": null,
       "holder": null,
-      "id": "cc-mental-disorder",
+      "id": "cc-mental-disorder-assessment-orders",
       "landedOn": null,
-      "notes": "Criminal Code phase. Sub-block of the split of cc-procedure-sentencing approved on claim issue #975.",
-      "scope": "Part XX.1, ss. 672.1 to 672.95 (mental disorder). Split from cc-procedure-sentencing per Steward's decision on claim issue #975",
+      "notes": "Unclaimed remainder child. Split approved by Steward on retained parent claim #1404 (preceding procedure and sentencing split #975).",
+      "scope": "Part XX.1, ss. 672.11 to 672.191, including 672.121 and 672.191. Split approved by Steward on claim issue #1404",
       "status": "unclaimed",
-      "title": "Mental disorder",
-      "updated": "2026-12-13",
+      "title": "Assessment orders",
+      "updated": "2026-12-16",
       "verifications": [],
       "dependsOn": [
-        "pilot-cc"
+        "pilot-cc",
+        "cc-mental-disorder-definitions"
+      ]
+    },
+    {
+      "act": "Criminal Code (C-46)",
+      "claimIssue": null,
+      "claimedOn": null,
+      "holder": null,
+      "id": "cc-mental-disorder-report-privilege",
+      "landedOn": null,
+      "notes": "Unclaimed remainder child. Split approved by Steward on retained parent claim #1404 (preceding procedure and sentencing split #975).",
+      "scope": "Part XX.1, ss. 672.2 to 672.21. Split approved by Steward on claim issue #1404",
+      "status": "unclaimed",
+      "title": "Assessment reports and protected statements",
+      "updated": "2026-12-16",
+      "verifications": [],
+      "dependsOn": [
+        "pilot-cc",
+        "cc-mental-disorder-definitions"
+      ]
+    },
+    {
+      "act": "Criminal Code (C-46)",
+      "claimIssue": null,
+      "claimedOn": null,
+      "holder": null,
+      "id": "cc-mental-disorder-fitness",
+      "landedOn": null,
+      "notes": "Unclaimed remainder child. Split approved by Steward on retained parent claim #1404 (preceding procedure and sentencing split #975).",
+      "scope": "Part XX.1, ss. 672.22 to 672.33. Split approved by Steward on claim issue #1404",
+      "status": "unclaimed",
+      "title": "Fitness to stand trial",
+      "updated": "2026-12-16",
+      "verifications": [],
+      "dependsOn": [
+        "pilot-cc",
+        "cc-mental-disorder-definitions"
+      ]
+    },
+    {
+      "act": "Criminal Code (C-46)",
+      "claimIssue": null,
+      "claimedOn": null,
+      "holder": null,
+      "id": "cc-mental-disorder-verdicts-boards",
+      "landedOn": null,
+      "notes": "Unclaimed remainder child. Split approved by Steward on retained parent claim #1404 (preceding procedure and sentencing split #975).",
+      "scope": "Part XX.1, ss. 672.34 to 672.44. Split approved by Steward on claim issue #1404",
+      "status": "unclaimed",
+      "title": "Verdicts and Review Boards",
+      "updated": "2026-12-16",
+      "verifications": [],
+      "dependsOn": [
+        "pilot-cc",
+        "cc-mental-disorder-definitions"
+      ]
+    },
+    {
+      "act": "Criminal Code (C-46)",
+      "claimIssue": null,
+      "claimedOn": null,
+      "holder": null,
+      "id": "cc-mental-disorder-initial-hearings",
+      "landedOn": null,
+      "notes": "Unclaimed remainder child. Split approved by Steward on retained parent claim #1404 (preceding procedure and sentencing split #975).",
+      "scope": "Part XX.1, ss. 672.45 to 672.49. Split approved by Steward on claim issue #1404",
+      "status": "unclaimed",
+      "title": "Initial disposition hearings",
+      "updated": "2026-12-16",
+      "verifications": [],
+      "dependsOn": [
+        "pilot-cc",
+        "cc-mental-disorder-definitions"
+      ]
+    },
+    {
+      "act": "Criminal Code (C-46)",
+      "claimIssue": null,
+      "claimedOn": null,
+      "holder": null,
+      "id": "cc-mental-disorder-hearing-procedure",
+      "landedOn": null,
+      "notes": "Unclaimed remainder child. Split approved by Steward on retained parent claim #1404 (preceding procedure and sentencing split #975). Recheck sizing on this single dense section before drafting.",
+      "scope": "Part XX.1, s. 672.5 only. Split approved by Steward on claim issue #1404",
+      "status": "unclaimed",
+      "title": "Disposition hearing procedure",
+      "updated": "2026-12-16",
+      "verifications": [],
+      "dependsOn": [
+        "pilot-cc",
+        "cc-mental-disorder-definitions"
+      ]
+    },
+    {
+      "act": "Criminal Code (C-46)",
+      "claimIssue": null,
+      "claimedOn": null,
+      "holder": null,
+      "id": "cc-mental-disorder-publication-orders",
+      "landedOn": null,
+      "notes": "Unclaimed remainder child. Split approved by Steward on retained parent claim #1404 (preceding procedure and sentencing split #975). Check commencement and earlier-order application of s. 672.5011 under S.C. 2026, c. 19, ss. 53, 110 and 205(1).",
+      "scope": "Part XX.1, ss. 672.501 and 672.5011. Split approved by Steward on claim issue #1404",
+      "status": "unclaimed",
+      "title": "Publication orders",
+      "updated": "2026-12-16",
+      "verifications": [],
+      "dependsOn": [
+        "pilot-cc",
+        "cc-mental-disorder-definitions"
+      ]
+    },
+    {
+      "act": "Criminal Code (C-46)",
+      "claimIssue": null,
+      "claimedOn": null,
+      "holder": null,
+      "id": "cc-mental-disorder-hearing-records",
+      "landedOn": null,
+      "notes": "Unclaimed remainder child. Split approved by Steward on retained parent claim #1404 (preceding procedure and sentencing split #975).",
+      "scope": "Part XX.1, ss. 672.51 to 672.53. Split approved by Steward on claim issue #1404",
+      "status": "unclaimed",
+      "title": "Disposition hearing records",
+      "updated": "2026-12-16",
+      "verifications": [],
+      "dependsOn": [
+        "pilot-cc",
+        "cc-mental-disorder-definitions"
+      ]
+    },
+    {
+      "act": "Criminal Code (C-46)",
+      "claimIssue": null,
+      "claimedOn": null,
+      "holder": null,
+      "id": "cc-mental-disorder-disposition-terms",
+      "landedOn": null,
+      "notes": "Unclaimed remainder child. Split approved by Steward on retained parent claim #1404 (preceding procedure and sentencing split #975).",
+      "scope": "Part XX.1, ss. 672.54 to 672.57, including 672.5401, 672.541 and 672.542. Split approved by Steward on claim issue #1404",
+      "status": "unclaimed",
+      "title": "Disposition terms",
+      "updated": "2026-12-16",
+      "verifications": [],
+      "dependsOn": [
+        "pilot-cc",
+        "cc-mental-disorder-definitions"
+      ]
+    },
+    {
+      "act": "Criminal Code (C-46)",
+      "claimIssue": null,
+      "claimedOn": null,
+      "holder": null,
+      "id": "cc-mental-disorder-treatment-orders",
+      "landedOn": null,
+      "notes": "Unclaimed remainder child. Split approved by Steward on retained parent claim #1404 (preceding procedure and sentencing split #975).",
+      "scope": "Part XX.1, ss. 672.58 to 672.63. Split approved by Steward on claim issue #1404",
+      "status": "unclaimed",
+      "title": "Treatment orders",
+      "updated": "2026-12-16",
+      "verifications": [],
+      "dependsOn": [
+        "pilot-cc",
+        "cc-mental-disorder-definitions"
+      ]
+    },
+    {
+      "act": "Criminal Code (C-46)",
+      "claimIssue": null,
+      "claimedOn": null,
+      "holder": null,
+      "id": "cc-mental-disorder-high-risk-dual-status",
+      "landedOn": null,
+      "notes": "Unclaimed remainder child. Split approved by Steward on retained parent claim #1404 (preceding procedure and sentencing split #975). The combined no-section entry for ss. 672.65 and 672.66 is source metadata only.",
+      "scope": "Part XX.1, ss. 672.64 to 672.71. Split approved by Steward on claim issue #1404",
+      "status": "unclaimed",
+      "title": "High-risk accused and dual status offenders",
+      "updated": "2026-12-16",
+      "verifications": [],
+      "dependsOn": [
+        "pilot-cc",
+        "cc-mental-disorder-definitions"
+      ]
+    },
+    {
+      "act": "Criminal Code (C-46)",
+      "claimIssue": null,
+      "claimedOn": null,
+      "holder": null,
+      "id": "cc-mental-disorder-appeals",
+      "landedOn": null,
+      "notes": "Unclaimed remainder child. Split approved by Steward on retained parent claim #1404 (preceding procedure and sentencing split #975). Sections 672.79 and 672.8 are repeal notices with no operative rule.",
+      "scope": "Part XX.1, ss. 672.72 to 672.8. Split approved by Steward on claim issue #1404",
+      "status": "unclaimed",
+      "title": "Mental disorder appeals",
+      "updated": "2026-12-16",
+      "verifications": [],
+      "dependsOn": [
+        "pilot-cc",
+        "cc-mental-disorder-definitions"
+      ]
+    },
+    {
+      "act": "Criminal Code (C-46)",
+      "claimIssue": null,
+      "claimedOn": null,
+      "holder": null,
+      "id": "cc-mental-disorder-disposition-reviews",
+      "landedOn": null,
+      "notes": "Unclaimed remainder child. Split approved by Steward on retained parent claim #1404 (preceding procedure and sentencing split #975).",
+      "scope": "Part XX.1, ss. 672.81 to 672.85. Split approved by Steward on claim issue #1404",
+      "status": "unclaimed",
+      "title": "Disposition reviews",
+      "updated": "2026-12-16",
+      "verifications": [],
+      "dependsOn": [
+        "pilot-cc",
+        "cc-mental-disorder-definitions"
+      ]
+    },
+    {
+      "act": "Criminal Code (C-46)",
+      "claimIssue": null,
+      "claimedOn": null,
+      "holder": null,
+      "id": "cc-mental-disorder-stays",
+      "landedOn": null,
+      "notes": "Unclaimed remainder child. Split approved by Steward on retained parent claim #1404 (preceding procedure and sentencing split #975).",
+      "scope": "Part XX.1, ss. 672.851 and 672.852. Split approved by Steward on claim issue #1404",
+      "status": "unclaimed",
+      "title": "Stays of proceedings",
+      "updated": "2026-12-16",
+      "verifications": [],
+      "dependsOn": [
+        "pilot-cc",
+        "cc-mental-disorder-definitions"
+      ]
+    },
+    {
+      "act": "Criminal Code (C-46)",
+      "claimIssue": null,
+      "claimedOn": null,
+      "holder": null,
+      "id": "cc-mental-disorder-interprovincial-transfers",
+      "landedOn": null,
+      "notes": "Unclaimed remainder child. Split approved by Steward on retained parent claim #1404 (preceding procedure and sentencing split #975). Account for the bilingual reference substitution in s. 672.1(2).",
+      "scope": "Part XX.1, ss. 672.86 to 672.89. Split approved by Steward on claim issue #1404",
+      "status": "unclaimed",
+      "title": "Interprovincial transfers",
+      "updated": "2026-12-16",
+      "verifications": [],
+      "dependsOn": [
+        "pilot-cc",
+        "cc-mental-disorder-definitions"
+      ]
+    },
+    {
+      "act": "Criminal Code (C-46)",
+      "claimIssue": null,
+      "claimedOn": null,
+      "holder": null,
+      "id": "cc-mental-disorder-enforcement",
+      "landedOn": null,
+      "notes": "Unclaimed remainder child. Split approved by Steward on retained parent claim #1404 (preceding procedure and sentencing split #975).",
+      "scope": "Part XX.1, ss. 672.9 to 672.95. Split approved by Steward on claim issue #1404",
+      "status": "unclaimed",
+      "title": "Enforcement and regulations",
+      "updated": "2026-12-16",
+      "verifications": [],
+      "dependsOn": [
+        "pilot-cc",
+        "cc-mental-disorder-definitions"
       ]
     },
     {
