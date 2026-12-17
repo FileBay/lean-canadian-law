@@ -5500,6 +5500,21 @@
             "Later source versions after the pinned consolidation date",
             "Earlier definition target source files were not inspected by the blind reader; the declared IDs and imports were reviewed from draft metadata"
           ]
+        },
+        {
+          "layer": "second-reading",
+          "who": "independent lawyer agent: OpenAI Codex, gpt-6-luna",
+          "date": "2026-12-17",
+          "sourceVersion": "Justice Canada Criminal Code (C-46), EN/FR XML snapshot 855cdfc65207a6906c414e09a77d7f93267c5356, point-in-time 2026-07-18; EN SHA-256 acfbc183b0281f0e2817193a002a4a1893bb15abf8ebef5e761d3657b794e518; FR SHA-256 b55a7f16c667b5fbe3c6ba37d79570391e8e50f2bdde1f5c5dcf66c91831a679",
+          "scope": "22 of 22 rules; all eight fields (kind, actor, statement, conditions, amounts, formula, overrides, defLinks), bilingual EN/FR; 176 field verdicts",
+          "found": "175 ok, 1 contestable, 0 wrong or missing. CC-699-1 statement records an unresolved difference: EN separately lists “an appeal court”; FR does not separately list that category. Eight definition-closure gaps are named. No amendments to rules.",
+          "artifact": "verifications/cc-attendance-process-a/openai-codex-2026-12-17.json; verifications/cc-attendance-process-a/openai-codex-2026-12-17.md",
+          "notChecked": [
+            "case law",
+            "guidance divergence",
+            "provisions outside the closure",
+            "versions after the pinned date"
+          ]
         }
       ],
       "dependsOn": [
