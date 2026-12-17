@@ -84,7 +84,7 @@
   "freshness_inputs": {
     "source_sha256": "001bcc71dc72e8e31f2c49bb552ecb2bd520553645624efe441350558202b6fe",
     "interpretation_sha256": "c683fa9b29c2284fbd4bdf75a986423753ea8aba937e9a7e5171417708b62756",
-    "declaration_fingerprint": "fcf342574f98a90392a715777bc5b7cb695cca1bd5b411a790599a4b5e3d75dc",
+    "declaration_fingerprint": "ed97ef4e049921b253bd4f21959d686725df1b43a558c0d67e62a3fb415a52d5",
     "toolchain": "leanprover/lean4:v4.23.0",
     "binding_sha256": "1cef6ac4d783db8f7390e01f94f635acc2a5c39e5fe73019a21b43e3a64fbfae"
   },
@@ -148,5 +148,5 @@
     "dependencies": [],
     "expected_scope": "Criminal Code 278.18(1) (CC-278.18-1). Declared findings for prohibition before overrides. Test: applicationOrProtectedEvidence&dissemination."
   },
-  "envelope_id": "7a0b7af65113175739dd0132f9e5bc8f30f698bddba17ab893328163fe5e42c6"
+  "envelope_id": "cb5db2e8758306af8bd1dc9b918d66d71f0eba873adf101cec19335847a7ff01"
 }

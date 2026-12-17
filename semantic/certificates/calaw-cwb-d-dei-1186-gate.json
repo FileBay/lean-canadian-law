@@ -84,7 +84,7 @@
   "freshness_inputs": {
     "source_sha256": "7b34d8c333ac6fc039fb585818f447605e3698fb94a0001dd1bc2c8da6aca162",
     "interpretation_sha256": "b0547875e0943417753fc6ae8172ba58f6312c0f7d41a0dd14a1090df9de5d45",
-    "declaration_fingerprint": "fcf342574f98a90392a715777bc5b7cb695cca1bd5b411a790599a4b5e3d75dc",
+    "declaration_fingerprint": "ed97ef4e049921b253bd4f21959d686725df1b43a558c0d67e62a3fb415a52d5",
     "toolchain": "leanprover/lean4:v4.23.0",
     "binding_sha256": "f96c181b22a161d6b3c5f30cff18219c1d934228d1efdf9cf001211b997ed922"
   },
@@ -153,5 +153,5 @@
     "dependencies": [],
     "expected_scope": "Income Tax Act s. 118.6(1) (CWB-D-DEI-1186). Declared-finding interpretation of the definition before overrides. Test: (canadian & (designated | certified)) | foreignUniversityDegreeCourseThreeWeeks | qualifyingUSCommuterCollege."
   },
-  "envelope_id": "8858827b10321aaa5fec2ff6b3c6b5db694874d4b9a5931e894870746e5d4250"
+  "envelope_id": "747fb3cf2e7acbbb4645402856e5f39c0a2cb849098f95e9e197f0e25ed08381"
 }

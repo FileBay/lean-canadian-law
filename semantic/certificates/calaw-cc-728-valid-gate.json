@@ -84,7 +84,7 @@
   "freshness_inputs": {
     "source_sha256": "41d1e892db571e4f4bacceec8e07f1273f11e377000dd4e5be89772590fe5b8b",
     "interpretation_sha256": "70a5b01f9921dcb6ac0148eeab2ad8bf1ca27ee1d7f60593631e5a6965e95159",
-    "declaration_fingerprint": "fcf342574f98a90392a715777bc5b7cb695cca1bd5b411a790599a4b5e3d75dc",
+    "declaration_fingerprint": "ed97ef4e049921b253bd4f21959d686725df1b43a558c0d67e62a3fb415a52d5",
     "toolchain": "leanprover/lean4:v4.23.0",
     "binding_sha256": "5de515390b392304ff808832be950d73aa90dad371021644f6000f2a481bd238"
   },
@@ -148,5 +148,5 @@
     "dependencies": [],
     "expected_scope": "Criminal Code 728 (CC-728-VALID). Declared findings for definition before overrides. Test: p1&p2."
   },
-  "envelope_id": "f6e070a51449ef4a3cadf0d4a6393537c8f3c52bd98351901630611f24495a82"
+  "envelope_id": "5074c0c8c7092107ec6aa6cbcd0d3f40042c38bfad4ce2c2406749e2213efcc6"
 }

@@ -84,7 +84,7 @@
   "freshness_inputs": {
     "source_sha256": "d750594323c1ce6a20d80f761c3122b0f1e35f6ae48eb5e7994b44b9788fe2f1",
     "interpretation_sha256": "224810e1da40cc7d781ebbbb6947aaed554e70886e344d6b3beb29226341164c",
-    "declaration_fingerprint": "fcf342574f98a90392a715777bc5b7cb695cca1bd5b411a790599a4b5e3d75dc",
+    "declaration_fingerprint": "ed97ef4e049921b253bd4f21959d686725df1b43a558c0d67e62a3fb415a52d5",
     "toolchain": "leanprover/lean4:v4.23.0",
     "binding_sha256": "cfe1dc48384265f05ddd33376a2d151d819fae38cb53c7b9b900b0958a8f441f"
   },
@@ -154,5 +154,5 @@
     "dependencies": [],
     "expected_scope": "Criminal Code 231(4) (CC-231-4). Typed condition before overrides. Test: isMurder&((victimIsPeaceOrPublicPeaceOfficer|victimIsPrisonOfficerOrPermanentEmployee)&victimActingInCourseOfDuties|victimWorkingInPrisonWithAuthorityPermission&victimActingInCourseOfPrisonWork)."
   },
-  "envelope_id": "38ed53800162b14174d56a8c7ce20f4ca430008b296b45015eca1e9603132e16"
+  "envelope_id": "7527b437bca7057d590b9e00f40b8823cb1d0c02d8c18b43bd93118da0cd9d8a"
 }

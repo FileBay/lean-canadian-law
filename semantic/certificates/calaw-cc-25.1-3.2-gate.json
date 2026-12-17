@@ -84,7 +84,7 @@
   "freshness_inputs": {
     "source_sha256": "eaa83b25edeb8bb2c0eab923171622c2a680272aaf8c37d2d031c45c91414213",
     "interpretation_sha256": "37bceaf0bb7d02d0dcfa9b6f5859c43e476a82a404966cacb4b1e1ed247d6e72",
-    "declaration_fingerprint": "fcf342574f98a90392a715777bc5b7cb695cca1bd5b411a790599a4b5e3d75dc",
+    "declaration_fingerprint": "ed97ef4e049921b253bd4f21959d686725df1b43a558c0d67e62a3fb415a52d5",
     "toolchain": "leanprover/lean4:v4.23.0",
     "binding_sha256": "490014af88dae73c79d937524bfd37d9dd902fc0f0d175683094c99bebadb9ae"
   },
@@ -149,5 +149,5 @@
     "dependencies": [],
     "expected_scope": "Criminal Code 25.1(3.2) (CC-25.1-3.2). Declared findings for power before overrides. Test: (federalCabinet|provincialCabinet)&designatedPersonOrBody."
   },
-  "envelope_id": "3c68703ea9b5e165be33ee037ead4bdc1fed4e0d2162bc1a4c7430ca1e0082b3"
+  "envelope_id": "23bcc1d7151c679c429af7e2bd43275e6e5b2d42859e9b9c09b20e87641c2f42"
 }

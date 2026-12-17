@@ -84,7 +84,7 @@
   "freshness_inputs": {
     "source_sha256": "2a906db053dcd4d0bfd2abc0f97290bdaef74bc232ea15b7112c0f970f10da16",
     "interpretation_sha256": "febbf0b326cbda00b9c0869633b30a4748b8243b25a520011db946c012d7f5a8",
-    "declaration_fingerprint": "fcf342574f98a90392a715777bc5b7cb695cca1bd5b411a790599a4b5e3d75dc",
+    "declaration_fingerprint": "ed97ef4e049921b253bd4f21959d686725df1b43a558c0d67e62a3fb415a52d5",
     "toolchain": "leanprover/lean4:v4.23.0",
     "binding_sha256": "6ea4a0f2be30880ddab7b4b62950aa83943ea9a1275b1d4b79ba10070e998e57"
   },
@@ -148,5 +148,5 @@
     "dependencies": [],
     "expected_scope": "Criminal Code 231(6.2) (CC-231-6.2). Typed condition before overrides. Test: isMurder&whileCommittingOrAttemptingS423_1Intimidation."
   },
-  "envelope_id": "ca79fbe99fed49d04db03bda37d88ab21658e877a67fbf8a66d0a3bfe7ba72bb"
+  "envelope_id": "d81b6da27e417d3caad4569566d4061af11acc2b387236b74b38ed50bd7513e8"
 }

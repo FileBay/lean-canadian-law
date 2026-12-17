@@ -9,6 +9,11 @@ from tools.semantic_coverage import inventory
 # This batch is fixed. Future rule contributions can add new blocks before
 # their Meaning proofs are ready, without relaxing coverage of this batch.
 BATCH = {
+    "cc-conditional-sentence-conditions",
+    "cc-appeals-commission-operations",
+    "cc-arson-false-alarms",
+    "cc-attendance-evidence-a",
+    "cc-parole-ineligibility-review-application",
     "cc-alternative-measures-a",
     "cc-alternative-measures-b",
     "cc-animal-offences-orders",
