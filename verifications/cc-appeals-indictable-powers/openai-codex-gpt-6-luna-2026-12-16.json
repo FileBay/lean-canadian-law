@@ -59,7 +59,7 @@
         },
         "statement": {
           "verdict": "wrong",
-          "reason": "The appended reviewer note says the English-only phrase 'but for the error in law' is the narrower meaning 'both texts share'. French s. 686(4)(b)(ii) says 'l’infraction dont, à son avis, l’accusé aurait dû être déclaré coupable' and contains no equivalent qualifier; the two texts do not state that limit in common. The divergence itself and the English-specific narrower common reading are defensible under the shared-meaning approach; the appended explanatory note is nevertheless reviewer commentary inside the operative statement (error pattern 95), especially because the condition already records the language difference."
+          "reason": "The statement contains the operative English s. 686(4)(b)(ii) rule and then adds a reviewer note comparing it with French (“but for the error in law” / “l’infraction dont, à son avis, l’accusé aurait dû être déclaré coupable”). The English limit is a defensible narrower common meaning; the defect is the duplicated explanatory note in the operative statement (pattern 95), since the condition already records the language difference."
         },
         "conditions": {
           "verdict": "ok",
@@ -100,7 +100,7 @@
         },
         "statement": {
           "verdict": "wrong",
-          "reason": "The appended note reports French 'sauf ordonnance contraire de la cour d'appel' but asserts that the English-specific direction to the original judge is the narrower meaning both texts share. The French wording does not specify that particular direction; the shared interpretation is not established by the quoted provisions. The divergence itself and the English-specific narrower common reading are defensible under the shared-meaning approach; the appended explanatory note is nevertheless reviewer commentary inside the operative statement (error pattern 95), especially because the condition already records the language difference."
+          "reason": "The statement contains the operative English s. 686(5.01)(b) rule and then adds a reviewer note comparing the original-judge direction with French “sauf ordonnance contraire de la cour d’appel”. The specific English direction is a defensible narrower common meaning within the broader French wording; the defect is duplicated explanatory commentary in the operative statement (pattern 95), since the condition already records the language difference."
         },
         "conditions": {
           "verdict": "ok",
@@ -141,7 +141,7 @@
         },
         "statement": {
           "verdict": "wrong",
-          "reason": "The appended note reports French 'sauf ordonnance contraire de la Cour d'appel' but asserts that the English-specific direction to the original judge is the narrower meaning both texts share. French does not identify that particular direction. The interpretive note is reviewer commentary embedded in the operative statement (pattern 95). The divergence itself and the English-specific narrower common reading are defensible under the shared-meaning approach; the appended explanatory note is nevertheless reviewer commentary inside the operative statement (error pattern 95), especially because the condition already records the language difference."
+          "reason": "The statement contains the operative English s. 686(5.01)(d) rule and then adds a reviewer note comparing the original-judge direction with French “sauf ordonnance contraire de la Cour d’appel”. The specific English direction is a defensible narrower common meaning within the broader French wording; the defect is duplicated explanatory commentary in the operative statement (pattern 95), since the condition already records the language difference."
         },
         "conditions": {
           "verdict": "ok",
@@ -189,7 +189,7 @@
     }
   ],
   "adjudicationOfPriorEvidence": {
-    "basis": "Limited to the quoted evidence in second-reading r2 and r3, as required for the prior-run disagreement.",
+    "basis": "R2 and r3 agree on the substantive narrower common reading. The fresh isolated reading disputed that reading; this pass adjudicates that dispute from their quoted bilingual phrases, accepts the narrower English reading as defensible under Daoust, and separately finds the statement annotations violate pattern 95.",
     "CC-686-4-b-ii": "R2 and r3 both quote French without “but for the error in law” and retain the English limit as the narrower common meaning. Read together, the quoted French formulation is broader and does not exclude the English subset; I accept the narrower English reading as a defensible common meaning under the bilingual shared-meaning method. The error is the duplicated reviewer explanation in statement; the condition already labels English-only scope.",
     "CC-686-5.01-b-and-d": "R2 and r3 quote French “sauf ordonnance contraire de la cour d’appel” and English’s specific direction to return the trial to the original judge, and treat the English reading as narrower. The French wording permits a broader class of contrary orders, which includes the specific English direction; I accept the English narrower common reading. The conditions explicitly retain the French wording, so the statement annotation repeats reviewer explanation and triggers pattern 95."
   },
