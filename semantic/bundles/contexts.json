@@ -1,0 +1,505 @@
+{
+  "calaw-cwb-122.7-2-single-arithmetic": {
+    "bundle": "interp-ita-122.7-2-single-v1",
+    "sha256": "a36604072210b78e20ce419cbd57dcf115d474621dd1b4edcbdd9296965f3f10",
+    "input_context": [
+      "Input completeness: wi and ani are supplied. env4 completeness for the encoded formula is proved in CaLaw.Semantics.Tax (env4_complete_for_single), so the missing-variable-is-zero convention of lookupAmount is not relied on.",
+      "Amounts are read as exact rationals only under the adapter restriction den > 0 (CaLaw.Semantics.Amounts). All amounts in this formula satisfy it.",
+      "The spouse variables wiS and aniS are bound to zero by env4 itself; the single-branch formula does not read them. The branch is defined by having neither an eligible spouse nor an eligible dependant."
+    ],
+    "original_domain": {
+      "wi": "dollars, >= 0 in the probe grid",
+      "ani": "dollars, >= 0 in the probe grid"
+    },
+    "evaluator": "benefit2Single",
+    "correspondence": "CaLaw.Semantics.benefit2Single_eq_reference"
+  },
+  "calaw-oas-7-3-floor": {
+    "bundle": "interp-oas-7-v1",
+    "sha256": "aa49b1a4885d2737e57710d2a15ba95be9134b87750b0639b981f94db4d82db1",
+    "input_context": [
+      "indexed is an input computed under s. 7(2); the CPI ratio and regulation-prescribed manner are not formalized."
+    ],
+    "original_domain": {
+      "indexed": "dollars, >= 0 in the probe grid",
+      "previous": "dollars, >= 0 in the probe grid"
+    },
+    "evaluator": "fullPensionRatchet",
+    "correspondence": "CaLaw.Semantics.fullPensionRatchet_eq_reference"
+  },
+  "calaw-cc-222-1-homicide": {
+    "bundle": "interp-cc-222-v2",
+    "sha256": "9912b9e030e3cbe13dad14fa31ab02132f560d7e34b59a2c56d46c60c7098c10",
+    "input_context": [
+      "Causation is declared for this pilot."
+    ],
+    "original_domain": {
+      "input": "c : CaLaw.Rules.HomicideCase"
+    },
+    "evaluator": "CaLaw.Rules.HomicideCausation.rule_CC_222_1",
+    "correspondence": "CaLaw.Semantics.homicide_iff"
+  },
+  "calaw-cc-222-causation": {
+    "bundle": "interp-cc-222-v2",
+    "sha256": "9912b9e030e3cbe13dad14fa31ab02132f560d7e34b59a2c56d46c60c7098c10",
+    "input_context": [
+      "Complete findings after any intervention. Excludes overdetermination and evaluation of raw evidence."
+    ],
+    "original_domain": {
+      "input": "f : CaLaw.Semantics.CausalFindings"
+    },
+    "evaluator": "CaLaw.Semantics.caseFromFindings",
+    "correspondence": "CaLaw.Semantics.findings_iff"
+  },
+  "calaw-cc-222-5-pathways": {
+    "bundle": "interp-cc-222-v2",
+    "sha256": "9912b9e030e3cbe13dad14fa31ab02132f560d7e34b59a2c56d46c60c7098c10",
+    "input_context": [
+      "Each means is a finding about the same death."
+    ],
+    "original_domain": {
+      "input": "c : CaLaw.Rules.HomicideCase"
+    },
+    "evaluator": "CaLaw.Rules.HomicideCausation.rule_CC_222_5",
+    "correspondence": "CaLaw.Semantics.pathways_iff"
+  },
+  "calaw-cc-222-outcome": {
+    "bundle": "interp-cc-222-v2",
+    "sha256": "9912b9e030e3cbe13dad14fa31ab02132f560d7e34b59a2c56d46c60c7098c10",
+    "input_context": [
+      "Detailed procurement findings supersede the summary flag. No offence selection or external exemptions."
+    ],
+    "original_domain": {
+      "input": "q : CaLaw.Semantics.SectionCase × CaLaw.Semantics.Outcome"
+    },
+    "evaluator": "CaLaw.Semantics.sectionOutcome",
+    "correspondence": "CaLaw.Semantics.outcome_iff"
+  },
+  "calaw-cwb-122.7-2-family-arithmetic": {
+    "bundle": "interp-cwb-122.7-2-family-arithmetic-v1",
+    "sha256": "3e55ca7c0291d5e136f5a18a198b1c9cf8ceeed7d4e323dcc0d9b43911b94c8f",
+    "input_context": [
+      "Supply all incomes after applicable adjustments. Use zero spouse inputs for a lone parent. Assume eligibility and filing."
+    ],
+    "original_domain": {
+      "wi": "exact Amount with positive denominator",
+      "wiS": "exact Amount with positive denominator",
+      "ani": "exact Amount with positive denominator",
+      "aniS": "exact Amount with positive denominator"
+    },
+    "evaluator": "benefit2Family",
+    "correspondence": "CaLaw.Semantics.benefit2Family_eq_reference"
+  },
+  "calaw-oas-7-2-indexation-floor": {
+    "bundle": "interp-oas-7-2-indexation-floor-v1",
+    "sha256": "a832fb462d5e7c3ceeec7af1f0ee1d1fc875b5255ac8f89da50ee2a1bf716621",
+    "input_context": [
+      "Supply the previous amount and applicable CPI ratio. Use exact multiplication before applying the floor."
+    ],
+    "original_domain": {
+      "previous": "exact Amount with positive denominator",
+      "ratio": "exact Amount with positive denominator"
+    },
+    "evaluator": "CaLaw.Semantics.pensionStages",
+    "correspondence": "CaLaw.Semantics.pensionStages_eq_reference"
+  },
+  "calaw-cc-222-6-changes": {
+    "bundle": "interp-cc-222-v2",
+    "sha256": "9912b9e030e3cbe13dad14fa31ab02132f560d7e34b59a2c56d46c60c7098c10",
+    "input_context": [
+      "Detailed procurement findings supersede the summary flag. No offence selection or external exemptions."
+    ],
+    "original_domain": {
+      "input": "q : CaLaw.Semantics.SectionCase × (Bool × Bool)"
+    },
+    "evaluator": "CaLaw.Semantics.changedFindings",
+    "correspondence": "CaLaw.Semantics.changed_iff"
+  },
+  "calaw-cwb-122.7-3a": {
+    "bundle": "interp-cwb-122.7-3a-v1",
+    "sha256": "a4254d6132bb68d9eff15fa46e9e9864219abbf4e131aa3b5e7f39b4334a7d7c",
+    "input_context": [
+      "Supply exact amounts with positive denominators and select the stated branch where applicable."
+    ],
+    "original_domain": {
+      "wi": "Amount",
+      "ani": "Amount",
+      "t": "Statutory findings represented by Taxpayer"
+    },
+    "evaluator": "supp3Single",
+    "correspondence": "CaLaw.Semantics.supp3Single_branch_and_amount"
+  },
+  "calaw-cwb-122.7-3b": {
+    "bundle": "interp-cwb-122.7-3b-v1",
+    "sha256": "c2f119195a64f53e633295605ad8450c8696f61071cfe710fed75b7e7161b79b",
+    "input_context": [
+      "Supply exact amounts with positive denominators and select the stated branch where applicable. Working income of the spouse is unused. Where no eligible spouse exists, use zero spouse adjusted net income."
+    ],
+    "original_domain": {
+      "wi": "Amount",
+      "wiS": "Amount",
+      "ani": "Amount",
+      "aniS": "Amount",
+      "t": "Statutory findings represented by Taxpayer"
+    },
+    "evaluator": "supp3Family",
+    "correspondence": "CaLaw.Semantics.supp3Family_branch_and_amount"
+  },
+  "calaw-cwb-122.7-3c": {
+    "bundle": "interp-cwb-122.7-3c-v1",
+    "sha256": "d0d1f5ecec575809510e9be682c88a3f43ac5d6c9b35bdd4e576d16adc3c970a",
+    "input_context": [
+      "Supply exact amounts with positive denominators and select the stated branch where applicable. Working income of the spouse is unused. Where no eligible spouse exists, use zero spouse adjusted net income."
+    ],
+    "original_domain": {
+      "wi": "Amount",
+      "wiS": "Amount",
+      "ani": "Amount",
+      "aniS": "Amount",
+      "t": "Statutory findings represented by Taxpayer"
+    },
+    "evaluator": "supp3SpouseDTC",
+    "correspondence": "CaLaw.Semantics.supp3SpouseDTC_branch_and_amount"
+  },
+  "calaw-cwb-122.7-1.3a": {
+    "bundle": "interp-cwb-122.7-1.3a-v1",
+    "sha256": "70b6042e5df2e70e7a63bb87336ebbfeed2874c6d9fe1eb6e6bed2005a047172",
+    "input_context": [
+      "Supply exact amounts with positive denominators and select the stated branch where applicable."
+    ],
+    "original_domain": {
+      "ani": "Amount",
+      "wi": "Amount"
+    },
+    "evaluator": "CaLaw.Semantics.deemedAniClaimant",
+    "correspondence": "CaLaw.Semantics.deemedAniClaimant_eq_reference"
+  },
+  "calaw-cwb-122.7-1.3b": {
+    "bundle": "interp-cwb-122.7-1.3b-v1",
+    "sha256": "59993f70d5115351ea10e1b6dec798960332f427dac5412baf08c43094e52430",
+    "input_context": [
+      "Supply exact amounts with positive denominators and select the stated branch where applicable."
+    ],
+    "original_domain": {
+      "aniS": "Amount",
+      "wiS": "Amount"
+    },
+    "evaluator": "deemedAniSpouse",
+    "correspondence": "CaLaw.Semantics.deemedAniSpouse_eq_reference"
+  },
+  "calaw-cwb-122.72-1": {
+    "bundle": "interp-cwb-122.72-1-v1",
+    "sha256": "5dba569ff418914f705d28306f940af2cc9d64b6d30fbf5bcd8e0c046d10c9c1",
+    "input_context": [
+      "Supply exact amounts with positive denominators and select the stated branch where applicable."
+    ],
+    "original_domain": {
+      "prev": "Amount"
+    },
+    "evaluator": "advanceMonthly",
+    "correspondence": "CaLaw.Semantics.advanceMonthly_eq_reference"
+  },
+  "calaw-cwb-d-eind": {
+    "bundle": "interp-cwb-d-eind-v1",
+    "sha256": "b4a194bb444a886ade05fe012952b0576cbbd9c82e1e78e777f33b93e726a029",
+    "input_context": [
+      "The taxpayer supplies each statutory finding."
+    ],
+    "original_domain": {
+      "t": "Taxpayer findings"
+    },
+    "evaluator": "condHolds",
+    "correspondence": "CaLaw.Semantics.eligibleIndividual_eq_reference"
+  },
+  "calaw-cwb-122.72-2": {
+    "bundle": "interp-cwb-122.72-2-v1",
+    "sha256": "3c2f79337ae22c7018b6c175a8d4f84bdeb45689a15c6e175d7da9104e3928db",
+    "input_context": [
+      "Reasonableness is a supplied finding. The current amount has a positive denominator."
+    ],
+    "original_domain": {
+      "inputs": "current : CaLaw.Rules.Amount) (laterExpectedSmall : Bool"
+    },
+    "evaluator": "CaLaw.Rules.CanadaWorkersBenefit.smallAdvanceApplies",
+    "correspondence": "CaLaw.Semantics.CwbAdvances.smallAdvance_eq"
+  },
+  "calaw-cwb-122.72-3a": {
+    "bundle": "interp-cwb-122.72-3a-v1",
+    "sha256": "66aa5f873efa92d249f315c05095a3fa0e935ea9ebff360835b5910720ded719",
+    "input_context": [
+      "Supply the complete chronological suffix of unconsolidated payments under subsection (1), including zero amounts for months without payment. Denominators are positive. The subsection (2) gate has its own proof."
+    ],
+    "original_domain": {
+      "inputs": "remaining : CaLaw.Rules.CanadaWorkersBenefit.RemainingAdvances"
+    },
+    "evaluator": "CaLaw.Rules.CanadaWorkersBenefit.consolidatedAdvance",
+    "correspondence": "CaLaw.Semantics.CwbAdvances.consolidatedAdvance_eq"
+  },
+  "calaw-cwb-122.72-3b": {
+    "bundle": "interp-cwb-122.72-3b-v1",
+    "sha256": "1aeb813ff4635524bc52b6819350b784742f3e8942bc24cc98900c3100c8bd48",
+    "input_context": [
+      "The supplied original ledger contains the current and all later specified amounts. All later amounts are included in full under paragraph (a)."
+    ],
+    "original_domain": {
+      "inputs": "applies : Bool) (remaining : CaLaw.Rules.CanadaWorkersBenefit.RemainingAdvances"
+    },
+    "evaluator": "CaLaw.Rules.CanadaWorkersBenefit.applyAdvanceConsolidation",
+    "correspondence": "CaLaw.Semantics.CwbAdvances.advancePaymentView_eq"
+  },
+  "calaw-cwb-122.72-4": {
+    "bundle": "interp-cwb-122.72-4-v1",
+    "sha256": "a463dcb06f87759d0a18f0fbcf6616ae851e049f5b740e111f0dc6c93d45cbe0",
+    "input_context": [
+      "Calendar years are represented by natural numbers and month numbers are zero-based."
+    ],
+    "original_domain": {
+      "inputs": "year : Nat"
+    },
+    "evaluator": "CaLaw.Rules.CanadaWorkersBenefit.specifiedMonths",
+    "correspondence": "CaLaw.Semantics.CwbAdvances.specifiedMonths_eq"
+  },
+  "calaw-cwb-122.72-5": {
+    "bundle": "interp-cwb-122.72-5-v1",
+    "sha256": "f8b1ed66c354c1d93b78d1bb514b34311a0a00c2b912f963acffa8322622e7e4",
+    "input_context": [
+      "Supply date comparisons and the in-year length of one qualifying confinement period. The evaluator does not derive calendar facts or aggregate separate periods."
+    ],
+    "original_domain": {
+      "inputs": "facts : CaLaw.Rules.CanadaWorkersBenefit.AdvanceDisqualification"
+    },
+    "evaluator": "CaLaw.Rules.CanadaWorkersBenefit.advanceDisqualified",
+    "correspondence": "CaLaw.Semantics.CwbAdvances.advanceDisqualified_eq"
+  },
+  "calaw-cwb-122.72-6": {
+    "bundle": "interp-cwb-122.72-6-v1",
+    "sha256": "60f83a7b5aa8b6764ee7baa89e58bf11be660a267390f4c5f6d322caeca3a491",
+    "input_context": [
+      "Supply the individual and prior year-end partner payment findings computed in the absence of subsection (5), and the month in the taxation year of the reportable event. This model evaluates the duty and deadline month, leaving the actual giving of notice outside scope."
+    ],
+    "original_domain": {
+      "inputs": "individualWouldReceive partnerWouldReceive : Bool) (event : CaLaw.Rules.CanadaWorkersBenefit.AdvanceNoticeEvent) (month : CaLaw.Rules.CanadaWorkersBenefit.AdvanceMonth"
+    },
+    "evaluator": "CaLaw.Rules.CanadaWorkersBenefit.advanceNotice",
+    "correspondence": "CaLaw.Semantics.CwbAdvances.advanceNotice_eq"
+  },
+  "calaw-cwb-122.72-7": {
+    "bundle": "interp-cwb-122.72-7-v1",
+    "sha256": "cf1cdd1e2eec5aa8eb71d1e1a926330b5c9e116d4d854a5caaad683490776b0b",
+    "input_context": [
+      "Supply a prior-year recalculator that retains all other applicable facts, including an eligible dependant. Supply the spouse finding and the spouse disqualification for the relevant month."
+    ],
+    "original_domain": {
+      "inputs": "hadEligibleSpouse spouseDisqualified : Bool) (priorTotal : Bool → CaLaw.Rules.Amount"
+    },
+    "evaluator": "CaLaw.Rules.CanadaWorkersBenefit.advanceWithSpouseRule",
+    "correspondence": "CaLaw.Semantics.CwbAdvances.advanceWithSpouseRule_eq"
+  },
+  "calaw-cwb-122.7-5a": {
+    "bundle": "interp-cwb-122.7-5a-v1",
+    "sha256": "322f061404fb64b936368c9645ab8282518411530c9d66b01898efa636a9c9ec",
+    "input_context": [
+      "Supply two distinct individuals who satisfy the eligible-spouse and dual ordinary base-benefit eligibility findings, or none when the trigger is outside scope. Identifiers refer to individuals.",
+      "The agreement is supplied. Benefit calculation and filing remain separate."
+    ],
+    "original_domain": {
+      "inputs": "pair : Option (Nat × Nat)) (choice : Nat) (designation : Option Nat"
+    },
+    "evaluator": "CaLaw.Rules.CanadaWorkersBenefit.baseBenefitClaimant",
+    "correspondence": "CaLaw.Semantics.CwbCoordination.baseAgreement_eq"
+  },
+  "calaw-cwb-122.7-5b": {
+    "bundle": "interp-cwb-122.7-5b-v1",
+    "sha256": "67c7b69681a22689fd6551edfd19a434a32c4d0c4b0287624409ac070ed58cbb",
+    "input_context": [
+      "Supply two distinct individuals who satisfy the eligible-spouse and dual ordinary base-benefit eligibility findings, or none when the trigger is outside scope. Identifiers refer to individuals.",
+      "The Minister’s designation is supplied when available. A pending designation yields no final selection. The evaluator does not exercise statutory discretion."
+    ],
+    "original_domain": {
+      "inputs": "pair : Option (Nat × Nat)) (designee : Option Nat"
+    },
+    "evaluator": "CaLaw.Rules.CanadaWorkersBenefit.baseBenefitClaimant",
+    "correspondence": "CaLaw.Semantics.CwbCoordination.baseDesignation_eq"
+  },
+  "calaw-cwb-122.7-10a": {
+    "bundle": "interp-cwb-122.7-10a-v1",
+    "sha256": "ed208f829760dad050eb15dcb50f8a9977ea1545ac66db2610fcc1fe39bde359",
+    "input_context": [
+      "Supply the otherwise eligible claimants for one child in the year. The restriction feeds the dependant fact used by both the base benefit and the disability supplement.",
+      "The agreement and underlying child and dependant findings are supplied."
+    ],
+    "original_domain": {
+      "inputs": "candidates : List Nat) (choice : Nat) (designation : Option Nat"
+    },
+    "evaluator": "CaLaw.Rules.CanadaWorkersBenefit.dependantClaimant",
+    "correspondence": "CaLaw.Semantics.CwbCoordination.dependantAgreement_eq"
+  },
+  "calaw-cwb-122.7-10b": {
+    "bundle": "interp-cwb-122.7-10b-v1",
+    "sha256": "21b07b6d09aeefe4c7ed881f384f6acc5d1c6ac5bbe0f06290e6e3ae4fbf2dc5",
+    "input_context": [
+      "Supply the otherwise eligible claimants for one child in the year. The restriction feeds the dependant fact used by both the base benefit and the disability supplement.",
+      "The Minister’s designation is supplied when available. A pending designation yields no final selection. The evaluator does not exercise statutory discretion."
+    ],
+    "original_domain": {
+      "inputs": "candidates : List Nat) (designee : Option Nat"
+    },
+    "evaluator": "CaLaw.Rules.CanadaWorkersBenefit.dependantClaimant",
+    "correspondence": "CaLaw.Semantics.CwbCoordination.dependantDesignation_eq"
+  },
+  "calaw-cwb-122.7-11a": {
+    "bundle": "interp-cwb-122.7-11a-v1",
+    "sha256": "68e15b533c95fe85a9a25c7d5cd0669bb41028ee657c3ebe73ce9dc57558869c",
+    "input_context": [
+      "Supply the calendar year of bankruptcy and whether the reference is within subsection (11). The evaluator does not identify bankruptcy or operate outside the subdivision."
+    ],
+    "original_domain": {
+      "inputs": "ordinary : CaLaw.Rules.TaxYear) (bankruptcy : Option Nat) (withinSubsection11 : Bool"
+    },
+    "evaluator": "CaLaw.Rules.CanadaWorkersBenefit.bankruptcyReferenceYear",
+    "correspondence": "CaLaw.Semantics.CwbCoordination.bankruptcyYear_eq"
+  },
+  "calaw-cwb-122.7-11b": {
+    "bundle": "interp-cwb-122.7-11b-v1",
+    "sha256": "43dda4d0483f00f2c79df671be1320dd84d06b5a44b55c66faf116288b03401f",
+    "input_context": [
+      "Supply the applicable periods and both income components with positive denominators. No other income computations or bankruptcy circumstances are derived."
+    ],
+    "original_domain": {
+      "inputs": "yearEnd : CaLaw.Rules.CanadaWorkersBenefit.CwbIncomeTotals) (january : Option CaLaw.Rules.CanadaWorkersBenefit.CwbIncomeTotals"
+    },
+    "evaluator": "CaLaw.Rules.CanadaWorkersBenefit.bankruptcyIncomeTotals",
+    "correspondence": "CaLaw.Semantics.CwbCoordination.bankruptcyIncome_eq"
+  },
+  "calaw-cwb-122.7-12a": {
+    "bundle": "interp-cwb-122.7-12a-v1",
+    "sha256": "df585407073d6ccbd4891d7560699403fa884064cde9c6003679867914c5f2c0",
+    "input_context": [
+      "Supply a valid death month and any known Canadian place of residence immediately before death. Whole-year or pre-death residency is evaluated separately. The evaluator supplies no place when a Canadian place is not supplied."
+    ],
+    "original_domain": {
+      "inputs": "death : CaLaw.Rules.CanadaWorkersBenefit.CwbDeathDate) (place : Option Nat"
+    },
+    "evaluator": "CaLaw.Rules.CanadaWorkersBenefit.deemedResidenceAfterDeath",
+    "correspondence": "CaLaw.Semantics.CwbFilingAndDeath.residence_eq"
+  },
+  "calaw-cwb-122.7-12b": {
+    "bundle": "interp-cwb-122.7-12b-v1",
+    "sha256": "43e599bfa2ba77fcaaba6d4f036bc57e00441240aa800d68ee510e9e972969ba",
+    "input_context": [
+      "Supply the birth year and death year, with birth year at or before death year. The evaluator derives age by taking the year difference and does not establish date-of-birth facts."
+    ],
+    "original_domain": {
+      "inputs": "death : CaLaw.Rules.CanadaWorkersBenefit.CwbDeathDate) (birthYear : Nat"
+    },
+    "evaluator": "CaLaw.Rules.CanadaWorkersBenefit.deemedAgeAfterDeath",
+    "correspondence": "CaLaw.Semantics.CwbFilingAndDeath.age_eq"
+  },
+  "calaw-cwb-122.7-12c": {
+    "bundle": "interp-cwb-122.7-12c-v1",
+    "sha256": "eebefeda8a64bf58620e3084e513fa4033c29baf2692c536698f9b4298e1deec",
+    "input_context": [
+      "Supply both relationship findings for the particular surviving person. The evaluator takes the underlying cohabitation definition as an input."
+    ],
+    "original_domain": {
+      "inputs": "death : CaLaw.Rules.CanadaWorkersBenefit.CwbDeathDate) (cohabitedBeforeDeath survivorHasOtherPartner : Bool"
+    },
+    "evaluator": "CaLaw.Rules.CanadaWorkersBenefit.deemedPartnerAfterDeath",
+    "correspondence": "CaLaw.Semantics.CwbFilingAndDeath.partner_eq"
+  },
+  "calaw-cwb-122.7-12d": {
+    "bundle": "interp-cwb-122.7-12d-v1",
+    "sha256": "09b8fa03a2056a77ddc4b9901f54faea56605391aaa8a716813ca49abc98f72e",
+    "input_context": [
+      "Supply that the representative had legal authority and filed the particular return. The return-definition exclusion and the actual filing deadline are separate from attribution."
+    ],
+    "original_domain": {
+      "inputs": "death : CaLaw.Rules.CanadaWorkersBenefit.CwbDeathDate) (filed : Bool"
+    },
+    "evaluator": "CaLaw.Rules.CanadaWorkersBenefit.representativeFilingAttributed",
+    "correspondence": "CaLaw.Semantics.CwbFilingAndDeath.filingAttribution_eq"
+  },
+  "calaw-cwb-d-roi": {
+    "bundle": "interp-cwb-d-roi-v1",
+    "sha256": "4b2ff29d5e5da6e4a03fdb840387fc4f42e7836e9f1cafcf1d1450152cd146f3",
+    "input_context": [
+      "Supply the return’s classification and the actual and counterfactual obligation findings. The evaluator does not establish the underlying filing duties or that a return has been filed."
+    ],
+    "original_domain": {
+      "inputs": "kind : CaLaw.Rules.CanadaWorkersBenefit.CwbReturnKind) (required wouldBeRequiredIfTaxPayable : Bool"
+    },
+    "evaluator": "CaLaw.Rules.CanadaWorkersBenefit.countsAsCwbReturn",
+    "correspondence": "CaLaw.Semantics.CwbFilingAndDeath.return_eq"
+  },
+  "calaw-clc-230-1": {
+    "bundle": "interp-clc-230-v2",
+    "sha256": "f9194fda550be441d740b54028d29a25986cf69c9742f3cd4a9c7129478d7e0c",
+    "input_context": [
+      "Termination established under the pilot",
+      "A service tier applies"
+    ],
+    "original_domain": {
+      "input": "q : CaLaw.Labour.Offer"
+    },
+    "evaluator": "CaLaw.Labour.violation",
+    "correspondence": "CaLaw.Labour.violation_iff"
+  },
+  "calaw-clc-230-1.1": {
+    "bundle": "interp-clc-230-v2",
+    "sha256": "f9194fda550be441d740b54028d29a25986cf69c9742f3cd4a9c7129478d7e0c",
+    "input_context": [
+      "At least three consecutive months"
+    ],
+    "original_domain": {
+      "input": "q : CaLaw.Labour.Period"
+    },
+    "evaluator": "CaLaw.Labour.matchesTier",
+    "correspondence": "CaLaw.Labour.tier_iff"
+  },
+  "calaw-clc-230-2.2": {
+    "bundle": "interp-clc-230-v2",
+    "sha256": "f9194fda550be441d740b54028d29a25986cf69c9742f3cd4a9c7129478d7e0c",
+    "input_context": [
+      "Covered termination and a supplied valid route"
+    ],
+    "original_domain": {
+      "input": "q : CaLaw.Labour.Statement"
+    },
+    "evaluator": "CaLaw.Labour.missed",
+    "correspondence": "CaLaw.Labour.missed_iff"
+  },
+  "calaw-clc-230-3": {
+    "bundle": "interp-clc-230-v2",
+    "sha256": "f9194fda550be441d740b54028d29a25986cf69c9742f3cd4a9c7129478d7e0c",
+    "input_context": [
+      "Independent termination or a layoff with a resolved exception finding"
+    ],
+    "original_domain": {
+      "input": "q : CaLaw.Labour.Employment"
+    },
+    "evaluator": "CaLaw.Labour.covered",
+    "correspondence": "CaLaw.Labour.covered_iff"
+  },
+  "calaw-cc-19-ignorance": {
+    "bundle": "interp-cc-19-ignorance-v1",
+    "sha256": "27ed7c4ddee51427d83614f8eca807defd02706aba753da43a0883f0f0fe6740",
+    "input_context": [
+      "The input already records whether the person committed the offence.",
+      "Each request concerns one proposed ground of excuse."
+    ],
+    "original_domain": {},
+    "evaluator": "CaLaw.Semantics.CriminalPilot.blocksExcuse",
+    "correspondence": "CaLaw.Semantics.CriminalPilot.correct"
+  },
+  "calaw-cc-22-2-consequent-offence": {
+    "bundle": "interp-cc-22-2-consequent-offence-v1",
+    "sha256": "d47a748419d99b414ca18c16701b81840326376f39cdbb825706b849891e76b9",
+    "input_context": [
+      "The counselling, consequence, and fault findings concern the same counselling and the same candidate offence.",
+      "The known-or-ought-to-have-known likelihood fact includes the causal link to the counselling."
+    ],
+    "original_domain": {},
+    "evaluator": "CaLaw.Rules.evalRuleCcPdCond",
+    "correspondence": "CaLaw.Semantics.PartiesDefences.correct"
+  }
+}

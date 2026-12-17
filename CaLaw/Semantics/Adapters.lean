@@ -1,8 +1,12 @@
 import CaLaw.Semantics.Amounts
 import CaLaw.Semantics.Conditions
 import CaLaw.Semantics.Tax
+import CaLaw.Semantics.CwbAdvances
+import CaLaw.Semantics.CwbCoordination
+import CaLaw.Semantics.CwbFilingAndDeath
 import CaLaw.Semantics.Benefits
 import CaLaw.Semantics.Criminal
+import CaLaw.Semantics.PartiesDefences
 
 /-!
 # CaLaw.Semantics.Adapters
@@ -16,7 +20,7 @@ repository. Semantica is a pinned, unmodified dependency
 - Conditions.lean: environment completeness, the defaults audit.
 - Tax.lean: Pilot A, Canada Workers Benefit (ita-cwb).
 - Benefits.lean: Pilot B, Old Age Security s. 7 (s. 7(3) floor bound, route B).
-- Criminal.lean: Pilot C, homicide and causation (unbound).
+- Criminal.lean: Pilot C, s. 222 homicide and causation (route C).
 
 This library is an optional Lake target (`CaLawSemantics`).
 `lake build CaLaw` does not depend on it.
