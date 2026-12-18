@@ -6381,21 +6381,44 @@
     },
     {
       "act": "Criminal Code (C-46)",
-      "claimIssue": null,
-      "claimedOn": null,
-      "holder": null,
+      "claimIssue": 1558,
+      "claimedOn": "2026-12-17",
+      "holder": "richardsondx",
       "id": "cc-summary-conviction-adjudication",
       "landedOn": null,
-      "notes": "Unclaimed child of Steward-approved split on retained claim #1512, from cc-summary-convictions under #975 (published parent statement hash stmt-972498b6).",
+      "notes": "17 rules cover all five operative sections in the approved ss. 804–809 scope. Section 805 is retained as repeal metadata. One scoped deeming edge, 37 definition links, 32 prose conditions, one combination and 14 golden Lean checks. Three raw English accounting flags are resolved by statute scope and the paired same-provision record, and French overlay accounting has zero flags. The §806(1) French minute wording and the 2019 bilingual commencement boundaries are sourced. References retained #1512 and #975. Statement hash: stmt-f38e170c, from claim issue 1558.",
       "scope": "Part XXVII, ss. 804–809, including the s. 805 repeal marker; Steward-approved split on retained #1512, Ref #975.",
-      "status": "unclaimed",
+      "status": "done",
       "title": "Summary conviction adjudication",
       "updated": "2026-12-17",
-      "verifications": [],
+      "verifications": [
+        {
+          "layer": "second-reading",
+          "who": "Separate bilingual Steward run, OpenAI Codex family",
+          "date": "2026-12-17",
+          "sourceVersion": "Justice Canada laws-lois-xml 855cdfc65207a6906c414e09a77d7f93267c5356",
+          "scope": "All 17 rules, 17 exact source quote anchors, one override anchor, 37 definition links, 32 prose conditions and paired statutory applicability at the July 18, 2026 point in time",
+          "found": "Five records corrected across statement, conditions, override, quote and definition links. The exact final export passed the separate bilingual reading.",
+          "artifact": "verifications/cc-summary-conviction-adjudication/second-reading-final.md",
+          "artifactSha256": "c9eda879f02c2f1219f61e753cfff2e171d6b89815c4b00381c31d031a09be61",
+          "notChecked": [
+            "Historical and saved proceedings",
+            "Outcomes dependent on reserved bilingual cost wording, case-specific law and local fees"
+          ],
+          "statementHash": "stmt-f38e170c",
+          "clearsJudgementQueue": false
+        }
+      ],
       "dependsOn": [
         "pilot-cc",
-        "cc-summary-conviction-commencement"
-      ]
+        "cc-summary-conviction-commencement",
+        "cc-sentencing-dispositions-discharge",
+        "cc-appeals-supreme-court",
+        "cc-jury-qualifications-empanelling"
+      ],
+      "comparators": "not-applicable",
+      "boundary": "not-applicable",
+      "properties": "not-applicable"
     },
     {
       "act": "Criminal Code (C-46)",

@@ -198,6 +198,7 @@ import CaLaw.Rules.CcRemoteAttendanceB
 import CaLaw.Rules.CcSummaryConvictionCommencement
 import CaLaw.Rules.CcSummaryConvictionInformationDefects
 import CaLaw.Rules.CcSummaryConvictionTrials
+import CaLaw.Rules.CcSummaryConvictionAdjudication
 import CaLaw.Rules.CcAppealsCommissionEstablishment
 import CaLaw.Rules.CcAppealsCommissionOperations
 import CaLaw.Rules.MiscarriagesOfJustice
