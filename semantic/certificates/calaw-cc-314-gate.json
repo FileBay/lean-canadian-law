@@ -84,7 +84,7 @@
   "freshness_inputs": {
     "source_sha256": "23d9f6b1bfe6a5972bcbbef3a57e5b935d0b64fe6fb144d150d551c3404dd3e1",
     "interpretation_sha256": "161676b530778b3c8c7b9bdd75b689aacac1e717b9647a8e65647327481d301c",
-    "declaration_fingerprint": "2dfedb6a26b3a294667a8689b1b18db013c4db0867eb93a2d124ee6c932e0d94",
+    "declaration_fingerprint": "cc269340f43e3e260b0e99afe44c1d7c3c609350781fc0b4456e494f6acbe1d0",
     "toolchain": "leanprover/lean4:v4.23.0",
     "binding_sha256": "785ee83262b751ea011efd054206610d456f8abc8ccf6ff0118bf8ea73070121"
   },
@@ -158,5 +158,5 @@
     "dependencies": [],
     "expected_scope": "Criminal Code 314 (CC-314). Typed condition before overrides. Test: publishesToAnotherForPurposeOfGivingInfo&(recipientHasInterestInKnowingTruth|publisherBelievesOnReasonableGroundsRecipientHasInterest)&giversConductReasonableInCircumstances&relevantToSubjectMatter&(matterIsTrue|!hasIllWillToPersonDefamed&believesMatterIsTrue&beliefOfTruthOnReasonableGrounds)&noOtherGroundForLibel."
   },
-  "envelope_id": "0f45cc9e8c01f7d35de8985d88125cd68b28ed16da96beb7d2ebb5c7007b4f60"
+  "envelope_id": "841967c94fb6b1a41a8466fcf47c23b8f318b1f5e003add553da0366748ad4d5"
 }

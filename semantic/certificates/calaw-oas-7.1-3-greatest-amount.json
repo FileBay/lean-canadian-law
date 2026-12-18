@@ -85,7 +85,7 @@
   "freshness_inputs": {
     "source_sha256": "a5d47d5d6f96cf47ff0b7d6a2f8a105e1f0034bd4c2c134832af8ff0ac478fdf",
     "interpretation_sha256": "58118dfc6e9a1d1bf70295f9660e4cae59155f88ea9ae2cc89028bf0e37884b9",
-    "declaration_fingerprint": "2dfedb6a26b3a294667a8689b1b18db013c4db0867eb93a2d124ee6c932e0d94",
+    "declaration_fingerprint": "cc269340f43e3e260b0e99afe44c1d7c3c609350781fc0b4456e494f6acbe1d0",
     "toolchain": "leanprover/lean4:v4.23.0",
     "binding_sha256": "6dcce5df472fbb71a96af49f8e5113ad4821610c3c11d9af171fd83b1358c276"
   },
@@ -164,5 +164,5 @@
     "dependencies": [],
     "expected_scope": "Section 7.1(3): selection of the greatest of the supplied listed amounts, with paragraph (a) optional, and the election gate. Not the calculation of the listed amounts."
   },
-  "envelope_id": "4464df20369bd575e3753eef6ebf18a1f198d2941ff4d331d5c1eb56b0b3bdc3"
+  "envelope_id": "ab5adb8a0f17ff5ff6948cdd57b02916c8eeb64f0f023c60ed14f35d87771553"
 }

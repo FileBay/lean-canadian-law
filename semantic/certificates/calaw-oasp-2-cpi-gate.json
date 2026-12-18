@@ -84,7 +84,7 @@
   "freshness_inputs": {
     "source_sha256": "84a7f42e3b8c42a539e7953b4ca13665e0a7536d80331b78699fc73b409677d9",
     "interpretation_sha256": "7aa188579b394ccb198f7dc992ed44e7435a523eb390c5f0426aef42822a1c0e",
-    "declaration_fingerprint": "2dfedb6a26b3a294667a8689b1b18db013c4db0867eb93a2d124ee6c932e0d94",
+    "declaration_fingerprint": "cc269340f43e3e260b0e99afe44c1d7c3c609350781fc0b4456e494f6acbe1d0",
     "toolchain": "leanprover/lean4:v4.23.0",
     "binding_sha256": "5b712909e5e4814eb99639b7b4e6310bdb8d49a24b6568065395fd114422644d"
   },
@@ -152,5 +152,5 @@
     "dependencies": [],
     "expected_scope": "Old Age Security Act s. 2 (OASP-2-CPI). Declared-finding interpretation of the definition before overrides. Test: adjustmentQuarter & monthlyCanadaIndices & publishedByStatisticsCanada & usesQuarterAverage."
   },
-  "envelope_id": "608864b73b1479556cef14bca52c716655d93a2394d3bcab641ac298688b57ff"
+  "envelope_id": "d6ae430879f898a8e9d6c836ce5a4ce8bd8eee19c45866d284b9d307a1c59d20"
 }

@@ -84,7 +84,7 @@
   "freshness_inputs": {
     "source_sha256": "537625df7d6e7d36c49b7051e37cc809709059f852d75ad17342bb10f611a33a",
     "interpretation_sha256": "d256a3f15b02a8c6258fbbd6d68f4bffc193b80a09cfab4b1b66dea19250000f",
-    "declaration_fingerprint": "2dfedb6a26b3a294667a8689b1b18db013c4db0867eb93a2d124ee6c932e0d94",
+    "declaration_fingerprint": "cc269340f43e3e260b0e99afe44c1d7c3c609350781fc0b4456e494f6acbe1d0",
     "toolchain": "leanprover/lean4:v4.23.0",
     "binding_sha256": "8b84f93d230e8ddb0ddaacc38aecb8709a6f922e014eda274a1f4592012cbb57"
   },
@@ -152,5 +152,5 @@
     "dependencies": [],
     "expected_scope": "Criminal Code 716 (CC-716-COURT). Declared findings for definition before overrides. Test: partXXIII&(superiorCriminalCourt|criminalJurisdictionCourt|provincialCourtJudge)."
   },
-  "envelope_id": "c2ba3cc7346cd420b5258fea5960fca86bd2b737dd65d4d5b736b7c2a2a5c2c8"
+  "envelope_id": "7dc40ac100a18f394a5d77af066408048579d4bac68daa5384f82ac327e9d7fa"
 }
