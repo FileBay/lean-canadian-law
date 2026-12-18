@@ -84,7 +84,7 @@
   "freshness_inputs": {
     "source_sha256": "b4c15e5fff68d348a673b03f86c7dbeb213882c7d93d569c31335a2c4f0c3601",
     "interpretation_sha256": "02b1edbfc40f4b1c4fcdfe263f0e077cd278ce30c746ba06d438b55d931e47cb",
-    "declaration_fingerprint": "8ac5f618cc412d84ff798d5f5a484d947c0ff481563260d74ad5b5f4927b291b",
+    "declaration_fingerprint": "cc269340f43e3e260b0e99afe44c1d7c3c609350781fc0b4456e494f6acbe1d0",
     "toolchain": "leanprover/lean4:v4.23.0",
     "binding_sha256": "e68197130f7ea9800efea2a47bfc6c229060e8f53cd9ba1a15a4c89df0fffad7"
   },
@@ -150,5 +150,5 @@
     "dependencies": [],
     "expected_scope": "Criminal Code s. 8(2) (CC-8-2). Declared-finding interpretation of the definition before overrides. Test: englishCriminalLawInProvinceBeforeApril1955 & !affectedByFederalLaw."
   },
-  "envelope_id": "0d8ee2e5d284444a1cc5915e52dbaa2af5835e2c0edc626efa59197c25d4454b"
+  "envelope_id": "ca6b098d33b4bbb6eb3d9301d979f5d1e01f0bb739cc0b0343418a032e177be2"
 }

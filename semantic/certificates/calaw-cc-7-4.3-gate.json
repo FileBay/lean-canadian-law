@@ -84,7 +84,7 @@
   "freshness_inputs": {
     "source_sha256": "814a65301106f9e9ea3c1308e6e24c3d764abc694c1b884433c251dad5395beb",
     "interpretation_sha256": "736d189a5c60f0f8bd0a285ed9de05d599698b790c8ec1d4e0c2ad2bdda5b033",
-    "declaration_fingerprint": "8ac5f618cc412d84ff798d5f5a484d947c0ff481563260d74ad5b5f4927b291b",
+    "declaration_fingerprint": "cc269340f43e3e260b0e99afe44c1d7c3c609350781fc0b4456e494f6acbe1d0",
     "toolchain": "leanprover/lean4:v4.23.0",
     "binding_sha256": "610398d5c629a1e8bf6fa4868375249b70a076090776500022742c5c13cf84a1"
   },
@@ -151,5 +151,5 @@
     "dependencies": [],
     "expected_scope": "Criminal Code s. 7(4.3) (CC-7-4.3). Declared-finding interpretation of the prohibition before overrides. Test: (deemedUnder4_1 | deemedUnder4_2) & !agConsent."
   },
-  "envelope_id": "d8e70e37896de48a3c8e1277f6a9877d02e45cf8ef17cbd1d688d5b44eb3cc2d"
+  "envelope_id": "e7e80851210d05ac96d2ad518af905da65f7d1cd563db5f05eb3247522452c9a"
 }
