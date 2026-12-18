@@ -9106,6 +9106,189 @@ def SummaryConvictionInformationCond.eval (c : SummaryConvictionInformationCase)
       | .xviiiOne | .xx | .xxOne => c.notInconsistentWithPartXXVII
       | .xxiiPoint01 => true
 
+/-- Technology and physical location for the specified witness. -/
+inductive RemoteWitnessRoute where
+  | domesticAudio | domesticVideo | foreignAudio | foreignVideo
+  deriving DecidableEq, Repr
+
+inductive RemoteWitnessDecision where
+  | refuseDomesticOrder | refuseForeignVideo | refuseForeignAudio
+  deriving DecidableEq, Repr
+
+inductive RemoteWitnessAssurance where
+  | canadianOathOrAffirmation | localOathOrAffirmation | demonstratesDutyOfTruth
+  deriving DecidableEq, Repr
+
+inductive RemoteWitnessLegalPurpose where
+  | evidence | procedure | perjury | contempt
+  deriving DecidableEq, Repr
+
+inductive RemoteWitnessFactor where
+  | witnessLocationAndCircumstances | inPersonCosts | natureOfEvidence
+  | suitabilityOfPlace | fairAndPublicHearing | natureAndSeriousnessOfOffence
+  | prejudiceFromInabilityToSee
+  deriving DecidableEq, Repr
+
+/-- Facts about the same witness and proceeding under Criminal Code
+    ss. 714–714.8. Assessment inputs record conclusions reached by the court. -/
+structure RemoteWitnessCase where
+  partXXIICommissionerMatter : Bool := false
+  /-- For the procedural item and extent at issue, the equivalent superior
+      court civil practice in the province of the proceedings can be followed. -/
+  civilPracticeCanBeFollowed : Bool := false
+  partXXIIOrCourtRulesProvideOtherwise : Bool := false
+  route : Option RemoteWitnessRoute := none
+  courtFindsMethodAppropriateInAllCircumstances : Bool := false
+  consideredFactors : List RemoteWitnessFactor := []
+  contraryToFundamentalJusticeEstablishedByParty : Bool := false
+  intendsToCallUnder714TwoOne : Bool := false
+  noticeToReceivingCourt : Bool := false
+  noticeToAllOtherParties : Bool := false
+  /-- Signed day difference from notice to scheduled testimony. -/
+  daysFromNoticeToScheduledTestimony : Int := 0
+  refusal : Option RemoteWitnessDecision := none
+  /-- The applicable current or proposed witness route under ss. 714.1–714.3.
+      This fact does not require that the witness has started testifying. -/
+  witnessRouteUnder714OneToThree : Bool := false
+  technologyInUse : Bool := false
+  assurance : Option RemoteWitnessAssurance := none
+  oathOrAffirmationBeforeTestimony : Bool := false
+  oathOrAffirmationThroughTestimonyInstrument : Bool := false
+  legalPurpose : Option RemoteWitnessLegalPurpose := none
+  callingPartyUsesTechnology : Bool := false
+  courtOrdersDifferentCostAllocation : Bool := false
+  partiesConsentToAudioOrVideoEvidence : Bool := false
+  deriving Repr
+
+inductive RemoteWitnessCond where
+  | equivalentCivilProcedure | domesticOrder | receiveForeignVideo | noticeDuty
+  | receiveForeignAudio | reasonsOnRecord | discontinueTechnology
+  | testimonyAssuranceDuty | deemedCanadianTestimony | callingPartyCosts | consentSaving
+  deriving DecidableEq, Repr
+
+/-- Compliance with the notice duty. The intention to call triggers the
+    duty even when the notice was omitted or late. -/
+def RemoteWitnessCase.noticeComplies (c : RemoteWitnessCase) : Bool :=
+  c.noticeToReceivingCourt && c.noticeToAllOtherParties &&
+    decide (10 ≤ c.daysFromNoticeToScheduledTestimony)
+
+/-- Shared-reading compliance with the assurance duty. The two media and
+    timing qualifications attach to the oath or affirmation routes. -/
+def RemoteWitnessCase.assuranceComplies (c : RemoteWitnessCase) : Bool :=
+  match c.assurance with
+  | some .canadianOathOrAffirmation | some .localOathOrAffirmation =>
+      c.oathOrAffirmationBeforeTestimony && c.oathOrAffirmationThroughTestimonyInstrument
+  | some .demonstratesDutyOfTruth => true
+  | none => false
+
+def RemoteWitnessCond.eval (c : RemoteWitnessCase) (condition : RemoteWitnessCond) : Bool :=
+  let domestic := c.route == some .domesticAudio || c.route == some .domesticVideo
+  let foreign := c.route == some .foreignAudio || c.route == some .foreignVideo
+  let audio := c.route == some .domesticAudio || c.route == some .foreignAudio
+  let listedFactors : List RemoteWitnessFactor :=
+    [.witnessLocationAndCircumstances, .inPersonCosts, .natureOfEvidence,
+     .suitabilityOfPlace, .fairAndPublicHearing, .natureAndSeriousnessOfOffence]
+  let appropriate := c.courtFindsMethodAppropriateInAllCircumstances &&
+    listedFactors.all (fun factor => c.consideredFactors.contains factor) &&
+    (!audio || c.consideredFactors.contains .prejudiceFromInabilityToSee)
+  match condition with
+  | .equivalentCivilProcedure =>
+      c.partXXIICommissionerMatter && c.civilPracticeCanBeFollowed &&
+        !c.partXXIIOrCourtRulesProvideOtherwise
+  | .domesticOrder => domestic && appropriate
+  | .receiveForeignVideo =>
+      c.route == some .foreignVideo && !c.contraryToFundamentalJusticeEstablishedByParty
+  | .noticeDuty => c.intendsToCallUnder714TwoOne
+  | .receiveForeignAudio => c.route == some .foreignAudio && appropriate
+  | .reasonsOnRecord => c.refusal.isSome
+  | .discontinueTechnology => c.witnessRouteUnder714OneToThree && c.technologyInUse
+  | .testimonyAssuranceDuty => foreign && c.witnessRouteUnder714OneToThree
+  | .deemedCanadianTestimony => foreign && c.witnessRouteUnder714OneToThree && c.legalPurpose.isSome
+  | .callingPartyCosts =>
+      c.witnessRouteUnder714OneToThree && c.callingPartyUsesTechnology &&
+        !c.courtOrdersDifferentCostAllocation
+  | .consentSaving => c.partiesConsentToAudioOrVideoEvidence
+/-- The paragraph and, for domestic inability, subparagraph of s. 709(1)
+    under which this application was made. -/
+inductive CommissionApplicationGround where
+  | illnessDisability | otherSufficientCause | outsideCanada
+  deriving DecidableEq, Repr
+
+inductive CommissionProceeding where
+  | indictment | summaryConviction
+  deriving DecidableEq, Repr
+
+/-- Established facts about one proceeding, application, witness and taking
+    of evidence under Criminal Code ss. 709–713.1. -/
+structure CommissionEvidenceCase where
+  proceeding : Option CommissionProceeding := none
+  applicantIsParty : Bool := false
+  witnessUnlikelyToAttendTrial : Bool := false
+  /-- Unlikely attendance is due to physical disability arising out of illness. -/
+  unlikelyAttendanceDueToIllnessDisability : Bool := false
+  unlikelyAttendanceDueToOtherSufficientCause : Bool := false
+  witnessOutsideCanada : Bool := false
+  applicationGround : Option CommissionApplicationGround := none
+  registeredMedicalPractitionerEvidence : Bool := false
+  /-- The evidence was taken by a commissioner appointed under s. 710. -/
+  evidenceTakenUnderSection710 : Bool := false
+  /-- The evidence was taken by a commissioner appointed under s. 712. -/
+  evidenceTakenUnderSection712 : Bool := false
+  witnessWithin709DomesticBranch : Bool := false
+  /-- Inability due to death, illness-related physical disability, or other
+      good and sufficient cause has been proved by testimony or affidavit. -/
+  inabilityProvedByOralEvidenceOrAffidavit : Bool := false
+  /-- The transcript is signed by the commissioner by or before whom it purports
+      to have been taken. -/
+  signedByCommissionerNamedInTranscript : Bool := false
+  /-- The court is satisfied that the other party received reasonable notice of
+      the time for taking the evidence. -/
+  reasonableNoticeProvedToCourt : Bool := false
+  /-- The court is satisfied that the relevant accused or prosecutor, or their
+      counsel, had or might have had a full opportunity to cross-examine. -/
+  fullCrossExaminationOpportunityProvedToCourt : Bool := false
+  judgeAppointsCommissioner : Bool := false
+  failureOfPresenceOrRepresentationUnderOrder : Bool := false
+  evidenceOtherwiseConformsToOrder : Bool := false
+  evidenceOtherwiseConformsToPartXXII : Bool := false
+  processConformsToLocalLaw : Bool := false
+  /-- The taking process satisfies the fundamental-justice safeguard in s. 713.1. -/
+  processNotContraryToFundamentalJustice : Bool := false
+  deriving Repr
+
+inductive CommissionEvidenceCond where
+  | mayApply | domesticApplication | grantOnMedicalEvidence | domesticAdmission
+  | foreignApplication | foreignAdmission | provideForPresenceOrCounsel
+  | absenceSaving | foreignProcedureSaving
+  deriving DecidableEq, Repr
+
+def CommissionEvidenceCond.eval (c : CommissionEvidenceCase) :
+    CommissionEvidenceCond → Bool
+  | .mayApply =>
+      c.proceeding.isSome && c.applicantIsParty &&
+        ((c.witnessUnlikelyToAttendTrial &&
+          (c.unlikelyAttendanceDueToIllnessDisability ||
+            c.unlikelyAttendanceDueToOtherSufficientCause)) || c.witnessOutsideCanada)
+  | .domesticApplication =>
+      c.applicationGround == some .illnessDisability ||
+        c.applicationGround == some .otherSufficientCause
+  | .grantOnMedicalEvidence =>
+      c.applicationGround == some .illnessDisability && c.registeredMedicalPractitionerEvidence
+  | .domesticAdmission =>
+      c.witnessWithin709DomesticBranch && c.evidenceTakenUnderSection710 &&
+        c.inabilityProvedByOralEvidenceOrAffidavit &&
+        c.signedByCommissionerNamedInTranscript && c.reasonableNoticeProvedToCourt &&
+        c.fullCrossExaminationOpportunityProvedToCourt
+  | .foreignApplication => c.applicationGround == some .outsideCanada
+  | .foreignAdmission => c.evidenceTakenUnderSection712
+  | .provideForPresenceOrCounsel => c.judgeAppointsCommissioner
+  | .absenceSaving =>
+      c.failureOfPresenceOrRepresentationUnderOrder &&
+        c.evidenceOtherwiseConformsToOrder && c.evidenceOtherwiseConformsToPartXXII
+  | .foreignProcedureSaving =>
+      c.evidenceTakenUnderSection712 && c.processConformsToLocalLaw &&
+        c.processNotContraryToFundamentalJustice
+
 /-- One hand-encoded rule. `provision` is the designation of
     the provision encoded (for example `"25(3)"`); `sectionLabel` is
     its section label in the structural layer (for example
@@ -9248,6 +9431,8 @@ structure Rule where
   eiReviewCond : Option EiReviewCond := none
   extraordinaryRemedyCond : Option ExtraordinaryRemedyCond := none
   summaryConvictionInformationCond : Option SummaryConvictionInformationCond := none
+  remoteWitnessCond : Option RemoteWitnessCond := none
+  commissionEvidenceCond : Option CommissionEvidenceCond := none
   ccBhtCond : Option CcBhtCond := none
   /-- Alternative sets of jointly required facts for Division IV applicability. -/
   importedSupplyCond : Option (List (List ImportedSupplyFact)) := none
