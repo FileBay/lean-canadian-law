@@ -1914,7 +1914,28 @@
         }
       }
     ],
-    "applicabilityReview": "Criminal Code s. 333.11 was enacted by 2026 c. 11 s. 9. Bail and Sentencing Reform Act s. 84(1) brings ss. 2–55 (including s. 9) into force 30 days after assent (2026-07-15); s. 58(1) limits the enacted s. 333.11 provisions to offences committed on or after commencement. The current block conditions omit that event-date limit, affecting both 333.11 rules. Criminal Code s. 333.2 was enacted by 2024 c. 17 s. 370; s. 379 brings Division 35 into force 30 days after assent (2024-07-20). Section 337 is expressly repealed. No other in-scope commencement or transition issue was identified."
+    "applicabilityReview": "Criminal Code s. 333.11 was enacted by 2026 c. 11 s. 9. Bail and Sentencing Reform Act s. 84(1) brings ss. 2–55 (including s. 9) into force 30 days after assent (2026-07-15); s. 58(1) limits the enacted s. 333.11 provisions to offences committed on or after commencement. The current block conditions omit that event-date limit, affecting both 333.11 rules. Criminal Code s. 333.2 was enacted by 2024 c. 17 s. 370; s. 379 brings Division 35 into force 30 days after assent (2024-07-20). Section 337 is expressly repealed. No other in-scope commencement or transition issue was identified.",
+    "excludedRepealSections": {
+      "337": {
+        "English": {
+          "sourcePath": "src-data/laws-lois-xml/eng/acts/C-46.xml",
+          "fullOfficialText": "337 [Repealed, 2018, c. 29, s. 33]",
+          "inForceStartDate": "2018-12-13",
+          "lastAmendedDate": "2018-12-13"
+        },
+        "French": {
+          "sourcePath": "src-data/laws-lois-xml/fra/lois/C-46.xml",
+          "fullOfficialText": "337 [Abrogé, 2018, ch. 29, art. 33]",
+          "inForceStartDate": "2018-12-13",
+          "lastAmendedDate": "2018-12-13"
+        }
+      },
+      "reason": "Section 337 is a repeal placeholder and is not among the 12 live sections in the block scope."
+    },
+    "dependencies": {
+      "block": "cc-theft-robbery",
+      "scope": "Use its rules and definitions for theft and referenced ss. 333.1, 334 and 348; outside-closure provisions were not exhaustively re-judged in this run."
+    }
   },
   "rulePackets": [
     {

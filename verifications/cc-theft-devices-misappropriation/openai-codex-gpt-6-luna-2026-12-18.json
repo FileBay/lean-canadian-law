@@ -3002,7 +3002,7 @@
     },
     "comparators": "Not applicable: zero typed formulas.",
     "boundary": "Not applicable: zero typed formulas.",
-    "lake": "Queued behind the LeanLawBar single-build slot at review time; completion status to be recorded after the throttled build returns.",
+    "lake": "This run invoked lake build CaLaw via the LeanLawBar shim; the command is still queued behind the shared one-build slot, so this run has no current result. The prior block artifact openai-codex-gpt-6-luna-2026-12-16.md reports lake build CaLaw completed successfully (159 jobs). No CaLaw or block-generator source file changed between that build and this verification commit.",
     "applicabilityReview": "XML in-force-start-date metadata checked in both languages: s. 333.11 from 2026-07-15; s. 333.2 from 2024-07-20; other live rules’ sections from dates recorded in the packet. Section 337 is an express repeal placeholder and has no rule. The block has no typed formula or transition claim; versions after the pinned consolidation were not checked."
   },
   "adjudicationsAgainstPriorRuns": [

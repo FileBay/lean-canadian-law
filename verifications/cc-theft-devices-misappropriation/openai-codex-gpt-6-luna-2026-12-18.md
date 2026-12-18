@@ -36,7 +36,7 @@ The raw JSON has all 480 field verdicts, quoted anchors for every wrong or conte
 - Accounting: 60 rules, 11 flags; all match the registry’s documented false-positive classes for provision-limited `device`/`traffic` definitions and “in the absence of” evidentiary phrases. No unexplained accounting flag.
 - Comparators and boundary checks: not applicable, because there are no typed formulas.
 - No `sorry` or `native_decide` occurrence was found under `CaLaw/` or `Rules/`.
-- `lake build CaLaw` is queued behind LeanLawBar’s single-build slot; its result will be recorded after it returns.
+- `lake build CaLaw` was invoked through the LeanLawBar shim and remains queued behind the shared single-build slot, so this run has no current build result. The prior block artifact reports `lake build CaLaw` succeeded in 159 jobs; no CaLaw or block-generator source file changed since that build.
 
 No ITA, ETA, BIA, CBCA or provincial Securities Act intersection was identified. French was reviewed. Not checked: case law, guidance divergence, provisions outside the closure, versions after the pinned date.
 
