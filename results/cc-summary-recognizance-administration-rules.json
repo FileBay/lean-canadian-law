@@ -35,7 +35,7 @@
         "kind": "notwithstanding",
         "target": "769",
         "words": "Despite section 769",
-        "note": "The usual definition of proceedings for Part XXV does not displace this incorporation. The referenced procedure remains outside this block.",
+        "note": "Section 769 deals with adapted judicial interim release after surety surrender and committal. The referenced procedure remains outside this block.",
         "targetEncoded": false
       }
     ],
@@ -56,7 +56,7 @@
     "conditions": [
       "The originating provision is one of section 83.3 and sections 810 to 810.2.",
       "The person is bound by the order.",
-      "In the other territorial division the person becomes resident, is charged with or convicted of an offence, or is discharged of an offence under section 730. An offence under section 811 is included.",
+      "In a territorial division other than the one where the order was made, the person becomes resident, is charged with or convicted of an offence, or is discharged under section 730 in respect of an offence. This includes a section 811 offence.",
       "A peace officer or the Attorney General applies."
     ],
     "overrides": [
@@ -193,7 +193,7 @@
     "actor": "the Attorney General of a province or the minister of justice of a territory",
     "statement": "Apply the mandatory provincial or territorial designations and specifications in paragraphs (a) to (h) to the listed Code routes. SOR/2014-304 sections 16 and 18 omit the section 810.011 and 810.03 routes from their express coverage and prescription lists.",
     "conditions": [
-      "The recognizance or sample comes within section 810, 810.01, 810.011, 810.03, 810.1 or 810.2.",
+      "The measure is for the purposes of section 810, 810.01, 810.011, 810.03, 810.1 or 810.2.",
       "Only the authority's province or territory is concerned."
     ],
     "overrides": [
@@ -220,7 +220,7 @@
     "actor": "the Attorney General of a province or the minister of justice of a territory",
     "statement": "Designate the persons or classes of persons allowed to take the samples.",
     "conditions": [
-      "The recognizance or sample comes within section 810, 810.01, 810.011, 810.03, 810.1 or 810.2.",
+      "The measure is for the purposes of section 810, 810.01, 810.011, 810.03, 810.1 or 810.2.",
       "Only the authority's province or territory is concerned.",
       "The authority is subject to the applicable regulations."
     ],
@@ -241,7 +241,7 @@
     "actor": "the Attorney General of a province or the minister of justice of a territory",
     "statement": "Designate the places or classes of places at which samples are taken.",
     "conditions": [
-      "The recognizance or sample comes within section 810, 810.01, 810.011, 810.03, 810.1 or 810.2.",
+      "The measure is for the purposes of section 810, 810.01, 810.011, 810.03, 810.1 or 810.2.",
       "Only the authority's province or territory is concerned.",
       "The authority is subject to the applicable regulations."
     ],
@@ -261,7 +261,7 @@
     "actor": "the Attorney General of a province or the minister of justice of a territory",
     "statement": "Specify how samples are taken.",
     "conditions": [
-      "The recognizance or sample comes within section 810, 810.01, 810.011, 810.03, 810.1 or 810.2.",
+      "The measure is for the purposes of section 810, 810.01, 810.011, 810.03, 810.1 or 810.2.",
       "Only the authority's province or territory is concerned.",
       "The authority is subject to the applicable regulations."
     ],
@@ -281,7 +281,7 @@
     "actor": "the Attorney General of a province or the minister of justice of a territory",
     "statement": "Specify how samples are analyzed.",
     "conditions": [
-      "The recognizance or sample comes within section 810, 810.01, 810.011, 810.03, 810.1 or 810.2.",
+      "The measure is for the purposes of section 810, 810.01, 810.011, 810.03, 810.1 or 810.2.",
       "Only the authority's province or territory is concerned.",
       "The authority is subject to the applicable regulations."
     ],
@@ -301,7 +301,7 @@
     "actor": "the Attorney General of a province or the minister of justice of a territory",
     "statement": "Specify how samples are stored, handled and destroyed.",
     "conditions": [
-      "The recognizance or sample comes within section 810, 810.01, 810.011, 810.03, 810.1 or 810.2.",
+      "The measure is for the purposes of section 810, 810.01, 810.011, 810.03, 810.1 or 810.2.",
       "Only the authority's province or territory is concerned.",
       "The authority is subject to the applicable regulations."
     ],
@@ -321,7 +321,7 @@
     "actor": "the Attorney General of a province or the minister of justice of a territory",
     "statement": "Specify how records of sample analysis results are protected and destroyed.",
     "conditions": [
-      "The recognizance or sample comes within section 810, 810.01, 810.011, 810.03, 810.1 or 810.2.",
+      "The measure is for the purposes of section 810, 810.01, 810.011, 810.03, 810.1 or 810.2.",
       "Only the authority's province or territory is concerned.",
       "The authority is subject to the applicable regulations."
     ],
@@ -341,7 +341,7 @@
     "actor": "the Attorney General of a province or the minister of justice of a territory",
     "statement": "Designate the persons or classes of persons allowed to destroy samples.",
     "conditions": [
-      "The recognizance or sample comes within section 810, 810.01, 810.011, 810.03, 810.1 or 810.2.",
+      "The measure is for the purposes of section 810, 810.01, 810.011, 810.03, 810.1 or 810.2.",
       "Only the authority's province or territory is concerned.",
       "The authority is subject to the applicable regulations."
     ],
@@ -362,7 +362,7 @@
     "actor": "the Attorney General of a province or the minister of justice of a territory",
     "statement": "Designate the persons or classes of persons allowed to destroy records of the sample analysis results.",
     "conditions": [
-      "The recognizance or sample comes within section 810, 810.01, 810.011, 810.03, 810.1 or 810.2.",
+      "The measure is for the purposes of section 810, 810.01, 810.011, 810.03, 810.1 or 810.2.",
       "Only the authority's province or territory is concerned.",
       "The authority is subject to the applicable regulations."
     ],
@@ -408,7 +408,7 @@
     "section": "810.3",
     "kind": "power",
     "actor": "the Attorney General of a province or the minister of justice of a territory",
-    "statement": "Designate persons or classes of persons to make sample demands under the printed paragraphs 810(3.02)(b), 810.01(4.1)(f), 810.011(6)(e), 810.03(7)(g), 810.1(3.02)(h) and 810.2(4.1)(f). The printed section 810.03(7)(g) is unresolved. Its numbering differs from the actual section 810.03(6)(g) sampling condition. SOR/2014-304 sections 16 and 18 omit the section 810.011 and 810.03 routes from their express coverage and prescription lists.",
+    "statement": "Designate persons or classes of persons to make sample demands under the printed paragraphs 810(3.02)(b), 810.01(4.1)(f), 810.011(6)(e), 810.03(7)(g), 810.1(3.02)(h) and 810.2(4.1)(f). The printed section 810.03(7)(g) is unresolved. Its numbering differs from the actual section 810.03(6)(g) sampling condition. Application through the printed paragraph is unresolved. SOR/2014-304 sections 16 and 18 omit the section 810.011 and 810.03 routes from their express coverage and prescription lists.",
     "conditions": [
       "Only the authority's province or territory is concerned.",
       "The authority is subject to the applicable regulations.",
@@ -429,7 +429,7 @@
     "section": "810.3",
     "kind": "power",
     "actor": "the Attorney General of a province or the minister of justice of a territory",
-    "statement": "Designate persons or classes of persons to specify a defendant's regular sampling intervals under the printed paragraphs 810(3.02)(c), 810.01(4.1)(g), 810.011(6)(f), 810.03(7)(h), 810.1(3.02)(i) and 810.2(4.1)(g). The printed section 810.03(7)(h) is unresolved. Its numbering differs from the actual section 810.03(6)(h) interval condition. SOR/2014-304 sections 16 and 18 omit the section 810.011 and 810.03 routes from their express coverage and prescription lists.",
+    "statement": "Designate persons or classes of persons to specify a defendant's regular sampling intervals under the printed paragraphs 810(3.02)(c), 810.01(4.1)(g), 810.011(6)(f), 810.03(7)(h), 810.1(3.02)(i) and 810.2(4.1)(g). The printed section 810.03(7)(h) is unresolved. Its numbering differs from the actual section 810.03(6)(h) interval condition. Application through the printed paragraph is unresolved. SOR/2014-304 sections 16 and 18 omit the section 810.011 and 810.03 routes from their express coverage and prescription lists.",
     "conditions": [
       "Only the authority's province or territory is concerned.",
       "The authority is subject to the applicable regulations.",
@@ -452,7 +452,7 @@
     "actor": "a person performing covered acts on samples or result records",
     "statement": "Take, analyze, store, handle or destroy samples, and protect or destroy records of their analysis results, only in accordance with the designations and specifications made under subsection (1).",
     "conditions": [
-      "The recognizance or sample comes within section 810, 810.01, 810.011, 810.03, 810.1 or 810.2."
+      "The sample is referred to in one of sections 810, 810.01, 810.011, 810.03, 810.1 and 810.2."
     ],
     "overrides": [
       {
@@ -478,7 +478,7 @@
     "actor": "the Attorney General of a province or the minister of justice of a territory or a person they authorize",
     "statement": "Cause all samples to be destroyed within the period prescribed by regulation, except where they are reasonably expected to be used as evidence in a section 811 offence proceeding. The regulation's one-year period is checked only within its express scope.",
     "conditions": [
-      "The recognizance or sample comes within section 810, 810.01, 810.011, 810.03, 810.1 or 810.2."
+      "The bodily substance was provided under a recognizance made under section 810, 810.01, 810.011, 810.03, 810.1 or 810.2."
     ],
     "overrides": [
       {
@@ -520,7 +520,7 @@
     "actor": "the Governor in Council",
     "statement": "Prescribe bodily substances for the six listed Code routes. SOR/2014-304 sections 16 and 18 omit the section 810.011 and 810.03 routes from their express coverage and prescription lists.",
     "conditions": [
-      "The recognizance or sample comes within section 810, 810.01, 810.011, 810.03, 810.1 or 810.2."
+      "The measure is for the purposes of section 810, 810.01, 810.011, 810.03, 810.1 or 810.2."
     ],
     "overrides": [],
     "quote": "prescribing bodily substances for the purposes of sections 810, 810.01, 810.011, 810.03, 810.1 and 810.2",
@@ -576,7 +576,7 @@
     "section": "810.3",
     "kind": "duty",
     "actor": "the officer or designated person specifying intervals in the notice",
-    "statement": "Specify the collection places, times and dates in the notice. The printed notice paragraphs are 810(3.02)(c), 810.01(4.1)(g), 810.011(6)(f), 810.03(7)(h), 810.1(3.02)(i) or 810.2(4.1)(g). The printed section 810.03(7)(h) is unresolved. Its numbering differs from the actual section 810.03(6)(h) interval condition. Form 51 repeats the printed citation.",
+    "statement": "Specify the collection places, times and dates in the notice. The printed notice paragraphs are 810(3.02)(c), 810.01(4.1)(g), 810.011(6)(f), 810.03(7)(h), 810.1(3.02)(i) or 810.2(4.1)(g). The printed section 810.03(7)(h) is unresolved. Its numbering differs from the actual section 810.03(6)(h) interval condition. Application through the printed paragraph is unresolved. Form 51 repeats the printed citation.",
     "conditions": [
       "The notice concerns periodic sampling for a condition in the quoted list."
     ],
@@ -594,7 +594,8 @@
     "actor": "the person taking the first sample",
     "statement": "Take the first sample only after at least 24 hours have elapsed since the defendant was served with the notice.",
     "conditions": [
-      "At least 24 hours have elapsed since service of the notice on the defendant."
+      "The defendant was served with a periodic-sampling notice for a condition under a paragraph listed in section 810.3(6). The printed section 810.03(7)(h) route remains unresolved.",
+      "The first sample would be taken fewer than 24 hours after service of the notice on the defendant."
     ],
     "overrides": [],
     "quote": "The first sample may not be taken earlier than 24 hours after the defendant is served with the notice",
@@ -608,9 +609,10 @@
     "section": "810.3",
     "kind": "duty",
     "actor": "the person taking subsequent samples",
-    "statement": "Take subsequent samples at regular intervals of at least seven days.",
+    "statement": "When carrying out subsequent periodic sampling, follow regular intervals of at least seven days.",
     "conditions": [
-      "Further samples are taken at regular intervals of at least seven days."
+      "The defendant was served with a periodic-sampling notice for a condition under a paragraph listed in section 810.3(6). The printed section 810.03(7)(h) route remains unresolved.",
+      "A subsequent sample is to be taken under the periodic notice."
     ],
     "overrides": [],
     "quote": "subsequent samples must be taken at regular intervals of at least seven days",
@@ -626,7 +628,7 @@
     "actor": "any person",
     "statement": "Use a bodily substance sample only to determine whether the defendant complies with a recognizance condition requiring abstinence from drugs, alcohol or other intoxicating substances.",
     "conditions": [
-      "The recognizance or sample comes within section 810, 810.01, 810.011, 810.03, 810.1 or 810.2."
+      "The bodily substance was provided under a recognizance made under section 810, 810.01, 810.011, 810.03, 810.1 or 810.2."
     ],
     "overrides": [
       {
@@ -652,7 +654,7 @@
     "actor": "any person",
     "statement": "Do not use, disclose or allow disclosure of sample analysis results, subject to subsection (3).",
     "conditions": [
-      "The recognizance or sample comes within section 810, 810.01, 810.011, 810.03, 810.1 or 810.2."
+      "The analysis results come from a bodily substance provided under a recognizance made under section 810, 810.01, 810.011, 810.03, 810.1 or 810.2."
     ],
     "overrides": [
       {
@@ -678,7 +680,7 @@
     "actor": "a person disclosing analysis results",
     "statement": "Disclose the analysis results to the defendant to whom they relate.",
     "conditions": [
-      "The recognizance or sample comes within section 810, 810.01, 810.011, 810.03, 810.1 or 810.2.",
+      "The analysis results come from a bodily substance provided under a recognizance made under section 810, 810.01, 810.011, 810.03, 810.1 or 810.2.",
       "The disclosure is to the defendant to whom the results relate."
     ],
     "overrides": [],
@@ -697,7 +699,7 @@
     "actor": "a person using or disclosing analysis results",
     "statement": "Use or disclose the analysis results during an investigation of, or a proceeding for, a section 811 offence.",
     "conditions": [
-      "The recognizance or sample comes within section 810, 810.01, 810.011, 810.03, 810.1 or 810.2.",
+      "The analysis results come from a bodily substance provided under a recognizance made under section 810, 810.01, 810.011, 810.03, 810.1 or 810.2.",
       "The use or disclosure is in an investigation of, or a proceeding for, an offence under section 811."
     ],
     "overrides": [],
@@ -717,7 +719,7 @@
     "actor": "a person using or disclosing analysis results",
     "statement": "Use or disclose the analysis results for statistical or other research purposes if made anonymous.",
     "conditions": [
-      "The recognizance or sample comes within section 810, 810.01, 810.011, 810.03, 810.1 or 810.2.",
+      "The analysis results come from a bodily substance provided under a recognizance made under section 810, 810.01, 810.011, 810.03, 810.1 or 810.2.",
       "The results have been made anonymous and are used or disclosed for statistical or other research purposes."
     ],
     "overrides": [],
@@ -857,9 +859,8 @@
     "actor": "the court determining admissibility",
     "statement": "A qualifying analyst certificate is admissible for the listed abstinence-breach prosecution. Subsection (3) sets the additional pretrial notice and copy requirement.",
     "conditions": [
-      "The recognizance or sample comes within section 810, 810.01, 810.011, 810.03, 810.1 or 810.2.",
-      "The prosecution alleges breach of a recognizance condition requiring abstinence from drugs, alcohol or other intoxicating substances.",
-      "The certificate purports to be signed by an analyst and states that the analyst analyzed a bodily substance sample and gives the result.",
+      "The prosecution alleges breach of a condition in a recognizance under section 810, 810.01, 810.011, 810.03, 810.1 or 810.2 requiring the defendant to abstain from drugs, alcohol or other intoxicating substances.",
+      "The certificate purports to be signed by an analyst and records that analyst's analysis and result for a bodily substance sample in the covered prosecution.",
       "The pretrial notice and copy requirement in subsection (3) is met."
     ],
     "overrides": [],
@@ -878,12 +879,19 @@
     "actor": "the court assessing the certificate's evidentiary effect",
     "statement": "Treat the admitted certificate as proof of its statements without proof of signature or the signer's official character, absent evidence to the contrary.",
     "conditions": [
-      "The recognizance or sample comes within section 810, 810.01, 810.011, 810.03, 810.1 or 810.2.",
-      "The prosecution alleges breach of a recognizance condition requiring abstinence from drugs, alcohol or other intoxicating substances.",
-      "The certificate purports to be signed by an analyst and states that the analyst analyzed a bodily substance sample and gives the result.",
+      "The prosecution alleges breach of a condition in a recognizance under section 810, 810.01, 810.011, 810.03, 810.1 or 810.2 requiring the defendant to abstain from drugs, alcohol or other intoxicating substances.",
+      "The certificate purports to be signed by an analyst and records that analyst's analysis and result for a bodily substance sample in the covered prosecution.",
       "The certificate is admitted and no evidence to the contrary appears."
     ],
-    "overrides": [],
+    "overrides": [
+      {
+        "kind": "exception",
+        "target": "rebuttable proof effect of the admitted certificate",
+        "words": "in the absence of evidence to the contrary",
+        "note": "Contrary evidence qualifies the proof effect of the statements. It does not make the certificate inadmissible.",
+        "targetEncoded": false
+      }
+    ],
     "quote": "in the absence of evidence to the contrary, is proof of the statements contained in the certificate without proof of the signature or official character",
     "defLinks": [
       "CC-811.1-2"
@@ -917,7 +925,15 @@
     "conditions": [
       "The party intends to produce an analyst certificate in the prosecution."
     ],
-    "overrides": [],
+    "overrides": [
+      {
+        "kind": "exception",
+        "target": "811.1(1)",
+        "words": "unless the party intending to produce it has, before the trial, given reasonable notice and a copy of the certificate",
+        "note": "Without both pretrial notice and copy, the certificate is inadmissible despite subsection (1).",
+        "targetEncoded": true
+      }
+    ],
     "quote": "before the trial, given reasonable notice and a copy of the certificate to the party against whom it is to be produced",
     "defLinks": [],
     "amounts": [],

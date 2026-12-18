@@ -73,23 +73,29 @@ PROVIDERS = {
 AUTHORITY = "the Attorney General of a province or the minister of justice of a territory"
 PROVINCIAL_JUDGE = "a provincial court judge"
 ORIGINS = "The originating provision is one of section 83.3 and sections 810 to 810.2."
-SIX_BONDS = "The recognizance or sample comes within section 810, 810.01, 810.011, 810.03, 810.1 or 810.2."
+SAMPLE_ORIGINS = "The measure is for the purposes of section 810, 810.01, 810.011, 810.03, 810.1 or 810.2."
+REFERRED_SAMPLES = "The sample is referred to in one of sections 810, 810.01, 810.011, 810.03, 810.1 and 810.2."
+COVERED_SAMPLE = "The bodily substance was provided under a recognizance made under section 810, 810.01, 810.011, 810.03, 810.1 or 810.2."
+COVERED_RESULTS = "The analysis results come from a bodily substance provided under a recognizance made under section 810, 810.01, 810.011, 810.03, 810.1 or 810.2."
 REGULATIONS = "The authority is subject to the applicable regulations."
 LOCAL_SCOPE = "Only the authority's province or territory is concerned."
 ISSUING_CONSENT = "The two territorial divisions are not in the same province."
 FEDERAL_CONSENT = "The originating information was laid with the consent of the Attorney General of Canada."
-FIRST_SAMPLE = "At least 24 hours have elapsed since service of the notice on the defendant."
-LATER_SAMPLES = "Further samples are taken at regular intervals of at least seven days."
+PERIODIC_NOTICE = ("The defendant was served with a periodic-sampling notice for a condition under a paragraph listed "
+                   "in section 810.3(6). The printed section 810.03(7)(h) route remains unresolved.")
+FIRST_SAMPLE = "The first sample would be taken fewer than 24 hours after service of the notice on the defendant."
+LATER_SAMPLES = "A subsequent sample is to be taken under the periodic notice."
 RESULT_CONCERNED = "The disclosure is to the defendant to whom the results relate."
 RESULT_PROCEEDING = "The use or disclosure is in an investigation of, or a proceeding for, an offence under section 811."
 RESULT_RESEARCH = "The results have been made anonymous and are used or disclosed for statistical or other research purposes."
-CERTIFICATE = "The certificate purports to be signed by an analyst and states that the analyst analyzed a bodily substance sample and gives the result."
-ABSTINENCE_PROSECUTION = "The prosecution alleges breach of a recognizance condition requiring abstinence from drugs, alcohol or other intoxicating substances."
+CERTIFICATE = "The certificate purports to be signed by an analyst and records that analyst's analysis and result for a bodily substance sample in the covered prosecution."
+ABSTINENCE_PROSECUTION = ("The prosecution alleges breach of a condition in a recognizance under section 810, 810.01, "
+                         "810.011, 810.03, 810.1 or 810.2 requiring the defendant to abstain from drugs, alcohol or other intoxicating substances.")
 DEMAND_REFS = "810(3.02)(b), 810.01(4.1)(f), 810.011(6)(e), 810.03(7)(g), 810.1(3.02)(h) and 810.2(4.1)(f)"
 INTERVAL_REFS = "810(3.02)(c), 810.01(4.1)(g), 810.011(6)(f), 810.03(7)(h), 810.1(3.02)(i) and 810.2(4.1)(g)"
 NOTICE_REFS = "810(3.02)(c), 810.01(4.1)(g), 810.011(6)(f), 810.03(7)(h), 810.1(3.02)(i) or 810.2(4.1)(g)"
-DEMAND_GAP = "The printed section 810.03(7)(g) is unresolved. Its numbering differs from the actual section 810.03(6)(g) sampling condition."
-INTERVAL_GAP = "The printed section 810.03(7)(h) is unresolved. Its numbering differs from the actual section 810.03(6)(h) interval condition."
+DEMAND_GAP = "The printed section 810.03(7)(g) is unresolved. Its numbering differs from the actual section 810.03(6)(g) sampling condition. Application through the printed paragraph is unresolved."
+INTERVAL_GAP = "The printed section 810.03(7)(h) is unresolved. Its numbering differs from the actual section 810.03(6)(h) interval condition. Application through the printed paragraph is unresolved."
 REG_SCOPE_GAP = "SOR/2014-304 sections 16 and 18 omit the section 810.011 and 810.03 routes from their express coverage and prescription lists."
 
 
@@ -104,13 +110,13 @@ DATA = [
          "Despite section 769, sections 714.1 to 714.8 and Part XXII.01 apply, with any necessary modifications",
          conditions=("The proceeding is under section 810.21.",),
          overrides=(edge("notwithstanding", "769", "Despite section 769",
-                         "The usual definition of proceedings for Part XXV does not displace this incorporation. The referenced procedure remains outside this block."),),
+                         "Section 769 deals with adapted judicial interim release after surety surrender and committal. The referenced procedure remains outside this block."),),
          definitions=(PROCEEDINGS,)),
     rule("810.22(1)", "power", PROVINCIAL_JUDGE,
          "On application, transfer the order to a provincial court judge in the other territorial division, subject to the consent triggers in subsection (2).",
          "on application of a peace officer or the Attorney General, a provincial court judge may, subject to subsection (2), transfer the order",
          conditions=(ORIGINS, "The person is bound by the order.",
-                     "In the other territorial division the person becomes resident, is charged with or convicted of an offence, or is discharged of an offence under section 730. An offence under section 811 is included.",
+                     "In a territorial division other than the one where the order was made, the person becomes resident, is charged with or convicted of an offence, or is discharged under section 730 in respect of an offence. This includes a section 811 offence.",
                      "A peace officer or the Attorney General applies."),
          overrides=(edge("subjectTo", "810.22(2)", "subject to subsection (2)"),),
          definitions=(PERSON, ORDER, AG, PEACE_OFFICER, JUDGE)),
@@ -141,32 +147,32 @@ DATA = [
     rule("810.3(1)", "applicationGate", AUTHORITY,
          f"Apply the mandatory provincial or territorial designations and specifications in paragraphs (a) to (h) to the listed Code routes. {REG_SCOPE_GAP}",
          "subject to the regulations, the Attorney General of a province or the minister of justice of a territory shall",
-         conditions=(SIX_BONDS, LOCAL_SCOPE),
+         conditions=(SAMPLE_ORIGINS, LOCAL_SCOPE),
          overrides=(edge("subjectTo", "the regulations", "subject to the regulations",
                          "Regulatory coverage, written capability notice and provincial or territorial implementation are external."),),
          definitions=(AG,)),
     rule("810.3(1)(a)", "duty", AUTHORITY, "Designate the persons or classes of persons allowed to take the samples.",
          "designate the persons or classes of persons that may take samples of bodily substances",
-         conditions=(SIX_BONDS, LOCAL_SCOPE, REGULATIONS), definitions=(AG, PERSON)),
+         conditions=(SAMPLE_ORIGINS, LOCAL_SCOPE, REGULATIONS), definitions=(AG, PERSON)),
     rule("810.3(1)(b)", "duty", AUTHORITY, "Designate the places or classes of places at which samples are taken.",
          "designate the places or classes of places at which the samples are to be taken",
-         conditions=(SIX_BONDS, LOCAL_SCOPE, REGULATIONS), definitions=(AG,)),
+         conditions=(SAMPLE_ORIGINS, LOCAL_SCOPE, REGULATIONS), definitions=(AG,)),
     rule("810.3(1)(c)", "duty", AUTHORITY, "Specify how samples are taken.", "specify the manner in which the samples are to be taken",
-         conditions=(SIX_BONDS, LOCAL_SCOPE, REGULATIONS), definitions=(AG,)),
+         conditions=(SAMPLE_ORIGINS, LOCAL_SCOPE, REGULATIONS), definitions=(AG,)),
     rule("810.3(1)(d)", "duty", AUTHORITY, "Specify how samples are analyzed.", "specify the manner in which the samples are to be analyzed",
-         conditions=(SIX_BONDS, LOCAL_SCOPE, REGULATIONS), definitions=(AG,)),
+         conditions=(SAMPLE_ORIGINS, LOCAL_SCOPE, REGULATIONS), definitions=(AG,)),
     rule("810.3(1)(e)", "duty", AUTHORITY, "Specify how samples are stored, handled and destroyed.",
          "specify the manner in which the samples are to be stored, handled and destroyed",
-         conditions=(SIX_BONDS, LOCAL_SCOPE, REGULATIONS), definitions=(AG,)),
+         conditions=(SAMPLE_ORIGINS, LOCAL_SCOPE, REGULATIONS), definitions=(AG,)),
     rule("810.3(1)(f)", "duty", AUTHORITY, "Specify how records of sample analysis results are protected and destroyed.",
          "specify the manner in which the records of the results of the analysis of the samples are to be protected and destroyed",
-         conditions=(SIX_BONDS, LOCAL_SCOPE, REGULATIONS), definitions=(AG,)),
+         conditions=(SAMPLE_ORIGINS, LOCAL_SCOPE, REGULATIONS), definitions=(AG,)),
     rule("810.3(1)(g)", "duty", AUTHORITY, "Designate the persons or classes of persons allowed to destroy samples.",
          "designate the persons or classes of persons that may destroy the samples",
-         conditions=(SIX_BONDS, LOCAL_SCOPE, REGULATIONS), definitions=(AG, PERSON)),
+         conditions=(SAMPLE_ORIGINS, LOCAL_SCOPE, REGULATIONS), definitions=(AG, PERSON)),
     rule("810.3(1)(h)", "duty", AUTHORITY, "Designate the persons or classes of persons allowed to destroy records of the sample analysis results.",
          "designate the persons or classes of persons that may destroy the records of the results of the analysis of the samples",
-         conditions=(SIX_BONDS, LOCAL_SCOPE, REGULATIONS), definitions=(AG, PERSON)),
+         conditions=(SAMPLE_ORIGINS, LOCAL_SCOPE, REGULATIONS), definitions=(AG, PERSON)),
     rule("810.3(2)", "power", AUTHORITY,
          "Exercise the separate discretionary provincial or territorial designation powers in paragraphs (a) and (b).",
          "Subject to the regulations, the Attorney General of a province or the minister of justice of a territory may",
@@ -186,14 +192,14 @@ DATA = [
     rule("810.3(3)", "prohibition", "a person performing covered acts on samples or result records",
          "Take, analyze, store, handle or destroy samples, and protect or destroy records of their analysis results, only in accordance with the designations and specifications made under subsection (1).",
          "except in accordance with the designations and specifications made under subsection (1)",
-         conditions=(SIX_BONDS,),
+         conditions=(REFERRED_SAMPLES,),
          overrides=(edge("exception", "prohibition on handling samples or records under section 810.3(3)", "except in accordance with the designations and specifications made under subsection (1)",
                          "Compliance with the subsection (1) designations and specifications is the exception to the prohibition."),),
          definitions=(PERSON,)),
     rule("810.3(4)", "duty", AUTHORITY + " or a person they authorize",
          "Cause all samples to be destroyed within the period prescribed by regulation, except where they are reasonably expected to be used as evidence in a section 811 offence proceeding. The regulation's one-year period is checked only within its express scope.",
          "shall cause all samples of bodily substances provided under a recognizance",
-         conditions=(SIX_BONDS,),
+         conditions=(COVERED_SAMPLE,),
          overrides=(edge("exception", "duty to destroy samples under section 810.3(4)", "unless the samples are reasonably expected to be used as evidence in a proceeding for an offence under section 811",
                          "The exception depends on reasonably expected use as evidence. The section 811 reference identifies the offence and remains in force."),),
          definitions=(AG, PERSON, PROCEEDINGS)),
@@ -203,7 +209,7 @@ DATA = [
     rule("810.3(5)(a)", "power", "the Governor in Council",
          f"Prescribe bodily substances for the six listed Code routes. {REG_SCOPE_GAP}",
          "prescribing bodily substances for the purposes of sections 810, 810.01, 810.011, 810.03, 810.1 and 810.2",
-         conditions=(SIX_BONDS,)),
+         conditions=(SAMPLE_ORIGINS,)),
     rule("810.3(5)(b)", "power", "the Governor in Council",
          "Make regulations respecting the designations and specifications under subsections (1) and (2). English joins those subsections with ‘and’ and French with ‘ou’.",
          "respecting the designations and specifications referred to in subsections (1) and (2)"),
@@ -220,35 +226,35 @@ DATA = [
     rule("810.3(6)", "prohibition", "the person taking the first sample",
          "Take the first sample only after at least 24 hours have elapsed since the defendant was served with the notice.",
          "The first sample may not be taken earlier than 24 hours after the defendant is served with the notice",
-         limb="FIRST", conditions=(FIRST_SAMPLE,)),
+         limb="FIRST", conditions=(PERIODIC_NOTICE, FIRST_SAMPLE)),
     rule("810.3(6)", "duty", "the person taking subsequent samples",
-         "Take subsequent samples at regular intervals of at least seven days.",
+         "When carrying out subsequent periodic sampling, follow regular intervals of at least seven days.",
          "subsequent samples must be taken at regular intervals of at least seven days",
-         limb="LATER", conditions=(LATER_SAMPLES,)),
+         limb="LATER", conditions=(PERIODIC_NOTICE, LATER_SAMPLES)),
     rule("810.4(1)", "prohibition", "any person",
          "Use a bodily substance sample only to determine whether the defendant complies with a recognizance condition requiring abstinence from drugs, alcohol or other intoxicating substances.",
          "except for the purpose of determining whether a defendant is complying with a condition in the recognizance",
-         conditions=(SIX_BONDS,),
+         conditions=(COVERED_SAMPLE,),
          overrides=(edge("exception", "prohibition on raw-sample use under section 810.4(1)", "except for the purpose of determining whether a defendant is complying with a condition in the recognizance",
                          "The exception qualifies the raw-sample prohibition in this same subsection."),),
          definitions=(PERSON,)),
     rule("810.4(2)", "prohibition", "any person",
          "Do not use, disclose or allow disclosure of sample analysis results, subject to subsection (3).",
          "Subject to subsection (3), no person shall use, disclose or allow the disclosure of the results",
-         conditions=(SIX_BONDS,),
+         conditions=(COVERED_RESULTS,),
          overrides=(edge("subjectTo", "810.4(3)", "Subject to subsection (3)"),), definitions=(PERSON,)),
     rule("810.4(3)", "permission", "a person disclosing analysis results",
          "Disclose the analysis results to the defendant to whom they relate.",
          "may be disclosed to the defendant to whom they relate",
-         conditions=(SIX_BONDS, RESULT_CONCERNED), definitions=(PERSON,)),
+         conditions=(COVERED_RESULTS, RESULT_CONCERNED), definitions=(PERSON,)),
     rule("810.4(3)", "permission", "a person using or disclosing analysis results",
          "Use or disclose the analysis results during an investigation of, or a proceeding for, a section 811 offence.",
          "may also be used or disclosed in the course of an investigation of, or in a proceeding for, an offence under section 811",
-         limb="BREACH", conditions=(SIX_BONDS, RESULT_PROCEEDING), definitions=(PERSON, PROCEEDINGS)),
+         limb="BREACH", conditions=(COVERED_RESULTS, RESULT_PROCEEDING), definitions=(PERSON, PROCEEDINGS)),
     rule("810.4(3)", "permission", "a person using or disclosing analysis results",
          "Use or disclose the analysis results for statistical or other research purposes if made anonymous.",
          "if the results are made anonymous, for statistical or other research purposes",
-         limb="RESEARCH", conditions=(SIX_BONDS, RESULT_RESEARCH), definitions=(PERSON,)),
+         limb="RESEARCH", conditions=(COVERED_RESULTS, RESULT_RESEARCH), definitions=(PERSON,)),
     rule("810.4(4)", "penalty", "a person who contravenes subsection (1) or (2)",
          "Contravention of the sample-use prohibition or the result-use and disclosure prohibition is an offence punishable on summary conviction.",
          "Every person who contravenes subsection (1) or (2) is guilty of an offence punishable on summary conviction",
@@ -281,12 +287,15 @@ DATA = [
     rule("811.1(1)", "applicationGate", "the court determining admissibility",
          "A qualifying analyst certificate is admissible for the listed abstinence-breach prosecution. Subsection (3) sets the additional pretrial notice and copy requirement.",
          "the analyst has analyzed a sample of a bodily substance and that states the result of the analysis is admissible in evidence",
-         conditions=(SIX_BONDS, ABSTINENCE_PROSECUTION, CERTIFICATE, "The pretrial notice and copy requirement in subsection (3) is met."),
+         conditions=(ABSTINENCE_PROSECUTION, CERTIFICATE, "The pretrial notice and copy requirement in subsection (3) is met."),
          definitions=(ANALYST,)),
     rule("811.1(1)", "applicationGate", "the court assessing the certificate's evidentiary effect",
          "Treat the admitted certificate as proof of its statements without proof of signature or the signer's official character, absent evidence to the contrary.",
          "in the absence of evidence to the contrary, is proof of the statements contained in the certificate without proof of the signature or official character",
-         limb="PROOF", conditions=(SIX_BONDS, ABSTINENCE_PROSECUTION, CERTIFICATE, "The certificate is admitted and no evidence to the contrary appears."),
+         limb="PROOF", conditions=(ABSTINENCE_PROSECUTION, CERTIFICATE, "The certificate is admitted and no evidence to the contrary appears."),
+         overrides=(edge("exception", "rebuttable proof effect of the admitted certificate",
+                         "in the absence of evidence to the contrary",
+                         "Contrary evidence qualifies the proof effect of the statements. It does not make the certificate inadmissible."),),
          definitions=(ANALYST,)),
     rule("811.1(2)", "definition", "the Act",
          "For section 811.1, use the analyst definition in section 320.11. The designation under paragraph 320.4(b)(ii) or (c) is an external requirement.",
@@ -295,7 +304,9 @@ DATA = [
     rule("811.1(3)", "applicationGate", "the party intending to produce the certificate",
          "Admissibility requires the intending party to give the opposing party both reasonable pretrial notice of intended production and a copy before trial.",
          "before the trial, given reasonable notice and a copy of the certificate to the party against whom it is to be produced",
-         conditions=("The party intends to produce an analyst certificate in the prosecution.",)),
+         conditions=("The party intends to produce an analyst certificate in the prosecution.",),
+         overrides=(edge("exception", "811.1(1)", "unless the party intending to produce it has, before the trial, given reasonable notice and a copy of the certificate",
+                         "Without both pretrial notice and copy, the certificate is inadmissible despite subsection (1)."),)),
     rule("811.1(4)", "power", "the party against whom the analyst certificate is produced",
          "With leave of the court, require the analyst to attend for cross-examination.",
          "may, with leave of the court, require the attendance of the analyst for cross-examination",
@@ -307,6 +318,7 @@ COMBINATIONS = (
     ("CC-810.21-2", "769", "notwithstanding"),
     ("CC-810.22-1", "810.22(2)", "subjectTo"),
     ("CC-810.4-2", "810.4(3)", "subjectTo"),
+    ("CC-811.1-3", "811.1(1)", "exception"),
 )
 GOLDEN_KINDS = {
     "CC-810.21-1": "power",
@@ -320,7 +332,9 @@ GOLDEN_CONDITIONS = (
     ("issuing_province", "CC-810.22-2-a", ISSUING_CONSENT),
     ("federal_consent", "CC-810.22-2-b", FEDERAL_CONSENT),
     ("first_sample_timing", "CC-810.3-6-FIRST", FIRST_SAMPLE),
-    ("subsequent_timing", "CC-810.3-6-LATER", LATER_SAMPLES),
+    ("first_sample_notice", "CC-810.3-6-FIRST", PERIODIC_NOTICE),
+    ("subsequent_sample_notice", "CC-810.3-6-LATER", PERIODIC_NOTICE),
+    ("subsequent_sampling", "CC-810.3-6-LATER", LATER_SAMPLES),
     ("identified_recipient", "CC-810.4-3", RESULT_CONCERNED),
     ("research_anonymity", "CC-810.4-3-RESEARCH", RESULT_RESEARCH),
     ("analyst_leave", "CC-811.1-4", "The court gives leave."),
