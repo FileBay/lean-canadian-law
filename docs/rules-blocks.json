@@ -3759,6 +3759,24 @@
           ],
           "statementHash": "stmt-64398ec1",
           "clearsJudgementQueue": false
+        },
+        {
+          "layer": "cross-family-judge",
+          "who": "Independent bilingual cross-family judge (Layer 4), Google Gemini 4 Hydrogen (High) with escalated Pro advisor review, blind to drafter and prior second-reading reasoning",
+          "date": "2026-12-18",
+          "sourceVersion": "Justice Canada laws-lois-xml commit 855cdfc65207a6906c414e09a77d7f93267c5356; C-46, Y-1.5, and C-23.7 EN/FR point-in-time 2026-07-18 (current-to 2026-07-21); I-21 EN/FR point-in-time 2024-11-27 (current-to 2025-07-24)",
+          "scope": "32 of 32 rules and 256 of 256 fields (kind, actor, statement, conditions, amounts, formula, overrides, defLinks), verified against both official EN/FR XML texts and Layer 0-2 checks",
+          "found": "247 ok, 1 wrong, 4 missing, 4 contestable across 256 fields (25 of 32 rules all-ok; 0 anchor failures); bilingual pass: 16 agree, 10 diverge-shared-meaning, 6 diverge-escalate; 3 Layer 6 escalations. Wrong: CC-738-1-C conditions (omits 'or threat' and inserts 'or loss' in conditions[5]). Missing: CC-739.4-1-ENFORCE and CC-739.4-1-REMIT defLinks (CC-716-COURT), CC-740-THEN defLinks (CC-2-PROP), CC-741-1-EFFECT overrides (deeming edge for 'as if it were a judgment...'). Contestable: CC-738-1-C statement, CC-739-A statement (omits FR 'versée par le tiers' and 'moyennant contrepartie' divergences), CC-739.4-1-ORDER conditions (drops 'by the regulations'), CC-740-THEN conditions (inverted EN/FR fine test joined with bare 'or'). Accounting T1 hit on CC-740.1-DURATION is an explained shared-section false positive from CC-740.1-DEEM.",
+          "artifact": "verifications/cc-sentencing-dispositions-restitution/google-gemini-4-hydrogen-2026-12-18.md and verifications/cc-sentencing-dispositions-restitution/google-gemini-4-hydrogen-2026-12-18.json",
+          "artifactSha256": "15fbaa6204d3dcfa129d5b1e1bdd2487921718a8afffb0653b4529ffe80e672b",
+          "notChecked": [
+            "case law",
+            "guidance divergence",
+            "provisions outside the closure",
+            "versions after the pinned date"
+          ],
+          "statementHash": "stmt-64398ec1",
+          "clearsJudgementQueue": false
         }
       ],
       "dependsOn": [
