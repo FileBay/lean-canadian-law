@@ -4,13 +4,14 @@ import CaLaw.Rules.CcAppealsSupremeCourt
 import CaLaw.Rules.CcJuryPriorConvictionsJurisdiction
 import CaLaw.Rules.FoundationsGeneral
 import CaLaw.Rules.CcJuryQualificationsEmpanelling
+import CaLaw.Rules.FalsePretences
 
 set_option maxRecDepth 16384
 
 namespace CaLaw.Rules.CcTrialJurisdiction
 open CaLaw.Rules
 
-def definitionIds : List String := [CcAppealsSupremeCourt.rule_CC_2_PROVINCIAL_COURT_JUDGE.id, CcAppealsSupremeCourt.rule_CC_2_PERSON.id, CcAppealsSupremeCourt.rule_CC_2_PROSECUTOR.id, CcAppealsSupremeCourt.rule_CC_2_ORGANIZATION.id, CcJuryQualificationsEmpanelling.rule_CC_2_COUNSEL.id, CcJuryPriorConvictionsJurisdiction.rule_CC_2_JUSTICE.id, FoundationsGeneral.rule_CC_2_VICTIM.id, "CC-552-JUDGE"]
+def definitionIds : List String := [CcAppealsSupremeCourt.rule_CC_2_PROVINCIAL_COURT_JUDGE.id, CcAppealsSupremeCourt.rule_CC_2_PERSON.id, CcAppealsSupremeCourt.rule_CC_2_PROSECUTOR.id, CcAppealsSupremeCourt.rule_CC_2_ORGANIZATION.id, CcJuryQualificationsEmpanelling.rule_CC_2_COUNSEL.id, CcJuryPriorConvictionsJurisdiction.rule_CC_2_JUSTICE.id, FoundationsGeneral.rule_CC_2_VICTIM.id, FoundationsGeneral.rule_CC_2_PROP.id, FoundationsGeneral.rule_CC_2_VS.id, FalsePretences.rule_CC_361_1.id, "CC-552-JUDGE"]
 
 def rule_CC_552_JUDGE : Rule :=
   { id := "CC-552-JUDGE", provision := "552",
@@ -37,25 +38,25 @@ def rule_CC_553_a_ii : Rule :=
     conditions := ["The accused is charged in an information.", "The subject matter is not a testamentary instrument and its alleged value does not exceed $5,000."],
     overrides := [],
     quote := "obtaining money or property by false pretences,",
-    defLinks := ["CC-2-PROVINCIAL-COURT-JUDGE"] }
+    defLinks := ["CC-2-PROVINCIAL-COURT-JUDGE", "CC-2-PROP", "CC-361-1"] }
 
 def rule_CC_553_a_iii : Rule :=
   { id := "CC-553-a-iii", provision := "553(a)(iii)",
     sectionLabel := "553", kind := .applicationGate,
-    actor := "a provincial court judge, or a Nunavut Court of Justice judge in Nunavut", statement := "Trial jurisdiction is absolute and independent of the accused's consent for unlawful possession of property, a thing, or proceeds, knowing that all or part was obtained or derived directly or indirectly from an indictable offence committed in Canada or conduct elsewhere that would be indictable if committed in Canada.",
+    actor := "a provincial court judge, or a Nunavut Court of Justice judge in Nunavut", statement := "Trial jurisdiction is absolute and independent of the accused's consent for unlawful possession of property, a thing, or proceeds, knowing that all or part was obtained or derived directly or indirectly from an offence punishable by indictment committed in Canada or an act or omission anywhere that would constitute an offence punishable by indictment if it had occurred in Canada.",
     conditions := ["The accused is charged in an information.", "The subject matter is not a testamentary instrument and its alleged value does not exceed $5,000."],
     overrides := [],
     quote := "unlawfully having in his possession any property or thing or any proceeds of any property or thing knowing that all or a part of the property or thing or of the proceeds was obtained by or derived directly or indirectly from the commission in Canada of an offence punishable by indictment or an act or omission anywhere that, if it had occurred in Canada, would have constituted an offence punishable by indictment,",
-    defLinks := ["CC-2-PROVINCIAL-COURT-JUDGE"] }
+    defLinks := ["CC-2-PROVINCIAL-COURT-JUDGE", "CC-2-PROP"] }
 
 def rule_CC_553_a_iv : Rule :=
   { id := "CC-553-a-iv", provision := "553(a)(iv)",
     sectionLabel := "553", kind := .applicationGate,
-    actor := "a provincial court judge, or a Nunavut Court of Justice judge in Nunavut", statement := "Trial jurisdiction is absolute and independent of the accused's consent for defrauding the public or any person, ascertained or not, of property, money or valuable security by deceit, falsehood or other fraudulent means.",
+    actor := "a provincial court judge, or a Nunavut Court of Justice judge in Nunavut", statement := "Trial jurisdiction is absolute and independent of the accused's consent for defrauding the public or any person, ascertained or not, of property, money or valuable security by the means described in the provision. English lists deceit, falsehood or other fraudulent means. French uses « supercherie, mensonge et autre moyen dolosif ». Application where the result depends on an alternative or cumulative reading of the connector is reserved.",
     conditions := ["The accused is charged in an information.", "The subject matter is not a testamentary instrument and its alleged value does not exceed $5,000."],
     overrides := [],
     quote := "having, by deceit, falsehood or other fraudulent means, defrauded the public or any person, whether ascertained or not, of any property, money or valuable security, or",
-    defLinks := ["CC-2-PROVINCIAL-COURT-JUDGE"] }
+    defLinks := ["CC-2-PROVINCIAL-COURT-JUDGE", "CC-2-PROP", "CC-2-VS", "CC-2-PERSON"] }
 
 def rule_CC_553_a_v : Rule :=
   { id := "CC-553-a-v", provision := "553(a)(v)",
@@ -341,7 +342,7 @@ def rule_CC_556_2_a : Rule :=
     sectionLabel := "556", kind := .power,
     actor := "a provincial court judge, or a Nunavut Court of Justice judge in Nunavut", statement := "The judge may proceed with the trial in the organization's absence.",
     conditions := ["An accused organization does not appear pursuant to a summons and service is proved.", "The charge is within the judge's absolute jurisdiction."],
-    overrides := [{ kind := .exception, target := "556(1)", targetEncoded := true, words := "in the absence of the accused organization", note := "" }],
+    overrides := [],
     quote := "may, if the charge is one over which the judge has absolute jurisdiction, proceed with the trial of the charge in the absence of the accused organization; and",
     defLinks := ["CC-2-PROVINCIAL-COURT-JUDGE", "CC-2-ORGANIZATION", "CC-552-JUDGE"] }
 
@@ -420,6 +421,7 @@ theorem def_links_resolve : defLinksResolve definitionIds rules = true := by dec
 theorem golden_election_ordinary : rule_CC_554_1.kind = .power := by decide
 theorem golden_election_nunavut : rule_CC_554_2.kind = .power := by decide
 theorem golden_organization_absolute : rule_CC_556_2_a.kind = .power := by decide
+theorem golden_organization_appearance_duty : rule_CC_556_1.kind = .duty ∧ rule_CC_556_2_a.overrides = [] := by decide
 theorem golden_organization_other : rule_CC_556_2_b.kind = .duty := by decide
 
 end CaLaw.Rules.CcTrialJurisdiction

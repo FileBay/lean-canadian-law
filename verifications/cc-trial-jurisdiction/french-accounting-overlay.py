@@ -15,7 +15,6 @@ edge_words = {
     "CC-555-1.1": "vous êtes réputé avoir choisi d’être jugé par un tribunal composé d’un juge et d’un jury",
     "CC-555.1-1.1": "vous êtes réputé avoir choisi d’être jugé par un tribunal composé d’un juge et d’un jury",
     "CC-555.1-4": "contrairement à l’article 555",
-    "CC-556-2-a": "en l’absence de l’organisation",
     "CC-557": "à l’exception des paragraphes 540(7) à (9)",
     "CC-558": "sous réserve des autres dispositions de la présente partie",
 }

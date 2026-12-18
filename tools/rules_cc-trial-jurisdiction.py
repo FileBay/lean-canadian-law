@@ -27,6 +27,9 @@ DEFINITION_PROVIDERS = {
     "CC-2-COUNSEL": "CcJuryQualificationsEmpanelling.rule_CC_2_COUNSEL",
     "CC-2-JUSTICE": "CcJuryPriorConvictionsJurisdiction.rule_CC_2_JUSTICE",
     "CC-2-VICTIM": "FoundationsGeneral.rule_CC_2_VICTIM",
+    "CC-2-PROP": "FoundationsGeneral.rule_CC_2_PROP",
+    "CC-2-VS": "FoundationsGeneral.rule_CC_2_VS",
+    "CC-361-1": "FalsePretences.rule_CC_361_1",
 }
 
 def rule(suffix, provision, kind, actor, statement, conditions=(), overrides=(),
@@ -62,11 +65,25 @@ charge = "The accused is charged in an information."
 for sub,description in {
     "i":"theft other than theft of cattle",
     "ii":"obtaining money or property by false pretences",
-    "iii":"unlawful possession of property, a thing, or proceeds, knowing that all or part was obtained or derived directly or indirectly from an indictable offence committed in Canada or conduct elsewhere that would be indictable if committed in Canada",
-    "iv":"defrauding the public or any person, ascertained or not, of property, money or valuable security by deceit, falsehood or other fraudulent means",
+    "iii":"unlawful possession of property, a thing, or proceeds, knowing that all or part was obtained or derived directly or indirectly from an offence punishable by indictment committed in Canada or an act or omission anywhere that would constitute an offence punishable by indictment if it had occurred in Canada",
+    "iv":"defrauding the public or any person, ascertained or not, of property, money or valuable security by the means described in the provision",
     "v":"mischief under subsection 430(4)",
 }.items():
-    add(f"553(a)({sub})","applicationGate",forum,f"Trial jurisdiction is absolute and independent of the accused's consent for {description}.",(charge,property_gate),(PC,))
+    links = {
+        "ii": ("CC-2-PROP", "CC-361-1"),
+        "iii": ("CC-2-PROP",),
+        "iv": ("CC-2-PROP", "CC-2-VS", "CC-2-PERSON"),
+    }.get(sub, ())
+    reservation = ""
+    if sub == "iv":
+        reservation = (
+            " English lists deceit, falsehood or other fraudulent means. "
+            "French uses « supercherie, mensonge et autre moyen dolosif ». "
+            "Application where the result depends on an alternative or cumulative reading of the connector is reserved."
+        )
+    add(f"553(a)({sub})","applicationGate",forum,
+        f"Trial jurisdiction is absolute and independent of the accused's consent for {description}." + reservation,
+        (charge,property_gate),(PC,*links))
 for sub,ref,extra in [("i","paragraph 553(a)",(property_gate,)),("ii","paragraph 553(c)",())]:
     add(f"553(b)({sub})","applicationGate",forum,"Trial jurisdiction is absolute and independent of the accused's consent when the information charges counselling, conspiracy, attempt, or being an accessory after the fact in relation to an offence in "+ref+".",(charge,*extra),(PC,))
 for sub,ref in [("i","section 201"),("ii","section 202"),("iii","section 203"),("iv","section 206"),("v","section 209"),("viii","section 393"),("viii.01","section 490.031"),("viii.02","section 490.0311"),("viii.1","section 811"),("ix","subsection 733.1(1)"),("x","paragraph 4(4)(a) of the Controlled Drugs and Substances Act")]:
@@ -88,7 +105,7 @@ add("555.1(3)","duty","the Nunavut Court of Justice judge","Endorse on the infor
 add("555.1(4)","applicationGate","the court applying Part XIX","Apply section 555.1 in place of section 555 for criminal proceedings in Nunavut.",("The proceeding is a criminal proceeding in Nunavut.",),(),(edge("exception","555","This section, and not section 555, applies"),))
 add("556(1)","duty","the accused organization","Appear by counsel or agent.",(),(ORG,CO))
 for sub,kind,stmt,extra in [("a","power","The judge may proceed with the trial in the organization's absence.","The charge is within the judge's absolute jurisdiction."),("b","duty","Fix the trial date or the date on which the organization must appear in the trial court to have the trial date fixed.","The charge is outside the judge's absolute jurisdiction.")]:
-    add(f"556(2)({sub})",kind,forum,stmt,("An accused organization does not appear pursuant to a summons and service is proved.",extra),(PC,ORG,LOCAL),(edge("exception","556(1)","in the absence of the accused organization"),) if sub == "a" else ())
+    add(f"556(2)({sub})",kind,forum,stmt,("An accused organization does not appear pursuant to a summons and service is proved.",extra),(PC,ORG,LOCAL))
 for sub,actor,gate,links in [("3","the provincial court judge","536(4)",(PC,ORG)),("4","the justice of the peace or Nunavut Court of Justice judge","536.1(3)",(J,LOCAL,ORG))]:
     qualification = "" if sub == "4" else " The French version refers to the appearing organization not requesting the inquiry. Reserve application where only another eligible requester acted."
     add(f"556({sub})","duty",actor,"Fix the trial date or the date on which the organization must appear in the trial court to have the trial date fixed."+qualification,(f"The accused organization appears and no preliminary inquiry is requested under subsection {gate}.",),links)
@@ -118,11 +135,15 @@ def main():
     provisions = {r["provision"] for r in DATA}
     for r in DATA:
         sn = r["section"]
-        for sections, _ in sources.values():
+        for lang, (sections, _) in sources.items():
             node = sections[sn]
             for component in re.findall(r"\(([^)]+)\)", r["provision"][len(sn):]):
                 node = find_labelled(node, component)
                 if node is None: raise ValueError(f"Missing bilingual provision {r['provision']}")
+            if lang == "fr" and r["provision"] == "553(a)(iv)":
+                anchor = "supercherie, mensonge et autre moyen dolosif"
+                if anchor not in norm(" ".join(node.itertext())):
+                    raise ValueError(f"French connector anchor absent from {r['provision']}")
         sections, parents = sources["en"]
         packet = sections[sn]
         for component in re.findall(r"\(([^)]+)\)", r["provision"][len(sn):]):
@@ -139,7 +160,7 @@ def main():
     assert all(set(r["defLinks"]) <= (DEFINITION_PROVIDERS.keys() | {LOCAL}) for r in DATA)
     lines = ["-- Generated by tools/rules_cc-trial-jurisdiction.py. Do not edit by hand.",
              "-- Claim #1684; approved child of #1342; scope hash stmt-33d7ea53.",
-             "import CaLaw.Rules.CcAppealsSupremeCourt", "import CaLaw.Rules.CcJuryPriorConvictionsJurisdiction", "import CaLaw.Rules.FoundationsGeneral", "import CaLaw.Rules.CcJuryQualificationsEmpanelling", "", "set_option maxRecDepth 16384", "",
+             "import CaLaw.Rules.CcAppealsSupremeCourt", "import CaLaw.Rules.CcJuryPriorConvictionsJurisdiction", "import CaLaw.Rules.FoundationsGeneral", "import CaLaw.Rules.CcJuryQualificationsEmpanelling", "import CaLaw.Rules.FalsePretences", "", "set_option maxRecDepth 16384", "",
              f"namespace CaLaw.Rules.{MODULE}", "open CaLaw.Rules", "",
              f"def definitionIds : List String := [{', '.join(defs)}]", ""]
     for r in DATA:
@@ -165,6 +186,7 @@ def main():
               "theorem golden_election_ordinary : rule_CC_554_1.kind = .power := by decide",
               "theorem golden_election_nunavut : rule_CC_554_2.kind = .power := by decide",
               "theorem golden_organization_absolute : rule_CC_556_2_a.kind = .power := by decide",
+              "theorem golden_organization_appearance_duty : rule_CC_556_1.kind = .duty ∧ rule_CC_556_2_a.overrides = [] := by decide",
               "theorem golden_organization_other : rule_CC_556_2_b.kind = .duty := by decide",
               "", f"end CaLaw.Rules.{MODULE}", ""]
     LEAN.write_text("\n".join(lines), encoding="utf-8")

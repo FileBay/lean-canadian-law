@@ -45,7 +45,9 @@
   ],
   "overrides": [],
   "defLinks": [
-   "CC-2-PROVINCIAL-COURT-JUDGE"
+   "CC-2-PROVINCIAL-COURT-JUDGE",
+   "CC-2-PROP",
+   "CC-361-1"
   ],
   "amounts": [],
   "formula": null,
@@ -57,14 +59,15 @@
   "section": "553",
   "kind": "applicationGate",
   "actor": "a provincial court judge, or a Nunavut Court of Justice judge in Nunavut",
-  "statement": "Trial jurisdiction is absolute and independent of the accused's consent for unlawful possession of property, a thing, or proceeds, knowing that all or part was obtained or derived directly or indirectly from an indictable offence committed in Canada or conduct elsewhere that would be indictable if committed in Canada.",
+  "statement": "Trial jurisdiction is absolute and independent of the accused's consent for unlawful possession of property, a thing, or proceeds, knowing that all or part was obtained or derived directly or indirectly from an offence punishable by indictment committed in Canada or an act or omission anywhere that would constitute an offence punishable by indictment if it had occurred in Canada.",
   "conditions": [
    "The accused is charged in an information.",
    "The subject matter is not a testamentary instrument and its alleged value does not exceed $5,000."
   ],
   "overrides": [],
   "defLinks": [
-   "CC-2-PROVINCIAL-COURT-JUDGE"
+   "CC-2-PROVINCIAL-COURT-JUDGE",
+   "CC-2-PROP"
   ],
   "amounts": [],
   "formula": null,
@@ -76,14 +79,17 @@
   "section": "553",
   "kind": "applicationGate",
   "actor": "a provincial court judge, or a Nunavut Court of Justice judge in Nunavut",
-  "statement": "Trial jurisdiction is absolute and independent of the accused's consent for defrauding the public or any person, ascertained or not, of property, money or valuable security by deceit, falsehood or other fraudulent means.",
+  "statement": "Trial jurisdiction is absolute and independent of the accused's consent for defrauding the public or any person, ascertained or not, of property, money or valuable security by the means described in the provision. English lists deceit, falsehood or other fraudulent means. French uses « supercherie, mensonge et autre moyen dolosif ». Application where the result depends on an alternative or cumulative reading of the connector is reserved.",
   "conditions": [
    "The accused is charged in an information.",
    "The subject matter is not a testamentary instrument and its alleged value does not exceed $5,000."
   ],
   "overrides": [],
   "defLinks": [
-   "CC-2-PROVINCIAL-COURT-JUDGE"
+   "CC-2-PROVINCIAL-COURT-JUDGE",
+   "CC-2-PROP",
+   "CC-2-VS",
+   "CC-2-PERSON"
   ],
   "amounts": [],
   "formula": null,
@@ -709,15 +715,7 @@
    "An accused organization does not appear pursuant to a summons and service is proved.",
    "The charge is within the judge's absolute jurisdiction."
   ],
-  "overrides": [
-   {
-    "kind": "exception",
-    "target": "556(1)",
-    "words": "in the absence of the accused organization",
-    "note": "",
-    "targetEncoded": true
-   }
-  ],
+  "overrides": [],
   "defLinks": [
    "CC-2-PROVINCIAL-COURT-JUDGE",
    "CC-2-ORGANIZATION",
