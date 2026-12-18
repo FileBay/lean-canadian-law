@@ -215,6 +215,7 @@ import CaLaw.Rules.CcJuryVenueAmendmentRecords
 import CaLaw.Rules.CcJuryPleas
 import CaLaw.Rules.CcJuryVerdicts
 import CaLaw.Rules.CcJuryLibellousPleasOrganizationRecords
+import CaLaw.Rules.CcJuryPriorConvictionsJurisdiction
 import CaLaw.Rules.CcMentalDisorderDefinitions
 import CaLaw.Rules.CcMentalDisorderAssessmentOrders
 import CaLaw.Rules.CcMentalDisorderReportPrivilege
