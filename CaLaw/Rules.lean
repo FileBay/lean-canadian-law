@@ -9289,6 +9289,83 @@ def CommissionEvidenceCond.eval (c : CommissionEvidenceCase) :
       c.evidenceTakenUnderSection712 && c.processConformsToLocalLaw &&
         c.processNotContraryToFundamentalJustice
 
+inductive RecordedEvidenceCond where
+  | priorEvidence | originalChargeEvidence | permittedInquiryAbsence | abscondedPrior
+  | evidenceReceivedUnder540 | officerTranscript | officerNotice | officerAttendance
+  | permittedOfficerAbsence | abscondedOfficer | officerEvidenceReceivedUnder540
+  | youthRecording | youthRecordingOrder | disabilityRecording | disabilityRecordingOrder
+  deriving DecidableEq, Repr
+
+/-- Established facts about one witness, record and proceeding. Each condition
+    evaluates its own rule. Resolve the s. 540(7) exclusions and transcript
+    notice and override rules before drawing any admission conclusion. -/
+structure RecordedEvidenceCase where
+  atTrialOfAccused : Bool := false
+  prosecutionForAnotherOffence : Bool := false
+  evidenceFromPriorTrialInvestigationOrInquiryOfSameCharge : Bool := false
+  refusesOathOrTestimony : Bool := false
+  swornFactsSupportStatutoryUnavailability : Bool := false
+  presenceProved : Bool := false
+  accusedProvedLackOfFullCrossExamination : Bool := false
+  evidenceFromInquiryOrInvestigationAgainstSameAccused : Bool := false
+  proofAndAdmissionMatchOriginalCharge : Bool := false
+  absencePermittedUnder537 : Bool := false
+  evidenceTakenAtThatInquiryDuringAbsence : Bool := false
+  absentWhenEvidenceTakenBecauseAbsconded : Bool := false
+  atPriorTrialInquiryOrProceedingRespectingAccused : Bool := false
+  receivedUnder540Seven : Bool := false
+  isSection183PoliceOfficer : Bool := false
+  officerTranscriptAtIssueUnder715Point01 : Bool := false
+  givenInPresenceAtVoirDireOrInquiryForTrial : Bool := false
+  producingPartyGaveReasonableNoticeToOpposingParty : Bool := false
+  producingPartyGaveCopyToOpposingParty : Bool := false
+  inquiryHeldInRelationToTrial : Bool := false
+  atVoirDireOrInquiry : Bool := false
+  proceedingAgainstAccused : Bool := false
+  witnessAgeAtAllegedOffence : Option Nat := none
+  canCommunicateEvidence : Bool := false
+  communicationDifficultBecauseOfMentalOrPhysicalDisability : Bool := false
+  videoMadeWithinReasonableTimeAfterAllegedOffence : Bool := false
+  videoDescribesActsComplainedOf : Bool := false
+  adoptsVideoWhileTestifying : Bool := false
+  presidingJudgeOrJusticeConsidersAdmissionWouldInterfere : Bool := false
+  recordingReferredToIn715OneOne : Bool := false
+  recordingReferredToIn715TwoOne : Bool := false
+  deriving Repr
+
+def RecordedEvidenceCond.eval (c : RecordedEvidenceCase) : RecordedEvidenceCond → Bool
+  | .priorEvidence =>
+      c.atTrialOfAccused && c.evidenceFromPriorTrialInvestigationOrInquiryOfSameCharge &&
+        (c.refusesOathOrTestimony || c.swornFactsSupportStatutoryUnavailability) &&
+        c.presenceProved && !c.accusedProvedLackOfFullCrossExamination
+  | .originalChargeEvidence =>
+      c.prosecutionForAnotherOffence && c.evidenceFromInquiryOrInvestigationAgainstSameAccused &&
+        c.proofAndAdmissionMatchOriginalCharge
+  | .permittedInquiryAbsence => c.absencePermittedUnder537 && c.evidenceTakenAtThatInquiryDuringAbsence
+  | .abscondedPrior =>
+      c.absentWhenEvidenceTakenBecauseAbsconded && c.atPriorTrialInquiryOrProceedingRespectingAccused
+  | .evidenceReceivedUnder540 | .officerEvidenceReceivedUnder540 => c.receivedUnder540Seven
+  | .officerTranscript =>
+      c.atTrialOfAccused && c.isSection183PoliceOfficer && c.givenInPresenceAtVoirDireOrInquiryForTrial
+  | .officerNotice =>
+      c.producingPartyGaveReasonableNoticeToOpposingParty && c.producingPartyGaveCopyToOpposingParty
+  | .officerAttendance => c.isSection183PoliceOfficer && c.officerTranscriptAtIssueUnder715Point01
+  | .permittedOfficerAbsence =>
+      c.isSection183PoliceOfficer && c.absencePermittedUnder537 &&
+        c.evidenceTakenAtThatInquiryDuringAbsence && c.inquiryHeldInRelationToTrial
+  | .abscondedOfficer => c.absentWhenEvidenceTakenBecauseAbsconded && c.atVoirDireOrInquiry
+  | .youthRecording =>
+      c.proceedingAgainstAccused && c.witnessAgeAtAllegedOffence.any (fun age => age < 18) &&
+        c.videoMadeWithinReasonableTimeAfterAllegedOffence && c.videoDescribesActsComplainedOf &&
+        c.adoptsVideoWhileTestifying && !c.presidingJudgeOrJusticeConsidersAdmissionWouldInterfere
+  | .youthRecordingOrder => c.recordingReferredToIn715OneOne
+  | .disabilityRecording =>
+      c.proceedingAgainstAccused && c.canCommunicateEvidence &&
+        c.communicationDifficultBecauseOfMentalOrPhysicalDisability &&
+        c.videoMadeWithinReasonableTimeAfterAllegedOffence && c.videoDescribesActsComplainedOf &&
+        c.adoptsVideoWhileTestifying && !c.presidingJudgeOrJusticeConsidersAdmissionWouldInterfere
+  | .disabilityRecordingOrder => c.recordingReferredToIn715TwoOne
+
 /-- One hand-encoded rule. `provision` is the designation of
     the provision encoded (for example `"25(3)"`); `sectionLabel` is
     its section label in the structural layer (for example
@@ -9432,6 +9509,7 @@ structure Rule where
   extraordinaryRemedyCond : Option ExtraordinaryRemedyCond := none
   summaryConvictionInformationCond : Option SummaryConvictionInformationCond := none
   remoteWitnessCond : Option RemoteWitnessCond := none
+  recordedEvidenceCond : Option RecordedEvidenceCond := none
   commissionEvidenceCond : Option CommissionEvidenceCond := none
   ccBhtCond : Option CcBhtCond := none
   /-- Alternative sets of jointly required facts for Division IV applicability. -/
