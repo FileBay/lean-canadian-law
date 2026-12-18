@@ -29,11 +29,18 @@ def read(path, many=False):
     result = json.loads(subprocess.check_output(cmd,env=env))
     return [item for page in result for item in page] if many else result
 
+def destination(task, sources):
+    # Independent Markdown reviews can live centrally until a city has a repo.
+    if task["review"] and task["repo"] not in sources:
+        return "lean-canadian-law"
+    return task["repo"]
+
 def artifact(registry, repo, files):
+    sources = json.loads((Path(__file__).resolve().parents[1] / "docs/regional-sources.json").read_text())
     # Only the reviewed diff can specify the task, never the event or PR title.
     expected = {}
     for key, task in registry.catalog.items():
-        if task["repo"] != repo:
+        if destination(task,sources) != repo:
             continue
         for layer in LAYERS:
             if key in PILOTS:
@@ -126,10 +133,10 @@ def collect(registry, repos, get=read):
 def run(apply=False, get=read, put=None):
     registry = Registry()
     before = json.loads(json.dumps(registry.reviews))
-    sources = json.loads(Path("docs/regional-sources.json").read_text())
+    sources = json.loads((Path(__file__).resolve().parents[1] / "docs/regional-sources.json").read_text())
     if not set(sources) <= {task["repo"] for task in registry.catalog.values()}:
         raise ValueError("Unregistered regional repository")
-    collect(registry,sources,get)
+    collect(registry,sources+["lean-canadian-law"],get)
     if before == registry.reviews:
         return
     output = (json.dumps(registry.reviews,indent=2,sort_keys=True)+"\n").encode()
@@ -148,6 +155,9 @@ def run(apply=False, get=read, put=None):
                        input=json.dumps(payload).encode(),stdout=subprocess.DEVNULL,check=True)
     else:
         put(path,payload)
+    if os.getenv("GITHUB_OUTPUT"):
+        with open(os.environ["GITHUB_OUTPUT"], "a") as handle:
+            print("updated=true", file=handle)
 
 if __name__ == "__main__":
     parser=argparse.ArgumentParser(description=__doc__)
