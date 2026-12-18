@@ -6633,21 +6633,45 @@
     },
     {
       "act": "Criminal Code (C-46)",
-      "claimIssue": null,
-      "claimedOn": null,
-      "holder": null,
+      "claimIssue": 1612,
+      "claimedOn": "2026-12-18",
+      "holder": "richardsondx",
       "id": "cc-summary-recognizance-administration",
       "landedOn": null,
-      "notes": "Unclaimed child of Steward-approved split on retained claim #1512, from cc-summary-convictions under #975 (published parent statement hash stmt-972498b6).",
+      "notes": "46 rules cover seven live sections, all 22 direct units and all 18 lettered branches. The generator records 11 override edges, 3 internal, 60 definition links and 84 prose conditions as marked debt. The separate source-first corrective reading cleared all 216 fields across 27 revised records. Printed domestic-violence sampling references and limits in the sampled regulations remain explicit gaps. References retained #1512 and #975. Statement hash: stmt-e8ffc574, from claim issue 1612.",
       "scope": "Part XXVII, ss. 810.21, 810.22, 810.3, 810.4, 810.5, 811 and 811.1; Steward-approved split on retained #1512, Ref #975.",
-      "status": "unclaimed",
+      "status": "done",
       "title": "Summary recognizance administration",
-      "updated": "2026-12-17",
-      "verifications": [],
+      "updated": "2026-12-18",
+      "verifications": [
+        {
+          "layer": "second-reading",
+          "who": "Separate OpenAI Codex GPT-6 Steward reader, bilingual source-first",
+          "date": "2026-12-18",
+          "sourceVersion": "Justice Canada C-46 EN/FR, 855cdfc65207a6906c414e09a77d7f93267c5356, point-in-time July 18, 2026, current to July 21, 2026",
+          "scope": "Initial whole 46-rule source-first review, then all 216 fields in 27 revised records with 19 unchanged.",
+          "found": "Clear after resolving all five initial finding groups. The exact corrected export and scope limits were verified.",
+          "artifact": "verifications/cc-summary-recognizance-administration/steward-corrective-reread.md",
+          "artifactSha256": "4570f7bef49ebccad5161957491ee39fc2732d1494f0c4eddb695b7bb8c81151",
+          "notChecked": [
+            "Version-specific savings and individual fact patterns",
+            "Local sampling designations and coverage beyond the express regulation",
+            "Independent cross-family credit"
+          ],
+          "statementHash": "stmt-e8ffc574",
+          "clearsJudgementQueue": false
+        }
+      ],
       "dependsOn": [
         "pilot-cc",
-        "cc-summary-conviction-commencement"
-      ]
+        "cc-summary-conviction-commencement",
+        "cc-foundations-general",
+        "cc-appeals-supreme-court",
+        "cc-assaults"
+      ],
+      "comparators": "not-applicable",
+      "boundary": "not-applicable",
+      "properties": "not-applicable"
     },
     {
       "act": "Criminal Code (C-46)",
