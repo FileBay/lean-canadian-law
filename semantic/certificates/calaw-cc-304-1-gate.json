@@ -84,7 +84,7 @@
   "freshness_inputs": {
     "source_sha256": "399759526153e2f927e0bd62d2a89030c5233272124ea2421725dfe8c8835823",
     "interpretation_sha256": "8d3d1e32366215be15cd7f2513ed83800d2d10b3406742f1f5ace1e12cc7de5c",
-    "declaration_fingerprint": "8676b8fbe6153359e7bc38294e0baaa83da2e28caf5c4eab22ea546a82ab5d38",
+    "declaration_fingerprint": "cc269340f43e3e260b0e99afe44c1d7c3c609350781fc0b4456e494f6acbe1d0",
     "toolchain": "leanprover/lean4:v4.23.0",
     "binding_sha256": "f4f2c8d25872d918a2d3a75a116c02bd8a1948694319652bb73e62f2194269a7"
   },
@@ -151,5 +151,5 @@
     "dependencies": [],
     "expected_scope": "Criminal Code 304(1) (CC-304-1). Typed condition before overrides. Test: sellsNonNewspaperItemContainingDefamatoryMatter&!knowsAtTimeOfSaleItemContainsDefamatoryMatter&noOtherGroundForLibel."
   },
-  "envelope_id": "365e2d223e8c7292cd6efa51e1ef86587802fe9d0c33a65e6d8a053130fbf7d8"
+  "envelope_id": "138e793cf851a294636f40d486e145d94a7eddd3360aff2c19f40b26a6bfa5d7"
 }

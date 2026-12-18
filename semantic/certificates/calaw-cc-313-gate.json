@@ -84,7 +84,7 @@
   "freshness_inputs": {
     "source_sha256": "40087b0e696539bca9314f788b382a8d2ac0d9d706cf87f94daf65b45f938e47",
     "interpretation_sha256": "0ca8b3491e1dac5f1bf667d4619e73e07ab7c1415a3cfac0b9ffde08c5ab2587",
-    "declaration_fingerprint": "8676b8fbe6153359e7bc38294e0baaa83da2e28caf5c4eab22ea546a82ab5d38",
+    "declaration_fingerprint": "cc269340f43e3e260b0e99afe44c1d7c3c609350781fc0b4456e494f6acbe1d0",
     "toolchain": "leanprover/lean4:v4.23.0",
     "binding_sha256": "abc92caf16f16ce4f53efb747cde24664fdadb72558de42a2d5a96bc6cec98f8"
   },
@@ -157,5 +157,5 @@
     "dependencies": [],
     "expected_scope": "Criminal Code 313 (CC-313). Typed condition before overrides. Test: publishesInAnswerToInquiries&(inquirerHasInterestInKnowingTruth|publisherBelievesOnReasonableGroundsInquirerHasInterest)&publishesInGoodFaith&forPurposeOfGivingInfoInAnswerToInquiries&believesMatterIsTrue&relevantToInquiries&!exceedsWhatIsReasonablySufficientInCircumstances&noOtherGroundForLibel."
   },
-  "envelope_id": "02a15b588f1a548ab9461f990c0ba1f8e73d3302f49ec25e1c7f63a7cb3e4a9c"
+  "envelope_id": "a96a9a2f8edd5a8becc55290202affe840e04dcd668e72f55fe0f5467ed6c64b"
 }
