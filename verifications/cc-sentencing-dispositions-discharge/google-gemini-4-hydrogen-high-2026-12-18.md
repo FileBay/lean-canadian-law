@@ -8,6 +8,7 @@
 - **Date:** 2026-12-18
 - **Source version:** Justice Canada `laws-lois-xml` commit `855cdfc65207a6906c414e09a77d7f93267c5356`, Criminal Code (`C-46`) `eng/acts/C-46.xml` (`sha256: acfbc183b0281f0e2817193a002a4a1893bb15abf8ebef5e761d3657b794e518`) and `fra/lois/C-46.xml` (`sha256: b55a7f16c667b5fbe3c6ba37d79570391e8e50f2bdde1f5c5dcf66c91831a679`), `lims:pit-date` `2026-07-18`, `lims:current-date` `2026-07-21`; applicable interval `[2019-12-18, open)` at the pinned consolidation (`s. 731(3.1)` is a repealed placeholder `[Repealed, 1997, c. 17, s. 1]` and properly excluded).
 - **Scope:** 17 of 17 rules, 136 of 136 fields (`kind`, `actor`, `statement`, `conditions`, `amounts`, `formula`, `overrides`, `defLinks`) in `results/cc-sentencing-dispositions-discharge-rules.json`, judged blindly against both official EN and FR XML texts before inspecting prior runs' raw verdicts.
+- **Corporate/statutory intersections:** No CBCA or provincial Securities Act intersection identified; this block concerns only the Criminal Code.
 
 ## Mechanical layers
 
