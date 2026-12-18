@@ -202,6 +202,7 @@ import CaLaw.Rules.CcSummaryConvictionTrials
 import CaLaw.Rules.CcSummaryAppealInitiationRelease
 import CaLaw.Rules.CcSummaryConvictionAdjudication
 import CaLaw.Rules.CcSummaryPeaceBondGeneral
+import CaLaw.Rules.CcSummaryAppealLawFees
 import CaLaw.Rules.CcAppealsCommissionEstablishment
 import CaLaw.Rules.CcAppealsCommissionOperations
 import CaLaw.Rules.MiscarriagesOfJustice
@@ -209,6 +210,7 @@ import CaLaw.Rules.ExtraordinaryRemediesEntry
 import CaLaw.Rules.ExtraordinaryRemediesReview
 import CaLaw.Rules.CcJuryIndictmentPreferral
 import CaLaw.Rules.CcJuryQualificationsEmpanelling
+import CaLaw.Rules.CcCaseManagementJudge
 import CaLaw.Rules.CcJuryCountsParticulars
 import CaLaw.Rules.CcJuryJoinderBenchWarrants
 import CaLaw.Rules.CcJuryVenueAmendmentRecords
@@ -216,6 +218,7 @@ import CaLaw.Rules.CcJuryPleas
 import CaLaw.Rules.CcJuryVerdicts
 import CaLaw.Rules.CcJuryLibellousPleasOrganizationRecords
 import CaLaw.Rules.CcJuryPriorConvictionsJurisdiction
+import CaLaw.Rules.CcJuryChallengesReplacement
 import CaLaw.Rules.CcMentalDisorderDefinitions
 import CaLaw.Rules.CcMentalDisorderAssessmentOrders
 import CaLaw.Rules.CcMentalDisorderReportPrivilege
