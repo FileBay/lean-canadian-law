@@ -84,7 +84,7 @@
   "freshness_inputs": {
     "source_sha256": "c2ca4aff7123921a349fd6e481475094b7e84be4f1398126410325a6e89e4f03",
     "interpretation_sha256": "4f2bda051347cdd1a8312bc06d8f5c3d85880da6c297cdcde7aa0ab317cf4180",
-    "declaration_fingerprint": "8676b8fbe6153359e7bc38294e0baaa83da2e28caf5c4eab22ea546a82ab5d38",
+    "declaration_fingerprint": "2dfedb6a26b3a294667a8689b1b18db013c4db0867eb93a2d124ee6c932e0d94",
     "toolchain": "leanprover/lean4:v4.23.0",
     "binding_sha256": "ecf7108792256aa06fabe7133f9201c5c9d1176ea1c090881b556010918194b4"
   },
@@ -150,5 +150,5 @@
     "dependencies": [],
     "expected_scope": "All four s. 222(5) alternatives before exceptions."
   },
-  "envelope_id": "644872bbae11e2544a42efcb85f5d0d23bd9f61c760396314b336c109e21c8fd"
+  "envelope_id": "78a2dbb4a1afe06414be007f5cfa8a9dabb7b8d313b2d52952ca091e62d6d816"
 }

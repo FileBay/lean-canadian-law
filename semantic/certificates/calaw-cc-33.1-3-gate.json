@@ -84,7 +84,7 @@
   "freshness_inputs": {
     "source_sha256": "61a27d4092e2c208ca0c6d13e68bb8fc6828f790306f4f36b846b78c1cbc0ffb",
     "interpretation_sha256": "30c93355422021aa786a2d93f634160033c636e025a7e68528aa68756a66739f",
-    "declaration_fingerprint": "8676b8fbe6153359e7bc38294e0baaa83da2e28caf5c4eab22ea546a82ab5d38",
+    "declaration_fingerprint": "2dfedb6a26b3a294667a8689b1b18db013c4db0867eb93a2d124ee6c932e0d94",
     "toolchain": "leanprover/lean4:v4.23.0",
     "binding_sha256": "34c1855e6a03392eb0b9dba5c49fb982511edd6f7958898eaea4c0d002f4f4b9"
   },
@@ -152,5 +152,5 @@
     "dependencies": [],
     "expected_scope": "Criminal Code s. 33.1(3) (CC-33.1-3). Declared-finding interpretation of the definition before overrides. Test: federalOffence & (assaultElement | interferenceElement | threatElement)."
   },
-  "envelope_id": "117f3fc1551f5d9668182035aa1dee24ce62f83ec0ed11ee3189d81baff2de85"
+  "envelope_id": "71e3c34c23ea5443e691439d902fd94302dc010789a473da4fc762ce4b87a8ad"
 }

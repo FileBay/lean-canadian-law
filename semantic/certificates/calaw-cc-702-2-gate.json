@@ -84,7 +84,7 @@
   "freshness_inputs": {
     "source_sha256": "2324bfe966587be1da33d975cc80e4175ebb70df57298a228fcf02fb399dbfa1",
     "interpretation_sha256": "8fe66f2d341bad802d2c16e5a29f1a166d3aef0c1380419d610b4d513d598787",
-    "declaration_fingerprint": "8676b8fbe6153359e7bc38294e0baaa83da2e28caf5c4eab22ea546a82ab5d38",
+    "declaration_fingerprint": "2dfedb6a26b3a294667a8689b1b18db013c4db0867eb93a2d124ee6c932e0d94",
     "toolchain": "leanprover/lean4:v4.23.0",
     "binding_sha256": "fb1b903a8a08476724ce77999a9ad5c8486c59e57e2099215e61a259fbfaca8a"
   },
@@ -151,5 +151,5 @@
     "dependencies": [],
     "expected_scope": "Criminal Code 702(2) (CC-702-2). Declared findings for definition before overrides. Test: justiceIssued&subpoena&issuingProvince."
   },
-  "envelope_id": "c751349c758ef31350e5a310895f9799309247bfa4ce28384b6d97876503d6c5"
+  "envelope_id": "662ca54cfc490aaacda76d705f64a199ca550ff8018beaf3fd5c562d29e2e27d"
 }

@@ -84,7 +84,7 @@
   "freshness_inputs": {
     "source_sha256": "fc6371294eb38f9ca15107015a1d2ef6f9b43a933555ddeb9b3646be7ed263fe",
     "interpretation_sha256": "d8b7101526be151071fe2e9371614d21add44312b2e87246533cbdca18b56e89",
-    "declaration_fingerprint": "8676b8fbe6153359e7bc38294e0baaa83da2e28caf5c4eab22ea546a82ab5d38",
+    "declaration_fingerprint": "2dfedb6a26b3a294667a8689b1b18db013c4db0867eb93a2d124ee6c932e0d94",
     "toolchain": "leanprover/lean4:v4.23.0",
     "binding_sha256": "b7208bc444011b94c59e29040e7744786bda1800653f366250c63cfe62089438"
   },
@@ -151,5 +151,5 @@
     "dependencies": [],
     "expected_scope": "Old Age Security Act s. 7.1(4) (OASP-7.1-4). Typed condition before overrides. Test: beforeJuly13 | after70Month | monthWouldBeUnpaidOrSuspendedIfPensioner."
   },
-  "envelope_id": "c804b93dbe623bea1c827d9ee42b4e905efa44e408dfdc1228ab12f2f7a4c242"
+  "envelope_id": "061b8309e02fdd10417acf14bd92a62eca644245bd2c17240d443e74e21dee1a"
 }

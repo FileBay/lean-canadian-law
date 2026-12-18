@@ -84,7 +84,7 @@
   "freshness_inputs": {
     "source_sha256": "56746cadab620a0d1ae28b432d86e831236be5d7652ba3c59b92935e52e2d844",
     "interpretation_sha256": "d311e964fa90599594afc4f2ba90e3db28c153f5fac197902cfeccba4c2667ec",
-    "declaration_fingerprint": "8676b8fbe6153359e7bc38294e0baaa83da2e28caf5c4eab22ea546a82ab5d38",
+    "declaration_fingerprint": "2dfedb6a26b3a294667a8689b1b18db013c4db0867eb93a2d124ee6c932e0d94",
     "toolchain": "leanprover/lean4:v4.23.0",
     "binding_sha256": "9ca7314cab8f7da33a7a70bad3f0f1fe7a18ff1363e05f52c28f53fb7f300c80"
   },
@@ -152,5 +152,5 @@
     "dependencies": [],
     "expected_scope": "Criminal Code 318(2) (CC-318-2). Declared findings for definition before overrides. Test: identifiableGroup&destructionIntent&(killing|imposedDestructiveConditions)."
   },
-  "envelope_id": "c4bacf8cbfc6f0af991574d7182990ab2abf6f5aacce87990e01c5bd9e2c8954"
+  "envelope_id": "8f29f9e00af98eece449d033e66c428d4239686edb3ed15cf4ef3af4ddc95ac0"
 }

@@ -84,7 +84,7 @@
   "freshness_inputs": {
     "source_sha256": "515519a0dec3ad161447b5dc26b743cdc689297954e4b159a621cf7e68c05f69",
     "interpretation_sha256": "e59250ab42a55817da9fbfada875082bb4a535aa0ccdaa4a5647485b044778bc",
-    "declaration_fingerprint": "8676b8fbe6153359e7bc38294e0baaa83da2e28caf5c4eab22ea546a82ab5d38",
+    "declaration_fingerprint": "2dfedb6a26b3a294667a8689b1b18db013c4db0867eb93a2d124ee6c932e0d94",
     "toolchain": "leanprover/lean4:v4.23.0",
     "binding_sha256": "3e2f5cee1153e9d707f77b6ab079201b5f66cb1af9fe0dd587b28db70cffb042"
   },
@@ -148,5 +148,5 @@
     "dependencies": [],
     "expected_scope": "Criminal Code 743.1(6) (CC-743.1-6-PENITENTIARY). Declared findings for definition before overrides. Test: p1&p2."
   },
-  "envelope_id": "b967db9b97068d88b5bd58fb800f8658cf73be318d30574ca3ded2469cc724b2"
+  "envelope_id": "75ec7b98739b3a0915261cb110d1205607d3edc08588e7f322b4bc0ee37a77f1"
 }

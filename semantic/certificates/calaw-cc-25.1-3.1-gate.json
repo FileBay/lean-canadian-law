@@ -84,7 +84,7 @@
   "freshness_inputs": {
     "source_sha256": "7de41d571b0f59a39d8056cda12bf011acb53bfca8bc913b83a3318dec3bc202",
     "interpretation_sha256": "b16bd7c2c52055b2330e5b1bf0ae6832acbadbccbc9bc3b8a15ec213b3382c9c",
-    "declaration_fingerprint": "8676b8fbe6153359e7bc38294e0baaa83da2e28caf5c4eab22ea546a82ab5d38",
+    "declaration_fingerprint": "2dfedb6a26b3a294667a8689b1b18db013c4db0867eb93a2d124ee6c932e0d94",
     "toolchain": "leanprover/lean4:v4.23.0",
     "binding_sha256": "0e12320df31a91829cbea9c268b242145c9ccaf7314714b2ac1268ca46086015"
   },
@@ -148,5 +148,5 @@
     "dependencies": [],
     "expected_scope": "Criminal Code 25.1(3.1) (CC-25.1-3.1). Declared findings for prohibition before overrides. Test: rcmpOrProvincialMinister&!civilianOversightAuthority."
   },
-  "envelope_id": "afe74765bc8e9880eda477db5f3af930aab84f9c48ffe2b77a1da0fffff4bc5d"
+  "envelope_id": "9d7f71e89bd7724d51c8382f88dace20a867163c36f7af6825136423dcf3c77c"
 }

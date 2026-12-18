@@ -84,7 +84,7 @@
   "freshness_inputs": {
     "source_sha256": "b7c394cdad91f6449b7294e80c19286adc05dbbe37a61330092fea32f5cd59ed",
     "interpretation_sha256": "394e7a7464e16fbddf0c19af58c02b81e1d757429c49a3bbeaf3e0b98611f6d2",
-    "declaration_fingerprint": "8676b8fbe6153359e7bc38294e0baaa83da2e28caf5c4eab22ea546a82ab5d38",
+    "declaration_fingerprint": "2dfedb6a26b3a294667a8689b1b18db013c4db0867eb93a2d124ee6c932e0d94",
     "toolchain": "leanprover/lean4:v4.23.0",
     "binding_sha256": "618a67d5f8a647bcc9fd5a49563af5b4a02757f483c667065c15417ae70f3c34"
   },
@@ -151,5 +151,5 @@
     "dependencies": [],
     "expected_scope": "Old Age Security Act s. 3(1)(c) (OASP-3-1C). Typed condition before overrides. Test: !wasPensionerOn19770701 & age65 & fortyYears."
   },
-  "envelope_id": "c362903675bda3194d5e7c634e8ea0d3df7d8f11559dcca6bce05b8c7a1bdbc1"
+  "envelope_id": "48140bf7336126733a3ef85b2e3caa5d1792fbaa14b270a01bcc384c7d2d4a42"
 }

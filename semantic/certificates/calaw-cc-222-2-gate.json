@@ -84,7 +84,7 @@
   "freshness_inputs": {
     "source_sha256": "b392b35cccb7e1401990932bf1bff9ae0cb26f04ad22a45377088902e814a071",
     "interpretation_sha256": "50bc876ca3156569daf9c7180438f2f7d7e61a186279c20340bd727d389f1260",
-    "declaration_fingerprint": "8676b8fbe6153359e7bc38294e0baaa83da2e28caf5c4eab22ea546a82ab5d38",
+    "declaration_fingerprint": "2dfedb6a26b3a294667a8689b1b18db013c4db0867eb93a2d124ee6c932e0d94",
     "toolchain": "leanprover/lean4:v4.23.0",
     "binding_sha256": "b8d82d2a473370d64b519cc041d766d67fc5366f35584c3c910333091b29f74c"
   },
@@ -149,5 +149,5 @@
     "dependencies": [],
     "expected_scope": "Criminal Code s. 222(2) (CC-222-2). Consistency of the proposed culpability classification given a finding of death and a finding of culpability. Test: causedDeath & (proposedCulpable == culpabilityFound)."
   },
-  "envelope_id": "bc9a9c093a5baa2a29a0a4e6b581136954ea62fcae14df50479423cebeee4410"
+  "envelope_id": "2e0acfa0d6598cdcfa237006ec3eb544efa3b327198af8f0e718586cddac9e6f"
 }
