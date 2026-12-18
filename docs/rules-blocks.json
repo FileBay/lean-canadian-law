@@ -4664,20 +4664,49 @@
     },
     {
       "act": "Criminal Code (C-46)",
-      "claimIssue": null,
-      "claimedOn": null,
-      "holder": null,
+      "claimIssue": 1609,
+      "claimedOn": "2026-12-18",
+      "holder": "IntoTheDerk",
       "id": "cc-jury-prior-convictions-jurisdiction",
       "landedOn": null,
-      "notes": "Split from cc-jury-trials per Steward's decision on claim issue #1510. This partition retains #1510 and predecessor #975.",
+      "notes": "25 rules: 23 scoped Part XX rules plus two s. 2 closure definitions; covers all 11 structural labels / 12 numbered sections, including repeal markers. Nine definition rules, seven override edges (two internal, five outside-slice), 52 definition links, 51 prose conditions recorded as Design Plan v2 debt, six Lean golden assertions and four pre-draft fact patterns. No formulas or amounts; comparator, boundary and property layers are not-applicable. Definition closure estimate: 11 terms; encoded across this slice and its named dependencies, with s. 730, the Young Offenders Act, Youth Criminal Justice Act, Forms 44–45, provincial administration and case-law application named as gaps. Blind same-family second reading: first pass had 12 wrong and 20 missing fields; all 32 initial findings applied. Final re-read: 140 ok, 35 contestable, 0 wrong/missing across 175 applicable fields; 40 total field corrections, 0 sustained, 0 not sustained. EN accounting has one adjudicated D1 substring false positive because “justice” occurs in the title “Youth Criminal Justice Act”; the rule does not rely on the s. 2 term. CBCA and provincial Securities Acts: no intersection. Statement hash: stmt-5c40d22a, from claim issue #1609.",
       "scope": "Part XX: ss. 664 to standalone s. 672, including 669.1 to 669.3 and the 665 and grouped 668 and 669 repeal markers. Split from cc-jury-trials per Steward's decision on claim issue #1510.",
-      "status": "unclaimed",
+      "status": "done",
       "title": "Jury prior convictions and jurisdiction",
-      "updated": "2026-12-17",
-      "verifications": [],
+      "updated": "2026-12-18",
+      "verifications": [
+        {
+          "layer": "second-reading",
+          "who": "Fresh isolated blind second-reading subagent, OpenAI Codex GPT-6; same model family as drafter",
+          "agentRole": "independent federal Criminal Code rules-block reviewer",
+          "modelFamilyAndVersion": "OpenAI Codex GPT-6",
+          "sameFamilyAsDrafter": true,
+          "date": "2026-12-18",
+          "sourceVersion": "Justice Canada laws-lois-xml commit 855cdfc65207a6906c414e09a77d7f93267c5356; C-46 English and French, pit-date 2026-07-18, current-date 2026-07-21; EN SHA-256 acfbc183b0281f0e2817193a002a4a1893bb15abf8ebef5e761d3657b794e518; FR SHA-256 b55a7f16c667b5fbe3c6ba37d79570391e8e50f2bdde1f5c5dcf66c91831a679",
+          "scope": "25 rules, 175 applicable fields (kind, actor, statement, conditions, overrides, quote, defLinks); EN and FR provisions plus s. 2 definitions; amounts and formulas not applicable.",
+          "found": "Initial read of 23 rules/161 fields: 61 ok, 68 contestable, 20 missing, 12 wrong. Final pass after corrections: 140 ok, 35 contestable, 0 wrong, 0 missing. Initial wrong/missing findings: 32 applied, 0 sustained, 0 not sustained. Total corrections by field: kind 0, actor 1, statement 9, conditions 19, overrides 4, quote 1, defLinks 6 (40 field changes total). Remaining contestable cells are modeling/phrasing choices with source content represented or differences reserved.",
+          "notChecked": [
+            "Case-law rules and individual case outcomes",
+            "Individual appointments, designations and provincial court administration",
+            "Consolidations after 2026-07-18",
+            "Outcomes depending on reserved bilingual wording"
+          ],
+          "artifact": "verifications/cc-jury-prior-convictions-jurisdiction/second-reading-final.md",
+          "statementHash": "stmt-5c40d22a",
+          "clearsJudgementQueue": false
+        }
+      ],
       "dependsOn": [
-        "pilot-cc"
-      ]
+        "pilot-cc",
+        "cc-appeals-supreme-court",
+        "cc-jury-qualifications-empanelling",
+        "cc-sentencing-procedure-commencement",
+        "cc-summary-conviction-adjudication"
+      ],
+      "sourceVersion": "Justice Canada laws-lois-xml commit 855cdfc65207a6906c414e09a77d7f93267c5356; Criminal Code C-46 EN/FR, lims:pit-date 2026-07-18 and lims:current-date 2026-07-21; EN SHA-256 acfbc183b0281f0e2817193a002a4a1893bb15abf8ebef5e761d3657b794e518; FR SHA-256 b55a7f16c667b5fbe3c6ba37d79570391e8e50f2bdde1f5c5dcf66c91831a679",
+      "comparators": "not-applicable",
+      "boundary": "not-applicable",
+      "properties": "not-applicable"
     },
     {
       "act": "Criminal Code (C-46)",
