@@ -34,6 +34,7 @@ FOUNDATIONS = "FoundationsGeneral"
 JUSTICE_DEFS = "CcJuryPriorConvictionsJurisdiction"
 QUALIFICATIONS = "CcJuryQualificationsEmpanelling"
 APPEAL_COURT = "CC-812-1"
+NUNAVUT_APPEAL_COURT = "CC-812-2"
 RULES = []
 
 
@@ -60,7 +61,7 @@ ORDER = "CC-785-ORDER"
 SENTENCE = "CC-785-SENTENCE"
 INFORMANT = "CC-785-INFORMANT"
 PROSECUTOR = "CC-785-PROSECUTOR"
-DEFS = (APPEAL_COURT, "CC-812-2", PROCEEDINGS, SUMMARY_COURT, INFO, ORDER, SENTENCE,
+DEFS = (APPEAL_COURT, NUNAVUT_APPEAL_COURT, PROCEEDINGS, SUMMARY_COURT, INFO, ORDER, SENTENCE,
         INFORMANT, PROSECUTOR, "CC-785-CLERK-OF-APPEAL-COURT", "CC-785-TRIAL")
 
 # Section 821: notification, transmission, preservation, and transcript.
@@ -114,9 +115,9 @@ add("822(4)", "power", "the appeal court",
                edge("notwithstanding", "822(2)", "Despite subsections (1) to (3)", ""),
                edge("notwithstanding", "822(3)", "Despite subsections (1) to (3)", "")))
 add("822(5)", "power", "the appeal court",
-    "For hearing and determining a trial de novo appeal under subsection 822(4), the appeal court may permit authenticated evidence taken before the summary conviction court to be read if the appellant and respondent consent, the witness's attendance cannot reasonably be obtained, or the court is satisfied the opposite party will not be prejudiced; that evidence has the same force and effect as evidence given before the appeal court.",
+    "For hearing and determining a trial de novo appeal under subsection 822(4), the appeal court may permit authenticated evidence taken before the summary conviction court to be read if the appellant and respondent consent, the court is satisfied it cannot reasonably obtain the witness’s attendance, or the court is satisfied the opposite party will not be prejudiced because of the evidence’s formal nature or another reason; that evidence has the same force and effect as evidence given before the appeal court.",
     "may, for the purpose of hearing and determining an appeal under subsection (4), permit the evidence of any witness taken before the summary conviction court to be read if that evidence has been authenticated in accordance with section 540",
-    conditions=("The appeal is being heard and determined by trial de novo under subsection 822(4).", "The evidence was authenticated under section 540.", "The appellant and respondent consent, or witness attendance cannot reasonably be obtained, or the court is satisfied the opposite party will not be prejudiced."),
+    conditions=("The appeal is being heard and determined by trial de novo under subsection 822(4).", "The evidence was authenticated under section 540.", "The appellant and respondent both consent, the appeal court is satisfied that the witness’s attendance cannot reasonably be obtained, or the appeal court is satisfied because of the evidence’s formal nature or another reason that the opposite party will not be prejudiced."),
     defs=(APPEAL_COURT, SUMMARY_COURT))
 add("822(6)", "duty", "the appeal court",
     "On a trial de novo appeal against sentence, unless the sentence is fixed by law, the appeal court must consider the sentence's fitness.",
@@ -143,12 +144,12 @@ add("824(1)", "power", "the appeal court", "The appeal court may adjourn an appe
     "The appeal court may adjourn the hearing of an appeal from time to time as may be necessary", defs=(APPEAL_COURT,))
 add("824(2)", "duty", "the appeal court", "When deciding whether to adjourn an appeal hearing, the appeal court must consider the interests of justice, including any offence victim's interests if related information is readily available.",
     "the appeal court shall consider the interests of justice, including the interests of any victim of the offence in question if information related to the victim’s interests is readily available",
-    conditions=("The appeal court is deciding whether to adjourn the appeal hearing.", "Victim-related information is included only if readily available."), defs=(APPEAL_COURT,))
+    conditions=("The appeal court is deciding whether to adjourn the appeal hearing.",), defs=(APPEAL_COURT,))
 
-add("825(a)", "power", "the appeal court", "On proof notice of appeal was given and the appellant breached a release order condition under section 816 or a recognizance under section 817, the appeal court may dismiss the appeal.",
-    "the appellant has failed to comply with the conditions of a release order made under section 816 or of a recognizance entered into under section 817", conditions=("Proof establishes that notice of appeal was given.", "The appellant breached a section 816 release order condition or a section 817 recognizance."), defs=(APPEAL_COURT,))
-add("825(b)", "power", "the appeal court", "On proof notice of appeal was given and the appeal has not been proceeded with or was abandoned, the appeal court may dismiss it.",
-    "the appeal has not been proceeded with or has been abandoned", conditions=("Proof establishes that notice of appeal was given.", "The appeal has not been proceeded with or was abandoned."), defs=(APPEAL_COURT,))
+add("825(a)", "power", "the appeal court", "The appeal court may dismiss the appeal on proof that notice was given and the appellant failed to comply with a condition of a release order made under section 816 or a recognizance entered into under section 817.",
+    "the appellant has failed to comply with the conditions of a release order made under section 816 or of a recognizance entered into under section 817", conditions=("Proof establishes that notice of appeal was given.", "Proof establishes noncompliance by the appellant with a condition of a section 816 release order or a section 817 recognizance."), defs=(APPEAL_COURT,))
+add("825(b)", "power", "the appeal court", "The appeal court may dismiss the appeal on proof that notice was given and the appeal has not been proceeded with or was abandoned.",
+    "the appeal has not been proceeded with or has been abandoned", conditions=("Proof establishes that notice of appeal was given.", "Proof establishes that the appeal has not been proceeded with or was abandoned."), defs=(APPEAL_COURT,))
 add("826", "power", "the appeal court", "When an appeal is heard and determined, abandoned, or dismissed for want of prosecution, the appeal court may make any costs order it considers just and reasonable.",
     "the appeal court may make any order with respect to costs that it considers just and reasonable", conditions=("The appeal was heard and determined, abandoned, or dismissed for want of prosecution.",), defs=(APPEAL_COURT,))
 
@@ -158,13 +159,13 @@ add("827(2)", "duty", "the clerk of the court (the French text specifies the app
     "the clerk of the court shall, on application by the person entitled to the costs, or by any person on his behalf",
     conditions=("Costs were not fully paid within the fixed period.", "The payer was not bound by a recognizance to pay them.", "The person entitled or someone on their behalf applies and pays any authorized clerk's fee."), defs=(APPEAL_COURT,))
 add("827(3)", "power", "a justice with jurisdiction in the territorial division where the certificate issued", "On production of a subsection 827(2) certificate, the justice may by Form 26 warrant commit the defaulter for up to one month, unless the costs and, where the justice thinks fit to order, the committal and conveyance costs are paid sooner.",
-    "may, on production of the certificate, by warrant in Form 26, commit the defaulter to imprisonment for a term not exceeding one month", conditions=("A certificate has issued under subsection 827(2).", "The costs and any ordered committal and conveyance costs have not been paid."), defs=(APPEAL_COURT,))
+    "may, on production of the certificate, by warrant in Form 26, commit the defaulter to imprisonment for a term not exceeding one month", conditions=("The certificate issued under subsection 827(2) is produced before the justice.", "The costs and any ordered committal and conveyance costs have not been paid."), defs=(APPEAL_COURT,))
 
 add("828(1)(a)", "power", "the authority enforcing the appeal court's conviction or order", "A conviction or order made by the appeal court may be enforced in the same manner as if made by the summary conviction court.",
     "in the same manner as if it had been made by the summary conviction court", conditions=("The appeal court made the conviction or order.",), defs=(APPEAL_COURT, SUMMARY_COURT, ORDER))
 add("828(1)(b)", "power", "the appeal court", "A conviction or order made by the appeal court may be enforced by its process.",
     "by process of the appeal court", conditions=("The appeal court made the conviction or order.",), defs=(APPEAL_COURT, ORDER))
-add("828(2)", "power", "the originating summary conviction court or a justice for the same territorial division", "If an appeal against a conviction or money-payment order is dismissed, the originating summary conviction court or a justice for the same territory may issue a committal warrant as if no appeal had been taken.",
+add("828(2)", "power", "the originating summary conviction court or a justice for the same territorial division", "If an appeal against a conviction or money-payment order is dismissed, the originating summary conviction court or a justice for the same territorial division may issue a committal warrant as if no appeal had been taken.",
     "may issue a warrant of committal as if no appeal had been taken", conditions=("The appeal against a conviction or an order adjudging payment of money was dismissed.",), defs=(APPEAL_COURT, SUMMARY_COURT, ORDER))
 add("828(3)", "duty", "the clerk of the appeal court", "When an appeal court conviction or order is to be enforced by a justice, the clerk must send the justice the conviction or order and related writings, except the notice of intention to appeal and any undertaking, release order or recognizance.",
     "the clerk of the appeal court shall send to the justice the conviction or order and all writings relating to that conviction or order, except the notice of intention to appeal", conditions=("A conviction or order made by the appeal court is to be enforced by a justice.",), defs=(APPEAL_COURT, ORDER))
@@ -190,6 +191,10 @@ GOLDEN_CASES = [
     {"id": "new-trial-default-forum", "facts": ["The appeal court orders a new trial.", "It does not direct that the original court retry the matter."], "expectedRules": ["CC-822-2"], "expectedResult": "The new trial is held before a different summary conviction court."},
     {"id": "victim-information-readily-available", "facts": ["The appeal court is deciding whether to adjourn an appeal hearing.", "Information about a victim's interests is readily available."], "expectedRules": ["CC-824-1", "CC-824-2"], "expectedResult": "The court has adjournment power and must consider the interests of justice, including the victim's interests."},
     {"id": "unpaid-costs-certificate", "facts": ["Costs were not fully paid within the fixed period.", "The payer is not bound by recognizance.", "The entitled person applies and pays an authorized fee."], "expectedRules": ["CC-827-2"], "expectedResult": "The clerk must issue a Form 42 certificate recording the unpaid costs."},
+    {"id": "witness-attendance-court-satisfaction", "facts": ["A trial de novo is underway and the prior evidence was authenticated.", "Only the appellant consents. The court has not made a finding on attendance or prejudice."], "expectedRules": ["CC-822-5"], "expectedResult": "The evidence may not be read under subsection (5) unless the appeal court is satisfied on one of the other grounds."},
+    {"id": "adjournment-in-ongoing-proceeding-without-victim-information", "facts": ["The appeal is already ongoing on July 18, 2026.", "The court considers an adjournment and victim-related information is not readily available."], "expectedRules": ["CC-824-1", "CC-824-2"], "expectedResult": "The court considers the interests of justice without the conditional victim-information limb. Section 108 of the amending Act expressly applies the provision to the ongoing appeal."},
+    {"id": "no-proof-of-recognizance-condition-noncompliance", "facts": ["Notice of appeal is proved and a section 817 recognizance was entered.", "No failure to comply with a condition is proved."], "expectedRules": ["CC-825-a"], "expectedResult": "The recognizance dismissal ground is unavailable on these facts."},
+    {"id": "costs-certificate-issued-without-production", "facts": ["A subsection 827(2) certificate was issued in the division.", "The certificate has not been produced before the justice."], "expectedRules": ["CC-827-3"], "expectedResult": "The committal power is unavailable until the certificate is produced."},
 ]
 
 
@@ -250,7 +255,7 @@ def render():
              f"import CaLaw.Rules.{JUSTICE_DEFS}", f"import CaLaw.Rules.{QUALIFICATIONS}", "",
              "set_option maxRecDepth 16384", f"namespace CaLaw.Rules.{MODULE}", "open CaLaw.Rules", "",
              "def definitionIds : List String := [" + ", ".join(
-                 [f"{APPEALS}.{lname(APPEAL_COURT)}.id", f"{APPEALS}.{lname('CC-812-2')}.id"] +
+                 [f"{APPEALS}.{lname(APPEAL_COURT)}.id", f"{APPEALS}.{lname(NUNAVUT_APPEAL_COURT)}.id"] +
                  [f"{COMMENCEMENT}.{lname(i)}.id" for i in DEFS[2:]] +
                  [f"{SUPREME}.{lname('CC-2-PERSON')}.id", f"{SUPREME}.{lname('CC-2-PROSECUTOR')}.id",
                   f"{FOUNDATIONS}.{lname('CC-2-AG')}.id", f"{FOUNDATIONS}.{lname('CC-2-VICTIM')}.id",
@@ -300,7 +305,7 @@ def main():
     for rule in RULES:
         used = (rule["actor"] + rule["statement"] + " ".join(rule["conditions"])).lower()
         if rule["provision"] != "2" and "appeal court" in used:
-            rule["defLinks"].append(APPEAL_COURT)
+            rule["defLinks"].extend((APPEAL_COURT, NUNAVUT_APPEAL_COURT))
         if rule["provision"] != "2":
             if "attorney general" in used:
                 rule["defLinks"].append("CC-2-AG")

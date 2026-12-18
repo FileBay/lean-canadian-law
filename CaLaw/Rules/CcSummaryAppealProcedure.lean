@@ -23,7 +23,7 @@ def rule_CC_821_1 : Rule :=
     conditions := ["Notice of appeal has been given in accordance with the rules referred to in section 815."],
     overrides := [],
     quote := "the clerk of the appeal court shall notify the summary conviction court",
-    defLinks := ["CC-812-1", "CC-785-SUMMARY-CONVICTION-COURT", "CC-2-CLERK", "CC-785-CLERK-OF-APPEAL-COURT", "CC-785-ORDER", "CC-785-SENTENCE"] }
+    defLinks := ["CC-812-1", "CC-785-SUMMARY-CONVICTION-COURT", "CC-812-2", "CC-2-CLERK", "CC-785-CLERK-OF-APPEAL-COURT", "CC-785-ORDER", "CC-785-SENTENCE"] }
 
 def rule_CC_821_1_TRANSMIT : Rule :=
   { id := "CC-821-1-TRANSMIT",
@@ -35,7 +35,7 @@ def rule_CC_821_1_TRANSMIT : Rule :=
     conditions := ["The summary conviction court has received notice of appeal."],
     overrides := [],
     quote := "on receipt of the notification that summary conviction court shall transmit the conviction, order or order of dismissal and all other material in its possession",
-    defLinks := ["CC-812-1", "CC-785-SUMMARY-CONVICTION-COURT", "CC-785-PROCEEDINGS", "CC-785-ORDER"] }
+    defLinks := ["CC-812-1", "CC-785-SUMMARY-CONVICTION-COURT", "CC-785-PROCEEDINGS", "CC-812-2", "CC-785-ORDER"] }
 
 def rule_CC_821_1_RECORD : Rule :=
   { id := "CC-821-1-RECORD",
@@ -47,7 +47,7 @@ def rule_CC_821_1_RECORD : Rule :=
     conditions := ["The materials have been transmitted to the appeal court."],
     overrides := [],
     quote := "the material shall be kept by the clerk of the appeal court with the records of the appeal court",
-    defLinks := ["CC-812-1", "CC-2-CLERK", "CC-785-CLERK-OF-APPEAL-COURT"] }
+    defLinks := ["CC-812-1", "CC-812-2", "CC-2-CLERK", "CC-785-CLERK-OF-APPEAL-COURT"] }
 
 def rule_CC_821_2 : Rule :=
   { id := "CC-821-2",
@@ -59,7 +59,7 @@ def rule_CC_821_2 : Rule :=
     conditions := ["A person other than the appellant failed to comply with this Part's appeal provisions."],
     overrides := [{ kind := .exception, target := "dismissal of an appeal based solely on another person's failure to comply with this Part", targetEncoded := false, words := "An appeal shall not be dismissed by the appeal court by reason only that a person other than the appellant failed to comply", note := "Saving against dismissal based only on another person's procedural non-compliance." }],
     quote := "An appeal shall not be dismissed by the appeal court by reason only that a person other than the appellant failed to comply",
-    defLinks := ["CC-812-1", "CC-2-PERSON"] }
+    defLinks := ["CC-812-1", "CC-812-2", "CC-2-PERSON"] }
 
 def rule_CC_821_3 : Rule :=
   { id := "CC-821-3",
@@ -71,7 +71,7 @@ def rule_CC_821_3 : Rule :=
     conditions := ["The evidence at trial was taken by a duly sworn stenographer or sound recording apparatus.", "The appeal court has not ordered otherwise and the section 815 rules do not provide otherwise."],
     overrides := [],
     quote := "the appellant shall, unless the appeal court otherwise orders or the rules referred to in section 815 otherwise provide, cause a transcript thereof",
-    defLinks := ["CC-812-1", "CC-785-TRIAL"] }
+    defLinks := ["CC-812-1", "CC-812-2", "CC-785-TRIAL"] }
 
 def rule_CC_822_1 : Rule :=
   { id := "CC-822-1",
@@ -83,7 +83,7 @@ def rule_CC_822_1 : Rule :=
     conditions := ["An appeal is taken under section 813 concerning a listed disposition."],
     overrides := [{ kind := .exception, target := "the incorporation of subsection 683(3)", targetEncoded := false, words := "with the exception of subsections 683(3) and 686(5)", note := "Subsection 683(3) is excluded from the incorporated provisions." }, { kind := .exception, target := "the incorporation of subsection 686(5)", targetEncoded := false, words := "with the exception of subsections 683(3) and 686(5)", note := "" }],
     quote := "sections 683 to 689, with the exception of subsections 683(3) and 686(5), apply, with such modifications as the circumstances require",
-    defLinks := ["CC-812-1", "CC-785-ORDER", "CC-785-SENTENCE"] }
+    defLinks := ["CC-812-1", "CC-812-2", "CC-785-ORDER", "CC-785-SENTENCE"] }
 
 def rule_CC_822_2 : Rule :=
   { id := "CC-822-2",
@@ -95,7 +95,7 @@ def rule_CC_822_2 : Rule :=
     conditions := ["The appeal court has ordered a new trial."],
     overrides := [{ kind := .exception, target := "the requirement for a different summary conviction court", targetEncoded := false, words := "unless the appeal court directs that the new trial be held before the summary conviction court that tried the accused in the first instance", note := "The appeal court may direct the original court to hold the new trial." }],
     quote := "it shall be held before a summary conviction court other than the court that tried the defendant in the first instance",
-    defLinks := ["CC-812-1", "CC-785-SUMMARY-CONVICTION-COURT", "CC-785-TRIAL"] }
+    defLinks := ["CC-812-1", "CC-785-SUMMARY-CONVICTION-COURT", "CC-812-2", "CC-785-TRIAL"] }
 
 def rule_CC_822_3 : Rule :=
   { id := "CC-822-3",
@@ -107,7 +107,7 @@ def rule_CC_822_3 : Rule :=
     conditions := ["The appeal court has ordered a new trial."],
     overrides := [],
     quote := "it may make such order for the release or detention of the appellant pending the trial as may be made by a justice pursuant to section 515",
-    defLinks := ["CC-812-1", "CC-785-TRIAL", "CC-785-ORDER", "CC-2-JUSTICE"] }
+    defLinks := ["CC-812-1", "CC-812-2", "CC-785-TRIAL", "CC-785-ORDER", "CC-2-JUSTICE"] }
 
 def rule_CC_822_4 : Rule :=
   { id := "CC-822-4",
@@ -119,7 +119,7 @@ def rule_CC_822_4 : Rule :=
     conditions := ["An appeal is taken under section 813.", "The defendant, informant, Attorney General or the Attorney General's agent applies.", "Because of the record's condition or another reason, the appeal court considers the interests of justice better served by a trial de novo."],
     overrides := [{ kind := .notwithstanding, target := "822(1)", targetEncoded := true, words := "Despite subsections (1) to (3)", note := "Trial de novo is available despite the ordinary appeal procedures in subsection (1), new-trial rule in subsection (2), and release/detention power in subsection (3)." }, { kind := .notwithstanding, target := "822(2)", targetEncoded := true, words := "Despite subsections (1) to (3)", note := "" }, { kind := .notwithstanding, target := "822(3)", targetEncoded := true, words := "Despite subsections (1) to (3)", note := "" }],
     quote := "the appeal court, on application of the defendant, the informant, the Attorney General or the Attorney General’s agent, is of the opinion that the interests of justice would be better served",
-    defLinks := ["CC-812-1", "CC-785-INFORMANT", "CC-785-PROSECUTOR", "CC-2-AG", "CC-785-TRIAL"] }
+    defLinks := ["CC-812-1", "CC-785-INFORMANT", "CC-785-PROSECUTOR", "CC-812-2", "CC-2-AG", "CC-785-TRIAL"] }
 
 def rule_CC_822_5 : Rule :=
   { id := "CC-822-5",
@@ -127,11 +127,11 @@ def rule_CC_822_5 : Rule :=
     sectionLabel := "822",
     kind := .power,
     actor := "the appeal court",
-    statement := "For hearing and determining a trial de novo appeal under subsection 822(4), the appeal court may permit authenticated evidence taken before the summary conviction court to be read if the appellant and respondent consent, the witness's attendance cannot reasonably be obtained, or the court is satisfied the opposite party will not be prejudiced; that evidence has the same force and effect as evidence given before the appeal court.",
-    conditions := ["The appeal is being heard and determined by trial de novo under subsection 822(4).", "The evidence was authenticated under section 540.", "The appellant and respondent consent, or witness attendance cannot reasonably be obtained, or the court is satisfied the opposite party will not be prejudiced."],
+    statement := "For hearing and determining a trial de novo appeal under subsection 822(4), the appeal court may permit authenticated evidence taken before the summary conviction court to be read if the appellant and respondent consent, the court is satisfied it cannot reasonably obtain the witness’s attendance, or the court is satisfied the opposite party will not be prejudiced because of the evidence’s formal nature or another reason; that evidence has the same force and effect as evidence given before the appeal court.",
+    conditions := ["The appeal is being heard and determined by trial de novo under subsection 822(4).", "The evidence was authenticated under section 540.", "The appellant and respondent both consent, the appeal court is satisfied that the witness’s attendance cannot reasonably be obtained, or the appeal court is satisfied because of the evidence’s formal nature or another reason that the opposite party will not be prejudiced."],
     overrides := [],
     quote := "may, for the purpose of hearing and determining an appeal under subsection (4), permit the evidence of any witness taken before the summary conviction court to be read if that evidence has been authenticated in accordance with section 540",
-    defLinks := ["CC-812-1", "CC-785-SUMMARY-CONVICTION-COURT", "CC-785-TRIAL"] }
+    defLinks := ["CC-812-1", "CC-785-SUMMARY-CONVICTION-COURT", "CC-812-2", "CC-785-TRIAL"] }
 
 def rule_CC_822_6 : Rule :=
   { id := "CC-822-6",
@@ -143,7 +143,7 @@ def rule_CC_822_6 : Rule :=
     conditions := ["The trial de novo appeal is against sentence.", "The sentence is not fixed by law."],
     overrides := [],
     quote := "the appeal court shall, unless the sentence is one fixed by law, consider the fitness of the sentence appealed against",
-    defLinks := ["CC-812-1", "CC-785-SENTENCE", "CC-785-TRIAL"] }
+    defLinks := ["CC-812-1", "CC-785-SENTENCE", "CC-812-2", "CC-785-TRIAL"] }
 
 def rule_CC_822_6_DISPOSITION : Rule :=
   { id := "CC-822-6-DISPOSITION",
@@ -155,7 +155,7 @@ def rule_CC_822_6_DISPOSITION : Rule :=
     conditions := ["The appeal is a trial de novo appeal against sentence."],
     overrides := [],
     quote := "may, on such evidence, if any, as it thinks fit to require or receive, by order",
-    defLinks := ["CC-812-1", "CC-785-SENTENCE", "CC-785-TRIAL", "CC-785-ORDER"] }
+    defLinks := ["CC-812-1", "CC-785-SENTENCE", "CC-812-2", "CC-785-TRIAL", "CC-785-ORDER"] }
 
 def rule_CC_822_7_a : Rule :=
   { id := "CC-822-7-a",
@@ -167,7 +167,7 @@ def rule_CC_822_7_a : Rule :=
     conditions := ["The trial de novo appeal is based on an objection to an information or process.", "The objection concerns a defect or variance."],
     overrides := [{ kind := .exception, target := "the prohibition on judgment for an information or process defect or variance", targetEncoded := false, words := "unless it is shown", note := "The statutory exception requires both the trial objection and the refused adjournment despite a misleading variance; labels (iii) and (iv) separate the full text." }],
     quote := "judgment shall not be given in favour of the appellant",
-    defLinks := ["CC-812-1", "CC-785-INFORMATION", "CC-785-TRIAL"] }
+    defLinks := ["CC-812-1", "CC-785-INFORMATION", "CC-812-2", "CC-785-TRIAL"] }
 
 def rule_CC_822_7_b : Rule :=
   { id := "CC-822-7-b",
@@ -179,7 +179,7 @@ def rule_CC_822_7_b : Rule :=
     conditions := ["The trial de novo appeal is based on a defect in a conviction or order."],
     overrides := [],
     quote := "judgment shall not be given in favour of the appellant, but the court shall make an order curing the defect",
-    defLinks := ["CC-812-1", "CC-785-ORDER", "CC-785-TRIAL"] }
+    defLinks := ["CC-812-1", "CC-785-ORDER", "CC-812-2", "CC-785-TRIAL"] }
 
 def rule_CC_823 : Rule :=
   { id := "CC-823",
@@ -203,7 +203,7 @@ def rule_CC_824_1 : Rule :=
     conditions := [],
     overrides := [],
     quote := "The appeal court may adjourn the hearing of an appeal from time to time as may be necessary",
-    defLinks := ["CC-812-1"] }
+    defLinks := ["CC-812-1", "CC-812-2"] }
 
 def rule_CC_824_2 : Rule :=
   { id := "CC-824-2",
@@ -212,10 +212,10 @@ def rule_CC_824_2 : Rule :=
     kind := .duty,
     actor := "the appeal court",
     statement := "When deciding whether to adjourn an appeal hearing, the appeal court must consider the interests of justice, including any offence victim's interests if related information is readily available.",
-    conditions := ["The appeal court is deciding whether to adjourn the appeal hearing.", "Victim-related information is included only if readily available."],
+    conditions := ["The appeal court is deciding whether to adjourn the appeal hearing."],
     overrides := [],
     quote := "the appeal court shall consider the interests of justice, including the interests of any victim of the offence in question if information related to the victim’s interests is readily available",
-    defLinks := ["CC-812-1", "CC-2-VICTIM"] }
+    defLinks := ["CC-812-1", "CC-812-2", "CC-2-VICTIM"] }
 
 def rule_CC_825_a : Rule :=
   { id := "CC-825-a",
@@ -223,11 +223,11 @@ def rule_CC_825_a : Rule :=
     sectionLabel := "825",
     kind := .power,
     actor := "the appeal court",
-    statement := "On proof notice of appeal was given and the appellant breached a release order condition under section 816 or a recognizance under section 817, the appeal court may dismiss the appeal.",
-    conditions := ["Proof establishes that notice of appeal was given.", "The appellant breached a section 816 release order condition or a section 817 recognizance."],
+    statement := "The appeal court may dismiss the appeal on proof that notice was given and the appellant failed to comply with a condition of a release order made under section 816 or a recognizance entered into under section 817.",
+    conditions := ["Proof establishes that notice of appeal was given.", "Proof establishes noncompliance by the appellant with a condition of a section 816 release order or a section 817 recognizance."],
     overrides := [],
     quote := "the appellant has failed to comply with the conditions of a release order made under section 816 or of a recognizance entered into under section 817",
-    defLinks := ["CC-812-1", "CC-785-ORDER", "CC-2-RECOGNIZANCE", "CC-2-RELEASE-ORDER"] }
+    defLinks := ["CC-812-1", "CC-812-2", "CC-785-ORDER", "CC-2-RECOGNIZANCE", "CC-2-RELEASE-ORDER"] }
 
 def rule_CC_825_b : Rule :=
   { id := "CC-825-b",
@@ -235,11 +235,11 @@ def rule_CC_825_b : Rule :=
     sectionLabel := "825",
     kind := .power,
     actor := "the appeal court",
-    statement := "On proof notice of appeal was given and the appeal has not been proceeded with or was abandoned, the appeal court may dismiss it.",
-    conditions := ["Proof establishes that notice of appeal was given.", "The appeal has not been proceeded with or was abandoned."],
+    statement := "The appeal court may dismiss the appeal on proof that notice was given and the appeal has not been proceeded with or was abandoned.",
+    conditions := ["Proof establishes that notice of appeal was given.", "Proof establishes that the appeal has not been proceeded with or was abandoned."],
     overrides := [],
     quote := "the appeal has not been proceeded with or has been abandoned",
-    defLinks := ["CC-812-1"] }
+    defLinks := ["CC-812-1", "CC-812-2"] }
 
 def rule_CC_826 : Rule :=
   { id := "CC-826",
@@ -251,7 +251,7 @@ def rule_CC_826 : Rule :=
     conditions := ["The appeal was heard and determined, abandoned, or dismissed for want of prosecution."],
     overrides := [],
     quote := "the appeal court may make any order with respect to costs that it considers just and reasonable",
-    defLinks := ["CC-812-1", "CC-785-ORDER"] }
+    defLinks := ["CC-812-1", "CC-812-2", "CC-785-ORDER"] }
 
 def rule_CC_827_1 : Rule :=
   { id := "CC-827-1",
@@ -263,7 +263,7 @@ def rule_CC_827_1 : Rule :=
     conditions := ["The appeal court orders the appellant or respondent to pay costs."],
     overrides := [],
     quote := "the order shall direct that the costs be paid to the clerk of the court, to be paid by him to the person entitled to them, and shall fix the period within which the costs shall be paid",
-    defLinks := ["CC-812-1", "CC-2-PERSON", "CC-2-CLERK", "CC-785-CLERK-OF-APPEAL-COURT", "CC-785-ORDER"] }
+    defLinks := ["CC-812-1", "CC-812-2", "CC-2-PERSON", "CC-2-CLERK", "CC-785-CLERK-OF-APPEAL-COURT", "CC-785-ORDER"] }
 
 def rule_CC_827_2 : Rule :=
   { id := "CC-827-2",
@@ -275,7 +275,7 @@ def rule_CC_827_2 : Rule :=
     conditions := ["Costs were not fully paid within the fixed period.", "The payer was not bound by a recognizance to pay them.", "The person entitled or someone on their behalf applies and pays any authorized clerk's fee."],
     overrides := [],
     quote := "the clerk of the court shall, on application by the person entitled to the costs, or by any person on his behalf",
-    defLinks := ["CC-812-1", "CC-2-PERSON", "CC-2-CLERK", "CC-785-CLERK-OF-APPEAL-COURT", "CC-2-RECOGNIZANCE"] }
+    defLinks := ["CC-812-1", "CC-812-2", "CC-2-PERSON", "CC-2-CLERK", "CC-785-CLERK-OF-APPEAL-COURT", "CC-2-RECOGNIZANCE"] }
 
 def rule_CC_827_3 : Rule :=
   { id := "CC-827-3",
@@ -284,7 +284,7 @@ def rule_CC_827_3 : Rule :=
     kind := .power,
     actor := "a justice with jurisdiction in the territorial division where the certificate issued",
     statement := "On production of a subsection 827(2) certificate, the justice may by Form 26 warrant commit the defaulter for up to one month, unless the costs and, where the justice thinks fit to order, the committal and conveyance costs are paid sooner.",
-    conditions := ["A certificate has issued under subsection 827(2).", "The costs and any ordered committal and conveyance costs have not been paid."],
+    conditions := ["The certificate issued under subsection 827(2) is produced before the justice.", "The costs and any ordered committal and conveyance costs have not been paid."],
     overrides := [],
     quote := "may, on production of the certificate, by warrant in Form 26, commit the defaulter to imprisonment for a term not exceeding one month",
     defLinks := ["CC-812-1", "CC-2-JUSTICE", "CC-2-PERSON"] }
@@ -299,7 +299,7 @@ def rule_CC_828_1_a : Rule :=
     conditions := ["The appeal court made the conviction or order."],
     overrides := [],
     quote := "in the same manner as if it had been made by the summary conviction court",
-    defLinks := ["CC-812-1", "CC-785-SUMMARY-CONVICTION-COURT", "CC-785-ORDER"] }
+    defLinks := ["CC-812-1", "CC-785-SUMMARY-CONVICTION-COURT", "CC-785-ORDER", "CC-812-2"] }
 
 def rule_CC_828_1_b : Rule :=
   { id := "CC-828-1-b",
@@ -311,7 +311,7 @@ def rule_CC_828_1_b : Rule :=
     conditions := ["The appeal court made the conviction or order."],
     overrides := [],
     quote := "by process of the appeal court",
-    defLinks := ["CC-812-1", "CC-785-ORDER"] }
+    defLinks := ["CC-812-1", "CC-785-ORDER", "CC-812-2"] }
 
 def rule_CC_828_2 : Rule :=
   { id := "CC-828-2",
@@ -319,7 +319,7 @@ def rule_CC_828_2 : Rule :=
     sectionLabel := "828",
     kind := .power,
     actor := "the originating summary conviction court or a justice for the same territorial division",
-    statement := "If an appeal against a conviction or money-payment order is dismissed, the originating summary conviction court or a justice for the same territory may issue a committal warrant as if no appeal had been taken.",
+    statement := "If an appeal against a conviction or money-payment order is dismissed, the originating summary conviction court or a justice for the same territorial division may issue a committal warrant as if no appeal had been taken.",
     conditions := ["The appeal against a conviction or an order adjudging payment of money was dismissed."],
     overrides := [],
     quote := "may issue a warrant of committal as if no appeal had been taken",
@@ -335,7 +335,7 @@ def rule_CC_828_3 : Rule :=
     conditions := ["A conviction or order made by the appeal court is to be enforced by a justice."],
     overrides := [],
     quote := "the clerk of the appeal court shall send to the justice the conviction or order and all writings relating to that conviction or order, except the notice of intention to appeal",
-    defLinks := ["CC-812-1", "CC-785-ORDER", "CC-2-CLERK", "CC-785-CLERK-OF-APPEAL-COURT", "CC-2-RECOGNIZANCE", "CC-2-RELEASE-ORDER", "CC-2-JUSTICE"] }
+    defLinks := ["CC-812-1", "CC-785-ORDER", "CC-812-2", "CC-2-CLERK", "CC-785-CLERK-OF-APPEAL-COURT", "CC-2-RECOGNIZANCE", "CC-2-RELEASE-ORDER", "CC-2-JUSTICE"] }
 
 def rule_CC_2_RECOGNIZANCE : Rule :=
   { id := "CC-2-RECOGNIZANCE",

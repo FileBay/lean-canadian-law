@@ -56,5 +56,50 @@
       "CC-827-2"
     ],
     "expectedResult": "The clerk must issue a Form 42 certificate recording the unpaid costs."
+  },
+  {
+    "id": "witness-attendance-court-satisfaction",
+    "facts": [
+      "A trial de novo is underway and the prior evidence was authenticated.",
+      "Only the appellant consents. The court has not made a finding on attendance or prejudice."
+    ],
+    "expectedRules": [
+      "CC-822-5"
+    ],
+    "expectedResult": "The evidence may not be read under subsection (5) unless the appeal court is satisfied on one of the other grounds."
+  },
+  {
+    "id": "adjournment-in-ongoing-proceeding-without-victim-information",
+    "facts": [
+      "The appeal is already ongoing on July 18, 2026.",
+      "The court considers an adjournment and victim-related information is not readily available."
+    ],
+    "expectedRules": [
+      "CC-824-1",
+      "CC-824-2"
+    ],
+    "expectedResult": "The court considers the interests of justice without the conditional victim-information limb. Section 108 of the amending Act expressly applies the provision to the ongoing appeal."
+  },
+  {
+    "id": "no-proof-of-recognizance-condition-noncompliance",
+    "facts": [
+      "Notice of appeal is proved and a section 817 recognizance was entered.",
+      "No failure to comply with a condition is proved."
+    ],
+    "expectedRules": [
+      "CC-825-a"
+    ],
+    "expectedResult": "The recognizance dismissal ground is unavailable on these facts."
+  },
+  {
+    "id": "costs-certificate-issued-without-production",
+    "facts": [
+      "A subsection 827(2) certificate was issued in the division.",
+      "The certificate has not been produced before the justice."
+    ],
+    "expectedRules": [
+      "CC-827-3"
+    ],
+    "expectedResult": "The committal power is unavailable until the certificate is produced."
   }
 ]

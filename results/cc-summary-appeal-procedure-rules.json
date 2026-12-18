@@ -14,6 +14,7 @@
   "defLinks": [
    "CC-812-1",
    "CC-785-SUMMARY-CONVICTION-COURT",
+   "CC-812-2",
    "CC-2-CLERK",
    "CC-785-CLERK-OF-APPEAL-COURT",
    "CC-785-ORDER",
@@ -38,6 +39,7 @@
    "CC-812-1",
    "CC-785-SUMMARY-CONVICTION-COURT",
    "CC-785-PROCEEDINGS",
+   "CC-812-2",
    "CC-785-ORDER"
   ],
   "amounts": [],
@@ -57,6 +59,7 @@
   "quote": "the material shall be kept by the clerk of the appeal court with the records of the appeal court",
   "defLinks": [
    "CC-812-1",
+   "CC-812-2",
    "CC-2-CLERK",
    "CC-785-CLERK-OF-APPEAL-COURT"
   ],
@@ -85,6 +88,7 @@
   "quote": "An appeal shall not be dismissed by the appeal court by reason only that a person other than the appellant failed to comply",
   "defLinks": [
    "CC-812-1",
+   "CC-812-2",
    "CC-2-PERSON"
   ],
   "amounts": [],
@@ -105,6 +109,7 @@
   "quote": "the appellant shall, unless the appeal court otherwise orders or the rules referred to in section 815 otherwise provide, cause a transcript thereof",
   "defLinks": [
    "CC-812-1",
+   "CC-812-2",
    "CC-785-TRIAL"
   ],
   "amounts": [],
@@ -139,6 +144,7 @@
   "quote": "sections 683 to 689, with the exception of subsections 683(3) and 686(5), apply, with such modifications as the circumstances require",
   "defLinks": [
    "CC-812-1",
+   "CC-812-2",
    "CC-785-ORDER",
    "CC-785-SENTENCE"
   ],
@@ -168,6 +174,7 @@
   "defLinks": [
    "CC-812-1",
    "CC-785-SUMMARY-CONVICTION-COURT",
+   "CC-812-2",
    "CC-785-TRIAL"
   ],
   "amounts": [],
@@ -187,6 +194,7 @@
   "quote": "it may make such order for the release or detention of the appellant pending the trial as may be made by a justice pursuant to section 515",
   "defLinks": [
    "CC-812-1",
+   "CC-812-2",
    "CC-785-TRIAL",
    "CC-785-ORDER",
    "CC-2-JUSTICE"
@@ -234,6 +242,7 @@
    "CC-812-1",
    "CC-785-INFORMANT",
    "CC-785-PROSECUTOR",
+   "CC-812-2",
    "CC-2-AG",
    "CC-785-TRIAL"
   ],
@@ -246,17 +255,18 @@
   "provision": "822(5)",
   "kind": "power",
   "actor": "the appeal court",
-  "statement": "For hearing and determining a trial de novo appeal under subsection 822(4), the appeal court may permit authenticated evidence taken before the summary conviction court to be read if the appellant and respondent consent, the witness's attendance cannot reasonably be obtained, or the court is satisfied the opposite party will not be prejudiced; that evidence has the same force and effect as evidence given before the appeal court.",
+  "statement": "For hearing and determining a trial de novo appeal under subsection 822(4), the appeal court may permit authenticated evidence taken before the summary conviction court to be read if the appellant and respondent consent, the court is satisfied it cannot reasonably obtain the witness’s attendance, or the court is satisfied the opposite party will not be prejudiced because of the evidence’s formal nature or another reason; that evidence has the same force and effect as evidence given before the appeal court.",
   "conditions": [
    "The appeal is being heard and determined by trial de novo under subsection 822(4).",
    "The evidence was authenticated under section 540.",
-   "The appellant and respondent consent, or witness attendance cannot reasonably be obtained, or the court is satisfied the opposite party will not be prejudiced."
+   "The appellant and respondent both consent, the appeal court is satisfied that the witness’s attendance cannot reasonably be obtained, or the appeal court is satisfied because of the evidence’s formal nature or another reason that the opposite party will not be prejudiced."
   ],
   "overrides": [],
   "quote": "may, for the purpose of hearing and determining an appeal under subsection (4), permit the evidence of any witness taken before the summary conviction court to be read if that evidence has been authenticated in accordance with section 540",
   "defLinks": [
    "CC-812-1",
    "CC-785-SUMMARY-CONVICTION-COURT",
+   "CC-812-2",
    "CC-785-TRIAL"
   ],
   "amounts": [],
@@ -278,6 +288,7 @@
   "defLinks": [
    "CC-812-1",
    "CC-785-SENTENCE",
+   "CC-812-2",
    "CC-785-TRIAL"
   ],
   "amounts": [],
@@ -298,6 +309,7 @@
   "defLinks": [
    "CC-812-1",
    "CC-785-SENTENCE",
+   "CC-812-2",
    "CC-785-TRIAL",
    "CC-785-ORDER"
   ],
@@ -328,6 +340,7 @@
   "defLinks": [
    "CC-812-1",
    "CC-785-INFORMATION",
+   "CC-812-2",
    "CC-785-TRIAL"
   ],
   "amounts": [],
@@ -348,6 +361,7 @@
   "defLinks": [
    "CC-812-1",
    "CC-785-ORDER",
+   "CC-812-2",
    "CC-785-TRIAL"
   ],
   "amounts": [],
@@ -378,7 +392,8 @@
   "overrides": [],
   "quote": "The appeal court may adjourn the hearing of an appeal from time to time as may be necessary",
   "defLinks": [
-   "CC-812-1"
+   "CC-812-1",
+   "CC-812-2"
   ],
   "amounts": [],
   "formula": null
@@ -391,13 +406,13 @@
   "actor": "the appeal court",
   "statement": "When deciding whether to adjourn an appeal hearing, the appeal court must consider the interests of justice, including any offence victim's interests if related information is readily available.",
   "conditions": [
-   "The appeal court is deciding whether to adjourn the appeal hearing.",
-   "Victim-related information is included only if readily available."
+   "The appeal court is deciding whether to adjourn the appeal hearing."
   ],
   "overrides": [],
   "quote": "the appeal court shall consider the interests of justice, including the interests of any victim of the offence in question if information related to the victim’s interests is readily available",
   "defLinks": [
    "CC-812-1",
+   "CC-812-2",
    "CC-2-VICTIM"
   ],
   "amounts": [],
@@ -409,15 +424,16 @@
   "provision": "825(a)",
   "kind": "power",
   "actor": "the appeal court",
-  "statement": "On proof notice of appeal was given and the appellant breached a release order condition under section 816 or a recognizance under section 817, the appeal court may dismiss the appeal.",
+  "statement": "The appeal court may dismiss the appeal on proof that notice was given and the appellant failed to comply with a condition of a release order made under section 816 or a recognizance entered into under section 817.",
   "conditions": [
    "Proof establishes that notice of appeal was given.",
-   "The appellant breached a section 816 release order condition or a section 817 recognizance."
+   "Proof establishes noncompliance by the appellant with a condition of a section 816 release order or a section 817 recognizance."
   ],
   "overrides": [],
   "quote": "the appellant has failed to comply with the conditions of a release order made under section 816 or of a recognizance entered into under section 817",
   "defLinks": [
    "CC-812-1",
+   "CC-812-2",
    "CC-785-ORDER",
    "CC-2-RECOGNIZANCE",
    "CC-2-RELEASE-ORDER"
@@ -431,15 +447,16 @@
   "provision": "825(b)",
   "kind": "power",
   "actor": "the appeal court",
-  "statement": "On proof notice of appeal was given and the appeal has not been proceeded with or was abandoned, the appeal court may dismiss it.",
+  "statement": "The appeal court may dismiss the appeal on proof that notice was given and the appeal has not been proceeded with or was abandoned.",
   "conditions": [
    "Proof establishes that notice of appeal was given.",
-   "The appeal has not been proceeded with or was abandoned."
+   "Proof establishes that the appeal has not been proceeded with or was abandoned."
   ],
   "overrides": [],
   "quote": "the appeal has not been proceeded with or has been abandoned",
   "defLinks": [
-   "CC-812-1"
+   "CC-812-1",
+   "CC-812-2"
   ],
   "amounts": [],
   "formula": null
@@ -458,6 +475,7 @@
   "quote": "the appeal court may make any order with respect to costs that it considers just and reasonable",
   "defLinks": [
    "CC-812-1",
+   "CC-812-2",
    "CC-785-ORDER"
   ],
   "amounts": [],
@@ -477,6 +495,7 @@
   "quote": "the order shall direct that the costs be paid to the clerk of the court, to be paid by him to the person entitled to them, and shall fix the period within which the costs shall be paid",
   "defLinks": [
    "CC-812-1",
+   "CC-812-2",
    "CC-2-PERSON",
    "CC-2-CLERK",
    "CC-785-CLERK-OF-APPEAL-COURT",
@@ -501,6 +520,7 @@
   "quote": "the clerk of the court shall, on application by the person entitled to the costs, or by any person on his behalf",
   "defLinks": [
    "CC-812-1",
+   "CC-812-2",
    "CC-2-PERSON",
    "CC-2-CLERK",
    "CC-785-CLERK-OF-APPEAL-COURT",
@@ -517,7 +537,7 @@
   "actor": "a justice with jurisdiction in the territorial division where the certificate issued",
   "statement": "On production of a subsection 827(2) certificate, the justice may by Form 26 warrant commit the defaulter for up to one month, unless the costs and, where the justice thinks fit to order, the committal and conveyance costs are paid sooner.",
   "conditions": [
-   "A certificate has issued under subsection 827(2).",
+   "The certificate issued under subsection 827(2) is produced before the justice.",
    "The costs and any ordered committal and conveyance costs have not been paid."
   ],
   "overrides": [],
@@ -545,7 +565,8 @@
   "defLinks": [
    "CC-812-1",
    "CC-785-SUMMARY-CONVICTION-COURT",
-   "CC-785-ORDER"
+   "CC-785-ORDER",
+   "CC-812-2"
   ],
   "amounts": [],
   "formula": null
@@ -564,7 +585,8 @@
   "quote": "by process of the appeal court",
   "defLinks": [
    "CC-812-1",
-   "CC-785-ORDER"
+   "CC-785-ORDER",
+   "CC-812-2"
   ],
   "amounts": [],
   "formula": null
@@ -575,7 +597,7 @@
   "provision": "828(2)",
   "kind": "power",
   "actor": "the originating summary conviction court or a justice for the same territorial division",
-  "statement": "If an appeal against a conviction or money-payment order is dismissed, the originating summary conviction court or a justice for the same territory may issue a committal warrant as if no appeal had been taken.",
+  "statement": "If an appeal against a conviction or money-payment order is dismissed, the originating summary conviction court or a justice for the same territorial division may issue a committal warrant as if no appeal had been taken.",
   "conditions": [
    "The appeal against a conviction or an order adjudging payment of money was dismissed."
   ],
@@ -605,6 +627,7 @@
   "defLinks": [
    "CC-812-1",
    "CC-785-ORDER",
+   "CC-812-2",
    "CC-2-CLERK",
    "CC-785-CLERK-OF-APPEAL-COURT",
    "CC-2-RECOGNIZANCE",
