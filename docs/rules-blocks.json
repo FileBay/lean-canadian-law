@@ -11299,6 +11299,21 @@
             "provisions outside the closure",
             "versions after the pinned date"
           ]
+        },
+        {
+          "layer": "adversarial",
+          "who": "Independent lawyer-agent run, OpenAI Codex (GPT-6 Luna); different family from the drafter recorded in the block notes as Anthropic Claude",
+          "date": "2026-12-18",
+          "sourceVersion": "Criminal Code (C-46), Justice Canada laws-lois-xml commit 855cdfc65207a6906c414e09a77d7f93267c5356; both C-46 language files, lims pit-date 2026-07-18/current-date 2026-07-21; external commencement/transition texts and XML hashes in packet",
+          "scope": "All 60 rules, all 8 fields (480 field verdicts), English and French; Criminal Code ss. 333.11, 333.2 and 335–342.2. Statement hash stmt-aa6b1e30.",
+          "found": "2 wrong conditions (omitted BSA 2026 c. 11 s. 58(1) event-date limit for CC-333.11-1/-2); 9 contestable bilingual fields (full quote-by-field list in artifact); no missing fields.",
+          "artifact": "verifications/cc-theft-devices-misappropriation/openai-codex-gpt-6-luna-2026-12-18.md, .json and -packet.json",
+          "notChecked": [
+            "case law",
+            "guidance divergence",
+            "provisions outside the closure",
+            "versions after the pinned date"
+          ]
         }
       ],
       "dependsOn": [
