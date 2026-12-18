@@ -84,7 +84,7 @@
   "freshness_inputs": {
     "source_sha256": "c3bc001e87d4e76094f4712cb9dbfa02c109e7e20d765e3fedd5d8515aadad42",
     "interpretation_sha256": "bc70a46af5a6c8b3c61d8b68ec80ff826a64dea675784f4007b9656f8815f758",
-    "declaration_fingerprint": "ea811282f5b8e810ab7d71b245f38ebc3c2313639a39e9a91144b970f8557b84",
+    "declaration_fingerprint": "e47afed15b4131040327c07fb4cab23e13b0f2fe1fc2c8e014d5469fa5ca5559",
     "toolchain": "leanprover/lean4:v4.23.0",
     "binding_sha256": "6e7416bf5e0b810167d0df81c109a846fb36e8ee7f998ab283db55f217ad4e5d"
   },
@@ -148,5 +148,5 @@
     "dependencies": [],
     "expected_scope": "Criminal Code s. 380(1) (CC-380-1). Typed condition before overrides. Test: byFraudulentMeans & defraudsOfCoveredSubjectMatter."
   },
-  "envelope_id": "3e423729fc5215d9cd37ecb93b3eddf63498349158947570002abaa09e5b4ddf"
+  "envelope_id": "780afd142c47bfacd1b3250cb0bc7c10124a2e6e5338f9aababac8a0ab3f5352"
 }

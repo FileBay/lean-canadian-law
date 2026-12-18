@@ -84,7 +84,7 @@
   "freshness_inputs": {
     "source_sha256": "cb9a97da088f8cbb32863e336327d32d2d24f956325e5bc315215b8a8786f97a",
     "interpretation_sha256": "d46edbf14710ef33bfa2ce31f70707135ae480e84710d42aee9ec7e320256620",
-    "declaration_fingerprint": "ea811282f5b8e810ab7d71b245f38ebc3c2313639a39e9a91144b970f8557b84",
+    "declaration_fingerprint": "e47afed15b4131040327c07fb4cab23e13b0f2fe1fc2c8e014d5469fa5ca5559",
     "toolchain": "leanprover/lean4:v4.23.0",
     "binding_sha256": "662f06a6df14aec56aaae59e7e747eaa43d94aa3f780adfaa367adc3fc3dfcb7"
   },
@@ -149,5 +149,5 @@
     "dependencies": [],
     "expected_scope": "Criminal Code 240.1(1)(b) (CC-240.1-1-b). Typed condition before overrides. Test: carriesOutParticipatesOrFacilitatesOrganRemoval&(knowsNeitherDonorNorAuthorizedGaveInformedConsent|recklessAsToInformedConsent)."
   },
-  "envelope_id": "afad1ad1e926319d6eb99c703d90fa9e96dbfbed582cddc83c3849a8339be4dd"
+  "envelope_id": "f7e0f443f39662e4df55b8c9e57ccfd252ec97336defec6ee94acf00e18fe861"
 }

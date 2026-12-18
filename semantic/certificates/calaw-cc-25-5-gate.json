@@ -84,7 +84,7 @@
   "freshness_inputs": {
     "source_sha256": "360716a0b551011183d274b1f3428916cba5c6f0091c0290c36fa46a60c1d8b3",
     "interpretation_sha256": "81c0341cf13c1fe65f169fc8dc7b4f12aaaf77a364d7ccbd411dd139ec8195e8",
-    "declaration_fingerprint": "ea811282f5b8e810ab7d71b245f38ebc3c2313639a39e9a91144b970f8557b84",
+    "declaration_fingerprint": "e47afed15b4131040327c07fb4cab23e13b0f2fe1fc2c8e014d5469fa5ca5559",
     "toolchain": "leanprover/lean4:v4.23.0",
     "binding_sha256": "731235bc18e0645b1e8fab081beed008b3d8d7996e1ce3a2c15ff2b026ee0f60"
   },
@@ -152,5 +152,5 @@
     "dependencies": [],
     "expected_scope": "Criminal Code s. 25(5) (CC-25-5). Typed condition before overrides. Test: isPeaceOfficer & inmateEscapingPenitentiary & believesInmatePosesDeathOrGBHThreat & lessViolentMeansUnavailable."
   },
-  "envelope_id": "de85a058fa2faf021b9d0f36751a2056e1a342d50dcd0b3f7e7f5b1c36827684"
+  "envelope_id": "7de0c864e263df9592bfc8c8b60eaa3a1e5e13000df60bacdd0b8412afeac2a6"
 }

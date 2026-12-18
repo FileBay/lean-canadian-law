@@ -84,7 +84,7 @@
   "freshness_inputs": {
     "source_sha256": "14619f38e4f4f66d60f00f719a69f5f2d1281571f722b2353e1141073077b5e2",
     "interpretation_sha256": "f549f544dcdd2a87d885f3daaf6507ec255bdf477e7bc73825e4e4c1fab26c2a",
-    "declaration_fingerprint": "ea811282f5b8e810ab7d71b245f38ebc3c2313639a39e9a91144b970f8557b84",
+    "declaration_fingerprint": "e47afed15b4131040327c07fb4cab23e13b0f2fe1fc2c8e014d5469fa5ca5559",
     "toolchain": "leanprover/lean4:v4.23.0",
     "binding_sha256": "9234ec84fde2a0adc32741f6d8a147bfae384fc327f377f4257a1607955a95f3"
   },
@@ -154,5 +154,5 @@
     "dependencies": [],
     "expected_scope": "Criminal Code 245(1)(a) (CC-245-1-a). Typed condition before overrides. Test: administersOrCausesTakenPoisonOrNoxiousThing&intendsToEndangerLifeOrCauseBodilyHarm&!(isMedicalOrNursePractitioner&providesMaidInAccordanceWithS241_2)&!(aidsPractitionerToProvideMaid&maidProvidedInAccordanceWithS241_2)."
   },
-  "envelope_id": "b30682c30ce463daad62f7c78a4b7885d4a9008bd85cc27e35c1b8a12384459f"
+  "envelope_id": "0b6b08a54f6a91aa7ab2aba2975bb9d952fafb2ed650895378717bdd81c9d29c"
 }

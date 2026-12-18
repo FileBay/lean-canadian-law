@@ -85,7 +85,7 @@
   "freshness_inputs": {
     "source_sha256": "d18d49a5f28b2104d130ebf3da9a1258cd0ed5b566d845262e661d558b5021db",
     "interpretation_sha256": "be62eab0290c4d24be2b9d27d1332a0fabb7b0b237c4b384fdbab9bce555637f",
-    "declaration_fingerprint": "ea811282f5b8e810ab7d71b245f38ebc3c2313639a39e9a91144b970f8557b84",
+    "declaration_fingerprint": "e47afed15b4131040327c07fb4cab23e13b0f2fe1fc2c8e014d5469fa5ca5559",
     "toolchain": "leanprover/lean4:v4.23.0",
     "binding_sha256": "0e9a2f6d4c32d8a6b60450e4ee3263f71306dd59e1eabd4ba978ba75d005e396"
   },
@@ -163,5 +163,5 @@
     "dependencies": [],
     "expected_scope": "Arithmetic correspondence of benefit2Single to the independent s. 122.7(2) single-branch reference formula, for Amount inputs with positive denominators. Nothing else: not eligibility, not s. 122.7(5), not the family branch, not the disability supplement."
   },
-  "envelope_id": "9f40eb53a54325096e6f9b2cc901026dbb424dfbe7303c7de4219c43c84ec4d1"
+  "envelope_id": "a434bfa1206390475ce8462ed8764025d500a609223e7b4e45bfb623cec4398d"
 }
