@@ -84,7 +84,7 @@
   "freshness_inputs": {
     "source_sha256": "b0f7e8c9a08470dcac5ca1de2e74ee933298eeb2a58a711a0f348ac3103443e4",
     "interpretation_sha256": "9b5ec7aed0110111ee2bf55faf663da68499a38269e9f8fdde0aad0b2cfbfeee",
-    "declaration_fingerprint": "fd37f5eaaef4ebcfd6e13aac82bd8a851e92fe3074ac3d318870d245187544de",
+    "declaration_fingerprint": "2c297d4186407e39115187d1244911ded54175d4bd4c9569af4dec4c61c2aa16",
     "toolchain": "leanprover/lean4:v4.23.0",
     "binding_sha256": "c8bff03a162e93c5a9fcefe479ced109ca2bd847910e32bced731f670694e0e9"
   },
@@ -150,5 +150,5 @@
     "dependencies": [],
     "expected_scope": "Criminal Code 281 (CC-281). Typed condition before overrides. Test: !offenderIsParentGuardianOrLawfulCaregiverS281To283&victimAgeUnder_14&unlawfullyTakesEnticesConcealsDetainsReceivesOrHarboursChild&intentToDepriveParentGuardianOrCaregiverOfPossession."
   },
-  "envelope_id": "be94c39d99712b97689e231dbf0fea5b7175fbb60c729ac239d3a3b0516fdaa1"
+  "envelope_id": "f9ac1b3af7daefa0e21da97910527f08d8b62150ef0e74454094f21368dedf65"
 }

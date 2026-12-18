@@ -84,7 +84,7 @@
   "freshness_inputs": {
     "source_sha256": "45c1ab091a805599aa6581aac41cfab47b580336238028aa7e65baae34c0760c",
     "interpretation_sha256": "d5c86624dd6066654753272cca0180de81b99c0bb0927ebe57370eeffa9bcf0b",
-    "declaration_fingerprint": "fd37f5eaaef4ebcfd6e13aac82bd8a851e92fe3074ac3d318870d245187544de",
+    "declaration_fingerprint": "2c297d4186407e39115187d1244911ded54175d4bd4c9569af4dec4c61c2aa16",
     "toolchain": "leanprover/lean4:v4.23.0",
     "binding_sha256": "301721e94740ac70680caed9fad41b9b67eb2b6eecd3012024bffb518dd36d61"
   },
@@ -148,5 +148,5 @@
     "dependencies": [],
     "expected_scope": "Criminal Code 765 (CC-765). Declared findings for saving before overrides. Test: p1&p2."
   },
-  "envelope_id": "1af96febea04cc2ca9d1955a33ac5990ed00418a951fba21d667272d631bec65"
+  "envelope_id": "b9595d42af38cd35392273f85fe2d910299f24c50b9bf34209ceceec102f05f5"
 }

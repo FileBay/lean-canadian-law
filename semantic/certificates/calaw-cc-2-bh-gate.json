@@ -84,7 +84,7 @@
   "freshness_inputs": {
     "source_sha256": "7dad85b9a650f53720111c7470b212107034177ad68a26fa78ba07d6f103323a",
     "interpretation_sha256": "0ce61ff308b4ccf4c245c2c4aabf4998926c90386ccf9134201f9825e5a68578",
-    "declaration_fingerprint": "fd37f5eaaef4ebcfd6e13aac82bd8a851e92fe3074ac3d318870d245187544de",
+    "declaration_fingerprint": "2c297d4186407e39115187d1244911ded54175d4bd4c9569af4dec4c61c2aa16",
     "toolchain": "leanprover/lean4:v4.23.0",
     "binding_sha256": "904ac06f85c14e23f590b7860004217ea3f7c4645ce510fefb323879fe896d12"
   },
@@ -151,5 +151,5 @@
     "dependencies": [],
     "expected_scope": "Criminal Code 2 (CC-2-BH). Declared findings for definition before overrides. Test: hurtOrInjury&interferesHealthOrComfort&!merelyTransientOrTrifling."
   },
-  "envelope_id": "cf940a96f4fe803fc5b0d655556f5e3bdcc4bd7491da9e53c4970d6b7a2ca3d6"
+  "envelope_id": "0084e308d5c0f173405fcce290eb6a6e65b3ecbd41190747044e86cbb2c7303b"
 }

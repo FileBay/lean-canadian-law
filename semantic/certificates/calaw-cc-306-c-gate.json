@@ -84,7 +84,7 @@
   "freshness_inputs": {
     "source_sha256": "79b17b7626a506c8c442ea137615150cb0cbd8052f5bb2f1d7b7b6a3177a7c0b",
     "interpretation_sha256": "cfa56739e7356ceb808a5019635631fae1f40c2c63ad52fc5a4f4de28659a574",
-    "declaration_fingerprint": "fd37f5eaaef4ebcfd6e13aac82bd8a851e92fe3074ac3d318870d245187544de",
+    "declaration_fingerprint": "2c297d4186407e39115187d1244911ded54175d4bd4c9569af4dec4c61c2aa16",
     "toolchain": "leanprover/lean4:v4.23.0",
     "binding_sha256": "5c745884d08ca756a409c493629cd3d6a1839d11210c4a8771a013dc28c99530"
   },
@@ -152,5 +152,5 @@
     "dependencies": [],
     "expected_scope": "Criminal Code 306(c) (CC-306-c). Typed condition before overrides. Test: publishesExtractOrAbstractOfS306Paper&publishesInGoodFaith&!hasIllWillToPersonDefamed&noOtherGroundForLibel."
   },
-  "envelope_id": "ffa3e4edb7c4d1da3c487f6f9b248f9a1e60842090d01370de61e0c1795b3dca"
+  "envelope_id": "46a8b7d42e56dfb105fae09a760282ac25a267fa8942428b22b2c89e79059d87"
 }

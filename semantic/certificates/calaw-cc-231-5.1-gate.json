@@ -84,7 +84,7 @@
   "freshness_inputs": {
     "source_sha256": "3add23da9dd3b7d5939fcde60f35ed029330a328218136ed7cf28cdc535e5013",
     "interpretation_sha256": "f214f57c8a8819cfff05f95d00369b7a2385fc5963554706732e0001bdc06d2a",
-    "declaration_fingerprint": "fd37f5eaaef4ebcfd6e13aac82bd8a851e92fe3074ac3d318870d245187544de",
+    "declaration_fingerprint": "2c297d4186407e39115187d1244911ded54175d4bd4c9569af4dec4c61c2aa16",
     "toolchain": "leanprover/lean4:v4.23.0",
     "binding_sha256": "4a820f1f0d38cefb38f48478613b96445cf2b40d83a0da7ef45b2732ec191f5a"
   },
@@ -152,5 +152,5 @@
     "dependencies": [],
     "expected_scope": "Criminal Code 231(5.1) (CC-231-5.1). Typed condition before overrides. Test: isMurder&(victimIsIntimatePartner&coerciveOrControllingConductPatternWithSafetyThreatIntent|controlsDirectsOrInfluencesMovementsWithIntentToExploitS279_04|whileCommittingOrAttemptingSexualOffenceOrForSexualPurpose|motivatedByHateOnListedGround)."
   },
-  "envelope_id": "7de73cd9d7db45bec84f4be03fc1016e3f1b269adc25333fd46be9e3a1cb4f4e"
+  "envelope_id": "c8614adbb7ebb13aa56c62348890e7dd580d0b103a378be7269be42486440fe4"
 }

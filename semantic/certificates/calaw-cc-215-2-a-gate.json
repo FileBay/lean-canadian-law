@@ -84,7 +84,7 @@
   "freshness_inputs": {
     "source_sha256": "a95708d569902931e831d1ff698cd569f0a19888a0fa689b6cb636b7dc93ac4d",
     "interpretation_sha256": "566e899db7799d2f1219bad5a455d9535896be22b273bd43d0a4058719b1af45",
-    "declaration_fingerprint": "fd37f5eaaef4ebcfd6e13aac82bd8a851e92fe3074ac3d318870d245187544de",
+    "declaration_fingerprint": "2c297d4186407e39115187d1244911ded54175d4bd4c9569af4dec4c61c2aa16",
     "toolchain": "leanprover/lean4:v4.23.0",
     "binding_sha256": "76bd3e65c0c24c3592ab0e92e49a934be96265f96580889417605649918ac850"
   },
@@ -154,5 +154,5 @@
     "dependencies": [],
     "expected_scope": "Criminal Code 215(2)(a) (CC-215-2-a). Typed condition before overrides. Test: dutyUnder215_1aOr1b&failsToPerformDuty&!hasLawfulExcuse&(inDestituteOrNecessitousCircumstances|endangersLife|causesOrLikelyPermanentHealthEndangerment)."
   },
-  "envelope_id": "75caac48c47939c3b0b33e1cd5227ae19b70a8b18c06169c043a5c61c9267cd6"
+  "envelope_id": "73df83107d68d4e45fc5882a378d7c3db7a7a5adef791b85ec2a51bb2f250b41"
 }

@@ -84,7 +84,7 @@
   "freshness_inputs": {
     "source_sha256": "54efbce9aba2c55db9d77e0edc1f45833f2a046c16d41286b22506f7d61ad032",
     "interpretation_sha256": "30810d097611abd3d080b7dbde2682802437381825c7f1445ef46723a8abb856",
-    "declaration_fingerprint": "fd37f5eaaef4ebcfd6e13aac82bd8a851e92fe3074ac3d318870d245187544de",
+    "declaration_fingerprint": "2c297d4186407e39115187d1244911ded54175d4bd4c9569af4dec4c61c2aa16",
     "toolchain": "leanprover/lean4:v4.23.0",
     "binding_sha256": "0509ab11229f1b7db5046577b01f1eaf89342a9993cd858a82bda8a45d37822d"
   },
@@ -153,5 +153,5 @@
     "dependencies": [],
     "expected_scope": "Criminal Code s. 4(3) (CC-4-3). Declared-finding interpretation of the definition before overrides. Test: personalPossession | (knowledge & (custodyByAnother | placeForUseOrBenefit)) | jointKnowingConsent."
   },
-  "envelope_id": "2135848aab973009e00229d58f360355470b53672ba43fe310a89aae9c156fb0"
+  "envelope_id": "94371a5947a491dfb801ca821430403f25959dbcf6fc1abbfdd433685e0bd04f"
 }

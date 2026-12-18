@@ -84,7 +84,7 @@
   "freshness_inputs": {
     "source_sha256": "2f6e6fc2d408dc60c3719bb8d6910e806362582db55aba568d0b388c14991543",
     "interpretation_sha256": "4018a8acf75e9998baf50e0925984902a0ac91cf53cf3c2236919a8dd2493e49",
-    "declaration_fingerprint": "fd37f5eaaef4ebcfd6e13aac82bd8a851e92fe3074ac3d318870d245187544de",
+    "declaration_fingerprint": "2c297d4186407e39115187d1244911ded54175d4bd4c9569af4dec4c61c2aa16",
     "toolchain": "leanprover/lean4:v4.23.0",
     "binding_sha256": "cdb0ab075f7dafc9784ab44d55947f24c071add15fa570a1dbdd7947c90a2342"
   },
@@ -147,5 +147,5 @@
     "dependencies": [],
     "expected_scope": "Criminal Code 220(b) (CC-220-b). Typed condition before overrides. Test: !firearmUsedInOffence."
   },
-  "envelope_id": "970c33c8e3e9616017142bad0d37d0bcb3f916263a88dfebfca9df63dd16e182"
+  "envelope_id": "361c950aed08e382461608f2338a7857c20fcf631c6acbde1f2901c0cf83d086"
 }

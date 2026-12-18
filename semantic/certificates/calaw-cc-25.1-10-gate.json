@@ -84,7 +84,7 @@
   "freshness_inputs": {
     "source_sha256": "581d3b07aa4b692ac3eb8fef6b97c7cb2f9c471bfed4f6251e0accc9920c461e",
     "interpretation_sha256": "b6545822943414c548879141d63972970cdc84d059a221a23ab33932055b1206",
-    "declaration_fingerprint": "fd37f5eaaef4ebcfd6e13aac82bd8a851e92fe3074ac3d318870d245187544de",
+    "declaration_fingerprint": "2c297d4186407e39115187d1244911ded54175d4bd4c9569af4dec4c61c2aa16",
     "toolchain": "leanprover/lean4:v4.23.0",
     "binding_sha256": "17f7e8ecd6c10f9286446003fd9829522d675f0a65c35fdb9f3387e0793a4caf"
   },
@@ -151,5 +151,5 @@
     "dependencies": [],
     "expected_scope": "Criminal Code 25.1(10) (CC-25.1-10). Declared findings for permission before overrides. Test: officerDirection&reasonableBeliefInAuthority&reasonableBeliefAssistingEnforcement."
   },
-  "envelope_id": "052beec718ada0d3e4a3d204dafe695efc88d1579483f18e362e44c6ada6f261"
+  "envelope_id": "585a5097482019a312843945183ad3f59f2ea05f5cc09e5f9944ef3cc53ea726"
 }

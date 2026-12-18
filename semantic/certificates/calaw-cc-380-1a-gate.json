@@ -84,7 +84,7 @@
   "freshness_inputs": {
     "source_sha256": "c3bc001e87d4e76094f4712cb9dbfa02c109e7e20d765e3fedd5d8515aadad42",
     "interpretation_sha256": "d880b384681f6aca56d43781e1d7e85dc33c19c66638aa1cc04274820ee979c4",
-    "declaration_fingerprint": "fd37f5eaaef4ebcfd6e13aac82bd8a851e92fe3074ac3d318870d245187544de",
+    "declaration_fingerprint": "2c297d4186407e39115187d1244911ded54175d4bd4c9569af4dec4c61c2aa16",
     "toolchain": "leanprover/lean4:v4.23.0",
     "binding_sha256": "caa38deaf9b06dfdff23287091be464394ae8b75170a393d37017613b98ba6b6"
   },
@@ -148,5 +148,5 @@
     "dependencies": [],
     "expected_scope": "Criminal Code s. 380(1)(a) (CC-380-1A). Typed condition before overrides. Test: isTestamentaryInstrument | overFiveThousand."
   },
-  "envelope_id": "889e3073ed0e8b94e7cf0611b5ae6ddd1de1b79911605990822f4b7b6b0842c6"
+  "envelope_id": "e111149a742d106b29a9d987242b4e0efd30868ae1bd5b4447cafe4dfde5ec6c"
 }

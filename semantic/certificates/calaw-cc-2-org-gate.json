@@ -84,7 +84,7 @@
   "freshness_inputs": {
     "source_sha256": "7dad85b9a650f53720111c7470b212107034177ad68a26fa78ba07d6f103323a",
     "interpretation_sha256": "aa0402baefe08000b9e89fb6173f2d0961dda5a488a295a8c639e7fd720a69db",
-    "declaration_fingerprint": "fd37f5eaaef4ebcfd6e13aac82bd8a851e92fe3074ac3d318870d245187544de",
+    "declaration_fingerprint": "2c297d4186407e39115187d1244911ded54175d4bd4c9569af4dec4c61c2aa16",
     "toolchain": "leanprover/lean4:v4.23.0",
     "binding_sha256": "51ddfe96c5f51dc0964c3f7876d07ef6d1f21700fb5bf92a254944227b66e027"
   },
@@ -153,5 +153,5 @@
     "dependencies": [],
     "expected_scope": "Criminal Code s. 2 (CC-2-ORG). Declared-finding interpretation of the definition before overrides. Test: listedBody | (association & commonPurpose & operationalStructure & publicHoldingOut)."
   },
-  "envelope_id": "516f6c352900dabb6e210e23d868cd60b625e848cf5f877ee87e7960b42faf35"
+  "envelope_id": "97f41a429700535c7656548b1809b9d8852edbce4553cf50ac67609b1cb9116a"
 }

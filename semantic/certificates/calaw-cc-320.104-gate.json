@@ -84,7 +84,7 @@
   "freshness_inputs": {
     "source_sha256": "98d46eedec519ff0e224a866f727ed416478a28dac060d5fdfd51b78580c0354",
     "interpretation_sha256": "02665dd2e26459ef3ffd544a06c66b669cf9d04a42d8654aca5ef031a78f6316",
-    "declaration_fingerprint": "fd37f5eaaef4ebcfd6e13aac82bd8a851e92fe3074ac3d318870d245187544de",
+    "declaration_fingerprint": "2c297d4186407e39115187d1244911ded54175d4bd4c9569af4dec4c61c2aa16",
     "toolchain": "leanprover/lean4:v4.23.0",
     "binding_sha256": "1e42550a0630dd641e2105b6c2a034e17f546d335fe96ebe016a55de0cad2b81"
   },
@@ -148,5 +148,5 @@
     "dependencies": [],
     "expected_scope": "Criminal Code 320.104 (CC-320.104). Declared findings for prohibition before overrides. Test: p1&p2."
   },
-  "envelope_id": "acaddded394c6d0342bca52be0054d1470b47262d2ff297c1ed779a64e55a485"
+  "envelope_id": "581ab4cefc7952a10258bad73b71dcceb5bdc6efc59ab356dae15891791b2af8"
 }

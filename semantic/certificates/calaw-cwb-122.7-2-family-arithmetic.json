@@ -85,7 +85,7 @@
   "freshness_inputs": {
     "source_sha256": "d18d49a5f28b2104d130ebf3da9a1258cd0ed5b566d845262e661d558b5021db",
     "interpretation_sha256": "285f76249a04ce7f4870817f4bfcc1d84d1d40d662c2a702178b253b664761e3",
-    "declaration_fingerprint": "fd37f5eaaef4ebcfd6e13aac82bd8a851e92fe3074ac3d318870d245187544de",
+    "declaration_fingerprint": "2c297d4186407e39115187d1244911ded54175d4bd4c9569af4dec4c61c2aa16",
     "toolchain": "leanprover/lean4:v4.23.0",
     "binding_sha256": "72780f6ee164528151571a16b8e2c4917e32648b73d7d91c5dc9c51b5035d404"
   },
@@ -160,5 +160,5 @@
     "dependencies": [],
     "expected_scope": "Family arithmetic under A(b) and B(b), with both household totals and a zero floor."
   },
-  "envelope_id": "be2e1e84c743bd914da9440e437e1b0e7dc7da329fc218e8cfbd249c52caae93"
+  "envelope_id": "e7d94d7aa876841fcf1f50ee6dcded03f130a67c34845fc5b2124c3d6942f40b"
 }

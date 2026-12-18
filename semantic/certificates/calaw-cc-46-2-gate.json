@@ -84,7 +84,7 @@
   "freshness_inputs": {
     "source_sha256": "446c14701d76c35deda191ed90753d04df9cec1fb5f643df83b4994788e8bd76",
     "interpretation_sha256": "25f2c544d56bd42e794bcaac74669d150e9fbd705a7430c8852b3aaf58517222",
-    "declaration_fingerprint": "fd37f5eaaef4ebcfd6e13aac82bd8a851e92fe3074ac3d318870d245187544de",
+    "declaration_fingerprint": "2c297d4186407e39115187d1244911ded54175d4bd4c9569af4dec4c61c2aa16",
     "toolchain": "leanprover/lean4:v4.23.0",
     "binding_sha256": "413b9881d3507898b83d33d13f9aab1f8666dc2458a44ed052b1f947b40300be"
   },
@@ -148,5 +148,5 @@
     "dependencies": [],
     "expected_scope": "Criminal Code s. 46(2) (CC-46-2). Typed condition before overrides. Test: doneInCanada & treasonAct."
   },
-  "envelope_id": "c215cb21778be86fb25fc726310e047b894fca5274308eb8fc84b67e9762707f"
+  "envelope_id": "8d116f4fddf92f110de6f5755d899a830d57c732ec9dbfcc5215147df2bd0b27"
 }

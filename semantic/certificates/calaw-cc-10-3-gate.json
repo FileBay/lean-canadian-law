@@ -84,7 +84,7 @@
   "freshness_inputs": {
     "source_sha256": "3ffbccce46fa53aea445f97e1bd24aa4a6a79941cf9ca11983bc47d7a5b4a89a",
     "interpretation_sha256": "65d0d225ebccbb2b70744fe2b6d7ddd5296cb7d5dd7df491156f9c1d74a3b213",
-    "declaration_fingerprint": "fd37f5eaaef4ebcfd6e13aac82bd8a851e92fe3074ac3d318870d245187544de",
+    "declaration_fingerprint": "2c297d4186407e39115187d1244911ded54175d4bd4c9569af4dec4c61c2aa16",
     "toolchain": "leanprover/lean4:v4.23.0",
     "binding_sha256": "1d47537231d259625b8c5fb7ea0bfe159526ceb068f666c1fcb89473b13a3db5"
   },
@@ -150,5 +150,5 @@
     "dependencies": [],
     "expected_scope": "Criminal Code s. 10(3) (CC-10-3). Declared-finding interpretation of the applicationGate before overrides. Test: section10Appeal & provinceOfProceedings."
   },
-  "envelope_id": "b564956a92fd06d2c2cb87f2fb3fd774a49dd1c2e2a22c6df9f6cef33aacc510"
+  "envelope_id": "7ff49a0473a863ad177dd023103df627c8f424efe7f96bf1fc65fb5343c92b89"
 }

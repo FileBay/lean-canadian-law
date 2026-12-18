@@ -84,7 +84,7 @@
   "freshness_inputs": {
     "source_sha256": "6d36e226ee05afc74e40682520fe6c61b4a955037f42757878a998c2f0eb296a",
     "interpretation_sha256": "dd26162c805decc4721beab27f4209c29a9abfc58f24d28a9fd3f81b77278f77",
-    "declaration_fingerprint": "fd37f5eaaef4ebcfd6e13aac82bd8a851e92fe3074ac3d318870d245187544de",
+    "declaration_fingerprint": "2c297d4186407e39115187d1244911ded54175d4bd4c9569af4dec4c61c2aa16",
     "toolchain": "leanprover/lean4:v4.23.0",
     "binding_sha256": "712bdaab0923181e97cd64f9383dcbcc9e7799aa0bf4efc15ab1834fb1068ba2"
   },
@@ -147,5 +147,5 @@
     "dependencies": [],
     "expected_scope": "Section 145(4)(b) applies exactly when paragraph (a) does not. The April 30 date itself is not computed."
   },
-  "envelope_id": "60a58d1781068d23cc700c7159aa31c7e37a11f6617ddec279912356cb480904"
+  "envelope_id": "5f8f89555440168c6fabad2dd9b0d0e4149cac549e23823eb37ff597706373c3"
 }

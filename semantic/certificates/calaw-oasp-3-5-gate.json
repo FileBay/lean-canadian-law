@@ -84,7 +84,7 @@
   "freshness_inputs": {
     "source_sha256": "6de9c2210acf65381a8bf55eccaee2c8e234946764d748c019f7587fbaa1b02b",
     "interpretation_sha256": "21dee1245f3f57a80871262717eef41a5796289cf092b9b9e21fae8415185730",
-    "declaration_fingerprint": "fd37f5eaaef4ebcfd6e13aac82bd8a851e92fe3074ac3d318870d245187544de",
+    "declaration_fingerprint": "2c297d4186407e39115187d1244911ded54175d4bd4c9569af4dec4c61c2aa16",
     "toolchain": "leanprover/lean4:v4.23.0",
     "binding_sha256": "d8dd4e8cd766744fb9b97267a865187318413da11d8cb1bd9bcf6a70ec1ac14c"
   },
@@ -148,5 +148,5 @@
     "dependencies": [],
     "expected_scope": "Old Age Security Act s. 3(5) (OASP-3-5). Typed condition before overrides. Test: partialPensionApplicationApproved & increaseBasedOnPostApprovalResidence."
   },
-  "envelope_id": "79239bc9ef9668af5bd82f7fd8cc61f25b3fb77f17df7812a33023b6abae763e"
+  "envelope_id": "c8e280944a4c6de737caa99e2832e96d5bc405a723f0571a92ed37dcc71cd396"
 }

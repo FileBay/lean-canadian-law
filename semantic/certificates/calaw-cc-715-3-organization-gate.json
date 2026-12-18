@@ -84,7 +84,7 @@
   "freshness_inputs": {
     "source_sha256": "400be8eaaca81accb9d516c300bff4f0721531221e5fe510cd9e8b0b83c5e3fb",
     "interpretation_sha256": "d267a403e54cafb6401be9502cc28ba8441f92ebdf674a1eba99519b8266714e",
-    "declaration_fingerprint": "fd37f5eaaef4ebcfd6e13aac82bd8a851e92fe3074ac3d318870d245187544de",
+    "declaration_fingerprint": "2c297d4186407e39115187d1244911ded54175d4bd4c9569af4dec4c61c2aa16",
     "toolchain": "leanprover/lean4:v4.23.0",
     "binding_sha256": "bfeac75acfc5f4d2bcf7f0fabafcb580ab998c0e748ed2513e401e3782cf5198"
   },
@@ -152,5 +152,5 @@
     "dependencies": [],
     "expected_scope": "Criminal Code 715.3(1) (CC-715-3-ORGANIZATION). Declared findings for definition before overrides. Test: organisationUnderTwo&!publicBody&!tradeUnion&!municipality."
   },
-  "envelope_id": "46ea6f37552cb959a59cf2a57912dc4c2bc2c10e255700ceed4c1403450d14fe"
+  "envelope_id": "7d4380534cdc15af6780b606acd0c7f5a1a56648a119a5098024b99056979bc5"
 }

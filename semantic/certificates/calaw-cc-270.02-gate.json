@@ -84,7 +84,7 @@
   "freshness_inputs": {
     "source_sha256": "0c716625213633184185e9d855febbc8e4139aabf7963cdb09cfa46ef277add0",
     "interpretation_sha256": "f8ae2699620e2e439f93ba34116b317c97b63c4ffe9286ce5ab6c2c68fa30bbb",
-    "declaration_fingerprint": "fd37f5eaaef4ebcfd6e13aac82bd8a851e92fe3074ac3d318870d245187544de",
+    "declaration_fingerprint": "2c297d4186407e39115187d1244911ded54175d4bd4c9569af4dec4c61c2aa16",
     "toolchain": "leanprover/lean4:v4.23.0",
     "binding_sha256": "d101e80a0f605c86135020982f8d6833623ee99cf2274f09e7c1848c4db61c3f"
   },
@@ -153,5 +153,5 @@
     "dependencies": [],
     "expected_scope": "Criminal Code 270.02 (CC-270.02). Declared findings for prohibition before overrides. Test: assault270&(wounds|maims|disfigures|endangersLife)."
   },
-  "envelope_id": "33dfadbade5937814b103ac182f8d09a6025ba911c7f56643ebd0b87bdf1c245"
+  "envelope_id": "ecd3297623e5ab36f18532da44d1f6063502ebff83ca50420597a8059707a4b3"
 }

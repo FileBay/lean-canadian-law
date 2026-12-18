@@ -84,7 +84,7 @@
   "freshness_inputs": {
     "source_sha256": "b1ca59889fca741d845d7646718c89e0fd607c59a4231c4b79c27e5cd06e9aa9",
     "interpretation_sha256": "eec88f2e6d002ac389c5758fd7c7aa9c566699d6d55187d8f092daa36b596d11",
-    "declaration_fingerprint": "fd37f5eaaef4ebcfd6e13aac82bd8a851e92fe3074ac3d318870d245187544de",
+    "declaration_fingerprint": "2c297d4186407e39115187d1244911ded54175d4bd4c9569af4dec4c61c2aa16",
     "toolchain": "leanprover/lean4:v4.23.0",
     "binding_sha256": "0e7a2a42ca092b1279d88679d2d15b04239ef174107f07c8e8109160b9b49896"
   },
@@ -152,5 +152,5 @@
     "dependencies": [],
     "expected_scope": "Criminal Code s. 35(1) (CC-35-1). Typed condition before overrides. Test: beliefOnReasonableGroundsPeaceablePossession & beliefOnReasonableGroundsOtherEnteringTakingOrDamaging & actForPurposeOfPreventingOrRetaking & actReasonableInCircumstances."
   },
-  "envelope_id": "163728724f12c2cbc4048dc0af03bc94d2890b38b1cc2490ed3d9e4e7625df93"
+  "envelope_id": "df6e3a6067fbc6b2f548933da712d08ac76f7ed443053339c64df00b43adcb3d"
 }

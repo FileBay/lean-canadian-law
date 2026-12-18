@@ -84,7 +84,7 @@
   "freshness_inputs": {
     "source_sha256": "113543c78af39d638e3cd974bb74f382e6a70f488ad52b168ebafd0cb8321ea3",
     "interpretation_sha256": "9870a5f162a593b0a54a53734af7be02da021872a7841a364d176ea0b4357011",
-    "declaration_fingerprint": "fd37f5eaaef4ebcfd6e13aac82bd8a851e92fe3074ac3d318870d245187544de",
+    "declaration_fingerprint": "2c297d4186407e39115187d1244911ded54175d4bd4c9569af4dec4c61c2aa16",
     "toolchain": "leanprover/lean4:v4.23.0",
     "binding_sha256": "e61623073b272bf6158633a5c8f28c62b2171aba9c8f58d5f24b0b61114df696"
   },
@@ -150,5 +150,5 @@
     "dependencies": [],
     "expected_scope": "Criminal Code s. 227(5) (CC-227-5-MAID). Declared-finding interpretation of the definition before overrides. Test: section227Context & maidUnder241_1."
   },
-  "envelope_id": "e8236837338ca9aa7b8ea6bc5d582641afef20d985ac7485e39760509c1882ed"
+  "envelope_id": "a72cf8640bcaab12e977c855db22e330578ed067263acda37e91833cb3f78d9f"
 }

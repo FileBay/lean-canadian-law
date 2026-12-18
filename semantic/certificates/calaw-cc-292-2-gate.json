@@ -84,7 +84,7 @@
   "freshness_inputs": {
     "source_sha256": "b2547d2e4c4e2fefef244ea742edc65ed1b04063ad429361f477fa17aa362e3a",
     "interpretation_sha256": "f4a4ff01307ca87a955a35c5918a5ea546517e126be2dd34256f4ff09c020f06",
-    "declaration_fingerprint": "fd37f5eaaef4ebcfd6e13aac82bd8a851e92fe3074ac3d318870d245187544de",
+    "declaration_fingerprint": "2c297d4186407e39115187d1244911ded54175d4bd4c9569af4dec4c61c2aa16",
     "toolchain": "leanprover/lean4:v4.23.0",
     "binding_sha256": "68825a54dc0e5325614d5f120cbf381e64c9c22d5a041b1a4fdc2c674a220327"
   },
@@ -151,5 +151,5 @@
     "dependencies": [],
     "expected_scope": "Criminal Code 292(2) (CC-292-2). Typed condition before overrides. Test: offenceUnderS292&witnessCountEquals_1&!oneWitnessCorroboratedInMaterialParticularImplicatingAccused."
   },
-  "envelope_id": "2bd96ef743dd2ed43333a57ceada4a0291dbeab5820947eefa26d71475654e8d"
+  "envelope_id": "8e37d3ec52fdbd44806dc4871e7f5669dbfb9753010ffad015d8b423dfb96f71"
 }

@@ -84,7 +84,7 @@
   "freshness_inputs": {
     "source_sha256": "05869ecc8d9a401e2c709da2d8c8be0e9c6e6fd8bb4c48fc3faea6ae632d3a6f",
     "interpretation_sha256": "49a2670cf7c09af41263ab0ce4733d0d5a2b39d776723b9e93928d264420446e",
-    "declaration_fingerprint": "fd37f5eaaef4ebcfd6e13aac82bd8a851e92fe3074ac3d318870d245187544de",
+    "declaration_fingerprint": "2c297d4186407e39115187d1244911ded54175d4bd4c9569af4dec4c61c2aa16",
     "toolchain": "leanprover/lean4:v4.23.0",
     "binding_sha256": "7a292a5a144a7a1891772d6b47ebaf0f762caa3859dc7bd24c32456e5c3d2362"
   },
@@ -150,5 +150,5 @@
     "dependencies": [],
     "expected_scope": "Criminal Code s. 4(6.1) (CC-4-61). Declared-finding interpretation of the permission before overrides. Test: documentService & conformsToProvincialOffenceLaw."
   },
-  "envelope_id": "bae668f4f173a59d2ef733bd311e8d44daf6773b9299436d30030f62fc840598"
+  "envelope_id": "636c2ee9e44afa2f4e282996c76d009cacd8774e62e1f5843ee53f433dee2119"
 }
