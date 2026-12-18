@@ -7187,20 +7187,94 @@
     },
     {
       "act": "Criminal Code (C-46)",
-      "claimIssue": null,
-      "claimedOn": null,
-      "holder": null,
+      "claimIssue": 1633,
+      "claimedOn": "2026-12-18",
+      "holder": "richardsondx",
       "id": "cc-summary-appeal-transcript",
       "landedOn": null,
-      "notes": "Unclaimed child of Steward-approved split on retained claim #1512, from cc-summary-convictions under #975 (published parent statement hash stmt-972498b6).",
+      "notes": "Completes Part XXVII §§829–838 under retained #1512 and #975. Restores IntoTheDerk’s original draft from commit 19307592 under the active claim. 24 rules, 6 priority edges (3 internal), 36 definition links, 37 prose conditions, and 25 Lean golden assertions. The separate initial and integration readings remain recorded. The latest independent scope reread cleared 56 fields in 7 changed records, with 17 unchanged. The three bilingual reservations and the external S.C. 2019, c. 25, ss. 357–358 transitions remain documented. English accounting retains the whole-section §831 definition flag accounted for by its custody-expedition companion. French accounting reports zero flags. No typed formulas. Statement hash: stmt-4860c964, from claim issue 1633.",
       "scope": "Part XXVII, ss. 829–838; Steward-approved split on retained #1512, Ref #975.",
-      "status": "unclaimed",
+      "status": "done",
       "title": "Summary appeal transcript and hearing",
-      "updated": "2026-12-17",
-      "verifications": [],
+      "updated": "2026-12-18",
+      "verifications": [
+        {
+          "layer": "pipeline (Layers 0 to 2)",
+          "who": "OpenAI Codex (GPT-6 Luna), drafting agent and reviewer of record",
+          "role": "drafting agent and reviewer of record",
+          "model": "OpenAI Codex (GPT-6 Luna)",
+          "date": "2026-12-17",
+          "sourceVersion": "Justice Canada laws-lois-xml commit 855cdfc65207a6906c414e09a77d7f93267c5356; C-46 EN eng/acts/C-46.xml (SHA-256 acfbc183b0281f0e2817193a002a4a1893bb15abf8ebef5e761d3657b794e518) and FR fra/lois/C-46.xml (SHA-256 b55a7f16c667b5fbe3c6ba37d79570391e8e50f2bdde1f5c5dcf66c91831a679), point-in-time 2026-07-18/current-to 2026-07-21; S.C. 2019, c. 25 EN/FR amendment XML hashes c49e501565b9d3e4f50efbc7c7a7cfc71d55217c57d8a67d3ccc78c77566395b and 777bc90b3bd40abc05ce3c3f87703027833b212eaa27bc05048770635bd6746f.",
+          "scope": "Original 24-rule contributed draft covering Criminal Code Part XXVII §§829–838 at the pinned source.",
+          "found": "Original generation, source, committed golden and counts checks passed. The recorded original pre-draft cases remain in the preserved slice. See the current PR for the corrected export and integration checks.",
+          "artifact": "tools/rules_cc-summary-appeal-transcript.py; CaLaw/Rules/CcSummaryAppealTranscript.lean; results/cc-summary-appeal-transcript-rules.json; verifications/cc-summary-appeal-transcript/",
+          "notChecked": [
+            "Case law interpreting the grounds and final disposition concepts",
+            "Provincial and territorial court rules and their time-computation provisions",
+            "Versions after the pinned source snapshot"
+          ]
+        },
+        {
+          "layer": "second-reading",
+          "who": "OpenAI Codex (GPT-6 Luna), separate blind second reader",
+          "role": "independent blind second reader",
+          "model": "OpenAI Codex (GPT-6 Luna)",
+          "date": "2026-12-17",
+          "sourceVersion": "Justice Canada laws-lois-xml commit 855cdfc65207a6906c414e09a77d7f93267c5356; Criminal Code C-46 EN/FR, point-in-time 2026-07-18/current-to 2026-07-21.",
+          "scope": "24 of 24 rules, 288 of 288 field occurrences across id, sectionLabel, provision, kind, actor, statement, conditions, overrides, quote, defLinks, amounts and formula; blind packet limited to corrected data, statutory text and docs/rule-shape.md.",
+          "found": "Final re-judgment: 288 applied, 0 sustained, 0 not sustained. Initial sustained corrections and their fix cycle are recorded in verifications/cc-summary-appeal-transcript/second-reading.json. The interpretation questions in ss. 829(2), 830(2) and 830(3) remain expressly reserved in the corrected rules.",
+          "artifact": "verifications/cc-summary-appeal-transcript/second-reading-final.md and second-reading.json",
+          "notChecked": [
+            "Pre-draft definition closure/gap inventory, excluded by blind packet limits",
+            "Case law or sources outside the supplied statutory text"
+          ]
+        },
+        {
+          "layer": "second-reading",
+          "who": "Separate OpenAI Codex GPT-6 reviewer",
+          "role": "independent corrective reader",
+          "model": "OpenAI Codex GPT-6",
+          "date": "2026-12-18",
+          "sourceVersion": "Justice Canada laws-lois-xml 855cdfc65207a6906c414e09a77d7f93267c5356, paired Criminal Code C-46 at 2026-07-18",
+          "scope": "Exact corrected 24-rule export for §§829–838 against pinned English and French sources.",
+          "found": "All 24 anchors matched, six priority edges, 35 definition links and 39 conditions verified. Corrective review cleared the changed §831, §832, §835 and §836 records.",
+          "artifact": "verifications/cc-summary-appeal-transcript/steward-corrective-reread.md",
+          "artifactSha256": "0147e14f0174b999a9f3f3e3bf09f843ef2df69bb21962b4c39dcf900c6bc1f8",
+          "statementHash": "stmt-4860c964",
+          "clearsJudgementQueue": false,
+          "notChecked": [
+            "Applicable court rules and individual appeal outcomes",
+            "Competing interpretations outside the reserved bilingual overlap"
+          ]
+        },
+        {
+          "layer": "second-reading",
+          "who": "Separate OpenAI Codex GPT-6 Steward reviewer, bilingual corrective reread",
+          "date": "2026-12-18",
+          "sourceVersion": "Justice Canada C-46 and I-21 EN/FR, revision 855cdfc65207a6906c414e09a77d7f93267c5356; C-46 point-in-time July 18, 2026.",
+          "scope": "All 56 fields across seven revised records with 17 records confirmed unchanged.",
+          "found": "Clear on all five scope finding groups and exact corrected rule data.",
+          "artifact": "verifications/cc-summary-appeal-transcript/steward-scope-corrective-reread.md",
+          "artifactSha256": "ea73586ed5f89d1fd4fa3bfc1e1b8dae684db9592dcd297116f978a81894679b",
+          "notChecked": [
+            "Applicable individual court rules and appeals",
+            "Reserved bilingual and version-specific cases",
+            "Independent cross-family credit"
+          ],
+          "statementHash": "stmt-4860c964",
+          "clearsJudgementQueue": false
+        }
+      ],
+      "comparators": "not-applicable",
+      "boundary": "not-applicable",
+      "properties": "not-applicable",
       "dependsOn": [
         "pilot-cc",
-        "cc-summary-conviction-commencement"
+        "cc-summary-conviction-commencement",
+        "cc-appeals-supreme-court",
+        "cc-foundations-general",
+        "cc-jury-prior-convictions-jurisdiction",
+        "cc-jury-qualifications-empanelling"
       ]
     },
     {
