@@ -1764,7 +1764,26 @@ for a provision containing an exception and a deeming, check separately
 whether the exception preserves a right, power, status, or liability or
 merely limits the scope of the deeming.
 
-### 104. A cumulative threshold encoded from one language without recording a single-period counterpart
+### 104. A comma-dropped statutory list collapses independent exclusions
+
+A rule paraphrase omits punctuation and a repeated prepositional phrase
+that mark separate statutory exclusion heads, making later heads read
+as modifiers of the first. Instance: Income Tax Act `s. 122.7(1)`,
+definition of "adjusted net income" (`CWB-D-ANI`, Finding `#619`, fix
+`fix-cwb-d-ani`, PR `#620`), where the source says `"under paragraph
+56(1)(q.1) or subsection 56(6), in respect of any gain ... or in respect
+of a gain ..."` but the prior `statement` and `conditions` dropped the
+comma and second `"in respect of"`. The related definition of "adjusted
+income" in s. 122.6 confirms the three separate grounds by enumerating
+amounts included (i) under the named s. 56 provisions, (ii) in respect
+of s. 79 disposition gains, and (iii) in respect of s. 40(3.21) gains.
+Check: no complete mechanical form. In definitions with coordinated
+exclusion or inclusion heads, compare the paraphrase's punctuation and
+repeated phrases against both official language texts and related
+statutory formulations; verify each statutory head remains independently
+scoped.
+
+### 105. A cumulative threshold encoded from one language without recording a single-period counterpart
 
 A rule copies a cumulative threshold from one official-language version
 when the other version states only a period longer than the same threshold,
