@@ -2,7 +2,7 @@
   "schema": "calaw-semantic-coverage/2",
   "snapshot": "855cdfc65207a6906c414e09a77d7f93267c5356",
   "totals": {
-    "encoded": 9431,
+    "encoded": 9466,
     "verified": 2799,
     "bindings": 2801
   },
@@ -30,7 +30,7 @@
       "verified": 0
     },
     "Criminal Code (C-46)": {
-      "encoded": 3125,
+      "encoded": 3160,
       "verified": 2683
     },
     "Employment Insurance Act (E-5.6)": {
@@ -513,6 +513,12 @@
     },
     {
       "act": "Criminal Code (C-46)",
+      "block": "cc-preliminary-inquiry-jurisdiction",
+      "encoded": 25,
+      "verified": 0
+    },
+    {
+      "act": "Criminal Code (C-46)",
       "block": "cc-recognizances-default-enforcement",
       "encoded": 23,
       "verified": 23
@@ -647,6 +653,12 @@
       "act": "Criminal Code (C-46)",
       "block": "cc-summary-appeal-initiation-release",
       "encoded": 34,
+      "verified": 0
+    },
+    {
+      "act": "Criminal Code (C-46)",
+      "block": "cc-summary-appeal-law-fees",
+      "encoded": 10,
       "verified": 0
     },
     {

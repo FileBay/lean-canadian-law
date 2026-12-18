@@ -84,7 +84,7 @@
   "freshness_inputs": {
     "source_sha256": "e1029653f889641894cc9fd3d2925c4a2b3796d563250410052cd1a3ea7d2a9c",
     "interpretation_sha256": "9f2ba582e48992bf2dabd707ac06cdbfb4454417ab3541990caba881898864ab",
-    "declaration_fingerprint": "82dd4778541e4759d0ff96c658db618bc36d7a384e61a41fb6dfc3a640ba8ac0",
+    "declaration_fingerprint": "cc269340f43e3e260b0e99afe44c1d7c3c609350781fc0b4456e494f6acbe1d0",
     "toolchain": "leanprover/lean4:v4.23.0",
     "binding_sha256": "9ce7691c45624120b416cc8c9038f203c50337de76aec5c9ac4563d5d7dd40b9"
   },
@@ -149,5 +149,5 @@
     "dependencies": [],
     "expected_scope": "Criminal Code s. 227(3) (CC-227-3). Typed condition before overrides. Test: invokesS227_1Or2Exemption & (allExemptionFactsTrue | hasReasonableMistakenBeliefOfExemptionFact)."
   },
-  "envelope_id": "39feb071d1bfef748265e37e96f83998b8560ab153f11ff9c5cb6022486902e0"
+  "envelope_id": "be7c9efe86aafbf4ee510c1fbab2b69bf92e49e05f442c85c57e8916fd80c442"
 }

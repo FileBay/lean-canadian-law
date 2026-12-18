@@ -84,7 +84,7 @@
   "freshness_inputs": {
     "source_sha256": "b8f59acbbb8257b3a51507f80473df07e05ab7f0e31effc009a8e65679e1393a",
     "interpretation_sha256": "1f9862b88613e8ae3d471192521afdfa7435256e9315e7a38b48b13466ef254c",
-    "declaration_fingerprint": "82dd4778541e4759d0ff96c658db618bc36d7a384e61a41fb6dfc3a640ba8ac0",
+    "declaration_fingerprint": "cc269340f43e3e260b0e99afe44c1d7c3c609350781fc0b4456e494f6acbe1d0",
     "toolchain": "leanprover/lean4:v4.23.0",
     "binding_sha256": "b32f0e82ac6ca89c4a33f540f607c4e755bec7df0889c2683d3a1c1097ccb569"
   },
@@ -154,5 +154,5 @@
     "dependencies": [],
     "expected_scope": "Old Age Security Act s. 3(2) (OASP-3-2). Typed condition before overrides. Test: !eligibleForFullPensionUnderS3_1 & age65 & tenYears & underForty & (twentyYears | residentInCanadaOnDayPrecedingApproval)."
   },
-  "envelope_id": "4256af2964105b592153954df8b33e7941894560c2bee318652f261d9a04d5cf"
+  "envelope_id": "70bfecc27227abbb4bc2b9d04d9eeac3b49059e566fc6d73c7179ac6ea8e2c46"
 }
