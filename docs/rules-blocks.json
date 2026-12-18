@@ -3716,6 +3716,22 @@
             "provisions outside the closure",
             "versions after the pinned date"
           ]
+        },
+        {
+          "layer": "cross-family-judge",
+          "who": "Independent cross-family lawyer agent: OpenAI Codex (GPT-6), different family from the Anthropic Claude drafter recorded in this main-branch entry",
+          "date": "2026-12-18",
+          "sourceVersion": "Criminal Code (C-46), Justice Canada laws-lois-xml commit 855cdfc65207a6906c414e09a77d7f93267c5356; English eng/acts/C-46.xml (SHA-256 acfbc183b0281f0e2817193a002a4a1893bb15abf8ebef5e761d3657b794e518) and French fra/lois/C-46.xml (SHA-256 b55a7f16c667b5fbe3c6ba37d79570391e8e50f2bdde1f5c5dcf66c91831a679); lims:pit-date 2026-07-18, lims:current-date 2026-07-21",
+          "scope": "All 33 rules and all 8 fields per rule (264 field verdicts), English and French, ss. 735 to 737.1, including the s. 737.1 commencement transition in 2015, c. 13, s. 44",
+          "found": "6 wrong conditions: CC-737.1-1, -2, -3, -4-a, -4-b and -5 omit the conduct-on-or-after-commencement restriction in 2015, c. 13, s. 44. 2 contestable statements: CC-737-5 and CC-737-5-DIRECT retain the unresolved bilingual scope of 'victims of offences' / « victimes d’actes criminels ». One accounting T1 flag on shared s. 737(7) is adjudicated as covered by CC-737-7-b's deeming edge. One gap call records the provincial payment-time order and case-specific meaning of reasonable time (CC-737-4).",
+          "artifact": "verifications/cc-sentencing-dispositions-surcharges/openai-codex-gpt-6-2026-12-18.md and .json",
+          "notChecked": [
+            "case law",
+            "guidance divergence",
+            "provisions outside the closure",
+            "versions after the pinned date"
+          ],
+          "statementHash": "stmt-7f28dbe9"
         }
       ],
       "dependsOn": [
