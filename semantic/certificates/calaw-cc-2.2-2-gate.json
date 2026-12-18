@@ -84,7 +84,7 @@
   "freshness_inputs": {
     "source_sha256": "dfe3842836fd0ef72a5e12dc26b59f55a1fc66cd45c8fccb213edad9b1b9e92e",
     "interpretation_sha256": "780699841687aebfa62c918c0b88baa127112f7e58f1c4591214db5a756c081f",
-    "declaration_fingerprint": "60e8d48f77958c141db6898a493288de3758cc30cb2b9bfb3de1d8fe8d7af3db",
+    "declaration_fingerprint": "7b8a538cbb3d3e0ffe251fd9541732ba679fafff2be5cd6910ac448df97d756b",
     "toolchain": "leanprover/lean4:v4.23.0",
     "binding_sha256": "2475d95dcd73eda09fb43e94b08dd06f61f379d719b776b6f41cc7c728829540"
   },
@@ -152,5 +152,5 @@
     "dependencies": [],
     "expected_scope": "Criminal Code s. 2.2(2) (CC-2.2-2). Typed condition before overrides. Test: isAccusedInRelationToOffence | foundGuiltyOfOffence | foundNotCriminallyResponsibleMentalDisorder | foundUnfitToStandTrial."
   },
-  "envelope_id": "a3615b7c5444f4fd5d827232761dadc029e533c528dec19ef3fb96d1f38c41b4"
+  "envelope_id": "7714ccc650d0fc734cbf3db411ff76e1f110b39d9922227e6054c05cd09658ea"
 }

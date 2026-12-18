@@ -84,7 +84,7 @@
   "freshness_inputs": {
     "source_sha256": "5cce7b963965677a28bfe25becf960e4caa4d03973da48912ac28a389ce8971e",
     "interpretation_sha256": "4b63ae6ef88dcd9593e3e2681d9b3e37883d86ee8272adbdce6fc5db49e775cb",
-    "declaration_fingerprint": "60e8d48f77958c141db6898a493288de3758cc30cb2b9bfb3de1d8fe8d7af3db",
+    "declaration_fingerprint": "7b8a538cbb3d3e0ffe251fd9541732ba679fafff2be5cd6910ac448df97d756b",
     "toolchain": "leanprover/lean4:v4.23.0",
     "binding_sha256": "38ab42b27033d7750cd74c3fef23d2868720428c8ab5f79cb336970aebe52846"
   },
@@ -147,5 +147,5 @@
     "dependencies": [],
     "expected_scope": "Criminal Code s. 4(4) (CC-4-4). Typed condition before overrides. Test: offenceRelatesToSubjectDealtWithInAnotherAct."
   },
-  "envelope_id": "1e004408d2b5036dd4fdf70109dce7753ac42187f15bed2b50c91f053c4f62d1"
+  "envelope_id": "c4c08626092f3409d2a6d2825565ba7e53c66774695dcd2b525cf06cc5a8e45a"
 }

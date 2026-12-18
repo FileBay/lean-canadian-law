@@ -84,7 +84,7 @@
   "freshness_inputs": {
     "source_sha256": "75565e1e470dde5a12c736770ff90d20932149c74401b6044c979adea49677b3",
     "interpretation_sha256": "2e266fb36684d2d983e080cb6af9acd825788a3d65506684a1d9981ee600a082",
-    "declaration_fingerprint": "60e8d48f77958c141db6898a493288de3758cc30cb2b9bfb3de1d8fe8d7af3db",
+    "declaration_fingerprint": "7b8a538cbb3d3e0ffe251fd9541732ba679fafff2be5cd6910ac448df97d756b",
     "toolchain": "leanprover/lean4:v4.23.0",
     "binding_sha256": "32dddb33791609cc548158f65312f0a48447d4605291484768cb03863f358a9b"
   },
@@ -150,5 +150,5 @@
     "dependencies": [],
     "expected_scope": "Criminal Code 241.2(2) (CC-241.2-2). Typed condition before overrides. Test: hasSeriousAndIncurableIllnessDiseaseOrDisability&!conditionIsMentalIllnessOnly&inAdvancedStateOfIrreversibleDeclineInCapability&causesEnduringIntolerableUnrelievableSuffering."
   },
-  "envelope_id": "4fc58905de81ad2ed4a7abd3bbdc1873c1d1c276964211fce15fc53b24bbdbd7"
+  "envelope_id": "38060d69796e8be79652da0995fdc9582e498f3b0aa55ece7659c2ab66f32bd3"
 }

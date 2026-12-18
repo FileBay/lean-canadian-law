@@ -84,7 +84,7 @@
   "freshness_inputs": {
     "source_sha256": "1ccb63bed8539440d33a8a1e984e92c34b85584f23385d9fb37f23976b908f8a",
     "interpretation_sha256": "0d02e4f8bc8e60385776ef8489c4767bcf48dbf786ce6e89c8d82c725b828dff",
-    "declaration_fingerprint": "60e8d48f77958c141db6898a493288de3758cc30cb2b9bfb3de1d8fe8d7af3db",
+    "declaration_fingerprint": "7b8a538cbb3d3e0ffe251fd9541732ba679fafff2be5cd6910ac448df97d756b",
     "toolchain": "leanprover/lean4:v4.23.0",
     "binding_sha256": "698b40b405324ff4d34803f22437a2d64e5c18840f79d446e14bd174a603b380"
   },
@@ -149,5 +149,5 @@
     "dependencies": [],
     "expected_scope": "Criminal Code 740.1 (CC-740.1-DURATION). Declared findings for definition before overrides. Test: p1&p2&p3."
   },
-  "envelope_id": "534955a50b2197619cdbd0c8b19fda1ea19f90434b2cffc381ee2e58217a66c7"
+  "envelope_id": "74260f8800e5bf98adb367a3a88611cdda09c0fe65f004325f60101be5d960a0"
 }

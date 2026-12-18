@@ -2,7 +2,7 @@
   "schema": "calaw-semantic-coverage/2",
   "snapshot": "855cdfc65207a6906c414e09a77d7f93267c5356",
   "totals": {
-    "encoded": 9261,
+    "encoded": 9286,
     "verified": 2778,
     "bindings": 2780
   },
@@ -30,7 +30,7 @@
       "verified": 0
     },
     "Criminal Code (C-46)": {
-      "encoded": 2955,
+      "encoded": 2980,
       "verified": 2684
     },
     "Employment Insurance Act (E-5.6)": {
@@ -317,6 +317,12 @@
       "act": "Criminal Code (C-46)",
       "block": "cc-jury-joinder-bench-warrants",
       "encoded": 39,
+      "verified": 0
+    },
+    {
+      "act": "Criminal Code (C-46)",
+      "block": "cc-jury-libellous-pleas-organization-records",
+      "encoded": 25,
       "verified": 0
     },
     {

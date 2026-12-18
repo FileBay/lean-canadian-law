@@ -84,7 +84,7 @@
   "freshness_inputs": {
     "source_sha256": "dddb8945fc66f499e7fd5ad7dbf1af286f4d9ae210c1175a15088abee6a10671",
     "interpretation_sha256": "f44e59027c701da264fec65b86c27461307fe4ebc3203595402eab9398fd6394",
-    "declaration_fingerprint": "60e8d48f77958c141db6898a493288de3758cc30cb2b9bfb3de1d8fe8d7af3db",
+    "declaration_fingerprint": "7b8a538cbb3d3e0ffe251fd9541732ba679fafff2be5cd6910ac448df97d756b",
     "toolchain": "leanprover/lean4:v4.23.0",
     "binding_sha256": "a5b0b4e415446edd3e47739d584abc91a5ef02159cb90149f45a8fd0918462c4"
   },
@@ -154,5 +154,5 @@
     "dependencies": [],
     "expected_scope": "Criminal Code 339(6) (CC-339-6-LUM). Declared findings for definition before overrides. Test: (timber|mast|spar|shingleBolt|sawlog|otherLumber)."
   },
-  "envelope_id": "2431372dcc1fdbca118616433e96a6042ba4584112de4470a81764ab53278a2b"
+  "envelope_id": "531c9143827a159e7e0edc4bc649a4f677b835b3d251845394bc76bdc74ea3cc"
 }
