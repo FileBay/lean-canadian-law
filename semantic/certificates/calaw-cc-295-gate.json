@@ -84,7 +84,7 @@
   "freshness_inputs": {
     "source_sha256": "3f2977f3e5bf21adc203c09aa61e961d09dd338509a0edfba25bf6a8df06a483",
     "interpretation_sha256": "8ed61e2290eabcd0c6d7a43ab69b9dc62ec29c5639d3079c67695fb7450b0bba",
-    "declaration_fingerprint": "8676b8fbe6153359e7bc38294e0baaa83da2e28caf5c4eab22ea546a82ab5d38",
+    "declaration_fingerprint": "8ac5f618cc412d84ff798d5f5a484d947c0ff481563260d74ad5b5f4927b291b",
     "toolchain": "leanprover/lean4:v4.23.0",
     "binding_sha256": "ad914fa18c3456950d1641e4807c6c6b351e677658519091f66c2107989f2285"
   },
@@ -151,5 +151,5 @@
     "dependencies": [],
     "expected_scope": "Criminal Code 295 (CC-295). Typed condition before overrides. Test: hasLawfulAuthorityToSolemnizeMarriage&solemnizesMarriage&knowinglyContravenesFederalOrProvincialMarriageLaw."
   },
-  "envelope_id": "713f669fb0eb996cba286140dd17376bf88e8f190200f9c688045099aeecab7a"
+  "envelope_id": "d009a34acbfed8f8fc8dea4c4c52ecacd62b3490e55d040645b44fb63f17018f"
 }

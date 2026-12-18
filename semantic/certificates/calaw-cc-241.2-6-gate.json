@@ -84,7 +84,7 @@
   "freshness_inputs": {
     "source_sha256": "5f07285cfe1878c3854c1778c65d57e586c8dec376fc63c2a423b04c38c99516",
     "interpretation_sha256": "19946c419b9b58139de96abdf038ca277672997f53c0f553314e853d49c3a989",
-    "declaration_fingerprint": "8676b8fbe6153359e7bc38294e0baaa83da2e28caf5c4eab22ea546a82ab5d38",
+    "declaration_fingerprint": "8ac5f618cc412d84ff798d5f5a484d947c0ff481563260d74ad5b5f4927b291b",
     "toolchain": "leanprover/lean4:v4.23.0",
     "binding_sha256": "fc948d4e1e8b0104aa04ce1d9e06129fba1143f10ed45a287ebd579cfc3666cc"
   },
@@ -149,5 +149,5 @@
     "dependencies": [],
     "expected_scope": "Criminal Code 241.2(6) (CC-241.2-6). Typed condition before overrides. Test: !practitionerIsMentorOrSupervisorOfOther&!practitionerKnowsOrBelievesNonStandardBenefitFromDeath&!practitionerConnectedAffectingObjectivity."
   },
-  "envelope_id": "32c0e5d5a70755d0441a188c47e5bb89f9eac61543a2ea716b826cb092bd2143"
+  "envelope_id": "ec856770c8771095cfdb0c62f8137f8a952714734a7e7523ba969a4cf94a149b"
 }

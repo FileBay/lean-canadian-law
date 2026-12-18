@@ -84,7 +84,7 @@
   "freshness_inputs": {
     "source_sha256": "2ca3091642b995379a3ca13ce7648f99fde43e2aec9007a851b8c460e811182d",
     "interpretation_sha256": "15398db111a22afe5f5f6ff87eac0de60568e136b672310ea69e4464fbd0efc6",
-    "declaration_fingerprint": "8676b8fbe6153359e7bc38294e0baaa83da2e28caf5c4eab22ea546a82ab5d38",
+    "declaration_fingerprint": "8ac5f618cc412d84ff798d5f5a484d947c0ff481563260d74ad5b5f4927b291b",
     "toolchain": "leanprover/lean4:v4.23.0",
     "binding_sha256": "0492b454857220b03e3336d5474619a4f85154133663c0bf8c6a3a18b6112858"
   },
@@ -150,5 +150,5 @@
     "dependencies": [],
     "expected_scope": "Criminal Code 279(1) (CC-279-1). Typed condition before overrides. Test: kidnapsPerson&(intentToConfineOrImprisonAgainstWill|intentToUnlawfullySendOrTransportOutOfCanadaAgainstWill|intentToHoldForRansomOrServiceAgainstWill)."
   },
-  "envelope_id": "5e1f50659a2afd1158569b36ccd4b92b2ada0d84d9f3087fe8b6189fdb61d83e"
+  "envelope_id": "6a42f1bb9d71f69c330aacb03a14fd4a064bc77631e75b62a200e0b188706f44"
 }

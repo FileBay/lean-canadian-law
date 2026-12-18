@@ -84,7 +84,7 @@
   "freshness_inputs": {
     "source_sha256": "7f731689c3aa8808cd4ee37097386eb6945266718001a33a97e7a9ae7179fe54",
     "interpretation_sha256": "c85dcbcea9c7c49d22210e28d91980d8112530c50b52cadb96f5f6757a019df4",
-    "declaration_fingerprint": "8676b8fbe6153359e7bc38294e0baaa83da2e28caf5c4eab22ea546a82ab5d38",
+    "declaration_fingerprint": "8ac5f618cc412d84ff798d5f5a484d947c0ff481563260d74ad5b5f4927b291b",
     "toolchain": "leanprover/lean4:v4.23.0",
     "binding_sha256": "d5ccdd7df09070f3df1f148f8ff4e521d039a3f4fa1f7bc581663ee7b0a80444"
   },
@@ -148,5 +148,5 @@
     "dependencies": [],
     "expected_scope": "Criminal Code 333 (CC-333). Declared findings for exemption before overrides. Test: p1&p2."
   },
-  "envelope_id": "5536e99c1c5d975f48afb26ed852a826acae1e34a2f217b72d799c9caa166c79"
+  "envelope_id": "7e8ad8013940964d08d661aad650c059f07280a64061add1a67746487faab700"
 }

@@ -84,7 +84,7 @@
   "freshness_inputs": {
     "source_sha256": "537625df7d6e7d36c49b7051e37cc809709059f852d75ad17342bb10f611a33a",
     "interpretation_sha256": "a6a9c46a9fdd028c74101b29237d2e7d57a026607f30583a912c657320bffe81",
-    "declaration_fingerprint": "8676b8fbe6153359e7bc38294e0baaa83da2e28caf5c4eab22ea546a82ab5d38",
+    "declaration_fingerprint": "8ac5f618cc412d84ff798d5f5a484d947c0ff481563260d74ad5b5f4927b291b",
     "toolchain": "leanprover/lean4:v4.23.0",
     "binding_sha256": "97cccd045d71dd10a48f7fe2b7fe6da38324a3066d84201519930652b26cb45e"
   },
@@ -149,5 +149,5 @@
     "dependencies": [],
     "expected_scope": "Criminal Code 716 (CC-716-FINE). Declared findings for definition before overrides. Test: partXXIII&(pecuniaryPenalty|otherIncludedAmount)."
   },
-  "envelope_id": "a58600fa19eeea13c9e980b476de44a5e5625aa85c002c61da883c89bbeb7cac"
+  "envelope_id": "e25b35dd555649e5b1cd6b43d2842801b087409f13a1ed13ca0c02396dd46fe4"
 }

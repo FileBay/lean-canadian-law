@@ -84,7 +84,7 @@
   "freshness_inputs": {
     "source_sha256": "342837f94522edff7b21af8ba7d1dc25c8dd6849cf30272a880abeb3d5d7c471",
     "interpretation_sha256": "a9e6049a3246f4a2ab440e47e03c7ae1af5bbcaea0c71755b172b31f09a6a7b7",
-    "declaration_fingerprint": "8676b8fbe6153359e7bc38294e0baaa83da2e28caf5c4eab22ea546a82ab5d38",
+    "declaration_fingerprint": "8ac5f618cc412d84ff798d5f5a484d947c0ff481563260d74ad5b5f4927b291b",
     "toolchain": "leanprover/lean4:v4.23.0",
     "binding_sha256": "e3fc482cf7e25d3efc59f54a816efa5707d5d605e0197ae1128715513daa03bc"
   },
@@ -147,5 +147,5 @@
     "dependencies": [],
     "expected_scope": "Criminal Code 286.2(4)(a) (CC-286.2-4-a). Typed condition before overrides. Test: benefitInLegitimateLivingArrangement."
   },
-  "envelope_id": "1169e39a1b37103a001735f3542f73bdbdb46ad11e206174669bc8e94927e92c"
+  "envelope_id": "9d8cfba777f316ac9facc6d084a2a6c8da6384d67999c44688fb7ea594d21dd6"
 }

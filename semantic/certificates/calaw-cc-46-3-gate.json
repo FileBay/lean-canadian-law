@@ -84,7 +84,7 @@
   "freshness_inputs": {
     "source_sha256": "50b1f66ce995b7c9f174e0c58cd8a79580e0269e89018133641227c466a88414",
     "interpretation_sha256": "56083421b66224af5da5622508ee8a71da2e15d01dd102be96050810f9003976",
-    "declaration_fingerprint": "8676b8fbe6153359e7bc38294e0baaa83da2e28caf5c4eab22ea546a82ab5d38",
+    "declaration_fingerprint": "8ac5f618cc412d84ff798d5f5a484d947c0ff481563260d74ad5b5f4927b291b",
     "toolchain": "leanprover/lean4:v4.23.0",
     "binding_sha256": "574c5d798c5e2cc880c77dcf373ead8fb73f04fb27bd371c2b090d729315328c"
   },
@@ -150,5 +150,5 @@
     "dependencies": [],
     "expected_scope": "Criminal Code s. 46(3) (CC-46-3). Typed condition before overrides. Test: (isCanadianCitizen | owesAllegianceToCrown) & (highTreasonAct | treasonAct)."
   },
-  "envelope_id": "e0e54f04762af8c9226b985911874ea14f8ab5c4b42fc7c16977c2c2a6c3618c"
+  "envelope_id": "fb9be70d9be433d46b74a42a557d4751e165089cd723ec54bf05a316e43eae02"
 }

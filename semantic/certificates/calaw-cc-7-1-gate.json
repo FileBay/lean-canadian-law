@@ -84,7 +84,7 @@
   "freshness_inputs": {
     "source_sha256": "6bdf8c62effa48972a676e888239bd00ed38e60dcae2ebfa20ecdf8a5c58a743",
     "interpretation_sha256": "02278a38e523b20e5a5b513729b5b1e7d59c1582849842475285375140c35791",
-    "declaration_fingerprint": "8676b8fbe6153359e7bc38294e0baaa83da2e28caf5c4eab22ea546a82ab5d38",
+    "declaration_fingerprint": "8ac5f618cc412d84ff798d5f5a484d947c0ff481563260d74ad5b5f4927b291b",
     "toolchain": "leanprover/lean4:v4.23.0",
     "binding_sha256": "0c48287b726e7f20f9b5f37c81e9e5d7074428bf4701e234e79812b13a346e59"
   },
@@ -153,5 +153,5 @@
     "dependencies": [],
     "expected_scope": "Criminal Code s. 7(1) (CC-7-1). Declared-finding interpretation of the definition before overrides. Test: indictable & inFlight & (canadianAircraftNexus | (onAircraft & endsInCanada))."
   },
-  "envelope_id": "6104a668d2e4e6eb30e5529a890dccba5a2a0700c6d608eb17739c582c06087c"
+  "envelope_id": "732dc833c1d4e6b17256ca1e8198250ded19eb0d46d4e8f7acd5dc3086a49cbd"
 }

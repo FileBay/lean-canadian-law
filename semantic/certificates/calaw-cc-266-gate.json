@@ -84,7 +84,7 @@
   "freshness_inputs": {
     "source_sha256": "9e12e90fc8ad2e855a97d1cf9aa5fa02f74f729a54da5ec96f18028b7b8c6efc",
     "interpretation_sha256": "723c73b1f59eb1bfe1e0182d8876f936fda63b681ddbcc50b61087d59f59aac4",
-    "declaration_fingerprint": "8676b8fbe6153359e7bc38294e0baaa83da2e28caf5c4eab22ea546a82ab5d38",
+    "declaration_fingerprint": "8ac5f618cc412d84ff798d5f5a484d947c0ff481563260d74ad5b5f4927b291b",
     "toolchain": "leanprover/lean4:v4.23.0",
     "binding_sha256": "78da845ba928a468eb0985bbe439821ed8c2c64ac74b10aee61334b8ca0f1152"
   },
@@ -149,5 +149,5 @@
     "dependencies": [],
     "expected_scope": "Criminal Code 266 (CC-266). Declared findings for penalty before overrides. Test: assault&(indictment|summary)."
   },
-  "envelope_id": "a099cd0b21c88ab1a7108a3e0a36eeca5d7ef82baafa4e1e6da9c70d21763fb0"
+  "envelope_id": "768fdddcbc40d41b9613255678fba915a25287d21d9fd9df765eb3f92025d28b"
 }
