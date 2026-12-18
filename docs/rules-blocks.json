@@ -3392,6 +3392,23 @@
           ],
           "statementHash": "stmt-ecbed150",
           "clearsJudgementQueue": false
+        },
+        {
+          "layer": "second-reading",
+          "who": "Independent lawyer agent, OpenAI Codex GPT-6 (gpt-6-luna runner)",
+          "date": "2026-12-18",
+          "sourceVersion": "Justice Canada laws-lois-xml 855cdfc65207a6906c414e09a77d7f93267c5356; C-46 EN/FR XML, point-in-time 2026-07-18, current-to 2026-07-21; SHA-256 EN acfbc183b0281f0e2817193a002a4a1893bb15abf8ebef5e761d3657b794e518, FR b55a7f16c667b5fbe3c6ba37d79570391e8e50f2bdde1f5c5dcf66c91831a679",
+          "scope": "All 36 rules and all 288 fields against both official language versions; all six pre-draft golden cases.",
+          "found": "286 ok, 0 wrong, 0 missing, 2 contestable conditions: CC-723-5-COMPEL (reasonably/normalement available) and CC-725-1B.1 (open-court/public-hearing and agree/recognize truth wording).",
+          "artifact": "verifications/cc-sentencing-procedure-hearing/openai-codex-gpt-6-2026-12-18.json",
+          "notChecked": [
+            "Case law",
+            "Guidance divergence",
+            "Provisions outside the closure",
+            "Versions after the pinned date"
+          ],
+          "statementHash": "stmt-ecbed150",
+          "clearsJudgementQueue": false
         }
       ],
       "dependsOn": [
