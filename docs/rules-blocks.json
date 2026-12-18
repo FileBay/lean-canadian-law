@@ -9497,6 +9497,22 @@
             "versions after the pinned date"
           ],
           "bilingual": true
+        },
+        {
+          "layer": "second-reading",
+          "who": "lawyer agent, OpenAI Codex (GPT-6)",
+          "date": "2026-12-18",
+          "sourceVersion": "Justice Canada laws-lois-xml snapshot 37bd482b1bbcff2da542853f6b14c7cf5b6f836f (2026-12-11); Excise Tax Act E-15 EN/FR, lims:pit-date 2026-10-29",
+          "scope": "All 49 rules, all eight fields (392 field verdicts); English and French statutory text reviewed.",
+          "found": "9 wrong field verdicts, 3 missing override verdicts, and 4 contestable verdicts across 10 rules; four escalations recorded with quoted bases. See raw verdicts for per-field findings.",
+          "artifact": "verifications/eta-admin-assessments/openai-codex-2026-12-18.json",
+          "notChecked": [
+            "case law",
+            "guidance divergence",
+            "provisions outside the closure",
+            "versions after the pinned date"
+          ],
+          "bilingual": true
         }
       ],
       "boundary": "suite-passing",
