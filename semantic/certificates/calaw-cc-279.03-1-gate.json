@@ -84,7 +84,7 @@
   "freshness_inputs": {
     "source_sha256": "4d9e26fe2b5aba55c670fee20fb2c0a3a3413c01a3ba9185ac73ff851f088d9e",
     "interpretation_sha256": "6ae661caf10fae0a192a065bafaa7483a06e4ad265671e74268ff0ec66273cb0",
-    "declaration_fingerprint": "8d8c5bebe91547c8d1f548dde3bf443ada54553f7f60a4b8b452e9e88c3265c9",
+    "declaration_fingerprint": "b2baa8bd3e4041efa385ccc73c705f3b51f32c2914352eb613573780bfa15aaa",
     "toolchain": "leanprover/lean4:v4.23.0",
     "binding_sha256": "a2b5b6726604cc92f5b9c99f3de485a8886688ae0456885b67d7f82a02e47354"
   },
@@ -148,5 +148,5 @@
     "dependencies": [],
     "expected_scope": "Criminal Code 279.03(1) (CC-279.03-1). Typed condition before overrides. Test: concealsRemovesWithholdsOrDestroysAnotherPersonsTravelOrIdentityDocument&actsForPurposeOfCommittingOrFacilitatingS279_01_1Offence."
   },
-  "envelope_id": "ef27dca249db99a07127478e81e13eeaf1a8ef2d3e8e28c852161ca7d51654fd"
+  "envelope_id": "ee7480176c3b1a493c4fcc1b2e6ce6fb39c48d863b8cfd1ed344a119f4f47c7a"
 }

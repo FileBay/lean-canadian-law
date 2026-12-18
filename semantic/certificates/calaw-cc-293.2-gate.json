@@ -84,7 +84,7 @@
   "freshness_inputs": {
     "source_sha256": "9b548631c21c59f1536aac439f1f249ca66ac791cb227cd05924c352298cf585",
     "interpretation_sha256": "ec109a058ba526e58aa2d256a633e1fbf4a85cd85aa9b0b63b8a281ca456f7d1",
-    "declaration_fingerprint": "8d8c5bebe91547c8d1f548dde3bf443ada54553f7f60a4b8b452e9e88c3265c9",
+    "declaration_fingerprint": "b2baa8bd3e4041efa385ccc73c705f3b51f32c2914352eb613573780bfa15aaa",
     "toolchain": "leanprover/lean4:v4.23.0",
     "binding_sha256": "4d99d0fc6c994dc0ec050b8a3d6840cd3582d71ddd7b4edb60da7d4129b98bcb"
   },
@@ -151,5 +151,5 @@
     "dependencies": [],
     "expected_scope": "Criminal Code 293.2 (CC-293.2). Typed condition before overrides. Test: celebratesAidsOrParticipatesInMarriageRiteOrCeremony&spouseAgeUnder_16&knowsPersonBeingMarriedIsUnder16."
   },
-  "envelope_id": "c216dbfdf75eba8b9d8002e89eff556de5ef08813fb2b477556a8774285c89e9"
+  "envelope_id": "82d5c1a97d5fb48c03552714af1b9c0c44be6dce5fa48fe76c39867fd0d20ef5"
 }

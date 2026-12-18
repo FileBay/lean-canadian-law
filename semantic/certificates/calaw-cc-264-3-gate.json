@@ -84,7 +84,7 @@
   "freshness_inputs": {
     "source_sha256": "63becdaa466f98fee635904707094934bfab9a53fde4f2eed33ef959a539ba2c",
     "interpretation_sha256": "2b21dd2a129ee5507836ced431660be7c9677a4d67a5ddbddb7942010bfe011e",
-    "declaration_fingerprint": "8d8c5bebe91547c8d1f548dde3bf443ada54553f7f60a4b8b452e9e88c3265c9",
+    "declaration_fingerprint": "b2baa8bd3e4041efa385ccc73c705f3b51f32c2914352eb613573780bfa15aaa",
     "toolchain": "leanprover/lean4:v4.23.0",
     "binding_sha256": "99c08772c5629263fbfa1d43cd6a52d9ad7ce58e47757b10007b54d60ed6ca5a"
   },
@@ -152,5 +152,5 @@
     "dependencies": [],
     "expected_scope": "Criminal Code s. 264(3) (CC-264-3). Declared-finding interpretation of the penalty before overrides. Test: harassment & (summaryRoute | (indictment & withinTenYearMaximum))."
   },
-  "envelope_id": "a13319d95b4a46687fed81ade3043f7a0742b8da3c655c4314ad5ccd14b6c67b"
+  "envelope_id": "0dcc6f1b69c95c4b6003773af90382e6ff67aef7a1ebee8a621bdf8428065417"
 }

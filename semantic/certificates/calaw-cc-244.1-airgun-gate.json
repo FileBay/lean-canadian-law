@@ -84,7 +84,7 @@
   "freshness_inputs": {
     "source_sha256": "8fb71f5080ee16f184117755afe7102a39e6e23c883fa9fe4ca149b06cb7b30c",
     "interpretation_sha256": "7c59c4b9c643fbcf0fa5b16c51501897a3c7458f9d28ac35b9123eca7d9ea850",
-    "declaration_fingerprint": "8d8c5bebe91547c8d1f548dde3bf443ada54553f7f60a4b8b452e9e88c3265c9",
+    "declaration_fingerprint": "b2baa8bd3e4041efa385ccc73c705f3b51f32c2914352eb613573780bfa15aaa",
     "toolchain": "leanprover/lean4:v4.23.0",
     "binding_sha256": "df127bac0aae77b7c6fad5033c48ae4e726ad8ad2257cf0f9a1c8565ed847e52"
   },
@@ -152,5 +152,5 @@
     "dependencies": [],
     "expected_scope": "Criminal Code 244.1 (CC-244.1-AIRGUN). Typed condition before overrides. Test: dischargesAirOrCompressedGasGunAtPerson&(intendsToWoundMaimOrDisfigure|intendsToEndangerLife|intendsToPreventArrestOrDetention)."
   },
-  "envelope_id": "31b79162f073d9a1c1aa34f8904c5476097110583e53bc167228f2c99be8eb2c"
+  "envelope_id": "2d9d97fc920dc25589b5f5e1fbcdd10e3cab4ee8c397d862ae8e0c3b9431d330"
 }

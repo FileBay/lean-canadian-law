@@ -84,7 +84,7 @@
   "freshness_inputs": {
     "source_sha256": "0ab030347f8e7bdd899f70bf8e772c30792af18fb30e7d5f74ab78b505e94621",
     "interpretation_sha256": "0291634ce37b77079dc0d4bb02d83d39032209cd6ef6f06c185f605ec17ac890",
-    "declaration_fingerprint": "8d8c5bebe91547c8d1f548dde3bf443ada54553f7f60a4b8b452e9e88c3265c9",
+    "declaration_fingerprint": "b2baa8bd3e4041efa385ccc73c705f3b51f32c2914352eb613573780bfa15aaa",
     "toolchain": "leanprover/lean4:v4.23.0",
     "binding_sha256": "fd3aaaafe7d9a71697d08af72872a9f4a42af370c64f9c6290ff9a33c3389ae1"
   },
@@ -151,5 +151,5 @@
     "dependencies": [],
     "expected_scope": "Criminal Code 715.44 (CC-715-44-ALTMEAS). Declared findings for definition before overrides. Test: adult&allegedOffence&!judicialProcess."
   },
-  "envelope_id": "022cf2b995dfa1868dfdacb083351ec46028046e9a94a8d65ba9d248ea1f1e74"
+  "envelope_id": "49a701a4e0f2f05e0ab34c09927cd0a1094d33015892382220c5118ca978999e"
 }

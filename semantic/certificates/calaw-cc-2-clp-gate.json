@@ -84,7 +84,7 @@
   "freshness_inputs": {
     "source_sha256": "7dad85b9a650f53720111c7470b212107034177ad68a26fa78ba07d6f103323a",
     "interpretation_sha256": "ed7ec5341bffaaa36f9bd2e8c0a7037239841ff3a7abd43781fc0354d96c846d",
-    "declaration_fingerprint": "8d8c5bebe91547c8d1f548dde3bf443ada54553f7f60a4b8b452e9e88c3265c9",
+    "declaration_fingerprint": "b2baa8bd3e4041efa385ccc73c705f3b51f32c2914352eb613573780bfa15aaa",
     "toolchain": "leanprover/lean4:v4.23.0",
     "binding_sha256": "30595972599f34a4639462666e0adf705353675c8a001b3ff3460e5b635d632c"
   },
@@ -150,5 +150,5 @@
     "dependencies": [],
     "expected_scope": "Criminal Code s. 2 (CC-2-CLP). Declared-finding interpretation of the definition before overrides. Test: conjugalCohabitation & continuousYear."
   },
-  "envelope_id": "e511298f74aa31b6c8c5c529513afe507a505d8929710cc87ba0f611667ee7cc"
+  "envelope_id": "48e82683c978c7e4e97eb06c274bf1e865c50f3fce601b80943291eb69bf774a"
 }

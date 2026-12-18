@@ -84,7 +84,7 @@
   "freshness_inputs": {
     "source_sha256": "a039857230eb2cfba1c9b366f4003070bb84fd29c14805f74b149b3e050cef67",
     "interpretation_sha256": "0284fa757b5ad9591bd0b77f8c5c2aa5905112e3cc8bcb6fb56f02236e9b8ce2",
-    "declaration_fingerprint": "8d8c5bebe91547c8d1f548dde3bf443ada54553f7f60a4b8b452e9e88c3265c9",
+    "declaration_fingerprint": "b2baa8bd3e4041efa385ccc73c705f3b51f32c2914352eb613573780bfa15aaa",
     "toolchain": "leanprover/lean4:v4.23.0",
     "binding_sha256": "fcce3c64e71b9f8f657fe0a5e6d6d2e110fbe32d35a79f03950bfe07c48b37c6"
   },
@@ -147,5 +147,5 @@
     "dependencies": [],
     "expected_scope": "Criminal Code s. 4(2) (CC-4-2). Typed condition before overrides. Test: valueOfValuableSecurityIsMaterial."
   },
-  "envelope_id": "27296dcfa7ee462a578b3058fe9efc269867d38a920faee404a117db112d05a8"
+  "envelope_id": "5c941ba8fdc783ba8922889b2a983c94f19d0fe960312b60e7eb31ebae3407f4"
 }

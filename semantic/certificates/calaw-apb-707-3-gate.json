@@ -84,7 +84,7 @@
   "freshness_inputs": {
     "source_sha256": "e7ccf1dc3a91758501cd0fa891e7e5d21841976d191232662cacbf82238ab7e3",
     "interpretation_sha256": "c28208626725081e1adedc0babf2a191d9a2e6d89ccea0081fa46eebf66d4fbd",
-    "declaration_fingerprint": "8d8c5bebe91547c8d1f548dde3bf443ada54553f7f60a4b8b452e9e88c3265c9",
+    "declaration_fingerprint": "b2baa8bd3e4041efa385ccc73c705f3b51f32c2914352eb613573780bfa15aaa",
     "toolchain": "leanprover/lean4:v4.23.0",
     "binding_sha256": "e5b406595b90cd2aa02462c1890be2ccbc97da3f4f96867f83d3ced16d0b1ebc"
   },
@@ -148,5 +148,5 @@
     "dependencies": [],
     "expected_scope": "Criminal Code 707(3) (APB-707-3). Declared findings for power before overrides. Test: witnessDetained&!continuedDetentionJustified."
   },
-  "envelope_id": "81a69562250907ddd6aa354ac0a1fbe96bfbcbf969541d5001e03788cb9393c1"
+  "envelope_id": "bc4c415ae377857e005095eee96c6cbb6629a67dc0c38a41102f5517171a32cd"
 }

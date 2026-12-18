@@ -84,7 +84,7 @@
   "freshness_inputs": {
     "source_sha256": "62be6814dea1b4c30217174312b1829d16b7cfadd7f5881937147562b4a4ce05",
     "interpretation_sha256": "2eac2e5e70333f5d7f433a0f8e8b51e5cae890e186c94905920f407bc30e6e3f",
-    "declaration_fingerprint": "8d8c5bebe91547c8d1f548dde3bf443ada54553f7f60a4b8b452e9e88c3265c9",
+    "declaration_fingerprint": "b2baa8bd3e4041efa385ccc73c705f3b51f32c2914352eb613573780bfa15aaa",
     "toolchain": "leanprover/lean4:v4.23.0",
     "binding_sha256": "39707bd515447ccdd5854b05ff9ee401713842ecf00047d918fe11e64829082f"
   },
@@ -147,5 +147,5 @@
     "dependencies": [],
     "expected_scope": "Criminal Code 290(2)(c) (CC-290-2-c). Typed condition before overrides. Test: divorcedFromBondOfFirstMarriage."
   },
-  "envelope_id": "b8a44b493988c9aca3b366680d77f9f329a3fa8145cf915fe900bf0994f32e13"
+  "envelope_id": "cd55a08635c833852c29bf8e12fa891c673ae61dcdd1105a51849fd3a9fae3d4"
 }

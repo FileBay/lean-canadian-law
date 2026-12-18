@@ -84,7 +84,7 @@
   "freshness_inputs": {
     "source_sha256": "d84af518e187787e7785d67d9a2dfbf767a9f4e15ab21e569efd8a125162b22c",
     "interpretation_sha256": "9d35805dc5cc204b5d3675abaa59e9e86bab0cbb279194e061dc0cc8a3e5a4c3",
-    "declaration_fingerprint": "8d8c5bebe91547c8d1f548dde3bf443ada54553f7f60a4b8b452e9e88c3265c9",
+    "declaration_fingerprint": "b2baa8bd3e4041efa385ccc73c705f3b51f32c2914352eb613573780bfa15aaa",
     "toolchain": "leanprover/lean4:v4.23.0",
     "binding_sha256": "a57e2a9cf86576d11df12f6a330a8395419436c6673e8034faf942e35eb24157"
   },
@@ -148,5 +148,5 @@
     "dependencies": [],
     "expected_scope": "Criminal Code s. 35(3) (CC-35-3). Typed condition before overrides. Test: otherActingUnderLawInAdministrationOrEnforcement & !beliefOnReasonableGroundsOtherActingUnlawfully."
   },
-  "envelope_id": "b0fa45b40b98285c647d7b3932b32d7810890105765519b6956bc0b3df08f37a"
+  "envelope_id": "cea4857fe52222db257fc0c4cf619b5138babaac0e661fe17f52a83e25f66865"
 }

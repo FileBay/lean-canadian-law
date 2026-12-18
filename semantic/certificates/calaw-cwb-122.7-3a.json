@@ -85,7 +85,7 @@
   "freshness_inputs": {
     "source_sha256": "229247b49f8a8d3e46b8bd24e199bc5e27f52c273e95c135aebbb0324bff67b8",
     "interpretation_sha256": "468b9eba31df7ec7e052372a2414704fc56ee7ffc1cdaca099556b1dbd3b2270",
-    "declaration_fingerprint": "8d8c5bebe91547c8d1f548dde3bf443ada54553f7f60a4b8b452e9e88c3265c9",
+    "declaration_fingerprint": "b2baa8bd3e4041efa385ccc73c705f3b51f32c2914352eb613573780bfa15aaa",
     "toolchain": "leanprover/lean4:v4.23.0",
     "binding_sha256": "854704863c11a28bfe9f325690715a07a1c287d7c18902041dbc5e2d43273bfd"
   },
@@ -158,5 +158,5 @@
     "dependencies": [],
     "expected_scope": "Disability supplement arithmetic with neither an eligible spouse nor an eligible dependant. Also verifies the literal branch predicate on supplied qualification facts."
   },
-  "envelope_id": "f1c5c61a8137104376cdc1c67113832c63bc9c0e715e0c1ed65f4505b0608a68"
+  "envelope_id": "17bd8fd62c128435546681f9a92ebc1d269aca5e1db667cc0e7e58814716c719"
 }

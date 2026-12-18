@@ -84,7 +84,7 @@
   "freshness_inputs": {
     "source_sha256": "7825d454b148027212e2dcad10b210a046d80c0039ebbf366aa0950c8d868b7c",
     "interpretation_sha256": "2f8e2b4d9717d15e48c75ead0fb8455a6673d561fb70289cd78ddcf953668b40",
-    "declaration_fingerprint": "8d8c5bebe91547c8d1f548dde3bf443ada54553f7f60a4b8b452e9e88c3265c9",
+    "declaration_fingerprint": "b2baa8bd3e4041efa385ccc73c705f3b51f32c2914352eb613573780bfa15aaa",
     "toolchain": "leanprover/lean4:v4.23.0",
     "binding_sha256": "1f23330fc804e19f5a0279606c984a8423826f7122ac336f32b670db6a4304cb"
   },
@@ -149,5 +149,5 @@
     "dependencies": [],
     "expected_scope": "Criminal Code 269.1(3) (CC-269.1-3). Declared findings for prohibition before overrides. Test: tortureCharge&(superiorOrder|exceptionalCircumstances)."
   },
-  "envelope_id": "39b72b3defded738514acd29af6fc25122ae10a7b4c49b687bbc2cb6d35fdee1"
+  "envelope_id": "2ad822d9725dfe39264990b98bea55a574c6524c7c0d59a93c90b6472c2a7861"
 }

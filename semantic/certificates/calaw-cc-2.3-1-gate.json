@@ -84,7 +84,7 @@
   "freshness_inputs": {
     "source_sha256": "17d4b962f8f848f00a33d3edfb71e59e52c6103a372ba1697a9a65faec83793a",
     "interpretation_sha256": "12bd627adf4e7b65939c5e1cfa94e41cd3df4ee2c45a79c2a56ecee04b1d283f",
-    "declaration_fingerprint": "8d8c5bebe91547c8d1f548dde3bf443ada54553f7f60a4b8b452e9e88c3265c9",
+    "declaration_fingerprint": "b2baa8bd3e4041efa385ccc73c705f3b51f32c2914352eb613573780bfa15aaa",
     "toolchain": "leanprover/lean4:v4.23.0",
     "binding_sha256": "fdb7eaf4d7b9c8045072099e2641c8baa108bd6762def352c90b610095d3a788"
   },
@@ -151,5 +151,5 @@
     "dependencies": [],
     "expected_scope": "Criminal Code s. 2.3(1) (CC-2.3-1). Declared-finding interpretation of the definition before overrides. Test: listedProceeding | terrorismProceeding | otherEnumeratedProceeding."
   },
-  "envelope_id": "b0b590bcf02df5cb5fc3a8b6431bcf2e544b53cf5e245575b68102e0b16fa076"
+  "envelope_id": "8ee94c6fc778a5deebd46b2f2e4f9540e3c166d83ae7759b0ded2cbf90b7c7cf"
 }

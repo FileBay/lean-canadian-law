@@ -84,7 +84,7 @@
   "freshness_inputs": {
     "source_sha256": "317cd64b73e127a3b5e960fbf53a43c946954482dbc884c7bfad40aafa4921e9",
     "interpretation_sha256": "e7a2a6998d4b7446a75c7cecef2cf9b471729cc6c36c593bab2d683eb4305cdc",
-    "declaration_fingerprint": "8d8c5bebe91547c8d1f548dde3bf443ada54553f7f60a4b8b452e9e88c3265c9",
+    "declaration_fingerprint": "b2baa8bd3e4041efa385ccc73c705f3b51f32c2914352eb613573780bfa15aaa",
     "toolchain": "leanprover/lean4:v4.23.0",
     "binding_sha256": "3c0a15cc82af3fb344982fbf665e6262f54d6b1e1e9fa4e79c64eabd4acb6228"
   },
@@ -152,5 +152,5 @@
     "dependencies": [],
     "expected_scope": "Criminal Code s. 7(4.1) (CC-7-4.1). Declared-finding interpretation of the definition before overrides. Test: foreignListedSexualOffence & victimUnder18 & (citizen | permanentResident)."
   },
-  "envelope_id": "cc8e76ab664164a4b729b0e1d67943fd70a3125c617633026d24513aa9120078"
+  "envelope_id": "09047ff76957bd9d20dbbfdaee6f8b541d76e4ed1862e3a77884b3bc5089e00b"
 }

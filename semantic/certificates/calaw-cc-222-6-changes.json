@@ -84,7 +84,7 @@
   "freshness_inputs": {
     "source_sha256": "c2ca4aff7123921a349fd6e481475094b7e84be4f1398126410325a6e89e4f03",
     "interpretation_sha256": "9c451d290316c8acebcfadfcda6f5c624cd161d70423c0be84fa40f25bd90573",
-    "declaration_fingerprint": "8d8c5bebe91547c8d1f548dde3bf443ada54553f7f60a4b8b452e9e88c3265c9",
+    "declaration_fingerprint": "b2baa8bd3e4041efa385ccc73c705f3b51f32c2914352eb613573780bfa15aaa",
     "toolchain": "leanprover/lean4:v4.23.0",
     "binding_sha256": "99c841fddb9d53dcc8eca0e92951b36d350c41118c073bbf62a1aa700d36f802"
   },
@@ -147,5 +147,5 @@
     "dependencies": [],
     "expected_scope": "Compared with raw (1) and (5), (6) changes homicide exactly on exclusion and culpability exactly on exclusion with statutory means, under each reading."
   },
-  "envelope_id": "1ee0fde8e36ccf8a9ba4ce1a53669e1fceea7b607f63896c7b281c2084758243"
+  "envelope_id": "e9c4ead542b61e0bca7dc8853064ee33b213a41ccc269c384458013d9326fe35"
 }

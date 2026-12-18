@@ -85,7 +85,7 @@
   "freshness_inputs": {
     "source_sha256": "071f91b543f860e02988e2d188e5f65a1c5adfe2df702a3846b5e3735847a0f1",
     "interpretation_sha256": "b46aa768e92d86841263fbf9fc831eea6f82ca0a55026c04aea42acdffd43e3f",
-    "declaration_fingerprint": "8d8c5bebe91547c8d1f548dde3bf443ada54553f7f60a4b8b452e9e88c3265c9",
+    "declaration_fingerprint": "b2baa8bd3e4041efa385ccc73c705f3b51f32c2914352eb613573780bfa15aaa",
     "toolchain": "leanprover/lean4:v4.23.0",
     "binding_sha256": "6eb5906dd5810e0c746f37ab0fae3c2f87d9f058cf6a1991bd7f5ecbab56decf"
   },
@@ -175,5 +175,5 @@
     "dependencies": [],
     "expected_scope": "The cross-reference in subsection 122.5(1): the term has the section 122.6 meaning. The proof is the section 122.6 proof applied again."
   },
-  "envelope_id": "a7423f2cabca036d68c49729d812c60788d65e62ac8fc08f0c376421d99fd107"
+  "envelope_id": "3f597d468abadb93e82f6104c0a98d8bd090d230b61eeaa20a018c02d5835f30"
 }

@@ -84,7 +84,7 @@
   "freshness_inputs": {
     "source_sha256": "abea7e1c82424f0d721a9896dbf26b432a783eb01c99cf73db01496f7b18d6d9",
     "interpretation_sha256": "fd24f24e9ec405e8bb50e5a872d4582394f136597cda0441f744a48240837e31",
-    "declaration_fingerprint": "8d8c5bebe91547c8d1f548dde3bf443ada54553f7f60a4b8b452e9e88c3265c9",
+    "declaration_fingerprint": "b2baa8bd3e4041efa385ccc73c705f3b51f32c2914352eb613573780bfa15aaa",
     "toolchain": "leanprover/lean4:v4.23.0",
     "binding_sha256": "891164f0f7db2b5a2fde5237831d9df715de8d4a5df96d6f17b6f16baa3d6d9b"
   },
@@ -149,5 +149,5 @@
     "dependencies": [],
     "expected_scope": "Criminal Code 699(4) (CC-699-4). Declared findings for duty before overrides. Test: courtIssued&(subpoena|warrant)."
   },
-  "envelope_id": "923b2f743bfb0b53aaf09726aff3ad199b4de4a76ff918f24f8d1398296642fb"
+  "envelope_id": "c0e2e1207161322ad004241d953c366b92796b89c91c3cd5344947f628da961c"
 }

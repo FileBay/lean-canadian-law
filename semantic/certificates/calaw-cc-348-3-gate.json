@@ -84,7 +84,7 @@
   "freshness_inputs": {
     "source_sha256": "098f91f69605e6504159652254f92ec4e6626e6575e89433782df64be70b021f",
     "interpretation_sha256": "248ed144585b266ae67bb78ce639cb461be3adc2ce92b1f738420b5964b809be",
-    "declaration_fingerprint": "8d8c5bebe91547c8d1f548dde3bf443ada54553f7f60a4b8b452e9e88c3265c9",
+    "declaration_fingerprint": "b2baa8bd3e4041efa385ccc73c705f3b51f32c2914352eb613573780bfa15aaa",
     "toolchain": "leanprover/lean4:v4.23.0",
     "binding_sha256": "29a4d9c6141a401af5d511651c75b7b71efc8adbdeb5ca52f0dc802a7fdbde69"
   },
@@ -152,5 +152,5 @@
     "dependencies": [],
     "expected_scope": "Criminal Code 348(3) (CC-348-3). Declared findings for definition before overrides. Test: (dwelling|structureOrPart|listedTransport|listedEnclosure)."
   },
-  "envelope_id": "dec87b235a2fe9e48023be46b6cb0a10ca106f059a4f1fe4270f8ef1498d525f"
+  "envelope_id": "7b2fe32576ce4aac45ae85dce133606d817ef444ed359b4ef93a2f90f5a61ff7"
 }

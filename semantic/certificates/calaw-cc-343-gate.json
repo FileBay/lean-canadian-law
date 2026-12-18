@@ -84,7 +84,7 @@
   "freshness_inputs": {
     "source_sha256": "f8d06d48a9689c21776c09f6d3f6a5fa0beb1d2b62c23a55fc908a869ecf834b",
     "interpretation_sha256": "8408c3faf72ddff793bfd64d3feb52606a7c45085d43c5e1f62e595e3dc73dd1",
-    "declaration_fingerprint": "8d8c5bebe91547c8d1f548dde3bf443ada54553f7f60a4b8b452e9e88c3265c9",
+    "declaration_fingerprint": "b2baa8bd3e4041efa385ccc73c705f3b51f32c2914352eb613573780bfa15aaa",
     "toolchain": "leanprover/lean4:v4.23.0",
     "binding_sha256": "245a41d10d25b2e60044de8df40ef7d3cb208c8cedfd7fab59ce2f831e5d097e"
   },
@@ -147,5 +147,5 @@
     "dependencies": [],
     "expected_scope": "Criminal Code 343 (CC-343). Declared findings for prohibition before overrides. Test: p1."
   },
-  "envelope_id": "32c719add60b8ba8c3db453b34469d191e9de150f0ea12bc7040922ddd359305"
+  "envelope_id": "3d985b856ed192ffb3c625417f5d11f9b6fbbf8c7cbd71524cd81b94036a4027"
 }

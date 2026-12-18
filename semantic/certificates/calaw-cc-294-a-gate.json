@@ -84,7 +84,7 @@
   "freshness_inputs": {
     "source_sha256": "2ec7d2909716817981aa8dd158f1713741082e988c0ce768d4efdb4ec6dfc207",
     "interpretation_sha256": "5d7c0f2982e899d693f25fb413937173fa181f1fc52d89eff4578c149d537777",
-    "declaration_fingerprint": "8d8c5bebe91547c8d1f548dde3bf443ada54553f7f60a4b8b452e9e88c3265c9",
+    "declaration_fingerprint": "b2baa8bd3e4041efa385ccc73c705f3b51f32c2914352eb613573780bfa15aaa",
     "toolchain": "leanprover/lean4:v4.23.0",
     "binding_sha256": "0f3d4d0b0b35bc87d2ea6594222c08cd57148a0a97558ce7591490cda5b7ca2e"
   },
@@ -149,5 +149,5 @@
     "dependencies": [],
     "expected_scope": "Criminal Code 294(a) (CC-294-a). Typed condition before overrides. Test: (solemnizesMarriage|pretendsToSolemnizeMarriage)&!hasLawfulAuthorityToSolemnizeMarriage."
   },
-  "envelope_id": "5cbfd9c1daf01c94dd32c57e659190fdefbf8ee5d7b7748c541ca7f5bac91779"
+  "envelope_id": "913c9257f9dee42169a86dd97c080a14e65a153e25750b68843e8c9e6fd2bba2"
 }
