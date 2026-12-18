@@ -84,7 +84,7 @@
   "freshness_inputs": {
     "source_sha256": "0480ba51b41f0be39bdcd6d6c4f3f27413b789e0c17913de59a3c7f547ddd9bd",
     "interpretation_sha256": "504bcffb0c66e1f8b4b285ed14ed70faf4209b699352d337243dbcc748587cf2",
-    "declaration_fingerprint": "7b8a538cbb3d3e0ffe251fd9541732ba679fafff2be5cd6910ac448df97d756b",
+    "declaration_fingerprint": "2cafb241b440805db04d6092a883e4baa4f958bcf852f65c35fb6baaa7fadbb8",
     "toolchain": "leanprover/lean4:v4.23.0",
     "binding_sha256": "b3f6b674f8d6a50092ea3885db2db0d4a0f3714076351127f2eb0aec3d12ce71"
   },
@@ -151,5 +151,5 @@
     "dependencies": [],
     "expected_scope": "Criminal Code s. 20 (CC-20). Declared-finding interpretation of the permission before overrides. Test: codeAuthorised & listedInstrument & holiday."
   },
-  "envelope_id": "e1cb7a29ed79274c3f056659e05eb747f0c73de02e878424d401180cd09c8e4e"
+  "envelope_id": "dbed53f926ff79d6526496bbdd66a08e6fb4a95c30bfce9aeba198875f2a2e85"
 }

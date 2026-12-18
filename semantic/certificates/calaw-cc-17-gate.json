@@ -84,7 +84,7 @@
   "freshness_inputs": {
     "source_sha256": "05f8c65f63646f86b5a2d8a349e9631f7cfaf5ac4aff0bab5efcf0f6869edb8a",
     "interpretation_sha256": "8b5f052bcf2d297944a9b6d80719597484ab1cbf10da295bcc506b1be0e9f8c5",
-    "declaration_fingerprint": "7b8a538cbb3d3e0ffe251fd9541732ba679fafff2be5cd6910ac448df97d756b",
+    "declaration_fingerprint": "2cafb241b440805db04d6092a883e4baa4f958bcf852f65c35fb6baaa7fadbb8",
     "toolchain": "leanprover/lean4:v4.23.0",
     "binding_sha256": "2151f34e2fba47b72d9b86e87bdd3b32fcdcde7c81d69ebf2ae0afa9963ecf67"
   },
@@ -152,5 +152,5 @@
     "dependencies": [],
     "expected_scope": "Criminal Code s. 17 (CC-17). Typed condition before overrides. Test: compulsionByThreatsFromPresentPerson & believesThreatsWillBeCarriedOut & !partyToConspiracyOrAssociationSubjectToCompulsion & !offenceIsExcludedFromS17."
   },
-  "envelope_id": "3b69618ca89100402054ecc40f47cef22d6ca17110f3a8c023fcbfad0d6f6f8f"
+  "envelope_id": "104989caf091dfecbc0f301f1c642f1a15941d08650b84f49789c2baffb58314"
 }

@@ -84,7 +84,7 @@
   "freshness_inputs": {
     "source_sha256": "acfa39f4b4c66d700dc55f2b2d3e400d173c8e2653c231dbddec005786a13cc4",
     "interpretation_sha256": "96d2dc004fc14bbc48b22ed3137fdf12ee22fb4ae77bb83ab41ae79678c3d8c4",
-    "declaration_fingerprint": "7b8a538cbb3d3e0ffe251fd9541732ba679fafff2be5cd6910ac448df97d756b",
+    "declaration_fingerprint": "2cafb241b440805db04d6092a883e4baa4f958bcf852f65c35fb6baaa7fadbb8",
     "toolchain": "leanprover/lean4:v4.23.0",
     "binding_sha256": "6a1e035a654b48bd2dc007ffd9f0d7a10c4b199d2c151cddf5010b800e561ffb"
   },
@@ -148,5 +148,5 @@
     "dependencies": [],
     "expected_scope": "Criminal Code 229(a)(i) (CC-229-a-i). Typed condition before overrides. Test: isCulpableHomicide&meansToCauseDeath."
   },
-  "envelope_id": "07ecc1d2fbe183b7c8c307810be9bba373f7372a8680b37eef1c9c5ee60755ef"
+  "envelope_id": "920de04bb639d1a32a0f53ad6bbffe4e22acc0ace735ef28a505e239b7d2b65c"
 }

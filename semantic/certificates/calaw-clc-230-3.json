@@ -84,7 +84,7 @@
   "freshness_inputs": {
     "source_sha256": "3f94cf904be35b26859bf231ee5f043aa20dce37b4d2836b38fed2567b5818be",
     "interpretation_sha256": "4b1c88e75abb8681ab5b6f2837918ef09518e040c728cfd20edd4bf749ac6a85",
-    "declaration_fingerprint": "7b8a538cbb3d3e0ffe251fd9541732ba679fafff2be5cd6910ac448df97d756b",
+    "declaration_fingerprint": "2cafb241b440805db04d6092a883e4baa4f958bcf852f65c35fb6baaa7fadbb8",
     "toolchain": "leanprover/lean4:v4.23.0",
     "binding_sha256": "e02e6ac0c4989e9364dfa803dbbe4e61b5ee74df803bf91c2d9c1b8a365b5006"
   },
@@ -186,5 +186,5 @@
     "dependencies": [],
     "expected_scope": "A layoff establishes termination for this Division if the prescribed exception is known to be absent. Independent termination remains sufficient."
   },
-  "envelope_id": "bdd81524ad7f87471346e5f903b1bf7411c755f3cf2333333a1c6d576ba9b15f"
+  "envelope_id": "a02dd57351e879c09be79ee824278f78b14ee134121f47b7266193c05b46dd4c"
 }

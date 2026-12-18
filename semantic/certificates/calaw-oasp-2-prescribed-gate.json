@@ -84,7 +84,7 @@
   "freshness_inputs": {
     "source_sha256": "84a7f42e3b8c42a539e7953b4ca13665e0a7536d80331b78699fc73b409677d9",
     "interpretation_sha256": "e6de20add24434cb17966814f8cf5507438160a3e6efb2301ff5107d5e54f49c",
-    "declaration_fingerprint": "7b8a538cbb3d3e0ffe251fd9541732ba679fafff2be5cd6910ac448df97d756b",
+    "declaration_fingerprint": "2cafb241b440805db04d6092a883e4baa4f958bcf852f65c35fb6baaa7fadbb8",
     "toolchain": "leanprover/lean4:v4.23.0",
     "binding_sha256": "a34f4f08723b1d9b6fb6dccc8f3401e0bd475f23062f3c5e8a58a961aee260ac"
   },
@@ -150,5 +150,5 @@
     "dependencies": [],
     "expected_scope": "Old Age Security Act s. 2 (OASP-2-PRESCRIBED). English prescription by regulation. The French drafting convention remains separate. Test: prescribedByRegulation & actContext."
   },
-  "envelope_id": "6af3fed2a2bb5c0c054a551f01831a048600ea9a9d3c8935ace045c0e31a7ee7"
+  "envelope_id": "f516b0dee421f732b33c30c5bc69c27498b7410b200a380df76e2683a4e3dee8"
 }

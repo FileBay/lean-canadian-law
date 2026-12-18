@@ -84,7 +84,7 @@
   "freshness_inputs": {
     "source_sha256": "7dad85b9a650f53720111c7470b212107034177ad68a26fa78ba07d6f103323a",
     "interpretation_sha256": "c8b40b68721392decf8f68bc08edff165fd6ba48fbcdb7807616b7cd79ac0682",
-    "declaration_fingerprint": "7b8a538cbb3d3e0ffe251fd9541732ba679fafff2be5cd6910ac448df97d756b",
+    "declaration_fingerprint": "2cafb241b440805db04d6092a883e4baa4f958bcf852f65c35fb6baaa7fadbb8",
     "toolchain": "leanprover/lean4:v4.23.0",
     "binding_sha256": "6a095180deb35346448a4444597305d5899fe13d08056c3516e42476975f7bbf"
   },
@@ -153,5 +153,5 @@
     "dependencies": [],
     "expected_scope": "Criminal Code s. 2 (CC-2-AG). Provincial proceedings branch only, assuming all federal and territorial exceptions have been checked. Test: provincialProceeding & !federalCarveOut & (provincialAG | provincialSolicitorGeneral | lawfulDeputy)."
   },
-  "envelope_id": "ce25085bb4fbcf5c6362b5ebea678fc9707924ff38803a8c0de21d8674941e52"
+  "envelope_id": "e35cd56b053a72461298f6063ad77f5bb7eafd07182f86212fc31fb270b504db"
 }

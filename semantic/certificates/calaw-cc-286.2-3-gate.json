@@ -84,7 +84,7 @@
   "freshness_inputs": {
     "source_sha256": "8a67477ff576dba449c6be43fe4977938cf5fa8aaa7489e507478e820b64628c",
     "interpretation_sha256": "c47bacdf0d594a574a30434bca133b41d25912952fc417765c8c88f1ea9b378b",
-    "declaration_fingerprint": "7b8a538cbb3d3e0ffe251fd9541732ba679fafff2be5cd6910ac448df97d756b",
+    "declaration_fingerprint": "2cafb241b440805db04d6092a883e4baa4f958bcf852f65c35fb6baaa7fadbb8",
     "toolchain": "leanprover/lean4:v4.23.0",
     "binding_sha256": "cd0f8f984e6f366e740a40f08cbfb4a504ea308e4051146a7e1ad5736eec30c8"
   },
@@ -148,5 +148,5 @@
     "dependencies": [],
     "expected_scope": "Criminal Code 286.2(3) (CC-286.2-3). Typed condition before overrides. Test: evidenceLivesWithOrHabituallyInCompanyOfProvider&!evidenceToTheContrary."
   },
-  "envelope_id": "63d4017f2a4485f609ca83326a30e51ebc58bef503d547f66557f4e8e58f517d"
+  "envelope_id": "d72e2d442fedbcd38c611cac80a4b30e664f4e41aaec9e01d83065937bf116a1"
 }

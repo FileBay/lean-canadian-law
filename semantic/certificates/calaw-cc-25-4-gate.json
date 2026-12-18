@@ -84,7 +84,7 @@
   "freshness_inputs": {
     "source_sha256": "8589d659f1ade69a834315c032c7ec3073915d3190106258de4ccd73208e1b76",
     "interpretation_sha256": "1a910117bbcb6078f45d3b476a30d7a029e3adee938a026cd33c2ae26cbf2c42",
-    "declaration_fingerprint": "7b8a538cbb3d3e0ffe251fd9541732ba679fafff2be5cd6910ac448df97d756b",
+    "declaration_fingerprint": "2cafb241b440805db04d6092a883e4baa4f958bcf852f65c35fb6baaa7fadbb8",
     "toolchain": "leanprover/lean4:v4.23.0",
     "binding_sha256": "e16c7fa3be4eaa07e90688e856c84ede57ef9ce89a891856e055e975ef5f80f4"
   },
@@ -155,5 +155,5 @@
     "dependencies": [],
     "expected_scope": "Criminal Code s. 25(4) (CC-25-4). Typed condition before overrides. Test: (isPeaceOfficer | isLawfullyAssistingPeaceOfficer) & proceedingLawfullyToArrest & offenceArrestableWithoutWarrant & personTakesFlightToAvoidArrest & believesForceNecessaryFromImminentOrFutureGBH & lessViolentMeansUnavailable."
   },
-  "envelope_id": "6418ca30851fedde5465983d0b29c6119ae55df8cab343d3e10cdeacaae05bc2"
+  "envelope_id": "0b4a2a61b2060ab1fae2c187e8ef72fe12d8da3eb86c09bb5007d612c06abeab"
 }

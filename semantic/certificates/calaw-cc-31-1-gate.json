@@ -84,7 +84,7 @@
   "freshness_inputs": {
     "source_sha256": "b088c778f12161042766e6af118da556fcac936bf8e8971bd506c5653fde9755",
     "interpretation_sha256": "3cfb494c923d1a4ddb08fd49fb3da0b34f5cf34e9f786912f4fa521ee9bdd8e8",
-    "declaration_fingerprint": "7b8a538cbb3d3e0ffe251fd9541732ba679fafff2be5cd6910ac448df97d756b",
+    "declaration_fingerprint": "2cafb241b440805db04d6092a883e4baa4f958bcf852f65c35fb6baaa7fadbb8",
     "toolchain": "leanprover/lean4:v4.23.0",
     "binding_sha256": "7129852e254663ac5f543b7037e51b57d46fcaf5800316f02409336e5688f967"
   },
@@ -150,5 +150,5 @@
     "dependencies": [],
     "expected_scope": "Criminal Code 31(1) (CC-31-1). Declared findings for permission before overrides. Test: (witnessingOfficer|lawfulAssistant)&(foundCommitting|reasonableBeliefJoiningOrRenewing)."
   },
-  "envelope_id": "2fb67a689abd48af7867a3dc1f23533aed0b5dbf0fde8bae86e1ce316c6f5c55"
+  "envelope_id": "dc336c219a37c6c808ad5db6a215a4d2ef0af539a54ce84e2c4333365ff9af03"
 }

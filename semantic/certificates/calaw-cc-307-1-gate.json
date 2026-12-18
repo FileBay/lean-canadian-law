@@ -84,7 +84,7 @@
   "freshness_inputs": {
     "source_sha256": "480266f57e4ee394d9e9951d4139eefc47bc802d164734cce5af3503000cc661",
     "interpretation_sha256": "89e6be5723f4a1c3ba43f223c0ba63efd0ea1adeeee4a1e6100c26a6982ccfe8",
-    "declaration_fingerprint": "7b8a538cbb3d3e0ffe251fd9541732ba679fafff2be5cd6910ac448df97d756b",
+    "declaration_fingerprint": "2cafb241b440805db04d6092a883e4baa4f958bcf852f65c35fb6baaa7fadbb8",
     "toolchain": "leanprover/lean4:v4.23.0",
     "binding_sha256": "2faacfa05c543e86b4425dd24e0b9df67cc37f986aedfaac87a790d748e9758f"
   },
@@ -156,5 +156,5 @@
     "dependencies": [],
     "expected_scope": "Criminal Code 307(1) (CC-307-1). Typed condition before overrides. Test: publishesInGoodFaith&(forInformationOfPublic&fairReportOfParliamentaryOrPublicCourtProceedings|fairCommentOnParliamentaryOrPublicCourtProceedings)&!(publishesReportOfParliamentaryMarriageOrDivorceEvidence&(!hasAuthorityOrLeaveOfHouse|contraryToRuleOrderOrPracticeOfHouse))&noOtherGroundForLibel."
   },
-  "envelope_id": "0ee28b75c23e946d521c1e18992926da7ff5d552ad70abf3b9f88a7a474beb04"
+  "envelope_id": "8e5bbae9b8f9d1646a45ac50f0f2bfca3ac36ce51d7fe0a446bc01f27aeefda3"
 }

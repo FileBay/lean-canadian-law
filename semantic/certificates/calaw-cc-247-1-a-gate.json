@@ -84,7 +84,7 @@
   "freshness_inputs": {
     "source_sha256": "ff8c57216e78f1167599444edd4c1c82abd3ed361dff4b94ec7e24dd1947cbc3",
     "interpretation_sha256": "59ee86e776e09f048b3a0f40cfa716f1fad746cc94a25c14ee7223b779e64501",
-    "declaration_fingerprint": "7b8a538cbb3d3e0ffe251fd9541732ba679fafff2be5cd6910ac448df97d756b",
+    "declaration_fingerprint": "2cafb241b440805db04d6092a883e4baa4f958bcf852f65c35fb6baaa7fadbb8",
     "toolchain": "leanprover/lean4:v4.23.0",
     "binding_sha256": "f6917fbcc55a8b2f66e342541cb5e14c6e4ca92b079f8740cc19c7e932ed666f"
   },
@@ -148,5 +148,5 @@
     "dependencies": [],
     "expected_scope": "Criminal Code 247(1)(a) (CC-247-1-a). Typed condition before overrides. Test: intendsToCauseDeathOrBodilyHarmByTrap&setsOrPlacesLikelyHarmfulTrap."
   },
-  "envelope_id": "f913af7163e156cea7b2ba0cbfef53b799b44438e5af6b346ab25747580aaee8"
+  "envelope_id": "dac8c00ed5201904faf9374e1032b1ba4b8dc4ad7201c4963379876e7061fb6c"
 }

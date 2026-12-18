@@ -84,7 +84,7 @@
   "freshness_inputs": {
     "source_sha256": "624963320b484721a1f31026d6e236e09355e6637323062fd44bacea299f1588",
     "interpretation_sha256": "4165f105155d0079a3b64882d3a7b2e9819f205f1eaa56fdcd57edd61db53737",
-    "declaration_fingerprint": "7b8a538cbb3d3e0ffe251fd9541732ba679fafff2be5cd6910ac448df97d756b",
+    "declaration_fingerprint": "2cafb241b440805db04d6092a883e4baa4f958bcf852f65c35fb6baaa7fadbb8",
     "toolchain": "leanprover/lean4:v4.23.0",
     "binding_sha256": "de5578277f0bcf785a35b2848d3e98471f2dbad4984a47e3cc8ee61c4cea56f2"
   },
@@ -154,5 +154,5 @@
     "dependencies": [],
     "expected_scope": "Criminal Code s. 264(1) (CC-264-1). Typed condition before overrides. Test: (intentToHarass | knowsWouldHarass | recklessAsToHarassment) & !hasLawfulAuthority & prohibitedHarassmentConduct & conductReasonablyExpectedToCauseSafetyBelief."
   },
-  "envelope_id": "91c52d802adb4368919f6f9c8de07a682d16c7f4647ee979519af1e976330eba"
+  "envelope_id": "2b7293d5cca3be278165e776fdac3cf99404e6b99469ca370ee62f7c9da4319b"
 }

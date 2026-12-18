@@ -84,7 +84,7 @@
   "freshness_inputs": {
     "source_sha256": "8fec099ff186dfad69c72263b5408f60b8bec56fdf2a3c06ef8cd03889f7b826",
     "interpretation_sha256": "1ffe233a17f95d4377d7770614c084d0b5b5e16009bd393dc95c2beed3912273",
-    "declaration_fingerprint": "7b8a538cbb3d3e0ffe251fd9541732ba679fafff2be5cd6910ac448df97d756b",
+    "declaration_fingerprint": "2cafb241b440805db04d6092a883e4baa4f958bcf852f65c35fb6baaa7fadbb8",
     "toolchain": "leanprover/lean4:v4.23.0",
     "binding_sha256": "feeab4a2eb4d71f95d72e2ee4738648e0613fbc0bb07f4907f1823160ae5f050"
   },
@@ -149,5 +149,5 @@
     "dependencies": [],
     "expected_scope": "Criminal Code 336 (CC-336). Declared findings for prohibition before overrides. Test: p1&p2&p3."
   },
-  "envelope_id": "cc005c5eaaac71586b4cc4bf21d90a43f89791f1996c70ef48e436587b5d30d5"
+  "envelope_id": "6ebffd2501252817a8c9b16c262604ed929162e45f0ddfdd2663972e06190fe4"
 }

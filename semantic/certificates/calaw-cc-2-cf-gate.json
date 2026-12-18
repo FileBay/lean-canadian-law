@@ -84,7 +84,7 @@
   "freshness_inputs": {
     "source_sha256": "7dad85b9a650f53720111c7470b212107034177ad68a26fa78ba07d6f103323a",
     "interpretation_sha256": "29aeeb045e0c63c57163e7ef781c4daa38eac23d13f05ed3fedb31ad2eda62d4",
-    "declaration_fingerprint": "7b8a538cbb3d3e0ffe251fd9541732ba679fafff2be5cd6910ac448df97d756b",
+    "declaration_fingerprint": "2cafb241b440805db04d6092a883e4baa4f958bcf852f65c35fb6baaa7fadbb8",
     "toolchain": "leanprover/lean4:v4.23.0",
     "binding_sha256": "8244cb4e7a964ccac2b0b41750e1f7aa836214e699d9f2c90eb0ee15cc3e5867"
   },
@@ -150,5 +150,5 @@
     "dependencies": [],
     "expected_scope": "Criminal Code s. 2 (CC-2-CF). Declared-finding interpretation of the definition before overrides. Test: crownArmedForces & raisedByCanada."
   },
-  "envelope_id": "86c3358002f1e41e9fab3c358d8f1ad57a369b758ab62d9d05e8ac5b481181a8"
+  "envelope_id": "575ee8d2a71f2d63a0432480ac998643d033631e9c7b2d23213b426eebce2f7a"
 }

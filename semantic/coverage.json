@@ -2,7 +2,7 @@
   "schema": "calaw-semantic-coverage/2",
   "snapshot": "855cdfc65207a6906c414e09a77d7f93267c5356",
   "totals": {
-    "encoded": 9286,
+    "encoded": 9492,
     "verified": 2778,
     "bindings": 2780
   },
@@ -30,7 +30,7 @@
       "verified": 0
     },
     "Criminal Code (C-46)": {
-      "encoded": 2980,
+      "encoded": 3186,
       "verified": 2684
     },
     "Employment Insurance Act (E-5.6)": {
@@ -201,6 +201,12 @@
     },
     {
       "act": "Criminal Code (C-46)",
+      "block": "cc-case-management-judge",
+      "encoded": 25,
+      "verified": 0
+    },
+    {
+      "act": "Criminal Code (C-46)",
       "block": "cc-conditional-sentence-conditions",
       "encoded": 22,
       "verified": 22
@@ -333,6 +339,12 @@
     },
     {
       "act": "Criminal Code (C-46)",
+      "block": "cc-jury-prior-convictions-jurisdiction",
+      "encoded": 25,
+      "verified": 0
+    },
+    {
+      "act": "Criminal Code (C-46)",
       "block": "cc-jury-qualifications-empanelling",
       "encoded": 32,
       "verified": 0
@@ -341,6 +353,12 @@
       "act": "Criminal Code (C-46)",
       "block": "cc-jury-venue-amendment-records",
       "encoded": 47,
+      "verified": 0
+    },
+    {
+      "act": "Criminal Code (C-46)",
+      "block": "cc-jury-verdicts",
+      "encoded": 18,
       "verified": 0
     },
     {
@@ -471,6 +489,12 @@
     },
     {
       "act": "Criminal Code (C-46)",
+      "block": "cc-parole-ineligibility-orders",
+      "encoded": 27,
+      "verified": 0
+    },
+    {
+      "act": "Criminal Code (C-46)",
       "block": "cc-parole-ineligibility-review-application",
       "encoded": 34,
       "verified": 34
@@ -492,6 +516,12 @@
       "block": "cc-parties-defences",
       "encoded": 22,
       "verified": 22
+    },
+    {
+      "act": "Criminal Code (C-46)",
+      "block": "cc-preliminary-inquiry-jurisdiction",
+      "encoded": 25,
+      "verified": 0
     },
     {
       "act": "Criminal Code (C-46)",
@@ -627,6 +657,18 @@
     },
     {
       "act": "Criminal Code (C-46)",
+      "block": "cc-summary-appeal-initiation-release",
+      "encoded": 34,
+      "verified": 0
+    },
+    {
+      "act": "Criminal Code (C-46)",
+      "block": "cc-summary-appeal-law-fees",
+      "encoded": 10,
+      "verified": 0
+    },
+    {
+      "act": "Criminal Code (C-46)",
       "block": "cc-summary-conviction-adjudication",
       "encoded": 17,
       "verified": 0
@@ -647,6 +689,12 @@
       "act": "Criminal Code (C-46)",
       "block": "cc-summary-conviction-trials",
       "encoded": 35,
+      "verified": 0
+    },
+    {
+      "act": "Criminal Code (C-46)",
+      "block": "cc-summary-peace-bond-general",
+      "encoded": 42,
       "verified": 0
     },
     {
