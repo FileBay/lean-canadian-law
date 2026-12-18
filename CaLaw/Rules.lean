@@ -9542,6 +9542,76 @@ def RemoteProceedingCond.eval (c : RemoteProceedingCase) (condition : RemoteProc
       c.method == some .video && c.prospectiveJurorSelection &&
         c.juryParticipationOrder == some .allow && !c.approvedJuryLocationWillBeProvided
 
+inductive SummaryAdjudicationOutcome where
+  | conviction | orderAgainstDefendant | orderInRelationToDefendant | dismissal
+  deriving DecidableEq, Repr
+
+inductive SummaryCostsPayer where
+  | defendant | informant
+  deriving DecidableEq, Repr
+
+/-- Established facts concerning one defendant and proceeding, with any
+    related dismissal, costs, committal or subsequent proceeding. -/
+structure SummaryAdjudicationCase where
+  heardProsecutorDefendantAndWitnesses : Bool := false
+  consideredMatter : Bool := false
+  outcome : Option SummaryAdjudicationOutcome := none
+  /-- The defendant, prosecutor, or any other person requested the record. -/
+  convictionOrOrderRequested : Bool := false
+  courtClerkSignedForm21 : Bool := false
+  /-- The signing clerk certified a copy of the same Form 21 warrant. -/
+  sameClerkCertifiedCopy : Bool := false
+  joinedInCommittingSameOffence : Bool := false
+  /-- Each person was adjudged to pay the same aggrieved person. -/
+  eachAdjudgedOnConvictionToPayAggrievedPerson : Bool := false
+  residueRemains : Bool := false
+  defendantRequestedDismissalOrder : Bool := false
+  courtDrewUpDismissalOrderUnder808One : Bool := false
+  dismissalOrderCopyCertifiedUnder808One : Bool := false
+  laterProceedingAgainstSameDefendantForSameCause : Bool := false
+  courtConsidersCostsReasonableAndConsistentWith840 : Bool := false
+  courtMadeCostsOrderUnder809One : Bool := false
+  fineOrSumAdjudgedPayableByDefendant : Option Bool := none
+  imprisonmentTermInDefaultImposed : Bool := false
+  defendantDefaultedOnAdjudgedPaymentIncludingApplicableCosts : Bool := false
+  costsAwardedAgainst : Option SummaryCostsPayer := none
+  /-- The defendant or informant identified in costsAwardedAgainst defaulted. -/
+  costsPayerDefaulted : Bool := false
+  deriving Repr
+
+inductive SummaryAdjudicationCond where
+  | adjudicate | minute | certifiedConvictionOrOrder | committalWarrant | admitCertifiedForm21
+  | disbursementCap | disbursementResidue | dismissalOrder | deliverDismissalCopy | dismissalBar
+  | defendantCosts | informantCosts | recordCosts | defaultTerm | costsDeeming | costsOnlyDefault
+  deriving DecidableEq, Repr
+
+def SummaryAdjudicationCond.eval (c : SummaryAdjudicationCase)
+    (condition : SummaryAdjudicationCond) : Bool :=
+  let convictedOrOrderAgainst := c.outcome == some .conviction || c.outcome == some .orderAgainstDefendant
+  let convictedOrRelatedOrder := convictedOrOrderAgainst || c.outcome == some .orderInRelationToDefendant
+  let dismissed := c.outcome == some .dismissal
+  let sharedDisbursement := c.joinedInCommittingSameOffence && c.eachAdjudgedOnConvictionToPayAggrievedPerson
+  let adjudgedDefaultTerm := c.fineOrSumAdjudgedPayableByDefendant == some true && c.imprisonmentTermInDefaultImposed
+  match condition with
+  | .adjudicate => c.heardProsecutorDefendantAndWitnesses && c.consideredMatter
+  | .minute => convictedOrRelatedOrder
+  | .certifiedConvictionOrOrder => convictedOrRelatedOrder && c.convictionOrOrderRequested
+  | .committalWarrant => convictedOrOrderAgainst
+  | .admitCertifiedForm21 => c.courtClerkSignedForm21 && c.sameClerkCertifiedCopy
+  | .disbursementCap => sharedDisbursement
+  | .disbursementResidue => sharedDisbursement && c.residueRemains
+  | .dismissalOrder => dismissed && c.defendantRequestedDismissalOrder
+  | .deliverDismissalCopy => c.courtDrewUpDismissalOrderUnder808One
+  | .dismissalBar => c.dismissalOrderCopyCertifiedUnder808One &&
+      c.laterProceedingAgainstSameDefendantForSameCause
+  | .defendantCosts => convictedOrOrderAgainst && c.courtConsidersCostsReasonableAndConsistentWith840
+  | .informantCosts => dismissed && c.courtConsidersCostsReasonableAndConsistentWith840
+  | .recordCosts => c.courtMadeCostsOrderUnder809One
+  | .defaultTerm => adjudgedDefaultTerm && c.defendantDefaultedOnAdjudgedPaymentIncludingApplicableCosts
+  | .costsDeeming => adjudgedDefaultTerm && c.costsAwardedAgainst == some .defendant
+  | .costsOnlyDefault =>
+      c.fineOrSumAdjudgedPayableByDefendant == some false && c.costsAwardedAgainst.isSome && c.costsPayerDefaulted
+
 /-- One hand-encoded rule. `provision` is the designation of
     the provision encoded (for example `"25(3)"`); `sectionLabel` is
     its section label in the structural layer (for example
@@ -9688,6 +9758,7 @@ structure Rule where
   recordedEvidenceCond : Option RecordedEvidenceCond := none
   remoteAccusedCond : Option RemoteAccusedCond := none
   remoteProceedingCond : Option RemoteProceedingCond := none
+  summaryAdjudicationCond : Option SummaryAdjudicationCond := none
   commissionEvidenceCond : Option CommissionEvidenceCond := none
   ccBhtCond : Option CcBhtCond := none
   /-- Alternative sets of jointly required facts for Division IV applicability. -/
