@@ -4408,7 +4408,7 @@
       "landedOn": null,
       "notes": "32 rules: 23 operative rules for all 10 live sections and 9 definition/scope records, including eight s. 2 terms; both repeal markers are retained as source metadata. One external notwithstanding edge, 0 internal edges, 19 prose conditions marked Design Plan v2 debt, 6 golden cases and 6 kernel golden assertions. No formulas; comparators, boundary and properties are not-applicable. Accounting reports 0 unaccounted items. Definition closure: Attorney General, count, organization, person, indictment, prosecutor, clerk of the court and counsel are encoded in this slice; the s. 626(1) qualification rule is also encoded. Named gaps include incorporated provincial jury-qualification/summons laws; the ordinary procedural terms and case-specific standards listed in verifications/cc-jury-qualifications-empanelling/definition-closure.md; the Canada Elections Act and Director of Public Prosecutions Act references; and case-law application. Independent blind second reading, same-family OpenAI Codex GPT-6 Luna: 20 finding groups applied, 0 sustained, 0 not sustained; final reread found no remaining field defects. Golden cases were recorded after the first draft and before the final correction cycle; this timing deviation is disclosed in the verification packet. Child brief returned HTTP 404; inherited parent hash per Steward's #1510 ruling. Statement hash: stmt-fac3c78f, from claim issue #1545.",
       "scope": "Part XX: ss. 626 to 635, including 626.1 and 631.1 and the 628 and 634 repeal markers. Split from cc-jury-trials per Steward's decision on claim issue #1510.",
-      "status": "done",
+      "status": "in-review",
       "title": "Jury qualifications and empanelling",
       "updated": "2026-12-17",
       "verifications": [
@@ -4427,6 +4427,26 @@
             "Operation of provincial jury-selection laws",
             "Constitutional or case-law questions",
             "Statutory changes after the pinned source date"
+          ],
+          "statementHash": "stmt-fac3c78f",
+          "clearsJudgementQueue": false
+        },
+        {
+          "layer": "second-reading",
+          "who": "independent federal Criminal Code rules-block reviewer; OpenAI Codex GPT-6 Luna",
+          "agentRole": "independent lawyer-agent second reading",
+          "modelFamilyAndVersion": "OpenAI Codex GPT-6 Luna",
+          "sameFamilyAsDrafter": null,
+          "date": "2026-12-17",
+          "sourceVersion": "Justice Canada laws-lois-xml commit 855cdfc65207a6906c414e09a77d7f93267c5356; Criminal Code C-46, EN/FR, point-in-time 2026-07-18, XML current-date 2026-07-21",
+          "scope": "32 of 32 rules and 256 of 256 fields judged against packet EN/FR text; all 32 records covered.",
+          "found": "4 wrong statement fields: CC-2-AG (s. 2.3(1) Attorney General alternative compressed), CC-631-2 (causative placement/shaking duty changed to personal performance), CC-631-5 (13/14-juror endpoint omits the s. 631(2.2) order gate), and CC-631-6-a (omits broadcast/transmission scope). 4 contestable fields: CC-631.1 actor (not named), CC-635-1 actor and statement (passive caller and sequencing), and CC-635-2 defLinks (potentially surplus person link). No rule was edited. Fresh isolated second reading disagreed on CC-2-AG and CC-631-2, CC-631-5, CC-631-6-a, and identified CC-626-1.statement as contestable; all eight disagreements and quoted bases are in the raw artifact.",
+          "artifact": "verifications/cc-jury-qualifications-empanelling/openai-codex-2026-12-17.json; packet: verifications/cc-jury-qualifications-empanelling/packet-2026-12-17.json; summary: verifications/cc-jury-qualifications-empanelling/openai-codex-2026-12-17.md",
+          "notChecked": [
+            "case law",
+            "guidance divergence",
+            "provisions outside the closure",
+            "versions after the pinned date"
           ],
           "statementHash": "stmt-fac3c78f",
           "clearsJudgementQueue": false
