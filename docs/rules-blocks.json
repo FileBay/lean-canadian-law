@@ -4340,20 +4340,47 @@
     },
     {
       "act": "Criminal Code (C-46)",
-      "claimIssue": null,
-      "claimedOn": null,
-      "holder": null,
+      "claimIssue": 1553,
+      "claimedOn": "2026-12-17",
+      "holder": "richardsondx",
       "id": "cc-jury-pleas",
       "landedOn": null,
-      "notes": "Split from cc-jury-trials per Steward's decision on claim issue #1510. This partition retains #1510 and predecessor #975.",
+      "notes": "38 rules across all five operative §§606–610 and the §606(5) repeal metadata. Seven scoped edges, 44 definition links and 68 recorded prose conditions. The sealed author cases and independent Steward reread cover plea eligibility and acceptance, notice and savings, the former-plea rules and separate indictment bars. One five-year eligibility literal and zero formulas. The dependency record covers the three incorporated instruments and historical sources. The first read tracked five finding groups, with corrected scope, edge wording, link and sufficiency records independently reread. Retains #1510 and #975. Statement hash: stmt-0592509f from claim #1553.",
       "scope": "Part XX: ss. 606 to 610. Split from cc-jury-trials per Steward's decision on claim issue #1510.",
-      "status": "unclaimed",
+      "status": "done",
       "title": "Jury trial pleas",
       "updated": "2026-12-17",
-      "verifications": [],
+      "verifications": [
+        {
+          "layer": "second-reading",
+          "who": "Separate Steward legal field reviewer, OpenAI Codex GPT-6, same model family as drafter",
+          "date": "2026-12-17",
+          "sourceVersion": "Justice Canada laws-lois-xml 855cdfc65207a6906c414e09a77d7f93267c5356, paired Criminal Code C-46 EN/FR at 2026-07-18, XML current-date 2026-07-21",
+          "scope": "38 records and 266 field checks across exact bilingual §§606–610",
+          "found": "All 38 final rules and 266 fields pass after five corrective groups. Seven exact source edges, 44 definition links, 68 conditions and the five-year literal were verified.",
+          "notChecked": [
+            "Individual plea validity, procedural findings and judicial discretion",
+            "Competing interpretations of the reserved bilingual wording",
+            "External legal effects and historical case facts"
+          ],
+          "artifact": "verifications/cc-jury-pleas/steward-second-reading-final.md",
+          "artifactSha256": "85e72ea027845a1d88b9384fff50a6872dbad8943bc48bbad79ea6af03f7d5ad",
+          "statementHash": "stmt-0592509f",
+          "clearsJudgementQueue": false
+        }
+      ],
       "dependsOn": [
-        "pilot-cc"
-      ]
+        "pilot-cc",
+        "cc-appeals-supreme-court",
+        "cc-foundations-general",
+        "cc-murder-manslaughter",
+        "cc-defamatory-libel"
+      ],
+      "date": "2026-12-17",
+      "sourceVersion": "Justice Canada laws-lois-xml 855cdfc65207a6906c414e09a77d7f93267c5356, paired Criminal Code C-46 EN/FR at 2026-07-18, XML current-date 2026-07-21",
+      "comparators": "not-applicable",
+      "boundary": "not-applicable",
+      "properties": "not-applicable"
     },
     {
       "act": "Criminal Code (C-46)",
