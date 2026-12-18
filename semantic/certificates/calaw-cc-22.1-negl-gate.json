@@ -84,7 +84,7 @@
   "freshness_inputs": {
     "source_sha256": "eb25894ad816b7f5fd6a8bf2b9ffc8076824c01ac89f569ed9011733be830d7c",
     "interpretation_sha256": "12c694def22b3996b97860464aad6ec650f504ca22d8131e6803fa7755233811",
-    "declaration_fingerprint": "b2baa8bd3e4041efa385ccc73c705f3b51f32c2914352eb613573780bfa15aaa",
+    "declaration_fingerprint": "3504569439959e30277bba25b0f278ae1f05f80f72c368d6516626136fe88e12",
     "toolchain": "leanprover/lean4:v4.23.0",
     "binding_sha256": "0a39fcc3764bd5ecd9a58120c76c655a13c122530c19bb615d68fc24de37d9a2"
   },
@@ -151,5 +151,5 @@
     "dependencies": [],
     "expected_scope": "Criminal Code s. 22.1 (CC-22.1-NEGL). English representative and standard of care findings. The French formulation of participation remains unresolved. Test: offenceRequiresProofOfNegligence & representativePartyWithinAuthority & seniorOfficerMarkedlyDepartsStandardOfCare."
   },
-  "envelope_id": "50d8a46c9a21ddb68de4f9a9bcf78452b12957e83c5c480c446f843be5405cfc"
+  "envelope_id": "551688f1aa56b33054b59505a6876c4b1e65a378aa9cf73ccb305f5e7a9e326e"
 }

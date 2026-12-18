@@ -84,7 +84,7 @@
   "freshness_inputs": {
     "source_sha256": "a0630c176403130802065afb01e80f59c2d21734b03ceeffcbd800b33fcf417c",
     "interpretation_sha256": "bf7a49a18205a52cbac26a9404c52ca7745c91bda40567c020bed0a6dad669ee",
-    "declaration_fingerprint": "b2baa8bd3e4041efa385ccc73c705f3b51f32c2914352eb613573780bfa15aaa",
+    "declaration_fingerprint": "3504569439959e30277bba25b0f278ae1f05f80f72c368d6516626136fe88e12",
     "toolchain": "leanprover/lean4:v4.23.0",
     "binding_sha256": "864d266f4fbc8465e98957e34ac6d235c35faa01e06b74cc7c385564e659789a"
   },
@@ -150,5 +150,5 @@
     "dependencies": [],
     "expected_scope": "Criminal Code s. 14 (CC-14). Declared-finding interpretation of the prohibition before overrides. Test: consentToInflictedDeath & !maidCarveOut."
   },
-  "envelope_id": "2a8d5e0d4de3d5cc8cb3baff61cf3702bc4497a0759639bc9eac10c7e91097cb"
+  "envelope_id": "7721bbc7760a5f6def7682701d332b1eadfa02b0e31d7a8613bafa0a775d14cd"
 }

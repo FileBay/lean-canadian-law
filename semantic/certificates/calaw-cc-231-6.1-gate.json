@@ -84,7 +84,7 @@
   "freshness_inputs": {
     "source_sha256": "a7430fe2eec240e1fc50c69204e7e701d240856323234cc150f78077a0b7b9df",
     "interpretation_sha256": "5256452f7cba07fd04f871a399b6292f147031e62a881f1c696811d981aae7f7",
-    "declaration_fingerprint": "b2baa8bd3e4041efa385ccc73c705f3b51f32c2914352eb613573780bfa15aaa",
+    "declaration_fingerprint": "3504569439959e30277bba25b0f278ae1f05f80f72c368d6516626136fe88e12",
     "toolchain": "leanprover/lean4:v4.23.0",
     "binding_sha256": "612156d839e979c09da514fd51c448e98041efdb8a4b66627997c5747d582bb8"
   },
@@ -150,5 +150,5 @@
     "dependencies": [],
     "expected_scope": "Criminal Code 231(6.1) (CC-231-6.1). Typed condition before overrides. Test: isMurder&(deathCausedForBenefitDirectionOrAssociationWithCriminalOrg|whileCommittingOrAttemptingFederalIndictableOffence&committedForBenefitDirectionOrAssociationWithCriminalOrg)."
   },
-  "envelope_id": "c18c591def216313cf478f4a85fc7c1acff079986f24259ffe56ad62a9fb58c2"
+  "envelope_id": "b2ad875afaefb28580c6e1b15ef52c95dd7ecaa6e5cf3b7ec3797c69cc69d8f7"
 }

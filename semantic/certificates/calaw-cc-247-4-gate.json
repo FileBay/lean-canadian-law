@@ -84,7 +84,7 @@
   "freshness_inputs": {
     "source_sha256": "bb50a0ade04ac67d237051cabbc3b48cde4a6bee2eb6afe2af6347c37e1b33fd",
     "interpretation_sha256": "17fd11cc9609eee16ee08bfcc28120c77fa01dd7d5d0ddacc91a00dfebe8a12b",
-    "declaration_fingerprint": "b2baa8bd3e4041efa385ccc73c705f3b51f32c2914352eb613573780bfa15aaa",
+    "declaration_fingerprint": "3504569439959e30277bba25b0f278ae1f05f80f72c368d6516626136fe88e12",
     "toolchain": "leanprover/lean4:v4.23.0",
     "binding_sha256": "5604a630f7ed83165563f0c6912ca212fda0b882fe19e2da36d0d980a2f7bc6a"
   },
@@ -154,5 +154,5 @@
     "dependencies": [],
     "expected_scope": "Criminal Code 247(4) (CC-247-4). Typed condition before overrides. Test: intendsToCauseDeathOrBodilyHarmByTrap&(setsOrPlacesLikelyHarmfulTrap|occupiesOrPossessesPlace&knowinglyPermitsLikelyHarmfulTrapToRemain)&placeKeptForAnotherIndictableOffence&trapCausesBodilyHarm."
   },
-  "envelope_id": "7e19d3853274a103a91faa09592519fea9f098b526c8cda01dad9bc3f5413eca"
+  "envelope_id": "c484cdd622769dfe7b0767a7f5396532e84d04fa41af17750fd20731ae81d200"
 }

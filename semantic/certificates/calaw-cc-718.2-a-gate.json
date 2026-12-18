@@ -84,7 +84,7 @@
   "freshness_inputs": {
     "source_sha256": "a62451615b2f4e620e9e1972a51b394df574ff72061d7b8b87d3e83cb9ab8ee5",
     "interpretation_sha256": "764036b908b1d82c189ccf5b1328491058ff2bb3c0a284d3e907d98eb34d3f40",
-    "declaration_fingerprint": "b2baa8bd3e4041efa385ccc73c705f3b51f32c2914352eb613573780bfa15aaa",
+    "declaration_fingerprint": "3504569439959e30277bba25b0f278ae1f05f80f72c368d6516626136fe88e12",
     "toolchain": "leanprover/lean4:v4.23.0",
     "binding_sha256": "7ef6d53f80c413b3b3ccf74d19a873aeca3744ff803fc4c343ffed66bd8f41e5"
   },
@@ -149,5 +149,5 @@
     "dependencies": [],
     "expected_scope": "Criminal Code 718.2(a) (CC-718.2-A). Declared findings for duty before overrides. Test: sentencing&(relevantAggravation|relevantMitigation)."
   },
-  "envelope_id": "9562b4962605b6cd4f30cc408f923c97f0b1827aedfe24de8d76255d4172b35f"
+  "envelope_id": "9100fcc9d6ec2a3b9aab030caf9d298efce9e11a68fafb1b02570a92946fbdc1"
 }

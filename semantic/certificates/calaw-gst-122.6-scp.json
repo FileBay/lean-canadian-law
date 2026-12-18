@@ -85,7 +85,7 @@
   "freshness_inputs": {
     "source_sha256": "2a94a31fc395abc21f082579cf9182c6d90b8c213bce139f1702db902bbb27bd",
     "interpretation_sha256": "e63180c34fae388f7a49b5aa8b5b5e954d0c28ad8f88b57c6d18d54889aa037b",
-    "declaration_fingerprint": "b2baa8bd3e4041efa385ccc73c705f3b51f32c2914352eb613573780bfa15aaa",
+    "declaration_fingerprint": "3504569439959e30277bba25b0f278ae1f05f80f72c368d6516626136fe88e12",
     "toolchain": "leanprover/lean4:v4.23.0",
     "binding_sha256": "44ed5222ac7ba7d6b1748c1188dd6cf91fc02173e7c1e46a512fa662767a68c3"
   },
@@ -170,5 +170,5 @@
     "dependencies": [],
     "expected_scope": "The section 122.6 definition of shared-custody parent over supplied findings, with the 40% test applied to both parents. The presumption, the approximately equal basis and the care findings are outside the proof."
   },
-  "envelope_id": "6ff5dbd82582dbd24c9f19de9118d74c400839c4455ffa39832ab5dcfd818cd5"
+  "envelope_id": "f4911728fb1a88f73e04df04cc403476bfbb3652c151f83f6cc7cb277eb85f73"
 }

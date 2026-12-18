@@ -2,7 +2,7 @@
   "schema": "calaw-semantic-coverage/2",
   "snapshot": "855cdfc65207a6906c414e09a77d7f93267c5356",
   "totals": {
-    "encoded": 9205,
+    "encoded": 9406,
     "verified": 2828,
     "bindings": 2830
   },
@@ -30,7 +30,7 @@
       "verified": 0
     },
     "Criminal Code (C-46)": {
-      "encoded": 2899,
+      "encoded": 3100,
       "verified": 2683
     },
     "Employment Insurance Act (E-5.6)": {
@@ -321,6 +321,18 @@
     },
     {
       "act": "Criminal Code (C-46)",
+      "block": "cc-jury-libellous-pleas-organization-records",
+      "encoded": 25,
+      "verified": 0
+    },
+    {
+      "act": "Criminal Code (C-46)",
+      "block": "cc-jury-pleas",
+      "encoded": 38,
+      "verified": 0
+    },
+    {
+      "act": "Criminal Code (C-46)",
       "block": "cc-jury-qualifications-empanelling",
       "encoded": 32,
       "verified": 0
@@ -329,6 +341,12 @@
       "act": "Criminal Code (C-46)",
       "block": "cc-jury-venue-amendment-records",
       "encoded": 47,
+      "verified": 0
+    },
+    {
+      "act": "Criminal Code (C-46)",
+      "block": "cc-jury-verdicts",
+      "encoded": 18,
       "verified": 0
     },
     {
@@ -456,6 +474,12 @@
       "block": "cc-murder-manslaughter",
       "encoded": 39,
       "verified": 39
+    },
+    {
+      "act": "Criminal Code (C-46)",
+      "block": "cc-parole-ineligibility-orders",
+      "encoded": 27,
+      "verified": 0
     },
     {
       "act": "Criminal Code (C-46)",
@@ -615,6 +639,18 @@
     },
     {
       "act": "Criminal Code (C-46)",
+      "block": "cc-summary-appeal-initiation-release",
+      "encoded": 34,
+      "verified": 0
+    },
+    {
+      "act": "Criminal Code (C-46)",
+      "block": "cc-summary-conviction-adjudication",
+      "encoded": 17,
+      "verified": 0
+    },
+    {
+      "act": "Criminal Code (C-46)",
       "block": "cc-summary-conviction-commencement",
       "encoded": 25,
       "verified": 25
@@ -629,6 +665,12 @@
       "act": "Criminal Code (C-46)",
       "block": "cc-summary-conviction-trials",
       "encoded": 35,
+      "verified": 0
+    },
+    {
+      "act": "Criminal Code (C-46)",
+      "block": "cc-summary-peace-bond-general",
+      "encoded": 42,
       "verified": 0
     },
     {

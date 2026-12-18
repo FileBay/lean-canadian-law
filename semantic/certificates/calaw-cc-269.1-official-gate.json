@@ -84,7 +84,7 @@
   "freshness_inputs": {
     "source_sha256": "43324b1091f9b13ec72f5b7cac0ebd9d4e328ddbe40f990149d6849e1aeff098",
     "interpretation_sha256": "82725cca68cca04e1649be43b8d7ff447608b5fe6bd526e0887348541c840234",
-    "declaration_fingerprint": "b2baa8bd3e4041efa385ccc73c705f3b51f32c2914352eb613573780bfa15aaa",
+    "declaration_fingerprint": "3504569439959e30277bba25b0f278ae1f05f80f72c368d6516626136fe88e12",
     "toolchain": "leanprover/lean4:v4.23.0",
     "binding_sha256": "2f2f35616607c966affc3d77cf954d2c5741eef3babd50b7f674de0145cb7c51"
   },
@@ -151,5 +151,5 @@
     "dependencies": [],
     "expected_scope": "Criminal Code 269.1(2) (CC-269.1-OFFICIAL). Declared findings for definition before overrides. Test: (peaceOfficer|publicOfficer|otherListedOfficial)."
   },
-  "envelope_id": "d95d06180b15b9b457c194cbf7febf867e03045c6b887870e3bf33cf083f87fc"
+  "envelope_id": "7feb9d19d7815cd83839f79f3736f2d3d551afa6aede276dca4d5f40f5b2a2bb"
 }
