@@ -9618,8 +9618,14 @@ inductive AssaultSubmissionReason where
   deriving DecidableEq, Repr
 
 /-- Established findings for one accused and complainant under s. 265.
-    Consent is unknown until a finding is supplied. A submission reason records
-    a causal finding, including the statutory scope of force or threatened force. -/
+    Consent is unknown until a legal finding is supplied, including any effect of
+    subsection (3). A submission reason records a causal finding within the
+    statutory scope of force or threatened force. For paragraph (1)(b), ability,
+    purpose and belief all relate to the same attempted or threatened conduct.
+    For paragraph (1)(c), the qualifying conduct and open wearing or carrying
+    must coincide. The conduct finding is assessed under the bilingual provision.
+    The last field records that the evidence would constitute a legally available
+    defence if the jury believed it. -/
 structure AssaultCase where
   intentionalApplicationOfForce : Bool := false
   otherPersonConsented : Option Bool := none

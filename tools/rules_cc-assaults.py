@@ -618,6 +618,8 @@ def check_expr(e, rid, failures):
 
 
 # Lift #1578 covers the local s. 265 gates. Other conditions remain prose.
+# Drafter: OpenAI Codex (GPT-6), OpenAI family.
+# Reader: separate OpenAI Codex (GPT-6), bilingual same-family second reading.
 ASSAULT_GATES = {
     "CC-265-1": "assault",
     "CC-265-3": "submissionWithoutConsent",
