@@ -6195,6 +6195,22 @@
             "Criminal Code Part XXVIII Forms 10.1, 17, 18, 25, 29.1, and 38",
             "provisions outside ss. 704-708.1"
           ]
+        },
+        {
+          "layer": "second-reading",
+          "who": "independent cross-family lawyer agent: OpenAI Codex GPT-6 Luna",
+          "date": "2026-12-18",
+          "sourceVersion": "Justice Canada laws-lois-xml snapshot 855cdfc65207a6906c414e09a77d7f93267c5356; C-46 EN/FR both lims:pit-date 2026-07-18 (expected 2026-10-29 per prior verification); source-version mismatch, substantive review withheld",
+          "scope": "Source-version preflight and mechanical layers only; 0 of 25 rules and 0 of 200 fields substantively judged",
+          "found": "No substantive field findings. Review refused because the pinned EN/FR XML pit-date (2026-07-18) does not match the 2026-10-29 source version recorded by the prior verification. Rule generator, golden, counts, accounting, and applicable comparator checks pass.",
+          "artifact": "verifications/cc-attendance-process-b/openai-codex-gpt-6-luna-2026-12-18.json",
+          "notChecked": [
+            "French version",
+            "case law",
+            "guidance divergence",
+            "provisions outside the closure",
+            "versions after the pinned date"
+          ]
         }
       ],
       "dependsOn": [
