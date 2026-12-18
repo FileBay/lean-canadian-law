@@ -84,7 +84,7 @@
   "freshness_inputs": {
     "source_sha256": "93e2fc7074469e1ed672b00704719bdb63b19aa22985a4c1a61a626d94ba590c",
     "interpretation_sha256": "86fd13f808d7337432583d79294114de01f6a8021f4330332d76589e9bea43ec",
-    "declaration_fingerprint": "f7c1db9c8d0f6306ee43fa7e24082f66e5df2e60ff1c6efe286338e0ab0591b4",
+    "declaration_fingerprint": "1335b600bcdcabec9206b47987cfc32315dc8d36f75d211dda6fa4943fad3bb0",
     "toolchain": "leanprover/lean4:v4.23.0",
     "binding_sha256": "13ff31056126ca897c9264e1ebaa2ba57d75191c68718641e286b2df7a26c315"
   },
@@ -148,5 +148,5 @@
     "dependencies": [],
     "expected_scope": "Criminal Code 279(2) (CC-279-2). Typed condition before overrides. Test: confinesImprisonsOrForciblySeizesAnotherPerson&!actsWithLawfulAuthority."
   },
-  "envelope_id": "81ff4e77ae2c23f138f7b148e947d22ecb2129ee2986d388c7f75369fac13182"
+  "envelope_id": "15b97dab1182053d60ed96b8a7a7de9b9dea5d04a950adf6cbfb3322492bdd2c"
 }

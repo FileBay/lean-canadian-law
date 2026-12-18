@@ -84,7 +84,7 @@
   "freshness_inputs": {
     "source_sha256": "e7ca967fed363a4f79d69be70109e7c3a1ec1dfeb00348ea9f0df2a1c897a523",
     "interpretation_sha256": "513974627364a1a2cf99049b8ca4bb8b2db33fc4399c213b49313397ac72715b",
-    "declaration_fingerprint": "f7c1db9c8d0f6306ee43fa7e24082f66e5df2e60ff1c6efe286338e0ab0591b4",
+    "declaration_fingerprint": "1335b600bcdcabec9206b47987cfc32315dc8d36f75d211dda6fa4943fad3bb0",
     "toolchain": "leanprover/lean4:v4.23.0",
     "binding_sha256": "63bb5e18733b2dbc0f0f007c1bd8fa4f1ed5b506fe0dfcf73359af133f068c56"
   },
@@ -148,5 +148,5 @@
     "dependencies": [],
     "expected_scope": "Criminal Code 25.1(1) (CC-25.1-1-PO). Declared findings for definition before overrides. Test: (peaceOfficer|publicOfficerWithFederalPeacePowers)."
   },
-  "envelope_id": "2408e04977e28a6d1868bad901ac6b5bff983c0ec57a734a3179dd8f006ef35a"
+  "envelope_id": "8692d8a8f767a6d01fe2c2ac29ef164578dff69198aec5d6d2cbb323275559db"
 }

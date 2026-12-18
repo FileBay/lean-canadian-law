@@ -84,7 +84,7 @@
   "freshness_inputs": {
     "source_sha256": "baa2e3758dba9783b39a92ee1f67103ad379e125d366cefc304b017d3400fdcb",
     "interpretation_sha256": "a57329431d7eb3ce763c16496715a00677b7c463c2c3ab9ca58f6493b2a70f04",
-    "declaration_fingerprint": "f7c1db9c8d0f6306ee43fa7e24082f66e5df2e60ff1c6efe286338e0ab0591b4",
+    "declaration_fingerprint": "1335b600bcdcabec9206b47987cfc32315dc8d36f75d211dda6fa4943fad3bb0",
     "toolchain": "leanprover/lean4:v4.23.0",
     "binding_sha256": "809529d170291045b714235df6d8af98c40652b6ae5b28cf19cb9f871059adb9"
   },
@@ -152,5 +152,5 @@
     "dependencies": [],
     "expected_scope": "Criminal Code 285 (CC-285). Typed condition before overrides. Test: (chargedUnderS280|chargedUnderS281|chargedUnderS282|chargedUnderS283)&(courtSatisfiedNecessaryToProtectYoungPersonFromImminentHarm|accusedEscapingFromDangerOfImminentHarm)."
   },
-  "envelope_id": "4964a425f2356b95abb1d10e93f95e82fc3ca8cc0f71ed96488f2a104505e6a2"
+  "envelope_id": "dd8e42015a23fcc9b2e8af94adac845cd60049d8e62018fa3c3a08bf6147b3f1"
 }

@@ -84,7 +84,7 @@
   "freshness_inputs": {
     "source_sha256": "7dad85b9a650f53720111c7470b212107034177ad68a26fa78ba07d6f103323a",
     "interpretation_sha256": "6fbf6a1246275c8c1db983ba67cd25db8e71e0eecd8bb6af59aadf8d97454e42",
-    "declaration_fingerprint": "f7c1db9c8d0f6306ee43fa7e24082f66e5df2e60ff1c6efe286338e0ab0591b4",
+    "declaration_fingerprint": "1335b600bcdcabec9206b47987cfc32315dc8d36f75d211dda6fa4943fad3bb0",
     "toolchain": "leanprover/lean4:v4.23.0",
     "binding_sha256": "aefa36b263ec0615f90ed856ba1b56e61df592381a7c251c61badfe3a62a9bcc"
   },
@@ -152,5 +152,5 @@
     "dependencies": [],
     "expected_scope": "Criminal Code s. 2 (CC-2-IND). Declared-finding interpretation of the definition before overrides. Test: information | countInInformation | pleading | record."
   },
-  "envelope_id": "6ce48571942ef0bc5c576bd489cfb5b19fcf2b7d15b7ab69e95f7f6d7fa47ac1"
+  "envelope_id": "88f57740f15db9447c0aaa4102f2baafcfb6cba30a4cf839ffb324e52fc664e1"
 }

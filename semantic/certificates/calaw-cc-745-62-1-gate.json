@@ -84,7 +84,7 @@
   "freshness_inputs": {
     "source_sha256": "1b10f4f03492a973eeda1f9837fb4997b00c76cd717377c3e2c712c7d546c392",
     "interpretation_sha256": "ba182d3455c6d89d18a68f780db021e5e3646258d9ce6a4601a2266417828319",
-    "declaration_fingerprint": "f7c1db9c8d0f6306ee43fa7e24082f66e5df2e60ff1c6efe286338e0ab0591b4",
+    "declaration_fingerprint": "1335b600bcdcabec9206b47987cfc32315dc8d36f75d211dda6fa4943fad3bb0",
     "toolchain": "leanprover/lean4:v4.23.0",
     "binding_sha256": "730ed07bb24d7dd2c7e5ceaae5c5c380e831b64285606530907070c31866d5fc"
   },
@@ -154,5 +154,5 @@
     "dependencies": [],
     "expected_scope": "Criminal Code 745.62(1) (CC-745-62-1). Declared findings for permission before overrides. Test: (applicant|attorneyGeneral)&determinationOrDecisionUnder745_61&(questionOfLaw|questionOfFact|mixedQuestion)."
   },
-  "envelope_id": "2a9589003ac4d79126e8916f29320af55901a5bae2fe7dd1dd0815b81ae2ade3"
+  "envelope_id": "d47a2633f1944acc76913e8d3f27dd79b79f985600e87c7be1d63e9347b8561d"
 }

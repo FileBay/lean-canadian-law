@@ -84,7 +84,7 @@
   "freshness_inputs": {
     "source_sha256": "6fababcd7e50a1e1280ddd6bdb5ce1493d07b8f41a128fcdbf13027b9f27c250",
     "interpretation_sha256": "b905ba56eb63c851a7a00cf2179ba48773fc03da14c705e5b10dc72dd2c2b6c7",
-    "declaration_fingerprint": "f7c1db9c8d0f6306ee43fa7e24082f66e5df2e60ff1c6efe286338e0ab0591b4",
+    "declaration_fingerprint": "1335b600bcdcabec9206b47987cfc32315dc8d36f75d211dda6fa4943fad3bb0",
     "toolchain": "leanprover/lean4:v4.23.0",
     "binding_sha256": "ea3023fb08af4e5a890006c7b5f548b5c214d2ff9d7315a9b06799a1967cf159"
   },
@@ -153,5 +153,5 @@
     "dependencies": [],
     "expected_scope": "Income Tax Act s. 122.7(1) (CWB-D-ANI). Admissible exclusions in the hypothetical income calculation, without computing an amount. Test: hypotheticalYearIncome & !listed56Inclusions & !section79Gain & !gain40_3_21 & !listed20Or60Deductions."
   },
-  "envelope_id": "fef0d08e2c9fd426bbfd899a74ec7d282efe9ffe195de3c2bf8fe9d1cf0e1576"
+  "envelope_id": "9b6ecbb8263a0f38b232050aa89af4ba27935deb60a412f05e6386f352bc1bfc"
 }

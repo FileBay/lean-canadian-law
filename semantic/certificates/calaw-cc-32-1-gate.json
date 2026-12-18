@@ -84,7 +84,7 @@
   "freshness_inputs": {
     "source_sha256": "dc46b65c0633140b78dce77c011de4e2ebf7d12c1fa7f330b4dc8312acfe2d83",
     "interpretation_sha256": "ab5a523ae4ea080e7dd4aed34b3df73e0d0c39f4a5570179989cfae71c3cd508",
-    "declaration_fingerprint": "f7c1db9c8d0f6306ee43fa7e24082f66e5df2e60ff1c6efe286338e0ab0591b4",
+    "declaration_fingerprint": "1335b600bcdcabec9206b47987cfc32315dc8d36f75d211dda6fa4943fad3bb0",
     "toolchain": "leanprover/lean4:v4.23.0",
     "binding_sha256": "5149548e544bd0b31384506e23139dfcd31d2662b4cf8ee912599e846a7033a1"
   },
@@ -151,5 +151,5 @@
     "dependencies": [],
     "expected_scope": "Criminal Code 32(1) (CC-32-1). Declared findings for permission before overrides. Test: peaceOfficer&goodFaithReasonableNecessityBelief&goodFaithReasonableNonExcessBelief."
   },
-  "envelope_id": "d9352baea4641f7f46036d30373544c32e77852c8a6fb9ac65071495e52ab2d6"
+  "envelope_id": "22fe58e4f47ff4d32d3ebef46cc6407abb88dc2118a5f1849519c3dffe3c14d3"
 }

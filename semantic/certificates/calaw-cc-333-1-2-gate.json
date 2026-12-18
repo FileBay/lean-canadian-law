@@ -84,7 +84,7 @@
   "freshness_inputs": {
     "source_sha256": "5e5f8cdd313d5f96f0b2bac5e7d1ce3f67277eca2e23af161deee27f4c7c8497",
     "interpretation_sha256": "99d00f5300639e5fe664d449a268237dc482c0c6841e8e6a96888ba8e937aadd",
-    "declaration_fingerprint": "f7c1db9c8d0f6306ee43fa7e24082f66e5df2e60ff1c6efe286338e0ab0591b4",
+    "declaration_fingerprint": "1335b600bcdcabec9206b47987cfc32315dc8d36f75d211dda6fa4943fad3bb0",
     "toolchain": "leanprover/lean4:v4.23.0",
     "binding_sha256": "20953af8d666f50a51b36a8d10337468a8dce34f8c73d5266f296a18f5d4d12c"
   },
@@ -152,5 +152,5 @@
     "dependencies": [],
     "expected_scope": "Criminal Code 333.1(2) (CC-333_1-2). Declared findings for definition before overrides. Test: thirdOrSubsequentInquiry&priorQualifyingConviction&(indictment|summary)."
   },
-  "envelope_id": "eac27a8cddc8d467f321928d95bcfef7924102d0a0acd4c7fa3ebe6a803e1bd2"
+  "envelope_id": "938d311c0394c2a7263efa4c79aaba7ed70f59ad066851f28c5e593f73b8796a"
 }

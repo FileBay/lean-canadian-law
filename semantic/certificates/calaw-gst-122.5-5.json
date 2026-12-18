@@ -85,7 +85,7 @@
   "freshness_inputs": {
     "source_sha256": "99acf2e5a82118ad099a16350443e56e5970d98bf1358570394e1c37fb9650da",
     "interpretation_sha256": "bf6330e4de340ccf6045f6bed4375b21ff9edf2d75c9412b0ce14e3cb12b230e",
-    "declaration_fingerprint": "f7c1db9c8d0f6306ee43fa7e24082f66e5df2e60ff1c6efe286338e0ab0591b4",
+    "declaration_fingerprint": "1335b600bcdcabec9206b47987cfc32315dc8d36f75d211dda6fa4943fad3bb0",
     "toolchain": "leanprover/lean4:v4.23.0",
     "binding_sha256": "c2caa1839e7326ca33c0fc62311e1196e66c3718450feefe2170cd15ee901cd4"
   },
@@ -161,5 +161,5 @@
     "dependencies": [],
     "expected_scope": "Subsection 122.5(5) over supplied findings: where both would be eligible, only the designated one is. A further theorem shows two qualified relations are never both eligible. The designation and the underlying findings are outside the proof."
   },
-  "envelope_id": "e24a0f58e2c82c3fcd42f2eb249310608312f2d232166a76fc2484a44c80a314"
+  "envelope_id": "129b54b25409c120ec8f5ddafe28878ab31dba9fac627aeee990e6fd45747739"
 }

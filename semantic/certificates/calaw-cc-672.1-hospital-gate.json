@@ -84,7 +84,7 @@
   "freshness_inputs": {
     "source_sha256": "46347b74227c527f4e54ef0ae9da0d3da58e6b7ff15e0433b236cab3c8ee8f00",
     "interpretation_sha256": "48e68acff163b2a52c15188526e25c9c908532584a6e8fcf64159ff9a278b848",
-    "declaration_fingerprint": "f7c1db9c8d0f6306ee43fa7e24082f66e5df2e60ff1c6efe286338e0ab0591b4",
+    "declaration_fingerprint": "1335b600bcdcabec9206b47987cfc32315dc8d36f75d211dda6fa4943fad3bb0",
     "toolchain": "leanprover/lean4:v4.23.0",
     "binding_sha256": "95e215bf8164cae4c4942ca7e52ca4f2425dad4115ac7184df963c9d359ebe7c"
   },
@@ -148,5 +148,5 @@
     "dependencies": [],
     "expected_scope": "Criminal Code 672.1(1) (CC-672.1-HOSPITAL). Declared findings for definition before overrides. Test: p1&p2."
   },
-  "envelope_id": "b74a78a855247284a24572acc4ccbd6a3fe6bfc20f652dd2a57539fef1e9777e"
+  "envelope_id": "b357d6aec647151aa6288c83380afef29df1b53faaaab2d376e596f31cd90f95"
 }

@@ -84,7 +84,7 @@
   "freshness_inputs": {
     "source_sha256": "57294ed53c1037a1052eac24316196ddfcdbd469d2187944e2fbfc622a813837",
     "interpretation_sha256": "a852d5da2cfbbb4d008248d1125d251416e219592bcb48b745cb4e0e35299091",
-    "declaration_fingerprint": "f7c1db9c8d0f6306ee43fa7e24082f66e5df2e60ff1c6efe286338e0ab0591b4",
+    "declaration_fingerprint": "1335b600bcdcabec9206b47987cfc32315dc8d36f75d211dda6fa4943fad3bb0",
     "toolchain": "leanprover/lean4:v4.23.0",
     "binding_sha256": "ef746780b713b4430ae54f05af3a53a7127dbfa899fbc1d9c41502fa706bd976"
   },
@@ -149,5 +149,5 @@
     "dependencies": [],
     "expected_scope": "Criminal Code 431.2(2) (CC-431.2-2-DESTRUCTION). Declared findings for prohibition before overrides. Test: p1&p2&p3."
   },
-  "envelope_id": "d2db76ce8d40ed330e50d6e5bc4144c9f39a1ad4b0dfa5f874967e089f1eecc6"
+  "envelope_id": "6d2b43b4863b9dca59b774536dd2832b48b34d7299f1e98cdc4993d2f05aff79"
 }

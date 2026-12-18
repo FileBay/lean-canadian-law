@@ -2,7 +2,7 @@
   "schema": "calaw-semantic-coverage/2",
   "snapshot": "855cdfc65207a6906c414e09a77d7f93267c5356",
   "totals": {
-    "encoded": 9528,
+    "encoded": 9649,
     "verified": 2850,
     "bindings": 2852
   },
@@ -30,7 +30,7 @@
       "verified": 0
     },
     "Criminal Code (C-46)": {
-      "encoded": 3222,
+      "encoded": 3343,
       "verified": 2683
     },
     "Employment Insurance Act (E-5.6)": {
@@ -495,6 +495,12 @@
     },
     {
       "act": "Criminal Code (C-46)",
+      "block": "cc-nunavut-court-of-justice",
+      "encoded": 36,
+      "verified": 0
+    },
+    {
+      "act": "Criminal Code (C-46)",
       "block": "cc-parole-ineligibility-orders",
       "encoded": 27,
       "verified": 0
@@ -522,6 +528,12 @@
       "block": "cc-parties-defences",
       "encoded": 22,
       "verified": 22
+    },
+    {
+      "act": "Criminal Code (C-46)",
+      "block": "cc-preliminary-inquiry-conclusion",
+      "encoded": 15,
+      "verified": 0
     },
     {
       "act": "Criminal Code (C-46)",
@@ -675,6 +687,12 @@
     },
     {
       "act": "Criminal Code (C-46)",
+      "block": "cc-summary-appeal-transcript",
+      "encoded": 24,
+      "verified": 0
+    },
+    {
+      "act": "Criminal Code (C-46)",
       "block": "cc-summary-conviction-adjudication",
       "encoded": 17,
       "verified": 0
@@ -701,6 +719,12 @@
       "act": "Criminal Code (C-46)",
       "block": "cc-summary-peace-bond-general",
       "encoded": 42,
+      "verified": 0
+    },
+    {
+      "act": "Criminal Code (C-46)",
+      "block": "cc-summary-recognizance-administration",
+      "encoded": 46,
       "verified": 0
     },
     {
