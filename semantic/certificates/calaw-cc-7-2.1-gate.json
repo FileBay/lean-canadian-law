@@ -84,7 +84,7 @@
   "freshness_inputs": {
     "source_sha256": "27acc2f03fd941e8d0e997aa0032761e2f7e75f3ae36a918b061e04971845d60",
     "interpretation_sha256": "c3bcc82117126373c59e98bede2dea1507ed81114b8c7de0e66acff646c5bcb2",
-    "declaration_fingerprint": "78df64bbf82d7d2a28beba67195461e2ac6bee9a30b7963cc2da8d2f3fce76d4",
+    "declaration_fingerprint": "60e8d48f77958c141db6898a493288de3758cc30cb2b9bfb3de1d8fe8d7af3db",
     "toolchain": "leanprover/lean4:v4.23.0",
     "binding_sha256": "ba9e5b537930177b1892d65c4e02ed71b8a89390a4bca7fc96ba80056cb8ff1b"
   },
@@ -156,5 +156,5 @@
     "dependencies": [],
     "expected_scope": "Criminal Code s. 7(2.1) (CC-7-2.1). Declared-finding interpretation of the definition before overrides. Test: foreignCoveredMaritimeConduct & (shelfNexus | canadianShip | citizen | statelessResident | laterPresent | citizenHarmedOrThreatened | compelCanada)."
   },
-  "envelope_id": "70e8f7f31287d5e84bac66001eb17cfe0738eea324c7cecb374d7b17844facda"
+  "envelope_id": "3f4830a36c06d157ab6d9fe35e5aa607471341bc1b6d29ef17bfd8cdc696e092"
 }

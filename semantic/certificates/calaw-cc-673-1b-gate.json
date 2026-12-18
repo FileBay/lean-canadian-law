@@ -84,7 +84,7 @@
   "freshness_inputs": {
     "source_sha256": "492e69bc5cb9823523426bc2055ef79c5f1f78e88f88257338774ed8143a95b5",
     "interpretation_sha256": "bbf119778597fa16d3d35f1a940b9045929f10e1493bb13a6e3965e7e8dc490f",
-    "declaration_fingerprint": "78df64bbf82d7d2a28beba67195461e2ac6bee9a30b7963cc2da8d2f3fce76d4",
+    "declaration_fingerprint": "60e8d48f77958c141db6898a493288de3758cc30cb2b9bfb3de1d8fe8d7af3db",
     "toolchain": "leanprover/lean4:v4.23.0",
     "binding_sha256": "4d3787649e47e4f9d49427bcf734b197442909d52e614bac6ab53e6489ddf777"
   },
@@ -149,5 +149,5 @@
     "dependencies": [],
     "expected_scope": "Criminal Code 673 (CC-673-1B). Declared findings for definition before overrides. Test: (information|charge)&subjectToIndictableTrial."
   },
-  "envelope_id": "c66cff28971f05b05095fa8910ba0d2849ca8c28a92211e925804e1a09a8ef78"
+  "envelope_id": "2a9226e59af6eb1281f0149a0fd94d732b7280f450138b91d8f87048afe4e69a"
 }

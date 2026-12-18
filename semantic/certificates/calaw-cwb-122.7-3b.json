@@ -85,7 +85,7 @@
   "freshness_inputs": {
     "source_sha256": "229247b49f8a8d3e46b8bd24e199bc5e27f52c273e95c135aebbb0324bff67b8",
     "interpretation_sha256": "3558b17f0d717f750e1f65fb42beea68ad90c7d37cb799d21bae5f35fafd360b",
-    "declaration_fingerprint": "78df64bbf82d7d2a28beba67195461e2ac6bee9a30b7963cc2da8d2f3fce76d4",
+    "declaration_fingerprint": "60e8d48f77958c141db6898a493288de3758cc30cb2b9bfb3de1d8fe8d7af3db",
     "toolchain": "leanprover/lean4:v4.23.0",
     "binding_sha256": "5cc5874cffe9dc643a32ba28255f1ca48b9192fa9fa4618d9d25d654d5cc5409"
   },
@@ -161,5 +161,5 @@
     "dependencies": [],
     "expected_scope": "Disability supplement arithmetic under D(b), using claimant working income and applicable household adjusted net income. Also verifies the literal branch predicate on supplied qualification facts."
   },
-  "envelope_id": "39aaaf61e377ca630123a721dc5b87bee2d8ee4d33179c14ac07d5505a493cc0"
+  "envelope_id": "d5dfde7a1160865006ac3f08098276e92677edba5e058130a824cf6b01fcb519"
 }

@@ -84,9 +84,9 @@
   "freshness_inputs": {
     "source_sha256": "de6ad2aa4d072b32fdc7f17f656d30124377c9797b797ed85a357db88d42f30a",
     "interpretation_sha256": "309c4333e984a670c3e612735474aa376a63f7577a95d3c52cc0ee0593d8723a",
-    "declaration_fingerprint": "78df64bbf82d7d2a28beba67195461e2ac6bee9a30b7963cc2da8d2f3fce76d4",
+    "declaration_fingerprint": "60e8d48f77958c141db6898a493288de3758cc30cb2b9bfb3de1d8fe8d7af3db",
     "toolchain": "leanprover/lean4:v4.23.0",
-    "binding_sha256": "26b5b19c38db474daec07734778a6788bec17dff51f82798d177dec87f5b8157"
+    "binding_sha256": "f25c1f952fdb84971e8066c3bd997d0884ac8412f33e1a83c59808a42e312676"
   },
   "proof": {
     "protocol": "semantica-leanproof/2",
@@ -128,7 +128,7 @@
         "language": "fr"
       }
     ],
-    "interpretation_bundle_id": "interp-cc-683-3-costs-gate-v1",
+    "interpretation_bundle_id": "interp-cc-683-3-costs-gate-v3",
     "reference_representation": {
       "binder": "x : CaLaw.Semantics.CcAppealsIndictableProcedureMeaning.CC_683_3_COSTS.Findings",
       "proposition": "CaLaw.Semantics.CcAppealsIndictableProcedureMeaning.CC_683_3_COSTS.reference x",
@@ -136,7 +136,8 @@
       "relation": "iff"
     },
     "variable_mapping": {
-      "p1": "x.p1 = true"
+      "p1": "x.p1 = true",
+      "p2": "x.p2 = true"
     },
     "domain": {},
     "assumptions": [],
@@ -145,7 +146,7 @@
     "native_theorem": "CaLaw.Semantics.CcAppealsIndictableProcedureMeaning.CC_683_3_COSTS.correct",
     "route": "C",
     "dependencies": [],
-    "expected_scope": "Criminal Code 683(3) (CC-683-3-COSTS). Declared findings for prohibition before overrides. Test: p1."
+    "expected_scope": "Criminal Code 683(3) (CC-683-3-COSTS). Declared proceeding and statutory costs-override findings. Test: p1&p2."
   },
-  "envelope_id": "cb9539d0e9cc1ca3083bef470ce0ee79a2adfc057f6456a21b139ec4c2de085f"
+  "envelope_id": "a7d49f030b108f9d9b95cdf4857442d11170ae63030343787fafe468bf8f9514"
 }
