@@ -84,7 +84,7 @@
   "freshness_inputs": {
     "source_sha256": "7dad85b9a650f53720111c7470b212107034177ad68a26fa78ba07d6f103323a",
     "interpretation_sha256": "f1b10cac155e5b5f94e5dab89d910d0ea6869942c7af06c177f2044e373d0f8e",
-    "declaration_fingerprint": "8ac5f618cc412d84ff798d5f5a484d947c0ff481563260d74ad5b5f4927b291b",
+    "declaration_fingerprint": "cc269340f43e3e260b0e99afe44c1d7c3c609350781fc0b4456e494f6acbe1d0",
     "toolchain": "leanprover/lean4:v4.23.0",
     "binding_sha256": "df236f160362548914d438cf75d4efd11475f409649930392e2979c2ec976d79"
   },
@@ -148,5 +148,5 @@
     "dependencies": [],
     "expected_scope": "Criminal Code 2 (CC-2-MENTAL-DISORDER). Declared findings for definition before overrides. Test: diseaseOfMind&codeContext."
   },
-  "envelope_id": "b2372c9252141c0acbcfa24c6b1ad0281314a6811c0f46f69c42f45bd7c0264f"
+  "envelope_id": "d0bc167cc0e5dd64860ea9141ae36ab173c179247e8f2d56db0348d5c8b1f307"
 }
