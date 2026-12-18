@@ -84,7 +84,7 @@
   "freshness_inputs": {
     "source_sha256": "6049297c8694b8d11ebe00cb4219eecc6f0d969688ad4081d0601943cce7743d",
     "interpretation_sha256": "5207531239f11dc6b88dacf4db320b1c1cb4bebecab02968ff1fa449fc672b40",
-    "declaration_fingerprint": "34d6ae81d70be84694872c53fe75c5135e3fce315987bdfbc6ce9d690b2a6f8c",
+    "declaration_fingerprint": "797b241341cae9af5d946658ffa4fafd9165ffcdc9731363f9936b5c4ca15c67",
     "toolchain": "leanprover/lean4:v4.23.0",
     "binding_sha256": "19655df2d89d8e5955913d2e7476d2dbd7eadc71fbf3483b8ac5d1abe2c4f825"
   },
@@ -150,5 +150,5 @@
     "dependencies": [],
     "expected_scope": "Criminal Code 279.1(1) (CC-279.1-1). Typed condition before overrides. Test: confinesImprisonsForciblySeizesOrDetainsAnotherPerson&(threatensDeathOrBodilyHarmToHostage|threatensContinuedConfinementImprisonmentOrDetentionOfHostage)&intentToInduceThirdPartyGroupStateOrIntlOrgActOrOmissionAsReleaseCondition."
   },
-  "envelope_id": "150ea2c501a45239632c6907c87829ceb48f667ab08135559193e4a7ce71356a"
+  "envelope_id": "16c09324fcb159225276e9c2e6a29b210e0d5e9ecc69c9bfa9eeeb3c14f4cce3"
 }

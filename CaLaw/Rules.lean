@@ -2492,6 +2492,18 @@ structure ContributionCase where
   agreementUnderSubsection4_3InForce : Bool := false
   employmentInParagraph6_2_aIndustries : Bool := false
   termsProvideForCashRemuneration : Bool := false
+  employmentOfACasualNature : Bool := false
+  otherwiseThanForEmployersTradeOrBusiness : Bool := false
+  employmentBySpouseOrCommonLawPartner : Bool := false
+  remunerationDeductibleUnderIncomeTaxAct : Bool := false
+  memberOfReligiousOrderWithVowOfPerpetualPoverty : Bool := false
+  remunerationPaidDirectlyOrByMemberToTheOrder : Bool := false
+  noCashRemunerationPaid : Bool := false
+  employedPersonIsChildOfEmployer : Bool := false
+  employedPersonIsMaintainedByEmployer : Bool := false
+  employmentInCanadaByEmployerEmployingPersonsInCanada : Bool := false
+  employerExemptUnderReciprocalAgreement : Bool := false
+  earningsNotIncludedInIncomeUnderIncomeTaxAct : Bool := false
   residentInCanadaForItaDuringYear : Bool := false
   hasContributorySelfEmployedEarnings : Bool := false
   sectExistedInCanadaOn1966Jan1 : Bool := false
@@ -2533,6 +2545,46 @@ inductive ContributionFact where
   /-- s. 6(2)(a), the working-day limb: the employment is on
       terms providing for payment of cash remuneration. -/
   | termsProvideForCashRemuneration
+  /-- s. 6(2)(b): the employment is of a casual nature. -/
+  | employmentOfACasualNature
+  /-- s. 6(2)(b): the employment is otherwise than for the
+      purpose of the employer's trade or business. -/
+  | otherwiseThanForEmployersTradeOrBusiness
+  /-- s. 6(2)(d): the person is employed by their spouse or
+      common-law partner. -/
+  | employmentBySpouseOrCommonLawPartner
+  /-- s. 6(2)(d), the "unless" limb: the remuneration paid to
+      the person may be deducted under the Income Tax Act in
+      computing the income of the spouse or common-law partner.
+      Excepted employment under (d) is that employment when this
+      fact does not hold. -/
+  | remunerationDeductibleUnderIncomeTaxAct
+  /-- s. 6(2)(e): the person is a member of a religious order
+      who has taken a vow of perpetual poverty. -/
+  | memberOfReligiousOrderWithVowOfPerpetualPoverty
+  /-- s. 6(2)(e): the member's remuneration is paid to the
+      order, either directly or by the member. -/
+  | remunerationPaidDirectlyOrByMemberToTheOrder
+  /-- s. 6(2)(f): no cash remuneration is paid for the
+      employment. This is not the s. 6(2)(a) dollar test. -/
+  | noCashRemunerationPaid
+  /-- s. 6(2)(f): the person employed is the child of the
+      employer. -/
+  | employedPersonIsChildOfEmployer
+  /-- s. 6(2)(f): the person employed is maintained by the
+      employer. -/
+  | employedPersonIsMaintainedByEmployer
+  /-- s. 6(2)(h): the employment is in Canada by an employer
+      who employs persons in Canada. -/
+  | employmentInCanadaByEmployerEmployingPersonsInCanada
+  /-- s. 6(2)(h): under a reciprocal agreement between Canada
+      and another country, the employer is exempt from liability
+      to make the contributions this Act imposes on an employer. -/
+  | employerExemptUnderReciprocalAgreement
+  /-- s. 6(2)(j.1): the earnings from the employment are not
+      included in computing income for purposes of the Income
+      Tax Act. -/
+  | earningsNotIncludedInIncomeUnderIncomeTaxAct
   /-- s. 10(1): the individual is resident in Canada for the
       purposes of the Income Tax Act during the year. This is
       not `Cond.residentThroughout`. -/
@@ -2564,8 +2616,9 @@ inductive ContributionFact where
   /-- s. 13(3.1) and (3.2): the person or their representative
       has made an election under subsection 13(3). -/
   | electionMadeUnderSubsection13_3
-  /-- s. 14(c): the person is an Indian as defined in the
-      Indian Act. -/
+  /-- The person is an Indian as defined in the Indian Act.
+      s. 14(c) and s. 6(2)(j.1) both use that status. What
+      counts as an Indian is fixed by the Indian Act. -/
   | isIndianAsDefinedInIndianAct
   /-- s. 14(c): the income is included to the extent the
       regulations provide. The dollar quantum of that extent
@@ -2606,6 +2659,27 @@ def contributionFactHolds (c : ContributionCase) : ContributionFact → Bool
   | .agreementUnderSubsection4_3InForce => c.agreementUnderSubsection4_3InForce
   | .employmentInParagraph6_2_aIndustries => c.employmentInParagraph6_2_aIndustries
   | .termsProvideForCashRemuneration => c.termsProvideForCashRemuneration
+  | .employmentOfACasualNature => c.employmentOfACasualNature
+  | .otherwiseThanForEmployersTradeOrBusiness =>
+      c.otherwiseThanForEmployersTradeOrBusiness
+  | .employmentBySpouseOrCommonLawPartner =>
+      c.employmentBySpouseOrCommonLawPartner
+  | .remunerationDeductibleUnderIncomeTaxAct =>
+      c.remunerationDeductibleUnderIncomeTaxAct
+  | .memberOfReligiousOrderWithVowOfPerpetualPoverty =>
+      c.memberOfReligiousOrderWithVowOfPerpetualPoverty
+  | .remunerationPaidDirectlyOrByMemberToTheOrder =>
+      c.remunerationPaidDirectlyOrByMemberToTheOrder
+  | .noCashRemunerationPaid => c.noCashRemunerationPaid
+  | .employedPersonIsChildOfEmployer => c.employedPersonIsChildOfEmployer
+  | .employedPersonIsMaintainedByEmployer =>
+      c.employedPersonIsMaintainedByEmployer
+  | .employmentInCanadaByEmployerEmployingPersonsInCanada =>
+      c.employmentInCanadaByEmployerEmployingPersonsInCanada
+  | .employerExemptUnderReciprocalAgreement =>
+      c.employerExemptUnderReciprocalAgreement
+  | .earningsNotIncludedInIncomeUnderIncomeTaxAct =>
+      c.earningsNotIncludedInIncomeUnderIncomeTaxAct
   | .residentInCanadaForItaDuringYear => c.residentInCanadaForItaDuringYear
   | .hasContributorySelfEmployedEarnings => c.hasContributorySelfEmployedEarnings
   | .sectExistedInCanadaOn1966Jan1 => c.sectExistedInCanadaOn1966Jan1
@@ -9542,6 +9616,121 @@ def RemoteProceedingCond.eval (c : RemoteProceedingCase) (condition : RemoteProc
       c.method == some .video && c.prospectiveJurorSelection &&
         c.juryParticipationOrder == some .allow && !c.approvedJuryLocationWillBeProvided
 
+inductive SummaryAdjudicationOutcome where
+  | conviction | orderAgainstDefendant | orderInRelationToDefendant | dismissal
+  deriving DecidableEq, Repr
+
+inductive SummaryCostsPayer where
+  | defendant | informant
+  deriving DecidableEq, Repr
+
+/-- Established facts concerning one defendant and proceeding, with any
+    related dismissal, costs, committal or subsequent proceeding. -/
+structure SummaryAdjudicationCase where
+  heardProsecutorDefendantAndWitnesses : Bool := false
+  consideredMatter : Bool := false
+  outcome : Option SummaryAdjudicationOutcome := none
+  /-- The defendant, prosecutor, or any other person requested the record. -/
+  convictionOrOrderRequested : Bool := false
+  courtClerkSignedForm21 : Bool := false
+  /-- The signing clerk certified a copy of the same Form 21 warrant. -/
+  sameClerkCertifiedCopy : Bool := false
+  joinedInCommittingSameOffence : Bool := false
+  /-- Each person was adjudged to pay the same aggrieved person. -/
+  eachAdjudgedOnConvictionToPayAggrievedPerson : Bool := false
+  residueRemains : Bool := false
+  defendantRequestedDismissalOrder : Bool := false
+  courtDrewUpDismissalOrderUnder808One : Bool := false
+  dismissalOrderCopyCertifiedUnder808One : Bool := false
+  laterProceedingAgainstSameDefendantForSameCause : Bool := false
+  courtConsidersCostsReasonableAndConsistentWith840 : Bool := false
+  courtMadeCostsOrderUnder809One : Bool := false
+  fineOrSumAdjudgedPayableByDefendant : Option Bool := none
+  imprisonmentTermInDefaultImposed : Bool := false
+  defendantDefaultedOnAdjudgedPaymentIncludingApplicableCosts : Bool := false
+  costsAwardedAgainst : Option SummaryCostsPayer := none
+  /-- The defendant or informant identified in costsAwardedAgainst defaulted. -/
+  costsPayerDefaulted : Bool := false
+  deriving Repr
+
+inductive SummaryAdjudicationCond where
+  | adjudicate | minute | certifiedConvictionOrOrder | committalWarrant | admitCertifiedForm21
+  | disbursementCap | disbursementResidue | dismissalOrder | deliverDismissalCopy | dismissalBar
+  | defendantCosts | informantCosts | recordCosts | defaultTerm | costsDeeming | costsOnlyDefault
+  deriving DecidableEq, Repr
+
+def SummaryAdjudicationCond.eval (c : SummaryAdjudicationCase)
+    (condition : SummaryAdjudicationCond) : Bool :=
+  let convictedOrOrderAgainst := c.outcome == some .conviction || c.outcome == some .orderAgainstDefendant
+  let convictedOrRelatedOrder := convictedOrOrderAgainst || c.outcome == some .orderInRelationToDefendant
+  let dismissed := c.outcome == some .dismissal
+  let sharedDisbursement := c.joinedInCommittingSameOffence && c.eachAdjudgedOnConvictionToPayAggrievedPerson
+  let adjudgedDefaultTerm := c.fineOrSumAdjudgedPayableByDefendant == some true && c.imprisonmentTermInDefaultImposed
+  match condition with
+  | .adjudicate => c.heardProsecutorDefendantAndWitnesses && c.consideredMatter
+  | .minute => convictedOrRelatedOrder
+  | .certifiedConvictionOrOrder => convictedOrRelatedOrder && c.convictionOrOrderRequested
+  | .committalWarrant => convictedOrOrderAgainst
+  | .admitCertifiedForm21 => c.courtClerkSignedForm21 && c.sameClerkCertifiedCopy
+  | .disbursementCap => sharedDisbursement
+  | .disbursementResidue => sharedDisbursement && c.residueRemains
+  | .dismissalOrder => dismissed && c.defendantRequestedDismissalOrder
+  | .deliverDismissalCopy => c.courtDrewUpDismissalOrderUnder808One
+  | .dismissalBar => c.dismissalOrderCopyCertifiedUnder808One &&
+      c.laterProceedingAgainstSameDefendantForSameCause
+  | .defendantCosts => convictedOrOrderAgainst && c.courtConsidersCostsReasonableAndConsistentWith840
+  | .informantCosts => dismissed && c.courtConsidersCostsReasonableAndConsistentWith840
+  | .recordCosts => c.courtMadeCostsOrderUnder809One
+  | .defaultTerm => adjudgedDefaultTerm && c.defendantDefaultedOnAdjudgedPaymentIncludingApplicableCosts
+  | .costsDeeming => adjudgedDefaultTerm && c.costsAwardedAgainst == some .defendant
+  | .costsOnlyDefault =>
+      c.fineOrSumAdjudgedPayableByDefendant == some false && c.costsAwardedAgainst.isSome && c.costsPayerDefaulted
+
+/-- A statutory cause of submission or non-resistance under s. 265(3). -/
+inductive AssaultSubmissionReason where
+  | force | threatOrFearOfForce | fraud | exerciseOfAuthority
+  deriving DecidableEq, Repr
+
+/-- Established findings for one accused and complainant under s. 265.
+    Consent is unknown until a legal finding is supplied, including any effect of
+    subsection (3). A submission reason records a causal finding within the
+    statutory scope of force or threatened force. For paragraph (1)(b), ability,
+    purpose and belief all relate to the same attempted or threatened conduct.
+    For paragraph (1)(c), the qualifying conduct and open wearing or carrying
+    must coincide. The conduct finding is assessed under the bilingual provision.
+    The last field records that the evidence would constitute a legally available
+    defence if the jury believed it. -/
+structure AssaultCase where
+  intentionalApplicationOfForce : Bool := false
+  otherPersonConsented : Option Bool := none
+  attemptedOrThreatenedForceByActOrGesture : Bool := false
+  presentAbility : Bool := false
+  causedReasonableBeliefOfPresentAbility : Bool := false
+  openlyWoreOrCarriedWeaponOrImitation : Bool := false
+  accostedImpededOrBegged : Bool := false
+  complainantSubmittedOrDidNotResist : Bool := false
+  submissionReasons : List AssaultSubmissionReason := []
+  accusedAllegesBeliefInConsentToChargedConduct : Bool := false
+  judgeSatisfiedEvidenceSufficient : Bool := false
+  judgeSatisfiedEvidenceWouldSupportDefenceIfBelieved : Bool := false
+  deriving Repr
+
+inductive AssaultCond where
+  | assault | submissionWithoutConsent | juryInstructionForBeliefInConsent
+  deriving DecidableEq, Repr
+
+def AssaultCond.eval (c : AssaultCase) : AssaultCond → Bool
+  | .assault =>
+      (c.intentionalApplicationOfForce && c.otherPersonConsented == some false) ||
+      (c.attemptedOrThreatenedForceByActOrGesture &&
+        (c.presentAbility || c.causedReasonableBeliefOfPresentAbility)) ||
+      (c.openlyWoreOrCarriedWeaponOrImitation && c.accostedImpededOrBegged)
+  | .submissionWithoutConsent =>
+      c.complainantSubmittedOrDidNotResist && !c.submissionReasons.isEmpty
+  | .juryInstructionForBeliefInConsent =>
+      c.accusedAllegesBeliefInConsentToChargedConduct && c.judgeSatisfiedEvidenceSufficient &&
+        c.judgeSatisfiedEvidenceWouldSupportDefenceIfBelieved
+
 /-- One hand-encoded rule. `provision` is the designation of
     the provision encoded (for example `"25(3)"`); `sectionLabel` is
     its section label in the structural layer (for example
@@ -9688,6 +9877,8 @@ structure Rule where
   recordedEvidenceCond : Option RecordedEvidenceCond := none
   remoteAccusedCond : Option RemoteAccusedCond := none
   remoteProceedingCond : Option RemoteProceedingCond := none
+  assaultCond : Option AssaultCond := none
+  summaryAdjudicationCond : Option SummaryAdjudicationCond := none
   commissionEvidenceCond : Option CommissionEvidenceCond := none
   ccBhtCond : Option CcBhtCond := none
   /-- Alternative sets of jointly required facts for Division IV applicability. -/
