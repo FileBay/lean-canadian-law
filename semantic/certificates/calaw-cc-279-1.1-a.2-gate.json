@@ -84,7 +84,7 @@
   "freshness_inputs": {
     "source_sha256": "04af48b3f59acb4f923168b252904cfdb0689fac84533036b0b75d168d9fde63",
     "interpretation_sha256": "f533d170c76eaa68976b64141869bb568ce54f60029ed89c1452a8b9e603f145",
-    "declaration_fingerprint": "3504569439959e30277bba25b0f278ae1f05f80f72c368d6516626136fe88e12",
+    "declaration_fingerprint": "f7c1db9c8d0f6306ee43fa7e24082f66e5df2e60ff1c6efe286338e0ab0591b4",
     "toolchain": "leanprover/lean4:v4.23.0",
     "binding_sha256": "376709f69a507e7a4439a67a7630e2d5ff7337ebf72d4a9f62053825a4ed2db9"
   },
@@ -149,5 +149,5 @@
     "dependencies": [],
     "expected_scope": "Criminal Code 279(1.1)(a.2) (CC-279-1.1-a.2). Typed condition before overrides. Test: committedS279_1Kidnapping&victimAgeUnder_16&!offenderIsParentGuardianOrLawfulCaregiverForS279."
   },
-  "envelope_id": "5d1dc2af74fe5101809c1fe4bd9e561c55d8d6d8ca7c8d9788d2226a8c2bffeb"
+  "envelope_id": "62e874e820e88857c1588e67c5bfa89f1bd909641116e64b3dfca8f63c42eacc"
 }

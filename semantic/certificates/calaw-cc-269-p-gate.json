@@ -84,7 +84,7 @@
   "freshness_inputs": {
     "source_sha256": "7a19d710c1f250ab43bfba0006a9d4da15fad16e6b99babf944ef84772d635ab",
     "interpretation_sha256": "6b18990d73b9ba858cd8a36943193dbdd79909e03f817fe93111facbb05ad96d",
-    "declaration_fingerprint": "3504569439959e30277bba25b0f278ae1f05f80f72c368d6516626136fe88e12",
+    "declaration_fingerprint": "f7c1db9c8d0f6306ee43fa7e24082f66e5df2e60ff1c6efe286338e0ab0591b4",
     "toolchain": "leanprover/lean4:v4.23.0",
     "binding_sha256": "af25cff991aef65faff371edd681cf01790d387b03099d01f72bff7b55fe86d5"
   },
@@ -149,5 +149,5 @@
     "dependencies": [],
     "expected_scope": "Criminal Code 269 (CC-269-P). Declared findings for penalty before overrides. Test: unlawfulBodilyHarm&(indictment|summary)."
   },
-  "envelope_id": "e1733015dd3e5c05879c362165276d1cae864c6f127cb444f1694cc28eeb00c8"
+  "envelope_id": "63b38decadc82847ddad825f02c04031acc7abc1ac3d1ceaa40434ea1e795d67"
 }

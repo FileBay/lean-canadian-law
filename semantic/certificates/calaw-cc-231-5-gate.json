@@ -84,7 +84,7 @@
   "freshness_inputs": {
     "source_sha256": "3c19f2f9345534c220e91d6de2d3f94b3d44700b70a240e780b66f53bfec6cdc",
     "interpretation_sha256": "ae828c5ebd99454b03521e263e45eae3b224961a1834be5782ddf3bb62bcb9ec",
-    "declaration_fingerprint": "3504569439959e30277bba25b0f278ae1f05f80f72c368d6516626136fe88e12",
+    "declaration_fingerprint": "f7c1db9c8d0f6306ee43fa7e24082f66e5df2e60ff1c6efe286338e0ab0591b4",
     "toolchain": "leanprover/lean4:v4.23.0",
     "binding_sha256": "c467172b1aa2f210c6adb62278300f4e1b05e92911cb9e642e107146a512c7ee"
   },
@@ -153,5 +153,5 @@
     "dependencies": [],
     "expected_scope": "Criminal Code 231(5) (CC-231-5). Typed condition before overrides. Test: isMurder&(whileCommittingOrAttemptingS76Hijacking|whileCommittingOrAttemptingS271SexualAssault|whileCommittingOrAttemptingS272WeaponOrHarmSexualAssault|whileCommittingOrAttemptingS273AggravatedSexualAssault|whileCommittingOrAttemptingS279KidnappingConfinement|whileCommittingOrAttemptingS279_1HostageTaking)."
   },
-  "envelope_id": "b743c8d7fd370049cbaff5d63f4860d71137309372ac595036a491cf6e7fffac"
+  "envelope_id": "17bab001ed1712ef249eedae58326091219f41549138cce87650d9125ebe8ae4"
 }

@@ -85,7 +85,7 @@
   "freshness_inputs": {
     "source_sha256": "071f91b543f860e02988e2d188e5f65a1c5adfe2df702a3846b5e3735847a0f1",
     "interpretation_sha256": "67d9213c3dd2d6eef5e03580849ae28503c1b38bd0aef19cd4b6dc5fb3a1615d",
-    "declaration_fingerprint": "3504569439959e30277bba25b0f278ae1f05f80f72c368d6516626136fe88e12",
+    "declaration_fingerprint": "f7c1db9c8d0f6306ee43fa7e24082f66e5df2e60ff1c6efe286338e0ab0591b4",
     "toolchain": "leanprover/lean4:v4.23.0",
     "binding_sha256": "94ae45b1c319ffed7024cd30f10d8ca98e500d3dfb7c48f90c8d36db386c8624"
   },
@@ -175,5 +175,5 @@
     "dependencies": [],
     "expected_scope": "The qualified relation definition in subsection 122.5(1): the cohabiting spouse or common-law partner at the beginning of the specified month. Subsection (2) and the findings are outside the proof."
   },
-  "envelope_id": "c41fbf0149ad7c7b3871230e22517fce09fd547c1531c6b25beccdd2a68cd021"
+  "envelope_id": "6fa147c52624d753f0e959148c20f9c756198a9a1a1995f456befd58ecf20724"
 }

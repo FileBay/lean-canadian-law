@@ -84,7 +84,7 @@
   "freshness_inputs": {
     "source_sha256": "e807018d9c42729d48d40e905d2fa4f44efae371c0435b4309bb52aeb8a72f1b",
     "interpretation_sha256": "6808c1e4312a7a2f78dbcc58929b2a12d0f045b4c48d3f7a2236d3fda22055fb",
-    "declaration_fingerprint": "3504569439959e30277bba25b0f278ae1f05f80f72c368d6516626136fe88e12",
+    "declaration_fingerprint": "f7c1db9c8d0f6306ee43fa7e24082f66e5df2e60ff1c6efe286338e0ab0591b4",
     "toolchain": "leanprover/lean4:v4.23.0",
     "binding_sha256": "d6c1d2a8fe83db78f569c9e3b45f793b84f7b440ef632e6d996f34667984e302"
   },
@@ -150,5 +150,5 @@
     "dependencies": [],
     "expected_scope": "Criminal Code 240.1(2) (CC-240.1-2). Typed condition before overrides. Test: obtainsParticipatesOrFacilitatesObtainingOrganFromOther&purposeIsTransplantIntoSelfOrOther&(knowsOrganObtainedForConsideration|recklessAsToConsideration)."
   },
-  "envelope_id": "582927a76da0186eddb76a6c54312995cf38b5f2414613bf50e708caa19b20d1"
+  "envelope_id": "5c6f50a5c8cd178e353fe8078c8936fe2bde490a65631947721528351a3d1d7e"
 }

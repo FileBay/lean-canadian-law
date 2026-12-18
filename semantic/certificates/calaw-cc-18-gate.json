@@ -84,7 +84,7 @@
   "freshness_inputs": {
     "source_sha256": "b8e36dfaa93794b99c43adf22bfbe54da529e938f23e78df05ec8d6bcc6b281d",
     "interpretation_sha256": "6b6ed52c2356a5f7ee20d79796ecebaa9396840ec8793b2765d4cd54dcda21c1",
-    "declaration_fingerprint": "3504569439959e30277bba25b0f278ae1f05f80f72c368d6516626136fe88e12",
+    "declaration_fingerprint": "f7c1db9c8d0f6306ee43fa7e24082f66e5df2e60ff1c6efe286338e0ab0591b4",
     "toolchain": "leanprover/lean4:v4.23.0",
     "binding_sha256": "2a5c9d7c7d5622911abb1d6f1a1492d8668d5eb4983943b738a148e05caf271b"
   },
@@ -151,5 +151,5 @@
     "dependencies": [],
     "expected_scope": "Criminal Code s. 18 (CC-18). Declared-finding interpretation of the definition before overrides. Test: married & offenceCommitted & inferenceFromMarriageAlone."
   },
-  "envelope_id": "096f976cd81434a98f0dbcb72276adf987880e7264c7b1046dcaa4c693307791"
+  "envelope_id": "8575f3510e14a95a18015e7595fd147d3fcbea377d13fe55be4ec01267b4f91c"
 }

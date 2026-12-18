@@ -84,7 +84,7 @@
   "freshness_inputs": {
     "source_sha256": "7dad85b9a650f53720111c7470b212107034177ad68a26fa78ba07d6f103323a",
     "interpretation_sha256": "a8f2f4dd9dc82dca57bd86936e9e4bc372317b56efb38d5f1a26ec961199a727",
-    "declaration_fingerprint": "3504569439959e30277bba25b0f278ae1f05f80f72c368d6516626136fe88e12",
+    "declaration_fingerprint": "f7c1db9c8d0f6306ee43fa7e24082f66e5df2e60ff1c6efe286338e0ab0591b4",
     "toolchain": "leanprover/lean4:v4.23.0",
     "binding_sha256": "db18fed01c9d1cb08f4d9aaf19b63224a7e796f1a7ddeacdcdbf3f56b03714c9"
   },
@@ -149,5 +149,5 @@
     "dependencies": [],
     "expected_scope": "Criminal Code 2 (CC-2-UNFIT-TO-STAND-TRIAL). Declared findings for definition before overrides. Test: mentalDisorder&(unableToConductDefence|unableToInstruct)."
   },
-  "envelope_id": "13f1e3e2c3f243d3028fcdf4fada9094272cb2a22acdb74596e5f0d8077642fb"
+  "envelope_id": "fbe3c6f4a6c8680467dfc713725e8bb9eea57373cb633b0e6ee82aadd7409579"
 }

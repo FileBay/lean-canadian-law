@@ -84,7 +84,7 @@
   "freshness_inputs": {
     "source_sha256": "c73e9cb16fcd376b74304f9ffb2f04a35af974f145ddb5f08255f9bf39eef874",
     "interpretation_sha256": "121c485bd7aebd7222ca9d3df1c42200ef5fa568deb214ff22a0a7fe3f4bdb48",
-    "declaration_fingerprint": "3504569439959e30277bba25b0f278ae1f05f80f72c368d6516626136fe88e12",
+    "declaration_fingerprint": "f7c1db9c8d0f6306ee43fa7e24082f66e5df2e60ff1c6efe286338e0ab0591b4",
     "toolchain": "leanprover/lean4:v4.23.0",
     "binding_sha256": "d626575022ce1afb5a4de1f99f98f5d2d7abdb0218c6ca457fa9154cf79a482b"
   },
@@ -148,5 +148,5 @@
     "dependencies": [],
     "expected_scope": "Criminal Code 278.19 (CC-278.19). Declared findings for definition before overrides. Test: appeal675Or676&productionDecision."
   },
-  "envelope_id": "1a6c240cd13c29218828d3a54c201fc0c025bc624af635f4667e7bceab3da42c"
+  "envelope_id": "1feb6ee9dcd72372141ca81c1a5c45fb09386a5cf956a6178802cd3ee3c5e863"
 }

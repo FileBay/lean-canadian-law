@@ -84,7 +84,7 @@
   "freshness_inputs": {
     "source_sha256": "31e61d9a82f08493fdaaf184c6012d65a2e549055a9301639f52987d0e5bee0e",
     "interpretation_sha256": "0e0b77f73f26daabee952382f1cb6c88040881d4d12304bcabab5c77fa07063a",
-    "declaration_fingerprint": "3504569439959e30277bba25b0f278ae1f05f80f72c368d6516626136fe88e12",
+    "declaration_fingerprint": "f7c1db9c8d0f6306ee43fa7e24082f66e5df2e60ff1c6efe286338e0ab0591b4",
     "toolchain": "leanprover/lean4:v4.23.0",
     "binding_sha256": "da12a2d5303489523e7a96d4b96ad39954f31d755025043b3a5752925405ba42"
   },
@@ -159,5 +159,5 @@
     "dependencies": [],
     "expected_scope": "Criminal Code 290(1)(b) (CC-290-1-b). Typed condition before overrides. Test: !actTakesPlaceInCanada&isCanadianCitizen&isResidentInCanada&leavesCanadaWithIntentToDoS290_1_a&actsPursuantToThatIntent&(personIsMarried&goesThroughFormOfMarriageWithAnotherPerson|knowsOtherPersonIsMarried&goesThroughFormOfMarriageWithThatPerson|onSameDayOrSimultaneously&goesThroughFormOfMarriageWithMoreThanOnePerson)."
   },
-  "envelope_id": "e086ffa78a356e619ca02e1755fbf9b8d3373bfd8f4a0006f066e3ac7e81d0bb"
+  "envelope_id": "09e37a06b22ffc91096633e9f9ebb1e846cf415e2ea3e250af87840c28fdc82d"
 }

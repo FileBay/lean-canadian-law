@@ -84,7 +84,7 @@
   "freshness_inputs": {
     "source_sha256": "7a19d710c1f250ab43bfba0006a9d4da15fad16e6b99babf944ef84772d635ab",
     "interpretation_sha256": "a68dc015cf9b874d38cfc352b4ef0f9a858ada94cae0a68e3152bd6fcc7b6b5c",
-    "declaration_fingerprint": "3504569439959e30277bba25b0f278ae1f05f80f72c368d6516626136fe88e12",
+    "declaration_fingerprint": "f7c1db9c8d0f6306ee43fa7e24082f66e5df2e60ff1c6efe286338e0ab0591b4",
     "toolchain": "leanprover/lean4:v4.23.0",
     "binding_sha256": "c94ee3dddb34e8d2d7fc310cf04bd1cd9c379b19919c56066b8c1eca72867b1a"
   },
@@ -148,5 +148,5 @@
     "dependencies": [],
     "expected_scope": "Criminal Code 269 (CC-269). Declared findings for prohibition before overrides. Test: unlawfulConduct&causesBodilyHarm."
   },
-  "envelope_id": "d4fd4d877eeff36891ce7fad654bb56c26a52ac0d9eb310856f4e67be2a46d83"
+  "envelope_id": "5c699cb02c910e8863c59a504a12edd2071c79fdee53a65418302935d16884cc"
 }

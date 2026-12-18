@@ -84,7 +84,7 @@
   "freshness_inputs": {
     "source_sha256": "37dc095510baead6be557565c8cca0c714b7fc7335b68d9d227406e2e2283721",
     "interpretation_sha256": "2ae3aa21c4f8f85bcfb63a10af49ea162bb3fb2ab6efd81a89f997b1ccc02286",
-    "declaration_fingerprint": "3504569439959e30277bba25b0f278ae1f05f80f72c368d6516626136fe88e12",
+    "declaration_fingerprint": "f7c1db9c8d0f6306ee43fa7e24082f66e5df2e60ff1c6efe286338e0ab0591b4",
     "toolchain": "leanprover/lean4:v4.23.0",
     "binding_sha256": "f6d9e37635a6cbed2596061f0482699adba9d0ecce7f7867e384480b549cb512"
   },
@@ -148,5 +148,5 @@
     "dependencies": [],
     "expected_scope": "Criminal Code 279.01(2) (CC-279.01-2). Declared findings for definition before overrides. Test: traffickingCharge&purportedConsent."
   },
-  "envelope_id": "b71c7c2e2023ae349f51a26b856fe5d7628aa81627167590d58402dd056278e7"
+  "envelope_id": "90b8d356888cf747d6fcac7369f407521a7f4d99715ff46121df7cb5e713443d"
 }

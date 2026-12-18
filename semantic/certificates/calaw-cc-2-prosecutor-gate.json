@@ -84,7 +84,7 @@
   "freshness_inputs": {
     "source_sha256": "7dad85b9a650f53720111c7470b212107034177ad68a26fa78ba07d6f103323a",
     "interpretation_sha256": "13c58c0598668da3561129797dc40f6b8187489175a78f1badfb14fa97819409",
-    "declaration_fingerprint": "3504569439959e30277bba25b0f278ae1f05f80f72c368d6516626136fe88e12",
+    "declaration_fingerprint": "f7c1db9c8d0f6306ee43fa7e24082f66e5df2e60ff1c6efe286338e0ab0591b4",
     "toolchain": "leanprover/lean4:v4.23.0",
     "binding_sha256": "e7aa603c3321e0cc79cc94faa7a3c04a9ebd86cc625de4a7a888f99c58b5fb6f"
   },
@@ -149,5 +149,5 @@
     "dependencies": [],
     "expected_scope": "Criminal Code 2 (CC-2-PROSECUTOR). Declared findings for definition before overrides. Test: (attorneyGeneral|(!agIntervention&institutingParty))."
   },
-  "envelope_id": "caf9a63fc42ed666dc0386e9fb673335ca7ade618e3e1eb07a048509cb63eaf3"
+  "envelope_id": "6b2dab9fb973031d3612e724b7caba6b91f5a84ae7f84ac910630a27f1b63c86"
 }

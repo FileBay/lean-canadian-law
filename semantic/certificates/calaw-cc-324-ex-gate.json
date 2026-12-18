@@ -84,7 +84,7 @@
   "freshness_inputs": {
     "source_sha256": "30dc627d23e064924afc6cefa6f16cee004831e8a7c06cba1ec126d593b813b9",
     "interpretation_sha256": "fb7f3a3ef755f69eb4151dd63f3c8a5aa37a22ce9bee94ba958fa0c3a7cfdcb0",
-    "declaration_fingerprint": "3504569439959e30277bba25b0f278ae1f05f80f72c368d6516626136fe88e12",
+    "declaration_fingerprint": "f7c1db9c8d0f6306ee43fa7e24082f66e5df2e60ff1c6efe286338e0ab0591b4",
     "toolchain": "leanprover/lean4:v4.23.0",
     "binding_sha256": "d5ea8ba36aba7242e34ce4d99aa8e923c4a40bfbe4393da918979ee6e67d1545"
   },
@@ -147,5 +147,5 @@
     "dependencies": [],
     "expected_scope": "Criminal Code 324 (CC-324-EX). Declared findings for exemption before overrides. Test: p1."
   },
-  "envelope_id": "ea64bf3dd3c492f39449252c472d445ea84c7164adbac6cc05f047c7d9ac11f4"
+  "envelope_id": "3c704c5fefc57bf562cb629e37a382f2f78dbe40a354e09048a772f6e0b4cead"
 }

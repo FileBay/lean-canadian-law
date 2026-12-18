@@ -84,7 +84,7 @@
   "freshness_inputs": {
     "source_sha256": "d48f157db953379e1f492fd1db2660f3c8ab12724a8e313954742a3b36a596f9",
     "interpretation_sha256": "3d0c277dbe86b281e982917b5ee6eab55914b943bec7d8dd06af21ce67454c07",
-    "declaration_fingerprint": "3504569439959e30277bba25b0f278ae1f05f80f72c368d6516626136fe88e12",
+    "declaration_fingerprint": "f7c1db9c8d0f6306ee43fa7e24082f66e5df2e60ff1c6efe286338e0ab0591b4",
     "toolchain": "leanprover/lean4:v4.23.0",
     "binding_sha256": "9308e1b67c7a186ff656aa48dc77ab30bec450a81b4748a2912ec2ad2098cc71"
   },
@@ -149,5 +149,5 @@
     "dependencies": [],
     "expected_scope": "Criminal Code 270(2) (CC-270-2). Declared findings for penalty before overrides. Test: offence270&(indictment|summary)."
   },
-  "envelope_id": "c2051cac4c564c64de2ad495e814cd62ca143f93b4614c62578b2a2a972afb36"
+  "envelope_id": "0769cfe1b4db129cad1d6c438eda2437f55d88d4d4242363538fbaf9911f6635"
 }

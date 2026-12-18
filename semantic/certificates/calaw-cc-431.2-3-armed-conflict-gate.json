@@ -84,7 +84,7 @@
   "freshness_inputs": {
     "source_sha256": "2bce0597f804dbd8d84c4b063d0d18a4ad3c86a1565c06b3ef803ee07de52704",
     "interpretation_sha256": "b2a7f777fe6cc5310350f849acf6690bb83a65ea529d844f888e40c342597802",
-    "declaration_fingerprint": "3504569439959e30277bba25b0f278ae1f05f80f72c368d6516626136fe88e12",
+    "declaration_fingerprint": "f7c1db9c8d0f6306ee43fa7e24082f66e5df2e60ff1c6efe286338e0ab0591b4",
     "toolchain": "leanprover/lean4:v4.23.0",
     "binding_sha256": "741f293a40323b9611f83dee75bf443bd47b33b6fc2cc28d0616d9f49c1df945"
   },
@@ -148,5 +148,5 @@
     "dependencies": [],
     "expected_scope": "Criminal Code 431.2(3) (CC-431.2-3-ARMED-CONFLICT). Declared findings for applicationGate before overrides. Test: p1&p2."
   },
-  "envelope_id": "45ebe0668937b7e1fd527c3edbb7f9898d20d8fb2b43dd2ecc03792820167f4d"
+  "envelope_id": "d38d876af5f0423fc38170912a0ea8642ea89d33a5ae2adc56c5b97316be9db0"
 }

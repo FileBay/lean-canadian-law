@@ -84,7 +84,7 @@
   "freshness_inputs": {
     "source_sha256": "0855b5615994491ed11ea47dd0e35dda7c0750c6e1d75d64376fc16529d48eb6",
     "interpretation_sha256": "36e90bfa34b9fc23f679df71dc22ffba48a7f7d29fd65e48be8b52a9c0275ab5",
-    "declaration_fingerprint": "3504569439959e30277bba25b0f278ae1f05f80f72c368d6516626136fe88e12",
+    "declaration_fingerprint": "f7c1db9c8d0f6306ee43fa7e24082f66e5df2e60ff1c6efe286338e0ab0591b4",
     "toolchain": "leanprover/lean4:v4.23.0",
     "binding_sha256": "02569db3c4fc799b00b624cf916acde7a873c60ebb6e8c862e6bfe1ee9fa7f5e"
   },
@@ -149,5 +149,5 @@
     "dependencies": [],
     "expected_scope": "Criminal Code 319(3)(c) (CC-319-3-c). Declared findings for exemption before overrides. Test: p1&p2&p3."
   },
-  "envelope_id": "0b1d79bd27771a28ae9ec894b4eb1a5cc73eb7892f5a6126374baa5041b4ad93"
+  "envelope_id": "79c598b2b919a67e903118a63599724bfbf1f807c08251f49981843c1c97f469"
 }

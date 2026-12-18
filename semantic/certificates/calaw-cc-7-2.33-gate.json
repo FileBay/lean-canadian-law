@@ -84,7 +84,7 @@
   "freshness_inputs": {
     "source_sha256": "824e508b5fbcffc6a8f63d88a7d30278c8a5334eac0b5311db5504f3653d169c",
     "interpretation_sha256": "c116da66d8f170ce3225aac1c1f2568bb844cdaafea85c32d8bd19d77707c5a9",
-    "declaration_fingerprint": "3504569439959e30277bba25b0f278ae1f05f80f72c368d6516626136fe88e12",
+    "declaration_fingerprint": "f7c1db9c8d0f6306ee43fa7e24082f66e5df2e60ff1c6efe286338e0ab0591b4",
     "toolchain": "leanprover/lean4:v4.23.0",
     "binding_sha256": "729ddd9d80a10bfa2503223a5e3f65dac06b1310c97e24ce02ad02ddf37b6e56"
   },
@@ -151,5 +151,5 @@
     "dependencies": [],
     "expected_scope": "Criminal Code s. 7(2.33) (CC-7-2.33). Declared-finding interpretation of the prohibition before overrides. Test: (canadianCrewOffence | partnerCrewOffence) & !canadianAGConsent."
   },
-  "envelope_id": "b3a9365e5a5d754487aacb01d0febbb2e4c07000f3b7580a2a2eef69743d6082"
+  "envelope_id": "295d6868aee538e50d3e6b19c5779d987c5d99ff616fdee2692f27f10f9f9bc2"
 }

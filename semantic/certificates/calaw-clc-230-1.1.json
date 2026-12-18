@@ -84,7 +84,7 @@
   "freshness_inputs": {
     "source_sha256": "3f94cf904be35b26859bf231ee5f043aa20dce37b4d2836b38fed2567b5818be",
     "interpretation_sha256": "5e6c91e5b8336c223a39599147de9e1a9ab1dd9f9ea54158163d6c84c9e1ff78",
-    "declaration_fingerprint": "3504569439959e30277bba25b0f278ae1f05f80f72c368d6516626136fe88e12",
+    "declaration_fingerprint": "f7c1db9c8d0f6306ee43fa7e24082f66e5df2e60ff1c6efe286338e0ab0591b4",
     "toolchain": "leanprover/lean4:v4.23.0",
     "binding_sha256": "4c3bf602617756852a0690122b7c0c10848157f93885250d197a50fa19cd731d"
   },
@@ -186,5 +186,5 @@
     "dependencies": [],
     "expected_scope": "Use the highest completed continuous service tier, from two weeks at three months up to eight weeks at eight years."
   },
-  "envelope_id": "9a317ec556918df0c0e0e6d5b1499ade71e39a0a86cb7e5a76aebbcbcef2b949"
+  "envelope_id": "69f21b0994bee30696ee6cdd7b226f0ed3bac34c091e7f4a3832f75334f6043f"
 }

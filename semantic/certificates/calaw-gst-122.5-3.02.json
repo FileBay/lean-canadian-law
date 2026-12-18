@@ -85,7 +85,7 @@
   "freshness_inputs": {
     "source_sha256": "98df197e8c07735dfc94ebdf0f8ad0993685a224767d615f63cf71e086256b1c",
     "interpretation_sha256": "630f5b0a49dcd9b8ba197d13abe816a2d808e4adb20b6ac56529c73653f7a6d7",
-    "declaration_fingerprint": "3504569439959e30277bba25b0f278ae1f05f80f72c368d6516626136fe88e12",
+    "declaration_fingerprint": "f7c1db9c8d0f6306ee43fa7e24082f66e5df2e60ff1c6efe286338e0ab0591b4",
     "toolchain": "leanprover/lean4:v4.23.0",
     "binding_sha256": "1a109bb74e2af6bf7fcd320f39dad334e8b6a0f205ef109d02a825bf1a6cee71"
   },
@@ -159,5 +159,5 @@
     "dependencies": [],
     "expected_scope": "Arithmetic of subsection 122.5(3.02) only: one half of the total of the two supplied subsection (3.001) formula amounts. Whether the individual is a shared-custody parent and how A and B are computed are outside the proof."
   },
-  "envelope_id": "d12cae850aa8358360d4d80dd2093e8aa693287d8a2d66f93906710cb9fa187c"
+  "envelope_id": "c5c62f302840847efd28c9275b2f6b4989efedb62b5ac387580d8dc24d930db0"
 }

@@ -84,7 +84,7 @@
   "freshness_inputs": {
     "source_sha256": "591ceb5a732d3a51c3d660a644da39e7c2793bae2ab8403cb68793a9f769e7b9",
     "interpretation_sha256": "74608faeefb7ccdfd7cc4dac1a9d217116f4b1612641ee85e22eb9cf23a998ed",
-    "declaration_fingerprint": "3504569439959e30277bba25b0f278ae1f05f80f72c368d6516626136fe88e12",
+    "declaration_fingerprint": "f7c1db9c8d0f6306ee43fa7e24082f66e5df2e60ff1c6efe286338e0ab0591b4",
     "toolchain": "leanprover/lean4:v4.23.0",
     "binding_sha256": "4f84dcf31560ba96e98047400a1fd72071a58b8ba2c775835ccd1192b762c685"
   },
@@ -151,5 +151,5 @@
     "dependencies": [],
     "expected_scope": "Criminal Code 290(5) (CC-290-5). Declared findings for definition before overrides. Test: bigamyCharge&otherwiseValid&accusedActOrOmission."
   },
-  "envelope_id": "4f6b646e9ceed479d081832b3612f09115227f897e2145579d365442d6742576"
+  "envelope_id": "d58a6c6543a49312361b3d570ab28e4979a5baa70d7558f18cb3b93e4cd5a4d3"
 }

@@ -84,7 +84,7 @@
   "freshness_inputs": {
     "source_sha256": "a778404aa6fb75b3374df24109e696fb047c86b4622c3da1250f6bae0cb9712a",
     "interpretation_sha256": "8ba562ea7a983333326ca05066de77f7ba382df496b3b91dd5abf35a1ce3e064",
-    "declaration_fingerprint": "3504569439959e30277bba25b0f278ae1f05f80f72c368d6516626136fe88e12",
+    "declaration_fingerprint": "f7c1db9c8d0f6306ee43fa7e24082f66e5df2e60ff1c6efe286338e0ab0591b4",
     "toolchain": "leanprover/lean4:v4.23.0",
     "binding_sha256": "47a900182a6c96dd45aaf6ce94714f9410886a97eb6909471b164c5e08b3ac4f"
   },
@@ -148,5 +148,5 @@
     "dependencies": [],
     "expected_scope": "Criminal Code 344(3) (CC-344-3). Declared findings for definition before overrides. Test: repeatRobberyInquiry&sequenceOfConvictions."
   },
-  "envelope_id": "3a80ddf8a11a7c2fd785843bc41f7bb2dc8b5d9770276cdc01a3bd6489859ec5"
+  "envelope_id": "ee9e9c3d9cd4fa36b3805fbdba9b5397d043936b1d711278ee5860dda39f0a21"
 }
