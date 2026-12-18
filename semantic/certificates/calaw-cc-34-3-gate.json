@@ -84,7 +84,7 @@
   "freshness_inputs": {
     "source_sha256": "0c74e1382252affbe9a5a0c58079adbd843b52729a6c5f4cd04e7cbd9f86e36e",
     "interpretation_sha256": "04d8337844f2bc9cd37cb11d066f338106136df1bf6ec3d73218f6771489734c",
-    "declaration_fingerprint": "8676b8fbe6153359e7bc38294e0baaa83da2e28caf5c4eab22ea546a82ab5d38",
+    "declaration_fingerprint": "cc269340f43e3e260b0e99afe44c1d7c3c609350781fc0b4456e494f6acbe1d0",
     "toolchain": "leanprover/lean4:v4.23.0",
     "binding_sha256": "b5122cc929d1e98bb67e3fd574e6372398e86206f41f2d4ad3169a416bda4df3"
   },
@@ -148,5 +148,5 @@
     "dependencies": [],
     "expected_scope": "Criminal Code s. 34(3) (CC-34-3). Typed condition before overrides. Test: otherPersonLawEnforcementAct & !believesOtherActingUnlawfully."
   },
-  "envelope_id": "c6c159823df93c78bddeb9fa5896fb3f6764939fa2925c3371d34549eb7e1759"
+  "envelope_id": "7fa0653b271a850d74215dc6a67c1ec42b68cc3ed176ce8bebd227992922f86d"
 }
