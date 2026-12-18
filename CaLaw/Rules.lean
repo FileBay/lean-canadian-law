@@ -9429,6 +9429,189 @@ def RemoteAccusedCond.eval (c : RemoteAccusedCase) : RemoteAccusedCond → Bool
         c.accusedConsentsToVideo && c.prosecutorConsentsToVideo
   | .juryEvidenceVideoBar => c.stage == some .indictableJuryReceivingEvidence
 
+inductive RemoteProceedingMethod where
+  | audio | video
+  deriving DecidableEq, Repr
+
+inductive RemoteAppearancePurpose where
+  | accusedMakingPlea | offenderAppearingForSentencing
+  deriving DecidableEq, Repr
+
+inductive RemoteParticipantRole where
+  | accused | offender | witness | juror | judge | justice
+  deriving DecidableEq, Repr
+
+inductive RemoteJuryParticipationOrder where
+  | allow | require
+  deriving DecidableEq, Repr
+
+/-- Established facts for the same person and proceeding. Judicial findings
+    of appropriateness and necessity include all factors the relevant section names. -/
+structure RemoteProceedingCase where
+  method : Option RemoteProceedingMethod := none
+  purpose : Option RemoteAppearancePurpose := none
+  accusedOrOffenderAssessment : RemoteAccusedCase := {}
+  prosecutorConsents : Bool := false
+  accusedOrOffenderConsents : Bool := false
+  videoEstablishedNotReadilyAvailable : Bool := false
+  courtSatisfiedVideoNotReadilyAvailableForPlea : Bool := false
+  courtSatisfiedAudioPermitsGuiltyPleaInquiry : Bool := false
+  codeExpresslyAuthorizesRemoteAppearance : Bool := false
+  codeLimitsOrProhibitsRemoteAppearance : Bool := false
+  accusedInCustody : Bool := false
+  /-- Access to legal advice during the proceeding in the shared bilingual case. -/
+  hasAccessToAdvice : Option Bool := none
+  noWitnessEvidenceBeingTakenOrPresented : Bool := false
+  courtConsideringAllowingAccusedOrOffender : Bool := false
+  courtSatisfiedPersonCanUnderstandProceedings : Bool := false
+  courtSatisfiedDecisionsWillBeVoluntary : Bool := false
+  accusedOrOffenderAppearsRemotely : Bool := false
+  representedByCounsel : Bool := false
+  mayParticipate : Bool := false
+  excludedParticipantRoles : List RemoteParticipantRole := []
+  participantRoleChecked : Bool := false
+  courtFindsParticipantMethodAppropriate : Bool := false
+  partyHasParticipantParticipateRemotely : Bool := false
+  contraryCostOrder : Bool := false
+  contraryCodeProvision : Bool := false
+  judgeOrJusticeConsideringRemotePresiding : Bool := false
+  judgeOrJusticeFindsRemotePresidingNecessary : Bool := false
+  judgeOrJusticeDecidedToPresideRemotely : Bool := false
+  judgeOrJusticePresidingUnder715TwentySixOne : Bool := false
+  /-- Jury selection involving a summoned juror not yet sworn under Part XX. -/
+  prospectiveJurorSelection : Bool := false
+  juryParticipationOrder : Option RemoteJuryParticipationOrder := none
+  courtFindsJuryVideoAppropriate : Bool := false
+  approvedJuryLocationWillBeProvided : Bool := false
+  videoTechnologyAvailableAtApprovedLocation : Bool := false
+  deriving Repr
+
+inductive RemoteProceedingCond where
+  | plea | pleaAudio | sentencing | sentencingAudio | residualAppearance
+  | custodyVideo | adviceSafeguard | privateCounsel | participantDefinition
+  | participantPermission | participantCosts | presidePermission | presideReasons
+  | presideDiscontinue | juryVideo | requireJuryVideo | juryInPersonOption
+  deriving DecidableEq, Repr
+
+def RemoteProceedingCase.adviceSafeguardComplies (c : RemoteProceedingCase) : Bool :=
+  c.courtSatisfiedPersonCanUnderstandProceedings && c.courtSatisfiedDecisionsWillBeVoluntary
+
+def RemoteProceedingCond.eval (c : RemoteProceedingCase) (condition : RemoteProceedingCond) : Bool :=
+  let appropriate := RemoteAccusedCond.eval c.accusedOrOffenderAssessment .appropriateness
+  let consensual := c.prosecutorConsents && c.accusedOrOffenderConsents && appropriate
+  let plea := consensual && c.purpose == some .accusedMakingPlea
+  let sentencing := consensual && c.purpose == some .offenderAppearingForSentencing
+  let audioPlea := c.courtSatisfiedVideoNotReadilyAvailableForPlea &&
+    c.courtSatisfiedAudioPermitsGuiltyPleaInquiry
+  let participant := c.mayParticipate && c.participantRoleChecked && c.excludedParticipantRoles.isEmpty
+  let juryVideo := c.prospectiveJurorSelection && c.method == some .video &&
+    c.prosecutorConsents && c.accusedOrOffenderConsents && c.courtFindsJuryVideoAppropriate
+  let juryLocation := c.approvedJuryLocationWillBeProvided && c.videoTechnologyAvailableAtApprovedLocation
+  match condition with
+  | .plea => plea && (c.method == some .video || (c.method == some .audio && audioPlea))
+  | .pleaAudio => plea && c.method == some .audio && audioPlea
+  | .sentencing =>
+      sentencing && (c.method == some .video ||
+        (c.method == some .audio && c.videoEstablishedNotReadilyAvailable))
+  | .sentencingAudio => sentencing && c.method == some .audio && c.videoEstablishedNotReadilyAvailable
+  | .residualAppearance =>
+      c.method.isSome && appropriate &&
+        !c.codeExpresslyAuthorizesRemoteAppearance && !c.codeLimitsOrProhibitsRemoteAppearance
+  | .custodyVideo =>
+      c.method == some .video && appropriate && c.accusedInCustody &&
+        c.hasAccessToAdvice == some true && c.accusedOrOffenderAssessment.stage.isSome &&
+        c.noWitnessEvidenceBeingTakenOrPresented
+  | .adviceSafeguard =>
+      c.method.isSome && c.courtConsideringAllowingAccusedOrOffender && c.hasAccessToAdvice == some false
+  | .privateCounsel => c.method.isSome && c.accusedOrOffenderAppearsRemotely && c.representedByCounsel
+  | .participantDefinition => participant
+  | .participantPermission =>
+      c.method.isSome && participant && c.courtFindsParticipantMethodAppropriate && !c.contraryCodeProvision
+  | .participantCosts =>
+      c.method.isSome && participant && c.partyHasParticipantParticipateRemotely && !c.contraryCostOrder
+  | .presidePermission =>
+      c.method.isSome && c.judgeOrJusticeConsideringRemotePresiding &&
+        c.judgeOrJusticeFindsRemotePresidingNecessary && !c.contraryCodeProvision
+  | .presideReasons => c.method.isSome && c.judgeOrJusticeDecidedToPresideRemotely
+  | .presideDiscontinue => c.method.isSome && c.judgeOrJusticePresidingUnder715TwentySixOne
+  | .juryVideo =>
+      juryVideo && (c.juryParticipationOrder == some .allow ||
+        (c.juryParticipationOrder == some .require && juryLocation))
+  | .requireJuryVideo => juryVideo && c.juryParticipationOrder == some .require && juryLocation
+  | .juryInPersonOption =>
+      c.method == some .video && c.prospectiveJurorSelection &&
+        c.juryParticipationOrder == some .allow && !c.approvedJuryLocationWillBeProvided
+
+inductive SummaryAdjudicationOutcome where
+  | conviction | orderAgainstDefendant | orderInRelationToDefendant | dismissal
+  deriving DecidableEq, Repr
+
+inductive SummaryCostsPayer where
+  | defendant | informant
+  deriving DecidableEq, Repr
+
+/-- Established facts concerning one defendant and proceeding, with any
+    related dismissal, costs, committal or subsequent proceeding. -/
+structure SummaryAdjudicationCase where
+  heardProsecutorDefendantAndWitnesses : Bool := false
+  consideredMatter : Bool := false
+  outcome : Option SummaryAdjudicationOutcome := none
+  /-- The defendant, prosecutor, or any other person requested the record. -/
+  convictionOrOrderRequested : Bool := false
+  courtClerkSignedForm21 : Bool := false
+  /-- The signing clerk certified a copy of the same Form 21 warrant. -/
+  sameClerkCertifiedCopy : Bool := false
+  joinedInCommittingSameOffence : Bool := false
+  /-- Each person was adjudged to pay the same aggrieved person. -/
+  eachAdjudgedOnConvictionToPayAggrievedPerson : Bool := false
+  residueRemains : Bool := false
+  defendantRequestedDismissalOrder : Bool := false
+  courtDrewUpDismissalOrderUnder808One : Bool := false
+  dismissalOrderCopyCertifiedUnder808One : Bool := false
+  laterProceedingAgainstSameDefendantForSameCause : Bool := false
+  courtConsidersCostsReasonableAndConsistentWith840 : Bool := false
+  courtMadeCostsOrderUnder809One : Bool := false
+  fineOrSumAdjudgedPayableByDefendant : Option Bool := none
+  imprisonmentTermInDefaultImposed : Bool := false
+  defendantDefaultedOnAdjudgedPaymentIncludingApplicableCosts : Bool := false
+  costsAwardedAgainst : Option SummaryCostsPayer := none
+  /-- The defendant or informant identified in costsAwardedAgainst defaulted. -/
+  costsPayerDefaulted : Bool := false
+  deriving Repr
+
+inductive SummaryAdjudicationCond where
+  | adjudicate | minute | certifiedConvictionOrOrder | committalWarrant | admitCertifiedForm21
+  | disbursementCap | disbursementResidue | dismissalOrder | deliverDismissalCopy | dismissalBar
+  | defendantCosts | informantCosts | recordCosts | defaultTerm | costsDeeming | costsOnlyDefault
+  deriving DecidableEq, Repr
+
+def SummaryAdjudicationCond.eval (c : SummaryAdjudicationCase)
+    (condition : SummaryAdjudicationCond) : Bool :=
+  let convictedOrOrderAgainst := c.outcome == some .conviction || c.outcome == some .orderAgainstDefendant
+  let convictedOrRelatedOrder := convictedOrOrderAgainst || c.outcome == some .orderInRelationToDefendant
+  let dismissed := c.outcome == some .dismissal
+  let sharedDisbursement := c.joinedInCommittingSameOffence && c.eachAdjudgedOnConvictionToPayAggrievedPerson
+  let adjudgedDefaultTerm := c.fineOrSumAdjudgedPayableByDefendant == some true && c.imprisonmentTermInDefaultImposed
+  match condition with
+  | .adjudicate => c.heardProsecutorDefendantAndWitnesses && c.consideredMatter
+  | .minute => convictedOrRelatedOrder
+  | .certifiedConvictionOrOrder => convictedOrRelatedOrder && c.convictionOrOrderRequested
+  | .committalWarrant => convictedOrOrderAgainst
+  | .admitCertifiedForm21 => c.courtClerkSignedForm21 && c.sameClerkCertifiedCopy
+  | .disbursementCap => sharedDisbursement
+  | .disbursementResidue => sharedDisbursement && c.residueRemains
+  | .dismissalOrder => dismissed && c.defendantRequestedDismissalOrder
+  | .deliverDismissalCopy => c.courtDrewUpDismissalOrderUnder808One
+  | .dismissalBar => c.dismissalOrderCopyCertifiedUnder808One &&
+      c.laterProceedingAgainstSameDefendantForSameCause
+  | .defendantCosts => convictedOrOrderAgainst && c.courtConsidersCostsReasonableAndConsistentWith840
+  | .informantCosts => dismissed && c.courtConsidersCostsReasonableAndConsistentWith840
+  | .recordCosts => c.courtMadeCostsOrderUnder809One
+  | .defaultTerm => adjudgedDefaultTerm && c.defendantDefaultedOnAdjudgedPaymentIncludingApplicableCosts
+  | .costsDeeming => adjudgedDefaultTerm && c.costsAwardedAgainst == some .defendant
+  | .costsOnlyDefault =>
+      c.fineOrSumAdjudgedPayableByDefendant == some false && c.costsAwardedAgainst.isSome && c.costsPayerDefaulted
+
 /-- A statutory cause of submission or non-resistance under s. 265(3). -/
 inductive AssaultSubmissionReason where
   | force | threatOrFearOfForce | fraud | exerciseOfAuthority
@@ -9613,7 +9796,9 @@ structure Rule where
   remoteWitnessCond : Option RemoteWitnessCond := none
   recordedEvidenceCond : Option RecordedEvidenceCond := none
   remoteAccusedCond : Option RemoteAccusedCond := none
+  remoteProceedingCond : Option RemoteProceedingCond := none
   assaultCond : Option AssaultCond := none
+  summaryAdjudicationCond : Option SummaryAdjudicationCond := none
   commissionEvidenceCond : Option CommissionEvidenceCond := none
   ccBhtCond : Option CcBhtCond := none
   /-- Alternative sets of jointly required facts for Division IV applicability. -/
