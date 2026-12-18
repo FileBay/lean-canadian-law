@@ -84,7 +84,7 @@
   "freshness_inputs": {
     "source_sha256": "1679adc17fa36b1cf9ce1d6f174aeda71ee5bf120152abb01dca1cb9043db720",
     "interpretation_sha256": "08a02758384eb491e5d1f5b966c6aa04988990334fecaa7e616bf3c0983da8f4",
-    "declaration_fingerprint": "2c297d4186407e39115187d1244911ded54175d4bd4c9569af4dec4c61c2aa16",
+    "declaration_fingerprint": "82dd4778541e4759d0ff96c658db618bc36d7a384e61a41fb6dfc3a640ba8ac0",
     "toolchain": "leanprover/lean4:v4.23.0",
     "binding_sha256": "833c04802dfc481c7db0dfb309861f70b43a72c93aab845b3bfdb2b17a3b44f9"
   },
@@ -148,5 +148,5 @@
     "dependencies": [],
     "expected_scope": "Criminal Code 441 (CC-441-BUILDING). Declared findings for prohibition before overrides. Test: p1&p2."
   },
-  "envelope_id": "24b7c3b2cd149d3decfe316953669d99ee48ae9b5be9e0c4a43c7c488222b1cc"
+  "envelope_id": "d10d093fe482f7ab37c4d4e3bf1d32e9d9393dfe1e64d5863e76137a2441900d"
 }

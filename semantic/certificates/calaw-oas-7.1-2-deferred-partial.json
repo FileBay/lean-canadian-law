@@ -85,7 +85,7 @@
   "freshness_inputs": {
     "source_sha256": "d906b97ed35efe342a16c31fbdc4678c4373016735fd377c1413d5252a2bdd43",
     "interpretation_sha256": "7d73a469a41102dc3382d2514aff2e261cf61534dd32e1b8d4eb32d45fd76289",
-    "declaration_fingerprint": "2c297d4186407e39115187d1244911ded54175d4bd4c9569af4dec4c61c2aa16",
+    "declaration_fingerprint": "82dd4778541e4759d0ff96c658db618bc36d7a384e61a41fb6dfc3a640ba8ac0",
     "toolchain": "leanprover/lean4:v4.23.0",
     "binding_sha256": "3c9c7211b9776c1cc0d9e87c9adc500c29c8b1d79bc61239db70bb3c828d03ee"
   },
@@ -160,5 +160,5 @@
     "dependencies": [],
     "expected_scope": "Section 7.1(2) arithmetic only: the supplied partial monthly pension at qualification increased by 0.6% of itself for each supplied counted month. Not the counting of months under subsection 7.1(4) and not the subsection 3(3) calculation."
   },
-  "envelope_id": "48a4548c4868b10baf957d2035ae28267b074085d9f42c13a767ab8399783048"
+  "envelope_id": "5d2bd2ed3067515c460540ad5c810a48e049945a56ef072ff8bd13aae45d64c8"
 }

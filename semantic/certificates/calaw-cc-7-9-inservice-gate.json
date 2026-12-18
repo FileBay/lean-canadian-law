@@ -84,7 +84,7 @@
   "freshness_inputs": {
     "source_sha256": "12559274ae3c4047b7ee442bf31ca977a186b8b0562d4d7691baa2c7b402a214",
     "interpretation_sha256": "ccb898a06b9043c47ffd8a3a4ea0269da23122f6caf7dcf42576dd117fed301d",
-    "declaration_fingerprint": "2c297d4186407e39115187d1244911ded54175d4bd4c9569af4dec4c61c2aa16",
+    "declaration_fingerprint": "82dd4778541e4759d0ff96c658db618bc36d7a384e61a41fb6dfc3a640ba8ac0",
     "toolchain": "leanprover/lean4:v4.23.0",
     "binding_sha256": "5b77bc520007d636807f32dac1bd7ed00617c6e72934499bb85f58cfad75fa16"
   },
@@ -152,5 +152,5 @@
     "dependencies": [],
     "expected_scope": "Criminal Code s. 7(9) (CC-7-9-INSERVICE). Declared-finding interpretation of the definition before overrides. Test: preparationBegun & (beforeApplicableCancellation | withinLandingWindow | stillInFlight)."
   },
-  "envelope_id": "d1e6f7aec7ee24a04daa21596d08e2dfb20092cc946aab4086acce1a15f3ea41"
+  "envelope_id": "4bbf6fab4d66b8e6f6505c46a85d3258086735d6b0eaf586219f23a04c5f6f2d"
 }

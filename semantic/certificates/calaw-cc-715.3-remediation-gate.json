@@ -84,7 +84,7 @@
   "freshness_inputs": {
     "source_sha256": "b33a33356090a0f4d1cfbf16f02b7527b3a210050c0865b73250beb0771abc2f",
     "interpretation_sha256": "a1061b9c27da71ad6a6970ea5a61e788190718c7cd09b634f630222d037d98db",
-    "declaration_fingerprint": "2c297d4186407e39115187d1244911ded54175d4bd4c9569af4dec4c61c2aa16",
+    "declaration_fingerprint": "82dd4778541e4759d0ff96c658db618bc36d7a384e61a41fb6dfc3a640ba8ac0",
     "toolchain": "leanprover/lean4:v4.23.0",
     "binding_sha256": "bacd3ebd969126671c16983361fef7b2c07e41b0ddb8e2d8ff38c2412518debf"
   },
@@ -151,5 +151,5 @@
     "dependencies": [],
     "expected_scope": "Criminal Code 715.3 (CC-715.3-REMEDIATION). Declared findings for definition before overrides. Test: accusedOrganization&prosecutor&agreementToStayOnCompliance."
   },
-  "envelope_id": "7090ab6cc561dbda41edcaf7f34269a772d639c557ae9cf928b27cb2ebdeb947"
+  "envelope_id": "795cd1644a12dc1cee80f632769784a50fb113e85ce0c1e5e38b2eed08c6868e"
 }

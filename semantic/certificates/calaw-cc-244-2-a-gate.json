@@ -84,7 +84,7 @@
   "freshness_inputs": {
     "source_sha256": "8958ad2f6f4b0794a3688b2ac9d916afe7e08065bca8cab92284d2b73b5397dd",
     "interpretation_sha256": "cf742030ed17fc88642637ca6391cebc404ec0babe2541a1f765b778eeba75e5",
-    "declaration_fingerprint": "2c297d4186407e39115187d1244911ded54175d4bd4c9569af4dec4c61c2aa16",
+    "declaration_fingerprint": "82dd4778541e4759d0ff96c658db618bc36d7a384e61a41fb6dfc3a640ba8ac0",
     "toolchain": "leanprover/lean4:v4.23.0",
     "binding_sha256": "0bceddd3a4ce905717f4ab5766c836f88d5174cf91d16c758d0e0ed9e36d83eb"
   },
@@ -149,5 +149,5 @@
     "dependencies": [],
     "expected_scope": "Criminal Code 244(2)(a) (CC-244-2-a). Typed condition before overrides. Test: commitsOffenceUnderS244_1&(restrictedOrProhibitedFirearmUsed|committedForCriminalOrganization)."
   },
-  "envelope_id": "85871ae368d5804b7717b07b659c70fc7113576eb29eefa4e42107313d93cf3d"
+  "envelope_id": "6a1b8515fcda091599ca2b1fc8576e4b5fe5394b5b83c04b95b7be574c80c042"
 }

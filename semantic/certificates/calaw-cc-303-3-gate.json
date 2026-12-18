@@ -84,7 +84,7 @@
   "freshness_inputs": {
     "source_sha256": "a655e91a16ada54779092f7fc9b96116a77b6438eace0a971ef4feca045f15db",
     "interpretation_sha256": "673eca7b2ddb7191aceb9229c479f111960c390a8b057f848e5656bf3087e806",
-    "declaration_fingerprint": "2c297d4186407e39115187d1244911ded54175d4bd4c9569af4dec4c61c2aa16",
+    "declaration_fingerprint": "82dd4778541e4759d0ff96c658db618bc36d7a384e61a41fb6dfc3a640ba8ac0",
     "toolchain": "leanprover/lean4:v4.23.0",
     "binding_sha256": "3ddab9db5c67c47ccb8462596dd1fb797b6d77642816f5ab916b4b5860096a93"
   },
@@ -152,5 +152,5 @@
     "dependencies": [],
     "expected_scope": "Criminal Code 303(3) (CC-303-3). Typed condition before overrides. Test: sellsNumberOrPartOfNewspaperContainingLibel&!knowsNumberOrPartContainsDefamatoryMatter&!knowsDefamatoryMatterHabituallyContainedInNewspaper&noOtherGroundForLibel."
   },
-  "envelope_id": "fb135a41a9c727fa01fdc7762c7bd498ca5e197b5228bc00472fe33d96212562"
+  "envelope_id": "fc1439415c9feb2fede0872b504fdbe57063a6921015d15ed54061eb8fb3394b"
 }

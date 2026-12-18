@@ -84,7 +84,7 @@
   "freshness_inputs": {
     "source_sha256": "76cbc2d56eb1ecbd790f14745a75425a4ac2648359cba9ec358484b98f6be823",
     "interpretation_sha256": "78ae0d20bc842745828b7fc2bd51b93a4067f35e7c17330434030f27d4036310",
-    "declaration_fingerprint": "2c297d4186407e39115187d1244911ded54175d4bd4c9569af4dec4c61c2aa16",
+    "declaration_fingerprint": "82dd4778541e4759d0ff96c658db618bc36d7a384e61a41fb6dfc3a640ba8ac0",
     "toolchain": "leanprover/lean4:v4.23.0",
     "binding_sha256": "8fa211074d7b5b818e88dfca1410f20e7e0123bc0fd3744245079f766a9cc134"
   },
@@ -154,5 +154,5 @@
     "dependencies": [],
     "expected_scope": "Criminal Code 785 (CC-785-PROSECUTOR). Declared findings for definition before overrides. Test: partXXVII&(attorneyGeneral|representativeOfAttorneyGeneral|(!attorneyGeneralIntervenes&(informant|representativeOfInformant)))."
   },
-  "envelope_id": "f43642ef98d18960c228eff8b8d989080cf4079e6a0043bf3f81acd9a7e721c8"
+  "envelope_id": "d6c0d5970df773139bd97ce0c91aaec9393e3915dd04ca9f2053465a3d4f71ce"
 }

@@ -84,7 +84,7 @@
   "freshness_inputs": {
     "source_sha256": "145b7c4ff9f13beab9b4020dd2e8c8650a71faac7f2942a8dcd9032fb0d60aa1",
     "interpretation_sha256": "744b307ccea70764e1cce517acb5825e70ef9c232747962c34a1943126164625",
-    "declaration_fingerprint": "2c297d4186407e39115187d1244911ded54175d4bd4c9569af4dec4c61c2aa16",
+    "declaration_fingerprint": "82dd4778541e4759d0ff96c658db618bc36d7a384e61a41fb6dfc3a640ba8ac0",
     "toolchain": "leanprover/lean4:v4.23.0",
     "binding_sha256": "bbd8eebbe8dd134d09d1374301196a6a94db434d1d258e19898d75cf8c40c889"
   },
@@ -149,5 +149,5 @@
     "dependencies": [],
     "expected_scope": "Criminal Code 702(1) (CC-702-1). Declared findings for definition before overrides. Test: (provincialJudge|listedCourt)&subpoena."
   },
-  "envelope_id": "26f2f179313218eb45469e769b249f56cab2c857070e23722ac925c9715fe238"
+  "envelope_id": "dfe8398540b3d3c44a50180f48d0faf64e171f0482785da8f939910ec65e1f1d"
 }

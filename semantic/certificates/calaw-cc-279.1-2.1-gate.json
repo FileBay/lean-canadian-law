@@ -84,7 +84,7 @@
   "freshness_inputs": {
     "source_sha256": "651c9e9a1fd97318aada72e004c584b426b2c36ae0416b5213e0ffc6132358f5",
     "interpretation_sha256": "d78d967f03cca6f9d395d8d04eb6456a623fc0e882ced951fe8a578877653f1f",
-    "declaration_fingerprint": "2c297d4186407e39115187d1244911ded54175d4bd4c9569af4dec4c61c2aa16",
+    "declaration_fingerprint": "82dd4778541e4759d0ff96c658db618bc36d7a384e61a41fb6dfc3a640ba8ac0",
     "toolchain": "leanprover/lean4:v4.23.0",
     "binding_sha256": "1a4e4f91f18d2e615326fe2463f64afcce0760c6941e4a2b74b20ed20ce6481c"
   },
@@ -151,5 +151,5 @@
     "dependencies": [],
     "expected_scope": "Criminal Code 279.1(2.1) (CC-279.1-2.1). Typed condition before overrides. Test: (earlierConvictionUnderS279pt1|earlierConvictionUnderS85_1_2_Or_S244_Or_S244_2|earlierConvictionUnderS220_236_239_272_273_279_1_344_Or_346&firearmUsedInEarlierPredicateOffence)&yearsElapsedNonCustodyUnder_10."
   },
-  "envelope_id": "8fec0412ebeeec340decf3a751611139340ac4a5bc0cfbf82ba61a93ea1c91c2"
+  "envelope_id": "0083ab280a57f3dd5a6f9ae7921f2d0ae825923ef2a2fa10a79a82607a08a655"
 }

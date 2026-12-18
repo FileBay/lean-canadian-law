@@ -84,7 +84,7 @@
   "freshness_inputs": {
     "source_sha256": "a3595ccffe5801596fd88c4356c235bbbbde22b1682b0f3f3fa1c41ee4876c6e",
     "interpretation_sha256": "a5a5f0d13a94db0bdf34564086b831f89e0f6840ca14a7e237dacb4efb4ff9d6",
-    "declaration_fingerprint": "2c297d4186407e39115187d1244911ded54175d4bd4c9569af4dec4c61c2aa16",
+    "declaration_fingerprint": "82dd4778541e4759d0ff96c658db618bc36d7a384e61a41fb6dfc3a640ba8ac0",
     "toolchain": "leanprover/lean4:v4.23.0",
     "binding_sha256": "8d3b497673db74d40007690482d4c82e098e939638124ecaecd145b1f4c03e09"
   },
@@ -148,5 +148,5 @@
     "dependencies": [],
     "expected_scope": "Criminal Code 216 (CC-216). Typed condition before overrides. Test: undertakesMedicalOrLifeEndangeringAct&!isCaseOfNecessity."
   },
-  "envelope_id": "8b13ff074871aac98742429a3ea14f3c5ef5d9495f0f2bf821c8f2d0223fa813"
+  "envelope_id": "45e489eba52f36443f57bf5b645a16932ba18a65ae9584cd42104abe0385e97c"
 }
