@@ -56,7 +56,7 @@
 
 ## Comparison with prior runs
 
-Prior run in `verifications/cc-sentencing-dispositions-discharge/steward-second-reading-final-2026-12-16.json` (same-family OpenAI Codex GPT-6 second reading, post-fix): judged `136 of 136` fields `ok` across `kind, actor, statement, conditions, overrides, quote, formula, defLinks` (evaluating `amounts` via golden checks rather than as a separate field). After writing our blind verdicts, comparison shows **6 field-level disagreements** (`CC-730-2/kind`, `CC-730-2/actor`, `CC-730-4A/conditions`, `CC-731.1-2/actor`, `CC-732-1B/conditions`, `CC-732-2/conditions`) where this cross-family run judged `wrong` (`3`) or `contestable` (`3`) and the prior same-family final run judged `ok`. This run also supplies the missing Layer 4 cross-family bilingual audit noted on the prior run's `notChecked` list.
+Prior run in `verifications/cc-sentencing-dispositions-discharge/steward-second-reading-final-2026-12-16.json` (same-family OpenAI Codex GPT-6 second reading, post-fix): judged `136 of 136` fields `ok` across `kind, actor, statement, conditions, overrides, quote, formula, defLinks` (evaluating `amounts` via golden checks rather than as a separate field). After writing our blind verdicts, comparison shows **6 field-level disagreements** (`CC-730-2/kind`, `CC-730-2/actor`, `CC-730-4A/conditions`, `CC-731.1-2/actor`, `CC-732-1B/conditions`, `CC-732-2/conditions`) where this cross-family run judged `wrong` (`3`) or `contestable` (`3`) and the prior same-family final run judged `ok`. The prior run already checked both English and French. This run supplies the deferred Layer 4 cross-family judgement; its six disagreements remain open for third-family adjudication.
 
 ## Not checked
 
