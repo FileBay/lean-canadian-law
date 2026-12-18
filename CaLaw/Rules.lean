@@ -9289,6 +9289,146 @@ def CommissionEvidenceCond.eval (c : CommissionEvidenceCase) :
       c.evidenceTakenUnderSection712 && c.processConformsToLocalLaw &&
         c.processNotContraryToFundamentalJustice
 
+inductive RecordedEvidenceCond where
+  | priorEvidence | originalChargeEvidence | permittedInquiryAbsence | abscondedPrior
+  | evidenceReceivedUnder540 | officerTranscript | officerNotice | officerAttendance
+  | permittedOfficerAbsence | abscondedOfficer | officerEvidenceReceivedUnder540
+  | youthRecording | youthRecordingOrder | disabilityRecording | disabilityRecordingOrder
+  deriving DecidableEq, Repr
+
+/-- Established facts about one witness, record and proceeding. Each condition
+    evaluates its own rule. Resolve the s. 540(7) exclusions and transcript
+    notice and override rules before drawing any admission conclusion. -/
+structure RecordedEvidenceCase where
+  atTrialOfAccused : Bool := false
+  prosecutionForAnotherOffence : Bool := false
+  evidenceFromPriorTrialInvestigationOrInquiryOfSameCharge : Bool := false
+  refusesOathOrTestimony : Bool := false
+  swornFactsSupportStatutoryUnavailability : Bool := false
+  presenceProved : Bool := false
+  accusedProvedLackOfFullCrossExamination : Bool := false
+  evidenceFromInquiryOrInvestigationAgainstSameAccused : Bool := false
+  proofAndAdmissionMatchOriginalCharge : Bool := false
+  absencePermittedUnder537 : Bool := false
+  evidenceTakenAtThatInquiryDuringAbsence : Bool := false
+  absentWhenEvidenceTakenBecauseAbsconded : Bool := false
+  atPriorTrialInquiryOrProceedingRespectingAccused : Bool := false
+  receivedUnder540Seven : Bool := false
+  isSection183PoliceOfficer : Bool := false
+  officerTranscriptAtIssueUnder715Point01 : Bool := false
+  givenInPresenceAtVoirDireOrInquiryForTrial : Bool := false
+  producingPartyGaveReasonableNoticeToOpposingParty : Bool := false
+  producingPartyGaveCopyToOpposingParty : Bool := false
+  inquiryHeldInRelationToTrial : Bool := false
+  atVoirDireOrInquiry : Bool := false
+  proceedingAgainstAccused : Bool := false
+  witnessAgeAtAllegedOffence : Option Nat := none
+  canCommunicateEvidence : Bool := false
+  communicationDifficultBecauseOfMentalOrPhysicalDisability : Bool := false
+  videoMadeWithinReasonableTimeAfterAllegedOffence : Bool := false
+  videoDescribesActsComplainedOf : Bool := false
+  adoptsVideoWhileTestifying : Bool := false
+  presidingJudgeOrJusticeConsidersAdmissionWouldInterfere : Bool := false
+  recordingReferredToIn715OneOne : Bool := false
+  recordingReferredToIn715TwoOne : Bool := false
+  deriving Repr
+
+def RecordedEvidenceCond.eval (c : RecordedEvidenceCase) : RecordedEvidenceCond → Bool
+  | .priorEvidence =>
+      c.atTrialOfAccused && c.evidenceFromPriorTrialInvestigationOrInquiryOfSameCharge &&
+        (c.refusesOathOrTestimony || c.swornFactsSupportStatutoryUnavailability) &&
+        c.presenceProved && !c.accusedProvedLackOfFullCrossExamination
+  | .originalChargeEvidence =>
+      c.prosecutionForAnotherOffence && c.evidenceFromInquiryOrInvestigationAgainstSameAccused &&
+        c.proofAndAdmissionMatchOriginalCharge
+  | .permittedInquiryAbsence => c.absencePermittedUnder537 && c.evidenceTakenAtThatInquiryDuringAbsence
+  | .abscondedPrior =>
+      c.absentWhenEvidenceTakenBecauseAbsconded && c.atPriorTrialInquiryOrProceedingRespectingAccused
+  | .evidenceReceivedUnder540 | .officerEvidenceReceivedUnder540 => c.receivedUnder540Seven
+  | .officerTranscript =>
+      c.atTrialOfAccused && c.isSection183PoliceOfficer && c.givenInPresenceAtVoirDireOrInquiryForTrial
+  | .officerNotice =>
+      c.producingPartyGaveReasonableNoticeToOpposingParty && c.producingPartyGaveCopyToOpposingParty
+  | .officerAttendance => c.isSection183PoliceOfficer && c.officerTranscriptAtIssueUnder715Point01
+  | .permittedOfficerAbsence =>
+      c.isSection183PoliceOfficer && c.absencePermittedUnder537 &&
+        c.evidenceTakenAtThatInquiryDuringAbsence && c.inquiryHeldInRelationToTrial
+  | .abscondedOfficer => c.absentWhenEvidenceTakenBecauseAbsconded && c.atVoirDireOrInquiry
+  | .youthRecording =>
+      c.proceedingAgainstAccused && c.witnessAgeAtAllegedOffence.any (fun age => age < 18) &&
+        c.videoMadeWithinReasonableTimeAfterAllegedOffence && c.videoDescribesActsComplainedOf &&
+        c.adoptsVideoWhileTestifying && !c.presidingJudgeOrJusticeConsidersAdmissionWouldInterfere
+  | .youthRecordingOrder => c.recordingReferredToIn715OneOne
+  | .disabilityRecording =>
+      c.proceedingAgainstAccused && c.canCommunicateEvidence &&
+        c.communicationDifficultBecauseOfMentalOrPhysicalDisability &&
+        c.videoMadeWithinReasonableTimeAfterAllegedOffence && c.videoDescribesActsComplainedOf &&
+        c.adoptsVideoWhileTestifying && !c.presidingJudgeOrJusticeConsidersAdmissionWouldInterfere
+  | .disabilityRecordingOrder => c.recordingReferredToIn715TwoOne
+inductive RemoteAccusedTrialStage where
+  | preliminaryInquiry | summaryConvictionTrial | indictableJudgeTrial
+  /-- Any moment when the jury is not receiving evidence, including a pause. -/
+  | indictableJuryNotReceivingEvidence
+  | indictableJuryReceivingEvidence
+  deriving DecidableEq, Repr
+
+inductive RemoteAccusedFactor where
+  | locationAndPersonalCircumstances | inPersonCosts | suitabilityOfLocation
+  | fairAndPublicHearing | natureAndSeriousnessOfOffence
+  deriving DecidableEq, Repr
+
+inductive RemoteAttendanceDecision where
+  | deniedRemoteRequest | allowedRemoteAppearanceOrParticipation
+  | requiredRemoteAppearanceOrParticipation
+  deriving DecidableEq, Repr
+
+/-- Established facts for individual rules in ss. 715.21–715.233.
+    Stage, custody and consent concern the same accused and proceeding.
+    A local permission is subject to the separately evaluated safeguards. -/
+structure RemoteAccusedCase where
+  appearsParticipatesOrPresides : Bool := false
+  codeProvidesDifferentArrangement : Bool := false
+  partXXIIOneDecision : Option RemoteAttendanceDecision := none
+  decidingAccusedOrOffenderRemoteAppearanceUnder715231To241 : Bool := false
+  courtConsidersMethodAppropriateInAllCircumstances : Bool := false
+  consideredFactors : List RemoteAccusedFactor := []
+  stage : Option RemoteAccusedTrialStage := none
+  accusedInCustody : Option Bool := none
+  accusedConsentsToVideo : Bool := false
+  prosecutorConsentsToVideo : Bool := false
+  deriving Repr
+
+inductive RemoteAccusedCond where
+  | inPersonDefault | reasonsOnDenial | discontinueRemote
+  | appropriateness | preliminaryVideo | summaryVideoOutsideCustody
+  | summaryVideoInCustody | indictableVideo | juryEvidenceVideoBar
+  deriving DecidableEq, Repr
+
+def RemoteAccusedCond.eval (c : RemoteAccusedCase) : RemoteAccusedCond → Bool
+  | .inPersonDefault => c.appearsParticipatesOrPresides && !c.codeProvidesDifferentArrangement
+  | .reasonsOnDenial => c.partXXIIOneDecision == some .deniedRemoteRequest
+  | .discontinueRemote =>
+      c.partXXIIOneDecision == some .allowedRemoteAppearanceOrParticipation ||
+        c.partXXIIOneDecision == some .requiredRemoteAppearanceOrParticipation
+  | .appropriateness =>
+      c.decidingAccusedOrOffenderRemoteAppearanceUnder715231To241 &&
+        c.courtConsidersMethodAppropriateInAllCircumstances &&
+        ([.locationAndPersonalCircumstances, .inPersonCosts, .suitabilityOfLocation,
+          .fairAndPublicHearing, .natureAndSeriousnessOfOffence] : List RemoteAccusedFactor).all
+            (fun factor => c.consideredFactors.contains factor)
+  | .preliminaryVideo =>
+      c.stage == some .preliminaryInquiry && c.accusedConsentsToVideo && c.prosecutorConsentsToVideo
+  | .summaryVideoOutsideCustody =>
+      c.stage == some .summaryConvictionTrial && c.accusedInCustody == some false &&
+        c.accusedConsentsToVideo && c.prosecutorConsentsToVideo
+  | .summaryVideoInCustody =>
+      c.stage == some .summaryConvictionTrial && c.accusedInCustody == some true &&
+        c.accusedConsentsToVideo
+  | .indictableVideo =>
+      (c.stage == some .indictableJudgeTrial || c.stage == some .indictableJuryNotReceivingEvidence) &&
+        c.accusedConsentsToVideo && c.prosecutorConsentsToVideo
+  | .juryEvidenceVideoBar => c.stage == some .indictableJuryReceivingEvidence
+
 /-- One hand-encoded rule. `provision` is the designation of
     the provision encoded (for example `"25(3)"`); `sectionLabel` is
     its section label in the structural layer (for example
@@ -9432,6 +9572,8 @@ structure Rule where
   extraordinaryRemedyCond : Option ExtraordinaryRemedyCond := none
   summaryConvictionInformationCond : Option SummaryConvictionInformationCond := none
   remoteWitnessCond : Option RemoteWitnessCond := none
+  recordedEvidenceCond : Option RecordedEvidenceCond := none
+  remoteAccusedCond : Option RemoteAccusedCond := none
   commissionEvidenceCond : Option CommissionEvidenceCond := none
   ccBhtCond : Option CcBhtCond := none
   /-- Alternative sets of jointly required facts for Division IV applicability. -/
