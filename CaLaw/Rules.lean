@@ -2492,6 +2492,18 @@ structure ContributionCase where
   agreementUnderSubsection4_3InForce : Bool := false
   employmentInParagraph6_2_aIndustries : Bool := false
   termsProvideForCashRemuneration : Bool := false
+  employmentOfACasualNature : Bool := false
+  otherwiseThanForEmployersTradeOrBusiness : Bool := false
+  employmentBySpouseOrCommonLawPartner : Bool := false
+  remunerationDeductibleUnderIncomeTaxAct : Bool := false
+  memberOfReligiousOrderWithVowOfPerpetualPoverty : Bool := false
+  remunerationPaidDirectlyOrByMemberToTheOrder : Bool := false
+  noCashRemunerationPaid : Bool := false
+  employedPersonIsChildOfEmployer : Bool := false
+  employedPersonIsMaintainedByEmployer : Bool := false
+  employmentInCanadaByEmployerEmployingPersonsInCanada : Bool := false
+  employerExemptUnderReciprocalAgreement : Bool := false
+  earningsNotIncludedInIncomeUnderIncomeTaxAct : Bool := false
   residentInCanadaForItaDuringYear : Bool := false
   hasContributorySelfEmployedEarnings : Bool := false
   sectExistedInCanadaOn1966Jan1 : Bool := false
@@ -2533,6 +2545,46 @@ inductive ContributionFact where
   /-- s. 6(2)(a), the working-day limb: the employment is on
       terms providing for payment of cash remuneration. -/
   | termsProvideForCashRemuneration
+  /-- s. 6(2)(b): the employment is of a casual nature. -/
+  | employmentOfACasualNature
+  /-- s. 6(2)(b): the employment is otherwise than for the
+      purpose of the employer's trade or business. -/
+  | otherwiseThanForEmployersTradeOrBusiness
+  /-- s. 6(2)(d): the person is employed by their spouse or
+      common-law partner. -/
+  | employmentBySpouseOrCommonLawPartner
+  /-- s. 6(2)(d), the "unless" limb: the remuneration paid to
+      the person may be deducted under the Income Tax Act in
+      computing the income of the spouse or common-law partner.
+      Excepted employment under (d) is that employment when this
+      fact does not hold. -/
+  | remunerationDeductibleUnderIncomeTaxAct
+  /-- s. 6(2)(e): the person is a member of a religious order
+      who has taken a vow of perpetual poverty. -/
+  | memberOfReligiousOrderWithVowOfPerpetualPoverty
+  /-- s. 6(2)(e): the member's remuneration is paid to the
+      order, either directly or by the member. -/
+  | remunerationPaidDirectlyOrByMemberToTheOrder
+  /-- s. 6(2)(f): no cash remuneration is paid for the
+      employment. This is not the s. 6(2)(a) dollar test. -/
+  | noCashRemunerationPaid
+  /-- s. 6(2)(f): the person employed is the child of the
+      employer. -/
+  | employedPersonIsChildOfEmployer
+  /-- s. 6(2)(f): the person employed is maintained by the
+      employer. -/
+  | employedPersonIsMaintainedByEmployer
+  /-- s. 6(2)(h): the employment is in Canada by an employer
+      who employs persons in Canada. -/
+  | employmentInCanadaByEmployerEmployingPersonsInCanada
+  /-- s. 6(2)(h): under a reciprocal agreement between Canada
+      and another country, the employer is exempt from liability
+      to make the contributions this Act imposes on an employer. -/
+  | employerExemptUnderReciprocalAgreement
+  /-- s. 6(2)(j.1): the earnings from the employment are not
+      included in computing income for purposes of the Income
+      Tax Act. -/
+  | earningsNotIncludedInIncomeUnderIncomeTaxAct
   /-- s. 10(1): the individual is resident in Canada for the
       purposes of the Income Tax Act during the year. This is
       not `Cond.residentThroughout`. -/
@@ -2564,8 +2616,9 @@ inductive ContributionFact where
   /-- s. 13(3.1) and (3.2): the person or their representative
       has made an election under subsection 13(3). -/
   | electionMadeUnderSubsection13_3
-  /-- s. 14(c): the person is an Indian as defined in the
-      Indian Act. -/
+  /-- The person is an Indian as defined in the Indian Act.
+      s. 14(c) and s. 6(2)(j.1) both use that status. What
+      counts as an Indian is fixed by the Indian Act. -/
   | isIndianAsDefinedInIndianAct
   /-- s. 14(c): the income is included to the extent the
       regulations provide. The dollar quantum of that extent
@@ -2606,6 +2659,27 @@ def contributionFactHolds (c : ContributionCase) : ContributionFact → Bool
   | .agreementUnderSubsection4_3InForce => c.agreementUnderSubsection4_3InForce
   | .employmentInParagraph6_2_aIndustries => c.employmentInParagraph6_2_aIndustries
   | .termsProvideForCashRemuneration => c.termsProvideForCashRemuneration
+  | .employmentOfACasualNature => c.employmentOfACasualNature
+  | .otherwiseThanForEmployersTradeOrBusiness =>
+      c.otherwiseThanForEmployersTradeOrBusiness
+  | .employmentBySpouseOrCommonLawPartner =>
+      c.employmentBySpouseOrCommonLawPartner
+  | .remunerationDeductibleUnderIncomeTaxAct =>
+      c.remunerationDeductibleUnderIncomeTaxAct
+  | .memberOfReligiousOrderWithVowOfPerpetualPoverty =>
+      c.memberOfReligiousOrderWithVowOfPerpetualPoverty
+  | .remunerationPaidDirectlyOrByMemberToTheOrder =>
+      c.remunerationPaidDirectlyOrByMemberToTheOrder
+  | .noCashRemunerationPaid => c.noCashRemunerationPaid
+  | .employedPersonIsChildOfEmployer => c.employedPersonIsChildOfEmployer
+  | .employedPersonIsMaintainedByEmployer =>
+      c.employedPersonIsMaintainedByEmployer
+  | .employmentInCanadaByEmployerEmployingPersonsInCanada =>
+      c.employmentInCanadaByEmployerEmployingPersonsInCanada
+  | .employerExemptUnderReciprocalAgreement =>
+      c.employerExemptUnderReciprocalAgreement
+  | .earningsNotIncludedInIncomeUnderIncomeTaxAct =>
+      c.earningsNotIncludedInIncomeUnderIncomeTaxAct
   | .residentInCanadaForItaDuringYear => c.residentInCanadaForItaDuringYear
   | .hasContributorySelfEmployedEarnings => c.hasContributorySelfEmployedEarnings
   | .sectExistedInCanadaOn1966Jan1 => c.sectExistedInCanadaOn1966Jan1
