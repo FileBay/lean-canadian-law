@@ -20,7 +20,7 @@ Judged all four rules and all eight fields (32 field verdicts): CLC-230-1, CLC-2
 
 ## Findings
 
-Five field defects: statement (3), conditions (1), overrides (1); wrong (5), missing (1), contestable (0).
+Five field defects: statement (3), conditions (1), overrides (1); wrong (4), missing (1), contestable (0).
 
 - **CLC-230-1, statement — wrong:** the summary omits the wage-in-lieu requirement to pay at the regular rate for regular hours, although the statute says “at their regular rate of wages for their regular hours of work.”
 - **CLC-230-2.2, statement — wrong:** “Check the outer deadline” is a reader instruction, not the employer's duty to provide a written benefits statement. The rule does not state the individual route deadlines.
