@@ -9,7 +9,7 @@ Claim #1628, statement `stmt-c796e0dd`. The operative scope is Criminal Code Par
 - Section 825 requires proof of notice and proof of the applicable ground. Paragraph (a) concerns noncompliance with a condition of a release order or recognizance. Paragraph (b) concerns an appeal that has not been proceeded with or was abandoned.
 - Section 827(3) requires production of the certificate issued under subsection (2) before the justice can use the Form 26 committal power. Section 828(2) identifies a justice for the same territorial division.
 
-[Criminal Code ss. 822–828](https://laws-lois.justice.gc.ca/eng/acts/C-46/page-147.html) · [Protecting Victims Act, s. 108](https://laws-lois.justice.gc.ca/eng/acts/C-46/rpdc.html)
+[Criminal Code ss. 822–828](https://laws-lois.justice.gc.ca/eng/acts/C-46/page-147.html) · [Protecting Victims Act, s. 108](https://www.parl.ca/DocumentViewer/en/45-1/bill/C-16/royal-assent?col=2)
 
 ## Definition closure
 
