@@ -1,0 +1,64 @@
+[
+  {
+    "id": "part_x_goods_definition",
+    "facts": "A question arises under Part X of the Criminal Code as to whether an item that is the subject of trade or commerce constitutes 'goods' (French: 'marchandises').",
+    "expected": "Under section 379, anything that is the subject of trade or commerce is 'goods' for the purposes of Part X.",
+    "rules": [
+      "CC-379"
+    ]
+  },
+  {
+    "id": "public_market_price_manipulation",
+    "facts": "An accused, by deceit with intent to defraud, affects the public market price of shares offered for sale to the public, even though the deceit is not a false pretence under section 361.",
+    "expected": "Under subsection 380(2), the accused is guilty of an indictable offence and liable to imprisonment for a term not exceeding 14 years.",
+    "rules": [
+      "CC-380-2"
+    ]
+  },
+  {
+    "id": "million_dollar_strict_threshold_and_narrow_scope",
+    "facts": "A court sentences an offender for a section 382 market-manipulation fraud whose value was exactly $1,000,000, and separately sentences another offender for a section 400 false-prospectus fraud whose value was $1,000,001.",
+    "expected": "Subsection 380.1(1.1) applies only to sections 382, 382.1 and 400 (not section 380) and requires a value strictly exceeding $1,000,000: $1,000,000 does not trigger the statutory aggravator, whereas $1,000,001 does.",
+    "rules": [
+      "CC-380.1-1.1"
+    ]
+  },
+  {
+    "id": "non_mitigating_reputation_and_record_duty",
+    "facts": "An offender convicted under section 380 asks the sentencing court to treat their high community standing and professional employment skills as mitigating factors, although those skills and reputation were used to commit the fraud.",
+    "expected": "Under subsection 380.1(2), the court must not consider employment, employment skills, or community status or reputation as mitigating circumstances where they were relevant to, contributed to, or were used in committing the offence; under subsection 380.1(3), the court must cause the aggravating and mitigating circumstances taken into account to be stated in the record.",
+    "rules": [
+      "CC-380.1-2",
+      "CC-380.1-3"
+    ]
+  },
+  {
+    "id": "prohibition_order_discharge_predicate_and_variation",
+    "facts": "An offender is conditionally discharged on the conditions prescribed in a probation order under section 730 for a subsection 380(1) fraud offence. The court imposes a 10-year prohibition order barring employment or volunteering involving authority over another person's real property, money or valuable security; later, the offender applies to vary its conditions due to changed circumstances.",
+    "expected": "Subsection 380.2(1) reaches subsection 380(1) offences including a section 730 conditional discharge on a probation order (unlike section 380.1, it does not reach sections 382, 382.1, 400 or subsection 380(2)). Duration is governed distinctly by subsection 380.2(2), and appearance and variation for changed circumstances are governed distinctly by subsection 380.2(3).",
+    "rules": [
+      "CC-380.2-1",
+      "CC-380.2-2",
+      "CC-380.2-3-APPEAR",
+      "CC-380.2-3-VARY"
+    ]
+  },
+  {
+    "id": "repealed_380_3_and_380_4_transitional_savings",
+    "facts": "A prosecutor asks a court in 2026 to apply section 380.3 or section 380.4 as a current sentencing power to a newly made restitution request and newly filed community impact statement.",
+    "expected": "Sections 380.3 and 380.4 were repealed by S.C. 2015, c. 13, s. 11 and are not general current powers. Under S.C. 2015, c. 13, ss. 38 and 39, former section 380.3 continues to apply only to restitution requests made to the court under section 380.3 before s. 11 came into force (July 23, 2015), and former section 380.4 continues to apply only to community impact statements filed with the court under section 380.4 before that date.",
+    "rules": [
+      "CC-380.3-SAVING",
+      "CC-380.4-SAVING"
+    ]
+  },
+  {
+    "id": "using_mails_to_defraud_hybrid",
+    "facts": "A person uses the mails to transmit circulars concerning a scheme devised to deceive the public and is prosecuted by indictment.",
+    "expected": "Under paragraph 381(a), the person is guilty of an indictable offence and liable to imprisonment for a term of not more than two years (with summary conviction as the alternative under paragraph 381(b)).",
+    "rules": [
+      "CC-381-A",
+      "CC-381-B"
+    ]
+  }
+]
