@@ -6064,6 +6064,24 @@
           ],
           "statementHash": "stmt-e0f39e28",
           "clearsJudgementQueue": false
+        },
+        {
+          "layer": "second-reading",
+          "who": "Independent lawyer agent, OpenAI Codex GPT-6",
+          "date": "2026-12-18",
+          "sourceVersion": "855cdfc65207a6906c414e09a77d7f93267c5356; C-46 EN/FR point-in-time 2026-07-18; SOR/2002-416 EN/FR current-to 2025-07-24",
+          "scope": "17 rules × 8 judgment fields, bilingual C-46 Part XXI.1 ss. 696.1–696.6; point-in-time 2026-07-18",
+          "found": "136/136 fields ok; 0 wrong, missing or contestable fields. Four gap calls record closure and commencement limits. One T1 accounting flag is the false positive already adjudicated in the block notes.",
+          "artifact": "verifications/cc-appeals-miscarriages/openai-codex-gpt-6-2026-12-18.json",
+          "artifactSha256": "f62238089fa70209746607fdb8c1216df28e5fa1caa32a58393de5480eaf6303",
+          "notChecked": [
+            "case law",
+            "guidance divergence",
+            "provisions outside the closure",
+            "versions after the pinned date"
+          ],
+          "statementHash": "stmt-e0f39e28",
+          "clearsJudgementQueue": false
         }
       ],
       "comparators": "not-applicable",
