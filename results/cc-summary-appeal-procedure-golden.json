@@ -1,0 +1,60 @@
+[
+  {
+    "id": "appeal-file-transmission",
+    "facts": [
+      "Notice of appeal was given under the section 815 rules.",
+      "The appeal court clerk notified the summary conviction court."
+    ],
+    "expectedRules": [
+      "CC-821-1",
+      "CC-821-1-TRANSMIT",
+      "CC-821-1-RECORD"
+    ],
+    "expectedResult": "The summary conviction court sends the record before hearing or a directed extension, and the appeal clerk keeps it with the court records."
+  },
+  {
+    "id": "non-appellant-procedural-default",
+    "facts": [
+      "A person other than the appellant did not comply with Part XXVII appeal provisions."
+    ],
+    "expectedRules": [
+      "CC-821-2"
+    ],
+    "expectedResult": "That failure alone cannot support dismissal of the appeal."
+  },
+  {
+    "id": "new-trial-default-forum",
+    "facts": [
+      "The appeal court orders a new trial.",
+      "It does not direct that the original court retry the matter."
+    ],
+    "expectedRules": [
+      "CC-822-2"
+    ],
+    "expectedResult": "The new trial is held before a different summary conviction court."
+  },
+  {
+    "id": "victim-information-readily-available",
+    "facts": [
+      "The appeal court is deciding whether to adjourn an appeal hearing.",
+      "Information about a victim's interests is readily available."
+    ],
+    "expectedRules": [
+      "CC-824-1",
+      "CC-824-2"
+    ],
+    "expectedResult": "The court has adjournment power and must consider the interests of justice, including the victim's interests."
+  },
+  {
+    "id": "unpaid-costs-certificate",
+    "facts": [
+      "Costs were not fully paid within the fixed period.",
+      "The payer is not bound by recognizance.",
+      "The entitled person applies and pays an authorized fee."
+    ],
+    "expectedRules": [
+      "CC-827-2"
+    ],
+    "expectedResult": "The clerk must issue a Form 42 certificate recording the unpaid costs."
+  }
+]
