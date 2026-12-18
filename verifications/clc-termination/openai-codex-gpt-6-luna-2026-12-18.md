@@ -42,3 +42,5 @@ The 2026-12-15 OpenAI Codex run recorded no defects. This run disagrees on the f
 - Versions after the pinned date
 
 No seeded defect packet was supplied. An isolated blind reading corroborated the principal concerns; reviewer-of-record metadata remains this OpenAI Codex run.
+
+The block concerns federal employment termination. No intersection with the CBCA or provincial Securities Acts was identified.
