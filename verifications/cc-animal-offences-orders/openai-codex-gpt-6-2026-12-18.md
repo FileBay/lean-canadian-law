@@ -2,7 +2,7 @@
 
 - **Block / claim:** `cc-animal-offences-orders`, issue #1465
 - **Run:** independent lawyer agent, OpenAI Codex GPT-6, 2026-12-18
-- **Layer:** `second-reading`. The block entry on `main` does not record the drafter’s model family. Its registry statement hash is `stmt-671411fd`; the exact child-scope hash in the claim brief is `stmt-f4bd99dd`.
+- **Layer:** `second-reading`, independent and same-family. The existing verification entry and `second-reading-final.md` record the drafter and reader as OpenAI Codex GPT-6. Its registry statement hash is `stmt-671411fd`; the exact child-scope hash in the claim brief is `stmt-f4bd99dd`.
 - **Source:** Criminal Code C-46, Justice Canada XML snapshot `855cdfc65207a6906c414e09a77d7f93267c5356`; point-in-time date 2026-07-18, English and French current to 2026-07-21. EN SHA-256 `acfbc183b0281f0e2817193a002a4a1893bb15abf8ebef5e761d3657b794e518`; FR SHA-256 `b55a7f16c667b5fbe3c6ba37d79570391e8e50f2bdde1f5c5dcf66c91831a679`.
 - **Scope:** all 55 rules, all 8 fields per rule (440 fields), provisions in ss. 445–447.1 and the repeal metadata for s. 444 and s. 447(3).
 
@@ -40,7 +40,6 @@ The `main` registry’s 2026-12-17 second-reading record reports all 385 of its 
 
 ## Not checked
 
-- French version — source text was checked for all rules; this menu item is retained as required, and unresolved bilingual cases are escalated.
 - Case law.
 - Guidance divergence.
 - Provisions outside the closure, except for the declared cross-reference packet.
