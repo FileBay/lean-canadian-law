@@ -10494,6 +10494,24 @@
           ],
           "statementHash": "stmt-7c0cda15",
           "clearsJudgementQueue": false
+        },
+        {
+          "layer": "cross-family-judge",
+          "who": "independent cross-family blind bilingual judge (all 23 rules, EN and FR): Google Gemini (Gemini 4 Hydrogen (High) runner with isolated Gemini Pro review) judging an OpenAI Codex GPT-6 family encoding",
+          "date": "2026-12-17",
+          "sourceVersion": "Justice Canada XML commit 855cdfc65207a6906c414e09a77d7f93267c5356; C-46 EN (sha256 acfbc183b0281f0e2817193a002a4a1893bb15abf8ebef5e761d3657b794e518) and FR (sha256 b55a7f16c667b5fbe3c6ba37d79570391e8e50f2bdde1f5c5dcf66c91831a679), pit-date 2026-07-18, current-date 2026-07-21; B-4 EN/FR, pit-date 2021-08-03, current-date 2026-10-19; window [2026-07-18, 2026-07-22)",
+          "scope": "23 of 23 rules, 184 of 184 fields (kind, actor, statement, conditions, amounts, formula, overrides, defLinks), English and French, ss. 361-365 (4 live sections; s. 365 verified repealed in both languages), with verbatim XML anchor verification (0 failures)",
+          "found": "10 of 23 rules ok on all 8 fields (164 ok, 4 wrong, 3 missing, 13 contestable across 184 fields; 0 anchor failures; 20 field-level disagreements with prior same-family recheck). Bilingual pass (all 23 rules): 15 agree, 3 diverge-shared-meaning, 5 diverge-escalate. Wrong/missing defects (7 fields across 5 rules): CC-361-2 actor wrong ('the court' absent from text and conflicts with s. 361(3) jury fact-finding) and statement wrong (positive framing inverts negative exclusion and contradicts conditions[1]); CC-362-1A conditions missing (omits 'obtains ... or causes it to be delivered'); CC-363-A conditions missing (omits all five verbs 'execute, make, accept, endorse or destroy'); CC-363-B conditions wrong (drops 'write, impress or affix', breaks causation, misattaches 'in order that'); CC-364-1-OFF conditions missing (omits 'fraudulently'); CC-364-2 statement wrong (first sentence omits s. 364 scope and obtaining at a qualifying business). Contestable points (13) & 6 escalations: R. v. Daoust on CC-363-A ('execute' vs 'signer', Pattern 24), CC-362-5 & CC-364-3 ('particular kind' vs 'de tout genre'), CC-364-1-OFF ('accommodation' vs 'd'autres commodités'), self-targeting exception / deeming edges on CC-362-4 and CC-364-2, CC-361-3 scope condition, CC-362-1C/1D 'for the benefit of' narrowing, and CC-363-I defLinks (CC-2-VS). No rules were modified by this run.",
+          "artifact": "verifications/cc-false-pretences/google-gemini-4-hydrogen-2026-12-17.md and verifications/cc-false-pretences/google-gemini-4-hydrogen-2026-12-17.json",
+          "artifactSha256": "dcca14458cd40e7385a79695c8b012254462c0b2e9624dc10b2787eb5094c450",
+          "notChecked": [
+            "case law",
+            "guidance divergence",
+            "provisions outside the closure",
+            "versions after the pinned date"
+          ],
+          "statementHash": "stmt-7c0cda15",
+          "clearsJudgementQueue": true
         }
       ],
       "dependsOn": [
