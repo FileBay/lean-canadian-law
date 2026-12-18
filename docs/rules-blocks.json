@@ -4390,21 +4390,40 @@
       "id": "cc-preliminary-inquiry-conclusion",
       "title": "Preliminary inquiry conclusion",
       "scope": "Part XVIII §§ 548, 549, 550 and 551",
-      "status": "unclaimed",
-      "holder": null,
-      "claimIssue": null,
+      "status": "done",
+      "holder": "djennings016",
+      "claimIssue": 1646,
       "claimedOn": null,
       "landedOn": null,
-      "updated": "2026-12-17",
+      "updated": "2026-12-18",
       "statementHash": "stmt-678232d9",
       "dependsOn": [
-        "pilot-cc"
+        "pilot-cc",
+        "cc-jury-prior-convictions-jurisdiction",
+        "cc-jury-qualifications-empanelling"
       ],
       "comparators": "not-applicable",
       "boundary": "not-applicable",
       "properties": "not-applicable",
-      "verifications": [],
-      "notes": "Unclaimed child registered under the Steward-approved ten-child split recorded on claim issue #1342. Statement hash stmt-678232d9 is computed from this exact child registry scope; no claim or draft is recorded."
+      "verifications": [
+        {
+          "layer": "second-reading",
+          "who": "Separate OpenAI Codex GPT-6 Steward reader, bilingual source-first",
+          "date": "2026-12-18",
+          "sourceVersion": "Justice Canada C-46 EN/FR, 855cdfc65207a6906c414e09a77d7f93267c5356, point-in-time July 18, 2026, current to July 21, 2026",
+          "scope": "Initial 15-record review and all 24 fields in three corrected records, with 12 records unchanged.",
+          "found": "Clear after the bilingual scope corrections, exact pinned XML checks and definition-provider closure.",
+          "artifact": "verifications/cc-preliminary-inquiry-conclusion/steward-corrective-reread.md",
+          "artifactSha256": "01ade885be380bf428638ef007215af56f3edeb09d12824a5ce7e96cbc682327",
+          "notChecked": [
+            "Case-specific applications and predecessor savings",
+            "Independent cross-family credit"
+          ],
+          "statementHash": "stmt-678232d9",
+          "clearsJudgementQueue": false
+        }
+      ],
+      "notes": "15 rules across Criminal Code Part XVIII ss. 548–551, with 3 override edges, 16 definition-link occurrences to three landed provider IDs and 2 Lean combination theorems. The paired generator verifies the official EN/FR XML hashes, point-in-time dates and scoped text; the rules reserve material bilingual differences in ss. 548(3) and 550(1), including the downstream s. 550(4) predicate. Rule export results/cc-preliminary-inquiry-conclusion-rules.json has SHA-256 a9583b48fdbc4973051c432379101ede7ba617d05c279fcd527a17cc80c2b289. The original Gemini receipt is retained in verifications/cc-preliminary-inquiry-conclusion/ as historical. Statement hash stmt-678232d9. Retained split #1342, Ref #975, claim #1646."
     },
     {
       "act": "Criminal Code (C-46)",
