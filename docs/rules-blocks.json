@@ -4520,9 +4520,25 @@
           "notChecked": [
             "Case-specific venue, procedural and discretionary outcomes and application outside the pinned date"
           ]
+        },
+        {
+          "layer": "second-reading",
+          "who": "Separate Steward OpenAI Codex GPT-6 corrective reader",
+          "date": "2026-12-18",
+          "sourceVersion": "Justice Canada laws-lois-xml 855cdfc65207a6906c414e09a77d7f93267c5356, C-46 EN/FR point-in-time 2026-07-18, current to 2026-07-21, plus paired C-38.8 source",
+          "scope": "Corrective export SHA-256 ed3c6868becd09d675a02780a7faf29f9860aab6793b088d33113186c2240f81. Bilingual reread of four revised records, comparison of the other 40 records, exact paired source and commencement checks.",
+          "found": "Pass on the exact corrective export. Verified the bilingual fraud reservation, the preserved appearance duty, the offence and definition scope, and the applicable commencement and repeal intervals.",
+          "artifact": "verifications/cc-trial-jurisdiction/steward-corrective-reread-1685.md",
+          "artifactSha256": "5ea7befa55e2b8a3e7d34085ec9d736c05a070f81fefea0c14b287d16fdb13f8",
+          "statementHash": "stmt-33d7ea53",
+          "clearsJudgementQueue": false,
+          "notChecked": [
+            "Case-specific jurisdiction and decisions depending on reserved bilingual differences",
+            "Application outside the source pin and integrated CI"
+          ]
         }
       ],
-      "notes": "44 rules covering the complete approved Part XIX child, six priority edges, 64 definition links and 63 marked prose conditions. Later #1685 Steward corrections preserve the bilingual fraud connector reservation, the scope of the §556 appearance duty and the source intervals. The original exact-export receipt remains historical and a fresh digest-specific reading is pending. English accounting notices adjudicated and French accounting clear on the scan-only overlay. References #1342 and #975. Statement hash: stmt-33d7ea53, from claim issue 1684."
+      "notes": "44 rules covering the complete approved Part XIX child, six priority edges, 64 definition links and 63 marked prose conditions. Later #1685 Steward corrections preserve the bilingual fraud connector reservation, the scope of the §556 appearance duty and the source intervals. The original exact-export receipt and the independent corrective receipt identify their respective reviewed digests. English accounting notices adjudicated and French accounting clear on the scan-only overlay. References #1342 and #975. Statement hash: stmt-33d7ea53, from claim issue 1684."
     },
     {
       "act": "Criminal Code (C-46)",
