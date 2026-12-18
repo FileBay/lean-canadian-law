@@ -84,7 +84,7 @@
   "freshness_inputs": {
     "source_sha256": "638cf31425c1d349513620baa8492b3a25d527c9f0d293885cd02ed956c3d1e1",
     "interpretation_sha256": "652a87b8449ff8bc4f4c1709e1d9201613c57f43df275bfc8974813b63c0174c",
-    "declaration_fingerprint": "2cafb241b440805db04d6092a883e4baa4f958bcf852f65c35fb6baaa7fadbb8",
+    "declaration_fingerprint": "a347cf5b0d6dfd9edfb95f93686debd7fc21fc18e48923805ad225896a2038e5",
     "toolchain": "leanprover/lean4:v4.23.0",
     "binding_sha256": "b6f8c438b73ac1c8031c9f022a4ddd15873995af60f0a468a38a220146aaa4ba"
   },
@@ -151,5 +151,5 @@
     "dependencies": [],
     "expected_scope": "Criminal Code 215(1)(c) (CC-215-1-c). Typed condition before overrides. Test: personUnderCharge&unableToWithdrawFromCharge&unableToProvideSelfNecessaries."
   },
-  "envelope_id": "b542a35e63fb6dc1d6e900332a398f24ad3e5410a5f205fb497b4486e2e81b58"
+  "envelope_id": "9f13dd9ab222fb03ef42d108aeb43d5d15914654a45d7d1e09da9bbc7e479fd5"
 }

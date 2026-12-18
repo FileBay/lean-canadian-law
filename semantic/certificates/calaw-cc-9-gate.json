@@ -84,7 +84,7 @@
   "freshness_inputs": {
     "source_sha256": "80293436603382e1fb945bdbe956fb4734af3ff9ee29b1bade812dc90d19ca0e",
     "interpretation_sha256": "0c9edebd9156b76bc33156a17a7e8f0b101f757e262ed40980588e28e40ea5b0",
-    "declaration_fingerprint": "2cafb241b440805db04d6092a883e4baa4f958bcf852f65c35fb6baaa7fadbb8",
+    "declaration_fingerprint": "a347cf5b0d6dfd9edfb95f93686debd7fc21fc18e48923805ad225896a2038e5",
     "toolchain": "leanprover/lean4:v4.23.0",
     "binding_sha256": "4a0e58c0f7b675909b9b0afcd3a6e11e6f123972ece175558520e1b14d59b2b4"
   },
@@ -154,5 +154,5 @@
     "dependencies": [],
     "expected_scope": "Criminal Code s. 9 (CC-9). Declared-finding interpretation of the prohibition before overrides. Test: (conviction | discharge730) & (commonLaw | listedUKLaw | preUnionLaw) & !savedContemptPower."
   },
-  "envelope_id": "ea2a29cb1e8ba9039573bc5a11f499fba0b067ef1bc7a997335bdb70e970f78e"
+  "envelope_id": "baa18dedd465c67b4a0b974d792078c4489283fe38aefd8f8781ed1f23ef2a63"
 }

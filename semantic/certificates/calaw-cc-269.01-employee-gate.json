@@ -84,7 +84,7 @@
   "freshness_inputs": {
     "source_sha256": "e0b2f70eb134a5a05254a63f8221bc9df40384fc940e5f08bab29763db5c0ce5",
     "interpretation_sha256": "686111245e705e0f21804c97ccd77522c402ddc5a4626f21911bd19d2ce9f257",
-    "declaration_fingerprint": "2cafb241b440805db04d6092a883e4baa4f958bcf852f65c35fb6baaa7fadbb8",
+    "declaration_fingerprint": "a347cf5b0d6dfd9edfb95f93686debd7fc21fc18e48923805ad225896a2038e5",
     "toolchain": "leanprover/lean4:v4.23.0",
     "binding_sha256": "0e0fd09fca2c92622b2c598528c3860034d622ec63be4cce3d38b9a358e4bb21"
   },
@@ -148,5 +148,5 @@
     "dependencies": [],
     "expected_scope": "Criminal Code 269.01(2) (CC-269.01-EMPLOYEE). Declared findings for definition before overrides. Test: employedOrContracted&publicTransit."
   },
-  "envelope_id": "ba7a6863e527e1fb382923f0bad99e6e10d288f4f17aebe445ac152a92cccef8"
+  "envelope_id": "f7fea21dc365ada4dc76ae2f381251b28b97d98e92861b4cbcf66feaf7826b35"
 }

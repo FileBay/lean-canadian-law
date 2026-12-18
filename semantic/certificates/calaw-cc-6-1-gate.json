@@ -84,7 +84,7 @@
   "freshness_inputs": {
     "source_sha256": "be94133d41d9ea86d920f51db1be63a1b778607f1406338ec7e7968fff75f32f",
     "interpretation_sha256": "d81333e37abae82dfdb3695629ecf05f12aac1b4e5805040519375261e33f278",
-    "declaration_fingerprint": "2cafb241b440805db04d6092a883e4baa4f958bcf852f65c35fb6baaa7fadbb8",
+    "declaration_fingerprint": "a347cf5b0d6dfd9edfb95f93686debd7fc21fc18e48923805ad225896a2038e5",
     "toolchain": "leanprover/lean4:v4.23.0",
     "binding_sha256": "1d2a6f309f220a47f37f37912e2e43bb4881141dfbb50d41dd0bc784720155c5"
   },
@@ -147,5 +147,5 @@
     "dependencies": [],
     "expected_scope": "Criminal Code s. 6(1) (CC-6-1). Typed condition before overrides. Test: enactmentCreatesOffenceAndAuthorizesPunishment."
   },
-  "envelope_id": "7274a20e2f71cd9703fb57f49ffad0d932cde771c71a32d8f4d60850660ba0c1"
+  "envelope_id": "75f552b53249dcf301cab51fba9bb0492f1eb7f974d5111c6ad2fb69f5dd306f"
 }

@@ -84,7 +84,7 @@
   "freshness_inputs": {
     "source_sha256": "75c635521b830c47659ac796001e2b9804980227ca604e3394f539971a16760e",
     "interpretation_sha256": "6c95f48b8f8bf970a4af9f1e3f201005a1f1544a2fe7be30f3a0f82479a686a9",
-    "declaration_fingerprint": "2cafb241b440805db04d6092a883e4baa4f958bcf852f65c35fb6baaa7fadbb8",
+    "declaration_fingerprint": "a347cf5b0d6dfd9edfb95f93686debd7fc21fc18e48923805ad225896a2038e5",
     "toolchain": "leanprover/lean4:v4.23.0",
     "binding_sha256": "6d89c26470d5861e61f5d09cf92add632c3026218bcf4bb1dbe12bb9d6e0729e"
   },
@@ -149,5 +149,5 @@
     "dependencies": [],
     "expected_scope": "Criminal Code 307(2) (CC-307-2). Typed condition before overrides. Test: publishesReportOfParliamentaryMarriageOrDivorceEvidence&(!hasAuthorityOrLeaveOfHouse|contraryToRuleOrderOrPracticeOfHouse)."
   },
-  "envelope_id": "df158fefeaab23f01ebd04c31e27de17a44015990625d75ef9dc1a371ed00fc8"
+  "envelope_id": "c5459e0e0dce178c0503efd05024056f099c5b224ce8bd115f77d141f175ab3a"
 }

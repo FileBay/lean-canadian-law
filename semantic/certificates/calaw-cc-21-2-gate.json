@@ -84,7 +84,7 @@
   "freshness_inputs": {
     "source_sha256": "6876a560b85ceeacdafd3e9240007b8c812e48665d9a238d12d2996add849ccd",
     "interpretation_sha256": "c8ea539a1a7935092311da4096ae53c8700f64dc158e732f2ec128999f93abc5",
-    "declaration_fingerprint": "2cafb241b440805db04d6092a883e4baa4f958bcf852f65c35fb6baaa7fadbb8",
+    "declaration_fingerprint": "a347cf5b0d6dfd9edfb95f93686debd7fc21fc18e48923805ad225896a2038e5",
     "toolchain": "leanprover/lean4:v4.23.0",
     "binding_sha256": "4d5c7f254c3fa3d0d509c4d56512c5a78935a50add00479c2d373096e6ea6a6d"
   },
@@ -151,5 +151,5 @@
     "dependencies": [],
     "expected_scope": "Criminal Code s. 21(2) (CC-21-2). Typed condition before overrides. Test: commonUnlawfulIntention & offenceCommittedInCommonPurpose & knewOrOughtToKnowProbableConsequence."
   },
-  "envelope_id": "aa194638a73b3459710f96b2fe6365f91b62ca74224ab9b27cc0810e3616860f"
+  "envelope_id": "347e4e36fdd936cef500699e7713faf207862464972262d945c23e406946e6da"
 }

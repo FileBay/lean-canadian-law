@@ -84,7 +84,7 @@
   "freshness_inputs": {
     "source_sha256": "d95cb6a3541db606fe1855e53e2e61d99f20d356357b38ca9bb8d521b436025d",
     "interpretation_sha256": "c1281c1f0a68c1265249d28d2f15b2d2a641ad90be2f2272f8b409fbd520d13d",
-    "declaration_fingerprint": "2cafb241b440805db04d6092a883e4baa4f958bcf852f65c35fb6baaa7fadbb8",
+    "declaration_fingerprint": "a347cf5b0d6dfd9edfb95f93686debd7fc21fc18e48923805ad225896a2038e5",
     "toolchain": "leanprover/lean4:v4.23.0",
     "binding_sha256": "626b7e1cf24cce3695bca10f24713ceeea2f222c7f514bcd7f17fbe70bea0d76"
   },
@@ -154,5 +154,5 @@
     "dependencies": [],
     "expected_scope": "Criminal Code s. 7(3) (CC-7-3). Declared-finding interpretation of the definition before overrides. Test: foreignProtectedPersonOrPropertyOffence & (canadianShip | canadianAircraft | citizen | laterPresent | canadianFunctionOrFamily)."
   },
-  "envelope_id": "a2a3f4ab51cb58a6d871fb9d7483b4193f0b59f900a281b10567085d5db787d7"
+  "envelope_id": "ca76df535a2c2b2bb18943a6559268053874e4c8f0ec1c73375eec9cf9d5cd97"
 }

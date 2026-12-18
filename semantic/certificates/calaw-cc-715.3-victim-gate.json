@@ -84,7 +84,7 @@
   "freshness_inputs": {
     "source_sha256": "b33a33356090a0f4d1cfbf16f02b7527b3a210050c0865b73250beb0771abc2f",
     "interpretation_sha256": "128fbd87ed85769edf196fda9532d48d6f38871524cb763213e07996b037411b",
-    "declaration_fingerprint": "2cafb241b440805db04d6092a883e4baa4f958bcf852f65c35fb6baaa7fadbb8",
+    "declaration_fingerprint": "a347cf5b0d6dfd9edfb95f93686debd7fc21fc18e48923805ad225896a2038e5",
     "toolchain": "leanprover/lean4:v4.23.0",
     "binding_sha256": "3042ffba586d102392c030c693ba3b1d12b835f6f0f6654197acee3fd72ad579"
   },
@@ -149,5 +149,5 @@
     "dependencies": [],
     "expected_scope": "Criminal Code 715.3 (CC-715.3-VICTIM). Declared findings for definition before overrides. Test: (victimUnderTwo|(outsideCanada&corruptionOffenceThreeOrFour))."
   },
-  "envelope_id": "b91a38f1b62ec166343467753440d1878a8eb83e6649eb285a57e7bea0af4e49"
+  "envelope_id": "818e2f91bf5f944f5b411a933d172b6b3db2e48c38207b51e6cf8b45df18a92f"
 }

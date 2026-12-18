@@ -84,7 +84,7 @@
   "freshness_inputs": {
     "source_sha256": "7a31cf97e99a78bf3babe2489b85634797e3a705ae33c389037b0a1b5754a3ab",
     "interpretation_sha256": "c187a1efbac9d03e1a4c8cdab38aeb8626b65262c6de6485074887d1225378b0",
-    "declaration_fingerprint": "2cafb241b440805db04d6092a883e4baa4f958bcf852f65c35fb6baaa7fadbb8",
+    "declaration_fingerprint": "a347cf5b0d6dfd9edfb95f93686debd7fc21fc18e48923805ad225896a2038e5",
     "toolchain": "leanprover/lean4:v4.23.0",
     "binding_sha256": "dab7776230b8a069ebc6f3c12a37092b5c5fc3c7f73b619d090ed1c57bdf4f52"
   },
@@ -156,5 +156,5 @@
     "dependencies": [],
     "expected_scope": "Criminal Code 244.2(2) (CC-244.2-2). Declared findings for definition before overrides. Test: (buildingOrPart|structureOrPart|motorVehicle|vessel|aircraft|railVehicle|container|trailer)."
   },
-  "envelope_id": "b47c61baec0ec17c00df42809474dc28ef51d46572c422969410dd9195c10e44"
+  "envelope_id": "4842a77b54f7985eb822f298b17acea0f4dfe6319caecd76e3ca2d9506b1391f"
 }

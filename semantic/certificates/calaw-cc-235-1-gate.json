@@ -84,7 +84,7 @@
   "freshness_inputs": {
     "source_sha256": "43f1bc78e6a7ae5fc47fadcbf03f445e6a98425c546c480814a5bc5841869f05",
     "interpretation_sha256": "5b46b81297ed6bbc6d9f790e9928a748afa7d92e44ead365b541645aad19ceab",
-    "declaration_fingerprint": "2cafb241b440805db04d6092a883e4baa4f958bcf852f65c35fb6baaa7fadbb8",
+    "declaration_fingerprint": "a347cf5b0d6dfd9edfb95f93686debd7fc21fc18e48923805ad225896a2038e5",
     "toolchain": "leanprover/lean4:v4.23.0",
     "binding_sha256": "4c4ab2fdb5d85be35976e55924098149974c50d80e1439c83cde802ebbb507af"
   },
@@ -151,5 +151,5 @@
     "dependencies": [],
     "expected_scope": "Criminal Code s. 235(1) (CC-235-1). Declared-finding interpretation of the penalty before overrides. Test: (firstDegreeMurder | secondDegreeMurder) & proposedLifeSentence."
   },
-  "envelope_id": "524f9e511344b9bd65d1ed1ba511df97d813d343e9c9b4cc5134ba92cd554a76"
+  "envelope_id": "6c9360129db0613c1adb6ffd3eb6ac32503550d915fa1a3a32a44ca07feedce3"
 }

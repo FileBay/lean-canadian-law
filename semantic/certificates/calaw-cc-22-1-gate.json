@@ -84,7 +84,7 @@
   "freshness_inputs": {
     "source_sha256": "3c102ae4671b7b0aedbb64bf2a7a968d8951e75f8e749607f79e70914bf7a073",
     "interpretation_sha256": "a033a773ff7715b9baa53f13d4dfdfff6c97f5f4572f32007ebc0c468ea8acf5",
-    "declaration_fingerprint": "2cafb241b440805db04d6092a883e4baa4f958bcf852f65c35fb6baaa7fadbb8",
+    "declaration_fingerprint": "a347cf5b0d6dfd9edfb95f93686debd7fc21fc18e48923805ad225896a2038e5",
     "toolchain": "leanprover/lean4:v4.23.0",
     "binding_sha256": "5c4c013f86f0846f07502411dc39407c268a6d5e980f788fe6401e2b969b6bc8"
   },
@@ -148,5 +148,5 @@
     "dependencies": [],
     "expected_scope": "Criminal Code s. 22(1) (CC-22-1). Typed condition before overrides. Test: counselledOtherToBeParty & personCounselledIsParty."
   },
-  "envelope_id": "8e2d1b5a8b0305371b7a245e03acd1de818097ac988eabd834dcc2e6cb6143d8"
+  "envelope_id": "660f32925bdf1997e962a61b539f8443b6ad656e2471a12eac81db40f894f719"
 }

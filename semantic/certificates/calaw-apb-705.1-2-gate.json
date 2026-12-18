@@ -84,7 +84,7 @@
   "freshness_inputs": {
     "source_sha256": "a6a4c20575cd34ff7419faab62c55c169a697dea1ab77de6846971f9d01a00eb",
     "interpretation_sha256": "991f69374620357c22b53466eaf160a1c94d966af2fe3e26feb19c09b565d946",
-    "declaration_fingerprint": "2cafb241b440805db04d6092a883e4baa4f958bcf852f65c35fb6baaa7fadbb8",
+    "declaration_fingerprint": "a347cf5b0d6dfd9edfb95f93686debd7fc21fc18e48923805ad225896a2038e5",
     "toolchain": "leanprover/lean4:v4.23.0",
     "binding_sha256": "1fc191c004783bb57e0da362ad4dc30fde50c8f3c476af180a706ea46a6ff5ce"
   },
@@ -148,5 +148,5 @@
     "dependencies": [],
     "expected_scope": "Criminal Code 705.1(2) (APB-705.1-2). Declared findings for duty before overrides. Test: witnessUndertaking&identificationAndContact."
   },
-  "envelope_id": "a0ef38d719a25e8e831b029fef3eb175a8ac635128edcc77250eee02e49e85a6"
+  "envelope_id": "e55bcbee9ea222da3a2afcd2136d2e1db6eaf749b0f2e7e8dd0a04ae42cc9901"
 }

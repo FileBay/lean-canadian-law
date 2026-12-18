@@ -84,7 +84,7 @@
   "freshness_inputs": {
     "source_sha256": "ab0d05c0c9dfd585671e3f526bfb4c1eb651473f4246ef738759e99d24632a39",
     "interpretation_sha256": "ac30b32c006635aa6994a1158b9eb588ff11301558c4533c9236a2cf3e5009d3",
-    "declaration_fingerprint": "2cafb241b440805db04d6092a883e4baa4f958bcf852f65c35fb6baaa7fadbb8",
+    "declaration_fingerprint": "a347cf5b0d6dfd9edfb95f93686debd7fc21fc18e48923805ad225896a2038e5",
     "toolchain": "leanprover/lean4:v4.23.0",
     "binding_sha256": "92c587bf4d15714d6645655194fa998075a5149cc3497f23bd8a573cd8329e37"
   },
@@ -149,5 +149,5 @@
     "dependencies": [],
     "expected_scope": "Criminal Code 241.1 (CC-241.1-NP). Typed condition before overrides. Test: isRegisteredNurse&entitledUnderProvincialLawAsNpOrEquivalent&entitledToAutonomouslyDiagnoseTestPrescribeAndTreat."
   },
-  "envelope_id": "9a4f2444aa9bdcbeea2eeb79efb4d5b8c6370f949b58f9fa27c12a61dab9b802"
+  "envelope_id": "fafbfbd1d32e8100b0b92655599e1fbddf39b50bb8dc747da67c39f233cd9b2f"
 }

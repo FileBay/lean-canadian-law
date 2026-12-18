@@ -84,7 +84,7 @@
   "freshness_inputs": {
     "source_sha256": "8a6cccd5b0cef950b812018cdef9edb8bc4acbdd2f96e62bfb8e5759a6e61444",
     "interpretation_sha256": "426fdbe2fe7f22e8f611e4b5ac2f45054957f38abcf9ac783e8a6be5c807c359",
-    "declaration_fingerprint": "2cafb241b440805db04d6092a883e4baa4f958bcf852f65c35fb6baaa7fadbb8",
+    "declaration_fingerprint": "a347cf5b0d6dfd9edfb95f93686debd7fc21fc18e48923805ad225896a2038e5",
     "toolchain": "leanprover/lean4:v4.23.0",
     "binding_sha256": "1afdfbbd2539b1735320e0b894d7f376dd66358e8bfe95d5ea9d077f9894f273"
   },
@@ -148,5 +148,5 @@
     "dependencies": [],
     "expected_scope": "Criminal Code 241.2(3)(f) (CC-241.2-3-f). Typed condition before overrides. Test: naturalDeathReasonablyForeseeable&beforeProvidingMaid."
   },
-  "envelope_id": "9c728e486f97e7499b0d514475974f71f07a328f458b67fdfecda893678f6a81"
+  "envelope_id": "1f95d36cf82107817b36e0e48b5579b7032890de4d5cccbed170dc04b82ffb6b"
 }

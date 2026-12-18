@@ -84,7 +84,7 @@
   "freshness_inputs": {
     "source_sha256": "e9d1ffd08ea76fcaf8f2211253ef82cc37856561a226b56c6064a4a4347db108",
     "interpretation_sha256": "6faabf35d87f064e836fca566b6ed6a299c81646d93331e075c94b1b7720caf5",
-    "declaration_fingerprint": "2cafb241b440805db04d6092a883e4baa4f958bcf852f65c35fb6baaa7fadbb8",
+    "declaration_fingerprint": "a347cf5b0d6dfd9edfb95f93686debd7fc21fc18e48923805ad225896a2038e5",
     "toolchain": "leanprover/lean4:v4.23.0",
     "binding_sha256": "40e55fa7c04bae1fed7af1b5d09fa25a897ed927e291c6405088188ab25069d9"
   },
@@ -154,5 +154,5 @@
     "dependencies": [],
     "expected_scope": "Criminal Code s. 7(6) (CC-7-6). Declared-finding interpretation of the definition before overrides. Test: allegedSection7Offence & foreignTrial & (equivalentAcquittal | equivalentConviction | equivalentPardon | equivalentExpungement)."
   },
-  "envelope_id": "3edfe95bfb19ea978078a163e35e56e6c291d269b68fc219fcd3677bb4717a15"
+  "envelope_id": "6230cf4faa3ad21f77074dabb78785fc26bec1cbc8a17a407d604aeabc6f7f33"
 }

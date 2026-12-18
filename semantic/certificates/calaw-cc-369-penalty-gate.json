@@ -84,7 +84,7 @@
   "freshness_inputs": {
     "source_sha256": "68af9a3601d6a52db25b31dec7c115ef134778f47dfa2966ca68cd07b7e54396",
     "interpretation_sha256": "7e1ec402fec7b1bb52f05b1fd60b4488cb562974ae59e9622fcd40eded37a020",
-    "declaration_fingerprint": "2cafb241b440805db04d6092a883e4baa4f958bcf852f65c35fb6baaa7fadbb8",
+    "declaration_fingerprint": "a347cf5b0d6dfd9edfb95f93686debd7fc21fc18e48923805ad225896a2038e5",
     "toolchain": "leanprover/lean4:v4.23.0",
     "binding_sha256": "74261cc982c005cc9ea0aa275753a4fefda8f7e0471a9099bb4893777f579bf8"
   },
@@ -147,5 +147,5 @@
     "dependencies": [],
     "expected_scope": "Criminal Code 369 (CC-369-PENALTY). Declared findings for penalty before overrides. Test: p1."
   },
-  "envelope_id": "d63905eb60751ab958e5395997033d93941058cf61d333f0da3d49a8e81aa6b1"
+  "envelope_id": "660f7312a2ad762f406fd6554a6351fdb8afee78d6083a2083d692c6694f1246"
 }

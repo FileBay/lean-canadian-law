@@ -84,7 +84,7 @@
   "freshness_inputs": {
     "source_sha256": "bb58d5251a29b137ec551610aa0095bff9a7ed5c5670630a5d0746e447e7bf76",
     "interpretation_sha256": "08d64bea33bb5391248faf722d9d6795b902a1b225e8b2596a01a6f7e2d9673b",
-    "declaration_fingerprint": "2cafb241b440805db04d6092a883e4baa4f958bcf852f65c35fb6baaa7fadbb8",
+    "declaration_fingerprint": "a347cf5b0d6dfd9edfb95f93686debd7fc21fc18e48923805ad225896a2038e5",
     "toolchain": "leanprover/lean4:v4.23.0",
     "binding_sha256": "92a85f1308a15d84806095a46a5e840de62c585b6f59289a36906864c5f95102"
   },
@@ -155,5 +155,5 @@
     "dependencies": [],
     "expected_scope": "Criminal Code s. 718 (CC-718). Declared-finding interpretation of the definition before overrides. Test: justSanction & (denounce | deter | separateWhenNecessary | rehabilitate | repair | responsibility)."
   },
-  "envelope_id": "c5010b119eba7ec5d458e93cd11fd3e55ec5467bc0be216adc856d42bb7197f4"
+  "envelope_id": "286b99f9bd1e60895ed1f436cc9fb3f7630b768717ca70d009eb64c33d3c7266"
 }

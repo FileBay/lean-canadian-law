@@ -84,7 +84,7 @@
   "freshness_inputs": {
     "source_sha256": "acfa39f4b4c66d700dc55f2b2d3e400d173c8e2653c231dbddec005786a13cc4",
     "interpretation_sha256": "cfeb952547c4afa8a862a5f1a77a81c76db37ff8a2a60c79fec4d22fa4d93fb5",
-    "declaration_fingerprint": "2cafb241b440805db04d6092a883e4baa4f958bcf852f65c35fb6baaa7fadbb8",
+    "declaration_fingerprint": "a347cf5b0d6dfd9edfb95f93686debd7fc21fc18e48923805ad225896a2038e5",
     "toolchain": "leanprover/lean4:v4.23.0",
     "binding_sha256": "3e31355755b29b7be59f5d8620b18b3ad7391d3311d4240404a2ea9b5c1a476b"
   },
@@ -152,5 +152,5 @@
     "dependencies": [],
     "expected_scope": "Criminal Code 229(b) (CC-229-b). Typed condition before overrides. Test: isCulpableHomicide&(meansToCauseDeath|meansToCauseBodilyHarm&knowsBodilyHarmLikelyToCauseDeath&recklessWhetherDeathEnsues)&causesDeathOfAnotherHumanBeingByAccidentOrMistake."
   },
-  "envelope_id": "24f38686c3b061025330b36d794df2886dbd8f598449c0d32a1a1e014e8f6a05"
+  "envelope_id": "98fe98bba06aae622992ebd0c3e532f2a20055b7f69ae7a3d6d067dde2ff3a78"
 }
