@@ -9429,6 +9429,45 @@ def RemoteAccusedCond.eval (c : RemoteAccusedCase) : RemoteAccusedCond → Bool
         c.accusedConsentsToVideo && c.prosecutorConsentsToVideo
   | .juryEvidenceVideoBar => c.stage == some .indictableJuryReceivingEvidence
 
+/-- A statutory cause of submission or non-resistance under s. 265(3). -/
+inductive AssaultSubmissionReason where
+  | force | threatOrFearOfForce | fraud | exerciseOfAuthority
+  deriving DecidableEq, Repr
+
+/-- Established findings for one accused and complainant under s. 265.
+    Consent is unknown until a finding is supplied. A submission reason records
+    a causal finding, including the statutory scope of force or threatened force. -/
+structure AssaultCase where
+  intentionalApplicationOfForce : Bool := false
+  otherPersonConsented : Option Bool := none
+  attemptedOrThreatenedForceByActOrGesture : Bool := false
+  presentAbility : Bool := false
+  causedReasonableBeliefOfPresentAbility : Bool := false
+  openlyWoreOrCarriedWeaponOrImitation : Bool := false
+  accostedImpededOrBegged : Bool := false
+  complainantSubmittedOrDidNotResist : Bool := false
+  submissionReasons : List AssaultSubmissionReason := []
+  accusedAllegesBeliefInConsentToChargedConduct : Bool := false
+  judgeSatisfiedEvidenceSufficient : Bool := false
+  judgeSatisfiedEvidenceWouldSupportDefenceIfBelieved : Bool := false
+  deriving Repr
+
+inductive AssaultCond where
+  | assault | submissionWithoutConsent | juryInstructionForBeliefInConsent
+  deriving DecidableEq, Repr
+
+def AssaultCond.eval (c : AssaultCase) : AssaultCond → Bool
+  | .assault =>
+      (c.intentionalApplicationOfForce && c.otherPersonConsented == some false) ||
+      (c.attemptedOrThreatenedForceByActOrGesture &&
+        (c.presentAbility || c.causedReasonableBeliefOfPresentAbility)) ||
+      (c.openlyWoreOrCarriedWeaponOrImitation && c.accostedImpededOrBegged)
+  | .submissionWithoutConsent =>
+      c.complainantSubmittedOrDidNotResist && !c.submissionReasons.isEmpty
+  | .juryInstructionForBeliefInConsent =>
+      c.accusedAllegesBeliefInConsentToChargedConduct && c.judgeSatisfiedEvidenceSufficient &&
+        c.judgeSatisfiedEvidenceWouldSupportDefenceIfBelieved
+
 /-- One hand-encoded rule. `provision` is the designation of
     the provision encoded (for example `"25(3)"`); `sectionLabel` is
     its section label in the structural layer (for example
@@ -9574,6 +9613,7 @@ structure Rule where
   remoteWitnessCond : Option RemoteWitnessCond := none
   recordedEvidenceCond : Option RecordedEvidenceCond := none
   remoteAccusedCond : Option RemoteAccusedCond := none
+  assaultCond : Option AssaultCond := none
   commissionEvidenceCond : Option CommissionEvidenceCond := none
   ccBhtCond : Option CcBhtCond := none
   /-- Alternative sets of jointly required facts for Division IV applicability. -/
