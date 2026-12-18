@@ -1,0 +1,17 @@
+# Source, applicability and accounting
+
+The paired Justice Canada Criminal Code XML is pinned to 855cdfc65207a6906c414e09a77d7f93267c5356. Its point-in-time date is July 18, 2026 and the currency date is July 21, 2026. The complete registered child covers §§552–559, including §555.1. Claim #1684 uses stmt-33d7ea53 and the ten-child split in #1342. The earlier split references remain open.
+
+## Boundaries
+
+- Section 552 is a Part XIX definition, with the court names carried as printed in the official consolidation. The Newfoundland and Labrador replacement in paragraph (h.1) has its own July 15, 2026 start. The annual amendment replaced the paragraph in s. 32 and came into force under s. 84(1), 30 days after June 15 Royal Assent. The magistrate repeal is a source marker. [C-14 as assented to](https://www.parl.ca/DocumentViewer/en/45-1/bill/C-14/royal-assent)
+- Section 553(a)'s postamble governs the five listed alternatives. Paragraph 553(b)(i) expressly sends both subject matter and value back to paragraph (a), and §555(2) confirms the same boundary when evidence establishes a testamentary instrument or value over $5,000. The paragraph (c) charges and §553(b)(ii) do not inherit that ceiling. The §553(c)(vi), (vii) and (xi) repeal markers are tracked without operative rules.
+- The election forms are the paired Oath elements at §§555(1.1) and 555.1(1.1). The draft preserves the default jury election, both explicit options, the entitlement-and-request gate and the French prerequisite of reading the information, including the distinct Nunavut actor wording. The French scope of committal at §555(3)(a) and the possible difference in requester at §556(3) are reserved in the rule records.
+- The localized distinction between a provincial court judge and a Part XIX judge is preserved. Section 556(2) permits trial in an organization's absence only under its specified branch. The authority to fix dates under subsection (4) includes a justice of the peace.
+- External authority remains by reference. This includes the s. 469 list, the listed s. 553 substantive offences and secondary participation, the precise offence terms, the s. 536/536.1 and 561/561.1 election regimes, the related Part XVIII witness-evidence rules, summons service and corporate agency, the Controlled Drugs and Substances Act, and independent jurisdiction and court-record machinery outside Part XIX. The provincial court judge, organization, prosecutor, counsel and justice definitions are linked to their existing rule providers. The Part XIX judge definition is encoded here.
+
+## Accounting
+
+The unchanged English scanner reports nine raw notices across 44 rules. Seven D1 notices match the token “judge” inside “provincial court judge” or a pronoun referring back to the provincial court judge. The rule links the specific s. 2 provider in each such case. The two T1 notices find the second occurrence of “deemed” in the election warnings in §§555(1.1) and 555.1(1.1). That occurrence recalls the previously stated deemed election, already anchored on its operative sentence. Neither repeated occurrence creates another deemed election.
+
+The French scan reports zero raw notices using exact French quote and edge anchors. Its temporary accounting XML canonicalizes the French currency suffix to the English dollar-token format understood by the scanner. Without that scan-only normalization, a dollar sign followed immediately by a comma can throw a Fraction parsing error. The native paired source remains the authority for all legal and quote checks.

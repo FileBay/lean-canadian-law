@@ -4487,21 +4487,40 @@
       "id": "cc-trial-jurisdiction",
       "title": "Trial jurisdiction",
       "scope": "Part XIX §§ 552, 553, 554, 555, 555.1, 556, 557, 558 and 559",
-      "status": "unclaimed",
-      "holder": null,
-      "claimIssue": null,
-      "claimedOn": null,
+      "status": "done",
+      "holder": "richardsondx",
+      "claimIssue": 1684,
+      "claimedOn": "2026-12-18",
       "landedOn": null,
-      "updated": "2026-12-17",
+      "updated": "2026-12-18",
       "statementHash": "stmt-33d7ea53",
       "dependsOn": [
-        "pilot-cc"
+        "pilot-cc",
+        "cc-appeals-supreme-court",
+        "cc-jury-prior-convictions-jurisdiction",
+        "cc-jury-qualifications-empanelling"
       ],
       "comparators": "not-applicable",
       "boundary": "not-applicable",
       "properties": "not-applicable",
-      "verifications": [],
-      "notes": "Unclaimed child registered under the Steward-approved ten-child split recorded on claim issue #1342. Statement hash stmt-33d7ea53 is computed from this exact child registry scope; no claim or draft is recorded."
+      "verifications": [
+        {
+          "layer": "second-reading",
+          "who": "Separate Steward OpenAI Codex GPT-6 source-first reader",
+          "date": "2026-12-18",
+          "sourceVersion": "Justice Canada laws-lois-xml 855cdfc65207a6906c414e09a77d7f93267c5356, C-46 EN/FR point date 2026-07-18",
+          "scope": "All 44 reviewed records, 7 edges, 58 definition links and 63 conditions across Part XIX §§552–559",
+          "found": "Corrected bilingual review passed. Preserves the French election and timing boundaries and the Newfoundland and Labrador commencement.",
+          "artifact": "verifications/cc-trial-jurisdiction/steward-corrective-reread.md",
+          "artifactSha256": "4f50f39f262269ff2f68e910dc18fb1dfcd75c2fcc0b4e2364051067877010e2",
+          "statementHash": "stmt-33d7ea53",
+          "clearsJudgementQueue": false,
+          "notChecked": [
+            "Case-specific venue, procedural and discretionary outcomes and application outside the pinned date"
+          ]
+        }
+      ],
+      "notes": "44 rules covering the complete approved Part XIX child, seven priority edges, 58 definition links and 63 marked prose conditions. English accounting notices adjudicated and French accounting clear on the scan-only overlay. References #1342 and #975. Statement hash: stmt-33d7ea53, from claim issue 1684."
     },
     {
       "act": "Criminal Code (C-46)",
