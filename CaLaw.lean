@@ -212,6 +212,7 @@ import CaLaw.Rules.MiscarriagesOfJustice
 import CaLaw.Rules.ExtraordinaryRemediesEntry
 import CaLaw.Rules.ExtraordinaryRemediesReview
 import CaLaw.Rules.CcJuryIndictmentPreferral
+import CaLaw.Rules.CcTrialReElectionConsequences
 import CaLaw.Rules.CcJuryQualificationsEmpanelling
 import CaLaw.Rules.CcCaseManagementJudge
 import CaLaw.Rules.CcNunavutCourtOfJustice
