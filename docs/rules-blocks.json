@@ -3354,6 +3354,22 @@
           ],
           "statementHash": "stmt-bf97569f",
           "clearsJudgementQueue": false
+        },
+        {
+          "layer": "cross-family-judge",
+          "who": "independent cross-family blind bilingual judge, Google Gemini (Gemini 4 Hydrogen (High) with isolated Gemini Pro statutory advisor)",
+          "date": "2026-12-18",
+          "sourceVersion": "Justice Canada EN and FR C-46, commit 855cdfc65207a6906c414e09a77d7f93267c5356, point-in-time 2026-07-18, current-to 2026-07-21 (EN SHA-256 acfbc183b0281f0e2817193a002a4a1893bb15abf8ebef5e761d3657b794e518; FR SHA-256 b55a7f16c667b5fbe3c6ba37d79570391e8e50f2bdde1f5c5dcf66c91831a679)",
+          "scope": "25 of 25 rules and 200 of 200 fields (kind, actor, statement, conditions, amounts, formula, overrides, defLinks) against both EN and FR XML packets, plus applicability preflight and EN/FR accounting verification.",
+          "found": "14 of 25 rules ok on all 8 fields (183 ok, 3 wrong, 0 missing, 14 contestable of 200 fields; 0 anchor failures). Wrong (3): CC-722-6A actor ('the victim presenting the statement' narrows enacted 'the victim'); CC-722-5C and CC-722.2-3C conditions (conditions[1] drops 'behind'/'derrière' into 'uses a screen or another device', and substitutes 'the presenter'). Contestable (14): CC-722-7 and CC-722.2-4 kind, conditions, and overrides (applicationGate vs conditional prohibition, positive safeguard polarity + FR 'son avocat', and (5)(c)/(3)(c)-only vs (5)(d)/(3)(d) reach); CC-722-9 and CC-722.2-6 statement (unnoted EN 'other evidence' vs FR 'tout élément de preuve'); CC-722-8 statement and conditions ('decision' drops 'determination' and conditions[1] restates operative duty); CC-722-5C statement ('the presenter' and uncited safeguard pointer); CC-722-4 and CC-722.2-2 statement (FR 'the program' without noting EN 'a program'); CC-722.2-1.2 conditions ('other evidence' imported from s. 722.2(6)). Bilingual pass: 10 agree, 13 diverge-shared-meaning, 2 diverge-escalate (4 escalations). No rules were modified.",
+          "artifact": "verifications/cc-sentencing-procedure-impact-statements/google-gemini-4-hydrogen-2026-12-18.md and verifications/cc-sentencing-procedure-impact-statements/google-gemini-4-hydrogen-2026-12-18.json",
+          "notChecked": [
+            "case law",
+            "guidance divergence",
+            "provisions outside the closure",
+            "versions after the pinned date"
+          ],
+          "statementHash": "stmt-bf97569f"
         }
       ],
       "dependsOn": [
