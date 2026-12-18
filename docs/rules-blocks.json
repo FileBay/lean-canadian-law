@@ -2852,6 +2852,23 @@
             "Provisions outside the closure: s. 2 definitions (justice, provincial court judge), Part XXIII sentencing, and procedural rules outside ss. 297-317",
             "Versions after the pinned Justice Canada XML date (lims:pit-date 2026-07-18, lims:current-date 2026-07-21)"
           ]
+        },
+        {
+          "artifact": "verifications/cc-defamatory-libel/grok-bot-2026-12-18.md and verifications/cc-defamatory-libel/grok-bot-2026-12-18.json",
+          "date": "2026-12-18",
+          "found": "Independent second reading on main 2e0f51dc: 35 of 35 rules, 280 fields (all 8): 241 ok, 34 wrong, 4 contestable, 1 missing; 1 of 35 rules (CC-298-2) right on every field. Defects: 33 statements append the reviewer marker 'Prose conditions marked debt (Design Plan v2).' (pattern 95); CC-302-3 actor names the sentencing court rather than the person liable, 'Every person who commits an offence under this section' (pattern 46); CC-316-1 defLinks omits CC-298-1 and CC-299, although it uses 'published a defamatory libel' (pattern 17). Contestable: CC-316-3 statement (editorial classification sentence), CC-303-1 and CC-304-2 defLinks (CC-299 not linked for the deeming use of publish), CC-316-2 defLinks. 7 gap calls, no escalations. The operative content of all 35 rules is faithful to ss. 297-317 in English and French. Against earlier runs: 64 field-level differences, chiefly the 33 statement fields, which both earlier committed runs marked ok. No rule was changed by this run.",
+          "layer": "second-reading",
+          "notChecked": [
+            "French version: covered; every scoped provision was read in full in English and French.",
+            "case law: outside the packet by design; the Charter status of s. 301 was not judged.",
+            "guidance divergence: no guidance counterpart consulted.",
+            "provisions outside the closure: s. 2 (justice, provincial court judge), s. 787(1), Part XXIII, read only for gap calls.",
+            "versions after the pinned date: not checked.",
+            "Statement hash stmt-fc509f1b: not recomputed."
+          ],
+          "scope": "35 of 35 rules, 280 fields (kind, actor, statement, conditions, amounts, formula, overrides, defLinks) against the full English and French text of ss. 296-317. Mechanical layers re-run: rules_cc-defamatory-libel.py checks pass, golden and counts checks pass, design rules 0 errors, law history tests OK, accounting 0 items, comparators 0 items. Local lake build CaLaw skipped for RAM limits and left to GitHub Actions CI; this run changes no .lean file.",
+          "sourceVersion": "Justice Canada laws-lois-xml commit 855cdfc65207a6906c414e09a77d7f93267c5356; Criminal Code C-46 English and French; point-in-time 2026-07-18, XML current-date 2026-07-21; EN SHA-256 acfbc183b0281f0e2817193a002a4a1893bb15abf8ebef5e761d3657b794e518; FR SHA-256 b55a7f16c667b5fbe3c6ba37d79570391e8e50f2bdde1f5c5dcf66c91831a679",
+          "who": "lawyer agent, independent verification run: Grok Bot (underlying model family and version not declared; recorded as unknown). The drafter's family is recorded in the registry entry's first verification (Anthropic Claude), but this run's is undeclared, so filed as second-reading."
         }
       ],
       "dependsOn": [
