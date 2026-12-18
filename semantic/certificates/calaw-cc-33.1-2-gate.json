@@ -84,7 +84,7 @@
   "freshness_inputs": {
     "source_sha256": "a438a930271127d5b42e0940fa0809111c1d071e112893b8874882adde25c3d2",
     "interpretation_sha256": "f4da95bec9da52a18c5e81e0c38129f91f2e13fd48eff6fbc548b5de02f18108",
-    "declaration_fingerprint": "a347cf5b0d6dfd9edfb95f93686debd7fc21fc18e48923805ad225896a2038e5",
+    "declaration_fingerprint": "ea811282f5b8e810ab7d71b245f38ebc3c2313639a39e9a91144b970f8557b84",
     "toolchain": "leanprover/lean4:v4.23.0",
     "binding_sha256": "2b11df833b27e2668cbce302c7c9653445f737389d2df60236b0d1616f30a629"
   },
@@ -150,5 +150,5 @@
     "dependencies": [],
     "expected_scope": "Criminal Code s. 33.1(2) (CC-33.1-2). Declared-finding interpretation of the duty before overrides. Test: assessingMarkedDeparture & consumptionRiskInquiry."
   },
-  "envelope_id": "b1f89e7fc8a328d1226c9f9eb1d6ef6c13ff73f289822528748bb34defdf6d7a"
+  "envelope_id": "318f1844deeee26515637753edba1cb7d34eed583edbb06bfaec244a73077236"
 }

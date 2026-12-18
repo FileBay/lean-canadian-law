@@ -84,7 +84,7 @@
   "freshness_inputs": {
     "source_sha256": "0ef8d0b63592c2447d6cce2fdc585f1a1cacd77ea5ef451cd9377926c5135970",
     "interpretation_sha256": "af342b91148329fde7c69372a83c8cb142fa00c6ceac3cd92ddd4579458e3b9d",
-    "declaration_fingerprint": "a347cf5b0d6dfd9edfb95f93686debd7fc21fc18e48923805ad225896a2038e5",
+    "declaration_fingerprint": "ea811282f5b8e810ab7d71b245f38ebc3c2313639a39e9a91144b970f8557b84",
     "toolchain": "leanprover/lean4:v4.23.0",
     "binding_sha256": "4b584447114e595f3f78d83fcad73a409ccd5140c6ecdfdc15fa17365ed39df4"
   },
@@ -152,5 +152,5 @@
     "dependencies": [],
     "expected_scope": "Criminal Code 244.2(1)(a) (CC-244.2-1-a). Typed condition before overrides. Test: intentionallyDischargesFirearm&dischargeIsIntoOrAtPlace&(knowsAnotherPersonPresentInPlace|recklessWhetherAnotherPersonPresentInPlace)."
   },
-  "envelope_id": "b98fc9851f1ef297b2158af82a9801362167a9de18768acbdcd97b1697ec6e65"
+  "envelope_id": "988799b3266de5c3dbd5673be680d6b0bb2124ca4e00bbe19262ff9cb91347b7"
 }

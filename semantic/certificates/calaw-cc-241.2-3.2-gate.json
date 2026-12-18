@@ -84,7 +84,7 @@
   "freshness_inputs": {
     "source_sha256": "3203262a1aaaad0a775b19fc4032e8d2a96ea23bd50c90053a5f2c3ff8102ea8",
     "interpretation_sha256": "6d236dfcd1c21a5bfc9d44ce5628b88e6515dde263869a1517fd7d493682b0d9",
-    "declaration_fingerprint": "a347cf5b0d6dfd9edfb95f93686debd7fc21fc18e48923805ad225896a2038e5",
+    "declaration_fingerprint": "ea811282f5b8e810ab7d71b245f38ebc3c2313639a39e9a91144b970f8557b84",
     "toolchain": "leanprover/lean4:v4.23.0",
     "binding_sha256": "e527d10ebd74d1e2f491a9a021ddd5ff39410169f9c977d5535368afca7392d1"
   },
@@ -157,5 +157,5 @@
     "dependencies": [],
     "expected_scope": "Criminal Code 241.2(3.2) (CC-241.2-3.2). Typed condition before overrides. Test: naturalDeathReasonablyForeseeable&metS241_2_1AndOtherS241_2_3SafeguardsBeforeCapacityLoss&enteredWrittenArrangementForAdminOnSpecifiedDay&informedOfRiskOfLosingCapacityBeforeSpecifiedDay&consentedInWrittenArrangementToAdminIfCapacityLost&hasLostCapacityToConsentToMaid&!(demonstratesRefusalOrResistanceByWordsSoundsOrGestures&!wordsSoundsGesturesInvoluntaryResponseToContact)&substanceAdministeredPerArrangementTerms."
   },
-  "envelope_id": "d0b726281040c1148ce31f038a025149bc354757ced1c8fcf02c7a0729de3254"
+  "envelope_id": "c6d2056e530355f95a5446557d363c2c3c54f22efc6948c3fb95b6ca20145abf"
 }

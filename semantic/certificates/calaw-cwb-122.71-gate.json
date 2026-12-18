@@ -84,7 +84,7 @@
   "freshness_inputs": {
     "source_sha256": "49715e491e06447e28d56709428b21627101f962367eb0a9223d5ccf1b00e243",
     "interpretation_sha256": "ac4a25aa674451b3eed0e642b97b68a73e09b73a32cf123d5d1700566abb4918",
-    "declaration_fingerprint": "a347cf5b0d6dfd9edfb95f93686debd7fc21fc18e48923805ad225896a2038e5",
+    "declaration_fingerprint": "ea811282f5b8e810ab7d71b245f38ebc3c2313639a39e9a91144b970f8557b84",
     "toolchain": "leanprover/lean4:v4.23.0",
     "binding_sha256": "34433f97664bb97cd06488ae3f8d2cd01053115c25c6d8f74b1b7b23521681b3"
   },
@@ -153,5 +153,5 @@
     "dependencies": [],
     "expected_scope": "Income Tax Act s. 122.71 (CWB-122.71). Declared-finding interpretation of the power before overrides. Test: provincialAgreement & eligible & residentInProvinceYearEnd & (basicCalculation | disabilityCalculation)."
   },
-  "envelope_id": "673c01aa588681f06afab61d7a471332ee573f04e6d647bd6d5fd27d914e756b"
+  "envelope_id": "354274614de8a773a8b777644a8c4b599a61c276badbd2e846dc4b00c8597f7d"
 }

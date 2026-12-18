@@ -84,7 +84,7 @@
   "freshness_inputs": {
     "source_sha256": "149646ad330e769174d026bcde5ad6739b9ccd0656268cfc73fc3b1e318fe5d9",
     "interpretation_sha256": "788ee8cb7a0c03c52615ef92641724b0d8a1a8da9c88925a1592ac3dbef2e388",
-    "declaration_fingerprint": "a347cf5b0d6dfd9edfb95f93686debd7fc21fc18e48923805ad225896a2038e5",
+    "declaration_fingerprint": "ea811282f5b8e810ab7d71b245f38ebc3c2313639a39e9a91144b970f8557b84",
     "toolchain": "leanprover/lean4:v4.23.0",
     "binding_sha256": "39831e1fe9de69449a0dd26bb5bcbcfe116bda865da97961d9a07392e36c1203"
   },
@@ -149,5 +149,5 @@
     "dependencies": [],
     "expected_scope": "Criminal Code 282(2) (CC-282-2). Typed condition before overrides. Test: countChargesS282_1Offence&s282_1NotProvenOnlyBecauseAccusedDidNotBelieveValidOrder&evidenceProvesS283Offence."
   },
-  "envelope_id": "e33bc49d86a1aac078becee4369d3099f2c0569db0bfd3e242db062d46fb4743"
+  "envelope_id": "6944ccb0f6904bd60bc9366c42db93cf3de85f430305720015881de69ac9ecef"
 }

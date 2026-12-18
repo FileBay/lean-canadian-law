@@ -84,7 +84,7 @@
   "freshness_inputs": {
     "source_sha256": "ec22912ae225ffc8e034c3ca215584e0a15643ef8dc01febff0c3ead8f04c635",
     "interpretation_sha256": "91a6d5ef89edbb41c02aadcc1b0bc8e0f44e9d9d020970938e4df1f827c46e5f",
-    "declaration_fingerprint": "a347cf5b0d6dfd9edfb95f93686debd7fc21fc18e48923805ad225896a2038e5",
+    "declaration_fingerprint": "ea811282f5b8e810ab7d71b245f38ebc3c2313639a39e9a91144b970f8557b84",
     "toolchain": "leanprover/lean4:v4.23.0",
     "binding_sha256": "f8ba462fce79fdb6fdfe778548ddc38f1415553aae01cfa8d2671e24fb1f7dd0"
   },
@@ -153,5 +153,5 @@
     "dependencies": [],
     "expected_scope": "Income Tax Act s. 252(1) (CWB-D-CHILD-252). Declared-finding interpretation of the definition before overrides. Test: legalChild | (whollyDependent & custodyNowOrBefore19) | partnersChild | childsPartner."
   },
-  "envelope_id": "2423562a6c9abc8993c9177b42d4afd8bbcf4bb5e9668025d53852c32bf9a2c0"
+  "envelope_id": "886e0b7b022341493aa99aa999d7d60c5da4fcca62f65c0fe1710e458fd5fa68"
 }

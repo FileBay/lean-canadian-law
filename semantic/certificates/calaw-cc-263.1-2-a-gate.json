@@ -84,7 +84,7 @@
   "freshness_inputs": {
     "source_sha256": "b88e1242ac87fb495c85b13fe19437bfbd8345af43b2e95771477b173e27b0c2",
     "interpretation_sha256": "5a131689d70efb73bbbbdc3fe37d6a9bad79a6918b49aac87ec3ea103aa96530",
-    "declaration_fingerprint": "a347cf5b0d6dfd9edfb95f93686debd7fc21fc18e48923805ad225896a2038e5",
+    "declaration_fingerprint": "ea811282f5b8e810ab7d71b245f38ebc3c2313639a39e9a91144b970f8557b84",
     "toolchain": "leanprover/lean4:v4.23.0",
     "binding_sha256": "135999e01475facb9b62192fcc671c59ab9e29b6e8dff04ddc0fe775e734ea07"
   },
@@ -148,5 +148,5 @@
     "dependencies": [],
     "expected_scope": "Criminal Code 263.1(2)(a) (CC-263.1-2-a). Typed condition before overrides. Test: proceedingsTakenUnderS263_1_1&includedOffenceSummaryOnly."
   },
-  "envelope_id": "aa4b0c9e3796cf13375d5351fef483ecb387d922e3e195a112562ffad725d4e3"
+  "envelope_id": "2ea3668291c650a7c580611ca3a68e885bb6e5054f7fe9102e10aceff6c8368c"
 }

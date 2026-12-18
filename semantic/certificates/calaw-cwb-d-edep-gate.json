@@ -84,7 +84,7 @@
   "freshness_inputs": {
     "source_sha256": "6fababcd7e50a1e1280ddd6bdb5ce1493d07b8f41a128fcdbf13027b9f27c250",
     "interpretation_sha256": "92ac4f7e22771145f03482cdef7ab591f6eb83f2ba01a98366c143f22b3721e6",
-    "declaration_fingerprint": "a347cf5b0d6dfd9edfb95f93686debd7fc21fc18e48923805ad225896a2038e5",
+    "declaration_fingerprint": "ea811282f5b8e810ab7d71b245f38ebc3c2313639a39e9a91144b970f8557b84",
     "toolchain": "leanprover/lean4:v4.23.0",
     "binding_sha256": "55e1b32c2dc38892d5dceecf3504db9280f56881e3a28bc7e97ee725b894a524"
   },
@@ -152,5 +152,5 @@
     "dependencies": [],
     "expected_scope": "Income Tax Act s. 122.7(1) (CWB-D-EDEP). Declared-finding interpretation of the definition before overrides. Test: child & coresidentYearEnd & under19YearEnd & !eligibleIndividual."
   },
-  "envelope_id": "961448b522213fd65b6bc69a86be5c8418dfd95d39c4fde425f39e4a21e6db15"
+  "envelope_id": "f6690bae03e7ad15b03e0b83704564a2918e739254a3275f1708b8426dde2a34"
 }

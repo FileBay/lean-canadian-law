@@ -84,7 +84,7 @@
   "freshness_inputs": {
     "source_sha256": "0548b7ad8a65399827a73a640ba448043fce630e00dc196a0b200e1fb05bf6fc",
     "interpretation_sha256": "64cde08909205db2d95d4c8956cbef0b7d02304752ad5472d81e0e723c1051ab",
-    "declaration_fingerprint": "a347cf5b0d6dfd9edfb95f93686debd7fc21fc18e48923805ad225896a2038e5",
+    "declaration_fingerprint": "ea811282f5b8e810ab7d71b245f38ebc3c2313639a39e9a91144b970f8557b84",
     "toolchain": "leanprover/lean4:v4.23.0",
     "binding_sha256": "968eb1c58a19e798078a05328d9e5bfd378ab58a04de1758aef535bd6397287f"
   },
@@ -152,5 +152,5 @@
     "dependencies": [],
     "expected_scope": "Criminal Code 218 (CC-218). Typed condition before overrides. Test: unlawfullyAbandonsOrExposesChild&childAgeBelow_10&(endangersLife|causesOrLikelyPermanentHealthInjury)."
   },
-  "envelope_id": "46c1c9beda0208657d1d2fcf40cc26f6a6514e8ab7a5bd00d98ec7bd3f5c1b62"
+  "envelope_id": "419617aa43d49dc295e708d6a1ed103501231f82583b369f4fdcac6e80be9d7c"
 }

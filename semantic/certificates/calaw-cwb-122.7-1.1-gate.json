@@ -84,7 +84,7 @@
   "freshness_inputs": {
     "source_sha256": "9d5cfedfd11beaeb08a2967c9248c8a760a30ec4b20520a2590e0dfd0a878925",
     "interpretation_sha256": "79b4fada7272d4969d5742bfdab744b8254abc00f4ea18b131358550e181e9f8",
-    "declaration_fingerprint": "a347cf5b0d6dfd9edfb95f93686debd7fc21fc18e48923805ad225896a2038e5",
+    "declaration_fingerprint": "ea811282f5b8e810ab7d71b245f38ebc3c2313639a39e9a91144b970f8557b84",
     "toolchain": "leanprover/lean4:v4.23.0",
     "binding_sha256": "3a0ac1749d0c3aabadffb16e53f37008cf1e3bbb4f48e921f7adbc84dac59068"
   },
@@ -151,5 +151,5 @@
     "dependencies": [],
     "expected_scope": "Income Tax Act s. 122.7(1.1) (CWB-122.7-1.1). Persons whose adjusted net income must use the same exclusions after the working income election. Test: workingIncomeElection & (individual | applicableSpouse)."
   },
-  "envelope_id": "cf587536a8e7c9b07600c260d0e137f42d37d270516950810fdb82793b3298d5"
+  "envelope_id": "b82c660064855c6d84db435d2e0c70210770893aa4e4f9614cccdc868c857cc1"
 }

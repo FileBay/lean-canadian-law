@@ -84,7 +84,7 @@
   "freshness_inputs": {
     "source_sha256": "5eb28f5f73c0325553c1153f9998bbc2e6f059c840f631284a7136aac4ff3d85",
     "interpretation_sha256": "f3bbef05c8a05acf5110871f513783931b55b7faaca6604580dc254757c18cbc",
-    "declaration_fingerprint": "a347cf5b0d6dfd9edfb95f93686debd7fc21fc18e48923805ad225896a2038e5",
+    "declaration_fingerprint": "ea811282f5b8e810ab7d71b245f38ebc3c2313639a39e9a91144b970f8557b84",
     "toolchain": "leanprover/lean4:v4.23.0",
     "binding_sha256": "90ad2166f6fe6e036d9a8639f1bbf73dbad12cbfbfc4ec140ce555e8c8ce94a9"
   },
@@ -147,5 +147,5 @@
     "dependencies": [],
     "expected_scope": "Criminal Code 428 (CC-428). Declared findings for definition before overrides. Test: p1."
   },
-  "envelope_id": "7e8d443a75b7f336a0820de145abfd4befddf1a038fe30ca29883c8c673bf3e5"
+  "envelope_id": "ce0e29eca1407096827cb1c8ce7de4a34803b44bb8d0371aa7b738273947f351"
 }
