@@ -84,7 +84,7 @@
   "freshness_inputs": {
     "source_sha256": "96b9bf720df87954531d1e26ff17f373df97901333c86b06dda63b2f57f50c51",
     "interpretation_sha256": "d306139d03cdbf06f9f7473a2b781dc68a0a99c449d40b370fcae30fad3838e8",
-    "declaration_fingerprint": "34d6ae81d70be84694872c53fe75c5135e3fce315987bdfbc6ce9d690b2a6f8c",
+    "declaration_fingerprint": "cc269340f43e3e260b0e99afe44c1d7c3c609350781fc0b4456e494f6acbe1d0",
     "toolchain": "leanprover/lean4:v4.23.0",
     "binding_sha256": "8bbbe8414e21ba190317a23fc01011a42fab618736153076f738cdb04c0c5438"
   },
@@ -153,5 +153,5 @@
     "dependencies": [],
     "expected_scope": "Criminal Code 305(b) (CC-305-b). Typed condition before overrides. Test: publishesInInquiry&(inquiryUnderAuthorityOfAct|inquiryByOrderOfHerMajesty|inquiryUnderPublicOrProvincialDepartment)&noOtherGroundForLibel."
   },
-  "envelope_id": "1506ea0dddc7a2fa6eb12869452607d97c8af8266b8ec5bd662d83d2b291b687"
+  "envelope_id": "8ef51f2f3a3d7f87f5102270c51bf9f2f54b897f99c75ce4ba01c5505876da17"
 }
