@@ -6552,21 +6552,43 @@
     },
     {
       "act": "Criminal Code (C-46)",
-      "claimIssue": null,
-      "claimedOn": null,
-      "holder": null,
+      "claimIssue": 1607,
+      "claimedOn": "2026-12-18",
+      "holder": "IntoTheDerk",
       "id": "cc-summary-appeal-initiation-release",
       "landedOn": null,
-      "notes": "Unclaimed child of Steward-approved split on retained claim #1512, from cc-summary-convictions under #975 (published parent statement hash stmt-972498b6).",
+      "notes": "Completed the full Steward-approved child scope, Criminal Code Part XXVII ss. 812–820 (nine sections), under retained split claim #1512 and Ref #975. Encoded in CaLaw/Rules/CcSummaryAppealInitiationRelease.lean from tools/rules_cc-summary-appeal-initiation-release.py: 34 rules (4 definitions), 7 override edges (5 resolved, 2 outside-slice), 100 definition links, 60 prose conditions marked as Design Plan v2 debt, 8 kernel golden theorems and 4 worked scenario goldens. The bilingual Justice Canada source pin is commit 855cdfc65207a6906c414e09a77d7f93267c5356 (pit-date 2026-07-18, current-to 2026-07-21); section/subsection applicability metadata and the repeal of 812(1)(e)–(g) and 817(4) are recorded in results/cc-summary-appeal-initiation-release-run.json. The 812(2) English/French difference (“verdict” appears only in English) and the unresolved successor-court application for names printed in 812(1) are explicit. Definition closure estimate: 31 terms; 18 encoded in this and earlier slices, with 13 named gaps. Full lake build succeeded (235 jobs); targeted lake env lean passed. check_golden.py --committed-only and check_counts.py passed; check_design_rules.py returned 0 errors (100 existing warnings elsewhere); zero sorry/native_decide hits; git diff --check passed. English accounting: 0 unaccounted items. French accounting has one expected T0 quote-language flag for the English-only Rule.quote field on CC-813; no typed formulas, so comparator, boundary and property layers are not applicable. Blind-review tally from verdict files: initial 34 rules reconcile as 20 sustained without edits + 14 accepted corrections applied + 0 rejected; corrections by field (actor 4, statement 5, quote 4, overrides 5, conditions 1, kind 2). Four rounds re-judged all 34 rules; final: 34 sustained, 0 corrections outstanding, 0 not-sustained, no omitted live rule; verdicts at verifications/cc-summary-appeal-initiation-release/openai-codex-gpt-6-luna-round-4-2026-12-18.json. Reviewer of record: independent blind second-reader role, OpenAI Codex GPT-6 Luna, 2026-12-18, on the same Justice Canada source version. No case law, administrative guidance, or versions after current-to 2026-07-21 were checked. No CBCA or provincial Securities Act intersection identified. Statement hash: stmt-3bc612ef, from claim issue #1607.",
       "scope": "Part XXVII, ss. 812–820; Steward-approved split on retained #1512, Ref #975.",
-      "status": "unclaimed",
+      "status": "done",
       "title": "Summary appeal initiation and release",
-      "updated": "2026-12-17",
-      "verifications": [],
+      "updated": "2026-12-18",
+      "verifications": [
+        {
+          "layer": "second-reading",
+          "who": "Independent blind second reader, OpenAI Codex GPT-6 Luna (same model family as drafter)",
+          "model": "openai-codex-gpt-6-luna",
+          "date": "2026-12-18",
+          "sourceVersion": "Justice Canada laws-lois-xml commit 855cdfc65207a6906c414e09a77d7f93267c5356; Criminal Code C-46 English and French, lims:pit-date 2026-07-18/current-date 2026-07-21",
+          "scope": "All 34 rules in ss. 812–820, judged field by field against full EN/FR provision text and docs/rule-shape.md in four blind rounds.",
+          "found": "Round 1 raw verdict labels: 22 sustained and 12 not-sustained; 14 distinct rules had accepted corrections, including two rules labelled sustained overall whose actor fields were still corrected. Reconciled rule dispositions: 20 sustained without edits + 14 applied corrections + 0 rejected = 34. Rounds 2 and 3 re-judged corrections and found one residual s. 812 scope issue each round. Round 4: 34 sustained, 0 corrections outstanding, 0 not-sustained; no omitted live operative rule. The s. 812(2) English/French difference is recorded in CC-812-2.",
+          "artifact": "verifications/cc-summary-appeal-initiation-release/openai-codex-gpt-6-luna-round-1-2026-12-18.json; verifications/cc-summary-appeal-initiation-release/openai-codex-gpt-6-luna-round-2-2026-12-18.json; verifications/cc-summary-appeal-initiation-release/openai-codex-gpt-6-luna-round-3-2026-12-18.json; verifications/cc-summary-appeal-initiation-release/openai-codex-gpt-6-luna-round-4-2026-12-18.json",
+          "notChecked": [
+            "Case law",
+            "Administrative guidance",
+            "Versions after current-to 2026-07-21",
+            "Successor-court application for s. 812(1) names"
+          ]
+        }
+      ],
       "dependsOn": [
         "pilot-cc",
-        "cc-summary-conviction-commencement"
-      ]
+        "cc-summary-conviction-commencement",
+        "cc-appeals-supreme-court",
+        "cc-foundations-general"
+      ],
+      "comparators": "not-applicable",
+      "boundary": "not-applicable",
+      "properties": "not-applicable"
     },
     {
       "act": "Criminal Code (C-46)",
