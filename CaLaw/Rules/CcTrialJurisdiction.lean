@@ -24,61 +24,61 @@ def rule_CC_552_JUDGE : Rule :=
 
 def rule_CC_553_a_i : Rule :=
   { id := "CC-553-a-i", provision := "553(a)(i)",
-    sectionLabel := "553", kind := .applicationGate,
+    sectionLabel := "553", kind := .power,
     actor := "a provincial court judge, or a Nunavut Court of Justice judge in Nunavut", statement := "Trial jurisdiction is absolute and independent of the accused's consent for theft other than theft of cattle.",
-    conditions := ["The accused is charged in an information.", "The subject matter is not a testamentary instrument and its alleged value does not exceed $5,000."],
+    conditions := ["The accused is charged in an information.", "The subject matter is not a testamentary instrument and its alleged value does not exceed $5,000. English refers to alleged value and a testamentary instrument. French uses « sa valeur » and « titre testamentaire », while section 2 defines « acte testamentaire ». Application dependent on these wording differences is reserved."],
     overrides := [],
     quote := "theft, other than theft of cattle,",
     defLinks := ["CC-2-PROVINCIAL-COURT-JUDGE"] }
 
 def rule_CC_553_a_ii : Rule :=
   { id := "CC-553-a-ii", provision := "553(a)(ii)",
-    sectionLabel := "553", kind := .applicationGate,
+    sectionLabel := "553", kind := .power,
     actor := "a provincial court judge, or a Nunavut Court of Justice judge in Nunavut", statement := "Trial jurisdiction is absolute and independent of the accused's consent for obtaining money or property by false pretences.",
-    conditions := ["The accused is charged in an information.", "The subject matter is not a testamentary instrument and its alleged value does not exceed $5,000."],
+    conditions := ["The accused is charged in an information.", "The subject matter is not a testamentary instrument and its alleged value does not exceed $5,000. English refers to alleged value and a testamentary instrument. French uses « sa valeur » and « titre testamentaire », while section 2 defines « acte testamentaire ». Application dependent on these wording differences is reserved."],
     overrides := [],
     quote := "obtaining money or property by false pretences,",
     defLinks := ["CC-2-PROVINCIAL-COURT-JUDGE", "CC-2-PROP", "CC-361-1"] }
 
 def rule_CC_553_a_iii : Rule :=
   { id := "CC-553-a-iii", provision := "553(a)(iii)",
-    sectionLabel := "553", kind := .applicationGate,
+    sectionLabel := "553", kind := .power,
     actor := "a provincial court judge, or a Nunavut Court of Justice judge in Nunavut", statement := "Trial jurisdiction is absolute and independent of the accused's consent for unlawful possession of property, a thing, or proceeds, knowing that all or part was obtained or derived directly or indirectly from an offence punishable by indictment committed in Canada or an act or omission anywhere that would constitute an offence punishable by indictment if it had occurred in Canada.",
-    conditions := ["The accused is charged in an information.", "The subject matter is not a testamentary instrument and its alleged value does not exceed $5,000."],
+    conditions := ["The accused is charged in an information.", "The subject matter is not a testamentary instrument and its alleged value does not exceed $5,000. English refers to alleged value and a testamentary instrument. French uses « sa valeur » and « titre testamentaire », while section 2 defines « acte testamentaire ». Application dependent on these wording differences is reserved."],
     overrides := [],
     quote := "unlawfully having in his possession any property or thing or any proceeds of any property or thing knowing that all or a part of the property or thing or of the proceeds was obtained by or derived directly or indirectly from the commission in Canada of an offence punishable by indictment or an act or omission anywhere that, if it had occurred in Canada, would have constituted an offence punishable by indictment,",
     defLinks := ["CC-2-PROVINCIAL-COURT-JUDGE", "CC-2-PROP"] }
 
 def rule_CC_553_a_iv : Rule :=
   { id := "CC-553-a-iv", provision := "553(a)(iv)",
-    sectionLabel := "553", kind := .applicationGate,
+    sectionLabel := "553", kind := .power,
     actor := "a provincial court judge, or a Nunavut Court of Justice judge in Nunavut", statement := "Trial jurisdiction is absolute and independent of the accused's consent for defrauding the public or any person, ascertained or not, of property, money or valuable security by the means described in the provision. English lists deceit, falsehood or other fraudulent means. French uses « supercherie, mensonge et autre moyen dolosif ». Application where the result depends on an alternative or cumulative reading of the connector is reserved.",
-    conditions := ["The accused is charged in an information.", "The subject matter is not a testamentary instrument and its alleged value does not exceed $5,000."],
+    conditions := ["The accused is charged in an information.", "The subject matter is not a testamentary instrument and its alleged value does not exceed $5,000. English refers to alleged value and a testamentary instrument. French uses « sa valeur » and « titre testamentaire », while section 2 defines « acte testamentaire ». Application dependent on these wording differences is reserved."],
     overrides := [],
     quote := "having, by deceit, falsehood or other fraudulent means, defrauded the public or any person, whether ascertained or not, of any property, money or valuable security, or",
     defLinks := ["CC-2-PROVINCIAL-COURT-JUDGE", "CC-2-PROP", "CC-2-VS", "CC-2-PERSON"] }
 
 def rule_CC_553_a_v : Rule :=
   { id := "CC-553-a-v", provision := "553(a)(v)",
-    sectionLabel := "553", kind := .applicationGate,
+    sectionLabel := "553", kind := .power,
     actor := "a provincial court judge, or a Nunavut Court of Justice judge in Nunavut", statement := "Trial jurisdiction is absolute and independent of the accused's consent for mischief under subsection 430(4).",
-    conditions := ["The accused is charged in an information.", "The subject matter is not a testamentary instrument and its alleged value does not exceed $5,000."],
+    conditions := ["The accused is charged in an information.", "The subject matter is not a testamentary instrument and its alleged value does not exceed $5,000. English refers to alleged value and a testamentary instrument. French uses « sa valeur » and « titre testamentaire », while section 2 defines « acte testamentaire ». Application dependent on these wording differences is reserved."],
     overrides := [],
     quote := "mischief under subsection 430(4),",
     defLinks := ["CC-2-PROVINCIAL-COURT-JUDGE"] }
 
 def rule_CC_553_b_i : Rule :=
   { id := "CC-553-b-i", provision := "553(b)(i)",
-    sectionLabel := "553", kind := .applicationGate,
+    sectionLabel := "553", kind := .power,
     actor := "a provincial court judge, or a Nunavut Court of Justice judge in Nunavut", statement := "Trial jurisdiction is absolute and independent of the accused's consent when the information charges counselling, conspiracy, attempt, or being an accessory after the fact in relation to an offence in paragraph 553(a).",
-    conditions := ["The accused is charged in an information.", "The subject matter is not a testamentary instrument and its alleged value does not exceed $5,000."],
+    conditions := ["The accused is charged in an information.", "The subject matter is not a testamentary instrument and its alleged value does not exceed $5,000. English refers to alleged value and a testamentary instrument. French uses « sa valeur » and « titre testamentaire », while section 2 defines « acte testamentaire ». Application dependent on these wording differences is reserved."],
     overrides := [],
     quote := "any offence referred to in paragraph (a) in respect of the subject-matter and value thereof referred to in that paragraph, or",
     defLinks := ["CC-2-PROVINCIAL-COURT-JUDGE"] }
 
 def rule_CC_553_b_ii : Rule :=
   { id := "CC-553-b-ii", provision := "553(b)(ii)",
-    sectionLabel := "553", kind := .applicationGate,
+    sectionLabel := "553", kind := .power,
     actor := "a provincial court judge, or a Nunavut Court of Justice judge in Nunavut", statement := "Trial jurisdiction is absolute and independent of the accused's consent when the information charges counselling, conspiracy, attempt, or being an accessory after the fact in relation to an offence in paragraph 553(c).",
     conditions := ["The accused is charged in an information."],
     overrides := [],
@@ -87,7 +87,7 @@ def rule_CC_553_b_ii : Rule :=
 
 def rule_CC_553_c_i : Rule :=
   { id := "CC-553-c-i", provision := "553(c)(i)",
-    sectionLabel := "553", kind := .applicationGate,
+    sectionLabel := "553", kind := .power,
     actor := "a provincial court judge, or a Nunavut Court of Justice judge in Nunavut", statement := "Trial jurisdiction is absolute and independent of the accused's consent on a charge under section 201.",
     conditions := ["The accused is charged in an information."],
     overrides := [],
@@ -96,7 +96,7 @@ def rule_CC_553_c_i : Rule :=
 
 def rule_CC_553_c_ii : Rule :=
   { id := "CC-553-c-ii", provision := "553(c)(ii)",
-    sectionLabel := "553", kind := .applicationGate,
+    sectionLabel := "553", kind := .power,
     actor := "a provincial court judge, or a Nunavut Court of Justice judge in Nunavut", statement := "Trial jurisdiction is absolute and independent of the accused's consent on a charge under section 202.",
     conditions := ["The accused is charged in an information."],
     overrides := [],
@@ -105,7 +105,7 @@ def rule_CC_553_c_ii : Rule :=
 
 def rule_CC_553_c_iii : Rule :=
   { id := "CC-553-c-iii", provision := "553(c)(iii)",
-    sectionLabel := "553", kind := .applicationGate,
+    sectionLabel := "553", kind := .power,
     actor := "a provincial court judge, or a Nunavut Court of Justice judge in Nunavut", statement := "Trial jurisdiction is absolute and independent of the accused's consent on a charge under section 203.",
     conditions := ["The accused is charged in an information."],
     overrides := [],
@@ -114,7 +114,7 @@ def rule_CC_553_c_iii : Rule :=
 
 def rule_CC_553_c_iv : Rule :=
   { id := "CC-553-c-iv", provision := "553(c)(iv)",
-    sectionLabel := "553", kind := .applicationGate,
+    sectionLabel := "553", kind := .power,
     actor := "a provincial court judge, or a Nunavut Court of Justice judge in Nunavut", statement := "Trial jurisdiction is absolute and independent of the accused's consent on a charge under section 206.",
     conditions := ["The accused is charged in an information."],
     overrides := [],
@@ -123,7 +123,7 @@ def rule_CC_553_c_iv : Rule :=
 
 def rule_CC_553_c_v : Rule :=
   { id := "CC-553-c-v", provision := "553(c)(v)",
-    sectionLabel := "553", kind := .applicationGate,
+    sectionLabel := "553", kind := .power,
     actor := "a provincial court judge, or a Nunavut Court of Justice judge in Nunavut", statement := "Trial jurisdiction is absolute and independent of the accused's consent on a charge under section 209.",
     conditions := ["The accused is charged in an information."],
     overrides := [],
@@ -132,7 +132,7 @@ def rule_CC_553_c_v : Rule :=
 
 def rule_CC_553_c_viii : Rule :=
   { id := "CC-553-c-viii", provision := "553(c)(viii)",
-    sectionLabel := "553", kind := .applicationGate,
+    sectionLabel := "553", kind := .power,
     actor := "a provincial court judge, or a Nunavut Court of Justice judge in Nunavut", statement := "Trial jurisdiction is absolute and independent of the accused's consent on a charge under section 393.",
     conditions := ["The accused is charged in an information."],
     overrides := [],
@@ -141,7 +141,7 @@ def rule_CC_553_c_viii : Rule :=
 
 def rule_CC_553_c_viii_dot_01 : Rule :=
   { id := "CC-553-c-viii.01", provision := "553(c)(viii.01)",
-    sectionLabel := "553", kind := .applicationGate,
+    sectionLabel := "553", kind := .power,
     actor := "a provincial court judge, or a Nunavut Court of Justice judge in Nunavut", statement := "Trial jurisdiction is absolute and independent of the accused's consent on a charge under section 490.031.",
     conditions := ["The accused is charged in an information."],
     overrides := [],
@@ -150,7 +150,7 @@ def rule_CC_553_c_viii_dot_01 : Rule :=
 
 def rule_CC_553_c_viii_dot_02 : Rule :=
   { id := "CC-553-c-viii.02", provision := "553(c)(viii.02)",
-    sectionLabel := "553", kind := .applicationGate,
+    sectionLabel := "553", kind := .power,
     actor := "a provincial court judge, or a Nunavut Court of Justice judge in Nunavut", statement := "Trial jurisdiction is absolute and independent of the accused's consent on a charge under section 490.0311.",
     conditions := ["The accused is charged in an information."],
     overrides := [],
@@ -159,7 +159,7 @@ def rule_CC_553_c_viii_dot_02 : Rule :=
 
 def rule_CC_553_c_viii_dot_1 : Rule :=
   { id := "CC-553-c-viii.1", provision := "553(c)(viii.1)",
-    sectionLabel := "553", kind := .applicationGate,
+    sectionLabel := "553", kind := .power,
     actor := "a provincial court judge, or a Nunavut Court of Justice judge in Nunavut", statement := "Trial jurisdiction is absolute and independent of the accused's consent on a charge under section 811.",
     conditions := ["The accused is charged in an information."],
     overrides := [],
@@ -168,7 +168,7 @@ def rule_CC_553_c_viii_dot_1 : Rule :=
 
 def rule_CC_553_c_ix : Rule :=
   { id := "CC-553-c-ix", provision := "553(c)(ix)",
-    sectionLabel := "553", kind := .applicationGate,
+    sectionLabel := "553", kind := .power,
     actor := "a provincial court judge, or a Nunavut Court of Justice judge in Nunavut", statement := "Trial jurisdiction is absolute and independent of the accused's consent on a charge under subsection 733.1(1).",
     conditions := ["The accused is charged in an information."],
     overrides := [],
@@ -177,11 +177,11 @@ def rule_CC_553_c_ix : Rule :=
 
 def rule_CC_553_c_x : Rule :=
   { id := "CC-553-c-x", provision := "553(c)(x)",
-    sectionLabel := "553", kind := .applicationGate,
+    sectionLabel := "553", kind := .power,
     actor := "a provincial court judge, or a Nunavut Court of Justice judge in Nunavut", statement := "Trial jurisdiction is absolute and independent of the accused's consent on a charge under paragraph 4(4)(a) of the Controlled Drugs and Substances Act.",
     conditions := ["The accused is charged in an information."],
     overrides := [],
-    quote := "paragraph 4(4)(a) of the Controlled Drugs and Substances Act .",
+    quote := "paragraph 4(4)(a) of the Controlled Drugs and Substances Act",
     defLinks := ["CC-2-PROVINCIAL-COURT-JUDGE"] }
 
 def rule_CC_554_1 : Rule :=
@@ -393,8 +393,8 @@ def rule_CC_558 : Rule :=
 
 def rule_CC_559_1 : Rule :=
   { id := "CC-559-1", provision := "559(1)",
-    sectionLabel := "559", kind := .applicationGate,
-    actor := "a judge holding a Part XIX trial", statement := "The judge sits as a court of record for the trial and all proceedings connected with or relating to it.",
+    sectionLabel := "559", kind := .definition,
+    actor := "the Act", statement := "A judge holding a Part XIX trial sits as a court of record for the trial and all proceedings connected with or relating to it.",
     conditions := [],
     overrides := [],
     quote := "A judge who holds a trial under this Part shall, for all purposes thereof and proceedings connected therewith or relating thereto, be a court of record.",

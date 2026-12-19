@@ -60,7 +60,10 @@ add("552","definition","the Act","For this Part, judge means an Ontario or Nova 
 
 
 forum = "a provincial court judge, or a Nunavut Court of Justice judge in Nunavut"
-property_gate = "The subject matter is not a testamentary instrument and its alleged value does not exceed $5,000."
+property_gate = ("The subject matter is not a testamentary instrument and its alleged value does not exceed $5,000. "
+                 "English refers to alleged value and a testamentary instrument. French uses « sa valeur » and "
+                 "« titre testamentaire », while section 2 defines « acte testamentaire ». "
+                 "Application dependent on these wording differences is reserved.")
 charge = "The accused is charged in an information."
 for sub,description in {
     "i":"theft other than theft of cattle",
@@ -81,13 +84,13 @@ for sub,description in {
             "French uses « supercherie, mensonge et autre moyen dolosif ». "
             "Application where the result depends on an alternative or cumulative reading of the connector is reserved."
         )
-    add(f"553(a)({sub})","applicationGate",forum,
+    add(f"553(a)({sub})","power",forum,
         f"Trial jurisdiction is absolute and independent of the accused's consent for {description}." + reservation,
         (charge,property_gate),(PC,*links))
 for sub,ref,extra in [("i","paragraph 553(a)",(property_gate,)),("ii","paragraph 553(c)",())]:
-    add(f"553(b)({sub})","applicationGate",forum,"Trial jurisdiction is absolute and independent of the accused's consent when the information charges counselling, conspiracy, attempt, or being an accessory after the fact in relation to an offence in "+ref+".",(charge,*extra),(PC,))
+    add(f"553(b)({sub})","power",forum,"Trial jurisdiction is absolute and independent of the accused's consent when the information charges counselling, conspiracy, attempt, or being an accessory after the fact in relation to an offence in "+ref+".",(charge,*extra),(PC,))
 for sub,ref in [("i","section 201"),("ii","section 202"),("iii","section 203"),("iv","section 206"),("v","section 209"),("viii","section 393"),("viii.01","section 490.031"),("viii.02","section 490.0311"),("viii.1","section 811"),("ix","subsection 733.1(1)"),("x","paragraph 4(4)(a) of the Controlled Drugs and Substances Act")]:
-    add(f"553(c)({sub})","applicationGate",forum,f"Trial jurisdiction is absolute and independent of the accused's consent on a charge under {ref}.",(charge,),(PC,))
+    add(f"553(c)({sub})","power",forum,f"Trial jurisdiction is absolute and independent of the accused's consent on a charge under {ref}.",(charge,),(PC,))
 add("554(1)","power","a provincial court judge","Subject to subsection 554(2), the judge may try the accused on an election for trial by a provincial court judge.",(charge,"The offence is indictable, lies outside section 469 and is outside the provincial judge's absolute jurisdiction under section 553.","The accused elects trial by a provincial court judge."),(PC,),(edge("subjectTo","554(2)","Subject to subsection (2)"),))
 add("554(2)","power","a Nunavut Court of Justice judge","In criminal proceedings in Nunavut, the judge may try the accused on an election for trial by a judge without a jury.",(charge,"The offence is indictable, lies outside section 469 and is outside that judge's absolute jurisdiction under section 553.","The accused elects trial by a judge without a jury."),(LOCAL,))
 for sec,actor,elect,links in [("555","a provincial court judge","536(2.1)",(PC,)),("555.1","a Nunavut Court of Justice judge","536.1(2.1)",(LOCAL,))]:
@@ -111,7 +114,7 @@ for sub,actor,gate,links in [("3","the provincial court judge","536(4)",(PC,ORG)
     add(f"556({sub})","duty",actor,"Fix the trial date or the date on which the organization must appear in the trial court to have the trial date fixed."+qualification,(f"The accused organization appears and no preliminary inquiry is requested under subsection {gate}.",),links)
 add("557","duty",forum,"Take evidence of prosecution and defence witnesses under Part XVIII's preliminary inquiry provisions, excluding subsections 540(7) to (9).",("The accused is tried by that judge under Part XIX.",),(PC,PRO,LOCAL),(edge("exception","540(7) to (9)","other than subsections 540(7) to (9)"),))
 add("558","duty","the court applying Part XIX","Subject to Part XIX, the accused must be tried by a judge without a jury.",("The accused faces an indictable offence outside section 469.","The accused elects trial by a judge without a jury under section 536 or 536.1, or re-elects to that mode under section 561 or 561.1."),(LOCAL,),(edge("subjectTo","Part XIX","subject to this Part"),))
-add("559(1)","applicationGate","a judge holding a Part XIX trial","The judge sits as a court of record for the trial and all proceedings connected with or relating to it.",(),(LOCAL,))
+add("559(1)","definition","the Act","A judge holding a Part XIX trial sits as a court of record for the trial and all proceedings connected with or relating to it.",(),(LOCAL,))
 add("559(2)","duty","Part XIX record custody","The record of a trial held under Part XIX must be kept in the court over which the judge presides. The text fixes custody location without naming a custodian.",(),(LOCAL,))
 
 
@@ -152,6 +155,10 @@ def main():
         if not segments: raise ValueError(f"No operative text for {r['provision']}")
         # Anchor one contiguous run. Do not join around paragraph labels.
         r["quote"] = segments[1] if r["id"] == LOCAL else segments[0]
+        if r["provision"] == "553(c)(x)":
+            # The XML separates the terminal punctuation with a space.
+            # Use a contiguous source substring ending before that punctuation.
+            r["quote"] = r["quote"].removesuffix(" .")
         for e in r["overrides"]:
             if norm(e["words"]) not in norm(" ".join(packet.itertext())):
                 raise ValueError(f"Override quote absent for {r['id']}: {e['words']}")

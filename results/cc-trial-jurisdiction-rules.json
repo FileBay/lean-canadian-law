@@ -17,12 +17,12 @@
   "id": "CC-553-a-i",
   "provision": "553(a)(i)",
   "section": "553",
-  "kind": "applicationGate",
+  "kind": "power",
   "actor": "a provincial court judge, or a Nunavut Court of Justice judge in Nunavut",
   "statement": "Trial jurisdiction is absolute and independent of the accused's consent for theft other than theft of cattle.",
   "conditions": [
    "The accused is charged in an information.",
-   "The subject matter is not a testamentary instrument and its alleged value does not exceed $5,000."
+   "The subject matter is not a testamentary instrument and its alleged value does not exceed $5,000. English refers to alleged value and a testamentary instrument. French uses « sa valeur » and « titre testamentaire », while section 2 defines « acte testamentaire ». Application dependent on these wording differences is reserved."
   ],
   "overrides": [],
   "defLinks": [
@@ -36,12 +36,12 @@
   "id": "CC-553-a-ii",
   "provision": "553(a)(ii)",
   "section": "553",
-  "kind": "applicationGate",
+  "kind": "power",
   "actor": "a provincial court judge, or a Nunavut Court of Justice judge in Nunavut",
   "statement": "Trial jurisdiction is absolute and independent of the accused's consent for obtaining money or property by false pretences.",
   "conditions": [
    "The accused is charged in an information.",
-   "The subject matter is not a testamentary instrument and its alleged value does not exceed $5,000."
+   "The subject matter is not a testamentary instrument and its alleged value does not exceed $5,000. English refers to alleged value and a testamentary instrument. French uses « sa valeur » and « titre testamentaire », while section 2 defines « acte testamentaire ». Application dependent on these wording differences is reserved."
   ],
   "overrides": [],
   "defLinks": [
@@ -57,12 +57,12 @@
   "id": "CC-553-a-iii",
   "provision": "553(a)(iii)",
   "section": "553",
-  "kind": "applicationGate",
+  "kind": "power",
   "actor": "a provincial court judge, or a Nunavut Court of Justice judge in Nunavut",
   "statement": "Trial jurisdiction is absolute and independent of the accused's consent for unlawful possession of property, a thing, or proceeds, knowing that all or part was obtained or derived directly or indirectly from an offence punishable by indictment committed in Canada or an act or omission anywhere that would constitute an offence punishable by indictment if it had occurred in Canada.",
   "conditions": [
    "The accused is charged in an information.",
-   "The subject matter is not a testamentary instrument and its alleged value does not exceed $5,000."
+   "The subject matter is not a testamentary instrument and its alleged value does not exceed $5,000. English refers to alleged value and a testamentary instrument. French uses « sa valeur » and « titre testamentaire », while section 2 defines « acte testamentaire ». Application dependent on these wording differences is reserved."
   ],
   "overrides": [],
   "defLinks": [
@@ -77,12 +77,12 @@
   "id": "CC-553-a-iv",
   "provision": "553(a)(iv)",
   "section": "553",
-  "kind": "applicationGate",
+  "kind": "power",
   "actor": "a provincial court judge, or a Nunavut Court of Justice judge in Nunavut",
   "statement": "Trial jurisdiction is absolute and independent of the accused's consent for defrauding the public or any person, ascertained or not, of property, money or valuable security by the means described in the provision. English lists deceit, falsehood or other fraudulent means. French uses « supercherie, mensonge et autre moyen dolosif ». Application where the result depends on an alternative or cumulative reading of the connector is reserved.",
   "conditions": [
    "The accused is charged in an information.",
-   "The subject matter is not a testamentary instrument and its alleged value does not exceed $5,000."
+   "The subject matter is not a testamentary instrument and its alleged value does not exceed $5,000. English refers to alleged value and a testamentary instrument. French uses « sa valeur » and « titre testamentaire », while section 2 defines « acte testamentaire ». Application dependent on these wording differences is reserved."
   ],
   "overrides": [],
   "defLinks": [
@@ -99,12 +99,12 @@
   "id": "CC-553-a-v",
   "provision": "553(a)(v)",
   "section": "553",
-  "kind": "applicationGate",
+  "kind": "power",
   "actor": "a provincial court judge, or a Nunavut Court of Justice judge in Nunavut",
   "statement": "Trial jurisdiction is absolute and independent of the accused's consent for mischief under subsection 430(4).",
   "conditions": [
    "The accused is charged in an information.",
-   "The subject matter is not a testamentary instrument and its alleged value does not exceed $5,000."
+   "The subject matter is not a testamentary instrument and its alleged value does not exceed $5,000. English refers to alleged value and a testamentary instrument. French uses « sa valeur » and « titre testamentaire », while section 2 defines « acte testamentaire ». Application dependent on these wording differences is reserved."
   ],
   "overrides": [],
   "defLinks": [
@@ -118,12 +118,12 @@
   "id": "CC-553-b-i",
   "provision": "553(b)(i)",
   "section": "553",
-  "kind": "applicationGate",
+  "kind": "power",
   "actor": "a provincial court judge, or a Nunavut Court of Justice judge in Nunavut",
   "statement": "Trial jurisdiction is absolute and independent of the accused's consent when the information charges counselling, conspiracy, attempt, or being an accessory after the fact in relation to an offence in paragraph 553(a).",
   "conditions": [
    "The accused is charged in an information.",
-   "The subject matter is not a testamentary instrument and its alleged value does not exceed $5,000."
+   "The subject matter is not a testamentary instrument and its alleged value does not exceed $5,000. English refers to alleged value and a testamentary instrument. French uses « sa valeur » and « titre testamentaire », while section 2 defines « acte testamentaire ». Application dependent on these wording differences is reserved."
   ],
   "overrides": [],
   "defLinks": [
@@ -137,7 +137,7 @@
   "id": "CC-553-b-ii",
   "provision": "553(b)(ii)",
   "section": "553",
-  "kind": "applicationGate",
+  "kind": "power",
   "actor": "a provincial court judge, or a Nunavut Court of Justice judge in Nunavut",
   "statement": "Trial jurisdiction is absolute and independent of the accused's consent when the information charges counselling, conspiracy, attempt, or being an accessory after the fact in relation to an offence in paragraph 553(c).",
   "conditions": [
@@ -155,7 +155,7 @@
   "id": "CC-553-c-i",
   "provision": "553(c)(i)",
   "section": "553",
-  "kind": "applicationGate",
+  "kind": "power",
   "actor": "a provincial court judge, or a Nunavut Court of Justice judge in Nunavut",
   "statement": "Trial jurisdiction is absolute and independent of the accused's consent on a charge under section 201.",
   "conditions": [
@@ -173,7 +173,7 @@
   "id": "CC-553-c-ii",
   "provision": "553(c)(ii)",
   "section": "553",
-  "kind": "applicationGate",
+  "kind": "power",
   "actor": "a provincial court judge, or a Nunavut Court of Justice judge in Nunavut",
   "statement": "Trial jurisdiction is absolute and independent of the accused's consent on a charge under section 202.",
   "conditions": [
@@ -191,7 +191,7 @@
   "id": "CC-553-c-iii",
   "provision": "553(c)(iii)",
   "section": "553",
-  "kind": "applicationGate",
+  "kind": "power",
   "actor": "a provincial court judge, or a Nunavut Court of Justice judge in Nunavut",
   "statement": "Trial jurisdiction is absolute and independent of the accused's consent on a charge under section 203.",
   "conditions": [
@@ -209,7 +209,7 @@
   "id": "CC-553-c-iv",
   "provision": "553(c)(iv)",
   "section": "553",
-  "kind": "applicationGate",
+  "kind": "power",
   "actor": "a provincial court judge, or a Nunavut Court of Justice judge in Nunavut",
   "statement": "Trial jurisdiction is absolute and independent of the accused's consent on a charge under section 206.",
   "conditions": [
@@ -227,7 +227,7 @@
   "id": "CC-553-c-v",
   "provision": "553(c)(v)",
   "section": "553",
-  "kind": "applicationGate",
+  "kind": "power",
   "actor": "a provincial court judge, or a Nunavut Court of Justice judge in Nunavut",
   "statement": "Trial jurisdiction is absolute and independent of the accused's consent on a charge under section 209.",
   "conditions": [
@@ -245,7 +245,7 @@
   "id": "CC-553-c-viii",
   "provision": "553(c)(viii)",
   "section": "553",
-  "kind": "applicationGate",
+  "kind": "power",
   "actor": "a provincial court judge, or a Nunavut Court of Justice judge in Nunavut",
   "statement": "Trial jurisdiction is absolute and independent of the accused's consent on a charge under section 393.",
   "conditions": [
@@ -263,7 +263,7 @@
   "id": "CC-553-c-viii.01",
   "provision": "553(c)(viii.01)",
   "section": "553",
-  "kind": "applicationGate",
+  "kind": "power",
   "actor": "a provincial court judge, or a Nunavut Court of Justice judge in Nunavut",
   "statement": "Trial jurisdiction is absolute and independent of the accused's consent on a charge under section 490.031.",
   "conditions": [
@@ -281,7 +281,7 @@
   "id": "CC-553-c-viii.02",
   "provision": "553(c)(viii.02)",
   "section": "553",
-  "kind": "applicationGate",
+  "kind": "power",
   "actor": "a provincial court judge, or a Nunavut Court of Justice judge in Nunavut",
   "statement": "Trial jurisdiction is absolute and independent of the accused's consent on a charge under section 490.0311.",
   "conditions": [
@@ -299,7 +299,7 @@
   "id": "CC-553-c-viii.1",
   "provision": "553(c)(viii.1)",
   "section": "553",
-  "kind": "applicationGate",
+  "kind": "power",
   "actor": "a provincial court judge, or a Nunavut Court of Justice judge in Nunavut",
   "statement": "Trial jurisdiction is absolute and independent of the accused's consent on a charge under section 811.",
   "conditions": [
@@ -317,7 +317,7 @@
   "id": "CC-553-c-ix",
   "provision": "553(c)(ix)",
   "section": "553",
-  "kind": "applicationGate",
+  "kind": "power",
   "actor": "a provincial court judge, or a Nunavut Court of Justice judge in Nunavut",
   "statement": "Trial jurisdiction is absolute and independent of the accused's consent on a charge under subsection 733.1(1).",
   "conditions": [
@@ -335,7 +335,7 @@
   "id": "CC-553-c-x",
   "provision": "553(c)(x)",
   "section": "553",
-  "kind": "applicationGate",
+  "kind": "power",
   "actor": "a provincial court judge, or a Nunavut Court of Justice judge in Nunavut",
   "statement": "Trial jurisdiction is absolute and independent of the accused's consent on a charge under paragraph 4(4)(a) of the Controlled Drugs and Substances Act.",
   "conditions": [
@@ -347,7 +347,7 @@
   ],
   "amounts": [],
   "formula": null,
-  "quote": "paragraph 4(4)(a) of the Controlled Drugs and Substances Act ."
+  "quote": "paragraph 4(4)(a) of the Controlled Drugs and Substances Act"
  },
  {
   "id": "CC-554-1",
@@ -844,9 +844,9 @@
   "id": "CC-559-1",
   "provision": "559(1)",
   "section": "559",
-  "kind": "applicationGate",
-  "actor": "a judge holding a Part XIX trial",
-  "statement": "The judge sits as a court of record for the trial and all proceedings connected with or relating to it.",
+  "kind": "definition",
+  "actor": "the Act",
+  "statement": "A judge holding a Part XIX trial sits as a court of record for the trial and all proceedings connected with or relating to it.",
   "conditions": [],
   "overrides": [],
   "defLinks": [

@@ -46,3 +46,22 @@ Section 553(a)(iii) reaches an act or omission anywhere that would constitute an
 The unchanged English scanner reports ten raw notices across 44 rules. Seven D1 notices match the token “judge” inside “provincial court judge” or a pronoun referring back to the provincial court judge. The rule links the specific s. 2 provider in each such case. The two T1 notices find the second occurrence of “deemed” in the election warnings in §§555(1.1) and 555.1(1.1). That occurrence recalls the previously stated deemed election, already anchored on its operative sentence. Neither repeated occurrence creates another deemed election. The remaining T1 notice flags “in the absence of” at §556(2)(a). The words describe when the trial can proceed after nonappearance and proven service. They leave the appearance duty in §556(1) in place, so the rule retains the phrase and carries no override edge.
 
 The French scan reports zero raw notices using exact French quote and edge anchors. Its temporary accounting XML canonicalizes the French currency suffix to the English dollar-token format understood by the scanner. Without that scan-only normalization, a dollar sign followed immediately by a comma can throw a Fraction parsing error. The native paired source remains the authority for all legal and quote checks.
+
+## Cross-family review disposition
+
+The review of `ec71f6133f20fe88d6a9259abab9b397f6ef2d54` identified the
+section 2 definition of “superior court of criminal jurisdiction” as an
+additional dependency of section 552. No rule provider for it exists in
+this snapshot. Its province-specific court list remains an external
+statutory dependency, alongside cattle, testamentary instrument and
+summons already listed above.
+
+Section 553(a) uses “alleged value” and “testamentary instrument” in English.
+French uses “sa valeur” and “titre testamentaire”, while the section 2
+French defined term is “acte testamentaire”. The conditions reserve
+outcome-sensitive differences. Section 553 confers absolute jurisdiction
+when the listed conditions hold, so the rules use power. Section 559(1)
+fixes court-of-record status and uses the definition convention.
+
+The XML text run for section 553(c)(x) has a space before the final period.
+The quote ends before that punctuation, remaining an exact source substring.
