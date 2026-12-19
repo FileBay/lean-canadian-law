@@ -5249,6 +5249,22 @@
           ],
           "statementHash": "stmt-b4ca1b4f",
           "clearsJudgementQueue": true
+        },
+        {
+          "layer": "adversarial",
+          "who": "adversarial lawyer agent, OpenAI Codex GPT-6 Luna (gpt-6-luna runner); isolated same-runner adjudicator fallback",
+          "date": "2026-12-19",
+          "sourceVersion": "Justice Canada laws-lois-xml commit 855cdfc65207a6906c414e09a77d7f93267c5356; Criminal Code C-46 EN/FR, point in time 2026-07-18; XML current-date 2026-07-21",
+          "scope": "31 of 31 rules; all eight fields per rule (248 verdicts); adversarial screen of docs/error-patterns.md and bilingual EN/FR pass.",
+          "found": "19 field defects upheld after evidence-only adjudication; 3 disputed Gemini field findings rejected. See companion report for field counts, anchors, and adjudication.",
+          "artifact": "verifications/cc-jury-trial-participation-procedure/openai-codex-gpt-6-luna-2026-12-19.md and verifications/cc-jury-trial-participation-procedure/openai-codex-gpt-6-luna-2026-12-19.json",
+          "notChecked": [
+            "case law",
+            "guidance divergence",
+            "provisions outside the closure",
+            "versions after the pinned date"
+          ],
+          "statementHash": "stmt-b4ca1b4f"
         }
       ],
       "dependsOn": [
