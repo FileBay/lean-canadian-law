@@ -32,6 +32,7 @@ PROVIDERS = {
     "CC-2-PROSECUTOR": "CcAppealsSupremeCourt.rule_CC_2_PROSECUTOR",
     "CC-2-JUSTICE": "CcJuryPriorConvictionsJurisdiction.rule_CC_2_JUSTICE",
     "CC-2-COUNSEL": "CcJuryQualificationsEmpanelling.rule_CC_2_COUNSEL",
+    "CC-2-RELEASE-ORDER": "CcSummaryAppealProcedure.rule_CC_2_RELEASE_ORDER",
 }
 
 
@@ -182,6 +183,54 @@ _BY_ID["CC-546-C"]["actor"] = "proceedings at or subsequent to a preliminary inq
 _BY_ID["CC-547.1-A"].update(statement="If the justice who began taking evidence under Part XVIII dies or cannot continue, another justice may continue taking evidence from the point of interruption if it was recorded pursuant to section 540 and is available.", conditions=["A justice acting under Part XVIII began taking evidence and died or cannot continue for another reason.", "The evidence was recorded pursuant to section 540 and is available."])
 _BY_ID["CC-547.1-B"].update(statement="If the justice who began taking evidence under Part XVIII dies or cannot continue, another justice may begin taking evidence as though none had been taken if no evidence was recorded pursuant to section 540 or the evidence is unavailable.", conditions=["A justice acting under Part XVIII began taking evidence and died or cannot continue for another reason.", "No evidence was recorded pursuant to section 540, or the evidence is unavailable."])
 
+# Corrective response to the Steward review of cdbe7969.
+_BY_ID["CC-540-5"].update(
+    statement="Evidence taken down by an appointed stenographer need not be read to or signed by witnesses. On request of the justice or a party, the stenographer must transcribe all or part of it; the transcript must carry an affidavit that it is a true report or, if the stenographer is a duly sworn court stenographer, a certificate to that effect.",
+    conditions=["The evidence was taken down by a stenographer appointed by the justice or pursuant to law.", "The reading and signature exemption applies to the stenographic record.", "A request by the justice or a party triggers the separate transcription duty."])
+_BY_ID["CC-540-6"].update(
+    statement="A sound-recorded record must be dealt with and transcribed, in whole or in part, certified and used in accordance with the applicable provincial legislation, as modified by the circumstances; the sound recording must have been made in accordance with this Act.",
+    conditions=["The sound recording was made in accordance with this Act.", "The justice or a party requests that the record be dealt with and transcribed."])
+_BY_ID["CC-541-2"].update(
+    statement="Before hearing a witness called by an accused not represented by counsel, the justice must address the accused in the prescribed words or words to like effect, including the warning that a statement may be used as evidence at trial even if made in response to a promise or threat. The full prescribed address is only partly encoded; its remaining details are marked as coverage debt.",
+    conditions=["Before hearing any witness called by an accused not represented by counsel.", "The prescribed address includes the statutory warning about use at trial despite a promise or threat.", "The remaining details of the prescribed address are marked as partial coverage debt."])
+_BY_ID["CC-541-4"]["conditions"] = ["The accused is not represented by counsel.", "The justice has complied with subsection 541(2), and subsection 541(3) applies where a statement was made.", "Whether or not the accused made a statement, the justice must ask whether the accused wishes to call witnesses."]
+_BY_ID["CC-541-1"]["overrides"][0]["words"] = "subject to this section and subsection 537(1.01)"
+_BY_ID["CC-541-1"]["overrides"].append(edge("subjectTo", "this section", "subject to this section", "The subsection is subject to the other applicable provisions of section 541, which are separately encoded in this block."))
+_BY_ID["CC-543-2-DUTY"].update(
+    statement="The justice must transmit the transcript of evidence and all documents then before the justice that are relevant to the inquiry to a justice with jurisdiction where the offence is alleged to have been committed. The English opening and the French opening/interim paragraph (b) changed on 2019-09-19; the bilateral replacement of paragraph (b) followed on 2019-12-18. Those amendment stages are recorded separately and not collapsed into a single historical bilingual formulation.",
+    conditions=["The justice made an order or issued a warrant under subsection 543(1).", "The rule describes the current consolidated duty; the amendment stages on 2019-09-19 and 2019-12-18 are separately recorded as historical scope context."])
+_BY_ID["CC-543-2-RELEASE"].update(
+    statement="An appearance notice, undertaking or release order issued to, given or entered into by the accused is deemed issued, given or entered into in the jurisdiction where the offence is alleged to have been committed and to require the accused to appear before the receiving justice at the time provided in the order under paragraph 543(1)(a). ‘Release order’ links to the definition in Criminal Code s. 2; ‘appearance notice’ and ‘undertaking’ are named definition gaps because their s. 2 definitions are not encoded in the available blocks.",
+    defLinks=["CC-2-PERSON", "CC-2-RELEASE-ORDER"])
+_BY_ID["CC-544-1-B-I"]["conditions"] = ["An accused absconds during a preliminary inquiry.", "English specifies an inquiry into an offence with which the accused is charged; French does not state this qualifier. The bilingual trigger scope is unresolved."]
+_BY_ID["CC-544-1-B-II"]["conditions"].append("English specifies an inquiry into an offence with which the accused is charged; French does not state this qualifier. The bilingual trigger scope is unresolved.")
+_BY_ID["CC-544-3"].update(
+    statement="Where an accused reappears at a preliminary inquiry continuing under subsection (1), they are not entitled to reopen proceedings conducted in their absence unless exceptional circumstances satisfy the justice that reopening is in the interests of justice. The English trigger says the accused reappears; French describes the accused as no longer appearing while the inquiry continues. The trigger difference is recorded without harmonization.",
+    conditions=["The inquiry continues under subsection 544(1).", "English trigger: the accused reappears at the inquiry. French wording: the accused no longer appears while the inquiry continues. Their trigger scope is unresolved.", "Reopening is permitted only if the justice is satisfied that exceptional circumstances make reopening in the interests of justice."])
+_BY_ID["CC-544-1-B-II"]["quote"] = "if a warrant is issued for the arrest of the accused, may adjourn the inquiry to await his appearance, but where the inquiry is adjourned pursuant to subparagraph (b)(ii), the justice may continue it at any time pursuant to subparagraph (b)(i) if he is satisfied that it would no longer be in the interests of justice to await the appearance of the accused"
+_BY_ID["CC-544-5"]["conditions"] += ["The opportunity is subject to subsection 537(1.01).", "Subsection 541(5) applies with modifications required by the circumstances."]
+_BY_ID["CC-545-1"]["conditions"] = ["The person is present at the preliminary inquiry and required by the justice to give evidence.", "The person, without offering a reasonable excuse for the failure or refusal: (a) refuses to be sworn; (b) having been sworn, refuses to answer questions; (c) fails to produce writings required to be produced; or (d) refuses to sign the deposition."]
+_BY_ID["CC-545-2"].update(
+    statement="If a person to whom subsection (1) applies is brought before the justice when the adjourned inquiry resumes and again refuses to do what is required, the justice may again adjourn for up to eight clear days and commit the person for all or part of the adjournment, and may repeat those steps until the person consents to comply.",
+    conditions=["The person is subject to subsection 545(1).", "The person is brought before the justice when the adjourned inquiry resumes and again refuses to do what is required.", "The subsection (2) power to repeat adjournment and commitment ends when the person consents to do what is required."])
+_BY_ID["CC-542-2"].update(
+    statement="A person commits an offence punishable on summary conviction by publishing in a document, broadcasting or transmitting in any way a report that an admission or confession was tendered in evidence at a preliminary inquiry, or a report of its nature, unless the accused has been discharged or, if ordered to stand trial, the trial has ended. French uses broader wording (‘publie ou diffuse de quelque façon que ce soit’); equivalence with the English modes remains unresolved.",
+    conditions=["The report concerns an admission or confession tendered in evidence at a preliminary inquiry, or its nature.", "The offence does not apply if the accused has been discharged, or if ordered to stand trial, the trial has ended.", "The difference between English publication/broadcast/transmission and French publication/dissemination remains unresolved."])
+_BY_ID["CC-540-5"]["quote"] = "it need not be read to or signed by the witnesses, but, on request of the justice or of one of the parties, shall be transcribed, in whole or in part, by the stenographer and the transcript shall be accompanied by (a) an affidavit of the stenographer that it is a true report of the evidence; or (b) a certificate that it is a true report of the evidence if the stenographer is a duly sworn court stenographer"
+_BY_ID["CC-543-1-ORDER"]["quote"] = "may, at any stage of the inquiry after hearing both parties, order the accused to appear"
+_BY_ID["CC-543-1-WARRANT"]["quote"] = "if the accused is in custody, issue a warrant in Form 15 to convey the accused before a justice"
+for _suffix, _phrase in (
+    ("A", "The validity of any proceeding at or subsequent to a preliminary inquiry is not affected by (a) any irregularity or defect in the substance or form of the summons or warrant; (b) any variance between the charge set out in the summons or warrant and the charge set out in the information; or (c) any variance between the charge set out in the summons, warrant or information and the evidence adduced by the prosecution at the inquiry."),
+    ("B", "The validity of any proceeding at or subsequent to a preliminary inquiry is not affected by (a) any irregularity or defect in the substance or form of the summons or warrant; (b) any variance between the charge set out in the summons or warrant and the charge set out in the information; or (c) any variance between the charge set out in the summons, warrant or information and the evidence adduced by the prosecution at the inquiry."),
+    ("C", "The validity of any proceeding at or subsequent to a preliminary inquiry is not affected by (a) any irregularity or defect in the substance or form of the summons or warrant; (b) any variance between the charge set out in the summons or warrant and the charge set out in the information; or (c) any variance between the charge set out in the summons, warrant or information and the evidence adduced by the prosecution at the inquiry."),
+):
+    _BY_ID[f"CC-546-{_suffix}"]["quote"] = _phrase
+    _BY_ID[f"CC-546-{_suffix}"]["conditions"] = []
+for _suffix in ("A", "B", "C"):
+    _BY_ID[f"CC-546-{_suffix}"].update(
+        statement=_BY_ID[f"CC-546-{_suffix}"]["statement"].replace("Validity is unaffected", "The validity of a proceeding at or subsequent to a preliminary inquiry is not affected"),
+        conditions=["A proceeding is at a preliminary inquiry or subsequent to it."])
+
 RULES.extend([
     r("543-1-CONTINUE", "543(1)", "duty", "the justice with jurisdiction in the place where the offence is alleged to have been committed", "The receiving justice must continue and complete the inquiry.", "shall continue and complete the inquiry", ("The accused is transferred under subsection 543(1).",)),
     r("544-1-B-I-DUTY", "544(1)(b)(i)", "duty", "the justice", "When all the evidence has been taken in an inquiry continued under subparagraph (b)(i), the justice must dispose of the inquiry under section 548.", "when all the evidence has been taken, shall dispose of the inquiry in accordance with section 548", ("The justice continues the inquiry under subsection 544(1)(b)(i).", "All evidence has been taken.")),
@@ -230,7 +279,7 @@ def main():
             e["targetEncoded"] = e["kind"] != "deeming" and e["target"] in provisions
 
     imports = sorted({"CcAppealsSupremeCourt", "CcJuryPriorConvictionsJurisdiction",
-                      "CcJuryQualificationsEmpanelling"})
+                      "CcJuryQualificationsEmpanelling", "CcSummaryAppealProcedure"})
     lines = ["-- Generated by tools/rules_cc-preliminary-inquiry-evidence-remand.py. Do not edit by hand.",
              f"-- Claim #1711; statement hash stmt-b828f8ea; Justice Canada source {PIN}.",
              "import CaLaw.Rules"]
