@@ -3043,6 +3043,23 @@
             "Required checks still apply, as stated in the approval",
             "Case law"
           ]
+        },
+        {
+          "layer": "adversarial",
+          "who": "lawyer agent, independent Layer 5 adversarial rereading (OpenAI Codex, GPT-6 Luna)",
+          "date": "2026-12-19",
+          "sourceVersion": "Justice Canada laws-lois-xml commit 855cdfc65207a6906c414e09a77d7f93267c5356; Criminal Code C-46 English (eng/acts/C-46.xml, SHA-256 acfbc183b0281f0e2817193a002a4a1893bb15abf8ebef5e761d3657b794e518) and French (fra/lois/C-46.xml, SHA-256 b55a7f16c667b5fbe3c6ba37d79570391e8e50f2bdde1f5c5dcf66c91831a679), point-in-time 2026-07-18, XML current-date 2026-07-21; S.C. 2015, c. 13 English (annual-statutes-lois-annuelles/en/2015/2015-c13_E.xml, SHA-256 34037195e61043102bbb3120560914e2b2e5566b8834a0baa82f99351df1afeb) and French (annual-statutes-lois-annuelles/fr/2015/2015-c13_F.XML, SHA-256 281b3476d9817598a58a3b401ff57ddb4c4c4de8d9c38ed45cb54a30651429cd)",
+          "scope": "All 23 rules, all 184 fields; EN/FR comparison of all in-scope provisions; relevant error patterns reviewed.",
+          "found": "10 field findings: kind wrong 1 (CC-380.1-1); actor wrong 5 (all penalty rules, pattern 46); statement wrong 2 and conditions wrong 2 (CC-380.1-1-C and -D, patterns 23/24). Adjudicated independent second-reading disagreement on CC-380.1-1 kind as duty from “it shall consider”; the forGreaterCertainty edge carries the s. 718.2 relationship. Unresolved expiry reach of s. 380.2(3) recorded as a gap call.",
+          "artifact": "verifications/cc-fraud-sentencing-orders/openai-codex-gpt-6-luna-2026-12-19.json",
+          "statementHash": "stmt-072ffc30",
+          "clearsJudgementQueue": false,
+          "notChecked": [
+            "Case law",
+            "Guidance divergence",
+            "Provisions outside the closure",
+            "Versions after the pinned date"
+          ]
         }
       ],
       "dependsOn": [
