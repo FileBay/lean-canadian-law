@@ -5011,6 +5011,24 @@
           ],
           "statementHash": "stmt-7a29a4b2",
           "clearsJudgementQueue": false
+        },
+        {
+          "layer": "cross-family-judge",
+          "who": "Independent blind bilingual lawyer agent (second-reading), Google Gemini (Gemini 4 Hydrogen High runner + isolated Orchestrator Neon bilingual statutory advisor); filed as second-reading because main registry entry does not record drafter model family",
+          "date": "2026-12-19",
+          "sourceVersion": "Justice Canada C-46 EN/FR, pin 855cdfc65207a6906c414e09a77d7f93267c5356, point-in-time July 18, 2026, current to July 21",
+          "scope": "All 25 rules and 200 fields (kind, actor, statement, conditions, amounts, formula, overrides, defLinks), active bilingual C-46 Part XX ss. 611–625.1 (grouped ss. 614–619 verified repealed), with verbatim XML anchor verification and Layer 0–2 checks",
+          "found": "16 of 25 rules ok on all 8 fields (189 ok, 5 wrong, 3 missing, 3 contestable across 200 fields; 3 Layer 6 escalations; 0 anchor failures). Wrong (5): CC-612-1-KNOWLEDGE.conditions (weakens 'evidence of the truth ... to negative' / 'afin de réfuter' to 'addresses'), CC-613.conditions (condition 2 tautological with permitted norm), CC-621-2.defLinks (Pattern 19 surplus CC-2-CLERK and CC-2-PROSECUTOR, omitting CC-2-ORGANIZATION), CC-621-2-WARNING.defLinks (Pattern 19 surplus CC-2-CLERK and CC-2-PROSECUTOR), CC-625.1-1.statement ('arranges decisions' misstatement and silent omission of FR 'des mesures utiles en l'espèce' / fairness attachment, Pattern 76). Missing (3): CC-611-3.defLinks (Pattern 17: unencoded s. 2 writing invoked by statement), CC-611-3-FACTS.defLinks (Pattern 17: already-imported CC-299 for 'published'), CC-625.1-1.defLinks (Pattern 17: unencoded s. 2 justice invoked by statement). Contestable (3): CC-622.{statement,conditions} (R. v. Daoust divergence between EN 'does not appear' and FR 'ne se conforme pas'), CC-623-SENTENCING.overrides (external s. 735 applicationGate subjectTo edge vs overrides: []). Accounting raw T1 flag on CC-612-1 ('in the absence of') confirmed non-defect. No rules were modified by this run.",
+          "artifact": "verifications/cc-jury-libellous-pleas-organization-records/google-gemini-4-hydrogen-2026-12-19.json",
+          "artifactSha256": "c4b327cd28d78bc34c717a89a8661aeadc7a5f5a97582a0142fc67d8c0938594",
+          "notChecked": [
+            "case law",
+            "guidance divergence",
+            "provisions outside the closure",
+            "versions after the pinned date"
+          ],
+          "statementHash": "stmt-7a29a4b2",
+          "clearsJudgementQueue": true
         }
       ],
       "dependsOn": [
