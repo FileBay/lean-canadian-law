@@ -116,8 +116,11 @@ jobs:
           fi
 
   refresh-pr-state:
-    # Keep the public feed current when PR or review state changes.
-    if: github.event_name == 'pull_request' || github.event_name == 'pull_request_review'
+    # Fork PR tokens cannot write the shared branch. Trusted check-run,
+    # issue and scheduled events refresh the feed for those PRs.
+    if: >-
+      (github.event_name == 'pull_request' || github.event_name == 'pull_request_review') &&
+      github.event.pull_request.head.repo.full_name == github.repository
     concurrency: site-data
     runs-on: ubuntu-latest
     steps:
