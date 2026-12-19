@@ -5975,6 +5975,24 @@
           ],
           "statementHash": "stmt-1ef89170",
           "clearsJudgementQueue": false
+        },
+        {
+          "layer": "second-reading",
+          "who": "Independent lawyer-agent second-reading, OpenAI Codex GPT-6",
+          "date": "2026-12-19",
+          "sourceVersion": "Justice Canada laws-lois-xml commit 855cdfc65207a6906c414e09a77d7f93267c5356; C-46 EN/FR current-to 2026-07-21, point-in-time 2026-07-18",
+          "scope": "26 rules × 9 fields plus bilingual review, Criminal Code Part XX.1 ss. 672.34–672.44 including s. 672.4",
+          "found": "1 wrong override edge (CC-672.44-2-APPLICATION); 14 contestable fields covering actor, statement, conditions and overrides, including bilingual scope questions and embedded reviewer commentary. Disagrees with 2026-12-16 same-family second reading; see artifact.",
+          "artifact": "verifications/cc-mental-disorder-verdicts-boards/openai-codex-gpt-6-2026-12-19.json",
+          "artifactSha256": "ec53c110504ff970c8f36f1d2a88150a9d915df3057b08a1a5d7613498c002bc",
+          "notChecked": [
+            "Case law",
+            "Guidance divergence",
+            "Provisions outside the closure, including external statutes and definition-closure completeness",
+            "Versions after the pinned date; external commencement and transitional materials"
+          ],
+          "statementHash": "stmt-1ef89170",
+          "clearsJudgementQueue": false
         }
       ],
       "dependsOn": [
