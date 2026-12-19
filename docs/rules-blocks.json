@@ -6996,6 +6996,23 @@
           ],
           "statementHash": "stmt-18be3d27",
           "clearsJudgementQueue": false
+        },
+        {
+          "layer": "cross-family-judge",
+          "clearsJudgementQueue": true,
+          "who": "independent cross-family lawyer agent, Google Gemini (Gemini 4 Hydrogen High; escalated borderline calls to Orchestrator (Neon) subagent)",
+          "date": "2026-12-19",
+          "sourceVersion": "Criminal Code (C-46), Justice Canada laws-lois-xml commit 855cdfc65207a6906c414e09a77d7f93267c5356; point-in-time 2026-07-18/current-to 2026-07-21 (consolidation 2026-07-22); EN SHA-256 acfbc183b0281f0e2817193a002a4a1893bb15abf8ebef5e761d3657b794e518; FR SHA-256 b55a7f16c667b5fbe3c6ba37d79570391e8e50f2bdde1f5c5dcf66c91831a679",
+          "scope": "28 of 28 rules; all eight fields per rule (224 field verdicts); bilingual EN/FR pass; scope completeness check of Part XXVI ss. 777-784.",
+          "found": "15 non-ok field verdicts across 13 rules (2 wrong: conditions x1 [CC-779-1-SECURITY], overrides x1 [CC-784-3-REPEAT]; 9 missing: conditions x1 [CC-777-1-PROTECT], statement x1 [CC-784-5-SUPREME-COURT], defLinks x7 [CC-2-PERSON omitted on CC-777-2, CC-777-2-a-i, CC-777-2-a-ii, CC-777-2-a-iii, CC-777-2-b, CC-779-1-SECURITY, CC-780-RETURN]; 4 contestable: conditions x2 [CC-777-1-APPEAL-POWERS, CC-778], kind x1 [CC-779-1-SECURITY], overrides x1 [CC-784-2]); 4 escalations. Disagrees with prior OpenAI Codex GPT-6 second-reading final pass (196/196) on those 15 fields.",
+          "artifact": "verifications/cc-extraordinary-remedies-review/google-gemini-4-hydrogen-high-2026-12-19.md and verifications/cc-extraordinary-remedies-review/google-gemini-4-hydrogen-high-2026-12-19.json",
+          "notChecked": [
+            "case law",
+            "guidance divergence",
+            "provisions outside the closure",
+            "versions after the pinned date"
+          ],
+          "statementHash": "stmt-18be3d27"
         }
       ],
       "dependsOn": [
