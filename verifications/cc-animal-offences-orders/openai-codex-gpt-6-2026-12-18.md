@@ -16,7 +16,7 @@ There are 402 `ok`, 32 `wrong`, 1 `missing`, and 5 `contestable` field verdicts.
 - **Definition links — missing ×1.** `CC-445.01-4-LAW-ENFORCEMENT-OFFICER` links to `CC-2-PERSON` but omits external `CC-2-PO`, the definition incorporated by its reference to “the definition peace officer in section 2.”
 - **Contestable ×5.** The issues are the scope of “without reasonable excuse” for the owner-permission limb in s. 445.1(1)(c); the `applicationGate`/`prohibition` kind for the shared s. 445.2(2) chapeau; “controls” / “assure la surveillance” in s. 445.2(2)(a); attachment of the injury/distress phrase in s. 445.2(3)(b); and the alternate licensing authority in s. 445.2(4). Each includes quoted readings and an escalation in the raw file.
 
-The two summary-penalty clauses’ English “or to both” and French “ou de l’une de ces peines” were read with each complete bilingual clause. The shared reading supports the encoded option of either penalty or both; these fields are not reported as defects. The two evidentiary-presumption rules keep `definition`, consistent with the project’s established Criminal Code encoding convention. Committed goldens cover 13 assertions, including both evidentiary rebuttal conditions, the cetacean gestation date, the animal definitions, and order conditions. No golden directly resolves the bilingual scope disputes.
+The raw record marks `French version` as not checked on all 55 per-rule entries. Some verdict reasons and escalations quote French wording, including the two summary-penalty clauses, but that does not establish a completed bilingual pass for every rule. Accordingly, this run does not claim per-rule French coverage; the bilingual comparisons recorded in individual verdicts remain useful issue-specific observations, not a complete pass. No field verdict is changed by this correction. The two evidentiary-presumption rules keep `definition`, consistent with the project’s established Criminal Code encoding convention. Committed goldens cover 13 assertions, including both evidentiary rebuttal conditions, the cetacean gestation date, the animal definitions, and order conditions. No golden directly resolves the bilingual scope disputes.
 
 ## Mechanical checks
 
@@ -40,6 +40,7 @@ The `main` registry’s 2026-12-17 second-reading record reports all 385 of its 
 
 ## Not checked
 
+- French version: all 55 per-rule records retain this item. Individual bilingual quotations and escalations do not provide a complete, auditable per-rule pass.
 - Case law.
 - Guidance divergence.
 - Provisions outside the closure, except for the declared cross-reference packet.
