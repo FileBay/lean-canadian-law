@@ -7712,7 +7712,7 @@
       "holder": "richardsondx",
       "id": "cc-summary-peace-bond-forced-marriage",
       "landedOn": null,
-      "notes": "21 rules cover §810.02, all nine live subsections and all seven lettered paragraphs. Four edges, one internal, 53 definition links, 36 prose conditions marked as debt, three duration amount entries, two combination theorems and sixteen Lean golden checks. English and French accounting each report zero unaccounted items; comparator scan covers zero formula rules. The source packet preserves adult non-entry, the separate youth forum and sanctions, and the Penunsi reservation on Part XVI. The first approved child was split from cc-summary-peace-bond-special; references retained #1754, #1512 and #975. Exact child brief returned HTTP 404 in preflight. Separately computed child fingerprint stmt-b9916a25. Statement hash: stmt-34039b28, from claim issue 1754.",
+      "notes": "21 rules cover §810.02, all nine live subsections and all seven lettered paragraphs. Four edges, one internal, 53 definition links, 36 prose conditions marked as debt, three duration amount entries, two combination theorems and sixteen Lean golden checks. English and French accounting each report zero unaccounted items; comparator scan covers zero formula rules. The source packet preserves adult non-entry, the separate youth forum and sanctions, and the Penunsi reservation on Part XVI. The first approved child was split from cc-summary-peace-bond-special; references retained #1754, #1512 and #975. Exact child brief returned HTTP 404 in preflight. Separately computed child fingerprint stmt-b9916a25. Separate same-family source-first reread applied and cleared two statement findings, with the other 19 records unchanged. Statement hash: stmt-34039b28, from claim issue 1754.",
       "scope": "Part XXVII, s. 810.02.",
       "status": "done",
       "title": "Summary peace bond for forced or underage marriage",
@@ -7730,7 +7730,24 @@
       ],
       "sourceVersion": "Justice Canada laws-lois-xml 855cdfc65207a6906c414e09a77d7f93267c5356; C-46 and Y-1.5 EN/FR; point in time 2026-07-18; XML current to 2026-07-21.",
       "date": "2026-12-19",
-      "verifications": []
+      "verifications": [
+        {
+          "layer": "second-reading",
+          "who": "Independent Steward second reader, OpenAI Codex GPT-6 family, separate same-family context",
+          "date": "2026-12-19",
+          "sourceVersion": "Justice Canada laws-lois-xml 855cdfc65207a6906c414e09a77d7f93267c5356; C-46 and Y-1.5 EN/FR; point in time 2026-07-18; XML current to 2026-07-21.",
+          "scope": "All 21 rules with both language nodes and four override anchors, followed by a corrective reread of both revised statements.",
+          "found": "Two statement refinements sustained and applied in §810.02(6)(c) and the §810.02(7) assessment. The corrected statements passed and the other 19 rule records are unchanged. Exact export SHA-256 4a1586ed88b6fd23b794b8fef2c758af5ece12922754377d95cf031ce45c0228.",
+          "notChecked": [
+            "Case-specific determinations, full cross-Act procedure, and post-pin changes",
+            "Mechanical build verification and cross-family judgement"
+          ],
+          "artifact": "verifications/cc-summary-peace-bond-forced-marriage/steward-second-reading-final.md",
+          "artifactSha256": "ac4907d9da56fb7cace963804a5e241ddd78a476e275c24c8a93e4ad28da1100",
+          "statementHash": "stmt-34039b28",
+          "clearsJudgementQueue": false
+        }
+      ]
     },
     {
       "act": "Criminal Code (C-46)",
