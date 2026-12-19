@@ -218,6 +218,7 @@ import CaLaw.Rules.CcTrialReElectionConsequences
 import CaLaw.Rules.CcTrialIndictmentRecords
 import CaLaw.Rules.CcJuryQualificationsEmpanelling
 import CaLaw.Rules.CcJuryTrialParticipationProcedure
+import CaLaw.Rules.CcJuryTrialContinuityPublication
 import CaLaw.Rules.CcCaseManagementJudge
 import CaLaw.Rules.CcNunavutCourtOfJustice
 import CaLaw.Rules.CcJuryCountsParticulars

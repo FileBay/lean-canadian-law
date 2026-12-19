@@ -5224,20 +5224,46 @@
     },
     {
       "act": "Criminal Code (C-46)",
-      "claimIssue": null,
-      "claimedOn": null,
-      "holder": null,
+      "claimIssue": 1734,
+      "claimedOn": "2026-12-19",
+      "holder": "richardsondx",
       "id": "cc-jury-trial-continuity-publication",
       "landedOn": null,
-      "notes": "Split from cc-jury-trials per Steward's decision on claim issue #1510. This partition retains #1510 and predecessor #975.",
+      "notes": "22 rules over all five sections with the 648(3) repeal marker. Eight priority edges, seven definition links and 29 prose conditions. The exact corrected separate bilingual reread passed. The July 18 commencement and ongoing-matters rule for subsection 645(3.1) and the pre-empanelment application of subsection 648(1) are documented. Three raw English accounting notices adjudicated, zero French notices. References retained #1510 and #975. Statement hash: stmt-a0d93bbf from claim #1734.",
       "scope": "Part XX: ss. 645 to 649. Split from cc-jury-trials per Steward's decision on claim issue #1510.",
-      "status": "unclaimed",
+      "status": "done",
       "title": "Jury trial continuity and publication",
-      "updated": "2026-12-17",
-      "verifications": [],
+      "updated": "2026-12-19",
+      "verifications": [
+        {
+          "layer": "second-reading",
+          "who": "Independent Steward reader, OpenAI Codex GPT-6, same family",
+          "date": "2026-12-19",
+          "sourceVersion": "Justice Canada laws-lois-xml 855cdfc65207a6906c414e09a77d7f93267c5356, bilingual Criminal Code July 18, 2026 point in time, current to July 21, 2026",
+          "scope": "All 22 records of sections 645–649 against paired source with corrective reread.",
+          "found": "Verified all 22 records, eight anchored edges, five resolved targets, 29 conditions and seven definition links.",
+          "notChecked": [
+            "Case-specific procedural rulings",
+            "Subsequent point-in-time amendments",
+            "Scope beyond the documented bilingual reservations"
+          ],
+          "artifact": "verifications/cc-jury-trial-continuity-publication/steward-corrective-reread.md",
+          "artifactSha256": "cec99ab1e6565e9876cd5d685ba9e2883e0ed32160e89e193b7740e8c292b802",
+          "statementHash": "stmt-a0d93bbf",
+          "clearsJudgementQueue": false
+        }
+      ],
       "dependsOn": [
-        "pilot-cc"
-      ]
+        "pilot-cc",
+        "cc-jury-qualifications-empanelling",
+        "cc-appeals-supreme-court",
+        "cc-foundations-general"
+      ],
+      "date": "2026-12-19",
+      "sourceVersion": "Justice Canada laws-lois-xml 855cdfc65207a6906c414e09a77d7f93267c5356, bilingual Criminal Code July 18, 2026 point in time, current to July 21, 2026",
+      "comparators": "not-applicable",
+      "boundary": "not-applicable",
+      "properties": "not-applicable"
     },
     {
       "act": "Criminal Code (C-46)",
