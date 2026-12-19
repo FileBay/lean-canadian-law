@@ -3871,6 +3871,24 @@
           ],
           "statementHash": "stmt-eaea42af",
           "clearsJudgementQueue": false
+        },
+        {
+          "layer": "cross-family-judge",
+          "who": "Independent cross-family lawyer agent, Google Gemini (Gemini 4 Hydrogen High runner + Gemini Pro Orchestrator Neon isolated advisor)",
+          "date": "2026-12-18",
+          "sourceVersion": "Justice Canada laws-lois-xml 855cdfc65207a6906c414e09a77d7f93267c5356, C-46 EN/FR, point-in-time 2026-07-18, XML current-date 2026-07-21",
+          "scope": "17 of 17 rules, 136 field judgments (8 fields per rule), bilingual EN/FR C-46 ss. 742–742.2",
+          "found": "125 ok, 1 wrong (actor on CC-742.2-2), 0 missing, 10 contestable (defLinks on CC-742.1-a, conditions and defLinks on CC-742.1-c.1/c.2/d, statement on CC-742.2-1, statement and overrides on CC-742.2-2); 9 gap calls, 3 escalations.",
+          "artifact": "verifications/cc-conditional-sentence-eligibility/google-gemini-4-hydrogen-high-2026-12-18.json and verifications/cc-conditional-sentence-eligibility/google-gemini-4-hydrogen-high-2026-12-18.md",
+          "artifactSha256": "04766d1ef8cc43421d39889d6d46f920c4d6377fad43b381a9e510a02d24a078",
+          "notChecked": [
+            "French version",
+            "case law",
+            "guidance divergence",
+            "provisions outside the closure",
+            "versions after the pinned date"
+          ],
+          "statementHash": "stmt-eaea42af"
         }
       ],
       "dependsOn": [
