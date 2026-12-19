@@ -3230,6 +3230,24 @@
           ],
           "statementHash": "stmt-671411fd",
           "clearsJudgementQueue": false
+        },
+        {
+          "layer": "cross-family-judge",
+          "who": "Independent cross-family lawyer agent, Google Gemini (Gemini 4 Hydrogen High; independent batch reviews on Orchestrator Neon)",
+          "date": "2026-12-19",
+          "sourceVersion": "Criminal Code (C-46), Justice Canada laws-lois-xml commit 855cdfc65207a6906c414e09a77d7f93267c5356; point-in-time 2026-07-18, current-to 2026-07-21 (consolidation 2026-07-22); EN SHA-256 acfbc183b0281f0e2817193a002a4a1893bb15abf8ebef5e761d3657b794e518; FR SHA-256 b55a7f16c667b5fbe3c6ba37d79570391e8e50f2bdde1f5c5dcf66c91831a679",
+          "scope": "44 of 44 rules × 8 fields (352 field verdicts) plus bilingual EN/FR pass, Part XI ss. 428–430",
+          "found": "4 rules all ok (CC-428, CC-429-1, CC-430-4.101, CC-430-8); 40 rules with findings: 42 wrong (actor x24 [Pattern 46 on 18 penalty rules + CC-430-4.11, CC-430-6, CC-430-6-a..c, CC-430-7], kind x4 [CC-430-4.11, CC-430-6-a..c], statement x4 [CC-430-4.101-b..d Pattern 102/89/40, CC-430-4.11], conditions x9 [CC-430-4.11 & 4.11-a-i..c MEMORIAL x6, CC-430-6, CC-430-6-c, CC-430-7], overrides x1 [CC-429-2 Pattern 52]), 30 missing (defLinks x26 [CC-2-PERSON x18, CC-429-1 x8], overrides x4 [CC-430-4.11, CC-430-6-a..c]), 40 contestable (kind x2, actor x2, statement x19, conditions x12, overrides x4, defLinks x1); 7 gap calls and 7 Layer 6 escalations. Disagrees with prior OpenAI Codex GPT-6 second-reading-final.md pass on 40 rules (112 non-ok field verdicts).",
+          "artifact": "verifications/cc-mischief-general/google-gemini-4-hydrogen-high-2026-12-19.json",
+          "artifactSha256": "18942f5717be664a7264fc78451d01295b2d29661c1847915f284c2e967246c7",
+          "notChecked": [
+            "case law",
+            "guidance divergence",
+            "provisions outside the closure",
+            "versions after the pinned date"
+          ],
+          "statementHash": "stmt-671411fd",
+          "clearsJudgementQueue": true
         }
       ],
       "dependsOn": [
