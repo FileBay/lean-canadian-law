@@ -4,6 +4,7 @@ import CaLaw.Rules
 import CaLaw.Rules.CcMentalDisorderDefinitions
 import CaLaw.Rules.FoundationsGeneral
 import CaLaw.Rules.CcAppealsSupremeCourt
+import CaLaw.Rules.CcJuryQualificationsEmpanelling
 
 set_option maxRecDepth 16384
 
@@ -116,7 +117,7 @@ def rule_CC_672_5_7 : Rule :=
     conditions := [],
     overrides := [],
     quote := "The accused or any other party has the right to be represented by counsel.",
-    defLinks := ["CC-672.1-ACCUSED", "CC-672.1-PARTY"] }
+    defLinks := ["CC-672.1-ACCUSED", "CC-672.1-PARTY", "CC-2-COUNSEL"] }
 
 def rule_CC_672_5_8_a : Rule :=
   { id := "CC-672.5-8-a",
@@ -128,7 +129,7 @@ def rule_CC_672_5_8_a : Rule :=
     conditions := ["The accused is unrepresented and has been found unfit to stand trial."],
     overrides := [],
     quote := "who has been found unfit to stand trial; or",
-    defLinks := ["CC-672.1-COURT", "CC-672.1-REVIEW-BOARD", "CC-672.1-ACCUSED", "CC-2-UNFIT-TO-STAND-TRIAL"] }
+    defLinks := ["CC-672.1-COURT", "CC-672.1-REVIEW-BOARD", "CC-672.1-ACCUSED", "CC-2-UNFIT-TO-STAND-TRIAL", "CC-2-COUNSEL"] }
 
 def rule_CC_672_5_8_b : Rule :=
   { id := "CC-672.5-8-b",
@@ -140,7 +141,7 @@ def rule_CC_672_5_8_b : Rule :=
     conditions := ["The accused is unrepresented and the interests of justice require assignment."],
     overrides := [],
     quote := "wherever the interests of justice so require.",
-    defLinks := ["CC-672.1-COURT", "CC-672.1-REVIEW-BOARD", "CC-672.1-ACCUSED"] }
+    defLinks := ["CC-672.1-COURT", "CC-672.1-REVIEW-BOARD", "CC-672.1-ACCUSED", "CC-2-COUNSEL"] }
 
 def rule_CC_672_5_8_1 : Rule :=
   { id := "CC-672.5-8.1",
@@ -152,7 +153,7 @@ def rule_CC_672_5_8_1 : Rule :=
     conditions := ["Counsel was assigned under subsection (8).", "Provincial legal aid was not granted to the accused.", "The accused is unable to pay the fees and disbursements, to the extent of the payment required from the Attorney General."],
     overrides := [],
     quote := "Where counsel is assigned pursuant to subsection (8) and legal aid is not granted",
-    defLinks := ["CC-2-AG", "CC-672.1-ACCUSED"] }
+    defLinks := ["CC-2-AG", "CC-672.1-ACCUSED", "CC-2-COUNSEL"] }
 
 def rule_CC_672_5_8_2 : Rule :=
   { id := "CC-672.5-8.2",
@@ -164,7 +165,7 @@ def rule_CC_672_5_8_2 : Rule :=
     conditions := ["Counsel and the Attorney General cannot agree on fees or disbursements."],
     overrides := [],
     quote := "Where counsel and the Attorney General cannot agree on the fees or disbursements of",
-    defLinks := ["CC-2-AG", "CC-672.1-COURT"] }
+    defLinks := ["CC-2-AG", "CC-672.1-COURT", "CC-2-COUNSEL"] }
 
 def rule_CC_672_5_8_2_TAX : Rule :=
   { id := "CC-672.5-8.2-TAX",
@@ -176,7 +177,7 @@ def rule_CC_672_5_8_2_TAX : Rule :=
     conditions := ["Counsel and the Attorney General disagree and one of them applies."],
     overrides := [],
     quote := "Where counsel and the Attorney General cannot agree on the fees or disbursements of",
-    defLinks := ["CC-2-AG", "CC-672.1-COURT"] }
+    defLinks := ["CC-2-AG", "CC-672.1-COURT", "CC-2-COUNSEL"] }
 
 def rule_CC_672_5_9 : Rule :=
   { id := "CC-672.5-9",
@@ -344,7 +345,7 @@ def rule_CC_672_5_13_03 : Rule :=
     conditions := ["The court or Review Board is deciding whether to make a subsection (13.01) order."],
     overrides := [],
     quote := "When deciding whether to make an order under subsection (13.01), the court or Review",
-    defLinks := ["CC-672.1-COURT", "CC-672.1-REVIEW-BOARD", "CC-672.1-ACCUSED", "CC-672.1-DISPOSITION"] }
+    defLinks := ["CC-672.1-COURT", "CC-672.1-REVIEW-BOARD", "CC-672.1-ACCUSED", "CC-672.1-DISPOSITION", "CC-2-COUNSEL"] }
 
 def rule_CC_672_5_13_04 : Rule :=
   { id := "CC-672.5-13.04",
@@ -440,7 +441,7 @@ def rule_CC_672_5_15 : Rule :=
     conditions := ["A subsection (14) victim statement has been filed and a verdict of not criminally responsible on account of mental disorder is rendered for the offence."],
     overrides := [],
     quote := "The court or Review Board shall ensure that a copy of any statement filed",
-    defLinks := ["CC-672.1-COURT", "CC-672.1-REVIEW-BOARD", "CC-672.1-ACCUSED", "CC-672.1-NCR-VERDICT", "CC-2-PROSECUTOR"] }
+    defLinks := ["CC-672.1-COURT", "CC-672.1-REVIEW-BOARD", "CC-672.1-ACCUSED", "CC-672.1-NCR-VERDICT", "CC-2-PROSECUTOR", "CC-2-COUNSEL"] }
 
 def rule_CC_672_5_15_1 : Rule :=
   { id := "CC-672.5-15.1",
@@ -479,7 +480,7 @@ def rule_CC_672_5_15_3 : Rule :=
     defLinks := ["CC-672.1-COURT", "CC-672.1-REVIEW-BOARD", "CC-2-VICTIM", "CC-2-PROSECUTOR"] }
 
 def sectionLabels : List String := ["672.5"]
-def definitionIds : List String := [] ++ [CcMentalDisorderDefinitions.rule_CC_672_1_ACCUSED.id, CcMentalDisorderDefinitions.rule_CC_672_1_ASSESSMENT.id, CcMentalDisorderDefinitions.rule_CC_672_1_CHAIRPERSON.id, CcMentalDisorderDefinitions.rule_CC_672_1_COURT.id, CcMentalDisorderDefinitions.rule_CC_672_1_DISPOSITION.id, CcMentalDisorderDefinitions.rule_CC_672_1_HIGH_RISK.id, CcMentalDisorderDefinitions.rule_CC_672_1_PARTY.id, CcMentalDisorderDefinitions.rule_CC_672_1_PRESCRIBED.id, CcMentalDisorderDefinitions.rule_CC_672_1_REVIEW_BOARD.id, CcMentalDisorderDefinitions.rule_CC_672_1_NCR_VERDICT.id, CcMentalDisorderDefinitions.rule_CC_672_1_AG_REFERENCE.id, FoundationsGeneral.rule_CC_2_AG.id, FoundationsGeneral.rule_CC_2_VICTIM.id, CcAppealsSupremeCourt.rule_CC_2_PROSECUTOR.id, CcAppealsSupremeCourt.rule_CC_2_UNFIT_TO_STAND_TRIAL.id]
+def definitionIds : List String := [] ++ [CcMentalDisorderDefinitions.rule_CC_672_1_ACCUSED.id, CcMentalDisorderDefinitions.rule_CC_672_1_ASSESSMENT.id, CcMentalDisorderDefinitions.rule_CC_672_1_CHAIRPERSON.id, CcMentalDisorderDefinitions.rule_CC_672_1_COURT.id, CcMentalDisorderDefinitions.rule_CC_672_1_DISPOSITION.id, CcMentalDisorderDefinitions.rule_CC_672_1_HIGH_RISK.id, CcMentalDisorderDefinitions.rule_CC_672_1_PARTY.id, CcMentalDisorderDefinitions.rule_CC_672_1_PRESCRIBED.id, CcMentalDisorderDefinitions.rule_CC_672_1_REVIEW_BOARD.id, CcMentalDisorderDefinitions.rule_CC_672_1_NCR_VERDICT.id, CcMentalDisorderDefinitions.rule_CC_672_1_AG_REFERENCE.id, FoundationsGeneral.rule_CC_2_AG.id, FoundationsGeneral.rule_CC_2_VICTIM.id, CcAppealsSupremeCourt.rule_CC_2_PROSECUTOR.id, CcAppealsSupremeCourt.rule_CC_2_UNFIT_TO_STAND_TRIAL.id, CcJuryQualificationsEmpanelling.rule_CC_2_COUNSEL.id]
 def rules : List Rule := [rule_CC_672_5_1, rule_CC_672_5_2, rule_CC_672_5_3, rule_CC_672_5_4, rule_CC_672_5_5, rule_CC_672_5_5_1, rule_CC_672_5_5_2, rule_CC_672_5_6, rule_CC_672_5_7, rule_CC_672_5_8_a, rule_CC_672_5_8_b, rule_CC_672_5_8_1, rule_CC_672_5_8_2, rule_CC_672_5_8_2_TAX, rule_CC_672_5_9, rule_CC_672_5_10, rule_CC_672_5_10_a, rule_CC_672_5_10_b_i, rule_CC_672_5_10_b_ii, rule_CC_672_5_10_b_iii, rule_CC_672_5_11, rule_CC_672_5_11_REPORT, rule_CC_672_5_12, rule_CC_672_5_12_REQUEST, rule_CC_672_5_13, rule_CC_672_5_13_01, rule_CC_672_5_13_02, rule_CC_672_5_13_03, rule_CC_672_5_13_04, rule_CC_672_5_13_1, rule_CC_672_5_13_2, rule_CC_672_5_13_2_NOTICE, rule_CC_672_5_13_3, rule_CC_672_5_14, rule_CC_672_5_14_FORM, rule_CC_672_5_15, rule_CC_672_5_15_1, rule_CC_672_5_15_2, rule_CC_672_5_15_3]
 
 theorem ids_unique : idsUnique rules = true := by decide

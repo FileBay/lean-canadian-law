@@ -184,7 +184,8 @@
     "overrides": [],
     "defLinks": [
       "CC-672.1-ACCUSED",
-      "CC-672.1-PARTY"
+      "CC-672.1-PARTY",
+      "CC-2-COUNSEL"
     ],
     "amounts": [],
     "formula": null
@@ -205,7 +206,8 @@
       "CC-672.1-COURT",
       "CC-672.1-REVIEW-BOARD",
       "CC-672.1-ACCUSED",
-      "CC-2-UNFIT-TO-STAND-TRIAL"
+      "CC-2-UNFIT-TO-STAND-TRIAL",
+      "CC-2-COUNSEL"
     ],
     "amounts": [],
     "formula": null
@@ -225,7 +227,8 @@
     "defLinks": [
       "CC-672.1-COURT",
       "CC-672.1-REVIEW-BOARD",
-      "CC-672.1-ACCUSED"
+      "CC-672.1-ACCUSED",
+      "CC-2-COUNSEL"
     ],
     "amounts": [],
     "formula": null
@@ -246,7 +249,8 @@
     "overrides": [],
     "defLinks": [
       "CC-2-AG",
-      "CC-672.1-ACCUSED"
+      "CC-672.1-ACCUSED",
+      "CC-2-COUNSEL"
     ],
     "amounts": [],
     "formula": null
@@ -265,7 +269,8 @@
     "overrides": [],
     "defLinks": [
       "CC-2-AG",
-      "CC-672.1-COURT"
+      "CC-672.1-COURT",
+      "CC-2-COUNSEL"
     ],
     "amounts": [],
     "formula": null
@@ -284,7 +289,8 @@
     "overrides": [],
     "defLinks": [
       "CC-2-AG",
-      "CC-672.1-COURT"
+      "CC-672.1-COURT",
+      "CC-2-COUNSEL"
     ],
     "amounts": [],
     "formula": null
@@ -572,7 +578,8 @@
       "CC-672.1-COURT",
       "CC-672.1-REVIEW-BOARD",
       "CC-672.1-ACCUSED",
-      "CC-672.1-DISPOSITION"
+      "CC-672.1-DISPOSITION",
+      "CC-2-COUNSEL"
     ],
     "amounts": [],
     "formula": null
@@ -736,7 +743,8 @@
       "CC-672.1-REVIEW-BOARD",
       "CC-672.1-ACCUSED",
       "CC-672.1-NCR-VERDICT",
-      "CC-2-PROSECUTOR"
+      "CC-2-PROSECUTOR",
+      "CC-2-COUNSEL"
     ],
     "amounts": [],
     "formula": null

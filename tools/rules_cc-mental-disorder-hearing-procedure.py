@@ -27,6 +27,7 @@ ACCUSED, ASSESSMENT, CHAIR, COURT, DISPOSITION, HIGH_RISK, PARTY, PRESCRIBED, BO
     PART + name for name in ("ACCUSED", "ASSESSMENT", "CHAIRPERSON", "COURT", "DISPOSITION",
                                     "HIGH-RISK", "PARTY", "PRESCRIBED", "REVIEW-BOARD", "NCR-VERDICT", "AG-REFERENCE"))
 AG, VICTIM, PROSECUTOR, UNFIT = ("CC-2-AG", "CC-2-VICTIM", "CC-2-PROSECUTOR", "CC-2-UNFIT-TO-STAND-TRIAL")
+COUNSEL = "CC-2-COUNSEL"
 EXTERNAL = {
     "cc-mental-disorder-definitions": {
         term: "CcMentalDisorderDefinitions.rule_CC_672_1_" + term.removeprefix(PART).replace("-", "_")
@@ -37,8 +38,12 @@ EXTERNAL = {
         PROSECUTOR: "CcAppealsSupremeCourt.rule_CC_2_PROSECUTOR",
         UNFIT: "CcAppealsSupremeCourt.rule_CC_2_UNFIT_TO_STAND_TRIAL",
     },
+    "cc-jury-qualifications-empanelling": {
+        COUNSEL: "CcJuryQualificationsEmpanelling.rule_CC_2_COUNSEL",
+    },
 }
-PROVIDERS = ("CcMentalDisorderDefinitions", "FoundationsGeneral", "CcAppealsSupremeCourt")
+PROVIDERS = ("CcMentalDisorderDefinitions", "FoundationsGeneral", "CcAppealsSupremeCourt",
+             "CcJuryQualificationsEmpanelling")
 FORUM = "the court or Review Board"
 PRESIDING = "the court or chairperson of the Review Board"
 DATA = []
@@ -90,23 +95,23 @@ rule("(6)", "permission", FORUM,
      "The forum may exclude the public or any members of it from all or part of the hearing. French specifies a hearing in camera in whole or in part and refers to the interests of the accused. Reserve outcomes turning on individual exclusion or the best-interests wording.",
      "The court or Review Board considers exclusion in the accused's best interests in English or in the accused's interests in French, and not contrary to the public interest.", definitions=(COURT, BOARD, ACCUSED))
 rule("(7)", "permission", "the accused and each other party",
-     "The accused and every other party have the right to counsel at the hearing.", definitions=(ACCUSED, PARTY))
+     "The accused and every other party have the right to counsel at the hearing.", definitions=(ACCUSED, PARTY, COUNSEL))
 rule("(8)(a)", "duty", FORUM,
      "Assign counsel to act for an unrepresented accused found unfit, before or at the hearing.",
-     "The accused is unrepresented and has been found unfit to stand trial.", definitions=(COURT, BOARD, ACCUSED, UNFIT))
+     "The accused is unrepresented and has been found unfit to stand trial.", definitions=(COURT, BOARD, ACCUSED, UNFIT, COUNSEL))
 rule("(8)(b)", "duty", FORUM,
      "Assign counsel to act for an unrepresented accused before or at the hearing where the interests of justice require assignment.",
-     "The accused is unrepresented and the interests of justice require assignment.", definitions=(COURT, BOARD, ACCUSED))
+     "The accused is unrepresented and the interests of justice require assignment.", definitions=(COURT, BOARD, ACCUSED, COUNSEL))
 rule("(8.1)", "duty", "the Attorney General",
      "Pay assigned counsel's fees and disbursements to the extent the accused is unable to pay them.",
      "Counsel was assigned under subsection (8).", "Provincial legal aid was not granted to the accused.", "The accused is unable to pay the fees and disbursements, to the extent of the payment required from the Attorney General.",
-     definitions=(AG, ACCUSED))
+     definitions=(AG, ACCUSED, COUNSEL))
 rule("(8.2)", "permission", "counsel or the Attorney General",
      "Either can apply to the court registrar when they disagree on fees or disbursements. French states the case is within subsection (8.1); reserve cases that turn on the absence of an express English cross-reference.",
-     "Counsel and the Attorney General cannot agree on fees or disbursements.", definitions=(AG, COURT))
+     "Counsel and the Attorney General cannot agree on fees or disbursements.", definitions=(AG, COURT, COUNSEL))
 rule("(8.2)", "power", "the court registrar",
      "The registrar may tax the disputed fees or disbursements on application. French expressly confines the taxation to a case governed by subsection (8.1). Reserve questions that depend on that qualification.",
-     "Counsel and the Attorney General disagree and one of them applies.", suffix="-TAX", definitions=(AG, COURT))
+     "Counsel and the Attorney General disagree and one of them applies.", suffix="-TAX", definitions=(AG, COURT, COUNSEL))
 rule("(9)", "permission", "the accused",
      "The accused has a right to be present throughout the hearing subject to subsection (10).",
      overrides=(edge("subjectTo", "672.5(10)", "Subject to subsection (10)", "The permitted absence or removal powers qualify full presence."),),
@@ -154,7 +159,7 @@ rule("(13.02)", "applicationGate", FORUM,
      definitions=(COURT, BOARD, ACCUSED))
 rule("(13.03)", "duty", FORUM,
      "When deciding whether to order remote appearance under subsection (13.01), consider the accused's right to disposition review; location and personal circumstances including potentially adverse mental effects; the suitability of technology and participation locations; private communication with counsel if represented or access to legal advice during the hearing; subject matter and expected complexity; and any other factor the forum considers relevant.",
-     "The court or Review Board is deciding whether to make a subsection (13.01) order.", definitions=(COURT, BOARD, ACCUSED, DISPOSITION))
+     "The court or Review Board is deciding whether to make a subsection (13.01) order.", definitions=(COURT, BOARD, ACCUSED, DISPOSITION, COUNSEL))
 rule("(13.04)", "duty", FORUM,
      "Give written reasons when deciding to make the subsection (13.01) order.",
      "The court or Review Board decides to make the order.", definitions=(COURT, BOARD))
@@ -182,7 +187,7 @@ rule("(14)", "duty", "a victim preparing a statement",
 rule("(15)", "duty", FORUM,
      "Ensure a copy of a filed subsection (14) statement reaches the accused or their counsel, and the prosecutor, as soon as practicable after an NCR verdict for that offence.",
      "A subsection (14) victim statement has been filed and a verdict of not criminally responsible on account of mental disorder is rendered for the offence.",
-     definitions=(COURT, BOARD, ACCUSED, NCR, PROSECUTOR))
+     definitions=(COURT, BOARD, ACCUSED, NCR, PROSECUTOR, COUNSEL))
 rule("(15.1)", "duty", FORUM,
      "At the victim's request, allow reading of the prepared and filed statement or presentation in another manner the forum deems appropriate, unless the court or Review Board is of the opinion that reading or presentation would interfere with the proper administration of justice.",
      "The victim requests presentation of a statement prepared and filed under subsection (14).",
