@@ -141,9 +141,7 @@
     ],
     "overrides": [],
     "quote": "he shall make oath that he will truly and faithfully report the evidence",
-    "defLinks": [
-      "CC-2-PERSON"
-    ],
+    "defLinks": [],
     "amounts": [],
     "formula": null,
     "sectionLabel": "540"
@@ -162,8 +160,7 @@
     "overrides": [],
     "quote": "on request of the justice or of one of the parties, shall be transcribed, in whole or in part, by the stenographer and the transcript shall be accompanied by",
     "defLinks": [
-      "CC-2-JUSTICE",
-      "CC-2-PERSON"
+      "CC-2-JUSTICE"
     ],
     "amounts": [],
     "formula": null,
@@ -175,16 +172,15 @@
     "section": "540",
     "kind": "duty",
     "actor": "the record taken by sound-recording apparatus (passive duty; responsible person unspecified)",
-    "statement": "A sound-recorded record must be dealt with and transcribed, in whole or in part, certified and used in accordance with the applicable provincial legislation, as modified by the circumstances; the sound recording must have been made in accordance with this Act.",
+    "statement": "Where a sound recording was made in accordance with the Act in any proceedings under it, on request of the justice or a party the record must be dealt with and transcribed in whole or in part, and the transcription certified and used under the provincial legislation mentioned in subsection 540(1) with necessary modifications.",
     "conditions": [
-      "The sound recording was made in accordance with this Act.",
+      "The sound recording was made in accordance with the Act in proceedings under the Act.",
       "The justice or a party requests that the record be dealt with and transcribed."
     ],
     "overrides": [],
     "quote": "on request of the justice or of one of the parties, be dealt with and transcribed, in whole or in part",
     "defLinks": [
-      "CC-2-JUSTICE",
-      "CC-2-PERSON"
+      "CC-2-JUSTICE"
     ],
     "amounts": [],
     "formula": null,
@@ -234,10 +230,10 @@
     "overrides": [
       {
         "kind": "exception",
-        "target": "justice's contrary order",
+        "target": "the notice and copy requirement in subsection 540(8)",
         "targetEncoded": false,
         "words": "Unless the justice orders otherwise",
-        "note": ""
+        "note": "A contrary order displaces the default notice-and-copy gate."
       }
     ],
     "quote": "no information may be received as evidence under subsection (7) unless the party has given to each of the other parties reasonable notice of his or her intention to tender it, together with a copy of the statement, if any, referred to in that subsection",
@@ -352,7 +348,7 @@
     "section": "541",
     "kind": "duty",
     "actor": "the justice",
-    "statement": "After subsections 541(2) and (3) have been complied with, the justice must ask an unrepresented accused whether they wish to call witnesses.",
+    "statement": "After subsection 541(2) and, if the accused answered the address, subsection 541(3) have been complied with, the justice must ask an unrepresented accused whether they wish to call witnesses.",
     "conditions": [
       "The accused is not represented by counsel.",
       "Subsections 541(2) and (3) have been complied with, with subsection (3) applying if the accused answered the address."
@@ -497,10 +493,9 @@
     "section": "543",
     "kind": "duty",
     "actor": "the justice who makes the order or issues the warrant",
-    "statement": "The justice must transmit the transcript of evidence and all documents then before the justice that are relevant to the inquiry to a justice with jurisdiction where the offence is alleged to have been committed. The English opening and the French opening/interim paragraph (b) changed on 2019-09-19; the bilateral replacement of paragraph (b) followed on 2019-12-18. Those amendment stages are recorded separately and not collapsed into a single historical bilingual formulation.",
+    "statement": "The justice must cause to be transmitted the transcript of evidence and all then-before documents relevant to the inquiry to a justice with jurisdiction where the offence is alleged to have been committed. The French opening and interim paragraph (b) changed on 2019-09-19; the bilateral replacement of paragraph (b) followed on 2019-12-18. The amendment stages are recorded separately.",
     "conditions": [
-      "The justice made an order or issued a warrant under subsection 543(1).",
-      "The rule describes the current consolidated duty; the amendment stages on 2019-09-19 and 2019-12-18 are separately recorded as historical scope context."
+      "The justice makes an order or issues a warrant under subsection 543(1)."
     ],
     "overrides": [
       {
@@ -516,6 +511,13 @@
         "targetEncoded": false,
         "words": "shall be deemed to have been issued, given or entered into in the jurisdiction where the offence is alleged to have been committed",
         "note": "The deeming in paragraph (b) is also recorded on the parent subsection rule because its official XML packet includes the full subsection."
+      },
+      {
+        "kind": "deeming",
+        "target": "process requires appearance before receiving justice at the time in the order",
+        "targetEncoded": false,
+        "words": "and to require the accused to appear before the justice to whom the transcript and documents are transmitted at the time provided in the order made in respect of the accused under paragraph (1)(a)",
+        "note": ""
       }
     ],
     "quote": "he shall cause the transcript of any evidence given before him in the inquiry and all documents that were then before him and that are relevant to the inquiry to be transmitted",
@@ -559,11 +561,10 @@
     "section": "543",
     "kind": "definition",
     "actor": "the Act",
-    "statement": "An appearance notice, undertaking or release order issued to, given or entered into by the accused is deemed issued, given or entered into in the jurisdiction where the offence is alleged to have been committed and to require the accused to appear before the receiving justice at the time provided in the order under paragraph 543(1)(a). ‘Release order’ links to the definition in Criminal Code s. 2; ‘appearance notice’ and ‘undertaking’ are named definition gaps because their s. 2 definitions are not encoded in the available blocks. The printed reference to paragraph 543(1)(a) has no corresponding paragraph in the current subsection; its reach remains unresolved.",
+    "statement": "An appearance notice, undertaking or release order issued to, given or entered into by the accused is deemed issued, given or entered into in the jurisdiction where the offence is alleged to have been committed. Release order links to section 2; appearance notice and undertaking are named definition gaps.",
     "conditions": [
-      "An appearance notice, undertaking or release order was issued to, given or entered into by the accused.",
-      "An order under paragraph 543(1)(a) provides the appearance time.",
-      "The justice makes an order or issues a warrant under subsection 543(1)."
+      "The justice makes an order or issues a warrant under subsection 543(1).",
+      "An appearance notice, undertaking or release order was issued to, given or entered into by the accused."
     ],
     "overrides": [
       {
@@ -572,16 +573,9 @@
         "targetEncoded": false,
         "words": "shall be deemed to have been issued, given or entered into in the jurisdiction where the offence is alleged to have been committed",
         "note": ""
-      },
-      {
-        "kind": "deeming",
-        "target": "process requires appearance before receiving justice at the time in the order",
-        "targetEncoded": false,
-        "words": "and to require the accused to appear before the justice to whom the transcript and documents are transmitted at the time provided in the order made in respect of the accused under paragraph (1)(a)",
-        "note": ""
       }
     ],
-    "quote": "any appearance notice, undertaking or release order issued to or given or entered into by the accused shall be deemed to have been issued, given or entered into in the jurisdiction where the offence is alleged to have been committed and to require the accused to appear before the justice to whom the transcript and documents are transmitted at the time provided in the order made in respect of the accused under paragraph (1)(a)",
+    "quote": "shall be deemed to have been issued, given or entered into in the jurisdiction where the offence is alleged to have been committed",
     "defLinks": [
       "CC-2-JUSTICE",
       "CC-2-RELEASE-ORDER"
@@ -746,13 +740,11 @@
     "provision": "544(5)",
     "section": "544",
     "kind": "duty",
-    "actor": "the justice (English wording); counsel for the accused (French wording)",
-    "statement": "At the conclusion of prosecution evidence in an inquiry continued under subsection 544(1), if the accused is absent and counsel is present, the English text requires the justice to give counsel an opportunity to call witnesses on the accused's behalf; the French text states counsel may call witnesses. Subsection 541(5) applies with the modifications the circumstances require. The duty label describes only the English wording; the separate French permission is not harmonized into it, and no single current-law actor/kind conclusion is asserted.",
+    "actor": "the justice (English wording)",
+    "statement": "At the conclusion of prosecution evidence in an inquiry continued under subsection 544(1), if the accused is absent and counsel is present, the English text requires the justice to give counsel an opportunity to call witnesses for the accused. Subsection 541(5) applies with necessary modifications. The French permission is recorded separately.",
     "conditions": [
-      "The prosecution's evidence has concluded at an inquiry continued under subsection 544(1).",
-      "The accused is absent and counsel is present.",
-      "The opportunity is subject to subsection 537(1.01).",
-      "Subsection 541(5) applies with modifications required by the circumstances."
+      "The prosecution evidence has concluded at an inquiry continued under subsection 544(1).",
+      "The accused is absent and counsel is present."
     ],
     "overrides": [
       {
@@ -765,6 +757,7 @@
     ],
     "quote": "the counsel shall be given an opportunity to call witnesses on behalf of the accused",
     "defLinks": [
+      "CC-2-JUSTICE",
       "CC-2-COUNSEL"
     ],
     "amounts": [],
@@ -777,7 +770,7 @@
     "section": "545",
     "kind": "power",
     "actor": "the justice",
-    "statement": "Where a person present at a preliminary inquiry is required by the justice to give evidence and, without offering a reasonable excuse for the failure or refusal, (a) refuses to be sworn, (b) having been sworn, refuses to answer questions, (c) fails to produce required writings, or (d) refuses to sign the deposition, the justice may adjourn the inquiry and by Form 20 warrant commit the person to prison for a period not exceeding eight clear days or the adjournment period, whichever is the lesser.",
+    "statement": "Where a person present at a preliminary inquiry is required by the justice to give evidence and, without offering a reasonable excuse for the failure or refusal, (a) refuses to be sworn, (b) having been sworn, refuses to answer questions, (c) fails to produce required writings, or (d) refuses to sign the deposition, the justice may adjourn the inquiry and by Form 20 warrant commit the person to prison for a period not exceeding eight clear days or the adjournment period, whichever is the lesser. Prison and writing are unencoded section 2 definition gaps. The eight-clear-day cap and shorter adjournment period remain prose-only timing debt.",
     "conditions": [
       "The person is present at the preliminary inquiry and required by the justice to give evidence.",
       "The person, without offering a reasonable excuse for the failure or refusal: (a) refuses to be sworn; (b) having been sworn, refuses to answer questions; (c) fails to produce writings required to be produced; or (d) refuses to sign the deposition."
@@ -785,7 +778,8 @@
     "overrides": [],
     "quote": "the justice may adjourn the inquiry and may, by warrant in Form 20, commit the person to prison",
     "defLinks": [
-      "CC-2-JUSTICE"
+      "CC-2-JUSTICE",
+      "CC-2-PERSON"
     ],
     "amounts": [],
     "formula": null,
@@ -797,7 +791,7 @@
     "section": "545",
     "kind": "power",
     "actor": "the justice",
-    "statement": "If a person to whom subsection (1) applies is brought before the justice when the adjourned inquiry resumes and again refuses to do what is required, the justice may again adjourn for up to eight clear days and commit the person for all or part of the adjournment, and may repeat those steps until the person consents to comply.",
+    "statement": "If a person to whom subsection (1) applies is brought before the justice when the adjourned inquiry resumes and again refuses to do what is required, the justice may again adjourn for up to eight clear days and commit the person for all or part of the adjournment, and may repeat those steps until the person consents to comply. Prison is an unencoded section 2 definition gap. The eight-clear-day limit remains prose-only timing debt.",
     "conditions": [
       "The person is subject to subsection 545(1).",
       "The person is brought before the justice when the adjourned inquiry resumes and again refuses to do what is required.",
@@ -806,7 +800,8 @@
     "overrides": [],
     "quote": "the justice may again adjourn the inquiry for a period not exceeding eight clear days and commit him to prison",
     "defLinks": [
-      "CC-2-JUSTICE"
+      "CC-2-JUSTICE",
+      "CC-2-PERSON"
     ],
     "amounts": [],
     "formula": null,
@@ -845,7 +840,7 @@
     "section": "546",
     "kind": "saving",
     "actor": "proceedings at or subsequent to a preliminary inquiry (the protected subject; no personal actor specified)",
-    "statement": "The validity of a proceeding at or subsequent to a preliminary inquiry is not affected by an irregularity or defect in the substance or form of a summons or warrant. This is recorded as a saving because it preserves the validity status of proceedings against the listed defects or variances, although the provision states the legal effect directly rather than naming a separate preserved right or power.",
+    "statement": "The validity of a proceeding at or subsequent to a preliminary inquiry is not affected by an irregularity or defect in the substance or form of a summons or warrant. This is recorded as a saving because it preserves the validity status of proceedings against the listed defects or variances, although the provision states the legal effect directly rather than naming a separate preserved right or power. The section 2 definition of summons remains an unencoded definition gap.",
     "conditions": [
       "A proceeding is at a preliminary inquiry or subsequent to it."
     ],
@@ -859,9 +854,7 @@
       }
     ],
     "quote": "The validity of any proceeding at or subsequent to a preliminary inquiry is not affected by (a) any irregularity or defect in the substance or form of the summons or warrant; (b) any variance between the charge set out in the summons or warrant and the charge set out in the information; or (c) any variance between the charge set out in the summons, warrant or information and the evidence adduced by the prosecution at the inquiry.",
-    "defLinks": [
-      "CC-2-JUSTICE"
-    ],
+    "defLinks": [],
     "amounts": [],
     "formula": null,
     "sectionLabel": "546"
@@ -872,7 +865,7 @@
     "section": "546",
     "kind": "saving",
     "actor": "proceedings at or subsequent to a preliminary inquiry (the protected subject; no personal actor specified)",
-    "statement": "The validity of a proceeding at or subsequent to a preliminary inquiry is not affected by a variance between the charge in a summons or warrant and the charge in the information. This is recorded as a saving because it preserves the validity status of proceedings against the listed defects or variances, although the provision states the legal effect directly rather than naming a separate preserved right or power.",
+    "statement": "The validity of a proceeding at or subsequent to a preliminary inquiry is not affected by a variance between the charge in a summons or warrant and the charge in the information. This is recorded as a saving because it preserves the validity status of proceedings against the listed defects or variances, although the provision states the legal effect directly rather than naming a separate preserved right or power. Summons is an unencoded section 2 definition gap.",
     "conditions": [
       "A proceeding is at a preliminary inquiry or subsequent to it."
     ],
@@ -886,9 +879,7 @@
       }
     ],
     "quote": "The validity of any proceeding at or subsequent to a preliminary inquiry is not affected by (a) any irregularity or defect in the substance or form of the summons or warrant; (b) any variance between the charge set out in the summons or warrant and the charge set out in the information; or (c) any variance between the charge set out in the summons, warrant or information and the evidence adduced by the prosecution at the inquiry.",
-    "defLinks": [
-      "CC-2-JUSTICE"
-    ],
+    "defLinks": [],
     "amounts": [],
     "formula": null,
     "sectionLabel": "546"
@@ -899,7 +890,7 @@
     "section": "546",
     "kind": "saving",
     "actor": "proceedings at or subsequent to a preliminary inquiry (the protected subject; no personal actor specified)",
-    "statement": "The validity of a proceeding at or subsequent to a preliminary inquiry is not affected by a variance between the charge in a summons, warrant or information and the prosecution evidence at the inquiry. This is recorded as a saving because it preserves the validity status of proceedings against the listed defects or variances, although the provision states the legal effect directly rather than naming a separate preserved right or power.",
+    "statement": "The validity of a proceeding at or subsequent to a preliminary inquiry is not affected by a variance between the charge in a summons, warrant or information and the prosecution evidence at the inquiry. This is recorded as a saving because it preserves the validity status of proceedings against the listed defects or variances, although the provision states the legal effect directly rather than naming a separate preserved right or power. Summons is an unencoded section 2 definition gap.",
     "conditions": [
       "A proceeding is at a preliminary inquiry or subsequent to it."
     ],
@@ -913,10 +904,7 @@
       }
     ],
     "quote": "The validity of any proceeding at or subsequent to a preliminary inquiry is not affected by (a) any irregularity or defect in the substance or form of the summons or warrant; (b) any variance between the charge set out in the summons or warrant and the charge set out in the information; or (c) any variance between the charge set out in the summons, warrant or information and the evidence adduced by the prosecution at the inquiry.",
-    "defLinks": [
-      "CC-2-JUSTICE",
-      "CC-2-PROSECUTOR"
-    ],
+    "defLinks": [],
     "amounts": [],
     "formula": null,
     "sectionLabel": "546"
@@ -1053,6 +1041,63 @@
     "quote": "the justice may continue it at any time pursuant to subparagraph (b)(i) if he is satisfied that it would no longer be in the interests of justice to await the appearance of the accused",
     "defLinks": [
       "CC-2-JUSTICE"
+    ],
+    "amounts": [],
+    "formula": null,
+    "sectionLabel": "544"
+  },
+  {
+    "id": "CC-543-2-APPEAR",
+    "provision": "543(2)(b)",
+    "section": "543",
+    "kind": "definition",
+    "actor": "the Act",
+    "statement": "The process is deemed to require appearance before the justice to whom the transcript and documents are transmitted at the time in the order. The printed reference to paragraph 543(1)(a) has no corresponding paragraph in the current subsection; its reach remains unresolved. Appearance notice and undertaking are unencoded section 2 definition gaps, as recorded on CC-543-2-RELEASE.",
+    "conditions": [
+      "The justice makes an order or issues a warrant under subsection 543(1).",
+      "An appearance notice, undertaking or release order was issued to, given or entered into by the accused."
+    ],
+    "overrides": [
+      {
+        "kind": "deeming",
+        "target": "process requires appearance before receiving justice at the time in the order",
+        "targetEncoded": false,
+        "words": "and to require the accused to appear before the justice to whom the transcript and documents are transmitted at the time provided in the order made in respect of the accused under paragraph (1)(a)",
+        "note": ""
+      }
+    ],
+    "quote": "and to require the accused to appear before the justice to whom the transcript and documents are transmitted at the time provided in the order made in respect of the accused under paragraph (1)(a)",
+    "defLinks": [
+      "CC-2-JUSTICE",
+      "CC-2-RELEASE-ORDER"
+    ],
+    "amounts": [],
+    "formula": null,
+    "sectionLabel": "543"
+  },
+  {
+    "id": "CC-544-5-FR",
+    "provision": "544(5)",
+    "section": "544",
+    "kind": "permission",
+    "actor": "counsel for the accused (French wording)",
+    "statement": "The French text permits counsel to call witnesses for the accused after the prosecution evidence in an inquiry continued under subsection 544(1), even in the accused's absence, subject to subsection 537(1.01) and with subsection 541(5) applying with necessary modifications. The English text imposes a duty on the justice when the accused is absent and counsel present. The formulations remain unresolved. The quote field uses the English XML anchor for the corresponding clause; the French wording is 'L’avocat du prévenu peut ... appeler des témoins en son nom'.",
+    "conditions": [
+      "The prosecution evidence has been taken at an inquiry continued under subsection 544(1)."
+    ],
+    "overrides": [
+      {
+        "kind": "subjectTo",
+        "target": "537(1.01)",
+        "targetEncoded": false,
+        "words": "subject to subsection 537(1.01)",
+        "note": ""
+      }
+    ],
+    "quote": "the counsel shall be given an opportunity to call witnesses on behalf of the accused",
+    "defLinks": [
+      "CC-2-COUNSEL",
+      "CC-2-PROSECUTOR"
     ],
     "amounts": [],
     "formula": null,

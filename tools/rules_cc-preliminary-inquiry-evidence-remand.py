@@ -288,6 +288,84 @@ _BY_ID["CC-540-8"]["conditions"].append(
     "The tendering party has not given each other party reasonable notice of the intention to tender the information together with a copy of any statement referred to in subsection 540(7).")
 
 
+# Additional steward review of ffd73a9f.
+_BY_ID["CC-540-6"]["statement"] = (
+    "Where a sound recording was made in accordance with the Act in any proceedings under it, on request of the justice or a party the record must be dealt with and transcribed in whole or in part, and the transcription certified and used under the applicable provincial legislation with necessary modifications.")
+_BY_ID["CC-540-6"]["conditions"][0] = "The sound recording was made in accordance with the Act in proceedings under the Act."
+_BY_ID["CC-540-8"]["overrides"][0].update(
+    target="the notice and copy requirement in subsection 540(8)",
+    note="A contrary order displaces the default notice-and-copy gate.")
+_BY_ID["CC-541-4"]["statement"] = (
+    "After subsection 541(2) and, if the accused answered the address, subsection 541(3) have been complied with, the justice must ask an unrepresented accused whether they wish to call witnesses.")
+_BY_ID["CC-543-2-DUTY"]["statement"] = (
+    "The justice must transmit the transcript of evidence and all then-before documents relevant to the inquiry to a justice with jurisdiction where the offence is alleged to have been committed. The French opening and interim paragraph (b) changed on 2019-09-19; the bilateral replacement of paragraph (b) followed on 2019-12-18. The amendment stages are recorded separately.")
+_BY_ID["CC-543-2-DUTY"]["conditions"][1] = "The rule describes the current consolidated duty; the French opening and interim paragraph (b) changed on 2019-09-19 and paragraph (b) was replaced bilaterally on 2019-12-18."
+_BY_ID["CC-543-2-RELEASE"].update(
+    statement="An appearance notice, undertaking or release order issued to, given or entered into by the accused is deemed issued, given or entered into in the jurisdiction where the offence is alleged to have been committed. Release order links to section 2; appearance notice and undertaking are named definition gaps.",
+    conditions=["The justice makes an order or issues a warrant under subsection 543(1).", "An appearance notice, undertaking or release order was issued to, given or entered into by the accused."],
+    overrides=[_BY_ID["CC-543-2-RELEASE"]["overrides"][0]],
+    quote="shall be deemed to have been issued, given or entered into in the jurisdiction where the offence is alleged to have been committed")
+RULES.append(r("543-2-APPEAR", "543(2)(b)", "definition", "the Act",
+    "The process is deemed to require appearance before the justice to whom the transcript and documents are transmitted at the time in the order. The printed reference to paragraph 543(1)(a) has no corresponding paragraph in the current subsection; its reach remains unresolved.",
+    "and to require the accused to appear before the justice to whom the transcript and documents are transmitted at the time provided in the order made in respect of the accused under paragraph (1)(a)",
+    ("The justice makes an order or issues a warrant under subsection 543(1).",
+     "An appearance notice, undertaking or release order was issued to, given or entered into by the accused."),
+    (edge("deeming", "process requires appearance before receiving justice at the time in the order",
+          "and to require the accused to appear before the justice to whom the transcript and documents are transmitted at the time provided in the order made in respect of the accused under paragraph (1)(a)"),),
+    defs=("CC-2-JUSTICE", "CC-2-RELEASE-ORDER")))
+_BY_ID["CC-544-5"].update(
+    actor="the justice (English wording)",
+    statement="At the conclusion of prosecution evidence in an inquiry continued under subsection 544(1), if the accused is absent and counsel is present, the English text requires the justice to give counsel an opportunity to call witnesses for the accused. Subsection 541(5) applies with necessary modifications. The French permission is recorded separately.",
+    conditions=["The prosecution's evidence has concluded at an inquiry continued under subsection 544(1).",
+                "The accused is absent and counsel is present.", "The opportunity is subject to subsection 537(1.01).",
+                "Subsection 541(5) applies with modifications required by the circumstances."],
+    defLinks=["CC-2-JUSTICE", "CC-2-COUNSEL"])
+RULES.append(r("544-5-FR", "544(5)", "permission", "counsel for the accused (French wording)",
+    "The French text permits counsel to call witnesses for the accused after the prosecution evidence in an inquiry continued under subsection 544(1), even in the accused's absence, subject to subsection 537(1.01) and with subsection 541(5) applying with necessary modifications. The English text imposes a duty on the justice when the accused is absent and counsel present. The formulations remain unresolved.",
+    "the counsel shall be given an opportunity to call witnesses on behalf of the accused",
+    ("The prosecution evidence has been taken at an inquiry continued under subsection 544(1).",
+     "The French text permits counsel to call witnesses even in the accused's absence.",
+     "Subsection 537(1.01) applies and subsection 541(5) applies with necessary modifications."),
+    (edge("subjectTo", "537(1.01)", "subject to subsection 537(1.01)"),), defs=("CC-2-COUNSEL",)))
+
+
+# Link only the defined terms actually used by these provisions.
+for _id in ("CC-540-4", "CC-540-5", "CC-540-6"):
+    _BY_ID[_id]["defLinks"] = [d for d in _BY_ID[_id]["defLinks"] if d != "CC-2-PERSON"]
+for _id in ("CC-546-A", "CC-546-B", "CC-546-C"):
+    _BY_ID[_id]["defLinks"] = []
+_BY_ID["CC-546-A"]["statement"] += " The section 2 definition of summons remains an unencoded definition gap."
+for _id in ("CC-545-1", "CC-545-2"):
+    if "CC-2-PERSON" not in _BY_ID[_id]["defLinks"]:
+        _BY_ID[_id]["defLinks"].append("CC-2-PERSON")
+
+
+# Resolve the targeted bilingual reread of the steward correction.
+_BY_ID["CC-540-6"]["statement"] = _BY_ID["CC-540-6"]["statement"].replace(
+    "the applicable provincial legislation", "the provincial legislation mentioned in subsection 540(1)")
+_BY_ID["CC-543-2-DUTY"]["statement"] = _BY_ID["CC-543-2-DUTY"]["statement"].replace(
+    "The justice must transmit", "The justice must cause to be transmitted")
+_BY_ID["CC-543-2-DUTY"]["conditions"] = ["The justice makes an order or issues a warrant under subsection 543(1)."]
+for _rule in RULES:
+    if _rule["id"] == "CC-543-2-APPEAR":
+        _rule["statement"] += " Appearance notice and undertaking are unencoded section 2 definition gaps, as recorded on CC-543-2-RELEASE."
+        _BY_ID["CC-543-2-DUTY"]["overrides"].append(_rule["overrides"][0].copy())
+_BY_ID["CC-544-5"]["conditions"] = [
+    "The prosecution evidence has concluded at an inquiry continued under subsection 544(1).",
+    "The accused is absent and counsel is present."]
+for _rule in RULES:
+    if _rule["id"] == "CC-544-5-FR":
+        _rule["conditions"] = ["The prosecution evidence has been taken at an inquiry continued under subsection 544(1)."]
+        _rule["defLinks"].append("CC-2-PROSECUTOR")
+        _rule["statement"] += " The quote field uses the English XML anchor for the corresponding clause; the French wording is 'L’avocat du prévenu peut ... appeler des témoins en son nom'."
+for _id in ("CC-546-B", "CC-546-C"):
+    _BY_ID[_id]["statement"] += " Summons is an unencoded section 2 definition gap."
+_BY_ID["CC-545-1"]["statement"] += (
+    " Prison and writing are unencoded section 2 definition gaps. The eight-clear-day cap and shorter adjournment period remain prose-only timing debt.")
+_BY_ID["CC-545-2"]["statement"] += (
+    " Prison is an unencoded section 2 definition gap. The eight-clear-day limit remains prose-only timing debt.")
+
+
 def norm(s):
     return " ".join(s.split())
 
