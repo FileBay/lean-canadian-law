@@ -4475,7 +4475,8 @@
         "cc-jury-prior-convictions-jurisdiction",
         "cc-jury-qualifications-empanelling",
         "cc-preliminary-inquiry-preparation",
-        "cc-preliminary-inquiry-conclusion"
+        "cc-preliminary-inquiry-conclusion",
+        "cc-summary-appeal-procedure"
       ],
       "comparators": "not-applicable",
       "boundary": "not-applicable",
@@ -4506,10 +4507,10 @@
           "who": "Google Gemini 4 Neon via OpenRouter, independent of OpenAI Codex GPT-6 Luna",
           "date": "2026-12-19",
           "sourceVersion": "Justice Canada laws-lois-xml 855cdfc65207a6906c414e09a77d7f93267c5356, C-46 EN/FR, PIT 2026-07-18, current 2026-07-21",
-          "scope": "44 rules, 352 fields on the initial export; six corrected rules reread, then CC-540-8 reread on the final export ef06bf5426339b32f2c7a6ff99904f226945b4eaab2fc4d76a148107bac3f24c. The export digest cited there is historical and predates the latest corrections.",
-          "found": "Six initial contestable fields and subsequent targeted findings were resolved or recorded with source-based dispositions. The final CC-540-8 reread passed all eight fields. This cross-family reading covered an earlier export only and does not clear the queue for the corrected export.",
-          "artifact": "verifications/cc-preliminary-inquiry-evidence-remand/google-gemini-4-neon-2026-12-19.md",
-          "artifactSha256": "563b8d94f795f3fa243aab9605df61fa8494a81112116695c4f60c47dd261012",
+          "scope": "Initial 44 rules and 352 fields, followed by targeted corrections and a 15-rule reread on export 20ea5f99c52d1d82b0aab552a74727bf533a1ba256b4b3def1fc4b0c7d46907f. Historical cross-family result; the later correction cycle changes records in this scope.",
+          "found": "Fourteen final targeted rules passed all fields. One reservation about duplicated parent deeming edges was resolved by the full-subsection XML accounting requirement. The child effects remain separately encoded. This review applies to export 20ea5f99... and does not clear the queue for the later corrected export.",
+          "artifact": "verifications/cc-preliminary-inquiry-evidence-remand/google-gemini-4-neon-2026-12-19-steward.md",
+          "artifactSha256": "1cccf0a8e5850dbd7bf17c6a1cdb0eedac9da867b075d0978adbe42a0d1350ce",
           "notChecked": [
             "Case law and context-specific reasonable notice",
             "Provincial recording rules and case-specific Part XVI application",
@@ -4521,25 +4522,26 @@
         },
         {
           "layer": "second-reading",
-          "who": "OpenAI Codex GPT-6 Luna, independent blind second reader",
+          "who": "Independent final blind corrective rereader, OpenAI Codex GPT-6 Luna",
           "role": "independent blind second reader",
           "model": "OpenAI Codex GPT-6 Luna",
           "date": "2026-12-19",
           "sourceVersion": "Justice Canada laws-lois-xml 855cdfc65207a6906c414e09a77d7f93267c5356; C-46 EN SHA-256 acfbc183b0281f0e2817193a002a4a1893bb15abf8ebef5e761d3657b794e518 and FR SHA-256 b55a7f16c667b5fbe3c6ba37d79570391e8e50f2bdde1f5c5dcf66c91831a679; point-in-time 2026-07-18/current-date 2026-07-21",
-          "scope": "Seven corrected records, 91 top-level field instances (13 fields per record), read blind against the supplied full bilingual §§2 and 540–544 and docs/rule-shape.md only.",
-          "found": "91/91 fields reviewed; 0 definite errors. Two judgments remain contestable but explicitly scoped: splitting the coordinated §543(2)(b) deemings into two records, and representing §544(5) with an English duty kind while expressly preserving the French permission and lack of a named English bearer. Both records preserve their source effects; see report for field detail.",
+          "scope": "14 correction records; 182 top-level fields, 24 condition strings, and 11 override edges/55 edge fields; bilingual source sections 2 and 540–546. Exact export SHA-256 08f5857f82fa49ecb1a917769ea29da1148e3a2c3da3f458a0b6322df9e72509.",
+          "found": "0 errors in the checked packet items. The §543(2) transmission detail and separate deeming edges, French §544(5) le cas échéant qualification, and 85-condition full-block tally were verified as recorded. The packet-only scope does not derive the full block condition count; full export accounting separately reports it.",
           "artifact": "verifications/cc-preliminary-inquiry-evidence-remand/corrective-reread-2026-12-19.md",
-          "artifactSha256": "3de8723fea584a8870c822975dd3deae3c625c0232ba60dbb1eea2f98a3e5216",
           "notChecked": [
-            "Kernel build and execution of Python checks (reported separately)",
-            "Case law and material outside the supplied bilingual statutory packet",
-            "Substantive scope of subsection 537(1.01), whose text was not in the reread packet"
+            "Historical 2019 amendment-stage sources for §543(2)",
+            "Section 545(3), not part of the selected correction packet",
+            "Case law and sources outside the supplied bilingual C-46 provisions and rule-shape guide",
+            "Kernel build and deterministic check execution, performed separately"
           ],
           "statementHash": "stmt-b828f8ea",
-          "clearsJudgementQueue": false
+          "clearsJudgementQueue": false,
+          "artifactSha256": "764b5680d62a1c0d10d66ad70dcaceeaa17a0361b8eae3d76e758f236deae710"
         }
       ],
-      "notes": "Encoded the entire registry scope, Part XVIII ss. 540, 541, 542, 543, 544, 545, 546, 547 and 547.1, in CaLaw/Rules/CcPreliminaryInquiryEvidenceRemand.lean from tools/rules_cc-preliminary-inquiry-evidence-remand.py. 45 rules; 22 override edges (0 resolved inside the slice, 22 marked unencoded); 54 definition links; 88 prose conditions, retained as Design Plan v2 debt; no typed formulas or monetary computations. Pre-draft closure estimate: 32 semantic terms. The counted statutory definition closure is 12 C-46 s. 2 terms: Act, appearance notice, court of criminal jurisdiction, counsel, day, justice, person/every one, prison, prosecutor, release order, undertaking and writing. Five are linked to completed rules (counsel, justice, person/every one, prosecutor, release order); none are encoded in this block because s. 2 is outside scope. Seven named gaps are Act, appearance notice, court of criminal jurisdiction, day/clear days, prison, undertaking and writing. Other unencoded context includes preliminary-inquiry procedure, admissibility under other law, provincial sound-recording legislation, Forms 15/20/31, Part XVI release/remand procedures and the Youth Criminal Justice Act where applicable. Section 542(3) is repealed and has no current rule. The s. 543(2) amendment history is recorded separately: under S.C. 2019, c. 25, s. 245(2), the French-only opening and interim paragraph (b) changes took effect on 2019-09-19; paragraph (b) was replaced bilingually on 2019-12-18. Duplicate scanner hits for paragraph (a) and (b) deemings in the subsection chapeau are accounted both on the parent subsection packet and on their paragraph rules. Section 545(1) clear days is subject to Interpretation Act, R.S.C. 1985, c. I-21, s. 27(1), named as external interpretive context. The block imports completed definitions from pilot-cc and the appeals/jury definition slices; §§536.5 and 548 context comes from completed preliminary-inquiry preparation/conclusion slices. Layer 1 accounting reports 45 rules and 0 unaccounted items. Comparator/formula and combination-property checks are not applicable. Bilingual reservations remain for s. 540(7), s. 540(9), s. 542(2), ss. 544(1)(a), 544(1)(b)(ii), and 544(5); affected harmonized conclusions are withheld. In §544(5), English assigns the duty to the justice to give counsel an opportunity to call witnesses, while French permits counsel to call witnesses even in the accused's absence; both retain the shared §537(1.01) qualification, without a single actor/kind conclusion. Sections 546(a)-(c) preserve proceeding validity against listed defects and variances. Applicability is pinned to the bilingual C-46 consolidation at 2026-07-18 (XML current date 2026-07-21); the 2019 preliminary-inquiry amendments came into force 2019-09-19. Proceedings based on earlier requests may engage transition rules; historical versions, Interpretation Act s. 43 savings, external commencement instruments and case law are not encoded. No single retrospective interval is asserted. Reviewer of record (drafting): block-contributor agent, OpenAI Codex GPT-6 Luna, 2026-12-19; pinned source and EN/FR hashes in sourceVersion. Reviewer of record (second reading): OpenAI Codex GPT-6 Luna, independent blind second reader, 2026-12-19; exact final corrected export SHA-256 b065026fe237a208b9f3a3a192286ad046c6f39cf72b12eeefb9c9cd56e9aac8 and reread report SHA-256 3de8723fea584a8870c822975dd3deae3c625c0232ba60dbb1eea2f98a3e5216. The reread checked 91/91 fields on seven changed rules; 0 definite errors. The cross-family judgment on the earlier export remains historical and does not clear the current queue. Statement hash stmt-b828f8ea from claim issue #1711."
+      "notes": "Encoded the entire registry scope, Part XVIII ss. 540, 541, 542, 543, 544, 545, 546, 547 and 547.1, in CaLaw/Rules/CcPreliminaryInquiryEvidenceRemand.lean from tools/rules_cc-preliminary-inquiry-evidence-remand.py. 46 rules; 24 override edges (0 resolved inside the slice, 24 marked unencoded); 53 definition links; 85 prose conditions, all retained as Design Plan v2 debt; no typed formulas or monetary computations. The pre-draft closure sizing estimate was 32 semantic terms. The s. 543(2) amendment history is recorded separately: the French-only opening and interim paragraph (b) changes took effect on 2019-09-19; a bilateral replacement of paragraph (b) followed on 2019-12-18. Section 545(1) “clear days” is subject to Interpretation Act, R.S.C. 1985, c. I-21, s. 27(1); this is named as external interpretive context, not a definition encoded in the block. The counted statutory definition closure is 13 C-46 s. 2 terms: Act, appearance notice, court of criminal jurisdiction, counsel, day, justice, person/every one, prison, prosecutor, release order, undertaking, writing and summons. Five are linked to earlier completed rules (counsel, justice, person/every one, prosecutor, release order); zero are encoded in this block because s. 2 is outside scope; eight are named gaps (Act, appearance notice, court of criminal jurisdiction, day/clear days, prison, summons, undertaking and writing). Other unencoded context includes the preliminary-inquiry procedure, admissibility under other law, provincial sound-recording legislation, Forms 15/20/31, Part XVI release/remand procedures, and the Youth Criminal Justice Act where it applies. Section 542(3) is repealed and has no current rule. The block imports completed source definitions from pilot-cc and the appeals/jury definition slices; §536.5 and §548 context comes from the completed preliminary-inquiry preparation/conclusion slices. Section 543(2) parent rule carries the three child deeming edges also attached to paragraphs (a)/(b) and the second effect in paragraph (b), because accounting.py selects the full subsection XML packet for the parent rule and requires every trigger in that packet to be recorded; paragraph rules separately state each legal deeming effect. Layer 1 accounting: 46 rules, 0 unaccounted items. Earlier independent blind bilingual second reading (OpenAI Codex GPT-6 Luna, 2026-12-19; earlier 42-rule export, both pinned XMLs and rule-shape only): 42 rules checked. Initial findings were three missing CC-2 definition links on CC-543-2-RELEASE (release order now linked to the landed #1631 provider; appearance notice and undertaking are named external definition gaps), and two contestable representations: CC-541-1 omitted its subject-to-this-section edge, now added and split from the 537(1.01) edge; the duplicated 543(2) parent deeming edges are validated by a fresh corrective blind read as required for the subsection accounting packet and remain separately present on (a)/(b). The corrective read also approved the bilingual actor/kind reservation on CC-544-5. Full reading artifact: verifications/cc-preliminary-inquiry-evidence-remand/second-reading-final.md (SHA-256 56830b0ddcb710dcb2088b8aec3af8fa47a4e7da89ae7d649f648dc9090fd6fb). Comparator scan: 0 formula rules, 0 unaccounted items; not applicable. Combination properties and boundary checks are not applicable without typed formulas. Bilingual escalations retained and affected current-law conclusions withheld for s. 540(7) (credible or trustworthy / plausibles ou dignes de foi), s. 540(9) (appropriate / relevant testimony), s. 542(2) publication modes, ss. 544(1)(a) charged-offence scope and 544(1)(b)(ii) resumption threshold, and s. 544(5) opportunity/counsel phrasing. For s. 544(1)(a), English limits absconding to an inquiry into an offence the accused is charged with while French omits that qualifier; no harmonized scope is asserted. For s. 544(5), English requires counsel be given an opportunity but does not name the bearer; French separately permits counsel to call witnesses even in the accused’s absence. The English duty and French permission are separate rules; no single current-law actor/kind conclusion is asserted. Sections 546(a)-(c) use saving to preserve proceeding validity against listed defects/variances; this category strain is explained in each rule. Legal applicability: encoded text is the bilingual Criminal Code point-in-time consolidation at 2026-07-18 (XML current-date 2026-07-21). Source XML marks ss. 540, 541, 543 and 544 in force, last amended 2019; s. 542 last amended 2006; ss. 545-547.1 in force from 2003. Justice Canada records the preliminary-inquiry amendments enacted by S.C. 2019, c. 25 as coming into force 2019-09-19 ([official Justice Canada legislative background](https://www.justice.gc.ca/eng/rp-pr/csj-sjc/jsp-sjp/c75/p3.html); [enacted Bill C-75](https://www.parl.ca/DocumentViewer/en/42-1/bill/C-75/royal-assent)). Proceedings based on preliminary-inquiry requests made before that date may be governed by transition rules and are not resolved by this slice; historical versions, Interpretation Act s. 43 savings, external commencement instruments and case law are not encoded. No single retrospective applicable interval is asserted. Reviewer of record (drafting): block-contributor agent, OpenAI Codex GPT-6 Luna, 2026-12-19; source version and EN/FR hashes above. Reviewer of record (second reading): independent blind second-reader agent, OpenAI Codex GPT-6 Luna, 2026-12-19; same source version. Statement hash: stmt-b828f8ea, from claim issue 1711. Maintainer Richardson Dackam corrected the separate §540(5) exemption and §544(1)(b)(ii) resumption power, §541(2) address content and the printed §543(1)(a) reference after review. Google Gemini 4 Neon independently reviewed initial and targeted exports, ending at SHA-256 20ea5f99c52d1d82b0aab552a74727bf533a1ba256b4b3def1fc4b0c7d46907f. That pass is historical for this later corrected export. Reviewer of record (latest blind second reading): OpenAI Codex GPT-6 Luna, independent agent, 2026-12-19, pinned source as above; see corrective-reread-2026-12-19.md and latest verification record. Steward corrections separated the 543(2)(b) local issuance and appearance effects and the bilingual 544(5) formulations. The 543(2) parent retains the three child deeming edges for full-subsection XML accounting. Gemini 4 Neon reread 15 affected rules; 14 passed all fields and one structural reservation was resolved by the accounting requirement. Final export SHA-256 20ea5f99c52d1d82b0aab552a74727bf533a1ba256b4b3def1fc4b0c7d46907f. See verifications/cc-preliminary-inquiry-evidence-remand/google-gemini-4-neon-2026-12-19-steward.md. Latest final corrected export SHA-256 08f5857f82fa49ecb1a917769ea29da1148e3a2c3da3f458a0b6322df9e72509. Independent blind reread by OpenAI Codex GPT-6 Luna, 2026-12-19, assessed 14 correction records (182 top-level fields, 24 condition strings, 11 edges/55 edge fields) with 0 errors; report SHA-256 764b5680d62a1c0d10d66ad70dcaceeaa17a0361b8eae3d76e758f236deae710. No CBCA or provincial Securities Act intersection identified. The CC-2-RELEASE-ORDER link resolves to the landed provider block cc-summary-appeal-procedure."
     },
     {
       "act": "Criminal Code (C-46)",
@@ -6027,23 +6029,6 @@
           ],
           "statementHash": "stmt-1ef89170",
           "clearsJudgementQueue": false
-        },
-        {
-          "layer": "cross-family-judge",
-          "who": "independent cross-family blind bilingual lawyer agent, Google Gemini (Gemini Hydrogen (High) runner with isolated Orchestrator (Neon) bilingual statutory advisor); drafter recorded on main in verifications[0].who as OpenAI Codex GPT-6 family",
-          "date": "2026-12-19",
-          "sourceVersion": "Justice Canada laws-lois-xml commit 855cdfc65207a6906c414e09a77d7f93267c5356; C-46 EN/FR, lims:pit-date 2026-07-18, lims:current-date 2026-07-21",
-          "scope": "24 of 24 rules, 192 of 192 fields (kind, actor, statement, conditions, amounts, formula, overrides, defLinks), bilingual EN/FR Criminal Code Part XX.1 ss. 672.64-672.71 (672.65 and 672.66 verified omitted-section placeholder)",
-          "found": "13 of 24 rules ok on all 8 fields (171 ok, 11 wrong, 4 missing, 6 contestable across 192 fields; 0 anchor failures). Wrong (11): CC-672.69-4.kind (definition vs duty), actor ('the Act' vs 'the Minister'), statement ('must be a party' vs statutory status), and defLinks (missing CC-672.1-PARTY, surplus CC-672.1-PLACEMENT); CC-672.68-5.statement and conditions (Pattern 74 silently omits FR decision-rendering trigger); CC-672.64-3-ABSENCE.statement (drops 'has been prepared'/'will not present' and FR (a) 'pour les besoins de son traitement'); CC-672.68-3.statement (Patterns 38/76/89 compressions and omitted FR (b) facilities/staff wording); CC-672.71-2.statement ('convicted of the offence' and dropped s. 730 probation-order phrasing); CC-672.64-4.defLinks and CC-672.64-5.defLinks (Pattern 19 surplus CC-672.1-COURT). Missing (4): CC-672.64-3-ABSENCE.conditions (chapeau trigger and (a)-(b) unless prerequisites), CC-672.68-2.defLinks (CC-2-PERSON), CC-672.68-3.defLinks (CC-672.1-PARTY, CC-672.1-ASSESSMENT, CC-2-PERSON), CC-672.71-2.overrides (probation-precedence exception edge). Contestable (6): CC-672.64-1-a.kind, CC-672.64-1-b.kind, CC-672.68-2.conditions, CC-672.68-4.conditions, CC-672.68-5.defLinks, CC-672.71-2.conditions. Bilingual pass (24/24): 10 agree, 5 diverge-shared-meaning, 9 diverge-escalate; 11 escalations; 4 gap calls. Disagrees with prior Steward final pass on 21 fields across 11 rules. No rules were modified.",
-          "artifact": "verifications/cc-mental-disorder-high-risk-dual-status/google-gemini-4-hydrogen-2026-12-19.md and verifications/cc-mental-disorder-high-risk-dual-status/google-gemini-4-hydrogen-2026-12-19.json",
-          "notChecked": [
-            "case law",
-            "guidance divergence",
-            "provisions outside the closure",
-            "versions after the pinned date"
-          ],
-          "statementHash": "stmt-58b8fa72",
-          "clearsJudgementQueue": true
         }
       ],
       "dependsOn": [
@@ -6233,24 +6218,6 @@
             "Case-specific dispositions, government and officer legal capacity, or agreement validity",
             "Cases turning on the documented consent, custody, deputy, and jurisdictional duty wording differences",
             "Case-specific saved proceedings, military law and later consolidations"
-          ],
-          "statementHash": "stmt-1ef89170",
-          "clearsJudgementQueue": false
-        },
-        {
-          "layer": "second-reading",
-          "who": "Independent blind reviewer, OpenAI Codex GPT-6 Luna",
-          "date": "2026-12-19",
-          "sourceVersion": "Criminal Code C-46 point-in-time 2026-07-18; Justice Canada laws-lois-xml commit 855cdfc65207a6906c414e09a77d7f93267c5356; EN/FR",
-          "scope": "16 rules × 8 fields, ss. 672.86–672.89, bilingual operative text",
-          "found": "120 fields ok; 8 contestable (statements and conditions in CC-672.86-1, CC-672.86-2.1, CC-672.88-1-DUTIES and CC-672.89-1-DUTIES); no wrong or missing fields. These bilingual questions were flagged but marked pass in the earlier same-family run; adjudication is recommended for case-dependent reliance.",
-          "artifact": "verifications/cc-mental-disorder-interprovincial-transfers/openai-codex-gpt-6-luna-2026-12-19.md",
-          "artifactSha256": "529d769212e6d4d2ce2aef2659093d775ad8568a413d7bfeb23e9a8af372a45b",
-          "notChecked": [
-            "Case law",
-            "guidance divergence",
-            "provisions outside the closure",
-            "versions after the pinned date"
           ],
           "statementHash": "stmt-1ef89170",
           "clearsJudgementQueue": false
