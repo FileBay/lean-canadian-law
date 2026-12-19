@@ -25,9 +25,19 @@ Golden cases were fixed before drafting:
   6. Repeal of ss. 380.3 and 380.4 (S.C. 2015, c. 13, s. 11) and the two
      narrow transitional savings in S.C. 2015, c. 13, ss. 38 and 39.
   7. Using mails to defraud hybrid penalty branches (s. 381(a)-(b)).
+
+Corrective cases added after Steward's changes request on PR #1681
+(review 6419408942):
+  8-11. Separate pre-repeal and on-repeal boundary cases for the
+        s. 38 (requests made) and s. 39 (statements filed) savings.
+  12. Current, narrower s. 380.1(1.1) distinguished from the 2004
+        predecessor, former s. 380.1(1)(a), across the s. 380 route and
+        the listed offences at and above the strict threshold.
+  13. Current s. 380(2) penalty text operative by September 15, 2004.
 """
 
 from collections import Counter
+import hashlib
 import json
 from pathlib import Path
 import sys
@@ -42,6 +52,51 @@ SOURCE = ROOT / "src-data" / "laws-lois-xml"
 SCOPE = ("379", "380", "380.1", "380.2", "380.3", "380.4", "381")
 CLAIM = 1671
 PARENT_HASH = "stmt-464bad8c"
+CHILD_HASH = "stmt-072ffc30"
+
+# Full SHA-256 of the pinned bilingual sources (laws-lois-xml 855cdfc6...).
+SOURCE_SHA256 = {
+    "eng/acts/C-46.xml": "acfbc183b0281f0e2817193a002a4a1893bb15abf8ebef5e761d3657b794e518",
+    "fra/lois/C-46.xml": "b55a7f16c667b5fbe3c6ba37d79570391e8e50f2bdde1f5c5dcf66c91831a679",
+    "annual-statutes-lois-annuelles/en/2015/2015-c13_E.xml": "34037195e61043102bbb3120560914e2b2e5566b8834a0baa82f99351df1afeb",
+    "annual-statutes-lois-annuelles/fr/2015/2015-c13_F.XML": "281b3476d9817598a58a3b401ff57ddb4c4c4de8d9c38ed45cb54a30651429cd",
+}
+
+# Operative words of the transitional savings, S.C. 2015, c. 13, ss. 38-39.
+SAVING_WORDS = {
+    "en": {
+        "38": "Section 380.3 of the Act, as that section read immediately before the day on which section 11 of this Act comes into force, continues to apply in respect of requests for restitution made to the court under that section 380.3 before that day.",
+        "39": "Section 380.4 of the Act, as that section read immediately before the day on which section 11 of this Act comes into force, continues to apply in respect of statements filed with the court under that section 380.4 before that day.",
+        "11": "Sections 380.3 and 380.4 of the Act are repealed.",
+    },
+    "fr": {
+        "38": "L’article 380.3 de la même loi, dans sa version antérieure à la date d’entrée en vigueur de l’article 11 de la présente loi, continue de s’appliquer à l’égard des demandes de dédommagement faites au tribunal au titre de cet article 380.3 avant cette date.",
+        "39": "L’article 380.4 de la même loi, dans sa version antérieure à la date d’entrée en vigueur de l’article 11 de la présente loi, continue de s’appliquer à l’égard des déclarations déposées auprès du tribunal au titre de cet article 380.4 avant cette date.",
+        "11": "Les articles 380.3 et 380.4 de la même loi sont abrogés.",
+    },
+}
+# Anchors from the operative saving words that each saving record must carry.
+SAVING_ANCHORS = {
+    "CC-380.3-SAVING": ("as that section read immediately before the day on which section 11 of that Act comes into force",
+                         "requests for restitution made to the court under that section 380.3 before that day",
+                         "demandes de dédommagement faites au tribunal au titre de cet article 380.3 avant cette date"),
+    "CC-380.4-SAVING": ("as that section read immediately before the day on which section 11 of that Act comes into force",
+                         "statements filed with the court under that section 380.4 before that day",
+                         "déclarations déposées auprès du tribunal au titre de cet article 380.4 avant cette date"),
+}
+FR_LABEL = {"a": "a)", "b": "b)"}
+
+
+def labels(el):
+    """Ordered structural labels under a section, ignoring historical notes."""
+    out = []
+    for child in el:
+        if child.tag in ("HistoricalNote", "HistoricalNoteSubItem"):
+            continue
+        if child.tag == "Label" and child.text:
+            out.append(child.text.strip().strip("()"))
+        out.extend(labels(child))
+    return out
 
 
 def rule(suffix, provision, kind, actor, statement, quote,
@@ -121,6 +176,42 @@ GOLDEN = [
         "facts": "A person uses the mails to transmit circulars concerning a scheme devised to deceive the public and is prosecuted by indictment.",
         "expected": "Under paragraph 381(a), the person is guilty of an indictable offence and liable to imprisonment for a term of not more than two years (with summary conviction as the alternative under paragraph 381(b)).",
         "rules": ["CC-381-A", "CC-381-B"],
+    },
+    {
+        "id": "saving_380_3_pre_repeal_boundary",
+        "facts": "On the day before section 11 of S.C. 2015, c. 13 came into force, a victim makes a request for restitution to the court under section 380.3.",
+        "expected": "Before the repeal day, section 380.3 is itself in force, so the request is governed by section 380.3 as operative law. The request is also made before the day section 11 comes into force, so it falls within S.C. 2015, c. 13, s. 38, under which section 380.3, as it read immediately before that day, continues to apply to it after the repeal.",
+        "rules": ["CC-380.3-SAVING"],
+    },
+    {
+        "id": "saving_380_3_on_repeal_boundary",
+        "facts": "On the day section 11 of S.C. 2015, c. 13 comes into force, a victim makes a request for restitution to the court, and separately a request made to the court under section 380.3 before that day remains to be dealt with.",
+        "expected": "On the repeal day, section 380.3 stands repealed. Under S.C. 2015, c. 13, s. 38, section 380.3 as it read immediately before that day continues to apply only in respect of requests for restitution made to the court under that section 380.3 before that day; a request made on the repeal day is not made before that day and is not within the saving.",
+        "rules": ["CC-380.3-SAVING"],
+    },
+    {
+        "id": "saving_380_4_pre_repeal_boundary",
+        "facts": "On the day before section 11 of S.C. 2015, c. 13 came into force, a community impact statement is filed with the court under section 380.4.",
+        "expected": "Before the repeal day, section 380.4 is itself in force, so the statement is governed by section 380.4 as operative law. The statement is also filed before the day section 11 comes into force, so it falls within S.C. 2015, c. 13, s. 39, under which section 380.4, as it read immediately before that day, continues to apply to it after the repeal.",
+        "rules": ["CC-380.4-SAVING"],
+    },
+    {
+        "id": "saving_380_4_on_repeal_boundary",
+        "facts": "On the day section 11 of S.C. 2015, c. 13 comes into force, a community impact statement is filed with the court, and separately a statement filed with the court under section 380.4 before that day remains to be considered.",
+        "expected": "On the repeal day, section 380.4 stands repealed. Under S.C. 2015, c. 13, s. 39, section 380.4 as it read immediately before that day continues to apply only in respect of statements filed with the court under that section 380.4 before that day; a statement filed on the repeal day is not filed before that day and is not within the saving.",
+        "rules": ["CC-380.4-SAVING"],
+    },
+    {
+        "id": "current_380_1_1_1_versus_2004_predecessor_threshold_routes",
+        "facts": "A court imposes sentences for three frauds, each with a value of $1,000,001: one under section 380, one under section 382 and one under section 400. A fourth sentence is imposed under section 382.1 for a fraud whose value was exactly $1,000,000.",
+        "expected": "Current subsection 380.1(1.1) is narrower than its 2004 predecessor. From September 15, 2004 to October 31, 2011, former paragraph 380.1(1)(a), 'the value of the fraud committed exceeded one million dollars', applied to offences referred to in sections 380, 382, 382.1 and 400. Since November 1, 2011, subsection 380.1(1.1) applies only to offences referred to in section 382, 382.1 or 400. The section 380 sentence of $1,000,001 is therefore outside subsection 380.1(1.1), although the same value would have met former paragraph 380.1(1)(a); the aggravating circumstances of subsection 380.1(1) still apply to it. The section 382 and section 400 sentences of $1,000,001 are above the strict threshold and engage subsection 380.1(1.1). The section 382.1 sentence of exactly $1,000,000 is at, not above, the threshold ('exceeded one million dollars'; French: 'une valeur supérieure à un million de dollars') and does not engage it.",
+        "rules": ["CC-380.1-1.1", "CC-380.1-1"],
+    },
+    {
+        "id": "public_market_price_penalty_text_operative_2004",
+        "facts": "An accused affects the public market price of shares offered for sale to the public, by deceit and with intent to defraud, in conduct occurring on September 15, 2004.",
+        "expected": "The current subsection 380(2) text, making the accused guilty of an indictable offence and liable to imprisonment for a term not exceeding fourteen years, appears in the archived version of section 380 in force from September 15, 2004 to October 31, 2011, as replaced by S.C. 2004, c. 3, s. 2(2). The section 380 inforce-start-date of November 1, 2011 in the pinned XML is the start of the later version that added subsection 380(1.1); it is not the first date of the current subsection 380(2) text.",
+        "rules": ["CC-380-2"],
     },
 ]
 
@@ -263,18 +354,17 @@ DATA = [
         "The court must cause to be stated in the record of proceedings the aggravating and mitigating circumstances it took into account when determining the sentence (French: 'les circonstances aggravantes ou atténuantes qui ont été prises en compte pour déterminer la peine').",
         "The court shall cause to be stated in the record the aggravating and mitigating circumstances it took into account when determining the sentence",
         conditions=(
-            "The court has determined the sentence under section 380.1.",
+            "The court took aggravating or mitigating circumstances into account when determining the sentence (subsection 380.1(3) concerns the circumstances actually taken into account; it does not require that the sentence was determined under section 380.1).",
         ),
     ),
 
     # --- Section 380.2: Prohibition order (predicate, scope, duration, appearance, variation, penalty) ---
     rule(
         "380.2-1", "380.2(1)", "power", PROHIB_COURT,
-        "When an offender is convicted, or is discharged on the conditions prescribed in a probation order under section 730, of an offence referred to in subsection 380(1) (distinct narrower predicate reaching subsection 380(1) only, including the section 730 conditional-discharge route), the court may, in addition to any other punishment or discharge condition and subject to the conditions or exemptions it directs, make an order prohibiting the offender from seeking, obtaining or continuing any employment, or becoming or being a volunteer in any capacity, that involves having authority over the real property, money or valuable security of another person (French: 'exerce ou exercerait un pouvoir sur les biens immeubles, l'argent ou les valeurs d'autrui').",
+        "When an offender is convicted, or is discharged on the conditions prescribed in a probation order under section 730, of an offence referred to in subsection 380(1) (distinct narrower predicate reaching subsection 380(1) only, including the section 730 conditional-discharge route), the court may make an order, cumulatively with — that is, in addition to — any other punishment that may be imposed for that offence or any other condition prescribed in the order of discharge, whether or not any such other punishment is imposed or any such other discharge condition is prescribed, and subject to the conditions or exemptions it directs, prohibiting the offender from seeking, obtaining or continuing any employment, or becoming or being a volunteer in any capacity, that involves having authority over the real property, money or valuable security of another person (French: 'exerce ou exercerait un pouvoir sur les biens immeubles, l'argent ou les valeurs d'autrui').",
         "may make, subject to the conditions or exemptions that the court directs, an order prohibiting the offender from seeking, obtaining or continuing any employment, or becoming or being a volunteer in any capacity, that involves having authority over the real property, money or valuable security of another person",
         conditions=(
             "The offender is convicted, or is discharged on the conditions prescribed in a probation order under section 730, of an offence referred to in subsection 380(1).",
-            "The prohibition is made in addition to any other punishment that may be imposed for that offence or any other condition prescribed in the order of discharge.",
             "The prohibited employment or volunteer capacity involves having authority (French: exercising or potentially exercising authority) over the real property, money or valuable security of another person.",
         ),
         overrides=(
@@ -298,20 +388,21 @@ DATA = [
     ),
     rule(
         "380.2-3-APPEAR", "380.2(3)", "power", VARY_COURT,
-        "On application of the offender or the prosecutor, the court that made the prohibition order—or, if that court is for any reason unable to act, another court of equivalent jurisdiction in the same province—may require the offender to appear before it at any time.",
+        "On application of the offender or the prosecutor, the court that made the prohibition order—or, if that court is for any reason unable to act, another court of equivalent jurisdiction in the same province—may require the offender to appear before it at any time. This appearance power is scoped separately from the post-hearing power to vary the conditions of the order. Subsection 380.2(3) refers to the court that makes the order (French: 'Le tribunal qui rend l'ordonnance'); neither text states a separate requirement that the order is in force, so whether the power reaches an order whose period has expired is reserved.",
         "may, on application of the offender or the prosecutor, require the offender to appear before it at any time",
         conditions=(
-            "A prohibition order under section 380.2 is in force.",
-            "Either the offender or the prosecutor applies to the court that made the order (or, if that court is for any reason unable to act, to another court of equivalent jurisdiction in the same province).",
+            "The court made the prohibition order under section 380.2 (French: 'Le tribunal qui rend l'ordonnance'); where that court is for any reason unable to act, the application is to another court of equivalent jurisdiction in the same province.",
+            "The offender or the prosecutor applies to that court.",
         ),
         links=("CC-2-OFFENDER", "CC-2-PROSECUTOR"),
     ),
     rule(
         "380.2-3-VARY", "380.2(3)", "power", VARY_COURT,
-        "After hearing the parties following an application under subsection 380.2(3), the court that made the prohibition order (or another court of equivalent jurisdiction in the same province if it is unable to act) may vary the conditions prescribed in the order if, in the court's opinion, the variation is desirable because of changed circumstances.",
+        "After hearing the parties following an application under subsection 380.2(3), the court that made the prohibition order (or another court of equivalent jurisdiction in the same province if it is unable to act) may vary the conditions prescribed in the order if, in the court's opinion, the variation is desirable because of changed circumstances. This post-hearing variation power is scoped separately from the power to require the offender to appear.",
         "after hearing the parties, that court may vary the conditions prescribed in the order if, in the opinion of the court, the variation is desirable because of changed circumstances",
         conditions=(
-            "An application under subsection 380.2(3) has been made by the offender or the prosecutor to the issuing court (or an equivalent court in the same province if the issuing court is unable to act).",
+            "The court made the prohibition order under section 380.2.",
+            "An application under subsection 380.2(3) has been made by the offender or the prosecutor to the court that made the order (or an equivalent court in the same province if that court is unable to act).",
             "The court has heard the parties.",
             "In the opinion of the court, varying the prescribed conditions is desirable because of changed circumstances.",
         ),
@@ -344,11 +435,11 @@ DATA = [
     # --- Sections 380.3 and 380.4: Repealed by S.C. 2015, c. 13, s. 11; transitional savings in ss. 38–39 ---
     rule(
         "380.3-SAVING", "380.3", "saving", COURT,
-        "Section 380.3 (restitution orders for fraud) was repealed by S.C. 2015, c. 13, s. 11 (in force July 23, 2015) and is not a general current power; under the transitional saving in S.C. 2015, c. 13, s. 38, former section 380.3 continues to apply solely in respect of requests for restitution made to the court under section 380.3 before the day section 11 came into force.",
+        "Under the transitional provision in S.C. 2015, c. 13, s. 38 ('Restitution requests — section 380.3'), section 380.3 of the Act, as that section read immediately before the day on which section 11 of that Act comes into force, continues to apply in respect of requests for restitution made to the court under that section 380.3 before that day (French: 'continue de s'appliquer à l'égard des demandes de dédommagement faites au tribunal au titre de cet article 380.3 avant cette date'). Section 11 of S.C. 2015, c. 13 repealed sections 380.3 and 380.4; the repeal markers in the consolidated Criminal Code ('Repealed, 2015, c. 13, s. 11'; French: '[Abrogé, 2015, ch. 13, art. 11]') supply the repeal evidence, and section 380.3 is not a general current power.",
         "Repealed, 2015, c. 13, s. 11",
         conditions=(
-            "A request for restitution was made to the court under former section 380.3 before the day on which S.C. 2015, c. 13, s. 11 came into force (July 23, 2015).",
-            "Does not confer any general current power for requests made on or after July 23, 2015.",
+            "A request for restitution was made to the court under section 380.3 before the day on which section 11 of S.C. 2015, c. 13 came into force (the consolidated repeal markers carry inforce-start-date July 23, 2015).",
+            "The saved text is section 380.3 as it read immediately before that day; the saving confers no general current power for requests made on or after that day.",
         ),
         overrides=(
             edge(
@@ -361,11 +452,11 @@ DATA = [
     ),
     rule(
         "380.4-SAVING", "380.4", "saving", COURT,
-        "Section 380.4 (community impact statements for fraud) was repealed by S.C. 2015, c. 13, s. 11 (in force July 23, 2015) and is not a general current power; under the transitional saving in S.C. 2015, c. 13, s. 39, former section 380.4 continues to apply solely in respect of community impact statements filed with the court under section 380.4 before the day section 11 came into force.",
+        "Under the transitional provision in S.C. 2015, c. 13, s. 39 ('Community impact statements — section 380.4'), section 380.4 of the Act, as that section read immediately before the day on which section 11 of that Act comes into force, continues to apply in respect of statements filed with the court under that section 380.4 before that day (French: 'continue de s'appliquer à l'égard des déclarations déposées auprès du tribunal au titre de cet article 380.4 avant cette date'). Section 11 of S.C. 2015, c. 13 repealed sections 380.3 and 380.4; the repeal markers in the consolidated Criminal Code ('Repealed, 2015, c. 13, s. 11'; French: '[Abrogé, 2015, ch. 13, art. 11]') supply the repeal evidence, and section 380.4 is not a general current power.",
         "Repealed, 2015, c. 13, s. 11",
         conditions=(
-            "A community impact statement was filed with the court under former section 380.4 before the day on which S.C. 2015, c. 13, s. 11 came into force (July 23, 2015).",
-            "Does not confer any general current power for statements filed on or after July 23, 2015.",
+            "A statement was filed with the court under section 380.4 before the day on which section 11 of S.C. 2015, c. 13 came into force (the consolidated repeal markers carry inforce-start-date July 23, 2015).",
+            "The saved text is section 380.4 as it read immediately before that day; the saving confers no general current power for statements filed on or after that day.",
         ),
         overrides=(
             edge(
@@ -527,6 +618,12 @@ def render(data, section_labels, def_exprs):
 
 
 def main():
+    failures = []
+    for rel, want in SOURCE_SHA256.items():
+        got = hashlib.sha256((SOURCE / rel).read_bytes()).hexdigest()
+        if got != want:
+            failures.append(f"source digest mismatch {rel}: {got}")
+
     sources = {}
     for lang, folder in (("en", "eng/acts"), ("fr", "fra/lois")):
         root = ET.parse(SOURCE / folder / "C-46.xml").getroot()
@@ -540,7 +637,38 @@ def main():
 
     def_ids = set(DEFS)
     provisions = {r["provision"] for r in DATA}
-    failures = []
+
+    # Mechanical French structure check: the scoped sections carry the same
+    # ordered labels in the English and French XML. This compares structure
+    # only; it is not a substantive reading of the French text.
+    en_secs, _ = sources["en"]
+    fr_secs, _ = sources["fr"]
+    fr_structure = []
+    for lab in SCOPE:
+        a = labels(en_secs[lab]) if lab in en_secs else None
+        b = labels(fr_secs[lab]) if lab in fr_secs else None
+        same = a is not None and a == b
+        fr_structure.append((lab, len(a or []), same))
+        if not same:
+            failures.append(f"mechanical FR structure differs for s. {lab}: {a} vs {b}")
+
+    # Operative saving words in S.C. 2015, c. 13, ss. 11, 38 and 39, EN and FR.
+    for lang, rel in (("en", "annual-statutes-lois-annuelles/en/2015/2015-c13_E.xml"),
+                      ("fr", "annual-statutes-lois-annuelles/fr/2015/2015-c13_F.XML")):
+        aroot = ET.parse(SOURCE / rel).getroot()
+        texts = {}
+        for el in aroot.iter("Section"):
+            lab = (el.findtext("Label") or "").strip().rstrip(".")
+            texts.setdefault(lab, []).append(norm(" ".join(el.itertext())))
+        for lab, words in SAVING_WORDS[lang].items():
+            if not any(norm(words) in t for t in texts.get(lab, [])):
+                failures.append(f"S.C. 2015, c. 13, s. {lab} ({lang}): expected operative words not found")
+    by_id = {r["id"]: r for r in DATA}
+    for rid, anchors in SAVING_ANCHORS.items():
+        st = norm(by_id[rid]["statement"])
+        for a in anchors:
+            if norm(a) not in st:
+                failures.append(f"{rid}: statement not anchored in operative saving words: {a}")
 
     # Verify ss. 380.3 and 380.4 are repealed in both EN and FR XML
     for lang in ("en", "fr"):
@@ -616,6 +744,13 @@ def main():
         f"0 formulas; {len(COMBOS)} combinations; {len(GOLDEN)} golden cases; {ncond} prose conditions"
     )
     print("all bilingual provision, repeal, quote, override-words and section checks pass")
+    for rel, want in SOURCE_SHA256.items():
+        print(f"source sha256 {rel}: {want}")
+    print("mechanical French structure check (label sequence EN == FR): "
+          + ", ".join(f"s. {lab} ({n} labels) {'match' if ok else 'DIFFER'}" for lab, n, ok in fr_structure))
+    print("operative saving words S.C. 2015, c. 13, ss. 11, 38, 39 found in EN and FR annual-statute XML; "
+          "both saving records anchored in those words")
+    print("the mechanical French structure check is not a substantive bilingual reread")
 
 
 if __name__ == "__main__":

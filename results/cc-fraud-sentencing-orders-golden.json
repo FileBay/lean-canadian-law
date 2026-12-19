@@ -60,5 +60,54 @@
       "CC-381-A",
       "CC-381-B"
     ]
+  },
+  {
+    "id": "saving_380_3_pre_repeal_boundary",
+    "facts": "On the day before section 11 of S.C. 2015, c. 13 came into force, a victim makes a request for restitution to the court under section 380.3.",
+    "expected": "Before the repeal day, section 380.3 is itself in force, so the request is governed by section 380.3 as operative law. The request is also made before the day section 11 comes into force, so it falls within S.C. 2015, c. 13, s. 38, under which section 380.3, as it read immediately before that day, continues to apply to it after the repeal.",
+    "rules": [
+      "CC-380.3-SAVING"
+    ]
+  },
+  {
+    "id": "saving_380_3_on_repeal_boundary",
+    "facts": "On the day section 11 of S.C. 2015, c. 13 comes into force, a victim makes a request for restitution to the court, and separately a request made to the court under section 380.3 before that day remains to be dealt with.",
+    "expected": "On the repeal day, section 380.3 stands repealed. Under S.C. 2015, c. 13, s. 38, section 380.3 as it read immediately before that day continues to apply only in respect of requests for restitution made to the court under that section 380.3 before that day; a request made on the repeal day is not made before that day and is not within the saving.",
+    "rules": [
+      "CC-380.3-SAVING"
+    ]
+  },
+  {
+    "id": "saving_380_4_pre_repeal_boundary",
+    "facts": "On the day before section 11 of S.C. 2015, c. 13 came into force, a community impact statement is filed with the court under section 380.4.",
+    "expected": "Before the repeal day, section 380.4 is itself in force, so the statement is governed by section 380.4 as operative law. The statement is also filed before the day section 11 comes into force, so it falls within S.C. 2015, c. 13, s. 39, under which section 380.4, as it read immediately before that day, continues to apply to it after the repeal.",
+    "rules": [
+      "CC-380.4-SAVING"
+    ]
+  },
+  {
+    "id": "saving_380_4_on_repeal_boundary",
+    "facts": "On the day section 11 of S.C. 2015, c. 13 comes into force, a community impact statement is filed with the court, and separately a statement filed with the court under section 380.4 before that day remains to be considered.",
+    "expected": "On the repeal day, section 380.4 stands repealed. Under S.C. 2015, c. 13, s. 39, section 380.4 as it read immediately before that day continues to apply only in respect of statements filed with the court under that section 380.4 before that day; a statement filed on the repeal day is not filed before that day and is not within the saving.",
+    "rules": [
+      "CC-380.4-SAVING"
+    ]
+  },
+  {
+    "id": "current_380_1_1_1_versus_2004_predecessor_threshold_routes",
+    "facts": "A court imposes sentences for three frauds, each with a value of $1,000,001: one under section 380, one under section 382 and one under section 400. A fourth sentence is imposed under section 382.1 for a fraud whose value was exactly $1,000,000.",
+    "expected": "Current subsection 380.1(1.1) is narrower than its 2004 predecessor. From September 15, 2004 to October 31, 2011, former paragraph 380.1(1)(a), 'the value of the fraud committed exceeded one million dollars', applied to offences referred to in sections 380, 382, 382.1 and 400. Since November 1, 2011, subsection 380.1(1.1) applies only to offences referred to in section 382, 382.1 or 400. The section 380 sentence of $1,000,001 is therefore outside subsection 380.1(1.1), although the same value would have met former paragraph 380.1(1)(a); the aggravating circumstances of subsection 380.1(1) still apply to it. The section 382 and section 400 sentences of $1,000,001 are above the strict threshold and engage subsection 380.1(1.1). The section 382.1 sentence of exactly $1,000,000 is at, not above, the threshold ('exceeded one million dollars'; French: 'une valeur supérieure à un million de dollars') and does not engage it.",
+    "rules": [
+      "CC-380.1-1.1",
+      "CC-380.1-1"
+    ]
+  },
+  {
+    "id": "public_market_price_penalty_text_operative_2004",
+    "facts": "An accused affects the public market price of shares offered for sale to the public, by deceit and with intent to defraud, in conduct occurring on September 15, 2004.",
+    "expected": "The current subsection 380(2) text, making the accused guilty of an indictable offence and liable to imprisonment for a term not exceeding fourteen years, appears in the archived version of section 380 in force from September 15, 2004 to October 31, 2011, as replaced by S.C. 2004, c. 3, s. 2(2). The section 380 inforce-start-date of November 1, 2011 in the pinned XML is the start of the later version that added subsection 380(1.1); it is not the first date of the current subsection 380(2) text.",
+    "rules": [
+      "CC-380-2"
+    ]
   }
 ]

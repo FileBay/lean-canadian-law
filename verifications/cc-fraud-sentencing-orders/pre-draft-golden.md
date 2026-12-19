@@ -1,7 +1,7 @@
 # cc-fraud-sentencing-orders — Pre-Draft Golden Cases & Savings Record
 
 - **Retained claim issue:** #1671 (Ref #976; Steward sizing decision comment `7854046100`, 2026-12-18)
-- **Parent statement hash:** `stmt-464bad8c` (child statement hash to be assigned upon site registration of the approved child scope)
+- **Parent statement hash:** `stmt-464bad8c` · **Child statement hash:** `stmt-072ffc30` (computed from the exact child registry scope)
 - **Pinned bilingual source:** Justice Canada `laws-lois-xml` commit `855cdfc65207a6906c414e09a77d7f93267c5356`, `eng/acts/C-46.xml` and `fra/lois/C-46.xml`, `lims:pit-date` 2026-07-18, `lims:current-date` 2026-07-21.
 - **Approved scope:** Criminal Code (C-46) Part X, §379, §380(2) (extending `pilot-cc` §380(1), (1)(a), (1)(b) and (1.1)), §§380.1, 380.2 and 381, plus §§380.3–380.4 repeal history and S.C. 2015, c. 13, ss. 38–39 transitional savings.
 
@@ -23,3 +23,12 @@
 - **§380.1(1)(e):** English "the activity or conduct that forms the subject-matter of the offence" vs. French "l'activité ou à la conduite qui est à l'origine de la fraude" and "norme de conduite professionnelle".
 - **§380.1(3):** English "aggravating and mitigating circumstances" vs. French "circonstances aggravantes ou atténuantes".
 - **§380.2(1):** English "having authority over the real property, money or valuable security of another person" vs. French "exerce ou exercerait un pouvoir sur les biens immeubles, l'argent ou les valeurs d'autrui".
+
+## Corrective cases added after Steward's changes request (PR #1681, review 6419408942)
+
+The seven cases above are the pre-draft record and are unchanged. Six corrective cases are recorded in `results/cc-fraud-sentencing-orders-golden.json`:
+
+8. **`saving_380_3_pre_repeal_boundary`** and 9. **`saving_380_3_on_repeal_boundary`** (`CC-380.3-SAVING`): the day before, and the day on which, S.C. 2015, c. 13, s. 11 came into force, for restitution requests made to the court.
+10. **`saving_380_4_pre_repeal_boundary`** and 11. **`saving_380_4_on_repeal_boundary`** (`CC-380.4-SAVING`): the same two boundaries for statements filed with the court.
+12. **`current_380_1_1_1_versus_2004_predecessor_threshold_routes`** (`CC-380.1-1.1`, `CC-380.1-1`): the current, narrower subsection 380.1(1.1) (sections 382, 382.1 or 400) distinguished from former paragraph 380.1(1)(a) (sections 380, 382, 382.1 and 400), for a section 380 sentence above $1,000,000 and listed offences at and above the strict threshold.
+13. **`public_market_price_penalty_text_operative_2004`** (`CC-380-2`): the current subsection 380(2) text was operative by September 15, 2004; the November 1, 2011 XML label is not its first date.
