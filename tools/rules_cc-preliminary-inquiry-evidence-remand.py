@@ -237,6 +237,57 @@ RULES.extend([
 ])
 
 
+# Maintainer corrections following the review of 7b6becc3.
+_BY_ID["CC-540-5"].update(
+    statement="On request of the justice or a party, the stenographer must transcribe all or part of the evidence. The transcript must carry the stenographer's affidavit that it is a true report, or a certificate to that effect if the stenographer is a duly sworn court stenographer.",
+    conditions=["The evidence was taken down by a stenographer appointed by the justice or pursuant to law.", "The justice or a party requests transcription."],
+    quote="on request of the justice or of one of the parties, shall be transcribed, in whole or in part, by the stenographer and the transcript shall be accompanied by")
+RULES.append(r("540-5-EXEMPT", "540(5)", "exemption", "the witnesses",
+    "Evidence taken down by a stenographer appointed by the justice or pursuant to law need not be read to or signed by the witnesses.",
+    "it need not be read to or signed by the witnesses",
+    ("The evidence was taken down by a stenographer appointed by the justice or pursuant to law.",),
+    defs=("CC-2-JUSTICE", "CC-2-PERSON")))
+_BY_ID["CC-541-2"]["statement"] = (
+    "Before hearing a witness called by an accused without counsel, the justice must address the accused in the prescribed words or words to like effect. The address asks whether the accused wishes to answer these charges or others arising from prosecution evidence, states that the accused need not speak and that what they say may be evidence against them at trial, and warns against a confession or admission induced by a promise or threat while stating that a statement may be used despite it.")
+_BY_ID["CC-543-2-RELEASE"]["statement"] += (
+    " The printed reference to paragraph 543(1)(a) has no corresponding paragraph in the current subsection; its reach remains unresolved.")
+_BY_ID["CC-544-1-B-II"].update(
+    statement="If a warrant is issued for the accused's arrest, the justice may adjourn the inquiry to await the accused's appearance.",
+    quote="if a warrant is issued for the arrest of the accused, may adjourn the inquiry to await his appearance",
+    conditions=["An accused absconds during a preliminary inquiry.", "A warrant is issued for the accused's arrest.",
+                "English additionally specifies an inquiry into an offence with which the accused is charged; French does not state this qualifier."])
+RULES.append(r("544-1-B-II-RESUME", "544(1)(b)(ii)", "power", "the justice",
+    "After an adjournment under subparagraph (b)(ii), the justice may continue the inquiry under subparagraph (b)(i) at any time if satisfied it is no longer in the interests of justice to await the accused's appearance. French instead refers to continuation when it is in the interests of justice; the thresholds remain unresolved.",
+    "the justice may continue it at any time pursuant to subparagraph (b)(i) if he is satisfied that it would no longer be in the interests of justice to await the appearance of the accused",
+    ("The inquiry was adjourned pursuant to subparagraph (b)(ii).", "The English and French interests-of-justice formulations are preserved without a harmonized threshold.")))
+
+
+# Source-anchored Gemini review of the maintainer correction.
+_BY_ID["CC-540-8"]["actor"] = "the justice receiving the information"
+for _id in ("CC-541-2", "CC-541-3", "CC-541-4", "CC-543-2-RELEASE"):
+    if "CC-2-JUSTICE" not in _BY_ID[_id]["defLinks"]:
+        _BY_ID[_id]["defLinks"].insert(0, "CC-2-JUSTICE")
+for _rule in RULES:
+    if _rule["id"] == "CC-540-5-EXEMPT":
+        _rule["actor"] = "the justice and witnesses"
+
+
+# Resolve the targeted independent reread of the maintainer correction.
+_BY_ID["CC-540-8"]["defLinks"] = ["CC-2-JUSTICE"]
+_BY_ID["CC-541-2"]["conditions"] = ["Before hearing any witness called by an accused who is not represented by counsel."]
+_BY_ID["CC-541-3"]["statement"] += " The defined term 'writing' is an unencoded section 2 definition gap."
+_BY_ID["CC-541-4"]["conditions"] = ["The accused is not represented by counsel.", "Subsections 541(2) and (3) have been complied with, with subsection (3) applying if the accused answered the address."]
+_BY_ID["CC-543-2-RELEASE"]["conditions"].append("The justice makes an order or issues a warrant under subsection 543(1).")
+_BY_ID["CC-543-2-RELEASE"]["defLinks"] = ["CC-2-JUSTICE", "CC-2-RELEASE-ORDER"]
+for _rule in RULES:
+    if _rule["id"] == "CC-540-5-EXEMPT":
+        _rule["defLinks"] = ["CC-2-JUSTICE"]
+
+
+_BY_ID["CC-540-8"]["conditions"].append(
+    "The tendering party has not given each other party reasonable notice of the intention to tender the information together with a copy of any statement referred to in subsection 540(7).")
+
+
 def norm(s):
     return " ".join(s.split())
 

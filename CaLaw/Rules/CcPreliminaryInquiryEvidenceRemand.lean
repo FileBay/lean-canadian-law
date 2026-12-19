@@ -86,10 +86,10 @@ def rule_CC_540_4 : Rule :=
 def rule_CC_540_5 : Rule :=
   { id := "CC-540-5", provision := "540(5)",
     sectionLabel := "540", kind := .duty,
-    actor := "the stenographer", statement := "Evidence taken down by an appointed stenographer need not be read to or signed by witnesses. On request of the justice or a party, the stenographer must transcribe all or part of it; the transcript must carry an affidavit that it is a true report or, if the stenographer is a duly sworn court stenographer, a certificate to that effect.",
-    conditions := ["The evidence was taken down by a stenographer appointed by the justice or pursuant to law.", "The reading and signature exemption applies to the stenographic record.", "A request by the justice or a party triggers the separate transcription duty."],
+    actor := "the stenographer", statement := "On request of the justice or a party, the stenographer must transcribe all or part of the evidence. The transcript must carry the stenographer's affidavit that it is a true report, or a certificate to that effect if the stenographer is a duly sworn court stenographer.",
+    conditions := ["The evidence was taken down by a stenographer appointed by the justice or pursuant to law.", "The justice or a party requests transcription."],
     overrides := [],
-    quote := "it need not be read to or signed by the witnesses, but, on request of the justice or of one of the parties, shall be transcribed, in whole or in part, by the stenographer and the transcript shall be accompanied by (a) an affidavit of the stenographer that it is a true report of the evidence; or (b) a certificate that it is a true report of the evidence if the stenographer is a duly sworn court stenographer",
+    quote := "on request of the justice or of one of the parties, shall be transcribed, in whole or in part, by the stenographer and the transcript shall be accompanied by",
     amounts := [], formula := none,
     defLinks := ["CC-2-JUSTICE", "CC-2-PERSON"] }
 
@@ -116,12 +116,12 @@ def rule_CC_540_7 : Rule :=
 def rule_CC_540_8 : Rule :=
   { id := "CC-540-8", provision := "540(8)",
     sectionLabel := "540", kind := .prohibition,
-    actor := "a party tendering information under subsection 540(7)", statement := "Unless the justice orders otherwise, information under subsection 540(7) may not be received as evidence unless the party first gives each other party reasonable notice of the intention to tender it and a copy of any statement referred to in subsection (7).",
-    conditions := ["The information is tendered under subsection 540(7).", "The justice has not ordered otherwise."],
+    actor := "the justice receiving the information", statement := "Unless the justice orders otherwise, information under subsection 540(7) may not be received as evidence unless the party first gives each other party reasonable notice of the intention to tender it and a copy of any statement referred to in subsection (7).",
+    conditions := ["The information is tendered under subsection 540(7).", "The justice has not ordered otherwise.", "The tendering party has not given each other party reasonable notice of the intention to tender the information together with a copy of any statement referred to in subsection 540(7)."],
     overrides := [{ kind := .exception, target := "justice's contrary order", targetEncoded := false, words := "Unless the justice orders otherwise", note := "" }],
     quote := "no information may be received as evidence under subsection (7) unless the party has given to each of the other parties reasonable notice of his or her intention to tender it, together with a copy of the statement, if any, referred to in that subsection",
     amounts := [], formula := none,
-    defLinks := ["CC-2-PERSON", "CC-2-JUSTICE"] }
+    defLinks := ["CC-2-JUSTICE"] }
 
 def rule_CC_540_9 : Rule :=
   { id := "CC-540-9", provision := "540(9)",
@@ -146,32 +146,32 @@ def rule_CC_541_1 : Rule :=
 def rule_CC_541_2 : Rule :=
   { id := "CC-541-2", provision := "541(2)",
     sectionLabel := "541", kind := .duty,
-    actor := "the justice", statement := "Before hearing a witness called by an accused not represented by counsel, the justice must address the accused in the prescribed words or words to like effect, including the warning that a statement may be used as evidence at trial even if made in response to a promise or threat. The full prescribed address is only partly encoded; its remaining details are marked as coverage debt.",
-    conditions := ["Before hearing any witness called by an accused not represented by counsel.", "The prescribed address includes the statutory warning about use at trial despite a promise or threat.", "The remaining details of the prescribed address are marked as partial coverage debt."],
+    actor := "the justice", statement := "Before hearing a witness called by an accused without counsel, the justice must address the accused in the prescribed words or words to like effect. The address asks whether the accused wishes to answer these charges or others arising from prosecution evidence, states that the accused need not speak and that what they say may be evidence against them at trial, and warns against a confession or admission induced by a promise or threat while stating that a statement may be used despite it.",
+    conditions := ["Before hearing any witness called by an accused who is not represented by counsel."],
     overrides := [],
     quote := "the justice shall address the accused as follows or to the like effect",
     amounts := [], formula := none,
-    defLinks := ["CC-2-COUNSEL"] }
+    defLinks := ["CC-2-JUSTICE", "CC-2-COUNSEL"] }
 
 def rule_CC_541_3 : Rule :=
   { id := "CC-541-3", provision := "541(3)",
     sectionLabel := "541", kind := .duty,
-    actor := "the justice", statement := "If an unrepresented accused answers the subsection (2) address, the answer must be written down, signed by the justice, kept with the witnesses' evidence and dealt with under Part XVIII.",
+    actor := "the justice", statement := "If an unrepresented accused answers the subsection (2) address, the answer must be written down, signed by the justice, kept with the witnesses' evidence and dealt with under Part XVIII. The defined term 'writing' is an unencoded section 2 definition gap.",
     conditions := ["The accused is not represented by counsel.", "The accused says something in answer to the subsection (2) address."],
     overrides := [],
     quote := "the answer shall be taken down in writing and shall be signed by the justice and kept with the evidence of the witnesses and dealt with in accordance with this Part",
     amounts := [], formula := none,
-    defLinks := ["CC-2-COUNSEL"] }
+    defLinks := ["CC-2-JUSTICE", "CC-2-COUNSEL"] }
 
 def rule_CC_541_4 : Rule :=
   { id := "CC-541-4", provision := "541(4)",
     sectionLabel := "541", kind := .duty,
     actor := "the justice", statement := "After subsections 541(2) and (3) have been complied with, the justice must ask an unrepresented accused whether they wish to call witnesses.",
-    conditions := ["The accused is not represented by counsel.", "The justice has complied with subsection 541(2), and subsection 541(3) applies where a statement was made.", "Whether or not the accused made a statement, the justice must ask whether the accused wishes to call witnesses."],
+    conditions := ["The accused is not represented by counsel.", "Subsections 541(2) and (3) have been complied with, with subsection (3) applying if the accused answered the address."],
     overrides := [],
     quote := "the justice shall ask the accused if he or she wishes to call any witnesses",
     amounts := [], formula := none,
-    defLinks := ["CC-2-COUNSEL"] }
+    defLinks := ["CC-2-JUSTICE", "CC-2-COUNSEL"] }
 
 def rule_CC_541_5 : Rule :=
   { id := "CC-541-5", provision := "541(5)",
@@ -246,12 +246,12 @@ def rule_CC_543_2_EVIDENCE : Rule :=
 def rule_CC_543_2_RELEASE : Rule :=
   { id := "CC-543-2-RELEASE", provision := "543(2)(b)",
     sectionLabel := "543", kind := .definition,
-    actor := "the Act", statement := "An appearance notice, undertaking or release order issued to, given or entered into by the accused is deemed issued, given or entered into in the jurisdiction where the offence is alleged to have been committed and to require the accused to appear before the receiving justice at the time provided in the order under paragraph 543(1)(a). ‘Release order’ links to the definition in Criminal Code s. 2; ‘appearance notice’ and ‘undertaking’ are named definition gaps because their s. 2 definitions are not encoded in the available blocks.",
-    conditions := ["An appearance notice, undertaking or release order was issued to, given or entered into by the accused.", "An order under paragraph 543(1)(a) provides the appearance time."],
+    actor := "the Act", statement := "An appearance notice, undertaking or release order issued to, given or entered into by the accused is deemed issued, given or entered into in the jurisdiction where the offence is alleged to have been committed and to require the accused to appear before the receiving justice at the time provided in the order under paragraph 543(1)(a). ‘Release order’ links to the definition in Criminal Code s. 2; ‘appearance notice’ and ‘undertaking’ are named definition gaps because their s. 2 definitions are not encoded in the available blocks. The printed reference to paragraph 543(1)(a) has no corresponding paragraph in the current subsection; its reach remains unresolved.",
+    conditions := ["An appearance notice, undertaking or release order was issued to, given or entered into by the accused.", "An order under paragraph 543(1)(a) provides the appearance time.", "The justice makes an order or issues a warrant under subsection 543(1)."],
     overrides := [{ kind := .deeming, target := "process issued in destination jurisdiction", targetEncoded := false, words := "shall be deemed to have been issued, given or entered into in the jurisdiction where the offence is alleged to have been committed", note := "" }, { kind := .deeming, target := "process requires appearance before receiving justice at the time in the order", targetEncoded := false, words := "and to require the accused to appear before the justice to whom the transcript and documents are transmitted at the time provided in the order made in respect of the accused under paragraph (1)(a)", note := "" }],
     quote := "any appearance notice, undertaking or release order issued to or given or entered into by the accused shall be deemed to have been issued, given or entered into in the jurisdiction where the offence is alleged to have been committed and to require the accused to appear before the justice to whom the transcript and documents are transmitted at the time provided in the order made in respect of the accused under paragraph (1)(a)",
     amounts := [], formula := none,
-    defLinks := ["CC-2-PERSON", "CC-2-RELEASE-ORDER"] }
+    defLinks := ["CC-2-JUSTICE", "CC-2-RELEASE-ORDER"] }
 
 def rule_CC_544_1_A : Rule :=
   { id := "CC-544-1-A", provision := "544(1)(a)",
@@ -276,10 +276,10 @@ def rule_CC_544_1_B_I : Rule :=
 def rule_CC_544_1_B_II : Rule :=
   { id := "CC-544-1-B-II", provision := "544(1)(b)(ii)",
     sectionLabel := "544", kind := .power,
-    actor := "the justice", statement := "If a warrant is issued for the accused's arrest, the justice may adjourn the inquiry to await the accused's appearance. On resumption, English permits continuation when the justice is satisfied that it is no longer in the interests of justice to await appearance; French permits it when the justice considers continuation to be in the interests of justice. The formulations are preserved and a single governing threshold is withheld pending resolution.",
-    conditions := ["An accused absconds during a preliminary inquiry.", "A warrant is issued for the accused's arrest.", "The inquiry was adjourned to await the accused's appearance.", "English threshold: the justice is satisfied it is no longer in the interests of justice to await appearance. French threshold: the justice considers continuation to be in the interests of justice. These formulations are escalated; no harmonized threshold is asserted.", "English specifies an inquiry into an offence with which the accused is charged; French does not state this qualifier. The bilingual trigger scope is unresolved."],
+    actor := "the justice", statement := "If a warrant is issued for the accused's arrest, the justice may adjourn the inquiry to await the accused's appearance.",
+    conditions := ["An accused absconds during a preliminary inquiry.", "A warrant is issued for the accused's arrest.", "English additionally specifies an inquiry into an offence with which the accused is charged; French does not state this qualifier."],
     overrides := [],
-    quote := "if a warrant is issued for the arrest of the accused, may adjourn the inquiry to await his appearance, but where the inquiry is adjourned pursuant to subparagraph (b)(ii), the justice may continue it at any time pursuant to subparagraph (b)(i) if he is satisfied that it would no longer be in the interests of justice to await the appearance of the accused",
+    quote := "if a warrant is issued for the arrest of the accused, may adjourn the inquiry to await his appearance",
     amounts := [], formula := none,
     defLinks := ["CC-2-JUSTICE"] }
 
@@ -433,8 +433,28 @@ def rule_CC_544_1_B_I_DUTY : Rule :=
     amounts := [], formula := none,
     defLinks := ["CC-2-JUSTICE"] }
 
+def rule_CC_540_5_EXEMPT : Rule :=
+  { id := "CC-540-5-EXEMPT", provision := "540(5)",
+    sectionLabel := "540", kind := .exemption,
+    actor := "the justice and witnesses", statement := "Evidence taken down by a stenographer appointed by the justice or pursuant to law need not be read to or signed by the witnesses.",
+    conditions := ["The evidence was taken down by a stenographer appointed by the justice or pursuant to law."],
+    overrides := [],
+    quote := "it need not be read to or signed by the witnesses",
+    amounts := [], formula := none,
+    defLinks := ["CC-2-JUSTICE"] }
+
+def rule_CC_544_1_B_II_RESUME : Rule :=
+  { id := "CC-544-1-B-II-RESUME", provision := "544(1)(b)(ii)",
+    sectionLabel := "544", kind := .power,
+    actor := "the justice", statement := "After an adjournment under subparagraph (b)(ii), the justice may continue the inquiry under subparagraph (b)(i) at any time if satisfied it is no longer in the interests of justice to await the accused's appearance. French instead refers to continuation when it is in the interests of justice; the thresholds remain unresolved.",
+    conditions := ["The inquiry was adjourned pursuant to subparagraph (b)(ii).", "The English and French interests-of-justice formulations are preserved without a harmonized threshold."],
+    overrides := [],
+    quote := "the justice may continue it at any time pursuant to subparagraph (b)(i) if he is satisfied that it would no longer be in the interests of justice to await the appearance of the accused",
+    amounts := [], formula := none,
+    defLinks := ["CC-2-JUSTICE"] }
+
 def sectionLabels : List String := ["540", "541", "542", "543", "544", "545", "546", "547", "547.1"]
-def rules : List Rule := [rule_CC_540_1_A, rule_CC_540_1_B, rule_CC_540_2_A, rule_CC_540_2_B, rule_CC_540_2_C, rule_CC_540_3, rule_CC_540_4, rule_CC_540_5, rule_CC_540_6, rule_CC_540_7, rule_CC_540_8, rule_CC_540_9, rule_CC_541_1, rule_CC_541_2, rule_CC_541_3, rule_CC_541_4, rule_CC_541_5, rule_CC_542_1, rule_CC_542_2, rule_CC_543_1_ORDER, rule_CC_543_1_WARRANT, rule_CC_543_2_DUTY, rule_CC_543_2_EVIDENCE, rule_CC_543_2_RELEASE, rule_CC_544_1_A, rule_CC_544_1_B_I, rule_CC_544_1_B_II, rule_CC_544_2, rule_CC_544_3, rule_CC_544_4, rule_CC_544_5, rule_CC_545_1, rule_CC_545_2, rule_CC_545_3, rule_CC_546_A, rule_CC_546_B, rule_CC_546_C, rule_CC_547, rule_CC_547_1_A, rule_CC_547_1_B, rule_CC_543_1_CONTINUE, rule_CC_544_1_B_I_DUTY]
+def rules : List Rule := [rule_CC_540_1_A, rule_CC_540_1_B, rule_CC_540_2_A, rule_CC_540_2_B, rule_CC_540_2_C, rule_CC_540_3, rule_CC_540_4, rule_CC_540_5, rule_CC_540_6, rule_CC_540_7, rule_CC_540_8, rule_CC_540_9, rule_CC_541_1, rule_CC_541_2, rule_CC_541_3, rule_CC_541_4, rule_CC_541_5, rule_CC_542_1, rule_CC_542_2, rule_CC_543_1_ORDER, rule_CC_543_1_WARRANT, rule_CC_543_2_DUTY, rule_CC_543_2_EVIDENCE, rule_CC_543_2_RELEASE, rule_CC_544_1_A, rule_CC_544_1_B_I, rule_CC_544_1_B_II, rule_CC_544_2, rule_CC_544_3, rule_CC_544_4, rule_CC_544_5, rule_CC_545_1, rule_CC_545_2, rule_CC_545_3, rule_CC_546_A, rule_CC_546_B, rule_CC_546_C, rule_CC_547, rule_CC_547_1_A, rule_CC_547_1_B, rule_CC_543_1_CONTINUE, rule_CC_544_1_B_I_DUTY, rule_CC_540_5_EXEMPT, rule_CC_544_1_B_II_RESUME]
 
 theorem ids_unique : idsUnique rules = true := by decide
 theorem sections_exist : sectionsExist sectionLabels rules = true := by decide
