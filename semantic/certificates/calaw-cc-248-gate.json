@@ -84,7 +84,7 @@
   "freshness_inputs": {
     "source_sha256": "07184e76a8e7ef6621f3c9ac866287a7d6dd32140f68a2e225c58a60f2000fbb",
     "interpretation_sha256": "b2da8756229b3d1b74b1cf3855f9f81f36bb316d2586e4580eddc87cb23fd9e3",
-    "declaration_fingerprint": "1335b600bcdcabec9206b47987cfc32315dc8d36f75d211dda6fa4943fad3bb0",
+    "declaration_fingerprint": "be82c5e6392592adfc5ab9f4848fb8055df7068e9db60095802a6d4fa6823e29",
     "toolchain": "leanprover/lean4:v4.23.0",
     "binding_sha256": "23ed91941c2a66476a5a961e6833b82932a213d5c923ab7988cf6a2a33d184b1"
   },
@@ -151,5 +151,5 @@
     "dependencies": [],
     "expected_scope": "Criminal Code 248 (CC-248). Typed condition before overrides. Test: intendsToEndangerSafetyOfAnyPerson&placesOrDoesAnythingToTransportationProperty&transportationActLikelyToCauseDeathOrBodilyHarm."
   },
-  "envelope_id": "e5b741beab07c003f8ac6d5ec7f2e948a7385320a713573275472096c180d7e6"
+  "envelope_id": "0f7804b069cee331b5691c0c55aa6e519f796451df3467ac3a2edc716ca44334"
 }

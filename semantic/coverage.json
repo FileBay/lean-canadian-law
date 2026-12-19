@@ -2,7 +2,7 @@
   "schema": "calaw-semantic-coverage/2",
   "snapshot": "855cdfc65207a6906c414e09a77d7f93267c5356",
   "totals": {
-    "encoded": 9649,
+    "encoded": 9737,
     "verified": 2850,
     "bindings": 2852
   },
@@ -30,7 +30,7 @@
       "verified": 0
     },
     "Criminal Code (C-46)": {
-      "encoded": 3343,
+      "encoded": 3431,
       "verified": 2683
     },
     "Employment Insurance Act (E-5.6)": {
@@ -496,7 +496,7 @@
     {
       "act": "Criminal Code (C-46)",
       "block": "cc-nunavut-court-of-justice",
-      "encoded": 36,
+      "encoded": 37,
       "verified": 0
     },
     {
@@ -539,6 +539,12 @@
       "act": "Criminal Code (C-46)",
       "block": "cc-preliminary-inquiry-jurisdiction",
       "encoded": 25,
+      "verified": 0
+    },
+    {
+      "act": "Criminal Code (C-46)",
+      "block": "cc-preliminary-inquiry-preparation",
+      "encoded": 26,
       "verified": 0
     },
     {
@@ -723,6 +729,12 @@
     },
     {
       "act": "Criminal Code (C-46)",
+      "block": "cc-summary-peace-bond-personal-injury",
+      "encoded": 49,
+      "verified": 0
+    },
+    {
+      "act": "Criminal Code (C-46)",
       "block": "cc-summary-recognizance-administration",
       "encoded": 46,
       "verified": 0
@@ -738,6 +750,12 @@
       "block": "cc-theft-robbery",
       "encoded": 43,
       "verified": 43
+    },
+    {
+      "act": "Criminal Code (C-46)",
+      "block": "cc-trial-re-election-consequences",
+      "encoded": 12,
+      "verified": 0
     },
     {
       "act": "Criminal Code (C-46)",

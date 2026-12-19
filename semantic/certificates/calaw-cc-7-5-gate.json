@@ -84,7 +84,7 @@
   "freshness_inputs": {
     "source_sha256": "8ecbd6438ba07fe4b6fbc1882cab691caa4c156738f851e52724b1b06c8cc837",
     "interpretation_sha256": "3c7bade3484f0a8f6d77078eeee48db25a85636919627075854cd54ba902c1e5",
-    "declaration_fingerprint": "1335b600bcdcabec9206b47987cfc32315dc8d36f75d211dda6fa4943fad3bb0",
+    "declaration_fingerprint": "be82c5e6392592adfc5ab9f4848fb8055df7068e9db60095802a6d4fa6823e29",
     "toolchain": "leanprover/lean4:v4.23.0",
     "binding_sha256": "d783d2de8d0ad62aa0095e736111111db4cf9a63e020112514d859cd95bef0e9"
   },
@@ -148,5 +148,5 @@
     "dependencies": [],
     "expected_scope": "Criminal Code s. 7(5) (CC-7-5). Declared-finding interpretation of the permission before overrides. Test: allegedSection7Offence & (presentInCanada | !presentInCanada)."
   },
-  "envelope_id": "6484205368884a7771b17a76e08795ad428f43fee02279ba8be0a47660dcaa44"
+  "envelope_id": "9c6c078b338e6e9012d2fd6b7bbde8b461d323a8b244db25e802e4b40052d509"
 }

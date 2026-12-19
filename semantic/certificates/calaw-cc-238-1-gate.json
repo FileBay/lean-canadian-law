@@ -84,7 +84,7 @@
   "freshness_inputs": {
     "source_sha256": "b87ee83cf0a4e1f19fc7231b9b2dc3b43c813a2655acb2c5b0247c6231932e62",
     "interpretation_sha256": "43508389abfd498ba0aab8aec22acc21089c264dfe93f6275005088cf7dbbd61",
-    "declaration_fingerprint": "1335b600bcdcabec9206b47987cfc32315dc8d36f75d211dda6fa4943fad3bb0",
+    "declaration_fingerprint": "be82c5e6392592adfc5ab9f4848fb8055df7068e9db60095802a6d4fa6823e29",
     "toolchain": "leanprover/lean4:v4.23.0",
     "binding_sha256": "5a46e8c01dc937fbb0a3791715775318f0554a987fa6f7cc5d9bc0d27b314c40"
   },
@@ -148,5 +148,5 @@
     "dependencies": [],
     "expected_scope": "Criminal Code 238(1) (CC-238-1). Typed condition before overrides. Test: causesDeathInActOfBirthOfChildNotYetHumanBeing&mannerWouldBeMurderIfChildWereHumanBeing."
   },
-  "envelope_id": "48b5c09e3d7edadccbafdcae228d444be93352c16dee725f663487304d8bb523"
+  "envelope_id": "55753aa7e08a23f309929d0ef01b14dd0aba6160f83e655c3aadeffbc6bd90d4"
 }

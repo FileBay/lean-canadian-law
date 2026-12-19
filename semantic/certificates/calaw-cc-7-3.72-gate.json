@@ -84,7 +84,7 @@
   "freshness_inputs": {
     "source_sha256": "619c8310d1c0b3a76f748cec9ea9d377aabd87be4a1a7f12f79ee48312a0f2e9",
     "interpretation_sha256": "13256e2585d2f63327617b8396ee42bf5f7701cf9d05a2f30a7bb709b5cf6dfb",
-    "declaration_fingerprint": "1335b600bcdcabec9206b47987cfc32315dc8d36f75d211dda6fa4943fad3bb0",
+    "declaration_fingerprint": "be82c5e6392592adfc5ab9f4848fb8055df7068e9db60095802a6d4fa6823e29",
     "toolchain": "leanprover/lean4:v4.23.0",
     "binding_sha256": "318c1e2b7197cf23a59c387a7946e989384c989c3930f0163ef5f9e714fbc004"
   },
@@ -157,5 +157,5 @@
     "dependencies": [],
     "expected_scope": "Criminal Code s. 7(3.72) (CC-7-3.72). Declared-finding interpretation of the definition before overrides. Test: foreignExplosiveDeviceConduct & (canadianShip | canadianOrGovernmentAircraft | citizen | statelessResident | laterPresent | canadianVictim | compelGovernment | canadianFacilityAbroad)."
   },
-  "envelope_id": "1895b2ee9cfd045b27f39e61f5cb48bb33687495dbdfedfc20efc4b04eea3f6e"
+  "envelope_id": "7affcfdde0163ed4e1b794c4f1afc6d116aa02c2c80afb921ff1c2bb21c80166"
 }
