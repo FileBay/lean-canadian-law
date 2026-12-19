@@ -6173,6 +6173,24 @@
           ],
           "statementHash": "stmt-1ef89170",
           "clearsJudgementQueue": false
+        },
+        {
+          "layer": "second-reading",
+          "who": "Independent blind reviewer, OpenAI Codex GPT-6 Luna",
+          "date": "2026-12-19",
+          "sourceVersion": "Criminal Code C-46 point-in-time 2026-07-18; Justice Canada laws-lois-xml commit 855cdfc65207a6906c414e09a77d7f93267c5356; EN/FR",
+          "scope": "16 rules × 8 fields, ss. 672.86–672.89, bilingual operative text",
+          "found": "120 fields ok; 8 contestable (statements and conditions in CC-672.86-1, CC-672.86-2.1, CC-672.88-1-DUTIES and CC-672.89-1-DUTIES); no wrong or missing fields. These bilingual questions were flagged but marked pass in the earlier same-family run; adjudication is recommended for case-dependent reliance.",
+          "artifact": "verifications/cc-mental-disorder-interprovincial-transfers/openai-codex-gpt-6-luna-2026-12-19.md",
+          "artifactSha256": "529d769212e6d4d2ce2aef2659093d775ad8568a413d7bfeb23e9a8af372a45b",
+          "notChecked": [
+            "Case law",
+            "guidance divergence",
+            "provisions outside the closure",
+            "versions after the pinned date"
+          ],
+          "statementHash": "stmt-1ef89170",
+          "clearsJudgementQueue": false
         }
       ],
       "dependsOn": [
