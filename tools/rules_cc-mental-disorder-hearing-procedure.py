@@ -69,7 +69,7 @@ rule("(1)", "applicationGate", FORUM,
      definitions=(COURT, BOARD, DISPOSITION, ACCUSED))
 rule("(2)", "permission", FORUM,
      "The hearing may be conducted as informally as appropriate in the circumstances. French describes informality as far as possible in the circumstances. Reserve outcomes turning on the wording difference.",
-     "The manner of conducting the hearing is appropriate in the circumstances.", definitions=(COURT, BOARD))
+     "The English text permits the degree of informality appropriate in the circumstances. The French text permits a hearing as informal as possible having regard to the circumstances. Reserve outcomes turning on this difference.", definitions=(COURT, BOARD))
 rule("(3)", "duty", FORUM,
      "On application, designate as parties the Attorney General of the province where the disposition is to be made and, for an accused transferred from another province, that sending province's Attorney General. French specifies the province of the hearing and states that the Attorneys General apply. Preserve both formulations and the section 672.1 substitution.",
      "An application is made; the French specifies application by the relevant Attorneys General.",
@@ -83,7 +83,7 @@ rule("(5)", "duty", "the person giving hearing notice",
      "Give hearing notice to the parties, the Attorney General of the province where the disposition is to be made, and in an interprovincial transfer the sending province's Attorney General, using the prescribed or forum-rule time and manner. French names the hearing province. Preserve the section 672.1 substitution and reserve differing province outcomes.",
      "A hearing within the scope of subsection (1) is to take place.",
      "Notice uses the prescribed time and manner or the time and manner fixed in the court or Review Board rules.",
-     definitions=(PARTY, AG, AG_REFERENCE, COURT, BOARD, PRESCRIBED, DISPOSITION))
+     definitions=(PARTY, AG, AG_REFERENCE, COURT, BOARD, PRESCRIBED, DISPOSITION, ACCUSED))
 rule("(5.1)", "duty", "the person giving victim notice",
      "Give the requesting victim notice of the hearing and the relevant provisions of the Act in the time and manner set by the forum's rules. French refers to provisions relevant to victims. Reserve any divergence over which provisions are relevant.",
      "The victim requests notice.", definitions=(VICTIM, COURT, BOARD))
@@ -158,8 +158,8 @@ rule("(13.02)", "applicationGate", FORUM,
      "The forum is satisfied that audio allows effective proceedings even though it cannot see the accused.",
      definitions=(COURT, BOARD, ACCUSED))
 rule("(13.03)", "duty", FORUM,
-     "When deciding whether to order remote appearance under subsection (13.01), consider the accused's right to disposition review; location and personal circumstances including potentially adverse mental effects; the suitability of technology and participation locations; private communication with counsel if represented or access to legal advice during the hearing; subject matter and expected complexity; and any other factor the forum considers relevant.",
-     "The court or Review Board is deciding whether to make a subsection (13.01) order.", definitions=(COURT, BOARD, ACCUSED, DISPOSITION, COUNSEL))
+     "When deciding whether to order remote appearance under subsection (13.01), consider the accused's right to disposition review; location and personal circumstances including potentially adverse mental effects; the suitability of the available technology and of the parties' participation locations; private communication with counsel if represented or access to legal advice during the hearing; subject matter and expected complexity; and any other factor the forum considers relevant.",
+     "The court or Review Board is deciding whether to make a subsection (13.01) order.", definitions=(COURT, BOARD, ACCUSED, DISPOSITION, COUNSEL, PARTY))
 rule("(13.04)", "duty", FORUM,
      "Give written reasons when deciding to make the subsection (13.01) order.",
      "The court or Review Board decides to make the order.", definitions=(COURT, BOARD))

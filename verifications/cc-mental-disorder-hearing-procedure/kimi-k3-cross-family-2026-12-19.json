@@ -65,10 +65,10 @@
       "findings": 0
     }
   },
-  "currentRuleExportSha256": "f75d3146eb6add79c710163d7abd0380f6e140ba4f5ba0e588a7a63a70440277",
-  "disposition": "All eight changed definition-link fields passed on the current export. All other rule fields match the whole-export review version. No sustained rule findings remain from these two reads.",
+  "disposition": "All eight changed definition-link fields passed on the reviewed corrective export. All other fields of that export matched the whole-export review version. No sustained rule findings remained from these two reads. Later rule changes require their own review.",
   "notChecked": [
     "Case law, guidance divergence, reserved bilingual outcomes, external provincial authorization and legal aid, and legal versions outside the source pin."
   ],
-  "stewardReview": "https://github.com/richardsondx/lean-canadian-law/pull/1758#issuecomment-7874305446"
+  "stewardReview": "https://github.com/richardsondx/lean-canadian-law/pull/1758#issuecomment-7874305446",
+  "lastRuleExportReviewedSha256": "f75d3146eb6add79c710163d7abd0380f6e140ba4f5ba0e588a7a63a70440277"
 }

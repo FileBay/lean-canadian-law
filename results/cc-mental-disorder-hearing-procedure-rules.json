@@ -29,7 +29,7 @@
     "statement": "The hearing may be conducted as informally as appropriate in the circumstances. French describes informality as far as possible in the circumstances. Reserve outcomes turning on the wording difference.",
     "quote": "The hearing may be conducted in as informal a manner as is appropriate in",
     "conditions": [
-      "The manner of conducting the hearing is appropriate in the circumstances."
+      "The English text permits the degree of informality appropriate in the circumstances. The French text permits a hearing as informal as possible having regard to the circumstances. Reserve outcomes turning on this difference."
     ],
     "overrides": [],
     "defLinks": [
@@ -105,7 +105,8 @@
       "CC-672.1-COURT",
       "CC-672.1-REVIEW-BOARD",
       "CC-672.1-PRESCRIBED",
-      "CC-672.1-DISPOSITION"
+      "CC-672.1-DISPOSITION",
+      "CC-672.1-ACCUSED"
     ],
     "amounts": [],
     "formula": null
@@ -568,7 +569,7 @@
     "section": "672.5",
     "kind": "duty",
     "actor": "the court or Review Board",
-    "statement": "When deciding whether to order remote appearance under subsection (13.01), consider the accused's right to disposition review; location and personal circumstances including potentially adverse mental effects; the suitability of technology and participation locations; private communication with counsel if represented or access to legal advice during the hearing; subject matter and expected complexity; and any other factor the forum considers relevant.",
+    "statement": "When deciding whether to order remote appearance under subsection (13.01), consider the accused's right to disposition review; location and personal circumstances including potentially adverse mental effects; the suitability of the available technology and of the parties' participation locations; private communication with counsel if represented or access to legal advice during the hearing; subject matter and expected complexity; and any other factor the forum considers relevant.",
     "quote": "When deciding whether to make an order under subsection (13.01), the court or Review",
     "conditions": [
       "The court or Review Board is deciding whether to make a subsection (13.01) order."
@@ -579,7 +580,8 @@
       "CC-672.1-REVIEW-BOARD",
       "CC-672.1-ACCUSED",
       "CC-672.1-DISPOSITION",
-      "CC-2-COUNSEL"
+      "CC-2-COUNSEL",
+      "CC-672.1-PARTY"
     ],
     "amounts": [],
     "formula": null
