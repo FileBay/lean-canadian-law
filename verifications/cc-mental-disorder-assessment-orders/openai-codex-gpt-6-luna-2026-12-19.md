@@ -7,6 +7,7 @@
 - **Statement hash:** `stmt-1ef89170` (the value recorded in `docs/rules-blocks.json`)
 - **Source version:** Justice Canada laws-lois-xml commit `855cdfc65207a6906c414e09a77d7f93267c5356`. C-46 English consolidation 2026-07-21, SHA-256 `acfbc183b0281f0e2817193a002a4a1893bb15abf8ebef5e761d3657b794e518`; French consolidation 2026-07-21, SHA-256 `b55a7f16c667b5fbe3c6ba37d79570391e8e50f2bdde1f5c5dcf66c91831a679`. The recorded target point-in-time is 2026-07-18.
 - **Scope:** 41 rules × 8 fields (328 field verdicts), bilingual operative C-46 Body ss. 672.11–672.191, including ss. 672.121 and 672.191.
+- **Corporate / securities intersection:** None with the CBCA or provincial Securities Acts.
 
 ## Mechanical layers
 
