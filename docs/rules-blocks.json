@@ -5910,6 +5910,24 @@
           ],
           "statementHash": "stmt-1ef89170",
           "clearsJudgementQueue": false
+        },
+        {
+          "layer": "cross-family-judge",
+          "who": "Independent bilingual cross-family judge (Layer 4), Google Gemini (Gemini 4 Hydrogen High runner + Gemini Pro Orchestrator Neon isolated statutory advisor), blind to drafter and prior second-reading reasoning",
+          "date": "2026-12-19",
+          "sourceVersion": "Justice Canada laws-lois-xml commit 855cdfc65207a6906c414e09a77d7f93267c5356; C-46 EN/FR point-in-time 2026-07-18, XML current-date 2026-07-21",
+          "scope": "14 of 14 rules and 112 of 112 fields (kind, actor, statement, conditions, amounts, formula, overrides, defLinks), active bilingual C-46 ss. 672.2 and 672.21, point-in-time 2026-07-18, with verbatim XML anchor verification and Layer 0-2 checks",
+          "found": "2 of 14 rules ok on all 8 fields (87 ok, 12 wrong, 4 missing, 9 contestable across 112 fields; 6 gap calls; 3 Layer 6 escalations; 0 anchor failures). Wrong (12): CC-672.21-1.{statement,conditions} (drops 'the course', omits FR 'dans le cadre'/'prepose' in conditions, embeds Pattern 95 editorial reservation in conditions[2]); CC-672.21-2.conditions (broken disjunction in conditions[0]); CC-672.21-3.conditions (conditions[1] omits paras. (c)-(g) non-purpose predicates); CC-672.21-3-c.{conditions,defLinks} (drops 'for review' and 'finding that an accused is a high-risk accused'; surplus contrary-intention CC-672.1-COURT per FR 'a la cour'/s. 672.84 and missing CC-672.1-REVIEW-BOARD); CC-672.21-3-d.{statement,conditions} (mutates s. 2 'newly-born child' < 1 yr to 'newborn child' without gap call; conditions[2] drops 'was disturbed' and 'commission of'); CC-672.21-3-e.conditions (drops s. 16(1) exemption standard behind shorthand and compresses 'commission of'); CC-672.21-3-f.conditions (narrows 'in any proceeding' to 'in the proceeding'); CC-672.21-3-g.{statement,conditions} (drops 'any'/'quelques procedures que ce soit' and narrows 'an accused'/'une personne accusee' to 'The accused'). Missing (4): CC-2-PERSON on CC-672.2-1, CC-672.21-1, CC-672.21-2; CC-672.1-ASSESSMENT on CC-672.2-2. Contestable (9): kind x8 on CC-672.21-3 and (a)-(g) (permission vs exemption); CC-672.21-3-f.statement ('in a proceeding'). Bilingual pass (14/14): 8 agree, 4 diverge-shared-meaning, 2 diverge-escalate. Disagrees with Steward final pass on 25 fields across 12 rules. No rules were modified.",
+          "artifact": "verifications/cc-mental-disorder-report-privilege/google-gemini-4-hydrogen-high-2026-12-19.json",
+          "artifactSha256": "0b09b348053e16f0936f9ea9a5f94dff8768251aac34fd2641208123a2ae9478",
+          "notChecked": [
+            "case law",
+            "guidance divergence",
+            "provisions outside the closure",
+            "versions after the pinned date"
+          ],
+          "statementHash": "stmt-a3196a3b",
+          "clearsJudgementQueue": true
         }
       ],
       "dependsOn": [
