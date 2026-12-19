@@ -146,7 +146,7 @@ def rule_CC_810_02_6_c : Rule :=
     kind := .power,
     actor := "the provincial court judge",
     statement := "The judge may require the defendant to deposit in the specified manner any passport or other travel document in the defendant’s possession or control. The English reads whether or not it is in the defendant’s name or another specified person’s name. The French describes a document issued in the defendant’s name or the name of another person identified in the recognizance. The application to documents in the name of an unnamed third person is reserved.",
-    conditions := ["The judge is deciding what conditions to include in a recognizance under section 810.02.", "The proposed condition is reasonable and the judge considers it desirable to secure the defendant’s good conduct."],
+    conditions := ["The judge is deciding what conditions to include in a recognizance under section 810.02.", "The proposed condition is reasonable and the judge considers it desirable to secure the defendant’s good conduct.", "The passport or other travel document is in the defendant’s possession or control."],
     amounts := [],
     overrides := [],
     quote := "whether or not such passport or document is in their name or in the name of any other specified person",
@@ -306,6 +306,7 @@ theorem golden_extension_needs_prior : "The same judge is also satisfied that th
 theorem golden_non_entry_gate : "The defendant fails or refuses to enter into the ordered recognizance." ∈ rule_CC_810_02_5.conditions := by decide
 theorem golden_non_entry_external_route : "External YCJA subsection 14(2): this Code committal route applies where the statutory young-person sanctions route does not govern the defendant." ∈ rule_CC_810_02_5.conditions := by decide
 theorem golden_passport_scope : "The judge is deciding what conditions to include in a recognizance under section 810.02." ∈ rule_CC_810_02_6_c.conditions := by decide
+theorem golden_passport_possession_or_control : "The passport or other travel document is in the defendant’s possession or control." ∈ rule_CC_810_02_6_c.conditions := by decide
 theorem golden_geographic_standard : "The proposed condition is reasonable and the judge considers it desirable to secure the defendant’s good conduct." ∈ rule_CC_810_02_6_f.conditions := by decide
 theorem golden_weapons_positive_decision : "The judge finds the listed possession prohibition desirable for the safety of the defendant or another person." ∈ rule_CC_810_02_7_ADD.conditions := by decide
 theorem golden_things_disposition_gate : "The judge adds a condition described in subsection 810.02(7) to the recognizance." ∈ rule_CC_810_02_8_THINGS.conditions := by decide

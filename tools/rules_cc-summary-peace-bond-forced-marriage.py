@@ -71,6 +71,7 @@ FEAR = "The hearing judge is satisfied by the evidence adduced that the informan
 PRIOR = "The same judge is also satisfied that the defendant was previously convicted of an offence under paragraph 273.3(1)(d) or section 293.1 or 293.2."
 FRAMING = "The judge is deciding what conditions to include in a recognizance under section 810.02."
 STANDARD = "The proposed condition is reasonable and the judge considers it desirable to secure the defendant’s good conduct."
+TRAVEL_DOCUMENT_CONTROL = "The passport or other travel document is in the defendant’s possession or control."
 NON_ENTRY = "The defendant fails or refuses to enter into the ordered recognizance."
 NON_ENTRY_ROUTE = (
     "External YCJA subsection 14(2): this Code committal route applies where the statutory young-person sanctions "
@@ -96,9 +97,9 @@ def exception(target, words, note=""):
     return {"kind": "exception", "target": target, "words": words, "note": note}
 
 
-def optional(paragraph, action, quote, *, limb=None, definitions=(JUDGE, ORDER), overrides=()):
+def optional(paragraph, action, quote, *, limb=None, conditions=(), definitions=(JUDGE, ORDER), overrides=()):
     return rule(f"810.02(6)({paragraph})", "power", BENCH, action, quote, limb=limb,
-                conditions=(FRAMING, STANDARD), definitions=definitions, overrides=overrides)
+                conditions=(FRAMING, STANDARD, *conditions), definitions=definitions, overrides=overrides)
 
 
 DATA = [
@@ -171,7 +172,7 @@ DATA = [
              "defendant’s name or the name of another person identified in the recognizance. The application to "
              "documents in the name of an unnamed third person is reserved.",
              "whether or not such passport or document is in their name or in the name of any other specified person",
-             definitions=(JUDGE, ORDER, PERSON)),
+             conditions=(TRAVEL_DOCUMENT_CONTROL,), definitions=(JUDGE, ORDER, PERSON)),
     optional("d", "The judge may prohibit the defendant from communicating directly or indirectly with a person "
              "specified in the recognizance, subject to any specified conditions the judge considers necessary.",
              "prohibit the defendant from communicating, directly or indirectly, with any specified person",
@@ -252,6 +253,7 @@ GOLDEN_CONDITIONS = (
     ("non_entry_gate", "CC-810.02-5", NON_ENTRY),
     ("non_entry_external_route", "CC-810.02-5", NON_ENTRY_ROUTE),
     ("passport_scope", "CC-810.02-6-c", FRAMING),
+    ("passport_possession_or_control", "CC-810.02-6-c", TRAVEL_DOCUMENT_CONTROL),
     ("geographic_standard", "CC-810.02-6-f", STANDARD),
     ("weapons_positive_decision", "CC-810.02-7-ADD", FIREARM_FINDING),
     ("things_disposition_gate", "CC-810.02-8-THINGS", FIREARM_CONDITION),
