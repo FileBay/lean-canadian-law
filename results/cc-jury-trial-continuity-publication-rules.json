@@ -48,7 +48,7 @@
         "kind": "exception",
         "target": "645(2)",
         "words": "no formal adjournment of trial or entry thereof is required",
-        "note": "",
+        "note": "Only formal adjournment and its entry are dispensed with for subsection 645(2).",
         "targetEncoded": true
       }
     ],
@@ -66,7 +66,7 @@
     "statement": "In deciding whether to adjourn, the judge must consider the interests of justice. This includes the interests of any victim of the offence where related information is readily available. The provision also applies to matters or proceedings ongoing on its July 18, 2026 commencement day under S.C. 2026, c. 19, s. 108.",
     "conditions": [
       "The judge is deciding whether to adjourn the trial.",
-      "Consider victim interests if the related information is readily available."
+      "Consider victim interests if information about them is readily available to the judge (French: à sa disposition)."
     ],
     "overrides": [],
     "quote": "the judge shall consider the interests of justice",
@@ -97,7 +97,7 @@
     "provision": "645(4)",
     "section": "645",
     "kind": "definition",
-    "actor": "court",
+    "actor": "the Act",
     "statement": "A reserved decision under subsection 645(4) is deemed, when given, to have been given at trial.",
     "conditions": [
       "The reserved decision is given."
@@ -289,9 +289,9 @@
     "section": "648",
     "kind": "prohibition",
     "actor": "publisher, broadcaster or transmitter",
-    "statement": "After the judge permits jurors to separate under subsection 647(1), information on a part of the trial in the jury’s absence cannot be published, broadcast or otherwise transmitted before the jury retires to consider its verdict. Under La Presse, 2023 SCC 22, the automatic prohibition also applies before empanelment to matters heard under subsection 645(5).",
+    "statement": "After the judge permits jurors to separate under subsection 647(1), information on a part of the trial in the jury’s absence cannot be published, broadcast or otherwise transmitted before the jury retires to consider its verdict. Under La Presse, 2023 SCC 22, the automatic prohibition also applies before empanelment to matters heard under subsection 645(5). The retirement endpoint is statutory. The effect of dismissal without deliberations is reserved.",
     "conditions": [
-      "The information concerns a trial portion in the jury’s absence and the jury has not retired to consider its verdict.",
+      "The information concerns a trial portion in the jury’s absence and the jury has not retired to consider its verdict. The effect of dismissal without deliberations is reserved.",
       "Permission to separate has been given under subsection 647(1), or before empanelment the judge actually dealt with the matter under jurisdiction traceable to subsection 645(5)."
     ],
     "overrides": [],
@@ -306,9 +306,10 @@
     "section": "648",
     "kind": "penalty",
     "actor": "person",
-    "statement": "Failure to comply with subsection 648(1) is an offence punishable on summary conviction.",
+    "statement": "Failure to comply with subsection 648(1) is an offence punishable on summary conviction. La Presse, 2023 SCC 22, para. 66, identifies a true-crime presumption of intentional or reckless action with knowledge of the facts constituting the offence.",
     "conditions": [
-      "The person fails to comply with subsection 648(1)."
+      "The person fails to comply with subsection 648(1).",
+      "The presumed fault is intentional or reckless action with knowledge of the facts constituting the offence (La Presse, para. 66)."
     ],
     "overrides": [],
     "quote": "is guilty of an offence punishable on summary conviction",
@@ -324,10 +325,10 @@
     "section": "649",
     "kind": "penalty",
     "actor": "juror or person providing support to a juror with a physical disability",
-    "statement": "Disclosure of information relating to jury proceedings outside the courtroom, if not subsequently disclosed in open court, is an offence punishable on summary conviction for a juror or a person providing technical, personal, interpretative or other support to a juror with a physical disability. The French expression refers to deliberations. Application beyond the shared scope is reserved, and subsection 649(2) provides exceptions.",
+    "statement": "Disclosure of information relating to jury proceedings while the jury was absent from the courtroom, if not subsequently disclosed in open court, is an offence punishable on summary conviction for a juror or a person providing technical, personal, interpretative or other support to a juror with a physical disability. The French expression refers to deliberations. Application beyond the shared scope is reserved, and subsection 649(2) provides exceptions.",
     "conditions": [
       "The discloser is a juror or a person providing the specified support to a juror with a physical disability.",
-      "The disclosed information concerns jury proceedings outside the courtroom and was not subsequently disclosed in open court. The French text refers to jury deliberations.",
+      "The disclosed information concerns jury proceedings while the jury was absent from the courtroom and was not subsequently disclosed in open court. The French text refers to jury deliberations.",
       "No subsection 649(2) exception applies."
     ],
     "overrides": [],
@@ -342,7 +343,7 @@
     "id": "CC-649-2-a",
     "provision": "649(2)(a)",
     "section": "649",
-    "kind": "saving",
+    "kind": "exemption",
     "actor": "juror or support provider",
     "statement": "Subsection 649(1) does not apply to disclosure for investigation of an alleged subsection 139(2) offence in relation to a juror.",
     "conditions": [
@@ -366,7 +367,7 @@
     "id": "CC-649-2-b",
     "provision": "649(2)(b)",
     "section": "649",
-    "kind": "saving",
+    "kind": "exemption",
     "actor": "juror or support provider",
     "statement": "Subsection 649(1) does not apply to disclosure for giving evidence in criminal proceedings concerning such a subsection 139(2) offence.",
     "conditions": [
@@ -390,12 +391,12 @@
     "id": "CC-649-2-c",
     "provision": "649(2)(c)",
     "section": "649",
-    "kind": "saving",
+    "kind": "exemption",
     "actor": "juror or support provider",
     "statement": "Subsection 649(1) does not apply to disclosure for medical or psychiatric treatment, therapy or counselling a person within subsection 649(1) receives from a health care professional after completion of trial for health issues arising out of or related to the person’s jury service or provision of juror support at trial.",
     "conditions": [
-      "The trial has finished.",
-      "The disclosure concerns the specified treatment, therapy or counselling from a health care professional for the specified service-related health issues.",
+      "The qualifying care is received after completion of the trial.",
+      "The disclosure is for the purposes of the specified treatment, therapy or counselling from a health care professional for the specified service-related health issues.",
       "The provider is entitled under provincial law to provide the service as required by subsection 649(3)."
     ],
     "overrides": [
@@ -424,7 +425,15 @@
     "conditions": [
       "Paragraph 649(2)(c) is invoked."
     ],
-    "overrides": [],
+    "overrides": [
+      {
+        "kind": "exception",
+        "target": "649(2)(c)",
+        "words": "For the purpose of paragraph (2)‍(c)",
+        "note": "The provincial entitlement requirement limits the health-care exception.",
+        "targetEncoded": true
+      }
+    ],
     "quote": "must be entitled to do so under the laws of a province",
     "defLinks": [],
     "amounts": [],
