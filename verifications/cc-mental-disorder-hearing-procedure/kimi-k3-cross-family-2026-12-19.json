@@ -65,10 +65,40 @@
       "findings": 0
     }
   },
-  "disposition": "All eight changed definition-link fields passed on the reviewed corrective export. All other fields of that export matched the whole-export review version. No sustained rule findings remained from these two reads. Later rule changes require their own review.",
+  "disposition": "The historical whole-export review had no sustained rule findings. The first targeted review passed all eight counsel links on its corrected export. The final exact review passed the four fields changed afterward, plus seven context fields, with no findings. All other rule fields match the preceding reviewed export.",
   "notChecked": [
     "Case law, guidance divergence, reserved bilingual outcomes, external provincial authorization and legal aid, and legal versions outside the source pin."
   ],
   "stewardReview": "https://github.com/richardsondx/lean-canadian-law/pull/1758#issuecomment-7874305446",
-  "lastRuleExportReviewedSha256": "f75d3146eb6add79c710163d7abd0380f6e140ba4f5ba0e588a7a63a70440277"
+  "finalExactExportReview": {
+    "reviewedCommit": "f59264ca4e45fd2fd9114f6405761e986a52fd2d",
+    "reviewedRuleExportSha256": "290e079cb2e30e3886d8539d7f7ee3efe2d5c6be421e58ec1abf349b1863bf9d",
+    "inputPacketSha256": "859d8bd4302b214a62403760f20d0c039502a80db819d236f8c33f17675eeee6",
+    "providerResponseEnvelopeSha256": "220109e571e3b5d8cd8b4bbedea1bab7325c8bc54f2bda988eb3d62451d58986",
+    "providerVisibleResponseSha256": "2b6d57844f22b0ca9d1ad51a0a97b405224c975d88aceccb4bf8c24f0e73df94",
+    "providerResponseAt": "2026-12-19T22:26:06.378377619Z",
+    "finishReason": "stop",
+    "providerVisibleResponse": "```json\n{\n  \"rules\": [\n    {\n      \"id\": \"CC-672.5-2\",\n      \"changedFields\": {\n        \"kind\": \"pass\",\n        \"statement\": \"pass\",\n        \"conditions\": \"pass\"\n      },\n      \"reason\": \"EN 'may be conducted in as informal a manner as is appropriate in the circumstances' and FR 'peut être aussi informelle que possible, compte tenu des circonstances' are each captured as permissive benchmarks ('appropriate' vs 'as far as possible'), kept as separate language-specific permissions with the divergence expressly reserved; neither is converted into a duty and no cumulation of the two standards is imposed.\"\n    },\n    {\n      \"id\": \"CC-672.5-5\",\n      \"changedFields\": {\n        \"kind\": \"pass\",\n        \"statement\": \"pass\",\n        \"conditions\": \"pass\",\n        \"defLinks\": \"pass\"\n      },\n      \"reason\": \"EN notice goes to the AG of the province where the disposition is to be made and, on transfer, the AG of the province from which the accused is transferred; FR tracks the province où elle se tient and province d'origine. The statement mirrors both, reserves the differing-province outcome, and the accused link follows the transfer subject; 'shall be given'/'est donné' supports the duty classification and the prescribed/rules-based time and manner conditions.\"\n    },\n    {\n      \"id\": \"CC-672.5-13.03\",\n      \"changedFields\": {\n        \"kind\": \"pass\",\n        \"statement\": \"pass\",\n        \"conditions\": \"pass\",\n        \"defLinks\": \"pass\"\n      },\n      \"reason\": \"Statement accurately reflects the (13.01)-order decision duty with all factors (a)–(f) retained in both languages; factor (c) correctly attributes participation locations to the parties ('the location from where the parties will participate'/'du lieu à partir duquel les parties participeront') and the party definition link resolves to the participating parties per CC-672.1-PARTY.\"\n    }\n  ],\n  \"findings\": []\n}\n```",
+    "scope": {
+      "actualChangedFieldsByRule": {
+        "CC-672.5-2": [
+          "conditions"
+        ],
+        "CC-672.5-5": [
+          "defLinks"
+        ],
+        "CC-672.5-13.03": [
+          "defLinks",
+          "statement"
+        ]
+      },
+      "additionalContextFieldsReviewed": 7
+    },
+    "verdictCounts": {
+      "passedFields": 11,
+      "passedChangedFields": 4,
+      "findings": 0
+    }
+  },
+  "currentRuleExportSha256": "290e079cb2e30e3886d8539d7f7ee3efe2d5c6be421e58ec1abf349b1863bf9d"
 }

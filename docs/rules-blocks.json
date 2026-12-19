@@ -6065,15 +6065,15 @@
           "who": "Independent bilingual Moonshot Kimi K3 (provider model kimi-k3), different family from the OpenAI Codex GPT-6 drafter",
           "date": "2026-12-19",
           "sourceVersion": "Justice Canada laws-lois-xml 855cdfc65207a6906c414e09a77d7f93267c5356; C-46 English SHA-256 acfbc183b0281f0e2817193a002a4a1893bb15abf8ebef5e761d3657b794e518 and French SHA-256 b55a7f16c667b5fbe3c6ba37d79570391e8e50f2bdde1f5c5dcf66c91831a679; point in time 2026-07-18; edition current to 2026-07-21.",
-          "scope": "Historical bilingual review of 39 rules and 312 fields at export SHA-256 7af54492fdfc17f885f07fdf3af82c965d474da23cdb5fc658f37879a5446b74. Targeted bilingual recheck of the eight amended counsel definition links at prior corrective export SHA-256 f75d3146eb6add79c710163d7abd0380f6e140ba4f5ba0e588a7a63a70440277. This entry precedes the later three-record correction.",
-          "found": "Historical provider verdict: 272 OK, 39 not applicable and one incorrect kind finding set aside because s. 672.5(13.1) already was a permission. The reviewed corrective export passed all eight changed CC-2-COUNSEL links, with no findings. All other rule fields in that export matched the historical whole-export packet.",
+          "scope": "Historical bilingual review of 39 rules and 312 fields at export SHA-256 7af54492fdfc17f885f07fdf3af82c965d474da23cdb5fc658f37879a5446b74. Targeted bilingual recheck of the eight amended counsel definition links at prior corrective export SHA-256 f75d3146eb6add79c710163d7abd0380f6e140ba4f5ba0e588a7a63a70440277. Final exact recheck of the four fields changed across three records, plus seven context fields, at current export SHA-256 290e079cb2e30e3886d8539d7f7ee3efe2d5c6be421e58ec1abf349b1863bf9d.",
+          "found": "Historical provider verdict: 272 OK, 39 not applicable and one incorrect kind finding set aside because s. 672.5(13.1) already was a permission. The reviewed corrective export passed all eight changed CC-2-COUNSEL links, with no findings. The final exact export passed all four further changed fields and seven context fields, with no findings. Other rule fields match the preceding reviewed export.",
           "artifact": "verifications/cc-mental-disorder-hearing-procedure/kimi-k3-cross-family-2026-12-19.json",
-          "artifactSha256": "29b9b06ecacbf6377a0e68066bd2e792715c1347da97cdaf533de18bdd65f017",
+          "artifactSha256": "a26e9270731849f22606f9fb6c4692d10107d389fe2d4f450d4e9d1cb73ae839",
           "notChecked": [
             "Case law, guidance divergence, reserved bilingual outcomes, external provincial authorization and legal aid, and legal versions outside the source pin."
           ],
           "statementHash": "stmt-a312f53e",
-          "clearsJudgementQueue": false
+          "clearsJudgementQueue": true
         }
       ],
       "dependsOn": [
