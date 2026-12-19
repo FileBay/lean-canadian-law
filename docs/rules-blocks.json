@@ -5749,6 +5749,26 @@
           ],
           "statementHash": "stmt-1ef89170",
           "clearsJudgementQueue": false
+        },
+        {
+          "layer": "second-reading",
+          "who": "Independent lawyer-agent second reading, OpenAI Codex GPT-6 Luna",
+          "date": "2026-12-19",
+          "sourceVersion": "Justice Canada laws-lois-xml 855cdfc65207a6906c414e09a77d7f93267c5356, C-46 EN/FR, point-in-time 2026-07-18, XML current-date 2026-07-21",
+          "scope": "22 rules × 8 fields (176 field verdicts), bilingual C-46 ss. 672.51–672.53 operative Body",
+          "found": "Three contestable bilingual scope issues across six fields: statement 3, conditions 3; ss. 672.51(7)(b), 672.51(8), 672.52(2). Golden and counts checks pass; accounting reports 0 unaccounted items. Full CaLaw build and targeted slice compile pass.",
+          "artifact": "verifications/cc-mental-disorder-hearing-records/openai-codex-gpt-6-luna-2026-12-19.json",
+          "artifactSha256": "b25c87a6a8dcf0da856d5b487365b84ddb54b39558bce9b63c51126ded3157d3",
+          "summary": "verifications/cc-mental-disorder-hearing-records/openai-codex-gpt-6-luna-2026-12-19.md",
+          "summarySha256": "89d10b38814415b148f5c47404ed2026bce82eb1058a9dc73d2cdeb45e51b911",
+          "notChecked": [
+            "Case law",
+            "Guidance divergence",
+            "Provisions outside the closure",
+            "Versions after the pinned date"
+          ],
+          "statementHash": "stmt-1ef89170",
+          "clearsJudgementQueue": false
         }
       ],
       "dependsOn": [
