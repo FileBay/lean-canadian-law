@@ -84,7 +84,7 @@
   "freshness_inputs": {
     "source_sha256": "a66c7600d33ef891a87ab6b6cdfeae227e043ec01e91215971cd0ffb7d6bf3ce",
     "interpretation_sha256": "903e7d7ac6eb905137f251867649eb18b18f40d570d7581f55187242c907f874",
-    "declaration_fingerprint": "093b6f0de6b0cb8ef06485f1813ea1f7b559c0e9b7a8c47e71d763a1a3a35412",
+    "declaration_fingerprint": "d14690f266c7e91885c4e685cf25dba2711ead31ca8f60e89d0b6b4d37a682b6",
     "toolchain": "leanprover/lean4:v4.23.0",
     "binding_sha256": "38c185ba666b75b9c6a26652d31de9704493509406bd71d70e8595ab33330e72"
   },
@@ -148,5 +148,5 @@
     "dependencies": [],
     "expected_scope": "Criminal Code 317 (CC-317-JURY). Typed condition before overrides. Test: trialOfIndictmentForPublishingDefamatoryLibel&pleaOfNotGuiltyPleaded."
   },
-  "envelope_id": "12eca3ed171a9cc39630c8798944a2cd3586a799bec63bf0a39a1f9cfc1dc054"
+  "envelope_id": "2fd28e669d26728609dd94e016c86a92a1401716e10f7036e6d4b3d49fca14b0"
 }
