@@ -84,7 +84,7 @@
   "freshness_inputs": {
     "source_sha256": "45bc5956d5e1d7ae021a746d4f9a28b850bd05d10a895dfb8be22c377e781a06",
     "interpretation_sha256": "e2c3a4e538a76eb7ca046a993e2330d8f121dbf44ebf6b507fe551061f73d47c",
-    "declaration_fingerprint": "d14690f266c7e91885c4e685cf25dba2711ead31ca8f60e89d0b6b4d37a682b6",
+    "declaration_fingerprint": "6ce3045a25baac234f04c409f4f85bf46bf67185e29078273b0a24a839d597d6",
     "toolchain": "leanprover/lean4:v4.23.0",
     "binding_sha256": "fa878c3f0579eb10019c7da6c973a1fb5b6e1b3b60623db864be2b73213d6b64"
   },
@@ -147,5 +147,5 @@
     "dependencies": [],
     "expected_scope": "Criminal Code 290(4) (CC-290-4). Typed condition before overrides. Test: !accusedEstablishesMarriageOrFormInvalid."
   },
-  "envelope_id": "b1fb8e1b2af080c7ac63e969e921e4e29e30810329d830628e49a9a69ce18fdd"
+  "envelope_id": "b7253cbefb52ebf6cd79721df9546a42b3d0724b0adf53216acda5ca9034ad18"
 }

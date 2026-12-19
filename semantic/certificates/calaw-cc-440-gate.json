@@ -84,7 +84,7 @@
   "freshness_inputs": {
     "source_sha256": "0cf4b5e67cfea9132464682a823c876d5b3bbf1def154f210f3a43aeb60009d7",
     "interpretation_sha256": "68d13d2e8eaf23149fd2067baa3986ca1661842b08744b795dc3d2d42d4e406b",
-    "declaration_fingerprint": "d14690f266c7e91885c4e685cf25dba2711ead31ca8f60e89d0b6b4d37a682b6",
+    "declaration_fingerprint": "6ce3045a25baac234f04c409f4f85bf46bf67185e29078273b0a24a839d597d6",
     "toolchain": "leanprover/lean4:v4.23.0",
     "binding_sha256": "4e667a3c174060f5fc3123f22bdc42ad6befcee67d19c55791222faa96338515"
   },
@@ -149,5 +149,5 @@
     "dependencies": [],
     "expected_scope": "Criminal Code 440 (CC-440). Declared findings for prohibition before overrides. Test: p1&p2&p3."
   },
-  "envelope_id": "603d5ff3e408d28e8e20f35f4901bebcdfaf44adada66f71f118cf3493a56cf3"
+  "envelope_id": "e4eeae5c8cdf73fc96b403cf18569735110d0f2d6574ef785ee932917d625395"
 }
