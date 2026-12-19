@@ -45,3 +45,7 @@ The adjudicator upheld the 19 defects itemized in the JSON. Three Gemini calls w
 ## Registry
 
 The registry entry records this run as Layer 5 adversarial, with the same-runner fallback disclosed. This verification-only report does not change the rules.
+
+## Priority-area screen
+
+The target is Federal Criminal Code procedure. No corporate tax, dividend, business/regulatory compliance, securities, insolvency, or capital provision is in this block; no intersection with the CBCA or provincial Securities Acts was identified.
