@@ -34,6 +34,13 @@ Corrective cases added after Steward's changes request on PR #1681
         predecessor, former s. 380.1(1)(a), across the s. 380 route and
         the listed offences at and above the strict threshold.
   13. Current s. 380(2) penalty text operative by September 15, 2004.
+
+Corrective cases added after Steward's corrective reread on PR #1681
+(review 6424429665):
+  14-15. Paired substitute-court cases under s. 380.2(3): an equivalent
+        court in the same province where the court that made the order
+        is unable to act (eligible), and such a court where the court
+        that made the order is still able to act (not eligible).
 """
 
 from collections import Counter
@@ -132,6 +139,14 @@ COURT = "the sentencing court"
 TRIAL_COURT = "the court determining guilt or imposing punishment"
 PROHIB_COURT = "the court that sentences or discharges the offender"
 VARY_COURT = "the court that made the prohibition order or, if unable to act, another court of equivalent jurisdiction in the same province"
+# Subsection 380.2(3) court condition, shared by CC-380.2-3-APPEAR and
+# CC-380.2-3-VARY (Steward corrective reread on PR #1681, review 6424429665).
+COURT_380_2_3 = (
+    "A prohibition order was made under section 380.2, and the court acting on the application is either "
+    "the court that made that order (French: 'Le tribunal qui rend l’ordonnance') or, where the court that made it is for any reason "
+    "unable to act, another court of equivalent jurisdiction in the same province (French: 'tout autre tribunal ayant une compétence "
+    "équivalente dans la même province')."
+)
 S380_1_OFFENCES = "The court is imposing a sentence for an offence referred to in section 380, 382, 382.1 or 400."
 
 GOLDEN = [
@@ -212,6 +227,18 @@ GOLDEN = [
         "facts": "An accused affects the public market price of shares offered for sale to the public, by deceit and with intent to defraud, in conduct occurring on September 15, 2004.",
         "expected": "The current subsection 380(2) text, making the accused guilty of an indictable offence and liable to imprisonment for a term not exceeding fourteen years, appears in the archived version of section 380 in force from September 15, 2004 to October 31, 2011, as replaced by S.C. 2004, c. 3, s. 2(2). The section 380 inforce-start-date of November 1, 2011 in the pinned XML is the start of the later version that added subsection 380(1.1); it is not the first date of the current subsection 380(2) text.",
         "rules": ["CC-380-2"],
+    },
+    {
+        "id": "substitute_court_eligible_original_unable_to_act",
+        "facts": "A court made a section 380.2 prohibition order against an offender. That court is for a reason unable to act. The offender, or separately the prosecutor, applies under subsection 380.2(3) to another court of equivalent jurisdiction in the same province to have the offender required to appear, and, after a hearing of the parties, to have the conditions of the order varied because of changed circumstances.",
+        "expected": "Subsection 380.2(3) gives its powers to 'A court that makes an order of prohibition or, if the court is for any reason unable to act, another court of equivalent jurisdiction in the same province' (French: 'Le tribunal qui rend l\u2019ordonnance ou, s\u2019il est pour quelque raison dans l\u2019impossibilit\u00e9 d\u2019agir, tout autre tribunal ayant une comp\u00e9tence \u00e9quivalente dans la m\u00eame province'). A prohibition order was made, and although the equivalent court did not make it, the court that made it is unable to act, so the equivalent court meets the disjunctive court condition of CC-380.2-3-APPEAR and, on the application of the offender or the prosecutor, may require the offender to appear before it at any time. After hearing the parties, the same equivalent court may vary the conditions prescribed in the order if, in its opinion, the variation is desirable because of changed circumstances, under CC-380.2-3-VARY.",
+        "rules": ["CC-380.2-3-APPEAR", "CC-380.2-3-VARY"],
+    },
+    {
+        "id": "substitute_court_ineligible_original_able_to_act",
+        "facts": "A court made a section 380.2 prohibition order against an offender, and that court is able to act. The offender, or separately the prosecutor, applies under subsection 380.2(3) to another court of equivalent jurisdiction in the same province to have the offender required to appear, and, after a hearing of the parties, to have the conditions of the order varied because of changed circumstances.",
+        "expected": "A prohibition order was made, but the equivalent court in the same province did not make it, and the court that made it is able to act, so the 'unable to act' branch of subsection 380.2(3) (French: 's\u2019il est pour quelque raison dans l\u2019impossibilit\u00e9 d\u2019agir') is not met. The equivalent court does not meet the disjunctive court condition of CC-380.2-3-APPEAR or of CC-380.2-3-VARY, and neither the appearance power nor the post-hearing variation power is available to it on this application; the application lies to the court that made the order.",
+        "rules": ["CC-380.2-3-APPEAR", "CC-380.2-3-VARY"],
     },
 ]
 
@@ -391,7 +418,7 @@ DATA = [
         "On application of the offender or the prosecutor, the court that made the prohibition order—or, if that court is for any reason unable to act, another court of equivalent jurisdiction in the same province—may require the offender to appear before it at any time. This appearance power is scoped separately from the post-hearing power to vary the conditions of the order. Subsection 380.2(3) refers to the court that makes the order (French: 'Le tribunal qui rend l'ordonnance'); neither text states a separate requirement that the order is in force, so whether the power reaches an order whose period has expired is reserved.",
         "may, on application of the offender or the prosecutor, require the offender to appear before it at any time",
         conditions=(
-            "The court made the prohibition order under section 380.2 (French: 'Le tribunal qui rend l'ordonnance'); where that court is for any reason unable to act, the application is to another court of equivalent jurisdiction in the same province.",
+            COURT_380_2_3,
             "The offender or the prosecutor applies to that court.",
         ),
         links=("CC-2-OFFENDER", "CC-2-PROSECUTOR"),
@@ -401,8 +428,8 @@ DATA = [
         "After hearing the parties following an application under subsection 380.2(3), the court that made the prohibition order (or another court of equivalent jurisdiction in the same province if it is unable to act) may vary the conditions prescribed in the order if, in the court's opinion, the variation is desirable because of changed circumstances. This post-hearing variation power is scoped separately from the power to require the offender to appear.",
         "after hearing the parties, that court may vary the conditions prescribed in the order if, in the opinion of the court, the variation is desirable because of changed circumstances",
         conditions=(
-            "The court made the prohibition order under section 380.2.",
-            "An application under subsection 380.2(3) has been made by the offender or the prosecutor to the court that made the order (or an equivalent court in the same province if that court is unable to act).",
+            COURT_380_2_3,
+            "An application under subsection 380.2(3) has been made by the offender or the prosecutor to the court acting on the application.",
             "The court has heard the parties.",
             "In the opinion of the court, varying the prescribed conditions is desirable because of changed circumstances.",
         ),

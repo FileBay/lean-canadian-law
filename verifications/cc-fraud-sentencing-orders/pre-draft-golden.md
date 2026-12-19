@@ -32,3 +32,8 @@ The seven cases above are the pre-draft record and are unchanged. Six corrective
 10. **`saving_380_4_pre_repeal_boundary`** and 11. **`saving_380_4_on_repeal_boundary`** (`CC-380.4-SAVING`): the same two boundaries for statements filed with the court.
 12. **`current_380_1_1_1_versus_2004_predecessor_threshold_routes`** (`CC-380.1-1.1`, `CC-380.1-1`): the current, narrower subsection 380.1(1.1) (sections 382, 382.1 or 400) distinguished from former paragraph 380.1(1)(a) (sections 380, 382, 382.1 and 400), for a section 380 sentence above $1,000,000 and listed offences at and above the strict threshold.
 13. **`public_market_price_penalty_text_operative_2004`** (`CC-380-2`): the current subsection 380(2) text was operative by September 15, 2004; the November 1, 2011 XML label is not its first date.
+
+## Paired substitute-court cases added after Steward's corrective reread (PR #1681, review 6424429665)
+
+14. **`substitute_court_eligible_original_unable_to_act`** (`CC-380.2-3-APPEAR`, `CC-380.2-3-VARY`): a prohibition order was made, the court that made it is unable to act, and another court of equivalent jurisdiction in the same province hears the application; that court meets the disjunctive court condition for both the appearance power and the post-hearing variation power.
+15. **`substitute_court_ineligible_original_able_to_act`** (`CC-380.2-3-APPEAR`, `CC-380.2-3-VARY`): the same equivalent court where the court that made the order is still able to act; it meets the court condition of neither record.

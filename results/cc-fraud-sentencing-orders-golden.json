@@ -109,5 +109,23 @@
     "rules": [
       "CC-380-2"
     ]
+  },
+  {
+    "id": "substitute_court_eligible_original_unable_to_act",
+    "facts": "A court made a section 380.2 prohibition order against an offender. That court is for a reason unable to act. The offender, or separately the prosecutor, applies under subsection 380.2(3) to another court of equivalent jurisdiction in the same province to have the offender required to appear, and, after a hearing of the parties, to have the conditions of the order varied because of changed circumstances.",
+    "expected": "Subsection 380.2(3) gives its powers to 'A court that makes an order of prohibition or, if the court is for any reason unable to act, another court of equivalent jurisdiction in the same province' (French: 'Le tribunal qui rend l’ordonnance ou, s’il est pour quelque raison dans l’impossibilité d’agir, tout autre tribunal ayant une compétence équivalente dans la même province'). A prohibition order was made, and although the equivalent court did not make it, the court that made it is unable to act, so the equivalent court meets the disjunctive court condition of CC-380.2-3-APPEAR and, on the application of the offender or the prosecutor, may require the offender to appear before it at any time. After hearing the parties, the same equivalent court may vary the conditions prescribed in the order if, in its opinion, the variation is desirable because of changed circumstances, under CC-380.2-3-VARY.",
+    "rules": [
+      "CC-380.2-3-APPEAR",
+      "CC-380.2-3-VARY"
+    ]
+  },
+  {
+    "id": "substitute_court_ineligible_original_able_to_act",
+    "facts": "A court made a section 380.2 prohibition order against an offender, and that court is able to act. The offender, or separately the prosecutor, applies under subsection 380.2(3) to another court of equivalent jurisdiction in the same province to have the offender required to appear, and, after a hearing of the parties, to have the conditions of the order varied because of changed circumstances.",
+    "expected": "A prohibition order was made, but the equivalent court in the same province did not make it, and the court that made it is able to act, so the 'unable to act' branch of subsection 380.2(3) (French: 's’il est pour quelque raison dans l’impossibilité d’agir') is not met. The equivalent court does not meet the disjunctive court condition of CC-380.2-3-APPEAR or of CC-380.2-3-VARY, and neither the appearance power nor the post-hearing variation power is available to it on this application; the application lies to the court that made the order.",
+    "rules": [
+      "CC-380.2-3-APPEAR",
+      "CC-380.2-3-VARY"
+    ]
   }
 ]
