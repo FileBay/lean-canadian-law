@@ -6034,21 +6034,43 @@
     },
     {
       "act": "Criminal Code (C-46)",
-      "claimIssue": null,
-      "claimedOn": null,
-      "holder": null,
+      "claimIssue": 1755,
+      "claimedOn": "2026-12-19",
+      "holder": "richardsondx",
       "id": "cc-mental-disorder-hearing-procedure",
       "landedOn": null,
-      "notes": "Unclaimed remainder child. Split approved by Steward on retained parent claim #1404 (preceding procedure and sentencing split #975). Recheck sizing on this single dense section before drafting.",
+      "notes": "39 rules covering the operative §672.5 subsections, 3 priority edges, 138 links to 15 landed definition records and 39 prose conditions. Scope excludes repealed subsection (16). Both sources place amended subsections (13)–(13.04) at July 15, 2026. Three lexical English accounting notices are addressed in the source record; French accounting is clear. The separate same-family bilingual reread confirmed the exact corrected export. Statement hash: stmt-a312f53e from claim #1755. Retains split parent #1404 and predecessor #975.",
       "scope": "Part XX.1, s. 672.5 only. Split approved by Steward on claim issue #1404",
-      "status": "unclaimed",
+      "status": "done",
       "title": "Disposition hearing procedure",
-      "updated": "2026-12-16",
-      "verifications": [],
+      "updated": "2026-12-19",
+      "verifications": [
+        {
+          "layer": "second-reading",
+          "who": "Separate Steward bilingual reviewer, OpenAI Codex GPT-6, same model family",
+          "date": "2026-12-19",
+          "sourceVersion": "Justice Canada laws-lois-xml 855cdfc65207a6906c414e09a77d7f93267c5356, paired C-46 at July 18, 2026",
+          "scope": "All 39 rules of subsection 672.5, including scoped reservations and July remote appearance commencement.",
+          "found": "All corrected records passed. Verified the 39 English rule anchors and three priority anchors, 138 links and 39 conditions.",
+          "notChecked": [
+            "Resolution of reserved bilingual differences, interpretation beyond the scoped provisions and current or prior versions outside the source pin."
+          ],
+          "artifact": "verifications/cc-mental-disorder-hearing-procedure/final.md",
+          "artifactSha256": "acf641c862d593c4f09516505d01af1e58ac46deebb822c9a85e0a236aee6163",
+          "statementHash": "stmt-a312f53e",
+          "clearsJudgementQueue": false
+        }
+      ],
       "dependsOn": [
         "pilot-cc",
-        "cc-mental-disorder-definitions"
-      ]
+        "cc-mental-disorder-definitions",
+        "cc-foundations-general",
+        "cc-appeals-supreme-court"
+      ],
+      "sourceVersion": "Justice Canada laws-lois-xml 855cdfc65207a6906c414e09a77d7f93267c5356; July 18, 2026 point in time; English and French",
+      "comparators": "not-applicable",
+      "boundary": "not-applicable",
+      "properties": "not-applicable"
     },
     {
       "act": "Criminal Code (C-46)",
