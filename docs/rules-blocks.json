@@ -4932,6 +4932,24 @@
           "artifactSha256": "85e72ea027845a1d88b9384fff50a6872dbad8943bc48bbad79ea6af03f7d5ad",
           "statementHash": "stmt-0592509f",
           "clearsJudgementQueue": false
+        },
+        {
+          "layer": "second-reading",
+          "who": "Independent lawyer agent, OpenAI Codex GPT-6 Luna; same model family as drafter",
+          "date": "2026-12-19",
+          "sourceVersion": "Justice Canada laws-lois-xml 855cdfc65207a6906c414e09a77d7f93267c5356, paired Criminal Code C-46 EN/FR at 2026-07-18, XML current-date 2026-07-21",
+          "scope": "38 rules and all eight fields (304 field verdicts), bilingual EN/FR, source closure, edges, golden checks and error-pattern review",
+          "found": "Four contestable fields and one wrong field: CC-606-3-ADJOURN.statement; CC-607-5.kind and overrides; CC-608 and CC-608-RECORD.actor. See summary for anchors and escalations.",
+          "notChecked": [
+            "case law",
+            "guidance divergence",
+            "provisions outside the closure",
+            "versions after the pinned date"
+          ],
+          "artifact": "verifications/cc-jury-pleas/openai-codex-gpt-6-luna-2026-12-19.json",
+          "artifactSha256": "f8e9a8727928409ba6ad419d4c349c6021b659ed52b3ef9efa51ea686294eb6d",
+          "statementHash": "stmt-0592509f",
+          "clearsJudgementQueue": false
         }
       ],
       "dependsOn": [
