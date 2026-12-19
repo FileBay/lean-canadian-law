@@ -251,6 +251,10 @@
   "guidanceNotes": [],
   "bilingualNotes": [
     {
+      "rule": "CC-551.1-1",
+      "note": "unresolved bilingual threshold (reserved). EN s. 551.1(1) \"if he or she is of the opinion that it is necessary for the proper administration of justice\" (the rule: \"if the appointment is considered necessary\") sets a necessity threshold; FR \"s'il est d'avis que cela servirait la bonne administration de la justice\" (is of the opinion that this would serve the proper administration of justice) is worded as a lower threshold. Whether the two formulations express the same threshold is not resolved by this run; the earlier statement that the shared meaning is the English necessity threshold is withdrawn. Flagged as a reserved bilingual threshold in s. 551.1(1) for resolution; no field verdict is changed."
+    },
+    {
       "rule": "CC-551.1-2",
       "note": "diverge-shared-meaning. FR \"une conférence entre les parties ou leurs avocats\" (a conference between the parties or their lawyers) is wider than EN \"a conference between the prosecutor and the accused or counsel for the accused\"; the shared meaning is the narrower English formulation, which the rule follows. Not escalated."
     },
@@ -280,7 +284,7 @@
     }
   ],
   "bilingualPass": {
-    "CC-551.1-1": "agree in substance. FR \"s'il est d'avis que cela servirait la bonne administration de la justice\" (would serve) is softer than EN \"necessary for the proper administration of justice\"; the shared meaning is the English necessity threshold, and the rule follows it. Not escalated.",
+    "CC-551.1-1": "unresolved bilingual threshold (reserved). EN s. 551.1(1) \"if he or she is of the opinion that it is necessary for the proper administration of justice\" (the rule: \"if the appointment is considered necessary\") sets a necessity threshold; FR \"s'il est d'avis que cela servirait la bonne administration de la justice\" (is of the opinion that this would serve the proper administration of justice) is worded as a lower threshold. Whether the two formulations express the same threshold is not resolved by this run; the earlier statement that the shared meaning is the English necessity threshold is withdrawn. Flagged as a reserved bilingual threshold in s. 551.1(1) for resolution; no field verdict is changed.",
     "CC-551.1-2": "diverge-shared-meaning. FR \"une conférence entre les parties ou leurs avocats\" (a conference between the parties or their lawyers) is wider than EN \"a conference between the prosecutor and the accused or counsel for the accused\"; the shared meaning is the narrower English formulation, which the rule follows. Not escalated.",
     "CC-551.1-4": "agree: FR \"n'empêchera pas celui-ci d'entendre la preuve sur le fond\".",
     "CC-551.2": "diverge, shared meaning holds. FR \"favorise la tenue d'un procès équitable et efficace\" states the role directly where EN says \"shall assist in promoting\"; both impose the same role on the case management judge. Not escalated.",
@@ -340,7 +344,7 @@
         "verdict": "ok",
         "reason": "Links prosecutor, person (for \"the accused\") and provincial court judge (\"a provincial court judge\"), all used in the subsection."
       },
-      "bilingual": "agree in substance. FR \"s'il est d'avis que cela servirait la bonne administration de la justice\" (would serve) is softer than EN \"necessary for the proper administration of justice\"; the shared meaning is the English necessity threshold, and the rule follows it. Not escalated.",
+      "bilingual": "unresolved bilingual threshold (reserved). EN s. 551.1(1) \"if he or she is of the opinion that it is necessary for the proper administration of justice\" (the rule: \"if the appointment is considered necessary\") sets a necessity threshold; FR \"s'il est d'avis que cela servirait la bonne administration de la justice\" (is of the opinion that this would serve the proper administration of justice) is worded as a lower threshold. Whether the two formulations express the same threshold is not resolved by this run; the earlier statement that the shared meaning is the English necessity threshold is withdrawn. Flagged as a reserved bilingual threshold in s. 551.1(1) for resolution; no field verdict is changed.",
       "gapCalls": [],
       "escalations": [],
       "guidanceNotes": [],
@@ -1610,11 +1614,14 @@
     }
   ],
   "notChecked": [
-    "French version: covered; every scoped provision was read in full in English and French.",
     "case law: outside the packet by design; the standards in G4 were not judged.",
     "guidance divergence: no guidance counterpart consulted.",
     "provisions outside the closure: s. 599, the Charter, general trial-judge powers, Interpretation Act s. 43 read only for gap calls.",
     "versions after the pinned date: not checked.",
     "Statement hash stmt-a847547d: not recomputed."
-  ]
+  ],
+  "frenchCoverage": {
+    "status": "covered",
+    "detail": "Every scoped provision of ss. 551.1-551.7 was read in full in English and French; the bilingual pass covers all 25 rules."
+  }
 }
