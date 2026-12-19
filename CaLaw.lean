@@ -215,6 +215,7 @@ import CaLaw.Rules.ExtraordinaryRemediesReview
 import CaLaw.Rules.CcJuryIndictmentPreferral
 import CaLaw.Rules.CcTrialReElectionConsequences
 import CaLaw.Rules.CcJuryQualificationsEmpanelling
+import CaLaw.Rules.CcJuryTrialParticipationProcedure
 import CaLaw.Rules.CcCaseManagementJudge
 import CaLaw.Rules.CcNunavutCourtOfJustice
 import CaLaw.Rules.CcJuryCountsParticulars
