@@ -8,9 +8,9 @@ import subprocess
 from pathlib import Path
 
 if __package__:
-    from .claim_gate import Registry, LAYERS, parse
+    from .claim_gate import Registry, LAYERS, parse, LEDGER_BRANCH, LEDGER_MESSAGE
 else:
-    from claim_gate import Registry, LAYERS, parse
+    from claim_gate import Registry, LAYERS, parse, LEDGER_BRANCH, LEDGER_MESSAGE
 
 CENTRAL = "richardsondx/lean-canadian-law"
 LEDGER = "docs/regional-reviews.json"
@@ -151,10 +151,10 @@ def run(apply=False, get=read, put=None):
         return
     # Optimistic concurrency. Never replace concurrent approvals or edit a claim.
     path = CENTRAL+"/contents/"+LEDGER
-    current = get(path+"?ref=main")
+    current = get(path+"?ref="+LEDGER_BRANCH)
     if json.loads(base64.b64decode(current["content"])) != before:
         raise RuntimeError("Ledger changed. Retry from updated main.")
-    payload = dict(branch="main",sha=current["sha"],message="Record independently approved regional merges",
+    payload = dict(branch=LEDGER_BRANCH,sha=current["sha"],message=LEDGER_MESSAGE,
                    content=base64.b64encode(output).decode())
     if put is None:
         subprocess.run(["gh","api","repos/"+path,"-X","PUT","--input","-"],
@@ -168,4 +168,7 @@ def run(apply=False, get=read, put=None):
 if __name__ == "__main__":
     parser=argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--apply",action="store_true")
-    run(parser.parse_args().apply)
+    args = parser.parse_args()
+    if args.apply:
+        os.environ["REGIONAL_LIVE_LEDGER"] = "1"
+    run(args.apply)
