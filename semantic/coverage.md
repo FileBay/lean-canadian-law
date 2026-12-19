@@ -1,6 +1,6 @@
 # Federal semantic coverage
 
-**2,850 of 9,833 encoded rules** have a proof at the stated scope across 2852 verified bindings. Each block and rule ID counts once. Shared definitions in different modules count separately. Findings alone add no rule.
+**2,850 of 9,968 encoded rules** have a proof at the stated scope across 2852 verified bindings. Each block and rule ID counts once. Shared definitions in different modules count separately. Findings alone add no rule.
 
 Some rules are encoded in **10 of 973 Acts** and **1 of 4,901 regulations**. Each instrument counts once across languages. Presence does not imply complete encoding. PCMLTFR blocks appear under the parent Act and include SOR/2002-184.
 
@@ -14,7 +14,7 @@ Some rules are encoded in **10 of 973 Acts** and **1 of 4,901 regulations**. Eac
 | Canada Labour Code (L-2) | 4 | 4 |
 | Canada Pension Plan (C-8) | 0 | 582 |
 | Canada Student Financial Assistance Act (S-22.7) | 0 | 161 |
-| Criminal Code (C-46) | 2683 | 3527 |
+| Criminal Code (C-46) | 2683 | 3662 |
 | Employment Insurance Act (E-5.6) | 22 | 693 |
 | Excise Tax Act (E-15) | 0 | 1599 |
 | Income Tax Act (I-3.3) | 93 | 1966 |
@@ -65,6 +65,7 @@ Some rules are encoded in **10 of 973 Acts** and **1 of 4,901 regulations**. Eac
 | cc-false-pretences | 23 | 23 |
 | cc-forgery-documents | 55 | 55 |
 | cc-foundations-general | 43 | 43 |
+| cc-fraud-sentencing-orders | 0 | 23 |
 | cc-hate-conversion-therapy | 61 | 61 |
 | cc-homicide-causation | 19 | 19 |
 | cc-jury-challenges-replacement | 0 | 37 |
@@ -75,6 +76,7 @@ Some rules are encoded in **10 of 973 Acts** and **1 of 4,901 regulations**. Eac
 | cc-jury-pleas | 0 | 38 |
 | cc-jury-prior-convictions-jurisdiction | 0 | 25 |
 | cc-jury-qualifications-empanelling | 0 | 32 |
+| cc-jury-trial-continuity-publication | 0 | 22 |
 | cc-jury-trial-participation-procedure | 0 | 31 |
 | cc-jury-venue-amendment-records | 0 | 47 |
 | cc-jury-verdicts | 0 | 18 |
@@ -106,6 +108,7 @@ Some rules are encoded in **10 of 973 Acts** and **1 of 4,901 regulations**. Eac
 | cc-part-xi-protected-premises-recording | 23 | 23 |
 | cc-parties-defences | 22 | 22 |
 | cc-preliminary-inquiry-conclusion | 0 | 15 |
+| cc-preliminary-inquiry-evidence-remand | 0 | 46 |
 | cc-preliminary-inquiry-jurisdiction | 0 | 25 |
 | cc-preliminary-inquiry-preparation | 0 | 26 |
 | cc-recognizances-default-enforcement | 23 | 23 |
@@ -144,6 +147,7 @@ Some rules are encoded in **10 of 973 Acts** and **1 of 4,901 regulations**. Eac
 | cc-theft-devices-misappropriation | 60 | 60 |
 | cc-theft-robbery | 43 | 43 |
 | cc-trial-indictment-records | 0 | 36 |
+| cc-trial-jurisdiction | 0 | 44 |
 | cc-trial-re-election-consequences | 0 | 12 |
 | cc-undertakings-continuity | 40 | 40 |
 | clc-termination | 4 | 4 |
