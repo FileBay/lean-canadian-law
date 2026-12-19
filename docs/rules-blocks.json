@@ -6269,6 +6269,24 @@
           ],
           "statementHash": "stmt-1ef89170",
           "clearsJudgementQueue": false
+        },
+        {
+          "layer": "cross-family-judge",
+          "who": "Independent bilingual cross-family judge (Layer 4), Google Gemini (Gemini 4 Hydrogen High runner + Gemini Pro Orchestrator Neon isolated statutory advisor), blind to drafter and prior second-reading reasoning",
+          "date": "2026-12-19",
+          "sourceVersion": "Justice Canada laws-lois-xml 855cdfc65207a6906c414e09a77d7f93267c5356, C-46 EN/FR point-in-time 2026-07-18, XML current-date 2026-07-21",
+          "scope": "17 of 17 rules and 136 of 136 fields (kind, actor, statement, conditions, amounts, formula, overrides, defLinks), active bilingual C-46 ss. 672.58–672.63, point-in-time 2026-07-18, with verbatim XML anchor verification and Layer 0–2 checks",
+          "found": "2 of 17 rules ok on all 8 fields (100 ok, 19 wrong, 3 missing, 14 contestable across 136 fields; 6 Layer 6 escalations; 0 anchor failures). Wrong (19): CC-672.59-2.{actor} and CC-672.59-2-a..d.{actor} (5x invented non-statutory actor 'the proponent of the medical practitioner's testimony'), CC-672.59-2-b..d.{statement} (3x drop 'other'/'by the medical practitioner', 2-d substitutes 'available in the circumstances' for 'that could, in the circumstances, be specified' + Pattern 95 note), CC-672.6-2.conditions (Pattern 74/95 omits FR trigger and embeds editorial tag), CC-672.61-1.{statement,conditions} (silent FR-only anti-deeming blend; narrows categorical bar to 'proposed treatment' and misstates 'prescribed' regulation as medical prescription), CC-672.61-2-PSYCHOSURGERY.statement (broadens 'treating psychiatric illness' to 'psychiatric treatment', drops 'continuity of', omits FR 'indwelling'/'pulsed' divergence, Pattern 95), CC-672.62-1.statement (imports unverified R. v. Conception case law and 'terms, including timing'), CC-672.63-START.{kind,conditions} (applicationGate with empty overrides instead of definition; omits later-day specification branch), CC-672.63-DURATION.{kind,statement,conditions,overrides} (saving with circular self-referential exception edge on duration limit; unanchored s. 672.58 non-enlargement gloss; omits conjunctive Review Board termination condition). Missing (3): CC-672.59-2-d.defLinks (CC-672.1-ACCUSED, Pattern 17), CC-672.61-2-ECT.defLinks (CC-2-MENTAL-DISORDER, Pattern 17), CC-672.61-2-PSYCHOSURGERY.conditions (neurological exclusion and 'clearly demonstrable'/'existe réellement' test, Pattern 42). Contestable (14): CC-672.59-1/672.6-1/672.62-1.overrides (exception vs subjectTo on applicationGate), CC-672.59-2/2-a..d.kind (duty vs definition/applicationGate), CC-672.59-2.statement (EN 'assessment' noun vs FR 'a évalué l’état mental' verb), CC-672.6-1.conditions (polarity inversion), CC-672.6-2/61-2-ECT.statement (Pattern 95 'Reserve...' commands), CC-672.62-2.kind (permission vs power), CC-672.63-START.overrides (empty overrides under applicationGate). Accounting T1 flags on CC-672.58-TREATMENT and CC-672.58-NONCUSTODIAL confirmed false positives. No rules were modified by this run.",
+          "artifact": "verifications/cc-mental-disorder-treatment-orders/google-gemini-4-hydrogen-high-2026-12-19.json",
+          "artifactSha256": "ca701883b07c16fb9d6a9464aa997e3b0214bd709a760765fb9e3564e9450a56",
+          "notChecked": [
+            "case law",
+            "guidance divergence",
+            "provisions outside the closure",
+            "versions after the pinned date"
+          ],
+          "statementHash": "stmt-1ef89170",
+          "clearsJudgementQueue": false
         }
       ],
       "dependsOn": [
