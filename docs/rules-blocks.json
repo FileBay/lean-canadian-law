@@ -7712,7 +7712,7 @@
       "holder": "richardsondx",
       "id": "cc-summary-peace-bond-forced-marriage",
       "landedOn": null,
-      "notes": "21 rules cover §810.02, all nine live subsections and all seven lettered paragraphs. Four edges, one internal, 53 definition links, 37 prose conditions marked as debt, three duration amount entries, two combination theorems and seventeen Lean golden checks. English and French accounting each report zero unaccounted items; comparator scan covers zero formula rules. The source packet preserves adult non-entry, the separate youth forum and sanctions, and the Penunsi reservation on Part XVI. The first approved child was split from cc-summary-peace-bond-special; references retained #1754, #1512 and #975. Exact child brief returned HTTP 404 in preflight. Separately computed child fingerprint stmt-b9916a25. Separate same-family source-first reread applied and cleared two statement findings, with the other 19 records unchanged. Separate Moonshot Kimi K3 initial and two corrective phases closed all 15 findings on the final disposition and rechecked the last shared passport predicate. Statement hash: stmt-34039b28, from claim issue 1754.",
+      "notes": "21 rules cover §810.02, all nine live subsections and all seven lettered paragraphs. Four edges, one internal, 53 definition links, 37 prose conditions marked as debt, three duration amount entries, two combination theorems and seventeen Lean golden checks. English and French accounting each report zero unaccounted items; comparator scan covers zero formula rules. The source packet preserves adult non-entry, the separate youth forum and sanctions, and the Penunsi reservation on Part XVI. The first approved child was split from cc-summary-peace-bond-special; references retained #1754, #1512 and #975. Exact child brief returned HTTP 404 in preflight. Separately computed child fingerprint stmt-b9916a25. Separate same-family source-first reread applied and cleared two statement findings, with the other 19 records unchanged. Separate Moonshot Kimi K3 initial and two corrective phases closed all 15 findings on the final disposition and rechecked the last shared passport predicate. Statement hash: stmt-34039b28, from claim issue 1754. An additional independent Gemini review of the exact export is recorded in google-gemini-4-neon-2026-12-19.md.",
       "scope": "Part XXVII, s. 810.02.",
       "status": "done",
       "title": "Summary peace bond for forced or underage marriage",
@@ -7762,6 +7762,23 @@
           "artifactSha256": "7fdd57d497adf1db384811383d0a4737108e2d09588676244889403bee93bf22",
           "statementHash": "stmt-34039b28",
           "clearsJudgementQueue": true
+        },
+        {
+          "layer": "cross-family-judge",
+          "who": "Google Gemini 4 Neon, independent of OpenAI Codex GPT-6",
+          "date": "2026-12-19",
+          "sourceVersion": "Justice Canada laws-lois-xml 855cdfc65207a6906c414e09a77d7f93267c5356; C-46 and Y-1.5 EN/FR, point in time 2026-07-18, current to 2026-07-21.",
+          "scope": "All 21 rules in export SHA-256 858a550e2392f8e7f83168e97e797c509763a8019fbfd88ec7eb0d8146c87994. Supplemented bilingual packet includes Code §§2, 785 and YCJA §§2, 13, 14 and 42.",
+          "found": "All 21 rules returned clean field verdicts. External classification definitions and implementation of linked providers remain outside the review.",
+          "notChecked": [
+            "External object classification definitions",
+            "Implementation of linked definition providers, Lean and mechanical checks",
+            "Case-specific determinations and post-pin changes"
+          ],
+          "artifact": "verifications/cc-summary-peace-bond-forced-marriage/google-gemini-4-neon-2026-12-19.md",
+          "artifactSha256": "022c4e1bd01bfaeeb912c76d4cd867accf390b07f32dfb45da952120dab3d20f",
+          "statementHash": "stmt-34039b28",
+          "clearsJudgementQueue": false
         }
       ]
     },
