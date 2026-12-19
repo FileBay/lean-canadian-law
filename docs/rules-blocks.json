@@ -6050,7 +6050,7 @@
           "who": "Separate Steward bilingual reviewer, OpenAI Codex GPT-6, same model family",
           "date": "2026-12-19",
           "sourceVersion": "Justice Canada laws-lois-xml 855cdfc65207a6906c414e09a77d7f93267c5356, paired C-46 at July 18, 2026",
-          "scope": "All 39 rules of subsection 672.5, including scoped reservations and July remote appearance commencement.",
+          "scope": "Historical whole-export reread of all 39 rules of subsection 672.5, including scoped reservations and July remote appearance commencement. Applies to the export at SHA-256 7af54492fdfc17f885f07fdf3af82c965d474da23cdb5fc658f37879a5446b74.",
           "found": "All corrected records passed. Verified the 39 English rule anchors and three priority anchors, 138 links and 39 conditions.",
           "notChecked": [
             "Resolution of reserved bilingual differences, interpretation beyond the scoped provisions and current or prior versions outside the source pin."
@@ -6059,6 +6059,21 @@
           "artifactSha256": "acf641c862d593c4f09516505d01af1e58ac46deebb822c9a85e0a236aee6163",
           "statementHash": "stmt-a312f53e",
           "clearsJudgementQueue": false
+        },
+        {
+          "layer": "cross-family-judge",
+          "who": "Independent bilingual Moonshot Kimi K3 (provider model kimi-k3), different family from the OpenAI Codex GPT-6 drafter",
+          "date": "2026-12-19",
+          "sourceVersion": "Justice Canada laws-lois-xml 855cdfc65207a6906c414e09a77d7f93267c5356; C-46 English SHA-256 acfbc183b0281f0e2817193a002a4a1893bb15abf8ebef5e761d3657b794e518 and French SHA-256 b55a7f16c667b5fbe3c6ba37d79570391e8e50f2bdde1f5c5dcf66c91831a679; point in time 2026-07-18; edition current to 2026-07-21.",
+          "scope": "Historical bilingual review of 39 rules and 312 fields at export SHA-256 7af54492fdfc17f885f07fdf3af82c965d474da23cdb5fc658f37879a5446b74. Targeted bilingual recheck of the eight amended counsel definition links at current export SHA-256 f75d3146eb6add79c710163d7abd0380f6e140ba4f5ba0e588a7a63a70440277.",
+          "found": "Historical provider verdict: 272 OK, 39 not applicable and one incorrect kind finding set aside because s. 672.5(13.1) already was a permission. Exact corrective export: all eight changed CC-2-COUNSEL links passed, with no findings. All other rule fields remain identical to those in the historical whole-export packet.",
+          "artifact": "verifications/cc-mental-disorder-hearing-procedure/kimi-k3-cross-family-2026-12-19.json",
+          "artifactSha256": "720ab9988f0ac443bbef7dfe3fe0e0a4cc9f8faa8c7e4e131287cee547e697d8",
+          "notChecked": [
+            "Case law, guidance divergence, reserved bilingual outcomes, external provincial authorization and legal aid, and legal versions outside the source pin."
+          ],
+          "statementHash": "stmt-a312f53e",
+          "clearsJudgementQueue": true
         }
       ],
       "dependsOn": [
