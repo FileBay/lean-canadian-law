@@ -157,8 +157,10 @@ DATA = [
              "the offence is feared to leave the court’s jurisdiction.",
              "to leave the jurisdiction of the court", definitions=(JUDGE, ORDER, PERSON)),
     optional("c", "The judge may require the defendant to deposit in the specified manner any passport or other "
-             "travel document in the defendant’s possession or control, whether it is in the defendant’s name "
-             "or in the name of another person identified in the recognizance.",
+             "travel document in the defendant’s possession or control. The English reads whether or not it is in "
+             "the defendant’s name or another specified person’s name. The French describes a document issued in the "
+             "defendant’s name or the name of another person identified in the recognizance. The application to "
+             "documents in the name of an unnamed third person is reserved.",
              "whether or not such passport or document is in their name or in the name of any other specified person",
              definitions=(JUDGE, ORDER, PERSON)),
     optional("d", "The judge may prohibit the defendant from communicating directly or indirectly with a person "
@@ -183,9 +185,11 @@ DATA = [
     optional("g", "The judge may require the defendant to return to and remain at their residence at specified times.",
              "return to and remain at their place of residence at specified times"),
     rule("810.02(7)", "duty", BENCH,
-         f"When framing the recognizance, the judge must consider whether the safety of the defendant or someone "
+         f"When framing the recognizance, the judge must address whether the safety of the defendant or someone "
          f"else makes it desirable to prohibit possession of any one or more of these classes, including all of "
-         f"them: {POSSESSION_LIST}. This list applies from September 1, 2024. The earlier version did not list "
+         f"them: {POSSESSION_LIST}. English says the judge shall consider whether it is desirable. French says the "
+         "judge must decide whether it is desirable. This assessment precedes the conditional duty to add the "
+         "prohibition and specify its period. This list applies from September 1, 2024. The earlier version did not list "
          "firearm parts separately. Classification of particular things and the scope of ancillary firearms "
          "legislation remain outside this record.",
          "shall consider whether it is desirable, in the interests of the defendant’s safety or that of any other person",
