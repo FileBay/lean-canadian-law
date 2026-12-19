@@ -366,6 +366,18 @@ _BY_ID["CC-545-2"]["statement"] += (
     " Prison is an unencoded section 2 definition gap. The eight-clear-day limit remains prose-only timing debt.")
 
 
+
+# Preserve the source qualifications identified in the final steward reread.
+_BY_ID["CC-543-2-DUTY"]["statement"] = _BY_ID["CC-543-2-DUTY"]["statement"].replace(
+    "the transcript of evidence and all then-before documents",
+    "the transcript of evidence given before the sending justice in the inquiry and all then-before documents")
+for _rule in RULES:
+    if _rule["id"] == "CC-544-5-FR":
+        _rule["statement"] = _rule["statement"].replace(
+            "subsection 541(5) applying with necessary modifications",
+            "subsection 541(5) applying where appropriate with necessary modifications (French: le cas échéant)")
+
+
 def norm(s):
     return " ".join(s.split())
 
