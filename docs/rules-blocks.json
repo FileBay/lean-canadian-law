@@ -3060,6 +3060,23 @@
             "Provisions outside the closure",
             "Versions after the pinned date"
           ]
+        },
+        {
+          "layer": "second-reading",
+          "who": "lawyer agent (Google Gemini, Gemini 4 Hydrogen High runner with Gemini Pro Orchestrator Neon isolated statutory advisor)",
+          "date": "2026-12-19",
+          "sourceVersion": "Justice Canada laws-lois-xml commit 855cdfc65207a6906c414e09a77d7f93267c5356; Criminal Code C-46 English (eng/acts/C-46.xml, SHA-256 acfbc183b0281f0e2817193a002a4a1893bb15abf8ebef5e761d3657b794e518) and French (fra/lois/C-46.xml, SHA-256 b55a7f16c667b5fbe3c6ba37d79570391e8e50f2bdde1f5c5dcf66c91831a679), point-in-time 2026-07-18, XML current-date 2026-07-21; S.C. 2015, c. 13 English (annual-statutes-lois-annuelles/en/2015/2015-c13_E.xml, SHA-256 34037195e61043102bbb3120560914e2b2e5566b8834a0baa82f99351df1afeb) and French (annual-statutes-lois-annuelles/fr/2015/2015-c13_F.XML, SHA-256 281b3476d9817598a58a3b401ff57ddb4c4c4de8d9c38ed45cb54a30651429cd)",
+          "scope": "All 23 rules, all 184 fields (23 x 8); full EN/FR comparison across C-46 ss. 379, 380(2), 380.1, 380.2, 381 and S.C. 2015, c. 13, ss. 11, 38–39; filed as second-reading because main does not record the drafter's model family.",
+          "found": "158 ok, 14 wrong, 0 missing, 12 contestable (26 non-ok fields across 14 rules; 7 escalations; 3 gap calls). Wrong: kind x1 (CC-380.1-1 duty vs saving), actor x7 (all 5 penalty rules under Pattern 46: CC-380-2, CC-380.2-4-A, CC-380.2-4-B, CC-381-A, CC-381-B; plus CC-380.3-SAVING and CC-380.4-SAVING), statement x2 (CC-380.1-1, CC-380.2-3-VARY), conditions x1 (CC-380.1-1-E drops FR norme de conduite professionnelle), overrides x2 (CC-380.3-SAVING, CC-380.4-SAVING quoting repeal marker rather than S.C. 2015, c. 13, ss. 38–39), defLinks x1 (CC-380.2-1 surplus CC-2-PROP under Pattern 19). Contestable/escalated: statement x7 (CC-380.1-1-C, -D, -E, CC-380.2-1, CC-380.2-3-APPEAR, CC-380.3-SAVING, CC-380.4-SAVING), conditions x4 (CC-380.1-1-C, -D, CC-380.1-3, CC-380.2-1), defLinks x1 (CC-380-2 FR marchandises / CC-379).",
+          "artifact": "verifications/cc-fraud-sentencing-orders/google-gemini-4-hydrogen-high-2026-12-19.json",
+          "statementHash": "stmt-072ffc30",
+          "clearsJudgementQueue": false,
+          "notChecked": [
+            "Case law",
+            "Guidance divergence",
+            "Provisions outside the closure",
+            "Versions after the pinned date"
+          ]
         }
       ],
       "dependsOn": [
