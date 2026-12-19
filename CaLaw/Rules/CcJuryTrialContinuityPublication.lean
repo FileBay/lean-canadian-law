@@ -40,7 +40,7 @@ def rule_CC_645_3 : Rule :=
   { id := "CC-645-3",
     provision := "645(3)",
     sectionLabel := "645",
-    kind := .saving,
+    kind := .exemption,
     actor := "court",
     statement := "For subsection 645(2), neither formal adjournment nor entry of that adjournment is required.",
     conditions := [],
@@ -162,7 +162,7 @@ def rule_CC_647_3 : Rule :=
     statement := "Failure to comply with subsection 647(2) does not affect the validity of the proceedings.",
     conditions := [],
     amounts := [],
-    overrides := [{ kind := .forGreaterCertainty, target := "647(2)", targetEncoded := true, words := "Failure to comply with subsection (2) does not affect the validity of the proceedings", note := "" }],
+    overrides := [{ kind := .exception, target := "647(2)", targetEncoded := true, words := "Failure to comply with subsection (2) does not affect the validity of the proceedings", note := "Validity is preserved despite non-compliance with subsection 647(2)." }],
     quote := "does not affect the validity of the proceedings",
     defLinks := [] }
 
@@ -211,8 +211,8 @@ def rule_CC_648_1 : Rule :=
     sectionLabel := "648",
     kind := .prohibition,
     actor := "publisher, broadcaster or transmitter",
-    statement := "After the judge permits jurors to separate under subsection 647(1), information on a part of the trial in the jury’s absence cannot be published, broadcast or otherwise transmitted before the jury retires to consider its verdict. Under La Presse, 2023 SCC 22, the automatic prohibition also applies before empanelment to matters heard under subsection 645(5). The retirement endpoint is statutory. The effect of dismissal without deliberations is reserved.",
-    conditions := ["The information concerns a trial portion in the jury’s absence and the jury has not retired to consider its verdict. The effect of dismissal without deliberations is reserved.", "Permission to separate has been given under subsection 647(1), or before empanelment the judge actually dealt with the matter under jurisdiction traceable to subsection 645(5)."],
+    statement := "After the judge permits jurors to separate under subsection 647(1), information on a part of the trial in the jury’s absence cannot be published, broadcast or otherwise transmitted before the jury retires to consider its verdict. The statutory text does not describe pre-empanelment proceedings. La Presse, 2023 SCC 22, interprets it to reach matters dealt with under subsection 645(5) before empanelment. This case-law scope is recorded as external meaning. The effect of dismissal without deliberations is reserved.",
+    conditions := ["The information concerns a trial portion in the jury’s absence and the jury has not retired to consider its verdict. The effect of dismissal without deliberations is reserved.", "Permission to separate has been given under subsection 647(1)."],
     amounts := [],
     overrides := [],
     quote := "no information regarding any portion of the trial at which the jury is not present shall be published",
@@ -224,8 +224,8 @@ def rule_CC_648_2 : Rule :=
     sectionLabel := "648",
     kind := .penalty,
     actor := "person",
-    statement := "Failure to comply with subsection 648(1) is an offence punishable on summary conviction. La Presse, 2023 SCC 22, para. 66, identifies a true-crime presumption of intentional or reckless action with knowledge of the facts constituting the offence.",
-    conditions := ["The person fails to comply with subsection 648(1).", "The presumed fault is intentional or reckless action with knowledge of the facts constituting the offence (La Presse, para. 66)."],
+    statement := "Failure to comply with subsection 648(1) is an offence punishable on summary conviction. The subsection does not specify a mental element. La Presse, 2023 SCC 22, para. 66, identifies a true-crime presumption of intentional or reckless action with knowledge of the facts constituting the offence. This external meaning is marked as unencoded.",
+    conditions := ["The person fails to comply with subsection 648(1)."],
     amounts := [],
     overrides := [],
     quote := "is guilty of an offence punishable on summary conviction",
@@ -307,7 +307,7 @@ theorem quotes_present : quotesPresent rules = true := by decide
 theorem overrides_resolve : overridesResolve rules = true := by decide
 theorem def_links_resolve : defLinksResolve definitionIds rules = true := by decide
 
-theorem combo_1 : edgeExists rules "CC-647-3" "647(2)" .forGreaterCertainty = true := by decide
+theorem combo_1 : edgeExists rules "CC-647-3" "647(2)" .exception = true := by decide
 theorem combo_2 : edgeExists rules "CC-645-4-DEEM" "decision given at trial" .deeming = true := by decide
 theorem golden_rule_CC_645_3_1 : rule_CC_645_3_1.kind = .duty := by decide
 theorem golden_rule_CC_646 : rule_CC_646.kind = .duty := by decide

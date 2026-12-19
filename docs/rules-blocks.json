@@ -5229,7 +5229,7 @@
       "holder": "richardsondx",
       "id": "cc-jury-trial-continuity-publication",
       "landedOn": null,
-      "notes": "22 rules over all five sections with the 648(3) repeal marker. Nine priority edges, seven definition links and 30 prose conditions. The exact corrected separate bilingual reread passed. The July 18 commencement and ongoing-matters rule for subsection 645(3.1) and the pre-empanelment application of subsection 648(1) are documented. Three raw English accounting notices adjudicated, zero French notices. References retained #1510 and #975. Statement hash: stmt-a0d93bbf from claim #1734.",
+      "notes": "22 rules over all five sections with the 648(3) repeal marker. Nine priority edges, seven definition links and 29 prose conditions. The cross-family corrected reread passed on the four changed rules. The July 18 commencement and ongoing-matters rule for subsection 645(3.1) and the pre-empanelment application of subsection 648(1) are documented. Three raw English accounting notices adjudicated, zero French notices. References retained #1510 and #975. Statement hash: stmt-a0d93bbf from claim #1734.",
       "scope": "Part XX: ss. 645 to 649. Split from cc-jury-trials per Steward's decision on claim issue #1510.",
       "status": "done",
       "title": "Jury trial continuity and publication",
@@ -5241,17 +5241,34 @@
           "date": "2026-12-19",
           "sourceVersion": "Justice Canada laws-lois-xml 855cdfc65207a6906c414e09a77d7f93267c5356, bilingual Criminal Code July 18, 2026 point in time, current to July 21, 2026",
           "scope": "All 22 records of sections 645–649 against paired source with corrective reread.",
-          "found": "Verified all 22 records, nine anchored edges, six resolved targets, 30 conditions and seven definition links.",
+          "found": "Same-family reading of the earlier export. See cross-family receipt for the corrected export.",
           "notChecked": [
             "Case-specific procedural rulings",
             "Subsequent point-in-time amendments",
             "Scope beyond the documented bilingual reservations"
           ],
           "artifact": "verifications/cc-jury-trial-continuity-publication/steward-corrective-reread.md",
-          "artifactSha256": "ca9c6bd4bf6b3d284b912becbed804b71065d555693d70fb7250716923efadf0",
+          "artifactSha256": "d9a680e89c29b712ea2881c5382f8e54cefb1a0a887c21008195db365afc55ff",
           "statementHash": "stmt-a0d93bbf",
           "clearsJudgementQueue": false
-        }
+        },
+        {
+            "layer": "cross-family-judge",
+            "who": "Google Gemini 4 Neon (Google family), independent of OpenAI Codex drafter",
+            "date": "2026-12-19",
+            "sourceVersion": "Justice Canada laws-lois-xml 855cdfc65207a6906c414e09a77d7f93267c5356, bilingual Criminal Code July 18, 2026 point in time",
+            "scope": "22 rules in initial export; four changed rules rechecked against paired text and rule-shape.",
+            "found": "Initial 176 fields: 147 ok, 22 not applicable, one wrong, six contestable. Wrong edge and classification fixed; external case-law meaning marked separately. All four changed rules passed targeted recheck.",
+            "notChecked": [
+              "External case law and transition were outside the statutory packet; checked separately in source notes",
+              "Provider rule contents and mechanical kernel checks were outside the reviewer packet",
+              "Subsequent amendments and case-specific rulings"
+            ],
+            "artifact": "verifications/cc-jury-trial-continuity-publication/google-gemini-4-neon-2026-12-19.md",
+            "artifactSha256": "16d044da46155e3d6c5eba5b40c90c7e7eff567368be319d6c3cb3923e294c36",
+            "statementHash": "stmt-a0d93bbf",
+            "clearsJudgementQueue": false
+          }
       ],
       "dependsOn": [
         "pilot-cc",

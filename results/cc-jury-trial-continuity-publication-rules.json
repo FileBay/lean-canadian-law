@@ -39,7 +39,7 @@
     "id": "CC-645-3",
     "provision": "645(3)",
     "section": "645",
-    "kind": "saving",
+    "kind": "exemption",
     "actor": "court",
     "statement": "For subsection 645(2), neither formal adjournment nor entry of that adjournment is required.",
     "conditions": [],
@@ -221,10 +221,10 @@
     "conditions": [],
     "overrides": [
       {
-        "kind": "forGreaterCertainty",
+        "kind": "exception",
         "target": "647(2)",
         "words": "Failure to comply with subsection (2) does not affect the validity of the proceedings",
-        "note": "",
+        "note": "Validity is preserved despite non-compliance with subsection 647(2).",
         "targetEncoded": true
       }
     ],
@@ -289,10 +289,10 @@
     "section": "648",
     "kind": "prohibition",
     "actor": "publisher, broadcaster or transmitter",
-    "statement": "After the judge permits jurors to separate under subsection 647(1), information on a part of the trial in the jury’s absence cannot be published, broadcast or otherwise transmitted before the jury retires to consider its verdict. Under La Presse, 2023 SCC 22, the automatic prohibition also applies before empanelment to matters heard under subsection 645(5). The retirement endpoint is statutory. The effect of dismissal without deliberations is reserved.",
+    "statement": "After the judge permits jurors to separate under subsection 647(1), information on a part of the trial in the jury’s absence cannot be published, broadcast or otherwise transmitted before the jury retires to consider its verdict. The statutory text does not describe pre-empanelment proceedings. La Presse, 2023 SCC 22, interprets it to reach matters dealt with under subsection 645(5) before empanelment. This case-law scope is recorded as external meaning. The effect of dismissal without deliberations is reserved.",
     "conditions": [
       "The information concerns a trial portion in the jury’s absence and the jury has not retired to consider its verdict. The effect of dismissal without deliberations is reserved.",
-      "Permission to separate has been given under subsection 647(1), or before empanelment the judge actually dealt with the matter under jurisdiction traceable to subsection 645(5)."
+      "Permission to separate has been given under subsection 647(1)."
     ],
     "overrides": [],
     "quote": "no information regarding any portion of the trial at which the jury is not present shall be published",
@@ -306,10 +306,9 @@
     "section": "648",
     "kind": "penalty",
     "actor": "person",
-    "statement": "Failure to comply with subsection 648(1) is an offence punishable on summary conviction. La Presse, 2023 SCC 22, para. 66, identifies a true-crime presumption of intentional or reckless action with knowledge of the facts constituting the offence.",
+    "statement": "Failure to comply with subsection 648(1) is an offence punishable on summary conviction. The subsection does not specify a mental element. La Presse, 2023 SCC 22, para. 66, identifies a true-crime presumption of intentional or reckless action with knowledge of the facts constituting the offence. This external meaning is marked as unencoded.",
     "conditions": [
-      "The person fails to comply with subsection 648(1).",
-      "The presumed fault is intentional or reckless action with knowledge of the facts constituting the offence (La Presse, para. 66)."
+      "The person fails to comply with subsection 648(1)."
     ],
     "overrides": [],
     "quote": "is guilty of an offence punishable on summary conviction",
