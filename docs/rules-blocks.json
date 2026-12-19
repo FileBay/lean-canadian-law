@@ -5910,6 +5910,24 @@
           ],
           "statementHash": "stmt-1ef89170",
           "clearsJudgementQueue": false
+        },
+        {
+          "layer": "cross-family-judge",
+          "who": "independent cross-family blind bilingual judge (all 25 rules, EN and FR): Google Gemini (Gemini 4 Hydrogen (High) runner with isolated Orchestrator (Neon) and Gemini 4 Hydrogen (High) blind adjudications) judging an OpenAI Codex GPT-6 family encoding",
+          "date": "2026-12-19",
+          "sourceVersion": "Justice Canada XML commit 855cdfc65207a6906c414e09a77d7f93267c5356; C-46 EN (sha256 acfbc183b0281f0e2817193a002a4a1893bb15abf8ebef5e761d3657b794e518) and FR (sha256 b55a7f16c667b5fbe3c6ba37d79570391e8e50f2bdde1f5c5dcf66c91831a679), lims:pit-date 2026-07-18, lims:lastAmendedDate 2026-07-18, lims:current-date 2026-07-21; N-5 ss. 202.161, 202.162, 202.25; window [2026-07-18, 2026-07-22)",
+          "scope": "25 of 25 rules (200 of 200 fields: kind, actor, statement, conditions, amounts, formula, overrides, defLinks), English and French, Part XX.1 ss. 672.81–672.85 (s. 672.83(2) verified repealed in both languages; s. 672.81(1.3)(a) in force 2026-07-18), with verbatim XML anchor verification (0 failures)",
+          "found": "22 of 25 rules ok on all 8 fields (197 ok, 1 wrong, 2 missing, 0 contestable across 200 fields; 0 anchor failures; 3 field-level disagreements with prior same-family final re-read). Defects (3 fields across 3 rules): CC-672.81-1.3 defLinks missing (Pattern 17: omits encoded CC-672.1-ACCUSED despite 'accused' appearing twice in s. 672.81(1.3)(a)); CC-672.81-2 statement wrong (cf. Pattern 23: invents 'the designated person’s request' instead of 'the person in charge of the place where the accused is detained or directed to attend'); CC-672.84-5-SEND conditions missing (Pattern 32: omits 'if the transcript, document, information or exhibits are in its possession' / 'qui sont en sa possession' despite mentioning possession in statement). Bilingual pass (R. v. Daoust, all 25 rules): 17 agree, 6 diverge-shared-meaning, 2 diverge-escalate (s. 672.82(2) request vs. commencement interval; s. 672.84(5) transcript vs. procès-verbal). Both raw accounting.py T1 hits confirmed false positives (CC-672.81-1.2 status predicate; CC-672.84-5-SEND sentence-2 bleed). 16 gap calls (s. 2 unencoded definitions 'intimate partner', 'superior court of criminal jurisdiction', 'counsel', 'summons'; S.C. 2026, c. 19, s. 54 transitional provisions absent from annual-statutes-lois-annuelles; external Part XX.1 cross-references). No rules were modified by this run.",
+          "artifact": "verifications/cc-mental-disorder-disposition-reviews/google-gemini-4-hydrogen-2026-12-19.md and verifications/cc-mental-disorder-disposition-reviews/google-gemini-4-hydrogen-2026-12-19.json",
+          "artifactSha256": "8f09be10d853c06c1ac0bc2038abe6dbb0434fb50d4f2b32d2db5a22a5b7c1ae",
+          "notChecked": [
+            "case law",
+            "guidance divergence",
+            "provisions outside the closure",
+            "versions after the pinned date"
+          ],
+          "statementHash": "stmt-1ef89170",
+          "clearsJudgementQueue": true
         }
       ],
       "dependsOn": [
