@@ -84,7 +84,7 @@
   "freshness_inputs": {
     "source_sha256": "7e7f261d0ed980db26df7226703d425e5088a6edb1f3dfe29cf77e6101356a28",
     "interpretation_sha256": "7004abf173718a4a86d4c913cede5bd3f3f7100ef05cf3af8ed0d2421f2cf031",
-    "declaration_fingerprint": "c81654cd4f41f18e86a589390fd526f27a2cdb8161530b2137a0aba1b3e06ceb",
+    "declaration_fingerprint": "6ce3045a25baac234f04c409f4f85bf46bf67185e29078273b0a24a839d597d6",
     "toolchain": "leanprover/lean4:v4.23.0",
     "binding_sha256": "0a1f09544245880af513ce1e59ad2f258f3cd6c696849eac8a18edd1fa88f9d2"
   },
@@ -149,5 +149,5 @@
     "dependencies": [],
     "expected_scope": "Criminal Code 214 (CC-214-FOM). Declared findings for definition before overrides. Test: marriageCeremony&(recognisedAtCelebration|recognisedAtTrial)."
   },
-  "envelope_id": "95f5ca7e6296689ee28ab571eeaf3c4152d4eec6ad0a660796037e8a8f3230bf"
+  "envelope_id": "cb183dc1bb2cebf2c35540cd7c1b4af216bcc1722f7646e5876adfed0bee0a00"
 }
