@@ -4648,21 +4648,48 @@
       "id": "cc-trial-indictment-records",
       "title": "Trial indictment records",
       "scope": "Part XIX §§ 566, 566.1, 567, 567.1, 568, 569, 570, 571 and 572",
-      "status": "unclaimed",
-      "holder": null,
-      "claimIssue": null,
-      "claimedOn": null,
+      "status": "done",
+      "holder": "richardsondx",
+      "claimIssue": 1686,
+      "claimedOn": "2026-12-18",
       "landedOn": null,
-      "updated": "2026-12-17",
+      "updated": "2026-12-18",
       "statementHash": "stmt-a3aea792",
+      "sourceVersion": "Justice Canada laws-lois-xml 855cdfc65207a6906c414e09a77d7f93267c5356, C-46 EN/FR point-in-time 2026-07-18, current to 2026-07-21",
+      "date": "2026-12-18",
       "dependsOn": [
-        "pilot-cc"
+        "pilot-cc",
+        "cc-foundations-general",
+        "cc-assaults",
+        "cc-appeals-supreme-court",
+        "cc-jury-qualifications-empanelling",
+        "cc-jury-prior-convictions-jurisdiction",
+        "cc-preliminary-inquiry-jurisdiction",
+        "cc-preliminary-inquiry-conclusion",
+        "cc-trial-re-election-consequences",
+        "cc-jury-indictment-preferral"
       ],
       "comparators": "not-applicable",
       "boundary": "not-applicable",
       "properties": "not-applicable",
-      "verifications": [],
-      "notes": "Unclaimed child registered under the Steward-approved ten-child split recorded on claim issue #1342. Statement hash stmt-a3aea792 is computed from this exact child registry scope; no claim or draft is recorded."
+      "verifications": [
+        {
+          "layer": "second-reading",
+          "who": "Separate OpenAI Codex GPT-6 Steward source-first reader",
+          "date": "2026-12-18",
+          "sourceVersion": "Justice Canada laws-lois-xml 855cdfc65207a6906c414e09a77d7f93267c5356, C-46 EN/FR point-in-time 2026-07-18, current to 2026-07-21",
+          "scope": "Corrected export SHA-256 176dc5095503ddee81f390b68ae593429da698a925f042666b27ad7bcb4c12b2. Initial bilingual review of all 36 records across nine sections, corrective reread of 11 revised records, and identity check of the other 25.",
+          "found": "Pass on the exact correction. The reread cleared the conditions for joint charging, the Part XIX trial and the adjournment decision. Paired authority, forms, dates, definition links and byte-for-byte regeneration verified.",
+          "artifact": "verifications/cc-trial-indictment-records/steward-corrective-reread.md",
+          "artifactSha256": "d736c53dca16a20be1d2670d636da65d9798c63808a97ec532afa6f784c11b3f",
+          "statementHash": "stmt-a3aea792",
+          "clearsJudgementQueue": false,
+          "notChecked": [
+            "Adjudication of individual proceedings, outcome-sensitive bilingual reservations, later versions and integrated CI"
+          ]
+        }
+      ],
+      "notes": "36 rules cover all 22 operative units across nine live Part XIX sections. 17 priority edges, two resolved inside the slice, and 42 links to 10 landed direct definitions. 87 prose conditions are marked Design Plan v2 debt. Twelve pre-draft fact patterns and 14 Lean golden assertions. English and French accounting and comparator checks were clean. The separate bilingual Steward reread cleared the exact correction after 11 conditions-only revisions. Code §552 is a named statutory dependency. Claim #1686, statement hash stmt-a3aea792. Split parents #1342 and #975 retain their sibling scopes."
     },
     {
       "act": "Criminal Code (C-46)",
@@ -5937,6 +5964,23 @@
           ],
           "statementHash": "stmt-1ef89170",
           "clearsJudgementQueue": false
+        },
+        {
+          "layer": "cross-family-judge",
+          "who": "independent cross-family blind bilingual lawyer agent, Google Gemini (Gemini Hydrogen (High) runner with isolated Orchestrator (Neon) bilingual statutory advisor); drafter recorded on main in verifications[0].who as OpenAI Codex GPT-6 family",
+          "date": "2026-12-19",
+          "sourceVersion": "Justice Canada laws-lois-xml commit 855cdfc65207a6906c414e09a77d7f93267c5356; C-46 EN/FR, lims:pit-date 2026-07-18, lims:current-date 2026-07-21",
+          "scope": "24 of 24 rules, 192 of 192 fields (kind, actor, statement, conditions, amounts, formula, overrides, defLinks), bilingual EN/FR Criminal Code Part XX.1 ss. 672.64-672.71 (672.65 and 672.66 verified omitted-section placeholder)",
+          "found": "13 of 24 rules ok on all 8 fields (171 ok, 11 wrong, 4 missing, 6 contestable across 192 fields; 0 anchor failures). Wrong (11): CC-672.69-4.kind (definition vs duty), actor ('the Act' vs 'the Minister'), statement ('must be a party' vs statutory status), and defLinks (missing CC-672.1-PARTY, surplus CC-672.1-PLACEMENT); CC-672.68-5.statement and conditions (Pattern 74 silently omits FR decision-rendering trigger); CC-672.64-3-ABSENCE.statement (drops 'has been prepared'/'will not present' and FR (a) 'pour les besoins de son traitement'); CC-672.68-3.statement (Patterns 38/76/89 compressions and omitted FR (b) facilities/staff wording); CC-672.71-2.statement ('convicted of the offence' and dropped s. 730 probation-order phrasing); CC-672.64-4.defLinks and CC-672.64-5.defLinks (Pattern 19 surplus CC-672.1-COURT). Missing (4): CC-672.64-3-ABSENCE.conditions (chapeau trigger and (a)-(b) unless prerequisites), CC-672.68-2.defLinks (CC-2-PERSON), CC-672.68-3.defLinks (CC-672.1-PARTY, CC-672.1-ASSESSMENT, CC-2-PERSON), CC-672.71-2.overrides (probation-precedence exception edge). Contestable (6): CC-672.64-1-a.kind, CC-672.64-1-b.kind, CC-672.68-2.conditions, CC-672.68-4.conditions, CC-672.68-5.defLinks, CC-672.71-2.conditions. Bilingual pass (24/24): 10 agree, 5 diverge-shared-meaning, 9 diverge-escalate; 11 escalations; 4 gap calls. Disagrees with prior Steward final pass on 21 fields across 11 rules. No rules were modified.",
+          "artifact": "verifications/cc-mental-disorder-high-risk-dual-status/google-gemini-4-hydrogen-2026-12-19.md and verifications/cc-mental-disorder-high-risk-dual-status/google-gemini-4-hydrogen-2026-12-19.json",
+          "notChecked": [
+            "case law",
+            "guidance divergence",
+            "provisions outside the closure",
+            "versions after the pinned date"
+          ],
+          "statementHash": "stmt-58b8fa72",
+          "clearsJudgementQueue": true
         }
       ],
       "dependsOn": [
@@ -7657,21 +7701,55 @@
     },
     {
       "act": "Criminal Code (C-46)",
-      "claimIssue": null,
-      "claimedOn": null,
-      "holder": null,
+      "claimIssue": 1628,
+      "claimedOn": "2026-12-18",
+      "holder": "IntoTheDerk",
       "id": "cc-summary-appeal-procedure",
       "landedOn": null,
-      "notes": "Unclaimed child of Steward-approved split on retained claim #1512, from cc-summary-convictions under #975 (published parent statement hash stmt-972498b6).",
+      "notes": "Completed the full Steward-approved child scope, Criminal Code Part XXVII ss. 821–828, under retained claim #1512 and Ref #975. Encoded in CaLaw/Rules/CcSummaryAppealProcedure.lean from tools/rules_cc-summary-appeal-procedure.py: 29 rules (26 operative scope rules, two s. 2 closure definitions, and the s. 823 repeal marker), 8 override edges (3 resolved inside the slice, 5 marked unencoded), 111 definition links, 39 prose conditions, 6 golden theorems and 9 worked cases. Definition closure: two local definitions, 16 reused definitions and two named external definitions (territorial division and undertaking). The paired Justice Canada C-46 EN/FR pin is commit 855cdfc65207a6906c414e09a77d7f93267c5356 (pit-date 2026-07-18, current-to 2026-07-21). Section 823's 1991 repeal is recorded; s. 824(2), added by 2026, c. 19, s. 83, is in force from 2026-07-18, including matters or proceedings already ongoing on commencement under S.C. 2026, c. 19, s. 108. English “clerk of the court” versus French “clerk of the appeal court” in s. 827(1)–(2) is explicit. Independent blind second reader: OpenAI Codex GPT-6 Luna, 2026-12-18, same model family as drafter; final 29 sustained, 0 sustained with debt, 0 not sustained; 13 corrected rules, 16 sustained without correction. The original verdicts and correction ledger are preserved in verifications/cc-summary-appeal-procedure/openai-codex-gpt-6-luna-round-6-2026-12-18.json. The separate corrective reread cleared all 26 changed records. The original full CaLaw build succeeded (240 jobs), targeted Lean, committed golden, counts, accounting and design-rule checks passed; no sorry/native_decide. No CBCA or provincial Securities Act intersection identified. No typed formulas; comparators, boundary and properties are not applicable. Reviewer of record: independent blind second reader; OpenAI Codex GPT-6 Luna; 2026-12-18; Justice Canada laws-lois-xml commit 855cdfc65207a6906c414e09a77d7f93267c5356. Statement hash: stmt-c796e0dd, from claim issue #1628.",
       "scope": "Part XXVII, ss. 821–828, including the s. 823 repeal marker; Steward-approved split on retained #1512, Ref #975.",
-      "status": "unclaimed",
+      "status": "done",
       "title": "Summary appeal procedure",
-      "updated": "2026-12-17",
-      "verifications": [],
+      "updated": "2026-12-18",
+      "verifications": [
+        {
+          "layer": "second-reading",
+          "who": "Independent blind second reader, OpenAI Codex GPT-6 Luna",
+          "model": "openai-codex-gpt-6-luna",
+          "date": "2026-12-18",
+          "sourceVersion": "Justice Canada laws-lois-xml commit 855cdfc65207a6906c414e09a77d7f93267c5356; Criminal Code C-46 English and French, lims:pit-date 2026-07-18/current-date 2026-07-21",
+          "scope": "All 29 rules covering ss. 821–828 and the 18-term definition closure; full EN/FR provision text and linked definition text, judged against docs/rule-shape.md.",
+          "found": "The original round sustained all 29 records before the subsequent Steward corrections. The corrective receipt identifies the revised export.",
+          "artifact": "verifications/cc-summary-appeal-procedure/openai-codex-gpt-6-luna-round-6-2026-12-18.json",
+          "statementHash": "stmt-c796e0dd",
+          "clearsJudgementQueue": false
+        },
+        {
+          "layer": "second-reading",
+          "who": "Independent OpenAI Codex GPT-6 Steward corrective reader",
+          "model": "openai-codex-gpt-6",
+          "date": "2026-12-18",
+          "sourceVersion": "Justice Canada laws-lois-xml commit 855cdfc65207a6906c414e09a77d7f93267c5356; Criminal Code C-46 English and French, lims:pit-date 2026-07-18/current-date 2026-07-21",
+          "scope": "All 26 changed records, four added worked cases and both named definition gaps.",
+          "found": "Clear. Corrected the witness gate, ongoing adjournment duty, proof of noncompliance and production of the certificate. Linked the Nunavut definition.",
+          "artifact": "verifications/cc-summary-appeal-procedure/steward-corrective-reread.md",
+          "artifactSha256": "cd24a628dd0eb185d81f86d536f2e65544076d5f2d13276269778a7c8f146dba",
+          "statementHash": "stmt-c796e0dd",
+          "clearsJudgementQueue": false
+        }
+      ],
       "dependsOn": [
         "pilot-cc",
-        "cc-summary-conviction-commencement"
-      ]
+        "cc-summary-conviction-commencement",
+        "cc-summary-appeal-initiation-release",
+        "cc-appeals-supreme-court",
+        "cc-foundations-general",
+        "cc-jury-prior-convictions-jurisdiction",
+        "cc-jury-qualifications-empanelling"
+      ],
+      "comparators": "not-applicable",
+      "boundary": "not-applicable",
+      "properties": "not-applicable"
     },
     {
       "act": "Criminal Code (C-46)",
