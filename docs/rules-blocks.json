@@ -10065,6 +10065,26 @@
             "full lake build"
           ],
           "artifact": "verifications/eta-rebates/openai-codex-gpt-6-luna-2026-12-15.json and verifications/eta-rebates/openai-codex-gpt-6-luna-2026-12-15.md"
+        },
+        {
+          "layer": "second-reading",
+          "who": "independent lawyer agent: OpenAI Codex (GPT-6); drafter family not recorded in this block entry on main",
+          "date": "2026-12-19",
+          "sourceVersion": "Excise Tax Act (E-15), Justice Canada XML snapshot 855cdfc65207a6906c414e09a77d7f93267c5356, English and French, lims:pit-date 2026-10-29; rules JSON SHA-256 e6e2dacda3c5c73e1b99df303d5ca4a8ae1290dd51c24193c894f95a8f9058e2",
+          "scope": "Intended all 494 rules and all fields; actual mechanical pre-pass only, no substantive rule-field verdicts.",
+          "found": "Blocked before substantive review. Golden and counts checks pass. Accounting reports 763 unadjudicated findings; comparator accounting reports 72 across 102 formula rules. Targeted Lean and boundary checks remained queued behind the shared Lake slot and were stopped. No rule defects or legal conclusions are asserted.",
+          "notChecked": [
+            "French version",
+            "case law",
+            "guidance divergence",
+            "provisions outside the closure",
+            "versions after the pinned date",
+            "All 494 rules and their fields: no substantive rule-by-rule judgment was completed.",
+            "Error patterns 1–106 were not applied to individual rules.",
+            "Applicability, commencement, transition and savings evidence was not packet-checked.",
+            "Boundary suite and full lake build were not completed; the targeted Lean process remained queued for the shared Lake slot."
+          ],
+          "artifact": "verifications/eta-rebates/openai-codex-gpt-6-2026-12-19.json and verifications/eta-rebates/openai-codex-gpt-6-2026-12-19.md"
         }
       ],
       "dependsOn": []
