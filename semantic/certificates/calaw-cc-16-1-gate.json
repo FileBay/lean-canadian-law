@@ -84,7 +84,7 @@
   "freshness_inputs": {
     "source_sha256": "d65494a2a872b0f50673c5361f8c1023c6fcfc280b3dffcbc971796e263da711",
     "interpretation_sha256": "986ac257f237a930e9c1565a20175a3c337251a4180158f008cc04ee3dac29a9",
-    "declaration_fingerprint": "be82c5e6392592adfc5ab9f4848fb8055df7068e9db60095802a6d4fa6823e29",
+    "declaration_fingerprint": "93183f4bdea741c7fc89acda3c73a1d35ee7b80d1ab60b9712b3dfff72b3f611",
     "toolchain": "leanprover/lean4:v4.23.0",
     "binding_sha256": "003a2e9fff9cb53e88512d8cb4380fc04a9626ac149bc284ca4cadabedf1aa74"
   },
@@ -149,5 +149,5 @@
     "dependencies": [],
     "expected_scope": "Criminal Code s. 16(1) (CC-16-1). Typed condition before overrides. Test: sufferingFromMentalDisorder & (incapableOfAppreciatingNatureAndQuality | incapableOfKnowingActWasWrong)."
   },
-  "envelope_id": "f79b03e95f2a4ac558c96084da95ee4b62645e8bc571e3fd9f8f27ed2027543b"
+  "envelope_id": "cbedcf5bd50b807dcabf0f9cb49d7ff7f1d3b4e7ebf2853c2cf352e48cc3c692"
 }

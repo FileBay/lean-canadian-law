@@ -85,7 +85,7 @@
   "freshness_inputs": {
     "source_sha256": "ec22912ae225ffc8e034c3ca215584e0a15643ef8dc01febff0c3ead8f04c635",
     "interpretation_sha256": "c1ec28f8c56e0f1bf86bc89eb5789967c729386b5857839a78dcfb774747f353",
-    "declaration_fingerprint": "be82c5e6392592adfc5ab9f4848fb8055df7068e9db60095802a6d4fa6823e29",
+    "declaration_fingerprint": "93183f4bdea741c7fc89acda3c73a1d35ee7b80d1ab60b9712b3dfff72b3f611",
     "toolchain": "leanprover/lean4:v4.23.0",
     "binding_sha256": "3667946974779d03e5a2006dc55d53a87d2b8e019af620db96946bd1dcd19b65"
   },
@@ -167,5 +167,5 @@
     "dependencies": [],
     "expected_scope": "Subsection 252(1) over supplied findings: the ordinary meaning and the four extensions, with both parts of paragraph (b). The findings are outside the proof."
   },
-  "envelope_id": "61988dc306537ba99b4c66e00c5181b5399153fce64029c7ca0584225cd63daa"
+  "envelope_id": "e4c4cc1a739785ebcb39e415ba5be3c393fa85250e07b151f1fec4651557ef2d"
 }

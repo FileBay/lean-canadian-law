@@ -85,7 +85,7 @@
   "freshness_inputs": {
     "source_sha256": "0bf43c6f38ab6f2deafdc1b3ed38858ae4eeea11aeae1c5825e248f4bc9a185f",
     "interpretation_sha256": "c049cff6c2b13b4beaa6a10156f08707a08676da7e6c65a098827562a94558ce",
-    "declaration_fingerprint": "be82c5e6392592adfc5ab9f4848fb8055df7068e9db60095802a6d4fa6823e29",
+    "declaration_fingerprint": "93183f4bdea741c7fc89acda3c73a1d35ee7b80d1ab60b9712b3dfff72b3f611",
     "toolchain": "leanprover/lean4:v4.23.0",
     "binding_sha256": "1ccc7a2dd7d25caaba644105438f166e9739645717f3a799caf85d45b897b34b"
   },
@@ -161,5 +161,5 @@
     "dependencies": [],
     "expected_scope": "The total in the adjusted income definition only: the individual's supplied income plus the supplied income of the qualified relation, if any. The evaluator is given nil for an absent qualified relation. The exclusions that shape each income are outside the proof."
   },
-  "envelope_id": "a5ea8256602b818ea149f941c9034674b56d74028e3b327276678b90888f50f1"
+  "envelope_id": "24c64453e239d9a5c4072ee8d46513d62ab8f75982e6aa896d6072dd87d6858a"
 }

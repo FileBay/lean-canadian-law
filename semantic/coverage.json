@@ -2,7 +2,7 @@
   "schema": "calaw-semantic-coverage/2",
   "snapshot": "855cdfc65207a6906c414e09a77d7f93267c5356",
   "totals": {
-    "encoded": 9737,
+    "encoded": 9833,
     "verified": 2850,
     "bindings": 2852
   },
@@ -30,7 +30,7 @@
       "verified": 0
     },
     "Criminal Code (C-46)": {
-      "encoded": 3431,
+      "encoded": 3527,
       "verified": 2683
     },
     "Employment Insurance Act (E-5.6)": {
@@ -353,6 +353,12 @@
       "act": "Criminal Code (C-46)",
       "block": "cc-jury-qualifications-empanelling",
       "encoded": 32,
+      "verified": 0
+    },
+    {
+      "act": "Criminal Code (C-46)",
+      "block": "cc-jury-trial-participation-procedure",
+      "encoded": 31,
       "verified": 0
     },
     {
@@ -693,6 +699,12 @@
     },
     {
       "act": "Criminal Code (C-46)",
+      "block": "cc-summary-appeal-procedure",
+      "encoded": 29,
+      "verified": 0
+    },
+    {
+      "act": "Criminal Code (C-46)",
       "block": "cc-summary-appeal-transcript",
       "encoded": 24,
       "verified": 0
@@ -750,6 +762,12 @@
       "block": "cc-theft-robbery",
       "encoded": 43,
       "verified": 43
+    },
+    {
+      "act": "Criminal Code (C-46)",
+      "block": "cc-trial-indictment-records",
+      "encoded": 36,
+      "verified": 0
     },
     {
       "act": "Criminal Code (C-46)",

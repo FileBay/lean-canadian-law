@@ -84,7 +84,7 @@
   "freshness_inputs": {
     "source_sha256": "ab23bc4ab7581dbf4608c9aa99a5e22b86e8f479c395cf7ca99130cc36387857",
     "interpretation_sha256": "529a78b7879192ed8130eecf4dfbc87393e752e542c72cdaed37dbac13b46c45",
-    "declaration_fingerprint": "be82c5e6392592adfc5ab9f4848fb8055df7068e9db60095802a6d4fa6823e29",
+    "declaration_fingerprint": "93183f4bdea741c7fc89acda3c73a1d35ee7b80d1ab60b9712b3dfff72b3f611",
     "toolchain": "leanprover/lean4:v4.23.0",
     "binding_sha256": "ebb798513302e79e4e79e43c2789f1664ac9546e15316db18de4505f61515f44"
   },
@@ -157,5 +157,5 @@
     "dependencies": [],
     "expected_scope": "Criminal Code 302(3) (CC-302-3). Typed condition before overrides. Test: (publishesDefamatoryLibel|threatensToPublishDefamatoryLibel|offersToAbstainFromPublishingDefamatoryLibel|offersToPreventPublicationOfDefamatoryLibel)&(intendsToExtortMoney|intendsToInduceAppointmentOrOfficeOfProfitOrTrust)|(personRefusedMoneyExtortion|personRefusedAppointmentOrOffice)&actsAsResultOfRefusal&(publishesDefamatoryLibel|threatensToPublishDefamatoryLibel)."
   },
-  "envelope_id": "bbd6765bb2099979c78eddfa90ee9e43751b543c95c4516610fbda10f207cad1"
+  "envelope_id": "bfd48f6b7d41fda3eb4bd22f4fbdbcdbdd09a0ff296a840e37cff05bf7567311"
 }

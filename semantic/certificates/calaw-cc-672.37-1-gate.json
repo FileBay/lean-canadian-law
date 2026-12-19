@@ -84,7 +84,7 @@
   "freshness_inputs": {
     "source_sha256": "26e1fb96b72e3bb11fd821c616e4be6680fcc16fecd6abefd19a95a6ac612a04",
     "interpretation_sha256": "d0eee225acd425dbc83ced7ce11b743f44c1f86fbe858b31262093fd89a62ffa",
-    "declaration_fingerprint": "be82c5e6392592adfc5ab9f4848fb8055df7068e9db60095802a6d4fa6823e29",
+    "declaration_fingerprint": "93183f4bdea741c7fc89acda3c73a1d35ee7b80d1ab60b9712b3dfff72b3f611",
     "toolchain": "leanprover/lean4:v4.23.0",
     "binding_sha256": "7a6042b3859bf28208159ebed4c49400f0d3053a07f548612a4d77080ee315b2"
   },
@@ -152,5 +152,5 @@
     "dependencies": [],
     "expected_scope": "Criminal Code 672.37(1) (CC-672.37-1). Declared findings for definition before overrides. Test: employmentForm&(department|crownCorporation|otherFederalEmployer)."
   },
-  "envelope_id": "0eccb7104acbd016538343ad3938482fe19f905a537a2b2e48ed133e12f8e8de"
+  "envelope_id": "889bf5f6c42b65a51c4b47a24429a7d100b2199b395f15f2775d98c52c5c961d"
 }

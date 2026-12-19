@@ -84,7 +84,7 @@
   "freshness_inputs": {
     "source_sha256": "6dded8537e2ebba7ce1cfd5eaad843392cb7ddef5e876b74ca47c2a9ef09fab5",
     "interpretation_sha256": "28af8b44ad22a0c100525f67406f27cd1527c018731482137016913fc2fff537",
-    "declaration_fingerprint": "be82c5e6392592adfc5ab9f4848fb8055df7068e9db60095802a6d4fa6823e29",
+    "declaration_fingerprint": "93183f4bdea741c7fc89acda3c73a1d35ee7b80d1ab60b9712b3dfff72b3f611",
     "toolchain": "leanprover/lean4:v4.23.0",
     "binding_sha256": "df067aa250c284f97ecccdc15ad4e7e02bfadd1cf86578bb59368bcf7a5b6af7"
   },
@@ -147,5 +147,5 @@
     "dependencies": [],
     "expected_scope": "Criminal Code 241.4(1) (CC-241.4-1). Typed condition before overrides. Test: commitsForgeryInRelationToMaidRequest."
   },
-  "envelope_id": "c8461c387b29a3760cfb63c4c0f0e34e531cde2a5b516c2ea32d0a75c14f1a64"
+  "envelope_id": "748e452865dc2d5633166310ed97cd6cc65da2f019f7339704a8327722c0c396"
 }

@@ -84,7 +84,7 @@
   "freshness_inputs": {
     "source_sha256": "5a24bcf2b99ef26007f82c207601685aad81f76eda4144378b866f856ff9c5fa",
     "interpretation_sha256": "776b5f836a318f8328765a31ee4830ab7559ff3f5196d0109a86c6c62e0720ef",
-    "declaration_fingerprint": "be82c5e6392592adfc5ab9f4848fb8055df7068e9db60095802a6d4fa6823e29",
+    "declaration_fingerprint": "93183f4bdea741c7fc89acda3c73a1d35ee7b80d1ab60b9712b3dfff72b3f611",
     "toolchain": "leanprover/lean4:v4.23.0",
     "binding_sha256": "4a50ae57b7acb3c4108a9ab9595d89f0903fa60286c9190a12de58dc4c6e5b2d"
   },
@@ -149,5 +149,5 @@
     "dependencies": [],
     "expected_scope": "Criminal Code 246(a) (CC-246-a). Typed condition before overrides. Test: intendsToEnableOrAssistIndictableOffence&(attemptsToChokeSuffocateOrStrangle|attemptsByChokingMeansToRenderInsensibleOrIncapable)."
   },
-  "envelope_id": "91dd4959dc0e8cd405334a2d5634651bdebaef0292e6b9c83f2273a328187d9c"
+  "envelope_id": "3b89c3fd7a10f0d80972d0caec815b34296e7f77bfc8636fb780d00451954e7e"
 }

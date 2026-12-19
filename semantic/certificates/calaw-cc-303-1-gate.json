@@ -84,7 +84,7 @@
   "freshness_inputs": {
     "source_sha256": "42b618d1078134600906d2879085165c9b0a45594d8277d3447b488c908fb5f6",
     "interpretation_sha256": "113cdcc10d3cb1af47857987f1bdf1db7d721b052666a3d02bb5b50f93be98bc",
-    "declaration_fingerprint": "be82c5e6392592adfc5ab9f4848fb8055df7068e9db60095802a6d4fa6823e29",
+    "declaration_fingerprint": "93183f4bdea741c7fc89acda3c73a1d35ee7b80d1ab60b9712b3dfff72b3f611",
     "toolchain": "leanprover/lean4:v4.23.0",
     "binding_sha256": "8c6a953de52ef9548e139057e8b2a9dae607702fe112f0687d23fe524e289b9c"
   },
@@ -152,5 +152,5 @@
     "dependencies": [],
     "expected_scope": "Criminal Code 303(1) (CC-303-1). Typed condition before overrides. Test: isNewspaperProprietor&defamatoryMatterInsertedAndPublishedInNewspaper&!(proprietorProvesInsertedWithoutKnowledge&proprietorProvesInsertedWithoutNegligence)."
   },
-  "envelope_id": "36049543615571f8f1e2b3a687bc5658841c813e955421b50d678f487b441f45"
+  "envelope_id": "69d77f5c1cf3d769d7fe77cbeb15f4da69fd99743b29bec62aafc75e051cab28"
 }
