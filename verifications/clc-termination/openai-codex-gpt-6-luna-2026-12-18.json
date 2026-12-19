@@ -138,7 +138,7 @@
   ],
   "aggregate": {
     "scope": "4 rules, 32 fields judged (kind, actor, statement, conditions, amounts, formula, overrides, defLinks). EN and FR source text checked for every provision.",
-    "findings": {"wrong": 5, "missing": 1, "contestable": 0},
+    "findings": {"wrong": 4, "missing": 1, "contestable": 0},
     "defectsByField": {"statement": 3, "conditions": 1, "overrides": 1},
     "gapCalls": 5,
     "escalations": 0,
