@@ -3043,6 +3043,23 @@
             "Required checks still apply, as stated in the approval",
             "Case law"
           ]
+        },
+        {
+          "layer": "adversarial",
+          "who": "lawyer agent, independent Layer 5 adversarial rereading (OpenAI Codex, GPT-6 Luna)",
+          "date": "2026-12-19",
+          "sourceVersion": "Justice Canada laws-lois-xml commit 855cdfc65207a6906c414e09a77d7f93267c5356; Criminal Code C-46 English (eng/acts/C-46.xml, SHA-256 acfbc183b0281f0e2817193a002a4a1893bb15abf8ebef5e761d3657b794e518) and French (fra/lois/C-46.xml, SHA-256 b55a7f16c667b5fbe3c6ba37d79570391e8e50f2bdde1f5c5dcf66c91831a679), point-in-time 2026-07-18, XML current-date 2026-07-21; S.C. 2015, c. 13 English (annual-statutes-lois-annuelles/en/2015/2015-c13_E.xml, SHA-256 34037195e61043102bbb3120560914e2b2e5566b8834a0baa82f99351df1afeb) and French (annual-statutes-lois-annuelles/fr/2015/2015-c13_F.XML, SHA-256 281b3476d9817598a58a3b401ff57ddb4c4c4de8d9c38ed45cb54a30651429cd)",
+          "scope": "All 23 rules, all 184 fields; EN/FR comparison of all in-scope provisions; relevant error patterns reviewed.",
+          "found": "10 field findings: kind wrong 1 (CC-380.1-1); actor wrong 5 (all penalty rules, pattern 46); statement wrong 2 and conditions wrong 2 (CC-380.1-1-C and -D, patterns 23/24). Adjudicated independent second-reading disagreement on CC-380.1-1 kind as duty from “it shall consider”; the forGreaterCertainty edge carries the s. 718.2 relationship. Unresolved expiry reach of s. 380.2(3) recorded as a gap call.",
+          "artifact": "verifications/cc-fraud-sentencing-orders/openai-codex-gpt-6-luna-2026-12-19.json",
+          "statementHash": "stmt-072ffc30",
+          "clearsJudgementQueue": false,
+          "notChecked": [
+            "Case law",
+            "Guidance divergence",
+            "Provisions outside the closure",
+            "Versions after the pinned date"
+          ]
         }
       ],
       "dependsOn": [
@@ -5975,6 +5992,24 @@
           ],
           "statementHash": "stmt-1ef89170",
           "clearsJudgementQueue": false
+        },
+        {
+          "layer": "second-reading",
+          "who": "Independent lawyer-agent second-reading, OpenAI Codex GPT-6",
+          "date": "2026-12-19",
+          "sourceVersion": "Justice Canada laws-lois-xml commit 855cdfc65207a6906c414e09a77d7f93267c5356; C-46 EN/FR current-to 2026-07-21, point-in-time 2026-07-18",
+          "scope": "26 rules × 9 fields plus bilingual review, Criminal Code Part XX.1 ss. 672.34–672.44 including s. 672.4",
+          "found": "1 wrong override edge (CC-672.44-2-APPLICATION); 14 contestable fields covering actor, statement, conditions and overrides, including bilingual scope questions and embedded reviewer commentary. Disagrees with 2026-12-16 same-family second reading; see artifact.",
+          "artifact": "verifications/cc-mental-disorder-verdicts-boards/openai-codex-gpt-6-2026-12-19.json",
+          "artifactSha256": "ec53c110504ff970c8f36f1d2a88150a9d915df3057b08a1a5d7613498c002bc",
+          "notChecked": [
+            "Case law",
+            "Guidance divergence",
+            "Provisions outside the closure, including external statutes and definition-closure completeness",
+            "Versions after the pinned date; external commencement and transitional materials"
+          ],
+          "statementHash": "stmt-1ef89170",
+          "clearsJudgementQueue": false
         }
       ],
       "dependsOn": [
@@ -6269,6 +6304,24 @@
           ],
           "statementHash": "stmt-1ef89170",
           "clearsJudgementQueue": false
+        },
+        {
+          "layer": "cross-family-judge",
+          "who": "Independent bilingual cross-family judge (Layer 4), Google Gemini (Gemini 4 Hydrogen High runner + Gemini Pro Orchestrator Neon isolated statutory advisor), blind to drafter and prior second-reading reasoning",
+          "date": "2026-12-19",
+          "sourceVersion": "Justice Canada laws-lois-xml 855cdfc65207a6906c414e09a77d7f93267c5356, C-46 EN/FR point-in-time 2026-07-18, XML current-date 2026-07-21",
+          "scope": "17 of 17 rules and 136 of 136 fields (kind, actor, statement, conditions, amounts, formula, overrides, defLinks), active bilingual C-46 ss. 672.58–672.63, point-in-time 2026-07-18, with verbatim XML anchor verification and Layer 0–2 checks",
+          "found": "2 of 17 rules ok on all 8 fields (100 ok, 19 wrong, 3 missing, 14 contestable across 136 fields; 6 Layer 6 escalations; 0 anchor failures). Wrong (19): CC-672.59-2.{actor} and CC-672.59-2-a..d.{actor} (5x invented non-statutory actor 'the proponent of the medical practitioner's testimony'), CC-672.59-2-b..d.{statement} (3x drop 'other'/'by the medical practitioner', 2-d substitutes 'available in the circumstances' for 'that could, in the circumstances, be specified' + Pattern 95 note), CC-672.6-2.conditions (Pattern 74/95 omits FR trigger and embeds editorial tag), CC-672.61-1.{statement,conditions} (silent FR-only anti-deeming blend; narrows categorical bar to 'proposed treatment' and misstates 'prescribed' regulation as medical prescription), CC-672.61-2-PSYCHOSURGERY.statement (broadens 'treating psychiatric illness' to 'psychiatric treatment', drops 'continuity of', omits FR 'indwelling'/'pulsed' divergence, Pattern 95), CC-672.62-1.statement (imports unverified R. v. Conception case law and 'terms, including timing'), CC-672.63-START.{kind,conditions} (applicationGate with empty overrides instead of definition; omits later-day specification branch), CC-672.63-DURATION.{kind,statement,conditions,overrides} (saving with circular self-referential exception edge on duration limit; unanchored s. 672.58 non-enlargement gloss; omits conjunctive Review Board termination condition). Missing (3): CC-672.59-2-d.defLinks (CC-672.1-ACCUSED, Pattern 17), CC-672.61-2-ECT.defLinks (CC-2-MENTAL-DISORDER, Pattern 17), CC-672.61-2-PSYCHOSURGERY.conditions (neurological exclusion and 'clearly demonstrable'/'existe réellement' test, Pattern 42). Contestable (14): CC-672.59-1/672.6-1/672.62-1.overrides (exception vs subjectTo on applicationGate), CC-672.59-2/2-a..d.kind (duty vs definition/applicationGate), CC-672.59-2.statement (EN 'assessment' noun vs FR 'a évalué l’état mental' verb), CC-672.6-1.conditions (polarity inversion), CC-672.6-2/61-2-ECT.statement (Pattern 95 'Reserve...' commands), CC-672.62-2.kind (permission vs power), CC-672.63-START.overrides (empty overrides under applicationGate). Accounting T1 flags on CC-672.58-TREATMENT and CC-672.58-NONCUSTODIAL confirmed false positives. No rules were modified by this run.",
+          "artifact": "verifications/cc-mental-disorder-treatment-orders/google-gemini-4-hydrogen-high-2026-12-19.json",
+          "artifactSha256": "ca701883b07c16fb9d6a9464aa997e3b0214bd709a760765fb9e3564e9450a56",
+          "notChecked": [
+            "case law",
+            "guidance divergence",
+            "provisions outside the closure",
+            "versions after the pinned date"
+          ],
+          "statementHash": "stmt-1ef89170",
+          "clearsJudgementQueue": true
         }
       ],
       "dependsOn": [
@@ -10047,6 +10100,26 @@
             "full lake build"
           ],
           "artifact": "verifications/eta-rebates/openai-codex-gpt-6-luna-2026-12-15.json and verifications/eta-rebates/openai-codex-gpt-6-luna-2026-12-15.md"
+        },
+        {
+          "layer": "second-reading",
+          "who": "independent lawyer agent: OpenAI Codex (GPT-6); drafter family not recorded in this block entry on main",
+          "date": "2026-12-19",
+          "sourceVersion": "Excise Tax Act (E-15), Justice Canada XML snapshot 855cdfc65207a6906c414e09a77d7f93267c5356, English and French, lims:pit-date 2026-10-29; rules JSON SHA-256 e6e2dacda3c5c73e1b99df303d5ca4a8ae1290dd51c24193c894f95a8f9058e2",
+          "scope": "Intended all 494 rules and all fields; actual mechanical pre-pass only, no substantive rule-field verdicts.",
+          "found": "Blocked before substantive review. Golden and counts checks pass. Accounting reports 763 unadjudicated findings; comparator accounting reports 72 across 102 formula rules. Targeted Lean and boundary checks remained queued behind the shared Lake slot and were stopped. No rule defects or legal conclusions are asserted.",
+          "notChecked": [
+            "French version",
+            "case law",
+            "guidance divergence",
+            "provisions outside the closure",
+            "versions after the pinned date",
+            "All 494 rules and their fields: no substantive rule-by-rule judgment was completed.",
+            "Error patterns 1–106 were not applied to individual rules.",
+            "Applicability, commencement, transition and savings evidence was not packet-checked.",
+            "Boundary suite and full lake build were not completed; the targeted Lean process remained queued for the shared Lake slot."
+          ],
+          "artifact": "verifications/eta-rebates/openai-codex-gpt-6-2026-12-19.json and verifications/eta-rebates/openai-codex-gpt-6-2026-12-19.md"
         }
       ],
       "dependsOn": []
