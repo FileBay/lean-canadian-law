@@ -4889,6 +4889,24 @@
           ],
           "statementHash": "stmt-42b5e09e",
           "clearsJudgementQueue": false
+        },
+        {
+          "layer": "cross-family-judge",
+          "who": "Independent bilingual cross-family judge (Layer 4), Google Gemini (Gemini Hydrogen (High) runner + Orchestrator (Neon) isolated statutory advisor), blind to drafter and prior second-reading reasoning",
+          "date": "2026-12-19",
+          "sourceVersion": "Justice Canada laws-lois-xml 855cdfc65207a6906c414e09a77d7f93267c5356, C-46 EN/FR point-in-time 2026-07-18, XML current-date 2026-07-21",
+          "scope": "47 of 47 rules and 376 of 376 fields (kind, actor, statement, conditions, amounts, formula, overrides, defLinks), active bilingual C-46 ss. 599-605 with ss. 599(2), 602, and 604 repeal markers, verbatim XML anchor verification and Layer 0-2 checks",
+          "found": "14 of 47 rules ok on all 8 fields (318 ok, 17 wrong, 12 missing, 29 contestable across 376 fields; 3 Layer 6 bilingual escalations; 0 anchor failures). Wrong (17): CC-600, CC-601-6, CC-605-2 kind (applicationGate instead of power/definition/prohibition-penalty, Pattern 13); CC-601-6, CC-601-10, CC-601-11, CC-605-2 actor ('the Criminal Code' / 'authority applying the procedural rule' instead of 'the Act' / 'Every one', Pattern 46); CC-599-3, CC-601-9, CC-605-2 statement (objective 'appropriate' vs 'thinks proper', out-of-scope s. 581(4) commentary per Pattern 95, impersonal contempt); CC-601-5-COSTS conditions (wrongly inherits CAN_ADJOURN contradicting FR semicolon); CC-601-1, CC-601-4.1, CC-601-8-IMMATERIAL, CC-601-9, CC-603-POSTPONEMENT, CC-605-1 overrides (self-loops, circular saving targets with empty notes, unlinked 601(1)/(2)/(3) targets, lexical FP on 'subject to such terms'). Missing (12): CC-599-3, CC-601-1, CC-601-11, CC-605-1 conditions (Patterns 31); CC-601-11 overrides (Pattern 36/101); CC-601-3-b, CC-601-4-a..e, CC-601-5-COSTS defLinks (CC-2-IND, Pattern 17). Contestable (29): CC-599-1-a, CC-599-1-b, CC-601-4.1 defLinks; 8 generic actor fields; 8 statement precision/directive/bilingual points; 5 conditions points; 5 overrides points. Bilingual Daoust pass: 22 agree, 22 diverge-shared-meaning, 3 diverge-escalate (CC-601-1, CC-601-1-CURE, CC-601-5). 11 out-of-scope EN CC-601-10 D1 flags and 3 raw FR quote flags confirmed non-defects. No rules were modified by this run.",
+          "artifact": "verifications/cc-jury-venue-amendment-records/google-gemini-4-hydrogen-high-2026-12-19.json",
+          "artifactSha256": "f0db9cffd1cc15c8c82dc4480c3ae19fa5ebf7fed8c76465623acf279e84f36d",
+          "notChecked": [
+            "case law",
+            "guidance divergence",
+            "provisions outside the closure",
+            "versions after the pinned date"
+          ],
+          "statementHash": "stmt-42b5e09e",
+          "clearsJudgementQueue": true
         }
       ],
       "dependsOn": [
