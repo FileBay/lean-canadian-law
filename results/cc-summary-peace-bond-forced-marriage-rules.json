@@ -84,7 +84,7 @@
     "section": "810.02",
     "kind": "power",
     "actor": "the provincial court judge",
-    "statement": "On the required evidentiary finding, the provincial court judge hearing the parties may order the defendant to enter into a recognizance to keep the peace and be of good behaviour for at most twelve months. For a §810.02 order against a young person, subsection 14(2) of the Youth Criminal Justice Act supplies exclusive youth justice court jurisdiction and the adapted procedure.",
+    "statement": "On the required evidentiary finding, the provincial court judge hearing the parties may order the defendant to enter into a recognizance to keep the peace and be of good behaviour for at most twelve months. External applicability: YCJA subsection 14(2) gives the youth justice court exclusive jurisdiction for an order against a young person and applies that Act with necessary modifications. Sections 2 and 13 supply the applicable meaning and court designation. That forum is recorded in prose.",
     "conditions": [
       "The parties appear before the provincial court judge under section 810.02.",
       "The hearing judge is satisfied by the evidence adduced that the informant has reasonable grounds for the fear referred to in subsection 810.02(1)."
@@ -111,7 +111,7 @@
     "section": "810.02",
     "kind": "power",
     "actor": "the provincial court judge",
-    "statement": "With the same evidentiary finding and the additional finding of a prior conviction for any of the three referred offences, the judge may order a recognizance for at most two years. For a §810.02 order against a young person, subsection 14(2) of the Youth Criminal Justice Act supplies exclusive youth justice court jurisdiction and the adapted procedure.",
+    "statement": "With the same evidentiary finding and the additional finding of a prior conviction for any of the three referred offences, the judge may order a recognizance for at most two years. External applicability: YCJA subsection 14(2) gives the youth justice court exclusive jurisdiction for an order against a young person and applies that Act with necessary modifications. Sections 2 and 13 supply the applicable meaning and court designation. That forum is recorded in prose.",
     "conditions": [
       "The parties appear before the provincial court judge under section 810.02.",
       "The hearing judge is satisfied by the evidence adduced that the informant has reasonable grounds for the fear referred to in subsection 810.02(1).",
@@ -147,11 +147,11 @@
     "section": "810.02",
     "kind": "power",
     "actor": "the provincial court judge",
-    "statement": "If the adult defendant fails or refuses to enter into the ordered recognizance, the judge may commit the defendant to prison for up to twelve months. Where the defendant is a young person, YCJA subsection 14(2) supplies the separate sanctions in subsection 42(2), with a thirty-day maximum for a paragraph 42(2)(n) custody and supervision order. Breach after entry falls under section 811.",
+    "statement": "Under subsection 810.02(5), the judge may commit the defendant to prison for up to twelve months when the defendant fails or refuses to enter the ordered recognizance. External applicability: for a defendant who is a young person under the YCJA, subsection 14(2) directs the youth justice court to the sanctions in subsection 42(2), with a thirty-day maximum for a paragraph 42(2)(n) custody and supervision order. That separate regime is recorded in prose. The Code section 811 breach offence concerns a later stage after entry into a recognizance.",
     "conditions": [
       "The judge orders the defendant to enter the section 810.02 recognizance.",
       "The defendant fails or refuses to enter into the ordered recognizance.",
-      "The adult Code disposition applies. Subsection 14(2) of the Youth Criminal Justice Act supplies a separate route for young defendants."
+      "External YCJA subsection 14(2): this Code committal route applies where the statutory young-person sanctions route does not govern the defendant."
     ],
     "overrides": [],
     "quote": "may commit the defendant to prison for a term not exceeding 12 months",
@@ -382,7 +382,7 @@
     "section": "810.02",
     "kind": "duty",
     "actor": "the provincial court judge",
-    "statement": "When framing the recognizance, the judge must address whether the safety of the defendant or someone else makes it desirable to prohibit possession of any one or more of these classes, including all of them: firearms, cross-bows, prohibited weapons, restricted weapons, prohibited devices, firearm parts, ammunition, prohibited ammunition and explosive substances. English says the judge shall consider whether it is desirable. French says the judge must decide whether it is desirable. This assessment precedes the conditional duty to add the prohibition and specify its period. This list applies from September 1, 2024. The earlier version did not list firearm parts separately. Classification of particular things and the scope of ancillary firearms legislation remain outside this record.",
+    "statement": "When framing the recognizance, the judge must address whether the safety of the defendant or someone else makes it desirable to prohibit possession of any one or more of these classes, including all of them: firearms, cross-bows, prohibited weapons, restricted weapons, prohibited devices, firearm parts, ammunition, prohibited ammunition and explosive substances. English says the judge shall consider whether it is desirable. French says the judge must decide whether it is desirable. This assessment precedes the conditional duty to add the prohibition and specify its period. This list applies from September 1, 2024. The earlier version did not list firearm parts separately. Code section 2 defines firearm and explosive substance. Section 2.1 adopts the subsection 84(1) meanings for the other seven listed terms across the Code. Those external definitions and the classification of particular things remain unencoded here.",
     "conditions": [
       "The judge is deciding what conditions to include in a recognizance under section 810.02."
     ],
@@ -422,7 +422,7 @@
     "section": "810.02",
     "kind": "duty",
     "actor": "the provincial court judge",
-    "statement": "After adding a subsection 810.02(7) condition, the judge must specify in the recognizance how the listed things in the defendant’s possession are to be surrendered, disposed of, detained, stored or dealt with.",
+    "statement": "After adding a subsection 810.02(7) condition, the judge must specify in the recognizance how the things referred to in subsection (7) and in the defendant’s possession are to be surrendered, disposed of, detained, stored or dealt with. The French directs the recognizance to set out the manner of surrender, detention, storage or disposal in that same judicial setting. The English adds an express general handling alternative. Outcomes depending on that difference are reserved. The referenced object definitions come from section 2 and sections 2.1 and 84(1) as identified under subsection (7).",
     "conditions": [
       "The judge adds a condition described in subsection 810.02(7) to the recognizance."
     ],
@@ -441,7 +441,7 @@
     "section": "810.02",
     "kind": "duty",
     "actor": "the provincial court judge",
-    "statement": "After adding a subsection 810.02(7) condition, the judge must specify in the recognizance how the authorizations, licences and registration certificates held by the defendant are to be surrendered.",
+    "statement": "After adding a subsection 810.02(7) condition, the judge must specify in the recognizance how the authorizations, licences and registration certificates held by the defendant are to be surrendered. The French directs the recognizance to set out how to surrender those instruments for which the defendant is the holder. The same subsection (7) judicial setting applies. Where used in relation to the terms listed in section 2.1, these instruments take their subsection 84(1) meaning and are issued under the Firearms Act. Those external definitions are unencoded here.",
     "conditions": [
       "The judge adds a condition described in subsection 810.02(7) to the recognizance."
     ],

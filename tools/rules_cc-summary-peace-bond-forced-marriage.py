@@ -72,8 +72,15 @@ PRIOR = "The same judge is also satisfied that the defendant was previously conv
 FRAMING = "The judge is deciding what conditions to include in a recognizance under section 810.02."
 STANDARD = "The proposed condition is reasonable and the judge considers it desirable to secure the defendant’s good conduct."
 NON_ENTRY = "The defendant fails or refuses to enter into the ordered recognizance."
-ADULT = "The adult Code disposition applies. Subsection 14(2) of the Youth Criminal Justice Act supplies a separate route for young defendants."
-YOUTH = "For a §810.02 order against a young person, subsection 14(2) of the Youth Criminal Justice Act supplies exclusive youth justice court jurisdiction and the adapted procedure."
+NON_ENTRY_ROUTE = (
+    "External YCJA subsection 14(2): this Code committal route applies where the statutory young-person sanctions "
+    "route does not govern the defendant."
+)
+YOUTH_FORUM = (
+    "External applicability: YCJA subsection 14(2) gives the youth justice court exclusive jurisdiction for an "
+    "order against a young person and applies that Act with necessary modifications. Sections 2 and 13 supply "
+    "the applicable meaning and court designation. That forum is recorded in prose."
+)
 POSSESSION_LIST = (
     "firearms, cross-bows, prohibited weapons, restricted weapons, prohibited devices, firearm parts, "
     "ammunition, prohibited ammunition and explosive substances"
@@ -123,26 +130,28 @@ DATA = [
     rule("810.02(3)", "power", BENCH,
          "On the required evidentiary finding, the provincial court judge hearing the parties may order the "
          "defendant to enter into a recognizance to keep the peace and be of good behaviour for at most twelve months. "
-         f"{YOUTH}",
+         f"{YOUTH_FORUM}",
          "to keep the peace and be of good behaviour for a period of not more than 12 months",
          conditions=(HEARING, FEAR), definitions=(INFORMANT, JUDGE, ORDER),
          amounts=(("ordinary recognizance maximum months", 12, 1),)),
     rule("810.02(4)", "power", BENCH,
          "With the same evidentiary finding and the additional finding of a prior conviction for any of the "
          "three referred offences, the judge may order a recognizance for at most two years. "
-         f"{YOUTH}",
+         f"{YOUTH_FORUM}",
          "for a period of not more than two years",
          conditions=(HEARING, FEAR, PRIOR), definitions=(INFORMANT, JUDGE, ORDER),
          amounts=(("extended recognizance maximum years", 2, 1),),
          overrides=(exception("810.02(3)", "However, if the provincial court judge is also satisfied",
                               "The additional listed prior conviction finding permits the two-year ceiling."),)),
     rule("810.02(5)", "power", BENCH,
-         "If the adult defendant fails or refuses to enter into the ordered recognizance, the judge may commit "
-         "the defendant to prison for up to twelve months. Where the defendant is a young person, YCJA subsection "
-         "14(2) supplies the separate sanctions in subsection 42(2), with a thirty-day maximum for a "
-         "paragraph 42(2)(n) custody and supervision order. Breach after entry falls under section 811.",
+         "Under subsection 810.02(5), the judge may commit the defendant to prison for up to twelve months when "
+         "the defendant fails or refuses to enter the ordered recognizance. External applicability: for a defendant "
+         "who is a young person under the YCJA, subsection 14(2) directs the youth justice court to the sanctions "
+         "in subsection 42(2), with a thirty-day maximum for a paragraph 42(2)(n) custody and supervision order. "
+         "That separate regime is recorded in prose. The Code section 811 breach offence concerns a later stage "
+         "after entry into a recognizance.",
          "may commit the defendant to prison for a term not exceeding 12 months",
-         conditions=("The judge orders the defendant to enter the section 810.02 recognizance.", NON_ENTRY, ADULT),
+         conditions=("The judge orders the defendant to enter the section 810.02 recognizance.", NON_ENTRY, NON_ENTRY_ROUTE),
          definitions=(JUDGE, ORDER), amounts=(("adult non-entry committal maximum months", 12, 1),)),
     rule("810.02(6)", "power", BENCH,
          "The judge may add any reasonable conditions the judge considers desirable to secure the defendant’s "
@@ -190,8 +199,9 @@ DATA = [
          f"them: {POSSESSION_LIST}. English says the judge shall consider whether it is desirable. French says the "
          "judge must decide whether it is desirable. This assessment precedes the conditional duty to add the "
          "prohibition and specify its period. This list applies from September 1, 2024. The earlier version did not list "
-         "firearm parts separately. Classification of particular things and the scope of ancillary firearms "
-         "legislation remain outside this record.",
+         "firearm parts separately. Code section 2 defines firearm and explosive substance. Section 2.1 adopts the "
+         "subsection 84(1) meanings for the other seven listed terms across the Code. Those external definitions "
+         "and the classification of particular things remain unencoded here.",
          "shall consider whether it is desirable, in the interests of the defendant’s safety or that of any other person",
          limb="CONSIDER", conditions=(FRAMING,), definitions=(JUDGE, ORDER, PERSON)),
     rule("810.02(7)", "duty", BENCH,
@@ -201,12 +211,20 @@ DATA = [
          limb="ADD", conditions=(FRAMING, FIREARM_FINDING), definitions=(JUDGE, ORDER)),
     rule("810.02(8)", "duty", BENCH,
          "After adding a subsection 810.02(7) condition, the judge must specify in the recognizance how the "
-         "listed things in the defendant’s possession are to be surrendered, disposed of, detained, stored or dealt with.",
+         "things referred to in subsection (7) and in the defendant’s possession are to be surrendered, disposed "
+         "of, detained, stored or dealt with. The French directs the recognizance to set out the manner of "
+         "surrender, detention, storage or disposal in that same judicial setting. The English adds an express "
+         "general handling alternative. Outcomes depending on that difference are reserved. The referenced "
+         "object definitions come from section 2 and sections 2.1 and 84(1) as identified under subsection (7).",
          "that are in the defendant’s possession are to be surrendered, disposed of, detained, stored or dealt with",
          limb="THINGS", conditions=(FIREARM_CONDITION,), definitions=(JUDGE, ORDER)),
     rule("810.02(8)", "duty", BENCH,
          "After adding a subsection 810.02(7) condition, the judge must specify in the recognizance how the "
-         "authorizations, licences and registration certificates held by the defendant are to be surrendered.",
+         "authorizations, licences and registration certificates held by the defendant are to be surrendered. "
+         "The French directs the recognizance to set out how to surrender those instruments for which the "
+         "defendant is the holder. The same subsection (7) judicial setting applies. Where used in relation to "
+         "the terms listed in section 2.1, these instruments take their subsection 84(1) meaning and are issued "
+         "under the Firearms Act. Those external definitions are unencoded here.",
          "how the authorizations, licences and registration certificates that are held by the defendant are to be surrendered",
          limb="DOCUMENTS", conditions=(FIREARM_CONDITION,), definitions=(JUDGE, ORDER)),
     rule("810.02(9)", "power", "a provincial court judge",
@@ -232,7 +250,7 @@ GOLDEN_CONDITIONS = (
     ("extension_retains_evidence", "CC-810.02-4", FEAR),
     ("extension_needs_prior", "CC-810.02-4", PRIOR),
     ("non_entry_gate", "CC-810.02-5", NON_ENTRY),
-    ("non_entry_adult_gate", "CC-810.02-5", ADULT),
+    ("non_entry_external_route", "CC-810.02-5", NON_ENTRY_ROUTE),
     ("passport_scope", "CC-810.02-6-c", FRAMING),
     ("geographic_standard", "CC-810.02-6-f", STANDARD),
     ("weapons_positive_decision", "CC-810.02-7-ADD", FIREARM_FINDING),
