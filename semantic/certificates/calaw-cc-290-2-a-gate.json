@@ -84,7 +84,7 @@
   "freshness_inputs": {
     "source_sha256": "62be6814dea1b4c30217174312b1829d16b7cfadd7f5881937147562b4a4ce05",
     "interpretation_sha256": "3cf66234e05135524d0619810058f23f8089c0495656c247c37230bd7799fb01",
-    "declaration_fingerprint": "6ce3045a25baac234f04c409f4f85bf46bf67185e29078273b0a24a839d597d6",
+    "declaration_fingerprint": "8fbcff19b26f5539e4845857c13af195129d0ab8142d8ab6d6cc099b98b38f2f",
     "toolchain": "leanprover/lean4:v4.23.0",
     "binding_sha256": "c6fb8cd8bf58deb718ffe3603b131026f4fefa5aa3ef88acc6a5692c99f71bba"
   },
@@ -151,5 +151,5 @@
     "dependencies": [],
     "expected_scope": "Criminal Code 290(2)(a) (CC-290-2-a). Typed condition before overrides. Test: believesSpouseIsDead&beliefInGoodFaith&beliefOnReasonableGrounds."
   },
-  "envelope_id": "af3c1ac95a9725eea36f5d1a26a5855bdff185e7e3616adae36e211b879c6ba5"
+  "envelope_id": "7720fa2d7c73320ce851b3927c8e83bad1df035c87656a7285e8e19fbb67471c"
 }
