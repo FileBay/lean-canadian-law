@@ -5196,20 +5196,34 @@
     },
     {
       "act": "Criminal Code (C-46)",
-      "claimIssue": null,
-      "claimedOn": null,
-      "holder": null,
+      "claimIssue": 1717,
+      "claimedOn": "2026-12-19",
+      "holder": "IntoTheDerk",
       "id": "cc-jury-trial-participation-procedure",
       "landedOn": null,
-      "notes": "Split from cc-jury-trials per Steward's decision on claim issue #1510. This partition retains #1510 and predecessor #975.",
+      "notes": "31 rules cover all 10 registry sections; 2 defined terms are encoded here and 13 linked from completed slices. Definition closure: 15 terms (organization, counsel, prosecutor, indictment, audioconference, videoconference, unfit to stand trial, person, Attorney General, count, mental disorder, justice, provincial court judge, chairperson, Review Board). Named gaps: no general s. 2 definitions for court/judge; writ of habeas corpus meaning; substantive ss. 715.231–715.241 remote-attendance rules. Limitations: s. 650(1.1) EN/FR duration divergence; s. 650.01(4) EN/FR order-trigger difference; s. 652.1(2) method specified for 13/14 jurors only. Golden cases were recorded after the first data pass, before blind review and correction. No typed formulas; comparator, boundary and properties are not-applicable. Independent blind second reading: 27 pass, 4 limited, 0 fail; no findings sustained or applied; see verifications/cc-jury-trial-participation-procedure/blind-second-reading.json. Statement hash: stmt-b4ca1b4f, from claim issue #1717.",
       "scope": "Part XX: ss. 650 to 654, including 650.01, 650.02, 650.1, 652.1 and 653.1. Split from cc-jury-trials per Steward's decision on claim issue #1510.",
-      "status": "unclaimed",
+      "status": "done",
       "title": "Jury trial participation and procedure",
-      "updated": "2026-12-17",
-      "verifications": [],
+      "updated": "2026-12-19",
+      "verifications": [
+        {
+          "file": "verifications/cc-jury-trial-participation-procedure/blind-second-reading.json",
+          "role": "independent blind second reader",
+          "model": "OpenAI Codex, GPT-6 Luna (gpt-6-luna runner)",
+          "date": "2026-12-19",
+          "sourceVersion": "Justice Canada laws-lois-xml commit 855cdfc65207a6906c414e09a77d7f93267c5356; C-46 EN/FR, point-in-time 2026-07-18",
+          "tally": "27 pass, 4 limited, 0 fail; 0 sustained; 0 applied; 0 not sustained"
+        }
+      ],
       "dependsOn": [
-        "pilot-cc"
-      ]
+        "pilot-cc",
+        "cc-jury-qualifications-empanelling",
+        "cc-jury-prior-convictions-jurisdiction",
+        "cc-appeals-supreme-court",
+        "cc-mental-disorder-definitions"
+      ],
+      "sourceVersion": "Justice Canada laws-lois-xml commit 855cdfc65207a6906c414e09a77d7f93267c5356, Criminal Code C-46 EN/FR, point in time 2026-07-18; XML current-date 2026-07-21"
     },
     {
       "act": "Criminal Code (C-46)",
