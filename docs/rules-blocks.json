@@ -4269,6 +4269,24 @@
           ],
           "statementHash": "stmt-eaea42af",
           "clearsJudgementQueue": false
+        },
+        {
+          "layer": "second-reading",
+          "who": "Independent lawyer agent, OpenAI Codex GPT-6 Luna",
+          "date": "2026-12-19",
+          "sourceVersion": "Justice Canada laws-lois-xml 855cdfc65207a6906c414e09a77d7f93267c5356, C-46 EN/FR, point in time 2026-07-18, XML current-date 2026-07-21",
+          "scope": "All 32 rules, all 256 fields, bilingual EN/FR text, definitions and override neighborhoods; Layers 3–7.",
+          "found": "18 contestable fields (statement 9, conditions 1, actor 4, kind 4); one wrong overrides field (CC-746.1-1 exception target). See raw verdicts for exact quotes, gaps and escalations.",
+          "artifact": "verifications/cc-custody-administration/openai-codex-gpt-6-luna-2026-12-19.json",
+          "artifactSha256": "5e6b095799c467d712d4d8afdc68c011c1e6b4e07c7d828bc170679e0508f6a6",
+          "notChecked": [
+            "case law",
+            "guidance divergence",
+            "provisions outside the closure",
+            "versions after the pinned date"
+          ],
+          "statementHash": "stmt-eaea42af",
+          "clearsJudgementQueue": false
         }
       ],
       "dependsOn": [
