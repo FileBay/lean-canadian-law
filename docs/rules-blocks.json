@@ -6069,6 +6069,26 @@
           ],
           "statementHash": "stmt-1ef89170",
           "clearsJudgementQueue": false
+        },
+        {
+          "layer": "second-reading",
+          "who": "Independent lawyer-agent verification run, OpenAI Codex GPT-6 (exact deployment version not surfaced); drafter family not recorded in the block entry on main, so same-family status cannot be established",
+          "date": "2026-12-19",
+          "sourceVersion": "Justice Canada laws-lois-xml 855cdfc65207a6906c414e09a77d7f93267c5356, C-46 EN/FR, point-in-time 2026-07-18, XML current-date 2026-07-21",
+          "scope": "All 28 rules and 224 fields across Criminal Code Part XX.1 ss. 672.72–672.78; bilingual EN/FR text; statement hash stmt-1ef89170",
+          "found": "One missing override edge (CC-672.75) and two contestable statement fields (CC-672.74-1; CC-672.74-2-TIME). Disagrees with the prior Steward reread on these three fields. Mechanical checks clean; historical commencement, transition and savings boundaries outside the pinned consolidation were not reconstructed.",
+          "artifact": "verifications/cc-mental-disorder-appeals/openai-codex-gpt-6-2026-12-19.md and verifications/cc-mental-disorder-appeals/openai-codex-gpt-6-2026-12-19.json",
+          "artifactSha256": "468b24427d4538d77b9206ebcee8f3c4bc0c9d41b100f2028a2bc630d48609cf",
+          "rawArtifactSha256": "ababfaa5dd22f42ebb9d9dca2608ad051f6a26d1638dd32ae45297d6a914988c",
+          "notChecked": [
+            "Case law",
+            "Guidance divergence",
+            "Provisions outside the supplied definition/dependency closure",
+            "Versions after the pinned date",
+            "Amending-Act commencement, transitional and savings boundaries for historical fact dates"
+          ],
+          "statementHash": "stmt-1ef89170",
+          "clearsJudgementQueue": false
         }
       ],
       "dependsOn": [
