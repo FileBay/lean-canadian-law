@@ -47,6 +47,12 @@ PROVIDERS = {
 ORDINARY = "The criminal proceeding is outside Nunavut."
 NUNAVUT = "The criminal proceeding is in Nunavut."
 PART_XIX = "The proceeding is under Part XIX."
+TRIED_UNDER_PART_XIX = "The accused is tried under Part XIX."
+JOINT_INFORMATION = (
+    "Two or more persons are charged in one information. The English text says they are jointly charged. "
+    "The French text states the single-information requirement without a separate jointness label. "
+    "A result that depends on a separate jointness test is reserved."
+)
 JUDGE = "the judge or provincial court judge, as applicable"
 PREFERRER = "the person entitled to prefer the indictment"
 TRIAL_COURT = "the court applying Part XIX"
@@ -116,7 +122,7 @@ DATA = [
          "The decision-maker may decline to record an election, re-election or deemed election for trial by a provincial court judge or by a judge without a jury.",
          "may decline to record any election, re-election or deemed election for trial by a provincial court judge or a judge without a jury",
          "le juge de paix ou le juge de la cour provinciale ou le juge peut refuser d’enregistrer",
-         (ORDINARY, "Two or more persons are jointly charged in an information.",
+         (ORDINARY, JOINT_INFORMATION,
           "Their elections, re-elections and deemed elections do not all select the same mode of trial."),
          (JUSTICE, PROVINCIAL_JUDGE, PERSON),
          (edge("notwithstanding", "other provisions of Part XIX", "Despite any other provision of this Part",
@@ -125,7 +131,7 @@ DATA = [
          "The decision-maker may decline to record an election, re-election or deemed election for trial by a judge without a jury. The French labels the choice subject to refusal « le choix » after listing all three routes in the trigger. A result that depends on a narrower reading of that French label is reserved.",
          "may decline to record any election, re-election or deemed election for trial by a judge without a jury",
          "peut refuser d’enregistrer le choix d’être jugé par un juge sans jury",
-         (NUNAVUT, "Two or more persons are jointly charged in an information.",
+         (NUNAVUT, JOINT_INFORMATION,
           "Their elections, re-elections and deemed elections do not all select the same mode of trial."),
          (JUSTICE, PERSON),
          (edge("notwithstanding", "other provisions of Part XIX", "Despite any other provision of this Part",
@@ -182,12 +188,12 @@ DATA += jury_requirement(
     "sauf s’il y en a déjà eu une",
 )
 
-GUILT = (PART_XIX, "The judge determines that the accused is guilty of an offence by accepting a guilty plea or making a finding of guilt.")
+GUILT = (TRIED_UNDER_PART_XIX, "The judge or provincial court judge, as applicable, determines that the accused is guilty of an offence by accepting a guilty plea or making a finding of guilt.")
 REQUEST = "The accused, prosecutor, a peace officer or any other person requests the conviction or order record."
-ACQUITTAL = (PART_XIX, "The accused is found not guilty of an offence charged.")
+ACQUITTAL = (TRIED_UNDER_PART_XIX, "The accused is found not guilty of an offence charged.")
 ADJOURNMENT_DECISION = (
     PART_XIX,
-    "The judge is deciding whether to adjourn a trial on or after July 18, 2026, including in a matter or proceeding already ongoing on that date.",
+    "The judge or provincial court judge is deciding whether to adjourn a trial on or after July 18, 2026, including in a matter or proceeding already ongoing on that date.",
 )
 VICTIM_INFORMATION = "In English the related information is readily available. In French it is at the judge’s disposal. The stated bilingual reservation applies."
 
@@ -304,6 +310,10 @@ GOLDEN_CHECKS = {
         'rule_CC_567.conditions[2]! = rule_CC_567_dot_1_1.conditions[2]! ∧ '
         'rule_CC_567.conditions[2]! = "Their elections, re-elections and deemed elections do not all select the same mode of trial."'
     ),
+    "joint_information_has_paired_qualifications": (
+        "rule_CC_567.conditions[1]! = rule_CC_567_dot_1_1.conditions[1]! ∧ "
+        f"rule_CC_567.conditions[1]! = {json.dumps(JOINT_INFORMATION, ensure_ascii=False)}"
+    ),
     "five_years_is_excluded": (
         "rule_CC_568_JURY.conditions[2]! = rule_CC_569_1_JURY.conditions[2]! ∧ "
         'rule_CC_568_JURY.conditions[2]! = "The alleged offence is not punishable with imprisonment for five years or less."'
@@ -316,6 +326,10 @@ GOLDEN_CHECKS = {
     "request_is_not_an_acquittal_gate": (
         "rule_CC_570_2_ACQUIT.conditions = rule_CC_570_2_DRAW.conditions ∧ "
         'rule_CC_570_2_COPY.conditions = rule_CC_570_2_DRAW.conditions ++ ["A certified copy is requested."]'
+    ),
+    "guilt_and_acquittal_require_a_part_xix_trial": (
+        "rule_CC_570_1_ENDORSE.conditions[0]! = rule_CC_570_2_ACQUIT.conditions[0]! ∧ "
+        'rule_CC_570_1_ENDORSE.conditions[0]! = "The accused is tried under Part XIX."'
     ),
     "identity_is_required_for_sufficiency": (
         'rule_CC_570_4.conditions.contains "The identity of the person to whom the conviction or order relates is proved." = true'

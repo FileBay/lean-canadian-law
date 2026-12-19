@@ -89,7 +89,7 @@ def rule_CC_567 : Rule :=
     sectionLabel := "567", kind := .power,
     actor := "a justice, provincial court judge or judge",
     statement := "The decision-maker may decline to record an election, re-election or deemed election for trial by a provincial court judge or by a judge without a jury.",
-    conditions := ["The criminal proceeding is outside Nunavut.", "Two or more persons are jointly charged in an information.", "Their elections, re-elections and deemed elections do not all select the same mode of trial."],
+    conditions := ["The criminal proceeding is outside Nunavut.", "Two or more persons are charged in one information. The English text says they are jointly charged. The French text states the single-information requirement without a separate jointness label. A result that depends on a separate jointness test is reserved.", "Their elections, re-elections and deemed elections do not all select the same mode of trial."],
     overrides := [{ kind := .notwithstanding, target := "other provisions of Part XIX", targetEncoded := false, words := "Despite any other provision of this Part", note := "" }],
     quote := "may decline to record any election, re-election or deemed election for trial by a provincial court judge or a judge without a jury",
     defLinks := ["CC-2-JUSTICE", "CC-2-PROVINCIAL-COURT-JUDGE", "CC-2-PERSON"] }
@@ -99,7 +99,7 @@ def rule_CC_567_dot_1_1 : Rule :=
     sectionLabel := "567.1", kind := .power,
     actor := "a justice of the peace or a judge",
     statement := "The decision-maker may decline to record an election, re-election or deemed election for trial by a judge without a jury. The French labels the choice subject to refusal « le choix » after listing all three routes in the trigger. A result that depends on a narrower reading of that French label is reserved.",
-    conditions := ["The criminal proceeding is in Nunavut.", "Two or more persons are jointly charged in an information.", "Their elections, re-elections and deemed elections do not all select the same mode of trial."],
+    conditions := ["The criminal proceeding is in Nunavut.", "Two or more persons are charged in one information. The English text says they are jointly charged. The French text states the single-information requirement without a separate jointness label. A result that depends on a separate jointness test is reserved.", "Their elections, re-elections and deemed elections do not all select the same mode of trial."],
     overrides := [{ kind := .notwithstanding, target := "other provisions of Part XIX", targetEncoded := false, words := "Despite any other provision of this Part", note := "" }],
     quote := "may decline to record any election, re-election or deemed election for trial by a judge without a jury",
     defLinks := ["CC-2-JUSTICE", "CC-2-PERSON"] }
@@ -189,7 +189,7 @@ def rule_CC_570_1_ENDORSE : Rule :=
     sectionLabel := "570", kind := .duty,
     actor := "the judge or provincial court judge, as applicable",
     statement := "Endorse the information to record the determination of guilt.",
-    conditions := ["The proceeding is under Part XIX.", "The judge determines that the accused is guilty of an offence by accepting a guilty plea or making a finding of guilt."],
+    conditions := ["The accused is tried under Part XIX.", "The judge or provincial court judge, as applicable, determines that the accused is guilty of an offence by accepting a guilty plea or making a finding of guilt."],
     overrides := [],
     quote := "shall endorse the information accordingly",
     defLinks := ["CC-2-PROVINCIAL-COURT-JUDGE"] }
@@ -199,7 +199,7 @@ def rule_CC_570_1_DISPOSE : Rule :=
     sectionLabel := "570", kind := .duty,
     actor := "the judge or provincial court judge, as applicable",
     statement := "Sentence the accused or otherwise deal with the accused in a manner authorized by law.",
-    conditions := ["The proceeding is under Part XIX.", "The judge determines that the accused is guilty of an offence by accepting a guilty plea or making a finding of guilt."],
+    conditions := ["The accused is tried under Part XIX.", "The judge or provincial court judge, as applicable, determines that the accused is guilty of an offence by accepting a guilty plea or making a finding of guilt."],
     overrides := [],
     quote := "shall sentence the accused or otherwise deal with the accused in the manner authorized by law",
     defLinks := ["CC-2-PROVINCIAL-COURT-JUDGE"] }
@@ -209,7 +209,7 @@ def rule_CC_570_1_DRAW : Rule :=
     sectionLabel := "570", kind := .duty,
     actor := "the person responsible for drawing up the record",
     statement := "Draw up the Form 35 conviction and its certified copy, or the Form 36 order and its certified copy, as applicable.",
-    conditions := ["The proceeding is under Part XIX.", "The judge determines that the accused is guilty of an offence by accepting a guilty plea or making a finding of guilt.", "The accused, prosecutor, a peace officer or any other person requests the conviction or order record."],
+    conditions := ["The accused is tried under Part XIX.", "The judge or provincial court judge, as applicable, determines that the accused is guilty of an offence by accepting a guilty plea or making a finding of guilt.", "The accused, prosecutor, a peace officer or any other person requests the conviction or order record."],
     overrides := [],
     quote := "a conviction in Form 35 and a certified copy of it, or an order in Form 36 and a certified copy of it, shall be drawn up",
     defLinks := ["CC-2-PROSECUTOR", "CC-2-PO", "CC-2-PERSON"] }
@@ -219,7 +219,7 @@ def rule_CC_570_1_DELIVER : Rule :=
     sectionLabel := "570", kind := .duty,
     actor := "the person responsible for delivering the certified copy",
     statement := "Deliver the certified copy to the person who made the request.",
-    conditions := ["The proceeding is under Part XIX.", "The judge determines that the accused is guilty of an offence by accepting a guilty plea or making a finding of guilt.", "The accused, prosecutor, a peace officer or any other person requests the conviction or order record."],
+    conditions := ["The accused is tried under Part XIX.", "The judge or provincial court judge, as applicable, determines that the accused is guilty of an offence by accepting a guilty plea or making a finding of guilt.", "The accused, prosecutor, a peace officer or any other person requests the conviction or order record."],
     overrides := [],
     quote := "the certified copy shall be delivered to the person making the request",
     defLinks := ["CC-2-PROSECUTOR", "CC-2-PO", "CC-2-PERSON"] }
@@ -229,7 +229,7 @@ def rule_CC_570_2_ACQUIT : Rule :=
     sectionLabel := "570", kind := .duty,
     actor := "the judge or provincial court judge, as applicable",
     statement := "Acquit the accused immediately in respect of the offence.",
-    conditions := ["The proceeding is under Part XIX.", "The accused is found not guilty of an offence charged."],
+    conditions := ["The accused is tried under Part XIX.", "The accused is found not guilty of an offence charged."],
     overrides := [],
     quote := "shall immediately acquit the accused in respect of that offence",
     defLinks := ["CC-2-PROVINCIAL-COURT-JUDGE"] }
@@ -239,7 +239,7 @@ def rule_CC_570_2_DRAW : Rule :=
     sectionLabel := "570", kind := .duty,
     actor := "the person responsible for drawing up the order",
     statement := "Draw up an acquittal order in Form 37.",
-    conditions := ["The proceeding is under Part XIX.", "The accused is found not guilty of an offence charged."],
+    conditions := ["The accused is tried under Part XIX.", "The accused is found not guilty of an offence charged."],
     overrides := [],
     quote := "an order in Form 37 shall be drawn up",
     defLinks := [] }
@@ -249,7 +249,7 @@ def rule_CC_570_2_COPY : Rule :=
     sectionLabel := "570", kind := .duty,
     actor := "the person responsible for drawing up and delivering the copy",
     statement := "Draw up a certified copy of the Form 37 order and deliver the copy to the accused.",
-    conditions := ["The proceeding is under Part XIX.", "The accused is found not guilty of an offence charged.", "A certified copy is requested."],
+    conditions := ["The accused is tried under Part XIX.", "The accused is found not guilty of an offence charged.", "A certified copy is requested."],
     overrides := [],
     quote := "on request, a certified copy shall be drawn up and delivered to the accused",
     defLinks := [] }
@@ -319,7 +319,7 @@ def rule_CC_571_2_JUSTICE : Rule :=
     sectionLabel := "571", kind := .duty,
     actor := "the judge or provincial court judge, as applicable",
     statement := "Consider the interests of justice when deciding whether to adjourn.",
-    conditions := ["The proceeding is under Part XIX.", "The judge is deciding whether to adjourn a trial on or after July 18, 2026, including in a matter or proceeding already ongoing on that date."],
+    conditions := ["The proceeding is under Part XIX.", "The judge or provincial court judge is deciding whether to adjourn a trial on or after July 18, 2026, including in a matter or proceeding already ongoing on that date."],
     overrides := [],
     quote := "shall consider the interests of justice",
     defLinks := ["CC-2-PROVINCIAL-COURT-JUDGE"] }
@@ -329,7 +329,7 @@ def rule_CC_571_2_VICTIM : Rule :=
     sectionLabel := "571", kind := .duty,
     actor := "the judge or provincial court judge, as applicable",
     statement := "Include the interests of any victim of the offence in deciding whether to adjourn. The English asks whether information related to those interests is readily available, and the French asks whether it is at the judge's disposal. An outcome that depends on the difference is reserved.",
-    conditions := ["The proceeding is under Part XIX.", "The judge is deciding whether to adjourn a trial on or after July 18, 2026, including in a matter or proceeding already ongoing on that date.", "In English the related information is readily available. In French it is at the judge’s disposal. The stated bilingual reservation applies."],
+    conditions := ["The proceeding is under Part XIX.", "The judge or provincial court judge is deciding whether to adjourn a trial on or after July 18, 2026, including in a matter or proceeding already ongoing on that date.", "In English the related information is readily available. In French it is at the judge’s disposal. The stated bilingual reservation applies."],
     overrides := [],
     quote := "including the interests of any victim of the offence in question if information related to the victim’s interests is readily available",
     defLinks := ["CC-2-PROVINCIAL-COURT-JUDGE", "CC-2-VICTIM"] }
@@ -392,11 +392,15 @@ theorem golden_nunavut_displacement : edgeExists rules "CC-566.1-4" "566" .excep
 
 theorem golden_joint_election_requires_disagreement : rule_CC_567.conditions[2]! = rule_CC_567_dot_1_1.conditions[2]! ∧ rule_CC_567.conditions[2]! = "Their elections, re-elections and deemed elections do not all select the same mode of trial." := by decide
 
+theorem golden_joint_information_has_paired_qualifications : rule_CC_567.conditions[1]! = rule_CC_567_dot_1_1.conditions[1]! ∧ rule_CC_567.conditions[1]! = "Two or more persons are charged in one information. The English text says they are jointly charged. The French text states the single-information requirement without a separate jointness label. A result that depends on a separate jointness test is reserved." := by decide
+
 theorem golden_five_years_is_excluded : rule_CC_568_JURY.conditions[2]! = rule_CC_569_1_JURY.conditions[2]! ∧ rule_CC_568_JURY.conditions[2]! = "The alleged offence is not punishable with imprisonment for five years or less." := by decide
 
 theorem golden_inquiry_exceptions_are_separate : rule_CC_568_INQUIRY.conditions.drop 3 = rule_CC_569_1_INQUIRY.conditions.drop 3 ∧ rule_CC_568_INQUIRY.conditions.drop 3 = ["A preliminary inquiry has not already been held.", "The accused did not re-elect under subsection 565(2)."] := by decide
 
 theorem golden_request_is_not_an_acquittal_gate : rule_CC_570_2_ACQUIT.conditions = rule_CC_570_2_DRAW.conditions ∧ rule_CC_570_2_COPY.conditions = rule_CC_570_2_DRAW.conditions ++ ["A certified copy is requested."] := by decide
+
+theorem golden_guilt_and_acquittal_require_a_part_xix_trial : rule_CC_570_1_ENDORSE.conditions[0]! = rule_CC_570_2_ACQUIT.conditions[0]! ∧ rule_CC_570_1_ENDORSE.conditions[0]! = "The accused is tried under Part XIX." := by decide
 
 theorem golden_identity_is_required_for_sufficiency : rule_CC_570_4.conditions.contains "The identity of the person to whom the conviction or order relates is proved." = true := by decide
 

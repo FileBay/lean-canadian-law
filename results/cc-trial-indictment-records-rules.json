@@ -151,7 +151,7 @@
   "statement": "The decision-maker may decline to record an election, re-election or deemed election for trial by a provincial court judge or by a judge without a jury.",
   "conditions": [
    "The criminal proceeding is outside Nunavut.",
-   "Two or more persons are jointly charged in an information.",
+   "Two or more persons are charged in one information. The English text says they are jointly charged. The French text states the single-information requirement without a separate jointness label. A result that depends on a separate jointness test is reserved.",
    "Their elections, re-elections and deemed elections do not all select the same mode of trial."
   ],
   "amounts": [],
@@ -181,7 +181,7 @@
   "statement": "The decision-maker may decline to record an election, re-election or deemed election for trial by a judge without a jury. The French labels the choice subject to refusal « le choix » after listing all three routes in the trigger. A result that depends on a narrower reading of that French label is reserved.",
   "conditions": [
    "The criminal proceeding is in Nunavut.",
-   "Two or more persons are jointly charged in an information.",
+   "Two or more persons are charged in one information. The English text says they are jointly charged. The French text states the single-information requirement without a separate jointness label. A result that depends on a separate jointness test is reserved.",
    "Their elections, re-elections and deemed elections do not all select the same mode of trial."
   ],
   "amounts": [],
@@ -441,8 +441,8 @@
   "actor": "the judge or provincial court judge, as applicable",
   "statement": "Endorse the information to record the determination of guilt.",
   "conditions": [
-   "The proceeding is under Part XIX.",
-   "The judge determines that the accused is guilty of an offence by accepting a guilty plea or making a finding of guilt."
+   "The accused is tried under Part XIX.",
+   "The judge or provincial court judge, as applicable, determines that the accused is guilty of an offence by accepting a guilty plea or making a finding of guilt."
   ],
   "amounts": [],
   "formula": null,
@@ -460,8 +460,8 @@
   "actor": "the judge or provincial court judge, as applicable",
   "statement": "Sentence the accused or otherwise deal with the accused in a manner authorized by law.",
   "conditions": [
-   "The proceeding is under Part XIX.",
-   "The judge determines that the accused is guilty of an offence by accepting a guilty plea or making a finding of guilt."
+   "The accused is tried under Part XIX.",
+   "The judge or provincial court judge, as applicable, determines that the accused is guilty of an offence by accepting a guilty plea or making a finding of guilt."
   ],
   "amounts": [],
   "formula": null,
@@ -479,8 +479,8 @@
   "actor": "the person responsible for drawing up the record",
   "statement": "Draw up the Form 35 conviction and its certified copy, or the Form 36 order and its certified copy, as applicable.",
   "conditions": [
-   "The proceeding is under Part XIX.",
-   "The judge determines that the accused is guilty of an offence by accepting a guilty plea or making a finding of guilt.",
+   "The accused is tried under Part XIX.",
+   "The judge or provincial court judge, as applicable, determines that the accused is guilty of an offence by accepting a guilty plea or making a finding of guilt.",
    "The accused, prosecutor, a peace officer or any other person requests the conviction or order record."
   ],
   "amounts": [],
@@ -501,8 +501,8 @@
   "actor": "the person responsible for delivering the certified copy",
   "statement": "Deliver the certified copy to the person who made the request.",
   "conditions": [
-   "The proceeding is under Part XIX.",
-   "The judge determines that the accused is guilty of an offence by accepting a guilty plea or making a finding of guilt.",
+   "The accused is tried under Part XIX.",
+   "The judge or provincial court judge, as applicable, determines that the accused is guilty of an offence by accepting a guilty plea or making a finding of guilt.",
    "The accused, prosecutor, a peace officer or any other person requests the conviction or order record."
   ],
   "amounts": [],
@@ -523,7 +523,7 @@
   "actor": "the judge or provincial court judge, as applicable",
   "statement": "Acquit the accused immediately in respect of the offence.",
   "conditions": [
-   "The proceeding is under Part XIX.",
+   "The accused is tried under Part XIX.",
    "The accused is found not guilty of an offence charged."
   ],
   "amounts": [],
@@ -542,7 +542,7 @@
   "actor": "the person responsible for drawing up the order",
   "statement": "Draw up an acquittal order in Form 37.",
   "conditions": [
-   "The proceeding is under Part XIX.",
+   "The accused is tried under Part XIX.",
    "The accused is found not guilty of an offence charged."
   ],
   "amounts": [],
@@ -559,7 +559,7 @@
   "actor": "the person responsible for drawing up and delivering the copy",
   "statement": "Draw up a certified copy of the Form 37 order and deliver the copy to the accused.",
   "conditions": [
-   "The proceeding is under Part XIX.",
+   "The accused is tried under Part XIX.",
    "The accused is found not guilty of an offence charged.",
    "A certified copy is requested."
   ],
@@ -693,7 +693,7 @@
   "statement": "Consider the interests of justice when deciding whether to adjourn.",
   "conditions": [
    "The proceeding is under Part XIX.",
-   "The judge is deciding whether to adjourn a trial on or after July 18, 2026, including in a matter or proceeding already ongoing on that date."
+   "The judge or provincial court judge is deciding whether to adjourn a trial on or after July 18, 2026, including in a matter or proceeding already ongoing on that date."
   ],
   "amounts": [],
   "formula": null,
@@ -712,7 +712,7 @@
   "statement": "Include the interests of any victim of the offence in deciding whether to adjourn. The English asks whether information related to those interests is readily available, and the French asks whether it is at the judge's disposal. An outcome that depends on the difference is reserved.",
   "conditions": [
    "The proceeding is under Part XIX.",
-   "The judge is deciding whether to adjourn a trial on or after July 18, 2026, including in a matter or proceeding already ongoing on that date.",
+   "The judge or provincial court judge is deciding whether to adjourn a trial on or after July 18, 2026, including in a matter or proceeding already ongoing on that date.",
    "In English the related information is readily available. In French it is at the judge’s disposal. The stated bilingual reservation applies."
   ],
   "amounts": [],
