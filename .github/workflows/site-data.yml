@@ -63,7 +63,7 @@ jobs:
     # Pull requests validate generation independently. Only events that can
     # publish share the branch-write lock.
     concurrency:
-      group: ${{ (github.event_name == 'pull_request' || github.event_name == 'pull_request_review') && format('site-data-{0}-{1}', github.event_name, github.event.pull_request.number) || 'site-data' }}
+      group: ${{ (github.event_name == 'pull_request' || github.event_name == 'pull_request_review') && format('site-data-{0}-{1}', github.event_name, github.event.pull_request.number) || (github.event_name == 'push' && github.ref != 'refs/heads/main') && format('site-data-push-{0}', github.ref) || 'site-data' }}
       cancel-in-progress: false
     # A finished check run is what flips a pull request from "checks
     # running" to passed or failed in the data. Regenerate then, but
@@ -91,9 +91,11 @@ jobs:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: node tools/make-site-data.mjs site-data.json
       - name: Publish to the site-data branch
-        # PR events validate the generator against main without writing
-        # the shared branch. Main pushes and other events publish it.
-        if: github.event_name != 'pull_request' && github.event_name != 'pull_request_review'
+        # PR and contribution-branch events validate generation against main.
+        # Their separate refresh job serializes writes to the shared branch.
+        if: >-
+          github.event_name != 'pull_request' && github.event_name != 'pull_request_review' &&
+          (github.event_name != 'push' || github.ref == 'refs/heads/main')
         run: |
           git config user.name "site-data-bot"
           git config user.email "site-data-bot@users.noreply.github.com"
@@ -115,12 +117,13 @@ jobs:
             git push origin site-data
           fi
 
-  refresh-pr-state:
+  refresh-branch-state:
     # Fork PR tokens cannot write the shared branch. Trusted check-run,
     # issue and scheduled events refresh the feed for those PRs.
     if: >-
-      (github.event_name == 'pull_request' || github.event_name == 'pull_request_review') &&
-      github.event.pull_request.head.repo.full_name == github.repository
+      ((github.event_name == 'pull_request' || github.event_name == 'pull_request_review') &&
+      github.event.pull_request.head.repo.full_name == github.repository) ||
+      (github.event_name == 'push' && github.ref != 'refs/heads/main')
     concurrency: site-data
     runs-on: ubuntu-latest
     steps:
