@@ -3182,6 +3182,24 @@
           ],
           "statementHash": "stmt-671411fd",
           "clearsJudgementQueue": false
+        },
+        {
+          "layer": "cross-family-judge",
+          "who": "Independent bilingual cross-family judge (Layer 4), Google Gemini (Gemini Hydrogen High runner + Gemini Pro Orchestrator Neon isolated statutory advisor), blind to drafter and prior second-reading reasoning",
+          "date": "2026-12-19",
+          "sourceVersion": "Justice Canada laws-lois-xml 855cdfc65207a6906c414e09a77d7f93267c5356, C-46 EN/FR point-in-time 2026-07-18, XML current-date 2026-07-21",
+          "scope": "24 of 24 rules and 192 of 192 fields (kind, actor, statement, conditions, amounts, formula, overrides, defLinks), active bilingual C-46 Part XI ss. 438–443, point-in-time 2026-07-18, with verbatim XML anchors and Layer 0–2 checks",
+          "found": "5 of 24 rules ok on all 8 fields (141 ok, 28 wrong, 18 missing, 5 contestable across 192 fields; 5 gap calls, 4 Layer 6 escalations). Wrong (28): 10 penalty rules actor='the sentencing court' (Pattern 46); CC-443-2, CC-443-2-a, CC-443-2-b actor='the court determining guilt'; CC-443-2-a and CC-443-2-b kind='applicationGate'; 5 summary penalty rules circular conditions; CC-440 statement 'for it' antecedent error; CC-441-BUILDING and CC-441-SEVERANCE Interpretation Act s. 8.2 bijuralism errors and French omissions in CC-441-SEVERANCE; CC-442 statement and conditions narrowing 'anything'/'une chose' to 'an object'; CC-443-2 unencoded overrides target instead of '443(1)(b)'. Missing (18): 10 penalty rules defLinks missing CC-2-PERSON (Pattern 17); 5 summary penalty rules statement missing s. 787(1) penalty measure; CC-439-1 statement missing case-law mens rea and s. 787(1) gaps; CC-443-1-a and CC-443-2-b unmarked s. 2 definitions ('municipality'/'municipalité', 'highway'/'voie publique'). Contestable (5): CC-443-2 kind ('saving' vs 'exemption'), CC-441-SEVERANCE actor (severance occupant question), CC-440 conditions ('knowingly' scope), CC-443-2-a conditions (EN/FR restoration), CC-443-2-b conditions ('permanent record' vs 'levé permanent'). No rules were modified by this run.",
+          "artifact": "verifications/cc-maritime-property-boundaries/google-gemini-2026-12-19.json",
+          "artifactSha256": "d84a6e5448c480d4577588350f849a4671c13c7c472112963f443042a6600919",
+          "notChecked": [
+            "case law",
+            "guidance divergence",
+            "provisions outside the closure",
+            "versions after the pinned date"
+          ],
+          "statementHash": "stmt-671411fd",
+          "clearsJudgementQueue": false
         }
       ],
       "dependsOn": [
