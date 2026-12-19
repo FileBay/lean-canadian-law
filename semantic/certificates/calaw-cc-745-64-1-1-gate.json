@@ -84,7 +84,7 @@
   "freshness_inputs": {
     "source_sha256": "cc744e4068e78e7d4717bdd63c6b9748698a54a26abcf196775c5b2b931d32d7",
     "interpretation_sha256": "69fc5c008bf00c3fefabefa660db81e9bff947d440125cac59df6d0a8810e620",
-    "declaration_fingerprint": "3f67c350e45cda70181123de0b0765551e1a114296d9376859ad513acc8a7862",
+    "declaration_fingerprint": "093b6f0de6b0cb8ef06485f1813ea1f7b559c0e9b7a8c47e71d763a1a3a35412",
     "toolchain": "leanprover/lean4:v4.23.0",
     "binding_sha256": "0038529c78c4a430890667e81ee759d0eff08741b3e4fc61a51ad0e14a11a028"
   },
@@ -148,5 +148,5 @@
     "dependencies": [],
     "expected_scope": "Criminal Code 745.64(1.1) (CC-745-64-1-1). Declared findings for exemption before overrides. Test: rulesUnderSubsectionOne&statutoryInstrumentsActInquiry."
   },
-  "envelope_id": "c86ecdf3c3dc5385a6a32c1c2344231fe7c52880ba8350a360ea03f6248107e1"
+  "envelope_id": "e238667343b0024eb45547cbff1153c56760d6462c9e1a626f9d6568f3ad7464"
 }
