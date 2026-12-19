@@ -5736,6 +5736,27 @@
           ],
           "statementHash": "stmt-1ef89170",
           "clearsJudgementQueue": false
+        },
+        {
+          "layer": "second-reading",
+          "who": "independent lawyer agent, OpenAI Codex GPT-6; drafter family not recorded on main",
+          "date": "2026-12-19",
+          "sourceVersion": "Justice Canada laws-lois-xml 855cdfc65207a6906c414e09a77d7f93267c5356; Criminal Code C-46 EN/FR, lims pit-date 2026-07-18, current-date 2026-07-21",
+          "scope": "22 rules × 8 fields, EN/FR comparison",
+          "found": "176/176 fields sustained; no clear statutory defect. Two disclosed bilingual application questions remain reserved. Four accounting T1 hits for “subject to” are documented disposition-term qualifications, not omitted override edges.",
+          "artifact": "verifications/cc-mental-disorder-disposition-terms/openai-codex-gpt-6-2026-12-19.md",
+          "artifactSha256": "30810bfeb30e94d25dd87b1733ae7ccf854828db301e2bfcf8f15228768eb7cb",
+          "notChecked": [
+            "French version as a complete independent legal-language review",
+            "case law",
+            "guidance divergence",
+            "provisions outside the closure",
+            "versions after the pinned date",
+            "fact-specific savings, youth and military application",
+            "full Lean build in this run"
+          ],
+          "statementHash": "stmt-1ef89170",
+          "clearsJudgementQueue": false
         }
       ],
       "dependsOn": [
