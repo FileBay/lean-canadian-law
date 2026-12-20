@@ -1,5 +1,6 @@
 #!/usr/bin/env python3
 # Drafter: Grok Bot
+# Independent bilingual reading recorded in verifications/cc-property-instruments/.
 """Criminal Code Part IX, ss. 351-353.1 (Property instruments).
 Claim #1826, parent #976 (statement hash stmt-6f9f8b01).
 Supplemental Part IX partition approved on #976 (first supplemental child #1817).
@@ -337,7 +338,7 @@ DATA = [
         "the Attorney General of a province",
         "The Attorney General of a province may prescribe fees for the issue or renewal of licences described in paragraph 353(1)(a) or (b) (French: pour la délivrance ou le renouvellement d’une licence au titre du présent article).",
         [
-            "A licence described in paragraph 353(1)(a) or (b) is issued or renewed in the province.",
+            "The fees are prescribed for the issue or renewal of licences described in paragraph 353(1)(a) or (b) (French: pour la délivrance ou le renouvellement d’une licence au titre du présent article).",
         ],
         "The Attorney General of a province may prescribe fees for the issue or renewal of licences as described in paragraph (1)(a) or (b).",
         defLinks=["CC-2-AG", "CC-353-5-LICENCE"],
@@ -363,8 +364,8 @@ DATA = [
         "every one who sells an automobile master key",
         "Every one who sells an automobile master key must produce the transaction record for inspection at the request of a peace officer.",
         [
-            "The person sells an automobile master key and holds the transaction record required under paragraph 353(3)(a).",
-            "A peace officer requests to inspect the record.",
+            "The person sells an automobile master key.",
+            "A peace officer requests to inspect the transaction record required under paragraph 353(3)(a).",
         ],
         "shall produce the record for inspection at the request of a peace officer.",
         defLinks=["CC-2-PERSON", "CC-2-PO", "CC-353-5-KEY"],
