@@ -5233,6 +5233,26 @@
           ],
           "statementHash": "stmt-678232d9",
           "clearsJudgementQueue": false
+        },
+        {
+          "artifact": "verifications/cc-preliminary-inquiry-conclusion/grok-bot-2026-12-20.md and verifications/cc-preliminary-inquiry-conclusion/grok-bot-2026-12-20.json",
+          "artifactSha256": "932175575239951f17d47e6c5fc6dd395c85b4eae41d308f08ad3a5d27371686",
+          "date": "2026-12-20",
+          "found": "Independent second reading on main 60fbc2274: 15 of 15 rules, 120 fields (all 8): 107 ok, 0 wrong, 13 contestable, 0 missing; 7 of 15 rules (CC-548-1-a, CC-548-1-b, CC-548-2, CC-549-1, CC-549-2-endorse, CC-550-3, CC-550-5) right on every field. No defects. Contestable: bilingual glosses embedded in the statements of CC-548-2.1, CC-549-1.1 and CC-551 (Pattern 95); reviewer description appended to the reserved divergences in CC-548-3 and CC-550-1 statements; review reservations restated in CC-548-3, CC-550-1 and CC-550-4 conditions, with 'lawfully' added to CC-550-4; actor 'the justice' and kind permission on the actorless clarification CC-550-2; kind definition on the deeming CC-549-2-deem; descriptive self-target marked targetEncoded: false on CC-548-3 and deeming target on CC-549-2-deem. 8 gap calls, 4 bilingual escalations (ss. 548(2.1), 548(3), 550(1), 551). Earlier artifacts publish no per-field verdicts, so field-level agreement cannot be computed; agrees with the Steward corrective reread that nothing is wrong or missing. Blind verdicts frozen (sha256 e25accef...) before opening earlier artifacts. No rule was changed by this run.",
+          "layer": "second-reading",
+          "notChecked": [
+            "French version: covered; every scoped provision (ss. 548 to 551) was read in full in English and French.",
+            "case law: outside the packet by design.",
+            "guidance divergence: no guidance counterpart consulted.",
+            "provisions outside the closure: s. 2 definitions, ss. 536.5 and 541, Forms 24 and 39 read only for gap calls.",
+            "versions after the pinned date: not checked.",
+            "Statement hash stmt-678232d9: not recomputed."
+          ],
+          "scope": "15 of 15 rules, 120 fields (kind, actor, statement, conditions, amounts, formula, overrides, defLinks) against the full English and French text of ss. 548 to 551. Mechanical layers re-run: rules_cc-preliminary-inquiry-conclusion.py exit 0, golden and counts checks pass, design rules 0 errors, law history and semantic tests OK, accounting 0 items, comparators 0 items, regeneration check PASS; this run changes no .lean file.",
+          "sourceVersion": "Justice Canada laws-lois-xml commit 855cdfc65207a6906c414e09a77d7f93267c5356; Criminal Code C-46 English and French; point-in-time 2026-07-18, XML current-date 2026-07-21; EN SHA-256 acfbc183b0281f0e2817193a002a4a1893bb15abf8ebef5e761d3657b794e518; FR SHA-256 b55a7f16c667b5fbe3c6ba37d79570391e8e50f2bdde1f5c5dcf66c91831a679",
+          "who": "lawyer agent, independent verification run: Grok Bot (underlying model family and version not declared; recorded as unknown). The earlier registry reading is a Steward reading from a declared family, but this run's family is undeclared, so filed as second-reading.",
+          "statementHash": "stmt-678232d9",
+          "clearsJudgementQueue": false
         }
       ],
       "notes": "15 rules across Criminal Code Part XVIII ss. 548–551, with 3 override edges, 16 definition-link occurrences to three landed provider IDs and 2 Lean combination theorems. The paired generator verifies the official EN/FR XML hashes, point-in-time dates and scoped text; the rules reserve material bilingual differences in ss. 548(3) and 550(1), including the downstream s. 550(4) predicate. Rule export results/cc-preliminary-inquiry-conclusion-rules.json has SHA-256 a9583b48fdbc4973051c432379101ede7ba617d05c279fcd527a17cc80c2b289. The original Gemini receipt is retained in verifications/cc-preliminary-inquiry-conclusion/ as historical. Statement hash stmt-678232d9. Retained split #1342, Ref #975, claim #1646."
