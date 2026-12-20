@@ -10,6 +10,7 @@ namespace CaLaw.Lifts.ItaCapitalGainsDefinitions
 -- In TCP, qualifying owners include non-arm's-length holders and relevant partnerships. Test class ownership and value derivation at the same time in the 60-month window.
 -- The GRE identification test covers the current return and all earlier returns for years ending after 2015. The post-1999 unit trust exclusion also covers former unit trusts.
 -- Tests select local branches. Third-order options distinguish the two readings. The general specified-shareholder test does not decide the disputed s. 55(3.4) substitution.
+-- Section 55 scope only. CaLaw.ItaSpecifiedShareholder compares both outcomes without deciding the governing interpretation.
 
 namespace Section54
 
@@ -169,7 +170,11 @@ structure CaseFacts where
   exchangeUnder51_1Or86_1NoControlAcquired : Bool := false
   excludedFromCanadianTaxableIncome : Bool := false
   excludingDirectorAndSpecifiedClassShares : Bool := false
+  forQualifiedPerson : Bool := false
   forSection55 : Bool := false
+  forThreeOneBiii : Bool := false
+  forThreeTwoH : Bool := false
+  forVendorThreeOneBi : Bool := false
   foreignProceedsAtLeastFMV : Bool := false
   foreignRecognition : Bool := false
   foreignTreatmentKnown : Bool := false
@@ -253,8 +258,6 @@ structure CaseFacts where
   shareholder : Bool := false
   specifiedShareholder : Bool := false
   specifiedShareholderDetermination : Bool := false
-  specifiedShareholderTestFor3_1bOr3_2h : Bool := false
-  specifiedShareholderTestForQualifiedPersonOr3_1b : Bool := false
   specifiedWhollyOwnedOfPublicCorp : Bool := false
   stockDividend : Bool := false
   taxableDividend : Bool := false
@@ -364,8 +367,8 @@ def evaluate (c : CaseFacts) : Gate → Bool
   | .g35 => c.issuerActed && (c.redeemed || c.acquired || c.cancelled) && c.holderExercisedStatutoryDissent
   | .g36 => c.controlAcquiredSolelyByIncorporationOrDirectorQualifyingShares
   | .g37 => c.corporation && c.notQualifiedPerson && c.duringSeries && c.shareholder && c.specifiedShareholder
-  | .g38 => c.specifiedShareholderTestFor3_1bOr3_2h
-  | .g39 => c.specifiedShareholderTestForQualifiedPersonOr3_1b
+  | .g38 => c.forVendorThreeOneBi || c.forThreeTwoH
+  | .g39 => c.forQualifiedPerson || c.forVendorThreeOneBi || (c.forThreeTwoH && c.forThreeOneBiii)
   | .g40 => (c.threeOneC || c.threeOneD) && c.amalgamation && decide (c.predecessorCount ≥ 2) && c.relatedImmediatelyBefore
   | .g41 => c.reasonableMainPurpose && (c.createRelation || c.createControl) && c.avoidSubsectionTwo
   | .g42 => c.s55_2DividendReceivedInSeries
@@ -435,6 +438,16 @@ def applies (r : CaLaw.Rules.Rule) (c : CaseFacts) : Option Bool :=
 example : (gateFor "ITA-55-3.5").map (evaluate { threeOneC := true, amalgamation := true, predecessorCount := 2 }) =
     some false := by decide
 example : (gateFor "ITA-55-3.5").map (evaluate { threeOneC := true, amalgamation := true, predecessorCount := 2, relatedImmediatelyBefore := true }) =
+    some true := by decide
+example : (gateFor "ITA-55-3.3").map (evaluate { forThreeTwoH := true }) =
+    some true := by decide
+example : (gateFor "ITA-55-3.4").map (evaluate { forThreeTwoH := true }) =
+    some false := by decide
+example : (gateFor "ITA-55-3.4").map (evaluate { forThreeTwoH := true, forThreeOneBiii := true }) =
+    some true := by decide
+example : (gateFor "ITA-55-3.3").map (evaluate { forQualifiedPerson := true }) =
+    some false := by decide
+example : (gateFor "ITA-55-3.4").map (evaluate { forQualifiedPerson := true }) =
     some true := by decide
 
 end Section55

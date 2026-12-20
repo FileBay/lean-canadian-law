@@ -1,20 +1,23 @@
 # Layer 3 condition coverage
 
-The local registry has 211 done blocks. Of these, 85 already had a lift
+The local registry has 212 done blocks. Of these, 85 already had a lift
 stage before this batch. The new modules cover every conditional rule ID
-in the other 126 blocks. The stage overlay adds 124 blocks. Two have
-executable drafts with open review findings.
+in the other 127 blocks. The overlay records predicate coverage. See the
+[historical comparison](lift-history.md) for the two observed snapshots,
+[rebate calculations](rebate-calculations.md) for external inputs and
+[shareholder substitutions](../verifications/ita-capital-gains-definitions/section-55-3-4.md)
+for the two readings of section 55(3.4).
 
 | Source | Blocks | Conditional records |
 | --- | ---: | ---: |
-| Criminal Code | 101 | 2,697 |
+| Criminal Code | 102 | 2,772 |
 | Excise Tax Act | 13 | 548 |
 | Canada Pension Plan | 6 | 172 |
 | Employment Insurance Act | 2 | 37 |
 | Reporting regulations | 2 | 61 |
 | Income Tax Act | 1 | 82 |
 | Canada Labour Code | 1 | 4 |
-| **Total** | **126** | **3,601** |
+| **Total** | **127** | **3,676** |
 
 ## Running a condition
 
@@ -92,5 +95,5 @@ French equivalence. These local stages carry no contribution credit.
 4. With the optional z3-solver Python package, run
    `lake env python3 tools/test_lift_witnesses.py`. The solver searches
    for one satisfying and one failing assignment for each gate. Lean
-   checks the resulting 7,202 examples with decide. Reachability cannot
+   checks the resulting 7,352 examples with decide. Reachability cannot
    establish legal correctness or that every model is a possible case.

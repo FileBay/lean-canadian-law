@@ -4,7 +4,7 @@ import CaLaw.Rules
 
 namespace CaLaw.Lifts.EtaRebates
 
--- Local branch filters for a case with complete inputs. Statutory classifications, prescribed percentages, hypothetical entitlements, aggregation, date cutoffs and exceptions require separate findings. Existing formulas and prose govern calculation details. Partial lift pending detailed review.
+-- Local branch filters for a case with complete inputs. Statutory classifications, prescribed percentages, hypothetical entitlements, aggregation, date cutoffs and exceptions require separate findings. Existing formulas and prose govern calculation details. See docs/rebate-calculations.md for calculation scope and open findings.
 
 namespace Section252
 
@@ -1352,6 +1352,7 @@ namespace Section256_3
 structure CaseFacts where
   byMay22006 : Bool := false
   considerationCents : Nat := 0
+  considerationKnown : Bool := false
   cooperative : Bool := false
   entitled254Two : Bool := false
   entitled255 : Bool := false
@@ -1385,12 +1386,12 @@ inductive Gate where
 
 def evaluate (c : CaseFacts) : Gate → Bool
   | .g0 => c.taxableResidentialPurchase && c.writtenAgreement && c.byMay22006 && c.ownershipFromJuly2006 && c.possessionFromJuly2006 && c.fullTaxPaidAtSeven && c.nonCooperative && c.noInputCredit && c.noOtherRebate
-  | .g1 => c.taxableResidentialPurchase && c.writtenAgreement && c.byMay22006 && c.ownershipFromJuly2006 && c.possessionFromJuly2006 && c.fullTaxPaidAtSeven && c.nonCooperative && c.entitled256TwoThree && decide (c.considerationCents > 0)
-  | .g2 => c.taxableResidentialPurchase && c.writtenAgreement && c.byMay22006 && c.ownershipFromJuly2006 && c.possessionFromJuly2006 && c.fullTaxPaidAtSeven && c.nonCooperative && c.entitled259 && c.noInputCredit && c.noUnlistedRebate && decide (c.considerationCents > 0)
-  | .g3 => c.taxableResidentialPurchase && c.writtenAgreement && c.byMay22006 && c.ownershipFromJuly2006 && c.possessionFromJuly2006 && c.fullTaxPaidAtSeven && c.cooperative && c.noInputCredit && c.noUnlistedRebate && c.entitled259 && decide (c.considerationCents > 0)
-  | .g4 => c.taxableResidentialPurchase && c.writtenAgreement && c.byMay22006 && c.ownershipFromJuly2006 && c.possessionFromJuly2006 && c.fullTaxPaidAtSeven && c.cooperative && c.noInputCredit && c.noUnlistedRebate && c.no259 && (c.entitled256Two || c.expected256Two || ((c.primaryShareSale || c.expectedPrimaryShareSale) && (c.entitled255 || c.expected255))) && decide (c.considerationCents > 0)
-  | .g5 => c.taxableResidentialPurchase && c.writtenAgreement && c.byMay22006 && c.ownershipFromJuly2006 && c.possessionFromJuly2006 && c.fullTaxPaidAtSeven && c.cooperative && c.noInputCredit && c.noUnlistedRebate && c.no259 && !(c.entitled256Two || c.expected256Two || ((c.primaryShareSale || c.expectedPrimaryShareSale) && (c.entitled255 || c.expected255))) && decide (c.considerationCents > 0)
-  | .g6 => c.taxableResidentialPurchase && c.writtenAgreement && c.byMay22006 && c.ownershipFromJuly2006 && c.possessionFromJuly2006 && c.fullTaxPaidAtSeven && c.individual && c.entitled254Two && decide (c.considerationCents > 0)
+  | .g1 => c.taxableResidentialPurchase && c.writtenAgreement && c.byMay22006 && c.ownershipFromJuly2006 && c.possessionFromJuly2006 && c.fullTaxPaidAtSeven && c.nonCooperative && c.entitled256TwoThree && c.considerationKnown && decide (c.considerationCents > 0)
+  | .g2 => c.taxableResidentialPurchase && c.writtenAgreement && c.byMay22006 && c.ownershipFromJuly2006 && c.possessionFromJuly2006 && c.fullTaxPaidAtSeven && c.nonCooperative && c.entitled259 && c.noInputCredit && c.noUnlistedRebate && c.considerationKnown && decide (c.considerationCents > 0)
+  | .g3 => c.taxableResidentialPurchase && c.writtenAgreement && c.byMay22006 && c.ownershipFromJuly2006 && c.possessionFromJuly2006 && c.fullTaxPaidAtSeven && c.cooperative && c.noInputCredit && c.noUnlistedRebate && c.entitled259 && c.considerationKnown && decide (c.considerationCents > 0)
+  | .g4 => c.taxableResidentialPurchase && c.writtenAgreement && c.byMay22006 && c.ownershipFromJuly2006 && c.possessionFromJuly2006 && c.fullTaxPaidAtSeven && c.cooperative && c.noInputCredit && c.noUnlistedRebate && c.no259 && (c.entitled256Two || c.expected256Two || ((c.primaryShareSale || c.expectedPrimaryShareSale) && (c.entitled255 || c.expected255))) && c.considerationKnown && decide (c.considerationCents > 0)
+  | .g5 => c.taxableResidentialPurchase && c.writtenAgreement && c.byMay22006 && c.ownershipFromJuly2006 && c.possessionFromJuly2006 && c.fullTaxPaidAtSeven && c.cooperative && c.noInputCredit && c.noUnlistedRebate && c.no259 && !(c.entitled256Two || c.expected256Two || ((c.primaryShareSale || c.expectedPrimaryShareSale) && (c.entitled255 || c.expected255))) && c.considerationKnown && decide (c.considerationCents > 0)
+  | .g6 => c.taxableResidentialPurchase && c.writtenAgreement && c.byMay22006 && c.ownershipFromJuly2006 && c.possessionFromJuly2006 && c.fullTaxPaidAtSeven && c.individual && c.entitled254Two && c.considerationKnown && decide (c.considerationCents > 0)
 
 def gateFor : String → Option Gate
   | "ETA-256.3-1" => some .g0
@@ -1414,26 +1415,23 @@ namespace Section256_4
 structure CaseFacts where
   builderNoInputCredit : Bool := false
   builderNoOtherRebate : Bool := false
-  builderNoUnlistedRebate : Bool := false
   builderOnlyPossibleOther256TwoFour : Bool := false
   buildingPriceCents : Nat := 0
+  buildingPriceKnown : Bool := false
   byMay22006 : Bool := false
   condo : Bool := false
   deemed191OneAtSeven : Bool := false
   deemedValueCents : Nat := 0
   entitled254OneTwo : Bool := false
   exemptBuildingSale : Bool := false
-  exemptLand : Bool := false
   exemptLandLease : Bool := false
   exemptLeaseAssignment : Bool := false
-  lease : Bool := false
-  leaseAssignment : Bool := false
   no254OneTwo : Bool := false
   outsideParticipatingProvinces : Bool := false
   participatingProvince : Bool := false
   possessionFromJuly2006 : Bool := false
   singleUnit : Bool := false
-  valuesKnown : Bool := false
+  valuationInputsKnown : Bool := false
   writtenBuilderAgreement : Bool := false
 
 inductive Gate where
@@ -1447,12 +1445,12 @@ inductive Gate where
   | g7 -- ETA-256.4-2-F-OTHER
 
 def evaluate (c : CaseFacts) : Gate → Bool
-  | .g0 => c.writtenBuilderAgreement && c.byMay22006 && c.exemptLand && c.exemptBuildingSale && (c.singleUnit || c.condo) && c.possessionFromJuly2006 && c.deemed191OneAtSeven && c.participatingProvince && c.entitled254OneTwo && (c.lease || c.leaseAssignment) && decide (c.buildingPriceCents > 0)
-  | .g1 => c.writtenBuilderAgreement && c.byMay22006 && c.exemptLand && c.exemptBuildingSale && (c.singleUnit || c.condo) && c.possessionFromJuly2006 && c.deemed191OneAtSeven && c.participatingProvince && c.entitled254OneTwo && c.builderNoInputCredit && c.builderNoUnlistedRebate && (c.lease || c.leaseAssignment) && c.valuesKnown && decide (115 * c.deemedValueCents ≠ 100 * c.buildingPriceCents)
-  | .g2 => c.writtenBuilderAgreement && c.byMay22006 && c.exemptLand && c.exemptBuildingSale && (c.singleUnit || c.condo) && c.possessionFromJuly2006 && c.deemed191OneAtSeven && c.participatingProvince && c.no254OneTwo && (c.lease || c.leaseAssignment)
+  | .g0 => c.writtenBuilderAgreement && c.byMay22006 && (c.exemptLandLease || c.exemptLeaseAssignment) && c.exemptBuildingSale && (c.singleUnit || c.condo) && c.possessionFromJuly2006 && c.deemed191OneAtSeven && c.participatingProvince && c.entitled254OneTwo && c.buildingPriceKnown && decide (c.buildingPriceCents > 0)
+  | .g1 => c.writtenBuilderAgreement && c.byMay22006 && (c.exemptLandLease || c.exemptLeaseAssignment) && c.exemptBuildingSale && (c.singleUnit || c.condo) && c.possessionFromJuly2006 && c.deemed191OneAtSeven && c.participatingProvince && c.entitled254OneTwo && c.builderNoInputCredit && c.builderOnlyPossibleOther256TwoFour && c.valuationInputsKnown && decide (115 * c.deemedValueCents ≠ 100 * c.buildingPriceCents)
+  | .g2 => c.writtenBuilderAgreement && c.byMay22006 && (c.exemptLandLease || c.exemptLeaseAssignment) && c.exemptBuildingSale && (c.singleUnit || c.condo) && c.possessionFromJuly2006 && c.deemed191OneAtSeven && c.participatingProvince && c.no254OneTwo
   | .g3 => c.writtenBuilderAgreement && c.byMay22006 && (c.exemptLandLease || c.exemptLeaseAssignment) && c.exemptBuildingSale && (c.singleUnit || c.condo) && c.possessionFromJuly2006 && c.deemed191OneAtSeven && c.participatingProvince && c.no254OneTwo && c.builderNoInputCredit && c.builderNoOtherRebate
-  | .g4 => c.writtenBuilderAgreement && c.byMay22006 && (c.exemptLandLease || c.exemptLeaseAssignment) && c.exemptBuildingSale && (c.singleUnit || c.condo) && c.possessionFromJuly2006 && c.deemed191OneAtSeven && c.outsideParticipatingProvinces && c.entitled254OneTwo
-  | .g5 => c.writtenBuilderAgreement && c.byMay22006 && (c.exemptLandLease || c.exemptLeaseAssignment) && c.exemptBuildingSale && (c.singleUnit || c.condo) && c.possessionFromJuly2006 && c.deemed191OneAtSeven && c.outsideParticipatingProvinces && c.entitled254OneTwo && c.builderNoInputCredit && c.builderOnlyPossibleOther256TwoFour
+  | .g4 => c.writtenBuilderAgreement && c.byMay22006 && (c.exemptLandLease || c.exemptLeaseAssignment) && c.exemptBuildingSale && (c.singleUnit || c.condo) && c.possessionFromJuly2006 && c.deemed191OneAtSeven && c.outsideParticipatingProvinces && c.entitled254OneTwo && c.buildingPriceKnown && decide (c.buildingPriceCents > 0)
+  | .g5 => c.writtenBuilderAgreement && c.byMay22006 && (c.exemptLandLease || c.exemptLeaseAssignment) && c.exemptBuildingSale && (c.singleUnit || c.condo) && c.possessionFromJuly2006 && c.deemed191OneAtSeven && c.outsideParticipatingProvinces && c.entitled254OneTwo && c.builderNoInputCredit && c.builderOnlyPossibleOther256TwoFour && c.valuationInputsKnown && decide (107 * c.deemedValueCents ≠ 100 * c.buildingPriceCents)
   | .g6 => c.writtenBuilderAgreement && c.byMay22006 && (c.exemptLandLease || c.exemptLeaseAssignment) && c.exemptBuildingSale && (c.singleUnit || c.condo) && c.possessionFromJuly2006 && c.deemed191OneAtSeven && c.outsideParticipatingProvinces && c.no254OneTwo
   | .g7 => c.writtenBuilderAgreement && c.byMay22006 && (c.exemptLandLease || c.exemptLeaseAssignment) && c.exemptBuildingSale && (c.singleUnit || c.condo) && c.possessionFromJuly2006 && c.deemed191OneAtSeven && c.outsideParticipatingProvinces && c.no254OneTwo && c.builderNoInputCredit && c.builderNoOtherRebate
 
@@ -1478,6 +1476,8 @@ namespace Section256_5
 
 structure CaseFacts where
   addition : Bool := false
+  buildingPriceCents : Nat := 0
+  buildingPriceKnown : Bool := false
   byMay22006 : Bool := false
   deemed191Four : Bool := false
   deemed191Three : Bool := false
@@ -1506,9 +1506,9 @@ inductive Gate where
   | g3 -- ETA-256.5-1-G-OTHER
 
 def evaluate (c : CaseFacts) : Gate → Bool
-  | .g0 => c.writtenBuilderAgreement && (c.multiUnit || c.addition) && (c.exemptLandLease || c.exemptLeaseAssignment) && c.exemptBuildingSale && (c.deemed191Three || c.deemed191Four) && c.deemedAtSeven && c.possessionFromJuly2006 && (c.deemedBeforeJuly2006 || (c.byMay22006 || ((c.otherAgreementForUnitInDeemedSupply && c.otherByMay22006) && c.notTerminatedBeforeJuly2006))) && c.participatingProvince && c.entitled254OneTwo && (c.recipientPossessionTriggersDeeming || c.otherLikeAgreementPossessionTriggersDeeming)
+  | .g0 => c.writtenBuilderAgreement && (c.multiUnit || c.addition) && (c.exemptLandLease || c.exemptLeaseAssignment) && c.exemptBuildingSale && (c.deemed191Three || c.deemed191Four) && c.deemedAtSeven && c.possessionFromJuly2006 && (c.deemedBeforeJuly2006 || (c.byMay22006 || ((c.otherAgreementForUnitInDeemedSupply && c.otherByMay22006) && c.notTerminatedBeforeJuly2006))) && c.participatingProvince && c.entitled254OneTwo && (c.recipientPossessionTriggersDeeming || c.otherLikeAgreementPossessionTriggersDeeming) && c.buildingPriceKnown && decide (c.buildingPriceCents > 0)
   | .g1 => c.writtenBuilderAgreement && (c.multiUnit || c.addition) && (c.exemptLandLease || c.exemptLeaseAssignment) && c.exemptBuildingSale && (c.deemed191Three || c.deemed191Four) && c.deemedAtSeven && c.possessionFromJuly2006 && (c.deemedBeforeJuly2006 || (c.byMay22006 || ((c.otherAgreementForUnitInDeemedSupply && c.otherByMay22006) && c.notTerminatedBeforeJuly2006))) && c.participatingProvince && c.no254OneTwo && (c.recipientPossessionTriggersDeeming || c.otherLikeAgreementPossessionTriggersDeeming)
-  | .g2 => c.writtenBuilderAgreement && (c.multiUnit || c.addition) && (c.exemptLandLease || c.exemptLeaseAssignment) && c.exemptBuildingSale && (c.deemed191Three || c.deemed191Four) && c.deemedAtSeven && c.possessionFromJuly2006 && (c.deemedBeforeJuly2006 || (c.byMay22006 || ((c.otherAgreementForUnitInDeemedSupply && c.otherByMay22006) && c.notTerminatedBeforeJuly2006))) && c.outsideParticipatingProvinces && c.entitled254OneTwo && (c.recipientPossessionTriggersDeeming || c.otherLikeAgreementPossessionTriggersDeeming)
+  | .g2 => c.writtenBuilderAgreement && (c.multiUnit || c.addition) && (c.exemptLandLease || c.exemptLeaseAssignment) && c.exemptBuildingSale && (c.deemed191Three || c.deemed191Four) && c.deemedAtSeven && c.possessionFromJuly2006 && (c.deemedBeforeJuly2006 || (c.byMay22006 || ((c.otherAgreementForUnitInDeemedSupply && c.otherByMay22006) && c.notTerminatedBeforeJuly2006))) && c.outsideParticipatingProvinces && c.entitled254OneTwo && (c.recipientPossessionTriggersDeeming || c.otherLikeAgreementPossessionTriggersDeeming) && c.buildingPriceKnown && decide (c.buildingPriceCents > 0)
   | .g3 => c.writtenBuilderAgreement && (c.multiUnit || c.addition) && (c.exemptLandLease || c.exemptLeaseAssignment) && c.exemptBuildingSale && (c.deemed191Three || c.deemed191Four) && c.deemedAtSeven && c.possessionFromJuly2006 && (c.deemedBeforeJuly2006 || (c.byMay22006 || ((c.otherAgreementForUnitInDeemedSupply && c.otherByMay22006) && c.notTerminatedBeforeJuly2006))) && c.outsideParticipatingProvinces && c.no254OneTwo && (c.recipientPossessionTriggersDeeming || c.otherLikeAgreementPossessionTriggersDeeming)
 
 def gateFor : String → Option Gate
@@ -1529,6 +1529,7 @@ namespace Section256_6
 
 structure CaseFacts where
   addition : Bool := false
+  allPurchasersCents : Nat := 0
   builderNoInputCredit : Bool := false
   builderOnlyPossibleOther256TwoFour : Bool := false
   byMay22006 : Bool := false
@@ -1536,6 +1537,7 @@ structure CaseFacts where
   deemed191Three : Bool := false
   deemedAtSeven : Bool := false
   deemedSupplyFromJuly2006 : Bool := false
+  deemedValueCents : Nat := 0
   exemptBuildingSale : Bool := false
   exemptLandLease : Bool := false
   exemptLeaseAssignment : Bool := false
@@ -1547,6 +1549,7 @@ structure CaseFacts where
   outsideParticipatingProvinces : Bool := false
   participatingProvince : Bool := false
   recipientPossessionTriggersDeeming : Bool := false
+  valuationInputsKnown : Bool := false
   writtenBuilderAgreement : Bool := false
 
 inductive Gate where
@@ -1554,8 +1557,8 @@ inductive Gate where
   | g1 -- ETA-256.6-1-OTHER
 
 def evaluate (c : CaseFacts) : Gate → Bool
-  | .g0 => c.writtenBuilderAgreement && (c.multiUnit || c.addition) && (c.exemptLandLease || c.exemptLeaseAssignment) && c.exemptBuildingSale && (c.deemed191Three || c.deemed191Four) && c.deemedAtSeven && c.deemedSupplyFromJuly2006 && (c.byMay22006 || ((c.otherAgreementForUnitInDeemedSupply && c.otherByMay22006) && c.notTerminatedBeforeJuly2006)) && c.participatingProvince && c.builderNoInputCredit && c.builderOnlyPossibleOther256TwoFour && (c.recipientPossessionTriggersDeeming || c.otherLikeAgreementPossessionTriggersDeeming)
-  | .g1 => c.writtenBuilderAgreement && (c.multiUnit || c.addition) && (c.exemptLandLease || c.exemptLeaseAssignment) && c.exemptBuildingSale && (c.deemed191Three || c.deemed191Four) && c.deemedAtSeven && c.deemedSupplyFromJuly2006 && (c.byMay22006 || ((c.otherAgreementForUnitInDeemedSupply && c.otherByMay22006) && c.notTerminatedBeforeJuly2006)) && c.outsideParticipatingProvinces && c.builderNoInputCredit && c.builderOnlyPossibleOther256TwoFour && (c.recipientPossessionTriggersDeeming || c.otherLikeAgreementPossessionTriggersDeeming)
+  | .g0 => c.writtenBuilderAgreement && (c.multiUnit || c.addition) && (c.exemptLandLease || c.exemptLeaseAssignment) && c.exemptBuildingSale && (c.deemed191Three || c.deemed191Four) && c.deemedAtSeven && c.deemedSupplyFromJuly2006 && (c.byMay22006 || ((c.otherAgreementForUnitInDeemedSupply && c.otherByMay22006) && c.notTerminatedBeforeJuly2006)) && c.participatingProvince && c.builderNoInputCredit && c.builderOnlyPossibleOther256TwoFour && (c.recipientPossessionTriggersDeeming || c.otherLikeAgreementPossessionTriggersDeeming) && c.valuationInputsKnown && decide (115 * c.deemedValueCents ≠ 100 * c.allPurchasersCents)
+  | .g1 => c.writtenBuilderAgreement && (c.multiUnit || c.addition) && (c.exemptLandLease || c.exemptLeaseAssignment) && c.exemptBuildingSale && (c.deemed191Three || c.deemed191Four) && c.deemedAtSeven && c.deemedSupplyFromJuly2006 && (c.byMay22006 || ((c.otherAgreementForUnitInDeemedSupply && c.otherByMay22006) && c.notTerminatedBeforeJuly2006)) && c.outsideParticipatingProvinces && c.builderNoInputCredit && c.builderOnlyPossibleOther256TwoFour && (c.recipientPossessionTriggersDeeming || c.otherLikeAgreementPossessionTriggersDeeming) && c.valuationInputsKnown && decide (107 * c.deemedValueCents ≠ 100 * c.allPurchasersCents)
 
 def gateFor : String → Option Gate
   | "ETA-256.6-1-PART" => some .g0
@@ -1574,6 +1577,8 @@ namespace Section256_7
 structure CaseFacts where
   actualPrimaryShareSale : Bool := false
   byMay22006 : Bool := false
+  considerationCents : Nat := 0
+  considerationKnown : Bool := false
   cooperative : Bool := false
   entitled254Two : Bool := false
   entitled255 : Bool := false
@@ -1608,12 +1613,12 @@ inductive Gate where
 
 def evaluate (c : CaseFacts) : Gate → Bool
   | .g0 => c.taxableResidentialPurchase && c.writtenAgreement && c.byMay22006 && c.ownershipFromJan2008 && c.possessionFromJan2008 && c.fullTaxPaidAtSeven && c.nonCooperative && c.noInputCredit && c.onlyPossibleOther256ThreeOne
-  | .g1 => c.taxableResidentialPurchase && c.writtenAgreement && c.byMay22006 && c.ownershipFromJan2008 && c.possessionFromJan2008 && c.fullTaxPaidAtSeven && c.nonCooperative && c.entitled256TwoThree
-  | .g2 => c.taxableResidentialPurchase && c.writtenAgreement && c.byMay22006 && c.ownershipFromJan2008 && c.possessionFromJan2008 && c.fullTaxPaidAtSeven && c.nonCooperative && c.entitled259 && c.noInputCredit && c.onlyOtherRebates259And256ThreeThree
-  | .g3 => c.taxableResidentialPurchase && c.writtenAgreement && c.byMay22006 && c.ownershipFromJan2008 && c.possessionFromJan2008 && c.fullTaxPaidAtSeven && c.cooperative && c.noInputCredit && c.onlyOtherRebates256ThreeFourOr256TwoOr259 && c.entitled259
-  | .g4 => c.taxableResidentialPurchase && c.writtenAgreement && c.byMay22006 && c.ownershipFromJan2008 && c.possessionFromJan2008 && c.fullTaxPaidAtSeven && c.cooperative && c.noInputCredit && c.onlyOtherRebates256ThreeFourOr256TwoOr259 && c.no259 && (c.entitled256Two || c.expected256Two || ((c.actualPrimaryShareSale || c.expectedPrimaryShareSale) && (c.entitled255 || c.expected255)))
-  | .g5 => c.taxableResidentialPurchase && c.writtenAgreement && c.byMay22006 && c.ownershipFromJan2008 && c.possessionFromJan2008 && c.fullTaxPaidAtSeven && c.cooperative && c.noInputCredit && c.onlyOtherRebates256ThreeFourOr256TwoOr259 && c.no259 && !(c.entitled256Two || c.expected256Two || ((c.actualPrimaryShareSale || c.expectedPrimaryShareSale) && (c.entitled255 || c.expected255))) && c.entitlementAndShareFactsKnown
-  | .g6 => c.taxableResidentialPurchase && c.writtenAgreement && c.byMay22006 && c.ownershipFromJan2008 && c.possessionFromJan2008 && c.fullTaxPaidAtSeven && c.individual && c.entitled254Two
+  | .g1 => c.taxableResidentialPurchase && c.writtenAgreement && c.byMay22006 && c.ownershipFromJan2008 && c.possessionFromJan2008 && c.fullTaxPaidAtSeven && c.nonCooperative && c.entitled256TwoThree && c.considerationKnown && decide (c.considerationCents > 0)
+  | .g2 => c.taxableResidentialPurchase && c.writtenAgreement && c.byMay22006 && c.ownershipFromJan2008 && c.possessionFromJan2008 && c.fullTaxPaidAtSeven && c.nonCooperative && c.entitled259 && c.noInputCredit && c.onlyOtherRebates259And256ThreeThree && c.considerationKnown && decide (c.considerationCents > 0)
+  | .g3 => c.taxableResidentialPurchase && c.writtenAgreement && c.byMay22006 && c.ownershipFromJan2008 && c.possessionFromJan2008 && c.fullTaxPaidAtSeven && c.cooperative && c.noInputCredit && c.onlyOtherRebates256ThreeFourOr256TwoOr259 && c.entitled259 && c.considerationKnown && decide (c.considerationCents > 0)
+  | .g4 => c.taxableResidentialPurchase && c.writtenAgreement && c.byMay22006 && c.ownershipFromJan2008 && c.possessionFromJan2008 && c.fullTaxPaidAtSeven && c.cooperative && c.noInputCredit && c.onlyOtherRebates256ThreeFourOr256TwoOr259 && c.no259 && (c.entitled256Two || c.expected256Two || ((c.actualPrimaryShareSale || c.expectedPrimaryShareSale) && (c.entitled255 || c.expected255))) && c.considerationKnown && decide (c.considerationCents > 0)
+  | .g5 => c.taxableResidentialPurchase && c.writtenAgreement && c.byMay22006 && c.ownershipFromJan2008 && c.possessionFromJan2008 && c.fullTaxPaidAtSeven && c.cooperative && c.noInputCredit && c.onlyOtherRebates256ThreeFourOr256TwoOr259 && c.no259 && !(c.entitled256Two || c.expected256Two || ((c.actualPrimaryShareSale || c.expectedPrimaryShareSale) && (c.entitled255 || c.expected255))) && c.entitlementAndShareFactsKnown && c.considerationKnown && decide (c.considerationCents > 0)
+  | .g6 => c.taxableResidentialPurchase && c.writtenAgreement && c.byMay22006 && c.ownershipFromJan2008 && c.possessionFromJan2008 && c.fullTaxPaidAtSeven && c.individual && c.entitled254Two && c.considerationKnown && decide (c.considerationCents > 0)
 
 def gateFor : String → Option Gate
   | "ETA-256.7-1" => some .g0
@@ -1638,9 +1643,12 @@ structure CaseFacts where
   builderNoInputCredit : Bool := false
   builderOnlyPossibleOther256FourTwo : Bool := false
   builderOnlyPossibleOthers256TwoFourAnd256FourOne : Bool := false
+  buildingPriceCents : Nat := 0
+  buildingPriceKnown : Bool := false
   byMay22006 : Bool := false
   condo : Bool := false
   deemed191OneAtSeven : Bool := false
+  deemedValueCents : Nat := 0
   entitled254OneTwo : Bool := false
   exemptBuildingSale : Bool := false
   exemptLandLease : Bool := false
@@ -1650,6 +1658,7 @@ structure CaseFacts where
   participatingProvince : Bool := false
   possessionFromJan2008 : Bool := false
   singleUnit : Bool := false
+  valuationInputsKnown : Bool := false
   writtenBuilderAgreement : Bool := false
 
 inductive Gate where
@@ -1663,12 +1672,12 @@ inductive Gate where
   | g7 -- ETA-256.71-2-F-OTHER
 
 def evaluate (c : CaseFacts) : Gate → Bool
-  | .g0 => c.writtenBuilderAgreement && c.byMay22006 && (c.exemptLandLease || c.exemptLeaseAssignment) && c.exemptBuildingSale && (c.singleUnit || c.condo) && c.possessionFromJan2008 && c.deemed191OneAtSeven && c.participatingProvince && c.entitled254OneTwo
-  | .g1 => c.writtenBuilderAgreement && c.byMay22006 && (c.exemptLandLease || c.exemptLeaseAssignment) && c.exemptBuildingSale && (c.singleUnit || c.condo) && c.possessionFromJan2008 && c.deemed191OneAtSeven && c.participatingProvince && c.entitled254OneTwo && c.builderNoInputCredit && c.builderOnlyPossibleOthers256TwoFourAnd256FourOne
+  | .g0 => c.writtenBuilderAgreement && c.byMay22006 && (c.exemptLandLease || c.exemptLeaseAssignment) && c.exemptBuildingSale && (c.singleUnit || c.condo) && c.possessionFromJan2008 && c.deemed191OneAtSeven && c.participatingProvince && c.entitled254OneTwo && c.buildingPriceKnown && decide (c.buildingPriceCents > 0)
+  | .g1 => c.writtenBuilderAgreement && c.byMay22006 && (c.exemptLandLease || c.exemptLeaseAssignment) && c.exemptBuildingSale && (c.singleUnit || c.condo) && c.possessionFromJan2008 && c.deemed191OneAtSeven && c.participatingProvince && c.entitled254OneTwo && c.builderNoInputCredit && c.builderOnlyPossibleOthers256TwoFourAnd256FourOne && c.valuationInputsKnown && decide (115 * c.deemedValueCents ≠ 100 * c.buildingPriceCents)
   | .g2 => c.writtenBuilderAgreement && c.byMay22006 && (c.exemptLandLease || c.exemptLeaseAssignment) && c.exemptBuildingSale && (c.singleUnit || c.condo) && c.possessionFromJan2008 && c.deemed191OneAtSeven && c.participatingProvince && c.no254OneTwo
   | .g3 => c.writtenBuilderAgreement && c.byMay22006 && (c.exemptLandLease || c.exemptLeaseAssignment) && c.exemptBuildingSale && (c.singleUnit || c.condo) && c.possessionFromJan2008 && c.deemed191OneAtSeven && c.participatingProvince && c.no254OneTwo && c.builderNoInputCredit && c.builderOnlyPossibleOther256FourTwo
-  | .g4 => c.writtenBuilderAgreement && c.byMay22006 && (c.exemptLandLease || c.exemptLeaseAssignment) && c.exemptBuildingSale && (c.singleUnit || c.condo) && c.possessionFromJan2008 && c.deemed191OneAtSeven && c.outsideParticipatingProvinces && c.entitled254OneTwo
-  | .g5 => c.writtenBuilderAgreement && c.byMay22006 && (c.exemptLandLease || c.exemptLeaseAssignment) && c.exemptBuildingSale && (c.singleUnit || c.condo) && c.possessionFromJan2008 && c.deemed191OneAtSeven && c.outsideParticipatingProvinces && c.entitled254OneTwo && c.builderNoInputCredit && c.builderOnlyPossibleOthers256TwoFourAnd256FourOne
+  | .g4 => c.writtenBuilderAgreement && c.byMay22006 && (c.exemptLandLease || c.exemptLeaseAssignment) && c.exemptBuildingSale && (c.singleUnit || c.condo) && c.possessionFromJan2008 && c.deemed191OneAtSeven && c.outsideParticipatingProvinces && c.entitled254OneTwo && c.buildingPriceKnown && decide (c.buildingPriceCents > 0)
+  | .g5 => c.writtenBuilderAgreement && c.byMay22006 && (c.exemptLandLease || c.exemptLeaseAssignment) && c.exemptBuildingSale && (c.singleUnit || c.condo) && c.possessionFromJan2008 && c.deemed191OneAtSeven && c.outsideParticipatingProvinces && c.entitled254OneTwo && c.builderNoInputCredit && c.builderOnlyPossibleOthers256TwoFourAnd256FourOne && c.valuationInputsKnown && decide (107 * c.deemedValueCents ≠ 100 * c.buildingPriceCents)
   | .g6 => c.writtenBuilderAgreement && c.byMay22006 && (c.exemptLandLease || c.exemptLeaseAssignment) && c.exemptBuildingSale && (c.singleUnit || c.condo) && c.possessionFromJan2008 && c.deemed191OneAtSeven && c.outsideParticipatingProvinces && c.no254OneTwo
   | .g7 => c.writtenBuilderAgreement && c.byMay22006 && (c.exemptLandLease || c.exemptLeaseAssignment) && c.exemptBuildingSale && (c.singleUnit || c.condo) && c.possessionFromJan2008 && c.deemed191OneAtSeven && c.outsideParticipatingProvinces && c.no254OneTwo && c.builderNoInputCredit && c.builderOnlyPossibleOther256FourTwo
 
@@ -1694,6 +1703,8 @@ namespace Section256_72
 
 structure CaseFacts where
   addition : Bool := false
+  buildingPriceCents : Nat := 0
+  buildingPriceKnown : Bool := false
   byMay22006 : Bool := false
   deemed191Four : Bool := false
   deemed191Three : Bool := false
@@ -1722,9 +1733,9 @@ inductive Gate where
   | g3 -- ETA-256.72-1-G-OTHER
 
 def evaluate (c : CaseFacts) : Gate → Bool
-  | .g0 => c.writtenBuilderAgreement && (c.multiUnit || c.addition) && (c.exemptLandLease || c.exemptLeaseAssignment) && c.exemptBuildingSale && (c.deemed191Three || c.deemed191Four) && c.deemedAtSeven && c.possessionFromJan2008 && (c.deemedBeforeJan2008 || (c.byMay22006 || ((c.otherAgreementForUnitInDeemedSupply && c.otherByMay22006) && c.notTerminatedBeforeJuly2006))) && c.participatingProvince && c.entitled254OneTwo && (c.recipientPossessionTriggersDeeming || c.otherLikeAgreementPossessionTriggersDeeming)
+  | .g0 => c.writtenBuilderAgreement && (c.multiUnit || c.addition) && (c.exemptLandLease || c.exemptLeaseAssignment) && c.exemptBuildingSale && (c.deemed191Three || c.deemed191Four) && c.deemedAtSeven && c.possessionFromJan2008 && (c.deemedBeforeJan2008 || (c.byMay22006 || ((c.otherAgreementForUnitInDeemedSupply && c.otherByMay22006) && c.notTerminatedBeforeJuly2006))) && c.participatingProvince && c.entitled254OneTwo && (c.recipientPossessionTriggersDeeming || c.otherLikeAgreementPossessionTriggersDeeming) && c.buildingPriceKnown && decide (c.buildingPriceCents > 0)
   | .g1 => c.writtenBuilderAgreement && (c.multiUnit || c.addition) && (c.exemptLandLease || c.exemptLeaseAssignment) && c.exemptBuildingSale && (c.deemed191Three || c.deemed191Four) && c.deemedAtSeven && c.possessionFromJan2008 && (c.deemedBeforeJan2008 || (c.byMay22006 || ((c.otherAgreementForUnitInDeemedSupply && c.otherByMay22006) && c.notTerminatedBeforeJuly2006))) && c.participatingProvince && c.no254OneTwo && (c.recipientPossessionTriggersDeeming || c.otherLikeAgreementPossessionTriggersDeeming)
-  | .g2 => c.writtenBuilderAgreement && (c.multiUnit || c.addition) && (c.exemptLandLease || c.exemptLeaseAssignment) && c.exemptBuildingSale && (c.deemed191Three || c.deemed191Four) && c.deemedAtSeven && c.possessionFromJan2008 && (c.deemedBeforeJan2008 || (c.byMay22006 || ((c.otherAgreementForUnitInDeemedSupply && c.otherByMay22006) && c.notTerminatedBeforeJuly2006))) && c.outsideParticipatingProvinces && c.entitled254OneTwo && (c.recipientPossessionTriggersDeeming || c.otherLikeAgreementPossessionTriggersDeeming)
+  | .g2 => c.writtenBuilderAgreement && (c.multiUnit || c.addition) && (c.exemptLandLease || c.exemptLeaseAssignment) && c.exemptBuildingSale && (c.deemed191Three || c.deemed191Four) && c.deemedAtSeven && c.possessionFromJan2008 && (c.deemedBeforeJan2008 || (c.byMay22006 || ((c.otherAgreementForUnitInDeemedSupply && c.otherByMay22006) && c.notTerminatedBeforeJuly2006))) && c.outsideParticipatingProvinces && c.entitled254OneTwo && (c.recipientPossessionTriggersDeeming || c.otherLikeAgreementPossessionTriggersDeeming) && c.buildingPriceKnown && decide (c.buildingPriceCents > 0)
   | .g3 => c.writtenBuilderAgreement && (c.multiUnit || c.addition) && (c.exemptLandLease || c.exemptLeaseAssignment) && c.exemptBuildingSale && (c.deemed191Three || c.deemed191Four) && c.deemedAtSeven && c.possessionFromJan2008 && (c.deemedBeforeJan2008 || (c.byMay22006 || ((c.otherAgreementForUnitInDeemedSupply && c.otherByMay22006) && c.notTerminatedBeforeJuly2006))) && c.outsideParticipatingProvinces && c.no254OneTwo && (c.recipientPossessionTriggersDeeming || c.otherLikeAgreementPossessionTriggersDeeming)
 
 def gateFor : String → Option Gate
@@ -1745,6 +1756,7 @@ namespace Section256_73
 
 structure CaseFacts where
   addition : Bool := false
+  allPurchasersCents : Nat := 0
   builderNoInputCredit : Bool := false
   builderOnlyPossibleOthers256TwoFourAnd256SixOne : Bool := false
   byMay22006 : Bool := false
@@ -1752,6 +1764,7 @@ structure CaseFacts where
   deemed191Three : Bool := false
   deemedAtSeven : Bool := false
   deemedSupplyFromJan2008 : Bool := false
+  deemedValueCents : Nat := 0
   exemptBuildingSale : Bool := false
   exemptLandLease : Bool := false
   exemptLeaseAssignment : Bool := false
@@ -1763,6 +1776,7 @@ structure CaseFacts where
   outsideParticipatingProvinces : Bool := false
   participatingProvince : Bool := false
   recipientPossessionTriggersDeeming : Bool := false
+  valuationInputsKnown : Bool := false
   writtenBuilderAgreement : Bool := false
 
 inductive Gate where
@@ -1770,8 +1784,8 @@ inductive Gate where
   | g1 -- ETA-256.73-1-OTHER
 
 def evaluate (c : CaseFacts) : Gate → Bool
-  | .g0 => c.writtenBuilderAgreement && (c.multiUnit || c.addition) && (c.exemptLandLease || c.exemptLeaseAssignment) && c.exemptBuildingSale && (c.deemed191Three || c.deemed191Four) && c.deemedAtSeven && c.deemedSupplyFromJan2008 && (c.byMay22006 || ((c.otherAgreementForUnitInDeemedSupply && c.otherByMay22006) && c.notTerminatedBeforeJuly2006)) && c.participatingProvince && c.builderNoInputCredit && c.builderOnlyPossibleOthers256TwoFourAnd256SixOne && (c.recipientPossessionTriggersDeeming || c.otherLikeAgreementPossessionTriggersDeeming)
-  | .g1 => c.writtenBuilderAgreement && (c.multiUnit || c.addition) && (c.exemptLandLease || c.exemptLeaseAssignment) && c.exemptBuildingSale && (c.deemed191Three || c.deemed191Four) && c.deemedAtSeven && c.deemedSupplyFromJan2008 && (c.byMay22006 || ((c.otherAgreementForUnitInDeemedSupply && c.otherByMay22006) && c.notTerminatedBeforeJuly2006)) && c.outsideParticipatingProvinces && c.builderNoInputCredit && c.builderOnlyPossibleOthers256TwoFourAnd256SixOne && (c.recipientPossessionTriggersDeeming || c.otherLikeAgreementPossessionTriggersDeeming)
+  | .g0 => c.writtenBuilderAgreement && (c.multiUnit || c.addition) && (c.exemptLandLease || c.exemptLeaseAssignment) && c.exemptBuildingSale && (c.deemed191Three || c.deemed191Four) && c.deemedAtSeven && c.deemedSupplyFromJan2008 && (c.byMay22006 || ((c.otherAgreementForUnitInDeemedSupply && c.otherByMay22006) && c.notTerminatedBeforeJuly2006)) && c.participatingProvince && c.builderNoInputCredit && c.builderOnlyPossibleOthers256TwoFourAnd256SixOne && (c.recipientPossessionTriggersDeeming || c.otherLikeAgreementPossessionTriggersDeeming) && c.valuationInputsKnown && decide (115 * c.deemedValueCents ≠ 100 * c.allPurchasersCents)
+  | .g1 => c.writtenBuilderAgreement && (c.multiUnit || c.addition) && (c.exemptLandLease || c.exemptLeaseAssignment) && c.exemptBuildingSale && (c.deemed191Three || c.deemed191Four) && c.deemedAtSeven && c.deemedSupplyFromJan2008 && (c.byMay22006 || ((c.otherAgreementForUnitInDeemedSupply && c.otherByMay22006) && c.notTerminatedBeforeJuly2006)) && c.outsideParticipatingProvinces && c.builderNoInputCredit && c.builderOnlyPossibleOthers256TwoFourAnd256SixOne && (c.recipientPossessionTriggersDeeming || c.otherLikeAgreementPossessionTriggersDeeming) && c.valuationInputsKnown && decide (107 * c.deemedValueCents ≠ 100 * c.allPurchasersCents)
 
 def gateFor : String → Option Gate
   | "ETA-256.73-1-PART" => some .g0
@@ -1790,6 +1804,8 @@ namespace Section256_74
 structure CaseFacts where
   actualPrimaryShareSale : Bool := false
   afterMay22006ThroughOct302007 : Bool := false
+  considerationCents : Nat := 0
+  considerationKnown : Bool := false
   cooperative : Bool := false
   entitled254Two : Bool := false
   entitled255 : Bool := false
@@ -1824,12 +1840,12 @@ inductive Gate where
 
 def evaluate (c : CaseFacts) : Gate → Bool
   | .g0 => c.taxableResidentialPurchase && c.writtenAgreement && c.afterMay22006ThroughOct302007 && c.ownershipFromJan2008 && c.possessionFromJan2008 && c.fullTaxPaidAtSix && c.nonCooperative && c.noInputCredit && c.noOtherRebate
-  | .g1 => c.taxableResidentialPurchase && c.writtenAgreement && c.afterMay22006ThroughOct302007 && c.ownershipFromJan2008 && c.possessionFromJan2008 && c.fullTaxPaidAtSix && c.nonCooperative && c.entitled256TwoThree
-  | .g2 => c.taxableResidentialPurchase && c.writtenAgreement && c.afterMay22006ThroughOct302007 && c.ownershipFromJan2008 && c.possessionFromJan2008 && c.fullTaxPaidAtSix && c.nonCooperative && c.entitled259 && c.noInputCredit && c.onlyOtherRebate259
-  | .g3 => c.taxableResidentialPurchase && c.writtenAgreement && c.afterMay22006ThroughOct302007 && c.ownershipFromJan2008 && c.possessionFromJan2008 && c.fullTaxPaidAtSix && c.cooperative && c.noInputCredit && c.onlyOtherRebates256TwoOr259 && c.entitled259
-  | .g4 => c.taxableResidentialPurchase && c.writtenAgreement && c.afterMay22006ThroughOct302007 && c.ownershipFromJan2008 && c.possessionFromJan2008 && c.fullTaxPaidAtSix && c.cooperative && c.noInputCredit && c.onlyOtherRebates256TwoOr259 && c.no259 && (c.entitled256Two || c.expected256Two || ((c.actualPrimaryShareSale || c.expectedPrimaryShareSale) && (c.entitled255 || c.expected255)))
-  | .g5 => c.taxableResidentialPurchase && c.writtenAgreement && c.afterMay22006ThroughOct302007 && c.ownershipFromJan2008 && c.possessionFromJan2008 && c.fullTaxPaidAtSix && c.cooperative && c.noInputCredit && c.onlyOtherRebates256TwoOr259 && c.no259 && !(c.entitled256Two || c.expected256Two || ((c.actualPrimaryShareSale || c.expectedPrimaryShareSale) && (c.entitled255 || c.expected255))) && c.entitlementAndShareFactsKnown
-  | .g6 => c.taxableResidentialPurchase && c.writtenAgreement && c.afterMay22006ThroughOct302007 && c.ownershipFromJan2008 && c.possessionFromJan2008 && c.fullTaxPaidAtSix && c.individual && c.entitled254Two
+  | .g1 => c.taxableResidentialPurchase && c.writtenAgreement && c.afterMay22006ThroughOct302007 && c.ownershipFromJan2008 && c.possessionFromJan2008 && c.fullTaxPaidAtSix && c.nonCooperative && c.entitled256TwoThree && c.considerationKnown && decide (c.considerationCents > 0)
+  | .g2 => c.taxableResidentialPurchase && c.writtenAgreement && c.afterMay22006ThroughOct302007 && c.ownershipFromJan2008 && c.possessionFromJan2008 && c.fullTaxPaidAtSix && c.nonCooperative && c.entitled259 && c.noInputCredit && c.onlyOtherRebate259 && c.considerationKnown && decide (c.considerationCents > 0)
+  | .g3 => c.taxableResidentialPurchase && c.writtenAgreement && c.afterMay22006ThroughOct302007 && c.ownershipFromJan2008 && c.possessionFromJan2008 && c.fullTaxPaidAtSix && c.cooperative && c.noInputCredit && c.onlyOtherRebates256TwoOr259 && c.entitled259 && c.considerationKnown && decide (c.considerationCents > 0)
+  | .g4 => c.taxableResidentialPurchase && c.writtenAgreement && c.afterMay22006ThroughOct302007 && c.ownershipFromJan2008 && c.possessionFromJan2008 && c.fullTaxPaidAtSix && c.cooperative && c.noInputCredit && c.onlyOtherRebates256TwoOr259 && c.no259 && (c.entitled256Two || c.expected256Two || ((c.actualPrimaryShareSale || c.expectedPrimaryShareSale) && (c.entitled255 || c.expected255))) && c.considerationKnown && decide (c.considerationCents > 0)
+  | .g5 => c.taxableResidentialPurchase && c.writtenAgreement && c.afterMay22006ThroughOct302007 && c.ownershipFromJan2008 && c.possessionFromJan2008 && c.fullTaxPaidAtSix && c.cooperative && c.noInputCredit && c.onlyOtherRebates256TwoOr259 && c.no259 && !(c.entitled256Two || c.expected256Two || ((c.actualPrimaryShareSale || c.expectedPrimaryShareSale) && (c.entitled255 || c.expected255))) && c.entitlementAndShareFactsKnown && c.considerationKnown && decide (c.considerationCents > 0)
+  | .g6 => c.taxableResidentialPurchase && c.writtenAgreement && c.afterMay22006ThroughOct302007 && c.ownershipFromJan2008 && c.possessionFromJan2008 && c.fullTaxPaidAtSix && c.individual && c.entitled254Two && c.considerationKnown && decide (c.considerationCents > 0)
 
 def gateFor : String → Option Gate
   | "ETA-256.74-1" => some .g0
@@ -1855,8 +1871,11 @@ structure CaseFacts where
   builderNoInputCredit : Bool := false
   builderNoOtherRebate : Bool := false
   builderOnlyPossibleOther256TwoFour : Bool := false
+  buildingPriceCents : Nat := 0
+  buildingPriceKnown : Bool := false
   condo : Bool := false
   deemed191OneAtSix : Bool := false
+  deemedValueCents : Nat := 0
   entitled254OneTwo : Bool := false
   exemptBuildingSale : Bool := false
   exemptLandLease : Bool := false
@@ -1866,6 +1885,7 @@ structure CaseFacts where
   participatingProvince : Bool := false
   possessionFromJan2008 : Bool := false
   singleUnit : Bool := false
+  valuationInputsKnown : Bool := false
   writtenBuilderAgreement : Bool := false
 
 inductive Gate where
@@ -1879,12 +1899,12 @@ inductive Gate where
   | g7 -- ETA-256.75-2-F-OTHER
 
 def evaluate (c : CaseFacts) : Gate → Bool
-  | .g0 => c.writtenBuilderAgreement && c.afterMay22006ThroughOct302007 && (c.exemptLandLease || c.exemptLeaseAssignment) && c.exemptBuildingSale && (c.singleUnit || c.condo) && c.possessionFromJan2008 && c.deemed191OneAtSix && c.participatingProvince && c.entitled254OneTwo
-  | .g1 => c.writtenBuilderAgreement && c.afterMay22006ThroughOct302007 && (c.exemptLandLease || c.exemptLeaseAssignment) && c.exemptBuildingSale && (c.singleUnit || c.condo) && c.possessionFromJan2008 && c.deemed191OneAtSix && c.participatingProvince && c.entitled254OneTwo && c.builderNoInputCredit && c.builderOnlyPossibleOther256TwoFour
+  | .g0 => c.writtenBuilderAgreement && c.afterMay22006ThroughOct302007 && (c.exemptLandLease || c.exemptLeaseAssignment) && c.exemptBuildingSale && (c.singleUnit || c.condo) && c.possessionFromJan2008 && c.deemed191OneAtSix && c.participatingProvince && c.entitled254OneTwo && c.buildingPriceKnown && decide (c.buildingPriceCents > 0)
+  | .g1 => c.writtenBuilderAgreement && c.afterMay22006ThroughOct302007 && (c.exemptLandLease || c.exemptLeaseAssignment) && c.exemptBuildingSale && (c.singleUnit || c.condo) && c.possessionFromJan2008 && c.deemed191OneAtSix && c.participatingProvince && c.entitled254OneTwo && c.builderNoInputCredit && c.builderOnlyPossibleOther256TwoFour && c.valuationInputsKnown && decide (114 * c.deemedValueCents ≠ 100 * c.buildingPriceCents)
   | .g2 => c.writtenBuilderAgreement && c.afterMay22006ThroughOct302007 && (c.exemptLandLease || c.exemptLeaseAssignment) && c.exemptBuildingSale && (c.singleUnit || c.condo) && c.possessionFromJan2008 && c.deemed191OneAtSix && c.participatingProvince && c.no254OneTwo
   | .g3 => c.writtenBuilderAgreement && c.afterMay22006ThroughOct302007 && (c.exemptLandLease || c.exemptLeaseAssignment) && c.exemptBuildingSale && (c.singleUnit || c.condo) && c.possessionFromJan2008 && c.deemed191OneAtSix && c.participatingProvince && c.no254OneTwo && c.builderNoInputCredit && c.builderNoOtherRebate
-  | .g4 => c.writtenBuilderAgreement && c.afterMay22006ThroughOct302007 && (c.exemptLandLease || c.exemptLeaseAssignment) && c.exemptBuildingSale && (c.singleUnit || c.condo) && c.possessionFromJan2008 && c.deemed191OneAtSix && c.outsideParticipatingProvinces && c.entitled254OneTwo
-  | .g5 => c.writtenBuilderAgreement && c.afterMay22006ThroughOct302007 && (c.exemptLandLease || c.exemptLeaseAssignment) && c.exemptBuildingSale && (c.singleUnit || c.condo) && c.possessionFromJan2008 && c.deemed191OneAtSix && c.outsideParticipatingProvinces && c.entitled254OneTwo && c.builderNoInputCredit && c.builderOnlyPossibleOther256TwoFour
+  | .g4 => c.writtenBuilderAgreement && c.afterMay22006ThroughOct302007 && (c.exemptLandLease || c.exemptLeaseAssignment) && c.exemptBuildingSale && (c.singleUnit || c.condo) && c.possessionFromJan2008 && c.deemed191OneAtSix && c.outsideParticipatingProvinces && c.entitled254OneTwo && c.buildingPriceKnown && decide (c.buildingPriceCents > 0)
+  | .g5 => c.writtenBuilderAgreement && c.afterMay22006ThroughOct302007 && (c.exemptLandLease || c.exemptLeaseAssignment) && c.exemptBuildingSale && (c.singleUnit || c.condo) && c.possessionFromJan2008 && c.deemed191OneAtSix && c.outsideParticipatingProvinces && c.entitled254OneTwo && c.builderNoInputCredit && c.builderOnlyPossibleOther256TwoFour && c.valuationInputsKnown && decide (106 * c.deemedValueCents ≠ 100 * c.buildingPriceCents)
   | .g6 => c.writtenBuilderAgreement && c.afterMay22006ThroughOct302007 && (c.exemptLandLease || c.exemptLeaseAssignment) && c.exemptBuildingSale && (c.singleUnit || c.condo) && c.possessionFromJan2008 && c.deemed191OneAtSix && c.outsideParticipatingProvinces && c.no254OneTwo
   | .g7 => c.writtenBuilderAgreement && c.afterMay22006ThroughOct302007 && (c.exemptLandLease || c.exemptLeaseAssignment) && c.exemptBuildingSale && (c.singleUnit || c.condo) && c.possessionFromJan2008 && c.deemed191OneAtSix && c.outsideParticipatingProvinces && c.no254OneTwo && c.builderNoInputCredit && c.builderNoOtherRebate
 
@@ -1911,6 +1931,8 @@ namespace Section256_76
 structure CaseFacts where
   addition : Bool := false
   afterMay22006ThroughOct302007 : Bool := false
+  buildingPriceCents : Nat := 0
+  buildingPriceKnown : Bool := false
   deemed191Four : Bool := false
   deemed191Three : Bool := false
   deemedAtSix : Bool := false
@@ -1938,9 +1960,9 @@ inductive Gate where
   | g3 -- ETA-256.76-1-G-OTHER
 
 def evaluate (c : CaseFacts) : Gate → Bool
-  | .g0 => c.writtenBuilderAgreement && (c.multiUnit || c.addition) && (c.exemptLandLease || c.exemptLeaseAssignment) && c.exemptBuildingSale && (c.deemed191Three || c.deemed191Four) && c.deemedAtSix && c.possessionFromJan2008 && (c.deemedBeforeJan2008 || (c.afterMay22006ThroughOct302007 || ((c.otherAgreementForUnitInDeemedSupply && c.otherAfterMay22006ThroughOct302007) && c.notTerminatedBeforeJan2008))) && c.participatingProvince && c.entitled254OneTwo && (c.recipientPossessionTriggersDeeming || c.otherLikeAgreementPossessionTriggersDeeming)
+  | .g0 => c.writtenBuilderAgreement && (c.multiUnit || c.addition) && (c.exemptLandLease || c.exemptLeaseAssignment) && c.exemptBuildingSale && (c.deemed191Three || c.deemed191Four) && c.deemedAtSix && c.possessionFromJan2008 && (c.deemedBeforeJan2008 || (c.afterMay22006ThroughOct302007 || ((c.otherAgreementForUnitInDeemedSupply && c.otherAfterMay22006ThroughOct302007) && c.notTerminatedBeforeJan2008))) && c.participatingProvince && c.entitled254OneTwo && (c.recipientPossessionTriggersDeeming || c.otherLikeAgreementPossessionTriggersDeeming) && c.buildingPriceKnown && decide (c.buildingPriceCents > 0)
   | .g1 => c.writtenBuilderAgreement && (c.multiUnit || c.addition) && (c.exemptLandLease || c.exemptLeaseAssignment) && c.exemptBuildingSale && (c.deemed191Three || c.deemed191Four) && c.deemedAtSix && c.possessionFromJan2008 && (c.deemedBeforeJan2008 || (c.afterMay22006ThroughOct302007 || ((c.otherAgreementForUnitInDeemedSupply && c.otherAfterMay22006ThroughOct302007) && c.notTerminatedBeforeJan2008))) && c.participatingProvince && c.no254OneTwo && (c.recipientPossessionTriggersDeeming || c.otherLikeAgreementPossessionTriggersDeeming)
-  | .g2 => c.writtenBuilderAgreement && (c.multiUnit || c.addition) && (c.exemptLandLease || c.exemptLeaseAssignment) && c.exemptBuildingSale && (c.deemed191Three || c.deemed191Four) && c.deemedAtSix && c.possessionFromJan2008 && (c.deemedBeforeJan2008 || (c.afterMay22006ThroughOct302007 || ((c.otherAgreementForUnitInDeemedSupply && c.otherAfterMay22006ThroughOct302007) && c.notTerminatedBeforeJan2008))) && c.outsideParticipatingProvinces && c.entitled254OneTwo && (c.recipientPossessionTriggersDeeming || c.otherLikeAgreementPossessionTriggersDeeming)
+  | .g2 => c.writtenBuilderAgreement && (c.multiUnit || c.addition) && (c.exemptLandLease || c.exemptLeaseAssignment) && c.exemptBuildingSale && (c.deemed191Three || c.deemed191Four) && c.deemedAtSix && c.possessionFromJan2008 && (c.deemedBeforeJan2008 || (c.afterMay22006ThroughOct302007 || ((c.otherAgreementForUnitInDeemedSupply && c.otherAfterMay22006ThroughOct302007) && c.notTerminatedBeforeJan2008))) && c.outsideParticipatingProvinces && c.entitled254OneTwo && (c.recipientPossessionTriggersDeeming || c.otherLikeAgreementPossessionTriggersDeeming) && c.buildingPriceKnown && decide (c.buildingPriceCents > 0)
   | .g3 => c.writtenBuilderAgreement && (c.multiUnit || c.addition) && (c.exemptLandLease || c.exemptLeaseAssignment) && c.exemptBuildingSale && (c.deemed191Three || c.deemed191Four) && c.deemedAtSix && c.possessionFromJan2008 && (c.deemedBeforeJan2008 || (c.afterMay22006ThroughOct302007 || ((c.otherAgreementForUnitInDeemedSupply && c.otherAfterMay22006ThroughOct302007) && c.notTerminatedBeforeJan2008))) && c.outsideParticipatingProvinces && c.no254OneTwo && (c.recipientPossessionTriggersDeeming || c.otherLikeAgreementPossessionTriggersDeeming)
 
 def gateFor : String → Option Gate
@@ -1962,12 +1984,14 @@ namespace Section256_77
 structure CaseFacts where
   addition : Bool := false
   afterMay22006ThroughOct302007 : Bool := false
+  allPurchasersCents : Nat := 0
   builderNoInputCredit : Bool := false
   builderOnlyPossibleOther256TwoFour : Bool := false
   deemed191Four : Bool := false
   deemed191Three : Bool := false
   deemedAtSix : Bool := false
   deemedSupplyFromJan2008 : Bool := false
+  deemedValueCents : Nat := 0
   exemptBuildingSale : Bool := false
   exemptLandLease : Bool := false
   exemptLeaseAssignment : Bool := false
@@ -1979,6 +2003,7 @@ structure CaseFacts where
   outsideParticipatingProvinces : Bool := false
   participatingProvince : Bool := false
   recipientPossessionTriggersDeeming : Bool := false
+  valuationInputsKnown : Bool := false
   writtenBuilderAgreement : Bool := false
 
 inductive Gate where
@@ -1986,8 +2011,8 @@ inductive Gate where
   | g1 -- ETA-256.77-1-OTHER
 
 def evaluate (c : CaseFacts) : Gate → Bool
-  | .g0 => c.writtenBuilderAgreement && (c.multiUnit || c.addition) && (c.exemptLandLease || c.exemptLeaseAssignment) && c.exemptBuildingSale && (c.deemed191Three || c.deemed191Four) && c.deemedAtSix && c.deemedSupplyFromJan2008 && (c.afterMay22006ThroughOct302007 || ((c.otherAgreementForUnitInDeemedSupply && c.otherAfterMay22006ThroughOct302007) && c.notTerminatedBeforeJan2008)) && c.participatingProvince && c.builderNoInputCredit && c.builderOnlyPossibleOther256TwoFour && (c.recipientPossessionTriggersDeeming || c.otherLikeAgreementPossessionTriggersDeeming)
-  | .g1 => c.writtenBuilderAgreement && (c.multiUnit || c.addition) && (c.exemptLandLease || c.exemptLeaseAssignment) && c.exemptBuildingSale && (c.deemed191Three || c.deemed191Four) && c.deemedAtSix && c.deemedSupplyFromJan2008 && (c.afterMay22006ThroughOct302007 || ((c.otherAgreementForUnitInDeemedSupply && c.otherAfterMay22006ThroughOct302007) && c.notTerminatedBeforeJan2008)) && c.outsideParticipatingProvinces && c.builderNoInputCredit && c.builderOnlyPossibleOther256TwoFour && (c.recipientPossessionTriggersDeeming || c.otherLikeAgreementPossessionTriggersDeeming)
+  | .g0 => c.writtenBuilderAgreement && (c.multiUnit || c.addition) && (c.exemptLandLease || c.exemptLeaseAssignment) && c.exemptBuildingSale && (c.deemed191Three || c.deemed191Four) && c.deemedAtSix && c.deemedSupplyFromJan2008 && (c.afterMay22006ThroughOct302007 || ((c.otherAgreementForUnitInDeemedSupply && c.otherAfterMay22006ThroughOct302007) && c.notTerminatedBeforeJan2008)) && c.participatingProvince && c.builderNoInputCredit && c.builderOnlyPossibleOther256TwoFour && (c.recipientPossessionTriggersDeeming || c.otherLikeAgreementPossessionTriggersDeeming) && c.valuationInputsKnown && decide (114 * c.deemedValueCents ≠ 100 * c.allPurchasersCents)
+  | .g1 => c.writtenBuilderAgreement && (c.multiUnit || c.addition) && (c.exemptLandLease || c.exemptLeaseAssignment) && c.exemptBuildingSale && (c.deemed191Three || c.deemed191Four) && c.deemedAtSix && c.deemedSupplyFromJan2008 && (c.afterMay22006ThroughOct302007 || ((c.otherAgreementForUnitInDeemedSupply && c.otherAfterMay22006ThroughOct302007) && c.notTerminatedBeforeJan2008)) && c.outsideParticipatingProvinces && c.builderNoInputCredit && c.builderOnlyPossibleOther256TwoFour && (c.recipientPossessionTriggersDeeming || c.otherLikeAgreementPossessionTriggersDeeming) && c.valuationInputsKnown && decide (106 * c.deemedValueCents ≠ 100 * c.allPurchasersCents)
 
 def gateFor : String → Option Gate
   | "ETA-256.77-1-PART" => some .g0
@@ -2084,8 +2109,8 @@ def evaluate (c : CaseFacts) : Gate → Bool
   | .g1 => c.submittedToRegistrant && c.underTwo && c.circumstancesThree
   | .g2 => c.submittedToRegistrant && c.underTwo && c.circumstancesThree
   | .g3 => c.submittedToRegistrant && c.underTwo && c.circumstancesThree
-  | .g4 => c.qualifyingMotorVehicle && c.soldOutside && c.writtenPriceAllocation && (c.wheelchairFeatures || c.auxiliaryDrivingControls) && (c.imported || c.enteredProvince) && c.taxPaid && c.withinFourYearsOfEntry
-  | .g5 => c.qualifyingMotorVehicle && c.soldOutside && c.writtenPriceAllocation && (c.wheelchairFeatures || c.auxiliaryDrivingControls) && (c.imported || c.enteredProvince) && c.taxPaid && c.withinFourYearsOfEntry
+  | .g4 => c.qualifyingMotorVehicle && c.soldOutside && c.writtenPriceAllocation && (c.wheelchairFeatures || c.auxiliaryDrivingControls) && c.imported && c.taxPaid && c.withinFourYearsOfEntry
+  | .g5 => c.qualifyingMotorVehicle && c.soldOutside && c.writtenPriceAllocation && (c.wheelchairFeatures || c.auxiliaryDrivingControls) && c.enteredProvince && c.taxPaid && c.withinFourYearsOfEntry
 
 def gateFor : String → Option Gate
   | "ETA-258.1-2" => some .g0
@@ -2120,8 +2145,8 @@ inductive Gate where
   | g1 -- ETA-258.2-E
 
 def evaluate (c : CaseFacts) : Gate → Bool
-  | .g0 => c.ownerPurchasedAdaptation && c.serviceOutside && (c.wheelchairFeatures || c.auxiliaryDrivingControls) && (c.importedAfterService || c.enteredAfterService) && c.taxPaid && c.withinFourYearsOfEntry
-  | .g1 => c.ownerPurchasedAdaptation && c.serviceOutside && (c.wheelchairFeatures || c.auxiliaryDrivingControls) && (c.importedAfterService || c.enteredAfterService) && c.taxPaid && c.withinFourYearsOfEntry
+  | .g0 => c.ownerPurchasedAdaptation && c.serviceOutside && (c.wheelchairFeatures || c.auxiliaryDrivingControls) && c.importedAfterService && c.taxPaid && c.withinFourYearsOfEntry
+  | .g1 => c.ownerPurchasedAdaptation && c.serviceOutside && (c.wheelchairFeatures || c.auxiliaryDrivingControls) && c.enteredAfterService && c.taxPaid && c.withinFourYearsOfEntry
 
 def gateFor : String → Option Gate
   | "ETA-258.2-D" => some .g0
@@ -2271,15 +2296,25 @@ namespace Section261_4
 structure CaseFacts where
   amountsKnown : Bool := false
   applicationRebatesCents : Nat := 0
+  individual : Bool := false
+  noOtherInMonth : Bool := false
+  noOtherInQuarter : Bool := false
+  nonIndividual : Bool := false
   otherwise261One : Bool := false
+  otherwise261ThirtyOne : Bool := false
   otherwise261Three : Bool := false
+  otherwise261Two : Bool := false
+  prescribedApplication : Bool := false
+  prescribedCircumstances : Bool := false
   receiptTaxCents : Nat := 0
+  withinYearOfRemoval : Bool := false
+  withinYearOfTaxPayable : Bool := false
 
 inductive Gate where
   | g0 -- ETA-261.4-1
 
 def evaluate (c : CaseFacts) : Gate → Bool
-  | .g0 => (c.otherwise261One || c.otherwise261Three) && c.amountsKnown && decide (c.receiptTaxCents ≥ 500) && decide (c.applicationRebatesCents ≥ 2500)
+  | .g0 => ((c.otherwise261One && c.withinYearOfRemoval) || ((c.otherwise261Two || c.otherwise261Three || c.otherwise261ThirtyOne) && c.withinYearOfTaxPayable)) && c.prescribedCircumstances && ((c.individual && (c.noOtherInQuarter || c.prescribedApplication)) || (c.nonIndividual && c.noOtherInMonth)) && c.amountsKnown && (!(c.otherwise261One || c.otherwise261Three) || decide (c.receiptTaxCents ≥ 500)) && decide (c.applicationRebatesCents ≥ 2500)
 
 def gateFor : String → Option Gate
   | "ETA-261.4-1" => some .g0
@@ -2367,6 +2402,7 @@ namespace Section123
 structure CaseFacts where
   acquired : Bool := false
   acquiresDuringConstructionOrRenovation : Bool := false
+  acquisitionAndImprovementCents : Nat := 0
   actualRecoveriesNetOfCreditsAndExclusionsKnown : Bool := false
   adjustmentsKnown : Bool := false
   ageKnown : Bool := false
@@ -2375,8 +2411,11 @@ structure CaseFacts where
   beforeOccupancy : Bool := false
   beforeRegistration : Bool := false
   betweenFacilitiesLodgingOrTerminals : Bool := false
+  broughtFromAnotherProvince : Bool := false
   broughtIntoParticipatingProvince : Bool := false
   business : Bool := false
+  butForExclusiveCommercialUse : Bool := false
+  butForExemption : Bool := false
   calling : Bool := false
   campingTrailer : Bool := false
   citizen : Bool := false
@@ -2402,6 +2441,7 @@ structure CaseFacts where
   endsLastDay : Bool := false
   engagesForThoseWorks : Bool := false
   entertainment : Bool := false
+  entryAndImprovementCents : Nat := 0
   entryTaxKnown : Bool := false
   exclusiveAttendeeCharter : Bool := false
   exclusiveConventionSite : Bool := false
@@ -2466,8 +2506,10 @@ structure CaseFacts where
   outsideIndividualExclusions : Bool := false
   outsideNoProfitExpectationExclusion : Bool := false
   outsideParkSiteLand : Bool := false
+  outsideProvincialEntryRoute : Bool := false
   outsidePurchaseRightOnlyExclusion : Bool := false
   participatingOffshore : Bool := false
+  participatingProvinceUse : Bool := false
   periodBeforeJan2008 : Bool := false
   periodBeforeJuly2006 : Bool := false
   periodFromJan2008 : Bool := false
@@ -2495,6 +2537,7 @@ structure CaseFacts where
   substantiallyAllUnderSixtyDaysLimit : Bool := false
   substantiallyCompleteResidentialBuilding : Bool := false
   suppliesBeforeResidentialOccupation : Bool := false
+  tax22005Required : Bool := false
   trade : Bool := false
   tradeAdventure : Bool := false
   transport : Bool := false
@@ -2503,6 +2546,7 @@ structure CaseFacts where
   under252Four : Bool := false
   underlyingInterest : Bool := false
   undertaking : Bool := false
+  valuationKnown : Bool := false
   wouldBeCapitalPropertyIfTaxpayer : Bool := false
 
 inductive Gate where
@@ -2530,8 +2574,8 @@ inductive Gate where
   | g21 -- ETA-123-CAPITAL-PROPERTY
 
 def evaluate (c : CaseFacts) : Gate → Bool
-  | .g0 => c.lastAcquisitionBaseKnown && c.improvementsKnown && c.hypotheticalTaxesKnown && c.adjustmentsKnown && c.exemptionsKnown && c.slfiExclusionsKnown && c.actualRecoveriesNetOfCreditsAndExclusionsKnown && c.hypotheticalNoncommercialRecoveriesKnown
-  | .g1 => c.preEntryBaseKnown && c.entryTaxKnown && c.improvementTaxesKnown && c.hypotheticalTaxesKnown && c.adjustmentsKnown && c.exemptionsKnown && c.slfiExclusionsKnown && c.actualRecoveriesNetOfCreditsAndExclusionsKnown && c.hypotheticalNoncommercialRecoveriesKnown
+  | .g0 => c.lastAcquisitionBaseKnown && c.improvementsKnown && c.hypotheticalTaxesKnown && c.adjustmentsKnown && c.exemptionsKnown && c.slfiExclusionsKnown && c.actualRecoveriesNetOfCreditsAndExclusionsKnown && c.hypotheticalNoncommercialRecoveriesKnown && c.outsideProvincialEntryRoute && c.valuationKnown && decide (c.acquisitionAndImprovementCents > 0)
+  | .g1 => c.preEntryBaseKnown && c.entryTaxKnown && c.improvementTaxesKnown && c.hypotheticalTaxesKnown && c.adjustmentsKnown && c.exemptionsKnown && c.slfiExclusionsKnown && c.actualRecoveriesNetOfCreditsAndExclusionsKnown && c.hypotheticalNoncommercialRecoveriesKnown && c.broughtFromAnotherProvince && c.participatingProvinceUse && (c.tax22005Required || c.butForExclusiveCommercialUse || c.butForExemption) && c.valuationKnown && decide (c.entryAndImprovementCents > 0)
   | .g2 => (c.includedInElementA || c.hypotheticallyIncluded) && c.periodBeforeJuly2006
   | .g3 => (c.includedInElementA || c.hypotheticallyIncluded) && c.periodFromJuly2006 && c.periodBeforeJan2008
   | .g4 => c.periodFromJan2008 || (c.notIncluded && c.notHypotheticallyIncluded)
@@ -2588,12 +2632,18 @@ end Section123
 namespace Section167_11
 
 structure CaseFacts where
+  afterJune271999 : Bool := false
   applicant524One : Bool := false
   authorizedForeignBank : Bool := false
+  beforeApplicableCutoff : Bool := false
   canadianBranchStartup : Bool := false
+  canadianSupply : Bool := false
   noOrderInFirstYear : Bool := false
   nonresident : Bool := false
   orderInFirstYear : Bool := false
+  recipientUnregisteredAtSigning : Bool := false
+  relatedCanadianResidentCorporateSupplier : Bool := false
+  supplierRegisteredAtSigning : Bool := false
   withinYearOfAssent : Bool := false
   withinYearOfOrder : Bool := false
 
@@ -2601,7 +2651,7 @@ inductive Gate where
   | g0 -- ETA-167.11-SUPPLY
 
 def evaluate (c : CaseFacts) : Gate → Bool
-  | .g0 => c.nonresident && (c.authorizedForeignBank || c.applicant524One) && c.canadianBranchStartup && ((c.orderInFirstYear && c.withinYearOfOrder) || (c.noOrderInFirstYear && c.withinYearOfAssent))
+  | .g0 => c.nonresident && (c.authorizedForeignBank || c.applicant524One) && c.canadianBranchStartup && ((c.orderInFirstYear && c.withinYearOfOrder) || (c.noOrderInFirstYear && c.withinYearOfAssent)) && c.canadianSupply && c.relatedCanadianResidentCorporateSupplier && !(c.supplierRegisteredAtSigning && c.recipientUnregisteredAtSigning) && c.afterJune271999 && c.beforeApplicableCutoff
 
 def gateFor : String → Option Gate
   | "ETA-167.11-SUPPLY" => some .g0

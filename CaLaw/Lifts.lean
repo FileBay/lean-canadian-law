@@ -20,6 +20,7 @@ import CaLaw.Lifts.CcConditionalSentenceSupervisionBreach
 import CaLaw.Lifts.CcContractIntimidation
 import CaLaw.Lifts.CcCustodyAdministration
 import CaLaw.Lifts.CcCustodySentenceCalculation
+import CaLaw.Lifts.CcDangerousOffenders
 import CaLaw.Lifts.CcExtraordinaryRemediesReview
 import CaLaw.Lifts.CcExtraterritorialJurisdiction
 import CaLaw.Lifts.CcFalsePretences

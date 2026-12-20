@@ -42,8 +42,8 @@ ITA-55-3.2E	c.shareRedeemedOrCancelledOutsideDescribedAmalgamation
 ITA-55-3.2F	c.issuerActed && (c.redeemed || c.acquired || c.cancelled) && c.holderExercisedStatutoryDissent
 ITA-55-3.2G	c.controlAcquiredSolelyByIncorporationOrDirectorQualifyingShares
 ITA-55-3.2H	c.corporation && c.notQualifiedPerson && c.duringSeries && c.shareholder && c.specifiedShareholder
-ITA-55-3.3	c.specifiedShareholderTestFor3_1bOr3_2h
-ITA-55-3.4	c.specifiedShareholderTestForQualifiedPersonOr3_1b
+ITA-55-3.3	c.forVendorThreeOneBi || c.forThreeTwoH
+ITA-55-3.4	c.forQualifiedPerson || c.forVendorThreeOneBi || (c.forThreeTwoH && c.forThreeOneBiii)
 ITA-55-3.5	(c.threeOneC || c.threeOneD) && c.amalgamation && decide (c.predecessorCount ≥ 2) && c.relatedImmediatelyBefore
 ITA-55-4	c.reasonableMainPurpose && (c.createRelation || c.createControl) && c.avoidSubsectionTwo
 ITA-55-5A	c.s55_2DividendReceivedInSeries
@@ -100,3 +100,9 @@ ITA-110.6-FFFC	c.eligibleIndividual && c.ownsShareAtTime && c.qualifying24MonthP
 #test	ITA-248-TCP	false	timberResourceProperty=true,paragraph85i=true
 #test	ITA-248-TCP	true	timberResourceProperty=true,paragraph85i=true,nonResidentDisposition=true
 #test	ITA-89-PUC	true	computingPaidUpCapitalAtTime=true,allShares=true
+# Section 55 scope only. CaLaw.ItaSpecifiedShareholder compares both outcomes without deciding the governing interpretation.
+#test	ITA-55-3.3	true	forThreeTwoH=true
+#test	ITA-55-3.4	false	forThreeTwoH=true
+#test	ITA-55-3.4	true	forThreeTwoH=true,forThreeOneBiii=true
+#test	ITA-55-3.3	false	forQualifiedPerson=true
+#test	ITA-55-3.4	true	forQualifiedPerson=true
