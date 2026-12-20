@@ -84,7 +84,7 @@
   "freshness_inputs": {
     "source_sha256": "1017b9f3917b8dd012d9cda2824e3f3aebbb63f7809909dd00429c6c0ecc4c5c",
     "interpretation_sha256": "b4a7e568adea07e361c00b84003096037c481599a893e8664f5a738015eeaa47",
-    "declaration_fingerprint": "9f9805763778da1678b1f5268738146a4bc1078f239bef2b5ddada2e98d02b7e",
+    "declaration_fingerprint": "41ae42ebdfb119a730e7fd27a67abe549e606c57c5e9eb7dca5e938732fc3f0f",
     "toolchain": "leanprover/lean4:v4.23.0",
     "binding_sha256": "9ed83356e6ecf16f41f8e861406f33996ca554761ad5627eacc1f1464249a247"
   },
@@ -148,5 +148,5 @@
     "dependencies": [],
     "expected_scope": "Criminal Code 232(1) (CC-232-1). Typed condition before overrides. Test: culpableHomicideWouldOtherwiseBeMurder&committedInHeatOfPassionCausedBySuddenProvocation."
   },
-  "envelope_id": "1026ddf99802fe4a07c1046a7a28f0741f06f554c5da225ee23f53bf663f9f7d"
+  "envelope_id": "5f0f81cdcd251ea8a93a36520370a128a97d6343fd16ae3f180b989b17cfcf1a"
 }
