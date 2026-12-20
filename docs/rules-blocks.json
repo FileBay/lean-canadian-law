@@ -4926,12 +4926,12 @@
       "id": "cc-trial-election-re-election",
       "title": "Trial election and re-election",
       "scope": "Part XIX §§ 560, 561, 561.1, 562 and 562.1",
-      "status": "unclaimed",
-      "holder": null,
-      "claimIssue": null,
-      "claimedOn": null,
+      "status": "done",
+      "holder": "IntoTheDerk",
+      "claimIssue": 1772,
+      "claimedOn": "2026-12-19",
       "landedOn": null,
-      "updated": "2026-12-17",
+      "updated": "2026-12-19",
       "statementHash": "stmt-42468a94",
       "dependsOn": [
         "pilot-cc"
@@ -4940,7 +4940,7 @@
       "boundary": "not-applicable",
       "properties": "not-applicable",
       "verifications": [],
-      "notes": "Unclaimed child registered under the Steward-approved ten-child split recorded on claim issue #1342. Statement hash stmt-42468a94 is computed from this exact child registry scope; no claim or draft is recorded."
+      "notes": "Complete scope in the Steward-approved ten-child split recorded on #1342. 38 rules; 20 override edges (17 resolved inside the slice, 3 marked unencoded); 5 combination theorems; 0 definition rules. Definition closure estimate: 32 terms, with 8 linked to earlier Criminal Code slices and 24 named as gaps. All 38 rules retain prose conditions as marked debt; no typed formulas, so comparator, boundary, and combination-property checks are not applicable. Four pre-draft golden scenarios recorded. Independent blind second reading reviewed 38 rules and recorded 15 corrected rules / 17 field corrections: 6 actor, 1 statement, 4 conditions, and 6 definition links; all applied and rechecked, none not sustained. No CBCA or provincial Securities Act intersection. Reviewer of record: rules-block drafter; OpenAI Codex GPT-6 Luna; 2026-12-19; Justice Canada laws-lois-xml commit 855cdfc65207a6906c414e09a77d7f93267c5356, C-46 EN/FR, point-in-time 2026-07-18. Statement hash: stmt-42468a94, from claim issue 1772."
     },
     {
       "act": "Criminal Code (C-46)",
