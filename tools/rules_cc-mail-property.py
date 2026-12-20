@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 # Drafter: OpenAI Codex GPT-6
-# Independent bilingual review pending.
+# Independent bilingual reviews recorded in verifications/cc-mail-property/.
 """Criminal Code ss. 345 and 356, claim #1822, parent #976.
 Statement hash stmt-6f9f8b01. Both sections are in the approved supplemental
 partition. The section 356 branches retain their shared offence chapeau.
