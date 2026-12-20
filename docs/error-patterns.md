@@ -1339,6 +1339,43 @@ compare each operative phrase in both official-language texts; preserve shared
 meaning in the rule and explicitly record any additional or absent limb in the
 statement and affected edge note. No complete mechanical form.
 
+### 80. An application gate omits edges to provisions inside its scope
+
+A provision that extends the application of rules to a named schedule,
+Part, or class is encoded with no `subjectTo` edges to the affected
+provisions that are present in the rule slice. The gate's statement may
+describe the extension correctly, while the rule graph still leaves its
+targets disconnected. Instance: Excise Tax Act s. 123(4),
+`ETA-123-4-SCHEDULES` in `eta-charging-place-of-supply` (Finding #745,
+fixed in PR #752), whose empty `overrides` omitted the 35 encoded
+Schedule VIII and IX provisions covered by “Schedules V to X.” Check:
+for each `applicationGate`, compare the statutory scope with encoded
+provisions in that scope, and require `subjectTo` edges to each in-slice
+target. Verify the target inventory and edge words against the official
+text. This differs from Pattern 18's missing edges for replacement or
+displacement.
+
+### 81. A prior-period prohibition loses its extent and exception gates
+
+A prohibition rule captures an exception but omits the main trigger's
+prior-period condition or its extent limit, or broadens a nested timing
+exception at an equality boundary. Instance: Excise Tax Act s. 225.1(4),
+`ITC-225.1-4` in `eta-input-tax-credits` (Finding #744, fixed in PR #752):
+the conditions omitted the prior-period claim extent and the paragraph
+(b) claiming/non-disallowance precondition, and changed “less than three
+months” to “within 3 months.” Check each operative clause and exception
+against the rule conditions, including whether the statutory comparison
+is strict or inclusive.
+
+### 82. A direct prohibition is mislabeled as an application gate
+
+A rule that directly bars an actor from acting before a stated time is
+encoded as an `applicationGate`, obscuring the regulated actor and the
+norm. Instance: Bankruptcy and Insolvency Act s. 172.1(1),
+`BIA-172.1-1` in `bia-discharge` (Finding #746, fixed in PR #752), whose
+hearing-timing prohibition was labeled as an Act-level gate rather than
+a prohibition by the court. Check whether the provision governs when a
+rule applies or directly prohibits conduct by an identified actor.
 ### 77. Temporal scope and valuation time omitted from an attribution rule
 
 A rule attributes income or loss under a statutory ratio but omits both
@@ -1888,7 +1925,22 @@ new or amended section to its amending Act, inspect commencement and
 transitional clauses in both languages, and compare their effective event
 date with the rule's `conditions`. No complete mechanical form.
 
-### 107. Continuing threshold collapsed into recurrence shorthand
+### 107. Partial refund causation encoded as all-or-nothing
+
+A dividend-refund allocation rule omits the statutory “to the extent
+that” (`"dans la mesure où"`) qualifier and treats a dividend that
+partly caused a refund from a specified tax account as if it caused
+the whole refund. Instance: Income Tax Act s. 129(4)(a)(ii) and (iii)
+(`DIV-129-4-ERDTOH`, Finding #693, PR #695), where both limbs omitted
+the extent qualifier from `statement`, and (a)(iii) also replaced
+receipt in a taxation year that began after 2018 with a post-2018
+dividend shorthand. This entry covers loss of proportional allocation across
+the statement and conditions. Check: no complete mechanical form;
+compare each refund-causation limb in the statement and conditions
+against both official English and French texts for extent qualifiers
+and account-specific allocation.
+
+### 108. Continuing threshold collapsed into recurrence shorthand
 
 A provision's ongoing test was shortened to whether a breach
 "remains" or "recurs," dropping a duration that still governs
@@ -1901,16 +1953,3 @@ not only arrears older than six months. Check: second reading
 compares each continuing condition separately with the official
 English and French text, preserving both the threshold and any
 different tests for distinct kinds of defaults.
-### 46. Penalty rules naming the sentencing court as actor instead of the person liable
-
-A penalty rule records the court that imposes the sentence as its `actor`,
-although the statute places the liability on the offender. Instance:
-Criminal Code s. 279(1.1)(a), where the encoded actor is “a court
-sentencing a person who commits an offence under s. 279(1)” but the statutory
-chapeau says “Every person who commits an offence under subsection (1) is
-guilty ... and liable to imprisonment”; the same actor error appears in
-paragraphs (a.1), (a.2), and (b) (OpenAI Codex second-reading,
-`cc-kidnapping-trafficking-abduction`, 2026-12-13). Check: no complete
-mechanical form. Compare the `actor` field to the provision's grammatical
-and legal subject of liability, distinguishing that person from the court
-authorized to impose the punishment.
