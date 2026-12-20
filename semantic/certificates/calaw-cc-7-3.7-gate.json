@@ -84,7 +84,7 @@
   "freshness_inputs": {
     "source_sha256": "3431f34656977b091b5ddf3757ba39822484e643fbadd5a7027a878d895290ad",
     "interpretation_sha256": "5d43969d4377fb4849abd1b29627d6fc62e884708fb860415c1d2bdd94c8a47e",
-    "declaration_fingerprint": "483eddaa6be035fd03e418f9012e635e8c59d8400af6b280c6c8dd7baff51e8f",
+    "declaration_fingerprint": "59f03b995935cb624b1d86669502e68f8886f235a71ce4e063a203554e2d6b01",
     "toolchain": "leanprover/lean4:v4.23.0",
     "binding_sha256": "480cd64e3224d02405c6acf68ace596baa9941b5401312795f87f8626311b553"
   },
@@ -154,5 +154,5 @@
     "dependencies": [],
     "expected_scope": "Criminal Code s. 7(3.7) (CC-7-3.7). Declared-finding interpretation of the definition before overrides. Test: foreignTortureConduct & (canadianShip | canadianAircraft | citizen | canadianComplainant | laterPresent)."
   },
-  "envelope_id": "4cb674841fcc987571e231c05df7f0bfc0e7c4ea59cdfcc449f37896382b1929"
+  "envelope_id": "d8039ecec7b7cd98029aa7763737a0c113e8df2882ae97296fd02b5b0dc45c7b"
 }
