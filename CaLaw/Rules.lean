@@ -10084,6 +10084,245 @@ def RecognizanceAdministrationCond.eval (c : RecognizanceAdministrationCase) :
     Part VIII ss. 244 to 248 and 262 to 264 (`cc-bodily-harm-threats`); the prose
     stays in `conditions` either way. -/
 
+structure SummaryAppealProcedureCase where
+  noticeComplies : Bool := false
+  summaryCourtReceivedClerkNotification : Bool := false
+  beforeAppealHearing : Bool := false
+  withinCourtDirectedFurtherTime : Bool := false
+  materialsTransmitted : Bool := false
+  otherPersonNoncompliance : Bool := false
+  swornStenographer : Bool := false
+  soundRecording : Bool := false
+  noContraryCourtOrder : Bool := false
+  noContrarySection815Rule : Bool := false
+  section813Appeal : Bool := false
+  listedDisposition : Bool := false
+  newTrialOrdered : Bool := false
+  authorizedApplicant : Bool := false
+  interestsBetterServed : Bool := false
+  trialDeNovo : Bool := false
+  evidenceFromSummaryCourt : Bool := false
+  authenticated540 : Bool := false
+  appellantConsents : Bool := false
+  respondentConsents : Bool := false
+  attendanceNotReasonablyObtainable : Bool := false
+  noPrejudiceFinding : Bool := false
+  sentenceAppeal : Bool := false
+  sentenceNotFixedByLaw : Bool := false
+  informationOrProcessChallenged : Bool := false
+  defectAlleged : Bool := false
+  varianceAlleged : Bool := false
+  objectionTakenAtTrial : Bool := false
+  adjournmentRefusedDespiteMisleadingVariance : Bool := false
+  convictionOrOrderDefective : Bool := false
+  adjournmentBeingDecided : Bool := false
+  adjournmentDecisionYyyymmdd : Nat := 0
+  victimInformationReadilyAvailable : Bool := false
+  noticeProved : Bool := false
+  releaseOrderBreachProved : Bool := false
+  recognizanceBreachProved : Bool := false
+  nonProsecutionProved : Bool := false
+  abandonmentProved : Bool := false
+  appealDecided : Bool := false
+  appealAbandoned : Bool := false
+  dismissedForWantOfProsecution : Bool := false
+  costsOrderedAgainstParty : Bool := false
+  costsNotPaidInFullByDeadline : Bool := false
+  payerNotBoundByRecognizanceToPay : Bool := false
+  authorizedCostsApplicant : Bool := false
+  clerkFeeSatisfied : Bool := false
+  certificateProduced : Bool := false
+  territorialJurisdiction : Bool := false
+  costsRemainUnpaid : Bool := false
+  committalAndConveyanceCostsOrdered : Bool := false
+  orderedAncillaryCostsRemainUnpaid : Bool := false
+  appealCourtMadeConvictionOrOrder : Bool := false
+  appealDismissed : Bool := false
+  appealedConviction : Bool := false
+  appealedMoneyOrder : Bool := false
+  justiceToEnforce : Bool := false
+  releaseOrEnforcementContext : Bool := false
+
+inductive SummaryAppealProcedureCond where
+  | noticeComplies
+  | transmit
+  | keepRecord
+  | dismissalSaving
+  | transcript
+  | incorporatedAppealPowers
+  | newTrialVenue
+  | newTrialReleaseOrDetention
+  | orderTrialDeNovo
+  | readPriorEvidence
+  | sentenceFitness
+  | sentenceDisposition
+  | informationOrProcessObjection
+  | cureConvictionOrOrder
+  | adjournmentConsiderations
+  | dismissForReleaseNoncompliance
+  | dismissForAbandonment
+  | generalCosts
+  | costsOrderDirections
+  | unpaidCostsCertificate
+  | costsCommittal
+  | summaryCourtEnforcement
+  | appealCourtEnforcement
+  | warrantAfterDismissal
+  | transmitEnforcementRecord
+  | recognizanceDefinition
+  | releaseOrderDefinition
+  deriving Repr, DecidableEq
+
+def SummaryAppealProcedureCond.eval (c : SummaryAppealProcedureCase) :
+    SummaryAppealProcedureCond → Bool
+  | .noticeComplies => c.noticeComplies
+  | .transmit => c.summaryCourtReceivedClerkNotification
+  | .keepRecord => c.materialsTransmitted
+  | .dismissalSaving => c.otherPersonNoncompliance
+  | .transcript => (c.swornStenographer || c.soundRecording) && c.noContraryCourtOrder && c.noContrarySection815Rule
+  | .incorporatedAppealPowers => c.section813Appeal && c.listedDisposition
+  | .newTrialVenue => c.newTrialOrdered
+  | .newTrialReleaseOrDetention => c.newTrialOrdered
+  | .orderTrialDeNovo => c.section813Appeal && c.authorizedApplicant && c.interestsBetterServed
+  | .readPriorEvidence => c.trialDeNovo && c.evidenceFromSummaryCourt && c.authenticated540 &&
+      ((c.appellantConsents && c.respondentConsents) || c.attendanceNotReasonablyObtainable || c.noPrejudiceFinding)
+  | .sentenceFitness => c.trialDeNovo && c.sentenceAppeal && c.sentenceNotFixedByLaw
+  | .sentenceDisposition => c.trialDeNovo && c.sentenceAppeal
+  | .informationOrProcessObjection => c.trialDeNovo && c.informationOrProcessChallenged && (c.defectAlleged || c.varianceAlleged)
+  | .cureConvictionOrOrder => c.trialDeNovo && c.convictionOrOrderDefective
+  | .adjournmentConsiderations =>
+      c.adjournmentBeingDecided && (20260718 ≤ c.adjournmentDecisionYyyymmdd)
+  | .dismissForReleaseNoncompliance => c.noticeProved && (c.releaseOrderBreachProved || c.recognizanceBreachProved)
+  | .dismissForAbandonment => c.noticeProved && (c.nonProsecutionProved || c.abandonmentProved)
+  | .generalCosts => c.appealDecided || c.appealAbandoned || c.dismissedForWantOfProsecution
+  | .costsOrderDirections => c.costsOrderedAgainstParty
+  | .unpaidCostsCertificate => c.costsNotPaidInFullByDeadline && c.payerNotBoundByRecognizanceToPay && c.authorizedCostsApplicant && c.clerkFeeSatisfied
+  | .costsCommittal => c.certificateProduced && c.territorialJurisdiction &&
+      (c.costsRemainUnpaid || (c.committalAndConveyanceCostsOrdered && c.orderedAncillaryCostsRemainUnpaid))
+  | .summaryCourtEnforcement => c.appealCourtMadeConvictionOrOrder
+  | .appealCourtEnforcement => c.appealCourtMadeConvictionOrOrder
+  | .warrantAfterDismissal => c.appealDismissed && (c.appealedConviction || c.appealedMoneyOrder)
+  | .transmitEnforcementRecord => c.appealCourtMadeConvictionOrOrder && c.justiceToEnforce
+  | .recognizanceDefinition => c.releaseOrEnforcementContext
+  | .releaseOrderDefinition => c.releaseOrEnforcementContext
+
+def SummaryAppealProcedureCase.mustConsiderVictimInterests
+    (c : SummaryAppealProcedureCase) : Bool :=
+  SummaryAppealProcedureCond.adjournmentConsiderations.eval c &&
+    c.victimInformationReadilyAvailable
+
+def SummaryAppealProcedureCase.informationObjectionException
+    (c : SummaryAppealProcedureCase) : Bool :=
+  SummaryAppealProcedureCond.informationOrProcessObjection.eval c &&
+    c.objectionTakenAtTrial && c.adjournmentRefusedDespiteMisleadingVariance
+
+def SummaryAppealProcedureCase.transmissionWindowOpen
+    (c : SummaryAppealProcedureCase) : Bool :=
+  SummaryAppealProcedureCond.transmit.eval c &&
+    (c.beforeAppealHearing || c.withinCourtDirectedFurtherTime)
+
+structure SummaryAppealTranscriptCase where
+  provinceInScope : Bool := false
+  definitionUsedInSectionRange : Bool := false
+  nunavutJudgeConstitutedCourt : Bool := false
+  dispositionWithinBothNunavutTexts : Bool := false
+  partXXVIIProceeding : Bool := false
+  eligibleAppellant : Bool := false
+  appealableDisposition : Bool := false
+  errorOfLaw : Bool := false
+  excessOfJurisdiction : Bool := false
+  failedToExerciseJurisdiction : Bool := false
+  appealUnder830 : Bool := false
+  respondentAgreedInWriting : Bool := false
+  jointStatementFiledWithAppealCourt : Bool := false
+  daysAfterNotice : Option Nat := none
+  courtRulesDirectPeriodAndManner : Bool := false
+  noApplicableCourtRules : Bool := false
+  institutedAtFederalInstance : Bool := false
+  conductedForCanada : Bool := false
+  section819CustodianApplied : Bool := false
+  hearingDateRequested : Bool := false
+  prosecutorOpportunityGiven : Bool := false
+  noticeFiledUnder830 : Bool := false
+  defendantAppellant : Bool := false
+  nonDefendantAppellant : Bool := false
+  attorneyGeneralOrCounselAppellant : Bool := false
+  writSeeksAppealCourtOpinionOnSummaryDisposition : Bool := false
+  singleJudgeHasAppealAuthority : Bool := false
+  applicableRulesAllowChambersExercise : Bool := false
+  appealDecisionRendered : Bool := false
+  dispositionAffirmedModifiedOrMade : Bool := false
+  sameDispositionAppealableUnder813 : Bool := false
+  externalLawBarsAppeal : Bool := false
+  periodReferredToIn830831Or832 : Bool := false
+  deriving Repr, DecidableEq
+
+inductive SummaryAppealTranscriptCond where
+  | ordinaryCourt
+  | nunavutCourt
+  | appeal
+  | transcript
+  | agreedFacts
+  | courtRules
+  | statutoryFallback
+  | federalAttorneyGeneral
+  | incorporatedProcedure
+  | expedite
+  | defendantRelease
+  | otherRecognizance
+  | attorneyGeneralExclusion
+  | noWritRequired
+  | appealDisposition
+  | judgeInChambers
+  | originatingEnforcement
+  | abandonSuperiorAppeal
+  | externalAppealBar
+  | extendTime
+  deriving Repr, DecidableEq
+
+def SummaryAppealTranscriptCond.eval (c : SummaryAppealTranscriptCase) :
+    SummaryAppealTranscriptCond → Bool
+  | .ordinaryCourt =>
+      c.provinceInScope && c.definitionUsedInSectionRange
+  | .nunavutCourt =>
+      c.nunavutJudgeConstitutedCourt && c.dispositionWithinBothNunavutTexts
+  | .appeal =>
+      c.partXXVIIProceeding && c.eligibleAppellant && c.appealableDisposition && (c.errorOfLaw || c.excessOfJurisdiction || c.failedToExerciseJurisdiction)
+  | .transcript =>
+      c.appealUnder830
+  | .agreedFacts =>
+      c.appealUnder830 && c.respondentAgreedInWriting && c.jointStatementFiledWithAppealCourt && c.daysAfterNotice.any (· ≤ 15)
+  | .courtRules =>
+      c.appealUnder830 && c.courtRulesDirectPeriodAndManner
+  | .statutoryFallback =>
+      c.appealUnder830 && c.noApplicableCourtRules
+  | .federalAttorneyGeneral =>
+      c.institutedAtFederalInstance && c.conductedForCanada
+  | .incorporatedProcedure =>
+      c.appealUnder830
+  | .expedite =>
+      c.appealUnder830 && c.section819CustodianApplied && c.hearingDateRequested && c.prosecutorOpportunityGiven
+  | .defendantRelease =>
+      c.noticeFiledUnder830 && c.defendantAppellant
+  | .otherRecognizance =>
+      c.noticeFiledUnder830 && c.nonDefendantAppellant
+  | .attorneyGeneralExclusion =>
+      c.attorneyGeneralOrCounselAppellant
+  | .noWritRequired =>
+      c.writSeeksAppealCourtOpinionOnSummaryDisposition
+  | .appealDisposition =>
+      c.noticeFiledUnder830
+  | .judgeInChambers =>
+      c.singleJudgeHasAppealAuthority && c.applicableRulesAllowChambersExercise
+  | .originatingEnforcement =>
+      c.appealDecisionRendered && c.dispositionAffirmedModifiedOrMade
+  | .abandonSuperiorAppeal =>
+      c.appealUnder830 && c.sameDispositionAppealableUnder813
+  | .externalAppealBar =>
+      c.externalLawBarsAppeal
+  | .extendTime =>
+      c.periodReferredToIn830831Or832
+
 structure Rule where
   id : String
   provision : String
@@ -10159,6 +10398,8 @@ structure Rule where
   summaryAdjudicationCond : Option SummaryAdjudicationCond := none
   summaryCommencementCond : Option SummaryCommencementCond := none
   recognizanceAdministrationCond : Option RecognizanceAdministrationCond := none
+  summaryAppealProcedureCond : Option SummaryAppealProcedureCond := none
+  summaryAppealTranscriptCond : Option SummaryAppealTranscriptCond := none
   commissionEvidenceCond : Option CommissionEvidenceCond := none
   ccBhtCond : Option CcBhtCond := none
   /-- Alternative sets of jointly required facts for Division IV applicability. -/

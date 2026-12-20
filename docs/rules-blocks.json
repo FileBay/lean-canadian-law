@@ -3332,21 +3332,55 @@
     },
     {
       "act": "Criminal Code (C-46)",
-      "claimIssue": null,
-      "claimedOn": null,
-      "holder": null,
+      "claimIssue": 1789,
+      "claimedOn": "2026-12-20",
+      "holder": "richardsondx",
       "id": "cc-trademarks-wreck",
       "landedOn": null,
-      "notes": "Unclaimed child of Steward-approved eight-way split on retained claim #1671, Ref #976, from cc-fraud-trade (published parent statement hash stmt-464bad8c).",
+      "notes": "21 rules covering Criminal Code Part X ss. 406–412, 414 and 415, with s. 413 repeal history. Two local trademark-forging definition limbs, five override edges (one internal good-faith bar, four unencoded exceptions), two imprisonment maxima and one 48-hour reporting deadline. CC-2-PERSON is linked to CcAppealsSupremeCourt. Section 2 wreck and external trademark terminology remain named gaps. Section 414 is a rebuttable evidentiary rule, represented by applicationGate because no evidence kind exists. Accounting reports one T1 false positive on its internal absence-of-contrary-evidence qualifier, which is not an override. Comparator scan: zero formula rules and zero unaccounted items. Independent Gemini 4 Neon and Codex bilingual readings and correction records are in verifications/cc-trademarks-wreck/. Export SHA-256 b6d7ec644ad616ff9bfe1990a8edaba3ea2018439200351f0f3d5c237afe4fbe. Statement hash: stmt-464bad8c, from claim issue 1789.",
       "scope": "Part X, ss. 406–412, 414 and 415, with s. 413 repeal history (9 live section labels); Steward-approved split on retained claim #1671, Ref #976",
-      "status": "unclaimed",
+      "status": "done",
       "title": "Trademarks, trade descriptions and wreck offences",
-      "updated": "2026-12-18",
-      "verifications": [],
+      "updated": "2026-12-20",
+      "verifications": [
+        {
+          "layer": "cross-family-judge",
+          "who": "Google Gemini 4 Neon",
+          "date": "2026-12-20",
+          "sourceVersion": "Justice Canada laws-lois-xml 855cdfc65207a6906c414e09a77d7f93267c5356, C-46 EN/FR, PIT 2026-07-18 current 2026-07-21",
+          "scope": "21 rules, export b6d7ec644ad616ff9bfe1990a8edaba3ea2018439200351f0f3d5c237afe4fbe",
+          "found": "Full bilingual review identified the 408(b) quote, 412(2) actor, 414 evidentiary representation and 415(b) deadline. Corrections applied and targeted reread completed.",
+          "artifact": "verifications/cc-trademarks-wreck/gemini-review.md",
+          "artifactSha256": "0f922808ac12786b693d47a42667466cd9b35b0a831c578a51572dffe19033d0",
+          "notChecked": [
+            "Case law and historical versions outside the source pin",
+            "Application to particular facts"
+          ],
+          "statementHash": "stmt-464bad8c",
+          "clearsJudgementQueue": true
+        },
+        {
+          "layer": "second-reading",
+          "who": "OpenAI Codex GPT-6 independent bilingual reader",
+          "date": "2026-12-20",
+          "sourceVersion": "Justice Canada laws-lois-xml 855cdfc65207a6906c414e09a77d7f93267c5356, C-46 EN/FR, PIT 2026-07-18",
+          "scope": "21 rules, initial draft",
+          "found": "Section 414 should explicitly preserve both made and produced. Applied in final draft.",
+          "artifact": "verifications/cc-trademarks-wreck/codex-bilingual-reading.md",
+          "artifactSha256": "879ac795b6aba27a3fb2fc07182ce066774195c6e43afb6b79efdf3c7e5490e4",
+          "notChecked": [
+            "Case law and historical versions outside the source pin"
+          ],
+          "statementHash": "stmt-464bad8c"
+        }
+      ],
       "dependsOn": [
         "pilot-cc",
         "cc-fraud-sentencing-orders"
-      ]
+      ],
+      "comparators": "not-applicable",
+      "boundary": "not-applicable",
+      "properties": "not-applicable"
     },
     {
       "act": "Criminal Code (C-46)",
@@ -8582,19 +8616,61 @@
     },
     {
       "act": "Criminal Code (C-46)",
-      "claimIssue": null,
-      "claimedOn": null,
-      "holder": null,
+      "claimIssue": 1790,
+      "claimedOn": "2026-12-19",
+      "holder": "richardsondx",
       "id": "cc-summary-peace-bond-intimate-partner",
       "landedOn": null,
-      "notes": "Unclaimed whole-section sibling of the split approved on #1754, under retained #1512 and #975. Published parent statement hash stmt-34039b28. Recheck dependency closure and sizing at claim.",
+      "notes": "24 rules cover all 14 subsections and eight lettered paragraphs of §810.03. Five override edges, one internal, 55 definition links, 39 prose conditions, three duration amounts, two combination theorems and 13 Lean golden checks. English and French accounting each report zero unaccounted items. The §2 intimate partner definition, instrument classifications, Forms 23/51 and YCJA jurisdiction remain external. The §810.3 references to §810.03(7)(g)/(h) are stale against current (6)(g)/(h); their effect is reserved. The 2026 amendment and ongoing-matter transition in S.C. 2026 c.19 s.117 are documented with commencement evidence. Separate bilingual reading and Gemini full and targeted reviews are recorded. Statement hash: stmt-34039b28, from claim issue 1790.",
       "scope": "Part XXVII, s. 810.03.",
-      "status": "unclaimed",
+      "status": "done",
       "title": "Summary peace bond for fear of domestic violence",
       "updated": "2026-12-19",
       "dependsOn": [
         "pilot-cc",
-        "cc-summary-conviction-commencement"
+        "cc-summary-conviction-commencement",
+        "cc-appeals-supreme-court",
+        "cc-foundations-general",
+        "cc-jury-prior-convictions-jurisdiction",
+        "cc-summary-recognizance-administration"
+      ],
+      "date": "2026-12-19",
+      "sourceVersion": "Justice Canada laws-lois-xml 855cdfc65207a6906c414e09a77d7f93267c5356; C-46 EN/FR; point in time 2026-07-18; XML current to 2026-07-21.",
+      "comparators": "not-applicable",
+      "boundary": "not-applicable",
+      "properties": "not-applicable",
+      "verifications": [
+        {
+          "layer": "second-reading",
+          "who": "Independent OpenAI Codex GPT-6 reader",
+          "date": "2026-12-19",
+          "sourceVersion": "Justice Canada laws-lois-xml 855cdfc65207a6906c414e09a77d7f93267c5356; C-46 EN/FR; point in time 2026-07-18; XML current to 2026-07-21.",
+          "scope": "Bilingual source comparison of §810.03 and YCJA 14(2); final changes documented.",
+          "found": "The final export fd68c1256c1e6681163e055b9a9c14aadd26da62ea3669c4f439f5bb47af3eb4 includes the scoped cross-reference and incorporation corrections.",
+          "notChecked": [
+            "Case-specific determinations and post-pin changes"
+          ],
+          "artifact": "verifications/cc-summary-peace-bond-intimate-partner/second-reading.md",
+          "artifactSha256": "2f20d3b7eaf00ee2af52b024ce028e500dfdcfcf10673660b896ccda1bc385e2",
+          "statementHash": "stmt-34039b28",
+          "clearsJudgementQueue": false
+        },
+        {
+          "layer": "cross-family-judge",
+          "who": "Google Gemini 4 Neon, independent of OpenAI Codex GPT-6",
+          "date": "2026-12-19",
+          "sourceVersion": "Justice Canada laws-lois-xml 855cdfc65207a6906c414e09a77d7f93267c5356; C-46 EN/FR; point in time 2026-07-18; XML current to 2026-07-21.",
+          "scope": "24 rules at a056584c, then five changed rules at 8852808c. Final nomenclature-only change at fd68c125.",
+          "found": "The review identified the prescription exception, the proceedings link, and stale §810.3 cross-references. The targeted review confirmed the corrections and suggested paragraph terminology.",
+          "notChecked": [
+            "External provider implementation, Lean and mechanical checks",
+            "Post-pin changes and case-specific determinations"
+          ],
+          "artifact": "verifications/cc-summary-peace-bond-intimate-partner/gemini-review.md",
+          "artifactSha256": "77ca70ba568529dc2cc0131268669571de32d5ef5d5fea2578425b5c2a2dd9b6",
+          "statementHash": "stmt-34039b28",
+          "clearsJudgementQueue": true
+        }
       ]
     },
     {

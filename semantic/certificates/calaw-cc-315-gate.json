@@ -84,7 +84,7 @@
   "freshness_inputs": {
     "source_sha256": "b08ae740a0cca3f902bc54a2bb63e59f8f6763a26c67dc7fd3df79883f5adf66",
     "interpretation_sha256": "7f4c75f0cce3306c081eeedc5515156e8067f12d900699986d693b58545b2920",
-    "declaration_fingerprint": "9f9805763778da1678b1f5268738146a4bc1078f239bef2b5ddada2e98d02b7e",
+    "declaration_fingerprint": "302f2cb93224db2358481eaa83d132514d2dcbe24e754b486aa7ab9870499472",
     "toolchain": "leanprover/lean4:v4.23.0",
     "binding_sha256": "097b52af2b26a8075f3c460a7dff3df7adb7df048e6ac390e0fabf44815c636d"
   },
@@ -156,5 +156,5 @@
     "dependencies": [],
     "expected_scope": "Criminal Code 315 (CC-315). Typed condition before overrides. Test: publishesInGoodFaith&forPurposeOfSeekingRedressForWrongOrGrievance&(recipientHasRightOrObligationToRedress|publisherBelievesOnReasonableGroundsRecipientHasRightOrObligation)&believesMatterIsTrue&relevantToRedressSought&!exceedsWhatIsReasonablySufficientInCircumstances&noOtherGroundForLibel."
   },
-  "envelope_id": "2665ac4a864d8cc80a108b90f70e58772bb03f8c74f1be5d132133c1afc7dd50"
+  "envelope_id": "7997fbdd09bc9f73e600bbd7c3bdd24d7c0c4ff0db91988b85887d0ba04e2363"
 }
