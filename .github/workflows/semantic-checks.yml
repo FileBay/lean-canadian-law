@@ -51,6 +51,7 @@ jobs:
       - name: Replay bilingual source pins
         run: |
           python3 -m pip install lxml
+          python3 -m unittest discover -s tests -p 'test_meaning_sources.py'
           python3 tools/semantics/check_sources.py "$RUNNER_TEMP/xml" --fetch
       - name: Build the library and the semantics library
         uses: leanprover/lean-action@v1
@@ -58,6 +59,8 @@ jobs:
           build-args: "CaLaw CaLawSemantics"
       - name: Check positive and negative Criminal Code examples
         run: lake env lean tests/CriminalMeaningCases.lean
+      - name: Test local dispositions and named defeaters
+        run: lake env lean tests/MeaningDispositions.lean
       - name: Resolve bilingual bundles and prepare the proof workspace
         run: python3 tools/semantics/v2.py prepare
       - name: Semantica binding checks
