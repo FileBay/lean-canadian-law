@@ -84,7 +84,7 @@
   "freshness_inputs": {
     "source_sha256": "36aac193b2608832228f330f361d6d059038081f7e83013a82ff7804814e8a3b",
     "interpretation_sha256": "4a6eefb121c57b24dfb42067129f76cd3cf9ccb927639822042832cd22763954",
-    "declaration_fingerprint": "483eddaa6be035fd03e418f9012e635e8c59d8400af6b280c6c8dd7baff51e8f",
+    "declaration_fingerprint": "59f03b995935cb624b1d86669502e68f8886f235a71ce4e063a203554e2d6b01",
     "toolchain": "leanprover/lean4:v4.23.0",
     "binding_sha256": "2448949590d71507b945aec09c44bcb7cb90b531a3c50fefc9fd99fcfaceb2b9"
   },
@@ -148,5 +148,5 @@
     "dependencies": [],
     "expected_scope": "Criminal Code 320.1001(3) (CC-320.1001-3). Declared findings for definition before overrides. Test: federalOffence&mereOffenceOrDiscredit."
   },
-  "envelope_id": "d79a8fd92ffed48394f3501fa53cc64dd94b98f293a5eab6a0cf35bf799dd46c"
+  "envelope_id": "ec8f403649ead3224c811fccdfc2451fd54db87544e0a4bac493d83b2df8a436"
 }

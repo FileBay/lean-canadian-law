@@ -84,7 +84,7 @@
   "freshness_inputs": {
     "source_sha256": "c96be8e4fc8f2d7dda8fafe1ff79ca3417cfe952c22c1dfc733c1172e5a8ee7a",
     "interpretation_sha256": "a2f954d37f06476a55af379f7944653ee697553a02b810458c809a40a230e57c",
-    "declaration_fingerprint": "483eddaa6be035fd03e418f9012e635e8c59d8400af6b280c6c8dd7baff51e8f",
+    "declaration_fingerprint": "59f03b995935cb624b1d86669502e68f8886f235a71ce4e063a203554e2d6b01",
     "toolchain": "leanprover/lean4:v4.23.0",
     "binding_sha256": "d95618aafc3284a695a3824af788ef01bb5b880e032657179bdc8551e4f74ae0"
   },
@@ -148,5 +148,5 @@
     "dependencies": [],
     "expected_scope": "Old Age Security Act s. 5(2) (OASP-5-2). Typed condition before overrides. Test: allowanceCeasedPayableUnderPartIII & cessationByReasonOfAttaining65."
   },
-  "envelope_id": "2261c41dbdba6af6c2ea2788439b18ce3214c22f738088d7f49e3a372fbd0f1e"
+  "envelope_id": "77a087d811a9dbf63481de837aace5fca06c54f77c71d899fc176257184e862c"
 }
