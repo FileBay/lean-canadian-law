@@ -10495,6 +10495,88 @@ def SummaryAppealInitiationCond.eval (c : SummaryAppealInitiationCase) :
   | .paymentSaving => c.entitledToAppealUnder813 && c.paidFineImposedOnConviction &&
       c.noIndicationOfAppeal && c.noReservationOfAppealRight
 
+/-- The three offences referred to in Criminal Code subsection 810.02(1). -/
+inductive ForcedMarriageBondOffence where
+  | removalFromCanada | forcedMarriage | marriageUnderSixteen
+  deriving DecidableEq, BEq, Repr, Inhabited
+
+inductive ForcedMarriageBondEntry where
+  | entered | failedToEnter | refusedToEnter
+  deriving DecidableEq, BEq, Repr, Inhabited
+
+inductive ForcedMarriageBondApplicant where
+  | informant | defendant | other
+  deriving DecidableEq, BEq, Repr, Inhabited
+
+/-- Established facts for the same s. 810.02 proceeding, defendant and recognizance. -/
+structure ForcedMarriageBondCase where
+  reasonablyFearedOffences : List ForcedMarriageBondOffence := []
+  informationUnder81002Received : Bool := false
+  partiesAppearedForHearing : Bool := false
+  hearingJudgeSatisfiedOfReasonableGrounds : Bool := false
+  /-- An affirmative prior-conviction finding by the same hearing judge. -/
+  priorConvictionFound : Option ForcedMarriageBondOffence := none
+  recognizanceOrdered : Bool := false
+  recognizanceEntry : Option ForcedMarriageBondEntry := none
+  youngPersonSanctionsRouteDoesNotGovern : Bool := false
+  settingRecognizanceConditions : Bool := false
+  proposedConditionReasonable : Bool := false
+  desirableForGoodConduct : Bool := false
+  travelDocumentInPossessionOrControl : Bool := false
+  travelDocumentNamesDefendantOrPersonSpecifiedInRecognizance : Bool := false
+  prohibitionDesirableForSafety : Bool := false
+  possessionProhibitionAddedUnder81002 : Bool := false
+  applicationToVaryFixedCondition : Bool := false
+  variationApplicant : Option ForcedMarriageBondApplicant := none
+  deriving Repr, Inhabited
+
+inductive ForcedMarriageBondCond where
+  | layInformation (offence : ForcedMarriageBondOffence)
+  | causeAppearance | recognizance | extendedRecognizance | committal
+  | optionalCondition | travelDocumentDeposit | considerPossessionProhibition
+  | addPossessionProhibition | specifySurrender | varyCondition
+  deriving DecidableEq, BEq, Repr, Inhabited
+
+def ForcedMarriageBondCase.recognizanceGate (c : ForcedMarriageBondCase) : Bool :=
+  c.partiesAppearedForHearing && c.hearingJudgeSatisfiedOfReasonableGrounds
+
+def ForcedMarriageBondCase.optionalConditionGate (c : ForcedMarriageBondCase) : Bool :=
+  c.settingRecognizanceConditions && c.proposedConditionReasonable && c.desirableForGoodConduct
+
+def ForcedMarriageBondCond.eval (c : ForcedMarriageBondCase) : ForcedMarriageBondCond → Bool
+  | .layInformation offence => c.reasonablyFearedOffences.contains offence
+  | .causeAppearance => c.informationUnder81002Received
+  | .recognizance => c.recognizanceGate
+  | .extendedRecognizance => c.recognizanceGate && c.priorConvictionFound.isSome
+  | .committal => c.recognizanceOrdered && c.youngPersonSanctionsRouteDoesNotGovern &&
+      (c.recognizanceEntry == some .failedToEnter || c.recognizanceEntry == some .refusedToEnter)
+  | .optionalCondition => c.optionalConditionGate
+  -- The shared antecedent leaves the naming limb to the language-scope helper.
+  | .travelDocumentDeposit => c.optionalConditionGate && c.travelDocumentInPossessionOrControl
+  | .considerPossessionProhibition => c.settingRecognizanceConditions
+  | .addPossessionProhibition => c.settingRecognizanceConditions && c.prohibitionDesirableForSafety
+  | .specifySurrender => c.possessionProhibitionAddedUnder81002
+  | .varyCondition => c.applicationToVaryFixedCondition &&
+      (c.variationApplicant == some .informant || c.variationApplicant == some .defendant)
+
+/-- Common scope of both language versions for travel-document deposits.
+The possession/control gate alone does not resolve an unnamed third party's document. -/
+def ForcedMarriageBondCase.travelDocumentInCommonScope (c : ForcedMarriageBondCase) : Bool :=
+  ForcedMarriageBondCond.travelDocumentDeposit.eval c &&
+    c.travelDocumentNamesDefendantOrPersonSpecifiedInRecognizance
+
+/-- Maximum supported duration in months. A prior conviction found by the
+hearing judge permits 24 months. The ordinary ceiling is 12 months absent
+that additional determination. -/
+def ForcedMarriageBondCase.recognizanceMaximumMonths (c : ForcedMarriageBondCase) : Option Nat :=
+  if ForcedMarriageBondCond.extendedRecognizance.eval c then some 24
+  else if ForcedMarriageBondCond.recognizance.eval c then some 12
+  else none
+
+/-- The Code committal ceiling applies only when the Code gate is established. -/
+def ForcedMarriageBondCase.committalMaximumMonths (c : ForcedMarriageBondCase) : Option Nat :=
+  if ForcedMarriageBondCond.committal.eval c then some 12 else none
+
 structure Rule where
   id : String
   provision : String
@@ -10573,6 +10655,7 @@ structure Rule where
   summaryAppealProcedureCond : Option SummaryAppealProcedureCond := none
   summaryAppealTranscriptCond : Option SummaryAppealTranscriptCond := none
   summaryAppealInitiationCond : Option SummaryAppealInitiationCond := none
+  forcedMarriageBondCond : Option ForcedMarriageBondCond := none
   commissionEvidenceCond : Option CommissionEvidenceCond := none
   ccBhtCond : Option CcBhtCond := none
   /-- Alternative sets of jointly required facts for Division IV applicability. -/
