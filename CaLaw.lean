@@ -237,6 +237,7 @@ import CaLaw.Rules.CcMentalDisorderDefinitions
 import CaLaw.Rules.CcMentalDisorderAssessmentOrders
 import CaLaw.Rules.CcMentalDisorderReportPrivilege
 import CaLaw.Rules.CcMentalDisorderVerdictsBoards
+import CaLaw.Rules.CcMentalDisorderHearingProcedure
 import CaLaw.Rules.CcMentalDisorderHearingRecords
 import CaLaw.Rules.CcMentalDisorderDispositionTerms
 import CaLaw.Rules.CcMentalDisorderInitialHearings
