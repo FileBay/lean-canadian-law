@@ -84,7 +84,7 @@
   "freshness_inputs": {
     "source_sha256": "d3fd61e41c8b95c22604aa35be8a724ebac516b2b7a28e35d3ab11a713070a9b",
     "interpretation_sha256": "3a920f235d19c84096d05e8adf1ad43844055398fcd0ee3439fbf00f47747d96",
-    "declaration_fingerprint": "41ae42ebdfb119a730e7fd27a67abe549e606c57c5e9eb7dca5e938732fc3f0f",
+    "declaration_fingerprint": "302f2cb93224db2358481eaa83d132514d2dcbe24e754b486aa7ab9870499472",
     "toolchain": "leanprover/lean4:v4.23.0",
     "binding_sha256": "3aa062972dcd7f67e0833a96f3814d28fcb84e43d1878e10d3928896ad721c1b"
   },
@@ -154,5 +154,5 @@
     "dependencies": [],
     "expected_scope": "Criminal Code 302(1) (CC-302-1). Typed condition before overrides. Test: (publishesDefamatoryLibel|threatensToPublishDefamatoryLibel|offersToAbstainFromPublishingDefamatoryLibel|offersToPreventPublicationOfDefamatoryLibel)&(intendsToExtortMoney|intendsToInduceAppointmentOrOfficeOfProfitOrTrust)."
   },
-  "envelope_id": "c054b7c64edc34e36b4bc2b8851e6c9119fd0dd89f59ae31ad0d24b950563c19"
+  "envelope_id": "52894f7cb2e0d0db1c3614e14253c65bffab93365788d77c26c06c5747e6f412"
 }

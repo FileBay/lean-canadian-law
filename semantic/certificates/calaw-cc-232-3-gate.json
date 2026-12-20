@@ -84,7 +84,7 @@
   "freshness_inputs": {
     "source_sha256": "79c25e8eafe39389522d5859c05c82166e5b0582c0e3b0eb41f6045912fa72af",
     "interpretation_sha256": "a4aea845d14a51859720a04f03bf296bad9c803bbd575b2f5e248c4158eccb82",
-    "declaration_fingerprint": "41ae42ebdfb119a730e7fd27a67abe549e606c57c5e9eb7dca5e938732fc3f0f",
+    "declaration_fingerprint": "302f2cb93224db2358481eaa83d132514d2dcbe24e754b486aa7ab9870499472",
     "toolchain": "leanprover/lean4:v4.23.0",
     "binding_sha256": "a49d2aee4bc0b55e786e3016684e958c747be26faebbc34b4f28b865e81060ac"
   },
@@ -148,5 +148,5 @@
     "dependencies": [],
     "expected_scope": "Criminal Code 232(3) (CC-232-3). Declared findings for definition before overrides. Test: (victimProvocationQuestion|lossOfSelfControlQuestion)."
   },
-  "envelope_id": "841f019419a4bb23c4415ed3df20da93c9041cbdaf8c2d26002f8b0e842a88c2"
+  "envelope_id": "2cd57f0f3b6a54237b5988decc2b069456169c430c030461c82a3bfbc93596cc"
 }

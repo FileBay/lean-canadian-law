@@ -85,7 +85,7 @@
   "freshness_inputs": {
     "source_sha256": "77f5586db975411ad9eb1a9a5a99c18313c7a7d94bee3b636d649f03e6eaf7f7",
     "interpretation_sha256": "48b856b73c28b20a4532f495e041a305d969ba887b9ae1b0ea5d4147fb7fa19c",
-    "declaration_fingerprint": "41ae42ebdfb119a730e7fd27a67abe549e606c57c5e9eb7dca5e938732fc3f0f",
+    "declaration_fingerprint": "302f2cb93224db2358481eaa83d132514d2dcbe24e754b486aa7ab9870499472",
     "toolchain": "leanprover/lean4:v4.23.0",
     "binding_sha256": "c9806acee95ffd73b972996e828fb402e0f7bef1a3854d8da35e6b16fd31a75b"
   },
@@ -165,5 +165,5 @@
     "dependencies": [],
     "expected_scope": "Section 145(1): the repayment amount and its income threshold, on supplied benefits, income and maximum yearly insurable earnings. Not the subsection 145(2) exception, and not which benefits or income count."
   },
-  "envelope_id": "5254b3d020b2206436688ee223f7d4ca3b5d975d80e7819c7517327ce4572713"
+  "envelope_id": "0a1da6488dde0906d26d2350353de8878a7740b480bc62d5ca0b98dcbf3d52bb"
 }

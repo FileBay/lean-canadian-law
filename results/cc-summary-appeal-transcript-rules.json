@@ -21,7 +21,8 @@
   "quote": "appeal court means, in any province, the superior court of criminal jurisdiction for the province",
   "defLinks": [],
   "amounts": [],
-  "formula": null
+  "formula": null,
+  "summaryAppealTranscriptCond": "ordinaryCourt"
  },
  {
   "id": "CC-829-2-APPEAL-COURT-NUNAVUT",
@@ -40,7 +41,8 @@
    "CC-785-SUMMARY-CONVICTION-COURT"
   ],
   "amounts": [],
-  "formula": null
+  "formula": null,
+  "summaryAppealTranscriptCond": "nunavutCourt"
  },
  {
   "id": "CC-830-1-APPEAL",
@@ -64,7 +66,8 @@
    "CC-785-SUMMARY-CONVICTION-COURT"
   ],
   "amounts": [],
-  "formula": null
+  "formula": null,
+  "summaryAppealTranscriptCond": "appeal"
  },
  {
   "id": "CC-830-2-TRANSCRIPT",
@@ -83,7 +86,8 @@
    "CC-829-1-APPEAL-COURT"
   ],
   "amounts": [],
-  "formula": null
+  "formula": null,
+  "summaryAppealTranscriptCond": "transcript"
  },
  {
   "id": "CC-830-2-AGREED-FACTS",
@@ -112,7 +116,8 @@
    "CC-829-1-APPEAL-COURT"
   ],
   "amounts": [],
-  "formula": null
+  "formula": null,
+  "summaryAppealTranscriptCond": "agreedFacts"
  },
  {
   "id": "CC-830-3-COURT-RULES",
@@ -131,7 +136,8 @@
    "CC-829-1-APPEAL-COURT"
   ],
   "amounts": [],
-  "formula": null
+  "formula": null,
+  "summaryAppealTranscriptCond": "courtRules"
  },
  {
   "id": "CC-830-3-STATUTORY-FALLBACK",
@@ -150,7 +156,8 @@
    "CC-829-1-APPEAL-COURT"
   ],
   "amounts": [],
-  "formula": null
+  "formula": null,
+  "summaryAppealTranscriptCond": "statutoryFallback"
  },
  {
   "id": "CC-830-4-FEDERAL-AG",
@@ -169,7 +176,8 @@
    "CC-785-PROCEEDINGS"
   ],
   "amounts": [],
-  "formula": null
+  "formula": null,
+  "summaryAppealTranscriptCond": "federalAttorneyGeneral"
  },
  {
   "id": "CC-831-INCORPORATED-PROCEDURE",
@@ -186,7 +194,8 @@
   "quote": "The provisions of sections 816, 817, 819 and 825 apply, with such modifications as the circumstances require",
   "defLinks": [],
   "amounts": [],
-  "formula": null
+  "formula": null,
+  "summaryAppealTranscriptCond": "incorporatedProcedure"
  },
  {
   "id": "CC-831-EXPEDITE-CUSTODY-APPEAL",
@@ -217,7 +226,8 @@
    "CC-785-PROSECUTOR"
   ],
   "amounts": [],
-  "formula": null
+  "formula": null,
+  "summaryAppealTranscriptCond": "expedite"
  },
  {
   "id": "CC-832-1-DEFENDANT-RELEASE",
@@ -236,7 +246,8 @@
    "CC-829-1-APPEAL-COURT"
   ],
   "amounts": [],
-  "formula": null
+  "formula": null,
+  "summaryAppealTranscriptCond": "defendantRelease"
  },
  {
   "id": "CC-832-1-OTHER-RECOGNIZANCE",
@@ -256,7 +267,8 @@
    "CC-2-JUSTICE"
   ],
   "amounts": [],
-  "formula": null
+  "formula": null,
+  "summaryAppealTranscriptCond": "otherRecognizance"
  },
  {
   "id": "CC-832-2-AG-EXCLUSION",
@@ -283,7 +295,8 @@
    "CC-2-COUNSEL"
   ],
   "amounts": [],
-  "formula": null
+  "formula": null,
+  "summaryAppealTranscriptCond": "attorneyGeneralExclusion"
  },
  {
   "id": "CC-833-NO-WRIT",
@@ -302,7 +315,8 @@
    "CC-829-1-APPEAL-COURT"
   ],
   "amounts": [],
-  "formula": null
+  "formula": null,
+  "summaryAppealTranscriptCond": "noWritRequired"
  },
  {
   "id": "CC-834-1-HEAR-AND-DETERMINE",
@@ -320,7 +334,8 @@
    "CC-829-1-APPEAL-COURT"
   ],
   "amounts": [],
-  "formula": null
+  "formula": null,
+  "summaryAppealTranscriptCond": "appealDisposition"
  },
  {
   "id": "CC-834-1-AFFIRM-REVERSE-MODIFY",
@@ -338,7 +353,8 @@
    "CC-829-1-APPEAL-COURT"
   ],
   "amounts": [],
-  "formula": null
+  "formula": null,
+  "summaryAppealTranscriptCond": "appealDisposition"
  },
  {
   "id": "CC-834-1-REMIT",
@@ -357,7 +373,8 @@
    "CC-829-1-APPEAL-COURT"
   ],
   "amounts": [],
-  "formula": null
+  "formula": null,
+  "summaryAppealTranscriptCond": "appealDisposition"
  },
  {
   "id": "CC-834-1-OTHER-ORDER-COSTS",
@@ -375,7 +392,8 @@
    "CC-829-1-APPEAL-COURT"
   ],
   "amounts": [],
-  "formula": null
+  "formula": null,
+  "summaryAppealTranscriptCond": "appealDisposition"
  },
  {
   "id": "CC-834-2-JUDGE-IN-CHAMBERS",
@@ -401,7 +419,8 @@
    "CC-829-1-APPEAL-COURT"
   ],
   "amounts": [],
-  "formula": null
+  "formula": null,
+  "summaryAppealTranscriptCond": "judgeInChambers"
  },
  {
   "id": "CC-835-1-ORIGINATING-ENFORCEMENT",
@@ -422,7 +441,8 @@
    "CC-2-JUSTICE"
   ],
   "amounts": [],
-  "formula": null
+  "formula": null,
+  "summaryAppealTranscriptCond": "originatingEnforcement"
  },
  {
   "id": "CC-835-2-OWN-PROCESS",
@@ -464,7 +484,8 @@
    "CC-2-PERSON"
   ],
   "amounts": [],
-  "formula": null
+  "formula": null,
+  "summaryAppealTranscriptCond": "abandonSuperiorAppeal"
  },
  {
   "id": "CC-837-EXTERNAL-APPEAL-BAR",
@@ -480,7 +501,8 @@
   "quote": "no appeal under section 830 lies from such a conviction or order",
   "defLinks": [],
   "amounts": [],
-  "formula": null
+  "formula": null,
+  "summaryAppealTranscriptCond": "externalAppealBar"
  },
  {
   "id": "CC-838-EXTEND-TIME",
@@ -498,6 +520,7 @@
    "CC-829-1-APPEAL-COURT"
   ],
   "amounts": [],
-  "formula": null
+  "formula": null,
+  "summaryAppealTranscriptCond": "extendTime"
  }
 ]

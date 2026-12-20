@@ -84,7 +84,7 @@
   "freshness_inputs": {
     "source_sha256": "984cc5b469cd501aebe7a9ec56a5ced619a1cc2addf1fae428216461b86a26e9",
     "interpretation_sha256": "7bccccf0cf7f79bddd40fcaac3936e915c851e504b4cfa66783de25462e66d05",
-    "declaration_fingerprint": "41ae42ebdfb119a730e7fd27a67abe549e606c57c5e9eb7dca5e938732fc3f0f",
+    "declaration_fingerprint": "302f2cb93224db2358481eaa83d132514d2dcbe24e754b486aa7ab9870499472",
     "toolchain": "leanprover/lean4:v4.23.0",
     "binding_sha256": "2f7947d87e3ea1c4e4fd8aa299a0560f6c07682f0944ba826bb4a1d2b3ca11b6"
   },
@@ -152,5 +152,5 @@
     "dependencies": [],
     "expected_scope": "Criminal Code 242 (CC-242). Typed condition before overrides. Test: isFemalePregnantAndAboutToBeDelivered&failsToProvideReasonableDeliveryAssistance&(intendsChildShallNotLive|intendsToConcealBirthOfChild)&(childPermanentlyInjuredAsResultOfFailure|childDiesNearBirthAsResultOfFailure)."
   },
-  "envelope_id": "02412b6fd83dafdd90499c8c074cb9c6fa486c7fa16452989d69acfb4bf0aa4f"
+  "envelope_id": "907bde39fdca0a677cb75ed99eea337f87723c11d6f92729167170334d6d49cd"
 }
