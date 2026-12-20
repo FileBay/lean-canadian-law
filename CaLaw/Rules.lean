@@ -10084,7 +10084,110 @@ def RecognizanceAdministrationCond.eval (c : RecognizanceAdministrationCase) :
     Part VIII ss. 244 to 248 and 262 to 264 (`cc-bodily-harm-threats`); the prose
     stays in `conditions` either way. -/
 
+structure SummaryAppealTranscriptCase where
+  provinceInScope : Bool := false
+  definitionUsedInSectionRange : Bool := false
+  nunavutJudgeConstitutedCourt : Bool := false
+  dispositionWithinBothNunavutTexts : Bool := false
+  partXXVIIProceeding : Bool := false
+  eligibleAppellant : Bool := false
+  appealableDisposition : Bool := false
+  errorOfLaw : Bool := false
+  excessOfJurisdiction : Bool := false
+  failedToExerciseJurisdiction : Bool := false
+  appealUnder830 : Bool := false
+  respondentAgreedInWriting : Bool := false
+  jointStatementFiledWithAppealCourt : Bool := false
+  daysAfterNotice : Option Nat := none
+  courtRulesDirectPeriodAndManner : Bool := false
+  noApplicableCourtRules : Bool := false
+  institutedAtFederalInstance : Bool := false
+  conductedForCanada : Bool := false
+  section819CustodianApplied : Bool := false
+  hearingDateRequested : Bool := false
+  prosecutorOpportunityGiven : Bool := false
+  noticeFiledUnder830 : Bool := false
+  defendantAppellant : Bool := false
+  nonDefendantAppellant : Bool := false
+  attorneyGeneralOrCounselAppellant : Bool := false
+  writSeeksAppealCourtOpinionOnSummaryDisposition : Bool := false
+  singleJudgeHasAppealAuthority : Bool := false
+  applicableRulesAllowChambersExercise : Bool := false
+  appealDecisionRendered : Bool := false
+  dispositionAffirmedModifiedOrMade : Bool := false
+  sameDispositionAppealableUnder813 : Bool := false
+  externalLawBarsAppeal : Bool := false
+  periodReferredToIn830831Or832 : Bool := false
+  deriving Repr, DecidableEq
+
+inductive SummaryAppealTranscriptCond where
+  | ordinaryCourt
+  | nunavutCourt
+  | appeal
+  | transcript
+  | agreedFacts
+  | courtRules
+  | statutoryFallback
+  | federalAttorneyGeneral
+  | incorporatedProcedure
+  | expedite
+  | defendantRelease
+  | otherRecognizance
+  | attorneyGeneralExclusion
+  | noWritRequired
+  | appealDisposition
+  | judgeInChambers
+  | originatingEnforcement
+  | abandonSuperiorAppeal
+  | externalAppealBar
+  | extendTime
+  deriving Repr, DecidableEq
+
+def SummaryAppealTranscriptCond.eval (c : SummaryAppealTranscriptCase) :
+    SummaryAppealTranscriptCond → Bool
+  | .ordinaryCourt =>
+      c.provinceInScope && c.definitionUsedInSectionRange
+  | .nunavutCourt =>
+      c.nunavutJudgeConstitutedCourt && c.dispositionWithinBothNunavutTexts
+  | .appeal =>
+      c.partXXVIIProceeding && c.eligibleAppellant && c.appealableDisposition && (c.errorOfLaw || c.excessOfJurisdiction || c.failedToExerciseJurisdiction)
+  | .transcript =>
+      c.appealUnder830
+  | .agreedFacts =>
+      c.appealUnder830 && c.respondentAgreedInWriting && c.jointStatementFiledWithAppealCourt && c.daysAfterNotice.any (· ≤ 15)
+  | .courtRules =>
+      c.appealUnder830 && c.courtRulesDirectPeriodAndManner
+  | .statutoryFallback =>
+      c.appealUnder830 && c.noApplicableCourtRules
+  | .federalAttorneyGeneral =>
+      c.institutedAtFederalInstance && c.conductedForCanada
+  | .incorporatedProcedure =>
+      c.appealUnder830
+  | .expedite =>
+      c.appealUnder830 && c.section819CustodianApplied && c.hearingDateRequested && c.prosecutorOpportunityGiven
+  | .defendantRelease =>
+      c.noticeFiledUnder830 && c.defendantAppellant
+  | .otherRecognizance =>
+      c.noticeFiledUnder830 && c.nonDefendantAppellant
+  | .attorneyGeneralExclusion =>
+      c.attorneyGeneralOrCounselAppellant
+  | .noWritRequired =>
+      c.writSeeksAppealCourtOpinionOnSummaryDisposition
+  | .appealDisposition =>
+      c.noticeFiledUnder830
+  | .judgeInChambers =>
+      c.singleJudgeHasAppealAuthority && c.applicableRulesAllowChambersExercise
+  | .originatingEnforcement =>
+      c.appealDecisionRendered && c.dispositionAffirmedModifiedOrMade
+  | .abandonSuperiorAppeal =>
+      c.appealUnder830 && c.sameDispositionAppealableUnder813
+  | .externalAppealBar =>
+      c.externalLawBarsAppeal
+  | .extendTime =>
+      c.periodReferredToIn830831Or832
+
 structure Rule where
+  summaryAppealTranscriptCond : Option SummaryAppealTranscriptCond := none
   id : String
   provision : String
   sectionLabel : String
