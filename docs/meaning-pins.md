@@ -1,10 +1,15 @@
-# Bilingual pins for rules awaiting semantic verification
+# Bilingual pins for the original 120-block verification queue
 
 [The source index](../results/meaning-pins.json) maps the 7,719 rules outside
-[verified coverage](../semantic/coverage.json) across 120 blocks to 1,323
+[verified coverage at 829b6a194](https://github.com/richardsondx/lean-canadian-law/blob/829b6a1944523744c2e4050991a5f784fc5e3a2a/semantic/coverage.json) across 120 blocks to 1,323
 bilingual spans. Every cited section or schedule has both language hashes.
 A pin identifies the source text. A rule still needs an interpretation,
 a proof at a declared scope and an independently verified verdict.
+
+[The fixed inventory](../tools/meaning-baseline.json) preserves the instrument
+and SHA-256 of each block's sorted, newline-joined UTF-8 rule IDs, without a
+trailing newline. Changes to [current coverage](../semantic/coverage.json)
+do not remove sources from this historical index.
 
 ## Reproduce
 
@@ -26,8 +31,11 @@ the parent Act for the five section 2 definitions in reporting block A,
 and SOR/2002-184 for the remaining reporting rows. Excise Tax Act Schedule
 VIII uses the whole schedule, while Schedule IX uses the bilingual part
 heading to select each XML group. These additional selectors use the same
-text and digest functions as ordinary sections. The index does not change
-the provider or assert that its standard Act lookup accepts these selectors.
+text and digest functions as ordinary sections. Run
+`python3 tools/next_sources.py` to verify the provider against the index and
+write the spans to `.lake/next_sources.json`. This caches the XML under
+`.lake/semantic-xml`. Run `python3 -m unittest discover -s tests -p 'test_meaning_sources.py'`
+to exercise both language formats offline.
 
 ## Quote checks
 

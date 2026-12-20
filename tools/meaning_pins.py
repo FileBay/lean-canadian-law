@@ -1,4 +1,4 @@
-"""Verify bilingual source spans for encoded rules outside Semantica coverage."""
+"""Verify bilingual source spans for encoded rules in the fixed 120-block baseline."""
 import argparse
 import gzip
 import hashlib
@@ -19,27 +19,22 @@ def read(path):
 
 
 def inventory():
-    coverage = read("semantic/coverage.json")
-    if coverage["snapshot"] != PIN or not PIN.startswith(PINNED_REVISION):
+    baseline = read("tools/meaning-baseline.json")
+    if baseline["snapshot"] != PIN or not PIN.startswith(PINNED_REVISION):
         raise ValueError("Snapshot mismatch")
-    covered = {(check["block"], check["rule"]) for check in coverage["checks"]
-               if check["rule"] is not None and check["verdict"] == "VERIFIED"}
     pending = defaultdict(list)
-    for item in coverage["blocks"]:
-        block = item["block"]
-        code = item["act"].rsplit("(", 1)[1].rstrip(")")
+    for block, item in baseline["blocks"].items():
+        code = item["code"]
         if block in ("pilot-ita", "pilot-cc"):
             rules = read("results/f6-rules.json")[code]
         else:
             stem = "stage1-cwb" if block == "ita-cwb" else block
             rules = read(f"results/{stem}-rules.json")
-        ids = {r["id"] for r in rules}
-        if len(ids) != len(rules) or len(ids) != item["encoded"]:
-            raise ValueError(f"Coverage inventory mismatch: {block}")
-        missing = [r for r in rules if (block, r["id"]) not in covered]
-        if len(missing) != len(rules) - item["verified"]:
-            raise ValueError(f"Coverage count mismatch: {block}")
-        for rule in missing:
+        ids = sorted(r["id"] for r in rules)
+        digest = hashlib.sha256("\n".join(ids).encode()).hexdigest()
+        if len(set(ids)) != len(ids) or digest != item["rules_sha256"]:
+            raise ValueError(f"Baseline inventory mismatch: {block}")
+        for rule in rules:
             instrument = code
             if block.startswith("pcmltfr-"):
                 # The five Act definitions in block A all cite section 2.
