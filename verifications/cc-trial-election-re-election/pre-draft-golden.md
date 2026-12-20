@@ -69,6 +69,6 @@ prose statutory scenarios fixed before drafting.
 ## Reviewer of record
 
 - Agent role: rules-block drafter.
-- Model family and version: Google Gemini.
+- Model family and version: OpenAI Codex GPT-6 Luna.
 - Date: 2026-12-19.
 - Source version: Justice Canada `laws-lois-xml` commit `855cdfc65207a6906c414e09a77d7f93267c5356`, C-46 EN/FR, pit-date 2026-07-18.
