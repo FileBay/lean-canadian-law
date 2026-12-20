@@ -273,3 +273,4 @@ import CaLaw.Rules.CcTitleReceiptCreditorFareFrauds
 import CaLaw.Rules.CcMailProperty
 import CaLaw.Rules.PropertySentencingGates
 import CaLaw.Rules.CcCriminalInterest
+import CaLaw.Rules.CcPropertyInstruments
