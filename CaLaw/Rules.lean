@@ -10641,6 +10641,93 @@ def ForcedMarriageBondCase.recognizanceMaximumMonths (c : ForcedMarriageBondCase
 def ForcedMarriageBondCase.committalMaximumMonths (c : ForcedMarriageBondCase) : Option Nat :=
   if ForcedMarriageBondCond.committal.eval c then some 12 else none
 
+/-- The person against whom the anticipated injury or prior violence is directed. -/
+inductive IntimatePartnerBondProtectedPerson where
+  | intimatePartner | childOfDefendant | childOfIntimatePartner
+  deriving DecidableEq, BEq, Repr, Inhabited
+
+inductive IntimatePartnerBondApplicant where
+  | attorneyGeneral | informant | representedPerson | defendant
+  deriving DecidableEq, BEq, Repr, Inhabited
+
+inductive IntimatePartnerBondEntry where
+  | entered | failedToEnter | refusedToEnter
+  deriving DecidableEq, BEq, Repr, Inhabited
+
+/-- Established facts about the same s. 810.03 proceeding and defendant.
+Version selection, qualifying relationships, and youth jurisdiction are supplied separately. -/
+structure IntimatePartnerBondCase where
+  reasonablyFearedInjuryVictim : Option IntimatePartnerBondProtectedPerson := none
+  informationUnder81003Received : Bool := false
+  partiesAppearedForHearing : Bool := false
+  hearingJusticeSatisfiedOfReasonableGrounds : Bool := false
+  /-- The justice finds a prior conviction involving violence used, threatened or attempted. -/
+  priorViolenceConvictionVictimFound : Option IntimatePartnerBondProtectedPerson := none
+  defendantIsIndigenous : Bool := false
+  representedPersonIsIndigenous : Bool := false
+  recognizanceOrdered : Bool := false
+  recognizanceEntry : Option IntimatePartnerBondEntry := none
+  youngPersonSanctionsRouteDoesNotGovern : Bool := false
+  settingRecognizanceConditions : Bool := false
+  proposedConditionReasonable : Bool := false
+  desirableForGoodConduct : Bool := false
+  desirableForSafetyAndSecurityOfProtectedPerson : Bool := false
+  attorneyGeneralConsents : Bool := false
+  recognizanceRequiresAbstention : Bool := false
+  possessionProhibitionDesirableForSafety : Bool := false
+  /-- Unknown, added, or affirmatively omitted from the recognizance. -/
+  possessionProhibitionDisposition : Option Bool := none
+  applicationToVaryFixedCondition : Bool := false
+  variationApplicant : Option IntimatePartnerBondApplicant := none
+  warrantForNonEntryOfSubsection3Recognizance : Bool := false
+  proceedingUnder81003 : Bool := false
+  deriving Repr, Inhabited
+
+inductive IntimatePartnerBondCond where
+  | layInformation | causeAppearance | recognizance | extendedRecognizance
+  | considerIndigenousSupport | committal | optionalCondition | electronicMonitoring
+  | sampleCondition | considerPossessionProhibition | addPossessionProhibition
+  | specifySurrender | recordReasonsForOmission | varyCondition | considerSafetyBeforeVariation
+  | form23Warrant | partApplies
+  deriving DecidableEq, BEq, Repr, Inhabited
+
+def IntimatePartnerBondCase.recognizanceGate (c : IntimatePartnerBondCase) : Bool :=
+  c.partiesAppearedForHearing && c.hearingJusticeSatisfiedOfReasonableGrounds
+
+def IntimatePartnerBondCase.optionalConditionGate (c : IntimatePartnerBondCase) : Bool :=
+  c.settingRecognizanceConditions && c.proposedConditionReasonable &&
+    (c.desirableForGoodConduct || c.desirableForSafetyAndSecurityOfProtectedPerson)
+
+def IntimatePartnerBondCond.eval (c : IntimatePartnerBondCase) : IntimatePartnerBondCond → Bool
+  | .layInformation => c.reasonablyFearedInjuryVictim.isSome
+  | .causeAppearance => c.informationUnder81003Received
+  | .recognizance => c.recognizanceGate
+  | .extendedRecognizance => c.recognizanceGate && c.priorViolenceConvictionVictimFound.isSome
+  | .considerIndigenousSupport => c.defendantIsIndigenous || c.representedPersonIsIndigenous
+  | .committal => c.recognizanceOrdered && c.youngPersonSanctionsRouteDoesNotGovern &&
+      (c.recognizanceEntry == some .failedToEnter || c.recognizanceEntry == some .refusedToEnter)
+  | .optionalCondition => c.optionalConditionGate
+  | .electronicMonitoring => c.optionalConditionGate && c.attorneyGeneralConsents
+  | .sampleCondition => c.optionalConditionGate && c.recognizanceRequiresAbstention
+  | .considerPossessionProhibition => c.settingRecognizanceConditions
+  | .addPossessionProhibition =>
+      c.settingRecognizanceConditions && c.possessionProhibitionDesirableForSafety
+  | .specifySurrender => c.possessionProhibitionDisposition == some true
+  | .recordReasonsForOmission => c.possessionProhibitionDisposition == some false
+  | .varyCondition => c.applicationToVaryFixedCondition && c.variationApplicant.isSome
+  | .considerSafetyBeforeVariation =>
+      c.applicationToVaryFixedCondition && c.variationApplicant == some .defendant
+  | .form23Warrant => c.warrantForNonEntryOfSubsection3Recognizance
+  | .partApplies => c.proceedingUnder81003
+
+def IntimatePartnerBondCase.recognizanceMaximumMonths (c : IntimatePartnerBondCase) : Option Nat :=
+  if IntimatePartnerBondCond.extendedRecognizance.eval c then some 24
+  else if IntimatePartnerBondCond.recognizance.eval c then some 12
+  else none
+
+def IntimatePartnerBondCase.committalMaximumMonths (c : IntimatePartnerBondCase) : Option Nat :=
+  if IntimatePartnerBondCond.committal.eval c then some 12 else none
+
 structure Rule where
   id : String
   provision : String
@@ -10721,6 +10808,7 @@ structure Rule where
   summaryAppealLawFeesCond : Option SummaryAppealLawFeesCond := none
   summaryAppealInitiationCond : Option SummaryAppealInitiationCond := none
   forcedMarriageBondCond : Option ForcedMarriageBondCond := none
+  intimatePartnerBondCond : Option IntimatePartnerBondCond := none
   commissionEvidenceCond : Option CommissionEvidenceCond := none
   ccBhtCond : Option CcBhtCond := none
   /-- Alternative sets of jointly required facts for Division IV applicability. -/
