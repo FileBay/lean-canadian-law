@@ -6219,6 +6219,26 @@
           ],
           "statementHash": "stmt-098ae638",
           "clearsJudgementQueue": false
+        },
+        {
+          "layer": "adversarial",
+          "who": "Layer 5 adversarial bilingual EN/FR parity reviewer",
+          "agentRole": "federal Criminal Code rules-block adversarial bilingual reviewer",
+          "modelFamilyAndVersion": "OpenAI Codex GPT-6 Luna",
+          "date": "2026-12-20",
+          "sourceVersion": "Justice Canada paired Criminal Code XML, laws-lois-xml commit 855cdfc65207a6906c414e09a77d7f93267c5356; C-46 EN/FR point-in-time 2026-07-18",
+          "scope": "All 40 rules and all eight required fields checked against paired scoped texts, linked definitions, docs/rule-shape.md, and all applicable rules-layer patterns through Pattern 106. Formula is not applicable to all rules because no typed formulas occur.",
+          "found": "0 wrong and 0 missing fields; 1 contestable field (CC-656.kind: the taxonomy has no rebuttable-presumption kind). Adjudicated the s. 656 deeming-edge disagreement as no edge: both languages state a rebuttable evidentiary presumption, while preserving the French est réputée alternative reading. Seven accounting T1 flags for ‘in the absence of’ were reviewed as rebuttal/evidentiary boundaries, not override instructions. No additional pattern defect found.",
+          "artifact": "verifications/cc-jury-trial-evidence/openai-codex-gpt-6-luna-2026-12-20.json and verifications/cc-jury-trial-evidence/openai-codex-gpt-6-luna-2026-12-20.md",
+          "artifactSha256": "87565810550af1b636b74c1d79d290a341e762ee49c6f9a3d3b2afd1fc98e68d",
+          "notChecked": [
+            "Case law",
+            "Guidance divergence",
+            "Provisions outside the closure",
+            "Versions after the pinned source"
+          ],
+          "statementHash": "stmt-098ae638",
+          "clearsJudgementQueue": false
         }
       ],
       "dependsOn": [
