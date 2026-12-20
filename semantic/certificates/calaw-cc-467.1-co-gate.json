@@ -84,7 +84,7 @@
   "freshness_inputs": {
     "source_sha256": "61c912781364dcd287c286f7170997847f8de331392d7abda3dae61af0160031",
     "interpretation_sha256": "e20f4c14839c62e15763b1b367e0c9d06d088b74b535a2412f9cc872b5c6813d",
-    "declaration_fingerprint": "89778cd8e8d9a6faa334179377cfe6baee2c5e30ec13ee89ad4613de54090e86",
+    "declaration_fingerprint": "b6cd069917ef573b3669977d7e1081eefab002070dc59370413b41e00f0d6acf",
     "toolchain": "leanprover/lean4:v4.23.0",
     "binding_sha256": "40e8fd1712500cc3c8735568833adb13b22f5b99611ad085b973fb3a1deb508c"
   },
@@ -152,5 +152,5 @@
     "dependencies": [],
     "expected_scope": "Criminal Code 467.1(1) (CC-467.1-CO). Declared findings for definition before overrides. Test: threeOrMorePersons&seriousOffenceObjective&materialBenefit&!randomImmediateOffenceGroup."
   },
-  "envelope_id": "0fecb931f620ca9e9accc24d794175a1dfd044a006a4ea575d15a5446c84eaa5"
+  "envelope_id": "3358526aaa539ccedbfdf780551621a0f18188a2c4a1b604a8ed57c5e7b139a6"
 }
