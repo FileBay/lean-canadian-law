@@ -84,7 +84,7 @@
   "freshness_inputs": {
     "source_sha256": "57d1084e192af6c8bda99cf0ea91d9de62413d2e9590e32a814137758f24dc5f",
     "interpretation_sha256": "039d7e0ad5a9c7a95a30ec24fc6eecfecaf713f9fe847d8b5198161089e42176",
-    "declaration_fingerprint": "550dd6405c76b1bbf4e7657151ff9466c31f1fc17631c1562fe0bc4fd267d7c0",
+    "declaration_fingerprint": "c6cb18282036ac600435ce5813293cbe537e5e7565a3e70e57798170bdac6339",
     "toolchain": "leanprover/lean4:v4.23.0",
     "binding_sha256": "ef6bbc03cd827d012a70b5e9851708707f52e2d1d66528f1ad83e2ae568c605b"
   },
@@ -148,5 +148,5 @@
     "dependencies": [],
     "expected_scope": "Criminal Code 342.1(2) (CC-342.1-2-CDATA). Declared findings for definition before overrides. Test: representation&suitableForComputerProcessing."
   },
-  "envelope_id": "cf9b8b431190ac1a69852bd4ed4af79b7f120c4f1619eca465c0343c944e5b0e"
+  "envelope_id": "201ae8089f236fa12fdf6802e6881be90b9623e98bdb445cad6afc4aa68075f5"
 }

@@ -84,7 +84,7 @@
   "freshness_inputs": {
     "source_sha256": "17d24fc5bb2e46be7c3ef993a705ec4ff8d7067fc214349b52cd3982bb4ae988",
     "interpretation_sha256": "a18cd8ee23b00260b5bcc957ee5b9938827722d72694e39f3bf3bdf2da9c70ff",
-    "declaration_fingerprint": "550dd6405c76b1bbf4e7657151ff9466c31f1fc17631c1562fe0bc4fd267d7c0",
+    "declaration_fingerprint": "c6cb18282036ac600435ce5813293cbe537e5e7565a3e70e57798170bdac6339",
     "toolchain": "leanprover/lean4:v4.23.0",
     "binding_sha256": "0f4be34da44d9b1f7b81bebce0a7f39ab14894b49db7d187a97f1f1b2ebf7964"
   },
@@ -153,5 +153,5 @@
     "dependencies": [],
     "expected_scope": "Criminal Code s. 7(3.74) (CC-7-3.74). Declared-finding interpretation of the definition before overrides. Test: foreignSpecifiedTerrorismOffence & (citizen | statelessResident | (permanentResident & laterPresent))."
   },
-  "envelope_id": "a3352dedda59a9da28c5cae31ba3dbceb282f896208371b875db527b746455f4"
+  "envelope_id": "2691d58d2427d813250beeb1affe0d331facb031e448b80f9645a1526bff2e94"
 }

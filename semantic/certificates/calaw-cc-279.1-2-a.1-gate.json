@@ -84,7 +84,7 @@
   "freshness_inputs": {
     "source_sha256": "b971fcedf570b0d3aa4e487e8981ff3cd642f43b2b367a1046aae61929f08129",
     "interpretation_sha256": "a3a9b5e7b37ebfcbe60c9dbaa1dce651569d265fa56c735c602890d099bfc491",
-    "declaration_fingerprint": "550dd6405c76b1bbf4e7657151ff9466c31f1fc17631c1562fe0bc4fd267d7c0",
+    "declaration_fingerprint": "c6cb18282036ac600435ce5813293cbe537e5e7565a3e70e57798170bdac6339",
     "toolchain": "leanprover/lean4:v4.23.0",
     "binding_sha256": "87d3d7df8ab744016a3139df74d3947257b81b707cb569a792b58999be325b54"
   },
@@ -150,5 +150,5 @@
     "dependencies": [],
     "expected_scope": "Criminal Code 279.1(2)(a.1) (CC-279.1-2-a.1). Typed condition before overrides. Test: takesPersonHostage&anyFirearmUsed&!restrictedOrProhibitedFirearmUsed&!committedForBenefitDirectionOrAssociationWithCriminalOrg."
   },
-  "envelope_id": "2523398c426f99fc3f003d1d5240ba0398876ed69d926578d7a624aeb8c3b631"
+  "envelope_id": "30cc3b1ec52a4272dc9630b1c0687da5a9b5c7701a8598390f56642ba56d473f"
 }

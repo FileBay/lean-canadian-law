@@ -84,7 +84,7 @@
   "freshness_inputs": {
     "source_sha256": "3717767e458aeeca184ef2045ee167d1144febcf0b893204a6103c32d82ae316",
     "interpretation_sha256": "3f59ad625ad5b5cfe99c4fae5595d361fa69966281283e64ff946e962f1d6fea",
-    "declaration_fingerprint": "550dd6405c76b1bbf4e7657151ff9466c31f1fc17631c1562fe0bc4fd267d7c0",
+    "declaration_fingerprint": "c6cb18282036ac600435ce5813293cbe537e5e7565a3e70e57798170bdac6339",
     "toolchain": "leanprover/lean4:v4.23.0",
     "binding_sha256": "6fa5a5e6830319b50c46afe6a3bbb85315599375795ba739c33ab8c2b2f20e79"
   },
@@ -147,5 +147,5 @@
     "dependencies": [],
     "expected_scope": "Criminal Code 433 (CC-433). Declared findings for penalty before overrides. Test: p1."
   },
-  "envelope_id": "e2a0d3657d7ca66625eddf41d289cbd713faa38c395642d2b7871e5eda0c4075"
+  "envelope_id": "05f724ed09646f442ca8c775ac23f589477cd3129e7a8142a53e43a851464d60"
 }

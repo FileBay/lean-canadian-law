@@ -84,7 +84,7 @@
   "freshness_inputs": {
     "source_sha256": "d34e70cbd7e3ee55416adb2b36fe5d5f38afee68a8a861b3b389f3d5f52be664",
     "interpretation_sha256": "361a4ba761ce22b08abfaefd3e80e350472053db9ddecf61a321673c0cf3aa2a",
-    "declaration_fingerprint": "550dd6405c76b1bbf4e7657151ff9466c31f1fc17631c1562fe0bc4fd267d7c0",
+    "declaration_fingerprint": "c6cb18282036ac600435ce5813293cbe537e5e7565a3e70e57798170bdac6339",
     "toolchain": "leanprover/lean4:v4.23.0",
     "binding_sha256": "ec62ec55be0789a8d20a2f9bd67146a6812dbcd4b08b9b5595ce306161907ac2"
   },
@@ -148,5 +148,5 @@
     "dependencies": [],
     "expected_scope": "Criminal Code 241.31(6) (CC-241.31-6). Typed condition before overrides. Test: ministerPerformingS241_31_3FunctionsOrDuties&consultationWithDisabilitiesMinisterAppropriate."
   },
-  "envelope_id": "d268646e59bcf5ffd3e73197236c02dc3de1138fe7a0cfdf6e51513f3c443b84"
+  "envelope_id": "79df9d44dc296e246c90dadb3b9a0e81d145544e8eaa42c70ecf0c2e52faa389"
 }

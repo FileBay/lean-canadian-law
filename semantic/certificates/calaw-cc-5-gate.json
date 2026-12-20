@@ -84,7 +84,7 @@
   "freshness_inputs": {
     "source_sha256": "626b6db1c14ebe3ec320dfec51ee7f026694fb1df6f7a0ca179b1d620f613500",
     "interpretation_sha256": "ad4c2d707606e9ba509ba234c40fe4c917a93901b2a64cfd0255ee354f2bb655",
-    "declaration_fingerprint": "550dd6405c76b1bbf4e7657151ff9466c31f1fc17631c1562fe0bc4fd267d7c0",
+    "declaration_fingerprint": "c6cb18282036ac600435ce5813293cbe537e5e7565a3e70e57798170bdac6339",
     "toolchain": "leanprover/lean4:v4.23.0",
     "binding_sha256": "7f7ad4ac640ae9c855582c923fc485221433cc7d7bd19a503c06126321bd6edc"
   },
@@ -150,5 +150,5 @@
     "dependencies": [],
     "expected_scope": "Criminal Code s. 5 (CC-5). Declared-finding interpretation of the saving before overrides. Test: lawGovernsCanadianForces & proposedCodeDisplacement."
   },
-  "envelope_id": "85c05762e4806f08bb25f7746d9378dea6afd06ee90deb653053d1ffe224a990"
+  "envelope_id": "8cf43f337e75304281a55a9f06cbb37d5ea8711c4774a617bfb378607839cea7"
 }

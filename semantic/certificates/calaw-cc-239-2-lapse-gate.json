@@ -84,7 +84,7 @@
   "freshness_inputs": {
     "source_sha256": "966e6ddb1f681ce807933cb8e3e667447e1f701e48b8d5d4cf9b78dcca7d5f3a",
     "interpretation_sha256": "197643b4ecfacf488ee51ce1d95109c03ccb5f56b9027be06bfaf6b63a963ea4",
-    "declaration_fingerprint": "550dd6405c76b1bbf4e7657151ff9466c31f1fc17631c1562fe0bc4fd267d7c0",
+    "declaration_fingerprint": "c6cb18282036ac600435ce5813293cbe537e5e7565a3e70e57798170bdac6339",
     "toolchain": "leanprover/lean4:v4.23.0",
     "binding_sha256": "d4a3158eecc9a6a51b351854b87a7261d9cfaaa0b3739d6ca4e1ba83ede097a7"
   },
@@ -147,5 +147,5 @@
     "dependencies": [],
     "expected_scope": "Criminal Code 239(2) (CC-239-2-LAPSE). Typed condition before overrides. Test: yearsElapsedNonCustodyAtLeast_10."
   },
-  "envelope_id": "1d79232a46d51de5ae08de5cafc4b6dc74de041f3e32d52b2bed2172ec1f42fc"
+  "envelope_id": "b71e1b24608fca085906125d1bf77b4a7f0b6182cea64a8cc6ec9c84a888b3eb"
 }

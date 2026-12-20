@@ -84,7 +84,7 @@
   "freshness_inputs": {
     "source_sha256": "b7c394cdad91f6449b7294e80c19286adc05dbbe37a61330092fea32f5cd59ed",
     "interpretation_sha256": "f2e6e8a74c5816307a6fd0365f2a38726801f3dad6c6d533bcf9f575781a61ed",
-    "declaration_fingerprint": "550dd6405c76b1bbf4e7657151ff9466c31f1fc17631c1562fe0bc4fd267d7c0",
+    "declaration_fingerprint": "c6cb18282036ac600435ce5813293cbe537e5e7565a3e70e57798170bdac6339",
     "toolchain": "leanprover/lean4:v4.23.0",
     "binding_sha256": "300f1952f494468b39e7787a505bbdda68f637c6769f00b817d87e214d582d06"
   },
@@ -157,5 +157,5 @@
     "dependencies": [],
     "expected_scope": "Old Age Security Act s. 3(1)(b) (OASP-3-1B). Typed condition before overrides. Test: !wasPensionerOn19770701 & age25In1977 & (residedInCanadaOn19770701 | residedInCanadaAfter18Before19770701 | heldValidImmigrationVisaOn19770701) & age65 & (residedInCanada10YearsPrecedingApproval | (triplePresence & residedInCanada1YearPrecedingApproval))."
   },
-  "envelope_id": "b5e58d74950dccc354acf015a776acc8d1e7b0364b6081424102ee84459039bd"
+  "envelope_id": "976cefbd46a4e36d51b7a68ad18a850dc87c2c758d111d9dfc9b57613f02f64d"
 }
