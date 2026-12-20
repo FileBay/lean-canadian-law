@@ -4917,20 +4917,27 @@
     },
     {
       "act": "Criminal Code (C-46)",
-      "claimIssue": null,
-      "claimedOn": null,
-      "holder": null,
+      "claimIssue": 1793,
+      "claimedOn": "2026-12-20",
+      "holder": "richardsondx",
       "id": "cc-dangerous-offenders",
       "landedOn": null,
-      "notes": "Criminal Code phase. Sub-block of the split of cc-procedure-sentencing approved on claim issue #975.",
+      "notes": "75 rules in CaLaw/Rules/CcDangerousOffenders.lean covering 17 live sections of Part XXIV plus three s. 2 definitions. Section 756 is repealed. Maintainer recovery of #1793 after IntoTheDerk’s sizing and initial work. Independent same-family reading in contributions/cc-dangerous-offenders found 67/72 clean. Applied one kind, two actor, one conditions and one override correction. All 75 passed rejudgment. Accounting flags concern supervision wording (six), evidentiary absence (one), and eight uses of court in distinct jurisdictions or institutional titles. External parole supervisor definition in CCRA 99(1). Statement hash: stmt-c1a25fc5, from claim issue 1793.",
       "scope": "Part XXIV, ss. 752 to 761 (dangerous offenders and long-term offenders). Split from cc-procedure-sentencing per Steward's decision on claim issue #975",
-      "status": "unclaimed",
+      "status": "done",
       "title": "Dangerous offenders",
-      "updated": "2026-12-13",
+      "updated": "2026-12-20",
       "verifications": [],
       "dependsOn": [
-        "pilot-cc"
-      ]
+        "pilot-cc",
+        "cc-foundations-general",
+        "cc-appeals-supreme-court",
+        "cc-jury-qualifications-empanelling",
+        "cc-jury-prior-convictions-jurisdiction"
+      ],
+      "comparators": "not-applicable",
+      "boundary": "not-applicable",
+      "properties": "not-applicable"
     },
     {
       "act": "Criminal Code (C-46)",

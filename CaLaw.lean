@@ -146,6 +146,7 @@ import CaLaw.Rules.CcIdentityPersonation
 import CaLaw.Rules.CcTrademarksWreck
 import CaLaw.Rules.CcContractIntimidation
 import CaLaw.Rules.CcSecretCommissionsRelatedOffences
+import CaLaw.Rules.CcDangerousOffenders
 import CaLaw.Rules.HateConversionTherapy
 import CaLaw.Rules.CcMischiefGeneral
 import CaLaw.Rules.CcPartXiProtectedPremisesRecording

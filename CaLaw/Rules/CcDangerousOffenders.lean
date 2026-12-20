@@ -11,6 +11,45 @@ set_option maxRecDepth 16384
 namespace CaLaw.Rules.CcDangerousOffenders
 open CaLaw.Rules
 
+def rule_CC_2_INTIMATE_PARTNER : Rule :=
+  { id := "CC-2-INTIMATE-PARTNER",
+    provision := "2",
+    sectionLabel := "2",
+    kind := .definition,
+    actor := "the Act",
+    statement := "A person’s intimate partners include current or former spouses, common-law partners and dating partners.",
+    conditions := ["Within the Criminal Code."],
+    amounts := [],
+    overrides := [],
+    quote := "intimate partner with respect to a person, includes their current or former spouse, common-law partner and dating partner; (partenaire intime)",
+    defLinks := ["CC-2-CLP", "CC-2-PERSON"] }
+
+def rule_CC_2_PRISON : Rule :=
+  { id := "CC-2-PRISON",
+    provision := "2",
+    sectionLabel := "2",
+    kind := .definition,
+    actor := "the Act",
+    statement := "Prison includes penitentiaries, common jails, public or reformatory prisons, lock-ups, guard-rooms and other places usually holding persons charged with or convicted of offences.",
+    conditions := ["Within the Criminal Code."],
+    amounts := [],
+    overrides := [],
+    quote := "prison includes a penitentiary, common jail, public or reformatory prison, lock-up, guard-room or other place in which persons who are charged with or convicted of offences are usually kept in custody; (prison)",
+    defLinks := ["CC-2-PERSON"] }
+
+def rule_CC_2_SUPERIOR_CRIMINAL_COURT : Rule :=
+  { id := "CC-2-SUPERIOR-CRIMINAL-COURT",
+    provision := "2",
+    sectionLabel := "2",
+    kind := .definition,
+    actor := "the Act",
+    statement := "In Ontario this means the Court of Appeal or Superior Court of Justice. In Quebec it is the Superior Court. In Nova Scotia, British Columbia, Prince Edward Island and Newfoundland and Labrador it is the Court of Appeal or Supreme Court. In New Brunswick, Manitoba, Saskatchewan and Alberta it is the Court of Appeal or Court of Queen’s Bench as named in the pinned text. It is the Supreme Court in Yukon and the Northwest Territories and the Nunavut Court of Justice in Nunavut.",
+    conditions := ["Within the Criminal Code."],
+    amounts := [],
+    overrides := [],
+    quote := "superior court of criminal jurisdiction means",
+    defLinks := [] }
+
 def rule_CC_752_COURT : Rule :=
   { id := "CC-752-COURT",
     provision := "752",
@@ -22,7 +61,7 @@ def rule_CC_752_COURT : Rule :=
     amounts := [],
     overrides := [],
     quote := "court means the court by which an offender in relation to whom an application under this Part is made was convicted, or a superior court of criminal jurisdiction; (tribunal)",
-    defLinks := ["CC-2-OFFENDER"] }
+    defLinks := ["CC-2-OFFENDER", "CC-2-SUPERIOR-CRIMINAL-COURT"] }
 
 def rule_CC_752_DESIGNATED : Rule :=
   { id := "CC-752-DESIGNATED",
@@ -74,7 +113,7 @@ def rule_CC_752_SERIOUS : Rule :=
     amounts := [("paragraph (a) minimum potential imprisonment in years", Amount.ofInt 10)],
     overrides := [],
     quote := "serious personal injury offence means",
-    defLinks := ["CC-2-PERSON", "CC-2-OFFENDER"] }
+    defLinks := ["CC-2-PERSON", "CC-2-OFFENDER", "CC-2-INTIMATE-PARTNER"] }
 
 def rule_CC_752p01_A : Rule :=
   { id := "CC-752.01-A",
@@ -83,7 +122,7 @@ def rule_CC_752p01_A : Rule :=
     kind := .duty,
     actor := "the prosecutor",
     statement := "As soon as feasible after guilt is found and before sentencing, the prosecutor must tell the court whether a 752.1(1) application is intended.",
-    conditions := ["In the prosecutor’s opinion the offence of which the offender was found guilty is a serious personal injury offence and the following criteria hold.", "The current offence is designated. At least two prior designated convictions each drew imprisonment of at least two years."],
+    conditions := ["The triggering offence was committed on or after July 18, 2026 (S.C. 2026, c. 19, s. 116).", "In the prosecutor’s opinion the offence of which the offender was found guilty is a serious personal injury offence and the following criteria hold.", "The current offence is designated. At least two prior designated convictions each drew imprisonment of at least two years."],
     amounts := [("minimum previous convictions", Amount.ofInt 2), ("minimum years per previous conviction", Amount.ofInt 2)],
     overrides := [],
     quote := "the offence is a designated offence and the offender was convicted previously at least twice of a designated offence and was sentenced to at least two years of imprisonment for each of those previous convictions; or",
@@ -96,11 +135,11 @@ def rule_CC_752p01_B : Rule :=
     kind := .duty,
     actor := "the prosecutor",
     statement := "As soon as feasible after guilt is found and before sentencing, the prosecutor must tell the court whether a 752.1(1) application is intended.",
-    conditions := ["In the prosecutor’s opinion the offence of which the offender was found guilty is a serious personal injury offence and the following criteria hold.", "The offence was against the offender’s intimate partner or a member of either partner’s family.", "At least two prior convictions were each for a designated or serious personal injury offence against someone in those relationship categories."],
+    conditions := ["The triggering offence was committed on or after July 18, 2026 (S.C. 2026, c. 19, s. 116).", "In the prosecutor’s opinion the offence of which the offender was found guilty is a serious personal injury offence and the following criteria hold.", "The offence was against the offender’s intimate partner or a member of either partner’s family.", "At least two prior convictions were each for a designated or serious personal injury offence against someone in those relationship categories."],
     amounts := [("minimum previous convictions", Amount.ofInt 2)],
     overrides := [],
     quote := "the offender committed the offence against their intimate partner, a member of their family or a member of their intimate partner’s family, and the offender was convicted previously at least twice of an offence that was committed against any such person and that was a designated offence or serious personal injury offence.",
-    defLinks := ["CC-2-PROSECUTOR", "CC-752-COURT", "CC-2-OFFENDER", "CC-752-SERIOUS", "CC-752-DESIGNATED", "CC-2-PERSON"] }
+    defLinks := ["CC-2-PROSECUTOR", "CC-752-COURT", "CC-2-OFFENDER", "CC-752-SERIOUS", "CC-752-DESIGNATED", "CC-2-PERSON", "CC-2-INTIMATE-PARTNER"] }
 
 def rule_CC_752p1_1 : Rule :=
   { id := "CC-752.1-1",
@@ -236,7 +275,7 @@ def rule_CC_753_1p1 : Rule :=
   { id := "CC-753-1.1",
     provision := "753(1.1)",
     sectionLabel := "753",
-    kind := .applicationGate,
+    kind := .duty,
     actor := "the court",
     statement := "Presume the applicable 753(1)(a) or (b) conditions met unless rebutted on a balance of probabilities.",
     conditions := ["The court is satisfied that the present primary designated conviction merits imprisonment of two years or more and at least two earlier primary designated convictions each attracted two or more years of imprisonment."],
@@ -421,7 +460,7 @@ def rule_CC_753p1_2_B_II : Rule :=
     kind := .duty,
     actor := "the court",
     statement := "The court must be satisfied there is a substantial risk of reoffending.",
-    conditions := ["Conviction of a listed offence or serious sexual conduct in another offence of conviction. The exact alternatives are the offender has been convicted of an offence under section 151 (sexual interference),152 (invitation to sexual touching or exposure), 153 (sexual exploitation), 153.1 (sexual exploitation of person with disability), 163.1 (child sexual abuse and exploitation material), 170 (parent or guardian procuring sexual activity), 171 (householder permitting sexual activity), 171.1 (making sexually explicit material available to child), 172.1 (luring a child) or 172.2 (agreement or arrangement — sexual offence against child), subsection 173(2) (exposure) or section 271 (sexual assault), 272 (sexual assault with a weapon), 273 (aggravated sexual assault) or 279.011 (trafficking — person under 18 years) or subsection 279.02(2) (material benefit — trafficking of person under 18 years), 279.03(2) (withholding or destroying documents — trafficking of person under 18 years), 286.1(2) (obtaining sexual services for consideration from person under 18 years), 286.2(2) (material benefit from sexual services provided by person under 18 years) or 286.3(2) (procuring — person under 18 years), or has engaged in serious conduct of a sexual nature in the commission of another offence of which the offender has been convicted; and", "Conduct in any sexual matter, including the offence, shows likely future injury, pain or other evil to others through similar offences."],
+    conditions := ["Conviction of a listed offence or serious sexual conduct in another offence of conviction. The exact alternatives are the offender has been convicted of an offence under section 151 (sexual interference),152 (invitation to sexual touching or exposure), 153 (sexual exploitation), 153.1 (sexual exploitation of person with disability), 163.1 (child sexual abuse and exploitation material), 170 (parent or guardian procuring sexual activity), 171 (householder permitting sexual activity), 171.1 (making sexually explicit material available to child), 172.1 (luring a child) or 172.2 (agreement or arrangement — sexual offence against child), subsection 173(2) (exposure) or section 271 (sexual assault), 272 (sexual assault with a weapon), 273 (aggravated sexual assault) or 279.011 (trafficking — person under 18 years) or subsection 279.02(2) (material benefit — trafficking of person under 18 years), 279.03(2) (withholding or destroying documents — trafficking of person under 18 years), 286.1(2) (obtaining sexual services for consideration from person under 18 years), 286.2(2) (material benefit from sexual services provided by person under 18 years) or 286.3(2) (procuring — person under 18 years), or has engaged in serious conduct of a sexual nature in the commission of another offence of which the offender has been convicted; and", "Conduct in any sexual matter, including the offence, shows likely future injury, pain or other evil to others through similar offences. The French text says de ce fait without expressly specifying similar offences."],
     amounts := [],
     overrides := [],
     quote := "by conduct in any sexual matter including that involved in the commission of the offence for which the offender has been convicted, has shown a likelihood of causing injury, pain or other evil to other persons in the future through similar offences.",
@@ -510,13 +549,13 @@ def rule_CC_753p2_3 : Rule :=
     provision := "753.2(3)",
     sectionLabel := "753.2",
     kind := .permission,
-    actor := "the supervised offender, a Parole Board of Canada member or the offender’s Board-approved parole supervisor",
+    actor := "the offender required to be supervised, a Parole Board of Canada member or the offender’s Board-approved parole supervisor",
     statement := "Apply to a superior court of criminal jurisdiction to reduce or terminate long-term supervision.",
     conditions := ["The ground is that the offender no longer presents a substantial risk of reoffending and thereby being a danger to the community.", "Only the parole supervisor defined by Corrections and Conditional Release Act 99(1) needs Board approval to apply."],
     amounts := [],
     overrides := [],
     quote := "An offender who is required to be supervised, a member of the Parole Board of Canada or, on approval of that Board, the offender’s parole supervisor, as defined in subsection 99(1) of the Corrections and Conditional Release Act, may apply to a superior court of criminal jurisdiction for an order reducing the period of long-term supervision or terminating it on the ground that the offender no longer presents a substantial risk of reoffending and thereby being a danger to the community. The onus of proving that ground is on the applicant.",
-    defLinks := ["CC-2-OFFENDER", "CC-752-SUPERVISION"] }
+    defLinks := ["CC-2-OFFENDER", "CC-752-SUPERVISION", "CC-2-SUPERIOR-CRIMINAL-COURT"] }
 
 def rule_CC_753p2_3_ONUS : Rule :=
   { id := "CC-753.2-3-ONUS",
@@ -529,7 +568,7 @@ def rule_CC_753p2_3_ONUS : Rule :=
     amounts := [],
     overrides := [],
     quote := "An offender who is required to be supervised, a member of the Parole Board of Canada or, on approval of that Board, the offender’s parole supervisor, as defined in subsection 99(1) of the Corrections and Conditional Release Act, may apply to a superior court of criminal jurisdiction for an order reducing the period of long-term supervision or terminating it on the ground that the offender no longer presents a substantial risk of reoffending and thereby being a danger to the community. The onus of proving that ground is on the applicant.",
-    defLinks := ["CC-2-OFFENDER", "CC-752-SUPERVISION"] }
+    defLinks := ["CC-2-OFFENDER", "CC-752-SUPERVISION", "CC-2-SUPERIOR-CRIMINAL-COURT"] }
 
 def rule_CC_753p2_4 : Rule :=
   { id := "CC-753.2-4",
@@ -646,7 +685,7 @@ def rule_CC_754_1 : Rule :=
     amounts := [("minimum clear notice days", Amount.ofInt 7)],
     overrides := [],
     quote := "With the exception of an application for remand for assessment, the court may not hear an application made under this Part unless",
-    defLinks := ["CC-752-COURT", "CC-2-AG", "CC-2-OFFENDER", "CC-2-PROSECUTOR", "CC-2-PROVINCIAL-COURT-JUDGE"] }
+    defLinks := ["CC-752-COURT", "CC-2-AG", "CC-2-OFFENDER", "CC-2-PROSECUTOR", "CC-2-PROVINCIAL-COURT-JUDGE", "CC-2-CLERK"] }
 
 def rule_CC_754_2 : Rule :=
   { id := "CC-754-2",
@@ -705,13 +744,13 @@ def rule_CC_755_2 : Rule :=
     provision := "755(2)",
     sectionLabel := "755",
     kind := .prohibition,
-    actor := "the sentencing court",
+    actor := "the Act",
     statement := "Long-term supervision periods applying to an offender at any one time cannot total more than ten years.",
     conditions := ["Aggregate all periods to which the offender is then subject."],
     amounts := [("aggregate maximum years", Amount.ofInt 10)],
     overrides := [],
     quote := "The periods of long-term supervision to which an offender is subject at any particular time must not total more than 10 years.",
-    defLinks := ["CC-752-COURT", "CC-2-OFFENDER", "CC-752-SUPERVISION"] }
+    defLinks := ["CC-2-OFFENDER", "CC-752-SUPERVISION"] }
 
 def rule_CC_757 : Rule :=
   { id := "CC-757",
@@ -722,9 +761,9 @@ def rule_CC_757 : Rule :=
     statement := "The offender’s right to tender evidence of character and repute is preserved.",
     conditions := ["Evidence under section 757 is in issue."],
     amounts := [],
-    overrides := [],
+    overrides := [{ kind := .exception, target := "the offender’s right to tender character and repute evidence", targetEncoded := false, words := "Without prejudice to the right of the offender to tender evidence as to their character and repute", note := "The court’s evidentiary discretion preserves this right." }],
     quote := "Without prejudice to the right of the offender to tender evidence as to their character and repute, if the court thinks fit, evidence of character and repute may be admitted",
-    defLinks := ["CC-2-OFFENDER"] }
+    defLinks := ["CC-2-OFFENDER", "CC-752-COURT"] }
 
 def rule_CC_757_ADMIT : Rule :=
   { id := "CC-757-ADMIT",
@@ -732,7 +771,7 @@ def rule_CC_757_ADMIT : Rule :=
     sectionLabel := "757",
     kind := .power,
     actor := "the court",
-    statement := "The court may admit character and repute evidence if it sees fit, preserving the offender’s own right to tender it.",
+    statement := "The court may receive character and repute evidence if it sees fit, preserving the offender’s own right to tender it.",
     conditions := ["The issue is dangerous or long-term offender status, or a sentence or order under this Part."],
     amounts := [],
     overrides := [],
@@ -750,7 +789,7 @@ def rule_CC_758_1 : Rule :=
     amounts := [],
     overrides := [],
     quote := "The offender shall be present at the hearing of the application under this Part and if at the time the application is to be heard",
-    defLinks := ["CC-2-OFFENDER"] }
+    defLinks := ["CC-2-OFFENDER", "CC-752-COURT", "CC-2-PRISON", "CC-2-PERSON"] }
 
 def rule_CC_758_1_A : Rule :=
   { id := "CC-758-1-A",
@@ -763,7 +802,7 @@ def rule_CC_758_1_A : Rule :=
     amounts := [],
     overrides := [],
     quote := "he is confined in a prison, the court may order, in writing, the person having the custody of the accused to bring him before the court; or",
-    defLinks := ["CC-752-COURT", "CC-2-OFFENDER", "CC-2-PERSON"] }
+    defLinks := ["CC-752-COURT", "CC-2-OFFENDER", "CC-2-PERSON", "CC-2-PRISON"] }
 
 def rule_CC_758_1_B : Rule :=
   { id := "CC-758-1-B",
@@ -776,7 +815,7 @@ def rule_CC_758_1_B : Rule :=
     amounts := [],
     overrides := [],
     quote := "he is not confined in a prison, the court shall issue a summons or a warrant to compel the accused to attend before the court and the provisions of Part XVI relating to summons and warrant are applicable with such modifications as the circumstances require.",
-    defLinks := ["CC-752-COURT", "CC-2-OFFENDER"] }
+    defLinks := ["CC-752-COURT", "CC-2-OFFENDER", "CC-2-PRISON"] }
 
 def rule_CC_758_2_A : Rule :=
   { id := "CC-758-2-A",
@@ -947,9 +986,9 @@ def rule_CC_761_2 : Rule :=
     quote := "Where a person is in custody under a sentence of detention in a penitentiary for an indeterminate period that was imposed before October 15, 1977, the Parole Board of Canada shall, at least once in every year, review the condition, history and circumstances of that person for the purpose of determining whether he should be granted parole under Part II of the Corrections and Conditional Release Act and, if so, on what conditions.",
     defLinks := ["CC-2-PERSON"] }
 
-def sectionLabels : List String := ["752", "752.01", "752.1", "753", "753.01", "753.02", "753.1", "753.2", "753.3", "753.4", "754", "755", "757", "758", "759", "760", "761"]
-def definitionIds : List String := [rule_CC_752_COURT.id, rule_CC_752_DESIGNATED.id, rule_CC_752_PRIMARY.id, rule_CC_752_SERIOUS.id, rule_CC_752_SUPERVISION.id, FoundationsGeneral.rule_CC_2_AG.id, FoundationsGeneral.rule_CC_2_VICTIM.id, CcAppealsSupremeCourt.rule_CC_2_COURT_OF_APPEAL.id, CcAppealsSupremeCourt.rule_CC_2_PERSON.id, CcAppealsSupremeCourt.rule_CC_2_PROSECUTOR.id, CcAppealsSupremeCourt.rule_CC_2_PROVINCIAL_COURT_JUDGE.id, CcJuryQualificationsEmpanelling.rule_CC_2_COUNSEL.id, CcJuryPriorConvictionsJurisdiction.rule_CC_2_OFFENDER.id]
-def rules : List Rule := [rule_CC_752_COURT, rule_CC_752_DESIGNATED, rule_CC_752_SUPERVISION, rule_CC_752_PRIMARY, rule_CC_752_SERIOUS, rule_CC_752p01_A, rule_CC_752p01_B, rule_CC_752p1_1, rule_CC_752p1_2, rule_CC_752p1_3, rule_CC_753p01_1, rule_CC_753p01_2, rule_CC_753p01_3, rule_CC_753_1_A_I, rule_CC_753_1_A_II, rule_CC_753_1_A_III, rule_CC_753_1_B, rule_CC_753_1p1, rule_CC_753_2, rule_CC_753_3, rule_CC_753_4, rule_CC_753_4p1, rule_CC_753_4p2, rule_CC_753_5_A, rule_CC_753_5_B, rule_CC_753p01_4, rule_CC_753p01_5, rule_CC_753p01_6, rule_CC_753p02, rule_CC_753p1_1, rule_CC_753p1_2_B_I, rule_CC_753p1_2_B_II, rule_CC_753p1_3_A, rule_CC_753p1_3_B, rule_CC_753p1_3p1, rule_CC_753p1_6, rule_CC_753p2_1, rule_CC_753p2_2, rule_CC_753p2_3, rule_CC_753p2_3_ONUS, rule_CC_753p2_4, rule_CC_753p3_1, rule_CC_753p3_1_A, rule_CC_753p3_1_B, rule_CC_753p3_2, rule_CC_753p3_2_CONSENT, rule_CC_753p4_1, rule_CC_753p4_2, rule_CC_754_1, rule_CC_754_2, rule_CC_754_3, rule_CC_754_4, rule_CC_755_1, rule_CC_755_2, rule_CC_757, rule_CC_757_ADMIT, rule_CC_758_1, rule_CC_758_1_A, rule_CC_758_1_B, rule_CC_758_2_A, rule_CC_758_2_B, rule_CC_759_1, rule_CC_759_2, rule_CC_759_3_A_I, rule_CC_759_3_A_II, rule_CC_759_3_B, rule_CC_759_4, rule_CC_759_6, rule_CC_759_7, rule_CC_760, rule_CC_761_1, rule_CC_761_2]
+def sectionLabels : List String := ["2", "752", "752.01", "752.1", "753", "753.01", "753.02", "753.1", "753.2", "753.3", "753.4", "754", "755", "757", "758", "759", "760", "761"]
+def definitionIds : List String := [CcJuryQualificationsEmpanelling.rule_CC_2_CLERK.id, FoundationsGeneral.rule_CC_2_CLP.id, rule_CC_2_INTIMATE_PARTNER.id, rule_CC_2_PRISON.id, rule_CC_2_SUPERIOR_CRIMINAL_COURT.id, rule_CC_752_COURT.id, rule_CC_752_DESIGNATED.id, rule_CC_752_PRIMARY.id, rule_CC_752_SERIOUS.id, rule_CC_752_SUPERVISION.id, FoundationsGeneral.rule_CC_2_AG.id, FoundationsGeneral.rule_CC_2_VICTIM.id, CcAppealsSupremeCourt.rule_CC_2_COURT_OF_APPEAL.id, CcAppealsSupremeCourt.rule_CC_2_PERSON.id, CcAppealsSupremeCourt.rule_CC_2_PROSECUTOR.id, CcAppealsSupremeCourt.rule_CC_2_PROVINCIAL_COURT_JUDGE.id, CcJuryQualificationsEmpanelling.rule_CC_2_COUNSEL.id, CcJuryPriorConvictionsJurisdiction.rule_CC_2_OFFENDER.id]
+def rules : List Rule := [rule_CC_2_INTIMATE_PARTNER, rule_CC_2_PRISON, rule_CC_2_SUPERIOR_CRIMINAL_COURT, rule_CC_752_COURT, rule_CC_752_DESIGNATED, rule_CC_752_SUPERVISION, rule_CC_752_PRIMARY, rule_CC_752_SERIOUS, rule_CC_752p01_A, rule_CC_752p01_B, rule_CC_752p1_1, rule_CC_752p1_2, rule_CC_752p1_3, rule_CC_753p01_1, rule_CC_753p01_2, rule_CC_753p01_3, rule_CC_753_1_A_I, rule_CC_753_1_A_II, rule_CC_753_1_A_III, rule_CC_753_1_B, rule_CC_753_1p1, rule_CC_753_2, rule_CC_753_3, rule_CC_753_4, rule_CC_753_4p1, rule_CC_753_4p2, rule_CC_753_5_A, rule_CC_753_5_B, rule_CC_753p01_4, rule_CC_753p01_5, rule_CC_753p01_6, rule_CC_753p02, rule_CC_753p1_1, rule_CC_753p1_2_B_I, rule_CC_753p1_2_B_II, rule_CC_753p1_3_A, rule_CC_753p1_3_B, rule_CC_753p1_3p1, rule_CC_753p1_6, rule_CC_753p2_1, rule_CC_753p2_2, rule_CC_753p2_3, rule_CC_753p2_3_ONUS, rule_CC_753p2_4, rule_CC_753p3_1, rule_CC_753p3_1_A, rule_CC_753p3_1_B, rule_CC_753p3_2, rule_CC_753p3_2_CONSENT, rule_CC_753p4_1, rule_CC_753p4_2, rule_CC_754_1, rule_CC_754_2, rule_CC_754_3, rule_CC_754_4, rule_CC_755_1, rule_CC_755_2, rule_CC_757, rule_CC_757_ADMIT, rule_CC_758_1, rule_CC_758_1_A, rule_CC_758_1_B, rule_CC_758_2_A, rule_CC_758_2_B, rule_CC_759_1, rule_CC_759_2, rule_CC_759_3_A_I, rule_CC_759_3_A_II, rule_CC_759_3_B, rule_CC_759_4, rule_CC_759_6, rule_CC_759_7, rule_CC_760, rule_CC_761_1, rule_CC_761_2]
 
 theorem ids_unique : idsUnique rules = true := by decide
 theorem sections_exist : sectionsExist sectionLabels rules = true := by decide

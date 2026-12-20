@@ -1,3 +1,7 @@
+"""Criminal Code Part XXIV with section 2 dependency closure.
+Drafting family: OpenAI Codex GPT-6
+Reading family: OpenAI GPT-6, independent context
+"""
 from pathlib import Path
 import hashlib
 import json
@@ -7,7 +11,7 @@ import xml.etree.ElementTree as ET
 ROOT=Path(__file__).resolve().parent.parent
 EN_XML=ROOT/"src-data/laws-lois-xml/eng/acts/C-46.xml"
 FR_XML=ROOT/"src-data/laws-lois-xml/fra/lois/C-46.xml"
-SECTION_LABELS="752 752.01 752.1 753 753.01 753.02 753.1 753.2 753.3 753.4 754 755 757 758 759 760 761".split()
+SECTION_LABELS="2 752 752.01 752.1 753 753.01 753.02 753.1 753.2 753.3 753.4 754 755 757 758 759 760 761".split()
 sections={}
 for sec in ET.parse(EN_XML).iter("Section"):
     label=sec.findtext("Label")
@@ -23,6 +27,11 @@ def unit(provision):
 # Part XXIV, claim 1793, stmt-c1a25fc5. Section 756 was repealed.
 RULES = []
 providers = {
+    "clerk": ("2-CLERK", "CcJuryQualificationsEmpanelling"),
+    "common": ("2-CLP", "FoundationsGeneral"),
+    "partner": ("2-INTIMATE-PARTNER", None),
+    "prison": ("2-PRISON", None),
+    "superior": ("2-SUPERIOR-CRIMINAL-COURT", None),
     "court": ("752-COURT", None), "designated": ("752-DESIGNATED", None),
     "primary": ("752-PRIMARY", None), "injury": ("752-SERIOUS", None),
     "supervision": ("752-SUPERVISION", None),
@@ -49,6 +58,21 @@ def add(p, kind, actor, statement, conditions, links="", amounts=(), edges=(), s
         amounts=[[name,n,1] for name,n in amounts], overrides=list(edges),
         quote=quote or text(unit(p).find("Text")), formula=None))
 
+def general(term, suffix, statement, links=""):
+    node = next(d for d in sections["2"].iter("Definition") if text(d).startswith(term+" "))
+    add("2","definition","the Act",statement,["Within the Criminal Code."],links,
+        suffix="-"+suffix,quote=text(node.find("Text")))
+
+general("intimate partner","INTIMATE-PARTNER",
+    "A person’s intimate partners include current or former spouses, common-law partners and dating partners.","common person")
+general("prison","PRISON",
+    "Prison includes penitentiaries, common jails, public or reformatory prisons, lock-ups, guard-rooms and other places usually holding persons charged with or convicted of offences.","person")
+general("superior court of criminal jurisdiction","SUPERIOR-CRIMINAL-COURT",
+    "In Ontario this means the Court of Appeal or Superior Court of Justice. In Quebec it is the Superior Court. "
+    "In Nova Scotia, British Columbia, Prince Edward Island and Newfoundland and Labrador it is the Court of Appeal or Supreme Court. "
+    "In New Brunswick, Manitoba, Saskatchewan and Alberta it is the Court of Appeal or Court of Queen’s Bench as named in the pinned text. "
+    "It is the Supreme Court in Yukon and the Northwest Territories and the Nunavut Court of Justice in Nunavut.")
+
 court = "the court"
 part = "The application is under Part XXIV."
 defs = sections["752"].findall("Definition")
@@ -59,25 +83,27 @@ def define(i, name, statement, conditions, links=""):
     add("752","definition","the Act",statement,["For Part XXIV only."]+conditions,
         links, suffix="-"+name, quote=text(defs[i].find("Text")))
 
-define(0,"COURT","Court means either the court that convicted the offender concerned by the application or a superior court of criminal jurisdiction.", [], "offender")
+define(0,"COURT","Court means either the court that convicted the offender concerned by the application or a superior court of criminal jurisdiction.", [], "offender superior")
 define(1,"DESIGNATED","A designated offence is a primary designated offence, a listed current or historical offence, or an attempt or conspiracy within paragraph (d).",
     ["Any one of the following alternatives suffices."]+branches(1), "primary")
 define(2,"SUPERVISION","Long-term supervision means supervision ordered under 753(4), 753.01(5) or (6), 753.1(3) or 759(3)(a)(i).", [])
 define(3,"PRIMARY","Primary designated offences include the specified current and historical offences and attempts or conspiracies to commit any offence in paragraphs (a) through (d).",
     ["One of these alternatives must apply, with each historical version limited as specified."]+branches(3))
 define(4,"SERIOUS","A serious personal injury offence satisfies either the indictable violence or harm test in (a) or the listed offence or attempt test in (b).",
-    ["The exclusions and ten-year threshold belong to (a) only."]+branches(4), "person offender")
+    ["The exclusions and ten-year threshold belong to (a) only."]+branches(4), "person offender partner")
 RULES[-1]["amounts"]=[["paragraph (a) minimum potential imprisonment in years",10,1]]
 
+# S.C. 2026, c. 19, ss. 96, 116 and 205(1), not a date-of-conviction test.
+transition = "The triggering offence was committed on or after July 18, 2026 (S.C. 2026, c. 19, s. 116)."
 notice = "As soon as feasible after guilt is found and before sentencing, the prosecutor must tell the court whether a 752.1(1) application is intended."
 opinion = "In the prosecutor’s opinion the offence of which the offender was found guilty is a serious personal injury offence and the following criteria hold."
-add("752.01(a)","duty","the prosecutor",notice,[opinion,
+add("752.01(a)","duty","the prosecutor",notice,[transition,opinion,
     "The current offence is designated. At least two prior designated convictions each drew imprisonment of at least two years."],
     "prosecutor court offender injury designated",[("minimum previous convictions",2),("minimum years per previous conviction",2)])
-add("752.01(b)","duty","the prosecutor",notice,[opinion,
+add("752.01(b)","duty","the prosecutor",notice,[transition,opinion,
     "The offence was against the offender’s intimate partner or a member of either partner’s family.",
     "At least two prior convictions were each for a designated or serious personal injury offence against someone in those relationship categories."],
-    "prosecutor court offender injury designated person",[("minimum previous convictions",2)])
+    "prosecutor court offender injury designated person partner",[("minimum previous convictions",2)])
 
 for sec in ("752.1","753.01"):
     initial = sec=="752.1"
@@ -105,7 +131,7 @@ for label, ground in [
     add("753(1)(a)("+label+")","duty",court,finding,[filed,threat,ground],"court offender injury person")
 add("753(1)(b)","duty",court,finding,[filed,
     "The court is satisfied the conviction is for a paragraph (b) serious personal injury offence and conduct in any sexual matter, including the offence, shows both failure to control sexual impulses and likely injury, pain or other evil to others through future failure of control."],"court offender injury person")
-add("753(1.1)","applicationGate",court,"Presume the applicable 753(1)(a) or (b) conditions met unless rebutted on a balance of probabilities.",
+add("753(1.1)","duty",court,"Presume the applicable 753(1)(a) or (b) conditions met unless rebutted on a balance of probabilities.",
     ["The court is satisfied that the present primary designated conviction merits imprisonment of two years or more and at least two earlier primary designated convictions each attracted two or more years of imprisonment."],
     "court offender primary",[("minimum prior convictions",2),("minimum appropriate years",2),("minimum prior years each",2)])
 late = ["Before sentence the prosecutor told the offender of possible applications under 752.1 and 753(1) no later than six months after sentencing.",
@@ -147,7 +173,7 @@ risk = "The court must be satisfied there is a substantial risk of reoffending."
 predicate = "Conviction of a listed offence or serious sexual conduct in another offence of conviction. The exact alternatives are "+text(unit("753.1(2)(a)").find("Text"))
 for label,reason in [
     ("i","Repetitive behaviour including the offence shows a likelihood of causing others death, injury or severe psychological damage."),
-    ("ii","Conduct in any sexual matter, including the offence, shows likely future injury, pain or other evil to others through similar offences.")]:
+    ("ii","Conduct in any sexual matter, including the offence, shows likely future injury, pain or other evil to others through similar offences. The French text says de ce fait without expressly specifying similar offences.")]:
     add("753.1(2)(b)("+label+")","duty",court,risk,[predicate,reason],"court offender person")
 long_finding="The court finds the offender to be a long-term offender."
 add("753.1(3)(a)","duty",court,"Sentence for the offence to at least two years’ imprisonment.",[long_finding,"The 753.1(3.1) exception does not apply."],"court offender",[("minimum imprisonment years",2)])
@@ -162,12 +188,12 @@ add("753.2(1)","duty","the authority supervising the offender","Community superv
     "offender supervision",edges=[edge("subjectTo","753.2(2)","Subject to subsection (2)")])
 add("753.2(2)","duty","the offender","Serve any non-imprisonment sentence concurrently with long-term supervision.",
     ["The offender is covered by 753.2(1).","The sentence does not require imprisonment."],"offender supervision")
-add("753.2(3)","permission","the supervised offender, a Parole Board of Canada member or the offender’s Board-approved parole supervisor",
+add("753.2(3)","permission","the offender required to be supervised, a Parole Board of Canada member or the offender’s Board-approved parole supervisor",
     "Apply to a superior court of criminal jurisdiction to reduce or terminate long-term supervision.",
     ["The ground is that the offender no longer presents a substantial risk of reoffending and thereby being a danger to the community.",
-     "Only the parole supervisor defined by Corrections and Conditional Release Act 99(1) needs Board approval to apply."],"offender supervision")
+     "Only the parole supervisor defined by Corrections and Conditional Release Act 99(1) needs Board approval to apply."],"offender supervision superior")
 add("753.2(3)","duty","the applicant","The applicant bears the burden of proving the absence of that substantial risk and consequent danger.",
-    ["A reduction or termination application is made under 753.2(3)."],"offender supervision",suffix="-ONUS")
+    ["A reduction or termination application is made under 753.2(3)."],"offender supervision superior",suffix="-ONUS")
 add("753.2(4)","duty","the applicant","Notify the Attorney General when making the application.",
     ["The application is under 753.2(3)."],"AG supervision")
 breach="The offender fails or refuses to comply with long-term supervision without reasonable excuse."
@@ -188,7 +214,7 @@ add("754(1)","prohibition",court,"Except for assessment remand, the court may no
     [part,"The Attorney General of the province of trial consented before or after application.",
      "After applying the prosecutor gave the offender at least seven days’ notice (French: sept jours francs) stating the basis.",
      "A copy was filed with the court clerk or provincial court judge as appropriate."],
-    "court AG offender prosecutor judge",[("minimum clear notice days",7)])
+    "court AG offender prosecutor judge clerk",[("minimum clear notice days",7)])
 add("754(2)","duty",court,"The court must hear and decide the application without a jury.",[part],"court")
 add("754(3)","exemption","the party otherwise required to prove the allegations","No proof is needed for the allegations admitted by the offender.",
     [part,"The admissions concern allegations in the 754(1)(b) notice."],"offender")
@@ -196,17 +222,20 @@ add("754(4)","definition","the Act","Production proves the Attorney General’s 
     ["The document purports to contain a nomination or consent available to the Attorney General under this Part and to bear that official’s signature.","No contrary evidence appears."],"AG person")
 add("755(1)","prohibition",court,"Do not order long-term supervision for an offender sentenced to life imprisonment.",
     ["The offender has been sentenced to life imprisonment."],"court offender supervision")
-add("755(2)","prohibition","the sentencing court","Long-term supervision periods applying to an offender at any one time cannot total more than ten years.",
-    ["Aggregate all periods to which the offender is then subject."],"court offender supervision",[("aggregate maximum years",10)])
-add("757","saving","the offender","The offender’s right to tender evidence of character and repute is preserved.",["Evidence under section 757 is in issue."],"offender")
-add("757","power",court,"The court may admit character and repute evidence if it sees fit, preserving the offender’s own right to tender it.",
+add("755(2)","prohibition","the Act","Long-term supervision periods applying to an offender at any one time cannot total more than ten years.",
+    ["Aggregate all periods to which the offender is then subject."],"offender supervision",[("aggregate maximum years",10)])
+add("757","saving","the offender","The offender’s right to tender evidence of character and repute is preserved.",["Evidence under section 757 is in issue."],"offender court",
+    edges=[edge("exception","the offender’s right to tender character and repute evidence",
+                "Without prejudice to the right of the offender to tender evidence as to their character and repute",
+                "The court’s evidentiary discretion preserves this right.")])
+add("757","power",court,"The court may receive character and repute evidence if it sees fit, preserving the offender’s own right to tender it.",
     ["The issue is dangerous or long-term offender status, or a sentence or order under this Part."],"court offender",suffix="-ADMIT")
 hearing="A Part XXIV application is being heard."
-add("758(1)","duty","the offender","The offender must attend the hearing.",[hearing,"Subject to the exceptions under 758(2)."],"offender")
+add("758(1)","duty","the offender","The offender must attend the hearing.",[hearing,"Subject to the exceptions under 758(2)."],"offender court prison person")
 add("758(1)(a)","power",court,"The court may order the custodian in writing to bring the accused before it.",
-    [hearing,"The offender is confined in prison at hearing time."],"court offender person")
+    [hearing,"The offender is confined in prison at hearing time."],"court offender person prison")
 add("758(1)(b)","duty",court,"Issue a summons or warrant compelling attendance. Apply the corresponding Part XVI provisions with necessary adaptations.",
-    [hearing,"The offender is not confined in prison at hearing time."],"court offender")
+    [hearing,"The offender is not confined in prison at hearing time."],"court offender prison")
 for label,statement,condition in [
     ("a","The court may remove and keep the offender out of court.","Misconduct interrupts proceedings so continuation in the offender’s presence would be infeasible."),
     ("b","The court may permit absence for all or part of the hearing.","The court sets such conditions as it considers proper.")]:
@@ -375,7 +404,7 @@ def main():
     keys=["id","provision","section","kind","actor","statement","conditions","overrides","quote","defLinks","amounts","formula"]
     (ROOT/"results/cc-dangerous-offenders-rules.json").write_text(
         json.dumps([{k:r[k] for k in keys} for r in RULES],indent=2,ensure_ascii=False)+"\n",encoding="utf-8",newline="\n")
-    print(f"cc-dangerous-offenders: {len(RULES)} rules; all quote, override-words and section checks pass")
+    print(f"cc-dangerous-offenders: {len(RULES)} rules, {sum(len(r['overrides']) for r in RULES)} edges; all quote, override-words and section checks pass")
 
 if __name__ == "__main__":
     main()
