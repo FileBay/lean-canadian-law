@@ -13684,6 +13684,21 @@
             "Application to particular facts"
           ],
           "statementHash": "stmt-6f9f8b01"
+        },
+        {
+          "layer": "cross-family-judge",
+          "who": "OpenAI Codex GPT-6 independent bilingual reviewer",
+          "date": "2026-12-20",
+          "sourceVersion": "Justice Canada C-46 EN/FR PIT 2026-07-18, laws-lois-xml 855cdfc65207a6906c414e09a77d7f93267c5356",
+          "scope": "All 26 statutory records and the corrected fields at 82ca79f6e6c8993830c4fc66fb9bcf5017975999.",
+          "found": "Sustained all 26 records at the corrected head. Confirmed that the production duty under s. 353(3)(b) does not depend on holding the record and the fee power under s. 353(2.1) does not require an earlier issue or renewal. Regeneration and review digests matched.",
+          "artifact": "https://github.com/richardsondx/lean-canadian-law/pull/1828#pullrequestreview-6432371497",
+          "notChecked": [
+            "Case law and historical versions outside the pin",
+            "Application to particular facts",
+            "Publication"
+          ],
+          "statementHash": "stmt-6f9f8b01"
         }
       ],
       "dependsOn": [
@@ -13693,7 +13708,8 @@
       ],
       "comparators": "not-applicable",
       "boundary": "not-applicable",
-      "properties": "not-applicable"
+      "properties": "not-applicable",
+      "writerFamily": "Grok (xAI)"
     },
     {
       "act": "Criminal Code (C-46)",
