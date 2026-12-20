@@ -189,8 +189,8 @@ def rule_CC_561_3_a : Rule :=
     sectionLabel := "561",
     kind := .duty,
     actor := "the justice presiding at the preliminary inquiry",
-    statement := "On receiving notice under subsection 561(3) for a re-election under subparagraph 561(1)(a)(ii), the presiding justice must (bilingual divergence: English 'shall' vs French 'peut' / permissive) put the accused to their re-election in the manner set out in subsection 561(7).",
-    conditions := ["The justice presiding at the preliminary inquiry receives written notice under subsection 561(3) (with prosecutor consent if required).", "The intended re-election is under subparagraph 561(1)(a)(ii).", "Bilingual divergence: English says the justice shall put the accused to re-election; the French text uses peut (permissive). The duty kind follows the English text."],
+    statement := "On receiving notice under subsection 561(3) for a re-election under subparagraph 561(1)(a)(ii), the presiding justice must put the accused to their re-election in the manner set out in subsection 561(7). The French text separately permits this action; the bilingual modality divergence is reserved.",
+    conditions := ["The accused intends to re-elect under paragraph 561(1)(a) before completion of the preliminary inquiry.", "The justice presiding at the preliminary inquiry receives written notice under subsection 561(3) (with prosecutor consent if required).", "The notice is in writing and includes the prosecutor's written consent where required.", "The intended re-election is under subparagraph 561(1)(a)(ii)."],
     amounts := [],
     overrides := [],
     quote := "in the case of a re-election under subparagraph (1)(a)(ii), put the accused to their re-election in the manner set out in subsection (7); or",
@@ -202,8 +202,8 @@ def rule_CC_561_3_b : Rule :=
     sectionLabel := "561",
     kind := .duty,
     actor := "the justice presiding at the preliminary inquiry (French: le juge de paix; not a provincial court judge)",
-    statement := "On receiving notice under subsection 561(3) where the accused intends to re-elect under subparagraph 561(1)(a)(i) and the presiding justice is not a provincial court judge, the justice (French: le juge de paix) must (bilingual divergence: English 'shall' vs French 'peut') notify a provincial court judge or clerk of the court of the intention to re-elect and send any information, appearance notice, undertaking or release order given by or issued to the accused and any evidence taken before a coroner in the justice's possession.",
-    conditions := ["The justice presiding at the preliminary inquiry receives written notice under subsection 561(3) (with prosecutor consent if required).", "The accused intends to re-elect under subparagraph 561(1)(a)(i).", "The presiding justice is not a provincial court judge.", "Bilingual divergence: English says the justice shall notify and transmit; French names le juge de paix and uses peut (permissive). The duty kind follows the English text."],
+    statement := "On receiving notice under subsection 561(3) where the accused intends to re-elect under subparagraph 561(1)(a)(i) and the presiding justice is not a provincial court judge, the justice must notify a provincial court judge or clerk of the court of the intention to re-elect and send any information, appearance notice, undertaking or release order given by or issued to the accused and any evidence taken before a coroner in the justice's possession. The French text separately permits these actions, names the actor as le juge de paix, and reserves the bilingual divergence.",
+    conditions := ["The accused intends to re-elect under paragraph 561(1)(a) before completion of the preliminary inquiry.", "The justice presiding at the preliminary inquiry receives written notice under subsection 561(3) (with prosecutor consent if required).", "The notice is in writing and includes the prosecutor's written consent where required.", "The accused intends to re-elect under subparagraph 561(1)(a)(i).", "The presiding justice is not a provincial court judge."],
     amounts := [],
     overrides := [],
     quote := "if the accused intends to re-elect under subparagraph (1)(a)(i) and the justice is not a provincial court judge, notify a provincial court judge or clerk of the court of the accused’s intention to re-elect and send to the provincial court judge or clerk any information, appearance notice, undertaking or release order given by or issued to the accused and any evidence taken before a coroner that is in the possession of the justice.",
@@ -508,9 +508,35 @@ def rule_CC_562_dot_1_3 : Rule :=
     quote := "This section, and not section 562, applies in respect of criminal proceedings in Nunavut.",
     defLinks := [] }
 
+def rule_CC_561_3_a_FR : Rule :=
+  { id := "CC-561-3-a-FR",
+    provision := "561(3)(a)",
+    sectionLabel := "561",
+    kind := .permission,
+    actor := "le juge qui préside l’enquête préliminaire (French wording)",
+    statement := "The French text permits the justice presiding at the preliminary inquiry, on receiving notice for a re-election under subparagraph 561(1)(a)(ii), to put the accused to their re-election in the manner set out in subsection 561(7). The English text states a duty; the bilingual modality divergence is reserved.",
+    conditions := ["The accused intends to re-elect under paragraph 561(1)(a) before completion of the preliminary inquiry.", "French text: the justice presiding at the preliminary inquiry receives written notice under subsection 561(3), with prosecutor consent if required.", "The notice is in writing and is accompanied by the prosecutor's written consent where required.", "The intended re-election is under subparagraph 561(1)(a)(ii).", "French text uses permissive wording (peut); the English duty is separately recorded as CC-561-3-a."],
+    amounts := [],
+    overrides := [],
+    quote := "in the case of a re-election under subparagraph (1)(a)(ii), put the accused to their re-election in the manner set out in subsection (7); or",
+    defLinks := ["CC-2-JUSTICE"] }
+
+def rule_CC_561_3_b_FR : Rule :=
+  { id := "CC-561-3-b-FR",
+    provision := "561(3)(b)",
+    sectionLabel := "561",
+    kind := .permission,
+    actor := "le juge de paix qui préside l’enquête préliminaire (French wording)",
+    statement := "The French text permits le juge de paix presiding at the preliminary inquiry, when the accused intends to re-elect under subparagraph 561(1)(a)(i) and that justice is not a provincial court judge, to notify a provincial court judge or clerk and transmit the listed materials. The English text states a duty and calls the actor the justice; both bilingual divergences are reserved.",
+    conditions := ["The accused intends to re-elect under paragraph 561(1)(a) before completion of the preliminary inquiry.", "French text: the justice presiding at the preliminary inquiry receives written notice under subsection 561(3), with prosecutor consent if required.", "The notice is in writing and is accompanied by the prosecutor's written consent where required.", "The accused intends to re-elect under subparagraph 561(1)(a)(i).", "The presiding justice is not a provincial court judge.", "French text names le juge de paix and uses permissive wording (peut); the English duty is separately recorded as CC-561-3-b."],
+    amounts := [],
+    overrides := [],
+    quote := "if the accused intends to re-elect under subparagraph (1)(a)(i) and the justice is not a provincial court judge, notify a provincial court judge or clerk of the court of the accused’s intention to re-elect and send to the provincial court judge or clerk any information, appearance notice, undertaking or release order given by or issued to the accused and any evidence taken before a coroner that is in the possession of the justice.",
+    defLinks := ["CC-2-JUSTICE", "CC-2-PROVINCIAL-COURT-JUDGE", "CC-2-CLERK", "CC-2-RELEASE-ORDER"] }
+
 def sectionLabels : List String := ["560", "561", "561.1", "562", "562.1"]
 def definitionIds : List String := [CcAppealsSupremeCourt.rule_CC_2_PERSON.id, CcAppealsSupremeCourt.rule_CC_2_PROSECUTOR.id, CcAppealsSupremeCourt.rule_CC_2_PROVINCIAL_COURT_JUDGE.id, CcJuryPriorConvictionsJurisdiction.rule_CC_2_JUSTICE.id, CcJuryQualificationsEmpanelling.rule_CC_2_CLERK.id, CcJuryQualificationsEmpanelling.rule_CC_2_IND.id, CcSummaryAppealProcedure.rule_CC_2_RELEASE_ORDER.id, CcTrialJurisdiction.rule_CC_552_JUDGE.id]
-def rules : List Rule := [rule_CC_560_1, rule_CC_560_2, rule_CC_560_3_a, rule_CC_560_3_b, rule_CC_560_4, rule_CC_561_1_a_i, rule_CC_561_1_a_ii, rule_CC_561_1_a_iii, rule_CC_561_1_b_i, rule_CC_561_1_b_ii, rule_CC_561_2_right, rule_CC_561_2_consent, rule_CC_561_3, rule_CC_561_3_a, rule_CC_561_3_b, rule_CC_561_4, rule_CC_561_5, rule_CC_561_5_a, rule_CC_561_5_b, rule_CC_561_6, rule_CC_561_7_attend, rule_CC_561_7_put, rule_CC_561_dot_1_1, rule_CC_561_dot_1_2, rule_CC_561_dot_1_3, rule_CC_561_dot_1_4_notice, rule_CC_561_dot_1_4_put, rule_CC_561_dot_1_5, rule_CC_561_dot_1_6, rule_CC_561_dot_1_8, rule_CC_561_dot_1_9_attend, rule_CC_561_dot_1_9_put, rule_CC_561_dot_1_10, rule_CC_562_1, rule_CC_562_2, rule_CC_562_dot_1_1, rule_CC_562_dot_1_2, rule_CC_562_dot_1_3]
+def rules : List Rule := [rule_CC_560_1, rule_CC_560_2, rule_CC_560_3_a, rule_CC_560_3_b, rule_CC_560_4, rule_CC_561_1_a_i, rule_CC_561_1_a_ii, rule_CC_561_1_a_iii, rule_CC_561_1_b_i, rule_CC_561_1_b_ii, rule_CC_561_2_right, rule_CC_561_2_consent, rule_CC_561_3, rule_CC_561_3_a, rule_CC_561_3_b, rule_CC_561_4, rule_CC_561_5, rule_CC_561_5_a, rule_CC_561_5_b, rule_CC_561_6, rule_CC_561_7_attend, rule_CC_561_7_put, rule_CC_561_dot_1_1, rule_CC_561_dot_1_2, rule_CC_561_dot_1_3, rule_CC_561_dot_1_4_notice, rule_CC_561_dot_1_4_put, rule_CC_561_dot_1_5, rule_CC_561_dot_1_6, rule_CC_561_dot_1_8, rule_CC_561_dot_1_9_attend, rule_CC_561_dot_1_9_put, rule_CC_561_dot_1_10, rule_CC_562_1, rule_CC_562_2, rule_CC_562_dot_1_1, rule_CC_562_dot_1_2, rule_CC_562_dot_1_3, rule_CC_561_3_a_FR, rule_CC_561_3_b_FR]
 
 theorem ids_unique : idsUnique rules = true := by decide
 theorem sections_exist : sectionsExist sectionLabels rules = true := by decide

@@ -383,14 +383,15 @@ RULES = [
         "actor": "the justice presiding at the preliminary inquiry",
         "statement": (
             "On receiving notice under subsection 561(3) for a re-election under subparagraph "
-            "561(1)(a)(ii), the presiding justice must (bilingual divergence: English 'shall' vs "
-            "French 'peut' / permissive) put the accused to their re-election in the manner set out "
-            "in subsection 561(7)."
+            "561(1)(a)(ii), the presiding justice must put the accused to their re-election in the "
+            "manner set out in subsection 561(7). The French text separately permits this action; "
+            "the bilingual modality divergence is reserved."
         ),
         "conditions": [
+            "The accused intends to re-elect under paragraph 561(1)(a) before completion of the preliminary inquiry.",
             "The justice presiding at the preliminary inquiry receives written notice under subsection 561(3) (with prosecutor consent if required).",
+            "The notice is in writing and includes the prosecutor's written consent where required.",
             "The intended re-election is under subparagraph 561(1)(a)(ii).",
-            "Bilingual divergence: English says the justice shall put the accused to re-election; the French text uses peut (permissive). The duty kind follows the English text.",
         ],
         "amounts": [],
         "overrides": [],
@@ -407,17 +408,19 @@ RULES = [
         "statement": (
             "On receiving notice under subsection 561(3) where the accused intends to re-elect under "
             "subparagraph 561(1)(a)(i) and the presiding justice is not a provincial court judge, the "
-            "justice (French: le juge de paix) must (bilingual divergence: English 'shall' vs French "
-            "'peut') notify a "
+            "justice must notify a "
             "provincial court judge or clerk of the court of the intention to re-elect and send any "
             "information, appearance notice, undertaking or release order given by or issued to the "
-            "accused and any evidence taken before a coroner in the justice's possession."
+            "accused and any evidence taken before a coroner in the justice's possession. The French "
+            "text separately permits these actions, names the actor as le juge de paix, and reserves "
+            "the bilingual divergence."
         ),
         "conditions": [
+            "The accused intends to re-elect under paragraph 561(1)(a) before completion of the preliminary inquiry.",
             "The justice presiding at the preliminary inquiry receives written notice under subsection 561(3) (with prosecutor consent if required).",
+            "The notice is in writing and includes the prosecutor's written consent where required.",
             "The accused intends to re-elect under subparagraph 561(1)(a)(i).",
             "The presiding justice is not a provincial court judge.",
-            "Bilingual divergence: English says the justice shall notify and transmit; French names le juge de paix and uses peut (permissive). The duty kind follows the English text.",
         ],
         "amounts": [],
         "overrides": [],
@@ -967,6 +970,55 @@ RULES = [
         "formula": None,
     },
 ]
+
+# Steward's 2026-12-19 direction follows the separate language-scoped
+# records used for CC-544-5. The English records remain duties; these
+# records represent the French permissive text and preserve its distinct
+# actor label in paragraph (b). Quotes remain anchored to the English XML
+# because the rule record has one quote field.
+_S561_3_EN = {rule["id"]: rule for rule in RULES if rule["id"] in {"CC-561-3-a", "CC-561-3-b"}}
+RULES.extend([
+    {
+        **_S561_3_EN["CC-561-3-a"],
+        "id": "CC-561-3-a-FR",
+        "kind": "permission",
+        "actor": "le juge qui préside l’enquête préliminaire (French wording)",
+        "statement": (
+            "The French text permits the justice presiding at the preliminary inquiry, on receiving "
+            "notice for a re-election under subparagraph 561(1)(a)(ii), to put the accused to their "
+            "re-election in the manner set out in subsection 561(7). The English text states a duty; "
+            "the bilingual modality divergence is reserved."
+        ),
+        "conditions": [
+            "The accused intends to re-elect under paragraph 561(1)(a) before completion of the preliminary inquiry.",
+            "French text: the justice presiding at the preliminary inquiry receives written notice under subsection 561(3), with prosecutor consent if required.",
+            "The notice is in writing and is accompanied by the prosecutor's written consent where required.",
+            "The intended re-election is under subparagraph 561(1)(a)(ii).",
+            "French text uses permissive wording (peut); the English duty is separately recorded as CC-561-3-a.",
+        ],
+    },
+    {
+        **_S561_3_EN["CC-561-3-b"],
+        "id": "CC-561-3-b-FR",
+        "kind": "permission",
+        "actor": "le juge de paix qui préside l’enquête préliminaire (French wording)",
+        "statement": (
+            "The French text permits le juge de paix presiding at the preliminary inquiry, when the "
+            "accused intends to re-elect under subparagraph 561(1)(a)(i) and that justice is not a "
+            "provincial court judge, to notify a provincial court judge or clerk and transmit the "
+            "listed materials. The English text states a duty and calls the actor the justice; both "
+            "bilingual divergences are reserved."
+        ),
+        "conditions": [
+            "The accused intends to re-elect under paragraph 561(1)(a) before completion of the preliminary inquiry.",
+            "French text: the justice presiding at the preliminary inquiry receives written notice under subsection 561(3), with prosecutor consent if required.",
+            "The notice is in writing and is accompanied by the prosecutor's written consent where required.",
+            "The accused intends to re-elect under subparagraph 561(1)(a)(i).",
+            "The presiding justice is not a provincial court judge.",
+            "French text names le juge de paix and uses permissive wording (peut); the English duty is separately recorded as CC-561-3-b.",
+        ],
+    },
+])
 
 
 def lean_str(value: str) -> str:

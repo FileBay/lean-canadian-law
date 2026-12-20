@@ -4962,9 +4962,27 @@
           ],
           "statementHash": "stmt-42468a94",
           "clearsJudgementQueue": false
+        },
+        {
+          "layer": "second-reading",
+          "who": "Independent blind bilingual second reader, fresh run; same model family as drafter",
+          "agentRole": "independent blind bilingual second reader",
+          "modelFamilyAndVersion": "OpenAI Codex GPT-6",
+          "date": "2026-12-20",
+          "sourceVersion": "Justice Canada laws-lois-xml commit 855cdfc65207a6906c414e09a77d7f93267c5356; Criminal Code C-46 EN/FR, pit-date 2026-07-18",
+          "scope": "Four language-scoped records for s. 561(3)(a) and (b), checked against full supplied bilingual text and docs/rule-shape.md; shared trigger conditions rechecked.",
+          "found": "4 rules and 28 fields checked: 0 wrong, 0 missing, 0 contestable; no remaining corrections. English duties and French permissions preserve the shall/peut divergence. Notice, timing, consent and paragraph-specific conditions are complete.",
+          "artifact": "verifications/cc-trial-election-re-election/second-reading-language-scope-2026-12-20.json",
+          "notChecked": [
+            "Other block rules",
+            "Case law, guidance divergence, provisions outside the packet, and versions after the pinned date",
+            "Cross-family review"
+          ],
+          "statementHash": "stmt-42468a94",
+          "clearsJudgementQueue": false
         }
       ],
-      "notes": "Complete scope in the Steward-approved ten-child split recorded on #1342. 38 rules; 20 override edges (17 resolved inside the slice, 3 marked unencoded); 5 combination theorems; 0 definition rules. Definition closure estimate: 32 terms, with 8 linked to earlier Criminal Code slices and 24 named as gaps. All 38 rules retain prose conditions as marked debt; no typed formulas, so comparator, boundary, and combination-property checks are not applicable. Four pre-draft golden scenarios recorded. Independent blind second reading reviewed 38 rules and recorded 15 corrected rules / 17 field corrections: 6 actor, 1 statement, 4 conditions, and 6 definition links; all applied and rechecked, none not sustained. No CBCA or provincial Securities Act intersection. Reviewer of record: rules-block drafter OpenAI Codex GPT-6 Luna and independent blind second reader OpenAI Codex GPT-6; relay check and PR verification by Google Gemini; 2026-12-19; Justice Canada laws-lois-xml commit 855cdfc65207a6906c414e09a77d7f93267c5356, C-46 EN/FR, point-in-time 2026-07-18. Statement hash: stmt-42468a94, from claim issue 1772."
+      "notes": "Complete scope in the Steward-approved ten-child split recorded on #1342. 40 rules; 20 override edges (17 resolved inside the slice, 3 marked unencoded); 5 combination theorems; 0 definition rules. Definition closure estimate: 32 terms, with 8 linked to earlier Criminal Code slices and 24 named as gaps. All 40 rules retain prose conditions as marked debt; no typed formulas, so comparator, boundary, and combination-property checks are not applicable. Four pre-draft golden scenarios recorded. Independent blind second reading initially reviewed 38 rules and recorded 15 corrected rules / 17 field corrections: 6 actor, 1 statement, 4 conditions, and 6 definition links; all applied and rechecked, none not sustained. The second reading of the Steward-directed bilingual records reviewed 4 additional rules and 28 fields with no remaining corrections; cross-family review is outstanding. No CBCA or provincial Securities Act intersection. Reviewer of record: rules-block drafter OpenAI Codex GPT-6 Luna and independent blind second reader OpenAI Codex GPT-6; relay check and PR verification by Google Gemini; 2026-12-19; Justice Canada laws-lois-xml commit 855cdfc65207a6906c414e09a77d7f93267c5356, C-46 EN/FR, point-in-time 2026-07-18. Statement hash: stmt-42468a94, from claim issue 1772."
     },
     {
       "act": "Criminal Code (C-46)",
