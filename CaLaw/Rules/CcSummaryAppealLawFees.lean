@@ -17,6 +17,7 @@ def rule_CC_839_1_a : Rule :=
     actor := "Appellant",
     statement := "An appeal may be taken to the court of appeal as defined in section 673 from a court decision in respect of an appeal under section 822, subject to subsection 839(1.1).",
     conditions := ["The court of appeal or one of its judges gives leave.", "The ground involves a question of law alone.", "The decision is in respect of a section 822 appeal."],
+    summaryAppealLawFeesCond := some .appealFrom822,
     overrides := [{ kind := .subjectTo, target := "839(1.1)", targetEncoded := true, words := "Subject to subsection (1.1)", note := "The separate Nunavut route governs where it applies." }],
     amounts := [],
     quote := "a decision of a court in respect of an appeal under section 822",
@@ -30,6 +31,7 @@ def rule_CC_839_1_b : Rule :=
     actor := "Appellant",
     statement := "An appeal may be taken to the court of appeal as defined in section 673 from a decision of an appeal court under section 834, subject to subsection 839(1.1).",
     conditions := ["The court of appeal or one of its judges gives leave.", "The ground involves a question of law alone.", "The decision was made by an appeal court under section 834.", "The court issuing the decision is not the court of appeal."],
+    summaryAppealLawFeesCond := some .appealFrom834,
     overrides := [{ kind := .subjectTo, target := "839(1.1)", targetEncoded := true, words := "Subject to subsection (1.1)", note := "The separate Nunavut route governs where it applies." }],
     amounts := [],
     quote := "a decision of an appeal court under section 834, except where that court is the court of appeal",
@@ -43,6 +45,7 @@ def rule_CC_839_1_dot_1 : Rule :=
     actor := "Appellant",
     statement := "An appeal may be taken to the Court of Appeal of Nunavut from a decision by one of its judges acting as an appeal court under subsection 812(2) or 829(2).",
     conditions := ["The Court of Appeal of Nunavut or one of its judges gives leave.", "The ground involves a question of law alone.", "The decision is by a judge of that court acting as an appeal court under subsection 812(2) or 829(2)."],
+    summaryAppealLawFeesCond := some .appealFromNunavutJudge,
     overrides := [],
     amounts := [],
     quote := "against a decision of a judge of the Court of Appeal of Nunavut acting as an appeal court under subsection 812(2) or 829(2)",
@@ -56,6 +59,7 @@ def rule_CC_839_2 : Rule :=
     actor := "Court hearing a section 839 appeal",
     statement := "Sections 673 through 689 apply to a section 839 appeal with such modifications as the circumstances require.",
     conditions := ["The appeal is under section 839."],
+    summaryAppealLawFeesCond := some .adaptedAppealProcedure,
     overrides := [],
     amounts := [],
     quote := "Sections 673 to 689 apply with such modifications as the circumstances require to an appeal under this section",
@@ -69,6 +73,7 @@ def rule_CC_839_3 : Rule :=
     actor := "Court of appeal",
     statement := "The court of appeal may make any order respecting costs that it considers proper for a section 839 appeal.",
     conditions := ["The appeal is under section 839.", "The court of appeal considers the costs order proper."],
+    summaryAppealLawFeesCond := some .costs,
     overrides := [{ kind := .notwithstanding, target := "839(2)", targetEncoded := true, words := "Notwithstanding subsection (2)", note := "The independent costs discretion prevails over the adapted appeal provisions." }],
     amounts := [],
     quote := "the court of appeal may make any order with respect to costs that it considers proper in relation to an appeal under this section",
@@ -82,6 +87,7 @@ def rule_CC_839_4 : Rule :=
     actor := "Person enforcing the decision",
     statement := "The court of appeal decision may be enforced in the manner available if it had been made by the summary conviction court that originally heard and determined the proceedings.",
     conditions := ["The court of appeal decided the section 839 appeal."],
+    summaryAppealLawFeesCond := some .enforcement,
     overrides := [],
     amounts := [],
     quote := "may be enforced in the same manner as if it had been made by the summary conviction court",
@@ -95,6 +101,7 @@ def rule_CC_839_5 : Rule :=
     actor := "Attorney General of Canada",
     statement := "The Attorney General of Canada has the same appeal rights as a provincial Attorney General under Part XXVII for the specified federal proceedings.",
     conditions := ["The proceeding was instituted at the instance of the Government of Canada.", "The proceeding is conducted by or on behalf of the Government of Canada."],
+    summaryAppealLawFeesCond := some .federalAppealRights,
     overrides := [],
     amounts := [],
     quote := "The Attorney General of Canada has the same rights of appeal",
@@ -108,6 +115,7 @@ def rule_CC_840_1 : Rule :=
     actor := "Person taking or allowing fees or allowances",
     statement := "Only fees and allowances listed in the Part XXVII schedule may be taken or allowed under this subsection, subject to the applicable provincial order under subsection 840(2).",
     conditions := ["The proceeding is under Part XXVII before a summary conviction court or justice.", "The fee or allowance is listed in the schedule and its conditions apply.", "No applicable provincial order disallows this fee or allowance."],
+    summaryAppealLawFeesCond := some .scheduledFee,
     overrides := [{ kind := .subjectTo, target := "840(2)", targetEncoded := true, words := "Subject to subsection (2)", note := "A provincial order can exclude all or part of the scheduled tariff and provide replacements." }],
     amounts := [],
     quote := "the fees and allowances mentioned in the schedule to this Part are the fees and allowances that may be taken or allowed",
@@ -121,6 +129,7 @@ def rule_CC_840_2_EXCLUDE : Rule :=
     actor := "Lieutenant governor in council of a province",
     statement := "The lieutenant governor in council may order that all or any scheduled fees and allowances shall not be taken or allowed in the specified proceedings in the province.",
     conditions := ["The proceeding is under Part XXVII before a summary conviction court or justice.", "The proceeding is in that province."],
+    summaryAppealLawFeesCond := some .provincialExclusion,
     overrides := [],
     amounts := [],
     quote := "may order that all or any of the fees and allowances mentioned in the schedule to this Part shall not be taken or allowed",
@@ -134,6 +143,7 @@ def rule_CC_840_2_REPLACE : Rule :=
     actor := "Lieutenant governor in council of a province",
     statement := "When ordering an exclusion, the lieutenant governor in council may fix substitute fees and allowances for items similar to those in the schedule or for other items.",
     conditions := ["The lieutenant governor in council orders the exclusion under subsection 840(2).", "The proceeding is under Part XXVII before a summary conviction court or justice.", "The proceeding is in that province."],
+    summaryAppealLawFeesCond := some .provincialSubstitute,
     overrides := [],
     amounts := [],
     quote := "when the lieutenant governor in council so orders, he or she may fix any other fees and allowances",
@@ -162,5 +172,101 @@ theorem golden_federal_initiation : "The proceeding was instituted at the instan
 theorem golden_federal_conduct : "The proceeding is conducted by or on behalf of the Government of Canada." ∈ rule_CC_839_5.conditions := by decide
 theorem golden_displaced_fee : "No applicable provincial order disallows this fee or allowance." ∈ rule_CC_840_1.conditions := by decide
 theorem golden_replacement_gate : "The lieutenant governor in council orders the exclusion under subsection 840(2)." ∈ rule_CC_840_2_REPLACE.conditions := by decide
+
+theorem all_conditional_rules_lifted :
+    rules.all (fun r => r.summaryAppealLawFeesCond.isSome == !r.conditions.isEmpty) = true := by decide
+
+theorem lift_appealFrom822_applies :
+    SummaryAppealLawFeesCond.appealFrom822.eval
+      { groundIsLawAlone := true, leave := some .receivingCourtOrJudge, decision := some .respectingSection822 } = true := by decide
+
+theorem lift_appealFrom822_blocked :
+    SummaryAppealLawFeesCond.appealFrom822.eval
+      { leave := some .receivingCourtOrJudge, decision := some .respectingSection822 } = false := by decide
+
+theorem lift_appealFrom834_applies :
+    SummaryAppealLawFeesCond.appealFrom834.eval
+      { groundIsLawAlone := true, leave := some .receivingCourtOrJudge, decision := some .appealCourtUnder834, issuingCourtDistinctFromCourtOfAppeal := true } = true := by decide
+
+theorem lift_appealFrom834_blocked :
+    SummaryAppealLawFeesCond.appealFrom834.eval
+      { groundIsLawAlone := true, leave := some .receivingCourtOrJudge, decision := some .appealCourtUnder834 } = false := by decide
+
+theorem lift_appealFromNunavutJudge_applies :
+    SummaryAppealLawFeesCond.appealFromNunavutJudge.eval
+      { groundIsLawAlone := true, leave := some .nunavutCourtOrJudge, decision := some .nunavutJudgeUnder812 } = true := by decide
+
+theorem lift_appealFromNunavutJudge_blocked :
+    SummaryAppealLawFeesCond.appealFromNunavutJudge.eval
+      { groundIsLawAlone := true, leave := some .receivingCourtOrJudge, decision := some .nunavutJudgeUnder812 } = false := by decide
+
+theorem lift_adaptedAppealProcedure_applies :
+    SummaryAppealLawFeesCond.adaptedAppealProcedure.eval
+      { appealUnder839 := true } = true := by decide
+
+theorem lift_adaptedAppealProcedure_blocked :
+    SummaryAppealLawFeesCond.adaptedAppealProcedure.eval
+      {  } = false := by decide
+
+theorem lift_costs_applies :
+    SummaryAppealLawFeesCond.costs.eval
+      { appealUnder839 := true, costsOrderConsideredProper := true } = true := by decide
+
+theorem lift_costs_blocked :
+    SummaryAppealLawFeesCond.costs.eval
+      { appealUnder839 := true } = false := by decide
+
+theorem lift_enforcement_applies :
+    SummaryAppealLawFeesCond.enforcement.eval
+      { courtOfAppealDecided839Appeal := true } = true := by decide
+
+theorem lift_enforcement_blocked :
+    SummaryAppealLawFeesCond.enforcement.eval
+      { appealUnder839 := true } = false := by decide
+
+theorem lift_federalAppealRights_applies :
+    SummaryAppealLawFeesCond.federalAppealRights.eval
+      { institutedAtFederalInstance := true, conductedForFederalGovernment := true } = true := by decide
+
+theorem lift_federalAppealRights_blocked :
+    SummaryAppealLawFeesCond.federalAppealRights.eval
+      { conductedForFederalGovernment := true } = false := by decide
+
+theorem lift_scheduledFee_applies :
+    SummaryAppealLawFeesCond.scheduledFee.eval
+      { underPartXXVII := true, beforeSummaryCourtOrJustice := true, scheduleListsFee := true, scheduleConditionsMet := true, noApplicableProvincialDisallowance := true } = true := by decide
+
+theorem lift_scheduledFee_blocked :
+    SummaryAppealLawFeesCond.scheduledFee.eval
+      { underPartXXVII := true, beforeSummaryCourtOrJustice := true, scheduleListsFee := true, scheduleConditionsMet := true } = false := by decide
+
+theorem lift_provincialExclusion_applies :
+    SummaryAppealLawFeesCond.provincialExclusion.eval
+      { underPartXXVII := true, beforeSummaryCourtOrJustice := true, proceedingInOrderingProvince := true } = true := by decide
+
+theorem lift_provincialExclusion_blocked :
+    SummaryAppealLawFeesCond.provincialExclusion.eval
+      { underPartXXVII := true, beforeSummaryCourtOrJustice := true } = false := by decide
+
+theorem lift_provincialSubstitute_applies :
+    SummaryAppealLawFeesCond.provincialSubstitute.eval
+      { underPartXXVII := true, beforeSummaryCourtOrJustice := true, proceedingInOrderingProvince := true, provincialExclusionOrdered := true } = true := by decide
+
+theorem lift_provincialSubstitute_blocked :
+    SummaryAppealLawFeesCond.provincialSubstitute.eval
+      { underPartXXVII := true, beforeSummaryCourtOrJustice := true, proceedingInOrderingProvince := true } = false := by decide
+
+theorem lift_nunavut_829_and_ordinary_priority :
+    SummaryAppealLawFeesCond.appealFromNunavutJudge.eval
+      { groundIsLawAlone := true, leave := some .nunavutCourtOrJudge, decision := some .nunavutJudgeUnder829 } = true ∧
+    SummaryAppealLawFeesCond.appealFrom822.eval
+      { groundIsLawAlone := true, leave := some .receivingCourtOrJudge, decision := some .nunavutJudgeUnder829 } = false ∧
+    SummaryAppealLawFeesCond.appealFrom834.eval
+      { groundIsLawAlone := true, leave := some .receivingCourtOrJudge, decision := some .nunavutJudgeUnder812,
+        issuingCourtDistinctFromCourtOfAppeal := true } = false := by decide
+
+theorem lift_substitute_requires_ordering_province :
+    SummaryAppealLawFeesCond.provincialSubstitute.eval
+      { underPartXXVII := true, beforeSummaryCourtOrJustice := true, provincialExclusionOrdered := true } = false := by decide
 
 end CaLaw.Rules.CcSummaryAppealLawFees
