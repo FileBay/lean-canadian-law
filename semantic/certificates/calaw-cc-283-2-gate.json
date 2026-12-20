@@ -84,7 +84,7 @@
   "freshness_inputs": {
     "source_sha256": "7b7a1061817cf3c535e0e0925446292194015792cce6aabd49aa326a7028a64e",
     "interpretation_sha256": "5997f5bef84821e1f32ce5ba544e70c8631f1c8c4d9fa3ed953afa570038d840",
-    "declaration_fingerprint": "41ae42ebdfb119a730e7fd27a67abe549e606c57c5e9eb7dca5e938732fc3f0f",
+    "declaration_fingerprint": "483eddaa6be035fd03e418f9012e635e8c59d8400af6b280c6c8dd7baff51e8f",
     "toolchain": "leanprover/lean4:v4.23.0",
     "binding_sha256": "cd9be9156e7e552da859806f98625d30183fa91e5a57c82f9963061844740fbb"
   },
@@ -148,5 +148,5 @@
     "dependencies": [],
     "expected_scope": "Criminal Code 283(2) (CC-283-2). Typed condition before overrides. Test: proceedingsToBeCommencedUnderS283_1&!attorneyGeneralOrInstructedCounselConsented."
   },
-  "envelope_id": "a895f6e141e65abd9f9b7cbc7800517f2399f193ee33201a698426491c9dc06a"
+  "envelope_id": "db5e913afada565d08b88f8ea3aafd92b3ba8f35f1fda721f879128d1045832d"
 }

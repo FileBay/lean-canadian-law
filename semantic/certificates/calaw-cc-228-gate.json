@@ -84,7 +84,7 @@
   "freshness_inputs": {
     "source_sha256": "016fddc4759d5430d9e54a5a6b76b265684a70c9a5d72eb2ca75f4172151a96f",
     "interpretation_sha256": "ae49db6864ede105f1f72c720c030feca86a5029eaafcbccc60054442f78b90d",
-    "declaration_fingerprint": "41ae42ebdfb119a730e7fd27a67abe549e606c57c5e9eb7dca5e938732fc3f0f",
+    "declaration_fingerprint": "483eddaa6be035fd03e418f9012e635e8c59d8400af6b280c6c8dd7baff51e8f",
     "toolchain": "leanprover/lean4:v4.23.0",
     "binding_sha256": "28640262500e025ae9fa09ec63f91aea2cbfe23c511cb85b13dc00c79f2eebd3"
   },
@@ -153,5 +153,5 @@
     "dependencies": [],
     "expected_scope": "Criminal Code s. 228 (CC-228). Typed condition before overrides. Test: causesDeathOfHumanBeing & (byInfluenceOnMindAlone | byDisorderOrDiseaseFromMindAlone) & !(byWilfullyFrightening & victimIsChildOrSickPerson)."
   },
-  "envelope_id": "0b86f5111b5cb85f43138102240fac8647d68e48c9ebed29b9da4cc5f04fd71a"
+  "envelope_id": "54ef481829ddae4ebc5dd0cfd35699a3655922bd9772bd4bfcd99871c27bdbe3"
 }

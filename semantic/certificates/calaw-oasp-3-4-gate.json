@@ -84,7 +84,7 @@
   "freshness_inputs": {
     "source_sha256": "5add63bad42ed2594230b4cea68fb8d66f9fcfabdb41ecd69675d9bd70a4ad9c",
     "interpretation_sha256": "a6f38c33927f6c31a244c2dcf571d60ed99c16a7ae7297208fd315cd9b1081c0",
-    "declaration_fingerprint": "41ae42ebdfb119a730e7fd27a67abe549e606c57c5e9eb7dca5e938732fc3f0f",
+    "declaration_fingerprint": "483eddaa6be035fd03e418f9012e635e8c59d8400af6b280c6c8dd7baff51e8f",
     "toolchain": "leanprover/lean4:v4.23.0",
     "binding_sha256": "863e8f555ee80eb4d549021b150d74bc7211a80b9aa6ff64e272ace4ca305d44"
   },
@@ -149,5 +149,5 @@
     "dependencies": [],
     "expected_scope": "Old Age Security Act s. 3(4) (OASP-3-4). Trigger for discarding fractional residence years, before calculating a pension. Test: calculatingPartialPensionUnderS3_3 & partialYear."
   },
-  "envelope_id": "3c09e30d885e6606535f8ed39786ccab84de69dc091d60ae02167c2d27719994"
+  "envelope_id": "1cf86cfeeeef9255373126dcbb94153aff82dc50c4f91e4c969982fdbac2d80b"
 }

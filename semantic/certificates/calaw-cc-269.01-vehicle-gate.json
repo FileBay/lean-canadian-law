@@ -84,7 +84,7 @@
   "freshness_inputs": {
     "source_sha256": "e0b2f70eb134a5a05254a63f8221bc9df40384fc940e5f08bab29763db5c0ce5",
     "interpretation_sha256": "77a937b53aa519b43da2f8c15b584fedbb6e81fd582e9f11f17f0456b1f8ccc8",
-    "declaration_fingerprint": "41ae42ebdfb119a730e7fd27a67abe549e606c57c5e9eb7dca5e938732fc3f0f",
+    "declaration_fingerprint": "483eddaa6be035fd03e418f9012e635e8c59d8400af6b280c6c8dd7baff51e8f",
     "toolchain": "leanprover/lean4:v4.23.0",
     "binding_sha256": "679cf9cbb260cb23f0f1a83a2407e2435dfc834f9fdda46a0aa1c669cd7ee9cb"
   },
@@ -153,5 +153,5 @@
     "dependencies": [],
     "expected_scope": "Criminal Code 269.01(2) (CC-269.01-VEHICLE). Declared findings for definition before overrides. Test: (bus|paratransit|licensedTaxi|train|otherCoveredVehicle)."
   },
-  "envelope_id": "65befac7003bf3b9fcae844aecaa7513431d83430f048cc95d5ed091d5655348"
+  "envelope_id": "8ab614d5f9f6c4609c1d312082be03e7c67e64b4ff67c94dbf6371a9627b0cda"
 }

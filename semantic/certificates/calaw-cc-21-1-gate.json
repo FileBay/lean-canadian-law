@@ -84,7 +84,7 @@
   "freshness_inputs": {
     "source_sha256": "0b4c909578573d3e0410b6d376338dfbff01cd4fe850819be5112862fb673799",
     "interpretation_sha256": "dac3f285191b94bb9e8a66636b766e74b4d08c3744ba116ae0cf4c6c21ece66a",
-    "declaration_fingerprint": "41ae42ebdfb119a730e7fd27a67abe549e606c57c5e9eb7dca5e938732fc3f0f",
+    "declaration_fingerprint": "483eddaa6be035fd03e418f9012e635e8c59d8400af6b280c6c8dd7baff51e8f",
     "toolchain": "leanprover/lean4:v4.23.0",
     "binding_sha256": "5a6bb4fbeb621494b39b2d23134ac78b80efe066b30da153877c4494d1984a90"
   },
@@ -151,5 +151,5 @@
     "dependencies": [],
     "expected_scope": "Criminal Code s. 21(1) (CC-21-1). Declared-finding interpretation of the definition before overrides. Test: commits | purposeAids | abets."
   },
-  "envelope_id": "77cba1baebff210b91495e50b72d32578126d58ef3ae8f9e129a77194cf1ce2d"
+  "envelope_id": "43e2eafa95d9a982d53fbd4f374f24b80c98c0c818e062c519e671be77231de0"
 }

@@ -84,7 +84,7 @@
   "freshness_inputs": {
     "source_sha256": "05bb1249229bee6563581eb6bca2c086841d59a59838d9cebe14fddbe773b196",
     "interpretation_sha256": "f1a0d8ec31337beb177d28cde400fabe13a8fdec40e5cd6062c441f38c252ce0",
-    "declaration_fingerprint": "41ae42ebdfb119a730e7fd27a67abe549e606c57c5e9eb7dca5e938732fc3f0f",
+    "declaration_fingerprint": "483eddaa6be035fd03e418f9012e635e8c59d8400af6b280c6c8dd7baff51e8f",
     "toolchain": "leanprover/lean4:v4.23.0",
     "binding_sha256": "8574f85ccb8b25b7f6ca257e55d9ecfdcd514238ade542dda8598791dffca2ab"
   },
@@ -148,5 +148,5 @@
     "dependencies": [],
     "expected_scope": "Criminal Code 732.2(6) (CC-732.2-6). Declared findings for applicationGate before overrides. Test: p1&p2."
   },
-  "envelope_id": "b4efe26b66ba14cf51ea02c2908d59706d9a15f8d4a48f19ab0842b9dd6b1fe5"
+  "envelope_id": "522b6138c4a05c0ce399c2779290c0c9b09ca3945beb6661c1e3bd9f24f5bc63"
 }

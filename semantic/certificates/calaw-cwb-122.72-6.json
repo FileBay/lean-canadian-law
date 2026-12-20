@@ -85,7 +85,7 @@
   "freshness_inputs": {
     "source_sha256": "2bd9f28c48b1ae9444b75bd1adc2129c14129e909f04d615b3e75dd0e4534bd4",
     "interpretation_sha256": "81fb05185ac275610f99c061d64cdb78beac50396c6b1d7786d6ea5f4e81aa7f",
-    "declaration_fingerprint": "41ae42ebdfb119a730e7fd27a67abe549e606c57c5e9eb7dca5e938732fc3f0f",
+    "declaration_fingerprint": "483eddaa6be035fd03e418f9012e635e8c59d8400af6b280c6c8dd7baff51e8f",
     "toolchain": "leanprover/lean4:v4.23.0",
     "binding_sha256": "305e42e80c589d4e83c533f125790ee12f3d872c3293349eaaacfeee9ca187e8"
   },
@@ -163,5 +163,5 @@
     "dependencies": [],
     "expected_scope": "The counterfactual payment finding and the qualifying event determine the notifier and the month before whose end notice is due. December rolls into January of the following year."
   },
-  "envelope_id": "1709c7646ed8a5977bb52e8502f19c5884f80debb5ded75182d6fd642008d86e"
+  "envelope_id": "621abf2ee60a1e03fb76f9ac9b492ebadde9192f3a8bd8256b18ebd7eb65c3c9"
 }

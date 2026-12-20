@@ -84,7 +84,7 @@
   "freshness_inputs": {
     "source_sha256": "8bfd924164451d9cfc42dc3d9973cbb1d702a0b90e4ce1e4b65a12430858a4a6",
     "interpretation_sha256": "5ab443b0403b2516b04f1a9b95d678ac85fec833f83854d68a49f1ba9717b573",
-    "declaration_fingerprint": "41ae42ebdfb119a730e7fd27a67abe549e606c57c5e9eb7dca5e938732fc3f0f",
+    "declaration_fingerprint": "483eddaa6be035fd03e418f9012e635e8c59d8400af6b280c6c8dd7baff51e8f",
     "toolchain": "leanprover/lean4:v4.23.0",
     "binding_sha256": "ce8b056056590a4ab5fd977613ef7e6fc8b5d9b3758c5d8229328081e9c8d33e"
   },
@@ -152,5 +152,5 @@
     "dependencies": [],
     "expected_scope": "Criminal Code 269.1(1) (CC-269.1-1). Declared findings for prohibition before overrides. Test: (official|officialInstigation|officialConsentOrAcquiescence)&inflictsTorture."
   },
-  "envelope_id": "cd9449c8a4ded17cde52a0dce2c657ad7788a88f261334614d4f0f61e47f9ba8"
+  "envelope_id": "a8f67c7dd6076040ccc40ae87f7cc8e19558719f13c03be29e4310e270236154"
 }

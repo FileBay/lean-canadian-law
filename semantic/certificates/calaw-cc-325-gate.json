@@ -84,7 +84,7 @@
   "freshness_inputs": {
     "source_sha256": "4b11acb2f946910df3933eebd6f21b87d259e8c0553f8f646dc8f1a996aa45b1",
     "interpretation_sha256": "5b9b056474fa917c71a9ea6aa41308551c3aa4817c4034a90ca8b243b5ceb42d",
-    "declaration_fingerprint": "41ae42ebdfb119a730e7fd27a67abe549e606c57c5e9eb7dca5e938732fc3f0f",
+    "declaration_fingerprint": "483eddaa6be035fd03e418f9012e635e8c59d8400af6b280c6c8dd7baff51e8f",
     "toolchain": "leanprover/lean4:v4.23.0",
     "binding_sha256": "b02be177a1ced3c02856e3654e952674dd6adb6f78cd3b96e33ab7e80f4189ed"
   },
@@ -148,5 +148,5 @@
     "dependencies": [],
     "expected_scope": "Criminal Code 325 (CC-325). Declared findings for exemption before overrides. Test: p1&p2."
   },
-  "envelope_id": "7a48d8c8e41e14ebfe4dc865ec8652e42c7b1a94bc2114fda92e5475e9e000a4"
+  "envelope_id": "21df5f076f5cbcc68f3d94c40b35571292e9c72cd9f3371956161d1f7198d897"
 }

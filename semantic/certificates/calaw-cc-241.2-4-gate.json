@@ -84,7 +84,7 @@
   "freshness_inputs": {
     "source_sha256": "0bc31f12091ae576726a0fb4bbd301b6dd8823e3a4e1878e767a824c2bfc22e1",
     "interpretation_sha256": "182a8f6515863a06f3e56e8dcc19f6b153ecf463c5f90591115fd296c69c71ca",
-    "declaration_fingerprint": "41ae42ebdfb119a730e7fd27a67abe549e606c57c5e9eb7dca5e938732fc3f0f",
+    "declaration_fingerprint": "483eddaa6be035fd03e418f9012e635e8c59d8400af6b280c6c8dd7baff51e8f",
     "toolchain": "leanprover/lean4:v4.23.0",
     "binding_sha256": "b9ee7bdc261cfe23368a18d3951b5c258a52ebe157da1e811788f65dfdf7ad5f"
   },
@@ -151,5 +151,5 @@
     "dependencies": [],
     "expected_scope": "Criminal Code 241.2(4) (CC-241.2-4). Typed condition before overrides. Test: requesterUnableToSignAndDateRequest&ageYearsAtLeast_18&understandsNatureOfMaidRequest&!knowsOrBelievesBeneficiaryOrMaterialBenefitFromDeath&signsAndDatesInPresenceOnBehalfAndExpressDirection."
   },
-  "envelope_id": "a1e811466d2e4a34f4d75b4dfb82beba959312d3c3de51e47d965f298b22758f"
+  "envelope_id": "ee966623aaa30bc2d303f21d528494eaf95673b2892760ad8aa3d146636a221e"
 }

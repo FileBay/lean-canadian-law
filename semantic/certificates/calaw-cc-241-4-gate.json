@@ -84,7 +84,7 @@
   "freshness_inputs": {
     "source_sha256": "88d9d7c8e6c40621a153bf5cfedea5b3dc7197670ab19e1cf2bfb60272e05d48",
     "interpretation_sha256": "d1875892ebea35900b3037b9d56bae9230e2cbf4046274982fa46e045272be96",
-    "declaration_fingerprint": "41ae42ebdfb119a730e7fd27a67abe549e606c57c5e9eb7dca5e938732fc3f0f",
+    "declaration_fingerprint": "483eddaa6be035fd03e418f9012e635e8c59d8400af6b280c6c8dd7baff51e8f",
     "toolchain": "leanprover/lean4:v4.23.0",
     "binding_sha256": "a3294407cdad016ed75753a464418e88f54610af2b294d884902fe90e847b88f"
   },
@@ -149,5 +149,5 @@
     "dependencies": [],
     "expected_scope": "Criminal Code 241(4) (CC-241-4). Typed condition before overrides. Test: pharmacistDispensesSubstanceToNonPractitioner&dispensedFurtherToPractitionerMaidPrescription&maidProvidedInAccordanceWithS241_2."
   },
-  "envelope_id": "bde310b025333821311d4cca1ce7070700d1ddb6bcf8dceb03c1cdb8aa28fcf0"
+  "envelope_id": "a4515923036c537fb675cb4af09307678941d6bd3557bcf43d956314046bc105"
 }

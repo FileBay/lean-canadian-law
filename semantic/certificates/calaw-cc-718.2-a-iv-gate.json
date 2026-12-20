@@ -84,7 +84,7 @@
   "freshness_inputs": {
     "source_sha256": "a62451615b2f4e620e9e1972a51b394df574ff72061d7b8b87d3e83cb9ab8ee5",
     "interpretation_sha256": "b86956efb08e177c65f253543ff9b24e077d268e318fe38b734c57524c6f8c03",
-    "declaration_fingerprint": "41ae42ebdfb119a730e7fd27a67abe549e606c57c5e9eb7dca5e938732fc3f0f",
+    "declaration_fingerprint": "483eddaa6be035fd03e418f9012e635e8c59d8400af6b280c6c8dd7baff51e8f",
     "toolchain": "leanprover/lean4:v4.23.0",
     "binding_sha256": "64342d6e26d108a5e98c1684dfe7617b323ddc99fe83acc5153669ba1642939f"
   },
@@ -147,5 +147,5 @@
     "dependencies": [],
     "expected_scope": "Criminal Code 718.2(a)(iv) (CC-718.2-A-IV). Declared findings for definition before overrides. Test: evidenceOfOrganizedCrimeNexus."
   },
-  "envelope_id": "d007fac4bacfe4b1e4e0d43998443ca873b4313bc856c18d7427cda97d819291"
+  "envelope_id": "10ecae15bd0ae736da87e575bbe2bdba3b90696bde96a449e65876e8a687f0ab"
 }
