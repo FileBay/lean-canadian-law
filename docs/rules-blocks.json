@@ -13556,20 +13556,55 @@
     },
     {
       "act": "Criminal Code (C-46)",
-      "claimIssue": null,
-      "claimedOn": null,
-      "holder": null,
+      "claimIssue": 1822,
+      "claimedOn": "2026-12-20",
+      "holder": "richardsondx",
       "id": "cc-mail-property",
       "landedOn": null,
-      "notes": "Supplemental Part IX split approved on #976. Parent #976, statement hash stmt-6f9f8b01; first supplemental child #1817.",
+      "notes": "11 rules cover ss. 345 and 356, including distinct offence routes, proof of value and penalties. The English and French modifier scope in s. 356(1)(a.1) is recorded. The s. 322 theft provider is linked; s. 2 steal and indictment remain named gaps. Independent Codex and Gemini 4 Neon readings are recorded in verifications/cc-mail-property/. Export SHA-256 54ec28d041e433f41fe46dc8b7d170060e45f28c84d226f1b256e45ece6ca083. Supplemental split on #976, statement hash stmt-6f9f8b01.",
       "scope": "Part IX, ss. 345, 356; supplemental split approved on #976",
-      "status": "unclaimed",
+      "status": "done",
       "title": "Mail property",
       "updated": "2026-12-20",
-      "verifications": [],
+      "verifications": [
+        {
+          "layer": "cross-family-judge",
+          "who": "Google Gemini 4 Neon",
+          "date": "2026-12-20",
+          "sourceVersion": "Justice Canada C-46 EN/FR PIT 2026-07-18, laws-lois-xml 855cdfc65207a6906c414e09a77d7f93267c5356",
+          "scope": "11 rules, final export 54ec28d041e433f41fe46dc8b7d170060e45f28c84d226f1b256e45ece6ca083",
+          "found": "Full bilingual reading and targeted subsection-reference recheck. The copy/key modifier ambiguity and unencoded definitions are recorded.",
+          "artifact": "verifications/cc-mail-property/gemini-review.md",
+          "artifactSha256": "cafc2d61b62121a12912c06c3d54800de79d377c993ffb628729a8e77c40e656",
+          "notChecked": [
+            "Case law and historical versions outside the pin",
+            "Application to particular facts"
+          ],
+          "statementHash": "stmt-6f9f8b01",
+          "clearsJudgementQueue": true
+        },
+        {
+          "layer": "second-reading",
+          "who": "OpenAI Codex GPT-6 independent bilingual reader",
+          "date": "2026-12-20",
+          "sourceVersion": "Justice Canada C-46 EN/FR PIT 2026-07-18, laws-lois-xml 855cdfc65207a6906c414e09a77d7f93267c5356",
+          "scope": "11 rules, export 54ec28d041e433f41fe46dc8b7d170060e45f28c84d226f1b256e45ece6ca083",
+          "found": "Separate bilingual reading checked the offence routes, timing, penalties and the possible modifier difference in s. 356(1)(a.1).",
+          "artifact": "verifications/cc-mail-property/codex-bilingual-reading.md",
+          "artifactSha256": "78963477a5068f0d2b7fc031b89820e94e609096220cf11e668589b3ec6ad311",
+          "notChecked": [
+            "Case law and historical versions outside the pin"
+          ],
+          "statementHash": "stmt-6f9f8b01"
+        }
+      ],
       "dependsOn": [
-        "cc-foundations-general"
-      ]
+        "cc-foundations-general",
+        "cc-theft-robbery"
+      ],
+      "comparators": "not-applicable",
+      "boundary": "not-applicable",
+      "properties": "not-applicable"
     },
     {
       "act": "Criminal Code (C-46)",
