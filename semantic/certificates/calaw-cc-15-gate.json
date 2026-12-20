@@ -84,7 +84,7 @@
   "freshness_inputs": {
     "source_sha256": "0b1cf78e4459ec009737f4c52fe513ac27eed77bddfbc64910b0fa77bb69a4af",
     "interpretation_sha256": "b8e9229c998ef7d37c34f3a2c701e590857b75b355f8b30f7799d5eec16749ab",
-    "declaration_fingerprint": "302f2cb93224db2358481eaa83d132514d2dcbe24e754b486aa7ab9870499472",
+    "declaration_fingerprint": "483eddaa6be035fd03e418f9012e635e8c59d8400af6b280c6c8dd7baff51e8f",
     "toolchain": "leanprover/lean4:v4.23.0",
     "binding_sha256": "afe3a9466c9a67b94e7012947d0efada9c9213df80751c51f585617ab66ff9c3"
   },
@@ -147,5 +147,5 @@
     "dependencies": [],
     "expected_scope": "Criminal Code s. 15 (CC-15). Typed condition before overrides. Test: actInObedienceToDeFactoSovereignLaws."
   },
-  "envelope_id": "a2018f33f3e7351585ca09eaf708f00701f6415d61b96012bc11a72fe8186c21"
+  "envelope_id": "ccde90ecef31d8ba51bbdce8a3c15ec8327dfd7b81bd96a32448d22160fd7220"
 }

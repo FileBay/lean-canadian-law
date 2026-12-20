@@ -84,7 +84,7 @@
   "freshness_inputs": {
     "source_sha256": "c4840b27910ea673fb631663f73358cc0ada2c91257f657fbbb8676249d75e2a",
     "interpretation_sha256": "335e1f446b035702ecd85f0fa4e764f0c66b1313ff1b00d41292d369445c65eb",
-    "declaration_fingerprint": "302f2cb93224db2358481eaa83d132514d2dcbe24e754b486aa7ab9870499472",
+    "declaration_fingerprint": "483eddaa6be035fd03e418f9012e635e8c59d8400af6b280c6c8dd7baff51e8f",
     "toolchain": "leanprover/lean4:v4.23.0",
     "binding_sha256": "2fc3391959e6f26bcf7a93d261fd21564b3aac1ae50dc1d04284a24373c3231e"
   },
@@ -151,5 +151,5 @@
     "dependencies": [],
     "expected_scope": "Criminal Code s. 43 (CC-43). Typed condition before overrides. Test: forceUsedByWayOfCorrection & forceTowardPupilOrChildUnderCare & forceDoesNotExceedReasonable."
   },
-  "envelope_id": "758ea89b8db89735d4122e537af48d2e8736d8c676c3f642546915838098d428"
+  "envelope_id": "f0b7c3b12b37d32664ec99360be1b82ce6dcb7c20cbd3982e8c434b3be17a6eb"
 }
