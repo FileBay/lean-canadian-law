@@ -4927,7 +4927,24 @@
       "status": "done",
       "title": "Dangerous offenders",
       "updated": "2026-12-20",
-      "verifications": [],
+      "verifications": [
+        {
+          "layer": "cross-family-judge",
+          "who": "Google Gemini 4 Neon",
+          "date": "2026-12-20",
+          "sourceVersion": "Justice Canada laws-lois-xml 855cdfc65207a6906c414e09a77d7f93267c5356, C-46 EN/FR, PIT 2026-07-18",
+          "scope": "75 rules, full bilingual reading and targeted recheck of CC-753.3-2 and CC-753-1-B, corrected export 13a35914213fb9f6bafb1e43165871d28b099b4b0192a6e5718392213aca2bfe",
+          "found": "One suggested quote correction for CC-761-2 was rejected after source adjudication. The pinned subsection says “he”, while subsection (1) says “he or she”. See source-adjudication.md. The targeted reading passed all eight fields of both corrected records. The venue power no longer carries the out-of-province consent condition, and the French prior-conduct annotation is in the statement.",
+          "artifact": "contributions/cc-dangerous-offenders/gemini-full-public.json",
+          "artifactSha256": "45f6c32687d3e50fb6b416d6a9201b8dab2b86c32f79490f08e767d451753fae",
+          "notChecked": [
+            "Case law and historical versions outside the pin",
+            "Application to particular facts"
+          ],
+          "statementHash": "stmt-c1a25fc5",
+          "clearsJudgementQueue": true
+        }
+      ],
       "dependsOn": [
         "pilot-cc",
         "cc-foundations-general",

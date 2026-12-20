@@ -129,7 +129,7 @@ for label, ground in [
     ("ii","Persistent aggression including the offence shows substantial indifference to reasonably foreseeable consequences for others."),
     ("iii","Behaviour associated with the offence is so brutal it compels the conclusion that normal standards of restraint are unlikely to inhibit future behaviour.")]:
     add("753(1)(a)("+label+")","duty",court,finding,[filed,threat,ground],"court offender injury person")
-add("753(1)(b)","duty",court,finding,[filed,
+add("753(1)(b)","duty",court,finding+" The French text refers to prior conduct in sexual matters, including the conduct involved in the offence.",[filed,
     "The court is satisfied the conviction is for a paragraph (b) serious personal injury offence and conduct in any sexual matter, including the offence, shows both failure to control sexual impulses and likely injury, pain or other evil to others through future failure of control."],"court offender injury person")
 add("753(1.1)","duty",court,"Presume the applicable 753(1)(a) or (b) conditions met unless rebutted on a balance of probabilities.",
     ["The court is satisfied that the present primary designated conviction merits imprisonment of two years or more and at least two earlier primary designated convictions each attracted two or more years of imprisonment."],
@@ -202,7 +202,7 @@ add("753.3(1)(a)","penalty","the offender","On indictment the maximum prison ter
 add("753.3(1)(b)","penalty","the offender","The breach is alternatively punishable on summary conviction.",[breach,"Summary route."],"offender supervision")
 venue="The accused is charged under 753.3(1)."
 add("753.3(2)","power","a court with jurisdiction to try the breach","Try and punish in the place of alleged commission or where the accused is found, arrested or in custody.",
-    [venue,"The out-of-province consent restriction applies."],"supervision AG")
+    [venue],"supervision")
 add("753.3(2)","prohibition","the person instituting proceedings","Proceedings in that other place cannot begin without the consent of the Attorney General of that province.",
     [venue,"The place of discovery, arrest or custody lies outside the province of alleged commission."],"AG supervision",
     suffix="-CONSENT",quote="no proceedings in respect of that offence shall be instituted in that place without the consent of the Attorney General of that province.")
