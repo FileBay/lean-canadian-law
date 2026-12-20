@@ -4917,20 +4917,44 @@
     },
     {
       "act": "Criminal Code (C-46)",
-      "claimIssue": null,
-      "claimedOn": null,
-      "holder": null,
+      "claimIssue": 1793,
+      "claimedOn": "2026-12-20",
+      "holder": "richardsondx",
       "id": "cc-dangerous-offenders",
       "landedOn": null,
-      "notes": "Criminal Code phase. Sub-block of the split of cc-procedure-sentencing approved on claim issue #975.",
+      "notes": "75 rules in CaLaw/Rules/CcDangerousOffenders.lean covering 17 live sections of Part XXIV plus three s. 2 definitions. Section 756 is repealed. Maintainer recovery of #1793 after IntoTheDerk’s sizing and initial work. Independent same-family reading in contributions/cc-dangerous-offenders found 67/72 clean. Applied one kind, two actor, one conditions and one override correction. All 75 passed rejudgment. Accounting flags concern supervision wording (six), evidentiary absence (one), and eight uses of court in distinct jurisdictions or institutional titles. External parole supervisor definition in CCRA 99(1). Statement hash: stmt-c1a25fc5, from claim issue 1793.",
       "scope": "Part XXIV, ss. 752 to 761 (dangerous offenders and long-term offenders). Split from cc-procedure-sentencing per Steward's decision on claim issue #975",
-      "status": "unclaimed",
+      "status": "done",
       "title": "Dangerous offenders",
-      "updated": "2026-12-13",
-      "verifications": [],
+      "updated": "2026-12-20",
+      "verifications": [
+        {
+          "layer": "cross-family-judge",
+          "who": "Google Gemini 4 Neon",
+          "date": "2026-12-20",
+          "sourceVersion": "Justice Canada laws-lois-xml 855cdfc65207a6906c414e09a77d7f93267c5356, C-46 EN/FR, PIT 2026-07-18",
+          "scope": "75 rules, full bilingual reading and targeted recheck of CC-753.3-2 and CC-753-1-B, corrected export 13a35914213fb9f6bafb1e43165871d28b099b4b0192a6e5718392213aca2bfe",
+          "found": "One suggested quote correction for CC-761-2 was rejected after source adjudication. The pinned subsection says “he”, while subsection (1) says “he or she”. See source-adjudication.md. The targeted reading passed all eight fields of both corrected records. The venue power no longer carries the out-of-province consent condition, and the French prior-conduct annotation is in the statement.",
+          "artifact": "contributions/cc-dangerous-offenders/gemini-full-public.json",
+          "artifactSha256": "45f6c32687d3e50fb6b416d6a9201b8dab2b86c32f79490f08e767d451753fae",
+          "notChecked": [
+            "Case law and historical versions outside the pin",
+            "Application to particular facts"
+          ],
+          "statementHash": "stmt-c1a25fc5",
+          "clearsJudgementQueue": true
+        }
+      ],
       "dependsOn": [
-        "pilot-cc"
-      ]
+        "pilot-cc",
+        "cc-foundations-general",
+        "cc-appeals-supreme-court",
+        "cc-jury-qualifications-empanelling",
+        "cc-jury-prior-convictions-jurisdiction"
+      ],
+      "comparators": "not-applicable",
+      "boundary": "not-applicable",
+      "properties": "not-applicable"
     },
     {
       "act": "Criminal Code (C-46)",
