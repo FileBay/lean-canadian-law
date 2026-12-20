@@ -84,7 +84,7 @@
   "freshness_inputs": {
     "source_sha256": "2b583e455fded5435e20e72784683015f8dcfff5aebc17d83d20be7ae3dda5f4",
     "interpretation_sha256": "d9049e612b77dffef7cdab6b46db1baecc3dbd2233a5ec7de4f27600ab73b93d",
-    "declaration_fingerprint": "59f03b995935cb624b1d86669502e68f8886f235a71ce4e063a203554e2d6b01",
+    "declaration_fingerprint": "84946d5e94151407d38dd305ac2808b99a22ab980eba3b9eeaef59b21502794b",
     "toolchain": "leanprover/lean4:v4.23.0",
     "binding_sha256": "16a2e55b7a41a62a188c55c9ffbfb0ebf69f3a513f205538c9c1b99c0e01ced0"
   },
@@ -151,5 +151,5 @@
     "dependencies": [],
     "expected_scope": "Criminal Code 346(1.2) (CC-346-1_2). Declared findings for definition before overrides. Test: repeatExtortionInquiry&listedPriorOffence&withinApplicableWindow."
   },
-  "envelope_id": "d0aa0e70da611d0f573ca127adede5b939ff4ab82aa715630909157cac4dbb2f"
+  "envelope_id": "9849d90b44fefa0e5869dfaaac38d902524c6bbb8ce2876b0bddcd3156be6660"
 }
