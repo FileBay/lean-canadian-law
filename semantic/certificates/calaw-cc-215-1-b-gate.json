@@ -84,7 +84,7 @@
   "freshness_inputs": {
     "source_sha256": "638cf31425c1d349513620baa8492b3a25d527c9f0d293885cd02ed956c3d1e1",
     "interpretation_sha256": "e9296fcaf70b94053294efb3a13362eab695b420946811c37bd0bc490219b377",
-    "declaration_fingerprint": "9f9805763778da1678b1f5268738146a4bc1078f239bef2b5ddada2e98d02b7e",
+    "declaration_fingerprint": "483eddaa6be035fd03e418f9012e635e8c59d8400af6b280c6c8dd7baff51e8f",
     "toolchain": "leanprover/lean4:v4.23.0",
     "binding_sha256": "7ed431d3d54deedbeb5c84707c431b426e7ee1e812294d3bb3191130f6edeb35"
   },
@@ -148,5 +148,5 @@
     "dependencies": [],
     "expected_scope": "Criminal Code 215(1)(b) (CC-215-1-b). Declared findings for duty before overrides. Test: (spouse|commonLawPartner)."
   },
-  "envelope_id": "f16663a91d175ec4af2fb544dee9096e417eec920c9c3b784ddb75967fadb6cd"
+  "envelope_id": "975eafeb1db443420b674eeb4c569904dd06407cc442e769203dd3d35404b8f1"
 }

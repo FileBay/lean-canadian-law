@@ -84,7 +84,7 @@
   "freshness_inputs": {
     "source_sha256": "514b4fc14044178556cc766eabb0332203a2b27e01e5ca30e9806c39ec40d5d9",
     "interpretation_sha256": "9fe026a14be8f82eb3d4285d4c19816031f137a5976dda2e225d29192b797f55",
-    "declaration_fingerprint": "9f9805763778da1678b1f5268738146a4bc1078f239bef2b5ddada2e98d02b7e",
+    "declaration_fingerprint": "483eddaa6be035fd03e418f9012e635e8c59d8400af6b280c6c8dd7baff51e8f",
     "toolchain": "leanprover/lean4:v4.23.0",
     "binding_sha256": "5bcca9d1467f2660c5f64bfbeea48c64240cac69c7af04ee2fe7af7c6e42bea5"
   },
@@ -148,5 +148,5 @@
     "dependencies": [],
     "expected_scope": "Old Age Security Act s. 2.1(1) (OASP-2.1-1). Typed condition before overrides. Test: fullPensionCalculatedUnderSection7 & fullAmountExcludesS7_1DeferralIncrease."
   },
-  "envelope_id": "c73bcba051caf86269b32cf51ee0b1b70254b4fc08b652c7b19749a64c76af6a"
+  "envelope_id": "0fb71c220568ea83f6b81bff77919b5482e628acb939fac6a8406924b2beeed0"
 }

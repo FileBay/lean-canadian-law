@@ -84,7 +84,7 @@
   "freshness_inputs": {
     "source_sha256": "0cf4b5e67cfea9132464682a823c876d5b3bbf1def154f210f3a43aeb60009d7",
     "interpretation_sha256": "40593403353d4a6e21e75f80cba8896d7be96f6c43e0d4318483f4a6017c55b9",
-    "declaration_fingerprint": "9f9805763778da1678b1f5268738146a4bc1078f239bef2b5ddada2e98d02b7e",
+    "declaration_fingerprint": "483eddaa6be035fd03e418f9012e635e8c59d8400af6b280c6c8dd7baff51e8f",
     "toolchain": "leanprover/lean4:v4.23.0",
     "binding_sha256": "fcb3719b5a1ee2818ee8cd20cff50ad398cda8a7e269d92a498511bde0d4ce75"
   },
@@ -147,5 +147,5 @@
     "dependencies": [],
     "expected_scope": "Criminal Code 440(b) (CC-440-b). Declared findings for penalty before overrides. Test: p1."
   },
-  "envelope_id": "eee81765569ef35adb1f92453b21e5158dc2054df1e805cbd990ed51c2f940ba"
+  "envelope_id": "e3341ed4768bbbb0884d7235c87e0b311eadc627892350c6ac6ef315800b8420"
 }

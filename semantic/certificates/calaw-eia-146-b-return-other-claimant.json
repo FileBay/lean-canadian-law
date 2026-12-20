@@ -84,7 +84,7 @@
   "freshness_inputs": {
     "source_sha256": "2356d00e918f6c0fde0b67ff89490f7821636fbad389ea654a28d708c9bdd41a",
     "interpretation_sha256": "c3acf0cb569d134d392ddacfd8fc5011e56b9b00733f9ed2aec54c6e0868eb10",
-    "declaration_fingerprint": "9f9805763778da1678b1f5268738146a4bc1078f239bef2b5ddada2e98d02b7e",
+    "declaration_fingerprint": "483eddaa6be035fd03e418f9012e635e8c59d8400af6b280c6c8dd7baff51e8f",
     "toolchain": "leanprover/lean4:v4.23.0",
     "binding_sha256": "eaad6423aa44f8d141da34312568f6a22afaa071f63e68d9f2fa9a0e0b389f93"
   },
@@ -150,5 +150,5 @@
     "dependencies": [],
     "expected_scope": "Section 146(b) on declared findings: a repayment is required, paragraph (a) does not apply, and a guardian or other legal representative files only where the claimant is unable to. The filing-due date is not computed."
   },
-  "envelope_id": "a4551e5deebfcf0ebb9b8a8d4f56b8d1b86dbcf6464eb3e871fd094063fb4241"
+  "envelope_id": "e34d77c96a80127b06fd5260737a4b373832668ad01974aa0de07381e9fa6b07"
 }
