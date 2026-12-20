@@ -85,7 +85,7 @@
   "freshness_inputs": {
     "source_sha256": "6fababcd7e50a1e1280ddd6bdb5ce1493d07b8f41a128fcdbf13027b9f27c250",
     "interpretation_sha256": "ca38e8fb171145350533c1c547ff5b2d575d50b55775e3b117913382c92ae128",
-    "declaration_fingerprint": "302f2cb93224db2358481eaa83d132514d2dcbe24e754b486aa7ab9870499472",
+    "declaration_fingerprint": "483eddaa6be035fd03e418f9012e635e8c59d8400af6b280c6c8dd7baff51e8f",
     "toolchain": "leanprover/lean4:v4.23.0",
     "binding_sha256": "b8334544fb0e3696cb8d675242de35b9f74afaf2b14b0e421a90095b3c7280ce"
   },
@@ -156,5 +156,5 @@
     "dependencies": [],
     "expected_scope": "The return must be required or would be required if Part I tax were payable, and must fall outside all four listed excluded return categories."
   },
-  "envelope_id": "66f0f17244896ed84430a12ad5c319b8ee9ef95fdf433e8f6b90254f80b96f39"
+  "envelope_id": "53dcb1d3eb48e63fe72d3c9c02328138f755608032b201eb37c8c77bb42f3d00"
 }
