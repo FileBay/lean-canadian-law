@@ -142,6 +142,7 @@ import CaLaw.Rules.TheftRobbery
 import CaLaw.Rules.FalsePretences
 import CaLaw.Rules.ForgeryDocuments
 import CaLaw.Rules.CcFraudSentencingOrders
+import CaLaw.Rules.CcIdentityPersonation
 import CaLaw.Rules.HateConversionTherapy
 import CaLaw.Rules.CcMischiefGeneral
 import CaLaw.Rules.CcPartXiProtectedPremisesRecording
@@ -209,6 +210,7 @@ import CaLaw.Rules.CcSummaryRecognizanceAdministration
 import CaLaw.Rules.CcSummaryPeaceBondGeneral
 import CaLaw.Rules.CcSummaryPeaceBondPersonalInjury
 import CaLaw.Rules.CcSummaryPeaceBondForcedMarriage
+import CaLaw.Rules.CcSummaryPeaceBondTerrorism
 import CaLaw.Rules.CcSummaryAppealTranscript
 import CaLaw.Rules.CcSummaryAppealLawFees
 import CaLaw.Rules.CcAppealsCommissionEstablishment
@@ -255,7 +257,7 @@ import CaLaw.Rules.CcConditionalSentenceConditions
 import CaLaw.Rules.PreliminaryInquiryJurisdiction
 import CaLaw.Rules.CcTrialJurisdiction
 import CaLaw.Rules.CcPreliminaryInquiryConclusion
-
+import CaLaw.Rules.CcPublicMilitaryStores
 import CaLaw.Rules.CcSecuritiesMarketTradeSecrets
 import CaLaw.Rules.CcRemediationAgreementsA
 
