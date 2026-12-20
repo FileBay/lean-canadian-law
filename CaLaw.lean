@@ -144,6 +144,7 @@ import CaLaw.Rules.ForgeryDocuments
 import CaLaw.Rules.CcFraudSentencingOrders
 import CaLaw.Rules.CcIdentityPersonation
 import CaLaw.Rules.CcTrademarksWreck
+import CaLaw.Rules.CcContractIntimidation
 import CaLaw.Rules.HateConversionTherapy
 import CaLaw.Rules.CcMischiefGeneral
 import CaLaw.Rules.CcPartXiProtectedPremisesRecording
@@ -258,6 +259,7 @@ import CaLaw.Rules.ParoleIneligibilityReviewHearing
 import CaLaw.Rules.CcConditionalSentenceConditions
 import CaLaw.Rules.PreliminaryInquiryJurisdiction
 import CaLaw.Rules.CcTrialJurisdiction
+import CaLaw.Rules.CcTrialElectionReElection
 import CaLaw.Rules.CcPreliminaryInquiryConclusion
 import CaLaw.Rules.CcPublicMilitaryStores
 import CaLaw.Rules.CcSecuritiesMarketTradeSecrets
