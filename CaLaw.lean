@@ -259,6 +259,7 @@ import CaLaw.Rules.ParoleIneligibilityReviewHearing
 import CaLaw.Rules.CcConditionalSentenceConditions
 import CaLaw.Rules.PreliminaryInquiryJurisdiction
 import CaLaw.Rules.CcTrialJurisdiction
+import CaLaw.Rules.CcTrialElectionReElection
 import CaLaw.Rules.CcPreliminaryInquiryConclusion
 import CaLaw.Rules.CcPublicMilitaryStores
 import CaLaw.Rules.CcSecuritiesMarketTradeSecrets
