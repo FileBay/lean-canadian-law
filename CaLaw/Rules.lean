@@ -10728,6 +10728,115 @@ def IntimatePartnerBondCase.recognizanceMaximumMonths (c : IntimatePartnerBondCa
 def IntimatePartnerBondCase.committalMaximumMonths (c : IntimatePartnerBondCase) : Option Nat :=
   if IntimatePartnerBondCond.committal.eval c then some 12 else none
 
+inductive GeneralPeaceBondSection where
+  | general | intimidationOrOrganizedCrime
+  deriving DecidableEq, BEq, Repr, Inhabited
+
+inductive GeneralPeaceBondOffence where
+  | intimidation | criminalOrganization
+  deriving DecidableEq, BEq, Repr, Inhabited
+
+inductive GeneralPeaceBondVariationApplicant where
+  | informant | defendant | attorneyGeneralUnder81001
+  deriving DecidableEq, BEq, Repr, Inhabited
+
+/-- Established facts for one proceeding, its defendant and its recognizance. -/
+structure GeneralPeaceBondCase where
+  provisionRoute : GeneralPeaceBondSection
+  reasonableFearOfSpecifiedInjuryOrPropertyDamage : Bool := false
+  reasonableFearOfSection1621Offence : Bool := false
+  reasonablyFearedOffenceUnder81001 : Option GeneralPeaceBondOffence := none
+  attorneyGeneralUnder81001Consents : Bool := false
+  informationReceived : Bool := false
+  partiesAppearedAtHearing : Bool := false
+  adjudicatorSatisfiedOfReasonableGrounds : Bool := false
+  priorConvictionUnder81001Found : Option GeneralPeaceBondOffence := none
+  recognizanceOrdered : Bool := false
+  failedOrRefusedToEnter : Bool := false
+  codeCommittalRouteApplies : Bool := false
+  settingRecognizanceConditions : Bool := false
+  proposedConditionReasonable : Bool := false
+  desirableForGoodConduct : Bool := false
+  desirableToPreventOffenceUnder81001 : Bool := false
+  abstentionConditionApplies : Bool := false
+  authorizedDemanderHasReasonableGroundsOfBreach : Bool := false
+  /-- The authorized person specifies the intervals and serves the prescribed notice. -/
+  lawfulForm51IntervalNoticeServed : Bool := false
+  attorneyGeneralUnder81001RequestsMonitoring : Bool := false
+  framingRecognizanceOrder : Bool := false
+  possessionProhibitionDesirableForSafety : Bool := false
+  /-- Unknown, added, or affirmatively omitted from the recognizance. -/
+  possessionProhibitionDisposition : Option Bool := none
+  consideringLocationConditionUnder810 : Bool := false
+  consideringContactConditionUnder810 : Bool := false
+  warrantForNonEntryOfSubsection810_3Recognizance : Bool := false
+  applicantToVaryFixedCondition : Option GeneralPeaceBondVariationApplicant := none
+  recognizanceMade : Bool := false
+  deriving Repr
+
+inductive GeneralPeaceBondCond where
+  | layInformation | injuryOrDamageFear | section1621Fear | receiveInformation
+  | recognizance | extendedRecognizance | committal | optionalCondition
+  | sampleOnDemand | sampleAtIntervals | electronicMonitoring
+  | considerPossessionProhibition | addPossessionProhibition | specifySurrender
+  | recordReasonsForOmission | considerProtectiveConditions | locationCondition | contactCondition
+  | form23Warrant | varyCondition | proceeding | appliesToRecognizance
+  deriving DecidableEq, BEq, Repr, Inhabited
+
+def GeneralPeaceBondCase.recognizanceGate (c : GeneralPeaceBondCase) : Bool :=
+  c.partiesAppearedAtHearing && c.adjudicatorSatisfiedOfReasonableGrounds
+
+def GeneralPeaceBondCase.optionalConditionGate (c : GeneralPeaceBondCase) : Bool :=
+  c.settingRecognizanceConditions && c.proposedConditionReasonable &&
+    match c.provisionRoute with
+    | .general => c.desirableForGoodConduct
+    | .intimidationOrOrganizedCrime => c.desirableToPreventOffenceUnder81001
+
+def GeneralPeaceBondCond.eval
+    (c : GeneralPeaceBondCase) (provisionRoute : GeneralPeaceBondSection) (cond : GeneralPeaceBondCond) : Bool :=
+  c.provisionRoute == provisionRoute &&
+    match cond with
+    | .layInformation =>
+      match provisionRoute with
+      | .general => c.reasonableFearOfSpecifiedInjuryOrPropertyDamage || c.reasonableFearOfSection1621Offence
+      | .intimidationOrOrganizedCrime =>
+        c.reasonablyFearedOffenceUnder81001.isSome && c.attorneyGeneralUnder81001Consents
+    | .injuryOrDamageFear => c.reasonableFearOfSpecifiedInjuryOrPropertyDamage
+    | .section1621Fear => c.reasonableFearOfSection1621Offence
+    | .receiveInformation => c.informationReceived
+    | .recognizance => c.recognizanceGate
+    | .extendedRecognizance => c.recognizanceGate && c.priorConvictionUnder81001Found.isSome
+    | .committal => c.recognizanceOrdered && c.failedOrRefusedToEnter && c.codeCommittalRouteApplies
+    | .optionalCondition => c.optionalConditionGate
+    -- These two gates cover operating the sample conditions.
+    | .sampleOnDemand => c.optionalConditionGate && c.abstentionConditionApplies &&
+        c.authorizedDemanderHasReasonableGroundsOfBreach
+    | .sampleAtIntervals => c.optionalConditionGate && c.abstentionConditionApplies && c.lawfulForm51IntervalNoticeServed
+    | .electronicMonitoring => c.optionalConditionGate && c.attorneyGeneralUnder81001RequestsMonitoring
+    | .considerPossessionProhibition => c.framingRecognizanceOrder
+    | .addPossessionProhibition => c.framingRecognizanceOrder && c.possessionProhibitionDesirableForSafety
+    | .specifySurrender => c.possessionProhibitionDisposition == some true
+    | .recordReasonsForOmission => c.recognizanceMade && c.possessionProhibitionDisposition == some false
+    | .considerProtectiveConditions => c.framingRecognizanceOrder
+    | .locationCondition => c.consideringLocationConditionUnder810
+    | .contactCondition => c.consideringContactConditionUnder810
+    | .form23Warrant => c.warrantForNonEntryOfSubsection810_3Recognizance
+    | .varyCondition =>
+      match c.applicantToVaryFixedCondition with
+      | some .informant | some .defendant => true
+      | some .attorneyGeneralUnder81001 => provisionRoute == .intimidationOrOrganizedCrime
+      | none => false
+    | .proceeding => true
+    | .appliesToRecognizance => c.recognizanceMade
+
+def GeneralPeaceBondCase.recognizanceMaximumMonths (c : GeneralPeaceBondCase) : Option Nat :=
+  if GeneralPeaceBondCond.eval c .intimidationOrOrganizedCrime .extendedRecognizance then some 24
+  else if c.recognizanceGate then some 12
+  else none
+
+def GeneralPeaceBondCase.committalMaximumMonths (c : GeneralPeaceBondCase) : Option Nat :=
+  if GeneralPeaceBondCond.eval c c.provisionRoute .committal then some 12 else none
+
 structure Rule where
   id : String
   provision : String
@@ -10809,6 +10918,7 @@ structure Rule where
   summaryAppealInitiationCond : Option SummaryAppealInitiationCond := none
   forcedMarriageBondCond : Option ForcedMarriageBondCond := none
   intimatePartnerBondCond : Option IntimatePartnerBondCond := none
+  generalPeaceBondCond : Option (GeneralPeaceBondSection × GeneralPeaceBondCond) := none
   commissionEvidenceCond : Option CommissionEvidenceCond := none
   ccBhtCond : Option CcBhtCond := none
   /-- Alternative sets of jointly required facts for Division IV applicability. -/
