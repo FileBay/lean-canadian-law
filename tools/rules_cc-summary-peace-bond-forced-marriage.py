@@ -369,6 +369,101 @@ def check():
             raise ValueError(f"Unresolved definition link for {item['id']}")
 
 
+LIFTED = {
+    "CC-810.02-1-REMOVAL": ".layInformation .removalFromCanada",
+    "CC-810.02-1-FORCED": ".layInformation .forcedMarriage",
+    "CC-810.02-1-UNDER16": ".layInformation .marriageUnderSixteen",
+    "CC-810.02-2": ".causeAppearance",
+    "CC-810.02-3": ".recognizance",
+    "CC-810.02-4": ".extendedRecognizance",
+    "CC-810.02-5": ".committal",
+    "CC-810.02-6": ".optionalCondition",
+    "CC-810.02-6-a": ".optionalCondition",
+    "CC-810.02-6-b": ".optionalCondition",
+    "CC-810.02-6-c": ".travelDocumentDeposit",
+    "CC-810.02-6-d-CONTACT": ".optionalCondition",
+    "CC-810.02-6-d-PLACE": ".optionalCondition",
+    "CC-810.02-6-e": ".optionalCondition",
+    "CC-810.02-6-f": ".optionalCondition",
+    "CC-810.02-6-g": ".optionalCondition",
+    "CC-810.02-7-CONSIDER": ".considerPossessionProhibition",
+    "CC-810.02-7-ADD": ".addPossessionProhibition",
+    "CC-810.02-8-THINGS": ".specifySurrender",
+    "CC-810.02-8-DOCUMENTS": ".specifySurrender",
+    "CC-810.02-9": ".varyCondition",
+}
+
+HEARING = "partiesAppearedForHearing := true, hearingJudgeSatisfiedOfReasonableGrounds := true"
+SETTING = "settingRecognizanceConditions := true"
+OPTIONAL = f"{SETTING}, proposedConditionReasonable := true, desirableForGoodConduct := true"
+REFUSAL = "recognizanceOrdered := true, recognizanceEntry := some .refusedToEnter"
+CODE_COMMITTAL = f"{REFUSAL}, youngPersonSanctionsRouteDoesNotGovern := true"
+
+WITNESSES = {
+    "layInformation .removalFromCanada": ("reasonablyFearedOffences := [.removalFromCanada]", "reasonablyFearedOffences := [.forcedMarriage]"),
+    "layInformation .forcedMarriage": ("reasonablyFearedOffences := [.forcedMarriage]", "reasonablyFearedOffences := [.marriageUnderSixteen]"),
+    "layInformation .marriageUnderSixteen": ("reasonablyFearedOffences := [.marriageUnderSixteen]", "reasonablyFearedOffences := [.removalFromCanada]"),
+    "causeAppearance": ("informationUnder81002Received := true", ""),
+    "recognizance": (HEARING, "partiesAppearedForHearing := true"),
+    "extendedRecognizance": (f"{HEARING}, priorConvictionFound := some .forcedMarriage", HEARING),
+    "committal": (CODE_COMMITTAL, REFUSAL),
+    "optionalCondition": (OPTIONAL, f"{SETTING}, desirableForGoodConduct := true"),
+    "travelDocumentDeposit": (f"{OPTIONAL}, travelDocumentInPossessionOrControl := true", OPTIONAL),
+    "considerPossessionProhibition": (SETTING, "prohibitionDesirableForSafety := true"),
+    "addPossessionProhibition": (f"{SETTING}, prohibitionDesirableForSafety := true", SETTING),
+    "specifySurrender": ("possessionProhibitionAddedUnder81002 := true", f"{SETTING}, prohibitionDesirableForSafety := true"),
+    "varyCondition": ("applicationToVaryFixedCondition := true, variationApplicant := some .informant",
+                      "applicationToVaryFixedCondition := true, variationApplicant := some .other"),
+}
+
+
+def lift_witnesses():
+    lines = ["", "theorem all_conditional_rules_lifted :",
+             "    rules.all (fun r => r.forcedMarriageBondCond.isSome == !r.conditions.isEmpty) = true := by decide"]
+    for gate, (positive, negative) in WITNESSES.items():
+        name = gate.replace(" .", "_")
+        for suffix, facts, expected in (("applies", positive, "true"), ("blocked", negative, "false")):
+            lines.extend([
+                "",
+                f"theorem lift_{name}_{suffix} :",
+                f"    ForcedMarriageBondCond.eval {{ {facts} }} (.{gate}) = {expected} := by decide",
+            ])
+    lines.extend([
+        "",
+        "theorem lift_recognizance_duration_ceiling :",
+        f"    ForcedMarriageBondCase.recognizanceMaximumMonths {{ {HEARING} }} = some 12 ∧",
+        "    ForcedMarriageBondCase.recognizanceMaximumMonths",
+        f"      {{ {HEARING},",
+        "        priorConvictionFound := some .marriageUnderSixteen } = some 24 ∧",
+        "    ForcedMarriageBondCase.recognizanceMaximumMonths",
+        "      { priorConvictionFound := some .forcedMarriage } = none := by decide",
+        "",
+        "theorem lift_committal_duration_ceiling :",
+        f"    ForcedMarriageBondCase.committalMaximumMonths {{ {CODE_COMMITTAL} }} = some 12 ∧",
+        f"    ForcedMarriageBondCase.committalMaximumMonths {{ {REFUSAL} }} = none ∧",
+        "    ForcedMarriageBondCase.committalMaximumMonths",
+        "      { recognizanceOrdered := true,",
+        "        recognizanceEntry := some .entered, youngPersonSanctionsRouteDoesNotGovern := true } = none := by decide",
+        "",
+        "theorem lift_alternative_committal_and_variation :",
+        "    ForcedMarriageBondCond.committal.eval",
+        "      { recognizanceOrdered := true,",
+        "        recognizanceEntry := some .failedToEnter, youngPersonSanctionsRouteDoesNotGovern := true } = true ∧",
+        "    ForcedMarriageBondCond.varyCondition.eval",
+        "      { applicationToVaryFixedCondition := true, variationApplicant := some .defendant } = true := by decide",
+        "",
+        "theorem lift_common_travel_document_scope :",
+        "    ForcedMarriageBondCase.travelDocumentInCommonScope",
+        f"      {{ {OPTIONAL},",
+        "        travelDocumentInPossessionOrControl := true,",
+        "        travelDocumentNamesDefendantOrPersonSpecifiedInRecognizance := true } = true ∧",
+        "    ForcedMarriageBondCase.travelDocumentInCommonScope",
+        f"      {{ {OPTIONAL},",
+        "        travelDocumentInPossessionOrControl := true } = false := by decide",
+    ])
+    return lines
+
+
 def render():
     lines = [
         f"-- Generated by tools/rules_{BLOCK}.py. Do not edit by hand.",
@@ -393,6 +488,8 @@ def render():
             f"    statement := {lean_str(item['statement'])},",
             f"    conditions := {lean_strings(item['conditions'])},",
         ])
+        if gate := item.get("forcedMarriageBondCond"):
+            lines.append(f"    forcedMarriageBondCond := some ({gate}),")
         edges = [
             f"{{ kind := .{edge['kind']}, target := {lean_str(edge['target'])}, "
             f"targetEncoded := {str(edge['targetEncoded']).lower()}, words := {lean_str(edge['words'])}, "
@@ -438,6 +535,7 @@ def render():
             f"theorem golden_{label} : {lean_str(condition)} ∈ {lean_id(rid)}.conditions := by decide"
         )
 
+    lines.extend(lift_witnesses())
     lines.extend([
         "",
         f"end CaLaw.Rules.{MODULE}",
@@ -448,6 +546,10 @@ def render():
 
 def main():
     check()
+    if set(LIFTED) != {r["id"] for r in DATA if r["conditions"]}:
+        raise ValueError("Typed applicability coverage does not match the conditional rules")
+    for r in DATA:
+        r["forcedMarriageBondCond"] = LIFTED[r["id"]]
     render()
     EXPORT.write_text(json.dumps(DATA, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
     edges = [override for item in DATA for override in item["overrides"]]

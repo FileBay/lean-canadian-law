@@ -17,7 +17,8 @@
       "CC-2-PROVINCIAL-COURT-JUDGE"
     ],
     "amounts": [],
-    "formula": null
+    "formula": null,
+    "forcedMarriageBondCond": ".layInformation .removalFromCanada"
   },
   {
     "id": "CC-810.02-1-FORCED",
@@ -37,7 +38,8 @@
       "CC-2-PROVINCIAL-COURT-JUDGE"
     ],
     "amounts": [],
-    "formula": null
+    "formula": null,
+    "forcedMarriageBondCond": ".layInformation .forcedMarriage"
   },
   {
     "id": "CC-810.02-1-UNDER16",
@@ -57,7 +59,8 @@
       "CC-2-PROVINCIAL-COURT-JUDGE"
     ],
     "amounts": [],
-    "formula": null
+    "formula": null,
+    "forcedMarriageBondCond": ".layInformation .marriageUnderSixteen"
   },
   {
     "id": "CC-810.02-2",
@@ -76,7 +79,8 @@
       "CC-2-PROVINCIAL-COURT-JUDGE"
     ],
     "amounts": [],
-    "formula": null
+    "formula": null,
+    "forcedMarriageBondCond": ".causeAppearance"
   },
   {
     "id": "CC-810.02-3",
@@ -103,7 +107,8 @@
         1
       ]
     ],
-    "formula": null
+    "formula": null,
+    "forcedMarriageBondCond": ".recognizance"
   },
   {
     "id": "CC-810.02-4",
@@ -139,7 +144,8 @@
         1
       ]
     ],
-    "formula": null
+    "formula": null,
+    "forcedMarriageBondCond": ".extendedRecognizance"
   },
   {
     "id": "CC-810.02-5",
@@ -166,7 +172,8 @@
         1
       ]
     ],
-    "formula": null
+    "formula": null,
+    "forcedMarriageBondCond": ".committal"
   },
   {
     "id": "CC-810.02-6",
@@ -186,7 +193,8 @@
       "CC-785-ORDER"
     ],
     "amounts": [],
-    "formula": null
+    "formula": null,
+    "forcedMarriageBondCond": ".optionalCondition"
   },
   {
     "id": "CC-810.02-6-a",
@@ -207,7 +215,8 @@
       "CC-2-PERSON"
     ],
     "amounts": [],
-    "formula": null
+    "formula": null,
+    "forcedMarriageBondCond": ".optionalCondition"
   },
   {
     "id": "CC-810.02-6-b",
@@ -228,7 +237,8 @@
       "CC-2-PERSON"
     ],
     "amounts": [],
-    "formula": null
+    "formula": null,
+    "forcedMarriageBondCond": ".optionalCondition"
   },
   {
     "id": "CC-810.02-6-c",
@@ -250,7 +260,8 @@
       "CC-2-PERSON"
     ],
     "amounts": [],
-    "formula": null
+    "formula": null,
+    "forcedMarriageBondCond": ".travelDocumentDeposit"
   },
   {
     "id": "CC-810.02-6-d-CONTACT",
@@ -279,7 +290,8 @@
       "CC-2-PERSON"
     ],
     "amounts": [],
-    "formula": null
+    "formula": null,
+    "forcedMarriageBondCond": ".optionalCondition"
   },
   {
     "id": "CC-810.02-6-d-PLACE",
@@ -307,7 +319,8 @@
       "CC-785-ORDER"
     ],
     "amounts": [],
-    "formula": null
+    "formula": null,
+    "forcedMarriageBondCond": ".optionalCondition"
   },
   {
     "id": "CC-810.02-6-e",
@@ -327,7 +340,8 @@
       "CC-785-ORDER"
     ],
     "amounts": [],
-    "formula": null
+    "formula": null,
+    "forcedMarriageBondCond": ".optionalCondition"
   },
   {
     "id": "CC-810.02-6-f",
@@ -355,7 +369,8 @@
       "CC-785-ORDER"
     ],
     "amounts": [],
-    "formula": null
+    "formula": null,
+    "forcedMarriageBondCond": ".optionalCondition"
   },
   {
     "id": "CC-810.02-6-g",
@@ -375,7 +390,8 @@
       "CC-785-ORDER"
     ],
     "amounts": [],
-    "formula": null
+    "formula": null,
+    "forcedMarriageBondCond": ".optionalCondition"
   },
   {
     "id": "CC-810.02-7-CONSIDER",
@@ -395,7 +411,8 @@
       "CC-2-PERSON"
     ],
     "amounts": [],
-    "formula": null
+    "formula": null,
+    "forcedMarriageBondCond": ".considerPossessionProhibition"
   },
   {
     "id": "CC-810.02-7-ADD",
@@ -415,7 +432,8 @@
       "CC-785-ORDER"
     ],
     "amounts": [],
-    "formula": null
+    "formula": null,
+    "forcedMarriageBondCond": ".addPossessionProhibition"
   },
   {
     "id": "CC-810.02-8-THINGS",
@@ -434,7 +452,8 @@
       "CC-785-ORDER"
     ],
     "amounts": [],
-    "formula": null
+    "formula": null,
+    "forcedMarriageBondCond": ".specifySurrender"
   },
   {
     "id": "CC-810.02-8-DOCUMENTS",
@@ -453,7 +472,8 @@
       "CC-785-ORDER"
     ],
     "amounts": [],
-    "formula": null
+    "formula": null,
+    "forcedMarriageBondCond": ".specifySurrender"
   },
   {
     "id": "CC-810.02-9",
@@ -473,6 +493,7 @@
       "CC-785-ORDER"
     ],
     "amounts": [],
-    "formula": null
+    "formula": null,
+    "forcedMarriageBondCond": ".varyCondition"
   }
 ]
