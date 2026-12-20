@@ -84,7 +84,7 @@
   "freshness_inputs": {
     "source_sha256": "d7538ea2e28321a3bf78d7d15d45d64aeb742054259b981e21bd10e38ace8837",
     "interpretation_sha256": "d5391756bcc731721db0123d79bc85a7d9195731d1fc574f952796a4ae2d2e70",
-    "declaration_fingerprint": "8fbcff19b26f5539e4845857c13af195129d0ab8142d8ab6d6cc099b98b38f2f",
+    "declaration_fingerprint": "9f9805763778da1678b1f5268738146a4bc1078f239bef2b5ddada2e98d02b7e",
     "toolchain": "leanprover/lean4:v4.23.0",
     "binding_sha256": "c38d81f797d2aca3c7a97a0e50b510af0ab8285456936152ce226722884f0167"
   },
@@ -148,5 +148,5 @@
     "dependencies": [],
     "expected_scope": "Criminal Code 268.1(2) (CC-268.1-2). Declared findings for definition before overrides. Test: coveredMethod&reproductiveCapacityAffected."
   },
-  "envelope_id": "1a609825eb2732153cd2cf9238cb49132eccc7bfe3578ef3b815cbddf04eec2f"
+  "envelope_id": "e3d02a6536f77a61f7b752a7e83fa105d0166b3264553709197a0d383ba62608"
 }
