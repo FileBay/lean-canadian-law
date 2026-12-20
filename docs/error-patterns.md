@@ -654,7 +654,6 @@ that includes that time” retain the same temporal anchor throughout the
 calculation.
 
 ### 38. A numeric eligibility threshold omitted from a typed rule's amounts
-
 A typed rule preserves the calculation operator but omits a numeric
 threshold that limits when the calculation applies, so the recorded rule
 can be applied without the statutory eligibility floor. Instance: Income
@@ -1830,6 +1829,20 @@ definition-level granularity; the second reading must verify every
 `"without ..."` / `"compte non tenu de ..."` counterfactual in prose
 `statement` and `conditions` against both official English and French
 texts.
+
+### 41. A statutory application list replaced by an incomplete shorthand
+
+A rule's statement summarized a closed list of statutory applications
+without carrying every application named in the text. Instance:
+Income Tax Act s. 125(7), definition of Canadian-controlled private
+corporation, paragraph (d), omitted the application to subsection
+125(1) and paragraphs 87(2)(vv) and (ww), including their application
+under paragraph 88(1)(e.2), using "in the stated applications" instead.
+Check: for a provision that enumerates the applications of a definition,
+compare every listed application and qualification in both official
+language texts with the rule statement; a summary must not silently
+narrow the set. There is no complete mechanical check; second reading
+against the enacted text catches it.
 
 ### 101. Application gate omitting its subjectTo edge to the gated rule
 
