@@ -84,7 +84,7 @@
   "freshness_inputs": {
     "source_sha256": "689e46947abf74b90bde50baf2c00f462e7ddfd85dbd834e293e27a21ddca0f7",
     "interpretation_sha256": "a8fe71f8f86a95f246eb54554ab5a4879bede893c0e6b47c72baeeeaa9570938",
-    "declaration_fingerprint": "9f9805763778da1678b1f5268738146a4bc1078f239bef2b5ddada2e98d02b7e",
+    "declaration_fingerprint": "302f2cb93224db2358481eaa83d132514d2dcbe24e754b486aa7ab9870499472",
     "toolchain": "leanprover/lean4:v4.23.0",
     "binding_sha256": "ef53662eb695aac6c925ceae5e75fc600d1b2b3cccdf41a10c20b53bf52877d7"
   },
@@ -148,5 +148,5 @@
     "dependencies": [],
     "expected_scope": "Criminal Code 264(5) (CC-264-5). Typed condition before overrides. Test: courtSatisfiedOfS264_4AggravatingFactor&courtDecidesNotToGiveEffectForSentencing."
   },
-  "envelope_id": "f4dbfa07c698ac81059be3c3de65f11113507df5c531ffe0273dcefe9c8a1257"
+  "envelope_id": "9824b33fb3877b56c06578dce65a98291f43bc8db618e5425aa9ef954d44db5b"
 }

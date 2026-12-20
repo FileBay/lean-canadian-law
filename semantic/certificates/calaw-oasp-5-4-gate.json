@@ -84,7 +84,7 @@
   "freshness_inputs": {
     "source_sha256": "d1c62e90ed258d817a78847828889fd2d4a9d5b76cc59ec124c0ace987f147cc",
     "interpretation_sha256": "b1a4cacc22f5847d40f5e2b89d66a72453b16877abc483db582b10e4e2750899",
-    "declaration_fingerprint": "9f9805763778da1678b1f5268738146a4bc1078f239bef2b5ddada2e98d02b7e",
+    "declaration_fingerprint": "302f2cb93224db2358481eaa83d132514d2dcbe24e754b486aa7ab9870499472",
     "toolchain": "leanprover/lean4:v4.23.0",
     "binding_sha256": "68c0a367ac78cd6e9792c35b8e29dd356ff0964cff8ac617d5500ed6bfa6f59d"
   },
@@ -148,5 +148,5 @@
     "dependencies": [],
     "expected_scope": "Old Age Security Act s. 5(4) (OASP-5-4). Encoded same-day waiver gate. Whether a later waiver is possible remains open. Test: waiverExercisedOnDayAttains65 & ministerSatisfiedOnDayAttains65OfQualification."
   },
-  "envelope_id": "c81478ec8ec9252cf5f8ae6ffcd17df91fa68b16b05bab35e6d481b642c1c1dd"
+  "envelope_id": "8e2011888f523c822affcb3dea3ef83cf271fb9a59d6e9a88f1a805e9bb5d616"
 }

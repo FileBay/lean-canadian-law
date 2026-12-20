@@ -22,6 +22,7 @@ def rule_CC_829_1_APPEAL_COURT : Rule :=
     actor := "the Act",
     statement := "For sections 830 to 838, appeal court means the superior court of criminal jurisdiction for the province, subject to the special Nunavut branch in subsection 829(2). Under Interpretation Act sections 3 and 35, province includes Yukon, the Northwest Territories and Nunavut unless a contrary intention appears. Criminal Code section 2 identifies the Supreme Court in Yukon and the Northwest Territories and the Nunavut Court of Justice in Nunavut for the general superior-court definition.",
     conditions := ["The definition is used for sections 830 to 838 in a province within Interpretation Act sections 3 and 35."],
+    summaryAppealTranscriptCond := some .ordinaryCourt,
     overrides := [{ kind := .subjectTo, target := "829(2)", targetEncoded := true, words := "Subject to subsection (2)", note := "Subsection (2) supplies the special Nunavut appeal-court definition." }],
     amounts := [], quote := "appeal court means, in any province, the superior court of criminal jurisdiction for the province",
     defLinks := [] }
@@ -34,6 +35,7 @@ def rule_CC_829_2_APPEAL_COURT_NUNAVUT : Rule :=
     actor := "the Act",
     statement := "For the Nunavut branch, appeal court means a judge of the Court of Appeal of Nunavut. English describes the trigger as an appeal from a conviction, judgment, verdict or other final order or determination of a summary conviction court constituted by a judge of the Nunavut Court of Justice. French describes an appeal from a conviction, judgment or acquittal verdict, or another final order or determination of a summary conviction court constituted by a judge of the Nunavut Court of Justice. Application where those descriptions differ is reserved.",
     conditions := ["English trigger: the appeal is from a conviction, judgment, verdict or other final order or determination of a summary conviction court constituted by a judge of the Nunavut Court of Justice.", "French trigger: the appeal is from a conviction, judgment or acquittal verdict, or another final order or determination of a summary conviction court constituted by a judge of the Nunavut Court of Justice. A case within only one wording is reserved."],
+    summaryAppealTranscriptCond := some .nunavutCourt,
     overrides := [],
     amounts := [], quote := "appeal court means a judge of the Court of Appeal of Nunavut",
     defLinks := ["CC-785-SUMMARY-CONVICTION-COURT"] }
@@ -46,6 +48,7 @@ def rule_CC_830_1_APPEAL : Rule :=
     actor := "a party to Part XXVII proceedings or the Attorney General",
     statement := "A party to proceedings to which Part XXVII applies or the Attorney General may appeal against a conviction, judgment, verdict of acquittal, verdict of not criminally responsible on account of mental disorder, verdict of unfit to stand trial, or other final order or determination of a summary conviction court on one of the listed grounds: error in point of law, excess of jurisdiction, or refusal or failure to exercise jurisdiction. The legal tests for those grounds remain case-law debt.",
     conditions := ["The proceeding is within the proceedings to which Part XXVII applies.", "The challenged disposition is a conviction, judgment, verdict of acquittal, verdict of not criminally responsible on account of mental disorder, verdict of unfit to stand trial, or other final order or determination of a summary conviction court.", "At least one ground applies: error in point of law; excess of jurisdiction; or refusal or failure to exercise jurisdiction."],
+    summaryAppealTranscriptCond := some .appeal,
     overrides := [],
     amounts := [], quote := "may appeal against a conviction",
     defLinks := ["CC-785-PROCEEDINGS", "CC-2-AG", "CC-2-MENTAL-DISORDER", "CC-2-UNFIT-TO-STAND-TRIAL", "CC-785-SUMMARY-CONVICTION-COURT"] }
@@ -58,6 +61,7 @@ def rule_CC_830_2_TRANSCRIPT : Rule :=
     actor := "the appellant",
     statement := "An appeal under section 830 must be based on a transcript of the proceedings appealed from, subject to the agreed-statement alternative in subsection 830(2).",
     conditions := ["The appeal is brought under section 830."],
+    summaryAppealTranscriptCond := some .transcript,
     overrides := [],
     amounts := [], quote := "shall be based on a transcript of the proceedings appealed from",
     defLinks := ["CC-785-PROCEEDINGS", "CC-829-1-APPEAL-COURT"] }
@@ -70,6 +74,7 @@ def rule_CC_830_2_AGREED_FACTS : Rule :=
     actor := "the appellant",
     statement := "The appellant may use a written statement of facts agreed to by the respondent in place of the transcript if the appellant files it with the appeal court within fifteen days after filing the notice of appeal. The French text describes the parties filing a joint statement; whether filing by the appellant alone suffices is reserved.",
     conditions := ["The appeal is brought under section 830.", "The statement of facts is agreed to in writing by the respondent.", "English says the appellant files the statement with the appeal court within fifteen days after filing the notice of appeal. French says the parties file a joint statement within fifteen days. An appellant-only filing case is reserved."],
+    summaryAppealTranscriptCond := some .agreedFacts,
     overrides := [{ kind := .exception, target := "830(2)", targetEncoded := true, words := "unless", note := "The agreed written statement is an alternative to the ordinary transcript basis; the bilingual filing formulation is reserved." }],
     amounts := [], quote := "unless the appellant files with the appeal court, within fifteen days of the filing of the notice of appeal, a statement of facts agreed to in writing by the respondent",
     defLinks := ["CC-785-PROCEEDINGS", "CC-829-1-APPEAL-COURT"] }
@@ -82,6 +87,7 @@ def rule_CC_830_3_COURT_RULES : Rule :=
     actor := "the appellant",
     statement := "An appeal under section 830 must be made within the period and in the manner directed by applicable rules of court.",
     conditions := ["The appeal is brought under section 830.", "Applicable rules of court direct the appeal period and manner."],
+    summaryAppealTranscriptCond := some .courtRules,
     overrides := [],
     amounts := [], quote := "shall be made within the period and in the manner directed by any applicable rules of court",
     defLinks := ["CC-829-1-APPEAL-COURT"] }
@@ -94,6 +100,7 @@ def rule_CC_830_3_STATUTORY_FALLBACK : Rule :=
     actor := "the appellant",
     statement := "Under the legally available statutory fallback, serve a written notice of appeal on the respondent. File a copy of the notice and proof of service with the appeal court within thirty days after the date of the conviction, judgment, verdict of acquittal or other final order or determination that is the subject of the appeal.",
     conditions := ["The appeal is brought under section 830.", "The statutory fallback is available. English refers to the absence of applicable rules otherwise providing for the appeal period and manner. French refers to the absence of such rules. A case where applicable rules exist but leave a detail unaddressed is reserved."],
+    summaryAppealTranscriptCond := some .statutoryFallback,
     overrides := [],
     amounts := [], quote := "a notice of appeal in writing shall be served on the respondent and a copy thereof, together with proof of service, shall be filed with the appeal court within thirty days",
     defLinks := ["CC-829-1-APPEAL-COURT"] }
@@ -106,6 +113,7 @@ def rule_CC_830_4_FEDERAL_AG : Rule :=
     actor := "the Attorney General of Canada",
     statement := "In proceedings instituted at the instance of the Government of Canada and conducted by or on its behalf, the Attorney General of Canada has the same rights of appeal under section 830 as a provincial Attorney General.",
     conditions := ["The proceedings were instituted at the instance of the Government of Canada and are conducted by or on its behalf."],
+    summaryAppealTranscriptCond := some .federalAttorneyGeneral,
     overrides := [],
     amounts := [], quote := "has the same rights of appeal in proceedings instituted at the instance of the Government of Canada",
     defLinks := ["CC-2-AG", "CC-785-PROCEEDINGS"] }
@@ -118,6 +126,7 @@ def rule_CC_831_INCORPORATED_PROCEDURE : Rule :=
     actor := "Part XXVII of the Criminal Code",
     statement := "For an appeal under section 830, the provisions of sections 816, 817, 819 and 825 apply with the modifications required by the circumstances. The custody expedition rule qualifies section 819’s hearing-date procedure. The other incorporated procedures continue to apply with the modifications the circumstances require.",
     conditions := ["The appeal is brought under section 830.", "The referenced provisions are applied with modifications required by the circumstances."],
+    summaryAppealTranscriptCond := some .incorporatedProcedure,
     overrides := [],
     amounts := [], quote := "The provisions of sections 816, 817, 819 and 825 apply, with such modifications as the circumstances require",
     defLinks := [] }
@@ -130,6 +139,7 @@ def rule_CC_831_EXPEDITE_CUSTODY_APPEAL : Rule :=
     actor := "the appeal court",
     statement := "On an application by the custodian of an appellant described in section 819 to appoint a hearing date, the appeal court must, after giving the prosecutor a reasonable opportunity to be heard, give the directions it considers necessary to expedite the hearing.",
     conditions := ["The appeal is brought under section 830.", "An application is received from the person having custody of an appellant described in section 819.", "The application seeks appointment of a date for the appeal hearing.", "The prosecutor has a reasonable opportunity to be heard."],
+    summaryAppealTranscriptCond := some .expedite,
     overrides := [{ kind := .exception, target := "819", targetEncoded := false, words := "except that", note := "The expedited custody procedure qualifies the hearing-date process under section 819. It does not displace the imports of sections 816, 817 and 825." }],
     amounts := [], quote := "the appeal court shall, after giving the prosecutor a reasonable opportunity to be heard, give such directions as it thinks necessary for expediting the hearing of the appeal",
     defLinks := ["CC-829-1-APPEAL-COURT", "CC-2-PERSON", "CC-785-PROSECUTOR"] }
@@ -142,6 +152,7 @@ def rule_CC_832_1_DEFENDANT_RELEASE : Rule :=
     actor := "the appeal court",
     statement := "After a notice of appeal is filed under section 830, the appeal court may make a release order as provided in section 816 if the defendant is the appellant, subject to subsection 832(2).",
     conditions := ["A notice of appeal is filed under section 830.", "The defendant is the appellant."],
+    summaryAppealTranscriptCond := some .defendantRelease,
     overrides := [],
     amounts := [], quote := "may, if the defendant is the appellant, make a release order as provided in section 816",
     defLinks := ["CC-829-1-APPEAL-COURT"] }
@@ -154,6 +165,7 @@ def rule_CC_832_1_OTHER_RECOGNIZANCE : Rule :=
     actor := "the appeal court",
     statement := "After a notice of appeal is filed under section 830, the appeal court may order an appellant other than the defendant to appear before a justice and enter into a recognizance as provided in section 817, subject to subsection 832(2). Criminal Code section 2 and Form 32 supply the recognizance definition and form as external dependencies.",
     conditions := ["A notice of appeal is filed under section 830.", "The appellant is not the defendant."],
+    summaryAppealTranscriptCond := some .otherRecognizance,
     overrides := [],
     amounts := [], quote := "in any other case, order that the appellant appear before a justice and enter into a recognizance as provided in section 817",
     defLinks := ["CC-829-1-APPEAL-COURT", "CC-2-JUSTICE"] }
@@ -166,6 +178,7 @@ def rule_CC_832_2_AG_EXCLUSION : Rule :=
     actor := "the subsection 832(1) authority",
     statement := "Subsection 832(1) does not apply where the appellant is the Attorney General or counsel acting on behalf of the Attorney General.",
     conditions := ["The appellant is the Attorney General or counsel acting on behalf of the Attorney General."],
+    summaryAppealTranscriptCond := some .attorneyGeneralExclusion,
     overrides := [{ kind := .exception, target := "832(1)", targetEncoded := true, words := "does not apply", note := "The exception removes either subsection 832(1) authority when the appellant is the Attorney General or counsel acting for that Attorney General." }],
     amounts := [], quote := "Subsection (1) does not apply where the appellant is the Attorney General or counsel acting on behalf of the Attorney General",
     defLinks := ["CC-2-AG", "CC-2-COUNSEL"] }
@@ -178,6 +191,7 @@ def rule_CC_833_NO_WRIT : Rule :=
     actor := "a person seeking the judgment, determination or opinion of the appeal court",
     statement := "A writ of certiorari or other writ is not required to remove a conviction, judgment, verdict or other final order or determination of a summary conviction court for the purpose of obtaining the appeal court's judgment, determination or opinion.",
     conditions := ["The object is to obtain the judgment, determination or opinion of the appeal court concerning a disposition of a summary conviction court."],
+    summaryAppealTranscriptCond := some .noWritRequired,
     overrides := [],
     amounts := [], quote := "No writ of certiorari or other writ is required to remove any conviction",
     defLinks := ["CC-785-SUMMARY-CONVICTION-COURT", "CC-829-1-APPEAL-COURT"] }
@@ -190,6 +204,7 @@ def rule_CC_834_1_HEAR_AND_DETERMINE : Rule :=
     actor := "the appeal court",
     statement := "When a notice of appeal is filed under section 830, the appeal court must hear and determine the grounds of appeal.",
     conditions := ["A notice of appeal is filed under section 830."],
+    summaryAppealTranscriptCond := some .appealDisposition,
     overrides := [],
     amounts := [], quote := "the appeal court shall hear and determine the grounds of appeal",
     defLinks := ["CC-829-1-APPEAL-COURT"] }
@@ -202,6 +217,7 @@ def rule_CC_834_1_AFFIRM_REVERSE_MODIFY : Rule :=
     actor := "the appeal court",
     statement := "In determining the appeal, the appeal court may affirm, reverse or modify the conviction, judgment, verdict or other final order or determination.",
     conditions := ["A notice of appeal is filed under section 830."],
+    summaryAppealTranscriptCond := some .appealDisposition,
     overrides := [],
     amounts := [], quote := "affirm, reverse or modify the conviction, judgment, verdict or other final order or determination",
     defLinks := ["CC-829-1-APPEAL-COURT"] }
@@ -214,6 +230,7 @@ def rule_CC_834_1_REMIT : Rule :=
     actor := "the appeal court",
     statement := "In determining the appeal, the appeal court may remit the matter to the summary conviction court with the appeal court's opinion.",
     conditions := ["A notice of appeal is filed under section 830."],
+    summaryAppealTranscriptCond := some .appealDisposition,
     overrides := [],
     amounts := [], quote := "remit the matter to the summary conviction court with the opinion of the appeal court",
     defLinks := ["CC-785-SUMMARY-CONVICTION-COURT", "CC-829-1-APPEAL-COURT"] }
@@ -226,6 +243,7 @@ def rule_CC_834_1_OTHER_ORDER_COSTS : Rule :=
     actor := "the appeal court",
     statement := "In determining the appeal, the appeal court may make any other order in relation to the matter or with respect to costs that it considers proper.",
     conditions := ["A notice of appeal is filed under section 830."],
+    summaryAppealTranscriptCond := some .appealDisposition,
     overrides := [],
     amounts := [], quote := "may make any other order in relation to the matter or with respect to costs that it considers proper",
     defLinks := ["CC-829-1-APPEAL-COURT"] }
@@ -238,6 +256,7 @@ def rule_CC_834_2_JUDGE_IN_CHAMBERS : Rule :=
     actor := "a judge of the appeal court",
     statement := "Where the appeal court's authority and jurisdiction may be exercised by a judge of that court, the judge may exercise it while sitting in chambers during vacation or term time, subject to applicable rules of court.",
     conditions := ["The authority and jurisdiction of the appeal court may be exercised by one of its judges."],
+    summaryAppealTranscriptCond := some .judgeInChambers,
     overrides := [{ kind := .subjectTo, target := "any applicable rules of court", targetEncoded := false, words := "subject to any applicable rules of court", note := "Applicable rules of court may constrain exercise of the authority in chambers." }],
     amounts := [], quote := "may, subject to any applicable rules of court, be exercised by a judge of the court sitting in chambers as well in vacation as in term time",
     defLinks := ["CC-829-1-APPEAL-COURT"] }
@@ -250,6 +269,7 @@ def rule_CC_835_1_ORIGINATING_ENFORCEMENT : Rule :=
     actor := "the summary conviction court from which the appeal was taken or a justice exercising the same jurisdiction",
     statement := "After the appeal court renders its decision, either the originating summary conviction court or a justice exercising the same jurisdiction may enforce a conviction, order or determination that the appeal court affirmed, modified or made. For either actor the authority is what the originating summary conviction court would have had if no appeal had been taken.",
     conditions := ["The appeal court has rendered its decision.", "The conviction, order or determination was affirmed, modified or made by the appeal court."],
+    summaryAppealTranscriptCond := some .originatingEnforcement,
     overrides := [],
     amounts := [], quote := "has the same authority to enforce a conviction, order or determination that has been affirmed, modified or made by the appeal court",
     defLinks := ["CC-785-SUMMARY-CONVICTION-COURT", "CC-829-1-APPEAL-COURT", "CC-2-JUSTICE"] }
@@ -274,6 +294,7 @@ def rule_CC_836_ABANDON_SUPERIOR_COURT_APPEAL : Rule :=
     actor := "the Act",
     statement := "A person who appeals under section 830 from a disposition for which they are entitled to appeal under section 813 is taken to have abandoned all their rights of appeal under section 813. Whether that wording reaches rights tied to a different disposition is reserved.",
     conditions := ["The person appeals under section 830 from a conviction, judgment, verdict or other final order or determination for which that person is entitled to appeal under section 813."],
+    summaryAppealTranscriptCond := some .abandonSuperiorAppeal,
     overrides := [{ kind := .deeming, target := "all of the person’s rights of appeal under section 813", targetEncoded := false, words := "shall be taken to have abandoned", note := "Section 836 deems the person’s section 813 appeal rights abandoned on this trigger. Its effect on rights tied to a different disposition is reserved." }],
     amounts := [], quote := "shall be taken to have abandoned all the person’s rights of appeal under section 813",
     defLinks := ["CC-2-PERSON"] }
@@ -286,6 +307,7 @@ def rule_CC_837_EXTERNAL_APPEAL_BAR : Rule :=
     actor := "a person seeking to appeal under section 830",
     statement := "No appeal under section 830 lies from a conviction or order where the law provides that no appeal lies from that conviction or order.",
     conditions := ["The law provides that no appeal lies from the conviction or order."],
+    summaryAppealTranscriptCond := some .externalAppealBar,
     overrides := [],
     amounts := [], quote := "no appeal under section 830 lies from such a conviction or order",
     defLinks := [] }
@@ -298,6 +320,7 @@ def rule_CC_838_EXTEND_TIME : Rule :=
     actor := "the appeal court or a judge of that court",
     statement := "The appeal court or one of its judges may at any time extend any time period referred to in sections 830, 831 or 832.",
     conditions := ["The period to be extended is referred to in section 830, 831 or 832."],
+    summaryAppealTranscriptCond := some .extendTime,
     overrides := [],
     amounts := [], quote := "may at any time extend any time period referred to in section 830, 831 or 832",
     defLinks := ["CC-829-1-APPEAL-COURT"] }
@@ -337,5 +360,116 @@ theorem golden_s813_appeal_rights : "The person appeals under section 830 from a
 theorem golden_extension_reaches_s831 : "The period to be extended is referred to in section 830, 831 or 832." ∈ rule_CC_838_EXTEND_TIME.conditions := by decide
 theorem golden_custody_expedition_targets_hearing_date : edgeExists rules "CC-831-EXPEDITE-CUSTODY-APPEAL" "819" .exception = true := by decide
 theorem golden_custody_expedition_preserves_other_imports : edgeExists rules "CC-831-EXPEDITE-CUSTODY-APPEAL" "sections 816, 817, 819 and 825" .exception = false := by decide
+
+theorem all_conditional_rules_lifted :
+    rules.all (fun rule => rule.summaryAppealTranscriptCond.isSome == !rule.conditions.isEmpty) = true := by decide
+theorem lift_ordinaryCourt_applies :
+    SummaryAppealTranscriptCond.ordinaryCourt.eval { provinceInScope := true, definitionUsedInSectionRange := true } = true := by decide
+theorem lift_ordinaryCourt_requires_facts :
+    SummaryAppealTranscriptCond.ordinaryCourt.eval {} = false := by decide
+theorem lift_nunavutCourt_applies :
+    SummaryAppealTranscriptCond.nunavutCourt.eval { nunavutJudgeConstitutedCourt := true, dispositionWithinBothNunavutTexts := true } = true := by decide
+theorem lift_nunavutCourt_requires_facts :
+    SummaryAppealTranscriptCond.nunavutCourt.eval {} = false := by decide
+theorem lift_appeal_applies :
+    SummaryAppealTranscriptCond.appeal.eval { partXXVIIProceeding := true, eligibleAppellant := true, appealableDisposition := true, errorOfLaw := true, excessOfJurisdiction := true, failedToExerciseJurisdiction := true } = true := by decide
+theorem lift_appeal_requires_facts :
+    SummaryAppealTranscriptCond.appeal.eval {} = false := by decide
+theorem lift_transcript_applies :
+    SummaryAppealTranscriptCond.transcript.eval { appealUnder830 := true } = true := by decide
+theorem lift_transcript_requires_facts :
+    SummaryAppealTranscriptCond.transcript.eval {} = false := by decide
+theorem lift_agreedFacts_applies :
+    SummaryAppealTranscriptCond.agreedFacts.eval { appealUnder830 := true, respondentAgreedInWriting := true, jointStatementFiledWithAppealCourt := true, daysAfterNotice := some 15 } = true := by decide
+theorem lift_agreedFacts_requires_facts :
+    SummaryAppealTranscriptCond.agreedFacts.eval {} = false := by decide
+theorem lift_courtRules_applies :
+    SummaryAppealTranscriptCond.courtRules.eval { appealUnder830 := true, courtRulesDirectPeriodAndManner := true } = true := by decide
+theorem lift_courtRules_requires_facts :
+    SummaryAppealTranscriptCond.courtRules.eval {} = false := by decide
+theorem lift_statutoryFallback_applies :
+    SummaryAppealTranscriptCond.statutoryFallback.eval { appealUnder830 := true, noApplicableCourtRules := true } = true := by decide
+theorem lift_statutoryFallback_requires_facts :
+    SummaryAppealTranscriptCond.statutoryFallback.eval {} = false := by decide
+theorem lift_federalAttorneyGeneral_applies :
+    SummaryAppealTranscriptCond.federalAttorneyGeneral.eval { institutedAtFederalInstance := true, conductedForCanada := true } = true := by decide
+theorem lift_federalAttorneyGeneral_requires_facts :
+    SummaryAppealTranscriptCond.federalAttorneyGeneral.eval {} = false := by decide
+theorem lift_incorporatedProcedure_applies :
+    SummaryAppealTranscriptCond.incorporatedProcedure.eval { appealUnder830 := true } = true := by decide
+theorem lift_incorporatedProcedure_requires_facts :
+    SummaryAppealTranscriptCond.incorporatedProcedure.eval {} = false := by decide
+theorem lift_expedite_applies :
+    SummaryAppealTranscriptCond.expedite.eval { appealUnder830 := true, section819CustodianApplied := true, hearingDateRequested := true, prosecutorOpportunityGiven := true } = true := by decide
+theorem lift_expedite_requires_facts :
+    SummaryAppealTranscriptCond.expedite.eval {} = false := by decide
+theorem lift_defendantRelease_applies :
+    SummaryAppealTranscriptCond.defendantRelease.eval { noticeFiledUnder830 := true, defendantAppellant := true } = true := by decide
+theorem lift_defendantRelease_requires_facts :
+    SummaryAppealTranscriptCond.defendantRelease.eval {} = false := by decide
+theorem lift_otherRecognizance_applies :
+    SummaryAppealTranscriptCond.otherRecognizance.eval { noticeFiledUnder830 := true, nonDefendantAppellant := true } = true := by decide
+theorem lift_otherRecognizance_requires_facts :
+    SummaryAppealTranscriptCond.otherRecognizance.eval {} = false := by decide
+theorem lift_attorneyGeneralExclusion_applies :
+    SummaryAppealTranscriptCond.attorneyGeneralExclusion.eval { attorneyGeneralOrCounselAppellant := true } = true := by decide
+theorem lift_attorneyGeneralExclusion_requires_facts :
+    SummaryAppealTranscriptCond.attorneyGeneralExclusion.eval {} = false := by decide
+theorem lift_noWritRequired_applies :
+    SummaryAppealTranscriptCond.noWritRequired.eval { writSeeksAppealCourtOpinionOnSummaryDisposition := true } = true := by decide
+theorem lift_noWritRequired_requires_facts :
+    SummaryAppealTranscriptCond.noWritRequired.eval {} = false := by decide
+theorem lift_appealDisposition_applies :
+    SummaryAppealTranscriptCond.appealDisposition.eval { noticeFiledUnder830 := true } = true := by decide
+theorem lift_appealDisposition_requires_facts :
+    SummaryAppealTranscriptCond.appealDisposition.eval {} = false := by decide
+theorem lift_judgeInChambers_applies :
+    SummaryAppealTranscriptCond.judgeInChambers.eval { singleJudgeHasAppealAuthority := true, applicableRulesAllowChambersExercise := true } = true := by decide
+theorem lift_judgeInChambers_requires_facts :
+    SummaryAppealTranscriptCond.judgeInChambers.eval {} = false := by decide
+theorem lift_originatingEnforcement_applies :
+    SummaryAppealTranscriptCond.originatingEnforcement.eval { appealDecisionRendered := true, dispositionAffirmedModifiedOrMade := true } = true := by decide
+theorem lift_originatingEnforcement_requires_facts :
+    SummaryAppealTranscriptCond.originatingEnforcement.eval {} = false := by decide
+theorem lift_abandonSuperiorAppeal_applies :
+    SummaryAppealTranscriptCond.abandonSuperiorAppeal.eval { appealUnder830 := true, sameDispositionAppealableUnder813 := true } = true := by decide
+theorem lift_abandonSuperiorAppeal_requires_facts :
+    SummaryAppealTranscriptCond.abandonSuperiorAppeal.eval {} = false := by decide
+theorem lift_externalAppealBar_applies :
+    SummaryAppealTranscriptCond.externalAppealBar.eval { externalLawBarsAppeal := true } = true := by decide
+theorem lift_externalAppealBar_requires_facts :
+    SummaryAppealTranscriptCond.externalAppealBar.eval {} = false := by decide
+theorem lift_extendTime_applies :
+    SummaryAppealTranscriptCond.extendTime.eval { periodReferredToIn830831Or832 := true } = true := by decide
+theorem lift_extendTime_requires_facts :
+    SummaryAppealTranscriptCond.extendTime.eval {} = false := by decide
+theorem appeal_accepts_errorOfLaw :
+    SummaryAppealTranscriptCond.appeal.eval
+      { partXXVIIProceeding := true, eligibleAppellant := true,
+        appealableDisposition := true, errorOfLaw := true } = true := by decide
+theorem appeal_accepts_excessOfJurisdiction :
+    SummaryAppealTranscriptCond.appeal.eval
+      { partXXVIIProceeding := true, eligibleAppellant := true,
+        appealableDisposition := true, excessOfJurisdiction := true } = true := by decide
+theorem appeal_accepts_failedToExerciseJurisdiction :
+    SummaryAppealTranscriptCond.appeal.eval
+      { partXXVIIProceeding := true, eligibleAppellant := true,
+        appealableDisposition := true, failedToExerciseJurisdiction := true } = true := by decide
+theorem nunavut_requires_common_bilingual_scope :
+    SummaryAppealTranscriptCond.nunavutCourt.eval
+      { nunavutJudgeConstitutedCourt := true } = false := by decide
+theorem release_provisions_subject_to_attorney_general_exclusion :
+    edgeExists rules "CC-832-2-AG-EXCLUSION" "832(1)" .exception = true := by decide
+theorem chambers_requires_court_rules_clearance :
+    SummaryAppealTranscriptCond.judgeInChambers.eval
+      { singleJudgeHasAppealAuthority := true } = false := by decide
+theorem agreed_facts_rejects_day_sixteen :
+    SummaryAppealTranscriptCond.agreedFacts.eval
+      { appealUnder830 := true, respondentAgreedInWriting := true,
+        jointStatementFiledWithAppealCourt := true, daysAfterNotice := some 16 } = false := by decide
+theorem agreed_facts_requires_known_interval :
+    SummaryAppealTranscriptCond.agreedFacts.eval
+      { appealUnder830 := true, respondentAgreedInWriting := true,
+        jointStatementFiledWithAppealCourt := true } = false := by decide
 
 end CaLaw.Rules.CcSummaryAppealTranscript
