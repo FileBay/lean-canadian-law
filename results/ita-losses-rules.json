@@ -549,7 +549,7 @@
     "target": "111(1)(a)",
     "targetEncoded": true,
     "words": "no amount in respect of the taxpayer’s non-capital loss, restricted interest and financing expense or farm loss for a taxation year that ended before that time is deductible by the taxpayer for a taxation year that ends after that time",
-    "note": "Restricts non-capital, RIFE, and farm loss carryovers across a loss restriction event."
+    "note": "Paragraph 111(5)(a): restricts pre-LRE non-capital, RIFE, and farm loss carryforwards across a loss restriction event."
    },
    {
     "kind": "exception",
@@ -563,6 +563,20 @@
     "target": "111(1)(d)",
     "targetEncoded": true,
     "words": "no amount in respect of the taxpayer’s non-capital loss, restricted interest and financing expense or farm loss for a taxation year that ended before that time is deductible by the taxpayer for a taxation year that ends after that time",
+    "note": ""
+   },
+   {
+    "kind": "exception",
+    "target": "111(1)(a)",
+    "targetEncoded": true,
+    "words": "no amount in respect of the taxpayer’s non-capital loss or farm loss for a taxation year that ends after that time is deductible by the taxpayer for a taxation year that ended before that time",
+    "note": "Paragraph 111(5)(b): restricts post-LRE non-capital and farm loss carrybacks (excluding RIFE) to pre-LRE years."
+   },
+   {
+    "kind": "exception",
+    "target": "111(1)(d)",
+    "targetEncoded": true,
+    "words": "no amount in respect of the taxpayer’s non-capital loss or farm loss for a taxation year that ends after that time is deductible by the taxpayer for a taxation year that ended before that time",
     "note": ""
    }
   ],
@@ -955,10 +969,10 @@
   "section": "111",
   "kind": "definition",
   "actor": "the Act",
-  "statement": "In section 111, 'exchange rate' at any time means the Bank of Canada quoted rate on that day (or immediately preceding business day) or a rate acceptable to the Minister.",
+  "statement": "In section 111, 'exchange rate' at any time in respect of a currency of a country other than Canada means the rate of exchange between that currency and Canadian currency quoted by the Bank of Canada on the day that includes that time (or, if that day is not a business day, on the day that immediately precedes that day), or a rate of exchange acceptable to the Minister.",
   "conditions": [],
   "overrides": [],
-  "quote": "exchange rate , at any time in respect of a currency of a country other than Canada, means the rate of exchange between that currency and Canadian currency quoted by the Bank of Canada on the day that includes that time",
+  "quote": "exchange rate , at any time in respect of a currency of a country other than Canada, means the rate of exchange between that currency and Canadian currency quoted by the Bank of Canada on the day that includes that time or, if that day is not a business day, on the day that immediately precedes that day, or a rate of exchange acceptable to the Minister;",
   "formula": null,
   "amounts": [],
   "defLinks": []
