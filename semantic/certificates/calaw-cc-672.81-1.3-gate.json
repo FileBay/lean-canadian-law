@@ -84,7 +84,7 @@
   "freshness_inputs": {
     "source_sha256": "0ab262aeb7d972010106912d3debc6c94f9b98b9fb6725c68d3c4cfa8567716b",
     "interpretation_sha256": "8558e2b0987138d71efcb85b3b1dcb20df454e2fc15dd3b684d653bcce3889ce",
-    "declaration_fingerprint": "41ae42ebdfb119a730e7fd27a67abe549e606c57c5e9eb7dca5e938732fc3f0f",
+    "declaration_fingerprint": "302f2cb93224db2358481eaa83d132514d2dcbe24e754b486aa7ab9870499472",
     "toolchain": "leanprover/lean4:v4.23.0",
     "binding_sha256": "c5e58622c779ac8da313db46a58431788a791e3b990672e87f9b0e99de199487"
   },
@@ -154,5 +154,5 @@
     "dependencies": [],
     "expected_scope": "Criminal Code 672.81(1.3) (CC-672.81-1.3). Declared findings for definition before overrides. Test: extendedReview&indictable&(violenceOrAttempt|endangermentOrRisk|severePsychologicalDamageOrRisk|listedSexualOffenceOrAttempt)."
   },
-  "envelope_id": "8a89599cece6cf492b1cdac463c71b635ef1dd3f3eeca2f426cc66239776ecb9"
+  "envelope_id": "3b0dcf5b9f0835e5400ac45fb6819dbfcdb56ce3f8ab8a23b46028c4d3253fbc"
 }

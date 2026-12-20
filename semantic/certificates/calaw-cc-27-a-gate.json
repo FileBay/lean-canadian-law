@@ -84,7 +84,7 @@
   "freshness_inputs": {
     "source_sha256": "615471bf174b2bc31dcbb51d370b84cdd7eba7a960854ce7191feca26f4b52f3",
     "interpretation_sha256": "52a34d807e1881d88076c09a508b83595b8b75c390627728f3b098211ad64c6d",
-    "declaration_fingerprint": "41ae42ebdfb119a730e7fd27a67abe549e606c57c5e9eb7dca5e938732fc3f0f",
+    "declaration_fingerprint": "302f2cb93224db2358481eaa83d132514d2dcbe24e754b486aa7ab9870499472",
     "toolchain": "leanprover/lean4:v4.23.0",
     "binding_sha256": "31c97664450c2a376b87cf506c536554c681039116f2da33b8fa99dec530e466"
   },
@@ -151,5 +151,5 @@
     "dependencies": [],
     "expected_scope": "Criminal Code 27(a) (CC-27-a). Declared findings for permission before overrides. Test: arrestableWithoutWarrant&likelyImmediateSeriousInjury&reasonablyNecessaryForce."
   },
-  "envelope_id": "09ce7fa237e230f7c4e2adb9f6b11b73f83ba7865cf879f20a21173441010b6f"
+  "envelope_id": "142a3539b72c484e58e20979367b0bd3c64ec3063770641433207d609b9ebafe"
 }

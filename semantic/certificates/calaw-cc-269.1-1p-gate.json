@@ -84,7 +84,7 @@
   "freshness_inputs": {
     "source_sha256": "8bfd924164451d9cfc42dc3d9973cbb1d702a0b90e4ce1e4b65a12430858a4a6",
     "interpretation_sha256": "41a36c149247691fdfed8ac48f442de9310c3be02d83928ae3b013b4b23962da",
-    "declaration_fingerprint": "41ae42ebdfb119a730e7fd27a67abe549e606c57c5e9eb7dca5e938732fc3f0f",
+    "declaration_fingerprint": "302f2cb93224db2358481eaa83d132514d2dcbe24e754b486aa7ab9870499472",
     "toolchain": "leanprover/lean4:v4.23.0",
     "binding_sha256": "42b5ba89d08525815eaacbbe0c440d4be045e0fcc2a30cee643d15061cee64da"
   },
@@ -148,5 +148,5 @@
     "dependencies": [],
     "expected_scope": "Criminal Code 269.1(1) (CC-269.1-1P). Declared findings for penalty before overrides. Test: tortureOffence&indictment."
   },
-  "envelope_id": "21a916932217b8a182aa5c5241ddceb9ce51800e7ebec191a6338efcc7d4e20a"
+  "envelope_id": "8025b76eb9d144c2fe3a32891d4d263a68e2886d9f8f4a804ac95b43e0243318"
 }
