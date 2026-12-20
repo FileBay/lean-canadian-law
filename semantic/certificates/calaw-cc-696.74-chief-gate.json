@@ -84,7 +84,7 @@
   "freshness_inputs": {
     "source_sha256": "9d193b62ca7df3f020348e56e719770d7cd5da336004671f44a9ff8795f73263",
     "interpretation_sha256": "ace39701282cfeef144dc436183e099adbb02efa768461b6f6dfc9eb67a80672",
-    "declaration_fingerprint": "302f2cb93224db2358481eaa83d132514d2dcbe24e754b486aa7ab9870499472",
+    "declaration_fingerprint": "483eddaa6be035fd03e418f9012e635e8c59d8400af6b280c6c8dd7baff51e8f",
     "toolchain": "leanprover/lean4:v4.23.0",
     "binding_sha256": "fe241d993e7056f6741523c814642a343620a7f65b2de0cf3e255909203e273b"
   },
@@ -148,5 +148,5 @@
     "dependencies": [],
     "expected_scope": "Criminal Code 696.74 (CC-696.74-CHIEF). Declared findings for definition before overrides. Test: chiefCommissioner&fullTime."
   },
-  "envelope_id": "ac24b7c35dc6a190a0783a0385e7a9d234efbe3bacdaeac9d57db7938c78e21d"
+  "envelope_id": "61c56b3b910767757d3282dfaa9da808f27a8cececec507ea6e8ef0fca872444"
 }

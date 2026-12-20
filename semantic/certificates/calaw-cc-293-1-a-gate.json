@@ -84,7 +84,7 @@
   "freshness_inputs": {
     "source_sha256": "8819a11468bae7a6d501676ec75fb1ac5157420c4fa69dbd7a6bb797b58615b6",
     "interpretation_sha256": "da01f0115e1ed465ac15bc82b9bf83ca08f4e4e259724142a19378375a86b53e",
-    "declaration_fingerprint": "302f2cb93224db2358481eaa83d132514d2dcbe24e754b486aa7ab9870499472",
+    "declaration_fingerprint": "483eddaa6be035fd03e418f9012e635e8c59d8400af6b280c6c8dd7baff51e8f",
     "toolchain": "leanprover/lean4:v4.23.0",
     "binding_sha256": "22ba7d0cb4e4bfdd15be29239e8f436e255563c67f28af70c258c59b029446db"
   },
@@ -148,5 +148,5 @@
     "dependencies": [],
     "expected_scope": "Criminal Code 293(1)(a) (CC-293-1-a). Typed condition before overrides. Test: practisesOrEntersIntoPolygamyOrMultiConjugalUnion|agreesOrConsentsToPolygamyOrMultiConjugalUnion."
   },
-  "envelope_id": "9300181af7d09c94cddd579790c5aa5bd65912d6a90c4a994b487880cb66d216"
+  "envelope_id": "dc968c569255488731934df1626b00657f0ea96cd4342259ae969ac9251a5311"
 }
