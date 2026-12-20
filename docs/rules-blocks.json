@@ -3094,21 +3094,60 @@
     },
     {
       "act": "Criminal Code (C-46)",
-      "claimIssue": null,
-      "claimedOn": null,
-      "holder": null,
+      "claimIssue": 1794,
+      "claimedOn": "2026-12-20",
+      "holder": "richardsondx",
       "id": "cc-title-receipt-creditor-fare-frauds",
       "landedOn": null,
-      "notes": "Unclaimed child of Steward-approved eight-way split on retained claim #1671, Ref #976, from cc-fraud-trade (published parent statement hash stmt-464bad8c).",
+      "notes": "42 rules, 2 override edges, 37 definition links, 48 prose conditions and 9 amount entries. Eleven scenario cases and sixteen selected Lean assertions. Scope is the approved child of #1671 under #976. The source record documents bilingual reservations and Bank Act scope. Final export SHA-256 a018154004ef9eaceb3d2b207ffde1777ff4d8fd9b777b197f29a80287e29501. Statement hash stmt-464bad8c.",
       "scope": "Part X, ss. 385–390, 392 and 393 (8 live section labels); Steward-approved split on retained claim #1671, Ref #976",
-      "status": "unclaimed",
+      "status": "done",
       "title": "Title, receipt, creditor and fare frauds",
-      "updated": "2026-12-18",
-      "verifications": [],
+      "updated": "2026-12-20",
+      "verifications": [
+        {
+          "layer": "second-reading",
+          "who": "Independent source-first OpenAI Codex GPT-6 bilingual reader",
+          "date": "2026-12-20",
+          "sourceVersion": "Justice Canada laws-lois-xml 855cdfc65207a6906c414e09a77d7f93267c5356, C-46 English SHA-256 acfbc183b0281f0e2817193a002a4a1893bb15abf8ebef5e761d3657b794e518 and French SHA-256 b55a7f16c667b5fbe3c6ba37d79570391e8e50f2bdde1f5c5dcf66c91831a679, PIT 2026-07-18, current 2026-07-21. S.C. 2019 c.25 ss.142–149.",
+          "scope": "All 42 rules against pinned English and French source, with final corrections at export a018154004ef9eaceb3d2b207ffde1777ff4d8fd9b777b197f29a80287e29501.",
+          "found": "Checked offence routes, bilingual differences, scope and definition links.",
+          "artifact": "verifications/cc-title-receipt-creditor-fare-frauds/codex-bilingual-reading.md",
+          "artifactSha256": "558521d3da7e81cd5412c2d9969f9cc9bbbc4e4e5442bf345d185b08cbd66ce1",
+          "notChecked": [
+            "Case law and historical versions outside the pin",
+            "Application to particular facts and external Bank Act procedures"
+          ],
+          "statementHash": "stmt-464bad8c",
+          "clearsJudgementQueue": false
+        },
+        {
+          "layer": "cross-family-judge",
+          "who": "Google Gemini 4 Neon via OpenRouter, independent of OpenAI Codex GPT-6",
+          "date": "2026-12-20",
+          "sourceVersion": "Justice Canada laws-lois-xml 855cdfc65207a6906c414e09a77d7f93267c5356, C-46 English SHA-256 acfbc183b0281f0e2817193a002a4a1893bb15abf8ebef5e761d3657b794e518 and French SHA-256 b55a7f16c667b5fbe3c6ba37d79570391e8e50f2bdde1f5c5dcf66c91831a679, PIT 2026-07-18, current 2026-07-21. S.C. 2019 c.25 ss.142–149.",
+          "scope": "All 42 rules at export 612b546a, intermediate CC-390-B and final CC-386-C / CC-392-A-I at export a018154004ef9eaceb3d2b207ffde1777ff4d8fd9b777b197f29a80287e29501.",
+          "found": "The full review identified a missing property link and a chapeau intent condition. Targeted rereading confirmed both corrections and the clarified 390(b) qualification.",
+          "artifact": "verifications/cc-title-receipt-creditor-fare-frauds/google-gemini-4-neon.md",
+          "artifactSha256": "20cc807d620d52a2d8bec0e655f1c1ac3878f061848e833d52098e7ba3cd97e9",
+          "notChecked": [
+            "Case law and historical versions outside the pin",
+            "Application to particular facts and external Bank Act procedures"
+          ],
+          "statementHash": "stmt-464bad8c",
+          "clearsJudgementQueue": true
+        }
+      ],
       "dependsOn": [
         "pilot-cc",
-        "cc-fraud-sentencing-orders"
-      ]
+        "cc-foundations-general",
+        "cc-appeals-supreme-court"
+      ],
+      "statementHash": "stmt-464bad8c",
+      "sourceVersion": "Justice Canada laws-lois-xml 855cdfc65207a6906c414e09a77d7f93267c5356, C-46 English SHA-256 acfbc183b0281f0e2817193a002a4a1893bb15abf8ebef5e761d3657b794e518 and French SHA-256 b55a7f16c667b5fbe3c6ba37d79570391e8e50f2bdde1f5c5dcf66c91831a679, PIT 2026-07-18, current 2026-07-21. S.C. 2019 c.25 ss.142–149.",
+      "comparators": "not-applicable",
+      "boundary": "not-applicable",
+      "properties": "not-applicable"
     },
     {
       "act": "Criminal Code (C-46)",
