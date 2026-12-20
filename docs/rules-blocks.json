@@ -3060,6 +3060,23 @@
             "Provisions outside the closure",
             "Versions after the pinned date"
           ]
+        },
+        {
+          "layer": "second-reading",
+          "who": "lawyer agent (Google Gemini, Gemini 4 Hydrogen High runner with Gemini Pro Orchestrator Neon isolated statutory advisor)",
+          "date": "2026-12-19",
+          "sourceVersion": "Justice Canada laws-lois-xml commit 855cdfc65207a6906c414e09a77d7f93267c5356; Criminal Code C-46 English (eng/acts/C-46.xml, SHA-256 acfbc183b0281f0e2817193a002a4a1893bb15abf8ebef5e761d3657b794e518) and French (fra/lois/C-46.xml, SHA-256 b55a7f16c667b5fbe3c6ba37d79570391e8e50f2bdde1f5c5dcf66c91831a679), point-in-time 2026-07-18, XML current-date 2026-07-21; S.C. 2015, c. 13 English (annual-statutes-lois-annuelles/en/2015/2015-c13_E.xml, SHA-256 34037195e61043102bbb3120560914e2b2e5566b8834a0baa82f99351df1afeb) and French (annual-statutes-lois-annuelles/fr/2015/2015-c13_F.XML, SHA-256 281b3476d9817598a58a3b401ff57ddb4c4c4de8d9c38ed45cb54a30651429cd)",
+          "scope": "All 23 rules, all 184 fields (23 x 8); full EN/FR comparison across C-46 ss. 379, 380(2), 380.1, 380.2, 381 and S.C. 2015, c. 13, ss. 11, 38–39; filed as second-reading because main does not record the drafter's model family.",
+          "found": "158 ok, 14 wrong, 0 missing, 12 contestable (26 non-ok fields across 14 rules; 7 escalations; 3 gap calls). Wrong: kind x1 (CC-380.1-1 duty vs saving), actor x7 (all 5 penalty rules under Pattern 46: CC-380-2, CC-380.2-4-A, CC-380.2-4-B, CC-381-A, CC-381-B; plus CC-380.3-SAVING and CC-380.4-SAVING), statement x2 (CC-380.1-1, CC-380.2-3-VARY), conditions x1 (CC-380.1-1-E drops FR norme de conduite professionnelle), overrides x2 (CC-380.3-SAVING, CC-380.4-SAVING quoting repeal marker rather than S.C. 2015, c. 13, ss. 38–39), defLinks x1 (CC-380.2-1 surplus CC-2-PROP under Pattern 19). Contestable/escalated: statement x7 (CC-380.1-1-C, -D, -E, CC-380.2-1, CC-380.2-3-APPEAR, CC-380.3-SAVING, CC-380.4-SAVING), conditions x4 (CC-380.1-1-C, -D, CC-380.1-3, CC-380.2-1), defLinks x1 (CC-380-2 FR marchandises / CC-379).",
+          "artifact": "verifications/cc-fraud-sentencing-orders/google-gemini-4-hydrogen-high-2026-12-19.json",
+          "statementHash": "stmt-072ffc30",
+          "clearsJudgementQueue": false,
+          "notChecked": [
+            "Case law",
+            "Guidance divergence",
+            "Provisions outside the closure",
+            "Versions after the pinned date"
+          ]
         }
       ],
       "dependsOn": [
@@ -3095,21 +3112,60 @@
     },
     {
       "act": "Criminal Code (C-46)",
-      "claimIssue": null,
-      "claimedOn": null,
-      "holder": null,
+      "claimIssue": 1779,
+      "claimedOn": "2026-12-19",
+      "holder": "richardsondx",
       "id": "cc-securities-market-trade-secrets",
       "landedOn": null,
-      "notes": "Unclaimed child of Steward-approved eight-way split on retained claim #1671, Ref #976, from cc-fraud-trade (published parent statement hash stmt-464bad8c).",
+      "notes": "35 rules, 6 override edges, 30 definition links, 35 prose conditions and 6 amount entries. Nine scenario cases and ten selected Lean assertions. Scope is the approved child of #1671 under #976. Section 391 took effect July 1, 2020. The source record describes bilingual reservations and the full-subsection accounting links and edges. Final export SHA-256 b51ed4ab10fa2ff4f9371520b4b6baa9c61e0a47a2682a46f1d6ecd4298578ce. Statement hash stmt-464bad8c from claim #1779.",
       "scope": "Part X, ss. 382, 382.1, 383, 384 and 391 (5 live section labels); Steward-approved split on retained claim #1671, Ref #976",
-      "status": "unclaimed",
+      "status": "done",
       "title": "Securities, market manipulation and trade secrets",
-      "updated": "2026-12-18",
-      "verifications": [],
+      "updated": "2026-12-19",
+      "verifications": [
+        {
+          "layer": "second-reading",
+          "who": "Independent source-first OpenAI Codex GPT-6 bilingual reader",
+          "date": "2026-12-19",
+          "sourceVersion": "Justice Canada laws-lois-xml 855cdfc65207a6906c414e09a77d7f93267c5356, C-46 English SHA-256 acfbc183b0281f0e2817193a002a4a1893bb15abf8ebef5e761d3657b794e518 and French SHA-256 b55a7f16c667b5fbe3c6ba37d79570391e8e50f2bdde1f5c5dcf66c91831a679, PIT 2026-07-18, current 2026-07-21. S.C. 2019 c.25 ss.138–141 and 2020 c.1 s.37.",
+          "scope": "All 35 rules against the pinned English and French source at final export b51ed4ab.",
+          "found": "Corrected bilingual wording and definition links were checked. Full-subsection accounting choices are documented.",
+          "artifact": "verifications/cc-securities-market-trade-secrets/codex-bilingual-reading.md",
+          "artifactSha256": "07ac376d8c084adf947acce4052b902101e478f4bb752d0f27926cbbe0a4bbcc",
+          "notChecked": [
+            "Case law and historical versions outside the pin",
+            "Application to particular facts and general summary conviction penalties"
+          ],
+          "statementHash": "stmt-464bad8c",
+          "clearsJudgementQueue": false
+        },
+        {
+          "layer": "cross-family-judge",
+          "who": "Google Gemini 4 Neon via OpenRouter, independent of OpenAI Codex GPT-6",
+          "date": "2026-12-19",
+          "sourceVersion": "Justice Canada laws-lois-xml 855cdfc65207a6906c414e09a77d7f93267c5356, C-46 English SHA-256 acfbc183b0281f0e2817193a002a4a1893bb15abf8ebef5e761d3657b794e518 and French SHA-256 b55a7f16c667b5fbe3c6ba37d79570391e8e50f2bdde1f5c5dcf66c91831a679, PIT 2026-07-18, current 2026-07-21. S.C. 2019 c.25 ss.138–141 and 2020 c.1 s.37.",
+          "scope": "All 35 rules at export 292a50e4, followed by targeted rereading of CC-391-4 on final export b51ed4ab10fa2ff4f9371520b4b6baa9c61e0a47a2682a46f1d6ecd4298578ce.",
+          "found": "The full reread identified refinements to burden classification, disclosure wording and separate override targets. The final targeted reread checked CC-391-4 without finding wrong or contestable fields. Source reading checked the remaining refinements. The penalty link and repeated exception edge are retained for full-subsection accounting. General summary conviction penalties remain outside the slice.",
+          "artifact": "verifications/cc-securities-market-trade-secrets/google-gemini-4-neon.md",
+          "artifactSha256": "6b293a7ff47aa56d3ebe7db202963ee2957c64011c37adbadbf29f6311306918",
+          "notChecked": [
+            "Case law and historical versions outside the pin",
+            "Application to particular facts and general summary conviction penalties"
+          ],
+          "statementHash": "stmt-464bad8c",
+          "clearsJudgementQueue": true
+        }
+      ],
       "dependsOn": [
         "pilot-cc",
+        "cc-appeals-supreme-court",
         "cc-fraud-sentencing-orders"
-      ]
+      ],
+      "statementHash": "stmt-464bad8c",
+      "sourceVersion": "Justice Canada laws-lois-xml 855cdfc65207a6906c414e09a77d7f93267c5356, C-46 English SHA-256 acfbc183b0281f0e2817193a002a4a1893bb15abf8ebef5e761d3657b794e518 and French SHA-256 b55a7f16c667b5fbe3c6ba37d79570391e8e50f2bdde1f5c5dcf66c91831a679, PIT 2026-07-18, current 2026-07-21. S.C. 2019 c.25 ss.138–141 and 2020 c.1 s.37.",
+      "comparators": "not-applicable",
+      "boundary": "not-applicable",
+      "properties": "not-applicable"
     },
     {
       "act": "Criminal Code (C-46)",
@@ -3172,7 +3228,7 @@
       "holder": "djennings016",
       "id": "cc-public-military-stores",
       "landedOn": null,
-      "notes": "15 rules across Criminal Code Part X ss. 416-421 (pinned XML 2026-07-18 / current-date 2026-07-21; EN LF sha256:acfbc183b0281f0e, FR LF sha256:b55a7f16c667b5fb; generator validates both hashes and all quotes/anchors), 9 body-anchored override edges (6 lawful-authority exceptions on ss. 417(1)(a), 417(2), 419(a)-(d); 1 internal encoded s. 420(2)->420(1) statutory defence exception; 2 evidentiary deeming edges on ss. 421(1)-(2)), 6 exact Amount imprisonment caps (2 yr x3, 14 yr x2, 5 yr x1), 5 wired definition providers (CC-2-PERSON via CcAppealsSupremeCourt; CC-2-ORG and CC-2-REP via PartiesDefences; CC-2-PROP via FoundationsGeneral; local CC-417-3), and 3 Lean combination theorems. External closure gaps noted for s. 2 public stores, military, and Canadian Forces. Records amendments (S.C. 2003, c. 21, s. 6.1; S.C. 2018, c. 29, ss. 48-49; S.C. 2019, c. 25, s. 158) and EN/FR drafting nuance in s. 419(b). Standard top-level rule array exported to results/cc-public-military-stores-rules.json (LF sha256:9bb6fd5c80cb236b). Independent blind bilingual second reading (google/gemini-4-neon) passed 15/15 rules and 120/120 core fields (180 total) with 0 defects. Statement hash: stmt-464bad8c (Steward-approved eight-way split on #1671, Ref #976; closes #1774).",
+      "notes": "15 rules across Criminal Code Part X ss. 416-421 (pinned XML 2026-07-18 / current-date 2026-07-21; EN LF sha256:acfbc183b0281f0e, FR LF sha256:b55a7f16c667b5fb; generator validates both hashes and all quotes/anchors), 9 body-anchored override edges (6 lawful-authority exceptions on ss. 417(1)(a), 417(2), 419(a)-(d); 1 internal encoded s. 420(2)->420(1) statutory defence exception; 2 evidentiary deeming edges on ss. 421(1)-(2)), 6 exact Amount imprisonment caps (2 yr x3, 14 yr x2, 5 yr x1), 5 wired definition providers (CC-2-PERSON via CcAppealsSupremeCourt; CC-2-ORG and CC-2-REP via PartiesDefences; CC-2-PROP via FoundationsGeneral; local CC-417-3), and 3 Lean combination theorems. External closure gaps noted for s. 2 public stores, military, and Canadian Forces. Records amendments (S.C. 2003, c. 21, s. 6.1; S.C. 2018, c. 29, ss. 48-49; S.C. 2019, c. 25, s. 158) and EN/FR drafting nuance in s. 419(b). Standard top-level rule array exported to results/cc-public-military-stores-rules.json (LF sha256:9bb6fd5c80cb236b). Independent blind bilingual second reading (google/gemini-4-neon) passed 15/15 rules and 120/120 core fields (180 total) with 0 defects. Statement hash: stmt-464bad8c (Steward-approved eight-way split on #1671, Ref #976; closes #1774). A separate OpenAI Codex GPT-6 bilingual reading of the 15-rule export is recorded in verifications/cc-public-military-stores/codex-bilingual-reading.md.",
       "scope": "Part X, ss. 416–421 (6 live section labels); Steward-approved split on retained claim #1671, Ref #976",
       "status": "done",
       "title": "Public stores and military uniforms",
@@ -3185,6 +3241,22 @@
           "kind": "second-reading",
           "verdict": "pass",
           "artifact": "verifications/cc-public-military-stores/google-gemini-4-neon-2026-12-19.md"
+        },
+        {
+          "layer": "cross-family-judge",
+          "who": "OpenAI Codex GPT-6 independent bilingual reader",
+          "date": "2026-12-19",
+          "sourceVersion": "Justice Canada laws-lois-xml 855cdfc65207a6906c414e09a77d7f93267c5356, C-46 EN/FR, PIT 2026-07-18 current 2026-07-21",
+          "scope": "15 rules, export 9bb6fd5c80cb236b808a081d137faa685f9949e0d51fd0e433ccc4444819dcc8",
+          "found": "Source-first bilingual reading found no required changes to the encoded records. Separate scopes, qualifications, exceptions and evidentiary rules are retained.",
+          "artifact": "verifications/cc-public-military-stores/codex-bilingual-reading.md",
+          "artifactSha256": "dbc87db2522b186bb1c6aa8d9d0e8f4b324a851fb4859d5d8cd346c25845b1e2",
+          "notChecked": [
+            "Case law and historical versions outside the source pin",
+            "Application to particular facts"
+          ],
+          "statementHash": "stmt-464bad8c",
+          "clearsJudgementQueue": true
         }
       ],
       "dependsOn": [
@@ -3242,6 +3314,24 @@
           ],
           "statementHash": "stmt-671411fd",
           "clearsJudgementQueue": false
+        },
+        {
+          "layer": "cross-family-judge",
+          "who": "Independent cross-family lawyer agent, Google Gemini (Gemini 4 Hydrogen High; independent batch reviews on Orchestrator Neon)",
+          "date": "2026-12-19",
+          "sourceVersion": "Criminal Code (C-46), Justice Canada laws-lois-xml commit 855cdfc65207a6906c414e09a77d7f93267c5356; point-in-time 2026-07-18, current-to 2026-07-21 (consolidation 2026-07-22); EN SHA-256 acfbc183b0281f0e2817193a002a4a1893bb15abf8ebef5e761d3657b794e518; FR SHA-256 b55a7f16c667b5fbe3c6ba37d79570391e8e50f2bdde1f5c5dcf66c91831a679",
+          "scope": "44 of 44 rules × 8 fields (352 field verdicts) plus bilingual EN/FR pass, Part XI ss. 428–430",
+          "found": "4 rules all ok (CC-428, CC-429-1, CC-430-4.101, CC-430-8); 40 rules with findings: 42 wrong (actor x24 [Pattern 46 on 18 penalty rules + CC-430-4.11, CC-430-6, CC-430-6-a..c, CC-430-7], kind x4 [CC-430-4.11, CC-430-6-a..c], statement x4 [CC-430-4.101-b..d Pattern 102/89/40, CC-430-4.11], conditions x9 [CC-430-4.11 & 4.11-a-i..c MEMORIAL x6, CC-430-6, CC-430-6-c, CC-430-7], overrides x1 [CC-429-2 Pattern 52]), 30 missing (defLinks x26 [CC-2-PERSON x18, CC-429-1 x8], overrides x4 [CC-430-4.11, CC-430-6-a..c]), 40 contestable (kind x2, actor x2, statement x19, conditions x12, overrides x4, defLinks x1); 7 gap calls and 7 Layer 6 escalations. Disagrees with prior OpenAI Codex GPT-6 second-reading-final.md pass on 40 rules (112 non-ok field verdicts).",
+          "artifact": "verifications/cc-mischief-general/google-gemini-4-hydrogen-high-2026-12-19.json",
+          "artifactSha256": "18942f5717be664a7264fc78451d01295b2d29661c1847915f284c2e967246c7",
+          "notChecked": [
+            "case law",
+            "guidance divergence",
+            "provisions outside the closure",
+            "versions after the pinned date"
+          ],
+          "statementHash": "stmt-671411fd",
+          "clearsJudgementQueue": true
         }
       ],
       "dependsOn": [
@@ -5668,20 +5758,101 @@
     },
     {
       "act": "Criminal Code (C-46)",
-      "claimIssue": null,
-      "claimedOn": null,
-      "holder": null,
+      "claimIssue": 1556,
+      "claimedOn": "2026-12-17",
+      "holder": "IntoTheDerk",
       "id": "cc-jury-trial-evidence",
       "landedOn": null,
-      "notes": "Split from cc-jury-trials per Steward's decision on claim issue #1510. This partition retains #1510 and predecessor #975.",
+      "notes": "40 rules: 39 records across the nine scoped sections plus linked s. 2 definition CC-2-VALUABLE-MINERAL; 4 definition-kind records, 13 permissions, 15 duties, 4 powers, 4 prohibitions. Four override edges (3 internal, 1 external), 4 combination theorems, 8 Lean golden assertions, 25 definition links and 65 prose conditions. No typed formulas. Definition closure: CC-2-PERSON and CC-2-PROSECUTOR from cc-appeals-supreme-court; CC-321-FALSE-DOCUMENT and CC-321-CREDIT-CARD from cc-theft-robbery. The credit-card definition is used for the s. 342 referral, distinct from the express s. 321 false-document cross-reference. Identity information is encoded locally by reference to s. 402.1; its full definition and other gaps are named in the closure record. The legal effect of bilingual differences remains reserved. Section 656 creates a rebuttable evidentiary presumption; the kind and deeming-edge classification remain documented taxonomy limitations. Full and targeted Google Gemini 4 Neon review evidence and dispositions are in verifications/cc-jury-trial-evidence/independent-gemini-review-2026-12-19.json and independent-gemini-c1-review-2026-12-19.json; the prior Codex receipt applies to its historical export. Comparator scan clean with no typed formulas; boundary and properties are not applicable. No CBCA or provincial securities-statute intersection. Canonical statement hash stmt-098ae638, claim #1556. Source Justice Canada paired Criminal Code XML commit 855cdfc65207a6906c414e09a77d7f93267c5356, EN/FR point-in-time 2026-07-18.",
       "scope": "Part XX: ss. 655 to 659, including 657.1 to 657.4. Split from cc-jury-trials per Steward's decision on claim issue #1510.",
-      "status": "unclaimed",
+      "status": "done",
       "title": "Jury trial evidence",
-      "updated": "2026-12-17",
-      "verifications": [],
+      "updated": "2026-12-19",
+      "verifications": [
+        {
+          "layer": "second-reading",
+          "who": "independent blind second-reading agent, separate fresh run; same model family as drafter",
+          "agentRole": "federal Criminal Code rules-block second reader",
+          "modelFamilyAndVersion": "OpenAI Codex GPT-6 Luna",
+          "date": "2026-12-19",
+          "sourceVersion": "Justice Canada laws-lois-xml commit 855cdfc65207a6906c414e09a77d7f93267c5356; Criminal Code C-46 English and French, point-in-time 2026-07-18; scoped extracts in verifications/cc-jury-trial-evidence/",
+          "scope": "All 39 rules reviewed against paired scoped text and docs/rule-shape.md. Tallies below are from the follow-up verdict file for the corrected draft; the earlier draft's findings are recorded separately in steward-second-reading-final.md.",
+          "found": "2 sustained findings applied and accepted on recheck; 0 not sustained and 0 unresolved. Corrections by field: statement 2, conditions 1, kind 0, actor 0, overrides 0, quote 0. The s. 657.1(2)(c.1) bilingual wording difference and its legal effect remain reserved.",
+          "artifact": "verifications/cc-jury-trial-evidence/independent-second-reading-2026-12-18.json and verifications/cc-jury-trial-evidence/steward-second-reading-final.md",
+          "notChecked": [
+            "Legal effect of the s. 657.1(2)(c.1) English/French divergence",
+            "Case law, guidance, provisions outside the scoped source packet, and versions after the pinned source"
+          ],
+          "statementHash": "stmt-098ae638",
+          "clearsJudgementQueue": false
+        },
+        {
+          "layer": "second-reading",
+          "who": "Independent blind second reader, fresh run; same model family as drafter",
+          "agentRole": "Federal Criminal Code rules-block second reader",
+          "modelFamilyAndVersion": "OpenAI Codex GPT-6 Luna",
+          "date": "2026-12-19",
+          "sourceVersion": "Justice Canada laws-lois-xml commit 855cdfc65207a6906c414e09a77d7f93267c5356; Criminal Code C-46 EN/FR, point-in-time 2026-07-18; scoped extracts in verifications/cc-jury-trial-evidence/",
+          "scope": "All 40 final rules and kind, actor, statement, conditions, overrides, quote and defLinks fields checked against the paired extracts and docs/rule-shape.md. Exact rules export SHA-256 is recorded in the receipt.",
+          "found": "Final reread: 0 sustained findings, 5 not-sustained checks, 1 unresolved taxonomy issue for CC-656.kind. Correction history from two earlier exports: 8 sustained and applied findings, 3 not sustained, 0 unresolved; corrections by field: statement 4, conditions 1, kind 8, defLinks 1, all other reviewed fields 0.",
+          "artifact": "verifications/cc-jury-trial-evidence/independent-second-reading-2026-12-19.json",
+          "artifactSha256": "157f91e0de9d05519d7228b6c1cb2bf8962321d25c748c767cda6b517c91de2a",
+          "notChecked": [
+            "Legal effect of the s. 657.1(2)(c.1) English/French wording difference",
+            "Case law and versions after the pinned source",
+            "Maintainer decision on a dedicated evidentiary-presumption rule kind"
+          ],
+          "statementHash": "stmt-098ae638",
+          "clearsJudgementQueue": false
+        },
+        {
+          "layer": "second-reading",
+          "who": "independent blind second reader, fresh isolated subagent run",
+          "agentRole": "independent blind second reader for targeted c.1 correction",
+          "modelFamilyAndVersion": "OpenAI Codex GPT-6 Luna",
+          "date": "2026-12-19",
+          "sourceVersion": "Justice Canada laws-lois-xml commit 855cdfc65207a6906c414e09a77d7f93267c5356; Criminal Code C-46 EN/FR, point-in-time 2026-07-18; paired scoped and §§321/342 dependency extracts",
+          "scope": "Historical same-family targeted reread of the author export aad286e6; the final cross-family receipt covers the corrected export.",
+          "found": "All 7 fields right; 0 wrong, limited or unresolved. Both bilingual alternatives are preserved without a legal-effect conclusion. The Part IX s. 321 credit-card link through s. 342 is distinguished from the express s. 321 false-document link.",
+          "artifact": "verifications/cc-jury-trial-evidence/independent-second-reading-2026-12-19-targeted.json",
+          "artifactSha256": "a61abe9f20f08ba085df564ab7830d8f6547a738192f00155de466c865073259",
+          "reviewedExportSha256": "aad286e6f172616b0046e0f4663cca59a15a96cbb9a6d2340baada71ce4cc5e1",
+          "sourceHashes": {
+            "EN": "70ba9fd981b10c85c32029cae10b58e31c4c6b49db955830d0bb6d8c6f2b58ec",
+            "FR": "cd9f2a46ac2598074dfba860d1209647861248c50cddb4cde70341211f43ede7"
+          },
+          "notChecked": [],
+          "statementHash": "stmt-098ae638",
+          "clearsJudgementQueue": false
+        },
+        {
+          "layer": "second-reading",
+          "who": "Independent Google Gemini 4 Neon reading",
+          "agentRole": "federal Criminal Code bilingual corrective reviewer",
+          "modelFamilyAndVersion": "Google Gemini 4 Neon",
+          "date": "2026-12-19",
+          "sourceVersion": "Justice Canada paired Criminal Code XML, laws-lois-xml 855cdfc65207a6906c414e09a77d7f93267c5356, EN/FR point-in-time 2026-07-18",
+          "scope": "Targeted reread of the changed §657.1(2)(c.1) rule and credit-card definition link. The prior receipt covers the previous full export and its targeted corrections.",
+          "found": "The changed §657.1(2)(c.1) rule and §321 credit-card referral were reread against paired sources. Full and earlier targeted reviews are bound to their own recorded exports.",
+          "artifact": "verifications/cc-jury-trial-evidence/independent-gemini-c1-review-2026-12-19.json",
+          "artifactSha256": "54836a8db08b34fce80c49fd5bdc629deeb8cecc77f1514a97dfe37562b4eadd",
+          "notChecked": [
+            "No new full-block review was performed. The legal effect of bilingual wording differences and §656 presumption taxonomy remain reserved."
+          ],
+          "statementHash": "stmt-098ae638",
+          "clearsJudgementQueue": false
+        }
+      ],
       "dependsOn": [
-        "pilot-cc"
-      ]
+        "pilot-cc",
+        "cc-theft-robbery",
+        "cc-appeals-supreme-court"
+      ],
+      "sourceVersion": "Justice Canada laws-lois-xml commit 855cdfc65207a6906c414e09a77d7f93267c5356; Criminal Code C-46 EN/FR; point-in-time 2026-07-18; XML current-date 2026-07-21",
+      "date": "2026-12-19",
+      "comparators": "run-clean",
+      "boundary": "not-applicable",
+      "properties": "not-applicable"
     },
     {
       "act": "Criminal Code (C-46)",
@@ -5922,6 +6093,24 @@
           ],
           "statementHash": "stmt-1ef89170",
           "clearsJudgementQueue": false
+        },
+        {
+          "layer": "cross-family-judge",
+          "who": "Independent bilingual cross-family judge (Layer 4), Google Gemini (Gemini 4 Hydrogen High runner + Gemini Pro Orchestrator Neon isolated statutory advisor), blind to drafter and prior second-reading reasoning",
+          "date": "2026-12-19",
+          "sourceVersion": "Justice Canada laws-lois-xml commit 855cdfc65207a6906c414e09a77d7f93267c5356; C-46 EN/FR point-in-time 2026-07-18, XML current-date 2026-07-21",
+          "scope": "14 of 14 rules and 112 of 112 fields (kind, actor, statement, conditions, amounts, formula, overrides, defLinks), active bilingual C-46 ss. 672.2 and 672.21, point-in-time 2026-07-18, with verbatim XML anchor verification and Layer 0-2 checks",
+          "found": "2 of 14 rules ok on all 8 fields (87 ok, 12 wrong, 4 missing, 9 contestable across 112 fields; 6 gap calls; 3 Layer 6 escalations; 0 anchor failures). Wrong (12): CC-672.21-1.{statement,conditions} (drops 'the course', omits FR 'dans le cadre'/'prepose' in conditions, embeds Pattern 95 editorial reservation in conditions[2]); CC-672.21-2.conditions (broken disjunction in conditions[0]); CC-672.21-3.conditions (conditions[1] omits paras. (c)-(g) non-purpose predicates); CC-672.21-3-c.{conditions,defLinks} (drops 'for review' and 'finding that an accused is a high-risk accused'; surplus contrary-intention CC-672.1-COURT per FR 'a la cour'/s. 672.84 and missing CC-672.1-REVIEW-BOARD); CC-672.21-3-d.{statement,conditions} (mutates s. 2 'newly-born child' < 1 yr to 'newborn child' without gap call; conditions[2] drops 'was disturbed' and 'commission of'); CC-672.21-3-e.conditions (drops s. 16(1) exemption standard behind shorthand and compresses 'commission of'); CC-672.21-3-f.conditions (narrows 'in any proceeding' to 'in the proceeding'); CC-672.21-3-g.{statement,conditions} (drops 'any'/'quelques procedures que ce soit' and narrows 'an accused'/'une personne accusee' to 'The accused'). Missing (4): CC-2-PERSON on CC-672.2-1, CC-672.21-1, CC-672.21-2; CC-672.1-ASSESSMENT on CC-672.2-2. Contestable (9): kind x8 on CC-672.21-3 and (a)-(g) (permission vs exemption); CC-672.21-3-f.statement ('in a proceeding'). Bilingual pass (14/14): 8 agree, 4 diverge-shared-meaning, 2 diverge-escalate. Disagrees with Steward final pass on 25 fields across 12 rules. No rules were modified.",
+          "artifact": "verifications/cc-mental-disorder-report-privilege/google-gemini-4-hydrogen-high-2026-12-19.json",
+          "artifactSha256": "0b09b348053e16f0936f9ea9a5f94dff8768251aac34fd2641208123a2ae9478",
+          "notChecked": [
+            "case law",
+            "guidance divergence",
+            "provisions outside the closure",
+            "versions after the pinned date"
+          ],
+          "statementHash": "stmt-a3196a3b",
+          "clearsJudgementQueue": true
         }
       ],
       "dependsOn": [
@@ -6081,21 +6270,74 @@
     },
     {
       "act": "Criminal Code (C-46)",
-      "claimIssue": null,
-      "claimedOn": null,
-      "holder": null,
+      "claimIssue": 1755,
+      "claimedOn": "2026-12-19",
+      "holder": "richardsondx",
       "id": "cc-mental-disorder-hearing-procedure",
       "landedOn": null,
-      "notes": "Unclaimed remainder child. Split approved by Steward on retained parent claim #1404 (preceding procedure and sentencing split #975). Recheck sizing on this single dense section before drafting.",
+      "notes": "39 rules covering the operative §672.5 subsections, 3 priority edges, 148 links to 16 landed definition records and 39 prose conditions. Scope excludes repealed subsection (16). Both sources place amended subsections (13)–(13.04) at July 15, 2026. Three lexical English accounting notices are addressed in the source record; French accounting is clear. The historical same-family bilingual reread confirmed the prior export. The subsequent correction links the landed section 2 counsel definition on eight rules and records the 2015 filing-date saving and later archive comparison in the source record. A subsequent correction states both informality benchmarks and closes the transferred-accused and participating-parties definition links. Statement hash: stmt-a312f53e from claim #1755. Retains split parent #1404 and predecessor #975. Gemini 4 Neon historical and targeted reviews are recorded in verifications/cc-mental-disorder-hearing-procedure/google-gemini-4-neon-2026-12-19.md.",
       "scope": "Part XX.1, s. 672.5 only. Split approved by Steward on claim issue #1404",
-      "status": "unclaimed",
+      "status": "done",
       "title": "Disposition hearing procedure",
-      "updated": "2026-12-16",
-      "verifications": [],
+      "updated": "2026-12-19",
+      "verifications": [
+        {
+          "layer": "second-reading",
+          "who": "Separate Steward bilingual reviewer, OpenAI Codex GPT-6, same model family",
+          "date": "2026-12-19",
+          "sourceVersion": "Justice Canada laws-lois-xml 855cdfc65207a6906c414e09a77d7f93267c5356, paired C-46 at July 18, 2026",
+          "scope": "Historical whole-export reread of all 39 rules of subsection 672.5, including scoped reservations and July remote appearance commencement. Applies to the export at SHA-256 7af54492fdfc17f885f07fdf3af82c965d474da23cdb5fc658f37879a5446b74.",
+          "found": "All corrected records passed. Verified the 39 English rule anchors and three priority anchors, 138 links and 39 conditions.",
+          "notChecked": [
+            "Resolution of reserved bilingual differences, interpretation beyond the scoped provisions and current or prior versions outside the source pin."
+          ],
+          "artifact": "verifications/cc-mental-disorder-hearing-procedure/final.md",
+          "artifactSha256": "acf641c862d593c4f09516505d01af1e58ac46deebb822c9a85e0a236aee6163",
+          "statementHash": "stmt-a312f53e",
+          "clearsJudgementQueue": false
+        },
+        {
+          "layer": "cross-family-judge",
+          "who": "Independent bilingual Moonshot Kimi K3 (provider model kimi-k3), different family from the OpenAI Codex GPT-6 drafter",
+          "date": "2026-12-19",
+          "sourceVersion": "Justice Canada laws-lois-xml 855cdfc65207a6906c414e09a77d7f93267c5356; C-46 English SHA-256 acfbc183b0281f0e2817193a002a4a1893bb15abf8ebef5e761d3657b794e518 and French SHA-256 b55a7f16c667b5fbe3c6ba37d79570391e8e50f2bdde1f5c5dcf66c91831a679; point in time 2026-07-18; edition current to 2026-07-21.",
+          "scope": "Historical bilingual review of 39 rules and 312 fields at export SHA-256 7af54492fdfc17f885f07fdf3af82c965d474da23cdb5fc658f37879a5446b74. Targeted bilingual recheck of the eight amended counsel definition links at prior corrective export SHA-256 f75d3146eb6add79c710163d7abd0380f6e140ba4f5ba0e588a7a63a70440277. Final exact recheck of the four fields changed across three records, plus seven context fields, at current export SHA-256 290e079cb2e30e3886d8539d7f7ee3efe2d5c6be421e58ec1abf349b1863bf9d.",
+          "found": "Historical provider verdict: 272 OK, 39 not applicable and one incorrect kind finding set aside because s. 672.5(13.1) already was a permission. The reviewed corrective export passed all eight changed CC-2-COUNSEL links, with no findings. The final exact export passed all four further changed fields and seven context fields, with no findings. Other rule fields match the preceding reviewed export.",
+          "artifact": "verifications/cc-mental-disorder-hearing-procedure/kimi-k3-cross-family-2026-12-19.json",
+          "artifactSha256": "a26e9270731849f22606f9fb6c4692d10107d389fe2d4f450d4e9d1cb73ae839",
+          "notChecked": [
+            "Case law, guidance divergence, reserved bilingual outcomes, external provincial authorization and legal aid, and legal versions outside the source pin."
+          ],
+          "statementHash": "stmt-a312f53e",
+          "clearsJudgementQueue": true
+        },
+        {
+          "layer": "cross-family-judge",
+          "who": "Google Gemini 4 Neon via OpenRouter, independent of OpenAI Codex GPT-6",
+          "date": "2026-12-19",
+          "sourceVersion": "Justice Canada laws-lois-xml 855cdfc65207a6906c414e09a77d7f93267c5356; C-46 English SHA-256 acfbc183b0281f0e2817193a002a4a1893bb15abf8ebef5e761d3657b794e518 and French SHA-256 b55a7f16c667b5fbe3c6ba37d79570391e8e50f2bdde1f5c5dcf66c91831a679; point in time 2026-07-18; edition current to 2026-07-21.",
+          "scope": "39 historical rules at 7af54492, then three corrected rules at final export 290e079cb2e30e3886d8539d7f7ee3efe2d5c6be421e58ec1abf349b1863bf9d.",
+          "found": "Three source findings corrected and passed on targeted reread. Proposed Attorney General links outside the express scope of 672.1(2) were declined.",
+          "artifact": "verifications/cc-mental-disorder-hearing-procedure/google-gemini-4-neon-2026-12-19.md",
+          "artifactSha256": "743b0f5e7cb71d65a474bcdd7dd0f8dfa09071dfe2fdebdbcec81b73da850edb",
+          "notChecked": [
+            "Case law, guidance divergence, reserved bilingual outcomes, external provincial authorization and legal aid, and legal versions outside the source pin."
+          ],
+          "statementHash": "stmt-a312f53e",
+          "clearsJudgementQueue": false
+        }
+      ],
       "dependsOn": [
         "pilot-cc",
-        "cc-mental-disorder-definitions"
-      ]
+        "cc-mental-disorder-definitions",
+        "cc-foundations-general",
+        "cc-appeals-supreme-court",
+        "cc-jury-qualifications-empanelling"
+      ],
+      "sourceVersion": "Justice Canada laws-lois-xml 855cdfc65207a6906c414e09a77d7f93267c5356; July 18, 2026 point in time; English and French",
+      "comparators": "not-applicable",
+      "boundary": "not-applicable",
+      "properties": "not-applicable"
     },
     {
       "act": "Criminal Code (C-46)",
@@ -7437,20 +7679,55 @@
     },
     {
       "act": "Criminal Code (C-46)",
-      "claimIssue": null,
-      "claimedOn": null,
-      "holder": null,
+      "claimIssue": 1778,
+      "claimedOn": "2026-12-19",
+      "holder": "richardsondx",
       "id": "cc-remediation-agreements-a",
       "landedOn": null,
-      "notes": "Unclaimed remainder child of cc-attendance-remediation, split approved by Steward on claim issue #1221 (statement hash stmt-bb984339). Scope: Part XXII.1, ss. 715.3 to 715.33. Verify applicable provisions, definition closure, and the July 18, 2026 alternative-measures transition where relevant before encoding.",
+      "notes": "33 rules in CaLaw/Rules/CcRemediationAgreementsA.lean, generated by tools/rules_cc-remediation-agreements-a.py from the paired pinned Code. Four override edges, 71 definition links and 6 prose conditions. No typed formulas. Section 715.3 definitions and third-party authorization are already encoded in cc-remediation-agreements-approval and reused. Section 715.34 is referenced for the admissibility exception. Section 406 of S.C. 2018, c. 12 permits agreements for offences alleged before commencement and applies the Part definitions. Section 409 provides commencement on the 90th day after assent, September 19, 2018. The source pin governs current text. Accounting reports zero unaccounted items. Statement hash: stmt-4b3d5212, from claim issue #1778 and the approved parent split #1221. Section 2 representative remains an unencoded definition gap. Paragraph 715.32(2)(g) records the bilingual difference and reserves the reach of convictions elsewhere.",
       "scope": "Part XXII.1, ss. 715.3 to 715.33; sub-block of cc-attendance-remediation, split approved by Steward on claim issue #1221",
-      "status": "unclaimed",
+      "status": "done",
       "title": "Remediation agreements A",
-      "updated": "2026-12-16",
-      "verifications": [],
+      "updated": "2026-12-19",
+      "verifications": [
+        {
+          "date": "2026-12-19",
+          "sourceVersion": "Justice Canada laws-lois-xml 855cdfc65207a6906c414e09a77d7f93267c5356 C-46 EN/FR, PIT 2026-07-18",
+          "statementHash": "stmt-4b3d5212",
+          "layer": "second-reading",
+          "who": "Independent coordinating OpenAI Codex GPT-6 agent",
+          "scope": "Bilingual source reading of all operative provisions and existing 715.3(2) provider.",
+          "found": "Confirmed gates, factors, notices and exception. Narrow subsequent corrections recorded.",
+          "artifact": "verifications/cc-remediation-agreements-a/second-reading.md",
+          "artifactSha256": "2cc17f1bcad16b3134183ba56672890a440604e279c9f12b96c255a60c08dcf2",
+          "notChecked": [
+            "Case law",
+            "Later versions"
+          ],
+          "clearsJudgementQueue": false
+        },
+        {
+          "date": "2026-12-19",
+          "sourceVersion": "Justice Canada laws-lois-xml 855cdfc65207a6906c414e09a77d7f93267c5356 C-46 EN/FR, PIT 2026-07-18",
+          "statementHash": "stmt-4b3d5212",
+          "layer": "cross-family-judge",
+          "who": "Google Gemini 4 Neon via OpenRouter",
+          "scope": "33 rules on export d7e9e8e7a37842118865e3850f642c4d1f45f9c132d78ec88aee90558be0bf4a; targeted 715.32(2)(g) rereads through export 2babdfa097b0f8a4d3449b8bd61d544e468ccc011ef35293cf0407b9dcf12e49.",
+          "found": "Corrected links, duplicate link and interpretive gloss. Final narrow wording preserves the bilingual reservation and named representative gap.",
+          "artifact": "verifications/cc-remediation-agreements-a/gemini-review.md",
+          "artifactSha256": "bcac37ec5c85e0032283d31b7c7239ffac8d67bd5696997cc2dd944e8378fa06",
+          "notChecked": [
+            "Case law and later versions",
+            "Lean and Python execution by the model"
+          ],
+          "clearsJudgementQueue": true
+        }
+      ],
       "dependsOn": [
-        "pilot-cc"
-      ]
+        "pilot-cc",
+        "cc-remediation-agreements-approval"
+      ],
+      "sourceVersion": "Justice Canada laws-lois-xml 855cdfc65207a6906c414e09a77d7f93267c5356, C-46 EN/FR, point-in-time 2026-07-18; current 2026-07-21"
     },
     {
       "act": "Criminal Code (C-46)",
@@ -8009,17 +8286,110 @@
     },
     {
       "act": "Criminal Code (C-46)",
+      "claimIssue": 1754,
+      "claimedOn": "2026-12-19",
+      "holder": "richardsondx",
+      "id": "cc-summary-peace-bond-forced-marriage",
+      "landedOn": null,
+      "notes": "21 rules cover §810.02, all nine live subsections and all seven lettered paragraphs. Four edges, one internal, 53 definition links, 37 prose conditions marked as debt, three duration amount entries, two combination theorems and seventeen Lean golden checks. English and French accounting each report zero unaccounted items; comparator scan covers zero formula rules. The source packet preserves adult non-entry, the separate youth forum and sanctions, and the Penunsi reservation on Part XVI. The first approved child was split from cc-summary-peace-bond-special; references retained #1754, #1512 and #975. Exact child brief returned HTTP 404 in preflight. Separately computed child fingerprint stmt-b9916a25. Separate same-family source-first reread applied and cleared two statement findings, with the other 19 records unchanged. Separate Moonshot Kimi K3 initial and two corrective phases closed all 15 findings on the final disposition and rechecked the last shared passport predicate. Statement hash: stmt-34039b28, from claim issue 1754. An additional independent Gemini review of the exact export is recorded in google-gemini-4-neon-2026-12-19.md.",
+      "scope": "Part XXVII, s. 810.02.",
+      "status": "done",
+      "title": "Summary peace bond for forced or underage marriage",
+      "updated": "2026-12-19",
+      "comparators": "not-applicable",
+      "boundary": "not-applicable",
+      "properties": "not-applicable",
+      "dependsOn": [
+        "pilot-cc",
+        "cc-summary-conviction-commencement",
+        "cc-appeals-supreme-court",
+        "cc-sexual-offences",
+        "cc-conjugal-marriage",
+        "cc-summary-recognizance-administration"
+      ],
+      "sourceVersion": "Justice Canada laws-lois-xml 855cdfc65207a6906c414e09a77d7f93267c5356; C-46 and Y-1.5 EN/FR; point in time 2026-07-18; XML current to 2026-07-21.",
+      "date": "2026-12-19",
+      "verifications": [
+        {
+          "layer": "second-reading",
+          "who": "Independent Steward second reader, OpenAI Codex GPT-6 family, separate same-family context",
+          "date": "2026-12-19",
+          "sourceVersion": "Justice Canada laws-lois-xml 855cdfc65207a6906c414e09a77d7f93267c5356; C-46 and Y-1.5 EN/FR; point in time 2026-07-18; XML current to 2026-07-21.",
+          "scope": "Earlier same-family source-first review and corrective reread, tied to the earlier exact export identified in that receipt.",
+          "found": "Two statement refinements sustained and applied in §810.02(6)(c) and the §810.02(7) assessment. The corrected statements passed and the other 19 rule records are unchanged. Exact export SHA-256 4a1586ed88b6fd23b794b8fef2c758af5ece12922754377d95cf031ce45c0228.",
+          "notChecked": [
+            "Case-specific determinations, full cross-Act procedure, and post-pin changes",
+            "Mechanical build verification and cross-family judgement"
+          ],
+          "artifact": "verifications/cc-summary-peace-bond-forced-marriage/steward-second-reading-final.md",
+          "artifactSha256": "ac4907d9da56fb7cace963804a5e241ddd78a476e275c24c8a93e4ad28da1100",
+          "statementHash": "stmt-34039b28",
+          "clearsJudgementQueue": false
+        },
+        {
+          "layer": "cross-family-judge",
+          "who": "Moonshot AI Kimi K3 (kimi-k3 via Ollama Cloud), independent of OpenAI Codex GPT-6",
+          "date": "2026-12-19",
+          "sourceVersion": "Justice Canada laws-lois-xml 855cdfc65207a6906c414e09a77d7f93267c5356; C-46 and Y-1.5 EN/FR; point in time 2026-07-18; XML current to 2026-07-21.",
+          "scope": "Whole 21-rule initial statutory review with two targeted corrective rereads, including the final shared travel-document possession or control condition.",
+          "found": "All 15 initial findings disposed of. The first recheck closed 14. The final recheck confirms the remaining condition and the preserved bilingual naming reservation. Exact final export SHA-256 858a550e2392f8e7f83168e97e797c509763a8019fbfd88ec7eb0d8146c87994.",
+          "notChecked": [
+            "Kernel, generator and protected CI, which are independently checked",
+            "Post-pin amendments, case-specific findings and the reserved statutory gaps"
+          ],
+          "artifact": "verifications/cc-summary-peace-bond-forced-marriage/moonshot-kimi-k3-2026-12-19.md",
+          "artifactSha256": "7fdd57d497adf1db384811383d0a4737108e2d09588676244889403bee93bf22",
+          "statementHash": "stmt-34039b28",
+          "clearsJudgementQueue": true
+        },
+        {
+          "layer": "cross-family-judge",
+          "who": "Google Gemini 4 Neon, independent of OpenAI Codex GPT-6",
+          "date": "2026-12-19",
+          "sourceVersion": "Justice Canada laws-lois-xml 855cdfc65207a6906c414e09a77d7f93267c5356; C-46 and Y-1.5 EN/FR, point in time 2026-07-18, current to 2026-07-21.",
+          "scope": "All 21 rules in export SHA-256 858a550e2392f8e7f83168e97e797c509763a8019fbfd88ec7eb0d8146c87994. Supplemented bilingual packet includes Code §§2, 785 and YCJA §§2, 13, 14 and 42.",
+          "found": "All 21 rules returned clean field verdicts. External classification definitions and implementation of linked providers remain outside the review.",
+          "notChecked": [
+            "External object classification definitions",
+            "Implementation of linked definition providers, Lean and mechanical checks",
+            "Case-specific determinations and post-pin changes"
+          ],
+          "artifact": "verifications/cc-summary-peace-bond-forced-marriage/google-gemini-4-neon-2026-12-19.md",
+          "artifactSha256": "022c4e1bd01bfaeeb912c76d4cd867accf390b07f32dfb45da952120dab3d20f",
+          "statementHash": "stmt-34039b28",
+          "clearsJudgementQueue": false
+        }
+      ]
+    },
+    {
+      "act": "Criminal Code (C-46)",
       "claimIssue": null,
       "claimedOn": null,
       "holder": null,
-      "id": "cc-summary-peace-bond-special",
+      "id": "cc-summary-peace-bond-terrorism",
       "landedOn": null,
-      "notes": "Unclaimed child of Steward-approved split on retained claim #1512, from cc-summary-convictions under #975 (published parent statement hash stmt-972498b6).",
-      "scope": "Part XXVII, ss. 810.011, 810.02 and 810.03; Steward-approved split on retained #1512, Ref #975.",
+      "notes": "Unclaimed whole-section sibling of the split approved on #1754, under retained #1512 and #975. Published parent statement hash stmt-34039b28. Recheck dependency closure and sizing at claim.",
+      "scope": "Part XXVII, s. 810.011.",
       "status": "unclaimed",
-      "title": "Summary peace bonds for special proceedings",
-      "updated": "2026-12-17",
-      "verifications": [],
+      "title": "Summary peace bond for fear of a terrorism offence",
+      "updated": "2026-12-19",
+      "dependsOn": [
+        "pilot-cc",
+        "cc-summary-conviction-commencement"
+      ]
+    },
+    {
+      "act": "Criminal Code (C-46)",
+      "claimIssue": null,
+      "claimedOn": null,
+      "holder": null,
+      "id": "cc-summary-peace-bond-intimate-partner",
+      "landedOn": null,
+      "notes": "Unclaimed whole-section sibling of the split approved on #1754, under retained #1512 and #975. Published parent statement hash stmt-34039b28. Recheck dependency closure and sizing at claim.",
+      "scope": "Part XXVII, s. 810.03.",
+      "status": "unclaimed",
+      "title": "Summary peace bond for fear of domestic violence",
+      "updated": "2026-12-19",
       "dependsOn": [
         "pilot-cc",
         "cc-summary-conviction-commencement"
@@ -12335,6 +12705,23 @@
           ],
           "statementHash": "stmt-7c0cda15",
           "clearsJudgementQueue": true
+        },
+        {
+          "artifact": "verifications/cc-false-pretences/grok-bot-2026-12-19.md and verifications/cc-false-pretences/grok-bot-2026-12-19.json",
+          "date": "2026-12-19",
+          "found": "Independent second reading on main a98b04956: 23 of 23 rules, 184 fields (all 8): 167 ok, 0 wrong, 14 contestable, 3 missing; 9 of 23 rules (CC-361-1, CC-361-3, CC-362-1B, CC-362-1C, CC-362-1D, CC-362-2A-I, CC-362-3A, CC-363-B, CC-363-I) right on every field. Defects (missing conditions): CC-362-1A omits obtaining/causing delivery; CC-363-A omits the five operative verbs (execute, make, accept, endorse, destroy); CC-364-1-OFF omits 'fraudulently' ('frauduleusement'). Contestable: Pattern 95 non-operative commentary embedded in 10 statements (CC-362-2A-II, CC-362-2B-I, CC-362-2B-II, CC-362-3B, CC-362-5, CC-363-S, CC-364-1-OFF, CC-364-1-S, CC-364-2, CC-364-3); CC-361-2 impersonal actor and condition polarity shift; self-targeting exception edges and unencoded deeming targets on CC-362-4 and CC-364-2. 5 gap calls (including s. 2 'writing' / 'écrit', not listed in sources.md), 1 escalation (s. 362(2) testamentary-instrument/low-value overlap). Confirms all three missing-condition defects recorded by the 2026-12-17 cross-family judge; 161 of 184 fields agree with it. No rule was changed by this run.",
+          "layer": "second-reading",
+          "notChecked": [
+            "French version: covered; every scoped provision (ss. 361-365) was read in full in English and French.",
+            "case law: outside the packet by design.",
+            "guidance divergence: no guidance counterpart consulted.",
+            "provisions outside the closure: ss. 2, 322, 334, 785, 787 and Bills of Exchange Act ss. 16(1), 165(1), 176(1) read only for gap calls.",
+            "versions after the pinned date: not checked.",
+            "Statement hash stmt-7c0cda15: not recomputed."
+          ],
+          "scope": "23 of 23 rules, 184 fields (kind, actor, statement, conditions, amounts, formula, overrides, defLinks) against the full English and French text of ss. 361 to 365. Mechanical layers re-run: rules_cc-false-pretences.py checks pass, golden and counts checks pass, design rules 0 errors, law history and semantic tests OK, accounting 0 items, comparators 0 items, regeneration check PASS; this run changes no .lean file.",
+          "sourceVersion": "Justice Canada laws-lois-xml commit 855cdfc65207a6906c414e09a77d7f93267c5356; Criminal Code C-46 English and French; point-in-time 2026-07-18, XML current-date 2026-07-21; EN SHA-256 acfbc183b0281f0e2817193a002a4a1893bb15abf8ebef5e761d3657b794e518; FR SHA-256 b55a7f16c667b5fbe3c6ba37d79570391e8e50f2bdde1f5c5dcf66c91831a679",
+          "who": "lawyer agent, independent verification run: Grok Bot (underlying model family and version not declared; recorded as unknown). The drafter's family is recorded in the registry entry's first verification (OpenAI Codex GPT-6 family), but this run's is undeclared, so filed as second-reading."
         }
       ],
       "dependsOn": [
