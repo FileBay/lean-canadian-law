@@ -3112,21 +3112,60 @@
     },
     {
       "act": "Criminal Code (C-46)",
-      "claimIssue": null,
-      "claimedOn": null,
-      "holder": null,
+      "claimIssue": 1779,
+      "claimedOn": "2026-12-19",
+      "holder": "richardsondx",
       "id": "cc-securities-market-trade-secrets",
       "landedOn": null,
-      "notes": "Unclaimed child of Steward-approved eight-way split on retained claim #1671, Ref #976, from cc-fraud-trade (published parent statement hash stmt-464bad8c).",
+      "notes": "35 rules, 6 override edges, 30 definition links, 35 prose conditions and 6 amount entries. Nine scenario cases and ten selected Lean assertions. Scope is the approved child of #1671 under #976. Section 391 took effect July 1, 2020. The source record describes bilingual reservations and the full-subsection accounting links and edges. Final export SHA-256 b51ed4ab10fa2ff4f9371520b4b6baa9c61e0a47a2682a46f1d6ecd4298578ce. Statement hash stmt-464bad8c from claim #1779.",
       "scope": "Part X, ss. 382, 382.1, 383, 384 and 391 (5 live section labels); Steward-approved split on retained claim #1671, Ref #976",
-      "status": "unclaimed",
+      "status": "done",
       "title": "Securities, market manipulation and trade secrets",
-      "updated": "2026-12-18",
-      "verifications": [],
+      "updated": "2026-12-19",
+      "verifications": [
+        {
+          "layer": "second-reading",
+          "who": "Independent source-first OpenAI Codex GPT-6 bilingual reader",
+          "date": "2026-12-19",
+          "sourceVersion": "Justice Canada laws-lois-xml 855cdfc65207a6906c414e09a77d7f93267c5356, C-46 English SHA-256 acfbc183b0281f0e2817193a002a4a1893bb15abf8ebef5e761d3657b794e518 and French SHA-256 b55a7f16c667b5fbe3c6ba37d79570391e8e50f2bdde1f5c5dcf66c91831a679, PIT 2026-07-18, current 2026-07-21. S.C. 2019 c.25 ss.138–141 and 2020 c.1 s.37.",
+          "scope": "All 35 rules against the pinned English and French source at final export b51ed4ab.",
+          "found": "Corrected bilingual wording and definition links were checked. Full-subsection accounting choices are documented.",
+          "artifact": "verifications/cc-securities-market-trade-secrets/codex-bilingual-reading.md",
+          "artifactSha256": "07ac376d8c084adf947acce4052b902101e478f4bb752d0f27926cbbe0a4bbcc",
+          "notChecked": [
+            "Case law and historical versions outside the pin",
+            "Application to particular facts and general summary conviction penalties"
+          ],
+          "statementHash": "stmt-464bad8c",
+          "clearsJudgementQueue": false
+        },
+        {
+          "layer": "cross-family-judge",
+          "who": "Google Gemini 4 Neon via OpenRouter, independent of OpenAI Codex GPT-6",
+          "date": "2026-12-19",
+          "sourceVersion": "Justice Canada laws-lois-xml 855cdfc65207a6906c414e09a77d7f93267c5356, C-46 English SHA-256 acfbc183b0281f0e2817193a002a4a1893bb15abf8ebef5e761d3657b794e518 and French SHA-256 b55a7f16c667b5fbe3c6ba37d79570391e8e50f2bdde1f5c5dcf66c91831a679, PIT 2026-07-18, current 2026-07-21. S.C. 2019 c.25 ss.138–141 and 2020 c.1 s.37.",
+          "scope": "All 35 rules at export 292a50e4, followed by targeted rereading of CC-391-4 on final export b51ed4ab10fa2ff4f9371520b4b6baa9c61e0a47a2682a46f1d6ecd4298578ce.",
+          "found": "The full reread identified refinements to burden classification, disclosure wording and separate override targets. The final targeted reread checked CC-391-4 without finding wrong or contestable fields. Source reading checked the remaining refinements. The penalty link and repeated exception edge are retained for full-subsection accounting. General summary conviction penalties remain outside the slice.",
+          "artifact": "verifications/cc-securities-market-trade-secrets/google-gemini-4-neon.md",
+          "artifactSha256": "6b293a7ff47aa56d3ebe7db202963ee2957c64011c37adbadbf29f6311306918",
+          "notChecked": [
+            "Case law and historical versions outside the pin",
+            "Application to particular facts and general summary conviction penalties"
+          ],
+          "statementHash": "stmt-464bad8c",
+          "clearsJudgementQueue": true
+        }
+      ],
       "dependsOn": [
         "pilot-cc",
+        "cc-appeals-supreme-court",
         "cc-fraud-sentencing-orders"
-      ]
+      ],
+      "statementHash": "stmt-464bad8c",
+      "sourceVersion": "Justice Canada laws-lois-xml 855cdfc65207a6906c414e09a77d7f93267c5356, C-46 English SHA-256 acfbc183b0281f0e2817193a002a4a1893bb15abf8ebef5e761d3657b794e518 and French SHA-256 b55a7f16c667b5fbe3c6ba37d79570391e8e50f2bdde1f5c5dcf66c91831a679, PIT 2026-07-18, current 2026-07-21. S.C. 2019 c.25 ss.138–141 and 2020 c.1 s.37.",
+      "comparators": "not-applicable",
+      "boundary": "not-applicable",
+      "properties": "not-applicable"
     },
     {
       "act": "Criminal Code (C-46)",
