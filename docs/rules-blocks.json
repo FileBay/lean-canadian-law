@@ -7324,6 +7324,23 @@
             "provisions outside the closure",
             "versions after the pinned date"
           ]
+        },
+        {
+          "artifact": "verifications/cc-attendance-process-a/grok-bot-2026-12-19.md and verifications/cc-attendance-process-a/grok-bot-2026-12-19.json",
+          "date": "2026-12-19",
+          "found": "Independent second reading on main beec0fc61: 22 of 22 rules, 176 fields (all 8): 159 ok, 3 wrong, 11 contestable, 3 missing; 9 of 22 rules (CC-697, CC-698-2, CC-699-4, CC-699-6, CC-699-7, CC-700-1, CC-701-1, CC-701-2, CC-703-2-ORG) right on every field. Defects: wrong actors on permission rules CC-703-1, CC-703-2 (warrant named as actor) and CC-703-1-SUMMONS (issuing authority named as actor on service permission); missing conditions on CC-698-3 (prior-subpoena trigger), CC-699-3 (judge's-order carve-out), and CC-700-2 (excuse carve-out). Contestable: inanimate actors on CC-702-1 and CC-702-2; omitted 'this Part' scope in CC-698-1 and CC-699-5 statements; unresolved EN/FR divergence and Pattern 95 commentary in CC-699-1 statement; opaque placeholders in CC-702-1 and CC-703-2 statements and CC-699-1 and CC-699-2 conditions; in-block targets marked targetEncoded: false on CC-698-3 and CC-699-5.1. 8 gap calls, 1 escalation (s. 699(1) EN 'an appeal court' vs FR omission). Agrees with the 2026-12-17 same-family reading on 160 of 176 fields while surfacing 6 defects. No rule was changed by this run.",
+          "layer": "second-reading",
+          "notChecked": [
+            "French version: covered; every scoped provision (ss. 697 to 703.2) was read in full in English and French.",
+            "case law: outside the packet by design.",
+            "guidance divergence: no guidance counterpart consulted.",
+            "provisions outside the closure: ss. 2, 278.1-278.19, 487.0551(2), 490.03121(3), 509(2), 527, 705(3), 812 read only for gap calls.",
+            "versions after the pinned date: not checked.",
+            "Statement hash stmt-bb984339: not recomputed."
+          ],
+          "scope": "22 of 22 rules, 176 fields (kind, actor, statement, conditions, amounts, formula, overrides, defLinks) against the full English and French text of ss. 697 to 703.2. Mechanical layers re-run: rules_cc-attendance-process-a.py checks pass, golden and counts checks pass, design rules 0 errors, law history and semantic tests OK, accounting 0 items, comparators 0 items, regeneration check PASS; this run changes no .lean file.",
+          "sourceVersion": "Justice Canada laws-lois-xml commit 855cdfc65207a6906c414e09a77d7f93267c5356; Criminal Code C-46 English and French; point-in-time 2026-07-18, XML current-date 2026-07-21; EN SHA-256 acfbc183b0281f0e2817193a002a4a1893bb15abf8ebef5e761d3657b794e518; FR SHA-256 b55a7f16c667b5fbe3c6ba37d79570391e8e50f2bdde1f5c5dcf66c91831a679",
+          "who": "lawyer agent, independent verification run: Grok Bot (underlying model family and version not declared; recorded as unknown). The drafter's family is recorded in the block's registry entry (OpenAI Codex GPT-6 family), but this run's is undeclared, so filed as second-reading."
         }
       ],
       "dependsOn": [
