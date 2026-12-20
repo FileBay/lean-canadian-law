@@ -1995,6 +1995,21 @@ new or amended section to its amending Act, inspect commencement and
 transitional clauses in both languages, and compare their effective event
 date with the rule's `conditions`. No complete mechanical form.
 
+### 107. Subsection non-application narrowed to child paragraphs
+
+A provision that expressly makes a subsection inapplicable was
+encoded only as exceptions targeting selected child paragraphs,
+so the direct subsection-level displacement was missing. Instance:
+BIA s. 178(1.1) authorizes an order that subsection (1) does not
+apply to the debt, but the draft represented only exceptions to
+paragraphs 178(1)(g) and (g.1). The corrected encoding carries the
+exception edge to subsection 178(1), with the eligible-debt scope
+retained in its note. Check: compare the grammatical target of
+non-application wording with the encoded provision targets; the
+statutory reference controls, and eligibility paragraphs should not
+replace an explicit subsection target. No complete mechanical form;
+the second reading checks the target level against the full text.
+
 ### 108. False indeterminacy asserted when the other official language resolves syntactic scope
 
 A rule's `statement` or `conditions` asserts that the statutory text
@@ -2019,7 +2034,7 @@ requires checking the other enacted language version whenever syntactic
 scope, antecedent attachment, or branch coverage appears ambiguous in
 one language before recording an indeterminacy note.
 
-### 107. Partial refund causation encoded as all-or-nothing
+### 109. Partial refund causation encoded as all-or-nothing
 
 A dividend-refund allocation rule omits the statutory “to the extent
 that” (`"dans la mesure où"`) qualifier and treats a dividend that
@@ -2033,3 +2048,42 @@ the statement and conditions. Check: no complete mechanical form;
 compare each refund-causation limb in the statement and conditions
 against both official English and French texts for extent qualifiers
 and account-specific allocation.
+
+### 110. A universal condition erases a statutory alternative
+
+A condition attached to a statutory paragraph was applied to every
+limb even though the provision separately includes alternatives that
+do not satisfy it. Instance: Income Tax Act s. 37(1)(a) was described
+as requiring every current SR&ED expenditure to relate to a business
+of the taxpayer, despite subparagraphs (a)(ii)(A)–(C) and (a)(iii),
+including corporate basic or applied research with technological
+potential for unrelated business types. Check: compare each
+condition's scope with every disjunctive limb of the official
+provision, in both language versions; the second reading checks that
+the condition retains each distinct statutory alternative.
+
+A dividend-refund allocation rule omits the statutory “to the extent
+that” (`"dans la mesure où"`) qualifier and treats a dividend that
+partly caused a refund from a specified tax account as if it caused
+the whole refund. Instance: Income Tax Act s. 129(4)(a)(ii) and (iii)
+(`DIV-129-4-ERDTOH`, Finding #693, PR #695), where both limbs omitted
+the extent qualifier from `statement`, and (a)(iii) also replaced
+receipt in a taxation year that began after 2018 with a post-2018
+dividend shorthand. This entry covers loss of proportional allocation across
+the statement and conditions. Check: no complete mechanical form;
+compare each refund-causation limb in the statement and conditions
+against both official English and French texts for extent qualifiers
+and account-specific allocation.
+
+### 108. A universal condition erases a statutory alternative
+
+A condition attached to a statutory paragraph was applied to every
+limb even though the provision separately includes alternatives that
+do not satisfy it. Instance: Income Tax Act s. 37(1)(a) was described
+as requiring every current SR&ED expenditure to relate to a business
+of the taxpayer, despite subparagraphs (a)(ii)(A)–(C) and (a)(iii),
+including corporate basic or applied research with technological
+potential for unrelated business types. Check: compare each
+condition's scope with every disjunctive limb of the official
+provision, in both language versions; the second reading checks that
+the condition retains each distinct statutory alternative.

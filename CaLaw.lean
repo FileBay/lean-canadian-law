@@ -274,3 +274,4 @@ import CaLaw.Rules.CcMailProperty
 import CaLaw.Rules.PropertySentencingGates
 import CaLaw.Rules.CcCriminalInterest
 import CaLaw.Rules.CcPropertyInstruments
+import CaLaw.Rules.CcTraffickingStolenProperty
