@@ -3265,21 +3265,49 @@
     },
     {
       "act": "Criminal Code (C-46)",
-      "claimIssue": null,
+      "claimIssue": 1774,
       "claimedOn": null,
-      "holder": null,
+      "holder": "djennings016",
       "id": "cc-public-military-stores",
       "landedOn": null,
-      "notes": "Unclaimed child of Steward-approved eight-way split on retained claim #1671, Ref #976, from cc-fraud-trade (published parent statement hash stmt-464bad8c).",
+      "notes": "15 rules across Criminal Code Part X ss. 416-421 (pinned XML 2026-07-18 / current-date 2026-07-21; EN LF sha256:acfbc183b0281f0e, FR LF sha256:b55a7f16c667b5fb; generator validates both hashes and all quotes/anchors), 9 body-anchored override edges (6 lawful-authority exceptions on ss. 417(1)(a), 417(2), 419(a)-(d); 1 internal encoded s. 420(2)->420(1) statutory defence exception; 2 evidentiary deeming edges on ss. 421(1)-(2)), 6 exact Amount imprisonment caps (2 yr x3, 14 yr x2, 5 yr x1), 5 wired definition providers (CC-2-PERSON via CcAppealsSupremeCourt; CC-2-ORG and CC-2-REP via PartiesDefences; CC-2-PROP via FoundationsGeneral; local CC-417-3), and 3 Lean combination theorems. External closure gaps noted for s. 2 public stores, military, and Canadian Forces. Records amendments (S.C. 2003, c. 21, s. 6.1; S.C. 2018, c. 29, ss. 48-49; S.C. 2019, c. 25, s. 158) and EN/FR drafting nuance in s. 419(b). Standard top-level rule array exported to results/cc-public-military-stores-rules.json (LF sha256:9bb6fd5c80cb236b). Independent blind bilingual second reading (google/gemini-4-neon) passed 15/15 rules and 120/120 core fields (180 total) with 0 defects. Statement hash: stmt-464bad8c (Steward-approved eight-way split on #1671, Ref #976; closes #1774). A separate OpenAI Codex GPT-6 bilingual reading of the 15-rule export is recorded in verifications/cc-public-military-stores/codex-bilingual-reading.md.",
       "scope": "Part X, ss. 416–421 (6 live section labels); Steward-approved split on retained claim #1671, Ref #976",
-      "status": "unclaimed",
+      "status": "done",
       "title": "Public stores and military uniforms",
       "updated": "2026-12-18",
-      "verifications": [],
+      "verifications": [
+        {
+          "date": "2026-12-19",
+          "model": "google/gemini-4-neon",
+          "family": "google",
+          "kind": "second-reading",
+          "verdict": "pass",
+          "artifact": "verifications/cc-public-military-stores/google-gemini-4-neon-2026-12-19.md"
+        },
+        {
+          "layer": "cross-family-judge",
+          "who": "OpenAI Codex GPT-6 independent bilingual reader",
+          "date": "2026-12-19",
+          "sourceVersion": "Justice Canada laws-lois-xml 855cdfc65207a6906c414e09a77d7f93267c5356, C-46 EN/FR, PIT 2026-07-18 current 2026-07-21",
+          "scope": "15 rules, export 9bb6fd5c80cb236b808a081d137faa685f9949e0d51fd0e433ccc4444819dcc8",
+          "found": "Source-first bilingual reading found no required changes to the encoded records. Separate scopes, qualifications, exceptions and evidentiary rules are retained.",
+          "artifact": "verifications/cc-public-military-stores/codex-bilingual-reading.md",
+          "artifactSha256": "dbc87db2522b186bb1c6aa8d9d0e8f4b324a851fb4859d5d8cd346c25845b1e2",
+          "notChecked": [
+            "Case law and historical versions outside the source pin",
+            "Application to particular facts"
+          ],
+          "statementHash": "stmt-464bad8c",
+          "clearsJudgementQueue": true
+        }
+      ],
       "dependsOn": [
         "pilot-cc",
         "cc-fraud-sentencing-orders"
-      ]
+      ],
+      "comparators": "not-applicable",
+      "boundary": "not-applicable",
+      "properties": "not-applicable"
     },
     {
       "act": "Criminal Code (C-46)",
