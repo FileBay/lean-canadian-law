@@ -6,7 +6,7 @@ Pinned Justice Canada Criminal Code XML: point-in-time 2026-07-18, current to 20
 Claim #1772 (Steward-approved child split recorded on #1342).
 Statement hash: stmt-42468a94.
 Drafting family: OpenAI Codex GPT-6 Luna
-Independent reader: OpenAI Codex GPT-6
+Independent blind reader: OpenAI Codex GPT-6 Luna (fallback; gpt-6.2-sol unavailable)
 """
 
 from __future__ import annotations
@@ -974,8 +974,8 @@ RULES = [
 # Steward's 2026-12-19 direction follows the separate language-scoped
 # records used for CC-544-5. The English records remain duties; these
 # records represent the French permissive text and preserve its distinct
-# actor label in paragraph (b). Quotes remain anchored to the English XML
-# because the rule record has one quote field.
+# actor label in paragraph (b). Each language-scoped record carries a quote
+# from its own official language source.
 _S561_3_EN = {rule["id"]: rule for rule in RULES if rule["id"] in {"CC-561-3-a", "CC-561-3-b"}}
 RULES.extend([
     {
@@ -996,6 +996,7 @@ RULES.extend([
             "The intended re-election is under subparagraph 561(1)(a)(ii).",
             "French text uses permissive wording (peut); the English duty is separately recorded as CC-561-3-a.",
         ],
+        "quote": "a)dans le cas d’un nouveau choix fait en vertu du sous-alinéa (1)a)(ii), appeler le prévenu à faire son nouveau choix de la manière prévue au paragraphe (7);",
     },
     {
         **_S561_3_EN["CC-561-3-b"],
@@ -1017,6 +1018,7 @@ RULES.extend([
             "The presiding justice is not a provincial court judge.",
             "French text names le juge de paix and uses permissive wording (peut); the English duty is separately recorded as CC-561-3-b.",
         ],
+        "quote": "b)lorsque le prévenu désire faire un nouveau choix en vertu du sous-alinéa (1)a)(i) et que le juge de paix n’est pas un juge de la cour provinciale, aviser un juge de la cour provinciale ou un greffier du tribunal de l’intention du prévenu de faire un nouveau choix, et leur faire parvenir toute dénonciation, citation à comparaître, promesse ou ordonnance de mise en liberté visant le prévenu et preuve recueillie devant un coroner, en sa possession.",
     },
 ])
 
@@ -1192,7 +1194,8 @@ def check_sources() -> None:
 
     for rule in RULES:
         citation = rule["provision"]
-        if not french[citation] or norm(rule["quote"]) not in english[citation]:
+        quote_source = french if rule["id"].endswith("-FR") else english
+        if not french[citation] or norm(rule["quote"]) not in quote_source[citation]:
             raise ValueError(f"Source anchor missing for {rule['id']}")
         if any(norm(edge["words"]) not in english[citation] for edge in rule["overrides"]):
             raise ValueError(f"Override anchor missing for {rule['id']}")

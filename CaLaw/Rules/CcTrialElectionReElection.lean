@@ -518,7 +518,7 @@ def rule_CC_561_3_a_FR : Rule :=
     conditions := ["The accused intends to re-elect under paragraph 561(1)(a) before completion of the preliminary inquiry.", "French text: the justice presiding at the preliminary inquiry receives written notice under subsection 561(3), with prosecutor consent if required.", "The notice is in writing and is accompanied by the prosecutor's written consent where required.", "The intended re-election is under subparagraph 561(1)(a)(ii).", "French text uses permissive wording (peut); the English duty is separately recorded as CC-561-3-a."],
     amounts := [],
     overrides := [],
-    quote := "in the case of a re-election under subparagraph (1)(a)(ii), put the accused to their re-election in the manner set out in subsection (7); or",
+    quote := "a)dans le cas d’un nouveau choix fait en vertu du sous-alinéa (1)a)(ii), appeler le prévenu à faire son nouveau choix de la manière prévue au paragraphe (7);",
     defLinks := ["CC-2-JUSTICE"] }
 
 def rule_CC_561_3_b_FR : Rule :=
@@ -531,7 +531,7 @@ def rule_CC_561_3_b_FR : Rule :=
     conditions := ["The accused intends to re-elect under paragraph 561(1)(a) before completion of the preliminary inquiry.", "French text: the justice presiding at the preliminary inquiry receives written notice under subsection 561(3), with prosecutor consent if required.", "The notice is in writing and is accompanied by the prosecutor's written consent where required.", "The accused intends to re-elect under subparagraph 561(1)(a)(i).", "The presiding justice is not a provincial court judge.", "French text names le juge de paix and uses permissive wording (peut); the English duty is separately recorded as CC-561-3-b."],
     amounts := [],
     overrides := [],
-    quote := "if the accused intends to re-elect under subparagraph (1)(a)(i) and the justice is not a provincial court judge, notify a provincial court judge or clerk of the court of the accused’s intention to re-elect and send to the provincial court judge or clerk any information, appearance notice, undertaking or release order given by or issued to the accused and any evidence taken before a coroner that is in the possession of the justice.",
+    quote := "b)lorsque le prévenu désire faire un nouveau choix en vertu du sous-alinéa (1)a)(i) et que le juge de paix n’est pas un juge de la cour provinciale, aviser un juge de la cour provinciale ou un greffier du tribunal de l’intention du prévenu de faire un nouveau choix, et leur faire parvenir toute dénonciation, citation à comparaître, promesse ou ordonnance de mise en liberté visant le prévenu et preuve recueillie devant un coroner, en sa possession.",
     defLinks := ["CC-2-JUSTICE", "CC-2-PROVINCIAL-COURT-JUDGE", "CC-2-CLERK", "CC-2-RELEASE-ORDER"] }
 
 def sectionLabels : List String := ["560", "561", "561.1", "562", "562.1"]
