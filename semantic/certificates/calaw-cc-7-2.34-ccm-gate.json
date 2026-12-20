@@ -84,7 +84,7 @@
   "freshness_inputs": {
     "source_sha256": "1991ea04f4a19d2f10b1eed4a2e155979372e0290cf0600f1b2ca424dbcd934e",
     "interpretation_sha256": "3837855137822d7a95f27e31631136e04fe1903d8fdc66f57e3473f8bec8203c",
-    "declaration_fingerprint": "c6cb18282036ac600435ce5813293cbe537e5e7565a3e70e57798170bdac6339",
+    "declaration_fingerprint": "b6cd069917ef573b3669977d7e1081eefab002070dc59370413b41e00f0d6acf",
     "toolchain": "leanprover/lean4:v4.23.0",
     "binding_sha256": "1157ab8417588d38e8413b71c84ece01a1baa7f3054470a592c93ba5577288af"
   },
@@ -152,5 +152,5 @@
     "dependencies": [],
     "expected_scope": "Criminal Code s. 7(2.34) (CC-7-2.34-CCM). Declared-finding interpretation of the definition before overrides. Test: stationCrew & (citizen | (nonPartnerForeignNational & authorisedByCanada))."
   },
-  "envelope_id": "41b06083692905deeb4a0f368dde8a0c7cdb201c4e6f67dcf2124c8def88996e"
+  "envelope_id": "fa06cd6eb202760ee4d133b6ee5cc59c91658d786580924062937a9f9e3b94b6"
 }

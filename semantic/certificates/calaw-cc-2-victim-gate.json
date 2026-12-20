@@ -84,7 +84,7 @@
   "freshness_inputs": {
     "source_sha256": "7dad85b9a650f53720111c7470b212107034177ad68a26fa78ba07d6f103323a",
     "interpretation_sha256": "597c2cdd47897e880bce018547925a560fb90b221322507535eef2ebcb800e22",
-    "declaration_fingerprint": "c6cb18282036ac600435ce5813293cbe537e5e7565a3e70e57798170bdac6339",
+    "declaration_fingerprint": "b6cd069917ef573b3669977d7e1081eefab002070dc59370413b41e00f0d6acf",
     "toolchain": "leanprover/lean4:v4.23.0",
     "binding_sha256": "1fce8ef77e73200e1a81dcab178dff7988473e37430f2f1ae14092ea239b7bb3"
   },
@@ -152,5 +152,5 @@
     "dependencies": [],
     "expected_scope": "Criminal Code s. 2 (CC-2-VICTIM). Direct victim branch only. Extended statutory purposes are outside this gate. Test: (actualOffenceAgainst | allegedOffenceAgainst) & (resultingHarm | allegedResultingHarm)."
   },
-  "envelope_id": "5ae4d9e7de7d792b5c3f8f811a6daaf3a89109d760e060e8240d2557e1cdcb06"
+  "envelope_id": "94e85947d46b2e6856e6e41b2faac0bcd5f50425695dd91ecea73ccc98f7a9e8"
 }

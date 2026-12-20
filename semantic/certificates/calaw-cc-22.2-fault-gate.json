@@ -84,7 +84,7 @@
   "freshness_inputs": {
     "source_sha256": "706cba07c439b44731a58606129255c9f24b79f88f8f8c3647839a4dbf75ab65",
     "interpretation_sha256": "3dea652f22f454c0fc635e854280024762a0ba59e67f4297778325bfddd819db",
-    "declaration_fingerprint": "c6cb18282036ac600435ce5813293cbe537e5e7565a3e70e57798170bdac6339",
+    "declaration_fingerprint": "b6cd069917ef573b3669977d7e1081eefab002070dc59370413b41e00f0d6acf",
     "toolchain": "leanprover/lean4:v4.23.0",
     "binding_sha256": "0b9759cd19671b66f445f914cca6aea5f0bac97557f627dfa0a6d6d3fa6ff0b1"
   },
@@ -153,5 +153,5 @@
     "dependencies": [],
     "expected_scope": "Criminal Code s. 22.2 (CC-22.2-FAULT). English branch findings including the mental state and reasonable measures. French measures and participation language remain open. Test: offenceRequiresProofOfFaultOtherThanNegligence & intentAtLeastInPartToBenefitOrganization & (seniorOfficerPartyWithinAuthority | seniorOfficerDirectsWorkOfRepresentatives | seniorOfficerFailsToStopRepresentative)."
   },
-  "envelope_id": "50282c0b7293cfe19f85ed20804eb0bc6f8010e100d6d07d14e4eb1890f058ba"
+  "envelope_id": "ece0fa6f23afb0e84227108a9c3a35b5f755610701883528119a418424862d76"
 }

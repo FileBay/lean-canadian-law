@@ -84,7 +84,7 @@
   "freshness_inputs": {
     "source_sha256": "8f122c51fe51cae7c4f7522dcc4c2cb7fc26131fda2c6ded4ade58a029eccfb5",
     "interpretation_sha256": "326992df96182c69abf41847e959dd5d044b58c714ff4298a551c35e8099283a",
-    "declaration_fingerprint": "c6cb18282036ac600435ce5813293cbe537e5e7565a3e70e57798170bdac6339",
+    "declaration_fingerprint": "b6cd069917ef573b3669977d7e1081eefab002070dc59370413b41e00f0d6acf",
     "toolchain": "leanprover/lean4:v4.23.0",
     "binding_sha256": "0a1f7e26f71433f1bc50edaa3bc434f9173e0513d4d97afcc04a051b982fa8ca"
   },
@@ -148,5 +148,5 @@
     "dependencies": [],
     "expected_scope": "Criminal Code 240 (CC-240). Declared findings for penalty before overrides. Test: accessoryAfterFact&murder."
   },
-  "envelope_id": "56daf05296eef09098dc4ad5a6f2dbfb2b60c60b093fa4475b307b504fb1c8b0"
+  "envelope_id": "6ceb1b07185929ef436bb64d7a4813a7e0d8966aaead655dadd5ad9037c75c2e"
 }
