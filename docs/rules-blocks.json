@@ -6039,7 +6039,7 @@
       "holder": "richardsondx",
       "id": "cc-mental-disorder-hearing-procedure",
       "landedOn": null,
-      "notes": "39 rules covering the operative §672.5 subsections, 3 priority edges, 148 links to 16 landed definition records and 39 prose conditions. Scope excludes repealed subsection (16). Both sources place amended subsections (13)–(13.04) at July 15, 2026. Three lexical English accounting notices are addressed in the source record; French accounting is clear. The historical same-family bilingual reread confirmed the prior export. The subsequent correction links the landed section 2 counsel definition on eight rules and records the 2015 filing-date saving and later archive comparison in the source record. A subsequent correction states both informality benchmarks and closes the transferred-accused and participating-parties definition links. Statement hash: stmt-a312f53e from claim #1755. Retains split parent #1404 and predecessor #975.",
+      "notes": "39 rules covering the operative §672.5 subsections, 3 priority edges, 148 links to 16 landed definition records and 39 prose conditions. Scope excludes repealed subsection (16). Both sources place amended subsections (13)–(13.04) at July 15, 2026. Three lexical English accounting notices are addressed in the source record; French accounting is clear. The historical same-family bilingual reread confirmed the prior export. The subsequent correction links the landed section 2 counsel definition on eight rules and records the 2015 filing-date saving and later archive comparison in the source record. A subsequent correction states both informality benchmarks and closes the transferred-accused and participating-parties definition links. Statement hash: stmt-a312f53e from claim #1755. Retains split parent #1404 and predecessor #975. Gemini 4 Neon historical and targeted reviews are recorded in verifications/cc-mental-disorder-hearing-procedure/google-gemini-4-neon-2026-12-19.md.",
       "scope": "Part XX.1, s. 672.5 only. Split approved by Steward on claim issue #1404",
       "status": "done",
       "title": "Disposition hearing procedure",
@@ -6074,6 +6074,21 @@
           ],
           "statementHash": "stmt-a312f53e",
           "clearsJudgementQueue": true
+        },
+        {
+          "layer": "cross-family-judge",
+          "who": "Google Gemini 4 Neon via OpenRouter, independent of OpenAI Codex GPT-6",
+          "date": "2026-12-19",
+          "sourceVersion": "Justice Canada laws-lois-xml 855cdfc65207a6906c414e09a77d7f93267c5356; C-46 English SHA-256 acfbc183b0281f0e2817193a002a4a1893bb15abf8ebef5e761d3657b794e518 and French SHA-256 b55a7f16c667b5fbe3c6ba37d79570391e8e50f2bdde1f5c5dcf66c91831a679; point in time 2026-07-18; edition current to 2026-07-21.",
+          "scope": "39 historical rules at 7af54492, then three corrected rules at final export 290e079cb2e30e3886d8539d7f7ee3efe2d5c6be421e58ec1abf349b1863bf9d.",
+          "found": "Three source findings corrected and passed on targeted reread. Proposed Attorney General links outside the express scope of 672.1(2) were declined.",
+          "artifact": "verifications/cc-mental-disorder-hearing-procedure/google-gemini-4-neon-2026-12-19.md",
+          "artifactSha256": "743b0f5e7cb71d65a474bcdd7dd0f8dfa09071dfe2fdebdbcec81b73da850edb",
+          "notChecked": [
+            "Case law, guidance divergence, reserved bilingual outcomes, external provincial authorization and legal aid, and legal versions outside the source pin."
+          ],
+          "statementHash": "stmt-a312f53e",
+          "clearsJudgementQueue": false
         }
       ],
       "dependsOn": [
