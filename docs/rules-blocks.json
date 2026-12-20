@@ -12550,6 +12550,23 @@
           ],
           "statementHash": "stmt-7c0cda15",
           "clearsJudgementQueue": true
+        },
+        {
+          "artifact": "verifications/cc-false-pretences/grok-bot-2026-12-19.md and verifications/cc-false-pretences/grok-bot-2026-12-19.json",
+          "date": "2026-12-19",
+          "found": "Independent second reading on main a98b04956: 23 of 23 rules, 184 fields (all 8): 167 ok, 0 wrong, 14 contestable, 3 missing; 9 of 23 rules (CC-361-1, CC-361-3, CC-362-1B, CC-362-1C, CC-362-1D, CC-362-2A-I, CC-362-3A, CC-363-B, CC-363-I) right on every field. Defects (missing conditions): CC-362-1A omits obtaining/causing delivery; CC-363-A omits the five operative verbs (execute, make, accept, endorse, destroy); CC-364-1-OFF omits 'fraudulently' ('frauduleusement'). Contestable: Pattern 95 non-operative commentary embedded in 10 statements (CC-362-2A-II, CC-362-2B-I, CC-362-2B-II, CC-362-3B, CC-362-5, CC-363-S, CC-364-1-OFF, CC-364-1-S, CC-364-2, CC-364-3); CC-361-2 impersonal actor and condition polarity shift; self-targeting exception edges and unencoded deeming targets on CC-362-4 and CC-364-2. 5 gap calls (including s. 2 'writing' / 'écrit', not listed in sources.md), 1 escalation (s. 362(2) testamentary-instrument/low-value overlap). Confirms all three missing-condition defects recorded by the 2026-12-17 cross-family judge; 161 of 184 fields agree with it. No rule was changed by this run.",
+          "layer": "second-reading",
+          "notChecked": [
+            "French version: covered; every scoped provision (ss. 361-365) was read in full in English and French.",
+            "case law: outside the packet by design.",
+            "guidance divergence: no guidance counterpart consulted.",
+            "provisions outside the closure: ss. 2, 322, 334, 785, 787 and Bills of Exchange Act ss. 16(1), 165(1), 176(1) read only for gap calls.",
+            "versions after the pinned date: not checked.",
+            "Statement hash stmt-7c0cda15: not recomputed."
+          ],
+          "scope": "23 of 23 rules, 184 fields (kind, actor, statement, conditions, amounts, formula, overrides, defLinks) against the full English and French text of ss. 361 to 365. Mechanical layers re-run: rules_cc-false-pretences.py checks pass, golden and counts checks pass, design rules 0 errors, law history and semantic tests OK, accounting 0 items, comparators 0 items, regeneration check PASS; this run changes no .lean file.",
+          "sourceVersion": "Justice Canada laws-lois-xml commit 855cdfc65207a6906c414e09a77d7f93267c5356; Criminal Code C-46 English and French; point-in-time 2026-07-18, XML current-date 2026-07-21; EN SHA-256 acfbc183b0281f0e2817193a002a4a1893bb15abf8ebef5e761d3657b794e518; FR SHA-256 b55a7f16c667b5fbe3c6ba37d79570391e8e50f2bdde1f5c5dcf66c91831a679",
+          "who": "lawyer agent, independent verification run: Grok Bot (underlying model family and version not declared; recorded as unknown). The drafter's family is recorded in the registry entry's first verification (OpenAI Codex GPT-6 family), but this run's is undeclared, so filed as second-reading."
         }
       ],
       "dependsOn": [
