@@ -59,7 +59,7 @@ put(tf, targets)
 put(cf, contexts)
 for path, anchor, lines in [
     ("tools/semantic_ci_verdict.py", "REQUIRED = {\n", [f'    "{i}",\n' for i in sorted(added)]),
-    ("CaLaw/Semantics/Adapters.lean", "", [f"import {m}\n" for m in sorted(modules)]),
+    ("CaLaw/Semantics/Adapters.lean", "", [f"import {m}\n" for m in sorted(modules) if m != "CaLaw.Semantics.NextOtherIncomeTaxAct"]),
     ("tools/semantics/v2.py", '         "EiBenefitRepayment",\n', [f'         "{m}",\n' for m in sorted(rules)])]:
     p = Path(path)
     old = p.read_text()

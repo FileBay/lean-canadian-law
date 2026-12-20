@@ -104,7 +104,6 @@ import CaLaw.Semantics.NextOtherEtaRebates
 import CaLaw.Semantics.NextOtherEtaRegistrationFiling
 import CaLaw.Semantics.NextOtherGstHstCredit
 import CaLaw.Semantics.NextOtherIncomeBasics
-import CaLaw.Semantics.NextOtherIncomeTaxAct
 import CaLaw.Semantics.NextOtherInternational
 import CaLaw.Semantics.NextOtherLossesCarryovers
 import CaLaw.Semantics.NextOtherNonRefundableCredits

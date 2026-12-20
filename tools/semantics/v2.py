@@ -103,6 +103,7 @@ RULES = ("CanadaWorkersBenefit", "CanadaWorkersBenefitAdvances",
          "TheftDevicesMisappropriation",
          "TheftRobbery",
          "UndertakingsContinuity",
+         "Properties",
          "EiBenefitRepayment",
          "Administration",
          "AntiAvoidance",
@@ -291,11 +292,11 @@ def prepare(project):
     lake = (ROOT / "lakefile.toml").read_text()
     if lake.count('defaultTargets = ["CaLaw"]') != 1:
         raise ValueError("review changed Lake defaults")
-    # The generated F6 pilot uses global names also defined by other adapters.
+    # Each generated F6 pilot uses global names also defined by other adapters.
     # Build its proof as a separate target so those names never share an import.
     (project / "lakefile.toml").write_text(lake.replace(
         'defaultTargets = ["CaLaw"]',
-        'defaultTargets = ["CaLawSemantics", "CaLaw.Semantics.CriminalPilot"]',
+        'defaultTargets = ["CaLawSemantics", "CaLaw.Semantics.CriminalPilot", "CaLaw.Semantics.NextOtherIncomeTaxAct"]',
     ))
     for name, raw in snapshots.items():
         path = project / "semantic/sources" / name
