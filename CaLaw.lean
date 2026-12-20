@@ -258,3 +258,5 @@ import CaLaw.Rules.CcPreliminaryInquiryConclusion
 
 import CaLaw.Rules.CcSecuritiesMarketTradeSecrets
 import CaLaw.Rules.CcRemediationAgreementsA
+
+import CaLaw.Rules.CcMineralsBooksProspectus
