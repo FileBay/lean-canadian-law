@@ -13574,54 +13574,160 @@
     },
     {
       "act": "Criminal Code (C-46)",
-      "claimIssue": null,
-      "claimedOn": null,
-      "holder": null,
+      "claimIssue": 1822,
+      "claimedOn": "2026-12-20",
+      "holder": "richardsondx",
       "id": "cc-mail-property",
       "landedOn": null,
-      "notes": "Supplemental Part IX split approved on #976. Parent #976, statement hash stmt-6f9f8b01; first supplemental child #1817.",
+      "notes": "11 rules cover ss. 345 and 356, including distinct offence routes, proof of value and penalties. The English and French modifier scope in s. 356(1)(a.1) is recorded. The s. 322 theft provider is linked; s. 2 steal and indictment remain named gaps. Independent Codex and Gemini 4 Neon readings are recorded in verifications/cc-mail-property/. Export SHA-256 54ec28d041e433f41fe46dc8b7d170060e45f28c84d226f1b256e45ece6ca083. Supplemental split on #976, statement hash stmt-6f9f8b01.",
       "scope": "Part IX, ss. 345, 356; supplemental split approved on #976",
-      "status": "unclaimed",
+      "status": "done",
       "title": "Mail property",
       "updated": "2026-12-20",
-      "verifications": [],
+      "verifications": [
+        {
+          "layer": "cross-family-judge",
+          "who": "Google Gemini 4 Neon",
+          "date": "2026-12-20",
+          "sourceVersion": "Justice Canada C-46 EN/FR PIT 2026-07-18, laws-lois-xml 855cdfc65207a6906c414e09a77d7f93267c5356",
+          "scope": "11 rules, final export 54ec28d041e433f41fe46dc8b7d170060e45f28c84d226f1b256e45ece6ca083",
+          "found": "Full bilingual reading and targeted subsection-reference recheck. The copy/key modifier ambiguity and unencoded definitions are recorded.",
+          "artifact": "verifications/cc-mail-property/gemini-review.md",
+          "artifactSha256": "cafc2d61b62121a12912c06c3d54800de79d377c993ffb628729a8e77c40e656",
+          "notChecked": [
+            "Case law and historical versions outside the pin",
+            "Application to particular facts"
+          ],
+          "statementHash": "stmt-6f9f8b01",
+          "clearsJudgementQueue": true
+        },
+        {
+          "layer": "second-reading",
+          "who": "OpenAI Codex GPT-6 independent bilingual reader",
+          "date": "2026-12-20",
+          "sourceVersion": "Justice Canada C-46 EN/FR PIT 2026-07-18, laws-lois-xml 855cdfc65207a6906c414e09a77d7f93267c5356",
+          "scope": "11 rules, export 54ec28d041e433f41fe46dc8b7d170060e45f28c84d226f1b256e45ece6ca083",
+          "found": "Separate bilingual reading checked the offence routes, timing, penalties and the possible modifier difference in s. 356(1)(a.1).",
+          "artifact": "verifications/cc-mail-property/codex-bilingual-reading.md",
+          "artifactSha256": "78963477a5068f0d2b7fc031b89820e94e609096220cf11e668589b3ec6ad311",
+          "notChecked": [
+            "Case law and historical versions outside the pin"
+          ],
+          "statementHash": "stmt-6f9f8b01"
+        }
+      ],
       "dependsOn": [
-        "cc-foundations-general"
-      ]
+        "cc-foundations-general",
+        "cc-theft-robbery"
+      ],
+      "comparators": "not-applicable",
+      "boundary": "not-applicable",
+      "properties": "not-applicable"
     },
     {
       "act": "Criminal Code (C-46)",
-      "claimIssue": null,
-      "claimedOn": null,
-      "holder": null,
+      "claimIssue": 1820,
+      "claimedOn": "2026-12-20",
+      "holder": "richardsondx",
       "id": "cc-criminal-interest",
       "landedOn": null,
-      "notes": "Supplemental Part IX split approved on #976. Parent #976, statement hash stmt-6f9f8b01; first supplemental child #1817.",
+      "notes": "27 rules cover ss. 347, 347.01 and 347.1, with eight override edges and 25 definition links. The distinct S.C. 2023, c. 26, ss. 614 and 615 transitions are recorded in the affected Code rules, with commencement under SI/2024-25. External legislation and regulations remain named dependencies. Five lexical accounting flags are adjudicated in verifications/cc-criminal-interest/accounting-adjudication.md. Independent Codex and Gemini 4 Neon readings are recorded in verifications/cc-criminal-interest/. Export SHA-256 45578e37fb5e0a160546a02b85534cc02f406e3a4bb4947a46362ce006d11e88. Supplemental split approved on #976, statement hash stmt-6f9f8b01.",
       "scope": "Part IX, ss. 347, 347.01, 347.1; supplemental split approved on #976",
-      "status": "unclaimed",
+      "status": "done",
       "title": "Criminal interest",
       "updated": "2026-12-20",
-      "verifications": [],
+      "verifications": [
+        {
+          "layer": "cross-family-judge",
+          "who": "Google Gemini 4 Neon",
+          "date": "2026-12-20",
+          "sourceVersion": "Justice Canada C-46 EN/FR PIT 2026-07-18, laws-lois-xml 855cdfc65207a6906c414e09a77d7f93267c5356; S.C. 2023, c. 26, ss. 613–615; SI/2024-25",
+          "scope": "27 rules, final export 45578e37fb5e0a160546a02b85534cc02f406e3a4bb4947a46362ce006d11e88",
+          "found": "Full bilingual reading and targeted corrections checked the offence routes, definitions, conditions and transitional scopes.",
+          "artifact": "verifications/cc-criminal-interest/gemini-review.md",
+          "artifactSha256": "8f3fe3bc84610cb32ec4384668c94df2926fe075d6957cf1294e3431ab159f31",
+          "notChecked": [
+            "Case law and application to particular facts",
+            "Historical versions outside the cited transition"
+          ],
+          "statementHash": "stmt-6f9f8b01",
+          "clearsJudgementQueue": true
+        },
+        {
+          "layer": "second-reading",
+          "who": "OpenAI Codex GPT-6 independent bilingual reader",
+          "date": "2026-12-20",
+          "sourceVersion": "Justice Canada C-46 EN/FR PIT 2026-07-18, laws-lois-xml 855cdfc65207a6906c414e09a77d7f93267c5356; S.C. 2023, c. 26, ss. 613–615; SI/2024-25",
+          "scope": "27 rules, export 45578e37fb5e0a160546a02b85534cc02f406e3a4bb4947a46362ce006d11e88",
+          "found": "Separate bilingual source reading checked the Code rules and the distinct annual-statute transitions. Final wording and link corrections were checked.",
+          "artifact": "verifications/cc-criminal-interest/codex-bilingual-reading.md",
+          "artifactSha256": "d4059f25fa48c5caae897ce365f00457b8b96542db11034e504a879b0fa12d39",
+          "notChecked": [
+            "Case law and application to particular facts"
+          ],
+          "statementHash": "stmt-6f9f8b01"
+        }
+      ],
       "dependsOn": [
         "cc-foundations-general"
-      ]
+      ],
+      "comparators": "not-applicable",
+      "boundary": "not-applicable",
+      "properties": "not-applicable"
     },
     {
       "act": "Criminal Code (C-46)",
-      "claimIssue": null,
-      "claimedOn": null,
-      "holder": null,
+      "claimIssue": 1826,
+      "claimedOn": "2026-12-20",
+      "holder": "chorlacher",
       "id": "cc-property-instruments",
       "landedOn": null,
-      "notes": "Supplemental Part IX split approved on #976. Parent #976, statement hash stmt-6f9f8b01; first supplemental child #1817.",
+      "notes": "26 rules in CaLaw/Rules/CcPropertyInstruments.lean, generated by tools/rules_cc-property-instruments.py. Covers Criminal Code Part IX, ss. 351-353.1 (break-in instruments, disguise with intent, coin-operated and currency exchange device instruments, automobile master keys, and VIN tampering). 2 encoded override edges (s. 353(1.1) -> 353(1), s. 353.1(3) -> 353.1(1)), 9 definitions (3 local: CC-353-5-KEY, CC-353-5-LICENCE, CC-353.1-2; 6 external: CC-2-PERSON, CC-2-AG, CC-2-PO, CC-4-3, CC-321-BREAK, CC-348-3), 5 statutory imprisonment ceilings, 7 golden cases, and 8 Lean golden assertions. Named external gaps: motor vehicle (s. 2) and general summary penalty ceiling (s. 787). Prose conditions marked debt under Design Plan v2. Export SHA-256 b4882ce17ccf4c589ca2d76b68483b7545b371c993903f13d34a6fbddd2a4ec7. Parent #976, Statement hash: stmt-6f9f8b01; claim #1826. Second reading recorded in verifications/cc-property-instruments/grok-bot-bilingual-reading.md. Drafting family: Grok Bot. Cross-family recheck by OpenAI Codex GPT-6 recorded in the PR #1828 reviews; that record clears the judgement queue.",
       "scope": "Part IX, ss. 351–353.1; supplemental split approved on #976",
-      "status": "unclaimed",
+      "status": "done",
       "title": "Property instruments",
       "updated": "2026-12-20",
-      "verifications": [],
+      "verifications": [
+        {
+          "layer": "second-reading",
+          "who": "Grok Bot bilingual second reading",
+          "date": "2026-12-20",
+          "sourceVersion": "Justice Canada C-46 EN/FR PIT 2026-07-18, laws-lois-xml 855cdfc65207a6906c414e09a77d7f93267c5356",
+          "scope": "26 rules, final export b4882ce17ccf4c589ca2d76b68483b7545b371c993903f13d34a6fbddd2a4ec7",
+          "found": "Checked all 26 rules (208 fields) against pinned EN/FR C-46 XML. Corrected CC-353-2.1 (removed actual issue/renewal event gate) and CC-353-3-b (removed seller holds-record gate). Preserved s. 2 motor vehicle unencoded definition gap. All 26 rules pass post-correction.",
+          "artifact": "verifications/cc-property-instruments/grok-bot-bilingual-reading.md",
+          "artifactSha256": "0af3fd2b2e30c268dc181c2ade6eb43acb3aedb04fb8d7fb29ebb6650f1c8a23",
+          "notChecked": [
+            "Case law and historical versions outside the pin",
+            "Application to particular facts"
+          ],
+          "statementHash": "stmt-6f9f8b01"
+        },
+        {
+          "layer": "cross-family-judge",
+          "who": "OpenAI Codex GPT-6",
+          "date": "2026-12-20",
+          "sourceVersion": "Justice Canada C-46 EN/FR PIT 2026-07-18, laws-lois-xml 855cdfc65207a6906c414e09a77d7f93267c5356",
+          "scope": "26 rules, final export b4882ce17ccf4c589ca2d76b68483b7545b371c993903f13d34a6fbddd2a4ec7",
+          "found": "Independent bilingual statutory review, separate from the Grok Bot draft (drafting family: Grok Bot). The first pass over the initial export raised two corrections: CC-353-3-b carried an added requirement that the seller already hold the transaction record, and CC-353-2.1 required a licence to have already been issued or renewed. Both corrections are in the final export; the generated Lean and JSON were reproduced and the reading's export and artifact digests verified at the final head. All 26 records pass.",
+          "artifact": "PR #1828 reviews by richardsondx, 2026-12-20: changes-requested review on commit 245efa3b138a4273d52158f91839923cb5abbd57 and recheck on commit 82ca79f6e6c8993830c4fc66fb9bcf5017975999",
+          "notChecked": [
+            "Case law, external doctrine, and historical versions outside the pin",
+            "Application to particular facts",
+            "Publication"
+          ],
+          "statementHash": "stmt-6f9f8b01",
+          "clearsJudgementQueue": true
+        }
+      ],
       "dependsOn": [
-        "cc-foundations-general"
-      ]
+        "cc-foundations-general",
+        "cc-theft-robbery",
+        "cc-assaults"
+      ],
+      "comparators": "not-applicable",
+      "boundary": "not-applicable",
+      "properties": "not-applicable"
     },
     {
       "act": "Criminal Code (C-46)",
