@@ -3169,21 +3169,63 @@
     },
     {
       "act": "Criminal Code (C-46)",
-      "claimIssue": null,
-      "claimedOn": null,
-      "holder": null,
+      "claimIssue": 1786,
+      "claimedOn": "2026-12-19",
+      "holder": "richardsondx",
       "id": "cc-minerals-books-prospectus",
       "landedOn": null,
-      "notes": "Unclaimed child of Steward-approved eight-way split on retained claim #1671, Ref #976, from cc-fraud-trade (published parent statement hash stmt-464bad8c).",
+      "notes": "55 rules, 3 override edges, 59 definition links, 69 prose conditions and 7 amount entries. Eleven scenario cases and seventeen selected Lean assertions. Scope is the approved child of #1671 under #976. Source record explains the evidentiary convention and one T1 scanner false positive. Final export SHA-256 001ace127370c8e3b5c566ef84f5417e98a42c82955064eb38030ddccd27ba52. Statement hash stmt-464bad8c.",
       "scope": "Part X, ss. 394, 394.1, 395–401, with s. 402 repeal history (9 live section labels); Steward-approved split on retained claim #1671, Ref #976",
-      "status": "unclaimed",
+      "status": "done",
       "title": "Valuable minerals, falsifying books and false prospectus",
-      "updated": "2026-12-18",
-      "verifications": [],
+      "updated": "2026-12-19",
+      "verifications": [
+        {
+          "layer": "second-reading",
+          "who": "Independent source-first OpenAI Codex GPT-6 bilingual reader",
+          "date": "2026-12-19",
+          "sourceVersion": "Justice Canada laws-lois-xml 855cdfc65207a6906c414e09a77d7f93267c5356, C-46 English SHA-256 acfbc183b0281f0e2817193a002a4a1893bb15abf8ebef5e761d3657b794e518 and French SHA-256 b55a7f16c667b5fbe3c6ba37d79570391e8e50f2bdde1f5c5dcf66c91831a679, PIT 2026-07-18, current 2026-07-21. S.C. 2019 c.25 ss.150–156, 2022 c.17 s.11 and 2018 c.29 s.44.",
+          "scope": "All 55 rules against pinned English and French source at final export 001ace127370c8e3b5c566ef84f5417e98a42c82955064eb38030ddccd27ba52.",
+          "found": "Checked source-specific statements, evidentiary thresholds, court powers, automatic forfeiture and bilingual definition links.",
+          "artifact": "verifications/cc-minerals-books-prospectus/codex-bilingual-reading.md",
+          "artifactSha256": "e154636a502ccf14991d90e1e3c6888a2f16b4cc0ef63d2ed6cd8e9b82dd1f3e",
+          "notChecked": [
+            "Case law and historical versions outside the pin",
+            "Application to particular facts and external Part XXVII appeal procedures"
+          ],
+          "statementHash": "stmt-464bad8c",
+          "clearsJudgementQueue": false
+        },
+        {
+          "layer": "cross-family-judge",
+          "who": "Google Gemini 4 Neon via OpenRouter, independent of OpenAI Codex GPT-6",
+          "date": "2026-12-19",
+          "sourceVersion": "Justice Canada laws-lois-xml 855cdfc65207a6906c414e09a77d7f93267c5356, C-46 English SHA-256 acfbc183b0281f0e2817193a002a4a1893bb15abf8ebef5e761d3657b794e518 and French SHA-256 b55a7f16c667b5fbe3c6ba37d79570391e8e50f2bdde1f5c5dcf66c91831a679, PIT 2026-07-18, current 2026-07-21. S.C. 2019 c.25 ss.150–156, 2022 c.17 s.11 and 2018 c.29 s.44.",
+          "scope": "Full 55-rule review at export 9aa36bdf, then targeted reread of CC-394-2 and CC-395-1 at final export 001ace127370c8e3b5c566ef84f5417e98a42c82955064eb38030ddccd27ba52.",
+          "found": "The full reread identified two contestable fields. The targeted reread checked their corrections. It noted optional repetition of the public-officer route qualifier, already explicit in the condition.",
+          "artifact": "verifications/cc-minerals-books-prospectus/google-gemini-4-neon.md",
+          "artifactSha256": "d3398935834f07dfda5dad2faf9f42a1e71650b136508b2fee7da9f4a7fa4b52",
+          "notChecked": [
+            "Case law and historical versions outside the pin",
+            "Application to particular facts and external Part XXVII appeal procedures"
+          ],
+          "statementHash": "stmt-464bad8c",
+          "clearsJudgementQueue": true
+        }
+      ],
       "dependsOn": [
         "pilot-cc",
-        "cc-fraud-sentencing-orders"
-      ]
+        "cc-foundations-general",
+        "cc-assaults",
+        "cc-jury-trial-evidence",
+        "cc-jury-prior-convictions-jurisdiction",
+        "cc-appeals-supreme-court"
+      ],
+      "statementHash": "stmt-464bad8c",
+      "sourceVersion": "Justice Canada laws-lois-xml 855cdfc65207a6906c414e09a77d7f93267c5356, C-46 English SHA-256 acfbc183b0281f0e2817193a002a4a1893bb15abf8ebef5e761d3657b794e518 and French SHA-256 b55a7f16c667b5fbe3c6ba37d79570391e8e50f2bdde1f5c5dcf66c91831a679, PIT 2026-07-18, current 2026-07-21. S.C. 2019 c.25 ss.150–156, 2022 c.17 s.11 and 2018 c.29 s.44.",
+      "comparators": "not-applicable",
+      "boundary": "not-applicable",
+      "properties": "not-applicable"
     },
     {
       "act": "Criminal Code (C-46)",
