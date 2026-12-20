@@ -84,7 +84,7 @@
   "freshness_inputs": {
     "source_sha256": "36434239bc7faeed34787f74537f4136c53f2450babfdc80735106640007d8f1",
     "interpretation_sha256": "324374ce5e7d2c3c97b7a6aedb484adf2d4945afef58e605ccabf70b417819dd",
-    "declaration_fingerprint": "c6cb18282036ac600435ce5813293cbe537e5e7565a3e70e57798170bdac6339",
+    "declaration_fingerprint": "b6cd069917ef573b3669977d7e1081eefab002070dc59370413b41e00f0d6acf",
     "toolchain": "leanprover/lean4:v4.23.0",
     "binding_sha256": "11a2027cf80a9ad94afe30707ecdd72ab4e4ff7a77d7bf3415b91e38cb4a5be4"
   },
@@ -149,5 +149,5 @@
     "dependencies": [],
     "expected_scope": "Criminal Code 277 (CC-277). Declared findings for prohibition before overrides. Test: p1&p2&p3."
   },
-  "envelope_id": "6a800b447c87acc8bc821caa6a4b79decb51db95261aa236db6f4a21bec17faa"
+  "envelope_id": "862c04aa1e8c34959d942ba07606f15f90ee167eccaf6fe731a895ae1873503d"
 }

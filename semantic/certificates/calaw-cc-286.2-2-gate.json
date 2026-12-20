@@ -84,7 +84,7 @@
   "freshness_inputs": {
     "source_sha256": "e4388362ba090a00e28050433e80412af016dfabcfc9e2b71b847f3e588fc58b",
     "interpretation_sha256": "bf89ba34b0b44eb27bf9dbce4f83f3f0e37bc7b82bc3b6844628da76f66f8e2b",
-    "declaration_fingerprint": "c6cb18282036ac600435ce5813293cbe537e5e7565a3e70e57798170bdac6339",
+    "declaration_fingerprint": "b6cd069917ef573b3669977d7e1081eefab002070dc59370413b41e00f0d6acf",
     "toolchain": "leanprover/lean4:v4.23.0",
     "binding_sha256": "150d6243627d1e64f2037bf14bc725e3949a6e8bf55e4cfc955c6808257a5985"
   },
@@ -148,5 +148,5 @@
     "dependencies": [],
     "expected_scope": "Criminal Code 286.2(2) (CC-286.2-2). Typed condition before overrides. Test: receivesMaterialBenefit&knowsBenefitDerivedFrom286_1_2."
   },
-  "envelope_id": "88c467de15d0e4a9f2fc9bf967f2b8a368766c3861a6a202f1534506547cb83d"
+  "envelope_id": "228ceb5ea6458318f2a7311c7f2d420f37c2addf19e966655fe06556e00790e4"
 }

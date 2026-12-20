@@ -84,7 +84,7 @@
   "freshness_inputs": {
     "source_sha256": "4e16bb4013f7960bf1dc4332fab72e58c0f301caa163b162e6b938735cd4e175",
     "interpretation_sha256": "5c20e699c2da1051b549c90be119eb6db6acf32268a413556cbd4453ef994e26",
-    "declaration_fingerprint": "c6cb18282036ac600435ce5813293cbe537e5e7565a3e70e57798170bdac6339",
+    "declaration_fingerprint": "b6cd069917ef573b3669977d7e1081eefab002070dc59370413b41e00f0d6acf",
     "toolchain": "leanprover/lean4:v4.23.0",
     "binding_sha256": "d1bdec498a69b0390954079ee1e97c2d18340ffea75f1ac90ca207d954b6fa87"
   },
@@ -149,5 +149,5 @@
     "dependencies": [],
     "expected_scope": "Criminal Code 726.21 (CC-726.21-ENDORSE). Declared findings for duty before overrides. Test: p1&p2&p3."
   },
-  "envelope_id": "b528be51546f48b45be86f2257e986323507b6c479c80a8aa45e4ca2c2e08262"
+  "envelope_id": "48bd06d9083256ffccede12b31d87efab43334cad9f9e93fa7850bbdd56c5de2"
 }
