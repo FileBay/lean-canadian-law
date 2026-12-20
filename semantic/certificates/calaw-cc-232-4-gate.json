@@ -84,7 +84,7 @@
   "freshness_inputs": {
     "source_sha256": "b0fb7e09343320881393ca1ad8a31b69a3601df9f118003395123c46f7504a3d",
     "interpretation_sha256": "3fd324d939ea400791b1d007c925ac4456c60c272c3e1fb2c1b8dc83725f6f24",
-    "declaration_fingerprint": "41ae42ebdfb119a730e7fd27a67abe549e606c57c5e9eb7dca5e938732fc3f0f",
+    "declaration_fingerprint": "302f2cb93224db2358481eaa83d132514d2dcbe24e754b486aa7ab9870499472",
     "toolchain": "leanprover/lean4:v4.23.0",
     "binding_sha256": "4c6a3d07d1b8f9eabfb0ed491731149e1ffddc7f9eeffb7eb8ff6efa498a3d2f"
   },
@@ -148,5 +148,5 @@
     "dependencies": [],
     "expected_scope": "Criminal Code 232(4) (CC-232-4). Typed condition before overrides. Test: culpableHomicideWouldOtherwiseBeMurder&committedByPersonBeingArrestedIllegally."
   },
-  "envelope_id": "c9a820520f73f83ef4272d3b7248180d3ae527f2c92a7d298ff60561ed14eda5"
+  "envelope_id": "caa28337db838c04ca7fac678374934520dc39826f175c5f853cd827f3a00320"
 }
