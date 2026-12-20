@@ -125,12 +125,12 @@ def rule_ITA_111_2 : Rule :=
     provision := "111(2)",
     sectionLabel := "111",
     kind := .definition,
-    actor := "a deceased taxpayer in the year of death and immediately preceding taxation year",
-    statement := "Where a taxpayer dies in a taxation year, for computing taxable income for the year of death and the immediately preceding year: (a) paragraph 111(1)(b) is read to allow claiming net capital losses for all taxation years not claimed for any other year; and (b) paragraph 111(1.1)(b) is read to allow deducting the excess of claimed net capital losses over the amount used against taxable capital gains and prior capital gains exemptions (ss. 110.6, 110.61, 110.62, named gaps) against any other income.",
-    conditions := ["The taxpayer dies in the taxation year", "Applies for the year of death and the immediately preceding taxation year"],
+    actor := "the Act",
+    statement := "Where a taxpayer dies in a taxation year, for computing taxable income for the year of death and the immediately preceding taxation year: (a) paragraph 111(1)(b) is read to cover the taxpayer's net capital losses for all taxation years not claimed for computing taxable income for any other taxation year; and (b) paragraph 111(1.1)(b) is read as the amount, if any, by which (i) the amount claimed under paragraph (1)(b) in respect of the taxpayer's net capital losses for the particular year exceeds the total of (ii) all amounts required to be claimed under paragraph (1)(b) using the subparagraph 111(1.1)(a)(ii) formula to produce the paragraph 111(1.1)(a) amount for the particular year, and (iii) all amounts deducted under section 110.6, 110.61, or 110.62 in computing taxable income for a taxation year, except to the extent of the year-of-death carve-out (reducing subparagraph (iii), not below zero, where the particular year is the year of death by the amount, if any, by which the immediately preceding taxation year's subparagraph (i) amount exceeds its subparagraph (ii) amount). Computation stays in prose; ss. 110.6, 110.61, and 110.62 are not encoded; 2026-03-26 EN/FR text in (iii) omits a verb in EN and 'sur' in FR, reconciled under R. v. Daoust as reducing (iii) by that excess.",
+    conditions := ["The taxpayer dies in the taxation year", "Applies for computing the taxpayer's taxable income for the year of death and the immediately preceding taxation year", "Read-as paragraph 111(1)(b) is limited to net capital losses not claimed for computing the taxpayer's taxable income for any other taxation year", "Where the particular year is the year of death, read-as subparagraph 111(1.1)(b)(iii) reduces the total of section 110.6, 110.61, or 110.62 deductions (not below zero) by the amount, if any, by which the amount determined under read-as subparagraph (1.1)(b)(i) for the immediately preceding taxation year exceeds the amount determined under read-as subparagraph (1.1)(b)(ii) for that preceding year"],
     overrides := [
-      { kind := .exception, target := "111(1)(b)", targetEncoded := true, words := "paragraph 111(1)(b) shall be read as follows:", note := "Replaces paragraph 111(1)(b) in the year of death and preceding year to allow all unclaimed net capital losses." },
-      { kind := .exception, target := "111(1.1)", targetEncoded := true, words := "paragraph (1.1)(b) is to be read as follows:", note := "Replaces paragraph 111(1.1)(b) to allow net capital losses (less prior LCGE) against ordinary income at death." },
+      { kind := .exception, target := "111(1)(b)", targetEncoded := true, words := "paragraph 111(1)(b) shall be read as follows:", note := "Replaces paragraph 111(1)(b) for the year of death and the immediately preceding taxation year to cover net capital losses for all taxation years not claimed for computing taxable income for any other taxation year." },
+      { kind := .exception, target := "111(1.1)", targetEncoded := true, words := "paragraph (1.1)(b) is to be read as follows:", note := "Targets subsection 111(1.1) because the slice encodes 111(1.1) at subsection level; replaces only paragraph 111(1.1)(b) (leaving paragraph 111(1.1)(a) operative) for the year of death and the immediately preceding taxation year, defining the excess of read-as (i) over read-as (ii) plus (iii) (ss. 110.6, 110.61, 110.62 deductions, reduced in the year of death by any excess of the preceding year's (i) over (ii))." },
     ],
     quote := "Where a taxpayer dies in a taxation year, for the purpose of computing the taxpayer’s taxable income for that year and the immediately preceding taxation year, the following rules apply:",
     formula := none,
@@ -193,9 +193,11 @@ def rule_ITA_111_5 : Rule :=
     statement := "If a taxpayer is subject to a loss restriction event: (a) pre-LRE non-capital losses, RIFE, and farm losses are not deductible after the LRE, except that the portion reasonably regarded as from carrying on a business (plus para 110(1)(k) portion) is deductible (i) only if that business is carried on for profit or with a reasonable expectation of profit throughout the post-LRE year, and (ii) only up to income from that business or a business substantially all of whose income is from similar properties or services; and (b) symmetric carryback restrictions apply to post-LRE business losses carried back to pre-LRE years. 'Reasonable expectation of profit' and 'similar properties or services' are case-law judgment calls (named gaps).",
     conditions := ["Taxpayer is subject to a loss restriction event under subsection 251.2(2)", "Non-business losses expire completely; business losses survive only under the same-or-similar business continuity test"],
     overrides := [
-      { kind := .exception, target := "111(1)(a)", targetEncoded := true, words := "no amount in respect of the taxpayer’s non-capital loss, restricted interest and financing expense or farm loss for a taxation year that ended before that time is deductible by the taxpayer for a taxation year that ends after that time", note := "Restricts non-capital, RIFE, and farm loss carryovers across a loss restriction event." },
+      { kind := .exception, target := "111(1)(a)", targetEncoded := true, words := "no amount in respect of the taxpayer’s non-capital loss, restricted interest and financing expense or farm loss for a taxation year that ended before that time is deductible by the taxpayer for a taxation year that ends after that time", note := "Paragraph 111(5)(a): restricts pre-LRE non-capital, RIFE, and farm loss carryforwards across a loss restriction event." },
       { kind := .exception, target := "111(1)(a.1)", targetEncoded := true, words := "no amount in respect of the taxpayer’s non-capital loss, restricted interest and financing expense or farm loss for a taxation year that ended before that time is deductible by the taxpayer for a taxation year that ends after that time", note := "" },
       { kind := .exception, target := "111(1)(d)", targetEncoded := true, words := "no amount in respect of the taxpayer’s non-capital loss, restricted interest and financing expense or farm loss for a taxation year that ended before that time is deductible by the taxpayer for a taxation year that ends after that time", note := "" },
+      { kind := .exception, target := "111(1)(a)", targetEncoded := true, words := "no amount in respect of the taxpayer’s non-capital loss or farm loss for a taxation year that ends after that time is deductible by the taxpayer for a taxation year that ended before that time", note := "Paragraph 111(5)(b): restricts post-LRE non-capital and farm loss carrybacks (excluding RIFE) to pre-LRE years." },
+      { kind := .exception, target := "111(1)(d)", targetEncoded := true, words := "no amount in respect of the taxpayer’s non-capital loss or farm loss for a taxation year that ends after that time is deductible by the taxpayer for a taxation year that ended before that time", note := "" },
     ],
     quote := "If at any time a taxpayer is subject to a loss restriction event, (a) no amount in respect of the taxpayer’s non-capital loss, restricted interest and financing expense or farm loss for a taxation year that ended before that time is deductible by the taxpayer for a taxation year that ends after that time, except that",
     formula := none,
@@ -323,10 +325,10 @@ def rule_ITA_111_8_ER : Rule :=
     sectionLabel := "111",
     kind := .definition,
     actor := "the Act",
-    statement := "In section 111, 'exchange rate' at any time means the Bank of Canada quoted rate on that day (or immediately preceding business day) or a rate acceptable to the Minister.",
+    statement := "In section 111, 'exchange rate' at any time in respect of a currency of a country other than Canada means the rate of exchange between that currency and Canadian currency quoted by the Bank of Canada on the day that includes that time (or, if that day is not a business day, on the day that immediately precedes that day), or a rate of exchange acceptable to the Minister.",
     conditions := [],
     overrides := [],
-    quote := "exchange rate , at any time in respect of a currency of a country other than Canada, means the rate of exchange between that currency and Canadian currency quoted by the Bank of Canada on the day that includes that time",
+    quote := "exchange rate , at any time in respect of a currency of a country other than Canada, means the rate of exchange between that currency and Canadian currency quoted by the Bank of Canada on the day that includes that time or, if that day is not a business day, on the day that immediately precedes that day, or a rate of exchange acceptable to the Minister;",
     formula := none,
     amounts := [],
     defLinks := [] }
@@ -494,6 +496,16 @@ theorem combo_edge_7 : edgeExists rules "ITA-111-5-1" "111(5.5)" .subjectTo = tr
 theorem combo_edge_8 : edgeExists rules "ITA-111-5-3" "111(5.5)" .subjectTo = true := by decide
 theorem combo_edge_9 : edgeExists rules "ITA-111-5-5" "111(4)" .exception = true := by decide
 theorem combo_edge_10 : edgeExists rules "ITA-251.2-3" "251.2(2)" .exception = true := by decide
+theorem combo_edge_11 : edgeExists rules "ITA-111-5" "111(1)(d)" .exception = true := by decide
+
+private def encodedExceptionTargetsForWords (r : Rule) (w : String) : List String :=
+  (r.overrides.filter (fun o =>
+    o.targetEncoded && o.kind == .exception && o.words == w)).map (fun o => o.target)
+
+theorem ita_111_5_exception_edges_by_paragraph :
+    ((rule_ITA_111_5.overrides.filter (fun o => o.targetEncoded && o.kind == .exception)).length == 5) &&
+    (let ts := encodedExceptionTargetsForWords rule_ITA_111_5 "no amount in respect of the taxpayer’s non-capital loss, restricted interest and financing expense or farm loss for a taxation year that ended before that time is deductible by the taxpayer for a taxation year that ends after that time"; ts.length == 3 && ts.count "111(1)(a)" == 1 && ts.count "111(1)(a.1)" == 1 && ts.count "111(1)(d)" == 1) &&
+    (let ts := encodedExceptionTargetsForWords rule_ITA_111_5 "no amount in respect of the taxpayer’s non-capital loss or farm loss for a taxation year that ends after that time is deductible by the taxpayer for a taxation year that ended before that time"; ts.length == 2 && ts.count "111(1)(a)" == 1 && ts.count "111(1)(d)" == 1) = true := by decide
 
 /-- Whole dollars as an amount, for the golden cases. -/
 def d (n : Int) : Amount := Amount.ofInt n
