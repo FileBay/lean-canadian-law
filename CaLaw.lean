@@ -271,3 +271,4 @@ import CaLaw.Rules.CcMineralsBooksProspectus
 
 import CaLaw.Rules.CcTitleReceiptCreditorFareFrauds
 import CaLaw.Rules.PropertySentencingGates
+import CaLaw.Rules.CcPropertyInstruments
