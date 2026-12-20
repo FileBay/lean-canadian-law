@@ -132,8 +132,8 @@ for provision, target, links in [
     ("423.3(1)(a)(ii)(C)","a building, structure or part primarily used by an identifiable group as a residence for seniors",[PERSON,GROUP]),
     ("423.3(1)(b)","a cemetery",[PERSON])]:
     add(provision,"prohibition","every person",
-        f"A person commits an offence by engaging in conduct intending to provoke fear in another to impede their access to {target}.",
-        ["The person engages in conduct.",f"The person intends to provoke fear in another to impede their access to {target}."],links)
+        f"A person commits an offence by engaging in conduct intending to provoke fear in a person to impede their access to {target}.",
+        ["The person engages in conduct.",f"The person intends to provoke fear in a person to impede their access to {target}."],links)
 add("423.3(2)","prohibition","every person",
     "A person commits an offence by intentionally obstructing or interfering, without lawful authority, with another person's lawful access to a building, structure or part referred to in 423.3(1)(a), or to a cemetery.",
     ["The person intentionally obstructs or interferes with another person's lawful access to a listed place.","The person lacks lawful authority."],[PERSON,GROUP])
