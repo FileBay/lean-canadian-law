@@ -309,7 +309,7 @@ def rule_CC_561_dot_1_1 : Rule :=
     statement := "In Nunavut, an accused who has elected or is deemed to have elected a mode of trial may re-elect any other mode of trial at any time with the written consent of the prosecutor.",
     conditions := ["The accused has elected or is deemed to have elected a mode of trial.", "The prosecutor gives written consent to the re-election."],
     amounts := [],
-    overrides := [{ kind := .deeming, target := "election of a mode of trial", targetEncoded := false, words := "is deemed to have elected a mode of trial", note := "Recognizes an election deemed under a provision outside this block's scope." }],
+    overrides := [{ kind := .deeming, target := "election of a mode of trial", targetEncoded := false, words := "is deemed to have elected a mode of trial", note := "Recognizes the expressly deemed election; the source in this block does not identify the deeming provision, so the target remains unencoded." }],
     quote := "An accused who has elected or is deemed to have elected a mode of trial may re-elect any other mode of trial at any time with the written consent of the prosecutor.",
     defLinks := ["CC-2-PROSECUTOR"] }
 
@@ -322,7 +322,7 @@ def rule_CC_561_dot_1_2 : Rule :=
     statement := "In Nunavut, an accused who has elected or is deemed to have elected a mode of trial but has not requested a preliminary inquiry under subsection 536.1(3) or is not entitled to do so may, as of right, re-elect any other mode of trial (French: l'autre mode de procès) at any time up to 60 days before the day first appointed for the trial (French: la date fixée pour son procès).",
     conditions := ["The accused has elected or is deemed to have elected a mode of trial.", "The accused has not requested a preliminary inquiry under subsection 536.1(3) or is not entitled to make such a request under that subsection.", "The re-election occurs at any time up to 60 days before the day first appointed for the trial (French: la date fixée pour son procès)."],
     amounts := [],
-    overrides := [{ kind := .deeming, target := "election of a mode of trial", targetEncoded := false, words := "is deemed to have elected a mode of trial", note := "Recognizes an election deemed under a provision outside this block's scope." }],
+    overrides := [{ kind := .deeming, target := "election of a mode of trial", targetEncoded := false, words := "is deemed to have elected a mode of trial", note := "Recognizes the expressly deemed election; the source in this block does not identify the deeming provision, so the target remains unencoded." }],
     quote := "An accused who has elected or is deemed to have elected a mode of trial but has not requested a preliminary inquiry under subsection 536.1(3) or is not entitled to make such a request under that subsection may, as of right, re-elect to be tried by any other mode of trial at any time up to 60 days before the day first appointed for the trial.",
     defLinks := [] }
 
@@ -335,7 +335,7 @@ def rule_CC_561_dot_1_3 : Rule :=
     statement := "In Nunavut, an accused who has elected or is deemed to have elected a mode of trial and has requested a preliminary inquiry under subsection 536.1(3) may, as of right, re-elect to be tried by the other mode of trial at any time before the completion of the preliminary inquiry or before the 60th day after its completion.",
     conditions := ["The accused has elected or is deemed to have elected a mode of trial.", "The accused has requested a preliminary inquiry under subsection 536.1(3).", "The re-election occurs before the completion of the preliminary inquiry or before the 60th day after its completion."],
     amounts := [],
-    overrides := [{ kind := .deeming, target := "election of a mode of trial", targetEncoded := false, words := "is deemed to have elected a mode of trial", note := "Recognizes an election deemed under a provision outside this block's scope." }],
+    overrides := [{ kind := .deeming, target := "election of a mode of trial", targetEncoded := false, words := "is deemed to have elected a mode of trial", note := "Recognizes the expressly deemed election; the source in this block does not identify the deeming provision, so the target remains unencoded." }],
     quote := "An accused who has elected or is deemed to have elected a mode of trial and has requested a preliminary inquiry under subsection 536.1(3) may, as of right, re-elect to be tried by the other mode of trial at any time before the completion of the preliminary inquiry or before the 60th day after its completion.",
     defLinks := [] }
 
