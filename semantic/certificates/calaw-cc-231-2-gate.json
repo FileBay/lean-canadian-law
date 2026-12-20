@@ -84,7 +84,7 @@
   "freshness_inputs": {
     "source_sha256": "a94dccbe6476c01a8da3d5f21eb2a818cf760f66fa659d8d8b43dbf1809d9c49",
     "interpretation_sha256": "8d8286a0df6b514c4f11099bd62b08d7f9282c453fd23f2e21da8c9a8d7bf559",
-    "declaration_fingerprint": "d0b4a6d843fee66e9dcb49aaf77340c0eb4a9131222f8ba8bec63f0326f78926",
+    "declaration_fingerprint": "c6cb18282036ac600435ce5813293cbe537e5e7565a3e70e57798170bdac6339",
     "toolchain": "leanprover/lean4:v4.23.0",
     "binding_sha256": "1d4579aba756c4eab2a08d0c71f0584dd5743b8aabd8c23e51195fd339bd1b00"
   },
@@ -148,5 +148,5 @@
     "dependencies": [],
     "expected_scope": "Criminal Code 231(2) (CC-231-2). Typed condition before overrides. Test: isMurder&isPlannedAndDeliberate."
   },
-  "envelope_id": "eca063f903cfc2c6efb21675b879ccb5f922ef8a99af9e87a1f2fff4488257b9"
+  "envelope_id": "3d228bb3cbc3cf01e16448e38c92278ff00f20962b321007da8541325d5d0be6"
 }

@@ -84,7 +84,7 @@
   "freshness_inputs": {
     "source_sha256": "233781e76083ae79d7bf926137dc6b5e1437894ab255bec416ab636c47822dbb",
     "interpretation_sha256": "930bcb9470da3f5b26a71b79b77b6bd603bd634337f8dfaec8896bdc43d15932",
-    "declaration_fingerprint": "d0b4a6d843fee66e9dcb49aaf77340c0eb4a9131222f8ba8bec63f0326f78926",
+    "declaration_fingerprint": "c6cb18282036ac600435ce5813293cbe537e5e7565a3e70e57798170bdac6339",
     "toolchain": "leanprover/lean4:v4.23.0",
     "binding_sha256": "ee57c64a56130d8f7aa623e144df22f42c43a366ebcc7d06957e39da4a3e50c6"
   },
@@ -150,5 +150,5 @@
     "dependencies": [],
     "expected_scope": "Criminal Code 231(3) (CC-231-3). Typed condition before overrides. Test: isMurder&committedUnderArrangementForMoneyOrValueToPassOrPromised&(considerationForCausingOrAssistingDeath|considerationForCounsellingActCausingOrAssistingDeath)."
   },
-  "envelope_id": "ed1a0109dc36a542a18b9377df4e2d712b2f425ea446464d2cb71edc2896eada"
+  "envelope_id": "30cd4de329c9b0c4fcebaed3d101cf7b7924e1baabb84f1dff6d9aa183f9c4f1"
 }

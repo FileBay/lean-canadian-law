@@ -85,7 +85,7 @@
   "freshness_inputs": {
     "source_sha256": "246935ead2a3ab53755ac940ceabf38d7c7def9eb17af7462af5e42e730df439",
     "interpretation_sha256": "8f3333cd2a82489c9f085ecb8cb2e6660851f2a873c6431a173721757e12c041",
-    "declaration_fingerprint": "d0b4a6d843fee66e9dcb49aaf77340c0eb4a9131222f8ba8bec63f0326f78926",
+    "declaration_fingerprint": "c6cb18282036ac600435ce5813293cbe537e5e7565a3e70e57798170bdac6339",
     "toolchain": "leanprover/lean4:v4.23.0",
     "binding_sha256": "e8414969bbd1a1a8cd5658ed25881be2b2f772fa0f610363e596c1000767f219"
   },
@@ -160,5 +160,5 @@
     "dependencies": [],
     "expected_scope": "Section 7(2) indexed amount and section 7(3) protected amount as an ordered pair."
   },
-  "envelope_id": "9fbccc52a9e7c3003ab071e13bafc75b957cc1150383ad3e195df0d67bb219bf"
+  "envelope_id": "2a14d864e1ce99b5bdb658da7909859d04c1c60285de53e501e7609cf8fc7627"
 }

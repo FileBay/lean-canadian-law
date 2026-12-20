@@ -84,7 +84,7 @@
   "freshness_inputs": {
     "source_sha256": "211b6fdf5605a47e2f8cfdc5f1423817991fee6e157b10fe69b1faf9f44683db",
     "interpretation_sha256": "972d75db9304058f8ac2f3fc1320a093a44022b7e370e73123b7a552161970bc",
-    "declaration_fingerprint": "d0b4a6d843fee66e9dcb49aaf77340c0eb4a9131222f8ba8bec63f0326f78926",
+    "declaration_fingerprint": "c6cb18282036ac600435ce5813293cbe537e5e7565a3e70e57798170bdac6339",
     "toolchain": "leanprover/lean4:v4.23.0",
     "binding_sha256": "3907592c8086d4491dd2efffff40c20655a5361697b47035ce2bd866bd8619bb"
   },
@@ -148,5 +148,5 @@
     "dependencies": [],
     "expected_scope": "Criminal Code 292(1) (CC-292-1). Typed condition before overrides. Test: procuresFeignedMarriageWithAnother|knowinglyAidsInProcuringFeignedMarriageWithAnother."
   },
-  "envelope_id": "7c1bef1faedef063bdb8f18a460cfe3ac7885d9088df33b8ed8e2bfbc859cdf7"
+  "envelope_id": "7669721856f820f290f40745151c5497b7137a2b71597aa9ab2945dde0180cd7"
 }

@@ -85,7 +85,7 @@
   "freshness_inputs": {
     "source_sha256": "9f013e4eea7de5f70f6ddd9776bd6529bda16e906cc9b325bd0dbd178e50bd19",
     "interpretation_sha256": "19f8e44e645e738243593fc444edccbc941cc8f444f6d600e182e09f95f5b6c0",
-    "declaration_fingerprint": "d0b4a6d843fee66e9dcb49aaf77340c0eb4a9131222f8ba8bec63f0326f78926",
+    "declaration_fingerprint": "c6cb18282036ac600435ce5813293cbe537e5e7565a3e70e57798170bdac6339",
     "toolchain": "leanprover/lean4:v4.23.0",
     "binding_sha256": "662b85c0ee1cd0dd9e64de057a61013d8bf70e902e976b6f604797a0709001d0"
   },
@@ -163,5 +163,5 @@
     "dependencies": [],
     "expected_scope": "Section 7(5): the 10% increase of the supplied full monthly pension and the period in which it applies, on supplied dates. Not the calculation of the base amount or of the dates."
   },
-  "envelope_id": "3c147f5d40e627b5c64adbc8b87eb666e20047d1b72fa868552d0254fa46d892"
+  "envelope_id": "d9ca12e1527f582f38c209c03fca901aee0d083ca0bd6a4dd4cb9c987b3f09c1"
 }

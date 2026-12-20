@@ -84,7 +84,7 @@
   "freshness_inputs": {
     "source_sha256": "84a7f42e3b8c42a539e7953b4ca13665e0a7536d80331b78699fc73b409677d9",
     "interpretation_sha256": "896975afbc8be148f5e9a363eda193cbab09f55c30eeaba2ad9a2db38dfd9036",
-    "declaration_fingerprint": "d0b4a6d843fee66e9dcb49aaf77340c0eb4a9131222f8ba8bec63f0326f78926",
+    "declaration_fingerprint": "c6cb18282036ac600435ce5813293cbe537e5e7565a3e70e57798170bdac6339",
     "toolchain": "leanprover/lean4:v4.23.0",
     "binding_sha256": "f69bd16aed72950d927b30974e5cece8184626557bb407d66c3d929a1eb5df57"
   },
@@ -148,5 +148,5 @@
     "dependencies": [],
     "expected_scope": "Old Age Security Act s. 2 (OASP-2-PENSIONER). Declared-finding interpretation of the definition before overrides. Test: pensionApplicationApproved & (paymentStarted | !paymentStarted)."
   },
-  "envelope_id": "d0609121254326325c1346f1a51b1bed5ea0f995cd27346fe23374486c550fe4"
+  "envelope_id": "a404e4a7ec0bb5309bfe2b19c936f449636b83291a37a38dde8f5aac0695eda8"
 }

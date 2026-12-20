@@ -84,7 +84,7 @@
   "freshness_inputs": {
     "source_sha256": "bb1262278bc0c7a780c2126395ce0965eb022de74c8d2f02e846653c780c3490",
     "interpretation_sha256": "0cb80c5e96069a7541745a312acd1936ed43651d356f0317ec4ab55ebb78812b",
-    "declaration_fingerprint": "d0b4a6d843fee66e9dcb49aaf77340c0eb4a9131222f8ba8bec63f0326f78926",
+    "declaration_fingerprint": "c6cb18282036ac600435ce5813293cbe537e5e7565a3e70e57798170bdac6339",
     "toolchain": "leanprover/lean4:v4.23.0",
     "binding_sha256": "32c3661ee4508f7fcbd7bac313f3a845b061d65db6b6cbb6622b5347f3e6f90b"
   },
@@ -149,5 +149,5 @@
     "dependencies": [],
     "expected_scope": "Criminal Code 27.1(2) (CC-27.1-2). Declared findings for applicationGate before overrides. Test: inFlight&(canadianAirspace|registeredInCanada)."
   },
-  "envelope_id": "e22b9f84d12f90b7cfd2607ce52b7c4cacc8cf9b7fcd57fbb13764bc2ed8a8e1"
+  "envelope_id": "c7529afd3187d19350df256063eb5cac092ccc10da749f4472b5585968a83c6a"
 }

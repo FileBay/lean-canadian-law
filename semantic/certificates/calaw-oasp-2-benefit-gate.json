@@ -84,7 +84,7 @@
   "freshness_inputs": {
     "source_sha256": "84a7f42e3b8c42a539e7953b4ca13665e0a7536d80331b78699fc73b409677d9",
     "interpretation_sha256": "11d50363e898a51595b061327246e0d26f1713dcb50eb183fc349bd6b813be6a",
-    "declaration_fingerprint": "d0b4a6d843fee66e9dcb49aaf77340c0eb4a9131222f8ba8bec63f0326f78926",
+    "declaration_fingerprint": "c6cb18282036ac600435ce5813293cbe537e5e7565a3e70e57798170bdac6339",
     "toolchain": "leanprover/lean4:v4.23.0",
     "binding_sha256": "b4b4a878574e5ff8f16cfc6e8389d7871d834cdb5d437ba252a0c65fcfbe8617"
   },
@@ -151,5 +151,5 @@
     "dependencies": [],
     "expected_scope": "Old Age Security Act s. 2 (OASP-2-BENEFIT). Declared-finding interpretation of the definition before overrides. Test: pension | supplement | allowance."
   },
-  "envelope_id": "538ab7f3226baafcb643d24ea89897b9eb963deaf03e310e4adf115d9946d55b"
+  "envelope_id": "b561fdc16a25a63a632f28feef04b45e86106c6327d656779afcf770eab4708c"
 }

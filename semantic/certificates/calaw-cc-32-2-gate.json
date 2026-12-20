@@ -84,7 +84,7 @@
   "freshness_inputs": {
     "source_sha256": "cddc32898bbc01eaaaecae1f8ded9b055fcd73a43c00f8c4d1b832007a527340",
     "interpretation_sha256": "0af13dc76e821d82d627d161f01dc2bbdc61e65173c8442bd0f9dcfa17e9eb54",
-    "declaration_fingerprint": "d0b4a6d843fee66e9dcb49aaf77340c0eb4a9131222f8ba8bec63f0326f78926",
+    "declaration_fingerprint": "c6cb18282036ac600435ce5813293cbe537e5e7565a3e70e57798170bdac6339",
     "toolchain": "leanprover/lean4:v4.23.0",
     "binding_sha256": "620659eef13eea19ee3d0a9d75bd74d99c09eb62ed37af2f27cd1d9b19812aa6"
   },
@@ -151,5 +151,5 @@
     "dependencies": [],
     "expected_scope": "Criminal Code 32(2) (CC-32-2). Declared findings for permission before overrides. Test: militaryObedienceDuty&superiorRiotOrder&!manifestlyUnlawful."
   },
-  "envelope_id": "08dc11400ce68b982dbae58c0b6d0e74a966e310a1e8c96178cba58acde797af"
+  "envelope_id": "7b937e3b54b0862349fcd547a0fa5a12b6bed5dab54a409335fe59fc33015594"
 }

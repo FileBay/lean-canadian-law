@@ -84,7 +84,7 @@
   "freshness_inputs": {
     "source_sha256": "aa156a014b8d8e2f70ea5eb331070f8465207a1cd88730df5f1b402d93963c22",
     "interpretation_sha256": "51b7c8919838e143495538fa81d36f37398ea80f081599f9a660dd8a304b9148",
-    "declaration_fingerprint": "d0b4a6d843fee66e9dcb49aaf77340c0eb4a9131222f8ba8bec63f0326f78926",
+    "declaration_fingerprint": "c6cb18282036ac600435ce5813293cbe537e5e7565a3e70e57798170bdac6339",
     "toolchain": "leanprover/lean4:v4.23.0",
     "binding_sha256": "414d3073dbb6f5857c943adc3521c03e2b76f3b3ec5de6374b8db96a213786a0"
   },
@@ -152,5 +152,5 @@
     "dependencies": [],
     "expected_scope": "Criminal Code 304(2) (CC-304-2). Typed condition before overrides. Test: servantInCourseOfEmploymentSellsNonNewspaperItem&!provedEmployerAuthorizedSaleKnowingDefamatoryMatterContained&!(itemIsPeriodical&provedEmployerAuthorizedSaleKnowingHabituallyContained)."
   },
-  "envelope_id": "6c8e9eba44582be2c5a293c1a025440111d812fa7ee093fb33210e440565c228"
+  "envelope_id": "2fa520f51cb5daab30ded0b58be67c4afe6acd667e5177065866e19ec4f180f3"
 }

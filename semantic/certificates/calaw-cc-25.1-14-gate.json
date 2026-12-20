@@ -84,7 +84,7 @@
   "freshness_inputs": {
     "source_sha256": "8b872dc9f6841d3245ff00baf0d6be37c56042fea3dac0d145e205221df6eac2",
     "interpretation_sha256": "aac130c18747cbbb37b8ff30f00244f0504cd2fd5708c5695cd0ddbd0a7acc18",
-    "declaration_fingerprint": "d0b4a6d843fee66e9dcb49aaf77340c0eb4a9131222f8ba8bec63f0326f78926",
+    "declaration_fingerprint": "c6cb18282036ac600435ce5813293cbe537e5e7565a3e70e57798170bdac6339",
     "toolchain": "leanprover/lean4:v4.23.0",
     "binding_sha256": "68f8697435c9d60016466825b8fc570794da2a1b052bd5c10dd46143262edbe2"
   },
@@ -148,5 +148,5 @@
     "dependencies": [],
     "expected_scope": "Criminal Code 25.1(14) (CC-25.1-14). Declared findings for prohibition before overrides. Test: (partOneDrugOffence|coveredCannabisOffence)."
   },
-  "envelope_id": "edfd85b6ad6de7a866f8a6b937e01b126b6b3d753827402d3cb0bd13a4c61458"
+  "envelope_id": "dcda13fbc1358f9325516f85d61955345037a50d0704cb434cba3a6c98ea357e"
 }
