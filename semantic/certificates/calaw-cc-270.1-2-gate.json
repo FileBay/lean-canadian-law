@@ -84,7 +84,7 @@
   "freshness_inputs": {
     "source_sha256": "f7e58d1e723aec6d0bd84ea0c9fb8d509580f302da65c6087ee80b450010c15a",
     "interpretation_sha256": "3b91338dbb02a48025f0d3e81ac951c45deb46411ef37c2025abd0b5cdff4706",
-    "declaration_fingerprint": "483eddaa6be035fd03e418f9012e635e8c59d8400af6b280c6c8dd7baff51e8f",
+    "declaration_fingerprint": "59f03b995935cb624b1d86669502e68f8886f235a71ce4e063a203554e2d6b01",
     "toolchain": "leanprover/lean4:v4.23.0",
     "binding_sha256": "f8361f5c59e22ea01e6e4660941756d25c7a4625981235afee44625540159b0a"
   },
@@ -151,5 +151,5 @@
     "dependencies": [],
     "expected_scope": "Criminal Code 270.1(2) (CC-270.1-2). Declared findings for definition before overrides. Test: (designedToInjure|designedToKill|designedToIncapacitate)."
   },
-  "envelope_id": "28f2fe3683983267ec7f3442f762a0f5b98c84063cd84beef6c456db95ab81b5"
+  "envelope_id": "b3c9d154b00ef9c0f5ae130b6fc92f52cbc02e0518244f2a9b7cfe9cbdb4349b"
 }

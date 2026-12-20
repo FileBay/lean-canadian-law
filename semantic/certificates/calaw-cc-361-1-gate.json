@@ -84,7 +84,7 @@
   "freshness_inputs": {
     "source_sha256": "5fa390de46bbc0128af950b6aaf50c49e98f30450436b4bca92883a9922d4d5c",
     "interpretation_sha256": "59e56aa2855bda7fb7e411b5a1310a03a19e633f71e8a39b423b864444239dcb",
-    "declaration_fingerprint": "483eddaa6be035fd03e418f9012e635e8c59d8400af6b280c6c8dd7baff51e8f",
+    "declaration_fingerprint": "59f03b995935cb624b1d86669502e68f8886f235a71ce4e063a203554e2d6b01",
     "toolchain": "leanprover/lean4:v4.23.0",
     "binding_sha256": "b0f1be033112452e230de74c63971e49f19df94c64caf6b8846cd0386f5c3b85"
   },
@@ -151,5 +151,5 @@
     "dependencies": [],
     "expected_scope": "Criminal Code 361(1) (CC-361-1). Declared findings for definition before overrides. Test: pastOrPresentRepresentation&knownFalse&fraudulentInducement."
   },
-  "envelope_id": "097da3a42bad3c43953065066f404127d673a013125a39211b661f9db7f47bef"
+  "envelope_id": "d63e6fcc70f6da58b93061e301a1e28aba63957e0472c91e97a8c75127ef3c90"
 }

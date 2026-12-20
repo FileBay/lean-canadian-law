@@ -84,7 +84,7 @@
   "freshness_inputs": {
     "source_sha256": "92438a2e4cabf9b70ca2a5ee5aed5928bf3d843636078df552dab28c12c09465",
     "interpretation_sha256": "ac8e32a3a3e5b37d485334600a631c923275759db4f0b0c2dc0dc1b1829787d5",
-    "declaration_fingerprint": "483eddaa6be035fd03e418f9012e635e8c59d8400af6b280c6c8dd7baff51e8f",
+    "declaration_fingerprint": "59f03b995935cb624b1d86669502e68f8886f235a71ce4e063a203554e2d6b01",
     "toolchain": "leanprover/lean4:v4.23.0",
     "binding_sha256": "2619d7087d8c4112215917cb7dc73fb8192baaf0520a225d072f1a91970c4b09"
   },
@@ -150,5 +150,5 @@
     "dependencies": [],
     "expected_scope": "Criminal Code s. 34(2) (CC-34-2). Declared-finding interpretation of the duty before overrides. Test: assessingDefensiveReasonableness & relevantCircumstance."
   },
-  "envelope_id": "6306a7f99394ca0db5e41d50d49557469bca5c6ecc57b576f2e3227b4cfd57a8"
+  "envelope_id": "a743d1c1eabe0fdc254baba0f025ba2fc90f1eed4f301da5addbdbfbe40d6899"
 }
