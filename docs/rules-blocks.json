@@ -6402,6 +6402,23 @@
           ],
           "statementHash": "stmt-1ef89170",
           "clearsJudgementQueue": false
+        },
+        {
+          "layer": "cross-family-judge",
+          "who": "independent cross-family blind bilingual lawyer agent (Google Gemini, Gemini 4 Hydrogen High runner with Orchestrator Neon isolated escalation review), judging an OpenAI Codex encoding",
+          "date": "2026-12-19",
+          "sourceVersion": "855cdfc65207a6906c414e09a77d7f93267c5356 (Criminal Code C-46, lims:pit-date 2026-07-18, lims:current-date 2026-07-21; EN SHA-256 acfbc183b0281f0e2817193a002a4a1893bb15abf8ebef5e761d3657b794e518; FR SHA-256 b55a7f16c667b5fbe3c6ba37d79570391e8e50f2bdde1f5c5dcf66c91831a679)",
+          "scope": "27 of 27 rules (216 of 216 fields: kind, actor, statement, conditions, amounts, formula, overrides, defLinks), English and French, with verbatim XML anchor verification (0 failures)",
+          "found": "9 of 27 rules ok on all 8 fields (173 ok, 16 wrong, 11 missing, 16 contestable; 0 anchor failures). Bilingual pass (R. v. Daoust): 17 agree, 4 diverge-shared-meaning, 6 diverge-escalate (6 escalations: CC-672.3, CC-672.33-1.1, CC-672.33-4-a, CC-672.33-4-b, CC-672.33-5, CC-672.33-6). Wrong/missing findings across 16 rules: omitted defLinks (CC-672.1-COURT and pilot-cc's CC-2-IND on CC-672.26-a/b), passive/misattributed actors (CC-672.22, CC-672.26-a/b, CC-672.32-1), Pattern 67 rule-wide condition scoping on CC-672.33-5, omitted judicial satisfaction/extent/timing/admissibility conditions (CC-672.22, CC-672.23-1, CC-672.24-2, CC-672.29, CC-672.33-1, CC-672.33-2, CC-672.33-4-a/b), and unrecorded or incomplete EN/FR divergences (CC-672.24-3-*, CC-672.3, CC-672.33-1.1, CC-672.33-4-b, CC-672.33-5, CC-672.33-6). Raw JSON: verifications/cc-mental-disorder-fitness/google-gemini-4-hydrogen-2026-12-19.json. No rules were modified.",
+          "artifact": "verifications/cc-mental-disorder-fitness/google-gemini-4-hydrogen-2026-12-19.md",
+          "artifactSha256": "139f968df601c89644623f9a6b7fb6d63aeb975639dbbfd8fd86c8b0f10295c8",
+          "notChecked": [
+            "case law",
+            "guidance divergence",
+            "provisions outside the closure",
+            "versions after the pinned date"
+          ],
+          "statementHash": "stmt-1ef89170"
         }
       ],
       "dependsOn": [
