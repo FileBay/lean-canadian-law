@@ -84,7 +84,7 @@
   "freshness_inputs": {
     "source_sha256": "7dad85b9a650f53720111c7470b212107034177ad68a26fa78ba07d6f103323a",
     "interpretation_sha256": "de732d3f4ecafd43750389c850f66ea1a8c9e6a089eff5f79d63cefe28751a5a",
-    "declaration_fingerprint": "483eddaa6be035fd03e418f9012e635e8c59d8400af6b280c6c8dd7baff51e8f",
+    "declaration_fingerprint": "84946d5e94151407d38dd305ac2808b99a22ab980eba3b9eeaef59b21502794b",
     "toolchain": "leanprover/lean4:v4.23.0",
     "binding_sha256": "daa9129f9fa55072097a11f852ac82347e734a3113a2b517bc826cee5a05f600"
   },
@@ -155,5 +155,5 @@
     "dependencies": [],
     "expected_scope": "Criminal Code s. 2 (CC-2-WPN). Declared-finding interpretation of the definition before overrides. Test: firearm | ((used | designed | intended) & (deathOrInjury | threatOrIntimidation)) | specifiedSectionRestraint."
   },
-  "envelope_id": "9331a0cf977c02cd76712d01b30a1b9917d92f99c03c7387fd20b0628bb67f5c"
+  "envelope_id": "85aed076b71c2734fa525eef3d7fecd0e8089ecf9ff70ba7e0fe26db87914302"
 }

@@ -85,7 +85,7 @@
   "freshness_inputs": {
     "source_sha256": "fabb5e744659e50f47c1fdd596a9e590e0e5769e4547c929f39864cd241f08b5",
     "interpretation_sha256": "090860e5a06beada4ed58c1cc54ad6fb8f3a828f3cea393ede56769f66b18443",
-    "declaration_fingerprint": "483eddaa6be035fd03e418f9012e635e8c59d8400af6b280c6c8dd7baff51e8f",
+    "declaration_fingerprint": "84946d5e94151407d38dd305ac2808b99a22ab980eba3b9eeaef59b21502794b",
     "toolchain": "leanprover/lean4:v4.23.0",
     "binding_sha256": "c729a080e2d71c4705663411c03fa0b92205b71ab20ac079decb9a3ca279433b"
   },
@@ -156,5 +156,5 @@
     "dependencies": [],
     "expected_scope": "When consolidation applies, the current specified month receives its original amount plus all later specified amounts."
   },
-  "envelope_id": "494379c4797762649d0c716d726a546a4fc18416b38e5eb31e2690460a5a242d"
+  "envelope_id": "aff86b594823014b89a44a73c4d1b77456bd1150647d9675cbb06fd5e5a33654"
 }
