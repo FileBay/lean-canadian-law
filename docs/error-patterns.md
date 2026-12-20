@@ -1995,7 +1995,7 @@ new or amended section to its amending Act, inspect commencement and
 transitional clauses in both languages, and compare their effective event
 date with the rule's `conditions`. No complete mechanical form.
 
-### 107. An `unless` exception recorded as the prohibition trigger
+### 109. An `unless` exception recorded as the prohibition trigger
 
 A prohibition that applies unless a statutory condition is met was
 recorded as though that condition itself triggered the prohibition,
@@ -2006,8 +2006,8 @@ filed with the Minister, but the original condition said that all
 returns had been filed as the trigger for a `.prohibition`. Check:
 no complete mechanical form; second reading compares the logical
 direction of each `unless`/`ne ... que si` clause against its rule
-kind and encoded condition in both official languages, including
-the person and recipient qualifications.
+kind and encoded condition in both official languages, including the
+person and recipient qualifications.
 
 ### 108. Partial refund causation encoded as all-or-nothing
 
@@ -2023,3 +2023,16 @@ the statement and conditions. Check: no complete mechanical form;
 compare each refund-causation limb in the statement and conditions
 against both official English and French texts for extent qualifiers
 and account-specific allocation.
+
+### 108. A universal condition erases a statutory alternative
+
+A condition attached to a statutory paragraph was applied to every
+limb even though the provision separately includes alternatives that
+do not satisfy it. Instance: Income Tax Act s. 37(1)(a) was described
+as requiring every current SR&ED expenditure to relate to a business
+of the taxpayer, despite subparagraphs (a)(ii)(A)–(C) and (a)(iii),
+including corporate basic or applied research with technological
+potential for unrelated business types. Check: compare each
+condition's scope with every disjunctive limb of the official
+provision, in both language versions; the second reading checks that
+the condition retains each distinct statutory alternative.
