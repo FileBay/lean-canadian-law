@@ -84,7 +84,7 @@
   "freshness_inputs": {
     "source_sha256": "8edba296339607206045c15ed5f14c89b791f7595a84c8182b8b490c3c554c08",
     "interpretation_sha256": "b06e1bfe6d7821954d0f06ef7191539f40705c45b026ed2b2d3575cefc14eed0",
-    "declaration_fingerprint": "302f2cb93224db2358481eaa83d132514d2dcbe24e754b486aa7ab9870499472",
+    "declaration_fingerprint": "483eddaa6be035fd03e418f9012e635e8c59d8400af6b280c6c8dd7baff51e8f",
     "toolchain": "leanprover/lean4:v4.23.0",
     "binding_sha256": "4aebb2827974fbeb76cfc94ab6dc8a0af4d0b4f9d71b5ed6b0cbb7b2528bfcd3"
   },
@@ -149,5 +149,5 @@
     "dependencies": [],
     "expected_scope": "Criminal Code 279.04(3) (CC-279.04-3). Typed condition before overrides. Test: causesOtherPersonToHaveOrganOrTissueRemoved&(byDeception|byUseOrThreatOfForceOrOtherCoercion)."
   },
-  "envelope_id": "63cc1f350f73d12064ed1cb9d3758919833ebf834bf17418ddb55f9c2f70f4ae"
+  "envelope_id": "5c2c7d73913699abab97f6638a0e506cc938bee1d45585a8149a09d2e1936cce"
 }

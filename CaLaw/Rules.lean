@@ -10323,6 +10323,178 @@ def SummaryAppealTranscriptCond.eval (c : SummaryAppealTranscriptCase) :
   | .extendTime =>
       c.periodReferredToIn830831Or832
 
+/-- The outcomes relevant to the two language versions of s. 812(2) and to s. 813.
+A sentence or order against the defendant refers to the defendant in this proceeding,
+who is the appellant on the defendant route. -/
+inductive SummaryAppealedOutcome where
+  | conviction | orderAgainstDefendant | stayOrDismissalOfInformation | otherOrder
+  | sentence | unfitToStandTrial | notCriminallyResponsible | otherVerdict
+  deriving DecidableEq, BEq, Repr, Inhabited
+
+inductive SummaryAppealParty where
+  | defendant | informant | attorneyGeneral | attorneyGeneralAgent
+  | federalAttorneyGeneral | federalAttorneyGeneralAgent
+  deriving DecidableEq, BEq, Repr, Inhabited
+
+inductive SummaryAppealJurisdiction where
+  | manitoba | alberta | saskatchewan | britishColumbia | yukon | northwestTerritories | nunavut
+  deriving DecidableEq, BEq, Repr, Inhabited
+
+/-- Verified proceeding-specific inputs for Criminal Code ss. 812–820. -/
+structure SummaryAppealInitiationCase where
+  construedSection : Option Nat := none
+  underPartXXVII : Bool := false
+  appealsUnder813 : Bool := false
+  noOtherLawProvidesOtherwise : Bool := false
+  appellant : Option SummaryAppealParty := none
+  appealedOutcome : Option SummaryAppealedOutcome := none
+  nunavutSummaryCourtJudge : Bool := false
+  institutedAtFederalInstance : Bool := false
+  conductedForFederalGovernment : Bool := false
+  jurisdiction : Option SummaryAppealJurisdiction := none
+  partyRequestsAnotherPlace : Bool := false
+  proposesAppealToAppealCourt : Bool := false
+  wasDefendantBeforeSummaryCourt : Bool := false
+  inCustody : Bool := false
+  releaseOrderUnder816 : Option Bool := none
+  compliesWithReleaseOrder : Bool := false
+  proceedingUnder816 : Bool := false
+  prosecutorBeforeSummaryCourt : Bool := false
+  notAttorneyGeneralOrActingCounselAppeal : Bool := false
+  noticeFiledUnder815 : Bool := false
+  proofOfServiceFiledUnder815 : Bool := false
+  appearsUnder817 : Bool := false
+  prosecutorAndRespondentGivenReasonableOpportunity : Bool := false
+  recognizanceUnder817 : Bool := false
+  justiceOrderUnder817 : Bool := false
+  reviewApplicantIsAppellantOrRespondent : Bool := false
+  beforeOrDuringAppealHearing : Bool := false
+  reviewHeardUnder818 : Bool := false
+  partiesGivenReasonableOpportunity : Bool := false
+  reviewCauseShown : Option Bool := none
+  convictedBySummaryCourt : Bool := false
+  custodyPendingAppealHearing : Bool := false
+  /-- Completed legal days since notice under s. 815 rules, as of assessment. -/
+  daysSinceNoticeUnder815 : Option Nat := none
+  /-- An established finding that the hearing did or did not start in the first thirty days. -/
+  hearingStartedWithinThirtyDays : Option Bool := none
+  receives819Application : Bool := false
+  prosecutorGivenReasonableOpportunity : Bool := false
+  entitledToAppealUnder813 : Bool := false
+  paidFineImposedOnConviction : Bool := false
+  noIndicationOfAppeal : Bool := false
+  noReservationOfAppealRight : Bool := false
+  deriving Repr, Inhabited
+
+inductive SummaryAppealInitiationCond where
+  | forumDefinition | nunavutForumEnglish
+  | defendantConvictionOrOrder | defendantSentence | defendantVerdict
+  | prosecutionStayOrDismissal | prosecutionSentence | prosecutionVerdict | federalAppealRights
+  | manitobaAlbertaVenue | manitobaAlbertaOtherPlace | saskatchewanVenue | saskatchewanOtherPlace
+  | britishColumbiaVenue | britishColumbiaOtherPlace | territorialVenue
+  | notice | custody | surrenderTerm | immediateRelease | incorporatedReleaseProcedure
+  | appearBeforeJustice | orderRecognizance | recognizanceAppearanceTerm
+  | canSeekReview | dismissReview | allowReview | requestHearingDate | fixHearingDate | paymentSaving
+  deriving DecidableEq, BEq, Repr, Inhabited
+
+namespace SummaryAppealInitiationCase
+
+def forumDefinition (c : SummaryAppealInitiationCase) : Bool :=
+  c.construedSection.any (fun sectionNumber => decide (813 ≤ sectionNumber ∧ sectionNumber ≤ 828))
+
+def nunavutForumFrench (c : SummaryAppealInitiationCase) : Bool :=
+  c.forumDefinition && c.nunavutSummaryCourtJudge && c.appealedOutcome.any (fun
+    | .conviction | .orderAgainstDefendant | .stayOrDismissalOfInformation | .otherOrder | .sentence => true
+    | _ => false)
+
+def listedVerdict (outcome : SummaryAppealedOutcome) : Bool :=
+  outcome == .unfitToStandTrial || outcome == .notCriminallyResponsible
+
+def federalAppealRights (c : SummaryAppealInitiationCase) : Bool :=
+  c.underPartXXVII && c.noOtherLawProvidesOtherwise &&
+    c.institutedAtFederalInstance && c.conductedForFederalGovernment &&
+    (c.appellant == some .federalAttorneyGeneral || c.appellant == some .federalAttorneyGeneralAgent)
+
+def defendantAppeal (c : SummaryAppealInitiationCase) : Bool :=
+  c.underPartXXVII && c.noOtherLawProvidesOtherwise && c.appellant == some .defendant
+
+def prosecutionAppeal (c : SummaryAppealInitiationCase) : Bool :=
+  c.underPartXXVII && c.noOtherLawProvidesOtherwise &&
+    (c.appellant == some .informant || c.appellant == some .attorneyGeneral ||
+      c.appellant == some .attorneyGeneralAgent || c.federalAppealRights)
+
+def manitobaAlbertaVenue (c : SummaryAppealInitiationCase) : Bool :=
+  c.appealsUnder813 && (c.jurisdiction == some .manitoba || c.jurisdiction == some .alberta)
+
+def saskatchewanVenue (c : SummaryAppealInitiationCase) : Bool :=
+  c.appealsUnder813 && c.jurisdiction == some .saskatchewan
+
+def britishColumbiaVenue (c : SummaryAppealInitiationCase) : Bool :=
+  c.appealsUnder813 && c.jurisdiction == some .britishColumbia
+
+def custody (c : SummaryAppealInitiationCase) : Bool :=
+  c.wasDefendantBeforeSummaryCourt && c.appealsUnder813 && c.inCustody
+
+/-- The custody duty is enforceable here only with an established absence of a release order. -/
+def mustRemainInCustody (c : SummaryAppealInitiationCase) : Bool :=
+  c.custody && c.releaseOrderUnder816 == some false
+
+def recognizanceScope (c : SummaryAppealInitiationCase) : Bool :=
+  c.notAttorneyGeneralOrActingCounselAppeal
+
+def reviewApplicationPermitted (c : SummaryAppealInitiationCase) : Bool :=
+  c.justiceOrderUnder817 && c.reviewApplicantIsAppellantOrRespondent && c.beforeOrDuringAppealHearing
+
+def reviewHearing (c : SummaryAppealInitiationCase) : Bool :=
+  c.reviewHeardUnder818 && c.partiesGivenReasonableOpportunity
+
+end SummaryAppealInitiationCase
+
+def SummaryAppealInitiationCond.eval (c : SummaryAppealInitiationCase) :
+    SummaryAppealInitiationCond → Bool
+  | .forumDefinition => c.forumDefinition
+  | .nunavutForumEnglish =>
+      c.nunavutForumFrench || (c.forumDefinition && c.nunavutSummaryCourtJudge &&
+        c.appealedOutcome.any (fun outcome =>
+        SummaryAppealInitiationCase.listedVerdict outcome || outcome == .otherVerdict))
+  | .defendantConvictionOrOrder =>
+      c.defendantAppeal &&
+        (c.appealedOutcome == some .conviction || c.appealedOutcome == some .orderAgainstDefendant)
+  | .defendantSentence => c.defendantAppeal && c.appealedOutcome == some .sentence
+  | .defendantVerdict => c.defendantAppeal && c.appealedOutcome.any SummaryAppealInitiationCase.listedVerdict
+  | .prosecutionStayOrDismissal => c.prosecutionAppeal && c.appealedOutcome == some .stayOrDismissalOfInformation
+  | .prosecutionSentence => c.prosecutionAppeal && c.appealedOutcome == some .sentence
+  | .prosecutionVerdict => c.prosecutionAppeal && c.appealedOutcome.any SummaryAppealInitiationCase.listedVerdict
+  | .federalAppealRights => c.federalAppealRights
+  | .manitobaAlbertaVenue => c.manitobaAlbertaVenue
+  | .manitobaAlbertaOtherPlace => c.manitobaAlbertaVenue && c.partyRequestsAnotherPlace
+  | .saskatchewanVenue => c.saskatchewanVenue
+  | .saskatchewanOtherPlace => c.saskatchewanVenue && c.partyRequestsAnotherPlace
+  | .britishColumbiaVenue => c.britishColumbiaVenue
+  | .britishColumbiaOtherPlace => c.britishColumbiaVenue && c.partyRequestsAnotherPlace
+  | .territorialVenue => c.appealsUnder813 &&
+      (c.jurisdiction == some .yukon || c.jurisdiction == some .northwestTerritories ||
+        c.jurisdiction == some .nunavut)
+  | .notice => c.proposesAppealToAppealCourt
+  | .custody => c.custody
+  | .surrenderTerm => c.releaseOrderUnder816 == some true
+  | .immediateRelease => c.releaseOrderUnder816 == some true && c.compliesWithReleaseOrder
+  | .incorporatedReleaseProcedure => c.proceedingUnder816
+  | .appearBeforeJustice => c.recognizanceScope && c.prosecutorBeforeSummaryCourt && c.appealsUnder813 &&
+      c.noticeFiledUnder815 && c.proofOfServiceFiledUnder815
+  | .orderRecognizance => c.recognizanceScope && c.appearsUnder817 &&
+      c.prosecutorAndRespondentGivenReasonableOpportunity
+  | .recognizanceAppearanceTerm => c.recognizanceScope && c.recognizanceUnder817
+  | .canSeekReview => c.justiceOrderUnder817
+  | .dismissReview => c.reviewHearing && c.reviewCauseShown == some false
+  | .allowReview => c.reviewHearing && c.reviewCauseShown == some true
+  | .requestHearingDate => c.convictedBySummaryCourt && c.custodyPendingAppealHearing &&
+      c.daysSinceNoticeUnder815.any (fun days => decide (30 ≤ days)) &&
+      c.hearingStartedWithinThirtyDays == some false
+  | .fixHearingDate => c.receives819Application && c.prosecutorGivenReasonableOpportunity
+  | .paymentSaving => c.entitledToAppealUnder813 && c.paidFineImposedOnConviction &&
+      c.noIndicationOfAppeal && c.noReservationOfAppealRight
+
 structure Rule where
   id : String
   provision : String
@@ -10400,6 +10572,7 @@ structure Rule where
   recognizanceAdministrationCond : Option RecognizanceAdministrationCond := none
   summaryAppealProcedureCond : Option SummaryAppealProcedureCond := none
   summaryAppealTranscriptCond : Option SummaryAppealTranscriptCond := none
+  summaryAppealInitiationCond : Option SummaryAppealInitiationCond := none
   commissionEvidenceCond : Option CommissionEvidenceCond := none
   ccBhtCond : Option CcBhtCond := none
   /-- Alternative sets of jointly required facts for Division IV applicability. -/
