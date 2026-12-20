@@ -9,4 +9,3 @@ set_option maxHeartbeats 0
 -- EIA-145-1 (145(1)): 2 cases
 theorem boundary_EIA_145_1_0 : amountEq (evalExpr [("totalBenefitsCounted", ⟨0, 1⟩), ("income", ⟨0, 1⟩), ("maximumYearlyInsurableEarnings", ⟨0, 1⟩)] (rule_EIA_145_1.formula.getD (Expr.lit ⟨0, 1⟩))) ⟨0, 1⟩ = true := by decide
 theorem boundary_EIA_145_1_1 : amountEq (evalExpr [("totalBenefitsCounted", ⟨100000, 1⟩), ("income", ⟨100000, 1⟩), ("maximumYearlyInsurableEarnings", ⟨100000, 1⟩)] (rule_EIA_145_1.formula.getD (Expr.lit ⟨0, 1⟩))) ⟨0, 1⟩ = true := by decide
-
