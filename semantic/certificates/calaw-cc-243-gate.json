@@ -84,7 +84,7 @@
   "freshness_inputs": {
     "source_sha256": "806bea78d03bcd342f8f104ec669aae4ff675f8b2c1bf213fcbd9f24b6058e0b",
     "interpretation_sha256": "791652ec517bf61b9fa65bdfd2331603eeeee8093afbd727971e50367cd6c89d",
-    "declaration_fingerprint": "550dd6405c76b1bbf4e7657151ff9466c31f1fc17631c1562fe0bc4fd267d7c0",
+    "declaration_fingerprint": "d0b4a6d843fee66e9dcb49aaf77340c0eb4a9131222f8ba8bec63f0326f78926",
     "toolchain": "leanprover/lean4:v4.23.0",
     "binding_sha256": "b95562a6d1133e7bc7aba29a57215f41cff5962942a1a3fcc4af30ef1eabe268"
   },
@@ -148,5 +148,5 @@
     "dependencies": [],
     "expected_scope": "Criminal Code 243 (CC-243). Typed condition before overrides. Test: disposesOfDeadBodyOfChild&intendsToConcealMotherDeliveredOfChild."
   },
-  "envelope_id": "992d068d9ca640b51e1e3a990964b7f135a852ea1f2d68ff1705e28227c77aa0"
+  "envelope_id": "b77ae702d411b732f54571f2d7e29a84f12c41895869be926956004c41c1aaf6"
 }

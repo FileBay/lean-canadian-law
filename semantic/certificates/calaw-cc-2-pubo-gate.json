@@ -84,7 +84,7 @@
   "freshness_inputs": {
     "source_sha256": "7dad85b9a650f53720111c7470b212107034177ad68a26fa78ba07d6f103323a",
     "interpretation_sha256": "46b4e032ff889f25dd29b4bf43aa3f05cf4e8dd5bff7970ffa8804d0d589e743",
-    "declaration_fingerprint": "550dd6405c76b1bbf4e7657151ff9466c31f1fc17631c1562fe0bc4fd267d7c0",
+    "declaration_fingerprint": "d0b4a6d843fee66e9dcb49aaf77340c0eb4a9131222f8ba8bec63f0326f78926",
     "toolchain": "leanprover/lean4:v4.23.0",
     "binding_sha256": "e9b794f7a1ed24534408c185ce77c5a6c2f2dd90991a79252bdeb24e3e8a4f41"
   },
@@ -151,5 +151,5 @@
     "dependencies": [],
     "expected_scope": "Criminal Code 2 (CC-2-PUBO). Declared findings for definition before overrides. Test: (customsOfficer|exciseOfficer|otherListedOfficer)."
   },
-  "envelope_id": "f4d9551ee05bf553723398ceb241c6159fcb011641cda269a7c012461521e020"
+  "envelope_id": "3d5006e7295af03bbd6d3e718bf1b70879f45df04c3df46e2ddd38f6b3ededa4"
 }

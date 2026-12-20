@@ -85,7 +85,7 @@
   "freshness_inputs": {
     "source_sha256": "b90b5c9079de76eb3e905e9c6958be59807c052efa00e8f60e302a3f69ef9647",
     "interpretation_sha256": "4f35d818f1ed4d54cd2ceb3545c306bded7f2fbfc1616baa7b4bd7c25e9d6e47",
-    "declaration_fingerprint": "550dd6405c76b1bbf4e7657151ff9466c31f1fc17631c1562fe0bc4fd267d7c0",
+    "declaration_fingerprint": "d0b4a6d843fee66e9dcb49aaf77340c0eb4a9131222f8ba8bec63f0326f78926",
     "toolchain": "leanprover/lean4:v4.23.0",
     "binding_sha256": "e13aa91e2ad91d8b6d2d0e21e3637f06e73f51c211a84bfe31c6a3c179ebd7af"
   },
@@ -160,5 +160,5 @@
     "dependencies": [],
     "expected_scope": "When at least two distinct eligible individuals could count the same child, their agreement assigns that child only to the agreed claimant."
   },
-  "envelope_id": "355d67d5e3ea40901f870c205f3d71c4dac78ad2db1f243aa680bf59538b568f"
+  "envelope_id": "6f759a6095d98a97ca1f6a0eb5a4e491aa27c6b48f8061e5d0f625ea63bdf899"
 }

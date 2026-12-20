@@ -84,7 +84,7 @@
   "freshness_inputs": {
     "source_sha256": "ec4b25bd4028b60253f5bc965b3a64657e0cfa66903ac56698893421845a77e6",
     "interpretation_sha256": "bce7be63c629c4ad08170bb7819575734d582d74c0a8c7d9272a3e71b2cb021b",
-    "declaration_fingerprint": "550dd6405c76b1bbf4e7657151ff9466c31f1fc17631c1562fe0bc4fd267d7c0",
+    "declaration_fingerprint": "d0b4a6d843fee66e9dcb49aaf77340c0eb4a9131222f8ba8bec63f0326f78926",
     "toolchain": "leanprover/lean4:v4.23.0",
     "binding_sha256": "143bc73f9b951dd27ccaa0a6f04a9461f2e905eda97f38500f65fb88deb8fb85"
   },
@@ -149,5 +149,5 @@
     "dependencies": [],
     "expected_scope": "Criminal Code 286.1(2) (CC-286.1-2). Typed condition before overrides. Test: (obtainsSexualServicesForConsideration|communicatesToObtainSexualServicesForConsideration)&providerAgeBelow_18."
   },
-  "envelope_id": "d4e79bfc19248050e0c1994f8ea75f9879c4151460863028915206aa6a867a8e"
+  "envelope_id": "1ed1e70b8c82a5bf83858973e83b006500df9b3f818ec433f33f8676829b8743"
 }

@@ -84,7 +84,7 @@
   "freshness_inputs": {
     "source_sha256": "16e7e8c94bf8f925e8aa3630da3bd834a2ec0a0677ea42574694ead302056537",
     "interpretation_sha256": "20df8afc763aad07bf14d4a3c8da39847dfff8bef30e071d5434af851d975cd4",
-    "declaration_fingerprint": "550dd6405c76b1bbf4e7657151ff9466c31f1fc17631c1562fe0bc4fd267d7c0",
+    "declaration_fingerprint": "d0b4a6d843fee66e9dcb49aaf77340c0eb4a9131222f8ba8bec63f0326f78926",
     "toolchain": "leanprover/lean4:v4.23.0",
     "binding_sha256": "222f50511c575c35154da38a067b08d643479ebb23c3520567d18207aa879c39"
   },
@@ -148,5 +148,5 @@
     "dependencies": [],
     "expected_scope": "Criminal Code 241.2(2.1) (CC-241.2-2.1). Declared findings for definition before overrides. Test: paragraphTwoA&mentalIllness."
   },
-  "envelope_id": "82ab822daad390c802fc21eaaa0759764a46d693f38756ff11e34a57564901a9"
+  "envelope_id": "9dfc89e3dffa1d9f09d85ac41e7854970bb3fb3e38f57f09748a095a7f28331c"
 }

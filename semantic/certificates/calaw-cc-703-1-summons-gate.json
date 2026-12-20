@@ -84,7 +84,7 @@
   "freshness_inputs": {
     "source_sha256": "d96ed2a0cff142ba33325a925997a298b936a21237f4563351a31483ca4b9d06",
     "interpretation_sha256": "dcd96a90ed5efee66dc694f8a43b5ee41aea2ddb17ff4f0d9e520ad04dc87c92",
-    "declaration_fingerprint": "550dd6405c76b1bbf4e7657151ff9466c31f1fc17631c1562fe0bc4fd267d7c0",
+    "declaration_fingerprint": "d0b4a6d843fee66e9dcb49aaf77340c0eb4a9131222f8ba8bec63f0326f78926",
     "toolchain": "leanprover/lean4:v4.23.0",
     "binding_sha256": "f1cefb929241845e7fc2813e420c84cf78b27a94c0ce919842514ff30014419c"
   },
@@ -148,5 +148,5 @@
     "dependencies": [],
     "expected_scope": "Criminal Code 703.1 (CC-703-1-SUMMONS). Declared findings for permission before overrides. Test: summons&servedInCanada."
   },
-  "envelope_id": "a85129a35453fe9eacba4c0672a0806f02d7281653b46cc562f6729e083eaa0f"
+  "envelope_id": "e1f7406f3996cb569c3950a0357628c10dfd25293875f190190c14ff043088f3"
 }

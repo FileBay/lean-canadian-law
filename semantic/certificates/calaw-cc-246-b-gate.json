@@ -84,7 +84,7 @@
   "freshness_inputs": {
     "source_sha256": "5a24bcf2b99ef26007f82c207601685aad81f76eda4144378b866f856ff9c5fa",
     "interpretation_sha256": "ef1a4f509d8f18033f3f8818df1cb952ed46c3ee2321aec09a8a2e2ed546852d",
-    "declaration_fingerprint": "550dd6405c76b1bbf4e7657151ff9466c31f1fc17631c1562fe0bc4fd267d7c0",
+    "declaration_fingerprint": "d0b4a6d843fee66e9dcb49aaf77340c0eb4a9131222f8ba8bec63f0326f78926",
     "toolchain": "leanprover/lean4:v4.23.0",
     "binding_sha256": "9663df859350be439d86fbfe7e43f5f114a635cc82625b4782beac5e24ae7a9b"
   },
@@ -148,5 +148,5 @@
     "dependencies": [],
     "expected_scope": "Criminal Code 246(b) (CC-246-b). Typed condition before overrides. Test: intendsToEnableOrAssistIndictableOffence&administersOrAttemptsStupefyingOrOverpoweringDrug."
   },
-  "envelope_id": "c6d8e4de97dbb5af4de5b26126001f87918efcc249ae27a7d92370ec15fbb47c"
+  "envelope_id": "393c92e0f4a4ebe0789209695c03113284aacf45b560f43fb61c6328da62de5c"
 }

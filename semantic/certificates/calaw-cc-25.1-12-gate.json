@@ -84,7 +84,7 @@
   "freshness_inputs": {
     "source_sha256": "f7611fd71ff964dc948dc88add2298f7309575414acd1476f57a46ea609ad4fa",
     "interpretation_sha256": "cbdfb92eceafb699ede62aae92e26e1df874fbf8a9c5d111f2e655bc5c12f718",
-    "declaration_fingerprint": "550dd6405c76b1bbf4e7657151ff9466c31f1fc17631c1562fe0bc4fd267d7c0",
+    "declaration_fingerprint": "d0b4a6d843fee66e9dcb49aaf77340c0eb4a9131222f8ba8bec63f0326f78926",
     "toolchain": "leanprover/lean4:v4.23.0",
     "binding_sha256": "d95b9a830a615612552bcce56bb8edd65c7028559087dab17bd3d1be995f02c1"
   },
@@ -151,5 +151,5 @@
     "dependencies": [],
     "expected_scope": "Criminal Code 25.1(12) (CC-25.1-12). Declared findings for saving before overrides. Test: (existingCanadianProtection|existingDefence|existingImmunity)."
   },
-  "envelope_id": "6e9637bf1d5a3a9c92add0ce1db775b85b7aa99a6af32ae12b72fcc21a32ac6e"
+  "envelope_id": "deefe5eaa2263a34292e6d44d0d0e9ac58cf7d1ea0db60de5ef66d65ed587fdf"
 }

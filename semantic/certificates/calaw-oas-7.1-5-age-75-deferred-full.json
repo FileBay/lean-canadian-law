@@ -85,7 +85,7 @@
   "freshness_inputs": {
     "source_sha256": "8edbc96e183c2efbf36535b149688f0fc3db6e17ea3a1266fc61754816cc88fc",
     "interpretation_sha256": "7464380156c29f7504dec8bf492fcbaac0bf27ec8d5def60c651e33c77ac9501",
-    "declaration_fingerprint": "550dd6405c76b1bbf4e7657151ff9466c31f1fc17631c1562fe0bc4fd267d7c0",
+    "declaration_fingerprint": "d0b4a6d843fee66e9dcb49aaf77340c0eb4a9131222f8ba8bec63f0326f78926",
     "toolchain": "leanprover/lean4:v4.23.0",
     "binding_sha256": "79aa13f869b2df5177ba9a4bf0c6bbf0156a6833afc3ee699fcde512d4e0b436"
   },
@@ -163,5 +163,5 @@
     "dependencies": [],
     "expected_scope": "Section 7.1(5): the 10% increase of the supplied deferred full monthly pension and the period in which it applies, on supplied dates. Not the subsection 7.1(1) calculation or the dates."
   },
-  "envelope_id": "b355e06586d078f69143ecd44f28630c411069c10b750b2bf9f8a9495ddef406"
+  "envelope_id": "bab3f503d088f5d62202131c1991200ee6affe57371327a8fc4cc556bd6bf5a2"
 }

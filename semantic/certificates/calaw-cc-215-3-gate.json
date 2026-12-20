@@ -84,7 +84,7 @@
   "freshness_inputs": {
     "source_sha256": "20b907443b66ce915e096f888adeb3c23ca5031f896bed9c28ae79967d5269f8",
     "interpretation_sha256": "91fa217e6de40d63483ac005a6dd89a1b89ec329207bb1a661a005b8db98a3da",
-    "declaration_fingerprint": "550dd6405c76b1bbf4e7657151ff9466c31f1fc17631c1562fe0bc4fd267d7c0",
+    "declaration_fingerprint": "d0b4a6d843fee66e9dcb49aaf77340c0eb4a9131222f8ba8bec63f0326f78926",
     "toolchain": "leanprover/lean4:v4.23.0",
     "binding_sha256": "d784ef58dc2845abf8336c0fef3595da321b3eea27c05f03e04b13935a71a42c"
   },
@@ -149,5 +149,5 @@
     "dependencies": [],
     "expected_scope": "Criminal Code 215(3) (CC-215-3). Declared findings for penalty before overrides. Test: offenceUnder215_2&(indictmentWithinFiveYears|summary)."
   },
-  "envelope_id": "8c96a42dafbd0530dd295df1f82c05d6698038c672f4f08b9dafdee7390f6d17"
+  "envelope_id": "a14fe8b38c6879a4e2c841e27fb4589e0404bea1b3e7300d5497437b24aa7133"
 }
