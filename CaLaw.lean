@@ -269,3 +269,4 @@ import CaLaw.Rules.CcRemediationAgreementsA
 import CaLaw.Rules.CcMineralsBooksProspectus
 
 import CaLaw.Rules.CcTitleReceiptCreditorFareFrauds
+import CaLaw.Rules.CriminalSnapshot
