@@ -1393,6 +1393,56 @@ complete mechanical form; the second reading compares both the income
 period and valuation time in the statement and structured conditions
 against the official English and French text of the provision.
 
+### 114. An application gate omits edges to provisions inside its scope
+
+A provision that extends the application of rules to a named schedule,
+Part, or class is encoded with no `subjectTo` edges to the affected
+provisions that are present in the rule slice. The gate's statement may
+describe the extension correctly, while the rule graph still leaves its
+targets disconnected. Instance: Excise Tax Act s. 123(4),
+`ETA-123-4-SCHEDULES` in `eta-charging-place-of-supply` (Finding #745,
+fixed in PR #752), whose empty `overrides` omitted the 35 encoded
+Schedule VIII and IX provisions covered by “Schedules V to X.” Check:
+for each `applicationGate`, compare the statutory scope with encoded
+provisions in that scope, and require `subjectTo` edges to each in-slice
+target. Verify the target inventory and edge words against the official
+text. This differs from Pattern 18's missing edges for replacement or
+displacement.
+
+### 115. A prior-period prohibition loses its extent and exception gates
+
+A prohibition rule captures an exception but omits the main trigger's
+prior-period condition or its extent limit, or broadens a nested timing
+exception at an equality boundary. Instance: Excise Tax Act s. 225.1(4),
+`ITC-225.1-4` in `eta-input-tax-credits` (Finding #744, fixed in PR #752):
+the conditions omitted the prior-period claim extent and the paragraph
+(b) claiming/non-disallowance precondition, and changed “less than three
+months” to “within 3 months.” Check each operative clause and exception
+against the rule conditions, including whether the statutory comparison
+is strict or inclusive.
+
+### 116. A direct prohibition is mislabeled as an application gate
+
+A rule that directly bars an actor from acting before a stated time is
+encoded as an `applicationGate`, obscuring the regulated actor and the
+norm. Instance: Bankruptcy and Insolvency Act s. 172.1(1),
+`BIA-172.1-1` in `bia-discharge` (Finding #746, fixed in PR #752), whose
+hearing-timing prohibition was labeled as an Act-level gate rather than
+a prohibition by the court. Check whether the provision governs when a
+rule applies or directly prohibits conduct by an identified actor.
+
+A rule attributes income or loss under a statutory ratio but omits both
+the period limitation on the income or loss and the time at which the
+property value is measured. Instance: Income Tax Act s. 74.1(3)
+(`ITA-74.1-3`, Finding #567), where the encoded proportion omitted income
+or loss "derived after that time" / « dérivé après ce moment » and described
+FMV without the statutory "at that time" / « à ce moment » anchor. Applying
+the ratio to income earned before the property was used can overstate
+attribution, and valuing at another time can change the ratio. Check: no
+complete mechanical form; the second reading compares both the income
+period and valuation time in the statement and structured conditions
+against the official English and French text of the provision.
+
 ### 85. Condition subject swapped while the rule quote stops short of the paragraph
 
 A multi-paragraph rule's `statement` and `conditions` paraphrase
@@ -1927,3 +1977,18 @@ committed on or after they come into force; sections 333.11(1) and (2) in
 new or amended section to its amending Act, inspect commencement and
 transitional clauses in both languages, and compare their effective event
 date with the rule's `conditions`. No complete mechanical form.
+
+### 107. Partial refund causation encoded as all-or-nothing
+
+A dividend-refund allocation rule omits the statutory “to the extent
+that” (`"dans la mesure où"`) qualifier and treats a dividend that
+partly caused a refund from a specified tax account as if it caused
+the whole refund. Instance: Income Tax Act s. 129(4)(a)(ii) and (iii)
+(`DIV-129-4-ERDTOH`, Finding #693, PR #695), where both limbs omitted
+the extent qualifier from `statement`, and (a)(iii) also replaced
+receipt in a taxation year that began after 2018 with a post-2018
+dividend shorthand. This entry covers loss of proportional allocation across
+the statement and conditions. Check: no complete mechanical form;
+compare each refund-causation limb in the statement and conditions
+against both official English and French texts for extent qualifiers
+and account-specific allocation.
