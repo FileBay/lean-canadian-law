@@ -5691,20 +5691,101 @@
     },
     {
       "act": "Criminal Code (C-46)",
-      "claimIssue": null,
-      "claimedOn": null,
-      "holder": null,
+      "claimIssue": 1556,
+      "claimedOn": "2026-12-17",
+      "holder": "IntoTheDerk",
       "id": "cc-jury-trial-evidence",
       "landedOn": null,
-      "notes": "Split from cc-jury-trials per Steward's decision on claim issue #1510. This partition retains #1510 and predecessor #975.",
+      "notes": "40 rules: 39 records across the nine scoped sections plus linked s. 2 definition CC-2-VALUABLE-MINERAL; 4 definition-kind records, 13 permissions, 15 duties, 4 powers, 4 prohibitions. Four override edges (3 internal, 1 external), 4 combination theorems, 8 Lean golden assertions, 25 definition links and 65 prose conditions. No typed formulas. Definition closure: CC-2-PERSON and CC-2-PROSECUTOR from cc-appeals-supreme-court; CC-321-FALSE-DOCUMENT and CC-321-CREDIT-CARD from cc-theft-robbery. The credit-card definition is used for the s. 342 referral, distinct from the express s. 321 false-document cross-reference. Identity information is encoded locally by reference to s. 402.1; its full definition and other gaps are named in the closure record. The legal effect of bilingual differences remains reserved. Section 656 creates a rebuttable evidentiary presumption; the kind and deeming-edge classification remain documented taxonomy limitations. Full and targeted Google Gemini 4 Neon review evidence and dispositions are in verifications/cc-jury-trial-evidence/independent-gemini-review-2026-12-19.json and independent-gemini-c1-review-2026-12-19.json; the prior Codex receipt applies to its historical export. Comparator scan clean with no typed formulas; boundary and properties are not applicable. No CBCA or provincial securities-statute intersection. Canonical statement hash stmt-098ae638, claim #1556. Source Justice Canada paired Criminal Code XML commit 855cdfc65207a6906c414e09a77d7f93267c5356, EN/FR point-in-time 2026-07-18.",
       "scope": "Part XX: ss. 655 to 659, including 657.1 to 657.4. Split from cc-jury-trials per Steward's decision on claim issue #1510.",
-      "status": "unclaimed",
+      "status": "done",
       "title": "Jury trial evidence",
-      "updated": "2026-12-17",
-      "verifications": [],
+      "updated": "2026-12-19",
+      "verifications": [
+        {
+          "layer": "second-reading",
+          "who": "independent blind second-reading agent, separate fresh run; same model family as drafter",
+          "agentRole": "federal Criminal Code rules-block second reader",
+          "modelFamilyAndVersion": "OpenAI Codex GPT-6 Luna",
+          "date": "2026-12-19",
+          "sourceVersion": "Justice Canada laws-lois-xml commit 855cdfc65207a6906c414e09a77d7f93267c5356; Criminal Code C-46 English and French, point-in-time 2026-07-18; scoped extracts in verifications/cc-jury-trial-evidence/",
+          "scope": "All 39 rules reviewed against paired scoped text and docs/rule-shape.md. Tallies below are from the follow-up verdict file for the corrected draft; the earlier draft's findings are recorded separately in steward-second-reading-final.md.",
+          "found": "2 sustained findings applied and accepted on recheck; 0 not sustained and 0 unresolved. Corrections by field: statement 2, conditions 1, kind 0, actor 0, overrides 0, quote 0. The s. 657.1(2)(c.1) bilingual wording difference and its legal effect remain reserved.",
+          "artifact": "verifications/cc-jury-trial-evidence/independent-second-reading-2026-12-18.json and verifications/cc-jury-trial-evidence/steward-second-reading-final.md",
+          "notChecked": [
+            "Legal effect of the s. 657.1(2)(c.1) English/French divergence",
+            "Case law, guidance, provisions outside the scoped source packet, and versions after the pinned source"
+          ],
+          "statementHash": "stmt-098ae638",
+          "clearsJudgementQueue": false
+        },
+        {
+          "layer": "second-reading",
+          "who": "Independent blind second reader, fresh run; same model family as drafter",
+          "agentRole": "Federal Criminal Code rules-block second reader",
+          "modelFamilyAndVersion": "OpenAI Codex GPT-6 Luna",
+          "date": "2026-12-19",
+          "sourceVersion": "Justice Canada laws-lois-xml commit 855cdfc65207a6906c414e09a77d7f93267c5356; Criminal Code C-46 EN/FR, point-in-time 2026-07-18; scoped extracts in verifications/cc-jury-trial-evidence/",
+          "scope": "All 40 final rules and kind, actor, statement, conditions, overrides, quote and defLinks fields checked against the paired extracts and docs/rule-shape.md. Exact rules export SHA-256 is recorded in the receipt.",
+          "found": "Final reread: 0 sustained findings, 5 not-sustained checks, 1 unresolved taxonomy issue for CC-656.kind. Correction history from two earlier exports: 8 sustained and applied findings, 3 not sustained, 0 unresolved; corrections by field: statement 4, conditions 1, kind 8, defLinks 1, all other reviewed fields 0.",
+          "artifact": "verifications/cc-jury-trial-evidence/independent-second-reading-2026-12-19.json",
+          "artifactSha256": "157f91e0de9d05519d7228b6c1cb2bf8962321d25c748c767cda6b517c91de2a",
+          "notChecked": [
+            "Legal effect of the s. 657.1(2)(c.1) English/French wording difference",
+            "Case law and versions after the pinned source",
+            "Maintainer decision on a dedicated evidentiary-presumption rule kind"
+          ],
+          "statementHash": "stmt-098ae638",
+          "clearsJudgementQueue": false
+        },
+        {
+          "layer": "second-reading",
+          "who": "independent blind second reader, fresh isolated subagent run",
+          "agentRole": "independent blind second reader for targeted c.1 correction",
+          "modelFamilyAndVersion": "OpenAI Codex GPT-6 Luna",
+          "date": "2026-12-19",
+          "sourceVersion": "Justice Canada laws-lois-xml commit 855cdfc65207a6906c414e09a77d7f93267c5356; Criminal Code C-46 EN/FR, point-in-time 2026-07-18; paired scoped and §§321/342 dependency extracts",
+          "scope": "Historical same-family targeted reread of the author export aad286e6; the final cross-family receipt covers the corrected export.",
+          "found": "All 7 fields right; 0 wrong, limited or unresolved. Both bilingual alternatives are preserved without a legal-effect conclusion. The Part IX s. 321 credit-card link through s. 342 is distinguished from the express s. 321 false-document link.",
+          "artifact": "verifications/cc-jury-trial-evidence/independent-second-reading-2026-12-19-targeted.json",
+          "artifactSha256": "a61abe9f20f08ba085df564ab7830d8f6547a738192f00155de466c865073259",
+          "reviewedExportSha256": "aad286e6f172616b0046e0f4663cca59a15a96cbb9a6d2340baada71ce4cc5e1",
+          "sourceHashes": {
+            "EN": "70ba9fd981b10c85c32029cae10b58e31c4c6b49db955830d0bb6d8c6f2b58ec",
+            "FR": "cd9f2a46ac2598074dfba860d1209647861248c50cddb4cde70341211f43ede7"
+          },
+          "notChecked": [],
+          "statementHash": "stmt-098ae638",
+          "clearsJudgementQueue": false
+        },
+        {
+          "layer": "second-reading",
+          "who": "Independent Google Gemini 4 Neon reading",
+          "agentRole": "federal Criminal Code bilingual corrective reviewer",
+          "modelFamilyAndVersion": "Google Gemini 4 Neon",
+          "date": "2026-12-19",
+          "sourceVersion": "Justice Canada paired Criminal Code XML, laws-lois-xml 855cdfc65207a6906c414e09a77d7f93267c5356, EN/FR point-in-time 2026-07-18",
+          "scope": "Targeted reread of the changed §657.1(2)(c.1) rule and credit-card definition link. The prior receipt covers the previous full export and its targeted corrections.",
+          "found": "The changed §657.1(2)(c.1) rule and §321 credit-card referral were reread against paired sources. Full and earlier targeted reviews are bound to their own recorded exports.",
+          "artifact": "verifications/cc-jury-trial-evidence/independent-gemini-c1-review-2026-12-19.json",
+          "artifactSha256": "54836a8db08b34fce80c49fd5bdc629deeb8cecc77f1514a97dfe37562b4eadd",
+          "notChecked": [
+            "No new full-block review was performed. The legal effect of bilingual wording differences and §656 presumption taxonomy remain reserved."
+          ],
+          "statementHash": "stmt-098ae638",
+          "clearsJudgementQueue": false
+        }
+      ],
       "dependsOn": [
-        "pilot-cc"
-      ]
+        "pilot-cc",
+        "cc-theft-robbery",
+        "cc-appeals-supreme-court"
+      ],
+      "sourceVersion": "Justice Canada laws-lois-xml commit 855cdfc65207a6906c414e09a77d7f93267c5356; Criminal Code C-46 EN/FR; point-in-time 2026-07-18; XML current-date 2026-07-21",
+      "date": "2026-12-19",
+      "comparators": "run-clean",
+      "boundary": "not-applicable",
+      "properties": "not-applicable"
     },
     {
       "act": "Criminal Code (C-46)",
