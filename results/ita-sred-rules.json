@@ -9,9 +9,11 @@
   "conditions": [
    "The taxpayer carried on a business in Canada in the taxation year",
    "The deduction is the amount the taxpayer claims, up to the computed excess",
-   "Paragraph (a) expenditures are of a current nature, made in the year or a preceding year ending after 1973, on SR&ED carried on in Canada related to a business of the taxpayer",
+   "Paragraph (a) expenditures are of a current nature, made in the year or a preceding year ending after 1973, and are: under (i), SR&ED carried on in Canada, related to the taxpayer’s business and directly undertaken by the taxpayer; under (i.01), SR&ED carried on in Canada, related to the taxpayer’s business and directly undertaken on the taxpayer’s behalf; under (i.1), payments to a Canadian-resident corporation for Canadian SR&ED related to the taxpayer’s business, where the taxpayer is entitled to exploit the results; under (ii)(A)-(C), payments to the listed approved recipients for Canadian SR&ED (the English text states no business-relatedness or exploitation-entitlement limit for these clauses, while the French (ii) chapeau states both); under (ii)(E), payments to an approved organization that makes payments to an (A)-(C) recipient for Canadian SR&ED related to the taxpayer’s business, where the taxpayer is entitled to exploit the results; or, under (iii), where the taxpayer is a corporation, payments to a Canadian-resident corporation exempt under paragraph 149(1)(j) for Canadian basic or applied research whose primary purpose is use of results by the taxpayer in conjunction with other SR&ED undertaken or to be undertaken by or on behalf of the taxpayer and related to its business, and that has technological potential for application to businesses of an unrelated type",
    "Paragraph (b) expenditures are of a capital nature, in respect of property that would be depreciable property if this section did not apply, other than land or a leasehold interest in land",
-   "Paragraph (d) assistance is counted at the filing-due date for the year: received, entitled to receive, or reasonably expected to be received"
+   "Paragraph (d) assistance is counted at the filing-due date for the year: received, entitled to receive, or reasonably expected to be received",
+   "Paragraph (c) repayment expenditures are made in the year or a preceding taxation year ending after 1973 and repay amounts described in paragraph (d)",
+   "Paragraph (h) applies only if the taxpayer was subject to a loss restriction event before the end of the year"
   ],
   "overrides": [],
   "quote": "there may be deducted in computing the taxpayer’s income from the business for the year such amount as the taxpayer claims not exceeding the amount, if any, by which the total of",
@@ -40,7 +42,10 @@
    "ITA-127-9-POOL",
    "ITA-37-7-APPR",
    "ITA-127-9-QE"
-  ]
+  ],
+  "sredCond": {
+   "fact": "carriedOnBusinessInCanadaInYear"
+  }
  },
  {
   "id": "ITA-37-1-1",
@@ -75,7 +80,24 @@
   "amounts": [],
   "defLinks": [
    "ITA-37-8"
-  ]
+  ],
+  "sredCond": {
+   "and": [
+    {
+     "and": [
+      {
+       "fact": "taxpayerIsCorporation"
+      },
+      {
+       "fact": "relatedToOtherCorpIgnoringS251_5_b"
+      }
+     ]
+    },
+    {
+     "fact": "otherCorpActivelyEngagedInBusinessAtExpenditureTime"
+    }
+   ]
+  }
  },
  {
   "id": "ITA-37-1-2",
@@ -100,7 +122,17 @@
   "quote": "For the purposes of paragraph 37(1)(b), an expenditure made by a taxpayer in respect of property shall be deemed not to have been made before the property is considered to have become available for use by the taxpayer.",
   "formula": null,
   "amounts": [],
-  "defLinks": []
+  "defLinks": [],
+  "sredCond": {
+   "and": [
+    {
+     "fact": "forPara37_1_bPurposes"
+    },
+    {
+     "fact": "expenditureInRespectOfProperty"
+    }
+   ]
+  }
  },
  {
   "id": "ITA-37-1-3",
@@ -125,7 +157,17 @@
   "quote": "an expenditure is deemed to have been made by a taxpayer in Canada if the expenditure is (a) made by the taxpayer in the course of a business carried on by the taxpayer in Canada",
   "formula": null,
   "amounts": [],
-  "defLinks": []
+  "defLinks": [],
+  "sredCond": {
+   "and": [
+    {
+     "fact": "expenditureInCourseOfCanadianBusiness"
+    },
+    {
+     "fact": "forSredInExclusiveEconomicZoneAirspaceOrSeabed"
+    }
+   ]
+  }
  },
  {
   "id": "ITA-37-1-4",
@@ -151,7 +193,10 @@
   "amounts": [],
   "defLinks": [
    "ITA-37-1-5"
-  ]
+  ],
+  "sredCond": {
+   "fact": "hasS37_1_5DeterminedAmount"
+  }
  },
  {
   "id": "ITA-37-1-5",
@@ -189,7 +234,31 @@
     100
    ]
   ],
-  "defLinks": []
+  "defLinks": [],
+  "sredCond": {
+   "and": [
+    {
+     "and": [
+      {
+       "and": [
+        {
+         "dateGt": 20080225
+        },
+        {
+         "fact": "employeeResidentInCanadaWhenExpenseIncurred"
+        }
+       ]
+      },
+      {
+       "fact": "outsideCanadaSredDirectlyUndertakenRelatedToBusiness"
+      }
+     ]
+    },
+    {
+     "fact": "solelyInSupportOfCanadianSred"
+    }
+   ]
+  }
  },
  {
   "id": "ITA-37-2",
@@ -211,7 +280,47 @@
   "defLinks": [
    "ITA-37-7-APPR",
    "ITA-37-1-4"
-  ]
+  ],
+  "sredCond": {
+   "and": [
+    {
+     "and": [
+      {
+       "fact": "currentNatureExpenditureInYear"
+      },
+      {
+       "fact": "outsideCanadaSredRelatedToBusiness"
+      }
+     ]
+    },
+    {
+     "or": [
+      {
+       "and": [
+        {
+         "fact": "directlyUndertakenByOrOnBehalfOfTaxpayer"
+        },
+        {
+         "not": {
+          "fact": "deemedMadeInCanadaByS37_1_4"
+         }
+        }
+       ]
+      },
+      {
+       "and": [
+        {
+         "fact": "paidToApprovedOutsideCanadaInstitution"
+        },
+        {
+         "fact": "entitledToExploitSredResults"
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  }
  },
  {
   "id": "ITA-37-3",
@@ -241,7 +350,10 @@
   "quote": "No deduction may be made under this section in respect of an expenditure made to acquire rights in, or arising out of, scientific research and experimental development.",
   "formula": null,
   "amounts": [],
-  "defLinks": []
+  "defLinks": [],
+  "sredCond": {
+   "fact": "expenditureToAcquireRightsInOrArisingOutOfSred"
+  }
  },
  {
   "id": "ITA-37-5",
@@ -265,7 +377,17 @@
   "quote": "Where, in respect of an expenditure on scientific research and experimental development made by a taxpayer in a taxation year, an amount is otherwise deductible under this section and under section 110.1 or 118.1, no deduction may be made in respect of the expenditure under section 110.1 or 118.1",
   "formula": null,
   "amounts": [],
-  "defLinks": []
+  "defLinks": [],
+  "sredCond": {
+   "and": [
+    {
+     "fact": "otherwiseDeductibleUnderS37"
+    },
+    {
+     "fact": "otherwiseDeductibleUnderS110_1Or118_1"
+    }
+   ]
+  }
  },
  {
   "id": "ITA-37-6",
@@ -289,7 +411,17 @@
   "quote": "an amount claimed under subsection (1) that may reasonably be considered to be in respect of a property described in paragraph (1)(b) is deemed to be an amount allowed to the taxpayer in respect of the property under regulations made under paragraph 20(1)(a), and for that purpose the property is deemed to be of a separate prescribed class.",
   "formula": null,
   "amounts": [],
-  "defLinks": []
+  "defLinks": [],
+  "sredCond": {
+   "and": [
+    {
+     "fact": "amountClaimedUnderS37_1"
+    },
+    {
+     "fact": "reasonablyAttributableToPara37_1_bProperty"
+    }
+   ]
+  }
  },
  {
   "id": "ITA-37-6-1",
@@ -322,7 +454,17 @@
    ]
   },
   "amounts": [],
-  "defLinks": []
+  "defLinks": [],
+  "sredCond": {
+   "and": [
+    {
+     "fact": "subjectToLossRestrictionEventBeforeYearEnd"
+    },
+    {
+     "fact": "determinedInRespectOfBusiness"
+    }
+   ]
+  }
  },
  {
   "id": "ITA-37-7-APPR",
@@ -344,7 +486,7 @@
   "section": "37",
   "kind": "definition",
   "actor": "the Act",
-  "statement": "Subsection 37(8) fixes what references to expenditures on or in respect of SR&ED include. Paragraph (a): in subsection 37(2), only expenditures incurred for and all or substantially all attributable to the prosecution of SR&ED, and current expenditures directly attributable, as determined by regulation, to its prosecution; elsewhere, only (under the traditional method) current expenditures all or substantially all attributable to the prosecution of SR&ED in Canada, or to the provision of premises, facilities or equipment for that prosecution, current expenditures directly attributable as determined by regulation, and capital expenditures for the provision of premises, facilities or equipment, where at the time they were incurred it was intended that they would be used during all or substantially all of their operating time in their expected useful life for the prosecution of SR&ED in Canada, or that all or substantially all of their value would be consumed in that prosecution, or (under the proxy election in clause (a)(ii)(B)) the listed current expenditures, including the salary or wages portion that can reasonably be considered to relate to SR&ED work, the cost of materials consumed or transformed, and 1/2 of certain other current lease expenditures. Paragraph (b): for greater certainty, SR&ED related to a business includes SR&ED that may lead to or facilitate an extension of the business. Paragraph (c): except for a taxpayer deriving all or substantially all revenue from prosecuting SR&ED, the prosecution of SR&ED is not considered to be a business of the taxpayer to which SR&ED is related. Paragraph (d): expenditures of a current nature exclude amounts for the acquisition of capital property and for the use of property that would be capital property if owned. Paragraph (e): despite paragraph (a), expenditures do not include capital expenditures for a building or a leasehold interest in it (other than a prescribed special-purpose building), outlays for the use of a building other than a prescribed special-purpose building, any payment to a corporation, or to an approved research institute or an approved association with which the taxpayer does not deal at arm's length, to the extent the payment may reasonably be considered to have been made to enable the recipient to acquire a building or a leasehold interest in a building or to pay rental expense in respect of a building, and any payment to an approved university, college or organization to the extent it may reasonably be considered to have been made to enable the recipient to acquire a building, or a leasehold interest in a building, in which the taxpayer has, or may reasonably be expected to acquire, an interest. The 1/2 lease fraction in clause (a)(ii)(B)(VI) is carried in the amounts; the subsection's classification rules are otherwise carried in prose.",
+  "statement": "Subsection 37(8) fixes what references to expenditures on or in respect of SR&ED include. Paragraph (a): in subsection 37(2), only expenditures incurred for and all or substantially all attributable to the prosecution of SR&ED, and current expenditures directly attributable, as determined by regulation, to its prosecution; elsewhere, only (under the traditional method) current expenditures all or substantially all attributable to the prosecution of SR&ED in Canada, or to the provision of premises, facilities or equipment for that prosecution, current expenditures directly attributable as determined by regulation, and capital expenditures for the provision of premises, facilities or equipment, where at the time they were incurred it was intended that they would be used during all or substantially all of their operating time in their expected useful life for the prosecution of SR&ED in Canada, or that all or substantially all of their value would be consumed in that prosecution, or (under the proxy election in clause (a)(ii)(B)) only expenditures incurred by the taxpayer in the year each of which is: (I) a current lease expenditure for premises, facilities or equipment all or substantially all attributable to the prosecution of SR&ED in Canada (excluding general purpose office equipment or furniture), (II) an expenditure for SR&ED in Canada directly undertaken on the taxpayer's behalf, (III) a capital expenditure described in subclause (A)(III) (excluding general purpose office equipment or furniture), (IV) the portion of an expense incurred in the year for salary or wages of an employee directly engaged in SR&ED in Canada that can reasonably be considered to relate to that work having regard to time spent (deemed the whole expenditure where all or substantially all), (V) the cost of materials consumed or transformed in the prosecution of SR&ED in Canada, or (VI) 1/2 of any other current lease expenditure for premises, facilities or equipment used primarily for the prosecution of SR&ED in Canada (excluding general purpose office equipment or furniture). Paragraph (b): for greater certainty, SR&ED related to a business includes SR&ED that may lead to or facilitate an extension of the business. Paragraph (c): except for a taxpayer deriving all or substantially all revenue from prosecuting SR&ED, the prosecution of SR&ED is not considered to be a business of the taxpayer to which SR&ED is related. Paragraph (d): expenditures of a current nature exclude amounts for the acquisition of capital property and for the use of property that would be capital property if owned. Paragraph (e): despite paragraph (a), expenditures do not include capital expenditures for a building or a leasehold interest in it (other than a prescribed special-purpose building), outlays for the use of a building other than a prescribed special-purpose building, any payment to a corporation, or to an approved research institute or an approved association with which the taxpayer does not deal at arm's length, to the extent the payment may reasonably be considered to have been made to enable the recipient to acquire a building or a leasehold interest in a building or to pay rental expense in respect of a building, and any payment to an approved university, college or organization to the extent it may reasonably be considered to have been made to enable the recipient to acquire a building, or a leasehold interest in a building, in which the taxpayer has, or may reasonably be expected to acquire, an interest. The 1/2 lease fraction in subclause (a)(ii)(B)(VI) is carried in the amounts; the subsection's classification rules are otherwise carried in prose.",
   "conditions": [
    "The proxy-method expenditures under clause (a)(ii)(B) require an election in prescribed form in accordance with subsection 37(10) for the year",
    "Paragraph (e) applies despite paragraph (a)"
@@ -366,7 +508,7 @@
    },
    {
     "kind": "deeming",
-    "target": "the portion of an expenditure described in clause 37(8)(a)(ii)(B)(IV), as the amount of the expenditure",
+    "target": "the portion of an expenditure described in subclause 37(8)(a)(ii)(B)(IV), as the amount of the expenditure",
     "words": "where that portion is all or substantially all of the expenditure, that portion shall be deemed to be the amount of the expenditure",
     "note": "",
     "targetEncoded": false
@@ -376,24 +518,51 @@
   "formula": null,
   "amounts": [
    [
-    "1/2 of any other current-nature lease expenditure under clause (a)(ii)(B)(VI)",
+    "1/2 of any other current-nature lease expenditure under subclause (a)(ii)(B)(VI)",
     1,
     2
    ]
   ],
   "defLinks": [
    "ITA-37-7-APPR"
-  ]
+  ],
+  "sredCond": {
+   "and": [
+    {
+     "not": {
+      "fact": "excludedBuildingExpenditureUnderS37_8_e"
+     }
+    },
+    {
+     "or": [
+      {
+       "or": [
+        {
+         "fact": "forS37_2OutsideCanada"
+        },
+        {
+         "fact": "usesTraditionalMethodUnderS37_8_a_ii_A"
+        }
+       ]
+      },
+      {
+       "fact": "electedProxyMethodInPrescribedFormUnderS37_10"
+      }
+     ]
+    }
+   ]
+  }
  },
  {
   "id": "ITA-37-9",
   "provision": "37(9)",
   "section": "37",
   "kind": "definition",
-  "actor": "a taxpayer paying remuneration to a specified employee",
-  "statement": "An expenditure of a taxpayer (a) does not include, for the purposes of clauses 37(8)(a)(ii)(A) and (B), remuneration based on profits or a bonus, where the remuneration or bonus is in respect of a specified employee of the taxpayer, and (b) includes, for the purpose of paragraph 37(1.5)(a), an amount paid in respect of an expense incurred for salary or wages paid to an employee only if the taxpayer reasonably believes that the salary or wages is not subject to an income or profits tax imposed, because of the employee's presence or activity in a country other than Canada, by a government of that other country (only the head of paragraph (b) is encoded; the balance of the paragraph is not). 'Specified employee' is defined in subsection 248(1), which is not encoded in this block (named gap).",
+  "actor": "the Act",
+  "statement": "An expenditure of a taxpayer (a) does not include, for the purposes of clauses 37(8)(a)(ii)(A) and (B), remuneration based on profits or a bonus, where the remuneration or bonus is in respect of a specified employee of the taxpayer, and (b) includes, for the purpose of paragraph 37(1.5)(a), an amount paid in respect of an expense incurred for salary or wages paid to an employee only if the taxpayer reasonably believes that the salary or wages is not subject to an income or profits tax imposed, because of the employee's presence or activity in a country other than Canada, by a government of that other country. 'Specified employee' is defined in subsection 248(1), which is not encoded in this block (named gap).",
   "conditions": [
-   "Paragraph (a) applies to remuneration based on profits or a bonus in respect of a specified employee"
+   "Paragraph (a) applies for the purposes of clauses 37(8)(a)(ii)(A) and (B) to remuneration based on profits or a bonus in respect of a specified employee of the taxpayer",
+   "For paragraph (b), an amount paid in respect of an expense incurred for salary or wages paid to an employee is included for the purpose of paragraph 37(1.5)(a) only if the taxpayer reasonably believes that the salary or wages is not subject to an income or profits tax imposed, because of the employee's presence or activity in a country other than Canada, by a government of that other country"
   ],
   "overrides": [],
   "quote": "An expenditure of a taxpayer (a) does not include, for the purposes of clauses (8)(a)(ii)(A) and (B), remuneration based on profits or a bonus, where the remuneration or bonus, as the case may be, is in respect of a specified employee of the taxpayer",
@@ -401,7 +570,33 @@
   "amounts": [],
   "defLinks": [
    "ITA-37-1-5"
-  ]
+  ],
+  "sredCond": {
+   "or": [
+    {
+     "and": [
+      {
+       "fact": "forClauses37_8_a_ii_AOrB"
+      },
+      {
+       "fact": "profitBasedRemunerationOrBonusForSpecifiedEmployee"
+      }
+     ]
+    },
+    {
+     "and": [
+      {
+       "fact": "forPara37_1_5_a"
+      },
+      {
+       "not": {
+        "fact": "reasonablyBelievesNotSubjectToForeignIncomeOrProfitsTax"
+       }
+      }
+     ]
+    }
+   ]
+  }
  },
  {
   "id": "ITA-37-9-1",
@@ -448,7 +643,17 @@
     1
    ]
   ],
-  "defLinks": []
+  "defLinks": [],
+  "sredCond": {
+   "and": [
+    {
+     "fact": "forClauses37_8_a_ii_AOrB"
+    },
+    {
+     "fact": "specifiedEmployeeSalaryExceeds5xYmpeProRata"
+    }
+   ]
+  }
  },
  {
   "id": "ITA-37-9-2",
@@ -470,7 +675,40 @@
   "defLinks": [
    "ITA-37-9-1",
    "ITA-37-9-3"
-  ]
+  ],
+  "sredCond": {
+   "and": [
+    {
+     "and": [
+      {
+       "and": [
+        {
+         "and": [
+          {
+           "fact": "taxpayerIsCorporation"
+          },
+          {
+           "fact": "employsSpecifiedEmployeeInCalendarYear"
+          }
+         ]
+        },
+        {
+         "fact": "associatedWithAnotherCorpInSameCalendarYear"
+        }
+       ]
+      },
+      {
+       "fact": "individualAlsoSpecifiedEmployeeOfAssociatedCorp"
+      }
+     ]
+    },
+    {
+     "not": {
+      "fact": "allAssociatedCorpsFiledS37_9_3Agreement"
+     }
+    }
+   ]
+  }
  },
  {
   "id": "ITA-37-9-3",
@@ -528,7 +766,24 @@
   "defLinks": [
    "ITA-37-9-1",
    "ITA-37-9-4"
-  ]
+  ],
+  "sredCond": {
+   "and": [
+    {
+     "and": [
+      {
+       "fact": "allAssociatedGroupMembersFiledS37_9_3Agreement"
+      },
+      {
+       "fact": "satisfiesS37_9_4FilingRules"
+      }
+     ]
+    },
+    {
+     "fact": "allocatedTotalWithin5xYmpeProRataCap"
+    }
+   ]
+  }
  },
  {
   "id": "ITA-37-9-4",
@@ -555,7 +810,26 @@
   "amounts": [],
   "defLinks": [
    "ITA-37-9-3"
-  ]
+  ],
+  "sredCond": {
+   "and": [
+    {
+     "fact": "agreementInPrescribedForm"
+    },
+    {
+     "or": [
+      {
+       "not": {
+        "fact": "taxpayerIsCorporation"
+       }
+      },
+      {
+       "fact": "accompaniedByCertifiedAuthorizingResolutionOrDocument"
+      }
+     ]
+    }
+   ]
+  }
  },
  {
   "id": "ITA-37-9-5",
@@ -582,7 +856,31 @@
   "defLinks": [
    "ITA-37-9-2",
    "ITA-37-9-3"
-  ]
+  ],
+  "sredCond": {
+   "and": [
+    {
+     "fact": "forS37_9_2_Or_9_3_Or_9_5Purposes"
+    },
+    {
+     "or": [
+      {
+       "or": [
+        {
+         "fact": "individualRelatedToParticularCorp"
+        },
+        {
+         "fact": "partnershipWithRelatedOrAssociatedMajorityPartner"
+        }
+       ]
+      },
+      {
+       "fact": "limitedPartnershipWithRelatedOrAssociatedGeneralPartner"
+      }
+     ]
+    }
+   ]
+  }
  },
  {
   "id": "ITA-37-10",
@@ -600,7 +898,17 @@
   "amounts": [],
   "defLinks": [
    "ITA-37-8"
-  ]
+  ],
+  "sredCond": {
+   "and": [
+    {
+     "fact": "electedProxyMethodUnderS37_8_a_ii_B"
+    },
+    {
+     "fact": "filedOnFirstS37_11FormFilingDay"
+    }
+   ]
+  }
  },
  {
   "id": "ITA-37-11",
@@ -623,7 +931,31 @@
    ]
   ],
   "formula": null,
-  "defLinks": []
+  "defLinks": [],
+  "sredCond": {
+   "and": [
+    {
+     "and": [
+      {
+       "and": [
+        {
+         "fact": "expenditureClaimedUnderS37InPost1995Year"
+        },
+        {
+         "monthsLe": 12
+        }
+       ]
+      },
+      {
+       "fact": "formContainsPrescribedExpenditureInfo"
+      }
+     ]
+    },
+    {
+     "fact": "formContainsClaimPreparerInfo"
+    }
+   ]
+  }
  },
  {
   "id": "ITA-37-11-1",
@@ -655,7 +987,12 @@
   "quote": "if the prescribed information in respect of an expenditure referred to in paragraph (11)(a) is not contained in the form referred to in subsection (11), no amount in respect of the expenditure may be deducted under subsection (1).",
   "formula": null,
   "amounts": [],
-  "defLinks": []
+  "defLinks": [],
+  "sredCond": {
+   "not": {
+    "fact": "formContainsPrescribedExpenditureInfo"
+   }
+  }
  },
  {
   "id": "ITA-37-12",
@@ -679,7 +1016,12 @@
   "quote": "If a taxpayer has not filed a prescribed form in respect of an expenditure in accordance with subsection 37(11), for the purposes of this Act, the expenditure is deemed not to be an expenditure on or in respect of scientific research and experimental development.",
   "formula": null,
   "amounts": [],
-  "defLinks": []
+  "defLinks": [],
+  "sredCond": {
+   "not": {
+    "fact": "filedPrescribedFormInAccordanceWithS37_11"
+   }
+  }
  },
  {
   "id": "ITA-37-13",
@@ -704,7 +1046,17 @@
   "quote": "where (a) work is performed by a taxpayer for a person or partnership at a time when the person or partnership does not deal at arm’s length with the taxpayer, and (b) the work would be scientific research and experimental development if it were performed by the person or partnership, the work is deemed to be scientific research and experimental development.",
   "formula": null,
   "amounts": [],
-  "defLinks": []
+  "defLinks": [],
+  "sredCond": {
+   "and": [
+    {
+     "fact": "workPerformedForNonArmsLengthPersonOrPartnership"
+    },
+    {
+     "fact": "workWouldBeSredIfPerformedByRecipient"
+    }
+   ]
+  }
  },
  {
   "id": "ITA-127-9-GA",
@@ -770,10 +1122,11 @@
   "section": "127",
   "kind": "definition",
   "actor": "the Act",
-  "statement": "'Qualified expenditure' incurred by a taxpayer in a taxation year means (a) an amount that is an expenditure incurred in the year by the taxpayer in respect of SR&ED and is (i) an expenditure described in subparagraph 37(1)(a)(i), (ii) 80% of an expenditure described in any of subparagraphs 37(1)(a)(i.01) to (iii), (iii) an expenditure for first term shared-use-equipment or second term shared-use-equipment, or (iv) an expenditure described in paragraph 37(1)(b), or (b) a prescribed proxy amount of the taxpayer for the year; but does not include (c) a prescribed expenditure incurred in the year, (f) an expenditure (other than salary or wages of an employee) in respect of SR&ED performed by another person or partnership with which the taxpayer does not deal at arm's length, (g) an expenditure described in paragraph 37(1)(a) paid or payable to or for the benefit of a person or partnership that is not a taxable supplier in respect of the expenditure (other than SR&ED directly undertaken by the taxpayer), or (h) an amount to the extent of any reduction required under any of subsections 127(18) to (20). Named gaps: the prescribed proxy amount and prescribed expenditures are prescribed by the Income Tax Regulations (s. 2900) and are not encoded; the first term and second term shared-use-equipment definitions in subsection 127(9) are not encoded; subsections 127(18) to (20), whose reductions paragraph (h) applies, are not encoded.",
+  "statement": "'Qualified expenditure' incurred by a taxpayer in a taxation year means (a) an amount that is an expenditure incurred in the year by the taxpayer in respect of SR&ED and is (i) an expenditure described in subparagraph 37(1)(a)(i), (ii) 80% of an expenditure described in any of subparagraphs 37(1)(a)(i.01) to (iii), (iii) an expenditure for first term shared-use-equipment or second term shared-use-equipment, or (iv) an expenditure described in paragraph 37(1)(b), or (b) a prescribed proxy amount of the taxpayer for the year; but does not include (c) a prescribed expenditure incurred in the year, (f) an expenditure (other than salary or wages of an employee of the taxpayer) in respect of SR&ED performed by another person or partnership at a time when the taxpayer and the person or partnership to which the expenditure is paid or payable do not deal with each other at arm's length, (g) an expenditure described in paragraph 37(1)(a) paid or payable to or for the benefit of a person or partnership that is not a taxable supplier in respect of the expenditure (other than SR&ED directly undertaken by the taxpayer), or (h) an amount to the extent of any reduction required under any of subsections 127(18) to (20). Named gaps: the prescribed proxy amount and prescribed expenditures are prescribed by the Income Tax Regulations (s. 2900) and are not encoded; the first term and second term shared-use-equipment definitions in subsection 127(9) are not encoded; subsections 127(18) to (20), whose reductions paragraph (h) applies, are not encoded.",
   "conditions": [
    "The 80 per cent rule applies to expenditures described in subparagraphs 37(1)(a)(i.01) to (iii)",
-   "The exclusions in paragraphs (c) and (f) to (h) remove amounts that would otherwise be qualified expenditures"
+   "The exclusions in paragraphs (c) and (f) to (h) remove amounts that would otherwise be qualified expenditures",
+   "Paragraph (f) excludes the expenditure when the SR&ED is performed by another person or partnership at a time when the taxpayer and the payee ('the person or partnership to which the expenditure is paid or payable') do not deal with each other at arm's length"
   ],
   "overrides": [],
   "quote": "qualified expenditure incurred by a taxpayer in a taxation year means (a) an amount that is an expenditure incurred in the year by the taxpayer in respect of scientific research and experimental development and is (i) an expenditure described in subparagraph 37(1)(a)(i), (ii) 80% of an expenditure described in any of subparagraphs 37(1)(a)(i.01) to (iii)",
@@ -787,7 +1140,44 @@
   ],
   "defLinks": [
    "ITA-127-9-TS"
-  ]
+  ],
+  "sredCond": {
+   "and": [
+    {
+     "and": [
+      {
+       "and": [
+        {
+         "or": [
+          {
+           "fact": "isS37_1_a_iOrS37_1_bOrSharedUseOrProxyAmount"
+          },
+          {
+           "fact": "isS37_1_a_i01ToIiiContractExpenditure"
+          }
+         ]
+        },
+        {
+         "not": {
+          "fact": "isPrescribedExpenditure"
+         }
+        }
+       ]
+      },
+      {
+       "not": {
+        "fact": "isNonArmsLengthPerformedNonSalaryExpenditure"
+       }
+      }
+     ]
+    },
+    {
+     "not": {
+      "fact": "isPaidToNonTaxableSupplierNonDirect"
+     }
+    }
+   ]
+  }
  },
  {
   "id": "ITA-127-9-POOL",
@@ -795,14 +1185,14 @@
   "section": "127",
   "kind": "definition",
   "actor": "the Act",
-  "statement": "'SR&ED qualified expenditure pool' of a taxpayer at the end of a taxation year means the amount determined by the formula A + B - C, where A is the total of all amounts each of which is a qualified expenditure incurred by the taxpayer in the year, B is the total of all amounts each of which is an amount determined under paragraph 127(13)(e) for the year in respect of the taxpayer (transfers in under a subsection 127(13) agreement), in respect of which the taxpayer files the prescribed form by the day that is 12 months after the taxpayer's filing-due date for the year, and C is the total of all amounts each of which is an amount determined under paragraph 127(13)(d) for the year in respect of the taxpayer (transfers out). The formula is encoded as written: A + B - C.",
+  "statement": "'SR&ED qualified expenditure pool' of a taxpayer at the end of a taxation year means the amount determined by the formula A + B - C, where A is the total of all amounts each of which is a qualified expenditure incurred by the taxpayer in the year, B is the total of all amounts each of which is an amount determined under paragraph 127(13)(e) for the year in respect of the taxpayer (transfers in under a subsection 127(13) agreement), in respect of which the taxpayer files the prescribed form by the day that is 12 months after the taxpayer's filing-due date for the year, and C is the total of all amounts each of which is an amount determined under paragraph 127(13)(d) for the year in respect of the taxpayer (transfers out). The formula is encoded as written: A + B - C. The amount is floored at nil under section 257.",
   "conditions": [
    "The paragraph 127(13)(e) amounts in B require the prescribed form to be filed by the day that is 12 months after the filing-due date for the year"
   ],
   "overrides": [],
   "quote": "SR&ED qualified expenditure pool of a taxpayer at the end of a taxation year means the amount determined by the formula A + B - C where A is the total of all amounts each of which is a qualified expenditure incurred by the taxpayer in the year",
   "formula": {
-   "sub": [
+   "excess": [
     {
      "add": [
       {
@@ -822,7 +1212,31 @@
   "defLinks": [
    "ITA-127-9-QE",
    "ITA-127-13"
-  ]
+  ],
+  "sredCond": {
+   "or": [
+    {
+     "fact": "hasQualifiedExpenditureOrS127_13_d_Adjustment"
+    },
+    {
+     "and": [
+      {
+       "and": [
+        {
+         "fact": "hasS127_13_eTransferIn"
+        },
+        {
+         "fact": "filedPrescribedFormForS127_13_e"
+        }
+       ]
+      },
+      {
+       "monthsLe": 12
+      }
+     ]
+    }
+   ]
+  }
  },
  {
   "id": "ITA-127-9-SAB",
@@ -830,7 +1244,7 @@
   "section": "127",
   "kind": "definition",
   "actor": "the Act",
-  "statement": "'Super-allowance benefit amount' for a particular taxation year in respect of a corporation in respect of a province means the amount determined by the formula (A - B) x C, where A is the total of all amounts each of which is an amount that is or may become deductible by the corporation, in computing income or taxable income relevant to a provincial income tax, in respect of an SR&ED expenditure incurred in the particular year, B is the amount by which the amount of the expenditure exceeds the total of the amounts that would be required by subsections 127(18) to (20) to reduce the corporation's qualified expenditures if the government and non-government assistance definitions did not apply to assistance under that provincial law, and C is the provincial rate: (a) where the corporation's expenditure limit for the particular year is nil, the maximum rate of the province's income tax that applies for the year to active business income earned in the province, and (b) in any other case, the rate of the province's income tax for the year that would apply to the corporation if it were not associated with any other corporation in the year, its taxable income for the year were less than $200,000, and its taxable income for the year were earned in the province in respect of an active business carried on in the province. The typed formula states the definition's formula (A - B) x C, with C a rate variable; variable B's own two-branch computation (including the 0.1 factor in the paragraph (b) branch) is carried in the variable description above, not in the typed formula. Subsections 127(18) to (20) are not encoded (named gap).",
+  "statement": "'Super-allowance benefit amount' for a particular taxation year in respect of a corporation in respect of a province means the amount determined by the formula (A - B) x C, where A is the total of all amounts each of which is an amount that is or may become deductible by the corporation, in computing income or taxable income relevant to a provincial income tax, in respect of an SR&ED expenditure incurred in the particular year, B is the amount by which the amount of the expenditure exceeds the total of the amounts that would be required by subsections 127(18) to (20) to reduce the corporation's qualified expenditures if the government and non-government assistance definitions did not apply to assistance under that provincial law, and C is the provincial rate: (a) where the corporation's expenditure limit for the particular year is nil, the maximum rate of the province's income tax that applies for the year to active business income earned in the province, and (b) in any other case, the rate of the province's income tax for the year that would apply to the corporation if it were not associated with any other corporation in the year, its taxable income for the year were less than $200,000, and its taxable income for the year were earned in the province in respect of an active business carried on in the province. The typed formula states the definition's formula (A - B) x C, with C a rate variable; variable B's subsection 127(18) to (20) computation and variable C's two-branch rate determination are carried in the variable descriptions above, not in the typed formula. Subsections 127(18) to (20) are not encoded (named gap). The amount is floored at nil under section 257.",
   "conditions": [
    "The amount is determined in respect of a corporation and a province",
    "The C rate depends on whether the corporation’s expenditure limit for the year is nil"
@@ -838,25 +1252,32 @@
   "overrides": [],
   "quote": "super-allowance benefit amount for a particular taxation year in respect of a corporation in respect of a province means the amount determined by the formula (A - B) × C where A is the total of all amounts each of which is an amount that is or may become deductible by the corporation",
   "formula": {
-   "mul": [
+   "greater": [
     {
-     "sub": [
-      {
-       "var": "a"
-      },
-      {
-       "var": "b"
-      }
-     ]
+     "lit": "0"
     },
     {
-     "var": "c"
+     "mul": [
+      {
+       "sub": [
+        {
+         "var": "a"
+        },
+        {
+         "var": "b"
+        }
+       ]
+      },
+      {
+       "var": "c"
+      }
+     ]
     }
    ]
   },
   "amounts": [
    [
-    "$200,000 (the taxable income assumption in the subsection 127(11.1) rate computation for variable C)",
+    "$200,000 (the taxable income assumption in subparagraph (b)(ii) of variable C)",
     200000,
     1
    ]
@@ -867,7 +1288,17 @@
    "ITA-127-9-QE",
    "ITA-127-9-GA",
    "ITA-127-9-NGA"
-  ]
+  ],
+  "sredCond": {
+   "and": [
+    {
+     "fact": "taxpayerIsCorporation"
+    },
+    {
+     "fact": "hasProvincialSredDeduction"
+    }
+   ]
+  }
  },
  {
   "id": "ITA-127-9-ITC",
@@ -875,10 +1306,10 @@
   "section": "127",
   "kind": "definition",
   "actor": "the Act",
-  "statement": "'Investment tax credit' of a taxpayer at the end of a taxation year means the amount, if any, by which the total of the credit-earning amounts exceeds the total of the credit-consuming amounts. The typed formula states that top-level shape: the excess of the earning total over the consuming total. The earning side includes the specified percentage of the capital cost of qualified and qualified resource property (paragraph (a)), the SR&ED amount in paragraph (a.1) (encoded with a typed formula in the companion rule ITA-127-9-ITC-A1), flow-through amounts (paragraphs (a.2) to (a.4)), amounts required by subsections 127(7) or (8) to be added (paragraph (b)), the same amounts for the 10 preceding and 3 following years (paragraph (c)), amounts required by subsection 127(10.1) to be added (paragraph (e)), and repayment amounts (paragraphs (e.1) and (e.2)). The consuming side is prior subsection 127(5) deductions (paragraph (f)), subsection 127(6) deductions (paragraph (g)), subsection 127(7) deductions (paragraph (h)), section 192 claims (paragraph (i)), and the subsection 127(9.1) and (9.2) loss restriction event amounts (paragraphs (j) and (k)), subject to the filing and exempt-income limits in paragraphs (l) and (m). Of the definition's paragraphs, only the SR&ED paragraph (a.1) is computed by a typed formula in this block (in the companion rule ITA-127-9-ITC-A1); the balance of the definition is carried in this prose record, and the transitional readings in subsections 127(9.01) and (9.02) are not encoded (named gap).",
+  "statement": "'Investment tax credit' of a taxpayer at the end of a taxation year means the amount, if any, by which the total of the credit-earning amounts exceeds the total of the credit-consuming amounts. The typed formula states that top-level shape: the excess of the earning total over the consuming total. The earning side includes the specified percentage of the capital cost of qualified property or qualified resource property (paragraph (a)), the SR&ED amount in paragraph (a.1) (encoded with a typed formula in the companion rule ITA-127-9-ITC-A1), individual flow-through mining and critical mineral mining expenditures (paragraphs (a.2) and (a.21)), corporate pre-production mining expenditures (paragraph (a.3)), apprenticeship expenditures (paragraph (a.4)), amounts required by subsections 127(7) or (8) to be added (paragraph (b)), the same amounts for the 10 preceding and 3 following years (paragraph (c)), amounts required by subsection 127(10.1) to be added (paragraph (e)), and repayment amounts (paragraphs (e.1) and (e.2)), all subject to the closing proviso in paragraphs (l) and (m) restricting certain outlays in paragraphs (a) to (e.2) and paragraph (b) when income is exempt or the prescribed form is not timely filed. The consuming side is prior subsection 127(5) deductions (paragraph (f)), subsection 127(6) deductions (paragraph (g)), subsection 127(7) deductions (paragraph (h)), section 192 claims (paragraph (i)), and the subsection 127(9.1) and (9.2) loss restriction event amounts (paragraphs (j) and (k)). Of the definition's paragraphs, only the SR&ED paragraph (a.1) is computed by a typed formula in this block (in the companion rule ITA-127-9-ITC-A1); the balance of the definition is carried in this prose record, and the transitional readings in subsections 127(9.01) and (9.02) are not encoded (named gap).",
   "conditions": [
-   "No amount is included in the earning total in respect of an outlay, expense or expenditure that would be made or incurred in a particular taxation year if the Act were read without reference to subsections 127(26) and 78(4)",
-   "Amounts are not added under paragraph (b) for a trust or partnership outlay where the filing or exempt-income limits in the definition apply"
+   "No amount is included in the total determined under any of paragraphs (a) to (e.2) in respect of an outlay, expense or expenditure that would (if the Act were read without reference to subsections 127(26) and 78(4)) be made or incurred by the taxpayer in the course of earning income (FR: en vue de gagner un revenu) in a particular taxation year if (l) any of the income is exempt income or is exempt from tax under Part I, or (m) the taxpayer does not file with the Minister a prescribed form containing prescribed information in respect of the amount on or before the day that is one year after the taxpayer's filing-due date for the particular year",
+   "No amount is added under paragraph (b) in computing the taxpayer's investment tax credit at the end of a particular taxation year in respect of an outlay, expense or expenditure made or incurred by a trust or a partnership in the course of earning income (FR: en vue de gagner un revenu) if (l) any of the income is exempt income or is exempt from tax under Part I, or (m) the taxpayer does not file with the Minister a prescribed form containing prescribed information in respect of the amount on or before the day that is one year after the taxpayer's filing-due date for the particular year"
   ],
   "overrides": [],
   "quote": "investment tax credit of a taxpayer at the end of a taxation year means the amount, if any, by which the total of",
@@ -917,7 +1348,19 @@
    "ITA-127-9-NGA",
    "ITA-127-9-CP",
    "ITA-127-9-QE"
-  ]
+  ],
+  "sredCond": {
+   "and": [
+    {
+     "not": {
+      "fact": "incomeIsExemptUnderPartI"
+     }
+    },
+    {
+     "fact": "filedPrescribedItcFormWithin12Months"
+    }
+   ]
+  }
  },
  {
   "id": "ITA-127-9-ITC-A1",
@@ -925,7 +1368,7 @@
   "section": "127",
   "kind": "definition",
   "actor": "a taxpayer with an SR&ED qualified expenditure pool",
-  "statement": "Paragraph (a.1) of the definition 'investment tax credit' in subsection 127(9): the amount included in a taxpayer's investment tax credit for a year on the SR&ED side is 15% of the amount by which the taxpayer's SR&ED qualified expenditure pool at the end of the year exceeds the total of all amounts each of which is the super-allowance benefit amount for the year in respect of the taxpayer in respect of a province. The paragraph states no 'amount, if any' floor, so the typed formula uses a plain subtraction; the floor in the definition sits in its chapeau ('the amount, if any, by which the total exceeds the total'), typed on the companion rule ITA-127-9-ITC.",
+  "statement": "Paragraph (a.1) of the definition 'investment tax credit' in subsection 127(9): the amount included in a taxpayer's investment tax credit for a year on the SR&ED side is 15% of the amount by which the taxpayer's SR&ED qualified expenditure pool at the end of the year exceeds the total of all amounts each of which is the super-allowance benefit amount for the year in respect of the taxpayer in respect of a province (zero-floored excess). The amount is zero-floored under section 257.",
   "conditions": [],
   "overrides": [],
   "quote": "15% of the amount by which the taxpayer’s SR&ED qualified expenditure pool at the end of the year exceeds the total of all amounts each of which is the super-allowance benefit amount for the year in respect of the taxpayer in respect of a province",
@@ -933,7 +1376,7 @@
    "rate": [
     "15/100",
     {
-     "sub": [
+     "excess": [
       {
        "var": "pool"
       },
@@ -998,7 +1441,17 @@
   "defLinks": [
    "ITA-127-9-ITC",
    "ITA-127-9-POOL"
-  ]
+  ],
+  "sredCond": {
+   "and": [
+    {
+     "fact": "hasTaxOtherwisePayableUnderPartI"
+    },
+    {
+     "fact": "hasEligibleItcForYearOrCarryover"
+    }
+   ]
+  }
  },
  {
   "id": "ITA-127-6",
@@ -1041,7 +1494,17 @@
   "amounts": [],
   "defLinks": [
    "ITA-127-9-ITC"
-  ]
+  ],
+  "sredCond": {
+   "and": [
+    {
+     "fact": "isCooperativeCorpUnderS136_2"
+    },
+    {
+     "fact": "withheldPatronageAmountUnderS135_3"
+    }
+   ]
+  }
  },
  {
   "id": "ITA-127-7",
@@ -1061,7 +1524,33 @@
   "defLinks": [
    "ITA-127-9-ITC",
    "ITA-127-9-ITC-A1"
-  ]
+  ],
+  "sredCond": {
+   "and": [
+    {
+     "and": [
+      {
+       "or": [
+        {
+         "fact": "trustIsGraduatedRateEstate"
+        },
+        {
+         "fact": "trustDeemedByS143"
+        }
+       ]
+      },
+      {
+       "fact": "portionReasonablyAttributableToBeneficiary"
+      }
+     ]
+    },
+    {
+     "not": {
+      "fact": "portionDesignatedToOtherBeneficiary"
+     }
+    }
+   ]
+  }
  },
  {
   "id": "ITA-127-10-1",
@@ -1069,7 +1558,7 @@
   "section": "127",
   "kind": "definition",
   "actor": "a corporation that was throughout a taxation year a Canadian-controlled private corporation or an eligible Canadian public corporation",
-  "statement": "For the purposes of paragraph (e) of the definition 'investment tax credit' in subsection 127(9), if a corporation was throughout a taxation year a Canadian-controlled private corporation or an eligible Canadian public corporation, there shall be added in computing the corporation's investment tax credit at the end of the year the amount that is 20% of the least of (a) such amount as the corporation claims, (b) the amount by which the corporation's SR&ED qualified expenditure pool at the end of the year exceeds the total of all amounts each of which is the super-allowance benefit amount for the year in respect of the corporation in respect of a province, and (c) the corporation's expenditure limit for the year. 'Canadian-controlled private corporation' is defined in subsection 125(7), which is not encoded in this block (named gap); the expenditure limit is computed under subsection 127(10.2) for a CCPC and subsection 127(10.6) for an eligible Canadian public corporation. The paragraph (b) component states no 'amount, if any' floor for the pool over the super-allowance total, so the typed formula uses a plain subtraction for that component.",
+  "statement": "For the purposes of paragraph (e) of the definition 'investment tax credit' in subsection 127(9), if a corporation was throughout a taxation year a Canadian-controlled private corporation or an eligible Canadian public corporation, there shall be added in computing the corporation's investment tax credit at the end of the year the amount that is 20% of the least of (a) such amount as the corporation claims, (b) the amount by which the corporation's SR&ED qualified expenditure pool at the end of the year exceeds the total of all amounts each of which is the super-allowance benefit amount for the year in respect of the corporation in respect of a province (zero-floored excess), and (c) the corporation's expenditure limit for the year. 'Canadian-controlled private corporation' is defined in subsection 125(7), which is not encoded in this block (named gap); the expenditure limit is computed under subsection 127(10.2) for a CCPC and subsection 127(10.6) for an eligible Canadian public corporation. The statutory excess is represented as a zero-floored excess.",
   "conditions": [
    "The corporation was throughout the year a Canadian-controlled private corporation or an eligible Canadian public corporation",
    "The addition is computed for the purposes of paragraph (e) of the subsection 127(9) definition"
@@ -1087,7 +1576,7 @@
          "var": "claim"
         },
         {
-         "sub": [
+         "excess": [
           {
            "var": "pool"
           },
@@ -1119,7 +1608,10 @@
    "ITA-127-10-6",
    "ITA-127-9-ECPC",
    "ITA-127-9-ITC"
-  ]
+  ],
+  "sredCond": {
+   "fact": "ccpcOrEcpcThroughoutYear"
+  }
  },
  {
   "id": "ITA-127-10-2",
@@ -1180,7 +1672,10 @@
     1
    ]
   ],
-  "defLinks": []
+  "defLinks": [],
+  "sredCond": {
+   "fact": "isCcpcInParticularYear"
+  }
  },
  {
   "id": "ITA-127-10-21",
@@ -1208,7 +1703,19 @@
   "defLinks": [
    "ITA-127-10-2",
    "ITA-127-10-3"
-  ]
+  ],
+  "sredCond": {
+   "and": [
+    {
+     "fact": "associatedWithOtherCcpcInYear"
+    },
+    {
+     "not": {
+      "fact": "otherwiseProvidedInS127"
+     }
+    }
+   ]
+  }
  },
  {
   "id": "ITA-127-10-22",
@@ -1236,7 +1743,31 @@
   "amounts": [],
   "defLinks": [
    "ITA-127-10-2"
-  ]
+  ],
+  "sredCond": {
+   "and": [
+    {
+     "and": [
+      {
+       "and": [
+        {
+         "fact": "associatedOnlyDueToPara256_1_2_a"
+        },
+        {
+         "fact": "hasCommonShareholder"
+        }
+       ]
+      },
+      {
+       "fact": "hasNonCommonShareholderOnEitherSide"
+      }
+     ]
+    },
+    {
+     "fact": "ministerSatisfiedS127_10_23"
+    }
+   ]
+  }
  },
  {
   "id": "ITA-127-10-3",
@@ -1256,7 +1787,17 @@
   "defLinks": [
    "ITA-127-10-2",
    "ITA-127-10-21"
-  ]
+  ],
+  "sredCond": {
+   "and": [
+    {
+     "fact": "allAssociatedCcpcsFiledPrescribedAgreement"
+    },
+    {
+     "fact": "allocatedExpenditureLimitWithinCap"
+    }
+   ]
+  }
  },
  {
   "id": "ITA-127-10-6",
@@ -1319,7 +1860,10 @@
   ],
   "defLinks": [
    "ITA-127-9-ECPC"
-  ]
+  ],
+  "sredCond": {
+   "fact": "isEligibleCanadianPublicCorpInYear"
+  }
  },
  {
   "id": "ITA-127-13",
@@ -1385,7 +1929,31 @@
    "ITA-127-9-POOL",
    "ITA-127-9-CP",
    "ITA-127-9-QE"
-  ]
+  ],
+  "sredCond": {
+   "and": [
+    {
+     "and": [
+      {
+       "fact": "transferorAndTransfereeFiledS127_13Agreement"
+      },
+      {
+       "or": [
+        {
+         "fact": "sredPerformedWhileNonArmsLength"
+        },
+        {
+         "fact": "transferredAmountAddedUnderS127_13"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "daysLe": 180
+    }
+   ]
+  }
  },
  {
   "id": "ITA-127-27",
@@ -1425,7 +1993,31 @@
   "defLinks": [
    "ITA-127-9-QE",
    "ITA-127-9-ITC"
-  ]
+  ],
+  "sredCond": {
+   "and": [
+    {
+     "and": [
+      {
+       "and": [
+        {
+         "acqYearsLe": 10
+        },
+        {
+         "fact": "costWasQualifiedExpenditureInItc"
+        }
+       ]
+      },
+      {
+       "fact": "convertedOrDisposedWithoutPriorCommercialUse"
+      }
+     ]
+    },
+    {
+     "dateGt": 19980223
+    }
+   ]
+  }
  },
  {
   "id": "ITA-127-29",
@@ -1433,7 +2025,7 @@
   "section": "127",
   "kind": "duty",
   "actor": "a taxpayer who acquired a property whose cost was a qualified expenditure that was the subject of a subsection 127(13) agreement",
-  "statement": "Where (a) a taxpayer acquired a particular property from a person or partnership in a taxation year or in any of the 10 preceding taxation years, (b) the cost of the particular property was a qualified expenditure to the taxpayer, (c) all or part of the qualified expenditure can reasonably be considered to have been the subject of an agreement made under subsection 127(13) by the taxpayer and another taxpayer (the 'transferee'), and (d) in the year and after February 23, 1998, the taxpayer converts to commercial use, or disposes of without having previously converted to commercial use, the particular property or another property that incorporates it, there shall be added to the taxpayer's tax otherwise payable under this Part for the year the lesser of (e) the amount that can reasonably be considered to have been included in computing the transferee's investment tax credit in respect of the qualified expenditure that was the subject of the agreement, and (f) the amount determined by the formula A × B − C, where A is the percentage applied by the transferee in computing its investment tax credit in respect of the qualified expenditure, B is the proceeds of disposition or fair market value measure stated in the subsection, and C is the amount, if any, added to the taxpayer's tax payable under subsection 127(27) in respect of the particular property. The typed formula states the closing lesser-of with paragraph (f)'s formula inside it; the internal computations of the paragraph (e) amount and of variables A and B are carried in prose. Amounts added under this subsection feed paragraph 37(1)(c.2).",
+  "statement": "Where (a) a taxpayer acquired a particular property from a person or partnership in a taxation year or in any of the 10 preceding taxation years, (b) the cost of the particular property was a qualified expenditure to the taxpayer, (c) all or part of the qualified expenditure can reasonably be considered to have been the subject of an agreement made under subsection 127(13) by the taxpayer and another taxpayer (the 'transferee'), and (d) in the year and after February 23, 1998, the taxpayer converts to commercial use, or disposes of without having previously converted to commercial use, the particular property or another property that incorporates it, there shall be added to the taxpayer's tax otherwise payable under this Part for the year the lesser of (e) the amount that can reasonably be considered to have been included in computing the transferee's investment tax credit in respect of the qualified expenditure that was the subject of the agreement, and (f) the amount determined by the formula A × B − C, where A is the percentage applied by the transferee in computing its investment tax credit in respect of the qualified expenditure, B is the proceeds of disposition or fair market value measure stated in the subsection, and C is the amount, if any, added to the taxpayer's tax payable under subsection 127(27) in respect of the particular property. The typed formula states the closing lesser-of with paragraph (f)'s formula inside it; the internal computations of the paragraph (e) amount and of variables A and B are carried in prose. Amounts added under this subsection feed paragraph 37(1)(c.2). The amount is floored at nil under section 257.",
   "conditions": [
    "The qualified expenditure was the subject of a subsection 127(13) agreement",
    "The conversion or disposition is in the year and after February 23, 1998"
@@ -1446,7 +2038,7 @@
      "var": "e29"
     },
     {
-     "sub": [
+     "excess": [
       {
        "mul": [
         {
@@ -1469,7 +2061,31 @@
    "ITA-127-9-QE",
    "ITA-127-13",
    "ITA-127-9-ITC"
-  ]
+  ],
+  "sredCond": {
+   "and": [
+    {
+     "and": [
+      {
+       "and": [
+        {
+         "acqYearsLe": 10
+        },
+        {
+         "fact": "qualifiedExpenditureSubjectToS127_13Agreement"
+        }
+       ]
+      },
+      {
+       "fact": "convertedOrDisposedWithoutPriorCommercialUse"
+      }
+     ]
+    },
+    {
+     "dateGt": 19980223
+    }
+   ]
+  }
  },
  {
   "id": "ITA-127-30",
@@ -1501,7 +2117,10 @@
    ]
   },
   "amounts": [],
-  "defLinks": []
+  "defLinks": [],
+  "sredCond": {
+   "fact": "memberOfPartnershipAtFiscalPeriodEnd"
+  }
  },
  {
   "id": "ITA-127-34",
@@ -1531,7 +2150,47 @@
   "amounts": [],
   "defLinks": [
    "ITA-127-9-ITC"
-  ]
+  ],
+  "sredCond": {
+   "and": [
+    {
+     "and": [
+      {
+       "and": [
+        {
+         "and": [
+          {
+           "and": [
+            {
+             "not": {
+              "fact": "purchaserIsPartnership"
+             }
+            },
+            {
+             "dateGt": 19980223
+            }
+           ]
+          },
+          {
+           "fact": "convertedOrDisposedWithoutPriorCommercialUse"
+          }
+         ]
+        },
+        {
+         "fact": "acquiredInS127_33Circumstances"
+        }
+       ]
+      },
+      {
+       "fact": "purchaserNonArmsLengthWithOriginalUser"
+      }
+     ]
+    },
+    {
+     "acqYearsLe": 10
+    }
+   ]
+  }
  },
  {
   "id": "ITA-127.1-1",
@@ -1567,7 +2226,19 @@
   "amounts": [],
   "defLinks": [
    "ITA-127.1-2-RITC"
-  ]
+  ],
+  "sredCond": {
+   "and": [
+    {
+     "not": {
+      "fact": "exemptUnderS149"
+     }
+    },
+    {
+     "fact": "filedS127_1PrescribedFormWithQualifyingOrAmendedReturn"
+    }
+   ]
+  }
  },
  {
   "id": "ITA-127.1-2-EC",
@@ -1600,7 +2271,17 @@
   "amounts": [],
   "defLinks": [
    "ITA-127.1-2-QIL"
-  ]
+  ],
+  "sredCond": {
+   "and": [
+    {
+     "fact": "isCcpcInParticularYear"
+    },
+    {
+     "fact": "priorYearCombinedTaxableIncomeWithinQil"
+    }
+   ]
+  }
  },
  {
   "id": "ITA-127.1-2-QIL",
@@ -1660,7 +2341,10 @@
     1
    ]
   ],
-  "defLinks": []
+  "defLinks": [],
+  "sredCond": {
+   "fact": "taxpayerIsCorporation"
+  }
  },
  {
   "id": "ITA-127.1-2-RITC",
@@ -1668,7 +2352,7 @@
   "section": "127.1",
   "kind": "definition",
   "actor": "the Act",
-  "statement": "'Refundable investment tax credit' of a taxpayer for a taxation year means, in the case of a taxpayer who is (a) a qualifying corporation for the year, (b) an individual other than a trust, or (c) a trust each beneficiary of which is a person referred to in paragraph (a) or (b), an amount equal to 40% of the amount, if any, by which (d) the total of all amounts included in computing the taxpayer's investment tax credit at the end of the year in respect of property (other than qualified small-business property) acquired, or a qualified expenditure (other than one in respect of which an amount is included under paragraph (f)) incurred, by the taxpayer in the year, and of the amounts required by subsections 127(7) and (8) to be added under paragraph (b) of the subsection 127(9) definition, exceeds (e) the total of the portions of prior subsection 127(5) deductions and of subsection 127(6) and (7) deductions that can reasonably be considered to be in respect of the total determined under paragraph (d); plus, where the taxpayer is a qualifying corporation (other than an excluded corporation) for the year, the amount, if any, by which (f) the total of the subsection 127(10.1) additions in respect of qualified expenditures (other than capital) incurred in the year and the paragraph (a.1) amounts for those expenditures exceeds (g) the total of the portions of prior subsection 127(5) deductions and subsection 127(6) deductions in respect of the total determined under paragraph (f). The formula encodes both branches: the second term is the qualifying-corporation addition and is zero for taxpayers who are not qualifying corporations (or are excluded corporations), as the conditions record. Subsection 127.1(2.01) replaces this amount for a Canadian-controlled private corporation or eligible Canadian public corporation that is neither a qualifying corporation nor an excluded corporation.",
+  "statement": "'Refundable investment tax credit' of a taxpayer for a taxation year means, in the case of a taxpayer who is (a) a qualifying corporation for the year, (b) an individual other than a trust, or (c) a trust each beneficiary of which is a person referred to in paragraph (a) or (b), an amount equal to 40% of the amount, if any, by which (d) the total of all amounts included in computing the taxpayer's investment tax credit at the end of the year, consisting of (i) amounts in respect of property (other than qualified small-business property) acquired, or a qualified expenditure incurred, by the taxpayer in the year, other than property or an expenditure in respect of which an amount is included under paragraph (f) in computing the taxpayer's refundable investment tax credit for the year, and (ii) amounts included because of paragraph (b) of the definition investment tax credit in subsection 127(9), in respect of property (other than qualified small-business property) acquired or a qualified expenditure incurred, other than property or an expenditure in respect of which an amount is included under paragraph (f) in computing the taxpayer's refundable investment tax credit for the year, exceeds (e) the total of (i) the portion of the total of all amounts deducted under subsection 127(5) for the year or a preceding taxation year (other than an amount deemed by subsection 127.1(3) to be so deducted for the year) that can reasonably be considered to be in respect of the total determined under paragraph (d), and (ii) the portion of the total of all amounts required by subsection 127(6) or 127(7) to be deducted in computing the taxpayer’s investment tax credit at the end of the year that can reasonably be considered to be in respect of the total determined under paragraph (d); plus, where the taxpayer is a qualifying corporation (other than an excluded corporation) for the year, the amount, if any, by which (f) the total of (i) the portion of the amount required by subsection 127(10.1) to be added in computing the taxpayer's investment tax credit at the end of the year that is in respect of qualified expenditures (other than expenditures of a capital nature) incurred by the taxpayer in the year, and (ii) all amounts determined under paragraph (a.1) of the definition investment tax credit in subsection 127(9) in respect of expenditures for which an amount is included in subparagraph (i), exceeds (g) the total of (i) the portion of the total of all amounts deducted by the taxpayer under subsection 127(5) for the year or a preceding taxation year (other than an amount deemed by subsection 127.1(3) to be so deducted for the year) that can reasonably be considered to be in respect of the total determined under paragraph (f), and (ii) the portion of the total of all amounts required by subsection 127(6) to be deducted in computing the taxpayer’s investment tax credit at the end of the year that can reasonably be considered to be in respect of the total determined under paragraph (f). The formula encodes both branches: the second term is the qualifying-corporation addition and is zero for taxpayers who are not qualifying corporations (or are excluded corporations), as the conditions record. Subsection 127.1(2.01) replaces this amount for a Canadian-controlled private corporation or eligible Canadian public corporation that is neither a qualifying corporation nor an excluded corporation.",
   "conditions": [
    "The taxpayer is a qualifying corporation, an individual other than a trust, or a trust each of whose beneficiaries is such a person",
    "The (f)-(g) addition applies only where the taxpayer is a qualifying corporation (other than an excluded corporation) for the year"
@@ -1718,7 +2402,24 @@
    "ITA-127-10-1",
    "ITA-127-9-ITC-A1",
    "ITA-127-9-QE"
-  ]
+  ],
+  "sredCond": {
+   "or": [
+    {
+     "or": [
+      {
+       "fact": "isQualifyingCorporation"
+      },
+      {
+       "fact": "isIndividualOtherThanTrust"
+      }
+     ]
+    },
+    {
+     "fact": "isTrustAllBeneficiariesQualifyingOrIndividual"
+    }
+   ]
+  }
  },
  {
   "id": "ITA-127.1-2-01",
@@ -1726,34 +2427,40 @@
   "section": "127.1",
   "kind": "definition",
   "actor": "a Canadian-controlled private corporation or eligible Canadian public corporation that is neither a qualifying corporation nor an excluded corporation",
-  "statement": "In the case of a taxpayer that is a Canadian-controlled private corporation or an eligible Canadian public corporation, and is not a qualifying corporation or an excluded corporation, the refundable investment tax credit of the taxpayer for a taxation year is the amount determined by the formula (40% x (A - B)) + (C - D), where A is the total of the subsection 127(10.1) additions in respect of qualified expenditures of a capital nature incurred in the year and the paragraph (a.1) amounts for those expenditures, B is the total of the portions of prior subsection 127(5) deductions and subsection 127(6) deductions in respect of A, C is the total of the subsection 127(10.1) additions in respect of qualified expenditures other than of a capital nature incurred in the year and the paragraph (a.1) amounts for those expenditures, and D is the total of the portions of prior subsection 127(5) deductions and subsection 127(6) deductions in respect of C. The formula is encoded as written, with plain subtractions, as the subsection states it.",
+  "statement": "In the case of a taxpayer that is a Canadian-controlled private corporation or an eligible Canadian public corporation, and is not a qualifying corporation or an excluded corporation, the refundable investment tax credit of the taxpayer for a taxation year is the amount determined by the formula (40% x (A - B)) + (C - D), where A is the total of (a) the portion of the amount required by subsection 127(10.1) to be added in computing the taxpayer’s investment tax credit at the end of the year that is in respect of qualified expenditures (other than expenditures of a current nature) incurred by the taxpayer in the year, and (b) all amounts determined under paragraph (a.1) of the definition investment tax credit in subsection 127(9) in respect of expenditures for which an amount is included in paragraph (a), B is the total of (a) the portion of the total of all amounts deducted by the taxpayer under subsection 127(5) for the year or a preceding taxation year (other than an amount deemed by subsection (3) to have been so deducted for the year) that can reasonably be considered to be in respect of the total determined for A, and (b) the portion of the total of all amounts required by subsection 127(6) to be deducted in computing the taxpayer’s investment tax credit at the end of the year that can reasonably be considered to be in respect of the total determined for A, C is the total of the subsection 127(10.1) additions in respect of qualified expenditures other than of a capital nature incurred in the year and the paragraph (a.1) amounts for those expenditures, and D is the total of (a) the portion of the total of all amounts deducted by the taxpayer under subsection 127(5) for the year or a preceding taxation year (other than an amount deemed by subsection (3) to have been so deducted for the year) that can reasonably be considered to be in respect of the total determined for C, and (b) the portion of the total of all amounts required by subsection 127(6) to be deducted in computing the taxpayer’s investment tax credit at the end of the year that can reasonably be considered to be in respect of the total determined for C. The formula is encoded as written, with plain subtractions, as the subsection states it. The amount is floored at nil under section 257.",
   "conditions": [
    "The taxpayer is a Canadian-controlled private corporation or an eligible Canadian public corporation",
-   "The taxpayer is not a qualifying corporation or an excluded corporation for the year"
+   "The taxpayer is not a qualifying corporation or an excluded corporation for the year",
+   "The English text defines A using expenditures other than those of a current nature (the capital-nature branch); the French text instead excludes a capital expenditure in A, while both texts define C as the non-capital branch. This encoding follows the English A wording and records the bilingual divergence."
   ],
   "overrides": [],
   "quote": "the refundable investment tax credit of the taxpayer for a taxation year is the amount determined by the formula (40% × (A − B)) + (C − D) where A is the total of",
   "formula": {
-   "add": [
+   "excess": [
     {
-     "rate": [
-      "40/100",
+     "add": [
       {
-       "sub": [
+       "rate": [
+        "40/100",
         {
          "var": "a"
-        },
-        {
-         "var": "b"
         }
        ]
+      },
+      {
+       "var": "c"
       }
      ]
     },
     {
-     "sub": [
+     "add": [
       {
-       "var": "c"
+       "rate": [
+        "40/100",
+        {
+         "var": "b"
+        }
+       ]
       },
       {
        "var": "d"
@@ -1776,7 +2483,35 @@
    "ITA-127-9-ITC-A1",
    "ITA-127-9-QE",
    "ITA-127.1-2-RITC"
-  ]
+  ],
+  "sredCond": {
+   "and": [
+    {
+     "and": [
+      {
+       "or": [
+        {
+         "fact": "isCcpcInParticularYear"
+        },
+        {
+         "fact": "isEligibleCanadianPublicCorpInYear"
+        }
+       ]
+      },
+      {
+       "not": {
+        "fact": "isQualifyingCorporation"
+       }
+      }
+     ]
+    },
+    {
+     "not": {
+      "fact": "isExcludedCorporation"
+     }
+    }
+   ]
+  }
  },
  {
   "id": "ITA-127.1-2-1",
@@ -1824,7 +2559,38 @@
   "defLinks": [
    "ITA-127-9-QE",
    "ITA-127.1-2-RITC"
-  ]
+  ],
+  "sredCond": {
+   "and": [
+    {
+     "and": [
+      {
+       "and": [
+        {
+         "and": [
+          {
+           "fact": "associatedOnlyDueToPara256_1_2_a"
+          },
+          {
+           "fact": "hasCommonShareholder"
+          }
+         ]
+        },
+        {
+         "fact": "hasNonCommonShareholderOnEitherSide"
+        }
+       ]
+      },
+      {
+       "fact": "ministerSatisfiedNotOtherwiseAssociated"
+      }
+     ]
+    },
+    {
+     "fact": "ministerSatisfiedNonCommonShareholderNotForS127_1_2_2Or127_10_22"
+    }
+   ]
+  }
  },
  {
   "id": "ITA-127.1-2-3",
@@ -1832,10 +2598,10 @@
   "section": "127.1",
   "kind": "applicationGate",
   "actor": "the Minister, whose satisfaction gates subsection 127.1(2.2)",
-  "statement": "Subsection 127.1(2.2) applies to the particular corporation and the other corporation referred to in that subsection only if the Minister is satisfied that (a) the particular corporation and the other corporation are not otherwise associated under this Act, and (b) the cross-shareholding described in subsection (2.2) is not for the purpose of satisfying the requirements of subsection (2.2) or 127(10.22). This provision fixes when the subsection (2.2) non-association rule applies at all; it is an application gate on that rule, carried as the applicationGate kind with its subject-to edge on this subsection, where the gating words appear.",
+  "statement": "Subsection 127.1(2.2) applies to the particular corporation and the other corporation referred to in that subsection only if the Minister is satisfied that (a) the particular corporation and the other corporation are not otherwise associated under this Act, and (b) the existence of one or more shareholders of the particular corporation who is not a shareholder of the other corporation, or the existence of one or more shareholders of the other corporation who is not a shareholder of the particular corporation, is not for the purpose of satisfying the requirements of subsection (2.2) or 127(10.22). This provision fixes when the subsection (2.2) non-association rule applies at all; it is an application gate on that rule, carried as the applicationGate kind with its subject-to edge on this subsection, where the gating words appear.",
   "conditions": [
    "The Minister is satisfied the corporations are not otherwise associated under the Act",
-   "The Minister is satisfied the cross-shareholding is not for the purpose of satisfying subsection (2.2) or 127(10.22)"
+   "The Minister is satisfied that the existence of one or more shareholders of either corporation who is not a shareholder of the other is not for the purpose of satisfying the requirements of subsection (2.2) or 127(10.22)"
   ],
   "overrides": [
    {
@@ -1846,12 +2612,22 @@
     "targetEncoded": true
    }
   ],
-  "quote": "Subsection (2.2) applies to the particular corporation and the other corporation referred to in that subsection only if the Minister is satisfied that (a) the particular corporation and the other corporation are not otherwise associated under this Act",
+  "quote": "Subsection (2.2) applies to the particular corporation and the other corporation referred to in that subsection only if the Minister is satisfied that (a) the particular corporation and the other corporation are not otherwise associated under this Act; and (b) the existence of one or more shareholders of the particular corporation who is not a shareholder of the other corporation, or the existence of one or more shareholders of the other corporation who is not a shareholder of the particular corporation, is not for the purpose of satisfying the requirements of subsection (2.2) or 127(10.22).",
   "formula": null,
   "amounts": [],
   "defLinks": [
    "ITA-127.1-2-2"
-  ]
+  ],
+  "sredCond": {
+   "and": [
+    {
+     "fact": "ministerSatisfiedNotOtherwiseAssociated"
+    },
+    {
+     "fact": "ministerSatisfiedNonCommonShareholderNotForS127_1_2_2Or127_10_22"
+    }
+   ]
+  }
  },
  {
   "id": "ITA-127.1-3",
@@ -1906,6 +2682,16 @@
   "defLinks": [
    "ITA-127.1-2-QC",
    "ITA-127.1-2-QIL"
-  ]
+  ],
+  "sredCond": {
+   "and": [
+    {
+     "fact": "isCcpcInParticularYear"
+    },
+    {
+     "weeksLt": 51
+    }
+   ]
+  }
  }
 ]
