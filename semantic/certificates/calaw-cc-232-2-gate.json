@@ -84,7 +84,7 @@
   "freshness_inputs": {
     "source_sha256": "7a60d798193cec8e504f1d5533ffd3199baa040879569a8c93b953a872eea48d",
     "interpretation_sha256": "70e2d11c7ecf0bfb6ac67ce300c20d13fcc0eff6314d2b49ceb4b528331eeeed",
-    "declaration_fingerprint": "483eddaa6be035fd03e418f9012e635e8c59d8400af6b280c6c8dd7baff51e8f",
+    "declaration_fingerprint": "59f03b995935cb624b1d86669502e68f8886f235a71ce4e063a203554e2d6b01",
     "toolchain": "leanprover/lean4:v4.23.0",
     "binding_sha256": "19087001b1c6c0f728a7d88c325e244878c6a6cce9d46816f8061945fbea1ba8"
   },
@@ -150,5 +150,5 @@
     "dependencies": [],
     "expected_scope": "Criminal Code 232(2) (CC-232-2). Typed condition before overrides. Test: victimConductConstitutesCriminalCodeIndictableOffence&victimOffenceMaxYearsAtLeast_5&sufficientToDepriveOrdinaryPersonOfSelfControl&accusedActedOnSuddenBeforePassionCooled."
   },
-  "envelope_id": "c05864bd977cbb5fd6a74c8faff9bba0aa6bbeb217c9b97b88b5a61ecb731fdf"
+  "envelope_id": "ee680c13ee035ffcd9158b860a664d240a1b8a852da7096c704b3c197303c949"
 }

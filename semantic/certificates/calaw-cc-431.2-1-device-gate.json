@@ -84,7 +84,7 @@
   "freshness_inputs": {
     "source_sha256": "03ac9d7fc7512dd533a27fae0b3ff7ce265209e65eb2dd27525a1d3c93406bd4",
     "interpretation_sha256": "15a5779f470ad2a12945a115ad1df46d61a6370cdbd40c307ec373546a79c937",
-    "declaration_fingerprint": "483eddaa6be035fd03e418f9012e635e8c59d8400af6b280c6c8dd7baff51e8f",
+    "declaration_fingerprint": "59f03b995935cb624b1d86669502e68f8886f235a71ce4e063a203554e2d6b01",
     "toolchain": "leanprover/lean4:v4.23.0",
     "binding_sha256": "f1d441bd2ec21dbbf44cee7d06043d7de20231e3762fd54a83d75eb999977163"
   },
@@ -148,5 +148,5 @@
     "dependencies": [],
     "expected_scope": "Criminal Code 431.2(1) (CC-431.2-1-DEVICE). Declared findings for definition before overrides. Test: p1&p2."
   },
-  "envelope_id": "e066a8b873b08ac5854adb1822e78f19454ab9a597a77331be8266c006248f87"
+  "envelope_id": "e2edb0a7e02bc03b0788754014d64897c38cd3ca072737fe41fa1fb2d922ad0d"
 }

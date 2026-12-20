@@ -84,7 +84,7 @@
   "freshness_inputs": {
     "source_sha256": "d9d20b7a813f5125ef9fb5053618b979e2609b65c9679c6095b7368a1f0a2c34",
     "interpretation_sha256": "a2a7007ccddf9ceaf5f85b0cce8a6c6eabe4e89090d27272e6bbed01a4cb2377",
-    "declaration_fingerprint": "483eddaa6be035fd03e418f9012e635e8c59d8400af6b280c6c8dd7baff51e8f",
+    "declaration_fingerprint": "59f03b995935cb624b1d86669502e68f8886f235a71ce4e063a203554e2d6b01",
     "toolchain": "leanprover/lean4:v4.23.0",
     "binding_sha256": "0cd51303d86b73906bb14f2bfbb8c5f0c91d056991a8c6ee430e2e63f54a9223"
   },
@@ -151,5 +151,5 @@
     "dependencies": [],
     "expected_scope": "Criminal Code s. 11 (CC-11). Declared-finding interpretation of the saving before overrides. Test: civilRemedy & criminalOffence & soleGroundForSuspension."
   },
-  "envelope_id": "7c196698d6897e22011c2dffa0181b4eb8e57d4772734b3839854b8014e87048"
+  "envelope_id": "8a8b762fea1e4bc760fbdb09f27fd681eb0d3817a5ebe650f7d30b8c3298704d"
 }

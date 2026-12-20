@@ -10495,6 +10495,70 @@ def SummaryAppealInitiationCond.eval (c : SummaryAppealInitiationCase) :
   | .paymentSaving => c.entitledToAppealUnder813 && c.paidFineImposedOnConviction &&
       c.noIndicationOfAppeal && c.noReservationOfAppealRight
 
+/-- Decisional capacity for an appeal under s. 839 of the Criminal Code.
+The two Nunavut capacities take priority over the ordinary routes. The ordinary
+cases are established only after that priority is resolved. -/
+inductive SummaryLawAppealDecision where
+  | respectingSection822 | appealCourtUnder834 | nunavutJudgeUnder812 | nunavutJudgeUnder829
+  deriving DecidableEq, BEq, Repr, Inhabited
+
+inductive SummaryLawAppealLeave where
+  /-- Leave from the s. 673 court hearing this appeal or one of its judges. -/
+  | receivingCourtOrJudge
+  /-- Leave from the Court of Appeal of Nunavut or one of its judges. -/
+  | nunavutCourtOrJudge
+  deriving DecidableEq, BEq, Repr, Inhabited
+
+/-- Findings about the same appeal, or the same fee and provincial instrument
+in force for the Part XXVII proceeding being assessed. -/
+structure SummaryAppealLawFeesCase where
+  decision : Option SummaryLawAppealDecision := none
+  leave : Option SummaryLawAppealLeave := none
+  groundIsLawAlone : Bool := false
+  issuingCourtDistinctFromCourtOfAppeal : Bool := false
+  appealUnder839 : Bool := false
+  costsOrderConsideredProper : Bool := false
+  courtOfAppealDecided839Appeal : Bool := false
+  institutedAtFederalInstance : Bool := false
+  conductedForFederalGovernment : Bool := false
+  underPartXXVII : Bool := false
+  beforeSummaryCourtOrJustice : Bool := false
+  scheduleListsFee : Bool := false
+  scheduleConditionsMet : Bool := false
+  noApplicableProvincialDisallowance : Bool := false
+  proceedingInOrderingProvince : Bool := false
+  provincialExclusionOrdered : Bool := false
+  deriving Repr, Inhabited
+
+inductive SummaryAppealLawFeesCond where
+  | appealFrom822 | appealFrom834 | appealFromNunavutJudge
+  | adaptedAppealProcedure | costs | enforcement | federalAppealRights
+  | scheduledFee | provincialExclusion | provincialSubstitute
+  deriving DecidableEq, BEq, Repr, Inhabited
+
+def SummaryAppealLawFeesCase.summaryFeeProceeding (c : SummaryAppealLawFeesCase) : Bool :=
+  c.underPartXXVII && c.beforeSummaryCourtOrJustice
+
+def SummaryAppealLawFeesCond.eval (c : SummaryAppealLawFeesCase) :
+    SummaryAppealLawFeesCond → Bool
+  | .appealFrom822 =>
+      c.groundIsLawAlone && c.leave == some .receivingCourtOrJudge && c.decision == some .respectingSection822
+  | .appealFrom834 =>
+      c.groundIsLawAlone && c.leave == some .receivingCourtOrJudge && c.decision == some .appealCourtUnder834 &&
+        c.issuingCourtDistinctFromCourtOfAppeal
+  | .appealFromNunavutJudge =>
+      c.groundIsLawAlone && c.leave == some .nunavutCourtOrJudge &&
+        (c.decision == some .nunavutJudgeUnder812 || c.decision == some .nunavutJudgeUnder829)
+  | .adaptedAppealProcedure => c.appealUnder839
+  | .costs => c.appealUnder839 && c.costsOrderConsideredProper
+  | .enforcement => c.courtOfAppealDecided839Appeal
+  | .federalAppealRights => c.institutedAtFederalInstance && c.conductedForFederalGovernment
+  | .scheduledFee => c.summaryFeeProceeding && c.scheduleListsFee && c.scheduleConditionsMet &&
+      c.noApplicableProvincialDisallowance
+  | .provincialExclusion => c.summaryFeeProceeding && c.proceedingInOrderingProvince
+  | .provincialSubstitute =>
+      c.summaryFeeProceeding && c.proceedingInOrderingProvince && c.provincialExclusionOrdered
+
 structure Rule where
   id : String
   provision : String
@@ -10572,6 +10636,7 @@ structure Rule where
   recognizanceAdministrationCond : Option RecognizanceAdministrationCond := none
   summaryAppealProcedureCond : Option SummaryAppealProcedureCond := none
   summaryAppealTranscriptCond : Option SummaryAppealTranscriptCond := none
+  summaryAppealLawFeesCond : Option SummaryAppealLawFeesCond := none
   summaryAppealInitiationCond : Option SummaryAppealInitiationCond := none
   commissionEvidenceCond : Option CommissionEvidenceCond := none
   ccBhtCond : Option CcBhtCond := none

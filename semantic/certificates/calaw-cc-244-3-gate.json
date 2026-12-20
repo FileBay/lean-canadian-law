@@ -84,7 +84,7 @@
   "freshness_inputs": {
     "source_sha256": "7dac193c285165323102533fecb5698fe28e627b73f063880297d2bcb2309f93",
     "interpretation_sha256": "9a651bc8331c1544f9307f84b63b0701c29b5449b2795bfe95b88514dd074eac",
-    "declaration_fingerprint": "483eddaa6be035fd03e418f9012e635e8c59d8400af6b280c6c8dd7baff51e8f",
+    "declaration_fingerprint": "59f03b995935cb624b1d86669502e68f8886f235a71ce4e063a203554e2d6b01",
     "toolchain": "leanprover/lean4:v4.23.0",
     "binding_sha256": "d2e08d65722d0c4497f799d6a3d3849c98e70c874a020f2d373646416ff0e157"
   },
@@ -154,5 +154,5 @@
     "dependencies": [],
     "expected_scope": "Criminal Code 244(3) (CC-244-3). Typed condition before overrides. Test: (earlierConvictionS244|earlierConvictionS85_1Or2|earlierConvictionS244_2|earlierConvictionListedParaC&firearmUsedInEarlierParaCOffence)&yearsElapsedNonCustodyUnder_10."
   },
-  "envelope_id": "325506262a32cf12eeb28674b3a836c56a8273a03769bafcd578757b30e91417"
+  "envelope_id": "ab8ae47a3fd73943e8ad79633731506fb00635270157262b76d8d5c88bd7d621"
 }

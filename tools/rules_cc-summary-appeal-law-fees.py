@@ -113,6 +113,8 @@ def render(rules, definitions):
             lines.append(f"    {field} := {lean_str(item[field])},")
         conditions = ", ".join(map(lean_str, item["conditions"]))
         lines.append(f"    conditions := [{conditions}],")
+        if gate := item.get("summaryAppealLawFeesCond"):
+            lines.append(f"    summaryAppealLawFeesCond := some .{gate},")
         edges = []
         for override in item["overrides"]:
             encoded = str(override["targetEncoded"]).lower()
@@ -157,6 +159,7 @@ def render(rules, definitions):
             f"(({lean_name(rule_id)}.amounts.find? (fun pair => pair.1 == {lean_str(name)})).getD "
             f'("", Amount.ofInt 0)).2 ⟨{value}, {denominator}⟩ = true := by decide'
         )
+    lines.extend(lift_witnesses())
     lines.extend(["", f"end CaLaw.Rules.{MODULE}", ""])
     LEAN.write_text("\n".join(lines), encoding="utf-8")
 
@@ -237,6 +240,58 @@ DATA = [
          suffix="-REPLACE", conditions=(EXCLUSION, PROCEEDING, "The proceeding is in that province."),
          definitions=(SUMMARY_COURT,)),
 ]
+ORDINARY_LEAVE = "groundIsLawAlone := true, leave := some .receivingCourtOrJudge"
+NUNAVUT_LEAVE = "groundIsLawAlone := true, leave := some .nunavutCourtOrJudge"
+SUMMARY_PROCEEDING = "underPartXXVII := true, beforeSummaryCourtOrJustice := true"
+FEE_SCHEDULE = f"{SUMMARY_PROCEEDING}, scheduleListsFee := true, scheduleConditionsMet := true"
+LOCAL_PROCEEDING = f"{SUMMARY_PROCEEDING}, proceedingInOrderingProvince := true"
+
+LIFTED = {
+    "CC-839-1-a": ("appealFrom822", f"{ORDINARY_LEAVE}, decision := some .respectingSection822",
+                   "leave := some .receivingCourtOrJudge, decision := some .respectingSection822"),
+    "CC-839-1-b": ("appealFrom834", f"{ORDINARY_LEAVE}, decision := some .appealCourtUnder834, issuingCourtDistinctFromCourtOfAppeal := true",
+                   f"{ORDINARY_LEAVE}, decision := some .appealCourtUnder834"),
+    "CC-839-1.1": ("appealFromNunavutJudge", f"{NUNAVUT_LEAVE}, decision := some .nunavutJudgeUnder812",
+                   f"{ORDINARY_LEAVE}, decision := some .nunavutJudgeUnder812"),
+    "CC-839-2": ("adaptedAppealProcedure", "appealUnder839 := true", ""),
+    "CC-839-3": ("costs", "appealUnder839 := true, costsOrderConsideredProper := true", "appealUnder839 := true"),
+    "CC-839-4": ("enforcement", "courtOfAppealDecided839Appeal := true", "appealUnder839 := true"),
+    "CC-839-5": ("federalAppealRights", "institutedAtFederalInstance := true, conductedForFederalGovernment := true",
+                 "conductedForFederalGovernment := true"),
+    "CC-840-1": ("scheduledFee", f"{FEE_SCHEDULE}, noApplicableProvincialDisallowance := true", FEE_SCHEDULE),
+    "CC-840-2-EXCLUDE": ("provincialExclusion", LOCAL_PROCEEDING, SUMMARY_PROCEEDING),
+    "CC-840-2-REPLACE": ("provincialSubstitute", f"{LOCAL_PROCEEDING}, provincialExclusionOrdered := true", LOCAL_PROCEEDING),
+}
+
+def lift_witnesses():
+    lines = ["", "theorem all_conditional_rules_lifted :",
+             "    rules.all (fun r => r.summaryAppealLawFeesCond.isSome == !r.conditions.isEmpty) = true := by decide"]
+    for gate, present, blocked in LIFTED.values():
+        for suffix, facts, expected in (("applies", present, "true"), ("blocked", blocked, "false")):
+            lines.extend([
+                "",
+                f"theorem lift_{gate}_{suffix} :",
+                f"    SummaryAppealLawFeesCond.{gate}.eval",
+                f"      {{ {facts} }} = {expected} := by decide",
+            ])
+    lines.extend([
+        "",
+        "theorem lift_nunavut_829_and_ordinary_priority :",
+        "    SummaryAppealLawFeesCond.appealFromNunavutJudge.eval",
+        f"      {{ {NUNAVUT_LEAVE}, decision := some .nunavutJudgeUnder829 }} = true ∧",
+        "    SummaryAppealLawFeesCond.appealFrom822.eval",
+        f"      {{ {ORDINARY_LEAVE}, decision := some .nunavutJudgeUnder829 }} = false ∧",
+        "    SummaryAppealLawFeesCond.appealFrom834.eval",
+        f"      {{ {ORDINARY_LEAVE}, decision := some .nunavutJudgeUnder812,",
+        "        issuingCourtDistinctFromCourtOfAppeal := true } = false := by decide",
+        "",
+        "theorem lift_substitute_requires_ordering_province :",
+        "    SummaryAppealLawFeesCond.provincialSubstitute.eval",
+        f"      {{ {SUMMARY_PROCEEDING}, provincialExclusionOrdered := true }} = false := by decide",
+    ])
+    return lines
+
+
 COMBINATIONS = (
     ("CC-839-1-a", "839(1.1)", "subjectTo"),
     ("CC-839-1-b", "839(1.1)", "subjectTo"),
@@ -305,6 +360,11 @@ def main():
         if set(entry["defLinks"]) - definitions:
             raise ValueError(f"Unresolved definition link in {provision}")
 
+    if set(LIFTED) != {r["id"] for r in DATA if r["conditions"]}:
+        raise ValueError("Typed applicability coverage does not match the conditional rules")
+    for r in DATA:
+        if gate := LIFTED.get(r["id"]):
+            r["summaryAppealLawFeesCond"] = gate[0]
     render(DATA, definitions)
     RULE_JSON.write_text(json.dumps(DATA, indent=1, ensure_ascii=False) + "\n")
     edges = [edge for entry in DATA for edge in entry["overrides"]]

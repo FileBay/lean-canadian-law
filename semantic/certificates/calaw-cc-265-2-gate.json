@@ -84,7 +84,7 @@
   "freshness_inputs": {
     "source_sha256": "57f1d9a7fec3f87f8bfaab0b979807cad1958baf558e3f6a80a903d2955cac9f",
     "interpretation_sha256": "a2507cd93d18c466c6d556bc12d374e4fc36dbb32ac0a5cb5b520ef472d07b6c",
-    "declaration_fingerprint": "483eddaa6be035fd03e418f9012e635e8c59d8400af6b280c6c8dd7baff51e8f",
+    "declaration_fingerprint": "59f03b995935cb624b1d86669502e68f8886f235a71ce4e063a203554e2d6b01",
     "toolchain": "leanprover/lean4:v4.23.0",
     "binding_sha256": "d3934ac5ce879c93dccefe03bc13190d73b05e7ffeb6a4549de193dd931c9557"
   },
@@ -151,5 +151,5 @@
     "dependencies": [],
     "expected_scope": "Criminal Code 265(2) (CC-265-2). Declared findings for definition before overrides. Test: (ordinaryAssault|sexualAssault|aggravatedAssault)."
   },
-  "envelope_id": "e95a760dbd3cff12ee288fa041ef82c46dfcae9bf4c3dcc2e6080d493e3b505e"
+  "envelope_id": "5fa5b3d3aa1628f458e2f46ec576c1dd571f874e9a3ab225296f51b2509cbf21"
 }
