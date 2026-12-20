@@ -1,5 +1,6 @@
 #!/usr/bin/env python3
 # Drafter: Grok Bot (@chorlacher)
+# Independent bilingual reading recorded in verifications/cc-trafficking-stolen-property/.
 """Criminal Code Part IX, ss. 355.1-355.5, 357 and 358
 (cc-trafficking-stolen-property). Claim #1825, parent #976
 (statement hash stmt-6f9f8b01). Supplemental Part IX split approved on #976.
@@ -223,7 +224,7 @@ DATA = [
         "the Act",
         "For the purposes of sections 342 and 354 and paragraph 356(1)(b), the offence of having in possession is complete when a person has, alone or jointly with another person, possession of or control over anything mentioned in those sections or when the person aids in concealing or disposing of it, as the case may be.",
         [
-            "The proceeding concerns an offence of having in possession under section 342, section 354 or paragraph 356(1)(b).",
+            "For the purposes of sections 342 and 354 and paragraph 356(1)(b).",
             "The person either has, alone or jointly with another person, possession of or control over anything mentioned in those sections, or aids in concealing or disposing of it, as the case may be.",
         ],
         "For the purposes of sections 342 and 354 and paragraph 356(1)(b), the offence of having in possession is complete when a person has, alone or jointly with another person, possession of or control over anything mentioned in those sections or when he aids in concealing or disposing of it, as the case may be.",
