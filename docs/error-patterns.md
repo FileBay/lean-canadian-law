@@ -968,7 +968,23 @@ subparagraph or clause of a summarized provision against both English and
 French XML for branch-specific "but only where" / "mais seulement dans le
 cas où" provisos and preserve their exact subparagraph scope.
 
-### 51. Anaphoric shorthand flips a statutory connective across parallel limbs
+### 51. A formula amount conflated with the tax deduction that uses it
+
+A rule describes a statutory formula input as the amount of tax deducted,
+instead of preserving the statute's condition that a deduction was made and
+the distinct amount determined by the formula in respect of that deduction.
+This can substitute a rate-adjusted tax amount for the underlying income or
+other base. Instance: Income Tax Act s. 123.4(1)(a)(ii) (`ITA-123.4-1A`,
+Finding #492, fixed in PR #496): the pre-fix statement said "any amount
+deducted under subsection 125.1(2) as determined by the formula", conflating
+the deduction (general rate reduction percentage × (A − B)) with the amount
+determined by the formula (A − B). Check: no complete mechanical form. For
+each statutory rule that refers to an amount determined by a formula in
+respect of a deduction, compare the condition and formula result separately
+against both official English and French texts; verify that a tax deduction
+is not substituted for its underlying formula amount.
+
+### 52. Anaphoric shorthand flips a statutory connective across parallel limbs
 
 A rule's `statement` replaces a later paragraph's spelled-out limbs
 with an anaphoric shorthand (`"believe so"`, `"otherwise"`, `"the
