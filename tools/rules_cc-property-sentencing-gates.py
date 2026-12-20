@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 # Drafter: OpenAI Codex GPT-6
-# Independent bilingual review pending.
+# Independent bilingual reviews recorded in verifications/cc-property-sentencing-gates/.
 """Criminal Code ss. 334.1, 346.1 and 348.1. Claim #1817, parent #976
 (statement hash stmt-6f9f8b01). Supplemental partition approved on #976.
 
