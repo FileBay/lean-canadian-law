@@ -417,28 +417,33 @@ theorem lift_varyCondition_blocked :
 
 theorem lift_recognizance_duration_ceiling :
     ForcedMarriageBondCase.recognizanceMaximumMonths { partiesAppearedForHearing := true, hearingJudgeSatisfiedOfReasonableGrounds := true } = some 12 ∧
-    ForcedMarriageBondCase.recognizanceMaximumMonths { partiesAppearedForHearing := true, hearingJudgeSatisfiedOfReasonableGrounds := true,
-      priorConvictionFound := some .marriageUnderSixteen } = some 24 ∧
+    ForcedMarriageBondCase.recognizanceMaximumMonths
+      { partiesAppearedForHearing := true, hearingJudgeSatisfiedOfReasonableGrounds := true,
+        priorConvictionFound := some .marriageUnderSixteen } = some 24 ∧
     ForcedMarriageBondCase.recognizanceMaximumMonths
       { priorConvictionFound := some .forcedMarriage } = none := by decide
 
 theorem lift_committal_duration_ceiling :
     ForcedMarriageBondCase.committalMaximumMonths { recognizanceOrdered := true, recognizanceEntry := some .refusedToEnter, youngPersonSanctionsRouteDoesNotGovern := true } = some 12 ∧
     ForcedMarriageBondCase.committalMaximumMonths { recognizanceOrdered := true, recognizanceEntry := some .refusedToEnter } = none ∧
-    ForcedMarriageBondCase.committalMaximumMonths { recognizanceOrdered := true,
-      recognizanceEntry := some .entered, youngPersonSanctionsRouteDoesNotGovern := true } = none := by decide
+    ForcedMarriageBondCase.committalMaximumMonths
+      { recognizanceOrdered := true,
+        recognizanceEntry := some .entered, youngPersonSanctionsRouteDoesNotGovern := true } = none := by decide
 
 theorem lift_alternative_committal_and_variation :
-    ForcedMarriageBondCond.committal.eval { recognizanceOrdered := true,
-      recognizanceEntry := some .failedToEnter, youngPersonSanctionsRouteDoesNotGovern := true } = true ∧
+    ForcedMarriageBondCond.committal.eval
+      { recognizanceOrdered := true,
+        recognizanceEntry := some .failedToEnter, youngPersonSanctionsRouteDoesNotGovern := true } = true ∧
     ForcedMarriageBondCond.varyCondition.eval
       { applicationToVaryFixedCondition := true, variationApplicant := some .defendant } = true := by decide
 
 theorem lift_common_travel_document_scope :
-    ForcedMarriageBondCase.travelDocumentInCommonScope { settingRecognizanceConditions := true, proposedConditionReasonable := true, desirableForGoodConduct := true,
-      travelDocumentInPossessionOrControl := true,
-      travelDocumentNamesDefendantOrPersonSpecifiedInRecognizance := true } = true ∧
-    ForcedMarriageBondCase.travelDocumentInCommonScope { settingRecognizanceConditions := true, proposedConditionReasonable := true, desirableForGoodConduct := true,
-      travelDocumentInPossessionOrControl := true } = false := by decide
+    ForcedMarriageBondCase.travelDocumentInCommonScope
+      { settingRecognizanceConditions := true, proposedConditionReasonable := true, desirableForGoodConduct := true,
+        travelDocumentInPossessionOrControl := true,
+        travelDocumentNamesDefendantOrPersonSpecifiedInRecognizance := true } = true ∧
+    ForcedMarriageBondCase.travelDocumentInCommonScope
+      { settingRecognizanceConditions := true, proposedConditionReasonable := true, desirableForGoodConduct := true,
+        travelDocumentInPossessionOrControl := true } = false := by decide
 
 end CaLaw.Rules.CcSummaryPeaceBondForcedMarriage
