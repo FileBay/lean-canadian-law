@@ -84,7 +84,7 @@
   "freshness_inputs": {
     "source_sha256": "91567c776b4a539956544b6b3a2d6c1a252724bc3c940f5ff1a0aa1f8514f17b",
     "interpretation_sha256": "f429be76a75b940ee6b89740f6290f2fe82c07608c555e2e2d07e71097fc8a50",
-    "declaration_fingerprint": "9f9805763778da1678b1f5268738146a4bc1078f239bef2b5ddada2e98d02b7e",
+    "declaration_fingerprint": "41ae42ebdfb119a730e7fd27a67abe549e606c57c5e9eb7dca5e938732fc3f0f",
     "toolchain": "leanprover/lean4:v4.23.0",
     "binding_sha256": "616533e59479d249f255230384b1d77cd87cd14a4733727aaebfc8ab1ed7a9f8"
   },
@@ -149,5 +149,5 @@
     "dependencies": [],
     "expected_scope": "Criminal Code 672.4(2) (CC-672.4-2). Declared findings for saving before overrides. Test: p1&p2&p3."
   },
-  "envelope_id": "6cf00dc86e1a0eafc5aea568efc44bdc81b2c5706adb29971ba1d5ff0d7f283e"
+  "envelope_id": "653a19f681c62aa97705ce2e6b63b89798e76835a997bcdf2b1f31ea407d38ff"
 }
