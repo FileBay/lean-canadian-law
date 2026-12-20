@@ -144,6 +144,7 @@ import CaLaw.Rules.ForgeryDocuments
 import CaLaw.Rules.CcFraudSentencingOrders
 import CaLaw.Rules.CcIdentityPersonation
 import CaLaw.Rules.CcTrademarksWreck
+import CaLaw.Rules.CcContractIntimidation
 import CaLaw.Rules.HateConversionTherapy
 import CaLaw.Rules.CcMischiefGeneral
 import CaLaw.Rules.CcPartXiProtectedPremisesRecording
