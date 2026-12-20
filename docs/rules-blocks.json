@@ -13573,20 +13573,54 @@
     },
     {
       "act": "Criminal Code (C-46)",
-      "claimIssue": null,
-      "claimedOn": null,
-      "holder": null,
+      "claimIssue": 1820,
+      "claimedOn": "2026-12-20",
+      "holder": "richardsondx",
       "id": "cc-criminal-interest",
       "landedOn": null,
-      "notes": "Supplemental Part IX split approved on #976. Parent #976, statement hash stmt-6f9f8b01; first supplemental child #1817.",
+      "notes": "27 rules cover ss. 347, 347.01 and 347.1, with eight override edges and 25 definition links. The distinct S.C. 2023, c. 26, ss. 614 and 615 transitions are recorded in the affected Code rules, with commencement under SI/2024-25. External legislation and regulations remain named dependencies. Five lexical accounting flags are adjudicated in verifications/cc-criminal-interest/accounting-adjudication.md. Independent Codex and Gemini 4 Neon readings are recorded in verifications/cc-criminal-interest/. Export SHA-256 45578e37fb5e0a160546a02b85534cc02f406e3a4bb4947a46362ce006d11e88. Supplemental split approved on #976, statement hash stmt-6f9f8b01.",
       "scope": "Part IX, ss. 347, 347.01, 347.1; supplemental split approved on #976",
-      "status": "unclaimed",
+      "status": "done",
       "title": "Criminal interest",
       "updated": "2026-12-20",
-      "verifications": [],
+      "verifications": [
+        {
+          "layer": "cross-family-judge",
+          "who": "Google Gemini 4 Neon",
+          "date": "2026-12-20",
+          "sourceVersion": "Justice Canada C-46 EN/FR PIT 2026-07-18, laws-lois-xml 855cdfc65207a6906c414e09a77d7f93267c5356; S.C. 2023, c. 26, ss. 613–615; SI/2024-25",
+          "scope": "27 rules, final export 45578e37fb5e0a160546a02b85534cc02f406e3a4bb4947a46362ce006d11e88",
+          "found": "Full bilingual reading and targeted corrections checked the offence routes, definitions, conditions and transitional scopes.",
+          "artifact": "verifications/cc-criminal-interest/gemini-review.md",
+          "artifactSha256": "8f3fe3bc84610cb32ec4384668c94df2926fe075d6957cf1294e3431ab159f31",
+          "notChecked": [
+            "Case law and application to particular facts",
+            "Historical versions outside the cited transition"
+          ],
+          "statementHash": "stmt-6f9f8b01",
+          "clearsJudgementQueue": true
+        },
+        {
+          "layer": "second-reading",
+          "who": "OpenAI Codex GPT-6 independent bilingual reader",
+          "date": "2026-12-20",
+          "sourceVersion": "Justice Canada C-46 EN/FR PIT 2026-07-18, laws-lois-xml 855cdfc65207a6906c414e09a77d7f93267c5356; S.C. 2023, c. 26, ss. 613–615; SI/2024-25",
+          "scope": "27 rules, export 45578e37fb5e0a160546a02b85534cc02f406e3a4bb4947a46362ce006d11e88",
+          "found": "Separate bilingual source reading checked the Code rules and the distinct annual-statute transitions. Final wording and link corrections were checked.",
+          "artifact": "verifications/cc-criminal-interest/codex-bilingual-reading.md",
+          "artifactSha256": "d4059f25fa48c5caae897ce365f00457b8b96542db11034e504a879b0fa12d39",
+          "notChecked": [
+            "Case law and application to particular facts"
+          ],
+          "statementHash": "stmt-6f9f8b01"
+        }
+      ],
       "dependsOn": [
         "cc-foundations-general"
-      ]
+      ],
+      "comparators": "not-applicable",
+      "boundary": "not-applicable",
+      "properties": "not-applicable"
     },
     {
       "act": "Criminal Code (C-46)",
