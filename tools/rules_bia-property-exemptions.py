@@ -20,6 +20,11 @@ checks and rendering as tools/rules_bia-property-exemptions.py. It renders
 CaLaw/Rules/BiaPropertyExemptions.lean and writes
 results/bia-property-exemptions-rules.json.
 
+Lift slice (claim #977, machinery issue #885): the 27 rules of
+ss. 67, 95 and 96 also carry typed InsolvencyCond values, held in
+CONDS below and rendered beside the prose conditions, with
+kernel-checked cases. The other 211 rules stay prose.
+
 Run: python3 tools/rules_bia-property-exemptions.py
 Then: lake build CaLaw (the slice is imported by CaLaw.lean)
 """
@@ -166,25 +171,41 @@ DATA += [
       "bankruptcy or that may be acquired by or devolve on the bankrupt "
       "before their discharge",
       [E("exception", "67(1)(c)(i)", "except the portion that",
-         "The portions in (c)(i) and (c)(ii) are taken out of the property "
-         "the paragraph brings in."),
+         "Only the qualifying portions of the Income Tax Act refund in (c) "
+         "that meet (c)(i) or (c)(ii) are excluded from the refund included "
+         "by the paragraph."),
        E("exception", "67(1)(c)(ii)", "except the portion that")]),
     R("BIA-67-1-c-i", "67(1)(c)(i)", "67", "exemption", "the Act",
-      "The portion of the property in paragraph (c) that is not subject to "
-      "the operation of the Act is not part of the divisible property.",
-      ["The portion is not subject to the operation of this Act"],
+      "Excludes from the bankrupt's Income Tax Act refund included under "
+      "paragraph (c) (for the calendar year, or fiscal year if different, "
+      "in which the bankrupt became a bankrupt) the portion of that refund "
+      "that is not subject to the operation of the Act (following the "
+      "unambiguous French 'la partie de ces remboursements'). The Income "
+      "Tax Act is not encoded.",
+      ["Property is a refund owing to the bankrupt under the Income Tax "
+       "Act in respect of the calendar year (or fiscal year if different) "
+       "in which the bankrupt became a bankrupt",
+       "That portion of the refund is not subject to the operation of "
+       "this Act"],
       "is not subject to the operation of this Act, or"),
     R("BIA-67-1-c-ii", "67(1)(c)(ii)", "67", "exemption", "the Act",
-      "Where the bankrupt is the judgment debtor named in a garnishee "
-      "summons served on Her Majesty under the Family Orders and Agreements "
-      "Enforcement Assistance Act, the garnishable money payable to the "
-      "bankrupt and to be paid under the summons is not part of the "
-      "divisible property. That Act is not encoded.",
-      ["The bankrupt is the judgment debtor named in a garnishee summons "
+      "Excludes from the bankrupt's Income Tax Act refund included under "
+      "paragraph (c) (for the calendar year, or fiscal year if different, "
+      "in which the bankrupt became a bankrupt) the portion of that refund "
+      "that, where the bankrupt is the judgment debtor named in a "
+      "garnishee summons served on Her Majesty under the Family Orders "
+      "and Agreements Enforcement Assistance Act, is garnishable money "
+      "payable to the bankrupt and to be paid under the summons "
+      "(following the unambiguous French 'la partie de ces "
+      "remboursements'). Both external Acts are not encoded.",
+      ["Property is a refund owing to the bankrupt under the Income Tax "
+       "Act in respect of the calendar year (or fiscal year if different) "
+       "in which the bankrupt became a bankrupt",
+       "The bankrupt is the judgment debtor named in a garnishee summons "
        "served on Her Majesty under the Family Orders and Agreements "
        "Enforcement Assistance Act",
-       "The money is garnishable, payable to the bankrupt, and to be paid "
-       "under the garnishee summons"],
+       "That portion of the refund is garnishable money payable to the "
+       "bankrupt and to be paid under the garnishee summons"],
       "is garnishable money that is payable to the bankrupt and is to be "
       "paid under the garnishee summons"),
     R("BIA-67-1-d", "67(1)(d)", "67", "definition", "the Act",
@@ -500,12 +521,29 @@ DATA += [
       "has any force or effect until the trustee has been discharged or the "
       "insolvent person becomes bankrupt;"),
     R("BIA-69.1-1-c", "69.1(1)(c)", "69.1", "prohibition", "Her Majesty in right of Canada",
-      "Her Majesty in right of Canada may not exercise her rights under ITA "
-      "224(1.2) or a referring CPP or EI Act provision against an insolvent "
-      "person who is a tax debtor under it, until the trustee is "
-      "discharged, six months have elapsed after court approval of the "
-      "proposal, or the insolvent person becomes bankrupt." + CROWN,
-      ["The insolvent person is a tax debtor under the provision",
+      "Subject to BIA 69.1(2) to (6) and sections 69.4, 69.5 and 69.6, "
+      "on the filing of a proposal under BIA 62(1) in respect of an "
+      "insolvent person, Her Majesty in right of Canada may not exercise "
+      "her rights under ITA "
+      "224(1.2) or any CPP or EI Act provision that refers to ITA 224(1.2) "
+      "and provides for the collection of a contribution (as defined in the "
+      "CPP), an employee's premium or employer's premium (as defined in the "
+      "EI Act), or a premium under Part VII.1 of the EI Act, and of any "
+      "related interest, penalties or other amounts, in respect of an "
+      "insolvent person who is a tax debtor under that subsection or "
+      "provision, until the trustee is discharged, six months have elapsed "
+      "after court approval of the proposal, or the insolvent person becomes "
+      "bankrupt." + CROWN,
+      ["A proposal under BIA 62(1) has been filed in respect of an "
+       "insolvent person; the stay is subject to BIA 69.1(2) to (6) and "
+       "sections 69.4, 69.5 and 69.6",
+       "The rights exercised are under ITA 224(1.2), or under a CPP or EI "
+       "Act provision referring to ITA 224(1.2) that provides for "
+       "collecting a CPP contribution, an EI employee's or employer's "
+       "premium, or an EI Part VII.1 premium, and any related interest, "
+       "penalties or other amounts",
+       "The insolvent person is a tax debtor under that subsection or "
+       "provision (rights exercised in respect of the insolvent person)",
        "Ends at the earliest of: trustee discharged; six months after court "
        "approval of the proposal; bankruptcy"],
       "six months have elapsed following court approval of the proposal, "
@@ -1452,19 +1490,22 @@ DATA += [
 # ---------------- s. 81.1: unpaid supplier's right to repossess ----------------
 DATA += [
     R("BIA-81.1-1", "81.1(1)", "81.1", "permission", "supplier",
-      "An unpaid supplier who sold and delivered goods for use in the "
-      "purchaser's business may have access to and repossess them at its "
-      "own expense, and the purchaser, trustee or receiver must release "
+      "An unpaid supplier who sold goods for use in relation to the "
+      "purchaser's business and delivered them to the purchaser or to the "
+      "purchaser's agent or mandatary may have access to and repossess them "
+      "at its own expense, and the purchaser, trustee or receiver, or the "
+      "purchaser's agent or mandatary, as the case may be, must release "
       "them, if (a) a written demand in the prescribed form is presented "
       "within 15 days after the purchaser became bankrupt or subject to a "
       "receivership, (b) the goods were delivered within 30 days before "
       "that day, (c) when the demand is presented the goods are in the "
       "possession of the purchaser, trustee or receiver, identifiable, in "
-      "the same state, not resold and not under an agreement for sale at "
-      "arm's length, and (d) the balance owing is not paid forthwith after "
-      "the demand." + PRESC,
-      ["Goods sold and delivered for use in the purchaser's business and "
-       "not fully paid for",
+      "the same state, not resold at arm's length and not under an agreement "
+      "for sale at arm's length, and (d) the balance owing is not paid "
+      "forthwith after the demand." + PRESC,
+      ["Goods sold for use in relation to the purchaser's business, "
+       "delivered to the purchaser or to the purchaser's agent or mandatary, "
+       "and not fully paid for",
        "(a) Written demand in the prescribed form within 15 days after the "
        "purchaser became bankrupt or subject to a receivership",
        "(b) Goods delivered within 30 days before that day",
@@ -2614,13 +2655,19 @@ DATA += [
       "action in the names of the trustee and of the bankrupt’s partner"),
     R("BIA-85-3", "85(3)", "85", "duty", "trustee",
       "Notice of the application under 85(2) must be given to the "
-      "bankrupt's partner, who may show cause; the court may direct that the "
-      "partner receive a proper share of the proceeds, and a partner who "
-      "claims no benefit is to be indemnified against costs as the court "
-      "directs.",
-      ["An application under 85(2) is made"],
-      "shall be given to the bankrupt’s partner, who may show cause against "
-      "it"),
+      "bankrupt's partner, who may show cause; on the partner's "
+      "application the court may, if it thinks fit, direct that the "
+      "partner receive a proper share of the proceeds of the action, and a "
+      "partner who claims no benefit is to be indemnified against costs in "
+      "respect of the action as the court directs.",
+      ["An application under 85(2) is made",
+       "For a proceeds order: the bankrupt's partner applies"],
+      "Notice of the application for authority to commence an action under "
+      "subsection (2) shall be given to the bankrupt’s partner, who may show "
+      "cause against it, and on his application the court may, if it thinks "
+      "fit, direct that he shall receive his proper share of the proceeds of "
+      "the action, and, if he does not claim any benefit therefrom, he shall "
+      "be indemnified against costs in respect thereof as the court directs."),
 ]
 
 
@@ -2674,13 +2721,52 @@ DATA += [
        E("subjectTo", "87(2)(b)", "to the extent provided in subsection "
          "87(2)")]),
     R("BIA-86-3", "86(3)", "86", "saving", "the Act",
-      "86(1) does not affect (a) ITA 224(1.2) and (1.3), (b) CPP and EI Act "
-      "provisions referring to ITA 224(1.2), or (c) similar provincial "
-      "provisions for withheld income-tax-like sums or CPP-like "
-      "contributions, which are deemed to have the same effect against any "
-      "creditor, however secured, as ITA 224(1.2) or CPP 23(2). A saving." +
-      CROWN,
-      ["The provision is one listed in paragraphs (a) to (c)"],
+      "Subsection 86(1) does not affect the operation of (a) ITA 224(1.2) "
+      "and (1.3), (b) any CPP or EI Act provision that refers to ITA "
+      "224(1.2) and provides for the collection of a contribution (as "
+      "defined in the CPP), an employee's premium or employer's premium "
+      "(as defined in the EI Act), or a premium under Part VII.1 of the EI "
+      "Act, and of any related interest, penalties or other amounts, or "
+      "(c) any provision of provincial legislation that has a similar "
+      "purpose to ITA 224(1.2) or refers to it, to the extent that it "
+      "provides for the collection of a sum, and of any related interest, "
+      "penalties or other amounts, where the sum either (i) has been "
+      "withheld "
+      "or deducted by a person from a payment to another person in respect "
+      "of a tax similar in nature to the income tax imposed on individuals "
+      "under the Income Tax Act, or (ii) is of the same nature as a CPP "
+      "contribution where the province provides a comprehensive pension "
+      "plan as defined in CPP 3(1) and the provincial legislation "
+      "establishes a provincial pension plan as defined in CPP 3(1); and "
+      "for the purpose of paragraph (c), despite any Act of Canada or of a "
+      "province or any other law, the provincial provision is deemed to "
+      "have the same effect and scope against any creditor, however "
+      "secured, as ITA 224(1.2) in respect of a subparagraph (c)(i) sum, "
+      "or as CPP 23(2) in respect of a subparagraph (c)(ii) sum, and in "
+      "respect of any related interest, penalties or other amounts. ITA "
+      "224(1.2) and (1.3), the CPP (including ss. 3(1) and 23(2)) and EI "
+      "Act provisions, the referenced provincial legislation, and external "
+      "laws overridden by the deeming are outside the Act and not encoded.",
+      ["The provision falls within: (a) ITA 224(1.2) or (1.3); (b) a CPP "
+       "or EI Act provision referring to ITA 224(1.2) that provides for "
+       "collecting a CPP contribution, an EI employee's or employer's "
+       "premium, or an EI Part VII.1 premium, and any related interest, "
+       "penalties or other amounts; or (c) a qualifying provincial "
+       "provision",
+       "Under paragraph (c), the provincial provision has a similar "
+       "purpose to ITA 224(1.2) or refers to it",
+       "Under paragraph (c), applies only to the extent that the "
+       "provincial provision provides for the collection of a sum, and of "
+       "any related interest, penalties or other amounts",
+       "Under paragraph (c), the sum either (i) has been withheld or deducted "
+       "by a person from a payment to another person and is in respect of "
+       "a tax similar in nature to the income tax imposed on individuals "
+       "under the Income Tax Act, or (ii) is of the same nature as a "
+       "contribution under the Canada Pension Plan if the province is a "
+       "province providing a comprehensive pension plan as defined in "
+       "subsection 3(1) of the Canada Pension Plan and the provincial "
+       "legislation establishes a provincial pension plan as defined in "
+       "that subsection"],
       "does not affect the operation of",
       [E("exception", "ITA 224(1.2) and (1.3), and the CPP, EI Act and "
          "provincial provisions in 86(3)(b) and (c)",
@@ -2688,12 +2774,19 @@ DATA += [
          "A saving: preserves the source-deduction garnishment provisions "
          "from the effect of 86(1)."),
        E("deeming", "the provincial provision for (c)(i) sums, as ITA "
-         "224(1.2)", "deemed to have the same effect and scope against any "
-         "creditor, however secured, as subsection 224(1.2) of the Income "
-         "Tax Act", ""),
+         "224(1.2)", "deemed to have the same effect and scope against any creditor, "
+         "however secured, as subsection 224(1.2) of the Income Tax Act "
+         "in respect of a sum referred to in subparagraph (c)(i), or as "
+         "subsection 23(2) of the Canada Pension Plan in respect of a sum "
+         "referred to in subparagraph (c)(ii), and in respect of any "
+         "related interest, penalties or other amounts", ""),
        E("deeming", "the provincial provision for (c)(ii) sums, as CPP "
-         "23(2)", "or as subsection 23(2) of the Canada Pension Plan in "
-         "respect of a sum referred to in subparagraph (c)(ii)", ""),
+         "23(2)", "deemed to have the same effect and scope against any creditor, "
+         "however secured, as subsection 224(1.2) of the Income Tax Act "
+         "in respect of a sum referred to in subparagraph (c)(i), or as "
+         "subsection 23(2) of the Canada Pension Plan in respect of a sum "
+         "referred to in subparagraph (c)(ii), and in respect of any "
+         "related interest, penalties or other amounts", ""),
        E("notwithstanding", "any Act of Canada or of a province or any "
          "other law", "despite any Act of Canada or of a province or any "
          "other law")]),
@@ -3121,33 +3214,96 @@ DATA += [
       "transaction",
       amounts=[("years before the initial bankruptcy event", 1, 1)]),
     R("BIA-101-2", "101(2)", "101", "power", "court",
-      "The court may give judgment to the trustee against the directors, "
-      "jointly and severally (solidarily), for the unrepaid dividend or "
-      "redemption or purchase price with interest, if it finds (a) the "
-      "transaction occurred when the corporation was insolvent or rendered "
-      "it insolvent, and (b) the directors had no reasonable grounds to "
-      "believe otherwise. The judgment amount is an input (the unrepaid "
-      "amount), not a computation.",
-      ["(a) Insolvent at the time, or rendered insolvent",
-       "(b) No reasonable grounds for the directors to believe the "
-       "corporation was not, or would not be rendered, insolvent"],
+      "If a transaction referred to in subsection 101(1) has occurred "
+      "(bankrupt corporation paying a non-stock dividend or redeeming or "
+      "purchasing shares for cancellation during the period beginning on the "
+      "day that is one year before the date of the initial bankruptcy event and ending "
+      "on the date of the bankruptcy, both dates included), the court may "
+      "give judgment to "
+      "the trustee against the directors, jointly and severally "
+      "(solidarily), for the unrepaid dividend or redemption or purchase "
+      "price with interest, if it finds (a) the transaction occurred when "
+      "the corporation was insolvent or rendered it insolvent, and (b) the "
+      "directors did not have reasonable grounds to believe that the "
+      "transaction was occurring at a time when the corporation was not "
+      "insolvent or the transaction would not render it insolvent. "
+      "The judgment amount is an input (the unrepaid amount), not a computation. "
+      "The English and French versions of subsection 101(1) describe different "
+      "start dates for this period: one year before the date of the initial "
+      "bankruptcy event in English, and the first day of the year preceding "
+      "the opening of bankruptcy in French. The English subsection 101(2) "
+      "expressly requires a transaction referred to in subsection (1); the "
+      "French subsection does not state that opening condition.",
+      ["A corporation that is bankrupt paid a non-stock dividend, or "
+       "redeemed or purchased shares for cancellation, during the period "
+       "beginning on the day that is one year before the date of the initial "
+       "bankruptcy event and ending on the date of the bankruptcy, both "
+       "dates included",
+       "Bilingual timing divergence in subsection 101(1): English begins "
+       "one year before the date of the initial bankruptcy event; French "
+       "begins on the first day of the year preceding the opening of "
+       "bankruptcy. The English subsection 101(2) requires a transaction "
+       "referred to in subsection (1); the French subsection does not state "
+       "that opening condition",
+       "(a) Insolvent at the time, or rendered insolvent",
+       "(b) The directors did not have reasonable grounds to believe that the "
+       "transaction was occurring at a time when the corporation was not "
+       "insolvent or the transaction would not render it insolvent"],
       "the court may give judgment to the trustee against the directors of "
       "the corporation, jointly and severally, or solidarily, in the amount "
       "of the dividend or redemption or purchase price",
       []),
     R("BIA-101-2.01", "101(2.01)", "101", "power", "court",
-      "For compensation payments, the court may give judgment against the "
-      "directors, jointly and severally, for the unrepaid termination, "
-      "severance, incentive or other benefits with interest, if it finds "
-      "(a) the payment occurred when insolvent or rendered the corporation "
-      "insolvent, was conspicuously over the fair market value of what the "
-      "corporation received, and was outside the ordinary course of "
-      "business, and (b) the directors had no reasonable grounds to believe "
-      "otherwise on each point.",
-      ["(a) Insolvent or rendered insolvent, conspicuously over fair market "
-       "value, and outside the ordinary course of business (all)",
-       "(b) No reasonable grounds for the directors to believe the "
-       "contrary"],
+      "If a transaction referred to in subsection 101(1) has occurred "
+      "(bankrupt corporation paying termination, severance, incentive or "
+      "other benefits to a director, an officer, or any person who manages or "
+      "supervises the management of the business and affairs of the "
+      "corporation, during the period beginning on the day that is one year "
+      "before the date of the initial bankruptcy event and ending on the date of the "
+      "bankruptcy, both dates included), the court "
+      "may give judgment to the trustee against the directors, jointly and "
+      "severally (solidarily), for the unrepaid termination, severance, "
+      "incentive or other benefits with interest, if it finds (a) the "
+      "payment occurred when insolvent or rendered the corporation "
+      "insolvent, was conspicuously over the fair market value of the consideration "
+      "received by the corporation, and was made outside the ordinary course of "
+      "business, and (b) the directors did not have reasonable grounds to "
+      "believe that the payment (i) occurred at a time when the corporation "
+      "was not insolvent or would not render the corporation insolvent, "
+      "(ii) was not conspicuously over the fair market value of the "
+      "consideration received by the corporation, and (iii) was made in the "
+      "ordinary course of business. The English and French "
+      "versions of subsection 101(1) describe different start dates for this "
+      "period: one year before the date of the initial bankruptcy event in "
+      "English, and the first day of the year preceding the opening of "
+      "bankruptcy in French. The English subsection 101(2.01) expressly "
+      "requires a transaction referred to in subsection (1); the French "
+      "subsection does not state that opening condition. The French uses "
+      "“manifestement supérieur à la juste valeur marchande” for English "
+      "“conspicuously over the fair market value” in the overvaluation test.",
+      ["A corporation that is bankrupt paid termination pay, severance pay, "
+       "incentive benefits or other benefits to a director, an officer, or "
+       "any person who manages or supervises the management of the business "
+       "and affairs of the corporation, during the period beginning on the "
+       "day that is one year before the date of the initial bankruptcy event "
+       "and ending on the date of the bankruptcy, both dates included",
+       "Bilingual timing divergence in subsection 101(1): English begins "
+       "one year before the date of the initial bankruptcy event; French "
+       "begins on the first day of the year preceding the opening of "
+       "bankruptcy. English subsection 101(2.01) requires a transaction "
+       "referred to in subsection (1); the French subsection does not state "
+       "that opening condition. French uses “manifestement supérieur à la "
+       "juste valeur marchande” for English “conspicuously over the fair "
+       "market value” in the overvaluation test",
+       "(a) Insolvent or rendered insolvent, conspicuously over the fair market "
+       "value of the consideration received by the corporation, and made "
+       "outside the ordinary course of business (all)",
+       "(b) The directors did not have reasonable grounds to believe that the "
+       "payment (i) occurred at a time when the corporation was not insolvent "
+       "or would not render the corporation insolvent, (ii) was not "
+       "conspicuously over the fair market value of the consideration received "
+       "by the corporation, and (iii) was made in the ordinary course of "
+       "business"],
       "in the amount of the termination pay, severance pay or incentive "
       "benefits or other benefits, with interest on the amount, that has "
       "not been paid to the corporation"),
@@ -3208,8 +3364,11 @@ DATA += [
          "A saving.")]),
     R("BIA-101-5", "101(5)", "101", "definition", "the Act",
       "For 101(2), the directors bear the onus of proving (a) the "
-      "corporation was not insolvent and not rendered insolvent, or (b) "
-      "they had reasonable grounds to believe so.",
+      "corporation was not insolvent at the time the transaction "
+      "occurred and the transaction did not render it insolvent, or (b) "
+      "they had reasonable grounds to believe that the transaction was "
+      "occurring when the corporation was not insolvent or that it would "
+      "not render the corporation insolvent.",
       ["The proceeding is under 101(2)"],
       "lies on the directors."),
     R("BIA-101-5.1", "101(5.1)", "101", "definition", "the Act",
@@ -3464,6 +3623,809 @@ INTERACTIONS = [
 ]
 
 
+
+# Property lift (claim #977, machinery issue #885). Each value is an
+# InsolvencyCond over the vocabulary from the surplus-income,
+# discharge and consumer-proposal slices, extended only by new
+# fields and constructors. Prose on these rules stays in
+# `conditions`. Every other rule in the block stays prose and is
+# remaining debt: the stay, vesting, security, dividend and
+# reviewable-transaction rules in ss. 68.1 to 101.1.
+# Drafter: Steward, Muse Spark (Meta family)
+# Reader: Anthropic Claude, Muse Spark (separate run, same-family
+# second reading of the lifted fields, Dec 13, 2026: 27 of 27 sustained)
+def _and(*parts):
+    out = parts[-1]
+    for p in reversed(parts[:-1]):
+        out = {"and": [p, out]}
+    return out
+
+
+def _or(*parts):
+    out = parts[-1]
+    for p in reversed(parts[:-1]):
+        out = {"or": [p, out]}
+    return out
+
+
+def fact(name):
+    return {"fact": name}
+
+
+def neg(name):
+    return {"not": fact(name)}
+
+
+def within_months(n):
+    return {"transferWithinMonthsBeforeInitialEvent": n}
+
+
+def more_than_months(n):
+    return {"transferMoreThanMonthsBeforeInitialEvent": n}
+
+
+def contribution_within(n):
+    return {"contributionWithinMonthsBeforeDateOfBankruptcy": n}
+
+
+SITUS_IS_RESIDENCE = {"propertySituatedInDebtorsResidenceProvince": True}
+UNDERVALUE_GAP = {"considerationLessThanFairMarketValue": True}
+
+# Bool facts this slice names. Counts and the two zero-argument
+# leaves are constructors, not facts.
+FACTS = {
+    "personIsBankrupt",
+    "propertyHeldInTrustForAnotherPerson",
+    "propertyExemptUnderApplicableProvincialLaw",
+    "paymentIsGstCreditPayment",
+    "paymentMadeToBankruptInPrescribedCircumstances",
+    "paymentNotPropertyUnder67_1_a_or_b",
+    "paymentIsPrescribedEssentialNeedsPayment",
+    "propertyInRegisteredOrPrescribedPlan",
+    "propertyOfBankruptAtBankruptcyOrAcquiredBeforeDischarge",
+    "includesIncomeTaxRefundForYearOfBankruptcy",
+    "portionNotSubjectToOperationOfAct",
+    "bankruptIsJudgmentDebtorNamedInFoaeaGarnisheeSummons",
+    "moneyGarnishablePayableToBankruptUnderSummons",
+    "powerExercisableByBankruptForOwnBenefitOverProperty",
+    "statutoryProvisionDeemsPropertyHeldInTrustForHerMajesty",
+    "propertyWouldNotBeRegardedAsHeldInTrustAbsentDeemingProvision",
+    "amountsDeemedHeldInTrustUnderFederalProvisionOrQualifyingProvincialLaw",
+    "provincialLawImposesTaxSimilarToIncomeTaxActTax",
+    "amountsOfSameNatureAsIta227_4",
+    "provinceProvidesComprehensivePensionPlan",
+    "provincialLawEstablishesProvincialPensionPlan",
+    "amountsOfSameNatureAsCpp23_3Or4",
+    "actByInsolventPerson",
+    "actInFavourOfArmsLengthCreditorOrPersonInTrustForCreditor",
+    "actInFavourOfNonArmsLengthCreditorOrPersonInTrustForCreditor",
+    "actWithViewToGivingCreditorPreferenceOverAnother",
+    "actHasEffectOfGivingCreditorPreferenceOverAnother",
+    "actIsReferredToIn95_1_a",
+    "noEvidenceToContraryOnPreference",
+    "actIsMarginDepositOrEligibleFinancialContractCollateralTransfer",
+    "bodyActsAsIntermediaryForClearingMembersInSecuritiesTransactions",
+    "personInBusinessOfEffectingSecuritiesTransactions",
+    "personUsesClearingHouseAsIntermediary",
+    "personIsSuretyOrGuarantorForDebtDueToCreditor",
+    "paymentDepositOrTransferToClearingHouseUnderItsRules",
+    "depositToAssureOrFulfilClearingMemberObligationsInSecuritiesTransactions",
+    "trusteeAppliesUnderSection96",
+    "transactionIsTransferAtUndervalue",
+    "transferMeets96_1_aOr96_1_b",
+    "partyDealtAtArmsLengthWithDebtor",
+    "debtorInsolventAtTimeOfTransfer",
+    "debtorRenderedInsolventByTransfer",
+    "debtorIntendedToDefraudDefeatOrDelayCreditor",
+    "personNotDealingAtArmsLengthWithPartyToTransfer",
+    "personReceivesOrCausesBenefitByReasonOfTransfer",
+}
+
+COUNT_NODES = {
+    "transferWithinMonthsBeforeInitialEvent",
+    "transferMoreThanMonthsBeforeInitialEvent",
+    "contributionWithinMonthsBeforeDateOfBankruptcy",
+}
+
+LEAF_NODES = {
+    "propertySituatedInDebtorsResidenceProvince",
+    "considerationLessThanFairMarketValue",
+}
+
+# s. 67(1)(b): the exemption is an independent input, established
+# under the laws applicable in the one province where the property
+# is situated and the bankrupt resides. The situs leaf checks the
+# two provinces match; it does not establish the exemption.
+PROVINCIAL_EXEMPTION = _and(
+    fact("propertyExemptUnderApplicableProvincialLaw"),
+    SITUS_IS_RESIDENCE)
+
+# s. 67(1)(b.1) and (b.2) share the prescribed-circumstances and
+# not-(a)-or-(b) limbs; only the payment kind differs.
+def prescribed_payment(kind_fact):
+    return _and(
+        fact(kind_fact),
+        fact("paymentMadeToBankruptInPrescribedCircumstances"),
+        fact("paymentNotPropertyUnder67_1_a_or_b"))
+
+
+# s. 96(1)(a)(ii): insolvency at the transfer, or caused by it.
+INSOLVENT_AT_OR_BY = _or(
+    fact("debtorInsolventAtTimeOfTransfer"),
+    fact("debtorRenderedInsolventByTransfer"))
+
+INTENT = fact("debtorIntendedToDefraudDefeatOrDelayCreditor")
+
+# s. 96(1)(a): arm's length, the one-year period, insolvency, intent.
+ARM_ROUTE = _and(
+    fact("partyDealtAtArmsLengthWithDebtor"),
+    within_months(12),
+    INSOLVENT_AT_OR_BY,
+    INTENT)
+
+# s. 96(1)(b): not arm's length, and either the one-year period, or
+# the earlier part of the five-year period (more than one year
+# before the event, at most five) with insolvency or intent. The
+# insolvency and intent limbs are separate inputs.
+NON_ARM_ROUTE = _and(
+    neg("partyDealtAtArmsLengthWithDebtor"),
+    _or(
+        within_months(12),
+        _and(
+            more_than_months(12),
+            within_months(60),
+            _or(INSOLVENT_AT_OR_BY, INTENT))))
+
+CONDS = {
+    "BIA-67-1": fact("personIsBankrupt"),
+    "BIA-67-1-a": fact("propertyHeldInTrustForAnotherPerson"),
+    "BIA-67-1-b": PROVINCIAL_EXEMPTION,
+    "BIA-67-1-b.1": prescribed_payment("paymentIsGstCreditPayment"),
+    "BIA-67-1-b.2": prescribed_payment(
+        "paymentIsPrescribedEssentialNeedsPayment"),
+    "BIA-67-1-b.3": _and(
+        fact("propertyInRegisteredOrPrescribedPlan"),
+        {"not": contribution_within(12)}),
+    "BIA-67-1-c": _and(
+        fact("propertyOfBankruptAtBankruptcyOrAcquiredBeforeDischarge"),
+        fact("includesIncomeTaxRefundForYearOfBankruptcy")),
+    "BIA-67-1-c-i": fact("portionNotSubjectToOperationOfAct"),
+    "BIA-67-1-c-ii": _and(
+        fact("bankruptIsJudgmentDebtorNamedInFoaeaGarnisheeSummons"),
+        fact("moneyGarnishablePayableToBankruptUnderSummons")),
+    "BIA-67-1-d": fact(
+        "powerExercisableByBankruptForOwnBenefitOverProperty"),
+    "BIA-67-2": _and(
+        fact("statutoryProvisionDeemsPropertyHeldInTrustForHerMajesty"),
+        fact("propertyWouldNotBeRegardedAsHeldInTrustAbsentDeemingProvision")),
+    "BIA-67-3": fact(
+        "amountsDeemedHeldInTrustUnderFederalProvisionOrQualifyingProvincialLaw"),
+    "BIA-67-3-a": _and(
+        fact("provincialLawImposesTaxSimilarToIncomeTaxActTax"),
+        fact("amountsOfSameNatureAsIta227_4")),
+    "BIA-67-3-b": _and(
+        fact("provinceProvidesComprehensivePensionPlan"),
+        fact("provincialLawEstablishesProvincialPensionPlan"),
+        fact("amountsOfSameNatureAsCpp23_3Or4")),
+    "BIA-95-1-a": _and(
+        fact("actByInsolventPerson"),
+        fact("actInFavourOfArmsLengthCreditorOrPersonInTrustForCreditor"),
+        fact("actWithViewToGivingCreditorPreferenceOverAnother"),
+        within_months(3)),
+    "BIA-95-1-b": _and(
+        fact("actByInsolventPerson"),
+        fact("actInFavourOfNonArmsLengthCreditorOrPersonInTrustForCreditor"),
+        fact("actHasEffectOfGivingCreditorPreferenceOverAnother"),
+        within_months(12)),
+    "BIA-95-2": _and(
+        fact("actIsReferredToIn95_1_a"),
+        fact("actHasEffectOfGivingCreditorPreferenceOverAnother"),
+        fact("noEvidenceToContraryOnPreference")),
+    "BIA-95-2.1": fact(
+        "actIsMarginDepositOrEligibleFinancialContractCollateralTransfer"),
+    "BIA-95-3-CH": fact(
+        "bodyActsAsIntermediaryForClearingMembersInSecuritiesTransactions"),
+    "BIA-95-3-CM": _and(
+        fact("personInBusinessOfEffectingSecuritiesTransactions"),
+        fact("personUsesClearingHouseAsIntermediary")),
+    "BIA-95-3-CREDITOR": fact(
+        "personIsSuretyOrGuarantorForDebtDueToCreditor"),
+    "BIA-95-3-MD": _and(
+        fact("paymentDepositOrTransferToClearingHouseUnderItsRules"),
+        fact("depositToAssureOrFulfilClearingMemberObligationsInSecuritiesTransactions")),
+    "BIA-96-1": _and(
+        fact("trusteeAppliesUnderSection96"),
+        fact("transactionIsTransferAtUndervalue"),
+        fact("transferMeets96_1_aOr96_1_b")),
+    "BIA-96-1-a": ARM_ROUTE,
+    "BIA-96-1-b": NON_ARM_ROUTE,
+    "BIA-96-2": fact("trusteeAppliesUnderSection96"),
+    "BIA-96-3": _and(
+        fact("personNotDealingAtArmsLengthWithPartyToTransfer"),
+        fact("personReceivesOrCausesBenefitByReasonOfTransfer")),
+}
+
+LIFTED = list(CONDS)
+
+CLAIMED_LIFTED = {
+    "BIA-67-1", "BIA-67-1-a", "BIA-67-1-b", "BIA-67-1-b.1",
+    "BIA-67-1-b.2", "BIA-67-1-b.3", "BIA-67-1-c", "BIA-67-1-c-i",
+    "BIA-67-1-c-ii", "BIA-67-1-d", "BIA-67-2", "BIA-67-3",
+    "BIA-67-3-a", "BIA-67-3-b", "BIA-95-1-a", "BIA-95-1-b",
+    "BIA-95-2", "BIA-95-2.1", "BIA-95-3-CH", "BIA-95-3-CM",
+    "BIA-95-3-CREDITOR", "BIA-95-3-MD", "BIA-96-1", "BIA-96-1-a",
+    "BIA-96-1-b", "BIA-96-2", "BIA-96-3",
+}
+
+
+def check_icond(c, rid, failures):
+    if not isinstance(c, dict) or len(c) != 1:
+        failures.append(f"{rid}: malformed insolvency cond node {c!r}")
+        return
+    (k, v), = c.items()
+    if k == "fact":
+        if v not in FACTS:
+            failures.append(f"{rid}: undeclared insolvency fact {v!r}")
+    elif k in COUNT_NODES:
+        if isinstance(v, bool) or not isinstance(v, int) or v <= 0:
+            failures.append(f"{rid}: bad count bound {v!r}")
+    elif k in LEAF_NODES:
+        if v is not True:
+            failures.append(f"{rid}: bad leaf node {c!r}")
+    elif k in ("and", "or"):
+        if not isinstance(v, list) or len(v) != 2:
+            failures.append(f"{rid}: {k} node needs two parts {c!r}")
+            return
+        check_icond(v[0], rid, failures)
+        check_icond(v[1], rid, failures)
+    elif k == "not":
+        check_icond(v, rid, failures)
+    else:
+        failures.append(f"{rid}: unknown insolvency cond node {k!r}")
+
+
+def render_icond(c):
+    (k, v), = c.items()
+    if k == "fact":
+        return f"InsolvencyCond.fact .{v}"
+    if k in COUNT_NODES:
+        return f"InsolvencyCond.{k} {v}"
+    if k in LEAF_NODES:
+        return f"InsolvencyCond.{k}"
+    if k in ("and", "or"):
+        return (f"InsolvencyCond.{k} ({render_icond(v[0])}) "
+                f"({render_icond(v[1])})")
+    if k == "not":
+        return f"InsolvencyCond.not ({render_icond(v)})"
+    raise ValueError(f"unknown insolvency cond node {k!r}")
+
+
+def py_eval(c, kw):
+    """The same comparisons as evalInsolvencyCond, for the case list."""
+    (k, v), = c.items()
+    if k == "fact":
+        return bool(kw.get(v, False))
+    if k == "not":
+        return not py_eval(v, kw)
+    if k == "and":
+        return py_eval(v[0], kw) and py_eval(v[1], kw)
+    if k == "or":
+        return py_eval(v[0], kw) or py_eval(v[1], kw)
+    if k == "transferWithinMonthsBeforeInitialEvent":
+        if kw.get("transferOnOrAfterInitialEventOnOrBeforeBankruptcy"):
+            return True
+        return (bool(kw.get("transferBeforeInitialBankruptcyEvent"))
+                and kw.get("transferMonthsBeforeInitialBankruptcyEvent", 0) <= v)
+    if k == "transferMoreThanMonthsBeforeInitialEvent":
+        return (bool(kw.get("transferBeforeInitialBankruptcyEvent"))
+                and v < kw.get("transferMonthsBeforeInitialBankruptcyEvent", 0))
+    if k == "contributionWithinMonthsBeforeDateOfBankruptcy":
+        return (bool(kw.get("contributionBeforeDateOfBankruptcy"))
+                and kw.get("contributionMonthsBeforeDateOfBankruptcy", 0) <= v)
+    if k == "propertySituatedInDebtorsResidenceProvince":
+        situs = kw.get("propertySitus")
+        residence = kw.get("debtorResidence")
+        return situs is not None and residence is not None and situs == residence
+    if k == "considerationLessThanFairMarketValue":
+        return kw.get("considerationValue", 0) < kw.get("fairMarketValue", 0)
+    raise ValueError(f"unknown insolvency cond node {k!r}")
+
+
+COND_EVALUATOR = r'''
+/-- Whether a rule's lifted insolvency condition holds of a
+    matter; false where the rule carries no lifted condition. -/
+def insolvencyCondHolds (r : Rule) (m : InsolvencyMatter) : Bool :=
+  match r.insolvencyCond with
+  | some c => evalInsolvencyCond m c
+  | none => false
+'''
+
+# Bool fields this slice reads, in structure order. Earlier slices'
+# bools stay false: these conditions do not read them.
+PROP_BOOLS = sorted(FACTS) + [
+    "contributionBeforeDateOfBankruptcy",
+    "transferBeforeInitialBankruptcyEvent",
+    "transferOnOrAfterInitialEventOnOrBeforeBankruptcy",
+]
+
+PROP_NATS = [
+    "contributionMonthsBeforeDateOfBankruptcy",
+    "considerationValue",
+    "fairMarketValue",
+    "transferMonthsBeforeInitialBankruptcyEvent",
+]
+
+PROP_PROVINCES = ["debtorResidence", "propertySitus"]
+
+PROVINCES = {
+    "alberta", "britishColumbia", "manitoba", "newBrunswick",
+    "newfoundlandAndLabrador", "novaScotia", "ontario",
+    "princeEdwardIsland", "quebec", "saskatchewan",
+}
+
+
+def M(name, **kw):
+    unknown = (set(kw) - set(PROP_BOOLS) - set(PROP_NATS)
+               - set(PROP_PROVINCES))
+    if unknown:
+        raise ValueError(f"{name}: unknown matter fields {sorted(unknown)}")
+    for field in PROP_PROVINCES:
+        if kw.get(field) is not None and kw[field] not in PROVINCES:
+            raise ValueError(f"{name}: bad province {kw[field]!r}")
+    return (name, kw)
+
+
+def render_matter(name, kw):
+    def b(field):
+        return "true" if kw.get(field) else "false"
+
+    # Fields of InsolvencyMatter with no default. The defaulted
+    # fields of the earlier slices are omitted: they stay at
+    # their defaults and these conditions do not read them.
+    earlier = [
+        "bankruptcyOrderGranted", "assignmentFiled", "assignmentDeemed",
+        "earnedOrReceivedBetweenBankruptcyAndDischarge",
+        "revenueOfWhateverNature", "wrongfulDismissalDamages",
+        "payEquitySettlement", "workersCompensationAmount",
+        "giftLegacyInheritanceOrOtherWindfall",
+        "trusteeFixedAnotherAmountUnder68_5_1",
+        "trusteeAndBankruptNotInAgreement", "sentWithoutDelay",
+        "inPrescribedForm", "trusteeInformedCreditorOfFixedAmount",
+        "creditorRequestedMediation", "trusteeSentMediationRequest",
+        "officialReceiverRequestedApplication",
+        "trusteeHasNotImplementedRecommendationUnder68_5",
+        "bankruptEntitledToReceiveMoneyFromPerson",
+        "orderServedUnder68_13",
+        "bankruptIndividualRequiredToPayEstate",
+        "oppositionToAutomaticDischargeFiled",
+        "onDayWouldHaveBeenAutomaticallyDischarged",
+    ]
+    head = ", ".join(f"{field} := false" for field in earlier)
+
+    def prov(field):
+        value = kw.get(field)
+        return "none" if value is None else f"some .{value}"
+
+    provs = ", ".join(f"{field} := {prov(field)}" for field in
+                      ["propertySitus", "debtorResidence"])
+    bools = ", ".join(f"{field} := {b(field)}" for field in PROP_BOOLS)
+    nats = ", ".join(
+        f"{field} := {kw.get(field, 0)}" for field in PROP_NATS)
+    return (
+        f"def {name} : InsolvencyMatter :=\n"
+        f"  {{ daysAfterTrusteeInformedCreditor := 0, "
+        f"daysAfterThirtyDayPeriodEnds := 0,\n"
+        f"    {head},\n"
+        f"    {provs},\n"
+        f"    {bools},\n"
+        f"    {nats} }}")
+
+
+_ON = dict(transferBeforeInitialBankruptcyEvent=True)
+_SEG = dict(transferOnOrAfterInitialEventOnOrBeforeBankruptcy=True)
+_ACT_A = dict(
+    actByInsolventPerson=True,
+    actInFavourOfArmsLengthCreditorOrPersonInTrustForCreditor=True,
+    actWithViewToGivingCreditorPreferenceOverAnother=True)
+_ACT_B = dict(
+    actByInsolventPerson=True,
+    actInFavourOfNonArmsLengthCreditorOrPersonInTrustForCreditor=True,
+    actHasEffectOfGivingCreditorPreferenceOverAnother=True)
+_PLAN = dict(propertyInRegisteredOrPrescribedPlan=True)
+_96A = dict(
+    partyDealtAtArmsLengthWithDebtor=True,
+    debtorIntendedToDefraudDefeatOrDelayCreditor=True)
+
+MATTERS = [
+    M("m_none"),
+    M("m_bankrupt", personIsBankrupt=True),
+    M("m_trust", propertyHeldInTrustForAnotherPerson=True),
+    M("m_67b_same_exempt", propertySitus="ontario",
+      debtorResidence="ontario",
+      propertyExemptUnderApplicableProvincialLaw=True),
+    M("m_67b_same_noexempt", propertySitus="ontario",
+      debtorResidence="ontario"),
+    M("m_67b_diff_exempt", propertySitus="quebec",
+      debtorResidence="ontario",
+      propertyExemptUnderApplicableProvincialLaw=True),
+    M("m_67b_nositus_exempt", debtorResidence="ontario",
+      propertyExemptUnderApplicableProvincialLaw=True),
+    M("m_67b_nores_exempt", propertySitus="ontario",
+      propertyExemptUnderApplicableProvincialLaw=True),
+    M("m_gst", paymentIsGstCreditPayment=True,
+      paymentMadeToBankruptInPrescribedCircumstances=True,
+      paymentNotPropertyUnder67_1_a_or_b=True),
+    M("m_gst_nopresc", paymentIsGstCreditPayment=True,
+      paymentNotPropertyUnder67_1_a_or_b=True),
+    M("m_gst_caught", paymentIsGstCreditPayment=True,
+      paymentMadeToBankruptInPrescribedCircumstances=True),
+    M("m_needs", paymentIsPrescribedEssentialNeedsPayment=True,
+      paymentMadeToBankruptInPrescribedCircumstances=True,
+      paymentNotPropertyUnder67_1_a_or_b=True),
+    M("m_needs_nopresc", paymentIsPrescribedEssentialNeedsPayment=True,
+      paymentNotPropertyUnder67_1_a_or_b=True),
+    M("m_plan_13", contributionBeforeDateOfBankruptcy=True,
+      contributionMonthsBeforeDateOfBankruptcy=13, **_PLAN),
+    M("m_plan_12", contributionBeforeDateOfBankruptcy=True,
+      contributionMonthsBeforeDateOfBankruptcy=12, **_PLAN),
+    M("m_plan_11", contributionBeforeDateOfBankruptcy=True,
+      contributionMonthsBeforeDateOfBankruptcy=11, **_PLAN),
+    M("m_plan_nocontrib", **_PLAN),
+    M("m_67c",
+      propertyOfBankruptAtBankruptcyOrAcquiredBeforeDischarge=True,
+      includesIncomeTaxRefundForYearOfBankruptcy=True),
+    M("m_67c_norefund",
+      propertyOfBankruptAtBankruptcyOrAcquiredBeforeDischarge=True),
+    M("m_ci", portionNotSubjectToOperationOfAct=True),
+    M("m_cii",
+      bankruptIsJudgmentDebtorNamedInFoaeaGarnisheeSummons=True,
+      moneyGarnishablePayableToBankruptUnderSummons=True),
+    M("m_cii_nodebtor",
+      moneyGarnishablePayableToBankruptUnderSummons=True),
+    M("m_67d", powerExercisableByBankruptForOwnBenefitOverProperty=True),
+    M("m_67_2",
+      statutoryProvisionDeemsPropertyHeldInTrustForHerMajesty=True,
+      propertyWouldNotBeRegardedAsHeldInTrustAbsentDeemingProvision=True),
+    M("m_67_2_no",
+      statutoryProvisionDeemsPropertyHeldInTrustForHerMajesty=True),
+    M("m_67_3",
+      amountsDeemedHeldInTrustUnderFederalProvisionOrQualifyingProvincialLaw=True),
+    M("m_67_3a", provincialLawImposesTaxSimilarToIncomeTaxActTax=True,
+      amountsOfSameNatureAsIta227_4=True),
+    M("m_67_3a_no", provincialLawImposesTaxSimilarToIncomeTaxActTax=True),
+    M("m_67_3b", provinceProvidesComprehensivePensionPlan=True,
+      provincialLawEstablishesProvincialPensionPlan=True,
+      amountsOfSameNatureAsCpp23_3Or4=True),
+    M("m_67_3b_no", provinceProvidesComprehensivePensionPlan=True,
+      provincialLawEstablishesProvincialPensionPlan=True),
+    M("m_95a_2", transferMonthsBeforeInitialBankruptcyEvent=2,
+      **_ON, **_ACT_A),
+    M("m_95a_3", transferMonthsBeforeInitialBankruptcyEvent=3,
+      **_ON, **_ACT_A),
+    M("m_95a_4", transferMonthsBeforeInitialBankruptcyEvent=4,
+      **_ON, **_ACT_A),
+    M("m_95a_segment", **_SEG, **_ACT_A),
+    M("m_95a_nointent", actByInsolventPerson=True,
+      actInFavourOfArmsLengthCreditorOrPersonInTrustForCreditor=True,
+      transferMonthsBeforeInitialBankruptcyEvent=2, **_ON),
+    M("m_95a_nonarm", actByInsolventPerson=True,
+      actInFavourOfNonArmsLengthCreditorOrPersonInTrustForCreditor=True,
+      actWithViewToGivingCreditorPreferenceOverAnother=True,
+      transferMonthsBeforeInitialBankruptcyEvent=2, **_ON),
+    M("m_95b_11", transferMonthsBeforeInitialBankruptcyEvent=11,
+      **_ON, **_ACT_B),
+    M("m_95b_12", transferMonthsBeforeInitialBankruptcyEvent=12,
+      **_ON, **_ACT_B),
+    M("m_95b_13", transferMonthsBeforeInitialBankruptcyEvent=13,
+      **_ON, **_ACT_B),
+    M("m_95b_segment", **_SEG, **_ACT_B),
+    M("m_95b_arm", actByInsolventPerson=True,
+      actInFavourOfArmsLengthCreditorOrPersonInTrustForCreditor=True,
+      actHasEffectOfGivingCreditorPreferenceOverAnother=True,
+      transferMonthsBeforeInitialBankruptcyEvent=6, **_ON),
+    M("m_95_2", actIsReferredToIn95_1_a=True,
+      actHasEffectOfGivingCreditorPreferenceOverAnother=True,
+      noEvidenceToContraryOnPreference=True),
+    M("m_95_2_evidence", actIsReferredToIn95_1_a=True,
+      actHasEffectOfGivingCreditorPreferenceOverAnother=True),
+    M("m_95_2_noref",
+      actHasEffectOfGivingCreditorPreferenceOverAnother=True,
+      noEvidenceToContraryOnPreference=True),
+    M("m_95_21",
+      actIsMarginDepositOrEligibleFinancialContractCollateralTransfer=True),
+    M("m_ch",
+      bodyActsAsIntermediaryForClearingMembersInSecuritiesTransactions=True),
+    M("m_cm", personInBusinessOfEffectingSecuritiesTransactions=True,
+      personUsesClearingHouseAsIntermediary=True),
+    M("m_cm_nouse", personInBusinessOfEffectingSecuritiesTransactions=True),
+    M("m_creditor", personIsSuretyOrGuarantorForDebtDueToCreditor=True),
+    M("m_md", paymentDepositOrTransferToClearingHouseUnderItsRules=True,
+      depositToAssureOrFulfilClearingMemberObligationsInSecuritiesTransactions=True),
+    M("m_md_no", paymentDepositOrTransferToClearingHouseUnderItsRules=True),
+    M("m_96", trusteeAppliesUnderSection96=True,
+      transactionIsTransferAtUndervalue=True,
+      transferMeets96_1_aOr96_1_b=True),
+    M("m_96_nobranch", trusteeAppliesUnderSection96=True,
+      transactionIsTransferAtUndervalue=True),
+    M("m_96a_11", transferMonthsBeforeInitialBankruptcyEvent=11,
+      debtorInsolventAtTimeOfTransfer=True, **_ON, **_96A),
+    M("m_96a_12", transferMonthsBeforeInitialBankruptcyEvent=12,
+      debtorRenderedInsolventByTransfer=True, **_ON, **_96A),
+    M("m_96a_13", transferMonthsBeforeInitialBankruptcyEvent=13,
+      debtorInsolventAtTimeOfTransfer=True, **_ON, **_96A),
+    M("m_96a_segment", debtorInsolventAtTimeOfTransfer=True,
+      **_SEG, **_96A),
+    M("m_96a_nointent", partyDealtAtArmsLengthWithDebtor=True,
+      debtorInsolventAtTimeOfTransfer=True,
+      transferMonthsBeforeInitialBankruptcyEvent=6, **_ON),
+    M("m_96a_noinsolv", partyDealtAtArmsLengthWithDebtor=True,
+      debtorIntendedToDefraudDefeatOrDelayCreditor=True,
+      transferMonthsBeforeInitialBankruptcyEvent=6, **_ON),
+    M("m_96a_nonarm", debtorInsolventAtTimeOfTransfer=True,
+      debtorIntendedToDefraudDefeatOrDelayCreditor=True,
+      transferMonthsBeforeInitialBankruptcyEvent=6, **_ON),
+    M("m_96b_6", transferMonthsBeforeInitialBankruptcyEvent=6, **_ON),
+    M("m_96b_12", transferMonthsBeforeInitialBankruptcyEvent=12, **_ON),
+    M("m_96b_13_none", transferMonthsBeforeInitialBankruptcyEvent=13,
+      **_ON),
+    M("m_96b_36_insolvent",
+      transferMonthsBeforeInitialBankruptcyEvent=36,
+      debtorInsolventAtTimeOfTransfer=True, **_ON),
+    M("m_96b_36_rendered",
+      transferMonthsBeforeInitialBankruptcyEvent=36,
+      debtorRenderedInsolventByTransfer=True, **_ON),
+    M("m_96b_36_intent",
+      transferMonthsBeforeInitialBankruptcyEvent=36,
+      debtorIntendedToDefraudDefeatOrDelayCreditor=True, **_ON),
+    M("m_96b_36_none", transferMonthsBeforeInitialBankruptcyEvent=36,
+      **_ON),
+    M("m_96b_60_intent",
+      transferMonthsBeforeInitialBankruptcyEvent=60,
+      debtorIntendedToDefraudDefeatOrDelayCreditor=True, **_ON),
+    M("m_96b_61_intent",
+      transferMonthsBeforeInitialBankruptcyEvent=61,
+      debtorIntendedToDefraudDefeatOrDelayCreditor=True, **_ON),
+    M("m_96b_arm", partyDealtAtArmsLengthWithDebtor=True,
+      transferMonthsBeforeInitialBankruptcyEvent=6, **_ON),
+    M("m_96_3", personNotDealingAtArmsLengthWithPartyToTransfer=True,
+      personReceivesOrCausesBenefitByReasonOfTransfer=True),
+    M("m_96_3_no", personNotDealingAtArmsLengthWithPartyToTransfer=True),
+    M("m_leaf_same", propertySitus="ontario", debtorResidence="ontario"),
+    M("m_leaf_diff", propertySitus="quebec", debtorResidence="ontario"),
+    M("m_leaf_nositus", debtorResidence="ontario"),
+    M("m_leaf_nores", propertySitus="ontario"),
+    M("m_leaf_t2", transferMonthsBeforeInitialBankruptcyEvent=2, **_ON),
+    M("m_leaf_t3", transferMonthsBeforeInitialBankruptcyEvent=3, **_ON),
+    M("m_leaf_t4", transferMonthsBeforeInitialBankruptcyEvent=4, **_ON),
+    M("m_leaf_t12", transferMonthsBeforeInitialBankruptcyEvent=12, **_ON),
+    M("m_leaf_t13", transferMonthsBeforeInitialBankruptcyEvent=13, **_ON),
+    M("m_leaf_tseg", **_SEG),
+    M("m_leaf_c11", contributionBeforeDateOfBankruptcy=True,
+      contributionMonthsBeforeDateOfBankruptcy=11),
+    M("m_leaf_c12", contributionBeforeDateOfBankruptcy=True,
+      contributionMonthsBeforeDateOfBankruptcy=12),
+    M("m_leaf_c13", contributionBeforeDateOfBankruptcy=True,
+      contributionMonthsBeforeDateOfBankruptcy=13),
+    M("m_leaf_cafter", contributionMonthsBeforeDateOfBankruptcy=0),
+    M("m_leaf_fmv_less", considerationValue=40000, fairMarketValue=100000),
+    M("m_leaf_fmv_eq", considerationValue=100000, fairMarketValue=100000),
+    M("m_leaf_fmv_more", considerationValue=120000, fairMarketValue=100000),
+]
+
+COND_CASES = [
+    ("cond_67_1_yes", "m_bankrupt", "BIA-67-1", True),
+    ("cond_67_1_no", "m_none", "BIA-67-1", False),
+    ("cond_67_1_a_yes", "m_trust", "BIA-67-1-a", True),
+    ("cond_67_1_a_no", "m_none", "BIA-67-1-a", False),
+    ("cond_67_1_b_same_exempt", "m_67b_same_exempt", "BIA-67-1-b", True),
+    ("cond_67_1_b_same_noexempt", "m_67b_same_noexempt", "BIA-67-1-b", False),
+    ("cond_67_1_b_diff_exempt", "m_67b_diff_exempt", "BIA-67-1-b", False),
+    ("cond_67_1_b_nositus", "m_67b_nositus_exempt", "BIA-67-1-b", False),
+    ("cond_67_1_b_nores", "m_67b_nores_exempt", "BIA-67-1-b", False),
+    ("cond_b1_yes", "m_gst", "BIA-67-1-b.1", True),
+    ("cond_b1_nopresc", "m_gst_nopresc", "BIA-67-1-b.1", False),
+    ("cond_b1_caught", "m_gst_caught", "BIA-67-1-b.1", False),
+    ("cond_b2_yes", "m_needs", "BIA-67-1-b.2", True),
+    ("cond_b2_nopresc", "m_needs_nopresc", "BIA-67-1-b.2", False),
+    ("cond_b3_13", "m_plan_13", "BIA-67-1-b.3", True),
+    ("cond_b3_12", "m_plan_12", "BIA-67-1-b.3", False),
+    ("cond_b3_11", "m_plan_11", "BIA-67-1-b.3", False),
+    ("cond_b3_nocontrib", "m_plan_nocontrib", "BIA-67-1-b.3", True),
+    ("cond_67_1_c_yes", "m_67c", "BIA-67-1-c", True),
+    ("cond_67_1_c_norefund", "m_67c_norefund", "BIA-67-1-c", False),
+    ("cond_c_i_yes", "m_ci", "BIA-67-1-c-i", True),
+    ("cond_c_i_no", "m_none", "BIA-67-1-c-i", False),
+    ("cond_c_ii_yes", "m_cii", "BIA-67-1-c-ii", True),
+    ("cond_c_ii_nodebtor", "m_cii_nodebtor", "BIA-67-1-c-ii", False),
+    ("cond_67_1_d_yes", "m_67d", "BIA-67-1-d", True),
+    ("cond_67_1_d_no", "m_none", "BIA-67-1-d", False),
+    ("cond_67_2_yes", "m_67_2", "BIA-67-2", True),
+    ("cond_67_2_no", "m_67_2_no", "BIA-67-2", False),
+    ("cond_67_3_yes", "m_67_3", "BIA-67-3", True),
+    ("cond_67_3_no", "m_none", "BIA-67-3", False),
+    ("cond_67_3_a_yes", "m_67_3a", "BIA-67-3-a", True),
+    ("cond_67_3_a_no", "m_67_3a_no", "BIA-67-3-a", False),
+    ("cond_67_3_b_yes", "m_67_3b", "BIA-67-3-b", True),
+    ("cond_67_3_b_no", "m_67_3b_no", "BIA-67-3-b", False),
+    ("cond_95a_2", "m_95a_2", "BIA-95-1-a", True),
+    ("cond_95a_3", "m_95a_3", "BIA-95-1-a", True),
+    ("cond_95a_4", "m_95a_4", "BIA-95-1-a", False),
+    ("cond_95a_segment", "m_95a_segment", "BIA-95-1-a", True),
+    ("cond_95a_nointent", "m_95a_nointent", "BIA-95-1-a", False),
+    ("cond_95a_nonarm", "m_95a_nonarm", "BIA-95-1-a", False),
+    ("cond_95b_11", "m_95b_11", "BIA-95-1-b", True),
+    ("cond_95b_12", "m_95b_12", "BIA-95-1-b", True),
+    ("cond_95b_13", "m_95b_13", "BIA-95-1-b", False),
+    ("cond_95b_segment", "m_95b_segment", "BIA-95-1-b", True),
+    ("cond_95b_arm", "m_95b_arm", "BIA-95-1-b", False),
+    ("cond_95_2_yes", "m_95_2", "BIA-95-2", True),
+    ("cond_95_2_evidence", "m_95_2_evidence", "BIA-95-2", False),
+    ("cond_95_2_noref", "m_95_2_noref", "BIA-95-2", False),
+    ("cond_95_21_yes", "m_95_21", "BIA-95-2.1", True),
+    ("cond_95_21_no", "m_none", "BIA-95-2.1", False),
+    ("cond_95_3_ch_yes", "m_ch", "BIA-95-3-CH", True),
+    ("cond_95_3_ch_no", "m_none", "BIA-95-3-CH", False),
+    ("cond_95_3_cm_yes", "m_cm", "BIA-95-3-CM", True),
+    ("cond_95_3_cm_nouse", "m_cm_nouse", "BIA-95-3-CM", False),
+    ("cond_95_3_creditor_yes", "m_creditor", "BIA-95-3-CREDITOR", True),
+    ("cond_95_3_creditor_no", "m_none", "BIA-95-3-CREDITOR", False),
+    ("cond_95_3_md_yes", "m_md", "BIA-95-3-MD", True),
+    ("cond_95_3_md_no", "m_md_no", "BIA-95-3-MD", False),
+    ("cond_96_1_yes", "m_96", "BIA-96-1", True),
+    ("cond_96_1_nobranch", "m_96_nobranch", "BIA-96-1", False),
+    ("cond_96a_11", "m_96a_11", "BIA-96-1-a", True),
+    ("cond_96a_12", "m_96a_12", "BIA-96-1-a", True),
+    ("cond_96a_13", "m_96a_13", "BIA-96-1-a", False),
+    ("cond_96a_segment", "m_96a_segment", "BIA-96-1-a", True),
+    ("cond_96a_nointent", "m_96a_nointent", "BIA-96-1-a", False),
+    ("cond_96a_noinsolv", "m_96a_noinsolv", "BIA-96-1-a", False),
+    ("cond_96a_nonarm", "m_96a_nonarm", "BIA-96-1-a", False),
+    ("cond_96b_6", "m_96b_6", "BIA-96-1-b", True),
+    ("cond_96b_12", "m_96b_12", "BIA-96-1-b", True),
+    ("cond_96b_13_none", "m_96b_13_none", "BIA-96-1-b", False),
+    ("cond_96b_36_insolvent", "m_96b_36_insolvent", "BIA-96-1-b", True),
+    ("cond_96b_36_rendered", "m_96b_36_rendered", "BIA-96-1-b", True),
+    ("cond_96b_36_intent", "m_96b_36_intent", "BIA-96-1-b", True),
+    ("cond_96b_36_none", "m_96b_36_none", "BIA-96-1-b", False),
+    ("cond_96b_60_intent", "m_96b_60_intent", "BIA-96-1-b", True),
+    ("cond_96b_61_intent", "m_96b_61_intent", "BIA-96-1-b", False),
+    ("cond_96b_arm", "m_96b_arm", "BIA-96-1-b", False),
+    ("cond_96_2_yes", "m_96", "BIA-96-2", True),
+    ("cond_96_2_no", "m_none", "BIA-96-2", False),
+    ("cond_96_3_yes", "m_96_3", "BIA-96-3", True),
+    ("cond_96_3_no", "m_96_3_no", "BIA-96-3", False),
+]
+
+LEAF_CASES = [
+    ("cond_leaf_situs_same", "m_leaf_same",
+     "propertySituatedInDebtorsResidenceProvince", None, True),
+    ("cond_leaf_situs_diff", "m_leaf_diff",
+     "propertySituatedInDebtorsResidenceProvince", None, False),
+    ("cond_leaf_situs_none", "m_leaf_nositus",
+     "propertySituatedInDebtorsResidenceProvince", None, False),
+    ("cond_leaf_situs_nores", "m_leaf_nores",
+     "propertySituatedInDebtorsResidenceProvince", None, False),
+    ("cond_leaf_t2", "m_leaf_t2",
+     "transferWithinMonthsBeforeInitialEvent", 3, True),
+    ("cond_leaf_t3", "m_leaf_t3",
+     "transferWithinMonthsBeforeInitialEvent", 3, True),
+    ("cond_leaf_t4", "m_leaf_t4",
+     "transferWithinMonthsBeforeInitialEvent", 3, False),
+    ("cond_leaf_tseg", "m_leaf_tseg",
+     "transferWithinMonthsBeforeInitialEvent", 3, True),
+    ("cond_leaf_t4_within12", "m_leaf_t4",
+     "transferWithinMonthsBeforeInitialEvent", 12, True),
+    ("cond_leaf_t12_more12", "m_leaf_t12",
+     "transferMoreThanMonthsBeforeInitialEvent", 12, False),
+    ("cond_leaf_t13_more12", "m_leaf_t13",
+     "transferMoreThanMonthsBeforeInitialEvent", 12, True),
+    ("cond_leaf_tseg_more12", "m_leaf_tseg",
+     "transferMoreThanMonthsBeforeInitialEvent", 12, False),
+    ("cond_leaf_c11", "m_leaf_c11",
+     "contributionWithinMonthsBeforeDateOfBankruptcy", 12, True),
+    ("cond_leaf_c12", "m_leaf_c12",
+     "contributionWithinMonthsBeforeDateOfBankruptcy", 12, True),
+    ("cond_leaf_c13", "m_leaf_c13",
+     "contributionWithinMonthsBeforeDateOfBankruptcy", 12, False),
+    ("cond_leaf_cafter", "m_leaf_cafter",
+     "contributionWithinMonthsBeforeDateOfBankruptcy", 12, False),
+    ("cond_leaf_fmv_less", "m_leaf_fmv_less",
+     "considerationLessThanFairMarketValue", None, True),
+    ("cond_leaf_fmv_eq", "m_leaf_fmv_eq",
+     "considerationLessThanFairMarketValue", None, False),
+    ("cond_leaf_fmv_more", "m_leaf_fmv_more",
+     "considerationLessThanFairMarketValue", None, False),
+]
+
+
+def debt_rule_ids(rules):
+    """Conditional rules this lift does not type. Computed from the
+    block so a new conditional rule cannot sit unaccounted."""
+    return [r["id"] for r in rules
+            if r["conditions"] and r["id"] not in CLAIMED_LIFTED]
+
+
+def check_lift(rules, failures):
+    """The slice lifts exactly the 27 claimed rules, each decided
+    both ways, with the 3, 12 and 60 month boundaries and the
+    situs fixtures. Every other conditional rule is remaining
+    debt."""
+    ids = {r["id"] for r in rules}
+    by_id = {r["id"]: r for r in rules}
+    if set(CONDS) != set(LIFTED) or set(LIFTED) != CLAIMED_LIFTED:
+        failures.append("lifted set is not the claim's 27 rules")
+    if len(CLAIMED_LIFTED) != 27:
+        failures.append("claim list is not 27 rules")
+    unknown = [rid for rid in CONDS if rid not in ids]
+    if unknown:
+        failures.append(f"lifted ids not in the block: {unknown}")
+    prose_entries = sum(len(by_id[rid]["conditions"]) for rid in LIFTED
+                        if rid in by_id)
+    if prose_entries != 59:
+        failures.append(
+            f"lifted rules carry {prose_entries} prose entries, not 59")
+    for rid in LIFTED:
+        if not by_id[rid]["conditions"]:
+            failures.append(f"{rid}: lifted rule has no prose conditions")
+        check_icond(CONDS[rid], rid, failures)
+    debt = debt_rule_ids(rules)
+    if len(debt) != 211 or len(set(debt)) != 211:
+        failures.append(f"remaining debt is {len(debt)} rules, not 211")
+    overlap = set(debt) & set(LIFTED)
+    if overlap:
+        failures.append(f"debt overlaps the lift: {sorted(overlap)}")
+    conditional = [r["id"] for r in rules if r["conditions"]]
+    if len(conditional) != 238:
+        failures.append(
+            f"conditional rules are {len(conditional)}, not 238")
+    matters = {name: kw for name, kw in MATTERS}
+    if len(matters) != len(MATTERS):
+        failures.append("duplicate matter names")
+    seen = {}
+    for name, matter, rid, expected in COND_CASES:
+        if rid not in CONDS:
+            failures.append(f"{name}: rule {rid} is not lifted")
+            continue
+        if matter not in matters:
+            failures.append(f"{name}: unknown matter {matter}")
+            continue
+        got = py_eval(CONDS[rid], matters[matter])
+        if got != bool(expected):
+            failures.append(
+                f"{name}: python eval is {got}, case says {expected}")
+        seen.setdefault(rid, set()).add(bool(expected))
+    for rid in LIFTED:
+        if seen.get(rid) != {True, False}:
+            failures.append(f"{rid}: not decided both ways")
+    leaf_seen = {}
+    for name, matter, ctor, n, expected in LEAF_CASES:
+        if matter not in matters:
+            failures.append(f"{name}: unknown matter {matter}")
+            continue
+        node = {ctor: (True if n is None else n)}
+        got = py_eval(node, matters[matter])
+        if got != bool(expected):
+            failures.append(
+                f"{name}: python eval is {got}, case says {expected}")
+        leaf_seen.setdefault(ctor, set()).add(bool(expected))
+    for ctor in COUNT_NODES | LEAF_NODES:
+        if leaf_seen.get(ctor) != {True, False}:
+            failures.append(f"{ctor}: leaf not decided both ways")
+    # The endpoints are in the case list as matters: the transfer
+    # counts run 2, 3, 4 around the 3-month line, 12 and 13 around
+    # the one-year line, and the contribution counts run 11, 12,
+    # 13 around the 12-month line.
+    tmonths = {kw.get("transferMonthsBeforeInitialBankruptcyEvent")
+               for kw in matters.values()}
+    if not {2, 3, 4, 12, 13, 60, 61} <= tmonths:
+        failures.append("transfer month boundaries missing from matters")
+    cmonths = {kw.get("contributionMonthsBeforeDateOfBankruptcy")
+               for kw in matters.values()}
+    if not {11, 12, 13} <= cmonths:
+        failures.append("contribution month boundaries missing")
+
+
+
 def render(rules, labels, definition_ids, path):
     lines = []
     lines.append("-- Generated by tools/rules_bia-property-exemptions.py from its "
@@ -3471,6 +4433,10 @@ def render(rules, labels, definition_ids, path):
     lines.append("-- Bankruptcy and Insolvency Act (B-3): rules block "
                  "bia-property-exemptions")
     lines.append("-- (Part IV, ss. 67 to 101.2, less s. 68).")
+    lines.append("-- Lift slice (claim #977): the 27 rules from ss. 67, 95")
+    lines.append("-- and 96 listed in CONDS also carry an InsolvencyCond.")
+    lines.append("-- The other 211 rules stay prose only, recorded as")
+    lines.append("-- remaining debt in claim #977.")
     lines.append("import CaLaw.Rules")
     lines.append("")
     lines.append("set_option maxRecDepth 8192")
@@ -3522,7 +4488,12 @@ def render(rules, labels, definition_ids, path):
             f"({lean_str(a[0])}, ⟨{a[1]}, {a[2]}⟩)" for a in r["amounts"])
         lines.append(f"    amounts := [{amts}],")
         links = ", ".join(lean_str(x) for x in r["defLinks"])
-        lines.append(f"    defLinks := [{links}] }}")
+        lines.append(f"    defLinks := [{links}],")
+        cond = CONDS.get(r["id"])
+        if cond is not None:
+            lines.append(f"    insolvencyCond := some ({render_icond(cond)}) }}")
+        else:
+            lines.append("    insolvencyCond := none }")
         lines.append("")
     lines.append(f"def rules : List Rule := [{', '.join(names)}]")
     lines.append("")
@@ -3548,6 +4519,27 @@ def render(rules, labels, definition_ids, path):
     lines.append("")
     for name, stmt in INTERACTIONS:
         lines.append(f"theorem {name} : {stmt} := by decide")
+    lines.append("")
+    lines.append(COND_EVALUATOR)
+    for name, kw in MATTERS:
+        lines.append(render_matter(name, kw))
+        lines.append("")
+    for name, matter, rid, expected in COND_CASES:
+        rname = "rule_" + rid.replace("-", "_").replace(".", "_")
+        lines.append(
+            f"theorem {name} : insolvencyCondHolds {rname} {matter} = "
+            f"{'true' if expected else 'false'} := by decide")
+    for name, matter, ctor, n, expected in LEAF_CASES:
+        if n is None:
+            lines.append(
+                f"theorem {name} : evalInsolvencyCond {matter} "
+                f"(InsolvencyCond.{ctor}) = "
+                f"{'true' if expected else 'false'} := by decide")
+        else:
+            lines.append(
+                f"theorem {name} : evalInsolvencyCond {matter} "
+                f"(InsolvencyCond.{ctor} {n}) = "
+                f"{'true' if expected else 'false'} := by decide")
     lines.append("")
     lines.append("end CaLaw.Rules.BiaPropertyExemptions")
     lines.append("")
@@ -3607,6 +4599,7 @@ def main():
             if len(a) != 3 or not isinstance(a[1], int) \
                     or not isinstance(a[2], int) or a[2] <= 0:
                 failures.append(f"{r['id']}: bad amounts entry {a!r}")
+    check_lift(rules, failures)
     os.makedirs(os.path.dirname(SLICE), exist_ok=True)
     render(rules, labels, definition_ids, SLICE)
     with open(JSON_OUT, "w", encoding="utf-8") as f:
@@ -3614,6 +4607,8 @@ def main():
     print(f"{CHAPTER} bia-property-exemptions: {len(rules)} rules, "
           f"{sum(len(r['overrides']) for r in rules)} override edges, "
           f"{sum(len(r['defLinks']) for r in rules)} definition links, "
+          f"{len(LIFTED)} lifted conditions "
+          f"({len(COND_CASES)} cond cases, {len(LEAF_CASES)} boundary cases), "
           f"rendered BiaPropertyExemptions.lean")
     if failures:
         print(f"\n{len(failures)} CHECK FAILURES:")

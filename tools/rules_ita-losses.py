@@ -41,6 +41,7 @@ import json
 import os
 import re
 import sys
+from collections import Counter
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 CACHE = os.path.join(ROOT, "src-data", "cache.json")
@@ -87,6 +88,24 @@ def R(
         "amounts": [list(a) for a in amounts],
         "defLinks": list(defLinks),
     }
+
+
+ITA_111_5_WORDS_A = (
+    "no amount in respect of the taxpayer’s non-capital loss, "
+    "restricted interest and financing expense or farm loss for a "
+    "taxation year that ended before that time is deductible by "
+    "the taxpayer for a taxation year that ends after that time"
+)
+ITA_111_5_WORDS_B = (
+    "no amount in respect of the taxpayer’s non-capital loss or "
+    "farm loss for a taxation year that ends after that time is "
+    "deductible by the taxpayer for a taxation year that ended "
+    "before that time"
+)
+ITA_111_5_EXPECTED_EXCEPTION_TARGETS = {
+    ITA_111_5_WORDS_A: ["111(1)(a)", "111(1)(a.1)", "111(1)(d)"],
+    ITA_111_5_WORDS_B: ["111(1)(a)", "111(1)(d)"],
+}
 
 
 DATA = [
@@ -285,20 +304,42 @@ DATA = [
         "111(2)",
         "111",
         "definition",
-        "a deceased taxpayer in the year of death and immediately preceding "
-        "taxation year",
+        "the Act",
         "Where a taxpayer dies in a taxation year, for computing taxable "
-        "income for the year of death and the immediately preceding year: "
-        "(a) paragraph 111(1)(b) is read to allow claiming net capital "
-        "losses for all taxation years not claimed for any other year; and "
-        "(b) paragraph 111(1.1)(b) is read to allow deducting the excess of "
-        "claimed net capital losses over the amount used against taxable "
-        "capital gains and prior capital gains exemptions (ss. 110.6, "
-        "110.61, 110.62, named gaps) against any other income.",
+        "income for the year of death and the immediately preceding taxation "
+        "year: (a) paragraph 111(1)(b) is read to cover the taxpayer's net "
+        "capital losses for all taxation years not claimed for computing "
+        "taxable income for any other taxation year; and (b) paragraph "
+        "111(1.1)(b) is read as the amount, if any, by which (i) the amount "
+        "claimed under paragraph (1)(b) in respect of the taxpayer's net "
+        "capital losses for the particular year exceeds the total of (ii) "
+        "all amounts required to be claimed under paragraph (1)(b) using the "
+        "subparagraph 111(1.1)(a)(ii) formula to produce the paragraph "
+        "111(1.1)(a) amount for the particular year, and (iii) all amounts "
+        "deducted under section 110.6, 110.61, or 110.62 in computing "
+        "taxable income for a taxation year, except to the extent of the "
+        "year-of-death carve-out (reducing subparagraph (iii), not below "
+        "zero, where the particular year is the year of death by the amount, "
+        "if any, by which the immediately preceding taxation year's "
+        "subparagraph (i) amount exceeds its subparagraph (ii) amount). "
+        "Computation stays in prose; ss. 110.6, 110.61, and 110.62 are not "
+        "encoded; 2026-03-26 EN/FR text in (iii) omits a verb in EN and "
+        "'sur' in FR, reconciled under R. v. Daoust as reducing (iii) by "
+        "that excess.",
         [
             "The taxpayer dies in the taxation year",
-            "Applies for the year of death and the immediately preceding "
+            "Applies for computing the taxpayer's taxable income for the year "
+            "of death and the immediately preceding taxation year",
+            "Read-as paragraph 111(1)(b) is limited to net capital losses not "
+            "claimed for computing the taxpayer's taxable income for any other "
             "taxation year",
+            "Where the particular year is the year of death, read-as "
+            "subparagraph 111(1.1)(b)(iii) reduces the total of section 110.6, "
+            "110.61, or 110.62 deductions (not below zero) by the amount, if "
+            "any, by which the amount determined under read-as subparagraph "
+            "(1.1)(b)(i) for the immediately preceding taxation year exceeds "
+            "the amount determined under read-as subparagraph (1.1)(b)(ii) for "
+            "that preceding year",
         ],
         "Where a taxpayer dies in a taxation year, for the purpose of "
         "computing the taxpayer’s taxable income for that year and the "
@@ -308,15 +349,22 @@ DATA = [
                 "exception",
                 "111(1)(b)",
                 "paragraph 111(1)(b) shall be read as follows:",
-                "Replaces paragraph 111(1)(b) in the year of death and "
-                "preceding year to allow all unclaimed net capital losses.",
+                "Replaces paragraph 111(1)(b) for the year of death and the "
+                "immediately preceding taxation year to cover net capital "
+                "losses for all taxation years not claimed for computing "
+                "taxable income for any other taxation year.",
             ),
             E(
                 "exception",
                 "111(1.1)",
                 "paragraph (1.1)(b) is to be read as follows:",
-                "Replaces paragraph 111(1.1)(b) to allow net capital losses "
-                "(less prior LCGE) against ordinary income at death.",
+                "Targets subsection 111(1.1) because the slice encodes 111(1.1) "
+                "at subsection level; replaces only paragraph 111(1.1)(b) "
+                "(leaving paragraph 111(1.1)(a) operative) for the year of "
+                "death and the immediately preceding taxation year, defining "
+                "the excess of read-as (i) over read-as (ii) plus (iii) "
+                "(ss. 110.6, 110.61, 110.62 deductions, reduced in the year of "
+                "death by any excess of the preceding year's (i) over (ii)).",
             ),
         ],
         defLinks=["ITA-111-8-NCL"],
@@ -555,28 +603,31 @@ DATA = [
             E(
                 "exception",
                 "111(1)(a)",
-                "no amount in respect of the taxpayer’s non-capital loss, "
-                "restricted interest and financing expense or farm loss for a "
-                "taxation year that ended before that time is deductible by "
-                "the taxpayer for a taxation year that ends after that time",
-                "Restricts non-capital, RIFE, and farm loss carryovers "
-                "across a loss restriction event.",
+                ITA_111_5_WORDS_A,
+                "Paragraph 111(5)(a): restricts pre-LRE non-capital, RIFE, "
+                "and farm loss carryforwards across a loss restriction event.",
             ),
             E(
                 "exception",
                 "111(1)(a.1)",
-                "no amount in respect of the taxpayer’s non-capital loss, "
-                "restricted interest and financing expense or farm loss for a "
-                "taxation year that ended before that time is deductible by "
-                "the taxpayer for a taxation year that ends after that time",
+                ITA_111_5_WORDS_A,
             ),
             E(
                 "exception",
                 "111(1)(d)",
-                "no amount in respect of the taxpayer’s non-capital loss, "
-                "restricted interest and financing expense or farm loss for a "
-                "taxation year that ended before that time is deductible by "
-                "the taxpayer for a taxation year that ends after that time",
+                ITA_111_5_WORDS_A,
+            ),
+            E(
+                "exception",
+                "111(1)(a)",
+                ITA_111_5_WORDS_B,
+                "Paragraph 111(5)(b): restricts post-LRE non-capital and farm "
+                "loss carrybacks (excluding RIFE) to pre-LRE years.",
+            ),
+            E(
+                "exception",
+                "111(1)(d)",
+                ITA_111_5_WORDS_B,
             ),
         ],
         defLinks=["ITA-111-8-NONCL", "ITA-111-8-FL", "ITA-251.2-2"],
@@ -862,14 +913,19 @@ DATA = [
         "111",
         "definition",
         "the Act",
-        "In section 111, 'exchange rate' at any time means the Bank of "
-        "Canada quoted rate on that day (or immediately preceding business "
-        "day) or a rate acceptable to the Minister.",
+        "In section 111, 'exchange rate' at any time in respect of a "
+        "currency of a country other than Canada means the rate of exchange "
+        "between that currency and Canadian currency quoted by the Bank of "
+        "Canada on the day that includes that time (or, if that day is not a "
+        "business day, on the day that immediately precedes that day), or a "
+        "rate of exchange acceptable to the Minister.",
         [],
         "exchange rate , at any time in respect of a currency of a country "
         "other than Canada, means the rate of exchange between that currency "
         "and Canadian currency quoted by the Bank of Canada on the day that "
-        "includes that time",
+        "includes that time or, if that day is not a business day, on the day "
+        "that immediately precedes that day, or a rate of exchange acceptable "
+        "to the Minister;",
     ),
     R(
         "ITA-111-9",
@@ -1317,6 +1373,7 @@ COMBOS = [
     ("ITA-111-5-3", "111(5.5)", "subjectTo"),
     ("ITA-111-5-5", "111(4)", "exception"),
     ("ITA-251.2-3", "251.2(2)", "exception"),
+    ("ITA-111-5", "111(1)(d)", "exception"),
 ]
 
 
@@ -2141,6 +2198,30 @@ def render(rules, labels, definition_ids, path):
             f"theorem combo_edge_{i + 1} : edgeExists rules "
             f"{lean_str(rid)} {lean_str(target)} .{kind} = true := by decide"
         )
+    lines.append("")
+    lines.append("private def encodedExceptionTargetsForWords (r : Rule) (w : String) : List String :=")
+    lines.append("  (r.overrides.filter (fun o =>")
+    lines.append("    o.targetEncoded && o.kind == .exception && o.words == w)).map (fun o => o.target)")
+    lines.append("")
+    expected_total = sum(len(ts) for ts in ITA_111_5_EXPECTED_EXCEPTION_TARGETS.values())
+    group_checks = []
+    for words, targets in ITA_111_5_EXPECTED_EXCEPTION_TARGETS.items():
+        counts = " && ".join(
+            f"ts.count {lean_str(t)} == {n}"
+            for t, n in Counter(targets).items()
+        )
+        group_checks.append(
+            f"(let ts := encodedExceptionTargetsForWords rule_ITA_111_5 {lean_str(words)}; "
+            f"ts.length == {len(targets)} && {counts})"
+        )
+    lines.append("theorem ita_111_5_exception_edges_by_paragraph :")
+    lines.append(
+        "    ((rule_ITA_111_5.overrides.filter (fun o => "
+        f"o.targetEncoded && o.kind == .exception)).length == {expected_total}) &&"
+    )
+    for idx, chk in enumerate(group_checks):
+        suffix = " &&" if idx + 1 < len(group_checks) else " = true := by decide"
+        lines.append(f"    {chk}{suffix}")
     lines.append(EVALUATOR)
     for name, stmt in GOLDEN:
         lines.append(f"theorem {name} : {stmt} := by decide")
@@ -2202,6 +2283,25 @@ def main():
         for a in r["amounts"]:
             if len(a) != 3 or not isinstance(a[1], int) or not isinstance(a[2], int) or a[2] <= 0:
                 failures.append(f"{r['id']}: bad amounts entry {a!r}")
+    ita_111_5 = next((r for r in rules if r["id"] == "ITA-111-5"), None)
+    if ita_111_5 is None:
+        failures.append("ITA-111-5 missing from rules")
+    else:
+        grouped = {}
+        for o in ita_111_5["overrides"]:
+            if o["targetEncoded"] and o["kind"] == "exception":
+                grouped.setdefault(o["words"], []).append(o["target"])
+        expected_groups = {
+            w: sorted(ts)
+            for w, ts in ITA_111_5_EXPECTED_EXCEPTION_TARGETS.items()
+        }
+        actual_groups = {w: sorted(ts) for w, ts in grouped.items()}
+        if actual_groups != expected_groups:
+            failures.append(
+                "ITA-111-5 encoded exception edges grouped by words do not "
+                f"match expected target multisets: got {actual_groups!r}, "
+                f"expected {expected_groups!r}"
+            )
     cond_ids = {r["id"] for r in rules if r["conditions"]}
     if set(LOSS_CONDS.keys()) != cond_ids:
         failures.append(
