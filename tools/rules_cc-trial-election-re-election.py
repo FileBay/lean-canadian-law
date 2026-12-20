@@ -574,7 +574,7 @@ RULES = [
         "provision": "561(7)",
         "section": "561",
         "kind": "duty",
-        "actor": "the presiding justice, provincial court judge, or judge",
+        "actor": "not specified in this subsection (passive duty)",
         "statement": (
             "The accused must be put to a re-election (passive in statute) in the prescribed words "
             "or words to like effect after reading to the accused either (a) the charge on which the "
@@ -590,7 +590,7 @@ RULES = [
         "amounts": [],
         "overrides": [],
         "quote": "The accused shall be put to their re-election in the following words or in words to the like effect:",
-        "defLinks": ["CC-2-JUSTICE", "CC-2-IND"],
+        "defLinks": ["CC-2-IND"],
         "formula": None,
     },
     # --- Section 561.1 (Nunavut) ---
@@ -610,7 +610,7 @@ RULES = [
             "The prosecutor gives written consent to the re-election.",
         ],
         "amounts": [],
-        "overrides": [{"kind": "deeming", "target": "election of a mode of trial", "targetEncoded": False, "words": "is deemed to have elected a mode of trial", "note": "Recognizes the expressly deemed election; the source in this block does not identify the deeming provision, so the target remains unencoded."}],
+        "overrides": [],
         "quote": "An accused who has elected or is deemed to have elected a mode of trial may re-elect any other mode of trial at any time with the written consent of the prosecutor.",
         "defLinks": ["CC-2-PROSECUTOR"],
         "formula": None,
@@ -634,7 +634,7 @@ RULES = [
             "The re-election occurs at any time up to 60 days before the day first appointed for the trial (French: la date fixée pour son procès).",
         ],
         "amounts": [],
-        "overrides": [{"kind": "deeming", "target": "election of a mode of trial", "targetEncoded": False, "words": "is deemed to have elected a mode of trial", "note": "Recognizes the expressly deemed election; the source in this block does not identify the deeming provision, so the target remains unencoded."}],
+        "overrides": [],
         "quote": "An accused who has elected or is deemed to have elected a mode of trial but has not requested a preliminary inquiry under subsection 536.1(3) or is not entitled to make such a request under that subsection may, as of right, re-elect to be tried by any other mode of trial at any time up to 60 days before the day first appointed for the trial.",
         "defLinks": [],
         "formula": None,
@@ -657,7 +657,7 @@ RULES = [
             "The re-election occurs before the completion of the preliminary inquiry or before the 60th day after its completion.",
         ],
         "amounts": [],
-        "overrides": [{"kind": "deeming", "target": "election of a mode of trial", "targetEncoded": False, "words": "is deemed to have elected a mode of trial", "note": "Recognizes the expressly deemed election; the source in this block does not identify the deeming provision, so the target remains unencoded."}],
+        "overrides": [],
         "quote": "An accused who has elected or is deemed to have elected a mode of trial and has requested a preliminary inquiry under subsection 536.1(3) may, as of right, re-elect to be tried by the other mode of trial at any time before the completion of the preliminary inquiry or before the 60th day after its completion.",
         "defLinks": [],
         "formula": None,
@@ -802,7 +802,7 @@ RULES = [
         "provision": "561.1(9)",
         "section": "561.1",
         "kind": "duty",
-        "actor": "the presiding justice of the peace or judge",
+        "actor": "not specified in this subsection (passive duty)",
         "statement": (
             "In Nunavut, the accused must be put to a re-election (passive in statute) in the "
             "prescribed words or words to like effect after reading to the accused either (a) the "
@@ -818,7 +818,7 @@ RULES = [
         "amounts": [],
         "overrides": [],
         "quote": "The accused shall be put to their re-election in the following words or in words to the like effect:",
-        "defLinks": ["CC-2-JUSTICE", "CC-2-IND"],
+        "defLinks": ["CC-2-IND"],
         "formula": None,
     },
     {
@@ -914,7 +914,7 @@ RULES = [
         "amounts": [],
         "overrides": [],
         "quote": "If the accused re-elects under subsection 561.1(1) to be tried by a judge without a jury and does not request a preliminary inquiry under subsection 536.1(3), or if the accused re-elects any other mode of trial under subsection 561.1(2) but is not entitled to make a request for a preliminary inquiry under subsection 536.1(3), the judge shall proceed with the trial or appoint a time and place for the trial.",
-        "defLinks": ["CC-2-JUSTICE", "CC-552-JUDGE"],
+        "defLinks": ["CC-552-JUDGE"],
         "formula": None,
     },
     {
@@ -982,20 +982,19 @@ RULES.extend([
         **_S561_3_EN["CC-561-3-a"],
         "id": "CC-561-3-a-FR",
         "kind": "permission",
-        "actor": "le juge qui préside l’enquête préliminaire (French wording)",
+        "actor": "le juge de paix qui préside l’enquête préliminaire (French wording)",
         "statement": (
-            "The French text permits the justice presiding at the preliminary inquiry, on receiving "
+            "The French text permits le juge de paix presiding at the preliminary inquiry, on receiving "
             "notice for a re-election under subparagraph 561(1)(a)(ii), to put the accused to their "
             "re-election in the manner set out in subsection 561(7). The English text states a duty; "
             "the bilingual modality divergence is reserved."
         ),
         "conditions": [
             "The accused intends to re-elect under paragraph 561(1)(a) before completion of the preliminary inquiry.",
-            "French text: the justice presiding at the preliminary inquiry receives written notice under subsection 561(3), with prosecutor consent if required.",
-            "The notice is in writing and is accompanied by the prosecutor's written consent where required.",
+            "French text: le juge de paix presiding at the preliminary inquiry receives written notice under subsection 561(3), accompanied by the prosecutor's written consent where required.",
             "The intended re-election is under subparagraph 561(1)(a)(ii).",
-            "French text uses permissive wording (peut); the English duty is separately recorded as CC-561-3-a.",
         ],
+        "defLinks": ["CC-2-JUSTICE", "CC-2-PROSECUTOR"],
         "quote": "a)dans le cas d’un nouveau choix fait en vertu du sous-alinéa (1)a)(ii), appeler le prévenu à faire son nouveau choix de la manière prévue au paragraphe (7);",
     },
     {
@@ -1070,7 +1069,7 @@ def build_lean() -> str:
         "-- Generated by tools/rules_cc-trial-election-re-election.py. Do not edit by hand.",
         "-- Criminal Code Part XIX, ss. 560, 561, 561.1, 562 and 562.1 (pinned XML 2026-07-18 / current-date 2026-07-21).",
         "-- Claim #1772 (child of #1342), statement hash stmt-42468a94.",
-        "-- Design Plan v2 marked debt: all 38 rules carry prose conditions only (no typed formulas).",
+        "-- Design Plan v2 marked debt: all 40 rules carry prose conditions only (no typed formulas).",
         "import CaLaw.Rules",
         imports,
         "",
