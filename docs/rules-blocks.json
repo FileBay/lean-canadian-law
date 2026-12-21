@@ -8765,6 +8765,7 @@
           "scope": "26 rules, 208 fields (26 x 8); full EN/FR text for ss. 715.3 and 715.38-715.43",
           "found": "206 ok, 2 missing (CC-715.38-2 conditions missing trigger On approval, Error pattern 36; CC-715.4-2B defLinks missing CC-715.3-REMEDIATION, Error pattern 18), 0 wrong, 0 contestable; CC-715.42-4 accounting T1 flag confirmed false positive; 6 minor EN/FR phrasing nuances noted.",
           "artifact": "verifications/cc-remediation-agreements-b/google-gemini-helium-medium-2026-12-21.md and .json",
+          "clearsJudgementQueue": true,
           "notChecked": [
             "case law",
             "guidance divergence",
