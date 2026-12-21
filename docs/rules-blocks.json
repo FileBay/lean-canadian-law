@@ -9185,6 +9185,25 @@
           ],
           "statementHash": "stmt-972498b6",
           "clearsJudgementQueue": false
+        },
+        {
+          "layer": "cross-family-judge",
+          "who": "Independent cross-family lawyer agent (blind bilingual judge), Google Gemini (Gemini Helium (Medium))",
+          "date": "2026-12-21",
+          "sourceVersion": "Justice Canada laws-lois-xml 855cdfc65207a6906c414e09a77d7f93267c5356 (C-46 pit-date 2026-07-18, current-date 2026-07-21; S.C. 2019, c. 25 ss. 315, 316, 360, 406)",
+          "scope": "25 rules, 200 fields (Part XXVII, ss. 785–790, Form 2, and S.C. 2019, c. 25 s. 360/s. 406 transition)",
+          "found": "Clean pass: 200/200 fields ok, 0 wrong, 0 missing, 0 contestable, 0 escalations, 0 disagreements with prior run; 3 non-defect gap calls (s. 2 'justice', s. 2 'territorial division', external cross-references in CC-785-SENTENCE).",
+          "artifact": "verifications/cc-summary-conviction-commencement/google-gemini-helium-medium-2026-12-21.json",
+          "clearsJudgementQueue": true,
+          "artifactSha256": "378c984e34f684b545fed1c56b2fde42c1258ed484d47ef629e44ebc4b65813a",
+          "summaryArtifact": "verifications/cc-summary-conviction-commencement/google-gemini-helium-medium-2026-12-21.md",
+          "notChecked": [
+            "case law",
+            "guidance divergence",
+            "provisions outside the closure",
+            "versions after the pinned date"
+          ],
+          "statementHash": "stmt-62807433"
         }
       ],
       "dependsOn": [
