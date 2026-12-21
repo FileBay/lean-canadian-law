@@ -46,7 +46,7 @@ jobs:
       - name: Build the hand-written library
         uses: leanprover/lean-action@v1
         with:
-          build-args: "CaLaw"
+          build-args: "CaLaw CaLaw.Rules.Labour"
       - name: Check date selection against real rule records
         run: lake env lean tests/Layer3Cases.lean
       - name: Check rebate calculations and source history
