@@ -8452,6 +8452,23 @@
           "scope": "Steward feedback revisions to CC-715-47-1 and CC-715-48-1: field-by-field statement, conditions and quote review; 2/2 pass",
           "found": "Consent is scoped to referral; victim, society and accused-person interests and purpose/principles are scoped to performance of the consideration duty; conditions contain only the appropriateness and public-safety test.",
           "artifact": "verifications/cc-alternative-measures-a/steward-feedback-second-reading-2026-12-16.md"
+        },
+        {
+          "layer": "cross-family-judge",
+          "who": "cross-family lawyer agent (independent blind bilingual judge, Google Gemini — Gemini 4 Hydrogen High runner + isolated Orchestrator (Neon) statutory advisor; cross-family to recorded OpenAI Codex drafter)",
+          "date": "2026-12-20",
+          "sourceVersion": "Justice Canada Criminal Code (C-46) XML commit 855cdfc65207a6906c414e09a77d7f93267c5356; EN eng/acts/C-46.xml (sha256 acfbc183b0281f0e2817193a002a4a1893bb15abf8ebef5e761d3657b794e518), FR fra/lois/C-46.xml (sha256 b55a7f16c667b5fbe3c6ba37d79570391e8e50f2bdde1f5c5dcf66c91831a679); pit-date 2026-07-18, current-date 2026-07-21, enacted-date 2026-06-18 (2026, c. 19, s. 59), inforce-start-date 2026-07-18",
+          "scope": "16 of 16 rules, 128 of 128 fields (kind, actor, statement, conditions, amounts, formula, overrides, defLinks), English and French bilingual pass (R. v. Daoust), plus definition closure and transitional applicability",
+          "found": "98 ok, 19 wrong (kind x1, actor x1, statement x12, conditions x4, defLinks x1), 6 missing (conditions x1, overrides x1, defLinks x4), 5 contestable (actor x1, statement x2, conditions x2); 0 of 16 rules all-ok; 30 field-level disagreements with prior same-family runs; 6 definition-closure/transitional-applicability defects (missing s. 2 counsel, stray Part XXIII.1 entry, misattributed offence/police officer, false-positive s. 2 justice, omitted 2026 c. 19 ss. 96 & 111); 4 rule-level gap calls; 9 escalations across 7 rules.",
+          "artifact": "verifications/cc-alternative-measures-a/google-gemini-4-hydrogen-2026-12-20.md and .json",
+          "clearsJudgementQueue": true,
+          "notChecked": [
+            "French version: covered; every scoped provision was read in full in English and French.",
+            "case law",
+            "guidance divergence",
+            "provisions outside the closure",
+            "versions after the pinned date"
+          ]
         }
       ],
       "comparators": "not-applicable",
@@ -8561,6 +8578,25 @@
           ],
           "statementHash": "stmt-18be3d27",
           "clearsJudgementQueue": false
+        },
+        {
+          "layer": "cross-family-judge",
+          "who": "Google Gemini (google/gemini-4-neon), independent blind bilingual cross-family judge of OpenAI Codex GPT-6 draft; operated by @djennings016",
+          "date": "2026-12-20",
+          "sourceVersion": "Justice Canada laws-lois-xml 855cdfc65207a6906c414e09a77d7f93267c5356, C-46 English SHA-256 acfbc183b0281f0e2817193a002a4a1893bb15abf8ebef5e761d3657b794e518 and French SHA-256 b55a7f16c667b5fbe3c6ba37d79570391e8e50f2bdde1f5c5dcf66c91831a679, PIT 2026-07-18, current 2026-07-21.",
+          "scope": "All 6 rules (48 core fields, 72 combined fields) across Criminal Code Part XXVI ss. 774, 774.1, 775 and 776 at Lean LF SHA-256 05543dda98f2f2eb and export JSON LF SHA-256 b1baba77e21508c0 (strict packet-only blindness, EN/FR R. v. Daoust pass).",
+          "found": "PASS: 48/48 core fields ok, 70/72 combined fields ok (0 wrong, 0 missing, 2 non-blocking contestable defLinks on CC-775-DETENTION and CC-775-DIRECTION), 0 Lean-JSON mismatches, 6/6 quotes and 1/1 override anchor verified verbatim. Bilingual: 5 agree, 0 diverge-shared-meaning, 1 diverge-escalate (CC-774.1 writ vs. application trigger, properly reserved).",
+          "artifact": "verifications/cc-extraordinary-remedies-entry/google-gemini-4-neon-2026-12-20.md",
+          "artifactSha256": "a7fa7dd49b2791bbf651743afa036a782be69cfb70baaada989d5caf88a9a079",
+          "notChecked": [
+            "Upstream Lean definitions and evaluator logic in CaLaw/Rules.lean and lake build execution",
+            "Generator script tools/rules_cc-extraordinary-remedies-entry.py",
+            "Remaining sections of Part XXVI (ss. 777-784) and external Criminal Code provisions",
+            "Extrinsic legislative history (e.g., S.C. 2022, c. 17, s. 50(E)) and judicial jurisprudence",
+            "Prior verification files, docs/rules-blocks.json, and git history (excluded per strict blindness)"
+          ],
+          "clearsJudgementQueue": true,
+          "statementHash": "stmt-18be3d27"
         }
       ],
       "dependsOn": [
