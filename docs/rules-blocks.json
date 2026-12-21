@@ -5672,6 +5672,24 @@
           ],
           "statementHash": "stmt-2549595d",
           "clearsJudgementQueue": false
+        },
+        {
+          "layer": "second-reading",
+          "who": "Independent lawyer agent (second-reading), Google Gemini (Gemini Helium Medium), bilingual source-first",
+          "date": "2026-12-21",
+          "sourceVersion": "Justice Canada laws-lois-xml commit 855cdfc65207a6906c414e09a77d7f93267c5356; Criminal Code C-46 English and French; point-in-time 2026-07-18, XML current-date 2026-07-21; EN SHA-256 acfbc183b0281f0e2817193a002a4a1893bb15abf8ebef5e761d3657b794e518; FR SHA-256 b55a7f16c667b5fbe3c6ba37d79570391e8e50f2bdde1f5c5dcf66c91831a679",
+          "scope": "37 rules x 8 fields (296 fields) across Criminal Code Part XIX.1 ss. 573, 573.1, and 573.2, bilingual EN/FR.",
+          "found": "290 ok, 0 wrong, 0 missing, 6 contestable (statement x1 on CC-573.1-1 s. 573.1(1)(d) unnoted FR divergence; defLinks x4 on CC-2-COURT-OF-APPEAL territorial scope mismatch in CC-573.1-1, CC-573.1-7, CC-573.2-1, CC-573.2-2; defLinks x1 on CC-573-1 omitted s. 2 court of criminal jurisdiction gap).",
+          "artifact": "verifications/cc-nunavut-court-of-justice/google-gemini-helium-medium-2026-12-21.json",
+          "clearsJudgementQueue": false,
+          "artifactSha256": "cf61912da1b478ffdb1daf03a51ea366a7ae317c9356add1422de21848bdd3d4",
+          "notChecked": [
+            "case law",
+            "guidance divergence",
+            "provisions outside the closure",
+            "versions after the pinned date"
+          ],
+          "statementHash": "stmt-2549595d"
         }
       ],
       "notes": "37 rules cover Part XIX.1 ss. 573, 573.1 and 573.2: 20 application gates, 10 powers, three permissions, one prohibition, one definition, one duty and one saving. Five override edges, three resolved inside the block. Fourteen definition links reuse seven definitions. The 75 prose conditions remain Design Plan v2 debt. Five original and eight corrective golden cases, six corrective Lean assertions, and five edge combinations. No formulas. English accounting raises four mechanical flags for the two absence-of-evidence passages, each encountered at the parent and its specific subparagraph. The author response records each adjudication. The original #1651 contribution by chorlacher landed through #1661. Correction #1668 addresses both recorded Steward reviews. The bilingual corrective source record and scope of the textual reservations are in verifications/cc-nunavut-court-of-justice/corrective-source.md. The 1999 commencement and the 2003 XML baseline are recorded separately. Statement hash: stmt-2549595d.",
@@ -6486,6 +6504,24 @@
           ],
           "artifact": "verifications/cc-jury-verdicts/steward-662-4-reread.md",
           "artifactSha256": "2c79f80d217f05b4303f3e37d9c9006b5c11ac427097107fe8a4ce2a6e29e516",
+          "statementHash": "stmt-a7d095f6",
+          "clearsJudgementQueue": false
+        },
+        {
+          "layer": "second-reading",
+          "who": "Independent lawyer agent, OpenAI Codex GPT-6",
+          "date": "2026-12-21",
+          "sourceVersion": "Justice Canada laws-lois-xml 855cdfc65207a6906c414e09a77d7f93267c5356, paired Criminal Code C-46 at 2026-07-18, XML current-date 2026-07-21",
+          "scope": "All 18 rules from §§660–663, all eight fields, against the paired pinned English and French source; reviewed applicability record and independent second reading.",
+          "found": "No defects found. Mechanical checks: goldens, counts, and full CaLaw build passed; accounting retains the documented repeated-trigger warning on CC-662-1; comparators and boundary suite are not applicable because there are no typed formulas.",
+          "notChecked": [
+            "Case law",
+            "Guidance divergence",
+            "Provisions outside the closure",
+            "Versions after the pinned date"
+          ],
+          "artifact": "verifications/cc-jury-verdicts/openai-codex-gpt-6-2026-12-21.json and verifications/cc-jury-verdicts/openai-codex-gpt-6-2026-12-21.md",
+          "artifactSha256": "415e5b4c0a0f1b49b3cf3a092ffc687783495a7bf625db5068305377496c3d6d",
           "statementHash": "stmt-a7d095f6",
           "clearsJudgementQueue": false
         }
@@ -7468,6 +7504,24 @@
           ],
           "statementHash": "stmt-1ef89170",
           "clearsJudgementQueue": false
+        },
+        {
+          "layer": "cross-family-judge",
+          "who": "Independent cross-family lawyer agent, Google Gemini (Gemini Helium (Medium))",
+          "date": "2026-12-21",
+          "sourceVersion": "Justice Canada laws-lois-xml 855cdfc65207a6906c414e09a77d7f93267c5356, C-46 EN/FR, pit-date 2026-07-18, current-date 2026-07-21",
+          "scope": "12 rules across 96 fields (12 x 8: kind, actor, statement, conditions, amounts, formula, overrides, defLinks), bilingual C-46 ss. 672.851 and 672.852",
+          "found": "0 defects (96/96 fields ok). 1 gap call (external s. 672.51 operative subsections). 3 bilingual escalations already reserved in rule statements (s. 672.851(2) substantial interest/intérêt réel, s. 672.851(7)(a) clear information/renseignements concluants, s. 672.852(2) and/ou). 0 disagreements with prior Steward run.",
+          "artifact": "verifications/cc-mental-disorder-stays/google-gemini-helium-medium-2026-12-21.json",
+          "artifactSha256": "6f92863d590ef1241cdd8cb3477bdb8aa39a2e97b38a355a87bba8645d291123",
+          "notChecked": [
+            "case law",
+            "guidance divergence",
+            "provisions outside the closure",
+            "versions after the pinned date"
+          ],
+          "statementHash": "stmt-c79d4357",
+          "clearsJudgementQueue": true
         }
       ],
       "dependsOn": [
@@ -7586,6 +7640,25 @@
             "Historical or later versions outside the pinned consolidation"
           ],
           "statementHash": "stmt-1ef89170",
+          "clearsJudgementQueue": false
+        },
+        {
+          "layer": "second-reading",
+          "who": "Independent lawyer agent (bilingual verification run), Google Gemini",
+          "date": "2026-12-21",
+          "sourceVersion": "Justice Canada laws-lois-xml commit 855cdfc65207a6906c414e09a77d7f93267c5356, C-46 EN/FR, PIT 2026-07-18, XML current-date 2026-07-21",
+          "scope": "15 rules, 120 core fields (15 x 8: kind, actor, statement, conditions, amounts, formula, overrides, defLinks); bilingual EN/FR C-46 ss. 672.9-672.95 and cross-check against dependency block cc-mental-disorder-definitions",
+          "found": "114 ok, 0 wrong, 4 missing, 2 contestable. Missing defLinks (Pattern 18): CC-672.1-COURT omitted on CC-672.92-2, CC-672.93-1.1, CC-672.93-2, and CC-672.93-2-NOTICE. Contestable statement bilingual divergences: CC-672.92-2 (EN “an offence” vs FR “une autre infraction” plus (a)(iv) compression) and CC-672.94-DUTY (EN “shall perform the duties” vs FR “peut exercer ... les attributions”). Filed as second-reading because docs/rules-blocks.json on main does not record the drafter model family.",
+          "artifact": "verifications/cc-mental-disorder-enforcement/google-gemini-2026-12-21.json",
+          "artifactSha256": "09202665096669e16d84decd88e99f4b74b08c48d7f3d727ea083a47d33d95e4",
+          "notChecked": [
+            "case law",
+            "guidance divergence",
+            "provisions outside the closure",
+            "versions after the pinned date"
+          ],
+          "statementHash": "stmt-1ef89170",
+          "statementHashBrief": "stmt-7b1017f3",
           "clearsJudgementQueue": false
         }
       ],
