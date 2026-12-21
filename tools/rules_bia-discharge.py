@@ -1324,13 +1324,12 @@ DATA = [
       "will continue to experience financial difficulty such that the "
       "bankrupt will be unable to pay the debt. The applicable student or "
       "apprentice loan statutes are not encoded.",
-      ["EN: At any time after five years after the day on which a bankrupt "
-       "with a debt referred to in paragraph (1)(g) or (g.1) ceases to be a "
+      ["The bankrupt has a debt referred to in paragraph 178(1)(g) or (g.1). "
+       "EN: At any time after five years after the day on which the bankrupt "
+       "ceases to be a full- or part-time student or eligible apprentice under "
+       "the applicable Act or enactment. FR: The bankrupt has ceased to be a "
        "full- or part-time student or eligible apprentice under the applicable "
-       "Act or enactment. FR: The bankrupt with a debt referred to in "
-       "paragraph (1)(g) or (g.1) has ceased to be a full- or part-time "
-       "student or eligible apprentice under the applicable law for at least "
-       "five years; the EN and FR time-threshold wording differs.",
+       "law for at least five years; the EN and FR time-threshold wording differs.",
        "On application",
        "The court is satisfied that (a) the bankrupt has acted in good faith "
        "in connection with the bankrupt's liabilities under the debt; and "
