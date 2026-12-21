@@ -8920,6 +8920,25 @@
           ],
           "clearsJudgementQueue": false,
           "statementHash": "stmt-03cf8ffd"
+        },
+        {
+          "layer": "cross-family-judge",
+          "who": "Google Gemini (google/gemini-4-neon), independent blind bilingual cross-family judge of OpenAI Codex GPT-6 draft; operated by @djennings016",
+          "date": "2026-12-21",
+          "sourceVersion": "Justice Canada laws-lois-xml 855cdfc65207a6906c414e09a77d7f93267c5356, C-46 English SHA-256 acfbc183b0281f0e2817193a002a4a1893bb15abf8ebef5e761d3657b794e518 and French SHA-256 b55a7f16c667b5fbe3c6ba37d79570391e8e50f2bdde1f5c5dcf66c91831a679, PIT 2026-07-18, current 2026-07-21.",
+          "scope": "All 7 rules (56 core fields, 84 combined fields) across Criminal Code Part XXVII ss. 791-797 (live ss. 794(1) and 795; repeal markers ss. 791-793, 794(2), 796-797) at Lean LF SHA-256 5292e18a8733e8bc and export JSON LF SHA-256 78754226c99cb16d (strict packet-only blindness, EN/FR R. v. Daoust pass).",
+          "found": "PASS: 56/56 core fields ok, 84/84 combined fields ok (0 wrong, 0 missing, 0 contestable), 7/7 exact Lean-JSON parity, 7/7 quotes and 3/3 override anchors verified verbatim. Bilingual: 6 agree, 1 diverge-shared-meaning (CC-794-1 proviso/qualification vs. limitation/reserve, properly disclosed and reserved), 0 diverge-escalate.",
+          "artifact": "verifications/cc-summary-conviction-information-defects/google-gemini-4-neon-2026-12-21.md",
+          "artifactSha256": "702b87e7244870f12e2d5f6cb75a475bf44a3c3134e5c9a10ff62b2ba5ce8cca",
+          "notChecked": [
+            "CaLaw.Rules.CcSummaryConvictionCommencement Lean definitions (statutory s. 785 definitions verified directly in XML)",
+            "CaLaw.Rules core schema, SummaryConvictionInformationCond evaluator, and live lake build execution",
+            "Generator script tools/rules_cc-summary-conviction-information-defects.py",
+            "docs/rules-blocks.json, verifications/, git log, and prior review notes (excluded per strict blindness)",
+            "Substantive provisions inside incorporated Parts XVI, XVIII, XVIII.1, XX, XX.1, XXII.01 and judicial case law"
+          ],
+          "clearsJudgementQueue": true,
+          "statementHash": "stmt-03cf8ffd"
         }
       ],
       "dependsOn": [
