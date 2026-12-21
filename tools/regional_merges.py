@@ -68,6 +68,31 @@ def independent(reviews, pr, holder):
             and any(r["state"]=="APPROVED" and r["commit_id"]==pr["head"]["sha"]
                     for r in decisions.values()))
 
+# Owner-authorized exception for the audited NBC 2020 source review round.
+# See docs/nbc-review-round.md. No future revision inherits this decision.
+NBC_ROUND = {
+    ("nbc-part3-fire-protection", "rules"): "d70a5230c839a56354a258563553f7ad6d596d1f",
+    ("nbc-part3-fire-protection", "logic"): "a1d22367738ecaf679d18a4d8faaaaf18e2eb47f",
+    ("nbc-part3-fire-protection", "meaning"): "6921334500bd076cdc876a59afefec8ffc4a65e7",
+    ("nbc-part9-spatial-separation", "rules"): "dfa6ec748791d73a8a9adc55b2ab16e0ef82924c",
+    ("nbc-part9-spatial-separation", "logic"): "51397f32e91ef4c3b73aa5b1f0c7220a764cd7a0",
+    ("nbc-part9-spatial-separation", "meaning"): "633c51e090d68df11f1385bac6e129ecf3a8d469",
+}
+
+def owner_round(get, full, pr, key, layer, files, reviews):
+    pinned = NBC_ROUND.get((key, layer))
+    if (not pinned or full != CENTRAL or pr["head"]["sha"] != pinned
+            or pr["user"]["id"] != 812376 or (pr.get("merged_by") or {}).get("id") != 812376
+            or len(files) != 1 or files[0]["status"] != "added"
+            or any(r["state"] == "CHANGES_REQUESTED" for r in reviews)):
+        return False
+    path = f"contributions/{key}/{layer}.md"
+    if files[0]["filename"] != path:
+        return False
+    def blob(ref):
+        return get(f"{CENTRAL}/contents/{path}?ref={ref}")["sha"]
+    return blob(pinned) == blob(pr["merge_commit_sha"])
+
 def reconcile(registry, repo, number, get=read):
     full = "richardsondx/"+repo
     path = f"{full}/pulls/{number}"
@@ -103,7 +128,11 @@ def reconcile(registry, repo, number, get=read):
     if reason:
         return reason
     reviews = get(path+"/reviews?per_page=100",True)
-    if not independent(reviews,pr,task.get("holder")):
+    if independent(reviews,pr,task.get("holder")):
+        pass
+    elif owner_round(get, full, pr, key, layer, files, reviews):
+        print(f"Owner exception for agent-reviewed NBC source artifact {key}/{layer} at {pr['head']['sha']}")
+    else:
         if __package__:
             from .steward_text import approved
         else:
