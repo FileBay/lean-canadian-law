@@ -2212,7 +2212,23 @@ second reading must compare each conjunctive or disjunctive statutory
 limb in a computational `definition` rule against its structured
 `conditions` field, including exclusions and carve-outs.
 
-### 116. Paragraph chapeau cutoff and carve-out omitted from a compressed multi-paragraph definition
+### 116. A counterfactual restatement left circular
+
+A rule said another definition applies "as" a subsection
+restates it, without stating the operative changes made by that
+restatement. The pointer looked complete but concealed the
+substance. Instance: Income Tax Act s. 125(7),
+`ITA-125-7-AAII`, originally referred to paragraphs (a),
+(b)(iii) and the income-or-loss definition "as subsection 125(7)
+restates them", omitting the active-asset capital gain/loss
+exclusions, connected-corporation dividends, specified investment
+business income or loss, and qualifying life insurance amounts.
+Check: when a provision substitutes or restates statutory text,
+compare each substituted paragraph with the official source and
+state the operative changes; a pointer to the restatement alone
+does not encode those changes.
+
+### 117. Paragraph chapeau cutoff and carve-out omitted from a compressed multi-paragraph definition
 
 A `definition` rule summarizing a multi-paragraph enumeration drops a
 paragraph chapeau's temporal acquisition gate and internal
@@ -2233,7 +2249,7 @@ multi-paragraph definitions, check each paragraph's own chapeau
 individually in English and French for temporal cutoffs and internal
 carve-outs, not only its inner subparagraph thresholds.
 
-### 117. Trailing subparagraph-scoped exception generalized across sibling subparagraphs
+### 118. Trailing subparagraph-scoped exception generalized across sibling subparagraphs
 
 A statutory exception placed after a multi-subparagraph list and
 expressly limited to named subparagraphs (`"other than any property
