@@ -5244,6 +5244,7 @@
           "scope": "26 rules, 208 fields (all 8 core fields per rule), 2 external override edges, 43 definition links, 30 prose conditions across Part XVIII §§ 536.3–539.",
           "found": "207 ok, 0 wrong, 1 missing (CC-537-1-g conditions: empty list omits temporal precondition 'after hearing any evidence that has been given on behalf of either of them', Pattern 33/35), 0 contestable. Layers 0–2 clean. 1 disagreement with prior second-reading (OpenAI Codex GPT-6, 0 defects).",
           "artifact": "verifications/cc-preliminary-inquiry-preparation/google-gemini-2026-12-21.json",
+          "clearsJudgementQueue": true,
           "artifactSha256": "4fc88dad7e30616753f592f6efd43f8dffe2700e997ec6d0f700af1d28612d20",
           "statementHash": "stmt-aa1c5b41",
           "notChecked": [
