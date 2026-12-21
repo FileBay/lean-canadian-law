@@ -11203,6 +11203,180 @@ def MiscarriageReviewCase.newPartXXIVHearingAvailable (c : MiscarriageReviewCase
   c.remedyGate &&
     (c.qualifyingFinding == some .dangerousOffender || c.qualifyingFinding == some .longTermOffender)
 
+inductive CommissionServicePattern where
+  | fullTime | partTime
+  deriving DecidableEq, BEq, Repr, Inhabited
+
+inductive CommissionChiefAvailability where
+  | available | absent | incapacitated | vacant
+  deriving DecidableEq, BEq, Repr, Inhabited
+
+/-- Experience and standing facts at appointment. -/
+structure CommissionAppointmentQualifications where
+  provincialBarMemberInGoodStanding : Bool := false
+  yearsOfCriminalLawPractice : Nat := 0
+  deriving Repr, Inhabited
+
+def CommissionAppointmentQualifications.meetsExperienceClass
+    (q : CommissionAppointmentQualifications) : Bool :=
+  q.provincialBarMemberInGoodStanding && 10 ≤ q.yearsOfCriminalLawPractice
+
+/-- Commencement and appointment facts for the encoded Part XXI.2 version. -/
+structure CommissionEstablishmentCase where
+  miscarriageReviewApplicationMadeToCommission : Bool := false
+  ministerRecommendsAppointment : Bool := false
+  section3SubstitutionInForce : Bool := false
+  partXXI1MiscarriageReviewApplicationAfterCommencement : Bool := false
+  ministerMakingRecommendations : Bool := false
+  appointingOtherCommissioner : Bool := false
+  governorInCouncilFindsRelevantKnowledgeAndExperience : Bool := false
+  chiefQualifications : Option CommissionAppointmentQualifications := none
+  otherQualifications : List CommissionAppointmentQualifications := []
+  outsideClassMinimumPossible : Bool := false
+  chiefAvailability : CommissionChiefAvailability := .available
+  otherCommissionerActingCandidateQualifications : Option CommissionAppointmentQualifications := none
+  actingChiefAuthorized : Bool := false
+  actingPeriodDays : Nat := 0
+  governorInCouncilApprovesExtendedActing : Bool := false
+  appointmentWithTermFixed : Bool := false
+  staggeringPossible : Bool := false
+  removalForCause : Bool := false
+  travelOrLivingExpenseIncurredOnDuty : Bool := false
+  servicePattern : CommissionServicePattern := .fullTime
+  absentFromOrdinaryWorkplace : Bool := false
+  absentFromOrdinaryResidence : Bool := false
+  paymentFollowsTreasuryBoardDirectives : Bool := false
+  expenseReasonable : Bool := false
+  deriving Repr, Inhabited
+
+inductive CommissionEstablishmentCond where
+  | applicant | appoint | reviewMandate | diversityConsideration | otherAppointment
+  | relevantKnowledgeAndExperience | qualifiedRoster | outsideClassTarget
+  | authorizeActing | actingApprovalRequired | termFixed | removeForCause | expensePayment
+  deriving DecidableEq, BEq, Repr, Inhabited
+
+def CommissionEstablishmentCase.roster (c : CommissionEstablishmentCase) :
+    List CommissionAppointmentQualifications :=
+  c.chiefQualifications.toList ++ c.otherQualifications
+
+def CommissionEstablishmentCase.qualifiedRoster (c : CommissionEstablishmentCase) : Bool :=
+  c.chiefQualifications.any CommissionAppointmentQualifications.meetsExperienceClass &&
+    c.roster.length ≤ 3 * (c.roster.filter CommissionAppointmentQualifications.meetsExperienceClass).length
+
+def CommissionEstablishmentCase.outsideClassMinimumMet (c : CommissionEstablishmentCase) : Bool :=
+  c.roster.length ≤ 2 * (c.roster.filter (fun q => !q.meetsExperienceClass)).length
+
+def CommissionEstablishmentCase.calendarYearStaggerMet
+    (calendarTermEnds : List Nat) (year : Nat) : Bool :=
+  2 * (calendarTermEnds.filter (· == year)).length ≤ calendarTermEnds.length
+
+def CommissionEstablishmentCond.eval (c : CommissionEstablishmentCase) :
+    CommissionEstablishmentCond → Bool
+  | .applicant => c.miscarriageReviewApplicationMadeToCommission
+  | .appoint => c.ministerRecommendsAppointment
+  | .reviewMandate => c.section3SubstitutionInForce && c.partXXI1MiscarriageReviewApplicationAfterCommencement
+  | .diversityConsideration => c.ministerMakingRecommendations
+  | .otherAppointment => c.appointingOtherCommissioner
+  | .relevantKnowledgeAndExperience => c.governorInCouncilFindsRelevantKnowledgeAndExperience
+  | .qualifiedRoster => c.qualifiedRoster
+  | .outsideClassTarget => c.outsideClassMinimumPossible
+  | .authorizeActing => c.chiefAvailability != .available &&
+      c.otherCommissionerActingCandidateQualifications.any CommissionAppointmentQualifications.meetsExperienceClass
+  | .actingApprovalRequired =>
+      c.actingChiefAuthorized && 90 < c.actingPeriodDays && !c.governorInCouncilApprovesExtendedActing
+  | .termFixed => c.appointmentWithTermFixed
+  | .removeForCause => c.removalForCause
+  | .expensePayment => c.travelOrLivingExpenseIncurredOnDuty && c.paymentFollowsTreasuryBoardDirectives &&
+      c.expenseReasonable &&
+      match c.servicePattern with
+      | .fullTime => c.absentFromOrdinaryWorkplace
+      | .partTime => c.absentFromOrdinaryResidence
+
+def CommissionEstablishmentCase.termMaximumYears (c : CommissionEstablishmentCase) : Option Nat :=
+  if c.appointmentWithTermFixed then some 7 else none
+
+def CommissionEstablishmentCase.staggeringRequired (c : CommissionEstablishmentCase) : Bool :=
+  c.appointmentWithTermFixed && c.staggeringPossible
+
+/-- Deposit occurs at a post office. After delivery the protected stage ends
+when the addressee or someone reasonably considered authorized by the
+addressee to receive mail takes possession. -/
+inductive MailCustodyStage where
+  | unspecified | beforeDeposit | depositedBeforeDelivery
+  | deliveredBeforeReceipt | receivedByAddresseeOrAuthorizedPerson
+  deriving DecidableEq, BEq, Repr, Inhabited
+
+/-- Alternative readings of the key-copy qualification in s. 356(1)(a.1). -/
+inductive MailKeyCopyReading where
+  | english | french
+  deriving DecidableEq, BEq, Repr, Inhabited
+
+structure MailPropertyCase where
+  stopsMailConveyance : Bool := false
+  intendsToRobConveyance : Bool := false
+  intendsToSearchConveyance : Bool := false
+  stealsItem : Bool := false
+  itemSentByPost : Bool := false
+  custodyStage : MailCustodyStage := .unspecified
+  isMailConveyingContainerOrCovering : Bool := false
+  /-- Includes a padlock adopted for use by the Canada Post Corporation. -/
+  isKeySuitedToCanadaPostLock : Bool := false
+  isKeySuitedToMailReceptacleOrDevice : Bool := false
+  keyIsCopy : Bool := false
+  makesPossessesOrUsesKey : Bool := false
+  intendsParagraphAOffence : Bool := false
+  possessesItem : Bool := false
+  knowsItemUsedInParagraphAOrA1Offence : Bool := false
+  knowsParagraphAOrA1OffenceCommittedInRespectOfItem : Bool := false
+  fraudulentlyRedirectsItem : Bool := false
+  fraudulentlyCausesRedirectionOfItem : Bool := false
+  proceedingsUnderSection356 : Bool := false
+  deriving Repr, Inhabited
+
+inductive MailPropertyCond where
+  | stopConveyance | section356Offence | stealPostalItem | stealMailContainer | stealCanadaPostKey
+  | keyWithIntent | knowingPossession | fraudulentRedirection | valueNeedNotBeProved
+  deriving DecidableEq, BEq, Repr, Inhabited
+
+def MailPropertyCase.stealsPostalItem (c : MailPropertyCase) : Bool :=
+  c.stealsItem && c.itemSentByPost &&
+    (c.custodyStage == .depositedBeforeDelivery || c.custodyStage == .deliveredBeforeReceipt)
+
+def MailPropertyCase.stealsMailContainer (c : MailPropertyCase) : Bool :=
+  c.stealsItem && c.isMailConveyingContainerOrCovering
+
+def MailPropertyCase.stealsCanadaPostKey (c : MailPropertyCase) : Bool :=
+  c.stealsItem && c.isKeySuitedToCanadaPostLock
+
+/-- The English reading admits an original receptacle key. Both readings
+require a copy for the Canada Post lock alternative. -/
+def MailPropertyCase.keyWithIntent (c : MailPropertyCase) (reading : MailKeyCopyReading) : Bool :=
+  c.makesPossessesOrUsesKey && c.intendsParagraphAOffence &&
+    ((c.keyIsCopy && c.isKeySuitedToCanadaPostLock) ||
+      (c.isKeySuitedToMailReceptacleOrDevice && (c.keyIsCopy || reading == .english)))
+
+def MailPropertyCase.knowingPossession (c : MailPropertyCase) : Bool :=
+  c.possessesItem && (c.knowsItemUsedInParagraphAOrA1Offence ||
+    c.knowsParagraphAOrA1OffenceCommittedInRespectOfItem)
+
+def MailPropertyCase.fraudulentRedirection (c : MailPropertyCase) : Bool :=
+  c.itemSentByPost && (c.fraudulentlyRedirectsItem || c.fraudulentlyCausesRedirectionOfItem)
+
+def MailPropertyCond.eval (c : MailPropertyCase) (reading : MailKeyCopyReading) :
+    MailPropertyCond → Bool
+  | .stopConveyance =>
+    c.stopsMailConveyance && (c.intendsToRobConveyance || c.intendsToSearchConveyance)
+  | .section356Offence =>
+    c.stealsPostalItem || c.stealsMailContainer || c.stealsCanadaPostKey ||
+      c.keyWithIntent reading || c.knowingPossession || c.fraudulentRedirection
+  | .stealPostalItem => c.stealsPostalItem
+  | .stealMailContainer => c.stealsMailContainer
+  | .stealCanadaPostKey => c.stealsCanadaPostKey
+  | .keyWithIntent => c.keyWithIntent reading
+  | .knowingPossession => c.knowingPossession
+  | .fraudulentRedirection => c.fraudulentRedirection
+  | .valueNeedNotBeProved => c.proceedingsUnderSection356
+
 structure Rule where
   id : String
   provision : String
@@ -11293,6 +11467,8 @@ structure Rule where
   generalPeaceBondCond : Option (GeneralPeaceBondSection × GeneralPeaceBondCond) := none
   personalInjuryBondCond : Option (PersonalInjuryBondRoute × PersonalInjuryBondCond) := none
   miscarriageReviewCond : Option MiscarriageReviewCond := none
+  mailPropertyCond : Option MailPropertyCond := none
+  commissionEstablishmentCond : Option CommissionEstablishmentCond := none
   commissionEvidenceCond : Option CommissionEvidenceCond := none
   ccBhtCond : Option CcBhtCond := none
   /-- Alternative sets of jointly required facts for Division IV applicability. -/
