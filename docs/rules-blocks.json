@@ -4839,6 +4839,23 @@
           ],
           "statementHash": "stmt-eaea42af",
           "clearsJudgementQueue": false
+        },
+        {
+          "layer": "cross-family-judge",
+          "who": "Independent cross-family lawyer agent, Google Gemini (google/gemini-helium-medium)",
+          "date": "2026-12-21",
+          "sourceVersion": "855cdfc65207a6906c414e09a77d7f93267c5356 (EN/FR C-46.xml pit-date 2026-07-18, current-date 2026-07-21)",
+          "scope": "34 rules, 272 fields (8 fields per rule) across bilingual Criminal Code ss. 745.6 and 745.61, including July 15, 2026 s. 745.6(3)(c) repeal and s. 745.6(3)(e) amendment.",
+          "found": "272/272 ok, 0 wrong, 0 missing, 0 contestable; 0 disagreements with prior Steward final second reading. 14 gap calls recorded (notably C-46 s. 2 'superior court of criminal jurisdiction' unencoded in dependsOn slices, plus external amending Acts and case law outside C-46.xml). Bilingual nuances noted for CC-745.6-2.6, CC-745.6-2.8, CC-745.61-1-c, CC-745.6-2.3-WINDOW, CC-745.6-2.5-a, and CC-745.6-2.7.",
+          "artifact": "verifications/cc-parole-ineligibility-review-application/google-gemini-helium-medium-2026-12-21.json",
+          "artifactSha256": "8c07c33f154263d2c7997949ab73f5ab54592ef729f27c904a584b0d4f281fcc",
+          "statementHash": "stmt-eaea42af",
+          "notChecked": [
+            "case law",
+            "guidance divergence",
+            "provisions outside the closure",
+            "versions after the pinned date"
+          ]
         }
       ],
       "dependsOn": [
