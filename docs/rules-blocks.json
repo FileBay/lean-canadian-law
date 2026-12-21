@@ -9021,6 +9021,23 @@
           ],
           "statementHash": "stmt-18be3d27",
           "clearsJudgementQueue": false
+        },
+        {
+          "layer": "cross-family-judge",
+          "who": "Independent cross-family lawyer agent, Google Gemini",
+          "date": "2026-12-21",
+          "sourceVersion": "855cdfc65207a6906c414e09a77d7f93267c5356 (EN C-46.xml pit-date 2026-07-18; FR C-46.xml pit-date 2026-07-18)",
+          "scope": "23 rules x 8 fields (184 verdicts), bilingual operative C-46 Body (ss. 770-773), point-in-time 2026-07-18",
+          "found": "182/184 fields ok, 0 wrong, 0 missing, 2 contestable (CC-771-4-NO-WRIT statement and CC-771-3.1-ISSUE conditions: individualized-depositor writ bar vs unqualified EN/FR text); 1 escalation for Layer 6 adjudication; 2 gap calls (s. 771(1)(a) EN-only counsel wording already reserved; external provincial civil tariffs). Documented CC-770-1 T1 false positive confirmed.",
+          "artifact": "verifications/cc-recognizances-default-enforcement/google-gemini-2026-12-21.json",
+          "artifactSha256": "812cdc8eebacd5adff68ad642bfd3b3931078369aef09d3536414b5dd4c6009e",
+          "notChecked": [
+            "case law",
+            "guidance divergence",
+            "provisions outside the closure",
+            "versions after the pinned date"
+          ],
+          "statementHash": "stmt-18be3d27"
         }
       ],
       "dependsOn": [
