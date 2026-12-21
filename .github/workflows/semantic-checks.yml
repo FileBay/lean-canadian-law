@@ -65,6 +65,8 @@ jobs:
         run: python3 tools/semantics/v2.py prepare
       - name: Semantica binding checks
         id: semantica
+        env:
+          LEAN_NUM_THREADS: "1"
         uses: richardsondx/semantica/.github/actions/semantica-check@88cd5754ad40a5fe5449420aaf77685029b64f15
         with:
           semantica-ref: "88cd5754ad40a5fe5449420aaf77685029b64f15"
