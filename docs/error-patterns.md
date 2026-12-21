@@ -2211,3 +2211,43 @@ and numbers, and does not check condition completeness; a manual bilingual
 second reading must compare each conjunctive or disjunctive statutory
 limb in a computational `definition` rule against its structured
 `conditions` field, including exclusions and carve-outs.
+
+### 116. Paragraph chapeau cutoff and carve-out omitted from a compressed multi-paragraph definition
+
+A `definition` rule summarizing a multi-paragraph enumeration drops a
+paragraph chapeau's temporal acquisition gate and internal
+non-arm's-length carve-out from both its `statement` and its
+structured `conditions` list (`conditions = []`), while retaining the
+paragraph's dollar and age thresholds in `statement` and `amounts`.
+Because the chapeau limits do not appear in `statement`, neither
+prose-vs-conditions consistency nor number accounting flags the
+omission. Instance: Income Tax Regulations (`C.R.C., c. 945`)
+paragraph `1102(1)(e)` (`ITR-1102-1` in `ita-cca`, Finding #562),
+whose summary carried the `$200`, `$215/sq m`, `pre-1900`, and
+`100-year / $1,000` thresholds but omitted the chapeau requirement that
+the property be acquired `"after November 12, 1981"` (`"après le 12
+novembre 1981"`) and the carve-out for non-arm's-length acquisitions
+(ignoring `s. 251(5)(b)` rights) where `subsection 1102(14)` applies.
+Check: no complete mechanical form; when auditing compressed
+multi-paragraph definitions, check each paragraph's own chapeau
+individually in English and French for temporal cutoffs and internal
+carve-outs, not only its inner subparagraph thresholds.
+
+### 117. Trailing subparagraph-scoped exception generalized across sibling subparagraphs
+
+A statutory exception placed after a multi-subparagraph list and
+expressly limited to named subparagraphs (`"other than any property
+described in subparagraph (i) or (ii) where..."` / `"à l'exception des
+biens visés aux sous-alinéas (i) ou (ii)..."`) is paraphrased at the
+top of the summary as governing the entire paragraph, overbroadly
+extending the exception to sibling subparagraphs outside its text.
+Instance: Income Tax Regulations (`C.R.C., c. 945`) paragraph
+`1102(1)(e)` (`ITR-1102-1` in `ita-cca`, Finding #563), where the
+statement wrote `"(e) non-Canadian art/tapestries/antiques..."`,
+improperly extending the `Reg 1104(10)(a)` Canadian-creator carve-out
+to subparagraph `(e)(iii)` (pre-1900 engravings/maps) and subparagraph
+`(e)(iv)` (`>100-year` antiques costing `>= $1,000`) when the enacted
+text limits it strictly to `(e)(i)` and `(e)(ii)`. Check: no complete
+mechanical form; second-reading checks must verify the exact
+subparagraph scope (`(i) or (ii)` vs. `(i)–(iv)`) of every trailing
+exception in both English and French XML.
