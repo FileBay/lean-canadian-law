@@ -84,7 +84,7 @@
   "freshness_inputs": {
     "source_sha256": "ef02d25c905f46e4d46e3073f827398db83871a975acec163e64a74ec78eec21",
     "interpretation_sha256": "1742edbd24a87231843956d49432f33036a6a02ca5130cc3b6fccf5a279eb65b",
-    "declaration_fingerprint": "84d140b93a71f60cdfaf5dd6aaae3c7246f3a4bc11781f8561eb0c6366564174",
+    "declaration_fingerprint": "de8ed51756c7970df892ff12cc3c1ec5ac36c2c6ef5ffaf2f4ff8ef7bb14b049",
     "toolchain": "leanprover/lean4:v4.23.0",
     "binding_sha256": "5b29b312e63e56656c81d01e877c2b0c6b12b508739fb25dcffe3c2ad46e2c1d"
   },
@@ -149,5 +149,5 @@
     "dependencies": [],
     "expected_scope": "Criminal Code 795 (CC-795-XVIII.1). Typed condition before overrides. Test x.underPartXXVII = true ∧ (x.incorporatedPart == some .xviiiOne) = true ∧ x.notInconsistentWithPartXXVII = true."
   },
-  "envelope_id": "d93b77faeb99a4b0bd8291838bed40ffee3affbe021264411f2a7e457326a3e9"
+  "envelope_id": "54cc917027df76463bd11c8fbaa5880fef153358ea4e44929d2d666c11c519b0"
 }

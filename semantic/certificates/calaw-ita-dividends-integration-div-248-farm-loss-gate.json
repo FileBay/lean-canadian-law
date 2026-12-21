@@ -84,7 +84,7 @@
   "freshness_inputs": {
     "source_sha256": "c7215e4d8a64fd24048119c82957689a293288f0ad1e7ff6c32552018a492be0",
     "interpretation_sha256": "f019d71af193c551dcf4ab5c92814ed0c64b0d10d9b3739024378a68e97ea5ca",
-    "declaration_fingerprint": "84d140b93a71f60cdfaf5dd6aaae3c7246f3a4bc11781f8561eb0c6366564174",
+    "declaration_fingerprint": "de8ed51756c7970df892ff12cc3c1ec5ac36c2c6ef5ffaf2f4ff8ef7bb14b049",
     "toolchain": "leanprover/lean4:v4.23.0",
     "binding_sha256": "fb96a26098193ff031d0341b962c7ff86b121e3533406ecc9408dafeb1a16172"
   },
@@ -148,5 +148,5 @@
     "dependencies": [],
     "expected_scope": "ita-dividends-integration 248(1) (DIV-248-FARM-LOSS). Local definition disposition on supplied findings subject to named defeaters, testing actor & candidate."
   },
-  "envelope_id": "c99dcd133d5658bcfbdfa6ba5c518fb2293159506b45646d137a698559a8e680"
+  "envelope_id": "dc2bf2bbc9630a91b84cd47c0016c6b29f20a923bb13f6660a5bfcdb5e4f3501"
 }

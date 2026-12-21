@@ -84,7 +84,7 @@
   "freshness_inputs": {
     "source_sha256": "3403a07077b4b63dfa2cab7725fa756efe9308cc09767eca3ec7521cbd63efa4",
     "interpretation_sha256": "6104314fec40ecd6a3ba21ffac06fbb1603c5e9f2c12441c6fa52d5736183079",
-    "declaration_fingerprint": "84d140b93a71f60cdfaf5dd6aaae3c7246f3a4bc11781f8561eb0c6366564174",
+    "declaration_fingerprint": "de8ed51756c7970df892ff12cc3c1ec5ac36c2c6ef5ffaf2f4ff8ef7bb14b049",
     "toolchain": "leanprover/lean4:v4.23.0",
     "binding_sha256": "75894ccab7fb6620b46f466e16c4e1ee25a2799b98ea6088888e200429d9154e"
   },
@@ -149,5 +149,5 @@
     "dependencies": [],
     "expected_scope": "eta-interprovincial-imports 220.07(2) (IPI-220.07-2). Local exemption disposition on supplied findings subject to named defeaters, testing actor & clear1 & candidate."
   },
-  "envelope_id": "2a78235ab714cc99934129d59ff6b5372be3a36fda69e86f6edf28aa48942b49"
+  "envelope_id": "5f773a28d1ca3f74bcfb58fa58943955ccdee2e82e71db45bc5f0bbb7b92fc78"
 }

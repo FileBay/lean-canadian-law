@@ -84,7 +84,7 @@
   "freshness_inputs": {
     "source_sha256": "bec5f8a42d44b5e059cbd86ed33d84319bfc4b7967eb5eba70399c907ada1f23",
     "interpretation_sha256": "ca5f64245c9bdca933915f4faa352f49dc97d3755f1a7a81e10cceaba5c3f7d3",
-    "declaration_fingerprint": "84d140b93a71f60cdfaf5dd6aaae3c7246f3a4bc11781f8561eb0c6366564174",
+    "declaration_fingerprint": "de8ed51756c7970df892ff12cc3c1ec5ac36c2c6ef5ffaf2f4ff8ef7bb14b049",
     "toolchain": "leanprover/lean4:v4.23.0",
     "binding_sha256": "075516963733064e75e0b29891569f739012e65e94147b7b33c6c6a53dac7ee0"
   },
@@ -148,5 +148,5 @@
     "dependencies": [],
     "expected_scope": "Criminal Code 316(3) (CC-316-3). Declared findings for definition before overrides. Test: authorisedSpeakerOrClerk&certifiedLegislativePublication."
   },
-  "envelope_id": "03776177d2a08f9efda39c091cfb490b1bec7c6b549c7d46618bdb23dda5214d"
+  "envelope_id": "dd3912ccfd210c480bfdfdc80d1e4e814b1db1540de87d7a4572f06450ab5d72"
 }

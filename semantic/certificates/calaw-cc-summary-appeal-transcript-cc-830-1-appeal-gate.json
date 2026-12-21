@@ -84,7 +84,7 @@
   "freshness_inputs": {
     "source_sha256": "c7c8d2e3114e4abb502e9411e528a2949e85d35ee591ae35473889be9f30724a",
     "interpretation_sha256": "de3235b0c8b21c3155fd4e8ad81ca9c775c8300249c3b660cd18c8d9ecefc44d",
-    "declaration_fingerprint": "84d140b93a71f60cdfaf5dd6aaae3c7246f3a4bc11781f8561eb0c6366564174",
+    "declaration_fingerprint": "de8ed51756c7970df892ff12cc3c1ec5ac36c2c6ef5ffaf2f4ff8ef7bb14b049",
     "toolchain": "leanprover/lean4:v4.23.0",
     "binding_sha256": "b01d54f74e32de3e60f485387f9eedd58a47d7e18de2ef7ea3408b0a9665c690"
   },
@@ -154,5 +154,5 @@
     "dependencies": [],
     "expected_scope": "Criminal Code 830(1) (CC-830-1-APPEAL). Typed condition before overrides. Test x.eligibleAppellant = true ∧ x.appealableDisposition = true ∧ x.partXXVIIProceeding = true ∧ (x.excessOfJurisdiction = true ∨ x.failedToExerciseJurisdiction = true ∨ x.errorOfLaw = true)."
   },
-  "envelope_id": "c3bedc9b239278d634ce1e04e6e162944e1a80fd605e7b5b8d9641cfdcc750f5"
+  "envelope_id": "722faceaebb89a8710fc46f741b04ced3f487c2590a6214019c7ff2f67ca5f08"
 }

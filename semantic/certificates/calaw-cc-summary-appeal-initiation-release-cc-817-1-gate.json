@@ -84,7 +84,7 @@
   "freshness_inputs": {
     "source_sha256": "17c2d8847960e4964a9558fa8dd5bc6aba3080786fe09226a65223a476bc0278",
     "interpretation_sha256": "ba5b11f657035c6b5604a715b4bdae381fdbc08263348e1df9c58d813a2da06e",
-    "declaration_fingerprint": "84d140b93a71f60cdfaf5dd6aaae3c7246f3a4bc11781f8561eb0c6366564174",
+    "declaration_fingerprint": "de8ed51756c7970df892ff12cc3c1ec5ac36c2c6ef5ffaf2f4ff8ef7bb14b049",
     "toolchain": "leanprover/lean4:v4.23.0",
     "binding_sha256": "d5deab295d26af3783283c705fb411bfb59534ef574c64413eb4a79182634945"
   },
@@ -153,5 +153,5 @@
     "dependencies": [],
     "expected_scope": "Criminal Code 817(1) (CC-817-1). Typed condition before overrides. Test x.recognizanceScope = true ∧ x.prosecutorBeforeSummaryCourt = true ∧ x.appealsUnder813 = true ∧ x.noticeFiledUnder815 = true ∧ x.proofOfServiceFiledUnder815 = true."
   },
-  "envelope_id": "97d866b8f9bfe5d418b2953dfc64579f9f4d7c2cd11a5ba520cb7b613b64e137"
+  "envelope_id": "9489cb3014859f50d84dc01e46c0986e807506db7419f61de10753c5a04b90f9"
 }

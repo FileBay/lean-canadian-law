@@ -84,7 +84,7 @@
   "freshness_inputs": {
     "source_sha256": "2ade2a1e1ea575366ffe64463597bd594f817ddd07c7c3bca5a9e466606df63e",
     "interpretation_sha256": "89812481be245a5377d9f36b9b975b0f06028cc2eea8f93692c734e62d28353d",
-    "declaration_fingerprint": "84d140b93a71f60cdfaf5dd6aaae3c7246f3a4bc11781f8561eb0c6366564174",
+    "declaration_fingerprint": "de8ed51756c7970df892ff12cc3c1ec5ac36c2c6ef5ffaf2f4ff8ef7bb14b049",
     "toolchain": "leanprover/lean4:v4.23.0",
     "binding_sha256": "a9ae40dcbf930ccf7ffdd8789d1e280964fa00761e107ca34b299d45f67631d6"
   },
@@ -151,5 +151,5 @@
     "dependencies": [],
     "expected_scope": "Criminal Code 810.4(3) (CC-810.4-3-RESEARCH). Typed condition before overrides. Test x.resultsFromListedRecognizanceSample = true ∧ x.statisticalOrOtherResearch = true ∧ x.anonymizedResults = true."
   },
-  "envelope_id": "8c677e4c10959ac460bd0a4c6a3c38542f929966a5d5fa65a0784efa863c636a"
+  "envelope_id": "b1423c6d68b48627ca7b13a5cd663f24cc4c67bc541720254c197ffe08496758"
 }

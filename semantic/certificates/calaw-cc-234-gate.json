@@ -84,7 +84,7 @@
   "freshness_inputs": {
     "source_sha256": "d383355836cd69a22a6bbe1f976463bad093fe4575c97f5fc9ecca30c1565355",
     "interpretation_sha256": "11c17f2a11e90724852fbc2b72da0338d150ae4ebaf6b8a51e2fd5209e615555",
-    "declaration_fingerprint": "84d140b93a71f60cdfaf5dd6aaae3c7246f3a4bc11781f8561eb0c6366564174",
+    "declaration_fingerprint": "de8ed51756c7970df892ff12cc3c1ec5ac36c2c6ef5ffaf2f4ff8ef7bb14b049",
     "toolchain": "leanprover/lean4:v4.23.0",
     "binding_sha256": "15c574c61b49d0965e0ab9d4875632570f63deaf19602b2da90d6c32f0c098c6"
   },
@@ -149,5 +149,5 @@
     "dependencies": [],
     "expected_scope": "Criminal Code 234 (CC-234). Typed condition before overrides. Test: isCulpableHomicide&!isMurder&!isInfanticide."
   },
-  "envelope_id": "a2b1cf8426117ee2dfdc306bbaf8f78cdf90d45cfb00ddb7df9d01ee72def8fc"
+  "envelope_id": "34b294b50748e058279b574e6f74ecf40ab7bf2c3df3043cfd800480ab5a7fbb"
 }

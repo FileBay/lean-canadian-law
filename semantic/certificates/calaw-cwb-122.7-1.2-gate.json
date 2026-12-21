@@ -84,7 +84,7 @@
   "freshness_inputs": {
     "source_sha256": "fbaabc64e3caa0cd96451ee7db27b79ee435ec0f23357e9615745d7defa6e712",
     "interpretation_sha256": "f573d6b3676001a01c493635c0aa55594e6f805eb1f6a282603d587367bb375e",
-    "declaration_fingerprint": "84d140b93a71f60cdfaf5dd6aaae3c7246f3a4bc11781f8561eb0c6366564174",
+    "declaration_fingerprint": "de8ed51756c7970df892ff12cc3c1ec5ac36c2c6ef5ffaf2f4ff8ef7bb14b049",
     "toolchain": "leanprover/lean4:v4.23.0",
     "binding_sha256": "d1147f7dbd93393082e3a6a4b922aa09ad0a937fc34b0dbe8a617ffdc0d24c77"
   },
@@ -152,5 +152,5 @@
     "dependencies": [],
     "expected_scope": "Income Tax Act s. 122.7(1.2) (CWB-122.7-1.2). Declared-finding interpretation of the saving before overrides. Test: coveredDefinition & qualifyingGovernmentSupport & soleGround & !specialAllowance."
   },
-  "envelope_id": "0e4a965324ee296176bc7c2dcc32a45c6c1442ee9386df3dfb4ca9c79f766e4f"
+  "envelope_id": "042488996373fe988a789801bba7299f5d4aec72b1939da430dc2182b57baa55"
 }

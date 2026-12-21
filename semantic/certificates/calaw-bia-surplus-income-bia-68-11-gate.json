@@ -84,9 +84,9 @@
   "freshness_inputs": {
     "source_sha256": "158e90fa60c122e0db6c7d54778a1ab81dedb77ddad2d58a453c893b3cbfe881",
     "interpretation_sha256": "517a7e2c07684132739c0cc1e23f75737198c1d31fe9f00085671431089be955",
-    "declaration_fingerprint": "84d140b93a71f60cdfaf5dd6aaae3c7246f3a4bc11781f8561eb0c6366564174",
+    "declaration_fingerprint": "de8ed51756c7970df892ff12cc3c1ec5ac36c2c6ef5ffaf2f4ff8ef7bb14b049",
     "toolchain": "leanprover/lean4:v4.23.0",
-    "binding_sha256": "e0ebc25cb6aa4b5eb66cda242c4e8bcecf620c37b3f4f5cd1cd1181fde615edc"
+    "binding_sha256": "6dd8ef1d2bc15784b149a127dff87bb17736948cce674a8401675d06b39031d0"
   },
   "proof": {
     "protocol": "semantica-leanproof/2",
@@ -138,9 +138,9 @@
     "variable_mapping": {
       "actor": "x.actorInScope \"the court\" = true",
       "p1": "x.premise \"(a) salary, wages or other remuneration for services performed by the bankrupt for a person employing the bankrupt, or (b) payment or commission for services performed by the bankrupt for a person\" = true",
-      "p2": "x.premise \"Where the person is related to the bankrupt (the words close paragraph (b) in the text; the text layer does not settle whether they also govern paragraph (a))\" = true",
+      "p2": "x.premise \"The employer (under paragraph (a)) or other person (under paragraph (b)) is related to the bankrupt (enacted French text: 'si ces personnes sont liées au failli')\" = true",
       "p3": "x.premise \"Not where it appears to the court that the services have been performed for the benefit of the bankrupt and are not of any substantial benefit to the person for whom they were performed\" = true",
-      "invoked": "x.invoked \"The court may fix a fair and reasonable amount as remuneration for services a bankrupt performs for an employer, or as payment or commission for services a bankrupt performs for a person, where the person is related to the bankrupt (the text does not settle whether that condition governs the employment branch as well as the payment branch; the marginal note, not enacted text, speaks of related persons for both), and may order the part of it, on the basis of the amount fixed, that is to be paid to the trustee. Related persons are defined in subsection 4(2), which is not encoded.\" = true"
+      "invoked": "x.invoked \"The court may fix a fair and reasonable amount as remuneration for services a bankrupt performs for an employer, or as payment or commission for services a bankrupt performs for another person, where that employer or other person is related to the bankrupt (settled for both branches by the enacted French text: 'si ces personnes sont liées au failli'), and may order the part of it, on the basis of the amount fixed, that is to be paid to the trustee. Related persons are defined in subsection 4(2), which is not encoded.\" = true"
     },
     "domain": {},
     "assumptions": [],
@@ -151,5 +151,5 @@
     "dependencies": [],
     "expected_scope": "bia-surplus-income 68(11) (BIA-68-11). Local power disposition on supplied findings subject to named defeaters, testing actor & p1 & p2 & p3 & invoked."
   },
-  "envelope_id": "08d3dda72a3c1e7c408427efb00cda46ab0fcfa145bb43f4f07a4674db73f898"
+  "envelope_id": "be4693a90d4140a2e2f3d8513830439b580f2789217da32992ed696c975d8de3"
 }

@@ -84,7 +84,7 @@
   "freshness_inputs": {
     "source_sha256": "c614a8634278ca92b94945628364f7c853b13506fd491782283acd598706bf25",
     "interpretation_sha256": "4006ee4cb3d167dc55baf33adb80e19ae2cc83d884228483e0b9e53708a393e6",
-    "declaration_fingerprint": "84d140b93a71f60cdfaf5dd6aaae3c7246f3a4bc11781f8561eb0c6366564174",
+    "declaration_fingerprint": "de8ed51756c7970df892ff12cc3c1ec5ac36c2c6ef5ffaf2f4ff8ef7bb14b049",
     "toolchain": "leanprover/lean4:v4.23.0",
     "binding_sha256": "b0a165e857e82dee846aabab9bcba8573b1cbe9b010973b8e806e3e652a3ee76"
   },
@@ -149,5 +149,5 @@
     "dependencies": [],
     "expected_scope": "cpp-admin-core 102(1) (CPP-102-1). Local penalty disposition on supplied findings subject to named defeaters, testing actor & p1 & incident."
   },
-  "envelope_id": "172a22817917ee4799edff4ed4e3f534da74f57ec9c70a7946bdb75043067938"
+  "envelope_id": "6b0ae2f37e2bdb83f41bb116324ac358924a3fa1a996587cc1df1e1e4d7acced"
 }

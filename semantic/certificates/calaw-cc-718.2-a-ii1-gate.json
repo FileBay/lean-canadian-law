@@ -84,7 +84,7 @@
   "freshness_inputs": {
     "source_sha256": "a62451615b2f4e620e9e1972a51b394df574ff72061d7b8b87d3e83cb9ab8ee5",
     "interpretation_sha256": "c0e097c2dcff077a60cf7ba6afe3284c43957dff89084d33c4ab5ed915cc7847",
-    "declaration_fingerprint": "84d140b93a71f60cdfaf5dd6aaae3c7246f3a4bc11781f8561eb0c6366564174",
+    "declaration_fingerprint": "de8ed51756c7970df892ff12cc3c1ec5ac36c2c6ef5ffaf2f4ff8ef7bb14b049",
     "toolchain": "leanprover/lean4:v4.23.0",
     "binding_sha256": "582e90989a69b8ae48773c4de10c7408ef080587e9e9fd4093c41d3c64efaff4"
   },
@@ -148,5 +148,5 @@
     "dependencies": [],
     "expected_scope": "Criminal Code 718.2(a)(ii.1) (CC-718.2-A-II1). Declared findings for definition before overrides. Test: evidenceOfAbuse&victimUnderEighteen."
   },
-  "envelope_id": "8db2c7146a88cb06c52374b2401a6d05c661808958da39f2b364264c7f9c9467"
+  "envelope_id": "d980b18f9f25fe5d8b63bdd3e741d6286414b1a4aa74d5b1b4c11960adc65a8d"
 }

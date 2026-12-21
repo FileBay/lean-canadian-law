@@ -84,9 +84,9 @@
   "freshness_inputs": {
     "source_sha256": "a093cfd19f4ea5dff2892ff5a427a1998d20aaac745385feef48db59041bd8c7",
     "interpretation_sha256": "b051508a64dae16a4025a31814eed82956f24957fac4730f693b8ef84aa011cc",
-    "declaration_fingerprint": "84d140b93a71f60cdfaf5dd6aaae3c7246f3a4bc11781f8561eb0c6366564174",
+    "declaration_fingerprint": "de8ed51756c7970df892ff12cc3c1ec5ac36c2c6ef5ffaf2f4ff8ef7bb14b049",
     "toolchain": "leanprover/lean4:v4.23.0",
-    "binding_sha256": "e76d3719e167018d19d15baa435cd43d4a252f18de89a03eba14a957dd110d3e"
+    "binding_sha256": "e9afed64eb845b57e659697bfd1aeea78dcb8e8be0026aceb12c81fe866746ba"
   },
   "proof": {
     "protocol": "semantica-leanproof/2",
@@ -137,7 +137,7 @@
     },
     "variable_mapping": {
       "actor": "x.actorInScope \"the Act\" = true",
-      "candidate": "x.candidate \"Notwithstanding paragraph 111(1)(b), the amount deductible under paragraph 111(1)(b) for a taxation year is the total of: (a) the lesser of paragraph 3(b) net taxable capital gains and the inclusion-rate-adjusted claimed net capital losses (A x B/C using s. 38 fractions for claim year B and loss year C; variable denominator C carried in prose); (b) for an individual, the least of $2,000, the pre-1986 capital loss balance, and the unclaimed portion of paragraph (a); and (c) any reasonable Ministerial adjustment. Section 3(b) and s. 38 fractions are named gaps (ita-capital-gains / pilot-ita).\" = true"
+      "candidate": "x.candidate \"Notwithstanding paragraph 111(1)(b), the amount deductible under paragraph 111(1)(b) for a taxation year is the total of: (a) the lesser of paragraph 3(b) net taxable capital gains and the inclusion-rate-adjusted claimed net capital losses (A x B/C using s. 38 fractions for claim year B and loss year C; variable denominator C carried in prose); (b) for an individual, the least of $2,000, the pre-1986 capital loss balance, and the amount, if any, by which the amount claimed under paragraph 111(1)(b) in respect of the taxpayer's net capital losses for the particular year exceeds the total of the amounts in respect of those losses that, using the formula in subparagraph 111(1.1)(a)(ii), would be required to be claimed under paragraph 111(1)(b) for that year to produce the amount determined under paragraph 111(1.1)(a); and (c) any reasonable Ministerial adjustment. Section 3(b) and s. 38 fractions are named gaps (ita-capital-gains / pilot-ita).\" = true"
     },
     "domain": {},
     "assumptions": [],
@@ -148,5 +148,5 @@
     "dependencies": [],
     "expected_scope": "ita-losses 111(1.1) (ITA-111-1-1). Local definition disposition on supplied findings subject to named defeaters, testing actor & candidate."
   },
-  "envelope_id": "e7d3dc7e88e69afbb3396b3d227d4d2636502741e6265c74b83f1805f6b6a1c0"
+  "envelope_id": "080d87b40ff5194d4e593d0453abb38d7cba7bf8ccbc4dbd31a3a6efb917cd95"
 }

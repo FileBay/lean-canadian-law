@@ -84,7 +84,7 @@
   "freshness_inputs": {
     "source_sha256": "639bd0bc4b4b01abb5c552254a373b3663ce1d938b062540207f4b65fd5397fc",
     "interpretation_sha256": "cb91d468c84a527b8cc5dfacf32c37430a6fd1dd0adbcfa7cf501753e893aacc",
-    "declaration_fingerprint": "84d140b93a71f60cdfaf5dd6aaae3c7246f3a4bc11781f8561eb0c6366564174",
+    "declaration_fingerprint": "de8ed51756c7970df892ff12cc3c1ec5ac36c2c6ef5ffaf2f4ff8ef7bb14b049",
     "toolchain": "leanprover/lean4:v4.23.0",
     "binding_sha256": "a7d7ac0429a30ce6e346122d76badefbc51f8e5ccc2e69c16d0638c859ae3c09"
   },
@@ -152,5 +152,5 @@
     "dependencies": [],
     "expected_scope": "Criminal Code 715.24 (RAB-715.24). Typed condition before overrides. Test x.method.isSome = true ∧ (RemoteAccusedCond.eval x.accusedOrOffenderAssessment .appropriateness = true) ∧ x.codeExpresslyAuthorizesRemoteAppearance = false ∧ x.codeLimitsOrProhibitsRemoteAppearance = false."
   },
-  "envelope_id": "ce4eaa96d726145b8dc1bf07d0d9f189b6a258f3e044d8a13884a7dd148ac95c"
+  "envelope_id": "0abf7988924f216574ca4e23f7acf5ba25def42656393b3ccaba5fe94ca76b5b"
 }

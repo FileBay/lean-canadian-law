@@ -84,7 +84,7 @@
   "freshness_inputs": {
     "source_sha256": "84c0746be6034ed5afa51c28374efc23c44a38dc52593876d7a4733da653ef8e",
     "interpretation_sha256": "316410ec6ba27f48d0a5ac3a9df54e2c7119893c936d8cc1a260157805e0c8b6",
-    "declaration_fingerprint": "84d140b93a71f60cdfaf5dd6aaae3c7246f3a4bc11781f8561eb0c6366564174",
+    "declaration_fingerprint": "de8ed51756c7970df892ff12cc3c1ec5ac36c2c6ef5ffaf2f4ff8ef7bb14b049",
     "toolchain": "leanprover/lean4:v4.23.0",
     "binding_sha256": "a844c4da5187e90a6a4d99e28f164e8e7e0cbbc5971d5d33793711a68dc1dbc7"
   },
@@ -148,5 +148,5 @@
     "dependencies": [],
     "expected_scope": "Criminal Code 263(1) (CC-263-1). Typed condition before overrides. Test: makesOrCausesOpeningInIce&iceOpenToOrFrequentedByPublic."
   },
-  "envelope_id": "7c590c51b34bdd5351057a2d7481f34bf5d8d68616ccb4fdeb9de83adda88b0c"
+  "envelope_id": "51b05378b1e25bd41afc8085ebc522bb0f389f3e9975fcc8d7e4c4c13a03b108"
 }

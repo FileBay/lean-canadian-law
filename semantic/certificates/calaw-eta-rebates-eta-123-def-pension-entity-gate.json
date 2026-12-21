@@ -84,7 +84,7 @@
   "freshness_inputs": {
     "source_sha256": "ae87bd107efd7e590028c3a5cf18e12182fa7d8966d5413f339d46ceb0b6f460",
     "interpretation_sha256": "b43b72d7b901d47c4d79761438a5fc1d3354a4f22105b3750c7a6e07bf92d886",
-    "declaration_fingerprint": "84d140b93a71f60cdfaf5dd6aaae3c7246f3a4bc11781f8561eb0c6366564174",
+    "declaration_fingerprint": "de8ed51756c7970df892ff12cc3c1ec5ac36c2c6ef5ffaf2f4ff8ef7bb14b049",
     "toolchain": "leanprover/lean4:v4.23.0",
     "binding_sha256": "bb7361797ee95d827d2fec1830975ed47166372774d7cf2c45fdc98a26f41dac"
   },
@@ -148,5 +148,5 @@
     "dependencies": [],
     "expected_scope": "eta-rebates 123(1) (ETA-123-DEF-PENSION-ENTITY). Local definition disposition on supplied findings subject to named defeaters, testing actor & candidate."
   },
-  "envelope_id": "8255f6a2ff5036f57731fd467f277daa636dddf484c01c9796cef0cae70323a4"
+  "envelope_id": "954c308c2fcd1d02072eaba8c42dae0b944b0af58d53150f7e421eef54bd192f"
 }

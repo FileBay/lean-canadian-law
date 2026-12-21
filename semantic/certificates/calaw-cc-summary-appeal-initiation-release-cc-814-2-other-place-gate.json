@@ -84,7 +84,7 @@
   "freshness_inputs": {
     "source_sha256": "2441465abdaf4392d64d8886acf69c2fb9a2c576a5e8174f1d7d918a202a5c6c",
     "interpretation_sha256": "3c610281f2112988dbfb1a44ffa662185cec6869e94e8eed17857b8d79bc85f0",
-    "declaration_fingerprint": "84d140b93a71f60cdfaf5dd6aaae3c7246f3a4bc11781f8561eb0c6366564174",
+    "declaration_fingerprint": "de8ed51756c7970df892ff12cc3c1ec5ac36c2c6ef5ffaf2f4ff8ef7bb14b049",
     "toolchain": "leanprover/lean4:v4.23.0",
     "binding_sha256": "cfb8cc3a4de419a4810a880631c97da5fbda3c1ede54ee9ec6423a8bef0dea44"
   },
@@ -150,5 +150,5 @@
     "dependencies": [],
     "expected_scope": "Criminal Code 814(2) (CC-814-2-OTHER-PLACE). Typed condition before overrides. Test x.partyRequestsAnotherPlace = true ∧ x.saskatchewanVenue = true."
   },
-  "envelope_id": "5d3cc0d73dded2fc13094a1f48e592b2e4a5339cef5bc0bce9a6dce179573202"
+  "envelope_id": "b7a0a2444dff1758499f2b449989fde7f63566e1c800f8efb9e8e5d0af555ba0"
 }

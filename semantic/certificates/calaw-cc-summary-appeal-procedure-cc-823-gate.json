@@ -84,7 +84,7 @@
   "freshness_inputs": {
     "source_sha256": "cb9f488b1879b109f238e8efb2ae3355d27a09408c3f4b9b8fec0178a57d5c35",
     "interpretation_sha256": "bc144ff52d14fadaccd445f2ecf7c7aee1304b53c45be169c6c066be8adef4d3",
-    "declaration_fingerprint": "84d140b93a71f60cdfaf5dd6aaae3c7246f3a4bc11781f8561eb0c6366564174",
+    "declaration_fingerprint": "de8ed51756c7970df892ff12cc3c1ec5ac36c2c6ef5ffaf2f4ff8ef7bb14b049",
     "toolchain": "leanprover/lean4:v4.23.0",
     "binding_sha256": "be018bb5275001b4b7bff90c3e7fe479beaddbf1187f310e0380c288a2ff6c4c"
   },
@@ -148,5 +148,5 @@
     "dependencies": [],
     "expected_scope": "Criminal Code 823 (CC-823). Selected statement features before overrides. Test (hassection823) & (hasrepealed)."
   },
-  "envelope_id": "af04c7ede298dee3d3014e0a3658448f27baa2c79edb81a7b56f13583a0d2561"
+  "envelope_id": "e06da8dda8d377143152e3814e8d13d5ceaa3fea5943790240ab70c77229cfc0"
 }

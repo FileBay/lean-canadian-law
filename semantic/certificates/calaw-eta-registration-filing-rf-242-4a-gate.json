@@ -84,7 +84,7 @@
   "freshness_inputs": {
     "source_sha256": "c07e004e699a0202a36d4062c1bcc2fb7fafb1f2c5edf4f7182c4ea26f3be4c7",
     "interpretation_sha256": "304ddc10d923c780d45a22c5b3d59fa0da5039d0e0557e04a4fb17d6bde54a0d",
-    "declaration_fingerprint": "84d140b93a71f60cdfaf5dd6aaae3c7246f3a4bc11781f8561eb0c6366564174",
+    "declaration_fingerprint": "de8ed51756c7970df892ff12cc3c1ec5ac36c2c6ef5ffaf2f4ff8ef7bb14b049",
     "toolchain": "leanprover/lean4:v4.23.0",
     "binding_sha256": "d1bc38edd3d379a0d7b7fd88daea7fb5c1515a8f27756a00ad00abc0622b4e09"
   },
@@ -148,5 +148,5 @@
     "dependencies": [],
     "expected_scope": "eta-registration-filing 242(4)(a) (RF-242-4A). Local duty disposition on supplied findings subject to named defeaters, testing actor & omitted."
   },
-  "envelope_id": "25f6dd481d519741ca3bd5bd615e48110f6b38728a8ba881e93854080182c1bd"
+  "envelope_id": "c7fae14b31f4322504684c76457286dad00cf5328855c722791c307a47901ed3"
 }

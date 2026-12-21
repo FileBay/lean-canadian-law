@@ -84,7 +84,7 @@
   "freshness_inputs": {
     "source_sha256": "702a1b6bd7bb9752f30815418a087e56c372abc82160c1c93595e124ec8946d9",
     "interpretation_sha256": "f4a440c0714603fe15a2aaf7dfa59766c3fc1db043b806880f2857a4f4c2c37f",
-    "declaration_fingerprint": "84d140b93a71f60cdfaf5dd6aaae3c7246f3a4bc11781f8561eb0c6366564174",
+    "declaration_fingerprint": "de8ed51756c7970df892ff12cc3c1ec5ac36c2c6ef5ffaf2f4ff8ef7bb14b049",
     "toolchain": "leanprover/lean4:v4.23.0",
     "binding_sha256": "78689c22a08677d3fd6697e5d785386095a505e197b073d795518f72479670ff"
   },
@@ -148,5 +148,5 @@
     "dependencies": [],
     "expected_scope": "Criminal Code 708(3) (APB-708-3). Declared findings for permission before overrides. Test: (contemptConviction|relatedCommittal)."
   },
-  "envelope_id": "aba431b2084264b4ada257eb0fa47fa70b87108791b1cb98b30f0a30bb56864a"
+  "envelope_id": "9f6110abd9f79fd8479805d3ba60c5bc2334dec81474ea4b65134574e4df25fb"
 }

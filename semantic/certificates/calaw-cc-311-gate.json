@@ -84,7 +84,7 @@
   "freshness_inputs": {
     "source_sha256": "52331b16a9121d39f1d5f956c63ddb797e1209a4909c9aa260d13ee671b24261",
     "interpretation_sha256": "94a9dc34d84eabcf7e6222e60ecbe13c9c20dc97c07851c8d6aba41e0f591fb8",
-    "declaration_fingerprint": "84d140b93a71f60cdfaf5dd6aaae3c7246f3a4bc11781f8561eb0c6366564174",
+    "declaration_fingerprint": "de8ed51756c7970df892ff12cc3c1ec5ac36c2c6ef5ffaf2f4ff8ef7bb14b049",
     "toolchain": "leanprover/lean4:v4.23.0",
     "binding_sha256": "9badade6f6a163a30330acf0d81d4a87e38e666cb840d14e1030d3e2d22a1a05"
   },
@@ -148,5 +148,5 @@
     "dependencies": [],
     "expected_scope": "Criminal Code 311 (CC-311). Typed condition before overrides. Test: provesPublicationMannerForPublicBenefitAtTime&provesMatterItselfWasTrue."
   },
-  "envelope_id": "582234bc15d933641a7f51eab25e9d7dc69de6d21e84fc0a31c7b6363abfcd7e"
+  "envelope_id": "596aec7dbca3beadd9005a5da816e3b4918215f6ab80074e8ad59730813ef9fe"
 }

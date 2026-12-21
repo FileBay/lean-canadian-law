@@ -84,7 +84,7 @@
   "freshness_inputs": {
     "source_sha256": "10ba2aaacc96d538f68954a60804ce649ef5ae00be60436612b80c0ab508ed56",
     "interpretation_sha256": "1453b4d88c27386eaa83c6f382cd6225975fbcf726b4854a996fb995cb80dced",
-    "declaration_fingerprint": "84d140b93a71f60cdfaf5dd6aaae3c7246f3a4bc11781f8561eb0c6366564174",
+    "declaration_fingerprint": "de8ed51756c7970df892ff12cc3c1ec5ac36c2c6ef5ffaf2f4ff8ef7bb14b049",
     "toolchain": "leanprover/lean4:v4.23.0",
     "binding_sha256": "a819c18d5e07bf1d7350dfac19f3d396b18cbf672db0224db1d5a973d7191b30"
   },
@@ -149,5 +149,5 @@
     "dependencies": [],
     "expected_scope": "oas-general-recovery 31(4) (OGR-31-4). Local exemption disposition on supplied findings subject to named defeaters, testing actor & clear1 & candidate."
   },
-  "envelope_id": "3b546ed68dbd84585b586db803c686332f48e779c91f3c6b5f995116ac0da1e4"
+  "envelope_id": "b74006f407c22aae179318e3f531a93641e463832089f40903733497795c59ea"
 }

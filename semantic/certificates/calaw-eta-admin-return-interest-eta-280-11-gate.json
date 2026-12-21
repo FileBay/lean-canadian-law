@@ -84,7 +84,7 @@
   "freshness_inputs": {
     "source_sha256": "ecbd74836daebbf8048040cd483669182928f7131000eabd82cadf694dea9d1e",
     "interpretation_sha256": "0e11b35a0865a9e5fe222c4e6579d073365ba167e5ebea21208fa3f83266df91",
-    "declaration_fingerprint": "84d140b93a71f60cdfaf5dd6aaae3c7246f3a4bc11781f8561eb0c6366564174",
+    "declaration_fingerprint": "de8ed51756c7970df892ff12cc3c1ec5ac36c2c6ef5ffaf2f4ff8ef7bb14b049",
     "toolchain": "leanprover/lean4:v4.23.0",
     "binding_sha256": "360524ce9ee4ac524ba04f56440bc7762a3f07cf2e5364c954b29bc343efa8c3"
   },
@@ -150,5 +150,5 @@
     "dependencies": [],
     "expected_scope": "eta-admin-return-interest 280(1.1) (ETA-280-11). Local duty disposition on supplied findings subject to named defeaters, testing actor & p1 & p2 & omitted."
   },
-  "envelope_id": "439461ef9940c1e7c780cc407bef9c54bc576823c5972f35b82783817c1c6195"
+  "envelope_id": "61d0fd4df9f19ad9743a5a45985def1984219b476f9f7c2666fe094b4355229f"
 }

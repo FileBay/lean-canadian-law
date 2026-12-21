@@ -84,7 +84,7 @@
   "freshness_inputs": {
     "source_sha256": "68220e9e09d0cc2919f191c1c6e1cb5c59effa5add16c3a5ff30062610ad1bfb",
     "interpretation_sha256": "9fc79305fbf692ef6b56fa677147a0a2e749a3eac197ac44e0120a80fa92450d",
-    "declaration_fingerprint": "84d140b93a71f60cdfaf5dd6aaae3c7246f3a4bc11781f8561eb0c6366564174",
+    "declaration_fingerprint": "de8ed51756c7970df892ff12cc3c1ec5ac36c2c6ef5ffaf2f4ff8ef7bb14b049",
     "toolchain": "leanprover/lean4:v4.23.0",
     "binding_sha256": "832065d7366bf41b3459d7a097871e9ae59d3d2fa730d8b96b0ae9248d33ed4b"
   },
@@ -159,5 +159,5 @@
     "dependencies": [],
     "expected_scope": "Criminal Code 411 (CC-411). Typed condition before overrides. Test (x.contains .used = true ∨ x.contains .reconditioned = true ∨ x.contains .remade = true) ∧ (x.contains .anotherTrademark = true ∨ x.contains .anotherTradeName = true) ∧ (x.contains .sell = true ∨ x.contains .exposeForSale = true ∨ x.contains .possessForSale = true ∨ x.contains .advertiseForSale = true) ∧ (x.contains .incompleteDisclosureOfWork = true ∨ x.contains .incompleteDisclosureOfChange = true)."
   },
-  "envelope_id": "c09c1f3b076f7684f8899c0a9b788a28c6c580775c311b55a3fd392aa107bd70"
+  "envelope_id": "a6fb15105d74106726bbe9f64e44c5bd70ffe82a87994cc81a4a584f7085b8f1"
 }

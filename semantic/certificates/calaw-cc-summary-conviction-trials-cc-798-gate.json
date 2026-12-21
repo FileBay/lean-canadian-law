@@ -84,7 +84,7 @@
   "freshness_inputs": {
     "source_sha256": "53a2e764d6bd2859b21c606e10103d25965cab86b4c671222c1458a312b29dff",
     "interpretation_sha256": "d6f2bf27961e5fd66672a11aaa35b374143e6a5b5a5b8f9e4e22f8e3e71a65a2",
-    "declaration_fingerprint": "84d140b93a71f60cdfaf5dd6aaae3c7246f3a4bc11781f8561eb0c6366564174",
+    "declaration_fingerprint": "de8ed51756c7970df892ff12cc3c1ec5ac36c2c6ef5ffaf2f4ff8ef7bb14b049",
     "toolchain": "leanprover/lean4:v4.23.0",
     "binding_sha256": "34776fce3702fe3a84d1c64cedc6951f68c6ad0409bb166ce6089dd24d08a05e"
   },
@@ -148,5 +148,5 @@
     "dependencies": [],
     "expected_scope": "Criminal Code 798 (CC-798). Typed condition before overrides. Test x.partApplies = true ∧ x.territorialJurisdiction = true."
   },
-  "envelope_id": "24fc0f5891cd2ca1d426105cc959b3088f39ff0e4b1c2c47bc7b040061827305"
+  "envelope_id": "b4495dc03a07d7591b7c1555649d2f7ba2cbd00a391bcfac5a7acb5de929e26f"
 }

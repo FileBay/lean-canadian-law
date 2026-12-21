@@ -84,7 +84,7 @@
   "freshness_inputs": {
     "source_sha256": "4376d221329a307cff60f94a062e02a5190a409183a9a37ab4cfa2e9a425ea0f",
     "interpretation_sha256": "9f27c55b93e3e8a47123d5164f9bd7779c7e1b4b052203034f2ecc00cf62cd09",
-    "declaration_fingerprint": "84d140b93a71f60cdfaf5dd6aaae3c7246f3a4bc11781f8561eb0c6366564174",
+    "declaration_fingerprint": "de8ed51756c7970df892ff12cc3c1ec5ac36c2c6ef5ffaf2f4ff8ef7bb14b049",
     "toolchain": "leanprover/lean4:v4.23.0",
     "binding_sha256": "492e51f626cedb2d602296405d5484ec7b31c292979a0c1a30a6e69456461bf1"
   },
@@ -154,5 +154,5 @@
     "dependencies": [],
     "expected_scope": "Criminal Code 715.25(5) (RAB-715.25-5). Typed condition before overrides. Test x.method.isSome = true ∧ (x.mayParticipate = true ∧ x.participantRoleChecked = true ∧ x.excludedParticipantRoles.isEmpty = true) ∧ x.partyHasParticipantParticipateRemotely = true ∧ x.contraryCostOrder = false."
   },
-  "envelope_id": "a45729b9f1df91487cef72667e22100c327598bf06ca58f617cdf68ad1797552"
+  "envelope_id": "958e7894079a81416793212f3319764d0d9a35992db560e11a61e61387931709"
 }

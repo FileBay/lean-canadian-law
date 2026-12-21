@@ -84,7 +84,7 @@
   "freshness_inputs": {
     "source_sha256": "8ee7eaef533c52e0a76344cd44a0b9a9118841d95f74eddf8936a1c04979363a",
     "interpretation_sha256": "ea9f684039564d45f80e79239c50dcae34a226e291a69287288bcd73b125a4a2",
-    "declaration_fingerprint": "84d140b93a71f60cdfaf5dd6aaae3c7246f3a4bc11781f8561eb0c6366564174",
+    "declaration_fingerprint": "de8ed51756c7970df892ff12cc3c1ec5ac36c2c6ef5ffaf2f4ff8ef7bb14b049",
     "toolchain": "leanprover/lean4:v4.23.0",
     "binding_sha256": "7bf6defeaf6aac3c3496530b2adb79b82a420ddac982eefdd34ca809de244e6f"
   },
@@ -150,5 +150,5 @@
     "dependencies": [],
     "expected_scope": "Criminal Code 839(5) (CC-839-5). Typed condition before overrides. Test x.conductedForFederalGovernment = true ∧ x.institutedAtFederalInstance = true."
   },
-  "envelope_id": "250fa62c5eaec02f89b528793d0e0992b708bcbdb428de682407a97dc50f9cf6"
+  "envelope_id": "e8eee460d577abea0e864a5500c1ec68886f25d734714451f83f5b3fd6bfa916"
 }

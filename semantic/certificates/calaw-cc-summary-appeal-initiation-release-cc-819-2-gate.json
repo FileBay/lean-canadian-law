@@ -84,7 +84,7 @@
   "freshness_inputs": {
     "source_sha256": "ae1d912a2dd53cf1952c6479c4ec3b9fab93ad3dbcb080c71ba03d6570f856a6",
     "interpretation_sha256": "7c69c9019d93de81ca79564fa77cc6970a170fa9b73905c7e817b1dbc855adb6",
-    "declaration_fingerprint": "84d140b93a71f60cdfaf5dd6aaae3c7246f3a4bc11781f8561eb0c6366564174",
+    "declaration_fingerprint": "de8ed51756c7970df892ff12cc3c1ec5ac36c2c6ef5ffaf2f4ff8ef7bb14b049",
     "toolchain": "leanprover/lean4:v4.23.0",
     "binding_sha256": "87e993da2e13d187f1018425f86682a58f8fd43cb8cae54f13aee30187e3e952"
   },
@@ -148,5 +148,5 @@
     "dependencies": [],
     "expected_scope": "Criminal Code 819(2) (CC-819-2). Typed condition before overrides. Test x.receives819Application = true ∧ x.prosecutorGivenReasonableOpportunity = true."
   },
-  "envelope_id": "ba0d54fc1abe9e4e863cd00a1fb912b31e41cf2083ee739f48e4dd960d08db68"
+  "envelope_id": "57213f5b493248019c046e42da4c1051c6dba01f495314e119b83dded6e4c0ee"
 }

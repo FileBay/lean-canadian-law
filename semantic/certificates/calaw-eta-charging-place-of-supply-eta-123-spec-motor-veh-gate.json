@@ -84,7 +84,7 @@
   "freshness_inputs": {
     "source_sha256": "ae87bd107efd7e590028c3a5cf18e12182fa7d8966d5413f339d46ceb0b6f460",
     "interpretation_sha256": "b16af304c54760a79e464865bef2e29a7d932249c2bb0e67e51c6249b052b91f",
-    "declaration_fingerprint": "84d140b93a71f60cdfaf5dd6aaae3c7246f3a4bc11781f8561eb0c6366564174",
+    "declaration_fingerprint": "de8ed51756c7970df892ff12cc3c1ec5ac36c2c6ef5ffaf2f4ff8ef7bb14b049",
     "toolchain": "leanprover/lean4:v4.23.0",
     "binding_sha256": "35115d7afcde58f73e45810b6003d4c1d59df911cf9cffacc14e208906ad2d9c"
   },
@@ -148,5 +148,5 @@
     "dependencies": [],
     "expected_scope": "eta-charging-place-of-supply 123(1) (ETA-123-SPEC-MOTOR-VEH). Local definition disposition on supplied findings subject to named defeaters, testing actor & candidate."
   },
-  "envelope_id": "be32b96ef0790207eddbcd0a95d704db3219ce92da7fd3196880b3c3ef1520e0"
+  "envelope_id": "2bc27983886a2bed7b8103ce69c0942b20c5741b1607bc883e25b9a587589971"
 }

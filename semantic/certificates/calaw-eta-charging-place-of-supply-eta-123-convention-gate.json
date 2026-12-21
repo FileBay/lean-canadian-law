@@ -84,7 +84,7 @@
   "freshness_inputs": {
     "source_sha256": "ae87bd107efd7e590028c3a5cf18e12182fa7d8966d5413f339d46ceb0b6f460",
     "interpretation_sha256": "92ae65803590c204b3641da8d053224400b5a4f6efbdad45953902716b03d712",
-    "declaration_fingerprint": "84d140b93a71f60cdfaf5dd6aaae3c7246f3a4bc11781f8561eb0c6366564174",
+    "declaration_fingerprint": "de8ed51756c7970df892ff12cc3c1ec5ac36c2c6ef5ffaf2f4ff8ef7bb14b049",
     "toolchain": "leanprover/lean4:v4.23.0",
     "binding_sha256": "c333112ac05e0f9f7fe5aa1d634072f1aa2faf03c5b1e7a57ba7f53eaa046868"
   },
@@ -151,5 +151,5 @@
     "dependencies": [],
     "expected_scope": "eta-charging-place-of-supply 123(1) (ETA-123-CONVENTION). Local definition disposition on supplied findings subject to named defeaters, testing actor & p1 & p2 & candidate & typed."
   },
-  "envelope_id": "0d93529422a333c5aed537c02e3e97a5654060fcf0da2b064383e59d8c040634"
+  "envelope_id": "24c35d7d86bcbb720c252b38d561ca2173b6a5075db78c04191254edd3b44943"
 }

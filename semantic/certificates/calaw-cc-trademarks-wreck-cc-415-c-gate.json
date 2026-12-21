@@ -84,7 +84,7 @@
   "freshness_inputs": {
     "source_sha256": "b2ebc0ae8433ee3814ebb7441fd641d6b409b6c53a0f20fec53acea4e1f275c2",
     "interpretation_sha256": "1974a64b4e418fca98dc14afc648dc78bbdbb849a056a89c43b7ed412622df63",
-    "declaration_fingerprint": "84d140b93a71f60cdfaf5dd6aaae3c7246f3a4bc11781f8561eb0c6366564174",
+    "declaration_fingerprint": "de8ed51756c7970df892ff12cc3c1ec5ac36c2c6ef5ffaf2f4ff8ef7bb14b049",
     "toolchain": "leanprover/lean4:v4.23.0",
     "binding_sha256": "1963d3fca420af8d310536cb56ab5adccd05a290323530d157eb88343111f3a0"
   },
@@ -152,5 +152,5 @@
     "dependencies": [],
     "expected_scope": "Criminal Code 415(c) (CC-415-C). Typed condition before overrides. Test (x.contains .offerWreckForSale = true ∨ x.contains .otherwiseDeal = true) ∧ x.contains .knowsWreck = true ∧ x.contains .withoutAuthorityToDeal = true."
   },
-  "envelope_id": "4b7043fd87b2961d69341b6ca61f17f2d8b9d3410d777dfd4d4cda762d49ab7b"
+  "envelope_id": "8fbd673559caad253c40ce732db4c1bb78558324807e5df90499c8cfdfc31c4e"
 }

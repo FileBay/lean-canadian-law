@@ -84,7 +84,7 @@
   "freshness_inputs": {
     "source_sha256": "26476eb69b33f312136ec3b8e3fba8fd9117c54794ecfe7a31044d5701cb9093",
     "interpretation_sha256": "03bccfe926e5545d593d4705c4e591000ce52825f3258240187825b140d9ba3a",
-    "declaration_fingerprint": "84d140b93a71f60cdfaf5dd6aaae3c7246f3a4bc11781f8561eb0c6366564174",
+    "declaration_fingerprint": "de8ed51756c7970df892ff12cc3c1ec5ac36c2c6ef5ffaf2f4ff8ef7bb14b049",
     "toolchain": "leanprover/lean4:v4.23.0",
     "binding_sha256": "eba2704434792e356832b8bb6602a2e7cf9cd0927704828d45af7f8e569bc550"
   },
@@ -150,5 +150,5 @@
     "dependencies": [],
     "expected_scope": "pcmltfr-msb-vasp-reporting-b 127(2) (PCMLTFR-127-2). Local applicationGate disposition on supplied findings subject to named defeaters, testing actor & p1 & clear1 & candidate."
   },
-  "envelope_id": "ef67a7bf614a4b2ecc155e3f6f3f5c8ba6b6f3f007d614d152297ade110b1266"
+  "envelope_id": "cdc806a5bc3f871e438af6b0ddd2efbf377c322109b7fd9211c77072651bfdc4"
 }

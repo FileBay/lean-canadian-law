@@ -84,7 +84,7 @@
   "freshness_inputs": {
     "source_sha256": "c5b5efd9dc2152da2302a9c095c6dd6957fdd9fe6454ed5d33a9b5b7052d6039",
     "interpretation_sha256": "35a13c553dad8a6df9f2abade2180832ea1f8a6e471d0be11a856cac3ef956bd",
-    "declaration_fingerprint": "84d140b93a71f60cdfaf5dd6aaae3c7246f3a4bc11781f8561eb0c6366564174",
+    "declaration_fingerprint": "de8ed51756c7970df892ff12cc3c1ec5ac36c2c6ef5ffaf2f4ff8ef7bb14b049",
     "toolchain": "leanprover/lean4:v4.23.0",
     "binding_sha256": "5c69f319865d2f5d64452d2591253895f38bb780a7b9584ef833e8912ef705b9"
   },
@@ -148,5 +148,5 @@
     "dependencies": [],
     "expected_scope": "csfa-forgiveness-recovery 2(2) (CSFA-2-DENTAL-HYGIENIST). Local definition disposition on supplied findings subject to named defeaters, testing actor & candidate."
   },
-  "envelope_id": "b318811dff4074e199c4fb0d54167fd697d34c61a4cee75d16972fa729cca0c2"
+  "envelope_id": "a07a0d514020906045312e4d72b921cdc213ae21d86d5e3f2245559088dfdc85"
 }

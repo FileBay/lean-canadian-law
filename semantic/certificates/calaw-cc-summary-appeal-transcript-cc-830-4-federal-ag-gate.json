@@ -84,7 +84,7 @@
   "freshness_inputs": {
     "source_sha256": "c7c8d2e3114e4abb502e9411e528a2949e85d35ee591ae35473889be9f30724a",
     "interpretation_sha256": "5fbdbe41daa40aefce744c743ba8e4f9a73ac882498b4c8b63d3fa4b9ad450db",
-    "declaration_fingerprint": "84d140b93a71f60cdfaf5dd6aaae3c7246f3a4bc11781f8561eb0c6366564174",
+    "declaration_fingerprint": "de8ed51756c7970df892ff12cc3c1ec5ac36c2c6ef5ffaf2f4ff8ef7bb14b049",
     "toolchain": "leanprover/lean4:v4.23.0",
     "binding_sha256": "96348a6b2ff9bd09b557dea7a042ce36e4fe19186287f70c2e1a5f9c1d318b2e"
   },
@@ -148,5 +148,5 @@
     "dependencies": [],
     "expected_scope": "Criminal Code 830(4) (CC-830-4-FEDERAL-AG). Typed condition before overrides. Test x.institutedAtFederalInstance = true ∧ x.conductedForCanada = true."
   },
-  "envelope_id": "473dabe62ef7bb9877eec101d3e5df342bb8a8960649b63d0fb29b38993d8a98"
+  "envelope_id": "b61704bd1c19d8a1db5ec4ab76cb51121357754e4e026b673f27eaa4dd2ebe4f"
 }

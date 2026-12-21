@@ -84,7 +84,7 @@
   "freshness_inputs": {
     "source_sha256": "79315def68154a6b84f342454bb83ed2817b538c395c9d8eeb5722c5a074464d",
     "interpretation_sha256": "eb036be9e464bb41bf18484971db328a8b41d353a72a304f712af522ba94a360",
-    "declaration_fingerprint": "84d140b93a71f60cdfaf5dd6aaae3c7246f3a4bc11781f8561eb0c6366564174",
+    "declaration_fingerprint": "de8ed51756c7970df892ff12cc3c1ec5ac36c2c6ef5ffaf2f4ff8ef7bb14b049",
     "toolchain": "leanprover/lean4:v4.23.0",
     "binding_sha256": "cb3369fd04549df349387d729e5a296217d740ce50fec49447d5e86f263bbf32"
   },
@@ -150,5 +150,5 @@
     "dependencies": [],
     "expected_scope": "ita-dividends-integration 112(4.2) (DIV-112-4.2). Local definition disposition on supplied findings subject to named defeaters, testing actor & clear1 & clear2 & candidate."
   },
-  "envelope_id": "81c4817da45b394585a5702ff0f2f332df478d5ed52fe06467e7729d98dd4481"
+  "envelope_id": "f69cd3f894247aea03480245dbf218f3c815eea0bafad1703e25e8a08b0d0214"
 }

@@ -84,7 +84,7 @@
   "freshness_inputs": {
     "source_sha256": "111e409ef2aca121ebcbf7b7fb3c19f8a9657dea28499a9263f99f1e1173280a",
     "interpretation_sha256": "93df54be04595904407711aa7750bdd845296924cde99de563ddd3906eb1e07f",
-    "declaration_fingerprint": "84d140b93a71f60cdfaf5dd6aaae3c7246f3a4bc11781f8561eb0c6366564174",
+    "declaration_fingerprint": "de8ed51756c7970df892ff12cc3c1ec5ac36c2c6ef5ffaf2f4ff8ef7bb14b049",
     "toolchain": "leanprover/lean4:v4.23.0",
     "binding_sha256": "d777dbf300bf88a431f2c7677a61c0516d9fe23a2b92951666d86aaf9af0618d"
   },
@@ -150,5 +150,5 @@
     "dependencies": [],
     "expected_scope": "Criminal Code 802.1(c) (CC-802.1-c). Typed condition before overrides. Test x.partApplies = true ∧ ((x.eventDate.any (fun d => 20190919 ≤ d) = true) ∧ (x.summaryMaximumComparedToSixMonths == some .gt) = true) ∧ (x.provincialAuthorizationForProposedAct == some true) = true."
   },
-  "envelope_id": "7fcac9c1e520ea517d28d2610545e2b2dc3de00c0830d8ec80a0479edcee9671"
+  "envelope_id": "d006b71544eef928775fbda86ea3c1d9c0a56ec45ff3654f0758c4f82d0595ab"
 }

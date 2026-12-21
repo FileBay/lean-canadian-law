@@ -84,7 +84,7 @@
   "freshness_inputs": {
     "source_sha256": "9e679624bcbd73b77fb98758f4f802a12cee70ca8a43eba43a24dd42cc7bccc1",
     "interpretation_sha256": "69fd8fe8193b432ecda1d64d4cf37ba2fd2cc7ce75879f0c9524b1d9a8592927",
-    "declaration_fingerprint": "84d140b93a71f60cdfaf5dd6aaae3c7246f3a4bc11781f8561eb0c6366564174",
+    "declaration_fingerprint": "de8ed51756c7970df892ff12cc3c1ec5ac36c2c6ef5ffaf2f4ff8ef7bb14b049",
     "toolchain": "leanprover/lean4:v4.23.0",
     "binding_sha256": "16f8c99efffdc02946208970e7d911cf53fbbb3631f7b5fb3317a0fd3dbd909c"
   },
@@ -147,5 +147,5 @@
     "dependencies": [],
     "expected_scope": "Criminal Code 834(1) (CC-834-1-HEAR-AND-DETERMINE). Typed condition before overrides. Test x.noticeFiledUnder830 = true."
   },
-  "envelope_id": "20aa87ebabe2ba260404c0df0999c305450689b5f06af6a70051a137d78fa9f8"
+  "envelope_id": "6f55ac6285df0a65f34edc59f50e4b39350f496690d22a75ddc9723cc9a6100f"
 }

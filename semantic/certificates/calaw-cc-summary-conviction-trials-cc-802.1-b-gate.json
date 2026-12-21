@@ -84,7 +84,7 @@
   "freshness_inputs": {
     "source_sha256": "111e409ef2aca121ebcbf7b7fb3c19f8a9657dea28499a9263f99f1e1173280a",
     "interpretation_sha256": "0fdd4844ee4236e4e2a3fa23c08e853849103b928b945be979cd77c6cfb23ed2",
-    "declaration_fingerprint": "84d140b93a71f60cdfaf5dd6aaae3c7246f3a4bc11781f8561eb0c6366564174",
+    "declaration_fingerprint": "de8ed51756c7970df892ff12cc3c1ec5ac36c2c6ef5ffaf2f4ff8ef7bb14b049",
     "toolchain": "leanprover/lean4:v4.23.0",
     "binding_sha256": "9d659db953e1e0117eeed53b8dff5d78a30937531f78c6defd32a0cc96393abe"
   },
@@ -150,5 +150,5 @@
     "dependencies": [],
     "expected_scope": "Criminal Code 802.1(b) (CC-802.1-b). Typed condition before overrides. Test x.partApplies = true ∧ ((x.eventDate.any (fun d => 20190919 ≤ d) = true) ∧ (x.summaryMaximumComparedToSixMonths == some .gt) = true) ∧ (x.agentUse == some .appearanceToRequestAdjournment) = true."
   },
-  "envelope_id": "11b6518065e64d1ba883e8cdff5b3c96ce3e217fbb6c47545f859115f0bd1aee"
+  "envelope_id": "14f50aba18a74538a5c3e464ea9e7049d47d3f83c440f7a92f4fed0040a844bb"
 }

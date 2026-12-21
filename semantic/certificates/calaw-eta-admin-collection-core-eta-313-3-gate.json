@@ -84,7 +84,7 @@
   "freshness_inputs": {
     "source_sha256": "9f43bd00740fbd3dd4e85f057f5412474e71e33941de7fd4c44198198a6dd01f",
     "interpretation_sha256": "967fc33139c407fd83616a800e06af11055520558cea8dc08238022838380966",
-    "declaration_fingerprint": "84d140b93a71f60cdfaf5dd6aaae3c7246f3a4bc11781f8561eb0c6366564174",
+    "declaration_fingerprint": "de8ed51756c7970df892ff12cc3c1ec5ac36c2c6ef5ffaf2f4ff8ef7bb14b049",
     "toolchain": "leanprover/lean4:v4.23.0",
     "binding_sha256": "4095e6e6dd9d7af91f87ea4a2e121e41ab878113cb4ce65b441e06d92eac02a3"
   },
@@ -150,5 +150,5 @@
     "dependencies": [],
     "expected_scope": "eta-admin-collection-core 313(3) (ETA-313-3). Local applicationGate disposition on supplied findings subject to named defeaters, testing actor & p1 & p2 & candidate."
   },
-  "envelope_id": "7ffcb452c29fe9f1f4be3febcb7c44d0b21f7700d77da401623d1626b1154394"
+  "envelope_id": "f11bf74b4b2d03e95ddd7b82014e23dd6437ce1ad11029d321dd4b5e27db4c42"
 }

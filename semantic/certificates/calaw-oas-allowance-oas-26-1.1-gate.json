@@ -84,7 +84,7 @@
   "freshness_inputs": {
     "source_sha256": "852715235a490880a283cb9ddd96d91d51dc5eb014cc446d01f6423cc476a82e",
     "interpretation_sha256": "39351ffc77d08ad6ba8807ae0c255e1888ca7625cbac69828dc68f0f16a3c72c",
-    "declaration_fingerprint": "84d140b93a71f60cdfaf5dd6aaae3c7246f3a4bc11781f8561eb0c6366564174",
+    "declaration_fingerprint": "de8ed51756c7970df892ff12cc3c1ec5ac36c2c6ef5ffaf2f4ff8ef7bb14b049",
     "toolchain": "leanprover/lean4:v4.23.0",
     "binding_sha256": "adc082d4253a080a5cb3d826ae14bd3d462df96d3ea04cc300308196267342a4"
   },
@@ -150,5 +150,5 @@
     "dependencies": [],
     "expected_scope": "oas-allowance 26(1.1) (OAS-26-1.1). Local power disposition on supplied findings subject to named defeaters, testing actor & p1 & invoked & typed."
   },
-  "envelope_id": "78f59b3416d6a8ab485d39c94347db6364dfd17f84958a61c3507c94069b7f49"
+  "envelope_id": "f63a91b3e231a877871f4eff8dbd7a425a5362f73c9610e4e8819e5d44072510"
 }

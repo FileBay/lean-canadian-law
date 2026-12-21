@@ -84,9 +84,9 @@
   "freshness_inputs": {
     "source_sha256": "743dd58d5f0e2503a94de431ab9943b1d3cfe70241f7474c2f5066ceeebf3de5",
     "interpretation_sha256": "25ac200c2b36b811c5ce765d8c389e11f30d8225b5964d54208fcd276158b8f0",
-    "declaration_fingerprint": "84d140b93a71f60cdfaf5dd6aaae3c7246f3a4bc11781f8561eb0c6366564174",
+    "declaration_fingerprint": "de8ed51756c7970df892ff12cc3c1ec5ac36c2c6ef5ffaf2f4ff8ef7bb14b049",
     "toolchain": "leanprover/lean4:v4.23.0",
-    "binding_sha256": "a8e7d0be8d7654b757861fca3341d34e1f8f7442aa671d9c5ce2c0fe58c2817e"
+    "binding_sha256": "131afd4e8927a3106288a7dd93609e3c26c8f63447f9cd3b85d3e42332dc4b23"
   },
   "proof": {
     "protocol": "semantica-leanproof/2",
@@ -136,10 +136,10 @@
       "relation": "iff"
     },
     "variable_mapping": {
-      "actor": "x.actorInScope \"relatives, officers, directors and employees of the bankrupt\" = true",
-      "p1": "x.premise \"The voter is a person listed in 113(3)(a), (b) or (c)\" = true",
-      "p2": "x.premise \"For inspectors only: no court permission\" = true",
-      "performed": "x.performed \"The bankrupt's listed relatives and spouse or common-law partner, and, for a corporate bankrupt, its officers, directors and employees and any wholly owned subsidiary and its officers, directors and employees, may not vote on the appointment of a trustee, nor on the appointment of inspectors except with the court's permission and on its conditions.\" = true"
+      "actor": "x.actorInScope \"the bankrupt's father, mother, child, sister, brother, uncle or aunt by blood, adoption, marriage or common-law partnership, or the bankrupt's spouse or common-law partner; where the bankrupt is a corporation, any officer, director or employee of the bankrupt corporation; and where the bankrupt is a corporation, any wholly owned subsidiary corporation or any officer, director or employee of that subsidiary\" = true",
+      "p1": "x.premise \"For voting on the appointment of inspectors, the court has not given permission\" = true",
+      "p2": "x.premise \"If the court gives permission, any condition it imposes must be met\" = true",
+      "performed": "x.performed \"The bankrupt's father, mother, child, sister, brother, uncle or aunt by blood, adoption, marriage or common-law partnership, or the bankrupt's spouse or common-law partner, and, where the bankrupt is a corporation, any officer, director or employee of the bankrupt corporation and any wholly owned subsidiary corporation or any officer, director or employee of that subsidiary, are not entitled to vote on the appointment of a trustee, and are not entitled to vote on the appointment of inspectors except with the permission of the court and on any condition that the court may impose.\" = true"
     },
     "domain": {},
     "assumptions": [],
@@ -150,5 +150,5 @@
     "dependencies": [],
     "expected_scope": "bia-claims-priorities 113(3) (BIA-113-3). Local prohibition disposition on supplied findings subject to named defeaters, testing actor & p1 & p2 & performed."
   },
-  "envelope_id": "e196b6aba025cf7dba8f55f986aa81cb69c7fc42741980c5d861207c349d94df"
+  "envelope_id": "777a2d1fd43420207e470dfe755f9fe66579c28603145eff6e98965ffd03cee4"
 }

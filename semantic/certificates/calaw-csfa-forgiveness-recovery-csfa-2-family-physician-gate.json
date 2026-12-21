@@ -84,7 +84,7 @@
   "freshness_inputs": {
     "source_sha256": "c5b5efd9dc2152da2302a9c095c6dd6957fdd9fe6454ed5d33a9b5b7052d6039",
     "interpretation_sha256": "031e434e407146bdca599dafe442c16a60d6f9c434efef079a3b0efdfd50962e",
-    "declaration_fingerprint": "84d140b93a71f60cdfaf5dd6aaae3c7246f3a4bc11781f8561eb0c6366564174",
+    "declaration_fingerprint": "de8ed51756c7970df892ff12cc3c1ec5ac36c2c6ef5ffaf2f4ff8ef7bb14b049",
     "toolchain": "leanprover/lean4:v4.23.0",
     "binding_sha256": "e46f0ac22ed73e184e444d34c242c4ce764f0e673577c8af6f5437db2158844d"
   },
@@ -148,5 +148,5 @@
     "dependencies": [],
     "expected_scope": "csfa-forgiveness-recovery 2(2) (CSFA-2-FAMILY-PHYSICIAN). Local definition disposition on supplied findings subject to named defeaters, testing actor & candidate."
   },
-  "envelope_id": "b83ace3e979b556ce0355596acae83059e09eed1765ef7e5d21725e147e30b71"
+  "envelope_id": "00c74c934e09cf84d9c36682839bb7571a1223bbfed1ee4c833b483e0d11194e"
 }

@@ -84,7 +84,7 @@
   "freshness_inputs": {
     "source_sha256": "e06b9e6524299c6309b7dab9e8fec2b446146a567aa226ad00faae814eae512c",
     "interpretation_sha256": "2c2649e7351dd6e538c568d14628f9aca9eb9ab5fe9f391a2be7202db5cca1dd",
-    "declaration_fingerprint": "84d140b93a71f60cdfaf5dd6aaae3c7246f3a4bc11781f8561eb0c6366564174",
+    "declaration_fingerprint": "de8ed51756c7970df892ff12cc3c1ec5ac36c2c6ef5ffaf2f4ff8ef7bb14b049",
     "toolchain": "leanprover/lean4:v4.23.0",
     "binding_sha256": "a7dbc2fd377d28c71f68b8f6657f6afaaa9d1ef71d95530ae674d8928090230b"
   },
@@ -153,5 +153,5 @@
     "dependencies": [],
     "expected_scope": "Criminal Code 803(2)(b) (CC-803-2-b). Typed condition before overrides. Test x.partApplies = true ∧ (x.failedToAppearAtResumptionAfter803Adjournment = true ∨ (x.notifiedOfTrialTimeAndPlace = true ∧ x.failedToAppearAtAppointedTrial = true)) ∧ x.defaultWarrantAndAdjournmentFit = true."
   },
-  "envelope_id": "1f8f28d0e38e47c0f60855a0ff3b3beaaeaefa0e1f4d350a924664a8b5666f11"
+  "envelope_id": "afcdf3d4f86dc7e478c60c705a6f82a645cc627265d5e7a391b04f0be470bc6f"
 }

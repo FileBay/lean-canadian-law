@@ -84,7 +84,7 @@
   "freshness_inputs": {
     "source_sha256": "56cd911b926c8c43c0b502e9ec1270ee32b5ea992af02186944d740c23782d0f",
     "interpretation_sha256": "a5e90226048072b96d9a97a7de10c270f8f6363ec07fea0d29075f22bf5aef99",
-    "declaration_fingerprint": "84d140b93a71f60cdfaf5dd6aaae3c7246f3a4bc11781f8561eb0c6366564174",
+    "declaration_fingerprint": "de8ed51756c7970df892ff12cc3c1ec5ac36c2c6ef5ffaf2f4ff8ef7bb14b049",
     "toolchain": "leanprover/lean4:v4.23.0",
     "binding_sha256": "e98983a0b4ace144258c3a2611e28203f9e88e2e18c8bb1749ce5e39d4a7a6a6"
   },
@@ -152,5 +152,5 @@
     "dependencies": [],
     "expected_scope": "Criminal Code 831 (CC-831-EXPEDITE-CUSTODY-APPEAL). Typed condition before overrides. Test x.appealUnder830 = true ∧ x.section819CustodianApplied = true ∧ x.hearingDateRequested = true ∧ x.prosecutorOpportunityGiven = true."
   },
-  "envelope_id": "41893ce6350d2bd18f66127020f385d2d4c34dd630a59eb43c5820c08626067a"
+  "envelope_id": "c41049b8e2a2962b888dabac92eeb9e91c704d6d5ca30562dc4e7536f9da349d"
 }

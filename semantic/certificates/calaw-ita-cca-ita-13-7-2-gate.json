@@ -84,7 +84,7 @@
   "freshness_inputs": {
     "source_sha256": "a2ab6d5adcc0e233879969077064b2843c0bdf1a7ea67f61bc555b875447afb3",
     "interpretation_sha256": "705a8dec41d0fd1dd23b8fb2b9ec2f81adbcc7028b0a9be71b885ce570b8bf18",
-    "declaration_fingerprint": "84d140b93a71f60cdfaf5dd6aaae3c7246f3a4bc11781f8561eb0c6366564174",
+    "declaration_fingerprint": "de8ed51756c7970df892ff12cc3c1ec5ac36c2c6ef5ffaf2f4ff8ef7bb14b049",
     "toolchain": "leanprover/lean4:v4.23.0",
     "binding_sha256": "c06082cc7f2de9fe7a175e902179c2488c45f4fe62de018787773cb63fe195ff"
   },
@@ -150,5 +150,5 @@
     "dependencies": [],
     "expected_scope": "ita-cca 13(7.2) (ITA-13-7-2). Local definition disposition on supplied findings subject to named defeaters, testing actor & p1 & candidate & typed."
   },
-  "envelope_id": "85c374f27c8b52b402883f5a436d745194b23f880ebc53ed83b49fbc16ed2ab0"
+  "envelope_id": "76ef0c8d289d1f0434024abfa3c9a642ce505ec7d0cfde0b526c09643d4976c7"
 }

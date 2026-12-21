@@ -84,7 +84,7 @@
   "freshness_inputs": {
     "source_sha256": "38db2b015198844e6ddce9a8daf816d83a641de71f506ca1309fa6a409a6467f",
     "interpretation_sha256": "bdffa87137b6b9eb31c5815b67d399473e2d5fe499bda46ecfb94e5b31df63ef",
-    "declaration_fingerprint": "84d140b93a71f60cdfaf5dd6aaae3c7246f3a4bc11781f8561eb0c6366564174",
+    "declaration_fingerprint": "de8ed51756c7970df892ff12cc3c1ec5ac36c2c6ef5ffaf2f4ff8ef7bb14b049",
     "toolchain": "leanprover/lean4:v4.23.0",
     "binding_sha256": "6430be8580397d10ed6ca1b8190361440d1d13645244e814e6d0cd54e1149c27"
   },
@@ -148,5 +148,5 @@
     "dependencies": [],
     "expected_scope": "Criminal Code 262(a) (CC-262-a). Typed condition before overrides. Test: preventsImpedesOrAttemptsToPreventImpedeOther&otherAttemptingToSaveOwnLife."
   },
-  "envelope_id": "71c43df85341a651378bc3cb884a07f57fc7d7da89f973ff6dbb3dcfb494d660"
+  "envelope_id": "4e0daf875330dd81a1bbeeab702ec147775c78c8d0299900016634e7c8d4a0c8"
 }

@@ -84,7 +84,7 @@
   "freshness_inputs": {
     "source_sha256": "c3bc001e87d4e76094f4712cb9dbfa02c109e7e20d765e3fedd5d8515aadad42",
     "interpretation_sha256": "55e43c9d093cf2587e23f7b2ef879970dbed1a5f1de24696a6d5407684bd3fb7",
-    "declaration_fingerprint": "84d140b93a71f60cdfaf5dd6aaae3c7246f3a4bc11781f8561eb0c6366564174",
+    "declaration_fingerprint": "de8ed51756c7970df892ff12cc3c1ec5ac36c2c6ef5ffaf2f4ff8ef7bb14b049",
     "toolchain": "leanprover/lean4:v4.23.0",
     "binding_sha256": "1d3b5031c3913fe2706c9138bc79f4dafdcec4bdfde9f0a05bcb6afca303e908"
   },
@@ -147,5 +147,5 @@
     "dependencies": [],
     "expected_scope": "Criminal Code s. 380(1)(b) (CC-380-1B). Value gate only. Resolve overlap with testamentary instruments under paragraph (a) separately. Test: atMostFiveThousand."
   },
-  "envelope_id": "680630c4f0317224bd765586d4c71fdc10ee011442dbbcc81f3aa39ffe0b9ed6"
+  "envelope_id": "5a8078fbd72d6e1cdf9b6b057e3df7cc8ddbacd632a279444e8a1f6fbeff6ad2"
 }

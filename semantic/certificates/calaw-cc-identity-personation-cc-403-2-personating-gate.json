@@ -84,7 +84,7 @@
   "freshness_inputs": {
     "source_sha256": "aa14c33fa38ab07ffe08bc648e47186bf651921fa616b9ce7c921303d171fda8",
     "interpretation_sha256": "e81987fc8e3a7900742945736582d44442570ea650276aa9e56a9464e9c827af",
-    "declaration_fingerprint": "84d140b93a71f60cdfaf5dd6aaae3c7246f3a4bc11781f8561eb0c6366564174",
+    "declaration_fingerprint": "de8ed51756c7970df892ff12cc3c1ec5ac36c2c6ef5ffaf2f4ff8ef7bb14b049",
     "toolchain": "leanprover/lean4:v4.23.0",
     "binding_sha256": "fa566b5e2d96bb1aadb0b390905b5286a1f2a238d00b919a27c259e7ef760106"
   },
@@ -147,5 +147,5 @@
     "dependencies": [],
     "expected_scope": "Criminal Code 403(2) (CC-403-2-PERSONATING). Typed condition before overrides. Test (x.definitionUse == .personation) = true."
   },
-  "envelope_id": "d8eb939e0f43e5e571cb939c8a21d5af2483c3bf5c5120b58501c7a1b24cf915"
+  "envelope_id": "36c4740cf98836ac7cd03d084a1823ab89ad2e04cd72299d441a1b2a3a32fde0"
 }

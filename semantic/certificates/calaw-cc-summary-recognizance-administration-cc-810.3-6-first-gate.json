@@ -84,7 +84,7 @@
   "freshness_inputs": {
     "source_sha256": "e2e7bd6fc26906f31b88be3e70b540f28bff52a27532aae9994f5825e4e04a42",
     "interpretation_sha256": "f7ee7d6f60829f8ec04c31c98ba900e7b21ef1e0dc801d89ba8f5d341a842b44",
-    "declaration_fingerprint": "84d140b93a71f60cdfaf5dd6aaae3c7246f3a4bc11781f8561eb0c6366564174",
+    "declaration_fingerprint": "de8ed51756c7970df892ff12cc3c1ec5ac36c2c6ef5ffaf2f4ff8ef7bb14b049",
     "toolchain": "leanprover/lean4:v4.23.0",
     "binding_sha256": "bb71f2de592b9ab3c7a0f0e5f422b81bcf0bca88a86f195c5cfa12204d83aa99"
   },
@@ -151,5 +151,5 @@
     "dependencies": [],
     "expected_scope": "Criminal Code 810.3(6) (CC-810.3-6-FIRST). Typed condition before overrides. Test (x.hoursSinceService.any (· < 24) = true) ∧ (x.periodicConditionInResolvedNoticeList = true ∧ x.defendantServedWithPeriodicNotice = true)."
   },
-  "envelope_id": "7bb33154b07b69e65923e118df0f3839a4d21491d1fcc8c0aac721d39c4e2a65"
+  "envelope_id": "a587d100370a261a4bbeb53c02c2afb55dd09233cd1b795bc8e909b43f6104c7"
 }

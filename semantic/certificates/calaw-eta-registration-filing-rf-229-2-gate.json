@@ -84,9 +84,9 @@
   "freshness_inputs": {
     "source_sha256": "60b1b062efdb930abcd085d353535df203b959ccc3acfae48a6352d296e877e4",
     "interpretation_sha256": "7500eab7372f9c8bf62761870e7b52e11cbcac19ca4bb43c9b5617b10be5d780",
-    "declaration_fingerprint": "84d140b93a71f60cdfaf5dd6aaae3c7246f3a4bc11781f8561eb0c6366564174",
+    "declaration_fingerprint": "de8ed51756c7970df892ff12cc3c1ec5ac36c2c6ef5ffaf2f4ff8ef7bb14b049",
     "toolchain": "leanprover/lean4:v4.23.0",
-    "binding_sha256": "48c3cebd27b6da70d0f4317be6f74b7f03d6ae3f736c78ba46c92819b332f074"
+    "binding_sha256": "08fc128186cb43389e3cc6d1f1b6e98076a7b9a7833f64c835c314a935071919"
   },
   "proof": {
     "protocol": "semantica-leanproof/2",
@@ -137,7 +137,7 @@
     },
     "variable_mapping": {
       "actor": "x.actorInScope \"the Minister\" = true",
-      "p1": "x.premise \"all returns known to the Minister required at or before that time under the seven listed Acts have been filed\" = true",
+      "p1": "x.premise \"any return of which the Minister has knowledge that is required to be filed at or before that time by the person under the Excise Tax Act, Income Tax Act, Air Travellers Security Charge Act, Excise Act, 2001, Underused Housing Tax Act, Select Luxury Items Tax Act, or Global Minimum Tax Act has not been filed with the Minister\" = true",
       "clear1": "x.defeats \"229(1)\" = false",
       "performed": "x.performed \"Return-compliance restriction on net tax refund: a net tax refund shall not be paid under s. 229(1) at any time unless all returns of which the Minister has knowledge required to be filed at or before that time by the person under the Excise Tax Act, Income Tax Act, Air Travellers Security Charge Act, Excise Act, 2001, Underused Housing Tax Act, Select Luxury Items Tax Act, and Global Minimum Tax Act have been filed with the Minister (those external Acts are outside this block).\" = true",
       "typed": "CaLaw.Semantics.NextOtherEtaRegistrationFiling.rule_RF_229_2.typedGate x = true"
@@ -151,5 +151,5 @@
     "dependencies": [],
     "expected_scope": "eta-registration-filing 229(2) (RF-229-2). Local prohibition disposition on supplied findings subject to named defeaters, testing actor & p1 & clear1 & performed & typed."
   },
-  "envelope_id": "cc14ab68b3ab57065cdd3d984e7af0583208a892b52ccdb053ab60f5ab9badf7"
+  "envelope_id": "6c2488f520d604da4fc936ee40b016ee7b95d627456de6288376cb6c89e74ff3"
 }

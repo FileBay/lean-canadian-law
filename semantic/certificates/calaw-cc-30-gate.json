@@ -84,7 +84,7 @@
   "freshness_inputs": {
     "source_sha256": "fc56eebc774c160ce16c23c708cdff4b036661d7bf777ad17f629b90d7ac2e79",
     "interpretation_sha256": "586dd21691fd9e8516173f91b001dd0ebdb4cb426ce0d31465547258bbe2092d",
-    "declaration_fingerprint": "84d140b93a71f60cdfaf5dd6aaae3c7246f3a4bc11781f8561eb0c6366564174",
+    "declaration_fingerprint": "de8ed51756c7970df892ff12cc3c1ec5ac36c2c6ef5ffaf2f4ff8ef7bb14b049",
     "toolchain": "leanprover/lean4:v4.23.0",
     "binding_sha256": "4fd5aebc9c12848b5a7f0078bfda9dbe109b0de23487a6b1d00fb10fc11c71d3"
   },
@@ -152,5 +152,5 @@
     "dependencies": [],
     "expected_scope": "Criminal Code 30 (CC-30). Declared findings for permission before overrides. Test: witness&committingJoiningOrRenewing&handoverPurpose&forceWithinLimit."
   },
-  "envelope_id": "d50c60e2bfc0f64cf58d1b94baebc97b63bc419020d4abdb198638e157eba145"
+  "envelope_id": "4fac31d7dce142cc00a115237f9a197025072c4dcd1724b69742078593008168"
 }

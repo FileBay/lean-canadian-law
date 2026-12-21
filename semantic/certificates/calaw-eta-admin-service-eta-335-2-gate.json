@@ -84,7 +84,7 @@
   "freshness_inputs": {
     "source_sha256": "990be0797a37d0bd12021621285fa843a1fa3f6803bda8771d61ebfc5b248fd3",
     "interpretation_sha256": "6ce85fd2e70cb5ff646eb922dd2ed02bded82a1329a55d2e965e36013d6bc7c6",
-    "declaration_fingerprint": "84d140b93a71f60cdfaf5dd6aaae3c7246f3a4bc11781f8561eb0c6366564174",
+    "declaration_fingerprint": "de8ed51756c7970df892ff12cc3c1ec5ac36c2c6ef5ffaf2f4ff8ef7bb14b049",
     "toolchain": "leanprover/lean4:v4.23.0",
     "binding_sha256": "200bb8415fbac7cde16cf9278037ea8752c210ee4ef64d8145c583fa20aa432a"
   },
@@ -151,5 +151,5 @@
     "dependencies": [],
     "expected_scope": "eta-admin-service 335(2) (ETA-335-2). Local definition disposition on supplied findings subject to named defeaters, testing actor & p1 & p2 & p3 & candidate."
   },
-  "envelope_id": "ef63c1faf5703e5edf4e3919c690837dd7dccc441634e0c74b82e71931733f31"
+  "envelope_id": "a5f0673629415cc33578330d5ba4487ec699616802d0c3c567989d5c2682e37d"
 }

@@ -84,7 +84,7 @@
   "freshness_inputs": {
     "source_sha256": "2f380d9a64a4efe0564ef2e57ef07eec1d40f2efa6f880ea89f99e8e473cc3fd",
     "interpretation_sha256": "a5abaa6c5f02c5b211a4a987ece62befe9baca411e27dc0b064694a4e898cf7d",
-    "declaration_fingerprint": "84d140b93a71f60cdfaf5dd6aaae3c7246f3a4bc11781f8561eb0c6366564174",
+    "declaration_fingerprint": "de8ed51756c7970df892ff12cc3c1ec5ac36c2c6ef5ffaf2f4ff8ef7bb14b049",
     "toolchain": "leanprover/lean4:v4.23.0",
     "binding_sha256": "802c0c76d4f84dd26794829d3fd8c8701596f100d63f716fa565107cfefdeebf"
   },
@@ -147,5 +147,5 @@
     "dependencies": [],
     "expected_scope": "Criminal Code 402.2(1) (CC-402.2-1). Typed condition before overrides. Test x.theft = true."
   },
-  "envelope_id": "34222c0633eeb1875cec3b556494f6581f7c2b91f242a6183f32d8ad1e7fd027"
+  "envelope_id": "129f7a9b92e18a8d99949d047408591c668b8c7e0125a74eddfe5e2a3f017fed"
 }

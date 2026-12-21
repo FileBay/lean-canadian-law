@@ -84,7 +84,7 @@
   "freshness_inputs": {
     "source_sha256": "d276fc6d5dee5883e22e5555260a5a1021abff82ea760f79098caf4ee369a211",
     "interpretation_sha256": "f518b3a2cb688d75d5da269f0e9a3875098cd858b4f8550c2b961ba657786595",
-    "declaration_fingerprint": "84d140b93a71f60cdfaf5dd6aaae3c7246f3a4bc11781f8561eb0c6366564174",
+    "declaration_fingerprint": "de8ed51756c7970df892ff12cc3c1ec5ac36c2c6ef5ffaf2f4ff8ef7bb14b049",
     "toolchain": "leanprover/lean4:v4.23.0",
     "binding_sha256": "56369819a1e41318c1d30b33eced50d401a505f7104f1c0e041e66c904ca8f71"
   },
@@ -152,5 +152,5 @@
     "dependencies": [],
     "expected_scope": "Criminal Code 827(2) (CC-827-2). Typed condition before overrides. Test x.authorizedCostsApplicant = true ∧ x.clerkFeeSatisfied = true ∧ x.costsNotPaidInFullByDeadline = true ∧ x.payerNotBoundByRecognizanceToPay = true."
   },
-  "envelope_id": "fbceb859973c663a192c2db48dd5b3a5ed935eef422f8632b8e5b1b1a3f231a1"
+  "envelope_id": "6794502bdf0c2d4f2ddcd1346ec89970f5bfbb9fe7594891efb00318f43c0159"
 }

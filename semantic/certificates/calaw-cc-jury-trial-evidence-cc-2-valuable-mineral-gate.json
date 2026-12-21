@@ -84,7 +84,7 @@
   "freshness_inputs": {
     "source_sha256": "7dad85b9a650f53720111c7470b212107034177ad68a26fa78ba07d6f103323a",
     "interpretation_sha256": "694fc36ecdc15bed208e0c4192e917b8dece90c79ca16e10f5c45e0793073261",
-    "declaration_fingerprint": "84d140b93a71f60cdfaf5dd6aaae3c7246f3a4bc11781f8561eb0c6366564174",
+    "declaration_fingerprint": "de8ed51756c7970df892ff12cc3c1ec5ac36c2c6ef5ffaf2f4ff8ef7bb14b049",
     "toolchain": "leanprover/lean4:v4.23.0",
     "binding_sha256": "560253d0803b9980df58457bed71e39683b30f3ef59c951140ecb91c2b371a21"
   },
@@ -148,5 +148,5 @@
     "dependencies": [],
     "expected_scope": "Criminal Code 2 (CC-2-VALUABLE-MINERAL). Selected statement features before overrides. Test (hasmineral) & (haswithinDefinition)."
   },
-  "envelope_id": "a79d7e774d9620bfea591708211da4c83670af48af7a19d956935068f3ff46bb"
+  "envelope_id": "649b6e513ec38b399a50bbd3a8ae72965d49808e7ff6ba55318da75528dcd979"
 }

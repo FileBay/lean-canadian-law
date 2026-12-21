@@ -84,7 +84,7 @@
   "freshness_inputs": {
     "source_sha256": "2441465abdaf4392d64d8886acf69c2fb9a2c576a5e8174f1d7d918a202a5c6c",
     "interpretation_sha256": "087e84b8beb543a4995d22576135f919f5163a39b08cab121a6123f7949f43c5",
-    "declaration_fingerprint": "84d140b93a71f60cdfaf5dd6aaae3c7246f3a4bc11781f8561eb0c6366564174",
+    "declaration_fingerprint": "de8ed51756c7970df892ff12cc3c1ec5ac36c2c6ef5ffaf2f4ff8ef7bb14b049",
     "toolchain": "leanprover/lean4:v4.23.0",
     "binding_sha256": "f3c0d599be680d5350388fe563b7c59e4dd11eb0b8c412e309a4831de3c07b64"
   },
@@ -147,5 +147,5 @@
     "dependencies": [],
     "expected_scope": "Criminal Code 814(3) (CC-814-3). Typed condition before overrides. Test x.britishColumbiaVenue = true."
   },
-  "envelope_id": "75e2557662fd2d2ffa5e51f36ea53b11ce2f04ceb6ebe28551b80dbf7b3ad53f"
+  "envelope_id": "d279ebff3dbe0959e1138d06237684b3a51857040556984f9227d3f0561a91db"
 }

@@ -84,7 +84,7 @@
   "freshness_inputs": {
     "source_sha256": "3a4bec3da770fe9d28086e3bef5305591631964f8233f40a51d06dc636808715",
     "interpretation_sha256": "0ea44c167c24a5ca33487d1505fa0708cbab421e10444f522ca978d42f6b84c4",
-    "declaration_fingerprint": "84d140b93a71f60cdfaf5dd6aaae3c7246f3a4bc11781f8561eb0c6366564174",
+    "declaration_fingerprint": "de8ed51756c7970df892ff12cc3c1ec5ac36c2c6ef5ffaf2f4ff8ef7bb14b049",
     "toolchain": "leanprover/lean4:v4.23.0",
     "binding_sha256": "a0774167527acade333cf768bf1f7bd70e8b71c1133017d3f479c7275eac25d6"
   },
@@ -148,5 +148,5 @@
     "dependencies": [],
     "expected_scope": "Criminal Code 840(2) (CC-840-2-EXCLUDE). Typed condition before overrides. Test x.summaryFeeProceeding = true ∧ x.proceedingInOrderingProvince = true."
   },
-  "envelope_id": "99a7ed4961b7ba4407ea343b9cc00c7d4bbc8e92d4f4be20264b831e0faac1d1"
+  "envelope_id": "77554cae68ff2e246403f2e3a24cda7bf222771af43c422ebe0cc885f976bbac"
 }

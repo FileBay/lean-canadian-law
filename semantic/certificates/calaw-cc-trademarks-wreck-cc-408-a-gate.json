@@ -84,7 +84,7 @@
   "freshness_inputs": {
     "source_sha256": "e02266d92cea498cf4ca21da764d0ab3212a3c2ce93a39ea2f9f5f07c717777c",
     "interpretation_sha256": "d10b244770adf1e356d22072109909de2dbde7e1bfe783f103cb1b32c645c2ec",
-    "declaration_fingerprint": "84d140b93a71f60cdfaf5dd6aaae3c7246f3a4bc11781f8561eb0c6366564174",
+    "declaration_fingerprint": "de8ed51756c7970df892ff12cc3c1ec5ac36c2c6ef5ffaf2f4ff8ef7bb14b049",
     "toolchain": "leanprover/lean4:v4.23.0",
     "binding_sha256": "dc4e7efed3e995e93ab9ee9a74e8547d45e33d8b7a2d316c835e08819b37a7ab"
   },
@@ -150,5 +150,5 @@
     "dependencies": [],
     "expected_scope": "Criminal Code 408(a) (CC-408-A). Typed condition before overrides. Test (x.contains .passOffOtherWaresAsRequested = true ∨ x.contains .passOffOtherServicesAsRequested = true) ∧ (x.contains .intendDeceivePublicOrPerson = true ∨ x.contains .intendDefraudPublicOrPerson = true)."
   },
-  "envelope_id": "3ed40453f9dae9200d3ae7d3664c86d275cc0d86e1cfb9ab8ef8c99f6fb6c30b"
+  "envelope_id": "70b40a2dc233238c16189a92e0f9dc83bb399a3c8f3fc11697074f56ca085215"
 }

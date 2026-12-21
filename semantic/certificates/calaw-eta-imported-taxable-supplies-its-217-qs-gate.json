@@ -84,7 +84,7 @@
   "freshness_inputs": {
     "source_sha256": "b5ec49b197dd6d18da8c989a379e7a2da314f36d7c04d712480eba577c963470",
     "interpretation_sha256": "0e26fe7486deb73501abc29ea1e26631464ef46a6c5a5a20640b69cd2240298b",
-    "declaration_fingerprint": "84d140b93a71f60cdfaf5dd6aaae3c7246f3a4bc11781f8561eb0c6366564174",
+    "declaration_fingerprint": "de8ed51756c7970df892ff12cc3c1ec5ac36c2c6ef5ffaf2f4ff8ef7bb14b049",
     "toolchain": "leanprover/lean4:v4.23.0",
     "binding_sha256": "0ae2666ed2352dcb861023b7d32083ca181d9bc309be20956bcbc056dbdcdff9"
   },
@@ -148,5 +148,5 @@
     "dependencies": [],
     "expected_scope": "eta-imported-taxable-supplies 217 (ITS-217-QS). Local definition disposition on supplied findings subject to named defeaters, testing actor & candidate."
   },
-  "envelope_id": "194bb54a8f5090e629e2da00349722c19e7d6c30e724f80c74c297a799163074"
+  "envelope_id": "c5d8547db31c0ca31237413e409a28d1f913e6045cf487616afa1d0151005d33"
 }

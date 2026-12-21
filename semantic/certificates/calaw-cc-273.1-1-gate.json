@@ -84,7 +84,7 @@
   "freshness_inputs": {
     "source_sha256": "332fddff15b99d1da7fed63bc920a9a963e036d256733bdb05689f42f0bec5aa",
     "interpretation_sha256": "40adea9b1fae7286e791e1e3606af9e4bc3c8c91b4b089af9d8bb12afd486f56",
-    "declaration_fingerprint": "84d140b93a71f60cdfaf5dd6aaae3c7246f3a4bc11781f8561eb0c6366564174",
+    "declaration_fingerprint": "de8ed51756c7970df892ff12cc3c1ec5ac36c2c6ef5ffaf2f4ff8ef7bb14b049",
     "toolchain": "leanprover/lean4:v4.23.0",
     "binding_sha256": "83920bbe2c1ac9b0b223cffb75faf10bdc3ff31e0f35d144136de49a85e9ce49"
   },
@@ -151,5 +151,5 @@
     "dependencies": [],
     "expected_scope": "Criminal Code 273.1(1) (CC-273.1-1). Declared findings for definition before overrides. Test: listedAssault&voluntaryAgreement&specificActivity."
   },
-  "envelope_id": "bf28b5b3acbcce9d81d6cad02a90ad470c47e67df0ca58959fa87e119f9de898"
+  "envelope_id": "8ac7c7cf245c816038d2db1553f4644af55d2fc287cd3734d0f00b368e113eb4"
 }

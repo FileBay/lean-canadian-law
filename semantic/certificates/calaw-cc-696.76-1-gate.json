@@ -84,7 +84,7 @@
   "freshness_inputs": {
     "source_sha256": "82980576720e3403bf4c8e1b00f11901943ebc00a57d55df18262d2bbb1db044",
     "interpretation_sha256": "ffd8ce50ade50c2ecb867f7e2ef2dc9abe57486312de4e0505ecea968720aee8",
-    "declaration_fingerprint": "84d140b93a71f60cdfaf5dd6aaae3c7246f3a4bc11781f8561eb0c6366564174",
+    "declaration_fingerprint": "de8ed51756c7970df892ff12cc3c1ec5ac36c2c6ef5ffaf2f4ff8ef7bb14b049",
     "toolchain": "leanprover/lean4:v4.23.0",
     "binding_sha256": "1dd1dfb926bb097ab785a3bc0a118abe660c1acabd069de0b63e4be4dda7cf8f"
   },
@@ -148,5 +148,5 @@
     "dependencies": [],
     "expected_scope": "Criminal Code 696.76(1) (CC-696.76-1). Declared findings for definition before overrides. Test: chiefCommissioner&executiveManagement."
   },
-  "envelope_id": "62b015be41579dcd3ff8e2d414a6fdec8f5ba2f7873aa41a610b390056075982"
+  "envelope_id": "c379c960b2ad44ebb2ccdee7e073c9d8b767dc13ef8456128c78d61cefe29df6"
 }

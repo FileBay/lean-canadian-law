@@ -84,7 +84,7 @@
   "freshness_inputs": {
     "source_sha256": "1576e0f0bcf293a3f5656d05e1fa1c74ebe33d4a4582a1cd10070f861bcae0b0",
     "interpretation_sha256": "7211d22b98a562cb3051cfa143e199ba8f8bbd9321ad283ca7026c87d2aa2453",
-    "declaration_fingerprint": "84d140b93a71f60cdfaf5dd6aaae3c7246f3a4bc11781f8561eb0c6366564174",
+    "declaration_fingerprint": "de8ed51756c7970df892ff12cc3c1ec5ac36c2c6ef5ffaf2f4ff8ef7bb14b049",
     "toolchain": "leanprover/lean4:v4.23.0",
     "binding_sha256": "e23415b13fca12f91533c3dbef39edb8101602f841973dde737966fd69b2c16a"
   },
@@ -153,5 +153,5 @@
     "dependencies": [],
     "expected_scope": "bia-proposals 66.31(1)(b) (BIA-66.31-1-b). Local definition disposition on supplied findings subject to named defeaters, testing actor & p1 & p2 & p3 & p4 & candidate & typed."
   },
-  "envelope_id": "6a28d839fa1d2310e373a12e666a0056c0caab38b986a75b822c72c9df61e9cc"
+  "envelope_id": "40f01d7baf27b6d099ac15cb8556261ec92821719b8c20158b3f28335c363068"
 }

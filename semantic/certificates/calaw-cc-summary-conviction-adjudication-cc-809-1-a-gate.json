@@ -84,7 +84,7 @@
   "freshness_inputs": {
     "source_sha256": "8230ac218d34e0c22d464340feece4d25c641e0cda3a9c93ae00bb9a7ef5bd4f",
     "interpretation_sha256": "960e27c37f8a9341f1d2ed5b54ada082d8f087dc025474d7d331c6f95cda2a3e",
-    "declaration_fingerprint": "84d140b93a71f60cdfaf5dd6aaae3c7246f3a4bc11781f8561eb0c6366564174",
+    "declaration_fingerprint": "de8ed51756c7970df892ff12cc3c1ec5ac36c2c6ef5ffaf2f4ff8ef7bb14b049",
     "toolchain": "leanprover/lean4:v4.23.0",
     "binding_sha256": "0d9849c4e0309509778a2efe9ac94e32a97d15d29b337b7c16adf72addf2a0d1"
   },
@@ -148,5 +148,5 @@
     "dependencies": [],
     "expected_scope": "Criminal Code 809(1)(a) (CC-809-1-a). Typed condition before overrides. Test ((x.outcome == some .conviction) = true ∨ (x.outcome == some .orderAgainstDefendant) = true) ∧ x.courtConsidersCostsReasonableAndConsistentWith840 = true."
   },
-  "envelope_id": "89ac5074886462758085e5f6e31c742e098c1d17bd9cdd7cdc280e3f811824b3"
+  "envelope_id": "3b571886d9b77b6540be4cc1f1d162cbb49593c5f9a1d474b6577800396732cf"
 }

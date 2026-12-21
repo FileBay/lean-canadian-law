@@ -84,9 +84,9 @@
   "freshness_inputs": {
     "source_sha256": "8fcafb61df90685fe222a107fbea53c1c44e28fd65289ed710351b5affcc16c8",
     "interpretation_sha256": "f704dbf88e7c86a6654d5dbe12eaa56401b4712e4bb3b6c47c277e5acf75bf4e",
-    "declaration_fingerprint": "84d140b93a71f60cdfaf5dd6aaae3c7246f3a4bc11781f8561eb0c6366564174",
+    "declaration_fingerprint": "de8ed51756c7970df892ff12cc3c1ec5ac36c2c6ef5ffaf2f4ff8ef7bb14b049",
     "toolchain": "leanprover/lean4:v4.23.0",
-    "binding_sha256": "d1e2979ced023c6a0f2fbe69fcb9f73fd1ffacbe674757b5a1ba2fe39d0caa19"
+    "binding_sha256": "9bf2d5a665a1299e321e929cd01131ae69eb552ba944afa9899dd2321c967f86"
   },
   "proof": {
     "protocol": "semantica-leanproof/2",
@@ -139,7 +139,7 @@
       "actor": "x.actorInScope \"a corporation resident in Canada paying foreign withholding tax on a taxable-surplus dividend\" = true",
       "p1": "x.premise \"Corporation is resident in Canada and received a taxable-surplus dividend from a foreign affiliate\" = true",
       "p2": "x.premise \"Corporation paid non-business-income tax applicable to that taxable-surplus dividend\" = true",
-      "invoked": "x.invoked \"For a taxable-surplus dividend from a foreign affiliate, a Canadian resident corporation may additionally deduct the lesser of (i) non-business-income tax (NBIT, e.g. foreign dividend withholding tax) paid by the corporation applicable to the taxable-surplus dividend multiplied by RTF, and (ii) the taxable-surplus dividend portion minus the para. 113(1)(b) deduction. Typed formula computes lesser(nbit x rtf, taxableSurplusDiv - s113bDed) directly as written (non-business-income tax definition in s. 126(7) is a named gap; prose conditions marked debt).\" = true",
+      "invoked": "x.invoked \"For a taxable-surplus dividend from a foreign affiliate, a Canadian resident corporation may additionally deduct the lesser of (i) non-business-income tax (NBIT, e.g. foreign dividend withholding tax) paid by the corporation applicable to the taxable-surplus dividend multiplied by RTF, and (ii) the amount by which the taxable-surplus dividend portion exceeds the para. 113(1)(b) deduction. Typed formula computes lesser(nbit x rtf, excess(taxableSurplusDiv, s113bDed)) (non-business-income tax definition in s. 126(7) is a named gap; prose conditions marked debt).\" = true",
       "typed": "CaLaw.Semantics.NextOtherInternational.rule_ITA_113_1_C.typedGate x = true"
     },
     "domain": {},
@@ -151,5 +151,5 @@
     "dependencies": [],
     "expected_scope": "ita-international 113(1)(c) (ITA-113-1-C). Local permission disposition on supplied findings subject to named defeaters, testing actor & p1 & p2 & invoked & typed."
   },
-  "envelope_id": "5e261f688d723948662435ef656326015fa4c95c24187d1cb3ab9ab889ab903f"
+  "envelope_id": "e615a8bb612aca6e7ba52b79399a0fcaa00af823b75553bd79bae935b678086d"
 }

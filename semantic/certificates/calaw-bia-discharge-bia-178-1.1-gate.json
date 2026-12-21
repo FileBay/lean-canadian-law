@@ -84,9 +84,9 @@
   "freshness_inputs": {
     "source_sha256": "7159fa3494e82be8cd72c12f82e2c2d88d87562782ca420780a99716bff2d7c8",
     "interpretation_sha256": "65ed5022b0ddd6fb4f6f95de66318df1af52505450b168a2b700382958babffa",
-    "declaration_fingerprint": "84d140b93a71f60cdfaf5dd6aaae3c7246f3a4bc11781f8561eb0c6366564174",
+    "declaration_fingerprint": "de8ed51756c7970df892ff12cc3c1ec5ac36c2c6ef5ffaf2f4ff8ef7bb14b049",
     "toolchain": "leanprover/lean4:v4.23.0",
-    "binding_sha256": "7cbf1b9ad14c2ec549e2015bca0717d1e9e61094fa0f72e6a2277ca5d5a8ccca"
+    "binding_sha256": "f0acf4ff1f3793c4544ad3cce5dcf07b1bd3f34b39c08cd5a888ab920497371f"
   },
   "proof": {
     "protocol": "semantica-leanproof/2",
@@ -137,11 +137,11 @@
     },
     "variable_mapping": {
       "actor": "x.actorInScope \"the court\" = true",
-      "p1": "x.premise \"The bankrupt has a debt referred to in paragraph 178(1)(g) or (g.1). EN: At any time after five years after the day on which the bankrupt ceases to be a full- or part-time student or eligible apprentice under the applicable Act or enactment. FR: The bankrupt has ceased to be a full- or part-time student or eligible apprentice under the applicable law for at least five years; the EN and FR time-threshold wording differs.\" = true",
+      "p1": "x.premise \"The bankrupt has a debt referred to in paragraph 178(1)(g) or (g.1). At any time after five years after the day on which the bankrupt ceases to be a full- or part-time student or eligible apprentice, as the case may be, under the applicable Act or enactment (French: 'depuis au moins cinq ans', at least five years; English: 'after five years'; exact boundary not resolved here)\" = true",
       "p2": "x.premise \"On application\" = true",
       "p3": "x.premise \"The court is satisfied that (a) the bankrupt has acted in good faith in connection with the bankrupt's liabilities under the debt; and (b) the bankrupt has and will continue to experience financial difficulty to such an extent that the bankrupt will be unable to pay the debt.\" = true",
       "clear1": "x.defeats \"178(1)\" = false",
-      "invoked": "x.invoked \"For a debt referred to in paragraph 178(1)(g) or (g.1), the court may, on application, order that subsection 178(1) does not apply to the debt if satisfied that the bankrupt has acted in good faith in connection with the bankrupt's liabilities under the debt and has and will continue to experience financial difficulty such that the bankrupt will be unable to pay the debt. The applicable student or apprentice loan statutes are not encoded.\" = true"
+      "invoked": "x.invoked \"At any time after five years after the day on which a bankrupt with a debt referred to in paragraph 178(1)(g) or (g.1) ceases to be a full- or part-time student or an eligible apprentice, as the case may be, under the applicable Act or enactment, the court may, on application, order that subsection 178(1) does not apply to the debt, if satisfied that the bankrupt has acted in good faith in connection with the bankrupt's liabilities under the debt and has and will continue to experience financial difficulty to such an extent that the bankrupt will be unable to pay the debt. The statutory debt categories in paragraphs 178(1)(g) and (g.1), and the applicable-law student/apprentice eligibility reference, are not encoded. The English text says 'after five years'; the French text says 'depuis au moins cinq ans' (at least five years). This difference is recorded without resolving the exact boundary.\" = true"
     },
     "domain": {},
     "assumptions": [],
@@ -152,5 +152,5 @@
     "dependencies": [],
     "expected_scope": "bia-discharge 178(1.1) (BIA-178-1.1). Local power disposition on supplied findings subject to named defeaters, testing actor & p1 & p2 & p3 & clear1 & invoked."
   },
-  "envelope_id": "170df524bf0b1aeffa79d63fd5740617853f3671a6c97babde6a80ec358b43fc"
+  "envelope_id": "ef747ea6c2d689c7e644ebd8dab123df2349b228dd5374d09f1fa46b5f656ad4"
 }

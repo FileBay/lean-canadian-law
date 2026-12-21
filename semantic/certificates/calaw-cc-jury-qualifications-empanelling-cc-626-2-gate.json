@@ -84,7 +84,7 @@
   "freshness_inputs": {
     "source_sha256": "181cd5f62bd0e7c8c8c01acdd3ae3aa80bfd807e5f26dbe4e13a69f78fc0fc4b",
     "interpretation_sha256": "b7aa271c355a271e21452961782eeadaff84236503a661972de9ecdaf55c1e92",
-    "declaration_fingerprint": "84d140b93a71f60cdfaf5dd6aaae3c7246f3a4bc11781f8561eb0c6366564174",
+    "declaration_fingerprint": "de8ed51756c7970df892ff12cc3c1ec5ac36c2c6ef5ffaf2f4ff8ef7bb14b049",
     "toolchain": "leanprover/lean4:v4.23.0",
     "binding_sha256": "59da0b4516ba692d1714b727a53c087ea7be9c523f84aa79fa7466e9024598cf"
   },
@@ -148,5 +148,5 @@
     "dependencies": [],
     "expected_scope": "Criminal Code 626(2) (CC-626-2). Selected statement features before overrides. Test (hasjuror) & (haslistedDiscriminationGround)."
   },
-  "envelope_id": "0d45015be8824952b9f0e4e2f716f44449852f69f29efdac89df173738822ac3"
+  "envelope_id": "cdecc9c45913d39ecb1199ab685361c5c0db9306230e51adc5ab672379ceec14"
 }

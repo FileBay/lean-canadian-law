@@ -84,7 +84,7 @@
   "freshness_inputs": {
     "source_sha256": "e78863e924b0c27bf61d6655cb82188d354ae250ecfbea466809f9e0e79076e8",
     "interpretation_sha256": "db7a625078d6b16e16150b873e9364ce51a959fec05127ae0d0dd602e50012e4",
-    "declaration_fingerprint": "84d140b93a71f60cdfaf5dd6aaae3c7246f3a4bc11781f8561eb0c6366564174",
+    "declaration_fingerprint": "de8ed51756c7970df892ff12cc3c1ec5ac36c2c6ef5ffaf2f4ff8ef7bb14b049",
     "toolchain": "leanprover/lean4:v4.23.0",
     "binding_sha256": "d8ccaba5e52ad2fb3bed0c378906af91a2d9335ad6fb0df29fc37d738f127f2e"
   },
@@ -151,5 +151,5 @@
     "dependencies": [],
     "expected_scope": "bia-proposals 50(16) (BIA-50-16). Local applicationGate disposition on supplied findings subject to named defeaters, testing actor & p1 & clear1 & clear2 & candidate."
   },
-  "envelope_id": "bbf0d95bfd12a360c036389cf073d73bddf66c7c11c9908c94ac06e3e42ab658"
+  "envelope_id": "4e4b086386ed4e997c33d148c7404eeadf6919f1a4f023eca5b8bd2afce0d1e9"
 }

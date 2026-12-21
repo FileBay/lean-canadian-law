@@ -84,7 +84,7 @@
   "freshness_inputs": {
     "source_sha256": "f2fd4a3c1518b5009c72e40c3c0d83efe537462a3c2b4cb99136cb8bdc5eeccf",
     "interpretation_sha256": "35ef96774d6f25fc00589c816aee8c71d50b06ebd109a24f4cef1cf575e3ef07",
-    "declaration_fingerprint": "84d140b93a71f60cdfaf5dd6aaae3c7246f3a4bc11781f8561eb0c6366564174",
+    "declaration_fingerprint": "de8ed51756c7970df892ff12cc3c1ec5ac36c2c6ef5ffaf2f4ff8ef7bb14b049",
     "toolchain": "leanprover/lean4:v4.23.0",
     "binding_sha256": "3c95173d5f6b3b2e7c88b46a7eae15593bb9711a4a85255cdf860330d3c0fea2"
   },
@@ -147,5 +147,5 @@
     "dependencies": [],
     "expected_scope": "Criminal Code s. 46(4) (CC-46-4). Typed condition before overrides. Test: treasonToConspire."
   },
-  "envelope_id": "e637447a1d802ad31cbec27129289e011892970349469879b6ef8d18c66b0905"
+  "envelope_id": "3c1f201228ca19ef4b967cc696a88d479d660677ac28524c13cd38e657b8a42d"
 }

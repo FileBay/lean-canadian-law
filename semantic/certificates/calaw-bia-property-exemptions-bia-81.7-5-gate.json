@@ -84,7 +84,7 @@
   "freshness_inputs": {
     "source_sha256": "02e3617c25493750de7c5d4ad03eb1376e92f0a3f9940453fdc6842f8c8b0334",
     "interpretation_sha256": "b2f1cae6fb292441adeb3981f670b594bfbd3918b9b101b3c382d8cf6dcc0b3b",
-    "declaration_fingerprint": "84d140b93a71f60cdfaf5dd6aaae3c7246f3a4bc11781f8561eb0c6366564174",
+    "declaration_fingerprint": "de8ed51756c7970df892ff12cc3c1ec5ac36c2c6ef5ffaf2f4ff8ef7bb14b049",
     "toolchain": "leanprover/lean4:v4.23.0",
     "binding_sha256": "a41d280ca8c932cf17d4c8359c1277b613b5e5806e4346121d0942cc09170017"
   },
@@ -150,5 +150,5 @@
     "dependencies": [],
     "expected_scope": "bia-property-exemptions 81.7(5) (BIA-81.7-5). Local saving disposition on supplied findings subject to named defeaters, testing actor & p1 & clear1 & candidate."
   },
-  "envelope_id": "7e15a00dc345c43317c4f241eb25d7ecab52f54d1e621a1312256b2ba1639c4b"
+  "envelope_id": "9b3dee32dab4f8e0954d2fff409ffebb4d65c84d76b42f031e0547aa31e50990"
 }

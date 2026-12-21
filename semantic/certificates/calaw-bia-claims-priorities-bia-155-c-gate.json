@@ -84,9 +84,9 @@
   "freshness_inputs": {
     "source_sha256": "d29c7181ff20213606c390fbf2722e3765f85aa5f715a617fcbb2fddbeee0b9b",
     "interpretation_sha256": "50111990db6deca52789028b8fc62c7aab2f38621310b608670cf99ee6f1b2ac",
-    "declaration_fingerprint": "84d140b93a71f60cdfaf5dd6aaae3c7246f3a4bc11781f8561eb0c6366564174",
+    "declaration_fingerprint": "de8ed51756c7970df892ff12cc3c1ec5ac36c2c6ef5ffaf2f4ff8ef7bb14b049",
     "toolchain": "leanprover/lean4:v4.23.0",
-    "binding_sha256": "0b6ff8813903558b26ae257e8ab171b5137dad8c57dc8faea46a838fb1902ce4"
+    "binding_sha256": "d3af0d1a321ac8bb8ae92a408100e9ea6d3747a99fe540ead0b00184dc3cd16f"
   },
   "proof": {
     "protocol": "semantica-leanproof/2",
@@ -140,7 +140,7 @@
       "p1": "x.premise \"Summary administration\" = true",
       "p2": "x.premise \"The trustee does not deem publication expedient and the court has not ordered it\" = true",
       "clear1": "x.defeats \"102(4)\" = false",
-      "candidate": "x.candidate \"In a summary administration: notice of the bankruptcy is not published in a local newspaper unless the trustee deems it expedient or the court orders it.\" = true"
+      "performed": "x.performed \"In a summary administration: a notice of the bankruptcy must not be published in a local newspaper unless the trustee deems it expedient or the court orders it.\" = true"
     },
     "domain": {},
     "assumptions": [],
@@ -149,7 +149,7 @@
     "native_theorem": "CaLaw.Semantics.NextOtherBiaClaimsPriorities.rule_BIA_155_c.correct",
     "route": "C",
     "dependencies": [],
-    "expected_scope": "bia-claims-priorities 155(c) (BIA-155-c). Local exemption disposition on supplied findings subject to named defeaters, testing actor & p1 & p2 & clear1 & candidate."
+    "expected_scope": "bia-claims-priorities 155(c) (BIA-155-c). Local prohibition disposition on supplied findings subject to named defeaters, testing actor & p1 & p2 & clear1 & performed."
   },
-  "envelope_id": "7d101b537ed023b91ee72772b68aa53982c2a238b9d65bc2a855fc99388c52c3"
+  "envelope_id": "d330a443d49ff1c39aaff9065aac5ff68d80079b74ae9048e4c49e2451368b9e"
 }

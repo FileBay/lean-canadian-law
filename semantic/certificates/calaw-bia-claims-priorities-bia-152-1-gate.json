@@ -84,9 +84,9 @@
   "freshness_inputs": {
     "source_sha256": "741bf0b2c3db8b32ffc680d72f54ac644bd485aed7be3d267fbbbf3b990b7847",
     "interpretation_sha256": "c7a9baa85a8941f89a8f7a007184fed66f762fd1f3cb9eb4961eb06d38a71501",
-    "declaration_fingerprint": "84d140b93a71f60cdfaf5dd6aaae3c7246f3a4bc11781f8561eb0c6366564174",
+    "declaration_fingerprint": "de8ed51756c7970df892ff12cc3c1ec5ac36c2c6ef5ffaf2f4ff8ef7bb14b049",
     "toolchain": "leanprover/lean4:v4.23.0",
-    "binding_sha256": "b9c72dce4c22c744355a763f581ab564f7a5855c70e7285ffd48ebee905f17d6"
+    "binding_sha256": "7bd48e4a47636a1acafc250882654c71c40856b7578d702d93afe7670fe57f4c"
   },
   "proof": {
     "protocol": "semantica-leanproof/2",
@@ -137,7 +137,7 @@
     },
     "variable_mapping": {
       "actor": "x.actorInScope \"the trustee\" = true",
-      "omitted": "x.performed \"The final statement must give a complete account of money received, interest received, money disbursed and expenses, money paid to persons related to the trustee, and the remuneration claimed, and full particulars and value of unrealized property, why it was not realized and its disposition. Arm's length and related persons (s. 4) are not encoded.\" = false"
+      "omitted": "x.performed \"The final statement must give a complete account of money received, interest received, money disbursed and expenses, money disbursed for services provided by persons related to (or, in French, not dealing at arm's length with) the trustee, and the remuneration claimed, and full particulars and value of unrealized property, why it was not realized and its disposition. Arm's length and related persons (s. 4) are not encoded.\" = false"
     },
     "domain": {},
     "assumptions": [],
@@ -148,5 +148,5 @@
     "dependencies": [],
     "expected_scope": "bia-claims-priorities 152(1) (BIA-152-1). Local duty disposition on supplied findings subject to named defeaters, testing actor & omitted."
   },
-  "envelope_id": "714ab1d00c566cd4aba15a9664422eafa8e7b8194d13bff13be0b2f3db414cb5"
+  "envelope_id": "12be3d1382776c053ec45973c930e8f2496768912f7201ca4c01b4f48a804a10"
 }

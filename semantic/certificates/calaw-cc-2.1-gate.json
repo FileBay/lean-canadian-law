@@ -84,7 +84,7 @@
   "freshness_inputs": {
     "source_sha256": "8b027ee0283a65fb9d43766136d460d02b6a38b40b435e6c3f329b7492f8c33e",
     "interpretation_sha256": "3ac474646f22644b10849b9a64139683a41ae01244605c6996141638cd58e79b",
-    "declaration_fingerprint": "84d140b93a71f60cdfaf5dd6aaae3c7246f3a4bc11781f8561eb0c6366564174",
+    "declaration_fingerprint": "de8ed51756c7970df892ff12cc3c1ec5ac36c2c6ef5ffaf2f4ff8ef7bb14b049",
     "toolchain": "leanprover/lean4:v4.23.0",
     "binding_sha256": "ebb12c784e06e44cac2f3efa494977c7b4c5f2a1a0b92a1f832a9b2f707c2d8b"
   },
@@ -150,5 +150,5 @@
     "dependencies": [],
     "expected_scope": "Criminal Code s. 2.1 (CC-2.1). Declared-finding interpretation of the definition before overrides. Test: listedFirearmsTerm & meaningUnder84_1."
   },
-  "envelope_id": "29263608af825b9ce6d6609c390f6722f668871ceb5e98f2645515ed6c7d1209"
+  "envelope_id": "0c4a07b2ae7029c1f61609554bfa3da45f8b02dcb228336225c5cc6785457b36"
 }

@@ -84,7 +84,7 @@
   "freshness_inputs": {
     "source_sha256": "e3fd8e59b16cd1d73a4286f924e208ee75b2be7d0262df9da0a568c12f0551b8",
     "interpretation_sha256": "0865c2098e472fd3ef69aee947768dcfab86e97d7b434a046af34ec4dd3f2510",
-    "declaration_fingerprint": "84d140b93a71f60cdfaf5dd6aaae3c7246f3a4bc11781f8561eb0c6366564174",
+    "declaration_fingerprint": "de8ed51756c7970df892ff12cc3c1ec5ac36c2c6ef5ffaf2f4ff8ef7bb14b049",
     "toolchain": "leanprover/lean4:v4.23.0",
     "binding_sha256": "c2ce6a3de29c6013873098720af056c49a03adc52e796851f845a1482cc1d7b3"
   },
@@ -148,5 +148,5 @@
     "dependencies": [],
     "expected_scope": "eta-import-goods 213.2(1) (IMP-213.2-IC). Local definition disposition on supplied findings subject to named defeaters, testing actor & candidate."
   },
-  "envelope_id": "63bcb5ff93715cad54a7786175eea096a5d7d58cafb59ab67f6d8d4f6255d34c"
+  "envelope_id": "12c21650c72303eaa2c02291f4637fab88a3aded53b85b9b76f7554253b65341"
 }

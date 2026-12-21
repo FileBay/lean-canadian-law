@@ -84,7 +84,7 @@
   "freshness_inputs": {
     "source_sha256": "77265319227bc27ed99766a6aa119a7c2315308744435883ec68930c054e4467",
     "interpretation_sha256": "ea527fa1728d37e6af39f2655f50254fd6f4027d57bc9cc8500bfb54d5604bd9",
-    "declaration_fingerprint": "84d140b93a71f60cdfaf5dd6aaae3c7246f3a4bc11781f8561eb0c6366564174",
+    "declaration_fingerprint": "de8ed51756c7970df892ff12cc3c1ec5ac36c2c6ef5ffaf2f4ff8ef7bb14b049",
     "toolchain": "leanprover/lean4:v4.23.0",
     "binding_sha256": "cab69b55e2b3eb145f3c846a891e444b581eefbdb3d68b3229d99366ffc7c7e6"
   },
@@ -151,5 +151,5 @@
     "dependencies": [],
     "expected_scope": "Criminal Code s. 6(3) (CC-6-3). English enactment gate. The French federal regulation branch is distinguished by federalRegulationGap, pending review. Test: federalAct | provincialPartXXVIIAct | regulationUnderThatProvinceAct."
   },
-  "envelope_id": "a0b7e6eb543d0a4f0ab8de514b6400147103bcc1d1a13542b8d5c2346dfaf9fd"
+  "envelope_id": "d87f63cf556d18d5ff23d0a3a8cc8a3b67d9be3704ac1f05958c63e68df06e7c"
 }

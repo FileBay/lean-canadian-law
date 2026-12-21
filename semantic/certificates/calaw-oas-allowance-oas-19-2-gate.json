@@ -84,7 +84,7 @@
   "freshness_inputs": {
     "source_sha256": "193a9867e75c440bd50c23a9e4515cdb2033e2858a38e938bd3ca3ddb862d48b",
     "interpretation_sha256": "7e1d715b7e03063d513a16384994867c0a730184edaa45a79578afc1b09b6479",
-    "declaration_fingerprint": "84d140b93a71f60cdfaf5dd6aaae3c7246f3a4bc11781f8561eb0c6366564174",
+    "declaration_fingerprint": "de8ed51756c7970df892ff12cc3c1ec5ac36c2c6ef5ffaf2f4ff8ef7bb14b049",
     "toolchain": "leanprover/lean4:v4.23.0",
     "binding_sha256": "5b574111a3af313cdc2deef3b91d36493c9ca0caf97247bc1e6388d4696d10ff"
   },
@@ -152,5 +152,5 @@
     "dependencies": [],
     "expected_scope": "oas-allowance 19(2) (OAS-19-2). Local applicationGate disposition on supplied findings subject to named defeaters, testing actor & p1 & p2 & clear1 & candidate & typed."
   },
-  "envelope_id": "907cb29c861eb6ed2867ff6b1c7bbf7535a24fa860f72dbde37b3501fee94cdb"
+  "envelope_id": "87338dda952a51c27f3f4a548d80d02edb405e29f400a899a35c158d94c50427"
 }

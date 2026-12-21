@@ -84,7 +84,7 @@
   "freshness_inputs": {
     "source_sha256": "96c22647298816cad909a921b8a0fbccf9ea3c231e44c1047cb0006d3b50e184",
     "interpretation_sha256": "c4bbd158837f00f167e48af514c1fad52243481a674b0049141154e315692431",
-    "declaration_fingerprint": "84d140b93a71f60cdfaf5dd6aaae3c7246f3a4bc11781f8561eb0c6366564174",
+    "declaration_fingerprint": "de8ed51756c7970df892ff12cc3c1ec5ac36c2c6ef5ffaf2f4ff8ef7bb14b049",
     "toolchain": "leanprover/lean4:v4.23.0",
     "binding_sha256": "30665272ae95d5d4b8538a300504641e78b1ab3ce26b0b8ec6d45a67aeb7588d"
   },
@@ -152,5 +152,5 @@
     "dependencies": [],
     "expected_scope": "Criminal Code 414 (CC-414). Typed condition before overrides. Test x.contains .partXProceeding = true ∧ x.contains .allegationRelatesToImportedGoods = true ∧ x.contains .evidenceShippedToCanadaFromAbroad = true ∧ x.contains .noContraryEvidence = true."
   },
-  "envelope_id": "6bfd41c2ebe86d9186f534e93efdbda6e60ed14ad8ec35d9cc292a12c5042152"
+  "envelope_id": "8e8bb31bc57074f86fb574a51d6481b1f4933ddfcd96bdfbdfbcdb53e7dd8683"
 }

@@ -84,7 +84,7 @@
   "freshness_inputs": {
     "source_sha256": "686f7cc6d5541abd945be2d63b3644fce37e16cd65373bccac6595f9d1135aa7",
     "interpretation_sha256": "ca127912892874df7c2e12985f36702126e990e2401f0aa58f901bb62c77e4d5",
-    "declaration_fingerprint": "84d140b93a71f60cdfaf5dd6aaae3c7246f3a4bc11781f8561eb0c6366564174",
+    "declaration_fingerprint": "de8ed51756c7970df892ff12cc3c1ec5ac36c2c6ef5ffaf2f4ff8ef7bb14b049",
     "toolchain": "leanprover/lean4:v4.23.0",
     "binding_sha256": "fff604114de0579bbce3b160df4ace590fcba7bc8b00b3b2c57c7984fe475728"
   },
@@ -148,5 +148,5 @@
     "dependencies": [],
     "expected_scope": "Criminal Code 321 (CC-321-BREAK). Declared findings for definition before overrides. Test: (breakPart|openClosure)."
   },
-  "envelope_id": "3f9be6534b5c5c0ad1ebd243704efd7c264304a51a75a8c294fed100847914dc"
+  "envelope_id": "1f3c4d2d8145f531019f7f1f4ab53331522ed86bf6bf93ccbd246ede38bf61b5"
 }

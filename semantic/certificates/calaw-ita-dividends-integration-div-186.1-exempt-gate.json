@@ -84,7 +84,7 @@
   "freshness_inputs": {
     "source_sha256": "64368b3b8ab50eb06796df5f74eda99a7648dddde1de32b32ad1700f2d902c19",
     "interpretation_sha256": "ef3f6e5b62a3e669d8f7a5a3a62aaae1311d3b130e23aa5f6e51bc7846d63931",
-    "declaration_fingerprint": "84d140b93a71f60cdfaf5dd6aaae3c7246f3a4bc11781f8561eb0c6366564174",
+    "declaration_fingerprint": "de8ed51756c7970df892ff12cc3c1ec5ac36c2c6ef5ffaf2f4ff8ef7bb14b049",
     "toolchain": "leanprover/lean4:v4.23.0",
     "binding_sha256": "f30a152bacd36bcfd90810a161372b54c80ca47fb27aea3b09e4140ffc1843e9"
   },
@@ -152,5 +152,5 @@
     "dependencies": [],
     "expected_scope": "ita-dividends-integration 186.1 (DIV-186.1-EXEMPT). Local exemption disposition on supplied findings subject to named defeaters, testing actor & p1 & p2 & clear1 & candidate & typed."
   },
-  "envelope_id": "b09a60eebbb83c66d92afe8ed2443f4f8f0e236ae6552f72d69ffa5a89728044"
+  "envelope_id": "032ed81d070a7503230cb6bbe8173ae89e349b9f2f4179a3f44b5a14ac7985c8"
 }

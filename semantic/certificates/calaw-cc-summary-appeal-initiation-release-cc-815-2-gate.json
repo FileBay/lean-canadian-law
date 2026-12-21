@@ -84,7 +84,7 @@
   "freshness_inputs": {
     "source_sha256": "abe6e84924199ceead94130a4e57f953b10de606b7592263a2f09955df587a5c",
     "interpretation_sha256": "d4d88363f74c8210529b5570146566b0d30ee9f1f694cfa60f7b84e396bc6e04",
-    "declaration_fingerprint": "84d140b93a71f60cdfaf5dd6aaae3c7246f3a4bc11781f8561eb0c6366564174",
+    "declaration_fingerprint": "de8ed51756c7970df892ff12cc3c1ec5ac36c2c6ef5ffaf2f4ff8ef7bb14b049",
     "toolchain": "leanprover/lean4:v4.23.0",
     "binding_sha256": "7eb559ac76c689db9692220f2c50faa01881e6ab70f7152ef3f898a3aa90501d"
   },
@@ -148,5 +148,5 @@
     "dependencies": [],
     "expected_scope": "Criminal Code 815(2) (CC-815-2). Selected statement features before overrides. Test (hasappealCourt | hasappealJudge)."
   },
-  "envelope_id": "92009f5b523afe23b8335073a4fb44f68a601c92f482d48dab2cbeab07a4e42f"
+  "envelope_id": "4f023363b2bb0f13d9f20ab3bb2fad4eb79ec10cc848667ca62923c4e96d8760"
 }

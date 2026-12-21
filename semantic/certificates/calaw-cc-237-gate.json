@@ -84,7 +84,7 @@
   "freshness_inputs": {
     "source_sha256": "04e24d5345a440a4af0ded292b48e7ca13d2a2afb39fae92a18010281c14501d",
     "interpretation_sha256": "0c1f9ceb3ed48233d688e3a74f11309c476a5dfce5420274a5ca359716c5dd4f",
-    "declaration_fingerprint": "84d140b93a71f60cdfaf5dd6aaae3c7246f3a4bc11781f8561eb0c6366564174",
+    "declaration_fingerprint": "de8ed51756c7970df892ff12cc3c1ec5ac36c2c6ef5ffaf2f4ff8ef7bb14b049",
     "toolchain": "leanprover/lean4:v4.23.0",
     "binding_sha256": "428b5fe95e8a66725425428db7fafddb888744ea64fe3c67463d07d16e02ad8d"
   },
@@ -149,5 +149,5 @@
     "dependencies": [],
     "expected_scope": "Criminal Code 237 (CC-237). Declared findings for penalty before overrides. Test: infanticide&(indictmentWithinFiveYears|summary)."
   },
-  "envelope_id": "e3b4c603e94c1ecac7094cd670d906b80ebd6a2f4f7ebad9d17d9873eb709fb4"
+  "envelope_id": "faae6a0b0d0cc0d09f9df302a01f4c22f31d23c1d1efeee0ab59b3c2ec28f89d"
 }

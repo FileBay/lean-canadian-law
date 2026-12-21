@@ -84,7 +84,7 @@
   "freshness_inputs": {
     "source_sha256": "7dad85b9a650f53720111c7470b212107034177ad68a26fa78ba07d6f103323a",
     "interpretation_sha256": "1ba50ec82bd12c95e018de0f6a3ee7f1fc308af8dea7b7fa82a6c21a899c492f",
-    "declaration_fingerprint": "84d140b93a71f60cdfaf5dd6aaae3c7246f3a4bc11781f8561eb0c6366564174",
+    "declaration_fingerprint": "de8ed51756c7970df892ff12cc3c1ec5ac36c2c6ef5ffaf2f4ff8ef7bb14b049",
     "toolchain": "leanprover/lean4:v4.23.0",
     "binding_sha256": "2a61dd2f51d45f0954def527ffe9fc65be80db71221aa2c5a3f874a64568fac8"
   },
@@ -148,5 +148,5 @@
     "dependencies": [],
     "expected_scope": "Criminal Code 2 (CC-2-AUDIO). Selected statement features before overrides. Test (hasaudio) & (hasrealTime)."
   },
-  "envelope_id": "e608e0b4a60291cadfe79523653dc642fe2609998ee2a1295c9f948128ee5f36"
+  "envelope_id": "fadb3cc1c1560c5a170c102189d7686d4edaaa11cb88220936440ed996740a58"
 }

@@ -84,7 +84,7 @@
   "freshness_inputs": {
     "source_sha256": "81b456eb80160e0c2bb1aea10212c9d0aa17c1a766916198dd5cc4cdb6b040d9",
     "interpretation_sha256": "82b50cef445fca8a7e4c29358fd169f82dea750672b1043fa88c00a6c94c7617",
-    "declaration_fingerprint": "84d140b93a71f60cdfaf5dd6aaae3c7246f3a4bc11781f8561eb0c6366564174",
+    "declaration_fingerprint": "de8ed51756c7970df892ff12cc3c1ec5ac36c2c6ef5ffaf2f4ff8ef7bb14b049",
     "toolchain": "leanprover/lean4:v4.23.0",
     "binding_sha256": "79df7d024d67d615325475da2741860e0e7104bc1c33194980278f693b8ef97f"
   },
@@ -148,5 +148,5 @@
     "dependencies": [],
     "expected_scope": "Criminal Code 829(2) (CC-829-2-APPEAL-COURT-NUNAVUT). Typed condition before overrides. Test x.nunavutJudgeConstitutedCourt = true ∧ x.dispositionWithinBothNunavutTexts = true."
   },
-  "envelope_id": "5220478b6295c3edc80ad34602729a55321351109c3d55394f150ff948433dc3"
+  "envelope_id": "28815d0c7f50361d99638e130c7435277b2ff86b8875dfbb8564883c3f7704f0"
 }

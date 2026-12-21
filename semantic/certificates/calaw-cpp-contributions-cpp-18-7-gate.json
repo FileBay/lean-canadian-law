@@ -84,7 +84,7 @@
   "freshness_inputs": {
     "source_sha256": "8156979427a982336b2f3b67aa80981c2a271b33b9ca71420362be6917618a35",
     "interpretation_sha256": "52fc210b91416033a966d24810fac3c221199412656d22ac5808e6a8fb990778",
-    "declaration_fingerprint": "84d140b93a71f60cdfaf5dd6aaae3c7246f3a4bc11781f8561eb0c6366564174",
+    "declaration_fingerprint": "de8ed51756c7970df892ff12cc3c1ec5ac36c2c6ef5ffaf2f4ff8ef7bb14b049",
     "toolchain": "leanprover/lean4:v4.23.0",
     "binding_sha256": "d4aaec61b3c51888f489f82d7b4f39120721c7aaced77c6890bd8a4d8dc57f9a"
   },
@@ -148,5 +148,5 @@
     "dependencies": [],
     "expected_scope": "cpp-contributions 18(7) (CPP-18-7). Local duty disposition on supplied findings subject to named defeaters, testing actor & omitted."
   },
-  "envelope_id": "b1ec580b28d31492ae5c7fae4b307ffd8cb813b9bbc1f54bd130bc43ef3269ff"
+  "envelope_id": "27051a953e828bcb5948faa8b61a67730d6ce8fa22a7d2a50efd471425232c0c"
 }

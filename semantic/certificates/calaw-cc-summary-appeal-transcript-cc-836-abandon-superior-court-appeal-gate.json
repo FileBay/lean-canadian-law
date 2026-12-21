@@ -84,7 +84,7 @@
   "freshness_inputs": {
     "source_sha256": "cc3d6fb784bd5da942420d2c8cf8ecdcfb96e54eb8558b8bd1e9711d181a3665",
     "interpretation_sha256": "71a136bd9c91a901e9472e1be36cdfd8561f61a91ab3705963cf640b4ca83170",
-    "declaration_fingerprint": "84d140b93a71f60cdfaf5dd6aaae3c7246f3a4bc11781f8561eb0c6366564174",
+    "declaration_fingerprint": "de8ed51756c7970df892ff12cc3c1ec5ac36c2c6ef5ffaf2f4ff8ef7bb14b049",
     "toolchain": "leanprover/lean4:v4.23.0",
     "binding_sha256": "170e66807d1e52f4e850692fb62d8c05b17314993cb5ad1a437a30d107a49479"
   },
@@ -148,5 +148,5 @@
     "dependencies": [],
     "expected_scope": "Criminal Code 836 (CC-836-ABANDON-SUPERIOR-COURT-APPEAL). Typed condition before overrides. Test x.appealUnder830 = true ∧ x.sameDispositionAppealableUnder813 = true."
   },
-  "envelope_id": "4a66b49e3eeed522d2a2b1b508bf1c3ad219952bc6a2c2215c52932df77a1782"
+  "envelope_id": "16f46ed613e7db52e023a2971beb7048f9f0c99ee3c5a4e89fd44eb75b8c957b"
 }

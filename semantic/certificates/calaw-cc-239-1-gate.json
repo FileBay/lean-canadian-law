@@ -84,7 +84,7 @@
   "freshness_inputs": {
     "source_sha256": "47abdb02428beeb925ad2e42ca524993d2193c1441c31a719037123f19082067",
     "interpretation_sha256": "32601559e048df1404d9070a061b0cd5862a656147db9a7e888a7edb08f682f8",
-    "declaration_fingerprint": "84d140b93a71f60cdfaf5dd6aaae3c7246f3a4bc11781f8561eb0c6366564174",
+    "declaration_fingerprint": "de8ed51756c7970df892ff12cc3c1ec5ac36c2c6ef5ffaf2f4ff8ef7bb14b049",
     "toolchain": "leanprover/lean4:v4.23.0",
     "binding_sha256": "f5d55d92bfa689320fbe809f84641c15e24a8d740a9947f76945a76db8f94624"
   },
@@ -148,5 +148,5 @@
     "dependencies": [],
     "expected_scope": "Criminal Code 239(1) (CC-239-1). Declared findings for prohibition before overrides. Test: attemptedMurder&indictableRoute."
   },
-  "envelope_id": "b7017dc7e4e592e9d7b9d1245124926a331fc344ccb2fc0ce251a867d270a70d"
+  "envelope_id": "d203b969774417f44564eb2e318f442676cb6f25e094d84536bccde67a62566c"
 }

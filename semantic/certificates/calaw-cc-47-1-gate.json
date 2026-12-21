@@ -84,7 +84,7 @@
   "freshness_inputs": {
     "source_sha256": "0d627f09eb33f2b21641dc1d39eccd1ea4659b99441cbe3cb64397a14b11c994",
     "interpretation_sha256": "b8ecd26878b2398e88e6e8e9703c3d1127acd2c523e18acb647fb776f9936803",
-    "declaration_fingerprint": "84d140b93a71f60cdfaf5dd6aaae3c7246f3a4bc11781f8561eb0c6366564174",
+    "declaration_fingerprint": "de8ed51756c7970df892ff12cc3c1ec5ac36c2c6ef5ffaf2f4ff8ef7bb14b049",
     "toolchain": "leanprover/lean4:v4.23.0",
     "binding_sha256": "1180dd693a4ce18887b4ed14c3b0e4e57413392ff106b67987c5f4ea67163d5b"
   },
@@ -150,5 +150,5 @@
     "dependencies": [],
     "expected_scope": "Criminal Code s. 47(1) (CC-47-1). Declared-finding interpretation of the penalty before overrides. Test: highTreasonConviction & proposedLifeSentence."
   },
-  "envelope_id": "46e0501b35e99cad360447c633a97b64ef47cd4ca6955d55ed4e804f56bb9c4e"
+  "envelope_id": "d16e6a9ddc2b47cac1218304c6cbe8ddb03500e4cd3f53e5147b6b98cfab2e7c"
 }

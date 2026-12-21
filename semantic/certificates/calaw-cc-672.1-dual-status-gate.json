@@ -84,7 +84,7 @@
   "freshness_inputs": {
     "source_sha256": "46347b74227c527f4e54ef0ae9da0d3da58e6b7ff15e0433b236cab3c8ee8f00",
     "interpretation_sha256": "8e70f529cad42c2398840c9fd99967d9fce6bf09af7a716b75979f13924951c4",
-    "declaration_fingerprint": "84d140b93a71f60cdfaf5dd6aaae3c7246f3a4bc11781f8561eb0c6366564174",
+    "declaration_fingerprint": "de8ed51756c7970df892ff12cc3c1ec5ac36c2c6ef5ffaf2f4ff8ef7bb14b049",
     "toolchain": "leanprover/lean4:v4.23.0",
     "binding_sha256": "219891a77f1e3ed0b4c821df0c869629f1cf957552a1fc118206c824ca602e71"
   },
@@ -148,5 +148,5 @@
     "dependencies": [],
     "expected_scope": "Criminal Code 672.1(1) (CC-672.1-DUAL-STATUS). Declared findings for definition before overrides. Test: p1&p2."
   },
-  "envelope_id": "9afe770c8956310a94f8faa0be51cd309df67b997f1e959a3b8fffc3f6161479"
+  "envelope_id": "fc5eb0d0bc19130cba74255d5376dd100619e7d61ad70afdd0857401fc9abc50"
 }

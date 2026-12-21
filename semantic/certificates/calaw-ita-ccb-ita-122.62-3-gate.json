@@ -84,7 +84,7 @@
   "freshness_inputs": {
     "source_sha256": "0baef5bc7c5bf29a4c433b55cc587f040b3f35b35c4d4fc848de69c5beb8c148",
     "interpretation_sha256": "6a85791499f832964364d7766f5bcf81ab85d931285e2f0eeee26af3ea1e1014",
-    "declaration_fingerprint": "84d140b93a71f60cdfaf5dd6aaae3c7246f3a4bc11781f8561eb0c6366564174",
+    "declaration_fingerprint": "de8ed51756c7970df892ff12cc3c1ec5ac36c2c6ef5ffaf2f4ff8ef7bb14b049",
     "toolchain": "leanprover/lean4:v4.23.0",
     "binding_sha256": "3c4d555c60e47e037080735f375a1ec5ea0e197615e77b5ff314c102e7cf3f60"
   },
@@ -151,5 +151,5 @@
     "dependencies": [],
     "expected_scope": "ita-ccb 122.62(3) (ITA-122.62-3). Local exemption disposition on supplied findings subject to named defeaters, testing actor & p1 & p2 & clear1 & candidate."
   },
-  "envelope_id": "9217e30dd5db53326c7f8183316759cd9ce23a835a3b2567c65cc2a57156f3ff"
+  "envelope_id": "847855ee1d79bc655da575ddac24a92297ae1eca81a6dba4feccd9feb28a181d"
 }

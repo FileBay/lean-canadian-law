@@ -84,7 +84,7 @@
   "freshness_inputs": {
     "source_sha256": "0acdde2804aa7435e0686dda83955e1bf1a670217903d8cf9ab75d2b8c88e58d",
     "interpretation_sha256": "3b3249f229a9a028c41234c24dcca4b5fcd5668961656a0ce7c213e98732e9df",
-    "declaration_fingerprint": "84d140b93a71f60cdfaf5dd6aaae3c7246f3a4bc11781f8561eb0c6366564174",
+    "declaration_fingerprint": "de8ed51756c7970df892ff12cc3c1ec5ac36c2c6ef5ffaf2f4ff8ef7bb14b049",
     "toolchain": "leanprover/lean4:v4.23.0",
     "binding_sha256": "62aaaaf3e0ffc528a5462d85cb7a35c30ebad0ebc476f3b7382ad872da6dacc8"
   },
@@ -153,5 +153,5 @@
     "dependencies": [],
     "expected_scope": "Criminal Code 409(1) (CC-409-1). Typed condition before overrides. Test (x.contains .makeInstrument = true ∨ x.contains .possessInstrument = true ∨ x.contains .disposeInstrument = true) ∧ (x.contains .designedForForgery = true ∨ x.contains .intendedForForgery = true)."
   },
-  "envelope_id": "029fe8f892162e3e0d6bdee578459015f491cab859620a2ccdf0d3d5812ba5bd"
+  "envelope_id": "6cb6913ad0f1240e2946586dc11e9d105124da5c4cd1f5b0c341dad98424fbed"
 }

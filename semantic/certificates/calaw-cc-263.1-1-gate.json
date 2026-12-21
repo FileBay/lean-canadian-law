@@ -84,7 +84,7 @@
   "freshness_inputs": {
     "source_sha256": "24461b2fd686b02e66654de03667218827fe9afe68f5a3e4c8801e861d39f3fa",
     "interpretation_sha256": "cf9887735e027a0cd0f33892b7b86054468b40e252c680fb262d575ddb9a63f2",
-    "declaration_fingerprint": "84d140b93a71f60cdfaf5dd6aaae3c7246f3a4bc11781f8561eb0c6366564174",
+    "declaration_fingerprint": "de8ed51756c7970df892ff12cc3c1ec5ac36c2c6ef5ffaf2f4ff8ef7bb14b049",
     "toolchain": "leanprover/lean4:v4.23.0",
     "binding_sha256": "9aafeda8618c5996b718d8d8881f8f5138858a2f7353e0767b4c74e762925489"
   },
@@ -148,5 +148,5 @@
     "dependencies": [],
     "expected_scope": "Criminal Code 263.1(1) (CC-263.1-1). Typed condition before overrides. Test: commitsIncludedOffence&violenceUsedThreatenedOrAttemptedAgainstIntimatePartner."
   },
-  "envelope_id": "d78782cc32b1f88464abb951a7d988f8b60a627f9ea28e715ca1678ea3b86827"
+  "envelope_id": "2442757e522bd025c788a82c2edc4427260e9735923fff82d615e997c194791f"
 }

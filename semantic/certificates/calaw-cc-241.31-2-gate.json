@@ -84,7 +84,7 @@
   "freshness_inputs": {
     "source_sha256": "5d3b570aed1076da7f8cb0d6a041237a58b521df444d13cc2f1192cd686ee570",
     "interpretation_sha256": "4dc3371ac0a2b2b356a792016775715f3d90bf3a07ecbafffdf9f36c4bb36683",
-    "declaration_fingerprint": "84d140b93a71f60cdfaf5dd6aaae3c7246f3a4bc11781f8561eb0c6366564174",
+    "declaration_fingerprint": "de8ed51756c7970df892ff12cc3c1ec5ac36c2c6ef5ffaf2f4ff8ef7bb14b049",
     "toolchain": "leanprover/lean4:v4.23.0",
     "binding_sha256": "b3cd9673a47f2c37fa5893a78633f7ef28fec8616fbec64bf15327984c7d36cd"
   },
@@ -149,5 +149,5 @@
     "dependencies": [],
     "expected_scope": "Criminal Code 241.31(2) (CC-241.31-2). Typed condition before overrides. Test: (pharmacistDispensesSubstanceInConnectionWithMaid|pharmacyTechnicianDispensesSubstanceToAidPractitionerMaid)&!exemptedUnderS241_31_3Regulations."
   },
-  "envelope_id": "770ed0860982d55ec40e88fcc169e3ba4146b96b7d5ea90f621004b09b0d6681"
+  "envelope_id": "e77842ac4cdef5aa056a39e67926fa45dbef8c587a76f7ed22b3bc20ade4b280"
 }

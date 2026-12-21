@@ -84,7 +84,7 @@
   "freshness_inputs": {
     "source_sha256": "830d7e4ad1cf405c1bc092942cf7ef42eeefb1bae66e44fd9f069ca50dbe2297",
     "interpretation_sha256": "46606604ac1b6957208b6681ffa53bcbe3bb4e223ba09bff7574a672ff3014f8",
-    "declaration_fingerprint": "84d140b93a71f60cdfaf5dd6aaae3c7246f3a4bc11781f8561eb0c6366564174",
+    "declaration_fingerprint": "de8ed51756c7970df892ff12cc3c1ec5ac36c2c6ef5ffaf2f4ff8ef7bb14b049",
     "toolchain": "leanprover/lean4:v4.23.0",
     "binding_sha256": "80f45ab094760a92e5aa1fed4c212fa3ffffd29aeaa6432dbe1cb4d6268a855f"
   },
@@ -151,5 +151,5 @@
     "dependencies": [],
     "expected_scope": "bia-proposals 50.3 (BIA-50.3-bankruptcy). Local definition disposition on supplied findings subject to named defeaters, testing actor & p1 & p2 & clear1 & candidate."
   },
-  "envelope_id": "9b48994f828203314276a7e74e5a03656a0c5899946d347493cb89a479d654e4"
+  "envelope_id": "5c280020ae6d58ffab0b2e6613be4081f05e90be51019ed482cbfab1bb1e7fb1"
 }

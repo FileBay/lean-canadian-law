@@ -84,7 +84,7 @@
   "freshness_inputs": {
     "source_sha256": "2ade2a1e1ea575366ffe64463597bd594f817ddd07c7c3bca5a9e466606df63e",
     "interpretation_sha256": "cc6406aa4cb30c6841e15a08f5f03efe8bfabdeea9a3cc9484e0933fe4b3f7b1",
-    "declaration_fingerprint": "84d140b93a71f60cdfaf5dd6aaae3c7246f3a4bc11781f8561eb0c6366564174",
+    "declaration_fingerprint": "de8ed51756c7970df892ff12cc3c1ec5ac36c2c6ef5ffaf2f4ff8ef7bb14b049",
     "toolchain": "leanprover/lean4:v4.23.0",
     "binding_sha256": "874ec17919a3012da8867585571c60c703d6d5107755ba47f5d6acdf8350ef07"
   },
@@ -148,5 +148,5 @@
     "dependencies": [],
     "expected_scope": "Criminal Code 810.4(3) (CC-810.4-3-BREACH). Typed condition before overrides. Test x.resultsFromListedRecognizanceSample = true ∧ x.investigationOrProceedingUnder811 = true."
   },
-  "envelope_id": "0a7e5b660de09b9b285e8f7c91e99a84e54ae16d01c7be8db7e38e32d6a8a016"
+  "envelope_id": "90cdb87cda0d89c85d0e14580bb0ffc617e258c5a5776db7663f593a2b6bea47"
 }

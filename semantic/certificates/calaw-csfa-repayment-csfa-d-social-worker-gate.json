@@ -84,7 +84,7 @@
   "freshness_inputs": {
     "source_sha256": "c5b5efd9dc2152da2302a9c095c6dd6957fdd9fe6454ed5d33a9b5b7052d6039",
     "interpretation_sha256": "283e1ae83b0790ea539f66bffab95a0906383db72b9ad8c535ae52e40d10de9b",
-    "declaration_fingerprint": "84d140b93a71f60cdfaf5dd6aaae3c7246f3a4bc11781f8561eb0c6366564174",
+    "declaration_fingerprint": "de8ed51756c7970df892ff12cc3c1ec5ac36c2c6ef5ffaf2f4ff8ef7bb14b049",
     "toolchain": "leanprover/lean4:v4.23.0",
     "binding_sha256": "4a9db5c682c27f3076d6989552ff790047cebccfeee5b652af9feea68ac46323"
   },
@@ -151,5 +151,5 @@
     "dependencies": [],
     "expected_scope": "csfa-repayment 2(2) (CSFA-D-SOCIAL-WORKER). Local definition disposition on supplied findings subject to named defeaters, testing actor & p1 & p2 & candidate & typed."
   },
-  "envelope_id": "d46fb80b1c209f76ac2d3ba891c05a13dfadcf148c85d2d44911f544cd28c946"
+  "envelope_id": "2a46c757daf1ce37bed0bb71e63a8d69128f4c3f9699832121dabbda180524ab"
 }

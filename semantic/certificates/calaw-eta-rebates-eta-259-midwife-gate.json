@@ -84,7 +84,7 @@
   "freshness_inputs": {
     "source_sha256": "ea8402dc711f1fd183d0fd8db0ac0105a6879ffd0f0125402254728b4a9ab956",
     "interpretation_sha256": "a58459a1e4faf41548b21c4add0ee77c58c7a2e08e9d6d8d6f808ba1d4fb31f6",
-    "declaration_fingerprint": "84d140b93a71f60cdfaf5dd6aaae3c7246f3a4bc11781f8561eb0c6366564174",
+    "declaration_fingerprint": "de8ed51756c7970df892ff12cc3c1ec5ac36c2c6ef5ffaf2f4ff8ef7bb14b049",
     "toolchain": "leanprover/lean4:v4.23.0",
     "binding_sha256": "d3c6feaa62a03af231127daa35aa1f801ed0266bbfe449574b3a5fee1d5b45b4"
   },
@@ -148,5 +148,5 @@
     "dependencies": [],
     "expected_scope": "eta-rebates 259(1) (ETA-259-MIDWIFE). Local definition disposition on supplied findings subject to named defeaters, testing actor & candidate."
   },
-  "envelope_id": "20baf8647fb153cd9c6a3abe6121ec10480292ded80932b1635141465e8a3003"
+  "envelope_id": "758d42e4b6a51e105df524fd524d9c27486c3dea4e1c7f3ac533658f9c70ad67"
 }

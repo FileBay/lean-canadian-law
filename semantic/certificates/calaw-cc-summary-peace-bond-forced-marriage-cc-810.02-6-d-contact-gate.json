@@ -84,7 +84,7 @@
   "freshness_inputs": {
     "source_sha256": "c550eaca39a8113c3de8b641cecc22743435ea41232a516026727a5727771e10",
     "interpretation_sha256": "1341c4692dd96477f12d33071a5932aafdd398b818a944935da507f9291154f6",
-    "declaration_fingerprint": "84d140b93a71f60cdfaf5dd6aaae3c7246f3a4bc11781f8561eb0c6366564174",
+    "declaration_fingerprint": "de8ed51756c7970df892ff12cc3c1ec5ac36c2c6ef5ffaf2f4ff8ef7bb14b049",
     "toolchain": "leanprover/lean4:v4.23.0",
     "binding_sha256": "346a3e5665e97e72becf7e0a004d1da5462454d9e4d448d34ef700e22855d363"
   },
@@ -151,5 +151,5 @@
     "dependencies": [],
     "expected_scope": "Criminal Code 810.02(6)(d) (CC-810.02-6-d-CONTACT). Typed condition before overrides. Test x.settingRecognizanceConditions = true ∧ x.proposedConditionReasonable = true ∧ x.desirableForGoodConduct = true."
   },
-  "envelope_id": "83f2cb9311c288d6e1f71c310a34e2378d42c7a3be7e9b52f6c33a5d061fae56"
+  "envelope_id": "87f7bc907ef400350d5a3170cf7f7a11b66983058b157306f50b45b93e07640d"
 }

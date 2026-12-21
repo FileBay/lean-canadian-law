@@ -84,7 +84,7 @@
   "freshness_inputs": {
     "source_sha256": "746b7eb64cd3d4b5e505d639d720ae93282d7d5e97e6afdf6a51035fb59c9102",
     "interpretation_sha256": "c0769238592eea065ce23785a06fea423843f54e05732809e2f9704c509ad945",
-    "declaration_fingerprint": "84d140b93a71f60cdfaf5dd6aaae3c7246f3a4bc11781f8561eb0c6366564174",
+    "declaration_fingerprint": "de8ed51756c7970df892ff12cc3c1ec5ac36c2c6ef5ffaf2f4ff8ef7bb14b049",
     "toolchain": "leanprover/lean4:v4.23.0",
     "binding_sha256": "eb4ffb7010169599a464b730509da3b049d527c173aa9c97e28681e652ac0a26"
   },
@@ -148,5 +148,5 @@
     "dependencies": [],
     "expected_scope": "Criminal Code 551.7(9) (CC-551.7-9). Selected statement features before overrides. Test (hasjointHearing) & (hasissueAdjudication)."
   },
-  "envelope_id": "c1cd32b172529982c81cd75cd7e893d5abddcac29cebfb3fab43d5740f05a3e4"
+  "envelope_id": "8664af64c17d9eef141b0a07cc5e41192e91178b2a1180505408937b6ccdaea5"
 }

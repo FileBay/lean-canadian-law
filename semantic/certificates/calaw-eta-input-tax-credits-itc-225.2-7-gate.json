@@ -84,9 +84,9 @@
   "freshness_inputs": {
     "source_sha256": "74d06458b12a13a1196c9229c7caa9d268b9f4d07a2bb9a33e24f2eac431e9e4",
     "interpretation_sha256": "41efa60037255c7b04afac439abbc0bad286f6cc1b5f7c76f04d48bc08458cd8",
-    "declaration_fingerprint": "84d140b93a71f60cdfaf5dd6aaae3c7246f3a4bc11781f8561eb0c6366564174",
+    "declaration_fingerprint": "de8ed51756c7970df892ff12cc3c1ec5ac36c2c6ef5ffaf2f4ff8ef7bb14b049",
     "toolchain": "leanprover/lean4:v4.23.0",
-    "binding_sha256": "7d44d7b504e251e2a297cff7e109d387a6406510d91ebd9b88e1164688ca6625"
+    "binding_sha256": "bee854bf28a8d84e5d7b375a54b9306c6dc8f947fadabf1c8aabbb99b7a5c70a"
   },
   "proof": {
     "protocol": "semantica-leanproof/2",
@@ -137,6 +137,9 @@
     },
     "variable_mapping": {
       "actor": "x.actorInScope \"the Act\" = true",
+      "clear2": "x.defeats \"169(4)\" = false",
+      "clear3": "x.defeats \"169(5)\" = false",
+      "clear4": "x.defeats \"223(2)\" = false",
       "candidate": "x.candidate \"For section 225.2, subsections 169(4) and (5) (ITC documentary evidence and Minister's waiver) and 223(2) (supplier disclosure on request, outside this block) apply to any amount included in description F of s. 225.2(2) as if that amount were an input tax credit.\" = true"
     },
     "domain": {},
@@ -146,7 +149,7 @@
     "native_theorem": "CaLaw.Semantics.NextOtherEtaInputTaxCredits.rule_ITC_225_2_7.correct",
     "route": "C",
     "dependencies": [],
-    "expected_scope": "eta-input-tax-credits 225.2(7) (ITC-225.2-7). Local applicationGate disposition on supplied findings subject to named defeaters, testing actor & candidate."
+    "expected_scope": "eta-input-tax-credits 225.2(7) (ITC-225.2-7). Local applicationGate disposition on supplied findings subject to named defeaters, testing actor & clear2 & clear3 & clear4 & candidate."
   },
-  "envelope_id": "ab33e98a152af09d87ab03724e81b55c4687299057a425a59e63c27ca8b0c872"
+  "envelope_id": "1baa28b0868b42b54801e80af1068be57a57b7e782c0ff0bd3942c6ef6af07b7"
 }

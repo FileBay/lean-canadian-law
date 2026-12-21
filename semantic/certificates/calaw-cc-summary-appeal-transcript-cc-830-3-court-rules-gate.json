@@ -84,7 +84,7 @@
   "freshness_inputs": {
     "source_sha256": "c7c8d2e3114e4abb502e9411e528a2949e85d35ee591ae35473889be9f30724a",
     "interpretation_sha256": "de0646cf0d152e96b36d07f898b1598f3b9f667856b57787c946490b87be2725",
-    "declaration_fingerprint": "84d140b93a71f60cdfaf5dd6aaae3c7246f3a4bc11781f8561eb0c6366564174",
+    "declaration_fingerprint": "de8ed51756c7970df892ff12cc3c1ec5ac36c2c6ef5ffaf2f4ff8ef7bb14b049",
     "toolchain": "leanprover/lean4:v4.23.0",
     "binding_sha256": "64429848a966748a3e06c1ce6a428a7db050629a55d4e06ef6474528f53c0718"
   },
@@ -148,5 +148,5 @@
     "dependencies": [],
     "expected_scope": "Criminal Code 830(3) (CC-830-3-COURT-RULES). Typed condition before overrides. Test x.appealUnder830 = true ∧ x.courtRulesDirectPeriodAndManner = true."
   },
-  "envelope_id": "6e8baeaff738851f4f1a52eec27a9f3e959415e886b82b4e457f3624b9da1215"
+  "envelope_id": "d0d5445e2f46a67abaadc6fc36f2f8a87a62620d09b4a0e71fda328bf2b7ae55"
 }

@@ -84,7 +84,7 @@
   "freshness_inputs": {
     "source_sha256": "8237dd222dca2795ec842897f8ac327362ee63d5eeba1957b06d236c28f45dfd",
     "interpretation_sha256": "0fae290e7aa9e92af1c51c0a5c96cc99fd6db6aff7352afa8dc2d28cc15cc2e3",
-    "declaration_fingerprint": "84d140b93a71f60cdfaf5dd6aaae3c7246f3a4bc11781f8561eb0c6366564174",
+    "declaration_fingerprint": "de8ed51756c7970df892ff12cc3c1ec5ac36c2c6ef5ffaf2f4ff8ef7bb14b049",
     "toolchain": "leanprover/lean4:v4.23.0",
     "binding_sha256": "6ce1c2104dad3e51c769bde52d2ef23287e578aa42b0481adca8730107cffaa6"
   },
@@ -162,5 +162,5 @@
     "dependencies": [],
     "expected_scope": "Section 145(5): the subsection 145(2) count uses the weeks of regular benefits paid, whatever was later repaid. Composes the generated subsection (2) condition with the record's edge to that subsection."
   },
-  "envelope_id": "a2493e718d53fe358be84d03bc809f8fa372ecf5a9f97dcd773aaa25a93bd7db"
+  "envelope_id": "03399ed3d936f5da9c370a48556ad53bf0580fc857eb274728c3351cb1a4ec61"
 }

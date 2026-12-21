@@ -84,7 +84,7 @@
   "freshness_inputs": {
     "source_sha256": "c5b5efd9dc2152da2302a9c095c6dd6957fdd9fe6454ed5d33a9b5b7052d6039",
     "interpretation_sha256": "9f766441b30b4d6770249f460dcdc6022b49ddbe58fb3e27dfccc7a6363d95a8",
-    "declaration_fingerprint": "84d140b93a71f60cdfaf5dd6aaae3c7246f3a4bc11781f8561eb0c6366564174",
+    "declaration_fingerprint": "de8ed51756c7970df892ff12cc3c1ec5ac36c2c6ef5ffaf2f4ff8ef7bb14b049",
     "toolchain": "leanprover/lean4:v4.23.0",
     "binding_sha256": "2651370d7826099d6e5c80de20179038f578454aae5f1804620d84678e3bf233"
   },
@@ -148,5 +148,5 @@
     "dependencies": [],
     "expected_scope": "csfa-forgiveness-recovery 2(2) (CSFA-2-SEVERE-PERMANENT-DISABILITY). Local definition disposition on supplied findings subject to named defeaters, testing actor & candidate."
   },
-  "envelope_id": "2d3ff46c8b07ccc37de97ca1687de349c90f0702ba859ab3d60fdb6afaf54d3a"
+  "envelope_id": "5f2bd54b79537b11fc9de4c582c795609143188bdbba924dc11cd769c058bdf3"
 }

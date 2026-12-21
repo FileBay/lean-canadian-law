@@ -84,7 +84,7 @@
   "freshness_inputs": {
     "source_sha256": "f96e3f52918e44a58d348d594101897f41be3d7d2661b691fdaf4689d91d15b7",
     "interpretation_sha256": "235fa40316e5035a6cfc5f6c5af81781c47b3b267129511d7a469ccae575dde5",
-    "declaration_fingerprint": "84d140b93a71f60cdfaf5dd6aaae3c7246f3a4bc11781f8561eb0c6366564174",
+    "declaration_fingerprint": "de8ed51756c7970df892ff12cc3c1ec5ac36c2c6ef5ffaf2f4ff8ef7bb14b049",
     "toolchain": "leanprover/lean4:v4.23.0",
     "binding_sha256": "c55df27633603dbd68bb6b44bb534a064b10c884f731827888e321312cd1ccbb"
   },
@@ -150,5 +150,5 @@
     "dependencies": [],
     "expected_scope": "bia-discharge 172(3) (BIA-172-3). Local power disposition on supplied findings subject to named defeaters, testing actor & p1 & p2 & invoked."
   },
-  "envelope_id": "c79c540d6d7e09d81823a728e5e8259dc2c4ac4f1853c095d5965d0d0ec78c6c"
+  "envelope_id": "c732dd7b8c7c1acb2efa781343ae83a9305d9f06976669025deed8c09e7f1926"
 }

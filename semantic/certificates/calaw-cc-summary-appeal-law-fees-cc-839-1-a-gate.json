@@ -84,7 +84,7 @@
   "freshness_inputs": {
     "source_sha256": "8ee7eaef533c52e0a76344cd44a0b9a9118841d95f74eddf8936a1c04979363a",
     "interpretation_sha256": "4e3d75b8d1d430751649479fc1745057a6726fb80cc5dd36992e9606ae7020a1",
-    "declaration_fingerprint": "84d140b93a71f60cdfaf5dd6aaae3c7246f3a4bc11781f8561eb0c6366564174",
+    "declaration_fingerprint": "de8ed51756c7970df892ff12cc3c1ec5ac36c2c6ef5ffaf2f4ff8ef7bb14b049",
     "toolchain": "leanprover/lean4:v4.23.0",
     "binding_sha256": "2a89c1836dc82887dbe05a9f4936b7baf050c514ab3317784122bc92f1956fe6"
   },
@@ -151,5 +151,5 @@
     "dependencies": [],
     "expected_scope": "Criminal Code 839(1)(a) (CC-839-1-a). Typed condition before overrides. Test (x.decision == some .respectingSection822) = true ∧ x.groundIsLawAlone = true ∧ (x.leave == some .receivingCourtOrJudge) = true."
   },
-  "envelope_id": "e8f78d0751f003e77451238691cd38ceee6104d0dda8b2b447615e1647e1362c"
+  "envelope_id": "20a0f7349da9b09622f46eff45d284d3930bb72e8ab52b1841317bd1ff7d16c4"
 }

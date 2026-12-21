@@ -84,7 +84,7 @@
   "freshness_inputs": {
     "source_sha256": "2441465abdaf4392d64d8886acf69c2fb9a2c576a5e8174f1d7d918a202a5c6c",
     "interpretation_sha256": "2c46c31e691093aded52cee045e2e8cd34d5c509e96359dfc76f7d230cff1a07",
-    "declaration_fingerprint": "84d140b93a71f60cdfaf5dd6aaae3c7246f3a4bc11781f8561eb0c6366564174",
+    "declaration_fingerprint": "de8ed51756c7970df892ff12cc3c1ec5ac36c2c6ef5ffaf2f4ff8ef7bb14b049",
     "toolchain": "leanprover/lean4:v4.23.0",
     "binding_sha256": "403c0e0c05215bb6af4c5b53f80d07d8069622452b6366b02e75e9754e83e1b0"
   },
@@ -150,5 +150,5 @@
     "dependencies": [],
     "expected_scope": "Criminal Code 814(1) (CC-814-1-OTHER-PLACE). Typed condition before overrides. Test x.partyRequestsAnotherPlace = true ∧ x.manitobaAlbertaVenue = true."
   },
-  "envelope_id": "44fc853d24e070c49f9a63360c3d9aedb2469fbb8479033728dd60b8421462f0"
+  "envelope_id": "2de792c54fb6da341b7e6b37ad206eeffaf3b1e27d49a1faa32ac3fdba00e800"
 }

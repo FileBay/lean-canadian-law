@@ -84,7 +84,7 @@
   "freshness_inputs": {
     "source_sha256": "b2ebc0ae8433ee3814ebb7441fd641d6b409b6c53a0f20fec53acea4e1f275c2",
     "interpretation_sha256": "436abefdb7e5eb5d358b8b7988683512ce9e3659103cff8809e79964550a840d",
-    "declaration_fingerprint": "84d140b93a71f60cdfaf5dd6aaae3c7246f3a4bc11781f8561eb0c6366564174",
+    "declaration_fingerprint": "de8ed51756c7970df892ff12cc3c1ec5ac36c2c6ef5ffaf2f4ff8ef7bb14b049",
     "toolchain": "leanprover/lean4:v4.23.0",
     "binding_sha256": "62e4d5ff8af56540b7a17ac6c655e8618d8e0507a115a2e12f61dcd3a8eba1d3"
   },
@@ -153,5 +153,5 @@
     "dependencies": [],
     "expected_scope": "Criminal Code 415(b) (CC-415-B). Typed condition before overrides. Test x.contains .receivedWreck = true ∧ x.contains .knowsWreck = true ∧ x.contains .sourceNotOwner = true ∧ x.contains .sourceNotReceiver = true ∧ (CaLaw.Rules.CcTrademarksWreck.missedDeadline x = true)."
   },
-  "envelope_id": "bc4b264967f784c633f6047c204a27567605821613d6bf7431c45b3c4ac52e98"
+  "envelope_id": "7d69182874142f9c52bfa3305b6c456ecec75d3a70af77feb47409647892da8d"
 }

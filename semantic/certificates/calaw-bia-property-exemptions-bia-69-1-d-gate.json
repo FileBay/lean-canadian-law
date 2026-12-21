@@ -84,9 +84,9 @@
   "freshness_inputs": {
     "source_sha256": "03ac900890113fe9ebd23d4bf8bc3dcb888914d4b35144636da06bfc9d377c0b",
     "interpretation_sha256": "4a29d2d8ab5743988438ff6a17489807c9d71fab5d6e51f3f36b508ac29b3dcc",
-    "declaration_fingerprint": "84d140b93a71f60cdfaf5dd6aaae3c7246f3a4bc11781f8561eb0c6366564174",
+    "declaration_fingerprint": "de8ed51756c7970df892ff12cc3c1ec5ac36c2c6ef5ffaf2f4ff8ef7bb14b049",
     "toolchain": "leanprover/lean4:v4.23.0",
-    "binding_sha256": "ede55665f441254ba5d59091d3e2ad9a52315bcb5f1bc9f080a03394a44fcf99"
+    "binding_sha256": "aadb539cf27f1a58c00ce7c0190ce25c3cb762052eb9f73ee5d1f2678d01a070"
   },
   "proof": {
     "protocol": "semantica-leanproof/2",
@@ -137,10 +137,12 @@
     },
     "variable_mapping": {
       "actor": "x.actorInScope \"Her Majesty in right of a province\" = true",
-      "p1": "x.premise \"The insolvent person is a debtor under the provincial legislation\" = true",
-      "p2": "x.premise \"The provincial provision has a similar purpose to ITA 224(1.2) or refers to it\" = true",
-      "p3": "x.premise \"The sum is a withheld or deducted income-tax-like amount, or is of the same nature as a CPP contribution under a provincial pension plan (either)\" = true",
-      "performed": "x.performed \"Her Majesty in right of a province may not exercise her rights under a provincial provision similar in purpose to ITA 224(1.2), or referring to it, to collect a sum withheld or deducted in respect of a tax similar to the federal income tax on individuals, or a sum of the same nature as a CPP contribution in a province providing a comprehensive pension plan. The stay runs from the filing of a notice of intention under section 50.4 until a proposal is filed under subsection 62(1) or the insolvent person becomes bankrupt. ITA 224(1.2) and the CPP and EI Act collection provisions are outside the Act and not encoded.\" = true"
+      "p1": "x.premise \"The stay applies from the filing of a notice of intention under section 50.4 by the insolvent person until the filing of a proposal under subsection 62(1) in respect of the insolvent person or the bankruptcy of the insolvent person (subject to the section 69(1) gate and overrides)\" = true",
+      "p2": "x.premise \"The insolvent person is a debtor under the provincial legislation\" = true",
+      "p3": "x.premise \"The provincial provision has a similar purpose to subsection 224(1.2) of the Income Tax Act or refers to that subsection\" = true",
+      "p4": "x.premise \"Applies only to the extent that the provision provides for the collection of a sum, and of any related interest, penalties or other amounts\" = true",
+      "p5": "x.premise \"The sum either (i) has been withheld or deducted by a person from a payment to another person and is in respect of a tax similar in nature to the income tax imposed on individuals under the Income Tax Act, or (ii) is of the same nature as a contribution under the Canada Pension Plan if the province is a province providing a comprehensive pension plan as defined in subsection 3(1) of the Canada Pension Plan and the provincial legislation establishes a provincial pension plan as defined in that subsection\" = true",
+      "performed": "x.performed \"Subject to the section 69(1) gate and overrides, Her Majesty in right of a province may not exercise her rights under any provision of provincial legislation in respect of an insolvent person who is a debtor under the provincial legislation, where the provision has a similar purpose to subsection 224(1.2) of the Income Tax Act or refers to that subsection, to the extent that it provides for the collection of a sum, and of any related interest, penalties or other amounts, where the sum (i) has been withheld or deducted by a person from a payment to another person and is in respect of a tax similar in nature to the income tax imposed on individuals under the Income Tax Act, or (ii) is of the same nature as a contribution under the Canada Pension Plan if the province is a province providing a comprehensive pension plan as defined in subsection 3(1) of the Canada Pension Plan and the provincial legislation establishes a provincial pension plan as defined in that subsection. The stay runs from the filing of a notice of intention under section 50.4 by the insolvent person until the filing of a proposal under subsection 62(1) in respect of the insolvent person or the bankruptcy of the insolvent person. Subsection 224(1.2) and individual income tax provisions of the Income Tax Act, the Canada Pension Plan (including subsection 3(1)), the referenced provincial legislation, and section 2 definitions (including insolvent person, proposal, and bankrupt) are outside the block or Act and not encoded.\" = true"
     },
     "domain": {},
     "assumptions": [],
@@ -149,7 +151,7 @@
     "native_theorem": "CaLaw.Semantics.NextOtherBiaPropertyExemptions.rule_BIA_69_1_d.correct",
     "route": "C",
     "dependencies": [],
-    "expected_scope": "bia-property-exemptions 69(1)(d) (BIA-69-1-d). Local prohibition disposition on supplied findings subject to named defeaters, testing actor & p1 & p2 & p3 & performed."
+    "expected_scope": "bia-property-exemptions 69(1)(d) (BIA-69-1-d). Local prohibition disposition on supplied findings subject to named defeaters, testing actor & p1 & p2 & p3 & p4 & p5 & performed."
   },
-  "envelope_id": "fb6974ed282c07cb9a80d7c63941185744b61ff0fa3e33c4fdb00ad1bb93fcc8"
+  "envelope_id": "a5d4eecd99fad418095ac6707e984bd137f1bd07abf01fedaf88bacc303f0351"
 }

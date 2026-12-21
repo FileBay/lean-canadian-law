@@ -84,7 +84,7 @@
   "freshness_inputs": {
     "source_sha256": "a0e30fbb5d6913cb25351f46f7b7f92c281777d0f720d9fc210a92dab2354e73",
     "interpretation_sha256": "43241794a2bec0359c0f2b87c569125827b3c643978e982df410a1946d2f5895",
-    "declaration_fingerprint": "84d140b93a71f60cdfaf5dd6aaae3c7246f3a4bc11781f8561eb0c6366564174",
+    "declaration_fingerprint": "de8ed51756c7970df892ff12cc3c1ec5ac36c2c6ef5ffaf2f4ff8ef7bb14b049",
     "toolchain": "leanprover/lean4:v4.23.0",
     "binding_sha256": "f72613a390e03f939c81c68ccf7888c1e18e1310160d7a1e88d9d551b2ab2782"
   },
@@ -152,5 +152,5 @@
     "dependencies": [],
     "expected_scope": "Criminal Code 811(a) (CC-811-a). Typed condition before overrides. Test (x.originInOrderList = true ∧ x.boundByRecognizance = true ∧ x.recognizanceBreached = true) ∧ x.prosecutedOnIndictment = true."
   },
-  "envelope_id": "22277761711a464c150263566c8ab68ea7e6f2ad50de527d0494bf8b7801bbfa"
+  "envelope_id": "06e0aa789f723bfc510e2269293173f7fa61ca29230410ce52284e915d0c9371"
 }

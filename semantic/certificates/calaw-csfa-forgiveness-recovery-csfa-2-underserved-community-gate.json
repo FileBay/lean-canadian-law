@@ -84,7 +84,7 @@
   "freshness_inputs": {
     "source_sha256": "c5b5efd9dc2152da2302a9c095c6dd6957fdd9fe6454ed5d33a9b5b7052d6039",
     "interpretation_sha256": "64d44bc4e09600138703201ce49841ccbc7b22ec6917726c2bd1675dbc3d9e6a",
-    "declaration_fingerprint": "84d140b93a71f60cdfaf5dd6aaae3c7246f3a4bc11781f8561eb0c6366564174",
+    "declaration_fingerprint": "de8ed51756c7970df892ff12cc3c1ec5ac36c2c6ef5ffaf2f4ff8ef7bb14b049",
     "toolchain": "leanprover/lean4:v4.23.0",
     "binding_sha256": "ab292f0e3a0fbc5b5af1a23905e03322f6c68495b85579c0ed9185440615186a"
   },
@@ -148,5 +148,5 @@
     "dependencies": [],
     "expected_scope": "csfa-forgiveness-recovery 2(2) (CSFA-2-UNDERSERVED-COMMUNITY). Local definition disposition on supplied findings subject to named defeaters, testing actor & candidate."
   },
-  "envelope_id": "f1e5ef5f14a4f21a9cb8fc69b31bda19261bbc27b58e5e9485f28d823d9f8d1d"
+  "envelope_id": "323eccb69b1dd67d4173e4345305fba01bf97602fd8dede7bdc1b2b4a1996103"
 }

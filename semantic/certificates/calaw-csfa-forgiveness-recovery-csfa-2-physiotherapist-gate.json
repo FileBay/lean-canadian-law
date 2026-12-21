@@ -84,7 +84,7 @@
   "freshness_inputs": {
     "source_sha256": "c5b5efd9dc2152da2302a9c095c6dd6957fdd9fe6454ed5d33a9b5b7052d6039",
     "interpretation_sha256": "475fc60039bc7d8c580a8abf7ab95ee0f3aa0ec6febfa29616eacb4815876a86",
-    "declaration_fingerprint": "84d140b93a71f60cdfaf5dd6aaae3c7246f3a4bc11781f8561eb0c6366564174",
+    "declaration_fingerprint": "de8ed51756c7970df892ff12cc3c1ec5ac36c2c6ef5ffaf2f4ff8ef7bb14b049",
     "toolchain": "leanprover/lean4:v4.23.0",
     "binding_sha256": "6996782cc762e97add4425a1d284267dcdbec08fc3d49ae7ec81fbfb3ebc1a7e"
   },
@@ -148,5 +148,5 @@
     "dependencies": [],
     "expected_scope": "csfa-forgiveness-recovery 2(2) (CSFA-2-PHYSIOTHERAPIST). Local definition disposition on supplied findings subject to named defeaters, testing actor & candidate."
   },
-  "envelope_id": "a4c0584eddce1c933cfb2ce1427437dd2c945f5548337dc616580356b4671c6b"
+  "envelope_id": "145ea843f9f2ff563c0dbaa060110a0e13475bbfc17b15eb6f3d9cfd9bf6bfd3"
 }

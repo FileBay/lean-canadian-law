@@ -84,7 +84,7 @@
   "freshness_inputs": {
     "source_sha256": "9f3ab711fc67194828517db154336e97429cfc309c90e9f44e53ccb4ab48eba8",
     "interpretation_sha256": "fb2387e29d1d06441cc4cba9bf1f47aaf2c8c5bf197aa702ff883c711499ceed",
-    "declaration_fingerprint": "84d140b93a71f60cdfaf5dd6aaae3c7246f3a4bc11781f8561eb0c6366564174",
+    "declaration_fingerprint": "de8ed51756c7970df892ff12cc3c1ec5ac36c2c6ef5ffaf2f4ff8ef7bb14b049",
     "toolchain": "leanprover/lean4:v4.23.0",
     "binding_sha256": "629810e443568d9587a0004cf62ed5c89d97942e7180b41195fd48958eeb3476"
   },
@@ -151,5 +151,5 @@
     "dependencies": [],
     "expected_scope": "eta-admin-offences 327(3) (ETA-327-3). Local exemption disposition on supplied findings subject to named defeaters, testing actor & p1 & p2 & clear1 & candidate."
   },
-  "envelope_id": "2fb3ba2a13d22459f525024340d2a4be1643474ab02878edce445591b3af1c42"
+  "envelope_id": "e53f864643ffd3524d6d46908c17894d849bf4e1f3661e743bbd74d82e44a6a6"
 }

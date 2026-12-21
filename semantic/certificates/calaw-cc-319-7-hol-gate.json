@@ -84,7 +84,7 @@
   "freshness_inputs": {
     "source_sha256": "0e6508cb804e1025051854cad8d391631b472f7752f421bc5d410afce3cfc1f2",
     "interpretation_sha256": "6576800a4d991df463ae2c7c3d9f6b60f962caf84d3f8fa817a90f4611c30107",
-    "declaration_fingerprint": "84d140b93a71f60cdfaf5dd6aaae3c7246f3a4bc11781f8561eb0c6366564174",
+    "declaration_fingerprint": "de8ed51756c7970df892ff12cc3c1ec5ac36c2c6ef5ffaf2f4ff8ef7bb14b049",
     "toolchain": "leanprover/lean4:v4.23.0",
     "binding_sha256": "21615d87e1939b17e9941cbb412273ef6f45933640d13dc5517d7f79dac270f8"
   },
@@ -148,5 +148,5 @@
     "dependencies": [],
     "expected_scope": "Criminal Code 319(7) (CC-319-7-HOL). Declared findings for definition before overrides. Test: plannedDeliberateStatePersecution&targetedJews."
   },
-  "envelope_id": "57139ea46f24adae9e3337408a44a2795e955e9840c467ed9125f2ffb99cf85b"
+  "envelope_id": "a47f521f6e31f1e2357004bc8e77853d6001c4c7eb640a13c82731eb663d7cc4"
 }

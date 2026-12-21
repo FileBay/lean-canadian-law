@@ -84,9 +84,9 @@
   "freshness_inputs": {
     "source_sha256": "54aa38b03d57344820b2ad5150c871c2f4268925eead1f92e8694f9ad077e15e",
     "interpretation_sha256": "dda46252fbd2ea8a61b55646c48b9ca9308af0f3d13a5b5136805fcf04d982ad",
-    "declaration_fingerprint": "84d140b93a71f60cdfaf5dd6aaae3c7246f3a4bc11781f8561eb0c6366564174",
+    "declaration_fingerprint": "de8ed51756c7970df892ff12cc3c1ec5ac36c2c6ef5ffaf2f4ff8ef7bb14b049",
     "toolchain": "leanprover/lean4:v4.23.0",
-    "binding_sha256": "37085063e10f7f7d5ed2f96c4af92b4828114bcf3e20c8571a75eee5272580b6"
+    "binding_sha256": "e1c7f449ee6344c2340645e21fe7241c1fab33e69e9e32295965e87c47474bf9"
   },
   "proof": {
     "protocol": "semantica-leanproof/2",
@@ -137,6 +137,8 @@
     },
     "variable_mapping": {
       "actor": "x.actorInScope \"the Act\" = true",
+      "p1": "x.premise \"The amount is income from an active business of the corporation for the year from the provision of services or property to another corporation with which the corporation is associated\" = true",
+      "p2": "x.premise \"The amount is not deductible by the associated corporation for its taxation year in respect of an amount included in the associated corporation's income that is (i) referred to in any of clauses 125(1)(a)(i)(A) to (C) or (ii) reasonable to consider as attributable to or derived from an amount referred to in clause 125(1)(a)(i)(C)\" = true",
       "candidate": "x.candidate \"Computational rule: for the purpose of determining an amount for a taxation year in respect of a corporation under clause (1)(a)(i)(B) or subparagraph (1)(a)(ii.1), an amount of income is to be excluded if the amount is (a) income from an active business of the corporation for the year from the provision of services or property to another corporation with which the corporation is associated, and (b) not deductible by the associated corporation for its taxation year in respect of an amount included in the income of the associated corporation that is (i) referred to in any of clauses (1)(a)(i)(A) to (C), or (ii) reasonable to consider as being attributable to or derived from an amount referred to in clause (1)(a)(i)(C).\" = true"
     },
     "domain": {},
@@ -146,7 +148,7 @@
     "native_theorem": "CaLaw.Semantics.NextOtherCorpBasics.rule_ITA_125_10.correct",
     "route": "C",
     "dependencies": [],
-    "expected_scope": "ita-corp-basics 125(10) (ITA-125-10). Local definition disposition on supplied findings subject to named defeaters, testing actor & candidate."
+    "expected_scope": "ita-corp-basics 125(10) (ITA-125-10). Local definition disposition on supplied findings subject to named defeaters, testing actor & p1 & p2 & candidate."
   },
-  "envelope_id": "e5aaa2b7045b04576688e4a274307f0db0a4f46c124f4557f1386030f1aa12f3"
+  "envelope_id": "ee0535c812f37b8830e4792c8baf78a03d17a32a1e064fdf98073482c02120c4"
 }

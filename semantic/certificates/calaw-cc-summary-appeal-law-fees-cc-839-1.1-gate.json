@@ -84,7 +84,7 @@
   "freshness_inputs": {
     "source_sha256": "8ee7eaef533c52e0a76344cd44a0b9a9118841d95f74eddf8936a1c04979363a",
     "interpretation_sha256": "eb239688425608b44ea61863b2d7074d381948d9d84c5e1d2188c81660da2ae7",
-    "declaration_fingerprint": "84d140b93a71f60cdfaf5dd6aaae3c7246f3a4bc11781f8561eb0c6366564174",
+    "declaration_fingerprint": "de8ed51756c7970df892ff12cc3c1ec5ac36c2c6ef5ffaf2f4ff8ef7bb14b049",
     "toolchain": "leanprover/lean4:v4.23.0",
     "binding_sha256": "01dc5b704a960207319eccfb45e306fff6b12592e1c656566aa6693ac089c410"
   },
@@ -151,5 +151,5 @@
     "dependencies": [],
     "expected_scope": "Criminal Code 839(1.1) (CC-839-1.1). Typed condition before overrides. Test ((x.decision == some .nunavutJudgeUnder812) = true ∨ (x.decision == some .nunavutJudgeUnder829) = true) ∧ x.groundIsLawAlone = true ∧ (x.leave == some .nunavutCourtOrJudge) = true."
   },
-  "envelope_id": "ab7222ff6e39821cf66d1c663adc896db26d074501c7e3e308b42ae3cb11f00b"
+  "envelope_id": "dc5e8818b0c801e1c605ecfdbb29edd16fcd44e4ac95941427a56fcc4da9108c"
 }

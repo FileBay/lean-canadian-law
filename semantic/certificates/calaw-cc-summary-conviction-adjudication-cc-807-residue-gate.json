@@ -84,7 +84,7 @@
   "freshness_inputs": {
     "source_sha256": "8863d1368247d85dac4d9ac75e859049d5b7564dcccda9afab3acdc325c64c93",
     "interpretation_sha256": "9193d51dae61c600e59dd06106dc3fab555a7cf08e4d7b0b68ed072fb2c038fc",
-    "declaration_fingerprint": "84d140b93a71f60cdfaf5dd6aaae3c7246f3a4bc11781f8561eb0c6366564174",
+    "declaration_fingerprint": "de8ed51756c7970df892ff12cc3c1ec5ac36c2c6ef5ffaf2f4ff8ef7bb14b049",
     "toolchain": "leanprover/lean4:v4.23.0",
     "binding_sha256": "9857a46288722ae363a56c5e5d1361940ef519e42e902a81a6b815bd09f5671a"
   },
@@ -149,5 +149,5 @@
     "dependencies": [],
     "expected_scope": "Criminal Code 807 (CC-807-RESIDUE). Typed condition before overrides. Test (x.joinedInCommittingSameOffence = true ∧ x.eachAdjudgedOnConvictionToPayAggrievedPerson = true) ∧ x.residueRemains = true."
   },
-  "envelope_id": "ce88337fb26f6e45259b7ae830f948b910161b583cd51f2d9def633607828f39"
+  "envelope_id": "b18de9e5632f1375d1c97ae3ef9a4bd847de55c6584df69cdf82cf1029772bfe"
 }

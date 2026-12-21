@@ -84,7 +84,7 @@
   "freshness_inputs": {
     "source_sha256": "26302139c67c726ef0f0a092f35fce61f285da88f69f897557e0851a062585d7",
     "interpretation_sha256": "ffacd700f5dbce286b60cb4c948cdd9ab58c5c2313e7fc633d7b5fe00bb55d4b",
-    "declaration_fingerprint": "84d140b93a71f60cdfaf5dd6aaae3c7246f3a4bc11781f8561eb0c6366564174",
+    "declaration_fingerprint": "de8ed51756c7970df892ff12cc3c1ec5ac36c2c6ef5ffaf2f4ff8ef7bb14b049",
     "toolchain": "leanprover/lean4:v4.23.0",
     "binding_sha256": "afab9f809df3e31d2bfd77f02de09c12006c0ab7e42a9b04d579fea26f4d7a6a"
   },
@@ -153,5 +153,5 @@
     "dependencies": [],
     "expected_scope": "Criminal Code 715.241 (RAB-715.241). Typed condition before overrides. Test (x.method == some .video) = true ∧ (RemoteAccusedCond.eval x.accusedOrOffenderAssessment .appropriateness = true) ∧ x.accusedInCustody = true ∧ (x.hasAccessToAdvice == some true) = true ∧ x.accusedOrOffenderAssessment.stage.isSome = true ∧ x.noWitnessEvidenceBeingTakenOrPresented = true."
   },
-  "envelope_id": "79e9912643781ec7c0d24f20e2c540081e1f2dd1372d34a42b870770d81e2c92"
+  "envelope_id": "39e0dde1f67ef4d7735a1bc65e13cb283db7fe3b82e20a0c66750f1031f848b1"
 }

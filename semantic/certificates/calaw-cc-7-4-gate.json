@@ -84,7 +84,7 @@
   "freshness_inputs": {
     "source_sha256": "a5bfe42f44efd18717a1d597affdd6d9c5b9d1ceadab3ae1fec84f216e4a651a",
     "interpretation_sha256": "772ca26888240154567cc0cb6bbaa4beb505341d6f20e9ba08ccbd694e63360a",
-    "declaration_fingerprint": "84d140b93a71f60cdfaf5dd6aaae3c7246f3a4bc11781f8561eb0c6366564174",
+    "declaration_fingerprint": "de8ed51756c7970df892ff12cc3c1ec5ac36c2c6ef5ffaf2f4ff8ef7bb14b049",
     "toolchain": "leanprover/lean4:v4.23.0",
     "binding_sha256": "f6592d54e9695dc237fdc398a474bcba59563e36e143fe26500a69bd02345ea4"
   },
@@ -151,5 +151,5 @@
     "dependencies": [],
     "expected_scope": "Criminal Code s. 7(4) (CC-7-4). Declared-finding interpretation of the definition before overrides. Test: publicServiceEmployeeAbroad & localOffenceAtEmploymentLocation & indictableInCanada."
   },
-  "envelope_id": "7ba240f5be5b9c4a423993e37d51cc3ea2c0c73fa86e2c88a667be86a52b8d61"
+  "envelope_id": "61e2be546423e540a6e14552c96b2a424f668708e84c1d800e4ef0ce878add35"
 }

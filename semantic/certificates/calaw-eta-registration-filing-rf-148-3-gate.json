@@ -84,7 +84,7 @@
   "freshness_inputs": {
     "source_sha256": "d34ab0559ee5721468be94c9aaa9f805ecc582a20f38f364c3976f10c12c6904",
     "interpretation_sha256": "3e777cb391f989fd5c9ecebc0c8a77f2e78cde867240abe53b9d9367ecd8361b",
-    "declaration_fingerprint": "84d140b93a71f60cdfaf5dd6aaae3c7246f3a4bc11781f8561eb0c6366564174",
+    "declaration_fingerprint": "de8ed51756c7970df892ff12cc3c1ec5ac36c2c6ef5ffaf2f4ff8ef7bb14b049",
     "toolchain": "leanprover/lean4:v4.23.0",
     "binding_sha256": "f59711e468dedeef111d52b81f96231f3153949042d15f637f500f72cace0325"
   },
@@ -153,5 +153,5 @@
     "dependencies": [],
     "expected_scope": "eta-registration-filing 148(3) (RF-148-3). Local applicationGate disposition on supplied findings subject to named defeaters, testing actor & p1 & p2 & clear1 & clear2 & candidate & typed."
   },
-  "envelope_id": "58172cf393fb8c521ea6122500e166f114da88b6c6201d53a96eff6775299b4d"
+  "envelope_id": "cc6b0fb35d80269b39bf96c6e2597926109e6f4a26945c35258fa5987b05e5bc"
 }

@@ -84,7 +84,7 @@
   "freshness_inputs": {
     "source_sha256": "6cbb5aa84c9d4440da73bc8aeaf2ec7bae3a1f6ba539331c48e7c8233447ce77",
     "interpretation_sha256": "38b6c2d4ae572972647cea21c830dea5cd201daf009e3e87b721fc6ed95dba45",
-    "declaration_fingerprint": "84d140b93a71f60cdfaf5dd6aaae3c7246f3a4bc11781f8561eb0c6366564174",
+    "declaration_fingerprint": "de8ed51756c7970df892ff12cc3c1ec5ac36c2c6ef5ffaf2f4ff8ef7bb14b049",
     "toolchain": "leanprover/lean4:v4.23.0",
     "binding_sha256": "c2be8d30e3d50f3c1bb353786d88831249f601755193bad7ec6420ca46ba95cf"
   },
@@ -156,5 +156,5 @@
     "dependencies": [],
     "expected_scope": "Criminal Code 715.27(2) (RAB-715.27-2). Typed condition before overrides. Test (x.prospectiveJurorSelection = true ∧ (x.method == some .video) = true ∧ (x.prosecutorConsents = true ∧ x.accusedOrOffenderConsents = true) ∧ x.courtFindsJuryVideoAppropriate = true) ∧ ((x.juryParticipationOrder == some .allow) = true ∨ ((x.juryParticipationOrder == some .require) = true ∧ (x.approvedJuryLocationWillBeProvided = true ∧ x.videoTechnologyAvailableAtApprovedLocation = true)))."
   },
-  "envelope_id": "8166d49a9675b7ba7581962b9056f16594d02c8403fea2d8679b98ce4f1afc6e"
+  "envelope_id": "49b393f3f9d3b75851731921521c093907ffa39727b293eb17c1dbc9b4a29491"
 }

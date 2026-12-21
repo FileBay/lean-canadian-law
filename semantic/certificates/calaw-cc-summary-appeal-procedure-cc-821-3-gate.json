@@ -84,7 +84,7 @@
   "freshness_inputs": {
     "source_sha256": "f02b02b5d47280299a18db2dfb38cf836bcffb641680b4c80dfb877a0578b80c",
     "interpretation_sha256": "990bd73dba21735f00d389c2e2c7157dc86a8ed9805c5513def59faab6dfbb7c",
-    "declaration_fingerprint": "84d140b93a71f60cdfaf5dd6aaae3c7246f3a4bc11781f8561eb0c6366564174",
+    "declaration_fingerprint": "de8ed51756c7970df892ff12cc3c1ec5ac36c2c6ef5ffaf2f4ff8ef7bb14b049",
     "toolchain": "leanprover/lean4:v4.23.0",
     "binding_sha256": "b470fe2edb5c448a5d13a8f327fe2934f360b4c0c5126736ab098988740be50c"
   },
@@ -152,5 +152,5 @@
     "dependencies": [],
     "expected_scope": "Criminal Code 821(3) (CC-821-3). Typed condition before overrides. Test x.noContraryCourtOrder = true ∧ x.noContrarySection815Rule = true ∧ (x.swornStenographer = true ∨ x.soundRecording = true)."
   },
-  "envelope_id": "f6cb60a6ee0f5f739ff13c4826655a8a5d3f7597b68eb5694a02a0a5aaeed600"
+  "envelope_id": "d78c4ddf8c5711ee4c9dfdf70777beca8bd40fc5a4bb4a7fc27434e239eec47a"
 }

@@ -84,7 +84,7 @@
   "freshness_inputs": {
     "source_sha256": "76cbc2d56eb1ecbd790f14745a75425a4ac2648359cba9ec358484b98f6be823",
     "interpretation_sha256": "0e8843f75afb27eb16c10b0074123edc2b58ab7055fe0b001a08c7a0688a8628",
-    "declaration_fingerprint": "84d140b93a71f60cdfaf5dd6aaae3c7246f3a4bc11781f8561eb0c6366564174",
+    "declaration_fingerprint": "de8ed51756c7970df892ff12cc3c1ec5ac36c2c6ef5ffaf2f4ff8ef7bb14b049",
     "toolchain": "leanprover/lean4:v4.23.0",
     "binding_sha256": "c6582e3325fe1519c1e777c5ba0161aabb286b4eb9b735818652f90b84f68a76"
   },
@@ -154,5 +154,5 @@
     "dependencies": [],
     "expected_scope": "Criminal Code 785 (CC-785-SUMMARY-CONVICTION-COURT). Declared findings for definition before overrides. Test: territorialJurisdiction&(expressGrantToPerson|(!expressGrantToAnyone&(justice|provincialCourtJudge))|(grantToMultipleJustices&provincialCourtJudge))."
   },
-  "envelope_id": "2a2ef398e68bb548016567fcbb016c4614d78439624178bf60cc642fcc5bc5f7"
+  "envelope_id": "011b44dd4d375e2d01863c27c9af31b70add2139bfa261a6586a0a6e8935322b"
 }

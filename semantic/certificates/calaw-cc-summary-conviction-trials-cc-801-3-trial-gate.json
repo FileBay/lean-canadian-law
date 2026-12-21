@@ -84,7 +84,7 @@
   "freshness_inputs": {
     "source_sha256": "0a4cbf7c9c5c2608adb3470aff0253405860ffb5f2ab4b33c9ec97b0347d9637",
     "interpretation_sha256": "a9356074e2b435bae364e97989eefab6cfeaecaf336373df55e09e5df72315a7",
-    "declaration_fingerprint": "84d140b93a71f60cdfaf5dd6aaae3c7246f3a4bc11781f8561eb0c6366564174",
+    "declaration_fingerprint": "de8ed51756c7970df892ff12cc3c1ec5ac36c2c6ef5ffaf2f4ff8ef7bb14b049",
     "toolchain": "leanprover/lean4:v4.23.0",
     "binding_sha256": "8d146d3f5396b35fe5ec4a81e71a09b735272d599f254eedf6e1f4cfc53411d6"
   },
@@ -151,5 +151,5 @@
     "dependencies": [],
     "expected_scope": "Criminal Code 801(3) (CC-801-3-TRIAL). Typed condition before overrides. Test x.partApplies = true ∧ ((x.summaryOffenceProceeding = true ∧ (x.guiltyPlea == some false) = true) ∨ (x.justiceAuthorizedToOrder = true ∧ x.defendantStatesCause = true))."
   },
-  "envelope_id": "12c5e94c14099e582618337e2fe8a3ee2861fca3f65d9de68ac8b1d02cc85903"
+  "envelope_id": "3010d631561e50cae05acc4c0cdd9b23f5cdd7d882063cd4fefa7d3f704c4db8"
 }

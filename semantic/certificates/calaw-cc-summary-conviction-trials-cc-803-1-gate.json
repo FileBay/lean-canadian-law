@@ -84,7 +84,7 @@
   "freshness_inputs": {
     "source_sha256": "e06b9e6524299c6309b7dab9e8fec2b446146a567aa226ad00faae814eae512c",
     "interpretation_sha256": "1e895f7262a7d6b98d90b919e05aaf7e1aaa2c836ce2e87cff95ad4a29aab80e",
-    "declaration_fingerprint": "84d140b93a71f60cdfaf5dd6aaae3c7246f3a4bc11781f8561eb0c6366564174",
+    "declaration_fingerprint": "de8ed51756c7970df892ff12cc3c1ec5ac36c2c6ef5ffaf2f4ff8ef7bb14b049",
     "toolchain": "leanprover/lean4:v4.23.0",
     "binding_sha256": "2a705da1812060a8d59b2aa46d20f6ce9b66e9a0e9d50eae4206091876124c5f"
   },
@@ -148,5 +148,5 @@
     "dependencies": [],
     "expected_scope": "Criminal Code 803(1) (CC-803-1). Typed condition before overrides. Test x.partApplies = true ∧ x.beforeOrDuringTrial = true."
   },
-  "envelope_id": "616540bff112bde626c67690400d109ebced0ddbf0b57e7aeb861dd80910c186"
+  "envelope_id": "ea02be2f111b5ed4080d1d8657c9d9ebd8998191e4a80ac9df0f74bc63856452"
 }

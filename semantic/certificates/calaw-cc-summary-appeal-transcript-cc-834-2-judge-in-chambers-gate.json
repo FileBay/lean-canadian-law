@@ -84,7 +84,7 @@
   "freshness_inputs": {
     "source_sha256": "9e679624bcbd73b77fb98758f4f802a12cee70ca8a43eba43a24dd42cc7bccc1",
     "interpretation_sha256": "88d63cafca2d6a7e9350ce3ffb25a8e0bbe0fc529fe0dcadfe0797fc29fbd45f",
-    "declaration_fingerprint": "84d140b93a71f60cdfaf5dd6aaae3c7246f3a4bc11781f8561eb0c6366564174",
+    "declaration_fingerprint": "de8ed51756c7970df892ff12cc3c1ec5ac36c2c6ef5ffaf2f4ff8ef7bb14b049",
     "toolchain": "leanprover/lean4:v4.23.0",
     "binding_sha256": "e47b59fefe69eddce74737b0faa541c2811b2776eab4a45aea1df41b7803e33f"
   },
@@ -148,5 +148,5 @@
     "dependencies": [],
     "expected_scope": "Criminal Code 834(2) (CC-834-2-JUDGE-IN-CHAMBERS). Typed condition before overrides. Test x.singleJudgeHasAppealAuthority = true ∧ x.applicableRulesAllowChambersExercise = true."
   },
-  "envelope_id": "a95a54920e1f3a2947eb9cbe0b625f60452d1f57923e5481cfd0692358955dcf"
+  "envelope_id": "a5e7777f0f3c9f0f5837dbd417501b83527a8407faef8d2380823cb66c1ab9ed"
 }

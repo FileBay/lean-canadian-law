@@ -84,9 +84,9 @@
   "freshness_inputs": {
     "source_sha256": "beb600a2ff84911570c9c079604b1fd455c36de08c5d94bf9e44679e30b56fc2",
     "interpretation_sha256": "efc9d81aa78dc743d96e832aef929b5cfe1b643de214f4d6c51406b5ead793e0",
-    "declaration_fingerprint": "84d140b93a71f60cdfaf5dd6aaae3c7246f3a4bc11781f8561eb0c6366564174",
+    "declaration_fingerprint": "de8ed51756c7970df892ff12cc3c1ec5ac36c2c6ef5ffaf2f4ff8ef7bb14b049",
     "toolchain": "leanprover/lean4:v4.23.0",
-    "binding_sha256": "0803e2136db8a714c3dcb29c112b19e532f832a95beaded8e316d667c7a944ac"
+    "binding_sha256": "9bdfbd5ee4c326176e34d78bd8c639439ed7617e10817eb5f30b74ea279ad8d1"
   },
   "proof": {
     "protocol": "semantica-leanproof/2",
@@ -139,8 +139,8 @@
       "actor": "x.actorInScope \"the Act\" = true",
       "p1": "x.premise \"The 80 per cent rule applies to expenditures described in subparagraphs 37(1)(a)(i.01) to (iii)\" = true",
       "p2": "x.premise \"The exclusions in paragraphs (c) and (f) to (h) remove amounts that would otherwise be qualified expenditures\" = true",
-      "p3": "x.premise \"Paragraph (f) excludes the expenditure when the SR&ED is performed by another person or partnership at a time when the taxpayer and the payee ('the person or partnership to which the expenditure is paid or payable') do not deal with each other at arm's length\" = true",
-      "candidate": "x.candidate \"'Qualified expenditure' incurred by a taxpayer in a taxation year means (a) an amount that is an expenditure incurred in the year by the taxpayer in respect of SR&ED and is (i) an expenditure described in subparagraph 37(1)(a)(i), (ii) 80% of an expenditure described in any of subparagraphs 37(1)(a)(i.01) to (iii), (iii) an expenditure for first term shared-use-equipment or second term shared-use-equipment, or (iv) an expenditure described in paragraph 37(1)(b), or (b) a prescribed proxy amount of the taxpayer for the year; but does not include (c) a prescribed expenditure incurred in the year, (f) an expenditure (other than salary or wages of an employee of the taxpayer) in respect of SR&ED performed by another person or partnership at a time when the taxpayer and the person or partnership to which the expenditure is paid or payable do not deal with each other at arm's length, (g) an expenditure described in paragraph 37(1)(a) paid or payable to or for the benefit of a person or partnership that is not a taxable supplier in respect of the expenditure (other than SR&ED directly undertaken by the taxpayer), or (h) an amount to the extent of any reduction required under any of subsections 127(18) to (20). Named gaps: the prescribed proxy amount and prescribed expenditures are prescribed by the Income Tax Regulations (s. 2900) and are not encoded; the first term and second term shared-use-equipment definitions in subsection 127(9) are not encoded; subsections 127(18) to (20), whose reductions paragraph (h) applies, are not encoded.\" = true",
+      "p3": "x.premise \"Paragraph (f) excludes an expenditure (other than salary or wages of an employee of the taxpayer) only to the extent that the SR&ED is performed by another person or partnership at a time when the taxpayer and the person or partnership to which the expenditure is paid or payable do not deal with each other at arm's length\" = true",
+      "candidate": "x.candidate \"'Qualified expenditure' incurred by a taxpayer in a taxation year means (a) an amount that is an expenditure incurred in the year by the taxpayer in respect of SR&ED and is (i) an expenditure described in subparagraph 37(1)(a)(i), (ii) 80% of an expenditure described in any of subparagraphs 37(1)(a)(i.01) to (iii), (iii) an expenditure for first term shared-use-equipment or second term shared-use-equipment, or (iv) an expenditure described in paragraph 37(1)(b), or (b) a prescribed proxy amount of the taxpayer for the year; but does not include (c) a prescribed expenditure incurred in the year, (f) an expenditure (other than salary or wages of an employee of the taxpayer) incurred by the taxpayer in respect of SR&ED to the extent that the SR&ED is performed by another person or partnership at a time when the taxpayer and the person or partnership to which the expenditure is paid or payable do not deal with each other at arm's length, (g) an expenditure described in paragraph 37(1)(a) paid or payable to or for the benefit of a person or partnership that is not a taxable supplier in respect of the expenditure (other than SR&ED directly undertaken by the taxpayer), or (h) an amount to the extent of any reduction required under any of subsections 127(18) to (20). Named gaps: the prescribed proxy amount and prescribed expenditures are prescribed by the Income Tax Regulations (s. 2900) and are not encoded; the first term and second term shared-use-equipment definitions in subsection 127(9) are not encoded; subsections 127(18) to (20), whose reductions paragraph (h) applies, are not encoded.\" = true",
       "typed": "CaLaw.Semantics.NextOtherSredCredits.rule_ITA_127_9_QE.typedGate x = true"
     },
     "domain": {},
@@ -152,5 +152,5 @@
     "dependencies": [],
     "expected_scope": "ita-sred 127(9) (ITA-127-9-QE). Local definition disposition on supplied findings subject to named defeaters, testing actor & p1 & p2 & p3 & candidate & typed."
   },
-  "envelope_id": "2e8192ca3c2e4ece2c1c3607533ed5fec5e2e67e305a3b9189d676303e5a8c69"
+  "envelope_id": "83ec1c1ea26f6fff9ff1cc3aecf83cc47ad471a8fc5398cb3985d4af32c5d903"
 }

@@ -84,7 +84,7 @@
   "freshness_inputs": {
     "source_sha256": "28fe24dd0eb7921714661b5a52e0fdcd307f059d1055ccfb5c912ae3964eec07",
     "interpretation_sha256": "6995da4282d7f9fc102c4005c5018365021bc12118a7d05eedff72edab9719d1",
-    "declaration_fingerprint": "84d140b93a71f60cdfaf5dd6aaae3c7246f3a4bc11781f8561eb0c6366564174",
+    "declaration_fingerprint": "de8ed51756c7970df892ff12cc3c1ec5ac36c2c6ef5ffaf2f4ff8ef7bb14b049",
     "toolchain": "leanprover/lean4:v4.23.0",
     "binding_sha256": "c9cfac16e30365688a026c2e30df21776319de6226f395a330e2348d1d1b6fbd"
   },
@@ -148,5 +148,5 @@
     "dependencies": [],
     "expected_scope": "ita-registered-plans 204 (ITA-204-EP). Local definition disposition on supplied findings subject to named defeaters, testing actor & candidate."
   },
-  "envelope_id": "ba46fe727bcce221601814754c9a87d66bda71db145334be01baf86239955657"
+  "envelope_id": "90e56cd1b4793b307ccaf47b2a59a87d5d671887c76b9ae96f45dd3356c183f8"
 }

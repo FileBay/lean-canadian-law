@@ -84,9 +84,9 @@
   "freshness_inputs": {
     "source_sha256": "8fcafb61df90685fe222a107fbea53c1c44e28fd65289ed710351b5affcc16c8",
     "interpretation_sha256": "e55c443c1526db87b99089f632b75cf6150e72fa91f54e42d99bc9b3ec9b2874",
-    "declaration_fingerprint": "84d140b93a71f60cdfaf5dd6aaae3c7246f3a4bc11781f8561eb0c6366564174",
+    "declaration_fingerprint": "de8ed51756c7970df892ff12cc3c1ec5ac36c2c6ef5ffaf2f4ff8ef7bb14b049",
     "toolchain": "leanprover/lean4:v4.23.0",
-    "binding_sha256": "5455d2158ec712aeabcda76930679005898a1c1708cb5ab38342f87ec2b0d92c"
+    "binding_sha256": "cb213f0b3b8bef4fd8d6512f82c49dcbe2641c82af376446095774edb2ac4689"
   },
   "proof": {
     "protocol": "semantica-leanproof/2",
@@ -139,7 +139,7 @@
       "actor": "x.actorInScope \"a corporation resident in Canada receiving a taxable-surplus dividend from a foreign affiliate\" = true",
       "p1": "x.premise \"Corporation is resident in Canada and received a dividend on a share of a foreign affiliate\" = true",
       "p2": "x.premise \"Dividend portion is prescribed to be paid out of taxable surplus\" = true",
-      "invoked": "x.invoked \"For a dividend portion prescribed to be paid out of taxable surplus (Reg. Part LIX, named gap), a Canadian resident corporation may deduct the lesser of (i) prescribed underlying foreign tax (UFT) applicable to the taxable-surplus dividend multiplied by (RTF - 1), and (ii) that taxable-surplus portion of the dividend. Typed formula computes lesser(uft x (rtf - 1), taxableSurplusDiv) (prose conditions marked debt).\" = true",
+      "invoked": "x.invoked \"For a dividend portion prescribed to be paid out of taxable surplus (Reg. Part LIX, named gap), a Canadian resident corporation may deduct the lesser of (i) prescribed underlying foreign tax (UFT) applicable to the taxable-surplus dividend multiplied by excess(RTF, 1), and (ii) that taxable-surplus portion of the dividend. Typed formula computes lesser(uft x excess(rtf, 1), taxableSurplusDiv) (prose conditions marked debt).\" = true",
       "typed": "CaLaw.Semantics.NextOtherInternational.rule_ITA_113_1_B.typedGate x = true"
     },
     "domain": {},
@@ -151,5 +151,5 @@
     "dependencies": [],
     "expected_scope": "ita-international 113(1)(b) (ITA-113-1-B). Local permission disposition on supplied findings subject to named defeaters, testing actor & p1 & p2 & invoked & typed."
   },
-  "envelope_id": "835773a3ef6bf88da3864a00bec8d824f3b315a5829d97119fca31a548105c79"
+  "envelope_id": "4fdece54d7f7c6f0e761c72dc341d6b77751c9a4f40624d6fd370877f43a6790"
 }

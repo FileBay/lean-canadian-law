@@ -84,7 +84,7 @@
   "freshness_inputs": {
     "source_sha256": "743dd58d5f0e2503a94de431ab9943b1d3cfe70241f7474c2f5066ceeebf3de5",
     "interpretation_sha256": "4d7712f54930f4a6566de8224004ea5edff4893b43ffdbda976566871b8af033",
-    "declaration_fingerprint": "84d140b93a71f60cdfaf5dd6aaae3c7246f3a4bc11781f8561eb0c6366564174",
+    "declaration_fingerprint": "de8ed51756c7970df892ff12cc3c1ec5ac36c2c6ef5ffaf2f4ff8ef7bb14b049",
     "toolchain": "leanprover/lean4:v4.23.0",
     "binding_sha256": "202dc07f5e3d7bc120e04c00c9a13f7e506438aa43e6b15106dd585d3b89814d"
   },
@@ -150,5 +150,5 @@
     "dependencies": [],
     "expected_scope": "bia-claims-priorities 113(2) (BIA-113-2). Local prohibition disposition on supplied findings subject to named defeaters, testing actor & p1 & clear1 & performed."
   },
-  "envelope_id": "486d0b60c3268dcdf9053d886d61eb7c8c1a38d1b1abbffda032a1d0a05eae5c"
+  "envelope_id": "94ab4c1f1fbacfb6b2d4b91f2205e3cebb372de1d4e0758e916ebfb863b2809e"
 }

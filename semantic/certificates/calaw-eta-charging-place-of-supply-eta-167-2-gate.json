@@ -84,7 +84,7 @@
   "freshness_inputs": {
     "source_sha256": "c2d31bc9cb795d16a5cb0e15422aff848dc3f144eb1ea7d5f5b43bb900e947a4",
     "interpretation_sha256": "fa94d67ecedb8b88ba9006a0c0e41a01144ce72778dd6bde8c34db6c5b63bccf",
-    "declaration_fingerprint": "84d140b93a71f60cdfaf5dd6aaae3c7246f3a4bc11781f8561eb0c6366564174",
+    "declaration_fingerprint": "de8ed51756c7970df892ff12cc3c1ec5ac36c2c6ef5ffaf2f4ff8ef7bb14b049",
     "toolchain": "leanprover/lean4:v4.23.0",
     "binding_sha256": "bbdc6f98e2eb6fd4ee99f64fe0c7af8aac2160e47db27cf53b1c342f0e74f533"
   },
@@ -155,5 +155,5 @@
     "dependencies": [],
     "expected_scope": "eta-charging-place-of-supply 167(2) (ETA-167-2). Local exemption disposition on supplied findings subject to named defeaters, testing actor & p1 & p2 & p3 & p4 & clear1 & clear2 & candidate & typed."
   },
-  "envelope_id": "eeb3a2ab78687caceb647670f530d6cab3e479befa245605cfaf5b28ae1fb8cd"
+  "envelope_id": "b266c58a462d9f0050388609a276302917297bdb832784451fb12cf94a98712f"
 }

@@ -84,7 +84,7 @@
   "freshness_inputs": {
     "source_sha256": "f02b02b5d47280299a18db2dfb38cf836bcffb641680b4c80dfb877a0578b80c",
     "interpretation_sha256": "121bb8e2b3b82613a7b1ab6673df156ea81ce3e16ec4b177209286e974f14da8",
-    "declaration_fingerprint": "84d140b93a71f60cdfaf5dd6aaae3c7246f3a4bc11781f8561eb0c6366564174",
+    "declaration_fingerprint": "de8ed51756c7970df892ff12cc3c1ec5ac36c2c6ef5ffaf2f4ff8ef7bb14b049",
     "toolchain": "leanprover/lean4:v4.23.0",
     "binding_sha256": "af06fdc8ca8e6da6eab3b1a71fcba9d648c91533ad6f0b114cff8a338a0e835a"
   },
@@ -147,5 +147,5 @@
     "dependencies": [],
     "expected_scope": "Criminal Code 821(1) (CC-821-1-TRANSMIT). Typed condition before overrides. Test x.summaryCourtReceivedClerkNotification = true."
   },
-  "envelope_id": "85438250f58f40eeef2d7c9a61fbc6206366783f9ab3a9bd184bd87fc316a082"
+  "envelope_id": "6a8df8ab0e88e19b185424730cf4213161af39a66e119bfd21f438ffe96da937"
 }

@@ -84,7 +84,7 @@
   "freshness_inputs": {
     "source_sha256": "467a39b1fa77a7eec0809005db29b9db2081fb8488c1269076a174c2496caa1c",
     "interpretation_sha256": "944df4fe318f3a2df1b109fdeabfc68290e934287e39ba064724fdb89432a324",
-    "declaration_fingerprint": "84d140b93a71f60cdfaf5dd6aaae3c7246f3a4bc11781f8561eb0c6366564174",
+    "declaration_fingerprint": "de8ed51756c7970df892ff12cc3c1ec5ac36c2c6ef5ffaf2f4ff8ef7bb14b049",
     "toolchain": "leanprover/lean4:v4.23.0",
     "binding_sha256": "95f13a8a7fae32baec3f094e5385a92070b4578160b5d79a1c890f18de628eb9"
   },
@@ -152,5 +152,5 @@
     "dependencies": [],
     "expected_scope": "csfa-repayment 20.1(2) (CSFA-20.1-2). Local exemption disposition on supplied findings subject to named defeaters, testing actor & p1 & p2 & p3 & candidate & typed."
   },
-  "envelope_id": "22a05c8bce403cd3d75ed1518dcc675963a3e8d854c0e0889a400af3fae91635"
+  "envelope_id": "ccc5db4ece69cc611898793a356f4d391a27bd30761e92c53b6fbb68fa62164b"
 }

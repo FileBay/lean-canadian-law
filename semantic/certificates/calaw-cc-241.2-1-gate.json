@@ -84,7 +84,7 @@
   "freshness_inputs": {
     "source_sha256": "17dbe82e941f1dba7c4ef70be45898e415ff800407cb0b7da5ba35ca9e35462c",
     "interpretation_sha256": "3ba8f38285846f5fa9b134400e3a60994085aaf3e8ec43ca01dfae58ebb9b733",
-    "declaration_fingerprint": "84d140b93a71f60cdfaf5dd6aaae3c7246f3a4bc11781f8561eb0c6366564174",
+    "declaration_fingerprint": "de8ed51756c7970df892ff12cc3c1ec5ac36c2c6ef5ffaf2f4ff8ef7bb14b049",
     "toolchain": "leanprover/lean4:v4.23.0",
     "binding_sha256": "98bd72a834b62c266d6658bf701d8b02a41503913abdd350c1a2567853d9c6eb"
   },
@@ -152,5 +152,5 @@
     "dependencies": [],
     "expected_scope": "Criminal Code 241.2(1) (CC-241.2-1). Typed condition before overrides. Test: eligibleForCanadianGovFundedHealthServicesOrWaitingPeriod&ageYearsAtLeast_18&capableOfHealthDecisions&hasGrievousAndIrremediableMedicalCondition&madeVoluntaryRequestFreeOfExternalPressure&givesInformedConsentAfterSufferingReliefAndPalliativeInfo."
   },
-  "envelope_id": "5bcdc8443215e1642c2c96ac5c9e010d6d4941716cec4f5d7b615060601e980d"
+  "envelope_id": "a46b8fef88e96c3f0f9d3471f51bded19dfb6a654c070aa60a68fa0eb07db8a1"
 }

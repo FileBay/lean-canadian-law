@@ -84,7 +84,7 @@
   "freshness_inputs": {
     "source_sha256": "be75e35dfe68028c582b9cc4cf3be99b75925804ded4829530e49a6c96ac132a",
     "interpretation_sha256": "b8beca0f068548eb5492372f2f75a0451b20e28c08f70d8126c440f795a32bae",
-    "declaration_fingerprint": "84d140b93a71f60cdfaf5dd6aaae3c7246f3a4bc11781f8561eb0c6366564174",
+    "declaration_fingerprint": "de8ed51756c7970df892ff12cc3c1ec5ac36c2c6ef5ffaf2f4ff8ef7bb14b049",
     "toolchain": "leanprover/lean4:v4.23.0",
     "binding_sha256": "2805d802e6a93f5111839016423f06addc1c36e4507d0e5ed21ab1abeb733e45"
   },
@@ -151,5 +151,5 @@
     "dependencies": [],
     "expected_scope": "cpp-admin-core 96(1) (CPP-96-1). Local permission disposition on supplied findings subject to named defeaters, testing actor & p1 & p2 & clear1 & invoked."
   },
-  "envelope_id": "7f217664694b2b712e98f598d27c6353a695647dce4024ce967fb5c7bce260bf"
+  "envelope_id": "36135a50640c6dba0425e06344108644116242e410f083ff442ce7f1e8c65755"
 }

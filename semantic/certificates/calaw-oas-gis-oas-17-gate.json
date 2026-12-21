@@ -84,7 +84,7 @@
   "freshness_inputs": {
     "source_sha256": "35d066f0343a18d6a4e1a5ade513fbf66a945b0f77bf7058b8d1e1590f4d53e9",
     "interpretation_sha256": "3ce38cf8b80aa8f4815a65459e84a0e5931c4fbe68f582aa2c8953bae0ae25c9",
-    "declaration_fingerprint": "84d140b93a71f60cdfaf5dd6aaae3c7246f3a4bc11781f8561eb0c6366564174",
+    "declaration_fingerprint": "de8ed51756c7970df892ff12cc3c1ec5ac36c2c6ef5ffaf2f4ff8ef7bb14b049",
     "toolchain": "leanprover/lean4:v4.23.0",
     "binding_sha256": "4267877d7ea826eb417bdff075ea9b2678253a54cf2d911ccb58a2a7d872dfff"
   },
@@ -152,5 +152,5 @@
     "dependencies": [],
     "expected_scope": "oas-gis 17 (OAS-17). Local duty disposition on supplied findings subject to named defeaters, testing actor & p1 & p2 & clear1 & omitted & typed."
   },
-  "envelope_id": "d2ceef4001e68ad7ab3b320f3c2f69109d5ef83e9238ced4305d0b57335418cd"
+  "envelope_id": "b0554eb9f3bc6879522e5b2e99a38ae0bd0c4471365f3dbeb49095c92e9a3efa"
 }

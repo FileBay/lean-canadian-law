@@ -84,7 +84,7 @@
   "freshness_inputs": {
     "source_sha256": "e9bb0d398c48816d656145aa38864ff051b6c781e94ce62e90dfcdf8276e1212",
     "interpretation_sha256": "93af8e52afb569acb186d8f074641492b85701ef344b9208da8b1160087e47d4",
-    "declaration_fingerprint": "84d140b93a71f60cdfaf5dd6aaae3c7246f3a4bc11781f8561eb0c6366564174",
+    "declaration_fingerprint": "de8ed51756c7970df892ff12cc3c1ec5ac36c2c6ef5ffaf2f4ff8ef7bb14b049",
     "toolchain": "leanprover/lean4:v4.23.0",
     "binding_sha256": "25b012a94ab70475726368d92a37684d48c1c50f0141463c358fe1c16e723dc2"
   },
@@ -147,5 +147,5 @@
     "dependencies": [],
     "expected_scope": "Criminal Code 833 (CC-833-NO-WRIT). Typed condition before overrides. Test x.writSeeksAppealCourtOpinionOnSummaryDisposition = true."
   },
-  "envelope_id": "18a3c075bd5fb2cb38bad6580ecad0b6069701e97623bfcf639cce3ad37a975f"
+  "envelope_id": "caa2a4bd79fe98d1d223272469d90298e2b78f1094be478c2e5c2bc1ab52c672"
 }

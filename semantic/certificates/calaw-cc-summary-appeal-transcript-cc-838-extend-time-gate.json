@@ -84,7 +84,7 @@
   "freshness_inputs": {
     "source_sha256": "6a595fb1a78406bb7b1c386205c5e0955701c6b0ee7411122cdbdcb001493d5b",
     "interpretation_sha256": "eb966a58ce30434de6ff692ff6fb201a54bee66c3a368d61f3bc52bd0d556989",
-    "declaration_fingerprint": "84d140b93a71f60cdfaf5dd6aaae3c7246f3a4bc11781f8561eb0c6366564174",
+    "declaration_fingerprint": "de8ed51756c7970df892ff12cc3c1ec5ac36c2c6ef5ffaf2f4ff8ef7bb14b049",
     "toolchain": "leanprover/lean4:v4.23.0",
     "binding_sha256": "383fe527bd3a124d5d5d9784383da418c3030389d58a22cf05555042203d52f1"
   },
@@ -147,5 +147,5 @@
     "dependencies": [],
     "expected_scope": "Criminal Code 838 (CC-838-EXTEND-TIME). Typed condition before overrides. Test x.periodReferredToIn830831Or832 = true."
   },
-  "envelope_id": "9fe3dd57112c59a6d036afd3c5225406475b8f5f0b2d6d0257e3678817a5b915"
+  "envelope_id": "c960808db8a51c4eca45fcffd7bb63cccf648e7becb6d7c717c6784febf80a05"
 }

@@ -84,7 +84,7 @@
   "freshness_inputs": {
     "source_sha256": "84a7f42e3b8c42a539e7953b4ca13665e0a7536d80331b78699fc73b409677d9",
     "interpretation_sha256": "7284ff31ec2b84cab2f10540252813ceb72d3482e71ccb263079683b320a203a",
-    "declaration_fingerprint": "84d140b93a71f60cdfaf5dd6aaae3c7246f3a4bc11781f8561eb0c6366564174",
+    "declaration_fingerprint": "de8ed51756c7970df892ff12cc3c1ec5ac36c2c6ef5ffaf2f4ff8ef7bb14b049",
     "toolchain": "leanprover/lean4:v4.23.0",
     "binding_sha256": "d6ca58a8563ea3cfd7d75042ccf9b745b72115514116173e6d306587799010c2"
   },
@@ -148,5 +148,5 @@
     "dependencies": [],
     "expected_scope": "oas-pension-payment 2 (OASPAY-2-MINISTER). Local definition disposition on supplied findings subject to named defeaters, testing actor & candidate."
   },
-  "envelope_id": "545cb6101bab2f47ea3d46ddafeb0296e81c8c57b3e6e6cf47064c0b580bb5f0"
+  "envelope_id": "93087e61e87a4bc56a3a948c24449282c8b007141ef90d2fe043a7ab354ec1f8"
 }

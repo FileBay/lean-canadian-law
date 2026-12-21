@@ -84,7 +84,7 @@
   "freshness_inputs": {
     "source_sha256": "18520346d3c94915b6ed8b1d4da28856ada0cfe351988d4b0d686afc3dd02bcf",
     "interpretation_sha256": "2774873fda2009ad9ca0e63ae01eefec8c419194856c4c2c42a41d7ddbb98026",
-    "declaration_fingerprint": "84d140b93a71f60cdfaf5dd6aaae3c7246f3a4bc11781f8561eb0c6366564174",
+    "declaration_fingerprint": "de8ed51756c7970df892ff12cc3c1ec5ac36c2c6ef5ffaf2f4ff8ef7bb14b049",
     "toolchain": "leanprover/lean4:v4.23.0",
     "binding_sha256": "30442ba4d3c6cbe51917dffb4ed2d77c0c731ea0edaa30af492c06fe099ab0b2"
   },
@@ -151,5 +151,5 @@
     "dependencies": [],
     "expected_scope": "oas-pension-payment 9.1(4) (OASPAY-9.1-4). Local duty disposition on supplied findings subject to named defeaters, testing actor & p1 & p2 & omitted & typed."
   },
-  "envelope_id": "1bed5ab1dfe641910cdade26a28208e0af26ef9a0c2570c08fc7f934a67da5ca"
+  "envelope_id": "f06f5de382c41870a1e674087503cf4248234091c4b5a44c47c92a098ddd78ed"
 }

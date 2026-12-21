@@ -84,7 +84,7 @@
   "freshness_inputs": {
     "source_sha256": "56cd911b926c8c43c0b502e9ec1270ee32b5ea992af02186944d740c23782d0f",
     "interpretation_sha256": "05f5dce8b915fe88c7d225ee32128573b8d95346c032b854e9929737bd24b205",
-    "declaration_fingerprint": "84d140b93a71f60cdfaf5dd6aaae3c7246f3a4bc11781f8561eb0c6366564174",
+    "declaration_fingerprint": "de8ed51756c7970df892ff12cc3c1ec5ac36c2c6ef5ffaf2f4ff8ef7bb14b049",
     "toolchain": "leanprover/lean4:v4.23.0",
     "binding_sha256": "45d6982b6d5a4a9ff9b74dc7c26c1b72ecc60a3ea6935cfdd8f04d61172366db"
   },
@@ -147,5 +147,5 @@
     "dependencies": [],
     "expected_scope": "Criminal Code 831 (CC-831-INCORPORATED-PROCEDURE). Typed condition before overrides. Test x.appealUnder830 = true."
   },
-  "envelope_id": "63ddcb899fb03fec6ad0508ba9b096dd82b2686abff239a24682ab0c6f91f2c3"
+  "envelope_id": "119b0bcf0299517d96c6d305cede467b452cd485277e65f9f0b0bcaf196a83e0"
 }

@@ -84,7 +84,7 @@
   "freshness_inputs": {
     "source_sha256": "4f5aab1dbe7dad12f130d2f18c59c0a4777a4236c0cf27b003351d73264647d6",
     "interpretation_sha256": "77793a2d0a3d1ec509ef433e5f07efd10f31403210f8ff474f96d3ce33c46af8",
-    "declaration_fingerprint": "84d140b93a71f60cdfaf5dd6aaae3c7246f3a4bc11781f8561eb0c6366564174",
+    "declaration_fingerprint": "de8ed51756c7970df892ff12cc3c1ec5ac36c2c6ef5ffaf2f4ff8ef7bb14b049",
     "toolchain": "leanprover/lean4:v4.23.0",
     "binding_sha256": "e280bf452671d85b910f548ca4a8c8b1e9d96d6bb5164d9c303b4e704cf63add"
   },
@@ -151,5 +151,5 @@
     "dependencies": [],
     "expected_scope": "csfa-forgiveness-recovery 9.2(2) (CSFA-9.2-2). Local applicationGate disposition on supplied findings subject to named defeaters, testing actor & p1 & p2 & candidate & typed."
   },
-  "envelope_id": "62c118f72105b8f18dba513814a1e80c33c72bd0bfa06a2310bf3043add190bd"
+  "envelope_id": "4428143fb48c36942c5ce56107347a21979604b9e44fc660281adf8fcb0bd210"
 }

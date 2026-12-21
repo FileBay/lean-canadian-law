@@ -84,7 +84,7 @@
   "freshness_inputs": {
     "source_sha256": "b2ebc0ae8433ee3814ebb7441fd641d6b409b6c53a0f20fec53acea4e1f275c2",
     "interpretation_sha256": "e88f6345ea7449a6840d5989fd3367423d9a16780c96e1317bfcc21583f4ad01",
-    "declaration_fingerprint": "84d140b93a71f60cdfaf5dd6aaae3c7246f3a4bc11781f8561eb0c6366564174",
+    "declaration_fingerprint": "de8ed51756c7970df892ff12cc3c1ec5ac36c2c6ef5ffaf2f4ff8ef7bb14b049",
     "toolchain": "leanprover/lean4:v4.23.0",
     "binding_sha256": "3cf9cdfb1401d8e720e74cc67e5c04872db4e9a2df8243dc2398cdeae9bea488"
   },
@@ -153,5 +153,5 @@
     "dependencies": [],
     "expected_scope": "Criminal Code 415(g) (CC-415-G). Typed condition before overrides. Test x.contains .committed415a = true ∨ x.contains .committed415b = true ∨ x.contains .committed415c = true ∨ x.contains .committed415d = true ∨ x.contains .committed415e = true."
   },
-  "envelope_id": "be53c417725f6200e5b23f48f1d240f3a80497b746eb0633e254d75a29dc501a"
+  "envelope_id": "d05effbdb5416f5b8a78703f81f736ba5bc62bff9f570958118f79ea19ed84bf"
 }

@@ -84,7 +84,7 @@
   "freshness_inputs": {
     "source_sha256": "e8b853c336d686447aafc4c321b626ae1bb13709c820fd230377aed688a01918",
     "interpretation_sha256": "2c2a252bfd43a5d23374beefacf292c0ecfb2f26fca5894d9fb53a4058505457",
-    "declaration_fingerprint": "84d140b93a71f60cdfaf5dd6aaae3c7246f3a4bc11781f8561eb0c6366564174",
+    "declaration_fingerprint": "de8ed51756c7970df892ff12cc3c1ec5ac36c2c6ef5ffaf2f4ff8ef7bb14b049",
     "toolchain": "leanprover/lean4:v4.23.0",
     "binding_sha256": "a05f1041a59cbab081aeb4e430400710599fc51ebcc51f14bdf6ed5b5a283531"
   },
@@ -152,5 +152,5 @@
     "dependencies": [],
     "expected_scope": "pcmltfr-msb-vasp-reporting-a 33(1)(e) (PCMLTFR-33-1E). Local duty disposition on supplied findings subject to named defeaters, testing actor & p1 & p2 & p3 & p4 & omitted."
   },
-  "envelope_id": "f8e6c49fa5b95383092a374b43a4cdc89a8d1e8627712b1ecccf68f45a5a95c3"
+  "envelope_id": "5e42ac5c6e7780a59049d62deb0b9e823bde79a273da6ab05b46800f4915fb26"
 }

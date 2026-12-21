@@ -84,7 +84,7 @@
   "freshness_inputs": {
     "source_sha256": "7c09eb8a064754d1b61daca84026a5009e45f8e83a131e9ed0129ab8cafd64aa",
     "interpretation_sha256": "57bd50380891704bce482c498f022a12b8a03a80a2d9854571549fd113ab0d60",
-    "declaration_fingerprint": "84d140b93a71f60cdfaf5dd6aaae3c7246f3a4bc11781f8561eb0c6366564174",
+    "declaration_fingerprint": "de8ed51756c7970df892ff12cc3c1ec5ac36c2c6ef5ffaf2f4ff8ef7bb14b049",
     "toolchain": "leanprover/lean4:v4.23.0",
     "binding_sha256": "22c66e248c35e0a029dbbd8836ea550b68275b26dbfefc80722eb12f9e5bbcb8"
   },
@@ -152,5 +152,5 @@
     "dependencies": [],
     "expected_scope": "oas-gis 12(4) (OAS-12-4). Local applicationGate disposition on supplied findings subject to named defeaters, testing actor & p1 & p2 & clear1 & candidate & typed."
   },
-  "envelope_id": "10c9f591dd94969c6e683051cb4008559a6b8472230abd5e54f1867678757094"
+  "envelope_id": "26cf26ab85f051d8606e9dfd623668b5ee6c45b7fe725459a2b065fd7207a635"
 }

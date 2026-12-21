@@ -84,7 +84,7 @@
   "freshness_inputs": {
     "source_sha256": "18a25faf239c843726fcfac09ac1854d597d203f9ec357b2c737bd459f43ea76",
     "interpretation_sha256": "3c727aebbd416cb2077849ab7a8156d8c6aa23fd37a37f56e254d99b09911947",
-    "declaration_fingerprint": "84d140b93a71f60cdfaf5dd6aaae3c7246f3a4bc11781f8561eb0c6366564174",
+    "declaration_fingerprint": "de8ed51756c7970df892ff12cc3c1ec5ac36c2c6ef5ffaf2f4ff8ef7bb14b049",
     "toolchain": "leanprover/lean4:v4.23.0",
     "binding_sha256": "bd725492be5ab8f8e3a3633e9b53bc3390e75a23871aba74b1deb493b9bc294d"
   },
@@ -154,5 +154,5 @@
     "dependencies": [],
     "expected_scope": "cpp-survivor-death-amounts 57(3) (CPP-57-3). Local definition disposition on supplied findings subject to named defeaters, testing actor & p1 & p2 & p3 & clear1 & clear2 & clear3 & candidate."
   },
-  "envelope_id": "ffced57132961e18efd11b11015dd33eb19836ad330f2ee600bc7c3e9e067e25"
+  "envelope_id": "b8bcb2e08038aa123d82ebeb47f0113a49bdd7fde79f27911de7cb7fa886c909"
 }

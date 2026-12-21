@@ -84,7 +84,7 @@
   "freshness_inputs": {
     "source_sha256": "c550eaca39a8113c3de8b641cecc22743435ea41232a516026727a5727771e10",
     "interpretation_sha256": "c02f18880a58928fbd933db1d0433883e70b4151d6a085bc983b336f4af7e86a",
-    "declaration_fingerprint": "84d140b93a71f60cdfaf5dd6aaae3c7246f3a4bc11781f8561eb0c6366564174",
+    "declaration_fingerprint": "de8ed51756c7970df892ff12cc3c1ec5ac36c2c6ef5ffaf2f4ff8ef7bb14b049",
     "toolchain": "leanprover/lean4:v4.23.0",
     "binding_sha256": "6bbc6b611eff6dfbb4f73913216801a80e4009e9679cd66da36b47389569b96e"
   },
@@ -148,5 +148,5 @@
     "dependencies": [],
     "expected_scope": "Criminal Code 810.02(9) (CC-810.02-9). Typed condition before overrides. Test x.applicationToVaryFixedCondition = true ∧ ((x.variationApplicant == some .informant) = true ∨ (x.variationApplicant == some .defendant) = true)."
   },
-  "envelope_id": "8bd6c03a7bed3e26ad53721662cec0818aed8fdb71b3c2a6ba22874c4b040e22"
+  "envelope_id": "37656af1a3ec1fd95ec2aa00d26f704c95d9a32b16ec75da08b1cdf8c3fd6faf"
 }

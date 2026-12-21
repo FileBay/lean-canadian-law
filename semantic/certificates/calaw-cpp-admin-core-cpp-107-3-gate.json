@@ -84,7 +84,7 @@
   "freshness_inputs": {
     "source_sha256": "1a1cca544b86b052d2cdc252694f740c7cf47e3df9083cc633314d37b2dcecbe",
     "interpretation_sha256": "a1d2f89312024be2c4dcecbfc1ec0127fc9948ad8f473d70c7d3a30568d8dde1",
-    "declaration_fingerprint": "84d140b93a71f60cdfaf5dd6aaae3c7246f3a4bc11781f8561eb0c6366564174",
+    "declaration_fingerprint": "de8ed51756c7970df892ff12cc3c1ec5ac36c2c6ef5ffaf2f4ff8ef7bb14b049",
     "toolchain": "leanprover/lean4:v4.23.0",
     "binding_sha256": "4bbbb6d973afc6f96b4b57d6c7e3140f27e74e906b74a6d63caa6f2e32a66c12"
   },
@@ -150,5 +150,5 @@
     "dependencies": [],
     "expected_scope": "cpp-admin-core 107(3) (CPP-107-3). Local power disposition on supplied findings subject to named defeaters, testing actor & p1 & p2 & invoked."
   },
-  "envelope_id": "b47ecb6dccea76cc6d87f1853a9e5e8bae8a36fe55172f6c893ba5ce71e546ae"
+  "envelope_id": "9e7fe62ea0629548789997d633fd626aeeb9eb4716d66606155d1a61f4b022a5"
 }

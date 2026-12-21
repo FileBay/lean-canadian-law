@@ -84,7 +84,7 @@
   "freshness_inputs": {
     "source_sha256": "8230ac218d34e0c22d464340feece4d25c641e0cda3a9c93ae00bb9a7ef5bd4f",
     "interpretation_sha256": "4be285cf80b9297fdfc38d8e2320e792eb160afee48fb62b0e89616e12b03e4b",
-    "declaration_fingerprint": "84d140b93a71f60cdfaf5dd6aaae3c7246f3a4bc11781f8561eb0c6366564174",
+    "declaration_fingerprint": "de8ed51756c7970df892ff12cc3c1ec5ac36c2c6ef5ffaf2f4ff8ef7bb14b049",
     "toolchain": "leanprover/lean4:v4.23.0",
     "binding_sha256": "e053a659a8eb92ea07296062978cfdc219e56e728a2eac2bfac0ce3df7a06aad"
   },
@@ -149,5 +149,5 @@
     "dependencies": [],
     "expected_scope": "Criminal Code 809(3) (CC-809-3-DEEMING). Typed condition before overrides. Test ((x.fineOrSumAdjudgedPayableByDefendant == some true) = true ∧ x.imprisonmentTermInDefaultImposed = true) ∧ (x.costsAwardedAgainst == some .defendant) = true."
   },
-  "envelope_id": "631c299590223d881cae168fc8595b196bcb05f4f245faa15c09491b2713ee43"
+  "envelope_id": "c04e2c106c3ab029f776e8163178e60bc4cc179cc0b6ae004f6ef62297625abd"
 }

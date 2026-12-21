@@ -84,7 +84,7 @@
   "freshness_inputs": {
     "source_sha256": "ab976b08fac3bcdf288d7810226fad99218448ae0a0566d894855011e01c2bfc",
     "interpretation_sha256": "4f01ce756781dd8761f7ebb930812567a54cdc979fed9fa5de0e9b246cb1b140",
-    "declaration_fingerprint": "84d140b93a71f60cdfaf5dd6aaae3c7246f3a4bc11781f8561eb0c6366564174",
+    "declaration_fingerprint": "de8ed51756c7970df892ff12cc3c1ec5ac36c2c6ef5ffaf2f4ff8ef7bb14b049",
     "toolchain": "leanprover/lean4:v4.23.0",
     "binding_sha256": "3d86ab342117e76b1ba88ad6b8e9e1e0c54ea4fcd55ac154def21ce3ca5885b4"
   },
@@ -151,5 +151,5 @@
     "dependencies": [],
     "expected_scope": "Criminal Code s. 45 (CC-45). Typed condition before overrides. Test: operationForBenefitOfPerson & operationWithReasonableCareAndSkill & reasonableToPerformOperation."
   },
-  "envelope_id": "a4fb36d7b23dba7e782fcb0d0bf5205872bd85040fe6750442889e7576961660"
+  "envelope_id": "bf044f03ad088f38b7de14f387dba1a1d49b164eb0091a7752626c0b7eb23ab0"
 }

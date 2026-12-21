@@ -84,7 +84,7 @@
   "freshness_inputs": {
     "source_sha256": "96718f35cb7205eee7504077bd0abcf06f720a6bbe2858b7c441c264aa70eae3",
     "interpretation_sha256": "a122e23e1f968d4ba4e59d929017e728164b362a8d6d3fa3570fb04eca50b599",
-    "declaration_fingerprint": "84d140b93a71f60cdfaf5dd6aaae3c7246f3a4bc11781f8561eb0c6366564174",
+    "declaration_fingerprint": "de8ed51756c7970df892ff12cc3c1ec5ac36c2c6ef5ffaf2f4ff8ef7bb14b049",
     "toolchain": "leanprover/lean4:v4.23.0",
     "binding_sha256": "959df2058e1df71c6bdcc9a30778d0cadf7fb5aca39f6e119a838578e366a43b"
   },
@@ -149,5 +149,5 @@
     "dependencies": [],
     "expected_scope": "ei-admin-reconsideration 125(12) (EIA-125-12). Local definition disposition on supplied findings subject to named defeaters, testing actor & p1 & candidate."
   },
-  "envelope_id": "c5ecf733fa2ab7635d871b9bb911d1ad8fd950acfb707dabb76a2f6e7365d22a"
+  "envelope_id": "7f62c106171efb6b32daac9e4ae425729f9a6db69819256ccd246843182ca5de"
 }

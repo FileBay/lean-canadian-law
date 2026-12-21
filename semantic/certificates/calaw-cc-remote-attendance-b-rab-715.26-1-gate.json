@@ -84,7 +84,7 @@
   "freshness_inputs": {
     "source_sha256": "7c5a3760173e5e344674b8e36fae87f8de530c153e1f37c9e19191af212d454c",
     "interpretation_sha256": "6e1cfa8495bab564789b6253c4de9d3c4d85426d0c78685faff9ebd18394cde5",
-    "declaration_fingerprint": "84d140b93a71f60cdfaf5dd6aaae3c7246f3a4bc11781f8561eb0c6366564174",
+    "declaration_fingerprint": "de8ed51756c7970df892ff12cc3c1ec5ac36c2c6ef5ffaf2f4ff8ef7bb14b049",
     "toolchain": "leanprover/lean4:v4.23.0",
     "binding_sha256": "72f34cc387da24b52562855cade0b3a1e696b3af3e21aedd8cbd123e696002eb"
   },
@@ -152,5 +152,5 @@
     "dependencies": [],
     "expected_scope": "Criminal Code 715.26(1) (RAB-715.26-1). Typed condition before overrides. Test x.method.isSome = true ∧ x.judgeOrJusticeConsideringRemotePresiding = true ∧ x.judgeOrJusticeFindsRemotePresidingNecessary = true ∧ x.contraryCodeProvision = false."
   },
-  "envelope_id": "e006de42bf6dcd1400250a9d1a8cbd2da9ec427adeecc4186d889be13e4899e3"
+  "envelope_id": "ca7a6728ac949bf40c3300ba7ab214834a0dfa6bc05e2b0bee9f7b462e2719f7"
 }

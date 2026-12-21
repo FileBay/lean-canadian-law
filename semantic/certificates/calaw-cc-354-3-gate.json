@@ -84,7 +84,7 @@
   "freshness_inputs": {
     "source_sha256": "689c180a6a8c4ae7eb82a58b8c8ff4d89fe6198aa70639c9073f9c99fa4772ed",
     "interpretation_sha256": "de24c256f3e3ab01d8ff926a7980a4d1adc4058324b4a7d9be924c907be12437",
-    "declaration_fingerprint": "84d140b93a71f60cdfaf5dd6aaae3c7246f3a4bc11781f8561eb0c6366564174",
+    "declaration_fingerprint": "de8ed51756c7970df892ff12cc3c1ec5ac36c2c6ef5ffaf2f4ff8ef7bb14b049",
     "toolchain": "leanprover/lean4:v4.23.0",
     "binding_sha256": "1e1d4dfcf83ca56923fdcd5fbe06ec52303c3ba5d7e2b2dd0e6adce0a402f3f5"
   },
@@ -148,5 +148,5 @@
     "dependencies": [],
     "expected_scope": "Criminal Code 354(3) (CC-354-3). Declared findings for definition before overrides. Test: vehicleMark&identificationPurpose."
   },
-  "envelope_id": "c373e7381bb40924c56d68536c0c46b77da7ba6aabfe3a532790d15e6ae89e19"
+  "envelope_id": "95a464f7b69b56f74e97bb9109fbb4aa7cdaa40802ab230970d503cbc7d335ad"
 }

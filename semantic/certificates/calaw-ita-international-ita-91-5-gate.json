@@ -84,9 +84,9 @@
   "freshness_inputs": {
     "source_sha256": "7384ee7b2a3b0e89984fbc800a022ccfca13d9c7eff2212d62bf9736fa2e7b53",
     "interpretation_sha256": "f44ad4efe33f8c8e1b7b72882129b895d9f65224e282d1bec7ef2bbb23b0b705",
-    "declaration_fingerprint": "84d140b93a71f60cdfaf5dd6aaae3c7246f3a4bc11781f8561eb0c6366564174",
+    "declaration_fingerprint": "de8ed51756c7970df892ff12cc3c1ec5ac36c2c6ef5ffaf2f4ff8ef7bb14b049",
     "toolchain": "leanprover/lean4:v4.23.0",
-    "binding_sha256": "91aae624a1f05d2350f502f0c7e2b7ab2eeb7af06bd4af39a2e47773cdd030d8"
+    "binding_sha256": "38bedb3a1f9b5c6958dd2b74e14a89650984367fa5cf346b646c6b5e21003465"
   },
   "proof": {
     "protocol": "semantica-leanproof/2",
@@ -139,7 +139,7 @@
       "actor": "x.actorInScope \"a Canadian resident receiving a taxable-surplus dividend from a controlled foreign affiliate\" = true",
       "p1": "x.premise \"Taxpayer resident in Canada received a dividend on a share of a current or former controlled foreign affiliate\" = true",
       "p2": "x.premise \"Portion of the dividend is prescribed to be paid out of taxable surplus\" = true",
-      "invoked": "x.invoked \"Previously taxed FAPI deduction: where a Canadian resident receives a dividend on a share of a corporation that was at any time a CFA, the taxpayer may deduct, in respect of the taxable-surplus portion of the dividend, the lesser of (a) that portion minus any para. 113(1)(b) deduction, and (b) the amount, if any, by which prior para. 92(1)(a) ACB additions exceed prior para. 92(1)(b) ACB deductions. Typed formula computes lesser(taxableSurplusDividend - s113bDeduction, excess(acbAdditions, acbDeductions)) directly as written (s. 257 / non-negative para (a) floor and Reg. 5900 taxable surplus rules are named gaps; prose conditions marked debt).\" = true",
+      "invoked": "x.invoked \"Previously taxed FAPI deduction: where a Canadian resident receives a dividend on a share of a corporation that was at any time a CFA, the taxpayer may deduct, in respect of the taxable-surplus portion of the dividend, the lesser of (a) the amount by which that portion exceeds any para. 113(1)(b) deduction, and (b) the amount, if any, by which prior para. 92(1)(a) ACB additions exceed prior para. 92(1)(b) ACB deductions. Typed formula computes lesser(excess(taxableSurplusDividend, s113bDeduction), excess(acbAdditions, acbDeductions)) (Reg. 5900 taxable surplus rules are a named gap; prose conditions marked debt).\" = true",
       "typed": "CaLaw.Semantics.NextOtherInternational.rule_ITA_91_5.typedGate x = true"
     },
     "domain": {},
@@ -151,5 +151,5 @@
     "dependencies": [],
     "expected_scope": "ita-international 91(5) (ITA-91-5). Local permission disposition on supplied findings subject to named defeaters, testing actor & p1 & p2 & invoked & typed."
   },
-  "envelope_id": "d749596a1eb0f2f6da9619de1bc29b8ad89444123bc1def06ae50c795f237417"
+  "envelope_id": "ebb028aac42f6c077c9d95500cab61bb2ad5199768b5fdf5c864b6a5d3afcf8f"
 }

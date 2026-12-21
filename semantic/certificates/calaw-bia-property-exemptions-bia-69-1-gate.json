@@ -84,7 +84,7 @@
   "freshness_inputs": {
     "source_sha256": "03ac900890113fe9ebd23d4bf8bc3dcb888914d4b35144636da06bfc9d377c0b",
     "interpretation_sha256": "e818261ff6d27b1d60921cfb33ed6fe388f19f26dbd4bad3a45d3d56099da571",
-    "declaration_fingerprint": "84d140b93a71f60cdfaf5dd6aaae3c7246f3a4bc11781f8561eb0c6366564174",
+    "declaration_fingerprint": "de8ed51756c7970df892ff12cc3c1ec5ac36c2c6ef5ffaf2f4ff8ef7bb14b049",
     "toolchain": "leanprover/lean4:v4.23.0",
     "binding_sha256": "893dafdab34095c833383d21d411962b77f4275d56812675f2d8e4377d9df41d"
   },
@@ -157,5 +157,5 @@
     "dependencies": [],
     "expected_scope": "bia-property-exemptions 69(1) (BIA-69-1). Local applicationGate disposition on supplied findings subject to named defeaters, testing actor & p1 & p2 & clear1 & clear2 & clear3 & clear4 & clear5 & clear6 & clear7 & candidate."
   },
-  "envelope_id": "99c940912ca0ef13987b06685fc241cd5eda125de2b138dea480f77c3ba17bcc"
+  "envelope_id": "4597617b0fd0f3f96e8d7ad056dc62f31c877aabafbb9a99154cfbf5169c0121"
 }

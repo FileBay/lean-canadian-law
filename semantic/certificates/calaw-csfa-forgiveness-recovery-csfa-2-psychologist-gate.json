@@ -84,7 +84,7 @@
   "freshness_inputs": {
     "source_sha256": "c5b5efd9dc2152da2302a9c095c6dd6957fdd9fe6454ed5d33a9b5b7052d6039",
     "interpretation_sha256": "f572aad134e6d6169c97189948d0b509eadad46ceb460296506251a1cbb3cad1",
-    "declaration_fingerprint": "84d140b93a71f60cdfaf5dd6aaae3c7246f3a4bc11781f8561eb0c6366564174",
+    "declaration_fingerprint": "de8ed51756c7970df892ff12cc3c1ec5ac36c2c6ef5ffaf2f4ff8ef7bb14b049",
     "toolchain": "leanprover/lean4:v4.23.0",
     "binding_sha256": "e7e73bf685560f4f260efda9abfe90216b63b5eddca6229c1b4d9ba2176743b2"
   },
@@ -148,5 +148,5 @@
     "dependencies": [],
     "expected_scope": "csfa-forgiveness-recovery 2(2) (CSFA-2-PSYCHOLOGIST). Local definition disposition on supplied findings subject to named defeaters, testing actor & candidate."
   },
-  "envelope_id": "d0d04fecf7ec1fb1449e9b50cd251220708397709751259e2b18851ccc70fffe"
+  "envelope_id": "e7539ebef3e34404959d443ab2256f76498fe374776eb5dc287edb3de2500e5f"
 }
