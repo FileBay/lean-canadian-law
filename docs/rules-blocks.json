@@ -4982,6 +4982,23 @@
           ],
           "statementHash": "stmt-c1a25fc5",
           "clearsJudgementQueue": true
+        },
+        {
+          "layer": "adversarial",
+          "who": "lawyer agent, OpenAI Codex GPT-6 Luna",
+          "date": "2026-12-20",
+          "sourceVersion": "Justice Canada laws-lois-xml 855cdfc65207a6906c414e09a77d7f93267c5356, C-46 EN/FR, PIT 2026-07-18",
+          "scope": "75 rules, bilingual source reading and all applicable patterns in docs/error-patterns.md",
+          "found": "Two bilingual risk-criterion findings: CC-753-1-B omits the French prior-conduct limit from conditions; CC-753.1-2-B-II encodes English similar-offences specificity not established by the French wording. The latter remains contestable on quoted text; see raw adjudication.",
+          "artifact": "verifications/cc-dangerous-offenders/openai-codex-gpt-6-luna-2026-12-20.json",
+          "notChecked": [
+            "Case law",
+            "Guidance divergence",
+            "Provisions outside the closure",
+            "Versions after the pinned date"
+          ],
+          "statementHash": "stmt-c1a25fc5",
+          "clearsJudgementQueue": false
         }
       ],
       "dependsOn": [
