@@ -415,13 +415,13 @@ DATA = [
     ),
     rule(
         "ETA-123-RES-COMPLEX", "123(1)", "123", "definition", "the Act",
-        "In section 121, Part IX and Schedules V to X, “residential complex” means (a) that part of a building containing one or more residential units with common areas, appurtenances, and reasonably necessary contiguous/subjacent land, (b) a semi-detached house, rowhouse unit, residential condominium unit, or similar separate parcel of real property that is a residential unit with attributable land/common areas, (c) the whole of a para. (a) building or para. (b)(i) premises owned by or sold to an individual and used primarily as a place of residence of the individual, a related individual, or a former spouse/common-law partner, (d) a mobile home (with attributable land where affixed to land other than a site in a residential trailer park), and (e) a floating home; EXCLUDING a hotel, motel, inn, boarding house, lodging house, or similar premises not described in para. (c) where all or substantially all of the leases/licences/similar arrangements provide (or are expected to provide) for continuous possession or use of less than 60 days.",
+        "In section 121, Part IX and Schedules V to X, “residential complex” means (a) that part of a building in which one or more residential units are located, together with (i) that part of any common areas, other appurtenances to the building, and land immediately contiguous to the building that is reasonably necessary for the use and enjoyment of the building as a place of residence for individuals, and (ii) that proportion of the land subjacent to the building that that part of the building is of the whole building, (b) that part of a building that is (i) the whole or part of a semi-detached house, rowhouse unit, residential condominium unit, or other similar premises that is, or is intended to be, a separate parcel or other division of real property owned, or intended to be owned, apart from any other unit in the building, and (ii) a residential unit, together with that proportion of any common areas, other appurtenances to the building, and land subjacent or immediately contiguous to the building that is attributable to the unit and reasonably necessary for its use and enjoyment as a place of residence for individuals, (c) the whole of a para. (a) building, or the whole of a subpara. (b)(i) premises, owned by or supplied by way of sale to an individual and used primarily as a place of residence of the individual, a related individual, or a former spouse or common-law partner of the individual, together with (i) for a para. (a) building, any appurtenances to the building, the subjacent land, and that part of the immediately contiguous land that are reasonably necessary for the use and enjoyment of the building, and (ii) for a subpara. (b)(i) premises, that part of any common areas, other appurtenances to the building, and subjacent or immediately contiguous land that is attributable to the unit and reasonably necessary for its use and enjoyment, (d) a mobile home, together with any appurtenances and, where affixed to land (other than a site in a residential trailer park) for use and enjoyment as a place of residence for individuals, the attributable subjacent or immediately contiguous land reasonably necessary for that purpose, and (e) a floating home; EXCLUDING a building, or part of a building, that is a hotel, motel, inn, boarding house, lodging house, or other similar premises (and attributable land and appurtenances) where the building is not described in para. (c) and all or substantially all of the leases, licences, or similar arrangements under which residential units in the building or part are supplied provide, or are expected to provide, for periods of continuous possession or use of less than 60 days. ('common-law partner' and 'residential trailer park' (s. 123(1)), and 'related' persons (s. 126), are outside this block.)",
         conditions=[
-            "includes (a) building part with residential unit(s), (b) semi-detached/rowhouse/condo unit, (c) whole building/premises owned by or sold to an individual used primarily as residence, (d) mobile home (excluding residential trailer park site land), (e) floating home",
-            "excludes hotel, motel, inn, boarding house, lodging house, or similar premises where NOT described in para. (c) AND all or substantially all leases/licences provide or are expected to provide continuous possession or use of < 60 days",
+            "includes (a) building part with residential unit(s) plus reasonably necessary part of common areas/appurtenances/contiguous land for residential use and proportional subjacent land, (b) building part that is (i) whole/part of a semi-detached house, rowhouse unit, residential condo unit, or similar premises that is (or is intended to be) a separate parcel/division of real property owned (or intended to be owned) apart from other units AND (ii) a residential unit, with attributable reasonably necessary proportion of common areas/appurtenances/subjacent or contiguous land for residential use, (c) whole para. (a) building or subpara. (b)(i) premises owned by or supplied by sale to an individual and used primarily as residence of the individual, a related individual, or a former spouse/common-law partner (with para. (c)(i)-(ii) appurtenances/land for use/enjoyment of the building/unit), (d) mobile home with appurtenances and (if affixed to land other than a residential trailer park site for residential use) attributable reasonably necessary subjacent/contiguous land, or (e) floating home",
+            "excludes a building or part of a building that is a hotel, motel, inn, boarding house, lodging house, or similar premises (and attributable land/appurtenances) where the building is NOT described in para. (c) AND all or substantially all leases, licences, or similar arrangements under which residential units in the building or part are supplied provide (or are expected to provide) for continuous possession or use of < 60 days",
         ],
         quote="residential complex means (a) that part of a building in which one or more residential units are located, together with",
-        def_links=["ETA-123-RES-UNIT", "ETA-123-RES-CONDO-UNIT", "ETA-123-INDIVIDUAL", "ETA-123-MOBILE-HOME", "ETA-123-FLOATING-HOME", "ETA-123-PROPERTY", "ETA-123-REAL-PROPERTY", "ETA-123-SALE"],
+        def_links=["ETA-123-RES-UNIT", "ETA-123-RES-CONDO-UNIT", "ETA-123-INDIVIDUAL", "ETA-123-MOBILE-HOME", "ETA-123-FLOATING-HOME", "ETA-123-PROPERTY", "ETA-123-REAL-PROPERTY", "ETA-123-SALE", "ETA-123-SUPPLY"],
     ),
     rule(
         "ETA-123-RES-CONDO-UNIT", "123(1)", "123", "definition", "the Act",
@@ -544,6 +544,28 @@ DATA = [
     rule(
         "ETA-123-4-SCHEDULES", "123(4)", "123", "applicationGate", "the Act",
         "Application of Part IX provisions to Schedules V to X: any provision of Part IX that applies for the purposes of Part IX also applies for the purposes of Schedules V to X (carrying Part IX deeming and interpretive provisions into Schedules VIII and IX).",
+        overrides=[
+            edge("subjectTo", p,
+                 "(4) Any provision of this Part that applies for the purposes of this Part also applies for the purposes of Schedules V to X.",
+                 "applies Part IX provisions to the 35 encoded Schedule VIII and Schedule IX provisions in this slice (full note on this first edge)"
+                 if p == "Sch. VIII" else "")
+            for p in (
+                "Sch. VIII",
+                "Sch. IX, Part I(1)", "Sch. IX, Part I(2)", "Sch. IX, Part I(3)", "Sch. IX, Part I(4)", "Sch. IX, Part I(5)",
+                "Sch. IX, Part II(1)", "Sch. IX, Part II(2)", "Sch. IX, Part II(3)", "Sch. IX, Part II(4)",
+                "Sch. IX, Part III(1)", "Sch. IX, Part III(2)", "Sch. IX, Part III(3)",
+                "Sch. IX, Part IV(1)", "Sch. IX, Part IV(2)", "Sch. IX, Part IV(3)",
+                "Sch. IX, Part V(1)", "Sch. IX, Part V(2)", "Sch. IX, Part V(3)",
+                "Sch. IX, Part VI(1)", "Sch. IX, Part VI(2)", "Sch. IX, Part VI(3)", "Sch. IX, Part VI(4)", "Sch. IX, Part VI(4.1)", "Sch. IX, Part VI(5)",
+                "Sch. IX, Part VII(1)", "Sch. IX, Part VII(2)", "Sch. IX, Part VII(3)", "Sch. IX, Part VII(4)",
+                "Sch. IX, Part VIII(1)", "Sch. IX, Part VIII(2)", "Sch. IX, Part VIII(3)",
+                "Sch. IX, Part IX(1)", "Sch. IX, Part IX(2)", "Sch. IX, Part IX(3)",
+            )
+        ] + [
+            edge("subjectTo", "Schedules V, VI, VII, and X",
+                 "(4) Any provision of this Part that applies for the purposes of this Part also applies for the purposes of Schedules V to X.",
+                 "Schedules V, VI, VII, and X are outside this slice"),
+        ],
         quote="(4) Any provision of this Part that applies for the purposes of this Part also applies for the purposes of Schedules V to X.",
     ),
     rule(
@@ -810,11 +832,13 @@ DATA = [
     ),
     rule(
         "ETA-SCH9-P3-3", "Sch. IX, Part III(3)", "Sch. IX, Part III", "definition", "the Act",
-        "Participating-province greatest-proportion fallback for intangible personal property: subject to Part III s. 2, where the Canadian real property, TPP, services, or Canadian rights are primarily in the participating provinces — and if place of negotiation is outside Canada, (a)-(c) all or substantially all of the real property/TPP/services are in Canada, or (d)(ii) the property cannot be used otherwise than exclusively in Canada — the supply is made in the participating province with the greatest proportion.",
+        "Participating-province greatest-proportion fallback for intangible personal property: subject to Part III s. 2, for the applicable category: (a) where real property situated in Canada is situated primarily in participating provinces, and, if place of negotiation is outside Canada, all or substantially all real property is situated in Canada; (b) where TPP ordinarily located in Canada is ordinarily located primarily in participating provinces, and, if place of negotiation is outside Canada, all or substantially all TPP is ordinarily located in Canada; (c) where services to be performed in Canada are performed primarily in participating provinces, and, if place of negotiation is outside Canada, all or substantially all services are to be performed in Canada; or (d)(i) where the Canadian rights in respect of the IPP cannot be used otherwise than primarily in participating provinces and, if place of negotiation is outside Canada, (d)(ii) the property cannot be used otherwise than exclusively in Canada — the supply is made in the participating province with the greatest proportion of the real property situated in the participating provinces, TPP ordinarily located in the participating provinces, services to be performed in the participating provinces (bilingual divergence: FR reads 'des services à exécuter au Canada'), or Canadian rights that can be used only in the participating provinces.",
         conditions=[
             "subject to Schedule IX Part III s. 2",
-            "Canadian real property, TPP, services, or Canadian rights are primarily in participating provinces",
-            "if place of negotiation is outside Canada: for (a)-(c) all or substantially all real property/TPP/services are in Canada; for (d)(ii) the property cannot be used otherwise than exclusively in Canada",
+            "(a) real property situated in Canada is situated primarily in participating provinces, with the outside-Canada negotiation condition that all or substantially all real property is situated in Canada",
+            "(b) TPP ordinarily located in Canada is ordinarily located primarily in participating provinces, with the outside-Canada negotiation condition that all or substantially all TPP is ordinarily located in Canada",
+            "(c) services to be performed in Canada are performed primarily in participating provinces, with the outside-Canada negotiation condition that all or substantially all services are to be performed in Canada",
+            "(d)(i) Canadian rights cannot be used otherwise than primarily in participating provinces, with the outside-Canada negotiation condition in (d)(ii) that the property cannot be used otherwise than exclusively in Canada",
         ],
         overrides=[
             edge("subjectTo", "Sch. IX, Part III(2)", "Subject to section 2",
@@ -1584,9 +1608,30 @@ DATA = [
             "(c) applies at any particular time on or after the last acquisition or importation by the supplier and before the qualifying supply",
         ],
         overrides=[
-            edge("deeming", "paragraphs (a) and (b) of the definition basic tax content in subsection 123(1)",
+            edge("deeming", "paragraphs (a) and (b) of the definition basic tax content in subsection 123(1) — para. (a) last acquisition or importation",
                  "shall be read as a reference to the last acquisition or importation of the property by the supplier and not the acquisition by the recipient at the time the qualifying supply is made",
-                 "reads supplier's acquisition/importation, supply, improvement, and recovery history into s. 123(1) 'basic tax content' (outside this block)"),
+                 "reads supplier's last acquisition/importation into s. 123(1) 'basic tax content' (outside this block)"),
+            edge("deeming", "paragraph (a) of the definition basic tax content in subsection 123(1) — para. (b) last supply",
+                 "shall be read as a reference to the last supply of the property to the supplier and not the supply to the recipient at the time the qualifying supply is made",
+                 "reads supplier's last supply into para. (a) of s. 123(1) 'basic tax content'"),
+            edge("deeming", "paragraphs (a) and (b) of the definition basic tax content in subsection 123(1) — para. (c)(i) actions",
+                 "shall be read as a reference to actions by the supplier and not actions by the recipient",
+                 "attributes post-acquisition actions to supplier"),
+            edge("deeming", "paragraphs (a) and (b) of the definition basic tax content in subsection 123(1) — para. (c)(ii) tax payable",
+                 "shall be read as a reference to tax that was payable, that would have been or would have become payable, that became payable or that had been payable by the supplier and not by the recipient",
+                 "attributes tax payable/notional tax to supplier"),
+            edge("deeming", "paragraphs (a) and (b) of the definition basic tax content in subsection 123(1) — para. (c)(iii) person and status",
+                 "shall be read as a reference to the supplier and not to the recipient",
+                 "attributes person/status references to supplier"),
+            edge("deeming", "paragraphs (a) and (b) of the definition basic tax content in subsection 123(1) — para. (c)(iv) exempt tax",
+                 "shall be read as a reference to tax that the supplier, and not the recipient, was exempt from paying",
+                 "attributes tax exemptions to supplier"),
+            edge("deeming", "paragraphs (a) and (b) of the definition basic tax content in subsection 123(1) — para. (c)(v) SLFI provincial percentage",
+                 "shall be read as a reference to the supplier’s percentage for a participating province determined for the purposes of subsection 225.2(2) for the supplier’s taxation year that includes the time that an amount of tax became payable, or would have become payable while the supplier was a selected listed financial institution",
+                 "attributes s. 225.2(2) SLFI provincial percentages to supplier"),
+            edge("deeming", "paragraphs (a) and (b) of the definition basic tax content in subsection 123(1) — para. (c)(vi) prior recoveries",
+                 "shall be read as a reference to all amounts that the supplier, and not the recipient, was, or would have been, entitled to recover by way of rebate, refund, remission or otherwise in respect of those actions",
+                 "attributes prior rebates/refunds/remissions to supplier"),
         ],
         quote="For the purposes of this Part, if a supplier and a recipient make a joint election referred to in subsection (2) in respect of a qualifying supply and, under the agreement for the qualifying supply, the supplier makes a supply of property that is, immediately before the time the qualifying supply is made, capital property of the supplier and, by reason of subsection (3), no tax is payable in respect of the supply of the property, the basic tax content of the property of the recipient at any time shall be determined by applying the following rules:",
         def_links=[

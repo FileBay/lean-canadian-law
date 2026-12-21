@@ -536,22 +536,22 @@ DATA = [
         intlCond=AND(F("payerPaysCreditsOrProvidesAmount"), OR(F("taxPayableUnderPartXIII"), F("taxWouldBePayableIgnoringS94_3_a_viiiAndS216_1_1"))),
     ),
     R(
-        "ITA-215-6",
+        "ITA-215-6A",
         "215(6)",
         "215",
         "duty",
-        "a payer who failed to deduct or withhold Part XIII tax as required by "
+        "a person who failed to deduct or withhold an amount required by "
         "section 215",
-        "Where a person has failed to deduct or withhold any amount required "
-        "by section 215 from an amount paid or credited (or deemed paid or "
-        "credited) to a non-resident, that person is liable to pay as Part "
-        "XIII tax on behalf of the non-resident the whole unwithheld amount, "
-        "and is entitled (permission) to deduct, withhold from future "
-        "payments, or otherwise recover that tax from the non-resident (prose "
+        "Where a person has failed to deduct or withhold any amount as "
+        "required by section 215 from an amount paid or credited (or deemed "
+        "paid or credited) to a non-resident person, that person is liable to "
+        "pay as Part XIII tax on behalf of the non-resident person the whole "
+        "of the amount that should have been deducted or withheld (prose "
         "conditions marked debt).",
         [
             "Person failed to deduct or withhold an amount required by "
-            "section 215"
+            "section 215 from an amount paid or credited (or deemed paid or "
+            "credited) to a non-resident person"
         ],
         "Where a person has failed to deduct or withhold any amount as "
         "required by this section from an amount paid or credited or deemed to "
@@ -560,6 +560,33 @@ DATA = [
         "person the whole of the amount that should have been deducted or "
         "withheld,",
         intlCond=AND(F("payeeIsNonResident"), F("payerFailedToWithholdUnderS215")),
+    ),
+    R(
+        "ITA-215-6B",
+        "215(6)",
+        "215",
+        "permission",
+        "a person who failed to deduct or withhold under section 215 and paid "
+        "Part XIII tax on behalf of the non-resident person",
+        "Where a person liable under subsection 215(6) has paid Part XIII "
+        "tax on behalf of the non-resident person, that person is entitled "
+        "to deduct or withhold from any amount paid or credited by that "
+        "person to the non-resident person, or otherwise recover from the "
+        "non-resident person, any amount paid by that person as Part XIII "
+        "tax on behalf thereof (prose conditions marked debt).",
+        [
+            "Person failed to deduct or withhold an amount required by "
+            "section 215 from an amount paid or credited (or deemed paid or "
+            "credited) to a non-resident person",
+            "Person paid an amount as Part XIII tax on behalf of the non-resident person",
+            "Recovery is limited to any amount paid by that person as Part XIII "
+            "tax on behalf of the non-resident person",
+        ],
+        "and is entitled to deduct or withhold from any amount paid or "
+        "credited by that person to the non-resident person or otherwise "
+        "recover from the non-resident person any amount paid by that person "
+        "as tax under this Part on behalf thereof.",
+        intlCond=AND(F("payeeIsNonResident"), F("payerFailedToWithholdUnderS215"), F("payerPaidTaxUnderS215_6")),
     ),
     R(
         "ITA-216-1",
@@ -990,13 +1017,13 @@ DATA = [
         "Previously taxed FAPI deduction: where a Canadian resident receives a "
         "dividend on a share of a corporation that was at any time a CFA, the "
         "taxpayer may deduct, in respect of the taxable-surplus portion of the "
-        "dividend, the lesser of (a) that portion minus any para. 113(1)(b) "
-        "deduction, and (b) the amount, if any, by which prior para. 92(1)(a) "
-        "ACB additions exceed prior para. 92(1)(b) ACB deductions. Typed "
-        "formula computes lesser(taxableSurplusDividend - s113bDeduction, "
-        "excess(acbAdditions, acbDeductions)) directly as written (s. 257 / "
-        "non-negative para (a) floor and Reg. 5900 taxable surplus rules are "
-        "named gaps; prose conditions marked debt).",
+        "dividend, the lesser of (a) the amount by which that portion exceeds "
+        "any para. 113(1)(b) deduction, and (b) the amount, if any, by which "
+        "prior para. 92(1)(a) ACB additions exceed prior para. 92(1)(b) ACB "
+        "deductions. Typed formula computes lesser(excess("
+        "taxableSurplusDividend, s113bDeduction), excess(acbAdditions, "
+        "acbDeductions)) (Reg. 5900 taxable surplus rules are a named gap; "
+        "prose conditions marked debt).",
         [
             "Taxpayer resident in Canada received a dividend on a share of a "
             "current or former controlled foreign affiliate",
@@ -1010,7 +1037,7 @@ DATA = [
         formula={
             "lesser": [
                 {
-                    "sub": [
+                    "excess": [
                         {"var": "taxableSurplusDividend"},
                         {"var": "s113bDeduction"},
                     ]
@@ -1289,13 +1316,13 @@ DATA = [
         "For a dividend portion prescribed to be paid out of hybrid surplus "
         "(Reg. Part LIX, named gap), a Canadian resident corporation may "
         "deduct: (i) 1/2 of the hybrid-surplus dividend portion, PLUS (ii) the "
-        "lesser of (A) [hybrid underlying foreign tax x (RTF - 1/2) + hybrid "
-        "non-business-income tax x RTF] and (B) 1/2 of the hybrid-surplus "
-        "dividend portion (so total deduction never exceeds the hybrid-surplus "
-        "dividend). Typed formula computes 1/2 x hybridSurplusDiv + "
-        "lesser(hybridUft x (rtf - 1/2) + hybridNbit x rtf, 1/2 x "
-        "hybridSurplusDiv) (non-business-income tax definition in s. 126(7) "
-        "is a named gap; prose conditions marked debt).",
+        "lesser of (A) [hybrid underlying foreign tax x excess(RTF, 1/2) + "
+        "hybrid non-business-income tax x RTF] and (B) 1/2 of the "
+        "hybrid-surplus dividend portion (so total deduction never exceeds the "
+        "hybrid-surplus dividend). Typed formula computes 1/2 x "
+        "hybridSurplusDiv + lesser(hybridUft x excess(rtf, 1/2) + hybridNbit "
+        "x rtf, 1/2 x hybridSurplusDiv) (non-business-income tax definition in "
+        "s. 126(7) is a named gap; prose conditions marked debt).",
         [
             "Corporation is resident in Canada and received a dividend on a "
             "share of a foreign affiliate",
@@ -1315,7 +1342,7 @@ DATA = [
                                 {
                                     "mul": [
                                         {"var": "hybridUft"},
-                                        {"sub": [{"var": "rtf"}, {"lit": "1/2"}]},
+                                        {"excess": [{"var": "rtf"}, {"lit": "1/2"}]},
                                     ]
                                 },
                                 {
@@ -1348,10 +1375,10 @@ DATA = [
         "For a dividend portion prescribed to be paid out of taxable surplus "
         "(Reg. Part LIX, named gap), a Canadian resident corporation may "
         "deduct the lesser of (i) prescribed underlying foreign tax (UFT) "
-        "applicable to the taxable-surplus dividend multiplied by (RTF - 1), "
-        "and (ii) that taxable-surplus portion of the dividend. Typed formula "
-        "computes lesser(uft x (rtf - 1), taxableSurplusDiv) (prose "
-        "conditions marked debt).",
+        "applicable to the taxable-surplus dividend multiplied by excess(RTF, "
+        "1), and (ii) that taxable-surplus portion of the dividend. Typed "
+        "formula computes lesser(uft x excess(rtf, 1), taxableSurplusDiv) "
+        "(prose conditions marked debt).",
         [
             "Corporation is resident in Canada and received a dividend on a "
             "share of a foreign affiliate",
@@ -1366,7 +1393,7 @@ DATA = [
         "(B) one, and (ii) that portion of the dividend,",
         formula={
             "lesser": [
-                {"mul": [{"var": "uft"}, {"sub": [{"var": "rtf"}, {"lit": "1"}]}]},
+                {"mul": [{"var": "uft"}, {"excess": [{"var": "rtf"}, {"lit": "1"}]}]},
                 {"var": "taxableSurplusDiv"},
             ]
         },
@@ -1385,9 +1412,9 @@ DATA = [
         "resident corporation may additionally deduct the lesser of (i) "
         "non-business-income tax (NBIT, e.g. foreign dividend withholding tax) "
         "paid by the corporation applicable to the taxable-surplus dividend "
-        "multiplied by RTF, and (ii) the taxable-surplus dividend portion "
-        "minus the para. 113(1)(b) deduction. Typed formula computes "
-        "lesser(nbit x rtf, taxableSurplusDiv - s113bDed) directly as written "
+        "multiplied by RTF, and (ii) the amount by which the taxable-surplus "
+        "dividend portion exceeds the para. 113(1)(b) deduction. Typed formula "
+        "computes lesser(nbit x rtf, excess(taxableSurplusDiv, s113bDed)) "
         "(non-business-income tax definition in s. 126(7) is a named gap; "
         "prose conditions marked debt).",
         [
@@ -1407,7 +1434,7 @@ DATA = [
         formula={
             "lesser": [
                 {"mul": [{"var": "nbit"}, {"var": "rtf"}]},
-                {"sub": [{"var": "taxableSurplusDiv"}, {"var": "s113bDed"}]},
+                {"excess": [{"var": "taxableSurplusDiv"}, {"var": "s113bDed"}]},
             ]
         },
         defLinks=["ITA-95-1-FA", "ITA-95-1-RTF"],
@@ -2058,20 +2085,41 @@ theorem cond_intl_215_1_no_part_xiii_tax_fails :
       { facts := [.payerPaysCreditsOrProvidesAmount] } = false := by
   decide
 
--- 12. ITA-215-6 (s. 215(6)): Payer liability for failure to withhold
-theorem cond_intl_215_6_applies :
-    evalRuleIntlCond rule_ITA_215_6
+-- 12a. ITA-215-6A (s. 215(6)): Payer liability for failure to withhold
+theorem cond_intl_215_6A_applies :
+    evalRuleIntlCond rule_ITA_215_6A
       { facts := [.payeeIsNonResident, .payerFailedToWithholdUnderS215] } = true := by
   decide
 
-theorem cond_intl_215_6_resident_payee_fails :
-    evalRuleIntlCond rule_ITA_215_6
+theorem cond_intl_215_6A_resident_payee_fails :
+    evalRuleIntlCond rule_ITA_215_6A
       { facts := [.payerFailedToWithholdUnderS215] } = false := by
   decide
 
-theorem cond_intl_215_6_withheld_properly_fails :
-    evalRuleIntlCond rule_ITA_215_6
+theorem cond_intl_215_6A_withheld_properly_fails :
+    evalRuleIntlCond rule_ITA_215_6A
       { facts := [.payeeIsNonResident] } = false := by
+  decide
+
+-- 12b. ITA-215-6B (s. 215(6)): Recovery limited to tax actually paid
+theorem cond_intl_215_6B_applies_after_tax_paid :
+    evalRuleIntlCond rule_ITA_215_6B
+      { facts := [.payeeIsNonResident, .payerFailedToWithholdUnderS215, .payerPaidTaxUnderS215_6] } = true := by
+  decide
+
+theorem cond_intl_215_6B_no_nonresident_payee_fails :
+    evalRuleIntlCond rule_ITA_215_6B
+      { facts := [.payerFailedToWithholdUnderS215, .payerPaidTaxUnderS215_6] } = false := by
+  decide
+
+theorem cond_intl_215_6B_no_withholding_failure_fails :
+    evalRuleIntlCond rule_ITA_215_6B
+      { facts := [.payeeIsNonResident, .payerPaidTaxUnderS215_6] } = false := by
+  decide
+
+theorem cond_intl_215_6B_unpaid_tax_fails :
+    evalRuleIntlCond rule_ITA_215_6B
+      { facts := [.payeeIsNonResident, .payerFailedToWithholdUnderS215] } = false := by
   decide
 
 -- 13. ITA-216-1 (s. 216(1)): Elective Part I return on rent / timber royalties (24m or 6m with s. 216(4))

@@ -219,12 +219,12 @@ DATA = [
       "bankrupt under the laws of Canada or of any prescribed jurisdiction, "
       "to the extent that those provisions are not inconsistent with this "
       "section,",
-      [E("subjectTo", "the provisions of this Act concerning the discharge "
-         "of bankrupts",
+      [E("exception", "the provisions of this Act concerning the discharge "
+         "of bankrupts to the extent they are inconsistent with section 168.1",
          "to the extent that those provisions are not inconsistent with this "
          "section",
-         "Priority clause: the general discharge provisions yield to section "
-         "168.1 where they are inconsistent with it.")]),
+         "Priority clause: the general discharge provisions yield to (do not "
+         "apply where inconsistent with) section 168.1.")]),
     R("BIA-168.1-4", "168.1(4)", "168.1", "duty", "the trustee",
       "At least 15 days before a bankrupt's automatic discharge, the trustee "
       "must give notice of the impending discharge, in the prescribed form, "
@@ -754,13 +754,13 @@ DATA = [
       "of a bankrupt may be exercised concurrently."),
 
     # ---------------- s. 172.1 ----------------
-    R("BIA-172.1-1", "172.1(1)", "172.1", "applicationGate", "the Act",
-      "Section 172.1 governs the discharge of a bankrupt who has $200,000 or "
-      "more of personal income tax debt that is 75% or more of the "
-      "bankrupt's total unsecured proven claims: the discharge hearing may "
-      "not be held before the periods in paragraphs (a) to (c). Both "
-      "thresholds are inclusive; they are tests, not computations, and are "
-      "carried in conditions and amounts.",
+    R("BIA-172.1-1", "172.1(1)", "172.1", "prohibition", "the court",
+      "For a bankrupt who has $200,000 or more of personal income tax debt "
+      "that is 75% or more of the bankrupt's total unsecured proven claims, "
+      "the hearing of an application for a discharge may not be held before "
+      "the expiry of the periods in paragraphs (a) to (c). Both thresholds "
+      "are inclusive; they are tests, not computations, and are carried in "
+      "conditions and amounts.",
       ["Personal income tax debt of $200,000 or more",
        "Personal income tax debt of 75% or more of the bankrupt's total "
        "unsecured proven claims",
@@ -1181,13 +1181,17 @@ DATA = [
       "statement or with respect to his earnings, income, after-acquired "
       "property or dealings."),
     R("BIA-176-2", "176(2)", "176", "power", "the court",
-      "If the bankrupt fails to give information, file a statement, attend "
-      "for examination, or answer fully and accurately as required, the "
-      "court may, on the application of the trustee or a creditor, revoke "
-      "the order of discharge.",
-      ["The bankrupt fails to give information or file a statement under "
-       "subsection 176(1), to attend for examination, or to answer all "
-       "questions fully and accurately",
+      "Where the bankrupt fails to give information or to file a statement "
+      "as required by subsection 176(1), to attend for examination when "
+      "required to do so, or to answer all questions fully and accurately "
+      "with respect to the bankrupt's earnings, income, after-acquired "
+      "property or dealings, the court may, on the application of the "
+      "trustee or a creditor, revoke the order of discharge.",
+      ["The bankrupt fails to give information or to file a statement as "
+       "required by subsection 176(1), to attend for examination when "
+       "required to do so, or to answer all questions fully and "
+       "accurately with respect to the bankrupt's earnings, income, "
+       "after-acquired property or dealings",
        "On the application of the trustee or of any creditor"],
       "the court may on the application of the trustee or of any creditor "
       "revoke the order of discharge."),
@@ -1208,10 +1212,18 @@ DATA = [
       [],
       "An order of discharge does not release the bankrupt from"),
     R("BIA-178-1-a", "178(1)(a)", "178", "definition", "the Act",
-      "Not released: a fine, penalty, restitution order or similar order "
-      "imposed by a court for an offence, or a debt arising out of a "
-      "recognizance or bail.",
-      ["Imposed by a court in respect of an offence"],
+      "Not released: (1) a fine, penalty, restitution order or similar order "
+      "imposed by a court in respect of an offence (French omits 'in respect "
+      "of an offence': 'infligée ou rendue par un tribunal'), or (2) a debt "
+      "arising out of a recognizance or bail (French adds 'en matière pénale' "
+      "for limb 2).",
+      [
+          "For a fine, penalty, restitution order or other order similar in "
+          "nature: imposed by a court in respect of an offence (EN) / "
+          "infligée ou rendue par un tribunal (FR)",
+          "For a debt arising out of a recognizance or bail: in criminal or "
+          "penal matters ('en matière pénale' in the enacted French text)",
+      ],
       "any fine, penalty, restitution order or other order similar in nature "
       "to a fine, penalty or restitution order, imposed by a court in "
       "respect of an offence, or any debt arising out of a recognizance or "
@@ -1305,29 +1317,38 @@ DATA = [
       "any debt for interest owed in relation to an amount referred to in "
       "any of paragraphs (a) to (g.1)."),
     R("BIA-178-1.1", "178(1.1)", "178", "power", "the court",
-      "More than five years after a bankrupt with a student or apprentice "
-      "loan debt ceases to be a student or eligible apprentice, the court "
-      "may, on application, order that subsection 178(1) does not apply to "
-      "the debt, if satisfied that the bankrupt has acted in good faith in "
-      "connection with the debt and has and will continue to experience "
-      "financial difficulty to the extent of being unable to pay it. The "
-      "student and apprentice loan statutes are not encoded.",
-      ["At any time after five years after the bankrupt ceases to be a full- "
-       "or part-time student or an eligible apprentice",
+      "At any time after five years after the day on which a bankrupt with "
+      "a debt referred to in paragraph 178(1)(g) or (g.1) ceases to be a "
+      "full- or part-time student or an eligible apprentice, as the case may "
+      "be, under the applicable Act or enactment, the court may, on "
+      "application, order that subsection 178(1) does not apply to the debt, "
+      "if satisfied that the bankrupt has acted in good faith in connection "
+      "with the bankrupt's liabilities under the debt and has and will "
+      "continue to experience financial difficulty to such an extent that "
+      "the bankrupt will be unable to pay the debt. The statutory debt "
+      "categories in paragraphs 178(1)(g) and (g.1), and the applicable-law "
+      "student/apprentice eligibility reference, are not encoded. The "
+      "English text says 'after five years'; the French text says 'depuis "
+      "au moins cinq ans' (at least five years). This difference is "
+      "recorded without resolving the exact boundary.",
+      ["The bankrupt has a debt referred to in paragraph 178(1)(g) or (g.1). "
+       "At any time after five years after the day on which the bankrupt "
+       "ceases to be a full- or part-time student or eligible apprentice, as "
+       "the case may be, under the applicable Act or enactment (French: "
+       "'depuis au moins cinq ans', at least five years; English: 'after "
+       "five years'; exact boundary not resolved here)",
        "On application",
-       "(a) the bankrupt has acted in good faith in connection with the "
-       "bankrupt's liabilities under the debt; and",
+       "The court is satisfied that (a) the bankrupt has acted in good faith "
+       "in connection with the bankrupt's liabilities under the debt; and "
        "(b) the bankrupt has and will continue to experience financial "
        "difficulty to such an extent that the bankrupt will be unable to pay "
-       "the debt"],
+       "the debt."],
       "the court may, on application, order that subsection (1) does not "
       "apply to the debt if the court is satisfied that",
-      [E("exception", "178(1)(g)",
+      [E("exception", "178(1)",
          "order that subsection (1) does not apply to the debt",
-         "The order lifts the non-release for a student or apprentice loan "
-         "debt."),
-       E("exception", "178(1)(g.1)",
-         "order that subsection (1) does not apply to the debt")],
+         "The order lifts the subsection 178(1) non-release prohibition for "
+         "a student or apprentice loan debt under (g) or (g.1).")],
       amounts=[("period after ceasing to be a student or apprentice (years)",
                 5, 1)]),
     R("BIA-178-2", "178(2)", "178", "exemption", "a discharged bankrupt",
@@ -1358,8 +1379,7 @@ COMBOS = [
     ("BIA-173-2", "173(1)(c)", "exception"),
     ("BIA-171-4", "171(3)", "notwithstanding"),
     ("BIA-178-2", "178(1)", "subjectTo"),
-    ("BIA-178-1.1", "178(1)(g)", "exception"),
-    ("BIA-178-1.1", "178(1)(g.1)", "exception"),
+    ("BIA-178-1.1", "178(1)", "exception"),
     ("BIA-168.1-6", "178(1)", "exception"),
     ("BIA-168.2-2", "170.1(1)", "exception"),
 ]

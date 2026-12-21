@@ -232,19 +232,36 @@ def rule_ITA_215_1 : Rule := {
   intlCond := some (.and (.hasFact .payerPaysCreditsOrProvidesAmount) (.or (.hasFact .taxPayableUnderPartXIII) (.hasFact .taxWouldBePayableIgnoringS94_3_a_viiiAndS216_1_1)))
 }
 
-def rule_ITA_215_6 : Rule := {
-  id := "ITA-215-6"
+def rule_ITA_215_6A : Rule := {
+  id := "ITA-215-6A"
   provision := "215(6)"
   sectionLabel := "215"
   kind := .duty
-  actor := "a payer who failed to deduct or withhold Part XIII tax as required by section 215"
-  statement := "Where a person has failed to deduct or withhold any amount required by section 215 from an amount paid or credited (or deemed paid or credited) to a non-resident, that person is liable to pay as Part XIII tax on behalf of the non-resident the whole unwithheld amount, and is entitled (permission) to deduct, withhold from future payments, or otherwise recover that tax from the non-resident (prose conditions marked debt)."
+  actor := "a person who failed to deduct or withhold an amount required by section 215"
+  statement := "Where a person has failed to deduct or withhold any amount as required by section 215 from an amount paid or credited (or deemed paid or credited) to a non-resident person, that person is liable to pay as Part XIII tax on behalf of the non-resident person the whole of the amount that should have been deducted or withheld (prose conditions marked debt)."
   conditions := [
-    "Person failed to deduct or withhold an amount required by section 215",
+    "Person failed to deduct or withhold an amount required by section 215 from an amount paid or credited (or deemed paid or credited) to a non-resident person",
   ]
   overrides := []
   quote := "Where a person has failed to deduct or withhold any amount as required by this section from an amount paid or credited or deemed to have been paid or credited to a non-resident person, that person is liable to pay as tax under this Part on behalf of the non-resident person the whole of the amount that should have been deducted or withheld,"
   intlCond := some (.and (.hasFact .payeeIsNonResident) (.hasFact .payerFailedToWithholdUnderS215))
+}
+
+def rule_ITA_215_6B : Rule := {
+  id := "ITA-215-6B"
+  provision := "215(6)"
+  sectionLabel := "215"
+  kind := .permission
+  actor := "a person who failed to deduct or withhold under section 215 and paid Part XIII tax on behalf of the non-resident person"
+  statement := "Where a person liable under subsection 215(6) has paid Part XIII tax on behalf of the non-resident person, that person is entitled to deduct or withhold from any amount paid or credited by that person to the non-resident person, or otherwise recover from the non-resident person, any amount paid by that person as Part XIII tax on behalf thereof (prose conditions marked debt)."
+  conditions := [
+    "Person failed to deduct or withhold an amount required by section 215 from an amount paid or credited (or deemed paid or credited) to a non-resident person",
+    "Person paid an amount as Part XIII tax on behalf of the non-resident person",
+    "Recovery is limited to any amount paid by that person as Part XIII tax on behalf of the non-resident person",
+  ]
+  overrides := []
+  quote := "and is entitled to deduct or withhold from any amount paid or credited by that person to the non-resident person or otherwise recover from the non-resident person any amount paid by that person as tax under this Part on behalf thereof."
+  intlCond := some (.and (.and (.hasFact .payeeIsNonResident) (.hasFact .payerFailedToWithholdUnderS215)) (.hasFact .payerPaidTaxUnderS215_6))
 }
 
 def rule_ITA_216_1 : Rule := {
@@ -470,14 +487,14 @@ def rule_ITA_91_5 : Rule := {
   sectionLabel := "91"
   kind := .permission
   actor := "a Canadian resident receiving a taxable-surplus dividend from a controlled foreign affiliate"
-  statement := "Previously taxed FAPI deduction: where a Canadian resident receives a dividend on a share of a corporation that was at any time a CFA, the taxpayer may deduct, in respect of the taxable-surplus portion of the dividend, the lesser of (a) that portion minus any para. 113(1)(b) deduction, and (b) the amount, if any, by which prior para. 92(1)(a) ACB additions exceed prior para. 92(1)(b) ACB deductions. Typed formula computes lesser(taxableSurplusDividend - s113bDeduction, excess(acbAdditions, acbDeductions)) directly as written (s. 257 / non-negative para (a) floor and Reg. 5900 taxable surplus rules are named gaps; prose conditions marked debt)."
+  statement := "Previously taxed FAPI deduction: where a Canadian resident receives a dividend on a share of a corporation that was at any time a CFA, the taxpayer may deduct, in respect of the taxable-surplus portion of the dividend, the lesser of (a) the amount by which that portion exceeds any para. 113(1)(b) deduction, and (b) the amount, if any, by which prior para. 92(1)(a) ACB additions exceed prior para. 92(1)(b) ACB deductions. Typed formula computes lesser(excess(taxableSurplusDividend, s113bDeduction), excess(acbAdditions, acbDeductions)) (Reg. 5900 taxable surplus rules are a named gap; prose conditions marked debt)."
   conditions := [
     "Taxpayer resident in Canada received a dividend on a share of a current or former controlled foreign affiliate",
     "Portion of the dividend is prescribed to be paid out of taxable surplus",
   ]
   overrides := []
   quote := "there may be deducted, in respect of such portion of the dividend as is prescribed to have been paid out of the taxable surplus of the affiliate, in computing the taxpayer’s income for the year, the lesser of"
-  formula := some (.lesser (.sub (.var "taxableSurplusDividend") (.var "s113bDeduction")) (.excess (.var "acbAdditions") (.var "acbDeductions")))
+  formula := some (.lesser (.excess (.var "taxableSurplusDividend") (.var "s113bDeduction")) (.excess (.var "acbAdditions") (.var "acbDeductions")))
   defLinks := ["ITA-95-1-CFA"]
   intlCond := some (.and (.and (.hasFact .taxpayerIsCanadianResident) (.hasFact .receivedDividendOnCurrentOrFormerCfaShare)) (.hasSurplusBucket .taxableSurplus))
 }
@@ -633,14 +650,14 @@ def rule_ITA_113_1_A1 : Rule := {
   sectionLabel := "113"
   kind := .permission
   actor := "a corporation resident in Canada receiving a hybrid-surplus dividend from a foreign affiliate"
-  statement := "For a dividend portion prescribed to be paid out of hybrid surplus (Reg. Part LIX, named gap), a Canadian resident corporation may deduct: (i) 1/2 of the hybrid-surplus dividend portion, PLUS (ii) the lesser of (A) [hybrid underlying foreign tax x (RTF - 1/2) + hybrid non-business-income tax x RTF] and (B) 1/2 of the hybrid-surplus dividend portion (so total deduction never exceeds the hybrid-surplus dividend). Typed formula computes 1/2 x hybridSurplusDiv + lesser(hybridUft x (rtf - 1/2) + hybridNbit x rtf, 1/2 x hybridSurplusDiv) (non-business-income tax definition in s. 126(7) is a named gap; prose conditions marked debt)."
+  statement := "For a dividend portion prescribed to be paid out of hybrid surplus (Reg. Part LIX, named gap), a Canadian resident corporation may deduct: (i) 1/2 of the hybrid-surplus dividend portion, PLUS (ii) the lesser of (A) [hybrid underlying foreign tax x excess(RTF, 1/2) + hybrid non-business-income tax x RTF] and (B) 1/2 of the hybrid-surplus dividend portion (so total deduction never exceeds the hybrid-surplus dividend). Typed formula computes 1/2 x hybridSurplusDiv + lesser(hybridUft x excess(rtf, 1/2) + hybridNbit x rtf, 1/2 x hybridSurplusDiv) (non-business-income tax definition in s. 126(7) is a named gap; prose conditions marked debt)."
   conditions := [
     "Corporation is resident in Canada and received a dividend on a share of a foreign affiliate",
     "Dividend portion is prescribed to be paid out of hybrid surplus",
   ]
   overrides := []
   quote := "one-half of the portion of the dividend that is prescribed to have been paid out of the hybrid surplus, as defined by regulation (in this Part referred to as “hybrid surplus”), of the affiliate, and (ii) the lesser of"
-  formula := some (.add (.rate ⟨1, 2⟩ (.var "hybridSurplusDiv")) (.lesser (.add (.mul (.var "hybridUft") (.sub (.var "rtf") (.lit ⟨1, 2⟩))) (.mul (.var "hybridNbit") (.var "rtf"))) (.rate ⟨1, 2⟩ (.var "hybridSurplusDiv"))))
+  formula := some (.add (.rate ⟨1, 2⟩ (.var "hybridSurplusDiv")) (.lesser (.add (.mul (.var "hybridUft") (.excess (.var "rtf") (.lit ⟨1, 2⟩))) (.mul (.var "hybridNbit") (.var "rtf"))) (.rate ⟨1, 2⟩ (.var "hybridSurplusDiv"))))
   amounts := [
     ("1/2 base hybrid surplus deduction fraction in subpara (i)", ⟨1, 2⟩),
     ("1/2 RTF offset for hybrid underlying foreign tax in clause (ii)(A)(I)", ⟨1, 2⟩),
@@ -655,14 +672,14 @@ def rule_ITA_113_1_B : Rule := {
   sectionLabel := "113"
   kind := .permission
   actor := "a corporation resident in Canada receiving a taxable-surplus dividend from a foreign affiliate"
-  statement := "For a dividend portion prescribed to be paid out of taxable surplus (Reg. Part LIX, named gap), a Canadian resident corporation may deduct the lesser of (i) prescribed underlying foreign tax (UFT) applicable to the taxable-surplus dividend multiplied by (RTF - 1), and (ii) that taxable-surplus portion of the dividend. Typed formula computes lesser(uft x (rtf - 1), taxableSurplusDiv) (prose conditions marked debt)."
+  statement := "For a dividend portion prescribed to be paid out of taxable surplus (Reg. Part LIX, named gap), a Canadian resident corporation may deduct the lesser of (i) prescribed underlying foreign tax (UFT) applicable to the taxable-surplus dividend multiplied by excess(RTF, 1), and (ii) that taxable-surplus portion of the dividend. Typed formula computes lesser(uft x excess(rtf, 1), taxableSurplusDiv) (prose conditions marked debt)."
   conditions := [
     "Corporation is resident in Canada and received a dividend on a share of a foreign affiliate",
     "Dividend portion is prescribed to be paid out of taxable surplus",
   ]
   overrides := []
   quote := "an amount equal to the lesser of (i) the product obtained when the foreign tax prescribed to be applicable to such portion of the dividend as is prescribed to have been paid out of the taxable surplus, as defined by regulation (in this Part referred to as “taxable surplus”) of the affiliate is multiplied by the amount by which (A) the corporation’s relevant tax factor for the year exceeds (B) one, and (ii) that portion of the dividend,"
-  formula := some (.lesser (.mul (.var "uft") (.sub (.var "rtf") (.lit ⟨1, 1⟩))) (.var "taxableSurplusDiv"))
+  formula := some (.lesser (.mul (.var "uft") (.excess (.var "rtf") (.lit ⟨1, 1⟩))) (.var "taxableSurplusDiv"))
   amounts := [
     ("1 RTF offset for taxable surplus UFT in para (b)(i)(B)", ⟨1, 1⟩),
   ]
@@ -676,19 +693,19 @@ def rule_ITA_113_1_C : Rule := {
   sectionLabel := "113"
   kind := .permission
   actor := "a corporation resident in Canada paying foreign withholding tax on a taxable-surplus dividend"
-  statement := "For a taxable-surplus dividend from a foreign affiliate, a Canadian resident corporation may additionally deduct the lesser of (i) non-business-income tax (NBIT, e.g. foreign dividend withholding tax) paid by the corporation applicable to the taxable-surplus dividend multiplied by RTF, and (ii) the taxable-surplus dividend portion minus the para. 113(1)(b) deduction. Typed formula computes lesser(nbit x rtf, taxableSurplusDiv - s113bDed) directly as written (non-business-income tax definition in s. 126(7) is a named gap; prose conditions marked debt)."
+  statement := "For a taxable-surplus dividend from a foreign affiliate, a Canadian resident corporation may additionally deduct the lesser of (i) non-business-income tax (NBIT, e.g. foreign dividend withholding tax) paid by the corporation applicable to the taxable-surplus dividend multiplied by RTF, and (ii) the amount by which the taxable-surplus dividend portion exceeds the para. 113(1)(b) deduction. Typed formula computes lesser(nbit x rtf, excess(taxableSurplusDiv, s113bDed)) (non-business-income tax definition in s. 126(7) is a named gap; prose conditions marked debt)."
   conditions := [
     "Corporation is resident in Canada and received a taxable-surplus dividend from a foreign affiliate",
     "Corporation paid non-business-income tax applicable to that taxable-surplus dividend",
   ]
   overrides := []
   quote := "an amount equal to the lesser of (i) the product obtained when (A) the non-business-income tax paid by the corporation applicable to such portion of the dividend as is prescribed to have been paid out of the taxable surplus of the affiliate is multiplied by (B) the corporation’s relevant tax factor for the year, and (ii) the amount by which such portion of the dividend as is prescribed to have been paid out of the taxable surplus of the affiliate exceeds the deduction in respect thereof referred to in paragraph 113(1)(b),"
-  formula := some (.lesser (.mul (.var "nbit") (.var "rtf")) (.sub (.var "taxableSurplusDiv") (.var "s113bDed")))
+  formula := some (.lesser (.mul (.var "nbit") (.var "rtf")) (.excess (.var "taxableSurplusDiv") (.var "s113bDed")))
   defLinks := ["ITA-95-1-FA", "ITA-95-1-RTF"]
   intlCond := some (.and (.and (.and (.hasFact .taxpayerIsCanadianResidentCorp) (.hasFact .receivedDividendOnOwnedForeignAffiliateShare)) (.hasSurplusBucket .taxableSurplus)) (.hasFact .paidNonBusinessIncomeTaxOnTaxableSurplusDividend))
 }
 
-def rules : List Rule := [rule_ITA_212_1, rule_ITA_212_2, rule_ITA_212_5, rule_ITA_212_5_1, rule_ITA_212_13_1, rule_ITA_212_13_2, rule_ITA_212_1_1, rule_ITA_212_1_1_1, rule_ITA_214_1, rule_ITA_214_3, rule_ITA_215_1, rule_ITA_215_6, rule_ITA_216_1, rule_ITA_217_2, rule_ITA_218_3_2A, rule_ITA_218_3_2B, rule_ITA_218_3_2C, rule_ITA_218_3_2D, rule_ITA_218_3_2E, rule_ITA_90_1, rule_ITA_90_6, rule_ITA_91_1, rule_ITA_91_4, rule_ITA_91_5, rule_ITA_92_1, rule_ITA_93_1, rule_ITA_95_1_FA, rule_ITA_95_1_CFA, rule_ITA_95_1_RTF, rule_ITA_95_1_FAPI, rule_ITA_95_4_DEP, rule_ITA_95_4_EP, rule_ITA_113_1_AD, rule_ITA_113_1_A1, rule_ITA_113_1_B, rule_ITA_113_1_C]
+def rules : List Rule := [rule_ITA_212_1, rule_ITA_212_2, rule_ITA_212_5, rule_ITA_212_5_1, rule_ITA_212_13_1, rule_ITA_212_13_2, rule_ITA_212_1_1, rule_ITA_212_1_1_1, rule_ITA_214_1, rule_ITA_214_3, rule_ITA_215_1, rule_ITA_215_6A, rule_ITA_215_6B, rule_ITA_216_1, rule_ITA_217_2, rule_ITA_218_3_2A, rule_ITA_218_3_2B, rule_ITA_218_3_2C, rule_ITA_218_3_2D, rule_ITA_218_3_2E, rule_ITA_90_1, rule_ITA_90_6, rule_ITA_91_1, rule_ITA_91_4, rule_ITA_91_5, rule_ITA_92_1, rule_ITA_93_1, rule_ITA_95_1_FA, rule_ITA_95_1_CFA, rule_ITA_95_1_RTF, rule_ITA_95_1_FAPI, rule_ITA_95_4_DEP, rule_ITA_95_4_EP, rule_ITA_113_1_AD, rule_ITA_113_1_A1, rule_ITA_113_1_B, rule_ITA_113_1_C]
 
 def internationalRules : List Rule := rules
 
@@ -1153,20 +1170,41 @@ theorem cond_intl_215_1_no_part_xiii_tax_fails :
       { facts := [.payerPaysCreditsOrProvidesAmount] } = false := by
   decide
 
--- 12. ITA-215-6 (s. 215(6)): Payer liability for failure to withhold
-theorem cond_intl_215_6_applies :
-    evalRuleIntlCond rule_ITA_215_6
+-- 12a. ITA-215-6A (s. 215(6)): Payer liability for failure to withhold
+theorem cond_intl_215_6A_applies :
+    evalRuleIntlCond rule_ITA_215_6A
       { facts := [.payeeIsNonResident, .payerFailedToWithholdUnderS215] } = true := by
   decide
 
-theorem cond_intl_215_6_resident_payee_fails :
-    evalRuleIntlCond rule_ITA_215_6
+theorem cond_intl_215_6A_resident_payee_fails :
+    evalRuleIntlCond rule_ITA_215_6A
       { facts := [.payerFailedToWithholdUnderS215] } = false := by
   decide
 
-theorem cond_intl_215_6_withheld_properly_fails :
-    evalRuleIntlCond rule_ITA_215_6
+theorem cond_intl_215_6A_withheld_properly_fails :
+    evalRuleIntlCond rule_ITA_215_6A
       { facts := [.payeeIsNonResident] } = false := by
+  decide
+
+-- 12b. ITA-215-6B (s. 215(6)): Recovery limited to tax actually paid
+theorem cond_intl_215_6B_applies_after_tax_paid :
+    evalRuleIntlCond rule_ITA_215_6B
+      { facts := [.payeeIsNonResident, .payerFailedToWithholdUnderS215, .payerPaidTaxUnderS215_6] } = true := by
+  decide
+
+theorem cond_intl_215_6B_no_nonresident_payee_fails :
+    evalRuleIntlCond rule_ITA_215_6B
+      { facts := [.payerFailedToWithholdUnderS215, .payerPaidTaxUnderS215_6] } = false := by
+  decide
+
+theorem cond_intl_215_6B_no_withholding_failure_fails :
+    evalRuleIntlCond rule_ITA_215_6B
+      { facts := [.payeeIsNonResident, .payerPaidTaxUnderS215_6] } = false := by
+  decide
+
+theorem cond_intl_215_6B_unpaid_tax_fails :
+    evalRuleIntlCond rule_ITA_215_6B
+      { facts := [.payeeIsNonResident, .payerFailedToWithholdUnderS215] } = false := by
   decide
 
 -- 13. ITA-216-1 (s. 216(1)): Elective Part I return on rent / timber royalties (24m or 6m with s. 216(4))

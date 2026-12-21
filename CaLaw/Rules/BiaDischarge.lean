@@ -164,7 +164,7 @@ def rule_BIA_168_1_3 : Rule :=
     statement := "The Act's provisions on discharge apply to a first-time individual bankrupt, whether or not the bankrupt applies for a discharge, to the extent they are not inconsistent with section 168.1.",
     conditions := ["The bankrupt is an individual who has never before been bankrupt under the laws of Canada or of any prescribed jurisdiction", "To the extent the provisions are not inconsistent with section 168.1", "Whether or not the bankrupt applies for a discharge under subsection 168.1(2)"],
     overrides := [
-      { kind := .subjectTo, target := "the provisions of this Act concerning the discharge of bankrupts", targetEncoded := false, words := "to the extent that those provisions are not inconsistent with this section", note := "Priority clause: the general discharge provisions yield to section 168.1 where they are inconsistent with it." },
+      { kind := .exception, target := "the provisions of this Act concerning the discharge of bankrupts to the extent they are inconsistent with section 168.1", targetEncoded := false, words := "to the extent that those provisions are not inconsistent with this section", note := "Priority clause: the general discharge provisions yield to (do not apply where inconsistent with) section 168.1." },
     ],
     quote := "The provisions of this Act concerning the discharge of bankrupts apply in respect of an individual bankrupt who has never before been bankrupt under the laws of Canada or of any prescribed jurisdiction, to the extent that those provisions are not inconsistent with this section,",
     formula := none,
@@ -821,9 +821,9 @@ def rule_BIA_172_1_1 : Rule :=
   { id := "BIA-172.1-1",
     provision := "172.1(1)",
     sectionLabel := "172.1",
-    kind := .applicationGate,
-    actor := "the Act",
-    statement := "Section 172.1 governs the discharge of a bankrupt who has $200,000 or more of personal income tax debt that is 75% or more of the bankrupt's total unsecured proven claims: the discharge hearing may not be held before the periods in paragraphs (a) to (c). Both thresholds are inclusive; they are tests, not computations, and are carried in conditions and amounts.",
+    kind := .prohibition,
+    actor := "the court",
+    statement := "For a bankrupt who has $200,000 or more of personal income tax debt that is 75% or more of the bankrupt's total unsecured proven claims, the hearing of an application for a discharge may not be held before the expiry of the periods in paragraphs (a) to (c). Both thresholds are inclusive; they are tests, not computations, and are carried in conditions and amounts.",
     conditions := ["Personal income tax debt of $200,000 or more", "Personal income tax debt of 75% or more of the bankrupt's total unsecured proven claims", "Both conditions together"],
     overrides := [],
     quote := "In the case of a bankrupt who has $200,000 or more of personal income tax debt and whose personal income tax debt represents 75% or more of the bankrupt’s total unsecured proven claims, the hearing of an application for a discharge may not be held before the expiry of",
@@ -1374,8 +1374,8 @@ def rule_BIA_176_2 : Rule :=
     sectionLabel := "176",
     kind := .power,
     actor := "the court",
-    statement := "If the bankrupt fails to give information, file a statement, attend for examination, or answer fully and accurately as required, the court may, on the application of the trustee or a creditor, revoke the order of discharge.",
-    conditions := ["The bankrupt fails to give information or file a statement under subsection 176(1), to attend for examination, or to answer all questions fully and accurately", "On the application of the trustee or of any creditor"],
+    statement := "Where the bankrupt fails to give information or to file a statement as required by subsection 176(1), to attend for examination when required to do so, or to answer all questions fully and accurately with respect to the bankrupt's earnings, income, after-acquired property or dealings, the court may, on the application of the trustee or a creditor, revoke the order of discharge.",
+    conditions := ["The bankrupt fails to give information or to file a statement as required by subsection 176(1), to attend for examination when required to do so, or to answer all questions fully and accurately with respect to the bankrupt's earnings, income, after-acquired property or dealings", "On the application of the trustee or of any creditor"],
     overrides := [],
     quote := "the court may on the application of the trustee or of any creditor revoke the order of discharge.",
     formula := none,
@@ -1419,8 +1419,8 @@ def rule_BIA_178_1_a : Rule :=
     sectionLabel := "178",
     kind := .definition,
     actor := "the Act",
-    statement := "Not released: a fine, penalty, restitution order or similar order imposed by a court for an offence, or a debt arising out of a recognizance or bail.",
-    conditions := ["Imposed by a court in respect of an offence"],
+    statement := "Not released: (1) a fine, penalty, restitution order or similar order imposed by a court in respect of an offence (French omits 'in respect of an offence': 'infligée ou rendue par un tribunal'), or (2) a debt arising out of a recognizance or bail (French adds 'en matière pénale' for limb 2).",
+    conditions := ["For a fine, penalty, restitution order or other order similar in nature: imposed by a court in respect of an offence (EN) / infligée ou rendue par un tribunal (FR)", "For a debt arising out of a recognizance or bail: in criminal or penal matters ('en matière pénale' in the enacted French text)"],
     overrides := [],
     quote := "any fine, penalty, restitution order or other order similar in nature to a fine, penalty or restitution order, imposed by a court in respect of an offence, or any debt arising out of a recognizance or bail;",
     formula := none,
@@ -1569,11 +1569,10 @@ def rule_BIA_178_1_1 : Rule :=
     sectionLabel := "178",
     kind := .power,
     actor := "the court",
-    statement := "More than five years after a bankrupt with a student or apprentice loan debt ceases to be a student or eligible apprentice, the court may, on application, order that subsection 178(1) does not apply to the debt, if satisfied that the bankrupt has acted in good faith in connection with the debt and has and will continue to experience financial difficulty to the extent of being unable to pay it. The student and apprentice loan statutes are not encoded.",
-    conditions := ["At any time after five years after the bankrupt ceases to be a full- or part-time student or an eligible apprentice", "On application", "(a) the bankrupt has acted in good faith in connection with the bankrupt's liabilities under the debt; and", "(b) the bankrupt has and will continue to experience financial difficulty to such an extent that the bankrupt will be unable to pay the debt"],
+    statement := "At any time after five years after the day on which a bankrupt with a debt referred to in paragraph 178(1)(g) or (g.1) ceases to be a full- or part-time student or an eligible apprentice, as the case may be, under the applicable Act or enactment, the court may, on application, order that subsection 178(1) does not apply to the debt, if satisfied that the bankrupt has acted in good faith in connection with the bankrupt's liabilities under the debt and has and will continue to experience financial difficulty to such an extent that the bankrupt will be unable to pay the debt. The statutory debt categories in paragraphs 178(1)(g) and (g.1), and the applicable-law student/apprentice eligibility reference, are not encoded. The English text says 'after five years'; the French text says 'depuis au moins cinq ans' (at least five years). This difference is recorded without resolving the exact boundary.",
+    conditions := ["The bankrupt has a debt referred to in paragraph 178(1)(g) or (g.1). At any time after five years after the day on which the bankrupt ceases to be a full- or part-time student or eligible apprentice, as the case may be, under the applicable Act or enactment (French: 'depuis au moins cinq ans', at least five years; English: 'after five years'; exact boundary not resolved here)", "On application", "The court is satisfied that (a) the bankrupt has acted in good faith in connection with the bankrupt's liabilities under the debt; and (b) the bankrupt has and will continue to experience financial difficulty to such an extent that the bankrupt will be unable to pay the debt."],
     overrides := [
-      { kind := .exception, target := "178(1)(g)", targetEncoded := true, words := "order that subsection (1) does not apply to the debt", note := "The order lifts the non-release for a student or apprentice loan debt." },
-      { kind := .exception, target := "178(1)(g.1)", targetEncoded := true, words := "order that subsection (1) does not apply to the debt", note := "" },
+      { kind := .exception, target := "178(1)", targetEncoded := true, words := "order that subsection (1) does not apply to the debt", note := "The order lifts the subsection 178(1) non-release prohibition for a student or apprentice loan debt under (g) or (g.1)." },
     ],
     quote := "the court may, on application, order that subsection (1) does not apply to the debt if the court is satisfied that",
     formula := none,
@@ -1615,10 +1614,9 @@ theorem combo_edge_6 : edgeExists rules "BIA-173-2" "173(1)(b)" .exception = tru
 theorem combo_edge_7 : edgeExists rules "BIA-173-2" "173(1)(c)" .exception = true := by decide
 theorem combo_edge_8 : edgeExists rules "BIA-171-4" "171(3)" .notwithstanding = true := by decide
 theorem combo_edge_9 : edgeExists rules "BIA-178-2" "178(1)" .subjectTo = true := by decide
-theorem combo_edge_10 : edgeExists rules "BIA-178-1.1" "178(1)(g)" .exception = true := by decide
-theorem combo_edge_11 : edgeExists rules "BIA-178-1.1" "178(1)(g.1)" .exception = true := by decide
-theorem combo_edge_12 : edgeExists rules "BIA-168.1-6" "178(1)" .exception = true := by decide
-theorem combo_edge_13 : edgeExists rules "BIA-168.2-2" "170.1(1)" .exception = true := by decide
+theorem combo_edge_10 : edgeExists rules "BIA-178-1.1" "178(1)" .exception = true := by decide
+theorem combo_edge_11 : edgeExists rules "BIA-168.1-6" "178(1)" .exception = true := by decide
+theorem combo_edge_12 : edgeExists rules "BIA-168.2-2" "170.1(1)" .exception = true := by decide
 
 
 
