@@ -9700,6 +9700,23 @@
           "artifactSha256": "cd24a628dd0eb185d81f86d536f2e65544076d5f2d13276269778a7c8f146dba",
           "statementHash": "stmt-c796e0dd",
           "clearsJudgementQueue": false
+        },
+        {
+          "layer": "cross-family-judge",
+          "who": "Independent cross-family lawyer agent, Google Gemini (Gemini Helium Medium)",
+          "model": "google-gemini",
+          "date": "2026-12-21",
+          "sourceVersion": "Justice Canada laws-lois-xml commit 855cdfc65207a6906c414e09a77d7f93267c5356; Criminal Code C-46 English and French, lims:pit-date 2026-07-18/current-date 2026-07-21",
+          "scope": "All 29 rules (232 fields: 26 operative rules, 2 s. 2 definitions, 1 s. 823 repeal marker); full EN/FR XML comparison, Layers 0-2 mechanical checks, and blind judging against docs/rule-shape.md.",
+          "found": "226 ok, 6 missing, 0 wrong, 0 contestable. Six minor defLinks omissions: CC-821-3 and CC-822-4 omit CC-785-SUMMARY-CONVICTION-COURT; CC-827-3 and CC-828-2 link CC-812-1 without CC-812-2; CC-2-RECOGNIZANCE and CC-2-RELEASE-ORDER omit CC-2-JUSTICE. Substantive norms across all 29 rules are ok.",
+          "artifact": "verifications/cc-summary-appeal-procedure/google-gemini-2026-12-21.json",
+          "statementHash": "stmt-c796e0dd",
+          "notChecked": [
+            "case law",
+            "guidance divergence",
+            "provisions outside the closure",
+            "versions after the pinned date"
+          ]
         }
       ],
       "dependsOn": [
