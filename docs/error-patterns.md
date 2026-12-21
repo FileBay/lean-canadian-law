@@ -2010,7 +2010,29 @@ new or amended section to its amending Act, inspect commencement and
 transitional clauses in both languages, and compare their effective event
 date with the rule's `conditions`. No complete mechanical form.
 
-### 107. Subsection non-application narrowed to child paragraphs
+### 107. Proportional "to the extent that" limit omitted from an exclusion
+
+An exclusion or rule omits the statutory extent qualifier `"to the
+extent that"` (`"dans la mesure où"` / `"jusqu’à concurrence de"`),
+converting a pro tanto apportionment into an all-or-nothing bar on the
+entire expenditure or amount. Instance: Income Tax Act s. 127(9)
+`"qualified expenditure"` (`ITA-127-9-QE` in `ita-sred`, Finding #375,
+fixed in PR #385), where paragraph `(f)` excludes an expenditure only
+`"to the extent that it is performed by another person or partnership at
+a time when the taxpayer and the person or partnership to which the
+expenditure is paid or payable do not deal with each other at arm’s
+length"` (`"dans la mesure où ces activités sont exercées par une autre
+personne ou société de personnes à un moment où le contribuable et la
+personne ou la société de personnes à qui la dépense est payée ou
+payable ont entre eux un lien de dépendance"`), while `statement` and
+`conditions` omitted `"to the extent that"` (even as paragraph `(h)` in
+the same rule kept `"to the extent of"`). Check: no complete mechanical
+form; phrase-level accounting (`docs/lawyer-agent.md` step 4) and
+`docs/rule-shape.md` require every extent limit in the official English
+and French texts to be recorded explicitly in both `statement` and
+`conditions`.
+
+### 108. Subsection non-application narrowed to child paragraphs
 
 A provision that expressly makes a subsection inapplicable was
 encoded only as exceptions targeting selected child paragraphs,
@@ -2025,7 +2047,7 @@ statutory reference controls, and eligibility paragraphs should not
 replace an explicit subsection target. No complete mechanical form;
 the second reading checks the target level against the full text.
 
-### 108. A statutory excess calculation paraphrased as an unclaimed remainder
+### 109. A statutory excess calculation paraphrased as an unclaimed remainder
 
 A rule describes an amount as the unclaimed portion of an earlier paragraph
 when the statute instead defines it as the amount, if any, by which one
@@ -2041,7 +2063,7 @@ exceeds [B]," verify both operands and the comparison against the official
 English and French texts; do not reduce the expression to a remainder of a
 related paragraph unless the source defines it that way.
 
-### 109. Partial refund causation encoded as all-or-nothing
+### 110. Partial refund causation encoded as all-or-nothing
 
 A dividend-refund allocation rule omits the statutory “to the extent
 that” (`"dans la mesure où"`) qualifier and treats a dividend that
@@ -2056,7 +2078,7 @@ compare each refund-causation limb in the statement and conditions
 against both official English and French texts for extent qualifiers
 and account-specific allocation.
 
-### 110. A universal condition erases a statutory alternative
+### 111. A universal condition erases a statutory alternative
 
 A condition attached to a statutory paragraph was applied to every
 limb even though the provision separately includes alternatives that
@@ -2091,7 +2113,7 @@ mechanical form; trigger and override accounting pass because the
 required"`, or whose French text reads `"ne peut"`, sent to second
 reading to check `kind` against both English and French operative
 verbs before its override edges.
-### 111. Continuing threshold collapsed into recurrence shorthand
+### 112. Continuing threshold collapsed into recurrence shorthand
 
 A provision's ongoing test was shortened to whether a breach
 "remains" or "recurs," dropping a duration that still governs
