@@ -3643,7 +3643,7 @@
       "scope": "Part XI, ss. 431, 431.1, 431.2 and 432; Steward-approved split on retained claim #1450, from cc-mischief-arson under #976",
       "status": "done",
       "title": "Protected premises and film recording",
-      "updated": "2026-12-17",
+      "updated": "2026-12-21",
       "verifications": [
         {
           "layer": "second-reading",
@@ -3661,6 +3661,25 @@
           ],
           "statementHash": "stmt-671411fd",
           "clearsJudgementQueue": false
+        },
+        {
+          "layer": "cross-family-judge",
+          "who": "Independent cross-family lawyer agent, Google Gemini (Gemini Helium Medium runner + isolated independent statutory advisor subagent)",
+          "date": "2026-12-21",
+          "sourceVersion": "855cdfc65207a6906c414e09a77d7f93267c5356",
+          "scope": "23 rules x 8 fields (184 fields); bilingual EN/FR C-46 Body ss. 431, 431.1, 431.2 and 432, pit-date 2026-07-18",
+          "found": "176/184 ok, 8 contestable, 0 wrong, 0 missing. Contestable: CC-431.2-1-DEVICE statement paraphrase of para. (b); CC-431.2-2-HARM & DESTRUCTION OFFENCE_CONDUCT omitting actus reus verbs / EN discharges vs FR fait exploser ou detoner; CC-431.2-2-DESTRUCTION statement framing; CC-431.2-3-ARMED-CONFLICT & OFFICIAL-DUTIES dual-signal For greater certainty override edge; CC-432-3-DISPOSAL imperative phrasing; CC-432-4 prose targetEncoded=false. 8 gap calls logged.",
+          "artifact": "verifications/cc-part-xi-protected-premises-recording/google-gemini-2026-12-21.json",
+          "artifactSha256": "c194ba17d6ef9bc6a457f18946de03297c173228ea58239db81223bc78af7e0e",
+          "notChecked": [
+            "case law",
+            "guidance divergence",
+            "provisions outside the closure",
+            "versions after the pinned date"
+          ],
+          "statementHash": "stmt-efec610f",
+          "claimStatementHash": "stmt-671411fd",
+          "sameFamilyAsDrafter": false
         }
       ],
       "dependsOn": [
