@@ -756,6 +756,9 @@ the rule against both official language texts; preserve disjunction,
 conjunction, and additive operators explicitly rather than inferring an
 operator from labels or prose such as “total of”.
 
+### 108. A cross-referenced amount copied as a local literal
+
+A rule copied a numeric amount from a provision it incorporates by reference, making the amount look stated locally and losing the statutory qualifications attached to the reference. Instance: Income Tax Act s. 125(7), definition of “specified partnership business limit,” element M(a) refers to the business limit in s. 125(2) for a corporation not associated with other Canadian-controlled private corporations in a taxation year; `ITA-125-7-SPBL` instead recorded `$500,000` in its statement and amounts. Check: compare each encoded amount and its wording with the exact provision text; where the text incorporates another provision's amount, retain the cross-reference and link, and do not add the incorporated number as a local amount. The s. 125(2) rule owns the `$500,000` literal.
 
 ### 30. A statutory party omitted from a rule's operative summary
 
@@ -883,7 +886,19 @@ whose enacted text introduces prerequisites with `"where"`, `"if"`,
 XML to verify that every trigger, nexus qualifier, and scope limit
 appears explicitly in `conditions` as well as `statement`.
 
-### 47. Penalty rules naming the sentencing court as actor instead of the person liable
+### 47. Enumerated proxyholders omitted from the actor field
+
+A prohibition names several people whose acts are covered, but the
+`actor` field records only the principal officeholder, making the
+other regulated actors invisible to actor-based lookup. Instance:
+Bankruptcy and Insolvency Act `s. 113(2)` (`BIA-113-2`, Finding
+#467): the text covers the trustee, the trustee's partner, clerk or
+legal counsel, and the clerk of that legal counsel; the original
+actor recorded only `"the trustee"`. Check: compare the actor field
+against every person named in the operative statutory clause in both
+official language versions.
+
+### 48. Penalty rules naming the sentencing court as actor instead of the person liable
 
 A penalty rule records the court that imposes the sentence as its `actor`,
 although the statute places the liability on the offender. Instance:
@@ -2010,7 +2025,23 @@ statutory reference controls, and eligibility paragraphs should not
 replace an explicit subsection target. No complete mechanical form;
 the second reading checks the target level against the full text.
 
-### 108. Partial refund causation encoded as all-or-nothing
+### 108. A statutory excess calculation paraphrased as an unclaimed remainder
+
+A rule describes an amount as the unclaimed portion of an earlier paragraph
+when the statute instead defines it as the amount, if any, by which one
+specified claimed amount exceeds a separate baseline calculated under a
+formula. Instance: Income Tax Act s. 111(1.1)(b)(iii), `ITA-111-1-1`
+(`ita-losses`, Finding #1247, fixed in PR #1248). The former statement called
+the individual limit the "unclaimed portion of paragraph (a)," omitting the
+net capital losses claimed under paragraph 111(1)(b), the amounts that would
+need to be claimed under the formula in subparagraph 111(1.1)(a)(ii) to
+produce paragraph (a), and the possible excess of the first over the second.
+Check: for statutory phrases such as "the amount, if any, by which [A]
+exceeds [B]," verify both operands and the comparison against the official
+English and French texts; do not reduce the expression to a remainder of a
+related paragraph unless the source defines it that way.
+
+### 109. Partial refund causation encoded as all-or-nothing
 
 A dividend-refund allocation rule omits the statutory “to the extent
 that” (`"dans la mesure où"`) qualifier and treats a dividend that
@@ -2025,7 +2056,7 @@ compare each refund-causation limb in the statement and conditions
 against both official English and French texts for extent qualifiers
 and account-specific allocation.
 
-### 109. A universal condition erases a statutory alternative
+### 110. A universal condition erases a statutory alternative
 
 A condition attached to a statutory paragraph was applied to every
 limb even though the provision separately includes alternatives that
@@ -2038,7 +2069,21 @@ condition's scope with every disjunctive limb of the official
 provision, in both language versions; the second reading checks that
 the condition retains each distinct statutory alternative.
 
-### 110. A counterfactual restatement left circular
+### 109. Continuing threshold collapsed into recurrence shorthand
+
+A provision's ongoing test was shortened to whether a breach
+"remains" or "recurs," dropping a duration that still governs
+whether an uncured default is permitted. Instance: Bankruptcy
+and Insolvency Act s. 69.2(4)(b), where "only while none
+remains so" / "only while none recurs" omitted the requirement
+that another default remain uncured for more than six months;
+the ongoing interest-arrears test also applies to any arrears,
+not only arrears older than six months. Check: second reading
+compares each continuing condition separately with the official
+English and French text, preserving both the threshold and any
+different tests for distinct kinds of defaults.
+
+### 111. A counterfactual restatement left circular
 
 A rule said another definition applies "as" a subsection
 restates it, without stating the operative changes made by that
@@ -2053,30 +2098,3 @@ Check: when a provision substitutes or restates statutory text,
 compare each substituted paragraph with the official source and
 state the operative changes; a pointer to the restatement alone
 does not encode those changes.
-### 108. Partial refund causation encoded as all-or-nothing
-
-A dividend-refund allocation rule omits the statutory “to the extent
-that” (`"dans la mesure où"`) qualifier and treats a dividend that
-partly caused a refund from a specified tax account as if it caused
-the whole refund. Instance: Income Tax Act s. 129(4)(a)(ii) and (iii)
-(`DIV-129-4-ERDTOH`, Finding #693, PR #695), where both limbs omitted
-the extent qualifier from `statement`, and (a)(iii) also replaced
-receipt in a taxation year that began after 2018 with a post-2018
-dividend shorthand. This entry covers loss of proportional allocation across
-the statement and conditions. Check: no complete mechanical form;
-compare each refund-causation limb in the statement and conditions
-against both official English and French texts for extent qualifiers
-and account-specific allocation.
-
-### 108. A universal condition erases a statutory alternative
-
-A condition attached to a statutory paragraph was applied to every
-limb even though the provision separately includes alternatives that
-do not satisfy it. Instance: Income Tax Act s. 37(1)(a) was described
-as requiring every current SR&ED expenditure to relate to a business
-of the taxpayer, despite subparagraphs (a)(ii)(A)–(C) and (a)(iii),
-including corporate basic or applied research with technological
-potential for unrelated business types. Check: compare each
-condition's scope with every disjunctive limb of the official
-provision, in both language versions; the second reading checks that
-the condition retains each distinct statutory alternative.
