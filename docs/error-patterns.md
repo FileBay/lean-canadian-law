@@ -2025,7 +2025,23 @@ statutory reference controls, and eligibility paragraphs should not
 replace an explicit subsection target. No complete mechanical form;
 the second reading checks the target level against the full text.
 
-### 108. Partial refund causation encoded as all-or-nothing
+### 108. A statutory excess calculation paraphrased as an unclaimed remainder
+
+A rule describes an amount as the unclaimed portion of an earlier paragraph
+when the statute instead defines it as the amount, if any, by which one
+specified claimed amount exceeds a separate baseline calculated under a
+formula. Instance: Income Tax Act s. 111(1.1)(b)(iii), `ITA-111-1-1`
+(`ita-losses`, Finding #1247, fixed in PR #1248). The former statement called
+the individual limit the "unclaimed portion of paragraph (a)," omitting the
+net capital losses claimed under paragraph 111(1)(b), the amounts that would
+need to be claimed under the formula in subparagraph 111(1.1)(a)(ii) to
+produce paragraph (a), and the possible excess of the first over the second.
+Check: for statutory phrases such as "the amount, if any, by which [A]
+exceeds [B]," verify both operands and the comparison against the official
+English and French texts; do not reduce the expression to a remainder of a
+related paragraph unless the source defines it that way.
+
+### 109. Partial refund causation encoded as all-or-nothing
 
 A dividend-refund allocation rule omits the statutory “to the extent
 that” (`"dans la mesure où"`) qualifier and treats a dividend that
@@ -2040,7 +2056,7 @@ compare each refund-causation limb in the statement and conditions
 against both official English and French texts for extent qualifiers
 and account-specific allocation.
 
-### 108. A universal condition erases a statutory alternative
+### 110. A universal condition erases a statutory alternative
 
 A condition attached to a statutory paragraph was applied to every
 limb even though the provision separately includes alternatives that
