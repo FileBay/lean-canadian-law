@@ -2068,7 +2068,29 @@ potential for unrelated business types. Check: compare each
 condition's scope with every disjunctive limb of the official
 provision, in both language versions; the second reading checks that
 the condition retains each distinct statutory alternative.
+### 110. A bar encoded as an exemption
 
+A provision that bars an act unless a condition is met—while
+displacing a general duty—is encoded with `kind` `exemption` instead
+of `prohibition`. Unlike a true exemption (`"shall not be required"`
+/ `"n’est pas requise"`, or `"need not"` / `"il n’est pas nécessaire"`),
+which merely lifts a duty and leaves the actor free to act, a bar
+flips the default to non-performance until a releasing condition is
+satisfied; the displacement belongs on the `exception` override edge,
+leaving `kind` to carry the provision's own operative norm. Instance:
+Bankruptcy and Insolvency Act s. 155(c) (`BIA-155-c` in
+`bia-claims-priorities`, Finding #257, fixed in PR #265), where
+`"a notice of the bankruptcy shall not be published in a local
+newspaper unless..."` / `"avis de la faillite ne peut être publié
+dans un journal local à moins que..."` was encoded as `exemption`
+alongside `BIA-155-b` (`"shall not be required"`) because it displaces
+the s. 102(4) publication duty (`BIA-102-4`). Check: no complete
+mechanical form; trigger and override accounting pass because the
+`exception` edge is already present. A candidate screen is any
+`exemption` rule whose quote contains `"shall not"` without `"be
+required"`, or whose French text reads `"ne peut"`, sent to second
+reading to check `kind` against both English and French operative
+verbs before its override edges.
 ### 109. Continuing threshold collapsed into recurrence shorthand
 
 A provision's ongoing test was shortened to whether a breach
@@ -2115,7 +2137,27 @@ a `subjectTo` (or `exception` when disapplying) edge and that
 encoded targets are wired in `COMBOS`, rather than relying on
 `T1` trigger coverage.
 
-### 111. Actor scope narrowed or misattributed across statutory limbs
+### 111. A mandatory official act carried as `power` instead of `duty`
+
+A provision that commands a statutory official (such as the Minister)
+to act when a trigger occurs — using imperative `shall` and `must` in
+English and present-indicative obligation (`attribue`, `doit`) in French
+under *Interpretation Act* s. 11 — is encoded as kind `power` (authorised
+to act on the world) rather than kind `duty` (must do something). Even
+where the official chooses how to carry out the mandate, an obligation
+over whether to act and the required total is a `duty`. Instance: Income
+Tax Act s. 125(4) (`ITA-125-4` in `ita-corp-basics`, Finding #252,
+PR #260), where the Minister shall allocate an amount and the total
+amount allocated must equal the specified amount, in English and French.
+Check: no complete mechanical form in Layer 0–1 (substring and accounting
+checks do not classify deontic `kind`). Second-reading checks compare
+`kind` against the operative verb in both official languages
+(`shall`/`must` and French present indicative vs. `may`/`peut`) before
+accepting `power` on an official actor; scanning `power` rules whose
+quotes pair an official actor with `shall` or `must` surfaces candidate
+rows for bilingual verification.
+
+### 112. Actor scope narrowed or misattributed across statutory limbs
 
 An actor field omitted an expressly named class and assigned a separate
 entity's personnel to the principal subject. Instance: Bankruptcy and
