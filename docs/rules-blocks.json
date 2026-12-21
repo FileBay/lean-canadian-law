@@ -5672,6 +5672,24 @@
           ],
           "statementHash": "stmt-2549595d",
           "clearsJudgementQueue": false
+        },
+        {
+          "layer": "second-reading",
+          "who": "Independent lawyer agent (second-reading), Google Gemini (Gemini Helium Medium), bilingual source-first",
+          "date": "2026-12-21",
+          "sourceVersion": "Justice Canada laws-lois-xml commit 855cdfc65207a6906c414e09a77d7f93267c5356; Criminal Code C-46 English and French; point-in-time 2026-07-18, XML current-date 2026-07-21; EN SHA-256 acfbc183b0281f0e2817193a002a4a1893bb15abf8ebef5e761d3657b794e518; FR SHA-256 b55a7f16c667b5fbe3c6ba37d79570391e8e50f2bdde1f5c5dcf66c91831a679",
+          "scope": "37 rules x 8 fields (296 fields) across Criminal Code Part XIX.1 ss. 573, 573.1, and 573.2, bilingual EN/FR.",
+          "found": "290 ok, 0 wrong, 0 missing, 6 contestable (statement x1 on CC-573.1-1 s. 573.1(1)(d) unnoted FR divergence; defLinks x4 on CC-2-COURT-OF-APPEAL territorial scope mismatch in CC-573.1-1, CC-573.1-7, CC-573.2-1, CC-573.2-2; defLinks x1 on CC-573-1 omitted s. 2 court of criminal jurisdiction gap).",
+          "artifact": "verifications/cc-nunavut-court-of-justice/google-gemini-helium-medium-2026-12-21.json",
+          "clearsJudgementQueue": false,
+          "artifactSha256": "cf61912da1b478ffdb1daf03a51ea366a7ae317c9356add1422de21848bdd3d4",
+          "notChecked": [
+            "case law",
+            "guidance divergence",
+            "provisions outside the closure",
+            "versions after the pinned date"
+          ],
+          "statementHash": "stmt-2549595d"
         }
       ],
       "notes": "37 rules cover Part XIX.1 ss. 573, 573.1 and 573.2: 20 application gates, 10 powers, three permissions, one prohibition, one definition, one duty and one saving. Five override edges, three resolved inside the block. Fourteen definition links reuse seven definitions. The 75 prose conditions remain Design Plan v2 debt. Five original and eight corrective golden cases, six corrective Lean assertions, and five edge combinations. No formulas. English accounting raises four mechanical flags for the two absence-of-evidence passages, each encountered at the parent and its specific subparagraph. The author response records each adjudication. The original #1651 contribution by chorlacher landed through #1661. Correction #1668 addresses both recorded Steward reviews. The bilingual corrective source record and scope of the textual reservations are in verifications/cc-nunavut-court-of-justice/corrective-source.md. The 1999 commencement and the 2003 XML baseline are recorded separately. Statement hash: stmt-2549595d.",
