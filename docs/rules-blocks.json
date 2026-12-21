@@ -8461,6 +8461,7 @@
           "scope": "16 of 16 rules, 128 of 128 fields (kind, actor, statement, conditions, amounts, formula, overrides, defLinks), English and French bilingual pass (R. v. Daoust), plus definition closure and transitional applicability",
           "found": "98 ok, 19 wrong (kind x1, actor x1, statement x12, conditions x4, defLinks x1), 6 missing (conditions x1, overrides x1, defLinks x4), 5 contestable (actor x1, statement x2, conditions x2); 0 of 16 rules all-ok; 30 field-level disagreements with prior same-family runs; 6 definition-closure/transitional-applicability defects (missing s. 2 counsel, stray Part XXIII.1 entry, misattributed offence/police officer, false-positive s. 2 justice, omitted 2026 c. 19 ss. 96 & 111); 4 rule-level gap calls; 9 escalations across 7 rules.",
           "artifact": "verifications/cc-alternative-measures-a/google-gemini-4-hydrogen-2026-12-20.md and .json",
+          "clearsJudgementQueue": true,
           "notChecked": [
             "French version: covered; every scoped provision was read in full in English and French.",
             "case law",
