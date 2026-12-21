@@ -84,7 +84,7 @@
   "freshness_inputs": {
     "source_sha256": "46347b74227c527f4e54ef0ae9da0d3da58e6b7ff15e0433b236cab3c8ee8f00",
     "interpretation_sha256": "e6b3cccb566c14a44195f00ff160d68c33cba229bcdee16a2af3888ad407eee1",
-    "declaration_fingerprint": "b6cd069917ef573b3669977d7e1081eefab002070dc59370413b41e00f0d6acf",
+    "declaration_fingerprint": "1ede75a670efe5e0e9076e8214758d5c138f075151d31450f90d804c887579fa",
     "toolchain": "leanprover/lean4:v4.23.0",
     "binding_sha256": "a4bedad5400ea8c0eba9524b7ec5162d7550c212fdbc1fd19d2e8212d4ac4b5a"
   },
@@ -148,5 +148,5 @@
     "dependencies": [],
     "expected_scope": "Criminal Code 672.1(1) (CC-672.1-MEDICAL-PRACTITIONER). Declared findings for definition before overrides. Test: provincialEntitlement&medicalPractice."
   },
-  "envelope_id": "2d934e3100971c8e04fb1f5b5554d50b5a4e01102f185688d9f7221173da185f"
+  "envelope_id": "af4afbb87a682c088aa5e1c1ba752987ef66e52ce6b49f3a6011bb5ce7e468ce"
 }
