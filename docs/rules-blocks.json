@@ -2362,6 +2362,22 @@
             "provisions outside the closure",
             "versions after the pinned date"
           ]
+        },
+        {
+          "layer": "second-reading",
+          "who": "independent lawyer agent; Google Gemini, Gemini Helium (Medium)",
+          "date": "2026-12-21",
+          "sourceVersion": "Justice Canada Criminal Code (C-46), consolidation 2026-07-22; LIMS pit-date 2026-07-18, current-date 2026-07-21; EN SHA-256 acfbc183b0281f0e2817193a002a4a1893bb15abf8ebef5e761d3657b794e518; FR SHA-256 b55a7f16c667b5fbe3c6ba37d79570391e8e50f2bdde1f5c5dcf66c91831a679",
+          "scope": "40 rules; all eight fields per rule (320 fields); blind to prior runs' raw verdicts; filed as second-reading because docs/rules-blocks.json on main does not record the drafter's model family.",
+          "found": "320 fields: 311 ok, 6 contestable (statement 5, overrides 1), 2 wrong (defLinks 2 surplus CC-2-PO on CC-270.02 and CC-270.02-P), 1 missing (conditions 1 on CC-270.03). 7 gap calls and 2 bilingual escalations (s. 269.1(4) and s. 270.03). 4 accounting.py flags confirmed as documented s. 270.1(2) false positives. No rule changes.",
+          "artifact": "verifications/cc-assaults/google-gemini-helium-medium-2026-12-21.json",
+          "notChecked": [
+            "French version",
+            "case law",
+            "guidance divergence",
+            "provisions outside the closure",
+            "versions after the pinned date"
+          ]
         }
       ],
       "dependsOn": [
