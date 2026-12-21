@@ -395,10 +395,10 @@ example : CommissionEstablishmentCond.eval
 example : CommissionEstablishmentCond.eval
     { roster with chiefQualifications := some {}, otherQualifications := [qualified] }
     .qualifiedRoster = false := by decide
-example : ({ roster with otherQualifications := [{}] } : CommissionEstablishmentCase)
-    .outsideClassMinimumMet = true := by decide
-example : ({ roster with otherQualifications := [qualified, {}] } : CommissionEstablishmentCase)
-    .outsideClassMinimumMet = false := by decide
+example : CommissionEstablishmentCase.outsideClassMinimumMet
+    { roster with otherQualifications := [{}] } = true := by decide
+example : CommissionEstablishmentCase.outsideClassMinimumMet
+    { roster with otherQualifications := [qualified, {}] } = false := by decide
 example : CommissionEstablishmentCond.eval {} .applicant = false := by decide
 example : CommissionEstablishmentCond.eval
     { miscarriageReviewApplicationMadeToCommission := true } .applicant = true := by decide
