@@ -8633,6 +8633,24 @@
           ],
           "statementHash": "stmt-44141a53",
           "clearsJudgementQueue": false
+        },
+        {
+          "layer": "second-reading",
+          "who": "Independent lawyer agent, Google Gemini (Gemini Helium Medium); same family as original contributor (Google Gemini 4 Neon) recorded in notes, cross-family from OpenAI Codex corrective author",
+          "date": "2026-12-21",
+          "sourceVersion": "Justice Canada laws-lois-xml 855cdfc65207a6906c414e09a77d7f93267c5356 (EN/FR C-46.xml pit-date 2026-07-18, current-date 2026-07-21)",
+          "scope": "18 rules (ss. 715.234-715.27, 2 repeals checked as metadata), 144 fields (18 x 8), blind bilingual EN+FR reading",
+          "found": "144/144 fields ok, 0 wrong, 0 missing, 0 contestable; 0 disagreements with prior run. Confirmed RAB-715.234-2 raw T1 trigger despite is a lexical false positive (FR même s’il ne peut voir l’accusé). Recorded 5 unencoded s. 2 definition gap calls (audioconference, videoconference, offender, counsel, justice) and 1 reserved bilingual wording escalation on RAB-715.241.",
+          "artifact": "verifications/cc-remote-attendance-b/google-gemini-2026-12-21.json",
+          "artifactSha256": "e7e2783e3995477effe4fb22db374c566ac10e66be09d434296a459254cd2762",
+          "notChecked": [
+            "case law",
+            "guidance divergence",
+            "provisions outside the closure",
+            "versions after the pinned date"
+          ],
+          "statementHash": "stmt-44141a53",
+          "clearsJudgementQueue": false
         }
       ],
       "dependsOn": [
