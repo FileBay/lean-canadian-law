@@ -10838,6 +10838,159 @@ def GeneralPeaceBondCase.recognizanceMaximumMonths (c : GeneralPeaceBondCase) : 
 def GeneralPeaceBondCase.committalMaximumMonths (c : GeneralPeaceBondCase) : Option Nat :=
   if GeneralPeaceBondCond.eval c c.provisionRoute .committal then some 12 else none
 
+inductive PersonalInjuryBondRoute where
+  | offenceAgainstMinor | seriousPersonalInjury
+  deriving DecidableEq, BEq, Repr, Inhabited
+
+inductive PersonalInjuryBondApplicant where
+  | informant | defendant | attorneyGeneral
+  deriving DecidableEq, BEq, Repr, Inhabited
+
+/-- Established facts from one proceeding and recognizance. The applicable
+statutory version, qualifying offences and youth jurisdiction are external. -/
+structure PersonalInjuryBondCase where
+  route : PersonalInjuryBondRoute
+  reasonableFearOfListedOffenceAgainstMinor : Bool := false
+  reasonableFearOfSection752Offence : Bool := false
+  attorneyGeneralConsentsToInformation : Bool := false
+  informationReceived : Bool := false
+  partiesAppearedAtHearing : Bool := false
+  judgeSatisfiedOfReasonableGrounds : Bool := false
+  priorSexualOffenceAgainstMinorFound : Bool := false
+  priorSection752OffenceFound : Bool := false
+  recognizanceOrdered : Bool := false
+  failedOrRefusedToEnter : Bool := false
+  adultCodeDispositionApplies : Bool := false
+  settingConditions : Bool := false
+  proposedConditionReasonable : Bool := false
+  desirableForGoodConduct : Bool := false
+  attorneyGeneralRequestsMonitoring : Bool := false
+  possessionProhibitionDesirableForSafety : Bool := false
+  possessionProhibitionDisposition : Option Bool := none
+  reportingDesirable : Bool := false
+  recognizanceMade : Bool := false
+  variationApplicant : Option PersonalInjuryBondApplicant := none
+  deriving Repr
+
+inductive PersonalInjuryBondCond where
+  | layInformation | causeAppearance | recognizance | extendedRecognizance
+  | committal | varyCondition | proceduralRoute | form23Warrant
+  | optionalCondition | electronicMonitoring | considerPossessionProhibition
+  | addPossessionProhibition | specifySurrender | considerReporting | addReporting
+  | recordReasonsForOmission
+  deriving DecidableEq, BEq, Repr, Inhabited
+
+def PersonalInjuryBondCase.recognizanceGate (c : PersonalInjuryBondCase) : Bool :=
+  c.partiesAppearedAtHearing && c.judgeSatisfiedOfReasonableGrounds
+
+def PersonalInjuryBondCase.optionalConditionGate (c : PersonalInjuryBondCase) : Bool :=
+  c.settingConditions && c.proposedConditionReasonable && c.desirableForGoodConduct
+
+def PersonalInjuryBondCond.eval
+    (c : PersonalInjuryBondCase) (route : PersonalInjuryBondRoute) (cond : PersonalInjuryBondCond) : Bool :=
+  c.route == route &&
+    match cond with
+    | .layInformation =>
+      match route with
+      | .offenceAgainstMinor => c.reasonableFearOfListedOffenceAgainstMinor
+      | .seriousPersonalInjury =>
+        c.reasonableFearOfSection752Offence && c.attorneyGeneralConsentsToInformation
+    | .causeAppearance => c.informationReceived
+    | .recognizance => c.recognizanceGate
+    | .extendedRecognizance => c.recognizanceGate &&
+      match route with
+      | .offenceAgainstMinor => c.priorSexualOffenceAgainstMinorFound
+      | .seriousPersonalInjury => c.priorSection752OffenceFound
+    | .committal | .form23Warrant =>
+      c.recognizanceOrdered && c.failedOrRefusedToEnter && c.adultCodeDispositionApplies
+    | .varyCondition =>
+      match c.variationApplicant with
+      | some .informant | some .defendant => true
+      | some .attorneyGeneral => route == .seriousPersonalInjury
+      | none => false
+    | .proceduralRoute => true
+    | .optionalCondition => c.optionalConditionGate
+    | .electronicMonitoring => c.optionalConditionGate && c.attorneyGeneralRequestsMonitoring
+    | .considerPossessionProhibition | .considerReporting => c.settingConditions
+    | .addPossessionProhibition => c.settingConditions && c.possessionProhibitionDesirableForSafety
+    | .specifySurrender => c.possessionProhibitionDisposition == some true
+    | .addReporting => c.settingConditions && c.reportingDesirable
+    | .recordReasonsForOmission =>
+      route == .seriousPersonalInjury && c.recognizanceMade &&
+        c.possessionProhibitionDisposition == some false
+
+def PersonalInjuryBondCase.recognizanceMaximumMonths (c : PersonalInjuryBondCase) : Option Nat :=
+  if PersonalInjuryBondCond.eval c c.route .extendedRecognizance then some 24
+  else if c.recognizanceGate then some 12
+  else none
+
+def PersonalInjuryBondCase.committalMaximumMonths (c : PersonalInjuryBondCase) : Option Nat :=
+  if PersonalInjuryBondCond.eval c c.route .committal then some 12 else none
+
+inductive MiscarriageReviewFinding where
+  | federalConviction | dangerousOffender | longTermOffender
+  deriving DecidableEq, BEq, Repr, Inhabited
+
+inductive MiscarriageReviewDelegate where
+  | barMemberInGoodStanding | retiredJudge | equivalentInMinistersOpinion
+  deriving DecidableEq, BEq, Repr, Inhabited
+
+/-- The deadline day is computed externally by applying the six-calendar-month
+period to the end of the financial year. Days use the same ordered calendar. -/
+structure MiscarriageReviewReportDates where
+  financialYearEndDay : Nat
+  deadlineDay : Nat
+  submissionDay : Nat
+  deriving Repr
+
+structure MiscarriageReviewCase where
+  qualifyingFinding : Option MiscarriageReviewFinding := none
+  reviewAndAppealRightsExhausted : Bool := false
+  partXXI1ApplicationMade : Bool := false
+  partXXI1ApplicationReceived : Bool := false
+  investigatingPartXXI1Application : Bool := false
+  delegationWritten : Bool := false
+  delegationLimitedToInvestigationPowers : Bool := false
+  qualifiedDelegate : Option MiscarriageReviewDelegate := none
+  dealingWithPartXXI1Application : Bool := false
+  ministerWantsAppealCourtAssistance : Bool := false
+  questionReferredForOpinion : Bool := false
+  reasonableBasisMiscarriageLikely : Bool := false
+  makingDecisionUnder6963_3 : Bool := false
+  decisionMadeUnder6963_3 : Bool := false
+  annualReportDates : Option MiscarriageReviewReportDates := none
+  deriving Repr, Inhabited
+
+inductive MiscarriageReviewCond where
+  | apply | prescribedApplication | review | investigate | delegate
+  | referQuestion | furnishOpinion | directTrialOrHearing | appealReferral
+  | dismiss | finalDecision | considerFactors | annualReportTimely
+  deriving DecidableEq, BEq, Repr, Inhabited
+
+def MiscarriageReviewCase.remedyGate (c : MiscarriageReviewCase) : Bool :=
+  c.dealingWithPartXXI1Application && c.reasonableBasisMiscarriageLikely
+
+def MiscarriageReviewCond.eval (c : MiscarriageReviewCase) : MiscarriageReviewCond → Bool
+  | .apply => c.qualifyingFinding.isSome && c.reviewAndAppealRightsExhausted
+  | .prescribedApplication => c.partXXI1ApplicationMade
+  | .review => c.partXXI1ApplicationReceived
+  | .investigate => c.investigatingPartXXI1Application
+  | .delegate => c.delegationWritten && c.delegationLimitedToInvestigationPowers &&
+      c.qualifiedDelegate.isSome
+  | .referQuestion => c.dealingWithPartXXI1Application && c.ministerWantsAppealCourtAssistance
+  | .furnishOpinion => c.questionReferredForOpinion
+  | .directTrialOrHearing | .appealReferral => c.remedyGate
+  | .dismiss => c.dealingWithPartXXI1Application
+  | .finalDecision => c.decisionMadeUnder6963_3
+  | .considerFactors => c.makingDecisionUnder6963_3
+  | .annualReportTimely => c.annualReportDates.isSome &&
+      c.annualReportDates.any (fun dates =>
+        dates.financialYearEndDay < dates.submissionDay && dates.submissionDay ≤ dates.deadlineDay)
+
+def MiscarriageReviewCase.newPartXXIVHearingAvailable (c : MiscarriageReviewCase) : Bool :=
+  c.remedyGate &&
+    (c.qualifyingFinding == some .dangerousOffender || c.qualifyingFinding == some .longTermOffender)
+
 structure Rule where
   id : String
   provision : String
@@ -10920,6 +11073,8 @@ structure Rule where
   forcedMarriageBondCond : Option ForcedMarriageBondCond := none
   intimatePartnerBondCond : Option IntimatePartnerBondCond := none
   generalPeaceBondCond : Option (GeneralPeaceBondSection × GeneralPeaceBondCond) := none
+  personalInjuryBondCond : Option (PersonalInjuryBondRoute × PersonalInjuryBondCond) := none
+  miscarriageReviewCond : Option MiscarriageReviewCond := none
   commissionEvidenceCond : Option CommissionEvidenceCond := none
   ccBhtCond : Option CcBhtCond := none
   /-- Alternative sets of jointly required facts for Division IV applicability. -/
