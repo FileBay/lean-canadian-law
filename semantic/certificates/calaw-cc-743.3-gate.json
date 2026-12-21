@@ -84,7 +84,7 @@
   "freshness_inputs": {
     "source_sha256": "b8a22f88ee76904165663fe6b5edfc498bf2d7d15e7bbdefc153dc59beaefdd3",
     "interpretation_sha256": "e5629c10b6b11b77422be94b02dd2434a2ffa7eb787b239ae8994ca30ca4c02b",
-    "declaration_fingerprint": "b6cd069917ef573b3669977d7e1081eefab002070dc59370413b41e00f0d6acf",
+    "declaration_fingerprint": "1ede75a670efe5e0e9076e8214758d5c138f075151d31450f90d804c887579fa",
     "toolchain": "leanprover/lean4:v4.23.0",
     "binding_sha256": "b48908b418cc98b71a7da9fa61df5701dd734699bd98388e79bdaf9674fb2ad0"
   },
@@ -151,5 +151,5 @@
     "dependencies": [],
     "expected_scope": "Criminal Code 743.3 (CC-743.3). Declared findings for duty before overrides. Test: sentenceOfImprisonment&institutionOfSentence&applicableEnactmentsAndRules."
   },
-  "envelope_id": "437c2a26008fff2ab43ce22469bf40997c3edfe2dd4b06b7ed0ad35f0a4bfa5c"
+  "envelope_id": "cae839a2725fa5d23f83a9a2828712867f3f6263d5d613506c01a0f7450f727f"
 }
