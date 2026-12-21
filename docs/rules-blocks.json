@@ -9695,6 +9695,7 @@
           "scope": "All 34 rules (272 fields) in ss. 812–820 judged blind to prior runs' raw verdicts against official EN/FR XML, docs/rule-shape.md, and docs/error-patterns.md.",
           "found": "245 ok, 11 missing, 7 wrong, 9 contestable across 272 fields. Core kind/actor/statement/amounts/formula fields are clean on all 34 rules. Defects: defLinks missing x10 (Pattern 18: CC-812-2, CC-813-b-ORDER/SENTENCE/VERDICT, CC-816-1, CC-817-1, CC-817-2, CC-817-3, CC-819-2, CC-820-2), defLinks wrong/surplus x7 (Pattern 20: CC-813-a-*, CC-813, CC-814-2, CC-814-3, CC-815-1), overrides contestable x8 (7 s. 813 rules lack exception edge for 'Except where otherwise provided by law'; CC-820-1 edge target '813' resolves to CC-813 federal AG clause), conditions missing x1 (CC-813 omits shared chapeau, Pattern 31), conditions contestable x1 (CC-812-2 EN-only 'verdict'). One bilingual escalation on s. 812(2).",
           "artifact": "verifications/cc-summary-appeal-initiation-release/google-gemini-helium-medium-2026-12-21.json; verifications/cc-summary-appeal-initiation-release/google-gemini-helium-medium-2026-12-21.md",
+          "clearsJudgementQueue": true,
           "notChecked": [
             "French version",
             "case law",
