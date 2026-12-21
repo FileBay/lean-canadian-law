@@ -2132,6 +2132,30 @@ accessory-amount clause, relational qualifier, conjunctive
 external-Act predicate, and shared gap-note reference in both
 `statement` and `conditions`.
 ### 126. An application gate missing subjectTo edges to its gated provisions
+### 127. False indeterminacy asserted when the other official language resolves syntactic scope
+
+A rule's `statement` or `conditions` asserts that the statutory text
+does not settle a syntactic scope or modifier-attachment ambiguity
+visible in one official language, overlooking that the equally
+authoritative text in the other official language resolves the ambiguity
+unambiguously under Canada's bilingual shared-meaning rule (*R. v.
+Daoust*). Instance: Bankruptcy and Insolvency Act `s. 68(11)`
+(`BIA-68-11` in `bia-surplus-income`, Finding #378, PR #388), where
+English `s. 68(11)` places "where the person is related to the
+bankrupt" after `(a) ... for a person employing the bankrupt, or (b)
+... for a person`, leaving attachment to paragraph `(a)` syntactically
+ambiguous in English alone, and the initial encoding asserted in both
+`statement` and `conditions[1]` that "the text does not settle"
+whether the condition governs the employment branch (attributing
+both-branch coverage only to the non-enacted marginal note), whereas
+the enacted French text explicitly covers both with the plural "à un
+employeur ou à titre de paiement ou de commission pour services rendus à
+un tiers si ces personnes sont liées au failli". Check: no mechanical
+form. Step 7 of `docs/lawyer-agent.md` (*R. v. Daoust* bilingual pass)
+requires checking the other enacted language version whenever syntactic
+scope, antecedent attachment, or branch coverage appears ambiguous in
+one language before recording an indeterminacy note.
+### 128. An application gate missing subjectTo edges to its gated provisions
 
 An `applicationGate` rule carries a `deeming` edge (or no edges)
 for the clause extending another rule, while omitting `subjectTo`
@@ -2162,3 +2186,55 @@ verify that every provision applied or gated by the clause carries
 a `subjectTo` (or `exception` when disapplying) edge and that
 encoded targets are wired in `COMBOS`, rather than relying on
 `T1` trigger coverage.
+
+### 111. A mandatory official act carried as `power` instead of `duty`
+
+A provision that commands a statutory official (such as the Minister)
+to act when a trigger occurs — using imperative `shall` and `must` in
+English and present-indicative obligation (`attribue`, `doit`) in French
+under *Interpretation Act* s. 11 — is encoded as kind `power` (authorised
+to act on the world) rather than kind `duty` (must do something). Even
+where the official chooses how to carry out the mandate, an obligation
+over whether to act and the required total is a `duty`. Instance: Income
+Tax Act s. 125(4) (`ITA-125-4` in `ita-corp-basics`, Finding #252,
+PR #260), where the Minister shall allocate an amount and the total
+amount allocated must equal the specified amount, in English and French.
+Check: no complete mechanical form in Layer 0–1 (substring and accounting
+checks do not classify deontic `kind`). Second-reading checks compare
+`kind` against the operative verb in both official languages
+(`shall`/`must` and French present indicative vs. `may`/`peut`) before
+accepting `power` on an official actor; scanning `power` rules whose
+quotes pair an official actor with `shall` or `must` surfaces candidate
+rows for bilingual verification.
+
+### 114. Actor scope narrowed or misattributed across statutory limbs
+
+An actor field omitted an expressly named class and assigned a separate
+entity's personnel to the principal subject. Instance: Bankruptcy and
+Insolvency Act s. 113(3)(a)–(c) (`BIA-113-3`, Finding #514): the original
+record ("relatives, officers, directors and employees of the bankrupt")
+omitted the bankrupt's spouse or common-law partner in paragraph (a), the
+corporate-bankrupt qualifier in paragraph (b), and wholly owned subsidiary
+corporations in paragraph (c), while misattributing subsidiary personnel
+to the bankrupt. Check: compare every coordinated actor limb and
+relationship phrase in the rule with both official texts; preserve
+separately named entities, corporate qualifiers, and their personnel as
+distinct classes.
+
+### 115. Associated-corporation conjunctive limbs omitted from a computational definition's conditions
+
+Pattern 42 covers the general case of conditional definition or deeming
+rules with empty `conditions`; this narrower pattern records loss of
+separate conjunctive limbs in an associated-corporation computational
+definition. A rule encoded with `kind = "definition"` can leave the
+distinct paragraph requirements unstructured while paraphrasing them
+only in `statement`. Instance: Income Tax Act s. 125(10) (`ITA-125-10` in
+`ita-corp-basics`, Finding #588), whose empty `conditions` omitted
+both the active-business service or property income requirement in
+paragraph (a) and the associated-corporation non-deductibility
+alternatives in paragraphs (b)(i)–(ii). Check: no complete mechanical
+check exists. `tools/accounting.py` scans triggers, definition links,
+and numbers, and does not check condition completeness; a manual bilingual
+second reading must compare each conjunctive or disjunctive statutory
+limb in a computational `definition` rule against its structured
+`conditions` field, including exclusions and carve-outs.
