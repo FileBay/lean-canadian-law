@@ -84,7 +84,7 @@
   "freshness_inputs": {
     "source_sha256": "34a11245ceb6811dab049fdb47378c5a9652b6b591f34957869ac35965703bf4",
     "interpretation_sha256": "14d667da749f734864485e08461d2395e2bb5a08f5301fed8091781773a1d0e0",
-    "declaration_fingerprint": "de84d57590c9126de2daf8c3d7b7f8d9d6ebb7eb201e2060068d5a5094accc0a",
+    "declaration_fingerprint": "84d140b93a71f60cdfaf5dd6aaae3c7246f3a4bc11781f8561eb0c6366564174",
     "toolchain": "leanprover/lean4:v4.23.0",
     "binding_sha256": "778b18013fa8ef3d4cadce34f1530ebbbb0be400347cb8ce13664424d310dbd0"
   },
@@ -150,5 +150,5 @@
     "dependencies": [],
     "expected_scope": "Old Age Security Act s. 5(3) (OASP-5-3). Typed condition before overrides. Test: beyondFirstMonth & (federalPenitentiarySentence | (above90Days & provincialAgreementUnderDesdaS41))."
   },
-  "envelope_id": "448a67d99731eca36256e78df603ffb2358f26d2eeb6084a89de0d1fe96ea75b"
+  "envelope_id": "9ff62166d2bf56f27740af07fa6f2cc26914ac23e469c8d3239a1ed3cbbe8483"
 }

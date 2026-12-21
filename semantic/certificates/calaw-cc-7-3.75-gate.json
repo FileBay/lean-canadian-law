@@ -84,7 +84,7 @@
   "freshness_inputs": {
     "source_sha256": "85916e3a4546707ad2e23ecfca56d8e35811ee014e777dac7cb6719687882348",
     "interpretation_sha256": "a7ce39061804d4dc2fdb8f26f4cfecb435947f75c3d8b4c5796a1475fd635c2b",
-    "declaration_fingerprint": "de84d57590c9126de2daf8c3d7b7f8d9d6ebb7eb201e2060068d5a5094accc0a",
+    "declaration_fingerprint": "84d140b93a71f60cdfaf5dd6aaae3c7246f3a4bc11781f8561eb0c6366564174",
     "toolchain": "leanprover/lean4:v4.23.0",
     "binding_sha256": "7669f211370e3f16a5daadb0a6b773a00c801b03761521af974509830f2dc0d1"
   },
@@ -153,5 +153,5 @@
     "dependencies": [],
     "expected_scope": "Criminal Code s. 7(3.75) (CC-7-3.75). Declared-finding interpretation of the definition before overrides. Test: foreignIndictable & terroristActivityParagraphB & (canadianVictim | canadianFacilityAbroad | compelGovernment)."
   },
-  "envelope_id": "f93602b5b87f07732648aa3234d65021b574a5f4b17f6baf71a422a2c4bcf37a"
+  "envelope_id": "dca5b5e0c8ee9a80ffdab85e54fb0d496fdc3e2aa3cca9389ec0589a83fc724c"
 }

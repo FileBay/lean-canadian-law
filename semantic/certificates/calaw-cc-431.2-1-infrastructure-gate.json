@@ -84,7 +84,7 @@
   "freshness_inputs": {
     "source_sha256": "03ac9d7fc7512dd533a27fae0b3ff7ce265209e65eb2dd27525a1d3c93406bd4",
     "interpretation_sha256": "5e360c0a5f1244782c94162748b394a4fc4559bc9ee6a266be6a57ba95c02450",
-    "declaration_fingerprint": "de84d57590c9126de2daf8c3d7b7f8d9d6ebb7eb201e2060068d5a5094accc0a",
+    "declaration_fingerprint": "84d140b93a71f60cdfaf5dd6aaae3c7246f3a4bc11781f8561eb0c6366564174",
     "toolchain": "leanprover/lean4:v4.23.0",
     "binding_sha256": "5f57b1a3e1f2b2736518b1bc04bf21b3a63f2b407ebbf4accf37337d330a8e2f"
   },
@@ -147,5 +147,5 @@
     "dependencies": [],
     "expected_scope": "Criminal Code 431.2(1) (CC-431.2-1-INFRASTRUCTURE). Declared findings for definition before overrides. Test: p1."
   },
-  "envelope_id": "a48fd11f20f04e49a65dd81f357dda514e23e5872510c9ac0a83231327ee85f2"
+  "envelope_id": "5cd9458fd20596dd5187e59637b3686700e67db9d22eafa7b8945dcb09638a3b"
 }

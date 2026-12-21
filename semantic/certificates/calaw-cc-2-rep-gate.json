@@ -84,7 +84,7 @@
   "freshness_inputs": {
     "source_sha256": "7dad85b9a650f53720111c7470b212107034177ad68a26fa78ba07d6f103323a",
     "interpretation_sha256": "4eef2ca5fc2608dc16d0f09a6ef0497dcefffe1366fe730a27a51a11f424af8e",
-    "declaration_fingerprint": "de84d57590c9126de2daf8c3d7b7f8d9d6ebb7eb201e2060068d5a5094accc0a",
+    "declaration_fingerprint": "84d140b93a71f60cdfaf5dd6aaae3c7246f3a4bc11781f8561eb0c6366564174",
     "toolchain": "leanprover/lean4:v4.23.0",
     "binding_sha256": "fcde75c140ab51dadefdbd39d09d36caefdfa36e4289ed68134e8dea5309726c"
   },
@@ -154,5 +154,5 @@
     "dependencies": [],
     "expected_scope": "Criminal Code s. 2 (CC-2-REP). Declared-finding interpretation of the definition before overrides. Test: director | partner | employee | member | agent | contractor."
   },
-  "envelope_id": "da28f4967bd7a0af45e1ddc5f0e3def8fbae09425596b947fce9d59c06c66ccc"
+  "envelope_id": "2ec01f62fdff8ad1641d36cff25326fa939ab96b3835292db23cc9a03b4db180"
 }

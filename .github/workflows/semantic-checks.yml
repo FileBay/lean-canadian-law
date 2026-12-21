@@ -44,6 +44,8 @@ jobs:
   semantic-checks:
     runs-on: ubuntu-latest
     timeout-minutes: 330
+    env:
+      LEAN_NUM_THREADS: "2"
     steps:
       - uses: actions/checkout@v4
       - name: Test verdict policy

@@ -84,7 +84,7 @@
   "freshness_inputs": {
     "source_sha256": "113543c78af39d638e3cd974bb74f382e6a70f488ad52b168ebafd0cb8321ea3",
     "interpretation_sha256": "f8f5235fbaa0f1e486b0fceb0e0848895596a0d443dc37236360e28124c0d5e1",
-    "declaration_fingerprint": "de84d57590c9126de2daf8c3d7b7f8d9d6ebb7eb201e2060068d5a5094accc0a",
+    "declaration_fingerprint": "84d140b93a71f60cdfaf5dd6aaae3c7246f3a4bc11781f8561eb0c6366564174",
     "toolchain": "leanprover/lean4:v4.23.0",
     "binding_sha256": "05f923e92daab762d7de1af0ed89c109e5c2210d61a741783a5935eb8ad3d375"
   },
@@ -150,5 +150,5 @@
     "dependencies": [],
     "expected_scope": "Criminal Code s. 227(5) (CC-227-5-MP). Declared-finding interpretation of the definition before overrides. Test: section227Context & physicianUnder241_1."
   },
-  "envelope_id": "e001c9a2213748d87f2e4e83e8327be1bd403a0229a2afa4121ec01b81d33929"
+  "envelope_id": "c055b914dc3213b34192a91340001938f173c65c73b7caa93975b36f4f9632d6"
 }
