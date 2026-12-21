@@ -6506,6 +6506,24 @@
           "artifactSha256": "2c79f80d217f05b4303f3e37d9c9006b5c11ac427097107fe8a4ce2a6e29e516",
           "statementHash": "stmt-a7d095f6",
           "clearsJudgementQueue": false
+        },
+        {
+          "layer": "second-reading",
+          "who": "Independent lawyer agent, OpenAI Codex GPT-6",
+          "date": "2026-12-21",
+          "sourceVersion": "Justice Canada laws-lois-xml 855cdfc65207a6906c414e09a77d7f93267c5356, paired Criminal Code C-46 at 2026-07-18, XML current-date 2026-07-21",
+          "scope": "All 18 rules from §§660–663, all eight fields, against the paired pinned English and French source; reviewed applicability record and independent second reading.",
+          "found": "No defects found. Mechanical checks: goldens, counts, and full CaLaw build passed; accounting retains the documented repeated-trigger warning on CC-662-1; comparators and boundary suite are not applicable because there are no typed formulas.",
+          "notChecked": [
+            "Case law",
+            "Guidance divergence",
+            "Provisions outside the closure",
+            "Versions after the pinned date"
+          ],
+          "artifact": "verifications/cc-jury-verdicts/openai-codex-gpt-6-2026-12-21.json and verifications/cc-jury-verdicts/openai-codex-gpt-6-2026-12-21.md",
+          "artifactSha256": "415e5b4c0a0f1b49b3cf3a092ffc687783495a7bf625db5068305377496c3d6d",
+          "statementHash": "stmt-a7d095f6",
+          "clearsJudgementQueue": false
         }
       ],
       "dependsOn": [
