@@ -2,7 +2,7 @@
   "schema": "calaw-semantic-coverage/2",
   "snapshot": "855cdfc65207a6906c414e09a77d7f93267c5356",
   "totals": {
-    "encoded": 9528,
+    "encoded": 10518,
     "verified": 2799,
     "bindings": 2801
   },
@@ -14,7 +14,7 @@
   },
   "acts": {
     "Bankruptcy and Insolvency Act (B-3)": {
-      "encoded": 805,
+      "encoded": 806,
       "verified": 0
     },
     "Canada Labour Code (L-2)": {
@@ -30,7 +30,7 @@
       "verified": 0
     },
     "Criminal Code (C-46)": {
-      "encoded": 3222,
+      "encoded": 4211,
       "verified": 2683
     },
     "Employment Insurance Act (E-5.6)": {
@@ -58,7 +58,7 @@
     {
       "act": "Bankruptcy and Insolvency Act (B-3)",
       "block": "bia-claims-priorities",
-      "encoded": 166,
+      "encoded": 167,
       "verified": 0
     },
     {
@@ -237,6 +237,12 @@
     },
     {
       "act": "Criminal Code (C-46)",
+      "block": "cc-contract-intimidation",
+      "encoded": 42,
+      "verified": 0
+    },
+    {
+      "act": "Criminal Code (C-46)",
       "block": "cc-custody-administration",
       "encoded": 32,
       "verified": 32
@@ -246,6 +252,12 @@
       "block": "cc-custody-sentence-calculation",
       "encoded": 26,
       "verified": 26
+    },
+    {
+      "act": "Criminal Code (C-46)",
+      "block": "cc-dangerous-offenders",
+      "encoded": 75,
+      "verified": 0
     },
     {
       "act": "Criminal Code (C-46)",
@@ -297,6 +309,12 @@
     },
     {
       "act": "Criminal Code (C-46)",
+      "block": "cc-fraud-sentencing-orders",
+      "encoded": 23,
+      "verified": 0
+    },
+    {
+      "act": "Criminal Code (C-46)",
       "block": "cc-hate-conversion-therapy",
       "encoded": 61,
       "verified": 61
@@ -306,6 +324,12 @@
       "block": "cc-homicide-causation",
       "encoded": 19,
       "verified": 19
+    },
+    {
+      "act": "Criminal Code (C-46)",
+      "block": "cc-identity-personation",
+      "encoded": 17,
+      "verified": 0
     },
     {
       "act": "Criminal Code (C-46)",
@@ -353,6 +377,24 @@
       "act": "Criminal Code (C-46)",
       "block": "cc-jury-qualifications-empanelling",
       "encoded": 32,
+      "verified": 0
+    },
+    {
+      "act": "Criminal Code (C-46)",
+      "block": "cc-jury-trial-continuity-publication",
+      "encoded": 22,
+      "verified": 0
+    },
+    {
+      "act": "Criminal Code (C-46)",
+      "block": "cc-jury-trial-evidence",
+      "encoded": 40,
+      "verified": 0
+    },
+    {
+      "act": "Criminal Code (C-46)",
+      "block": "cc-jury-trial-participation-procedure",
+      "encoded": 31,
       "verified": 0
     },
     {
@@ -429,6 +471,12 @@
     },
     {
       "act": "Criminal Code (C-46)",
+      "block": "cc-mental-disorder-hearing-procedure",
+      "encoded": 39,
+      "verified": 0
+    },
+    {
+      "act": "Criminal Code (C-46)",
       "block": "cc-mental-disorder-hearing-records",
       "encoded": 22,
       "verified": 22
@@ -483,6 +531,12 @@
     },
     {
       "act": "Criminal Code (C-46)",
+      "block": "cc-minerals-books-prospectus",
+      "encoded": 55,
+      "verified": 0
+    },
+    {
+      "act": "Criminal Code (C-46)",
       "block": "cc-mischief-general",
       "encoded": 44,
       "verified": 44
@@ -492,6 +546,12 @@
       "block": "cc-murder-manslaughter",
       "encoded": 39,
       "verified": 39
+    },
+    {
+      "act": "Criminal Code (C-46)",
+      "block": "cc-nunavut-court-of-justice",
+      "encoded": 37,
+      "verified": 0
     },
     {
       "act": "Criminal Code (C-46)",
@@ -525,8 +585,32 @@
     },
     {
       "act": "Criminal Code (C-46)",
+      "block": "cc-preliminary-inquiry-conclusion",
+      "encoded": 15,
+      "verified": 0
+    },
+    {
+      "act": "Criminal Code (C-46)",
+      "block": "cc-preliminary-inquiry-evidence-remand",
+      "encoded": 46,
+      "verified": 0
+    },
+    {
+      "act": "Criminal Code (C-46)",
       "block": "cc-preliminary-inquiry-jurisdiction",
       "encoded": 25,
+      "verified": 0
+    },
+    {
+      "act": "Criminal Code (C-46)",
+      "block": "cc-preliminary-inquiry-preparation",
+      "encoded": 26,
+      "verified": 0
+    },
+    {
+      "act": "Criminal Code (C-46)",
+      "block": "cc-public-military-stores",
+      "encoded": 15,
       "verified": 0
     },
     {
@@ -546,6 +630,12 @@
       "block": "cc-records-production",
       "encoded": 65,
       "verified": 65
+    },
+    {
+      "act": "Criminal Code (C-46)",
+      "block": "cc-remediation-agreements-a",
+      "encoded": 33,
+      "verified": 0
     },
     {
       "act": "Criminal Code (C-46)",
@@ -569,6 +659,18 @@
       "act": "Criminal Code (C-46)",
       "block": "cc-remote-attendance-b",
       "encoded": 18,
+      "verified": 0
+    },
+    {
+      "act": "Criminal Code (C-46)",
+      "block": "cc-secret-commissions-related-offences",
+      "encoded": 25,
+      "verified": 0
+    },
+    {
+      "act": "Criminal Code (C-46)",
+      "block": "cc-securities-market-trade-secrets",
+      "encoded": 35,
       "verified": 0
     },
     {
@@ -675,6 +777,18 @@
     },
     {
       "act": "Criminal Code (C-46)",
+      "block": "cc-summary-appeal-procedure",
+      "encoded": 29,
+      "verified": 0
+    },
+    {
+      "act": "Criminal Code (C-46)",
+      "block": "cc-summary-appeal-transcript",
+      "encoded": 24,
+      "verified": 0
+    },
+    {
+      "act": "Criminal Code (C-46)",
       "block": "cc-summary-conviction-adjudication",
       "encoded": 17,
       "verified": 0
@@ -699,8 +813,38 @@
     },
     {
       "act": "Criminal Code (C-46)",
+      "block": "cc-summary-peace-bond-forced-marriage",
+      "encoded": 21,
+      "verified": 0
+    },
+    {
+      "act": "Criminal Code (C-46)",
       "block": "cc-summary-peace-bond-general",
       "encoded": 42,
+      "verified": 0
+    },
+    {
+      "act": "Criminal Code (C-46)",
+      "block": "cc-summary-peace-bond-intimate-partner",
+      "encoded": 24,
+      "verified": 0
+    },
+    {
+      "act": "Criminal Code (C-46)",
+      "block": "cc-summary-peace-bond-personal-injury",
+      "encoded": 49,
+      "verified": 0
+    },
+    {
+      "act": "Criminal Code (C-46)",
+      "block": "cc-summary-peace-bond-terrorism",
+      "encoded": 25,
+      "verified": 0
+    },
+    {
+      "act": "Criminal Code (C-46)",
+      "block": "cc-summary-recognizance-administration",
+      "encoded": 46,
       "verified": 0
     },
     {
@@ -714,6 +858,42 @@
       "block": "cc-theft-robbery",
       "encoded": 43,
       "verified": 43
+    },
+    {
+      "act": "Criminal Code (C-46)",
+      "block": "cc-title-receipt-creditor-fare-frauds",
+      "encoded": 42,
+      "verified": 0
+    },
+    {
+      "act": "Criminal Code (C-46)",
+      "block": "cc-trademarks-wreck",
+      "encoded": 21,
+      "verified": 0
+    },
+    {
+      "act": "Criminal Code (C-46)",
+      "block": "cc-trial-election-re-election",
+      "encoded": 40,
+      "verified": 0
+    },
+    {
+      "act": "Criminal Code (C-46)",
+      "block": "cc-trial-indictment-records",
+      "encoded": 36,
+      "verified": 0
+    },
+    {
+      "act": "Criminal Code (C-46)",
+      "block": "cc-trial-jurisdiction",
+      "encoded": 44,
+      "verified": 0
+    },
+    {
+      "act": "Criminal Code (C-46)",
+      "block": "cc-trial-re-election-consequences",
+      "encoded": 12,
+      "verified": 0
     },
     {
       "act": "Criminal Code (C-46)",

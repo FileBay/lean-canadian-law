@@ -21,7 +21,8 @@
    "CC-785-SENTENCE"
   ],
   "amounts": [],
-  "formula": null
+  "formula": null,
+  "summaryAppealProcedureCond": "noticeComplies"
  },
  {
   "id": "CC-821-1-TRANSMIT",
@@ -43,7 +44,8 @@
    "CC-785-ORDER"
   ],
   "amounts": [],
-  "formula": null
+  "formula": null,
+  "summaryAppealProcedureCond": "transmit"
  },
  {
   "id": "CC-821-1-RECORD",
@@ -64,7 +66,8 @@
    "CC-785-CLERK-OF-APPEAL-COURT"
   ],
   "amounts": [],
-  "formula": null
+  "formula": null,
+  "summaryAppealProcedureCond": "keepRecord"
  },
  {
   "id": "CC-821-2",
@@ -92,7 +95,8 @@
    "CC-2-PERSON"
   ],
   "amounts": [],
-  "formula": null
+  "formula": null,
+  "summaryAppealProcedureCond": "dismissalSaving"
  },
  {
   "id": "CC-821-3",
@@ -113,7 +117,8 @@
    "CC-785-TRIAL"
   ],
   "amounts": [],
-  "formula": null
+  "formula": null,
+  "summaryAppealProcedureCond": "transcript"
  },
  {
   "id": "CC-822-1",
@@ -149,7 +154,8 @@
    "CC-785-SENTENCE"
   ],
   "amounts": [],
-  "formula": null
+  "formula": null,
+  "summaryAppealProcedureCond": "incorporatedAppealPowers"
  },
  {
   "id": "CC-822-2",
@@ -178,7 +184,8 @@
    "CC-785-TRIAL"
   ],
   "amounts": [],
-  "formula": null
+  "formula": null,
+  "summaryAppealProcedureCond": "newTrialVenue"
  },
  {
   "id": "CC-822-3",
@@ -200,7 +207,8 @@
    "CC-2-JUSTICE"
   ],
   "amounts": [],
-  "formula": null
+  "formula": null,
+  "summaryAppealProcedureCond": "newTrialReleaseOrDetention"
  },
  {
   "id": "CC-822-4",
@@ -247,7 +255,8 @@
    "CC-785-TRIAL"
   ],
   "amounts": [],
-  "formula": null
+  "formula": null,
+  "summaryAppealProcedureCond": "orderTrialDeNovo"
  },
  {
   "id": "CC-822-5",
@@ -270,7 +279,8 @@
    "CC-785-TRIAL"
   ],
   "amounts": [],
-  "formula": null
+  "formula": null,
+  "summaryAppealProcedureCond": "readPriorEvidence"
  },
  {
   "id": "CC-822-6",
@@ -292,7 +302,8 @@
    "CC-785-TRIAL"
   ],
   "amounts": [],
-  "formula": null
+  "formula": null,
+  "summaryAppealProcedureCond": "sentenceFitness"
  },
  {
   "id": "CC-822-6-DISPOSITION",
@@ -314,7 +325,8 @@
    "CC-785-ORDER"
   ],
   "amounts": [],
-  "formula": null
+  "formula": null,
+  "summaryAppealProcedureCond": "sentenceDisposition"
  },
  {
   "id": "CC-822-7-a",
@@ -344,7 +356,8 @@
    "CC-785-TRIAL"
   ],
   "amounts": [],
-  "formula": null
+  "formula": null,
+  "summaryAppealProcedureCond": "informationOrProcessObjection"
  },
  {
   "id": "CC-822-7-b",
@@ -365,7 +378,8 @@
    "CC-785-TRIAL"
   ],
   "amounts": [],
-  "formula": null
+  "formula": null,
+  "summaryAppealProcedureCond": "cureConvictionOrOrder"
  },
  {
   "id": "CC-823",
@@ -416,7 +430,8 @@
    "CC-2-VICTIM"
   ],
   "amounts": [],
-  "formula": null
+  "formula": null,
+  "summaryAppealProcedureCond": "adjournmentConsiderations"
  },
  {
   "id": "CC-825-a",
@@ -439,7 +454,8 @@
    "CC-2-RELEASE-ORDER"
   ],
   "amounts": [],
-  "formula": null
+  "formula": null,
+  "summaryAppealProcedureCond": "dismissForReleaseNoncompliance"
  },
  {
   "id": "CC-825-b",
@@ -459,7 +475,8 @@
    "CC-812-2"
   ],
   "amounts": [],
-  "formula": null
+  "formula": null,
+  "summaryAppealProcedureCond": "dismissForAbandonment"
  },
  {
   "id": "CC-826",
@@ -479,7 +496,8 @@
    "CC-785-ORDER"
   ],
   "amounts": [],
-  "formula": null
+  "formula": null,
+  "summaryAppealProcedureCond": "generalCosts"
  },
  {
   "id": "CC-827-1",
@@ -502,7 +520,8 @@
    "CC-785-ORDER"
   ],
   "amounts": [],
-  "formula": null
+  "formula": null,
+  "summaryAppealProcedureCond": "costsOrderDirections"
  },
  {
   "id": "CC-827-2",
@@ -527,7 +546,8 @@
    "CC-2-RECOGNIZANCE"
   ],
   "amounts": [],
-  "formula": null
+  "formula": null,
+  "summaryAppealProcedureCond": "unpaidCostsCertificate"
  },
  {
   "id": "CC-827-3",
@@ -548,7 +568,8 @@
    "CC-2-PERSON"
   ],
   "amounts": [],
-  "formula": null
+  "formula": null,
+  "summaryAppealProcedureCond": "costsCommittal"
  },
  {
   "id": "CC-828-1-a",
@@ -569,7 +590,8 @@
    "CC-812-2"
   ],
   "amounts": [],
-  "formula": null
+  "formula": null,
+  "summaryAppealProcedureCond": "summaryCourtEnforcement"
  },
  {
   "id": "CC-828-1-b",
@@ -589,7 +611,8 @@
    "CC-812-2"
   ],
   "amounts": [],
-  "formula": null
+  "formula": null,
+  "summaryAppealProcedureCond": "appealCourtEnforcement"
  },
  {
   "id": "CC-828-2",
@@ -610,7 +633,8 @@
    "CC-2-JUSTICE"
   ],
   "amounts": [],
-  "formula": null
+  "formula": null,
+  "summaryAppealProcedureCond": "warrantAfterDismissal"
  },
  {
   "id": "CC-828-3",
@@ -635,7 +659,8 @@
    "CC-2-JUSTICE"
   ],
   "amounts": [],
-  "formula": null
+  "formula": null,
+  "summaryAppealProcedureCond": "transmitEnforcementRecord"
  },
  {
   "id": "CC-2-RECOGNIZANCE",
@@ -651,7 +676,8 @@
   "quote": "means a recognizance in Form 32 entered into before a judge or justice",
   "defLinks": [],
   "amounts": [],
-  "formula": null
+  "formula": null,
+  "summaryAppealProcedureCond": "recognizanceDefinition"
  },
  {
   "id": "CC-2-RELEASE-ORDER",
@@ -667,6 +693,7 @@
   "quote": "means an order in Form 11 made by a judge as defined in section 493 or a justice",
   "defLinks": [],
   "amounts": [],
-  "formula": null
+  "formula": null,
+  "summaryAppealProcedureCond": "releaseOrderDefinition"
  }
 ]

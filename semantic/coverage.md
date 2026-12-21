@@ -1,6 +1,6 @@
 # Federal semantic coverage
 
-**2,799 of 9,528 encoded rules** have a proof at the stated scope across 2801 verified bindings. Each block and rule ID counts once. Shared definitions in different modules count separately. Findings alone add no rule.
+**2,799 of 10,518 encoded rules** have a proof at the stated scope across 2801 verified bindings. Each block and rule ID counts once. Shared definitions in different modules count separately. Findings alone add no rule.
 
 Some rules are encoded in **10 of 973 Acts** and **1 of 4,901 regulations**. Each instrument counts once across languages. Presence does not imply complete encoding. PCMLTFR blocks appear under the parent Act and include SOR/2002-184.
 
@@ -10,11 +10,11 @@ Some rules are encoded in **10 of 973 Acts** and **1 of 4,901 regulations**. Eac
 
 | Act | Verified | Encoded |
 |---|---:|---:|
-| Bankruptcy and Insolvency Act (B-3) | 0 | 805 |
+| Bankruptcy and Insolvency Act (B-3) | 0 | 806 |
 | Canada Labour Code (L-2) | 4 | 4 |
 | Canada Pension Plan (C-8) | 0 | 582 |
 | Canada Student Financial Assistance Act (S-22.7) | 0 | 161 |
-| Criminal Code (C-46) | 2683 | 3222 |
+| Criminal Code (C-46) | 2683 | 4211 |
 | Employment Insurance Act (E-5.6) | 22 | 693 |
 | Excise Tax Act (E-15) | 0 | 1599 |
 | Income Tax Act (I-3.3) | 42 | 1966 |
@@ -25,7 +25,7 @@ Some rules are encoded in **10 of 973 Acts** and **1 of 4,901 regulations**. Eac
 
 | Block | Verified | Encoded |
 |---|---:|---:|
-| bia-claims-priorities | 0 | 166 |
+| bia-claims-priorities | 0 | 167 |
 | bia-discharge | 0 | 102 |
 | bia-property-exemptions | 0 | 238 |
 | bia-proposals | 0 | 271 |
@@ -55,8 +55,10 @@ Some rules are encoded in **10 of 973 Acts** and **1 of 4,901 regulations**. Eac
 | cc-conditional-sentence-modification-transfer | 17 | 17 |
 | cc-conditional-sentence-supervision-breach | 41 | 41 |
 | cc-conjugal-marriage | 23 | 23 |
+| cc-contract-intimidation | 0 | 42 |
 | cc-custody-administration | 32 | 32 |
 | cc-custody-sentence-calculation | 26 | 26 |
+| cc-dangerous-offenders | 0 | 75 |
 | cc-defamatory-libel | 35 | 35 |
 | cc-duties-negligence | 22 | 22 |
 | cc-extraordinary-remedies-entry | 6 | 6 |
@@ -65,8 +67,10 @@ Some rules are encoded in **10 of 973 Acts** and **1 of 4,901 regulations**. Eac
 | cc-false-pretences | 23 | 23 |
 | cc-forgery-documents | 55 | 55 |
 | cc-foundations-general | 43 | 43 |
+| cc-fraud-sentencing-orders | 0 | 23 |
 | cc-hate-conversion-therapy | 61 | 61 |
 | cc-homicide-causation | 19 | 19 |
+| cc-identity-personation | 0 | 17 |
 | cc-jury-challenges-replacement | 0 | 37 |
 | cc-jury-counts-particulars | 0 | 38 |
 | cc-jury-indictment-preferral | 36 | 36 |
@@ -75,6 +79,9 @@ Some rules are encoded in **10 of 973 Acts** and **1 of 4,901 regulations**. Eac
 | cc-jury-pleas | 0 | 38 |
 | cc-jury-prior-convictions-jurisdiction | 0 | 25 |
 | cc-jury-qualifications-empanelling | 0 | 32 |
+| cc-jury-trial-continuity-publication | 0 | 22 |
+| cc-jury-trial-evidence | 0 | 40 |
+| cc-jury-trial-participation-procedure | 0 | 31 |
 | cc-jury-venue-amendment-records | 0 | 47 |
 | cc-jury-verdicts | 0 | 18 |
 | cc-kidnapping-trafficking-abduction | 40 | 40 |
@@ -87,6 +94,7 @@ Some rules are encoded in **10 of 973 Acts** and **1 of 4,901 regulations**. Eac
 | cc-mental-disorder-disposition-terms | 22 | 22 |
 | cc-mental-disorder-enforcement | 15 | 15 |
 | cc-mental-disorder-fitness | 27 | 27 |
+| cc-mental-disorder-hearing-procedure | 0 | 39 |
 | cc-mental-disorder-hearing-records | 22 | 22 |
 | cc-mental-disorder-high-risk-dual-status | 24 | 24 |
 | cc-mental-disorder-initial-hearings | 17 | 17 |
@@ -96,21 +104,30 @@ Some rules are encoded in **10 of 973 Acts** and **1 of 4,901 regulations**. Eac
 | cc-mental-disorder-stays | 12 | 12 |
 | cc-mental-disorder-treatment-orders | 17 | 17 |
 | cc-mental-disorder-verdicts-boards | 26 | 26 |
+| cc-minerals-books-prospectus | 0 | 55 |
 | cc-mischief-general | 44 | 44 |
 | cc-murder-manslaughter | 39 | 39 |
+| cc-nunavut-court-of-justice | 0 | 37 |
 | cc-parole-ineligibility-orders | 0 | 27 |
 | cc-parole-ineligibility-review-application | 34 | 34 |
 | cc-parole-ineligibility-review-hearing | 18 | 18 |
 | cc-part-xi-protected-premises-recording | 23 | 23 |
 | cc-parties-defences | 22 | 22 |
+| cc-preliminary-inquiry-conclusion | 0 | 15 |
+| cc-preliminary-inquiry-evidence-remand | 0 | 46 |
 | cc-preliminary-inquiry-jurisdiction | 0 | 25 |
+| cc-preliminary-inquiry-preparation | 0 | 26 |
+| cc-public-military-stores | 0 | 15 |
 | cc-recognizances-default-enforcement | 23 | 23 |
 | cc-records-admissibility | 36 | 36 |
 | cc-records-production | 65 | 65 |
+| cc-remediation-agreements-a | 0 | 33 |
 | cc-remediation-agreements-approval | 42 | 42 |
 | cc-remediation-agreements-b | 26 | 26 |
 | cc-remote-attendance-a | 10 | 10 |
 | cc-remote-attendance-b | 0 | 18 |
+| cc-secret-commissions-related-offences | 0 | 25 |
+| cc-securities-market-trade-secrets | 0 | 35 |
 | cc-sentencing-dispositions-discharge | 17 | 17 |
 | cc-sentencing-dispositions-fines | 38 | 38 |
 | cc-sentencing-dispositions-probation-administration | 42 | 42 |
@@ -128,13 +145,26 @@ Some rules are encoded in **10 of 973 Acts** and **1 of 4,901 regulations**. Eac
 | cc-special-theft-rules | 21 | 21 |
 | cc-summary-appeal-initiation-release | 0 | 34 |
 | cc-summary-appeal-law-fees | 0 | 10 |
+| cc-summary-appeal-procedure | 0 | 29 |
+| cc-summary-appeal-transcript | 0 | 24 |
 | cc-summary-conviction-adjudication | 0 | 17 |
 | cc-summary-conviction-commencement | 25 | 25 |
 | cc-summary-conviction-information-defects | 0 | 7 |
 | cc-summary-conviction-trials | 0 | 35 |
+| cc-summary-peace-bond-forced-marriage | 0 | 21 |
 | cc-summary-peace-bond-general | 0 | 42 |
+| cc-summary-peace-bond-intimate-partner | 0 | 24 |
+| cc-summary-peace-bond-personal-injury | 0 | 49 |
+| cc-summary-peace-bond-terrorism | 0 | 25 |
+| cc-summary-recognizance-administration | 0 | 46 |
 | cc-theft-devices-misappropriation | 60 | 60 |
 | cc-theft-robbery | 43 | 43 |
+| cc-title-receipt-creditor-fare-frauds | 0 | 42 |
+| cc-trademarks-wreck | 0 | 21 |
+| cc-trial-election-re-election | 0 | 40 |
+| cc-trial-indictment-records | 0 | 36 |
+| cc-trial-jurisdiction | 0 | 44 |
+| cc-trial-re-election-consequences | 0 | 12 |
 | cc-undertakings-continuity | 40 | 40 |
 | clc-termination | 4 | 4 |
 | cpp-admin-core | 0 | 47 |
