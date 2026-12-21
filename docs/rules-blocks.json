@@ -7726,6 +7726,22 @@
             "provisions outside the closure",
             "versions after the pinned consolidation"
           ]
+        },
+        {
+          "layer": "cross-family-judge",
+          "who": "cross-family-judge lawyer agent, Google Gemini (Gemini 4 Hydrogen High runner with Gemini Pro Orchestrator Neon advisor subagent)",
+          "date": "2026-12-21",
+          "sourceVersion": "Criminal Code (C-46), Justice Canada laws-lois-xml commit 855cdfc65207a6906c414e09a77d7f93267c5356; English eng/acts/C-46.xml SHA-256 acfbc183b0281f0e2817193a002a4a1893bb15abf8ebef5e761d3657b794e518 and French fra/lois/C-46.xml SHA-256 b55a7f16c667b5fbe3c6ba37d79570391e8e50f2bdde1f5c5dcf66c91831a679; lims:pit-date 2026-07-18, lims:current-date 2026-07-21",
+          "scope": "all 48 rules in ss. 686-689, all 8 fields per rule (384 field verdicts), English and French, blind to prior verification reasoning until raw verdicts were written",
+          "found": "352 ok, 13 wrong, 2 missing, 17 contestable (15 rules with non-ok fields): defLinks wrong x10 rules / 14 surplus links leaked from multi-paragraph quotes (Pattern 20: CC-686-1-a-iii, 1-b-i..iv, 1-c, 1-d, 5-c, 5-d, 5.01-d); kind wrong x3 (CC-688-2-a, 2-b, 2-c exemption on entitlement denial); conditions missing x2 (CC-686-8 'that justice requires', CC-689-2 prescribed-limits extent); contestable x17 (kind x10 on CC-686-5-a..d, 5.01-a..d, 689-1-a..b; statement x1 on CC-686-5.1-a unnoted FR omissions; conditions x3 on CC-686-1-b-iii, 1-d, 687-1-a; overrides x1 on CC-688-4; defLinks x2 on CC-686-5.1-b, 5.1-c). Disagrees with GPT-6 Luna on Pattern 95 statements (judged ok) and s. 686(5.01) FR chapeau (judged ok).",
+          "artifact": "verifications/cc-appeals-indictable-powers/google-gemini-4-hydrogen-high-2026-12-21.md and .json",
+          "notChecked": [
+            "French version",
+            "case law",
+            "guidance divergence",
+            "provisions outside the closure",
+            "versions after the pinned date"
+          ]
         }
       ]
     },
