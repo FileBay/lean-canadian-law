@@ -2327,3 +2327,17 @@ French "depuis au moins cinq ans". Check: no complete
 mechanical form; bilingual rule review compares temporal
 threshold wording in both official texts and records a
 divergence without deciding which version controls.
+
+### 121. An `unless` exception recorded as the prohibition trigger
+
+A prohibition that applies unless a statutory condition is met was
+recorded as though that condition itself triggered the prohibition,
+reversing the rule's direction. Instance: Excise Tax Act s. 229(2)
+(`RF-229-2`, Finding #500, fixed in PR #504): the net tax refund may
+be paid only if all known returns required by the person have been
+filed with the Minister, but the original condition said that all
+returns had been filed as the trigger for a `.prohibition`. Check:
+no complete mechanical form; second reading compares the logical
+direction of each `unless`/`ne ... que si` clause against its rule
+kind and encoded condition in both official languages, including the
+person and recipient qualifications.
