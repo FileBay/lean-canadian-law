@@ -1996,30 +1996,23 @@ transitional clauses in both languages, and compare their effective event
 date with the rule's `conditions`. No complete mechanical form.
 ### 107. Statutory "amount by which ... exceeds" encoded as unfloored sub
 
-A provision expressing `"the amount by which A exceeds B"`
-(`"l’excédent de A sur B"`), often nested inside a product or
-`lesser` cap and without an `"if any"` (`"éventuel"`) phrase or
-algebraic formula header, was encoded with unfloored `Expr.sub`
-instead of zero-floored `Expr.excess`. Unlike Pattern 16
-(`"the amount, if any"` at the formula top) and Pattern 22
-(algebraic formulas relying on ITA s. 257), these prose excess
-subtractions carry their zero floor directly in `"exceeds"` /
-`"l’excédent de ... sur"` and can evaluate negative when the
-subtrahend exceeds the minuend. Instance: four rules in
-`ita-international` (`ITA-91-5` for s. `91(5)(a)`, `ITA-113-1-A1`
-for s. `113(1)(a.1)(ii)(A)(I)`, `ITA-113-1-B` for s. `113(1)(b)(i)`,
-and `ITA-113-1-C` for s. `113(1)(c)(ii)`; Finding #228, PR #229),
-where `ITA-113-1-B` evaluated to `-100,010` at `rtf = 0` in
-`tests/boundary/BoundaryInternational.lean` and `ITA-91-5`
-misattributed its paragraph `(a)` floor to a named `s. 257` gap
-while using `excess` for paragraph `(b)` in the same formula. Check:
-Layer 1 floor accounting (`T4` in `tools/accounting.py`) checks only
-top-level `sub` paired with `"amount, if any"`; audit all
-`Expr.sub` nodes (including nested ones) in typed formulas against
-both English (`"exceeds"`) and French (`"l’excédent de ... sur"`)
-texts, and verify subtrahend-heavy inputs in the boundary suite
-(`tools/boundary.py`).
-### 108. Partial refund causation encoded as all-or-nothing
+
+
+### 108. Subsection non-application narrowed to child paragraphs
+
+A provision that expressly makes a subsection inapplicable was
+encoded only as exceptions targeting selected child paragraphs,
+so the direct subsection-level displacement was missing. Instance:
+BIA s. 178(1.1) authorizes an order that subsection (1) does not
+apply to the debt, but the draft represented only exceptions to
+paragraphs 178(1)(g) and (g.1). The corrected encoding carries the
+exception edge to subsection 178(1), with the eligible-debt scope
+retained in its note. Check: compare the grammatical target of
+non-application wording with the encoded provision targets; the
+statutory reference controls, and eligibility paragraphs should not
+replace an explicit subsection target. No complete mechanical form;
+the second reading checks the target level against the full text.
+### 109. Partial refund causation encoded as all-or-nothing
 
 A dividend-refund allocation rule omits the statutory “to the extent
 that” (`"dans la mesure où"`) qualifier and treats a dividend that
@@ -2033,3 +2026,16 @@ the statement and conditions. Check: no complete mechanical form;
 compare each refund-causation limb in the statement and conditions
 against both official English and French texts for extent qualifiers
 and account-specific allocation.
+
+### 110. A universal condition erases a statutory alternative
+
+A condition attached to a statutory paragraph was applied to every
+limb even though the provision separately includes alternatives that
+do not satisfy it. Instance: Income Tax Act s. 37(1)(a) was described
+as requiring every current SR&ED expenditure to relate to a business
+of the taxpayer, despite subparagraphs (a)(ii)(A)–(C) and (a)(iii),
+including corporate basic or applied research with technological
+potential for unrelated business types. Check: compare each
+condition's scope with every disjunctive limb of the official
+provision, in both language versions; the second reading checks that
+the condition retains each distinct statutory alternative.
