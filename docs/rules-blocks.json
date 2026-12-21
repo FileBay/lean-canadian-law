@@ -7569,6 +7569,25 @@
           ],
           "statementHash": "stmt-1ef89170",
           "clearsJudgementQueue": false
+        },
+        {
+          "layer": "second-reading",
+          "who": "Independent lawyer agent (bilingual verification run), Google Gemini",
+          "date": "2026-12-21",
+          "sourceVersion": "Justice Canada laws-lois-xml commit 855cdfc65207a6906c414e09a77d7f93267c5356, C-46 EN/FR, PIT 2026-07-18, XML current-date 2026-07-21",
+          "scope": "15 rules, 120 core fields (15 x 8: kind, actor, statement, conditions, amounts, formula, overrides, defLinks); bilingual EN/FR C-46 ss. 672.9-672.95 and cross-check against dependency block cc-mental-disorder-definitions",
+          "found": "114 ok, 0 wrong, 4 missing, 2 contestable. Missing defLinks (Pattern 18): CC-672.1-COURT omitted on CC-672.92-2, CC-672.93-1.1, CC-672.93-2, and CC-672.93-2-NOTICE. Contestable statement bilingual divergences: CC-672.92-2 (EN “an offence” vs FR “une autre infraction” plus (a)(iv) compression) and CC-672.94-DUTY (EN “shall perform the duties” vs FR “peut exercer ... les attributions”). Filed as second-reading because docs/rules-blocks.json on main does not record the drafter model family.",
+          "artifact": "verifications/cc-mental-disorder-enforcement/google-gemini-2026-12-21.json",
+          "artifactSha256": "09202665096669e16d84decd88e99f4b74b08c48d7f3d727ea083a47d33d95e4",
+          "notChecked": [
+            "case law",
+            "guidance divergence",
+            "provisions outside the closure",
+            "versions after the pinned date"
+          ],
+          "statementHash": "stmt-1ef89170",
+          "statementHashBrief": "stmt-7b1017f3",
+          "clearsJudgementQueue": false
         }
       ],
       "dependsOn": [
