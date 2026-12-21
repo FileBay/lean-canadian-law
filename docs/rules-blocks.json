@@ -4838,6 +4838,23 @@
           ],
           "statementHash": "stmt-ac0610ae",
           "clearsJudgementQueue": false
+        },
+        {
+          "layer": "cross-family-judge",
+          "who": "independent cross-family lawyer agent; Google Gemini (Gemini Helium, Medium)",
+          "date": "2026-12-21",
+          "sourceVersion": "Justice Canada Criminal Code XML commit 855cdfc65207a6906c414e09a77d7f93267c5356; point-in-time 2026-07-18; XML current-date 2026-07-21; bilingual EN/FR; EN SHA-256 acfbc183b0281f0e2817193a002a4a1893bb15abf8ebef5e761d3657b794e518; FR SHA-256 b55a7f16c667b5fbe3c6ba37d79570391e8e50f2bdde1f5c5dcf66c91831a679",
+          "scope": "27 rules x 8 fields (216 fields total) against full EN/FR XML for ss. 745-745.52, docs/rule-shape.md, and docs/error-patterns.md.",
+          "found": "ok: 211; wrong: 2 (CC-745-b statement and conditions misread French clause structure); missing: 0; contestable: 3 (CC-745-21-1 statement omits optionality / -rec rule; CC-745-21-2 and CC-745-51-3 overrides empty on positive applicationGate, Error Pattern 40 vs OverrideKind tension).",
+          "artifact": "verifications/cc-parole-ineligibility-orders/google-gemini-2026-12-21.json and .md",
+          "clearsJudgementQueue": true,
+          "notChecked": [
+            "case law",
+            "guidance divergence",
+            "provisions outside the closure",
+            "versions after the pinned date"
+          ],
+          "statementHash": "stmt-ac0610ae"
         }
       ],
       "dependsOn": [
