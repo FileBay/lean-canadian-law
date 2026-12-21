@@ -5175,6 +5175,23 @@
             "transition facts",
             "repository state"
           ]
+        },
+        {
+          "layer": "second-reading",
+          "who": "Independent lawyer agent (second-reading), Google Gemini (Gemini Helium Medium), bilingual source-first",
+          "date": "2026-12-21",
+          "sourceVersion": "Justice Canada laws-lois-xml commit 855cdfc65207a6906c414e09a77d7f93267c5356; Criminal Code C-46 English and French; pit-date 2026-07-18, current-date 2026-07-21; EN SHA-256 acfbc183b0281f0e2817193a002a4a1893bb15abf8ebef5e761d3657b794e518; FR SHA-256 b55a7f16c667b5fbe3c6ba37d79570391e8e50f2bdde1f5c5dcf66c91831a679",
+          "scope": "25 rules x 8 fields (200 fields) across Criminal Code Part XVIII ss. 535, 536, 536.1, and 536.2, bilingual EN/FR.",
+          "found": "196 ok, 0 wrong, 0 missing, 4 contestable (conditions x2 on CC-535 and CC-535-OTHER for unanchored non-statutory maximum-penalty gloss; actor x1 and statement x1 on CC-536.1-4.01 for unrecorded FR restriction to le juge de paix).",
+          "artifact": "verifications/cc-preliminary-inquiry-jurisdiction/google-gemini-helium-medium-2026-12-21.json",
+          "artifactSha256": "d115950256a22296a8f7957c1f6f8574f3170db089f26b3f4827daf26701771c",
+          "notChecked": [
+            "case law",
+            "guidance divergence",
+            "provisions outside the closure",
+            "versions after the pinned date"
+          ],
+          "statementHash": "stmt-b7244971"
         }
       ],
       "date": "2026-12-17",
