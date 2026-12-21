@@ -8741,6 +8741,22 @@
             "provisions outside s. 715.3 closure and ss. 715.34–715.37",
             "versions after the pinned point-in-time 2026-07-18"
           ]
+        },
+        {
+          "layer": "cross-family-judge",
+          "who": "independent cross-family lawyer agent, Google Gemini (Gemini Helium Medium runner with isolated second-reading escalation on CC-715-34-2 and CC-715-37-5); different family from drafter (OpenAI Codex, gpt-6-luna)",
+          "date": "2026-12-21",
+          "sourceVersion": "Justice Canada Criminal Code C-46, EN/FR laws-lois-xml commit 855cdfc65207a6906c414e09a77d7f93267c5356; point-in-time 2026-07-18; current-date 2026-07-21; EN SHA-256 acfbc183b0281f0e2817193a002a4a1893bb15abf8ebef5e761d3657b794e518; FR SHA-256 b55a7f16c667b5fbe3c6ba37d79570391e8e50f2bdde1f5c5dcf66c91831a679",
+          "scope": "42 rules (36 in registry scope ss. 715.34–715.37 and 6 closure rules at s. 715.3), 8 standard fields each (336 fields total), blind to prior raw verdicts against full EN/FR XML, docs/rule-shape.md, and docs/error-patterns.md",
+          "found": "331 ok, 3 wrong, 0 missing, 2 contestable across 336 fields. Wrong: CC-715-34-2 statement & conditions (bilingual inversion: FR text restricts court approval to the paras. (1)(a)/(b) exception, not the main inadmissibility bar); CC-715-37-5 statement (Error Pattern 26: truncated 'paragraph (1)(f)' instead of 'paragraph 715.34(1)(f)'). Contestable: CC-715-34-1-E statement (omits SPMA para. 4(1)(b.2) pinpoint and 'Her Majesty in right of'); CC-715-34-3-C statement (omits 'to the prosecutor' and monitored-obligation scope). Escalations: CC-715-34-2 (EN/FR court-approval scope) and CC-715-37-9 (EN 'suspended' vs FR 'interrompu'). Statement hash: stmt-bb984339 in docs/rules-blocks.json (agent.txt lists stmt-990d46ce).",
+          "artifact": "verifications/cc-remediation-agreements-approval/google-gemini-2026-12-21.md and .json",
+          "clearsJudgementQueue": true,
+          "notChecked": [
+            "case law",
+            "guidance divergence",
+            "provisions outside the closure",
+            "versions after the pinned date"
+          ]
         }
       ],
       "dependsOn": [
