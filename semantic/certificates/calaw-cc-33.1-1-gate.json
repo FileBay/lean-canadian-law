@@ -84,7 +84,7 @@
   "freshness_inputs": {
     "source_sha256": "a8b1794d9cdf5f3e51f3d493a62d17c2732d96a88d04b1e79b461ac7609438e1",
     "interpretation_sha256": "29416694ad2f2476767fa77bc2addf70664eba23c27111d4d4d230d38b6d9833",
-    "declaration_fingerprint": "b6cd069917ef573b3669977d7e1081eefab002070dc59370413b41e00f0d6acf",
+    "declaration_fingerprint": "1ede75a670efe5e0e9076e8214758d5c138f075151d31450f90d804c887579fa",
     "toolchain": "leanprover/lean4:v4.23.0",
     "binding_sha256": "6648e94566f12cfaffef0e71a3b9b4b46b93391a79b8627f1b5cea25285554c3"
   },
@@ -152,5 +152,5 @@
     "dependencies": [],
     "expected_scope": "Criminal Code s. 33.1(1) (CC-33.1-1). Typed condition before overrides. Test: offenceWithin33_1_3 & lacksGeneralIntentOrVoluntarinessByExtremeIntoxication & allOtherElementsOfOffencePresent & markedDepartureBeforeExtremeIntoxication."
   },
-  "envelope_id": "dbcfecb5ecaed74af94f025c03d86c4e30f84c2fb598e7acf8b61d18e351ecf2"
+  "envelope_id": "44d68bd53edabb4cd39fa355b015ae4f0fd171ea599485161ebbee9419f44017"
 }

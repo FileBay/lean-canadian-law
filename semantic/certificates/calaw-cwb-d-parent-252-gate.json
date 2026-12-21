@@ -84,7 +84,7 @@
   "freshness_inputs": {
     "source_sha256": "38066f2a1a89f926cdfa2ce5c69d8fba139c11e246a67591113ca37771ebed6a",
     "interpretation_sha256": "8bd59ce2b0f582a2155298e9a8eaf57437fc98a9ee05c10d0ffda662e2c5ee56",
-    "declaration_fingerprint": "b6cd069917ef573b3669977d7e1081eefab002070dc59370413b41e00f0d6acf",
+    "declaration_fingerprint": "1ede75a670efe5e0e9076e8214758d5c138f075151d31450f90d804c887579fa",
     "toolchain": "leanprover/lean4:v4.23.0",
     "binding_sha256": "b5fb87c2a07482b6b806e112fee0e729333a753bcd8652e935e4f77e5219f94a"
   },
@@ -151,5 +151,5 @@
     "dependencies": [],
     "expected_scope": "Income Tax Act s. 252(2)(a) (CWB-D-PARENT-252). Declared-finding interpretation of the definition before overrides. Test: currentParent | formerDependencyParent | partnersParent."
   },
-  "envelope_id": "caf7c2d4498a1dd816f68f3879bb422e059926ac962d6e3d6557ef14c180226c"
+  "envelope_id": "07012836e53d8585c8cb172e5766971ac0d11103b70f8e9fcdaa6e7184f6aa7f"
 }

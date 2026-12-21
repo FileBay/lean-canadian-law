@@ -84,7 +84,7 @@
   "freshness_inputs": {
     "source_sha256": "7132f6b6916ab2e36e647e5d6961bdf8f8e7af63d25a06c8802ef8f6edb70a34",
     "interpretation_sha256": "71301ddd0efea7bcc25c41da7edaebb2ca94ae6a142455060a30331233f5ca49",
-    "declaration_fingerprint": "b6cd069917ef573b3669977d7e1081eefab002070dc59370413b41e00f0d6acf",
+    "declaration_fingerprint": "1ede75a670efe5e0e9076e8214758d5c138f075151d31450f90d804c887579fa",
     "toolchain": "leanprover/lean4:v4.23.0",
     "binding_sha256": "a9dbb80b46103cda504e354dba8823c5cb54eee694677e08877ca15fb4078d82"
   },
@@ -148,5 +148,5 @@
     "dependencies": [],
     "expected_scope": "Criminal Code s. 2.3(2) (CC-2.3-2). Typed condition before overrides. Test: proceedingArisesFromRelatedConduct | proceedingArisesFromActThatWouldBeOffenceInCanada."
   },
-  "envelope_id": "96707abc1f4c44df0c5fd005d029ae872cc7ebadc69784ff8a58fb80f5d38052"
+  "envelope_id": "95cf1a81b936f349dc82f8c78c6cfc617020ba995318c817141b5ae37ef7e5bd"
 }
