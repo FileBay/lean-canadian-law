@@ -2294,3 +2294,14 @@ official texts must verify every extent limit (`docs/rule-shape.md`),
 accessory-amount clause, relational qualifier, conjunctive
 external-Act predicate, and shared gap-note reference in both
 `statement` and `conditions`.
+
+### 120. Bilingual waiting-period divergence omitted
+
+An encoding preserves one language's waiting-period formulation
+without recording a materially different threshold formulation
+in the other official language. Instance: Bankruptcy and
+Insolvency Act, s. 178(1.1), English "after five years" and
+French "depuis au moins cinq ans". Check: no complete
+mechanical form; bilingual rule review compares temporal
+threshold wording in both official texts and records a
+divergence without deciding which version controls.
