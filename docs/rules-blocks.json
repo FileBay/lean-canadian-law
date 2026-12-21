@@ -13243,6 +13243,7 @@
           "scope": "167 current rules, all eight fields, English/French statutory comparison and error-pattern screen",
           "found": "One missing override field: BIA-155 has no subjectTo edges to encoded summary-administration child rules 155(a), (b), (c), (d), (d.1), and (e)–(k), despite the chapeau “The following provisions apply to the summary administration of estates under this Act” / “Dans l’administration sommaire des actifs sous l’autorité de la présente loi, les dispositions suivantes s’appliquent”. Pattern 80/101. Its existing summary-administration condition is present and correct. No rule files were edited.",
           "artifact": "verifications/bia-claims-priorities/openai-codex-gpt-6-luna-2026-12-21.md and verifications/bia-claims-priorities/openai-codex-gpt-6-luna-2026-12-21.json",
+          "clearsJudgementQueue": false,
           "notChecked": [
             "case law",
             "guidance divergence",
