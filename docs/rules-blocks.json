@@ -8645,6 +8645,23 @@
           ],
           "statementHash": "stmt-bb984339",
           "clearsJudgementQueue": false
+        },
+        {
+          "layer": "cross-family-judge",
+          "who": "Independent blind lawyer agent, Google Gemini (Gemini Helium, Medium), different model family from drafter (OpenAI Codex GPT-6 family)",
+          "date": "2026-12-21",
+          "sourceVersion": "855cdfc65207a6906c414e09a77d7f93267c5356",
+          "scope": "10 rules and 80 fields (kind, actor, statement, conditions, amounts, formula, overrides, defLinks) in English and French Criminal Code, point-in-time 2026-07-18",
+          "found": "none (80/80 fields ok, 0 wrong, 0 missing, 0 contestable; 2 marked gap calls confirmed: unlinked s. 2 offender definition on CC-715.23 and s. 715.233/715.241 non-testimonial jury-evidence seam on CC-715.233-JURY; 0 disagreements with prior Steward final reading)",
+          "artifact": "verifications/cc-remote-attendance-a/google-gemini-2026-12-21.json",
+          "artifactSha256": "a898f43c60c2e957ced7323142d262676ae885675a765c2ff5a2e7accd63c1bc",
+          "notChecked": [
+            "case law",
+            "guidance divergence",
+            "provisions outside the closure",
+            "versions after the pinned date"
+          ],
+          "statementHash": "stmt-bb984339"
         }
       ],
       "dependsOn": [
