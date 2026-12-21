@@ -7647,6 +7647,7 @@
           "scope": "All 52 rules, all 8 fields (416 rule-fields), official English and French C-46 ss. 679-685 (s. 681 repealed).",
           "found": "399 ok, 3 wrong (CC-682-2.overrides and CC-682-2-d.overrides reversed dispensation exception edges; CC-683-3.conditions falsely conjoins prerequisites of two independent powers), 1 missing (CC-682-2-DISPENSE.overrides missing exception edges to 682(2) and 682(2)(d)), 13 contestable (CC-679-7.overrides, CC-679-8.overrides, CC-682-2/2-d/2-DISPENSE.conditions, CC-683-3.statement, CC-683-3-COSTS.overrides, plus Layer 6 bilingual escalations on CC-683-6 statement/conditions and CC-685-1-REFER/DISMISS statement/conditions). Confirmed CC-683-7 accounting T1 flag is non-defect.",
           "artifact": "verifications/cc-appeals-indictable-procedure/google-gemini-4-hydrogen-high-2026-12-20.md and .json",
+          "clearsJudgementQueue": true,
           "notChecked": [
             "case law",
             "guidance divergence",
