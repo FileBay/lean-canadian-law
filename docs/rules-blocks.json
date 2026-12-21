@@ -9616,6 +9616,23 @@
           ],
           "statementHash": "stmt-0d539eb2",
           "clearsJudgementQueue": false
+        },
+        {
+          "layer": "second-reading",
+          "who": "Independent lawyer agent, Google Gemini (google/gemini-helium-medium), bilingual EN/FR XML",
+          "date": "2026-12-21",
+          "sourceVersion": "Justice Canada C-46 EN/FR, 855cdfc65207a6906c414e09a77d7f93267c5356, pit-date 2026-07-18, inforce-start-date 2018-12-18 (ss. 810.1 and 810.2 inforce 2015-03-31)",
+          "scope": "49 rules x 8 fields (392 fields) across ss. 810.1 and 810.2, blind to prior raw verdicts during judging; EN and FR XML compared side by side.",
+          "found": "386 ok, 0 wrong, 0 missing, 6 contestable (2 statement on CC-810.1-5/CC-810.2-8 citing R. v. Penunsi outside XML text; 4 conditions on CC-810.1-3.02-h/i and CC-810.2-4.1-f/g where statutory 'if' triggers sit in statement only). Filed as second-reading because docs/rules-blocks.json on main does not record the drafter's model family.",
+          "artifact": "verifications/cc-summary-peace-bond-personal-injury/google-gemini-2026-12-21.json",
+          "artifactSha256": "8d588bbd4318ba46b32668ffa0a6405bb771c7e4d843e328e",
+          "notChecked": [
+            "case law",
+            "guidance divergence",
+            "provisions outside the closure",
+            "versions after the pinned date"
+          ],
+          "statementHash": "stmt-0d539eb2"
         }
       ],
       "dependsOn": [
