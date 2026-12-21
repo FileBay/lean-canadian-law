@@ -18,12 +18,15 @@
   ],
   "assumptions": [
     "Actor in scope = the Act. Each premise supplies the complete finding, including internal alternatives. Each defeat is a finding that the named exception or subject-to qualification displaces the local rule. Other edges are outside this test.",
-    "candidate means the subject is being tested under this definition or deeming rule. Duties and prohibitions test breach. Other categories test local consideration of a candidate. No final legal outcome is established."
+    "candidate means the subject is being tested under this definition or deeming rule. Duties and prohibitions test breach. Other categories test local consideration of a candidate. No final legal outcome is established.",
+    "p1 = Paragraph (e) applies only to property acquired after November 12, 1981 and excludes non-arm's-length acquisitions (ignoring s. 251(5)(b) rights) to which subsection 1102(14) applies",
+    "p2 = The Canadian-creator carve-out in paragraph (e) applies only to subparagraphs (e)(i) and (e)(ii), not subparagraphs (e)(iii) or (e)(iv)",
+    "The additional typed condition uses the existing CcaCase evaluator as an input to the disposition. Its internal correctness is outside this correspondence."
   ],
   "readings": {
-    "encoded_statement": "The classes of property in Part XI and Schedule II are deemed not to include property: (a) whose cost is currently deductible (reading the Act without ss. 66–66.4), (a.1) Canadian renewable and conservation expense (Reg 1219), (b) inventory, (c) property not acquired for gaining or producing income, (d) SR&ED expenditure property under s. 37, (e) non-Canadian art/tapestries/antiques meeting cost/age thresholds ($200 art, $215/sq m tapestry, pre-1900 engraving, >100-year antique costing >= $1,000), and remaining specialized exclusions in paragraphs (f)-(l) (summarized in prose).",
-    "formal_gate": "actor & candidate",
-    "scope": "ita-cca 1102(1) (ITR-1102-1). Local definition disposition on supplied findings subject to named defeaters, testing actor & candidate."
+    "encoded_statement": "The classes of property in Part XI and Schedule II are deemed not to include property: (a) whose cost is currently deductible (reading the Act without ss. 66–66.4), (a.1) Canadian renewable and conservation expense (Reg 1219), (b) inventory, (c) property not acquired for gaining or producing income, (d) SR&ED expenditure property under s. 37, (e) property acquired after November 12, 1981 (other than non-arm's-length acquisitions ignoring s. 251(5)(b) rights where Reg 1102(14) applies) that is (i) artwork >= $200, (ii) hand-woven tapestry/carpet or handmade appliqué >= $215/sq m (other than (i) or (ii) created by a Canadian within Reg 1104(10)(a) at creation time), (iii) pre-1900 engraving/etching/lithograph/woodcut/map/chart, or (iv) >100-year antique >= $1,000, and remaining specialized exclusions in paragraphs (f)-(l) (summarized in prose).",
+    "formal_gate": "actor & p1 & p2 & candidate & typed",
+    "scope": "ita-cca 1102(1) (ITR-1102-1). Local definition disposition on supplied findings subject to named defeaters, testing actor & p1 & p2 & candidate & typed."
   },
   "unresolved": [
     "Independent bilingual review, factual findings, external dependencies and ultimate legal effect remain outside this proof."

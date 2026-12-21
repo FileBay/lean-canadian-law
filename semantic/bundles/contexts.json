@@ -34457,12 +34457,12 @@
   },
   "calaw-bia-claims-priorities-bia-113-3-gate": {
     "bundle": "interp-bia-claims-priorities-bia-113-3-gate-v1",
-    "sha256": "71c71e8b78a65e14793f0e19062919b1ac75c5f14bc054a50415cd8f68321b7c",
+    "sha256": "581764dae7bc10b1a7927877cab50de87e6cf739285619da519e091d60a0060e",
     "input_context": [
-      "Actor in scope = relatives, officers, directors and employees of the bankrupt. Each premise supplies the complete finding, including internal alternatives. Each defeat is a finding that the named exception or subject-to qualification displaces the local rule. Other edges are outside this test.",
+      "Actor in scope = the bankrupt's father, mother, child, sister, brother, uncle or aunt by blood, adoption, marriage or common-law partnership, or the bankrupt's spouse or common-law partner; where the bankrupt is a corporation, any officer, director or employee of the bankrupt corporation; and where the bankrupt is a corporation, any wholly owned subsidiary corporation or any officer, director or employee of that subsidiary. Each premise supplies the complete finding, including internal alternatives. Each defeat is a finding that the named exception or subject-to qualification displaces the local rule. Other edges are outside this test.",
       "performed means the forbidden conduct occurred. Duties and prohibitions test breach. Other categories test local consideration of a candidate. No final legal outcome is established.",
-      "p1 = The voter is a person listed in 113(3)(a), (b) or (c)",
-      "p2 = For inspectors only: no court permission"
+      "p1 = For voting on the appointment of inspectors, the court has not given permission",
+      "p2 = If the court gives permission, any condition it imposes must be met"
     ],
     "original_domain": {},
     "evaluator": "CaLaw.Semantics.NextOtherBiaClaimsPriorities.rule_BIA_113_3.evaluate",
@@ -37358,11 +37358,11 @@
   },
   "calaw-bia-discharge-bia-178-1.1-gate": {
     "bundle": "interp-bia-discharge-bia-178-1.1-gate-v1",
-    "sha256": "30e7c779100fe6ad72636e66bfbb8ce6667561f5cb9f0419af7d4e2824a12f3d",
+    "sha256": "6894e57369a1332ac0a4deb7d6983e110fecaeb8d20d46f6dc1706301e789620",
     "input_context": [
       "Actor in scope = the court. Each premise supplies the complete finding, including internal alternatives. Each defeat is a finding that the named exception or subject-to qualification displaces the local rule. Other edges are outside this test.",
       "invoked means the actor seeks to exercise the power. Duties and prohibitions test breach. Other categories test local consideration of a candidate. No final legal outcome is established.",
-      "p1 = The bankrupt has a debt referred to in paragraph 178(1)(g) or (g.1). EN: At any time after five years after the day on which the bankrupt ceases to be a full- or part-time student or eligible apprentice under the applicable Act or enactment. FR: The bankrupt has ceased to be a full- or part-time student or eligible apprentice under the applicable law for at least five years; the EN and FR time-threshold wording differs.",
+      "p1 = The bankrupt has a debt referred to in paragraph 178(1)(g) or (g.1). At any time after five years after the day on which the bankrupt ceases to be a full- or part-time student or eligible apprentice, as the case may be, under the applicable Act or enactment (French: 'depuis au moins cinq ans', at least five years; English: 'after five years'; exact boundary not resolved here)",
       "p2 = On application",
       "p3 = The court is satisfied that (a) the bankrupt has acted in good faith in connection with the bankrupt's liabilities under the debt; and (b) the bankrupt has and will continue to experience financial difficulty to such an extent that the bankrupt will be unable to pay the debt.",
       "clear1 excludes defeat by 178(1)"
@@ -37870,13 +37870,15 @@
   },
   "calaw-bia-property-exemptions-bia-69-1-d-gate": {
     "bundle": "interp-bia-property-exemptions-bia-69-1-d-gate-v1",
-    "sha256": "0e558b60ca1552f770c317b8957d35b430cd07b9e07bf9df06c905dad27d3248",
+    "sha256": "c377b8d13d6abe5a9418aed25ab9126df3ac7c0622a98da11b22665ae5e9d460",
     "input_context": [
       "Actor in scope = Her Majesty in right of a province. Each premise supplies the complete finding, including internal alternatives. Each defeat is a finding that the named exception or subject-to qualification displaces the local rule. Other edges are outside this test.",
       "performed means the forbidden conduct occurred. Duties and prohibitions test breach. Other categories test local consideration of a candidate. No final legal outcome is established.",
-      "p1 = The insolvent person is a debtor under the provincial legislation",
-      "p2 = The provincial provision has a similar purpose to ITA 224(1.2) or refers to it",
-      "p3 = The sum is a withheld or deducted income-tax-like amount, or is of the same nature as a CPP contribution under a provincial pension plan (either)"
+      "p1 = The stay applies from the filing of a notice of intention under section 50.4 by the insolvent person until the filing of a proposal under subsection 62(1) in respect of the insolvent person or the bankruptcy of the insolvent person (subject to the section 69(1) gate and overrides)",
+      "p2 = The insolvent person is a debtor under the provincial legislation",
+      "p3 = The provincial provision has a similar purpose to subsection 224(1.2) of the Income Tax Act or refers to that subsection",
+      "p4 = Applies only to the extent that the provision provides for the collection of a sum, and of any related interest, penalties or other amounts",
+      "p5 = The sum either (i) has been withheld or deducted by a person from a payment to another person and is in respect of a tax similar in nature to the income tax imposed on individuals under the Income Tax Act, or (ii) is of the same nature as a contribution under the Canada Pension Plan if the province is a province providing a comprehensive pension plan as defined in subsection 3(1) of the Canada Pension Plan and the provincial legislation establishes a provincial pension plan as defined in that subsection"
     ],
     "original_domain": {},
     "evaluator": "CaLaw.Semantics.NextOtherBiaPropertyExemptions.rule_BIA_69_1_d.evaluate",
@@ -44093,12 +44095,12 @@
   },
   "calaw-bia-surplus-income-bia-68-11-gate": {
     "bundle": "interp-bia-surplus-income-bia-68-11-gate-v1",
-    "sha256": "4ae81ac34e5bae23f0a5ccc948f8928359c7be85b929ab38fa38ab363bd3ea36",
+    "sha256": "ec5b804a330ce78df0b107be43a8e73c4d9f8a29057b23296b61292e2c5a2d3e",
     "input_context": [
       "Actor in scope = the court. Each premise supplies the complete finding, including internal alternatives. Each defeat is a finding that the named exception or subject-to qualification displaces the local rule. Other edges are outside this test.",
       "invoked means the actor seeks to exercise the power. Duties and prohibitions test breach. Other categories test local consideration of a candidate. No final legal outcome is established.",
       "p1 = (a) salary, wages or other remuneration for services performed by the bankrupt for a person employing the bankrupt, or (b) payment or commission for services performed by the bankrupt for a person",
-      "p2 = Where the person is related to the bankrupt (the words close paragraph (b) in the text; the text layer does not settle whether they also govern paragraph (a))",
+      "p2 = The employer (under paragraph (a)) or other person (under paragraph (b)) is related to the bankrupt (enacted French text: 'si ces personnes sont liées au failli')",
       "p3 = Not where it appears to the court that the services have been performed for the benefit of the bankrupt and are not of any substantial benefit to the person for whom they were performed"
     ],
     "original_domain": {},
@@ -98587,11 +98589,11 @@
   },
   "calaw-eta-registration-filing-rf-229-2-gate": {
     "bundle": "interp-eta-registration-filing-rf-229-2-gate-v1",
-    "sha256": "7e549bbbb6d524f031bd50874b3b0e0fe6a4d2028a266c7975a759ea4b28f4d6",
+    "sha256": "fa60008e31b3b4c2d0dabc0c480032baf57147ff74567aacfaedd830cf8e5cea",
     "input_context": [
       "Actor in scope = the Minister. Each premise supplies the complete finding, including internal alternatives. Each defeat is a finding that the named exception or subject-to qualification displaces the local rule. Other edges are outside this test.",
       "performed means the forbidden conduct occurred. Duties and prohibitions test breach. Other categories test local consideration of a candidate. No final legal outcome is established.",
-      "p1 = all returns known to the Minister required at or before that time under the seven listed Acts have been filed",
+      "p1 = any return of which the Minister has knowledge that is required to be filed at or before that time by the person under the Excise Tax Act, Income Tax Act, Air Travellers Security Charge Act, Excise Act, 2001, Underused Housing Tax Act, Select Luxury Items Tax Act, or Global Minimum Tax Act has not been filed with the Minister",
       "clear1 excludes defeat by 229(1)",
       "The additional typed condition uses the existing EtaRfEnv evaluator as an input to the disposition. Its internal correctness is outside this correspondence."
     ],
@@ -105367,10 +105369,13 @@
   },
   "calaw-ita-cca-itr-1102-1-gate": {
     "bundle": "interp-ita-cca-itr-1102-1-gate-v1",
-    "sha256": "4871a06d6d7f672be852181e00d25fe211344b2b682273e034db9019477c3f28",
+    "sha256": "0f0d26b3b9ce813af51b01389cb7feef9bb17222de9419a692bb449718f745e9",
     "input_context": [
       "Actor in scope = the Act. Each premise supplies the complete finding, including internal alternatives. Each defeat is a finding that the named exception or subject-to qualification displaces the local rule. Other edges are outside this test.",
-      "candidate means the subject is being tested under this definition or deeming rule. Duties and prohibitions test breach. Other categories test local consideration of a candidate. No final legal outcome is established."
+      "candidate means the subject is being tested under this definition or deeming rule. Duties and prohibitions test breach. Other categories test local consideration of a candidate. No final legal outcome is established.",
+      "p1 = Paragraph (e) applies only to property acquired after November 12, 1981 and excludes non-arm's-length acquisitions (ignoring s. 251(5)(b) rights) to which subsection 1102(14) applies",
+      "p2 = The Canadian-creator carve-out in paragraph (e) applies only to subparagraphs (e)(i) and (e)(ii), not subparagraphs (e)(iii) or (e)(iv)",
+      "The additional typed condition uses the existing CcaCase evaluator as an input to the disposition. Its internal correctness is outside this correspondence."
     ],
     "original_domain": {},
     "evaluator": "CaLaw.Semantics.NextOtherCapitalCostAllowance.rule_ITR_1102_1.evaluate",
@@ -106348,10 +106353,12 @@
   },
   "calaw-ita-corp-basics-ita-125-10-gate": {
     "bundle": "interp-ita-corp-basics-ita-125-10-gate-v1",
-    "sha256": "45a5c1b72121f31e21bb224204ddbf17d3d6a83e067e661eb998d96bc5a25954",
+    "sha256": "156c3da9df2f61065e3a2f9ae708a0f2dda855e6f563e990244bd8502c6641b1",
     "input_context": [
       "Actor in scope = the Act. Each premise supplies the complete finding, including internal alternatives. Each defeat is a finding that the named exception or subject-to qualification displaces the local rule. Other edges are outside this test.",
-      "candidate means the subject is being tested under this definition or deeming rule. Duties and prohibitions test breach. Other categories test local consideration of a candidate. No final legal outcome is established."
+      "candidate means the subject is being tested under this definition or deeming rule. Duties and prohibitions test breach. Other categories test local consideration of a candidate. No final legal outcome is established.",
+      "p1 = The amount is income from an active business of the corporation for the year from the provision of services or property to another corporation with which the corporation is associated",
+      "p2 = The amount is not deductible by the associated corporation for its taxation year in respect of an amount included in the associated corporation's income that is (i) referred to in any of clauses 125(1)(a)(i)(A) to (C) or (ii) reasonable to consider as attributable to or derived from an amount referred to in clause 125(1)(a)(i)(C)"
     ],
     "original_domain": {},
     "evaluator": "CaLaw.Semantics.NextOtherCorpBasics.rule_ITA_125_10.evaluate",
@@ -106436,10 +106443,10 @@
   },
   "calaw-ita-corp-basics-ita-125-4-gate": {
     "bundle": "interp-ita-corp-basics-ita-125-4-gate-v1",
-    "sha256": "dd423892347906ecff3a8ec64cf28316ae4020b10a6c08c3de63c42a178962c6",
+    "sha256": "1c3251b70dc72191ca4d7ea74d8d9db673221807930ee84df9da14a05b72114c",
     "input_context": [
       "Actor in scope = the Minister. Each premise supplies the complete finding, including internal alternatives. Each defeat is a finding that the named exception or subject-to qualification displaces the local rule. Other edges are outside this test.",
-      "invoked means the actor seeks to exercise the power. Duties and prohibitions test breach. Other categories test local consideration of a candidate. No final legal outcome is established."
+      "performed means the required conduct was completed. Duties and prohibitions test breach. Other categories test local consideration of a candidate. No final legal outcome is established."
     ],
     "original_domain": {},
     "evaluator": "CaLaw.Semantics.NextOtherCorpBasics.rule_ITA_125_4.evaluate",
@@ -106561,7 +106568,7 @@
   },
   "calaw-ita-corp-basics-ita-125-7-aaii-gate": {
     "bundle": "interp-ita-corp-basics-ita-125-7-aaii-gate-v1",
-    "sha256": "6c5c64d1b64a0b0246f42144fc83f05789b87bfa9f216e6cee95877a0f719338",
+    "sha256": "ae6aa9adacd90e61450a72c87f66305e35220a7229cea91748778abcfbfc22b4",
     "input_context": [
       "Actor in scope = the Act. Each premise supplies the complete finding, including internal alternatives. Each defeat is a finding that the named exception or subject-to qualification displaces the local rule. Other edges are outside this test.",
       "candidate means the subject is being tested under this definition or deeming rule. Duties and prohibitions test breach. Other categories test local consideration of a candidate. No final legal outcome is established."
@@ -125250,13 +125257,13 @@
   },
   "calaw-ita-sred-ita-127-9-qe-gate": {
     "bundle": "interp-ita-sred-ita-127-9-qe-gate-v1",
-    "sha256": "3d2e1699c5c190922b33731042f77f959efbdcfdb8e53cef8784c5cdaafb5414",
+    "sha256": "110b513d959040dd75993d60854d4630beb03b4d177175f20b77592d1646acb4",
     "input_context": [
       "Actor in scope = the Act. Each premise supplies the complete finding, including internal alternatives. Each defeat is a finding that the named exception or subject-to qualification displaces the local rule. Other edges are outside this test.",
       "candidate means the subject is being tested under this definition or deeming rule. Duties and prohibitions test breach. Other categories test local consideration of a candidate. No final legal outcome is established.",
       "p1 = The 80 per cent rule applies to expenditures described in subparagraphs 37(1)(a)(i.01) to (iii)",
       "p2 = The exclusions in paragraphs (c) and (f) to (h) remove amounts that would otherwise be qualified expenditures",
-      "p3 = Paragraph (f) excludes the expenditure when the SR&ED is performed by another person or partnership at a time when the taxpayer and the payee ('the person or partnership to which the expenditure is paid or payable') do not deal with each other at arm's length",
+      "p3 = Paragraph (f) excludes an expenditure (other than salary or wages of an employee of the taxpayer) only to the extent that the SR&ED is performed by another person or partnership at a time when the taxpayer and the person or partnership to which the expenditure is paid or payable do not deal with each other at arm's length",
       "The additional typed condition uses the existing SredCase evaluator as an input to the disposition. Its internal correctness is outside this correspondence."
     ],
     "original_domain": {},
@@ -125691,7 +125698,7 @@
   },
   "calaw-ita-sred-ita-37-8-gate": {
     "bundle": "interp-ita-sred-ita-37-8-gate-v1",
-    "sha256": "af3011bfebda6228bc3e3364dc17c678e77290b1ba41a6051f4bc7ee35e1b3b6",
+    "sha256": "e1a468d87634ab09a59a92c8997c70258c63f63d810d2ae0262611683c203a16",
     "input_context": [
       "Actor in scope = the Act. Each premise supplies the complete finding, including internal alternatives. Each defeat is a finding that the named exception or subject-to qualification displaces the local rule. Other edges are outside this test.",
       "candidate means the subject is being tested under this definition or deeming rule. Duties and prohibitions test breach. Other categories test local consideration of a candidate. No final legal outcome is established.",

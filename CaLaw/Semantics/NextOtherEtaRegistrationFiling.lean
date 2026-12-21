@@ -1944,7 +1944,7 @@ def evaluate (x : CaseFacts) : Bool :=
 
 def reference (x : CaseFacts) : Prop :=
   x.actorInScope "the Minister" = true ∧
-    x.premise "all returns known to the Minister required at or before that time under the seven listed Acts have been filed" = true ∧
+    x.premise "any return of which the Minister has knowledge that is required to be filed at or before that time by the person under the Excise Tax Act, Income Tax Act, Air Travellers Security Charge Act, Excise Act, 2001, Underused Housing Tax Act, Select Luxury Items Tax Act, or Global Minimum Tax Act has not been filed with the Minister" = true ∧
     x.defeats "229(1)" = false ∧
     x.performed "Return-compliance restriction on net tax refund: a net tax refund shall not be paid under s. 229(1) at any time unless all returns of which the Minister has knowledge required to be filed at or before that time by the person under the Excise Tax Act, Income Tax Act, Air Travellers Security Charge Act, Excise Act, 2001, Underused Housing Tax Act, Select Luxury Items Tax Act, and Global Minimum Tax Act have been filed with the Minister (those external Acts are outside this block)." = true ∧
     typedGate x = true

@@ -741,10 +741,10 @@ def evaluate (x : CaseFacts) : Bool :=
   disposition CaLaw.Rules.BiaClaimsPriorities.rule_BIA_113_3 x
 
 def reference (x : CaseFacts) : Prop :=
-  x.actorInScope "relatives, officers, directors and employees of the bankrupt" = true ∧
-    x.premise "The voter is a person listed in 113(3)(a), (b) or (c)" = true ∧
-    x.premise "For inspectors only: no court permission" = true ∧
-    x.performed "The bankrupt's listed relatives and spouse or common-law partner, and, for a corporate bankrupt, its officers, directors and employees and any wholly owned subsidiary and its officers, directors and employees, may not vote on the appointment of a trustee, nor on the appointment of inspectors except with the court's permission and on its conditions." = true
+  x.actorInScope "the bankrupt's father, mother, child, sister, brother, uncle or aunt by blood, adoption, marriage or common-law partnership, or the bankrupt's spouse or common-law partner; where the bankrupt is a corporation, any officer, director or employee of the bankrupt corporation; and where the bankrupt is a corporation, any wholly owned subsidiary corporation or any officer, director or employee of that subsidiary" = true ∧
+    x.premise "For voting on the appointment of inspectors, the court has not given permission" = true ∧
+    x.premise "If the court gives permission, any condition it imposes must be met" = true ∧
+    x.performed "The bankrupt's father, mother, child, sister, brother, uncle or aunt by blood, adoption, marriage or common-law partnership, or the bankrupt's spouse or common-law partner, and, where the bankrupt is a corporation, any officer, director or employee of the bankrupt corporation and any wholly owned subsidiary corporation or any officer, director or employee of that subsidiary, are not entitled to vote on the appointment of a trustee, and are not entitled to vote on the appointment of inspectors except with the permission of the court and on any condition that the court may impose." = true
 
 theorem correct (x : CaseFacts) :
     reference x ↔ evaluate x = true := by

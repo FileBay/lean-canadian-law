@@ -663,14 +663,19 @@ end rule_ITR_1101_1
 
 namespace rule_ITR_1102_1
 
-abbrev CaseFacts := Findings (Unit)
+abbrev CaseFacts := Findings (CcaCase)
+
+def typedGate (x : CaseFacts) : Bool := CaLaw.Rules.CapitalCostAllowance.rule_ITR_1102_1.ccaCond.any (evalCcaCond x.facts)
 
 def evaluate (x : CaseFacts) : Bool :=
-  disposition CaLaw.Rules.CapitalCostAllowance.rule_ITR_1102_1 x
+  disposition CaLaw.Rules.CapitalCostAllowance.rule_ITR_1102_1 x && typedGate x
 
 def reference (x : CaseFacts) : Prop :=
   x.actorInScope "the Act" = true ∧
-    x.candidate "The classes of property in Part XI and Schedule II are deemed not to include property: (a) whose cost is currently deductible (reading the Act without ss. 66–66.4), (a.1) Canadian renewable and conservation expense (Reg 1219), (b) inventory, (c) property not acquired for gaining or producing income, (d) SR&ED expenditure property under s. 37, (e) non-Canadian art/tapestries/antiques meeting cost/age thresholds ($200 art, $215/sq m tapestry, pre-1900 engraving, >100-year antique costing >= $1,000), and remaining specialized exclusions in paragraphs (f)-(l) (summarized in prose)." = true
+    x.premise "Paragraph (e) applies only to property acquired after November 12, 1981 and excludes non-arm's-length acquisitions (ignoring s. 251(5)(b) rights) to which subsection 1102(14) applies" = true ∧
+    x.premise "The Canadian-creator carve-out in paragraph (e) applies only to subparagraphs (e)(i) and (e)(ii), not subparagraphs (e)(iii) or (e)(iv)" = true ∧
+    x.candidate "The classes of property in Part XI and Schedule II are deemed not to include property: (a) whose cost is currently deductible (reading the Act without ss. 66–66.4), (a.1) Canadian renewable and conservation expense (Reg 1219), (b) inventory, (c) property not acquired for gaining or producing income, (d) SR&ED expenditure property under s. 37, (e) property acquired after November 12, 1981 (other than non-arm's-length acquisitions ignoring s. 251(5)(b) rights where Reg 1102(14) applies) that is (i) artwork >= $200, (ii) hand-woven tapestry/carpet or handmade appliqué >= $215/sq m (other than (i) or (ii) created by a Canadian within Reg 1104(10)(a) at creation time), (iii) pre-1900 engraving/etching/lithograph/woodcut/map/chart, or (iv) >100-year antique >= $1,000, and remaining specialized exclusions in paragraphs (f)-(l) (summarized in prose)." = true ∧
+    typedGate x = true
 
 theorem correct (x : CaseFacts) :
     reference x ↔ evaluate x = true := by

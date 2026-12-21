@@ -17,13 +17,13 @@
     }
   ],
   "assumptions": [
-    "Actor in scope = relatives, officers, directors and employees of the bankrupt. Each premise supplies the complete finding, including internal alternatives. Each defeat is a finding that the named exception or subject-to qualification displaces the local rule. Other edges are outside this test.",
+    "Actor in scope = the bankrupt's father, mother, child, sister, brother, uncle or aunt by blood, adoption, marriage or common-law partnership, or the bankrupt's spouse or common-law partner; where the bankrupt is a corporation, any officer, director or employee of the bankrupt corporation; and where the bankrupt is a corporation, any wholly owned subsidiary corporation or any officer, director or employee of that subsidiary. Each premise supplies the complete finding, including internal alternatives. Each defeat is a finding that the named exception or subject-to qualification displaces the local rule. Other edges are outside this test.",
     "performed means the forbidden conduct occurred. Duties and prohibitions test breach. Other categories test local consideration of a candidate. No final legal outcome is established.",
-    "p1 = The voter is a person listed in 113(3)(a), (b) or (c)",
-    "p2 = For inspectors only: no court permission"
+    "p1 = For voting on the appointment of inspectors, the court has not given permission",
+    "p2 = If the court gives permission, any condition it imposes must be met"
   ],
   "readings": {
-    "encoded_statement": "The bankrupt's listed relatives and spouse or common-law partner, and, for a corporate bankrupt, its officers, directors and employees and any wholly owned subsidiary and its officers, directors and employees, may not vote on the appointment of a trustee, nor on the appointment of inspectors except with the court's permission and on its conditions.",
+    "encoded_statement": "The bankrupt's father, mother, child, sister, brother, uncle or aunt by blood, adoption, marriage or common-law partnership, or the bankrupt's spouse or common-law partner, and, where the bankrupt is a corporation, any officer, director or employee of the bankrupt corporation and any wholly owned subsidiary corporation or any officer, director or employee of that subsidiary, are not entitled to vote on the appointment of a trustee, and are not entitled to vote on the appointment of inspectors except with the permission of the court and on any condition that the court may impose.",
     "formal_gate": "actor & p1 & p2 & performed",
     "scope": "bia-claims-priorities 113(3) (BIA-113-3). Local prohibition disposition on supplied findings subject to named defeaters, testing actor & p1 & p2 & performed."
   },

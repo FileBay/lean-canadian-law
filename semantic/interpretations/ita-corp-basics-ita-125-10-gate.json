@@ -18,12 +18,14 @@
   ],
   "assumptions": [
     "Actor in scope = the Act. Each premise supplies the complete finding, including internal alternatives. Each defeat is a finding that the named exception or subject-to qualification displaces the local rule. Other edges are outside this test.",
-    "candidate means the subject is being tested under this definition or deeming rule. Duties and prohibitions test breach. Other categories test local consideration of a candidate. No final legal outcome is established."
+    "candidate means the subject is being tested under this definition or deeming rule. Duties and prohibitions test breach. Other categories test local consideration of a candidate. No final legal outcome is established.",
+    "p1 = The amount is income from an active business of the corporation for the year from the provision of services or property to another corporation with which the corporation is associated",
+    "p2 = The amount is not deductible by the associated corporation for its taxation year in respect of an amount included in the associated corporation's income that is (i) referred to in any of clauses 125(1)(a)(i)(A) to (C) or (ii) reasonable to consider as attributable to or derived from an amount referred to in clause 125(1)(a)(i)(C)"
   ],
   "readings": {
     "encoded_statement": "Computational rule: for the purpose of determining an amount for a taxation year in respect of a corporation under clause (1)(a)(i)(B) or subparagraph (1)(a)(ii.1), an amount of income is to be excluded if the amount is (a) income from an active business of the corporation for the year from the provision of services or property to another corporation with which the corporation is associated, and (b) not deductible by the associated corporation for its taxation year in respect of an amount included in the income of the associated corporation that is (i) referred to in any of clauses (1)(a)(i)(A) to (C), or (ii) reasonable to consider as being attributable to or derived from an amount referred to in clause (1)(a)(i)(C).",
-    "formal_gate": "actor & candidate",
-    "scope": "ita-corp-basics 125(10) (ITA-125-10). Local definition disposition on supplied findings subject to named defeaters, testing actor & candidate."
+    "formal_gate": "actor & p1 & p2 & candidate",
+    "scope": "ita-corp-basics 125(10) (ITA-125-10). Local definition disposition on supplied findings subject to named defeaters, testing actor & p1 & p2 & candidate."
   },
   "unresolved": [
     "Independent bilingual review, factual findings, external dependencies and ultimate legal effect remain outside this proof."
