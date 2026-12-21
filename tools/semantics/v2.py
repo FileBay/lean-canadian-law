@@ -325,16 +325,19 @@ def check_schema(package):
         raise ValueError("missing Semantica binding schema, install the complete pinned package")
 
 
-def replay(project, regenerate, jobs=1):
+def replay(project, regenerate, jobs=1, *, subset=None):
     from semantica.api import SemanticProject
 
     check_schema(files("semantica"))
     check_inputs(project)
-    expected = {sid + ".json" for sid in REQUIRED}
+    if subset is not None and (regenerate or not subset or not subset <= REQUIRED):
+        raise ValueError("only full verified sets can be regenerated")
+    expected = {sid + ".json" for sid in (REQUIRED if subset is None else subset)}
     issued = project / "semantic/certificates"
     committed = SEM / "certificates"
     for directory in ([issued] if regenerate else [issued, committed]):
-        if {p.name for p in directory.glob("*.json")} != expected:
+        inventory = {sid + ".json" for sid in REQUIRED} if directory == committed else expected
+        if {p.name for p in directory.glob("*.json")} != inventory:
             raise ValueError(f"{directory}: incomplete or unexpected certificate set")
     workspace = SemanticProject.open(project)
     envelopes = []
