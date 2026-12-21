@@ -1,7 +1,7 @@
 # Independent second reading — Initial disposition hearings
 
 - **Block:** `cc-mental-disorder-initial-hearings` (Criminal Code, ss. 672.45–672.49)
-- **Layer:** second-reading. The block entry on `main` does not record the drafter's model family, so the required classification is second-reading.
+- **Layer:** second-reading. The block entry on `main` identifies the earlier reader as "OpenAI Codex GPT-6 family, same family as drafter", establishing the drafter family as OpenAI Codex GPT-6; this reading is also OpenAI Codex GPT-6, so the required classification is second-reading.
 - **Reviewer of record:** independent lawyer agent, OpenAI Codex GPT-6
 - **Date:** 2026-12-19
 - **Statement hash:** `stmt-915bad14`
