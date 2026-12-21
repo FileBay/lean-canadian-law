@@ -499,6 +499,29 @@ theorem byDesignation_eq (f : DependantClaimFindings) :
   by_cases several : severalClaimants f <;> by_cases agreement : noAgreement f <;>
     by_cases eligible : someEligibleClaimant f <;> simp [several, agreement, eligible]
 
+/-- Under the input contract of the interpretation bundle, every supplied
+section 122.6 eligible individual is one of the claimants. The claimants'
+filter then keeps exactly the supplied eligible individuals. Lemma suggested
+in review by @cnghockey. -/
+theorem eligible_members (f : DependantClaimFindings)
+    (h : ∀ i ∈ f.eligible1226, i ∈ f.claimants) (i : Nat) :
+    i ∈ eligibleClaimants f ↔ i ∈ f.eligible1226 := by
+  simp only [eligibleClaimants, List.mem_filter, List.contains_iff_mem]
+  exact ⟨And.right, fun hi => ⟨h i hi, hi⟩⟩
+
+/-- Under the same contract, paragraph (b) has someone to name exactly when
+some eligible individual is supplied, so paragraph (c) is reached only when
+none is. -/
+theorem someEligible_iff_ne_nil (f : DependantClaimFindings)
+    (h : ∀ i ∈ f.eligible1226, i ∈ f.claimants) :
+    someEligibleClaimant f ↔ f.eligible1226 ≠ [] := by
+  constructor
+  · rintro ⟨i, -, hi⟩ empty
+    simp [empty] at hi
+  · intro nonempty
+    obtain ⟨i, hi⟩ := List.exists_mem_of_ne_nil _ nonempty
+    exact ⟨i, h i hi, hi⟩
+
 /-- Where the subsection applies, exactly one of its three paragraphs governs. -/
 theorem one_paragraph_governs (f : DependantClaimFindings) (several : severalClaimants f) :
     ((byAgreementReference f).isSome ∧ (byEligibilityReference f).isNone ∧
