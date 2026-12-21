@@ -24,7 +24,7 @@
     "The additional typed condition uses the existing IntlCase evaluator as an input to the disposition. Its internal correctness is outside this correspondence."
   ],
   "readings": {
-    "encoded_statement": "For a dividend portion prescribed to be paid out of taxable surplus (Reg. Part LIX, named gap), a Canadian resident corporation may deduct the lesser of (i) prescribed underlying foreign tax (UFT) applicable to the taxable-surplus dividend multiplied by (RTF - 1), and (ii) that taxable-surplus portion of the dividend. Typed formula computes lesser(uft x (rtf - 1), taxableSurplusDiv) (prose conditions marked debt).",
+    "encoded_statement": "For a dividend portion prescribed to be paid out of taxable surplus (Reg. Part LIX, named gap), a Canadian resident corporation may deduct the lesser of (i) prescribed underlying foreign tax (UFT) applicable to the taxable-surplus dividend multiplied by excess(RTF, 1), and (ii) that taxable-surplus portion of the dividend. Typed formula computes lesser(uft x excess(rtf, 1), taxableSurplusDiv) (prose conditions marked debt).",
     "formal_gate": "actor & p1 & p2 & invoked & typed",
     "scope": "ita-international 113(1)(b) (ITA-113-1-B). Local permission disposition on supplied findings subject to named defeaters, testing actor & p1 & p2 & invoked & typed."
   },

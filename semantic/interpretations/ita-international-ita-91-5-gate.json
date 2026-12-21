@@ -24,7 +24,7 @@
     "The additional typed condition uses the existing IntlCase evaluator as an input to the disposition. Its internal correctness is outside this correspondence."
   ],
   "readings": {
-    "encoded_statement": "Previously taxed FAPI deduction: where a Canadian resident receives a dividend on a share of a corporation that was at any time a CFA, the taxpayer may deduct, in respect of the taxable-surplus portion of the dividend, the lesser of (a) that portion minus any para. 113(1)(b) deduction, and (b) the amount, if any, by which prior para. 92(1)(a) ACB additions exceed prior para. 92(1)(b) ACB deductions. Typed formula computes lesser(taxableSurplusDividend - s113bDeduction, excess(acbAdditions, acbDeductions)) directly as written (s. 257 / non-negative para (a) floor and Reg. 5900 taxable surplus rules are named gaps; prose conditions marked debt).",
+    "encoded_statement": "Previously taxed FAPI deduction: where a Canadian resident receives a dividend on a share of a corporation that was at any time a CFA, the taxpayer may deduct, in respect of the taxable-surplus portion of the dividend, the lesser of (a) the amount by which that portion exceeds any para. 113(1)(b) deduction, and (b) the amount, if any, by which prior para. 92(1)(a) ACB additions exceed prior para. 92(1)(b) ACB deductions. Typed formula computes lesser(excess(taxableSurplusDividend, s113bDeduction), excess(acbAdditions, acbDeductions)) (Reg. 5900 taxable surplus rules are a named gap; prose conditions marked debt).",
     "formal_gate": "actor & p1 & p2 & invoked & typed",
     "scope": "ita-international 91(5) (ITA-91-5). Local permission disposition on supplied findings subject to named defeaters, testing actor & p1 & p2 & invoked & typed."
   },

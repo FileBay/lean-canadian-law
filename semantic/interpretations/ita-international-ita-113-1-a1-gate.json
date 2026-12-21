@@ -24,7 +24,7 @@
     "The additional typed condition uses the existing IntlCase evaluator as an input to the disposition. Its internal correctness is outside this correspondence."
   ],
   "readings": {
-    "encoded_statement": "For a dividend portion prescribed to be paid out of hybrid surplus (Reg. Part LIX, named gap), a Canadian resident corporation may deduct: (i) 1/2 of the hybrid-surplus dividend portion, PLUS (ii) the lesser of (A) [hybrid underlying foreign tax x (RTF - 1/2) + hybrid non-business-income tax x RTF] and (B) 1/2 of the hybrid-surplus dividend portion (so total deduction never exceeds the hybrid-surplus dividend). Typed formula computes 1/2 x hybridSurplusDiv + lesser(hybridUft x (rtf - 1/2) + hybridNbit x rtf, 1/2 x hybridSurplusDiv) (non-business-income tax definition in s. 126(7) is a named gap; prose conditions marked debt).",
+    "encoded_statement": "For a dividend portion prescribed to be paid out of hybrid surplus (Reg. Part LIX, named gap), a Canadian resident corporation may deduct: (i) 1/2 of the hybrid-surplus dividend portion, PLUS (ii) the lesser of (A) [hybrid underlying foreign tax x excess(RTF, 1/2) + hybrid non-business-income tax x RTF] and (B) 1/2 of the hybrid-surplus dividend portion (so total deduction never exceeds the hybrid-surplus dividend). Typed formula computes 1/2 x hybridSurplusDiv + lesser(hybridUft x excess(rtf, 1/2) + hybridNbit x rtf, 1/2 x hybridSurplusDiv) (non-business-income tax definition in s. 126(7) is a named gap; prose conditions marked debt).",
     "formal_gate": "actor & p1 & p2 & invoked & typed",
     "scope": "ita-international 113(1)(a.1) (ITA-113-1-A1). Local permission disposition on supplied findings subject to named defeaters, testing actor & p1 & p2 & invoked & typed."
   },

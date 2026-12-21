@@ -24,7 +24,7 @@
     "The additional typed condition uses the existing IntlCase evaluator as an input to the disposition. Its internal correctness is outside this correspondence."
   ],
   "readings": {
-    "encoded_statement": "For a taxable-surplus dividend from a foreign affiliate, a Canadian resident corporation may additionally deduct the lesser of (i) non-business-income tax (NBIT, e.g. foreign dividend withholding tax) paid by the corporation applicable to the taxable-surplus dividend multiplied by RTF, and (ii) the taxable-surplus dividend portion minus the para. 113(1)(b) deduction. Typed formula computes lesser(nbit x rtf, taxableSurplusDiv - s113bDed) directly as written (non-business-income tax definition in s. 126(7) is a named gap; prose conditions marked debt).",
+    "encoded_statement": "For a taxable-surplus dividend from a foreign affiliate, a Canadian resident corporation may additionally deduct the lesser of (i) non-business-income tax (NBIT, e.g. foreign dividend withholding tax) paid by the corporation applicable to the taxable-surplus dividend multiplied by RTF, and (ii) the amount by which the taxable-surplus dividend portion exceeds the para. 113(1)(b) deduction. Typed formula computes lesser(nbit x rtf, excess(taxableSurplusDiv, s113bDed)) (non-business-income tax definition in s. 126(7) is a named gap; prose conditions marked debt).",
     "formal_gate": "actor & p1 & p2 & invoked & typed",
     "scope": "ita-international 113(1)(c) (ITA-113-1-C). Local permission disposition on supplied findings subject to named defeaters, testing actor & p1 & p2 & invoked & typed."
   },
