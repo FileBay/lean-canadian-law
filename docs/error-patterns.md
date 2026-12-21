@@ -2180,7 +2180,7 @@ accepting `power` on an official actor; scanning `power` rules whose
 quotes pair an official actor with `shall` or `must` surfaces candidate
 rows for bilingual verification.
 
-### 112. Actor scope narrowed or misattributed across statutory limbs
+### 114. Actor scope narrowed or misattributed across statutory limbs
 
 An actor field omitted an expressly named class and assigned a separate
 entity's personnel to the principal subject. Instance: Bankruptcy and
