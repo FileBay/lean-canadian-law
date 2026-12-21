@@ -9879,6 +9879,26 @@
           ],
           "statementHash": "stmt-4860c964",
           "clearsJudgementQueue": false
+        },
+        {
+          "layer": "cross-family-judge",
+          "who": "Google Gemini (Gemini Helium Medium), independent cross-family lawyer agent",
+          "role": "independent cross-family lawyer agent",
+          "model": "Google Gemini (Gemini Helium Medium)",
+          "date": "2026-12-21",
+          "sourceVersion": "Justice Canada laws-lois-xml commit 855cdfc65207a6906c414e09a77d7f93267c5356; C-46 EN/FR pit-date 2026-07-18/lastAmendedDate 2026-07-18/current-date 2026-07-21 (EN SHA-256 acfbc183b0281f0e2817193a002a4a1893bb15abf8ebef5e761d3657b794e518; FR SHA-256 b55a7f16c667b5fbe3c6ba37d79570391e8e50f2bdde1f5c5dcf66c91831a679).",
+          "scope": "24 of 24 rules, 192 of 192 field occurrences across kind, actor, statement, conditions, amounts, formula, overrides, and defLinks (blind EN/FR pass against official C-46.xml).",
+          "found": "190 ok, 0 wrong, 0 missing, 2 contestable: (1) CC-829-2-APPEAL-COURT-NUNAVUT statement omits the second EN/FR divergence between \"other final order or determination\" and \"autre ordonnance ou décision passée en force de chose jugée\"; (2) CC-830-2-AGREED-FACTS actor (minor) lists EN-only \"the appellant\" while FR says \"les parties ne déposent par écrit un exposé conjoint des faits\" (already reserved in statement/conditions). Layer 1 EN accounting D1 flag on CC-831-INCORPORATED-PROCEDURE confirmed whole-section false positive.",
+          "artifact": "verifications/cc-summary-appeal-transcript/google-gemini-2026-12-21.json and verifications/cc-summary-appeal-transcript/google-gemini-2026-12-21.md",
+          "artifactSha256": "8928afb6dae379e4a7ec7fe61b56367d80fe0b4025c02b4d071d0eb5efc3411e",
+          "statementHash": "stmt-4860c964",
+          "clearsJudgementQueue": true,
+          "notChecked": [
+            "case law",
+            "guidance divergence",
+            "provisions outside the closure",
+            "versions after the pinned date"
+          ]
         }
       ],
       "comparators": "not-applicable",
