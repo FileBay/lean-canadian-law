@@ -5725,6 +5725,23 @@
           ],
           "statementHash": "stmt-4fa0e5e3",
           "clearsJudgementQueue": false
+        },
+        {
+          "layer": "second-reading",
+          "who": "OpenAI Codex independent lawyer agent (GPT-6)",
+          "date": "2026-12-21",
+          "sourceVersion": "Justice Canada C-46 EN/FR, 855cdfc65207a6906c414e09a77d7f93267c5356, point-in-time 2026-07-18, current to 2026-07-21",
+          "scope": "12 rules, 96 fields (all eight fields per rule) across Criminal Code Part XIX ss. 563, 563.1, 564 (repealed), and 565.",
+          "found": "95 ok, 1 missing (CC-565-3-transmit defLinks); accounting.py flags CC-565-2-reelect (documented split-rule false positive). Five gap calls recorded.",
+          "artifact": "verifications/cc-trial-re-election-consequences/openai-codex-2026-12-21.json",
+          "artifactSha256": "27073e4d1d8f8481b179a3278a2ba77a3fecb587ee9f549d1eb47978c0cb7dcf",
+          "notChecked": [
+            "case law",
+            "guidance divergence",
+            "provisions outside the closure",
+            "versions after the pinned date"
+          ],
+          "statementHash": "stmt-4fa0e5e3"
         }
       ],
       "notes": "12 rules across Part XIX ss. 563, 563.1 and 565, seven override edges, 13 definition-link uses to four landed provider IDs, three Lean combination theorems, and 20 prose conditions. Repeals at s. 564 and s. 565(1.1) are scoped source metadata. Paired Justice Canada XML verification, two discrete s. 565(2) deeming effects with conditional nonrequest and independent re-election permission, and the scoped 2019 commencement and savings are recorded. The original Gemini receipt remains historical. Rule export SHA-256 3c4793ccf21269f0344f4b717bef05033726d1fdd00f4298fe29b6c8dc12645e. Retained #1342 and #975. Statement hash stmt-4fa0e5e3, claim #1653."
