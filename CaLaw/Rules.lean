@@ -10927,6 +10927,70 @@ def PersonalInjuryBondCase.recognizanceMaximumMonths (c : PersonalInjuryBondCase
 def PersonalInjuryBondCase.committalMaximumMonths (c : PersonalInjuryBondCase) : Option Nat :=
   if PersonalInjuryBondCond.eval c c.route .committal then some 12 else none
 
+inductive MiscarriageReviewFinding where
+  | federalConviction | dangerousOffender | longTermOffender
+  deriving DecidableEq, BEq, Repr, Inhabited
+
+inductive MiscarriageReviewDelegate where
+  | barMemberInGoodStanding | retiredJudge | equivalentInMinistersOpinion
+  deriving DecidableEq, BEq, Repr, Inhabited
+
+/-- The deadline day is computed externally by applying the six-calendar-month
+period to the end of the financial year. Days use the same ordered calendar. -/
+structure MiscarriageReviewReportDates where
+  financialYearEndDay : Nat
+  deadlineDay : Nat
+  submissionDay : Nat
+  deriving Repr
+
+structure MiscarriageReviewCase where
+  qualifyingFinding : Option MiscarriageReviewFinding := none
+  reviewAndAppealRightsExhausted : Bool := false
+  partXXI1ApplicationMade : Bool := false
+  partXXI1ApplicationReceived : Bool := false
+  investigatingPartXXI1Application : Bool := false
+  delegationWritten : Bool := false
+  delegationLimitedToInvestigationPowers : Bool := false
+  qualifiedDelegate : Option MiscarriageReviewDelegate := none
+  dealingWithPartXXI1Application : Bool := false
+  ministerWantsAppealCourtAssistance : Bool := false
+  questionReferredForOpinion : Bool := false
+  reasonableBasisMiscarriageLikely : Bool := false
+  makingDecisionUnder6963_3 : Bool := false
+  decisionMadeUnder6963_3 : Bool := false
+  annualReportDates : Option MiscarriageReviewReportDates := none
+  deriving Repr, Inhabited
+
+inductive MiscarriageReviewCond where
+  | apply | prescribedApplication | review | investigate | delegate
+  | referQuestion | furnishOpinion | directTrialOrHearing | appealReferral
+  | dismiss | finalDecision | considerFactors | annualReportTimely
+  deriving DecidableEq, BEq, Repr, Inhabited
+
+def MiscarriageReviewCase.remedyGate (c : MiscarriageReviewCase) : Bool :=
+  c.dealingWithPartXXI1Application && c.reasonableBasisMiscarriageLikely
+
+def MiscarriageReviewCond.eval (c : MiscarriageReviewCase) : MiscarriageReviewCond → Bool
+  | .apply => c.qualifyingFinding.isSome && c.reviewAndAppealRightsExhausted
+  | .prescribedApplication => c.partXXI1ApplicationMade
+  | .review => c.partXXI1ApplicationReceived
+  | .investigate => c.investigatingPartXXI1Application
+  | .delegate => c.delegationWritten && c.delegationLimitedToInvestigationPowers &&
+      c.qualifiedDelegate.isSome
+  | .referQuestion => c.dealingWithPartXXI1Application && c.ministerWantsAppealCourtAssistance
+  | .furnishOpinion => c.questionReferredForOpinion
+  | .directTrialOrHearing | .appealReferral => c.remedyGate
+  | .dismiss => c.dealingWithPartXXI1Application
+  | .finalDecision => c.decisionMadeUnder6963_3
+  | .considerFactors => c.makingDecisionUnder6963_3
+  | .annualReportTimely => c.annualReportDates.isSome &&
+      c.annualReportDates.any (fun dates =>
+        dates.financialYearEndDay < dates.submissionDay && dates.submissionDay ≤ dates.deadlineDay)
+
+def MiscarriageReviewCase.newPartXXIVHearingAvailable (c : MiscarriageReviewCase) : Bool :=
+  c.remedyGate &&
+    (c.qualifyingFinding == some .dangerousOffender || c.qualifyingFinding == some .longTermOffender)
+
 structure Rule where
   id : String
   provision : String
@@ -11010,6 +11074,7 @@ structure Rule where
   intimatePartnerBondCond : Option IntimatePartnerBondCond := none
   generalPeaceBondCond : Option (GeneralPeaceBondSection × GeneralPeaceBondCond) := none
   personalInjuryBondCond : Option (PersonalInjuryBondRoute × PersonalInjuryBondCond) := none
+  miscarriageReviewCond : Option MiscarriageReviewCond := none
   commissionEvidenceCond : Option CommissionEvidenceCond := none
   ccBhtCond : Option CcBhtCond := none
   /-- Alternative sets of jointly required facts for Division IV applicability. -/
