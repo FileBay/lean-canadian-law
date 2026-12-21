@@ -9710,6 +9710,7 @@
           "scope": "All 29 rules (232 fields: 26 operative rules, 2 s. 2 definitions, 1 s. 823 repeal marker); full EN/FR XML comparison, Layers 0-2 mechanical checks, and blind judging against docs/rule-shape.md.",
           "found": "226 ok, 6 missing, 0 wrong, 0 contestable. Six minor defLinks omissions: CC-821-3 and CC-822-4 omit CC-785-SUMMARY-CONVICTION-COURT; CC-827-3 and CC-828-2 link CC-812-1 without CC-812-2; CC-2-RECOGNIZANCE and CC-2-RELEASE-ORDER omit CC-2-JUSTICE. Substantive norms across all 29 rules are ok.",
           "artifact": "verifications/cc-summary-appeal-procedure/google-gemini-2026-12-21.json",
+          "clearsJudgementQueue": true,
           "statementHash": "stmt-c796e0dd",
           "notChecked": [
             "case law",
