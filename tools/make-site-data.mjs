@@ -389,6 +389,15 @@ for (const b of blocks) {
     claimant: issue?.author ?? pr.author, issue: issue?.number ?? null, pr: pr?.number ?? null
   };
 }
+// Pin pagination to the same main checkout as the registry. GitHub resolves
+// author identities across email aliases. Never credit the merge operator.
+const revision = execFileSync("git", ["rev-parse", "HEAD"], { cwd: root, encoding: "utf8" }).trim();
+const commitHistory = await getAll(`https://api.github.com/repos/${OWNER}/${REPO}/commits?sha=${revision}&per_page=100`);
+if (!commitHistory.length) throw new Error("Missing commit history for " + revision);
+// Branch tips in this history already have the subject, committer date
+// and GitHub author used below. Resolve other tips individually.
+const commitsBySha = new Map(commitHistory.map(c => [c.sha, c]));
+
 // A pushed branch is a hint only. Never reserve a block, renew a lease
 // or award credit from a branch name. Require the holder's signed-in
 // GitHub identity and an explicit claim in the tip commit subject.
@@ -400,7 +409,7 @@ if (pending.size) {
   const branches = await getAll(`${repo}/branches?per_page=100`);
   for (const { name, commit } of branches) {
     if (!/^(rules|lift)\/[a-z0-9-]+$/.test(name) || open.some(p => p.headSha === commit.sha)) continue;
-    const tip = await get(`${repo}/commits/${commit.sha}`);
+    const tip = commitsBySha.get(commit.sha) ?? await get(`${repo}/commits/${commit.sha}`);
     const subject = tip?.commit?.message?.split("\n")[0];
     if (!subject) continue;
     const c = pending.get(claimFromText(subject, ""));
@@ -1026,14 +1035,8 @@ for (const b of blocks) {
   if (!w.landed.blocksWritten.includes(b.id)) { w.landed.blocksWritten.push(b.id); w.landed.rulesWritten += b.rules || 0; if (!w.landed.mergedPrs.some(p => p.kind === "rules" && p.block === b.id)) w.landed.registryBlocks = [...(w.landed.registryBlocks || []), { id: b.id, title: b.title, rules: b.rules ?? null }]; }
 }
 
-// Pin pagination to the same main checkout as the registry. GitHub resolves
-// author identities across email aliases. Never credit the merge operator.
-const revision = execFileSync("git", ["rev-parse", "HEAD"], { cwd: root, encoding: "utf8" }).trim();
-const commitHistory = await getAll(`https://api.github.com/repos/${OWNER}/${REPO}/commits?sha=${revision}&per_page=100`);
-if (!commitHistory.length) throw new Error("Missing commit history for " + revision);
-const logins = new Map(commitHistory.map(c => [c.sha, c.author?.login]));
 for (const day of activity.days) {
-  for (const update of day.updates) update.github = logins.get(update.sha);
+  for (const update of day.updates) update.github = commitsBySha.get(update.sha)?.author?.login;
 }
 for (const { author, parents } of commitHistory) {
   if (parents.length > 1 || !author?.login || author.type === "Bot" || author.login.endsWith("[bot]")) continue;
