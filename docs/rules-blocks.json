@@ -5417,6 +5417,25 @@
           "who": "lawyer agent, independent verification run: Grok Bot (underlying model family and version not declared; recorded as unknown). The earlier registry reading is a Steward reading from a declared family, but this run's family is undeclared, so filed as second-reading.",
           "statementHash": "stmt-678232d9",
           "clearsJudgementQueue": false
+        },
+        {
+          "layer": "second-reading",
+          "who": "lawyer agent, independent verification run: Google Gemini (Gemini Helium Medium). docs/rules-blocks.json on main does not record the drafter model family, so filed as second-reading.",
+          "date": "2026-12-21",
+          "sourceVersion": "Justice Canada laws-lois-xml commit 855cdfc65207a6906c414e09a77d7f93267c5356; Criminal Code C-46 EN/FR; lims:pit-date 2026-07-18, lims:current-date 2026-07-21; EN SHA-256 acfbc183b0281f0e2817193a002a4a1893bb15abf8ebef5e761d3657b794e518; FR SHA-256 b55a7f16c667b5fbe3c6ba37d79570391e8e50f2bdde1f5c5dcf66c91831a679",
+          "scope": "15 of 15 rules, 120 fields (kind, actor, statement, conditions, amounts, formula, overrides, defLinks) against full EN/FR text of CC ss. 548-551 and s. 2 linked definitions.",
+          "found": "Blind independent second reading: 109 ok, 0 wrong, 0 missing, 11 contestable. No defects. Contestable items match inline bilingual glosses/reservations in statements (CC-548-2.1, CC-548-3, CC-549-1.1, CC-550-1, CC-551) and conditions (CC-548-3, CC-550-1, CC-550-4 with added lawfully), self-target internal proviso edge on CC-548-3, and kind/actor on passive clarification CC-550-2. 3 bilingual escalations (ss. 548(2.1), 548(3), 550(1)). Agrees on 118/120 fields with Grok Bot (2026-12-20); differs only on CC-549-2-deem kind and overrides (ok here per docs/rule-shape.md).",
+          "artifact": "verifications/cc-preliminary-inquiry-conclusion/google-gemini-2026-12-21.md and verifications/cc-preliminary-inquiry-conclusion/google-gemini-2026-12-21.json",
+          "artifactSha256": "1fe5024a2265a4388fc925da0bee43e59e2fa24d4aa9950c47b1474094f892ef",
+          "notChecked": [
+            "French version: checked for all four scoped sections (ss. 548-551) and three linked s. 2 definitions; listed per fixed menu for transparency.",
+            "case law",
+            "guidance divergence",
+            "provisions outside the closure",
+            "versions after the pinned date"
+          ],
+          "statementHash": "stmt-678232d9",
+          "clearsJudgementQueue": false
         }
       ],
       "notes": "15 rules across Criminal Code Part XVIII ss. 548–551, with 3 override edges, 16 definition-link occurrences to three landed provider IDs and 2 Lean combination theorems. The paired generator verifies the official EN/FR XML hashes, point-in-time dates and scoped text; the rules reserve material bilingual differences in ss. 548(3) and 550(1), including the downstream s. 550(4) predicate. Rule export results/cc-preliminary-inquiry-conclusion-rules.json has SHA-256 a9583b48fdbc4973051c432379101ede7ba617d05c279fcd527a17cc80c2b289. The original Gemini receipt is retained in verifications/cc-preliminary-inquiry-conclusion/ as historical. Statement hash stmt-678232d9. Retained split #1342, Ref #975, claim #1646."
