@@ -2136,3 +2136,23 @@ verify that every provision applied or gated by the clause carries
 a `subjectTo` (or `exception` when disapplying) edge and that
 encoded targets are wired in `COMBOS`, rather than relying on
 `T1` trigger coverage.
+
+### 111. A mandatory official act carried as `power` instead of `duty`
+
+A provision that commands a statutory official (such as the Minister)
+to act when a trigger occurs — using imperative `shall` and `must` in
+English and present-indicative obligation (`attribue`, `doit`) in French
+under *Interpretation Act* s. 11 — is encoded as kind `power` (authorised
+to act on the world) rather than kind `duty` (must do something). Even
+where the official chooses how to carry out the mandate, an obligation
+over whether to act and the required total is a `duty`. Instance: Income
+Tax Act s. 125(4) (`ITA-125-4` in `ita-corp-basics`, Finding #252,
+PR #260), where the Minister shall allocate an amount and the total
+amount allocated must equal the specified amount, in English and French.
+Check: no complete mechanical form in Layer 0–1 (substring and accounting
+checks do not classify deontic `kind`). Second-reading checks compare
+`kind` against the operative verb in both official languages
+(`shall`/`must` and French present indicative vs. `may`/`peut`) before
+accepting `power` on an official actor; scanning `power` rules whose
+quotes pair an official actor with `shall` or `must` surfaces candidate
+rows for bilingual verification.
