@@ -756,6 +756,9 @@ the rule against both official language texts; preserve disjunction,
 conjunction, and additive operators explicitly rather than inferring an
 operator from labels or prose such as “total of”.
 
+### 108. A cross-referenced amount copied as a local literal
+
+A rule copied a numeric amount from a provision it incorporates by reference, making the amount look stated locally and losing the statutory qualifications attached to the reference. Instance: Income Tax Act s. 125(7), definition of “specified partnership business limit,” element M(a) refers to the business limit in s. 125(2) for a corporation not associated with other Canadian-controlled private corporations in a taxation year; `ITA-125-7-SPBL` instead recorded `$500,000` in its statement and amounts. Check: compare each encoded amount and its wording with the exact provision text; where the text incorporates another provision's amount, retain the cross-reference and link, and do not add the incorporated number as a local amount. The s. 125(2) rule owns the `$500,000` literal.
 
 ### 30. A statutory party omitted from a rule's operative summary
 
@@ -1995,7 +1998,22 @@ new or amended section to its amending Act, inspect commencement and
 transitional clauses in both languages, and compare their effective event
 date with the rule's `conditions`. No complete mechanical form.
 
-### 107. Partial refund causation encoded as all-or-nothing
+### 107. Subsection non-application narrowed to child paragraphs
+
+A provision that expressly makes a subsection inapplicable was
+encoded only as exceptions targeting selected child paragraphs,
+so the direct subsection-level displacement was missing. Instance:
+BIA s. 178(1.1) authorizes an order that subsection (1) does not
+apply to the debt, but the draft represented only exceptions to
+paragraphs 178(1)(g) and (g.1). The corrected encoding carries the
+exception edge to subsection 178(1), with the eligible-debt scope
+retained in its note. Check: compare the grammatical target of
+non-application wording with the encoded provision targets; the
+statutory reference controls, and eligibility paragraphs should not
+replace an explicit subsection target. No complete mechanical form;
+the second reading checks the target level against the full text.
+
+### 108. Partial refund causation encoded as all-or-nothing
 
 A dividend-refund allocation rule omits the statutory “to the extent
 that” (`"dans la mesure où"`) qualifier and treats a dividend that
@@ -2009,3 +2027,16 @@ the statement and conditions. Check: no complete mechanical form;
 compare each refund-causation limb in the statement and conditions
 against both official English and French texts for extent qualifiers
 and account-specific allocation.
+
+### 108. A universal condition erases a statutory alternative
+
+A condition attached to a statutory paragraph was applied to every
+limb even though the provision separately includes alternatives that
+do not satisfy it. Instance: Income Tax Act s. 37(1)(a) was described
+as requiring every current SR&ED expenditure to relate to a business
+of the taxpayer, despite subparagraphs (a)(ii)(A)–(C) and (a)(iii),
+including corporate basic or applied research with technological
+potential for unrelated business types. Check: compare each
+condition's scope with every disjunctive limb of the official
+provision, in both language versions; the second reading checks that
+the condition retains each distinct statutory alternative.
