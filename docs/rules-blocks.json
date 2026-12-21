@@ -9031,6 +9031,24 @@
           ],
           "statementHash": "stmt-18be3d27",
           "clearsJudgementQueue": false
+        },
+        {
+          "layer": "cross-family-judge",
+          "who": "Independent cross-family lawyer agent, Google Gemini (Gemini Helium Medium; isolated advisor second reading)",
+          "date": "2026-12-21",
+          "sourceVersion": "855cdfc65207a6906c414e09a77d7f93267c5356",
+          "scope": "40 rules × 8 fields (320 fields), bilingual operative C-46 Body ss. 762–769 (incl. s. 767.1) and all 15 Part XXV schedule pairs, point-in-time 2026-07-18",
+          "found": "315 ok, 1 wrong (CC-762-1 kind: applicationGate vs duty), 3 missing (CC-766-2-DELIVERY, CC-766-2-ARREST, CC-766-2-KEEPER defLinks missing CC-2-PROVINCIAL-COURT-JUDGE, Pattern 18), 1 contestable (CC-767.1-1 statement bilingual wording asymmetry EN 'suitable person' vs FR 'autre caution', escalated). 5 gap calls recorded. All 40 quotes, override edges, conditions, actors, and 15 bilingual schedule pairs verified clean.",
+          "artifact": "verifications/cc-undertakings-continuity/google-gemini-helium-medium-2026-12-21.json",
+          "artifactSha256": "bc824aacf637db378d5602e45059a53635e9a3a26c7945c699581355adfa1821",
+          "notChecked": [
+            "case law",
+            "guidance divergence",
+            "provisions outside the closure",
+            "versions after the pinned date"
+          ],
+          "statementHash": "stmt-18be3d27",
+          "clearsJudgementQueue": true
         }
       ],
       "dependsOn": [
