@@ -5773,6 +5773,23 @@
           "notChecked": [
             "Adjudication of individual proceedings, outcome-sensitive bilingual reservations, later versions and integrated CI"
           ]
+        },
+        {
+          "layer": "second-reading",
+          "who": "Independent lawyer agent (Google Gemini Helium Medium)",
+          "date": "2026-12-21",
+          "sourceVersion": "Justice Canada laws-lois-xml 855cdfc65207a6906c414e09a77d7f93267c5356, C-46 EN/FR point-in-time 2026-07-18, current to 2026-07-21",
+          "scope": "All 36 rules (288 fields) across Part XIX §§ 566, 566.1, 567, 567.1, 568, 569, 570, 571 and 572, blind to prior judge reasoning; EN+FR XML packets and mechanical checks verified.",
+          "found": "285 ok, 0 wrong, 0 missing, 3 contestable (CC-566.1-4.overrides whole-section targetEncoded false for in-slice s. 566; CC-570-1-DRAW.defLinks and CC-570-1-DELIVER.defLinks omit CC-2-PROVINCIAL-COURT-JUDGE despite conditions[1]). 0 escalations, 3 gap calls.",
+          "artifact": "verifications/cc-trial-indictment-records/google-gemini-helium-medium-2026-12-21.json",
+          "artifactSha256": "69eddc83972b3e7604c144e1e2ab349c8122753696309a4f50f3280276c593b4",
+          "statementHash": "stmt-a3aea792",
+          "notChecked": [
+            "case law",
+            "guidance divergence",
+            "provisions outside the closure",
+            "versions after the pinned date"
+          ]
         }
       ],
       "notes": "36 rules cover all 22 operative units across nine live Part XIX sections. 17 priority edges, two resolved inside the slice, and 42 links to 10 landed direct definitions. 87 prose conditions are marked Design Plan v2 debt. Twelve pre-draft fact patterns and 14 Lean golden assertions. English and French accounting and comparator checks were clean. The separate bilingual Steward reread cleared the exact correction after 11 conditions-only revisions. Code §552 is a named statutory dependency. Claim #1686, statement hash stmt-a3aea792. Split parents #1342 and #975 retain their sibling scopes."
