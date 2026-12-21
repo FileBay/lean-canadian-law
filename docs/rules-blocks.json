@@ -8756,6 +8756,21 @@
           "scope": "26 rules; full EN/FR text for s. 715.3 and ss. 715.38–715.43; docs/rule-shape.md",
           "found": "Initial pass: 12 material findings, 2 completeness/judgment-call findings, 12 not sustained; 14/26 materially right before fixes. After 14 first-pass corrections, re-judgment found one unsupported subjectTo edge on CC-715.42-4, which was removed. Final: 26/26 rules right on every reviewed field; zero remaining findings. Same-family reading; no cross-family credit.",
           "artifact": "verifications/cc-remediation-agreements-b/blind-second-reading.md and .json"
+        },
+        {
+          "layer": "cross-family-judge",
+          "who": "cross-family lawyer agent (independent judge); Google Gemini (Gemini Helium, Medium)",
+          "date": "2026-12-21",
+          "sourceVersion": "Justice Canada Criminal Code (C-46), laws-lois-xml commit 855cdfc65207a6906c414e09a77d7f93267c5356, pit-date 2026-07-18; EN sha256 acfbc183b0281f0e2817193a002a4a1893bb15abf8ebef5e761d3657b794e518; FR sha256 b55a7f16c667b5fbe3c6ba37d79570391e8e50f2bdde1f5c5dcf66c91831a679",
+          "scope": "26 rules, 208 fields (26 x 8); full EN/FR text for ss. 715.3 and 715.38-715.43",
+          "found": "206 ok, 2 missing (CC-715.38-2 conditions missing trigger On approval, Error pattern 36; CC-715.4-2B defLinks missing CC-715.3-REMEDIATION, Error pattern 18), 0 wrong, 0 contestable; CC-715.42-4 accounting T1 flag confirmed false positive; 6 minor EN/FR phrasing nuances noted.",
+          "artifact": "verifications/cc-remediation-agreements-b/google-gemini-helium-medium-2026-12-21.md and .json",
+          "notChecked": [
+            "case law",
+            "guidance divergence",
+            "provisions outside the closure",
+            "versions after the pinned date"
+          ]
         }
       ],
       "dependsOn": [
