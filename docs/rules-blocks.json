@@ -9360,6 +9360,24 @@
           ],
           "statementHash": "stmt-f38e170c",
           "clearsJudgementQueue": false
+        },
+        {
+          "layer": "second-reading",
+          "who": "Independent lawyer-agent verification run, Google Gemini family (Gemini Helium (Medium))",
+          "date": "2026-12-21",
+          "sourceVersion": "Justice Canada laws-lois-xml 855cdfc65207a6906c414e09a77d7f93267c5356",
+          "scope": "All 17 rules (136 fields), 1 deeming override edge, 37 definition links, 32 prose conditions, s. 805 repeal marker, and EN/FR C-46.xml at lims:pit-date 2026-07-18",
+          "found": "0 defects across 17 rules / 136 fields. 3 raw English accounting flags confirmed as known false positives (s. 809(5) local scope for CC-807-CAP/RESIDUE; paired CC-809-3-DEEMING edge for CC-809-3-DEFAULT). Full agreement with prior Codex second reading.",
+          "artifact": "verifications/cc-summary-conviction-adjudication/google-gemini-2026-12-21.json",
+          "artifactSha256": "5a0df42979b2e018d198a23701533880f68dccd8635d8903cf69c03cdd630f62",
+          "notChecked": [
+            "case law",
+            "guidance divergence",
+            "provisions outside the closure",
+            "versions after the pinned date"
+          ],
+          "statementHash": "stmt-f38e170c",
+          "clearsJudgementQueue": false
         }
       ],
       "dependsOn": [
