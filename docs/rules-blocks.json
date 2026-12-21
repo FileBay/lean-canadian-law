@@ -6840,6 +6840,24 @@
           ],
           "statementHash": "stmt-1ef89170",
           "clearsJudgementQueue": false
+        },
+        {
+          "layer": "second-reading",
+          "who": "independent lawyer agent: OpenAI Codex (GPT-6)",
+          "date": "2026-12-19",
+          "sourceVersion": "Justice Canada laws-lois-xml 855cdfc65207a6906c414e09a77d7f93267c5356, C-46 EN/FR, point-in-time 2026-07-18, XML current-date 2026-07-21",
+          "scope": "All 17 rules and all eight fields per rule (136 field verdicts); bilingual Body ss. 672.45–672.49",
+          "found": "129 ok, 0 wrong, 0 missing, 7 contestable fields; 5 gap calls and 6 bounded statutory questions. Golden/count checks and accounting clean; 0 unaccounted accounting items. Full CaLaw build passed.",
+          "artifact": "verifications/cc-mental-disorder-initial-hearings/openai-codex-gpt-6-2026-12-19.json",
+          "artifactSha256": "0013e2d0e8d75b63fa5215e801f2b9ca8d26142046716ecc2651487933688606",
+          "notChecked": [
+            "case law",
+            "guidance divergence",
+            "provisions outside the closure",
+            "versions after the pinned date"
+          ],
+          "statementHash": "stmt-915bad14",
+          "clearsJudgementQueue": false
         }
       ],
       "dependsOn": [
@@ -13210,6 +13228,22 @@
           "scope": "165 of 165 rules (1,320 of 1,320 fields: kind, actor, statement, conditions, amounts, formula, overrides, defLinks), English and French, every wrong, missing, and contestable verdict anchored to a verbatim substring of the official XML",
           "found": "124 of 165 rules ok on all 8 fields (1,250 of 1,320 fields ok). 18 wrong/missing defects across 13 rules (actor wrong x5: BIA-113-2, BIA-113-3, BIA-120-6, BIA-142-4, BIA-152-4; kind wrong x2: BIA-142-4, BIA-157; conditions wrong x1: BIA-149-2-T; conditions missing x8: BIA-113-2, BIA-114-1, BIA-120-6, BIA-122-2, BIA-128-2, BIA-142-4, BIA-147-2, BIA-149-3; amounts missing x2: BIA-134, BIA-149-2-T). 52 contestable points across 31 rules (kind 13, actor 7, statement 11, conditions 6, formula 4, overrides 7, defLinks 4). Bilingual pass (R. v. Daoust): 140 agree, 20 diverge-shared-meaning, 5 diverge-escalate (ss. 106(2)(a), 106(2)(b), 106(2.1), 136(1)(e), 136(1)(f)); 6 escalations total.",
           "artifact": "verifications/bia-claims-priorities/google-gemini-4-hydrogen-2026-12-10.json",
+          "notChecked": [
+            "case law",
+            "guidance divergence",
+            "provisions outside the closure",
+            "versions after the pinned date"
+          ]
+        },
+        {
+          "layer": "adversarial",
+          "who": "lawyer agent, adversarial bilingual run: OpenAI Codex gpt-6-luna (OpenAI Codex model family; run version gpt-6-luna)",
+          "date": "2026-12-21",
+          "sourceVersion": "Bankruptcy and Insolvency Act (B-3), lims pit-date 2026-06-20, src-data/laws-lois-xml snapshot 855cdfc (Laws Site Update 2026-11-16), English and French",
+          "scope": "167 current rules, all eight fields, English/French statutory comparison and error-pattern screen",
+          "found": "One missing override field: BIA-155 has no subjectTo edges to encoded summary-administration child rules 155(a), (b), (c), (d), (d.1), and (e)–(k), despite the chapeau “The following provisions apply to the summary administration of estates under this Act” / “Dans l’administration sommaire des actifs sous l’autorité de la présente loi, les dispositions suivantes s’appliquent”. Pattern 80/101. Its existing summary-administration condition is present and correct. No rule files were edited.",
+          "artifact": "verifications/bia-claims-priorities/openai-codex-gpt-6-luna-2026-12-21.md and verifications/bia-claims-priorities/openai-codex-gpt-6-luna-2026-12-21.json",
+          "clearsJudgementQueue": false,
           "notChecked": [
             "case law",
             "guidance divergence",
