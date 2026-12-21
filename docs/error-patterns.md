@@ -2180,7 +2180,7 @@ accepting `power` on an official actor; scanning `power` rules whose
 quotes pair an official actor with `shall` or `must` surfaces candidate
 rows for bilingual verification.
 
-### 112. Associated-corporation conjunctive limbs omitted from a computational definition's conditions
+### 114. Associated-corporation conjunctive limbs omitted from a computational definition's conditions
 
 Pattern 42 covers the general case of conditional definition or deeming
 rules with empty `conditions`; this narrower pattern records loss of
