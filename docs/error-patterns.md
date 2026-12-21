@@ -2025,7 +2025,23 @@ statutory reference controls, and eligibility paragraphs should not
 replace an explicit subsection target. No complete mechanical form;
 the second reading checks the target level against the full text.
 
-### 108. Partial refund causation encoded as all-or-nothing
+### 108. A statutory excess calculation paraphrased as an unclaimed remainder
+
+A rule describes an amount as the unclaimed portion of an earlier paragraph
+when the statute instead defines it as the amount, if any, by which one
+specified claimed amount exceeds a separate baseline calculated under a
+formula. Instance: Income Tax Act s. 111(1.1)(b)(iii), `ITA-111-1-1`
+(`ita-losses`, Finding #1247, fixed in PR #1248). The former statement called
+the individual limit the "unclaimed portion of paragraph (a)," omitting the
+net capital losses claimed under paragraph 111(1)(b), the amounts that would
+need to be claimed under the formula in subparagraph 111(1.1)(a)(ii) to
+produce paragraph (a), and the possible excess of the first over the second.
+Check: for statutory phrases such as "the amount, if any, by which [A]
+exceeds [B]," verify both operands and the comparison against the official
+English and French texts; do not reduce the expression to a remainder of a
+related paragraph unless the source defines it that way.
+
+### 109. Partial refund causation encoded as all-or-nothing
 
 A dividend-refund allocation rule omits the statutory “to the extent
 that” (`"dans la mesure où"`) qualifier and treats a dividend that
@@ -2040,7 +2056,7 @@ compare each refund-causation limb in the statement and conditions
 against both official English and French texts for extent qualifiers
 and account-specific allocation.
 
-### 108. A universal condition erases a statutory alternative
+### 110. A universal condition erases a statutory alternative
 
 A condition attached to a statutory paragraph was applied to every
 limb even though the provision separately includes alternatives that
@@ -2066,3 +2082,35 @@ not only arrears older than six months. Check: second reading
 compares each continuing condition separately with the official
 English and French text, preserving both the threshold and any
 different tests for distinct kinds of defaults.
+
+### 110. An application gate missing subjectTo edges to its gated provisions
+
+An `applicationGate` rule carries a `deeming` edge (or no edges)
+for the clause extending another rule, while omitting `subjectTo`
+override edges targeting the encoded and external provisions that
+the gate applies or governs. Layer 1 trigger accounting (`T1` in
+`tools/accounting.py`) misses this defect for two reasons: its
+`TRIGGERS` patterns do not match affirmative `"apply [with
+respect to]"` application clauses or `"as if <noun>"` fictions
+(`as if (provision)` matches only `section`, `subsection`, or
+`paragraph`), so `ITC-225.2-7` passes `T1` even with `overrides:
+[]`; and even where a sentence contains a matched trigger such as
+`"deemed"`, `T1` checks only sentence-span coverage by at least one
+edge rather than verifying that every applied or gated provision
+has an edge, leaving gated rules disconnected in the override
+graph and `COMBOS`. Instance: Excise Tax Act `s. 225.2(7)`
+(`ITC-225.2-7` in `eta-input-tax-credits`, Finding #524, fixed in
+PR #527): the rule carried `kind: "applicationGate"` and only one
+`deeming` edge (`targetEncoded: false`) for `"apply with respect
+to any amount that is included in the description of F in
+subsection (2) as if that amount were an input tax credit."`,
+omitting `subjectTo` override edges to encoded `169(4)`
+(`ITC-169-4`) and `169(5)` (`ITC-169-5`), as well as external
+`223(2)` (`targetEncoded: false`). Subsection `225.2(2)` supplies
+the formula element F named by the gate; it is not itself an
+overridden target. Check: audit every `applicationGate` rule's `overrides`
+list directly against both English and French statutory texts to
+verify that every provision applied or gated by the clause carries
+a `subjectTo` (or `exception` when disapplying) edge and that
+encoded targets are wired in `COMBOS`, rather than relying on
+`T1` trigger coverage.
