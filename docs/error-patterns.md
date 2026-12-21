@@ -2212,7 +2212,90 @@ second reading must compare each conjunctive or disjunctive statutory
 limb in a computational `definition` rule against its structured
 `conditions` field, including exclusions and carve-outs.
 
-### 116. Bilingual waiting-period divergence omitted
+### 116. A counterfactual restatement left circular
+
+A rule said another definition applies "as" a subsection
+restates it, without stating the operative changes made by that
+restatement. The pointer looked complete but concealed the
+substance. Instance: Income Tax Act s. 125(7),
+`ITA-125-7-AAII`, originally referred to paragraphs (a),
+(b)(iii) and the income-or-loss definition "as subsection 125(7)
+restates them", omitting the active-asset capital gain/loss
+exclusions, connected-corporation dividends, specified investment
+business income or loss, and qualifying life insurance amounts.
+Check: when a provision substitutes or restates statutory text,
+compare each substituted paragraph with the official source and
+state the operative changes; a pointer to the restatement alone
+does not encode those changes.
+
+### 117. Paragraph chapeau cutoff and carve-out omitted from a compressed multi-paragraph definition
+
+A `definition` rule summarizing a multi-paragraph enumeration drops a
+paragraph chapeau's temporal acquisition gate and internal
+non-arm's-length carve-out from both its `statement` and its
+structured `conditions` list (`conditions = []`), while retaining the
+paragraph's dollar and age thresholds in `statement` and `amounts`.
+Because the chapeau limits do not appear in `statement`, neither
+prose-vs-conditions consistency nor number accounting flags the
+omission. Instance: Income Tax Regulations (`C.R.C., c. 945`)
+paragraph `1102(1)(e)` (`ITR-1102-1` in `ita-cca`, Finding #562),
+whose summary carried the `$200`, `$215/sq m`, `pre-1900`, and
+`100-year / $1,000` thresholds but omitted the chapeau requirement that
+the property be acquired `"after November 12, 1981"` (`"après le 12
+novembre 1981"`) and the carve-out for non-arm's-length acquisitions
+(ignoring `s. 251(5)(b)` rights) where `subsection 1102(14)` applies.
+Check: no complete mechanical form; when auditing compressed
+multi-paragraph definitions, check each paragraph's own chapeau
+individually in English and French for temporal cutoffs and internal
+carve-outs, not only its inner subparagraph thresholds.
+
+### 118. Trailing subparagraph-scoped exception generalized across sibling subparagraphs
+
+A statutory exception placed after a multi-subparagraph list and
+expressly limited to named subparagraphs (`"other than any property
+described in subparagraph (i) or (ii) where..."` / `"à l'exception des
+biens visés aux sous-alinéas (i) ou (ii)..."`) is paraphrased at the
+top of the summary as governing the entire paragraph, overbroadly
+extending the exception to sibling subparagraphs outside its text.
+Instance: Income Tax Regulations (`C.R.C., c. 945`) paragraph
+`1102(1)(e)` (`ITR-1102-1` in `ita-cca`, Finding #563), where the
+statement wrote `"(e) non-Canadian art/tapestries/antiques..."`,
+improperly extending the `Reg 1104(10)(a)` Canadian-creator carve-out
+to subparagraph `(e)(iii)` (pre-1900 engravings/maps) and subparagraph
+`(e)(iv)` (`>100-year` antiques costing `>= $1,000`) when the enacted
+text limits it strictly to `(e)(i)` and `(e)(ii)`. Check: no complete
+mechanical form; second-reading checks must verify the exact
+subparagraph scope (`(i) or (ii)` vs. `(i)–(iv)`) of every trailing
+exception in both English and French XML.
+
+### 119. Extent limits, accessory amounts, and conjunctive external-Act predicates dropped in prose paraphrase
+
+A prose `statement` and `conditions` compress a multi-clause
+provision by dropping `"to the extent that"` (`"dans la mesure où"`)
+extent limits, accessory-amount clauses (`"and of any related
+interest, penalties or other amounts"`), relational actor/payment
+qualifiers, or conjunctive external-Act predicates—widening or
+distorting the rule's scope even when the `quote` and override
+edges pass Layer 0–1 checks—and may reuse shared gap-boilerplate
+constants citing external Acts not invoked by that paragraph.
+Instance: Bankruptcy and Insolvency Act `s. 69(1)(d)` (`BIA-69-1-d`
+in `bia-property-exemptions`, Finding #279, PR #285), which dropped
+`"to the extent that it provides for the collection of a sum"`
+(`"dans la mesure où elle prévoit la perception d’une somme"`),
+`"and of any related interest, penalties or other amounts"`
+(`"et des intérêts, pénalités ou autres montants y afférents"`),
+`"by a person from a payment to another person"`, `"on individuals"`
+in `conditions`, and the twin `Canada Pension Plan` `s. 3(1)`
+predicates (`"providing a comprehensive pension plan"` and
+`"establishes a provincial pension plan"`), while reusing the
+sibling `CROWN` boilerplate citing EI Act collection provisions.
+Check: no complete mechanical form. Second reading against both
+official texts must verify every extent limit (`docs/rule-shape.md`),
+accessory-amount clause, relational qualifier, conjunctive
+external-Act predicate, and shared gap-note reference in both
+`statement` and `conditions`.
+
+### 120. Bilingual waiting-period divergence omitted
 
 An encoding preserves one language's waiting-period formulation
 without recording a materially different threshold formulation
