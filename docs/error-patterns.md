@@ -2025,7 +2025,23 @@ statutory reference controls, and eligibility paragraphs should not
 replace an explicit subsection target. No complete mechanical form;
 the second reading checks the target level against the full text.
 
-### 108. Partial refund causation encoded as all-or-nothing
+### 108. A statutory excess calculation paraphrased as an unclaimed remainder
+
+A rule describes an amount as the unclaimed portion of an earlier paragraph
+when the statute instead defines it as the amount, if any, by which one
+specified claimed amount exceeds a separate baseline calculated under a
+formula. Instance: Income Tax Act s. 111(1.1)(b)(iii), `ITA-111-1-1`
+(`ita-losses`, Finding #1247, fixed in PR #1248). The former statement called
+the individual limit the "unclaimed portion of paragraph (a)," omitting the
+net capital losses claimed under paragraph 111(1)(b), the amounts that would
+need to be claimed under the formula in subparagraph 111(1.1)(a)(ii) to
+produce paragraph (a), and the possible excess of the first over the second.
+Check: for statutory phrases such as "the amount, if any, by which [A]
+exceeds [B]," verify both operands and the comparison against the official
+English and French texts; do not reduce the expression to a remainder of a
+related paragraph unless the source defines it that way.
+
+### 109. Partial refund causation encoded as all-or-nothing
 
 A dividend-refund allocation rule omits the statutory “to the extent
 that” (`"dans la mesure où"`) qualifier and treats a dividend that
@@ -2040,7 +2056,7 @@ compare each refund-causation limb in the statement and conditions
 against both official English and French texts for extent qualifiers
 and account-specific allocation.
 
-### 108. A universal condition erases a statutory alternative
+### 110. A universal condition erases a statutory alternative
 
 A condition attached to a statutory paragraph was applied to every
 limb even though the provision separately includes alternatives that
@@ -2052,8 +2068,76 @@ potential for unrelated business types. Check: compare each
 condition's scope with every disjunctive limb of the official
 provision, in both language versions; the second reading checks that
 the condition retains each distinct statutory alternative.
+### 110. A bar encoded as an exemption
 
-### 110. A mandatory official act carried as `power` instead of `duty`
+A provision that bars an act unless a condition is met—while
+displacing a general duty—is encoded with `kind` `exemption` instead
+of `prohibition`. Unlike a true exemption (`"shall not be required"`
+/ `"n’est pas requise"`, or `"need not"` / `"il n’est pas nécessaire"`),
+which merely lifts a duty and leaves the actor free to act, a bar
+flips the default to non-performance until a releasing condition is
+satisfied; the displacement belongs on the `exception` override edge,
+leaving `kind` to carry the provision's own operative norm. Instance:
+Bankruptcy and Insolvency Act s. 155(c) (`BIA-155-c` in
+`bia-claims-priorities`, Finding #257, fixed in PR #265), where
+`"a notice of the bankruptcy shall not be published in a local
+newspaper unless..."` / `"avis de la faillite ne peut être publié
+dans un journal local à moins que..."` was encoded as `exemption`
+alongside `BIA-155-b` (`"shall not be required"`) because it displaces
+the s. 102(4) publication duty (`BIA-102-4`). Check: no complete
+mechanical form; trigger and override accounting pass because the
+`exception` edge is already present. A candidate screen is any
+`exemption` rule whose quote contains `"shall not"` without `"be
+required"`, or whose French text reads `"ne peut"`, sent to second
+reading to check `kind` against both English and French operative
+verbs before its override edges.
+### 109. Continuing threshold collapsed into recurrence shorthand
+
+A provision's ongoing test was shortened to whether a breach
+"remains" or "recurs," dropping a duration that still governs
+whether an uncured default is permitted. Instance: Bankruptcy
+and Insolvency Act s. 69.2(4)(b), where "only while none
+remains so" / "only while none recurs" omitted the requirement
+that another default remain uncured for more than six months;
+the ongoing interest-arrears test also applies to any arrears,
+not only arrears older than six months. Check: second reading
+compares each continuing condition separately with the official
+English and French text, preserving both the threshold and any
+different tests for distinct kinds of defaults.
+
+### 110. An application gate missing subjectTo edges to its gated provisions
+
+An `applicationGate` rule carries a `deeming` edge (or no edges)
+for the clause extending another rule, while omitting `subjectTo`
+override edges targeting the encoded and external provisions that
+the gate applies or governs. Layer 1 trigger accounting (`T1` in
+`tools/accounting.py`) misses this defect for two reasons: its
+`TRIGGERS` patterns do not match affirmative `"apply [with
+respect to]"` application clauses or `"as if <noun>"` fictions
+(`as if (provision)` matches only `section`, `subsection`, or
+`paragraph`), so `ITC-225.2-7` passes `T1` even with `overrides:
+[]`; and even where a sentence contains a matched trigger such as
+`"deemed"`, `T1` checks only sentence-span coverage by at least one
+edge rather than verifying that every applied or gated provision
+has an edge, leaving gated rules disconnected in the override
+graph and `COMBOS`. Instance: Excise Tax Act `s. 225.2(7)`
+(`ITC-225.2-7` in `eta-input-tax-credits`, Finding #524, fixed in
+PR #527): the rule carried `kind: "applicationGate"` and only one
+`deeming` edge (`targetEncoded: false`) for `"apply with respect
+to any amount that is included in the description of F in
+subsection (2) as if that amount were an input tax credit."`,
+omitting `subjectTo` override edges to encoded `169(4)`
+(`ITC-169-4`) and `169(5)` (`ITC-169-5`), as well as external
+`223(2)` (`targetEncoded: false`). Subsection `225.2(2)` supplies
+the formula element F named by the gate; it is not itself an
+overridden target. Check: audit every `applicationGate` rule's `overrides`
+list directly against both English and French statutory texts to
+verify that every provision applied or gated by the clause carries
+a `subjectTo` (or `exception` when disapplying) edge and that
+encoded targets are wired in `COMBOS`, rather than relying on
+`T1` trigger coverage.
+
+### 111. A mandatory official act carried as `power` instead of `duty`
 
 A provision that commands a statutory official (such as the Minister)
 to act when a trigger occurs — using imperative `shall` and `must` in
@@ -2072,17 +2156,3 @@ checks do not classify deontic `kind`). Second-reading checks compare
 accepting `power` on an official actor; scanning `power` rules whose
 quotes pair an official actor with `shall` or `must` surfaces candidate
 rows for bilingual verification.
-
-### 109. Continuing threshold collapsed into recurrence shorthand
-
-A provision's ongoing test was shortened to whether a breach
-"remains" or "recurs," dropping a duration that still governs
-whether an uncured default is permitted. Instance: Bankruptcy
-and Insolvency Act s. 69.2(4)(b), where "only while none
-remains so" / "only while none recurs" omitted the requirement
-that another default remain uncured for more than six months;
-the ongoing interest-arrears test also applies to any arrears,
-not only arrears older than six months. Check: second reading
-compares each continuing condition separately with the official
-English and French text, preserving both the threshold and any
-different tests for distinct kinds of defaults.
