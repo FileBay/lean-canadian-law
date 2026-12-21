@@ -9660,6 +9660,23 @@
           ],
           "statementHash": "stmt-e8ffc574",
           "clearsJudgementQueue": false
+        },
+        {
+          "layer": "second-reading",
+          "who": "Independent lawyer agent, Google Gemini (Gemini Helium Medium runner with isolated second-reading check)",
+          "date": "2026-12-21",
+          "sourceVersion": "Justice Canada C-46 EN/FR, 855cdfc65207a6906c414e09a77d7f93267c5356, pit-date 2026-07-18, current-to 2026-07-21; SOR-2014-304 / DORS-2014-304 pit-date 2018-11-23, current-to 2025-07-24",
+          "scope": "All 46 rules, 368 fields (8 fields per rule), EN+FR bilingual pass",
+          "found": "363 ok, 5 contestable (conditions x3: CC-810.22-2-a, CC-810.22-2-b, CC-810.4-4; amounts x2: CC-810.3-6-FIRST, CC-810.3-6-LATER), 0 wrong, 0 missing. 4 gap calls preserved.",
+          "artifact": "verifications/cc-summary-recognizance-administration/google-gemini-2026-12-21.json",
+          "artifactSha256": "4e0c6d4c1d9371a26b30fa09b76f646baad841a8988a2e2edc8bb7ee4152d458",
+          "notChecked": [
+            "case law",
+            "guidance divergence",
+            "provisions outside the closure",
+            "versions after the pinned date"
+          ],
+          "statementHash": "stmt-e8ffc574"
         }
       ],
       "dependsOn": [
