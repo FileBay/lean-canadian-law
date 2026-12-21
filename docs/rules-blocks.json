@@ -7486,6 +7486,24 @@
           ],
           "statementHash": "stmt-1ef89170",
           "clearsJudgementQueue": false
+        },
+        {
+          "layer": "cross-family-judge",
+          "who": "Independent cross-family lawyer agent, Google Gemini (Gemini Helium (Medium))",
+          "date": "2026-12-21",
+          "sourceVersion": "Justice Canada laws-lois-xml 855cdfc65207a6906c414e09a77d7f93267c5356, C-46 EN/FR, pit-date 2026-07-18, current-date 2026-07-21",
+          "scope": "12 rules across 96 fields (12 x 8: kind, actor, statement, conditions, amounts, formula, overrides, defLinks), bilingual C-46 ss. 672.851 and 672.852",
+          "found": "0 defects (96/96 fields ok). 1 gap call (external s. 672.51 operative subsections). 3 bilingual escalations already reserved in rule statements (s. 672.851(2) substantial interest/intérêt réel, s. 672.851(7)(a) clear information/renseignements concluants, s. 672.852(2) and/ou). 0 disagreements with prior Steward run.",
+          "artifact": "verifications/cc-mental-disorder-stays/google-gemini-helium-medium-2026-12-21.json",
+          "artifactSha256": "6f92863d590ef1241cdd8cb3477bdb8aa39a2e97b38a355a87bba8645d291123",
+          "notChecked": [
+            "case law",
+            "guidance divergence",
+            "provisions outside the closure",
+            "versions after the pinned date"
+          ],
+          "statementHash": "stmt-c79d4357",
+          "clearsJudgementQueue": true
         }
       ],
       "dependsOn": [
