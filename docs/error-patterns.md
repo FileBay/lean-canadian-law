@@ -2091,7 +2091,7 @@ mechanical form; trigger and override accounting pass because the
 required"`, or whose French text reads `"ne peut"`, sent to second
 reading to check `kind` against both English and French operative
 verbs before its override edges.
-### 109. Continuing threshold collapsed into recurrence shorthand
+### 111. Continuing threshold collapsed into recurrence shorthand
 
 A provision's ongoing test was shortened to whether a breach
 "remains" or "recurs," dropping a duration that still governs
@@ -2105,7 +2105,30 @@ compares each continuing condition separately with the official
 English and French text, preserving both the threshold and any
 different tests for distinct kinds of defaults.
 
-### 110. An application gate missing subjectTo edges to its gated provisions
+### 112. False indeterminacy asserted when the other official language resolves syntactic scope
+
+A rule's `statement` or `conditions` asserts that the statutory text
+does not settle a syntactic scope or modifier-attachment ambiguity
+visible in one official language, overlooking that the equally
+authoritative text in the other official language resolves the ambiguity
+unambiguously under Canada's bilingual shared-meaning rule (*R. v.
+Daoust*). Instance: Bankruptcy and Insolvency Act `s. 68(11)`
+(`BIA-68-11` in `bia-surplus-income`, Finding #378, PR #388), where
+English `s. 68(11)` places "where the person is related to the
+bankrupt" after `(a) ... for a person employing the bankrupt, or (b)
+... for a person`, leaving attachment to paragraph `(a)` syntactically
+ambiguous in English alone, and the initial encoding asserted in both
+`statement` and `conditions[1]` that "the text does not settle"
+whether the condition governs the employment branch (attributing
+both-branch coverage only to the non-enacted marginal note), whereas
+the enacted French text explicitly covers both with the plural "à un
+employeur ou à titre de paiement ou de commission pour services rendus à
+un tiers si ces personnes sont liées au failli". Check: no mechanical
+form. Step 7 of `docs/lawyer-agent.md` (*R. v. Daoust* bilingual pass)
+requires checking the other enacted language version whenever syntactic
+scope, antecedent attachment, or branch coverage appears ambiguous in
+one language before recording an indeterminacy note.
+### 113. An application gate missing subjectTo edges to its gated provisions
 
 An `applicationGate` rule carries a `deeming` edge (or no edges)
 for the clause extending another rule, while omitting `subjectTo`
