@@ -6075,6 +6075,27 @@
           ],
           "statementHash": "stmt-fac3c78f",
           "clearsJudgementQueue": false
+        },
+        {
+          "layer": "cross-family-judge",
+          "who": "independent cross-family blind bilingual judge (all 32 rules, EN and FR): Google Gemini (Gemini 4 Hydrogen (High) runner with isolated Gemini Pro Orchestrator Neon statutory advisor) judging an OpenAI Codex GPT-6 Luna encoding",
+          "agentRole": "independent cross-family lawyer-agent judge",
+          "modelFamilyAndVersion": "Google Gemini (Gemini 4 Hydrogen (High); isolated Gemini Pro Orchestrator Neon advisor)",
+          "sameFamilyAsDrafter": false,
+          "date": "2026-12-21",
+          "sourceVersion": "Justice Canada laws-lois-xml commit 855cdfc65207a6906c414e09a77d7f93267c5356; Criminal Code C-46 EN (sha256 acfbc183b0281f0e2817193a002a4a1893bb15abf8ebef5e761d3657b794e518) and FR (sha256 b55a7f16c667b5fbe3c6ba37d79570391e8e50f2bdde1f5c5dcf66c91831a679), lims:pit-date 2026-07-18, lims:current-date 2026-07-21",
+          "scope": "32 of 32 rules, 256 of 256 fields (kind, actor, statement, conditions, amounts, formula, overrides, defLinks), English and French, Criminal Code s. 2 (8 definitions) and Part XX ss. 626–635 (10 live sections + ss. 628, 634 repeal markers), blind to prior runs until raw verdicts were written",
+          "found": "15 of 32 rules ok on all 8 fields (229 ok, 13 wrong, 5 missing, 9 contestable across 256 fields; 0 anchor failures; 7 escalations; 6 gap calls; 27 field disagreements with second-reading-final and 21 substantive disagreements + 6 non-ok agreements with openai-codex-2026-12-17). Wrong (13): CC-2-AG.statement (narrows EN/FR to which this Act applies); CC-626-2.actor (patient inversion) & statement (mistranslates FR incapacite d exercice and dispense); CC-626.1.actor (grammatical subject); CC-627.statement (omits FR functional capability); CC-631-2.statement (drops causative); CC-631-2.2.statement (omits FR mandatory indic. ordonne); CC-631-3.1.statement (misreads FR egalement as omitting number); CC-631-5.statement (omits s. 631(2.2) gate); CC-631-6-a.statement (omits broadcast/transmission); CC-635-1.statement (ambiguous alternation); CC-635-2.conditions (manner promoted to precondition) & defLinks (surplus CC-2-PERSON). Missing (5): CC-627.conditions; CC-631-2.1.defLinks & CC-631-2.2.defLinks (CC-2-CLERK); CC-631-6-a.defLinks & CC-631-6-b.defLinks (CC-2-PROSECUTOR). Contestable (9): CC-2-PROSECUTOR.statement, CC-626-1.conditions, CC-626.1.kind, CC-629-2.conditions, CC-631-2.actor, CC-631-2.2.kind, CC-631.1.actor, CC-635-1.actor, CC-635-2.overrides. No rules were modified; findings remain open for fix PR / adjudication.",
+          "artifact": "verifications/cc-jury-qualifications-empanelling/google-gemini-4-hydrogen-2026-12-21.md and verifications/cc-jury-qualifications-empanelling/google-gemini-4-hydrogen-2026-12-21.json",
+          "artifactSha256": "771519e8f284b77307721c8221748cff37fea3e61cd66731d8640209bbe6d2b0",
+          "notChecked": [
+            "case law",
+            "guidance divergence",
+            "provisions outside the closure",
+            "versions after the pinned date"
+          ],
+          "statementHash": "stmt-fac3c78f",
+          "clearsJudgementQueue": false
         }
       ],
       "dependsOn": [
