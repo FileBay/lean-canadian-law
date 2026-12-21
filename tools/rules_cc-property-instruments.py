@@ -755,7 +755,7 @@ def main():
         },
         {
             "id": "master_key_seller_record_breach",
-            "facts": "A licensed seller sells an automobile master key but fails to produce the transaction record when requested by a peace officer.",
+            "facts": "A licensed seller sells an automobile master key, never keeps the required transaction record and cannot produce it when a peace officer requests it.",
             "expected": "Paragraph 353(3)(b) imposes the inspection duty and subsection 353(4) makes non-compliance a summary conviction offence.",
             "rules": ["CC-353-3-a", "CC-353-3-b", "CC-353-4"],
         },
