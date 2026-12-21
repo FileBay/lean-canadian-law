@@ -117531,7 +117531,7 @@
       "relation": "iff"
     },
     "variable_mapping": {
-      "actor": "x.actorInScope \"the trustee\" = true",
+      "actor": "x.actorInScope \"the trustee, or the partner, clerk or legal counsel of the trustee, or the clerk of the legal counsel of the trustee\" = true",
       "p1": "x.premise \"The resolution affects the remuneration or conduct of the trustee\" = true",
       "clear1": "x.defeats \"113(1)\" = false",
       "performed": "x.performed \"The vote of the trustee, or of its partner, clerk or legal counsel or the counsel's clerk, as proxyholder, is not counted on a resolution affecting the trustee's remuneration or conduct.\" = true"
@@ -127286,13 +127286,11 @@
     },
     "variable_mapping": {
       "actor": "x.actorInScope \"the court\" = true",
-      "p1": "x.premise \"At any time after five years after the bankrupt ceases to be a full- or part-time student or an eligible apprentice\" = true",
+      "p1": "x.premise \"The bankrupt has a debt referred to in paragraph 178(1)(g) or (g.1). EN: At any time after five years after the day on which the bankrupt ceases to be a full- or part-time student or eligible apprentice under the applicable Act or enactment. FR: The bankrupt has ceased to be a full- or part-time student or eligible apprentice under the applicable law for at least five years; the EN and FR time-threshold wording differs.\" = true",
       "p2": "x.premise \"On application\" = true",
-      "p3": "x.premise \"(a) the bankrupt has acted in good faith in connection with the bankrupt's liabilities under the debt; and\" = true",
-      "p4": "x.premise \"(b) the bankrupt has and will continue to experience financial difficulty to such an extent that the bankrupt will be unable to pay the debt\" = true",
-      "clear1": "x.defeats \"178(1)(g)\" = false",
-      "clear2": "x.defeats \"178(1)(g.1)\" = false",
-      "invoked": "x.invoked \"More than five years after a bankrupt with a student or apprentice loan debt ceases to be a student or eligible apprentice, the court may, on application, order that subsection 178(1) does not apply to the debt, if satisfied that the bankrupt has acted in good faith in connection with the debt and has and will continue to experience financial difficulty to the extent of being unable to pay it. The student and apprentice loan statutes are not encoded.\" = true"
+      "p3": "x.premise \"The court is satisfied that (a) the bankrupt has acted in good faith in connection with the bankrupt's liabilities under the debt; and (b) the bankrupt has and will continue to experience financial difficulty to such an extent that the bankrupt will be unable to pay the debt.\" = true",
+      "clear1": "x.defeats \"178(1)\" = false",
+      "invoked": "x.invoked \"For a debt referred to in paragraph 178(1)(g) or (g.1), the court may, on application, order that subsection 178(1) does not apply to the debt if satisfied that the bankrupt has acted in good faith in connection with the bankrupt's liabilities under the debt and has and will continue to experience financial difficulty such that the bankrupt will be unable to pay the debt. The applicable student or apprentice loan statutes are not encoded.\" = true"
     },
     "domain": {},
     "assumptions": [],
@@ -127301,7 +127299,7 @@
     "native_theorem": "CaLaw.Semantics.NextOtherBiaDischarge.rule_BIA_178_1_1.correct",
     "route": "C",
     "dependencies": [],
-    "expected_scope": "bia-discharge 178(1.1) (BIA-178-1.1). Local power disposition on supplied findings subject to named defeaters, testing actor & p1 & p2 & p3 & p4 & clear1 & clear2 & invoked."
+    "expected_scope": "bia-discharge 178(1.1) (BIA-178-1.1). Local power disposition on supplied findings subject to named defeaters, testing actor & p1 & p2 & p3 & clear1 & invoked."
   },
   {
     "protocol": "semantica-binding/1",
@@ -129895,9 +129893,9 @@
     "variable_mapping": {
       "actor": "x.actorInScope \"court\" = true",
       "p1": "x.premise \"The debt does not become due until more than six months after approval or deemed approval\" = true",
-      "p2": "x.premise \"Longer postponement only if interest arrears and defaults of more than six months are paid or cured, and only while none recurs\" = true",
+      "p2": "x.premise \"After the qualifying arrears and defaults are cured, continued postponement is permitted only while no interest instalment remains in arrears and no other default remains uncured for more than six months\" = true",
       "p3": "x.premise \"Never beyond the date the secured debt becomes payable\" = true",
-      "performed": "x.performed \"For a security for a debt not due until more than six months after approval, the court may not postpone the right for more than six months from that date unless interest more than six months in arrears is paid and other defaults of more than six months are cured, and then only while none remains so, and in no case beyond the date the secured debt becomes payable.\" = true"
+      "performed": "x.performed \"For a security for a debt not due until more than six months after approval, the court may not postpone the right for more than six months from that date unless interest more than six months in arrears is paid and other defaults of more than six months are cured, and then only so long as no instalment of interest remains in arrears or defaults remain uncured for more than six months, and in no case beyond the date the secured debt becomes payable.\" = true"
     },
     "domain": {},
     "assumptions": [],
@@ -364269,7 +364267,7 @@
     },
     "variable_mapping": {
       "actor": "x.actorInScope \"the Act\" = true",
-      "candidate": "x.candidate \"Specified partnership business limit, of a person for a taxation year, at any particular time, means the amount determined by the formula (K/L) × M − T, where K is the person's share of the income (determined in accordance with Subdivision J of Division B, the ita-income-basics gap) of partnerships of which the person was a member, for fiscal periods ending in the year, from active businesses carried on in Canada, L is the partnerships' income for those fiscal periods from such businesses, M is the lesser of the $500,000 business limit for an unassociated corporation and the product (Q/R) × S over the fiscal periods ending in the year (Q the amount in paragraph (a) of the description of M, R 365, S the total days in those fiscal periods), and T is the total of the amounts the person assigns under subsection (8). The formula divides by the variable L, which the Expr type cannot state, so it is carried in prose: a marked gap of the second kind.\" = true"
+      "candidate": "x.candidate \"Specified partnership business limit, of a person for a taxation year, at any particular time, means the amount determined by the formula (K/L) × M − T, where K is the person's share of the income (determined in accordance with Subdivision J of Division B, the ita-income-basics gap) of partnerships of which the person was a member, for fiscal periods ending in the year, from active businesses carried on in Canada, L is the partnerships' income for those fiscal periods from such businesses, M is the lesser of (a) the subsection 125(2) business limit for a Canadian-controlled private corporation not associated in the taxation year with one or more other Canadian-controlled private corporations and (b) the product (Q/R) × S over the fiscal periods ending in the year (Q the amount in paragraph (a) of the description of M, R 365, S the total days in those fiscal periods), and T is the total of the amounts the person assigns under subsection (8). The formula divides by the variable L, which the Expr type cannot state, so it is carried in prose: a marked gap of the second kind.\" = true"
     },
     "domain": {},
     "assumptions": [],
@@ -423520,17 +423518,12 @@
       "actor": "x.actorInScope \"a taxpayer who carried on a business in Canada in a taxation year\" = true",
       "p1": "x.premise \"The taxpayer carried on a business in Canada in the taxation year\" = true",
       "p2": "x.premise \"The deduction is the amount the taxpayer claims, up to the computed excess\" = true",
-      "p3": "x.premise \"Paragraph (a) expenditures are of a current nature, made in the year or a preceding taxation year ending after 1973, for SR&ED carried on in Canada and related to a business of the taxpayer\" = true",
-      "p4": "x.premise \"Under subparagraph 37(1)(a)(i), the SR&ED is directly undertaken by the taxpayer\" = true",
-      "p5": "x.premise \"Under subparagraph 37(1)(a)(i.01), the SR&ED is directly undertaken on behalf of the taxpayer\" = true",
-      "p6": "x.premise \"Under subparagraph 37(1)(a)(i.1), the payment is to a corporation resident in Canada for SR&ED carried on in Canada related to a business of the taxpayer, and the taxpayer is entitled to exploit the results\" = true",
-      "p7": "x.premise \"Under subparagraph 37(1)(a)(ii), the payment is to an eligible association, institution, corporation or organization listed in that subparagraph for SR&ED carried on in Canada related to a business of the taxpayer, and the taxpayer is entitled to exploit the results\" = true",
-      "p8": "x.premise \"Under subparagraph 37(1)(a)(iii), the taxpayer is a corporation and pays a corporation resident in Canada and exempt under paragraph 149(1)(j) for basic or applied SR&ED carried on in Canada; the primary purpose is use of its results by the taxpayer with other SR&ED activities undertaken or to be undertaken by or on behalf of the taxpayer and related to a business of the taxpayer, and the research has technological potential for application to unrelated types of businesses\" = true",
-      "p9": "x.premise \"Paragraph (b) expenditures are of a capital nature, made in the year or a preceding taxation year for SR&ED carried on in Canada, directly undertaken by or on behalf of the taxpayer and related to a business of the taxpayer, in respect of property that would be depreciable property if this section did not apply, other than land or a leasehold interest in land\" = true",
-      "p10": "x.premise \"Paragraph (c) repayment expenditures are made in the year or a preceding taxation year ending after 1973 and repay amounts described in paragraph (d)\" = true",
-      "p11": "x.premise \"Paragraph (d) assistance is counted at the filing-due date for the year: received, entitled to receive, or reasonably expected to be received\" = true",
-      "p12": "x.premise \"Paragraph (h) applies only if the taxpayer was subject to a loss restriction event before the end of the year\" = true",
-      "invoked": "x.invoked \"In computing the taxpayer's income from the business for the year, the deduction claimed cannot exceed the excess of the paragraph (a) to (c.3) amounts over the paragraph (d) to (h) amounts. Paragraph (a) covers current-nature expenditures made in the year or a preceding taxation year ending after 1973 for SR&ED carried on in Canada and related to a business of the taxpayer: SR&ED directly undertaken by the taxpayer (subparagraph (i)); directly undertaken on the taxpayer's behalf (subparagraph (i.01)); payments to a corporation resident in Canada for SR&ED (subparagraph (i.1)); payments under clauses (A) to (C) to an approved association, an approved university, college, research institute or similar institution, or a corporation resident in Canada and exempt under paragraph 149(1)(j), and payments under clause (E) to an approved organization that pays one of those entities for the SR&ED; and, where the taxpayer is a corporation, payments to a corporation resident in Canada and exempt under paragraph 149(1)(j) for basic or applied research (subparagraph (iii)). The taxpayer must be entitled to exploit the results for payments under subparagraphs (i.1) and (ii). Subparagraph (iii) instead requires that the primary purpose be use of the results by the taxpayer with other business-related SR&ED activities, and that the research have technological potential for application to unrelated types of businesses. Paragraph (b) covers capital-nature expenditures for SR&ED carried on in Canada, directly undertaken by or on behalf of the taxpayer and related to a business, in respect of depreciable property other than land or a leasehold interest in land. The other amounts added are repayments of assistance (paragraph (c)), amounts included under paragraph 12(1)(v) (paragraph (c.1)), amounts added to tax under subsections 127(27), (29) or (34) (paragraph (c.2)), and, for a partnership, subsection 127(30) excess amounts (paragraph (c.3)). The subtracted amounts are government and non-government assistance (paragraph (d)), super-allowance benefit amounts (paragraph (d.1)), prior subsection 127(5) deductions attributable to a prescribed proxy amount, to qualified expenditures of a current nature incurred in a preceding taxation year and related to SR&ED for the purposes of section 127, or to paragraph 127(13)(e) pool amounts (paragraph (e)), prior deductions under this subsection except subsection 37(6) amounts (paragraph (f)), the subsection 61.3 lesser amounts (paragraph (f.1)), twice the amounts claimed under subparagraph 194(2)(a)(ii) (paragraph (g)), and, where the taxpayer was subject to a loss restriction event before the end of the year, the subsection 37(6.1) amount (paragraph (h)). The formula is the lesser of the amount claimed and the excess of the first total over the second.\" = true",
+      "p3": "x.premise \"Paragraph (a) expenditures are of a current nature, made in the year or a preceding year ending after 1973, and are: under (i), SR&ED carried on in Canada, related to the taxpayer’s business and directly undertaken by the taxpayer; under (i.01), SR&ED carried on in Canada, related to the taxpayer’s business and directly undertaken on the taxpayer’s behalf; under (i.1), payments to a Canadian-resident corporation for Canadian SR&ED related to the taxpayer’s business, where the taxpayer is entitled to exploit the results; under (ii)(A)-(C), payments to the listed approved recipients for Canadian SR&ED (the English text states no business-relatedness or exploitation-entitlement limit for these clauses, while the French (ii) chapeau states both); under (ii)(E), payments to an approved organization that makes payments to an (A)-(C) recipient for Canadian SR&ED related to the taxpayer’s business, where the taxpayer is entitled to exploit the results; or, under (iii), where the taxpayer is a corporation, payments to a Canadian-resident corporation exempt under paragraph 149(1)(j) for Canadian basic or applied research whose primary purpose is use of results by the taxpayer in conjunction with other SR&ED undertaken or to be undertaken by or on behalf of the taxpayer and related to its business, and that has technological potential for application to businesses of an unrelated type\" = true",
+      "p4": "x.premise \"Paragraph (b) expenditures are of a capital nature, in respect of property that would be depreciable property if this section did not apply, other than land or a leasehold interest in land\" = true",
+      "p5": "x.premise \"Paragraph (d) assistance is counted at the filing-due date for the year: received, entitled to receive, or reasonably expected to be received\" = true",
+      "p6": "x.premise \"Paragraph (c) repayment expenditures are made in the year or a preceding taxation year ending after 1973 and repay amounts described in paragraph (d)\" = true",
+      "p7": "x.premise \"Paragraph (h) applies only if the taxpayer was subject to a loss restriction event before the end of the year\" = true",
+      "invoked": "x.invoked \"In computing the taxpayer's income from a business for the year, there may be deducted such amount as the taxpayer claims, not exceeding the amount, if any, by which the total of the paragraph (a) to (c.3) amounts exceeds the total of the paragraph (d) to (h) amounts. The first total is: current-nature SR&ED expenditures (paragraph (a)), capital-nature SR&ED expenditures on depreciable property other than land (paragraph (b)), repayments of assistance (paragraph (c)), amounts included under paragraph 12(1)(v) (paragraph (c.1)), amounts added to tax under subsections 127(27), (29) or (34) (paragraph (c.2)), and, for a partnership, subsection 127(30) excess amounts (paragraph (c.3)). The second total is: government and non-government assistance (paragraph (d)), super-allowance benefit amounts (paragraph (d.1)), prior subsection 127(5) deductions attributable to a proxy amount, to qualified expenditures or to paragraph 127(13)(e) pool amounts (paragraph (e)), prior deductions under this subsection except subsection 37(6) amounts (paragraph (f)), the subsection 61.3 lesser amounts (paragraph (f.1)), twice the amounts claimed under subparagraph 194(2)(a)(ii) (paragraph (g)), and, where the taxpayer was subject to a loss restriction event, the subsection 37(6.1) amount (paragraph (h)). The formula computes the cap: the lesser of the amount claimed and the excess of the first total over the second.\" = true",
       "typed": "CaLaw.Semantics.NextOtherSredCredits.rule_ITA_37_1.typedGate x = true"
     },
     "domain": {},
@@ -423540,7 +423533,7 @@
     "native_theorem": "CaLaw.Semantics.NextOtherSredCredits.rule_ITA_37_1.correct",
     "route": "C",
     "dependencies": [],
-    "expected_scope": "ita-sred 37(1) (ITA-37-1). Local permission disposition on supplied findings subject to named defeaters, testing actor & p1 & p2 & p3 & p4 & p5 & p6 & p7 & p8 & p9 & p10 & p11 & p12 & invoked & typed."
+    "expected_scope": "ita-sred 37(1) (ITA-37-1). Local permission disposition on supplied findings subject to named defeaters, testing actor & p1 & p2 & p3 & p4 & p5 & p6 & p7 & invoked & typed."
   },
   {
     "protocol": "semantica-binding/1",

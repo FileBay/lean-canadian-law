@@ -34444,9 +34444,9 @@
   },
   "calaw-bia-claims-priorities-bia-113-2-gate": {
     "bundle": "interp-bia-claims-priorities-bia-113-2-gate-v1",
-    "sha256": "de79bb500fb94aabeda44fad680d01289e352b4668945fd713b898f5e6aedd2a",
+    "sha256": "206f5694419bfeacd7d9c051fbeafdbbd5a801317c11d32269a935f60b7b280c",
     "input_context": [
-      "Actor in scope = the trustee. Each premise supplies the complete finding, including internal alternatives. Each defeat is a finding that the named exception or subject-to qualification displaces the local rule. Other edges are outside this test.",
+      "Actor in scope = the trustee, or the partner, clerk or legal counsel of the trustee, or the clerk of the legal counsel of the trustee. Each premise supplies the complete finding, including internal alternatives. Each defeat is a finding that the named exception or subject-to qualification displaces the local rule. Other edges are outside this test.",
       "performed means the forbidden conduct occurred. Duties and prohibitions test breach. Other categories test local consideration of a candidate. No final legal outcome is established.",
       "p1 = The resolution affects the remuneration or conduct of the trustee",
       "clear1 excludes defeat by 113(1)"
@@ -37358,16 +37358,14 @@
   },
   "calaw-bia-discharge-bia-178-1.1-gate": {
     "bundle": "interp-bia-discharge-bia-178-1.1-gate-v1",
-    "sha256": "eee49cfb8a39f5b32d3f4b98cb72ad2b33700bd7ff2c10274eb62081b768ae86",
+    "sha256": "30e7c779100fe6ad72636e66bfbb8ce6667561f5cb9f0419af7d4e2824a12f3d",
     "input_context": [
       "Actor in scope = the court. Each premise supplies the complete finding, including internal alternatives. Each defeat is a finding that the named exception or subject-to qualification displaces the local rule. Other edges are outside this test.",
       "invoked means the actor seeks to exercise the power. Duties and prohibitions test breach. Other categories test local consideration of a candidate. No final legal outcome is established.",
-      "p1 = At any time after five years after the bankrupt ceases to be a full- or part-time student or an eligible apprentice",
+      "p1 = The bankrupt has a debt referred to in paragraph 178(1)(g) or (g.1). EN: At any time after five years after the day on which the bankrupt ceases to be a full- or part-time student or eligible apprentice under the applicable Act or enactment. FR: The bankrupt has ceased to be a full- or part-time student or eligible apprentice under the applicable law for at least five years; the EN and FR time-threshold wording differs.",
       "p2 = On application",
-      "p3 = (a) the bankrupt has acted in good faith in connection with the bankrupt's liabilities under the debt; and",
-      "p4 = (b) the bankrupt has and will continue to experience financial difficulty to such an extent that the bankrupt will be unable to pay the debt",
-      "clear1 excludes defeat by 178(1)(g)",
-      "clear2 excludes defeat by 178(1)(g.1)"
+      "p3 = The court is satisfied that (a) the bankrupt has acted in good faith in connection with the bankrupt's liabilities under the debt; and (b) the bankrupt has and will continue to experience financial difficulty to such an extent that the bankrupt will be unable to pay the debt.",
+      "clear1 excludes defeat by 178(1)"
     ],
     "original_domain": {},
     "evaluator": "CaLaw.Semantics.NextOtherBiaDischarge.rule_BIA_178_1_1.evaluate",
@@ -38196,12 +38194,12 @@
   },
   "calaw-bia-property-exemptions-bia-69.2-4-b-gate": {
     "bundle": "interp-bia-property-exemptions-bia-69.2-4-b-gate-v1",
-    "sha256": "e3a4e49fe4b59527874133c2e73d30586d25df9d411285f86f7e0d8d51f0c19d",
+    "sha256": "7ca8655c38d05d1d6e1af23903772a1613f5b404d838f921ae592df8422e02de",
     "input_context": [
       "Actor in scope = court. Each premise supplies the complete finding, including internal alternatives. Each defeat is a finding that the named exception or subject-to qualification displaces the local rule. Other edges are outside this test.",
       "performed means the forbidden conduct occurred. Duties and prohibitions test breach. Other categories test local consideration of a candidate. No final legal outcome is established.",
       "p1 = The debt does not become due until more than six months after approval or deemed approval",
-      "p2 = Longer postponement only if interest arrears and defaults of more than six months are paid or cured, and only while none recurs",
+      "p2 = After the qualifying arrears and defaults are cured, continued postponement is permitted only while no interest instalment remains in arrears and no other default remains uncured for more than six months",
       "p3 = Never beyond the date the secured debt becomes payable"
     ],
     "original_domain": {},
@@ -106659,7 +106657,7 @@
   },
   "calaw-ita-corp-basics-ita-125-7-spbl-gate": {
     "bundle": "interp-ita-corp-basics-ita-125-7-spbl-gate-v1",
-    "sha256": "7dfb59689d7340d7d97756499474d2cbd543d725293649fe355f19afd9c28866",
+    "sha256": "85e269bc43b6d69ef9f4fae6cf7aae617cb8b2bbe8790d0bcf322e87fb69a347",
     "input_context": [
       "Actor in scope = the Act. Each premise supplies the complete finding, including internal alternatives. Each defeat is a finding that the named exception or subject-to qualification displaces the local rule. Other edges are outside this test.",
       "candidate means the subject is being tested under this definition or deeming rule. Duties and prohibitions test breach. Other categories test local consideration of a candidate. No final legal outcome is established."
@@ -125438,22 +125436,17 @@
   },
   "calaw-ita-sred-ita-37-1-gate": {
     "bundle": "interp-ita-sred-ita-37-1-gate-v1",
-    "sha256": "538e9692deae550d924bda7c2effacc4be922fc11eff71e74299c778e258fe1c",
+    "sha256": "a4eff36400516d997967819525efb7e71358dfe40f9b70a1d9bad35613b89a14",
     "input_context": [
       "Actor in scope = a taxpayer who carried on a business in Canada in a taxation year. Each premise supplies the complete finding, including internal alternatives. Each defeat is a finding that the named exception or subject-to qualification displaces the local rule. Other edges are outside this test.",
       "invoked means the person invokes the permission. Duties and prohibitions test breach. Other categories test local consideration of a candidate. No final legal outcome is established.",
       "p1 = The taxpayer carried on a business in Canada in the taxation year",
       "p2 = The deduction is the amount the taxpayer claims, up to the computed excess",
-      "p3 = Paragraph (a) expenditures are of a current nature, made in the year or a preceding taxation year ending after 1973, for SR&ED carried on in Canada and related to a business of the taxpayer",
-      "p4 = Under subparagraph 37(1)(a)(i), the SR&ED is directly undertaken by the taxpayer",
-      "p5 = Under subparagraph 37(1)(a)(i.01), the SR&ED is directly undertaken on behalf of the taxpayer",
-      "p6 = Under subparagraph 37(1)(a)(i.1), the payment is to a corporation resident in Canada for SR&ED carried on in Canada related to a business of the taxpayer, and the taxpayer is entitled to exploit the results",
-      "p7 = Under subparagraph 37(1)(a)(ii), the payment is to an eligible association, institution, corporation or organization listed in that subparagraph for SR&ED carried on in Canada related to a business of the taxpayer, and the taxpayer is entitled to exploit the results",
-      "p8 = Under subparagraph 37(1)(a)(iii), the taxpayer is a corporation and pays a corporation resident in Canada and exempt under paragraph 149(1)(j) for basic or applied SR&ED carried on in Canada; the primary purpose is use of its results by the taxpayer with other SR&ED activities undertaken or to be undertaken by or on behalf of the taxpayer and related to a business of the taxpayer, and the research has technological potential for application to unrelated types of businesses",
-      "p9 = Paragraph (b) expenditures are of a capital nature, made in the year or a preceding taxation year for SR&ED carried on in Canada, directly undertaken by or on behalf of the taxpayer and related to a business of the taxpayer, in respect of property that would be depreciable property if this section did not apply, other than land or a leasehold interest in land",
-      "p10 = Paragraph (c) repayment expenditures are made in the year or a preceding taxation year ending after 1973 and repay amounts described in paragraph (d)",
-      "p11 = Paragraph (d) assistance is counted at the filing-due date for the year: received, entitled to receive, or reasonably expected to be received",
-      "p12 = Paragraph (h) applies only if the taxpayer was subject to a loss restriction event before the end of the year",
+      "p3 = Paragraph (a) expenditures are of a current nature, made in the year or a preceding year ending after 1973, and are: under (i), SR&ED carried on in Canada, related to the taxpayer’s business and directly undertaken by the taxpayer; under (i.01), SR&ED carried on in Canada, related to the taxpayer’s business and directly undertaken on the taxpayer’s behalf; under (i.1), payments to a Canadian-resident corporation for Canadian SR&ED related to the taxpayer’s business, where the taxpayer is entitled to exploit the results; under (ii)(A)-(C), payments to the listed approved recipients for Canadian SR&ED (the English text states no business-relatedness or exploitation-entitlement limit for these clauses, while the French (ii) chapeau states both); under (ii)(E), payments to an approved organization that makes payments to an (A)-(C) recipient for Canadian SR&ED related to the taxpayer’s business, where the taxpayer is entitled to exploit the results; or, under (iii), where the taxpayer is a corporation, payments to a Canadian-resident corporation exempt under paragraph 149(1)(j) for Canadian basic or applied research whose primary purpose is use of results by the taxpayer in conjunction with other SR&ED undertaken or to be undertaken by or on behalf of the taxpayer and related to its business, and that has technological potential for application to businesses of an unrelated type",
+      "p4 = Paragraph (b) expenditures are of a capital nature, in respect of property that would be depreciable property if this section did not apply, other than land or a leasehold interest in land",
+      "p5 = Paragraph (d) assistance is counted at the filing-due date for the year: received, entitled to receive, or reasonably expected to be received",
+      "p6 = Paragraph (c) repayment expenditures are made in the year or a preceding taxation year ending after 1973 and repay amounts described in paragraph (d)",
+      "p7 = Paragraph (h) applies only if the taxpayer was subject to a loss restriction event before the end of the year",
       "The additional typed condition uses the existing SredCase evaluator as an input to the disposition. Its internal correctness is outside this correspondence."
     ],
     "original_domain": {},

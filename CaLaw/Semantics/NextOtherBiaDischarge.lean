@@ -1957,13 +1957,11 @@ def evaluate (x : CaseFacts) : Bool :=
 
 def reference (x : CaseFacts) : Prop :=
   x.actorInScope "the court" = true ∧
-    x.premise "At any time after five years after the bankrupt ceases to be a full- or part-time student or an eligible apprentice" = true ∧
+    x.premise "The bankrupt has a debt referred to in paragraph 178(1)(g) or (g.1). EN: At any time after five years after the day on which the bankrupt ceases to be a full- or part-time student or eligible apprentice under the applicable Act or enactment. FR: The bankrupt has ceased to be a full- or part-time student or eligible apprentice under the applicable law for at least five years; the EN and FR time-threshold wording differs." = true ∧
     x.premise "On application" = true ∧
-    x.premise "(a) the bankrupt has acted in good faith in connection with the bankrupt's liabilities under the debt; and" = true ∧
-    x.premise "(b) the bankrupt has and will continue to experience financial difficulty to such an extent that the bankrupt will be unable to pay the debt" = true ∧
-    x.defeats "178(1)(g)" = false ∧
-    x.defeats "178(1)(g.1)" = false ∧
-    x.invoked "More than five years after a bankrupt with a student or apprentice loan debt ceases to be a student or eligible apprentice, the court may, on application, order that subsection 178(1) does not apply to the debt, if satisfied that the bankrupt has acted in good faith in connection with the debt and has and will continue to experience financial difficulty to the extent of being unable to pay it. The student and apprentice loan statutes are not encoded." = true
+    x.premise "The court is satisfied that (a) the bankrupt has acted in good faith in connection with the bankrupt's liabilities under the debt; and (b) the bankrupt has and will continue to experience financial difficulty to such an extent that the bankrupt will be unable to pay the debt." = true ∧
+    x.defeats "178(1)" = false ∧
+    x.invoked "For a debt referred to in paragraph 178(1)(g) or (g.1), the court may, on application, order that subsection 178(1) does not apply to the debt if satisfied that the bankrupt has acted in good faith in connection with the bankrupt's liabilities under the debt and has and will continue to experience financial difficulty such that the bankrupt will be unable to pay the debt. The applicable student or apprentice loan statutes are not encoded." = true
 
 theorem correct (x : CaseFacts) :
     reference x ↔ evaluate x = true := by

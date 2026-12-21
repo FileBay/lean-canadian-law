@@ -910,9 +910,9 @@ def evaluate (x : CaseFacts) : Bool :=
 def reference (x : CaseFacts) : Prop :=
   x.actorInScope "court" = true ∧
     x.premise "The debt does not become due until more than six months after approval or deemed approval" = true ∧
-    x.premise "Longer postponement only if interest arrears and defaults of more than six months are paid or cured, and only while none recurs" = true ∧
+    x.premise "After the qualifying arrears and defaults are cured, continued postponement is permitted only while no interest instalment remains in arrears and no other default remains uncured for more than six months" = true ∧
     x.premise "Never beyond the date the secured debt becomes payable" = true ∧
-    x.performed "For a security for a debt not due until more than six months after approval, the court may not postpone the right for more than six months from that date unless interest more than six months in arrears is paid and other defaults of more than six months are cured, and then only while none remains so, and in no case beyond the date the secured debt becomes payable." = true
+    x.performed "For a security for a debt not due until more than six months after approval, the court may not postpone the right for more than six months from that date unless interest more than six months in arrears is paid and other defaults of more than six months are cured, and then only so long as no instalment of interest remains in arrears or defaults remain uncured for more than six months, and in no case beyond the date the secured debt becomes payable." = true
 
 theorem correct (x : CaseFacts) :
     reference x ↔ evaluate x = true := by

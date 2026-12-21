@@ -20,11 +20,11 @@
     "Actor in scope = court. Each premise supplies the complete finding, including internal alternatives. Each defeat is a finding that the named exception or subject-to qualification displaces the local rule. Other edges are outside this test.",
     "performed means the forbidden conduct occurred. Duties and prohibitions test breach. Other categories test local consideration of a candidate. No final legal outcome is established.",
     "p1 = The debt does not become due until more than six months after approval or deemed approval",
-    "p2 = Longer postponement only if interest arrears and defaults of more than six months are paid or cured, and only while none recurs",
+    "p2 = After the qualifying arrears and defaults are cured, continued postponement is permitted only while no interest instalment remains in arrears and no other default remains uncured for more than six months",
     "p3 = Never beyond the date the secured debt becomes payable"
   ],
   "readings": {
-    "encoded_statement": "For a security for a debt not due until more than six months after approval, the court may not postpone the right for more than six months from that date unless interest more than six months in arrears is paid and other defaults of more than six months are cured, and then only while none remains so, and in no case beyond the date the secured debt becomes payable.",
+    "encoded_statement": "For a security for a debt not due until more than six months after approval, the court may not postpone the right for more than six months from that date unless interest more than six months in arrears is paid and other defaults of more than six months are cured, and then only so long as no instalment of interest remains in arrears or defaults remain uncured for more than six months, and in no case beyond the date the secured debt becomes payable.",
     "formal_gate": "actor & p1 & p2 & p3 & performed",
     "scope": "bia-property-exemptions 69.2(4)(b) (BIA-69.2-4-b). Local prohibition disposition on supplied findings subject to named defeaters, testing actor & p1 & p2 & p3 & performed."
   },

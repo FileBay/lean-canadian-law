@@ -4,6 +4,7 @@ import re
 import json
 
 typed = dict(line.split('\t') for line in Path('tools/next_cc_typed.tsv').read_text().splitlines())
+typed_types = {signature.split('.', 1)[0] for signature in typed}
 manual = dict(line.split('\t') for line in Path('tools/next_cc_findings.tsv').read_text().splitlines())
 pins = json.load(open('results/meaning-pins.json'))['blocks']
 items = []
@@ -28,10 +29,15 @@ for block, ids in pins.items():
         name = decls[rid]
         rule = mod+'.'+name
         ns = module+'.'+name
-        key = next((k for k in r if k.endswith('Cond')),None)
+        # Use an explicit reviewed typed reference where this batch has one.
+        # Later rule lifts keep the source-backed joint-findings reference.
+        key = next((k for k in r if k.endswith('Cond')
+                    and k[0].upper()+k[1:-4] in typed_types), None)
         c = r['conditions']
         if key:
             ty = key[0].upper()+key[1:-4]
+            if not isinstance(r[key], str):
+                raise ValueError(f'{rid}: typed reference {key} needs one constructor')
             expr = '.'+r[key].lstrip('.')
             if ty in ('Commission', 'TrademarkWreck'):
                 case = 'List '+mod+'.'+ty+'Fact'

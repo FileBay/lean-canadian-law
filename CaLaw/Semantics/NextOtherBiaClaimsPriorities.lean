@@ -722,7 +722,7 @@ def evaluate (x : CaseFacts) : Bool :=
   disposition CaLaw.Rules.BiaClaimsPriorities.rule_BIA_113_2 x
 
 def reference (x : CaseFacts) : Prop :=
-  x.actorInScope "the trustee" = true ∧
+  x.actorInScope "the trustee, or the partner, clerk or legal counsel of the trustee, or the clerk of the legal counsel of the trustee" = true ∧
     x.premise "The resolution affects the remuneration or conduct of the trustee" = true ∧
     x.defeats "113(1)" = false ∧
     x.performed "The vote of the trustee, or of its partner, clerk or legal counsel or the counsel's clerk, as proxyholder, is not counted on a resolution affecting the trustee's remuneration or conduct." = true
