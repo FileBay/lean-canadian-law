@@ -4954,6 +4954,23 @@
           "artifactSha256": "9a47cb28cf6a81543ba8d334c2ea7b93f8fd997a34ba33467cab510a9c4dc4ec",
           "statementHash": "stmt-eaea42af",
           "clearsJudgementQueue": false
+        },
+        {
+          "layer": "cross-family-judge",
+          "who": "independent cross-family lawyer agent; Google Gemini (Gemini Helium (Medium))",
+          "date": "2026-12-21",
+          "sourceVersion": "Justice Canada Criminal Code XML commit 855cdfc65207a6906c414e09a77d7f93267c5356; point-in-time 2026-07-18; current-date 2026-07-21; bilingual EN/FR; EN SHA-256 acfbc183b0281f0e2817193a002a4a1893bb15abf8ebef5e761d3657b794e518; FR SHA-256 b55a7f16c667b5fbe3c6ba37d79570391e8e50f2bdde1f5c5dcf66c91831a679",
+          "scope": "18 rules, 144 field entries (8 fields/rule), full bilingual EN/FR ss. 745.62–745.64",
+          "found": "140 ok, 4 contestable, 0 wrong, 0 missing; statement contestable x1 (CC-745-63-1: omits \"the nature of\" before \"the offence\" and \"in the circumstances\" in criterion (e)), actor contestable x3 (CC-745-63-4-a/b/c: passive non-reduction legal effect lists applicant in actor). 6 gap calls recorded (ss. 673–696, S.C. 2011 c. 2 s. 7, Statutory Instruments Act ss. 2–3, C-46 s. 2 superior court of criminal jurisdiction, sibling appropriate Chief Justice).",
+          "artifact": "verifications/cc-parole-ineligibility-review-hearing/google-gemini-helium-medium-2026-12-21.md and .json",
+          "clearsJudgementQueue": true,
+          "notChecked": [
+            "case law",
+            "guidance divergence",
+            "provisions outside the closure",
+            "versions after the pinned date"
+          ],
+          "statementHash": "stmt-eaea42af"
         }
       ],
       "dependsOn": [
