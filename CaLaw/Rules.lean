@@ -2254,7 +2254,7 @@ inductive CcaScheduleIIClass where
   deriving DecidableEq, Repr
 
 /-- Typed statutory facts for Capital Cost Allowance across the Income Tax Act
-    (I-3.3, ss. 13, 20) and Income Tax Regulations (C.R.C., c. 945, ss. 1100-1101).
+    (I-3.3, ss. 13, 20) and Income Tax Regulations (C.R.C., c. 945, ss. 1100-1102).
     No string atoms: every fact is an explicit constructor grounded in both
     English and French statutory and regulatory text. -/
 inductive CcaFact where
@@ -2296,7 +2296,7 @@ inductive CcaFact where
   | propertyPartOfProject
   | electsS13_29InPrescribedForm
   | carriesOnParticularBusiness
-  -- ITR ss. 1100, 1101
+  -- ITR ss. 1100, 1101, 1102
   | propertyInScheduleIIClassEnumeratedIn1100_1_a
   | deductionUnderExcludedShortYearProvision
   | classIncludesRentalPropertyOwnedByTaxpayer
@@ -2304,6 +2304,15 @@ inductive CcaFact where
   | multiplePropertiesInSameScheduleIIClass
   | oneAcquiredForABusiness
   | anotherAcquiredForDifferentBusinessOrProperty
+  | propertyExcludedUnder1102_1_a_to_d
+  | acquiredAfterNov12_1981
+  | nonArmsLengthAcquisitionWhere1102_14Applies
+  | isArtworkCostingAtLeast200
+  | isHandWovenTapestryAtLeast215PerSqM
+  | createdByCanadianUnder1104_10_a
+  | isPre1900EngravingOrMap
+  | isOver100YearAntiqueCostingAtLeast1000
+  | propertyExcludedUnder1102_1_f_to_l
   deriving DecidableEq, Repr
 
 /-- Typed case fixture for evaluating Capital Cost Allowance conditions across
@@ -2322,7 +2331,7 @@ def ccaFactHolds (c : CcaCase) (f : CcaFact) : Bool :=
   c.facts.contains f
 
 /-- Typed condition AST for Capital Cost Allowance (`ita-cca`, I-3.3 ss. 13, 20
-    and C.R.C., c. 945 ss. 1100-1101). Additive to `Cond`; existing blocks are
+    and C.R.C., c. 945 ss. 1100-1102). Additive to `Cond`; existing blocks are
     unchanged. -/
 inductive CcaCond where
   | scheduleIIClassIs : CcaScheduleIIClass → CcaCond
@@ -10838,6 +10847,333 @@ def GeneralPeaceBondCase.recognizanceMaximumMonths (c : GeneralPeaceBondCase) : 
 def GeneralPeaceBondCase.committalMaximumMonths (c : GeneralPeaceBondCase) : Option Nat :=
   if GeneralPeaceBondCond.eval c c.provisionRoute .committal then some 12 else none
 
+inductive PersonalInjuryBondRoute where
+  | offenceAgainstMinor | seriousPersonalInjury
+  deriving DecidableEq, BEq, Repr, Inhabited
+
+inductive PersonalInjuryBondApplicant where
+  | informant | defendant | attorneyGeneral
+  deriving DecidableEq, BEq, Repr, Inhabited
+
+/-- Established facts from one proceeding and recognizance. The applicable
+statutory version, qualifying offences and youth jurisdiction are external. -/
+structure PersonalInjuryBondCase where
+  route : PersonalInjuryBondRoute
+  reasonableFearOfListedOffenceAgainstMinor : Bool := false
+  reasonableFearOfSection752Offence : Bool := false
+  attorneyGeneralConsentsToInformation : Bool := false
+  informationReceived : Bool := false
+  partiesAppearedAtHearing : Bool := false
+  judgeSatisfiedOfReasonableGrounds : Bool := false
+  priorSexualOffenceAgainstMinorFound : Bool := false
+  priorSection752OffenceFound : Bool := false
+  recognizanceOrdered : Bool := false
+  failedOrRefusedToEnter : Bool := false
+  adultCodeDispositionApplies : Bool := false
+  settingConditions : Bool := false
+  proposedConditionReasonable : Bool := false
+  desirableForGoodConduct : Bool := false
+  attorneyGeneralRequestsMonitoring : Bool := false
+  possessionProhibitionDesirableForSafety : Bool := false
+  possessionProhibitionDisposition : Option Bool := none
+  reportingDesirable : Bool := false
+  recognizanceMade : Bool := false
+  variationApplicant : Option PersonalInjuryBondApplicant := none
+  deriving Repr
+
+inductive PersonalInjuryBondCond where
+  | layInformation | causeAppearance | recognizance | extendedRecognizance
+  | committal | varyCondition | proceduralRoute | form23Warrant
+  | optionalCondition | electronicMonitoring | considerPossessionProhibition
+  | addPossessionProhibition | specifySurrender | considerReporting | addReporting
+  | recordReasonsForOmission
+  deriving DecidableEq, BEq, Repr, Inhabited
+
+def PersonalInjuryBondCase.recognizanceGate (c : PersonalInjuryBondCase) : Bool :=
+  c.partiesAppearedAtHearing && c.judgeSatisfiedOfReasonableGrounds
+
+def PersonalInjuryBondCase.optionalConditionGate (c : PersonalInjuryBondCase) : Bool :=
+  c.settingConditions && c.proposedConditionReasonable && c.desirableForGoodConduct
+
+def PersonalInjuryBondCond.eval
+    (c : PersonalInjuryBondCase) (route : PersonalInjuryBondRoute) (cond : PersonalInjuryBondCond) : Bool :=
+  c.route == route &&
+    match cond with
+    | .layInformation =>
+      match route with
+      | .offenceAgainstMinor => c.reasonableFearOfListedOffenceAgainstMinor
+      | .seriousPersonalInjury =>
+        c.reasonableFearOfSection752Offence && c.attorneyGeneralConsentsToInformation
+    | .causeAppearance => c.informationReceived
+    | .recognizance => c.recognizanceGate
+    | .extendedRecognizance => c.recognizanceGate &&
+      match route with
+      | .offenceAgainstMinor => c.priorSexualOffenceAgainstMinorFound
+      | .seriousPersonalInjury => c.priorSection752OffenceFound
+    | .committal | .form23Warrant =>
+      c.recognizanceOrdered && c.failedOrRefusedToEnter && c.adultCodeDispositionApplies
+    | .varyCondition =>
+      match c.variationApplicant with
+      | some .informant | some .defendant => true
+      | some .attorneyGeneral => route == .seriousPersonalInjury
+      | none => false
+    | .proceduralRoute => true
+    | .optionalCondition => c.optionalConditionGate
+    | .electronicMonitoring => c.optionalConditionGate && c.attorneyGeneralRequestsMonitoring
+    | .considerPossessionProhibition | .considerReporting => c.settingConditions
+    | .addPossessionProhibition => c.settingConditions && c.possessionProhibitionDesirableForSafety
+    | .specifySurrender => c.possessionProhibitionDisposition == some true
+    | .addReporting => c.settingConditions && c.reportingDesirable
+    | .recordReasonsForOmission =>
+      route == .seriousPersonalInjury && c.recognizanceMade &&
+        c.possessionProhibitionDisposition == some false
+
+def PersonalInjuryBondCase.recognizanceMaximumMonths (c : PersonalInjuryBondCase) : Option Nat :=
+  if PersonalInjuryBondCond.eval c c.route .extendedRecognizance then some 24
+  else if c.recognizanceGate then some 12
+  else none
+
+def PersonalInjuryBondCase.committalMaximumMonths (c : PersonalInjuryBondCase) : Option Nat :=
+  if PersonalInjuryBondCond.eval c c.route .committal then some 12 else none
+
+inductive MiscarriageReviewFinding where
+  | federalConviction | dangerousOffender | longTermOffender
+  deriving DecidableEq, BEq, Repr, Inhabited
+
+inductive MiscarriageReviewDelegate where
+  | barMemberInGoodStanding | retiredJudge | equivalentInMinistersOpinion
+  deriving DecidableEq, BEq, Repr, Inhabited
+
+/-- The deadline day is computed externally by applying the six-calendar-month
+period to the end of the financial year. Days use the same ordered calendar. -/
+structure MiscarriageReviewReportDates where
+  financialYearEndDay : Nat
+  deadlineDay : Nat
+  submissionDay : Nat
+  deriving Repr
+
+structure MiscarriageReviewCase where
+  qualifyingFinding : Option MiscarriageReviewFinding := none
+  reviewAndAppealRightsExhausted : Bool := false
+  partXXI1ApplicationMade : Bool := false
+  partXXI1ApplicationReceived : Bool := false
+  investigatingPartXXI1Application : Bool := false
+  delegationWritten : Bool := false
+  delegationLimitedToInvestigationPowers : Bool := false
+  qualifiedDelegate : Option MiscarriageReviewDelegate := none
+  dealingWithPartXXI1Application : Bool := false
+  ministerWantsAppealCourtAssistance : Bool := false
+  questionReferredForOpinion : Bool := false
+  reasonableBasisMiscarriageLikely : Bool := false
+  makingDecisionUnder6963_3 : Bool := false
+  decisionMadeUnder6963_3 : Bool := false
+  annualReportDates : Option MiscarriageReviewReportDates := none
+  deriving Repr, Inhabited
+
+inductive MiscarriageReviewCond where
+  | apply | prescribedApplication | review | investigate | delegate
+  | referQuestion | furnishOpinion | directTrialOrHearing | appealReferral
+  | dismiss | finalDecision | considerFactors | annualReportTimely
+  deriving DecidableEq, BEq, Repr, Inhabited
+
+def MiscarriageReviewCase.remedyGate (c : MiscarriageReviewCase) : Bool :=
+  c.dealingWithPartXXI1Application && c.reasonableBasisMiscarriageLikely
+
+def MiscarriageReviewCond.eval (c : MiscarriageReviewCase) : MiscarriageReviewCond → Bool
+  | .apply => c.qualifyingFinding.isSome && c.reviewAndAppealRightsExhausted
+  | .prescribedApplication => c.partXXI1ApplicationMade
+  | .review => c.partXXI1ApplicationReceived
+  | .investigate => c.investigatingPartXXI1Application
+  | .delegate => c.delegationWritten && c.delegationLimitedToInvestigationPowers &&
+      c.qualifiedDelegate.isSome
+  | .referQuestion => c.dealingWithPartXXI1Application && c.ministerWantsAppealCourtAssistance
+  | .furnishOpinion => c.questionReferredForOpinion
+  | .directTrialOrHearing | .appealReferral => c.remedyGate
+  | .dismiss => c.dealingWithPartXXI1Application
+  | .finalDecision => c.decisionMadeUnder6963_3
+  | .considerFactors => c.makingDecisionUnder6963_3
+  | .annualReportTimely => c.annualReportDates.isSome &&
+      c.annualReportDates.any (fun dates =>
+        dates.financialYearEndDay < dates.submissionDay && dates.submissionDay ≤ dates.deadlineDay)
+
+def MiscarriageReviewCase.newPartXXIVHearingAvailable (c : MiscarriageReviewCase) : Bool :=
+  c.remedyGate &&
+    (c.qualifyingFinding == some .dangerousOffender || c.qualifyingFinding == some .longTermOffender)
+
+inductive CommissionServicePattern where
+  | fullTime | partTime
+  deriving DecidableEq, BEq, Repr, Inhabited
+
+inductive CommissionChiefAvailability where
+  | available | absent | incapacitated | vacant
+  deriving DecidableEq, BEq, Repr, Inhabited
+
+/-- Experience and standing facts at appointment. -/
+structure CommissionAppointmentQualifications where
+  provincialBarMemberInGoodStanding : Bool := false
+  yearsOfCriminalLawPractice : Nat := 0
+  deriving Repr, Inhabited
+
+def CommissionAppointmentQualifications.meetsExperienceClass
+    (q : CommissionAppointmentQualifications) : Bool :=
+  q.provincialBarMemberInGoodStanding && 10 ≤ q.yearsOfCriminalLawPractice
+
+/-- Commencement and appointment facts for the encoded Part XXI.2 version. -/
+structure CommissionEstablishmentCase where
+  miscarriageReviewApplicationMadeToCommission : Bool := false
+  ministerRecommendsAppointment : Bool := false
+  section3SubstitutionInForce : Bool := false
+  partXXI1MiscarriageReviewApplicationAfterCommencement : Bool := false
+  ministerMakingRecommendations : Bool := false
+  appointingOtherCommissioner : Bool := false
+  governorInCouncilFindsRelevantKnowledgeAndExperience : Bool := false
+  chiefQualifications : Option CommissionAppointmentQualifications := none
+  otherQualifications : List CommissionAppointmentQualifications := []
+  outsideClassMinimumPossible : Bool := false
+  chiefAvailability : CommissionChiefAvailability := .available
+  otherCommissionerActingCandidateQualifications : Option CommissionAppointmentQualifications := none
+  actingChiefAuthorized : Bool := false
+  actingPeriodDays : Nat := 0
+  governorInCouncilApprovesExtendedActing : Bool := false
+  appointmentWithTermFixed : Bool := false
+  staggeringPossible : Bool := false
+  removalForCause : Bool := false
+  travelOrLivingExpenseIncurredOnDuty : Bool := false
+  servicePattern : CommissionServicePattern := .fullTime
+  absentFromOrdinaryWorkplace : Bool := false
+  absentFromOrdinaryResidence : Bool := false
+  paymentFollowsTreasuryBoardDirectives : Bool := false
+  expenseReasonable : Bool := false
+  deriving Repr, Inhabited
+
+inductive CommissionEstablishmentCond where
+  | applicant | appoint | reviewMandate | diversityConsideration | otherAppointment
+  | relevantKnowledgeAndExperience | qualifiedRoster | outsideClassTarget
+  | authorizeActing | actingApprovalRequired | termFixed | removeForCause | expensePayment
+  deriving DecidableEq, BEq, Repr, Inhabited
+
+def CommissionEstablishmentCase.roster (c : CommissionEstablishmentCase) :
+    List CommissionAppointmentQualifications :=
+  c.chiefQualifications.toList ++ c.otherQualifications
+
+def CommissionEstablishmentCase.qualifiedRoster (c : CommissionEstablishmentCase) : Bool :=
+  c.chiefQualifications.any CommissionAppointmentQualifications.meetsExperienceClass &&
+    c.roster.length ≤ 3 * (c.roster.filter CommissionAppointmentQualifications.meetsExperienceClass).length
+
+def CommissionEstablishmentCase.outsideClassMinimumMet (c : CommissionEstablishmentCase) : Bool :=
+  c.roster.length ≤ 2 * (c.roster.filter (fun q => !q.meetsExperienceClass)).length
+
+def CommissionEstablishmentCase.calendarYearStaggerMet
+    (calendarTermEnds : List Nat) (year : Nat) : Bool :=
+  2 * (calendarTermEnds.filter (· == year)).length ≤ calendarTermEnds.length
+
+def CommissionEstablishmentCond.eval (c : CommissionEstablishmentCase) :
+    CommissionEstablishmentCond → Bool
+  | .applicant => c.miscarriageReviewApplicationMadeToCommission
+  | .appoint => c.ministerRecommendsAppointment
+  | .reviewMandate => c.section3SubstitutionInForce && c.partXXI1MiscarriageReviewApplicationAfterCommencement
+  | .diversityConsideration => c.ministerMakingRecommendations
+  | .otherAppointment => c.appointingOtherCommissioner
+  | .relevantKnowledgeAndExperience => c.governorInCouncilFindsRelevantKnowledgeAndExperience
+  | .qualifiedRoster => c.qualifiedRoster
+  | .outsideClassTarget => c.outsideClassMinimumPossible
+  | .authorizeActing => c.chiefAvailability != .available &&
+      c.otherCommissionerActingCandidateQualifications.any CommissionAppointmentQualifications.meetsExperienceClass
+  | .actingApprovalRequired =>
+      c.actingChiefAuthorized && 90 < c.actingPeriodDays && !c.governorInCouncilApprovesExtendedActing
+  | .termFixed => c.appointmentWithTermFixed
+  | .removeForCause => c.removalForCause
+  | .expensePayment => c.travelOrLivingExpenseIncurredOnDuty && c.paymentFollowsTreasuryBoardDirectives &&
+      c.expenseReasonable &&
+      match c.servicePattern with
+      | .fullTime => c.absentFromOrdinaryWorkplace
+      | .partTime => c.absentFromOrdinaryResidence
+
+def CommissionEstablishmentCase.termMaximumYears (c : CommissionEstablishmentCase) : Option Nat :=
+  if c.appointmentWithTermFixed then some 7 else none
+
+def CommissionEstablishmentCase.staggeringRequired (c : CommissionEstablishmentCase) : Bool :=
+  c.appointmentWithTermFixed && c.staggeringPossible
+
+/-- Deposit occurs at a post office. After delivery the protected stage ends
+when the addressee or someone reasonably considered authorized by the
+addressee to receive mail takes possession. -/
+inductive MailCustodyStage where
+  | unspecified | beforeDeposit | depositedBeforeDelivery
+  | deliveredBeforeReceipt | receivedByAddresseeOrAuthorizedPerson
+  deriving DecidableEq, BEq, Repr, Inhabited
+
+/-- Alternative readings of the key-copy qualification in s. 356(1)(a.1). -/
+inductive MailKeyCopyReading where
+  | english | french
+  deriving DecidableEq, BEq, Repr, Inhabited
+
+structure MailPropertyCase where
+  stopsMailConveyance : Bool := false
+  intendsToRobConveyance : Bool := false
+  intendsToSearchConveyance : Bool := false
+  stealsItem : Bool := false
+  itemSentByPost : Bool := false
+  custodyStage : MailCustodyStage := .unspecified
+  isMailConveyingContainerOrCovering : Bool := false
+  /-- Includes a padlock adopted for use by the Canada Post Corporation. -/
+  isKeySuitedToCanadaPostLock : Bool := false
+  isKeySuitedToMailReceptacleOrDevice : Bool := false
+  keyIsCopy : Bool := false
+  makesPossessesOrUsesKey : Bool := false
+  intendsParagraphAOffence : Bool := false
+  possessesItem : Bool := false
+  knowsItemUsedInParagraphAOrA1Offence : Bool := false
+  knowsParagraphAOrA1OffenceCommittedInRespectOfItem : Bool := false
+  fraudulentlyRedirectsItem : Bool := false
+  fraudulentlyCausesRedirectionOfItem : Bool := false
+  proceedingsUnderSection356 : Bool := false
+  deriving Repr, Inhabited
+
+inductive MailPropertyCond where
+  | stopConveyance | section356Offence | stealPostalItem | stealMailContainer | stealCanadaPostKey
+  | keyWithIntent | knowingPossession | fraudulentRedirection | valueNeedNotBeProved
+  deriving DecidableEq, BEq, Repr, Inhabited
+
+def MailPropertyCase.stealsPostalItem (c : MailPropertyCase) : Bool :=
+  c.stealsItem && c.itemSentByPost &&
+    (c.custodyStage == .depositedBeforeDelivery || c.custodyStage == .deliveredBeforeReceipt)
+
+def MailPropertyCase.stealsMailContainer (c : MailPropertyCase) : Bool :=
+  c.stealsItem && c.isMailConveyingContainerOrCovering
+
+def MailPropertyCase.stealsCanadaPostKey (c : MailPropertyCase) : Bool :=
+  c.stealsItem && c.isKeySuitedToCanadaPostLock
+
+/-- The English reading admits an original receptacle key. Both readings
+require a copy for the Canada Post lock alternative. -/
+def MailPropertyCase.keyWithIntent (c : MailPropertyCase) (reading : MailKeyCopyReading) : Bool :=
+  c.makesPossessesOrUsesKey && c.intendsParagraphAOffence &&
+    ((c.keyIsCopy && c.isKeySuitedToCanadaPostLock) ||
+      (c.isKeySuitedToMailReceptacleOrDevice && (c.keyIsCopy || reading == .english)))
+
+def MailPropertyCase.knowingPossession (c : MailPropertyCase) : Bool :=
+  c.possessesItem && (c.knowsItemUsedInParagraphAOrA1Offence ||
+    c.knowsParagraphAOrA1OffenceCommittedInRespectOfItem)
+
+def MailPropertyCase.fraudulentRedirection (c : MailPropertyCase) : Bool :=
+  c.itemSentByPost && (c.fraudulentlyRedirectsItem || c.fraudulentlyCausesRedirectionOfItem)
+
+def MailPropertyCond.eval (c : MailPropertyCase) (reading : MailKeyCopyReading) :
+    MailPropertyCond → Bool
+  | .stopConveyance =>
+    c.stopsMailConveyance && (c.intendsToRobConveyance || c.intendsToSearchConveyance)
+  | .section356Offence =>
+    c.stealsPostalItem || c.stealsMailContainer || c.stealsCanadaPostKey ||
+      c.keyWithIntent reading || c.knowingPossession || c.fraudulentRedirection
+  | .stealPostalItem => c.stealsPostalItem
+  | .stealMailContainer => c.stealsMailContainer
+  | .stealCanadaPostKey => c.stealsCanadaPostKey
+  | .keyWithIntent => c.keyWithIntent reading
+  | .knowingPossession => c.knowingPossession
+  | .fraudulentRedirection => c.fraudulentRedirection
+  | .valueNeedNotBeProved => c.proceedingsUnderSection356
+
 structure Rule where
   id : String
   provision : String
@@ -10920,6 +11256,10 @@ structure Rule where
   forcedMarriageBondCond : Option ForcedMarriageBondCond := none
   intimatePartnerBondCond : Option IntimatePartnerBondCond := none
   generalPeaceBondCond : Option (GeneralPeaceBondSection × GeneralPeaceBondCond) := none
+  personalInjuryBondCond : Option (PersonalInjuryBondRoute × PersonalInjuryBondCond) := none
+  miscarriageReviewCond : Option MiscarriageReviewCond := none
+  mailPropertyCond : Option MailPropertyCond := none
+  commissionEstablishmentCond : Option CommissionEstablishmentCond := none
   commissionEvidenceCond : Option CommissionEvidenceCond := none
   ccBhtCond : Option CcBhtCond := none
   /-- Alternative sets of jointly required facts for Division IV applicability. -/
@@ -11103,7 +11443,6 @@ def evalRuleCcMaidCond (r : Rule) (c : CcMaidCase) : Bool :=
   match r.ccMaidCond with
   | some k => evalCcMaidCond c k
   | none => false
-
 /-- Evaluate a rule's typed `csfaLaCond` against a `CsfaLaCase`; returns `false`
     when the rule has no lifted `csfaLaCond`. -/
 def evalRuleCsfaLaCond (r : Rule) (c : CsfaLaCase) : Bool :=
