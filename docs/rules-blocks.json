@@ -9869,6 +9869,23 @@
           "artifactSha256": "a069b3db36d9c0fd83bd2df5ae961bf581a52c67008d3b4a9767eb0a70a9ec23",
           "statementHash": "stmt-f152eca8",
           "clearsJudgementQueue": false
+        },
+        {
+          "layer": "cross-family-judge",
+          "who": "Independent cross-family blind bilingual judge, Google Gemini (Gemini Helium (Medium))",
+          "date": "2026-12-21",
+          "sourceVersion": "Justice Canada laws-lois-xml 855cdfc65207a6906c414e09a77d7f93267c5356, paired Criminal Code C-46 July 18, 2026 point in time",
+          "scope": "All 10 rules (80 fields) across Part XXVII ss. 839–840 against paired official EN and FR XML.",
+          "found": "defLinks missing x3 (Pattern 18): CC-840-1, CC-840-2-EXCLUDE, and CC-840-2-REPLACE omit CC-2-JUSTICE (already encoded in results/cc-jury-prior-convictions-jurisdiction-rules.json on main, outside this block's dependsOn). Remaining 77 fields ok; 4 gap calls; 0 escalations. Disagrees with prior same-family run (fees-check-final.md), which treated s. 2 'justice' as unencoded.",
+          "artifact": "verifications/cc-summary-appeal-law-fees/google-gemini-helium-medium-2026-12-21.json",
+          "artifactSha256": "10e5e215373c60afd5d99e6ce68cddec364e3407fc88dbb4de5e8e6444e2f644",
+          "statementHash": "stmt-f152eca8",
+          "notChecked": [
+            "case law",
+            "guidance divergence",
+            "provisions outside the closure",
+            "versions after the pinned date"
+          ]
         }
       ],
       "dependsOn": [
