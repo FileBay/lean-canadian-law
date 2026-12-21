@@ -2036,6 +2036,21 @@
             "provisions outside the closure",
             "versions after the pinned date (lims:pit-date 2026-07-18)"
           ]
+        },
+        {
+          "layer": "second-reading",
+          "who": "independent lawyer agent (second-reading, same family as drafter Google Gemini 4 Hydrogen High), Google Gemini (Gemini Helium Medium)",
+          "date": "2026-12-21",
+          "sourceVersion": "Criminal Code (C-46), Justice Canada laws-lois-xml commit 855cdfc65207a6906c414e09a77d7f93267c5356, EN C-46.xml (sha256 acfbc183b0281f0e2817193a002a4a1893bb15abf8ebef5e761d3657b794e518) and FR C-46.xml (sha256 b55a7f16c667b5fbe3c6ba37d79570391e8e50f2bdde1f5c5dcf66c91831a679), lims:pit-date 2026-07-18, lims:current-date 2026-07-21",
+          "scope": "19 of 19 rules; 152 of 152 fields (kind, actor, statement, conditions, amounts, formula, overrides, defLinks); EN and FR bilingual pass on all 19 rules",
+          "found": "150 ok, 0 wrong, 0 missing, 2 contestable (18 of 19 rules all ok). Defects by field: statement: 1 contestable (CC-222-6); conditions: 1 contestable (CC-222-6). Bilingual pass (19/19): 18 agree, 1 diverge-escalate (CC-222-6: EN 'by false evidence' vs FR 'par de faux témoignages', pending Layer 6 adjudication). No rules were modified.",
+          "artifact": "verifications/cc-homicide-causation/google-gemini-helium-medium-2026-12-21.md and verifications/cc-homicide-causation/google-gemini-helium-medium-2026-12-21.json",
+          "notChecked": [
+            "case law",
+            "guidance divergence",
+            "provisions outside the closure",
+            "versions after the pinned date"
+          ]
         }
       ],
       "dependsOn": [
