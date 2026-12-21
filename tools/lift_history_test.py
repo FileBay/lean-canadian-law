@@ -56,10 +56,10 @@ class LiftHistoryTests(unittest.TestCase):
     def test_rule_join(self):
         from rule_history import report
         data = report()
-        self.assertEqual(len(data['blocks']), 212)
+        self.assertEqual(len(data['blocks']), 217)
         self.assertEqual(data['totals'], {
-            'changed': 2364, 'matching_section': 7891,
-            'missing_at_earlier_observation': 260, 'repealed': 3})
+            'changed': 2364, 'matching_section': 7965,
+            'missing_at_earlier_observation': 263, 'repealed': 3})
         self.assertEqual(report('cc-dangerous-offenders', 'CC-752.01-A')['comparison'], 'changed')
         self.assertEqual(report('ita-cca', 'ITR-1100-1-A')['instrument'], 'C.R.C., c. 945')
         self.assertEqual(report('ita-cca', 'ITR-1100-1-A', '2025-07-25')['comparison'], 'unobserved')

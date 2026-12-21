@@ -27,12 +27,12 @@ Schedules VIII and IX use whole-schedule comparisons. A change anywhere
 in Schedule IX flags all its parts for review. A repeal marker has a
 separate key and never supports an operative rule.
 
-Run `python3 tools/rule_history.py` for all 212 blocks. Use
+Run `python3 tools/rule_history.py` for all 217 blocks. Use
 `--block cc-dangerous-offenders --rule CC-752.01-A --date 2025-07-24`
 for a single comparison. Dates outside the observations return unobserved.
 
-Of 10,518 records, 7,891 have matching bilingual text at both observations,
-2,364 changed, 260 lack an earlier matching label and three carry a repeal
+Of 10,595 records, 7,965 have matching bilingual text at both observations,
+2,364 changed, 263 lack an earlier matching label and three carry a repeal
 marker. These are counts of records and include shared sections.
 A match says nothing about intervening changes, unexamined dependencies,
 transitional rules or applicability to a person. The artifact therefore
