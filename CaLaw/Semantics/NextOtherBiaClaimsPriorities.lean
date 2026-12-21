@@ -2630,7 +2630,7 @@ def evaluate (x : CaseFacts) : Bool :=
 
 def reference (x : CaseFacts) : Prop :=
   x.actorInScope "the trustee" = true ∧
-    x.performed "The final statement must give a complete account of money received, interest received, money disbursed and expenses, money paid to persons related to the trustee, and the remuneration claimed, and full particulars and value of unrealized property, why it was not realized and its disposition. Arm's length and related persons (s. 4) are not encoded." = false
+    x.performed "The final statement must give a complete account of money received, interest received, money disbursed and expenses, money disbursed for services provided by persons related to (or, in French, not dealing at arm's length with) the trustee, and the remuneration claimed, and full particulars and value of unrealized property, why it was not realized and its disposition. Arm's length and related persons (s. 4) are not encoded." = false
 
 theorem correct (x : CaseFacts) :
     reference x ↔ evaluate x = true := by
