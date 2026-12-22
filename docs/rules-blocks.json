@@ -14567,6 +14567,23 @@
           ],
           "statementHash": "stmt-6f9f8b01",
           "clearsJudgementQueue": true
+        },
+        {
+          "layer": "cross-family-judge",
+          "who": "Google Gemini (Gemini Helium Medium)",
+          "date": "2026-12-21",
+          "sourceVersion": "Justice Canada C-46 EN/FR PIT 2026-07-18, laws-lois-xml 855cdfc65207a6906c414e09a77d7f93267c5356",
+          "scope": "9 rules (72 fields), final export 7a69b102427b3f8a654095017324b9ad5b46b7820418c15eadd8c6e966cb9fde",
+          "found": "Independent blind bilingual EN/FR verification (different model family from drafter Grok Bot). 71 ok, 0 wrong, 0 missing, 1 contestable: CC-355.1 conditions ([]) omits its express 'For the purposes of sections 355.2 and 355.4' scope limit (carried in statement/quote), unlike sibling CC-358 (pattern 36). Also notes stmt hash mismatch (agent.txt stmt-6ac286f6 vs main stmt-6f9f8b01).",
+          "artifact": "verifications/cc-trafficking-stolen-property/google-gemini-2026-12-21.json",
+          "artifactSha256": "63aac71cf6512fd1fe0f355589f40b3474780156628fa12a807d4744f622114c",
+          "notChecked": [
+            "case law",
+            "guidance divergence",
+            "provisions outside the closure",
+            "versions after the pinned date"
+          ],
+          "statementHash": "stmt-6f9f8b01"
         }
       ],
       "dependsOn": [
