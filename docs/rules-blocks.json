@@ -8500,6 +8500,23 @@
           "scope": "22 of 22 rules, 176 fields (kind, actor, statement, conditions, amounts, formula, overrides, defLinks) against the full English and French text of ss. 697 to 703.2. Mechanical layers re-run: rules_cc-attendance-process-a.py checks pass, golden and counts checks pass, design rules 0 errors, law history and semantic tests OK, accounting 0 items, comparators 0 items, regeneration check PASS; this run changes no .lean file.",
           "sourceVersion": "Justice Canada laws-lois-xml commit 855cdfc65207a6906c414e09a77d7f93267c5356; Criminal Code C-46 English and French; point-in-time 2026-07-18, XML current-date 2026-07-21; EN SHA-256 acfbc183b0281f0e2817193a002a4a1893bb15abf8ebef5e761d3657b794e518; FR SHA-256 b55a7f16c667b5fbe3c6ba37d79570391e8e50f2bdde1f5c5dcf66c91831a679",
           "who": "lawyer agent, independent verification run: Grok Bot (underlying model family and version not declared; recorded as unknown). The drafter's family is recorded in the block's registry entry (OpenAI Codex GPT-6 family), but this run's is undeclared, so filed as second-reading."
+        },
+        {
+          "layer": "cross-family-judge",
+          "who": "Anthropic Claude Opus 5.5 (claude-opus-5-5), Claude Code, for FileBay: two blind bilingual readers adjudicated by the run agent; drafter OpenAI Codex (gpt-6-luna), as recorded in this entry",
+          "date": "2026-12-22",
+          "sourceVersion": "Justice Canada laws-lois-xml commit 855cdfc65207a6906c414e09a77d7f93267c5356; Criminal Code C-46 English and French",
+          "scope": "22 of 22 rules, 176 of 176 fields (kind, actor, statement, conditions, amounts, formula, overrides, defLinks), English and French on all 22 rules; export SHA-256 aba1db118fd69c8a15f3310b5b9f1f604fc7f721c062fbe9e9624b07296ed915",
+          "found": "132 ok, 7 wrong, 32 missing, 5 contestable; 0 escalations. Coverage: ss. 700.1 and 701.1 are in force and in the registry scope but encoded nowhere. Substantive: CC-700-1 actor 'the subpoena' and statement drops the order to attend and give evidence; CC-699-5.1 lets 'a judge' sign where the text says 'the judge' who issued it; CC-703-1-SUMMONS actor 'the issuing authority' is not the server; CC-703-2 carries three subjectTo targets as one edge; CC-697 gate has no subjectTo edges to the Part XXII rules; CC-699-5.1 ranged notwithstanding edge to five encoded subsections marked unencoded. s. 699(2)(b) EN/FR placement of 'of the province' unrecorded (contestable; shared meaning: both issuers of that province). Encoded s. 2 records (CC-2-PERSON, -JUSTICE, -PROVINCIAL-COURT-JUDGE, -SUPERIOR-CRIMINAL-COURT, -COURT-OF-APPEAL, -CLERK) unlinked on 17 rules (pattern 18). 47 and 45 field verdicts differ from the 19 December Grok and 17 December OpenAI runs, listed in the report. No rule was edited by this run.",
+          "artifact": "verifications/cc-attendance-process-a/anthropic-claude-opus-5-5-2026-12-22.md and verifications/cc-attendance-process-a/anthropic-claude-opus-5-5-2026-12-22.json",
+          "artifactSha256": "f98140d40e10505e3895abaf8c0c37d2ace59e387e16fce13be6b74e3b399a30",
+          "notChecked": [
+            "case law",
+            "guidance divergence",
+            "provisions outside the closure",
+            "versions after the pinned date"
+          ],
+          "statementHash": "stmt-bb984339"
         }
       ],
       "dependsOn": [
