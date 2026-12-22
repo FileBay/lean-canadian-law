@@ -84,7 +84,7 @@
   "freshness_inputs": {
     "source_sha256": "ac425a0b542c16dfa699b5fdf05e977b0c6d7221d53a8bf58da8fbb538f76889",
     "interpretation_sha256": "dc03e3b8ca17f9a3e2bbf12097159f794d24e9a60e4f8bdb06d734d31e11bcf0",
-    "declaration_fingerprint": "93183f4bdea741c7fc89acda3c73a1d35ee7b80d1ab60b9712b3dfff72b3f611",
+    "declaration_fingerprint": "263cc0c2e6aeb3d6c646c3aa3fbcdc6b9ad6abb56ecdf913e1ed3e360e5857e9",
     "toolchain": "leanprover/lean4:v4.23.0",
     "binding_sha256": "1953a40200f58095f1207fc044c319056ea6f16eb07ebf6c4dcdf92e36204b27"
   },
@@ -156,5 +156,5 @@
     "dependencies": [],
     "expected_scope": "Criminal Code s. 7(3.1) (CC-7-3.1). Declared-finding interpretation of the definition before overrides. Test: foreignHostageTaking & (canadianShip | canadianAircraft | citizen | statelessResident | induceGovernment | canadianHostage | laterPresent)."
   },
-  "envelope_id": "c5a6c2e8977693e62ba84d55b1df24a39d156fe5ac09c5a2b7ebf04df3d820c4"
+  "envelope_id": "648a89ded2cc1bc0df42877ed53bd4e498c85231e21050656ea6f7349ab486c4"
 }

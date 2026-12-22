@@ -84,7 +84,7 @@
   "freshness_inputs": {
     "source_sha256": "0c6a13bf4e51e54a422e6acd837d7829acb95077d3cd36d82bb5c78727254c3b",
     "interpretation_sha256": "cf191e8b702a6b7b4ac47bd59de77344ad4d240314f9e2c745f5adf8697cf618",
-    "declaration_fingerprint": "93183f4bdea741c7fc89acda3c73a1d35ee7b80d1ab60b9712b3dfff72b3f611",
+    "declaration_fingerprint": "263cc0c2e6aeb3d6c646c3aa3fbcdc6b9ad6abb56ecdf913e1ed3e360e5857e9",
     "toolchain": "leanprover/lean4:v4.23.0",
     "binding_sha256": "b8cda09520009f407e168877d1f630f449a08cc76abcc15ad1556efdf57d2cbe"
   },
@@ -148,5 +148,5 @@
     "dependencies": [],
     "expected_scope": "Criminal Code 25.1(13) (CC-25.1-13). Declared findings for saving before overrides. Test: publicOfficer&evidenceCollectionBreach."
   },
-  "envelope_id": "ee6ceeceae0f83558b4fa66cb4b375674b57c97ffb45debd4654b16e8d7758dd"
+  "envelope_id": "1a22474c1b8970b160fa2368ac36c33b9285a47ba4ceff882af0308ba618ebad"
 }

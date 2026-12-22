@@ -84,7 +84,7 @@
   "freshness_inputs": {
     "source_sha256": "647208959a57b262a221b6cd5657ee36a2a4c3a0ca38a7fea21c3f0edbe01f3a",
     "interpretation_sha256": "48a0a0a85ba9c687ea5fd87a48e836e846acccb447cd6f5ae35ab7ca23e59487",
-    "declaration_fingerprint": "93183f4bdea741c7fc89acda3c73a1d35ee7b80d1ab60b9712b3dfff72b3f611",
+    "declaration_fingerprint": "263cc0c2e6aeb3d6c646c3aa3fbcdc6b9ad6abb56ecdf913e1ed3e360e5857e9",
     "toolchain": "leanprover/lean4:v4.23.0",
     "binding_sha256": "642d37ad190e07fe3fcccebd1e0a695046c9ef286500b1bf40884c281b7e9fde"
   },
@@ -153,5 +153,5 @@
     "dependencies": [],
     "expected_scope": "Criminal Code 742.3(10) (CC-742.3-10). Declared findings for power before overrides. Test: governorInCouncil&(bodilySubstancePrescription|designationsOrSpecifications|destructionPeriod|otherAuthorizedSamplingMatter)."
   },
-  "envelope_id": "ed31730337a17977dc732fd077624ab109c7141d2fe811cfe5a6434d6af15319"
+  "envelope_id": "e4b0e2f17875725ed0268f891828085d7a89833bdef057574d6423066855bc41"
 }
