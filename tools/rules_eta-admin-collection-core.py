@@ -518,6 +518,10 @@ DATA = [
             "the Minister required payment under section 317 out of interest, rent, remuneration, a dividend, an annuity, or other periodic payment payable to a tax debtor",
             "the tax debtor's Part IX liability has not yet been satisfied",
         ],
+        overrides=[
+            E("subjectTo", "317(1)", "the requirement applies to all such payments to be made by the person to the tax debtor until the liability under this Part is satisfied", "Extends continuing periodic-payment effect to s. 317(1) requirements."),
+            E("subjectTo", "317(3)", "the requirement applies to all such payments to be made by the person to the tax debtor until the liability under this Part is satisfied", "Extends continuing periodic-payment effect to s. 317(3)(a) requirements for payments to a tax debtor."),
+        ],
         quote="If the Minister has, under this section, required a person to pay to the Receiver General on account of the liability under this Part of a tax debtor moneys otherwise payable by the person to the tax debtor as interest, rent, remuneration, a dividend, an annuity or other periodic payment, the requirement applies to all such payments to be made by the person to the tax debtor until the liability under this Part is satisfied and operates to require payments to the Receiver General out of each such payment of such amount as is stipulated by the Minister in a notice in writing.",
     ),
     R(
@@ -570,6 +574,11 @@ DATA = [
     R(
         "ETA-317-12", "317(12)", "317", "applicationGate", ACT,
         "Provisions of Part IX requiring a person, upon Ministerial requirement, to pay to the Receiver General an amount otherwise lent, advanced, or paid to a Part IX debtor or their secured creditor apply to Her Majesty in right of a province.",
+        overrides=[
+            E("subjectTo", "317(1)", "apply to Her Majesty in right of a province", "Applies s. 317(1) payment requirements to Her Majesty in right of a province."),
+            E("subjectTo", "317(2)", "apply to Her Majesty in right of a province", "Applies s. 317(2) loan/advance/payment requirements to Her Majesty in right of a province."),
+            E("subjectTo", "317(3)", "apply to Her Majesty in right of a province", "Applies s. 317(3) tax-debtor and secured-creditor garnishment requirements to Her Majesty in right of a province."),
+        ],
         quote="Provisions of this Part that provide that a person who has been required to do so by the Minister must pay to the Receiver General an amount that would otherwise be lent, advanced or paid to a particular person who is liable to make a payment under this Part, or to that particular person’s secured creditor, apply to Her Majesty in right of a province.",
     ),
 
