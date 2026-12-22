@@ -1,7 +1,8 @@
 # English reasonableness condition applied. Qualified count measured at appointment.
+# For CC-696.72-a, the application must be filed under Part XXI.1 after section 3 commences.
 CC-696.7-APPLICANT	c.commissionApplication && c.miscarriageReview
 CC-696.71-2-APPOINTMENT	c.ministerRecommendsAppointment
-CC-696.72-a	c.section3of2024c33InForce && c.partXXI1Application && c.miscarriageGround
+CC-696.72-a	c.section3of2024c33InForce && c.partXXI1ApplicationAfterCommencement && c.miscarriageGround
 CC-696.73	c.ministerRecommendingCommissioners
 CC-696.74-OTHER	c.commissionerAppointment && c.otherThanChief
 CC-696.75-1	c.governorConsidersKnowledge && c.governorConsidersExperience && c.mandateRelated

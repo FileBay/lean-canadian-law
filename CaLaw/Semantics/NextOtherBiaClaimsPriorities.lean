@@ -632,7 +632,7 @@ def reference (x : CaseFacts) : Prop :=
   x.actorInScope "a person" = true ∧
     x.premise "The claim was acquired after the date of the bankruptcy" = true ∧
     x.premise "Only part of the claim was acquired" = true ∧
-    x.performed "No one may vote on a claim acquired after the date of the bankruptcy unless the entire claim is acquired." = true
+    x.performed "No one may vote on a claim acquired after the date of the bankruptcy unless the entire claim is acquired. Bilingual divergence: EN triggers the cutoff 'after the date of bankruptcy' (date de la faillite, s. 2), whereas FR ('après l’ouverture de la faillite') uses the s. 2 defined French term for 'date of the initial bankruptcy event', reaching back to an earlier assignment, proposal, notice of intention, first bankruptcy application, or CCAA proceeding." = true
 
 theorem correct (x : CaseFacts) :
     reference x ↔ evaluate x = true := by

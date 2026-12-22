@@ -15,3 +15,16 @@ example : employmentRule.atDay 11 ClcTermination.applies
 example : employmentRule.atDay 12 ClcTermination.applies
     { terminated := true, serviceMonths := 3 } = .unsupportedDay := by decide
 example : employmentRule.atDay 11 EtaAdminGeneral.applies {} = .noGate := by decide
+
+-- CC-696.72(a): commencement after filing does not bring an earlier application into scope.
+example : (CcAppealsCommissionEstablishment.gateFor "CC-696.72-a").map
+    (CcAppealsCommissionEstablishment.evaluate
+      { section3of2024c33InForce := true
+        partXXI1ApplicationAfterCommencement := false
+        miscarriageGround := true }) = some false := by decide
+
+example : (CcAppealsCommissionEstablishment.gateFor "CC-696.72-a").map
+    (CcAppealsCommissionEstablishment.evaluate
+      { section3of2024c33InForce := true
+        partXXI1ApplicationAfterCommencement := true
+        miscarriageGround := true }) = some true := by decide

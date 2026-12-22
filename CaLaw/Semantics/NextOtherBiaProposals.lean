@@ -3028,8 +3028,9 @@ def evaluate (x : CaseFacts) : Bool :=
 def reference (x : CaseFacts) : Prop :=
   x.actorInScope "the court" = true ∧
     x.premise "The lessor applies within 15 days after the notice" = true ∧
+    x.premise "On notice to any parties that the court may direct" = true ∧
     x.defeats "65.2(3)" = false ∧
-    x.performed "Within 15 days after notice of the disclaimer or resiliation, the lessor may apply for a declaration that 65.2(1) does not apply to the lease, and the court, subject to 65.2(3), must make it." = false
+    x.performed "Within 15 days after notice of the disclaimer or resiliation, the lessor may apply for a declaration that 65.2(1) does not apply to the lease, and the court, on notice to any parties that it may direct and subject to 65.2(3), must make it." = false
 
 theorem correct (x : CaseFacts) :
     reference x ↔ evaluate x = true := by

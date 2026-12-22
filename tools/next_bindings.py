@@ -37,7 +37,10 @@ for r in sorted(rows, key=lambda x: (x["block"], x["rule"])):
         text = Path(r["module"].replace(".", "/") + ".lean").read_text()
         rules.update(re.findall(r"^import CaLaw\.Rules\.(\w+)", text, re.M))
     scope, context = r["scope"], r["context"]
-    unresolved = ["Independent bilingual review, factual findings, external dependencies and ultimate legal effect remain outside this proof."]
+    unresolved = [
+        "Independent bilingual review, factual findings, external dependencies and ultimate legal effect remain outside this proof.",
+        *r.get("unresolved", []),
+    ]
     bundle = dict(interpretation_bundle_id=key, provision=source.split(":")[1]+" "+r["provision"],
                   snapshot_revision=revision, spans=spans, assumptions=context,
                   readings=dict(encoded_statement=r["statement"], formal_gate=r["expr"], scope=scope),

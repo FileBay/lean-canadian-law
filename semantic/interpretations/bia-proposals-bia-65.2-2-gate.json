@@ -20,12 +20,13 @@
     "Actor in scope = the court. Each premise supplies the complete finding, including internal alternatives. Each defeat is a finding that the named exception or subject-to qualification displaces the local rule. Other edges are outside this test.",
     "performed means the required conduct was completed. Duties and prohibitions test breach. Other categories test local consideration of a candidate. No final legal outcome is established.",
     "p1 = The lessor applies within 15 days after the notice",
+    "p2 = On notice to any parties that the court may direct",
     "clear1 excludes defeat by 65.2(3)"
   ],
   "readings": {
-    "encoded_statement": "Within 15 days after notice of the disclaimer or resiliation, the lessor may apply for a declaration that 65.2(1) does not apply to the lease, and the court, subject to 65.2(3), must make it.",
-    "formal_gate": "actor & p1 & clear1 & omitted",
-    "scope": "bia-proposals 65.2(2) (BIA-65.2-2). Local duty disposition on supplied findings subject to named defeaters, testing actor & p1 & clear1 & omitted."
+    "encoded_statement": "Within 15 days after notice of the disclaimer or resiliation, the lessor may apply for a declaration that 65.2(1) does not apply to the lease, and the court, on notice to any parties that it may direct and subject to 65.2(3), must make it.",
+    "formal_gate": "actor & p1 & p2 & clear1 & omitted",
+    "scope": "bia-proposals 65.2(2) (BIA-65.2-2). Local duty disposition on supplied findings subject to named defeaters, testing actor & p1 & p2 & clear1 & omitted."
   },
   "unresolved": [
     "Independent bilingual review, factual findings, external dependencies and ultimate legal effect remain outside this proof."

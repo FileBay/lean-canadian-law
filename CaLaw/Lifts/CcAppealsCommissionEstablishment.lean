@@ -5,6 +5,7 @@ import CaLaw.Rules
 namespace CaLaw.Lifts.CcAppealsCommissionEstablishment
 
 -- English reasonableness condition applied. Qualified count measured at appointment.
+-- For CC-696.72-a, the application must be filed under Part XXI.1 after section 3 commences.
 
 structure CaseFacts where
   actingDays : Nat := 0
@@ -41,7 +42,7 @@ structure CaseFacts where
   otherThanChief : Bool := false
   outsideShareFeasible : Bool := false
   partTime : Bool := false
-  partXXI1Application : Bool := false
+  partXXI1ApplicationAfterCommencement : Bool := false
   qualifiedCount : Nat := 0
   reasonableExpense : Bool := false
   removalCause : Bool := false
@@ -68,7 +69,7 @@ inductive Gate where
 def evaluate (c : CaseFacts) : Gate → Bool
   | .g0 => c.commissionApplication && c.miscarriageReview
   | .g1 => c.ministerRecommendsAppointment
-  | .g2 => c.section3of2024c33InForce && c.partXXI1Application && c.miscarriageGround
+  | .g2 => c.section3of2024c33InForce && c.partXXI1ApplicationAfterCommencement && c.miscarriageGround
   | .g3 => c.ministerRecommendingCommissioners
   | .g4 => c.commissionerAppointment && c.otherThanChief
   | .g5 => c.governorConsidersKnowledge && c.governorConsidersExperience && c.mandateRelated

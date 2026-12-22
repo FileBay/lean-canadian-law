@@ -23,7 +23,7 @@
     "p2 = Only part of the claim was acquired"
   ],
   "readings": {
-    "encoded_statement": "No one may vote on a claim acquired after the date of the bankruptcy unless the entire claim is acquired.",
+    "encoded_statement": "No one may vote on a claim acquired after the date of the bankruptcy unless the entire claim is acquired. Bilingual divergence: EN triggers the cutoff 'after the date of bankruptcy' (date de la faillite, s. 2), whereas FR ('après l’ouverture de la faillite') uses the s. 2 defined French term for 'date of the initial bankruptcy event', reaching back to an earlier assignment, proposal, notice of intention, first bankruptcy application, or CCAA proceeding.",
     "formal_gate": "actor & p1 & p2 & performed",
     "scope": "bia-claims-priorities 110(1) (BIA-110-1). Local prohibition disposition on supplied findings subject to named defeaters, testing actor & p1 & p2 & performed."
   },

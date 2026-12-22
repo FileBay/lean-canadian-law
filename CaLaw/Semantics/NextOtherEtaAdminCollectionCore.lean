@@ -711,6 +711,8 @@ def reference (x : CaseFacts) : Prop :=
   x.actorInScope "the Act" = true ∧
     x.premise "the Minister required payment under section 317 out of interest, rent, remuneration, a dividend, an annuity, or other periodic payment payable to a tax debtor" = true ∧
     x.premise "the tax debtor's Part IX liability has not yet been satisfied" = true ∧
+    x.defeats "317(1)" = false ∧
+    x.defeats "317(3)" = false ∧
     x.candidate "Where the Minister has under section 317 required a person to pay to the Receiver General moneys otherwise payable to a tax debtor as interest, rent, remuneration, a dividend, an annuity, or other periodic payment, the requirement applies to all such payments until the Part IX liability is satisfied and requires payment out of each payment of the amount stipulated in the Minister's written notice. Prose conditions are marked debt under Design Plan v2." = true
 
 theorem correct (x : CaseFacts) :

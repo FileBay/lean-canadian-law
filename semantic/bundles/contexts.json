@@ -34381,7 +34381,7 @@
   },
   "calaw-bia-claims-priorities-bia-110-1-gate": {
     "bundle": "interp-bia-claims-priorities-bia-110-1-gate-v1",
-    "sha256": "fe5b2f549b2d158395584d240a91852c2097537f4ccd9e69ff7f72f0badd96ac",
+    "sha256": "7d983cfd066851a5075f97aec1cd6784e17d5bb0cc7009d44263f1c59905f10e",
     "input_context": [
       "Actor in scope = a person. Each premise supplies the complete finding, including internal alternatives. Each defeat is a finding that the named exception or subject-to qualification displaces the local rule. Other edges are outside this test.",
       "performed means the forbidden conduct occurred. Duties and prohibitions test breach. Other categories test local consideration of a candidate. No final legal outcome is established.",
@@ -42636,11 +42636,12 @@
   },
   "calaw-bia-proposals-bia-65.2-2-gate": {
     "bundle": "interp-bia-proposals-bia-65.2-2-gate-v1",
-    "sha256": "2e5776686d7462c46acbe814480be3820fc6b7ec53b0b2a2620c68d7e2abf5cc",
+    "sha256": "56448755dd2a75eedb51fc0c3de7011c41d3c60df7dc444a16ae409a927ba18a",
     "input_context": [
       "Actor in scope = the court. Each premise supplies the complete finding, including internal alternatives. Each defeat is a finding that the named exception or subject-to qualification displaces the local rule. Other edges are outside this test.",
       "performed means the required conduct was completed. Duties and prohibitions test breach. Other categories test local consideration of a candidate. No final legal outcome is established.",
       "p1 = The lessor applies within 15 days after the notice",
+      "p2 = On notice to any parties that the court may direct",
       "clear1 excludes defeat by 65.2(3)"
     ],
     "original_domain": {},
@@ -80070,12 +80071,14 @@
   },
   "calaw-eta-admin-collection-core-eta-317-6-gate": {
     "bundle": "interp-eta-admin-collection-core-eta-317-6-gate-v1",
-    "sha256": "8e2ae2a5711626e750f6c4925ca436cc77beed330d757aad6b9e7a5c9a6d4e1a",
+    "sha256": "b63cbf3bd5d03494dd1437044c084620c6c8d8e3d770ee8a48a4c5a677d41049",
     "input_context": [
       "Actor in scope = the Act. Each premise supplies the complete finding, including internal alternatives. Each defeat is a finding that the named exception or subject-to qualification displaces the local rule. Other edges are outside this test.",
       "candidate means the case is submitted for application. Duties and prohibitions test breach. Other categories test local consideration of a candidate. No final legal outcome is established.",
       "p1 = the Minister required payment under section 317 out of interest, rent, remuneration, a dividend, an annuity, or other periodic payment payable to a tax debtor",
-      "p2 = the tax debtor's Part IX liability has not yet been satisfied"
+      "p2 = the tax debtor's Part IX liability has not yet been satisfied",
+      "clear1 excludes defeat by 317(1)",
+      "clear2 excludes defeat by 317(3)"
     ],
     "original_domain": {},
     "evaluator": "CaLaw.Semantics.NextOtherEtaAdminCollectionCore.rule_ETA_317_6.evaluate",
@@ -81118,7 +81121,7 @@
   },
   "calaw-eta-admin-objections-appeals-aoa-301-1.4-gate": {
     "bundle": "interp-eta-admin-objections-appeals-aoa-301-1.4-gate-v1",
-    "sha256": "d83b9395fb6b841320e897b3d3c727148794805f12e1a82619f5450257969c09",
+    "sha256": "8854775c5008b99d8824b487fbf11052178ca588de8fa5aaae2656f642cdaab1",
     "input_context": [
       "Actor in scope = person to which subsection 301(1.2) or (1.21) applies. Each premise supplies the complete finding, including internal alternatives. Each defeat is a finding that the named exception or subject-to qualification displaces the local rule. Other edges are outside this test.",
       "invoked means the person invokes the permission. Duties and prohibitions test breach. Other categories test local consideration of a candidate. No final legal outcome is established.",
@@ -81293,7 +81296,7 @@
   },
   "calaw-eta-admin-objections-appeals-aoa-303-7-gate": {
     "bundle": "interp-eta-admin-objections-appeals-aoa-303-7-gate-v1",
-    "sha256": "de970e7c676d2044bdec9ea5fc1d204f19b9b77cf6c12ae3328020e240d63807",
+    "sha256": "7006a110b6dc1a10742118cae353cc7da94fca4fc4e820f92bb4e234fe801819",
     "input_context": [
       "Actor in scope = Minister. Each premise supplies the complete finding, including internal alternatives. Each defeat is a finding that the named exception or subject-to qualification displaces the local rule. Other edges are outside this test.",
       "performed means the forbidden conduct occurred. Duties and prohibitions test breach. Other categories test local consideration of a candidate. No final legal outcome is established.",
@@ -81355,7 +81358,7 @@
   },
   "calaw-eta-admin-objections-appeals-aoa-304-5-gate": {
     "bundle": "interp-eta-admin-objections-appeals-aoa-304-5-gate-v1",
-    "sha256": "ce07a3b2fdbecfb7b239c0775ad0df478982f9206e671bfa5f1c84f07979d523",
+    "sha256": "c13be27c869b07b34981abe24454e5c0b4a495b3289c384162fbbb8105c124bb",
     "input_context": [
       "Actor in scope = Tax Court. Each premise supplies the complete finding, including internal alternatives. Each defeat is a finding that the named exception or subject-to qualification displaces the local rule. Other edges are outside this test.",
       "performed means the forbidden conduct occurred. Duties and prohibitions test breach. Other categories test local consideration of a candidate. No final legal outcome is established.",
@@ -81415,7 +81418,7 @@
   },
   "calaw-eta-admin-objections-appeals-aoa-305-5-gate": {
     "bundle": "interp-eta-admin-objections-appeals-aoa-305-5-gate-v1",
-    "sha256": "f83c2a4928cf1b450b2de819c258bcbd5bb84a1c3801a7e375f36d3025db7d7a",
+    "sha256": "448a1d6572c1b9ae16f51f7a26a9a9ddf7c99937fa8854962e013c5c06152928",
     "input_context": [
       "Actor in scope = Tax Court. Each premise supplies the complete finding, including internal alternatives. Each defeat is a finding that the named exception or subject-to qualification displaces the local rule. Other edges are outside this test.",
       "performed means the forbidden conduct occurred. Duties and prohibitions test breach. Other categories test local consideration of a candidate. No final legal outcome is established.",
@@ -81466,7 +81469,7 @@
   },
   "calaw-eta-admin-objections-appeals-aoa-307-gate": {
     "bundle": "interp-eta-admin-objections-appeals-aoa-307-gate-v1",
-    "sha256": "1a13b6c0ea3875c73a4c6b2ac3a411749c72f5e6a96be37ca1c2c6585259e4d5",
+    "sha256": "322f344430d77db1f2a9cac4c7d2e5fdee4a258cd2ecdc087db1dec45891538d",
     "input_context": [
       "Actor in scope = appellant to the Tax Court under the Excise Tax Act. Each premise supplies the complete finding, including internal alternatives. Each defeat is a finding that the named exception or subject-to qualification displaces the local rule. Other edges are outside this test.",
       "performed means the required conduct was completed. Duties and prohibitions test breach. Other categories test local consideration of a candidate. No final legal outcome is established.",
@@ -81611,7 +81614,7 @@
   },
   "calaw-eta-admin-objections-appeals-aoa-312-gate": {
     "bundle": "interp-eta-admin-objections-appeals-aoa-312-gate-v1",
-    "sha256": "2e85153886146ba0dd1b7fb647803fef9be858b7982daa2844afcd4237c4d374",
+    "sha256": "9116ef6c472ae27c0e87c84ba771e519193e52305306633481c0ef175282b558",
     "input_context": [
       "Actor in scope = any person. Each premise supplies the complete finding, including internal alternatives. Each defeat is a finding that the named exception or subject-to qualification displaces the local rule. Other edges are outside this test.",
       "performed means the forbidden conduct occurred. Duties and prohibitions test breach. Other categories test local consideration of a candidate. No final legal outcome is established.",
@@ -82657,7 +82660,7 @@
   },
   "calaw-eta-admin-privilege-confidentiality-apc-293-1-scp-gate": {
     "bundle": "interp-eta-admin-privilege-confidentiality-apc-293-1-scp-gate-v1",
-    "sha256": "ba2a793baeb80e6c62a1af5223b4ee6a2e8a2119e03a5983d7fe2d4cad5a4643",
+    "sha256": "2504d2581142fd72d9efe0af95e528cb9b629fbc3001f73d377ca2a60c7364f6",
     "input_context": [
       "Actor in scope = the Act. Each premise supplies the complete finding, including internal alternatives. Each defeat is a finding that the named exception or subject-to qualification displaces the local rule. Other edges are outside this test.",
       "candidate means the subject is being tested under this definition or deeming rule. Duties and prohibitions test breach. Other categories test local consideration of a candidate. No final legal outcome is established."
@@ -82679,7 +82682,7 @@
   },
   "calaw-eta-admin-privilege-confidentiality-apc-293-11-gate": {
     "bundle": "interp-eta-admin-privilege-confidentiality-apc-293-11-gate-v1",
-    "sha256": "3d6bc558f5000a29254e09d2b7b36ee237de079e2d713ae68aabdfc3ba1d3206",
+    "sha256": "84728b163e83d313dae055faa07bcd93b4ae365d013214d55fb797e46cd20aa7",
     "input_context": [
       "Actor in scope = judge. Each premise supplies the complete finding, including internal alternatives. Each defeat is a finding that the named exception or subject-to qualification displaces the local rule. Other edges are outside this test.",
       "invoked means the actor seeks to exercise the power. Duties and prohibitions test breach. Other categories test local consideration of a candidate. No final legal outcome is established.",
@@ -82694,7 +82697,7 @@
   },
   "calaw-eta-admin-privilege-confidentiality-apc-293-12-gate": {
     "bundle": "interp-eta-admin-privilege-confidentiality-apc-293-12-gate-v1",
-    "sha256": "0d7353360db020f75f59cb2b8de4d32e0dd6c10eb81e6ba71687f15f6a614f25",
+    "sha256": "d6ebdbff3f346b6825f87f16e7f7d778fecfc98bc585bb745f61f3e8b9904bdc",
     "input_context": [
       "Actor in scope = custodian. Each premise supplies the complete finding, including internal alternatives. Each defeat is a finding that the named exception or subject-to qualification displaces the local rule. Other edges are outside this test.",
       "performed means the forbidden conduct occurred. Duties and prohibitions test breach. Other categories test local consideration of a candidate. No final legal outcome is established."
@@ -82741,7 +82744,7 @@
   },
   "calaw-eta-admin-privilege-confidentiality-apc-293-16-gate": {
     "bundle": "interp-eta-admin-privilege-confidentiality-apc-293-16-gate-v1",
-    "sha256": "1a790b65fd0b02b34ea91a1b7704ac649573fea22114560b67b6aa90e05c1c3f",
+    "sha256": "3f80faf08f15bc7ba174cf0239d13231837649132dba1b5f92ed059d99217b02",
     "input_context": [
       "Actor in scope = every person. Each premise supplies the complete finding, including internal alternatives. Each defeat is a finding that the named exception or subject-to qualification displaces the local rule. Other edges are outside this test.",
       "performed means the forbidden conduct occurred. Duties and prohibitions test breach. Other categories test local consideration of a candidate. No final legal outcome is established."
@@ -82890,7 +82893,7 @@
   },
   "calaw-eta-admin-privilege-confidentiality-apc-295-1-bn-gate": {
     "bundle": "interp-eta-admin-privilege-confidentiality-apc-295-1-bn-gate-v1",
-    "sha256": "a072359a1a6c30421b210e407e2b5117fa637344d3a6df3a49a980ccfca17f7b",
+    "sha256": "6cf7409a144f606e6d9e843c71a959693cbdbfa995b858880d5bd8751adc8d81",
     "input_context": [
       "Actor in scope = the Act. Each premise supplies the complete finding, including internal alternatives. Each defeat is a finding that the named exception or subject-to qualification displaces the local rule. Other edges are outside this test.",
       "candidate means the subject is being tested under this definition or deeming rule. Duties and prohibitions test breach. Other categories test local consideration of a candidate. No final legal outcome is established."
@@ -82912,7 +82915,7 @@
   },
   "calaw-eta-admin-privilege-confidentiality-apc-295-1-ci-gate": {
     "bundle": "interp-eta-admin-privilege-confidentiality-apc-295-1-ci-gate-v1",
-    "sha256": "efefc3b1711db5f266d357798948be6abd6d96a9f504137904af1db7cf435c10",
+    "sha256": "9772be0b0e74a40a76652311817455455ec718ae1755061ac68ab650ce3bb16f",
     "input_context": [
       "Actor in scope = the Act. Each premise supplies the complete finding, including internal alternatives. Each defeat is a finding that the named exception or subject-to qualification displaces the local rule. Other edges are outside this test.",
       "candidate means the subject is being tested under this definition or deeming rule. Duties and prohibitions test breach. Other categories test local consideration of a candidate. No final legal outcome is established."
@@ -82956,7 +82959,7 @@
   },
   "calaw-eta-admin-privilege-confidentiality-apc-295-1-mu-gate": {
     "bundle": "interp-eta-admin-privilege-confidentiality-apc-295-1-mu-gate-v1",
-    "sha256": "abd8428b842aa22aa54f3535bf625659e628ca33b8dc2009057823c1b03235ae",
+    "sha256": "2cca07c244d4a1f954d2991addd8c7c1d6dc2463ca005a1b9f4c16baf4ddc0d9",
     "input_context": [
       "Actor in scope = the Act. Each premise supplies the complete finding, including internal alternatives. Each defeat is a finding that the named exception or subject-to qualification displaces the local rule. Other edges are outside this test.",
       "candidate means the subject is being tested under this definition or deeming rule. Duties and prohibitions test breach. Other categories test local consideration of a candidate. No final legal outcome is established."
@@ -83000,7 +83003,7 @@
   },
   "calaw-eta-admin-privilege-confidentiality-apc-295-2-gate": {
     "bundle": "interp-eta-admin-privilege-confidentiality-apc-295-2-gate-v1",
-    "sha256": "7c775654f234ec5415748bbde556490cf19fca9d938f3e1f034523d2afb532bc",
+    "sha256": "94771218ecdb19db33f5c01d1e6f566518c8556e2bedbc77b657447106b4669b",
     "input_context": [
       "Actor in scope = official or other representative of a government entity. Each premise supplies the complete finding, including internal alternatives. Each defeat is a finding that the named exception or subject-to qualification displaces the local rule. Other edges are outside this test.",
       "performed means the forbidden conduct occurred. Duties and prohibitions test breach. Other categories test local consideration of a candidate. No final legal outcome is established."
@@ -83061,7 +83064,7 @@
   },
   "calaw-eta-admin-privilege-confidentiality-apc-295-5.01-gate": {
     "bundle": "interp-eta-admin-privilege-confidentiality-apc-295-5.01-gate-v1",
-    "sha256": "463b84d7d947a50f8fb010c31abaa2a2a56607df5c16151c51e64d037fbc960f",
+    "sha256": "c427f66cf8d187dfd120dd66f26396af18171302af1aad0bacdd55264490e6ca",
     "input_context": [
       "Actor in scope = official providing information under paragraph 295(5)(j). Each premise supplies the complete finding, including internal alternatives. Each defeat is a finding that the named exception or subject-to qualification displaces the local rule. Other edges are outside this test.",
       "performed means the forbidden conduct occurred. Duties and prohibitions test breach. Other categories test local consideration of a candidate. No final legal outcome is established.",
@@ -83220,7 +83223,7 @@
   },
   "calaw-eta-admin-records-inspections-ari-286-1.2-gate": {
     "bundle": "interp-eta-admin-records-inspections-ari-286-1.2-gate-v1",
-    "sha256": "07d3b0d720a6e05e188884dbd4a4834340297afed701512805292c89b565b57d",
+    "sha256": "10bff98a6b7a952a9607302680c90b473b9542f19f55c34f027e18a1d812c38c",
     "input_context": [
       "Actor in scope = person required to keep a record under section 286. Each premise supplies the complete finding, including internal alternatives. Each defeat is a finding that the named exception or subject-to qualification displaces the local rule. Other edges are outside this test.",
       "performed means the required conduct was completed. Duties and prohibitions test breach. Other categories test local consideration of a candidate. No final legal outcome is established."
@@ -83368,7 +83371,7 @@
   },
   "calaw-eta-admin-records-inspections-ari-288-2-gate": {
     "bundle": "interp-eta-admin-records-inspections-ari-288-2-gate-v1",
-    "sha256": "0ed6b6d152b3fd95fd888f310f55795ccd39c7f912d355de73b27651749e948f",
+    "sha256": "c19f85b73b637f04c2350acfcd7fde238834ab66f4b72dbcd697eeee3230f6d9",
     "input_context": [
       "Actor in scope = authorized person. Each premise supplies the complete finding, including internal alternatives. Each defeat is a finding that the named exception or subject-to qualification displaces the local rule. Other edges are outside this test.",
       "performed means the forbidden conduct occurred. Duties and prohibitions test breach. Other categories test local consideration of a candidate. No final legal outcome is established.",
@@ -83421,7 +83424,7 @@
   },
   "calaw-eta-admin-records-inspections-ari-289-2-gate": {
     "bundle": "interp-eta-admin-records-inspections-ari-289-2-gate-v1",
-    "sha256": "f444657b5dc7430aed99f8fe269f5f1bb08100c866a4ce2ea6bb01b632938442",
+    "sha256": "09962d8eeee59ffa05f61de480fdb46b7f60e7ad0432b8b5a319e1983c625009",
     "input_context": [
       "Actor in scope = Minister. Each premise supplies the complete finding, including internal alternatives. Each defeat is a finding that the named exception or subject-to qualification displaces the local rule. Other edges are outside this test.",
       "performed means the forbidden conduct occurred. Duties and prohibitions test breach. Other categories test local consideration of a candidate. No final legal outcome is established.",
@@ -83448,7 +83451,7 @@
   },
   "calaw-eta-admin-records-inspections-ari-289.1-1-gate": {
     "bundle": "interp-eta-admin-records-inspections-ari-289.1-1-gate-v1",
-    "sha256": "8a812fdc2559959fedb3140b99a2c3f71775cff2edc095dca1540df424cfd8ee",
+    "sha256": "929ee12df6232c7fd8a5305acbcfa75ec00623767e08c1c04dcb23614a9b7b9d",
     "input_context": [
       "Actor in scope = judge. Each premise supplies the complete finding, including internal alternatives. Each defeat is a finding that the named exception or subject-to qualification displaces the local rule. Other edges are outside this test.",
       "invoked means the actor seeks to exercise the power. Duties and prohibitions test breach. Other categories test local consideration of a candidate. No final legal outcome is established.",
@@ -83498,7 +83501,7 @@
   },
   "calaw-eta-admin-records-inspections-ari-289.1-5-gate": {
     "bundle": "interp-eta-admin-records-inspections-ari-289.1-5-gate-v1",
-    "sha256": "f5339a55f44e8dabdf6a96aaac456b511afb7e3a99c584525777703271fe041c",
+    "sha256": "48305799f4a4d11464730243f17e824b8e02b936029e21ade8fd585e8160ce73",
     "input_context": [
       "Actor in scope = party appealing a subsection 289.1(1) order. Each premise supplies the complete finding, including internal alternatives. Each defeat is a finding that the named exception or subject-to qualification displaces the local rule. Other edges are outside this test.",
       "invoked means the person invokes the permission. Duties and prohibitions test breach. Other categories test local consideration of a candidate. No final legal outcome is established."
@@ -83581,7 +83584,7 @@
   },
   "calaw-eta-admin-records-inspections-ari-290-6-gate": {
     "bundle": "interp-eta-admin-records-inspections-ari-290-6-gate-v1",
-    "sha256": "39717791dd38a975f45a085ae70bd4f5ef23570c751b0aa706d9996facd42119",
+    "sha256": "add34b66e0db6d3d00c2f30ce398b1c99c9089e14d0fe9af8953105c36b10a39",
     "input_context": [
       "Actor in scope = judge (and Minister). Each premise supplies the complete finding, including internal alternatives. Each defeat is a finding that the named exception or subject-to qualification displaces the local rule. Other edges are outside this test.",
       "performed means the required conduct was completed. Duties and prohibitions test breach. Other categories test local consideration of a candidate. No final legal outcome is established.",
@@ -83680,7 +83683,7 @@
   },
   "calaw-eta-admin-records-inspections-ari-291-2-gate": {
     "bundle": "interp-eta-admin-records-inspections-ari-291-2-gate-v1",
-    "sha256": "9c83cbd63daaff92413e31a3c2add75ffd9017768ec20ca0e3cdfce57d434a15",
+    "sha256": "edabfc3bde8dad66516a75c81bb66b06910d8f4dad7596e78341c39ad70719ba",
     "input_context": [
       "Actor in scope = every person. Each premise supplies the complete finding, including internal alternatives. Each defeat is a finding that the named exception or subject-to qualification displaces the local rule. Other edges are outside this test.",
       "performed means the forbidden conduct occurred. Duties and prohibitions test breach. Other categories test local consideration of a candidate. No final legal outcome is established."
@@ -101923,7 +101926,7 @@
   },
   "calaw-ita-capital-gains-core-ita-39-1a-gate": {
     "bundle": "interp-ita-capital-gains-core-ita-39-1a-gate-v1",
-    "sha256": "9cb5b12d50b518102e6eb60582c8a187ba1ce4d5f3b7581de173f3cfea8a8ee0",
+    "sha256": "f8338315d67b87ee01a9ea3efe8ef961b61ba63987bfd66f750c8b441ad5aeee",
     "input_context": [
       "Actor in scope = the Act. Each premise supplies the complete finding, including internal alternatives. Each defeat is a finding that the named exception or subject-to qualification displaces the local rule. Other edges are outside this test.",
       "candidate means the subject is being tested under this definition or deeming rule. Duties and prohibitions test breach. Other categories test local consideration of a candidate. No final legal outcome is established.",
@@ -132217,5 +132220,787 @@
     "original_domain": {},
     "evaluator": "CaLaw.Semantics.NextOtherIncomeTaxAct.rule_ITA_9_2.evaluate",
     "correspondence": "CaLaw.Semantics.NextOtherIncomeTaxAct.rule_ITA_9_2.correct"
+  },
+  "calaw-gst-122.5-3-single": {
+    "bundle": "interp-gst-122.5-3-v1",
+    "sha256": "43db7b21f194762bf9781e6dd746f767fb37189c93168c2b0deb01f2d918e69c",
+    "input_context": [
+      "Income, adjusted income are supplied as exact amounts.",
+      "The household findings in relation to the specified month are supplied: whether there is a qualified relation, the number of qualified dependants, and whether the individual is entitled to the subsection 118(1) deduction in respect of a qualified dependant.",
+      "The household has no qualified relation and no qualified dependant."
+    ],
+    "original_domain": {
+      "inc": "exact amount",
+      "adj": "exact amount"
+    },
+    "evaluator": "CaLaw.Rules.GstHstCredit.branchPayment",
+    "correspondence": "CaLaw.Semantics.GstCredit.single_3"
+  },
+  "calaw-gst-122.5-3-couple": {
+    "bundle": "interp-gst-122.5-3-v1",
+    "sha256": "43db7b21f194762bf9781e6dd746f767fb37189c93168c2b0deb01f2d918e69c",
+    "input_context": [
+      "Income, adjusted income are supplied as exact amounts.",
+      "The household findings in relation to the specified month are supplied: whether there is a qualified relation, the number of qualified dependants, and whether the individual is entitled to the subsection 118(1) deduction in respect of a qualified dependant.",
+      "The household has a qualified relation."
+    ],
+    "original_domain": {
+      "dependants": "natural number",
+      "claimsDependantCredit": "Boolean",
+      "inc": "exact amount",
+      "adj": "exact amount"
+    },
+    "evaluator": "CaLaw.Rules.GstHstCredit.branchPayment",
+    "correspondence": "CaLaw.Semantics.GstCredit.couple_3"
+  },
+  "calaw-gst-122.5-3-parent": {
+    "bundle": "interp-gst-122.5-3-v1",
+    "sha256": "43db7b21f194762bf9781e6dd746f767fb37189c93168c2b0deb01f2d918e69c",
+    "input_context": [
+      "Income, adjusted income are supplied as exact amounts.",
+      "The household findings in relation to the specified month are supplied: whether there is a qualified relation, the number of qualified dependants, and whether the individual is entitled to the subsection 118(1) deduction in respect of a qualified dependant.",
+      "The household has no qualified relation and at least one qualified dependant. The number supplied is the number of qualified dependants beyond the first."
+    ],
+    "original_domain": {
+      "otherDependants": "natural number",
+      "claimsDependantCredit": "Boolean",
+      "inc": "exact amount",
+      "adj": "exact amount"
+    },
+    "evaluator": "CaLaw.Rules.GstHstCredit.branchPayment",
+    "correspondence": "CaLaw.Semantics.GstCredit.parent_3"
+  },
+  "calaw-gst-122.5-3.001-single": {
+    "bundle": "interp-gst-122.5-3.001-v1",
+    "sha256": "6665a31b4784b46b0029a8e1c3744ad03e6274b3ca1ad676b841ea92d34b10cc",
+    "input_context": [
+      "Income, adjusted income and the amount C are supplied as exact amounts.",
+      "The household findings in relation to the specified month are supplied: whether there is a qualified relation, the number of qualified dependants, and whether the individual is entitled to the subsection 118(1) deduction in respect of a qualified dependant.",
+      "The household has no qualified relation and no qualified dependant."
+    ],
+    "original_domain": {
+      "inc": "exact amount",
+      "adj": "exact amount",
+      "prior": "exact amount"
+    },
+    "evaluator": "CaLaw.Rules.GstHstCredit.branchPayment",
+    "correspondence": "CaLaw.Semantics.GstCredit.single_3001"
+  },
+  "calaw-gst-122.5-3.001-couple": {
+    "bundle": "interp-gst-122.5-3.001-v1",
+    "sha256": "6665a31b4784b46b0029a8e1c3744ad03e6274b3ca1ad676b841ea92d34b10cc",
+    "input_context": [
+      "Income, adjusted income and the amount C are supplied as exact amounts.",
+      "The household findings in relation to the specified month are supplied: whether there is a qualified relation, the number of qualified dependants, and whether the individual is entitled to the subsection 118(1) deduction in respect of a qualified dependant.",
+      "The household has a qualified relation."
+    ],
+    "original_domain": {
+      "dependants": "natural number",
+      "claimsDependantCredit": "Boolean",
+      "inc": "exact amount",
+      "adj": "exact amount",
+      "prior": "exact amount"
+    },
+    "evaluator": "CaLaw.Rules.GstHstCredit.branchPayment",
+    "correspondence": "CaLaw.Semantics.GstCredit.couple_3001"
+  },
+  "calaw-gst-122.5-3.001-parent": {
+    "bundle": "interp-gst-122.5-3.001-v1",
+    "sha256": "6665a31b4784b46b0029a8e1c3744ad03e6274b3ca1ad676b841ea92d34b10cc",
+    "input_context": [
+      "Income, adjusted income and the amount C are supplied as exact amounts.",
+      "The household findings in relation to the specified month are supplied: whether there is a qualified relation, the number of qualified dependants, and whether the individual is entitled to the subsection 118(1) deduction in respect of a qualified dependant.",
+      "The household has no qualified relation and at least one qualified dependant. The number supplied is the number of qualified dependants beyond the first."
+    ],
+    "original_domain": {
+      "otherDependants": "natural number",
+      "claimsDependantCredit": "Boolean",
+      "inc": "exact amount",
+      "adj": "exact amount",
+      "prior": "exact amount"
+    },
+    "evaluator": "CaLaw.Rules.GstHstCredit.branchPayment",
+    "correspondence": "CaLaw.Semantics.GstCredit.parent_3001"
+  },
+  "calaw-gst-122.5-3.002-single": {
+    "bundle": "interp-gst-122.5-3.002-v1",
+    "sha256": "b7c98572c04e1199efc46cf19cc56eda702e6d58af39dc3d143fd8d8cbe2c7a4",
+    "input_context": [
+      "Income, adjusted income and the amount C are supplied as exact amounts.",
+      "The household findings in relation to the specified month are supplied: whether there is a qualified relation, the number of qualified dependants, and whether the individual is entitled to the subsection 118(1) deduction in respect of a qualified dependant.",
+      "The factor 0.25 is taken as one quarter.",
+      "The household has no qualified relation and no qualified dependant."
+    ],
+    "original_domain": {
+      "inc": "exact amount",
+      "adj": "exact amount",
+      "prior": "exact amount"
+    },
+    "evaluator": "CaLaw.Rules.GstHstCredit.branchPayment",
+    "correspondence": "CaLaw.Semantics.GstCredit.single_3002"
+  },
+  "calaw-gst-122.5-3.002-couple": {
+    "bundle": "interp-gst-122.5-3.002-v1",
+    "sha256": "b7c98572c04e1199efc46cf19cc56eda702e6d58af39dc3d143fd8d8cbe2c7a4",
+    "input_context": [
+      "Income, adjusted income and the amount C are supplied as exact amounts.",
+      "The household findings in relation to the specified month are supplied: whether there is a qualified relation, the number of qualified dependants, and whether the individual is entitled to the subsection 118(1) deduction in respect of a qualified dependant.",
+      "The factor 0.25 is taken as one quarter.",
+      "The household has a qualified relation."
+    ],
+    "original_domain": {
+      "dependants": "natural number",
+      "claimsDependantCredit": "Boolean",
+      "inc": "exact amount",
+      "adj": "exact amount",
+      "prior": "exact amount"
+    },
+    "evaluator": "CaLaw.Rules.GstHstCredit.branchPayment",
+    "correspondence": "CaLaw.Semantics.GstCredit.couple_3002"
+  },
+  "calaw-gst-122.5-3.002-parent": {
+    "bundle": "interp-gst-122.5-3.002-v1",
+    "sha256": "b7c98572c04e1199efc46cf19cc56eda702e6d58af39dc3d143fd8d8cbe2c7a4",
+    "input_context": [
+      "Income, adjusted income and the amount C are supplied as exact amounts.",
+      "The household findings in relation to the specified month are supplied: whether there is a qualified relation, the number of qualified dependants, and whether the individual is entitled to the subsection 118(1) deduction in respect of a qualified dependant.",
+      "The factor 0.25 is taken as one quarter.",
+      "The household has no qualified relation and at least one qualified dependant. The number supplied is the number of qualified dependants beyond the first."
+    ],
+    "original_domain": {
+      "otherDependants": "natural number",
+      "claimsDependantCredit": "Boolean",
+      "inc": "exact amount",
+      "adj": "exact amount",
+      "prior": "exact amount"
+    },
+    "evaluator": "CaLaw.Rules.GstHstCredit.branchPayment",
+    "correspondence": "CaLaw.Semantics.GstCredit.parent_3002"
+  },
+  "calaw-gst-122.5-3.003-single": {
+    "bundle": "interp-gst-122.5-3.003-v1",
+    "sha256": "c3acdf553d817e8486d5bfd7a2d31be5a5522202de704d188e5e5067c4e4e3dd",
+    "input_context": [
+      "Income, adjusted income and the amount C are supplied as exact amounts.",
+      "The household findings in relation to the specified month are supplied: whether there is a qualified relation, the number of qualified dependants, and whether the individual is entitled to the subsection 118(1) deduction in respect of a qualified dependant.",
+      "The factor 0.25 is taken as one quarter.",
+      "The household has no qualified relation and no qualified dependant."
+    ],
+    "original_domain": {
+      "inc": "exact amount",
+      "adj": "exact amount",
+      "prior": "exact amount"
+    },
+    "evaluator": "CaLaw.Rules.GstHstCredit.branchPayment",
+    "correspondence": "CaLaw.Semantics.GstCredit.single_3003"
+  },
+  "calaw-gst-122.5-3.003-couple": {
+    "bundle": "interp-gst-122.5-3.003-v1",
+    "sha256": "c3acdf553d817e8486d5bfd7a2d31be5a5522202de704d188e5e5067c4e4e3dd",
+    "input_context": [
+      "Income, adjusted income and the amount C are supplied as exact amounts.",
+      "The household findings in relation to the specified month are supplied: whether there is a qualified relation, the number of qualified dependants, and whether the individual is entitled to the subsection 118(1) deduction in respect of a qualified dependant.",
+      "The factor 0.25 is taken as one quarter.",
+      "The household has a qualified relation."
+    ],
+    "original_domain": {
+      "dependants": "natural number",
+      "claimsDependantCredit": "Boolean",
+      "inc": "exact amount",
+      "adj": "exact amount",
+      "prior": "exact amount"
+    },
+    "evaluator": "CaLaw.Rules.GstHstCredit.branchPayment",
+    "correspondence": "CaLaw.Semantics.GstCredit.couple_3003"
+  },
+  "calaw-gst-122.5-3.003-parent": {
+    "bundle": "interp-gst-122.5-3.003-v1",
+    "sha256": "c3acdf553d817e8486d5bfd7a2d31be5a5522202de704d188e5e5067c4e4e3dd",
+    "input_context": [
+      "Income, adjusted income and the amount C are supplied as exact amounts.",
+      "The household findings in relation to the specified month are supplied: whether there is a qualified relation, the number of qualified dependants, and whether the individual is entitled to the subsection 118(1) deduction in respect of a qualified dependant.",
+      "The factor 0.25 is taken as one quarter.",
+      "The household has no qualified relation and at least one qualified dependant. The number supplied is the number of qualified dependants beyond the first."
+    ],
+    "original_domain": {
+      "otherDependants": "natural number",
+      "claimsDependantCredit": "Boolean",
+      "inc": "exact amount",
+      "adj": "exact amount",
+      "prior": "exact amount"
+    },
+    "evaluator": "CaLaw.Rules.GstHstCredit.branchPayment",
+    "correspondence": "CaLaw.Semantics.GstCredit.parent_3003"
+  },
+  "calaw-gst-122.5-3.004-single": {
+    "bundle": "interp-gst-122.5-3.004-v1",
+    "sha256": "193a655778874a14a9901bf71d2b2e8b5519fe7acb137056972225e64906465e",
+    "input_context": [
+      "Income, adjusted income and the amount C are supplied as exact amounts.",
+      "The household findings in relation to the specified month are supplied: whether there is a qualified relation, the number of qualified dependants, and whether the individual is entitled to the subsection 118(1) deduction in respect of a qualified dependant.",
+      "The factor 0.25 is taken as one quarter.",
+      "The household has no qualified relation and no qualified dependant."
+    ],
+    "original_domain": {
+      "inc": "exact amount",
+      "adj": "exact amount",
+      "prior": "exact amount"
+    },
+    "evaluator": "CaLaw.Rules.GstHstCredit.branchPayment",
+    "correspondence": "CaLaw.Semantics.GstCredit.single_3004"
+  },
+  "calaw-gst-122.5-3.004-couple": {
+    "bundle": "interp-gst-122.5-3.004-v1",
+    "sha256": "193a655778874a14a9901bf71d2b2e8b5519fe7acb137056972225e64906465e",
+    "input_context": [
+      "Income, adjusted income and the amount C are supplied as exact amounts.",
+      "The household findings in relation to the specified month are supplied: whether there is a qualified relation, the number of qualified dependants, and whether the individual is entitled to the subsection 118(1) deduction in respect of a qualified dependant.",
+      "The factor 0.25 is taken as one quarter.",
+      "The household has a qualified relation."
+    ],
+    "original_domain": {
+      "dependants": "natural number",
+      "claimsDependantCredit": "Boolean",
+      "inc": "exact amount",
+      "adj": "exact amount",
+      "prior": "exact amount"
+    },
+    "evaluator": "CaLaw.Rules.GstHstCredit.branchPayment",
+    "correspondence": "CaLaw.Semantics.GstCredit.couple_3004"
+  },
+  "calaw-gst-122.5-3.004-parent": {
+    "bundle": "interp-gst-122.5-3.004-v1",
+    "sha256": "193a655778874a14a9901bf71d2b2e8b5519fe7acb137056972225e64906465e",
+    "input_context": [
+      "Income, adjusted income and the amount C are supplied as exact amounts.",
+      "The household findings in relation to the specified month are supplied: whether there is a qualified relation, the number of qualified dependants, and whether the individual is entitled to the subsection 118(1) deduction in respect of a qualified dependant.",
+      "The factor 0.25 is taken as one quarter.",
+      "The household has no qualified relation and at least one qualified dependant. The number supplied is the number of qualified dependants beyond the first."
+    ],
+    "original_domain": {
+      "otherDependants": "natural number",
+      "claimsDependantCredit": "Boolean",
+      "inc": "exact amount",
+      "adj": "exact amount",
+      "prior": "exact amount"
+    },
+    "evaluator": "CaLaw.Rules.GstHstCredit.branchPayment",
+    "correspondence": "CaLaw.Semantics.GstCredit.parent_3004"
+  },
+  "calaw-gst-122.5-3.005-single": {
+    "bundle": "interp-gst-122.5-3.005-v1",
+    "sha256": "e41a912fe245138f8b87164547da36deb0c5c59e0ebf4810f8d94bcf2ae03ad8",
+    "input_context": [
+      "Income, adjusted income are supplied as exact amounts.",
+      "The household findings in relation to the specified month are supplied: whether there is a qualified relation, the number of qualified dependants, and whether the individual is entitled to the subsection 118(1) deduction in respect of a qualified dependant.",
+      "The household has no qualified relation and no qualified dependant."
+    ],
+    "original_domain": {
+      "inc": "exact amount",
+      "adj": "exact amount"
+    },
+    "evaluator": "CaLaw.Rules.GstHstCredit.branchPayment",
+    "correspondence": "CaLaw.Semantics.GstCredit.single_3005"
+  },
+  "calaw-gst-122.5-3.005-couple": {
+    "bundle": "interp-gst-122.5-3.005-v1",
+    "sha256": "e41a912fe245138f8b87164547da36deb0c5c59e0ebf4810f8d94bcf2ae03ad8",
+    "input_context": [
+      "Income, adjusted income are supplied as exact amounts.",
+      "The household findings in relation to the specified month are supplied: whether there is a qualified relation, the number of qualified dependants, and whether the individual is entitled to the subsection 118(1) deduction in respect of a qualified dependant.",
+      "The household has a qualified relation."
+    ],
+    "original_domain": {
+      "dependants": "natural number",
+      "claimsDependantCredit": "Boolean",
+      "inc": "exact amount",
+      "adj": "exact amount"
+    },
+    "evaluator": "CaLaw.Rules.GstHstCredit.branchPayment",
+    "correspondence": "CaLaw.Semantics.GstCredit.couple_3005"
+  },
+  "calaw-gst-122.5-3.005-parent": {
+    "bundle": "interp-gst-122.5-3.005-v1",
+    "sha256": "e41a912fe245138f8b87164547da36deb0c5c59e0ebf4810f8d94bcf2ae03ad8",
+    "input_context": [
+      "Income, adjusted income are supplied as exact amounts.",
+      "The household findings in relation to the specified month are supplied: whether there is a qualified relation, the number of qualified dependants, and whether the individual is entitled to the subsection 118(1) deduction in respect of a qualified dependant.",
+      "The household has no qualified relation and at least one qualified dependant. The number supplied is the number of qualified dependants beyond the first."
+    ],
+    "original_domain": {
+      "otherDependants": "natural number",
+      "claimsDependantCredit": "Boolean",
+      "inc": "exact amount",
+      "adj": "exact amount"
+    },
+    "evaluator": "CaLaw.Rules.GstHstCredit.branchPayment",
+    "correspondence": "CaLaw.Semantics.GstCredit.parent_3005"
+  },
+  "calaw-gst-122.5-3.01": {
+    "bundle": "interp-gst-122.5-3.01-v1",
+    "sha256": "9de0f328d6c84203ee7ab1a8e1121654fce0f617c04df9485a2a2867ad9b63cf",
+    "input_context": [
+      "A is supplied as the amount determined by the formula in subsection (3), calculated without reference to subsection (3.01).",
+      "B is supplied as that amount calculated also without reference to subparagraph (b)(ii) of the definition eligible individual in section 122.6."
+    ],
+    "original_domain": {
+      "withDependants": "exact amount",
+      "withoutDependants": "exact amount"
+    },
+    "evaluator": "CaLaw.Rules.GstHstCredit.sharedCustodyPayment",
+    "correspondence": "CaLaw.Semantics.GstCredit.shared_301"
+  },
+  "calaw-gst-122.5-3.02": {
+    "bundle": "interp-gst-122.5-3.02-v1",
+    "sha256": "96b0bea136e4804ed8fe235cf2328d8331786db741ffeef87b46293e4a96a36f",
+    "input_context": [
+      "A is supplied as the amount determined by the formula in subsection (3.001), calculated without reference to subsection (3.02).",
+      "B is supplied as that amount calculated also without reference to subparagraph (b)(ii) of the definition eligible individual in section 122.6.",
+      "The factor 0.5 is taken as one half."
+    ],
+    "original_domain": {
+      "withDependants": "exact amount",
+      "withoutDependants": "exact amount"
+    },
+    "evaluator": "CaLaw.Rules.GstHstCredit.sharedCustodyPayment",
+    "correspondence": "CaLaw.Semantics.GstCredit.shared_302"
+  },
+  "calaw-gst-122.5-3.03": {
+    "bundle": "interp-gst-122.5-3.03-v1",
+    "sha256": "a52b1d6b5a5406f67cc61687c174e3d27d529f9b96a817ba17557e293ee095e4",
+    "input_context": [
+      "A is supplied as the amount determined by the formula in subsection (3.002), calculated without reference to subsection (3.03).",
+      "B is supplied as that amount calculated also without reference to subparagraph (b)(ii) of the definition eligible individual in section 122.6.",
+      "The factor 0.5 is taken as one half."
+    ],
+    "original_domain": {
+      "withDependants": "exact amount",
+      "withoutDependants": "exact amount"
+    },
+    "evaluator": "CaLaw.Rules.GstHstCredit.sharedCustodyPayment",
+    "correspondence": "CaLaw.Semantics.GstCredit.shared_303"
+  },
+  "calaw-gst-122.5-3.04": {
+    "bundle": "interp-gst-122.5-3.04-v1",
+    "sha256": "5db73ac1ce55809c29053ce5f3fdf0f0a952d75300bb3831f3dedccffac94418",
+    "input_context": [
+      "A is supplied as the amount determined by the formula in subsection (3.003), calculated without reference to subsection (3.04).",
+      "B is supplied as that amount calculated also without reference to subparagraph (b)(ii) of the definition eligible individual in section 122.6.",
+      "The factor 0.5 is taken as one half."
+    ],
+    "original_domain": {
+      "withDependants": "exact amount",
+      "withoutDependants": "exact amount"
+    },
+    "evaluator": "CaLaw.Rules.GstHstCredit.sharedCustodyPayment",
+    "correspondence": "CaLaw.Semantics.GstCredit.shared_304"
+  },
+  "calaw-gst-122.5-3.05": {
+    "bundle": "interp-gst-122.5-3.05-v1",
+    "sha256": "5840305bd3e81ddd527742baa273fa724cdc2fd89e5400be654af409de0be44e",
+    "input_context": [
+      "A is supplied as the amount determined by the formula in subsection (3.004), calculated without reference to subsection (3.05).",
+      "B is supplied as that amount calculated also without reference to subparagraph (b)(ii) of the definition eligible individual in section 122.6.",
+      "The factor 0.5 is taken as one half."
+    ],
+    "original_domain": {
+      "withDependants": "exact amount",
+      "withoutDependants": "exact amount"
+    },
+    "evaluator": "CaLaw.Rules.GstHstCredit.sharedCustodyPayment",
+    "correspondence": "CaLaw.Semantics.GstCredit.shared_305"
+  },
+  "calaw-gst-122.5-3.06": {
+    "bundle": "interp-gst-122.5-3.06-v1",
+    "sha256": "7c96febd98d2121571cb78bc200324c17c0a8701956d0b6d87ffa7d46de2af3c",
+    "input_context": [
+      "A is supplied as the amount determined by the formula in subsection (3.005), calculated without reference to subsection (3.06).",
+      "B is supplied as that amount calculated also without reference to subparagraph (b)(ii) of the definition eligible individual in section 122.6.",
+      "The factor 0.5 is taken as one half."
+    ],
+    "original_domain": {
+      "withDependants": "exact amount",
+      "withoutDependants": "exact amount"
+    },
+    "evaluator": "CaLaw.Rules.GstHstCredit.sharedCustodyPayment",
+    "correspondence": "CaLaw.Semantics.GstCredit.shared_306"
+  },
+  "calaw-gst-122.5-1-ai": {
+    "bundle": "interp-gst-122.5-1-ai-v1",
+    "sha256": "2e0e8fc99f33a20a6260be3a92bb2ed77e1bfe247c749103bbcdd4bad8e3e990",
+    "input_context": [
+      "The individual's income and the income of the qualified relation, if there is one, are supplied as exact amounts already computed as the definition requires."
+    ],
+    "original_domain": {
+      "income": "exact amount",
+      "relationIncome": "optional exact amount"
+    },
+    "evaluator": "CaLaw.Rules.GstHstCredit.adjustedIncome",
+    "correspondence": "CaLaw.Semantics.GstCredit.adjustedIncome_eq"
+  },
+  "calaw-gst-122.5-1-ei": {
+    "bundle": "interp-gst-122.5-1-ei-v1",
+    "sha256": "61b715c5387799a73ceecc2c5e9a2f87f5fb817de93d51674cb427abc94af5c8",
+    "input_context": [
+      "The four findings are supplied: whether the individual is a trust, whether the individual attained 19 before the specified month, whether the individual was at any earlier time a parent who resided with their child, and whether the individual was at any earlier time married or in a common-law partnership."
+    ],
+    "original_domain": {
+      "t": "taxpayer record"
+    },
+    "evaluator": "CaLaw.Rules.GstHstCredit.eligibleIndividualDefinition",
+    "correspondence": "CaLaw.Semantics.GstCreditStatus.eligibleIndividual_eq"
+  },
+  "calaw-gst-122.5-2": {
+    "bundle": "interp-gst-122.5-2-v1",
+    "sha256": "f62470c5395b09565c5e85f97c2e99d319a2ec69637693fcfde469020aef881d",
+    "input_context": [
+      "The seven findings are supplied. The 90-day confinement test of paragraph (b) is supplied as one finding."
+    ],
+    "original_domain": {
+      "t": "taxpayer record"
+    },
+    "evaluator": "CaLaw.Rules.GstHstCredit.excludedBySubsection2",
+    "correspondence": "CaLaw.Semantics.GstCreditStatus.excluded_eq"
+  },
+  "calaw-gst-122.6-cohab": {
+    "bundle": "interp-gst-122.6-cohab-v1",
+    "sha256": "8335945a58a6d2046a6f78ee794171c148b457bbb3d10890e77090f39c687028",
+    "input_context": [
+      "Whether the person is the individual's spouse or common-law partner at the time is supplied.",
+      "Whether they live separate and apart at the time, and whether that is because of a breakdown, are supplied.",
+      "The length in days of the period of living separate and apart that includes the time is supplied as a whole number."
+    ],
+    "original_domain": {
+      "findings": "three Booleans and a natural number of days"
+    },
+    "evaluator": "CaLaw.Rules.GstHstCredit.cohabitingSpouse",
+    "correspondence": "CaLaw.Semantics.GstCreditStatus.cohabiting_eq"
+  },
+  "calaw-gst-122.5-1-qd": {
+    "bundle": "interp-gst-122.5-1-qd-v1",
+    "sha256": "00bbc0548d27a916573d2fc64d10afb769b71be2e3afda49e72817306d7e16ff",
+    "input_context": [
+      "The findings are supplied as at the beginning of the specified month.",
+      "Age is supplied in completed years.",
+      "Whether the person is an eligible individual, and whether the person is a qualified relation of anyone, are supplied."
+    ],
+    "original_domain": {
+      "findings": "six Booleans and a natural number of years"
+    },
+    "evaluator": "CaLaw.Rules.GstHstCredit.qualifiedDependant",
+    "correspondence": "CaLaw.Semantics.GstCreditStatus.qualifiedDependant_eq"
+  },
+  "calaw-gst-122.6-scp": {
+    "bundle": "interp-gst-122.6-scp-v1",
+    "sha256": "2af7c7c28cbf290655ded121e3ffef575f1d4ba8836225edffc2da2b3df41943",
+    "input_context": [
+      "Whether the paragraph (f) presumption applies, whether the individual is one of the two parents, and whether the parents are cohabiting spouses or common-law partners of each other are supplied.",
+      "The time in the month and each parent's time residing with the dependant are supplied in one common unit.",
+      "Whether the parents reside with the dependant on an approximately equal basis is supplied.",
+      "Whether both parents primarily fulfil the responsibility for care and upbringing when residing with the dependant is supplied."
+    ],
+    "original_domain": {
+      "findings": "five Booleans and three natural numbers"
+    },
+    "evaluator": "CaLaw.Rules.GstHstCredit.sharedCustodyParent",
+    "correspondence": "CaLaw.Semantics.GstCreditStatus.sharedCustody_eq"
+  },
+  "calaw-gst-122.5-1-roi": {
+    "bundle": "interp-gst-122.5-1-roi-v1",
+    "sha256": "990e31833c6a49401a49e3cb632935e7dba78c8dd62421ace5fb7a79f4b7f26d",
+    "input_context": [
+      "Residence at the end of the taxation year is supplied.",
+      "The kind of return is supplied as the ordinary return or one of the four excluded returns.",
+      "Whether the return is required to be filed, and whether it would be required if tax were payable, are supplied.",
+      "Whether the document is a prescribed form containing prescribed information filed with the Minister is supplied."
+    ],
+    "original_domain": {
+      "findings": "four Booleans and a kind of return"
+    },
+    "evaluator": "CaLaw.Rules.GstHstCredit.returnOfIncome",
+    "correspondence": "CaLaw.Semantics.GstCreditStatus.return_eq"
+  },
+  "calaw-gst-122.5-3.1": {
+    "bundle": "interp-gst-122.5-3.1-v1",
+    "sha256": "80434f3f1cf995e4833a420ade22e8ffd5087ea9744dada48239b42d4a28e703",
+    "input_context": [
+      "The amount for the particular month is supplied as an exact amount.",
+      "The amounts it is reasonable to conclude will be deemed paid in each subsequent month are supplied as exact amounts."
+    ],
+    "original_domain": {
+      "particular": "exact amount",
+      "expectedLater": "list of exact amounts"
+    },
+    "evaluator": "CaLaw.Rules.GstHstCredit.advancePaymentApplies",
+    "correspondence": "CaLaw.Semantics.GstCreditStatus.advanceApplies_eq"
+  },
+  "calaw-gst-122.5-3.2a": {
+    "bundle": "interp-gst-122.5-3.2-v1",
+    "sha256": "d5dc517590852c71c99c25bfdba7030e7b7051ac626647bcab8501c871431214",
+    "input_context": [
+      "Whether the subsection applies is supplied. Subsection (3.1) decides it.",
+      "For the particular month and each subsequent month, the amounts that subsections (3) and (3.005) would otherwise deem paid are supplied as exact amounts."
+    ],
+    "original_domain": {
+      "applies": "Boolean",
+      "particular": "pair of exact amounts",
+      "later": "list of pairs of exact amounts"
+    },
+    "evaluator": "CaLaw.Rules.GstHstCredit.advancePayment",
+    "correspondence": "CaLaw.Semantics.GstCreditStatus.advancePayment_eq"
+  },
+  "calaw-gst-122.5-3.2b": {
+    "bundle": "interp-gst-122.5-3.2-v1",
+    "sha256": "d5dc517590852c71c99c25bfdba7030e7b7051ac626647bcab8501c871431214",
+    "input_context": [
+      "Whether the subsection applies is supplied. Subsection (3.1) decides it.",
+      "For the particular month and each subsequent month, the amounts that subsections (3) and (3.005) would otherwise deem paid are supplied as exact amounts."
+    ],
+    "original_domain": {
+      "applies": "Boolean",
+      "later": "list of pairs of exact amounts"
+    },
+    "evaluator": "CaLaw.Rules.GstHstCredit.laterMonthPayments",
+    "correspondence": "CaLaw.Semantics.GstCreditStatus.laterMonths_eq"
+  },
+  "calaw-gst-122.5-4": {
+    "bundle": "interp-gst-122.5-4-v1",
+    "sha256": "9720dfaf8c788bf33a585c21bfc72bce37dce906c767ca9ac731c68bb71bb9ba",
+    "input_context": [
+      "An individual's taxation year is the calendar year, so the taxation year and each month are identified by calendar year."
+    ],
+    "original_domain": {
+      "taxYear": "natural number",
+      "month": "calendar year and month name"
+    },
+    "evaluator": "CaLaw.Rules.GstHstCredit.isSpecifiedMonth",
+    "correspondence": "CaLaw.Semantics.GstCreditStatus.specified_eq"
+  },
+  "calaw-gst-122.5-4.5": {
+    "bundle": "interp-gst-122.5-4.5-v1",
+    "sha256": "b9956336241c4ddafda40238056e4f8c3ddd2c14b7a7154e9525f9c16571d18c",
+    "input_context": [
+      "An individual's taxation year is the calendar year.",
+      "A month is supplied as a calendar year and a month name."
+    ],
+    "original_domain": {
+      "month": "calendar year and month name"
+    },
+    "evaluator": "CaLaw.Rules.GstHstCredit.taxationYearFor3005",
+    "correspondence": "CaLaw.Semantics.GstCreditStatus.taxationYear3005_eq"
+  },
+  "calaw-gst-122.5-4.6": {
+    "bundle": "interp-gst-122.5-4.6-v1",
+    "sha256": "6074bd0d85ae5ea90fe370a462f843e2e454a5107d7a882ed32d0d25110959b8",
+    "input_context": [
+      "The month is supplied as a calendar year and a month name.",
+      "The amount that subsection (3) would deem paid in the month is supplied as an exact amount."
+    ],
+    "original_domain": {
+      "month": "calendar year and month name",
+      "amountUnder3": "exact amount"
+    },
+    "evaluator": "CaLaw.Rules.GstHstCredit.amountUnder3After46",
+    "correspondence": "CaLaw.Semantics.GstCreditStatus.amountUnder3_eq"
+  },
+  "calaw-gst-122.5-5": {
+    "bundle": "interp-gst-122.5-5-v1",
+    "sha256": "95b1dd8c15e3d048bd5335e4cdf4ccb4fdea4ef084fd6514c1b86136c7067785",
+    "input_context": [
+      "Whether one of the two individuals is the qualified relation of the other in relation to the month is supplied.",
+      "Whether each would be an eligible individual but for the subsection is supplied.",
+      "Which of the two the Minister designates is supplied. The designated individual is one of the two."
+    ],
+    "original_domain": {
+      "findings": "four Booleans"
+    },
+    "evaluator": "CaLaw.Rules.GstHstCredit.eligibleAfterSubsection5",
+    "correspondence": "CaLaw.Semantics.GstCreditStatus.oneEligible_eq"
+  },
+  "calaw-gst-122.5-6a": {
+    "bundle": "interp-gst-122.5-6-v1",
+    "sha256": "a59d0c016ed06f5ed8dee05657b8b4bb434b242dcbf5df50507e1a934e9ee6e3",
+    "input_context": [
+      "The individuals of whom the person would be a qualified dependant are supplied as a list with each individual once.",
+      "The individual agreed on, if any, is supplied. An agreement on someone outside the list is treated as no agreement.",
+      "The individuals who are section 122.6 eligible individuals in respect of the person at the beginning of the month are supplied.",
+      "Each supplied section 122.6 eligible individual is one of the listed individuals. Paragraph (b) reads section 122.6 with qualified dependant as defined in subsection (1), so a section 122.6 eligible individual in respect of the person is an individual of whom the person would be a qualified dependant.",
+      "The individual the Minister designates is supplied."
+    ],
+    "original_domain": {
+      "findings": "two lists of individuals, an optional individual and an individual"
+    },
+    "evaluator": "CaLaw.Rules.GstHstCredit.dependantByAgreement",
+    "correspondence": "CaLaw.Semantics.GstCreditStatus.byAgreement_eq"
+  },
+  "calaw-gst-122.5-6b": {
+    "bundle": "interp-gst-122.5-6-v1",
+    "sha256": "a59d0c016ed06f5ed8dee05657b8b4bb434b242dcbf5df50507e1a934e9ee6e3",
+    "input_context": [
+      "The individuals of whom the person would be a qualified dependant are supplied as a list with each individual once.",
+      "The individual agreed on, if any, is supplied. An agreement on someone outside the list is treated as no agreement.",
+      "The individuals who are section 122.6 eligible individuals in respect of the person at the beginning of the month are supplied.",
+      "Each supplied section 122.6 eligible individual is one of the listed individuals. Paragraph (b) reads section 122.6 with qualified dependant as defined in subsection (1), so a section 122.6 eligible individual in respect of the person is an individual of whom the person would be a qualified dependant.",
+      "The individual the Minister designates is supplied."
+    ],
+    "original_domain": {
+      "findings": "two lists of individuals, an optional individual and an individual"
+    },
+    "evaluator": "CaLaw.Rules.GstHstCredit.dependantByEligibility",
+    "correspondence": "CaLaw.Semantics.GstCreditStatus.byEligibility_eq"
+  },
+  "calaw-gst-122.5-6c": {
+    "bundle": "interp-gst-122.5-6-v1",
+    "sha256": "a59d0c016ed06f5ed8dee05657b8b4bb434b242dcbf5df50507e1a934e9ee6e3",
+    "input_context": [
+      "The individuals of whom the person would be a qualified dependant are supplied as a list with each individual once.",
+      "The individual agreed on, if any, is supplied. An agreement on someone outside the list is treated as no agreement.",
+      "The individuals who are section 122.6 eligible individuals in respect of the person at the beginning of the month are supplied.",
+      "Each supplied section 122.6 eligible individual is one of the listed individuals. Paragraph (b) reads section 122.6 with qualified dependant as defined in subsection (1), so a section 122.6 eligible individual in respect of the person is an individual of whom the person would be a qualified dependant.",
+      "The individual the Minister designates is supplied."
+    ],
+    "original_domain": {
+      "findings": "two lists of individuals, an optional individual and an individual"
+    },
+    "evaluator": "CaLaw.Rules.GstHstCredit.dependantByDesignation",
+    "correspondence": "CaLaw.Semantics.GstCreditStatus.byDesignation_eq"
+  },
+  "calaw-gst-122.5-6.1": {
+    "bundle": "interp-gst-122.5-6.1-v1",
+    "sha256": "c37b2ee037feccc47a20c0400ad196dba3ccd32f154a68ea61ed9ecb7d1f88b9",
+    "input_context": [
+      "The event is supplied as one of six kinds, with the reason where a person ceases to be a qualified dependant.",
+      "The month of the event and the month in which notice was given, if it was, are supplied as calendar months."
+    ],
+    "original_domain": {
+      "event": "kind of event",
+      "eventMonth": "calendar year and month name",
+      "notice": "optional calendar year and month name"
+    },
+    "evaluator": "CaLaw.Rules.GstHstCredit.noticeDutyMet",
+    "correspondence": "CaLaw.Semantics.GstCreditStatus.noticeDuty_eq"
+  },
+  "calaw-gst-122.5-1-cohab": {
+    "bundle": "interp-gst-122.5-1-cohab-v1",
+    "sha256": "ba197a7be7483874016eadb4c8943d61aa2521ae299439d137f3307a342c7247",
+    "input_context": [
+      "Whether the person is the individual's spouse or common-law partner at the time is supplied.",
+      "Whether they live separate and apart at the time, and whether that is because of a breakdown, are supplied.",
+      "The length in days of the period of living separate and apart that includes the time is supplied as a whole number."
+    ],
+    "original_domain": {
+      "findings": "three Booleans and a natural number of days"
+    },
+    "evaluator": "CaLaw.Rules.GstHstCredit.cohabitingSpouse1225",
+    "correspondence": "CaLaw.Semantics.GstCreditDefinitions.cohabiting1225_eq"
+  },
+  "calaw-gst-122.5-1-qr": {
+    "bundle": "interp-gst-122.5-1-qr-v1",
+    "sha256": "e252d36cddc7f1061f4f459eb1626ea0cb6221fcce8d223064deda4246b8c1c9",
+    "input_context": [
+      "The section 122.6 findings are supplied as at the beginning of the specified month."
+    ],
+    "original_domain": {
+      "findings": "three Booleans and a natural number of days"
+    },
+    "evaluator": "CaLaw.Rules.GstHstCredit.qualifiedRelation",
+    "correspondence": "CaLaw.Semantics.GstCreditDefinitions.qualifiedRelation_eq"
+  },
+  "calaw-gst-252-1-child": {
+    "bundle": "interp-gst-252-1-child-v1",
+    "sha256": "9b412e06961e11da9a9355587d224906166faf29b604ba3d7025bb6a4f1afcab",
+    "input_context": [
+      "Whether the person is a child of the taxpayer in the ordinary sense is supplied.",
+      "The findings for paragraphs (a), (b), (c) and (e) are supplied. For paragraphs (c) and (e), 'child' in the finding is itself read with this subsection."
+    ],
+    "original_domain": {
+      "findings": "seven Booleans"
+    },
+    "evaluator": "CaLaw.Rules.GstHstCredit.childOfTaxpayer",
+    "correspondence": "CaLaw.Semantics.GstCreditDefinitions.child_eq"
+  },
+  "calaw-gst-122.5-4.2": {
+    "bundle": "interp-gst-122.5-4.2-v1",
+    "sha256": "5a50f3ecb3e25147f835474eb96bec12d9c5bfb097a9639a462857ff22943315",
+    "input_context": [
+      "A month is supplied as a calendar year and a month name, and the taxation year as a calendar year."
+    ],
+    "original_domain": {
+      "month": "calendar year and month name",
+      "taxYear": "natural number"
+    },
+    "evaluator": "CaLaw.Rules.GstHstCredit.fixedFor3002",
+    "correspondence": "CaLaw.Semantics.GstCreditDefinitions.fixed3002_eq"
+  },
+  "calaw-gst-122.5-4.3": {
+    "bundle": "interp-gst-122.5-4.3-v1",
+    "sha256": "87ad2c44816186990d46c73c5de8f1e2e7cdd280c27f0ca7873ca8aec25126a5",
+    "input_context": [
+      "A month is supplied as a calendar year and a month name, and the taxation year as a calendar year."
+    ],
+    "original_domain": {
+      "month": "calendar year and month name",
+      "taxYear": "natural number"
+    },
+    "evaluator": "CaLaw.Rules.GstHstCredit.fixedFor3003",
+    "correspondence": "CaLaw.Semantics.GstCreditDefinitions.fixed3003_eq"
+  },
+  "calaw-gst-122.5-4.4": {
+    "bundle": "interp-gst-122.5-4.4-v1",
+    "sha256": "224de4b251fee76b307a64470b64bf2f26a113e94a91c9fdc098808271641f35",
+    "input_context": [
+      "A month is supplied as a calendar year and a month name, and the taxation year as a calendar year."
+    ],
+    "original_domain": {
+      "month": "calendar year and month name",
+      "taxYear": "natural number"
+    },
+    "evaluator": "CaLaw.Rules.GstHstCredit.fixedFor3004",
+    "correspondence": "CaLaw.Semantics.GstCreditDefinitions.fixed3004_eq"
+  },
+  "calaw-gst-122.5-4.1": {
+    "bundle": "interp-gst-122.5-4.1-v1",
+    "sha256": "baca1034df7a68596b1b1016158de4fb409fe3539b0c90d5d29e36ab162b01a4",
+    "input_context": [
+      "A month is supplied as a calendar year and a month name, and the taxation year as a calendar year.",
+      "The month the Minister designated, if any, is supplied."
+    ],
+    "original_domain": {
+      "designated": "optional calendar year and month name",
+      "month": "calendar year and month name",
+      "taxYear": "natural number"
+    },
+    "evaluator": "CaLaw.Rules.GstHstCredit.fixedFor3001",
+    "correspondence": "CaLaw.Semantics.GstCreditDefinitions.fixed3001_eq"
+  },
+  "calaw-gst-122.5-6.2": {
+    "bundle": "interp-gst-122.5-6.2-v1",
+    "sha256": "e06430f21598153db65e956dad00a32d39e0e5776d2aba971a48bd46e8ea68a5",
+    "input_context": [
+      "Whether the person is non-resident at any time in the year is supplied.",
+      "The person's income for the year and the income the person would have had if resident throughout the year are supplied as exact amounts."
+    ],
+    "original_domain": {
+      "nonResidentAtAnyTime": "Boolean",
+      "income": "exact amount",
+      "incomeAsIfResident": "exact amount"
+    },
+    "evaluator": "CaLaw.Rules.GstHstCredit.incomeForSection",
+    "correspondence": "CaLaw.Semantics.GstCreditDefinitions.incomeForSection_eq"
+  },
+  "calaw-gst-122.5-7": {
+    "bundle": "interp-gst-122.5-7-v1",
+    "sha256": "2775ad3818b12b81082dd7c4f24ab474201614af9236bab0d3c29362c06bf0c6",
+    "input_context": [
+      "Whether the individual became bankrupt in the taxation year is supplied.",
+      "The income for that taxation year and the income for the taxation year that began on January 1 of the calendar year of the bankruptcy are supplied as exact amounts, as two different years."
+    ],
+    "original_domain": {
+      "becameBankrupt": "Boolean",
+      "income": "exact amount",
+      "incomeFromJanuary1": "exact amount"
+    },
+    "evaluator": "CaLaw.Rules.GstHstCredit.incomeWithBankruptcy",
+    "correspondence": "CaLaw.Semantics.GstCreditDefinitions.bankruptcy_eq"
   }
 }

@@ -217,6 +217,14 @@ end {n}
                     context=context,
                     scope=scope,
                     statement=r["statement"],
+                    # Exceptions can be broader than the named override edges.
+                    # Preserve each source qualification for separate resolution.
+                    unresolved=[
+                        "Source qualification: " + exception
+                        + ". Resolve its applicability separately in the supplied findings. "
+                        + "Only the explicitly encoded override targets are tested as defeaters."
+                        for exception in r.get("exceptions", [])
+                    ],
                     provision=r["provision"],
                     imports=[imp],
                 )
