@@ -11507,7 +11507,8 @@
             "provisions outside the closure",
             "versions after the pinned date"
           ],
-          "statementHash": "stmt-45253c7c"
+          "statementHash": "stmt-45253c7c",
+          "clearsJudgementQueue": true
         }
       ],
       "slice": "CaLaw/Rules/CppAdminFinance.lean",
