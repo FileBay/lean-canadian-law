@@ -10655,6 +10655,7 @@
           "scope": "32 rules; all eight semantic fields per rule (256 field verdicts), plus bilingual comparison and Layer 0-2 checks",
           "found": "226 ok, 0 wrong, 29 missing, 1 contestable. Missing: defLinks x27 (s. 2(1) definition closure absent), overrides x2 (EIA-125-12, EIA-125-13 challenge exceptions); contestable: kind x1 (EIA-125-2). Bilingual escalations: s. 125(16) EN/FR remittance-category divergence (unresolved) and s. 125(14) FR 'cette partie' drafting glitch. 1 disagreement with prior Codex run: EIA-125-17.kind (ok vs contestable). Mechanical note: 1 documented accounting false positive (EIA-125-1-AUTH).",
           "artifact": "verifications/ei-admin-reconsideration/google-gemini-helium-medium-2026-12-21.json and .md",
+          "clearsJudgementQueue": false,
           "notChecked": [
             "case law",
             "guidance divergence",
