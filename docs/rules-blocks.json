@@ -3474,6 +3474,23 @@
           ],
           "statementHash": "stmt-464bad8c",
           "clearsJudgementQueue": true
+        },
+        {
+          "layer": "second-reading",
+          "who": "lawyer-agent (Google Gemini, Gemini Helium Medium)",
+          "date": "2026-12-21",
+          "sourceVersion": "Justice Canada laws-lois-xml 855cdfc65207a6906c414e09a77d7f93267c5356, C-46 EN/FR, PIT 2026-07-18 current 2026-07-21",
+          "scope": "15 rules, 120 core fields (export 9bb6fd5c80cb236b808a081d137faa685f9949e0d51fd0e433ccc4444819dcc8)",
+          "found": "defLinks missing x5 (pattern 18): CC-419-a, CC-419-c, CC-419-d, CC-420-1, CC-421-1 omit CC-2-CF (Canadian Forces), already encoded and exported in imported CaLaw/Rules/FoundationsGeneral.lean:31. All other 115 core fields ok. Mechanical tools/accounting.py raised 1 tooling false positive on CC-416 (<XRefExternal> spacing before comma).",
+          "artifact": "verifications/cc-public-military-stores/google-gemini-2026-12-21.json",
+          "artifactSha256": "a2ac46b459f524a327b18fa12f6cfe6e764dfac28599fd0226d663dfebe92d1a",
+          "notChecked": [
+            "case law",
+            "guidance divergence",
+            "provisions outside the closure",
+            "versions after the pinned date"
+          ],
+          "statementHash": "stmt-464bad8c"
         }
       ],
       "dependsOn": [
