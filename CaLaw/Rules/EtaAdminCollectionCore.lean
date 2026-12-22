@@ -677,11 +677,7 @@ def rule_ETA_317_12 : Rule :=
     actor := "the Act",
     statement := "Provisions of Part IX requiring a person, upon Ministerial requirement, to pay to the Receiver General an amount otherwise lent, advanced, or paid to a Part IX debtor or their secured creditor apply to Her Majesty in right of a province.",
     conditions := [],
-    overrides := [
-      { kind := .subjectTo, target := "317(1)", targetEncoded := true, words := "apply to Her Majesty in right of a province", note := "Applies s. 317(1) payment requirements to Her Majesty in right of a province." },
-      { kind := .subjectTo, target := "317(2)", targetEncoded := true, words := "apply to Her Majesty in right of a province", note := "Applies s. 317(2) loan/advance/payment requirements to Her Majesty in right of a province." },
-      { kind := .subjectTo, target := "317(3)", targetEncoded := true, words := "apply to Her Majesty in right of a province", note := "Applies s. 317(3) tax-debtor and secured-creditor garnishment requirements to Her Majesty in right of a province." },
-    ],
+    overrides := [],
     quote := "Provisions of this Part that provide that a person who has been required to do so by the Minister must pay to the Receiver General an amount that would otherwise be lent, advanced or paid to a particular person who is liable to make a payment under this Part, or to that particular person’s secured creditor, apply to Her Majesty in right of a province.",
     formula := none,
     amounts := [],
