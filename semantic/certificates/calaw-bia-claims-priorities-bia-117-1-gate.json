@@ -84,7 +84,7 @@
   "freshness_inputs": {
     "source_sha256": "4837dcad183d10541938a1c01b4404f3adc8181dfc0eaa09fccf8e7f811f83f9",
     "interpretation_sha256": "66a8dd8f770de0e2d4b50d1b7b1f3953da69891f28b52bfe211313236e5afa5d",
-    "declaration_fingerprint": "de8ed51756c7970df892ff12cc3c1ec5ac36c2c6ef5ffaf2f4ff8ef7bb14b049",
+    "declaration_fingerprint": "30c00be77dd978547faa960bab5da5436b1c8ed9e3739f594974f45c7f20b7bb",
     "toolchain": "leanprover/lean4:v4.23.0",
     "binding_sha256": "8b36c88be5e40b152b69c6a8643e2a293b52f10960e9e409768b129a7f5b69ea"
   },
@@ -149,5 +149,5 @@
     "dependencies": [],
     "expected_scope": "bia-claims-priorities 117(1) (BIA-117-1). Local duty disposition on supplied findings subject to named defeaters, testing actor & p1 & omitted."
   },
-  "envelope_id": "5f667d88511df7b3a73e20b2ac5313a4d13d8fdcc5afefc28c564880b558ab40"
+  "envelope_id": "a2b61007577821da5bdb8de8aeaa0d70276854754bc24115ce1603a6eda5b769"
 }

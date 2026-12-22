@@ -84,7 +84,7 @@
   "freshness_inputs": {
     "source_sha256": "04386ebea5b3d60e569e5e96501c064a7ab342dd19bef2b9a51fe5d5a77aad1d",
     "interpretation_sha256": "25dfe604e50bd50d1e2fef7916c7ceaf479d4dd97702d4d2dd759dafde150811",
-    "declaration_fingerprint": "de8ed51756c7970df892ff12cc3c1ec5ac36c2c6ef5ffaf2f4ff8ef7bb14b049",
+    "declaration_fingerprint": "30c00be77dd978547faa960bab5da5436b1c8ed9e3739f594974f45c7f20b7bb",
     "toolchain": "leanprover/lean4:v4.23.0",
     "binding_sha256": "ad551762df45065f1213311514916721b708455c7405361ed44c4ee3270326f8"
   },
@@ -153,5 +153,5 @@
     "dependencies": [],
     "expected_scope": "oas-gis 12.1(2.1) (OAS-12.1-2.1). Local definition disposition on supplied findings subject to named defeaters, testing actor & p1 & p2 & clear1 & clear2 & candidate & typed."
   },
-  "envelope_id": "0c9fe176647c62a7fc054883b14156e30162500389ce02110f02bc41361e26bc"
+  "envelope_id": "8fc22c784e8837b81145d0247c877b566aaee393e8c145586e2aff6b651ccf4f"
 }

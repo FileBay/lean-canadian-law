@@ -84,7 +84,7 @@
   "freshness_inputs": {
     "source_sha256": "d67dcd8fa7042f8ac35e4f7b14d605fe6058d5108fbb680830bafeb834716b27",
     "interpretation_sha256": "1a6bbb085860078bf2f316a7f59360256a119878e953d075ff602c566733ad41",
-    "declaration_fingerprint": "de8ed51756c7970df892ff12cc3c1ec5ac36c2c6ef5ffaf2f4ff8ef7bb14b049",
+    "declaration_fingerprint": "30c00be77dd978547faa960bab5da5436b1c8ed9e3739f594974f45c7f20b7bb",
     "toolchain": "leanprover/lean4:v4.23.0",
     "binding_sha256": "49f7382a9d0ad3c8f7414e6fcc5a3c408e7271f61b71930b73a69a9839dccb16"
   },
@@ -148,5 +148,5 @@
     "dependencies": [],
     "expected_scope": "Criminal Code 672.56(1) (CC-672.56-1-DEEMING). Declared findings for definition before overrides. Test: p1&p2."
   },
-  "envelope_id": "2199790abcdb1558b70049f5e1db7133219bd9a25a42d73c5540b191dd7bfffb"
+  "envelope_id": "2c5bc4e7f6a9a505b606e21bff933ae656d1cd0107629993b4c1d2f2063a808d"
 }

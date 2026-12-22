@@ -84,7 +84,7 @@
   "freshness_inputs": {
     "source_sha256": "da3edd1c5d0dcf8343931934bc4bf98cdb4f02619e767efb8b43d72ade91504e",
     "interpretation_sha256": "4bb106d10c8589fb27ab5b5cd8e6898465cd1f5618c06dcdbd6664d95218432a",
-    "declaration_fingerprint": "de8ed51756c7970df892ff12cc3c1ec5ac36c2c6ef5ffaf2f4ff8ef7bb14b049",
+    "declaration_fingerprint": "30c00be77dd978547faa960bab5da5436b1c8ed9e3739f594974f45c7f20b7bb",
     "toolchain": "leanprover/lean4:v4.23.0",
     "binding_sha256": "0cea98dc4bdf958cc4b3ee018041edcc2cc970d59678d0fc4db7a402d1f9c690"
   },
@@ -148,5 +148,5 @@
     "dependencies": [],
     "expected_scope": "Criminal Code 800(2) (CC-800-2-WARRANT). Typed condition before overrides. Test x.partApplies = true ∧ x.personalAppearanceWarrantAndAdjournmentAppropriate = true."
   },
-  "envelope_id": "31c82b570f90a0bcd1b6af4d1b9c2270dde46f07ade3cf16a49285a2158bcd54"
+  "envelope_id": "335adf919348a1bc457c6ae47ec44fa126e0c1b720d0d7ebfdd9e2d4e76599ee"
 }

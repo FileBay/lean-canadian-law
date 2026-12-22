@@ -84,7 +84,7 @@
   "freshness_inputs": {
     "source_sha256": "4f5aab1dbe7dad12f130d2f18c59c0a4777a4236c0cf27b003351d73264647d6",
     "interpretation_sha256": "1de058594203402e23ad915f59d98ab0dbb19a58dd8f5869f29a01a9eb61e236",
-    "declaration_fingerprint": "de8ed51756c7970df892ff12cc3c1ec5ac36c2c6ef5ffaf2f4ff8ef7bb14b049",
+    "declaration_fingerprint": "30c00be77dd978547faa960bab5da5436b1c8ed9e3739f594974f45c7f20b7bb",
     "toolchain": "leanprover/lean4:v4.23.0",
     "binding_sha256": "f7e297acbce8b8fb7ac0661fe50aba62ba6ac35b2908779448deec281629d023"
   },
@@ -153,5 +153,5 @@
     "dependencies": [],
     "expected_scope": "csfa-repayment 9.2(1) (CSFA-9.2-1). Local power disposition on supplied findings subject to named defeaters, testing actor & p1 & p2 & p3 & p4 & invoked & typed."
   },
-  "envelope_id": "d88d93faaf776c949f20b1fe6b61841b66b8679c88abdfedf41ab53d628b0976"
+  "envelope_id": "f08c376c11ac6cbfa67454b835fc7b89c771ecb7b5cc1934e137e43eb2cc2dc2"
 }

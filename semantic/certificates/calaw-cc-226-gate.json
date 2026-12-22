@@ -84,7 +84,7 @@
   "freshness_inputs": {
     "source_sha256": "7800e8f473d88fd797b7beb897944106ecb75e59586ede2671bd548548530f24",
     "interpretation_sha256": "47bb069d1af5214f5eb7c4c7cdd6e9723c6c876de65da63d5cefd6bb72a86862",
-    "declaration_fingerprint": "de8ed51756c7970df892ff12cc3c1ec5ac36c2c6ef5ffaf2f4ff8ef7bb14b049",
+    "declaration_fingerprint": "30c00be77dd978547faa960bab5da5436b1c8ed9e3739f594974f45c7f20b7bb",
     "toolchain": "leanprover/lean4:v4.23.0",
     "binding_sha256": "42abfdb2178c48fc62e729aa41fc290711b47582e0f9f6b0fa56171a393fd2af"
   },
@@ -148,5 +148,5 @@
     "dependencies": [],
     "expected_scope": "Criminal Code s. 226 (CC-226). Typed condition before overrides. Test: causesBodilyInjury & deathResultsFromBodilyInjury."
   },
-  "envelope_id": "a053390d612fcdd4249f23e2eb7e7b15764ffd8cbd0ec03f23739583e3d64bc3"
+  "envelope_id": "b5addd05ddb6f802107e1f6d473c80c8d2f8bf120ca16da7abb58e7656eea716"
 }

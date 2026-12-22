@@ -84,7 +84,7 @@
   "freshness_inputs": {
     "source_sha256": "ae87bd107efd7e590028c3a5cf18e12182fa7d8966d5413f339d46ceb0b6f460",
     "interpretation_sha256": "eeeff620a807967b8c3c6501e7a13ba0b7bbb0563045bfe449689124b355c24a",
-    "declaration_fingerprint": "de8ed51756c7970df892ff12cc3c1ec5ac36c2c6ef5ffaf2f4ff8ef7bb14b049",
+    "declaration_fingerprint": "30c00be77dd978547faa960bab5da5436b1c8ed9e3739f594974f45c7f20b7bb",
     "toolchain": "leanprover/lean4:v4.23.0",
     "binding_sha256": "d62d748002f29be5afeffbfa0047f048b234f23889d429222aa805b4b2f735a2"
   },
@@ -148,5 +148,5 @@
     "dependencies": [],
     "expected_scope": "eta-rebates 123(1) (ETA-123-DEF-HOSPITAL-AUTHORITY). Local definition disposition on supplied findings subject to named defeaters, testing actor & candidate."
   },
-  "envelope_id": "b57588ea792f2729a0ab2b1b84ee20f4f3ac6b6efe57467b422be4d97895c1bc"
+  "envelope_id": "e83788c9a518872cabdc95ebe2cf90ede06a3d2de9e9b9bddb8b3ac13748699a"
 }

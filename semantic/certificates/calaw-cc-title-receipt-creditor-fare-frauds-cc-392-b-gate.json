@@ -84,7 +84,7 @@
   "freshness_inputs": {
     "source_sha256": "e90b079e35770b46e10d10745af294a39c3b40554438d1e4b23462b1e9557af2",
     "interpretation_sha256": "210c5bb985e58d9b70edcb0a714b3073a188419863320869b1c6e7ba6080e24b",
-    "declaration_fingerprint": "de8ed51756c7970df892ff12cc3c1ec5ac36c2c6ef5ffaf2f4ff8ef7bb14b049",
+    "declaration_fingerprint": "30c00be77dd978547faa960bab5da5436b1c8ed9e3739f594974f45c7f20b7bb",
     "toolchain": "leanprover/lean4:v4.23.0",
     "binding_sha256": "d43999b48503aa7b43e7235641add3e174bff9215466de9e6533ad3e44f87c17"
   },
@@ -148,5 +148,5 @@
     "dependencies": [],
     "expected_scope": "Criminal Code 392(b) (CC-392-B). Selected statement features before overrides. Test (haspropertyReceived) & (haslinkedTransaction)."
   },
-  "envelope_id": "edc8792d2c4ac402e27b79f813b0900fa11ba4c688f146fb3e04d70396ade74d"
+  "envelope_id": "b5575ecc63739ee4b6e12114424b03160ac749f3422499d1517baba008fc9e51"
 }

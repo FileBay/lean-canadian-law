@@ -84,7 +84,7 @@
   "freshness_inputs": {
     "source_sha256": "6ef8f9a50c77a74fcce1bc324e7dca28d7fc1c67b9f9d698bd9bde13bdde4bbb",
     "interpretation_sha256": "d75e6f13866ed47d4ab2e06be0dc80ac06ac00e390e26ccb7fe208b72dc32ec8",
-    "declaration_fingerprint": "de8ed51756c7970df892ff12cc3c1ec5ac36c2c6ef5ffaf2f4ff8ef7bb14b049",
+    "declaration_fingerprint": "30c00be77dd978547faa960bab5da5436b1c8ed9e3739f594974f45c7f20b7bb",
     "toolchain": "leanprover/lean4:v4.23.0",
     "binding_sha256": "be643e698ac18f325e3cded737cbabdd4e4ed138bb9ca833fc4b8c4e2c4c0558"
   },
@@ -148,5 +148,5 @@
     "dependencies": [],
     "expected_scope": "Criminal Code 813(b) (CC-813-b-VERDICT). Typed condition before overrides. Test x.prosecutionAppeal = true ∧ (x.appealedOutcome.any SummaryAppealInitiationCase.listedVerdict = true)."
   },
-  "envelope_id": "11ababe6a78efcfc4e2f1ec6716007adefc626d1d0061953d648e0a89fc025de"
+  "envelope_id": "a6a6f9885a2af01b3c67a53e3b1523d5e83106ac66b2478381606072722952dd"
 }

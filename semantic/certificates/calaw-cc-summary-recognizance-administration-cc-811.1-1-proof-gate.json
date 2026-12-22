@@ -84,7 +84,7 @@
   "freshness_inputs": {
     "source_sha256": "c70c6822ed6cb71597335913856e66a2b112748c3cb84413a3ab5451dfc2e8d9",
     "interpretation_sha256": "b95012e0391801b27260cb3c6da189481474773882188de5ecc757a3eda75d47",
-    "declaration_fingerprint": "de8ed51756c7970df892ff12cc3c1ec5ac36c2c6ef5ffaf2f4ff8ef7bb14b049",
+    "declaration_fingerprint": "30c00be77dd978547faa960bab5da5436b1c8ed9e3739f594974f45c7f20b7bb",
     "toolchain": "leanprover/lean4:v4.23.0",
     "binding_sha256": "a4a9c777e58a68ddb58426137c69d66ea76c9bb004df1d60bbe67324e4885650"
   },
@@ -152,5 +152,5 @@
     "dependencies": [],
     "expected_scope": "Criminal Code 811.1(1) (CC-811.1-1-PROOF). Typed condition before overrides. Test (x.listedAbstinenceBreachProsecuted = true ∧ x.qualifyingAnalystCertificate = true) ∧ x.certificateAdmitted = true ∧ (x.evidenceToContrary == some false) = true."
   },
-  "envelope_id": "1495f3447e5277210612b68223209fb743eb73ef0209ffe585f9a0d54a851e7c"
+  "envelope_id": "513234fb78c090fe2ffa59896cc66ff791edeb29a12bf427cc493deaaefeaa68"
 }

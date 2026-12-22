@@ -84,7 +84,7 @@
   "freshness_inputs": {
     "source_sha256": "e1efddcad0864b68e5c56337c43b86aba409cc5157d168adb9fe22e479a726b4",
     "interpretation_sha256": "428320d6aafaf62357a488092977e0fa0a01a67e88e51bb4340f2ad2b0e5c242",
-    "declaration_fingerprint": "de8ed51756c7970df892ff12cc3c1ec5ac36c2c6ef5ffaf2f4ff8ef7bb14b049",
+    "declaration_fingerprint": "30c00be77dd978547faa960bab5da5436b1c8ed9e3739f594974f45c7f20b7bb",
     "toolchain": "leanprover/lean4:v4.23.0",
     "binding_sha256": "9d911bea212e5e1731a083ff7871a4683394dc8ed410a055179f76cfdc412239"
   },
@@ -148,5 +148,5 @@
     "dependencies": [],
     "expected_scope": "eta-admin-collection-core 316(11) (ETA-316-11). Local permission disposition on supplied findings subject to named defeaters, testing actor & invoked."
   },
-  "envelope_id": "abc114a88a52f0f8993b7bd812fd7eaeaa5b1a75fb5e363a8615271ce5ca75b2"
+  "envelope_id": "d08d6db1d56ca6d889ccc1971a62def807ba3a02e4be80d48d24da5074f32822"
 }

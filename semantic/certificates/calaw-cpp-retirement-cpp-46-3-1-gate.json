@@ -84,7 +84,7 @@
   "freshness_inputs": {
     "source_sha256": "2eb96606baa648a1cee86a342fedcd7c3d443925a697b6ee9ff21518d7cbdefa",
     "interpretation_sha256": "9ea146c1f12f21a757d69e97e3ec7f1b50a61a0817fae6d40dc3e456d7176f58",
-    "declaration_fingerprint": "de8ed51756c7970df892ff12cc3c1ec5ac36c2c6ef5ffaf2f4ff8ef7bb14b049",
+    "declaration_fingerprint": "30c00be77dd978547faa960bab5da5436b1c8ed9e3739f594974f45c7f20b7bb",
     "toolchain": "leanprover/lean4:v4.23.0",
     "binding_sha256": "9b7fd3873aaecfd8629f017181029e9ea88a2ef413939beb66f34d1ae96a2917"
   },
@@ -154,5 +154,5 @@
     "dependencies": [],
     "expected_scope": "cpp-retirement 46(3.1) (CPP-46-3-1). Local definition disposition on supplied findings subject to named defeaters, testing actor & p1 & p2 & clear1 & clear2 & clear3 & candidate & typed."
   },
-  "envelope_id": "e5772920caaf8b4e4a056dc280e2ba689a50ca9e905c9a5a5917236d0b02eb0c"
+  "envelope_id": "835453accbb17ee9194f5520809c8a8ff2b28d3068fd75d3786995b62953ba33"
 }

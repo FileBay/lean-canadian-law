@@ -84,7 +84,7 @@
   "freshness_inputs": {
     "source_sha256": "550f1a68e08fd15ecb7851b4639fa3bdd23a4ea700831f7c97bcf37e94e8464f",
     "interpretation_sha256": "37f70bc6d1d961aa888d70fe8a2f9158e75309c391ffa31e74ceb7d3c8feba1b",
-    "declaration_fingerprint": "de8ed51756c7970df892ff12cc3c1ec5ac36c2c6ef5ffaf2f4ff8ef7bb14b049",
+    "declaration_fingerprint": "30c00be77dd978547faa960bab5da5436b1c8ed9e3739f594974f45c7f20b7bb",
     "toolchain": "leanprover/lean4:v4.23.0",
     "binding_sha256": "18c93f2aed2ae808efc541c8a2c2eaa05580e2f506b4d7053773d92e8be6b322"
   },
@@ -152,5 +152,5 @@
     "dependencies": [],
     "expected_scope": "Criminal Code 799 (CC-799-ADJOURN). Typed condition before overrides. Test x.partApplies = true ∧ (x.defendantAppears == some true) = true ∧ (x.prosecutorAppears == some false) = true ∧ x.prosecutorHadDueNotice = true."
   },
-  "envelope_id": "78477b7c8b88ce26061ba61c1e11e668c9245ab94ff1e247f1249e7b40cb42ad"
+  "envelope_id": "2c7a84c273d8215eee8355cba0c3a93c8abeebda063b712d9d3ac9ce0f3bfecf"
 }

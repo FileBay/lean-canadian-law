@@ -84,7 +84,7 @@
   "freshness_inputs": {
     "source_sha256": "8230ac218d34e0c22d464340feece4d25c641e0cda3a9c93ae00bb9a7ef5bd4f",
     "interpretation_sha256": "77af373f449be5c6ed80fa6e121c050dadd635e7e00e4dd2b53c37caf6fb349e",
-    "declaration_fingerprint": "de8ed51756c7970df892ff12cc3c1ec5ac36c2c6ef5ffaf2f4ff8ef7bb14b049",
+    "declaration_fingerprint": "30c00be77dd978547faa960bab5da5436b1c8ed9e3739f594974f45c7f20b7bb",
     "toolchain": "leanprover/lean4:v4.23.0",
     "binding_sha256": "65fd8f617de818b42810151bc53fd0befd201740e52061bd6bbbe5f119d8c9ef"
   },
@@ -151,5 +151,5 @@
     "dependencies": [],
     "expected_scope": "Criminal Code 809(4) (CC-809-4). Typed condition before overrides. Test (x.fineOrSumAdjudgedPayableByDefendant == some false) = true ∧ x.costsAwardedAgainst.isSome = true ∧ x.costsPayerDefaulted = true."
   },
-  "envelope_id": "7e63099ef09362318815d7ee887d84b0bdd005aba1c2df97e7ea60c1f314b8d0"
+  "envelope_id": "c06b0c20733aa70041a0578966076bf5b6aecd0b926f98cfc10f4893b40a47f3"
 }

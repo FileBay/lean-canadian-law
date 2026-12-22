@@ -84,7 +84,7 @@
   "freshness_inputs": {
     "source_sha256": "dd227151a08cdf65c99e25868d7b9e271a02ba219b3ef90c9ebe66ba29218f7f",
     "interpretation_sha256": "1f52c29e80f652bcf228f133962e57c6bfc4158c091b5a36cb7c0ebd37c38a27",
-    "declaration_fingerprint": "de8ed51756c7970df892ff12cc3c1ec5ac36c2c6ef5ffaf2f4ff8ef7bb14b049",
+    "declaration_fingerprint": "30c00be77dd978547faa960bab5da5436b1c8ed9e3739f594974f45c7f20b7bb",
     "toolchain": "leanprover/lean4:v4.23.0",
     "binding_sha256": "b27a62c6d21a1d50e42d4ecbec7d7466185a139e53a1ea59d4eb9a6c6ffb7fbb"
   },
@@ -151,5 +151,5 @@
     "dependencies": [],
     "expected_scope": "csfa-loans-agreements 4(3) (CSFA-4-3). Local applicationGate disposition on supplied findings subject to named defeaters, testing actor & p1 & clear1 & candidate & typed."
   },
-  "envelope_id": "d4cf07613283fccb46f8a1387f1f1d85abf6e06a782f098a15402ee698e0ac10"
+  "envelope_id": "ef259a2fb46c1a653d92a3dcbe40bf2acd96d736474ef1bd7512d243bcc63bc3"
 }

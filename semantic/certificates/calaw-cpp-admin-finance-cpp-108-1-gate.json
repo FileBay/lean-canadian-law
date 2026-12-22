@@ -84,7 +84,7 @@
   "freshness_inputs": {
     "source_sha256": "7f49d59f9147e7f45c22486dc5f4da7cc7fa7ff26c3cbd90030b407ad47cbb8b",
     "interpretation_sha256": "551a0192fbb7e87b214528e3c786b947ddc918f1b35feb0f788da6f4f0e6db4e",
-    "declaration_fingerprint": "de8ed51756c7970df892ff12cc3c1ec5ac36c2c6ef5ffaf2f4ff8ef7bb14b049",
+    "declaration_fingerprint": "30c00be77dd978547faa960bab5da5436b1c8ed9e3739f594974f45c7f20b7bb",
     "toolchain": "leanprover/lean4:v4.23.0",
     "binding_sha256": "5d948b5812cedd48625ec805ca4ff24a2cc8eeb02f65250e1cb142ce676b3dd8"
   },
@@ -148,5 +148,5 @@
     "dependencies": [],
     "expected_scope": "cpp-admin-finance 108(1) (CPP-108-1). Local definition disposition on supplied findings subject to named defeaters, testing actor & candidate."
   },
-  "envelope_id": "1ce35a961b034b3013292e4ef83f20093dae9634b03f88658c720fdec8c45a94"
+  "envelope_id": "f7d1f215c51ffc922232e526c5bf846bb124334dac06d9fcfa34b3c764c88972"
 }

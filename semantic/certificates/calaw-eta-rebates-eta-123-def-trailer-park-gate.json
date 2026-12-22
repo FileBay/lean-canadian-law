@@ -84,7 +84,7 @@
   "freshness_inputs": {
     "source_sha256": "ae87bd107efd7e590028c3a5cf18e12182fa7d8966d5413f339d46ceb0b6f460",
     "interpretation_sha256": "935a411b490686ce6229d1e0f043b1eab8f6f9cec86760865aacff002c4c3fa1",
-    "declaration_fingerprint": "de8ed51756c7970df892ff12cc3c1ec5ac36c2c6ef5ffaf2f4ff8ef7bb14b049",
+    "declaration_fingerprint": "30c00be77dd978547faa960bab5da5436b1c8ed9e3739f594974f45c7f20b7bb",
     "toolchain": "leanprover/lean4:v4.23.0",
     "binding_sha256": "92d7e3063f4041c0d7e3a266dc42bdc6b08d6ef26fbc4e193ddf14129924b842"
   },
@@ -148,5 +148,5 @@
     "dependencies": [],
     "expected_scope": "eta-rebates 123(1) (ETA-123-DEF-TRAILER-PARK). Local definition disposition on supplied findings subject to named defeaters, testing actor & candidate."
   },
-  "envelope_id": "c4f6e1197074dc646ea5ebb63cb015617b007bb1d2801df6cf944620687091c0"
+  "envelope_id": "2565b5a37dbd88d1cbac4065c5b7fa86a0b0387a4eb56a1a97681f207815e892"
 }

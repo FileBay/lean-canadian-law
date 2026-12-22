@@ -84,7 +84,7 @@
   "freshness_inputs": {
     "source_sha256": "410fb91ce5101a5705c5653f15bd000b48c4b169e4c0ee4d563f460cfebd3961",
     "interpretation_sha256": "0baeb896572e63e5d220bf2f22f0825178f1ce799a7bc8a92a88393b3b5b52f6",
-    "declaration_fingerprint": "de8ed51756c7970df892ff12cc3c1ec5ac36c2c6ef5ffaf2f4ff8ef7bb14b049",
+    "declaration_fingerprint": "30c00be77dd978547faa960bab5da5436b1c8ed9e3739f594974f45c7f20b7bb",
     "toolchain": "leanprover/lean4:v4.23.0",
     "binding_sha256": "1c917cc9ca5fd176c4789e558eb6aecba7e275c288b53c7cacc6f18122a042ce"
   },
@@ -148,5 +148,5 @@
     "dependencies": [],
     "expected_scope": "Criminal Code 808(1) (CC-808-1-ORDER). Typed condition before overrides. Test (x.outcome == some .dismissal) = true ∧ x.defendantRequestedDismissalOrder = true."
   },
-  "envelope_id": "3756c564c42166aeb34cf0ceb2137aa58306230dd103de4156e6fe008b38bd73"
+  "envelope_id": "48e952831ddaee2215f3fae64b12271e3862477cd8a9873302cdecfcab4f0227"
 }

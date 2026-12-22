@@ -84,7 +84,7 @@
   "freshness_inputs": {
     "source_sha256": "d276fc6d5dee5883e22e5555260a5a1021abff82ea760f79098caf4ee369a211",
     "interpretation_sha256": "5ba016fc87dc5bbef614aceba64937fdccb0b129553aef84f41f562cf9775aff",
-    "declaration_fingerprint": "de8ed51756c7970df892ff12cc3c1ec5ac36c2c6ef5ffaf2f4ff8ef7bb14b049",
+    "declaration_fingerprint": "30c00be77dd978547faa960bab5da5436b1c8ed9e3739f594974f45c7f20b7bb",
     "toolchain": "leanprover/lean4:v4.23.0",
     "binding_sha256": "25d842a1c66bf20c94e7c7f5d4eb5c1713ecc4005e72a44410d198f766b0793b"
   },
@@ -153,5 +153,5 @@
     "dependencies": [],
     "expected_scope": "Criminal Code 827(3) (CC-827-3). Typed condition before overrides. Test x.certificateProduced = true ∧ x.territorialJurisdiction = true ∧ (x.costsRemainUnpaid = true ∨ (x.committalAndConveyanceCostsOrdered = true ∧ x.orderedAncillaryCostsRemainUnpaid = true))."
   },
-  "envelope_id": "4e5da3d3a85374f2f47a3f17d1b619337b7bb5c4d31f174659d011686fd2d2e0"
+  "envelope_id": "0281c771f30f08ccbfe1e6869c008d38b1ce678d6f4ab3fbf0e79ced1d82ee1e"
 }

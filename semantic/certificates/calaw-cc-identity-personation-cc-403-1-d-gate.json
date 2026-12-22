@@ -84,7 +84,7 @@
   "freshness_inputs": {
     "source_sha256": "aa14c33fa38ab07ffe08bc648e47186bf651921fa616b9ce7c921303d171fda8",
     "interpretation_sha256": "42ca70acd2efad5090d22d521a8f119f5dd62d108bde6154e9a48d2c5d3a4251",
-    "declaration_fingerprint": "de8ed51756c7970df892ff12cc3c1ec5ac36c2c6ef5ffaf2f4ff8ef7bb14b049",
+    "declaration_fingerprint": "30c00be77dd978547faa960bab5da5436b1c8ed9e3739f594974f45c7f20b7bb",
     "toolchain": "leanprover/lean4:v4.23.0",
     "binding_sha256": "32736e7ff0d86f224380f66706a3e0db0aacccd813bfefdfe83c4f5e6e258186"
   },
@@ -149,5 +149,5 @@
     "dependencies": [],
     "expected_scope": "Criminal Code 403(1)(d) (CC-403-1-D). Typed condition before overrides. Test x.personates = true ∧ (x.intents.any fun i => [IdentityPurpose.avoidArrest, .avoidProsecution, .obstructJustice, .pervertJustice, .defeatJustice].contains i) = true."
   },
-  "envelope_id": "718463789128f24a68f94ea52f53cc2c14c8746cf7f6629467120f442870d7fc"
+  "envelope_id": "deb97dade313a1f9ef31563d83d0df0e06984a39a6d0017bdf041b6ebecc640b"
 }

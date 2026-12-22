@@ -84,7 +84,7 @@
   "freshness_inputs": {
     "source_sha256": "0acdde2804aa7435e0686dda83955e1bf1a670217903d8cf9ab75d2b8c88e58d",
     "interpretation_sha256": "d66d335a8cfdf9f4b6a9502b7c4bb98d36b5a5f29dc33e8659a1bd3338ccc59a",
-    "declaration_fingerprint": "de8ed51756c7970df892ff12cc3c1ec5ac36c2c6ef5ffaf2f4ff8ef7bb14b049",
+    "declaration_fingerprint": "30c00be77dd978547faa960bab5da5436b1c8ed9e3739f594974f45c7f20b7bb",
     "toolchain": "leanprover/lean4:v4.23.0",
     "binding_sha256": "d10b72ba065fb6ef15ac591c1518b34ad70057271697e103014fbc753140f432"
   },
@@ -149,5 +149,5 @@
     "dependencies": [],
     "expected_scope": "Criminal Code 409(2) (CC-409-2). Typed condition before overrides. Test x.contains .provedGoodFaith = true ∧ (x.contains .provedOrdinaryBusiness = true ∨ x.contains .provedOrdinaryEmployment = true)."
   },
-  "envelope_id": "6264d39c33687f692284ade88d0ff880b72d48f49b2ab72db2d3106c9bb802bd"
+  "envelope_id": "144df20173d010c7d71e5c0a0f36e39df5e0eaeeca0109cb387a3f2d98b95ccb"
 }

@@ -84,7 +84,7 @@
   "freshness_inputs": {
     "source_sha256": "ca596671b5596ea8bebf2ef83e82ca780912165f639634b4f8068de1362c14ba",
     "interpretation_sha256": "4ee0707b6cd852f68c71dfa42ae0182f5355777001050524a11dee8189b92d24",
-    "declaration_fingerprint": "de8ed51756c7970df892ff12cc3c1ec5ac36c2c6ef5ffaf2f4ff8ef7bb14b049",
+    "declaration_fingerprint": "30c00be77dd978547faa960bab5da5436b1c8ed9e3739f594974f45c7f20b7bb",
     "toolchain": "leanprover/lean4:v4.23.0",
     "binding_sha256": "cc2ae795cb6e0ef6185ab35aeeca8fdfded91df4ad8ddd30ed0466e710caa067"
   },
@@ -150,5 +150,5 @@
     "dependencies": [],
     "expected_scope": "eta-admin-records-inspections 289(2) (ARI-289-2). Local prohibition disposition on supplied findings subject to named defeaters, testing actor & p1 & clear1 & performed."
   },
-  "envelope_id": "0c073015df907b73e815f99afcfaf0bde6991347d514c190ebbca69bcbe05749"
+  "envelope_id": "56a9b3c20bf0f17a2a32649a04695467631274e36ba1d821a862803c696ea2bb"
 }

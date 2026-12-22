@@ -84,7 +84,7 @@
   "freshness_inputs": {
     "source_sha256": "8863d1368247d85dac4d9ac75e859049d5b7564dcccda9afab3acdc325c64c93",
     "interpretation_sha256": "68477fcd9e6e412ad30b8f6da615b4bd1c79c90a0f7dc3edc915fa3400d6a1d3",
-    "declaration_fingerprint": "de8ed51756c7970df892ff12cc3c1ec5ac36c2c6ef5ffaf2f4ff8ef7bb14b049",
+    "declaration_fingerprint": "30c00be77dd978547faa960bab5da5436b1c8ed9e3739f594974f45c7f20b7bb",
     "toolchain": "leanprover/lean4:v4.23.0",
     "binding_sha256": "a77ef0e30580ada3eab6cfd3662647c3a10400a9a1b6bd891ee4d30d226cf056"
   },
@@ -148,5 +148,5 @@
     "dependencies": [],
     "expected_scope": "Criminal Code 807 (CC-807-CAP). Typed condition before overrides. Test (x.joinedInCommittingSameOffence = true ∧ x.eachAdjudgedOnConvictionToPayAggrievedPerson = true)."
   },
-  "envelope_id": "d252ad115b86e2c7c32a58cda8391bafedd33f37210e2e1957376780544154fd"
+  "envelope_id": "7a52009e776dc926c31e55e531f726d9d0306b5c4c2eae5cd44e7c991f81bc10"
 }

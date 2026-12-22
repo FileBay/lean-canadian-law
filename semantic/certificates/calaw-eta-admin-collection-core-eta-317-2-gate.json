@@ -84,7 +84,7 @@
   "freshness_inputs": {
     "source_sha256": "1865f47de1414d79e450b51777399cf10c40259726af2893427ea54a204808cf",
     "interpretation_sha256": "b9e71a0e8e724a29673ca7f1075da08e9482e32971e64e00e68153c7712e1e36",
-    "declaration_fingerprint": "de8ed51756c7970df892ff12cc3c1ec5ac36c2c6ef5ffaf2f4ff8ef7bb14b049",
+    "declaration_fingerprint": "30c00be77dd978547faa960bab5da5436b1c8ed9e3739f594974f45c7f20b7bb",
     "toolchain": "leanprover/lean4:v4.23.0",
     "binding_sha256": "9690088027fa53c87d96ab7bda8e520484ab35916a920bff23938f7b60eefd15"
   },
@@ -150,5 +150,5 @@
     "dependencies": [],
     "expected_scope": "eta-admin-collection-core 317(2) (ETA-317-2). Local power disposition on supplied findings subject to named defeaters, testing actor & p1 & p2 & invoked."
   },
-  "envelope_id": "dd641d4bbc3afdcc0229a0763ee2e996881860492b36b0aac014550cc5737abd"
+  "envelope_id": "92854ef0897717ab0b1ee36c739483c6cb76ceaf073ba2aa594afa082042408a"
 }

@@ -84,7 +84,7 @@
   "freshness_inputs": {
     "source_sha256": "2ec7d2909716817981aa8dd158f1713741082e988c0ce768d4efdb4ec6dfc207",
     "interpretation_sha256": "cd8f2697c02225c0873d0c07271e03d6841c02d0b7ed8fe83a73f0158a5cf190",
-    "declaration_fingerprint": "de8ed51756c7970df892ff12cc3c1ec5ac36c2c6ef5ffaf2f4ff8ef7bb14b049",
+    "declaration_fingerprint": "30c00be77dd978547faa960bab5da5436b1c8ed9e3739f594974f45c7f20b7bb",
     "toolchain": "leanprover/lean4:v4.23.0",
     "binding_sha256": "1fc7851daf56c7122f374fc5ba298045d91d108b92b460f3793ab2bed6de6d09"
   },
@@ -148,5 +148,5 @@
     "dependencies": [],
     "expected_scope": "Criminal Code 294(b) (CC-294-b). Typed condition before overrides. Test: procuresAnotherToSolemnizeMarriage&knowsOtherPersonLacksLawfulAuthorityToSolemnize."
   },
-  "envelope_id": "75dfdbd62adfef2c6c59800cd7576e4e3f447948a73d97234f95a336e68e9aa8"
+  "envelope_id": "ecc470c6d48282bd51510c58f82a6e2c77fc003325f7d42f3712e3061cb80b26"
 }

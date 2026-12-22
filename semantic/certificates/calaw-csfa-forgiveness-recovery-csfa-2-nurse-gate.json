@@ -84,7 +84,7 @@
   "freshness_inputs": {
     "source_sha256": "c5b5efd9dc2152da2302a9c095c6dd6957fdd9fe6454ed5d33a9b5b7052d6039",
     "interpretation_sha256": "9666852180ec41ef7835ad185828b34ce109c7b603f1d3b9cd5b03ae71f49a66",
-    "declaration_fingerprint": "de8ed51756c7970df892ff12cc3c1ec5ac36c2c6ef5ffaf2f4ff8ef7bb14b049",
+    "declaration_fingerprint": "30c00be77dd978547faa960bab5da5436b1c8ed9e3739f594974f45c7f20b7bb",
     "toolchain": "leanprover/lean4:v4.23.0",
     "binding_sha256": "9ab544040d02c81be3a6e3e39ed2acd9fef57e6e299f444b4b6c36728ee90aa9"
   },
@@ -148,5 +148,5 @@
     "dependencies": [],
     "expected_scope": "csfa-forgiveness-recovery 2(2) (CSFA-2-NURSE). Local definition disposition on supplied findings subject to named defeaters, testing actor & candidate."
   },
-  "envelope_id": "2dfdac2005e9256ab149829f91c42d3a25c0eee1cf72b5314f503a8bcfbcb1f3"
+  "envelope_id": "4452f3622f5c3906040315eeba0c76374ebd663f9da1dc14d8a668bb7250504f"
 }

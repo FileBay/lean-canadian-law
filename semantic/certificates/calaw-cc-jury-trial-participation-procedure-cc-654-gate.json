@@ -84,7 +84,7 @@
   "freshness_inputs": {
     "source_sha256": "8472ec436f4e0d0bc62db26fc3cc18b272b40b323bbfddc00600afffcb597d78",
     "interpretation_sha256": "14ad80e080cc5efaa8185456e76309e1166e7f19f0567c06fcd55c4a9301ef3f",
-    "declaration_fingerprint": "de8ed51756c7970df892ff12cc3c1ec5ac36c2c6ef5ffaf2f4ff8ef7bb14b049",
+    "declaration_fingerprint": "30c00be77dd978547faa960bab5da5436b1c8ed9e3739f594974f45c7f20b7bb",
     "toolchain": "leanprover/lean4:v4.23.0",
     "binding_sha256": "bae6ceee29a484d99c9606d50c1f4d640839d40b48752b391ad1dd3194f2231a"
   },
@@ -148,5 +148,5 @@
     "dependencies": [],
     "expected_scope": "Criminal Code 654 (CC-654). Selected statement features before overrides. Test (hasjuryVerdict | hasrelatedProceeding)."
   },
-  "envelope_id": "41c6b275a8ae36f8ed34100e28d98a051709933aa72b658c7b68644cb9b32f7e"
+  "envelope_id": "b477e398f0c487f0c6cc924a8adebdad4511dfb72bb1c16309344adbfc4c0c15"
 }

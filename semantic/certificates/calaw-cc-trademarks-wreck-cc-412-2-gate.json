@@ -84,7 +84,7 @@
   "freshness_inputs": {
     "source_sha256": "c3d8a1b06d8b20553862de47f5d79121e9c39156b445a317b1c6a672c361e4ca",
     "interpretation_sha256": "cffae7c3019073cf100310d8ddacfc3ac12e2b80d345b20f3558845f5d7f0847",
-    "declaration_fingerprint": "de8ed51756c7970df892ff12cc3c1ec5ac36c2c6ef5ffaf2f4ff8ef7bb14b049",
+    "declaration_fingerprint": "30c00be77dd978547faa960bab5da5436b1c8ed9e3739f594974f45c7f20b7bb",
     "toolchain": "leanprover/lean4:v4.23.0",
     "binding_sha256": "55a57033a6bc29b583c963e0516d6e3f7e37299bb7413717055c5014c0f16f99"
   },
@@ -155,5 +155,5 @@
     "dependencies": [],
     "expected_scope": "Criminal Code 412(2) (CC-412-2). Typed condition before overrides. Test (x.contains .convicted407 = true ∨ x.contains .convicted408 = true ∨ x.contains .convicted409 = true ∨ x.contains .convicted410 = true ∨ x.contains .convicted411 = true) ∧ (x.contains .usedForOffence = true ∨ x.contains .relatedToOffence = true)."
   },
-  "envelope_id": "9c51467cd4571520aeab4d7a9c8275180c5ac5d5dfab3afff688d1e4ee5beb0f"
+  "envelope_id": "b34a7770f496094412b7fcc846b2c023eb6d0f98a39428d9ef3f34470f10a9af"
 }

@@ -84,7 +84,7 @@
   "freshness_inputs": {
     "source_sha256": "c550eaca39a8113c3de8b641cecc22743435ea41232a516026727a5727771e10",
     "interpretation_sha256": "c1e3414729fe61b4938dd579c02a79ee1142c87cacd4462092c69fd19466bf28",
-    "declaration_fingerprint": "de8ed51756c7970df892ff12cc3c1ec5ac36c2c6ef5ffaf2f4ff8ef7bb14b049",
+    "declaration_fingerprint": "30c00be77dd978547faa960bab5da5436b1c8ed9e3739f594974f45c7f20b7bb",
     "toolchain": "leanprover/lean4:v4.23.0",
     "binding_sha256": "05abb14d4cc8bc4c6e4ccde54f7b7e84fde7f0fe93c43fc3666555d3e5651c0d"
   },
@@ -147,5 +147,5 @@
     "dependencies": [],
     "expected_scope": "Criminal Code 810.02(1) (CC-810.02-1-REMOVAL). Typed condition before overrides. Test x.reasonablyFearedOffences.contains .removalFromCanada = true."
   },
-  "envelope_id": "e5dbc6d14c840226f5c52c4ef54fc858864a4a1a9454e3a91d0c2e97f36c2df0"
+  "envelope_id": "600191643853394077933dfa43ee73f2519b92abf65f7d7510b363497f2bfe1c"
 }

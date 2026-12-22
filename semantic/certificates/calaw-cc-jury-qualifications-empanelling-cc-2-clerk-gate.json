@@ -84,7 +84,7 @@
   "freshness_inputs": {
     "source_sha256": "7dad85b9a650f53720111c7470b212107034177ad68a26fa78ba07d6f103323a",
     "interpretation_sha256": "6261966eb42e99dde2015a90387e1a74a1ee78447b85102a314e1294c31819f0",
-    "declaration_fingerprint": "de8ed51756c7970df892ff12cc3c1ec5ac36c2c6ef5ffaf2f4ff8ef7bb14b049",
+    "declaration_fingerprint": "30c00be77dd978547faa960bab5da5436b1c8ed9e3739f594974f45c7f20b7bb",
     "toolchain": "leanprover/lean4:v4.23.0",
     "binding_sha256": "d63e493e45c2c9f42afd0d67cc287cdccd952a80edebcc6ed54162cd4a48ce16"
   },
@@ -147,5 +147,5 @@
     "dependencies": [],
     "expected_scope": "Criminal Code 2 (CC-2-CLERK). Selected statement features before overrides. Test (hascourtClerkFunctions)."
   },
-  "envelope_id": "c732535d4ed53efd7cd26936c66706e52d40f050b731c63cf81fbc0acca4b006"
+  "envelope_id": "68d0b6af373789f1d32a843eae220f18734fe120592e282d48c0da5721769bbe"
 }

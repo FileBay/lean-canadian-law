@@ -84,7 +84,7 @@
   "freshness_inputs": {
     "source_sha256": "e2e7bd6fc26906f31b88be3e70b540f28bff52a27532aae9994f5825e4e04a42",
     "interpretation_sha256": "c41311681adac548aaca90e23f7ea0d04dce8ae5c5e6eccfe81d2d3de0fd17b9",
-    "declaration_fingerprint": "de8ed51756c7970df892ff12cc3c1ec5ac36c2c6ef5ffaf2f4ff8ef7bb14b049",
+    "declaration_fingerprint": "30c00be77dd978547faa960bab5da5436b1c8ed9e3739f594974f45c7f20b7bb",
     "toolchain": "leanprover/lean4:v4.23.0",
     "binding_sha256": "621d986216089df64a713f3c8a0b770e26a352a5b9c16586ab62f4b9e8f9d90d"
   },
@@ -148,5 +148,5 @@
     "dependencies": [],
     "expected_scope": "Criminal Code 810.3(5) (CC-810.3-5). Selected statement features before overrides. Test (hasregulation) & (hassamplingSubject)."
   },
-  "envelope_id": "d1465e38d0e737d56cc35213cdaa0fd553ae5020fba829d7ec74a0a6d1477079"
+  "envelope_id": "c87fd5292291f782d35681ad00253677a5a8ac68ae466639d55eddb411f0cb44"
 }

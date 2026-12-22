@@ -84,7 +84,7 @@
   "freshness_inputs": {
     "source_sha256": "bb588a59a4d07c1df02c2d26f2e94c04e212ceba3a5175da3a4a6775681378f5",
     "interpretation_sha256": "3ebd17ef1746d0b4debfdfa9b466a4cb9a262688a55cc84a60214a96c5c13854",
-    "declaration_fingerprint": "de8ed51756c7970df892ff12cc3c1ec5ac36c2c6ef5ffaf2f4ff8ef7bb14b049",
+    "declaration_fingerprint": "30c00be77dd978547faa960bab5da5436b1c8ed9e3739f594974f45c7f20b7bb",
     "toolchain": "leanprover/lean4:v4.23.0",
     "binding_sha256": "8733e709091fc73aa3cf146ca269acc815c5d7edfec25c1c7e06ff9f6daf398f"
   },
@@ -147,5 +147,5 @@
     "dependencies": [],
     "expected_scope": "Criminal Code 816(1) (CC-816-1-SURRENDER). Typed condition before overrides. Test (x.releaseOrderUnder816 == some true) = true."
   },
-  "envelope_id": "f7c4b69e9a7dc3e7f233b7a3e162402950395fe42ff405b24efe53b498d79146"
+  "envelope_id": "5e23754068eb843cdfec25b30f840620002b64d1912804f82ce612a387301d87"
 }

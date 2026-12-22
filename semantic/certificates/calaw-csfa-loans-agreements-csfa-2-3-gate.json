@@ -84,7 +84,7 @@
   "freshness_inputs": {
     "source_sha256": "c5b5efd9dc2152da2302a9c095c6dd6957fdd9fe6454ed5d33a9b5b7052d6039",
     "interpretation_sha256": "f673ef9a1b6f601897ddf3ac99ec6e5cc48519c85f1ac2c9bd678122351793c3",
-    "declaration_fingerprint": "de8ed51756c7970df892ff12cc3c1ec5ac36c2c6ef5ffaf2f4ff8ef7bb14b049",
+    "declaration_fingerprint": "30c00be77dd978547faa960bab5da5436b1c8ed9e3739f594974f45c7f20b7bb",
     "toolchain": "leanprover/lean4:v4.23.0",
     "binding_sha256": "b95f151d758b4af033c975c1d0ab6f319bf9598473a39a742019f1d0e2ba27b4"
   },
@@ -150,5 +150,5 @@
     "dependencies": [],
     "expected_scope": "csfa-loans-agreements 2(3) (CSFA-2-3). Local definition disposition on supplied findings subject to named defeaters, testing actor & p1 & candidate & typed."
   },
-  "envelope_id": "2f73738f98051abb2e8629eb2211d66597047df76b60cf4c4049c0dc55462298"
+  "envelope_id": "b6aba23a5a1233c2beecea16bb271cb9994dec1751f168beb83511f3bc9bcd17"
 }

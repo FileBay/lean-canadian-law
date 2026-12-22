@@ -84,7 +84,7 @@
   "freshness_inputs": {
     "source_sha256": "c5b5efd9dc2152da2302a9c095c6dd6957fdd9fe6454ed5d33a9b5b7052d6039",
     "interpretation_sha256": "665b40d5763eaaf707466eb0a46e54e41febc7df6e9c7c9808e459881428553a",
-    "declaration_fingerprint": "de8ed51756c7970df892ff12cc3c1ec5ac36c2c6ef5ffaf2f4ff8ef7bb14b049",
+    "declaration_fingerprint": "30c00be77dd978547faa960bab5da5436b1c8ed9e3739f594974f45c7f20b7bb",
     "toolchain": "leanprover/lean4:v4.23.0",
     "binding_sha256": "186b5f4a359fe1cc5d2c6d879e10346f2d72a0ae2c943c579b0617b9f12e4098"
   },
@@ -151,5 +151,5 @@
     "dependencies": [],
     "expected_scope": "csfa-repayment 2(2) (CSFA-D-MIDWIFE). Local definition disposition on supplied findings subject to named defeaters, testing actor & p1 & p2 & candidate & typed."
   },
-  "envelope_id": "d562072b3b5ed68da29d74e41c5f2b27500f38dcf490818157538b376870ed56"
+  "envelope_id": "051ee5f6c616a8842fca850e325f46383f0dbcc8a28dbb4faa3ac5bde6c1ec74"
 }

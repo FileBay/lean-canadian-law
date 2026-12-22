@@ -84,7 +84,7 @@
   "freshness_inputs": {
     "source_sha256": "315457fe229b5495f2146bcb7358d02b670ab8f04b29f33f4b1fdca623b988a4",
     "interpretation_sha256": "68ec5e584cb42c0a19bea4af7ea49218f3309b7985a77418c06f2e6b85e3fa70",
-    "declaration_fingerprint": "de8ed51756c7970df892ff12cc3c1ec5ac36c2c6ef5ffaf2f4ff8ef7bb14b049",
+    "declaration_fingerprint": "30c00be77dd978547faa960bab5da5436b1c8ed9e3739f594974f45c7f20b7bb",
     "toolchain": "leanprover/lean4:v4.23.0",
     "binding_sha256": "5879f4c9c76735c51d27c7ac3ee6be6075e7875418522965bd7985a1bfc38277"
   },
@@ -155,5 +155,5 @@
     "dependencies": [],
     "expected_scope": "Criminal Code 715.234(1) (RAB-715.234-1). Typed condition before overrides. Test (x.prosecutorConsents = true ∧ x.accusedOrOffenderConsents = true) ∧ (RemoteAccusedCond.eval x.accusedOrOffenderAssessment .appropriateness = true) ∧ (x.purpose == some .accusedMakingPlea) = true ∧ ((x.method == some .video) = true ∨ ((x.method == some .audio) = true ∧ x.courtSatisfiedVideoNotReadilyAvailableForPlea = true ∧ x.courtSatisfiedAudioPermitsGuiltyPleaInquiry = true))."
   },
-  "envelope_id": "2417432afd0ac5c2843a08dde3b155ca7bd9eec7534d96bbf60cdeecca6add50"
+  "envelope_id": "a2f686a694006e4b74943ea76f96e81cced8bb586e881f5ba9257f86d3d2ea2e"
 }

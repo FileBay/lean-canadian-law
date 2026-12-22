@@ -84,7 +84,7 @@
   "freshness_inputs": {
     "source_sha256": "c7c8d2e3114e4abb502e9411e528a2949e85d35ee591ae35473889be9f30724a",
     "interpretation_sha256": "1841cda9ae95f387cce801339e6bddc5211b9bd0586295b82f5b7897be695727",
-    "declaration_fingerprint": "de8ed51756c7970df892ff12cc3c1ec5ac36c2c6ef5ffaf2f4ff8ef7bb14b049",
+    "declaration_fingerprint": "30c00be77dd978547faa960bab5da5436b1c8ed9e3739f594974f45c7f20b7bb",
     "toolchain": "leanprover/lean4:v4.23.0",
     "binding_sha256": "9fa0325a00d89e1af6134b5af6dd695eb14cb8a25fe782464eb1960345bdb6e8"
   },
@@ -152,5 +152,5 @@
     "dependencies": [],
     "expected_scope": "Criminal Code 830(2) (CC-830-2-AGREED-FACTS). Typed condition before overrides. Test x.appealUnder830 = true ∧ x.daysAfterNotice.any (· ≤ 15) = true ∧ x.respondentAgreedInWriting = true ∧ x.jointStatementFiledWithAppealCourt = true."
   },
-  "envelope_id": "5928b5bc03cdf208fd37992ac0562a79a6197f35152d2098e2a7ed9f83da3aaa"
+  "envelope_id": "4e8f658aa1fac33195f1ef178d79fb021dcb358b1824549d5d444f0f144098cb"
 }

@@ -84,7 +84,7 @@
   "freshness_inputs": {
     "source_sha256": "17c2d8847960e4964a9558fa8dd5bc6aba3080786fe09226a65223a476bc0278",
     "interpretation_sha256": "554210575abff721e659888524f00edcccb40beaf8078ab8b132a8698099761f",
-    "declaration_fingerprint": "de8ed51756c7970df892ff12cc3c1ec5ac36c2c6ef5ffaf2f4ff8ef7bb14b049",
+    "declaration_fingerprint": "30c00be77dd978547faa960bab5da5436b1c8ed9e3739f594974f45c7f20b7bb",
     "toolchain": "leanprover/lean4:v4.23.0",
     "binding_sha256": "cbd8615cc5e8cc792c5fd2af76e48025a55b60a523bfa47ca496d55547b6c85d"
   },
@@ -151,5 +151,5 @@
     "dependencies": [],
     "expected_scope": "Criminal Code 817(1) (CC-817-1-RECOGNIZANCE). Typed condition before overrides. Test x.recognizanceScope = true ∧ x.appearsUnder817 = true ∧ x.prosecutorAndRespondentGivenReasonableOpportunity = true."
   },
-  "envelope_id": "5ba2bbf7d2f827b76aafa507bcb7ac796ad756f9cd81a9d2e59696ae2f6c6e9e"
+  "envelope_id": "6f7f89f1ce551fdb9020d949bd024a3b9aaddbc9826a75b1492d3a536744e65b"
 }

@@ -84,7 +84,7 @@
   "freshness_inputs": {
     "source_sha256": "2f380d9a64a4efe0564ef2e57ef07eec1d40f2efa6f880ea89f99e8e473cc3fd",
     "interpretation_sha256": "9a671c56d969ed1e10fb53b0bfe72296627d0407b0a86f4d184f0d4ee6d52c41",
-    "declaration_fingerprint": "de8ed51756c7970df892ff12cc3c1ec5ac36c2c6ef5ffaf2f4ff8ef7bb14b049",
+    "declaration_fingerprint": "30c00be77dd978547faa960bab5da5436b1c8ed9e3739f594974f45c7f20b7bb",
     "toolchain": "leanprover/lean4:v4.23.0",
     "binding_sha256": "c838b366a0d3a2cc081b6593cb61d3998c976724fc0d9c0f72ea32853faa55d0"
   },
@@ -156,5 +156,5 @@
     "dependencies": [],
     "expected_scope": "Criminal Code 402.2(4) (CC-402.2-4). Typed condition before overrides. Test ((x.chargedUnder == .theft) = true ∨ (x.chargedUnder == .trafficking) = true) ∧ x.courtCompetent = true ∧ (x.foundHere = true ∨ x.allegedOffencePlace = true ∨ x.arrestedHere = true ∨ x.inCustodyHere = true) ∧ (x.provincialAGConsent = true ∨ (x.allegedOutsideCommencingProvince == some false) = true)."
   },
-  "envelope_id": "6b15a69feb4583e4ed970e49abd368dd99cb30cb06fb258b184689c32d05f799"
+  "envelope_id": "bd5de515bc662c6fc30c75cf9b2fa191037dc8d6d5292ee8bb4eb93d28e10ad8"
 }

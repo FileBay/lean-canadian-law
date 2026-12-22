@@ -84,7 +84,7 @@
   "freshness_inputs": {
     "source_sha256": "2f9979f04c66fa0a6b40a55700081fd73dd22236bc3ac0ee07626db2e7ce6f0c",
     "interpretation_sha256": "51fb52e51fee02db80fb2afe5d76a777c35f54cf61dbb8932f994ec27c7fc722",
-    "declaration_fingerprint": "de8ed51756c7970df892ff12cc3c1ec5ac36c2c6ef5ffaf2f4ff8ef7bb14b049",
+    "declaration_fingerprint": "30c00be77dd978547faa960bab5da5436b1c8ed9e3739f594974f45c7f20b7bb",
     "toolchain": "leanprover/lean4:v4.23.0",
     "binding_sha256": "a0bd10a7a3fa1bc782048cb15dce38f65ee325c8478c81b08434e681e145c8a0"
   },
@@ -147,5 +147,5 @@
     "dependencies": [],
     "expected_scope": "Criminal Code 806(1) (CC-806-1-MINUTE). Typed condition before overrides. Test ((x.outcome == some .conviction) = true ∨ (x.outcome == some .orderAgainstDefendant) = true) ∨ (x.outcome == some .orderInRelationToDefendant) = true."
   },
-  "envelope_id": "a9ffa0206c7bd54e944d5879396777818ebc59af2c99011dec1a6621a4ad2ab6"
+  "envelope_id": "9eee1ff48eda3c69567dd58f67bc4de878e1a4e38a0a6b058d865ba98e061c75"
 }

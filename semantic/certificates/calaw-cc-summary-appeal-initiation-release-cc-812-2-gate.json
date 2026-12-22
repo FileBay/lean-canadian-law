@@ -84,7 +84,7 @@
   "freshness_inputs": {
     "source_sha256": "f3e517c0d949fd7447611a138f9ceedf1bd37d9826011f985b92e3b1f9f20e1f",
     "interpretation_sha256": "2594ccd3256d1de5fb7a5485c499222cf42051744c8cdb3fb0975039311be492",
-    "declaration_fingerprint": "de8ed51756c7970df892ff12cc3c1ec5ac36c2c6ef5ffaf2f4ff8ef7bb14b049",
+    "declaration_fingerprint": "30c00be77dd978547faa960bab5da5436b1c8ed9e3739f594974f45c7f20b7bb",
     "toolchain": "leanprover/lean4:v4.23.0",
     "binding_sha256": "5ad3aed339815721298790cc9a8f47903a767558c8f12ea0781947bd7b046daa"
   },
@@ -152,5 +152,5 @@
     "dependencies": [],
     "expected_scope": "Criminal Code 812(2) (CC-812-2). Typed condition before overrides. Test x.nunavutForumFrench = true ∨ (x.forumDefinition = true ∧ x.nunavutSummaryCourtJudge = true ∧ (x.appealedOutcome.any (fun v => SummaryAppealInitiationCase.listedVerdict v || v == .otherVerdict) = true))."
   },
-  "envelope_id": "3d6ec595429c335d6edd98ca0aaa59b4261e39a9728c1e29c85f069194ee243b"
+  "envelope_id": "f8f0fd76dfa8fff7a3e2dcac8e8f5d4f5baf0b36d073a8abcdd1380d72f66e4c"
 }

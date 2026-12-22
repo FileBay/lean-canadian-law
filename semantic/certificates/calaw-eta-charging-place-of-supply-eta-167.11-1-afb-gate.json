@@ -84,7 +84,7 @@
   "freshness_inputs": {
     "source_sha256": "c137980e8521b8372bcb2cf777aeac4f0e9e0b792bc3dbec0971e3d51eef0d46",
     "interpretation_sha256": "ab72025f8a5a8d9ebf2746340fe1633dd97a068a1a84bcad27fdb4e3928ce24e",
-    "declaration_fingerprint": "de8ed51756c7970df892ff12cc3c1ec5ac36c2c6ef5ffaf2f4ff8ef7bb14b049",
+    "declaration_fingerprint": "30c00be77dd978547faa960bab5da5436b1c8ed9e3739f594974f45c7f20b7bb",
     "toolchain": "leanprover/lean4:v4.23.0",
     "binding_sha256": "e1d4269b050145bdf94c68f0729a0e1bf34925c41549f86661a61ea26e0e356e"
   },
@@ -148,5 +148,5 @@
     "dependencies": [],
     "expected_scope": "eta-charging-place-of-supply 167.11(1) (ETA-167.11-1-AFB). Local definition disposition on supplied findings subject to named defeaters, testing actor & candidate."
   },
-  "envelope_id": "cdf548c29ebde67058e50859e5e572313ecdfeaa58ed5a10cb1135440d3c14b2"
+  "envelope_id": "b0d85d8046661e0cd8e1b048179c1e16c8144d4bfaac1289248fc26d754cbb9e"
 }

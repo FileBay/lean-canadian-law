@@ -84,7 +84,7 @@
   "freshness_inputs": {
     "source_sha256": "e06b9e6524299c6309b7dab9e8fec2b446146a567aa226ad00faae814eae512c",
     "interpretation_sha256": "2b8f9bbbe8df9ad2d82570589089094caa4bf3aadf1358417821644444a33c70",
-    "declaration_fingerprint": "de8ed51756c7970df892ff12cc3c1ec5ac36c2c6ef5ffaf2f4ff8ef7bb14b049",
+    "declaration_fingerprint": "30c00be77dd978547faa960bab5da5436b1c8ed9e3739f594974f45c7f20b7bb",
     "toolchain": "leanprover/lean4:v4.23.0",
     "binding_sha256": "2fd09ab0bf80293686310585e649f82e19846d41588d7bd75368b1b0c87e6a83"
   },
@@ -149,5 +149,5 @@
     "dependencies": [],
     "expected_scope": "Criminal Code 803(1.1) (CC-803-1.1-JUSTICE). Typed condition before overrides. Test x.partApplies = true ∧ (x.eventDate.any (fun d => 20260718 ≤ d) = true) ∧ x.decidingAdjournmentUnder8031 = true."
   },
-  "envelope_id": "0f13616452d15056ba306a0bb2726ec300af68eee8de8fd850730c4f8fcaf0c8"
+  "envelope_id": "38fdd737e3895cd33233373f79c521afa5a96524d92670d4bfd13a0e352959bc"
 }

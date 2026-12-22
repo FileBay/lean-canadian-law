@@ -84,7 +84,7 @@
   "freshness_inputs": {
     "source_sha256": "2eb96606baa648a1cee86a342fedcd7c3d443925a697b6ee9ff21518d7cbdefa",
     "interpretation_sha256": "1be76686491a85dc32379252308dd78dc7b5fb79bfa0398db26e9c66ae073a42",
-    "declaration_fingerprint": "de8ed51756c7970df892ff12cc3c1ec5ac36c2c6ef5ffaf2f4ff8ef7bb14b049",
+    "declaration_fingerprint": "30c00be77dd978547faa960bab5da5436b1c8ed9e3739f594974f45c7f20b7bb",
     "toolchain": "leanprover/lean4:v4.23.0",
     "binding_sha256": "4698534457bb4358a19d6fe5fb15f52c7a520e84483c86f5c40b6eb4c156c0a2"
   },
@@ -152,5 +152,5 @@
     "dependencies": [],
     "expected_scope": "cpp-retirement 46(8) (CPP-46-8). Local applicationGate disposition on supplied findings subject to named defeaters, testing actor & p1 & p2 & clear1 & candidate & typed."
   },
-  "envelope_id": "0c05c4a2aaa9bcbf9cdd5ce2d393f13d4bf119081bec87161c5c901647413266"
+  "envelope_id": "709a5c4ec51496ff0db320dab0c5e183b814107eb13f454f39056ac05f7d9aad"
 }

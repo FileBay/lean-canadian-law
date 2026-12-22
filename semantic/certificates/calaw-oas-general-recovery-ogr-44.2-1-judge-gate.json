@@ -84,7 +84,7 @@
   "freshness_inputs": {
     "source_sha256": "25762c04cb33419781c25cc68e161ed3194ab5f4fcfcbee4900cbbf398ef8820",
     "interpretation_sha256": "0e3ca7e6c13b26e871fdc2ccf8402ec15076b3bc88cfef1a7c78db3b8a867ec7",
-    "declaration_fingerprint": "de8ed51756c7970df892ff12cc3c1ec5ac36c2c6ef5ffaf2f4ff8ef7bb14b049",
+    "declaration_fingerprint": "30c00be77dd978547faa960bab5da5436b1c8ed9e3739f594974f45c7f20b7bb",
     "toolchain": "leanprover/lean4:v4.23.0",
     "binding_sha256": "49836684aefa9f0807cb0a695d2a622e3df1736bc48ae3fcf65e0fa059b8e503"
   },
@@ -148,5 +148,5 @@
     "dependencies": [],
     "expected_scope": "oas-general-recovery 44.2(1) (OGR-44.2-1-JUDGE). Local definition disposition on supplied findings subject to named defeaters, testing actor & candidate."
   },
-  "envelope_id": "1ac4656908ad105419e43c111a361d52bf204727b9dff787fd2bc12e0a37c318"
+  "envelope_id": "644ec608782453aefa286b60d0fbd8056d90629f86cfc1bed49c652a6be51cf4"
 }

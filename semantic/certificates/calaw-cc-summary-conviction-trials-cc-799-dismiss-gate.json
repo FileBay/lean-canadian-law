@@ -84,7 +84,7 @@
   "freshness_inputs": {
     "source_sha256": "550f1a68e08fd15ecb7851b4639fa3bdd23a4ea700831f7c97bcf37e94e8464f",
     "interpretation_sha256": "646e84d7ed9b987aa617ebc32f4683c225e22300f82509527561e212f3640fed",
-    "declaration_fingerprint": "de8ed51756c7970df892ff12cc3c1ec5ac36c2c6ef5ffaf2f4ff8ef7bb14b049",
+    "declaration_fingerprint": "30c00be77dd978547faa960bab5da5436b1c8ed9e3739f594974f45c7f20b7bb",
     "toolchain": "leanprover/lean4:v4.23.0",
     "binding_sha256": "a05f1ed2e0083174ab4ec731f5635af4c10b75234d3395c0757265cd726b7305"
   },
@@ -152,5 +152,5 @@
     "dependencies": [],
     "expected_scope": "Criminal Code 799 (CC-799-DISMISS). Typed condition before overrides. Test x.partApplies = true ∧ (x.defendantAppears == some true) = true ∧ (x.prosecutorAppears == some false) = true ∧ x.prosecutorHadDueNotice = true."
   },
-  "envelope_id": "12db65d42fc39781d069929002d4f0b78015ed7fead5bda66ed0c81ff561f231"
+  "envelope_id": "6eee27ac6edc26142052a3cec0d121e76149a9a17c78140412f46d10e560c2df"
 }

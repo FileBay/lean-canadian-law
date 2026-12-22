@@ -1,6 +1,6 @@
 # Federal semantic coverage
 
-**10,518 of 10,595 encoded rules** have a proof at the stated scope across 10520 verified bindings. Each block and rule ID counts once. Shared definitions in different modules count separately. Findings alone add no rule.
+**10,518 of 10,595 encoded rules** have a proof at the stated scope across 10571 verified bindings. Each block and rule ID counts once. Shared definitions in different modules count separately. Findings alone add no rule.
 
 Some rules are encoded in **10 of 973 Acts** and **1 of 4,901 regulations**. Each instrument counts once across languages. Presence does not imply complete encoding. PCMLTFR blocks appear under the parent Act and include SOR/2002-184.
 

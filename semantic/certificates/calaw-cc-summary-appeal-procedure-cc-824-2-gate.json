@@ -84,7 +84,7 @@
   "freshness_inputs": {
     "source_sha256": "7fdeb6f7b31d948e6ecb1c0c842aef3d0e10c55cc4f4d4ee63899cc6deed7ed6",
     "interpretation_sha256": "0999077e493aa1f310c219944bf903fb7ef3a1815aca697627f4a6a7880bb7f8",
-    "declaration_fingerprint": "de8ed51756c7970df892ff12cc3c1ec5ac36c2c6ef5ffaf2f4ff8ef7bb14b049",
+    "declaration_fingerprint": "30c00be77dd978547faa960bab5da5436b1c8ed9e3739f594974f45c7f20b7bb",
     "toolchain": "leanprover/lean4:v4.23.0",
     "binding_sha256": "e516889e7ee13f195b875d4afe1895ff93e8715e5f73285e5ca02973bb570660"
   },
@@ -150,5 +150,5 @@
     "dependencies": [],
     "expected_scope": "Criminal Code 824(2) (CC-824-2). Typed condition before overrides. Test (20260718 ≤ x.adjournmentDecisionYyyymmdd) ∧ x.adjournmentBeingDecided = true."
   },
-  "envelope_id": "dfc980b15915e143227c2b34125ce3ce5c0da675a5b9f2ca21c3aa6c011d55e5"
+  "envelope_id": "6245fa5adb1d6db94759238b241f92e6d8bb0beb160c0c65aa6effbb5ed883b5"
 }

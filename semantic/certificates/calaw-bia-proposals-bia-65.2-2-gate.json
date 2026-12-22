@@ -84,9 +84,9 @@
   "freshness_inputs": {
     "source_sha256": "c07c81861d6d889f6ae3ea3369dd278b57de47118a139a3640d2c0c10e8daacc",
     "interpretation_sha256": "6e79169b9f29d063a479cdfed0f8c4011498bb773bba46d44e684e004a4eea1d",
-    "declaration_fingerprint": "de8ed51756c7970df892ff12cc3c1ec5ac36c2c6ef5ffaf2f4ff8ef7bb14b049",
+    "declaration_fingerprint": "30c00be77dd978547faa960bab5da5436b1c8ed9e3739f594974f45c7f20b7bb",
     "toolchain": "leanprover/lean4:v4.23.0",
-    "binding_sha256": "973d2896cacecf67a44fbe011169ffc85080c8d44d683e91e6c845c80a51326d"
+    "binding_sha256": "011847fb0dadfe419fd289e6665d37f361c2c5588a15607fc7381d4f91ca32c9"
   },
   "proof": {
     "protocol": "semantica-leanproof/2",
@@ -138,8 +138,9 @@
     "variable_mapping": {
       "actor": "x.actorInScope \"the court\" = true",
       "p1": "x.premise \"The lessor applies within 15 days after the notice\" = true",
+      "p2": "x.premise \"On notice to any parties that the court may direct\" = true",
       "clear1": "x.defeats \"65.2(3)\" = false",
-      "omitted": "x.performed \"Within 15 days after notice of the disclaimer or resiliation, the lessor may apply for a declaration that 65.2(1) does not apply to the lease, and the court, subject to 65.2(3), must make it.\" = false"
+      "omitted": "x.performed \"Within 15 days after notice of the disclaimer or resiliation, the lessor may apply for a declaration that 65.2(1) does not apply to the lease, and the court, on notice to any parties that it may direct and subject to 65.2(3), must make it.\" = false"
     },
     "domain": {},
     "assumptions": [],
@@ -148,7 +149,7 @@
     "native_theorem": "CaLaw.Semantics.NextOtherBiaProposals.rule_BIA_65_2_2.correct",
     "route": "C",
     "dependencies": [],
-    "expected_scope": "bia-proposals 65.2(2) (BIA-65.2-2). Local duty disposition on supplied findings subject to named defeaters, testing actor & p1 & clear1 & omitted."
+    "expected_scope": "bia-proposals 65.2(2) (BIA-65.2-2). Local duty disposition on supplied findings subject to named defeaters, testing actor & p1 & p2 & clear1 & omitted."
   },
-  "envelope_id": "d614a89e14b7f3919fbe433373966413250fdba7fa3fa4a5533e14132cccbf28"
+  "envelope_id": "cb6ba1bfa81b2f1a85d7f78ec33b9c6d8cb3128a0f5a75b574d3d96d9581f64c"
 }

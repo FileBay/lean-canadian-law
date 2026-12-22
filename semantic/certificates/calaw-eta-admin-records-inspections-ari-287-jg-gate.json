@@ -84,7 +84,7 @@
   "freshness_inputs": {
     "source_sha256": "84fde8460d4eec109359e22ecea451c69f53bd7b322942c7df409fb82a13ab4d",
     "interpretation_sha256": "34638d5d8127909c2da44355c1f152afd2825b3267766c2195edb49f02230b36",
-    "declaration_fingerprint": "de8ed51756c7970df892ff12cc3c1ec5ac36c2c6ef5ffaf2f4ff8ef7bb14b049",
+    "declaration_fingerprint": "30c00be77dd978547faa960bab5da5436b1c8ed9e3739f594974f45c7f20b7bb",
     "toolchain": "leanprover/lean4:v4.23.0",
     "binding_sha256": "5d4c09ad9a4565b07959279fffcdb57d760857b59e3730c73d23ca04941101b6"
   },
@@ -148,5 +148,5 @@
     "dependencies": [],
     "expected_scope": "eta-admin-records-inspections 287 (ARI-287-JG). Local definition disposition on supplied findings subject to named defeaters, testing actor & candidate."
   },
-  "envelope_id": "adb37367cad5a8b2e276d29e5703dde13ccf9333d0316b9e9b4154e39c28ead3"
+  "envelope_id": "29f88fafe7c3c6bd1f6a5d9272272ff871f918790597612d0087bcbf0150593f"
 }

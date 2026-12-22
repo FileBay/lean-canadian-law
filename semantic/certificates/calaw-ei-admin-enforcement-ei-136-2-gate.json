@@ -84,7 +84,7 @@
   "freshness_inputs": {
     "source_sha256": "f3c39397158accc7da982e839ac51dfffd80b5b09b6981f37230fe8bda1ccaee",
     "interpretation_sha256": "d630ae94b555f5ad3f21f8d385805460c582ebe0eab67307d0891cac5d7dd545",
-    "declaration_fingerprint": "de8ed51756c7970df892ff12cc3c1ec5ac36c2c6ef5ffaf2f4ff8ef7bb14b049",
+    "declaration_fingerprint": "30c00be77dd978547faa960bab5da5436b1c8ed9e3739f594974f45c7f20b7bb",
     "toolchain": "leanprover/lean4:v4.23.0",
     "binding_sha256": "c0ce239702f16be63a1f3da58418f8c62e5d3fbc04a14ea9c2a84f1e7caeb2ca"
   },
@@ -148,5 +148,5 @@
     "dependencies": [],
     "expected_scope": "ei-admin-enforcement 136(2) (EI-136-2). Local penalty disposition on supplied findings subject to named defeaters, testing actor & incident."
   },
-  "envelope_id": "f6b4c2b19b6d6b3bc29bf8bf3e4444607005be2b6119c8eb83f47c6974137d6d"
+  "envelope_id": "f3c5253d8e05065b496a0a4bf54da83cbb2a8f6d09006a8e535f77a2d05a1c0e"
 }

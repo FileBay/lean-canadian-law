@@ -84,7 +84,7 @@
   "freshness_inputs": {
     "source_sha256": "d3fe4d674daec2fac0bfbf150663c086b3e69b5a03153a95e3c6b6ce7538e4e9",
     "interpretation_sha256": "21f9f1d806df62fc159792394036ac27c3028a6357dacf8de75cef09f9c3a7f8",
-    "declaration_fingerprint": "de8ed51756c7970df892ff12cc3c1ec5ac36c2c6ef5ffaf2f4ff8ef7bb14b049",
+    "declaration_fingerprint": "30c00be77dd978547faa960bab5da5436b1c8ed9e3739f594974f45c7f20b7bb",
     "toolchain": "leanprover/lean4:v4.23.0",
     "binding_sha256": "70a44bdcdf298619412f003beccefeda5b20d20d613937e256f376a263a8cc27"
   },
@@ -148,5 +148,5 @@
     "dependencies": [],
     "expected_scope": "Criminal Code 835(1) (CC-835-1-ORIGINATING-ENFORCEMENT). Typed condition before overrides. Test x.appealDecisionRendered = true ∧ x.dispositionAffirmedModifiedOrMade = true."
   },
-  "envelope_id": "c340816fc8afe8844cac784cd242e9c4847cbb2586d70426cba93db3e4aa9445"
+  "envelope_id": "3e781491be9697e06d945c2c5df236c1b741e0c6666bc11c118b6ee82f02c6b1"
 }
