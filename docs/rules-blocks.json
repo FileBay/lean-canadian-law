@@ -13108,6 +13108,23 @@
             "provisions outside the closure",
             "versions after the pinned date"
           ]
+        },
+        {
+          "layer": "cross-family-judge",
+          "who": "Anthropic Claude Opus 5.5 (claude-opus-5-5), Claude Code, for FileBay: two blind bilingual readers adjudicated by the run agent; drafter Google Gemini (gemini-4-neon), as recorded in this entry",
+          "date": "2026-12-22",
+          "sourceVersion": "Justice Canada laws-lois-xml commit 855cdfc65207a6906c414e09a77d7f93267c5356; Excise Tax Act E-15 English and French",
+          "scope": "46 of 46 rules, 368 of 368 fields (kind, actor, statement, conditions, amounts, formula, overrides, defLinks), English and French on all 46 rules; export SHA-256 68abef6052b30b818469c5b5c179e8c6fc1d433af3ecc8fa68e3634dd49fca71",
+          "found": "300 ok, 9 wrong, 53 missing, 6 contestable; 0 escalations. Substantive: two norms in one record on AOA-303-1, AOA-305-1 (applicant's permission and the grant power; s. 304 is split) and AOA-301-1.3 (request power and deeming) (pattern 43); the 'No application shall be granted ... unless' limits AOA-303-7, AOA-304-5 and AOA-305-5 have no edge to the grant powers they limit; the time-not-counted rules AOA-310-2 and AOA-311-7, AOA-311-6 and AOA-301-4 lack override edges; AOA-301-1.4 points an exception edge at s. 274(8), which it does not override. EN/FR divergences in ss. 303(1), 304(4) and 311(3)(b) unrecorded (contestable; context gives the shared meaning). Pattern 95 notes in AOA-308-1 and AOA-309-1. s. 123(1) records unlinked on 35 rules (pattern 18); day and year limits not in amounts on 10 rules. Accounting 4 items adjudicated as not defects. 72 field verdicts differ from the 15 December OpenAI run, listed in the report. No rule was edited by this run.",
+          "artifact": "verifications/eta-admin-objections-appeals/anthropic-claude-opus-5-5-2026-12-22.md and verifications/eta-admin-objections-appeals/anthropic-claude-opus-5-5-2026-12-22.json",
+          "artifactSha256": "3bbb2b78c77717c6cac4a556c1a6322b4fbfb7d8388ecf0bd3839091df0e96f6",
+          "notChecked": [
+            "case law",
+            "guidance divergence",
+            "provisions outside the closure",
+            "versions after the pinned date"
+          ],
+          "statementHash": "stmt-85ac70cd"
         }
       ],
       "comparators": "not-applicable",
