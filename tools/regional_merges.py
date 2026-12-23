@@ -107,6 +107,7 @@ TORONTO_ROUND = {
     ("tor-obc-part9-spatial-separation", "logic"): "0b6707a42e7fd0a90703624e4b635e7cd07661c7",
     ("tor-obc-part3-inherited", "meaning"): "5e09b1b1c0d42dbc58b8b01f579c6c9e36356cc9",
     ("tor-obc-part9-spatial-separation", "meaning"): "12d9ac6c3d69678711bf5f02cfb0b466218d76f3",
+    ("tor-zoning-height-setbacks", "text"): "5152264384d9c40c887e5648a84d97f380755b4b",
 }
 
 def toronto_round(get, full, pr, key, layer, files, reviews):
