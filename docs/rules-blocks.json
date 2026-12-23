@@ -5351,6 +5351,23 @@
             "versions after the pinned date"
           ],
           "statementHash": "stmt-b7244971"
+        },
+        {
+          "layer": "cross-family-judge",
+          "who": "Anthropic Claude Opus 5.6 (claude-opus-5-6), Claude Code, for FileBay: two blind bilingual readers adjudicated by the run agent; drafter OpenAI Codex GPT-6, as recorded in this entry",
+          "date": "2026-12-23",
+          "sourceVersion": "Justice Canada laws-lois-xml commit 855cdfc65207a6906c414e09a77d7f93267c5356; Criminal Code C-46 English and French",
+          "scope": "25 of 25 rules, 200 of 200 fields (kind, actor, statement, conditions, amounts, formula, overrides, defLinks), English and French on all 25 rules; export SHA-256 cdb7204dbb1de7a72d2f77d69d12431b78331b113097023b294cc1a2d359b16d",
+          "found": "133 ok, 25 wrong, 38 missing, 4 contestable; 5 escalation(s). Wrong: the closing 'Marked gap' sentence in all 25 statements (editorial, no legal effect; the only defect in 22 of them). Missing: conditions on nine rules (the province in CC-536-5; branch triggers on CC-536-3 and CC-536.1-4.2; the custody limit on the six endorsement rules); edges from CC-536.1-6 to the encoded subsections of s. 536; twelve amounts (ten are the 14-year threshold); sixteen CC-2-JUSTICE links. Contestable: words added to s. 535 on the applicable maximum; the actors of CC-536.1-4.01 and CC-536.1-4.2. Escalated: how the 14-year test is measured (s. 535); joint charges in EN and FR (ss. 536(4.2), 536.1(4.1)); who endorses in Nunavut (s. 536.1(4.01)). Accounting 7 items adjudicated. No rule was edited by this run.",
+          "artifact": "verifications/cc-preliminary-inquiry-jurisdiction/anthropic-claude-opus-5-6-2026-12-23.md and verifications/cc-preliminary-inquiry-jurisdiction/anthropic-claude-opus-5-6-2026-12-23.json",
+          "artifactSha256": "bee5d96600b419df7060282b9338ee754794dfcfcaa26cf1781bac0ffa3eca35",
+          "notChecked": [
+            "case law",
+            "guidance divergence",
+            "provisions outside the closure",
+            "versions after the pinned date"
+          ],
+          "statementHash": "stmt-b7244971"
         }
       ],
       "date": "2026-12-17",
