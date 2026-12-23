@@ -43,3 +43,7 @@ Added Dec 23, 2026, same owner waiver, for the Toronto trees block. Steward, a s
 Added Dec 23, 2026, same owner waiver, for the Rules layer of the Toronto trees block. Steward, a separate model check, reviewed the pinned file (work/steward-review-tor-trees-rules.md). The entry pins one exact pull request head:
 
 - `tor-trees-ch813`, rules, head `b22785ace1bd412815a5b06e2b72554130e78183`, claim #2083.
+
+Added Dec 23, 2026, same owner waiver, for the Logic layer of the Toronto trees block. Steward, a separate model check, reviewed the pinned file (work/steward-review-tor-trees-logic.md). The entry pins one exact pull request head:
+
+- `tor-trees-ch813`, logic, head `6495acd9f9dbf1255ff85cec1e9200f723b92236`, claim #2085.
