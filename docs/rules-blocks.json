@@ -6331,6 +6331,23 @@
           "artifactSha256": "f8e9a8727928409ba6ad419d4c349c6021b659ed52b3ef9efa51ea686294eb6d",
           "statementHash": "stmt-0592509f",
           "clearsJudgementQueue": false
+        },
+        {
+          "layer": "cross-family-judge",
+          "who": "Anthropic Claude Opus 5.6 (claude-opus-5-6), Claude Code, for FileBay: two blind bilingual readers adjudicated by the run agent; drafter OpenAI Codex GPT-6, as recorded in this entry",
+          "date": "2026-12-23",
+          "sourceVersion": "Justice Canada laws-lois-xml commit 855cdfc65207a6906c414e09a77d7f93267c5356; Criminal Code C-46 English and French",
+          "scope": "38 of 38 rules, 304 of 304 fields (kind, actor, statement, conditions, amounts, formula, overrides, defLinks), English and French on all 38 rules; export SHA-256 59938918363f1f5c4ab1e2dec80f146e9ecd3d12bcf597dcc068d63c7d39395a",
+          "found": "275 ok, 0 wrong, 18 missing, 11 contestable; 3 escalations. No wrong field. Missing: 13 definition links (CC-2-COUNT x5, CC-222-1 x6, CC-2-CLERK, CC-752-SERIOUS); the s. 606(4) notwithstanding edge on three of its four rules; the exception edge from CC-607-6 to s. 607(1)(b); the five-year maximum in amounts on CC-606-4.2-FOLLOW-UP. Contestable: CC-606-3-ADJOURN statement and CC-607-6 statement and conditions (EN/FR differences not noted), CC-609-1 and CC-610-1 conditions, and six smaller points. Escalations on s. 606(3) (next or any later session) and s. 607(6) (two questions). Accounting 3 items, all recorded as defects. 29 field verdicts differ from the 19 December OpenAI reading. No rule was edited by this run.",
+          "artifact": "verifications/cc-jury-pleas/anthropic-claude-opus-5-6-2026-12-23.md and verifications/cc-jury-pleas/anthropic-claude-opus-5-6-2026-12-23.json",
+          "artifactSha256": "c8029e1312a4ea545b6e30b83a51e0aa4e670878c98f6c39cf77e70c3b1c81c0",
+          "notChecked": [
+            "case law",
+            "guidance divergence",
+            "provisions outside the closure",
+            "versions after the pinned date"
+          ],
+          "statementHash": "stmt-0592509f"
         }
       ],
       "dependsOn": [
