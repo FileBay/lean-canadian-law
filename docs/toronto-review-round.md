@@ -39,3 +39,7 @@ Added Dec 23, 2026, same owner waiver, for the Meaning layer of the Toronto zoni
 Added Dec 23, 2026, same owner waiver, for the Toronto trees block. Steward, a separate model check, reviewed the pinned file (work/steward-review-tor-trees-text.md). The entry pins one exact pull request head:
 
 - `tor-trees-ch813`, text, head `fa5f76ec94076e88e67e41afb101cefca822307b`, claim #2081.
+
+Added Dec 23, 2026, same owner waiver, for the Rules layer of the Toronto trees block. Steward, a separate model check, reviewed the pinned file (work/steward-review-tor-trees-rules.md). The entry pins one exact pull request head:
+
+- `tor-trees-ch813`, rules, head `b22785ace1bd412815a5b06e2b72554130e78183`, claim #2083.
