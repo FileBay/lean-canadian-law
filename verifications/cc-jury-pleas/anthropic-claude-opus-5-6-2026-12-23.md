@@ -40,7 +40,7 @@
 
 ### Bilingual pass
 
-38 of 38 rules read in both languages: 29 rules agree, 7 differ in wording with a shared meaning, 2 are escalated (CC-606-3-ADJOURN, CC-607-6).
+38 of 38 rules read in both languages: 30 rules agree, 6 differ in wording with a shared meaning, 2 are escalated (CC-606-3-ADJOURN, CC-607-6).
 
 ### Gap calls
 
