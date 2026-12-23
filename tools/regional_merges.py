@@ -212,6 +212,11 @@ def municipal_owner_round(get, full, pr, key, layer, files, reviews):
         return get(f"{full}/contents/{path}?ref={ref}")["sha"]
     return blob(pinned) == blob(pr["merge_commit_sha"])
 
+if __package__:
+    from .manitoba_owner_review import approved as manitoba_owner_round
+else:
+    from manitoba_owner_review import approved as manitoba_owner_round
+
 
 def chapter_363_owner_round(get, full, pr, key, layer, files, reviews):
     """Check the owner's exact-revision attestation for each Chapter 363 receipt."""
@@ -298,6 +303,8 @@ def reconcile(registry, repo, number, get=read):
         print(f"Municipal owner waiver {key}/{layer} at {pr['head']['sha']}")
     elif owner_round(get, full, pr, key, layer, files, reviews):
         print(f"Owner exception for agent-reviewed NBC source artifact {key}/{layer} at {pr['head']['sha']}")
+    elif manitoba_owner_round(get, full, pr, key, layer, files, reviews):
+        print(f"Owner-authorized Manitoba model reviews for {key}/{layer} at {pr['head']['sha']}")
     elif chapter_363_owner_round(get, full, pr, key, layer, files, reviews):
         print(f"Owner approval for agent-reviewed Chapter 363 source artifact {layer} at {pr['head']['sha']}")
     else:
