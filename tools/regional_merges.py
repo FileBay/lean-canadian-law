@@ -221,6 +221,41 @@ def chapter_363_owner_round(get, full, pr, key, layer, files, reviews):
     return blob(head) == blob(pr["merge_commit_sha"])
 
 
+# The owner explicitly waived a separate approver for his Nova Scotia work.
+# Each revision still requires a fresh, authenticated owner attestation.
+NOVA_OWNER_KEYS = frozenset({
+    "ns-case1-alexander-graham-bell-day-act", "ns-r-s-c-45",
+    "ns-r-s-c-212", "ns-2021-c-22", "ns-r-s-c-305",
+    "ns-r-s-c-353", "ns-n-s-reg-197-2019",
+})
+
+def nova_owner_round(get, full, pr, key, layer, files, reviews):
+    if (full != "richardsondx/lean-nova-scotia-law"
+            or key not in NOVA_OWNER_KEYS or layer not in LAYERS
+            or pr["user"]["id"] != 812376
+            or (pr.get("merged_by") or {}).get("id") != 812376
+            or len(files) != 1 or files[0]["status"] != "added"
+            or any(r["state"] == "CHANGES_REQUESTED" for r in reviews)):
+        return False
+    path = f"contributions/{key}/{layer}." + ("md" if layer == "text" else "lean")
+    if files[0]["filename"] != path:
+        return False
+    head = pr["head"]["sha"]
+    marker = f"Nova Scotia owner approval: {key} {layer} {head}"
+    comments = get(f"{full}/issues/{pr['number']}/comments?per_page=100", True)
+    if not any(
+        (c.get("user") or {}).get("id") == 812376
+        and marker in (c.get("body") or "").splitlines()
+        and c.get("created_at") and c.get("updated_at")
+        and c["created_at"] <= pr["merged_at"] and c["updated_at"] <= pr["merged_at"]
+        for c in comments
+    ):
+        return False
+    def blob(ref):
+        return get(f"{full}/contents/{path}?ref={ref}")["sha"]
+    return blob(head) == blob(pr["merge_commit_sha"])
+
+
 def reconcile(registry, repo, number, get=read):
     full = "richardsondx/"+repo
     path = f"{full}/pulls/{number}"
@@ -279,6 +314,8 @@ def reconcile(registry, repo, number, get=read):
         print(f"Owner exception for agent-reviewed NBC source artifact {key}/{layer} at {pr['head']['sha']}")
     elif chapter_363_owner_round(get, full, pr, key, layer, files, reviews):
         print(f"Owner approval for agent-reviewed Chapter 363 source artifact {layer} at {pr['head']['sha']}")
+    elif nova_owner_round(get, full, pr, key, layer, files, reviews):
+        print(f"Owner waiver for Nova Scotia {key}/{layer} at {pr['head']['sha']}")
     else:
         if __package__:
             from .steward_text import approved
