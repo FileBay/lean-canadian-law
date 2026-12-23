@@ -727,11 +727,12 @@
   "van-energy-step": {
     "draft": "untouched",
     "holder": null,
-    "missing": true,
+    "missing": false,
     "repo": "lean-vancouver-law",
     "requires": [
       "nbc-part9-spatial-separation",
       "nbc-part3-fire-protection",
+      "bc-building-code-2024",
       "van-vbbl-egress",
       "van-zoning-density"
     ],
@@ -740,11 +741,12 @@
   "van-heritage": {
     "draft": "untouched",
     "holder": null,
-    "missing": true,
+    "missing": false,
     "repo": "lean-vancouver-law",
     "requires": [
       "nbc-part9-spatial-separation",
       "nbc-part3-fire-protection",
+      "bc-building-code-2024",
       "van-vbbl-egress",
       "van-zoning-density"
     ],
@@ -753,11 +755,12 @@
   "van-trees-9958": {
     "draft": "done",
     "holder": null,
-    "missing": true,
+    "missing": false,
     "repo": "lean-vancouver-law",
     "requires": [
       "nbc-part9-spatial-separation",
       "nbc-part3-fire-protection",
+      "bc-building-code-2024",
       "van-vbbl-egress",
       "van-zoning-density"
     ],
@@ -777,11 +780,12 @@
   "van-zoning-density": {
     "draft": "untouched",
     "holder": null,
-    "missing": true,
+    "missing": false,
     "repo": "lean-vancouver-law",
     "requires": [
       "nbc-part9-spatial-separation",
       "nbc-part3-fire-protection",
+      "bc-building-code-2024",
       "van-vbbl-egress"
     ],
     "review": true
