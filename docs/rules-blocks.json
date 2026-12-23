@@ -9170,6 +9170,23 @@
           ],
           "statementHash": "stmt-44141a53",
           "clearsJudgementQueue": false
+        },
+        {
+          "layer": "cross-family-judge",
+          "who": "Anthropic Claude Opus 5.6 (claude-opus-5-6), Claude Code, for FileBay: one blind bilingual reader adjudicated by the run agent; drafter Google Gemini 4 Neon, with corrections by OpenAI Codex GPT-6, as recorded in this entry",
+          "date": "2026-12-23",
+          "sourceVersion": "Justice Canada laws-lois-xml commit 855cdfc65207a6906c414e09a77d7f93267c5356; Criminal Code C-46 English and French",
+          "scope": "18 of 18 rules, 144 of 144 fields (kind, actor, statement, conditions, amounts, formula, overrides, defLinks), English and French on all 18 rules; export SHA-256 3c4ba23a806ffb4495f9a524d7ccad84aa63d0a9b91516549df05f80c2617305",
+          "found": "114 ok, 0 wrong, 20 missing, 10 contestable; 2 escalation(s). Wrong: none. Missing: edges from RAB-715.234-2, 715.235-2 and 715.27-3 to the encoded powers they restrict; s. 2 definition links (videoconference, audioconference, offender, justice, counsel) on 17 rules. Contestable: 10, including the typed condition of RAB-715.27-4 (approved room without video equipment) and the unnamed bearer of the s. 715.243 duty. Escalated: EN/FR scope of the witness-evidence carve-out (s. 715.241) and of the legal-advice safeguard (s. 715.242). Accounting 1 item adjudicated. No rule was edited by this run.",
+          "artifact": "verifications/cc-remote-attendance-b/anthropic-claude-opus-5-6-2026-12-23.md and verifications/cc-remote-attendance-b/anthropic-claude-opus-5-6-2026-12-23.json",
+          "artifactSha256": "3fed64f18b0214af159f32cbabdd9d704dbad5814515b5ea3dff5cf943bc52d9",
+          "notChecked": [
+            "case law",
+            "guidance divergence",
+            "provisions outside the closure",
+            "versions after the pinned date"
+          ],
+          "statementHash": "stmt-44141a53"
         }
       ],
       "dependsOn": [
