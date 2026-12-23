@@ -68,6 +68,13 @@ class ManitobaOwnerReview(unittest.TestCase):
         self.comment["body"] += "\nManitoba coverage: full registered scope"
         self.assertTrue(m.approved(self.get, self.full, self.pr, self.key, "rules", self.files, []))
 
+    def test_conflicting_lines(self):
+        original = self.comment["body"]
+        for extra in [f"Manitoba owner rejection: text {self.head}",
+                      f"Model review {m.MODELS[0]}: FAIL — Incorrect source."]:
+            self.comment["body"] = original + "\n" + extra
+            self.assertFalse(self.approved())
+
     def test_changes_requested_and_changed_blob(self):
         self.assertFalse(m.approved(self.get, self.full, self.pr, self.key, "text",
                                     self.files, [dict(id=1, state="CHANGES_REQUESTED", user=dict(id=7), submitted_at="2026-12-23T09:00:00Z")]))

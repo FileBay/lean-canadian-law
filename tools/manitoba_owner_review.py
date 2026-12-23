@@ -50,16 +50,19 @@ def approved(get, full, pr, key, layer, files, reviews):
     if not decisions:
         return False
     lines = max(decisions, key=lambda d: (d[0], d[1]))[2]
-    if marker not in lines:
+    owner_lines = [line for line in lines if line.startswith(
+        ("Manitoba owner approval:", "Manitoba owner rejection:"))]
+    if owner_lines != [marker]:
         return False
     # Text reviews attest source provenance. Other layers must explicitly
     # attest the full registered scope, including any documented exclusions.
     if layer != "text" and "Manitoba coverage: full registered scope" not in lines:
         return False
-    if not all(any(line.startswith(f"Model review {model}: PASS — ")
-                   and len(line.split(" — ", 1)[1].strip()) >= 20
-                   for line in lines) for model in MODELS):
-        return False
+    for model in MODELS:
+        verdicts = [line for line in lines if line.startswith(f"Model review {model}:")]
+        if (len(verdicts) != 1 or not verdicts[0].startswith(f"Model review {model}: PASS — ")
+                or len(verdicts[0].split(" — ", 1)[1].strip()) < 20):
+            return False
     path = files[0]["filename"]
     def blob(ref):
         return get(f"{full}/contents/{path}?ref={ref}")["sha"]
