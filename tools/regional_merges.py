@@ -220,6 +220,40 @@ def chapter_363_owner_round(get, full, pr, key, layer, files, reviews):
     return blob(head) == blob(pr["merge_commit_sha"])
 
 
+# The owner explicitly waived a separate reviewer for these Saskatchewan blocks.
+# Each merged revision still requires the owner's own exact-head attestation.
+SASKATCHEWAN_OWNER_BLOCKS = frozenset({
+    "sk-s-10-2", "sk-i-2-01-reg-5", "sk-p-37-1-reg-16",
+    "sk-t-20-2-reg-1", "sk-f-8-001-reg-27",
+})
+
+def saskatchewan_owner_round(get, full, pr, key, layer, files, reviews):
+    """Accept only an owner-attested final revision of a listed Saskatchewan block."""
+    if (full != "richardsondx/lean-saskatchewan-law"
+            or key not in SASKATCHEWAN_OWNER_BLOCKS or layer not in LAYERS
+            or pr["user"]["id"] != 812376 or (pr.get("merged_by") or {}).get("id") != 812376
+            or len(files) != 1 or files[0]["status"] != "added"
+            or any(r["state"] == "CHANGES_REQUESTED" for r in reviews)):
+        return False
+    path = f"contributions/{key}/{layer}.{'md' if layer == 'text' else 'lean'}"
+    if files[0]["filename"] != path:
+        return False
+    head = pr["head"]["sha"]
+    marker = f"Saskatchewan owner approval: {layer} {head}"
+    comments = get(f"{full}/issues/{pr['number']}/comments?per_page=100", True)
+    if not any(
+        (c.get("user") or {}).get("id") == 812376
+        and marker in (c.get("body") or "").splitlines()
+        and c.get("created_at") and c.get("updated_at")
+        and c["created_at"] <= pr["merged_at"] and c["updated_at"] <= pr["merged_at"]
+        for c in comments
+    ):
+        return False
+    def blob(ref):
+        return get(f"{full}/contents/{path}?ref={ref}")["sha"]
+    return blob(head) == blob(pr["merge_commit_sha"])
+
+
 def reconcile(registry, repo, number, get=read):
     full = "richardsondx/"+repo
     path = f"{full}/pulls/{number}"
@@ -276,6 +310,8 @@ def reconcile(registry, repo, number, get=read):
         print(f"Owner exception for agent-reviewed Toronto source artifact {key}/{layer} at {pr['head']['sha']}")
     elif owner_round(get, full, pr, key, layer, files, reviews):
         print(f"Owner exception for agent-reviewed NBC source artifact {key}/{layer} at {pr['head']['sha']}")
+    elif saskatchewan_owner_round(get, full, pr, key, layer, files, reviews):
+        print(f"Owner waiver for Saskatchewan {key}/{layer} at {pr['head']['sha']}")
     elif chapter_363_owner_round(get, full, pr, key, layer, files, reviews):
         print(f"Owner approval for agent-reviewed Chapter 363 source artifact {layer} at {pr['head']['sha']}")
     else:
