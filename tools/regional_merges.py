@@ -128,6 +128,25 @@ def toronto_round(get, full, pr, key, layer, files, reviews):
         return get(f"{full}/contents/{path}?ref={ref}")["sha"]
     return blob(pinned) == blob(pr["merge_commit_sha"])
 
+def municipal_owner_round(get, full, pr, key, layer, files, reviews):
+    """Owner waiver for the exact Ottawa and Toronto revisions in the manifest."""
+    manifest = Path(__file__).resolve().parents[1] / "docs/municipal-owner-round.json"
+    pinned = json.loads(manifest.read_text()).get(f"{key}/{layer}")
+    repo = CENTRAL if key.startswith("ott-") else "richardsondx/lean-toronto-law"
+    if (not pinned or full != repo or pr["head"]["sha"] != pinned
+            or pr["user"]["id"] != 812376 or (pr.get("merged_by") or {}).get("id") != 812376
+            or len(files) != 1 or files[0]["status"] != "added"
+            or any(r["state"] == "CHANGES_REQUESTED" for r in reviews)):
+        return False
+    path = (PILOTS[key] + layer.title() + ".lean" if key in PILOTS
+            else f"contributions/{key}/{layer}.md")
+    if files[0]["filename"] != path:
+        return False
+    def blob(ref):
+        return get(f"{full}/contents/{path}?ref={ref}")["sha"]
+    return blob(pinned) == blob(pr["merge_commit_sha"])
+
+
 def chapter_363_owner_round(get, full, pr, key, layer, files, reviews):
     """Check the owner's exact-revision attestation for each Chapter 363 receipt."""
     if (full != "richardsondx/lean-toronto-law" or key != "tor-ch363-building-permits"
@@ -201,6 +220,8 @@ def reconcile(registry, repo, number, get=read):
         pass
     elif toronto_pinned:
         print(f"Owner exception for agent-reviewed Toronto source artifact {key}/{layer} at {pr['head']['sha']}")
+    elif municipal_owner_round(get, full, pr, key, layer, files, reviews):
+        print(f"Municipal owner waiver {key}/{layer} at {pr['head']['sha']}")
     elif owner_round(get, full, pr, key, layer, files, reviews):
         print(f"Owner exception for agent-reviewed NBC source artifact {key}/{layer} at {pr['head']['sha']}")
     elif chapter_363_owner_round(get, full, pr, key, layer, files, reviews):

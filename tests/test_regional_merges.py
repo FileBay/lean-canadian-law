@@ -153,3 +153,30 @@ class OwnerRound(unittest.TestCase):
             self.assertFalse(allowed(changed=True))
             self.assertFalse(allowed(repo="another/repo"))
             self.assertFalse(allowed(reviews=[dict(state="CHANGES_REQUESTED")]))
+
+class MunicipalRound(unittest.TestCase):
+    def test_only_exact_owner_merges(self):
+        pins = json.loads((m.Path(m.__file__).resolve().parents[1] /
+                           "docs/municipal-owner-round.json").read_text())
+        self.assertEqual(len(pins), 24)
+        for name, head in pins.items():
+            key, layer = name.split("/")
+            full = m.CENTRAL if key.startswith("ott-") else "richardsondx/lean-toronto-law"
+            path = (m.PILOTS[key]+layer.title()+".lean" if key in m.PILOTS
+                    else f"contributions/{key}/{layer}.md")
+            pr = dict(head=dict(sha=head), user=dict(id=812376),
+                      merged_by=dict(id=812376), merge_commit_sha="b"*40)
+            files = [dict(filename=path, status="added")]
+            def check(reviews=(), get=lambda url: dict(sha="a"*40)):
+                return m.municipal_owner_round(get,full,pr,key,layer,files,reviews)
+            self.assertTrue(check())
+            self.assertFalse(check([dict(state="CHANGES_REQUESTED")]))
+            self.assertFalse(check(get=lambda url: dict(sha=url.split("=")[-1])))
+            files.append(files[0])
+            self.assertFalse(check())
+            files.pop()
+            pr["merged_by"]["id"] = 1
+            self.assertFalse(check())
+            pr["merged_by"]["id"] = 812376
+            pr["head"]["sha"] = "0"*40
+            self.assertFalse(check())
