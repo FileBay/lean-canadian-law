@@ -7508,6 +7508,23 @@
           ],
           "statementHash": "stmt-1ef89170",
           "clearsJudgementQueue": false
+        },
+        {
+          "layer": "cross-family-judge",
+          "who": "Anthropic Claude Opus 5.6 (claude-opus-5-6), Claude Code, for FileBay: two blind bilingual readers adjudicated by the run agent; drafter OpenAI Codex GPT-6, as recorded in this entry",
+          "date": "2026-12-22",
+          "sourceVersion": "Justice Canada laws-lois-xml commit 855cdfc65207a6906c414e09a77d7f93267c5356; Criminal Code C-46 English and French",
+          "scope": "22 of 22 rules, 176 of 176 fields (kind, actor, statement, conditions, amounts, formula, overrides, defLinks), English and French on all 22 rules; export SHA-256 2fa71d27b251111cdfc1e715a0f62461dff7b7a2c2cd21c437352c79098717cc",
+          "found": "150 ok, 0 wrong, 13 missing, 13 contestable; 7 escalations. No wrong field. Missing: CC-672.53 statement drops 'procedural' and its conditions omit the substantial-prejudice carve-out; 10 rules of s. 672.51 do not link CC-2-PERSON; CC-672.51-2 does not link CC-2-COUNSEL. Contestable: CC-672.51-11-a and -11-b statements (transmit against diffuser, not marked), CC-672.51-3 statement (risk threshold), actors of CC-672.51-7-a, -7-b and -8, CC-672.51-9 statement, and 6 override fields. Escalated questions: ss. 672.51(8), 672.51(9), 672.51(9)(c), 672.51(11) (two rules), 672.52(2) and 672.53; four are already reserved in the records. Accounting 0 items. 32 field verdicts differ from the 19 December OpenAI reading. No rule was edited by this run.",
+          "artifact": "verifications/cc-mental-disorder-hearing-records/anthropic-claude-opus-5-6-2026-12-22.md and verifications/cc-mental-disorder-hearing-records/anthropic-claude-opus-5-6-2026-12-22.json",
+          "artifactSha256": "f5c7eaf297e29c1b54f993646ab9574e0b6a841d40a4834a76b97194f85bd530",
+          "notChecked": [
+            "case law",
+            "guidance divergence",
+            "provisions outside the closure",
+            "versions after the pinned date"
+          ],
+          "statementHash": "stmt-1ef89170"
         }
       ],
       "dependsOn": [
