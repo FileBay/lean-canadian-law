@@ -6950,6 +6950,23 @@
           "artifactSha256": "373a799f34f134b2aae0d6e78b97930d0d5443156fd592a39fdd16ba1f3ab880",
           "statementHash": "stmt-5c40d22a",
           "clearsJudgementQueue": false
+        },
+        {
+          "layer": "cross-family-judge",
+          "who": "Anthropic Claude Opus 5.6 (claude-opus-5-6), Claude Code, for FileBay: two blind bilingual readers adjudicated by the run agent; drafter OpenAI Codex GPT-6, as recorded in this entry",
+          "date": "2026-12-23",
+          "sourceVersion": "Justice Canada laws-lois-xml commit 855cdfc65207a6906c414e09a77d7f93267c5356; Criminal Code C-46 English and French",
+          "scope": "25 of 25 rules, 200 of 200 fields (kind, actor, statement, conditions, amounts, formula, overrides, defLinks), English and French on all 25 rules; export SHA-256 13e1952a26f98c1409a6a50252d19aadde970a978fc65112d70b35702cf3ab6d",
+          "found": "155 ok, 22 wrong, 5 missing, 18 contestable; 1 escalation(s). Wrong: CC-667-4 conditions (notice recorded as triggering the bar it lifts); CC-667-1-a statement (signature by a listed person not made a condition of the effect); CC-669.2-2 statement and conditions (the jury's verdict given to the adjudicator); CC-669.2-5 conditions (consent made a condition of the deeming); CC-669.3 statement (an EN/FR difference that does not exist); CC-672 overrides (edge aimed at what is not preserved); 15 definition-link fields, 14 of them links to s. 716 definitions confined to Part XXIII. Missing: CC-667-1-c conditions; edges on CC-667-4 and CC-669.2-1; two definition links. Escalation on s. 669.2(5) (whether evidence presented again replaces the first version). Accounting 1 item adjudicated as not a defect. 45 field verdicts differ from the 19 December OpenAI reading. No rule was edited by this run.",
+          "artifact": "verifications/cc-jury-prior-convictions-jurisdiction/anthropic-claude-opus-5-6-2026-12-23.md and verifications/cc-jury-prior-convictions-jurisdiction/anthropic-claude-opus-5-6-2026-12-23.json",
+          "artifactSha256": "2e267f121f4179e242ecfeaff8ea1542fddcf9de7a5e445ee8b26a2d588488b8",
+          "notChecked": [
+            "case law",
+            "guidance divergence",
+            "provisions outside the closure",
+            "versions after the pinned date"
+          ],
+          "statementHash": "stmt-5c40d22a"
         }
       ],
       "dependsOn": [
