@@ -7741,6 +7741,23 @@
           ],
           "statementHash": "stmt-1ef89170",
           "clearsJudgementQueue": false
+        },
+        {
+          "layer": "cross-family-judge",
+          "who": "Anthropic Claude Opus 5.6 (claude-opus-5-6), Claude Code, for FileBay: two blind bilingual readers adjudicated by the run agent; drafter OpenAI Codex GPT-6, as recorded in this entry",
+          "date": "2026-12-22",
+          "sourceVersion": "Justice Canada laws-lois-xml commit 855cdfc65207a6906c414e09a77d7f93267c5356; Criminal Code C-46 English and French",
+          "scope": "28 of 28 rules, 224 of 224 fields (kind, actor, statement, conditions, amounts, formula, overrides, defLinks), English and French on all 28 rules; export SHA-256 01e7054d8df0145054b219a014c4a2f457954f00da919a270de64eeaca19e6c5",
+          "found": "214 ok, 1 wrong, 2 missing, 7 contestable; 2 escalations. Missing: CC-672.76-1 conditions do not record that the prescribed time and manner govern the notice in English but the application in French; CC-672.73-2 has no edges to ss. 683(1) and (2). Wrong: CC-672.76-2-e has two surplus definition links. Contestable: CC-672.74-2-TRANSMIT statement, CC-672.74-4 overrides, CC-672.74-5 kind and definition link, CC-672.75 kind, CC-672.78-1 statement, CC-672.78-2-b conditions. Escalated EN/FR questions: s. 672.76(1), not in the record, and s. 672.76(2)(e), stated in the record. Accounting 0 items. 13 field verdicts differ from the 19 December OpenAI reading. No rule was edited by this run.",
+          "artifact": "verifications/cc-mental-disorder-appeals/anthropic-claude-opus-5-6-2026-12-22.md and verifications/cc-mental-disorder-appeals/anthropic-claude-opus-5-6-2026-12-22.json",
+          "artifactSha256": "af1f6d71b808393630ee6669fc545eb22489e9ec26bf3470805f222c396d4f5c",
+          "notChecked": [
+            "case law",
+            "guidance divergence",
+            "provisions outside the closure",
+            "versions after the pinned date"
+          ],
+          "statementHash": "stmt-1ef89170"
         }
       ],
       "dependsOn": [
