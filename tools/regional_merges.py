@@ -155,6 +155,45 @@ def chapter_363_owner_round(get, full, pr, key, layer, files, reviews):
     return blob(head) == blob(pr["merge_commit_sha"])
 
 
+def nb_model_round(get, full, pr, key, layer, files, reviews):
+    """Owner-authorized, exact-head New Brunswick model review exception."""
+    import hashlib
+    if (full != "richardsondx/lean-new-brunswick-law"
+            or layer not in LAYERS or pr["user"]["id"] != 812376
+            or (pr.get("merged_by") or {}).get("id") != 812376
+            or len(files) != 1 or files[0]["status"] != "added"
+            or any(r["state"] in ("CHANGES_REQUESTED", "DISMISSED") for r in reviews)):
+        return False
+    root = Path(__file__).resolve().parents[1]
+    policy = json.loads((root / "docs/nb-model-round.json").read_text())
+    entry = policy.get(key, {}).get(layer)
+    if not entry or pr["head"]["sha"] != entry:
+        return False
+    report = json.loads((root / "docs/nb-model-review-evidence" / (key + ".json")).read_text())
+    if (report["block"] != key or report["requested_model"] not in ("google/gemini-2.5-flash-lite", "google/gemini-3.1-flash-lite")
+            or report["returned_model"] != report["requested_model"]
+            or report["review"][layer]["verdict"] != "PASS"):
+        return False
+    ext = "md" if layer == "text" else "lean"
+    if files[0]["filename"] != f"contributions/{key}/{layer}.{ext}":
+        return False
+    # Bind the reviewed artifact and all preceding layers to the merged tree.
+    for previous in LAYERS[:LAYERS.index(layer) + 1]:
+        suffix = "md" if previous == "text" else "lean"
+        path = f"contributions/{key}/{previous}.{suffix}"
+        def content(ref):
+            row = get(f"{full}/contents/{path}?ref={ref}")
+            if row["type"] != "file" or row["encoding"] != "base64":
+                raise ValueError("Expected a regular reviewed file")
+            return base64.b64decode(row["content"])
+        merged = content(pr["merge_commit_sha"])
+        if hashlib.sha256(merged).hexdigest() != report["draft_sha256"][f"{previous}.{suffix}"]:
+            return False
+        if previous == layer and content(pr["head"]["sha"]) != merged:
+            return False
+    return True
+
+
 def reconcile(registry, repo, number, get=read):
     full = "richardsondx/"+repo
     path = f"{full}/pulls/{number}"
@@ -203,6 +242,8 @@ def reconcile(registry, repo, number, get=read):
         print(f"Owner exception for agent-reviewed Toronto source artifact {key}/{layer} at {pr['head']['sha']}")
     elif owner_round(get, full, pr, key, layer, files, reviews):
         print(f"Owner exception for agent-reviewed NBC source artifact {key}/{layer} at {pr['head']['sha']}")
+    elif nb_model_round(get, full, pr, key, layer, files, reviews):
+        print(f"Owner-authorized OpenRouter review for {key}/{layer} at {pr['head']['sha']}")
     elif chapter_363_owner_round(get, full, pr, key, layer, files, reviews):
         print(f"Owner approval for agent-reviewed Chapter 363 source artifact {layer} at {pr['head']['sha']}")
     else:
