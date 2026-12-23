@@ -7590,6 +7590,24 @@
           ],
           "statementHash": "stmt-1ef89170",
           "clearsJudgementQueue": false
+        },
+        {
+          "layer": "cross-family-judge",
+          "who": "Anthropic Claude Opus 5.6 (claude-opus-5-6), Claude Code, for FileBay: two blind bilingual readers adjudicated by the run agent; drafter OpenAI Codex GPT-6, as recorded in this entry",
+          "date": "2026-12-22",
+          "sourceVersion": "Justice Canada laws-lois-xml commit 855cdfc65207a6906c414e09a77d7f93267c5356; Criminal Code C-46 English and French",
+          "scope": "22 of 22 rules, 176 of 176 fields (kind, actor, statement, conditions, amounts, formula, overrides, defLinks), English and French on all 22 rules; export SHA-256 16d6c6705a72e61b52378ca70cf1d780c7bc076a24aa77a755dd6cac8d53c765",
+          "found": "167 ok, 1 wrong, 2 missing, 6 contestable; 2 escalations. Wrong: CC-672.55-1-CONDITION's exception edge does not point to the encoded bar in s. 672.55(1). Missing: the 18-year age (CC-672.5401) and the seven-day trigger (CC-672.56-2-b-BOARD) are not in amounts. Contestable: CC-672.54-a conditions omit the chapeau limit 'necessary and appropriate in the circumstances' that its sibling rules carry; CC-672.57-FORM kind; CC-672.56-1.1 overrides; definition links of CC-672.5401, CC-672.542-a-PLACE and CC-672.542-b. Escalated EN/FR questions: ss. 672.56(1.1) and 672.57, both already reserved in the records. Accounting 4 items adjudicated as not defects. 9 field verdicts differ from the 19 December OpenAI reading. No rule was edited by this run.",
+          "artifact": "verifications/cc-mental-disorder-disposition-terms/anthropic-claude-opus-5-6-2026-12-22.md and verifications/cc-mental-disorder-disposition-terms/anthropic-claude-opus-5-6-2026-12-22.json",
+          "artifactSha256": "2d94dd0e59adcaa8a823b00314b7884aa5b0964277a0aea52f49919a2cf39458",
+          "notChecked": [
+            "case law",
+            "guidance divergence",
+            "provisions outside the closure",
+            "versions after the pinned date"
+          ],
+          "statementHash": "stmt-1ef89170",
+          "clearsJudgementQueue": true
         }
       ],
       "dependsOn": [
