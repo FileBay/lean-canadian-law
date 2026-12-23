@@ -10,3 +10,12 @@ Pinned in this round:
 
 - `tor-obc-part3-inherited`, text, head `5cf51a704ed0bd78ffd2e20244271a62ba20f88c`, claim #1955.
 - `tor-obc-part9-spatial-separation`, text, head `2c763017a4771148b1a0be7b5a75e436a20b1008`, claim #1932.
+
+Added Dec 23, 2026, same owner waiver, for the later layers of the same two blocks. Steward, a separate model check, reviewed each pinned file (work/steward-reviews-later-layers.md). Each entry pins one exact pull request head:
+
+- `tor-obc-part3-inherited`, rules, head `1efe1ad45784cdb94735a8c2f6a382910e10ce34`.
+- `tor-obc-part9-spatial-separation`, rules, head `c460accdbfeba3e28a8e76c5a4323211d4fe6e59`.
+- `tor-obc-part3-inherited`, logic, head `7be28367f97b7c1d8449d23f21e10b4b7863235f`.
+- `tor-obc-part9-spatial-separation`, logic, head `0b6707a42e7fd0a90703624e4b635e7cd07661c7`.
+- `tor-obc-part3-inherited`, meaning, head `5e09b1b1c0d42dbc58b8b01f579c6c9e36356cc9`.
+- `tor-obc-part9-spatial-separation`, meaning, head `12d9ac6c3d69678711bf5f02cfb0b466218d76f3`.
