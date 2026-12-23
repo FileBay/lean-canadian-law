@@ -177,6 +177,7 @@ TORONTO_ROUND = {
     ("tor-zoning-height-setbacks", "logic"): "ba8b91a394f5179e73b4493c88ef4e271483b877",
     ("tor-zoning-height-setbacks", "meaning"): "e03bfe12ed0bc8bb1be073ac9d1be1abe52a8dc7",
     ("tor-trees-ch813", "text"): "fa5f76ec94076e88e67e41afb101cefca822307b",
+    ("tor-trees-ch813", "rules"): "b22785ace1bd412815a5b06e2b72554130e78183",
 }
 
 def toronto_round(get, full, pr, key, layer, files, reviews):
