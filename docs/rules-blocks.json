@@ -8237,6 +8237,23 @@
             "commencement, savings, transition and event-specific historical applicability"
           ],
           "bilingual": true
+        },
+        {
+          "layer": "cross-family-judge",
+          "who": "Anthropic Claude Opus 5.6 (claude-opus-5-6), Claude Code, for FileBay: two blind bilingual readers adjudicated by the run agent; drafter OpenAI Codex GPT-6, as recorded in this entry",
+          "date": "2026-12-23",
+          "sourceVersion": "Justice Canada laws-lois-xml commit 855cdfc65207a6906c414e09a77d7f93267c5356; Criminal Code C-46 English and French",
+          "scope": "32 of 32 rules, 256 of 256 fields (kind, actor, statement, conditions, amounts, formula, overrides, defLinks), English and French on all 32 rules; export SHA-256 cb571319aa811b44a1097465aecfde978971a178b84d53b5f27921870ad056d5",
+          "found": "188 ok, 21 wrong, 36 missing, 11 contestable; 2 escalation(s). Wrong: CC-675-1B conditions (a sentence fixed by law reads as appealable without leave); one surplus definition link; and 19 statements that end with an editorial debt note (pattern 95, no legal effect). Missing: 'pursuant to subsection (1)' on CC-675-1.1 and CC-676-1.1; the forum on CC-675-1A-I, CC-676-1B and CC-676-1C; conditions on CC-674, CC-675-1A-I and CC-676-2; which notice on CC-678-1A; four amounts; 21 definition links. Escalations on ss. 675(1.1) and 676(1.1) (whether a finished appeal bars the route). Accounting 0 items. 66 field verdicts differ from the 17 December OpenAI reading. No rule was edited by this run.",
+          "artifact": "verifications/cc-appeals-indictable-rights/anthropic-claude-opus-5-6-2026-12-23.md and verifications/cc-appeals-indictable-rights/anthropic-claude-opus-5-6-2026-12-23.json",
+          "artifactSha256": "0721af618231a8b13d13a440c26754e93ae48106f5878346023c002bd6191886",
+          "notChecked": [
+            "case law",
+            "guidance divergence",
+            "provisions outside the closure",
+            "versions after the pinned date"
+          ],
+          "statementHash": "stmt-e0f39e28"
         }
       ]
     },
