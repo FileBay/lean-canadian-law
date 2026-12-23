@@ -56,9 +56,21 @@ class ManitobaOwnerReview(unittest.TestCase):
         self.comment["user"]["id"] = 7
         self.assertFalse(self.approved())
 
+    def test_later_owner_rejection_and_partial_scope(self):
+        rejection = dict(self.comment, id=2, updated_at="2026-12-23T09:30:00Z",
+                         body=f"Manitoba owner rejection: text {self.head}")
+        def rejected(path, many=False):
+            return [self.comment, rejection] if "/comments?" in path else dict(sha="c" * 40)
+        self.assertFalse(m.approved(rejected, self.full, self.pr, self.key, "text", self.files, []))
+        self.files[0]["filename"] = f"contributions/{self.key}/rules.lean"
+        self.comment["body"] = self.comment["body"].replace("approval: text", "approval: rules")
+        self.assertFalse(m.approved(self.get, self.full, self.pr, self.key, "rules", self.files, []))
+        self.comment["body"] += "\nManitoba coverage: full registered scope"
+        self.assertTrue(m.approved(self.get, self.full, self.pr, self.key, "rules", self.files, []))
+
     def test_changes_requested_and_changed_blob(self):
         self.assertFalse(m.approved(self.get, self.full, self.pr, self.key, "text",
-                                    self.files, [dict(state="CHANGES_REQUESTED")]))
+                                    self.files, [dict(id=1, state="CHANGES_REQUESTED", user=dict(id=7), submitted_at="2026-12-23T09:00:00Z")]))
         def changed(path, many=False):
             if "/comments?" in path:
                 return [self.comment]

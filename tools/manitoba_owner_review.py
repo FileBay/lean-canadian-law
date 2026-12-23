@@ -20,25 +20,47 @@ def approved(get, full, pr, key, layer, files, reviews):
             or len(files) != 1 or files[0]["status"] != "added"
             or files[0]["filename"] != f"contributions/{key}/{layer}."
                 + ("md" if layer == "text" else "lean")
-            or any(r["state"] == "CHANGES_REQUESTED" for r in reviews)):
+):
         return False
     head = pr["head"]["sha"]
     marker = f"Manitoba owner approval: {layer} {head}"
+    # Review decisions are evaluated as of merge. A later decision by the same
+    # reviewer supersedes an earlier request for changes.
+    decisions = {}
+    for review in sorted(reviews, key=lambda r: r["id"]):
+        user = review.get("user") or {}
+        if (user.get("id") and review.get("submitted_at")
+                and review["submitted_at"] <= pr["merged_at"]
+                and review["state"] in ("APPROVED", "CHANGES_REQUESTED", "DISMISSED")):
+            decisions[user["id"]] = review["state"]
+    if "CHANGES_REQUESTED" in decisions.values():
+        return False
     comments = get(f"{full}/issues/{pr['number']}/comments?per_page=100", True)
+    decisions = []
     for comment in comments:
         lines = (comment.get("body") or "").splitlines()
         if ((comment.get("user") or {}).get("id") != OWNER_ID
                 or not comment.get("created_at") or not comment.get("updated_at")
                 or comment["created_at"] > pr["merged_at"]
-                or comment["updated_at"] > pr["merged_at"] or marker not in lines):
+                or comment["updated_at"] > pr["merged_at"]):
             continue
-        if not all(any(line.startswith(f"Model review {model}: PASS — ")
-                       and len(line.split(" — ", 1)[1].strip()) >= 20
-                       for line in lines) for model in MODELS):
-            continue
-        path = files[0]["filename"]
-        def blob(ref):
-            return get(f"{full}/contents/{path}?ref={ref}")["sha"]
-        if blob(head) == blob(pr["merge_commit_sha"]):
-            return True
-    return False
+        if any(line.startswith((f"Manitoba owner approval: {layer} ",
+                                f"Manitoba owner rejection: {layer} ")) for line in lines):
+            decisions.append((comment["updated_at"], comment.get("id", 0), lines))
+    if not decisions:
+        return False
+    lines = max(decisions, key=lambda d: (d[0], d[1]))[2]
+    if marker not in lines:
+        return False
+    # Text reviews attest source provenance. Other layers must explicitly
+    # attest the full registered scope, including any documented exclusions.
+    if layer != "text" and "Manitoba coverage: full registered scope" not in lines:
+        return False
+    if not all(any(line.startswith(f"Model review {model}: PASS — ")
+                   and len(line.split(" — ", 1)[1].strip()) >= 20
+                   for line in lines) for model in MODELS):
+        return False
+    path = files[0]["filename"]
+    def blob(ref):
+        return get(f"{full}/contents/{path}?ref={ref}")["sha"]
+    return blob(head) == blob(pr["merge_commit_sha"])
