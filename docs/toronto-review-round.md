@@ -23,3 +23,7 @@ Added Dec 23, 2026, same owner waiver, for the later layers of the same two bloc
 Added Dec 23, 2026, same owner waiver, for the Toronto zoning block. Steward, a separate model check, reviewed the pinned file (work/steward-review-tor-zoning-text.md). The entry pins one exact pull request head:
 
 - `tor-zoning-height-setbacks`, text, head `5152264384d9c40c887e5648a84d97f380755b4b`, claim #2015.
+
+Added Dec 23, 2026, same owner waiver, for the Rules layer of the Toronto zoning block. Steward, a separate model check, reviewed the pinned file (work/steward-review-tor-zoning-rules.md). The entry pins one exact pull request head:
+
+- `tor-zoning-height-setbacks`, rules, head `b325ae04c13963e88e6447efe6289d8ae21f18a2`, claim #2016.
