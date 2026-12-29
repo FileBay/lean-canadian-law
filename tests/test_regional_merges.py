@@ -161,7 +161,7 @@ class MunicipalRound(unittest.TestCase):
         self.assertEqual(len(pins), 24)
         for name, head in pins.items():
             key, layer = name.split("/")
-            full = m.CENTRAL if key.startswith("ott-") else "richardsondx/lean-toronto-law"
+            full = m.municipal_repo(key)
             path = (m.PILOTS[key]+layer.title()+".lean" if key in m.PILOTS
                     else f"contributions/{key}/{layer}.md")
             pr = dict(head=dict(sha=head), user=dict(id=812376),

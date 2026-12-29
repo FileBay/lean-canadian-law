@@ -199,11 +199,22 @@ def toronto_round(get, full, pr, key, layer, files, reviews):
         return get(f"{full}/contents/{path}?ref={ref}")["sha"]
     return blob(pinned) == blob(pr["merge_commit_sha"])
 
+def municipal_repo(key):
+    if key.startswith(("ott-", "van-")):
+        return CENTRAL
+    if key.startswith("tor-"):
+        return "richardsondx/lean-toronto-law"
+    if key.startswith("cal-"):
+        return "richardsondx/lean-calgary-law"
+    if key.startswith("edm-"):
+        return "richardsondx/lean-alberta-municipal-law"
+    return None
+
 def municipal_owner_round(get, full, pr, key, layer, files, reviews):
-    """Owner waiver for the exact Ottawa and Toronto revisions in the manifest."""
+    """Owner waiver for exact, scoped municipal revisions in the manifest."""
     manifest = Path(__file__).resolve().parents[1] / "docs/municipal-owner-round.json"
     pinned = json.loads(manifest.read_text()).get(f"{key}/{layer}")
-    repo = CENTRAL if key.startswith("ott-") else "richardsondx/lean-toronto-law"
+    repo = municipal_repo(key)
     if (not pinned or full != repo or pr["head"]["sha"] != pinned
             or pr["user"]["id"] != 812376 or (pr.get("merged_by") or {}).get("id") != 812376
             or len(files) != 1 or files[0]["status"] != "added"
@@ -301,6 +312,7 @@ PROVINCIAL_TEXT_OWNER_BLOCKS = {
         "bc-96103", "bc-25024", "bc-96117", "bc-96311", "bc-96337",
         "bc-105-2022", "bc-264-84", "bc-133-2016", "bc-248-2024",
         "bc-249-2024", "bc-133-2023", "bc-357-2005",
+        "bc-building-code-2024",
     }),
 }
 
