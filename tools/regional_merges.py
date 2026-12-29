@@ -316,6 +316,40 @@ PROVINCIAL_TEXT_OWNER_BLOCKS = {
     }),
 }
 
+# Exact owner-authorized BC Building Code layer revisions. Each artifact must
+# carry a matching, timestamped owner attestation and preserve normal sequencing.
+PROVINCIAL_LAYER_OWNER_HEADS = {
+    ("lean-british-columbia-law", "bc-building-code-2024", "rules"): "a353a110d83ddafc30f4ea9fc0132248c4e39c28",
+    ("lean-british-columbia-law", "bc-building-code-2024", "logic"): "5bb274b1574a9748122a2b068e0979de5f0bd750",
+    ("lean-british-columbia-law", "bc-building-code-2024", "meaning"): "c404198e17dd1196992406e0129929ee74a0364f",
+}
+
+def provincial_layer_owner_round(get, full, pr, key, layer, files, reviews):
+    """Accept only a pinned provincial layer with exact owner attestation."""
+    repo = full.removeprefix("richardsondx/")
+    pinned = PROVINCIAL_LAYER_OWNER_HEADS.get((repo, key, layer))
+    if (not pinned or pr["head"]["sha"] != pinned or pr["user"]["id"] != 812376
+            or (pr.get("merged_by") or {}).get("id") != 812376
+            or len(files) != 1 or files[0]["status"] not in ("added", "modified")
+            or any(r["state"] == "CHANGES_REQUESTED" for r in reviews)):
+        return False
+    path = f"contributions/{key}/{layer}.md"
+    if files[0]["filename"] != path:
+        return False
+    marker = f"Provincial owner approval: {layer} {pinned}"
+    comments = get(f"{full}/issues/{pr['number']}/comments?per_page=100", True)
+    if not any(
+        (c.get("user") or {}).get("id") == 812376
+        and marker in (c.get("body") or "").splitlines()
+        and c.get("created_at") and c.get("updated_at")
+        and c["created_at"] <= pr["merged_at"] and c["updated_at"] <= pr["merged_at"]
+        for c in comments
+    ):
+        return False
+    def blob(ref):
+        return get(f"{full}/contents/{path}?ref={ref}")["sha"]
+    return blob(pinned) == blob(pr["merge_commit_sha"])
+
 def provincial_text_owner_round(get, full, pr, key, layer, files, reviews):
     """Accept only the owner's exact-head attestation for the scoped Text set."""
     repo = full.removeprefix("richardsondx/")
@@ -453,12 +487,16 @@ def reconcile(registry, repo, number, get=read):
         provincial_text_owner_round(get, full, pr, key, layer, files, reviews)
         and reason in (None, "The draft needs an independent reviewer.")
     )
+    provincial_layer_pinned = (
+        provincial_layer_owner_round(get, full, pr, key, layer, files, reviews)
+        and reason in (None, "The draft needs an independent reviewer.")
+    )
     ontario_pinned = ontario_round(get, full, pr, key, layer, files, reviews)
     # A historical waiver can remove the owner/reviewer restriction only.
     # All sequence and prerequisite checks still run.
     if ontario_pinned:
         reason = registry.regional(key, layer, "")
-    if reason and not toronto_pinned and not provincial_text_pinned:
+    if reason and not toronto_pinned and not provincial_text_pinned and not provincial_layer_pinned:
         return reason
     if independent(reviews,pr,task.get("holder")):
         pass
@@ -466,7 +504,7 @@ def reconcile(registry, repo, number, get=read):
         print(f"Owner-waived Ontario Steward review {key}/{layer} at {pr['head']['sha']}")
     elif toronto_pinned:
         print(f"Owner exception for agent-reviewed Toronto source artifact {key}/{layer} at {pr['head']['sha']}")
-    elif provincial_text_pinned:
+    elif provincial_text_pinned or provincial_layer_pinned:
         print(f"Provincial owner waiver {key}/{layer} at {pr['head']['sha']}")
     elif municipal_owner_round(get, full, pr, key, layer, files, reviews):
         print(f"Municipal owner waiver {key}/{layer} at {pr['head']['sha']}")
